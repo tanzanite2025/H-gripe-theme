@@ -23,9 +23,6 @@ export interface ProductSupplierCostRecord {
   supplier_email: string
   lead_time_days: number
   minimum_order_quantity: number
-  inbound_shipping_unit_cost_minor: number
-  packaging_unit_cost_minor: number
-  other_unit_cost_minor: number
   created_at?: string
   updated_at?: string
 }
@@ -39,9 +36,6 @@ export interface ProductSupplierCostRecordDetailsPayload {
   supplier_email: string
   lead_time_days: number
   minimum_order_quantity: number
-  inbound_shipping_unit_cost_minor: number
-  packaging_unit_cost_minor: number
-  other_unit_cost_minor: number
 }
 
 export interface ProductSupplierCostRecordCreatePayload extends ProductSupplierCostRecordDetailsPayload {
@@ -82,9 +76,6 @@ const readRecord = (value: unknown, endpoint: string): ProductSupplierCostRecord
   requireApiStringField(record, 'supplier_email', endpoint)
   requireApiNumberField(record, 'lead_time_days', endpoint)
   requireApiNumberField(record, 'minimum_order_quantity', endpoint)
-  requireApiNumberField(record, 'inbound_shipping_unit_cost_minor', endpoint)
-  requireApiNumberField(record, 'packaging_unit_cost_minor', endpoint)
-  requireApiNumberField(record, 'other_unit_cost_minor', endpoint)
   return record
 }
 

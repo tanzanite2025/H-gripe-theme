@@ -11,7 +11,7 @@ import (
 )
 
 const (
-	ProfitFormulaVersion = "gross-margin-v4-catalog-price-only"
+	ProfitFormulaVersion = "gross-margin-v5-sku-unit-cost"
 
 	ProfitStatusReady                = "ready"
 	ProfitStatusWarning              = "warning"
@@ -37,11 +37,8 @@ type ProfitCalculationInput struct {
 	SellingCurrency string
 	CostCurrency    string
 
-	ListPriceMinor               int64
-	UnitCostMinor                *int64
-	InboundShippingUnitCostMinor int64
-	PackagingUnitCostMinor       int64
-	OtherUnitCostMinor           int64
+	ListPriceMinor int64
+	UnitCostMinor  *int64
 }
 
 type ProfitCalculationResult struct {
@@ -55,16 +52,12 @@ type ProfitCalculationResult struct {
 	FormulaVersion string   `json:"formula_version"`
 	Warnings       []string `json:"warnings"`
 
-	ListPriceMinor               int64    `json:"list_price_minor"`
-	EffectiveSellingPriceMinor   int64    `json:"effective_selling_price_minor"`
-	UnitCostMinor                *int64   `json:"unit_cost_minor,omitempty"`
-	InboundShippingUnitCostMinor int64    `json:"inbound_shipping_unit_cost_minor"`
-	PackagingUnitCostMinor       int64    `json:"packaging_unit_cost_minor"`
-	OtherUnitCostMinor           int64    `json:"other_unit_cost_minor"`
-	LandedCostMinor              *int64   `json:"landed_cost_minor,omitempty"`
-	GrossProfitMinor             *int64   `json:"gross_profit_minor,omitempty"`
-	GrossMarginBPS               *int     `json:"gross_margin_bps,omitempty"`
-	GrossMarginPercent           *float64 `json:"gross_margin_percent,omitempty"`
+	ListPriceMinor             int64    `json:"list_price_minor"`
+	EffectiveSellingPriceMinor int64    `json:"effective_selling_price_minor"`
+	UnitCostMinor              *int64   `json:"unit_cost_minor,omitempty"`
+	GrossProfitMinor           *int64   `json:"gross_profit_minor,omitempty"`
+	GrossMarginBPS             *int     `json:"gross_margin_bps,omitempty"`
+	GrossMarginPercent         *float64 `json:"gross_margin_percent,omitempty"`
 }
 
 // CalculateProfit calculates the current estimated gross profit for one SKU.
@@ -113,24 +106,6 @@ func CalculateProfit(input ProfitCalculationInput) (ProfitCalculationResult, err
 
 	result.EffectiveSellingPriceMinor = effectiveSellingPrice.AmountMinor()
 
-	costs := []int64{
-		input.InboundShippingUnitCostMinor,
-		input.PackagingUnitCostMinor,
-		input.OtherUnitCostMinor,
-	}
-	costValues := make([]domainmoney.Money, 0, len(costs))
-	for _, cost := range costs {
-		valueMoney, conversionErr := domainmoney.New(cost, sellingCurrency)
-		if conversionErr != nil || valueMoney.AmountMinor() < 0 {
-			result.Status = ProfitStatusInvalidCost
-			return result, nil
-		}
-		costValues = append(costValues, valueMoney)
-	}
-	result.InboundShippingUnitCostMinor = costValues[0].AmountMinor()
-	result.PackagingUnitCostMinor = costValues[1].AmountMinor()
-	result.OtherUnitCostMinor = costValues[2].AmountMinor()
-
 	if input.UnitCostMinor == nil {
 		result.Status = ProfitStatusMissingUnitCost
 		return result, nil
@@ -143,17 +118,7 @@ func CalculateProfit(input ProfitCalculationInput) (ProfitCalculationResult, err
 	normalizedUnitCost := unitCost.AmountMinor()
 	result.UnitCostMinor = &normalizedUnitCost
 
-	landedCost := unitCost
-	for _, cost := range costValues {
-		landedCost, err = landedCost.Add(cost)
-		if err != nil {
-			return result, ErrProfitAmountOutOfRange
-		}
-	}
-	landedCostAmount := landedCost.AmountMinor()
-	result.LandedCostMinor = &landedCostAmount
-
-	grossProfit, err := effectiveSellingPrice.Subtract(landedCost)
+	grossProfit, err := effectiveSellingPrice.Subtract(unitCost)
 	if err != nil {
 		return result, ErrProfitAmountOutOfRange
 	}

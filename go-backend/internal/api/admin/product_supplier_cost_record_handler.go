@@ -18,17 +18,14 @@ type ProductSupplierCostRecordHandler struct {
 }
 
 type productSupplierCostRecordDetailsRequest struct {
-	UnitCostMinor                *int64 `json:"unit_cost_minor"`
-	Currency                     string `json:"currency"`
-	SupplierName                 string `json:"supplier_name"`
-	SupplierContactName          string `json:"supplier_contact_name"`
-	SupplierPhone                string `json:"supplier_phone"`
-	SupplierEmail                string `json:"supplier_email"`
-	LeadTimeDays                 int    `json:"lead_time_days"`
-	MinimumOrderQuantity         int    `json:"minimum_order_quantity"`
-	InboundShippingUnitCostMinor int64  `json:"inbound_shipping_unit_cost_minor"`
-	PackagingUnitCostMinor       int64  `json:"packaging_unit_cost_minor"`
-	OtherUnitCostMinor           int64  `json:"other_unit_cost_minor"`
+	UnitCostMinor        *int64 `json:"unit_cost_minor"`
+	Currency             string `json:"currency"`
+	SupplierName         string `json:"supplier_name"`
+	SupplierContactName  string `json:"supplier_contact_name"`
+	SupplierPhone        string `json:"supplier_phone"`
+	SupplierEmail        string `json:"supplier_email"`
+	LeadTimeDays         int    `json:"lead_time_days"`
+	MinimumOrderQuantity int    `json:"minimum_order_quantity"`
 }
 
 type productSupplierCostRecordCreateRequest struct {
@@ -205,17 +202,14 @@ func toProductSupplierCostRecordUpdateInput(request productSupplierCostRecordUpd
 
 func toProductSupplierCostRecordDetailsInput(request productSupplierCostRecordDetailsRequest) service.ProductSupplierCostRecordDetailsInput {
 	return service.ProductSupplierCostRecordDetailsInput{
-		UnitCostMinor:                request.UnitCostMinor,
-		Currency:                     request.Currency,
-		SupplierName:                 request.SupplierName,
-		SupplierContactName:          request.SupplierContactName,
-		SupplierPhone:                request.SupplierPhone,
-		SupplierEmail:                request.SupplierEmail,
-		LeadTimeDays:                 request.LeadTimeDays,
-		MinimumOrderQuantity:         request.MinimumOrderQuantity,
-		InboundShippingUnitCostMinor: request.InboundShippingUnitCostMinor,
-		PackagingUnitCostMinor:       request.PackagingUnitCostMinor,
-		OtherUnitCostMinor:           request.OtherUnitCostMinor,
+		UnitCostMinor:        request.UnitCostMinor,
+		Currency:             request.Currency,
+		SupplierName:         request.SupplierName,
+		SupplierContactName:  request.SupplierContactName,
+		SupplierPhone:        request.SupplierPhone,
+		SupplierEmail:        request.SupplierEmail,
+		LeadTimeDays:         request.LeadTimeDays,
+		MinimumOrderQuantity: request.MinimumOrderQuantity,
 	}
 }
 

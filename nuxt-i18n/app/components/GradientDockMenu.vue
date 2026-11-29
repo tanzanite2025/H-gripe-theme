@@ -22,44 +22,38 @@
         </span>
       </button>
 
-      <!-- 2. Chat -->
+      <!-- 2. Tools -->
       <button
         :class="[
           'dock-icon-button h-11 md:h-12',
-          isChatOpen ? 'text-[#059669]' : 'tz-text-secondary hover:tz-text-primary'
+          isToolsMegaMenuOpen ? 'text-[#059669]' : 'tz-text-secondary hover:tz-text-primary'
         ]"
-        @click="toggleChatFromDock()"
-        :aria-label="$t('dockMenu.chat')"
+        type="button"
+        :aria-label="toolsDockButtonLabel"
+        :aria-expanded="isToolsMegaMenuOpen"
+        aria-controls="header-primary-mega-menu"
+        aria-haspopup="dialog"
+        @pointerenter="warmToolsMegaNavigationFromDock"
+        @focus="warmToolsMegaNavigationFromDock"
+        @click.stop="toggleToolsMegaNavigationFromDock"
       >
-        <span class="dock-icon-slot relative">
+        <span class="dock-icon-slot">
           <svg
             class="w-full h-full"
-            viewBox="0 0 48 48"
+            viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             aria-hidden="true"
           >
-            <g transform="translate(24 24) scale(1.2) translate(-24 -24)">
-              <path
-                d="M31 12H15.5C12.46 12 10 14.46 10 17.5V30C10 33.04 12.46 35.5 15.5 35.5H20V42L28 35.5H37C40.04 35.5 42.5 33.04 42.5 30V21"
-                stroke="currentColor"
-                stroke-width="3.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-              <path
-                d="M29.5 18.5L40 8M33 8H40V15"
-                stroke="currentColor"
-                stroke-width="3.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              />
-            </g>
+            <path
+              d="m14.7 6.3 3-3 .9.9-3 3m-4.8 9.6 1.1-1.1 1.1 1.1-1.1 1.1m-1.4-8.1 1.4-1.4 1.4 1.4-1.4 1.4m5.2-4.6 1.6-1.6 1.3 1.3-1.6 1.6m-5.8 6.5 4.7-4.7 2.1 2.1-4.7 4.7h-2.1v-2.1Z"
+              fill="currentColor"
+            />
+            <path
+              d="m5.3 12.2 2.4-2.4 2.5 2.5-2.4 2.4-2.5-2.5Zm1.1-5.4 1.4-1.4 2.4 2.4-1.4 1.4-2.4-2.4Zm0 10.8 1.4-1.4 2.4 2.4-1.4 1.4-2.4-2.4Z"
+              fill="currentColor"
+            />
           </svg>
-          <span
-            v-if="totalUnreadCount > 0"
-            class="absolute top-0 right-0 w-2 h-2 md:w-2.5 md:h-2.5 bg-red-500 rounded-full border border-[#0b1020]"
-          ></span>
         </span>
       </button>
 
@@ -144,30 +138,26 @@
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from '#imports'
 import GradientDockMenuShell from '~/components/GradientDockMenuShell.vue'
-import { useChatWidget } from '~/composables/useChatWidget'
+import { usePrimaryMegaNavState } from '~/composables/usePrimaryMegaNavState'
 import { useSidePanelState } from '~/composables/useSidePanelState'
 import { useQuickBuyOpenRequestState } from '~/composables/useQuickBuyOpenRequestState'
 import { useWheelsetSelectionAssistantModalState } from '~/composables/useWheelsetSelectionAssistantModalState'
-import { useAuth } from '~/composables/useAuth'
 import {
-  countUnreadCustomerServiceMessagesForOwner,
-  getChatOwnerStorageScope,
-  getOrCreateAnonymousChatOwnerId,
-} from '~/composables/chat/useChatStorage'
-import { scheduleDeferredClientWork } from '~/utils/clientDeferredWork'
-import { STOREFRONT_READ_COUNT_WARMUP } from '~/utils/storefrontLoadingPolicy'
+  dispatchSiteHeaderMegaNavigationToggleEvent,
+  dispatchSiteHeaderMegaNavigationWarmEvent,
+} from '~/utils/siteHeaderMegaNavigationEvents'
 
 const isOpen = ref(false)
 const dockRootElement = ref<HTMLElement | null>(null)
 const mobileDockActionsExpanded = ref(true)
 const quickBuyDockMounted = ref(false)
 const { openRequestCount, requestOpen: requestQuickBuyOpen } = useQuickBuyOpenRequestState()
-const { isChatOpen, openChat, toggleChat } = useChatWidget()
-const { user } = useAuth()
 const { openLeft } = useSidePanelState()
 const { isOpen: isWheelsetSelectionAssistantOpen } = useWheelsetSelectionAssistantModalState()
 const { t: $t } = useI18n()
-const totalUnreadCount = ref(0)
+const { isPrimaryMegaNavSectionActive } = usePrimaryMegaNavState()
+const isToolsMegaMenuOpen = isPrimaryMegaNavSectionActive('tools')
+const toolsDockButtonLabel = computed(() => String($t('toolsNavigation.label', 'Tools')))
 
 function toggleMobileDockActionPanel(): void {
   mobileDockActionsExpanded.value = !mobileDockActionsExpanded.value
@@ -197,14 +187,13 @@ const openDeferredQuickBuyDock = async () => {
   await nextTick()
 }
 
-const toggleChatFromDock = () => {
-  if (!isChatOpen.value) closeAll()
-  toggleChat({ showAgentList: true })
+const warmToolsMegaNavigationFromDock = () => {
+  dispatchSiteHeaderMegaNavigationWarmEvent('tools')
 }
 
-const openChatFromGlobalEvent = () => {
+const toggleToolsMegaNavigationFromDock = () => {
   closeAll()
-  openChat({ showAgentList: true })
+  dispatchSiteHeaderMegaNavigationToggleEvent('tools')
 }
 
 const openQuickBuyFromGlobalEvent = () => {
@@ -215,19 +204,6 @@ const openQuickBuyFromGlobalEvent = () => {
 const openUserCenterFromDock = () => {
   openLeft()
 }
-
-const calculateUnreadCount = () => {
-  const ownerStorageScope = getChatOwnerStorageScope(
-    user.value?.id,
-    getOrCreateAnonymousChatOwnerId(),
-  )
-  totalUnreadCount.value = countUnreadCustomerServiceMessagesForOwner(ownerStorageScope)
-}
-
-watch(() => user.value?.id, calculateUnreadCount)
-
-let unreadInterval: ReturnType<typeof setInterval> | null = null
-let cancelUnreadWarmup: (() => void) | null = null
 
 const { cartCount, subtotal, cartCurrency, openCart } = useCart()
 const itemsCount = computed(() => cartCount.value)
@@ -298,21 +274,12 @@ watch(
 
 onMounted(() => {
   document.addEventListener('keydown', closeMobileDockActionsWhenPressingEscape)
-  cancelUnreadWarmup = scheduleDeferredClientWork(calculateUnreadCount, STOREFRONT_READ_COUNT_WARMUP)
-  unreadInterval = setInterval(calculateUnreadCount, 30000)
-  window.addEventListener('dock:open-chat', openChatFromGlobalEvent)
   window.addEventListener('dock:open-quick-buy', openQuickBuyFromGlobalEvent)
   window.addEventListener('dock:open-cart', openCartDrawer)
 })
 
 onBeforeUnmount(() => {
   document.removeEventListener('keydown', closeMobileDockActionsWhenPressingEscape)
-  cancelUnreadWarmup?.()
-  cancelUnreadWarmup = null
-  if (unreadInterval) {
-    clearInterval(unreadInterval)
-  }
-  window.removeEventListener('dock:open-chat', openChatFromGlobalEvent)
   window.removeEventListener('dock:open-quick-buy', openQuickBuyFromGlobalEvent)
   window.removeEventListener('dock:open-cart', openCartDrawer)
 })
@@ -505,7 +472,10 @@ onBeforeUnmount(() => {
   .dock-bar--mobile-collapsed .dock-mobile-toggle {
     position: fixed;
     top: auto;
-    bottom: calc(0.5rem + var(--tz-safe-area-bottom, 0px));
+    right: 2px;
+    bottom: 0;
+    left: 2px;
+    width: calc(100% - 4px);
   }
 
   .dock-bar--mobile-collapsed .dock-surface {

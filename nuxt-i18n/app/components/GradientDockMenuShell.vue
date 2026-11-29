@@ -118,14 +118,36 @@ const emit = defineEmits<{
 }
 
 @media (max-width: 767.98px) {
-  .dock-shell {
-    bottom: calc(0.5rem + var(--tz-safe-area-bottom, 0px));
-    padding: 0;
+  .dock-shell:not(.dock-shell--expanded) {
+    box-sizing: border-box;
+    top: auto;
+    right: 2px;
+    bottom: 0;
+    left: 2px;
+    width: calc(100% - 4px);
+    height: calc(2.5rem + var(--tz-safe-area-bottom, 0px));
+    padding: 0 0 var(--tz-safe-area-bottom, 0px);
+    align-items: center;
+    border: 1px solid var(--tz-border-subtle);
+    border-bottom: 0;
+    border-radius: 1rem 1rem 0 0;
+    background: var(--tz-mobile-bottom-chrome-surface);
+    box-shadow:
+      0 -12px 32px rgba(20, 32, 43, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
   }
 
   .dock-shell__toggle {
     width: 6rem;
     height: 2rem;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .dock-shell__toggle:hover {
+    border-color: transparent;
+    background: transparent;
   }
 
   .dock-shell--expanded .dock-shell__toggle {
@@ -156,6 +178,12 @@ const emit = defineEmits<{
 @media (prefers-reduced-motion: reduce) {
   .dock-shell__icon {
     transition: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .dock-shell--deferred-entry {
+    display: none;
   }
 }
 </style>

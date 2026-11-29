@@ -19,17 +19,12 @@ type ProductProfitCalculation struct {
 	ListPriceMinor             int64 `gorm:"column:list_price_minor;not null" json:"list_price_minor"`
 	EffectiveSellingPriceMinor int64 `gorm:"column:effective_selling_price_minor;not null" json:"effective_selling_price_minor"`
 
-	UnitCostMinor                int64 `gorm:"column:purchase_price_minor;not null;default:0" json:"unit_cost_minor"`
-	InboundShippingUnitCostMinor int64 `gorm:"column:inbound_shipping_unit_cost_minor;not null;default:0" json:"inbound_shipping_unit_cost_minor"`
-	PackagingUnitCostMinor       int64 `gorm:"column:packaging_unit_cost_minor;not null;default:0" json:"packaging_unit_cost_minor"`
-	OtherUnitCostMinor           int64 `gorm:"column:other_unit_cost_minor;not null;default:0" json:"other_unit_cost_minor"`
-
-	LandedCostMinor  int64 `gorm:"column:landed_cost_minor;not null;default:0" json:"landed_cost_minor"`
+	UnitCostMinor    int64 `gorm:"column:purchase_price_minor;not null;default:0" json:"unit_cost_minor"`
 	GrossProfitMinor int64 `gorm:"column:gross_profit_minor;not null;default:0" json:"gross_profit_minor"`
 	GrossMarginBPS   int   `gorm:"not null" json:"gross_margin_bps"`
 
 	CalculationStatus string         `gorm:"size:40;not null;default:'ready'" json:"calculation_status"`
-	FormulaVersion    string         `gorm:"size:32;not null" json:"formula_version"`
+	FormulaVersion    string         `gorm:"size:64;not null" json:"formula_version"`
 	WarningsData      datatypes.JSON `gorm:"column:warnings;type:jsonb;not null;default:'[]'" json:"warnings"`
 	CalculatedAt      time.Time      `gorm:"not null" json:"calculated_at"`
 	CreatedAt         time.Time      `json:"created_at"`

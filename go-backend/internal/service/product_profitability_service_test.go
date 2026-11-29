@@ -121,40 +121,30 @@ func TestProductProfitabilityServiceBulkUpsertUpdatesSameSKU(t *testing.T) {
 	)
 
 	first, err := service.BulkUpsert([]ProfitabilityItemInput{{
-		ProductCode:                  "SKU-UPDATE",
-		ProductName:                  "First name",
-		SellingCurrency:              "USD",
-		ListPriceMinor:               10000,
-		UnitCostMinor:                int64PointerForServiceTest(6000),
-		UnitCostKnown:                true,
-		InboundShippingUnitCostMinor: 100,
-		PackagingUnitCostMinor:       300,
-		OtherUnitCostMinor:           400,
+		ProductCode:     "SKU-UPDATE",
+		ProductName:     "First name",
+		SellingCurrency: "USD",
+		ListPriceMinor:  10000,
+		UnitCostMinor:   int64PointerForServiceTest(6000),
+		UnitCostKnown:   true,
 	}})
 	require.NoError(t, err)
 	require.Len(t, first.Records, 1)
 	firstID := first.Records[0].ID
 
 	second, err := service.BulkUpsert([]ProfitabilityItemInput{{
-		ProductCode:                  "SKU-UPDATE",
-		ProductName:                  "Second name",
-		SellingCurrency:              "USD",
-		ListPriceMinor:               10000,
-		UnitCostMinor:                int64PointerForServiceTest(4000),
-		UnitCostKnown:                true,
-		InboundShippingUnitCostMinor: 500,
-		PackagingUnitCostMinor:       700,
-		OtherUnitCostMinor:           800,
+		ProductCode:     "SKU-UPDATE",
+		ProductName:     "Second name",
+		SellingCurrency: "USD",
+		ListPriceMinor:  10000,
+		UnitCostMinor:   int64PointerForServiceTest(4000),
+		UnitCostKnown:   true,
 	}})
 	require.NoError(t, err)
 	require.Len(t, second.Records, 1)
 	require.Equal(t, firstID, second.Records[0].ID)
 	require.Equal(t, "Second name", second.Records[0].ProductName)
-	require.Equal(t, int64(4000), second.Records[0].GrossProfitMinor)
-	require.Equal(t, int64(500), second.Records[0].InboundShippingUnitCostMinor)
-	require.Equal(t, int64(700), second.Records[0].PackagingUnitCostMinor)
-	require.Equal(t, int64(800), second.Records[0].OtherUnitCostMinor)
-	require.Equal(t, int64(6000), second.Records[0].LandedCostMinor)
+	require.Equal(t, int64(6000), second.Records[0].GrossProfitMinor)
 
 	var count int64
 	require.NoError(t, db.Model(&suppliercostdomain.ProductProfitCalculation{}).
@@ -259,15 +249,12 @@ func TestProductProfitabilityServiceBulkUpsertPersistsSupplierCostRecordAndProfi
 	)
 
 	result, err := service.BulkUpsert([]ProfitabilityItemInput{{
-		ProductCode:                  "SKU-SUPPLIER-COST-ATOMIC",
-		ProductName:                  "Atomic supplier cost item",
-		SellingCurrency:              "USD",
-		ListPriceMinor:               10000,
-		UnitCostMinor:                int64PointerForServiceTest(4000),
-		UnitCostKnown:                true,
-		InboundShippingUnitCostMinor: 200,
-		PackagingUnitCostMinor:       400,
-		OtherUnitCostMinor:           500,
+		ProductCode:     "SKU-SUPPLIER-COST-ATOMIC",
+		ProductName:     "Atomic supplier cost item",
+		SellingCurrency: "USD",
+		ListPriceMinor:  10000,
+		UnitCostMinor:   int64PointerForServiceTest(4000),
+		UnitCostKnown:   true,
 		SupplierCostDetails: &ProfitabilitySupplierCostDetailsInput{
 			SupplierName:         "Atomic Supplier",
 			SupplierContactName:  "Lina",
@@ -284,15 +271,12 @@ func TestProductProfitabilityServiceBulkUpsertPersistsSupplierCostRecordAndProfi
 	require.NoError(t, err)
 	require.Equal(t, "Atomic Supplier", supplierCostRecord.SupplierName)
 	require.Equal(t, int64(4000), supplierCostRecord.UnitCostMinor)
-	require.Equal(t, int64(200), supplierCostRecord.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(400), supplierCostRecord.PackagingUnitCostMinor)
-	require.Equal(t, int64(500), supplierCostRecord.OtherUnitCostMinor)
 	require.Equal(t, 14, supplierCostRecord.LeadTimeDays)
 	require.Equal(t, 20, supplierCostRecord.MinimumOrderQuantity)
 
 	profitRecord, err := repository.NewProductProfitCalculationRepository(db).FindByProductCode("SKU-SUPPLIER-COST-ATOMIC")
 	require.NoError(t, err)
-	require.Equal(t, int64(4900), profitRecord.GrossProfitMinor)
+	require.Equal(t, int64(6000), profitRecord.GrossProfitMinor)
 }
 
 func TestProductProfitabilityServiceBulkUpsertRollsBackProfitSnapshotWhenSupplierCostRecordWriteFails(t *testing.T) {
@@ -339,15 +323,12 @@ func TestProductProfitabilityServiceBulkUpsertUpdatesSupplierCostRecordBySKU(t *
 	)
 
 	first, err := service.BulkUpsert([]ProfitabilityItemInput{{
-		ProductCode:                  "SKU-SUPPLIER-COST-UPDATE",
-		ProductName:                  "First item",
-		SellingCurrency:              "USD",
-		ListPriceMinor:               10000,
-		UnitCostMinor:                int64PointerForServiceTest(6000),
-		UnitCostKnown:                true,
-		InboundShippingUnitCostMinor: 100,
-		PackagingUnitCostMinor:       300,
-		OtherUnitCostMinor:           400,
+		ProductCode:     "SKU-SUPPLIER-COST-UPDATE",
+		ProductName:     "First item",
+		SellingCurrency: "USD",
+		ListPriceMinor:  10000,
+		UnitCostMinor:   int64PointerForServiceTest(6000),
+		UnitCostKnown:   true,
 		SupplierCostDetails: &ProfitabilitySupplierCostDetailsInput{
 			SupplierName: "First supplier",
 		},
@@ -356,15 +337,12 @@ func TestProductProfitabilityServiceBulkUpsertUpdatesSupplierCostRecordBySKU(t *
 	require.Len(t, first.Records, 1)
 
 	second, err := service.BulkUpsert([]ProfitabilityItemInput{{
-		ProductCode:                  "SKU-SUPPLIER-COST-UPDATE",
-		ProductName:                  "Second item",
-		SellingCurrency:              "USD",
-		ListPriceMinor:               10000,
-		UnitCostMinor:                int64PointerForServiceTest(5000),
-		UnitCostKnown:                true,
-		InboundShippingUnitCostMinor: 500,
-		PackagingUnitCostMinor:       700,
-		OtherUnitCostMinor:           800,
+		ProductCode:     "SKU-SUPPLIER-COST-UPDATE",
+		ProductName:     "Second item",
+		SellingCurrency: "USD",
+		ListPriceMinor:  10000,
+		UnitCostMinor:   int64PointerForServiceTest(5000),
+		UnitCostKnown:   true,
 		SupplierCostDetails: &ProfitabilitySupplierCostDetailsInput{
 			SupplierName: "Second supplier",
 			LeadTimeDays: 7,
@@ -376,9 +354,6 @@ func TestProductProfitabilityServiceBulkUpsertUpdatesSupplierCostRecordBySKU(t *
 	supplierCostRecord, err := repository.NewProductSupplierCostRecordRepository(db).FindByProductCode("SKU-SUPPLIER-COST-UPDATE")
 	require.NoError(t, err)
 	require.Equal(t, "Second supplier", supplierCostRecord.SupplierName)
-	require.Equal(t, int64(500), supplierCostRecord.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(700), supplierCostRecord.PackagingUnitCostMinor)
-	require.Equal(t, int64(800), supplierCostRecord.OtherUnitCostMinor)
 	require.Equal(t, 7, supplierCostRecord.LeadTimeDays)
 
 	var count int64

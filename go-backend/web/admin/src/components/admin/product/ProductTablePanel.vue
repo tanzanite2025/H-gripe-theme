@@ -23,15 +23,16 @@
     <Table class="min-w-[1420px]">
       <TableHeader>
         <TableRow>
-          <TableHead class="w-11">
+          <TableHead class="sticky left-0 z-30 w-11 bg-card">
             <Checkbox
               :model-value="selectionState"
               aria-label="选择当前页商品"
               @update:model-value="emit('toggle-all-products', $event)"
             />
           </TableHead>
+          <TableHead class="sticky left-11 z-20 w-24 border-r border-border/60 bg-card">操作</TableHead>
           <TableHead class="w-16">ID</TableHead>
-          <TableHead class="w-56">SKU</TableHead>
+          <TableHead class="w-36">SKU</TableHead>
           <TableHead class="w-20">图片</TableHead>
           <TableHead>商品名称</TableHead>
           <TableHead class="w-32">品牌</TableHead>
@@ -42,7 +43,6 @@
           <TableHead class="w-20">语言</TableHead>
           <TableHead class="w-28">翻译组</TableHead>
           <TableHead class="w-44">创建时间</TableHead>
-          <TableHead class="w-16 text-right">操作</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
@@ -53,17 +53,55 @@
           </div>
         </TableEmpty>
 
-        <TableRow v-for="product in products" :key="product.id">
-          <TableCell>
+        <TableRow v-for="product in products" :key="product.id" class="group">
+          <TableCell class="sticky left-0 z-20 bg-card group-hover:bg-muted/50">
             <Checkbox
               :model-value="isProductSelected(product.id)"
               :aria-label="`选择商品 ${product.name}`"
               @update:model-value="emit('toggle-product', product, $event)"
             />
           </TableCell>
+          <TableCell class="sticky left-11 z-10 w-24 border-r border-border/60 bg-card group-hover:bg-muted/50">
+            <div class="flex items-center gap-1">
+              <Button v-if="canEdit" variant="ghost" size="icon" :aria-label="`编辑商品 ${product.name}`" @click="emit('edit', product)">
+                <Pencil class="size-4" />
+              </Button>
+              <DropdownMenu>
+                <DropdownMenuTrigger as-child>
+                  <Button variant="ghost" size="icon" :aria-label="`管理商品 ${product.name}`">
+                    <MoreHorizontal class="size-4" />
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="start" class="w-40">
+                  <DropdownMenuItem v-if="canManageTranslations" @select="emit('translations', product)">
+                    <Languages class="size-4" />
+                    翻译组
+                  </DropdownMenuItem>
+                  <DropdownMenuItem v-if="canSyncGoogle" @select="emit('sync-google', product)">
+                    <Globe2 class="size-4" />
+                    同步到 Google
+                  </DropdownMenuItem>
+                  <DropdownMenuItem v-if="canEdit" @select="emit('toggle-status', product)">
+                    <CircleCheck v-if="product.status !== 'active'" class="size-4" />
+                    <CircleOff v-else class="size-4" />
+                    {{ product.status === 'active' ? '下架' : '上架' }}
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator v-if="canDelete" />
+                  <DropdownMenuItem
+                    v-if="canDelete"
+                    class="text-destructive focus:text-destructive"
+                    @select="emit('delete', product)"
+                  >
+                    <Trash2 class="size-4" />
+                    删除
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </div>
+          </TableCell>
           <TableCell class="font-mono text-[10px] font-bold text-muted-foreground">{{ product.id }}</TableCell>
-          <TableCell class="max-w-56">
-            <div v-if="skuEntries(product).length" class="flex max-w-56 flex-wrap gap-1" :title="skuTitle(product)">
+          <TableCell class="max-w-36">
+            <div v-if="skuEntries(product).length" class="flex max-w-36 flex-wrap gap-1" :title="skuTitle(product)">
               <span
                 v-for="entry in skuEntries(product)"
                 :key="entry.sku"
@@ -118,43 +156,6 @@
             />
           </TableCell>
           <TableCell class="font-mono text-[10px] text-muted-foreground/80">{{ formatDate(product.created_at) }}</TableCell>
-          <TableCell class="text-right">
-            <DropdownMenu>
-              <DropdownMenuTrigger as-child>
-                <Button variant="ghost" size="icon" :aria-label="`管理商品 ${product.name}`">
-                  <MoreHorizontal class="size-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="end" class="w-40">
-                <DropdownMenuItem v-if="canEdit" @select="emit('edit', product)">
-                  <Pencil class="size-4" />
-                  编辑
-                </DropdownMenuItem>
-                <DropdownMenuItem v-if="canManageTranslations" @select="emit('translations', product)">
-                  <Languages class="size-4" />
-                  翻译组
-                </DropdownMenuItem>
-                <DropdownMenuItem v-if="canSyncGoogle" @select="emit('sync-google', product)">
-                  <Globe2 class="size-4" />
-                  同步到 Google
-                </DropdownMenuItem>
-                <DropdownMenuItem v-if="canEdit" @select="emit('toggle-status', product)">
-                  <CircleCheck v-if="product.status !== 'active'" class="size-4" />
-                  <CircleOff v-else class="size-4" />
-                  {{ product.status === 'active' ? '下架' : '上架' }}
-                </DropdownMenuItem>
-                <DropdownMenuSeparator v-if="canDelete" />
-                <DropdownMenuItem
-                  v-if="canDelete"
-                  class="text-destructive focus:text-destructive"
-                  @select="emit('delete', product)"
-                >
-                  <Trash2 class="size-4" />
-                  删除
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-          </TableCell>
         </TableRow>
       </TableBody>
     </Table>

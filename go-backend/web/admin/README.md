@@ -84,6 +84,7 @@ web/admin/
 ## Related Docs
 
 - Admin global search boundaries and extension guide: [admin-global-search-module-boundaries-and-extension-guide.md](admin-global-search-module-boundaries-and-extension-guide.md)
+- Product SKU complete-cost editor, tabs, and profitability calculation contract: [product-sku-cost-profitability-editor-tabs-and-required-fields.md](product-sku-cost-profitability-editor-tabs-and-required-fields.md)
 - Backend guide: `../../README.md`
 - Root project guide: [README.md](../../../README.md)
 - Frontend bundle measurements and optimization history: [bundle analysis report](../../../frontend-bundle-tree-shaking-analysis-and-safe-optimization-guide.md)

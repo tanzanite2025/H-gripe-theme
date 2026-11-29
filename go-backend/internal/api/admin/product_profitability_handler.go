@@ -35,10 +35,6 @@ type profitabilityItemRequest struct {
 	UnitCostMinor  *int64 `json:"unit_cost_minor"`
 	UnitCostKnown  bool   `json:"unit_cost_known"`
 
-	InboundShippingUnitCostMinor int64 `json:"inbound_shipping_unit_cost_minor"`
-	PackagingUnitCostMinor       int64 `json:"packaging_unit_cost_minor"`
-	OtherUnitCostMinor           int64 `json:"other_unit_cost_minor"`
-
 	SupplierCostDetails *profitabilitySupplierCostDetailsRequest `json:"supplier_cost_details"`
 }
 
@@ -97,16 +93,13 @@ func toProfitabilityInputs(items []profitabilityItemRequest) []service.Profitabi
 	inputs := make([]service.ProfitabilityItemInput, 0, len(items))
 	for _, item := range items {
 		input := service.ProfitabilityItemInput{
-			ProductCode:                  item.ProductCode,
-			ProductName:                  item.ProductName,
-			SellingCurrency:              item.SellingCurrency,
-			CostCurrency:                 item.CostCurrency,
-			ListPriceMinor:               item.ListPriceMinor,
-			UnitCostMinor:                item.UnitCostMinor,
-			UnitCostKnown:                item.UnitCostKnown,
-			InboundShippingUnitCostMinor: item.InboundShippingUnitCostMinor,
-			PackagingUnitCostMinor:       item.PackagingUnitCostMinor,
-			OtherUnitCostMinor:           item.OtherUnitCostMinor,
+			ProductCode:     item.ProductCode,
+			ProductName:     item.ProductName,
+			SellingCurrency: item.SellingCurrency,
+			CostCurrency:    item.CostCurrency,
+			ListPriceMinor:  item.ListPriceMinor,
+			UnitCostMinor:   item.UnitCostMinor,
+			UnitCostKnown:   item.UnitCostKnown,
 		}
 		if supplierCostDetails := item.supplierCostDetails(); supplierCostDetails != nil {
 			input.SupplierCostDetails = &service.ProfitabilitySupplierCostDetailsInput{

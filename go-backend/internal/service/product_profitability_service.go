@@ -52,10 +52,6 @@ type ProfitabilityItemInput struct {
 	// cost. Unknown cost values are never persisted as a ready snapshot.
 	UnitCostKnown bool
 
-	InboundShippingUnitCostMinor int64
-	PackagingUnitCostMinor       int64
-	OtherUnitCostMinor           int64
-
 	SupplierCostDetails *ProfitabilitySupplierCostDetailsInput
 }
 
@@ -248,9 +244,6 @@ func (s *ProductProfitabilityService) BulkUpsert(items []ProfitabilityItemInput)
 			supplierCostRecordInput.LeadTimeDays = normalized.SupplierCostDetails.LeadTimeDays
 			supplierCostRecordInput.MinimumOrderQuantity = normalized.SupplierCostDetails.MinimumOrderQuantity
 		}
-		supplierCostRecordInput.InboundShippingUnitCostMinor = normalized.InboundShippingUnitCostMinor
-		supplierCostRecordInput.PackagingUnitCostMinor = normalized.PackagingUnitCostMinor
-		supplierCostRecordInput.OtherUnitCostMinor = normalized.OtherUnitCostMinor
 		supplierCostRecord, supplierCostRecordErr := normalizeProductSupplierCostRecordSnapshotInput(supplierCostRecordInput)
 		if supplierCostRecordErr != nil {
 			issues = append(issues, ProfitabilityItemIssue{
@@ -324,37 +317,28 @@ func normalizeProfitabilityItem(input ProfitabilityItemInput) (ProfitabilityItem
 
 func calculateProfitabilityItem(input ProfitabilityItemInput) (suppliercostdomain.ProfitCalculationResult, error) {
 	return suppliercostdomain.CalculateProfit(suppliercostdomain.ProfitCalculationInput{
-		ProductCode:                  input.ProductCode,
-		ProductName:                  input.ProductName,
-		SellingCurrency:              input.SellingCurrency,
-		CostCurrency:                 input.CostCurrency,
-		ListPriceMinor:               input.ListPriceMinor,
-		UnitCostMinor:                input.UnitCostMinor,
-		InboundShippingUnitCostMinor: input.InboundShippingUnitCostMinor,
-		PackagingUnitCostMinor:       input.PackagingUnitCostMinor,
-		OtherUnitCostMinor:           input.OtherUnitCostMinor,
+		ProductCode:     input.ProductCode,
+		ProductName:     input.ProductName,
+		SellingCurrency: input.SellingCurrency,
+		CostCurrency:    input.CostCurrency,
+		ListPriceMinor:  input.ListPriceMinor,
+		UnitCostMinor:   input.UnitCostMinor,
 	})
 }
 
 func profitCalculationRecord(result suppliercostdomain.ProfitCalculationResult) suppliercostdomain.ProductProfitCalculation {
 	record := suppliercostdomain.ProductProfitCalculation{
-		ProductCode:                  result.ProductCode,
-		ProductName:                  result.ProductName,
-		Currency:                     result.Currency,
-		ListPriceMinor:               result.ListPriceMinor,
-		EffectiveSellingPriceMinor:   result.EffectiveSellingPriceMinor,
-		InboundShippingUnitCostMinor: result.InboundShippingUnitCostMinor,
-		PackagingUnitCostMinor:       result.PackagingUnitCostMinor,
-		OtherUnitCostMinor:           result.OtherUnitCostMinor,
-		CalculationStatus:            result.Status,
-		FormulaVersion:               result.FormulaVersion,
-		CalculatedAt:                 time.Now().UTC(),
+		ProductCode:                result.ProductCode,
+		ProductName:                result.ProductName,
+		Currency:                   result.Currency,
+		ListPriceMinor:             result.ListPriceMinor,
+		EffectiveSellingPriceMinor: result.EffectiveSellingPriceMinor,
+		CalculationStatus:          result.Status,
+		FormulaVersion:             result.FormulaVersion,
+		CalculatedAt:               time.Now().UTC(),
 	}
 	if result.UnitCostMinor != nil {
 		record.UnitCostMinor = *result.UnitCostMinor
-	}
-	if result.LandedCostMinor != nil {
-		record.LandedCostMinor = *result.LandedCostMinor
 	}
 	if result.GrossProfitMinor != nil {
 		record.GrossProfitMinor = *result.GrossProfitMinor
@@ -377,7 +361,7 @@ func profitabilityStatusReason(status string) string {
 	case suppliercostdomain.ProfitStatusInvalidSelling:
 		return "effective selling price must be positive"
 	case suppliercostdomain.ProfitStatusInvalidCost:
-		return "unit supplier cost and additional costs must be valid and non-negative"
+		return "complete SKU unit cost must be valid and non-negative"
 	default:
 		return "profitability calculation is not ready"
 	}

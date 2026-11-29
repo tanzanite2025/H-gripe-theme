@@ -19,9 +19,6 @@ export interface ProductSupplierCostProfitDraft {
   supplierEmail: string
   leadTimeDays: number
   minimumOrderQuantity: number
-  inboundShippingUnitCostMinor: number
-  packagingUnitCostMinor: number
-  otherUnitCostMinor: number
 }
 
 interface DraftSaveResult {
@@ -77,9 +74,6 @@ const createEmptyDraft = (
   supplierEmail: '',
   leadTimeDays: 0,
   minimumOrderQuantity: 1,
-  inboundShippingUnitCostMinor: 0,
-  packagingUnitCostMinor: 0,
-  otherUnitCostMinor: 0,
 })
 
 const errorMessage = (error: unknown, fallback: string): string => {
@@ -208,9 +202,6 @@ export const useProductSupplierCostProfitDraft = () => {
         supplierEmail: record.supplier_email || '',
         leadTimeDays: Number(record.lead_time_days || 0),
         minimumOrderQuantity: Math.max(1, Number(record.minimum_order_quantity || 1)),
-        inboundShippingUnitCostMinor: Number(record.inbound_shipping_unit_cost_minor || 0),
-        packagingUnitCostMinor: Number(record.packaging_unit_cost_minor || 0),
-        otherUnitCostMinor: Number(record.other_unit_cost_minor || 0),
       })
       draftsByKey[record.product_code] = draft
     })
@@ -228,9 +219,6 @@ export const useProductSupplierCostProfitDraft = () => {
       draft.productCode = record.product_code
       draft.productName = record.product_name
       draft.currency = normalizeCurrency(record.currency)
-      draft.inboundShippingUnitCostMinor = Number(record.inbound_shipping_unit_cost_minor || 0)
-      draft.packagingUnitCostMinor = Number(record.packaging_unit_cost_minor || 0)
-      draft.otherUnitCostMinor = Number(record.other_unit_cost_minor || 0)
       draftsByKey[record.product_code] = draft
     })
   }
@@ -290,9 +278,6 @@ export const useProductSupplierCostProfitDraft = () => {
             ? Number(draft.unitCostMinor)
             : null,
           unit_cost_known: draft.unitCostKnown && draft.unitCostMinor != null,
-          inbound_shipping_unit_cost_minor: Number(draft.inboundShippingUnitCostMinor || 0),
-          packaging_unit_cost_minor: Number(draft.packagingUnitCostMinor || 0),
-          other_unit_cost_minor: Number(draft.otherUnitCostMinor || 0),
         }
         if (hasSupplierCostInput(draft)) item.supplier_cost_details = toSupplierCostDetailsPayload(draft)
         return item

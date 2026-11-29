@@ -185,7 +185,7 @@
 			<div v-else class="flex flex-col gap-0">
 				<div class="site-header-mobile-surface -mx-4 -mt-2 flex flex-col px-4 pt-2 pb-0">
 
-				<!-- 第一行：左侧 Shop、Tools、Guides 图标，居中 Logo，右侧搜索与语言。 -->
+				<!-- 第一行：左侧 Shop、Guides 图标，居中 Logo，右侧搜索与语言；Tools 由移动端底栏提供。 -->
 				<div ref="mobileTopbarRef" class="site-header-mobile-topbar grid grid-cols-3 items-center px-1">
 					<div class="site-header-mobile-shop-slot flex items-center justify-start">
 						<button
@@ -203,23 +203,6 @@
 							@click.prevent.stop="toggleMegaNav(mobileShopSection.id)"
 						>
 							<Icon name="lucide:shopping-bag" class="h-5 w-5" aria-hidden="true" />
-						</button>
-						<button
-							v-if="mobileToolsSection"
-							type="button"
-							class="site-header-mobile-tools-trigger"
-							:class="{ 'site-header-mobile-tools-trigger--active': currentMegaNavId === mobileToolsSection.id }"
-							:aria-controls="megaPanelId"
-							:aria-expanded="activeMegaNavId === mobileToolsSection.id"
-							aria-haspopup="dialog"
-							:aria-label="mobileToolsLabel"
-							:title="mobileToolsLabel"
-							@pointerenter="warmPrimaryNavigationSectionOnIntent(mobileToolsSection.id)"
-							@focus="warmPrimaryNavigationSectionOnIntent(mobileToolsSection.id)"
-							@click.prevent.stop="toggleMegaNav(mobileToolsSection.id)"
-							@keydown.down.prevent="openMegaNav(mobileToolsSection.id)"
-						>
-							<Icon name="lucide:wrench" class="h-5 w-5" aria-hidden="true" />
 						</button>
 						<button
 							v-if="mobileGuidesSection"
@@ -529,6 +512,7 @@ import { useI18n, useLocalePath, useRequestHeaders, useRoute, useRouter, useStat
 import { useSiteSettings } from '~/composables/usePublicSettings'
 import { useOverlayBackStack, type OverlayCloseReason } from '~/composables/useOverlayBackStack'
 import { usePagesSearchOverlayState } from '~/composables/usePagesSearchOverlayState'
+import { usePrimaryMegaNavState } from '~/composables/usePrimaryMegaNavState'
 import GlobalContentNavigationTransitionOverlay from '~/components/GlobalContentNavigationTransitionOverlay.vue'
 import HeaderMegaMenu from '~/components/HeaderMegaMenu.vue'
 import { preloadHeaderPrimaryNavigationShopComponents } from '~/utils/headerPrimaryNavigationShopComponentPreloading'
@@ -559,6 +543,12 @@ import {
 import { pageMessageNamespaces, usePageMessages } from '~/composables/usePageMessages'
 import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
 import localeManifest from '~/i18n/locales.manifest'
+import {
+  SITE_HEADER_TOGGLE_MEGA_NAV_EVENT,
+  SITE_HEADER_WARM_MEGA_NAV_EVENT,
+  isPrimaryMegaNavSectionId,
+  type SiteHeaderMegaNavigationEventDetail,
+} from '~/utils/siteHeaderMegaNavigationEvents'
 
 // Header brand logo is controlled only by the public site settings API.
 const { siteSettings } = useSiteSettings()
@@ -603,9 +593,8 @@ let primaryNavigationResourcesDisposed = false
 let headerClientNavigationInitialized = false
 
 const megaPanelId = 'header-primary-mega-menu'
-const activeMegaNavId = ref<PrimaryMegaNavId | null>(null)
+const { activePrimaryMegaNavSectionId: activeMegaNavId } = usePrimaryMegaNavState()
 const mobileShopSection = primaryMegaNavSections.find((section) => section.id === 'products') || null
-const mobileToolsSection = primaryMegaNavSections.find((section) => section.id === 'tools') || null
 const mobileGuidesSection = primaryMegaNavSections.find((section) => section.id === 'guides') || null
 const mobileSecondaryNavSections = primaryMegaNavSections.filter((section) => (
   section.id !== 'products' && section.id !== 'tools' && section.id !== 'guides'
@@ -646,12 +635,6 @@ const mobileShopLabel = computed(() => (
     : 'Shop'
 ))
 
-const mobileToolsLabel = computed(() => (
-  mobileToolsSection
-    ? t(mobileToolsSection.labelKey, mobileToolsSection.labelFallback) as string
-    : 'Tools'
-))
-
 const mobileGuidesLabel = computed(() => (
   mobileGuidesSection
     ? t(mobileGuidesSection.labelKey, mobileGuidesSection.labelFallback) as string
@@ -674,6 +657,21 @@ const toggleMegaNav = (id: PrimaryMegaNavId) => {
   }
 
   openMegaNav(id)
+}
+
+const getSiteHeaderMegaNavigationSectionIdFromEvent = (event: Event): PrimaryMegaNavId | null => {
+  const detail = (event as CustomEvent<SiteHeaderMegaNavigationEventDetail>).detail
+  return isPrimaryMegaNavSectionId(detail?.sectionId) ? detail.sectionId : null
+}
+
+const handleExternalSiteHeaderMegaNavigationWarmEvent = (event: Event) => {
+  const sectionId = getSiteHeaderMegaNavigationSectionIdFromEvent(event)
+  if (sectionId) warmPrimaryNavigationSectionOnIntent(sectionId)
+}
+
+const handleExternalSiteHeaderMegaNavigationToggleEvent = (event: Event) => {
+  const sectionId = getSiteHeaderMegaNavigationSectionIdFromEvent(event)
+  if (sectionId) toggleMegaNav(sectionId)
 }
 
 const updateHeaderOffset = () => {
@@ -2142,6 +2140,8 @@ function initializeHydratedHeaderClientNavigation(): void {
   document.addEventListener('pointerdown', handlePointerDownOutside, true)
   document.addEventListener('click', handleClickOutside, true)
   document.addEventListener('keydown', handleHeaderKeydown)
+  window.addEventListener(SITE_HEADER_WARM_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationWarmEvent)
+  window.addEventListener(SITE_HEADER_TOGGLE_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationToggleEvent)
   syncHeaderViewportMode()
   window.addEventListener('resize', syncHeaderViewportMode)
   window.addEventListener('resize', handleLanguageDropdownViewportChange)
@@ -2174,6 +2174,8 @@ onBeforeUnmount(() => {
     window.removeEventListener('resize', handleLanguageDropdownViewportChange)
     window.removeEventListener('scroll', handleLanguageDropdownViewportChange, true)
     window.removeEventListener('resize', throttledUpdateHeaderOffset)
+    window.removeEventListener(SITE_HEADER_WARM_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationWarmEvent)
+    window.removeEventListener(SITE_HEADER_TOGGLE_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationToggleEvent)
     if (headerMetricsFrame !== null) {
       window.cancelAnimationFrame(headerMetricsFrame)
       headerMetricsFrame = null
@@ -2818,7 +2820,6 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 .site-header-mobile-shop-trigger,
-.site-header-mobile-tools-trigger,
 .site-header-mobile-guides-trigger {
 	display: inline-flex;
 	width: var(--site-header-action-height, 2.25rem);
@@ -2840,9 +2841,6 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 .site-header-mobile-shop-trigger:hover,
 .site-header-mobile-shop-trigger:focus-visible,
 .site-header-mobile-shop-trigger[aria-expanded='true'],
-.site-header-mobile-tools-trigger:hover,
-.site-header-mobile-tools-trigger:focus-visible,
-.site-header-mobile-tools-trigger[aria-expanded='true'],
 .site-header-mobile-guides-trigger:hover,
 .site-header-mobile-guides-trigger:focus-visible,
 .site-header-mobile-guides-trigger[aria-expanded='true'] {
@@ -2852,14 +2850,12 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 .site-header-mobile-shop-trigger:focus-visible,
-.site-header-mobile-tools-trigger:focus-visible,
 .site-header-mobile-guides-trigger:focus-visible {
 	outline: 1px solid rgb(16 185 129 / 0.55);
 	outline-offset: 0.12rem;
 }
 
 .site-header-mobile-shop-trigger--active,
-.site-header-mobile-tools-trigger--active,
 .site-header-mobile-guides-trigger--active {
 	color: #059669;
 }

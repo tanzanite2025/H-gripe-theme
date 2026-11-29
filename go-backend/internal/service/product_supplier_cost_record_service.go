@@ -33,17 +33,14 @@ type ProductSupplierCostRecordListInput struct {
 }
 
 type ProductSupplierCostRecordDetailsInput struct {
-	UnitCostMinor                *int64
-	Currency                     string
-	SupplierName                 string
-	SupplierContactName          string
-	SupplierPhone                string
-	SupplierEmail                string
-	LeadTimeDays                 int
-	MinimumOrderQuantity         int
-	InboundShippingUnitCostMinor int64
-	PackagingUnitCostMinor       int64
-	OtherUnitCostMinor           int64
+	UnitCostMinor        *int64
+	Currency             string
+	SupplierName         string
+	SupplierContactName  string
+	SupplierPhone        string
+	SupplierEmail        string
+	LeadTimeDays         int
+	MinimumOrderQuantity int
 }
 
 type ProductSupplierCostRecordCreateInput struct {
@@ -258,18 +255,15 @@ func normalizeProductSupplierCostRecordFromInput(
 	input ProductSupplierCostRecordDetailsInput,
 ) (*suppliercostdomain.ProductSupplierCostRecord, error) {
 	record := &suppliercostdomain.ProductSupplierCostRecord{
-		ProductCode:                  strings.TrimSpace(productCode),
-		ProductName:                  strings.TrimSpace(productName),
-		Currency:                     strings.TrimSpace(input.Currency),
-		SupplierName:                 strings.TrimSpace(input.SupplierName),
-		SupplierContactName:          strings.TrimSpace(input.SupplierContactName),
-		SupplierPhone:                strings.TrimSpace(input.SupplierPhone),
-		SupplierEmail:                strings.TrimSpace(input.SupplierEmail),
-		LeadTimeDays:                 input.LeadTimeDays,
-		MinimumOrderQuantity:         input.MinimumOrderQuantity,
-		InboundShippingUnitCostMinor: input.InboundShippingUnitCostMinor,
-		PackagingUnitCostMinor:       input.PackagingUnitCostMinor,
-		OtherUnitCostMinor:           input.OtherUnitCostMinor,
+		ProductCode:          strings.TrimSpace(productCode),
+		ProductName:          strings.TrimSpace(productName),
+		Currency:             strings.TrimSpace(input.Currency),
+		SupplierName:         strings.TrimSpace(input.SupplierName),
+		SupplierContactName:  strings.TrimSpace(input.SupplierContactName),
+		SupplierPhone:        strings.TrimSpace(input.SupplierPhone),
+		SupplierEmail:        strings.TrimSpace(input.SupplierEmail),
+		LeadTimeDays:         input.LeadTimeDays,
+		MinimumOrderQuantity: input.MinimumOrderQuantity,
 	}
 	if record.Currency == "" {
 		record.Currency = suppliercostdomain.DefaultCurrency
@@ -295,19 +289,8 @@ func normalizeProductSupplierCostRecordFromInput(
 	}
 	record.UnitCostMinor = *input.UnitCostMinor
 
-	costs := []struct {
-		name  string
-		value int64
-	}{
-		{name: "unit_cost_minor", value: record.UnitCostMinor},
-		{name: "inbound_shipping_unit_cost_minor", value: record.InboundShippingUnitCostMinor},
-		{name: "packaging_unit_cost_minor", value: record.PackagingUnitCostMinor},
-		{name: "other_unit_cost_minor", value: record.OtherUnitCostMinor},
-	}
-	for _, cost := range costs {
-		if cost.value < 0 {
-			return nil, fmt.Errorf("%w: %s must be a non-negative minor amount", ErrProductSupplierCostRecordInvalid, cost.name)
-		}
+	if record.UnitCostMinor < 0 {
+		return nil, fmt.Errorf("%w: unit_cost_minor must be a non-negative minor amount", ErrProductSupplierCostRecordInvalid)
 	}
 	if record.LeadTimeDays < 0 || record.LeadTimeDays > 3650 {
 		return nil, fmt.Errorf("%w: lead_time_days must be between 0 and 3650", ErrProductSupplierCostRecordInvalid)
@@ -347,15 +330,12 @@ func (s *ProductSupplierCostRecordService) syncProfitabilitySnapshotInTx(tx *gor
 
 	unitCost := record.UnitCostMinor
 	result, err := suppliercostdomain.CalculateProfit(suppliercostdomain.ProfitCalculationInput{
-		ProductCode:                  record.ProductCode,
-		ProductName:                  record.ProductName,
-		SellingCurrency:              snapshot.Currency,
-		CostCurrency:                 record.Currency,
-		ListPriceMinor:               snapshot.ListPriceMinor,
-		UnitCostMinor:                &unitCost,
-		InboundShippingUnitCostMinor: record.InboundShippingUnitCostMinor,
-		PackagingUnitCostMinor:       record.PackagingUnitCostMinor,
-		OtherUnitCostMinor:           record.OtherUnitCostMinor,
+		ProductCode:     record.ProductCode,
+		ProductName:     record.ProductName,
+		SellingCurrency: snapshot.Currency,
+		CostCurrency:    record.Currency,
+		ListPriceMinor:  snapshot.ListPriceMinor,
+		UnitCostMinor:   &unitCost,
 	})
 	if err != nil {
 		return err

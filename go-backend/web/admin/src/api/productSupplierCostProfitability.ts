@@ -17,10 +17,6 @@ export interface ProfitabilityRecord {
   list_price_minor: number
   effective_selling_price_minor: number
   unit_cost_minor: number
-  inbound_shipping_unit_cost_minor: number
-  packaging_unit_cost_minor: number
-  other_unit_cost_minor: number
-  landed_cost_minor: number
   gross_profit_minor: number
   gross_margin_bps: number
   calculation_status: string
@@ -48,9 +44,6 @@ export interface ProfitabilityItemPayload {
   list_price_minor: number
   unit_cost_minor?: number | null
   unit_cost_known: boolean
-  inbound_shipping_unit_cost_minor: number
-  packaging_unit_cost_minor: number
-  other_unit_cost_minor: number
   supplier_cost_details?: ProfitabilitySupplierCostDetailsPayload
 }
 
@@ -65,10 +58,6 @@ export interface ProfitabilityPreviewResult {
   list_price_minor: number
   effective_selling_price_minor: number
   unit_cost_minor?: number
-  inbound_shipping_unit_cost_minor: number
-  packaging_unit_cost_minor: number
-  other_unit_cost_minor: number
-  landed_cost_minor?: number
   gross_profit_minor?: number
   gross_margin_bps?: number
   gross_margin_percent?: number
@@ -98,10 +87,6 @@ const readProfitabilityRecord = (value: unknown, endpoint: string): Profitabilit
   requireApiNumberField(record, 'list_price_minor', endpoint)
   requireApiNumberField(record, 'effective_selling_price_minor', endpoint)
   requireApiNumberField(record, 'unit_cost_minor', endpoint)
-  requireApiNumberField(record, 'inbound_shipping_unit_cost_minor', endpoint)
-  requireApiNumberField(record, 'packaging_unit_cost_minor', endpoint)
-  requireApiNumberField(record, 'other_unit_cost_minor', endpoint)
-  requireApiNumberField(record, 'landed_cost_minor', endpoint)
   requireApiNumberField(record, 'gross_profit_minor', endpoint)
   requireApiNumberField(record, 'gross_margin_bps', endpoint)
   requireApiStringField(record, 'calculation_status', endpoint)
@@ -122,9 +107,6 @@ const readPreviewResult = (value: unknown, endpoint: string): ProfitabilityPrevi
   requireApiStringField(result, 'formula_version', endpoint)
   requireApiNumberField(result, 'list_price_minor', endpoint)
   requireApiNumberField(result, 'effective_selling_price_minor', endpoint)
-  requireApiNumberField(result, 'inbound_shipping_unit_cost_minor', endpoint)
-  requireApiNumberField(result, 'packaging_unit_cost_minor', endpoint)
-  requireApiNumberField(result, 'other_unit_cost_minor', endpoint)
   return {
     ...result,
     warnings: readWarnings(result.warnings),

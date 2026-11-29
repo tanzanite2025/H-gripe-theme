@@ -15,39 +15,30 @@ import (
 	"gorm.io/gorm/logger"
 )
 
-func TestProductSupplierCostRecordServiceCreatePersistsExtraCostFieldsFromCatalogSKU(t *testing.T) {
+func TestProductSupplierCostRecordServiceCreatePersistsCompleteUnitCostFromCatalogSKU(t *testing.T) {
 	db := newProductSupplierCostRecordServiceTestDB(t)
 	service := newProductSupplierCostRecordServiceForTest(db)
 
 	record, err := service.Create(ProductSupplierCostRecordCreateInput{
 		SKU: "SKU-PROC-EXTRA",
 		ProductSupplierCostRecordDetailsInput: ProductSupplierCostRecordDetailsInput{
-			UnitCostMinor:                int64PointerForServiceTest(3000),
-			Currency:                     "USD",
-			SupplierName:                 "Supplier X",
-			SupplierContactName:          "Alice",
-			SupplierPhone:                "+1-555-001",
-			SupplierEmail:                "alice@example.com",
-			LeadTimeDays:                 12,
-			MinimumOrderQuantity:         8,
-			InboundShippingUnitCostMinor: 200,
-			PackagingUnitCostMinor:       400,
-			OtherUnitCostMinor:           500,
+			UnitCostMinor:        int64PointerForServiceTest(3000),
+			Currency:             "USD",
+			SupplierName:         "Supplier X",
+			SupplierContactName:  "Alice",
+			SupplierPhone:        "+1-555-001",
+			SupplierEmail:        "alice@example.com",
+			LeadTimeDays:         12,
+			MinimumOrderQuantity: 8,
 		},
 	})
 	require.NoError(t, err)
 	require.Equal(t, "SKU-PROC-EXTRA", record.ProductCode)
 	require.Equal(t, "Catalog extra item", record.ProductName)
-	require.Equal(t, int64(200), record.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(400), record.PackagingUnitCostMinor)
-	require.Equal(t, int64(500), record.OtherUnitCostMinor)
 
 	stored, err := repository.NewProductSupplierCostRecordRepository(db).FindByProductCode("SKU-PROC-EXTRA")
 	require.NoError(t, err)
 	require.Equal(t, record.ID, stored.ID)
-	require.Equal(t, int64(200), stored.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(400), stored.PackagingUnitCostMinor)
-	require.Equal(t, int64(500), stored.OtherUnitCostMinor)
 }
 
 func TestProductSupplierCostRecordServiceUpdateKeepsIndependentSnapshot(t *testing.T) {
@@ -68,26 +59,20 @@ func TestProductSupplierCostRecordServiceUpdateKeepsIndependentSnapshot(t *testi
 
 	updated, err := service.Update(record.ID, ProductSupplierCostRecordUpdateInput{
 		ProductSupplierCostRecordDetailsInput: ProductSupplierCostRecordDetailsInput{
-			UnitCostMinor:                int64PointerForServiceTest(2500),
-			Currency:                     "USD",
-			SupplierName:                 "Supplier B",
-			SupplierContactName:          "Bob",
-			SupplierPhone:                "+1-555-002",
-			SupplierEmail:                "bob@example.com",
-			LeadTimeDays:                 18,
-			MinimumOrderQuantity:         3,
-			InboundShippingUnitCostMinor: 100,
-			PackagingUnitCostMinor:       300,
-			OtherUnitCostMinor:           400,
+			UnitCostMinor:        int64PointerForServiceTest(2500),
+			Currency:             "USD",
+			SupplierName:         "Supplier B",
+			SupplierContactName:  "Bob",
+			SupplierPhone:        "+1-555-002",
+			SupplierEmail:        "bob@example.com",
+			LeadTimeDays:         18,
+			MinimumOrderQuantity: 3,
 		},
 	})
 	require.NoError(t, err)
 	require.Equal(t, "SKU-PROC-UPDATE", updated.ProductCode)
 	require.Equal(t, "Catalog update item", updated.ProductName)
 	require.Equal(t, "Supplier B", updated.SupplierName)
-	require.Equal(t, int64(100), updated.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(300), updated.PackagingUnitCostMinor)
-	require.Equal(t, int64(400), updated.OtherUnitCostMinor)
 
 	stored, err := repository.NewProductSupplierCostRecordRepository(db).FindByProductCode("SKU-PROC-UPDATE")
 	require.NoError(t, err)
@@ -108,7 +93,6 @@ func TestProductSupplierCostRecordServiceSyncsAndClearsProfitSnapshotBySKU(t *te
 		ListPriceMinor:             10000,
 		EffectiveSellingPriceMinor: 10000,
 		UnitCostMinor:              2000,
-		LandedCostMinor:            2000,
 		GrossProfitMinor:           8000,
 		GrossMarginBPS:             8000,
 		CalculationStatus:          suppliercostdomain.ProfitStatusReady,
@@ -120,14 +104,11 @@ func TestProductSupplierCostRecordServiceSyncsAndClearsProfitSnapshotBySKU(t *te
 	created, err := service.Create(ProductSupplierCostRecordCreateInput{
 		SKU: "SKU-PROC-SYNC",
 		ProductSupplierCostRecordDetailsInput: ProductSupplierCostRecordDetailsInput{
-			UnitCostMinor:                int64PointerForServiceTest(3000),
-			Currency:                     "USD",
-			SupplierName:                 "Supplier Sync",
-			LeadTimeDays:                 9,
-			MinimumOrderQuantity:         6,
-			InboundShippingUnitCostMinor: 100,
-			PackagingUnitCostMinor:       300,
-			OtherUnitCostMinor:           400,
+			UnitCostMinor:        int64PointerForServiceTest(3000),
+			Currency:             "USD",
+			SupplierName:         "Supplier Sync",
+			LeadTimeDays:         9,
+			MinimumOrderQuantity: 6,
 		},
 	})
 	require.NoError(t, err)
@@ -137,23 +118,16 @@ func TestProductSupplierCostRecordServiceSyncsAndClearsProfitSnapshotBySKU(t *te
 	require.NoError(t, err)
 	require.Equal(t, "Catalog sync item", profitRecord.ProductName)
 	require.Equal(t, int64(3000), profitRecord.UnitCostMinor)
-	require.Equal(t, int64(100), profitRecord.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(300), profitRecord.PackagingUnitCostMinor)
-	require.Equal(t, int64(400), profitRecord.OtherUnitCostMinor)
-	require.Equal(t, int64(3800), profitRecord.LandedCostMinor)
-	require.Equal(t, int64(6200), profitRecord.GrossProfitMinor)
+	require.Equal(t, int64(7000), profitRecord.GrossProfitMinor)
 	require.Equal(t, suppliercostdomain.ProfitStatusReady, profitRecord.CalculationStatus)
 
 	updated, err := service.Update(created.ID, ProductSupplierCostRecordUpdateInput{
 		ProductSupplierCostRecordDetailsInput: ProductSupplierCostRecordDetailsInput{
-			UnitCostMinor:                int64PointerForServiceTest(3500),
-			Currency:                     "USD",
-			SupplierName:                 "Supplier Sync 2",
-			LeadTimeDays:                 11,
-			MinimumOrderQuantity:         6,
-			InboundShippingUnitCostMinor: 500,
-			PackagingUnitCostMinor:       700,
-			OtherUnitCostMinor:           800,
+			UnitCostMinor:        int64PointerForServiceTest(3500),
+			Currency:             "USD",
+			SupplierName:         "Supplier Sync 2",
+			LeadTimeDays:         11,
+			MinimumOrderQuantity: 6,
 		},
 	})
 	require.NoError(t, err)
@@ -163,10 +137,7 @@ func TestProductSupplierCostRecordServiceSyncsAndClearsProfitSnapshotBySKU(t *te
 	require.NoError(t, err)
 	require.Equal(t, "Catalog sync item", profitRecord.ProductName)
 	require.Equal(t, int64(3500), profitRecord.UnitCostMinor)
-	require.Equal(t, int64(500), profitRecord.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(700), profitRecord.PackagingUnitCostMinor)
-	require.Equal(t, int64(800), profitRecord.OtherUnitCostMinor)
-	require.Equal(t, int64(4500), profitRecord.GrossProfitMinor)
+	require.Equal(t, int64(6500), profitRecord.GrossProfitMinor)
 
 	require.NoError(t, service.Delete(updated.ID))
 

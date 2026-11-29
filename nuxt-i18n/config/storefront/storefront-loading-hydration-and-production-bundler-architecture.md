@@ -112,19 +112,19 @@ PageSpeed / Lighthouse 与搜索引擎抓取没有统一的“10 秒结束”时
 
 同次验证通过调度与挂起请求／语言任务代次回归、面包屑与页脚翻译回归、脚本与 Vue 类型检查、生产构建的账户／支付静态依赖边界、关键 CSS、HTML cache 和首页 SSR 检查；首页仍有 9 个非空延迟区块，17 项延迟资源不进入 modulepreload／prefetch。浏览器脚本与记录保存在被 Git 忽略的 `nuxt-i18n/output/playwright/`：`verify-production-primary-navigation-immediate-shell-loading-failure-retry-and-warmup-deadline.js`、`verify-production-header-inner-page-hydration-stalled-translations-shop-anchors-and-slow-api-recovery.js`、`verify-production-header-warmup-deadline-while-page-translation-keeps-root-suspense-pending.js`，对应最新记录为 `primary-navigation-production-browser-verification-after-hidden-issues-fix.log`、`primary-navigation-hidden-issues-production-browser-verification.log`、`primary-navigation-root-suspense-independent-warmup-deadline-verification.log`。确定性回归通过 `npm run test:primary-navigation-resource-warmup` 执行。
 
-### 移动端底部菜单：上沿居中箭头、完整图标行、首次操作才下载
+### 移动端底部菜单：上沿居中箭头、完整图标行、移动端按明确操作下载
 
-2026-11-17 调整底部入口与展开／收起布局，加载责任仍由 `GradientDockMenuDeferred` 管理，独立于上述顶部菜单的后台预热。不能因为调整开关或尺寸而把业务组件改成静态导入、定时下载或提前挂载。
+2026-11-17 调整底部入口与展开／收起布局，加载责任仍由 `GradientDockMenuDeferred` 管理，独立于上述顶部菜单的后台预热。不能因为调整开关或尺寸而把业务组件改成静态导入、定时下载或提前挂载。2026-11-29 起，手机端点击手柄、QuickBuy 入口事件仍按需激活；滚动触发则要求最近 1.5 秒内的可信向下输入（正向滚轮、手指／指针向上移动至少 8 px，或向下滚动键），再向下滚动到约 96 px 并停止约 220 ms。任意点击不再等同于滚动意图；合成事件、程序滚动、滚动恢复和锚点跳转不会单独触发下载。这不是计时预热，首屏闲置仍不下载。
 
 | 状态与操作 | 当前契约 |
 | --- | --- |
-| 首屏收起态 | 手机底部中央显示 96 × 32 px 的向上双箭头按钮，使用入口组件自身的内联 SVG 和 CSS；底部为 8 px 加安全区。业务菜单和快购组件仍不因入口可见而下载。 |
-| 第一次点击 | 复用原有动态 import Promise，下载并挂载业务菜单。箭头移动至操作栏上沿中央并朝下，提供收起入口；展开态呈现与底栏连续的一体凸起，使用相同底色，底边无分隔线、无独立胶囊阴影，悬停也不变成另一块绿色背景。2026-11-18 将凸起两侧与底栏的连接处改为 16 px 反向圆角，用内联 SVG 绘制连续轮廓；装饰左右各延伸 16 px，不挤占按钮、图标或金额区域，不产生额外图片请求。不添加遮罩。全局 `quickbuy:open-entry` 仍通过原有激活入口转交快购请求。 |
-| 移动端展开布局 | 小于 768 px 时底栏为视口宽度减 4 px，左右各留 2 px，解除桌面 500 px 上限并贴底。图标行高 72 px 加底部安全区；箭头独占行上方的 32 px，不占用图标列或金额宽度。用户中心、聊天和快购保持纯图标，只保留购物车金额及数量等业务文本。 |
+| 首屏收起态 | 手机底部显示与展开态同底色、同上沿圆角、同边框和阴影的压缩底栏：左右各留 2 px，主体高 40 px，底部延伸至安全区；只显示中央向上双箭头，不显示业务图标和金额。入口使用自身内联 SVG 和 CSS；业务菜单和快购组件仍不因入口可见而下载。首次点击下载完成后的收起态复用同一外观。 |
+| 第一次明确操作 | 点击箭头、手机端在最近 1.5 秒内的可信向下滚动手势后向下滚动到约 96 px 并停止约 220 ms，或全局 `quickbuy:open-entry` 均复用原有动态 import Promise，下载并挂载业务菜单。向下手势是正向滚轮、手指／指针向上移动至少 8 px 或向下滚动键；点击、向上滚动和合成事件不产生滚动意图。程序滚动、滚动恢复和锚点跳转不会单独触发下载。箭头移动至操作栏上沿中央并朝下，提供收起入口；展开态呈现与底栏连续的一体凸起，使用相同底色，底边无分隔线、无独立胶囊阴影，悬停也不变成另一块绿色背景。滚动触发只在手机视口生效，并在组件卸载时清理监听和定时器。2026-11-18 将凸起两侧与底栏的连接处改为 16 px 反向圆角，用内联 SVG 绘制连续轮廓；装饰左右各延伸 16 px，不挤占按钮、图标或金额区域，不产生额外图片请求。不添加遮罩。全局 `quickbuy:open-entry` 仍通过原有激活入口转交快购请求。 |
+| 移动端展开布局 | 小于 768 px 时底栏为视口宽度减 4 px，左右各留 2 px，解除桌面 500 px 上限并贴底。图标行高 72 px 加底部安全区；箭头独占行上方的 32 px，不占用图标列或金额宽度。用户中心、Tools 和快购保持纯图标，只保留购物车金额及数量等业务文本。 |
 | 金额区比例 | 恢复原金额白色胶囊，图标入口与金额列使用 `1fr : 1.85fr`，金额列最小 146.4 px；保留原货币图标 20 px、金额字号 16.8 px、数量徽标 30 px，不能为容纳开关擅自缩小。360 px 及以下恢复原 `1fr : 1.9fr`、金额列最小 138.4 px，使用 18.4 px 货币图标、16 px 金额和 28 px 徽标；长金额仍按原规则省略。 |
 | 可访问名称 | 账户图标使用“用户中心”，全部 20 种语言同步对应词条。图标无需增加可见说明文字；箭头同步 `aria-expanded`，展开时关联操作栏。 |
 | 继续操作与收起 | 点击正文和其他入口后保留横栏，用户可以继续操作页面；点击向下箭头或按 Esc 收起。上层可见弹层优先处理自己的 Esc。收起只隐藏横栏、保留已加载实例，再次展开复用已下载模块。 |
-| 桌面与快购边界 | 桌面保留原居中箭头入口及展开后的底栏。快购组件、弹层与数据的加载时机保持原链路，手机按钮也保持原样式；用户中心、购物车和聊天继续执行原操作。 |
+| 桌面与快购边界 | 桌面端在客户端挂载后立即复用同一个动态 import Promise 并显示完整底栏，不显示仅为手机准备的箭头入口；移动端继续按首次明确操作延迟下载。快购组件、弹层与数据的加载时机保持原链路，手机按钮也保持原样式；用户中心、Tools、购物车继续执行各自原操作，聊天由独立侧边入口负责。 |
 
 这些约束保护现有首屏下载边界，不表示实测 LCP 或线上 PageSpeed 分数完全不变；不能用“爬虫已结束”作为提前下载底部业务模块的依据。
 
@@ -133,6 +133,16 @@ PageSpeed / Lighthouse 与搜索引擎抓取没有统一的“10 秒结束”时
 2026-11-18 的反向圆角调整另外通过开发浏览器的 320、390、767 px 显示、悬停、收起／展开与切至桌面检查：图标行仍高 72 px，金额区宽度及字号不变，左右装饰共延伸 32 px，未产生横向溢出，桌面不显示该装饰。本次仅修改入口的内联 SVG 与样式，没有重新运行上述完整生产验证或线上性能测量。
 
 同次验证通过 Vue 类型、生产构建、关键 CSS、HTML cache 与首页 SSR 检查；entry 与页头关键 CSS 仍合计 6.55 KiB gzip，首页仍为 9 个非空延迟区块、17 项延迟资源不进入 modulepreload／prefetch。浏览器使用手机 UA／触摸仿真，本地缺失媒体通过图片夹具隔离，未重测线上 PageSpeed。脚本和最终记录位于被忽略的 `output/playwright/verify-production-mobile-bottom-dock-centered-arrow-full-width-icon-row-cart-sizing-and-unchanged-intent-loading.js` 与 `output/playwright/mobile-bottom-dock-integrated-center-arrow-production-browser-verification.log`。
+
+2026-11-29 将手机收起态改为与展开态共用底栏表面样式的压缩外观，轻量入口与已下载菜单收起后的外观保持一致。生产构建、关键 CSS、生产产物和首页 SSR 检查通过；本地浏览器在 320、390、767 px 验证收起栏高 40 px、左右各 2 px、箭头居中且无横向溢出，展开图标行仍高 72 px。手机首页闲置 17 秒后仍未请求底栏业务 JS/CSS，且没有对应 preload；首次点击后 JS/CSS 各请求一次，收起再展开仍复用该模块。滚动意图回归还确认：真实意图后的向下滚动会展开并只请求一次，未产生真实意图的程序滚动及向上回滚不会展开或下载。桌面端客户端挂载后自动请求并显示完整底栏，桌面不显示箭头入口。此次没有测量线上 LCP 或 PageSpeed；本地首页 API 返回 502，浏览器验收仅覆盖底栏布局和请求时序。
+
+### 聊天侧边入口与 Tools 底栏入口：桌面／移动边界
+
+2026-11-29 新增契约见 [`storefront-chat-side-handle-and-mobile-tools-loading-contract.md`](./storefront-chat-side-handle-and-mobile-tools-loading-contract.md)。聊天关闭时由全局轻量 `StorefrontChatEntryHandle` 提供入口；它只包含内联 SVG、CSS 和聊天状态调用，聊天模块仍由 `currentConversation` 变化后的动态 import 加载。聊天打开后独立入口隐藏，`WhatsAppChatModal` 内部现有手柄继续只负责展开／收起；聊天关闭时入口重新出现。
+
+底部菜单不再渲染 Chat 按钮或同步读取聊天存储。原位置改为 Tools：移动端移除顶部第一行 Tools 图标，底栏通过 `SiteHeader` 的共享 Mega Menu 状态和事件打开同一个 Tools 面板；桌面端顶部 Tools 主导航保留。Tools 的焦点／指针预热和点击切换继续调用原有导航资源链，底栏不得复制 `HeaderMegaMenu`。
+
+独立聊天入口的未读数量沿用原约 5 秒延迟统计，但聊天存储模块通过动态 import 加载，不能回到手机首屏同步依赖。新入口和 Tools 按钮都不能改变 `GradientDockMenuDeferred` 的桌面立即加载、移动端明确操作加载、同一动态 import Promise 和 SSR/LCP 边界。
 
 ### 异步 loader 与 hydration 的先后顺序
 

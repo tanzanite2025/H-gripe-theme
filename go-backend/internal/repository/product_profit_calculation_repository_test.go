@@ -17,32 +17,24 @@ func TestProductProfitCalculationRepositoryBulkUpsertUsesProductCodeAsStableKey(
 	repo := NewProductProfitCalculationRepository(db)
 
 	first := suppliercostdomain.ProductProfitCalculation{
-		ProductCode:                  " SKU-001 ",
-		ProductName:                  "Initial name",
-		Currency:                     "usd",
-		ListPriceMinor:               10000,
-		EffectiveSellingPriceMinor:   9000,
-		UnitCostMinor:                5000,
-		InboundShippingUnitCostMinor: 200,
-		PackagingUnitCostMinor:       50,
-		OtherUnitCostMinor:           25,
-		LandedCostMinor:              5000,
-		GrossProfitMinor:             4000,
-		GrossMarginBPS:               4444,
-		CalculationStatus:            suppliercostdomain.ProfitStatusReady,
-		FormulaVersion:               suppliercostdomain.ProfitFormulaVersion,
-		WarningsData:                 datatypes.JSON([]byte(`[]`)),
-		CalculatedAt:                 time.Now().UTC(),
+		ProductCode:                " SKU-001 ",
+		ProductName:                "Initial name",
+		Currency:                   "usd",
+		ListPriceMinor:             10000,
+		EffectiveSellingPriceMinor: 9000,
+		UnitCostMinor:              5000,
+		GrossProfitMinor:           4000,
+		GrossMarginBPS:             4444,
+		CalculationStatus:          suppliercostdomain.ProfitStatusReady,
+		FormulaVersion:             suppliercostdomain.ProfitFormulaVersion,
+		WarningsData:               datatypes.JSON([]byte(`[]`)),
+		CalculatedAt:               time.Now().UTC(),
 	}
 	require.NoError(t, repo.BulkUpsert([]suppliercostdomain.ProductProfitCalculation{first}))
 
 	updated := first
 	updated.ProductName = "Updated name"
 	updated.UnitCostMinor = 6000
-	updated.InboundShippingUnitCostMinor = 400
-	updated.PackagingUnitCostMinor = 200
-	updated.OtherUnitCostMinor = 100
-	updated.LandedCostMinor = 7000
 	updated.GrossProfitMinor = 2000
 	updated.GrossMarginBPS = 3333
 	updated.CalculatedAt = time.Now().UTC().Add(time.Minute)
@@ -59,10 +51,6 @@ func TestProductProfitCalculationRepositoryBulkUpsertUsesProductCodeAsStableKey(
 	require.Equal(t, "SKU-001", record.ProductCode)
 	require.Equal(t, "Updated name", record.ProductName)
 	require.Equal(t, int64(6000), record.UnitCostMinor)
-	require.Equal(t, int64(400), record.InboundShippingUnitCostMinor)
-	require.Equal(t, int64(200), record.PackagingUnitCostMinor)
-	require.Equal(t, int64(100), record.OtherUnitCostMinor)
-	require.Equal(t, int64(7000), record.LandedCostMinor)
 	require.Equal(t, int64(2000), record.GrossProfitMinor)
 	require.Equal(t, "USD", record.Currency)
 
@@ -83,7 +71,6 @@ func TestProductProfitCalculationRepositoryDoesNotRequireCatalogTables(t *testin
 		ListPriceMinor:             1000,
 		EffectiveSellingPriceMinor: 1000,
 		UnitCostMinor:              500,
-		LandedCostMinor:            500,
 		GrossProfitMinor:           500,
 		GrossMarginBPS:             5000,
 		CalculationStatus:          suppliercostdomain.ProfitStatusReady,
@@ -110,7 +97,6 @@ func TestProductProfitCalculationRepositoryReplaceCurrentSnapshotsClearsUnknownC
 		ListPriceMinor:             10000,
 		EffectiveSellingPriceMinor: 10000,
 		UnitCostMinor:              4000,
-		LandedCostMinor:            4000,
 		GrossProfitMinor:           6000,
 		GrossMarginBPS:             6000,
 		CalculationStatus:          suppliercostdomain.ProfitStatusReady,

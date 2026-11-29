@@ -2,7 +2,7 @@
   <div class="space-y-4">
     <AdminPageHeader
       title="商品成本"
-      description="独立维护 SKU 的单位成本价、供应商资料、到货周期、起订量和附加成本，不写入商品目录。"
+      description="独立维护 SKU 单位成本、供应商资料、到货周期和起订量，不写入商品目录。包装和其他费用由你自行计入单位成本，运费不单独计入毛利。"
     >
       <template #actions>
         <Button v-if="canCreate" @click="openCreate">
@@ -46,13 +46,12 @@
     </AdminFilterPanel>
 
     <AdminTablePanel :loading="loading">
-      <Table class="min-w-[1120px]">
+      <Table class="min-w-[960px]">
         <TableHeader>
           <TableRow>
             <TableHead class="w-64">产品</TableHead>
             <TableHead class="w-52">来源与联系人</TableHead>
             <TableHead class="w-40">单位成本价</TableHead>
-            <TableHead class="w-40">附加成本</TableHead>
             <TableHead class="w-28">到货周期</TableHead>
             <TableHead class="w-28">起订量</TableHead>
             <TableHead class="w-36">更新于</TableHead>
@@ -60,7 +59,7 @@
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableEmpty v-if="records.length === 0" :colspan="8">
+          <TableEmpty v-if="records.length === 0" :colspan="7">
             <div class="flex flex-col items-center text-muted-foreground">
               <ClipboardList class="mb-2 size-7 opacity-55" />
               <span class="text-xs">暂无商品成本资料</span>
@@ -89,13 +88,6 @@
               <span class="font-mono text-xs font-black tabular-nums">
                 {{ formatMinorMoney(record.unit_cost_minor, record.currency) }}
               </span>
-            </TableCell>
-            <TableCell class="font-mono text-[10px] text-muted-foreground">
-              <div class="space-y-0.5">
-                <p>运费 {{ formatMinorMoney(record.inbound_shipping_unit_cost_minor, record.currency) }}</p>
-                <p>包装 {{ formatMinorMoney(record.packaging_unit_cost_minor, record.currency) }}</p>
-                <p>其他 {{ formatMinorMoney(record.other_unit_cost_minor, record.currency) }}</p>
-              </div>
             </TableCell>
             <TableCell class="font-mono text-xs font-bold tabular-nums">
               {{ record.lead_time_days > 0 ? `${record.lead_time_days} 天` : '待确认' }}
@@ -224,7 +216,7 @@
               <p class="mt-1 text-[10px] text-muted-foreground">单位成本价与供应商资料只在这个独立附加域中维护。</p>
             </div>
             <div class="grid gap-3 md:grid-cols-2">
-              <AdminFormField label="单位成本价" required>
+              <AdminFormField label="SKU 单位成本" required description="包装和其他费用请自行计入此成本；运费不单独计入毛利。">
                 <Input v-model="form.unit_cost_major" :disabled="saving" type="number" min="0" step="0.01" />
               </AdminFormField>
               <AdminFormField label="币种">
@@ -277,17 +269,6 @@
               </AdminFormField>
               <AdminFormField label="起订量">
                 <Input v-model="form.minimum_order_quantity" :disabled="saving" type="number" min="1" step="1" />
-              </AdminFormField>
-            </div>
-            <div class="grid gap-3 border-t border-border/60 pt-3 md:grid-cols-3">
-              <AdminFormField label="入库运费 / 件">
-                <Input v-model="form.inbound_shipping_unit_cost_major" :disabled="saving" type="number" min="0" step="0.01" />
-              </AdminFormField>
-              <AdminFormField label="包装 / 件">
-                <Input v-model="form.packaging_unit_cost_major" :disabled="saving" type="number" min="0" step="0.01" />
-              </AdminFormField>
-              <AdminFormField label="其他 / 件">
-                <Input v-model="form.other_unit_cost_major" :disabled="saving" type="number" min="0" step="0.01" />
               </AdminFormField>
             </div>
           </section>
@@ -419,14 +400,11 @@ import {
 import { formatMinorMoney, minorUnitsForCurrency } from '@/lib/dashboardPresentation'
 import { useAuthStore } from '@/stores/auth'
 
-interface ProductSupplierCostForm extends Omit<ProductSupplierCostRecordDetailsPayload, 'unit_cost_minor' | 'inbound_shipping_unit_cost_minor' | 'packaging_unit_cost_minor' | 'other_unit_cost_minor'> {
+interface ProductSupplierCostForm extends Omit<ProductSupplierCostRecordDetailsPayload, 'unit_cost_minor'> {
   id?: number
   sku: string
   product_name: string
   unit_cost_major: string | number
-  inbound_shipping_unit_cost_major: string | number
-  packaging_unit_cost_major: string | number
-  other_unit_cost_major: string | number
 }
 
 const authStore = useAuthStore()
@@ -465,9 +443,6 @@ function emptyForm(): ProductSupplierCostForm {
     supplier_email: '',
     lead_time_days: 0,
     minimum_order_quantity: 1,
-    inbound_shipping_unit_cost_major: 0,
-    packaging_unit_cost_major: 0,
-    other_unit_cost_major: 0,
   }
 }
 
@@ -488,9 +463,6 @@ const assignForm = (record?: ProductSupplierCostRecord): void => {
     supplier_email: record.supplier_email,
     lead_time_days: record.lead_time_days,
     minimum_order_quantity: record.minimum_order_quantity,
-    inbound_shipping_unit_cost_major: minorToMajor(record.inbound_shipping_unit_cost_minor, record.currency),
-    packaging_unit_cost_major: minorToMajor(record.packaging_unit_cost_minor, record.currency),
-    other_unit_cost_major: minorToMajor(record.other_unit_cost_minor, record.currency),
   })
 }
 
@@ -663,9 +635,6 @@ const save = async (): Promise<void> => {
       supplier_email: form.supplier_email.trim(),
       lead_time_days: Number(form.lead_time_days || 0),
       minimum_order_quantity: Number(form.minimum_order_quantity || 1),
-      inbound_shipping_unit_cost_minor: majorToMinor(form.inbound_shipping_unit_cost_major, form.currency),
-      packaging_unit_cost_minor: majorToMinor(form.packaging_unit_cost_major, form.currency),
-      other_unit_cost_minor: majorToMinor(form.other_unit_cost_major, form.currency),
     }
     if (form.id) {
       await productSupplierCostApi.update(form.id, detailsPayload)

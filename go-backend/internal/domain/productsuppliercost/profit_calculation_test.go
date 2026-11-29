@@ -5,19 +5,16 @@ import (
 	"testing"
 )
 
-func TestCalculateProfitUsesCatalogPriceAndCalculatesGrossMargin(t *testing.T) {
+func TestCalculateProfitUsesCompleteSKUUnitCostAndCalculatesGrossMargin(t *testing.T) {
 	unitCost := int64(5500)
 
 	result, err := CalculateProfit(ProfitCalculationInput{
-		ProductCode:                  "RIM-001",
-		ProductName:                  "Carbon Rim",
-		SellingCurrency:              "USD",
-		CostCurrency:                 "USD",
-		ListPriceMinor:               10000,
-		UnitCostMinor:                &unitCost,
-		InboundShippingUnitCostMinor: 200,
-		PackagingUnitCostMinor:       50,
-		OtherUnitCostMinor:           0,
+		ProductCode:     "RIM-001",
+		ProductName:     "Carbon Rim",
+		SellingCurrency: "USD",
+		CostCurrency:    "USD",
+		ListPriceMinor:  10000,
+		UnitCostMinor:   &unitCost,
 	})
 	if err != nil {
 		t.Fatalf("calculate profit: %v", err)
@@ -29,22 +26,17 @@ func TestCalculateProfitUsesCatalogPriceAndCalculatesGrossMargin(t *testing.T) {
 	if result.EffectiveSellingPriceMinor != 10000 {
 		t.Fatalf("expected effective selling price 10000, got %d", result.EffectiveSellingPriceMinor)
 	}
-	if result.LandedCostMinor == nil || *result.LandedCostMinor != 5750 {
-		t.Fatalf("expected landed cost 5750, got %#v", result.LandedCostMinor)
+	if result.UnitCostMinor == nil || *result.UnitCostMinor != 5500 {
+		t.Fatalf("expected complete SKU unit cost 5500, got %#v", result.UnitCostMinor)
 	}
-	if result.GrossProfitMinor == nil || *result.GrossProfitMinor != 4250 {
-		t.Fatalf("expected gross profit 4250, got %#v", result.GrossProfitMinor)
+	if result.GrossProfitMinor == nil || *result.GrossProfitMinor != 4500 {
+		t.Fatalf("expected gross profit 4500, got %#v", result.GrossProfitMinor)
 	}
-	if result.GrossMarginBPS == nil || *result.GrossMarginBPS != 4250 {
-		t.Fatalf("expected gross margin 4250 bps, got %#v", result.GrossMarginBPS)
+	if result.GrossMarginBPS == nil || *result.GrossMarginBPS != 4500 {
+		t.Fatalf("expected gross margin 4500 bps, got %#v", result.GrossMarginBPS)
 	}
-	if result.GrossMarginPercent == nil || *result.GrossMarginPercent != 42.50 {
-		t.Fatalf("expected gross margin 42.50%%, got %#v", result.GrossMarginPercent)
-	}
-	if result.InboundShippingUnitCostMinor != 200 ||
-		result.PackagingUnitCostMinor != 50 ||
-		result.OtherUnitCostMinor != 0 {
-		t.Fatalf("expected all additional costs to be retained, got %#v", result)
+	if result.GrossMarginPercent == nil || *result.GrossMarginPercent != 45.00 {
+		t.Fatalf("expected gross margin 45.00%%, got %#v", result.GrossMarginPercent)
 	}
 }
 
@@ -82,7 +74,7 @@ func TestCalculateProfitDistinguishesMissingUnitCostFromExplicitZero(t *testing.
 	if missingResult.Status != ProfitStatusMissingUnitCost {
 		t.Fatalf("expected missing unit cost status, got %q", missingResult.Status)
 	}
-	if missingResult.LandedCostMinor != nil || missingResult.GrossProfitMinor != nil {
+	if missingResult.UnitCostMinor != nil || missingResult.GrossProfitMinor != nil {
 		t.Fatalf("missing unit cost must not produce monetary outputs: %#v", missingResult)
 	}
 
@@ -98,8 +90,8 @@ func TestCalculateProfitDistinguishesMissingUnitCostFromExplicitZero(t *testing.
 	if zeroResult.Status != ProfitStatusReady {
 		t.Fatalf("expected explicit zero unit cost to be valid, got %q", zeroResult.Status)
 	}
-	if zeroResult.LandedCostMinor == nil || *zeroResult.LandedCostMinor != 0 {
-		t.Fatalf("expected zero landed cost, got %#v", zeroResult.LandedCostMinor)
+	if zeroResult.UnitCostMinor == nil || *zeroResult.UnitCostMinor != 0 {
+		t.Fatalf("expected zero SKU unit cost, got %#v", zeroResult.UnitCostMinor)
 	}
 	if zeroResult.GrossProfitMinor == nil || *zeroResult.GrossProfitMinor != 10000 {
 		t.Fatalf("expected gross profit 10000, got %#v", zeroResult.GrossProfitMinor)
@@ -128,13 +120,12 @@ func TestCalculateProfitRejectsCurrencyMismatchWithoutCalculating(t *testing.T) 
 }
 
 func TestCalculateProfitRejectsNegativeCosts(t *testing.T) {
-	unitCost := int64(5500)
+	negativeUnitCost := int64(-1)
 
 	result, err := CalculateProfit(ProfitCalculationInput{
-		SellingCurrency:        "USD",
-		ListPriceMinor:         10000,
-		UnitCostMinor:          &unitCost,
-		PackagingUnitCostMinor: -1,
+		SellingCurrency: "USD",
+		ListPriceMinor:  10000,
+		UnitCostMinor:   &negativeUnitCost,
 	})
 	if err != nil {
 		t.Fatalf("calculate negative cost: %v", err)
