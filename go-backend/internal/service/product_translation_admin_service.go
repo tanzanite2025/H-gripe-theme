@@ -96,6 +96,19 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 		}
 	}
+	if source.ProductType == product.ProductTypeHub {
+		if err := s.validateHubProductTypeAndSystemCategoryBinding(source.ProductType, source.ProductCategoryID); err != nil {
+			return nil, nil, err
+		}
+		if err := product.ValidateHubSpecification(source.HubSpecification); err != nil {
+			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
+		}
+		for _, variant := range source.Variants {
+			if err := product.ValidateHubVariantSpecification(source.HubSpecification, variant.HubVariantSpecification); err != nil {
+				return nil, nil, fmt.Errorf("%w: %v", ErrProductVariantInvalid, err)
+			}
+		}
+	}
 	if source.ProductType == product.ProductTypeSpoke {
 		if s.txManager == nil {
 			return nil, nil, ErrTransactionalOutboxNotConfigured
@@ -154,6 +167,7 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 		CarbonRimSpecification:         source.CarbonRimSpecification,
 		BicycleTireSpecification:       source.BicycleTireSpecification,
 		WheelsetSpecification:          source.WheelsetSpecification,
+		HubSpecification:               source.HubSpecification,
 		SpokeSpecification:             source.SpokeSpecification,
 		GenericProductSchema:           source.GenericProductSchema,
 		ProductSpecificationTemplateID: source.ProductSpecificationTemplateID,

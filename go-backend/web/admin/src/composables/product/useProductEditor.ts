@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue'
 import { createEmptyCarbonRimSpecificationForm, createEmptyCarbonRimVariantSpecificationForm, normalizeCarbonRimSpecificationForSubmission, normalizeCarbonRimVariantSpecificationForSubmission, validateCarbonRimDedicatedProductSubmission } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
 import { createBicycleTireProductFormValuesFromSchwalbeCatalogItem, createEmptyBicycleTireSpecificationForm, normalizeBicycleTireSpecificationForSubmission, validateBicycleTireDedicatedProductSubmission } from '@/modules/product/bicycleTireDedicatedSpecificationFormValuesAndValidation'
 import { createEmptyWheelsetSpecificationForm, createWheelsetSpecificationFormFromProduct, normalizeWheelsetSpecificationForSubmission, validateWheelsetDedicatedProductSubmission } from '@/modules/product/wheelsetDedicatedProductSpecificationFormValuesAndValidation'
+import { createEmptyHubSpecificationForm, createEmptyHubVariantSpecificationForm, createHubSpecificationFormFromProduct, createHubVariantSpecificationFormFromProduct, normalizeHubSpecificationForSubmission, normalizeHubVariantSpecificationForSubmission, validateHubDedicatedProductSubmission } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
 import { createEmptySpokesProductSpecificationForm, createSpokesProductSpecificationFormFromProduct, normalizeSpokesProductSpecificationForSubmission, validateSpokesDedicatedProductSubmission } from '@/modules/product/spokesDedicatedProductSpecificationFormValuesAndValidation'
 import { toast } from 'vue-sonner'
 import productApi from '@/api/products'
@@ -11,6 +12,7 @@ import { requireCarbonRimSystemCategory, buildCarbonRimRequiredSystemCategoryDis
 import { requireBicycleTireSystemCategory, buildBicycleTireSystemCategoryDisplayPath } from '@/modules/product/bicycleTireRequiredSystemCategorySelection'
 import { requireWheelsetSystemCategory, buildWheelsetSystemCategoryDisplayPath } from '@/modules/product/wheelsetRequiredSystemCategorySelection'
 import { requireSpokesSystemCategory, buildSpokesSystemCategoryDisplayPath } from '@/modules/product/spokesRequiredSystemCategorySelection'
+import { requireHubSystemCategory, buildHubSystemCategoryDisplayPath } from '@/modules/product/hubRequiredSystemCategorySelection'
 import schwalbeTireCatalogApi, { type SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import { useProductMediaManager } from '@/composables/product/useProductMediaManager'
 import { buildProductMediaFormValues } from '@/lib/productMedia'
@@ -88,6 +90,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   const bicycleTireSystemCategoryDisplayPath = ref('')
   const wheelsetSystemCategoryDisplayPath = ref('')
   const spokesSystemCategoryDisplayPath = ref('')
+  const hubSystemCategoryDisplayPath = ref('')
   const loadRequiredCarbonRimSystemCategory = async () => {
     const categories = (await productCategoryApi.list({ include_disabled: true })).flat
     const category = requireCarbonRimSystemCategory(categories)
@@ -112,6 +115,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     spokesSystemCategoryDisplayPath.value = buildSpokesSystemCategoryDisplayPath(categories)
     return category
   }
+  const loadRequiredHubSystemCategory = async () => {
+    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
+    const category = requireHubSystemCategory(categories)
+    hubSystemCategoryDisplayPath.value = buildHubSystemCategoryDisplayPath(categories)
+    return category
+  }
   const schwalbeTireCatalogItems = ref<SchwalbeTireCatalogItem[]>([])
   const schwalbeTireCatalogLoading = ref(false)
   const schwalbeTireCatalogError = ref('')
@@ -128,6 +137,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     carbon_rim_specification: null,
     bicycle_tire_specification: null,
     wheelset_specification: null,
+    hub_specification: null,
     spoke_specification: null,
     generic_product_schema: {
       schema_version: 1,
@@ -195,7 +205,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     clearFieldError('brand_id')
   }
   const setProductCategory = (value: string) => {
-    if (productForm.product_type === 'carbon_rim' || productForm.product_type === 'wheelset') return
+    if (['carbon_rim', 'wheelset', 'hub'].includes(productForm.product_type || '')) return
     productForm.product_category_id = value === '__none__' ? null : Number(value)
     clearFieldError('product_category_id')
   }
@@ -232,6 +242,9 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   const createEmptyVariant = (overrides: Record<string, any> = {}) => ({
     shipping_template_ids: [],
     carbon_rim_specification: productForm.product_type === 'carbon_rim' ? createEmptyCarbonRimVariantSpecificationForm() : undefined,
+    hub_variant_specification: productForm.product_type === 'hub'
+      ? createEmptyHubVariantSpecificationForm(productForm.hub_specification?.sales_unit || 'front_hub')
+      : undefined,
     id: null,
     sku: '',
     title: '',
@@ -246,8 +259,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   })
 
   const buildVariantFormValues = (product: any) => {
+    const hubSalesUnit = product?.hub_specification?.sales_unit || 'front_hub'
     const variants = (product.variants || []).map((variant: any, index: number) => createEmptyVariant({
       carbon_rim_specification: variant.carbon_rim_specification ? { ...createEmptyCarbonRimVariantSpecificationForm(), ...variant.carbon_rim_specification } : undefined,
+      hub_variant_specification: product.product_type === 'hub'
+        ? createHubVariantSpecificationFormFromProduct(variant.hub_variant_specification, hubSalesUnit)
+        : undefined,
       id: variant.id || null,
       shipping_template_ids: Array.isArray(variant.shipping_template_ids) ? [...variant.shipping_template_ids] : [],
       sku: variant.sku || '',
@@ -268,6 +285,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
 
   const addVariant = () => {
     if (productForm.product_type === 'carbon_rim' && productForm.parent_id) { toast.warning('请在原语言商品中维护销售规格'); return }
+    if (productForm.product_type === 'hub' && productForm.parent_id) { toast.warning('请在原语言商品中维护花鼓 SKU'); return }
     productForm.variants.push(createEmptyVariant({ is_default: productForm.variants.length === 0 }))
     clearFieldError('variants')
   }
@@ -309,6 +327,9 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     if (!productForm.variants.some((variant: any) => variant.is_default)) productForm.variants[0].is_default = true
     return productForm.variants.map((variant: any, index: number) => ({
         carbon_rim_specification: productForm.product_type === 'carbon_rim' ? normalizeCarbonRimVariantSpecificationForSubmission(variant.carbon_rim_specification) : undefined,
+        hub_variant_specification: productForm.product_type === 'hub'
+          ? normalizeHubVariantSpecificationForSubmission(variant.hub_variant_specification, productForm.hub_specification?.sales_unit || 'front_hub')
+          : undefined,
         id: variant.id || undefined,
         shipping_template_ids: Array.from(new Set((Array.isArray(variant.shipping_template_ids) ? variant.shipping_template_ids : []).map((value: any) => Number(value)).filter((value: number) => Number.isInteger(value) && value > 0))),
         sku: String(variant.sku || '').trim(),
@@ -329,6 +350,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     carbon_rim_specification: productForm.product_type === 'carbon_rim' ? normalizeCarbonRimSpecificationForSubmission(productForm.carbon_rim_specification) : undefined,
     bicycle_tire_specification: productForm.product_type === 'bicycle_tire' ? normalizeBicycleTireSpecificationForSubmission(productForm.bicycle_tire_specification) : undefined,
     wheelset_specification: productForm.product_type === 'wheelset' ? normalizeWheelsetSpecificationForSubmission(productForm.wheelset_specification) : undefined,
+    hub_specification: productForm.product_type === 'hub' ? normalizeHubSpecificationForSubmission(productForm.hub_specification) : undefined,
     spoke_specification: productForm.product_type === 'spoke' ? normalizeSpokesProductSpecificationForSubmission(productForm.spoke_specification) : undefined,
     generic_product_schema: productForm.product_type === '' ? normalizeGenericProductSchemaForSubmission(productForm.generic_product_schema) : undefined,
     id: productForm.id,
@@ -362,6 +384,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     if (payload.product_type === 'carbon_rim') Object.assign(formErrors, validateCarbonRimDedicatedProductSubmission(payload))
     if (payload.product_type === 'bicycle_tire') Object.assign(formErrors, validateBicycleTireDedicatedProductSubmission(payload))
     if (payload.product_type === 'wheelset') Object.assign(formErrors, validateWheelsetDedicatedProductSubmission(payload))
+    if (payload.product_type === 'hub') Object.assign(formErrors, validateHubDedicatedProductSubmission(payload))
     if (payload.product_type === 'spoke') Object.assign(formErrors, validateSpokesDedicatedProductSubmission(payload))
     if (!payload.name) formErrors.name = '请输入商品名称'
     if (!payload.slug) formErrors.slug = '请输入 URL slug'
@@ -418,6 +441,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       carbon_rim_specification: null,
       bicycle_tire_specification: null,
       wheelset_specification: null,
+      hub_specification: null,
       spoke_specification: null,
       generic_product_schema: createEmptyGenericProductSchema(),
       parent_id: null,
@@ -474,6 +498,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     let bicycleTireCategoryID: number | null = null
     let wheelsetCategoryID: number | null = null
     let spokesCategoryID: number | null = null
+    let hubCategoryID: number | null = null
     if (productType === 'carbon_rim') {
       try {
         carbonRimCategoryID = (await loadRequiredCarbonRimSystemCategory()).id
@@ -506,6 +531,14 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
         return
       }
     }
+    if (productType === 'hub') {
+      try {
+        hubCategoryID = (await loadRequiredHubSystemCategory()).id
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : '读取花鼓系统分类失败，请重试')
+        return
+      }
+    }
     await fetchPrimaryPricingCurrency()
     dialogMode.value = 'create'
     resetForm()
@@ -525,6 +558,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       productForm.product_type = productType
       productForm.product_category_id = wheelsetCategoryID
       productForm.wheelset_specification = createEmptyWheelsetSpecificationForm()
+      productForm.variants = [createEmptyVariant({ is_default: true })]
+    }
+    if (productType === 'hub') {
+      productForm.product_type = productType
+      productForm.product_category_id = hubCategoryID
+      productForm.hub_specification = createEmptyHubSpecificationForm()
       productForm.variants = [createEmptyVariant({ is_default: true })]
     }
     if (productType === 'spoke') {
@@ -561,6 +600,10 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
         const category = await loadRequiredSpokesSystemCategory()
         if (detail.product_category_id !== category.id) throw new Error('辐条商品分类不正确，请先检查系统分类配置')
       }
+      if (detail.product_type === 'hub') {
+        const category = await loadRequiredHubSystemCategory()
+        if (detail.product_category_id !== category.id) throw new Error('花鼓商品分类不正确，请先检查系统分类配置')
+      }
     } catch (error) {
       toast.error(error instanceof Error ? error.message : '获取商品详情失败，请重试后再编辑')
       return
@@ -570,6 +613,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       carbon_rim_specification: detail.carbon_rim_specification ? { ...createEmptyCarbonRimSpecificationForm(), ...detail.carbon_rim_specification } : null,
       bicycle_tire_specification: detail.bicycle_tire_specification ? { ...createEmptyBicycleTireSpecificationForm(), ...detail.bicycle_tire_specification } : (detail.product_type === 'bicycle_tire' ? createEmptyBicycleTireSpecificationForm() : null),
       wheelset_specification: detail.product_type === 'wheelset' ? createWheelsetSpecificationFormFromProduct(detail.wheelset_specification) : null,
+      hub_specification: detail.product_type === 'hub' ? createHubSpecificationFormFromProduct(detail.hub_specification) : null,
       spoke_specification: detail.product_type === 'spoke' ? createSpokesProductSpecificationFormFromProduct(detail.spoke_specification) : null,
       generic_product_schema: detail.product_type === '' ? { ...createEmptyGenericProductSchema(), ...(detail.generic_product_schema || {}) } : null,
       parent_id: detail.parent_id || null,
@@ -642,6 +686,14 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
           return
         }
       }
+      if (payload.product_type === 'hub') {
+        const category = await loadRequiredHubSystemCategory()
+        if (payload.product_category_id !== category.id) {
+          formErrors.product_category_id = '花鼓商品必须归入 Wheel Components → Hubs 系统分类'
+          toast.error(formErrors.product_category_id)
+          return
+        }
+      }
       if (!validateForm(payload)) return
       let savedProduct: any
       if (dialogMode.value === 'create') {
@@ -680,6 +732,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     bicycleTireSystemCategoryDisplayPath,
     wheelsetSystemCategoryDisplayPath,
     spokesSystemCategoryDisplayPath,
+    hubSystemCategoryDisplayPath,
     schwalbeTireCatalogItems,
     schwalbeTireCatalogLoading,
     schwalbeTireCatalogError,

@@ -34,7 +34,7 @@ func publicCarbonRimSpecificationValues(spec *productdomain.CarbonRimSpecificati
 	if label := productdomain.CarbonRimWheelSizeDisplayLabel(spec.WheelSize); label != "" {
 		appendCarbonRimSpecificationRow("wheel_size", "Wheel size", "标称轮径", label, "")
 	}
-	if labels := productdomain.CarbonRimRidingUseDisplayLabels(spec.RidingUses, locale); len(labels) > 0 {
+	if labels := productdomain.ProductRidingUseDisplayLabels(spec.RidingUses, locale); len(labels) > 0 {
 		appendCarbonRimSpecificationRow("riding_uses", "Intended riding disciplines", "适用骑行场景", strings.Join(labels, " / "), "")
 	}
 	appendCarbonRimSpecificationRow("sales_unit", "Sales unit", "销售单位", "1 rim", "")

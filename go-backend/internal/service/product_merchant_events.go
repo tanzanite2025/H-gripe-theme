@@ -76,6 +76,8 @@ func merchantProductSourceChangeReason(input ProductUpdateInput) string {
 		return "product_status_changed"
 	case input.UpdateSpokeSpecification:
 		return "product_spoke_specification_changed"
+	case input.UpdateHubSpecification:
+		return "product_hub_specification_changed"
 	case input.UpdateVariants:
 		return "product_variants_changed"
 	case input.UpdateMedia:
@@ -98,7 +100,7 @@ func merchantProductSourceChangeReason(input ProductUpdateInput) string {
 }
 
 func merchantProductUpdateAffectsChannel(input ProductUpdateInput) bool {
-	return input.UpdateCarbonRimSpecification || input.UpdateWheelsetSpecification || input.UpdateSpokeSpecification || input.Status != nil ||
+	return input.UpdateCarbonRimSpecification || input.UpdateWheelsetSpecification || input.UpdateHubSpecification || input.UpdateSpokeSpecification || input.Status != nil ||
 		input.Name != nil ||
 		input.Slug != nil ||
 		input.Description != nil ||

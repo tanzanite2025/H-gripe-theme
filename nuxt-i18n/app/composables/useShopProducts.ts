@@ -102,6 +102,7 @@ export interface ShopProductSpecDefinition {
 }
 
 export interface ShopProductVariant {
+  hub_variant_specification?: import('~/types/productDetail').HubVariantSpecification
   id: number
   sku?: string
   title: string
@@ -447,6 +448,9 @@ const normalizeVariant = (
 
   return {
     id,
+    ...(variant?.hub_variant_specification && typeof variant.hub_variant_specification === 'object'
+      ? { hub_variant_specification: variant.hub_variant_specification }
+      : {}),
     ...(sku ? { sku } : {}),
     title,
     optionValues,

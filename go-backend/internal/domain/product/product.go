@@ -44,6 +44,8 @@ type Product struct {
 	BicycleTireSpecificationDirty  bool                        `gorm:"-" json:"-"`
 	WheelsetSpecification          *WheelsetSpecification      `gorm:"serializer:json;type:jsonb" json:"wheelset_specification,omitempty"`
 	WheelsetSpecificationDirty     bool                        `gorm:"-" json:"-"`
+	HubSpecification               *HubSpecification           `gorm:"serializer:json;type:jsonb" json:"hub_specification,omitempty"`
+	HubSpecificationDirty          bool                        `gorm:"-" json:"-"`
 	SpokeSpecification             *SpokesProductSpecification `gorm:"serializer:json;type:jsonb" json:"spoke_specification,omitempty"`
 	SpokeSpecificationDirty        bool                        `gorm:"-" json:"-"`
 	GenericProductSchema           *GenericProductSchema       `gorm:"serializer:json;type:jsonb" json:"generic_product_schema,omitempty"`

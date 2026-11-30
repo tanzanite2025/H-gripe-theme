@@ -19,6 +19,7 @@ type productCreateRequest struct {
 	CarbonRimSpecification         *productdomain.CarbonRimSpecification     `json:"carbon_rim_specification"`
 	BicycleTireSpecification       *productdomain.BicycleTireSpecification   `json:"bicycle_tire_specification"`
 	WheelsetSpecification          *productdomain.WheelsetSpecification      `json:"wheelset_specification"`
+	HubSpecification               *productdomain.HubSpecification           `json:"hub_specification"`
 	SpokeSpecification             *productdomain.SpokesProductSpecification `json:"spoke_specification"`
 	GenericProductSchema           *productdomain.GenericProductSchema       `json:"generic_product_schema"`
 	ProductCategoryID              *uint                                     `json:"product_category_id"`
@@ -54,6 +55,7 @@ type productUpdateRequest struct {
 	CarbonRimSpecification         *productdomain.CarbonRimSpecification     `json:"carbon_rim_specification"`
 	BicycleTireSpecification       *productdomain.BicycleTireSpecification   `json:"bicycle_tire_specification"`
 	WheelsetSpecification          *productdomain.WheelsetSpecification      `json:"wheelset_specification"`
+	HubSpecification               *productdomain.HubSpecification           `json:"hub_specification"`
 	SpokeSpecification             *productdomain.SpokesProductSpecification `json:"spoke_specification"`
 	GenericProductSchema           *productdomain.GenericProductSchema       `json:"generic_product_schema"`
 	ProductCategoryID              *uint                                     `json:"product_category_id"`
@@ -81,18 +83,19 @@ type productUpdateRequest struct {
 }
 
 type productVariantRequest struct {
-	CarbonRimSpecification *productdomain.CarbonRimVariantSpecification `json:"carbon_rim_specification"`
-	ID                     *uint                                        `json:"id"`
-	ShippingTemplateIDs    []uint                                       `json:"shipping_template_ids"`
-	SKU                    string                                       `json:"sku"`
-	Title                  string                                       `json:"title"`
-	Currency               string                                       `json:"currency"`
-	PriceMinor             int64                                        `json:"price_minor" binding:"required"`
-	Stock                  int                                          `json:"stock"`
-	Weight                 int                                          `json:"weight_grams"`
-	IsDefault              bool                                         `json:"is_default"`
-	IsActive               *bool                                        `json:"is_active"`
-	SortOrder              int                                          `json:"sort_order"`
+	CarbonRimSpecification  *productdomain.CarbonRimVariantSpecification `json:"carbon_rim_specification"`
+	HubVariantSpecification *productdomain.HubVariantSpecification       `json:"hub_variant_specification"`
+	ID                      *uint                                        `json:"id"`
+	ShippingTemplateIDs     []uint                                       `json:"shipping_template_ids"`
+	SKU                     string                                       `json:"sku"`
+	Title                   string                                       `json:"title"`
+	Currency                string                                       `json:"currency"`
+	PriceMinor              int64                                        `json:"price_minor" binding:"required"`
+	Stock                   int                                          `json:"stock"`
+	Weight                  int                                          `json:"weight_grams"`
+	IsDefault               bool                                         `json:"is_default"`
+	IsActive                *bool                                        `json:"is_active"`
+	SortOrder               int                                          `json:"sort_order"`
 }
 
 type productMediaRequest struct {
@@ -205,18 +208,19 @@ func normalizeVariantRequests(raw []productVariantRequest) []service.ProductVari
 	variants := make([]service.ProductVariantInput, 0, len(raw))
 	for _, item := range raw {
 		variants = append(variants, service.ProductVariantInput{
-			CarbonRimSpecification: item.CarbonRimSpecification,
-			ID:                     item.ID,
-			ShippingTemplateIDs:    normalizeShippingTemplateIDs(item.ShippingTemplateIDs),
-			SKU:                    item.SKU,
-			Title:                  item.Title,
-			Currency:               item.Currency,
-			PriceMinor:             item.PriceMinor,
-			Stock:                  item.Stock,
-			Weight:                 item.Weight,
-			IsDefault:              item.IsDefault,
-			IsActive:               item.IsActive,
-			SortOrder:              item.SortOrder,
+			CarbonRimSpecification:  item.CarbonRimSpecification,
+			HubVariantSpecification: item.HubVariantSpecification,
+			ID:                      item.ID,
+			ShippingTemplateIDs:     normalizeShippingTemplateIDs(item.ShippingTemplateIDs),
+			SKU:                     item.SKU,
+			Title:                   item.Title,
+			Currency:                item.Currency,
+			PriceMinor:              item.PriceMinor,
+			Stock:                   item.Stock,
+			Weight:                  item.Weight,
+			IsDefault:               item.IsDefault,
+			IsActive:                item.IsActive,
+			SortOrder:               item.SortOrder,
 		})
 	}
 	return variants

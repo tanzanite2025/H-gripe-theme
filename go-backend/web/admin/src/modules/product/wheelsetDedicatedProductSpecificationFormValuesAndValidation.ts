@@ -1,3 +1,5 @@
+import { isValidProductRidingUseSelection } from './productRidingUseSelectionValidation'
+
 export interface WheelsetProductWheelSpecificationForm {
   wheel_size: string
   spoke_hole_counts: string
@@ -19,6 +21,7 @@ export interface WheelsetProductWheelSpecificationForm {
 }
 
 export interface WheelsetSpecificationForm {
+  riding_uses: string[]
   front_wheel: WheelsetProductWheelSpecificationForm
   rear_wheel: WheelsetProductWheelSpecificationForm
   net_weight_g: number | string | null
@@ -47,6 +50,7 @@ const createEmptyWheelSpecificationForm = (): WheelsetProductWheelSpecificationF
 })
 
 export const createEmptyWheelsetSpecificationForm = (): WheelsetSpecificationForm => ({
+  riding_uses: [],
   front_wheel: createEmptyWheelSpecificationForm(),
   rear_wheel: createEmptyWheelSpecificationForm(),
   net_weight_g: '',
@@ -95,6 +99,7 @@ const normalizeWheelsetWheelSpecificationForSubmission = (specification: Wheelse
 
 export const normalizeWheelsetSpecificationForSubmission = (specification: WheelsetSpecificationForm) => ({
   schema_version: 1,
+  riding_uses: [...specification.riding_uses],
   front_wheel: normalizeWheelsetWheelSpecificationForSubmission(specification.front_wheel),
   rear_wheel: normalizeWheelsetWheelSpecificationForSubmission(specification.rear_wheel),
   net_weight_g: optionalNumber(specification.net_weight_g),
@@ -112,6 +117,7 @@ const wheelSpecificationFormFromProduct = (value: Record<string, any> | undefine
 })
 
 export const createWheelsetSpecificationFormFromProduct = (value: Record<string, any> | null | undefined): WheelsetSpecificationForm => ({
+  riding_uses: Array.isArray(value?.riding_uses) ? value.riding_uses.map(String) : [],
   front_wheel: wheelSpecificationFormFromProduct(value?.front_wheel),
   rear_wheel: wheelSpecificationFormFromProduct(value?.rear_wheel),
   net_weight_g: value?.net_weight_g ?? '',
@@ -188,6 +194,7 @@ export const validateWheelsetDedicatedProductSubmission = (payload: Record<strin
   const specification = payload.wheelset_specification as WheelsetSpecificationForm | undefined
   if (!specification) return { wheelset_specification: '缺少 WHEELSET 产品级规格' }
 
+  if (!isValidProductRidingUseSelection(specification.riding_uses)) errors.push('至少选择一种适用骑行场景，且不能重复')
   validateWheelsetWheel('front_wheel', specification.front_wheel || createEmptyWheelSpecificationForm(), errors)
   validateWheelsetWheel('rear_wheel', specification.rear_wheel || createEmptyWheelSpecificationForm(), errors)
   validateOptionalPositiveNumber(specification.net_weight_g, '整组净重', errors)

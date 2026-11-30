@@ -1,4 +1,5 @@
-import { carbonRimWheelSizeChoices, carbonRimRidingUseChoices } from './carbonRimWheelSizeAndRidingUseFormChoices'
+import { carbonRimWheelSizeChoices } from './carbonRimWheelSizeFormChoices'
+import { isValidProductRidingUseSelection } from './productRidingUseSelectionValidation'
 
 export interface CarbonRimSpecificationForm {
   wheel_size: string
@@ -71,7 +72,7 @@ export const validateCarbonRimDedicatedProductSubmission = (payload: any): Recor
   else if (!carbonRimWheelSizeChoices.some(choice => choice.value === spec.wheel_size && choice.beadSeatDiameterMM === spec.bead_seat_diameter_mm)) errors.carbon_rim_specification = '请选择标称轮径，并填写与之对应的 BSD（例如 700C 和 29 英寸均为 622 mm）'
   else if (spec.material !== 'carbon_fiber') errors.carbon_rim_specification = '碳纤维车圈的材质必须为碳纤维'
   else if (new TextEncoder().encode(spec.material_details || '').length > 500) errors.carbon_rim_specification = '材质牌号与铺层说明不能超过 500 字节'
-  else if (!Array.isArray(spec.riding_uses) || !spec.riding_uses.length || spec.riding_uses.some((value: string) => !carbonRimRidingUseChoices.some(choice => choice.value === value)) || new Set(spec.riding_uses).size !== spec.riding_uses.length) errors.carbon_rim_specification = '请至少选择一种实际适用的骑行场景，不要重复选择'
+  else if (!isValidProductRidingUseSelection(spec.riding_uses)) errors.carbon_rim_specification = '请至少选择一种实际适用的骑行场景，不要重复选择'
   const configurations = new Set<string>()
   for (const [index, variant] of payload.variants.entries()) {
     const values = variant.carbon_rim_specification

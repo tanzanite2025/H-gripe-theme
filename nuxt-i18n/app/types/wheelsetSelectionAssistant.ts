@@ -39,6 +39,8 @@ export interface WheelsetSelectionGraphOption {
   key: string
   label?: WheelsetSelectionLocalizedText
   description?: WheelsetSelectionLocalizedText
+  is_unknown?: boolean
+  unknown_answer_key?: string
   answer_effects?: Record<string, string>
   query_effects?: WheelsetSelectionGraphQueryEffects
   next_node_key?: string
@@ -129,6 +131,7 @@ export interface WheelsetSelectionOption {
 export interface WheelsetSelectionQuestion {
   key: string
   prompt: string
+  helper?: string
   helpTitle?: string
   helpBody?: string
   options: WheelsetSelectionOption[]

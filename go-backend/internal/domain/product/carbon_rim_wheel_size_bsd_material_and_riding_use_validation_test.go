@@ -30,5 +30,5 @@ func TestCarbonRimOlderDocumentsDoNotAcquireInventedWheelSizeOrRidingUses(t *tes
 	require.NoError(t, ValidateCarbonRimWheelSizeMaterialAndRidingUses(old, false))
 	require.Error(t, ValidateCarbonRimWheelSizeMaterialAndRidingUses(old, true))
 	require.Empty(t, CarbonRimWheelSizeDisplayLabel(old.WheelSize))
-	require.Empty(t, CarbonRimRidingUseDisplayLabels(old.RidingUses, "en"))
+	require.Empty(t, ProductRidingUseDisplayLabels(old.RidingUses, "en"))
 }

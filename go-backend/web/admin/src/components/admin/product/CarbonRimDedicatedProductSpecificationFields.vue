@@ -14,7 +14,7 @@
       <AdminFormField label="材质牌号 / 铺层说明" class="md:col-span-3" description="可选，按制造商资料填写，例如 T700 / T800；未确认时留空。"><Input v-model="specification.material_details" aria-label="材质牌号 / 铺层说明" maxlength="500" placeholder="填写已确认的纤维牌号或材料构成" /></AdminFormField>
       <AdminFormField label="适用骑行场景" required class="md:col-span-3" description="可多选，按制造商公布的用途选择；不会根据轮径自动勾选。">
         <div role="group" aria-label="适用骑行场景" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <label v-for="choice in carbonRimRidingUseChoices" :key="choice.value" class="flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
+          <label v-for="choice in productRidingUseFormChoices" :key="choice.value" class="flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
             <input v-model="specification.riding_uses" type="checkbox" :value="choice.value" class="size-4 accent-primary" />{{ choice.label }}
           </label>
         </div>
@@ -54,7 +54,8 @@ import AdminFormField from '@/components/admin/AdminFormField.vue'
 import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { CarbonRimSpecificationForm } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
-import { carbonRimWheelSizeChoices, carbonRimRidingUseChoices } from '@/modules/product/carbonRimWheelSizeAndRidingUseFormChoices'
+import { carbonRimWheelSizeChoices } from '@/modules/product/carbonRimWheelSizeFormChoices'
+import { productRidingUseFormChoices } from '@/modules/product/productRidingUseFormChoices'
 defineProps<{ specification: CarbonRimSpecificationForm; locked?: boolean; error?: string }>()
 const geometryFields = [
   { key: 'bead_seat_diameter_mm', label: '胎圈座直径 BSD（mm）' },

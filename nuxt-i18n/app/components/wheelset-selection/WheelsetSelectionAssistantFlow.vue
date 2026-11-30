@@ -1,5 +1,5 @@
 <template>
-  <WheelsetSelectionAssistantTwoColumnLayout>
+  <WheelsetSelectionAssistantStagedLayout :show-results="assistant.isComplete.value">
     <template #question>
       <nav
         v-if="hasQuestionPagination"
@@ -9,21 +9,37 @@
           class="wheelset-selection-assistant-flow__question-pagination-dots tz-carousel-pagination"
           :aria-label="t('wheelsetSelectionAssistant.questionPagination.label', 'Question cards')"
         >
-          <button
-            v-for="questionNumber in questionPagination?.total.value || 0"
-            :key="questionNumber"
-            type="button"
-            class="tz-carousel-pagination__dot wheelset-selection-assistant-flow__question-pagination-dot"
-            :class="{
-              'is-active': questionNumber - 1 === questionPagination?.activeIndex.value,
-              'is-future': questionNumber - 1 > (questionPagination?.reachableIndex.value ?? 0),
-            }"
-            :aria-current="questionNumber - 1 === questionPagination?.activeIndex.value ? 'step' : undefined"
-            :aria-label="t('wheelsetSelectionAssistant.questionPagination.goToQuestion', `Show question ${questionNumber}`)"
-            :title="t('wheelsetSelectionAssistant.questionPagination.goToQuestion', `Show question ${questionNumber}`)"
-            :disabled="questionNumber - 1 > (questionPagination?.reachableIndex.value ?? 0)"
-            @click="handleQuestionPaginationClick(questionNumber - 1)"
-          />
+          <template
+            v-for="stepNumber in questionPagination?.total.value || 0"
+            :key="stepNumber"
+          >
+            <button
+              v-if="stepNumber <= orderedQuestionNodeKeys.length"
+              type="button"
+              class="tz-carousel-pagination__dot wheelset-selection-assistant-flow__question-pagination-dot"
+              :class="{
+                'is-active': stepNumber - 1 === questionPagination?.activeIndex.value,
+                'is-future': stepNumber - 1 > (questionPagination?.reachableIndex.value ?? 0),
+              }"
+              :aria-current="stepNumber - 1 === questionPagination?.activeIndex.value ? 'step' : undefined"
+              :aria-label="t('wheelsetSelectionAssistant.questionPagination.goToQuestion', `Show question ${stepNumber}`)"
+              :title="t('wheelsetSelectionAssistant.questionPagination.goToQuestion', `Show question ${stepNumber}`)"
+              :disabled="stepNumber - 1 > (questionPagination?.reachableIndex.value ?? 0)"
+              @click="handleQuestionPaginationClick(stepNumber - 1)"
+            />
+            <span
+              v-else
+              class="tz-carousel-pagination__dot wheelset-selection-assistant-flow__result-step-dot"
+              :class="{
+                'is-active': assistant.isComplete.value,
+                'is-future': !assistant.isComplete.value,
+              }"
+              role="img"
+              :aria-current="assistant.isComplete.value ? 'step' : undefined"
+              :aria-label="t('wheelsetSelectionAssistant.results.title')"
+              :title="t('wheelsetSelectionAssistant.results.title')"
+            />
+          </template>
         </div>
       </nav>
 
@@ -84,13 +100,13 @@
         @retry="products.reload"
       />
     </template>
-  </WheelsetSelectionAssistantTwoColumnLayout>
+  </WheelsetSelectionAssistantStagedLayout>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watchEffect } from 'vue'
 import { useI18n } from '#imports'
-import WheelsetSelectionAssistantTwoColumnLayout from '~/components/wheelset-selection/WheelsetSelectionAssistantTwoColumnLayout.vue'
+import WheelsetSelectionAssistantStagedLayout from '~/components/wheelset-selection/WheelsetSelectionAssistantStagedLayout.vue'
 import WheelsetSelectionAssistantOutcomePanel from '~/components/wheelset-selection/WheelsetSelectionAssistantOutcomePanel.vue'
 import WheelsetSelectionProductResultsPanel from '~/components/wheelset-selection/WheelsetSelectionProductResultsPanel.vue'
 import WheelsetSelectionQuestionPanel from '~/components/wheelset-selection/WheelsetSelectionQuestionPanel.vue'
@@ -118,7 +134,7 @@ const { t, locale } = useI18n()
 const assistant = useWheelsetSelectionAssistant()
 const products = useWheelsetSelectionProducts(
   assistant.productQuery,
-  computed(() => Boolean(assistant.config.value)),
+  computed(() => Boolean(assistant.config.value && assistant.isComplete.value)),
 )
 const assistantHelp = useWheelsetSelectionAssistantHelp()
 const questionPagination = useWheelsetSelectionAssistantQuestionPagination()
@@ -128,6 +144,7 @@ let pendingQuestionSelectionTimer: ReturnType<typeof setTimeout> | null = null
 const hasQuestionPagination = computed(() => Boolean(
   questionPagination && questionPagination.total.value > 1,
 ))
+const questionCount = computed(() => orderedQuestionNodeKeys.value.length)
 
 const selectedAnswerLabel = computed(() => (
   assistant.path.value.map(entry => entry.label).join(' / ')
@@ -220,9 +237,13 @@ watchEffect(() => {
 
   if (!questionPagination) return
 
-  questionPagination.total.value = orderedQuestionNodeKeys.value.length
-  questionPagination.activeIndex.value = activeQuestionIndex.value
-  questionPagination.reachableIndex.value = reachableQuestionIndex.value
+  questionPagination.total.value = questionCount.value > 0 ? questionCount.value + 1 : 0
+  questionPagination.activeIndex.value = assistant.isComplete.value
+    ? questionCount.value
+    : activeQuestionIndex.value
+  questionPagination.reachableIndex.value = assistant.isComplete.value
+    ? questionCount.value
+    : reachableQuestionIndex.value
 })
 
 onBeforeUnmount(() => {
@@ -248,6 +269,7 @@ const handleContactSupport = () => {
     answerLabels: assistant.answerLabels.value,
     selectedPath: assistant.path.value,
     productQuery: assistant.productQuery.value,
+    unknowns: assistant.unknowns.value,
     completionStatus: assistant.isComplete.value ? 'complete' : 'partial',
   }))
 }
@@ -279,19 +301,31 @@ const handleContactSupport = () => {
 }
 
 .wheelset-selection-assistant-flow__question-pagination-dot {
-  width: 2rem;
-  height: 2rem;
-  min-width: 2rem;
-  min-height: 2rem;
-  --tz-carousel-pagination-dot-width: 0.5rem;
-  --tz-carousel-pagination-dot-height: 0.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  --tz-carousel-pagination-dot-width: 0.62rem;
+  --tz-carousel-pagination-dot-height: 0.62rem;
 }
 
-.wheelset-selection-assistant-flow__question-pagination-dot.is-future {
+.wheelset-selection-assistant-flow__result-step-dot {
+  width: 2.75rem;
+  height: 2.75rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  cursor: default;
+  --tz-carousel-pagination-dot-width: 0.62rem;
+  --tz-carousel-pagination-dot-height: 0.62rem;
+}
+
+.wheelset-selection-assistant-flow__question-pagination-dot.is-future,
+.wheelset-selection-assistant-flow__result-step-dot.is-future {
   opacity: 0.7;
 }
 
-.wheelset-selection-assistant-flow__question-pagination-dot.is-future::before {
+.wheelset-selection-assistant-flow__question-pagination-dot.is-future::before,
+.wheelset-selection-assistant-flow__result-step-dot.is-future::before {
   background: var(--tz-border-strong);
 }
 
@@ -312,6 +346,30 @@ const handleContactSupport = () => {
   color: #ffffff;
   font-size: 0.8rem;
   font-weight: 800;
+}
+
+@media (max-width: 360px) {
+  .wheelset-selection-assistant-flow__question-pagination-dots {
+    gap: 0.25rem;
+  }
+
+  .wheelset-selection-assistant-flow__question-pagination-dot,
+  .wheelset-selection-assistant-flow__result-step-dot {
+    width: 2.5rem;
+    height: 2.5rem;
+    min-width: 2.5rem;
+    min-height: 2.5rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .wheelset-selection-assistant-flow__question-pagination-dot,
+  .wheelset-selection-assistant-flow__result-step-dot {
+    width: 3rem;
+    height: 3rem;
+    min-width: 3rem;
+    min-height: 3rem;
+  }
 }
 
 .wheelset-selection-assistant-question-enter-active,

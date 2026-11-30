@@ -9,18 +9,11 @@
     @click="openChatFromStorefrontChatEntryHandle"
   >
     <span class="storefront-chat-entry-handle__icon" aria-hidden="true">
-      <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path
-          d="M31 12H15.5C12.46 12 10 14.46 10 17.5V30C10 33.04 12.46 35.5 15.5 35.5H20V42L28 35.5H37C40.04 35.5 42.5 33.04 42.5 30V21"
+          d="M15 18L9 12L15 6"
           stroke="currentColor"
-          stroke-width="3.5"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-        <path
-          d="M29.5 18.5L40 8M33 8H40V15"
-          stroke="currentColor"
-          stroke-width="3.5"
+          stroke-width="2.25"
           stroke-linecap="round"
           stroke-linejoin="round"
         />
@@ -130,15 +123,17 @@ onBeforeUnmount(() => {
   border-right: 0;
   border-radius: 1.5rem 0 0 1.5rem;
   background: var(--tz-card-surface);
-  color: var(--tz-text-primary);
-  box-shadow: -4px 8px 22px rgba(15, 23, 42, 0.16);
+  color: var(--tz-site-accent, #059669);
+  border-color: rgba(5, 150, 105, 0.55);
+  box-shadow:
+    -4px 8px 22px rgba(15, 23, 42, 0.16),
+    0 0 0 2px rgba(5, 150, 105, 0.14);
   cursor: pointer;
   transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
 .storefront-chat-entry-handle:hover {
   background: var(--tz-surface-subtle);
-  color: var(--tz-site-accent, #059669);
   transform: translateY(-50%) translateX(-2px);
 }
 
@@ -149,8 +144,8 @@ onBeforeUnmount(() => {
 
 .storefront-chat-entry-handle__icon {
   display: inline-flex;
-  width: 1.55rem;
-  height: 1.55rem;
+  width: 1.25rem;
+  height: 1.25rem;
   align-items: center;
   justify-content: center;
 }
@@ -186,10 +181,6 @@ onBeforeUnmount(() => {
     height: 4.75rem;
   }
 
-  .storefront-chat-entry-handle__icon {
-    width: 1.4rem;
-    height: 1.4rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -134,6 +134,9 @@ func validateWheelsetFitQuestionnaireVersion(
 			if strings.TrimSpace(option.AnswerValue) == "" {
 				addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "missing_answer_value", "选项回答值不能为空"))
 			}
+			if !option.IsUnknown && option.AnswerValue == "unknown" {
+				addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "unmarked_unknown_answer_value", "unknown 回答值必须标记为不确定选项"))
+			}
 			if option.SortOrder <= 0 {
 				addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "invalid_option_order", "选项排序必须为正数"))
 			} else if _, duplicated := optionOrders[option.SortOrder]; duplicated {
@@ -149,6 +152,12 @@ func validateWheelsetFitQuestionnaireVersion(
 				if !question.AllowUnknown {
 					addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "unknown_option_not_allowed", "当前问题未启用“不确定”选项"))
 				}
+				if option.AnswerValue != "unknown" {
+					addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "invalid_unknown_answer_value", "不确定选项的回答值必须是 unknown"))
+				}
+				if wheelsetFitProductFilterEffectsHaveConstraints(option.ProductFilterEffects) {
+					addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "unknown_option_has_product_filters", "不确定选项不能添加商品筛选条件"))
+				}
 			}
 			if err := validateWheelsetFitProductFilterEffects(option.ProductFilterEffects); err != nil {
 				addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "invalid_product_filter_effects", err.Error()))
@@ -157,6 +166,9 @@ func validateWheelsetFitQuestionnaireVersion(
 			optionTranslations := wheelsetFitOptionTranslationsByLocale(&option)
 			if option.IsEnabled && strings.TrimSpace(optionTranslations[sourceLocale].Label) == "" {
 				addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "missing_source_option_label", "基础语言的选项名称不能为空"))
+			}
+			if option.IsEnabled && strings.TrimSpace(optionTranslations[sourceLocale].Description) == "" {
+				addIssue(withWheelsetFitQuestionnaireIssue(optionContext, "error", "missing_source_option_description", "基础语言的启用选项必须填写说明"))
 			}
 			addWheelsetFitOptionTranslationWarnings(addIssue, optionContext, optionTranslations, sourceLocale, option.SourceRevision)
 		}
@@ -279,7 +291,7 @@ func addWheelsetFitOptionTranslationWarnings(
 			continue
 		}
 		translation := translations[locale]
-		if strings.TrimSpace(translation.Label) == "" {
+		if strings.TrimSpace(translation.Label) == "" || strings.TrimSpace(translation.Description) == "" {
 			missing++
 			continue
 		}
@@ -318,4 +330,29 @@ func validateWheelsetFitProductFilterEffects(value []byte) error {
 		return fmt.Errorf("商品筛选规则必须是 JSON 对象")
 	}
 	return nil
+}
+
+func wheelsetFitProductFilterEffectsHaveConstraints(value []byte) bool {
+	raw := strings.TrimSpace(string(value))
+	if raw == "" {
+		return false
+	}
+	var effects struct {
+		Keyword     string              `json:"keyword"`
+		SpecFilters map[string][]string `json:"spec_filters"`
+	}
+	if err := json.Unmarshal([]byte(raw), &effects); err != nil {
+		return true
+	}
+	if strings.TrimSpace(effects.Keyword) != "" {
+		return true
+	}
+	for _, values := range effects.SpecFilters {
+		for _, value := range values {
+			if strings.TrimSpace(value) != "" {
+				return true
+			}
+		}
+	}
+	return false
 }

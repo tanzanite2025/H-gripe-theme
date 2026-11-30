@@ -23,6 +23,7 @@ import { createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 import { buildCarbonRimSalesVariantEngineeringProperties } from '~/utils/seo/carbonRimSalesVariantEngineeringProperties'
 import { buildWheelsetProductLevelSeoProperties } from '~/utils/seo/wheelsetProductLevelSeoProperties'
 import { buildSpokesProductLevelSeoIdentifiers, buildSpokesProductLevelSeoProperties } from '~/utils/seo/spokesProductLevelSeoProperties'
+import { buildHubProductLevelSeoProperties, buildHubVariantSeoProperties } from '~/utils/seo/hubProductLevelSeoProperties'
 import {
   buildProductPath,
   toAbsoluteSeoUrl,
@@ -192,9 +193,16 @@ export function useProductDetailSeo(options: ProductDetailSeoOptions) {
     const productShippingDetails = product.shipping_details
     const seoVariants = product.product_type === 'wheelset' ? undefined : options.activeVariants.value.map((variant) => {
       const price = variantSeoPrice(variant)
+      const hubVariantSeoProperties = product.product_type === 'hub'
+        ? buildHubVariantSeoProperties(variant.hub_variant_specification)
+        : null
       return {
-        additionalProperties: product.product_type === 'carbon_rim' ? buildCarbonRimSalesVariantEngineeringProperties(variant.carbon_rim_specification) : undefined,
-        weightGrams: product.product_type === 'carbon_rim' ? variant.carbon_rim_specification?.net_weight_grams : undefined,
+        additionalProperties: product.product_type === 'carbon_rim'
+          ? buildCarbonRimSalesVariantEngineeringProperties(variant.carbon_rim_specification)
+          : hubVariantSeoProperties?.additionalProperties,
+        weightGrams: product.product_type === 'carbon_rim'
+          ? variant.carbon_rim_specification?.net_weight_grams
+          : hubVariantSeoProperties?.weightGrams,
         id: variant.id,
         name: options.variantLabel(variant),
         sku: variant.sku,
@@ -224,6 +232,9 @@ export function useProductDetailSeo(options: ProductDetailSeoOptions) {
     const spokesSeoIdentifiers = product.product_type === 'spoke'
       ? buildSpokesProductLevelSeoIdentifiers(product.mpn, product.gtin)
       : null
+    const hubSeoProperties = product.product_type === 'hub'
+      ? buildHubProductLevelSeoProperties(product.hub_specification)
+      : null
     // Ordinary products omit the empty product_type in the public JSON
     // response, so both '' and undefined mean the generic product path.
     const genericSchema = !product.product_type ? product.generic_product_schema : undefined
@@ -235,24 +246,26 @@ export function useProductDetailSeo(options: ProductDetailSeoOptions) {
           : genericSchema?.size,
         material: product.product_type === 'carbon_rim'
           ? product.spec_values?.find(value => value.definition?.slug === 'material' && value.definition?.is_visible !== false)?.value
-          : product.product_type === 'spoke' ? spokesSeoProperties?.material : product.product_type === 'wheelset' ? wheelsetSeoProperties?.material : genericSchema?.material,
-        model: product.product_type === 'spoke' ? spokesSeoProperties?.model : genericSchema?.model,
+          : product.product_type === 'spoke' ? spokesSeoProperties?.material : product.product_type === 'wheelset' ? wheelsetSeoProperties?.material : product.product_type === 'hub' ? hubSeoProperties?.material : genericSchema?.material,
+        model: product.product_type === 'spoke' ? spokesSeoProperties?.model : product.product_type === 'hub' ? hubSeoProperties?.model : genericSchema?.model,
         color: product.product_type === 'spoke' ? spokesSeoProperties?.color : genericSchema?.color,
-        weightGrams: product.product_type === 'carbon_rim'
+        weightGrams: (product.product_type === 'carbon_rim'
           ? options.selectedVariant.value?.carbon_rim_specification?.net_weight_grams
-          : product.product_type === 'wheelset' ? wheelsetSeoProperties?.weightGrams : genericSchema?.weight_g,
+          : product.product_type === 'wheelset' ? wheelsetSeoProperties?.weightGrams : product.product_type === 'hub' ? buildHubVariantSeoProperties(options.selectedVariant.value?.hub_variant_specification).weightGrams : genericSchema?.weight_g) ?? undefined,
         additionalProperties: product.product_type === 'wheelset'
           ? wheelsetSeoProperties?.additionalProperties
           : product.product_type === 'spoke'
             ? spokesSeoProperties?.additionalProperties
-            : product.product_type === 'carbon_rim' ? [...(product.spec_values || [])
+            : product.product_type === 'hub'
+              ? hubSeoProperties?.additionalProperties
+              : product.product_type === 'carbon_rim' ? [...(product.spec_values || [])
           .filter(value => value.definition?.is_visible !== false && value.definition?.slug && value.value != null && value.value !== '')
           .map(value => ({ '@type': 'PropertyValue' as const, propertyID: value.definition!.slug, name: value.definition!.name, value: String(value.value), ...(value.definition!.unit ? { unitText: value.definition!.unit } : {}) })),
           ...(options.activeVariants.value.length === 1 ? buildCarbonRimSalesVariantEngineeringProperties(options.selectedVariant.value?.carbon_rim_specification) : []),
         ] : undefined,
         name: product.name,
-        mpn: product.product_type === 'wheelset' ? product.mpn : spokesSeoIdentifiers?.mpn,
-        gtin: product.product_type === 'wheelset' ? product.gtin : spokesSeoIdentifiers?.gtin,
+        mpn: product.product_type === 'wheelset' || product.product_type === 'hub' ? product.mpn : spokesSeoIdentifiers?.mpn,
+        gtin: product.product_type === 'wheelset' || product.product_type === 'hub' ? product.gtin : spokesSeoIdentifiers?.gtin,
         category: product.product_category?.name,
         brand: product.brand?.name,
         metaTitle: product.meta_title,
@@ -287,7 +300,7 @@ export function useProductDetailSeo(options: ProductDetailSeoOptions) {
             }
           : null,
         productGroupId: `product-${product.id}`,
-        variesBy: product.product_type === 'wheelset'
+        variesBy: product.product_type === 'wheelset' || product.product_type === 'hub'
           ? undefined
           : product.product_type === 'carbon_rim' ? ['spoke_hole_count', 'drilling_pattern', 'finish_code'] : options.variantOptionDefinitions.value.map((definition) => (
             `https://schema.org/${String(definition.slug || '').trim()}`

@@ -5,6 +5,7 @@
 ## 决策范围
 
 - 聊天关闭时，页面显示一个独立的轻量侧边聊天入口。
+- 独立入口使用与聊天面板收起手柄方向一致的左向 Chevron 箭头；箭头为绿色，浅色主体页面上用绿色描边和轻微外沿保持可见。
 - 聊天打开后，独立入口隐藏，`WhatsAppChatModal` 内部现有侧边手柄继续负责聊天面板的展开与收起。
 - 底部菜单移除 Chat 按钮，原位置改为 Tools。
 - 移动端移除顶部第一行的 Tools 图标，移动端底部菜单成为 Tools 的入口。
@@ -17,7 +18,7 @@
 | --- | --- | --- |
 | `StorefrontChatEntryHandle` | 聊天关闭时提供全局可发现的打开入口；显示延迟读取的未读提示 | 不导入聊天面板，不控制聊天收起状态 |
 | `GradientDockMenuDeferred` | 移动端只输出轻量入口，桌面端客户端挂载后加载完整底栏 | 不提前加载聊天模块 |
-| `GradientDockMenu` | 用户中心、Tools、QuickBuy、购物车四个底栏动作 | 不再持有聊天入口或聊天未读计数 |
+| `GradientDockMenu` | 用户中心、Tools、QuickBuy、购物车四个底栏动作；Tools 使用站点图标集的 `lucide:wrench` | 不再持有聊天入口或聊天未读计数 |
 | `useChatWidget` | 保存 `currentConversation`、`isChatOpen`、`isChatCollapsed`，并触发 overlay 激活 | 不负责入口样式 |
 | `StorefrontClientOverlaysDeferred` | 延迟挂载 overlay 容器；收到聊天状态后继续由内部 watcher 动态导入聊天面板 | 不在首屏导入 `WhatsAppChatModal` |
 | `WhatsAppChatModal` | 欢迎页、客服选择、消息和聊天内部折叠手柄 | 不承担聊天关闭状态下的全局入口 |
@@ -98,7 +99,7 @@
 ### 手机端
 
 - [ ] 首屏闲置 17 秒不请求 `WhatsAppChatModal`、聊天子组件或聊天 CSS，也没有这些模块对应的 preload；现有约 5 秒后的未读统计可以只加载聊天存储小模块。
-- [ ] 侧边入口可见、可聚焦、可本地化识别，底栏不再出现 Chat。
+- [ ] 侧边入口可见、可聚焦、可本地化识别；使用绿色左向 Chevron 箭头和可见描边，底栏不再出现 Chat。
 - [ ] 点击侧边入口后聊天模块和必要 CSS 各请求一次。
 - [ ] Chat 打开、收起、展开、关闭时入口和内部手柄没有重复或消失错误。
 - [ ] 再次打开聊天不重复下载动态模块。

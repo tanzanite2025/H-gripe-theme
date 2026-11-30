@@ -46,16 +46,16 @@ Copy-Item config/config.example.yaml config/config.yaml -ErrorAction SilentlyCon
 go run ./cmd/server
 ```
 
-Default local address:
+Default native DEV address:
 
-- API: `http://localhost:9200`
-- Health: `http://localhost:9200/health`
-- Ready: `http://localhost:9200/ready`
+- API: `http://localhost:10241`
+- Health: `http://localhost:10241/health`
+- Ready: `http://localhost:10241/ready`
 
 ## Smoke Test
 
 ```powershell
-Invoke-RestMethod http://localhost:9200/health
+Invoke-RestMethod http://localhost:10241/health
 ```
 
 Expected shape:

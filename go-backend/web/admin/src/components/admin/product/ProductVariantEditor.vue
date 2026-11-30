@@ -1,5 +1,5 @@
 <template>
-  <div class="space-y-3" :class="{ 'carbon-rim-sales-variants': dedicatedCarbonRim }">
+  <div class="space-y-3" :class="{ 'carbon-rim-sales-variants': dedicatedCarbonRim, 'hub-sales-variants': dedicatedHub }">
     <Alert>
       <Info class="size-4" />
       <AlertTitle>价格与库存按 SKU 维护</AlertTitle>
@@ -78,7 +78,7 @@
                     variant="ghost"
                     size="icon"
                     class="text-destructive hover:text-destructive"
-                    :disabled="variants.length <= 1 || (dedicatedCarbonRim && Boolean(variant.id))"
+                    :disabled="variants.length <= 1 || ((dedicatedCarbonRim || dedicatedHub) && Boolean(variant.id))"
                     :aria-label="`删除变体 ${variant.sku || index + 1}`"
                     @click="emit('remove', index)"
                   >
@@ -94,11 +94,21 @@
             <CarbonRimSalesVariantSpecificationFields :specification="variant.carbon_rim_specification" :persisted="Boolean(variant.id)" :locked="engineeringFactsLocked" />
           </TableCell>
         </TableRow>
+        <TableRow v-if="dedicatedHub && variant.hub_variant_specification" class="hub-engineering-fields-row">
+          <TableCell :colspan="9">
+            <HubDedicatedProductVariantSpecificationFields
+              :specification="variant.hub_variant_specification"
+              :sales-unit="hubSalesUnit || 'front_hub'"
+              :persisted="Boolean(variant.id)"
+              :locked="engineeringFactsLocked"
+            />
+          </TableCell>
+        </TableRow>
         </template>
       </TableBody>
     </Table>
 
-    <Button type="button" variant="outline" size="sm" @click="emit('add')">
+    <Button type="button" variant="outline" size="sm" :disabled="dedicatedHub && engineeringFactsLocked" @click="emit('add')">
       <Plus class="size-3.5" />
       添加变体
     </Button>
@@ -108,6 +118,7 @@
 <script setup lang="ts">
 import ProductShippingBillingTemplateSelectionDialog from './ProductShippingBillingTemplateSelectionDialog.vue'
 import CarbonRimSalesVariantSpecificationFields from './CarbonRimSalesVariantSpecificationFields.vue'
+import HubDedicatedProductVariantSpecificationFields from './HubDedicatedProductVariantSpecificationFields.vue'
 import { Info, Plus, Trash2 } from '@lucide/vue'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
@@ -118,16 +129,21 @@ import type {
   ProductVariantForm,
   ShippingTemplateRecord,
 } from '@/modules/product/productEditorTypes'
+import type { HubSalesUnitFormValue } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
 
 const defaultRadioName = `product-variant-default-${Math.random().toString(36).slice(2)}`
 
 const props = withDefaults(defineProps<{
   dedicatedCarbonRim?: boolean
+  dedicatedHub?: boolean
+  hubSalesUnit?: HubSalesUnitFormValue
   engineeringFactsLocked?: boolean
   variants: ProductVariantForm[]
   defaultIndex?: number
   shippingTemplates?: ShippingTemplateRecord[]
 }>(), {
+  dedicatedHub: false,
+  hubSalesUnit: 'front_hub',
   defaultIndex: 0,
   shippingTemplates: () => [],
 })

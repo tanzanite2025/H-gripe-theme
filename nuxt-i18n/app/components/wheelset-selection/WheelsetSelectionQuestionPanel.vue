@@ -38,6 +38,9 @@
       class="wheelset-selection-question-panel__content"
       :class="{ 'wheelset-selection-question-panel__content--collapsed': !isMobileQuestionExpanded }"
     >
+      <p v-if="question.helper" class="wheelset-selection-question-panel__helper">
+        {{ question.helper }}
+      </p>
       <div class="wheelset-selection-question-panel__options">
         <button
           v-for="option in question.options"
@@ -169,6 +172,14 @@ const emit = defineEmits<{
   flex-direction: column;
   gap: 1rem;
   overflow: hidden;
+}
+
+.wheelset-selection-question-panel__helper {
+  flex: 0 0 auto;
+  margin: 0;
+  color: var(--tz-text-secondary, #cbd5e1);
+  font-size: 0.875rem;
+  line-height: 1.5;
 }
 
 .wheelset-selection-question-panel__options {

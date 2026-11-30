@@ -72,6 +72,7 @@ type ProductCreateInput struct {
 	CarbonRimSpecification         *product.CarbonRimSpecification
 	BicycleTireSpecification       *product.BicycleTireSpecification
 	WheelsetSpecification          *product.WheelsetSpecification
+	HubSpecification               *product.HubSpecification
 	SpokeSpecification             *product.SpokesProductSpecification
 	GenericProductSchema           *product.GenericProductSchema
 	ProductSpecificationTemplateID *uint
@@ -117,6 +118,8 @@ type ProductUpdateInput struct {
 	UpdateBicycleTireSpecification       bool
 	WheelsetSpecification                *product.WheelsetSpecification
 	UpdateWheelsetSpecification          bool
+	HubSpecification                     *product.HubSpecification
+	UpdateHubSpecification               bool
 	SpokeSpecification                   *product.SpokesProductSpecification
 	UpdateSpokeSpecification             bool
 	GenericProductSchema                 *product.GenericProductSchema
@@ -240,6 +243,9 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	if err := s.validateDedicatedWheelsetCreation(input); err != nil {
 		return nil, err
 	}
+	if err := s.validateDedicatedHubCreation(input); err != nil {
+		return nil, err
+	}
 	if err := s.validateDedicatedSpokeCreation(input); err != nil {
 		return nil, err
 	}
@@ -310,7 +316,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	if err != nil {
 		return nil, err
 	}
-	variants, err := s.buildProductVariantsForDedicatedType(dedicatedProductTypeValue(input.ProductType), input.ProductSpecificationTemplateID, input.Variants, priceCurrency, optionValues)
+	variants, err := s.buildProductVariantsForDedicatedType(dedicatedProductTypeValue(input.ProductType), input.ProductSpecificationTemplateID, input.Variants, priceCurrency, optionValues, input.HubSpecification)
 	if err != nil {
 		return nil, err
 	}
@@ -353,6 +359,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		CarbonRimSpecification:         input.CarbonRimSpecification,
 		BicycleTireSpecification:       input.BicycleTireSpecification,
 		WheelsetSpecification:          input.WheelsetSpecification,
+		HubSpecification:               input.HubSpecification,
 		SpokeSpecification:             input.SpokeSpecification,
 		GenericProductSchema:           input.GenericProductSchema,
 		ProductSpecificationTemplateID: input.ProductSpecificationTemplateID,
@@ -492,6 +499,9 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	if err := s.validateDedicatedWheelsetUpdate(existingProduct, &input); err != nil {
 		return nil, err
 	}
+	if err := s.validateDedicatedHubUpdate(existingProduct, &input); err != nil {
+		return nil, err
+	}
 	if err := s.validateDedicatedSpokeUpdate(existingProduct, &input); err != nil {
 		return nil, err
 	}
@@ -510,6 +520,10 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	if input.UpdateWheelsetSpecification {
 		existingProduct.WheelsetSpecification = input.WheelsetSpecification
 		existingProduct.WheelsetSpecificationDirty = true
+	}
+	if input.UpdateHubSpecification {
+		existingProduct.HubSpecification = input.HubSpecification
+		existingProduct.HubSpecificationDirty = true
 	}
 	if input.UpdateSpokeSpecification {
 		existingProduct.SpokeSpecification = input.SpokeSpecification
@@ -719,7 +733,7 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 
 	var variants []product.ProductVariant
 	if input.UpdateVariants {
-		variants, err = s.buildProductVariantsForDedicatedType(existingProduct.ProductType, existingProduct.ProductSpecificationTemplateID, input.Variants, priceCurrency, effectiveOptionValues)
+		variants, err = s.buildProductVariantsForDedicatedType(existingProduct.ProductType, existingProduct.ProductSpecificationTemplateID, input.Variants, priceCurrency, effectiveOptionValues, existingProduct.HubSpecification)
 		if err != nil {
 			return nil, err
 		}

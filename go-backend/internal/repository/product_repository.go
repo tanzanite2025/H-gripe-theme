@@ -727,6 +727,14 @@ func productUpdateColumns(p *product.Product) map[string]interface{} {
 		encodedSpecification, _ := json.Marshal(p.WheelsetSpecification)
 		columns["wheelset_specification"] = string(encodedSpecification)
 	}
+	if p.HubSpecificationDirty {
+		if p.HubSpecification == nil {
+			columns["hub_specification"] = nil
+		} else {
+			encodedSpecification, _ := json.Marshal(p.HubSpecification)
+			columns["hub_specification"] = string(encodedSpecification)
+		}
+	}
 	if p.SpokeSpecificationDirty {
 		encodedSpecification, _ := json.Marshal(p.SpokeSpecification)
 		columns["spoke_specification"] = string(encodedSpecification)

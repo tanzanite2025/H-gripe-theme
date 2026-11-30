@@ -24,9 +24,9 @@ npm run dev
 
 Default local address:
 
-- Admin app: `http://localhost:9300`
+- Admin app: `http://localhost:10242`
 - Backend API base: `/api/admin`
-- Local backend: `http://localhost:9200`
+- Local backend: `http://localhost:10241`
 
 ## Build
 

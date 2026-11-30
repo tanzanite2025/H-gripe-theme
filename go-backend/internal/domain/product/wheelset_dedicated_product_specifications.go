@@ -88,6 +88,7 @@ func WheelsetProductLevelSpecificationFilterDefinitions() []WheelsetSpecificatio
 
 type WheelsetSpecification struct {
 	SchemaVersion     int                               `json:"schema_version"`
+	RidingUses        []string                          `json:"riding_uses"`
 	FrontWheel        WheelsetProductWheelSpecification `json:"front_wheel"`
 	RearWheel         WheelsetProductWheelSpecification `json:"rear_wheel"`
 	NetWeightG        *float64                          `json:"net_weight_g,omitempty"`
@@ -133,6 +134,7 @@ func (spec *WheelsetSpecification) Normalize() {
 	if spec == nil {
 		return
 	}
+	normalizeProductRidingUses(spec.RidingUses)
 	spec.FrontWheel.normalize()
 	spec.RearWheel.normalize()
 	for index := range spec.Certifications {
@@ -158,6 +160,9 @@ func (spec *WheelsetProductWheelSpecification) normalize() {
 func ValidateWheelsetSpecification(spec *WheelsetSpecification) error {
 	if spec == nil || spec.SchemaVersion != 1 {
 		return fmt.Errorf("wheelset_specification requires schema_version 1")
+	}
+	if err := ValidateProductRidingUses(spec.RidingUses, true); err != nil {
+		return err
 	}
 	if strings.TrimSpace(spec.FrontWheel.FreehubBody) != "" {
 		return fmt.Errorf("front_wheel.freehub_body is only supported on rear_wheel")

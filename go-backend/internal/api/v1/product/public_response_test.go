@@ -118,6 +118,7 @@ func TestPublicProductFromDomainExposesValidatedMpnAndGtinOnlyForWheelsets(t *te
 		StandardProductIdentifier:     "4006381333931",
 		WheelsetSpecification: &productdomain.WheelsetSpecification{
 			SchemaVersion: 1,
+			RidingUses:    []string{"road"},
 			FrontWheel: productdomain.WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
 			},

@@ -93,7 +93,7 @@ func TestWheelsetFitQuestionnaireRejectsUnregisteredAndDisabledSelectionConfigur
 	input := wheelsetFitQuestionInput(
 		0,
 		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
-		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost", Description: "常见山地后轴标准"}},
 	)
 	_, err := wheelsetFitQuestionnaireService.SaveQuestion(input)
 	require.Error(t, err)

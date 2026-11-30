@@ -78,12 +78,14 @@ type Node struct {
 }
 
 type Option struct {
-	Key           string            `json:"key"`
-	Label         map[string]string `json:"label,omitempty"`
-	Description   map[string]string `json:"description,omitempty"`
-	AnswerEffects map[string]string `json:"answer_effects,omitempty"`
-	QueryEffects  QueryEffects      `json:"query_effects,omitempty"`
-	NextNodeKey   string            `json:"next_node_key,omitempty"`
+	Key              string            `json:"key"`
+	Label            map[string]string `json:"label,omitempty"`
+	Description      map[string]string `json:"description,omitempty"`
+	IsUnknown        bool              `json:"is_unknown,omitempty"`
+	UnknownAnswerKey string            `json:"unknown_answer_key,omitempty"`
+	AnswerEffects    map[string]string `json:"answer_effects,omitempty"`
+	QueryEffects     QueryEffects      `json:"query_effects,omitempty"`
+	NextNodeKey      string            `json:"next_node_key,omitempty"`
 }
 
 type QueryEffects struct {

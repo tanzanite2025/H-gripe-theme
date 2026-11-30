@@ -149,3 +149,40 @@ func TestProductCategoryUpdateProtectsWheelComponentsTreePosition(t *testing.T) 
 		t.Fatalf("expected wheel components root protection error, got %v", err)
 	}
 }
+
+func TestHubSystemCategoryMustRemainUnderWheelComponentsAndEnabled(t *testing.T) {
+	service, db := newProductCategoryProtectionTestService(t)
+	root := product.ProductCategory{
+		Name:      "Wheel Components",
+		Slug:      SystemProductCategoryWheelComponentsSlug,
+		Depth:     1,
+		IsEnabled: true,
+	}
+	if err := db.Create(&root).Error; err != nil {
+		t.Fatalf("create wheel-components category: %v", err)
+	}
+	hubCategory := product.ProductCategory{
+		ParentID:  &root.ID,
+		Name:      "Hubs",
+		Slug:      SystemProductCategoryHubSlug,
+		Depth:     2,
+		IsEnabled: true,
+	}
+	if err := db.Create(&hubCategory).Error; err != nil {
+		t.Fatalf("create hub category: %v", err)
+	}
+
+	for _, input := range []ProductCategoryInput{
+		{ParentID: nil, Name: hubCategory.Name, Slug: hubCategory.Slug, IsEnabled: true},
+		{ParentID: &root.ID, Name: hubCategory.Name, Slug: "hubs-renamed", IsEnabled: true},
+		{ParentID: &root.ID, Name: hubCategory.Name, Slug: hubCategory.Slug, IsEnabled: false},
+	} {
+		_, err := service.Update(hubCategory.ID, input)
+		if !errors.Is(err, ErrProductCategorySystemProtected) {
+			t.Fatalf("hub category update error = %v, want system protection", err)
+		}
+	}
+	if err := service.Delete(hubCategory.ID); !errors.Is(err, ErrProductCategorySystemProtected) {
+		t.Fatalf("hub category delete error = %v, want system protection", err)
+	}
+}

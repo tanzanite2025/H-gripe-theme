@@ -14,6 +14,7 @@ func TestWheelsetPublicResponseUsesIndependentProductFactsWithoutTemplateValues(
 		ProductType: productdomain.ProductTypeWheelset,
 		WheelsetSpecification: &productdomain.WheelsetSpecification{
 			SchemaVersion: 1,
+			RidingUses:    []string{"gravel", "touring-bikepacking"},
 			FrontWheel: productdomain.WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCounts: []int{24, 28}, LacingPatterns: []string{"2x", "3x"},
 				RimDepthMM: &rimDepth, Material: "Carbon fiber",
@@ -49,6 +50,7 @@ func TestWheelsetPublicResponseUsesIndependentProductFactsWithoutTemplateValues(
 		values[value.Definition.Slug] = value.Value
 	}
 	for slug, expected := range map[string]string{
+		"riding-uses":            "Gravel 碎石骑行 / 旅行 / Bikepacking",
 		"front-wheel-size":       "700C",
 		"rear-wheel-size":        "650B",
 		"front-spoke-hole-count": "24, 28",

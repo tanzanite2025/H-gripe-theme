@@ -1,5 +1,12 @@
 <template>
   <AdminFormSection id="wheelset-product-specification" title="WHEELSET 产品级规格" description="分别记录前轮和后轮的制造商产品事实；没有可靠资料的可选字段留空。">
+    <AdminFormField label="适用骑行场景" required class="mb-6" description="可多选，按制造商资料或已审核的产品资料选择。">
+      <fieldset :disabled="locked" role="group" aria-label="适用骑行场景" class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        <label v-for="choice in productRidingUseFormChoices" :key="choice.value" class="flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
+          <input v-model="specification.riding_uses" type="checkbox" :value="choice.value" class="size-4 accent-primary" />{{ choice.label }}
+        </label>
+      </fieldset>
+    </AdminFormField>
     <div class="grid gap-x-8 gap-y-6 lg:grid-cols-2">
       <section class="min-w-0 space-y-4" aria-labelledby="wheelset-front-wheel-heading">
         <div class="border-b pb-2">
@@ -85,6 +92,7 @@ import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import { Input } from '@/components/ui/input'
 import type { WheelsetSpecificationForm } from '@/modules/product/wheelsetDedicatedProductSpecificationFormValuesAndValidation'
+import { productRidingUseFormChoices } from '@/modules/product/productRidingUseFormChoices'
 
 withDefaults(defineProps<{
   specification: WheelsetSpecificationForm

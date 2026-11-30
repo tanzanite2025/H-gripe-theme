@@ -38,22 +38,7 @@
         @click.stop="toggleToolsMegaNavigationFromDock"
       >
         <span class="dock-icon-slot">
-          <svg
-            class="w-full h-full"
-            viewBox="0 0 24 24"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
-          >
-            <path
-              d="m14.7 6.3 3-3 .9.9-3 3m-4.8 9.6 1.1-1.1 1.1 1.1-1.1 1.1m-1.4-8.1 1.4-1.4 1.4 1.4-1.4 1.4m5.2-4.6 1.6-1.6 1.3 1.3-1.6 1.6m-5.8 6.5 4.7-4.7 2.1 2.1-4.7 4.7h-2.1v-2.1Z"
-              fill="currentColor"
-            />
-            <path
-              d="m5.3 12.2 2.4-2.4 2.5 2.5-2.4 2.4-2.5-2.5Zm1.1-5.4 1.4-1.4 2.4 2.4-1.4 1.4-2.4-2.4Zm0 10.8 1.4-1.4 2.4 2.4-1.4 1.4-2.4-2.4Z"
-              fill="currentColor"
-            />
-          </svg>
+          <Icon name="lucide:wrench" class="w-full h-full" aria-hidden="true" />
         </span>
       </button>
 

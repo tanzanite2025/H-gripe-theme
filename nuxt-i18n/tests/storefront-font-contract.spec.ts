@@ -1,8 +1,9 @@
 import { expect, test, type Page } from '@playwright/test'
 import fs from 'node:fs'
+import { localDevelopmentPortConfiguration } from '../scripts/local-development-port-configuration'
 import { expectedStorefrontFontFaceFiles, originalStorefrontCjkFontSourcePath, parseStorefrontFontUnicodeRangeCodePoints, storefrontCjkCharacterShardManifest } from '../scripts/storefront-font-character-shard-contract'
 
-const storefrontUrl = process.env.STOREFRONT_URL || 'http://127.0.0.1:9199/'
+const storefrontUrl = process.env.STOREFRONT_URL || `http://127.0.0.1:${localDevelopmentPortConfiguration.storefront}/`
 const latinFontPath = '/fonts/MapleUI-Latin.00af3fec5b34.woff2'
 const cjkFontPaths = storefrontCjkCharacterShardManifest.shards.map(shard => `/fonts/${shard.filename}`)
 const originalFontReferenceTestRoute = '/__font-contract-original-reference.woff2'

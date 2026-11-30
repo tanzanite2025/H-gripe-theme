@@ -5,6 +5,7 @@
     "dev": "powershell -ExecutionPolicy Bypass -File ./start-dev.ps1",
     "dev:stop": "powershell -ExecutionPolicy Bypass -File ./start-dev.ps1 -StopOnly",
     "dev:ports": "powershell -ExecutionPolicy Bypass -File ./start-dev.ps1 -PortsOnly",
+    "check:local-development-port-configuration": "node scripts/check-local-development-port-configuration.mjs",
     "generate:website-name-defaults": "node scripts/generate-website-name-defaults.mjs",
     "check:website-name-defaults": "node scripts/generate-website-name-defaults.mjs --check"
   }

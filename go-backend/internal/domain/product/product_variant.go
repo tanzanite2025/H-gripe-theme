@@ -12,6 +12,7 @@ import (
 
 type ProductVariant struct {
 	CarbonRimSpecification   *CarbonRimVariantSpecification   `gorm:"serializer:json;type:jsonb" json:"carbon_rim_specification,omitempty"`
+	HubVariantSpecification  *HubVariantSpecification         `gorm:"serializer:json;type:jsonb" json:"hub_variant_specification,omitempty"`
 	ID                       uint                             `gorm:"primarykey" json:"id"`
 	ProductID                uint                             `gorm:"not null;index" json:"product_id"`
 	MasterVariantID          *uint                            `gorm:"index" json:"master_variant_id,omitempty"`
@@ -65,12 +66,16 @@ func (v *ProductVariant) AfterFind(tx *gorm.DB) error {
 		return nil
 	}
 	var master struct {
-		Stock                  int
-		CarbonRimSpecification *CarbonRimVariantSpecification `gorm:"serializer:json;type:jsonb"`
+		Stock                   int
+		CarbonRimSpecification  *CarbonRimVariantSpecification `gorm:"serializer:json;type:jsonb"`
+		HubVariantSpecification *HubVariantSpecification       `gorm:"serializer:json;type:jsonb"`
 	}
 	columns := []string{"stock"}
 	if v.CarbonRimSpecification != nil {
 		columns = append(columns, "carbon_rim_specification")
+	}
+	if v.HubVariantSpecification != nil {
+		columns = append(columns, "hub_variant_specification")
 	}
 	if err := tx.Model(&ProductVariant{}).Select(columns).Where("id = ?", *v.MasterVariantID).First(&master).Error; err != nil {
 		return err
@@ -78,6 +83,9 @@ func (v *ProductVariant) AfterFind(tx *gorm.DB) error {
 	v.Stock = master.Stock
 	if v.CarbonRimSpecification != nil {
 		v.CarbonRimSpecification = master.CarbonRimSpecification
+	}
+	if v.HubVariantSpecification != nil {
+		v.HubVariantSpecification = master.HubVariantSpecification
 	}
 	return nil
 }

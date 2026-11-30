@@ -113,6 +113,7 @@ func buildWheelsetFitQuestionnaireConfig(questionnaire *wheelsetfit.Questionnair
 			Key:       question.QuestionKey,
 			Type:      selectionassistant.NodeTypeQuestion,
 			Prompt:    localizedQuestionPromptMap(question, sourceLocale),
+			Helper:    localizedQuestionHelpBodyMap(question, sourceLocale),
 			HelpTitle: localizedQuestionHelpTitleMap(question, sourceLocale),
 			HelpBody:  localizedQuestionHelpBodyMap(question, sourceLocale),
 			Options:   localizedQuestionOptions(question, sourceLocale, nextNodeKey),
@@ -214,13 +215,23 @@ func localizedQuestionOptions(question wheelsetfit.Question, sourceLocale, nextN
 			continue
 		}
 		optionTranslations := wheelsetFitOptionTranslationsByLocale(&option)
+		answerEffects := map[string]string{question.AnswerKey: option.AnswerValue}
+		if option.IsUnknown && question.AnswerKey == "preferred_use" {
+			answerEffects = nil
+		}
+		unknownAnswerKey := ""
+		if option.IsUnknown {
+			unknownAnswerKey = question.AnswerKey
+		}
 		result = append(result, selectionassistant.Option{
-			Key:           option.OptionKey,
-			Label:         localizedOptionLabelMap(optionTranslations, sourceLocale),
-			Description:   localizedOptionDescriptionMap(optionTranslations, sourceLocale),
-			AnswerEffects: map[string]string{question.AnswerKey: option.AnswerValue},
-			QueryEffects:  localizedOptionQueryEffects(option.ProductFilterEffects),
-			NextNodeKey:   nextNodeKey,
+			Key:              option.OptionKey,
+			Label:            localizedOptionLabelMap(optionTranslations, sourceLocale),
+			Description:      localizedOptionDescriptionMap(optionTranslations, sourceLocale),
+			IsUnknown:        option.IsUnknown,
+			UnknownAnswerKey: unknownAnswerKey,
+			AnswerEffects:    answerEffects,
+			QueryEffects:     localizedOptionQueryEffects(option.ProductFilterEffects),
+			NextNodeKey:      nextNodeKey,
 		})
 	}
 	return result

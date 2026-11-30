@@ -54,7 +54,7 @@ const emit = defineEmits<{
   height: auto;
   min-height: 0;
   box-sizing: border-box;
-  flex: 1 1 0;
+  flex: 0 0 auto;
   flex-direction: column;
   justify-content: space-between;
   gap: 1.5rem;

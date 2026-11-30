@@ -1,7 +1,7 @@
 # Gallery API 测试脚本
 # 测试所有 Gallery 相关的 API 端点
 
-$baseUrl = "http://localhost:9200"
+$baseUrl = if ($env:GO_API_BASE_URL) { $env:GO_API_BASE_URL } else { "http://localhost:10241" }
 $apiUrl = "$baseUrl/api/v1"
 
 Write-Host "=== Gallery API 测试 ===" -ForegroundColor Cyan

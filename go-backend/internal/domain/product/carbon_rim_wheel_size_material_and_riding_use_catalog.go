@@ -18,30 +18,8 @@ var carbonRimWheelSizeDefinitions = map[string]CarbonRimWheelSizeDefinition{
 	"20-inch-451": {451, "20 inch (451 mm BSD)"},
 }
 
-var carbonRimRidingUseLabels = map[string][2]string{
-	"road": {"Road cycling", "公路骑行"}, "gravel": {"Gravel cycling", "Gravel 碎石骑行"},
-	"cyclocross": {"Cyclocross", "公路越野 CX"}, "cross-country": {"Cross-country MTB", "山地越野 XC"},
-	"trail": {"Trail MTB", "山地林道 Trail"}, "enduro": {"Enduro MTB", "山地耐力 Enduro"},
-	"downhill": {"Downhill MTB", "山地下坡 DH"}, "triathlon-time-trial": {"Triathlon / time trial", "铁人三项 / 计时赛"},
-	"touring-bikepacking": {"Touring / bikepacking", "旅行 / Bikepacking"}, "urban-commuting": {"Urban commuting", "城市通勤"},
-}
-
 func CarbonRimWheelSizeDisplayLabel(wheelSize string) string {
 	return carbonRimWheelSizeDefinitions[wheelSize].Label
-}
-
-func CarbonRimRidingUseDisplayLabels(ridingUses []string, locale string) []string {
-	labels := make([]string, 0, len(ridingUses))
-	for _, ridingUse := range ridingUses {
-		if names, exists := carbonRimRidingUseLabels[ridingUse]; exists {
-			if locale == "zh_cn" {
-				labels = append(labels, names[1])
-			} else {
-				labels = append(labels, names[0])
-			}
-		}
-	}
-	return labels
 }
 
 // New products require these facts. Older version-1 documents may omit them
@@ -68,12 +46,5 @@ func ValidateCarbonRimWheelSizeMaterialAndRidingUses(spec *CarbonRimSpecificatio
 	if len(spec.MaterialDetails) > 500 {
 		return fmt.Errorf("material_details exceeds 500 bytes")
 	}
-	seen := make(map[string]bool)
-	for _, ridingUse := range spec.RidingUses {
-		if _, exists := carbonRimRidingUseLabels[ridingUse]; !exists || seen[ridingUse] {
-			return fmt.Errorf("riding_uses contains an unknown or duplicate riding discipline")
-		}
-		seen[ridingUse] = true
-	}
-	return nil
+	return ValidateProductRidingUses(spec.RidingUses, false)
 }

@@ -1,6 +1,7 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 import { defineNuxtConfig } from 'nuxt/config'
 import { fileURLToPath } from 'node:url'
+import { localDevelopmentApiOrigin } from './scripts/local-development-port-configuration'
 import locales from './app/i18n/locales.manifest'
 import { buildStorefrontRouteRules } from './config/storefront/route-rules'
 import { createPublicClientEntryJavascriptDependencyBoundaryPlugin } from './config/storefront/public-client-entry-javascript-dependency-boundary-plugin'
@@ -25,7 +26,7 @@ const publicApiBase = trimTrailingSlash(
   env.NUXT_PUBLIC_API_BASE || env.GO_API_BASE || env.API_BASE || ''
 )
 const publicSiteUrl = trimTrailingSlash(env.NUXT_SITE_URL || env.NUXT_PUBLIC_SITE_URL || '')
-const internalApiOrigin = trimTrailingSlash(env.API_INTERNAL_ORIGIN || 'http://localhost:9200')
+const internalApiOrigin = trimTrailingSlash(env.API_INTERNAL_ORIGIN || localDevelopmentApiOrigin)
 const imageProvider = env.NUXT_IMAGE_PROVIDER || 'ipx'
 const imageInternalOrigin = trimTrailingSlash(env.NUXT_IMAGE_INTERNAL_ORIGIN || '')
 const imageMaxInputPixels = Number(env.NUXT_IMAGE_MAX_INPUT_PIXELS || '24000000')

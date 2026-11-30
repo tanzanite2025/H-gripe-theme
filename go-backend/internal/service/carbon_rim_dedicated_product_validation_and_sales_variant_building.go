@@ -94,9 +94,12 @@ func (s *ProductService) validateDedicatedCarbonRimUpdate(existing *product.Prod
 	return nil
 }
 
-func (s *ProductService) buildProductVariantsForDedicatedType(kind string, templateID *uint, inputs []ProductVariantInput, currency string, options []product.ProductVariantOptionValue) ([]product.ProductVariant, error) {
+func (s *ProductService) buildProductVariantsForDedicatedType(kind string, templateID *uint, inputs []ProductVariantInput, currency string, options []product.ProductVariantOptionValue, hubSpecification *product.HubSpecification) ([]product.ProductVariant, error) {
 	if kind == product.ProductTypeSpoke && len(inputs) == 0 {
 		return []product.ProductVariant{}, nil
+	}
+	if kind == product.ProductTypeHub {
+		return s.buildDedicatedHubProductVariants(hubSpecification, inputs, currency)
 	}
 	if kind != product.ProductTypeCarbonRim {
 		return s.buildVariants(templateID, inputs, currency, options)

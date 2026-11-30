@@ -121,6 +121,7 @@ export interface WheelsetWheelProductSpecification {
 
 export interface WheelsetProductSpecification {
   schema_version: 1
+  riding_uses: string[]
   front_wheel: WheelsetWheelProductSpecification
   rear_wheel: WheelsetWheelProductSpecification
   net_weight_g?: number | null
@@ -175,8 +176,50 @@ export interface GenericProductSchema {
   weight_g?: number | null
 }
 
+export interface HubSpokeFlangeGeometry {
+  left_flange_distance_from_center_mm: number
+  right_flange_distance_from_center_mm: number
+  left_flange_pcd_mm: number
+  right_flange_pcd_mm: number
+}
+
+export interface HubProductPositionFacts {
+  material?: string
+  bearing_type?: string
+  spoke_flange_geometry?: HubSpokeFlangeGeometry
+}
+
+export interface HubProductSpecification {
+  schema_version: 1
+  sales_unit: 'front_hub' | 'rear_hub' | 'hubset'
+  model: string
+  riding_uses: string[]
+  front_hub?: HubProductPositionFacts
+  rear_hub?: HubProductPositionFacts
+}
+
+export interface HubVariantPositionConfiguration {
+  axle_type: 'quick_release' | 'thru_axle' | 'bolt_on' | 'other'
+  axle_standard: string
+  axle_spacing_mm: number
+  brake_interface: '6_bolt' | 'center_lock' | 'rim_brake' | 'no_disc_mount' | 'other'
+  spoke_hole_count: number
+  spoke_hole_distribution?: 'uniform' | 'paired' | '2-to-1' | 'g3' | 'other'
+  spoke_head_style: 'j_bend' | 'straight_pull' | 'other'
+  spoke_hole_diameter_mm?: number
+  weight_g?: number
+  drive_interface?: 'freehub' | 'freewheel' | 'fixed' | 'single_speed' | 'internal_gear' | 'other'
+  freehub_body?: string
+}
+
+export interface HubVariantSpecification {
+  front_hub?: HubVariantPositionConfiguration
+  rear_hub?: HubVariantPositionConfiguration
+}
+
 export interface ProductVariant {
   carbon_rim_specification?: CarbonRimVariantSpecification
+  hub_variant_specification?: HubVariantSpecification
   id: number
   sku?: string
   title?: string
@@ -309,6 +352,7 @@ export interface ProductBreadcrumb {
 export interface GoProduct {
   carbon_rim_specification?: CarbonRimProductSpecification
   wheelset_specification?: WheelsetProductSpecification
+  hub_specification?: HubProductSpecification
   spoke_specification?: SpokesProductSpecification
   generic_product_schema?: GenericProductSchema
   product_type?: string

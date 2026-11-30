@@ -46,6 +46,7 @@
     "i18n:build": "tsx scripts/i18n/build-locales.ts",
     "i18n:check": "tsx scripts/i18n/check-messages.ts",
     "test:seo": "tsx scripts/seo/test-product-output.ts",
+    "test:hub-sales-variant-display-label": "tsx scripts/hub-sales-variant-display-label-regression.test.ts",
     "check:seo-ssr": "tsx scripts/seo/check-product-ssr.ts",
     "check:home-ssr": "tsx scripts/seo/check-homepage-ssr.ts",
     "check:seo-sitemap": "tsx scripts/seo/check-sitemap-xml.ts",

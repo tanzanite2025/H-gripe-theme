@@ -1,6 +1,7 @@
 import { computed, ref, watch, type Ref } from 'vue'
 import { useI18n, useRoute } from '#imports'
 import { majorToMinor, minorToMajor } from '~/utils/money'
+import { buildHubSalesVariantDisplayLabel } from '~/utils/productDetail/hubSalesVariantDisplayLabel'
 import {
   PRODUCT_DETAIL_HIDDEN_SPEC_SLUGS,
   displayPriceSnapshotForCurrency,
@@ -297,6 +298,7 @@ export function useProductDetailVariants(
   }
 
   const variantOptionGroups = computed<ProductVariantOptionGroup[]>(() => {
+    if (product.value?.product_type === 'hub') return []
     return variantOptionSlugs.value
       .map((slug) => {
         const definition = specDefinitionsBySlug.value.get(slug)
@@ -367,6 +369,14 @@ export function useProductDetailVariants(
   }
 
   const variantLabel = (variant: ProductVariant) => {
+    if (product.value?.product_type === 'hub') {
+      return buildHubSalesVariantDisplayLabel({
+        specification: variant.hub_variant_specification,
+        locale: locale.value,
+        title: variant.title,
+        sku: variant.sku,
+      })
+    }
     const options = Object.values(parseProductVariantOptions(variant)).filter(Boolean)
     const optionText = options.join(' / ')
     const title = variant.title || optionText || 'Option'
@@ -400,6 +410,10 @@ export function useProductDetailVariants(
     )
 
     if (!variant) return appendSelectedWheelsetModel(productName)
+
+    if (product.value?.product_type === 'hub') {
+      return appendSelectedWheelsetModel(`${productName} - ${variantLabel(variant)}`)
+    }
 
     const optionText = Object.values(parseProductVariantOptions(variant)).filter(Boolean).join(' / ')
     if (optionText) return appendSelectedWheelsetModel(`${productName} - ${optionText}`)

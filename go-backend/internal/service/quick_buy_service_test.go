@@ -619,6 +619,7 @@ func TestQuickBuyServiceFiltersDedicatedWheelsetsByCategoryWithoutTemplateBindin
 		ProductCategoryID: &productCategoryID,
 		WheelsetSpecification: &productdomain.WheelsetSpecification{
 			SchemaVersion: 1,
+			RidingUses:    []string{"enduro"},
 			FrontWheel: productdomain.WheelsetProductWheelSpecification{
 				WheelSize:       "29",
 				SpokeHoleCounts: []int{24},

@@ -5,6 +5,7 @@ import { buildWheelsetProductLevelSeoProperties } from '../app/utils/seo/wheelse
 
 const specification: WheelsetProductSpecification = {
   schema_version: 1,
+  riding_uses: ['gravel', 'touring-bikepacking'],
   front_wheel: {
     wheel_size: '700C',
     spoke_hole_counts: [24, 28],
@@ -97,6 +98,7 @@ assert.equal(mixedMaterials.material, undefined)
 
 const emptyOptionalFacts = buildWheelsetProductLevelSeoProperties({
   schema_version: 1,
+  riding_uses: ['road'],
   front_wheel: { wheel_size: '700C', spoke_hole_counts: [24], lacing_patterns: ['2x'] },
   rear_wheel: { wheel_size: '700C', spoke_hole_counts: [28], lacing_patterns: ['3x'] },
 })

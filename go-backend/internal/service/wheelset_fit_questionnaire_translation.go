@@ -80,6 +80,9 @@ func translatedWheelsetFitOptionRevision(translation wheelsetfit.OptionTranslati
 	if translation.Label == "" {
 		return 0
 	}
+	if translation.Description == "" {
+		return 0
+	}
 	return sourceRevision
 }
 

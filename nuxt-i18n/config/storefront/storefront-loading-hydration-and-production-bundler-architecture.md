@@ -138,7 +138,7 @@ PageSpeed / Lighthouse 与搜索引擎抓取没有统一的“10 秒结束”时
 
 ### 聊天侧边入口与 Tools 底栏入口：桌面／移动边界
 
-2026-11-29 新增契约见 [`storefront-chat-side-handle-and-mobile-tools-loading-contract.md`](./storefront-chat-side-handle-and-mobile-tools-loading-contract.md)。聊天关闭时由全局轻量 `StorefrontChatEntryHandle` 提供入口；它只包含内联 SVG、CSS 和聊天状态调用，聊天模块仍由 `currentConversation` 变化后的动态 import 加载。聊天打开后独立入口隐藏，`WhatsAppChatModal` 内部现有手柄继续只负责展开／收起；聊天关闭时入口重新出现。
+2026-11-29 新增契约见 [`storefront-chat-side-handle-and-mobile-tools-loading-contract.md`](./storefront-chat-side-handle-and-mobile-tools-loading-contract.md)。聊天关闭时由全局轻量 `StorefrontChatEntryHandle` 提供入口；它只包含内联 SVG、CSS 和聊天状态调用，聊天模块仍由 `currentConversation` 变化后的动态 import 加载。独立入口使用与聊天面板收起手柄一致的左向绿色 Chevron，并用绿色描边和轻微外沿保证浅色页面上的可见度。聊天打开后独立入口隐藏，`WhatsAppChatModal` 内部现有手柄继续只负责展开／收起；聊天关闭时入口重新出现。
 
 底部菜单不再渲染 Chat 按钮或同步读取聊天存储。原位置改为 Tools：移动端移除顶部第一行 Tools 图标，底栏通过 `SiteHeader` 的共享 Mega Menu 状态和事件打开同一个 Tools 面板；桌面端顶部 Tools 主导航保留。Tools 的焦点／指针预热和点击切换继续调用原有导航资源链，底栏不得复制 `HeaderMegaMenu`。
 

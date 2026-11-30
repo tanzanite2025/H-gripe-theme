@@ -4,6 +4,7 @@ export interface ProductFormRecord {
   carbon_rim_specification?: import('./carbonRimDedicatedSpecificationFormValuesAndValidation').CarbonRimSpecificationForm | null
   bicycle_tire_specification?: import('./bicycleTireDedicatedSpecificationFormValuesAndValidation').BicycleTireSpecificationForm | null
   wheelset_specification?: import('./wheelsetDedicatedProductSpecificationFormValuesAndValidation').WheelsetSpecificationForm | null
+  hub_specification?: import('./hubDedicatedProductSpecificationFormValuesAndValidation').HubSpecificationForm | null
   spoke_specification?: import('./spokesDedicatedProductSpecificationFormValuesAndValidation').SpokesProductSpecificationForm | null
   generic_product_schema?: {
     schema_version: 1
@@ -61,6 +62,7 @@ export interface ProductMediaForm {
 
 export interface ProductVariantForm {
   carbon_rim_specification?: import('./carbonRimDedicatedSpecificationFormValuesAndValidation').CarbonRimVariantSpecificationForm
+  hub_variant_specification?: import('./hubDedicatedProductSpecificationFormValuesAndValidation').HubVariantSpecificationForm
   id?: number | string | null
   sku?: string
   title?: string

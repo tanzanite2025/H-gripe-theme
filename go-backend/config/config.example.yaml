@@ -1,9 +1,9 @@
 # Storefront Go Backend Configuration
 
 server:
-  port: ":9200"
+  port: ":10241"
   mode: "debug"  # debug, release, test
-  base_url: "http://localhost:9200"  # 用于生成 Sitemap 和 URL
+  base_url: "http://localhost:10241"  # 用于生成 Sitemap 和 URL
   read_timeout: 60
   read_header_timeout: 10
   write_timeout: 60
@@ -48,8 +48,8 @@ oauth:
 google_merchant:
   client_id: ""  # GOOGLE_MERCHANT_CLIENT_ID
   client_secret: ""  # GOOGLE_MERCHANT_CLIENT_SECRET
-  redirect_url: "http://localhost:9200/api/admin/google-merchant/oauth/callback"
-  post_connect_url: "http://localhost:9300/google-merchant"
+  redirect_url: "http://localhost:10241/api/admin/google-merchant/oauth/callback"
+  post_connect_url: "http://localhost:10242/google-merchant"
   token_encryption_key: ""  # Set via GOOGLE_MERCHANT_TOKEN_ENCRYPTION_KEY
   state_ttl_seconds: 600
 
@@ -66,24 +66,24 @@ social_oauth:
   meta:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:9200/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:10241/api/admin/social/oauth/callback"
     scopes: ""
   x:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:9200/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:10241/api/admin/social/oauth/callback"
     scopes: ""
   youtube:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:9200/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:10241/api/admin/social/oauth/callback"
     scopes: ""
   reddit:
     client_id: ""
     client_secret: ""
-    redirect_url: "http://localhost:9200/api/admin/social/oauth/callback"
+    redirect_url: "http://localhost:10241/api/admin/social/oauth/callback"
     scopes: ""
-  post_connect_url: "http://localhost:9300/social"
+  post_connect_url: "http://localhost:10242/social"
   token_encryption_key: ""
   state_ttl_seconds: 600
   meta_graph_api_version: "v23.0"
@@ -114,14 +114,12 @@ i18n:
 
 cors:
   allowed_origins:
-    - "http://localhost:9199"
-    - "http://127.0.0.1:9199"
-    - "http://localhost:9100"
-    - "http://127.0.0.1:9100"
-    - "http://localhost:9200"
-    - "http://127.0.0.1:9200"
-    - "http://localhost:9300"
-    - "http://127.0.0.1:9300"
+    - "http://localhost:10240"
+    - "http://127.0.0.1:10240"
+    - "http://localhost:10241"
+    - "http://127.0.0.1:10241"
+    - "http://localhost:10242"
+    - "http://127.0.0.1:10242"
   allowed_methods:
     - "GET"
     - "POST"

@@ -8,6 +8,7 @@ import (
 func TestWheelsetSpecificationAllowsDifferentFrontAndRearSizesAndMissingOptionalFields(t *testing.T) {
 	specification := &WheelsetSpecification{
 		SchemaVersion: 1,
+		RidingUses:    []string{"gravel", "touring-bikepacking"},
 		FrontWheel: WheelsetProductWheelSpecification{
 			WheelSize:       "700C",
 			SpokeHoleCounts: []int{24, 28},
@@ -31,6 +32,7 @@ func TestWheelsetSpecificationAllowsDifferentFrontAndRearSizesAndMissingOptional
 func TestValidateWheelsetSpecificationRequiresFrontAndRearProductFacts(t *testing.T) {
 	valid := WheelsetSpecification{
 		SchemaVersion: 1,
+		RidingUses:    []string{"road"},
 		FrontWheel: WheelsetProductWheelSpecification{
 			WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
 		},
@@ -48,12 +50,16 @@ func TestValidateWheelsetSpecificationRequiresFrontAndRearProductFacts(t *testin
 		{"rear spoke hole counts", func(spec *WheelsetSpecification) { spec.RearWheel.SpokeHoleCounts = nil }},
 		{"front lacing patterns", func(spec *WheelsetSpecification) { spec.FrontWheel.LacingPatterns = nil }},
 		{"rear lacing patterns", func(spec *WheelsetSpecification) { spec.RearWheel.LacingPatterns = nil }},
+		{"missing riding uses", func(spec *WheelsetSpecification) { spec.RidingUses = nil }},
+		{"unknown riding use", func(spec *WheelsetSpecification) { spec.RidingUses = []string{"unknown-use"} }},
+		{"duplicate riding use", func(spec *WheelsetSpecification) { spec.RidingUses = []string{"road", "road"} }},
 		{"unsupported schema version", func(spec *WheelsetSpecification) { spec.SchemaVersion = 2 }},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			specification := valid
+			specification.RidingUses = append([]string(nil), valid.RidingUses...)
 			specification.FrontWheel.SpokeHoleCounts = append([]int(nil), valid.FrontWheel.SpokeHoleCounts...)
 			specification.FrontWheel.LacingPatterns = append([]string(nil), valid.FrontWheel.LacingPatterns...)
 			specification.RearWheel.SpokeHoleCounts = append([]int(nil), valid.RearWheel.SpokeHoleCounts...)
@@ -73,6 +79,7 @@ func TestValidateWheelsetSpecificationRejectsInvalidOptionalValues(t *testing.T)
 	valid := func() WheelsetSpecification {
 		return WheelsetSpecification{
 			SchemaVersion: 1,
+			RidingUses:    []string{"road"},
 			FrontWheel: WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
 			},

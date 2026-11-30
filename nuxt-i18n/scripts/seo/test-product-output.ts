@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { buildProductSeoDocument } from '../../app/utils/seo/product'
 import { createSeoJsonLdScript } from '../../app/utils/seo/jsonLd'
 import { extractProductDetailPayload } from '../../app/utils/productDetail'
+import { buildHubProductLevelSeoProperties, buildHubVariantSeoProperties } from '../../app/utils/seo/hubProductLevelSeoProperties'
 
 assert.equal(extractProductDetailPayload({ data: [], items: [] }), null)
 assert.equal(extractProductDetailPayload({ data: {} }), null)
@@ -187,6 +188,26 @@ assert.equal(
   ).schema,
   null,
 )
+
+const hubProperties = buildHubProductLevelSeoProperties({
+  schema_version: 1,
+  sales_unit: 'hubset',
+  model: 'Road Disc Hub Set',
+  riding_uses: ['road', 'gravel'],
+  front_hub: { material: 'Aluminum', bearing_type: 'Sealed cartridge' },
+  rear_hub: { material: 'Aluminum', bearing_type: 'Sealed cartridge' },
+})
+assert.equal(hubProperties.model, 'Road Disc Hub Set')
+assert.equal(hubProperties.material, 'Aluminum')
+assert.ok(hubProperties.additionalProperties.some(value => value.propertyID === 'riding-use' && value.value === 'road'))
+assert.ok(hubProperties.additionalProperties.every(value => !String(value.propertyID).includes('compatib')))
+
+const hubVariantProperties = buildHubVariantSeoProperties({
+  front_hub: { axle_type: 'thru_axle', axle_standard: '12x100 mm', axle_spacing_mm: 100, brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'j_bend', weight_g: 140 },
+  rear_hub: { axle_type: 'thru_axle', axle_standard: '12x142 mm', axle_spacing_mm: 142, brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'straight_pull', drive_interface: 'freehub', freehub_body: 'Shimano HG road', weight_g: 245 },
+})
+assert.equal(hubVariantProperties.weightGrams, 385)
+assert.ok(hubVariantProperties.additionalProperties.some(value => value.propertyID === 'rear-freehub-body' && value.value === 'Shimano HG road'))
 
 const noOfferSeo = buildProductSeoDocument(
   { name: 'No Offer Product', imageUrls: ['/media/no-offer.jpg'] },

@@ -9,6 +9,14 @@ $ErrorActionPreference = 'Stop'
 
 $Root = Split-Path -Parent $MyInvocation.MyCommand.Path
 $LogDir = Join-Path $Root 'output/dev'
+$portConfigurationPath = Join-Path $Root 'nuxt-i18n/config/local-development-port-configuration.json'
+$portConfiguration = Get-Content -LiteralPath $portConfigurationPath -Raw | ConvertFrom-Json
+foreach ($portName in @('storefront', 'api', 'admin', 'siteQualityRunner', 'postgres', 'redis')) {
+  $configuredPort = 0
+  if (-not [int]::TryParse([string]$portConfiguration.$portName, [ref]$configuredPort) -or $configuredPort -lt 1 -or $configuredPort -gt 65535) {
+    throw "The local development port configuration has an invalid '$portName' port."
+  }
+}
 if ([string]::IsNullOrWhiteSpace($LocalMediaAccessConfigurationPath)) {
   $LocalMediaAccessConfigurationPath = Join-Path $Root 'local-development-reviewed-historical-customer-service-attachment-access.json'
 }
@@ -89,7 +97,7 @@ function Get-ValidatedLocalDevelopmentHistoricalAttachmentAccessEnvironment([str
   return $localMediaAccessEnvironment
 }
 
-$postgresHostPort = 9410
+$postgresHostPort = [int]$portConfiguration.postgres
 $postgresHostPortOverride = [Environment]::GetEnvironmentVariable('POSTGRES_HOST_PORT', 'Process')
 if (-not [string]::IsNullOrWhiteSpace($postgresHostPortOverride)) {
   $parsedPostgresHostPort = 0
@@ -99,7 +107,7 @@ if (-not [string]::IsNullOrWhiteSpace($postgresHostPortOverride)) {
   $postgresHostPort = $parsedPostgresHostPort
 }
 
-$redisHostPort = 10662
+$redisHostPort = [int]$portConfiguration.redis
 $redisHostPortOverride = [Environment]::GetEnvironmentVariable('REDIS_HOST_PORT', 'Process')
 if (-not [string]::IsNullOrWhiteSpace($redisHostPortOverride)) {
   $parsedRedisHostPort = 0
@@ -109,7 +117,7 @@ if (-not [string]::IsNullOrWhiteSpace($redisHostPortOverride)) {
   $redisHostPort = $parsedRedisHostPort
 }
 
-$siteQualityRunnerHostPort = 10243
+$siteQualityRunnerHostPort = [int]$portConfiguration.siteQualityRunner
 $siteQualityRunnerHostPortOverride = [Environment]::GetEnvironmentVariable('SITE_QUALITY_RUNNER_HOST_PORT', 'Process')
 if (-not [string]::IsNullOrWhiteSpace($siteQualityRunnerHostPortOverride)) {
   $parsedSiteQualityRunnerHostPort = 0
@@ -120,15 +128,19 @@ if (-not [string]::IsNullOrWhiteSpace($siteQualityRunnerHostPortOverride)) {
 }
 
 $Ports = [ordered]@{
-  Storefront = 10240
-  Api        = 10241
-  Admin      = 10242
+  Storefront = [int]$portConfiguration.storefront
+  Api        = [int]$portConfiguration.api
+  Admin      = [int]$portConfiguration.admin
   SiteQualityRunner = $siteQualityRunnerHostPort
   Postgres   = $postgresHostPort
   Redis      = $redisHostPort
 }
 
 $AppPorts = @($Ports.Storefront, $Ports.Api, $Ports.Admin)
+$configuredPortValues = @($Ports.Values | ForEach-Object { [int]$_ })
+if (@($configuredPortValues | Sort-Object -Unique).Count -ne $configuredPortValues.Count) {
+  throw 'Local development service ports must be unique.'
+}
 
 function Write-Section($Text) {
   Write-Host ''

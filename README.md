@@ -70,7 +70,12 @@ The root development command starts local infrastructure and the three app serve
 - PostgreSQL host port: `localhost:9410` (override with `POSTGRES_HOST_PORT`)
 - Redis host port: `localhost:10662` (override with `REDIS_HOST_PORT`)
 
-It also clears the app ports before starting and writes logs under `output/dev/`.
+These native DEV ports come from `nuxt-i18n/config/local-development-port-configuration.json`.
+Run `npm run check:local-development-port-configuration` to verify that the
+launchers and Go backend defaults still match it. Docker Compose keeps its own
+host mappings (`9100` for storefront and `9200` for API).
+
+The launcher also clears the app ports before starting and writes logs under `output/dev/`.
 
 Useful root commands:
 
@@ -123,8 +128,8 @@ go run ./cmd/server
 
 Default backend address:
 
-- `http://localhost:9200`
-- Health check: `http://localhost:9200/health`
+- `http://localhost:10241`
+- Health check: `http://localhost:10241/health`
 
 ### Start storefront manually
 
@@ -136,7 +141,8 @@ npm run dev
 
 Default storefront address:
 
-- `http://localhost:9199`
+- `http://localhost:10240`
+- API: `http://localhost:10241`
 
 ### Start admin manually
 
@@ -148,8 +154,9 @@ npm run dev
 
 Default admin address:
 
-- `http://localhost:9300`
+- `http://localhost:10242`
 - Backend API base: `/api/admin`
+- API proxy target: `http://localhost:10241`
 
 ## Docker Compose
 

@@ -1,4 +1,4 @@
-import { ref, watch, type ComputedRef } from 'vue'
+import { onBeforeUnmount, ref, watch, type ComputedRef } from 'vue'
 import { useI18n } from '#imports'
 import { useShopProducts, type ShopProduct } from '~/composables/useShopProducts'
 import type { WheelsetSelectionProductQuery } from '~/types/wheelsetSelectionAssistant'
@@ -80,8 +80,16 @@ export const useWheelsetSelectionProducts = (
     page.value = Math.max(1, nextPage)
   }
 
-  watch([query, enabled || (() => true)], () => {
-    if (enabled && !enabled.value) return
+  const isEnabled = () => enabled?.value ?? true
+
+  watch([query, isEnabled], ([, enabledNow]) => {
+    if (!enabledNow) {
+      requestSequence += 1
+      activeRequestController?.abort()
+      activeRequestController = null
+      loading.value = false
+      return
+    }
     if (page.value !== 1) {
       page.value = 1
       return
@@ -89,7 +97,13 @@ export const useWheelsetSelectionProducts = (
     void load()
   }, { deep: true, immediate: true })
   watch(page, () => {
+    if (!isEnabled()) return
     void load()
+  })
+  onBeforeUnmount(() => {
+    requestSequence += 1
+    activeRequestController?.abort()
+    activeRequestController = null
   })
 
   return {

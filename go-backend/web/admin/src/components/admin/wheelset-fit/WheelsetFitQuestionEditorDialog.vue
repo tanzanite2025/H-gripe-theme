@@ -141,7 +141,8 @@
                   </AdminFormField>
                   <AdminFormField
                     label="前台选项说明"
-                    description="显示在选项名称下方，可选"
+                    :required="activeLocale === sourceLocale && option.is_enabled"
+                    description="基础语言下的启用选项必须说明该选项代表的情况"
                   >
                     <Input v-model="optionTranslation(option).description" placeholder="可选" :disabled="disabled" />
                   </AdminFormField>

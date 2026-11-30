@@ -222,6 +222,10 @@
                   </div>
 
                   <CarbonRimSelectedSalesVariantFacts :specification="rawProduct?.variants?.find(variant => variant.id === selectedVariant?.id)?.carbon_rim_specification" />
+                  <HubSelectedSalesVariantFacts
+                    v-if="rawProduct?.product_type === 'hub'"
+                    :specification="selectedVariant?.hub_variant_specification"
+                  />
                   <section v-if="productSpecificationGroups.length" class="global-product-detail-bottom-sheet-specifications">
                     <h4>{{ t('products.detail.specifications', 'Specifications') }}</h4>
                     <div
@@ -310,6 +314,7 @@
 
 <script setup lang="ts">
 import CarbonRimSelectedSalesVariantFacts from '~/components/shop/product-detail/CarbonRimSelectedSalesVariantFacts.vue'
+import HubSelectedSalesVariantFacts from '~/components/shop/product-detail/HubSelectedSalesVariantFacts.vue'
 import { computed, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import {

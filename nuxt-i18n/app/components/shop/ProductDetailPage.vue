@@ -90,6 +90,10 @@
         />
 
         <CarbonRimSelectedSalesVariantFacts :specification="selectedVariant?.carbon_rim_specification" />
+        <HubSelectedSalesVariantFacts
+          v-if="product.product_type === 'hub'"
+          :specification="selectedVariant?.hub_variant_specification"
+        />
 
         <ProductCarbonRimAppearanceGuideLink
           :product-specification-template-slug="product.product_type === 'carbon_rim' ? 'carbon_rim' : product.product_specification_template?.slug || ''"
@@ -228,6 +232,7 @@ import { useProductDetailPresentation } from '~/composables/useProductDetailPres
 import { useProductDetailTracking } from '~/composables/useProductDetailTracking'
 import { useProductDetailVariants } from '~/composables/useProductDetailVariants'
 import CarbonRimSelectedSalesVariantFacts from '~/components/shop/product-detail/CarbonRimSelectedSalesVariantFacts.vue'
+import HubSelectedSalesVariantFacts from '~/components/shop/product-detail/HubSelectedSalesVariantFacts.vue'
 import { useProductDetailSeo } from '~/composables/seo/useProductDetailSeo'
 import ProductDetailExpressCheckout from '~/components/shop/product-detail/ProductDetailExpressCheckout.vue'
 import ProductDetailMediaGallery from '~/components/shop/product-detail/ProductDetailMediaGallery.vue'

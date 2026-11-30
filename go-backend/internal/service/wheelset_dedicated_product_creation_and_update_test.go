@@ -24,6 +24,7 @@ func wheelsetProductServiceTestInput(wheelsetCategory product.ProductCategory) P
 		ProductCategoryID:             &wheelsetCategory.ID,
 		WheelsetSpecification: &product.WheelsetSpecification{
 			SchemaVersion: 1,
+			RidingUses:    []string{"gravel"},
 			FrontWheel: product.WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCounts: []int{24, 28}, LacingPatterns: []string{"2x", "3x"},
 			},
@@ -46,6 +47,7 @@ func TestDedicatedWheelsetCreationAndSpecificationUpdateRoundTrip(t *testing.T) 
 	db, productService := newTestProductService(t)
 	input := createWheelsetProductServiceTestInput(t, db)
 	input.StandardProductIdentifier = " 00012345678905 "
+	input.WheelsetSpecification.RidingUses = []string{" gravel ", "touring-bikepacking "}
 	input.WheelsetSpecification.FrontWheel.WheelSize = " 700C "
 	input.WheelsetSpecification.FrontWheel.LacingPatterns[0] = " 2x "
 	input.WheelsetSpecification.RearWheel.Material = " Carbon fiber "
@@ -55,6 +57,7 @@ func TestDedicatedWheelsetCreationAndSpecificationUpdateRoundTrip(t *testing.T) 
 	require.NoError(t, err)
 	require.Equal(t, product.ProductTypeWheelset, created.ProductType)
 	require.Equal(t, "00012345678905", created.StandardProductIdentifier)
+	require.Equal(t, []string{"gravel", "touring-bikepacking"}, created.WheelsetSpecification.RidingUses)
 	require.Nil(t, created.ProductSpecificationTemplateID)
 	require.Equal(t, input.ProductCategoryID, created.ProductCategoryID)
 	require.Equal(t, input.WheelsetSpecification, created.WheelsetSpecification)
@@ -115,6 +118,12 @@ func TestDedicatedWheelsetCreationRejectsMissingRequiredFactsAndCrossTypeFields(
 	}{
 		{"missing front size", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
 			input.WheelsetSpecification.FrontWheel.WheelSize = ""
+		}},
+		{"missing riding uses", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
+			input.WheelsetSpecification.RidingUses = nil
+		}},
+		{"unknown riding use", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
+			input.WheelsetSpecification.RidingUses = []string{"unknown-use"}
 		}},
 		{"missing rear hole counts", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
 			input.WheelsetSpecification.RearWheel.SpokeHoleCounts = nil

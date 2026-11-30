@@ -379,13 +379,13 @@ func fontPreflightStorefrontOrigin(cfg *config.Config) string {
 		return origin
 	}
 
-	// Local development may run the API on the host while Nuxt listens on 9199.
+	// Local development may run the API on the host while Nuxt listens on 10240.
 	// Containerized development supplies the service origin explicitly.
 	if cfg == nil || !strings.EqualFold(strings.TrimSpace(cfg.Server.Mode), gin.ReleaseMode) {
 		if origin := strings.TrimRight(strings.TrimSpace(os.Getenv("STOREFRONT_BASE_URL")), "/"); origin != "" {
 			return origin
 		}
-		return "http://localhost:9199"
+		return "http://localhost:10240"
 	}
 
 	// Production must use an internal storefront origin. The public edge

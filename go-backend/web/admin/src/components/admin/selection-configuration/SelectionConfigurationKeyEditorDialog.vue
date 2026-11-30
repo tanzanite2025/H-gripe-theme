@@ -24,9 +24,9 @@
           <AdminFormField
             label="Code"
             required
-            :description="mode === 'create' ? '例如 riding_category，创建后不建议修改' : '创建后锁定，避免引用失真'"
+            :description="mode === 'create' ? '例如 example_question_key，创建后不建议修改' : '创建后锁定，避免引用失真'"
           >
-            <Input v-model="form.code" class="font-mono" placeholder="riding_category" :disabled="disabled || mode === 'edit'" />
+            <Input v-model="form.code" class="font-mono" placeholder="example_question_key" :disabled="disabled || mode === 'edit'" />
           </AdminFormField>
 
           <AdminFormField label="显示名称" required description="后台列表里看到的名字">

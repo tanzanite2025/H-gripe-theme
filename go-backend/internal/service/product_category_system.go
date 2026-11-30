@@ -13,6 +13,7 @@ const SystemProductCategoryTireSlug = "tire"
 const SystemProductCategorySpokeRepairKitsSlug = product.SpokeRepairKitProductCategorySlug
 const SystemProductCategoryCarbonRimSlug = product.CarbonRimProductCategorySlug
 const SystemProductCategorySpokesSlug = "spokes"
+const SystemProductCategoryHubSlug = product.ProductTypeHub
 
 type systemProductCategoryDefinition struct {
 	Slug   string
@@ -45,6 +46,11 @@ var systemProductCategoryDefinitions = map[string]systemProductCategoryDefinitio
 	},
 	SystemProductCategorySpokesSlug: {
 		Slug:   SystemProductCategorySpokesSlug,
+		Parent: SystemProductCategoryWheelComponentsSlug,
+		Depth:  2,
+	},
+	SystemProductCategoryHubSlug: {
+		Slug:   SystemProductCategoryHubSlug,
 		Parent: SystemProductCategoryWheelComponentsSlug,
 		Depth:  2,
 	},

@@ -1,13 +1,19 @@
 import { defineConfig, type Plugin } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import tailwindcss from '@tailwindcss/vite'
+import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { visualizer } from 'rollup-plugin-visualizer'
 
 const projectRoot = fileURLToPath(new URL('.', import.meta.url))
-const adminPort = Number(process.env.VITE_PORT || '9300')
-const apiOrigin = process.env.VITE_API_ORIGIN || 'http://localhost:9200'
+const sharedPortConfigurationPath = resolve(projectRoot, '../../../nuxt-i18n/config/local-development-port-configuration.json')
+// Standalone admin image builds do not include the repository-root port file.
+const localDevelopmentPortConfiguration = existsSync(sharedPortConfigurationPath)
+  ? JSON.parse(readFileSync(sharedPortConfigurationPath, 'utf8')) as { admin: number; api: number }
+  : { admin: 10242, api: 10241 }
+const adminPort = Number(process.env.VITE_PORT || localDevelopmentPortConfiguration.admin)
+const apiOrigin = process.env.VITE_API_ORIGIN || `http://localhost:${localDevelopmentPortConfiguration.api}`
 
 const normalizeAdminFontFallbacks = (source: string): string => source
   .replace(

@@ -67,6 +67,7 @@
       <select
         id="variant-select"
         :value="selectedVariantId ?? undefined"
+        :title="selectedVariantChoiceLabel"
         @change="handleVariantChange"
       >
         <option
@@ -89,6 +90,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
 import { formatMinorMoney } from '~/utils/money'
 import type { ProductCustomOptionGroup, ProductVariantOptionGroup } from '~/types/productDetail'
 
@@ -111,6 +113,10 @@ const emit = defineEmits<{
   (event: 'update:selectedVariantId', value: number | null): void
   (event: 'select-custom-option', payload: { slug: string; value: string }): void
 }>()
+
+const selectedVariantChoiceLabel = computed(() => (
+  props.variantChoices.find(variant => variant.id === props.selectedVariantId)?.label || ''
+))
 
 const handleVariantChange = (event: Event) => {
   const value = Number((event.target as HTMLSelectElement).value)
@@ -272,6 +278,9 @@ const formatPriceDelta = (minor: number) => {
 }
 
 .product-variants select {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
   border: 1px solid var(--tz-form-control-border);
   border-radius: 0.8rem;
   background: var(--tz-form-control-surface);

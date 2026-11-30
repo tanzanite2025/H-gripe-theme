@@ -2046,12 +2046,6 @@
   "wheelsetSelectionAssistant": {
     "title": "Wheelset fit helper",
     "eyebrow": "Wheelset guide",
-    "steps": {
-      "start": "Start",
-      "knowledge": "Known specs",
-      "bikeBasics": "Bike fit",
-      "summary": "Summary"
-    },
     "question": {
       "back": "Back"
     },

@@ -146,7 +146,7 @@ func TestWheelsetFitQuestionnaireCreatesDraftByDeepCopyingPublishedVersion(t *te
 	updated, err := service.SaveQuestion(wheelsetFitQuestionInput(
 		draftQuestion.ID,
 		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "更新后的后轴规格"}},
-		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost", Description: "常见山地后轴标准"}},
 	))
 	require.NoError(t, err)
 	assert.Equal(t, "更新后的后轴规格", wheelsetFitQuestionTranslation(t, *wheelsetFitQuestionByID(t, updated, draftQuestion.ID), "zh_cn").Prompt)
@@ -238,7 +238,7 @@ func TestWheelsetFitQuestionnaireSaveQuestionPreservesOptionsWhenOmitted(t *test
 	created, err := service.SaveQuestion(wheelsetFitQuestionInput(
 		0,
 		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
-		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "12x148 Boost"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "12x148 Boost", Description: "常见山地后轴标准"}},
 	))
 	require.NoError(t, err)
 	question := created.Questions[0]
@@ -270,7 +270,7 @@ func TestWheelsetFitQuestionnaireSaveQuestionClearsOptionsWhenExplicitlyEmpty(t 
 	created, err := service.SaveQuestion(wheelsetFitQuestionInput(
 		0,
 		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
-		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "12x148 Boost"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "12x148 Boost", Description: "常见山地后轴标准"}},
 	))
 	require.NoError(t, err)
 	question := created.Questions[0]
@@ -302,7 +302,7 @@ func TestWheelsetFitQuestionnaireReordersAndDeletesDraftQuestions(t *testing.T) 
 	first, err := service.SaveQuestion(wheelsetFitQuestionInput(
 		0,
 		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
-		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost", Description: "常见山地后轴标准"}},
 	))
 	require.NoError(t, err)
 	firstQuestion := first.Questions[0]
@@ -310,7 +310,7 @@ func TestWheelsetFitQuestionnaireReordersAndDeletesDraftQuestions(t *testing.T) 
 	secondInput := wheelsetFitQuestionInput(
 		0,
 		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择前轴规格"}},
-		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "110 Boost"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "110 Boost", Description: "常见山地前轴标准"}},
 	)
 	secondInput.QuestionKey = "front_axle"
 	secondInput.AnswerKey = "front_axle"
@@ -356,7 +356,7 @@ func TestWheelsetFitQuestionnaireValidatesBeforePublishing(t *testing.T) {
 	saved, err := service.SaveQuestion(wheelsetFitQuestionInput(
 		0,
 		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
-		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost", Description: "常见山地后轴标准"}},
 	))
 	require.NoError(t, err)
 
@@ -372,6 +372,104 @@ func TestWheelsetFitQuestionnaireValidatesBeforePublishing(t *testing.T) {
 	require.NoError(t, err)
 	assert.Equal(t, published.ID, current.ID)
 	assert.Equal(t, wheelsetfit.VersionStatusPublished, current.Status)
+}
+
+func TestWheelsetFitQuestionnaireRequiresDescriptionForEveryEnabledSourceLocaleOption(t *testing.T) {
+	db, service, _ := newWheelsetFitQuestionnaireTestService(t)
+	seedWheelsetFitQuestionnaire(t, db)
+
+	saved, err := service.SaveQuestion(wheelsetFitQuestionInput(
+		0,
+		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost"}},
+	))
+	require.NoError(t, err)
+
+	invalid, err := service.ValidateVersion(saved.ID)
+	require.NoError(t, err)
+	require.False(t, invalid.Valid)
+	require.Contains(t, invalid.Issues, WheelsetFitQuestionnaireValidationIssue{
+		Severity:    "error",
+		Code:        "missing_source_option_description",
+		Message:     "基础语言的启用选项必须填写说明",
+		QuestionID:  saved.Questions[0].ID,
+		QuestionKey: saved.Questions[0].QuestionKey,
+		OptionKey:   saved.Questions[0].Options[0].OptionKey,
+	})
+
+	updated, err := service.SaveQuestion(wheelsetFitQuestionInput(
+		saved.Questions[0].ID,
+		[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
+		[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "148 Boost", Description: "常见山地后轴标准"}},
+	))
+	require.NoError(t, err)
+	valid, err := service.ValidateVersion(updated.ID)
+	require.NoError(t, err)
+	require.True(t, valid.Valid)
+}
+
+func TestWheelsetFitQuestionnaireRejectsFilteredOrNonUnknownUnknownOptions(t *testing.T) {
+	for _, scenario := range []struct {
+		name                string
+		answerValue         string
+		isUnknown           bool
+		productFilterEffect string
+		issueCode           string
+	}{
+		{
+			name:        "unmarked unknown answer value",
+			answerValue: "unknown",
+			isUnknown:   false,
+			issueCode:   "unmarked_unknown_answer_value",
+		},
+		{
+			name:        "non-unknown answer value",
+			answerValue: "12x148",
+			isUnknown:   true,
+			issueCode:   "invalid_unknown_answer_value",
+		},
+		{
+			name:                "hard product filter",
+			answerValue:         "unknown",
+			isUnknown:           true,
+			productFilterEffect: `{"spec_filters":{"rear_axle":["12x148"]}}`,
+			issueCode:           "unknown_option_has_product_filters",
+		},
+	} {
+		t.Run(scenario.name, func(t *testing.T) {
+			db, service, _ := newWheelsetFitQuestionnaireTestService(t)
+			seedWheelsetFitQuestionnaire(t, db)
+			question := wheelsetFitQuestionInput(
+				0,
+				[]WheelsetFitQuestionTranslationInput{{Locale: "zh_cn", Prompt: "请选择后轴规格"}},
+				[]WheelsetFitQuestionOptionTranslationInput{{Locale: "zh_cn", Label: "不确定", Description: "无法确认后轴规格"}},
+			)
+			question.QuestionKey = "rear_axle"
+			question.AnswerKey = "rear_axle"
+			question.Options[0].OptionKey = "unknown"
+			question.Options[0].AnswerValue = scenario.answerValue
+			question.Options[0].IsUnknown = scenario.isUnknown
+			question.Options[0].ProductFilterEffects = datatypes.JSON([]byte(scenario.productFilterEffect))
+
+			saved, err := service.SaveQuestion(question)
+			require.NoError(t, err)
+			validation, err := service.ValidateVersion(saved.ID)
+			require.NoError(t, err)
+			require.False(t, validation.Valid)
+			require.Contains(t, validation.Issues, WheelsetFitQuestionnaireValidationIssue{
+				Severity: "error",
+				Code:     scenario.issueCode,
+				Message: map[string]string{
+					"unmarked_unknown_answer_value":      "unknown 回答值必须标记为不确定选项",
+					"invalid_unknown_answer_value":       "不确定选项的回答值必须是 unknown",
+					"unknown_option_has_product_filters": "不确定选项不能添加商品筛选条件",
+				}[scenario.issueCode],
+				QuestionID:  saved.Questions[0].ID,
+				QuestionKey: saved.Questions[0].QuestionKey,
+				OptionKey:   saved.Questions[0].Options[0].OptionKey,
+			})
+		})
+	}
 }
 
 func newWheelsetFitQuestionnaireTestService(t *testing.T) (*gorm.DB, *WheelsetFitQuestionnaireService, *repository.WheelsetFitQuestionnaireRepository) {

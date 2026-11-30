@@ -69,6 +69,9 @@ func publicWheelsetSpecificationValues(specification *productdomain.WheelsetSpec
 
 	appendWheelRows("front", "Front", "前", specification.FrontWheel, false)
 	appendWheelRows("rear", "Rear", "后", specification.RearWheel, true)
+	if labels := productdomain.ProductRidingUseDisplayLabels(specification.RidingUses, locale); len(labels) > 0 {
+		appendRow("riding-uses", "Intended riding uses", "适用骑行场景", strings.Join(labels, " / "), "")
+	}
 	appendMeasurement("net-weight", "Wheelset net weight", "整组净重", specification.NetWeightG, "g")
 	appendMeasurement("maximum-system-weight", "Maximum system weight", "最大系统重量", specification.MaxSystemWeightKG, "kg")
 	if len(specification.Certifications) > 0 {

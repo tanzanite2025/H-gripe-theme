@@ -22,6 +22,7 @@ interface AssistantSelectionState {
   optionKey: string
   label: string
   nextNodeKey: string
+  unknownAnswerKey: string
   answerEffects: Record<string, string>
   queryEffects: {
     keyword?: string
@@ -81,6 +82,7 @@ export const useWheelsetSelectionAssistant = (
     return {
       key: node.key,
       prompt: localizedText(node.prompt, String(locale.value)),
+      helper: localizedText(node.helper, String(locale.value)) || undefined,
       helpTitle: localizedText(node.help_title, String(locale.value)) || undefined,
       helpBody: localizedText(node.help_body, String(locale.value)) || undefined,
       options: (node.options || []).map(option => ({
@@ -138,6 +140,9 @@ export const useWheelsetSelectionAssistant = (
     label: entry.label,
     next_node_key: entry.nextNodeKey,
   })))
+  const unknowns = computed(() => path.value.flatMap(entry => (
+    entry.unknownAnswerKey ? [entry.unknownAnswerKey] : []
+  )))
 
   const isComplete = computed(() => (
     Boolean(currentNode.value && currentNode.value.type !== 'question')
@@ -167,6 +172,7 @@ export const useWheelsetSelectionAssistant = (
       optionKey: option.key,
       label: localizedText(option.label, String(locale.value)) || option.key,
       nextNodeKey: String(option.next_node_key || ''),
+      unknownAnswerKey: String(option.unknown_answer_key || ''),
       answerEffects: { ...(option.answer_effects || {}) },
       queryEffects: {
         keyword: effects.keyword,
@@ -260,6 +266,7 @@ export const useWheelsetSelectionAssistant = (
     answerLabels,
     path: selectedPath,
     productQuery,
+    unknowns,
     isComplete,
     canGoBack,
     selectOption,

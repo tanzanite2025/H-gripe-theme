@@ -187,10 +187,10 @@ Copy-Item config/config.example.yaml config/config.yaml -ErrorAction SilentlyCon
 go run ./cmd/server
 ```
 
-Default local address:
+Default native DEV address:
 
-- `http://localhost:9200`
-- health check: `http://localhost:9200/health`
+- `http://localhost:10241`
+- health check: `http://localhost:10241/health`
 
 ## Testing
 

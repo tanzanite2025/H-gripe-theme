@@ -219,6 +219,7 @@ func (h *ProductHandler) CreateProduct(c *gin.Context) {
 		CarbonRimSpecification:         req.CarbonRimSpecification,
 		BicycleTireSpecification:       req.BicycleTireSpecification,
 		WheelsetSpecification:          req.WheelsetSpecification,
+		HubSpecification:               req.HubSpecification,
 		SpokeSpecification:             req.SpokeSpecification,
 		GenericProductSchema:           req.GenericProductSchema,
 		ProductCategoryID:              req.ProductCategoryID,
@@ -290,6 +291,7 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 	_, updateCarbonRimSpecification := raw["carbon_rim_specification"]
 	_, updateBicycleTireSpecification := raw["bicycle_tire_specification"]
 	_, updateWheelsetSpecification := raw["wheelset_specification"]
+	_, updateHubSpecification := raw["hub_specification"]
 	_, updateSpokeSpecification := raw["spoke_specification"]
 	_, updateGenericProductSchema := raw["generic_product_schema"]
 	_, updateParentID := raw["parent_id"]
@@ -327,6 +329,8 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 		UpdateBicycleTireSpecification:       updateBicycleTireSpecification,
 		WheelsetSpecification:                req.WheelsetSpecification,
 		UpdateWheelsetSpecification:          updateWheelsetSpecification,
+		HubSpecification:                     req.HubSpecification,
+		UpdateHubSpecification:               updateHubSpecification,
 		SpokeSpecification:                   req.SpokeSpecification,
 		UpdateSpokeSpecification:             updateSpokeSpecification,
 		GenericProductSchema:                 req.GenericProductSchema,

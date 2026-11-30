@@ -213,6 +213,49 @@
       @retry-supplier-cost="retrySupplierCost"
     />
 
+    <HubDedicatedProductEditorDialog
+      v-if="activeProductEditorKind === 'hub'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :submitting="submitting"
+      :form="productForm"
+      :errors="formErrors"
+      :hub-system-category-display-path="hubSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="afterSalesTemplates"
+      :packaging-templates="packagingTemplates"
+      :customs-classifications="availableCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      :supplier-cost-visible="canViewSupplierCost"
+      :supplier-cost-can-edit="canEditSupplierCost"
+      :supplier-cost-loading="supplierCostLoading"
+      :supplier-cost-saving="supplierCostSaving"
+      :supplier-cost-pending="supplierCostPending"
+      :supplier-cost-error="supplierCostError"
+      :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+      :supplier-cost-drafts="supplierCostDraftRows"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+      @retry-supplier-cost="retrySupplierCost"
+    />
+
     <SpokesDedicatedProductEditorDialog
       v-if="activeProductEditorKind === 'spoke'"
       v-model:open="dialogVisible"
@@ -305,6 +348,7 @@ import ProductCreationTypeDialog, { type ProductCreationType } from '@/component
 import ProductEditorDialog from '@/components/admin/product/ProductEditorDialog.vue'
 import BicycleTireDedicatedProductEditorDialog from '@/components/admin/product/BicycleTireDedicatedProductEditorDialog.vue'
 import WheelsetDedicatedProductEditorDialog from '@/components/admin/product/WheelsetDedicatedProductEditorDialog.vue'
+import HubDedicatedProductEditorDialog from '@/components/admin/product/HubDedicatedProductEditorDialog.vue'
 import SpokesDedicatedProductEditorDialog from '@/components/admin/product/SpokesDedicatedProductEditorDialog.vue'
 import ProductFilterPanel from '@/components/admin/product/ProductFilterPanel.vue'
 import ProductTablePanel from '@/components/admin/product/ProductTablePanel.vue'
@@ -425,6 +469,7 @@ const {
   bicycleTireSystemCategoryDisplayPath,
   wheelsetSystemCategoryDisplayPath,
   spokesSystemCategoryDisplayPath,
+  hubSystemCategoryDisplayPath,
   brandSelectValue,
   setProductCategory,
   setProductBrand,
@@ -474,7 +519,7 @@ const {
 })
 
 const creationTypeDialogVisible = ref(false)
-const activeProductEditorKind = ref<'generic' | 'bicycle-tire' | 'wheelset' | 'spoke'>('generic')
+const activeProductEditorKind = ref<'generic' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke'>('generic')
 const spokeRepairKitDialogVisible = ref(false)
 const spokeRepairKitDialogMode = ref<'create' | 'edit'>('create')
 const spokeRepairKitEditingProduct = ref<AdminProductRecord | null>(null)
@@ -486,6 +531,7 @@ const spokeRepairKitCategoryId = computed<number | null>(() => {
 const standardProductCategories = computed(() => productCategories.value.filter((item) => {
   if (item.slug === 'spoke-repair-kits') return false
   if (item.slug === 'spokes') return false
+  if (item.slug === 'hub') return false
   if (item.slug !== 'wheelset') return true
   return String(item.id) === String(productForm.product_category_id)
 }))
@@ -548,6 +594,11 @@ const handleCreationTypeContinue = async (type: ProductCreationType): Promise<vo
     await showGenericCreateDialog('wheelset')
     return
   }
+  if (type === 'hub') {
+    activeProductEditorKind.value = 'hub'
+    await showGenericCreateDialog('hub')
+    return
+  }
   if (type === 'spoke') {
     activeProductEditorKind.value = 'spoke'
     await showGenericCreateDialog('spoke')
@@ -566,9 +617,11 @@ const openProductEditDialog = async (product: AdminProductRecord): Promise<void>
     ? 'bicycle-tire'
     : product.product_type === 'wheelset'
       ? 'wheelset'
-      : product.product_type === 'spoke'
-        ? 'spoke'
-        : 'generic'
+      : product.product_type === 'hub'
+        ? 'hub'
+        : product.product_type === 'spoke'
+          ? 'spoke'
+          : 'generic'
   await showGenericEditDialog(product)
 }
 

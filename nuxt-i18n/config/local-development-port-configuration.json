@@ -1,0 +1,8 @@
+{
+  "storefront": 10240,
+  "api": 10241,
+  "admin": 10242,
+  "siteQualityRunner": 10243,
+  "postgres": 9410,
+  "redis": 10662
+}

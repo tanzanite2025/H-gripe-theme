@@ -31,6 +31,7 @@ type PublicProduct struct {
 	CarbonRimSpecification   *productdomain.CarbonRimSpecification     `json:"carbon_rim_specification,omitempty"`
 	BicycleTireSpecification *productdomain.BicycleTireSpecification   `json:"bicycle_tire_specification,omitempty"`
 	WheelsetSpecification    *productdomain.WheelsetSpecification      `json:"wheelset_specification,omitempty"`
+	HubSpecification         *productdomain.HubSpecification           `json:"hub_specification,omitempty"`
 	SpokeSpecification       *productdomain.SpokesProductSpecification `json:"spoke_specification,omitempty"`
 	GenericProductSchema     *productdomain.GenericProductSchema       `json:"generic_product_schema,omitempty"`
 	ID                       uint                                      `json:"id"`
@@ -157,17 +158,18 @@ type PublicProductSpecValue struct {
 }
 
 type PublicProductVariant struct {
-	CarbonRimSpecification *productdomain.CarbonRimVariantSpecification `json:"carbon_rim_specification,omitempty"`
-	ID                     uint                                         `json:"id"`
-	SKU                    string                                       `json:"sku,omitempty"`
-	Title                  string                                       `json:"title"`
-	WeightGrams            int                                          `json:"weight_grams,omitempty"`
-	Currency               string                                       `json:"currency"`
-	PriceDecimal           string                                       `json:"price_decimal"`
-	DisplayPrice           *PublicDisplayPrice                          `json:"display_price,omitempty"`
-	DisplayPrices          []PublicDisplayPrice                         `json:"display_prices,omitempty"`
-	IsDefault              bool                                         `json:"is_default"`
-	Availability           Availability                                 `json:"availability"`
+	CarbonRimSpecification  *productdomain.CarbonRimVariantSpecification `json:"carbon_rim_specification,omitempty"`
+	HubVariantSpecification *productdomain.HubVariantSpecification       `json:"hub_variant_specification,omitempty"`
+	ID                      uint                                         `json:"id"`
+	SKU                     string                                       `json:"sku,omitempty"`
+	Title                   string                                       `json:"title"`
+	WeightGrams             int                                          `json:"weight_grams,omitempty"`
+	Currency                string                                       `json:"currency"`
+	PriceDecimal            string                                       `json:"price_decimal"`
+	DisplayPrice            *PublicDisplayPrice                          `json:"display_price,omitempty"`
+	DisplayPrices           []PublicDisplayPrice                         `json:"display_prices,omitempty"`
+	IsDefault               bool                                         `json:"is_default"`
+	Availability            Availability                                 `json:"availability"`
 }
 
 type PublicDisplayPrice struct {
@@ -270,6 +272,8 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 	var specValues []PublicProductSpecValue
 	if item.ProductType == productdomain.ProductTypeWheelset {
 		specValues = publicWheelsetSpecificationValues(item.WheelsetSpecification, locale)
+	} else if item.ProductType == productdomain.ProductTypeHub {
+		specValues = publicHubSpecificationValues(item.HubSpecification, locale)
 	} else if item.ProductType == productdomain.ProductTypeSpoke {
 		specValues = publicSpokesProductSpecificationValues(item.SpokeSpecification, locale)
 	} else {
@@ -290,10 +294,14 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 	}
 	mpn, gtin := wheelsetStructuredDataProductIdentifiers(item)
 	var wheelsetSpecification *productdomain.WheelsetSpecification
+	var hubSpecification *productdomain.HubSpecification
 	var spokeSpecification *productdomain.SpokesProductSpecification
 	var genericProductSchema *productdomain.GenericProductSchema
 	if item.ProductType == productdomain.ProductTypeWheelset {
 		wheelsetSpecification = item.WheelsetSpecification
+	} else if item.ProductType == productdomain.ProductTypeHub {
+		hubSpecification = item.HubSpecification
+		mpn, gtin = hubStructuredDataProductIdentifiers(item)
 	} else if item.ProductType == productdomain.ProductTypeSpoke {
 		spokeSpecification = item.SpokeSpecification
 		mpn, gtin = spokesStructuredDataProductIdentifiers(item)
@@ -308,6 +316,7 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 		CarbonRimSpecification:   item.CarbonRimSpecification,
 		BicycleTireSpecification: item.BicycleTireSpecification,
 		WheelsetSpecification:    wheelsetSpecification,
+		HubSpecification:         hubSpecification,
 		SpokeSpecification:       spokeSpecification,
 		GenericProductSchema:     genericProductSchema,
 		ID:                       item.ID,
@@ -334,6 +343,17 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 		Variants:                 variants,
 		SpokeRepairKitModels:     spokeRepairKitModels,
 	}
+}
+
+func hubStructuredDataProductIdentifiers(item productdomain.Product) (string, string) {
+	if item.ProductType != productdomain.ProductTypeHub {
+		return "", ""
+	}
+	gtin := strings.TrimSpace(item.StandardProductIdentifier)
+	if !productdomain.IsValidGS1GlobalTradeItemNumber(gtin) {
+		gtin = ""
+	}
+	return strings.TrimSpace(item.ManufacturerProductIdentifier), gtin
 }
 
 func spokesStructuredDataProductIdentifiers(item productdomain.Product) (string, string) {
@@ -456,17 +476,18 @@ func publicProductVariantFromDomainWithFulfillmentMode(item productdomain.Produc
 	priceMoney, _ := item.PriceMoney()
 	price, _ := priceMoney.FormatMajor()
 	return PublicProductVariant{
-		ID:                     item.ID,
-		SKU:                    item.SKU,
-		Title:                  item.Title,
-		CarbonRimSpecification: item.CarbonRimSpecification,
-		WeightGrams:            item.Weight,
-		Currency:               item.Currency,
-		PriceDecimal:           price,
-		DisplayPrice:           displayPriceForCurrency(displayCurrency, displayPrices),
-		DisplayPrices:          displayPrices,
-		IsDefault:              item.IsDefault,
-		Availability:           availabilityForVariant(item, productAvailable, fulfillmentMode),
+		ID:                      item.ID,
+		SKU:                     item.SKU,
+		Title:                   item.Title,
+		CarbonRimSpecification:  item.CarbonRimSpecification,
+		HubVariantSpecification: item.HubVariantSpecification,
+		WeightGrams:             item.Weight,
+		Currency:                item.Currency,
+		PriceDecimal:            price,
+		DisplayPrice:            displayPriceForCurrency(displayCurrency, displayPrices),
+		DisplayPrices:           displayPrices,
+		IsDefault:               item.IsDefault,
+		Availability:            availabilityForVariant(item, productAvailable, fulfillmentMode),
 	}
 }
 
