@@ -1,8 +1,9 @@
 package repository
 
 import (
-	"commerce-platform/internal/domain/product"
 	"testing"
+
+	"commerce-platform/internal/domain/product"
 
 	"github.com/stretchr/testify/require"
 )
