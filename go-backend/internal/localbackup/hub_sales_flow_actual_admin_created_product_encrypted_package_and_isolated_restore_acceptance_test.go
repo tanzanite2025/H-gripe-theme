@@ -9,6 +9,7 @@ import (
 	"time"
 
 	"commerce-platform/internal/pkg/maintenancegate"
+
 	"github.com/stretchr/testify/require"
 )
 

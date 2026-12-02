@@ -5,6 +5,7 @@ import (
 
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/testfixtures"
+
 	"github.com/stretchr/testify/require"
 )
 

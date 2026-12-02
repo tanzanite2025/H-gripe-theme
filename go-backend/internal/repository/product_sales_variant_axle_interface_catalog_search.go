@@ -3,8 +3,9 @@ package repository
 import (
 	"commerce-platform/internal/domain/axleinterfacecatalog"
 	"commerce-platform/internal/domain/product"
-	"gorm.io/gorm"
 	"strings"
+
+	"gorm.io/gorm"
 )
 
 func salesVariantAxleInterfaceCatalogFilterSQL(alias string, filters map[string][]string, dialect string) (string, []interface{}) {

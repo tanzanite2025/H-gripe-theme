@@ -2,8 +2,9 @@ package repository
 
 import (
 	"commerce-platform/internal/domain/product"
-	"github.com/stretchr/testify/require"
 	"testing"
+
+	"github.com/stretchr/testify/require"
 )
 
 func TestWheelsetAxleCatalogSearchRequiresBothPositionsOnTheSameSKUAndPreservesItsIdentity(t *testing.T) {

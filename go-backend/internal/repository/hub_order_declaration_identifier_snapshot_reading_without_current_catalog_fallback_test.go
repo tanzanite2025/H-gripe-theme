@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"commerce-platform/internal/domain/order"
+
 	"github.com/stretchr/testify/require"
 )
 

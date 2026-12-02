@@ -5,6 +5,7 @@ import (
 	"fmt"
 
 	"commerce-platform/internal/domain/product"
+
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )

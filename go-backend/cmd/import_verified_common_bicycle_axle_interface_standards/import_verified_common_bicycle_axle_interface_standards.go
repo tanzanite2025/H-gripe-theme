@@ -43,7 +43,11 @@ func runVerifiedCommonBicycleAxleInterfaceStandardImport() error {
 	if err != nil {
 		return err
 	}
-	defer sqlDatabase.Close()
+	defer func() {
+		if closeErr := sqlDatabase.Close(); closeErr != nil {
+			log.Printf("close catalog import database: %v", closeErr)
+		}
+	}()
 	var actualDatabaseName string
 	if err := database.Raw("SELECT current_database()").Scan(&actualDatabaseName).Error; err != nil {
 		return err
