@@ -10,7 +10,7 @@
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
           <DialogTitle>{{ mode === 'create' ? '新建花鼓商品' : '编辑花鼓商品' }}</DialogTitle>
-          <DialogDescription>产品级填写型号、用途和共用规格；每个 SKU 填写实际销售的接口配置。</DialogDescription>
+          <DialogDescription>商品填写系列资料；每个 SKU 独立选择前花鼓、后花鼓或套装，并填写对应规格。</DialogDescription>
         </DialogHeader>
 
         <div
@@ -64,6 +64,7 @@
             :form="form"
             :errors="errors"
             :customs-classifications="customsClassifications"
+            :identifiers-belong-to-sales-variants="true"
             customs-description-placeholder="例如 Bicycle hub"
             manufacturer-identifier-label="制造商产品识别码（MPN）"
             manufacturer-identifier-description="填写制造商真实产品编号，最多 70 个字符。"
@@ -78,9 +79,7 @@
           <HubDedicatedProductSpecificationFields
             :specification="form.hub_specification!"
             :locked="Boolean(form.parent_id)"
-            :sales-unit-locked="mode === 'edit' || Boolean(form.parent_id)"
             :error="errors.hub_specification"
-            @sales-unit-change="handleHubSalesUnitChange"
           />
 
           <AdminFormSection id="hub-sales-variants" title="销售 SKU" description="每行对应真实库存、价格和机械接口一致的可售配置。">
@@ -90,7 +89,6 @@
                 :default-index="defaultVariantIndex"
                 :shipping-templates="shippingTemplates"
                 :dedicated-hub="true"
-                :hub-sales-unit="form.hub_specification?.sales_unit || 'front_hub'"
                 :engineering-facts-locked="Boolean(form.parent_id)"
                 class="min-w-0 p-3"
                 @add="emit('add-variant')"
@@ -171,11 +169,7 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import type { ProductMediaType, ProductFormRecord, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
-import {
-  createEmptyHubProductPositionFactsForm,
-  synchronizeHubVariantPositionsForSalesUnit,
-  type HubSalesUnitFormValue,
-} from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
+
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 
 interface ProductBrandRecord {
@@ -295,20 +289,7 @@ const requestHubProductEditorOpenChange = (open: boolean): void => {
   emit('update:open', open)
 }
 
-const handleHubSalesUnitChange = (value: HubSalesUnitFormValue): void => {
-  if (!props.form.hub_specification) return
-  const hubSpecification = props.form.hub_specification
-  hubSpecification.sales_unit = value
-  hubSpecification.front_hub = value === 'rear_hub'
-    ? null
-    : hubSpecification.front_hub || createEmptyHubProductPositionFactsForm()
-  hubSpecification.rear_hub = value === 'front_hub'
-    ? null
-    : hubSpecification.rear_hub || createEmptyHubProductPositionFactsForm()
-  synchronizeHubVariantPositionsForSalesUnit(props.form.variants, value)
-  emit('clear-error', 'hub_specification')
-  emit('clear-error', 'variants')
-}
+
 </script>
 
 <style scoped>

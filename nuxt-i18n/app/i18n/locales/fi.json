@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "Yhteensopivuusluettelo",
       "title": "Etsi runko tai haarukka",
-      "description": "Hae erillisestä yhteensopivuusluettelosta merkin, mallin tai vuoden perusteella. Tulokset sisältävät kullekin tietueelle tallennetut navan tekniset tiedot.",
       "close": "Sulje",
       "tabListLabel": "Yhteensopivuusluettelon osiot"
     },
@@ -1081,15 +1080,15 @@
       "initial": "Syötä merkki, malli tai vuosi etsiäksesi luettelosta.",
       "empty": "Vastaavia tietueita ei löytynyt.",
       "unavailable": "Yhteensopivuustiedot eivät ole tilapäisesti saatavilla. Yritä uudelleen.",
-      "noHubSpecifications": "Navan teknisiä tietoja ei ole tallennettu."
+      "noAxleInterfaceStandards": "Akselirajapintastandardeja ei ole tallennettu."
     },
     "entry": {
       "series": "Sarja",
       "generation": "Sukupolvi",
       "market": "Markkina",
-      "hubSpecifications": "Navan tekniset tiedot",
       "unknownYear": "Vuotta ei määritetty",
-      "allYears": "Kaikki vuodet"
+      "allYears": "Kaikki vuodet",
+      "axleInterfaceStandards": "Akselirajapintastandardit"
     },
     "pagination": {
       "label": "Yhteensopivuustulokset",
@@ -1097,10 +1096,9 @@
       "next": "Seuraava sivu",
       "page": "Sivu {page}/{totalPages}"
     },
-    "hub": {
+    "axleInterface": {
       "position": "Sijainti",
       "axleType": "Akselityyppi",
-      "axleSpacing": "Akseliväli",
       "millimetres": "mm",
       "positions": {
         "front": "Etu",
@@ -1111,7 +1109,8 @@
         "thruAxle": "Läpiakseli",
         "boltOn": "Pulttikiinnitys",
         "other": "Muu"
-      }
+      },
+      "hubOverLocknutDimension": "Akseliväli"
     }
   },
   "footer": {

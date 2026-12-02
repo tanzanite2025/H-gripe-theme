@@ -32,7 +32,6 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	productSupplierCostRecordService := services.ProductSupplierCostRecord
 	frameFitmentEntryService := services.FrameFitmentEntry
 	forkFitmentEntryService := services.ForkFitmentEntry
-	fitmentHubSpecificationService := services.FitmentHubSpecification
 	productProfitabilityService := services.ProductProfitability
 	orderService := services.Order
 	afterSalesService := services.AfterSales
@@ -58,7 +57,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	productSupplierCostRecordHandler := NewProductSupplierCostRecordHandler(productSupplierCostRecordService)
 	frameFitmentEntryHandler := NewFrameFitmentEntryHandler(frameFitmentEntryService)
 	forkFitmentEntryHandler := NewForkFitmentEntryHandler(forkFitmentEntryService)
-	fitmentHubSpecificationHandler := NewFitmentHubSpecificationHandler(fitmentHubSpecificationService)
+	bicycleAxleInterfaceStandardHandler := NewBicycleAxleInterfaceStandardHandler(services.BicycleAxleInterfaceStandard)
 	productProfitabilityHandler := NewProductProfitabilityHandler(productProfitabilityService)
 	productCategoryHandler := NewProductCategoryHandler(services.ProductCategory)
 	productBrandHandler := NewProductBrandHandler(services.ProductBrand)
@@ -258,7 +257,6 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		productSupplierCostRecordHandler,
 		frameFitmentEntryHandler,
 		forkFitmentEntryHandler,
-		fitmentHubSpecificationHandler,
 		productProfitabilityHandler,
 		productCategoryHandler,
 		productBrandHandler,
@@ -270,6 +268,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		selectionConfigurationKeyHandler,
 		wheelsetFitQuestionnaireHandler,
 	)
+	registerBicycleAxleInterfaceStandardRoutes(authenticated, bicycleAxleInterfaceStandardHandler)
 	registerWorkbenchFeedRoutes(authenticated, workbenchFeedHandler)
 	registerIntegrationRoutes(authenticated, googleMerchantHandler, socialOAuthHandler)
 	registerMediaAndPreflightRoutes(

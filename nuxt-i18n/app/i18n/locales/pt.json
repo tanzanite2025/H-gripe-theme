@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "Catálogo de compatibilidade",
       "title": "Encontre o seu quadro ou forqueta",
-      "description": "Pesquise no catálogo independente de compatibilidade por marca, modelo ou ano. Os resultados incluem as especificações do cubo registadas para cada entrada.",
       "close": "Fechar",
       "tabListLabel": "Secções do catálogo de compatibilidade"
     },
@@ -1081,15 +1080,15 @@
       "initial": "Introduza uma marca, um modelo ou um ano para pesquisar no catálogo.",
       "empty": "Não foram encontrados registos correspondentes.",
       "unavailable": "Os dados de compatibilidade estão temporariamente indisponíveis. Tente novamente.",
-      "noHubSpecifications": "Não foram registadas especificações do cubo."
+      "noAxleInterfaceStandards": "Não foram registadas normas de interface do eixo."
     },
     "entry": {
       "series": "Série",
       "generation": "Geração",
       "market": "Mercado",
-      "hubSpecifications": "Especificações do cubo",
       "unknownYear": "Ano não especificado",
-      "allYears": "Todos os anos"
+      "allYears": "Todos os anos",
+      "axleInterfaceStandards": "Normas de interface do eixo"
     },
     "pagination": {
       "label": "Resultados de compatibilidade",
@@ -1097,10 +1096,9 @@
       "next": "Página seguinte",
       "page": "Página {page} de {totalPages}"
     },
-    "hub": {
+    "axleInterface": {
       "position": "Posição",
       "axleType": "Tipo de eixo",
-      "axleSpacing": "Espaçamento do eixo",
       "millimetres": "mm",
       "positions": {
         "front": "Dianteira",
@@ -1111,7 +1109,8 @@
         "thruAxle": "Eixo passante",
         "boltOn": "Fixação por parafusos",
         "other": "Outro"
-      }
+      },
+      "hubOverLocknutDimension": "Espaçamento do eixo"
     }
   },
   "footer": {

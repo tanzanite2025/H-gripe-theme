@@ -25,10 +25,10 @@
 <script setup lang="ts">
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import { Input } from '@/components/ui/input'
-import { createEmptyHubSpokeFlangeGeometryForm, type HubProductPositionFactsForm } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
+import { createEmptyHubSpokeFlangeGeometryForm, type HubVariantPositionFactsForm } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
 
 const props = withDefaults(defineProps<{
-  facts: HubProductPositionFactsForm
+  facts: HubVariantPositionFactsForm
   label: string
   locked?: boolean
 }>(), { locked: false })

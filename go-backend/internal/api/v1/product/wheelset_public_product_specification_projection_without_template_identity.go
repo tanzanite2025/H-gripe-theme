@@ -58,7 +58,7 @@ func publicWheelsetSpecificationValues(specification *productdomain.WheelsetSpec
 		appendMeasurement(position+"-rim-internal-width", englishPrefix+" rim internal width", chinesePrefix+"轮内宽", wheel.RimInternalWidthMM, "mm")
 		appendMeasurement(position+"-rim-external-width", englishPrefix+" rim external width", chinesePrefix+"轮外宽", wheel.RimExternalWidthMM, "mm")
 		appendRow(position+"-hub-interface", englishPrefix+" hub interface", chinesePrefix+"轮花鼓接口", wheel.HubInterface, "")
-		appendRow(position+"-axle-standard", englishPrefix+" axle standard", chinesePrefix+"轮轴规格", wheel.AxleStandard, "")
+
 		if includeFreehub {
 			appendRow("rear-freehub-body", "Rear freehub body", "后轮塔基", wheel.FreehubBody, "")
 		}

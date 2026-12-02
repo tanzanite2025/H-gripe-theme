@@ -13,22 +13,25 @@ import (
 )
 
 type ProductVariantInput struct {
-	CarbonRimSpecification  *product.CarbonRimVariantSpecification
-	HubVariantSpecification *product.HubVariantSpecification
-	ID                      *uint
-	ShippingTemplateIDs     []uint
-	SKU                     string
-	Title                   string
-	OptionValues            map[string]string
-	Currency                string
-	PriceMinor              int64
-	Stock                   int
-	Weight                  int
-	IsDefault               bool
-	IsActive                *bool
-	SortOrder               int
-	OptionGroupRules        []product.ProductOptionGroupVariantRule
-	OptionValueRules        []product.ProductOptionValueVariantRule
+	ManufacturerProductIdentifier string
+	StandardProductIdentifier     string
+	CarbonRimSpecification        *product.CarbonRimVariantSpecification
+	WheelsetVariantSpecification  *product.WheelsetVariantSpecification
+	HubVariantSpecification       *product.HubVariantSpecification
+	ID                            *uint
+	ShippingTemplateIDs           []uint
+	SKU                           string
+	Title                         string
+	OptionValues                  map[string]string
+	Currency                      string
+	PriceMinor                    int64
+	Stock                         int
+	Weight                        int
+	IsDefault                     bool
+	IsActive                      *bool
+	SortOrder                     int
+	OptionGroupRules              []product.ProductOptionGroupVariantRule
+	OptionValueRules              []product.ProductOptionValueVariantRule
 }
 
 func (s *ProductService) buildSpecValues(productSpecificationTemplateID *uint, values map[string]string) ([]product.ProductSpecValue, error) {
@@ -170,19 +173,24 @@ func (s *ProductService) buildVariants(productSpecificationTemplateID *uint, inp
 		}
 
 		variant := product.ProductVariant{
-			ShippingTemplateIDs: append([]uint(nil), input.ShippingTemplateIDs...),
-			SKU:                 input.SKU,
-			Title:               strings.TrimSpace(input.Title),
-			OptionValues:        optionJSON,
-			Currency:            variantCurrency,
-			PriceMinor:          input.PriceMinor,
-			Stock:               input.Stock,
-			Weight:              input.Weight,
-			IsDefault:           input.IsDefault,
-			IsActive:            isActive,
-			SortOrder:           input.SortOrder,
-			OptionGroupRules:    input.OptionGroupRules,
-			OptionValueRules:    input.OptionValueRules,
+			ManufacturerProductIdentifier: strings.TrimSpace(input.ManufacturerProductIdentifier),
+			StandardProductIdentifier:     strings.TrimSpace(input.StandardProductIdentifier),
+			ShippingTemplateIDs:           append([]uint(nil), input.ShippingTemplateIDs...),
+			SKU:                           input.SKU,
+			Title:                         strings.TrimSpace(input.Title),
+			OptionValues:                  optionJSON,
+			Currency:                      variantCurrency,
+			PriceMinor:                    input.PriceMinor,
+			Stock:                         input.Stock,
+			Weight:                        input.Weight,
+			IsDefault:                     input.IsDefault,
+			IsActive:                      isActive,
+			SortOrder:                     input.SortOrder,
+			OptionGroupRules:              input.OptionGroupRules,
+			OptionValueRules:              input.OptionValueRules,
+		}
+		if input.HubVariantSpecification == nil && (variant.ManufacturerProductIdentifier != "" || variant.StandardProductIdentifier != "") {
+			return nil, fmt.Errorf("%w: SKU manufacturer and standard identifiers currently require a dedicated hub specification", ErrProductVariantInvalid)
 		}
 		if input.ID != nil {
 			variant.ID = *input.ID

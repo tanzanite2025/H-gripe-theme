@@ -21,7 +21,7 @@ func (r *OrderRepository) findCurrentProductDeclarationIdentifiersForYanwenOrder
 		return identifiers, nil
 	}
 	var products []product.Product
-	if err := r.db.Select("id", "merchant_product_identifier", "manufacturer_product_identifier", "standard_product_identifier").
+	if err := r.db.Select("id", "product_type", "merchant_product_identifier", "manufacturer_product_identifier", "standard_product_identifier").
 		Where("id IN ?", productIDs).Find(&products).Error; err != nil {
 		return nil, fmt.Errorf("读取燕文商品申报识别码失败: %w", err)
 	}

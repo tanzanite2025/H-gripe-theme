@@ -102,6 +102,10 @@ export interface ShopProductSpecDefinition {
 }
 
 export interface ShopProductVariant {
+  manufacturer_product_identifier?: string
+  standard_product_identifier?: string
+  wheelset_variant_specification?: import('~/types/productDetail').WheelsetVariantSpecification
+  axle_interface_standards?: import('~/types/productDetail').BicycleAxleInterfaceStandardReference[]
   hub_variant_specification?: import('~/types/productDetail').HubVariantSpecification
   id: number
   sku?: string
@@ -447,10 +451,14 @@ const normalizeVariant = (
   const media = normalizeVariantMediaFields(variant, mediaContext)
 
   return {
+    manufacturer_product_identifier: String(variant?.manufacturer_product_identifier || '').trim() || undefined,
+    standard_product_identifier: String(variant?.standard_product_identifier || '').trim() || undefined,
     id,
     ...(variant?.hub_variant_specification && typeof variant.hub_variant_specification === 'object'
       ? { hub_variant_specification: variant.hub_variant_specification }
       : {}),
+    ...(variant?.wheelset_variant_specification ? { wheelset_variant_specification: variant.wheelset_variant_specification } : {}),
+    ...(Array.isArray(variant?.axle_interface_standards) ? { axle_interface_standards: variant.axle_interface_standards } : {}),
     ...(sku ? { sku } : {}),
     title,
     optionValues,
@@ -513,7 +521,8 @@ export const normalizeShopProduct = (
       primaryMediaImage?.url,
     mediaContext,
   ) || undefined
-  const url = buildProductPath(slug)
+  const productPath = buildProductPath(slug)
+  const url = ['hub', 'wheelset'].includes(String(item?.product_type)) && defaultVariant?.id ? `${productPath}?variant=${defaultVariant.id}` : productPath
   const fulfillmentMode = normalizeFulfillmentMode(item?.fulfillment_mode)
   const productCategorySlug = String(
     item?.product_category?.slug || item?.category?.slug || item?.product_category_slug || '',

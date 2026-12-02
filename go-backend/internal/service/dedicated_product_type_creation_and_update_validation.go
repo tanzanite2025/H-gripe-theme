@@ -15,6 +15,9 @@ func dedicatedProductTypeValue(value *string) string {
 
 func validateDedicatedProductTypeCreation(input ProductCreateInput) error {
 	productType := dedicatedProductTypeValue(input.ProductType)
+	if err := rejectWheelsetVariantSpecificationsOutsideWheelsetProduct(productType, input.Variants); err != nil {
+		return err
+	}
 	if productType != product.ProductTypeHub && input.HubSpecification != nil {
 		return fmt.Errorf("%w: hub specification requires hub product_type", ErrProductSpecInvalid)
 	}
@@ -84,6 +87,9 @@ func validateDedicatedProductTypeCreation(input ProductCreateInput) error {
 }
 
 func validateDedicatedProductTypeUpdate(existing *product.Product, input *ProductUpdateInput) error {
+	if err := rejectWheelsetVariantSpecificationsOutsideWheelsetProduct(existing.ProductType, input.Variants); err != nil {
+		return err
+	}
 	if input.ProductType != nil && *input.ProductType != existing.ProductType {
 		return fmt.Errorf("%w: product_type is immutable; dedicated product type changes require an explicit migration", ErrProductSpecInvalid)
 	}
@@ -132,6 +138,15 @@ func rejectHubVariantSpecificationsOutsideHubProduct(inputs []ProductVariantInpu
 	for _, input := range inputs {
 		if input.HubVariantSpecification != nil {
 			return fmt.Errorf("%w: hub SKU specification requires hub product_type", ErrProductVariantInvalid)
+		}
+	}
+	return nil
+}
+
+func rejectWheelsetVariantSpecificationsOutsideWheelsetProduct(kind string, inputs []ProductVariantInput) error {
+	for _, input := range inputs {
+		if kind != product.ProductTypeWheelset && input.WheelsetVariantSpecification != nil {
+			return fmt.Errorf("%w: wheelset SKU specifications require wheelset product_type", ErrProductVariantInvalid)
 		}
 	}
 	return nil

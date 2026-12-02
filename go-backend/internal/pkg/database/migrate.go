@@ -101,8 +101,6 @@ func AutoMigrate(db *gorm.DB, serverMode string) error {
 		&suppliercostdomain.ProductSupplierCostRecord{},
 		&suppliercostdomain.ProductProfitCalculation{},
 		&fitmentcatalogdomain.FrameFitmentEntry{},
-		&fitmentcatalogdomain.HubSpecification{},
-		&fitmentcatalogdomain.FrameHubSpecification{},
 		&merchant.GoogleMerchantConnection{},
 		&merchant.GoogleMerchantOffer{},
 		&social.OAuthConnection{},

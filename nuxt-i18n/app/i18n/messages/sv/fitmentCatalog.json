@@ -5,7 +5,6 @@
   "dialog": {
     "eyebrow": "Kompatibilitetskatalog",
     "title": "Hitta din ram eller gaffel",
-    "description": "Sök i den fristående kompatibilitetskatalogen efter märke, modell eller år. Resultaten innehåller navspecifikationerna som registrerats för varje post.",
     "close": "Stäng",
     "tabListLabel": "Kompatibilitetskatalogens avsnitt"
   },
@@ -26,15 +25,15 @@
     "initial": "Ange ett märke, en modell eller ett år för att söka i katalogen.",
     "empty": "Inga matchande poster hittades.",
     "unavailable": "Kompatibilitetsdata är tillfälligt otillgängliga. Försök igen.",
-    "noHubSpecifications": "Inga navspecifikationer har registrerats."
+    "noAxleInterfaceStandards": "Inga axelgränssnittsstandarder har registrerats."
   },
   "entry": {
     "series": "Serie",
     "generation": "Generation",
     "market": "Marknad",
-    "hubSpecifications": "Navspecifikationer",
     "unknownYear": "År ej angivet",
-    "allYears": "Alla år"
+    "allYears": "Alla år",
+    "axleInterfaceStandards": "Axelgränssnittsstandarder"
   },
   "pagination": {
     "label": "Kompatibilitetsresultat",
@@ -42,10 +41,9 @@
     "next": "Nästa sida",
     "page": "Sida {page} av {totalPages}"
   },
-  "hub": {
+  "axleInterface": {
     "position": "Position",
     "axleType": "Axeltyp",
-    "axleSpacing": "Axelbredd",
     "millimetres": "mm",
     "positions": {
       "front": "Fram",
@@ -56,6 +54,7 @@
       "thruAxle": "Genomgående axel",
       "boltOn": "Bultmonterad",
       "other": "Övrigt"
-    }
+    },
+    "hubOverLocknutDimension": "Axelbredd"
   }
 }

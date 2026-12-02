@@ -1,8 +1,8 @@
 export type FitmentCatalogYearMode = 'single' | 'range' | 'all' | 'unknown'
 
-export type FitmentHubPosition = 'front' | 'rear'
+export type FitmentAxleInterfacePosition = 'front' | 'rear'
 
-export type FitmentHubAxleType =
+export type FitmentAxleInterfaceType =
   | 'quick_release'
   | 'thru_axle'
   | 'bolt_on'
@@ -15,14 +15,16 @@ export interface FitmentCatalogPagination {
   total_pages: number
 }
 
-export interface FitmentHubSpecification {
+export interface FitmentAxleInterfaceStandard {
   id: number
-  spec_code: string
+  standard_code: string
   display_name: string
-  position: FitmentHubPosition
-  axle_type: FitmentHubAxleType
-  axle_spacing_mm: number
-  notes?: string
+  position: FitmentAxleInterfacePosition
+  axle_type: FitmentAxleInterfaceType
+  hub_over_locknut_dimension_mm: number
+  dropout_interface_diameter_mm?: number | null
+  interface_variant: string
+  lifecycle_status: 'active' | 'retired'
 }
 
 export interface FitmentFrameEntry {
@@ -36,8 +38,8 @@ export interface FitmentFrameEntry {
   year_to?: number | null
   market_code?: string
   notes?: string
-  hub_specifications: FitmentHubSpecification[]
-  hub_specification_count: number
+  axle_interface_standards: FitmentAxleInterfaceStandard[]
+  axle_interface_standard_count: number
 }
 
 export interface FitmentForkEntry {
@@ -51,8 +53,8 @@ export interface FitmentForkEntry {
   year_to?: number | null
   market_code?: string
   notes?: string
-  hub_specifications: FitmentHubSpecification[]
-  hub_specification_count: number
+  axle_interface_standards: FitmentAxleInterfaceStandard[]
+  axle_interface_standard_count: number
 }
 
 export interface FitmentFrameEntriesResponse {
@@ -65,11 +67,6 @@ export interface FitmentForkEntriesResponse {
   pagination: FitmentCatalogPagination
 }
 
-export interface FitmentHubSpecificationsResponse {
-  hub_specifications: FitmentHubSpecification[]
-  pagination: FitmentCatalogPagination
-}
-
 export interface FitmentCatalogEnvelope<T> {
   code: number
   data: T
@@ -78,14 +75,6 @@ export interface FitmentCatalogEnvelope<T> {
 export interface FitmentCatalogListQuery {
   search?: string
   year?: number | string
-  page?: number
-  page_size?: number
-}
-
-export interface FitmentHubSpecificationQuery {
-  search?: string
-  position?: FitmentHubPosition
-  axle_type?: FitmentHubAxleType
   page?: number
   page_size?: number
 }

@@ -1,3 +1,5 @@
+import { buildSalesVariantAxleInterfaceCatalogSeoProperties } from '../../app/utils/seo/salesVariantAxleInterfaceCatalogSeoProperties'
+import type { ProductVariant, BicycleAxleInterfaceStandardReference } from '../../app/types/productDetail'
 import assert from 'node:assert/strict'
 import { buildProductSeoDocument } from '../../app/utils/seo/product'
 import { createSeoJsonLdScript } from '../../app/utils/seo/jsonLd'
@@ -189,25 +191,32 @@ assert.equal(
   null,
 )
 
-const hubProperties = buildHubProductLevelSeoProperties({
-  schema_version: 1,
-  sales_unit: 'hubset',
-  model: 'Road Disc Hub Set',
-  riding_uses: ['road', 'gravel'],
-  front_hub: { material: 'Aluminum', bearing_type: 'Sealed cartridge' },
-  rear_hub: { material: 'Aluminum', bearing_type: 'Sealed cartridge' },
-})
-assert.equal(hubProperties.model, 'Road Disc Hub Set')
-assert.equal(hubProperties.material, 'Aluminum')
-assert.ok(hubProperties.additionalProperties.some(value => value.propertyID === 'riding-use' && value.value === 'road'))
-assert.ok(hubProperties.additionalProperties.every(value => !String(value.propertyID).includes('compatib')))
+const hubProperties = buildHubProductLevelSeoProperties({schema_version: 2, series_name: 'Road Disc Hub Series'})
+assert.equal(hubProperties.model, undefined)
+assert.equal(hubProperties.material, undefined)
+assert.deepEqual(hubProperties.additionalProperties.map(value => value.propertyID), ['series-name'])
 
 const hubVariantProperties = buildHubVariantSeoProperties({
-  front_hub: { axle_type: 'thru_axle', axle_standard: '12x100 mm', axle_spacing_mm: 100, brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'j_bend', weight_g: 140 },
-  rear_hub: { axle_type: 'thru_axle', axle_standard: '12x142 mm', axle_spacing_mm: 142, brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'straight_pull', drive_interface: 'freehub', freehub_body: 'Shimano HG road', weight_g: 245 },
+ schema_version: 3, sales_unit: 'hubset', model: 'Road Disc Hub Set', riding_uses: ['road', 'gravel'],
+  front_hub: { axle_interface_standard_codes: ['front_ta_12x100'], brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'j_bend', weight_g: 140 },
+  rear_hub: { axle_interface_standard_codes: ['rear_ta_12x142'], brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'straight_pull', drive_interface: 'freehub', freehub_body: 'Shimano HG road', weight_g: 245 },
 })
 assert.equal(hubVariantProperties.weightGrams, 385)
+assert.equal(hubVariantProperties.model, 'Road Disc Hub Set')
+assert.ok(hubVariantProperties.additionalProperties.some(value => value.propertyID === 'riding-use' && value.value === 'road'))
 assert.ok(hubVariantProperties.additionalProperties.some(value => value.propertyID === 'rear-freehub-body' && value.value === 'Shimano HG road'))
+
+const partiallyDocumentedHubset = {
+  schema_version: 3 as const, sales_unit: 'hubset' as const, model: 'Partially documented set', riding_uses: ['road'],
+  front_hub: { axle_interface_standard_codes: ['front_ta_12x100'], brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'j_bend', material: 'Aluminum', weight_g: 140 },
+  rear_hub: { axle_interface_standard_codes: ['rear_ta_12x142'], brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'j_bend', drive_interface: 'freehub', freehub_body: 'HG' },
+}
+const partialHubsetProperties = buildHubVariantSeoProperties(partiallyDocumentedHubset)
+assert.equal(partialHubsetProperties.material, undefined, 'a known front material cannot describe the entire hubset')
+assert.equal(partialHubsetProperties.weightGrams, undefined, 'one known net weight cannot become a hubset total')
+assert.ok(partialHubsetProperties.additionalProperties.some(value => value.propertyID === 'front-hub-material' && value.value === 'Aluminum'))
+assert.equal(buildHubVariantSeoProperties({ ...partiallyDocumentedHubset, rear_hub: { ...partiallyDocumentedHubset.rear_hub, material: 'Aluminum', weight_g: 245 } }).material, 'Aluminum')
+assert.equal(buildHubVariantSeoProperties({ ...partiallyDocumentedHubset, rear_hub: { ...partiallyDocumentedHubset.rear_hub, material: 'Steel' } }).material, undefined)
 
 const noOfferSeo = buildProductSeoDocument(
   { name: 'No Offer Product', imageUrls: ['/media/no-offer.jpg'] },
@@ -249,3 +258,42 @@ assert.equal(
 )
 
 console.log('SEO product output checks passed.')
+
+const verifiedFrontAxleCatalogEntry: BicycleAxleInterfaceStandardReference = {
+  standard_code: 'front_ta_12x100', display_name: 'Same display name', position: 'front', axle_type: 'thru_axle',
+  hub_over_locknut_dimension_mm: 100, dropout_interface_diameter_mm: 12, lifecycle_status: 'active',
+}
+const frontAxleSalesVariant: ProductVariant = {
+  id: 100, price_decimal: '100', availability: 'in_stock',
+  hub_variant_specification: { schema_version: 3, sales_unit: 'front_hub', model: 'Front hub model', riding_uses: ['road'], front_hub: { axle_interface_standard_codes: ['front_ta_12x100'], brake_interface: 'center_lock', spoke_hole_count: 24, spoke_head_style: 'j_bend' } },
+  axle_interface_standards: [verifiedFrontAxleCatalogEntry],
+}
+const firstSalesVariantAxleProperties = buildSalesVariantAxleInterfaceCatalogSeoProperties(frontAxleSalesVariant)
+assert.ok(firstSalesVariantAxleProperties.some(property => property.value === 'front_ta_12x100'))
+assert.ok(!firstSalesVariantAxleProperties.some(property => property.value === 'front_ta_15x100'))
+const alternateSalesVariantAxleProperties = buildSalesVariantAxleInterfaceCatalogSeoProperties({
+  ...frontAxleSalesVariant,
+  hub_variant_specification: { schema_version: 3, sales_unit: 'front_hub', model: 'Front hub model', riding_uses: ['road'], front_hub: { ...frontAxleSalesVariant.hub_variant_specification!.front_hub!, axle_interface_standard_codes: ['front_ta_15x100'] } },
+  axle_interface_standards: [{ ...verifiedFrontAxleCatalogEntry, standard_code: 'front_ta_15x100', dropout_interface_diameter_mm: 15 }],
+})
+assert.ok(alternateSalesVariantAxleProperties.some(property => property.value === 'front_ta_15x100'))
+assert.ok(!alternateSalesVariantAxleProperties.some(property => property.value === 'front_ta_12x100'))
+assert.deepEqual(buildSalesVariantAxleInterfaceCatalogSeoProperties({ ...frontAxleSalesVariant, axle_interface_standards: [{ ...verifiedFrontAxleCatalogEntry, lifecycle_status: 'withdrawn' }] }), [])
+
+const mixedHubGroup = buildProductSeoDocument({
+  name: 'Example Hub Series', imageUrls: ['/media/series.jpg'], additionalProperties: hubProperties.additionalProperties,
+  variants: [
+    {id: 1, name: 'Front', model: 'Front model', mpn: 'FRONT-MPN', gtin: '4006381333931', sku: 'FRONT', price: '100', currency: 'USD', availability: 'in_stock', localizedPath: '/products/hub-series?variant=1', additionalProperties: [{ '@type': 'PropertyValue', propertyID: 'sales-unit', name: 'Sales unit', value: 'front_hub' }]},
+    {id: 2, name: 'Rear', model: 'Rear model', mpn: 'REAR-MPN', sku: 'REAR', price: '150', currency: 'USD', availability: 'in_stock', localizedPath: '/products/hub-series?variant=2', additionalProperties: [{ '@type': 'PropertyValue', propertyID: 'sales-unit', name: 'Sales unit', value: 'rear_hub' }]},
+    {id: 3, name: 'Set', model: 'Set model', mpn: 'SET-MPN', sku: 'SET', price: '230', currency: 'USD', availability: 'in_stock', localizedPath: '/products/hub-series?variant=3', additionalProperties: hubVariantProperties.additionalProperties},
+  ],
+}, {siteOrigin: 'https://example.com', localizedPath: '/products/hub-series'})
+assert.equal(mixedHubGroup.schema?.['@type'], 'ProductGroup')
+if (mixedHubGroup.schema?.['@type'] !== 'ProductGroup') throw new Error('Expected mixed hub ProductGroup')
+assert.equal(mixedHubGroup.schema.mpn, undefined)
+assert.equal(mixedHubGroup.schema.gtin, undefined)
+assert.deepEqual(mixedHubGroup.schema.hasVariant.map(variant => variant.model), ['Front model', 'Rear model', 'Set model'])
+assert.deepEqual(mixedHubGroup.schema.hasVariant.map(variant => variant.mpn), ['FRONT-MPN', 'REAR-MPN', 'SET-MPN'])
+assert.equal(mixedHubGroup.schema.hasVariant[0]?.gtin, '4006381333931')
+assert.equal(mixedHubGroup.schema.hasVariant[1]?.gtin, undefined)
+console.log('PASS mixed hub SKU SEO keeps model, identifiers, sales configuration and Offer on each Product')

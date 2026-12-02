@@ -45,7 +45,7 @@ func createProductInputForTransactionalMediaBindingTest(items ...ProductMediaInp
 
 func TestProductMediaTransactionalBindingRejectsIneligibleAssetsAndMismatchedIdentityAtomically(t *testing.T) {
 	for _, useManager := range []bool{false, true} {
-		for _, scenario := range []string{"different ID and URL", "foreign host same upload path", "missing asset", "retired asset", "inactive asset", "private asset", "conversation origin", "legacy conversation Windows key", "legacy conversation cloud URL", "customer submission", "customer actor", "visitor actor", "type mismatch", "private thumbnail", "private poster", "video poster", "ambiguous storage key", "retired URL only", "unregistered managed URL", "unregistered private namespace"} {
+		for _, scenario := range []string{"different ID and URL", "foreign host same upload path", "foreign image without asset ID", "foreign thumbnail", "foreign poster", "missing asset", "retired asset", "inactive asset", "private asset", "conversation origin", "legacy conversation Windows key", "legacy conversation cloud URL", "customer submission", "customer actor", "visitor actor", "type mismatch", "private thumbnail", "private poster", "video poster", "ambiguous storage key", "retired URL only", "unregistered managed URL", "unregistered private namespace"} {
 			t.Run(fmt.Sprintf("application manager=%t/%s", useManager, scenario), func(t *testing.T) {
 				db, products, _ := createProductMediaTransactionalBindingTestServices(t, useManager)
 				asset := createRegisteredPublicImageForProductMediaBindingTest(t, db, "catalog/product-images/photo.png")
@@ -55,6 +55,12 @@ func TestProductMediaTransactionalBindingRejectsIneligibleAssetsAndMismatchedIde
 					item.URL = createRegisteredPublicImageForProductMediaBindingTest(t, db, "content/page-media/photo.png").URL
 				case "foreign host same upload path":
 					item.URL = "https://foreign.example.test/uploads/" + asset.StorageKey
+				case "foreign image without asset ID":
+					item.MediaAssetID, item.URL = nil, "https://foreign.example.test/uploads/"+asset.StorageKey
+				case "foreign thumbnail":
+					item.ThumbnailURL = "https://foreign.example.test/thumbnail.png"
+				case "foreign poster":
+					item.PosterURL = "https://foreign.example.test/poster.png"
 				case "missing asset":
 					missingID := uint(99999)
 					item.MediaAssetID = &missingID
@@ -126,11 +132,10 @@ func TestProductMediaTransactionalBindingResolvesURLOnlyAndCurrentDerivativesWit
 			created, err := products.CreateAdminProduct(createProductInputForTransactionalMediaBindingTest(
 				ProductMediaInput{URL: "/uploads/" + asset.StorageKey + "?v=3", MediaType: "image"},
 				ProductMediaInput{URL: "https://shop.example.test/uploads/" + other.StorageKey, MediaType: "image"},
-				ProductMediaInput{URL: "https://foreign.example.test/uploads/" + asset.StorageKey, MediaType: "image"},
 				ProductMediaInput{URL: "/images/legacy-static.png", MediaType: "image"},
 			))
 			require.NoError(t, err)
-			require.Len(t, created.Media, 4)
+			require.Len(t, created.Media, 3)
 			require.Equal(t, asset.ID, *created.Media[0].MediaAssetID)
 			require.Equal(t, asset.URL, created.Media[0].URL)
 			require.Equal(t, derivative.URL, created.Media[0].ThumbnailURL)

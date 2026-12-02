@@ -1,4 +1,7 @@
+import { isValidGS1GlobalTradeItemNumber } from './productRequiredMerchantManufacturerAndOptionalStandardIdentifierValidation'
+import { isValidSalesVariantAxleInterfaceStandardCodes } from './salesVariantSharedAxleInterfaceCatalogFormValuesAndValidation'
 import { isValidProductRidingUseSelection } from './productRidingUseSelectionValidation'
+import { hubBrakeInterfaceFormChoices, hubRearDriveInterfaceFormChoices, hubSpokeHeadStyleFormChoices, hubSpokeHoleDistributionFormChoices } from './hubSalesVariantMechanicalInterfaceFormChoices'
 
 export type HubSalesUnitFormValue = 'front_hub' | 'rear_hub' | 'hubset'
 
@@ -9,24 +12,16 @@ export interface HubSpokeFlangeGeometryForm {
   right_flange_pcd_mm: number | string | null
 }
 
-export interface HubProductPositionFactsForm {
+export interface HubVariantPositionFactsForm {
   material: string
   bearing_type: string
   spoke_flange_geometry: HubSpokeFlangeGeometryForm | null
 }
 
-export interface HubSpecificationForm {
-  sales_unit: HubSalesUnitFormValue
-  model: string
-  riding_uses: string[]
-  front_hub: HubProductPositionFactsForm | null
-  rear_hub: HubProductPositionFactsForm | null
-}
+export interface HubSpecificationForm { series_name: string }
 
-export interface HubVariantPositionConfigurationForm {
-  axle_type: string
-  axle_standard: string
-  axle_spacing_mm: number | string | null
+export interface HubVariantPositionConfigurationForm extends HubVariantPositionFactsForm {
+  axle_interface_standard_codes: string[]
   brake_interface: string
   spoke_hole_count: number | string | null
   spoke_hole_distribution: string
@@ -38,12 +33,15 @@ export interface HubVariantPositionConfigurationForm {
 }
 
 export interface HubVariantSpecificationForm {
+  sales_unit: HubSalesUnitFormValue | ''
+  model: string
+  riding_uses: string[]
   front_hub: HubVariantPositionConfigurationForm | null
   rear_hub: HubVariantPositionConfigurationForm | null
 }
 
-const needsFrontHub = (salesUnit: HubSalesUnitFormValue): boolean => salesUnit !== 'rear_hub'
-const needsRearHub = (salesUnit: HubSalesUnitFormValue): boolean => salesUnit !== 'front_hub'
+const needsFrontHub = (salesUnit: HubSalesUnitFormValue | ''): boolean => salesUnit === 'front_hub' || salesUnit === 'hubset'
+const needsRearHub = (salesUnit: HubSalesUnitFormValue | ''): boolean => salesUnit === 'rear_hub' || salesUnit === 'hubset'
 
 export const createEmptyHubSpokeFlangeGeometryForm = (): HubSpokeFlangeGeometryForm => ({
   left_flange_distance_from_center_mm: '',
@@ -52,24 +50,17 @@ export const createEmptyHubSpokeFlangeGeometryForm = (): HubSpokeFlangeGeometryF
   right_flange_pcd_mm: '',
 })
 
-export const createEmptyHubProductPositionFactsForm = (): HubProductPositionFactsForm => ({
+export const createEmptyHubVariantPositionFactsForm = (): HubVariantPositionFactsForm => ({
   material: '',
   bearing_type: '',
   spoke_flange_geometry: null,
 })
 
-export const createEmptyHubSpecificationForm = (): HubSpecificationForm => ({
-  sales_unit: 'front_hub',
-  model: '',
-  riding_uses: [],
-  front_hub: createEmptyHubProductPositionFactsForm(),
-  rear_hub: null,
-})
+export const createEmptyHubSpecificationForm = (): HubSpecificationForm => ({ series_name: '' })
 
 export const createEmptyHubVariantPositionConfigurationForm = (): HubVariantPositionConfigurationForm => ({
-  axle_type: '',
-  axle_standard: '',
-  axle_spacing_mm: '',
+  ...createEmptyHubVariantPositionFactsForm(),
+  axle_interface_standard_codes: [],
   brake_interface: '',
   spoke_hole_count: '',
   spoke_hole_distribution: '',
@@ -80,26 +71,16 @@ export const createEmptyHubVariantPositionConfigurationForm = (): HubVariantPosi
   freehub_body: '',
 })
 
-export const createEmptyHubVariantSpecificationForm = (salesUnit: HubSalesUnitFormValue): HubVariantSpecificationForm => ({
+export const createEmptyHubVariantSpecificationForm = (salesUnit: HubSalesUnitFormValue | '' = ''): HubVariantSpecificationForm => ({
+  sales_unit: salesUnit, model: '', riding_uses: [],
   front_hub: needsFrontHub(salesUnit) ? createEmptyHubVariantPositionConfigurationForm() : null,
   rear_hub: needsRearHub(salesUnit) ? createEmptyHubVariantPositionConfigurationForm() : null,
 })
 
-export const synchronizeHubVariantPositionsForSalesUnit = (
-  variants: Array<{ hub_variant_specification?: HubVariantSpecificationForm | null }>,
-  salesUnit: HubSalesUnitFormValue,
-): void => {
-  for (const variant of variants) {
-    const previous = variant.hub_variant_specification || createEmptyHubVariantSpecificationForm(salesUnit)
-    variant.hub_variant_specification = {
-      front_hub: needsFrontHub(salesUnit)
-        ? previous.front_hub || createEmptyHubVariantPositionConfigurationForm()
-        : null,
-      rear_hub: needsRearHub(salesUnit)
-        ? previous.rear_hub || createEmptyHubVariantPositionConfigurationForm()
-        : null,
-    }
-  }
+export const synchronizeHubVariantPositionsForSalesUnit = (specification: HubVariantSpecificationForm, salesUnit: HubSalesUnitFormValue): void => {
+  specification.sales_unit = salesUnit
+  if (needsFrontHub(salesUnit) && !specification.front_hub) specification.front_hub = createEmptyHubVariantPositionConfigurationForm()
+  if (needsRearHub(salesUnit) && !specification.rear_hub) specification.rear_hub = createEmptyHubVariantPositionConfigurationForm()
 }
 
 const optionalText = (value: unknown): string | undefined => {
@@ -113,7 +94,7 @@ const optionalNumber = (value: unknown): number | undefined => {
   return Number.isFinite(parsed) ? parsed : Number.NaN
 }
 
-const normalizeHubProductPositionFactsForSubmission = (facts: HubProductPositionFactsForm | null | undefined) => {
+const normalizeHubVariantPositionFactsForSubmission = (facts: HubVariantPositionFactsForm | null | undefined) => {
   if (!facts) return undefined
   const result: Record<string, unknown> = {
     material: optionalText(facts.material),
@@ -133,12 +114,7 @@ const normalizeHubProductPositionFactsForSubmission = (facts: HubProductPosition
 }
 
 export const normalizeHubSpecificationForSubmission = (specification: HubSpecificationForm) => ({
-  schema_version: 1,
-  sales_unit: specification.sales_unit,
-  model: String(specification.model || '').trim(),
-  riding_uses: [...specification.riding_uses],
-  front_hub: normalizeHubProductPositionFactsForSubmission(specification.front_hub),
-  rear_hub: normalizeHubProductPositionFactsForSubmission(specification.rear_hub),
+  schema_version: 2, series_name: String(specification.series_name || '').trim(),
 })
 
 const normalizeHubVariantPositionConfigurationForSubmission = (
@@ -147,9 +123,8 @@ const normalizeHubVariantPositionConfigurationForSubmission = (
 ) => {
   if (!configuration) return undefined
   const normalized: Record<string, unknown> = {
-    axle_type: String(configuration.axle_type || '').trim(),
-    axle_standard: String(configuration.axle_standard || '').trim(),
-    axle_spacing_mm: optionalNumber(configuration.axle_spacing_mm),
+    ...normalizeHubVariantPositionFactsForSubmission(configuration),
+    axle_interface_standard_codes: [...configuration.axle_interface_standard_codes].sort(),
     brake_interface: String(configuration.brake_interface || '').trim(),
     spoke_hole_count: optionalNumber(configuration.spoke_hole_count),
     spoke_head_style: String(configuration.spoke_head_style || '').trim(),
@@ -168,17 +143,15 @@ const normalizeHubVariantPositionConfigurationForSubmission = (
   return normalized
 }
 
-export const normalizeHubVariantSpecificationForSubmission = (
-  specification: HubVariantSpecificationForm | null | undefined,
-  salesUnit: HubSalesUnitFormValue,
-): Record<string, unknown> => {
-  const normalized: Record<string, unknown> = {}
+export const normalizeHubVariantSpecificationForSubmission = (specification: HubVariantSpecificationForm | null | undefined): Record<string, unknown> => {
+  const salesUnit = specification?.sales_unit || ''
+  const normalized: Record<string, unknown> = {schema_version: 3, sales_unit: salesUnit, model: String(specification?.model || '').trim(), riding_uses: [...(specification?.riding_uses || [])]}
   if (needsFrontHub(salesUnit)) normalized.front_hub = normalizeHubVariantPositionConfigurationForSubmission(specification?.front_hub, false)
   if (needsRearHub(salesUnit)) normalized.rear_hub = normalizeHubVariantPositionConfigurationForSubmission(specification?.rear_hub, true)
   return normalized
 }
 
-const createHubProductPositionFactsFormFromProduct = (facts: any): HubProductPositionFactsForm => ({
+const createHubVariantPositionFactsFormFromProduct = (facts: any): HubVariantPositionFactsForm => ({
   material: String(facts?.material || ''),
   bearing_type: String(facts?.bearing_type || ''),
   spoke_flange_geometry: facts?.spoke_flange_geometry
@@ -192,23 +165,16 @@ const createHubProductPositionFactsFormFromProduct = (facts: any): HubProductPos
 })
 
 export const createHubSpecificationFormFromProduct = (value: any): HubSpecificationForm => {
-  const salesUnit = ['front_hub', 'rear_hub', 'hubset'].includes(String(value?.sales_unit))
-    ? value.sales_unit as HubSalesUnitFormValue
-    : 'front_hub'
-  return {
-    sales_unit: salesUnit,
-    model: String(value?.model || ''),
-    riding_uses: Array.isArray(value?.riding_uses) ? value.riding_uses.map(String) : [],
-    front_hub: needsFrontHub(salesUnit) ? createHubProductPositionFactsFormFromProduct(value?.front_hub) : null,
-    rear_hub: needsRearHub(salesUnit) ? createHubProductPositionFactsFormFromProduct(value?.rear_hub) : null,
-  }
+  if (value?.schema_version !== 2) throw new Error('花鼓商品资料版本不匹配，请先完成数据库和服务升级')
+  return {series_name: String(value.series_name || '')}
 }
 
-export const createHubVariantSpecificationFormFromProduct = (value: any, salesUnit: HubSalesUnitFormValue): HubVariantSpecificationForm => {
+export const createHubVariantSpecificationFormFromProduct = (value: any): HubVariantSpecificationForm => {
+  if (value?.schema_version !== 3) throw new Error('花鼓 SKU 资料版本不匹配，请先完成数据库和服务升级')
+  const salesUnit = value.sales_unit as HubSalesUnitFormValue
   const createPosition = (configuration: any): HubVariantPositionConfigurationForm => ({
-    axle_type: String(configuration?.axle_type || ''),
-    axle_standard: String(configuration?.axle_standard || ''),
-    axle_spacing_mm: configuration?.axle_spacing_mm ?? '',
+    ...createHubVariantPositionFactsFormFromProduct(configuration),
+    axle_interface_standard_codes: [...(configuration?.axle_interface_standard_codes || [])],
     brake_interface: String(configuration?.brake_interface || ''),
     spoke_hole_count: configuration?.spoke_hole_count ?? '',
     spoke_hole_distribution: String(configuration?.spoke_hole_distribution || ''),
@@ -219,6 +185,7 @@ export const createHubVariantSpecificationFormFromProduct = (value: any, salesUn
     freehub_body: String(configuration?.freehub_body || ''),
   })
   return {
+    sales_unit: salesUnit, model: String(value.model || ''), riding_uses: [...(value.riding_uses || [])],
     front_hub: needsFrontHub(salesUnit) ? createPosition(value?.front_hub) : null,
     rear_hub: needsRearHub(salesUnit) ? createPosition(value?.rear_hub) : null,
   }
@@ -234,7 +201,7 @@ const validateOptionalPositiveMeasurement = (value: unknown, label: string, erro
   }
 }
 
-const validateHubProductPositionFacts = (facts: any, label: string, errors: string[]): void => {
+const validateHubVariantPositionFacts = (facts: any, label: string, errors: string[]): void => {
   for (const [key, name] of [['material', '材质'], ['bearing_type', '轴承类型']] as const) {
     if (byteLength(String(facts?.[key] || '').trim()) > 120) errors.push(`${label}${name}不能超过 120 个字节`)
   }
@@ -254,26 +221,18 @@ const validateHubProductPositionFacts = (facts: any, label: string, errors: stri
 }
 
 const validateHubVariantPositionConfiguration = (configuration: any, label: string, rear: boolean, errors: string[]): void => {
-  const axleTypes = ['quick_release', 'thru_axle', 'bolt_on', 'other']
-  const brakeInterfaces = ['6_bolt', 'center_lock', 'rim_brake', 'no_disc_mount', 'other']
-  const spokeHeadStyles = ['j_bend', 'straight_pull', 'other']
-  const holeDistributions = ['uniform', 'paired', '2-to-1', 'g3', 'other']
-  const driveInterfaces = ['freehub', 'freewheel', 'fixed', 'single_speed', 'internal_gear', 'other']
   if (!configuration) {
     errors.push(`${label}SKU 规格不能为空`)
     return
   }
-  if (!axleTypes.includes(String(configuration.axle_type || ''))) errors.push(`${label}请选择轴类型`)
-  const axleStandard = String(configuration.axle_standard || '').trim()
-  if (!axleStandard || byteLength(axleStandard) > 120) errors.push(`${label}轴标准必填且不能超过 120 个字节`)
-  const spacing = Number(configuration.axle_spacing_mm)
-  if (!Number.isInteger(spacing) || spacing < 1 || spacing > 250) errors.push(`${label}开档必须是 1–250 mm 的整数`)
-  if (!brakeInterfaces.includes(String(configuration.brake_interface || ''))) errors.push(`${label}请选择刹车接口`)
+  validateHubVariantPositionFacts(configuration, label, errors)
+  if (!isValidSalesVariantAxleInterfaceStandardCodes(configuration.axle_interface_standard_codes)) errors.push(`${label}请选择不重复的轴接口标准`)
+  if (!hubBrakeInterfaceFormChoices.some(choice => choice.value === configuration.brake_interface)) errors.push(`${label}请选择刹车接口`)
   const holeCount = Number(configuration.spoke_hole_count)
   if (!Number.isInteger(holeCount) || holeCount < 1 || holeCount > 128) errors.push(`${label}辐条孔数必须是 1–128 的整数`)
-  if (!spokeHeadStyles.includes(String(configuration.spoke_head_style || ''))) errors.push(`${label}请选择辐条头型`)
+  if (!hubSpokeHeadStyleFormChoices.some(choice => choice.value === configuration.spoke_head_style)) errors.push(`${label}请选择辐条头型`)
   const holeDistribution = String(configuration.spoke_hole_distribution || '')
-  if (holeDistribution && !holeDistributions.includes(holeDistribution)) errors.push(`${label}辐条孔位分布选项无效`)
+  if (holeDistribution && !hubSpokeHoleDistributionFormChoices.some(choice => choice.value === holeDistribution)) errors.push(`${label}辐条孔位分布选项无效`)
   validateOptionalPositiveMeasurement(configuration.spoke_hole_diameter_mm, `${label}辐条孔径`, errors, 10)
   validateOptionalPositiveMeasurement(configuration.weight_g, `${label}花鼓净重`, errors)
 
@@ -282,7 +241,7 @@ const validateHubVariantPositionConfiguration = (configuration: any, label: stri
     return
   }
   const driveInterface = String(configuration.drive_interface || '')
-  if (!driveInterfaces.includes(driveInterface)) {
+  if (!hubRearDriveInterfaceFormChoices.some(choice => choice.value === driveInterface)) {
     errors.push('后花鼓请选择驱动接口')
   } else if (driveInterface === 'freehub') {
     const freehubBody = String(configuration.freehub_body || '').trim()
@@ -296,16 +255,7 @@ export const validateHubDedicatedProductSubmission = (payload: Record<string, an
   const errors: string[] = []
   const specification = payload.hub_specification as HubSpecificationForm | undefined
   if (!specification) return { hub_specification: '缺少花鼓产品级规格' }
-  if (!['front_hub', 'rear_hub', 'hubset'].includes(String(specification.sales_unit))) errors.push('请选择花鼓销售单位')
-  if (!String(specification.model || '').trim() || byteLength(String(specification.model || '').trim()) > 160) errors.push('花鼓型号必填且不能超过 160 个字节')
-  if (!isValidProductRidingUseSelection(specification.riding_uses)) errors.push('至少选择一种适用骑行用途，且不能重复')
-
-  const frontRequired = needsFrontHub(specification.sales_unit)
-  const rearRequired = needsRearHub(specification.sales_unit)
-  if (frontRequired !== Boolean(specification.front_hub)) errors.push('前花鼓规格必须与销售单位一致')
-  if (rearRequired !== Boolean(specification.rear_hub)) errors.push('后花鼓规格必须与销售单位一致')
-  if (specification.front_hub) validateHubProductPositionFacts(specification.front_hub, '前花鼓', errors)
-  if (specification.rear_hub) validateHubProductPositionFacts(specification.rear_hub, '后花鼓', errors)
+  if (!String(specification.series_name || '').trim() || byteLength(String(specification.series_name || '').trim()) > 160) errors.push('系列 / 共用型号必填且不能超过 160 个字节')
 
   const variants = Array.isArray(payload.variants) ? payload.variants : []
   if (variants.length === 0) errors.push('花鼓至少需要一个实际销售 SKU')
@@ -321,12 +271,20 @@ export const validateHubDedicatedProductSubmission = (payload: Record<string, an
       if (!active) errors.push(`${label}默认 SKU 必须启用`)
     }
     const configuration = variant.hub_variant_specification
-    if (frontRequired !== Boolean(configuration?.front_hub) || rearRequired !== Boolean(configuration?.rear_hub)) {
-      errors.push(`${label}前后配置必须与商品销售单位一致`)
+    const unit = configuration?.sales_unit
+    if (!['front_hub', 'rear_hub', 'hubset'].includes(String(unit || ''))) errors.push(`${label}请选择销售配置`)
+    if (!String(configuration?.model || '').trim() || byteLength(String(configuration?.model || '').trim()) > 160) errors.push(`${label}型号必填且不能超过 160 个字节`)
+    if (!isValidProductRidingUseSelection(configuration?.riding_uses)) errors.push(`${label}至少选择一种适用骑行用途，且不能重复`)
+    if (needsFrontHub(unit) !== Boolean(configuration?.front_hub) || needsRearHub(unit) !== Boolean(configuration?.rear_hub)) errors.push(`${label}前后配置必须与本行销售配置一致`)
+    for (const field of ['manufacturer_product_identifier', 'standard_product_identifier']) {
+      if (Array.from(String(variant[field] || '').trim()).length > 70) errors.push(`${label}识别码不能超过 70 个字符`)
     }
+    const gtin = String(variant.standard_product_identifier || '').trim()
+    if (gtin && !isValidGS1GlobalTradeItemNumber(gtin)) errors.push(`${label}GTIN 校验位或格式无效`)
     if (configuration?.front_hub) validateHubVariantPositionConfiguration(configuration.front_hub, label + '前花鼓', false, errors)
     if (configuration?.rear_hub) validateHubVariantPositionConfiguration(configuration.rear_hub, label + '后花鼓', true, errors)
     const identity = JSON.stringify({
+      sales_unit: unit,
       front_hub: configuration?.front_hub ? Object.fromEntries(Object.entries(configuration.front_hub).filter(([key]) => key !== 'weight_g')) : null,
       rear_hub: configuration?.rear_hub ? Object.fromEntries(Object.entries(configuration.rear_hub).filter(([key]) => key !== 'weight_g')) : null,
     })

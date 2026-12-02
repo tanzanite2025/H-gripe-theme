@@ -7,15 +7,13 @@ import "strings"
 // a separate executable contract before any partial replacement is enabled.
 // OwnedTables is the historical dependency-report classification, not a live
 // writer allowlist. See the sibling export/write/shared scope cross-index.
-const moduleDependencyRegistryVersion = 8
-const moduleDependencyRegistryMigrationVersion int64 = 434
+const moduleDependencyRegistryVersion = 9
+const moduleDependencyRegistryMigrationVersion int64 = 456
 
-// Migration 435 reconciles product descriptions; 436 adds a preserved view flush
-// receipt table, outside every module-owned set; 437 adds the tracking shipment
-// lease fields already used by the runtime. Keep the baseline in existing
-// plan/journal serialization and explicitly audit each additional version.
+// Migration 453 adds the reviewed axle interface standard directory to the
+// configuration recovery boundary. Keep older plan and journal baselines valid.
 func moduleDependencyRegistrySupportsAuditedMigrationVersion(version int64) bool {
-	return version == moduleDependencyRegistryMigrationVersion || version == 435 || version == 436 || version == 437
+	return version == 434 || version == 435 || version == 436 || version == 437 || version == 453 || version == 454 || version == 455 || version == moduleDependencyRegistryMigrationVersion
 }
 
 type moduleRecoveryDependencyContract struct {
@@ -83,8 +81,9 @@ categories check_ins comments coupon_usage coupons currency_exchange_rates curre
 customer_service_agent_group_members customer_service_agent_groups customer_service_agent_profiles
 customer_service_inbox_states customer_service_retention_policies customs_classification_profiles
 email_delivery_records email_provider_configs email_template_versions email_templates email_verification_challenges
-faq_pages faqs feedback fitment_fork_entries fitment_fork_hub_specifications fitment_frame_entries
-fitment_frame_hub_specifications fitment_hub_specifications galleries gallery_images gallery_product_links
+faq_pages faqs feedback fitment_fork_entries fitment_frame_entries fitment_fork_axle_interface_standards
+fitment_frame_axle_interface_standards bicycle_axle_interface_standards
+bicycle_axle_interface_standard_sources bicycle_axle_interface_standard_status_events galleries gallery_images gallery_product_links
 global_ip_block_rules google_merchant_connections google_merchant_offers
 loyalty_program_configs loyalty_transactions media media_asset_derivatives
 media_assets media_derivative_presets media_derivative_rebuild_jobs media_upload_sessions member_levels

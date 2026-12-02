@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "كتالوج التوافق",
       "title": "ابحث عن الإطار أو الشوكة",
-      "description": "ابحث في كتالوج التوافق المستقل حسب العلامة التجارية أو الطراز أو السنة. تتضمن النتائج مواصفات الصرة المسجلة لكل إدخال.",
       "close": "إغلاق",
       "tabListLabel": "أقسام كتالوج التوافق"
     },
@@ -1081,15 +1080,15 @@
       "initial": "أدخل علامة تجارية أو طرازًا أو سنة للبحث في الكتالوج.",
       "empty": "لم يتم العثور على سجلات مطابقة.",
       "unavailable": "بيانات التوافق غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى.",
-      "noHubSpecifications": "لم يتم تسجيل مواصفات الصرة."
+      "noAxleInterfaceStandards": "لم تُسجَّل معايير واجهة المحور."
     },
     "entry": {
       "series": "السلسلة",
       "generation": "الجيل",
       "market": "السوق",
-      "hubSpecifications": "مواصفات الصرة",
       "unknownYear": "السنة غير محددة",
-      "allYears": "كل السنوات"
+      "allYears": "كل السنوات",
+      "axleInterfaceStandards": "معايير واجهة المحور"
     },
     "pagination": {
       "label": "نتائج التوافق",
@@ -1097,10 +1096,9 @@
       "next": "الصفحة التالية",
       "page": "الصفحة {page} من {totalPages}"
     },
-    "hub": {
+    "axleInterface": {
       "position": "الموضع",
       "axleType": "نوع المحور",
-      "axleSpacing": "تباعد المحور",
       "millimetres": "مم",
       "positions": {
         "front": "أمامي",
@@ -1111,7 +1109,8 @@
         "thruAxle": "محور عابر",
         "boltOn": "تثبيت بالبراغي",
         "other": "أخرى"
-      }
+      },
+      "hubOverLocknutDimension": "تباعد المحور"
     }
   },
   "footer": {

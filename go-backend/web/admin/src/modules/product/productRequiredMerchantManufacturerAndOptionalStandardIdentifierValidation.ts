@@ -26,7 +26,7 @@ export function validateProductDeclarationIdentifiers(fields: ProductDeclaration
   const allowUnidentifiedSpokeDraft = fields.product_type === 'spoke' && fields.status === 'inactive' && (fields.variants || []).length === 0
   const definitions = [
     { key: 'merchant_product_identifier', label: '商家产品识别码（MPID）', required: !allowUnidentifiedSpokeDraft },
-    { key: 'manufacturer_product_identifier', label: '制造商产品识别码（NSPID）', required: !allowUnidentifiedSpokeDraft },
+    { key: 'manufacturer_product_identifier', label: '制造商产品识别码（NSPID）', required: !allowUnidentifiedSpokeDraft && fields.product_type !== 'hub' },
     { key: 'standard_product_identifier', label: '国际标准商品编码（SPID）', required: false },
   ] as const
   for (const definition of definitions) {

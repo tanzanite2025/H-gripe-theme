@@ -1,20 +1,14 @@
-import type { HubVariantPositionConfiguration, HubVariantSpecification } from '~/types/productDetail'
+import type { BicycleAxleInterfaceStandardReference, HubVariantPositionConfiguration, HubVariantSpecification } from '~/types/productDetail'
 
 export interface HubSalesVariantDisplayLabelInput {
   specification?: HubVariantSpecification | null
+  axleInterfaceStandards?: BicycleAxleInterfaceStandardReference[]
   locale: string
   title?: string | null
   sku?: string | null
 }
 
 const text = (value: string | null | undefined): string => String(value || '').trim()
-
-const axleTypeLabel = (value: HubVariantPositionConfiguration['axle_type'], chinese: boolean): string => ({
-  quick_release: chinese ? '快拆' : 'Quick release',
-  thru_axle: chinese ? '桶轴' : 'Thru axle',
-  bolt_on: chinese ? '螺栓固定' : 'Bolt-on',
-  other: chinese ? '其他轴型' : 'Other axle type',
-})[value]
 
 const brakeInterfaceLabel = (value: HubVariantPositionConfiguration['brake_interface'], chinese: boolean): string => ({
   '6_bolt': chinese ? '6 螺栓碟刹' : '6-bolt disc',
@@ -52,11 +46,13 @@ const formatPosition = (
   configuration: HubVariantPositionConfiguration,
   rear: boolean,
   chinese: boolean,
+  standards: BicycleAxleInterfaceStandardReference[],
 ): string => {
   const facts = [
-    text(configuration.axle_standard),
-    axleTypeLabel(configuration.axle_type, chinese),
-    `${configuration.axle_spacing_mm} mm OLD`,
+    ...configuration.axle_interface_standard_codes.map(code => {
+      const standard = standards.find(standard => standard.standard_code === code)
+      return standard ? `${standard.display_name} (${standard.dropout_interface_diameter_mm ?? '—'} × ${standard.hub_over_locknut_dimension_mm} mm)` : code
+    }),
     brakeInterfaceLabel(configuration.brake_interface, chinese),
     `${configuration.spoke_hole_count}H ${spokeHeadStyleLabel(configuration.spoke_head_style, chinese)}`,
   ]
@@ -74,10 +70,10 @@ export function buildHubSalesVariantDisplayLabel(input: HubSalesVariantDisplayLa
   const chinese = input.locale === 'zh_cn'
   const specification = input.specification
   const positions: string[] = []
-  if (specification?.front_hub) positions.push(formatPosition(chinese ? '前花鼓' : 'Front hub', specification.front_hub, false, chinese))
-  if (specification?.rear_hub) positions.push(formatPosition(chinese ? '后花鼓' : 'Rear hub', specification.rear_hub, true, chinese))
+  if (specification?.front_hub) positions.push(formatPosition(chinese ? '前花鼓' : 'Front hub', specification.front_hub, false, chinese, input.axleInterfaceStandards || []))
+  if (specification?.rear_hub) positions.push(formatPosition(chinese ? '后花鼓' : 'Rear hub', specification.rear_hub, true, chinese, input.axleInterfaceStandards || []))
 
-  const configurationLabel = positions.join(' | ')
+  const configurationLabel = [text(specification?.model), ...positions].filter(Boolean).join(' | ')
   const title = text(input.title)
   const sku = text(input.sku)
   const descriptiveTitle = title && title !== sku ? title : ''

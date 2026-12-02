@@ -11,6 +11,7 @@ import (
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/repository"
 	"commerce-platform/internal/service"
+	"commerce-platform/internal/testfixtures"
 
 	"github.com/gin-gonic/gin"
 	"github.com/glebarez/sqlite"
@@ -44,7 +45,8 @@ func TestWheelsetCreateGetAndUpdateHTTPRequestsPreserveProductLevelSpecification
 		"locale":   "en",
 		"status":   "active",
 		"variants": []map[string]any{{
-			"sku": "HTTP-MIXED-DIAMETER-WHEELSET", "price_minor": 25000, "stock": 2, "is_default": true, "is_active": true,
+			"wheelset_variant_specification": testfixtures.NewVerifiedWheelsetSalesVariantAxleInterfaceSpecificationForProductTests(),
+			"sku":                            "HTTP-MIXED-DIAMETER-WHEELSET", "price_minor": 25000, "stock": 2, "is_default": true, "is_active": true,
 		}},
 	})
 	require.NoError(t, err)
@@ -153,6 +155,7 @@ func createWheelsetHTTPDataFlowTestRouter(t *testing.T) (*gin.Engine, *gorm.DB, 
 	require.NoError(t, db.Create(&wheelsetCategory).Error)
 	productService := service.NewProductService(repository.NewProductRepository(db), nil, 0)
 	productService.ConfigureProductCategoryRepository(repository.NewProductCategoryRepository(db))
+	testfixtures.SeedVerifiedBicycleAxleInterfaceStandardCatalogForProductTests(t, db)
 	router := gin.New()
 	handler := NewProductHandler(productService)
 	router.POST("/products", handler.CreateProduct)

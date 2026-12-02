@@ -1,6 +1,9 @@
 package fitmentcatalog
 
-import fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
+import (
+	"commerce-platform/internal/domain/axleinterfacecatalog"
+	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
+)
 
 type paginationResponse struct {
 	Page       int   `json:"page"`
@@ -9,44 +12,46 @@ type paginationResponse struct {
 	TotalPages int   `json:"total_pages"`
 }
 
-type hubSpecificationResponse struct {
-	ID            uint                             `json:"id"`
-	SpecCode      string                           `json:"spec_code"`
-	DisplayName   string                           `json:"display_name"`
-	Position      fitmentcatalogdomain.HubPosition `json:"position"`
-	AxleType      fitmentcatalogdomain.HubAxleType `json:"axle_type"`
-	AxleSpacingMM int                              `json:"axle_spacing_mm"`
-	Notes         string                           `json:"notes"`
+type axleInterfaceStandardResponse struct {
+	ID                         uint                                 `json:"id"`
+	StandardCode               string                               `json:"standard_code"`
+	DisplayName                string                               `json:"display_name"`
+	Position                   axleinterfacecatalog.Position        `json:"position"`
+	AxleType                   axleinterfacecatalog.AxleType        `json:"axle_type"`
+	HubOverLocknutDimensionMM  int                                  `json:"hub_over_locknut_dimension_mm"`
+	DropoutInterfaceDiameterMM *float64                             `json:"dropout_interface_diameter_mm"`
+	InterfaceVariant           string                               `json:"interface_variant"`
+	LifecycleStatus            axleinterfacecatalog.LifecycleStatus `json:"lifecycle_status"`
 }
 
 type frameEntryResponse struct {
-	ID                    uint                          `json:"id"`
-	BrandName             string                        `json:"brand_name"`
-	ModelName             string                        `json:"model_name"`
-	SeriesName            string                        `json:"series_name"`
-	GenerationName        string                        `json:"generation_name"`
-	YearMode              fitmentcatalogdomain.YearMode `json:"year_mode"`
-	YearFrom              *int                          `json:"year_from"`
-	YearTo                *int                          `json:"year_to"`
-	MarketCode            string                        `json:"market_code"`
-	Notes                 string                        `json:"notes"`
-	HubSpecifications     []hubSpecificationResponse    `json:"hub_specifications"`
-	HubSpecificationCount int                           `json:"hub_specification_count"`
+	ID                         uint                            `json:"id"`
+	BrandName                  string                          `json:"brand_name"`
+	ModelName                  string                          `json:"model_name"`
+	SeriesName                 string                          `json:"series_name"`
+	GenerationName             string                          `json:"generation_name"`
+	YearMode                   fitmentcatalogdomain.YearMode   `json:"year_mode"`
+	YearFrom                   *int                            `json:"year_from"`
+	YearTo                     *int                            `json:"year_to"`
+	MarketCode                 string                          `json:"market_code"`
+	Notes                      string                          `json:"notes"`
+	AxleInterfaceStandards     []axleInterfaceStandardResponse `json:"axle_interface_standards"`
+	AxleInterfaceStandardCount int                             `json:"axle_interface_standard_count"`
 }
 
 type forkEntryResponse struct {
-	ID                    uint                          `json:"id"`
-	BrandName             string                        `json:"brand_name"`
-	ModelName             string                        `json:"model_name"`
-	SeriesName            string                        `json:"series_name"`
-	GenerationName        string                        `json:"generation_name"`
-	YearMode              fitmentcatalogdomain.YearMode `json:"year_mode"`
-	YearFrom              *int                          `json:"year_from"`
-	YearTo                *int                          `json:"year_to"`
-	MarketCode            string                        `json:"market_code"`
-	Notes                 string                        `json:"notes"`
-	HubSpecifications     []hubSpecificationResponse    `json:"hub_specifications"`
-	HubSpecificationCount int                           `json:"hub_specification_count"`
+	ID                         uint                            `json:"id"`
+	BrandName                  string                          `json:"brand_name"`
+	ModelName                  string                          `json:"model_name"`
+	SeriesName                 string                          `json:"series_name"`
+	GenerationName             string                          `json:"generation_name"`
+	YearMode                   fitmentcatalogdomain.YearMode   `json:"year_mode"`
+	YearFrom                   *int                            `json:"year_from"`
+	YearTo                     *int                            `json:"year_to"`
+	MarketCode                 string                          `json:"market_code"`
+	Notes                      string                          `json:"notes"`
+	AxleInterfaceStandards     []axleInterfaceStandardResponse `json:"axle_interface_standards"`
+	AxleInterfaceStandardCount int                             `json:"axle_interface_standard_count"`
 }
 
 func newPaginationResponse(page, pageSize int, total int64) paginationResponse {
@@ -60,67 +65,66 @@ func newPaginationResponse(page, pageSize int, total int64) paginationResponse {
 
 func newFrameEntryResponse(entry *fitmentcatalogdomain.FrameFitmentEntry) frameEntryResponse {
 	if entry == nil {
-		return frameEntryResponse{HubSpecifications: []hubSpecificationResponse{}}
+		return frameEntryResponse{AxleInterfaceStandards: []axleInterfaceStandardResponse{}}
 	}
-	hubs := newEnabledHubSpecificationResponses(entry.HubSpecifications)
+	standards := newUsableAxleInterfaceStandardResponses(entry.AxleInterfaceStandards)
 	return frameEntryResponse{
-		ID:                    entry.ID,
-		BrandName:             entry.BrandName,
-		ModelName:             entry.ModelName,
-		SeriesName:            entry.SeriesName,
-		GenerationName:        entry.GenerationName,
-		YearMode:              entry.YearMode,
-		YearFrom:              entry.YearFrom,
-		YearTo:                entry.YearTo,
-		MarketCode:            entry.MarketCode,
-		Notes:                 entry.Notes,
-		HubSpecifications:     hubs,
-		HubSpecificationCount: len(hubs),
+		ID:                         entry.ID,
+		BrandName:                  entry.BrandName,
+		ModelName:                  entry.ModelName,
+		SeriesName:                 entry.SeriesName,
+		GenerationName:             entry.GenerationName,
+		YearMode:                   entry.YearMode,
+		YearFrom:                   entry.YearFrom,
+		YearTo:                     entry.YearTo,
+		MarketCode:                 entry.MarketCode,
+		Notes:                      entry.Notes,
+		AxleInterfaceStandards:     standards,
+		AxleInterfaceStandardCount: len(standards),
 	}
 }
 
 func newForkEntryResponse(entry *fitmentcatalogdomain.ForkFitmentEntry) forkEntryResponse {
 	if entry == nil {
-		return forkEntryResponse{HubSpecifications: []hubSpecificationResponse{}}
+		return forkEntryResponse{AxleInterfaceStandards: []axleInterfaceStandardResponse{}}
 	}
-	hubs := newEnabledHubSpecificationResponses(entry.HubSpecifications)
+	standards := newUsableAxleInterfaceStandardResponses(entry.AxleInterfaceStandards)
 	return forkEntryResponse{
-		ID:                    entry.ID,
-		BrandName:             entry.BrandName,
-		ModelName:             entry.ModelName,
-		SeriesName:            entry.SeriesName,
-		GenerationName:        entry.GenerationName,
-		YearMode:              entry.YearMode,
-		YearFrom:              entry.YearFrom,
-		YearTo:                entry.YearTo,
-		MarketCode:            entry.MarketCode,
-		Notes:                 entry.Notes,
-		HubSpecifications:     hubs,
-		HubSpecificationCount: len(hubs),
+		ID:                         entry.ID,
+		BrandName:                  entry.BrandName,
+		ModelName:                  entry.ModelName,
+		SeriesName:                 entry.SeriesName,
+		GenerationName:             entry.GenerationName,
+		YearMode:                   entry.YearMode,
+		YearFrom:                   entry.YearFrom,
+		YearTo:                     entry.YearTo,
+		MarketCode:                 entry.MarketCode,
+		Notes:                      entry.Notes,
+		AxleInterfaceStandards:     standards,
+		AxleInterfaceStandardCount: len(standards),
 	}
 }
 
-func newHubSpecificationResponse(specification fitmentcatalogdomain.HubSpecification) hubSpecificationResponse {
-	return hubSpecificationResponse{
-		ID:            specification.ID,
-		SpecCode:      specification.SpecCode,
-		DisplayName:   specification.DisplayName,
-		Position:      specification.Position,
-		AxleType:      specification.AxleType,
-		AxleSpacingMM: specification.AxleSpacingMM,
-		Notes:         specification.Notes,
-	}
-}
-
-func newEnabledHubSpecificationResponses(
-	specifications []fitmentcatalogdomain.HubSpecification,
-) []hubSpecificationResponse {
-	responses := make([]hubSpecificationResponse, 0, len(specifications))
-	for _, specification := range specifications {
-		if !specification.IsEnabled {
+func newUsableAxleInterfaceStandardResponses(
+	standards []axleinterfacecatalog.BicycleAxleInterfaceStandard,
+) []axleInterfaceStandardResponse {
+	responses := make([]axleInterfaceStandardResponse, 0, len(standards))
+	for _, standard := range standards {
+		if standard.LifecycleStatus != axleinterfacecatalog.LifecycleStatusActive &&
+			standard.LifecycleStatus != axleinterfacecatalog.LifecycleStatusRetired {
 			continue
 		}
-		responses = append(responses, newHubSpecificationResponse(specification))
+		responses = append(responses, axleInterfaceStandardResponse{
+			ID:                         standard.ID,
+			StandardCode:               standard.StandardCode,
+			DisplayName:                standard.DisplayName,
+			Position:                   standard.Position,
+			AxleType:                   standard.AxleType,
+			HubOverLocknutDimensionMM:  standard.HubOverLocknutDimensionMM,
+			DropoutInterfaceDiameterMM: standard.DropoutInterfaceDiameterMM,
+			InterfaceVariant:           standard.InterfaceVariant,
+			LifecycleStatus:            standard.LifecycleStatus,
+		})
 	}
 	return responses
 }

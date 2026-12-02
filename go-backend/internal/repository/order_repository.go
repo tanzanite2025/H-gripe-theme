@@ -94,6 +94,14 @@ func (r *OrderRepository) FindYanwenOrderFactsByID(id uint) (*shipping.YanwenOrd
 	items := make([]shipping.YanwenOrderFactItem, 0, len(orderRecord.Items))
 	for _, item := range orderRecord.Items {
 		identifiers := productIdentifiers[item.ProductID]
+		if identifiers.ProductType == "hub" {
+			snapshotIdentifiers, snapshotError := readHubOrderSalesVariantDeclarationIdentifiersFromSnapshot(item)
+			if snapshotError != nil {
+				return nil, snapshotError
+			}
+			identifiers.ManufacturerProductIdentifier = snapshotIdentifiers.ManufacturerProductIdentifier
+			identifiers.StandardProductIdentifier = snapshotIdentifiers.StandardProductIdentifier
+		}
 		items = append(items, shipping.YanwenOrderFactItem{
 			MerchantProductIdentifier:     identifiers.MerchantProductIdentifier,
 			ManufacturerProductIdentifier: identifiers.ManufacturerProductIdentifier,

@@ -133,6 +133,9 @@ func (s *WheelsetFitQuestionnaireService) SaveQuestion(input WheelsetFitQuestion
 		}
 		return buildWheelsetFitQuestion(input, existing, lockedDraft.ID, sourceLocale)
 	})
+	if errors.Is(err, repository.ErrWheelsetFitAxleCatalogReferenceInvalid) {
+		return nil, fmt.Errorf("%w: %v", ErrWheelsetFitQuestionnaireInvalid, err)
+	}
 	if errors.Is(err, repository.ErrWheelsetFitDraftVersionNotMutable) {
 		return nil, ErrWheelsetFitQuestionnaireNotMutable
 	}
@@ -191,6 +194,10 @@ func (s *WheelsetFitQuestionnaireService) ValidateVersion(versionID uint) (*Whee
 		return nil, err
 	}
 	result := validateWheelsetFitQuestionnaireVersion(*version, s.selectionConfigurationKeyRepository)
+	if err := s.wheelsetFitQuestionnaireRepository.ValidateQuestionnaireAxleCatalogReferences(version); err != nil {
+		result.Valid = false
+		result.Issues = append(result.Issues, WheelsetFitQuestionnaireValidationIssue{Severity: "error", Code: "invalid_axle_catalog_reference", Message: err.Error()})
+	}
 	return &result, nil
 }
 
@@ -217,6 +224,9 @@ func (s *WheelsetFitQuestionnaireService) PublishVersion(versionID uint, publish
 		}
 		return fmt.Errorf("%w: %s", ErrWheelsetFitQuestionnaireInvalid, result.Issues[0].Message)
 	}); err != nil {
+		if errors.Is(err, repository.ErrWheelsetFitAxleCatalogReferenceInvalid) {
+			return nil, fmt.Errorf("%w: %v", ErrWheelsetFitQuestionnaireInvalid, err)
+		}
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return nil, ErrWheelsetFitQuestionnaireVersionNotFound
 		}

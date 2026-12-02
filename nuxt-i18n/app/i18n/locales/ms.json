@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "Katalog keserasian",
       "title": "Cari rangka atau fork anda",
-      "description": "Cari dalam katalog keserasian bebas berdasarkan jenama, model atau tahun. Hasil carian termasuk spesifikasi hab yang direkodkan untuk setiap entri.",
       "close": "Tutup",
       "tabListLabel": "Bahagian katalog keserasian"
     },
@@ -1081,15 +1080,15 @@
       "initial": "Masukkan jenama, model atau tahun untuk mencari dalam katalog.",
       "empty": "Tiada rekod yang sepadan ditemui.",
       "unavailable": "Data keserasian tidak tersedia buat sementara waktu. Sila cuba lagi.",
-      "noHubSpecifications": "Tiada spesifikasi hab direkodkan."
+      "noAxleInterfaceStandards": "Tiada piawaian antara muka gandar direkodkan."
     },
     "entry": {
       "series": "Siri",
       "generation": "Generasi",
       "market": "Pasaran",
-      "hubSpecifications": "Spesifikasi hab",
       "unknownYear": "Tahun tidak dinyatakan",
-      "allYears": "Semua tahun"
+      "allYears": "Semua tahun",
+      "axleInterfaceStandards": "Piawaian antara muka gandar"
     },
     "pagination": {
       "label": "Hasil keserasian",
@@ -1097,10 +1096,9 @@
       "next": "Halaman seterusnya",
       "page": "Halaman {page} daripada {totalPages}"
     },
-    "hub": {
+    "axleInterface": {
       "position": "Kedudukan",
       "axleType": "Jenis gandar",
-      "axleSpacing": "Jarak gandar",
       "millimetres": "mm",
       "positions": {
         "front": "Hadapan",
@@ -1111,7 +1109,8 @@
         "thruAxle": "Gandar tembus",
         "boltOn": "Dipasang dengan bolt",
         "other": "Lain-lain"
-      }
+      },
+      "hubOverLocknutDimension": "Jarak gandar"
     }
   },
   "footer": {

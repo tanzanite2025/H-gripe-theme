@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "Catalogo compatibilità",
       "title": "Trova il tuo telaio o la tua forcella",
-      "description": "Cerca nel catalogo indipendente della compatibilità per marca, modello o anno. I risultati includono le specifiche del mozzo registrate per ogni voce.",
       "close": "Chiudi",
       "tabListLabel": "Sezioni del catalogo compatibilità"
     },
@@ -1081,15 +1080,15 @@
       "initial": "Inserisci una marca, un modello o un anno per cercare nel catalogo.",
       "empty": "Non sono stati trovati risultati corrispondenti.",
       "unavailable": "I dati di compatibilità non sono temporaneamente disponibili. Riprova.",
-      "noHubSpecifications": "Non sono state registrate specifiche del mozzo."
+      "noAxleInterfaceStandards": "Non sono stati registrati standard di interfaccia dell'asse."
     },
     "entry": {
       "series": "Serie",
       "generation": "Generazione",
       "market": "Mercato",
-      "hubSpecifications": "Specifiche del mozzo",
       "unknownYear": "Anno non specificato",
-      "allYears": "Tutti gli anni"
+      "allYears": "Tutti gli anni",
+      "axleInterfaceStandards": "Standard di interfaccia dell'asse"
     },
     "pagination": {
       "label": "Risultati compatibilità",
@@ -1097,10 +1096,9 @@
       "next": "Pagina successiva",
       "page": "Pagina {page} di {totalPages}"
     },
-    "hub": {
+    "axleInterface": {
       "position": "Posizione",
       "axleType": "Tipo di asse",
-      "axleSpacing": "Battuta asse",
       "millimetres": "mm",
       "positions": {
         "front": "Anteriore",
@@ -1111,7 +1109,8 @@
         "thruAxle": "Perno passante",
         "boltOn": "Fissaggio con bulloni",
         "other": "Altro"
-      }
+      },
+      "hubOverLocknutDimension": "Battuta asse"
     }
   },
   "footer": {

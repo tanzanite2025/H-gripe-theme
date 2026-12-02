@@ -120,6 +120,15 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 	}
 
 	return r.db.Transaction(func(tx *gorm.DB) error {
+		sourceForCopy := source
+		if target.ProductType == product.ProductTypeHub {
+			var err error
+			sourceForCopy, err = reloadHubTranslationSourceSeriesAndSalesVariantFactsUnderRootLock(tx, source, target)
+			if err != nil {
+				return err
+			}
+		}
+
 		if target.ProductType == product.ProductTypeSpoke {
 			if target.ParentID == nil || *target.ParentID == 0 {
 				return fmt.Errorf("spoke translation requires a source product")
@@ -138,11 +147,11 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 
 		// A translation creates new placements and must revalidate the current
 		// asset lifecycle, rather than trusting a previously loaded source copy.
-		if err := r.validateAndCanonicalizeCombinedProductMediaBindings(tx, target, &product.Product{}, source.Media, true, source.VariantOptionValues, true); err != nil {
+		if err := r.validateAndCanonicalizeCombinedProductMediaBindings(tx, target, &product.Product{}, sourceForCopy.Media, true, sourceForCopy.VariantOptionValues, true); err != nil {
 			return err
 		}
-		variants := make([]product.ProductVariant, 0, len(source.Variants))
-		for _, sourceVariant := range source.Variants {
+		variants := make([]product.ProductVariant, 0, len(sourceForCopy.Variants))
+		for _, sourceVariant := range sourceForCopy.Variants {
 			sku := strings.TrimSpace(variantSKUs[sourceVariant.ID])
 			if sku == "" {
 				return fmt.Errorf("missing translated SKU for variant %d", sourceVariant.ID)
@@ -169,9 +178,9 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 			return err
 		}
 
-		if len(source.SpecValues) > 0 {
-			specValues := make([]product.ProductSpecValue, 0, len(source.SpecValues))
-			for _, sourceSpec := range source.SpecValues {
+		if len(sourceForCopy.SpecValues) > 0 {
+			specValues := make([]product.ProductSpecValue, 0, len(sourceForCopy.SpecValues))
+			for _, sourceSpec := range sourceForCopy.SpecValues {
 				clonedSpec := sourceSpec
 				clonedSpec.ID = 0
 				clonedSpec.ProductID = target.ID
@@ -183,10 +192,10 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 			}
 		}
 
-		optionValueIDs := make(map[uint]uint, len(source.VariantOptionValues))
-		if len(source.VariantOptionValues) > 0 {
-			optionValues := make([]product.ProductVariantOptionValue, 0, len(source.VariantOptionValues))
-			for _, sourceOptionValue := range source.VariantOptionValues {
+		optionValueIDs := make(map[uint]uint, len(sourceForCopy.VariantOptionValues))
+		if len(sourceForCopy.VariantOptionValues) > 0 {
+			optionValues := make([]product.ProductVariantOptionValue, 0, len(sourceForCopy.VariantOptionValues))
+			for _, sourceOptionValue := range sourceForCopy.VariantOptionValues {
 				clonedOptionValue := sourceOptionValue
 				clonedOptionValue.ID = 0
 				clonedOptionValue.ProductID = target.ID
@@ -196,7 +205,7 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 			if err := tx.Create(&optionValues).Error; err != nil {
 				return err
 			}
-			for index, sourceOptionValue := range source.VariantOptionValues {
+			for index, sourceOptionValue := range sourceForCopy.VariantOptionValues {
 				optionValueIDs[sourceOptionValue.ID] = optionValues[index].ID
 				if sourceOptionValue.CustomOptionPolicy == nil {
 					continue
@@ -210,7 +219,7 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 			}
 		}
 
-		variantIDs := make(map[uint]uint, len(source.Variants))
+		variantIDs := make(map[uint]uint, len(sourceForCopy.Variants))
 		if len(variants) > 0 {
 			for index := range variants {
 				variants[index].ProductID = target.ID
@@ -219,7 +228,7 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 			if err := tx.Omit("DisplayPriceData").Create(&variants).Error; err != nil {
 				return err
 			}
-			for index, sourceVariant := range source.Variants {
+			for index, sourceVariant := range sourceForCopy.Variants {
 				variantIDs[sourceVariant.ID] = variants[index].ID
 			}
 		}
@@ -227,7 +236,7 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 		// Copy the canonical selections and map SKU ownership to the new rows.
 		// This does not inspect carrier routes or reinterpret shipping prices.
 		var sourceBindings []product.ProductShippingTemplateBinding
-		if err := tx.Where("product_id = ?", source.ID).Find(&sourceBindings).Error; err != nil {
+		if err := tx.Where("product_id = ?", sourceForCopy.ID).Find(&sourceBindings).Error; err != nil {
 			return err
 		}
 		copiedBindings := make([]product.ProductShippingTemplateBinding, 0, len(sourceBindings))
@@ -247,9 +256,9 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 			}
 		}
 
-		if len(source.Media) > 0 {
-			mediaItems := make([]product.ProductMedia, 0, len(source.Media))
-			for _, sourceMedia := range source.Media {
+		if len(sourceForCopy.Media) > 0 {
+			mediaItems := make([]product.ProductMedia, 0, len(sourceForCopy.Media))
+			for _, sourceMedia := range sourceForCopy.Media {
 				clonedMedia := sourceMedia
 				clonedMedia.ID = 0
 				clonedMedia.ProductID = target.ID

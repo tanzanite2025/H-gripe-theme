@@ -120,7 +120,7 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     children: [
       { id: 'fitment-frame-entries', path: '/fitment-catalog/frame-entries', routeName: 'FitmentFrameEntries', label: '车架 / 车型' },
       { id: 'fitment-fork-entries', path: '/fitment-catalog/fork-entries', routeName: 'FitmentForkEntries', label: '前叉' },
-      { id: 'fitment-hub-specifications', path: '/fitment-catalog/hub-specifications', routeName: 'FitmentHubSpecifications', label: '花鼓规格' },
+      { id: 'bicycle-axle-interface-standards', path: '/fitment-catalog/axle-interface-standards', routeName: 'AxleInterfaceStandards', label: '车轮轴接口标准' },
     ],
   },
   {

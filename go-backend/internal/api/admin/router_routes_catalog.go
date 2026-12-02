@@ -14,7 +14,6 @@ func registerProductRoutes(
 	productSupplierCostRecordHandler *ProductSupplierCostRecordHandler,
 	frameFitmentEntryHandler *FrameFitmentEntryHandler,
 	forkFitmentEntryHandler *ForkFitmentEntryHandler,
-	fitmentHubSpecificationHandler *FitmentHubSpecificationHandler,
 	productProfitabilityHandler *ProductProfitabilityHandler,
 	productCategoryHandler *ProductCategoryHandler,
 	productBrandHandler *ProductBrandHandler,
@@ -66,17 +65,6 @@ func registerProductRoutes(
 		forkFitmentEntriesGroup.PUT("/:id", middleware.RequirePermission(auth.PermFitmentCatalogEdit), forkFitmentEntryHandler.Update)
 		forkFitmentEntriesGroup.PATCH("/:id/status", middleware.RequirePermission(auth.PermFitmentCatalogEdit), forkFitmentEntryHandler.UpdateStatus)
 		forkFitmentEntriesGroup.DELETE("/:id", middleware.RequirePermission(auth.PermFitmentCatalogDelete), forkFitmentEntryHandler.Delete)
-	}
-
-	fitmentHubSpecificationsGroup := authenticated.Group("/fitment-catalog/hub-specifications")
-	fitmentHubSpecificationsGroup.Use(middleware.RequirePermission(auth.PermFitmentCatalogView))
-	{
-		fitmentHubSpecificationsGroup.GET("", fitmentHubSpecificationHandler.List)
-		fitmentHubSpecificationsGroup.GET("/:id", fitmentHubSpecificationHandler.Get)
-		fitmentHubSpecificationsGroup.POST("", middleware.RequirePermission(auth.PermFitmentCatalogCreate), fitmentHubSpecificationHandler.Create)
-		fitmentHubSpecificationsGroup.PUT("/:id", middleware.RequirePermission(auth.PermFitmentCatalogEdit), fitmentHubSpecificationHandler.Update)
-		fitmentHubSpecificationsGroup.PATCH("/:id/status", middleware.RequirePermission(auth.PermFitmentCatalogEdit), fitmentHubSpecificationHandler.UpdateStatus)
-		fitmentHubSpecificationsGroup.DELETE("/:id", middleware.RequirePermission(auth.PermFitmentCatalogDelete), fitmentHubSpecificationHandler.Delete)
 	}
 
 	productProfitabilityGroup := authenticated.Group("/procurement/profitability")

@@ -8,6 +8,7 @@ import (
 	productdomain "commerce-platform/internal/domain/product"
 	"commerce-platform/internal/domain/quickbuy"
 	"commerce-platform/internal/repository"
+	"commerce-platform/internal/testfixtures"
 
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/assert"
@@ -612,6 +613,7 @@ func TestQuickBuyServiceRejectsRetiredTemplateFilterConfiguration(t *testing.T) 
 
 func TestQuickBuyServiceFiltersDedicatedWheelsetsByCategoryWithoutTemplateBinding(t *testing.T) {
 	db, quickBuyService := newQuickBuyTestService(t)
+	testfixtures.SeedVerifiedBicycleAxleInterfaceStandardCatalogForProductTests(t, db)
 	wheelsetCategory := seedQuickBuyProductCategory(t, db, "Wheelsets", productdomain.ProductTypeWheelset, nil)
 	productCategoryID := wheelsetCategory.ID
 	wheelset := productdomain.Product{
@@ -624,14 +626,12 @@ func TestQuickBuyServiceFiltersDedicatedWheelsetsByCategoryWithoutTemplateBindin
 				WheelSize:       "29",
 				SpokeHoleCounts: []int{24},
 				LacingPatterns:  []string{"2-cross"},
-				AxleStandard:    "15x110",
 				BrakeInterface:  "center_lock",
 			},
 			RearWheel: productdomain.WheelsetProductWheelSpecification{
 				WheelSize:       "27.5",
 				SpokeHoleCounts: []int{24},
 				LacingPatterns:  []string{"2-cross"},
-				AxleStandard:    "12x148",
 				BrakeInterface:  "center_lock",
 				FreehubBody:     "micro_spline",
 			},
@@ -643,12 +643,13 @@ func TestQuickBuyServiceFiltersDedicatedWheelsetsByCategoryWithoutTemplateBindin
 	}
 	require.NoError(t, db.Create(&wheelset).Error)
 	require.NoError(t, db.Create(&productdomain.ProductVariant{
-		ProductID:  wheelset.ID,
-		SKU:        "QUICK-BUY-MULLET-WHEELSET-VARIANT",
-		IsActive:   true,
-		IsDefault:  true,
-		Stock:      1,
-		PriceMinor: 10000,
+		ProductID:                    wheelset.ID,
+		SKU:                          "QUICK-BUY-MULLET-WHEELSET-VARIANT",
+		WheelsetVariantSpecification: testfixtures.NewVerifiedWheelsetSalesVariantAxleInterfaceSpecificationForProductTests(),
+		IsActive:                     true,
+		IsDefault:                    true,
+		Stock:                        1,
+		PriceMinor:                   10000,
 	}).Error)
 
 	created, err := quickBuyService.CreateFlow(QuickBuyFlowInput{

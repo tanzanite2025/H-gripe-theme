@@ -15,6 +15,7 @@ import (
 	"commerce-platform/internal/pkg/cache"
 	"commerce-platform/internal/pkg/config"
 	"commerce-platform/internal/repository"
+	"commerce-platform/internal/testfixtures"
 
 	"github.com/alicebob/miniredis/v2"
 	"github.com/glebarez/sqlite"
@@ -336,12 +337,10 @@ func TestProductServiceListsOnlyWheelsetProductLevelDynamicFiltersForCategoryTre
 			SchemaVersion: 1,
 			RidingUses:    []string{"road"},
 			FrontWheel: product.WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
-				AxleStandard: "12x100", BrakeInterface: "Center Lock",
+				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"}, BrakeInterface: "Center Lock",
 			},
 			RearWheel: product.WheelsetProductWheelSpecification{
-				WheelSize: "650B", SpokeHoleCounts: []int{28}, LacingPatterns: []string{"3x"},
-				AxleStandard: "12x142", BrakeInterface: "Center Lock", FreehubBody: "XDR",
+				WheelSize: "650B", SpokeHoleCounts: []int{28}, LacingPatterns: []string{"3x"}, BrakeInterface: "Center Lock", FreehubBody: "XDR",
 			},
 		},
 		Name:     "Dedicated Wheelset",
@@ -350,7 +349,7 @@ func TestProductServiceListsOnlyWheelsetProductLevelDynamicFiltersForCategoryTre
 		Locale:   "en",
 		Currency: "USD",
 		Variants: []ProductVariantInput{{
-			SKU: "DEDICATED-WHEELSET-001", PriceMinor: 45900, Stock: 3, IsDefault: true, IsActive: boolPtr(true),
+			WheelsetVariantSpecification: testfixtures.NewVerifiedWheelsetSalesVariantAxleInterfaceSpecificationForProductTests(), SKU: "DEDICATED-WHEELSET-001", PriceMinor: 45900, Stock: 3, IsDefault: true, IsActive: boolPtr(true),
 		}},
 	})
 	require.NoError(t, err)
@@ -367,8 +366,8 @@ func TestProductServiceListsOnlyWheelsetProductLevelDynamicFiltersForCategoryTre
 	assert.Equal(t, []string{"700C"}, valuesBySlug[product.WheelsetFilterKeyFrontWheelSize])
 	assert.Equal(t, []string{"650B"}, valuesBySlug[product.WheelsetFilterKeyRearWheelSize])
 	assert.Empty(t, valuesBySlug[product.WheelsetFilterKeyWheelSize])
-	assert.Equal(t, []string{"12x100"}, valuesBySlug[product.WheelsetFilterKeyFrontAxle])
-	assert.Equal(t, []string{"12x142"}, valuesBySlug[product.WheelsetFilterKeyRearAxle])
+	assert.Equal(t, []string{"front_ta_15x110"}, valuesBySlug[product.WheelsetFilterKeyFrontAxle])
+	assert.Equal(t, []string{"rear_ta_12x148"}, valuesBySlug[product.WheelsetFilterKeyRearAxle])
 	assert.Equal(t, []string{"Center Lock"}, valuesBySlug[product.WheelsetFilterKeyBrakeMount])
 	assert.Equal(t, []string{"XDR"}, valuesBySlug[product.WheelsetFilterKeyFreehub])
 }
@@ -1637,6 +1636,7 @@ func newTestProductService(t *testing.T) (*gorm.DB, *ProductService) {
 	})
 	require.NoError(t, err)
 
+	testfixtures.SeedVerifiedBicycleAxleInterfaceStandardCatalogForProductTests(t, db)
 	sqlDB, err := db.DB()
 	require.NoError(t, err)
 	sqlDB.SetMaxOpenConns(1)

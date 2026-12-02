@@ -14,7 +14,7 @@
           role="dialog"
           aria-modal="true"
           :aria-labelledby="titleId"
-          :aria-describedby="descriptionId"
+          :aria-describedby="titleId"
         >
           <header class="fitment-catalog-lookup__header">
             <div class="fitment-catalog-lookup__heading">
@@ -22,9 +22,6 @@
                 {{ t('fitmentCatalog.dialog.eyebrow') }}
               </p>
               <h2 :id="titleId">{{ t('fitmentCatalog.dialog.title') }}</h2>
-              <p :id="descriptionId">
-                {{ t('fitmentCatalog.dialog.description') }}
-              </p>
             </div>
 
             <button
@@ -111,7 +108,6 @@ const dialogStackId = createDialogStackId('fitment-catalog-lookup')
 const activeTab = ref<FitmentCatalogResourceType>(props.defaultTab)
 const dialogId = `fitment-catalog-dialog-${instanceId}`
 const titleId = `fitment-catalog-title-${instanceId}`
-const descriptionId = `fitment-catalog-description-${instanceId}`
 let unregisterDialogStack: (() => void) | null = null
 
 const tabs = computed(() => [

@@ -85,6 +85,9 @@ func activeVariantInStockSQL(alias string) string {
 }
 
 func applyQuickBuyCandidateScope(query *gorm.DB, input ProductQuickBuyCandidateQuery) *gorm.DB {
+	if condition, arguments := salesVariantAxleInterfaceCatalogFilterSQL("matching_sales_variant", input.SpecFilters, query.Name()); condition != "" {
+		query = query.Where("EXISTS (SELECT 1 FROM product_variants matching_sales_variant WHERE matching_sales_variant.product_id=products.id AND matching_sales_variant.deleted_at IS NULL AND matching_sales_variant.is_active=TRUE AND "+salesVariantIsPurchasableSQL("matching_sales_variant")+" AND "+condition+")", arguments...)
+	}
 	query = query.
 		Where("products.status = ?", "active").
 		Where(activeVariantExistsSQL("pv_quick_buy_candidate")).
@@ -242,7 +245,13 @@ func applyProductSpecFilters(query *gorm.DB, specFilters map[string][]string, di
 	for _, definition := range product.WheelsetProductLevelSpecificationFilterDefinitions() {
 		definitionsBySlug[definition.Slug] = definition
 	}
+	if condition, arguments := salesVariantAxleInterfaceCatalogFilterSQL("sales_variant", specFilters, dialect); condition != "" {
+		query = query.Where("products.product_type IN ?", []string{product.ProductTypeHub, product.ProductTypeWheelset}).Where("EXISTS (SELECT 1 FROM product_variants sales_variant WHERE sales_variant.product_id=products.id AND sales_variant.deleted_at IS NULL AND sales_variant.is_active=TRUE AND "+condition+")", arguments...)
+	}
 	for _, slug := range slugs {
+		if slug == product.WheelsetFilterKeyFrontAxle || slug == product.WheelsetFilterKeyRearAxle {
+			continue
+		}
 		values := valuesBySlug[slug]
 		definition, known := definitionsBySlug[slug]
 		if !known {
@@ -461,6 +470,7 @@ func (r *ProductRepository) ListQuickBuyCandidates(input ProductQuickBuyCandidat
 	query = r.excludeSpokeRepairKitProductsFromQuickBuy(query)
 	var err error
 	query, err = applyProductSpecFilters(query, input.SpecFilters, r.db.Name())
+	query = preloadSalesVariantsMatchingAxleInterfaceCatalogFilters(query, input.SpecFilters, r.db.Name(), true)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -635,6 +645,9 @@ func (r *ProductRepository) ListFilterableSpecificationsWithDynamicValuesForCate
 }
 
 func (r *ProductRepository) addWheelsetSpecificationFilterValues(productIDs []uint, slugs []string, valuesBySlug map[string]map[string]struct{}) error {
+	if err := r.addSalesVariantAxleInterfaceCatalogFilterValues(productIDs, valuesBySlug); err != nil {
+		return err
+	}
 	if len(productIDs) == 0 || len(slugs) == 0 {
 		return nil
 	}
@@ -752,6 +765,7 @@ func (r *ProductRepository) SearchPublic(input ProductSearchQuery) ([]product.Pr
 
 	var err error
 	query, err = applyPublicProductSearchFilters(query, input, r.db.Name())
+	query = preloadSalesVariantsMatchingAxleInterfaceCatalogFilters(query, input.SpecFilters, r.db.Name())
 	if err != nil {
 		return nil, 0, err
 	}
@@ -791,6 +805,7 @@ func (r *ProductRepository) SearchPublicCompact(input ProductSearchQuery) ([]pro
 
 	var err error
 	query, err = applyPublicProductSearchFilters(query, input, r.db.Name())
+	query = preloadSalesVariantsMatchingAxleInterfaceCatalogFilters(query, input.SpecFilters, r.db.Name())
 	if err != nil {
 		return nil, err
 	}

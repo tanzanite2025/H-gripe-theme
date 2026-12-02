@@ -86,9 +86,15 @@ func (r *ProductRepository) lockValidateAndCanonicalizeProductMediaAssetBindings
 			if err := resolved.validateAndCanonicalizePublicBusinessMediaReferenceBinding(binding); err != nil {
 				return err
 			}
+			if field.main && item.MediaType != "" && item.MediaType != "image" {
+				continue
+			}
+			if err := resolved.validateProductImageReferenceUsesOwnedMedia(field.requested, binding.AssetID); err != nil {
+				return err
+			}
 		}
 		// A registered URL-only reference acquires the existing placement's asset
-		// ID. Static/external URLs stay unmanaged; old unregistered upload paths
+		// ID. Relative static URLs stay unmanaged; old unregistered upload paths
 		// may only remain on the same existing placement, in the same field.
 		item.ImageVariantData = product.ProductMediaImageVariantsJSON(nil)
 		generatedThumbnail := ""
@@ -144,12 +150,35 @@ func (r *ProductRepository) lockValidateAndCanonicalizeProductMediaAssetBindings
 		}
 	}
 	for _, binding := range additionalBindings {
+		reference := ""
+		if binding.URL != nil {
+			reference = *binding.URL
+		}
 		if err := resolved.validateAndCanonicalizePublicBusinessMediaReferenceBinding(binding); err != nil {
 			return err
+		}
+		if binding.ExpectedMediaType == "image" {
+			if err := resolved.validateProductImageReferenceUsesOwnedMedia(reference, binding.AssetID); err != nil {
+				return err
+			}
 		}
 	}
 
 	return nil
+}
+
+func (resolved *lockedPublicBusinessMediaReferenceIdentities) validateProductImageReferenceUsesOwnedMedia(reference string, selectedAssetID **uint) error {
+	reference = strings.TrimSpace(reference)
+	if reference == "" || resolved.keys[reference] != "" || resolved.identities[reference].AssetID != 0 {
+		return nil
+	}
+	if selectedAssetID != nil && *selectedAssetID != nil && resolved.assets[**selectedAssetID] != nil {
+		return nil // The preceding binding validation established this asset's identity.
+	}
+	if strings.HasPrefix(reference, "/") && !strings.HasPrefix(reference, "//") {
+		return nil // Site-owned deployment assets remain valid local references.
+	}
+	return fmt.Errorf("%w: product images must use this site's media; upload or select an image from the media library", ErrProductMediaReferenceInvalid)
 }
 
 func mapRegisteredMediaIdentityResolutionErrorToInvalidProductMediaReference(err error) error {

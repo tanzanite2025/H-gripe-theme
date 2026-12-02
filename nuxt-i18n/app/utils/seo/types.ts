@@ -22,6 +22,8 @@ export interface ProductSeoShippingDetailsInput {
 }
 
 export interface ProductSeoVariantInput {
+  model?: string | null
+  material?: string | null
   additionalProperties?: ProductSeoPropertyValue[]
   weightGrams?: number
   id?: number | string | null

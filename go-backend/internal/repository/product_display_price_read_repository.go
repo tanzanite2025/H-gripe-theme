@@ -11,6 +11,9 @@ import (
 // one snapshot query for the complete product result set. Core catalog rows
 // are deliberately ignored, even while their legacy columns still exist.
 func (r *ProductRepository) attachProductDisplayPriceSnapshots(products []product.Product) error {
+	if err := r.attachSalesVariantAxleInterfaceCatalogReferences(products); err != nil {
+		return err
+	}
 	if len(products) == 0 {
 		return nil
 	}

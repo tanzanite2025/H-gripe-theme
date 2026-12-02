@@ -10,10 +10,9 @@ import (
 )
 
 func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
-	fitmentFrameHubSpecificationRepository := repository.NewFitmentFrameHubSpecificationRepository(db)
-	fitmentForkHubSpecificationRepository := repository.NewFitmentForkHubSpecificationRepository(db)
-	fitmentHubSpecificationRepository := repository.NewFitmentHubSpecificationRepository(db, fitmentFrameHubSpecificationRepository)
-	fitmentHubSpecificationRepository.ConfigureForkHubSpecificationRepository(fitmentForkHubSpecificationRepository)
+	bicycleAxleInterfaceStandardRepository := repository.NewBicycleAxleInterfaceStandardRepository(db)
+	fitmentFrameAxleInterfaceStandardRepository := repository.NewFitmentFrameAxleInterfaceStandardRepository(db)
+	fitmentForkAxleInterfaceStandardRepository := repository.NewFitmentForkAxleInterfaceStandardRepository(db)
 
 	postRepo := repository.NewPostRepository(db)
 	blogCategoryRepo := repository.NewBlogCategoryRepository(db)
@@ -37,9 +36,9 @@ func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
 		ProductSupplierCostRecord:      repository.NewProductSupplierCostRecordRepository(db),
 		FrameFitmentEntry:              repository.NewFrameFitmentEntryRepository(db),
 		ForkFitmentEntry:               repository.NewForkFitmentEntryRepository(db),
-		FitmentFrameHubSpecification:   fitmentFrameHubSpecificationRepository,
-		FitmentForkHubSpecification:    fitmentForkHubSpecificationRepository,
-		FitmentHubSpecification:        fitmentHubSpecificationRepository,
+		FitmentFrameAxleInterfaceStandard: fitmentFrameAxleInterfaceStandardRepository,
+		FitmentForkAxleInterfaceStandard:  fitmentForkAxleInterfaceStandardRepository,
+		BicycleAxleInterfaceStandard:      bicycleAxleInterfaceStandardRepository,
 		ProductSupplierCostCatalog:     repository.NewProductSupplierCostCatalogRepository(db),
 		ProductProfitCalculation:       repository.NewProductProfitCalculationRepository(db),
 		ProductCategory:                repository.NewProductCategoryRepository(db),
@@ -112,7 +111,7 @@ func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
 		Wishlist:                       repository.NewWishlistRepository(db),
 		Feedback:                       repository.NewFeedbackRepository(db),
 		SuggestionFeedback:             repository.NewSuggestionFeedbackRepository(db),
-		Spoke:                          repository.NewSpokeRepository(db, fitmentHubSpecificationRepository),
+		Spoke:                          repository.NewSpokeRepository(db),
 		QuickBuy:                       repository.NewQuickBuyRepository(db),
 		SelectionAssistant:             repository.NewSelectionAssistantRepository(db),
 		SelectionConfigurationKey:      repository.NewSelectionConfigurationKeyRepository(db),

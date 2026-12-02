@@ -6,9 +6,6 @@ import type {
   FitmentFrameEntry,
   FitmentForkEntriesResponse,
   FitmentForkEntry,
-  FitmentHubSpecification,
-  FitmentHubSpecificationQuery,
-  FitmentHubSpecificationsResponse,
 } from '~/types/fitmentCatalog'
 
 const fitmentCatalogPath = '/fitment-catalog'
@@ -30,14 +27,6 @@ const appendQuery = (path: string, values: Record<string, QueryValue>) => {
 const listQueryValues = (query: FitmentCatalogListQuery) => ({
   search: query.search?.trim(),
   year: query.year === undefined || query.year === '' ? undefined : query.year,
-  page: query.page,
-  page_size: query.page_size,
-})
-
-const hubSpecificationQueryValues = (query: FitmentHubSpecificationQuery) => ({
-  search: query.search?.trim(),
-  position: query.position,
-  axle_type: query.axle_type,
   page: query.page,
   page_size: query.page_size,
 })
@@ -77,28 +66,10 @@ export function useFitmentCatalogApi() {
     )
   }
 
-  const fetchHubSpecifications = (query: FitmentHubSpecificationQuery = {}) => {
-    return request<FitmentCatalogEnvelope<FitmentHubSpecificationsResponse>>(
-      appendQuery(`${fitmentCatalogPath}/hub-specifications`, hubSpecificationQueryValues(query)),
-      {},
-      'Failed to load hub specifications',
-    )
-  }
-
-  const fetchHubSpecification = (id: number) => {
-    return request<FitmentCatalogEnvelope<{ hub_specification: FitmentHubSpecification }>>(
-      `${fitmentCatalogPath}/hub-specifications/${encodeURIComponent(String(id))}`,
-      {},
-      'Failed to load hub specification',
-    )
-  }
-
   return {
     fetchFrameEntries,
     fetchFrameEntry,
     fetchForkEntries,
     fetchForkEntry,
-    fetchHubSpecifications,
-    fetchHubSpecification,
   }
 }

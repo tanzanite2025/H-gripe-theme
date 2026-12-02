@@ -53,9 +53,9 @@ type Repositories struct {
 	ProductSupplierCostRecord      *repository.ProductSupplierCostRecordRepository
 	FrameFitmentEntry              *repository.FrameFitmentEntryRepository
 	ForkFitmentEntry               *repository.ForkFitmentEntryRepository
-	FitmentFrameHubSpecification   *repository.FitmentFrameHubSpecificationRepository
-	FitmentForkHubSpecification    *repository.FitmentForkHubSpecificationRepository
-	FitmentHubSpecification        *repository.FitmentHubSpecificationRepository
+	FitmentFrameAxleInterfaceStandard *repository.FitmentFrameAxleInterfaceStandardRepository
+	FitmentForkAxleInterfaceStandard  *repository.FitmentForkAxleInterfaceStandardRepository
+	BicycleAxleInterfaceStandard   *repository.BicycleAxleInterfaceStandardRepository
 	ProductSupplierCostCatalog     *repository.ProductSupplierCostCatalogRepository
 	ProductProfitCalculation       *repository.ProductProfitCalculationRepository
 	ProductCategory                *repository.ProductCategoryRepository
@@ -156,7 +156,7 @@ type Services struct {
 	ProductSupplierCostRecord          *service.ProductSupplierCostRecordService
 	FrameFitmentEntry                  *service.FrameFitmentEntryService
 	ForkFitmentEntry                   *service.ForkFitmentEntryService
-	FitmentHubSpecification            *service.FitmentHubSpecificationService
+	BicycleAxleInterfaceStandard       *service.BicycleAxleInterfaceStandardService
 	ProductProfitability               *service.ProductProfitabilityService
 	ProductCategory                    *service.ProductCategoryService
 	ProductBrand                       *service.ProductBrandService

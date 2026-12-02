@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 
+	"commerce-platform/internal/domain/axleinterfacecatalog"
 	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
 	"commerce-platform/internal/repository"
 
@@ -19,8 +20,8 @@ var (
 
 type FrameFitmentEntryService struct {
 	repo            *repository.FrameFitmentEntryRepository
-	hubRepo         *repository.FitmentHubSpecificationRepository
-	associationRepo *repository.FitmentFrameHubSpecificationRepository
+	standardRepo    *repository.BicycleAxleInterfaceStandardRepository
+	associationRepo *repository.FitmentFrameAxleInterfaceStandardRepository
 }
 
 type FrameFitmentEntryListInput struct {
@@ -32,46 +33,30 @@ type FrameFitmentEntryListInput struct {
 }
 
 type FrameFitmentEntryInput struct {
-	BrandName           string
-	ModelName           string
-	SeriesName          string
-	GenerationName      string
-	YearMode            fitmentcatalogdomain.YearMode
-	YearFrom            *int
-	YearTo              *int
-	MarketCode          string
-	Notes               string
-	IsEnabled           bool
-	SortOrder           int
-	HubSpecificationIDs []uint
+	BrandName                string
+	ModelName                string
+	SeriesName               string
+	GenerationName           string
+	YearMode                 fitmentcatalogdomain.YearMode
+	YearFrom                 *int
+	YearTo                   *int
+	MarketCode               string
+	Notes                    string
+	IsEnabled                bool
+	SortOrder                int
+	AxleInterfaceStandardIDs []uint
 }
 
 func NewFrameFitmentEntryService(
 	repo *repository.FrameFitmentEntryRepository,
-	hubRepo *repository.FitmentHubSpecificationRepository,
-	associationRepos ...*repository.FitmentFrameHubSpecificationRepository,
+	standardRepo *repository.BicycleAxleInterfaceStandardRepository,
+	associationRepo *repository.FitmentFrameAxleInterfaceStandardRepository,
 ) *FrameFitmentEntryService {
-	var associationRepo *repository.FitmentFrameHubSpecificationRepository
-	if len(associationRepos) > 0 {
-		associationRepo = associationRepos[0]
-	}
-	if associationRepo == nil && hubRepo != nil {
-		associationRepo = hubRepo.FrameHubSpecificationRepository()
-	}
 	return &FrameFitmentEntryService{
 		repo:            repo,
-		hubRepo:         hubRepo,
+		standardRepo:    standardRepo,
 		associationRepo: associationRepo,
 	}
-}
-
-func (s *FrameFitmentEntryService) ConfigureHubSpecificationRepository(
-	hubRepo *repository.FitmentHubSpecificationRepository,
-) {
-	if s == nil {
-		return
-	}
-	s.hubRepo = hubRepo
 }
 
 func (s *FrameFitmentEntryService) List(input FrameFitmentEntryListInput) ([]fitmentcatalogdomain.FrameFitmentEntry, int64, error) {
@@ -101,7 +86,7 @@ func (s *FrameFitmentEntryService) List(input FrameFitmentEntryListInput) ([]fit
 	}
 	if s.associationRepo == nil || len(entries) == 0 {
 		for index := range entries {
-			entries[index].HubSpecifications = []fitmentcatalogdomain.HubSpecification{}
+			entries[index].AxleInterfaceStandards = []axleinterfacecatalog.BicycleAxleInterfaceStandard{}
 		}
 		return entries, total, nil
 	}
@@ -115,8 +100,8 @@ func (s *FrameFitmentEntryService) List(input FrameFitmentEntryListInput) ([]fit
 		return nil, 0, err
 	}
 	for index := range entries {
-		entries[index].HubSpecificationCount = counts[entries[index].ID]
-		entries[index].HubSpecifications = []fitmentcatalogdomain.HubSpecification{}
+		entries[index].AxleInterfaceStandardCount = counts[entries[index].ID]
+		entries[index].AxleInterfaceStandards = []axleinterfacecatalog.BicycleAxleInterfaceStandard{}
 	}
 	return entries, total, nil
 }
@@ -133,15 +118,15 @@ func (s *FrameFitmentEntryService) Get(id uint) (*fitmentcatalogdomain.FrameFitm
 		return nil, err
 	}
 	if s.associationRepo != nil {
-		specifications, loadErr := s.associationRepo.ListForFrame(id)
+		standards, loadErr := s.associationRepo.ListForFrame(id)
 		if loadErr != nil {
 			return nil, loadErr
 		}
-		entry.HubSpecifications = specifications
-		if entry.HubSpecifications == nil {
-			entry.HubSpecifications = []fitmentcatalogdomain.HubSpecification{}
+		entry.AxleInterfaceStandards = standards
+		if entry.AxleInterfaceStandards == nil {
+			entry.AxleInterfaceStandards = []axleinterfacecatalog.BicycleAxleInterfaceStandard{}
 		}
-		entry.HubSpecificationCount = len(specifications)
+		entry.AxleInterfaceStandardCount = len(standards)
 	}
 	return entry, err
 }
@@ -156,11 +141,11 @@ func (s *FrameFitmentEntryService) Create(input FrameFitmentEntryInput) (*fitmen
 	if err := validateFrameFitmentEntry(entry); err != nil {
 		return nil, err
 	}
-	hubSpecificationIDs, err := normalizeHubSpecificationIDs(input.HubSpecificationIDs, ErrFrameFitmentEntryInvalid)
+	standardIDs, err := normalizeAxleInterfaceStandardIDs(input.AxleInterfaceStandardIDs, ErrFrameFitmentEntryInvalid)
 	if err != nil {
 		return nil, err
 	}
-	if err := s.validateFrameHubSpecifications(entry.IsEnabled, nil, hubSpecificationIDs); err != nil {
+	if err := s.validateFrameAxleInterfaceStandards(entry.IsEnabled, nil, standardIDs); err != nil {
 		return nil, err
 	}
 
@@ -180,7 +165,7 @@ func (s *FrameFitmentEntryService) Create(input FrameFitmentEntryInput) (*fitmen
 		if s.associationRepo == nil {
 			return nil
 		}
-		return s.associationRepo.WithTx(tx).ReplaceFrameSpecifications(entry.ID, hubSpecificationIDs)
+		return s.associationRepo.WithTx(tx).ReplaceFrameStandards(entry.ID, standardIDs)
 	}); err != nil {
 		if errors.Is(err, ErrFrameFitmentEntryDuplicate) || isUniqueViolation(err) {
 			return nil, ErrFrameFitmentEntryDuplicate
@@ -205,12 +190,12 @@ func (s *FrameFitmentEntryService) Update(id uint, input FrameFitmentEntryInput)
 	if err := validateFrameFitmentEntry(entry); err != nil {
 		return nil, err
 	}
-	hubSpecificationIDs, err := normalizeHubSpecificationIDs(input.HubSpecificationIDs, ErrFrameFitmentEntryInvalid)
+	standardIDs, err := normalizeAxleInterfaceStandardIDs(input.AxleInterfaceStandardIDs, ErrFrameFitmentEntryInvalid)
 	if err != nil {
 		return nil, err
 	}
-	existingHubIDs := hubSpecificationIDsFromEntry(existing)
-	if err := s.validateFrameHubSpecifications(entry.IsEnabled, existingHubIDs, hubSpecificationIDs); err != nil {
+	existingStandardIDs := axleInterfaceStandardIDsFromFrameEntry(existing)
+	if err := s.validateFrameAxleInterfaceStandards(entry.IsEnabled, existingStandardIDs, standardIDs); err != nil {
 		return nil, err
 	}
 
@@ -230,7 +215,7 @@ func (s *FrameFitmentEntryService) Update(id uint, input FrameFitmentEntryInput)
 		if s.associationRepo == nil {
 			return nil
 		}
-		return s.associationRepo.WithTx(tx).ReplaceFrameSpecifications(id, hubSpecificationIDs)
+		return s.associationRepo.WithTx(tx).ReplaceFrameStandards(id, standardIDs)
 	}); err != nil {
 		if errors.Is(err, ErrFrameFitmentEntryDuplicate) || isUniqueViolation(err) {
 			return nil, ErrFrameFitmentEntryDuplicate
@@ -249,8 +234,8 @@ func (s *FrameFitmentEntryService) UpdateStatus(id uint, enabled bool) (*fitment
 		if err := validateFrameFitmentEntry(entry); err != nil {
 			return nil, fmt.Errorf("%w: cannot enable incomplete entry: %v", ErrFrameFitmentEntryInvalid, err)
 		}
-		hubSpecificationIDs := hubSpecificationIDListFromEntry(entry)
-		if err := s.validateFrameHubSpecifications(true, hubSpecificationIDsFromEntry(entry), hubSpecificationIDs); err != nil {
+		standardIDs := axleInterfaceStandardIDListFromFrameEntry(entry)
+		if err := s.validateFrameAxleInterfaceStandards(true, axleInterfaceStandardIDsFromFrameEntry(entry), standardIDs); err != nil {
 			return nil, err
 		}
 	}
@@ -303,44 +288,52 @@ func validateFitmentYearFilter(year *int, invalidErr error) error {
 	return nil
 }
 
-func (s *FrameFitmentEntryService) validateFrameHubSpecifications(
+func (s *FrameFitmentEntryService) validateFrameAxleInterfaceStandards(
 	frameEnabled bool,
-	existingHubIDs map[uint]struct{},
-	hubSpecificationIDs []uint,
+	existingStandardIDs map[uint]struct{},
+	standardIDs []uint,
 ) error {
-	if len(hubSpecificationIDs) == 0 {
+	if len(standardIDs) == 0 {
 		if frameEnabled {
-			return fmt.Errorf("%w: at least one enabled rear hub specification is required", ErrFrameFitmentEntryInvalid)
+			return fmt.Errorf("%w: at least one usable rear axle interface standard is required", ErrFrameFitmentEntryInvalid)
 		}
 		return nil
 	}
-	if s.hubRepo == nil {
-		return fmt.Errorf("%w: hub specification repository is unavailable", ErrFrameFitmentEntryInvalid)
+	if s.standardRepo == nil {
+		return fmt.Errorf("%w: axle interface standard repository is unavailable", ErrFrameFitmentEntryInvalid)
 	}
 
-	specifications, err := s.hubRepo.FindByIDs(hubSpecificationIDs)
+	standards, err := s.standardRepo.FindByIDs(standardIDs)
 	if err != nil {
 		return err
 	}
-	if len(specifications) != len(hubSpecificationIDs) {
-		return fmt.Errorf("%w: one or more hub specifications do not exist", ErrFrameFitmentEntryInvalid)
+	if len(standards) != len(standardIDs) {
+		return fmt.Errorf("%w: one or more axle interface standards do not exist", ErrFrameFitmentEntryInvalid)
 	}
 
-	for _, specification := range specifications {
-		if specification.Position != fitmentcatalogdomain.HubPositionRear {
-			return fmt.Errorf("%w: frame entries can only use rear hub specifications", ErrFrameFitmentEntryInvalid)
+	usableStandardCount := 0
+	for _, standard := range standards {
+		if standard.Position != axleinterfacecatalog.PositionRear {
+			return fmt.Errorf("%w: frame entries can only use rear axle interface standards", ErrFrameFitmentEntryInvalid)
 		}
-		if !specification.IsEnabled {
-			if _, wasAlreadyAssociated := existingHubIDs[specification.ID]; !wasAlreadyAssociated || frameEnabled {
-				return fmt.Errorf("%w: disabled hub specifications cannot be selected or enabled", ErrFrameFitmentEntryInvalid)
+		if standard.LifecycleStatus == axleinterfacecatalog.LifecycleStatusActive ||
+			standard.LifecycleStatus == axleinterfacecatalog.LifecycleStatusRetired {
+			usableStandardCount++
+		}
+		if standard.LifecycleStatus != axleinterfacecatalog.LifecycleStatusActive {
+			if _, wasAlreadyAssociated := existingStandardIDs[standard.ID]; !wasAlreadyAssociated {
+				return fmt.Errorf("%w: only active axle interface standards can be newly selected", ErrFrameFitmentEntryInvalid)
 			}
 		}
+	}
+	if frameEnabled && usableStandardCount == 0 {
+		return fmt.Errorf("%w: enabled frame entries require an active or retired rear axle interface standard", ErrFrameFitmentEntryInvalid)
 	}
 
 	return nil
 }
 
-func normalizeHubSpecificationIDs(ids []uint, invalidErr error) ([]uint, error) {
+func normalizeAxleInterfaceStandardIDs(ids []uint, invalidErr error) ([]uint, error) {
 	if len(ids) == 0 {
 		return []uint{}, nil
 	}
@@ -349,7 +342,7 @@ func normalizeHubSpecificationIDs(ids []uint, invalidErr error) ([]uint, error) 
 	seen := make(map[uint]struct{}, len(ids))
 	for _, id := range ids {
 		if id == 0 {
-			return nil, fmt.Errorf("%w: hub specification IDs must be positive", invalidErr)
+			return nil, fmt.Errorf("%w: axle interface standard IDs must be positive", invalidErr)
 		}
 		if _, exists := seen[id]; exists {
 			continue
@@ -360,24 +353,24 @@ func normalizeHubSpecificationIDs(ids []uint, invalidErr error) ([]uint, error) 
 	return normalized, nil
 }
 
-func hubSpecificationIDsFromEntry(entry *fitmentcatalogdomain.FrameFitmentEntry) map[uint]struct{} {
+func axleInterfaceStandardIDsFromFrameEntry(entry *fitmentcatalogdomain.FrameFitmentEntry) map[uint]struct{} {
 	ids := make(map[uint]struct{})
 	if entry == nil {
 		return ids
 	}
-	for _, specification := range entry.HubSpecifications {
-		ids[specification.ID] = struct{}{}
+	for _, standard := range entry.AxleInterfaceStandards {
+		ids[standard.ID] = struct{}{}
 	}
 	return ids
 }
 
-func hubSpecificationIDListFromEntry(entry *fitmentcatalogdomain.FrameFitmentEntry) []uint {
-	if entry == nil || len(entry.HubSpecifications) == 0 {
+func axleInterfaceStandardIDListFromFrameEntry(entry *fitmentcatalogdomain.FrameFitmentEntry) []uint {
+	if entry == nil || len(entry.AxleInterfaceStandards) == 0 {
 		return []uint{}
 	}
-	ids := make([]uint, 0, len(entry.HubSpecifications))
-	for _, specification := range entry.HubSpecifications {
-		ids = append(ids, specification.ID)
+	ids := make([]uint, 0, len(entry.AxleInterfaceStandards))
+	for _, standard := range entry.AxleInterfaceStandards {
+		ids = append(ids, standard.ID)
 	}
 	return ids
 }

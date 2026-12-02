@@ -269,6 +269,7 @@ func (cfg Configuration) collectSelectedBusinessModuleRequiredFilePaths(snapshot
 			if err := json.Unmarshal(row, &fields); err != nil {
 				return nil, err
 			}
+			removeManufacturerProductSourceCitationsFromMediaDiscovery(table, fields)
 			if raw, exists := fields["attachments"]; exists && raw != nil {
 				if text, isText := raw.(string); isText && strings.TrimSpace(text) != "" {
 					var decoded any
@@ -415,6 +416,13 @@ func captureSelectedBusinessModuleExternalReferenceFingerprintsWithObservedSchem
 	}
 	if err := captureConfigurationCouponOriginalReceiptSetsAndScopeDependencies(ctx, tx, snapshot, dependencies); err != nil {
 		return nil, err
+	}
+	axleDependencies := map[string]productCatalogExternalDependency{}
+	if err := captureProductCatalogSalesVariantAxleStandardDependencies(ctx, tx, &productCatalogModuleSnapshot{Tables: snapshot.Tables}, axleDependencies); err != nil {
+		return nil, err
+	}
+	for identity, dependency := range axleDependencies {
+		dependencies[identity] = selectedBusinessModuleExternalReference{Table: dependency.Table, Values: map[string]string{dependency.Column: dependency.Value}, RowSHA256: dependency.RowSHA256}
 	}
 	identities := []string{}
 	for identity := range dependencies {

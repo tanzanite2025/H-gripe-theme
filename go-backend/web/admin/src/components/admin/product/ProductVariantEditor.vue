@@ -98,10 +98,18 @@
           <TableCell :colspan="9">
             <HubDedicatedProductVariantSpecificationFields
               :specification="variant.hub_variant_specification"
-              :sales-unit="hubSalesUnit || 'front_hub'"
+              :variant="variant"
               :persisted="Boolean(variant.id)"
               :locked="engineeringFactsLocked"
             />
+          </TableCell>
+        </TableRow>
+        <TableRow v-if="dedicatedWheelset && variant.wheelset_variant_specification">
+          <TableCell :colspan="9">
+            <div class="grid gap-4 md:grid-cols-2">
+              <SalesVariantAxleInterfaceStandardCatalogSelection v-model="variant.wheelset_variant_specification.front_wheel.axle_interface_standard_codes" position="front" :locked="engineeringFactsLocked" />
+              <SalesVariantAxleInterfaceStandardCatalogSelection v-model="variant.wheelset_variant_specification.rear_wheel.axle_interface_standard_codes" position="rear" :locked="engineeringFactsLocked" />
+            </div>
           </TableCell>
         </TableRow>
         </template>
@@ -110,12 +118,13 @@
 
     <Button type="button" variant="outline" size="sm" :disabled="dedicatedHub && engineeringFactsLocked" @click="emit('add')">
       <Plus class="size-3.5" />
-      添加变体
+      {{ dedicatedHub ? '添加销售 SKU' : '添加变体' }}
     </Button>
   </div>
 </template>
 
 <script setup lang="ts">
+import SalesVariantAxleInterfaceStandardCatalogSelection from './SalesVariantAxleInterfaceStandardCatalogSelection.vue'
 import ProductShippingBillingTemplateSelectionDialog from './ProductShippingBillingTemplateSelectionDialog.vue'
 import CarbonRimSalesVariantSpecificationFields from './CarbonRimSalesVariantSpecificationFields.vue'
 import HubDedicatedProductVariantSpecificationFields from './HubDedicatedProductVariantSpecificationFields.vue'
@@ -129,21 +138,19 @@ import type {
   ProductVariantForm,
   ShippingTemplateRecord,
 } from '@/modules/product/productEditorTypes'
-import type { HubSalesUnitFormValue } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
 
 const defaultRadioName = `product-variant-default-${Math.random().toString(36).slice(2)}`
 
 const props = withDefaults(defineProps<{
   dedicatedCarbonRim?: boolean
+  dedicatedWheelset?: boolean
   dedicatedHub?: boolean
-  hubSalesUnit?: HubSalesUnitFormValue
   engineeringFactsLocked?: boolean
   variants: ProductVariantForm[]
   defaultIndex?: number
   shippingTemplates?: ShippingTemplateRecord[]
 }>(), {
   dedicatedHub: false,
-  hubSalesUnit: 'front_hub',
   defaultIndex: 0,
   shippingTemplates: () => [],
 })

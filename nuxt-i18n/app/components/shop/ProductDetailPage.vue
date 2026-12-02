@@ -90,9 +90,13 @@
         />
 
         <CarbonRimSelectedSalesVariantFacts :specification="selectedVariant?.carbon_rim_specification" />
-        <HubSelectedSalesVariantFacts
+        <SelectedSalesVariantAxleInterfaceCatalogFacts :variant="selectedVariant" />
+ <HubSelectedSalesVariantFacts
           v-if="product.product_type === 'hub'"
           :specification="selectedVariant?.hub_variant_specification"
+          :manufacturer-product-identifier="selectedVariant?.manufacturer_product_identifier"
+          :standard-product-identifier="selectedVariant?.standard_product_identifier"
+ :axle-interface-standards="selectedVariant?.axle_interface_standards"
         />
 
         <ProductCarbonRimAppearanceGuideLink
@@ -232,6 +236,7 @@ import { useProductDetailPresentation } from '~/composables/useProductDetailPres
 import { useProductDetailTracking } from '~/composables/useProductDetailTracking'
 import { useProductDetailVariants } from '~/composables/useProductDetailVariants'
 import CarbonRimSelectedSalesVariantFacts from '~/components/shop/product-detail/CarbonRimSelectedSalesVariantFacts.vue'
+import SelectedSalesVariantAxleInterfaceCatalogFacts from '~/components/shop/product-detail/SelectedSalesVariantAxleInterfaceCatalogFacts.vue'
 import HubSelectedSalesVariantFacts from '~/components/shop/product-detail/HubSelectedSalesVariantFacts.vue'
 import { useProductDetailSeo } from '~/composables/seo/useProductDetailSeo'
 import ProductDetailExpressCheckout from '~/components/shop/product-detail/ProductDetailExpressCheckout.vue'

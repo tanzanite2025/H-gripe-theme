@@ -1,3 +1,4 @@
+import { createWheelsetSalesVariantAxleInterfaceForm, normalizeWheelsetSalesVariantAxleInterfaceForSubmission } from '@/modules/product/salesVariantSharedAxleInterfaceCatalogFormValuesAndValidation'
 import { validateProductDeclarationIdentifiers } from '@/modules/product/productRequiredMerchantManufacturerAndOptionalStandardIdentifierValidation'
 import { computed, reactive, ref } from 'vue'
 import { createEmptyCarbonRimSpecificationForm, createEmptyCarbonRimVariantSpecificationForm, normalizeCarbonRimSpecificationForSubmission, normalizeCarbonRimVariantSpecificationForSubmission, validateCarbonRimDedicatedProductSubmission } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
@@ -240,10 +241,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   }
 
   const createEmptyVariant = (overrides: Record<string, any> = {}) => ({
+    manufacturer_product_identifier: '', standard_product_identifier: '',
     shipping_template_ids: [],
+    wheelset_variant_specification: productForm.product_type === 'wheelset' ? createWheelsetSalesVariantAxleInterfaceForm() : undefined,
     carbon_rim_specification: productForm.product_type === 'carbon_rim' ? createEmptyCarbonRimVariantSpecificationForm() : undefined,
     hub_variant_specification: productForm.product_type === 'hub'
-      ? createEmptyHubVariantSpecificationForm(productForm.hub_specification?.sales_unit || 'front_hub')
+      ? createEmptyHubVariantSpecificationForm()
       : undefined,
     id: null,
     sku: '',
@@ -259,12 +262,14 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   })
 
   const buildVariantFormValues = (product: any) => {
-    const hubSalesUnit = product?.hub_specification?.sales_unit || 'front_hub'
     const variants = (product.variants || []).map((variant: any, index: number) => createEmptyVariant({
       carbon_rim_specification: variant.carbon_rim_specification ? { ...createEmptyCarbonRimVariantSpecificationForm(), ...variant.carbon_rim_specification } : undefined,
       hub_variant_specification: product.product_type === 'hub'
-        ? createHubVariantSpecificationFormFromProduct(variant.hub_variant_specification, hubSalesUnit)
+        ? createHubVariantSpecificationFormFromProduct(variant.hub_variant_specification)
         : undefined,
+      wheelset_variant_specification: product.product_type === 'wheelset' ? createWheelsetSalesVariantAxleInterfaceForm(variant.wheelset_variant_specification) : undefined,
+      manufacturer_product_identifier: String(variant.manufacturer_product_identifier || ''),
+      standard_product_identifier: String(variant.standard_product_identifier || ''),
       id: variant.id || null,
       shipping_template_ids: Array.isArray(variant.shipping_template_ids) ? [...variant.shipping_template_ids] : [],
       sku: variant.sku || '',
@@ -327,9 +332,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     if (!productForm.variants.some((variant: any) => variant.is_default)) productForm.variants[0].is_default = true
     return productForm.variants.map((variant: any, index: number) => ({
         carbon_rim_specification: productForm.product_type === 'carbon_rim' ? normalizeCarbonRimVariantSpecificationForSubmission(variant.carbon_rim_specification) : undefined,
+        manufacturer_product_identifier: productForm.product_type === 'hub' ? String(variant.manufacturer_product_identifier || '').trim() : undefined,
+        standard_product_identifier: productForm.product_type === 'hub' ? String(variant.standard_product_identifier || '').trim() : undefined,
         hub_variant_specification: productForm.product_type === 'hub'
-          ? normalizeHubVariantSpecificationForSubmission(variant.hub_variant_specification, productForm.hub_specification?.sales_unit || 'front_hub')
+          ? normalizeHubVariantSpecificationForSubmission(variant.hub_variant_specification)
           : undefined,
+        wheelset_variant_specification: productForm.product_type === 'wheelset' ? normalizeWheelsetSalesVariantAxleInterfaceForSubmission(variant.wheelset_variant_specification) : undefined,
         id: variant.id || undefined,
         shipping_template_ids: Array.from(new Set((Array.isArray(variant.shipping_template_ids) ? variant.shipping_template_ids : []).map((value: any) => Number(value)).filter((value: number) => Number.isInteger(value) && value > 0))),
         sku: String(variant.sku || '').trim(),

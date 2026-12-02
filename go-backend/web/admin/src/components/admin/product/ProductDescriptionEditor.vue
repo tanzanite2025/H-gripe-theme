@@ -17,6 +17,8 @@ import {
 } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import mediaApi from '@/api/media'
+import type { MediaAsset } from '@/api/media'
+import MediaAssetPickerDialog from '@/components/admin/media/MediaAssetPickerDialog.vue'
 import UploadSpecHint from '@/components/admin/UploadSpecHint.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -39,6 +41,7 @@ const imageInput = ref<HTMLInputElement | null>(null)
 const videoInput = ref<HTMLInputElement | null>(null)
 const linkURL = ref('')
 const mediaURL = ref('')
+const ownedDescriptionImagePickerOpen = ref(false)
 const uploading = ref(false)
 const syncing = ref(false)
 let savedRange: Range | null = null
@@ -130,7 +133,7 @@ const insertLink = () => {
   linkURL.value = ''
 }
 
-const insertMediaURL = (type: 'image' | 'video') => {
+const insertVideoURL = () => {
   const value = mediaURL.value.trim()
   if (!value) {
     toast.error('请输入媒体地址')
@@ -140,8 +143,14 @@ const insertMediaURL = (type: 'image' | 'video') => {
     toast.error('媒体地址只支持 http、https 或站内路径')
     return
   }
-  insertMedia(type, value)
+  insertMedia('video', value)
   mediaURL.value = ''
+}
+
+const insertOwnedDescriptionImageFromMediaLibrary = (selection: { url: string; asset: MediaAsset }) => {
+  if (selection.asset.media_type !== 'image' || !selection.asset.id || !selection.url) return
+  insertMedia('image', selection.url, selection.asset.alt || selection.asset.original_filename || '')
+  ownedDescriptionImagePickerOpen.value = false
 }
 
 const insertMedia = (type: 'image' | 'video', url: string, title = '') => {
@@ -251,13 +260,13 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
         <Input
           v-model="mediaURL"
           class="h-7 min-w-0 text-xs"
-          placeholder="图片 / 视频 URL"
-          @keydown.enter.prevent="insertMediaURL('image')"
+          placeholder="视频 URL"
+          @keydown.enter.prevent="insertVideoURL"
         />
-        <Button type="button" variant="outline" size="icon-sm" title="插入图片 URL" @click="insertMediaURL('image')">
+        <Button type="button" variant="outline" size="icon-sm" title="从本站媒体库插入图片" @click="ownedDescriptionImagePickerOpen = true">
           <ImagePlus class="size-4" />
         </Button>
-        <Button type="button" variant="outline" size="icon-sm" title="插入视频 URL" @click="insertMediaURL('video')">
+        <Button type="button" variant="outline" size="icon-sm" title="插入视频 URL" @click="insertVideoURL">
           <Video class="size-4" />
         </Button>
       </div>
@@ -272,6 +281,11 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
       <input ref="videoInput" type="file" class="sr-only" accept="video/mp4,video/quicktime,video/webm" :disabled="uploading" @change="uploadAndInsert($event, 'video')" />
     </div>
     <UploadSpecHint code="product_description_image" />
+    <MediaAssetPickerDialog
+      v-model:open="ownedDescriptionImagePickerOpen"
+      media-type="image"
+      @select="insertOwnedDescriptionImageFromMediaLibrary"
+    />
 
     <div
       ref="editor"

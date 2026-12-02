@@ -150,6 +150,7 @@ const openWheelsetSelectionProductDetails = (product: ShopProduct) => {
 
   openGlobalProductDetailBottomSheet({
     id: product.id,
+    variantId: product.defaultVariantId,
     slug: product.slug,
     title: product.title,
     thumbnail: product.thumbnail,

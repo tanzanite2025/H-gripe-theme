@@ -5,6 +5,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"commerce-platform/internal/domain/axleinterfacecatalog"
 	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
 	"commerce-platform/internal/repository"
 	"commerce-platform/internal/service"
@@ -15,225 +16,193 @@ import (
 	"gorm.io/gorm"
 )
 
-func TestPublicFitmentCatalogListsOnlyEnabledFrameEntriesAndHubSpecs(t *testing.T) {
+func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-
-	db := newPublicFitmentCatalogTestDB(t)
-	frameService, forkService, hubService := newPublicFitmentCatalogServicesForTest(db)
-
-	activeRear, err := hubService.Create(service.FitmentHubSpecificationInput{
-		SpecCode:      "HUB-R-12X142",
-		DisplayName:   "Rear 12x142 Thru Axle",
-		Position:      fitmentcatalogdomain.HubPositionRear,
-		AxleType:      fitmentcatalogdomain.HubAxleTypeThruAxle,
-		AxleSpacingMM: 142,
-	})
-	require.NoError(t, err)
-	_, err = hubService.UpdateStatus(activeRear.ID, true)
-	require.NoError(t, err)
-
-	staleRear, err := hubService.Create(service.FitmentHubSpecificationInput{
-		SpecCode:      "HUB-R-12X148",
-		DisplayName:   "Rear 12x148 Disabled",
-		Position:      fitmentcatalogdomain.HubPositionRear,
-		AxleType:      fitmentcatalogdomain.HubAxleTypeThruAxle,
-		AxleSpacingMM: 148,
-	})
-	require.NoError(t, err)
-	_, err = hubService.UpdateStatus(staleRear.ID, true)
-	require.NoError(t, err)
-
+	database := newPublicFitmentCatalogTestDB(t)
+	frameService, forkService, standardService := newPublicFitmentCatalogServicesForTest(database)
+	activeRear := createPublicAxleInterfaceStandard(t, standardService, "rear_ta_12x142", axleinterfacecatalog.PositionRear, 142, 12)
+	withdrawnRear := createPublicAxleInterfaceStandard(t, standardService, "rear_qr_10x135", axleinterfacecatalog.PositionRear, 135, 10)
 	frame, err := frameService.Create(service.FrameFitmentEntryInput{
-		BrandName:           "Example",
-		ModelName:           "Road X",
-		YearMode:            fitmentcatalogdomain.YearModeAll,
-		HubSpecificationIDs: []uint{activeRear.ID, staleRear.ID},
+		BrandName:                "Example",
+		ModelName:                "Road X",
+		YearMode:                 fitmentcatalogdomain.YearModeAll,
+		AxleInterfaceStandardIDs: []uint{activeRear.ID, withdrawnRear.ID},
 	})
 	require.NoError(t, err)
 	_, err = frameService.UpdateStatus(frame.ID, true)
 	require.NoError(t, err)
-	_, err = hubService.UpdateStatus(staleRear.ID, false)
+	_, err = standardService.UpdateLifecycleStatus(withdrawnRear.ID, service.BicycleAxleInterfaceStandardLifecycleInput{
+		LifecycleStatus: axleinterfacecatalog.LifecycleStatusWithdrawn,
+		ChangedByUserID: 1,
+		Reason:          "Test withdrawal.",
+	})
 	require.NoError(t, err)
 
 	yearFrom := 2020
 	yearTo := 2024
 	rangeFrame, err := frameService.Create(service.FrameFitmentEntryInput{
-		BrandName:           "Example",
-		ModelName:           "Range Bike",
-		YearMode:            fitmentcatalogdomain.YearModeRange,
-		YearFrom:            &yearFrom,
-		YearTo:              &yearTo,
-		HubSpecificationIDs: []uint{activeRear.ID},
+		BrandName:                "Example",
+		ModelName:                "Range Bike",
+		YearMode:                 fitmentcatalogdomain.YearModeRange,
+		YearFrom:                 &yearFrom,
+		YearTo:                   &yearTo,
+		AxleInterfaceStandardIDs: []uint{activeRear.ID},
 	})
 	require.NoError(t, err)
 	_, err = frameService.UpdateStatus(rangeFrame.ID, true)
 	require.NoError(t, err)
-
-	unknownFrame, err := frameService.Create(service.FrameFitmentEntryInput{
-		BrandName:           "Example",
-		ModelName:           "Range Unknown",
-		YearMode:            fitmentcatalogdomain.YearModeUnknown,
-		HubSpecificationIDs: []uint{activeRear.ID},
-	})
-	require.NoError(t, err)
-	_, err = frameService.UpdateStatus(unknownFrame.ID, true)
-	require.NoError(t, err)
-
 	_, err = frameService.Create(service.FrameFitmentEntryInput{
-		BrandName:           "Example",
-		ModelName:           "Hidden Bike",
-		YearMode:            fitmentcatalogdomain.YearModeAll,
-		HubSpecificationIDs: []uint{activeRear.ID},
+		BrandName:                "Example",
+		ModelName:                "Hidden Bike",
+		YearMode:                 fitmentcatalogdomain.YearModeAll,
+		AxleInterfaceStandardIDs: []uint{activeRear.ID},
 	})
 	require.NoError(t, err)
 
-	router := newPublicFitmentCatalogTestRouter(frameService, forkService, hubService)
-	w := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Example")
+	router := newPublicFitmentCatalogTestRouter(frameService, forkService)
+	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Example")
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), `"model_name":"Road X"`)
+	require.Contains(t, response.Body.String(), `"standard_code":"rear_ta_12x142"`)
+	require.Contains(t, response.Body.String(), `"hub_over_locknut_dimension_mm":142`)
+	require.Contains(t, response.Body.String(), `"axle_interface_standard_count":1`)
+	require.NotContains(t, response.Body.String(), "Hidden Bike")
+	require.NotContains(t, response.Body.String(), "rear_qr_10x135")
+	require.NotContains(t, response.Body.String(), "is_enabled")
 
-	require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-	require.Contains(t, w.Body.String(), `"code":0`)
-	require.Contains(t, w.Body.String(), `"model_name":"Road X"`)
-	require.Contains(t, w.Body.String(), `"spec_code":"HUB-R-12X142"`)
-	require.Contains(t, w.Body.String(), `"hub_specification_count":1`)
-	require.NotContains(t, w.Body.String(), "Hidden Bike")
-	require.NotContains(t, w.Body.String(), "HUB-R-12X148")
-	require.NotContains(t, w.Body.String(), "is_enabled")
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Range&year=2022")
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), `"model_name":"Range Bike"`)
 
-	w = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Range&year=2022")
-	require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-	require.Contains(t, w.Body.String(), `"model_name":"Range Bike"`)
-	require.NotContains(t, w.Body.String(), "Range Unknown")
-
-	w = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Range&year=2025")
-	require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-	require.NotContains(t, w.Body.String(), "Range Bike")
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Range&year=2025")
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.NotContains(t, response.Body.String(), "Range Bike")
+	_ = standardService
 }
 
-func TestPublicFitmentCatalogListsForkEntriesAndFiltersHubSpecifications(t *testing.T) {
+func TestPublicFitmentCatalogProjectsFrontStandardsForForksAndRemovesLegacyHubRoute(t *testing.T) {
 	gin.SetMode(gin.TestMode)
-
-	db := newPublicFitmentCatalogTestDB(t)
-	frameService, forkService, hubService := newPublicFitmentCatalogServicesForTest(db)
-
-	front, err := hubService.Create(service.FitmentHubSpecificationInput{
-		SpecCode:      "HUB-F-12X100",
-		DisplayName:   "Front 12x100 Thru Axle",
-		Position:      fitmentcatalogdomain.HubPositionFront,
-		AxleType:      fitmentcatalogdomain.HubAxleTypeThruAxle,
-		AxleSpacingMM: 100,
-	})
-	require.NoError(t, err)
-	_, err = hubService.UpdateStatus(front.ID, true)
-	require.NoError(t, err)
-
-	disabledFront, err := hubService.Create(service.FitmentHubSpecificationInput{
-		SpecCode:      "HUB-F-DISABLED",
-		DisplayName:   "Disabled Front",
-		Position:      fitmentcatalogdomain.HubPositionFront,
-		AxleType:      fitmentcatalogdomain.HubAxleTypeThruAxle,
-		AxleSpacingMM: 110,
-	})
-	require.NoError(t, err)
-	_, err = hubService.UpdateStatus(disabledFront.ID, true)
-	require.NoError(t, err)
-
+	database := newPublicFitmentCatalogTestDB(t)
+	frameService, forkService, standardService := newPublicFitmentCatalogServicesForTest(database)
+	activeFront := createPublicAxleInterfaceStandard(t, standardService, "front_ta_12x100", axleinterfacecatalog.PositionFront, 100, 12)
+	withdrawnFront := createPublicAxleInterfaceStandard(t, standardService, "front_qr_9x100", axleinterfacecatalog.PositionFront, 100, 9)
 	fork, err := forkService.Create(service.ForkFitmentEntryInput{
-		BrandName:           "RockShox",
-		ModelName:           "SID SL",
-		YearMode:            fitmentcatalogdomain.YearModeAll,
-		HubSpecificationIDs: []uint{front.ID, disabledFront.ID},
+		BrandName:                "RockShox",
+		ModelName:                "SID SL",
+		YearMode:                 fitmentcatalogdomain.YearModeAll,
+		AxleInterfaceStandardIDs: []uint{activeFront.ID, withdrawnFront.ID},
 	})
 	require.NoError(t, err)
 	_, err = forkService.UpdateStatus(fork.ID, true)
 	require.NoError(t, err)
-	_, err = hubService.UpdateStatus(disabledFront.ID, false)
+	_, err = standardService.UpdateLifecycleStatus(withdrawnFront.ID, service.BicycleAxleInterfaceStandardLifecycleInput{
+		LifecycleStatus: axleinterfacecatalog.LifecycleStatusWithdrawn,
+		ChangedByUserID: 1,
+		Reason:          "Test withdrawal.",
+	})
 	require.NoError(t, err)
 
-	router := newPublicFitmentCatalogTestRouter(frameService, forkService, hubService)
-	w := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/fork-entries?search=SID")
+	router := newPublicFitmentCatalogTestRouter(frameService, forkService)
+	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/fork-entries?search=SID")
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), `"model_name":"SID SL"`)
+	require.Contains(t, response.Body.String(), `"standard_code":"front_ta_12x100"`)
+	require.NotContains(t, response.Body.String(), "front_qr_9x100")
 
-	require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-	require.Contains(t, w.Body.String(), `"model_name":"SID SL"`)
-	require.Contains(t, w.Body.String(), `"spec_code":"HUB-F-12X100"`)
-	require.NotContains(t, w.Body.String(), "HUB-F-DISABLED")
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/hub-specifications")
+	require.Equal(t, http.StatusNotFound, response.Code)
 
-	w = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/hub-specifications?position=front&axle_type=thru_axle")
-	require.Equal(t, http.StatusOK, w.Code, w.Body.String())
-	require.Contains(t, w.Body.String(), `"spec_code":"HUB-F-12X100"`)
-	require.NotContains(t, w.Body.String(), "HUB-F-DISABLED")
-	require.NotContains(t, w.Body.String(), "is_enabled")
-}
-
-func TestPublicFitmentCatalogRejectsInvalidHubSpecificationFilters(t *testing.T) {
-	gin.SetMode(gin.TestMode)
-
-	db := newPublicFitmentCatalogTestDB(t)
-	frameService, forkService, hubService := newPublicFitmentCatalogServicesForTest(db)
-	router := newPublicFitmentCatalogTestRouter(frameService, forkService, hubService)
-
-	w := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/hub-specifications?position=center")
-
-	require.Equal(t, http.StatusBadRequest, w.Code, w.Body.String())
-	require.Contains(t, w.Body.String(), "unsupported position")
-
-	w = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?year=not-a-year")
-
-	require.Equal(t, http.StatusBadRequest, w.Code, w.Body.String())
-	require.Contains(t, w.Body.String(), "year must be an integer")
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?year=not-a-year")
+	require.Equal(t, http.StatusBadRequest, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), "year must be an integer")
 }
 
 func newPublicFitmentCatalogTestRouter(
 	frameService *service.FrameFitmentEntryService,
 	forkService *service.ForkFitmentEntryService,
-	hubService *service.FitmentHubSpecificationService,
 ) *gin.Engine {
 	router := gin.New()
-	handler := NewHandler(frameService, forkService, hubService)
-	handler.RegisterRoutes(router.Group("/api/v1/fitment-catalog"))
+	NewHandler(frameService, forkService).RegisterRoutes(router.Group("/api/v1/fitment-catalog"))
 	return router
 }
 
 func performPublicFitmentCatalogGET(router *gin.Engine, path string) *httptest.ResponseRecorder {
-	w := httptest.NewRecorder()
-	req := httptest.NewRequest(http.MethodGet, path, nil)
-	router.ServeHTTP(w, req)
-	return w
+	response := httptest.NewRecorder()
+	request := httptest.NewRequest(http.MethodGet, path, nil)
+	router.ServeHTTP(response, request)
+	return response
 }
 
 func newPublicFitmentCatalogServicesForTest(
-	db *gorm.DB,
-) (*service.FrameFitmentEntryService, *service.ForkFitmentEntryService, *service.FitmentHubSpecificationService) {
-	frameAssociationRepo := repository.NewFitmentFrameHubSpecificationRepository(db)
-	forkAssociationRepo := repository.NewFitmentForkHubSpecificationRepository(db)
-	hubRepo := repository.NewFitmentHubSpecificationRepository(db, frameAssociationRepo)
-	hubRepo.ConfigureForkHubSpecificationRepository(forkAssociationRepo)
-	hubService := service.NewFitmentHubSpecificationService(hubRepo, frameAssociationRepo)
-	hubService.ConfigureForkHubSpecificationRepository(forkAssociationRepo)
-
+	database *gorm.DB,
+) (*service.FrameFitmentEntryService, *service.ForkFitmentEntryService, *service.BicycleAxleInterfaceStandardService) {
+	standardRepository := repository.NewBicycleAxleInterfaceStandardRepository(database)
 	return service.NewFrameFitmentEntryService(
-			repository.NewFrameFitmentEntryRepository(db),
-			hubRepo,
-			frameAssociationRepo,
+			repository.NewFrameFitmentEntryRepository(database),
+			standardRepository,
+			repository.NewFitmentFrameAxleInterfaceStandardRepository(database),
 		),
 		service.NewForkFitmentEntryService(
-			repository.NewForkFitmentEntryRepository(db),
-			hubRepo,
-			forkAssociationRepo,
+			repository.NewForkFitmentEntryRepository(database),
+			standardRepository,
+			repository.NewFitmentForkAxleInterfaceStandardRepository(database),
 		),
-		hubService
+		service.NewBicycleAxleInterfaceStandardService(standardRepository)
 }
 
 func newPublicFitmentCatalogTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
-
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
+	database, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
 	require.NoError(t, err)
-	require.NoError(t, db.AutoMigrate(
+	require.NoError(t, database.AutoMigrate(
 		&fitmentcatalogdomain.FrameFitmentEntry{},
 		&fitmentcatalogdomain.ForkFitmentEntry{},
-		&fitmentcatalogdomain.HubSpecification{},
-		&fitmentcatalogdomain.FrameHubSpecification{},
-		&fitmentcatalogdomain.ForkHubSpecification{},
+		&axleinterfacecatalog.BicycleAxleInterfaceStandard{},
+		&axleinterfacecatalog.BicycleAxleInterfaceSource{},
+		&axleinterfacecatalog.StandardStatusEvent{},
+		&fitmentcatalogdomain.FrameAxleInterfaceStandard{},
+		&fitmentcatalogdomain.ForkAxleInterfaceStandard{},
 	))
-	return db
+	return database
+}
+
+func createPublicAxleInterfaceStandard(
+	t *testing.T,
+	standardService *service.BicycleAxleInterfaceStandardService,
+	standardCode string,
+	position axleinterfacecatalog.Position,
+	spacingMM int,
+	diameterMM float64,
+) *axleinterfacecatalog.BicycleAxleInterfaceStandard {
+	t.Helper()
+	standard, err := standardService.Create(service.BicycleAxleInterfaceStandardInput{
+		StandardCode:               standardCode,
+		DisplayName:                standardCode,
+		Position:                   position,
+		AxleType:                   axleinterfacecatalog.AxleTypeThruAxle,
+		HubOverLocknutDimensionMM:  spacingMM,
+		DropoutInterfaceDiameterMM: &diameterMM,
+	})
+	require.NoError(t, err)
+	standard, err = standardService.AddSource(standard.ID, service.BicycleAxleInterfaceSourceInput{
+		SourceType:    axleinterfacecatalog.SourceTypeFormalStandard,
+		PublisherName: "Test publisher",
+		DocumentTitle: "Test axle interface dimensions",
+		SourceURL:     "https://example.test/axle-interface",
+	})
+	require.NoError(t, err)
+	standard, err = standardService.ReviewSource(standard.ID, standard.Sources[0].ID, service.BicycleAxleInterfaceSourceReviewInput{
+		ReviewStatus:   axleinterfacecatalog.SourceReviewStatusVerified,
+		ReviewedFields: []string{"position", "axle_type", "hub_over_locknut_dimension_mm", "dropout_interface_diameter_mm"},
+		ReviewNotes:    "Verified for public API test.",
+		ReviewerUserID: 1,
+	})
+	require.NoError(t, err)
+	standard, err = standardService.UpdateLifecycleStatus(standard.ID, service.BicycleAxleInterfaceStandardLifecycleInput{
+		LifecycleStatus: axleinterfacecatalog.LifecycleStatusActive,
+		ChangedByUserID: 1,
+		Reason:          "Verified for public API test.",
+	})
+	require.NoError(t, err)
+	return standard
 }

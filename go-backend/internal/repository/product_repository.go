@@ -574,7 +574,7 @@ func (r *ProductRepository) FindProductCacheIdentitiesByIDs(ids []uint) ([]produ
 	if len(ids) == 0 {
 		return products, nil
 	}
-	err := r.db.Select("id", "slug", "locale").Where("id IN ? OR (product_type IN ? AND parent_id IN ?)", ids, []string{product.ProductTypeCarbonRim, product.ProductTypeBicycleTire, product.ProductTypeWheelset}, ids).Find(&products).Error
+	err := r.db.Select("id", "slug", "locale").Where("id IN ? OR (product_type IN ? AND parent_id IN ?)", ids, []string{product.ProductTypeCarbonRim, product.ProductTypeBicycleTire, product.ProductTypeWheelset, product.ProductTypeHub}, ids).Find(&products).Error
 	return products, err
 }
 
@@ -670,7 +670,10 @@ func (r *ProductRepository) Update(p *product.Product) error {
 		if err := tx.Model(&product.Product{}).Where("id = ?", p.ID).Updates(productUpdateColumns(p)).Error; err != nil {
 			return err
 		}
-		return synchronizeTranslatedSpokesProductSpecificationsInTransaction(tx, p)
+		if err := synchronizeTranslatedSpokesProductSpecificationsInTransaction(tx, p); err != nil {
+			return err
+		}
+		return synchronizeTranslatedHubSeriesAndSalesVariantFactsInTransaction(tx, p, false)
 	})
 }
 
@@ -874,7 +877,7 @@ func (r *ProductRepository) UpdateWithSpecValuesVariantsOptionValuesAndMedia(
 			}
 		}
 
-		return nil
+		return synchronizeTranslatedHubSeriesAndSalesVariantFactsInTransaction(tx, p, replaceVariants)
 	})
 }
 

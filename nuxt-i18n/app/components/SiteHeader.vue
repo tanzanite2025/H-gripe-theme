@@ -2653,14 +2653,15 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 .site-header-actions--mobile {
-	--site-header-action-height: 2.25rem;
+	--site-header-action-height: 2.75rem;
+	--site-header-action-icon-size: 1.5rem;
 	display: flex;
 	width: 100%;
 	max-width: 100%;
 	align-items: center;
 	justify-content: flex-end;
 	margin-left: 0;
-	gap: clamp(0.875rem, 4.5vw, 1.25rem) !important;
+	gap: clamp(0.75rem, 4vw, 1rem) !important;
 	box-sizing: border-box;
 	padding-inline-end: max(0.25rem, env(safe-area-inset-right));
 }
@@ -2816,7 +2817,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 
 .site-header-mobile-shop-slot {
 	min-width: 0;
-	gap: clamp(0.25rem, 2vw, 0.5rem);
+	gap: clamp(0.625rem, 3vw, 0.875rem);
 }
 
 .site-header-mobile-shop-trigger,
@@ -2836,6 +2837,13 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 		background-color 0.18s ease,
 		color 0.18s ease,
 		transform 0.18s ease;
+}
+
+.site-header-mobile-shop-trigger > .iconify,
+.site-header-mobile-guides-trigger > .iconify {
+	width: var(--site-header-action-icon-size, 1.5rem);
+	height: var(--site-header-action-icon-size, 1.5rem);
+	flex: 0 0 var(--site-header-action-icon-size, 1.5rem);
 }
 
 .site-header-mobile-shop-trigger:hover,
@@ -3341,6 +3349,8 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	}
 
 	.site-header-mobile-topbar {
+		--site-header-action-height: 2.75rem;
+		--site-header-action-icon-size: 1.5rem;
 		height: var(--tz-site-header-mobile-topbar-height);
 		min-height: var(--tz-site-header-mobile-topbar-height);
 		box-sizing: border-box;

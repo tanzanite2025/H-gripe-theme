@@ -34,7 +34,7 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 		}
 
 		registerAuthenticatedCoreRoutes(authenticated, nil, nil, nil, nil)
-		registerProductRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
+		registerProductRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerIntegrationRoutes(authenticated, nil, nil)
 		registerMediaAndPreflightRoutes(authenticated, nil, nil, nil, nil, nil)
 		registerCommerceRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil)

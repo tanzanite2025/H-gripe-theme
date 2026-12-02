@@ -122,6 +122,9 @@ func captureProductCatalogExternalDependencies(ctx context.Context, tx *sql.Tx, 
 		return nil, err
 	}
 	dependencies := map[string]productCatalogExternalDependency{}
+	if err := captureProductCatalogSalesVariantAxleStandardDependencies(ctx, tx, snapshot, dependencies); err != nil {
+		return nil, err
+	}
 	selectedParentValues := map[string]map[string]bool{}
 	for _, key := range keys {
 		table, selected := snapshot.Tables[key.Table]

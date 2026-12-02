@@ -25,6 +25,9 @@ func (s *ProductService) validateDedicatedHubCreation(input ProductCreateInput) 
 	if err := s.validateHubProductTypeAndSystemCategoryBinding(product.ProductTypeHub, input.ProductCategoryID); err != nil {
 		return err
 	}
+	if err := s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeHub, input.Variants, nil); err != nil {
+		return err
+	}
 	for index := range input.Variants {
 		if input.Variants[index].HubVariantSpecification != nil {
 			input.Variants[index].HubVariantSpecification.Normalize()
@@ -61,9 +64,6 @@ func (s *ProductService) validateDedicatedHubUpdate(existing *product.Product, i
 		input.HubSpecification.Normalize()
 		if err := product.ValidateHubSpecification(input.HubSpecification); err != nil {
 			return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
-		}
-		if existing.HubSpecification != nil && input.HubSpecification.SalesUnit != existing.HubSpecification.SalesUnit {
-			return fmt.Errorf("%w: hub sales_unit is product identity and cannot change after SKUs exist; create a separate product", ErrProductSpecInvalid)
 		}
 		if existing.ParentID != nil && !reflect.DeepEqual(input.HubSpecification, existing.HubSpecification) {
 			return fmt.Errorf("%w: edit shared hub engineering facts on the source-language product", ErrProductSpecInvalid)
@@ -103,11 +103,14 @@ func (s *ProductService) validateDedicatedHubUpdate(existing *product.Product, i
 		if variant.HubVariantSpecification != nil {
 			variant.HubVariantSpecification.Normalize()
 		}
-		if product.HubVariantSalesConfigurationIdentity(variant.HubVariantSpecification) != product.HubVariantSalesConfigurationIdentity(saved.HubVariantSpecification) {
+		if product.HubVariantMechanicalConfigurationWithoutAxleCodeSelectionIdentity(variant.HubVariantSpecification) != product.HubVariantMechanicalConfigurationWithoutAxleCodeSelectionIdentity(saved.HubVariantSpecification) {
 			return fmt.Errorf("%w: existing hub SKU mechanical configuration is immutable; add a new SKU and disable the old one", ErrProductVariantInvalid)
 		}
 		if existing.ParentID != nil && !reflect.DeepEqual(variant.HubVariantSpecification, saved.HubVariantSpecification) {
 			return fmt.Errorf("%w: edit shared hub SKU specifications on the source-language product", ErrProductVariantInvalid)
+		}
+		if existing.ParentID != nil && (strings.TrimSpace(variant.ManufacturerProductIdentifier) != saved.ManufacturerProductIdentifier || strings.TrimSpace(variant.StandardProductIdentifier) != saved.StandardProductIdentifier) {
+			return fmt.Errorf("%w: edit hub SKU identifiers on the source-language product", ErrProductVariantInvalid)
 		}
 	}
 	for id := range byID {
@@ -115,7 +118,7 @@ func (s *ProductService) validateDedicatedHubUpdate(existing *product.Product, i
 			return fmt.Errorf("%w: retain existing hub SKUs; disable unwanted rows instead of deleting them", ErrProductVariantInvalid)
 		}
 	}
-	return nil
+	return s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeHub, input.Variants, existing)
 }
 
 func (s *ProductService) rejectNewProductBindingToHubCategory(categoryID *uint) error {
@@ -208,6 +211,9 @@ func (s *ProductService) buildDedicatedHubProductVariants(specification *product
 		}
 		variant := built[0]
 		variant.HubVariantSpecification = input.HubVariantSpecification
+		if err := product.NormalizeAndValidateHubSalesVariantIdentifiers(&variant); err != nil {
+			return nil, fmt.Errorf("%w: %v", ErrProductVariantInvalid, err)
+		}
 		variant.IsDefault, variant.IsActive = input.IsDefault, isActive
 		variants = append(variants, variant)
 	}

@@ -11,6 +11,9 @@ import (
 // Product identifiers are carrier-independent catalog data. Never manufacture
 // an identifier from a SKU or copy the merchant identifier into the factory code.
 func normalizeAndValidateRequiredProductIdentifiers(record *product.Product) error {
+	if record.ProductType == product.ProductTypeHub && (strings.TrimSpace(record.ManufacturerProductIdentifier) != "" || strings.TrimSpace(record.StandardProductIdentifier) != "") {
+		return fmt.Errorf("%w: hub manufacturer and standard identifiers belong to individual SKUs", ErrProductCustomsInfoInvalid)
+	}
 	identifiersRequired := record.ProductType != product.ProductTypeSpoke || strings.TrimSpace(record.Status) != "inactive" || strings.TrimSpace(record.SKU) != ""
 	fields := []struct {
 		value    *string
@@ -18,7 +21,7 @@ func normalizeAndValidateRequiredProductIdentifiers(record *product.Product) err
 		required bool
 	}{
 		{&record.MerchantProductIdentifier, "商家产品识别码（MPID）", identifiersRequired},
-		{&record.ManufacturerProductIdentifier, "制造商产品识别码（NSPID）", identifiersRequired},
+		{&record.ManufacturerProductIdentifier, "制造商产品识别码（NSPID）", identifiersRequired && record.ProductType != product.ProductTypeHub},
 		{&record.StandardProductIdentifier, "国际标准商品编码（SPID）", false},
 	}
 	for _, field := range fields {

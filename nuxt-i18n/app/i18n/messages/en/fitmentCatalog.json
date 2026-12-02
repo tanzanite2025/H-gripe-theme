@@ -5,7 +5,6 @@
   "dialog": {
     "eyebrow": "Compatibility catalog",
     "title": "Find your frame or fork",
-    "description": "Search the independent compatibility catalog by brand, model, or year. Results include the hub specifications recorded for each entry.",
     "close": "Close",
     "tabListLabel": "Compatibility catalog sections"
   },
@@ -26,15 +25,15 @@
     "initial": "Enter a brand, model, or year to search the catalog.",
     "empty": "No matching records were found.",
     "unavailable": "Compatibility data is temporarily unavailable. Please try again.",
-    "noHubSpecifications": "No hub specifications have been recorded."
+    "noAxleInterfaceStandards": "No axle interface standards have been recorded."
   },
   "entry": {
     "series": "Series",
     "generation": "Generation",
     "market": "Market",
-    "hubSpecifications": "Hub specifications",
     "unknownYear": "Year not specified",
-    "allYears": "All years"
+    "allYears": "All years",
+    "axleInterfaceStandards": "Axle interface standards"
   },
   "pagination": {
     "label": "Compatibility results",
@@ -42,10 +41,9 @@
     "next": "Next page",
     "page": "Page {page} of {totalPages}"
   },
-  "hub": {
+  "axleInterface": {
     "position": "Position",
     "axleType": "Axle type",
-    "axleSpacing": "Axle spacing",
     "millimetres": "mm",
     "positions": {
       "front": "Front",
@@ -56,6 +54,7 @@
       "thruAxle": "Thru axle",
       "boltOn": "Bolt-on",
       "other": "Other"
-    }
+    },
+    "hubOverLocknutDimension": "Hub OLD"
   }
 }

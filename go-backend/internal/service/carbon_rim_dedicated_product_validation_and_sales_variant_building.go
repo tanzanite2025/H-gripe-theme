@@ -101,6 +101,19 @@ func (s *ProductService) buildProductVariantsForDedicatedType(kind string, templ
 	if kind == product.ProductTypeHub {
 		return s.buildDedicatedHubProductVariants(hubSpecification, inputs, currency)
 	}
+	if kind == product.ProductTypeWheelset {
+		variants, err := s.buildVariants(templateID, inputs, currency, options)
+		if err != nil {
+			return nil, err
+		}
+		for index := range variants {
+			if err := product.ValidateWheelsetVariantSpecification(inputs[index].WheelsetVariantSpecification); err != nil {
+				return nil, fmt.Errorf("%w: %v", ErrProductVariantInvalid, err)
+			}
+			variants[index].WheelsetVariantSpecification = inputs[index].WheelsetVariantSpecification
+		}
+		return variants, nil
+	}
 	if kind != product.ProductTypeCarbonRim {
 		return s.buildVariants(templateID, inputs, currency, options)
 	}

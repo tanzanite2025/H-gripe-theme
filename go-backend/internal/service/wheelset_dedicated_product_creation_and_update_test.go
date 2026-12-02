@@ -4,6 +4,7 @@ import (
 	"testing"
 
 	"commerce-platform/internal/domain/product"
+	"commerce-platform/internal/testfixtures"
 
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
@@ -38,7 +39,7 @@ func wheelsetProductServiceTestInput(wheelsetCategory product.ProductCategory) P
 		Status:   "active",
 		Currency: "USD",
 		Variants: []ProductVariantInput{{
-			SKU: "MIXED-DIAMETER-WHEELSET", PriceMinor: 25000, Stock: 2, IsDefault: true,
+			WheelsetVariantSpecification: testfixtures.NewVerifiedWheelsetSalesVariantAxleInterfaceSpecificationForProductTests(), SKU: "MIXED-DIAMETER-WHEELSET", PriceMinor: 25000, Stock: 2, IsDefault: true,
 		}},
 	}
 }

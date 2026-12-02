@@ -21,6 +21,9 @@ func (s *ProductService) validateDedicatedWheelsetCreation(input ProductCreateIn
 	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
 		return fmt.Errorf("%w: wheelset products use their dedicated product specification, not a generic template, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
 	}
+	if err := s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeWheelset, input.Variants, nil); err != nil {
+		return err
+	}
 	return s.validateWheelsetProductTypeAndSystemCategoryBinding(product.ProductTypeWheelset, input.ProductCategoryID)
 }
 
@@ -60,6 +63,9 @@ func (s *ProductService) validateDedicatedWheelsetUpdate(existing *product.Produ
 	}
 	if err := product.ValidateWheelsetSpecification(effectiveSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
+	}
+	if input.UpdateVariants {
+		return s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeWheelset, input.Variants, existing)
 	}
 	return nil
 }

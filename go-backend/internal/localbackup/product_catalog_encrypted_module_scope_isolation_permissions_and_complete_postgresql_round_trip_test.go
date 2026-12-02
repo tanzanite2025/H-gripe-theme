@@ -83,7 +83,7 @@ func TestProductCatalogPackagesRejectNoncanonicalPrimaryKeysThatCouldBypassShare
 	}
 }
 
-func uploadProductCatalogPackageForIntegrationTest(t *testing.T, manager *Manager, data []byte) *Task {
+func uploadProductCatalogPackageForIntegrationTest(t *testing.T, manager *Manager, data []byte, maximumDuration ...time.Duration) *Task {
 	t.Helper()
 	key, err := readProtectedCredential(manager.Configuration.AuthenticationKeyFile)
 	require.NoError(t, err)
@@ -118,7 +118,7 @@ func uploadProductCatalogPackageForIntegrationTest(t *testing.T, manager *Manage
 	}
 	invoke("POST", "/api/uploads/"+task.ID+"/commit", []byte(`{}`), nil)
 	invoke("POST", "/api/tasks/"+task.ID+"/verify", []byte(`{}`), nil)
-	return waitForIndependentRecoveryTask(t, manager, task.ID)
+	return waitForIndependentRecoveryTask(t, manager, task.ID, maximumDuration...)
 }
 
 func TestPostgreSQLProductCatalogModuleExportsActualImagesAndRestoresOnlyProductsInAnIsolatedClone(t *testing.T) {

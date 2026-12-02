@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "Katalog kompatibilitas",
       "title": "Cari frame atau fork Anda",
-      "description": "Cari di katalog kompatibilitas independen berdasarkan merek, model, atau tahun. Hasilnya mencakup spesifikasi hub yang dicatat untuk setiap entri.",
       "close": "Tutup",
       "tabListLabel": "Bagian katalog kompatibilitas"
     },
@@ -1081,15 +1080,15 @@
       "initial": "Masukkan merek, model, atau tahun untuk mencari di katalog.",
       "empty": "Tidak ada catatan yang cocok.",
       "unavailable": "Data kompatibilitas sedang tidak tersedia. Silakan coba lagi.",
-      "noHubSpecifications": "Belum ada spesifikasi hub yang dicatat."
+      "noAxleInterfaceStandards": "Belum ada standar antarmuka as roda yang tercatat."
     },
     "entry": {
       "series": "Seri",
       "generation": "Generasi",
       "market": "Pasar",
-      "hubSpecifications": "Spesifikasi hub",
       "unknownYear": "Tahun tidak ditentukan",
-      "allYears": "Semua tahun"
+      "allYears": "Semua tahun",
+      "axleInterfaceStandards": "Standar antarmuka as roda"
     },
     "pagination": {
       "label": "Hasil kompatibilitas",
@@ -1097,10 +1096,9 @@
       "next": "Halaman berikutnya",
       "page": "Halaman {page} dari {totalPages}"
     },
-    "hub": {
+    "axleInterface": {
       "position": "Posisi",
       "axleType": "Jenis as",
-      "axleSpacing": "Jarak as",
       "millimetres": "mm",
       "positions": {
         "front": "Depan",
@@ -1111,7 +1109,8 @@
         "thruAxle": "Thru axle",
         "boltOn": "Bolt-on",
         "other": "Lainnya"
-      }
+      },
+      "hubOverLocknutDimension": "Jarak as"
     }
   },
   "footer": {

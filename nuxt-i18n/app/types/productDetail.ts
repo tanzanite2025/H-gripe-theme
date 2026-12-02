@@ -112,7 +112,6 @@ export interface WheelsetWheelProductSpecification {
   rim_internal_width_mm?: number | null
   rim_external_width_mm?: number | null
   hub_interface?: string
-  axle_standard?: string
   freehub_body?: string
   spoke_type?: string
   weight_g?: number | null
@@ -183,25 +182,19 @@ export interface HubSpokeFlangeGeometry {
   right_flange_pcd_mm: number
 }
 
-export interface HubProductPositionFacts {
+export interface HubVariantPositionFacts {
   material?: string
   bearing_type?: string
   spoke_flange_geometry?: HubSpokeFlangeGeometry
 }
 
 export interface HubProductSpecification {
-  schema_version: 1
-  sales_unit: 'front_hub' | 'rear_hub' | 'hubset'
-  model: string
-  riding_uses: string[]
-  front_hub?: HubProductPositionFacts
-  rear_hub?: HubProductPositionFacts
+  schema_version: 2
+  series_name: string
 }
 
-export interface HubVariantPositionConfiguration {
-  axle_type: 'quick_release' | 'thru_axle' | 'bolt_on' | 'other'
-  axle_standard: string
-  axle_spacing_mm: number
+export interface HubVariantPositionConfiguration extends HubVariantPositionFacts {
+  axle_interface_standard_codes: string[]
   brake_interface: '6_bolt' | 'center_lock' | 'rim_brake' | 'no_disc_mount' | 'other'
   spoke_hole_count: number
   spoke_hole_distribution?: 'uniform' | 'paired' | '2-to-1' | 'g3' | 'other'
@@ -213,11 +206,35 @@ export interface HubVariantPositionConfiguration {
 }
 
 export interface HubVariantSpecification {
+  schema_version: 3
+  sales_unit: 'front_hub' | 'rear_hub' | 'hubset'
+  model: string
+  riding_uses: string[]
   front_hub?: HubVariantPositionConfiguration
   rear_hub?: HubVariantPositionConfiguration
 }
 
+export interface BicycleAxleInterfaceStandardReference {
+  standard_code: string
+  display_name: string
+  position: 'front' | 'rear'
+  axle_type: 'quick_release' | 'thru_axle' | 'bolt_on' | 'other'
+  hub_over_locknut_dimension_mm: number
+  dropout_interface_diameter_mm: number | null
+  lifecycle_status: 'draft' | 'active' | 'retired' | 'withdrawn'
+}
+
+export interface WheelsetVariantSpecification {
+  schema_version: 2
+  front_wheel: { axle_interface_standard_codes: string[] }
+  rear_wheel: { axle_interface_standard_codes: string[] }
+}
+
 export interface ProductVariant {
+  manufacturer_product_identifier?: string
+  standard_product_identifier?: string
+  wheelset_variant_specification?: WheelsetVariantSpecification
+  axle_interface_standards?: BicycleAxleInterfaceStandardReference[]
   carbon_rim_specification?: CarbonRimVariantSpecification
   hub_variant_specification?: HubVariantSpecification
   id: number

@@ -5,7 +5,6 @@
   "dialog": {
     "eyebrow": "Compatibiliteitscatalogus",
     "title": "Zoek je frame of vork",
-    "description": "Zoek in de onafhankelijke compatibiliteitscatalogus op merk, model of jaar. De resultaten bevatten de geregistreerde naafspecificaties voor elk item.",
     "close": "Sluiten",
     "tabListLabel": "Onderdelen van de compatibiliteitscatalogus"
   },
@@ -26,15 +25,15 @@
     "initial": "Voer een merk, model of jaar in om de catalogus te doorzoeken.",
     "empty": "Geen overeenkomende items gevonden.",
     "unavailable": "Compatibiliteitsgegevens zijn tijdelijk niet beschikbaar. Probeer het opnieuw.",
-    "noHubSpecifications": "Er zijn geen naafspecificaties geregistreerd."
+    "noAxleInterfaceStandards": "Er zijn geen asinterfacestandaarden geregistreerd."
   },
   "entry": {
     "series": "Serie",
     "generation": "Generatie",
     "market": "Markt",
-    "hubSpecifications": "Naafspecificaties",
     "unknownYear": "Jaar niet opgegeven",
-    "allYears": "Alle jaren"
+    "allYears": "Alle jaren",
+    "axleInterfaceStandards": "Asinterfacestandaarden"
   },
   "pagination": {
     "label": "Compatibiliteitsresultaten",
@@ -42,10 +41,9 @@
     "next": "Volgende pagina",
     "page": "Pagina {page} van {totalPages}"
   },
-  "hub": {
+  "axleInterface": {
     "position": "Positie",
     "axleType": "Astype",
-    "axleSpacing": "Asafstand",
     "millimetres": "mm",
     "positions": {
       "front": "Voor",
@@ -56,6 +54,7 @@
       "thruAxle": "Steekas",
       "boltOn": "Boutbevestiging",
       "other": "Andere"
-    }
+    },
+    "hubOverLocknutDimension": "Asafstand"
   }
 }

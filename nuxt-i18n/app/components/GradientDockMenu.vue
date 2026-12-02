@@ -8,6 +8,7 @@
     <div
       id="storefront-dock-actions"
       class="dock-surface mx-auto w-full md:max-w-[500px] rounded-none px-1 py-2.5 md:px-4 md:py-3 items-center"
+      :class="{ 'dock-surface--desktop-navigation': !isStorefrontHeaderUsingMobileNavigation }"
       role="group"
       :aria-label="$t('dockMenu.menu')"
     >
@@ -24,6 +25,7 @@
 
       <!-- 2. Tools -->
       <button
+        v-if="isStorefrontHeaderUsingMobileNavigation"
         :class="[
           'dock-icon-button h-11 md:h-12',
           isToolsMegaMenuOpen ? 'text-[#059669]' : 'tz-text-secondary hover:tz-text-primary'
@@ -121,12 +123,13 @@
 
 <script setup lang="ts">
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
-import { useI18n } from '#imports'
+import { useI18n, useRequestHeaders, useState } from '#imports'
 import GradientDockMenuShell from '~/components/GradientDockMenuShell.vue'
 import { usePrimaryMegaNavState } from '~/composables/usePrimaryMegaNavState'
 import { useSidePanelState } from '~/composables/useSidePanelState'
 import { useQuickBuyOpenRequestState } from '~/composables/useQuickBuyOpenRequestState'
 import { useWheelsetSelectionAssistantModalState } from '~/composables/useWheelsetSelectionAssistantModalState'
+import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
 import {
   dispatchSiteHeaderMegaNavigationToggleEvent,
   dispatchSiteHeaderMegaNavigationWarmEvent,
@@ -140,6 +143,12 @@ const { openRequestCount, requestOpen: requestQuickBuyOpen } = useQuickBuyOpenRe
 const { openLeft } = useSidePanelState()
 const { isOpen: isWheelsetSelectionAssistantOpen } = useWheelsetSelectionAssistantModalState()
 const { t: $t } = useI18n()
+// Share the header layout state so compact desktop windows and mobile devices
+// keep their Tools entry whenever the full desktop navigation is unavailable.
+const isStorefrontHeaderUsingMobileNavigation = useState(
+  'site-header-is-mobile-viewport',
+  () => isStorefrontMobileUserAgent(useRequestHeaders(['user-agent'])['user-agent']),
+)
 const { isPrimaryMegaNavSectionActive } = usePrimaryMegaNavState()
 const isToolsMegaMenuOpen = isPrimaryMegaNavSectionActive('tools')
 const toolsDockButtonLabel = computed(() => String($t('toolsNavigation.label', 'Tools')))
@@ -285,6 +294,10 @@ onBeforeUnmount(() => {
   grid-template-columns: repeat(3, minmax(3rem, 1fr)) minmax(9.25rem, 1.85fr);
   column-gap: 0.25rem;
   max-width: min(100%, 500px);
+}
+
+.dock-surface--desktop-navigation {
+  grid-template-columns: repeat(2, minmax(3rem, 1fr)) minmax(9.25rem, 1.85fr);
 }
 
 .dock-mobile-toggle {

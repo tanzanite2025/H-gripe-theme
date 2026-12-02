@@ -82,6 +82,9 @@ func (r *WheelsetFitQuestionnaireRepository) PublishVersionIfValid(versionID uin
 				return err
 			}
 		}
+		if err := NewWheelsetFitQuestionnaireRepository(tx).ValidateQuestionnaireAxleCatalogReferences(&version); err != nil {
+			return err
+		}
 		if err := tx.Model(&wheelsetfit.Version{}).
 			Where("questionnaire_id = ? AND id <> ? AND status = ?", version.QuestionnaireID, version.ID, wheelsetfit.VersionStatusPublished).
 			Update("status", wheelsetfit.VersionStatusArchived).Error; err != nil {

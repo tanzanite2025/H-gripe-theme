@@ -1,3 +1,4 @@
+import { validateWheelsetSalesVariantAxleInterfaceSelections } from './salesVariantSharedAxleInterfaceCatalogFormValuesAndValidation'
 import { isValidProductRidingUseSelection } from './productRidingUseSelectionValidation'
 
 export interface WheelsetProductWheelSpecificationForm {
@@ -13,7 +14,6 @@ export interface WheelsetProductWheelSpecificationForm {
   rim_internal_width_mm: number | string | null
   rim_external_width_mm: number | string | null
   hub_interface: string
-  axle_standard: string
   freehub_body: string
   spoke_type: string
   weight_g: number | string | null
@@ -42,7 +42,6 @@ const createEmptyWheelSpecificationForm = (): WheelsetProductWheelSpecificationF
   rim_internal_width_mm: '',
   rim_external_width_mm: '',
   hub_interface: '',
-  axle_standard: '',
   freehub_body: '',
   spoke_type: '',
   weight_g: '',
@@ -89,7 +88,6 @@ const normalizeWheelsetWheelSpecificationForSubmission = (specification: Wheelse
     rim_internal_width_mm: optionalNumber(specification.rim_internal_width_mm),
     rim_external_width_mm: optionalNumber(specification.rim_external_width_mm),
     hub_interface: optionalText(specification.hub_interface),
-    axle_standard: optionalText(specification.axle_standard),
     freehub_body: optionalText(specification.freehub_body),
     spoke_type: optionalText(specification.spoke_type),
     weight_g: optionalNumber(specification.weight_g),
@@ -179,7 +177,6 @@ const validateWheelsetWheel = (
     ['rim_profile', `${positionLabel}胎圈结构`, 80],
     ['tire_system', `${positionLabel}轮胎系统`, 80],
     ['hub_interface', `${positionLabel}花鼓接口`, 120],
-    ['axle_standard', `${positionLabel}轴规格`, 120],
     ['freehub_body', `${positionLabel}塔基`, 120],
     ['spoke_type', `${positionLabel}辐条类型`, 120],
   ]
@@ -201,5 +198,7 @@ export const validateWheelsetDedicatedProductSubmission = (payload: Record<strin
   validateOptionalPositiveNumber(specification.max_system_weight_kg, '最大系统重量', errors)
   validateTextList(specification.certifications, '认证', 160, errors)
 
-  return errors.length ? { wheelset_specification: errors[0] } : {}
+  if (errors.length) return { wheelset_specification: errors[0] }
+  const variantError = Array.isArray(payload.variants) ? validateWheelsetSalesVariantAxleInterfaceSelections(payload.variants) : ''
+  return variantError ? { variants: variantError } : {}
 }

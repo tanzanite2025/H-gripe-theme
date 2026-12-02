@@ -2,149 +2,133 @@ package product
 
 import (
 	"encoding/json"
+	"math"
+	"strings"
 	"testing"
+
+	"github.com/stretchr/testify/require"
 )
 
-func validFrontHubSpecification() *HubSpecification {
-	return &HubSpecification{
-		SchemaVersion: 1,
-		SalesUnit:     HubSalesUnitFrontHub,
-		Model:         "  Dynamo H1  ",
-		RidingUses:    []string{"road", "gravel"},
-		FrontHub:      &HubProductPositionFacts{Material: "  aluminum  ", BearingType: "  sealed cartridge  "},
-	}
+func validHubSeriesSpecificationForIndependentSalesVariantTest() *HubSpecification {
+	return &HubSpecification{SchemaVersion: 2, SeriesName: " Example Series "}
 }
 
-func validFrontHubVariantSpecification() *HubVariantSpecification {
-	return &HubVariantSpecification{
-		FrontHub: &HubVariantPositionConfiguration{
-			AxleType:            " THRU_AXLE ",
-			AxleStandard:        " 12x100 mm ",
-			AxleSpacingMM:       100,
-			BrakeInterface:      " CENTER_LOCK ",
-			SpokeHoleCount:      24,
-			SpokeHeadStyle:      " J_BEND ",
-			SpokeHoleDiameterMM: hubMeasurementPointer(2.6),
-			WeightG:             hubMeasurementPointer(140),
+func validHubSalesVariantSpecificationForPositionTest(unit HubSalesUnit) *HubVariantSpecification {
+	spec := &HubVariantSpecification{SchemaVersion: 3, SalesUnit: unit, Model: " Example Model ", RidingUses: []string{"road", "gravel"}}
+	if requiresFrontHub(unit) {
+		spec.FrontHub = &HubVariantPositionConfiguration{AxleInterfaceStandardCodes: []string{"front_ta_12x100"}, BrakeInterface: "center_lock", SpokeHoleCount: 24, SpokeHeadStyle: "j_bend", Material: " aluminum ", BearingType: " sealed cartridge "}
+	}
+	if requiresRearHub(unit) {
+		spec.RearHub = &HubVariantPositionConfiguration{AxleInterfaceStandardCodes: []string{"rear_ta_12x142"}, BrakeInterface: "center_lock", SpokeHoleCount: 24, SpokeHeadStyle: "j_bend", DriveInterface: "freehub", FreehubBody: "Shimano HG road"}
+	}
+	return spec
+}
+
+func hubMeasurementPointer(value float64) *float64 { return &value }
+
+func TestHubSeriesAndSalesVariantSpecificationsAllowMixedFrontRearAndHubset(t *testing.T) {
+	series := validHubSeriesSpecificationForIndependentSalesVariantTest()
+	series.Normalize()
+	require.NoError(t, ValidateHubSpecification(series))
+	require.Equal(t, "Example Series", series.SeriesName)
+	for _, unit := range []HubSalesUnit{HubSalesUnitFrontHub, HubSalesUnitRearHub, HubSalesUnitHubset} {
+		spec := validHubSalesVariantSpecificationForPositionTest(unit)
+		spec.Normalize()
+		require.NoError(t, ValidateHubVariantSpecification(series, spec))
+		require.Equal(t, "Example Model", spec.Model)
+		if spec.FrontHub != nil {
+			require.Equal(t, "aluminum", spec.FrontHub.Material)
+		}
+	}
+	encoded, err := json.Marshal(series)
+	require.NoError(t, err)
+	require.JSONEq(t, `{"schema_version":2,"series_name":"Example Series"}`, string(encoded))
+}
+
+func TestHubIndependentSalesVariantRejectsInvalidVersionsPositionsAndRequiredFacts(t *testing.T) {
+	series := validHubSeriesSpecificationForIndependentSalesVariantTest()
+	for name, mutate := range map[string]func(*HubVariantSpecification){
+		"legacy version":    func(spec *HubVariantSpecification) { spec.SchemaVersion = 2 },
+		"missing selection": func(spec *HubVariantSpecification) { spec.SalesUnit = "" },
+		"unknown selection": func(spec *HubVariantSpecification) { spec.SalesUnit = "pair" },
+		"missing model":     func(spec *HubVariantSpecification) { spec.Model = " " },
+		"oversized model":   func(spec *HubVariantSpecification) { spec.Model = strings.Repeat("中", 54) },
+		"missing uses":      func(spec *HubVariantSpecification) { spec.RidingUses = nil },
+		"duplicate uses":    func(spec *HubVariantSpecification) { spec.RidingUses = []string{"road", "road"} },
+		"unknown uses":      func(spec *HubVariantSpecification) { spec.RidingUses = []string{"unknown"} },
+		"missing front":     func(spec *HubVariantSpecification) { spec.FrontHub = nil },
+		"unexpected rear": func(spec *HubVariantSpecification) {
+			spec.RearHub = validHubSalesVariantSpecificationForPositionTest(HubSalesUnitRearHub).RearHub
 		},
-	}
-}
-
-func hubMeasurementPointer(value float64) *float64 {
-	return &value
-}
-
-func TestValidateHubSpecificationRequiresRidingUseAndSalesUnitPositions(t *testing.T) {
-	specification := validFrontHubSpecification()
-	specification.Normalize()
-	if err := ValidateHubSpecification(specification); err != nil {
-		t.Fatalf("valid front hub specification was rejected: %v", err)
-	}
-	if specification.Model != "Dynamo H1" || specification.FrontHub.Material != "aluminum" {
-		t.Fatalf("Normalize did not trim hub text: %#v", specification)
-	}
-
-	tests := []struct {
-		name   string
-		mutate func(*HubSpecification)
-	}{
-		{"missing front facts", func(spec *HubSpecification) { spec.FrontHub = nil }},
-		{"unexpected rear facts", func(spec *HubSpecification) { spec.RearHub = &HubProductPositionFacts{} }},
-		{"missing riding uses", func(spec *HubSpecification) { spec.RidingUses = nil }},
-		{"unknown riding use", func(spec *HubSpecification) { spec.RidingUses = []string{"road", "commuting-ish"} }},
-		{"duplicate riding use", func(spec *HubSpecification) { spec.RidingUses = []string{"road", "road"} }},
-		{"unknown sales unit", func(spec *HubSpecification) { spec.SalesUnit = "pair" }},
-	}
-	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T) {
-			invalid := validFrontHubSpecification()
-			test.mutate(invalid)
-			if err := ValidateHubSpecification(invalid); err == nil {
-				t.Fatal("invalid hub specification was accepted")
-			}
+		"rear fields on front": func(spec *HubVariantSpecification) { spec.FrontHub.DriveInterface = "freehub" },
+		"invalid hole count":   func(spec *HubVariantSpecification) { spec.FrontHub.SpokeHoleCount = 129 },
+		"unknown brake":        func(spec *HubVariantSpecification) { spec.FrontHub.BrakeInterface = "six_bolt" },
+		"unknown spoke style":  func(spec *HubVariantSpecification) { spec.FrontHub.SpokeHeadStyle = "straight" },
+		"duplicate axle codes": func(spec *HubVariantSpecification) {
+			spec.FrontHub.AxleInterfaceStandardCodes = []string{"front_ta_12x100", "front_ta_12x100"}
+		},
+		"zero weight":     func(spec *HubVariantSpecification) { spec.FrontHub.WeightG = hubMeasurementPointer(0) },
+		"infinite weight": func(spec *HubVariantSpecification) { spec.FrontHub.WeightG = hubMeasurementPointer(math.Inf(1)) },
+		"nan hole diameter": func(spec *HubVariantSpecification) {
+			spec.FrontHub.SpokeHoleDiameterMM = hubMeasurementPointer(math.NaN())
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			spec := validHubSalesVariantSpecificationForPositionTest(HubSalesUnitFrontHub)
+			mutate(spec)
+			spec.Normalize()
+			require.Error(t, ValidateHubVariantSpecification(series, spec))
 		})
 	}
+	for _, invalid := range []*HubSpecification{nil, {SchemaVersion: 1, SeriesName: "Series"}, {SchemaVersion: 2}, {SchemaVersion: 2, SeriesName: strings.Repeat("中", 54)}} {
+		require.Error(t, ValidateHubSpecification(invalid))
+	}
+	rear := validHubSalesVariantSpecificationForPositionTest(HubSalesUnitRearHub)
+	rear.RearHub.FreehubBody = ""
+	require.Error(t, ValidateHubVariantSpecification(series, rear))
+	rear.RearHub.DriveInterface = "fixed"
+	require.NoError(t, ValidateHubVariantSpecification(series, rear))
+	rear.RearHub.FreehubBody = "HG"
+	require.Error(t, ValidateHubVariantSpecification(series, rear))
+	set := validHubSalesVariantSpecificationForPositionTest(HubSalesUnitHubset)
+	set.RearHub = nil
+	require.Error(t, ValidateHubVariantSpecification(series, set))
 }
 
-func TestValidateHubSpecificationRequiresCompleteOptionalFlangeGeometry(t *testing.T) {
-	specification := validFrontHubSpecification()
-	specification.FrontHub.SpokeFlangeGeometry = &HubSpokeFlangeGeometry{
-		LeftFlangeDistanceFromCenterMM: hubMeasurementPointer(32),
-	}
-	if err := ValidateHubSpecification(specification); err == nil {
-		t.Fatal("partial spoke flange geometry was accepted")
-	}
-
-	specification.FrontHub.SpokeFlangeGeometry = &HubSpokeFlangeGeometry{
-		LeftFlangeDistanceFromCenterMM:  hubMeasurementPointer(32),
-		RightFlangeDistanceFromCenterMM: hubMeasurementPointer(34),
-		LeftFlangePCDMM:                 hubMeasurementPointer(40),
-		RightFlangePCDMM:                hubMeasurementPointer(44),
-	}
-	if err := ValidateHubSpecification(specification); err != nil {
-		t.Fatalf("complete flange geometry was rejected: %v", err)
-	}
+func TestHubSalesVariantOptionalFlangeGeometryBelongsToEachPositionAndRequiresCompleteMeasurements(t *testing.T) {
+	series := validHubSeriesSpecificationForIndependentSalesVariantTest()
+	spec := validHubSalesVariantSpecificationForPositionTest(HubSalesUnitFrontHub)
+	spec.FrontHub.SpokeFlangeGeometry = &HubSpokeFlangeGeometry{LeftFlangeDistanceFromCenterMM: hubMeasurementPointer(32)}
+	require.Error(t, ValidateHubVariantSpecification(series, spec))
+	spec.FrontHub.SpokeFlangeGeometry = &HubSpokeFlangeGeometry{LeftFlangeDistanceFromCenterMM: hubMeasurementPointer(32), RightFlangeDistanceFromCenterMM: hubMeasurementPointer(34), LeftFlangePCDMM: hubMeasurementPointer(40), RightFlangePCDMM: hubMeasurementPointer(44)}
+	require.NoError(t, ValidateHubVariantSpecification(series, spec))
+	spec.FrontHub.SpokeFlangeGeometry.LeftFlangePCDMM = hubMeasurementPointer(151)
+	require.Error(t, ValidateHubVariantSpecification(series, spec))
 }
 
-func TestValidateHubVariantSpecificationEnforcesPositionAndRearDriveRules(t *testing.T) {
-	productSpecification := validFrontHubSpecification()
-	variantSpecification := validFrontHubVariantSpecification()
-	variantSpecification.Normalize()
-	if err := ValidateHubVariantSpecification(productSpecification, variantSpecification); err != nil {
-		t.Fatalf("valid front hub SKU specification was rejected: %v", err)
+func TestHubDedicatedSpecificationsRejectRemovedProductFieldsUnknownNestedFieldsAndNullPositions(t *testing.T) {
+	for _, field := range []string{`"sales_unit":"front_hub"`, `"model":"H1"`, `"riding_uses":["road"]`, `"front_hub":{}`, `"rear_hub":{}`} {
+		var series HubSpecification
+		require.Error(t, json.Unmarshal([]byte(`{"schema_version":2,"series_name":"Series",`+field+`}`), &series))
 	}
-	configuration := variantSpecification.FrontHub
-	if configuration.AxleType != "thru_axle" || configuration.BrakeInterface != "center_lock" || configuration.SpokeHeadStyle != "j_bend" {
-		t.Fatalf("Normalize did not normalize supported enum keys: %#v", configuration)
-	}
-
-	productSpecification.SalesUnit = HubSalesUnitRearHub
-	productSpecification.FrontHub = nil
-	productSpecification.RearHub = &HubProductPositionFacts{}
-	rearConfiguration := &HubVariantPositionConfiguration{
-		AxleType:       "thru_axle",
-		AxleStandard:   "12x142 mm",
-		AxleSpacingMM:  142,
-		BrakeInterface: "6_bolt",
-		SpokeHoleCount: 24,
-		SpokeHeadStyle: "straight_pull",
-		DriveInterface: "freehub",
-		FreehubBody:    "Shimano HG road",
-	}
-	if err := ValidateHubVariantSpecification(productSpecification, &HubVariantSpecification{RearHub: rearConfiguration}); err != nil {
-		t.Fatalf("valid rear hub SKU specification was rejected: %v", err)
-	}
-
-	tests := []struct {
-		name   string
-		mutate func(*HubVariantPositionConfiguration)
-	}{
-		{"freehub requires body", func(configuration *HubVariantPositionConfiguration) { configuration.FreehubBody = "" }},
-		{"non-freehub cannot have body", func(configuration *HubVariantPositionConfiguration) { configuration.DriveInterface = "freewheel" }},
-		{"unknown axle type", func(configuration *HubVariantPositionConfiguration) { configuration.AxleType = "boost" }},
-		{"unknown brake interface", func(configuration *HubVariantPositionConfiguration) { configuration.BrakeInterface = "six_bolt" }},
-		{"unknown spoke style", func(configuration *HubVariantPositionConfiguration) { configuration.SpokeHeadStyle = "straight" }},
-		{"unsupported spacing", func(configuration *HubVariantPositionConfiguration) { configuration.AxleSpacingMM = 251 }},
-	}
-	for _, test := range tests {
-		t.Run(test.name, func(t *testing.T) {
-			invalid := *rearConfiguration
-			test.mutate(&invalid)
-			if err := ValidateHubVariantSpecification(productSpecification, &HubVariantSpecification{RearHub: &invalid}); err == nil {
-				t.Fatal("invalid rear hub SKU specification was accepted")
-			}
-		})
+	for _, raw := range []string{
+		`{"schema_version":3,"front_hub":{"unexpected":true}}`,
+		`{"schema_version":3,"front_hub":{"spoke_flange_geometry":{"left_flange_pcd_mm":40,"unexpected":1}}}`,
+		`{"schema_version":3,"rear_hub":null}`,
+	} {
+		var spec HubVariantSpecification
+		require.Error(t, json.Unmarshal([]byte(raw), &spec))
 	}
 }
 
-func TestHubDedicatedSpecificationsRejectUnknownFields(t *testing.T) {
-	var productSpecification HubSpecification
-	if err := json.Unmarshal([]byte(`{"schema_version":1,"sales_unit":"front_hub","model":"H1","riding_uses":["road"],"front_hub":{"unknown_engineering_field":"value"}}`), &productSpecification); err == nil {
-		t.Fatal("unknown product-level hub field was accepted")
-	}
-
-	var variantSpecification HubVariantSpecification
-	if err := json.Unmarshal([]byte(`{"front_hub":{"axle_type":"thru_axle","unexpected":true}}`), &variantSpecification); err == nil {
-		t.Fatal("unknown SKU-level hub field was accepted")
-	}
+func TestHubSalesVariantMechanicalIdentityDistinguishesPositionAndIgnoresCorrectableLabelsUsesAndWeight(t *testing.T) {
+	spec := validHubSalesVariantSpecificationForPositionTest(HubSalesUnitFrontHub)
+	identity := HubVariantSalesConfigurationIdentity(spec)
+	spec.Model = "Corrected model spelling"
+	spec.RidingUses = []string{"touring-bikepacking"}
+	spec.FrontHub.WeightG = hubMeasurementPointer(140)
+	require.Equal(t, identity, HubVariantSalesConfigurationIdentity(spec))
+	spec.FrontHub.SpokeHoleCount = 28
+	require.NotEqual(t, identity, HubVariantSalesConfigurationIdentity(spec))
+	require.NotEqual(t, identity, HubVariantSalesConfigurationIdentity(validHubSalesVariantSpecificationForPositionTest(HubSalesUnitRearHub)))
 }

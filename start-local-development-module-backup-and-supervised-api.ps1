@@ -136,6 +136,15 @@ if ($LASTEXITCODE -ne 0) { throw 'PostgreSQL restore tools are unavailable.' }
 
 $env:LOCAL_DEVELOPMENT_BACKUP_CONFIGURATION_PATH = $configurationPath
 $env:LOCAL_DEVELOPMENT_BACKUP_STATIC_ASSETS_DIRECTORY = Join-Path $repositoryDirectory 'nuxt-i18n/public'
+$localPortConfigurationPath = Join-Path $repositoryDirectory 'nuxt-i18n/config/local-development-port-configuration.json'
+$localPortConfiguration = Get-Content -LiteralPath $localPortConfigurationPath -Raw -Encoding UTF8 | ConvertFrom-Json
+$localStorefrontPort = [int]$localPortConfiguration.storefront
+if ($localStorefrontPort -lt 1 -or $localStorefrontPort -gt 65535) { throw 'The shared local development storefront port is invalid.' }
+# Uploaded media uses the same fixed storefront origin as the running Nuxt app.
+# Persist this explicit loopback origin alongside earlier local media origins.
+$localMediaOrigins = @($env:LOCAL_BACKUP_REVIEWED_HISTORICAL_MEDIA_ORIGINS -split ',' | Where-Object { ![string]::IsNullOrWhiteSpace($_) })
+$localMediaOrigins += "http://localhost:$localStorefrontPort"
+$env:LOCAL_BACKUP_REVIEWED_HISTORICAL_MEDIA_ORIGINS = ($localMediaOrigins | Select-Object -Unique) -join ','
 $env:LOCAL_BACKUP_MAINTENANCE_DIRECTORY = ''
 Push-Location $backendDirectory
 try { & $apiExecutable prepare-local-development-backup } finally { Pop-Location }

@@ -8,6 +8,7 @@ import (
 	wheelsetfit "commerce-platform/internal/domain/wheelsetfit"
 	"commerce-platform/internal/pkg/locales"
 	"commerce-platform/internal/repository"
+	"commerce-platform/internal/testfixtures"
 
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/assert"
@@ -114,7 +115,7 @@ func TestWheelsetFitQuestionnaireCreatesDraftByDeepCopyingPublishedVersion(t *te
 				AnswerValue:          "12x148",
 				SortOrder:            10,
 				IsEnabled:            true,
-				ProductFilterEffects: datatypes.JSON([]byte(`{"spec_filters":{"rear_axle":["12x148"]}}`)),
+				ProductFilterEffects: datatypes.JSON([]byte(`{"spec_filters":{"rear_axle":["rear_ta_12x148"]}}`)),
 				SourceRevision:       3,
 				Translations: []wheelsetfit.OptionTranslation{
 					{Locale: "zh_cn", Label: "148 Boost", SourceRevision: 3, TranslatedRevision: 3},
@@ -432,7 +433,7 @@ func TestWheelsetFitQuestionnaireRejectsFilteredOrNonUnknownUnknownOptions(t *te
 			name:                "hard product filter",
 			answerValue:         "unknown",
 			isUnknown:           true,
-			productFilterEffect: `{"spec_filters":{"rear_axle":["12x148"]}}`,
+			productFilterEffect: `{"spec_filters":{"rear_axle":["rear_ta_12x148"]}}`,
 			issueCode:           "unknown_option_has_product_filters",
 		},
 	} {
@@ -495,6 +496,7 @@ func newWheelsetFitQuestionnaireTestService(t *testing.T) (*gorm.DB, *WheelsetFi
 		&wheelsetfit.QuestionTranslation{},
 		&wheelsetfit.OptionTranslation{},
 	))
+	testfixtures.SeedVerifiedBicycleAxleInterfaceStandardCatalogForProductTests(t, db)
 	repo := repository.NewWheelsetFitQuestionnaireRepository(db)
 	return db, NewWheelsetFitQuestionnaireService(repo), repo
 }
@@ -528,7 +530,7 @@ func wheelsetFitQuestionInput(id uint, translations []WheelsetFitQuestionTransla
 				AnswerValue:          "12x148",
 				SortOrder:            10,
 				IsEnabled:            true,
-				ProductFilterEffects: datatypes.JSON([]byte(`{"spec_filters":{"rear_axle":["12x148"]}}`)),
+				ProductFilterEffects: datatypes.JSON([]byte(`{"spec_filters":{"rear_axle":["rear_ta_12x148"]}}`)),
 				Translations:         optionTranslations,
 			},
 		},

@@ -91,6 +91,8 @@
           <AdminFormSection id="wheelset-sales-variants" title="销售选项" description="产品级技术规格保存在上方独立字段；本区维护实际销售编码、价格、履约重量、物流模板和库存。">
             <div class="min-w-0 rounded-md border">
               <ProductVariantEditor
+                dedicated-wheelset
+                :engineering-facts-locked="Boolean(form.parent_id)"
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
                 :shipping-templates="shippingTemplates"

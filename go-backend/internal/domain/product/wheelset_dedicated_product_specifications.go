@@ -21,6 +21,7 @@ const (
 )
 
 type WheelsetSpecificationFilterDefinition struct {
+	SalesVariantAxlePosition string
 	Slug                     string
 	Name                     string
 	FieldType                string
@@ -55,18 +56,18 @@ func WheelsetProductLevelSpecificationFilterDefinitions() []WheelsetSpecificatio
 			JSONPaths:    [][]string{{"rear_wheel", "wheel_size"}},
 		},
 		{
-			Slug:         WheelsetFilterKeyFrontAxle,
-			Name:         "Front axle",
-			FieldType:    "select",
-			Presentation: "select",
-			JSONPaths:    [][]string{{"front_wheel", "axle_standard"}},
+			Slug:                     WheelsetFilterKeyFrontAxle,
+			Name:                     "Front axle",
+			FieldType:                "select",
+			Presentation:             "select",
+			SalesVariantAxlePosition: "front",
 		},
 		{
-			Slug:         WheelsetFilterKeyRearAxle,
-			Name:         "Rear axle",
-			FieldType:    "select",
-			Presentation: "select",
-			JSONPaths:    [][]string{{"rear_wheel", "axle_standard"}},
+			Slug:                     WheelsetFilterKeyRearAxle,
+			Name:                     "Rear axle",
+			FieldType:                "select",
+			Presentation:             "select",
+			SalesVariantAxlePosition: "rear",
 		},
 		{
 			Slug:                     WheelsetFilterKeyBrakeMount,
@@ -109,7 +110,7 @@ type WheelsetProductWheelSpecification struct {
 	RimInternalWidthMM *float64 `json:"rim_internal_width_mm,omitempty"`
 	RimExternalWidthMM *float64 `json:"rim_external_width_mm,omitempty"`
 	HubInterface       string   `json:"hub_interface,omitempty"`
-	AxleStandard       string   `json:"axle_standard,omitempty"`
+
 	FreehubBody        string   `json:"freehub_body,omitempty"`
 	SpokeType          string   `json:"spoke_type,omitempty"`
 	WeightG            *float64 `json:"weight_g,omitempty"`
@@ -152,7 +153,7 @@ func (spec *WheelsetProductWheelSpecification) normalize() {
 	spec.RimProfile = strings.TrimSpace(spec.RimProfile)
 	spec.TireSystem = strings.TrimSpace(spec.TireSystem)
 	spec.HubInterface = strings.TrimSpace(spec.HubInterface)
-	spec.AxleStandard = strings.TrimSpace(spec.AxleStandard)
+
 	spec.FreehubBody = strings.TrimSpace(spec.FreehubBody)
 	spec.SpokeType = strings.TrimSpace(spec.SpokeType)
 }
@@ -238,7 +239,7 @@ func validateWheelsetProductWheelSpecification(position string, spec *WheelsetPr
 		{"rim_profile", spec.RimProfile, 80},
 		{"tire_system", spec.TireSystem, 80},
 		{"hub_interface", spec.HubInterface, 120},
-		{"axle_standard", spec.AxleStandard, 120},
+
 		{"freehub_body", spec.FreehubBody, 120},
 		{"spoke_type", spec.SpokeType, 120},
 	} {

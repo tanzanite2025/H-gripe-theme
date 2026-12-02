@@ -8,6 +8,8 @@ export interface HubProductLevelSeoProperties {
 }
 
 export interface HubVariantSeoProperties {
+  model?: string
+  material?: string
   weightGrams?: number
   additionalProperties: ProductSeoPropertyValue[]
 }
@@ -33,7 +35,7 @@ const appendQuantity = (properties: ProductSeoPropertyValue[], propertyID: strin
 const appendHubPositionFacts = (
   properties: ProductSeoPropertyValue[],
   position: 'front' | 'rear',
-  facts?: HubProductSpecification['front_hub'],
+  facts?: HubVariantPositionConfiguration,
 ): void => {
   if (!facts) return
   const label = position === 'front' ? 'Front hub' : 'Rear hub'
@@ -48,26 +50,9 @@ const appendHubPositionFacts = (
 }
 
 export function buildHubProductLevelSeoProperties(specification?: HubProductSpecification | null): HubProductLevelSeoProperties {
-  if (!specification) return { additionalProperties: [] }
   const additionalProperties: ProductSeoPropertyValue[] = []
-  appendText(additionalProperties, 'sales-unit', 'Sales unit', specification.sales_unit)
-  for (const use of specification.riding_uses || []) appendText(additionalProperties, 'riding-use', 'Intended riding use', use)
-  appendHubPositionFacts(additionalProperties, 'front', specification.front_hub)
-  appendHubPositionFacts(additionalProperties, 'rear', specification.rear_hub)
-  const frontMaterial = cleanText(specification.front_hub?.material)
-  const rearMaterial = cleanText(specification.rear_hub?.material)
-  const material = frontMaterial && frontMaterial === rearMaterial
-    ? frontMaterial
-    : frontMaterial && !rearMaterial
-      ? frontMaterial
-      : rearMaterial && !frontMaterial
-        ? rearMaterial
-        : undefined
-  return {
-    model: cleanText(specification.model) || undefined,
-    material,
-    additionalProperties,
-  }
+  appendText(additionalProperties, 'series-name', 'Hub series', specification?.series_name)
+  return { additionalProperties }
 }
 
 const appendHubVariantPositionConfiguration = (
@@ -77,9 +62,7 @@ const appendHubVariantPositionConfiguration = (
 ): void => {
   if (!configuration) return
   const label = position === 'front' ? 'Front hub' : 'Rear hub'
-  appendText(properties, `${position}-axle-type`, `${label} axle type`, configuration.axle_type)
-  appendText(properties, `${position}-axle-standard`, `${label} axle standard`, configuration.axle_standard)
-  appendQuantity(properties, `${position}-axle-spacing-mm`, `${label} over-locknut spacing`, configuration.axle_spacing_mm, 'MMT')
+  appendHubPositionFacts(properties, position, configuration)
   appendText(properties, `${position}-brake-interface`, `${label} brake interface`, configuration.brake_interface)
   appendQuantity(properties, `${position}-spoke-hole-count`, `${label} spoke hole count`, configuration.spoke_hole_count, 'C62')
   appendText(properties, `${position}-spoke-hole-distribution`, `${label} spoke hole distribution`, configuration.spoke_hole_distribution)
@@ -95,6 +78,8 @@ const appendHubVariantPositionConfiguration = (
 export function buildHubVariantSeoProperties(specification?: HubVariantSpecification | null): HubVariantSeoProperties {
   if (!specification) return { additionalProperties: [] }
   const additionalProperties: ProductSeoPropertyValue[] = []
+  appendText(additionalProperties, 'sales-unit', 'Sales unit', specification.sales_unit)
+  for (const use of specification.riding_uses) appendText(additionalProperties, 'riding-use', 'Intended riding use', use)
   appendHubVariantPositionConfiguration(additionalProperties, 'front', specification.front_hub)
   appendHubVariantPositionConfiguration(additionalProperties, 'rear', specification.rear_hub)
   const frontWeight = specification.front_hub?.weight_g
@@ -104,5 +89,12 @@ export function buildHubVariantSeoProperties(specification?: HubVariantSpecifica
   const weightGrams = weightValues.length === expectedWeightCount
     ? weightValues.reduce((total, value) => total + value, 0)
     : undefined
-  return { weightGrams, additionalProperties }
+  const positionMaterials = [specification.front_hub, specification.rear_hub]
+    .filter((position): position is HubVariantPositionConfiguration => Boolean(position))
+    .map(position => cleanText(position.material))
+  const expectedPositionCount = specification.sales_unit === 'hubset' ? 2 : 1
+  const material = positionMaterials.length === expectedPositionCount && positionMaterials.every(value => value && value === positionMaterials[0])
+    ? positionMaterials[0]
+    : undefined
+  return {model: cleanText(specification.model) || undefined, material, weightGrams, additionalProperties }
 }

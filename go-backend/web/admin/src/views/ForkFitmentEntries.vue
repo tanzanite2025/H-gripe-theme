@@ -59,7 +59,7 @@
             <TableHead class="w-48">{{ t('fitmentCatalog.columns.seriesGeneration') }}</TableHead>
             <TableHead class="w-36">{{ t('fitmentCatalog.columns.year') }}</TableHead>
             <TableHead class="w-28">{{ t('fitmentCatalog.columns.market') }}</TableHead>
-            <TableHead class="w-28">{{ t('fitmentCatalog.columns.frontHubSpecs') }}</TableHead>
+            <TableHead class="w-28">{{ t('fitmentCatalog.columns.frontAxleStandards') }}</TableHead>
             <TableHead class="w-24">{{ t('fitmentCatalog.columns.status') }}</TableHead>
             <TableHead class="w-36">{{ t('fitmentCatalog.columns.updatedAt') }}</TableHead>
             <TableHead class="w-20 text-right">{{ t('fitmentCatalog.columns.actions') }}</TableHead>
@@ -95,7 +95,7 @@
               {{ entry.market_code || t('fitmentCatalog.fork.globalMarket') }}
             </TableCell>
             <TableCell class="font-mono text-xs font-bold">
-              {{ entry.hub_specification_count }}
+              {{ entry.axle_interface_standard_count }}
             </TableCell>
             <TableCell>
               <span
@@ -204,37 +204,37 @@
           </div>
 
           <AdminFormField
-            :label="t('fitmentCatalog.fields.frontHubSpecs')"
+            :label="t('fitmentCatalog.fields.frontAxleInterfaceStandards')"
             required
-            :error="formErrors.hub_specification_ids"
-            :description="t('fitmentCatalog.fork.frontHubDescription')"
+            :error="formErrors.axle_interface_standard_ids"
+            :description="t('fitmentCatalog.fork.frontAxleInterfaceDescription')"
           >
-            <div v-if="hubOptionsLoading" class="rounded-xl border border-dashed px-3 py-4 text-xs text-muted-foreground">
-              {{ t('fitmentCatalog.fork.loadingHubOptions') }}
+            <div v-if="axleStandardOptionsLoading" class="rounded-xl border border-dashed px-3 py-4 text-xs text-muted-foreground">
+              {{ t('fitmentCatalog.fork.loadingAxleStandardOptions') }}
             </div>
-            <div v-else-if="hubOptions.length === 0" class="rounded-xl border border-dashed px-3 py-4 text-xs text-muted-foreground">
-              {{ t('fitmentCatalog.fork.noHubOptions') }}
+            <div v-else-if="axleStandardOptions.length === 0" class="rounded-xl border border-dashed px-3 py-4 text-xs text-muted-foreground">
+              {{ t('fitmentCatalog.fork.noAxleStandardOptions') }}
             </div>
             <div v-else class="grid gap-2 md:grid-cols-2">
               <label
-                v-for="specification in hubOptions"
-                :key="specification.id"
+                v-for="standard in axleStandardOptions"
+                :key="standard.id"
                 class="flex min-w-0 items-start gap-3 rounded-xl border border-dashed px-3 py-2.5 transition-colors"
-                :class="specification.is_enabled ? 'hover:border-primary/40 hover:bg-primary/5' : 'border-amber-500/40 bg-amber-500/5'"
+                :class="standard.lifecycle_status === 'active' ? 'hover:border-primary/40 hover:bg-primary/5' : 'border-amber-500/40 bg-amber-500/5'"
               >
                 <Checkbox
                   class="mt-0.5"
-                  :model-value="form.hub_specification_ids.includes(specification.id)"
-                  :disabled="saving || (!specification.is_enabled && !form.hub_specification_ids.includes(specification.id))"
-                  @update:model-value="toggleHubSpecification(specification.id, $event)"
+                  :model-value="form.axle_interface_standard_ids.includes(standard.id)"
+                  :disabled="saving || (standard.lifecycle_status !== 'active' && !form.axle_interface_standard_ids.includes(standard.id))"
+                  @update:model-value="toggleAxleInterfaceStandard(standard.id, $event)"
                 />
                 <span class="min-w-0">
-                  <span class="block truncate text-xs font-black">{{ specification.display_name }}</span>
+                  <span class="block truncate text-xs font-black">{{ standard.display_name }}</span>
                   <span class="mt-1 block truncate font-mono text-[10px] text-muted-foreground">
-                    {{ specification.spec_code }} · {{ formatAxleType(specification.axle_type) }} · {{ specification.axle_spacing_mm }} mm
+                    {{ standard.standard_code }} · {{ formatAxleType(standard.axle_type) }} · {{ standard.hub_over_locknut_dimension_mm }} × {{ standard.dropout_interface_diameter_mm ?? '—' }} mm
                   </span>
-                  <span v-if="!specification.is_enabled" class="mt-1 block text-[10px] font-bold text-amber-700 dark:text-amber-300">
-                    {{ t('fitmentCatalog.fork.disabledHubNote') }}
+                  <span v-if="standard.lifecycle_status !== 'active'" class="mt-1 block text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                    {{ t('fitmentCatalog.axleStandards.statuses.' + standard.lifecycle_status) }}
                   </span>
                 </span>
               </label>
@@ -280,9 +280,9 @@ import {
   Trash2,
   Waypoints,
 } from '@lucide/vue'
-import { type FitmentYearMode, type ForkFitmentEntry, type ForkFitmentEntryPayload, type HubSpecification } from '@/api/fitmentCatalog'
+import { type FitmentYearMode, type ForkFitmentEntry, type ForkFitmentEntryPayload } from '@/api/fitmentCatalog'
 import { forkFitmentEntriesApi } from '@/api/fitmentCatalog/forkEntries'
-import { fitmentHubSpecificationsApi } from '@/api/fitmentCatalog/hubSpecifications'
+import { bicycleAxleInterfaceStandardsApi, type BicycleAxleInterfaceStandardReference, type BicycleAxleType } from '@/api/bicycleAxleInterfaceStandards'
 import AdminFilterPanel from '@/components/admin/AdminFilterPanel.vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
@@ -321,7 +321,7 @@ interface ForkForm {
   notes: string
   is_enabled: boolean
   sort_order: string | number
-  hub_specification_ids: number[]
+  axle_interface_standard_ids: number[]
 }
 
 const authStore = useAuthStore()
@@ -332,10 +332,10 @@ const canDelete = computed(() => authStore.hasPermission('fitment_catalog:delete
 
 const entries = ref<ForkFitmentEntry[]>([])
 const loading = ref(false)
-const hubOptionsLoading = ref(false)
+const axleStandardOptionsLoading = ref(false)
 const saving = ref(false)
 const dialogOpen = ref(false)
-const hubOptions = ref<HubSpecification[]>([])
+const axleStandardOptions = ref<BicycleAxleInterfaceStandardReference[]>([])
 const filters = reactive<{ search: string; status: StatusFilter }>({
   search: '',
   status: 'all',
@@ -365,7 +365,7 @@ function emptyForm(): ForkForm {
     notes: '',
     is_enabled: false,
     sort_order: 0,
-    hub_specification_ids: [],
+    axle_interface_standard_ids: [],
   }
 }
 
@@ -388,7 +388,7 @@ const assignForm = (entry?: ForkFitmentEntry) => {
         notes: entry.notes,
         is_enabled: entry.is_enabled,
         sort_order: entry.sort_order,
-        hub_specification_ids: entry.hub_specifications.map((specification) => specification.id),
+        axle_interface_standard_ids: entry.axle_interface_standards.map((standard) => standard.id),
       }
     : { id: undefined, ...emptyForm() })
   clearFormErrors()
@@ -414,30 +414,27 @@ const loadEntries = async () => {
   }
 }
 
-const mergeHubOptions = (specifications: HubSpecification[]) => {
-  const byId = new Map(hubOptions.value.map((specification) => [specification.id, specification]))
-  specifications.forEach((specification) => byId.set(specification.id, specification))
-  hubOptions.value = Array.from(byId.values()).sort((left, right) => {
-    if (left.is_enabled !== right.is_enabled) return left.is_enabled ? -1 : 1
+const mergeAxleStandardOptions = (standards: BicycleAxleInterfaceStandardReference[]) => {
+  const byId = new Map(axleStandardOptions.value.map((standard) => [standard.id, standard]))
+  standards.forEach((standard) => byId.set(standard.id, standard))
+  axleStandardOptions.value = Array.from(byId.values()).sort((left, right) => {
+    const leftActive = left.lifecycle_status === 'active'
+    const rightActive = right.lifecycle_status === 'active'
+    if (leftActive !== rightActive) return leftActive ? -1 : 1
     if (left.sort_order !== right.sort_order) return left.sort_order - right.sort_order
     return left.display_name.localeCompare(right.display_name)
   })
 }
 
-const loadHubOptions = async () => {
-  hubOptionsLoading.value = true
+const loadAxleStandardOptions = async () => {
+  axleStandardOptionsLoading.value = true
   try {
-    const result = await fitmentHubSpecificationsApi.listHubSpecifications({
-      page: 1,
-      page_size: 100,
-      position: 'front',
-      is_enabled: true,
-    })
-    mergeHubOptions(result.specifications)
+    const standards = await bicycleAxleInterfaceStandardsApi.listActiveForPosition('front')
+    mergeAxleStandardOptions(standards)
   } catch (error) {
-    toast.error(error instanceof Error ? error.message : t('fitmentCatalog.fork.toast.hubLoadFailed'))
+    toast.error(error instanceof Error ? error.message : t('fitmentCatalog.fork.toast.axleStandardsLoadFailed'))
   } finally {
-    hubOptionsLoading.value = false
+    axleStandardOptionsLoading.value = false
   }
 }
 
@@ -472,7 +469,7 @@ const openCreate = () => {
 const openEdit = async (entry: ForkFitmentEntry) => {
   try {
     const fullEntry = await forkFitmentEntriesApi.getForkEntry(entry.id)
-    mergeHubOptions(fullEntry.hub_specifications)
+    mergeAxleStandardOptions(fullEntry.axle_interface_standards)
     assignForm(fullEntry)
     dialogOpen.value = true
   } catch (error) {
@@ -507,7 +504,7 @@ const toPayload = (): ForkFitmentEntryPayload => ({
   notes: form.notes.trim(),
   is_enabled: form.is_enabled,
   sort_order: Math.max(0, Number(form.sort_order) || 0),
-  hub_specification_ids: [...form.hub_specification_ids],
+  axle_interface_standard_ids: [...form.axle_interface_standard_ids],
 })
 
 const validateForm = (payload: ForkFitmentEntryPayload): boolean => {
@@ -524,23 +521,23 @@ const validateForm = (payload: ForkFitmentEntryPayload): boolean => {
   if (payload.year_mode === 'range' && payload.year_from !== null && payload.year_to !== null && payload.year_from > payload.year_to) {
     formErrors.year_to = t('fitmentCatalog.fork.validation.yearRange')
   }
-  if (payload.is_enabled && payload.hub_specification_ids.length === 0) {
-    formErrors.hub_specification_ids = t('fitmentCatalog.fork.validation.hubSpecs')
+  if (payload.is_enabled && payload.axle_interface_standard_ids.length === 0) {
+    formErrors.axle_interface_standard_ids = t('fitmentCatalog.fork.validation.axleStandards')
   }
   return Object.keys(formErrors).length === 0
 }
 
-const toggleHubSpecification = (id: number, value: boolean | 'indeterminate') => {
+const toggleAxleInterfaceStandard = (id: number, value: boolean | 'indeterminate') => {
   if (value === 'indeterminate') return
-  const selected = new Set(form.hub_specification_ids)
+  const selected = new Set(form.axle_interface_standard_ids)
   if (value) selected.add(id)
   else selected.delete(id)
-  form.hub_specification_ids = Array.from(selected)
+  form.axle_interface_standard_ids = Array.from(selected)
 }
 
 const forkDisplayName = (entry: ForkFitmentEntry): string => `${entry.brand_name} / ${entry.model_name}`
 
-const formatAxleType = (value: HubSpecification['axle_type']): string => {
+const formatAxleType = (value: BicycleAxleType): string => {
   if (value === 'quick_release') return t('fitmentCatalog.axleType.quick_release')
   if (value === 'thru_axle') return t('fitmentCatalog.axleType.thru_axle')
   if (value === 'bolt_on') return t('fitmentCatalog.axleType.bolt_on')
@@ -606,6 +603,6 @@ const formatDate = (value?: string): string => {
 
 onMounted(() => {
   void loadEntries()
-  void loadHubOptions()
+  void loadAxleStandardOptions()
 })
 </script>

@@ -269,16 +269,6 @@ func hasRecordedSpokeLength(actual *domainspoke.WheelBuildActualLengths) bool {
 }
 
 func (s *SpokeService) ReplaceCatalog(export domainspoke.ExportResponse) (domainspoke.ExportResponse, error) {
-	if s.spokeRepo.UsesFitmentHubSpecifications() {
-		authoritativeHubs, configured, err := s.spokeRepo.GetAuthoritativeHubBrands()
-		if err != nil {
-			return domainspoke.ExportResponse{}, err
-		}
-		if configured {
-			export.Hubs = authoritativeHubs
-		}
-	}
-
 	productBrands, err := s.spokeRepo.ListProductBrands(true)
 	if err != nil {
 		return domainspoke.ExportResponse{}, err

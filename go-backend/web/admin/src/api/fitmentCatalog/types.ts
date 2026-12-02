@@ -1,26 +1,6 @@
 export type FitmentYearMode = 'single' | 'range' | 'all' | 'unknown'
-export type HubSpecificationPosition = 'front' | 'rear'
-export type HubSpecificationAxleType = 'quick_release' | 'thru_axle' | 'bolt_on' | 'other'
 
-export interface HubSpecification {
-  id: number
-  spec_code: string
-  display_name: string
-  position: HubSpecificationPosition
-  axle_type: HubSpecificationAxleType
-  axle_spacing_mm: number
-  wr_mm: number | null
-  wl_mm: number | null
-  pcdr_mm: number | null
-  pcdl_mm: number | null
-  notes: string
-  is_enabled: boolean
-  sort_order: number
-  frame_reference_count: number
-  fork_reference_count: number
-  created_at?: string
-  updated_at?: string
-}
+import type { BicycleAxleInterfaceStandardReference } from '../bicycleAxleInterfaceStandards'
 
 export interface FrameFitmentEntry {
   id: number
@@ -35,8 +15,8 @@ export interface FrameFitmentEntry {
   notes: string
   is_enabled: boolean
   sort_order: number
-  hub_specifications: HubSpecification[]
-  hub_specification_count: number
+  axle_interface_standards: BicycleAxleInterfaceStandardReference[]
+  axle_interface_standard_count: number
   created_at?: string
   updated_at?: string
 }
@@ -53,7 +33,7 @@ export interface FrameFitmentEntryPayload {
   notes: string
   is_enabled: boolean
   sort_order: number
-  hub_specification_ids: number[]
+  axle_interface_standard_ids: number[]
 }
 
 export interface ForkFitmentEntry {
@@ -69,8 +49,8 @@ export interface ForkFitmentEntry {
   notes: string
   is_enabled: boolean
   sort_order: number
-  hub_specifications: HubSpecification[]
-  hub_specification_count: number
+  axle_interface_standards: BicycleAxleInterfaceStandardReference[]
+  axle_interface_standard_count: number
   created_at?: string
   updated_at?: string
 }
@@ -87,22 +67,7 @@ export interface ForkFitmentEntryPayload {
   notes: string
   is_enabled: boolean
   sort_order: number
-  hub_specification_ids: number[]
-}
-
-export interface HubSpecificationPayload {
-  spec_code: string
-  display_name: string
-  position: HubSpecificationPosition
-  axle_type: HubSpecificationAxleType
-  axle_spacing_mm: number
-  wr_mm: number | null
-  wl_mm: number | null
-  pcdr_mm: number | null
-  pcdl_mm: number | null
-  notes: string
-  is_enabled: boolean
-  sort_order: number
+  axle_interface_standard_ids: number[]
 }
 
 export interface FitmentCatalogPagination {
@@ -119,10 +84,5 @@ export interface FrameFitmentEntryListPayload {
 
 export interface ForkFitmentEntryListPayload {
   entries: ForkFitmentEntry[]
-  pagination: FitmentCatalogPagination
-}
-
-export interface HubSpecificationListPayload {
-  specifications: HubSpecification[]
   pagination: FitmentCatalogPagination
 }

@@ -115,7 +115,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	fitmentCatalogHandler := fitmentcatalogapi.NewHandler(
 		services.FrameFitmentEntry,
 		services.ForkFitmentEntry,
-		services.FitmentHubSpecification,
 	)
 	fitmentDrivetrainHandler := fitmentdrivetrainapi.NewDefaultHandler()
 	innerTubeValveFitmentHandler := innertubefitmentapi.NewInnerTubeValveFitmentHTTPHandler()

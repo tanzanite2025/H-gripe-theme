@@ -17,9 +17,9 @@ export const buildFitmentCatalogTabs = (t: Translate): AdminNavigationItem[] => 
     label: t('fitmentCatalog.fork.title'),
   },
   {
-    id: 'fitment-hub-specifications',
-    path: '/fitment-catalog/hub-specifications',
-    routeName: 'FitmentHubSpecifications',
-    label: t('fitmentCatalog.hub.title'),
+    id: 'bicycle-axle-interface-standards',
+    path: '/fitment-catalog/axle-interface-standards',
+    routeName: 'AxleInterfaceStandards',
+    label: t('fitmentCatalog.axleStandards.title'),
   },
 ]

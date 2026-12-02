@@ -74,6 +74,7 @@
           v-for="variant in variantChoices"
           :key="variant.id"
           :value="variant.id"
+          :selected="variant.id === selectedVariantId"
         >
           {{ variant.label }}
         </option>

@@ -95,6 +95,11 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 		if err := product.ValidateWheelsetSpecification(source.WheelsetSpecification); err != nil {
 			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 		}
+		for _, variant := range source.Variants {
+			if err := product.ValidateWheelsetVariantSpecification(variant.WheelsetVariantSpecification); err != nil {
+				return nil, nil, fmt.Errorf("%w: %v", ErrProductVariantInvalid, err)
+			}
+		}
 	}
 	if source.ProductType == product.ProductTypeHub {
 		if err := s.validateHubProductTypeAndSystemCategoryBinding(source.ProductType, source.ProductCategoryID); err != nil {

@@ -261,6 +261,8 @@ export const buildProductGroupJsonLd = (
         {
           ...input,
           name: variantName,
+          model: variant.model ?? input.model,
+          material: variant.material ?? input.material,
           mpn: variant.mpn,
           gtin: variant.gtin,
           sku: variant.sku,

@@ -31,7 +31,7 @@
           <AdminFormField label="内宽（mm）"><Input v-model="specification.front_wheel.rim_internal_width_mm" type="number" min="0.01" step="any" /></AdminFormField>
           <AdminFormField label="外宽（mm）"><Input v-model="specification.front_wheel.rim_external_width_mm" type="number" min="0.01" step="any" /></AdminFormField>
           <AdminFormField label="花鼓接口"><Input v-model="specification.front_wheel.hub_interface" maxlength="120" /></AdminFormField>
-          <AdminFormField label="轴规格"><Input v-model="specification.front_wheel.axle_standard" maxlength="120" /></AdminFormField>
+
           <AdminFormField label="辐条类型"><Input v-model="specification.front_wheel.spoke_type" maxlength="120" /></AdminFormField>
           <AdminFormField label="前轮重量（g）"><Input v-model="specification.front_wheel.weight_g" type="number" min="0.01" step="any" /></AdminFormField>
           <AdminFormField label="最大胎压（bar）"><Input v-model="specification.front_wheel.max_tire_pressure_bar" type="number" min="0.01" step="any" /></AdminFormField>
@@ -61,7 +61,7 @@
           <AdminFormField label="内宽（mm）"><Input v-model="specification.rear_wheel.rim_internal_width_mm" type="number" min="0.01" step="any" /></AdminFormField>
           <AdminFormField label="外宽（mm）"><Input v-model="specification.rear_wheel.rim_external_width_mm" type="number" min="0.01" step="any" /></AdminFormField>
           <AdminFormField label="花鼓接口"><Input v-model="specification.rear_wheel.hub_interface" maxlength="120" /></AdminFormField>
-          <AdminFormField label="轴规格"><Input v-model="specification.rear_wheel.axle_standard" maxlength="120" /></AdminFormField>
+
           <AdminFormField label="塔基"><Input v-model="specification.rear_wheel.freehub_body" maxlength="120" /></AdminFormField>
           <AdminFormField label="辐条类型"><Input v-model="specification.rear_wheel.spoke_type" maxlength="120" /></AdminFormField>
           <AdminFormField label="后轮重量（g）"><Input v-model="specification.rear_wheel.weight_g" type="number" min="0.01" step="any" /></AdminFormField>

@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"regexp"
 	"sort"
+	"strings"
 
 	"github.com/lib/pq"
 	"gorm.io/driver/postgres"
@@ -200,6 +201,19 @@ func validateConfigurationModuleRestoredSelectionFlowsAndQuestionnairesAgainstPu
 func validateConfigurationModulePublishedSelectionProductFilterReferences(ctx context.Context, tx *sql.Tx, effects selectionassistant.QueryEffects) error {
 	for slug, values := range effects.SpecFilters {
 		if len(values) == 0 {
+			continue
+		}
+		if slug == "front_axle" || slug == "rear_axle" {
+			position := strings.TrimSuffix(slug, "_axle")
+			for _, code := range values {
+				var valid bool
+				if err := tx.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM bicycle_axle_interface_standards standard WHERE standard.standard_code=$1 AND standard.position=$2 AND standard.lifecycle_status IN ('active','retired') AND standard.dropout_interface_diameter_mm IS NOT NULL AND EXISTS (SELECT 1 FROM bicycle_axle_interface_standard_sources source WHERE source.standard_id=standard.id AND source.review_status='verified' AND source.verified_at IS NOT NULL AND source.verified_by_user_id IS NOT NULL AND source.reviewed_fields @> '["position","axle_type","hub_over_locknut_dimension_mm","dropout_interface_diameter_mm"]'::jsonb))`, code, position).Scan(&valid); err != nil {
+					return err
+				}
+				if !valid {
+					return errors.New("问卷引用的轴接口标准不存在、位置不符或没有有效审核证据")
+				}
+			}
 			continue
 		}
 		var available bool

@@ -50,7 +50,6 @@ export function buildWheelsetProductLevelSeoProperties(
     appendQuantity(`${position}-rim-internal-width-mm`, `${label} rim internal width`, wheel.rim_internal_width_mm, 'MMT')
     appendQuantity(`${position}-rim-external-width-mm`, `${label} rim external width`, wheel.rim_external_width_mm, 'MMT')
     appendText(`${position}-hub-interface`, `${label} hub interface`, wheel.hub_interface)
-    appendText(`${position}-axle-standard`, `${label} axle standard`, wheel.axle_standard)
     if (position === 'rear') appendText('rear-freehub-body', 'Rear freehub body', wheel.freehub_body)
     appendText(`${position}-spoke-type`, `${label} spoke type`, wheel.spoke_type)
     appendQuantity(`${position}-wheel-weight-g`, `${label} weight`, wheel.weight_g, 'GRM')

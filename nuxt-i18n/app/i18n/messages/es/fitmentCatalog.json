@@ -5,7 +5,6 @@
   "dialog": {
     "eyebrow": "Catálogo de compatibilidad",
     "title": "Busca tu cuadro o tu horquilla",
-    "description": "Busca en el catálogo independiente de compatibilidad por marca, modelo o año. Los resultados incluyen las especificaciones del buje registradas para cada entrada.",
     "close": "Cerrar",
     "tabListLabel": "Secciones del catálogo de compatibilidad"
   },
@@ -26,15 +25,15 @@
     "initial": "Introduce una marca, un modelo o un año para buscar en el catálogo.",
     "empty": "No se encontraron registros coincidentes.",
     "unavailable": "Los datos de compatibilidad no están disponibles temporalmente. Inténtalo de nuevo.",
-    "noHubSpecifications": "No se han registrado especificaciones del buje."
+    "noAxleInterfaceStandards": "No se han registrado estándares de interfaz del eje."
   },
   "entry": {
     "series": "Serie",
     "generation": "Generación",
     "market": "Mercado",
-    "hubSpecifications": "Especificaciones del buje",
     "unknownYear": "Año no especificado",
-    "allYears": "Todos los años"
+    "allYears": "Todos los años",
+    "axleInterfaceStandards": "Estándares de interfaz del eje"
   },
   "pagination": {
     "label": "Resultados de compatibilidad",
@@ -42,10 +41,9 @@
     "next": "Página siguiente",
     "page": "Página {page} de {totalPages}"
   },
-  "hub": {
+  "axleInterface": {
     "position": "Posición",
     "axleType": "Tipo de eje",
-    "axleSpacing": "Separación del eje",
     "millimetres": "mm",
     "positions": {
       "front": "Delantera",
@@ -56,6 +54,7 @@
       "thruAxle": "Eje pasante",
       "boltOn": "Atornillado",
       "other": "Otro"
-    }
+    },
+    "hubOverLocknutDimension": "Separación del eje"
   }
 }

@@ -6,7 +6,6 @@ import (
 	"strconv"
 	"strings"
 
-	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
 	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
@@ -14,20 +13,17 @@ import (
 )
 
 type Handler struct {
-	frameEntries      *service.FrameFitmentEntryService
-	forkEntries       *service.ForkFitmentEntryService
-	hubSpecifications *service.FitmentHubSpecificationService
+	frameEntries *service.FrameFitmentEntryService
+	forkEntries  *service.ForkFitmentEntryService
 }
 
 func NewHandler(
 	frameEntries *service.FrameFitmentEntryService,
 	forkEntries *service.ForkFitmentEntryService,
-	hubSpecifications *service.FitmentHubSpecificationService,
 ) *Handler {
 	return &Handler{
-		frameEntries:      frameEntries,
-		forkEntries:       forkEntries,
-		hubSpecifications: hubSpecifications,
+		frameEntries: frameEntries,
+		forkEntries:  forkEntries,
 	}
 }
 
@@ -36,8 +32,6 @@ func (h *Handler) RegisterRoutes(group *gin.RouterGroup) {
 	group.GET("/frame-entries/:id", h.GetFrameEntry)
 	group.GET("/fork-entries", h.ListForkEntries)
 	group.GET("/fork-entries/:id", h.GetForkEntry)
-	group.GET("/hub-specifications", h.ListHubSpecifications)
-	group.GET("/hub-specifications/:id", h.GetHubSpecification)
 }
 
 func (h *Handler) ListFrameEntries(c *gin.Context) {
@@ -154,57 +148,6 @@ func (h *Handler) GetForkEntry(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{"entry": newForkEntryResponse(entry)}})
 }
 
-func (h *Handler) ListHubSpecifications(c *gin.Context) {
-	page, pageSize := parsePagination(c)
-	enabled := true
-	specifications, total, err := h.hubSpecifications.List(service.FitmentHubSpecificationListInput{
-		Page:      page,
-		PageSize:  pageSize,
-		Search:    c.Query("search"),
-		Position:  fitmentcatalogdomain.HubPosition(normalizeQueryToken(c.Query("position"))),
-		AxleType:  fitmentcatalogdomain.HubAxleType(normalizeQueryToken(c.Query("axle_type"))),
-		IsEnabled: &enabled,
-	})
-	if err != nil {
-		respondFitmentCatalogError(c, err)
-		return
-	}
-
-	responses := make([]hubSpecificationResponse, 0, len(specifications))
-	for _, specification := range specifications {
-		if !specification.IsEnabled {
-			continue
-		}
-		responses = append(responses, newHubSpecificationResponse(specification))
-	}
-
-	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{
-		"hub_specifications": responses,
-		"pagination":         newPaginationResponse(page, pageSize, total),
-	}})
-}
-
-func (h *Handler) GetHubSpecification(c *gin.Context) {
-	id, ok := parseID(c, "hub specification ID")
-	if !ok {
-		return
-	}
-
-	specification, err := h.hubSpecifications.Get(id)
-	if err != nil {
-		respondFitmentCatalogError(c, err)
-		return
-	}
-	if specification == nil || !specification.IsEnabled {
-		c.JSON(http.StatusNotFound, gin.H{"error": "hub specification not found"})
-		return
-	}
-
-	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{
-		"hub_specification": newHubSpecificationResponse(*specification),
-	}})
-}
-
 func parsePagination(c *gin.Context) (int, int) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "20"))
@@ -247,12 +190,10 @@ func respondFitmentCatalogError(c *gin.Context, err error) {
 	switch {
 	case errors.Is(err, service.ErrFrameFitmentEntryNotFound),
 		errors.Is(err, service.ErrForkFitmentEntryNotFound),
-		errors.Is(err, service.ErrFitmentHubSpecificationNotFound),
 		errors.Is(err, gorm.ErrRecordNotFound):
 		c.JSON(http.StatusNotFound, gin.H{"error": "fitment catalog record not found"})
 	case errors.Is(err, service.ErrFrameFitmentEntryInvalid),
-		errors.Is(err, service.ErrForkFitmentEntryInvalid),
-		errors.Is(err, service.ErrFitmentHubSpecificationInvalid):
+		errors.Is(err, service.ErrForkFitmentEntryInvalid):
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 	default:
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to load fitment catalog"})

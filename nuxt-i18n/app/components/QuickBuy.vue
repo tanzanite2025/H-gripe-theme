@@ -507,6 +507,7 @@ const toggleCandidateSelection = async (product: ShopProduct) => {
 const openQuickBuyCandidateProductDetails = (product: ShopProduct) => {
   openGlobalProductDetailBottomSheet({
     id: product.id,
+    variantId: product.defaultVariantId,
     slug: product.slug,
     title: product.title,
     thumbnail: product.thumbnail,

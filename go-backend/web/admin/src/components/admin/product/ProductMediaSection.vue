@@ -1,5 +1,5 @@
 <template>
-  <AdminFormSection title="商品媒体" description="这里只维护商品主图、图库图片和商品视频；详情内容中的图片或视频请放在详细描述里。">
+  <AdminFormSection title="商品媒体" description="商品图片请上传或从本站媒体库选择；详情内容中的图片或视频请放在详细描述里。">
     <div class="space-y-4">
       <div class="grid gap-3 md:grid-cols-2">
         <button
@@ -46,9 +46,9 @@
       />
 
       <div class="flex flex-wrap gap-2">
-        <Button type="button" variant="outline" size="sm" @click="emit('add-url', 'image')">
+        <Button type="button" variant="outline" size="sm" @click="openOwnedProductImagePicker()">
           <Plus class="size-3.5" />
-          添加图片 URL
+          从媒体库选择图片
         </Button>
         <Button type="button" variant="outline" size="sm" @click="emit('add-url', 'video')">
           <Plus class="size-3.5" />
@@ -141,8 +141,8 @@
                 </p>
               </AdminFormField>
 
-              <AdminFormField label="媒体 URL" required>
-                <Input v-model="mediaItem.url" placeholder="上传后自动填充，也可粘贴外部 CDN URL" @input="emit('clear-error')" />
+              <AdminFormField label="媒体地址" required>
+                <Input v-model="mediaItem.url" :readonly="mediaItem.media_type === 'image'" :placeholder="mediaItem.media_type === 'image' ? '上传或选择图片后自动填写' : '视频地址'" @input="emit('clear-error')" />
               </AdminFormField>
 
               <div class="grid gap-3 sm:grid-cols-2">
@@ -154,8 +154,11 @@
                 </AdminFormField>
               </div>
 
-              <AdminFormField v-if="mediaItem.media_type === 'video'" label="视频封面 URL">
-                <Input v-model="mediaItem.poster_url" placeholder="视频封面图 URL，可后续上传图片后粘贴" />
+              <AdminFormField v-if="mediaItem.media_type === 'video'" label="视频封面">
+                <div class="flex gap-2">
+                  <Input :model-value="mediaItem.poster_url" readonly placeholder="从本站媒体库选择封面图片" />
+                  <Button type="button" variant="outline" @click="openOwnedProductImagePicker(index)">选择图片</Button>
+                </div>
               </AdminFormField>
 
               <div class="flex flex-wrap justify-between gap-2">
@@ -197,6 +200,12 @@
         暂未添加商品媒体。新商品上线前建议至少上传一张商品主图。
       </div>
     </div>
+    <MediaAssetPickerDialog
+      v-model:open="ownedProductImagePickerOpen"
+      media-type="image"
+      :selected-urls="mediaItems.filter(item => item.media_type === 'image').map(item => item.url)"
+      @select="applyOwnedProductImageSelection"
+    />
   </AdminFormSection>
 </template>
 
@@ -206,6 +215,8 @@ import { ImageIcon, LoaderCircle, Plus, Star, Trash2, Video } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import UploadSpecHint from '@/components/admin/UploadSpecHint.vue'
+import MediaAssetPickerDialog from '@/components/admin/media/MediaAssetPickerDialog.vue'
+import type { MediaAsset } from '@/api/media'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -213,6 +224,8 @@ import { uploadSpecAccept } from '@/lib/uploadSpecs'
 import {
   getProductMediaRoleOptions,
   getProductMediaTypeLabel,
+  createProductMediaItem,
+  normalizeProductMediaOrder,
 } from '@/lib/productMedia'
 import type { ProductMediaForm, ProductMediaType, ProductVariantForm } from '@/modules/product/productEditorTypes'
 
@@ -230,6 +243,35 @@ const props = withDefaults(defineProps<{
 
 const imageInput = ref<HTMLInputElement | null>(null)
 const videoInput = ref<HTMLInputElement | null>(null)
+const ownedProductImagePickerOpen = ref(false)
+const productVideoPosterTargetIndex = ref<number | null>(null)
+
+const openOwnedProductImagePicker = (posterTargetIndex: number | null = null): void => {
+  productVideoPosterTargetIndex.value = posterTargetIndex
+  ownedProductImagePickerOpen.value = true
+}
+
+const applyOwnedProductImageSelection = (selection: { url: string; asset: MediaAsset }): void => {
+  if (selection.asset.media_type !== 'image' || !selection.asset.id || !selection.url) return
+  const posterTargetIndex = productVideoPosterTargetIndex.value
+  if (posterTargetIndex !== null) {
+    const target = props.mediaItems[posterTargetIndex]
+    if (target?.media_type === 'video') target.poster_url = selection.url
+  } else {
+    const hasPrimaryImage = props.mediaItems.some(item => item.media_type === 'image' && item.is_primary)
+    props.mediaItems.push(createProductMediaItem({
+      media_asset_id: selection.asset.id,
+      media_type: 'image',
+      url: selection.url,
+      alt: selection.asset.alt || '',
+      title: selection.asset.original_filename || selection.asset.filename || '',
+      is_primary: !hasPrimaryImage,
+    }, props.mediaItems.length * 10))
+    normalizeProductMediaOrder(props.mediaItems)
+  }
+  ownedProductImagePickerOpen.value = false
+  emit('clear-error')
+}
 
 const emit = defineEmits<{
   (event: 'upload', value: Event, mediaType: ProductMediaType): void

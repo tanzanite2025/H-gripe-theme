@@ -5,7 +5,6 @@
   "dialog": {
     "eyebrow": "Catalogue de compatibilité",
     "title": "Trouver votre cadre ou votre fourche",
-    "description": "Recherchez dans le catalogue indépendant de compatibilité par marque, modèle ou année. Les résultats incluent les spécifications de moyeu enregistrées pour chaque entrée.",
     "close": "Fermer",
     "tabListLabel": "Sections du catalogue de compatibilité"
   },
@@ -26,15 +25,15 @@
     "initial": "Saisissez une marque, un modèle ou une année pour rechercher dans le catalogue.",
     "empty": "Aucun résultat correspondant n'a été trouvé.",
     "unavailable": "Les données de compatibilité sont temporairement indisponibles. Réessayez.",
-    "noHubSpecifications": "Aucune spécification de moyeu n'a été enregistrée."
+    "noAxleInterfaceStandards": "Aucune norme d'interface d'axe n'a été enregistrée."
   },
   "entry": {
     "series": "Série",
     "generation": "Génération",
     "market": "Marché",
-    "hubSpecifications": "Spécifications du moyeu",
     "unknownYear": "Année non précisée",
-    "allYears": "Toutes les années"
+    "allYears": "Toutes les années",
+    "axleInterfaceStandards": "Normes d'interface d'axe"
   },
   "pagination": {
     "label": "Résultats de compatibilité",
@@ -42,10 +41,9 @@
     "next": "Page suivante",
     "page": "Page {page} sur {totalPages}"
   },
-  "hub": {
+  "axleInterface": {
     "position": "Position",
     "axleType": "Type d'axe",
-    "axleSpacing": "Entraxe",
     "millimetres": "mm",
     "positions": {
       "front": "Avant",
@@ -56,6 +54,7 @@
       "thruAxle": "Axe traversant",
       "boltOn": "Fixation par boulons",
       "other": "Autre"
-    }
+    },
+    "hubOverLocknutDimension": "Entraxe"
   }
 }

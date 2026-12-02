@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"strings"
 
+	"commerce-platform/internal/domain/axleinterfacecatalog"
 	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
 	"commerce-platform/internal/repository"
 
@@ -19,8 +20,8 @@ var (
 
 type ForkFitmentEntryService struct {
 	repo            *repository.ForkFitmentEntryRepository
-	hubRepo         *repository.FitmentHubSpecificationRepository
-	associationRepo *repository.FitmentForkHubSpecificationRepository
+	standardRepo    *repository.BicycleAxleInterfaceStandardRepository
+	associationRepo *repository.FitmentForkAxleInterfaceStandardRepository
 }
 
 type ForkFitmentEntryListInput struct {
@@ -32,28 +33,28 @@ type ForkFitmentEntryListInput struct {
 }
 
 type ForkFitmentEntryInput struct {
-	BrandName           string
-	ModelName           string
-	SeriesName          string
-	GenerationName      string
-	YearMode            fitmentcatalogdomain.YearMode
-	YearFrom            *int
-	YearTo              *int
-	MarketCode          string
-	Notes               string
-	IsEnabled           bool
-	SortOrder           int
-	HubSpecificationIDs []uint
+	BrandName                string
+	ModelName                string
+	SeriesName               string
+	GenerationName           string
+	YearMode                 fitmentcatalogdomain.YearMode
+	YearFrom                 *int
+	YearTo                   *int
+	MarketCode               string
+	Notes                    string
+	IsEnabled                bool
+	SortOrder                int
+	AxleInterfaceStandardIDs []uint
 }
 
 func NewForkFitmentEntryService(
 	repo *repository.ForkFitmentEntryRepository,
-	hubRepo *repository.FitmentHubSpecificationRepository,
-	associationRepo *repository.FitmentForkHubSpecificationRepository,
+	standardRepo *repository.BicycleAxleInterfaceStandardRepository,
+	associationRepo *repository.FitmentForkAxleInterfaceStandardRepository,
 ) *ForkFitmentEntryService {
 	return &ForkFitmentEntryService{
 		repo:            repo,
-		hubRepo:         hubRepo,
+		standardRepo:    standardRepo,
 		associationRepo: associationRepo,
 	}
 }
@@ -85,7 +86,7 @@ func (s *ForkFitmentEntryService) List(input ForkFitmentEntryListInput) ([]fitme
 	}
 	if s.associationRepo == nil || len(entries) == 0 {
 		for index := range entries {
-			entries[index].HubSpecifications = []fitmentcatalogdomain.HubSpecification{}
+			entries[index].AxleInterfaceStandards = []axleinterfacecatalog.BicycleAxleInterfaceStandard{}
 		}
 		return entries, total, nil
 	}
@@ -99,8 +100,8 @@ func (s *ForkFitmentEntryService) List(input ForkFitmentEntryListInput) ([]fitme
 		return nil, 0, err
 	}
 	for index := range entries {
-		entries[index].HubSpecificationCount = counts[entries[index].ID]
-		entries[index].HubSpecifications = []fitmentcatalogdomain.HubSpecification{}
+		entries[index].AxleInterfaceStandardCount = counts[entries[index].ID]
+		entries[index].AxleInterfaceStandards = []axleinterfacecatalog.BicycleAxleInterfaceStandard{}
 	}
 	return entries, total, nil
 }
@@ -117,15 +118,15 @@ func (s *ForkFitmentEntryService) Get(id uint) (*fitmentcatalogdomain.ForkFitmen
 		return nil, err
 	}
 	if s.associationRepo != nil {
-		specifications, loadErr := s.associationRepo.ListForFork(id)
+		standards, loadErr := s.associationRepo.ListForFork(id)
 		if loadErr != nil {
 			return nil, loadErr
 		}
-		entry.HubSpecifications = specifications
-		if entry.HubSpecifications == nil {
-			entry.HubSpecifications = []fitmentcatalogdomain.HubSpecification{}
+		entry.AxleInterfaceStandards = standards
+		if entry.AxleInterfaceStandards == nil {
+			entry.AxleInterfaceStandards = []axleinterfacecatalog.BicycleAxleInterfaceStandard{}
 		}
-		entry.HubSpecificationCount = len(specifications)
+		entry.AxleInterfaceStandardCount = len(standards)
 	}
 	return entry, err
 }
@@ -140,11 +141,11 @@ func (s *ForkFitmentEntryService) Create(input ForkFitmentEntryInput) (*fitmentc
 	if err := validateForkFitmentEntry(entry); err != nil {
 		return nil, err
 	}
-	hubSpecificationIDs, err := normalizeHubSpecificationIDs(input.HubSpecificationIDs, ErrForkFitmentEntryInvalid)
+	standardIDs, err := normalizeAxleInterfaceStandardIDs(input.AxleInterfaceStandardIDs, ErrForkFitmentEntryInvalid)
 	if err != nil {
 		return nil, err
 	}
-	if err := s.validateForkHubSpecifications(entry.IsEnabled, nil, hubSpecificationIDs); err != nil {
+	if err := s.validateForkAxleInterfaceStandards(entry.IsEnabled, nil, standardIDs); err != nil {
 		return nil, err
 	}
 
@@ -164,7 +165,7 @@ func (s *ForkFitmentEntryService) Create(input ForkFitmentEntryInput) (*fitmentc
 		if s.associationRepo == nil {
 			return nil
 		}
-		return s.associationRepo.WithTx(tx).ReplaceForkSpecifications(entry.ID, hubSpecificationIDs)
+		return s.associationRepo.WithTx(tx).ReplaceForkStandards(entry.ID, standardIDs)
 	}); err != nil {
 		if errors.Is(err, ErrForkFitmentEntryDuplicate) || isUniqueViolation(err) {
 			return nil, ErrForkFitmentEntryDuplicate
@@ -189,12 +190,12 @@ func (s *ForkFitmentEntryService) Update(id uint, input ForkFitmentEntryInput) (
 	if err := validateForkFitmentEntry(entry); err != nil {
 		return nil, err
 	}
-	hubSpecificationIDs, err := normalizeHubSpecificationIDs(input.HubSpecificationIDs, ErrForkFitmentEntryInvalid)
+	standardIDs, err := normalizeAxleInterfaceStandardIDs(input.AxleInterfaceStandardIDs, ErrForkFitmentEntryInvalid)
 	if err != nil {
 		return nil, err
 	}
-	existingHubIDs := hubSpecificationIDsFromForkEntry(existing)
-	if err := s.validateForkHubSpecifications(entry.IsEnabled, existingHubIDs, hubSpecificationIDs); err != nil {
+	existingStandardIDs := axleInterfaceStandardIDsFromForkEntry(existing)
+	if err := s.validateForkAxleInterfaceStandards(entry.IsEnabled, existingStandardIDs, standardIDs); err != nil {
 		return nil, err
 	}
 
@@ -214,7 +215,7 @@ func (s *ForkFitmentEntryService) Update(id uint, input ForkFitmentEntryInput) (
 		if s.associationRepo == nil {
 			return nil
 		}
-		return s.associationRepo.WithTx(tx).ReplaceForkSpecifications(id, hubSpecificationIDs)
+		return s.associationRepo.WithTx(tx).ReplaceForkStandards(id, standardIDs)
 	}); err != nil {
 		if errors.Is(err, ErrForkFitmentEntryDuplicate) || isUniqueViolation(err) {
 			return nil, ErrForkFitmentEntryDuplicate
@@ -233,8 +234,8 @@ func (s *ForkFitmentEntryService) UpdateStatus(id uint, enabled bool) (*fitmentc
 		if err := validateForkFitmentEntry(entry); err != nil {
 			return nil, fmt.Errorf("%w: cannot enable incomplete entry: %v", ErrForkFitmentEntryInvalid, err)
 		}
-		hubSpecificationIDs := hubSpecificationIDListFromForkEntry(entry)
-		if err := s.validateForkHubSpecifications(true, hubSpecificationIDsFromForkEntry(entry), hubSpecificationIDs); err != nil {
+		standardIDs := axleInterfaceStandardIDListFromForkEntry(entry)
+		if err := s.validateForkAxleInterfaceStandards(true, axleInterfaceStandardIDsFromForkEntry(entry), standardIDs); err != nil {
 			return nil, err
 		}
 	}
@@ -277,61 +278,69 @@ func validateForkFitmentEntry(entry *fitmentcatalogdomain.ForkFitmentEntry) erro
 	return nil
 }
 
-func (s *ForkFitmentEntryService) validateForkHubSpecifications(
+func (s *ForkFitmentEntryService) validateForkAxleInterfaceStandards(
 	forkEnabled bool,
-	existingHubIDs map[uint]struct{},
-	hubSpecificationIDs []uint,
+	existingStandardIDs map[uint]struct{},
+	standardIDs []uint,
 ) error {
-	if len(hubSpecificationIDs) == 0 {
+	if len(standardIDs) == 0 {
 		if forkEnabled {
-			return fmt.Errorf("%w: at least one enabled front hub specification is required", ErrForkFitmentEntryInvalid)
+			return fmt.Errorf("%w: at least one usable front axle interface standard is required", ErrForkFitmentEntryInvalid)
 		}
 		return nil
 	}
-	if s.hubRepo == nil {
-		return fmt.Errorf("%w: hub specification repository is unavailable", ErrForkFitmentEntryInvalid)
+	if s.standardRepo == nil {
+		return fmt.Errorf("%w: axle interface standard repository is unavailable", ErrForkFitmentEntryInvalid)
 	}
 
-	specifications, err := s.hubRepo.FindByIDs(hubSpecificationIDs)
+	standards, err := s.standardRepo.FindByIDs(standardIDs)
 	if err != nil {
 		return err
 	}
-	if len(specifications) != len(hubSpecificationIDs) {
-		return fmt.Errorf("%w: one or more hub specifications do not exist", ErrForkFitmentEntryInvalid)
+	if len(standards) != len(standardIDs) {
+		return fmt.Errorf("%w: one or more axle interface standards do not exist", ErrForkFitmentEntryInvalid)
 	}
 
-	for _, specification := range specifications {
-		if specification.Position != fitmentcatalogdomain.HubPositionFront {
-			return fmt.Errorf("%w: fork entries can only use front hub specifications", ErrForkFitmentEntryInvalid)
+	usableStandardCount := 0
+	for _, standard := range standards {
+		if standard.Position != axleinterfacecatalog.PositionFront {
+			return fmt.Errorf("%w: fork entries can only use front axle interface standards", ErrForkFitmentEntryInvalid)
 		}
-		if !specification.IsEnabled {
-			if _, wasAlreadyAssociated := existingHubIDs[specification.ID]; !wasAlreadyAssociated || forkEnabled {
-				return fmt.Errorf("%w: disabled hub specifications cannot be selected or enabled", ErrForkFitmentEntryInvalid)
+		if standard.LifecycleStatus == axleinterfacecatalog.LifecycleStatusActive ||
+			standard.LifecycleStatus == axleinterfacecatalog.LifecycleStatusRetired {
+			usableStandardCount++
+		}
+		if standard.LifecycleStatus != axleinterfacecatalog.LifecycleStatusActive {
+			if _, wasAlreadyAssociated := existingStandardIDs[standard.ID]; !wasAlreadyAssociated {
+				return fmt.Errorf("%w: only active axle interface standards can be newly selected", ErrForkFitmentEntryInvalid)
 			}
 		}
+	}
+	if forkEnabled && usableStandardCount == 0 {
+		return fmt.Errorf("%w: enabled fork entries require an active or retired front axle interface standard", ErrForkFitmentEntryInvalid)
 	}
 
 	return nil
 }
 
-func hubSpecificationIDsFromForkEntry(entry *fitmentcatalogdomain.ForkFitmentEntry) map[uint]struct{} {
+func axleInterfaceStandardIDsFromForkEntry(entry *fitmentcatalogdomain.ForkFitmentEntry) map[uint]struct{} {
 	ids := make(map[uint]struct{})
 	if entry == nil {
 		return ids
 	}
-	for _, specification := range entry.HubSpecifications {
-		ids[specification.ID] = struct{}{}
+	for _, standard := range entry.AxleInterfaceStandards {
+		ids[standard.ID] = struct{}{}
 	}
 	return ids
 }
 
-func hubSpecificationIDListFromForkEntry(entry *fitmentcatalogdomain.ForkFitmentEntry) []uint {
-	if entry == nil || len(entry.HubSpecifications) == 0 {
+func axleInterfaceStandardIDListFromForkEntry(entry *fitmentcatalogdomain.ForkFitmentEntry) []uint {
+	if entry == nil || len(entry.AxleInterfaceStandards) == 0 {
 		return []uint{}
 	}
-	ids := make([]uint, 0, len(entry.HubSpecifications))
-	for _, specification := range entry.HubSpecifications {
-		ids = append(ids, specification.ID)
+	ids := make([]uint, 0, len(entry.AxleInterfaceStandards))
+	for _, standard := range entry.AxleInterfaceStandards {
+		ids = append(ids, standard.ID)
 	}
 	return ids
 }

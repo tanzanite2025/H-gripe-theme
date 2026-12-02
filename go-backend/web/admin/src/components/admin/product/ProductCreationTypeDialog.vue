@@ -54,7 +54,7 @@ const options: Array<{ value: ProductCreationType; title: string; description: s
   { value: 'bicycle-tire', title: '自行车外胎', description: '按外胎专用规格新建商品；制造商资料缺失的字段可以留空。' },
   { value: 'spoke', title: '自行车辐条', description: '按辐条专用产品规格新建；型号必填，其它技术资料可留空。' },
   { value: 'wheelset', title: 'WHEELSET 轮组', description: '分别填写前后轮的产品级规格；没有可靠资料的可选字段可以留空。' },
-  { value: 'hub', title: '自行车花鼓', description: '按前花鼓、后花鼓或套装建立独立商品；每个销售 SKU 填写实际轴、刹车、辐条和驱动配置。' },
+  { value: 'hub', title: '自行车花鼓', description: '同一系列下，每个销售 SKU 独立选择前花鼓、后花鼓或套装，并从共享目录选择轴接口规格。' },
   { value: 'carbon-rim', title: '碳纤维车圈', description: '单只碟刹车圈：填写截面规格、孔数与涂装，分别维护各销售 SKU 的价格和库存。' },
   {
     value: 'standard',

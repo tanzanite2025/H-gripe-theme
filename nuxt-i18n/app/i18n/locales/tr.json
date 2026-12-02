@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "Uyumluluk kataloğu",
       "title": "Kadro veya maşa bul",
-      "description": "Bağımsız uyumluluk kataloğunda marka, model veya yıla göre arama yapın. Sonuçlar, her kayıt için girilmiş göbek özelliklerini içerir.",
       "close": "Kapat",
       "tabListLabel": "Uyumluluk kataloğu bölümleri"
     },
@@ -1081,15 +1080,15 @@
       "initial": "Katalogda arama yapmak için marka, model veya yıl girin.",
       "empty": "Eşleşen kayıt bulunamadı.",
       "unavailable": "Uyumluluk verileri geçici olarak kullanılamıyor. Lütfen tekrar deneyin.",
-      "noHubSpecifications": "Göbek özelliği kaydedilmemiş."
+      "noAxleInterfaceStandards": "Aks arayüz standardı kaydedilmemiş."
     },
     "entry": {
       "series": "Seri",
       "generation": "Nesil",
       "market": "Pazar",
-      "hubSpecifications": "Göbek özellikleri",
       "unknownYear": "Yıl belirtilmemiş",
-      "allYears": "Tüm yıllar"
+      "allYears": "Tüm yıllar",
+      "axleInterfaceStandards": "Aks arayüz standartları"
     },
     "pagination": {
       "label": "Uyumluluk sonuçları",
@@ -1097,10 +1096,9 @@
       "next": "Sonraki sayfa",
       "page": "{totalPages} sayfadan {page}. sayfa"
     },
-    "hub": {
+    "axleInterface": {
       "position": "Konum",
       "axleType": "Aks tipi",
-      "axleSpacing": "Aks aralığı",
       "millimetres": "mm",
       "positions": {
         "front": "Ön",
@@ -1111,7 +1109,8 @@
         "thruAxle": "Thru axle",
         "boltOn": "Cıvatalı",
         "other": "Diğer"
-      }
+      },
+      "hubOverLocknutDimension": "Aks aralığı"
     }
   },
   "footer": {

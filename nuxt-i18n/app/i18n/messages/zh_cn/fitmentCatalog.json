@@ -5,7 +5,6 @@
   "dialog": {
     "eyebrow": "适配资料库",
     "title": "查询车架或前叉适配",
-    "description": "按品牌、型号或年份搜索独立的适配资料库。结果会显示该条目已录入的花鼓规格。",
     "close": "关闭",
     "tabListLabel": "适配资料库分类"
   },
@@ -26,15 +25,15 @@
     "initial": "请输入品牌、型号或年份来搜索资料库。",
     "empty": "没有找到匹配的记录。",
     "unavailable": "适配数据暂时无法使用，请稍后再试。",
-    "noHubSpecifications": "尚未录入花鼓规格。"
+    "noAxleInterfaceStandards": "尚未录入车轴接口标准。"
   },
   "entry": {
     "series": "系列",
     "generation": "代际",
     "market": "市场",
-    "hubSpecifications": "花鼓规格",
     "unknownYear": "未指定年份",
-    "allYears": "全部年份"
+    "allYears": "全部年份",
+    "axleInterfaceStandards": "车轴接口标准"
   },
   "pagination": {
     "label": "适配查询结果",
@@ -42,10 +41,9 @@
     "next": "下一页",
     "page": "第 {page} 页，共 {totalPages} 页"
   },
-  "hub": {
+  "axleInterface": {
     "position": "位置",
     "axleType": "轴类型",
-    "axleSpacing": "轴开档",
     "millimetres": "毫米",
     "positions": {
       "front": "前",
@@ -56,6 +54,7 @@
       "thruAxle": "筒轴",
       "boltOn": "螺栓固定",
       "other": "其他"
-    }
+    },
+    "hubOverLocknutDimension": "花鼓开档（OLD）"
   }
 }

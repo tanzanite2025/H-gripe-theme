@@ -6,6 +6,8 @@ import (
 	"time"
 
 	"gorm.io/gorm"
+
+	"commerce-platform/internal/domain/axleinterfacecatalog"
 )
 
 type YearMode string
@@ -34,8 +36,8 @@ type FrameFitmentEntry struct {
 	UpdatedAt      time.Time      `json:"updated_at"`
 	DeletedAt      gorm.DeletedAt `gorm:"index" json:"-"`
 
-	HubSpecifications     []HubSpecification `gorm:"-" json:"hub_specifications"`
-	HubSpecificationCount int                `gorm:"-" json:"hub_specification_count"`
+	AxleInterfaceStandards     []axleinterfacecatalog.BicycleAxleInterfaceStandard `gorm:"-" json:"axle_interface_standards"`
+	AxleInterfaceStandardCount int                                                 `gorm:"-" json:"axle_interface_standard_count"`
 }
 
 func (FrameFitmentEntry) TableName() string {

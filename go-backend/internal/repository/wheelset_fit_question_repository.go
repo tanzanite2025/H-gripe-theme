@@ -32,6 +32,18 @@ func (r *WheelsetFitQuestionnaireRepository) SaveDraftQuestion(versionID uint, b
 		if question == nil || question.QuestionnaireVersionID != draft.ID {
 			return gorm.ErrInvalidData
 		}
+		previousOptions := map[uint]wheelsetfit.Option{}
+		for _, previousQuestion := range draft.Questions {
+			for _, option := range previousQuestion.Options {
+				previousOptions[option.ID] = option
+			}
+		}
+		transactionRepository := NewWheelsetFitQuestionnaireRepository(tx)
+		for _, option := range question.Options {
+			if err := transactionRepository.validateQuestionOptionAxleCatalogReferences(option, previousOptions[option.ID]); err != nil {
+				return err
+			}
+		}
 
 		if question.ID == 0 {
 			if err := createWheelsetFitQuestion(tx, question); err != nil {

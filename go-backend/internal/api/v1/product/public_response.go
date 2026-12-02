@@ -158,18 +158,22 @@ type PublicProductSpecValue struct {
 }
 
 type PublicProductVariant struct {
-	CarbonRimSpecification  *productdomain.CarbonRimVariantSpecification `json:"carbon_rim_specification,omitempty"`
-	HubVariantSpecification *productdomain.HubVariantSpecification       `json:"hub_variant_specification,omitempty"`
-	ID                      uint                                         `json:"id"`
-	SKU                     string                                       `json:"sku,omitempty"`
-	Title                   string                                       `json:"title"`
-	WeightGrams             int                                          `json:"weight_grams,omitempty"`
-	Currency                string                                       `json:"currency"`
-	PriceDecimal            string                                       `json:"price_decimal"`
-	DisplayPrice            *PublicDisplayPrice                          `json:"display_price,omitempty"`
-	DisplayPrices           []PublicDisplayPrice                         `json:"display_prices,omitempty"`
-	IsDefault               bool                                         `json:"is_default"`
-	Availability            Availability                                 `json:"availability"`
+	ManufacturerProductIdentifier string                                                     `json:"manufacturer_product_identifier,omitempty"`
+	StandardProductIdentifier     string                                                     `json:"standard_product_identifier,omitempty"`
+	AxleInterfaceStandards        []productdomain.SalesVariantAxleInterfaceStandardReference `json:"axle_interface_standards,omitempty"`
+	CarbonRimSpecification        *productdomain.CarbonRimVariantSpecification               `json:"carbon_rim_specification,omitempty"`
+	WheelsetVariantSpecification  *productdomain.WheelsetVariantSpecification                `json:"wheelset_variant_specification,omitempty"`
+	HubVariantSpecification       *productdomain.HubVariantSpecification                     `json:"hub_variant_specification,omitempty"`
+	ID                            uint                                                       `json:"id"`
+	SKU                           string                                                     `json:"sku,omitempty"`
+	Title                         string                                                     `json:"title"`
+	WeightGrams                   int                                                        `json:"weight_grams,omitempty"`
+	Currency                      string                                                     `json:"currency"`
+	PriceDecimal                  string                                                     `json:"price_decimal"`
+	DisplayPrice                  *PublicDisplayPrice                                        `json:"display_price,omitempty"`
+	DisplayPrices                 []PublicDisplayPrice                                       `json:"display_prices,omitempty"`
+	IsDefault                     bool                                                       `json:"is_default"`
+	Availability                  Availability                                               `json:"availability"`
 }
 
 type PublicDisplayPrice struct {
@@ -476,18 +480,22 @@ func publicProductVariantFromDomainWithFulfillmentMode(item productdomain.Produc
 	priceMoney, _ := item.PriceMoney()
 	price, _ := priceMoney.FormatMajor()
 	return PublicProductVariant{
-		ID:                      item.ID,
-		SKU:                     item.SKU,
-		Title:                   item.Title,
-		CarbonRimSpecification:  item.CarbonRimSpecification,
-		HubVariantSpecification: item.HubVariantSpecification,
-		WeightGrams:             item.Weight,
-		Currency:                item.Currency,
-		PriceDecimal:            price,
-		DisplayPrice:            displayPriceForCurrency(displayCurrency, displayPrices),
-		DisplayPrices:           displayPrices,
-		IsDefault:               item.IsDefault,
-		Availability:            availabilityForVariant(item, productAvailable, fulfillmentMode),
+		ManufacturerProductIdentifier: item.ManufacturerProductIdentifier,
+		StandardProductIdentifier:     item.StandardProductIdentifier,
+		AxleInterfaceStandards:        item.AxleInterfaceStandards,
+		ID:                            item.ID,
+		SKU:                           item.SKU,
+		Title:                         item.Title,
+		CarbonRimSpecification:        item.CarbonRimSpecification,
+		WheelsetVariantSpecification:  item.WheelsetVariantSpecification,
+		HubVariantSpecification:       item.HubVariantSpecification,
+		WeightGrams:                   item.Weight,
+		Currency:                      item.Currency,
+		PriceDecimal:                  price,
+		DisplayPrice:                  displayPriceForCurrency(displayCurrency, displayPrices),
+		DisplayPrices:                 displayPrices,
+		IsDefault:                     item.IsDefault,
+		Availability:                  availabilityForVariant(item, productAvailable, fulfillmentMode),
 	}
 }
 

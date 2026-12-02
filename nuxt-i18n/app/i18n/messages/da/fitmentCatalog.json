@@ -5,7 +5,6 @@
   "dialog": {
     "eyebrow": "Kompatibilitetskatalog",
     "title": "Find dit stel eller din forgaffel",
-    "description": "Søg i det uafhængige kompatibilitetskatalog efter mærke, model eller år. Resultaterne indeholder de navspecifikationer, der er registreret for hvert opslag.",
     "close": "Luk",
     "tabListLabel": "Sektioner i kompatibilitetskataloget"
   },
@@ -26,15 +25,15 @@
     "initial": "Indtast et mærke, en model eller et år for at søge i kataloget.",
     "empty": "Der blev ikke fundet nogen matchende registreringer.",
     "unavailable": "Kompatibilitetsdata er midlertidigt utilgængelige. Prøv igen.",
-    "noHubSpecifications": "Der er ikke registreret nogen navspecifikationer."
+    "noAxleInterfaceStandards": "Der er ikke registreret standarder for akselgrænseflader."
   },
   "entry": {
     "series": "Serie",
     "generation": "Generation",
     "market": "Marked",
-    "hubSpecifications": "Navspecifikationer",
     "unknownYear": "År ikke angivet",
-    "allYears": "Alle år"
+    "allYears": "Alle år",
+    "axleInterfaceStandards": "Standarder for akselgrænseflader"
   },
   "pagination": {
     "label": "Kompatibilitetsresultater",
@@ -42,10 +41,9 @@
     "next": "Næste side",
     "page": "Side {page} af {totalPages}"
   },
-  "hub": {
+  "axleInterface": {
     "position": "Position",
     "axleType": "Akseltype",
-    "axleSpacing": "Akselafstand",
     "millimetres": "mm",
     "positions": {
       "front": "Foran",
@@ -56,6 +54,7 @@
       "thruAxle": "Gennemgående aksel",
       "boltOn": "Boltmonteret",
       "other": "Andet"
-    }
+    },
+    "hubOverLocknutDimension": "Akselafstand"
   }
 }

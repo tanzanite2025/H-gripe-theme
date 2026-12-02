@@ -16,18 +16,18 @@ type FrameFitmentEntryHandler struct {
 }
 
 type frameFitmentEntryRequest struct {
-	BrandName           string                        `json:"brand_name"`
-	ModelName           string                        `json:"model_name"`
-	SeriesName          string                        `json:"series_name"`
-	GenerationName      string                        `json:"generation_name"`
-	YearMode            fitmentcatalogdomain.YearMode `json:"year_mode"`
-	YearFrom            *int                          `json:"year_from"`
-	YearTo              *int                          `json:"year_to"`
-	MarketCode          string                        `json:"market_code"`
-	Notes               string                        `json:"notes"`
-	IsEnabled           bool                          `json:"is_enabled"`
-	SortOrder           int                           `json:"sort_order"`
-	HubSpecificationIDs []uint                        `json:"hub_specification_ids"`
+	BrandName                string                        `json:"brand_name"`
+	ModelName                string                        `json:"model_name"`
+	SeriesName               string                        `json:"series_name"`
+	GenerationName           string                        `json:"generation_name"`
+	YearMode                 fitmentcatalogdomain.YearMode `json:"year_mode"`
+	YearFrom                 *int                          `json:"year_from"`
+	YearTo                   *int                          `json:"year_to"`
+	MarketCode               string                        `json:"market_code"`
+	Notes                    string                        `json:"notes"`
+	IsEnabled                bool                          `json:"is_enabled"`
+	SortOrder                int                           `json:"sort_order"`
+	AxleInterfaceStandardIDs []uint                        `json:"axle_interface_standard_ids"`
 }
 
 func NewFrameFitmentEntryHandler(service *service.FrameFitmentEntryService) *FrameFitmentEntryHandler {
@@ -147,18 +147,18 @@ func (h *FrameFitmentEntryHandler) Delete(c *gin.Context) {
 
 func toFrameFitmentInput(request frameFitmentEntryRequest) service.FrameFitmentEntryInput {
 	return service.FrameFitmentEntryInput{
-		BrandName:           request.BrandName,
-		ModelName:           request.ModelName,
-		SeriesName:          request.SeriesName,
-		GenerationName:      request.GenerationName,
-		YearMode:            request.YearMode,
-		YearFrom:            request.YearFrom,
-		YearTo:              request.YearTo,
-		MarketCode:          request.MarketCode,
-		Notes:               request.Notes,
-		IsEnabled:           request.IsEnabled,
-		SortOrder:           request.SortOrder,
-		HubSpecificationIDs: request.HubSpecificationIDs,
+		BrandName:                request.BrandName,
+		ModelName:                request.ModelName,
+		SeriesName:               request.SeriesName,
+		GenerationName:           request.GenerationName,
+		YearMode:                 request.YearMode,
+		YearFrom:                 request.YearFrom,
+		YearTo:                   request.YearTo,
+		MarketCode:               request.MarketCode,
+		Notes:                    request.Notes,
+		IsEnabled:                request.IsEnabled,
+		SortOrder:                request.SortOrder,
+		AxleInterfaceStandardIDs: request.AxleInterfaceStandardIDs,
 	}
 }
 

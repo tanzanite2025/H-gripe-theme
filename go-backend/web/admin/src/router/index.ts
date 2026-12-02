@@ -175,10 +175,10 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '前叉', permission: 'fitment_catalog:view' }
       },
       {
-        path: 'fitment-catalog/hub-specifications',
-        name: 'FitmentHubSpecifications',
-        component: () => import('@/views/HubSpecificationEntries.vue'),
-        meta: { title: '花鼓规格', permission: 'fitment_catalog:view' }
+        path: 'fitment-catalog/axle-interface-standards',
+        name: 'AxleInterfaceStandards',
+        component: () => import('@/views/BicycleAxleInterfaceStandardEntries.vue'),
+        meta: { title: '车轮轴接口标准', permission: 'fitment_catalog:view' }
       },
       {
         path: 'spoke-calculator',

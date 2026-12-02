@@ -102,6 +102,7 @@ func (cfg Configuration) collectProductCatalogMediaReferences(snapshot productCa
 				for _, column := range productCatalogKnownPlainTextFieldsExcludedFromMediaDiscovery(name) {
 					delete(fields, column)
 				}
+				removeManufacturerProductSourceCitationsFromMediaDiscovery(name, fields)
 			}
 			if err := inspectValue(fields, ""); err != nil {
 				return nil, err

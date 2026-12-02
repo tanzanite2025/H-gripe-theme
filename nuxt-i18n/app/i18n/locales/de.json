@@ -1060,7 +1060,6 @@
     "dialog": {
       "eyebrow": "Kompatibilitätskatalog",
       "title": "Rahmen oder Gabel finden",
-      "description": "Durchsuche den unabhängigen Kompatibilitätskatalog nach Marke, Modell oder Jahr. Die Ergebnisse enthalten die für jeden Eintrag erfassten Nabenspezifikationen.",
       "close": "Schließen",
       "tabListLabel": "Bereiche des Kompatibilitätskatalogs"
     },
@@ -1081,15 +1080,15 @@
       "initial": "Gib eine Marke, ein Modell oder ein Jahr ein, um den Katalog zu durchsuchen.",
       "empty": "Keine passenden Einträge gefunden.",
       "unavailable": "Die Kompatibilitätsdaten sind vorübergehend nicht verfügbar. Bitte versuche es erneut.",
-      "noHubSpecifications": "Es wurden keine Nabenspezifikationen erfasst."
+      "noAxleInterfaceStandards": "Es wurden keine Achsschnittstellenstandards erfasst."
     },
     "entry": {
       "series": "Serie",
       "generation": "Generation",
       "market": "Markt",
-      "hubSpecifications": "Nabenspezifikationen",
       "unknownYear": "Jahr nicht angegeben",
-      "allYears": "Alle Jahre"
+      "allYears": "Alle Jahre",
+      "axleInterfaceStandards": "Achsschnittstellenstandards"
     },
     "pagination": {
       "label": "Kompatibilitätsergebnisse",
@@ -1097,10 +1096,9 @@
       "next": "Nächste Seite",
       "page": "Seite {page} von {totalPages}"
     },
-    "hub": {
+    "axleInterface": {
       "position": "Position",
       "axleType": "Achstyp",
-      "axleSpacing": "Achsbreite",
       "millimetres": "mm",
       "positions": {
         "front": "Vorne",
@@ -1111,7 +1109,8 @@
         "thruAxle": "Steckachse",
         "boltOn": "Bolzenbefestigung",
         "other": "Andere"
-      }
+      },
+      "hubOverLocknutDimension": "Achsbreite"
     }
   },
   "footer": {

@@ -9,15 +9,7 @@
     @click="openChatFromStorefrontChatEntryHandle"
   >
     <span class="storefront-chat-entry-handle__icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path
-          d="M15 18L9 12L15 6"
-          stroke="currentColor"
-          stroke-width="2.25"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
-      </svg>
+      <Icon name="lucide:headset" />
     </span>
     <span
       v-if="totalUnreadCount > 0"
@@ -144,8 +136,8 @@ onBeforeUnmount(() => {
 
 .storefront-chat-entry-handle__icon {
   display: inline-flex;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
   align-items: center;
   justify-content: center;
 }

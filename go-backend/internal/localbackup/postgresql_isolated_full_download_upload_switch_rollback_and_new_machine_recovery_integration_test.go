@@ -16,9 +16,13 @@ import (
 	"commerce-platform/internal/pkg/maintenancegate"
 )
 
-func waitForIndependentRecoveryTask(t *testing.T, manager *Manager, id string) *Task {
+func waitForIndependentRecoveryTask(t *testing.T, manager *Manager, id string, maximumDuration ...time.Duration) *Task {
 	t.Helper()
-	deadline := time.Now().Add(90 * time.Second)
+	maximumWait := 90 * time.Second
+	if len(maximumDuration) > 0 {
+		maximumWait = maximumDuration[0]
+	}
+	deadline := time.Now().Add(maximumWait)
 	for time.Now().Before(deadline) {
 		task, err := manager.GetTask(id)
 		require.NoError(t, err)

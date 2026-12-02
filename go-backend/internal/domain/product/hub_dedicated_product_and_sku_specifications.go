@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"sort"
 	"strings"
 )
 
@@ -18,15 +19,6 @@ const (
 	HubSalesUnitHubset   HubSalesUnit = "hubset"
 )
 
-type HubProductAxleType string
-
-const (
-	HubProductAxleTypeQuickRelease HubProductAxleType = "quick_release"
-	HubProductAxleTypeThruAxle     HubProductAxleType = "thru_axle"
-	HubProductAxleTypeBoltOn       HubProductAxleType = "bolt_on"
-	HubProductAxleTypeOther        HubProductAxleType = "other"
-)
-
 type HubProductPosition string
 
 const (
@@ -35,18 +27,8 @@ const (
 )
 
 type HubSpecification struct {
-	SchemaVersion int                      `json:"schema_version"`
-	SalesUnit     HubSalesUnit             `json:"sales_unit"`
-	Model         string                   `json:"model"`
-	RidingUses    []string                 `json:"riding_uses"`
-	FrontHub      *HubProductPositionFacts `json:"front_hub,omitempty"`
-	RearHub       *HubProductPositionFacts `json:"rear_hub,omitempty"`
-}
-
-type HubProductPositionFacts struct {
-	Material            string                  `json:"material,omitempty"`
-	BearingType         string                  `json:"bearing_type,omitempty"`
-	SpokeFlangeGeometry *HubSpokeFlangeGeometry `json:"spoke_flange_geometry,omitempty"`
+	SchemaVersion int    `json:"schema_version"`
+	SeriesName    string `json:"series_name"`
 }
 
 type HubSpokeFlangeGeometry struct {
@@ -57,22 +39,27 @@ type HubSpokeFlangeGeometry struct {
 }
 
 type HubVariantSpecification struct {
-	FrontHub *HubVariantPositionConfiguration `json:"front_hub,omitempty"`
-	RearHub  *HubVariantPositionConfiguration `json:"rear_hub,omitempty"`
+	SchemaVersion int                              `json:"schema_version"`
+	SalesUnit     HubSalesUnit                     `json:"sales_unit"`
+	Model         string                           `json:"model"`
+	RidingUses    []string                         `json:"riding_uses"`
+	FrontHub      *HubVariantPositionConfiguration `json:"front_hub,omitempty"`
+	RearHub       *HubVariantPositionConfiguration `json:"rear_hub,omitempty"`
 }
 
 type HubVariantPositionConfiguration struct {
-	AxleType              string   `json:"axle_type"`
-	AxleStandard          string   `json:"axle_standard"`
-	AxleSpacingMM         int      `json:"axle_spacing_mm"`
-	BrakeInterface        string   `json:"brake_interface"`
-	SpokeHoleCount        int      `json:"spoke_hole_count"`
-	SpokeHoleDistribution string   `json:"spoke_hole_distribution,omitempty"`
-	SpokeHeadStyle        string   `json:"spoke_head_style"`
-	SpokeHoleDiameterMM   *float64 `json:"spoke_hole_diameter_mm,omitempty"`
-	WeightG               *float64 `json:"weight_g,omitempty"`
-	DriveInterface        string   `json:"drive_interface,omitempty"`
-	FreehubBody           string   `json:"freehub_body,omitempty"`
+	Material                   string                  `json:"material,omitempty"`
+	BearingType                string                  `json:"bearing_type,omitempty"`
+	SpokeFlangeGeometry        *HubSpokeFlangeGeometry `json:"spoke_flange_geometry,omitempty"`
+	AxleInterfaceStandardCodes []string                `json:"axle_interface_standard_codes"`
+	BrakeInterface             string                  `json:"brake_interface"`
+	SpokeHoleCount             int                     `json:"spoke_hole_count"`
+	SpokeHoleDistribution      string                  `json:"spoke_hole_distribution,omitempty"`
+	SpokeHeadStyle             string                  `json:"spoke_head_style"`
+	SpokeHoleDiameterMM        *float64                `json:"spoke_hole_diameter_mm,omitempty"`
+	WeightG                    *float64                `json:"weight_g,omitempty"`
+	DriveInterface             string                  `json:"drive_interface,omitempty"`
+	FreehubBody                string                  `json:"freehub_body,omitempty"`
 }
 
 func (spec *HubSpecification) UnmarshalJSON(data []byte) error {
@@ -83,6 +70,15 @@ func (spec *HubSpecification) UnmarshalJSON(data []byte) error {
 }
 
 func (spec *HubVariantSpecification) UnmarshalJSON(data []byte) error {
+	var positions map[string]json.RawMessage
+	if err := json.Unmarshal(data, &positions); err != nil {
+		return err
+	}
+	for _, position := range []string{"front_hub", "rear_hub"} {
+		if value, exists := positions[position]; exists && bytes.Equal(bytes.TrimSpace(value), []byte("null")) {
+			return fmt.Errorf("hub_variant_specification.%s must be omitted or contain an object, not null", position)
+		}
+	}
 	type hubVariantSpecificationJSON HubVariantSpecification
 	decoder := json.NewDecoder(bytes.NewReader(data))
 	decoder.DisallowUnknownFields()
@@ -90,6 +86,13 @@ func (spec *HubVariantSpecification) UnmarshalJSON(data []byte) error {
 }
 
 func (spec *HubSpecification) Normalize() {
+	if spec == nil {
+		return
+	}
+	spec.SeriesName = strings.TrimSpace(spec.SeriesName)
+}
+
+func (spec *HubVariantSpecification) Normalize() {
 	if spec == nil {
 		return
 	}
@@ -104,26 +107,10 @@ func (spec *HubSpecification) Normalize() {
 	}
 }
 
-func (facts *HubProductPositionFacts) normalize() {
-	facts.Material = strings.TrimSpace(facts.Material)
-	facts.BearingType = strings.TrimSpace(facts.BearingType)
-}
-
-func (spec *HubVariantSpecification) Normalize() {
-	if spec == nil {
-		return
-	}
-	if spec.FrontHub != nil {
-		spec.FrontHub.normalize()
-	}
-	if spec.RearHub != nil {
-		spec.RearHub.normalize()
-	}
-}
-
 func (configuration *HubVariantPositionConfiguration) normalize() {
-	configuration.AxleType = strings.ToLower(strings.TrimSpace(configuration.AxleType))
-	configuration.AxleStandard = strings.TrimSpace(configuration.AxleStandard)
+	configuration.Material = strings.TrimSpace(configuration.Material)
+	configuration.BearingType = strings.TrimSpace(configuration.BearingType)
+	sort.Strings(configuration.AxleInterfaceStandardCodes)
 	configuration.BrakeInterface = strings.ToLower(strings.TrimSpace(configuration.BrakeInterface))
 	configuration.SpokeHoleDistribution = strings.ToLower(strings.TrimSpace(configuration.SpokeHoleDistribution))
 	configuration.SpokeHeadStyle = strings.ToLower(strings.TrimSpace(configuration.SpokeHeadStyle))
@@ -131,58 +118,36 @@ func (configuration *HubVariantPositionConfiguration) normalize() {
 	configuration.FreehubBody = strings.TrimSpace(configuration.FreehubBody)
 }
 
-func isSupportedHubProductAxleType(axleType HubProductAxleType) bool {
-	switch axleType {
-	case HubProductAxleTypeQuickRelease, HubProductAxleTypeThruAxle, HubProductAxleTypeBoltOn, HubProductAxleTypeOther:
-		return true
-	default:
-		return false
-	}
-}
-
 func ValidateHubSpecification(spec *HubSpecification) error {
-	if spec == nil || spec.SchemaVersion != 1 {
-		return fmt.Errorf("hub_specification requires schema_version 1")
+	if spec == nil || spec.SchemaVersion != 2 {
+		return fmt.Errorf("hub_specification requires schema_version 2")
 	}
-	if spec.SalesUnit != HubSalesUnitFrontHub && spec.SalesUnit != HubSalesUnitRearHub && spec.SalesUnit != HubSalesUnitHubset {
-		return fmt.Errorf("hub_specification.sales_unit must be front_hub, rear_hub or hubset")
-	}
-	if strings.TrimSpace(spec.Model) == "" || len(spec.Model) > 160 {
-		return fmt.Errorf("hub_specification.model is required and must not exceed 160 bytes")
-	}
-	if err := ValidateProductRidingUses(spec.RidingUses, true); err != nil {
-		return err
-	}
-	if requiresFrontHub(spec.SalesUnit) != (spec.FrontHub != nil) {
-		return fmt.Errorf("hub_specification.front_hub does not match sales_unit")
-	}
-	if requiresRearHub(spec.SalesUnit) != (spec.RearHub != nil) {
-		return fmt.Errorf("hub_specification.rear_hub does not match sales_unit")
-	}
-	if spec.FrontHub != nil {
-		if err := validateHubProductPositionFacts("front_hub", spec.FrontHub); err != nil {
-			return err
-		}
-	}
-	if spec.RearHub != nil {
-		if err := validateHubProductPositionFacts("rear_hub", spec.RearHub); err != nil {
-			return err
-		}
+	if strings.TrimSpace(spec.SeriesName) == "" || len(spec.SeriesName) > 160 {
+		return fmt.Errorf("hub_specification.series_name is required and must not exceed 160 bytes")
 	}
 	return nil
 }
 
 func ValidateHubVariantSpecification(productSpecification *HubSpecification, variantSpecification *HubVariantSpecification) error {
-	if productSpecification == nil {
-		return fmt.Errorf("hub_specification is required before validating hub SKU configuration")
+	if err := ValidateHubSpecification(productSpecification); err != nil {
+		return err
 	}
-	if variantSpecification == nil {
-		return fmt.Errorf("hub SKU requires hub_variant_specification")
+	if variantSpecification == nil || variantSpecification.SchemaVersion != 3 {
+		return fmt.Errorf("hub SKU requires hub_variant_specification schema_version 3")
 	}
-	if requiresFrontHub(productSpecification.SalesUnit) != (variantSpecification.FrontHub != nil) {
+	if variantSpecification.SalesUnit != HubSalesUnitFrontHub && variantSpecification.SalesUnit != HubSalesUnitRearHub && variantSpecification.SalesUnit != HubSalesUnitHubset {
+		return fmt.Errorf("hub_variant_specification.sales_unit must be front_hub, rear_hub or hubset")
+	}
+	if strings.TrimSpace(variantSpecification.Model) == "" || len(variantSpecification.Model) > 160 {
+		return fmt.Errorf("hub_variant_specification.model is required and must not exceed 160 bytes")
+	}
+	if err := ValidateProductRidingUses(variantSpecification.RidingUses, true); err != nil {
+		return err
+	}
+	if requiresFrontHub(variantSpecification.SalesUnit) != (variantSpecification.FrontHub != nil) {
 		return fmt.Errorf("hub_variant_specification.front_hub does not match sales_unit")
 	}
-	if requiresRearHub(productSpecification.SalesUnit) != (variantSpecification.RearHub != nil) {
+	if requiresRearHub(variantSpecification.SalesUnit) != (variantSpecification.RearHub != nil) {
 		return fmt.Errorf("hub_variant_specification.rear_hub does not match sales_unit")
 	}
 	if variantSpecification.FrontHub != nil {
@@ -203,6 +168,8 @@ func HubVariantSalesConfigurationIdentity(specification *HubVariantSpecification
 		return ""
 	}
 	identity := *specification
+	identity.Model = ""
+	identity.RidingUses = nil
 	if identity.FrontHub != nil {
 		front := *identity.FrontHub
 		front.WeightG = nil
@@ -217,6 +184,24 @@ func HubVariantSalesConfigurationIdentity(specification *HubVariantSpecification
 	return string(encoded)
 }
 
+func HubVariantMechanicalConfigurationWithoutAxleCodeSelectionIdentity(specification *HubVariantSpecification) string {
+	if specification == nil {
+		return ""
+	}
+	identity := *specification
+	if identity.FrontHub != nil {
+		front := *identity.FrontHub
+		front.AxleInterfaceStandardCodes = nil
+		identity.FrontHub = &front
+	}
+	if identity.RearHub != nil {
+		rear := *identity.RearHub
+		rear.AxleInterfaceStandardCodes = nil
+		identity.RearHub = &rear
+	}
+	return HubVariantSalesConfigurationIdentity(&identity)
+}
+
 func requiresFrontHub(salesUnit HubSalesUnit) bool {
 	return salesUnit == HubSalesUnitFrontHub || salesUnit == HubSalesUnitHubset
 }
@@ -225,12 +210,12 @@ func requiresRearHub(salesUnit HubSalesUnit) bool {
 	return salesUnit == HubSalesUnitRearHub || salesUnit == HubSalesUnitHubset
 }
 
-func validateHubProductPositionFacts(position string, facts *HubProductPositionFacts) error {
+func validateHubVariantPositionFacts(position string, facts *HubVariantPositionConfiguration) error {
 	if len(facts.Material) > 120 {
-		return fmt.Errorf("hub_specification.%s.material exceeds 120 bytes", position)
+		return fmt.Errorf("hub_variant_specification.%s.material exceeds 120 bytes", position)
 	}
 	if len(facts.BearingType) > 120 {
-		return fmt.Errorf("hub_specification.%s.bearing_type exceeds 120 bytes", position)
+		return fmt.Errorf("hub_variant_specification.%s.bearing_type exceeds 120 bytes", position)
 	}
 	if facts.SpokeFlangeGeometry != nil {
 		geometry := facts.SpokeFlangeGeometry
@@ -247,7 +232,7 @@ func validateHubProductPositionFacts(position string, facts *HubProductPositionF
 			}
 		}
 		if filled != len(values) {
-			return fmt.Errorf("hub_specification.%s.spoke_flange_geometry requires all four flange measurements", position)
+			return fmt.Errorf("hub_variant_specification.%s.spoke_flange_geometry requires all four flange measurements", position)
 		}
 		for index, value := range values {
 			maximum := 100.0
@@ -255,7 +240,7 @@ func validateHubProductPositionFacts(position string, facts *HubProductPositionF
 				maximum = 150
 			}
 			if !isFiniteHubMeasurement(*value) || *value <= 0 || *value > maximum {
-				return fmt.Errorf("hub_specification.%s.spoke_flange_geometry measurement is outside its supported range", position)
+				return fmt.Errorf("hub_variant_specification.%s.spoke_flange_geometry measurement is outside its supported range", position)
 			}
 		}
 	}
@@ -263,14 +248,11 @@ func validateHubProductPositionFacts(position string, facts *HubProductPositionF
 }
 
 func validateHubVariantPositionConfiguration(position string, configuration *HubVariantPositionConfiguration, rear bool) error {
-	if !isSupportedHubProductAxleType(HubProductAxleType(configuration.AxleType)) {
-		return fmt.Errorf("hub_variant_specification.%s.axle_type is unsupported", position)
+	if err := validateHubVariantPositionFacts(position, configuration); err != nil {
+		return err
 	}
-	if configuration.AxleStandard == "" || len(configuration.AxleStandard) > 120 {
-		return fmt.Errorf("hub_variant_specification.%s.axle_standard is required and must not exceed 120 bytes", position)
-	}
-	if configuration.AxleSpacingMM <= 0 || configuration.AxleSpacingMM > 250 {
-		return fmt.Errorf("hub_variant_specification.%s.axle_spacing_mm must be between 1 and 250 mm", position)
+	if err := ValidateProductAxleInterfaceStandardCodes(configuration.AxleInterfaceStandardCodes); err != nil {
+		return fmt.Errorf("hub_variant_specification.%s: %w", position, err)
 	}
 	switch configuration.BrakeInterface {
 	case "6_bolt", "center_lock", "rim_brake", "no_disc_mount", "other":

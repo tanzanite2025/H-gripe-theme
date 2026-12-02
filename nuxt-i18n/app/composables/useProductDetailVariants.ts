@@ -1,5 +1,5 @@
 import { computed, ref, watch, type Ref } from 'vue'
-import { useI18n, useRoute } from '#imports'
+import { useI18n, useRoute, useRouter } from '#imports'
 import { majorToMinor, minorToMajor } from '~/utils/money'
 import { buildHubSalesVariantDisplayLabel } from '~/utils/productDetail/hubSalesVariantDisplayLabel'
 import {
@@ -23,6 +23,7 @@ export function useProductDetailVariants(
   displayCurrency: Ref<string>,
 ) {
   const route = useRoute()
+  const router = useRouter()
   const { locale } = useI18n()
   const selectedVariantId = ref<number | null>(null)
 
@@ -71,6 +72,15 @@ export function useProductDetailVariants(
       || variants[0]
     if (defaultVariant) selectedVariantId.value = defaultVariant.id
   }, { immediate: true })
+
+  watch(selectedVariantId, async (variantId) => {
+    if (!import.meta.client || !variantId || requestedVariantId.value === variantId) return
+    if (!activeVariants.value.some(variant => variant.id === variantId)) return
+    await router.replace({
+      query: { ...route.query, variant: String(variantId) },
+      hash: route.hash,
+    })
+  })
 
   const selectedVariant = computed(() => {
     if (!selectedVariantId.value) return null
@@ -298,7 +308,7 @@ export function useProductDetailVariants(
   }
 
   const variantOptionGroups = computed<ProductVariantOptionGroup[]>(() => {
-    if (product.value?.product_type === 'hub') return []
+    if (product.value?.product_type === 'hub' || product.value?.product_type === 'wheelset') return []
     return variantOptionSlugs.value
       .map((slug) => {
         const definition = specDefinitionsBySlug.value.get(slug)
@@ -369,9 +379,14 @@ export function useProductDetailVariants(
   }
 
   const variantLabel = (variant: ProductVariant) => {
+    if (product.value?.product_type === 'wheelset') {
+      const standards = (variant.axle_interface_standards || []).map(standard => standard.display_name)
+      return [variant.title || variant.sku, ...standards].filter(Boolean).join(' · ')
+    }
     if (product.value?.product_type === 'hub') {
       return buildHubSalesVariantDisplayLabel({
         specification: variant.hub_variant_specification,
+        axleInterfaceStandards: variant.axle_interface_standards,
         locale: locale.value,
         title: variant.title,
         sku: variant.sku,

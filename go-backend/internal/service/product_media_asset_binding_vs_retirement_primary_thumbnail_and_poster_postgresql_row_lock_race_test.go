@@ -31,7 +31,7 @@ func TestPostgreSQLProductMediaBindingAndRetirementSerializePrimaryThumbnailAndP
 				products := repository.NewProductRepository(db)
 				products.ConfigureProductMediaTransactionalAssetBindingResolver(assets)
 				asset := createRegisteredPublicImageForProductMediaBindingTest(t, db, "catalog/racing-photo.png")
-				placement := product.ProductMedia{URL: "https://external.example.test/unmanaged.png", MediaType: "image"}
+				placement := product.ProductMedia{URL: "/company/products/owned-product.png", MediaType: "image"}
 				switch field {
 				case "primary":
 					placement.URL = "/uploads/" + asset.StorageKey

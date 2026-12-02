@@ -29,13 +29,13 @@
       {{ entry.notes }}
     </p>
 
-    <FitmentHubSpecificationList :specifications="entry.hub_specifications" />
+    <FitmentAxleInterfaceStandards :standards="entry.axle_interface_standards" />
   </article>
 </template>
 
 <script setup lang="ts">
 import { useI18n } from '#imports'
-import FitmentHubSpecificationList from '~/components/fitment-catalog/FitmentHubSpecificationList.vue'
+import FitmentAxleInterfaceStandards from '~/components/fitment-catalog/FitmentAxleInterfaceStandards.vue'
 import type {
   FitmentFrameEntry,
   FitmentForkEntry,

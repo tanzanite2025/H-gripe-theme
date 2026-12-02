@@ -42,21 +42,19 @@ func (b *dependencyServicesBuilder) build() error {
 		b.repos.ProductProfitCalculation,
 	)
 	productSupplierCostRecordService.ConfigureCatalogRepository(b.repos.ProductSupplierCostCatalog)
-	fitmentHubSpecificationService := service.NewFitmentHubSpecificationService(
-		b.repos.FitmentHubSpecification,
-		b.repos.FitmentFrameHubSpecification,
+	bicycleAxleInterfaceStandardService := service.NewBicycleAxleInterfaceStandardService(
+		b.repos.BicycleAxleInterfaceStandard,
 	)
-	fitmentHubSpecificationService.ConfigureForkHubSpecificationRepository(b.repos.FitmentForkHubSpecification)
-	fitmentHubSpecificationService.ConfigureSpokeRepository(b.repos.Spoke)
+	bicycleAxleInterfaceStandardService.ConfigureProductReferenceCacheInvalidation(productService)
 	frameFitmentEntryService := service.NewFrameFitmentEntryService(
 		b.repos.FrameFitmentEntry,
-		b.repos.FitmentHubSpecification,
-		b.repos.FitmentFrameHubSpecification,
+		b.repos.BicycleAxleInterfaceStandard,
+		b.repos.FitmentFrameAxleInterfaceStandard,
 	)
 	forkFitmentEntryService := service.NewForkFitmentEntryService(
 		b.repos.ForkFitmentEntry,
-		b.repos.FitmentHubSpecification,
-		b.repos.FitmentForkHubSpecification,
+		b.repos.BicycleAxleInterfaceStandard,
+		b.repos.FitmentForkAxleInterfaceStandard,
 	)
 	productProfitabilityService := service.NewProductProfitabilityServiceWithSupplierCostRecords(
 		b.repos.ProductProfitCalculation,
@@ -366,7 +364,7 @@ func (b *dependencyServicesBuilder) build() error {
 		ProductSupplierCostRecord:         productSupplierCostRecordService,
 		FrameFitmentEntry:                 frameFitmentEntryService,
 		ForkFitmentEntry:                  forkFitmentEntryService,
-		FitmentHubSpecification:           fitmentHubSpecificationService,
+		BicycleAxleInterfaceStandard:      bicycleAxleInterfaceStandardService,
 		ProductProfitability:              productProfitabilityService,
 		ProductCategory:                   productCategoryService,
 		ProductBrand:                      productBrandService,

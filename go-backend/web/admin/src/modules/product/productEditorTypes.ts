@@ -61,7 +61,10 @@ export interface ProductMediaForm {
 }
 
 export interface ProductVariantForm {
+  manufacturer_product_identifier?: string
+  standard_product_identifier?: string
   carbon_rim_specification?: import('./carbonRimDedicatedSpecificationFormValuesAndValidation').CarbonRimVariantSpecificationForm
+  wheelset_variant_specification?: import('./salesVariantSharedAxleInterfaceCatalogFormValuesAndValidation').WheelsetSalesVariantAxleInterfaceForm
   hub_variant_specification?: import('./hubDedicatedProductSpecificationFormValuesAndValidation').HubVariantSpecificationForm
   id?: number | string | null
   sku?: string

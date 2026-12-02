@@ -509,6 +509,8 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		return nil, ErrTransactionalOutboxNotConfigured
 	}
 	cacheInvalidationProductIDs := []uint{existingProduct.ID}
+	updatesSharedTranslationFacts := input.UpdateSpokeSpecification || (existingProduct.ProductType == product.ProductTypeHub && existingProduct.ParentID == nil && (input.UpdateHubSpecification || input.UpdateVariants))
+	var sharedSpecificationTranslationGroup []product.ProductTranslation
 	if input.UpdateCarbonRimSpecification {
 		existingProduct.CarbonRimSpecification = input.CarbonRimSpecification
 		existingProduct.CarbonRimSpecificationDirty = true
@@ -814,16 +816,15 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 			if err != nil {
 				return err
 			}
-			var spokeTranslationGroup []product.ProductTranslation
-			if input.UpdateSpokeSpecification {
+			if updatesSharedTranslationFacts {
 				rootID := productTranslationRootID(existingProduct)
 				membersByRootID, err := tx.Product.FindTranslationGroupMembers([]uint{rootID})
 				if err != nil {
 					return err
 				}
-				spokeTranslationGroup = membersByRootID[rootID]
+				sharedSpecificationTranslationGroup = membersByRootID[rootID]
 				cacheInvalidationProductIDs = cacheInvalidationProductIDs[:0]
-				for _, member := range spokeTranslationGroup {
+				for _, member := range sharedSpecificationTranslationGroup {
 					cacheInvalidationProductIDs = append(cacheInvalidationProductIDs, member.ID)
 				}
 				cacheInvalidationProductIDs = uniqueUintIDs(cacheInvalidationProductIDs)
@@ -838,8 +839,8 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 			}
 			if merchantProductUpdateAffectsChannel(input) {
 				reason := merchantProductSourceChangeReason(input)
-				if input.UpdateSpokeSpecification {
-					if err := enqueueMerchantProductTranslationGroupChangesWithPublisher(merchantEvents, spokeTranslationGroup, reason); err != nil {
+				if updatesSharedTranslationFacts {
+					if err := enqueueMerchantProductTranslationGroupChangesWithPublisher(merchantEvents, sharedSpecificationTranslationGroup, reason); err != nil {
 						return requireMerchantEvent(err, updatedProduct, reason)
 					}
 				} else if err := enqueueMerchantProductChangeWithPublisher(merchantEvents, updatedProduct, reason); err != nil {
@@ -853,7 +854,7 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		}
 		s.clearProductCache(&previousProduct)
 		s.clearProductCache(updatedProduct)
-		if input.UpdateSpokeSpecification {
+		if updatesSharedTranslationFacts {
 			s.InvalidateProductCacheByIDs(cacheInvalidationProductIDs)
 		}
 		s.invalidateStorefrontHTMLCache("admin product update")
@@ -875,7 +876,21 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 			}
 		}
 		if updateSpokeRepairKitModels {
-			return txProduct.ReplaceSpokeRepairKitModels(existingProduct.ID, spokeRepairKitModels)
+			if err := txProduct.ReplaceSpokeRepairKitModels(existingProduct.ID, spokeRepairKitModels); err != nil {
+				return err
+			}
+		}
+		if updatesSharedTranslationFacts {
+			rootID := productTranslationRootID(existingProduct)
+			membersByRootID, err := txProduct.FindTranslationGroupMembers([]uint{rootID})
+			if err != nil {
+				return err
+			}
+			sharedSpecificationTranslationGroup = membersByRootID[rootID]
+			for _, member := range sharedSpecificationTranslationGroup {
+				cacheInvalidationProductIDs = append(cacheInvalidationProductIDs, member.ID)
+			}
+			cacheInvalidationProductIDs = uniqueUintIDs(cacheInvalidationProductIDs)
 		}
 		return nil
 	}); err != nil {
@@ -888,7 +903,7 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	if err := s.enqueueProductCacheInvalidationByIDs(productIDsToInvalidate, "admin product update"); err != nil {
 		return nil, err
 	}
-	if input.UpdateSpokeSpecification {
+	if updatesSharedTranslationFacts {
 		s.InvalidateProductCacheByIDs(cacheInvalidationProductIDs)
 	}
 	s.invalidateStorefrontHTMLCache("admin product update")
@@ -899,7 +914,11 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	}
 	if merchantProductUpdateAffectsChannel(input) {
 		reason := merchantProductSourceChangeReason(input)
-		if err := s.enqueueMerchantProductChange(updatedProduct, reason); err != nil {
+		if updatesSharedTranslationFacts {
+			if err := enqueueMerchantProductTranslationGroupChangesWithPublisher(s.merchantEvents, sharedSpecificationTranslationGroup, reason); err != nil {
+				return nil, requireMerchantEvent(err, updatedProduct, reason)
+			}
+		} else if err := s.enqueueMerchantProductChange(updatedProduct, reason); err != nil {
 			return nil, requireMerchantEvent(err, updatedProduct, reason)
 		}
 	}

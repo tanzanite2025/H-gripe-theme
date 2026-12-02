@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"commerce-platform/internal/domain/product"
+	"commerce-platform/internal/testfixtures"
 
 	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/require"
@@ -136,12 +137,12 @@ func TestListQuickBuyCandidatesFiltersWheelsetsByDedicatedFrontAndRearSpecificat
 		},
 		{
 			name:       "front axle reads front wheel",
-			filters:    map[string][]string{product.WheelsetFilterKeyFrontAxle: {"15x110"}},
+			filters:    map[string][]string{product.WheelsetFilterKeyFrontAxle: {"front_ta_15x110"}},
 			expectedID: []uint{mixedDiameter.ID, matchingDiameters.ID},
 		},
 		{
 			name:       "rear axle reads rear wheel",
-			filters:    map[string][]string{product.WheelsetFilterKeyRearAxle: {"12x148"}},
+			filters:    map[string][]string{product.WheelsetFilterKeyRearAxle: {"rear_ta_12x148"}},
 			expectedID: []uint{mixedDiameter.ID, matchingDiameters.ID},
 		},
 		{
@@ -203,13 +204,14 @@ func TestListWheelsetCategoryFilterOptionsReadsDedicatedProductSpecifications(t 
 	require.Equal(t, []string{"29"}, valuesBySlug[product.WheelsetFilterKeyWheelSize])
 	require.Equal(t, []string{"29"}, valuesBySlug[product.WheelsetFilterKeyFrontWheelSize])
 	require.Equal(t, []string{"27.5", "29"}, valuesBySlug[product.WheelsetFilterKeyRearWheelSize])
-	require.Equal(t, []string{"15x110"}, valuesBySlug[product.WheelsetFilterKeyFrontAxle])
-	require.Equal(t, []string{"12x148"}, valuesBySlug[product.WheelsetFilterKeyRearAxle])
+	require.Equal(t, []string{"front_ta_15x110"}, valuesBySlug[product.WheelsetFilterKeyFrontAxle])
+	require.Equal(t, []string{"rear_ta_12x148"}, valuesBySlug[product.WheelsetFilterKeyRearAxle])
 	require.Equal(t, []string{"center_lock"}, valuesBySlug[product.WheelsetFilterKeyBrakeMount])
 	require.Equal(t, []string{"micro_spline"}, valuesBySlug[product.WheelsetFilterKeyFreehub])
 }
 
 func seedDedicatedWheelsetFilterProduct(t *testing.T, db *gorm.DB, name, slug, rearWheelSize string, productCategoryIDs ...uint) product.Product {
+	testfixtures.SeedVerifiedBicycleAxleInterfaceStandardCatalogForProductTests(t, db)
 	t.Helper()
 	var categoryID *uint
 	if len(productCategoryIDs) > 0 {
@@ -225,14 +227,12 @@ func seedDedicatedWheelsetFilterProduct(t *testing.T, db *gorm.DB, name, slug, r
 				WheelSize:       "29",
 				SpokeHoleCounts: []int{24},
 				LacingPatterns:  []string{"2-cross"},
-				AxleStandard:    "15x110",
 				BrakeInterface:  "center_lock",
 			},
 			RearWheel: product.WheelsetProductWheelSpecification{
 				WheelSize:       rearWheelSize,
 				SpokeHoleCounts: []int{24},
 				LacingPatterns:  []string{"2-cross"},
-				AxleStandard:    "12x148",
 				BrakeInterface:  "center_lock",
 				FreehubBody:     "micro_spline",
 			},
@@ -244,12 +244,13 @@ func seedDedicatedWheelsetFilterProduct(t *testing.T, db *gorm.DB, name, slug, r
 	}
 	require.NoError(t, db.Create(&item).Error)
 	require.NoError(t, db.Create(&product.ProductVariant{
-		ProductID:  item.ID,
-		SKU:        slug + "-variant",
-		IsActive:   true,
-		IsDefault:  true,
-		Stock:      1,
-		PriceMinor: 1000,
+		ProductID:                    item.ID,
+		SKU:                          slug + "-variant",
+		WheelsetVariantSpecification: testfixtures.NewVerifiedWheelsetSalesVariantAxleInterfaceSpecificationForProductTests(),
+		IsActive:                     true,
+		IsDefault:                    true,
+		Stock:                        1,
+		PriceMinor:                   1000,
 	}).Error)
 	return item
 }
