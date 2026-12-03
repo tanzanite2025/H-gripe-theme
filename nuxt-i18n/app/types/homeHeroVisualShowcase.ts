@@ -1,4 +1,4 @@
-export const HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT = 9
+export const HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT = 8
 export const HOME_HERO_VISUAL_SHOWCASE_IMAGE_DIMENSION = 600
 
 export interface HomeHeroVisualShowcaseItem {

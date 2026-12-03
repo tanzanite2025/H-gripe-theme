@@ -1086,6 +1086,9 @@
       "series": "ซีรีส์",
       "generation": "เจเนอเรชัน",
       "market": "ตลาด",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "ไม่ระบุปี",
       "allYears": "ทุกปี",
       "axleInterfaceStandards": "มาตรฐานส่วนต่อประสานเพลา"

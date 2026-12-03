@@ -245,6 +245,8 @@
             <Textarea v-model="form.notes" :disabled="saving" class="min-h-24" :placeholder="t('fitmentCatalog.placeholders.notes')" />
           </AdminFormField>
 
+          <FitmentAxleInterfaceSourceEvidencePanel v-if="form.id" :entry-id="Number(form.id)" entry-type="frame" :can-edit="canEdit" />
+
           <div class="flex items-center justify-between gap-4 rounded-lg border bg-muted/20 px-3 py-3">
             <div>
               <p class="text-xs font-black">{{ t('fitmentCatalog.frame.enabledTitle') }}</p>
@@ -288,6 +290,7 @@ import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminPagination from '@/components/admin/AdminPagination.vue'
 import AdminTablePanel from '@/components/admin/AdminTablePanel.vue'
+import FitmentAxleInterfaceSourceEvidencePanel from '@/components/fitment/FitmentAxleInterfaceSourceEvidencePanel.vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import {

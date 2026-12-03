@@ -35,7 +35,7 @@ var (
 
 const (
 	HomeHeroVisualShowcaseTileSetKey       = "home-hero"
-	HomeHeroVisualShowcaseMaximumItemCount = 9
+	HomeHeroVisualShowcaseMaximumItemCount = 8
 	HomeHeroVisualShowcaseImageDimension   = 600
 	HomeMainProductCategoriesTileSetKey    = "home-main-product-categories"
 	maxHomeVisualTileItems                 = 100

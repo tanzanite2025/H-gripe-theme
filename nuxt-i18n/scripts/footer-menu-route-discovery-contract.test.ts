@@ -106,7 +106,7 @@ const sections = createFooterMenusFromRoutes([
 
 const shopSection = sections.find(section => section.id === 'shop')
 assert.ok(shopSection, 'SHOP column should remain visible when its category routes are dynamic')
-assert.deepEqual(shopSection.links.map(link => link.to), ['/shop'])
+assert.deepEqual(shopSection.links, [])
 
 const guidesSection = sections.find(section => section.id === 'guides')
 const technologySection = sections.find(section => section.id === 'technology')
@@ -199,7 +199,7 @@ assert.deepEqual(shopCategoryLinks, [
 ])
 assert.deepEqual(
   createFooterShopLinksFromProductCategories([]),
-  [{ labelKey: 'products.nav.shop', fallback: 'Shop', to: '/shop' }],
+  [],
 )
 
 assert.deepEqual(
@@ -230,19 +230,20 @@ assert.deepEqual(
   shopCategoryLinks,
 )
 
-const sectionsWhileProductCategoriesAreLoading = createFooterMenusFromRoutes(
+const sectionsWhileProductCategoriesAreUnavailable = createFooterMenusFromRoutes(
   [
     createNormalizedFooterTestRoute('/shop', 'shop'),
     createNormalizedFooterTestRoute('/shop/:slug', 'shop-slug'),
   ],
   { shopLinks: [] },
 )
-const shopSectionWhileProductCategoriesAreLoading = sectionsWhileProductCategoriesAreLoading
+const shopSectionWhileProductCategoriesAreUnavailable = sectionsWhileProductCategoriesAreUnavailable
   .find(section => section.id === 'shop')
-assert.ok(shopSectionWhileProductCategoriesAreLoading, 'SHOP must remain visible while categories are unavailable')
+assert.ok(shopSectionWhileProductCategoriesAreUnavailable, 'SHOP heading must remain visible while categories are unavailable')
 assert.deepEqual(
-  shopSectionWhileProductCategoriesAreLoading.links.map(link => link.to),
-  ['/shop'],
+  shopSectionWhileProductCategoriesAreUnavailable.links,
+  [],
+  'SHOP must not invent a root link when category data is unavailable',
 )
 
 console.log('Footer menu route discovery contract passed.')

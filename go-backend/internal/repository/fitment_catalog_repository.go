@@ -15,9 +15,10 @@ type FrameFitmentEntryRepository struct {
 }
 
 type FrameFitmentEntryFilter struct {
-	Search    string
-	IsEnabled *bool
-	Year      *int
+	Search                         string
+	IsEnabled                      *bool
+	Year                           *int
+	RequireCurrentVerifiedEvidence bool
 }
 
 func NewFrameFitmentEntryRepository(db *gorm.DB) *FrameFitmentEntryRepository {
@@ -53,6 +54,37 @@ func (r *FrameFitmentEntryRepository) List(
 			year,
 			fitmentcatalogdomain.YearModeAll,
 		)
+	}
+	if filter.RequireCurrentVerifiedEvidence {
+		query = query.Where(`
+EXISTS (
+    SELECT 1 FROM fitment_frame_axle_interface_standards relation
+    JOIN bicycle_axle_interface_standards standard ON standard.id = relation.standard_id
+    WHERE relation.frame_entry_id = fitment_frame_entries.id AND relation.is_active
+      AND standard.lifecycle_status IN ('active', 'retired')
+)
+AND NOT EXISTS (
+    SELECT 1
+    FROM fitment_frame_axle_interface_standards relation
+    LEFT JOIN bicycle_axle_interface_standards standard ON standard.id = relation.standard_id
+    WHERE relation.frame_entry_id = fitment_frame_entries.id AND relation.is_active
+      AND (
+          standard.id IS NULL OR (standard.lifecycle_status IN ('active', 'retired')
+          AND NOT EXISTS (
+              SELECT 1 FROM fitment_frame_axle_interface_standard_evidence evidence
+              WHERE evidence.relation_id = relation.id AND evidence.review_status = 'verified'
+                AND evidence.applicability_snapshot->>'brand_name' = fitment_frame_entries.brand_name
+                AND evidence.applicability_snapshot->>'model_name' = fitment_frame_entries.model_name
+                AND COALESCE(evidence.applicability_snapshot->>'series_name', '') = COALESCE(fitment_frame_entries.series_name, '')
+                AND COALESCE(evidence.applicability_snapshot->>'generation_name', '') = COALESCE(fitment_frame_entries.generation_name, '')
+                AND evidence.applicability_snapshot->>'year_mode' = fitment_frame_entries.year_mode
+                AND COALESCE(CAST(evidence.applicability_snapshot->>'year_from' AS TEXT), '') = COALESCE(CAST(fitment_frame_entries.year_from AS TEXT), '')
+                AND COALESCE(CAST(evidence.applicability_snapshot->>'year_to' AS TEXT), '') = COALESCE(CAST(fitment_frame_entries.year_to AS TEXT), '')
+                AND COALESCE(evidence.applicability_snapshot->>'market_code', '') = COALESCE(fitment_frame_entries.market_code, '')
+                AND evidence.applicability_snapshot->>'standard_code' = standard.standard_code
+          ))
+      )
+)`)
 	}
 
 	if err := query.Count(&total).Error; err != nil {

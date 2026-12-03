@@ -34,6 +34,9 @@ func TestFrameFitmentEntryServicePersistsRearAxleStandardsAndEnablesOnlyWithUsab
 	require.Len(t, links, 1)
 	require.Equal(t, frame.ID, links[0].FrameEntryID)
 	require.Equal(t, rearStandard.ID, links[0].StandardID)
+	_, err = frameService.UpdateStatus(frame.ID, true)
+	require.ErrorIs(t, err, ErrFrameFitmentEntryInvalid)
+	addVerifiedFrameFitmentSourceForTest(t, database, frameService, frame.ID, links[0].ID)
 
 	enabledFrame, err := frameService.UpdateStatus(frame.ID, true)
 	require.NoError(t, err)
@@ -105,8 +108,22 @@ func TestFrameFitmentEntryServiceUpdatesStandardAssociationsAtomically(t *testin
 
 	var links []fitmentcatalogdomain.FrameAxleInterfaceStandard
 	require.NoError(t, database.Find(&links).Error)
-	require.Len(t, links, 1)
-	require.Equal(t, secondStandard.ID, links[0].StandardID)
+	require.Len(t, links, 2)
+	require.False(t, links[0].IsActive)
+	require.True(t, links[1].IsActive)
+	require.Equal(t, secondStandard.ID, links[1].StandardID)
+	retainedRelationID := links[0].ID
+
+	_, err = frameService.Update(frame.ID, FrameFitmentEntryInput{
+		BrandName:                "Example",
+		ModelName:                "Road X",
+		YearMode:                 fitmentcatalogdomain.YearModeAll,
+		AxleInterfaceStandardIDs: []uint{firstStandard.ID},
+	})
+	require.NoError(t, err)
+	var reactivated fitmentcatalogdomain.FrameAxleInterfaceStandard
+	require.NoError(t, database.Where("frame_entry_id = ? AND standard_id = ? AND is_active", frame.ID, firstStandard.ID).First(&reactivated).Error)
+	require.Equal(t, retainedRelationID, reactivated.ID)
 }
 
 func TestForkFitmentEntryServicePersistsFrontAxleStandards(t *testing.T) {
@@ -131,10 +148,77 @@ func TestForkFitmentEntryServicePersistsFrontAxleStandards(t *testing.T) {
 	require.Len(t, links, 1)
 	require.Equal(t, fork.ID, links[0].ForkEntryID)
 	require.Equal(t, frontStandard.ID, links[0].StandardID)
+	_, err = forkService.UpdateStatus(fork.ID, true)
+	require.ErrorIs(t, err, ErrForkFitmentEntryInvalid)
+	addVerifiedForkFitmentSourceForTest(t, database, forkService, fork.ID, links[0].ID)
 
 	enabledFork, err := forkService.UpdateStatus(fork.ID, true)
 	require.NoError(t, err)
 	require.True(t, enabledFork.IsEnabled)
+}
+
+func TestFrameSourceCannotBeVerifiedAfterItsRecordedModelScopeChanges(t *testing.T) {
+	database := newFitmentCatalogServiceTestDB(t)
+	frameService, _, standardService := newFitmentCatalogServicesForTest(database)
+	standard := createActiveAxleInterfaceStandardForFitmentTest(t, standardService, "rear_ta_12x142", axleinterfacecatalog.PositionRear, 142, 12)
+	frame, err := frameService.Create(FrameFitmentEntryInput{
+		BrandName: "Example", ModelName: "Road X", YearMode: fitmentcatalogdomain.YearModeAll,
+		AxleInterfaceStandardIDs: []uint{standard.ID},
+	})
+	require.NoError(t, err)
+	var relation fitmentcatalogdomain.FrameAxleInterfaceStandard
+	require.NoError(t, database.Where("frame_entry_id = ? AND is_active", frame.ID).First(&relation).Error)
+	evidenceService := NewFitmentAxleInterfaceStandardEvidenceService(
+		frameService, nil,
+		repository.NewFitmentFrameAxleInterfaceStandardRepository(database), nil,
+		repository.NewFitmentAxleInterfaceStandardEvidenceRepository(database),
+	)
+	source, err := evidenceService.CreateFrameEvidence(frame.ID, relation.ID, 1, FitmentSourceEvidenceInput{
+		SourceType:    fitmentcatalogdomain.EvidenceSourceManufacturerDocument,
+		PublisherName: "Example", DocumentTitle: "Road X manual",
+		SourceURL: "https://example.test/road-x.pdf", ApplicabilityScope: "Model scope in manual.",
+	})
+	require.NoError(t, err)
+	_, err = frameService.Update(frame.ID, FrameFitmentEntryInput{
+		BrandName: "Example", ModelName: "Road X Revised", YearMode: fitmentcatalogdomain.YearModeAll,
+		AxleInterfaceStandardIDs: []uint{standard.ID},
+	})
+	require.NoError(t, err)
+	_, err = evidenceService.ReviewFrameEvidence(frame.ID, source.ID, 1, FitmentEvidenceReviewInput{
+		ReviewStatus:   fitmentcatalogdomain.EvidenceReviewVerified,
+		ReviewedFields: fitmentcatalogdomain.RequiredEvidenceReviewedFields,
+	})
+	require.ErrorIs(t, err, ErrFitmentEvidenceInvalid)
+}
+
+func TestFitmentSourceEvidenceRejectsWithdrawnAxleStandards(t *testing.T) {
+	database := newFitmentCatalogServiceTestDB(t)
+	frameService, _, standardService := newFitmentCatalogServicesForTest(database)
+	standard := createActiveAxleInterfaceStandardForFitmentTest(t, standardService, "rear_ta_12x142", axleinterfacecatalog.PositionRear, 142, 12)
+	frame, err := frameService.Create(FrameFitmentEntryInput{
+		BrandName: "Example", ModelName: "Road X", YearMode: fitmentcatalogdomain.YearModeAll,
+		AxleInterfaceStandardIDs: []uint{standard.ID},
+	})
+	require.NoError(t, err)
+	var relation fitmentcatalogdomain.FrameAxleInterfaceStandard
+	require.NoError(t, database.Where("frame_entry_id = ? AND is_active", frame.ID).First(&relation).Error)
+	_, err = standardService.UpdateLifecycleStatus(standard.ID, BicycleAxleInterfaceStandardLifecycleInput{
+		LifecycleStatus: axleinterfacecatalog.LifecycleStatusWithdrawn,
+		ChangedByUserID: 1,
+		Reason:          "Withdrawn for fitment evidence review test.",
+	})
+	require.NoError(t, err)
+	evidenceService := NewFitmentAxleInterfaceStandardEvidenceService(
+		frameService, nil,
+		repository.NewFitmentFrameAxleInterfaceStandardRepository(database), nil,
+		repository.NewFitmentAxleInterfaceStandardEvidenceRepository(database),
+	)
+	_, err = evidenceService.CreateFrameEvidence(frame.ID, relation.ID, 1, FitmentSourceEvidenceInput{
+		SourceType:    fitmentcatalogdomain.EvidenceSourceManufacturerDocument,
+		PublisherName: "Example", DocumentTitle: "Road X manual",
+		SourceURL: "https://example.test/road-x.pdf", ApplicabilityScope: "Model scope in manual.",
+	})
+	require.ErrorIs(t, err, ErrFitmentEvidenceInvalid)
 }
 
 func TestForkFitmentEntryServiceRejectsRearAndDraftAxleStandards(t *testing.T) {
@@ -183,6 +267,9 @@ func newFitmentCatalogServiceTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
 	database, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
 	require.NoError(t, err)
+	sqlDatabase, err := database.DB()
+	require.NoError(t, err)
+	sqlDatabase.SetMaxOpenConns(1)
 	require.NoError(t, database.AutoMigrate(
 		&fitmentcatalogdomain.FrameFitmentEntry{},
 		&fitmentcatalogdomain.ForkFitmentEntry{},
@@ -191,8 +278,62 @@ func newFitmentCatalogServiceTestDB(t *testing.T) *gorm.DB {
 		&axleinterfacecatalog.StandardStatusEvent{},
 		&fitmentcatalogdomain.FrameAxleInterfaceStandard{},
 		&fitmentcatalogdomain.ForkAxleInterfaceStandard{},
+		&fitmentcatalogdomain.FrameAxleInterfaceStandardEvidence{},
+		&fitmentcatalogdomain.ForkAxleInterfaceStandardEvidence{},
+		&fitmentcatalogdomain.FrameAxleInterfaceStandardEvidenceReviewEvent{},
+		&fitmentcatalogdomain.ForkAxleInterfaceStandardEvidenceReviewEvent{},
 	))
 	return database
+}
+
+func addVerifiedFrameFitmentSourceForTest(t *testing.T, database *gorm.DB, frameService *FrameFitmentEntryService, frameEntryID, relationID uint) {
+	t.Helper()
+	evidenceService := NewFitmentAxleInterfaceStandardEvidenceService(
+		frameService,
+		nil,
+		repository.NewFitmentFrameAxleInterfaceStandardRepository(database),
+		nil,
+		repository.NewFitmentAxleInterfaceStandardEvidenceRepository(database),
+	)
+	source, err := evidenceService.CreateFrameEvidence(frameEntryID, relationID, 1, FitmentSourceEvidenceInput{
+		SourceType:         fitmentcatalogdomain.EvidenceSourceManufacturerDocument,
+		PublisherName:      "Test manufacturer",
+		DocumentTitle:      "Road frame technical manual",
+		SourceURL:          "https://example.test/road-frame-manual.pdf",
+		ApplicabilityScope: "All frame sizes for the listed model and year scope.",
+	})
+	require.NoError(t, err)
+	_, err = evidenceService.ReviewFrameEvidence(frameEntryID, source.ID, 1, FitmentEvidenceReviewInput{
+		ReviewStatus:   fitmentcatalogdomain.EvidenceReviewVerified,
+		ReviewedFields: fitmentcatalogdomain.RequiredEvidenceReviewedFields,
+		ReviewNotes:    "Confirmed against the manufacturer manual.",
+	})
+	require.NoError(t, err)
+}
+
+func addVerifiedForkFitmentSourceForTest(t *testing.T, database *gorm.DB, forkService *ForkFitmentEntryService, forkEntryID, relationID uint) {
+	t.Helper()
+	evidenceService := NewFitmentAxleInterfaceStandardEvidenceService(
+		nil,
+		forkService,
+		nil,
+		repository.NewFitmentForkAxleInterfaceStandardRepository(database),
+		repository.NewFitmentAxleInterfaceStandardEvidenceRepository(database),
+	)
+	source, err := evidenceService.CreateForkEvidence(forkEntryID, relationID, 1, FitmentSourceEvidenceInput{
+		SourceType:         fitmentcatalogdomain.EvidenceSourceManufacturerDocument,
+		PublisherName:      "Test manufacturer",
+		DocumentTitle:      "Fork technical manual",
+		SourceURL:          "https://example.test/fork-manual.pdf",
+		ApplicabilityScope: "All fork variants for the listed model and year scope.",
+	})
+	require.NoError(t, err)
+	_, err = evidenceService.ReviewForkEvidence(forkEntryID, source.ID, 1, FitmentEvidenceReviewInput{
+		ReviewStatus:   fitmentcatalogdomain.EvidenceReviewVerified,
+		ReviewedFields: fitmentcatalogdomain.RequiredEvidenceReviewedFields,
+		ReviewNotes:    "Confirmed against the manufacturer manual.",
+	})
+	require.NoError(t, err)
 }
 
 func createActiveAxleInterfaceStandardForFitmentTest(

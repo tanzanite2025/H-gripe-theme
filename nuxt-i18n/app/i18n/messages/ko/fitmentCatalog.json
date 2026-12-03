@@ -31,6 +31,9 @@
     "series": "시리즈",
     "generation": "세대",
     "market": "시장",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
     "unknownYear": "연식 미지정",
     "allYears": "전체 연식",
     "axleInterfaceStandards": "액슬 인터페이스 표준"

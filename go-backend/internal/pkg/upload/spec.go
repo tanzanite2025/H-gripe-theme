@@ -134,7 +134,7 @@ var uploadSpecDefinitions = map[SpecCode]uploadSpecDefinition{
 		600,
 		1,
 		1,
-		"Upload exactly 600x600 px for the nine fixed home hero showcase positions.",
+		"Upload exactly 600x600 px for the eight fixed home hero showcase positions.",
 	),
 	SpecVisualShowcaseEditorial: makeAspectImageSpec(
 		SpecVisualShowcaseEditorial,

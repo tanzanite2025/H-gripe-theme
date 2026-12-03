@@ -38,6 +38,9 @@ export interface FitmentFrameEntry {
   year_to?: number | null
   market_code?: string
   notes?: string
+  created_at?: string
+  updated_at?: string
+  latest_current_verified_at?: string | null
   axle_interface_standards: FitmentAxleInterfaceStandard[]
   axle_interface_standard_count: number
 }
@@ -53,6 +56,9 @@ export interface FitmentForkEntry {
   year_to?: number | null
   market_code?: string
   notes?: string
+  created_at?: string
+  updated_at?: string
+  latest_current_verified_at?: string | null
   axle_interface_standards: FitmentAxleInterfaceStandard[]
   axle_interface_standard_count: number
 }

@@ -13,7 +13,11 @@ type fitmentCatalogStatusRequest struct {
 }
 
 func parseFitmentCatalogID(c *gin.Context, label string) (uint, bool) {
-	id, err := strconv.ParseUint(c.Param("id"), 10, 32)
+	return parseFitmentCatalogPathID(c, "id", label)
+}
+
+func parseFitmentCatalogPathID(c *gin.Context, parameter, label string) (uint, bool) {
+	id, err := strconv.ParseUint(c.Param(parameter), 10, 32)
 	if err != nil || id == 0 {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "invalid " + label})
 		return 0, false

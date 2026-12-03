@@ -1086,6 +1086,9 @@
       "series": "Serie",
       "generation": "Generazione",
       "market": "Mercato",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "Anno non specificato",
       "allYears": "Tutti gli anni",
       "axleInterfaceStandards": "Standard di interfaccia dell'asse"

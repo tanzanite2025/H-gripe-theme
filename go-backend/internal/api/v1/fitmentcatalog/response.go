@@ -1,6 +1,8 @@
 package fitmentcatalog
 
 import (
+	"time"
+
 	"commerce-platform/internal/domain/axleinterfacecatalog"
 	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
 )
@@ -35,6 +37,9 @@ type frameEntryResponse struct {
 	YearTo                     *int                            `json:"year_to"`
 	MarketCode                 string                          `json:"market_code"`
 	Notes                      string                          `json:"notes"`
+	CreatedAt                  time.Time                       `json:"created_at"`
+	UpdatedAt                  time.Time                       `json:"updated_at"`
+	LatestCurrentVerifiedAt    *time.Time                      `json:"latest_current_verified_at"`
 	AxleInterfaceStandards     []axleInterfaceStandardResponse `json:"axle_interface_standards"`
 	AxleInterfaceStandardCount int                             `json:"axle_interface_standard_count"`
 }
@@ -50,6 +55,9 @@ type forkEntryResponse struct {
 	YearTo                     *int                            `json:"year_to"`
 	MarketCode                 string                          `json:"market_code"`
 	Notes                      string                          `json:"notes"`
+	CreatedAt                  time.Time                       `json:"created_at"`
+	UpdatedAt                  time.Time                       `json:"updated_at"`
+	LatestCurrentVerifiedAt    *time.Time                      `json:"latest_current_verified_at"`
 	AxleInterfaceStandards     []axleInterfaceStandardResponse `json:"axle_interface_standards"`
 	AxleInterfaceStandardCount int                             `json:"axle_interface_standard_count"`
 }
@@ -63,7 +71,7 @@ func newPaginationResponse(page, pageSize int, total int64) paginationResponse {
 	}
 }
 
-func newFrameEntryResponse(entry *fitmentcatalogdomain.FrameFitmentEntry) frameEntryResponse {
+func newFrameEntryResponse(entry *fitmentcatalogdomain.FrameFitmentEntry, latestCurrentVerifiedAt *time.Time) frameEntryResponse {
 	if entry == nil {
 		return frameEntryResponse{AxleInterfaceStandards: []axleInterfaceStandardResponse{}}
 	}
@@ -79,12 +87,15 @@ func newFrameEntryResponse(entry *fitmentcatalogdomain.FrameFitmentEntry) frameE
 		YearTo:                     entry.YearTo,
 		MarketCode:                 entry.MarketCode,
 		Notes:                      entry.Notes,
+		CreatedAt:                  entry.CreatedAt,
+		UpdatedAt:                  entry.UpdatedAt,
+		LatestCurrentVerifiedAt:    latestCurrentVerifiedAt,
 		AxleInterfaceStandards:     standards,
 		AxleInterfaceStandardCount: len(standards),
 	}
 }
 
-func newForkEntryResponse(entry *fitmentcatalogdomain.ForkFitmentEntry) forkEntryResponse {
+func newForkEntryResponse(entry *fitmentcatalogdomain.ForkFitmentEntry, latestCurrentVerifiedAt *time.Time) forkEntryResponse {
 	if entry == nil {
 		return forkEntryResponse{AxleInterfaceStandards: []axleInterfaceStandardResponse{}}
 	}
@@ -100,6 +111,9 @@ func newForkEntryResponse(entry *fitmentcatalogdomain.ForkFitmentEntry) forkEntr
 		YearTo:                     entry.YearTo,
 		MarketCode:                 entry.MarketCode,
 		Notes:                      entry.Notes,
+		CreatedAt:                  entry.CreatedAt,
+		UpdatedAt:                  entry.UpdatedAt,
+		LatestCurrentVerifiedAt:    latestCurrentVerifiedAt,
 		AxleInterfaceStandards:     standards,
 		AxleInterfaceStandardCount: len(standards),
 	}

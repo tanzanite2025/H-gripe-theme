@@ -368,6 +368,12 @@ feedback_rate_limit:
   write_user_burst: 2
   fail_open: false
 
+fitment_catalog_rate_limit:
+  enabled: true
+  requests_per_minute: 60
+  burst: 12
+  fail_open: false
+
 media_upload:
   customer_service_private_attachments_enabled: false
   account_storage_quota_bytes: 21474836480

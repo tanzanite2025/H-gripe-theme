@@ -16,7 +16,6 @@
 
     <div
       class="home-hero-visual-showcase-mobile__grid"
-      :class="{ 'home-hero-visual-showcase-mobile__grid--single': activePair.length === 1 }"
       role="tabpanel"
       aria-live="polite"
     >
@@ -142,10 +141,6 @@ const setActiveItem = (index: number) => {
   width: 100%;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(0.45rem, 0.8vw, 0.75rem);
-}
-
-.home-hero-visual-showcase-mobile__grid--single {
-  grid-template-columns: minmax(0, 1fr);
 }
 
 .home-hero-visual-showcase-mobile__card {

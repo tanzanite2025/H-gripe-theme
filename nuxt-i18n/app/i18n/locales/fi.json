@@ -1086,6 +1086,9 @@
       "series": "Sarja",
       "generation": "Sukupolvi",
       "market": "Markkina",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "Vuotta ei määritetty",
       "allYears": "Kaikki vuodet",
       "axleInterfaceStandards": "Akselirajapintastandardit"

@@ -31,6 +31,9 @@
     "series": "Series",
     "generation": "Generation",
     "market": "Market",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
     "unknownYear": "Year not specified",
     "allYears": "All years",
     "axleInterfaceStandards": "Axle interface standards"

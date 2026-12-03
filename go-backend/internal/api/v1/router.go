@@ -381,6 +381,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 		}
 
 		fitmentCatalogGroup := v1.Group("/fitment-catalog")
+		fitmentCatalogGroup.Use(middleware.FitmentCatalogRateLimit(deps.RedisClient, cfg.FitmentCatalogRateLimit))
 		{
 			fitmentCatalogHandler.RegisterRoutes(fitmentCatalogGroup)
 		}

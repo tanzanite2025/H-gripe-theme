@@ -3,7 +3,9 @@ package service
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
+	"time"
 
 	"commerce-platform/internal/domain/axleinterfacecatalog"
 	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
@@ -25,11 +27,12 @@ type FrameFitmentEntryService struct {
 }
 
 type FrameFitmentEntryListInput struct {
-	Page      int
-	PageSize  int
-	Search    string
-	IsEnabled *bool
-	Year      *int
+	Page                           int
+	PageSize                       int
+	Search                         string
+	IsEnabled                      *bool
+	Year                           *int
+	RequireCurrentVerifiedEvidence bool
 }
 
 type FrameFitmentEntryInput struct {
@@ -77,9 +80,10 @@ func (s *FrameFitmentEntryService) List(input FrameFitmentEntryListInput) ([]fit
 	}
 
 	entries, total, err := s.repo.List(input.Page, input.PageSize, repository.FrameFitmentEntryFilter{
-		Search:    input.Search,
-		IsEnabled: input.IsEnabled,
-		Year:      input.Year,
+		Search:                         input.Search,
+		IsEnabled:                      input.IsEnabled,
+		Year:                           input.Year,
+		RequireCurrentVerifiedEvidence: input.RequireCurrentVerifiedEvidence,
 	})
 	if err != nil {
 		return nil, 0, err
@@ -165,7 +169,20 @@ func (s *FrameFitmentEntryService) Create(input FrameFitmentEntryInput) (*fitmen
 		if s.associationRepo == nil {
 			return nil
 		}
-		return s.associationRepo.WithTx(tx).ReplaceFrameStandards(entry.ID, standardIDs)
+		associationRepo := s.associationRepo.WithTx(tx)
+		if err := associationRepo.ReplaceFrameStandards(entry.ID, standardIDs); err != nil {
+			return err
+		}
+		if entry.IsEnabled {
+			verified, err := associationRepo.HasCurrentVerifiedEvidence(entry.ID)
+			if err != nil {
+				return err
+			}
+			if !verified {
+				return fmt.Errorf("%w: every active rear axle relationship requires current verified source evidence", ErrFrameFitmentEntryInvalid)
+			}
+		}
+		return nil
 	}); err != nil {
 		if errors.Is(err, ErrFrameFitmentEntryDuplicate) || isUniqueViolation(err) {
 			return nil, ErrFrameFitmentEntryDuplicate
@@ -197,6 +214,21 @@ func (s *FrameFitmentEntryService) Update(id uint, input FrameFitmentEntryInput)
 	existingStandardIDs := axleInterfaceStandardIDsFromFrameEntry(existing)
 	if err := s.validateFrameAxleInterfaceStandards(entry.IsEnabled, existingStandardIDs, standardIDs); err != nil {
 		return nil, err
+	}
+	if entry.IsEnabled {
+		if frameFitmentClaimScopeChanged(existing, entry) || !axleInterfaceStandardIDSetMatches(existingStandardIDs, standardIDs) {
+			return nil, fmt.Errorf("%w: disable the frame record before changing its identity, year, market, or axle standards", ErrFrameFitmentEntryInvalid)
+		}
+		if s.associationRepo == nil {
+			return nil, fmt.Errorf("%w: axle relationship repository is unavailable", ErrFrameFitmentEntryInvalid)
+		}
+		verified, err := s.associationRepo.HasCurrentVerifiedEvidence(id)
+		if err != nil {
+			return nil, err
+		}
+		if !verified {
+			return nil, fmt.Errorf("%w: every active rear axle relationship requires current verified source evidence", ErrFrameFitmentEntryInvalid)
+		}
 	}
 
 	if err := s.repo.Transaction(func(tx *gorm.DB) error {
@@ -238,11 +270,35 @@ func (s *FrameFitmentEntryService) UpdateStatus(id uint, enabled bool) (*fitment
 		if err := s.validateFrameAxleInterfaceStandards(true, axleInterfaceStandardIDsFromFrameEntry(entry), standardIDs); err != nil {
 			return nil, err
 		}
+		if s.associationRepo == nil {
+			return nil, fmt.Errorf("%w: axle relationship repository is unavailable", ErrFrameFitmentEntryInvalid)
+		}
+		verified, err := s.associationRepo.HasCurrentVerifiedEvidence(id)
+		if err != nil {
+			return nil, err
+		}
+		if !verified {
+			return nil, fmt.Errorf("%w: every active rear axle relationship requires current verified source evidence", ErrFrameFitmentEntryInvalid)
+		}
 	}
 	if err := s.repo.UpdateStatus(id, enabled); err != nil {
 		return nil, err
 	}
 	return s.Get(id)
+}
+
+func (s *FrameFitmentEntryService) HasCurrentVerifiedEvidence(id uint) (bool, error) {
+	if s == nil || s.associationRepo == nil {
+		return false, errors.New("frame axle interface standard repository is unavailable")
+	}
+	return s.associationRepo.HasCurrentVerifiedEvidence(id)
+}
+
+func (s *FrameFitmentEntryService) LatestCurrentVerifiedEvidenceAt(id uint) (*time.Time, error) {
+	if s == nil || s.associationRepo == nil {
+		return nil, errors.New("frame axle interface standard repository is unavailable")
+	}
+	return s.associationRepo.LatestCurrentVerifiedEvidenceAt(id)
 }
 
 func (s *FrameFitmentEntryService) Delete(id uint) error {
@@ -380,4 +436,30 @@ func isUniqueViolation(err error) bool {
 		return false
 	}
 	return strings.Contains(strings.ToLower(err.Error()), "unique")
+}
+
+func axleInterfaceStandardIDSetMatches(existing map[uint]struct{}, requested []uint) bool {
+	if len(existing) != len(requested) {
+		return false
+	}
+	for _, standardID := range requested {
+		if _, ok := existing[standardID]; !ok {
+			return false
+		}
+	}
+	return true
+}
+
+func frameFitmentClaimScopeChanged(existing, updated *fitmentcatalogdomain.FrameFitmentEntry) bool {
+	if existing == nil || updated == nil {
+		return true
+	}
+	return existing.BrandName != updated.BrandName ||
+		existing.ModelName != updated.ModelName ||
+		existing.SeriesName != updated.SeriesName ||
+		existing.GenerationName != updated.GenerationName ||
+		existing.YearMode != updated.YearMode ||
+		!reflect.DeepEqual(existing.YearFrom, updated.YearFrom) ||
+		!reflect.DeepEqual(existing.YearTo, updated.YearTo) ||
+		existing.MarketCode != updated.MarketCode
 }

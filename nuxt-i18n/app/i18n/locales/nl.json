@@ -1086,6 +1086,9 @@
       "series": "Serie",
       "generation": "Generatie",
       "market": "Markt",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "Jaar niet opgegeven",
       "allYears": "Alle jaren",
       "axleInterfaceStandards": "Asinterfacestandaarden"

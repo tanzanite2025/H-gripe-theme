@@ -17,6 +17,8 @@ type Handler struct {
 	forkEntries  *service.ForkFitmentEntryService
 }
 
+const publicFitmentCatalogMaximumPageSize = 20
+
 func NewHandler(
 	frameEntries *service.FrameFitmentEntryService,
 	forkEntries *service.ForkFitmentEntryService,
@@ -42,11 +44,12 @@ func (h *Handler) ListFrameEntries(c *gin.Context) {
 	}
 	enabled := true
 	entries, total, err := h.frameEntries.List(service.FrameFitmentEntryListInput{
-		Page:      page,
-		PageSize:  pageSize,
-		Search:    c.Query("search"),
-		IsEnabled: &enabled,
-		Year:      year,
+		Page:                           page,
+		PageSize:                       pageSize,
+		Search:                         c.Query("search"),
+		IsEnabled:                      &enabled,
+		Year:                           year,
+		RequireCurrentVerifiedEvidence: true,
 	})
 	if err != nil {
 		respondFitmentCatalogError(c, err)
@@ -63,7 +66,12 @@ func (h *Handler) ListFrameEntries(c *gin.Context) {
 		if detail == nil || !detail.IsEnabled {
 			continue
 		}
-		responses = append(responses, newFrameEntryResponse(detail))
+		latestVerifiedAt, err := h.frameEntries.LatestCurrentVerifiedEvidenceAt(detail.ID)
+		if err != nil {
+			respondFitmentCatalogError(c, err)
+			return
+		}
+		responses = append(responses, newFrameEntryResponse(detail, latestVerifiedAt))
 	}
 
 	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{
@@ -87,8 +95,22 @@ func (h *Handler) GetFrameEntry(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "frame fitment entry not found"})
 		return
 	}
+	verified, err := h.frameEntries.HasCurrentVerifiedEvidence(id)
+	if err != nil {
+		respondFitmentCatalogError(c, err)
+		return
+	}
+	if !verified {
+		c.JSON(http.StatusNotFound, gin.H{"error": "frame fitment entry not found"})
+		return
+	}
+	latestVerifiedAt, err := h.frameEntries.LatestCurrentVerifiedEvidenceAt(entry.ID)
+	if err != nil {
+		respondFitmentCatalogError(c, err)
+		return
+	}
 
-	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{"entry": newFrameEntryResponse(entry)}})
+	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{"entry": newFrameEntryResponse(entry, latestVerifiedAt)}})
 }
 
 func (h *Handler) ListForkEntries(c *gin.Context) {
@@ -99,11 +121,12 @@ func (h *Handler) ListForkEntries(c *gin.Context) {
 	}
 	enabled := true
 	entries, total, err := h.forkEntries.List(service.ForkFitmentEntryListInput{
-		Page:      page,
-		PageSize:  pageSize,
-		Search:    c.Query("search"),
-		IsEnabled: &enabled,
-		Year:      year,
+		Page:                           page,
+		PageSize:                       pageSize,
+		Search:                         c.Query("search"),
+		IsEnabled:                      &enabled,
+		Year:                           year,
+		RequireCurrentVerifiedEvidence: true,
 	})
 	if err != nil {
 		respondFitmentCatalogError(c, err)
@@ -120,7 +143,12 @@ func (h *Handler) ListForkEntries(c *gin.Context) {
 		if detail == nil || !detail.IsEnabled {
 			continue
 		}
-		responses = append(responses, newForkEntryResponse(detail))
+		latestVerifiedAt, err := h.forkEntries.LatestCurrentVerifiedEvidenceAt(detail.ID)
+		if err != nil {
+			respondFitmentCatalogError(c, err)
+			return
+		}
+		responses = append(responses, newForkEntryResponse(detail, latestVerifiedAt))
 	}
 
 	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{
@@ -144,18 +172,32 @@ func (h *Handler) GetForkEntry(c *gin.Context) {
 		c.JSON(http.StatusNotFound, gin.H{"error": "fork fitment entry not found"})
 		return
 	}
+	verified, err := h.forkEntries.HasCurrentVerifiedEvidence(id)
+	if err != nil {
+		respondFitmentCatalogError(c, err)
+		return
+	}
+	if !verified {
+		c.JSON(http.StatusNotFound, gin.H{"error": "fork fitment entry not found"})
+		return
+	}
+	latestVerifiedAt, err := h.forkEntries.LatestCurrentVerifiedEvidenceAt(entry.ID)
+	if err != nil {
+		respondFitmentCatalogError(c, err)
+		return
+	}
 
-	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{"entry": newForkEntryResponse(entry)}})
+	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{"entry": newForkEntryResponse(entry, latestVerifiedAt)}})
 }
 
 func parsePagination(c *gin.Context) (int, int) {
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
-	pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", "20"))
+	pageSize, _ := strconv.Atoi(c.DefaultQuery("page_size", strconv.Itoa(publicFitmentCatalogMaximumPageSize)))
 	if page < 1 {
 		page = 1
 	}
-	if pageSize < 1 || pageSize > 100 {
-		pageSize = 20
+	if pageSize < 1 || pageSize > publicFitmentCatalogMaximumPageSize {
+		pageSize = publicFitmentCatalogMaximumPageSize
 	}
 	return page, pageSize
 }

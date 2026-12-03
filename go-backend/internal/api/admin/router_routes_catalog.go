@@ -14,6 +14,7 @@ func registerProductRoutes(
 	productSupplierCostRecordHandler *ProductSupplierCostRecordHandler,
 	frameFitmentEntryHandler *FrameFitmentEntryHandler,
 	forkFitmentEntryHandler *ForkFitmentEntryHandler,
+	fitmentEvidenceHandler *FitmentAxleInterfaceStandardEvidenceHandler,
 	productProfitabilityHandler *ProductProfitabilityHandler,
 	productCategoryHandler *ProductCategoryHandler,
 	productBrandHandler *ProductBrandHandler,
@@ -54,6 +55,9 @@ func registerProductRoutes(
 		frameFitmentEntriesGroup.PUT("/:id", middleware.RequirePermission(auth.PermFitmentCatalogEdit), frameFitmentEntryHandler.Update)
 		frameFitmentEntriesGroup.PATCH("/:id/status", middleware.RequirePermission(auth.PermFitmentCatalogEdit), frameFitmentEntryHandler.UpdateStatus)
 		frameFitmentEntriesGroup.DELETE("/:id", middleware.RequirePermission(auth.PermFitmentCatalogDelete), frameFitmentEntryHandler.Delete)
+		frameFitmentEntriesGroup.GET("/:id/evidence", fitmentEvidenceHandler.ListFrameEvidence)
+		frameFitmentEntriesGroup.POST("/:id/relations/:relation_id/evidence", middleware.RequirePermission(auth.PermFitmentCatalogEdit), fitmentEvidenceHandler.CreateFrameEvidence)
+		frameFitmentEntriesGroup.PATCH("/:id/evidence/:evidence_id/review", middleware.RequirePermission(auth.PermFitmentCatalogEdit), fitmentEvidenceHandler.ReviewFrameEvidence)
 	}
 
 	forkFitmentEntriesGroup := authenticated.Group("/fitment-catalog/fork-entries")
@@ -65,6 +69,9 @@ func registerProductRoutes(
 		forkFitmentEntriesGroup.PUT("/:id", middleware.RequirePermission(auth.PermFitmentCatalogEdit), forkFitmentEntryHandler.Update)
 		forkFitmentEntriesGroup.PATCH("/:id/status", middleware.RequirePermission(auth.PermFitmentCatalogEdit), forkFitmentEntryHandler.UpdateStatus)
 		forkFitmentEntriesGroup.DELETE("/:id", middleware.RequirePermission(auth.PermFitmentCatalogDelete), forkFitmentEntryHandler.Delete)
+		forkFitmentEntriesGroup.GET("/:id/evidence", fitmentEvidenceHandler.ListForkEvidence)
+		forkFitmentEntriesGroup.POST("/:id/relations/:relation_id/evidence", middleware.RequirePermission(auth.PermFitmentCatalogEdit), fitmentEvidenceHandler.CreateForkEvidence)
+		forkFitmentEntriesGroup.PATCH("/:id/evidence/:evidence_id/review", middleware.RequirePermission(auth.PermFitmentCatalogEdit), fitmentEvidenceHandler.ReviewForkEvidence)
 	}
 
 	productProfitabilityGroup := authenticated.Group("/procurement/profitability")

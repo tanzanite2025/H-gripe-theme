@@ -185,6 +185,12 @@ feedback_rate_limit:
   write_user_burst: 2
   fail_open: false
 
+fitment_catalog_rate_limit:
+  enabled: true
+  requests_per_minute: 60
+  burst: 12
+  fail_open: false
+
 showcase_upload_protection:
   enabled: true
   window_seconds: 60

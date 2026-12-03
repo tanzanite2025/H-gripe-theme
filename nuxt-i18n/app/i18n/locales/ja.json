@@ -1086,6 +1086,9 @@
       "series": "シリーズ",
       "generation": "世代",
       "market": "市場",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "年式未指定",
       "allYears": "全ての年式",
       "axleInterfaceStandards": "アクスルインターフェース規格"

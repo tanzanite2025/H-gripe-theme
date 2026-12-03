@@ -57,6 +57,14 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	productSupplierCostRecordHandler := NewProductSupplierCostRecordHandler(productSupplierCostRecordService)
 	frameFitmentEntryHandler := NewFrameFitmentEntryHandler(frameFitmentEntryService)
 	forkFitmentEntryHandler := NewForkFitmentEntryHandler(forkFitmentEntryService)
+	fitmentAxleInterfaceStandardEvidenceService := service.NewFitmentAxleInterfaceStandardEvidenceService(
+		frameFitmentEntryService,
+		forkFitmentEntryService,
+		deps.Repositories.FitmentFrameAxleInterfaceStandard,
+		deps.Repositories.FitmentForkAxleInterfaceStandard,
+		deps.Repositories.FitmentAxleInterfaceStandardEvidence,
+	)
+	fitmentAxleInterfaceStandardEvidenceHandler := NewFitmentAxleInterfaceStandardEvidenceHandler(fitmentAxleInterfaceStandardEvidenceService)
 	bicycleAxleInterfaceStandardHandler := NewBicycleAxleInterfaceStandardHandler(services.BicycleAxleInterfaceStandard)
 	productProfitabilityHandler := NewProductProfitabilityHandler(productProfitabilityService)
 	productCategoryHandler := NewProductCategoryHandler(services.ProductCategory)
@@ -257,6 +265,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		productSupplierCostRecordHandler,
 		frameFitmentEntryHandler,
 		forkFitmentEntryHandler,
+		fitmentAxleInterfaceStandardEvidenceHandler,
 		productProfitabilityHandler,
 		productCategoryHandler,
 		productBrandHandler,

@@ -1086,6 +1086,9 @@
       "series": "सीरीज़",
       "generation": "पीढ़ी",
       "market": "बाज़ार",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "वर्ष निर्दिष्ट नहीं है",
       "allYears": "सभी वर्ष",
       "axleInterfaceStandards": "एक्सल इंटरफ़ेस मानक"

@@ -21,10 +21,10 @@ import (
 func TestConfigurationFitmentCatalogWriteScopeStaysInsideConfigurationExportWithoutGrantingOtherModules(t *testing.T) {
 	configuration := selectedBusinessModuleCompleteSnapshot{Modules: []string{"configuration"}}
 	exported := selectedBusinessModuleTableSelectors(configuration.Modules)
-	require.Len(t, exported, 81)
+	require.Len(t, exported, 85)
 	allowed := configurationModuleMissingBusinessConfigurationWritableTableNames()
-	require.Len(t, allowed, 76)
-	require.Len(t, configurationModuleMissingFitmentSpokeAndTireCatalogWritableTableNames(), 14)
+	require.Len(t, allowed, 80)
+	require.Len(t, configurationModuleMissingFitmentSpokeAndTireCatalogWritableTableNames(), 18)
 	seen := map[string]bool{}
 	for _, table := range allowed {
 		require.Contains(t, exported, table)
@@ -79,10 +79,42 @@ INSERT INTO spoke_rim_models(id,brand_id,code,name,erd_mm) VALUES(900060,900060,
 INSERT INTO spoke_hub_models(id,brand_id,code,name,front_left_flange_mm,front_right_flange_mm,front_left_flange_pcd_mm,front_right_flange_pcd_mm,front_spoke_hole_diameter_mm) VALUES(900060,900060,'configuration-hub-model','Restored hub model',30,35,45,45,2.6);
 INSERT INTO spoke_build_presets(id,code,name,rim_brand_id,rim_model_id,hub_brand_id,hub_model_id,wheel_position,spoke_count,crossing)
 VALUES(900060,'configuration-preset','Restored spoke preset',900060,900060,900060,900060,'front',32,3);
-INSERT INTO fitment_frame_entries(id,brand_name,model_name,year_mode,is_enabled) VALUES(900060,'Configuration fixture','Restored frame','unknown',true);
-INSERT INTO fitment_fork_entries(id,brand_name,model_name,year_mode,is_enabled) VALUES(900060,'Configuration fixture','Restored fork','unknown',true);
+INSERT INTO fitment_frame_entries(id,brand_name,model_name,year_mode,is_enabled) VALUES(900060,'Configuration fixture','Restored frame','unknown',false);
+INSERT INTO fitment_fork_entries(id,brand_name,model_name,year_mode,is_enabled) VALUES(900060,'Configuration fixture','Restored fork','unknown',false);
 INSERT INTO fitment_frame_axle_interface_standards(frame_entry_id,standard_id) VALUES(900060,900061);
 INSERT INTO fitment_fork_axle_interface_standards(fork_entry_id,standard_id) VALUES(900060,900060);
+WITH inserted AS (
+    INSERT INTO fitment_frame_axle_interface_standard_evidence(
+        relation_id,source_type,publisher_name,document_title,source_url,applicability_scope,
+        applicability_snapshot,review_status,submitted_by_user_id
+    )
+    SELECT relation.id,'manufacturer_document','Restore fixture manufacturer','Frame technical manual',
+           'https://synthetic.invalid/frame-manual','All listed frame variants',
+           jsonb_build_object('brand_name','Configuration fixture','model_name','Restored frame','series_name','','generation_name','','year_mode','unknown','year_from',NULL,'year_to',NULL,'market_code','','standard_code','rear_ta_12x142'),
+           'submitted',900001
+    FROM fitment_frame_axle_interface_standards relation WHERE relation.frame_entry_id=900060
+    RETURNING id
+)
+INSERT INTO fitment_frame_axle_interface_standard_evidence_review_events(evidence_id,previous_status,new_status,reviewer_user_id,reviewed_fields,review_notes)
+SELECT id,'submitted','verified',900001,'["brand_model_identity","model_year_scope","market_scope","axle_interface_standard"]','Verified against the manufacturer manual.' FROM inserted;
+WITH inserted AS (
+    INSERT INTO fitment_fork_axle_interface_standard_evidence(
+        relation_id,source_type,publisher_name,document_title,source_url,applicability_scope,
+        applicability_snapshot,review_status,submitted_by_user_id
+    )
+    SELECT relation.id,'manufacturer_document','Restore fixture manufacturer','Fork technical manual',
+           'https://synthetic.invalid/fork-manual','All listed fork variants',
+           jsonb_build_object('brand_name','Configuration fixture','model_name','Restored fork','series_name','','generation_name','','year_mode','unknown','year_from',NULL,'year_to',NULL,'market_code','','standard_code','front_ta_15x100'),
+           'submitted',900001
+    FROM fitment_fork_axle_interface_standards relation WHERE relation.fork_entry_id=900060
+    RETURNING id
+)
+INSERT INTO fitment_fork_axle_interface_standard_evidence_review_events(evidence_id,previous_status,new_status,reviewer_user_id,reviewed_fields,review_notes)
+SELECT id,'submitted','verified',900001,'["brand_model_identity","model_year_scope","market_scope","axle_interface_standard"]','Verified against the manufacturer manual.' FROM inserted;
+UPDATE fitment_frame_axle_interface_standard_evidence SET review_status='verified',verified_at=now(),verified_by_user_id=900001;
+UPDATE fitment_fork_axle_interface_standard_evidence SET review_status='verified',verified_at=now(),verified_by_user_id=900001;
+UPDATE fitment_frame_entries SET is_enabled=true WHERE id=900060;
+UPDATE fitment_fork_entries SET is_enabled=true WHERE id=900060;
 INSERT INTO schwalbe_tire_specifications(article_no,model_name,etrto,source_url,source_checked_at)
 VALUES('CONFIG-RESTORE','Restored tire candidate','40-622','https://synthetic.invalid/tire-catalog','2026-10-31');
 INSERT INTO schwalbe_tire_hookless_compatibility(scope_key,article_no,model_name,status,source_basis,source_version,source_url,source_checked_at)
@@ -90,12 +122,12 @@ VALUES('article:CONFIG-RESTORE','CONFIG-RESTORE','Restored tire candidate','supp
 `)
 	require.NoError(t, err)
 	mutation := map[string]string{
-		"wrong_fork_axle_position":      `UPDATE fitment_fork_axle_interface_standards SET standard_id=900061 WHERE fork_entry_id=900060`,
-		"wrong_frame_axle_position":     `UPDATE fitment_frame_axle_interface_standards SET standard_id=900060 WHERE frame_entry_id=900060`,
-		"withdrawn_associated_standard": `UPDATE bicycle_axle_interface_standards SET lifecycle_status='withdrawn' WHERE id=900061`,
-		"enabled_fork_without_standard": `DELETE FROM fitment_fork_axle_interface_standards WHERE fork_entry_id=900060`,
+		"wrong_fork_axle_position":      `ALTER TABLE fitment_fork_axle_interface_standards DISABLE TRIGGER USER; UPDATE fitment_fork_axle_interface_standards SET standard_id=900061 WHERE fork_entry_id=900060; ALTER TABLE fitment_fork_axle_interface_standards ENABLE TRIGGER USER`,
+		"wrong_frame_axle_position":     `ALTER TABLE fitment_frame_axle_interface_standards DISABLE TRIGGER USER; UPDATE fitment_frame_axle_interface_standards SET standard_id=900060 WHERE frame_entry_id=900060; ALTER TABLE fitment_frame_axle_interface_standards ENABLE TRIGGER USER`,
+		"withdrawn_associated_standard": `ALTER TABLE bicycle_axle_interface_standards DISABLE TRIGGER USER; UPDATE bicycle_axle_interface_standards SET lifecycle_status='withdrawn' WHERE id=900061; ALTER TABLE bicycle_axle_interface_standards ENABLE TRIGGER USER`,
+		"enabled_fork_without_standard": `ALTER TABLE fitment_fork_axle_interface_standards DISABLE TRIGGER USER; UPDATE fitment_fork_axle_interface_standards SET is_active=false WHERE fork_entry_id=900060; ALTER TABLE fitment_fork_axle_interface_standards ENABLE TRIGGER USER`,
 		"wrong_preset_rim_brand":        `INSERT INTO spoke_rim_brands(id,code,name) VALUES(900062,'configuration-other-rim-brand','Other brand'); UPDATE spoke_build_presets SET rim_brand_id=900062 WHERE id=900060`,
-		"invalid_catalog_domain_field":  `UPDATE bicycle_axle_interface_standards SET display_name='' WHERE id=900060`,
+		"invalid_catalog_domain_field":  `ALTER TABLE bicycle_axle_interface_standards DROP CONSTRAINT bicycle_axle_interface_standards_name_check; UPDATE bicycle_axle_interface_standards SET display_name='' WHERE id=900060`,
 	}[scenario]
 	if mutation != "" {
 		_, err = database.ExecContext(context.Background(), mutation)
@@ -109,6 +141,14 @@ func deleteConfigurationFitmentCatalogFixtureRowsAndAddPreservedTargetOnlyEntry(
 DELETE FROM spoke_build_presets WHERE id=900060;
 DELETE FROM spoke_rim_models WHERE id=900060;DELETE FROM spoke_hub_models WHERE id=900060;
 DELETE FROM spoke_rim_brands WHERE id IN (900060,900062);DELETE FROM spoke_hub_brands WHERE id=900060;
+ALTER TABLE fitment_frame_axle_interface_standard_evidence_review_events DISABLE TRIGGER USER;
+ALTER TABLE fitment_fork_axle_interface_standard_evidence_review_events DISABLE TRIGGER USER;
+DELETE FROM fitment_frame_axle_interface_standard_evidence_review_events WHERE evidence_id IN (SELECT evidence.id FROM fitment_frame_axle_interface_standard_evidence evidence JOIN fitment_frame_axle_interface_standards relation ON relation.id=evidence.relation_id WHERE relation.frame_entry_id=900060);
+DELETE FROM fitment_fork_axle_interface_standard_evidence_review_events WHERE evidence_id IN (SELECT evidence.id FROM fitment_fork_axle_interface_standard_evidence evidence JOIN fitment_fork_axle_interface_standards relation ON relation.id=evidence.relation_id WHERE relation.fork_entry_id=900060);
+ALTER TABLE fitment_frame_axle_interface_standard_evidence_review_events ENABLE TRIGGER USER;
+ALTER TABLE fitment_fork_axle_interface_standard_evidence_review_events ENABLE TRIGGER USER;
+DELETE FROM fitment_frame_axle_interface_standard_evidence WHERE relation_id IN (SELECT id FROM fitment_frame_axle_interface_standards WHERE frame_entry_id=900060);
+DELETE FROM fitment_fork_axle_interface_standard_evidence WHERE relation_id IN (SELECT id FROM fitment_fork_axle_interface_standards WHERE fork_entry_id=900060);
 DELETE FROM fitment_frame_entries WHERE id=900060;DELETE FROM fitment_fork_entries WHERE id=900060;
 DELETE FROM bicycle_axle_interface_standard_sources WHERE standard_id IN (900060,900061);
 DELETE FROM bicycle_axle_interface_standard_status_events WHERE standard_id IN (900060,900061);

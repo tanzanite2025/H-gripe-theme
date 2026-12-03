@@ -29,6 +29,7 @@ func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *
 		AxleInterfaceStandardIDs: []uint{activeRear.ID, withdrawnRear.ID},
 	})
 	require.NoError(t, err)
+	addVerifiedFrameEvidenceForPublicTest(t, database, frameService, frame.ID)
 	_, err = frameService.UpdateStatus(frame.ID, true)
 	require.NoError(t, err)
 	_, err = standardService.UpdateLifecycleStatus(withdrawnRear.ID, service.BicycleAxleInterfaceStandardLifecycleInput{
@@ -49,6 +50,7 @@ func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *
 		AxleInterfaceStandardIDs: []uint{activeRear.ID},
 	})
 	require.NoError(t, err)
+	addVerifiedFrameEvidenceForPublicTest(t, database, frameService, rangeFrame.ID)
 	_, err = frameService.UpdateStatus(rangeFrame.ID, true)
 	require.NoError(t, err)
 	_, err = frameService.Create(service.FrameFitmentEntryInput{
@@ -60,12 +62,16 @@ func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *
 	require.NoError(t, err)
 
 	router := newPublicFitmentCatalogTestRouter(frameService, forkService)
-	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Example")
+	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Example&page_size=100")
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), `"page_size":20`)
 	require.Contains(t, response.Body.String(), `"model_name":"Road X"`)
 	require.Contains(t, response.Body.String(), `"standard_code":"rear_ta_12x142"`)
 	require.Contains(t, response.Body.String(), `"hub_over_locknut_dimension_mm":142`)
 	require.Contains(t, response.Body.String(), `"axle_interface_standard_count":1`)
+	require.Contains(t, response.Body.String(), `"created_at":`)
+	require.Contains(t, response.Body.String(), `"updated_at":`)
+	require.Contains(t, response.Body.String(), `"latest_current_verified_at":`)
 	require.NotContains(t, response.Body.String(), "Hidden Bike")
 	require.NotContains(t, response.Body.String(), "rear_qr_10x135")
 	require.NotContains(t, response.Body.String(), "is_enabled")
@@ -93,6 +99,7 @@ func TestPublicFitmentCatalogProjectsFrontStandardsForForksAndRemovesLegacyHubRo
 		AxleInterfaceStandardIDs: []uint{activeFront.ID, withdrawnFront.ID},
 	})
 	require.NoError(t, err)
+	addVerifiedForkEvidenceForPublicTest(t, database, forkService, fork.ID)
 	_, err = forkService.UpdateStatus(fork.ID, true)
 	require.NoError(t, err)
 	_, err = standardService.UpdateLifecycleStatus(withdrawnFront.ID, service.BicycleAxleInterfaceStandardLifecycleInput{
@@ -107,6 +114,7 @@ func TestPublicFitmentCatalogProjectsFrontStandardsForForksAndRemovesLegacyHubRo
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
 	require.Contains(t, response.Body.String(), `"model_name":"SID SL"`)
 	require.Contains(t, response.Body.String(), `"standard_code":"front_ta_12x100"`)
+	require.Contains(t, response.Body.String(), `"latest_current_verified_at":`)
 	require.NotContains(t, response.Body.String(), "front_qr_9x100")
 
 	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/hub-specifications")
@@ -154,6 +162,9 @@ func newPublicFitmentCatalogTestDB(t *testing.T) *gorm.DB {
 	t.Helper()
 	database, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
 	require.NoError(t, err)
+	sqlDatabase, err := database.DB()
+	require.NoError(t, err)
+	sqlDatabase.SetMaxOpenConns(1)
 	require.NoError(t, database.AutoMigrate(
 		&fitmentcatalogdomain.FrameFitmentEntry{},
 		&fitmentcatalogdomain.ForkFitmentEntry{},
@@ -162,8 +173,72 @@ func newPublicFitmentCatalogTestDB(t *testing.T) *gorm.DB {
 		&axleinterfacecatalog.StandardStatusEvent{},
 		&fitmentcatalogdomain.FrameAxleInterfaceStandard{},
 		&fitmentcatalogdomain.ForkAxleInterfaceStandard{},
+		&fitmentcatalogdomain.FrameAxleInterfaceStandardEvidence{},
+		&fitmentcatalogdomain.ForkAxleInterfaceStandardEvidence{},
+		&fitmentcatalogdomain.FrameAxleInterfaceStandardEvidenceReviewEvent{},
+		&fitmentcatalogdomain.ForkAxleInterfaceStandardEvidenceReviewEvent{},
 	))
 	return database
+}
+
+func addVerifiedFrameEvidenceForPublicTest(t *testing.T, database *gorm.DB, frameService *service.FrameFitmentEntryService, frameEntryID uint) {
+	t.Helper()
+	relationRepository := repository.NewFitmentFrameAxleInterfaceStandardRepository(database)
+	evidenceService := service.NewFitmentAxleInterfaceStandardEvidenceService(
+		frameService,
+		nil,
+		relationRepository,
+		nil,
+		repository.NewFitmentAxleInterfaceStandardEvidenceRepository(database),
+	)
+	var relations []fitmentcatalogdomain.FrameAxleInterfaceStandard
+	require.NoError(t, database.Where("frame_entry_id = ? AND is_active", frameEntryID).Find(&relations).Error)
+	for _, relation := range relations {
+		source, err := evidenceService.CreateFrameEvidence(frameEntryID, relation.ID, 1, service.FitmentSourceEvidenceInput{
+			SourceType:         fitmentcatalogdomain.EvidenceSourceManufacturerDocument,
+			PublisherName:      "Test manufacturer",
+			DocumentTitle:      "Frame technical manual",
+			SourceURL:          "https://example.test/frame-manual.pdf",
+			ApplicabilityScope: "All frame sizes for the listed model and year scope.",
+		})
+		require.NoError(t, err)
+		_, err = evidenceService.ReviewFrameEvidence(frameEntryID, source.ID, 1, service.FitmentEvidenceReviewInput{
+			ReviewStatus:   fitmentcatalogdomain.EvidenceReviewVerified,
+			ReviewedFields: fitmentcatalogdomain.RequiredEvidenceReviewedFields,
+			ReviewNotes:    "Confirmed against the manufacturer manual.",
+		})
+		require.NoError(t, err)
+	}
+}
+
+func addVerifiedForkEvidenceForPublicTest(t *testing.T, database *gorm.DB, forkService *service.ForkFitmentEntryService, forkEntryID uint) {
+	t.Helper()
+	relationRepository := repository.NewFitmentForkAxleInterfaceStandardRepository(database)
+	evidenceService := service.NewFitmentAxleInterfaceStandardEvidenceService(
+		nil,
+		forkService,
+		nil,
+		relationRepository,
+		repository.NewFitmentAxleInterfaceStandardEvidenceRepository(database),
+	)
+	var relations []fitmentcatalogdomain.ForkAxleInterfaceStandard
+	require.NoError(t, database.Where("fork_entry_id = ? AND is_active", forkEntryID).Find(&relations).Error)
+	for _, relation := range relations {
+		source, err := evidenceService.CreateForkEvidence(forkEntryID, relation.ID, 1, service.FitmentSourceEvidenceInput{
+			SourceType:         fitmentcatalogdomain.EvidenceSourceManufacturerDocument,
+			PublisherName:      "Test manufacturer",
+			DocumentTitle:      "Fork technical manual",
+			SourceURL:          "https://example.test/fork-manual.pdf",
+			ApplicabilityScope: "All variants for the listed model and year scope.",
+		})
+		require.NoError(t, err)
+		_, err = evidenceService.ReviewForkEvidence(forkEntryID, source.ID, 1, service.FitmentEvidenceReviewInput{
+			ReviewStatus:   fitmentcatalogdomain.EvidenceReviewVerified,
+			ReviewedFields: fitmentcatalogdomain.RequiredEvidenceReviewedFields,
+			ReviewNotes:    "Confirmed against the manufacturer manual.",
+		})
+		require.NoError(t, err)
+	}
 }
 
 func createPublicAxleInterfaceStandard(

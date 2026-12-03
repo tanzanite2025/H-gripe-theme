@@ -31,6 +31,9 @@
     "series": "Serie",
     "generation": "Generation",
     "market": "Marked",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
     "unknownYear": "År ikke angivet",
     "allYears": "Alle år",
     "axleInterfaceStandards": "Standarder for akselgrænseflader"

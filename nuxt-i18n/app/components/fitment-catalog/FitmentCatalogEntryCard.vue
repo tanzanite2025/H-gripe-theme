@@ -23,6 +23,14 @@
         <dt>{{ t('fitmentCatalog.entry.market') }}</dt>
         <dd>{{ entry.market_code }}</dd>
       </div>
+      <div>
+        <dt>{{ t('fitmentCatalog.entry.recordUpdatedAt') }}</dt>
+        <dd>{{ formatDate(entry.updated_at || entry.created_at) }}</dd>
+      </div>
+      <div>
+        <dt>{{ t('fitmentCatalog.entry.sourceVerifiedAt') }}</dt>
+        <dd>{{ formatDate(entry.latest_current_verified_at) }}</dd>
+      </div>
     </dl>
 
     <p v-if="entry.notes" class="fitment-catalog-entry__notes">
@@ -45,7 +53,7 @@ const props = defineProps<{
   entry: FitmentFrameEntry | FitmentForkEntry
 }>()
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 const formatYear = (entry: FitmentFrameEntry | FitmentForkEntry) => {
   switch (entry.year_mode) {
@@ -60,6 +68,14 @@ const formatYear = (entry: FitmentFrameEntry | FitmentForkEntry) => {
     default:
       return t('fitmentCatalog.entry.unknownYear')
   }
+}
+
+const formatDate = (value?: string | null) => {
+  if (!value) return t('fitmentCatalog.entry.dateUnavailable')
+  const date = new Date(value)
+  return Number.isNaN(date.getTime())
+    ? t('fitmentCatalog.entry.dateUnavailable')
+    : new Intl.DateTimeFormat(locale.value.replace('_', '-'), { dateStyle: 'medium' }).format(date)
 }
 
 </script>

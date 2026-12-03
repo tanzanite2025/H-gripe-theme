@@ -1,6 +1,8 @@
 package middleware
 
 import (
+	"commerce-platform/internal/pkg/config"
+
 	"context"
 	"crypto/sha256"
 	"fmt"
@@ -220,31 +222,93 @@ func TirePressureEngineeringCalculatorRateLimit(redisClient redis.UniversalClien
 }
 
 func newRedisBackedAnonymousEngineeringCalculatorRateLimit(redisClient redis.UniversalClient, keyNamespace string, requestsPerMinute, burst int) gin.HandlerFunc {
-	local := RateLimitByIPAndFingerprintPerMinute(requestsPerMinute, burst)
+	return newRedisBackedAnonymousTokenBucketRateLimit(
+		redisClient,
+		keyNamespace,
+		requestsPerMinute,
+		burst,
+		"Calculator rate limit exceeded. Please try again later.",
+		"Calculator protection is temporarily unavailable",
+		anonymousIPAndFingerprintRateLimitIdentity,
+		RateLimitByIPAndFingerprintPerMinute(requestsPerMinute, burst),
+	)
+}
+
+// FitmentCatalogRateLimit protects public frame/fork reads with one shared
+// per-IP budget. Search-crawler allow/block policy remains in the central
+// commercial-crawler middleware; User-Agent never grants extra capacity.
+
+func FitmentCatalogRateLimit(redisClient redis.UniversalClient, policy config.FitmentCatalogRateLimitConfig) gin.HandlerFunc {
+	if !policy.Enabled {
+		return func(c *gin.Context) { c.Next() }
+	}
+	if policy.RequestsPerMinute <= 0 || policy.Burst <= 0 {
+		policy = config.DefaultFitmentCatalogRateLimitConfig()
+	}
+	return newRedisBackedAnonymousTokenBucketRateLimit(
+		redisClient,
+		"fitment-catalog-rate-limit:v1",
+		policy.RequestsPerMinute,
+		policy.Burst,
+		"Fitment catalog rate limit exceeded. Please try again later.",
+		"Fitment catalog protection is temporarily unavailable",
+		anonymousIPRateLimitIdentity,
+		RateLimitByIPPerMinute(policy.RequestsPerMinute, policy.Burst),
+	)
+}
+
+type redisRateLimitIdentity func(*gin.Context) string
+
+func anonymousIPRateLimitIdentity(c *gin.Context) string {
+	return "ip:" + c.ClientIP()
+}
+
+func anonymousIPAndFingerprintRateLimitIdentity(c *gin.Context) string {
+	fingerprint := c.GetHeader("X-Device-Fingerprint")
+	return "ip:" + c.ClientIP() + "|fingerprint:" + fingerprint
+}
+
+func RateLimitByIPPerMinute(requestsPerMinute, burst int) gin.HandlerFunc {
+	if requestsPerMinute <= 0 {
+		panic("requests per minute must be positive")
+	}
+	if burst < 1 {
+		burst = 1
+	}
+	limiter := newRateLimiter(rate.Limit(float64(requestsPerMinute)/60), burst)
+	limiter.cleanupOldLimiters()
+	return func(c *gin.Context) {
+		if !limiter.getLimiter(c.ClientIP()).Allow() {
+			c.Header("Retry-After", "1")
+			c.JSON(http.StatusTooManyRequests, gin.H{"error": "rate_limit_exceeded", "message": "Rate limit exceeded. Please try again later."})
+			c.Abort()
+			return
+		}
+		c.Next()
+	}
+}
+
+func newRedisBackedAnonymousTokenBucketRateLimit(redisClient redis.UniversalClient, keyNamespace string, requestsPerMinute, burst int, exceededMessage, unavailableMessage string, identityForRequest redisRateLimitIdentity, local gin.HandlerFunc) gin.HandlerFunc {
 	refillTokensPerMillisecond := float64(requestsPerMinute) / 60000.0
 	return func(c *gin.Context) {
 		if redisClient == nil {
 			local(c)
 			return
 		}
-		fingerprint := c.GetHeader("X-Device-Fingerprint")
-		identity := c.ClientIP() + "|" + fingerprint
-		if userID, exists := c.Get("user_id"); exists {
-			identity = fmt.Sprintf("user:%v", userID)
-		}
+		identity := identityForRequest(c)
 		digest := sha256.Sum256([]byte(identity))
 		key := "commerce_platform:" + keyNamespace + ":" + fmt.Sprintf("%x", digest[:])
 		operationContext, cancel := context.WithTimeout(c.Request.Context(), 2*time.Second)
 		defer cancel()
 		values, err := spokeRateLimitScript.Run(operationContext, redisClient, []string{key}, time.Now().UnixMilli(), refillTokensPerMillisecond, burst, 120).Slice()
 		if err != nil {
-			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "rate_limit_service_unavailable", "message": "Calculator protection is temporarily unavailable"})
+			c.JSON(http.StatusServiceUnavailable, gin.H{"error": "rate_limit_service_unavailable", "message": unavailableMessage})
 			c.Abort()
 			return
 		}
 		if len(values) < 2 || quickBuyRedisScriptInt64(values[0]) != 1 {
 			c.Header("Retry-After", "1")
-			c.JSON(http.StatusTooManyRequests, gin.H{"error": "rate_limit_exceeded", "message": "Calculator rate limit exceeded. Please try again later."})
+			c.JSON(http.StatusTooManyRequests, gin.H{"error": "rate_limit_exceeded", "message": exceededMessage})
 			c.Abort()
 			return
 		}

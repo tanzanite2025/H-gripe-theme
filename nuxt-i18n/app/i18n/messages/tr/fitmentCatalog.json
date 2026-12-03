@@ -31,6 +31,9 @@
     "series": "Seri",
     "generation": "Nesil",
     "market": "Pazar",
+    "recordUpdatedAt": "Record updated",
+    "sourceVerifiedAt": "Source verified",
+    "dateUnavailable": "Not provided",
     "unknownYear": "Yıl belirtilmemiş",
     "allYears": "Tüm yıllar",
     "axleInterfaceStandards": "Aks arayüz standartları"

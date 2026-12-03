@@ -47,6 +47,7 @@ type Config struct {
 	RequestSigning               RequestSigningConfig               `mapstructure:"request_signing"`
 	QuickBuyRateLimit            QuickBuyRateLimitConfig            `mapstructure:"quick_buy_rate_limit"`
 	FeedbackRateLimit            FeedbackRateLimitConfig            `mapstructure:"feedback_rate_limit"`
+	FitmentCatalogRateLimit      FitmentCatalogRateLimitConfig      `mapstructure:"fitment_catalog_rate_limit"`
 	MediaUpload                  MediaUploadConfig                  `mapstructure:"media_upload"`
 	ShowcaseUploadProtection     ShowcaseUploadProtectionConfig     `mapstructure:"showcase_upload_protection"`
 	AfterSales                   AfterSalesConfig                   `mapstructure:"after_sales"`
@@ -448,6 +449,22 @@ type FeedbackRateLimitConfig struct {
 	WriteUserRequestsPerMinute int  `mapstructure:"write_user_requests_per_minute"`
 	WriteUserBurst             int  `mapstructure:"write_user_burst"`
 	FailOpen                   bool `mapstructure:"fail_open"`
+}
+
+type FitmentCatalogRateLimitConfig struct {
+	Enabled           bool `mapstructure:"enabled"`
+	RequestsPerMinute int  `mapstructure:"requests_per_minute"`
+	Burst             int  `mapstructure:"burst"`
+	FailOpen          bool `mapstructure:"fail_open"`
+}
+
+func DefaultFitmentCatalogRateLimitConfig() FitmentCatalogRateLimitConfig {
+	return FitmentCatalogRateLimitConfig{
+		Enabled:           true,
+		RequestsPerMinute: 60,
+		Burst:             12,
+		FailOpen:          false,
+	}
 }
 
 type MediaUploadConfig struct {
@@ -863,6 +880,11 @@ func setDefaults() {
 	viper.SetDefault("feedback_rate_limit.write_user_burst", 2)
 	viper.SetDefault("feedback_rate_limit.fail_open", false)
 
+	viper.SetDefault("fitment_catalog_rate_limit.enabled", true)
+	viper.SetDefault("fitment_catalog_rate_limit.requests_per_minute", 60)
+	viper.SetDefault("fitment_catalog_rate_limit.burst", 12)
+	viper.SetDefault("fitment_catalog_rate_limit.fail_open", false)
+
 	viper.SetDefault("media_upload.account_storage_quota_bytes", 20<<30)
 	viper.SetDefault("media_upload.visitor_session_storage_quota_bytes", 20<<20)
 	viper.SetDefault("media_upload.customer_service_private_attachments_enabled", false)
@@ -1168,6 +1190,11 @@ func bindEnvironment() {
 	_ = viper.BindEnv("feedback_rate_limit.write_user_requests_per_minute", "FEEDBACK_RATE_LIMIT_WRITE_USER_REQUESTS_PER_MINUTE")
 	_ = viper.BindEnv("feedback_rate_limit.write_user_burst", "FEEDBACK_RATE_LIMIT_WRITE_USER_BURST")
 	_ = viper.BindEnv("feedback_rate_limit.fail_open", "FEEDBACK_RATE_LIMIT_FAIL_OPEN")
+
+	_ = viper.BindEnv("fitment_catalog_rate_limit.enabled", "FITMENT_CATALOG_RATE_LIMIT_ENABLED")
+	_ = viper.BindEnv("fitment_catalog_rate_limit.requests_per_minute", "FITMENT_CATALOG_RATE_LIMIT_REQUESTS_PER_MINUTE")
+	_ = viper.BindEnv("fitment_catalog_rate_limit.burst", "FITMENT_CATALOG_RATE_LIMIT_BURST")
+	_ = viper.BindEnv("fitment_catalog_rate_limit.fail_open", "FITMENT_CATALOG_RATE_LIMIT_FAIL_OPEN")
 
 	_ = viper.BindEnv("media_upload.account_storage_quota_bytes", "MEDIA_UPLOAD_ACCOUNT_STORAGE_QUOTA_BYTES")
 	_ = viper.BindEnv("media_upload.visitor_session_storage_quota_bytes", "MEDIA_UPLOAD_VISITOR_SESSION_STORAGE_QUOTA_BYTES")
@@ -1753,6 +1780,14 @@ func validateConfig(cfg *Config) error {
 			cfg.FeedbackRateLimit.WriteUserRequestsPerMinute <= 0 ||
 			cfg.FeedbackRateLimit.WriteUserBurst <= 0 {
 			return fmt.Errorf("feedback rate limit configuration is invalid")
+		}
+	}
+	if cfg.FitmentCatalogRateLimit.Enabled {
+		if cfg.FitmentCatalogRateLimit.RequestsPerMinute <= 0 || cfg.FitmentCatalogRateLimit.Burst <= 0 {
+			return fmt.Errorf("fitment catalog rate limit configuration is invalid")
+		}
+		if cfg.FitmentCatalogRateLimit.FailOpen {
+			return fmt.Errorf("fitment catalog rate limit must fail closed")
 		}
 	}
 	if cfg.Cache.ProductLockTTL <= 0 {

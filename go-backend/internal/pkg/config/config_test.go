@@ -439,6 +439,20 @@ func TestValidateConfigRejectsInvalidFeedbackRateLimitConfig(t *testing.T) {
 	}
 }
 
+func TestValidateConfigRejectsOpenFitmentCatalogRateLimit(t *testing.T) {
+	cfg := validTestConfig()
+	cfg.FitmentCatalogRateLimit = FitmentCatalogRateLimitConfig{
+		Enabled:           true,
+		RequestsPerMinute: 60,
+		Burst:             12,
+		FailOpen:          true,
+	}
+
+	if err := validateConfig(cfg); err == nil {
+		t.Fatal("validateConfig should reject fail-open fitment catalog protection")
+	}
+}
+
 func TestFeedbackRateLimitDefaultsFailClosed(t *testing.T) {
 	t.Setenv("SERVER_MODE", "debug")
 	t.Setenv("FEEDBACK_RATE_LIMIT_FAIL_OPEN", "")

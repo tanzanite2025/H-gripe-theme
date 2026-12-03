@@ -1086,6 +1086,9 @@
       "series": "السلسلة",
       "generation": "الجيل",
       "market": "السوق",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "السنة غير محددة",
       "allYears": "كل السنوات",
       "axleInterfaceStandards": "معايير واجهة المحور"

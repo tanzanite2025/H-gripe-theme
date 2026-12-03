@@ -12,19 +12,19 @@ import (
 )
 
 func TestModuleDependencyRegistryAcceptsOnlyAuditedMigrationVersionsWithoutEnablingModuleRecovery(t *testing.T) {
-	for _, version := range []int64{433, 434, 435, 436, 437, 438, 453, 454, 455, 456, 457} {
+	for _, version := range []int64{433, 434, 435, 436, 437, 438, 453, 454, 455, 456, 457, 458, 459, 460} {
 		t.Run(fmt.Sprintf("migration_%d", version), func(t *testing.T) {
 			contract := moduleRecoveryDependencyContract{Name: "orders", OwnedTables: []string{"orders"}}
 			observation := &moduleRecoveryDatabaseObservation{Migration: version, Tables: map[string]int64{"orders": 0}}
 			report := buildModuleRecoveryDependencyReport(contract, &Task{Manifest: &Manifest{}}, observation, observation)
 			codes := collectModuleDependencyReportBlockerCodes(report)
-			if version == 434 || version == 435 || version == 436 || version == 437 || version == 453 || version == 454 || version == 455 || version == 456 {
+			if version == 434 || version == 435 || version == 436 || version == 437 || version == 453 || version == 454 || version == 455 || version == 456 || version == 458 || version == 459 || version == 460 {
 				require.NotContains(t, codes, "module_registry_migration_incompatible:")
 			} else {
 				require.Contains(t, codes, "module_registry_migration_incompatible:")
 			}
-			require.Equal(t, 9, report.RegistryVersion)
-			require.Equal(t, int64(456), report.RegistryMigrationVersion)
+			require.Equal(t, 10, report.RegistryVersion)
+			require.Equal(t, int64(460), report.RegistryMigrationVersion)
 			require.Contains(t, codes, "module_recovery_not_enabled:")
 			require.False(t, report.RestoreAvailable)
 		})
@@ -85,6 +85,6 @@ func TestProductViewCountReplayReceiptTableIsRegisteredAndPreservedOutsideEveryM
 	for _, contract := range registeredOrderAndCustomerServiceRecoveryDependencyContracts() {
 		require.NotContains(t, contract.OwnedTables, receiptTable)
 	}
-	require.Equal(t, 9, moduleDependencyRegistryVersion)
-	require.Equal(t, int64(456), moduleDependencyRegistryMigrationVersion)
+	require.Equal(t, 10, moduleDependencyRegistryVersion)
+	require.Equal(t, int64(460), moduleDependencyRegistryMigrationVersion)
 }

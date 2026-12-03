@@ -3,7 +3,9 @@ package service
 import (
 	"errors"
 	"fmt"
+	"reflect"
 	"strings"
+	"time"
 
 	"commerce-platform/internal/domain/axleinterfacecatalog"
 	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
@@ -25,11 +27,12 @@ type ForkFitmentEntryService struct {
 }
 
 type ForkFitmentEntryListInput struct {
-	Page      int
-	PageSize  int
-	Search    string
-	IsEnabled *bool
-	Year      *int
+	Page                           int
+	PageSize                       int
+	Search                         string
+	IsEnabled                      *bool
+	Year                           *int
+	RequireCurrentVerifiedEvidence bool
 }
 
 type ForkFitmentEntryInput struct {
@@ -77,9 +80,10 @@ func (s *ForkFitmentEntryService) List(input ForkFitmentEntryListInput) ([]fitme
 	}
 
 	entries, total, err := s.repo.List(input.Page, input.PageSize, repository.ForkFitmentEntryFilter{
-		Search:    input.Search,
-		IsEnabled: input.IsEnabled,
-		Year:      input.Year,
+		Search:                         input.Search,
+		IsEnabled:                      input.IsEnabled,
+		Year:                           input.Year,
+		RequireCurrentVerifiedEvidence: input.RequireCurrentVerifiedEvidence,
 	})
 	if err != nil {
 		return nil, 0, err
@@ -165,7 +169,20 @@ func (s *ForkFitmentEntryService) Create(input ForkFitmentEntryInput) (*fitmentc
 		if s.associationRepo == nil {
 			return nil
 		}
-		return s.associationRepo.WithTx(tx).ReplaceForkStandards(entry.ID, standardIDs)
+		associationRepo := s.associationRepo.WithTx(tx)
+		if err := associationRepo.ReplaceForkStandards(entry.ID, standardIDs); err != nil {
+			return err
+		}
+		if entry.IsEnabled {
+			verified, err := associationRepo.HasCurrentVerifiedEvidence(entry.ID)
+			if err != nil {
+				return err
+			}
+			if !verified {
+				return fmt.Errorf("%w: every active front axle relationship requires current verified source evidence", ErrForkFitmentEntryInvalid)
+			}
+		}
+		return nil
 	}); err != nil {
 		if errors.Is(err, ErrForkFitmentEntryDuplicate) || isUniqueViolation(err) {
 			return nil, ErrForkFitmentEntryDuplicate
@@ -197,6 +214,21 @@ func (s *ForkFitmentEntryService) Update(id uint, input ForkFitmentEntryInput) (
 	existingStandardIDs := axleInterfaceStandardIDsFromForkEntry(existing)
 	if err := s.validateForkAxleInterfaceStandards(entry.IsEnabled, existingStandardIDs, standardIDs); err != nil {
 		return nil, err
+	}
+	if entry.IsEnabled {
+		if forkFitmentClaimScopeChanged(existing, entry) || !axleInterfaceStandardIDSetMatches(existingStandardIDs, standardIDs) {
+			return nil, fmt.Errorf("%w: disable the fork record before changing its identity, year, market, or axle standards", ErrForkFitmentEntryInvalid)
+		}
+		if s.associationRepo == nil {
+			return nil, fmt.Errorf("%w: axle relationship repository is unavailable", ErrForkFitmentEntryInvalid)
+		}
+		verified, err := s.associationRepo.HasCurrentVerifiedEvidence(id)
+		if err != nil {
+			return nil, err
+		}
+		if !verified {
+			return nil, fmt.Errorf("%w: every active front axle relationship requires current verified source evidence", ErrForkFitmentEntryInvalid)
+		}
 	}
 
 	if err := s.repo.Transaction(func(tx *gorm.DB) error {
@@ -238,11 +270,35 @@ func (s *ForkFitmentEntryService) UpdateStatus(id uint, enabled bool) (*fitmentc
 		if err := s.validateForkAxleInterfaceStandards(true, axleInterfaceStandardIDsFromForkEntry(entry), standardIDs); err != nil {
 			return nil, err
 		}
+		if s.associationRepo == nil {
+			return nil, fmt.Errorf("%w: axle relationship repository is unavailable", ErrForkFitmentEntryInvalid)
+		}
+		verified, err := s.associationRepo.HasCurrentVerifiedEvidence(id)
+		if err != nil {
+			return nil, err
+		}
+		if !verified {
+			return nil, fmt.Errorf("%w: every active front axle relationship requires current verified source evidence", ErrForkFitmentEntryInvalid)
+		}
 	}
 	if err := s.repo.UpdateStatus(id, enabled); err != nil {
 		return nil, err
 	}
 	return s.Get(id)
+}
+
+func (s *ForkFitmentEntryService) HasCurrentVerifiedEvidence(id uint) (bool, error) {
+	if s == nil || s.associationRepo == nil {
+		return false, errors.New("fork axle interface standard repository is unavailable")
+	}
+	return s.associationRepo.HasCurrentVerifiedEvidence(id)
+}
+
+func (s *ForkFitmentEntryService) LatestCurrentVerifiedEvidenceAt(id uint) (*time.Time, error) {
+	if s == nil || s.associationRepo == nil {
+		return nil, errors.New("fork axle interface standard repository is unavailable")
+	}
+	return s.associationRepo.LatestCurrentVerifiedEvidenceAt(id)
 }
 
 func (s *ForkFitmentEntryService) Delete(id uint) error {
@@ -332,6 +388,20 @@ func axleInterfaceStandardIDsFromForkEntry(entry *fitmentcatalogdomain.ForkFitme
 		ids[standard.ID] = struct{}{}
 	}
 	return ids
+}
+
+func forkFitmentClaimScopeChanged(existing, updated *fitmentcatalogdomain.ForkFitmentEntry) bool {
+	if existing == nil || updated == nil {
+		return true
+	}
+	return existing.BrandName != updated.BrandName ||
+		existing.ModelName != updated.ModelName ||
+		existing.SeriesName != updated.SeriesName ||
+		existing.GenerationName != updated.GenerationName ||
+		existing.YearMode != updated.YearMode ||
+		!reflect.DeepEqual(existing.YearFrom, updated.YearFrom) ||
+		!reflect.DeepEqual(existing.YearTo, updated.YearTo) ||
+		existing.MarketCode != updated.MarketCode
 }
 
 func axleInterfaceStandardIDListFromForkEntry(entry *fitmentcatalogdomain.ForkFitmentEntry) []uint {

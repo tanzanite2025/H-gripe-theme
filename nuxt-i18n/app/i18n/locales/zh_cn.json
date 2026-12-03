@@ -1086,6 +1086,9 @@
       "series": "系列",
       "generation": "代际",
       "market": "市场",
+      "recordUpdatedAt": "资料更新时间",
+      "sourceVerifiedAt": "来源核验时间",
+      "dateUnavailable": "未提供",
       "unknownYear": "未指定年份",
       "allYears": "全部年份",
       "axleInterfaceStandards": "车轴接口标准"

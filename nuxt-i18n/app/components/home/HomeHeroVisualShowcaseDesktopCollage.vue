@@ -77,14 +77,13 @@ const FAN_SLOTS: FanSlot[] = [
   { x: 14, y: 26, widthFactor: 0.62, rotation: -30, scale: 0.82, opacity: 0.42, zIndex: 1, blur: 0.6 },
   { x: 22, y: 15, widthFactor: 0.68, rotation: -21, scale: 0.87, opacity: 0.58, zIndex: 2, blur: 0.35 },
   { x: 30, y: 7, widthFactor: 0.78, rotation: -13, scale: 0.92, opacity: 0.74, zIndex: 3, blur: 0 },
-  { x: 40, y: 2, widthFactor: 0.88, rotation: -5, scale: 0.97, opacity: 0.9, zIndex: 4, blur: 0 },
-  { x: 50, y: 0, widthFactor: 1, rotation: 0, scale: 1.06, opacity: 1, zIndex: 6, blur: 0 },
-  { x: 60, y: 2, widthFactor: 0.88, rotation: 5, scale: 0.97, opacity: 0.9, zIndex: 5, blur: 0 },
+  { x: 43, y: 2, widthFactor: 0.88, rotation: -5, scale: 0.97, opacity: 0.9, zIndex: 4, blur: 0 },
+  { x: 57, y: 2, widthFactor: 0.88, rotation: 5, scale: 0.97, opacity: 0.9, zIndex: 5, blur: 0 },
   { x: 70, y: 7, widthFactor: 0.78, rotation: 13, scale: 0.92, opacity: 0.74, zIndex: 4, blur: 0 },
   { x: 78, y: 15, widthFactor: 0.68, rotation: 21, scale: 0.87, opacity: 0.58, zIndex: 2, blur: 0.35 },
   { x: 86, y: 26, widthFactor: 0.62, rotation: 30, scale: 0.82, opacity: 0.42, zIndex: 1, blur: 0.6 },
 ]
-const CENTER_FAN_SLOT = FAN_SLOTS[Math.floor(FAN_SLOTS.length / 2)]!
+const CENTER_FAN_SLOT = FAN_SLOTS[Math.floor((FAN_SLOTS.length - 1) / 2)]!
 
 const props = defineProps<{
   items: HomeHeroVisualShowcaseItem[]
@@ -92,7 +91,7 @@ const props = defineProps<{
 }>()
 
 const desktopItems = computed(() => props.items.slice(0, FAN_SLOTS.length))
-const centerIndex = 4
+const centerIndex = Math.floor((FAN_SLOTS.length - 1) / 2)
 const activeIndex = ref(centerIndex)
 const activeItem = computed(() => desktopItems.value[activeIndex.value] ?? null)
 const ACTIVE_CARD_WIDTH_MULTIPLIER = 1.15
@@ -131,7 +130,7 @@ const relativeIndex = (index: number): number => {
 
 const slotForRelativeIndex = (relativeIndexValue: number): FanSlot => {
   const clamped = Math.max(-(FAN_SLOTS.length - 1) / 2, Math.min((FAN_SLOTS.length - 1) / 2, relativeIndexValue))
-  const slotIndex = Math.round(clamped) + Math.floor(FAN_SLOTS.length / 2)
+  const slotIndex = Math.round(clamped) + Math.floor((FAN_SLOTS.length - 1) / 2)
   return FAN_SLOTS[slotIndex] ?? CENTER_FAN_SLOT
 }
 

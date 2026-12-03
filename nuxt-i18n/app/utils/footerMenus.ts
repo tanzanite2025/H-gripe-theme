@@ -461,12 +461,12 @@ export const createFooterMenusFromRoutes = (
         titleKey: section.titleKey,
         fallback: section.titleFallback,
         ...(titleRoute ? { titleLinkTo: titleRoute.path } : {}),
-        links: section.id === 'shop' && options.shopLinks !== undefined && options.shopLinks.length > 0
-          ? [...options.shopLinks]
+        links: section.id === 'shop'
+          ? [...(options.shopLinks || [])]
           : createFlatFooterSectionLinks(candidates.filter(candidate => candidate !== titleRoute), section),
       }
     })
-    .filter(section => section.links.length > 0 || section.titleLinkTo)
+    .filter(section => section.id === 'shop' || section.links.length > 0 || section.titleLinkTo)
 
   return routeSections
 }
@@ -521,7 +521,5 @@ export const createFooterShopLinksFromProductCategories = (
     .map(createFooterShopLinkFromProductCategory)
     .filter((link): link is FooterNavigationItem => Boolean(link))
 
-  return links.length > 0
-    ? links
-    : [{ labelKey: 'products.nav.shop', fallback: 'Shop', to: '/shop' }]
+  return links
 }

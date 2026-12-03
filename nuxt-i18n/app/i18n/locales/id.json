@@ -1086,6 +1086,9 @@
       "series": "Seri",
       "generation": "Generasi",
       "market": "Pasar",
+      "recordUpdatedAt": "Record updated",
+      "sourceVerifiedAt": "Source verified",
+      "dateUnavailable": "Not provided",
       "unknownYear": "Tahun tidak ditentukan",
       "allYears": "Semua tahun",
       "axleInterfaceStandards": "Standar antarmuka as roda"
