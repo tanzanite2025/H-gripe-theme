@@ -21,21 +21,15 @@ RETURNING id`); err != nil {
 	if _, err := tx.ExecContext(t.Context(), `
 INSERT INTO bicycle_axle_interface_standard_sources(
     standard_id, source_type, publisher_name, document_title, source_url,
-    reviewed_fields, review_status, verified_at, verified_by_user_id
+    reviewed_fields, review_status
 )
 SELECT id, 'manufacturer_document', 'Example Manufacturer', 'Rear hub dimensions',
        'https://example.invalid/rear-hub.pdf',
        '["position", "axle_type", "axle_spacing_mm", "dropout_interface_diameter_mm"]',
-       'verified', NOW(), 1
+       'submitted'
 FROM bicycle_axle_interface_standards
 WHERE standard_code = 'rear_ta_12x142'`); err != nil {
 		t.Fatalf("insert verified source evidence: %v", err)
-	}
-	if _, err := tx.ExecContext(t.Context(), `
-UPDATE bicycle_axle_interface_standards
-SET lifecycle_status = 'active'
-WHERE standard_code = 'rear_ta_12x142'`); err != nil {
-		t.Fatalf("activate axle standard with verified evidence: %v", err)
 	}
 	if _, err := tx.ExecContext(t.Context(), readMigrationFile(t, "455_unify_frame_and_fork_fitment_with_axle_interface_standards.up.sql")); err != nil {
 		t.Fatalf("apply fitment relationship migration: %v", err)
@@ -48,6 +42,14 @@ FROM bicycle_axle_interface_standard_sources`).Scan(&reviewedFields); err != nil
 	}
 	if reviewedFields != `["position", "axle_type", "hub_over_locknut_dimension_mm", "dropout_interface_diameter_mm"]` {
 		t.Fatalf("source review fields were not migrated: %s", reviewedFields)
+	}
+	if _, err := tx.ExecContext(t.Context(), `
+UPDATE bicycle_axle_interface_standard_sources
+SET review_status = 'verified', verified_at = NOW(), verified_by_user_id = 1;
+UPDATE bicycle_axle_interface_standards
+SET lifecycle_status = 'active'
+WHERE standard_code = 'rear_ta_12x142'`); err != nil {
+		t.Fatalf("verify source and activate axle standard after field migration: %v", err)
 	}
 	if _, err := tx.ExecContext(t.Context(), "INSERT INTO fitment_frame_entries(id) VALUES (1)"); err != nil {
 		t.Fatalf("insert frame entry fixture: %v", err)

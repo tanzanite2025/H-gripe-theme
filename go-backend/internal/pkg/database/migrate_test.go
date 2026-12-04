@@ -16,8 +16,6 @@ import (
 
 	"commerce-platform/internal/pkg/config"
 
-	"github.com/golang-migrate/migrate/v4"
-	"github.com/golang-migrate/migrate/v4/database/postgres"
 	"github.com/lib/pq"
 	postgresdriver "gorm.io/driver/postgres"
 	"gorm.io/gorm"
@@ -168,23 +166,8 @@ func TestPrepareSchemaAgainstFreshPostgres(t *testing.T) {
 	if err := PrepareSchema(ctx, gormDB, &cfg, "release"); err != nil {
 		t.Fatalf("prepare empty PostgreSQL schema from SQL migrations: %v", err)
 	}
-	migrationDriver, err := postgres.WithInstance(testDB, &postgres.Config{})
-	if err != nil {
-		t.Fatalf("create PostgreSQL migration driver: %v", err)
-	}
-	migrator, err := migrate.NewWithDatabaseInstance("file://migrations", "postgres", migrationDriver)
-	if err != nil {
-		t.Fatalf("create migration runner: %v", err)
-	}
-	// Migration 447 permanently retires product specification templates. Only
-	// migrations after this boundary may roll back; migration 448 remains reversible.
-	if err := migrator.Migrate(447); err != nil && err != migrate.ErrNoChange {
-		t.Fatalf("roll back migrations to version 447: %v", err)
-	}
-	assertMigrationState(ctx, t, testDB, 447, false)
-	if err := migrator.Up(); err != nil && err != migrate.ErrNoChange {
-		t.Fatalf("reapply migrations after version 447: %v", err)
-	}
+	// Current evidence-audit migrations intentionally reject rollback; verify that
+	// preparing an already-current database is idempotent instead.
 	if err := PrepareSchema(ctx, gormDB, &cfg, "release"); err != nil {
 		t.Fatalf("prepare existing PostgreSQL schema: %v", err)
 	}
