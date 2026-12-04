@@ -101,9 +101,35 @@ const loadAxleInterfaceStandards = async () => {
   }
 }
 
-const formatStandardLabel = (standard: FitmentAxleInterfaceStandard) => (
-  `${standard.display_name} · ${standard.hub_over_locknut_dimension_mm} ${t('fitmentCatalog.axleInterface.millimetres')} · ${standard.standard_code}`
+const formatInterfaceVariant = (interfaceVariant: string) => (
+  interfaceVariant
+    .replace(/_(\d+)_(\d+)mm/g, ' $1.$2 mm')
+    .replace(/_(\d+)mm/g, ' $1 mm')
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, letter => letter.toUpperCase())
+    .replace(/\bMm\b/g, 'mm')
 )
+
+const formatStandardLabel = (standard: FitmentAxleInterfaceStandard) => {
+  const axleTypeTranslationKey = {
+    quick_release: 'quickRelease',
+    thru_axle: 'thruAxle',
+    bolt_on: 'boltOn',
+    other: 'other',
+  }[standard.axle_type]
+  const positionLabel = t(`fitmentCatalog.axleInterface.positions.${standard.position}`)
+  const axleTypeLabel = t(`fitmentCatalog.axleInterface.axleTypes.${axleTypeTranslationKey}`)
+  const interfaceVariantLabel = formatInterfaceVariant(standard.interface_variant)
+  const standardDetails = [
+    positionLabel,
+    `${t('fitmentCatalog.axleInterface.hubOverLocknutDimension')} ${standard.hub_over_locknut_dimension_mm} ${t('fitmentCatalog.axleInterface.millimetres')}`,
+    axleTypeLabel,
+    interfaceVariantLabel,
+    standard.standard_code,
+  ].filter(Boolean)
+
+  return standardDetails.join(' · ')
+}
 
 const submitWhenBothAxlesAreSelected = () => {
   if (props.isSelecting || hasEmittedSelection) return

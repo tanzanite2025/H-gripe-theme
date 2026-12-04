@@ -182,6 +182,7 @@ func verifyRestoredConfigurationFitmentCatalogThroughPublicBusinessHTTPAndIndepe
 	fitmenthttp.NewHandler(
 		frameService,
 		forkService,
+		nil,
 		service.NewBicycleModelWheelsetFitmentService(frameService, forkService),
 	).RegisterRoutes(router.Group("/fitment"))
 	for _, entry := range []struct{ path, expected string }{
