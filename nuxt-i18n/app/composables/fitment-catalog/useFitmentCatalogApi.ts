@@ -35,11 +35,10 @@ const listQueryValues = (query: FitmentCatalogListQuery) => ({
 export function useFitmentCatalogApi() {
   const { request } = useApiRequest()
 
-  const fetchBicycleWheelsetOptions = (query: Pick<FitmentCatalogListQuery, 'search' | 'year'>) => {
+  const fetchBicycleWheelsetOptions = (query: Pick<FitmentCatalogListQuery, 'search'> = {}) => {
     return request<FitmentCatalogEnvelope<BicycleWheelsetFitmentOptionsResponse>>(
       appendQuery(`${fitmentCatalogPath}/bicycle-wheelset-options`, {
         search: query.search?.trim(),
-        year: query.year === undefined || query.year === '' ? undefined : query.year,
       }),
       {},
       'Failed to load bicycle wheelset fitment options',

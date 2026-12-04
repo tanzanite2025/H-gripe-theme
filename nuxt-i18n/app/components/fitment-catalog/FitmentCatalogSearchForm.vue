@@ -1,5 +1,9 @@
 <template>
-  <form class="fitment-catalog-search-form" @submit.prevent="emit('submit')">
+  <form
+    class="fitment-catalog-search-form"
+    :class="{ 'fitment-catalog-search-form--without-year': !props.showYear }"
+    @submit.prevent="emit('submit')"
+  >
     <div class="fitment-catalog-search-form__field fitment-catalog-search-form__field--search">
       <label :for="searchInputId">
         {{ t('fitmentCatalog.search.label') }}
@@ -12,14 +16,14 @@
         />
         <input
           :id="searchInputId"
-          :value="searchQuery"
+          :value="props.searchQuery"
           type="search"
           :placeholder="t('fitmentCatalog.search.placeholder')"
           autocomplete="off"
           @input="handleSearchInput"
         >
         <button
-          v-if="searchQuery || year !== null"
+          v-if="props.searchQuery || props.year !== null"
           type="button"
           class="fitment-catalog-search-form__clear"
           :aria-label="t('fitmentCatalog.search.clear')"
@@ -31,13 +35,13 @@
       </div>
     </div>
 
-    <div class="fitment-catalog-search-form__field fitment-catalog-search-form__field--year">
+    <div v-if="props.showYear" class="fitment-catalog-search-form__field fitment-catalog-search-form__field--year">
       <label :for="yearInputId">
         {{ t('fitmentCatalog.search.yearLabel') }}
       </label>
       <input
         :id="yearInputId"
-        :value="year ?? ''"
+        :value="props.year ?? ''"
         type="number"
         min="1800"
         max="2200"
@@ -50,15 +54,15 @@
     <button
       type="submit"
       class="fitment-catalog-search-form__submit"
-      :disabled="isSearching"
+      :disabled="props.isSearching"
     >
       <Icon
-        :name="isSearching ? 'lucide:loader-circle' : 'lucide:search'"
-        :class="{ 'fitment-catalog-search-form__spinner': isSearching }"
+        :name="props.isSearching ? 'lucide:loader-circle' : 'lucide:search'"
+        :class="{ 'fitment-catalog-search-form__spinner': props.isSearching }"
         aria-hidden="true"
       />
       <span>
-        {{ isSearching ? t('fitmentCatalog.search.searching') : t('fitmentCatalog.search.submit') }}
+        {{ props.isSearching ? t('fitmentCatalog.search.searching') : t('fitmentCatalog.search.submit') }}
       </span>
     </button>
   </form>
@@ -68,12 +72,6 @@
 import { useId } from 'vue'
 import { useI18n } from '#imports'
 
-defineProps<{
-  searchQuery: string
-  year: number | null
-  isSearching: boolean
-}>()
-
 const emit = defineEmits<{
   'update:searchQuery': [value: string]
   'update:year': [value: number | null]
@@ -82,6 +80,15 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const props = withDefaults(defineProps<{
+  searchQuery: string
+  year?: number | null
+  isSearching: boolean
+  showYear?: boolean
+}>(), {
+  year: null,
+  showYear: true,
+})
 const id = useId()
 const searchInputId = `fitment-catalog-search-${id}`
 const yearInputId = `fitment-catalog-year-${id}`
@@ -105,6 +112,10 @@ const handleYearInput = (event: Event) => {
   align-items: end;
   padding-bottom: 1rem;
   border-bottom: 1px solid var(--tz-border-subtle);
+}
+
+.fitment-catalog-search-form--without-year {
+  grid-template-columns: minmax(0, 1fr) auto;
 }
 
 .fitment-catalog-search-form__field {

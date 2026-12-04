@@ -30,7 +30,6 @@ type BicycleModelWheelsetFitmentService struct {
 
 type BicycleModelWheelsetFitmentListInput struct {
 	Search string
-	Year   *int
 }
 
 type BicycleModelWheelsetFitmentListResult struct {
@@ -89,7 +88,6 @@ func (s *BicycleModelWheelsetFitmentService) ListBicycleWheelsetOptions(input Bi
 		PageSize:                       PublicBicycleModelWheelsetFitmentMaximumResults,
 		Search:                         input.Search,
 		IsEnabled:                      &enabled,
-		Year:                           input.Year,
 		RequireCurrentVerifiedEvidence: true,
 	})
 	if err != nil {
@@ -100,7 +98,6 @@ func (s *BicycleModelWheelsetFitmentService) ListBicycleWheelsetOptions(input Bi
 		PageSize:                       PublicBicycleModelWheelsetFitmentMaximumResults,
 		Search:                         input.Search,
 		IsEnabled:                      &enabled,
-		Year:                           input.Year,
 		RequireCurrentVerifiedEvidence: true,
 	})
 	if err != nil {

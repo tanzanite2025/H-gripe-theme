@@ -46,10 +46,6 @@ func (h *Handler) ListBicycleWheelsetOptions(c *gin.Context) {
 		c.JSON(http.StatusBadRequest, gin.H{"error": "search must contain at least two characters"})
 		return
 	}
-	year, ok := parseYear(c)
-	if !ok {
-		return
-	}
 	if h.bicycleWheelsetFitment == nil {
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "bicycle wheelset fitment is unavailable"})
 		return
@@ -57,7 +53,6 @@ func (h *Handler) ListBicycleWheelsetOptions(c *gin.Context) {
 
 	result, err := h.bicycleWheelsetFitment.ListBicycleWheelsetOptions(service.BicycleModelWheelsetFitmentListInput{
 		Search: search,
-		Year:   year,
 	})
 	if err != nil {
 		if errors.Is(err, service.ErrBicycleModelWheelsetFitmentInvalid) {

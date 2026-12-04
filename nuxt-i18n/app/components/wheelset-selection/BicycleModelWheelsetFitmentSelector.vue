@@ -3,11 +3,10 @@
     <template #question>
       <section class="bicycle-model-wheelset-fitment-selector">
         <FitmentCatalogSearchForm
+          :show-year="false"
           :search-query="searchQuery"
-          :year="year"
           :is-searching="isSearching"
           @update:search-query="searchQuery = $event"
-          @update:year="year = $event"
           @submit="searchFitmentCatalog"
           @clear="clearSearch"
         />
@@ -144,7 +143,6 @@ import { toUserFacingApiError } from '~/utils/storefrontApiFailures'
 const { t, locale } = useI18n()
 const { fetchBicycleWheelsetOptions } = useFitmentCatalogApi()
 const searchQuery = ref('')
-const year = ref<number | null>(null)
 const isSearching = ref(false)
 const searchCompleted = ref(false)
 const hasTooManyResults = ref(false)
@@ -225,7 +223,6 @@ const searchFitmentCatalog = async () => {
   try {
     const response = await fetchBicycleWheelsetOptions({
       search: normalizedSearch,
-      year: year.value ?? undefined,
     })
     if (requestId !== requestSequence) return
 
@@ -248,7 +245,6 @@ const searchFitmentCatalog = async () => {
 const clearSearch = () => {
   requestSequence += 1
   searchQuery.value = ''
-  year.value = null
   isSearching.value = false
   searchCompleted.value = false
   hasTooManyResults.value = false
