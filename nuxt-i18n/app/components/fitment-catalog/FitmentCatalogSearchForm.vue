@@ -205,6 +205,10 @@ const handleYearInput = (event: Event) => {
   white-space: nowrap;
 }
 
+.fitment-catalog-search-form--without-year .fitment-catalog-search-form__submit {
+  border-radius: 9999px;
+}
+
 .fitment-catalog-search-form__submit:hover:not(:disabled) {
   border-color: var(--tz-action-primary-hover);
   background: var(--tz-action-primary-hover);
@@ -238,6 +242,17 @@ const handleYearInput = (event: Event) => {
 
   .fitment-catalog-search-form__submit {
     grid-column: 1 / -1;
+  }
+
+  .fitment-catalog-search-form--without-year {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.5rem;
+  }
+
+  .fitment-catalog-search-form--without-year .fitment-catalog-search-form__submit {
+    grid-column: auto;
+    padding-right: 0.75rem;
+    padding-left: 0.75rem;
   }
 }
 </style>

@@ -27,6 +27,11 @@ export interface FitmentAxleInterfaceStandard {
   lifecycle_status: 'active' | 'retired'
 }
 
+export interface FitmentAxleInterfaceStandardCatalogResponse {
+  standards: FitmentAxleInterfaceStandard[]
+  pagination: FitmentCatalogPagination
+}
+
 export interface FitmentFrameEntry {
   id: number
   brand_name: string

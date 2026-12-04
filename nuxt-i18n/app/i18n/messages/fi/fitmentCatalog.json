@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "Liian monta mallia löytyi. Lisää merkki- tai mallinimen osa.",
     "noModelOptions": "Yhteensopivaa runko- ja haarukkaparia ei löytynyt.",
+    "missingBikeFrame": "Eikö pyöräsi runkoa löydy?",
     "modelLabel": "Pyörämalli ja mallivuosi",
     "selectModel": "Valitse malli",
     "scopeNotice": "Tulokset vertaavat vain tallennettuja etu- ja takakiekon kokomerkintöjä ja akselirajapintoja. Jarruja, rengastilaa tai muita yhteensopivuusvaatimuksia ei tarkisteta.",

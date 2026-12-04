@@ -650,17 +650,34 @@ export const useWhatsAppState = (
     markLocalMessageFailed
   })
 
-  const pendingSelectionRequest = options.initialSelectionRequest || null
-  const pendingSelectionRequestSent = ref(false)
+  const pendingSelectionRequest = ref(options.initialSelectionRequest || null)
+  const pendingSelectionRequestAttempted = ref(false)
 
   const sendPendingSelectionRequest = async () => {
-    if (!pendingSelectionRequest || pendingSelectionRequestSent.value || !selectedAgent.value) return
-    pendingSelectionRequestSent.value = true
-    const sent = await sendWheelsetSelectionRequestMessage(pendingSelectionRequest)
+    const draft = pendingSelectionRequest.value
+    if (!draft || pendingSelectionRequestAttempted.value || !selectedAgent.value || isSending.value) return false
+
+    pendingSelectionRequestAttempted.value = true
+    const sent = await sendWheelsetSelectionRequestMessage(draft)
     if (!sent) {
-      pendingSelectionRequestSent.value = false
+      displayToast('Message was not delivered', 2400)
+    }
+    return sent
+  }
+
+  const queueWheelsetSelectionRequest = (draft: WheelsetSelectionRequestDraft) => {
+    if (pendingSelectionRequest.value === draft) return
+
+    pendingSelectionRequest.value = draft
+    pendingSelectionRequestAttempted.value = false
+    if (selectedAgent.value && !isSending.value) {
+      void sendPendingSelectionRequest()
     }
   }
+
+  watch(isSending, (sending) => {
+    if (!sending) void sendPendingSelectionRequest()
+  }, { flush: 'post' })
 
   const retryMessage = async (message: any) => {
     if (!message || message.is_agent || message.sync_state !== 'failed' || isSending.value) return
@@ -1136,6 +1153,7 @@ export const useWhatsAppState = (
     handleChatAuthSuccess,
     handleClose,
     enterChat,
+    queueWheelsetSelectionRequest,
     selectAgent,
     selectAgentFromAgentSelectionPanel,
     handleMessageContextMenu,

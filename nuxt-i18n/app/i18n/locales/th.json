@@ -1120,6 +1120,7 @@
     "wheelset": {
       "refineSearch": "พบรุ่นที่ตรงกันมากเกินไป โปรดเพิ่มชื่อแบรนด์หรือรุ่น",
       "noModelOptions": "ไม่พบเฟรมและตะเกียบที่ตรงกับรุ่นจักรยาน",
+      "missingBikeFrame": "ไม่พบเฟรมจักรยานของคุณใช่ไหม?",
       "modelLabel": "รุ่นจักรยานและปีรุ่น",
       "selectModel": "เลือกรุ่น",
       "scopeNotice": "ผลลัพธ์จับคู่เฉพาะป้ายขนาดล้อหน้าและหลังกับอินเทอร์เฟซเพลาที่บันทึกไว้เท่านั้น ไม่ได้ตรวจสอบเบรก ระยะห่างยาง หรือข้อกำหนดความเข้ากันได้อื่น",
@@ -2081,7 +2082,7 @@
       "eyebrow": "Fit profile",
       "fallbackTitle": "Your fit profile is ready.",
       "back": "Review previous answer",
-      "contact": "Send fit profile to support"
+      "contact": "Copy and send to support"
     },
     "results": {
       "title": "Wheelset products",

@@ -20,7 +20,7 @@ export type WheelsetSelectionRecommendedNextAction =
   | 'product_match'
   | 'ai_recommendation'
 
-export type WheelsetSelectionAnswerValue = string | number | boolean | string[] | null
+export type WheelsetSelectionAnswerValue = string | number | boolean | string[] | Record<string, string> | null
 
 export type WheelsetSelectionAnswers = Record<string, WheelsetSelectionAnswerValue>
 
@@ -49,6 +49,9 @@ export interface WheelsetSelectionGraphOption {
 export interface WheelsetSelectionGraphNode {
   key: string
   type: 'question' | 'terminal' | 'support'
+  answer_key?: string
+  input_mode?: 'single_choice' | 'front_rear_axle_interface_select' | string
+  next_node_key?: string
   prompt?: WheelsetSelectionLocalizedText
   helper?: WheelsetSelectionLocalizedText
   help_title?: WheelsetSelectionLocalizedText
@@ -130,6 +133,8 @@ export interface WheelsetSelectionOption {
 
 export interface WheelsetSelectionQuestion {
   key: string
+  answerKey?: string
+  inputMode?: 'single_choice' | 'front_rear_axle_interface_select' | string
   prompt: string
   helper?: string
   helpTitle?: string

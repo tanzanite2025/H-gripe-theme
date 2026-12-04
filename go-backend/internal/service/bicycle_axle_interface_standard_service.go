@@ -47,12 +47,13 @@ func (service *BicycleAxleInterfaceStandardService) invalidateReferencedProductC
 }
 
 type BicycleAxleInterfaceStandardListInput struct {
-	Page            int
-	PageSize        int
-	Search          string
-	Position        axleinterfacecatalog.Position
-	AxleType        axleinterfacecatalog.AxleType
-	LifecycleStatus axleinterfacecatalog.LifecycleStatus
+	Page                 int
+	PageSize             int
+	Search               string
+	Position             axleinterfacecatalog.Position
+	AxleType             axleinterfacecatalog.AxleType
+	LifecycleStatus      axleinterfacecatalog.LifecycleStatus
+	IncludeReviewHistory bool
 }
 
 type BicycleAxleInterfaceStandardInput struct {
@@ -135,10 +136,11 @@ func (service *BicycleAxleInterfaceStandardService) List(
 		status = &input.LifecycleStatus
 	}
 	standards, total, err := service.repository.List(input.Page, input.PageSize, repository.BicycleAxleInterfaceStandardFilter{
-		Search:          input.Search,
-		Position:        position,
-		AxleType:        axleType,
-		LifecycleStatus: status,
+		Search:               input.Search,
+		Position:             position,
+		AxleType:             axleType,
+		LifecycleStatus:      status,
+		IncludeReviewHistory: input.IncludeReviewHistory,
 	})
 	if err != nil {
 		return nil, 0, err

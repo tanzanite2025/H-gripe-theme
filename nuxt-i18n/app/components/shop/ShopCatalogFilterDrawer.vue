@@ -14,7 +14,7 @@
             <span>{{ t('filter.filters', 'Filters') }}</span>
             <button
               type="button"
-              class="shop-catalog-filter-drawer__close"
+              class="tz-global-close-btn shop-catalog-filter-drawer__close"
               :aria-label="t('common.close', 'Close')"
               @click="emit('close')"
             >
@@ -192,35 +192,6 @@ watch(() => props.initialPanel, (panel) => {
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.shop-catalog-filter-drawer__close {
-  display: inline-flex;
-  width: 34px;
-  height: 34px;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--tz-border-strong);
-  border-radius: 999px;
-  background: var(--tz-surface-subtle);
-  color: var(--tz-text-primary);
-}
-
-.shop-catalog-filter-drawer__close:hover,
-.shop-catalog-filter-drawer__close:focus-visible {
-  border-color: rgba(5, 150, 105, 0.64);
-  background: var(--tz-site-accent-soft-surface);
-}
-
-.shop-catalog-filter-drawer__close:focus-visible {
-  outline: 2px solid rgba(5, 150, 105, 0.72);
-  outline-offset: 2px;
-}
-
-.shop-catalog-filter-drawer__close :deep(svg) {
-  width: 18px;
-  height: 18px;
 }
 
 .shop-catalog-filter-drawer__accordion {

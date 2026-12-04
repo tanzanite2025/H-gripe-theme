@@ -31,7 +31,7 @@
               </div>
               <button
                 type="button"
-                class="global-product-detail-bottom-sheet-close"
+                class="tz-global-close-btn global-product-detail-bottom-sheet-close"
                 :aria-label="t('common.close', 'Close')"
                 :title="t('common.close', 'Close')"
                 @click="closeGlobalProductDetailBottomSheet"
@@ -773,18 +773,6 @@ watch(selectedVariantId, () => {
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.global-product-detail-bottom-sheet-close {
-  display: inline-grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--tz-border-strong);
-  border-radius: 999px;
-  color: var(--tz-text-primary);
-  background: var(--tz-surface-subtle);
 }
 
 .global-product-detail-bottom-sheet-content {

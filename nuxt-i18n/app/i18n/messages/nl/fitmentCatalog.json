@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "Er zijn te veel modellen gevonden. Voeg meer van de merk- of modelnaam toe.",
     "noModelOptions": "Er is geen bijpassende combinatie van frame en vork gevonden.",
+    "missingBikeFrame": "Staat je fietsframe er niet bij?",
     "modelLabel": "Fietsmodel en modeljaar",
     "selectModel": "Selecteer een model",
     "scopeNotice": "Resultaten vergelijken alleen de vastgelegde voor- en achterwielmaten en asinterfaces. Remmen, bandenspeling en andere compatibiliteitseisen worden niet gecontroleerd.",

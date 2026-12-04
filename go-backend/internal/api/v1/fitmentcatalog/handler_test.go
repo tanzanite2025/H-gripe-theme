@@ -95,17 +95,19 @@ func TestPublicBicycleWheelsetOptionsArePairedAndFilteredByBackend(t *testing.T)
 	handler := NewHandler(
 		frameService,
 		forkService,
+		standardService,
 		service.NewBicycleModelWheelsetFitmentService(frameService, forkService),
 	)
 	router := gin.New()
 	handler.RegisterRoutes(router.Group("/api/v1/fitment-catalog"))
-	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?year=2026")
+	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options")
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
 	require.Contains(t, response.Body.String(), `"requires_refined_search":false`)
-	require.Contains(t, response.Body.String(), `"brand_groups":[{"brand_name":"Example"`)
-	require.Contains(t, response.Body.String(), `"selection_status":"incomplete"`)
-	require.Contains(t, response.Body.String(), `"rear_wheel_size_unverified"`)
-	require.Contains(t, response.Body.String(), `"front_wheel_size_unverified"`)
+	require.Contains(t, response.Body.String(), `"brand_name":"Trek"`)
+	require.NotContains(t, response.Body.String(), `"brand_name":"Example"`)
+	require.NotContains(t, response.Body.String(), `"selection_status":"incomplete"`)
+	require.NotContains(t, response.Body.String(), `"rear_wheel_size_unverified"`)
+	require.NotContains(t, response.Body.String(), `"front_wheel_size_unverified"`)
 	require.Equal(t, 1, strings.Count(response.Body.String(), `"wheelset_product_query"`))
 	require.Contains(t, response.Body.String(), `"front_wheel_size":["700C"]`)
 	require.Contains(t, response.Body.String(), `"rear_wheel_size":["700C"]`)
@@ -113,12 +115,12 @@ func TestPublicBicycleWheelsetOptionsArePairedAndFilteredByBackend(t *testing.T)
 	require.Contains(t, response.Body.String(), `"rear_axle":["rear_ta_12x142"]`)
 	require.Contains(t, response.Body.String(), `"latest_current_verified_at":`)
 
-	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?search=Madone&year=2026")
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?search=Madone")
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
 	require.Contains(t, response.Body.String(), `"brand_name":"Trek"`)
 	require.NotContains(t, response.Body.String(), `"brand_name":"Example"`)
 
-	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?search=M&year=2026")
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?search=M")
 	require.Equal(t, http.StatusBadRequest, response.Code, response.Body.String())
 }
 
@@ -168,7 +170,7 @@ func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *
 	})
 	require.NoError(t, err)
 
-	router := newPublicFitmentCatalogTestRouter(frameService, forkService)
+	router := newPublicFitmentCatalogTestRouter(frameService, forkService, standardService)
 	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/frame-entries?search=Example&page_size=100")
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
 	require.Contains(t, response.Body.String(), `"page_size":20`)
@@ -218,7 +220,7 @@ func TestPublicFitmentCatalogProjectsFrontStandardsForForksAndRemovesLegacyHubRo
 	})
 	require.NoError(t, err)
 
-	router := newPublicFitmentCatalogTestRouter(frameService, forkService)
+	router := newPublicFitmentCatalogTestRouter(frameService, forkService, standardService)
 	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/fork-entries?search=SID")
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
 	require.Contains(t, response.Body.String(), `"model_name":"SID SL"`)
@@ -238,11 +240,13 @@ func TestPublicFitmentCatalogProjectsFrontStandardsForForksAndRemovesLegacyHubRo
 func newPublicFitmentCatalogTestRouter(
 	frameService *service.FrameFitmentEntryService,
 	forkService *service.ForkFitmentEntryService,
+	standardService *service.BicycleAxleInterfaceStandardService,
 ) *gin.Engine {
 	router := gin.New()
 	NewHandler(
 		frameService,
 		forkService,
+		standardService,
 		service.NewBicycleModelWheelsetFitmentService(frameService, forkService),
 	).RegisterRoutes(router.Group("/api/v1/fitment-catalog"))
 	return router

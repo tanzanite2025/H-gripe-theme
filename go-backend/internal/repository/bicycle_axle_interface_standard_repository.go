@@ -12,10 +12,11 @@ import (
 )
 
 type BicycleAxleInterfaceStandardFilter struct {
-	Search          string
-	Position        *axleinterfacecatalog.Position
-	AxleType        *axleinterfacecatalog.AxleType
-	LifecycleStatus *axleinterfacecatalog.LifecycleStatus
+	Search               string
+	Position             *axleinterfacecatalog.Position
+	AxleType             *axleinterfacecatalog.AxleType
+	LifecycleStatus      *axleinterfacecatalog.LifecycleStatus
+	IncludeReviewHistory bool
 }
 
 type BicycleAxleInterfaceStandardRepository struct {
@@ -53,9 +54,12 @@ func (repository *BicycleAxleInterfaceStandardRepository) List(
 		return nil, 0, err
 	}
 	var standards []axleinterfacecatalog.BicycleAxleInterfaceStandard
+	if filter.IncludeReviewHistory {
+		query = query.
+			Preload("Sources", func(db *gorm.DB) *gorm.DB { return db.Order("id ASC") }).
+			Preload("StatusEvents", func(db *gorm.DB) *gorm.DB { return db.Order("id DESC") })
+	}
 	err := query.
-		Preload("Sources", func(db *gorm.DB) *gorm.DB { return db.Order("id ASC") }).
-		Preload("StatusEvents", func(db *gorm.DB) *gorm.DB { return db.Order("id DESC") }).
 		Order("sort_order ASC").
 		Order("position ASC").
 		Order("standard_code ASC").

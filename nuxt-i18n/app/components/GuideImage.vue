@@ -30,7 +30,7 @@
   <Teleport to="body" v-if="props.zoomOnClick && isOpen">
     <div class="guide-image__overlay" @click.self="close">
       <button type="button" class="tz-global-close-btn guide-image__close" @click="close">
-        ×
+        <Icon name="lucide:x" aria-hidden="true" />
       </button>
       <StorefrontImage
         :src="props.src"

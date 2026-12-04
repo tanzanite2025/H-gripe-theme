@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "Troppi modelli corrispondono. Aggiungi parte del nome del marchio o del modello.",
     "noModelOptions": "Non è stata trovata una coppia corrispondente di telaio e forcella.",
+    "missingBikeFrame": "Non trovi il telaio della tua bici?",
     "modelLabel": "Modello e anno della bici",
     "selectModel": "Seleziona un modello",
     "scopeNotice": "I risultati confrontano solo le misure nominali delle ruote e le interfacce degli assi anteriore e posteriore registrate. Freni, spazio per gli pneumatici e altri requisiti non vengono verificati.",

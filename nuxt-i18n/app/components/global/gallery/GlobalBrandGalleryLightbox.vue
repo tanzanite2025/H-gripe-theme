@@ -31,7 +31,7 @@
 
             <button
               type="button"
-              class="brand-gallery-lightbox__close"
+              class="tz-global-close-btn brand-gallery-lightbox__close"
               :aria-label="labels.close"
               @click="close"
             >
@@ -159,25 +159,6 @@ const {
   white-space: nowrap;
 }
 
-.brand-gallery-lightbox__close {
-  display: inline-grid;
-  flex: none;
-  width: 2.25rem;
-  height: 2.25rem;
-  place-items: center;
-  border: 1px solid var(--tz-border-strong);
-  border-radius: 999px;
-  color: var(--tz-text-secondary);
-  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
-}
-
-.brand-gallery-lightbox__close:hover,
-.brand-gallery-lightbox__close:focus-visible {
-  border-color: rgba(5, 150, 105, 0.72);
-  background: rgba(5, 150, 105, 0.1);
-  color: #059669;
-}
-
 .brand-gallery-lightbox__body {
   display: grid;
   min-height: 0;
@@ -202,9 +183,4 @@ const {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .brand-gallery-lightbox__close {
-    transition: none;
-  }
-}
 </style>

@@ -186,9 +186,10 @@
         <button
           type="button"
           class="tz-global-close-btn support-video-modal__close"
+          :aria-label="t('common.close', 'Close')"
           @click="showStressReliefVideo = false"
         >
-          ×
+          <Icon name="lucide:x" aria-hidden="true" />
         </button>
         <video
           class="support-video-modal__video"

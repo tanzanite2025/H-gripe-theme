@@ -18,7 +18,9 @@
             :aria-label="t('common.close')"
             autofocus
             @click="closeTestReportDialog"
-          >×</button>
+          >
+            <Icon name="lucide:x" aria-hidden="true" />
+          </button>
         </header>
         <div class="test-report-block-dialog__body">
           <NuxtErrorBoundary :key="testId">

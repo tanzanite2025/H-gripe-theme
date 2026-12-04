@@ -4,7 +4,7 @@
       <form class="space-y-5" @submit.prevent="emit('submit')">
         <DialogHeader>
           <DialogTitle>{{ mode === 'create' ? '新增问题' : '编辑问题' }}</DialogTitle>
-          <DialogDescription>单选题按固定顺序展示；内容按语言分别维护。</DialogDescription>
+          <DialogDescription>题目按固定顺序展示；前后轴开档从共享目录读取。</DialogDescription>
         </DialogHeader>
 
         <section class="grid gap-3 border-t border-dashed border-border/70 pt-4 sm:grid-cols-2">
@@ -32,14 +32,25 @@
               </SelectContent>
             </Select>
           </AdminFormField>
+          <AdminFormField label="输入模式" required description="前后轴规格从共享轴接口目录读取">
+            <Select v-model="form.input_mode" :disabled="disabled" @update:model-value="handleInputModeChange">
+              <SelectTrigger class="w-full">
+                <SelectValue placeholder="选择输入模式" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="single_choice">单选题</SelectItem>
+                <SelectItem value="front_rear_axle_interface_select">前后轴接口规格</SelectItem>
+              </SelectContent>
+            </Select>
+          </AdminFormField>
 
  <div class="flex flex-wrap gap-x-6 gap-y-3 sm:col-span-2">
  <label class="inline-flex items-center gap-2 text-sm font-bold">
-              <Switch v-model="form.is_required" :disabled="disabled" />
+              <Switch v-model="form.is_required" :disabled="disabled || form.input_mode === 'front_rear_axle_interface_select'" />
               必答
             </label>
  <label class="inline-flex items-center gap-2 text-sm font-bold">
-              <Switch v-model="form.allow_unknown" :disabled="disabled" />
+              <Switch v-model="form.allow_unknown" :disabled="disabled || form.input_mode === 'front_rear_axle_interface_select'" />
               允许不确定
             </label>
  <label class="inline-flex items-center gap-2 text-sm font-bold">
@@ -49,7 +60,7 @@
           </div>
         </section>
 
- <section class="space-y-3 border-t border-dashed border-border/70 pt-4">
+        <section class="space-y-3 border-t border-dashed border-border/70 pt-4">
  <div class="flex flex-wrap items-center justify-between gap-3">
  <h3 class="text-sm font-black tracking-tight">问题文案</h3>
  <select v-model="activeLocale" :class="selectClass" :disabled="disabled">
@@ -74,7 +85,7 @@
           </div>
         </section>
 
- <section class="space-y-3 border-t border-dashed border-border/70 pt-4">
+ <section v-if="form.input_mode === 'single_choice'" class="space-y-3 border-t border-dashed border-border/70 pt-4">
  <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
  <h3 class="text-sm font-black tracking-tight">选项</h3>
@@ -203,6 +214,10 @@
           </div>
         </section>
 
+        <section v-else class="rounded-lg border border-dashed border-border/70 bg-muted/20 px-3 py-4 text-sm font-bold text-muted-foreground">
+          店铺端会分别读取共享轴接口目录中的前轴和后轴启用标准，并在同一步完成选择。此输入模式不保存固定选项或商品筛选规则。
+        </section>
+
         <DialogFooter>
           <Button type="button" variant="outline" @click="emit('update:open', false)">取消</Button>
           <Button type="submit" :disabled="disabled || saving">
@@ -301,6 +316,13 @@ const questionKeySelectionOptions = computed(() => (
 const answerKeySelectionOptions = computed(() => (
   buildSelectionConfigurationKeyOptions(props.answerKeyOptions, props.form.answer_key)
 ))
+
+const handleInputModeChange = (inputMode: unknown) => {
+  if (inputMode !== 'front_rear_axle_interface_select') return
+  props.form.is_required = true
+  props.form.allow_unknown = false
+  props.form.options.splice(0)
+}
 
 watch(
   () => [props.open, props.sourceLocale],

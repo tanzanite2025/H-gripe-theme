@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "For mange modeller matcher. Tilføj mere af mærke- eller modelnavnet.",
     "noModelOptions": "Der blev ikke fundet et matchende sæt med stel og gaffel.",
+    "missingBikeFrame": "Kan du ikke finde min cykelramme?",
     "modelLabel": "Cykelmodel og modelår",
     "selectModel": "Vælg en model",
     "scopeNotice": "Resultaterne matcher kun de registrerede for- og baghjulsstørrelser og akselgrænseflader. Bremser, dækfrigang og andre kompatibilitetskrav kontrolleres ikke.",

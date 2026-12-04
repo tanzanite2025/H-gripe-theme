@@ -126,7 +126,7 @@ func (s *BicycleModelWheelsetFitmentService) ListBicycleWheelsetOptions(input Bi
 		if err != nil {
 			return nil, err
 		}
-		if !validPair {
+		if !validPair || option.SelectionStatus != BicycleModelWheelsetSelectionStatusAvailable {
 			continue
 		}
 

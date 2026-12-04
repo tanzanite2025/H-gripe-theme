@@ -23,7 +23,7 @@
     "eyebrow": "适配结果",
     "fallbackTitle": "你的适配结果已生成。",
     "back": "返回检查上一项回答",
-    "contact": "把适配结果发送给客服"
+    "contact": "复制并发送给客服"
   },
   "results": {
     "title": "匹配的轮组",

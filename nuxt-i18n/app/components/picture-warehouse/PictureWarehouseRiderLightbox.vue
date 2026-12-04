@@ -24,7 +24,7 @@
               :aria-label="t('resourcesPictureWarehouseShared.lightbox.close')"
               @click="emit('close')"
             >
-              ×
+              <Icon name="lucide:x" aria-hidden="true" />
             </button>
           </header>
 

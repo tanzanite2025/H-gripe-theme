@@ -1120,6 +1120,7 @@
     "wheelset": {
       "refineSearch": "تطابق عدد كبير من الطرز. أضف جزءًا من اسم العلامة أو الطراز.",
       "noModelOptions": "لم يتم العثور على إطار وشوكة متطابقين لطراز الدراجة.",
+      "missingBikeFrame": "لم تجد إطار دراجتك؟",
       "modelLabel": "طراز الدراجة وسنة الموديل",
       "selectModel": "اختر طرازًا",
       "scopeNotice": "تطابق النتائج تسميات حجم العجلة المسجلة وواجهات المحور الأمامية والخلفية فقط. لا يتم التحقق من الفرامل أو خلوص الإطار أو متطلبات التوافق الأخرى.",
@@ -2081,7 +2082,7 @@
       "eyebrow": "Fit profile",
       "fallbackTitle": "Your fit profile is ready.",
       "back": "Review previous answer",
-      "contact": "Send fit profile to support"
+      "contact": "Copy and send to support"
     },
     "results": {
       "title": "Wheelset products",

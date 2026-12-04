@@ -11,7 +11,7 @@
       </div>
       <button
         type="button"
-        class="global-all-faqs-mobile-search-overlay-panel__close"
+        class="tz-global-close-btn global-all-faqs-mobile-search-overlay-panel__close"
         :aria-label="t('common.close', 'Close')"
         @click="emit('close')"
       >
@@ -169,27 +169,6 @@ const handleSearchInput = (event: Event) => {
   font-size: 0.92rem;
   font-weight: 900;
   line-height: 1.2;
-}
-
-.global-all-faqs-mobile-search-overlay-panel__close {
-  display: inline-grid;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(20, 32, 43, 0.14);
-  background: #f3f6f8;
-  color: var(--tz-text-secondary);
-  cursor: pointer;
-}
-
-.global-all-faqs-mobile-search-overlay-panel__close {
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.55rem;
-}
-
-.global-all-faqs-mobile-search-overlay-panel__close :deep(svg) {
-  width: 0.88rem;
-  height: 0.88rem;
 }
 
 .global-all-faqs-mobile-search-overlay-panel__search {

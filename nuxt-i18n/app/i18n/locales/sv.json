@@ -1120,6 +1120,7 @@
     "wheelset": {
       "refineSearch": "För många modeller matchar. Lägg till mer av märkes- eller modellnamnet.",
       "noModelOptions": "Inget matchande par av ram och gaffel hittades.",
+      "missingBikeFrame": "Hittar du inte din cykelram?",
       "modelLabel": "Cykelmodell och modellår",
       "selectModel": "Välj en modell",
       "scopeNotice": "Resultaten jämför endast registrerade storleksbeteckningar för fram- och bakhjul samt axelgränssnitt. Bromsar, däckutrymme och andra kompatibilitetskrav kontrolleras inte.",
@@ -2081,7 +2082,7 @@
       "eyebrow": "Fit profile",
       "fallbackTitle": "Your fit profile is ready.",
       "back": "Review previous answer",
-      "contact": "Send fit profile to support"
+      "contact": "Copy and send to support"
     },
     "results": {
       "title": "Wheelset products",

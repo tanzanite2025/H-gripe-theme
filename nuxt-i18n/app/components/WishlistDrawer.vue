@@ -37,7 +37,7 @@
             </div>
             <button
               type="button"
-              class="wa-drawer-close-btn"
+              class="tz-global-close-btn"
               :aria-label="t('wishlistDrawer.closeAriaLabel')"
               @click="handleClose"
             >

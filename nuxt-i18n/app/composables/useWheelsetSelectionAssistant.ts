@@ -2,6 +2,7 @@ import { computed, ref, watch } from 'vue'
 import { useAsyncData, useI18n } from '#imports'
 import { useApiRequest } from '~/composables/useApiRequest'
 import type {
+	WheelsetSelectionAnswerValue,
   WheelsetSelectionAnswers,
   WheelsetSelectionAssistantConfig,
   WheelsetSelectionAssistantFlow,
@@ -23,7 +24,7 @@ interface AssistantSelectionState {
   label: string
   nextNodeKey: string
   unknownAnswerKey: string
-  answerEffects: Record<string, string>
+	answerEffects: Record<string, WheelsetSelectionAnswerValue>
   queryEffects: {
     keyword?: string
     spec_filters?: Record<string, string[]>
@@ -81,6 +82,8 @@ export const useWheelsetSelectionAssistant = (
     if (!node || node.type !== 'question') return null
     return {
       key: node.key,
+      answerKey: node.answer_key,
+      inputMode: node.input_mode,
       prompt: localizedText(node.prompt, String(locale.value)),
       helper: localizedText(node.helper, String(locale.value)) || undefined,
       helpTitle: localizedText(node.help_title, String(locale.value)) || undefined,
@@ -182,6 +185,46 @@ export const useWheelsetSelectionAssistant = (
     rebuildFromPath()
   }
 
+  const selectFrontRearAxleInterfaceStandards = (selection: {
+    front: { standardCode: string, label: string }
+    rear: { standardCode: string, label: string }
+  }) => {
+    const node = currentNode.value
+    const answerKey = String(node?.answer_key || '').trim()
+    const frontStandardCode = String(selection.front.standardCode || '').trim()
+    const rearStandardCode = String(selection.rear.standardCode || '').trim()
+    if (
+      !node
+      || node.type !== 'question'
+      || node.input_mode !== 'front_rear_axle_interface_select'
+      || !answerKey
+      || !frontStandardCode
+      || !rearStandardCode
+    ) return
+
+    const label = `${selection.front.label} / ${selection.rear.label}`
+    path.value.push({
+      nodeKey: node.key,
+      optionKey: `${frontStandardCode}|${rearStandardCode}`,
+      label,
+      nextNodeKey: String(node.next_node_key || ''),
+      unknownAnswerKey: '',
+      answerEffects: {
+        [answerKey]: {
+          front: frontStandardCode,
+          rear: rearStandardCode,
+        },
+      },
+      queryEffects: {
+        spec_filters: {
+          front_axle: [frontStandardCode],
+          rear_axle: [rearStandardCode],
+        },
+      },
+    })
+    rebuildFromPath()
+  }
+
   const goBack = () => {
     if (!path.value.length) return
     path.value = path.value.slice(0, -1)
@@ -270,6 +313,7 @@ export const useWheelsetSelectionAssistant = (
     isComplete,
     canGoBack,
     selectOption,
+    selectFrontRearAxleInterfaceStandards,
     goBack,
     jumpToPathIndex,
     reset,

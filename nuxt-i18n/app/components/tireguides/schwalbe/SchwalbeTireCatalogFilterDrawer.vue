@@ -16,11 +16,11 @@
           <button
             ref="closeButtonElement"
             type="button"
-            class="schwalbe-filter-drawer__close"
+            class="tz-global-close-btn schwalbe-filter-drawer__close"
             :aria-label="closeLabel"
             @click="close"
           >
-            <span aria-hidden="true">×</span>
+            <Icon name="lucide:x" aria-hidden="true" />
           </button>
         </header>
 
@@ -188,23 +188,6 @@ onBeforeUnmount(() => {
   line-height: 1.3;
 }
 
-.schwalbe-filter-drawer__close {
-  display: inline-grid;
-  width: 2.35rem;
-  height: 2.35rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--tz-border-subtle);
-  border-radius: 999px;
-  background: var(--tz-surface-subtle);
-  color: var(--tz-text-primary);
-  font: inherit;
-  font-size: 1.55rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.schwalbe-filter-drawer__close:focus-visible,
 .schwalbe-filter-drawer__done:focus-visible {
   outline: 2px solid var(--tz-action-primary);
   outline-offset: 2px;
@@ -285,7 +268,6 @@ onBeforeUnmount(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .schwalbe-filter-drawer__close,
   .schwalbe-filter-drawer__done {
     scroll-behavior: auto;
   }

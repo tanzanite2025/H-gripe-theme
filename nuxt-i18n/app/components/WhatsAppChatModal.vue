@@ -307,11 +307,7 @@
             aria-controls="chat-drawer-dialog"
             @click="toggleChatDrawerCollapse"
           >
-            <Icon
-              :name="isChatCollapsed ? 'lucide:chevron-left' : 'lucide:chevron-right'"
-              class="h-5 w-5"
-              aria-hidden="true"
-            />
+            <Icon name="lucide:headset" class="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
       </div>
@@ -380,7 +376,7 @@
             </div>
             <button
               type="button"
-              class="wa-drawer-close-btn"
+              class="tz-global-close-btn"
               :aria-label="t('chatModal.actions.closeHistory')"
               @click="handleHistoryDrawerClose"
             >
@@ -482,6 +478,7 @@ const {
   handleChatAuthSuccess,
   handleClose,
   enterChat,
+  queueWheelsetSelectionRequest,
   selectAgent,
   selectAgentFromAgentSelectionPanel,
   handleMessageContextMenu,
@@ -500,6 +497,14 @@ const {
 } = useWhatsAppState(emit, {
   initialSelectionRequest: props.conversation?.pendingSelectionRequest || null,
 })
+
+watch(
+  () => props.conversation?.pendingSelectionRequest,
+  (draft) => {
+    if (draft) queueWheelsetSelectionRequest(draft)
+  },
+  { immediate: true },
+)
 
 const handleWhatsAppEscape = () => {
   if (agentPickerOpen.value) {
@@ -759,11 +764,11 @@ const handleAgentPickerSelect = (agent: any) => {
 .chat-drawer-handle {
   position: absolute;
   top: 50%;
-  left: -2rem;
+  left: -2.75rem;
   z-index: 90;
   display: grid;
-  width: 2rem;
-  height: 4.75rem;
+  width: 2.75rem;
+  height: 5.25rem;
   transform: translateY(-50%);
   place-items: center;
   border: 1px solid var(--tz-border-subtle);
@@ -824,6 +829,12 @@ const handleAgentPickerSelect = (agent: any) => {
 @media (max-width: 767px) {
   .chat-drawer-stage {
     width: min(100%, calc(100vw - 2.5rem));
+  }
+
+  .chat-drawer-handle {
+    left: -2.5rem;
+    width: 2.5rem;
+    height: 4.75rem;
   }
 
   .chat-drawer-panel-surface {

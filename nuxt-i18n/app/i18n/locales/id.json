@@ -1120,6 +1120,7 @@
     "wheelset": {
       "refineSearch": "Terlalu banyak model yang cocok. Tambahkan nama merek atau model.",
       "noModelOptions": "Pasangan rangka dan garpu yang cocok tidak ditemukan.",
+      "missingBikeFrame": "Tidak menemukan rangka sepeda Anda?",
       "modelLabel": "Model sepeda dan tahun model",
       "selectModel": "Pilih model",
       "scopeNotice": "Hasil hanya mencocokkan label ukuran roda depan dan belakang serta antarmuka as yang tercatat. Rem, jarak bebas ban, dan persyaratan kompatibilitas lain tidak diperiksa.",
@@ -2081,7 +2082,7 @@
       "eyebrow": "Fit profile",
       "fallbackTitle": "Your fit profile is ready.",
       "back": "Review previous answer",
-      "contact": "Send fit profile to support"
+      "contact": "Copy and send to support"
     },
     "results": {
       "title": "Wheelset products",

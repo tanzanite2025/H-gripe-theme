@@ -1,7 +1,7 @@
 <template>
   <div class="flex justify-center pt-0 pb-0 w-full">
     <div class="membership-and-points-modal-card sidebar-panel leverandpoint-shell tz-mobile-dialog-surface tz-surface-card w-full max-w-[1400px] h-[90vh] md:h-[700px] max-h-[85vh] rounded-2xl border tz-border-subtle backdrop-blur-xl shadow-[0_18px_44px_rgb(15_23_42_/_0.16)] relative overflow-hidden flex flex-col" role="region" aria-label="Membership Levels and Points">
-      <button class="tz-global-close-btn absolute right-2 top-2 z-50 pointer-events-auto" type="button" @click="emit('close')">×</button>
+      <button class="tz-global-close-btn absolute right-2 top-2 z-50 pointer-events-auto" type="button" @click="emit('close')"><Icon name="lucide:x" aria-hidden="true" /></button>
       <div class="flex-1 flex py-4 px-0 md:p-4 md:px-5 pointer-events-auto overflow-hidden box-border">
         <div class="w-full h-full overflow-hidden pt-6">
           <MembershipAndPointsTabs variant="modal" class="h-full" />

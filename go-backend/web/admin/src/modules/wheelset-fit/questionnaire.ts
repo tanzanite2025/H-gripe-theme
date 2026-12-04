@@ -19,7 +19,7 @@ export interface WheelsetFitQuestionForm {
   question_key: string
   answer_key: string
   sort_order: number
-  input_mode: 'single_choice'
+  input_mode: 'single_choice' | 'front_rear_axle_interface_select'
   is_required: boolean
   allow_unknown: boolean
   is_enabled: boolean

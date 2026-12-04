@@ -42,7 +42,7 @@
 
             <button
               type="button"
-              class="hidden h-9 w-9 shrink-0 items-center justify-center border tz-border-subtle tz-text-muted transition-colors hover:tz-border-strong/50 hover:tz-text-primary md:flex"
+              class="tz-global-close-btn hidden shrink-0 md:flex"
               :aria-label="t('chatModal.actions.close')"
               :title="t('chatModal.actions.close')"
               @click="handleCloseCustomerServiceProductSearchModal"

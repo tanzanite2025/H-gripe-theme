@@ -26,7 +26,7 @@
 
             <button
               type="button"
-              class="fitment-catalog-lookup__close"
+              class="tz-global-close-btn fitment-catalog-lookup__close"
               :aria-label="t('fitmentCatalog.dialog.close')"
               :title="t('fitmentCatalog.dialog.close')"
               @click="close"
@@ -257,21 +257,7 @@ onBeforeUnmount(() => {
 }
 
 .fitment-catalog-lookup__close {
-  display: inline-grid;
-  width: 2.25rem;
-  height: 2.25rem;
   flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--tz-border-subtle);
-  border-radius: 0.45rem;
-  color: var(--tz-text-secondary);
-  background: var(--tz-surface-subtle);
-  cursor: pointer;
-}
-
-.fitment-catalog-lookup__close:hover {
-  color: var(--tz-text-primary);
-  background: var(--tz-surface-muted);
 }
 
 .fitment-catalog-lookup__tabs {
@@ -305,8 +291,7 @@ onBeforeUnmount(() => {
   color: var(--tz-action-primary) !important;
 }
 
-.fitment-catalog-lookup__tabs button:focus-visible,
-.fitment-catalog-lookup__close:focus-visible {
+.fitment-catalog-lookup__tabs button:focus-visible {
   outline: 2px solid var(--tz-action-primary);
   outline-offset: -2px;
 }

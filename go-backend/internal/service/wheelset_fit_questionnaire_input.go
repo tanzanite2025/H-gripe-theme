@@ -67,8 +67,8 @@ func normalizeWheelsetFitQuestionInput(input WheelsetFitQuestionInput) (Wheelset
 	if inputMode == "" {
 		inputMode = wheelsetfit.InputModeSingleChoice
 	}
-	if inputMode != wheelsetfit.InputModeSingleChoice {
-		return WheelsetFitQuestionInput{}, nil, nil, fmt.Errorf("%w: input_mode must be %q", ErrWheelsetFitQuestionnaireInvalid, wheelsetfit.InputModeSingleChoice)
+	if inputMode != wheelsetfit.InputModeSingleChoice && inputMode != wheelsetfit.InputModeFrontRearAxleInterfaceSelect {
+		return WheelsetFitQuestionInput{}, nil, nil, fmt.Errorf("%w: unsupported input_mode %q", ErrWheelsetFitQuestionnaireInvalid, inputMode)
 	}
 
 	translations, err := normalizeWheelsetFitQuestionTranslations(input.Translations)
@@ -78,6 +78,9 @@ func normalizeWheelsetFitQuestionInput(input WheelsetFitQuestionInput) (Wheelset
 	options, err := normalizeWheelsetFitQuestionOptions(input.Options)
 	if err != nil {
 		return WheelsetFitQuestionInput{}, nil, nil, err
+	}
+	if inputMode == wheelsetfit.InputModeFrontRearAxleInterfaceSelect && len(options) > 0 {
+		return WheelsetFitQuestionInput{}, nil, nil, fmt.Errorf("%w: axle interface selections are read from the shared catalog and cannot have stored options", ErrWheelsetFitQuestionnaireInvalid)
 	}
 
 	input.QuestionKey = questionKey

@@ -2,6 +2,7 @@ import { useApiRequest } from '~/composables/useApiRequest'
 import type {
   FitmentCatalogEnvelope,
   FitmentCatalogListQuery,
+  FitmentAxleInterfaceStandardCatalogResponse,
   BicycleWheelsetFitmentOptionsResponse,
   FitmentFrameEntriesResponse,
   FitmentFrameEntry,
@@ -45,6 +46,17 @@ export function useFitmentCatalogApi() {
     )
   }
 
+  const fetchAxleInterfaceStandards = (query: Pick<FitmentCatalogListQuery, 'page' | 'page_size'> = {}) => {
+    return request<FitmentCatalogEnvelope<FitmentAxleInterfaceStandardCatalogResponse>>(
+      appendQuery(`${fitmentCatalogPath}/axle-interface-standards`, {
+        page: query.page,
+        page_size: query.page_size,
+      }),
+      {},
+      'Failed to load bicycle axle interface standards',
+    )
+  }
+
   const fetchFrameEntries = (query: FitmentCatalogListQuery = {}) => {
     return request<FitmentCatalogEnvelope<FitmentFrameEntriesResponse>>(
       appendQuery(`${fitmentCatalogPath}/frame-entries`, listQueryValues(query)),
@@ -79,6 +91,7 @@ export function useFitmentCatalogApi() {
 
   return {
     fetchBicycleWheelsetOptions,
+    fetchAxleInterfaceStandards,
     fetchFrameEntries,
     fetchFrameEntry,
     fetchForkEntries,

@@ -34,7 +34,7 @@
 
               <button
                 type="button"
-                class="global-pages-search-overlay__close"
+                class="tz-global-close-btn global-pages-search-overlay__close"
                 :aria-label="t('common.close', 'Close')"
                 @click="closePagesSearch('user')"
               >
@@ -252,30 +252,6 @@ onBeforeUnmount(() => {
   line-height: 1.2;
 }
 
-.global-pages-search-overlay__close {
-  display: inline-grid;
-  width: 2.2rem;
-  height: 2.2rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid rgba(20, 32, 43, 0.14);
-  border-radius: 0.6rem;
-  background: #f3f6f8;
-  color: var(--tz-text-secondary);
-  cursor: pointer;
-}
-
-.global-pages-search-overlay__close:hover,
-.global-pages-search-overlay__close:focus-visible {
-  border-color: rgba(20, 32, 43, 0.3);
-  color: var(--tz-text-primary);
-}
-
-.global-pages-search-overlay__close :deep(svg) {
-  width: 1rem;
-  height: 1rem;
-}
-
 .global-pages-search-overlay__search {
   display: flex;
   min-height: 2.75rem;
@@ -368,12 +344,6 @@ onBeforeUnmount(() => {
 
   .global-pages-search-overlay__title {
     font-size: 0.96rem;
-  }
-
-  .global-pages-search-overlay__close {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 0.55rem;
   }
 
   .global-pages-search-overlay__search {

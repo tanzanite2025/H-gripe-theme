@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "Hay demasiados modelos. Añade más texto del nombre de marca o modelo.",
     "noModelOptions": "No se encontró una pareja compatible de cuadro y horquilla.",
+    "missingBikeFrame": "¿No encuentras el cuadro de tu bicicleta?",
     "modelLabel": "Modelo y año de la bicicleta",
     "selectModel": "Selecciona un modelo",
     "scopeNotice": "Los resultados solo comparan las etiquetas registradas de tamaño de rueda y las interfaces de eje delantera y trasera. No se comprueban los frenos, el espacio para neumáticos ni otros requisitos de compatibilidad.",

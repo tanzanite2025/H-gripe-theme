@@ -1120,6 +1120,7 @@
     "wheelset": {
       "refineSearch": "匹配车型过多，请补充品牌或型号名称。",
       "noModelOptions": "没有找到身份匹配的车架与前叉。",
+      "missingBikeFrame": "没有找到我的车架？",
       "modelLabel": "车型与年份",
       "selectModel": "选择车型",
       "scopeNotice": "结果仅按已记录的前后轮径标称值和轴接口筛选；不包含刹车、轮胎间隙等其他兼容条件。",
@@ -2085,7 +2086,7 @@
       "eyebrow": "适配结果",
       "fallbackTitle": "你的适配结果已生成。",
       "back": "返回检查上一项回答",
-      "contact": "把适配结果发送给客服"
+      "contact": "复制并发送给客服"
     },
     "results": {
       "title": "匹配的轮组",

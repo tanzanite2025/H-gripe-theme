@@ -78,7 +78,7 @@
               <Badge v-if="question.allow_unknown" variant="outline">允许不确定</Badge>
             </div>
  <p class="mt-1 truncate font-mono text-[11px] font-bold text-muted-foreground">
-              {{ question.question_key }} / {{ question.answer_key }} · {{ question.options.length }} options
+              {{ question.question_key }} / {{ question.answer_key }} · {{ questionOptionSummary(question) }}
             </p>
           </div>
  <div class="flex items-center justify-end gap-1">
@@ -258,7 +258,7 @@ const statItems = computed(() => [
   },
   {
     key: 'options',
-    label: '选项',
+    label: '静态选项',
     value: questions.value.reduce((total, question) => total + question.options.length, 0),
     icon: ListChecks,
     tone: 'amber',
@@ -268,6 +268,12 @@ const statItems = computed(() => [
 
 const questionPrompt = (question: WheelsetFitQuestion): string => (
   question.translations.find((translation) => translation.locale === sourceLocale.value)?.prompt || ''
+)
+
+const questionOptionSummary = (question: WheelsetFitQuestion): string => (
+  question.input_mode === 'front_rear_axle_interface_select'
+    ? '前后轴选项来自共享目录'
+    : `${question.options.length} 个选项`
 )
 
 const validationIssueKey = (issue: WheelsetFitQuestionnaireValidationIssue) => (
@@ -326,7 +332,9 @@ const createQuestionForm = (question?: WheelsetFitQuestion): WheelsetFitQuestion
   question_key: question?.question_key || '',
   answer_key: question?.answer_key || '',
   sort_order: question?.sort_order || (questions.value.length + 1) * 10,
-  input_mode: 'single_choice',
+  input_mode: question?.input_mode === 'front_rear_axle_interface_select'
+    ? 'front_rear_axle_interface_select'
+    : 'single_choice',
   is_required: question?.is_required ?? true,
   allow_unknown: question?.allow_unknown ?? true,
   is_enabled: question?.is_enabled ?? true,
@@ -361,7 +369,7 @@ const buildQuestionPayload = (form: WheelsetFitQuestionForm): WheelsetFitQuestio
   question_key: form.question_key.trim(),
   answer_key: form.answer_key.trim(),
   sort_order: form.sort_order,
-  input_mode: 'single_choice',
+  input_mode: form.input_mode,
   is_required: form.is_required,
   allow_unknown: form.allow_unknown,
   is_enabled: form.is_enabled,
@@ -398,6 +406,16 @@ const assertQuestionForm = (form: WheelsetFitQuestionForm) => {
   if (!source?.prompt.trim()) {
     throw new Error('基础语言的问题标题不能为空')
   }
+  if (form.input_mode === 'front_rear_axle_interface_select') {
+    if (!form.is_required || form.allow_unknown) {
+      throw new Error('前后轴接口问题必须要求用户选择两项')
+    }
+    if (form.options.length > 0) {
+      throw new Error('前后轴接口选项直接读取共享目录，不能保存为题目选项')
+    }
+    return
+  }
+
   const optionKeys = new Set<string>()
   let unknownOptions = 0
   for (const option of form.options) {

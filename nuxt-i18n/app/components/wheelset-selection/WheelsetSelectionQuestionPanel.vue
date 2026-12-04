@@ -41,7 +41,10 @@
       <p v-if="question.helper" class="wheelset-selection-question-panel__helper">
         {{ question.helper }}
       </p>
-      <div class="wheelset-selection-question-panel__options">
+      <div v-if="$slots['custom-input']" class="wheelset-selection-question-panel__custom-input">
+        <slot name="custom-input" />
+      </div>
+      <div v-else class="wheelset-selection-question-panel__options">
         <button
           v-for="option in question.options"
           :key="option.value"
@@ -195,6 +198,15 @@ const emit = defineEmits<{
   scrollbar-gutter: stable;
 }
 
+.wheelset-selection-question-panel__custom-input {
+  display: flex;
+  width: 100%;
+  min-height: 0;
+  flex: 1 1 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
 .wheelset-selection-question-panel__option {
   display: grid;
   gap: 0.2rem;
@@ -275,6 +287,12 @@ const emit = defineEmits<{
   line-height: 1.35;
   overflow-wrap: anywhere;
   white-space: normal;
+}
+
+@media (min-width: 768px) {
+  .wheelset-selection-question-panel__options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 767px) {

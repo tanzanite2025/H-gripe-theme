@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "Too many models match. Add more of the brand or model name.",
     "noModelOptions": "No matching frame and fork pair was found.",
+    "missingBikeFrame": "Can't find your bike frame?",
     "modelLabel": "Bike model and model year",
     "selectModel": "Select a model",
     "scopeNotice": "Results match only the recorded front and rear wheel-size labels and axle interfaces. Brake, tire-clearance, and other compatibility requirements are not checked.",

@@ -29,7 +29,7 @@
           @click="closeLeft"
           aria-label="Close sidebar"
         >
-          <span class="text-sm leading-none">×</span>
+          <Icon name="lucide:x" aria-hidden="true" />
         </button>
 
         <!-- 左侧把手按钮 -->

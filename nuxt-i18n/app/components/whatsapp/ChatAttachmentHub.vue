@@ -15,7 +15,7 @@
           </span>
           <button
             type="button"
-            class="flex h-7 w-7 items-center justify-center rounded-full tz-text-primary/55 transition-colors hover:tz-surface-subtle hover:tz-text-primary"
+            class="tz-global-close-btn"
             :aria-label="t('chatModal.actions.close')"
             @click="$emit('close')"
           >

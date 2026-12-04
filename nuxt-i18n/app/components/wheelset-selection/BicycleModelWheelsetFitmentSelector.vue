@@ -1,8 +1,36 @@
 <template>
-  <WheelsetSelectionAssistantStagedLayout :show-results="selectedOption?.selection_status === 'available'">
+  <WheelsetSelectionAssistantStagedLayout :show-results="showResults">
     <template #question>
       <section class="bicycle-model-wheelset-fitment-selector">
+        <nav
+          class="flex flex-none justify-center pt-[0.1rem]"
+          :aria-label="t('wheelsetSelectionAssistant.questionPagination.label')"
+        >
+          <div class="tz-carousel-pagination">
+            <button
+              type="button"
+              class="tz-carousel-pagination__dot"
+              :class="{ 'is-active': activeStep === 'selection' }"
+              :aria-current="activeStep === 'selection' ? 'step' : undefined"
+              :aria-label="t('fitmentCatalog.wheelset.modelLabel')"
+              :title="t('fitmentCatalog.wheelset.modelLabel')"
+              @click="activeStep = 'selection'"
+            />
+            <button
+              type="button"
+              class="tz-carousel-pagination__dot disabled:cursor-not-allowed disabled:opacity-70"
+              :class="{ 'is-active': activeStep === 'results' }"
+              :aria-current="activeStep === 'results' ? 'step' : undefined"
+              :aria-label="t('wheelsetSelectionAssistant.results.title')"
+              :title="t('wheelsetSelectionAssistant.results.title')"
+              :disabled="!canShowResults"
+              @click="activeStep = 'results'"
+            />
+          </div>
+        </nav>
+
         <FitmentCatalogSearchForm
+          v-if="activeStep === 'selection'"
           :show-year="false"
           :search-query="searchQuery"
           :is-searching="isSearching"
@@ -11,17 +39,17 @@
           @clear="clearSearch"
         />
 
-        <p v-if="error" class="bicycle-model-wheelset-fitment-selector__state bicycle-model-wheelset-fitment-selector__state--error" role="alert">
+        <p v-if="activeStep === 'selection' && error" class="bicycle-model-wheelset-fitment-selector__state bicycle-model-wheelset-fitment-selector__state--error" role="alert">
           {{ error }}
         </p>
-        <p v-else-if="hasTooManyResults" class="bicycle-model-wheelset-fitment-selector__state">
+        <p v-else-if="activeStep === 'selection' && hasTooManyResults" class="bicycle-model-wheelset-fitment-selector__state">
           {{ t('fitmentCatalog.wheelset.refineSearch') }}
         </p>
-        <p v-else-if="searchCompleted && options.length === 0" class="bicycle-model-wheelset-fitment-selector__state">
+        <p v-else-if="activeStep === 'selection' && searchCompleted && options.length === 0" class="bicycle-model-wheelset-fitment-selector__state">
           {{ t('fitmentCatalog.wheelset.noModelOptions') }}
         </p>
 
-        <div v-if="options.length > 0" class="bicycle-model-wheelset-fitment-selector__brand-groups">
+        <div v-if="activeStep === 'selection' && options.length > 0" class="bicycle-model-wheelset-fitment-selector__brand-groups">
           <section
             v-for="group in brandGroups"
             :key="group.brand_name"
@@ -38,7 +66,7 @@
                 :class="{ 'is-selected': selectedOptionKey === optionKey(option) }"
                 :aria-pressed="selectedOptionKey === optionKey(option)"
                 :disabled="option.selection_status !== 'available'"
-                @click="selectedOptionKey = optionKey(option)"
+                @click="selectOption(option)"
               >
                 <span>{{ formatOptionLabel(option) }}</span>
                 <span
@@ -52,7 +80,21 @@
           </section>
         </div>
 
-        <template v-if="selectedOption">
+        <aside
+          v-if="activeStep === 'selection'"
+          class="bicycle-model-wheelset-fitment-selector__missing-frame"
+        >
+          <p>{{ t('fitmentCatalog.wheelset.missingBikeFrame') }}</p>
+          <button type="button" @click="emit('switch-to-questionnaire')">
+            {{ t('wheelsetSelectionAssistant.modes.questionnaire') }}
+            <Icon name="lucide:arrow-right" aria-hidden="true" />
+          </button>
+        </aside>
+
+        <template v-if="selectedOption && activeStep === 'results'">
+          <h3 class="bicycle-model-wheelset-fitment-selector__selected-model">
+            {{ selectedProductLabel }}
+          </h3>
           <div class="bicycle-model-wheelset-fitment-selector__component-facts">
             <section class="bicycle-model-wheelset-fitment-selector__component-facts-section" :aria-label="t('fitmentCatalog.tabs.frame')">
               <h3>{{ t('fitmentCatalog.tabs.frame') }}</h3>
@@ -102,6 +144,14 @@
           <p class="bicycle-model-wheelset-fitment-selector__scope-note">
             {{ t('fitmentCatalog.wheelset.scopeNotice') }}
           </p>
+          <button
+            type="button"
+            class="bicycle-model-wheelset-fitment-selector__contact-support"
+            @click="sendSelectedBikeFitmentToSupport"
+          >
+            <Icon name="lucide:copy" aria-hidden="true" />
+            <span>{{ t('wheelsetSelectionAssistant.outcome.contact') }}</span>
+          </button>
         </template>
       </section>
     </template>
@@ -138,11 +188,26 @@ import type {
   FitmentFrameEntry,
   FitmentForkEntry,
 } from '~/types/fitmentCatalog'
+import type {
+  WheelsetSelectionAssistantSource,
+  WheelsetSelectionRequestDraft,
+} from '~/types/wheelsetSelectionAssistant'
+import { buildBicycleModelWheelsetSelectionRequestDraft } from '~/utils/wheelsetSelection/payload'
 import { toUserFacingApiError } from '~/utils/storefrontApiFailures'
 
+const props = withDefaults(defineProps<{
+  source?: WheelsetSelectionAssistantSource
+}>(), {
+  source: 'guides/wheelset-buyers',
+})
 const { t, locale } = useI18n()
+const emit = defineEmits<{
+  'switch-to-questionnaire': []
+  'contact-support': [draft: WheelsetSelectionRequestDraft]
+}>()
 const { fetchBicycleWheelsetOptions } = useFitmentCatalogApi()
 const searchQuery = ref('')
+const activeStep = ref<'selection' | 'results'>('selection')
 const isSearching = ref(false)
 const searchCompleted = ref(false)
 const hasTooManyResults = ref(false)
@@ -155,13 +220,20 @@ const options = computed(() => brandGroups.value.flatMap(group => group.options)
 const availableOptions = computed(() => options.value.filter((option) => option.selection_status === 'available'))
 const optionKey = (option: BicycleWheelsetFitmentOption) => `${option.frame.id}:${option.fork.id}`
 const selectedOption = computed(() => options.value.find((option) => optionKey(option) === selectedOptionKey.value) || null)
+const canShowResults = computed(() => selectedOption.value?.selection_status === 'available')
+const showResults = computed(() => canShowResults.value && activeStep.value === 'results')
 const productQuery = computed(() => selectedOption.value
   ? selectedOption.value.wheelset_product_query || { category_slug: 'wheelset', spec_filters: {} }
   : { category_slug: 'wheelset', spec_filters: {} })
 const products = useWheelsetSelectionProducts(
   productQuery,
-  computed(() => selectedOption.value?.selection_status === 'available'),
+  showResults,
 )
+
+const selectOption = (option: BicycleWheelsetFitmentOption) => {
+  selectedOptionKey.value = optionKey(option)
+  activeStep.value = 'results'
+}
 
 const formatYear = (entry: FitmentFrameEntry | FitmentForkEntry) => {
   switch (entry.year_mode) {
@@ -205,6 +277,28 @@ const axleStandardNames = (standards: FitmentAxleInterfaceStandard[], position: 
   return names.length ? names.join(', ') : t('fitmentCatalog.states.noAxleInterfaceStandards')
 }
 
+const activeAxleStandardNames = (
+  standards: FitmentAxleInterfaceStandard[],
+  position: 'front' | 'rear',
+) => standards
+  .filter((standard) => standard.position === position && standard.lifecycle_status === 'active')
+  .map((standard) => standard.display_name)
+
+const sendSelectedBikeFitmentToSupport = () => {
+  const option = selectedOption.value
+  if (!option) return
+
+  emit('contact-support', buildBicycleModelWheelsetSelectionRequestDraft({
+    source: props.source,
+    modelLabel: selectedProductLabel.value,
+    rearWheelSize: option.frame.wheel_size || '',
+    rearAxleStandards: activeAxleStandardNames(option.frame.axle_interface_standards, 'rear'),
+    frontWheelSize: option.fork.wheel_size || '',
+    frontAxleStandards: activeAxleStandardNames(option.fork.axle_interface_standards, 'front'),
+    productQuery: productQuery.value,
+  }))
+}
+
 const searchFitmentCatalog = async () => {
   const normalizedSearch = searchQuery.value.trim()
   if (normalizedSearch.length === 1) {
@@ -213,6 +307,7 @@ const searchFitmentCatalog = async () => {
   }
 
   const requestId = ++requestSequence
+  activeStep.value = 'selection'
   isSearching.value = true
   searchCompleted.value = false
   hasTooManyResults.value = false
@@ -232,7 +327,10 @@ const searchFitmentCatalog = async () => {
     }
 
     brandGroups.value = response.data.brand_groups
-    if (availableOptions.value.length === 1) selectedOptionKey.value = optionKey(availableOptions.value[0]!)
+    if (availableOptions.value.length === 1) {
+      selectedOptionKey.value = optionKey(availableOptions.value[0]!)
+      activeStep.value = 'results'
+    }
     searchCompleted.value = true
   } catch (cause: any) {
     if (requestId !== requestSequence) return
@@ -251,6 +349,7 @@ const clearSearch = () => {
   error.value = null
   brandGroups.value = []
   selectedOptionKey.value = ''
+  activeStep.value = 'selection'
   void searchFitmentCatalog()
 }
 
@@ -265,7 +364,7 @@ onMounted(() => {
   min-height: 0;
   gap: 1rem;
   overflow: auto;
-  padding: 1rem;
+  padding: 0 1rem 1rem;
 }
 
 .bicycle-model-wheelset-fitment-selector__state {
@@ -282,6 +381,44 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__brand-groups {
   display: grid;
   gap: 1rem;
+}
+
+.bicycle-model-wheelset-fitment-selector__missing-frame {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 0.75rem;
+  background: var(--tz-surface-muted);
+  padding: 0.8rem 0.9rem;
+}
+
+.bicycle-model-wheelset-fitment-selector__missing-frame p {
+  margin: 0;
+  color: var(--tz-text-secondary);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.bicycle-model-wheelset-fitment-selector__missing-frame button {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  background: var(--tz-action-primary);
+  padding: 0.4rem 0.85rem;
+  color: var(--tz-action-primary-foreground, #fff);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.bicycle-model-wheelset-fitment-selector__missing-frame button:focus-visible {
+  outline: 2px solid var(--tz-action-primary);
+  outline-offset: 2px;
 }
 
 .bicycle-model-wheelset-fitment-selector__brand-group {
@@ -340,17 +477,29 @@ onMounted(() => {
 
 .bicycle-model-wheelset-fitment-selector__component-facts {
   display: grid;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.bicycle-model-wheelset-fitment-selector__selected-model {
+  margin: 0;
+  color: var(--tz-text-primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .bicycle-model-wheelset-fitment-selector__component-facts-section {
   min-width: 0;
-  border-top: 1px solid var(--tz-border-subtle);
-  padding-top: 0.75rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 0.65rem;
+  background: var(--tz-surface-card);
+  padding: 0.7rem;
 }
 
 .bicycle-model-wheelset-fitment-selector__component-facts-section h3 {
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.4rem;
   color: var(--tz-text-primary);
   font-size: 0.78rem;
   font-weight: 800;
@@ -359,7 +508,7 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__component-facts-section dl {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.6rem 1rem;
+  gap: 0.45rem 0.75rem;
   margin: 0;
 }
 
@@ -387,9 +536,46 @@ onMounted(() => {
   line-height: 1.45;
 }
 
+.bicycle-model-wheelset-fitment-selector__contact-support {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.7rem;
+  background: var(--tz-site-accent, #059669);
+  padding: 0 0.9rem;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.bicycle-model-wheelset-fitment-selector__contact-support:focus-visible {
+  outline: 2px solid var(--tz-site-accent, #059669);
+  outline-offset: 2px;
+}
+
+@media (min-width: 768px) {
+  .bicycle-model-wheelset-fitment-selector__brand-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .bicycle-model-wheelset-fitment-selector__brand-option {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.35rem;
+  }
+}
+
 @media (max-width: 480px) {
+  .bicycle-model-wheelset-fitment-selector__component-facts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .bicycle-model-wheelset-fitment-selector__component-facts-section dl {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
 </style>

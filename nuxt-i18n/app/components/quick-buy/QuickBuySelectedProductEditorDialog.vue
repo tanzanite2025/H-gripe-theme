@@ -105,7 +105,7 @@ const handleQuantityBlur = () => {
             </div>
             <button
               type="button"
-              class="quickbuy-selected-product-editor-close"
+              class="tz-global-close-btn quickbuy-selected-product-editor-close"
               :aria-label="closeLabel"
               :title="closeLabel"
               @click="emit('close')"
@@ -279,23 +279,6 @@ const handleQuantityBlur = () => {
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.quickbuy-selected-product-editor-close {
-  display: inline-grid;
-  width: 2.25rem;
-  height: 2.25rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 0;
-  border-radius: 999px;
-  color: var(--tz-text-primary);
-  background: var(--tz-surface-subtle);
-  transition: background-color 160ms ease;
-}
-
-.quickbuy-selected-product-editor-close:hover {
-  background: var(--tz-surface-muted);
 }
 
 .quickbuy-selected-product-editor-content {

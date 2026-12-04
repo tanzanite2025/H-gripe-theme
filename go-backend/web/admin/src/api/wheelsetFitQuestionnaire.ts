@@ -56,7 +56,7 @@ export interface WheelsetFitQuestion {
   question_key: string
   answer_key: string
   sort_order: number
-  input_mode: 'single_choice' | string
+  input_mode: 'single_choice' | 'front_rear_axle_interface_select' | string
   is_required: boolean
   allow_unknown: boolean
   is_enabled: boolean
@@ -110,7 +110,7 @@ export interface WheelsetFitQuestionPayload {
   question_key: string
   answer_key: string
   sort_order: number
-  input_mode: 'single_choice'
+  input_mode: 'single_choice' | 'front_rear_axle_interface_select'
   is_required: boolean
   allow_unknown: boolean
   is_enabled: boolean

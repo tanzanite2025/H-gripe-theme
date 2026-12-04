@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "Çok fazla model eşleşti. Marka veya model adını genişletin.",
     "noModelOptions": "Eşleşen kadro ve maşa çifti bulunamadı.",
+    "missingBikeFrame": "Bisikletinizin kadrosunu bulamadınız mı?",
     "modelLabel": "Bisiklet modeli ve model yılı",
     "selectModel": "Model seçin",
     "scopeNotice": "Sonuçlar yalnızca kayıtlı ön ve arka tekerlek boyutu etiketleri ile aks arayüzlerini eşleştirir. Fren, lastik boşluğu ve diğer uyumluluk koşulları denetlenmez.",

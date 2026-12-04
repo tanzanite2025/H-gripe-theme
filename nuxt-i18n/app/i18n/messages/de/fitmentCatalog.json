@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "Zu viele Modelle gefunden. Ergänze Marken- oder Modellname.",
     "noModelOptions": "Es wurde kein passendes Paar aus Rahmen und Gabel gefunden.",
+    "missingBikeFrame": "Mein Fahrradrahmen ist nicht dabei?",
     "modelLabel": "Fahrradmodell und Modelljahr",
     "selectModel": "Modell auswählen",
     "scopeNotice": "Die Ergebnisse gleichen nur die gespeicherten Laufradgrößen und Achsschnittstellen vorn und hinten ab. Bremsen, Reifenfreiheit und weitere Kompatibilitätsanforderungen werden nicht geprüft.",

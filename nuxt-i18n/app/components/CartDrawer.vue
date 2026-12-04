@@ -33,7 +33,7 @@
           </h2>
           <button
             @click="closeCart"
-            class="wa-drawer-close-btn"
+            class="tz-global-close-btn"
             :aria-label="t('cartDrawer.closeAriaLabel')"
           >
             <Icon name="lucide:x" class="h-3.5 w-3.5" />

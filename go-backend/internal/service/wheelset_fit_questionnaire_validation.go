@@ -103,8 +103,17 @@ func validateWheelsetFitQuestionnaireVersion(
 		} else {
 			sortOrders[question.SortOrder] = struct{}{}
 		}
-		if question.InputMode != wheelsetfit.InputModeSingleChoice {
-			addIssue(withWheelsetFitQuestionnaireIssue(context, "error", "invalid_input_mode", "当前问卷只支持单选问题"))
+		switch question.InputMode {
+		case wheelsetfit.InputModeSingleChoice:
+		case wheelsetfit.InputModeFrontRearAxleInterfaceSelect:
+			if !question.IsRequired || question.AllowUnknown {
+				addIssue(withWheelsetFitQuestionnaireIssue(context, "error", "invalid_axle_interface_question_requirements", "前后轴接口选择必须为必答题且不允许跳过"))
+			}
+			if len(question.Options) > 0 {
+				addIssue(withWheelsetFitQuestionnaireIssue(context, "error", "axle_interface_question_has_stored_options", "前后轴接口选项必须直接读取共享轴接口目录"))
+			}
+		default:
+			addIssue(withWheelsetFitQuestionnaireIssue(context, "error", "invalid_input_mode", "问卷问题包含不支持的输入模式"))
 		}
 
 		translations := wheelsetFitQuestionTranslationsByLocale(&question)
@@ -172,7 +181,7 @@ func validateWheelsetFitQuestionnaireVersion(
 			}
 			addWheelsetFitOptionTranslationWarnings(addIssue, optionContext, optionTranslations, sourceLocale, option.SourceRevision)
 		}
-		if question.IsEnabled && enabledOptions == 0 {
+		if question.IsEnabled && enabledOptions == 0 && question.InputMode == wheelsetfit.InputModeSingleChoice {
 			addIssue(withWheelsetFitQuestionnaireIssue(context, "error", "missing_enabled_options", "启用的问题至少需要一个启用的选项"))
 		}
 		if unknownOptions > 1 {

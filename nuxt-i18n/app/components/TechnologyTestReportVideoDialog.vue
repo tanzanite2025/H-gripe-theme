@@ -14,7 +14,9 @@
           :aria-label="t('common.close')"
           autofocus
           @click="emit('close')"
-        >×</button>
+        >
+          <Icon name="lucide:x" aria-hidden="true" />
+        </button>
         <video :src="videoSourcePath" class="technology-test-report-video-dialog__video" controls playsinline preload="metadata" />
       </div>
     </dialog>

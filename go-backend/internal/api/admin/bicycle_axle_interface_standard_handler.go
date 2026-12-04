@@ -62,12 +62,13 @@ func NewBicycleAxleInterfaceStandardHandler(
 func (handler *BicycleAxleInterfaceStandardHandler) List(c *gin.Context) {
 	page, pageSize := parseFitmentPagination(c)
 	standards, total, err := handler.service.List(service.BicycleAxleInterfaceStandardListInput{
-		Page:            page,
-		PageSize:        pageSize,
-		Search:          c.Query("search"),
-		Position:        axleinterfacecatalog.Position(c.Query("position")),
-		AxleType:        axleinterfacecatalog.AxleType(c.Query("axle_type")),
-		LifecycleStatus: axleinterfacecatalog.LifecycleStatus(c.Query("lifecycle_status")),
+		Page:                 page,
+		PageSize:             pageSize,
+		Search:               c.Query("search"),
+		Position:             axleinterfacecatalog.Position(c.Query("position")),
+		AxleType:             axleinterfacecatalog.AxleType(c.Query("axle_type")),
+		LifecycleStatus:      axleinterfacecatalog.LifecycleStatus(c.Query("lifecycle_status")),
+		IncludeReviewHistory: true,
 	})
 	if err != nil {
 		respondBicycleAxleInterfaceStandardError(c, err)

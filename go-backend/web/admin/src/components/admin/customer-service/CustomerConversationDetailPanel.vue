@@ -504,7 +504,7 @@
               <RotateCw class="size-4" />
             </Button>
             <Button type="button" variant="close" size="icon" aria-label="关闭图片预览" title="关闭图片预览" @click="closeImageLightbox">
-              <X class="size-5" />
+              <X class="size-3.5" />
             </Button>
           </div>
         </div>

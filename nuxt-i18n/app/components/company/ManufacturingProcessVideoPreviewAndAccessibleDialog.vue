@@ -57,7 +57,7 @@
           :aria-label="closeDialogLabel"
           @click="closeManufacturingProcessVideoDialog"
         >
-          ×
+          <Icon name="lucide:x" aria-hidden="true" />
         </button>
         <div class="manufacturing-process-video-content tz-standard-modal-surface w-full max-w-5xl overflow-hidden">
           <video class="manufacturing-process-video-dialog-playback" :src="videoSourcePath" :poster="videoPosterPath" controls autoplay playsinline></video>

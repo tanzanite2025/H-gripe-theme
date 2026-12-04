@@ -57,12 +57,12 @@
           <button
             ref="closeButtonElement"
             type="button"
-            class="schwalbe-wheel-size-dialog__close"
+            class="tz-global-close-btn schwalbe-wheel-size-dialog__close"
             :aria-label="closeLabel"
             :title="closeLabel"
             @click="closeMobileDialog"
           >
-            <span aria-hidden="true">×</span>
+            <Icon name="lucide:x" aria-hidden="true" />
           </button>
         </header>
 
@@ -375,27 +375,6 @@ onBeforeUnmount(() => {
   font-size: 1.05rem;
   font-weight: 800;
   line-height: 1.3;
-}
-
-.schwalbe-wheel-size-dialog__close {
-  display: inline-grid;
-  width: 2.35rem;
-  height: 2.35rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid var(--tz-border-subtle);
-  border-radius: 999px;
-  background: var(--tz-surface-subtle);
-  color: var(--tz-text-primary);
-  font: inherit;
-  font-size: 1.55rem;
-  line-height: 1;
-  cursor: pointer;
-}
-
-.schwalbe-wheel-size-dialog__close:focus-visible {
-  outline: 2px solid var(--tz-action-primary);
-  outline-offset: 2px;
 }
 
 .schwalbe-wheel-size-dialog__body {

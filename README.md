@@ -260,7 +260,7 @@ If a frontend build fails immediately after checkout, run `npm install` in that 
 - Hookless rim and tire/tube physical safety fitment engine specification: `docs/design/hookless-tire-tube-fitment-engine-specification.md`
 - Drivetrain cassette and freehub mechanical fitment engine specification: `docs/design/drivetrain-freehub-fitment-engine-specification.md`
 - Dynamic dual-wheel tire pressure and surface impedance engineering specification: `docs/design/dynamic-tire-pressure-and-impedance-engine-specification.md`
-- Wheelset fit questionnaire specification: `docs/design/wheelset-fit-questionnaire-specification.md`
+- Wheelset fit questionnaire specification: `docs/design/wheelset-fit-questionnaire-specification.zh-cn.md`
 - Distributed locks, task state machine, and idempotency architecture: `docs/design/distributed-lock-task-state-machine-idempotency-architecture.md`
 - Internal payment-provider cost accounting and profit snapshots: `docs/design/payment-provider-cost-accounting-architecture.md`
 - Multi-carrier logistics three-tier short-link architecture: `docs/design/cross-border-logistics-three-tier-architecture.md`

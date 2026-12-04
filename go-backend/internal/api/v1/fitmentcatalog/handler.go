@@ -6,6 +6,7 @@ import (
 	"strconv"
 	"strings"
 
+	"commerce-platform/internal/domain/axleinterfacecatalog"
 	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
@@ -13,9 +14,10 @@ import (
 )
 
 type Handler struct {
-	frameEntries           *service.FrameFitmentEntryService
-	forkEntries            *service.ForkFitmentEntryService
-	bicycleWheelsetFitment *service.BicycleModelWheelsetFitmentService
+	frameEntries                  *service.FrameFitmentEntryService
+	forkEntries                   *service.ForkFitmentEntryService
+	bicycleAxleInterfaceStandards *service.BicycleAxleInterfaceStandardService
+	bicycleWheelsetFitment        *service.BicycleModelWheelsetFitmentService
 }
 
 const publicFitmentCatalogMaximumPageSize = 20
@@ -23,21 +25,48 @@ const publicFitmentCatalogMaximumPageSize = 20
 func NewHandler(
 	frameEntries *service.FrameFitmentEntryService,
 	forkEntries *service.ForkFitmentEntryService,
+	bicycleAxleInterfaceStandards *service.BicycleAxleInterfaceStandardService,
 	bicycleWheelsetFitment *service.BicycleModelWheelsetFitmentService,
 ) *Handler {
 	return &Handler{
-		frameEntries:           frameEntries,
-		forkEntries:            forkEntries,
-		bicycleWheelsetFitment: bicycleWheelsetFitment,
+		frameEntries:                  frameEntries,
+		forkEntries:                   forkEntries,
+		bicycleAxleInterfaceStandards: bicycleAxleInterfaceStandards,
+		bicycleWheelsetFitment:        bicycleWheelsetFitment,
 	}
 }
 
 func (h *Handler) RegisterRoutes(group *gin.RouterGroup) {
 	group.GET("/bicycle-wheelset-options", h.ListBicycleWheelsetOptions)
+	group.GET("/axle-interface-standards", h.ListActiveAxleInterfaceStandards)
 	group.GET("/frame-entries", h.ListFrameEntries)
 	group.GET("/frame-entries/:id", h.GetFrameEntry)
 	group.GET("/fork-entries", h.ListForkEntries)
 	group.GET("/fork-entries/:id", h.GetForkEntry)
+}
+
+func (h *Handler) ListActiveAxleInterfaceStandards(c *gin.Context) {
+	if h.bicycleAxleInterfaceStandards == nil {
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "bicycle axle interface standards are unavailable"})
+		return
+	}
+
+	page, pageSize := parsePagination(c)
+	active := axleinterfacecatalog.LifecycleStatusActive
+	standards, total, err := h.bicycleAxleInterfaceStandards.List(service.BicycleAxleInterfaceStandardListInput{
+		Page:            page,
+		PageSize:        pageSize,
+		LifecycleStatus: active,
+	})
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to load active bicycle axle interface standards"})
+		return
+	}
+
+	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{
+		"standards":  newUsableAxleInterfaceStandardResponses(standards),
+		"pagination": newPaginationResponse(page, pageSize, total),
+	}})
 }
 
 func (h *Handler) ListBicycleWheelsetOptions(c *gin.Context) {

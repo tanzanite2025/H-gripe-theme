@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "För många modeller matchar. Lägg till mer av märkes- eller modellnamnet.",
     "noModelOptions": "Inget matchande par av ram och gaffel hittades.",
+    "missingBikeFrame": "Hittar du inte din cykelram?",
     "modelLabel": "Cykelmodell och modellår",
     "selectModel": "Välj en modell",
     "scopeNotice": "Resultaten jämför endast registrerade storleksbeteckningar för fram- och bakhjul samt axelgränssnitt. Bromsar, däckutrymme och andra kompatibilitetskrav kontrolleras inte.",

@@ -109,14 +109,25 @@ func buildWheelsetFitQuestionnaireConfig(questionnaire *wheelsetfit.Questionnair
 		if index+1 < len(questions) {
 			nextNodeKey = questions[index+1].QuestionKey
 		}
+		inputMode := ""
+		answerKey := ""
+		nodeNextNodeKey := ""
+		if question.InputMode == wheelsetfit.InputModeFrontRearAxleInterfaceSelect {
+			inputMode = question.InputMode
+			answerKey = question.AnswerKey
+			nodeNextNodeKey = nextNodeKey
+		}
 		nodes = append(nodes, selectionassistant.Node{
-			Key:       question.QuestionKey,
-			Type:      selectionassistant.NodeTypeQuestion,
-			Prompt:    localizedQuestionPromptMap(question, sourceLocale),
-			Helper:    localizedQuestionHelpBodyMap(question, sourceLocale),
-			HelpTitle: localizedQuestionHelpTitleMap(question, sourceLocale),
-			HelpBody:  localizedQuestionHelpBodyMap(question, sourceLocale),
-			Options:   localizedQuestionOptions(question, sourceLocale, nextNodeKey),
+			Key:         question.QuestionKey,
+			Type:        selectionassistant.NodeTypeQuestion,
+			AnswerKey:   answerKey,
+			InputMode:   inputMode,
+			NextNodeKey: nodeNextNodeKey,
+			Prompt:      localizedQuestionPromptMap(question, sourceLocale),
+			Helper:      localizedQuestionHelpBodyMap(question, sourceLocale),
+			HelpTitle:   localizedQuestionHelpTitleMap(question, sourceLocale),
+			HelpBody:    localizedQuestionHelpBodyMap(question, sourceLocale),
+			Options:     localizedQuestionOptions(question, sourceLocale, nextNodeKey),
 			Editor: selectionassistant.EditorPosition{
 				X: index * 320,
 				Y: 0,

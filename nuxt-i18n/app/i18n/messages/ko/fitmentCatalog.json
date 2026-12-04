@@ -65,6 +65,7 @@
   "wheelset": {
     "refineSearch": "일치하는 모델이 너무 많습니다. 브랜드명이나 모델명을 더 입력하세요.",
     "noModelOptions": "일치하는 프레임과 포크 조합을 찾지 못했습니다.",
+    "missingBikeFrame": "내 자전거 프레임을 찾을 수 없나요?",
     "modelLabel": "자전거 모델 및 연식",
     "selectModel": "모델 선택",
     "scopeNotice": "결과는 기록된 앞뒤 휠 사이즈 표기와 액슬 인터페이스만 비교합니다. 브레이크, 타이어 간격 및 기타 호환 조건은 확인하지 않습니다.",

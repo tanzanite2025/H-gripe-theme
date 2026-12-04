@@ -23,7 +23,12 @@
       </button>
     </div>
 
-    <BicycleModelWheelsetFitmentSelector v-if="activeMode === 'bikeModel'" />
+    <BicycleModelWheelsetFitmentSelector
+      v-if="activeMode === 'bikeModel'"
+      :source="props.source"
+      @switch-to-questionnaire="activeMode = 'questionnaire'"
+      @contact-support="handleBikeModelContactSupport"
+    />
     <WheelsetSelectionAssistantStagedLayout v-else :show-results="assistant.isComplete.value">
     <template #question>
       <nav
@@ -102,7 +107,14 @@
           :is-selecting="isQuestionTransitioning"
           @select="handleQuestionSelect"
           @back="assistant.goBack"
-        />
+        >
+          <template v-if="assistant.currentQuestion.value.inputMode === 'front_rear_axle_interface_select'" #custom-input>
+            <WheelsetSelectionFrontAndRearAxleInterfaceQuestionInput
+              :is-selecting="isQuestionTransitioning"
+              @select-axle-interfaces="handleFrontRearAxleInterfaceSelect"
+            />
+          </template>
+        </WheelsetSelectionQuestionPanel>
         <div v-else key="empty" class="wheelset-selection-assistant-flow__state">
           <span>{{ t('wheelsetSelectionAssistant.states.empty') }}</span>
         </div>
@@ -136,6 +148,7 @@ import BicycleModelWheelsetFitmentSelector from '~/components/wheelset-selection
 import WheelsetSelectionAssistantOutcomePanel from '~/components/wheelset-selection/WheelsetSelectionAssistantOutcomePanel.vue'
 import WheelsetSelectionProductResultsPanel from '~/components/wheelset-selection/WheelsetSelectionProductResultsPanel.vue'
 import WheelsetSelectionQuestionPanel from '~/components/wheelset-selection/WheelsetSelectionQuestionPanel.vue'
+import WheelsetSelectionFrontAndRearAxleInterfaceQuestionInput from '~/components/wheelset-selection/WheelsetSelectionFrontAndRearAxleInterfaceQuestionInput.vue'
 import { useWheelsetSelectionAssistantHelp } from '~/composables/useWheelsetSelectionAssistantHelp'
 import { useWheelsetSelectionAssistantQuestionPagination } from '~/composables/useWheelsetSelectionAssistantQuestionPagination'
 import {
@@ -200,6 +213,19 @@ const handleQuestionSelect = (optionKey: string) => {
     pendingQuestionSelectionTimer = null
     assistant.selectOption(optionKey)
     selectedQuestionOptionKey.value = undefined
+  }, 260)
+}
+
+const handleFrontRearAxleInterfaceSelect = (selection: {
+  front: { standardCode: string, label: string }
+  rear: { standardCode: string, label: string }
+}) => {
+  if (isQuestionTransitioning.value) return
+
+  isQuestionTransitioning.value = true
+  pendingQuestionSelectionTimer = setTimeout(() => {
+    pendingQuestionSelectionTimer = null
+    assistant.selectFrontRearAxleInterfaceStandards(selection)
   }, 260)
 }
 
@@ -288,8 +314,57 @@ onBeforeUnmount(() => {
   questionPagination.reachableIndex.value = 0
 })
 
+const copyWheelsetSelectionRequestMessageToClipboard = async (message: string) => {
+  if (!import.meta.client) return false
+
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(message)
+      return true
+    }
+  } catch {
+    // Fall through to the selection-based clipboard fallback.
+  }
+
+  const previouslyFocusedElement = document.activeElement
+  const copyTextArea = document.createElement('textarea')
+  copyTextArea.value = message
+  copyTextArea.readOnly = true
+  copyTextArea.style.position = 'fixed'
+  copyTextArea.style.opacity = '0'
+
+  try {
+    document.body.appendChild(copyTextArea)
+    copyTextArea.select()
+    return document.execCommand('copy')
+  } catch {
+    return false
+  } finally {
+    copyTextArea.remove()
+    if (previouslyFocusedElement instanceof HTMLElement) {
+      previouslyFocusedElement.focus({ preventScroll: true })
+    }
+  }
+}
+
+const copyAndSendWheelsetSelectionRequest = async (draft: WheelsetSelectionRequestDraft) => {
+  if (import.meta.client) {
+    try {
+      await copyWheelsetSelectionRequestMessageToClipboard(draft.message)
+    } catch {
+      // Sending through the customer chat still proceeds if clipboard access is unavailable.
+    }
+  }
+
+  emit('contactSupport', draft)
+}
+
+const handleBikeModelContactSupport = (draft: WheelsetSelectionRequestDraft) => {
+  void copyAndSendWheelsetSelectionRequest(draft)
+}
+
 const handleContactSupport = () => {
-  emit('contactSupport', buildWheelsetSelectionRequestDraft({
+  void copyAndSendWheelsetSelectionRequest(buildWheelsetSelectionRequestDraft({
     source: props.source,
     flow: assistant.flow.value,
     answers: assistant.answers.value,

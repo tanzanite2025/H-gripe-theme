@@ -61,7 +61,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
           data-slot="dialog-close"
           as-child
         >
-          <Button variant="close" class="absolute right-3 top-3 z-30" size="icon-sm">
+          <Button variant="close" class="absolute right-3 top-3 z-30" size="icon">
             <XIcon />
             <span class="sr-only">关闭</span>
           </Button>

@@ -1120,6 +1120,7 @@
     "wheelset": {
       "refineSearch": "Há demasiados modelos. Acrescente parte do nome da marca ou do modelo.",
       "noModelOptions": "Não foi encontrado um par correspondente de quadro e forqueta.",
+      "missingBikeFrame": "Não encontrou o quadro da sua bicicleta?",
       "modelLabel": "Modelo e ano da bicicleta",
       "selectModel": "Selecionar modelo",
       "scopeNotice": "Os resultados comparam apenas as designações registadas dos tamanhos das rodas e as interfaces dos eixos dianteiro e traseiro. Travões, folga dos pneus e outros requisitos não são verificados.",
@@ -2081,7 +2082,7 @@
       "eyebrow": "Fit profile",
       "fallbackTitle": "Your fit profile is ready.",
       "back": "Review previous answer",
-      "contact": "Send fit profile to support"
+      "contact": "Copy and send to support"
     },
     "results": {
       "title": "Wheelset products",

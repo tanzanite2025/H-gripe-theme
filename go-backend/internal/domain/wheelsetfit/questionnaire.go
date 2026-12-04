@@ -15,7 +15,8 @@ const (
 	VersionStatusPublished = "published"
 	VersionStatusArchived  = "archived"
 
-	InputModeSingleChoice = "single_choice"
+	InputModeSingleChoice                 = "single_choice"
+	InputModeFrontRearAxleInterfaceSelect = "front_rear_axle_interface_select"
 )
 
 type Questionnaire struct {

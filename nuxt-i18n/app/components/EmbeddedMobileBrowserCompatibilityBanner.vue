@@ -40,12 +40,12 @@
       {{ t('common.embeddedBrowserCompatibility.copyFailed') }}
     </p>
     <button
-      class="embedded-mobile-browser-compatibility-banner__dismiss"
+      class="tz-global-close-btn embedded-mobile-browser-compatibility-banner__dismiss"
       type="button"
       :aria-label="t('common.embeddedBrowserCompatibility.dismiss')"
       @click="dismissBanner"
     >
-      ×
+      <Icon name="lucide:x" aria-hidden="true" />
     </button>
   </aside>
 </template>
@@ -250,13 +250,9 @@ onBeforeUnmount(() => {
   position: absolute;
   top: 0.25rem;
   inset-inline-end: 0.25rem;
-  width: 2.75rem;
-  height: 2.75rem;
-  border: 0;
-  background: transparent;
-  color: #475569;
+  width: 2.75rem !important;
+  height: 2.75rem !important;
   cursor: pointer;
-  font-size: 1.5rem;
 }
 
 @media (min-width: 768px) {
