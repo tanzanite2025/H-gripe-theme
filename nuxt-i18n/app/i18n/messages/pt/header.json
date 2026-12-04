@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "A carregar o menu…",
+    "loadFailed": "Não foi possível carregar o menu. Tente novamente."
+  },
   "searchHint": {
     "title": "Pesquisar produtos e FAQ",
     "body": "Clique para pesquisar produtos, FAQ e muito mais."

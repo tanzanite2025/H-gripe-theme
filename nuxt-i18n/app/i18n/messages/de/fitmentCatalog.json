@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Rahmen-Kompatibilität",
-    "fork": "Gabel-Kompatibilität"
+    "fork": "Gabel-Kompatibilität",
+    "wheelset": "Laufradabgleich"
   },
   "search": {
     "label": "Suche",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Jahr nicht angegeben",
     "allYears": "Alle Jahre",
-    "axleInterfaceStandards": "Achsschnittstellenstandards"
+    "axleInterfaceStandards": "Achsschnittstellenstandards",
+    "wheelSize": "Laufradgröße"
   },
   "pagination": {
     "label": "Kompatibilitätsergebnisse",
@@ -59,5 +61,14 @@
       "other": "Andere"
     },
     "hubOverLocknutDimension": "Achsbreite"
+  },
+  "wheelset": {
+    "refineSearch": "Zu viele Modelle gefunden. Ergänze Marken- oder Modellname.",
+    "noModelOptions": "Es wurde kein passendes Paar aus Rahmen und Gabel gefunden.",
+    "modelLabel": "Fahrradmodell und Modelljahr",
+    "selectModel": "Modell auswählen",
+    "scopeNotice": "Die Ergebnisse gleichen nur die gespeicherten Laufradgrößen und Achsschnittstellen vorn und hinten ab. Bremsen, Reifenfreiheit und weitere Kompatibilitätsanforderungen werden nicht geprüft.",
+    "searchMinimumLength": "Gib mindestens zwei Zeichen ein, um Modelle zu filtern.",
+    "incompleteModelOption": "Die Spezifikationen sind unvollständig. Dieses Modell kann noch keine Laufräder filtern."
   }
 }

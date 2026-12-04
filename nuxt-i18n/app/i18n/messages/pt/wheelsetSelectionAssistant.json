@@ -24,7 +24,7 @@
   "results": {
     "title": "Wheelset products",
     "loading": "Matching wheelsets...",
-    "empty": "No wheelsets match these answers yet.",
+    "empty": "Ainda não há conjuntos de rodas que correspondam a estas especificações de compatibilidade.",
     "unavailable": "Matching products are temporarily unavailable. Please try again.",
     "pagination": "Wheelset product result pages",
     "previousPage": "Previous page",
@@ -33,5 +33,10 @@
   "questionPagination": {
     "label": "Question cards",
     "goToQuestion": "Show question"
+  },
+  "modes": {
+    "label": "Método de pesquisa",
+    "questionnaire": "Por requisitos",
+    "bikeModel": "Por modelo de bicicleta"
   }
 }

@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Stelkompatibilitet",
-    "fork": "Forgaffelkompatibilitet"
+    "fork": "Forgaffelkompatibilitet",
+    "wheelset": "Hjulmatch"
   },
   "search": {
     "label": "Søg",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "År ikke angivet",
     "allYears": "Alle år",
-    "axleInterfaceStandards": "Standarder for akselgrænseflader"
+    "axleInterfaceStandards": "Standarder for akselgrænseflader",
+    "wheelSize": "Hjulstørrelse"
   },
   "pagination": {
     "label": "Kompatibilitetsresultater",
@@ -59,5 +61,14 @@
       "other": "Andet"
     },
     "hubOverLocknutDimension": "Akselafstand"
+  },
+  "wheelset": {
+    "refineSearch": "For mange modeller matcher. Tilføj mere af mærke- eller modelnavnet.",
+    "noModelOptions": "Der blev ikke fundet et matchende sæt med stel og gaffel.",
+    "modelLabel": "Cykelmodel og modelår",
+    "selectModel": "Vælg en model",
+    "scopeNotice": "Resultaterne matcher kun de registrerede for- og baghjulsstørrelser og akselgrænseflader. Bremser, dækfrigang og andre kompatibilitetskrav kontrolleres ikke.",
+    "searchMinimumLength": "Indtast mindst to tegn for at filtrere modeller.",
+    "incompleteModelOption": "Specifikationerne er ufuldstændige, så modellen kan endnu ikke filtrere hjulsæt."
   }
 }

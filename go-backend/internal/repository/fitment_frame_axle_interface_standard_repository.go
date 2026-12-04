@@ -162,6 +162,7 @@ SELECT EXISTS (
 				  AND COALESCE(CAST(evidence.applicability_snapshot->>'year_from' AS TEXT), '') = COALESCE(CAST(frame.year_from AS TEXT), '')
 				  AND COALESCE(CAST(evidence.applicability_snapshot->>'year_to' AS TEXT), '') = COALESCE(CAST(frame.year_to AS TEXT), '')
                   AND COALESCE(evidence.applicability_snapshot->>'market_code', '') = COALESCE(frame.market_code, '')
+                  AND COALESCE(evidence.applicability_snapshot->>'wheel_size', '') = COALESCE(frame.wheel_size, '')
                   AND evidence.applicability_snapshot->>'standard_code' = standard.standard_code
               )
       )
@@ -207,6 +208,7 @@ WHERE relation.frame_entry_id = ?
   AND COALESCE(CAST(evidence.applicability_snapshot->>'year_from' AS TEXT), '') = COALESCE(CAST(frame.year_from AS TEXT), '')
   AND COALESCE(CAST(evidence.applicability_snapshot->>'year_to' AS TEXT), '') = COALESCE(CAST(frame.year_to AS TEXT), '')
   AND COALESCE(evidence.applicability_snapshot->>'market_code', '') = COALESCE(frame.market_code, '')
+  AND COALESCE(evidence.applicability_snapshot->>'wheel_size', '') = COALESCE(frame.wheel_size, '')
   AND evidence.applicability_snapshot->>'standard_code' = standard.standard_code`, frameEntryID).Scan(&verifiedAt).Error
 	return parseFitmentVerifiedTimestamp(verifiedAt, err)
 }

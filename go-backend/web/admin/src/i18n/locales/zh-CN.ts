@@ -414,6 +414,7 @@ const zhCN = {
         year: '年份范围覆盖当前记录',
         market: '市场范围覆盖当前记录',
         standard: '轴接口标准与当前关联一致',
+        wheelSize: '制造商标称轮径与当前记录一致',
       },
     },
     columns: {
@@ -422,6 +423,7 @@ const zhCN = {
       seriesGeneration: '系列 / 代际',
       year: '年份',
       market: '市场',
+      wheelSize: '轮径',
       rearAxleStandards: '后轴接口标准',
       frontAxleStandards: '前轴接口标准',
       status: '状态',
@@ -439,6 +441,7 @@ const zhCN = {
       yearFrom: '开始年份',
       yearTo: '结束年份',
       market: '市场 / 地区',
+      wheelSize: '制造商标称轮径',
       sortOrder: '排序',
       rearAxleInterfaceStandards: '适配后轴接口标准',
       frontAxleInterfaceStandards: '适配前轴接口标准',
@@ -446,6 +449,7 @@ const zhCN = {
     },
     descriptions: {
       market: '可填写 US、EU 等；留空表示全球资料。',
+      wheelSize: '按制造商明确标注填写；没有来源时留空，不推断 700C、29 英寸或 BSD。',
     },
     placeholders: {
       brand: '例如 Trek',
@@ -456,6 +460,7 @@ const zhCN = {
       yearFrom: '2024',
       yearTo: '2026',
       market: 'GLOBAL',
+      wheelSize: '例如 700C',
       notes: '记录资料来源或补充说明',
       specCode: '例如 HUB-R-12X142',
       displayName: '例如 后花鼓 12x142 桶轴',

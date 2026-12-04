@@ -5,7 +5,6 @@
   >
     <header class="wheelset-selection-product-results-panel__header wheelset-selection-product-results-panel__header--desktop">
       <div class="min-w-0">
-        <span>{{ categorySlug }}</span>
         <h3>{{ t('wheelsetSelectionAssistant.results.title') }}</h3>
       </div>
       <strong v-if="selectedLabel" class="truncate">{{ selectedLabel }}</strong>
@@ -19,7 +18,6 @@
       @click="toggleMobileResults"
     >
       <span class="wheelset-selection-product-results-panel__mobile-toggle-copy">
-        <span>{{ categorySlug }}</span>
         <strong>{{ t('wheelsetSelectionAssistant.results.title') }}</strong>
       </span>
       <span class="wheelset-selection-product-results-panel__mobile-toggle-meta">
@@ -112,7 +110,6 @@ import { useWishlist } from '~/composables/useWishlist'
 import type { ShopProduct } from '~/composables/useShopProducts'
 
 const props = defineProps<{
-  categorySlug: string
   selectedLabel?: string
   products: ShopProduct[]
   total?: number

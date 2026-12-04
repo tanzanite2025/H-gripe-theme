@@ -30,6 +30,7 @@ const (
 	EvidenceReviewedModelYearScope     = "model_year_scope"
 	EvidenceReviewedMarketScope        = "market_scope"
 	EvidenceReviewedAxleStandard       = "axle_interface_standard"
+	EvidenceReviewedWheelSize          = "wheel_size"
 )
 
 var RequiredEvidenceReviewedFields = []string{
@@ -48,6 +49,7 @@ type FitmentClaimSnapshot struct {
 	YearFrom       *int     `json:"year_from"`
 	YearTo         *int     `json:"year_to"`
 	MarketCode     string   `json:"market_code"`
+	WheelSize      string   `json:"wheel_size,omitempty"`
 	StandardCode   string   `json:"standard_code"`
 }
 
@@ -64,6 +66,7 @@ func NewFrameFitmentClaimSnapshot(entry *FrameFitmentEntry, standardCode string)
 		YearFrom:       entry.YearFrom,
 		YearTo:         entry.YearTo,
 		MarketCode:     entry.MarketCode,
+		WheelSize:      entry.WheelSize,
 		StandardCode:   standardCode,
 	}
 }
@@ -81,6 +84,7 @@ func NewForkFitmentClaimSnapshot(entry *ForkFitmentEntry, standardCode string) F
 		YearFrom:       entry.YearFrom,
 		YearTo:         entry.YearTo,
 		MarketCode:     entry.MarketCode,
+		WheelSize:      entry.WheelSize,
 		StandardCode:   standardCode,
 	}
 }
@@ -210,15 +214,24 @@ func (evidence *AxleInterfaceStandardEvidenceFields) ValidateVerification(review
 	for _, field := range reviewedFields {
 		switch field {
 		case EvidenceReviewedBrandModelIdentity, EvidenceReviewedModelYearScope, EvidenceReviewedMarketScope, EvidenceReviewedAxleStandard:
+		case EvidenceReviewedWheelSize:
 		default:
 			return fmt.Errorf("unsupported reviewed field %q", field)
 		}
 		seen[field] = struct{}{}
 	}
-	for _, field := range RequiredEvidenceReviewedFields {
+	for _, field := range RequiredEvidenceReviewedFieldsForClaim(evidence.ApplicabilitySnapshot) {
 		if _, ok := seen[field]; !ok {
 			return fmt.Errorf("reviewed_fields must include %q", field)
 		}
 	}
 	return nil
+}
+
+func RequiredEvidenceReviewedFieldsForClaim(snapshot FitmentClaimSnapshot) []string {
+	fields := append([]string(nil), RequiredEvidenceReviewedFields...)
+	if snapshot.WheelSize != "" {
+		fields = append(fields, EvidenceReviewedWheelSize)
+	}
+	return fields
 }

@@ -171,6 +171,29 @@ func TestListQuickBuyCandidatesFiltersWheelsetsByDedicatedFrontAndRearSpecificat
 	}
 }
 
+func TestListQuickBuyCandidatesMatchesWheelSizesWithoutCaseDifferences(t *testing.T) {
+	db := newProductQueryTestDB(t)
+	repo := NewProductRepository(db)
+
+	matchingWheelset := seedDedicatedWheelsetFilterProduct(t, db, "Road Wheelset", "road-wheelset", "700c")
+	matchingWheelset.WheelsetSpecification.FrontWheel.WheelSize = "700C"
+	require.NoError(t, db.Save(&matchingWheelset).Error)
+
+	for _, filter := range []map[string][]string{
+		{product.WheelsetFilterKeyWheelSize: {"700c"}},
+		{product.WheelsetFilterKeyFrontWheelSize: {"700c"}},
+		{product.WheelsetFilterKeyRearWheelSize: {"700C"}},
+	} {
+		results, _, err := repo.ListQuickBuyCandidates(ProductQuickBuyCandidateQuery{
+			Locale:      "en",
+			SpecFilters: filter,
+			Limit:       10,
+		})
+		require.NoError(t, err)
+		require.Equal(t, []uint{matchingWheelset.ID}, productIDs(results))
+	}
+}
+
 func TestListWheelsetCategoryFilterOptionsReadsDedicatedProductSpecifications(t *testing.T) {
 	db := newProductQueryTestDB(t)
 	repo := NewProductRepository(db)

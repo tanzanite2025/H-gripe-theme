@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Compatibilidade do quadro",
-      "fork": "Compatibilidade da forqueta"
+      "fork": "Compatibilidade da forqueta",
+      "wheelset": "Correspondência de rodas"
     },
     "search": {
       "label": "Pesquisar",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Ano não especificado",
       "allYears": "Todos os anos",
-      "axleInterfaceStandards": "Normas de interface do eixo"
+      "axleInterfaceStandards": "Normas de interface do eixo",
+      "wheelSize": "Tamanho da roda"
     },
     "pagination": {
       "label": "Resultados de compatibilidade",
@@ -1114,6 +1116,15 @@
         "other": "Outro"
       },
       "hubOverLocknutDimension": "Espaçamento do eixo"
+    },
+    "wheelset": {
+      "refineSearch": "Há demasiados modelos. Acrescente parte do nome da marca ou do modelo.",
+      "noModelOptions": "Não foi encontrado um par correspondente de quadro e forqueta.",
+      "modelLabel": "Modelo e ano da bicicleta",
+      "selectModel": "Selecionar modelo",
+      "scopeNotice": "Os resultados comparam apenas as designações registadas dos tamanhos das rodas e as interfaces dos eixos dianteiro e traseiro. Travões, folga dos pneus e outros requisitos não são verificados.",
+      "searchMinimumLength": "Introduza pelo menos dois caracteres para filtrar os modelos.",
+      "incompleteModelOption": "As especificações estão incompletas. Este modelo ainda não pode filtrar rodas."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Pagamento com cartão"
     },
     "categories": {
-      "wheelset": "Pares de rodas",
-      "wheelComponents": "Componentes de rodas",
+      "wheelset": "Produtos principais",
+      "wheelComponents": "Componentes e acessórios",
       "tire": "Pneus",
       "spokeRepairKits": "Kits de reparação de raios",
       "carbonRim": "Aros de carbono"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Todas as páginas utilizam HTTPS com encriptação SSL. Os pagamentos são processados de forma segura; não são guardados dados de cartões."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "A carregar o menu…",
+      "loadFailed": "Não foi possível carregar o menu. Tente novamente."
+    },
     "searchHint": {
       "title": "Pesquisar produtos e FAQ",
       "body": "Clique para pesquisar produtos, FAQ e muito mais."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Ainda não há conjuntos de rodas que correspondam a estas especificações de compatibilidade.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Método de pesquisa",
+      "questionnaire": "Por requisitos",
+      "bikeModel": "Por modelo de bicicleta"
     }
   },
   "wishlistDrawer": {

@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Совместимость рамы",
-      "fork": "Совместимость вилки"
+      "fork": "Совместимость вилки",
+      "wheelset": "Подбор колёс"
     },
     "search": {
       "label": "Поиск",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Год не указан",
       "allYears": "Все годы",
-      "axleInterfaceStandards": "Стандарты интерфейса оси"
+      "axleInterfaceStandards": "Стандарты интерфейса оси",
+      "wheelSize": "Размер колеса"
     },
     "pagination": {
       "label": "Результаты совместимости",
@@ -1114,6 +1116,15 @@
         "other": "Другое"
       },
       "hubOverLocknutDimension": "Монтажная ширина"
+    },
+    "wheelset": {
+      "refineSearch": "Найдено слишком много моделей. Уточните марку или модель.",
+      "noModelOptions": "Подходящая пара рамы и вилки не найдена.",
+      "modelLabel": "Модель велосипеда и модельный год",
+      "selectModel": "Выберите модель",
+      "scopeNotice": "Результаты сравнивают только записанные обозначения размеров переднего и заднего колеса и интерфейсы осей. Тормоза, зазор для покрышки и другие условия совместимости не проверяются.",
+      "searchMinimumLength": "Введите не менее двух символов, чтобы отфильтровать модели.",
+      "incompleteModelOption": "Характеристики заполнены не полностью. Эта модель пока не может фильтровать колёса."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Оплата картой"
     },
     "categories": {
-      "wheelset": "Колёсные пары",
-      "wheelComponents": "Компоненты колёс",
+      "wheelset": "Флагманские продукты",
+      "wheelComponents": "Компоненты и аксессуары",
       "tire": "Покрышки",
       "spokeRepairKits": "Ремкомплекты спиц",
       "carbonRim": "Карбоновые обода"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Все страницы используют HTTPS с шифрованием SSL. Платежи обрабатываются безопасно; данные карт не сохраняются."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Загрузка меню…",
+      "loadFailed": "Не удалось загрузить меню. Повторите попытку."
+    },
     "searchHint": {
       "title": "Поиск товаров и FAQ",
       "body": "Нажмите, чтобы искать товары, FAQ и многое другое."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Пока нет комплектов колёс, соответствующих этим параметрам совместимости.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Способ подбора",
+      "questionnaire": "По требованиям",
+      "bikeModel": "По модели велосипеда"
     }
   },
   "wishlistDrawer": {

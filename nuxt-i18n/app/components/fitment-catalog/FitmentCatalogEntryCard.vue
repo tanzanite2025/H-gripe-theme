@@ -23,6 +23,10 @@
         <dt>{{ t('fitmentCatalog.entry.market') }}</dt>
         <dd>{{ entry.market_code }}</dd>
       </div>
+      <div v-if="entry.wheel_size">
+        <dt>{{ t('fitmentCatalog.entry.wheelSize') }}</dt>
+        <dd>{{ entry.wheel_size }}</dd>
+      </div>
       <div>
         <dt>{{ t('fitmentCatalog.entry.recordUpdatedAt') }}</dt>
         <dd>{{ formatDate(entry.updated_at || entry.created_at) }}</dd>

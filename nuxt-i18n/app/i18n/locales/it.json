@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Compatibilità del telaio",
-      "fork": "Compatibilità della forcella"
+      "fork": "Compatibilità della forcella",
+      "wheelset": "Abbinamento ruote"
     },
     "search": {
       "label": "Cerca",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Anno non specificato",
       "allYears": "Tutti gli anni",
-      "axleInterfaceStandards": "Standard di interfaccia dell'asse"
+      "axleInterfaceStandards": "Standard di interfaccia dell'asse",
+      "wheelSize": "Misura ruota"
     },
     "pagination": {
       "label": "Risultati compatibilità",
@@ -1114,6 +1116,15 @@
         "other": "Altro"
       },
       "hubOverLocknutDimension": "Battuta asse"
+    },
+    "wheelset": {
+      "refineSearch": "Troppi modelli corrispondono. Aggiungi parte del nome del marchio o del modello.",
+      "noModelOptions": "Non è stata trovata una coppia corrispondente di telaio e forcella.",
+      "modelLabel": "Modello e anno della bici",
+      "selectModel": "Seleziona un modello",
+      "scopeNotice": "I risultati confrontano solo le misure nominali delle ruote e le interfacce degli assi anteriore e posteriore registrate. Freni, spazio per gli pneumatici e altri requisiti non vengono verificati.",
+      "searchMinimumLength": "Inserisci almeno due caratteri per filtrare i modelli.",
+      "incompleteModelOption": "Le specifiche sono incomplete. Questo modello non può ancora filtrare le ruote."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Pagamento con carta"
     },
     "categories": {
-      "wheelset": "Coppie di ruote",
-      "wheelComponents": "Componenti delle ruote",
+      "wheelset": "Prodotti di punta",
+      "wheelComponents": "Componenti e accessori",
       "tire": "Pneumatici",
       "spokeRepairKits": "Kit di riparazione dei raggi",
       "carbonRim": "Cerchi in carbonio"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Tutte le pagine utilizzano HTTPS con crittografia SSL. I pagamenti vengono elaborati in sicurezza; nessun dato della carta viene memorizzato."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Caricamento del menu…",
+      "loadFailed": "Impossibile caricare il menu. Riprova."
+    },
     "searchHint": {
       "title": "Cerca prodotti e FAQ",
       "body": "Fai clic per cercare prodotti, FAQ e altro."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Nessun set di ruote corrisponde ancora a queste specifiche di compatibilità.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Metodo di ricerca",
+      "questionnaire": "Per requisiti",
+      "bikeModel": "Per modello bici"
     }
   },
   "wishlistDrawer": {

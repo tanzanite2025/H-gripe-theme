@@ -13,8 +13,9 @@ import (
 )
 
 type Handler struct {
-	frameEntries *service.FrameFitmentEntryService
-	forkEntries  *service.ForkFitmentEntryService
+	frameEntries           *service.FrameFitmentEntryService
+	forkEntries            *service.ForkFitmentEntryService
+	bicycleWheelsetFitment *service.BicycleModelWheelsetFitmentService
 }
 
 const publicFitmentCatalogMaximumPageSize = 20
@@ -22,18 +23,78 @@ const publicFitmentCatalogMaximumPageSize = 20
 func NewHandler(
 	frameEntries *service.FrameFitmentEntryService,
 	forkEntries *service.ForkFitmentEntryService,
+	bicycleWheelsetFitment *service.BicycleModelWheelsetFitmentService,
 ) *Handler {
 	return &Handler{
-		frameEntries: frameEntries,
-		forkEntries:  forkEntries,
+		frameEntries:           frameEntries,
+		forkEntries:            forkEntries,
+		bicycleWheelsetFitment: bicycleWheelsetFitment,
 	}
 }
 
 func (h *Handler) RegisterRoutes(group *gin.RouterGroup) {
+	group.GET("/bicycle-wheelset-options", h.ListBicycleWheelsetOptions)
 	group.GET("/frame-entries", h.ListFrameEntries)
 	group.GET("/frame-entries/:id", h.GetFrameEntry)
 	group.GET("/fork-entries", h.ListForkEntries)
 	group.GET("/fork-entries/:id", h.GetForkEntry)
+}
+
+func (h *Handler) ListBicycleWheelsetOptions(c *gin.Context) {
+	search := strings.TrimSpace(c.Query("search"))
+	if search != "" && len([]rune(search)) < 2 {
+		c.JSON(http.StatusBadRequest, gin.H{"error": "search must contain at least two characters"})
+		return
+	}
+	year, ok := parseYear(c)
+	if !ok {
+		return
+	}
+	if h.bicycleWheelsetFitment == nil {
+		c.JSON(http.StatusServiceUnavailable, gin.H{"error": "bicycle wheelset fitment is unavailable"})
+		return
+	}
+
+	result, err := h.bicycleWheelsetFitment.ListBicycleWheelsetOptions(service.BicycleModelWheelsetFitmentListInput{
+		Search: search,
+		Year:   year,
+	})
+	if err != nil {
+		if errors.Is(err, service.ErrBicycleModelWheelsetFitmentInvalid) {
+			c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+			return
+		}
+		c.JSON(http.StatusInternalServerError, gin.H{"error": "failed to load bicycle wheelset fitment"})
+		return
+	}
+
+	brandGroups := make([]bicycleWheelsetBrandGroupResponse, 0, len(result.BrandGroups))
+	for _, group := range result.BrandGroups {
+		brandGroup := bicycleWheelsetBrandGroupResponse{
+			BrandName: group.BrandName,
+			Options:   make([]bicycleWheelsetOptionResponse, 0, len(group.Options)),
+		}
+		for _, option := range group.Options {
+			optionResponse := bicycleWheelsetOptionResponse{
+				Frame:                 newFrameEntryResponse(option.Frame, option.FrameLatestVerifiedAt),
+				Fork:                  newForkEntryResponse(option.Fork, option.ForkLatestVerifiedAt),
+				SelectionStatus:       option.SelectionStatus,
+				UnavailabilityReasons: option.UnavailabilityReasons,
+			}
+			if option.SelectionStatus == service.BicycleModelWheelsetSelectionStatusAvailable {
+				optionResponse.WheelsetProductQuery = &wheelsetProductQueryResponse{
+					CategorySlug: "wheelset",
+					SpecFilters:  option.WheelsetProductSpecFilters,
+				}
+			}
+			brandGroup.Options = append(brandGroup.Options, optionResponse)
+		}
+		brandGroups = append(brandGroups, brandGroup)
+	}
+	c.JSON(http.StatusOK, gin.H{"code": 0, "data": gin.H{
+		"brand_groups":            brandGroups,
+		"requires_refined_search": result.RequiresRefinedSearch,
+	}})
 }
 
 func (h *Handler) ListFrameEntries(c *gin.Context) {

@@ -122,7 +122,7 @@ try {
       `app/i18n/page-messages/shopRootCollectionPageSeo/${translationLocale}.json`), 'utf8'))
     const prefix = locale === 'en' ? '' : `/${locale}`
     const categoryTree = [
-      { id: 1, name: locale === 'zh_cn' ? '轮组' : 'Wheelsets', slug: 'wheelset', route_path: `${prefix}/shop/wheelset`, children: [
+      { id: 1, name: locale === 'zh_cn' ? '旗舰产品' : 'Flagship Products', slug: 'wheelset', route_path: `${prefix}/shop/wheelset`, children: [
         { id: 4, name: 'Road wheelsets', slug: 'road', depth: 2, route_path: `${prefix}/shop/wheelset/road` },
       ] },
       { id: 2, name: locale === 'zh_cn' ? '碳纤维轮圈' : 'Carbon rims', slug: 'rim', route_path: `${prefix}/shop/rim` },

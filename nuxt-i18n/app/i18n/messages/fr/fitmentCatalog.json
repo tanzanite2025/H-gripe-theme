@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Compatibilité du cadre",
-    "fork": "Compatibilité de la fourche"
+    "fork": "Compatibilité de la fourche",
+    "wheelset": "Correspondance de roues"
   },
   "search": {
     "label": "Rechercher",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Année non précisée",
     "allYears": "Toutes les années",
-    "axleInterfaceStandards": "Normes d'interface d'axe"
+    "axleInterfaceStandards": "Normes d'interface d'axe",
+    "wheelSize": "Taille de roue"
   },
   "pagination": {
     "label": "Résultats de compatibilité",
@@ -59,5 +61,14 @@
       "other": "Autre"
     },
     "hubOverLocknutDimension": "Entraxe"
+  },
+  "wheelset": {
+    "refineSearch": "Trop de modèles correspondent. Ajoutez une partie du nom de marque ou du modèle.",
+    "noModelOptions": "Aucune paire de cadre et de fourche correspondante n’a été trouvée.",
+    "modelLabel": "Modèle et année du vélo",
+    "selectModel": "Sélectionner un modèle",
+    "scopeNotice": "Les résultats comparent uniquement les tailles nominales de roues et interfaces d’axe avant et arrière enregistrées. Les freins, le dégagement des pneus et les autres critères ne sont pas vérifiés.",
+    "searchMinimumLength": "Saisissez au moins deux caractères pour filtrer les modèles.",
+    "incompleteModelOption": "Les spécifications sont incomplètes. Ce modèle ne peut pas encore filtrer les roues."
   }
 }

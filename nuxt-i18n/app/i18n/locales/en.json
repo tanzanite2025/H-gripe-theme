@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Frame compatibility",
-      "fork": "Fork compatibility"
+      "fork": "Fork compatibility",
+      "wheelset": "Wheelset match"
     },
     "search": {
       "label": "Search",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Year not specified",
       "allYears": "All years",
-      "axleInterfaceStandards": "Axle interface standards"
+      "axleInterfaceStandards": "Axle interface standards",
+      "wheelSize": "Wheel size"
     },
     "pagination": {
       "label": "Compatibility results",
@@ -1114,6 +1116,15 @@
         "other": "Other"
       },
       "hubOverLocknutDimension": "Hub OLD"
+    },
+    "wheelset": {
+      "refineSearch": "Too many models match. Add more of the brand or model name.",
+      "noModelOptions": "No matching frame and fork pair was found.",
+      "modelLabel": "Bike model and model year",
+      "selectModel": "Select a model",
+      "scopeNotice": "Results match only the recorded front and rear wheel-size labels and axle interfaces. Brake, tire-clearance, and other compatibility requirements are not checked.",
+      "searchMinimumLength": "Enter at least two characters to filter models.",
+      "incompleteModelOption": "Specifications are incomplete. This model cannot filter wheelsets yet."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Card payment"
     },
     "categories": {
-      "wheelset": "Wheelsets",
-      "wheelComponents": "Wheel components",
+      "wheelset": "Flagship Products",
+      "wheelComponents": "Components & Accessories",
       "tire": "Tires",
       "spokeRepairKits": "Spoke repair kits",
       "carbonRim": "Carbon rims"
@@ -2079,11 +2090,16 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "No wheelsets match these fitment specifications yet.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
       "nextPage": "Next page"
+    },
+    "modes": {
+      "label": "Match method",
+      "questionnaire": "By requirements",
+      "bikeModel": "By bike model"
     }
   },
   "wishlistDrawer": {

@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "フレームの互換性",
-    "fork": "フォークの互換性"
+    "fork": "フォークの互換性",
+    "wheelset": "ホイールセット照合"
   },
   "search": {
     "label": "検索",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "年式未指定",
     "allYears": "全ての年式",
-    "axleInterfaceStandards": "アクスルインターフェース規格"
+    "axleInterfaceStandards": "アクスルインターフェース規格",
+    "wheelSize": "ホイールサイズ"
   },
   "pagination": {
     "label": "互換性の検索結果",
@@ -59,5 +61,14 @@
       "other": "その他"
     },
     "hubOverLocknutDimension": "アクスル幅"
+  },
+  "wheelset": {
+    "refineSearch": "該当モデルが多すぎます。ブランド名またはモデル名を追加してください。",
+    "noModelOptions": "一致するフレームとフォークの組み合わせが見つかりません。",
+    "modelLabel": "自転車モデルと年式",
+    "selectModel": "モデルを選択",
+    "scopeNotice": "結果は登録済みの前後ホイールサイズ表記とアクスル規格のみを照合します。ブレーキ、タイヤクリアランスなど他の適合条件は確認しません。",
+    "searchMinimumLength": "モデルを絞り込むには2文字以上入力してください。",
+    "incompleteModelOption": "仕様が未確認のため、このモデルではまだホイールを絞り込めません。"
   }
 }

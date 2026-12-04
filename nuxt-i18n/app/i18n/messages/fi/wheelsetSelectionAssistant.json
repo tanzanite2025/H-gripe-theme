@@ -24,7 +24,7 @@
   "results": {
     "title": "Wheelset products",
     "loading": "Matching wheelsets...",
-    "empty": "No wheelsets match these answers yet.",
+    "empty": "Näitä yhteensopivuusmäärityksiä vastaavia kiekkosarjoja ei vielä ole.",
     "unavailable": "Matching products are temporarily unavailable. Please try again.",
     "pagination": "Wheelset product result pages",
     "previousPage": "Previous page",
@@ -33,5 +33,10 @@
   "questionPagination": {
     "label": "Question cards",
     "goToQuestion": "Show question"
+  },
+  "modes": {
+    "label": "Hakutapa",
+    "questionnaire": "Vaatimusten mukaan",
+    "bikeModel": "Pyörämallin mukaan"
   }
 }

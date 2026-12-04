@@ -20,6 +20,7 @@ type ForkFitmentEntry struct {
 	YearFrom       *int           `json:"year_from"`
 	YearTo         *int           `json:"year_to"`
 	MarketCode     string         `gorm:"size:32" json:"market_code"`
+	WheelSize      string         `gorm:"size:32;not null;default:''" json:"wheel_size"`
 	Notes          string         `gorm:"type:text" json:"notes"`
 	IsEnabled      bool           `gorm:"not null;default:false;index" json:"is_enabled"`
 	SortOrder      int            `gorm:"not null;default:0;index" json:"sort_order"`
@@ -53,6 +54,7 @@ func (entry *ForkFitmentEntry) Normalize() error {
 	entry.SeriesName = strings.TrimSpace(entry.SeriesName)
 	entry.GenerationName = strings.TrimSpace(entry.GenerationName)
 	entry.MarketCode = strings.ToUpper(strings.TrimSpace(entry.MarketCode))
+	entry.WheelSize = strings.TrimSpace(entry.WheelSize)
 	entry.Notes = strings.TrimSpace(entry.Notes)
 
 	if entry.YearMode == "" {
@@ -89,6 +91,9 @@ func (entry *ForkFitmentEntry) Validate() error {
 	}
 	if len(entry.MarketCode) > 32 {
 		return fmt.Errorf("market_code is too long")
+	}
+	if len(entry.WheelSize) > 32 {
+		return fmt.Errorf("wheel_size is too long")
 	}
 	if entry.SortOrder < 0 {
 		return fmt.Errorf("sort_order must be non-negative")

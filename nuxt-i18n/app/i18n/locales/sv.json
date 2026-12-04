@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Ramkompatibilitet",
-      "fork": "Gaffelkompatibilitet"
+      "fork": "Gaffelkompatibilitet",
+      "wheelset": "Hjulsetsmatchning"
     },
     "search": {
       "label": "Sök",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "År ej angivet",
       "allYears": "Alla år",
-      "axleInterfaceStandards": "Axelgränssnittsstandarder"
+      "axleInterfaceStandards": "Axelgränssnittsstandarder",
+      "wheelSize": "Hjulstorlek"
     },
     "pagination": {
       "label": "Kompatibilitetsresultat",
@@ -1114,6 +1116,15 @@
         "other": "Övrigt"
       },
       "hubOverLocknutDimension": "Axelbredd"
+    },
+    "wheelset": {
+      "refineSearch": "För många modeller matchar. Lägg till mer av märkes- eller modellnamnet.",
+      "noModelOptions": "Inget matchande par av ram och gaffel hittades.",
+      "modelLabel": "Cykelmodell och modellår",
+      "selectModel": "Välj en modell",
+      "scopeNotice": "Resultaten jämför endast registrerade storleksbeteckningar för fram- och bakhjul samt axelgränssnitt. Bromsar, däckutrymme och andra kompatibilitetskrav kontrolleras inte.",
+      "searchMinimumLength": "Ange minst två tecken för att filtrera modeller.",
+      "incompleteModelOption": "Specifikationerna är ofullständiga. Den här modellen kan inte filtrera hjul ännu."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Kortbetalning"
     },
     "categories": {
-      "wheelset": "Hjulset",
-      "wheelComponents": "Hjulkomponenter",
+      "wheelset": "Flaggskeppsprodukter",
+      "wheelComponents": "Komponenter och tillbehör",
       "tire": "Däck",
       "spokeRepairKits": "Reparationssatser för ekrar",
       "carbonRim": "Kolfiberfälgar"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Alla sidor använder HTTPS med SSL-kryptering. Betalningar behandlas säkert; inga kortuppgifter sparas."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Läser in menyn…",
+      "loadFailed": "Menyn kunde inte läsas in. Försök igen."
+    },
     "searchHint": {
       "title": "Sök produkter och FAQ",
       "body": "Klicka för att söka produkter, FAQ och mer."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Det finns ännu inga hjulset som matchar dessa kompatibilitetsspecifikationer.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Sökmetod",
+      "questionnaire": "Efter krav",
+      "bikeModel": "Efter cykelmodell"
     }
   },
   "wishlistDrawer": {

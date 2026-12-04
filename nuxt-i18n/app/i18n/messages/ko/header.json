@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "메뉴 로드 중…",
+    "loadFailed": "메뉴를 불러오지 못했습니다. 다시 시도해 주세요."
+  },
   "searchHint": {
     "title": "제품 및 FAQ 검색",
     "body": "클릭하여 제품 검색, FAQ 검색 등을 엽니다."

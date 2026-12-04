@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Stelkompatibilitet",
-      "fork": "Forgaffelkompatibilitet"
+      "fork": "Forgaffelkompatibilitet",
+      "wheelset": "Hjulmatch"
     },
     "search": {
       "label": "Søg",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "År ikke angivet",
       "allYears": "Alle år",
-      "axleInterfaceStandards": "Standarder for akselgrænseflader"
+      "axleInterfaceStandards": "Standarder for akselgrænseflader",
+      "wheelSize": "Hjulstørrelse"
     },
     "pagination": {
       "label": "Kompatibilitetsresultater",
@@ -1114,6 +1116,15 @@
         "other": "Andet"
       },
       "hubOverLocknutDimension": "Akselafstand"
+    },
+    "wheelset": {
+      "refineSearch": "For mange modeller matcher. Tilføj mere af mærke- eller modelnavnet.",
+      "noModelOptions": "Der blev ikke fundet et matchende sæt med stel og gaffel.",
+      "modelLabel": "Cykelmodel og modelår",
+      "selectModel": "Vælg en model",
+      "scopeNotice": "Resultaterne matcher kun de registrerede for- og baghjulsstørrelser og akselgrænseflader. Bremser, dækfrigang og andre kompatibilitetskrav kontrolleres ikke.",
+      "searchMinimumLength": "Indtast mindst to tegn for at filtrere modeller.",
+      "incompleteModelOption": "Specifikationerne er ufuldstændige, så modellen kan endnu ikke filtrere hjulsæt."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Kortbetaling"
     },
     "categories": {
-      "wheelset": "Hjulsæt",
-      "wheelComponents": "Hjulkomponenter",
+      "wheelset": "Flagskibsprodukter",
+      "wheelComponents": "Komponenter og tilbehør",
       "tire": "Dæk",
       "spokeRepairKits": "Egerreparationssæt",
       "carbonRim": "Kulfiberfælge"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Alle sider bruger HTTPS med SSL-kryptering. Betalinger behandles sikkert; der gemmes ingen kortoplysninger."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Indlæser menu…",
+      "loadFailed": "Menuen kunne ikke indlæses. Prøv igen."
+    },
     "searchHint": {
       "title": "Søg produkter og FAQ",
       "body": "Klik for at søge produkter, FAQ og mere."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Der er endnu ingen hjulsæt, der matcher disse kompatibilitetsspecifikationer.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Matchmetode",
+      "questionnaire": "Efter behov",
+      "bikeModel": "Efter cykelmodel"
     }
   },
   "wishlistDrawer": {

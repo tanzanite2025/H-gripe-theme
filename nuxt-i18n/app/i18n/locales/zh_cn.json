@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "车架适配",
-      "fork": "前叉适配"
+      "fork": "前叉适配",
+      "wheelset": "轮组匹配"
     },
     "search": {
       "label": "搜索",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "未提供",
       "unknownYear": "未指定年份",
       "allYears": "全部年份",
-      "axleInterfaceStandards": "车轴接口标准"
+      "axleInterfaceStandards": "车轴接口标准",
+      "wheelSize": "轮径"
     },
     "pagination": {
       "label": "适配查询结果",
@@ -1114,6 +1116,15 @@
         "other": "其他"
       },
       "hubOverLocknutDimension": "花鼓开档（OLD）"
+    },
+    "wheelset": {
+      "refineSearch": "匹配车型过多，请补充品牌或型号名称。",
+      "noModelOptions": "没有找到身份匹配的车架与前叉。",
+      "modelLabel": "车型与年份",
+      "selectModel": "选择车型",
+      "scopeNotice": "结果仅按已记录的前后轮径标称值和轴接口筛选；不包含刹车、轮胎间隙等其他兼容条件。",
+      "searchMinimumLength": "请输入至少两个字符以筛选车型。",
+      "incompleteModelOption": "规格资料尚未核实完整，暂不能用此车型筛选轮组。"
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "银行卡支付"
     },
     "categories": {
-      "wheelset": "轮组",
-      "wheelComponents": "轮组配件",
+      "wheelset": "旗舰产品",
+      "wheelComponents": "组件与配件",
       "tire": "外胎",
       "spokeRepairKits": "辐条修补件",
       "carbonRim": "碳纤维车圈"
@@ -2079,11 +2090,16 @@
     "results": {
       "title": "匹配的轮组",
       "loading": "正在匹配轮组……",
-      "empty": "暂时没有符合这些回答的轮组。",
+      "empty": "暂时没有符合这些适配规格的轮组。",
       "unavailable": "匹配商品暂时不可用，请稍后再试。",
       "pagination": "轮组商品结果分页",
       "previousPage": "上一页",
       "nextPage": "下一页"
+    },
+    "modes": {
+      "label": "匹配方式",
+      "questionnaire": "按需求筛选",
+      "bikeModel": "按车型筛选"
     }
   },
   "wishlistDrawer": {

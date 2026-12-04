@@ -425,6 +425,7 @@ const enUS = {
         year: 'Year scope covers this record',
         market: 'Market scope covers this record',
         standard: 'Axle standard matches this relationship',
+        wheelSize: 'Manufacturer-stated wheel size matches this record',
       },
     },
     columns: {
@@ -433,6 +434,7 @@ const enUS = {
       seriesGeneration: 'Series / Generation',
       year: 'Year',
       market: 'Market',
+      wheelSize: 'Wheel Size',
       rearAxleStandards: 'Rear Axle Standards',
       frontAxleStandards: 'Front Axle Standards',
       status: 'Status',
@@ -450,6 +452,7 @@ const enUS = {
       yearFrom: 'Start Year',
       yearTo: 'End Year',
       market: 'Market / Region',
+      wheelSize: 'Manufacturer Wheel Size',
       sortOrder: 'Sort Order',
       rearAxleInterfaceStandards: 'Compatible Rear Axle Interface Standards',
       frontAxleInterfaceStandards: 'Compatible Front Axle Interface Standards',
@@ -457,6 +460,7 @@ const enUS = {
     },
     descriptions: {
       market: 'Use US, EU, etc. Leave blank for global reference data.',
+      wheelSize: 'Use the manufacturer-stated nominal label exactly. Do not infer a size or BSD from the frame category.',
     },
     placeholders: {
       brand: 'e.g. Trek',
@@ -467,6 +471,7 @@ const enUS = {
       yearFrom: '2024',
       yearTo: '2026',
       market: 'GLOBAL',
+      wheelSize: 'e.g. 700C',
       notes: 'Record the source or supporting notes',
       specCode: 'e.g. HUB-R-12X142',
       displayName: 'e.g. Rear hub 12x142 thru axle',

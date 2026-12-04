@@ -53,6 +53,7 @@ import (
 	"commerce-platform/internal/pkg/config"
 	"commerce-platform/internal/pkg/honeypot"
 	"commerce-platform/internal/pkg/securecookie"
+	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
@@ -115,6 +116,10 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	fitmentCatalogHandler := fitmentcatalogapi.NewHandler(
 		services.FrameFitmentEntry,
 		services.ForkFitmentEntry,
+		service.NewBicycleModelWheelsetFitmentService(
+			services.FrameFitmentEntry,
+			services.ForkFitmentEntry,
+		),
 	)
 	fitmentDrivetrainHandler := fitmentdrivetrainapi.NewDefaultHandler()
 	innerTubeValveFitmentHandler := innertubefitmentapi.NewInnerTubeValveFitmentHTTPHandler()

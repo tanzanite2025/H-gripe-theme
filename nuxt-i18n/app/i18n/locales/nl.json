@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Framecompatibiliteit",
-      "fork": "Vorkcompatibiliteit"
+      "fork": "Vorkcompatibiliteit",
+      "wheelset": "Wielsetmatch"
     },
     "search": {
       "label": "Zoeken",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Jaar niet opgegeven",
       "allYears": "Alle jaren",
-      "axleInterfaceStandards": "Asinterfacestandaarden"
+      "axleInterfaceStandards": "Asinterfacestandaarden",
+      "wheelSize": "Wielmaat"
     },
     "pagination": {
       "label": "Compatibiliteitsresultaten",
@@ -1114,6 +1116,15 @@
         "other": "Andere"
       },
       "hubOverLocknutDimension": "Asafstand"
+    },
+    "wheelset": {
+      "refineSearch": "Er zijn te veel modellen gevonden. Voeg meer van de merk- of modelnaam toe.",
+      "noModelOptions": "Er is geen bijpassende combinatie van frame en vork gevonden.",
+      "modelLabel": "Fietsmodel en modeljaar",
+      "selectModel": "Selecteer een model",
+      "scopeNotice": "Resultaten vergelijken alleen de vastgelegde voor- en achterwielmaten en asinterfaces. Remmen, bandenspeling en andere compatibiliteitseisen worden niet gecontroleerd.",
+      "searchMinimumLength": "Voer minimaal twee tekens in om modellen te filteren.",
+      "incompleteModelOption": "De specificaties zijn onvolledig. Dit model kan wielsets nog niet filteren."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Kaartbetaling"
     },
     "categories": {
-      "wheelset": "Wielsets",
-      "wheelComponents": "Wielonderdelen",
+      "wheelset": "Vlaggenschipproducten",
+      "wheelComponents": "Componenten en accessoires",
       "tire": "Banden",
       "spokeRepairKits": "Spaakreparatiesets",
       "carbonRim": "Carbon velgen"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Alle pagina’s gebruiken HTTPS met SSL-versleuteling. Betalingen worden veilig verwerkt; kaartgegevens worden niet opgeslagen."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Menu wordt geladen…",
+      "loadFailed": "Het menu kon niet worden geladen. Probeer het opnieuw."
+    },
     "searchHint": {
       "title": "Producten en FAQ zoeken",
       "body": "Klik om producten, FAQ en meer te zoeken."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Er zijn nog geen wielsets die aan deze compatibiliteitsspecificaties voldoen.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Zoekmethode",
+      "questionnaire": "Op vereisten",
+      "bikeModel": "Op fietsmodel"
     }
   },
   "wishlistDrawer": {

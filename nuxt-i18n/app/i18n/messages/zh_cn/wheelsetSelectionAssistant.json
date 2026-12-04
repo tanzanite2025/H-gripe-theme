@@ -28,10 +28,15 @@
   "results": {
     "title": "匹配的轮组",
     "loading": "正在匹配轮组……",
-    "empty": "暂时没有符合这些回答的轮组。",
+    "empty": "暂时没有符合这些适配规格的轮组。",
     "unavailable": "匹配商品暂时不可用，请稍后再试。",
     "pagination": "轮组商品结果分页",
     "previousPage": "上一页",
     "nextPage": "下一页"
+  },
+  "modes": {
+    "label": "匹配方式",
+    "questionnaire": "按需求筛选",
+    "bikeModel": "按车型筛选"
   }
 }

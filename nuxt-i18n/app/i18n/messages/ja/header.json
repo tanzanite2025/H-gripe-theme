@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "メニューを読み込んでいます…",
+    "loadFailed": "メニューを読み込めませんでした。もう一度お試しください。"
+  },
   "searchHint": {
     "title": "製品とFAQを検索",
     "body": "クリックして製品検索、FAQ検索などを開きます。"

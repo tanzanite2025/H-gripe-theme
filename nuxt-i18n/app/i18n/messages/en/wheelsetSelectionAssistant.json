@@ -28,10 +28,15 @@
   "results": {
     "title": "Wheelset products",
     "loading": "Matching wheelsets...",
-    "empty": "No wheelsets match these answers yet.",
+    "empty": "No wheelsets match these fitment specifications yet.",
     "unavailable": "Matching products are temporarily unavailable. Please try again.",
     "pagination": "Wheelset product result pages",
     "previousPage": "Previous page",
     "nextPage": "Next page"
+  },
+  "modes": {
+    "label": "Match method",
+    "questionnaire": "By requirements",
+    "bikeModel": "By bike model"
   }
 }

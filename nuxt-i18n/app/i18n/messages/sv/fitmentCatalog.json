@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Ramkompatibilitet",
-    "fork": "Gaffelkompatibilitet"
+    "fork": "Gaffelkompatibilitet",
+    "wheelset": "Hjulsetsmatchning"
   },
   "search": {
     "label": "Sök",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "År ej angivet",
     "allYears": "Alla år",
-    "axleInterfaceStandards": "Axelgränssnittsstandarder"
+    "axleInterfaceStandards": "Axelgränssnittsstandarder",
+    "wheelSize": "Hjulstorlek"
   },
   "pagination": {
     "label": "Kompatibilitetsresultat",
@@ -59,5 +61,14 @@
       "other": "Övrigt"
     },
     "hubOverLocknutDimension": "Axelbredd"
+  },
+  "wheelset": {
+    "refineSearch": "För många modeller matchar. Lägg till mer av märkes- eller modellnamnet.",
+    "noModelOptions": "Inget matchande par av ram och gaffel hittades.",
+    "modelLabel": "Cykelmodell och modellår",
+    "selectModel": "Välj en modell",
+    "scopeNotice": "Resultaten jämför endast registrerade storleksbeteckningar för fram- och bakhjul samt axelgränssnitt. Bromsar, däckutrymme och andra kompatibilitetskrav kontrolleras inte.",
+    "searchMinimumLength": "Ange minst två tecken för att filtrera modeller.",
+    "incompleteModelOption": "Specifikationerna är ofullständiga. Den här modellen kan inte filtrera hjul ännu."
   }
 }

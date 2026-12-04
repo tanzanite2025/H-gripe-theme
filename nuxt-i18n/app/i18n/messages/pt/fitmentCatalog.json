@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Compatibilidade do quadro",
-    "fork": "Compatibilidade da forqueta"
+    "fork": "Compatibilidade da forqueta",
+    "wheelset": "Correspondência de rodas"
   },
   "search": {
     "label": "Pesquisar",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Ano não especificado",
     "allYears": "Todos os anos",
-    "axleInterfaceStandards": "Normas de interface do eixo"
+    "axleInterfaceStandards": "Normas de interface do eixo",
+    "wheelSize": "Tamanho da roda"
   },
   "pagination": {
     "label": "Resultados de compatibilidade",
@@ -59,5 +61,14 @@
       "other": "Outro"
     },
     "hubOverLocknutDimension": "Espaçamento do eixo"
+  },
+  "wheelset": {
+    "refineSearch": "Há demasiados modelos. Acrescente parte do nome da marca ou do modelo.",
+    "noModelOptions": "Não foi encontrado um par correspondente de quadro e forqueta.",
+    "modelLabel": "Modelo e ano da bicicleta",
+    "selectModel": "Selecionar modelo",
+    "scopeNotice": "Os resultados comparam apenas as designações registadas dos tamanhos das rodas e as interfaces dos eixos dianteiro e traseiro. Travões, folga dos pneus e outros requisitos não são verificados.",
+    "searchMinimumLength": "Introduza pelo menos dois caracteres para filtrar os modelos.",
+    "incompleteModelOption": "As especificações estão incompletas. Este modelo ainda não pode filtrar rodas."
   }
 }

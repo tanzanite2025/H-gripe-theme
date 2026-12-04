@@ -52,13 +52,14 @@
     </AdminFilterPanel>
 
     <AdminTablePanel :loading="loading">
-      <Table class="min-w-[1120px]">
+      <Table class="min-w-[1200px]">
         <TableHeader>
           <TableRow>
             <TableHead class="w-56">{{ t('fitmentCatalog.columns.forkBrandModel') }}</TableHead>
             <TableHead class="w-48">{{ t('fitmentCatalog.columns.seriesGeneration') }}</TableHead>
             <TableHead class="w-36">{{ t('fitmentCatalog.columns.year') }}</TableHead>
             <TableHead class="w-28">{{ t('fitmentCatalog.columns.market') }}</TableHead>
+            <TableHead class="w-24">{{ t('fitmentCatalog.columns.wheelSize') }}</TableHead>
             <TableHead class="w-28">{{ t('fitmentCatalog.columns.frontAxleStandards') }}</TableHead>
             <TableHead class="w-24">{{ t('fitmentCatalog.columns.status') }}</TableHead>
             <TableHead class="w-36">{{ t('fitmentCatalog.columns.updatedAt') }}</TableHead>
@@ -66,7 +67,7 @@
           </TableRow>
         </TableHeader>
         <TableBody>
-          <TableEmpty v-if="entries.length === 0" :colspan="8">
+          <TableEmpty v-if="entries.length === 0" :colspan="9">
             <div class="flex flex-col items-center text-muted-foreground">
               <Waypoints class="mb-2 size-7 opacity-55" />
               <span class="text-xs">{{ filters.search ? t('fitmentCatalog.fork.emptySearch') : t('fitmentCatalog.fork.empty') }}</span>
@@ -93,6 +94,9 @@
             </TableCell>
             <TableCell class="font-mono text-xs text-muted-foreground">
               {{ entry.market_code || t('fitmentCatalog.fork.globalMarket') }}
+            </TableCell>
+            <TableCell class="font-mono text-xs">
+              {{ entry.wheel_size || '—' }}
             </TableCell>
             <TableCell class="font-mono text-xs font-bold">
               {{ entry.axle_interface_standard_count }}
@@ -194,9 +198,12 @@
             </AdminFormField>
           </div>
 
-          <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+          <div class="grid gap-3 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] md:items-end">
             <AdminFormField :label="t('fitmentCatalog.fields.market')" :description="t('fitmentCatalog.descriptions.market')">
               <Input v-model="form.market_code" :disabled="saving" class="uppercase" :placeholder="t('fitmentCatalog.placeholders.market')" />
+            </AdminFormField>
+            <AdminFormField :label="t('fitmentCatalog.fields.wheelSize')" :description="t('fitmentCatalog.descriptions.wheelSize')">
+              <Input v-model="form.wheel_size" :disabled="saving" :placeholder="t('fitmentCatalog.placeholders.wheelSize')" />
             </AdminFormField>
             <AdminFormField :label="t('fitmentCatalog.fields.sortOrder')">
               <Input v-model="form.sort_order" :disabled="saving" type="number" min="0" step="1" class="w-32" />
@@ -321,6 +328,7 @@ interface ForkForm {
   year_from: string | number | null
   year_to: string | number | null
   market_code: string
+  wheel_size: string
   notes: string
   is_enabled: boolean
   sort_order: string | number
@@ -365,6 +373,7 @@ function emptyForm(): ForkForm {
     year_from: null,
     year_to: null,
     market_code: '',
+    wheel_size: '',
     notes: '',
     is_enabled: false,
     sort_order: 0,
@@ -388,6 +397,7 @@ const assignForm = (entry?: ForkFitmentEntry) => {
         year_from: entry.year_from,
         year_to: entry.year_to,
         market_code: entry.market_code,
+        wheel_size: entry.wheel_size,
         notes: entry.notes,
         is_enabled: entry.is_enabled,
         sort_order: entry.sort_order,
@@ -504,6 +514,7 @@ const toPayload = (): ForkFitmentEntryPayload => ({
   year_from: needsYearFrom.value ? toNullableInt(form.year_from) : null,
   year_to: needsYearTo.value ? toNullableInt(form.year_to) : null,
   market_code: form.market_code.trim().toUpperCase(),
+  wheel_size: form.wheel_size.trim(),
   notes: form.notes.trim(),
   is_enabled: form.is_enabled,
   sort_order: Math.max(0, Number(form.sort_order) || 0),

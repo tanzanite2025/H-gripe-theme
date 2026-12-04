@@ -37,6 +37,7 @@ export interface FitmentFrameEntry {
   year_from?: number | null
   year_to?: number | null
   market_code?: string
+  wheel_size?: string
   notes?: string
   created_at?: string
   updated_at?: string
@@ -55,6 +56,7 @@ export interface FitmentForkEntry {
   year_from?: number | null
   year_to?: number | null
   market_code?: string
+  wheel_size?: string
   notes?: string
   created_at?: string
   updated_at?: string
@@ -71,6 +73,30 @@ export interface FitmentFrameEntriesResponse {
 export interface FitmentForkEntriesResponse {
   fork_entries: FitmentForkEntry[]
   pagination: FitmentCatalogPagination
+}
+
+export interface BicycleWheelsetFitmentOption {
+  frame: FitmentFrameEntry
+  fork: FitmentForkEntry
+  selection_status: 'available' | 'incomplete'
+  unavailability_reasons: (
+    | 'front_wheel_size_unverified'
+    | 'rear_wheel_size_unverified'
+    | 'front_axle_standard_unavailable'
+    | 'rear_axle_standard_unavailable'
+  )[]
+  wheelset_product_query?: {
+    category_slug: 'wheelset'
+    spec_filters: Record<string, string[]>
+  }
+}
+
+export interface BicycleWheelsetFitmentOptionsResponse {
+  brand_groups: {
+    brand_name: string
+    options: BicycleWheelsetFitmentOption[]
+  }[]
+  requires_refined_search: boolean
 }
 
 export interface FitmentCatalogEnvelope<T> {

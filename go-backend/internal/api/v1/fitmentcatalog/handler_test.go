@@ -3,6 +3,7 @@ package fitmentcatalog
 import (
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 
 	"commerce-platform/internal/domain/axleinterfacecatalog"
@@ -16,6 +17,111 @@ import (
 	"gorm.io/gorm"
 )
 
+func TestPublicBicycleWheelsetOptionsArePairedAndFilteredByBackend(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	database := newPublicFitmentCatalogTestDB(t)
+	frameService, forkService, standardService := newPublicFitmentCatalogServicesForTest(database)
+	rear := createPublicAxleInterfaceStandard(t, standardService, "rear_ta_12x142", axleinterfacecatalog.PositionRear, 142, 12)
+	front := createPublicAxleInterfaceStandard(t, standardService, "front_ta_12x100", axleinterfacecatalog.PositionFront, 100, 12)
+	yearFrom := 2025
+	yearTo := 2027
+	year2026 := 2026
+
+	frame, err := frameService.Create(service.FrameFitmentEntryInput{
+		BrandName:                "Trek",
+		ModelName:                "Madone SLR 9 AXS Gen 8",
+		SeriesName:               "Madone",
+		GenerationName:           "SLR Gen 8",
+		YearMode:                 fitmentcatalogdomain.YearModeRange,
+		YearFrom:                 &yearFrom,
+		YearTo:                   &yearTo,
+		MarketCode:               "US",
+		WheelSize:                "700C",
+		AxleInterfaceStandardIDs: []uint{rear.ID},
+	})
+	require.NoError(t, err)
+	addVerifiedFrameEvidenceForPublicTest(t, database, frameService, frame.ID)
+	_, err = frameService.UpdateStatus(frame.ID, true)
+	require.NoError(t, err)
+
+	createVerifiedFork := func(market string, from, to *int, mode fitmentcatalogdomain.YearMode) {
+		t.Helper()
+		fork, createErr := forkService.Create(service.ForkFitmentEntryInput{
+			BrandName:                "Trek",
+			ModelName:                "Madone SLR 9 AXS Gen 8",
+			SeriesName:               "Madone",
+			GenerationName:           "SLR Gen 8",
+			YearMode:                 mode,
+			YearFrom:                 from,
+			YearTo:                   to,
+			MarketCode:               market,
+			WheelSize:                "700C",
+			AxleInterfaceStandardIDs: []uint{front.ID},
+		})
+		require.NoError(t, createErr)
+		addVerifiedForkEvidenceForPublicTest(t, database, forkService, fork.ID)
+		_, createErr = forkService.UpdateStatus(fork.ID, true)
+		require.NoError(t, createErr)
+	}
+	createVerifiedFork("US", &yearFrom, &yearTo, fitmentcatalogdomain.YearModeRange)
+	createVerifiedFork("TW", &yearFrom, &yearTo, fitmentcatalogdomain.YearModeRange)
+	createVerifiedFork("US", &year2026, nil, fitmentcatalogdomain.YearModeSingle)
+
+	incompleteFrame, err := frameService.Create(service.FrameFitmentEntryInput{
+		BrandName:                "Example",
+		ModelName:                "Road Disc Frame",
+		YearMode:                 fitmentcatalogdomain.YearModeSingle,
+		YearFrom:                 &year2026,
+		MarketCode:               "US",
+		AxleInterfaceStandardIDs: []uint{rear.ID},
+	})
+	require.NoError(t, err)
+	addVerifiedFrameEvidenceForPublicTest(t, database, frameService, incompleteFrame.ID)
+	_, err = frameService.UpdateStatus(incompleteFrame.ID, true)
+	require.NoError(t, err)
+	incompleteFork, err := forkService.Create(service.ForkFitmentEntryInput{
+		BrandName:                "Example",
+		ModelName:                "Road Disc Frame",
+		YearMode:                 fitmentcatalogdomain.YearModeSingle,
+		YearFrom:                 &year2026,
+		MarketCode:               "US",
+		AxleInterfaceStandardIDs: []uint{front.ID},
+	})
+	require.NoError(t, err)
+	addVerifiedForkEvidenceForPublicTest(t, database, forkService, incompleteFork.ID)
+	_, err = forkService.UpdateStatus(incompleteFork.ID, true)
+	require.NoError(t, err)
+
+	handler := NewHandler(
+		frameService,
+		forkService,
+		service.NewBicycleModelWheelsetFitmentService(frameService, forkService),
+	)
+	router := gin.New()
+	handler.RegisterRoutes(router.Group("/api/v1/fitment-catalog"))
+	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?year=2026")
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), `"requires_refined_search":false`)
+	require.Contains(t, response.Body.String(), `"brand_groups":[{"brand_name":"Example"`)
+	require.Contains(t, response.Body.String(), `"selection_status":"incomplete"`)
+	require.Contains(t, response.Body.String(), `"rear_wheel_size_unverified"`)
+	require.Contains(t, response.Body.String(), `"front_wheel_size_unverified"`)
+	require.Equal(t, 1, strings.Count(response.Body.String(), `"wheelset_product_query"`))
+	require.Contains(t, response.Body.String(), `"front_wheel_size":["700C"]`)
+	require.Contains(t, response.Body.String(), `"rear_wheel_size":["700C"]`)
+	require.Contains(t, response.Body.String(), `"front_axle":["front_ta_12x100"]`)
+	require.Contains(t, response.Body.String(), `"rear_axle":["rear_ta_12x142"]`)
+	require.Contains(t, response.Body.String(), `"latest_current_verified_at":`)
+
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?search=Madone&year=2026")
+	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
+	require.Contains(t, response.Body.String(), `"brand_name":"Trek"`)
+	require.NotContains(t, response.Body.String(), `"brand_name":"Example"`)
+
+	response = performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/bicycle-wheelset-options?search=M&year=2026")
+	require.Equal(t, http.StatusBadRequest, response.Code, response.Body.String())
+}
+
 func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	database := newPublicFitmentCatalogTestDB(t)
@@ -26,6 +132,7 @@ func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *
 		BrandName:                "Example",
 		ModelName:                "Road X",
 		YearMode:                 fitmentcatalogdomain.YearModeAll,
+		WheelSize:                "700C",
 		AxleInterfaceStandardIDs: []uint{activeRear.ID, withdrawnRear.ID},
 	})
 	require.NoError(t, err)
@@ -66,6 +173,7 @@ func TestPublicFitmentCatalogProjectsOnlyUsableRearStandardsForEnabledFrames(t *
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
 	require.Contains(t, response.Body.String(), `"page_size":20`)
 	require.Contains(t, response.Body.String(), `"model_name":"Road X"`)
+	require.Contains(t, response.Body.String(), `"wheel_size":"700C"`)
 	require.Contains(t, response.Body.String(), `"standard_code":"rear_ta_12x142"`)
 	require.Contains(t, response.Body.String(), `"hub_over_locknut_dimension_mm":142`)
 	require.Contains(t, response.Body.String(), `"axle_interface_standard_count":1`)
@@ -96,6 +204,7 @@ func TestPublicFitmentCatalogProjectsFrontStandardsForForksAndRemovesLegacyHubRo
 		BrandName:                "RockShox",
 		ModelName:                "SID SL",
 		YearMode:                 fitmentcatalogdomain.YearModeAll,
+		WheelSize:                "29 in",
 		AxleInterfaceStandardIDs: []uint{activeFront.ID, withdrawnFront.ID},
 	})
 	require.NoError(t, err)
@@ -113,6 +222,7 @@ func TestPublicFitmentCatalogProjectsFrontStandardsForForksAndRemovesLegacyHubRo
 	response := performPublicFitmentCatalogGET(router, "/api/v1/fitment-catalog/fork-entries?search=SID")
 	require.Equal(t, http.StatusOK, response.Code, response.Body.String())
 	require.Contains(t, response.Body.String(), `"model_name":"SID SL"`)
+	require.Contains(t, response.Body.String(), `"wheel_size":"29 in"`)
 	require.Contains(t, response.Body.String(), `"standard_code":"front_ta_12x100"`)
 	require.Contains(t, response.Body.String(), `"latest_current_verified_at":`)
 	require.NotContains(t, response.Body.String(), "front_qr_9x100")
@@ -130,7 +240,11 @@ func newPublicFitmentCatalogTestRouter(
 	forkService *service.ForkFitmentEntryService,
 ) *gin.Engine {
 	router := gin.New()
-	NewHandler(frameService, forkService).RegisterRoutes(router.Group("/api/v1/fitment-catalog"))
+	NewHandler(
+		frameService,
+		forkService,
+		service.NewBicycleModelWheelsetFitmentService(frameService, forkService),
+	).RegisterRoutes(router.Group("/api/v1/fitment-catalog"))
 	return router
 }
 
@@ -202,9 +316,15 @@ func addVerifiedFrameEvidenceForPublicTest(t *testing.T, database *gorm.DB, fram
 			ApplicabilityScope: "All frame sizes for the listed model and year scope.",
 		})
 		require.NoError(t, err)
+		reviewedFields := append([]string(nil), fitmentcatalogdomain.RequiredEvidenceReviewedFields...)
+		frame, err := frameService.Get(frameEntryID)
+		require.NoError(t, err)
+		if frame.WheelSize != "" {
+			reviewedFields = append(reviewedFields, fitmentcatalogdomain.EvidenceReviewedWheelSize)
+		}
 		_, err = evidenceService.ReviewFrameEvidence(frameEntryID, source.ID, 1, service.FitmentEvidenceReviewInput{
 			ReviewStatus:   fitmentcatalogdomain.EvidenceReviewVerified,
-			ReviewedFields: fitmentcatalogdomain.RequiredEvidenceReviewedFields,
+			ReviewedFields: reviewedFields,
 			ReviewNotes:    "Confirmed against the manufacturer manual.",
 		})
 		require.NoError(t, err)
@@ -232,9 +352,15 @@ func addVerifiedForkEvidenceForPublicTest(t *testing.T, database *gorm.DB, forkS
 			ApplicabilityScope: "All variants for the listed model and year scope.",
 		})
 		require.NoError(t, err)
+		reviewedFields := append([]string(nil), fitmentcatalogdomain.RequiredEvidenceReviewedFields...)
+		fork, err := forkService.Get(forkEntryID)
+		require.NoError(t, err)
+		if fork.WheelSize != "" {
+			reviewedFields = append(reviewedFields, fitmentcatalogdomain.EvidenceReviewedWheelSize)
+		}
 		_, err = evidenceService.ReviewForkEvidence(forkEntryID, source.ID, 1, service.FitmentEvidenceReviewInput{
 			ReviewStatus:   fitmentcatalogdomain.EvidenceReviewVerified,
-			ReviewedFields: fitmentcatalogdomain.RequiredEvidenceReviewedFields,
+			ReviewedFields: reviewedFields,
 			ReviewNotes:    "Confirmed against the manufacturer manual.",
 		})
 		require.NoError(t, err)

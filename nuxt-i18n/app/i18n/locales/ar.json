@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "توافق الإطار",
-      "fork": "توافق الشوكة"
+      "fork": "توافق الشوكة",
+      "wheelset": "مطابقة العجلات"
     },
     "search": {
       "label": "بحث",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "السنة غير محددة",
       "allYears": "كل السنوات",
-      "axleInterfaceStandards": "معايير واجهة المحور"
+      "axleInterfaceStandards": "معايير واجهة المحور",
+      "wheelSize": "حجم العجلة"
     },
     "pagination": {
       "label": "نتائج التوافق",
@@ -1114,6 +1116,15 @@
         "other": "أخرى"
       },
       "hubOverLocknutDimension": "تباعد المحور"
+    },
+    "wheelset": {
+      "refineSearch": "تطابق عدد كبير من الطرز. أضف جزءًا من اسم العلامة أو الطراز.",
+      "noModelOptions": "لم يتم العثور على إطار وشوكة متطابقين لطراز الدراجة.",
+      "modelLabel": "طراز الدراجة وسنة الموديل",
+      "selectModel": "اختر طرازًا",
+      "scopeNotice": "تطابق النتائج تسميات حجم العجلة المسجلة وواجهات المحور الأمامية والخلفية فقط. لا يتم التحقق من الفرامل أو خلوص الإطار أو متطلبات التوافق الأخرى.",
+      "searchMinimumLength": "أدخل حرفين على الأقل لتصفية الطرز.",
+      "incompleteModelOption": "المواصفات غير مكتملة، ولا يمكن استخدام هذا الطراز لتصفية العجلات بعد."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "الدفع بالبطاقة"
     },
     "categories": {
-      "wheelset": "أطقم العجلات",
-      "wheelComponents": "مكونات العجلات",
+      "wheelset": "المنتجات الرائدة",
+      "wheelComponents": "المكونات والملحقات",
       "tire": "الإطارات",
       "spokeRepairKits": "أطقم إصلاح أسلاك العجلات",
       "carbonRim": "جنوط الكربون"
@@ -1194,6 +1205,10 @@
     "securityNotice": "تستخدم جميع الصفحات HTTPS مع تشفير SSL. تُعالج المدفوعات بأمان، ولا تُخزَّن بيانات البطاقات."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "جارٍ تحميل القائمة…",
+      "loadFailed": "تعذر تحميل القائمة. يُرجى المحاولة مرة أخرى."
+    },
     "searchHint": {
       "title": "ابحث عن المنتجات والأسئلة الشائعة",
       "body": "انقر للبحث عن المنتجات والأسئلة الشائعة والمزيد."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "لا توجد مجموعات عجلات تطابق مواصفات التوافق هذه بعد.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "طريقة المطابقة",
+      "questionnaire": "حسب المتطلبات",
+      "bikeModel": "حسب طراز الدراجة"
     }
   },
   "wishlistDrawer": {

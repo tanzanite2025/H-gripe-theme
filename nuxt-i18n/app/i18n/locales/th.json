@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "ความเข้ากันได้ของเฟรม",
-      "fork": "ความเข้ากันได้ของส้อม"
+      "fork": "ความเข้ากันได้ของส้อม",
+      "wheelset": "จับคู่ชุดล้อ"
     },
     "search": {
       "label": "ค้นหา",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "ไม่ระบุปี",
       "allYears": "ทุกปี",
-      "axleInterfaceStandards": "มาตรฐานส่วนต่อประสานเพลา"
+      "axleInterfaceStandards": "มาตรฐานส่วนต่อประสานเพลา",
+      "wheelSize": "ขนาดล้อ"
     },
     "pagination": {
       "label": "ผลลัพธ์ความเข้ากันได้",
@@ -1114,6 +1116,15 @@
         "other": "อื่น ๆ"
       },
       "hubOverLocknutDimension": "ระยะห่างแกน"
+    },
+    "wheelset": {
+      "refineSearch": "พบรุ่นที่ตรงกันมากเกินไป โปรดเพิ่มชื่อแบรนด์หรือรุ่น",
+      "noModelOptions": "ไม่พบเฟรมและตะเกียบที่ตรงกับรุ่นจักรยาน",
+      "modelLabel": "รุ่นจักรยานและปีรุ่น",
+      "selectModel": "เลือกรุ่น",
+      "scopeNotice": "ผลลัพธ์จับคู่เฉพาะป้ายขนาดล้อหน้าและหลังกับอินเทอร์เฟซเพลาที่บันทึกไว้เท่านั้น ไม่ได้ตรวจสอบเบรก ระยะห่างยาง หรือข้อกำหนดความเข้ากันได้อื่น",
+      "searchMinimumLength": "ป้อนอย่างน้อยสองตัวอักษรเพื่อกรองรุ่นจักรยาน",
+      "incompleteModelOption": "ข้อมูลจำเพาะยังไม่ครบ จึงยังใช้รุ่นนี้กรองชุดล้อไม่ได้"
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "ชำระเงินด้วยบัตร"
     },
     "categories": {
-      "wheelset": "ชุดล้อ",
-      "wheelComponents": "ชิ้นส่วนล้อ",
+      "wheelset": "ผลิตภัณฑ์เรือธง",
+      "wheelComponents": "ส่วนประกอบและอุปกรณ์เสริม",
       "tire": "ยาง",
       "spokeRepairKits": "ชุดซ่อมซี่ลวด",
       "carbonRim": "ขอบล้อคาร์บอน"
@@ -1194,6 +1205,10 @@
     "securityNotice": "ทุกหน้าใช้ HTTPS พร้อมการเข้ารหัส SSL การชำระเงินได้รับการประมวลผลอย่างปลอดภัย และไม่มีการจัดเก็บข้อมูลบัตร"
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "กำลังโหลดเมนู…",
+      "loadFailed": "ไม่สามารถโหลดเมนูได้ โปรดลองอีกครั้ง"
+    },
     "searchHint": {
       "title": "ค้นหาสินค้าและ FAQ",
       "body": "คลิกเพื่อค้นหาสินค้า FAQ และอื่นๆ"
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "ยังไม่มีชุดล้อที่ตรงกับข้อกำหนดความเข้ากันได้นี้",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "วิธีจับคู่",
+      "questionnaire": "ตามข้อกำหนด",
+      "bikeModel": "ตามรุ่นจักรยาน"
     }
   },
   "wishlistDrawer": {

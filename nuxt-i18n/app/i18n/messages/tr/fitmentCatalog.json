@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Kadro uyumluluğu",
-    "fork": "Maşa uyumluluğu"
+    "fork": "Maşa uyumluluğu",
+    "wheelset": "Jant seti eşleştirme"
   },
   "search": {
     "label": "Ara",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Yıl belirtilmemiş",
     "allYears": "Tüm yıllar",
-    "axleInterfaceStandards": "Aks arayüz standartları"
+    "axleInterfaceStandards": "Aks arayüz standartları",
+    "wheelSize": "Tekerlek boyutu"
   },
   "pagination": {
     "label": "Uyumluluk sonuçları",
@@ -59,5 +61,14 @@
       "other": "Diğer"
     },
     "hubOverLocknutDimension": "Aks aralığı"
+  },
+  "wheelset": {
+    "refineSearch": "Çok fazla model eşleşti. Marka veya model adını genişletin.",
+    "noModelOptions": "Eşleşen kadro ve maşa çifti bulunamadı.",
+    "modelLabel": "Bisiklet modeli ve model yılı",
+    "selectModel": "Model seçin",
+    "scopeNotice": "Sonuçlar yalnızca kayıtlı ön ve arka tekerlek boyutu etiketleri ile aks arayüzlerini eşleştirir. Fren, lastik boşluğu ve diğer uyumluluk koşulları denetlenmez.",
+    "searchMinimumLength": "Modelleri filtrelemek için en az iki karakter girin.",
+    "incompleteModelOption": "Teknik özellikler eksik. Bu model henüz jant seti filtreleyemez."
   }
 }

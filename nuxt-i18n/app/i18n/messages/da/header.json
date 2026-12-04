@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "Indlæser menu…",
+    "loadFailed": "Menuen kunne ikke indlæses. Prøv igen."
+  },
   "searchHint": {
     "title": "Søg produkter og FAQ",
     "body": "Klik for at søge produkter, FAQ og mere."

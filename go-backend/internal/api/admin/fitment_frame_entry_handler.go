@@ -24,6 +24,7 @@ type frameFitmentEntryRequest struct {
 	YearFrom                 *int                          `json:"year_from"`
 	YearTo                   *int                          `json:"year_to"`
 	MarketCode               string                        `json:"market_code"`
+	WheelSize                string                        `json:"wheel_size"`
 	Notes                    string                        `json:"notes"`
 	IsEnabled                bool                          `json:"is_enabled"`
 	SortOrder                int                           `json:"sort_order"`
@@ -155,6 +156,7 @@ func toFrameFitmentInput(request frameFitmentEntryRequest) service.FrameFitmentE
 		YearFrom:                 request.YearFrom,
 		YearTo:                   request.YearTo,
 		MarketCode:               request.MarketCode,
+		WheelSize:                request.WheelSize,
 		Notes:                    request.Notes,
 		IsEnabled:                request.IsEnabled,
 		SortOrder:                request.SortOrder,

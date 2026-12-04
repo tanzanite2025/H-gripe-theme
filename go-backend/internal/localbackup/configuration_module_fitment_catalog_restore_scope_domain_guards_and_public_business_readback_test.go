@@ -179,7 +179,11 @@ func verifyRestoredConfigurationFitmentCatalogThroughPublicBusinessHTTPAndIndepe
 	frameService := service.NewFrameFitmentEntryService(repository.NewFrameFitmentEntryRepository(gormDatabase), standardRepository, frameAssociations)
 	forkService := service.NewForkFitmentEntryService(repository.NewForkFitmentEntryRepository(gormDatabase), standardRepository, forkAssociations)
 	router := gin.New()
-	fitmenthttp.NewHandler(frameService, forkService).RegisterRoutes(router.Group("/fitment"))
+	fitmenthttp.NewHandler(
+		frameService,
+		forkService,
+		service.NewBicycleModelWheelsetFitmentService(frameService, forkService),
+	).RegisterRoutes(router.Group("/fitment"))
 	for _, entry := range []struct{ path, expected string }{
 		{"/fitment/frame-entries/900060", "Restored rear hub"},
 		{"/fitment/fork-entries/900060", "Restored front hub"},

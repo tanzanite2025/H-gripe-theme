@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "Menu wordt geladen…",
+    "loadFailed": "Het menu kon niet worden geladen. Probeer het opnieuw."
+  },
   "searchHint": {
     "title": "Producten en FAQ zoeken",
     "body": "Klik om producten, FAQ en meer te zoeken."

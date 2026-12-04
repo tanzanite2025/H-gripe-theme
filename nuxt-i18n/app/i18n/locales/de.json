@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Rahmen-Kompatibilität",
-      "fork": "Gabel-Kompatibilität"
+      "fork": "Gabel-Kompatibilität",
+      "wheelset": "Laufradabgleich"
     },
     "search": {
       "label": "Suche",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Jahr nicht angegeben",
       "allYears": "Alle Jahre",
-      "axleInterfaceStandards": "Achsschnittstellenstandards"
+      "axleInterfaceStandards": "Achsschnittstellenstandards",
+      "wheelSize": "Laufradgröße"
     },
     "pagination": {
       "label": "Kompatibilitätsergebnisse",
@@ -1114,6 +1116,15 @@
         "other": "Andere"
       },
       "hubOverLocknutDimension": "Achsbreite"
+    },
+    "wheelset": {
+      "refineSearch": "Zu viele Modelle gefunden. Ergänze Marken- oder Modellname.",
+      "noModelOptions": "Es wurde kein passendes Paar aus Rahmen und Gabel gefunden.",
+      "modelLabel": "Fahrradmodell und Modelljahr",
+      "selectModel": "Modell auswählen",
+      "scopeNotice": "Die Ergebnisse gleichen nur die gespeicherten Laufradgrößen und Achsschnittstellen vorn und hinten ab. Bremsen, Reifenfreiheit und weitere Kompatibilitätsanforderungen werden nicht geprüft.",
+      "searchMinimumLength": "Gib mindestens zwei Zeichen ein, um Modelle zu filtern.",
+      "incompleteModelOption": "Die Spezifikationen sind unvollständig. Dieses Modell kann noch keine Laufräder filtern."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Kartenzahlung"
     },
     "categories": {
-      "wheelset": "Laufradsätze",
-      "wheelComponents": "Laufradkomponenten",
+      "wheelset": "Spitzenprodukte",
+      "wheelComponents": "Komponenten und Zubehör",
       "tire": "Reifen",
       "spokeRepairKits": "Speichen-Reparatursets",
       "carbonRim": "Carbonfelgen"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Alle Seiten verwenden HTTPS mit SSL-Verschlüsselung. Zahlungen werden sicher verarbeitet; es werden keine Kartendaten gespeichert."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Menü wird geladen…",
+      "loadFailed": "Das Menü konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+    },
     "searchHint": {
       "title": "Produkte und FAQ suchen",
       "body": "Klicken Sie, um Produkte, FAQ und mehr zu suchen."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Noch passen keine Laufradsätze zu diesen Kompatibilitätsangaben.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Abgleichmethode",
+      "questionnaire": "Nach Anforderungen",
+      "bikeModel": "Nach Fahrradmodell"
     }
   },
   "wishlistDrawer": {

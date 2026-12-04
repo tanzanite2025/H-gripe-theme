@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "Menü yükleniyor…",
+    "loadFailed": "Menü yüklenemedi. Lütfen tekrar deneyin."
+  },
   "searchHint": {
     "title": "Ürünleri ve SSSyi ara",
     "body": "Ürün arama, SSS arama ve daha fazlası için tıklayın."

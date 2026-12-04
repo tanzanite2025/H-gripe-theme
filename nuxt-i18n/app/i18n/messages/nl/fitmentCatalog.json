@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Framecompatibiliteit",
-    "fork": "Vorkcompatibiliteit"
+    "fork": "Vorkcompatibiliteit",
+    "wheelset": "Wielsetmatch"
   },
   "search": {
     "label": "Zoeken",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Jaar niet opgegeven",
     "allYears": "Alle jaren",
-    "axleInterfaceStandards": "Asinterfacestandaarden"
+    "axleInterfaceStandards": "Asinterfacestandaarden",
+    "wheelSize": "Wielmaat"
   },
   "pagination": {
     "label": "Compatibiliteitsresultaten",
@@ -59,5 +61,14 @@
       "other": "Andere"
     },
     "hubOverLocknutDimension": "Asafstand"
+  },
+  "wheelset": {
+    "refineSearch": "Er zijn te veel modellen gevonden. Voeg meer van de merk- of modelnaam toe.",
+    "noModelOptions": "Er is geen bijpassende combinatie van frame en vork gevonden.",
+    "modelLabel": "Fietsmodel en modeljaar",
+    "selectModel": "Selecteer een model",
+    "scopeNotice": "Resultaten vergelijken alleen de vastgelegde voor- en achterwielmaten en asinterfaces. Remmen, bandenspeling en andere compatibiliteitseisen worden niet gecontroleerd.",
+    "searchMinimumLength": "Voer minimaal twee tekens in om modellen te filteren.",
+    "incompleteModelOption": "De specificaties zijn onvolledig. Dit model kan wielsets nog niet filteren."
   }
 }

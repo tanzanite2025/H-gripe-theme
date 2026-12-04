@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Kompatibilitas frame",
-    "fork": "Kompatibilitas fork"
+    "fork": "Kompatibilitas fork",
+    "wheelset": "Pencocokan wheelset"
   },
   "search": {
     "label": "Cari",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Tahun tidak ditentukan",
     "allYears": "Semua tahun",
-    "axleInterfaceStandards": "Standar antarmuka as roda"
+    "axleInterfaceStandards": "Standar antarmuka as roda",
+    "wheelSize": "Ukuran roda"
   },
   "pagination": {
     "label": "Hasil kompatibilitas",
@@ -59,5 +61,14 @@
       "other": "Lainnya"
     },
     "hubOverLocknutDimension": "Jarak as"
+  },
+  "wheelset": {
+    "refineSearch": "Terlalu banyak model yang cocok. Tambahkan nama merek atau model.",
+    "noModelOptions": "Pasangan rangka dan garpu yang cocok tidak ditemukan.",
+    "modelLabel": "Model sepeda dan tahun model",
+    "selectModel": "Pilih model",
+    "scopeNotice": "Hasil hanya mencocokkan label ukuran roda depan dan belakang serta antarmuka as yang tercatat. Rem, jarak bebas ban, dan persyaratan kompatibilitas lain tidak diperiksa.",
+    "searchMinimumLength": "Masukkan sedikitnya dua karakter untuk menyaring model.",
+    "incompleteModelOption": "Spesifikasi belum lengkap, jadi model ini belum dapat menyaring wheelset."
   }
 }

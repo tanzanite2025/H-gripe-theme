@@ -12,6 +12,7 @@ export interface FrameFitmentEntry {
   year_from: number | null
   year_to: number | null
   market_code: string
+  wheel_size: string
   notes: string
   is_enabled: boolean
   sort_order: number
@@ -30,6 +31,7 @@ export interface FrameFitmentEntryPayload {
   year_from: number | null
   year_to: number | null
   market_code: string
+  wheel_size: string
   notes: string
   is_enabled: boolean
   sort_order: number
@@ -46,6 +48,7 @@ export interface ForkFitmentEntry {
   year_from: number | null
   year_to: number | null
   market_code: string
+  wheel_size: string
   notes: string
   is_enabled: boolean
   sort_order: number
@@ -64,6 +67,7 @@ export interface ForkFitmentEntryPayload {
   year_from: number | null
   year_to: number | null
   market_code: string
+  wheel_size: string
   notes: string
   is_enabled: boolean
   sort_order: number

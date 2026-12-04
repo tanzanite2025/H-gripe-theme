@@ -63,7 +63,7 @@
 
         <div v-if="canEdit && source.review_status === 'submitted'" class="space-y-2 border-t pt-3">
           <p class="text-[11px] font-semibold">{{ t('fitmentCatalog.evidence.confirmFields') }}</p>
-          <label v-for="field in requiredFields" :key="field.value" class="flex items-start gap-2 text-[11px]">
+          <label v-for="field in requiredFieldsForSource(source)" :key="field.value" class="flex items-start gap-2 text-[11px]">
             <input v-model="reviewFields[source.id]" class="mt-0.5 size-3.5 accent-primary" type="checkbox" :value="field.value">
             <span>{{ t(field.label) }}</span>
           </label>
@@ -179,7 +179,16 @@ const canSubmit = (relationId: number) => {
   return Boolean(draft.publisher_name.trim() && draft.document_title.trim() && (draft.source_url.trim() || draft.document_identifier.trim()) && draft.applicability_scope.trim())
 }
 
-const canVerify = (evidenceId: number) => requiredFields.every((field) => reviewFields[evidenceId]?.includes(field.value))
+const requiredFieldsForSource = (source: FitmentAxleInterfaceSourceEvidence) => (
+  source.applicability_snapshot.wheel_size
+    ? [...requiredFields, { value: 'wheel_size', label: 'fitmentCatalog.evidence.reviewedFields.wheelSize' }]
+    : requiredFields
+)
+
+const canVerify = (evidenceId: number) => {
+  const source = relations.value.flatMap((relation) => relation.evidence).find((item) => item.id === evidenceId)
+  return Boolean(source && requiredFieldsForSource(source).every((field) => reviewFields[evidenceId]?.includes(field.value)))
+}
 
 const createSource = async (relationId: number) => {
   if (!canSubmit(relationId)) return

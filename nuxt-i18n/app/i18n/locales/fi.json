@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Rungon yhteensopivuus",
-      "fork": "Haarukan yhteensopivuus"
+      "fork": "Haarukan yhteensopivuus",
+      "wheelset": "Kiekkosovitus"
     },
     "search": {
       "label": "Haku",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Vuotta ei määritetty",
       "allYears": "Kaikki vuodet",
-      "axleInterfaceStandards": "Akselirajapintastandardit"
+      "axleInterfaceStandards": "Akselirajapintastandardit",
+      "wheelSize": "Kiekon koko"
     },
     "pagination": {
       "label": "Yhteensopivuustulokset",
@@ -1114,6 +1116,15 @@
         "other": "Muu"
       },
       "hubOverLocknutDimension": "Akseliväli"
+    },
+    "wheelset": {
+      "refineSearch": "Liian monta mallia löytyi. Lisää merkki- tai mallinimen osa.",
+      "noModelOptions": "Yhteensopivaa runko- ja haarukkaparia ei löytynyt.",
+      "modelLabel": "Pyörämalli ja mallivuosi",
+      "selectModel": "Valitse malli",
+      "scopeNotice": "Tulokset vertaavat vain tallennettuja etu- ja takakiekon kokomerkintöjä ja akselirajapintoja. Jarruja, rengastilaa tai muita yhteensopivuusvaatimuksia ei tarkisteta.",
+      "searchMinimumLength": "Suodata malleja kirjoittamalla vähintään kaksi merkkiä.",
+      "incompleteModelOption": "Tekniset tiedot ovat puutteelliset, joten tällä mallilla ei voi vielä suodattaa kiekkoja."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Korttimaksu"
     },
     "categories": {
-      "wheelset": "Kiekkosarjat",
-      "wheelComponents": "Kiekkojen osat",
+      "wheelset": "Lippulaivatuotteet",
+      "wheelComponents": "Komponentit ja tarvikkeet",
       "tire": "Renkaat",
       "spokeRepairKits": "Pinnojen korjaussarjat",
       "carbonRim": "Hiilikuituvanteet"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Kaikki sivut käyttävät HTTPS-yhteyttä ja SSL-salausta. Maksut käsitellään turvallisesti; korttitietoja ei tallenneta."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Ladataan valikkoa…",
+      "loadFailed": "Valikkoa ei voitu ladata. Yritä uudelleen."
+    },
     "searchHint": {
       "title": "Hae tuotteita ja UKK:ta",
       "body": "Napsauta hakeaksesi tuotteita, UKK:ta ja muuta."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Näitä yhteensopivuusmäärityksiä vastaavia kiekkosarjoja ei vielä ole.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Hakutapa",
+      "questionnaire": "Vaatimusten mukaan",
+      "bikeModel": "Pyörämallin mukaan"
     }
   },
   "wishlistDrawer": {

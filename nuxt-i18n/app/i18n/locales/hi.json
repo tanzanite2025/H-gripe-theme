@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "फ्रेम अनुकूलता",
-      "fork": "फोर्क अनुकूलता"
+      "fork": "फोर्क अनुकूलता",
+      "wheelset": "व्हीलसेट मिलान"
     },
     "search": {
       "label": "खोजें",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "वर्ष निर्दिष्ट नहीं है",
       "allYears": "सभी वर्ष",
-      "axleInterfaceStandards": "एक्सल इंटरफ़ेस मानक"
+      "axleInterfaceStandards": "एक्सल इंटरफ़ेस मानक",
+      "wheelSize": "पहिए का आकार"
     },
     "pagination": {
       "label": "अनुकूलता परिणाम",
@@ -1114,6 +1116,15 @@
         "other": "अन्य"
       },
       "hubOverLocknutDimension": "एक्सल स्पेसिंग"
+    },
+    "wheelset": {
+      "refineSearch": "बहुत से मॉडल मिले। ब्रांड या मॉडल नाम का अधिक हिस्सा जोड़ें।",
+      "noModelOptions": "मेल खाता हुआ फ्रेम और फोर्क नहीं मिला।",
+      "modelLabel": "बाइक मॉडल और मॉडल वर्ष",
+      "selectModel": "मॉडल चुनें",
+      "scopeNotice": "परिणाम केवल दर्ज किए गए आगे और पीछे के पहिया आकार तथा एक्सल इंटरफ़ेस का मिलान करते हैं। ब्रेक, टायर क्लीयरेंस और अन्य संगतता शर्तें जाँची नहीं जातीं।",
+      "searchMinimumLength": "मॉडल फ़िल्टर करने के लिए कम से कम दो अक्षर दर्ज करें।",
+      "incompleteModelOption": "जानकारी अधूरी है, इसलिए यह मॉडल अभी व्हीलसेट फ़िल्टर नहीं कर सकता।"
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "कार्ड से भुगतान"
     },
     "categories": {
-      "wheelset": "व्हीलसेट",
-      "wheelComponents": "पहियों के पुर्ज़े",
+      "wheelset": "प्रमुख उत्पाद",
+      "wheelComponents": "घटक और सहायक उपकरण",
       "tire": "टायर",
       "spokeRepairKits": "स्पोक मरम्मत किट",
       "carbonRim": "कार्बन रिम"
@@ -1194,6 +1205,10 @@
     "securityNotice": "सभी पेज SSL एन्क्रिप्शन के साथ HTTPS का उपयोग करते हैं। भुगतान सुरक्षित रूप से संसाधित होते हैं; कार्ड की जानकारी संग्रहीत नहीं की जाती।"
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "मेन्यू लोड हो रहा है…",
+      "loadFailed": "मेन्यू लोड नहीं हो सका। कृपया फिर से प्रयास करें।"
+    },
     "searchHint": {
       "title": "उत्पाद और FAQ खोजें",
       "body": "उत्पाद, FAQ और अधिक खोजने के लिए क्लिक करें।"
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "इन संगतता विनिर्देशों से मेल खाने वाला कोई व्हीलसेट अभी उपलब्ध नहीं है।",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "मिलान का तरीका",
+      "questionnaire": "आवश्यकताओं के अनुसार",
+      "bikeModel": "बाइक मॉडल के अनुसार"
     }
   },
   "wishlistDrawer": {

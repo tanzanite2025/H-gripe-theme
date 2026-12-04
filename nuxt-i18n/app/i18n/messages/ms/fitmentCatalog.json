@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Keserasian rangka",
-    "fork": "Keserasian fork"
+    "fork": "Keserasian fork",
+    "wheelset": "Padanan wheelset"
   },
   "search": {
     "label": "Cari",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Tahun tidak dinyatakan",
     "allYears": "Semua tahun",
-    "axleInterfaceStandards": "Piawaian antara muka gandar"
+    "axleInterfaceStandards": "Piawaian antara muka gandar",
+    "wheelSize": "Saiz roda"
   },
   "pagination": {
     "label": "Hasil keserasian",
@@ -59,5 +61,14 @@
       "other": "Lain-lain"
     },
     "hubOverLocknutDimension": "Jarak gandar"
+  },
+  "wheelset": {
+    "refineSearch": "Terlalu banyak model sepadan. Tambahkan nama jenama atau model.",
+    "noModelOptions": "Pasangan rangka dan fork yang sepadan tidak ditemui.",
+    "modelLabel": "Model basikal dan tahun model",
+    "selectModel": "Pilih model",
+    "scopeNotice": "Hasil hanya memadankan label saiz roda depan dan belakang serta antara muka gandar yang direkodkan. Brek, ruang tayar dan syarat keserasian lain tidak diperiksa.",
+    "searchMinimumLength": "Masukkan sekurang-kurangnya dua aksara untuk menapis model.",
+    "incompleteModelOption": "Spesifikasi belum lengkap, jadi model ini belum boleh menapis wheelset."
   }
 }

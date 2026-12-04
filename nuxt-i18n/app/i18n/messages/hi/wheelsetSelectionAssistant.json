@@ -24,7 +24,7 @@
   "results": {
     "title": "Wheelset products",
     "loading": "Matching wheelsets...",
-    "empty": "No wheelsets match these answers yet.",
+    "empty": "इन संगतता विनिर्देशों से मेल खाने वाला कोई व्हीलसेट अभी उपलब्ध नहीं है।",
     "unavailable": "Matching products are temporarily unavailable. Please try again.",
     "pagination": "Wheelset product result pages",
     "previousPage": "Previous page",
@@ -33,5 +33,10 @@
   "questionPagination": {
     "label": "Question cards",
     "goToQuestion": "Show question"
+  },
+  "modes": {
+    "label": "मिलान का तरीका",
+    "questionnaire": "आवश्यकताओं के अनुसार",
+    "bikeModel": "बाइक मॉडल के अनुसार"
   }
 }

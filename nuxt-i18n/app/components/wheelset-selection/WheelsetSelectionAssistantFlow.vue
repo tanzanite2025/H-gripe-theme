@@ -1,5 +1,30 @@
 <template>
-  <WheelsetSelectionAssistantStagedLayout :show-results="assistant.isComplete.value">
+  <div class="wheelset-selection-assistant-flow">
+    <div
+      class="wheelset-selection-assistant-flow__mode-switch"
+      role="group"
+      :aria-label="t('wheelsetSelectionAssistant.modes.label')"
+    >
+      <button
+        type="button"
+        :aria-pressed="activeMode === 'questionnaire'"
+        :class="{ 'is-active': activeMode === 'questionnaire' }"
+        @click="activeMode = 'questionnaire'"
+      >
+        {{ t('wheelsetSelectionAssistant.modes.questionnaire') }}
+      </button>
+      <button
+        type="button"
+        :aria-pressed="activeMode === 'bikeModel'"
+        :class="{ 'is-active': activeMode === 'bikeModel' }"
+        @click="activeMode = 'bikeModel'"
+      >
+        {{ t('wheelsetSelectionAssistant.modes.bikeModel') }}
+      </button>
+    </div>
+
+    <BicycleModelWheelsetFitmentSelector v-if="activeMode === 'bikeModel'" />
+    <WheelsetSelectionAssistantStagedLayout v-else :show-results="assistant.isComplete.value">
     <template #question>
       <nav
         v-if="hasQuestionPagination"
@@ -86,7 +111,6 @@
 
     <template #results>
       <WheelsetSelectionProductResultsPanel
-        :category-slug="assistant.productQuery.value.category_slug"
         :selected-label="selectedAnswerLabel"
         :products="products.products.value"
         :total="products.total.value"
@@ -100,13 +124,15 @@
         @retry="products.reload"
       />
     </template>
-  </WheelsetSelectionAssistantStagedLayout>
+    </WheelsetSelectionAssistantStagedLayout>
+  </div>
 </template>
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watchEffect } from 'vue'
 import { useI18n } from '#imports'
 import WheelsetSelectionAssistantStagedLayout from '~/components/wheelset-selection/WheelsetSelectionAssistantStagedLayout.vue'
+import BicycleModelWheelsetFitmentSelector from '~/components/wheelset-selection/BicycleModelWheelsetFitmentSelector.vue'
 import WheelsetSelectionAssistantOutcomePanel from '~/components/wheelset-selection/WheelsetSelectionAssistantOutcomePanel.vue'
 import WheelsetSelectionProductResultsPanel from '~/components/wheelset-selection/WheelsetSelectionProductResultsPanel.vue'
 import WheelsetSelectionQuestionPanel from '~/components/wheelset-selection/WheelsetSelectionQuestionPanel.vue'
@@ -131,10 +157,11 @@ const emit = defineEmits<{
 }>()
 
 const { t, locale } = useI18n()
+const activeMode = ref<'questionnaire' | 'bikeModel'>('questionnaire')
 const assistant = useWheelsetSelectionAssistant()
 const products = useWheelsetSelectionProducts(
   assistant.productQuery,
-  computed(() => Boolean(assistant.config.value && assistant.isComplete.value)),
+  computed(() => activeMode.value === 'questionnaire' && Boolean(assistant.config.value && assistant.isComplete.value)),
 )
 const assistantHelp = useWheelsetSelectionAssistantHelp()
 const questionPagination = useWheelsetSelectionAssistantQuestionPagination()
@@ -276,6 +303,43 @@ const handleContactSupport = () => {
 </script>
 
 <style scoped>
+.wheelset-selection-assistant-flow {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.5rem;
+  overflow: hidden;
+}
+
+.wheelset-selection-assistant-flow__mode-switch {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--tz-border-subtle);
+  padding: 0 0.5rem 0.5rem;
+}
+
+.wheelset-selection-assistant-flow__mode-switch button {
+  min-width: 0;
+  min-height: 2.5rem;
+  border: 1px solid transparent;
+  border-radius: 0.375rem;
+  padding: 0.35rem 0.65rem;
+  color: var(--tz-text-secondary);
+  background: transparent;
+  font-size: 0.78rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.wheelset-selection-assistant-flow__mode-switch button.is-active {
+  border-color: var(--tz-border-subtle);
+  color: var(--tz-text-primary);
+  background: var(--tz-surface-card);
+}
+
 .wheelset-selection-assistant-flow__state {
   display: grid;
   min-height: 100%;

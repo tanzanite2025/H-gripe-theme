@@ -44,6 +44,7 @@ type FrameFitmentEntryInput struct {
 	YearFrom                 *int
 	YearTo                   *int
 	MarketCode               string
+	WheelSize                string
 	Notes                    string
 	IsEnabled                bool
 	SortOrder                int
@@ -217,7 +218,7 @@ func (s *FrameFitmentEntryService) Update(id uint, input FrameFitmentEntryInput)
 	}
 	if entry.IsEnabled {
 		if frameFitmentClaimScopeChanged(existing, entry) || !axleInterfaceStandardIDSetMatches(existingStandardIDs, standardIDs) {
-			return nil, fmt.Errorf("%w: disable the frame record before changing its identity, year, market, or axle standards", ErrFrameFitmentEntryInvalid)
+			return nil, fmt.Errorf("%w: disable the frame record before changing its identity, year, market, wheel size, or axle standards", ErrFrameFitmentEntryInvalid)
 		}
 		if s.associationRepo == nil {
 			return nil, fmt.Errorf("%w: axle relationship repository is unavailable", ErrFrameFitmentEntryInvalid)
@@ -321,6 +322,7 @@ func frameFitmentEntryFromInput(input FrameFitmentEntryInput) *fitmentcatalogdom
 		YearFrom:       input.YearFrom,
 		YearTo:         input.YearTo,
 		MarketCode:     input.MarketCode,
+		WheelSize:      input.WheelSize,
 		Notes:          input.Notes,
 		IsEnabled:      input.IsEnabled,
 		SortOrder:      input.SortOrder,
@@ -461,5 +463,6 @@ func frameFitmentClaimScopeChanged(existing, updated *fitmentcatalogdomain.Frame
 		existing.YearMode != updated.YearMode ||
 		!reflect.DeepEqual(existing.YearFrom, updated.YearFrom) ||
 		!reflect.DeepEqual(existing.YearTo, updated.YearTo) ||
-		existing.MarketCode != updated.MarketCode
+		existing.MarketCode != updated.MarketCode ||
+		existing.WheelSize != updated.WheelSize
 }

@@ -10,7 +10,8 @@
   },
   "tabs": {
     "frame": "Compatibilità del telaio",
-    "fork": "Compatibilità della forcella"
+    "fork": "Compatibilità della forcella",
+    "wheelset": "Abbinamento ruote"
   },
   "search": {
     "label": "Cerca",
@@ -36,7 +37,8 @@
     "dateUnavailable": "Not provided",
     "unknownYear": "Anno non specificato",
     "allYears": "Tutti gli anni",
-    "axleInterfaceStandards": "Standard di interfaccia dell'asse"
+    "axleInterfaceStandards": "Standard di interfaccia dell'asse",
+    "wheelSize": "Misura ruota"
   },
   "pagination": {
     "label": "Risultati compatibilità",
@@ -59,5 +61,14 @@
       "other": "Altro"
     },
     "hubOverLocknutDimension": "Battuta asse"
+  },
+  "wheelset": {
+    "refineSearch": "Troppi modelli corrispondono. Aggiungi parte del nome del marchio o del modello.",
+    "noModelOptions": "Non è stata trovata una coppia corrispondente di telaio e forcella.",
+    "modelLabel": "Modello e anno della bici",
+    "selectModel": "Seleziona un modello",
+    "scopeNotice": "I risultati confrontano solo le misure nominali delle ruote e le interfacce degli assi anteriore e posteriore registrate. Freni, spazio per gli pneumatici e altri requisiti non vengono verificati.",
+    "searchMinimumLength": "Inserisci almeno due caratteri per filtrare i modelli.",
+    "incompleteModelOption": "Le specifiche sono incomplete. Questo modello non può ancora filtrare le ruote."
   }
 }

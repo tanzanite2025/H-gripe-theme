@@ -5,6 +5,7 @@ import (
 
 	"commerce-platform/internal/domain/axleinterfacecatalog"
 	fitmentcatalogdomain "commerce-platform/internal/domain/fitmentcatalog"
+	"commerce-platform/internal/service"
 )
 
 type paginationResponse struct {
@@ -12,6 +13,24 @@ type paginationResponse struct {
 	PageSize   int   `json:"page_size"`
 	Total      int64 `json:"total"`
 	TotalPages int   `json:"total_pages"`
+}
+
+type bicycleWheelsetOptionResponse struct {
+	Frame                 frameEntryResponse                          `json:"frame"`
+	Fork                  forkEntryResponse                           `json:"fork"`
+	SelectionStatus       service.BicycleModelWheelsetSelectionStatus `json:"selection_status"`
+	UnavailabilityReasons []string                                    `json:"unavailability_reasons"`
+	WheelsetProductQuery  *wheelsetProductQueryResponse               `json:"wheelset_product_query,omitempty"`
+}
+
+type bicycleWheelsetBrandGroupResponse struct {
+	BrandName string                          `json:"brand_name"`
+	Options   []bicycleWheelsetOptionResponse `json:"options"`
+}
+
+type wheelsetProductQueryResponse struct {
+	CategorySlug string              `json:"category_slug"`
+	SpecFilters  map[string][]string `json:"spec_filters"`
 }
 
 type axleInterfaceStandardResponse struct {
@@ -36,6 +55,7 @@ type frameEntryResponse struct {
 	YearFrom                   *int                            `json:"year_from"`
 	YearTo                     *int                            `json:"year_to"`
 	MarketCode                 string                          `json:"market_code"`
+	WheelSize                  string                          `json:"wheel_size"`
 	Notes                      string                          `json:"notes"`
 	CreatedAt                  time.Time                       `json:"created_at"`
 	UpdatedAt                  time.Time                       `json:"updated_at"`
@@ -54,6 +74,7 @@ type forkEntryResponse struct {
 	YearFrom                   *int                            `json:"year_from"`
 	YearTo                     *int                            `json:"year_to"`
 	MarketCode                 string                          `json:"market_code"`
+	WheelSize                  string                          `json:"wheel_size"`
 	Notes                      string                          `json:"notes"`
 	CreatedAt                  time.Time                       `json:"created_at"`
 	UpdatedAt                  time.Time                       `json:"updated_at"`
@@ -86,6 +107,7 @@ func newFrameEntryResponse(entry *fitmentcatalogdomain.FrameFitmentEntry, latest
 		YearFrom:                   entry.YearFrom,
 		YearTo:                     entry.YearTo,
 		MarketCode:                 entry.MarketCode,
+		WheelSize:                  entry.WheelSize,
 		Notes:                      entry.Notes,
 		CreatedAt:                  entry.CreatedAt,
 		UpdatedAt:                  entry.UpdatedAt,
@@ -110,6 +132,7 @@ func newForkEntryResponse(entry *fitmentcatalogdomain.ForkFitmentEntry, latestCu
 		YearFrom:                   entry.YearFrom,
 		YearTo:                     entry.YearTo,
 		MarketCode:                 entry.MarketCode,
+		WheelSize:                  entry.WheelSize,
 		Notes:                      entry.Notes,
 		CreatedAt:                  entry.CreatedAt,
 		UpdatedAt:                  entry.UpdatedAt,

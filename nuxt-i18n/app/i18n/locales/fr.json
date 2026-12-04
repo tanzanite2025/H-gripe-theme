@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Compatibilité du cadre",
-      "fork": "Compatibilité de la fourche"
+      "fork": "Compatibilité de la fourche",
+      "wheelset": "Correspondance de roues"
     },
     "search": {
       "label": "Rechercher",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Année non précisée",
       "allYears": "Toutes les années",
-      "axleInterfaceStandards": "Normes d'interface d'axe"
+      "axleInterfaceStandards": "Normes d'interface d'axe",
+      "wheelSize": "Taille de roue"
     },
     "pagination": {
       "label": "Résultats de compatibilité",
@@ -1114,6 +1116,15 @@
         "other": "Autre"
       },
       "hubOverLocknutDimension": "Entraxe"
+    },
+    "wheelset": {
+      "refineSearch": "Trop de modèles correspondent. Ajoutez une partie du nom de marque ou du modèle.",
+      "noModelOptions": "Aucune paire de cadre et de fourche correspondante n’a été trouvée.",
+      "modelLabel": "Modèle et année du vélo",
+      "selectModel": "Sélectionner un modèle",
+      "scopeNotice": "Les résultats comparent uniquement les tailles nominales de roues et interfaces d’axe avant et arrière enregistrées. Les freins, le dégagement des pneus et les autres critères ne sont pas vérifiés.",
+      "searchMinimumLength": "Saisissez au moins deux caractères pour filtrer les modèles.",
+      "incompleteModelOption": "Les spécifications sont incomplètes. Ce modèle ne peut pas encore filtrer les roues."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Paiement par carte"
     },
     "categories": {
-      "wheelset": "Paires de roues",
-      "wheelComponents": "Composants de roues",
+      "wheelset": "Produits phares",
+      "wheelComponents": "Composants et accessoires",
       "tire": "Pneus",
       "spokeRepairKits": "Kits de réparation de rayons",
       "carbonRim": "Jantes en carbone"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Toutes les pages utilisent HTTPS et le chiffrement SSL. Les paiements sont traités de manière sécurisée ; aucune donnée de carte n’est conservée."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Chargement du menu…",
+      "loadFailed": "Impossible de charger le menu. Veuillez réessayer."
+    },
     "searchHint": {
       "title": "Rechercher produits et FAQ",
       "body": "Cliquez pour rechercher des produits, la FAQ et plus encore."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Aucune paire de roues ne correspond encore à ces critères de compatibilité.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Mode de recherche",
+      "questionnaire": "Par critères",
+      "bikeModel": "Par modèle de vélo"
     }
   },
   "wishlistDrawer": {

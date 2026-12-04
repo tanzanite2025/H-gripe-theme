@@ -157,6 +157,15 @@ func wheelsetSpecificationJSONPathExpression(path []string, dialect string) stri
 	return fmt.Sprintf("json_extract(products.wheelset_specification, '$.%s')", strings.Join(path, "."))
 }
 
+func wheelsetSpecificationFilterUsesCaseInsensitiveWheelSizeComparison(slug string) bool {
+	switch slug {
+	case product.WheelsetFilterKeyWheelSize, product.WheelsetFilterKeyFrontWheelSize, product.WheelsetFilterKeyRearWheelSize:
+		return true
+	default:
+		return false
+	}
+}
+
 func wheelsetSpecificationFilterSQLCondition(definition product.WheelsetSpecificationFilterDefinition, values []string, dialect string) (string, []interface{}) {
 	valueConditions := make([]string, 0, len(values))
 	args := []interface{}{product.ProductTypeWheelset}
@@ -168,7 +177,11 @@ func wheelsetSpecificationFilterSQLCondition(definition product.WheelsetSpecific
 	for _, value := range values {
 		pathConditions := make([]string, 0, len(pathExpressions))
 		for _, pathExpression := range pathExpressions {
-			pathConditions = append(pathConditions, pathExpression+" = ?")
+			if wheelsetSpecificationFilterUsesCaseInsensitiveWheelSizeComparison(definition.Slug) {
+				pathConditions = append(pathConditions, "LOWER(TRIM("+pathExpression+")) = LOWER(?)")
+			} else {
+				pathConditions = append(pathConditions, pathExpression+" = ?")
+			}
 			args = append(args, value)
 		}
 		joinOperator := " OR "
@@ -211,6 +224,12 @@ func wheelsetSpecificationFilterValuesFromJSON(rawJSON []byte, definition produc
 			return nil
 		}
 		for _, value := range valuesByPath[1:] {
+			if wheelsetSpecificationFilterUsesCaseInsensitiveWheelSizeComparison(definition.Slug) {
+				if !strings.EqualFold(value, valuesByPath[0]) {
+					return nil
+				}
+				continue
+			}
 			if value != valuesByPath[0] {
 				return nil
 			}

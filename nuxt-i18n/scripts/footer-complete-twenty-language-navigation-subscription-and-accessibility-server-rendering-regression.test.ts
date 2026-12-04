@@ -72,8 +72,8 @@ const compilationServer = await createServer({
             import { ref } from 'vue';
             export const useProductCategories = () => ({
               tree: ref([
-                { name: 'Wheelsets', slug: 'wheelset' },
-                { name: 'Wheel Components', slug: 'wheel-components', children: [
+                { name: 'Flagship Products', slug: 'wheelset' },
+                { name: 'Components & Accessories', slug: 'wheel-components', children: [
                   { name: 'Tires', slug: 'tire' },
                   { name: 'Spoke Repair Kits', slug: 'spoke-repair-kits' },
                   { name: 'Carbon Rim', slug: 'carbon-rim' },

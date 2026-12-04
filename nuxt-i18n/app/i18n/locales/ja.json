@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "フレームの互換性",
-      "fork": "フォークの互換性"
+      "fork": "フォークの互換性",
+      "wheelset": "ホイールセット照合"
     },
     "search": {
       "label": "検索",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "年式未指定",
       "allYears": "全ての年式",
-      "axleInterfaceStandards": "アクスルインターフェース規格"
+      "axleInterfaceStandards": "アクスルインターフェース規格",
+      "wheelSize": "ホイールサイズ"
     },
     "pagination": {
       "label": "互換性の検索結果",
@@ -1114,6 +1116,15 @@
         "other": "その他"
       },
       "hubOverLocknutDimension": "アクスル幅"
+    },
+    "wheelset": {
+      "refineSearch": "該当モデルが多すぎます。ブランド名またはモデル名を追加してください。",
+      "noModelOptions": "一致するフレームとフォークの組み合わせが見つかりません。",
+      "modelLabel": "自転車モデルと年式",
+      "selectModel": "モデルを選択",
+      "scopeNotice": "結果は登録済みの前後ホイールサイズ表記とアクスル規格のみを照合します。ブレーキ、タイヤクリアランスなど他の適合条件は確認しません。",
+      "searchMinimumLength": "モデルを絞り込むには2文字以上入力してください。",
+      "incompleteModelOption": "仕様が未確認のため、このモデルではまだホイールを絞り込めません。"
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "カード払い"
     },
     "categories": {
-      "wheelset": "ホイールセット",
-      "wheelComponents": "ホイール部品",
+      "wheelset": "フラッグシップ製品",
+      "wheelComponents": "コンポーネント＆アクセサリー",
       "tire": "タイヤ",
       "spokeRepairKits": "スポーク修理キット",
       "carbonRim": "カーボンリム"
@@ -1194,6 +1205,10 @@
     "securityNotice": "すべてのページで HTTPS と SSL 暗号化を使用しています。お支払いは安全に処理され、カード情報は保存されません。"
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "メニューを読み込んでいます…",
+      "loadFailed": "メニューを読み込めませんでした。もう一度お試しください。"
+    },
     "searchHint": {
       "title": "製品とFAQを検索",
       "body": "クリックして製品検索、FAQ検索などを開きます。"
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "これらの適合仕様に一致するホイールセットはまだありません。",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "照合方法",
+      "questionnaire": "条件から探す",
+      "bikeModel": "自転車モデルから探す"
     }
   },
   "wishlistDrawer": {

@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "Ladataan valikkoa…",
+    "loadFailed": "Valikkoa ei voitu ladata. Yritä uudelleen."
+  },
   "searchHint": {
     "title": "Hae tuotteita ja UKK:ta",
     "body": "Napsauta hakeaksesi tuotteita, UKK:ta ja muuta."

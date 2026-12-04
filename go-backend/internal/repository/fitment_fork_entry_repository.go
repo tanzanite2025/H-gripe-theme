@@ -85,6 +85,7 @@ AND NOT EXISTS (
                 AND COALESCE(CAST(evidence.applicability_snapshot->>'year_from' AS TEXT), '') = COALESCE(CAST(fitment_fork_entries.year_from AS TEXT), '')
                 AND COALESCE(CAST(evidence.applicability_snapshot->>'year_to' AS TEXT), '') = COALESCE(CAST(fitment_fork_entries.year_to AS TEXT), '')
                 AND COALESCE(evidence.applicability_snapshot->>'market_code', '') = COALESCE(fitment_fork_entries.market_code, '')
+                AND COALESCE(evidence.applicability_snapshot->>'wheel_size', '') = COALESCE(fitment_fork_entries.wheel_size, '')
                 AND evidence.applicability_snapshot->>'standard_code' = standard.standard_code
           ))
       )
@@ -178,6 +179,7 @@ func (r *ForkFitmentEntryRepository) Update(entry *fitmentcatalogdomain.ForkFitm
 			"year_from":       entry.YearFrom,
 			"year_to":         entry.YearTo,
 			"market_code":     entry.MarketCode,
+			"wheel_size":      entry.WheelSize,
 			"notes":           entry.Notes,
 			"is_enabled":      entry.IsEnabled,
 			"sort_order":      entry.SortOrder,

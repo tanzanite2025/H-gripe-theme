@@ -44,6 +44,7 @@ type ForkFitmentEntryInput struct {
 	YearFrom                 *int
 	YearTo                   *int
 	MarketCode               string
+	WheelSize                string
 	Notes                    string
 	IsEnabled                bool
 	SortOrder                int
@@ -217,7 +218,7 @@ func (s *ForkFitmentEntryService) Update(id uint, input ForkFitmentEntryInput) (
 	}
 	if entry.IsEnabled {
 		if forkFitmentClaimScopeChanged(existing, entry) || !axleInterfaceStandardIDSetMatches(existingStandardIDs, standardIDs) {
-			return nil, fmt.Errorf("%w: disable the fork record before changing its identity, year, market, or axle standards", ErrForkFitmentEntryInvalid)
+			return nil, fmt.Errorf("%w: disable the fork record before changing its identity, year, market, wheel size, or axle standards", ErrForkFitmentEntryInvalid)
 		}
 		if s.associationRepo == nil {
 			return nil, fmt.Errorf("%w: axle relationship repository is unavailable", ErrForkFitmentEntryInvalid)
@@ -321,6 +322,7 @@ func forkFitmentEntryFromInput(input ForkFitmentEntryInput) *fitmentcatalogdomai
 		YearFrom:       input.YearFrom,
 		YearTo:         input.YearTo,
 		MarketCode:     input.MarketCode,
+		WheelSize:      input.WheelSize,
 		Notes:          input.Notes,
 		IsEnabled:      input.IsEnabled,
 		SortOrder:      input.SortOrder,
@@ -401,7 +403,8 @@ func forkFitmentClaimScopeChanged(existing, updated *fitmentcatalogdomain.ForkFi
 		existing.YearMode != updated.YearMode ||
 		!reflect.DeepEqual(existing.YearFrom, updated.YearFrom) ||
 		!reflect.DeepEqual(existing.YearTo, updated.YearTo) ||
-		existing.MarketCode != updated.MarketCode
+		existing.MarketCode != updated.MarketCode ||
+		existing.WheelSize != updated.WheelSize
 }
 
 func axleInterfaceStandardIDListFromForkEntry(entry *fitmentcatalogdomain.ForkFitmentEntry) []uint {

@@ -2,6 +2,7 @@ import { useApiRequest } from '~/composables/useApiRequest'
 import type {
   FitmentCatalogEnvelope,
   FitmentCatalogListQuery,
+  BicycleWheelsetFitmentOptionsResponse,
   FitmentFrameEntriesResponse,
   FitmentFrameEntry,
   FitmentForkEntriesResponse,
@@ -33,6 +34,17 @@ const listQueryValues = (query: FitmentCatalogListQuery) => ({
 
 export function useFitmentCatalogApi() {
   const { request } = useApiRequest()
+
+  const fetchBicycleWheelsetOptions = (query: Pick<FitmentCatalogListQuery, 'search' | 'year'>) => {
+    return request<FitmentCatalogEnvelope<BicycleWheelsetFitmentOptionsResponse>>(
+      appendQuery(`${fitmentCatalogPath}/bicycle-wheelset-options`, {
+        search: query.search?.trim(),
+        year: query.year === undefined || query.year === '' ? undefined : query.year,
+      }),
+      {},
+      'Failed to load bicycle wheelset fitment options',
+    )
+  }
 
   const fetchFrameEntries = (query: FitmentCatalogListQuery = {}) => {
     return request<FitmentCatalogEnvelope<FitmentFrameEntriesResponse>>(
@@ -67,6 +79,7 @@ export function useFitmentCatalogApi() {
   }
 
   return {
+    fetchBicycleWheelsetOptions,
     fetchFrameEntries,
     fetchFrameEntry,
     fetchForkEntries,

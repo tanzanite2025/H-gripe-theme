@@ -45,7 +45,22 @@ if ($Stop) {
     $state = Get-Content -LiteralPath $statePath -Raw -Encoding UTF8 | ConvertFrom-Json
     if ($state.repository_directory -ne $repositoryDirectory) { throw 'Backup supervisor belongs to another workspace.' }
     $supervisor = Get-CimInstance Win32_Process -Filter "ProcessId = $($state.supervisor_process_id)" -ErrorAction SilentlyContinue
-    $supervisorIdentityMatches = $supervisor -and $state.supervisor_start_time_utc -and $supervisor.CreationDate.ToUniversalTime().ToString('o') -eq $state.supervisor_start_time_utc
+    $supervisorIdentityMatches = $false
+    if ($supervisor -and $state.supervisor_start_time_utc) {
+      try {
+        $recordedSupervisorStartTime = $state.supervisor_start_time_utc
+        if ($recordedSupervisorStartTime -isnot [DateTime]) {
+          $recordedSupervisorStartTime = [DateTime]::Parse(
+            [string]$recordedSupervisorStartTime,
+            [Globalization.CultureInfo]::InvariantCulture,
+            [Globalization.DateTimeStyles]::RoundtripKind
+          )
+        }
+        $supervisorIdentityMatches = $supervisor.CreationDate.ToUniversalTime().Ticks -eq $recordedSupervisorStartTime.ToUniversalTime().Ticks
+      } catch {
+        $supervisorIdentityMatches = $false
+      }
+    }
     [IO.File]::WriteAllText($stopMarker, 'stop')
     # Stop the supervisor first so it cannot create another API while stopping.
     if ($supervisorIdentityMatches) {

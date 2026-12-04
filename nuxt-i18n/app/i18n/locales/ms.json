@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Keserasian rangka",
-      "fork": "Keserasian fork"
+      "fork": "Keserasian fork",
+      "wheelset": "Padanan wheelset"
     },
     "search": {
       "label": "Cari",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Tahun tidak dinyatakan",
       "allYears": "Semua tahun",
-      "axleInterfaceStandards": "Piawaian antara muka gandar"
+      "axleInterfaceStandards": "Piawaian antara muka gandar",
+      "wheelSize": "Saiz roda"
     },
     "pagination": {
       "label": "Hasil keserasian",
@@ -1114,6 +1116,15 @@
         "other": "Lain-lain"
       },
       "hubOverLocknutDimension": "Jarak gandar"
+    },
+    "wheelset": {
+      "refineSearch": "Terlalu banyak model sepadan. Tambahkan nama jenama atau model.",
+      "noModelOptions": "Pasangan rangka dan fork yang sepadan tidak ditemui.",
+      "modelLabel": "Model basikal dan tahun model",
+      "selectModel": "Pilih model",
+      "scopeNotice": "Hasil hanya memadankan label saiz roda depan dan belakang serta antara muka gandar yang direkodkan. Brek, ruang tayar dan syarat keserasian lain tidak diperiksa.",
+      "searchMinimumLength": "Masukkan sekurang-kurangnya dua aksara untuk menapis model.",
+      "incompleteModelOption": "Spesifikasi belum lengkap, jadi model ini belum boleh menapis wheelset."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Pembayaran kad"
     },
     "categories": {
-      "wheelset": "Set roda",
-      "wheelComponents": "Komponen roda",
+      "wheelset": "Produk Utama",
+      "wheelComponents": "Komponen dan Aksesori",
       "tire": "Tayar",
       "spokeRepairKits": "Kit pembaikan jejari",
       "carbonRim": "Rim karbon"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Semua halaman menggunakan HTTPS dengan penyulitan SSL. Pembayaran diproses dengan selamat; maklumat kad tidak disimpan."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Memuatkan menu…",
+      "loadFailed": "Menu tidak dapat dimuatkan. Sila cuba lagi."
+    },
     "searchHint": {
       "title": "Cari produk dan FAQ",
       "body": "Klik untuk mencari produk, FAQ dan banyak lagi."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Belum ada set roda yang sepadan dengan spesifikasi keserasian ini.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Kaedah padanan",
+      "questionnaire": "Mengikut keperluan",
+      "bikeModel": "Mengikut model basikal"
     }
   },
   "wishlistDrawer": {

@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "프레임 호환성",
-      "fork": "포크 호환성"
+      "fork": "포크 호환성",
+      "wheelset": "휠셋 매칭"
     },
     "search": {
       "label": "검색",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "연식 미지정",
       "allYears": "전체 연식",
-      "axleInterfaceStandards": "액슬 인터페이스 표준"
+      "axleInterfaceStandards": "액슬 인터페이스 표준",
+      "wheelSize": "휠 사이즈"
     },
     "pagination": {
       "label": "호환성 검색 결과",
@@ -1114,6 +1116,15 @@
         "other": "기타"
       },
       "hubOverLocknutDimension": "액슬 간격"
+    },
+    "wheelset": {
+      "refineSearch": "일치하는 모델이 너무 많습니다. 브랜드명이나 모델명을 더 입력하세요.",
+      "noModelOptions": "일치하는 프레임과 포크 조합을 찾지 못했습니다.",
+      "modelLabel": "자전거 모델 및 연식",
+      "selectModel": "모델 선택",
+      "scopeNotice": "결과는 기록된 앞뒤 휠 사이즈 표기와 액슬 인터페이스만 비교합니다. 브레이크, 타이어 간격 및 기타 호환 조건은 확인하지 않습니다.",
+      "searchMinimumLength": "모델을 필터링하려면 두 글자 이상 입력하세요.",
+      "incompleteModelOption": "사양이 완성되지 않아 이 모델로는 아직 휠셋을 필터링할 수 없습니다."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "카드 결제"
     },
     "categories": {
-      "wheelset": "휠셋",
-      "wheelComponents": "휠 부품",
+      "wheelset": "플래그십 제품",
+      "wheelComponents": "부품 및 액세서리",
       "tire": "타이어",
       "spokeRepairKits": "스포크 수리 키트",
       "carbonRim": "카본 림"
@@ -1194,6 +1205,10 @@
     "securityNotice": "모든 페이지는 HTTPS 및 SSL 암호화를 사용합니다. 결제는 안전하게 처리되며 카드 정보는 저장되지 않습니다."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "메뉴 로드 중…",
+      "loadFailed": "메뉴를 불러오지 못했습니다. 다시 시도해 주세요."
+    },
     "searchHint": {
       "title": "제품 및 FAQ 검색",
       "body": "클릭하여 제품 검색, FAQ 검색 등을 엽니다."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "이 호환 사양에 맞는 휠셋이 아직 없습니다.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "검색 방식",
+      "questionnaire": "조건으로 찾기",
+      "bikeModel": "자전거 모델로 찾기"
     }
   },
   "wishlistDrawer": {

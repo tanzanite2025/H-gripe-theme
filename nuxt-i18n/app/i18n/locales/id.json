@@ -1065,7 +1065,8 @@
     },
     "tabs": {
       "frame": "Kompatibilitas frame",
-      "fork": "Kompatibilitas fork"
+      "fork": "Kompatibilitas fork",
+      "wheelset": "Pencocokan wheelset"
     },
     "search": {
       "label": "Cari",
@@ -1091,7 +1092,8 @@
       "dateUnavailable": "Not provided",
       "unknownYear": "Tahun tidak ditentukan",
       "allYears": "Semua tahun",
-      "axleInterfaceStandards": "Standar antarmuka as roda"
+      "axleInterfaceStandards": "Standar antarmuka as roda",
+      "wheelSize": "Ukuran roda"
     },
     "pagination": {
       "label": "Hasil kompatibilitas",
@@ -1114,6 +1116,15 @@
         "other": "Lainnya"
       },
       "hubOverLocknutDimension": "Jarak as"
+    },
+    "wheelset": {
+      "refineSearch": "Terlalu banyak model yang cocok. Tambahkan nama merek atau model.",
+      "noModelOptions": "Pasangan rangka dan garpu yang cocok tidak ditemukan.",
+      "modelLabel": "Model sepeda dan tahun model",
+      "selectModel": "Pilih model",
+      "scopeNotice": "Hasil hanya mencocokkan label ukuran roda depan dan belakang serta antarmuka as yang tercatat. Rem, jarak bebas ban, dan persyaratan kompatibilitas lain tidak diperiksa.",
+      "searchMinimumLength": "Masukkan sedikitnya dua karakter untuk menyaring model.",
+      "incompleteModelOption": "Spesifikasi belum lengkap, jadi model ini belum dapat menyaring wheelset."
     }
   },
   "footer": {
@@ -1185,8 +1196,8 @@
       "cardPayment": "Pembayaran kartu"
     },
     "categories": {
-      "wheelset": "Set roda",
-      "wheelComponents": "Komponen roda",
+      "wheelset": "Produk Unggulan",
+      "wheelComponents": "Komponen dan Aksesori",
       "tire": "Ban",
       "spokeRepairKits": "Kit perbaikan jari-jari",
       "carbonRim": "Pelek karbon"
@@ -1194,6 +1205,10 @@
     "securityNotice": "Semua halaman menggunakan HTTPS dengan enkripsi SSL. Pembayaran diproses dengan aman; data kartu tidak disimpan."
   },
   "header": {
+    "primaryNavigation": {
+      "loading": "Memuat menu…",
+      "loadFailed": "Menu tidak dapat dimuat. Silakan coba lagi."
+    },
     "searchHint": {
       "title": "Cari produk dan FAQ",
       "body": "Klik untuk mencari produk, FAQ, dan lainnya."
@@ -2071,7 +2086,7 @@
     "results": {
       "title": "Wheelset products",
       "loading": "Matching wheelsets...",
-      "empty": "No wheelsets match these answers yet.",
+      "empty": "Belum ada set roda yang cocok dengan spesifikasi kompatibilitas ini.",
       "unavailable": "Matching products are temporarily unavailable. Please try again.",
       "pagination": "Wheelset product result pages",
       "previousPage": "Previous page",
@@ -2080,6 +2095,11 @@
     "questionPagination": {
       "label": "Question cards",
       "goToQuestion": "Show question"
+    },
+    "modes": {
+      "label": "Metode pencocokan",
+      "questionnaire": "Berdasarkan kebutuhan",
+      "bikeModel": "Berdasarkan model sepeda"
     }
   },
   "wishlistDrawer": {

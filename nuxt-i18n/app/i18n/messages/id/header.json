@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "Memuat menu…",
+    "loadFailed": "Menu tidak dapat dimuat. Silakan coba lagi."
+  },
   "searchHint": {
     "title": "Cari produk dan FAQ",
     "body": "Klik untuk mencari produk, FAQ, dan lainnya."

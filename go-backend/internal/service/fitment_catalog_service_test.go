@@ -157,6 +157,38 @@ func TestForkFitmentEntryServicePersistsFrontAxleStandards(t *testing.T) {
 	require.True(t, enabledFork.IsEnabled)
 }
 
+func TestFrameAndForkFitmentServicesPersistWheelSizeForPublicReadback(t *testing.T) {
+	database := newFitmentCatalogServiceTestDB(t)
+	frameService, forkService, _ := newFitmentCatalogServicesForTest(database)
+
+	frame, err := frameService.Create(FrameFitmentEntryInput{
+		BrandName: "Example", ModelName: "Road X", YearMode: fitmentcatalogdomain.YearModeAll,
+	})
+	require.NoError(t, err)
+	fork, err := forkService.Create(ForkFitmentEntryInput{
+		BrandName: "Example", ModelName: "Road X", YearMode: fitmentcatalogdomain.YearModeAll,
+	})
+	require.NoError(t, err)
+
+	_, err = frameService.Update(frame.ID, FrameFitmentEntryInput{
+		BrandName: "Example", ModelName: "Road X", YearMode: fitmentcatalogdomain.YearModeAll,
+		WheelSize: "700C",
+	})
+	require.NoError(t, err)
+	_, err = forkService.Update(fork.ID, ForkFitmentEntryInput{
+		BrandName: "Example", ModelName: "Road X", YearMode: fitmentcatalogdomain.YearModeAll,
+		WheelSize: "700C",
+	})
+	require.NoError(t, err)
+
+	reloadedFrame, err := frameService.Get(frame.ID)
+	require.NoError(t, err)
+	require.Equal(t, "700C", reloadedFrame.WheelSize)
+	reloadedFork, err := forkService.Get(fork.ID)
+	require.NoError(t, err)
+	require.Equal(t, "700C", reloadedFork.WheelSize)
+}
+
 func TestFrameSourceCannotBeVerifiedAfterItsRecordedModelScopeChanges(t *testing.T) {
 	database := newFitmentCatalogServiceTestDB(t)
 	frameService, _, standardService := newFitmentCatalogServicesForTest(database)

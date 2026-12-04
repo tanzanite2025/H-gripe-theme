@@ -1,4 +1,8 @@
 {
+  "primaryNavigation": {
+    "loading": "Läser in menyn…",
+    "loadFailed": "Menyn kunde inte läsas in. Försök igen."
+  },
   "searchHint": {
     "title": "Sök produkter och FAQ",
     "body": "Klicka för att söka produkter, FAQ och mer."

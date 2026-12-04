@@ -204,13 +204,13 @@ assert.deepEqual(
 
 assert.deepEqual(
   createFooterShopLinksFromProductCategories([
-    { name: 'Wheelsets', slug: 'wheelset' },
+    { name: 'Flagship Products', slug: 'wheelset' },
     { name: 'Carbon Rim', slug: 'carbon-rim' },
     { name: 'Custom aero wheels', slug: 'wheelset' },
     { name: 'Roues artisanales', slug: 'wheelset' },
   ]),
   [
-    { labelKey: 'footer.categories.wheelset', fallback: 'Wheelsets', to: '/shop/wheelset' },
+    { labelKey: 'footer.categories.wheelset', fallback: 'Flagship Products', to: '/shop/wheelset' },
     { labelKey: 'footer.categories.carbonRim', fallback: 'Carbon Rim', to: '/shop/carbon-rim' },
     { fallback: 'Custom aero wheels', to: '/shop/wheelset' },
     { fallback: 'Roues artisanales', to: '/shop/wheelset' },

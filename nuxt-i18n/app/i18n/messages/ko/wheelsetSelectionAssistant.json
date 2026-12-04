@@ -24,7 +24,7 @@
   "results": {
     "title": "Wheelset products",
     "loading": "Matching wheelsets...",
-    "empty": "No wheelsets match these answers yet.",
+    "empty": "이 호환 사양에 맞는 휠셋이 아직 없습니다.",
     "unavailable": "Matching products are temporarily unavailable. Please try again.",
     "pagination": "Wheelset product result pages",
     "previousPage": "Previous page",
@@ -33,5 +33,10 @@
   "questionPagination": {
     "label": "Question cards",
     "goToQuestion": "Show question"
+  },
+  "modes": {
+    "label": "검색 방식",
+    "questionnaire": "조건으로 찾기",
+    "bikeModel": "자전거 모델로 찾기"
   }
 }
