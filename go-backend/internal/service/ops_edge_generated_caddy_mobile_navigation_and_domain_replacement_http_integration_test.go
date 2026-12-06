@@ -92,21 +92,7 @@ func TestGeneratedCaddyPreservesMobileNavigationAndPostBodiesAcrossDomainReplace
 			}
 			t.Cleanup(transport.CloseIdleConnections)
 			client := &http.Client{Transport: transport, Timeout: 2 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-			ready := false
-			for deadline := time.Now().Add(10 * time.Second); time.Now().Before(deadline); {
-				response, err := client.Do(newCaddyEdgeIntegrationRequest(t, http.MethodGet, "https://shop."+domainSuffix+"/", nil))
-				if err == nil {
-					_ = response.Body.Close()
-					if response.StatusCode == http.StatusOK {
-						ready = true
-						break
-					}
-				}
-				time.Sleep(50 * time.Millisecond)
-			}
-			if !ready {
-				t.Fatal("generated gateway did not become ready on isolated HTTP/TLS ports")
-			}
+			waitForGeneratedCaddyGatewayRouteCertificates(t, client, generated.Domains)
 
 			requestURI := "/zh_cn/tools/a%2Fb?size=700&return=https%3A%2F%2Fexample.com%2Fa"
 			clickingUserAgents := []string{
@@ -220,6 +206,26 @@ func TestGeneratedCaddyPreservesMobileNavigationAndPostBodiesAcrossDomainReplace
 				t.Fatalf("unknown host entered a configured domain route: %q", location)
 			}
 		})
+	}
+}
+
+// Caddy issues its internal certificate for each host asynchronously. The
+// canonical host can be ready before an alias, admin, or redirect host.
+func waitForGeneratedCaddyGatewayRouteCertificates(t *testing.T, client *http.Client, domains []ops.EdgeDomainRoute) {
+	t.Helper()
+	deadline := time.Now().Add(10 * time.Second)
+	for _, route := range domains {
+		for {
+			response, err := client.Do(newCaddyEdgeIntegrationRequest(t, http.MethodGet, "https://"+route.Domain+"/", nil))
+			if err == nil {
+				_ = response.Body.Close()
+				break
+			}
+			if !time.Now().Before(deadline) {
+				t.Fatalf("generated gateway TLS did not become ready for %s: %v", route.Domain, err)
+			}
+			time.Sleep(50 * time.Millisecond)
+		}
 	}
 }
 
