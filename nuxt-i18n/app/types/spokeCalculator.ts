@@ -15,6 +15,7 @@ export interface SpokeCalculatorTopologySummary {
   holeCount: number
   cross: number
   distribution: SpokeCalculatorTopologyDistribution
+  spokeHeadStyle: SpokeHeadType
   displayLayout: string
   sideACount: number
   sideBCount: number

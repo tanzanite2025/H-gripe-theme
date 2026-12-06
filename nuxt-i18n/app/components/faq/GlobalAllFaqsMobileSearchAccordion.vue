@@ -144,7 +144,7 @@ const answerId = (itemId: string) => (
 .global-all-faqs-mobile-search-accordion__answer {
   padding: 0.25rem 0.7rem 0.8rem;
   color: var(--tz-text-secondary);
-  font-size: 0.73rem;
+  font-size: 14px;
   line-height: 1.65;
 }
 </style>

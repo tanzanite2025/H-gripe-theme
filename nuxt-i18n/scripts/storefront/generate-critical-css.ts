@@ -11,6 +11,7 @@ import { basename, dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { gzipSync } from 'node:zlib'
 import { parse } from 'parse5'
+import postcss, { type Container } from 'postcss'
 import { resolvePreviewPort } from './preview-port.js'
 
 interface ParsedHtmlNode {
@@ -27,6 +28,20 @@ interface CriticalInventory {
   classes: Set<string>
   ids: Set<string>
   tags: Set<string>
+}
+
+interface CriticalCssTarget {
+  path: string
+  cssFilename: string
+  manifestFilename: string
+  expectedHtmlMarkers: string[]
+  requiredCriticalClasses: string[]
+  requiredGlobalCriticalClasses: string[]
+  rootOnlyClasses: Set<string>
+  subtreeRootClasses: Set<string>
+  includeEveryRenderedStylesheet: boolean
+  usePostcssRuleExtraction: boolean
+  maximumGzipBytes: number
 }
 
 interface CssRule {
@@ -49,10 +64,7 @@ const publicNuxtDirectory = resolve(projectRoot, '.output/public/_nuxt')
 const serverEntry = resolve(projectRoot, '.output/server/index.mjs')
 const serverLauncher = resolve(projectRoot, 'scripts/storefront/run-production-server.mjs')
 const outputDirectory = resolve(projectRoot, '.output/server/critical-css')
-const outputCssPath = resolve(outputDirectory, 'home-entry.css')
-const outputManifestPath = resolve(outputDirectory, 'manifest.json')
 const port = await resolvePreviewPort(process.env.CRITICAL_CSS_GENERATE_PORT, 4023)
-const targetPath = process.env.CRITICAL_CSS_TARGET_PATH || '/'
 const origin = `http://127.0.0.1:${port}`
 const maxCriticalCssGzipBytes = Number.parseInt(
   process.env.CRITICAL_CSS_MAX_GZIP_BYTES || String(16 * 1024),
@@ -87,6 +99,65 @@ const subtreeRootClasses = new Set([
   'home-hero',
   'site-header-root',
 ])
+const homepageCriticalCssTarget: CriticalCssTarget = {
+  path: process.env.CRITICAL_CSS_TARGET_PATH || '/',
+  cssFilename: 'home-entry.css',
+  manifestFilename: 'manifest.json',
+  expectedHtmlMarkers: ['home-hero', 'site-header-root'],
+  requiredCriticalClasses,
+  requiredGlobalCriticalClasses,
+  rootOnlyClasses,
+  subtreeRootClasses,
+  includeEveryRenderedStylesheet: false,
+  usePostcssRuleExtraction: false,
+  maximumGzipBytes: maxCriticalCssGzipBytes,
+}
+
+const buyerGuideCriticalCssTarget: CriticalCssTarget = {
+  path: '/guides/wheelset-buyers',
+  cssFilename: 'wheelset-buyers-critical.css',
+  manifestFilename: 'wheelset-buyers-manifest.json',
+  expectedHtmlMarkers: [
+    'site-header-root',
+    'guide-category-child-route-navigation-cards',
+  ],
+  requiredCriticalClasses: [
+    'tz-light-theme',
+    'tz-text-primary',
+    'tz-text-secondary',
+    'site-header-layout-spacer',
+    'page-content-shell',
+    'guide-category-child-route-navigation-cards',
+    'dock-bar',
+    'cookie-banner',
+  ],
+  requiredGlobalCriticalClasses: [
+    'site-header-layout-spacer',
+    'page-content-shell',
+  ],
+  rootOnlyClasses: new Set([
+    'layout',
+    'layout-main',
+    'page-content-shell',
+    'site-header-layout-spacer',
+    'tz-light-theme',
+    'tz-text-primary',
+  ]),
+  subtreeRootClasses: new Set([
+    'site-header-root',
+    'guide-category-child-route-navigation-cards',
+    'dock-bar',
+    'cookie-banner',
+    'storefront-chat-entry-handle',
+    'page-faq-slot',
+  ]),
+  includeEveryRenderedStylesheet: true,
+  usePostcssRuleExtraction: true,
+  maximumGzipBytes: Number.parseInt(
+    process.env.BUYER_GUIDE_CRITICAL_CSS_MAX_GZIP_BYTES || String(20 * 1024),
+    10,
+  ),
+}
 
 const timeout = (ms: number): Promise<void> => new Promise(resolveTimeout => setTimeout(resolveTimeout, ms))
 const previewReadyAttempts = 240
@@ -131,10 +202,13 @@ const addSubtreeToInventory = (node: ParsedHtmlNode, inventory: CriticalInventor
   }
 }
 
-const collectCriticalInventory = (html: string): CriticalInventory => {
+const collectCriticalInventory = (
+  html: string,
+  target: CriticalCssTarget,
+): CriticalInventory => {
   const document = parse(html) as unknown as ParsedHtmlNode
   const inventory: CriticalInventory = {
-    classes: new Set(requiredCriticalClasses),
+    classes: new Set(target.requiredCriticalClasses),
     ids: new Set(),
     tags: new Set(['html', 'body']),
   }
@@ -143,11 +217,15 @@ const collectCriticalInventory = (html: string): CriticalInventory => {
     const classes = classList(node)
     const tagName = String(node.tagName || '').toLowerCase()
 
-    if (tagName === 'html' || tagName === 'body' || classes.some(className => rootOnlyClasses.has(className))) {
+    if (
+      tagName === 'html' ||
+      tagName === 'body' ||
+      classes.some(className => target.rootOnlyClasses.has(className))
+    ) {
       addNodeToInventory(node, inventory)
     }
 
-    if (classes.some(className => subtreeRootClasses.has(className))) {
+    if (classes.some(className => target.subtreeRootClasses.has(className))) {
       addSubtreeToInventory(node, inventory)
       return
     }
@@ -161,7 +239,7 @@ const collectCriticalInventory = (html: string): CriticalInventory => {
   return inventory
 }
 
-const waitForReady = async (): Promise<void> => {
+const waitForReady = async (targetPath: string): Promise<void> => {
   for (let attempt = 0; attempt < previewReadyAttempts; attempt += 1) {
     try {
       const response = await fetch(`${origin}${targetPath}`)
@@ -175,7 +253,7 @@ const waitForReady = async (): Promise<void> => {
   throw new Error(`Nuxt preview did not become ready on ${origin} after ${previewReadyAttempts * 250}ms`)
 }
 
-const fetchHomepageHtml = async (): Promise<string> => {
+const fetchCriticalCssTargetHtml = async (target: CriticalCssTarget): Promise<string> => {
   requiredFile(serverEntry)
   requiredFile(serverLauncher)
 
@@ -188,6 +266,7 @@ const fetchHomepageHtml = async (): Promise<string> => {
       PORT: String(port),
       NITRO_PORT: String(port),
       NUXT_HTML_CACHE_ENABLED: 'false',
+      NUXT_CRITICAL_CSS_DISABLED: 'true',
     },
     stdio: ['ignore', 'pipe', 'pipe'],
     windowsHide: true,
@@ -201,21 +280,22 @@ const fetchHomepageHtml = async (): Promise<string> => {
   child.stdout.on('data', capture)
   child.stderr.on('data', capture)
 
-  let homepageHtml = ''
+  let targetHtml = ''
 
   try {
-    await waitForReady()
-    const response = await fetch(`${origin}${targetPath}`)
+    await waitForReady(target.path)
+    const response = await fetch(`${origin}${target.path}`)
     const html = await response.text()
 
     if (response.status !== 200) {
-      fail(`${targetPath} returned HTTP ${response.status}`)
+      fail(`${target.path} returned HTTP ${response.status}`)
     }
-    if (!html.includes('home-hero') || !html.includes('site-header-root')) {
-      fail(`${targetPath} does not look like the storefront homepage`)
+    const missingMarkers = target.expectedHtmlMarkers.filter(marker => !html.includes(marker))
+    if (missingMarkers.length > 0) {
+      fail(`${target.path} is missing expected SSR markers: ${missingMarkers.join(', ')}`)
     }
 
-    homepageHtml = html
+    targetHtml = html
   } catch (error: unknown) {
     if (logs.length > 0) {
       console.error('[critical-css-generate] Recent server output:')
@@ -229,8 +309,8 @@ const fetchHomepageHtml = async (): Promise<string> => {
     }, 1000).unref()
   }
 
-  if (!homepageHtml) fail('Unable to fetch homepage HTML')
-  return homepageHtml
+  if (!targetHtml) fail(`Unable to fetch critical CSS target HTML for ${target.path}`)
+  return targetHtml
 }
 
 const findEntryCssAsset = (): { name: string; path: string } => {
@@ -255,6 +335,38 @@ const findEntryCssAsset = (): { name: string; path: string } => {
     name: candidates[0]!.name,
     path: candidates[0]!.path,
   }
+}
+
+const findRenderedNuxtStylesheetAssets = (html: string): Array<{ href: string; name: string; path: string }> => {
+  if (!existsSync(publicNuxtDirectory)) {
+    fail(`Missing ${publicNuxtDirectory}. Run npm run build first.`)
+  }
+
+  const htmlWithoutNoscript = html.replace(/<noscript\b[^>]*>[\s\S]*?<\/noscript>/gi, '')
+  const linkTags = htmlWithoutNoscript.match(/<link\b[^>]*>/gi) || []
+  const hrefs = linkTags
+    .filter(tag => /\brel=(['"])stylesheet\1/i.test(tag))
+    .map(tag => tag.match(/\bhref=(['"])(.*?)\1/i)?.[2] || '')
+    .filter(href => href.startsWith('/_nuxt/') && /\.css(?:[?#]|$)/i.test(href))
+  const uniqueHrefs = [...new Set(hrefs)]
+
+  if (uniqueHrefs.length === 0) {
+    fail('Unable to find rendered Nuxt CSS stylesheets for the buyer guide route')
+  }
+
+  return uniqueHrefs.map((href) => {
+    const pathname = new URL(href, origin).pathname
+    const stylesheetPath = resolve(publicNuxtDirectory, basename(pathname))
+    if (!existsSync(stylesheetPath)) {
+      fail(`Missing critical stylesheet asset: ${href}`)
+    }
+
+    return {
+      href,
+      name: basename(stylesheetPath),
+      path: stylesheetPath,
+    }
+  })
 }
 
 const stripCssComments = (css: string): string => css.replace(/\/\*[\s\S]*?\*\//g, '')
@@ -523,8 +635,81 @@ const extractCriticalCss = (
   }
 }
 
-const assertRequiredCriticalSelectors = (criticalCss: string): void => {
-  const missing = requiredGlobalCriticalClasses.filter((className) => {
+const extractCriticalCssWithPostcss = (
+  css: string,
+  inventory: CriticalInventory,
+): { css: string; stats: ExtractionStats } => {
+  const root = postcss.parse(stripCssComments(css), { from: undefined })
+  const fontFaceRules: string[] = []
+  const keyframes = new Map<string, string>()
+  const stats: ExtractionStats = {
+    fontFaceRules: 0,
+    baseRules: 0,
+    matchedRules: 0,
+    keyframeRules: 0,
+    wrapperRules: 0,
+  }
+
+  root.walkAtRules((rule) => {
+    if (rule.name.toLowerCase() === 'font-face') {
+      fontFaceRules.push(rule.toString())
+      stats.fontFaceRules += 1
+    } else if (/^(?:-\w+-)?keyframes$/i.test(rule.name)) {
+      keyframes.set(keyframeName(`@${rule.name} ${rule.params}`), rule.toString())
+    }
+  })
+
+  const extractFromContainer = (container: Container): string => {
+    const parts: string[] = []
+
+    for (const node of container.nodes || []) {
+      if (node.type === 'rule') {
+        const keepReason = shouldKeepStyleRule(node.selector, inventory)
+        if (keepReason === 'base') {
+          stats.baseRules += 1
+          parts.push(node.toString())
+        } else if (keepReason === 'matched') {
+          stats.matchedRules += 1
+          parts.push(node.toString())
+        }
+        continue
+      }
+
+      if (node.type !== 'atrule') continue
+      const atRuleName = node.name.toLowerCase()
+      if (atRuleName === 'font-face' || /^(?:-\w+-)?keyframes$/i.test(atRuleName)) continue
+      if (!/^(media|supports|container|layer)$/.test(atRuleName)) continue
+
+      const nestedCss = extractFromContainer(node)
+      if (!nestedCss) continue
+
+      stats.wrapperRules += 1
+      parts.push(`@${node.name}${node.params ? ` ${node.params}` : ''}{${nestedCss}}`)
+    }
+
+    return parts.join('')
+  }
+
+  let extractedCss = fontFaceRules.join('') + extractFromContainer(root)
+  for (const name of collectAnimationNames(extractedCss)) {
+    const keyframe = keyframes.get(name)
+    if (!keyframe) continue
+
+    stats.keyframeRules += 1
+    extractedCss += keyframe
+  }
+
+  return {
+    css: extractedCss,
+    stats,
+  }
+}
+
+const assertRequiredCriticalSelectors = (
+  criticalCss: string,
+  requiredClasses: string[],
+): void => {
+  const missing = requiredClasses.filter((className) => {
     const escapedClassFragment = className
       .replace(/\\/g, '\\\\')
       .replace(/([!"#$%&'()*+,./:;<=>?@[\\\]^`{|}~])/g, '\\$1')
@@ -539,45 +724,58 @@ const assertRequiredCriticalSelectors = (criticalCss: string): void => {
   }
 }
 
-const html = await fetchHomepageHtml()
-const entryCssAsset = findEntryCssAsset()
-const sourceCss = readFileSync(entryCssAsset.path, 'utf8')
-const inventory = collectCriticalInventory(html)
-const extracted = extractCriticalCss(sourceCss, inventory)
-const criticalCssGzipBytes = gzipSync(extracted.css).byteLength
+const generateCriticalCssForTarget = async (target: CriticalCssTarget): Promise<void> => {
+  const html = await fetchCriticalCssTargetHtml(target)
+  const stylesheetAssets = target.includeEveryRenderedStylesheet
+    ? findRenderedNuxtStylesheetAssets(html)
+    : [findEntryCssAsset()]
+  const sourceCss = stylesheetAssets
+    .map(asset => readFileSync(asset.path, 'utf8'))
+    .join('\n')
+  const inventory = collectCriticalInventory(html, target)
+  const extracted = target.usePostcssRuleExtraction
+    ? extractCriticalCssWithPostcss(sourceCss, inventory)
+    : extractCriticalCss(sourceCss, inventory)
+  const criticalCssGzipBytes = gzipSync(extracted.css).byteLength
 
-if (!extracted.css.trim()) {
-  fail('Critical CSS extraction produced an empty stylesheet')
-}
+  if (!extracted.css.trim()) {
+    fail(`Critical CSS extraction produced an empty stylesheet for ${target.path}`)
+  }
 
-assertRequiredCriticalSelectors(extracted.css)
+  assertRequiredCriticalSelectors(extracted.css, target.requiredGlobalCriticalClasses)
 
-if (criticalCssGzipBytes > maxCriticalCssGzipBytes) {
-  fail(
-    `Critical CSS is ${(criticalCssGzipBytes / 1024).toFixed(2)} KiB gzip; `
-    + `budget is ${(maxCriticalCssGzipBytes / 1024).toFixed(0)} KiB gzip`,
+  if (criticalCssGzipBytes > target.maximumGzipBytes) {
+    fail(
+      `Critical CSS for ${target.path} is ${(criticalCssGzipBytes / 1024).toFixed(2)} KiB gzip; `
+      + `budget is ${(target.maximumGzipBytes / 1024).toFixed(0)} KiB gzip`,
+    )
+  }
+
+  mkdirSync(outputDirectory, { recursive: true })
+  const outputCssPath = resolve(outputDirectory, target.cssFilename)
+  const outputManifestPath = resolve(outputDirectory, target.manifestFilename)
+  writeFileSync(outputCssPath, extracted.css)
+  writeFileSync(outputManifestPath, `${JSON.stringify({
+    sources: stylesheetAssets.map(asset => `/_nuxt/${asset.name}`),
+    output: target.cssFilename,
+    targetPath: target.path,
+    generatedAt: new Date().toISOString(),
+    bytes: Buffer.byteLength(extracted.css, 'utf8'),
+    gzipBytes: criticalCssGzipBytes,
+    inventory: {
+      classes: inventory.classes.size,
+      ids: inventory.ids.size,
+      tags: inventory.tags.size,
+    },
+    rules: extracted.stats,
+  }, null, 2)}\n`)
+
+  console.log(
+    `[critical-css-generate] OK: ${target.path} -> ${target.cssFilename} `
+    + `${(criticalCssGzipBytes / 1024).toFixed(2)} KiB gzip `
+    + `(${Buffer.byteLength(extracted.css, 'utf8')} bytes)`,
   )
 }
 
-mkdirSync(outputDirectory, { recursive: true })
-writeFileSync(outputCssPath, extracted.css)
-writeFileSync(outputManifestPath, `${JSON.stringify({
-  source: `/_nuxt/${basename(entryCssAsset.name)}`,
-  output: 'home-entry.css',
-  targetPath,
-  generatedAt: new Date().toISOString(),
-  bytes: Buffer.byteLength(extracted.css, 'utf8'),
-  gzipBytes: criticalCssGzipBytes,
-  inventory: {
-    classes: inventory.classes.size,
-    ids: inventory.ids.size,
-    tags: inventory.tags.size,
-  },
-  rules: extracted.stats,
-}, null, 2)}\n`)
-
-console.log(
-  `[critical-css-generate] OK: ${basename(entryCssAsset.path)} -> `
-  + `${(criticalCssGzipBytes / 1024).toFixed(2)} KiB gzip `
-  + `(${Buffer.byteLength(extracted.css, 'utf8')} bytes)`,
-)
+await generateCriticalCssForTarget(homepageCriticalCssTarget)
+await generateCriticalCssForTarget(buyerGuideCriticalCssTarget)

@@ -109,6 +109,7 @@ func AutoMigrate(db *gorm.DB, serverMode string) error {
 		&notification.EmailDeliveryRecord{},
 		&ops.DomainBinding{},
 		&ops.Connector{},
+		&ops.GitHubRepositoryBinding{},
 		&ops.VPSBinding{},
 		&ops.ProjectBinding{},
 		&ops.NetworkRule{},
@@ -257,11 +258,32 @@ func AutoMigrate(db *gorm.DB, serverMode string) error {
 	if err != nil {
 		return err
 	}
+	if err := migrateGitHubRepositoryBindingProjectColumn(db); err != nil {
+		return err
+	}
 	if err := migrateVisitorRiskFactIndexes(db); err != nil {
 		return err
 	}
 	if err := SeedDefaultSettings(db); err != nil {
 		return err
+	}
+	return nil
+}
+
+func migrateGitHubRepositoryBindingProjectColumn(db *gorm.DB) error {
+	model := &ops.GitHubRepositoryBinding{}
+	if db == nil || !db.Migrator().HasTable(model) {
+		return nil
+	}
+	if db.Migrator().HasIndex(model, "idx_ops_github_repository_binding_project") {
+		if err := db.Migrator().DropIndex(model, "idx_ops_github_repository_binding_project"); err != nil {
+			return fmt.Errorf("drop legacy GitHub project binding index: %w", err)
+		}
+	}
+	if db.Migrator().HasColumn(model, "project_id") {
+		if err := db.Migrator().DropColumn(model, "project_id"); err != nil {
+			return fmt.Errorf("drop legacy GitHub project reference: %w", err)
+		}
 	}
 	return nil
 }

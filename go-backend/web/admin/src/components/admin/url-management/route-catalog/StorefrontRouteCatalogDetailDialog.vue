@@ -5,7 +5,7 @@
  <div class="flex min-w-0 items-start justify-between gap-3 pr-8">
  <div class="min-w-0">
  <DialogTitle class="truncate">{{ selectedEntry?.title || 'URL 详情'}}</DialogTitle>
- <DialogDescription class="mt-1 truncate font-mono text-[10px]">
+ <DialogDescription class="mt-1 truncate font-mono text-[14px]">
               {{ selectedEntry?.path || '正在读取 URL 详情' }}
             </DialogDescription>
           </div>
@@ -25,7 +25,7 @@
             :href="storefrontHref(selectedEntry.path)"
             target="_blank"
             rel="noreferrer"
- class="min-w-0 truncate font-mono text-xs text-primary hover:underline"
+ class="min-w-0 truncate font-mono text-[14px] text-primary hover:underline"
           >
             {{ storefrontHref(selectedEntry.path) }}
           </a>
@@ -52,59 +52,59 @@
               {{ checkingSelected ? '检查中' : '检查此 URL' }}
             </Button>
           </div>
-          <p v-if="selectedEntry.entry_status === 'stale'" class="mt-2 text-xs text-amber-700">
+          <p v-if="selectedEntry.entry_status === 'stale'" class="mt-2 text-[14px] text-amber-700">
             这是历史失效路径，已不在最新路由清单中，不参与当前路由检查；请在问题队列中选择恢复、建立跳转或正式退役。
           </p>
         </div>
 
  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
  <div class="rounded-xl bg-muted/30 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">来源 / 语言</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">来源 / 语言</p>
  <p class="mt-1 text-sm font-bold">{{ sourceLabel(selectedEntry.source_type) }} · {{ selectedEntry.locale }}</p>
- <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">{{ selectedEntry.source_key || '无来源键'}}</p>
+ <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ selectedEntry.source_key || '无来源键'}}</p>
           </div>
  <div class="rounded-xl bg-muted/30 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">全局搜索</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">全局搜索</p>
  <p class="mt-1 text-sm font-bold">{{ selectedEntry.is_searchable ? '允许进入搜索': '不进入搜索'}}</p>
- <p class="mt-1 text-[10px] text-muted-foreground">{{ selectedEntry.is_indexable ? '允许索引': '不允许索引'}}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ selectedEntry.is_indexable ? '允许索引': '不允许索引'}}</p>
           </div>
  <div class="rounded-xl bg-muted/30 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">最近 HTTP</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">最近 HTTP</p>
  <p class="mt-1 text-sm font-bold">{{ checkLabel(selectedEntry.last_check_status, selectedEntry.last_http_status) }}</p>
- <p class="mt-1 text-[10px] text-muted-foreground">
+ <p class="mt-1 text-[14px] text-muted-foreground">
               {{ selectedEntry.last_response_ms ? `${selectedEntry.last_response_ms} ms` : '暂无响应耗时' }}
               <span v-if="selectedEntry.last_redirect_count"> · {{ selectedEntry.last_redirect_count }} 次跳转</span>
             </p>
           </div>
  <div class="rounded-xl bg-muted/30 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">最近检查</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">最近检查</p>
  <p class="mt-1 text-sm font-bold">{{ formatRouteCatalogDate(selectedEntry.last_checked_at) }}</p>
- <p class="mt-1 text-[10px] text-muted-foreground">{{ selectedEntry.last_check_error || '无错误信息'}}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ selectedEntry.last_check_error || '无错误信息'}}</p>
           </div>
         </div>
 
  <div class="grid gap-3 xl:grid-cols-2">
  <div class="rounded-xl border border-dashed border-border/80 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">CANONICAL / 规范地址</p>
- <p class="mt-2 break-all font-mono text-xs">{{ selectedEntry.canonical_path || '-'}}</p>
- <p class="mt-3 text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">页面声明的 Canonical</p>
- <p class="mt-2 break-all font-mono text-xs text-muted-foreground">{{ selectedEntry.last_canonical_url || '尚未读取'}}</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">CANONICAL / 规范地址</p>
+ <p class="mt-2 break-all font-mono text-[14px]">{{ selectedEntry.canonical_path || '-'}}</p>
+ <p class="mt-3 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">页面声明的 Canonical</p>
+ <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground">{{ selectedEntry.last_canonical_url || '尚未读取'}}</p>
           </div>
  <div class="rounded-xl border border-dashed border-border/80 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">FINAL URL / 最终地址</p>
- <p class="mt-2 break-all font-mono text-xs">{{ selectedEntry.last_final_url || '尚未检查'}}</p>
- <p class="mt-3 text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">CONTENT HASH / 内容指纹</p>
- <p class="mt-2 break-all font-mono text-[10px] text-muted-foreground">{{ latestHistoryItem?.content_hash || '尚未读取'}}</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">FINAL URL / 最终地址</p>
+ <p class="mt-2 break-all font-mono text-[14px]">{{ selectedEntry.last_final_url || '尚未检查'}}</p>
+ <p class="mt-3 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">CONTENT HASH / 内容指纹</p>
+ <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground">{{ latestHistoryItem?.content_hash || '尚未读取'}}</p>
           </div>
         </div>
 
  <section class="min-h-0 rounded-xl border border-dashed border-border/80">
  <div class="flex flex-col gap-2 border-b border-dashed border-border/70 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">LATEST CHECK</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">LATEST CHECK</p>
  <h3 class="mt-1 text-sm font-black">最近检查结果</h3>
             </div>
- <span class="font-mono text-[10px] text-muted-foreground">只保留最近一次</span>
+ <span class="font-mono text-[14px] text-muted-foreground">只保留最近一次</span>
           </div>
  <div class="max-h-64 overflow-auto">
  <Table class="min-w-[760px]">
@@ -120,23 +120,23 @@
               </TableHeader>
               <TableBody>
                 <TableRow v-if="historyItems.length === 0">
- <TableCell colspan="6" class="h-24 text-center text-xs text-muted-foreground">
+ <TableCell colspan="6" class="h-24 text-center text-[14px] text-muted-foreground">
                     {{ historyLoading ? '正在加载检查历史' : '暂无检查记录' }}
                   </TableCell>
                 </TableRow>
                 <TableRow v-for="history in historyItems" :key="history.id">
- <TableCell class="whitespace-nowrap text-xs text-muted-foreground">{{ formatRouteCatalogDate(history.checked_at) }}</TableCell>
+ <TableCell class="whitespace-nowrap text-[14px] text-muted-foreground">{{ formatRouteCatalogDate(history.checked_at) }}</TableCell>
                   <TableCell>
                     <AdminStatusBadge :tone="checkTone(history.status)">
                       {{ checkLabel(history.status, history.http_status) }}
                     </AdminStatusBadge>
                   </TableCell>
- <TableCell class="font-mono text-xs">{{ history.http_status || '-'}}</TableCell>
- <TableCell class="font-mono text-xs">{{ history.response_ms || '-'}} ms</TableCell>
- <TableCell class="max-w-64 truncate font-mono text-[10px]" :title="history.final_url || ''">
+ <TableCell class="font-mono text-[14px]">{{ history.http_status || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ history.response_ms || '-'}} ms</TableCell>
+ <TableCell class="max-w-64 truncate font-mono text-[14px]" :title="history.final_url || ''">
                     {{ history.final_url || '-' }}
                   </TableCell>
- <TableCell class="max-w-52 truncate text-[10px] text-rose-600" :title="history.error_message || ''">
+ <TableCell class="max-w-52 truncate text-[14px] text-rose-600" :title="history.error_message || ''">
                     {{ history.error_message || '-' }}
                   </TableCell>
                 </TableRow>

@@ -243,7 +243,7 @@ const checkedDate = computed(() => {
 .schwalbe-tire-card__eyebrow {
   margin: 0 0 0.25rem;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
 }
@@ -259,14 +259,14 @@ const checkedDate = computed(() => {
 .schwalbe-tire-card__subtitle {
   margin: 0.2rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.84rem;
+  font-size: 14px;
 }
 
 .schwalbe-tire-card__status {
   flex: 0 0 auto;
   border-radius: 999px;
   padding: 0.28rem 0.6rem;
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -298,7 +298,7 @@ const checkedDate = computed(() => {
 
 .schwalbe-tire-card__fact dt {
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.25;
 }
 
@@ -306,7 +306,7 @@ const checkedDate = computed(() => {
   margin: 0.2rem 0 0;
   overflow-wrap: anywhere;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 650;
   line-height: 1.35;
 }
@@ -316,7 +316,7 @@ const checkedDate = computed(() => {
   flex-wrap: wrap;
   gap: 0.35rem 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.74rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -329,7 +329,7 @@ const checkedDate = computed(() => {
   border-top: 1px solid var(--tz-border-subtle);
   padding-top: 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .schwalbe-tire-card__rim-guidance {
@@ -339,7 +339,7 @@ const checkedDate = computed(() => {
   background: color-mix(in srgb, var(--tz-action-primary) 8%, var(--tz-card-surface));
   color: var(--tz-text-secondary);
   padding: 0.55rem 0.65rem;
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -365,14 +365,14 @@ const checkedDate = computed(() => {
 
 .schwalbe-tire-card__rim-recommendation small {
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .schwalbe-tire-card__rim-guidance p {
   margin: 0.15rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -421,7 +421,7 @@ const checkedDate = computed(() => {
 
   .schwalbe-tire-card__summary-size {
     color: var(--tz-text-secondary);
-    font-size: 0.76rem;
+    font-size: 14px;
     line-height: 1.25;
   }
 
@@ -430,14 +430,14 @@ const checkedDate = computed(() => {
     justify-items: end;
     gap: 0.15rem;
     color: var(--tz-text-primary);
-    font-size: 0.8rem;
+    font-size: 14px;
     font-weight: 700;
     white-space: nowrap;
   }
 
   .schwalbe-tire-card__summary-weight-label {
     color: var(--tz-text-secondary);
-    font-size: 0.68rem;
+    font-size: 14px;
     font-weight: 500;
   }
 

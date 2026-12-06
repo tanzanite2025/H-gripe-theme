@@ -39,7 +39,7 @@
           <Textarea
             v-if="!isStructuredEvidence"
             v-model="dataText"
-            class="min-h-64 font-mono text-xs leading-5"
+            class="min-h-64 font-mono text-[14px] leading-5"
             :placeholder="dataPlaceholder"
             :disabled="!canEdit || saving"
           />
@@ -60,7 +60,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <span class="field-label">ATTACHMENTS / 附件</span>
-              <p class="mt-1 text-[11px] text-muted-foreground">{{ isPODEvidence ? '上传承运商官方签字 POD PDF，提交 PayPal 争议时会作为 documents 附件发送。' : '唯一编码照片、张力表扫描件和其他履约凭据保存在独立附件记录中。' }}</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">{{ isPODEvidence ? '上传承运商官方签字 POD PDF，提交 PayPal 争议时会作为 documents 附件发送。' : '唯一编码照片、张力表扫描件和其他履约凭据保存在独立附件记录中。' }}</p>
             </div>
             <input
               ref="fileInput"
@@ -87,7 +87,7 @@
             <div
               v-for="attachment in item.attachments"
               :key="String(attachment.id)"
-              class="flex items-center gap-3 rounded-xl border px-3 py-2 text-xs hover:bg-muted/40"
+              class="flex items-center gap-3 rounded-xl border px-3 py-2 text-[14px] hover:bg-muted/40"
             >
               <a
                 :href="attachmentUrl(attachment.id)"
@@ -97,7 +97,7 @@
               >
                 <FileImage class="size-3.5 shrink-0 text-primary" />
                 <span class="truncate">{{ attachment.original_filename || `附件 #${attachment.id}` }}</span>
-                <span class="ml-auto shrink-0 text-[10px] font-mono text-muted-foreground/70">
+                <span class="ml-auto shrink-0 text-[14px] font-mono text-muted-foreground/70">
                   {{ formatBytes(attachment.size_bytes) }}
                 </span>
               </a>
@@ -116,16 +116,16 @@
               </Button>
             </div>
           </div>
-          <p v-else class="mt-3 text-xs text-muted-foreground">暂无附件。</p>
+          <p v-else class="mt-3 text-[14px] text-muted-foreground">暂无附件。</p>
         </section>
 
-        <p v-if="isSpokeTensionEvidence" class="text-xs leading-5 text-amber-700">
+        <p v-if="isSpokeTensionEvidence" class="text-[14px] leading-5 text-amber-700">
           张力表请在发货时上传照片或扫描件。系统只保存人工提交的附件和备注，不判断张力是否合格，也不会根据数值自动判定。
         </p>
-        <p class="text-xs leading-5 text-muted-foreground">
+        <p class="text-[14px] leading-5 text-muted-foreground">
           照片或扫描件类证据标记为完成前必须先上传附件；配置确认单来自下单快照，不能在此修改。
         </p>
-        <p v-if="validationError" class="text-xs font-bold text-rose-600">{{ validationError }}</p>
+        <p v-if="validationError" class="text-[14px] font-bold text-rose-600">{{ validationError }}</p>
       </div>
 
       <DialogFooter>
@@ -404,7 +404,7 @@ const formatBytes = (value?: number | null): string => {
 <style scoped>
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;

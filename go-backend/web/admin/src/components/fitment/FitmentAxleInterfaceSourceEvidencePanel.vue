@@ -7,35 +7,35 @@
       </Button>
     </div>
 
-    <div v-if="loading" class="py-3 text-xs text-muted-foreground">{{ t('fitmentCatalog.evidence.loading') }}</div>
-    <div v-else-if="relations.length === 0" class="py-3 text-xs text-muted-foreground">{{ t('fitmentCatalog.evidence.noRelations') }}</div>
+    <div v-if="loading" class="py-3 text-[14px] text-muted-foreground">{{ t('fitmentCatalog.evidence.loading') }}</div>
+    <div v-else-if="relations.length === 0" class="py-3 text-[14px] text-muted-foreground">{{ t('fitmentCatalog.evidence.noRelations') }}</div>
 
     <article v-for="relation in relations" :key="relation.relation_id" class="space-y-3 border-b pb-4 last:border-b-0">
       <header class="flex flex-wrap items-center justify-between gap-2">
         <div class="min-w-0">
-          <p class="truncate text-xs font-semibold">{{ relation.display_name }}</p>
-          <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ relation.standard_code }}</p>
+          <p class="truncate text-[14px] font-semibold">{{ relation.display_name }}</p>
+          <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ relation.standard_code }}</p>
         </div>
-        <span class="text-[10px] font-medium" :class="relation.is_active ? 'text-emerald-700 dark:text-emerald-300' : 'text-muted-foreground'">
+        <span class="text-[14px] font-medium" :class="relation.is_active ? 'text-emerald-700 dark:text-emerald-300' : 'text-muted-foreground'">
           {{ relation.is_active ? t('fitmentCatalog.evidence.activeRelation') : t('fitmentCatalog.evidence.inactiveRelation') }}
         </span>
       </header>
 
-      <div v-if="relation.evidence.length === 0" class="text-xs text-muted-foreground">{{ t('fitmentCatalog.evidence.noSources') }}</div>
+      <div v-if="relation.evidence.length === 0" class="text-[14px] text-muted-foreground">{{ t('fitmentCatalog.evidence.noSources') }}</div>
       <div v-for="source in relation.evidence" :key="source.id" class="space-y-3 rounded-md border p-3">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div class="min-w-0">
-            <p class="break-words text-xs font-medium">{{ source.document_title }}</p>
-            <p class="mt-1 text-[10px] text-muted-foreground">{{ source.publisher_name }} · {{ source.document_identifier || source.page_reference || t('fitmentCatalog.evidence.noIdentifier') }}</p>
+            <p class="break-words text-[14px] font-medium">{{ source.document_title }}</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">{{ source.publisher_name }} · {{ source.document_identifier || source.page_reference || t('fitmentCatalog.evidence.noIdentifier') }}</p>
           </div>
-          <span class="shrink-0 rounded px-2 py-1 text-[10px] font-semibold" :class="statusClass(source.review_status)">
+          <span class="shrink-0 rounded px-2 py-1 text-[14px] font-semibold" :class="statusClass(source.review_status)">
             {{ statusLabel(source.review_status) }}
           </span>
         </div>
-        <a v-if="source.source_url" :href="source.source_url" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-1 break-all text-[11px] text-primary underline underline-offset-2">
+        <a v-if="source.source_url" :href="source.source_url" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-1 break-all text-[14px] text-primary underline underline-offset-2">
           <span>{{ source.source_url }}</span><ExternalLink class="size-3 shrink-0" />
         </a>
-        <dl class="grid gap-2 text-[10px] text-muted-foreground sm:grid-cols-3">
+        <dl class="grid gap-2 text-[14px] text-muted-foreground sm:grid-cols-3">
           <div>
             <dt class="font-semibold">{{ t('fitmentCatalog.evidence.publishedAt') }}</dt>
             <dd>{{ formatDate(source.published_at) }}</dd>
@@ -49,11 +49,11 @@
             <dd>{{ formatDate(source.verified_at) }}</dd>
           </div>
         </dl>
-        <p class="break-words text-[11px] text-muted-foreground">{{ source.applicability_scope }}</p>
+        <p class="break-words text-[14px] text-muted-foreground">{{ source.applicability_scope }}</p>
 
         <div v-if="source.review_events.length" class="space-y-1 border-t pt-2">
-          <p class="text-[10px] font-semibold text-muted-foreground">{{ t('fitmentCatalog.evidence.reviewHistory') }}</p>
-          <div v-for="event in source.review_events" :key="event.id" class="flex flex-wrap gap-x-2 text-[10px] text-muted-foreground">
+          <p class="text-[14px] font-semibold text-muted-foreground">{{ t('fitmentCatalog.evidence.reviewHistory') }}</p>
+          <div v-for="event in source.review_events" :key="event.id" class="flex flex-wrap gap-x-2 text-[14px] text-muted-foreground">
             <span>{{ statusLabel(event.previous_status) }} → {{ statusLabel(event.new_status) }}</span>
             <span>{{ t('fitmentCatalog.evidence.reviewer') }} #{{ event.reviewer_user_id }}</span>
             <span>{{ formatDate(event.created_at) }}</span>
@@ -62,8 +62,8 @@
         </div>
 
         <div v-if="canEdit && source.review_status === 'submitted'" class="space-y-2 border-t pt-3">
-          <p class="text-[11px] font-semibold">{{ t('fitmentCatalog.evidence.confirmFields') }}</p>
-          <label v-for="field in requiredFieldsForSource(source)" :key="field.value" class="flex items-start gap-2 text-[11px]">
+          <p class="text-[14px] font-semibold">{{ t('fitmentCatalog.evidence.confirmFields') }}</p>
+          <label v-for="field in requiredFieldsForSource(source)" :key="field.value" class="flex items-start gap-2 text-[14px]">
             <input v-model="reviewFields[source.id]" class="mt-0.5 size-3.5 accent-primary" type="checkbox" :value="field.value">
             <span>{{ t(field.label) }}</span>
           </label>
@@ -86,11 +86,11 @@
       </div>
 
       <div v-if="canEdit && relation.is_active" class="space-y-3 border-t pt-3">
-        <p class="text-[11px] font-semibold">{{ t('fitmentCatalog.evidence.addSource') }}</p>
+        <p class="text-[14px] font-semibold">{{ t('fitmentCatalog.evidence.addSource') }}</p>
         <div class="grid gap-2 md:grid-cols-2">
-          <label class="space-y-1 text-[10px] text-muted-foreground">
+          <label class="space-y-1 text-[14px] text-muted-foreground">
             <span>{{ t('fitmentCatalog.evidence.sourceType') }}</span>
-            <select v-model="draftFor(relation.relation_id).source_type" class="h-9 w-full rounded-md border bg-background px-2 text-xs text-foreground">
+            <select v-model="draftFor(relation.relation_id).source_type" class="h-9 w-full rounded-md border bg-background px-2 text-[14px] text-foreground">
               <option value="manufacturer_document">{{ t('fitmentCatalog.evidence.types.manufacturer_document') }}</option>
               <option value="manufacturer_product_page">{{ t('fitmentCatalog.evidence.types.manufacturer_product_page') }}</option>
             </select>

@@ -38,7 +38,7 @@
                   <h4 class="text-emerald-600 font-bold text-sm mb-3">
                     {{ t('warrantyPolicy.sections.policyConditions.manufacturingDefects.title') }}
                   </h4>
-                  <ul class="space-y-2 tz-text-secondary text-xs leading-relaxed list-disc pl-4 marker:text-emerald-600/40">
+                  <ul class="space-y-2 tz-text-secondary text-[14px] leading-relaxed list-disc pl-4 marker:text-emerald-600/40">
                       <li>{{ t('warrantyPolicy.sections.policyConditions.manufacturingDefects.items.0') }}</li>
                       <li>{{ t('warrantyPolicy.sections.policyConditions.manufacturingDefects.items.1') }}</li>
                   </ul>
@@ -47,7 +47,7 @@
                   <h4 class="text-emerald-600 font-bold text-sm mb-3">
                     {{ t('warrantyPolicy.sections.policyConditions.productUpgrade.title') }}
                   </h4>
-                  <ul class="space-y-2 tz-text-secondary text-xs leading-relaxed list-disc pl-4 marker:text-emerald-600/40">
+                  <ul class="space-y-2 tz-text-secondary text-[14px] leading-relaxed list-disc pl-4 marker:text-emerald-600/40">
                       <li>{{ t('warrantyPolicy.sections.policyConditions.productUpgrade.items.0') }}</li>
                       <li>{{ t('warrantyPolicy.sections.policyConditions.productUpgrade.items.1') }}</li>
                   </ul>
@@ -56,7 +56,7 @@
                   <h4 class="text-emerald-600 font-bold text-sm mb-3">
                     {{ t('warrantyPolicy.sections.policyConditions.nonTransferable.title') }}
                   </h4>
-                  <p class="tz-text-secondary text-xs leading-relaxed">
+                  <p class="tz-text-secondary text-[14px] leading-relaxed">
                       {{ t('warrantyPolicy.sections.policyConditions.nonTransferable.body') }}
                   </p>
               </div>
@@ -64,7 +64,7 @@
                   <h4 class="text-emerald-600 font-bold text-sm mb-3">
                     {{ t('warrantyPolicy.sections.policyConditions.claimTimeframe.title') }}
                   </h4>
-                  <ul class="space-y-2 tz-text-secondary text-xs leading-relaxed list-disc pl-4 marker:text-emerald-600/40">
+                  <ul class="space-y-2 tz-text-secondary text-[14px] leading-relaxed list-disc pl-4 marker:text-emerald-600/40">
                        <li>{{ t('warrantyPolicy.sections.policyConditions.claimTimeframe.items.0') }}</li>
                        <li>{{ t('warrantyPolicy.sections.policyConditions.claimTimeframe.items.1') }}</li>
                   </ul>

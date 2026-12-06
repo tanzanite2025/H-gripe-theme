@@ -1,6 +1,7 @@
 import { computed, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import productCategoryApi from '@/api/productCategories'
+import { isProtectedSystemProductCategory } from '@/modules/product/productSystemCategoryIdentityProtection'
 import {
   flattenProductCategoryTree,
   type DraftCategoryRow,
@@ -97,7 +98,11 @@ export const useProductCategoryTreeEditor = () => {
       .filter((candidate) => candidate.key !== row.key)
       .map((candidate) => ({
         ...candidate,
-        disabled: blocked.has(candidate.key) || candidate.depth + height > maxDepth.value,
+        disabled: (
+          (isProtectedSystemProductCategory(row.slug) && !candidate.is_enabled)
+          || blocked.has(candidate.key)
+          || candidate.depth + height > maxDepth.value
+        ),
       }))
   }
 

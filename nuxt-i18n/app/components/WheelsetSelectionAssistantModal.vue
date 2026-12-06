@@ -247,7 +247,7 @@ onBeforeUnmount(() => {
 
 .wheelset-selection-assistant-modal__eyebrow {
   color: rgba(5, 150, 105, 0.82);
-  font-size: 0.625rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.24em;
   text-transform: uppercase;
@@ -264,7 +264,7 @@ onBeforeUnmount(() => {
 .wheelset-selection-assistant-modal__description {
   margin-top: 0.25rem;
   color: var(--tz-text-muted);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 

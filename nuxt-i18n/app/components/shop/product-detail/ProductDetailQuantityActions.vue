@@ -97,7 +97,7 @@ const handleQuantityInput = (event: Event) => {
 
 .product-quantity-control label {
   color: var(--tz-text-secondary);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   text-transform: uppercase;
 }
@@ -124,7 +124,7 @@ const handleQuantityInput = (event: Event) => {
   background: transparent;
   color: var(--tz-text-primary);
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
 }

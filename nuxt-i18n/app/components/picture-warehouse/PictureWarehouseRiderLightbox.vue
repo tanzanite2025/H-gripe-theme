@@ -187,14 +187,14 @@
                     <input
                       :value="props.commentLocation"
                       type="text"
-                      class="h-8 rounded-lg border tz-border-subtle px-2 text-xs tz-surface-input tz-text-primary shadow-none focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600/30"
+                      class="h-8 rounded-lg border tz-border-subtle px-2 text-[14px] tz-surface-input tz-text-primary shadow-none focus:border-emerald-600 focus:outline-none focus:ring-1 focus:ring-emerald-600/30"
                       :placeholder="t('resourcesPictureWarehouseShared.lightbox.locationPlaceholder')"
                       @input="emit('update:commentLocation', ($event.target as HTMLInputElement).value)"
                     />
                     <div class="flex items-center justify-end gap-2">
                       <button
                         type="submit"
-                        class="inline-flex items-center justify-center rounded-full px-3 py-1 text-xs font-semibold tz-surface-subtle tz-text-primary disabled:cursor-not-allowed disabled:opacity-50"
+                        class="inline-flex items-center justify-center rounded-full px-3 py-1 text-[14px] font-semibold tz-surface-subtle tz-text-primary disabled:cursor-not-allowed disabled:opacity-50"
                         :disabled="props.commentSubmitting || !props.activePhoto"
                       >
                         {{ props.commentSubmitting
@@ -225,7 +225,7 @@
                   class="block rounded-lg px-3 py-2 tz-surface-subtle tz-text-secondary transition-colors hover:tz-surface-muted hover:text-emerald-600"
                 >
                   <span class="block truncate font-semibold">{{ product.name || product.slug }}</span>
-                  <span class="mt-0.5 block truncate font-mono text-[10px] tz-text-primary0">
+                  <span class="mt-0.5 block truncate font-mono text-[14px] tz-text-primary0">
                     {{ product.slug }}
                   </span>
                 </NuxtLink>

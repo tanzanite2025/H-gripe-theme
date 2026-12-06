@@ -51,7 +51,7 @@
       <div v-else-if="!result?.package" class="flex min-h-56 flex-col items-center justify-center text-center">
         <FileWarning class="mb-2 size-8 text-amber-500" />
         <p class="text-sm font-black">该订单尚未生成证据包</p>
-        <p class="mt-1 max-w-md text-xs leading-5 text-muted-foreground">
+        <p class="mt-1 max-w-md text-[14px] leading-5 text-muted-foreground">
           当前列表仍保留该订单，便于核对历史数据。证据包生成属于订单创建边界，不在后台凭空创建。
         </p>
       </div>
@@ -75,12 +75,12 @@
         <section class="rounded-2xl border border-dashed border-border/80 p-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-xs font-black uppercase tracking-wider">证据项</h3>
-              <p class="mt-1 text-[11px] text-muted-foreground">
+              <h3 class="text-[14px] font-black uppercase tracking-wider">证据项</h3>
+              <p class="mt-1 text-[14px] text-muted-foreground">
                 配置确认单是订单创建时快照；其他履约记录在此补录。
               </p>
             </div>
-            <span class="text-[10px] font-mono text-muted-foreground/70">
+            <span class="text-[14px] font-mono text-muted-foreground/70">
               {{ result.completeness.complete }} 完成 · {{ result.completeness.waived }} 豁免 · {{ result.completeness.pending }} 待处理
             </span>
           </div>
@@ -100,17 +100,17 @@
               <TableBody>
                 <TableRow v-for="item in result.package.items || []" :key="String(item.id)">
                   <TableCell>
-                    <span class="block text-xs font-black">{{ orderEvidenceItemTypeName(item.item_type) }}</span>
-                    <span class="block text-[10px] text-muted-foreground/70">#{{ item.id }}</span>
+                    <span class="block text-[14px] font-black">{{ orderEvidenceItemTypeName(item.item_type) }}</span>
+                    <span class="block text-[14px] text-muted-foreground/70">#{{ item.id }}</span>
                   </TableCell>
-                  <TableCell class="text-xs">{{ orderEvidenceItemScopeLabel(item) }}</TableCell>
-                  <TableCell class="text-xs">{{ orderEvidenceRequiredReasonName(item.required_reason) }}</TableCell>
+                  <TableCell class="text-[14px]">{{ orderEvidenceItemScopeLabel(item) }}</TableCell>
+                  <TableCell class="text-[14px]">{{ orderEvidenceRequiredReasonName(item.required_reason) }}</TableCell>
                   <TableCell>
                     <AdminStatusBadge :tone="orderEvidenceItemStatusTone(item.status)">
                       {{ orderEvidenceItemStatusName(item.status) }}
                     </AdminStatusBadge>
                   </TableCell>
-                  <TableCell class="text-xs text-muted-foreground">
+                  <TableCell class="text-[14px] text-muted-foreground">
                     {{ item.attachments?.length || 0 }} 个
                   </TableCell>
                   <TableCell class="text-right">
@@ -126,7 +126,7 @@
                       <Pencil v-else class="size-3.5" />
                       录入
                     </Button>
-                    <span v-else class="text-[10px] text-muted-foreground/70">订单快照</span>
+                    <span v-else class="text-[14px] text-muted-foreground/70">订单快照</span>
                   </TableCell>
                 </TableRow>
               </TableBody>
@@ -136,8 +136,8 @@
 
         <section class="grid gap-3 sm:grid-cols-2">
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">DELIVERY CONTEXT / 物流上下文</span>
-            <div v-if="result.tracking_context?.shipments?.length" class="mt-2 space-y-2 text-xs">
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DELIVERY CONTEXT / 物流上下文</span>
+            <div v-if="result.tracking_context?.shipments?.length" class="mt-2 space-y-2 text-[14px]">
               <div v-for="shipment in result.tracking_context.shipments" :key="String(shipment.id)" class="rounded-lg border border-dashed p-2">
                 <p class="font-bold">
                   {{ shipment.tracking_number || '-' }}
@@ -164,11 +164,11 @@
                 查看供应商 POD
               </a>
             </div>
-            <p v-else class="mt-2 text-xs text-muted-foreground">尚未关联物流追踪单。</p>
+            <p v-else class="mt-2 text-[14px] text-muted-foreground">尚未关联物流追踪单。</p>
           </div>
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">MANUAL POD / 人工证据</span>
-            <div v-if="result.tracking_context?.manual_pod" class="mt-2 space-y-1 text-xs">
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">MANUAL POD / 人工证据</span>
+            <div v-if="result.tracking_context?.manual_pod" class="mt-2 space-y-1 text-[14px]">
               <p class="flex items-center gap-1.5">
                 <span>状态：</span>
                 <AdminStatusBadge :tone="orderEvidenceItemStatusTone(result.tracking_context.manual_pod.status)">
@@ -191,21 +191,21 @@
                 </span>
               </p>
             </div>
-            <p v-else class="mt-2 text-xs text-muted-foreground">未找到人工 POD 证据项。</p>
+            <p v-else class="mt-2 text-[14px] text-muted-foreground">未找到人工 POD 证据项。</p>
           </div>
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">TRIGGERS / 触发条件</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TRIGGERS / 触发条件</span>
             <div class="mt-2 flex flex-wrap gap-2">
               <AdminStatusBadge v-if="result.package.is_high_value" tone="amber">订单 ≥ 750 USD</AdminStatusBadge>
               <AdminStatusBadge v-if="result.package.has_spoke_tension_qc" tone="blue">产品规则要求张力表</AdminStatusBadge>
-              <span v-if="!result.package.is_high_value && !result.package.has_spoke_tension_qc" class="text-xs text-muted-foreground">
+              <span v-if="!result.package.is_high_value && !result.package.has_spoke_tension_qc" class="text-[14px] text-muted-foreground">
                 仅基础订单证据
               </span>
             </div>
           </div>
           <div class="rounded-2xl border border-dashed border-border/80 p-3">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">IMMUTABILITY / 版本</span>
-            <p class="mt-2 text-xs leading-5 text-muted-foreground">
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">IMMUTABILITY / 版本</span>
+            <p class="mt-2 text-[14px] leading-5 text-muted-foreground">
               {{ result.package.status === 'locked' ? `已于 ${formatDate(result.package.locked_at)} 锁定；修改请创建修订版。` : '当前版本尚未锁定，可补录履约证据。' }}
             </p>
           </div>
@@ -242,8 +242,8 @@ const DetailItem = defineComponent({
   props: { label: { type: String, required: true } },
   setup(props, { slots, attrs }) {
     return () => h('div', { class: ['space-y-1 rounded-xl border p-2', attrs.class] }, [
-      h('dt', { class: 'text-[10px] font-black uppercase tracking-widest text-muted-foreground/70' }, props.label),
-      h('dd', { class: 'break-words text-xs font-bold text-foreground' }, slots.default ? slots.default() : '-'),
+      h('dt', { class: 'text-[14px] font-black uppercase tracking-widest text-muted-foreground/70' }, props.label),
+      h('dd', { class: 'break-words text-[14px] font-bold text-foreground' }, slots.default ? slots.default() : '-'),
     ])
   },
 })

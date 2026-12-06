@@ -171,7 +171,7 @@ watch(isScrolling, (scrolling) => {
   padding: 0.72rem clamp(0.72rem, 1.08vw, 1.25rem);
   background: var(--tz-surface-muted);
   color: var(--tz-text-secondary);
-  font-size: clamp(0.72rem, 0.73vw, 0.88rem);
+  font-size: max(14px, clamp(0.72rem, 0.73vw, 0.88rem));
   font-weight: 700;
   line-height: 1;
   cursor: pointer;

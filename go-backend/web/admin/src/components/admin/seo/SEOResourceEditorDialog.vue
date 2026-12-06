@@ -10,12 +10,12 @@
         <div v-if="resource" class="space-y-5 px-5 py-5">
           <section class="grid gap-4 rounded-xl border bg-muted/20 p-4 sm:grid-cols-[150px_minmax(0,1fr)] sm:items-center">
             <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">页面资源</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">页面资源</p>
               <p class="mt-1 truncate text-sm font-black">{{ resource.title }}</p>
             </div>
             <div class="flex min-w-0 items-center gap-2">
               <LockKeyhole class="size-4 shrink-0 text-muted-foreground" />
-              <code class="truncate text-xs text-muted-foreground">{{ resource.routePath }}</code>
+              <code class="truncate text-[14px] text-muted-foreground">{{ resource.routePath }}</code>
             </div>
           </section>
 
@@ -52,7 +52,7 @@
           <section v-if="kind === 'product'" class="rounded-xl border bg-muted/20 p-4">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Product JSON-LD</p>
+                <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Product JSON-LD</p>
                 <p class="mt-1 text-sm font-bold">
                   {{ productDiagnostics ? productDiagnostics.structured_data_type : '等待诊断' }}
                 </p>
@@ -61,7 +61,7 @@
                 {{ productDiagnostics?.ready ? '可生成' : '需检查' }}
               </AdminStatusBadge>
             </div>
-            <dl v-if="productDiagnostics" class="mt-4 grid gap-3 text-xs sm:grid-cols-2">
+            <dl v-if="productDiagnostics" class="mt-4 grid gap-3 text-[14px] sm:grid-cols-2">
               <div>
                 <dt class="text-muted-foreground">Product.name</dt>
                 <dd class="mt-1 font-medium">{{ productDiagnostics.product_name || resource.title }}</dd>
@@ -119,31 +119,31 @@
                 <dd class="mt-1 font-medium">GTIN、MPN、identifier status 仅在 Merchant 渠道维护</dd>
               </div>
             </dl>
-            <p v-else class="mt-4 text-xs text-muted-foreground">暂时无法读取产品源数据诊断。</p>
+            <p v-else class="mt-4 text-[14px] text-muted-foreground">暂时无法读取产品源数据诊断。</p>
 
             <details v-if="productDiagnostics" class="mt-4 rounded-lg border bg-background/70 p-3">
-              <summary class="cursor-pointer text-xs font-bold">查看结构化数据投影</summary>
-              <pre class="mt-3 max-h-72 overflow-auto whitespace-pre-wrap break-all text-[11px] leading-5 text-muted-foreground">{{ structuredDataPreview }}</pre>
+              <summary class="cursor-pointer text-[14px] font-bold">查看结构化数据投影</summary>
+              <pre class="mt-3 max-h-72 overflow-auto whitespace-pre-wrap break-all text-[14px] leading-5 text-muted-foreground">{{ structuredDataPreview }}</pre>
             </details>
           </section>
 
           <section v-if="kind === 'product'" class="rounded-xl border bg-muted/20 p-4">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">SEO Breadcrumb</p>
+                <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">SEO Breadcrumb</p>
                 <p class="mt-1 text-sm font-bold">分类仍使用 /shop 层级，商品末项使用 /products</p>
               </div>
               <AdminStatusBadge :tone="breadcrumbPathComplete ? 'green' : 'amber'">
                 {{ breadcrumbPathComplete ? '路径完整' : '需检查' }}
               </AdminStatusBadge>
             </div>
-            <dl class="mt-4 grid gap-3 text-xs sm:grid-cols-2">
+            <dl class="mt-4 grid gap-3 text-[14px] sm:grid-cols-2">
               <div>
                 <dt class="text-muted-foreground">主分类</dt>
                 <dd class="mt-1 font-medium">
                   <template v-if="productDiagnostics?.primary_category">
                     {{ productDiagnostics.primary_category.name }}
-                    <code class="ml-1 text-[11px] text-muted-foreground">
+                    <code class="ml-1 text-[14px] text-muted-foreground">
                       {{ productDiagnostics.primary_category.path }}
                     </code>
                   </template>

@@ -8,7 +8,7 @@
       <template #actions>
         <div class="flex flex-wrap items-end gap-2">
           <label class="space-y-1">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">DATE / 统计日期</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DATE / 统计日期</span>
             <Input
               v-model="selectedDate"
               type="date"
@@ -40,11 +40,11 @@
               <Clock3 class="size-4 text-primary" />
               回复效率
             </h2>
-            <p class="mt-1 text-xs text-muted-foreground">
+            <p class="mt-1 text-[14px] text-muted-foreground">
               客户发言到下一次客服回复的平均间隔
             </p>
           </div>
-          <span class="rounded-full bg-primary/10 px-2 py-1 text-[11px] font-black text-primary">
+          <span class="rounded-full bg-primary/10 px-2 py-1 text-[14px] font-black text-primary">
             {{ analytics?.reply_interval_count || 0 }} 个已匹配轮次
           </span>
         </div>
@@ -53,19 +53,19 @@
           <p class="text-4xl font-black tracking-tight text-foreground">
             {{ averageReplyLabel }}
           </p>
-          <p class="mt-1 text-xs font-bold text-muted-foreground">平均回复间隔</p>
+          <p class="mt-1 text-[14px] font-bold text-muted-foreground">平均回复间隔</p>
         </div>
 
         <dl class="mt-6 divide-y divide-border/70 border-y border-border/70">
-          <div class="flex items-center justify-between gap-3 py-3 text-xs">
+          <div class="flex items-center justify-between gap-3 py-3 text-[14px]">
             <dt class="text-muted-foreground">已匹配回复轮次</dt>
             <dd class="font-black tabular-nums text-foreground">{{ analytics?.reply_interval_count || 0 }}</dd>
           </div>
-          <div class="flex items-center justify-between gap-3 py-3 text-xs">
+          <div class="flex items-center justify-between gap-3 py-3 text-[14px]">
             <dt class="text-muted-foreground">仍未回复客户轮次</dt>
             <dd class="font-black tabular-nums text-foreground">{{ analytics?.unanswered_customer_turns || 0 }}</dd>
           </div>
-          <div class="flex items-center justify-between gap-3 py-3 text-xs">
+          <div class="flex items-center justify-between gap-3 py-3 text-[14px]">
             <dt class="text-muted-foreground">统计日期</dt>
             <dd class="font-black tabular-nums text-foreground">{{ analytics?.date || selectedDate }}</dd>
           </div>
@@ -80,34 +80,34 @@
             <ShoppingCart class="size-4 text-primary" />
             聊天与下单转化
           </h2>
-          <p class="mt-1 text-xs text-muted-foreground">
+          <p class="mt-1 text-[14px] text-muted-foreground">
             统计日内，完成支付的会员用户 / 当日聊过的会员用户
           </p>
         </div>
-        <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] font-black text-emerald-700">
+        <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[14px] font-black text-emerald-700">
           {{ conversionLabel }}
         </span>
       </div>
 
       <div class="mt-5 grid gap-4 sm:grid-cols-3">
         <div class="rounded-2xl border bg-muted/25 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">聊天会员</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">聊天会员</p>
           <p class="mt-2 text-2xl font-black tabular-nums text-foreground">{{ analytics?.member_customer_count || 0 }}</p>
-          <p class="mt-1 text-xs text-muted-foreground">按用户去重</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">按用户去重</p>
         </div>
         <div class="rounded-2xl border bg-muted/25 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">完成支付</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">完成支付</p>
           <p class="mt-2 text-2xl font-black tabular-nums text-foreground">{{ analytics?.converted_member_customer_count || 0 }}</p>
-          <p class="mt-1 text-xs text-muted-foreground">统计日内产生已支付订单</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">统计日内产生已支付订单</p>
         </div>
         <div class="rounded-2xl border bg-primary/5 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-primary/70">会员成交率</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-primary/70">会员成交率</p>
           <p class="mt-2 text-2xl font-black tabular-nums text-primary">{{ conversionLabel }}</p>
-          <p class="mt-1 text-xs text-muted-foreground">仅统计可归因的登录会员</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">仅统计可归因的登录会员</p>
         </div>
       </div>
 
-      <p class="mt-4 flex items-start gap-2 text-[11px] leading-5 text-muted-foreground">
+      <p class="mt-4 flex items-start gap-2 text-[14px] leading-5 text-muted-foreground">
         <Info class="mt-0.5 size-3.5 shrink-0" />
         匿名访客目前没有稳定的订单归因键，因此不会被强行计入成交率分母。
       </p>

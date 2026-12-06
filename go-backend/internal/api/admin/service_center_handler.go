@@ -3,12 +3,14 @@ package admin
 import (
 	"errors"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 
 	"commerce-platform/internal/domain/ops"
 	"commerce-platform/internal/pkg/apierror"
 	"commerce-platform/internal/pkg/response"
+	"commerce-platform/internal/repository"
 	"commerce-platform/internal/service"
 
 	"github.com/gin-gonic/gin"
@@ -20,17 +22,21 @@ const (
 	serviceProviderGHCR       = "ghcr"
 	serviceProviderHostinger  = "hostinger"
 
-	adminAuditResourceServiceCloudflareCacheRule = "service_cloudflare_cache_rule"
+	adminAuditResourceServiceCloudflareCacheRule     = "service_cloudflare_cache_rule"
+	adminAuditResourceServiceGitHubRepositoryBinding = "service_github_repository_binding"
+	adminAuditResourceServiceGitHubLocalRepository   = "service_github_local_repository"
 )
 
 type ServiceCenterHandler struct {
-	connectorService  *service.OpsConnectorService
-	domainService     *service.OpsDomainBindingService
-	connectorHandler  *OpsConnectorHandler
-	cacheRulesService *service.CloudflareCacheRulesService
-	opsOverview       *service.OpsOverviewService
-	opsNetworkSummary *service.OpsNetworkSummaryService
-	auditService      adminAuditRecorder
+	connectorService               *service.OpsConnectorService
+	domainService                  *service.OpsDomainBindingService
+	connectorHandler               *OpsConnectorHandler
+	cacheRulesService              *service.CloudflareCacheRulesService
+	liveDomainConfigurationReader  *service.LiveDomainConfigurationReader
+	githubRepositoryBindingService *service.GitHubRepositoryBindingStatusService
+	opsOverview                    *service.OpsOverviewService
+	opsNetworkSummary              *service.OpsNetworkSummaryService
+	auditService                   adminAuditRecorder
 }
 
 func NewServiceCenterHandler(
@@ -50,6 +56,24 @@ func (h *ServiceCenterHandler) ConfigureCloudflareCacheRulesService(cacheRulesSe
 		return
 	}
 	h.cacheRulesService = cacheRulesService
+}
+
+func (h *ServiceCenterHandler) ConfigureLiveDomainConfigurationReader(
+	configurationReader *service.LiveDomainConfigurationReader,
+) {
+	if h == nil {
+		return
+	}
+	h.liveDomainConfigurationReader = configurationReader
+}
+
+func (h *ServiceCenterHandler) ConfigureGitHubRepositoryBindingService(
+	bindingService *service.GitHubRepositoryBindingStatusService,
+) {
+	if h == nil {
+		return
+	}
+	h.githubRepositoryBindingService = bindingService
 }
 
 func (h *ServiceCenterHandler) ConfigureOpsOverviewService(opsOverview *service.OpsOverviewService) {
@@ -83,13 +107,10 @@ type serviceCenterProviderSummary struct {
 	Status                string `json:"status"`
 }
 
-type serviceCenterCloudflareZone struct {
-	Name          string              `json:"name"`
-	Environment   string              `json:"environment"`
-	ConnectorID   *uint               `json:"connector_id,omitempty"`
-	ConnectorName string              `json:"connector_name,omitempty"`
-	DomainCount   int                 `json:"domain_count"`
-	Domains       []ops.DomainBinding `json:"domains"`
+type serviceCenterCloudflareConnection struct {
+	ops.ConnectorView
+	ReaderSupported bool   `json:"reader_supported"`
+	ReadError       string `json:"read_error,omitempty"`
 }
 
 type serviceCenterGitHubRepository struct {
@@ -177,82 +198,313 @@ func (h *ServiceCenterHandler) Overview(c *gin.Context) {
 
 func (h *ServiceCenterHandler) GitHub(c *gin.Context) {
 	environment := strings.TrimSpace(c.Query("environment"))
+	usesRuntimeEnvironment := environment == ""
+	if environment == "" {
+		environment = serviceCenterGitHubRuntimeEnvironment()
+	}
 	connectors, _, err := h.loadResources(environment)
 	if err != nil {
 		h.respondResourceError(c, err)
 		return
 	}
-	assets, err := h.loadAssets(environment)
-	if err != nil {
-		h.respondResourceError(c, err)
-		return
-	}
-
 	githubConnectors := filterServiceConnectors(connectors, ops.ConnectorProviderGitHub)
-	ghcrConnectors := filterServiceConnectors(connectors, ops.ConnectorProviderGHCR)
-	serviceConnectors := append([]ops.ConnectorView{}, githubConnectors...)
-	serviceConnectors = append(serviceConnectors, ghcrConnectors...)
-	linkedProjects := filterServiceProjectsForConnectors(assets.Projects, serviceConnectors)
+	if usesRuntimeEnvironment && environment == ops.ConnectorEnvironmentLocal && len(githubConnectors) == 0 {
+		environment = ops.ConnectorEnvironmentProduction
+		connectors, _, err = h.loadResources(environment)
+		if err != nil {
+			h.respondResourceError(c, err)
+			return
+		}
+		githubConnectors = filterServiceConnectors(connectors, ops.ConnectorProviderGitHub)
+	}
+	serviceConnectors := githubConnectors
 	repositories, repositoryReadErrors := h.readGitHubRepositories(c.Request.Context(), githubConnectors)
+	repositoryBindings := []service.GitHubRepositoryBindingStatus{}
+	if h.githubRepositoryBindingService != nil {
+		repositoryBindings, err = h.githubRepositoryBindingService.ListStatuses(c.Request.Context(), environment)
+		if err != nil {
+			h.respondResourceError(c, err)
+			return
+		}
+	}
+	repositoryAttentionCount := 0
+	for _, binding := range repositoryBindings {
+		if len(binding.ReadErrors) > 0 ||
+			binding.WorkflowRun != nil && binding.WorkflowRun.Status == "completed" && binding.WorkflowRun.Conclusion != "success" {
+			repositoryAttentionCount++
+		}
+	}
 
 	response.Success(c, gin.H{
 		"environment":                 environment,
+		"runtime_environment":         serviceCenterGitHubRuntimeEnvironment(),
 		"generated_at":                time.Now().UTC(),
 		"connections":                 serviceConnectors,
-		"projects":                    linkedProjects,
 		"repositories":                repositories,
+		"repository_bindings":         repositoryBindings,
 		"repository_read_errors":      repositoryReadErrors,
 		"connection_count":            len(serviceConnectors),
 		"active_connection_count":     countActiveServiceConnections(serviceConnectors),
 		"credential_configured_count": countCredentialConfiguredServiceConnections(serviceConnectors),
-		"project_count":               len(linkedProjects),
 		"repository_count":            len(repositories),
 		"attention_count": countServiceConnectionAttention(serviceConnectors) +
-			countServiceProjectAttention(linkedProjects) +
+			repositoryAttentionCount +
 			len(repositoryReadErrors),
 	})
 }
 
+func (h *ServiceCenterHandler) BindGitHubRepository(c *gin.Context) {
+	startedAt := adminAuditStartedAt()
+	if h == nil || h.githubRepositoryBindingService == nil {
+		apierror.RespondInternalError(c, errors.New("GitHub repository binding service is not configured"))
+		return
+	}
+	var input service.GitHubRepositoryBindingInput
+	if err := c.ShouldBindJSON(&input); err != nil {
+		h.recordGitHubRepositoryBindingAudit(c, adminAuditEvent{
+			StartedAt:    startedAt,
+			Action:       adminAuditActionUpdate,
+			Resource:     adminAuditResourceServiceGitHubRepositoryBinding,
+			ResourceID:   input.ConnectorID,
+			Status:       adminAuditStatusFailed,
+			ErrorMessage: err.Error(),
+		})
+		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
+	binding, err := h.githubRepositoryBindingService.BindRepository(c.Request.Context(), input)
+	if err != nil {
+		h.recordGitHubRepositoryBindingAudit(c, adminAuditEvent{
+			StartedAt:    startedAt,
+			Action:       adminAuditActionUpdate,
+			Resource:     adminAuditResourceServiceGitHubRepositoryBinding,
+			ResourceID:   input.ConnectorID,
+			Status:       adminAuditStatusFailed,
+			ErrorMessage: err.Error(),
+			Changes:      input,
+		})
+		h.respondGitHubRepositoryBindingError(c, err)
+		return
+	}
+	h.recordGitHubRepositoryBindingAudit(c, adminAuditEvent{
+		StartedAt:  startedAt,
+		Action:     adminAuditActionUpdate,
+		Resource:   adminAuditResourceServiceGitHubRepositoryBinding,
+		ResourceID: binding.ID,
+		Status:     adminAuditStatusSuccess,
+		Changes:    input,
+		NewValue:   binding,
+	})
+	response.Success(c, binding)
+}
+
+func (h *ServiceCenterHandler) UnbindGitHubRepository(c *gin.Context) {
+	startedAt := adminAuditStartedAt()
+	if h == nil || h.githubRepositoryBindingService == nil {
+		apierror.RespondInternalError(c, errors.New("GitHub repository binding service is not configured"))
+		return
+	}
+	bindingID, err := parseUintParam(c, "binding_id", "invalid GitHub repository binding ID")
+	if err != nil {
+		return
+	}
+	if err := h.githubRepositoryBindingService.UnbindRepository(bindingID); err != nil {
+		h.recordGitHubRepositoryBindingAudit(c, adminAuditEvent{
+			StartedAt:    startedAt,
+			Action:       adminAuditActionUpdate,
+			Resource:     adminAuditResourceServiceGitHubRepositoryBinding,
+			ResourceID:   bindingID,
+			Status:       adminAuditStatusFailed,
+			ErrorMessage: err.Error(),
+			Changes:      gin.H{"unbound": true},
+		})
+		h.respondGitHubRepositoryBindingError(c, err)
+		return
+	}
+	h.recordGitHubRepositoryBindingAudit(c, adminAuditEvent{
+		StartedAt:  startedAt,
+		Action:     adminAuditActionUpdate,
+		Resource:   adminAuditResourceServiceGitHubRepositoryBinding,
+		ResourceID: bindingID,
+		Status:     adminAuditStatusSuccess,
+		Changes:    gin.H{"unbound": true},
+	})
+	response.Success(c, gin.H{"id": bindingID, "unbound": true})
+}
+
+func (h *ServiceCenterHandler) GetLocalGitHubRepositoryDiff(c *gin.Context) {
+	if h == nil || h.githubRepositoryBindingService == nil {
+		apierror.RespondInternalError(c, errors.New("GitHub repository binding service is not configured"))
+		return
+	}
+	bindingID, err := parseUintParam(c, "binding_id", "invalid GitHub repository binding ID")
+	if err != nil {
+		return
+	}
+	status, err := h.githubRepositoryBindingService.GetLocalGitHubRepositoryDiff(c.Request.Context(), bindingID)
+	if err != nil {
+		h.respondGitHubRepositoryBindingError(c, err)
+		return
+	}
+	response.Success(c, status)
+}
+
+func (h *ServiceCenterHandler) CommitAndPushLocalGitHubRepository(c *gin.Context) {
+	startedAt := adminAuditStartedAt()
+	if h == nil || h.githubRepositoryBindingService == nil {
+		apierror.RespondInternalError(c, errors.New("GitHub repository binding service is not configured"))
+		return
+	}
+	bindingID, err := parseUintParam(c, "binding_id", "invalid GitHub repository binding ID")
+	if err != nil {
+		return
+	}
+	var input struct {
+		CommitMessage string `json:"commit_message"`
+	}
+	if err := c.ShouldBindJSON(&input); err != nil {
+		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
+	status, err := h.githubRepositoryBindingService.CommitAndPushLocalGitHubRepositoryChanges(
+		c.Request.Context(),
+		bindingID,
+		input.CommitMessage,
+	)
+	if err != nil {
+		h.recordGitHubRepositoryBindingAudit(c, adminAuditEvent{
+			StartedAt:    startedAt,
+			Action:       adminAuditActionUpdate,
+			Resource:     adminAuditResourceServiceGitHubLocalRepository,
+			ResourceID:   bindingID,
+			Status:       adminAuditStatusFailed,
+			ErrorMessage: err.Error(),
+			Changes:      gin.H{"commit_message": input.CommitMessage},
+		})
+		h.respondGitHubRepositoryBindingError(c, err)
+		return
+	}
+	h.recordGitHubRepositoryBindingAudit(c, adminAuditEvent{
+		StartedAt:  startedAt,
+		Action:     adminAuditActionUpdate,
+		Resource:   adminAuditResourceServiceGitHubLocalRepository,
+		ResourceID: bindingID,
+		Status:     adminAuditStatusSuccess,
+		Changes:    gin.H{"commit_message": input.CommitMessage, "pushed": true},
+		NewValue:   gin.H{"pushed": true, "ahead_commits": status.AheadCommits},
+	})
+	response.Success(c, status)
+}
+
+func (h *ServiceCenterHandler) recordGitHubRepositoryBindingAudit(c *gin.Context, event adminAuditEvent) {
+	if h == nil {
+		return
+	}
+	_ = recordAdminAudit(h.auditService, c, event)
+}
+
+func (h *ServiceCenterHandler) respondGitHubRepositoryBindingError(c *gin.Context, err error) {
+	if errors.Is(err, service.ErrInvalidGitHubRepositoryBinding) ||
+		errors.Is(err, service.ErrInvalidOpsConnectorEnvironment) ||
+		errors.Is(err, service.ErrInvalidGitHubLocalRepositoryCommitMessage) {
+		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
+	if errors.Is(err, service.ErrGitHubLocalRepositoryPushUnavailable) {
+		apierror.RespondConflict(c, err.Error())
+		return
+	}
+	if repository.IsRecordNotFound(err) {
+		apierror.RespondNotFound(c, "GitHub repository binding target")
+		return
+	}
+	apierror.RespondInternalError(c, err)
+}
+
+func serviceCenterGitHubRuntimeEnvironment() string {
+	switch strings.ToLower(strings.TrimSpace(os.Getenv("SERVER_MODE"))) {
+	case "debug", "dev", "development", "local":
+		return ops.ConnectorEnvironmentLocal
+	case ops.ConnectorEnvironmentStaging:
+		return ops.ConnectorEnvironmentStaging
+	case ops.ConnectorEnvironmentTest:
+		return ops.ConnectorEnvironmentTest
+	default:
+		return ops.ConnectorEnvironmentProduction
+	}
+}
+
 func (h *ServiceCenterHandler) Cloudflare(c *gin.Context) {
 	environment := strings.TrimSpace(c.Query("environment"))
-	connectors, domains, err := h.loadResources(environment)
+	if h == nil || h.connectorService == nil || h.liveDomainConfigurationReader == nil {
+		apierror.RespondInternalError(c, errors.New("live Cloudflare configuration reader is not configured"))
+		return
+	}
+	connectors, err := h.connectorService.ListForEnvironment(environment)
+	if err != nil {
+		h.respondResourceError(c, err)
+		return
+	}
+	cloudflareConnectors := filterServiceConnectors(connectors, ops.ConnectorProviderCloudflare)
+	liveConfiguration, err := h.liveDomainConfigurationReader.ReadLiveProviderDomainConfiguration(
+		c.Request.Context(),
+		environment,
+		ops.ConnectorProviderCloudflare,
+	)
 	if err != nil {
 		h.respondResourceError(c, err)
 		return
 	}
 
-	cloudflareConnectors := filterServiceConnectors(connectors, ops.ConnectorProviderCloudflare)
-	cloudflareDomains := filterServiceDomains(domains, ops.DomainProviderCloudflare)
-	zones := buildServiceCenterCloudflareZones(cloudflareDomains, cloudflareConnectors)
-
+	liveConnectionsByID := make(map[uint]service.LiveDomainSourceConnection, len(liveConfiguration.Connections))
+	for _, connection := range liveConfiguration.Connections {
+		liveConnectionsByID[connection.ID] = connection
+	}
+	serviceConnections := make([]serviceCenterCloudflareConnection, 0, len(cloudflareConnectors))
+	readableConnectionCount := 0
 	credentialConfiguredCount := 0
 	attentionCount := 0
 	for _, connector := range cloudflareConnectors {
+		connection := serviceCenterCloudflareConnection{ConnectorView: connector}
+		if liveConnection, exists := liveConnectionsByID[connector.ID]; exists {
+			connection.ReaderSupported = liveConnection.ReaderSupported
+			connection.ReadError = liveConnection.ReadError
+		} else {
+			connection.ReadError = "Cloudflare 实时读取状态缺失"
+		}
 		if connector.CredentialConfigured {
 			credentialConfiguredCount++
 		}
 		if connector.Status == ops.ConnectorStatusPending || connector.Status == ops.ConnectorStatusError {
 			attentionCount++
 		}
+		if connector.Enabled && connector.CredentialConfigured && connection.ReadError == "" && connection.ReaderSupported {
+			readableConnectionCount++
+		}
+		if connection.ReadError != "" || !connection.ReaderSupported {
+			attentionCount++
+		}
+		serviceConnections = append(serviceConnections, connection)
 	}
-	for _, domain := range cloudflareDomains {
-		if domain.Status == ops.DomainStatusDrifted || domain.Status == ops.DomainStatusError ||
-			domain.ObservedStatus == ops.DomainObservedDrifted || domain.ObservedStatus == ops.DomainObservedError {
+	recordCount := 0
+	for _, zone := range liveConfiguration.Zones {
+		recordCount += len(zone.Records)
+		if len(zone.ReadErrors) > 0 {
 			attentionCount++
 		}
 	}
 
 	response.Success(c, gin.H{
 		"environment":                 environment,
-		"generated_at":                time.Now().UTC(),
-		"connections":                 cloudflareConnectors,
-		"domains":                     cloudflareDomains,
-		"zones":                       zones,
+		"generated_at":                liveConfiguration.GeneratedAt,
+		"connections":                 serviceConnections,
+		"zones":                       liveConfiguration.Zones,
 		"connection_count":            len(cloudflareConnectors),
 		"active_connection_count":     countActiveServiceConnections(cloudflareConnectors),
 		"credential_configured_count": credentialConfiguredCount,
-		"domain_count":                len(cloudflareDomains),
-		"zone_count":                  len(zones),
+		"readable_connection_count":   readableConnectionCount,
+		"record_count":                recordCount,
+		"zone_count":                  len(liveConfiguration.Zones),
 		"attention_count":             attentionCount,
 	})
 }
@@ -275,6 +527,18 @@ func (h *ServiceCenterHandler) StartGitHubOAuth(c *gin.Context) {
 	if err := c.ShouldBindJSON(&req); err != nil {
 		apierror.RespondBadRequest(c, err.Error())
 		return
+	}
+	if strings.TrimSpace(req.Environment) == "" {
+		req.Environment = serviceCenterGitHubRuntimeEnvironment()
+		if req.Environment == ops.ConnectorEnvironmentLocal && h.connectorService != nil {
+			localConnectors, connectorErr := h.connectorService.ListForEnvironment(req.Environment)
+			if connectorErr == nil && len(filterServiceConnectors(localConnectors, ops.ConnectorProviderGitHub)) == 0 {
+				productionConnectors, productionErr := h.connectorService.ListForEnvironment(ops.ConnectorEnvironmentProduction)
+				if productionErr == nil && len(filterServiceConnectors(productionConnectors, ops.ConnectorProviderGitHub)) > 0 {
+					req.Environment = ops.ConnectorEnvironmentProduction
+				}
+			}
+		}
 	}
 
 	result, err := h.connectorHandler.oauthService.Start(c.Request.Context(), userID, service.OpsConnectorOAuthStartInput{

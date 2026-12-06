@@ -8,17 +8,17 @@
 
       <div class="space-y-4">
         <label class="block space-y-1.5">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">TO / 收件人</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TO / 收件人</span>
           <Input :model-value="form.to" disabled />
         </label>
 
         <label class="block space-y-1.5">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SUBJECT / 主题</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SUBJECT / 主题</span>
           <Input :model-value="form.subject" :disabled="sending" @update:model-value="emit('update:subject', String($event))" />
         </label>
 
         <label class="block space-y-1.5">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">BODY / 正文</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">BODY / 正文</span>
           <Textarea
             :model-value="form.body"
             rows="12"

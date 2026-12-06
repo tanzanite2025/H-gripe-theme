@@ -6,17 +6,17 @@
           <DollarSign class="size-4" />
         </span>
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">ExchangeRate-API</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">ExchangeRate-API</p>
           <h3 class="mt-1 text-sm font-black tracking-tight text-foreground">汇率接口缓存</h3>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="rounded-full border px-2.5 py-1 text-[11px] font-black" :class="statusBadgeClass">
+        <span class="rounded-full border px-2.5 py-1 text-[14px] font-black" :class="statusBadgeClass">
           {{ statusLabel }}
         </span>
         <button
           v-if="canEdit"
-          class="inline-flex h-7 items-center justify-center gap-1 rounded-full border border-transparent bg-admin-selected px-2.5 text-xs font-black uppercase tracking-wider text-admin-selected-foreground shadow-[var(--admin-control-selected-shadow)] transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+          class="inline-flex h-7 items-center justify-center gap-1 rounded-full border border-transparent bg-admin-selected px-2.5 text-[14px] font-black uppercase tracking-wider text-admin-selected-foreground shadow-[var(--admin-control-selected-shadow)] transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
           type="button"
           :disabled="effectiveSaving"
           title="保存并启用 ExchangeRate-API Key；请求 base 跟随后台录入币种"
@@ -28,7 +28,7 @@
         </button>
         <button
           v-if="canEdit"
-          class="inline-flex h-7 items-center justify-center gap-1 rounded-full border border-dashed border-border/80 bg-background px-2.5 text-xs font-black uppercase tracking-wider text-foreground transition hover:bg-muted active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+          class="inline-flex h-7 items-center justify-center gap-1 rounded-full border border-dashed border-border/80 bg-background px-2.5 text-[14px] font-black uppercase tracking-wider text-foreground transition hover:bg-muted active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
           type="button"
           :disabled="syncDisabled"
           title="先保存当前 ExchangeRate-API Key 和启用状态，再同步一次汇率缓存；同步目标由启用市场的展示币种决定"
@@ -40,15 +40,15 @@
       </div>
     </div>
 
-    <p v-if="lastSaveMessage" class="mt-3 rounded-lg border px-3 py-2 text-xs font-semibold" :class="lastSaveMessageClass">
+    <p v-if="lastSaveMessage" class="mt-3 rounded-lg border px-3 py-2 text-[14px] font-semibold" :class="lastSaveMessageClass">
       {{ lastSaveMessage }}
     </p>
 
     <div class="mt-4 grid gap-4 md:grid-cols-2">
       <div class="flex items-center justify-between gap-3 rounded-xl border bg-background/70 px-3 py-2.5 md:col-span-2">
         <div>
-          <span class="text-xs font-bold text-foreground">启用汇率接口</span>
-          <p class="mt-0.5 text-xs text-muted-foreground">这里只管理 API 启用状态和 Key；请求 base 来自后台录入币种，quote targets 来自市场 TAB 的展示币种。</p>
+          <span class="text-[14px] font-bold text-foreground">启用汇率接口</span>
+          <p class="mt-0.5 text-[14px] text-muted-foreground">这里只管理 API 启用状态和 Key；请求 base 来自后台录入币种，quote targets 来自市场 TAB 的展示币种。</p>
         </div>
         <Switch
           :model-value="exchangeRateApiEnabledInput"
@@ -59,11 +59,11 @@
       </div>
 
       <div class="rounded-xl border bg-background/70 px-3 py-2.5">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">Provider</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">Provider</p>
         <p class="mt-1 text-sm font-black text-foreground">ExchangeRate-API</p>
       </div>
       <div class="rounded-xl border bg-background/70 px-3 py-2.5">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">请求 base</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">请求 base</p>
         <p class="mt-1 text-sm font-black text-foreground">{{ sourceBaseCurrency }}</p>
       </div>
 
@@ -95,7 +95,7 @@
               <Eye v-else class="size-4" />
             </Button>
           </div>
-          <p class="break-all font-mono text-[11px] font-semibold text-muted-foreground">
+          <p class="break-all font-mono text-[14px] font-semibold text-muted-foreground">
             后端实际请求示例：{{ maskedExchangeRateApiRequestPreview }}
           </p>
         </div>

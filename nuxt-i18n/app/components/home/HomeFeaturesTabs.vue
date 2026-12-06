@@ -114,7 +114,7 @@ const visibleBullets = (item: { bullets?: string[] }) => {
   flex: 0 0 auto;
   padding-top: 2px;
   color: var(--tz-site-accent, #059669);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.12em;
 }
@@ -141,7 +141,7 @@ const visibleBullets = (item: { bullets?: string[] }) => {
   margin: 0;
   padding: 0;
   color: var(--tz-text-secondary, rgba(203, 213, 225, 0.72));
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.35;
   list-style: none;
 }
@@ -192,7 +192,7 @@ const visibleBullets = (item: { bullets?: string[] }) => {
 
   .home-features-tabs__description,
   .home-features-tabs__bullets {
-    font-size: 12px;
+    font-size: 14px;
   }
 
 }

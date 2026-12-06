@@ -47,14 +47,14 @@
 
           <AdminFormField label="API Key" class="lg:col-span-2">
             <Input v-model.trim="form.api_key" class="font-mono" type="password" autocomplete="new-password" />
- <p v-if="mode === 'edit'&& form.api_key_configured" class="mt-1 text-[10px] text-muted-foreground">
+ <p v-if="mode === 'edit'&& form.api_key_configured" class="mt-1 text-[14px] text-muted-foreground">
               已配置 API Key；留空保存时会保持原值，输入新值才覆盖。
             </p>
           </AdminFormField>
 
           <AdminFormField label="Webhook Secret" class="lg:col-span-2">
             <Input v-model.trim="form.webhook_secret" class="font-mono" type="password" autocomplete="new-password" />
- <p v-if="mode === 'edit'&& form.webhook_secret_configured" class="mt-1 text-[10px] text-muted-foreground">
+ <p v-if="mode === 'edit'&& form.webhook_secret_configured" class="mt-1 text-[14px] text-muted-foreground">
               已配置 Webhook Secret；留空保存时会保持原值，输入新值才覆盖。
             </p>
           </AdminFormField>
@@ -62,39 +62,39 @@
           <AdminFormField label="Webhook 回调地址" class="lg:col-span-4">
             <Input
               :model-value="webhookUrl || '填写 Provider 代码后自动生成'"
-              class="font-mono text-[11px]"
+              class="font-mono text-[14px]"
               readonly
             />
           </AdminFormField>
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">启用配置 / ENABLED</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">停用后不会参与追踪号注册和轨迹同步。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">启用配置 / ENABLED</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">停用后不会参与追踪号注册和轨迹同步。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用追踪 Provider" />
           </div>
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">Webhook</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">后续由 Provider 主动推送轨迹事件。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">Webhook</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">后续由 Provider 主动推送轨迹事件。</p>
             </div>
             <Switch v-model="form.webhook_enabled" aria-label="启用 Webhook" />
           </div>
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">自动注册</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">发货后自动把追踪号注册到 Provider。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">自动注册</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">发货后自动把追踪号注册到 Provider。</p>
             </div>
             <Switch v-model="form.auto_register" aria-label="启用自动注册追踪号" />
           </div>
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">轮询同步</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">Webhook 不可用时按周期拉取轨迹。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">轮询同步</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">Webhook 不可用时按周期拉取轨迹。</p>
             </div>
             <Switch v-model="form.polling_enabled" aria-label="启用轮询同步" />
           </div>
@@ -116,7 +116,7 @@
           </AdminFormField>
         </section>
 
-        <div class="rounded-lg border bg-muted/35 p-3 text-xs text-muted-foreground">
+        <div class="rounded-lg border bg-muted/35 p-3 text-[14px] text-muted-foreground">
           稳定规则：承运商只维护物流公司资料；聚合线路维护承运商线路身份和覆盖国家；线路计费模板维护客户运费；追踪 Provider 只维护第三方追踪 API 凭证和同步策略。
         </div>
 

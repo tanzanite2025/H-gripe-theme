@@ -180,7 +180,7 @@ const retryHomeMainProductCategories = () => {
   padding: 0.25rem 0.75rem;
   background: rgba(5, 150, 105, 0.1);
   color: var(--tz-site-accent);
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.16em;
   line-height: 1.25;
@@ -240,7 +240,7 @@ const retryHomeMainProductCategories = () => {
   top: 0.75rem;
   left: 0.75rem;
   color: rgba(255, 255, 255, 0.82);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.16em;
 }
@@ -281,7 +281,7 @@ const retryHomeMainProductCategories = () => {
   align-items: center;
   gap: 0.3rem;
   color: var(--tz-site-accent);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;

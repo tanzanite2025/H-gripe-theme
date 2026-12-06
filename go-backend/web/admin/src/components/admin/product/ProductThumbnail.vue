@@ -5,7 +5,7 @@
     :title="thumbnail.alt"
   >
     <img :src="thumbnail.src" :alt="thumbnail.alt" class="h-full w-full object-cover" />
-    <span class="absolute left-1 top-1 rounded-full bg-black/55 px-1.5 py-0.5 text-[10px] font-bold leading-none text-white backdrop-blur">
+    <span class="absolute left-1 top-1 rounded-full bg-black/55 px-1.5 py-0.5 text-[14px] font-bold leading-none text-white backdrop-blur">
       {{ thumbnail.label }}
     </span>
   </div>
@@ -17,7 +17,7 @@
     <div class="flex flex-col items-center gap-0.5">
       <Video v-if="thumbnail.kind === 'video'" class="size-5" />
       <ImageIcon v-else class="size-5" />
-      <span class="text-[10px] font-medium leading-none">{{ thumbnail.label }}</span>
+      <span class="text-[14px] font-medium leading-none">{{ thumbnail.label }}</span>
     </div>
   </div>
 </template>

@@ -4,6 +4,9 @@
   "question": {
     "back": "返回"
   },
+  "axleQuestion": {
+    "unknown": "我不知道"
+  },
   "questionPagination": {
     "label": "问题卡片",
     "goToQuestion": "显示问题"

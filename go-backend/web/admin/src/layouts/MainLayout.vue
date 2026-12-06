@@ -73,11 +73,17 @@
             </Tooltip>
 
             <div class="min-w-0">
-              <span v-if="panelLabel" class="hidden text-[9px] font-black uppercase tracking-widest text-muted-foreground/60 sm:block">{{ panelLabel }}</span>
+              <span v-if="panelLabel" class="hidden text-[14px] font-black uppercase tracking-widest text-muted-foreground/60 sm:block">{{ panelLabel }}</span>
               <strong class="block truncate text-sm font-black tracking-tighter uppercase">{{ routeTitle }}</strong>
             </div>
           </div>
-          <AdminLanguageSwitcher class="ml-auto" />
+          <div class="ml-auto flex items-center gap-2">
+            <AdminGlobalSearchAction
+              v-if="!route.meta.standaloneTool"
+              :navigation-items="permittedNavigationItems"
+            />
+            <AdminLanguageSwitcher />
+          </div>
         </header>
 
         <div class="shrink-0 border-b border-dashed border-slate-200 bg-white/80 px-3 py-2 backdrop-blur sm:px-4 lg:px-6">
@@ -89,15 +95,13 @@
           </div>
         </div>
 
-        <main class="min-h-0 flex-1 overflow-auto bg-muted/35 p-3 sm:p-4 lg:p-6">
+        <main class="min-h-0 flex-1 overflow-auto bg-muted/35 p-3 pb-24 sm:p-4 sm:pb-24 lg:p-6 lg:pb-24">
           <div class="mx-auto h-full min-h-0 w-full max-w-none sm:w-[95%]">
             <router-view />
           </div>
         </main>
 
         <AdminBottomUtilityDockToolActions
-          v-if="!route.meta.standaloneTool"
-          :navigation-items="permittedNavigationItems"
           :can-view-customer-service="canViewCustomerService"
         />
       </section>
@@ -132,6 +136,7 @@ import {
 } from '@lucide/vue'
 import AdminSidebar from '@/components/admin/AdminSidebar.vue'
 import AdminBottomUtilityDockToolActions from '@/components/admin/AdminBottomUtilityDockToolActions.vue'
+import AdminGlobalSearchAction from '@/components/admin/search/AdminGlobalSearchAction.vue'
 import AdminLanguageSwitcher from '@/components/admin/AdminLanguageSwitcher.vue'
 import AdminTabBar from '@/components/admin/AdminTabBar.vue'
 import {
@@ -162,9 +167,7 @@ const mobileSidebarOpen = ref(false)
 const logoutDialogOpen = ref(false)
 const logoutLoading = ref(false)
 const user = computed(() => authStore.user)
-const canViewCustomerService = computed(() => (
-  !route.meta.standaloneTool && authStore.hasPermission('ticket:view')
-))
+const canViewCustomerService = computed(() => authStore.hasPermission('ticket:view'))
 const { brandInitial, brandName, panelLabel, loadAdminBranding, setAdminDocumentTitle } = useAdminBranding()
 
 const permittedNavigationItems = computed(() => filterNavigationItems(adminNavigationItems, (permission) => authStore.hasPermission(permission)))

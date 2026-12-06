@@ -70,7 +70,7 @@ const emit = defineEmits<{
 
 .wheelset-selection-outcome-panel__eyebrow {
   color: var(--tz-site-accent, #059669);
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -85,7 +85,7 @@ const emit = defineEmits<{
 
 .wheelset-selection-outcome-panel__copy p {
   color: var(--tz-text-muted, #94a3b8);
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -103,7 +103,7 @@ const emit = defineEmits<{
   gap: 0.5rem;
   border-radius: 0.7rem;
   padding: 0 0.9rem;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
 }
 

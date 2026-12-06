@@ -11,7 +11,7 @@
           <section class="grid gap-4 border-t border-dashed pt-6 first:border-t-0 first:pt-0 lg:grid-cols-[170px_minmax(0,1fr)]">
             <div>
               <h3 class="text-sm font-black tracking-tighter uppercase text-foreground">正文内容</h3>
-              <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
                 文章标题、摘要与 Markdown 正文。
               </p>
             </div>
@@ -43,7 +43,7 @@
                 <AdminFormField label="内容（Markdown）" class="md:col-span-2">
                   <Textarea
                     v-model="form.content"
-                    class="min-h-80 resize-y font-mono text-[13px] leading-6"
+                    class="min-h-80 resize-y font-mono text-[14px] leading-6"
                     placeholder="请输入文章内容"
                   />
                 </AdminFormField>
@@ -54,7 +54,7 @@
           <section class="grid gap-4 border-t border-dashed pt-6 first:border-t-0 first:pt-0 lg:grid-cols-[170px_minmax(0,1fr)]">
             <div>
               <h3 class="text-sm font-black tracking-tighter uppercase text-foreground">发布信息</h3>
-              <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
                 控制文章状态、封面图和内容标签。
               </p>
             </div>
@@ -91,7 +91,7 @@
                         @update:model-value="toggleCategory(category.id, $event)"
                       />
                       <span>{{ category.name }}</span>
-                      <span class="ml-auto text-xs text-muted-foreground">{{ category.slug }}</span>
+                      <span class="ml-auto text-[14px] text-muted-foreground">{{ category.slug }}</span>
                     </label>
                   </div>
                   <p v-else class="text-sm text-muted-foreground">当前语言暂无分类，请先创建分类。</p>

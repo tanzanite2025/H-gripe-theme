@@ -21,8 +21,8 @@
         <div class="space-y-2 rounded-xl bg-muted/30 p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-black text-foreground">关联产品</p>
-              <p class="mt-0.5 text-[11px] text-muted-foreground">前台读取这些产品生成链接。</p>
+              <p class="text-[14px] font-black text-foreground">关联产品</p>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">前台读取这些产品生成链接。</p>
             </div>
             <Button type="button" variant="outline" size="sm" @click="emit('open-product-picker')">
               <Plus class="size-3.5" />
@@ -33,7 +33,7 @@
             <span
               v-for="product in form.product_links"
               :key="String(product.product_id)"
-              class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-[11px] font-bold text-foreground"
+              class="inline-flex max-w-full items-center gap-1.5 rounded-full bg-background px-2.5 py-1 text-[14px] font-bold text-foreground"
             >
               <span class="max-w-48 truncate">{{ product.name || product.slug || product.product_id }}</span>
               <button
@@ -46,14 +46,14 @@
               </button>
             </span>
           </div>
-          <p v-else class="text-xs text-muted-foreground">暂无关联产品。</p>
+          <p v-else class="text-[14px] text-muted-foreground">暂无关联产品。</p>
         </div>
 
         <section class="space-y-3 rounded-xl bg-muted/30 p-3">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-xs font-black text-foreground">图库图片</p>
-              <p class="mt-0.5 text-[11px] text-muted-foreground">从媒体仓库选择图片，可一次添加多张。</p>
+              <p class="text-[14px] font-black text-foreground">图库图片</p>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">从媒体仓库选择图片，可一次添加多张。</p>
             </div>
             <Button type="button" variant="outline" size="sm" @click="emit('add-image')">
               <Plus class="size-3.5" />
@@ -67,7 +67,7 @@
               :key="image.id === null ? `new-${index}` : String(image.id)"
               class="min-w-0 space-y-2"
             >
-              <p class="text-[11px] font-black uppercase tracking-wide text-muted-foreground">
+              <p class="text-[14px] font-black uppercase tracking-wide text-muted-foreground">
                 图片 {{ index + 1 }}
               </p>
               <GalleryImageFields
@@ -80,7 +80,7 @@
               />
             </div>
           </div>
-          <p v-else class="text-xs text-muted-foreground">暂无图片，点击“添加图片”开始配置。</p>
+          <p v-else class="text-[14px] text-muted-foreground">暂无图片，点击“添加图片”开始配置。</p>
         </section>
 
         <DialogFooter>

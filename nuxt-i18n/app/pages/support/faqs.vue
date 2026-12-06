@@ -242,7 +242,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   transform: translateY(-50%);
   color: var(--tz-text-muted);
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 .faqs-search__clear:hover {
@@ -305,7 +305,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     border: 1px solid rgba(4, 120, 87, 0.28);
     background: rgba(5, 150, 105, 0.2);
     color: var(--tz-text-accent);
-    font-size: 0.58rem;
+    font-size: 14px;
     font-weight: 900;
     line-height: 1.2;
     text-transform: uppercase;
@@ -324,7 +324,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     max-width: none;
     margin: 0.25rem 0 0;
     color: var(--tz-text-secondary);
-    font-size: 0.78rem;
+    font-size: 14px;
     text-align: left;
   }
 
@@ -338,7 +338,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     border-radius: 0.9rem;
     border-color: rgba(20, 32, 43, 0.14);
     background: var(--tz-card-surface);
-    font-size: 0.82rem;
+    font-size: 14px;
   }
 
   .faqs-search__input:focus {
@@ -374,7 +374,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     display: block;
     padding: 0.25rem 0.75rem 0.35rem;
     color: var(--tz-text-muted);
-    font-size: 0.58rem;
+    font-size: 14px;
     font-weight: 900;
     line-height: 1.2;
     text-transform: uppercase;
@@ -403,7 +403,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     background: transparent !important;
     box-shadow: none !important;
     color: var(--tz-text-secondary);
-    font-size: 0.74rem;
+    font-size: 14px;
     font-weight: 900;
     line-height: 1.25;
     text-align: left;

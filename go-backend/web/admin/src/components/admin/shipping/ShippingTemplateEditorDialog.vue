@@ -38,8 +38,8 @@
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">启用模板 / ENABLED</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">停用后不会参与运费规则计算。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">启用模板 / ENABLED</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">停用后不会参与运费规则计算。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用运费模板" />
           </div>
@@ -54,8 +54,8 @@
 
           <div v-if="!isSystemFreeShippingTemplate" class="flex items-end justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">开启免运 / FREE SHIPPING</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">订单金额达到门槛时返回 0 运费。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">开启免运 / FREE SHIPPING</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">订单金额达到门槛时返回 0 运费。</p>
             </div>
             <Switch v-model="form.free_shipping" aria-label="开启免运" />
           </div>
@@ -63,8 +63,8 @@
           <div v-if="isSystemFreeShippingTemplate" class="flex items-center gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-3 py-2.5 lg:col-span-3">
             <Globe2 class="size-4 text-emerald-600" />
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">系统免邮 / SYSTEM FREE SHIPPING</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">仅下面选中的国家返回 0 运费；未选国家会被后端报价和下单校验拒绝。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">系统免邮 / SYSTEM FREE SHIPPING</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">仅下面选中的国家返回 0 运费；未选国家会被后端报价和下单校验拒绝。</p>
             </div>
           </div>
 
@@ -75,7 +75,7 @@
 
         <section v-if="isSystemFreeShippingTemplate" class="space-y-3 rounded-lg border border-emerald-500/25 bg-emerald-500/5 p-4">
           <ShippingFreeShippingCountrySelector v-model="form.free_shipping_countries" />
-          <p v-if="errors.free_shipping_countries" class="text-xs font-medium text-destructive">{{ errors.free_shipping_countries }}</p>
+          <p v-if="errors.free_shipping_countries" class="text-[14px] font-medium text-destructive">{{ errors.free_shipping_countries }}</p>
         </section>
 
         <section v-if="!isSystemFreeShippingTemplate" class="space-y-3 rounded-lg border p-4">
@@ -85,13 +85,13 @@
               <SelectContent><SelectItem v-for="aggregate in routeAggregates.filter(item => item.enabled)" :key="aggregate.id" :value="String(aggregate.id)">{{ aggregate.name }}</SelectItem></SelectContent>
             </Select>
           </AdminFormField>
-          <p class="font-mono text-xs text-muted-foreground">配送国家：{{ selectedRouteAggregate?.countries || '请先选择聚合线路' }}</p>
+          <p class="font-mono text-[14px] text-muted-foreground">配送国家：{{ selectedRouteAggregate?.countries || '请先选择聚合线路' }}</p>
         </section>
 
         <section v-if="!isSystemFreeShippingTemplate" class="space-y-3 rounded-lg border border-blue-500/25 bg-blue-500/5 p-4">
           <div>
             <h3 class="text-sm font-black tracking-tight">客户线路计费</h3>
-            <p class="mt-1 text-xs leading-5 text-muted-foreground">这里定义向客户收取多少；4PX、燕文线路上的供应商成本字段不会参与 Checkout 报价。</p>
+            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">这里定义向客户收取多少；4PX、燕文线路上的供应商成本字段不会参与 Checkout 报价。</p>
           </div>
           <div class="grid gap-3 md:grid-cols-3">
             <AdminFormField label="计费口径">
@@ -120,7 +120,7 @@
 
         <section v-if="!isSystemFreeShippingTemplate" class="rounded-lg border bg-background px-3 py-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="text-xs leading-5 text-muted-foreground">
+            <div class="text-[14px] leading-5 text-muted-foreground">
               运费金额按本模板源币种 {{ sourceBaseCurrency }} 录入；按钮只刷新展示快照，不会修改默认运费、免运门槛或规则金额。
             </div>
             <Button
@@ -133,20 +133,20 @@
               <RefreshCw class="size-3.5" :class="{ 'animate-spin': displayPriceLoading }" />
               {{ displayPriceLoading ? '填充中' : '按汇率填充次币种' }}
             </Button>
-            <p v-if="displayPriceError" class="basis-full text-xs font-medium text-destructive">{{ displayPriceError }}</p>
+            <p v-if="displayPriceError" class="basis-full text-[14px] font-medium text-destructive">{{ displayPriceError }}</p>
           </div>
 
           <div v-if="displayPriceRows.length" class="mt-3 grid gap-2 md:grid-cols-2 xl:grid-cols-3">
             <div v-for="row in displayPriceRows" :key="row.key" class="rounded-md border bg-muted/20 px-2.5 py-2">
               <div class="flex items-center justify-between gap-2">
-                <span class="truncate text-xs font-semibold text-foreground">{{ row.label }}</span>
-                <span class="font-mono text-[11px] text-muted-foreground">{{ row.baseCurrency }} {{ Number(row.amount || 0).toFixed(2) }}</span>
+                <span class="truncate text-[14px] font-semibold text-foreground">{{ row.label }}</span>
+                <span class="font-mono text-[14px] text-muted-foreground">{{ row.baseCurrency }} {{ Number(row.amount || 0).toFixed(2) }}</span>
               </div>
               <div class="mt-1.5 flex flex-wrap gap-1.5">
                 <span
                   v-for="price in row.prices"
                   :key="price.quote_currency || price.currency"
-                  class="rounded-md border px-1.5 py-0.5 font-mono text-[11px]"
+                  class="rounded-md border px-1.5 py-0.5 font-mono text-[14px]"
  :class="price.fallback_reason ? 'border-amber-500/30 bg-amber-500/10 text-amber-700 dark:text-amber-200': 'bg-background text-foreground'"
                 >
                   {{ formatDisplayPriceResult(price) }}
@@ -160,7 +160,7 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 class="text-sm font-black tracking-tighter uppercase text-foreground">规则矩阵</h3>
-              <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">选择聚合线路覆盖的国家；最大值为 0 表示不设上限。</p>
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">选择聚合线路覆盖的国家；最大值为 0 表示不设上限。</p>
             </div>
             <Button type="button" variant="outline" size="sm" @click="addRule">
               <Plus class="size-3.5" />

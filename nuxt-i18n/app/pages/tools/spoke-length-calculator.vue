@@ -449,7 +449,7 @@ useHead(() => ({
   border-radius: 9999px;
   background: rgba(5, 150, 105, 0.12);
   color: #047857;
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -464,7 +464,7 @@ useHead(() => ({
 .spoke-result-step__subtitle {
   margin: 3px 0 0;
   color: var(--tz-text-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -517,7 +517,7 @@ useHead(() => ({
 
   .spoke-page :deep(.spoke-step-navigation__label) {
     display: inline;
-    font-size: 0.8125rem;
+    font-size: 14px;
   }
 
   .spoke-page :deep(.spoke-calculator__calculate-button) {
@@ -532,7 +532,7 @@ useHead(() => ({
   .spoke-page :deep(.spoke-step-progress__button) {
     width: 35px;
     height: 35px;
-    font-size: 0.75rem;
+    font-size: 14px;
   }
 
   .spoke-page :deep(.spoke-head-step),

@@ -112,14 +112,14 @@ const requestError = computed(() => Boolean(error.value))
 
 .brand-wheelset-spoke-repair-kit-products__note strong {
   color: var(--spoke-ink, #17212b);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 850;
 }
 
 .brand-wheelset-spoke-repair-kit-products__note p {
   margin: 0;
   color: var(--spoke-muted, #64748b);
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -131,7 +131,7 @@ const requestError = computed(() => Boolean(error.value))
 .brand-wheelset-spoke-repair-kit-products__eyebrow {
   margin: 0;
   color: var(--spoke-blue, #2563eb);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;

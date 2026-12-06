@@ -61,7 +61,7 @@
       <AdminFilterPanel>
         <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_220px_1fr_auto]" @submit.prevent="applyDisputeFilters">
           <label class="block space-y-1">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
             <select v-model="disputeFilters.provider" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
               <option value="">全部渠道</option>
               <option value="stripe">Stripe</option>
@@ -69,18 +69,18 @@
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
             <Input v-model="disputeFilters.status" placeholder="例如 needs_response / OPEN" />
           </label>
           <label class="block space-y-1">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
             <Input v-model="disputeFilters.search" placeholder="拒付号、订单号、邮箱、物流单号" />
           </label>
           <div class="flex items-end gap-2">
-            <Button type="submit" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" :disabled="disputeLoading">
+            <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="disputeLoading">
               查询
             </Button>
-            <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" @click="resetDisputeFilters">
+            <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetDisputeFilters">
               重置
             </Button>
           </div>

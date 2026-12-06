@@ -1177,7 +1177,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   .header-mega-card {
     --mega-card-padding: 8px;
     --mega-card-child-offset: 12px;
-    --mega-card-title-size: 13px;
+    --mega-card-title-size: 14px;
     --mega-card-child-title-size: var(--mega-card-title-size);
     min-height: 0;
     width: 100%;

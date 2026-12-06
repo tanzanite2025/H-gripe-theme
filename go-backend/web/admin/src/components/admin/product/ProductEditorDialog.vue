@@ -19,13 +19,13 @@
           @wheel.stop
           @touchmove.stop
         >
-          <ol class="grid gap-1.5 rounded-lg border border-dashed bg-muted/20 p-2 text-xs text-muted-foreground sm:grid-cols-2 xl:grid-cols-4">
+          <ol class="grid gap-1.5 rounded-lg border border-dashed bg-muted/20 p-2 text-[14px] text-muted-foreground sm:grid-cols-2 xl:grid-cols-4">
             <li
               v-for="step in (isDedicatedCarbonRim ? carbonRimEditorSteps : productEditorSteps)"
               :key="step.no"
               class="flex min-w-0 items-center gap-2 rounded-md bg-background/70 px-2.5 py-1.5"
             >
-              <span class="font-mono text-[10px] font-black text-primary">{{ step.no }}</span>
+              <span class="font-mono text-[14px] font-black text-primary">{{ step.no }}</span>
               <button v-if="isDedicatedCarbonRim" type="button" class="min-w-0 truncate text-left font-semibold text-foreground" @click="navigateToCarbonRimEditorSection(step.no)">{{ step.label }}</button>
               <strong v-else class="min-w-0 truncate text-foreground">{{ step.label }}</strong>
             </li>
@@ -155,7 +155,7 @@
                 @set-active="(...args) => emit('set-variant-active', ...args)"
               />
             </div>
-            <p v-if="errors.variants" class="mt-2 text-xs font-medium text-destructive">{{ errors.variants }}</p>
+            <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
           <ProductProfitabilitySection
@@ -196,7 +196,7 @@
 
         </div>
 
-        <div v-if="isDedicatedCarbonRim" id="carbon-rim-save-review" class="shrink-0 border-t px-5 py-2 text-xs text-muted-foreground">
+        <div v-if="isDedicatedCarbonRim" id="carbon-rim-save-review" class="shrink-0 border-t px-5 py-2 text-[14px] text-muted-foreground">
           单只碳纤维碟刹车圈 · {{ form.carbon_rim_specification?.model || '型号待填写' }} · {{ form.variants.length }} 个销售 SKU · {{ form.media.length }} 项媒体
         </div>
         <DialogFooter class="mx-0 mb-0 shrink-0 rounded-b-[32px] border-t bg-background/95 px-5 py-4 backdrop-blur">

@@ -1,7 +1,7 @@
 <template>
   <fieldset class="min-w-0 space-y-2" :disabled="locked || loading">
     <legend class="text-sm font-medium">{{ position === 'front' ? '前轮' : '后轮' }}轴接口标准</legend>
-    <p class="text-xs text-muted-foreground">只选择随此销售项提供且有制造商资料支持的接口；另购端盖不计入。</p>
+    <p class="text-[14px] text-muted-foreground">只选择随此销售项提供且有制造商资料支持的接口；另购端盖不计入。</p>
     <p v-if="loading" class="text-sm text-muted-foreground">正在加载标准目录…</p>
     <p v-else-if="error" role="alert" class="text-sm text-destructive">{{ error }}</p>
     <p v-else-if="!visibleStandards.length" class="text-sm text-muted-foreground">暂无审核通过、允许新选的规格，请先维护轴接口标准目录。</p>
@@ -18,7 +18,7 @@
         </SelectItem>
       </SelectContent>
     </Select>
-    <ul v-if="selectedStandards.length" class="space-y-1 text-xs text-muted-foreground">
+    <ul v-if="selectedStandards.length" class="space-y-1 text-[14px] text-muted-foreground">
       <li v-for="standard in selectedStandards" :key="standard.standard_code">
         {{ standard.display_name }} · 开档 {{ standard.hub_over_locknut_dimension_mm }} mm · 接口直径 {{ standard.dropout_interface_diameter_mm ?? '—' }} mm
         <span v-if="standard.lifecycle_status !== 'active'"> · {{ standard.lifecycle_status === 'retired' ? '停止新选，可保留已有引用' : '已撤回，不能用于匹配，请重新选择' }}</span>

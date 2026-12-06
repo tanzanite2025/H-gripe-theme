@@ -516,7 +516,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -1px 0 var(--tz-border-subtle);
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -525,7 +525,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: 0.6875rem;
+  font-size: 14px;
 }
 
 .quickbuy-selected-card-image {
@@ -554,7 +554,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
 .quickbuy-selected-card-title {
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -563,7 +563,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
 .quickbuy-selected-card-step {
   overflow: hidden;
   color: rgba(5, 150, 105, 0.82);
-  font-size: 0.625rem;
+  font-size: 14px;
   font-weight: 700;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -576,7 +576,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   gap: 0.35rem;
   overflow: hidden;
   color: var(--tz-text-muted);
-  font-size: 0.625rem;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -591,7 +591,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   border-radius: 0.5rem;
   color: var(--tz-text-primary);
   background: var(--tz-surface-subtle);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -611,7 +611,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -1px 0 var(--tz-border-subtle);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 700;
   transition: background-color 160ms ease, transform 160ms ease;
 }
@@ -641,7 +641,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   border-radius: 999px;
   color: rgba(5, 150, 105, 0.9);
   background: rgba(5, 150, 105, 0.08);
-  font-size: 0.5625rem;
+  font-size: 14px;
   line-height: 1;
 }
 
@@ -685,7 +685,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   background: var(--tz-input-surface) !important;
   background-image: none !important;
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.82);
-  font-size: 0.75rem;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -781,7 +781,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
 .quickbuy-summary-stat__label {
   overflow: hidden;
   color: var(--tz-text-muted);
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.1;
   text-overflow: ellipsis;
@@ -830,7 +830,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
     0 6px 18px rgba(20, 32, 43, 0.08),
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -1px 0 var(--tz-border-subtle);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   text-align: center;
   transition: background-color 160ms ease, opacity 160ms ease;
@@ -894,7 +894,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   .quickbuy-summary-stat__label {
     max-width: 100%;
     overflow: visible;
-    font-size: 0.6rem;
+    font-size: 14px;
     text-align: center;
     text-overflow: clip;
   }
@@ -1005,7 +1005,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
     border-radius: 0.35rem;
     color: var(--tz-text-muted);
     background: var(--quickbuy-control-surface, var(--tz-input-surface));
-    font-size: 0.625rem;
+    font-size: 14px;
     font-weight: 800;
   }
 
@@ -1013,7 +1013,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
     min-width: 0;
     flex: 1;
     overflow: hidden;
-    font-size: 0.6875rem;
+    font-size: 14px;
     font-weight: 750;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1082,18 +1082,18 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
   }
 
   .quickbuy-mobile-product-row .quickbuy-selected-card-title {
-    font-size: 0.75rem;
+    font-size: 14px;
   }
 
   .quickbuy-mobile-product-row .quickbuy-selected-card-meta {
-    font-size: 0.625rem;
+    font-size: 14px;
   }
 
   .quickbuy-mobile-product-row .quickbuy-selected-card-quantity {
     min-width: 2rem;
     height: 2rem;
     padding: 0 0.25rem;
-    font-size: 0.75rem;
+    font-size: 14px;
   }
 
   .quickbuy-mobile-product-details {
@@ -1195,14 +1195,14 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
 
   .quickbuy-summary-stat__label {
     max-width: 100%;
-    font-size: 0.5625rem;
+    font-size: 14px;
     line-height: 1;
   }
 
   .quickbuy-summary-stat__value,
   .quickbuy-summary-stat--price .quickbuy-summary-stat__value {
     max-width: 100%;
-    font-size: 0.8125rem;
+    font-size: 14px;
     line-height: 1.1;
   }
 
@@ -1210,7 +1210,7 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
     min-height: 2.5rem;
     gap: 0.25rem;
     padding: 0.45rem 0.3rem;
-    font-size: 0.6875rem;
+    font-size: 14px;
   }
 
   .quickbuy-summary-action :deep(svg) {

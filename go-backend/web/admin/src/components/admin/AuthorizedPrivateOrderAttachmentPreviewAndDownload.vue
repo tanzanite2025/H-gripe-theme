@@ -1,15 +1,15 @@
 <template>
   <div class="space-y-2">
     <div class="flex flex-wrap items-center gap-2">
-      <button type="button" class="text-xs font-semibold underline disabled:opacity-50" :disabled="loading || !path" @click="loadAuthorizedPrivateAttachmentPreview">{{ loading ? '加载中…' : label }}</button>
-      <button type="button" class="text-xs underline disabled:opacity-50" :disabled="loading || !path" @click="downloadAuthorizedPrivateAttachment">下载</button>
+      <button type="button" class="text-[14px] font-semibold underline disabled:opacity-50" :disabled="loading || !path" @click="loadAuthorizedPrivateAttachmentPreview">{{ loading ? '加载中…' : label }}</button>
+      <button type="button" class="text-[14px] underline disabled:opacity-50" :disabled="loading || !path" @click="downloadAuthorizedPrivateAttachment">下载</button>
     </div>
-    <p v-if="error" role="alert" class="text-xs text-destructive">{{ error }}</p>
+    <p v-if="error" role="alert" class="text-[14px] text-destructive">{{ error }}</p>
     <template v-if="previewURL">
       <img v-if="previewKind === 'image'" :src="previewURL" :alt="label" class="max-h-72 max-w-full rounded object-contain">
       <video v-else-if="previewKind === 'video'" :src="previewURL" controls preload="metadata" class="max-h-72 max-w-full rounded" />
-      <p v-else class="text-xs text-muted-foreground">此文件请下载后查看。</p>
-      <button type="button" class="block text-xs underline" @click="clearAuthorizedPrivateAttachmentPreview">关闭预览</button>
+      <p v-else class="text-[14px] text-muted-foreground">此文件请下载后查看。</p>
+      <button type="button" class="block text-[14px] underline" @click="clearAuthorizedPrivateAttachmentPreview">关闭预览</button>
     </template>
   </div>
 </template>

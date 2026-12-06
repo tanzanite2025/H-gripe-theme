@@ -80,6 +80,13 @@ const localizedRoute = (route: string) => localePath(route)
   color: var(--tz-text-primary);
 }
 
+@media (max-width: 768px) {
+  .guide-category-child-route-navigation-cards.buyer-guide-category-landing {
+    width: calc(100% + 4px);
+    margin-inline: -2px;
+  }
+}
+
 .guide-category-child-route-navigation-cards__header {
   max-width: 760px;
   margin-bottom: 2rem;
@@ -88,7 +95,7 @@ const localizedRoute = (route: string) => localePath(route)
 .guide-category-child-route-navigation-cards__eyebrow {
   margin: 0 0 0.55rem;
   color: var(--tz-text-accent, #047857);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.12em;
   line-height: 1.2;
@@ -170,7 +177,7 @@ const localizedRoute = (route: string) => localePath(route)
 
 .guide-category-child-route-navigation-cards__index {
   color: var(--tz-text-muted);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.1em;
 }
@@ -193,7 +200,7 @@ const localizedRoute = (route: string) => localePath(route)
   justify-content: flex-start;
   margin-top: auto;
   color: var(--tz-text-accent, #047857);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;

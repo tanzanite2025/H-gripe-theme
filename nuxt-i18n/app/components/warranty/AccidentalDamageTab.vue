@@ -46,7 +46,7 @@
              <li>{{ t('warrantyAccidentalDamage.sections.conditions.items.0') }}</li>
              <li>
                {{ t('warrantyAccidentalDamage.sections.conditions.items.1') }}
-               <p class="mt-2 text-xs tz-surface-subtle p-2 rounded border tz-border-strong/5">
+               <p class="mt-2 text-[14px] tz-surface-subtle p-2 rounded border tz-border-strong/5">
                  {{ t('warrantyAccidentalDamage.sections.conditions.note') }}
                </p>
              </li>

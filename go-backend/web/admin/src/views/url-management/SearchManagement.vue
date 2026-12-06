@@ -59,12 +59,12 @@
                   :href="storefrontHref(item.path)"
                   target="_blank"
                   rel="noreferrer"
-                  class="mt-1 block truncate font-mono text-[10px] text-primary hover:underline"
+                  class="mt-1 block truncate font-mono text-[14px] text-primary hover:underline"
                   @click.stop
                 >
                   {{ item.path }}
                 </a>
-                <p v-if="item.source_key" class="mt-1 truncate text-[10px] text-muted-foreground">
+                <p v-if="item.source_key" class="mt-1 truncate text-[14px] text-muted-foreground">
                   KEY / {{ item.source_key }}
                 </p>
               </div>
@@ -74,14 +74,14 @@
               <AdminStatusBadge :tone="sourceTone(item.source_type)">
                 {{ sourceLabel(item.source_type) }}
               </AdminStatusBadge>
-              <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ item.locale }}</p>
+              <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ item.locale }}</p>
             </TableCell>
 
             <TableCell>
               <AdminStatusBadge :tone="searchStatusTone(item)">
                 {{ searchStatusLabel(item) }}
               </AdminStatusBadge>
-              <p class="mt-1 text-[10px] text-muted-foreground">
+              <p class="mt-1 text-[14px] text-muted-foreground">
                 {{ searchConfigLabel(item) }}
               </p>
             </TableCell>
@@ -91,26 +91,26 @@
                 <span
                   v-for="keyword in profileFor(item)?.keywords || []"
                   :key="keyword"
-                  class="rounded-full border border-border/70 bg-background px-2 py-0.5 font-mono text-[10px] text-muted-foreground"
+                  class="rounded-full border border-border/70 bg-background px-2 py-0.5 font-mono text-[14px] text-muted-foreground"
                 >
                   {{ keyword }}
                 </span>
-                <span v-if="!(profileFor(item)?.keywords || []).length" class="text-xs text-muted-foreground">
+                <span v-if="!(profileFor(item)?.keywords || []).length" class="text-[14px] text-muted-foreground">
                   -
                 </span>
               </div>
             </TableCell>
 
             <TableCell>
-              <p class="truncate text-xs font-semibold">
+              <p class="truncate text-[14px] font-semibold">
                 {{ displayTitle(item) }}
               </p>
-              <p class="mt-1 line-clamp-2 text-[10px] text-muted-foreground">
+              <p class="mt-1 line-clamp-2 text-[14px] text-muted-foreground">
                 {{ displaySummary(item) }}
               </p>
             </TableCell>
 
-            <TableCell class="text-xs text-muted-foreground">
+            <TableCell class="text-[14px] text-muted-foreground">
               {{ formatRouteCatalogDate(profileFor(item)?.updated_at || profileFor(item)?.created_at || null) }}
             </TableCell>
 
@@ -146,7 +146,7 @@
       <DialogContent class="max-h-[calc(100dvh-1rem)] overflow-y-auto sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle>URL 搜索配置</DialogTitle>
-          <DialogDescription class="mt-1 break-all font-mono text-[10px]">
+          <DialogDescription class="mt-1 break-all font-mono text-[14px]">
             {{ editingRoute?.path || '正在加载 URL 信息' }}
           </DialogDescription>
         </DialogHeader>
@@ -158,28 +158,28 @@
         <form v-else class="space-y-4" @submit.prevent="save">
           <div class="grid gap-3 md:grid-cols-2">
             <label class="block space-y-1.5">
-              <span class="text-xs font-bold">启用搜索</span>
+              <span class="text-[14px] font-bold">启用搜索</span>
               <div class="flex items-center gap-2">
                 <Switch v-model="form.enabled" />
-                <span class="text-xs text-muted-foreground">
+                <span class="text-[14px] text-muted-foreground">
                   启用且路由有效、可搜索、可索引时进入前台搜索索引
                 </span>
               </div>
             </label>
 
             <label class="block space-y-1.5">
-              <span class="text-xs font-bold">权重</span>
+              <span class="text-[14px] font-bold">权重</span>
               <Input v-model="form.search_weight" type="number" min="0" step="1" />
             </label>
           </div>
 
           <label class="block space-y-1.5">
-            <span class="text-xs font-bold">展示标题</span>
+            <span class="text-[14px] font-bold">展示标题</span>
             <Input v-model="form.display_title" autocomplete="off" placeholder="默认沿用 URL 标题" />
           </label>
 
           <label class="block space-y-1.5">
-            <span class="text-xs font-bold">展示摘要</span>
+            <span class="text-[14px] font-bold">展示摘要</span>
             <Textarea
               v-model="form.display_summary"
               class="min-h-24"
@@ -188,13 +188,13 @@
           </label>
 
           <label class="block space-y-1.5">
-            <span class="text-xs font-bold">关键词</span>
+            <span class="text-[14px] font-bold">关键词</span>
             <Textarea
               v-model="keywordsModel"
-              class="min-h-32 font-mono text-xs"
+              class="min-h-32 font-mono text-[14px]"
               placeholder="每行一个关键词，例如：\nfaq\nsupport\nshipping"
             />
-            <p class="text-[10px] text-muted-foreground">
+            <p class="text-[14px] text-muted-foreground">
               支持换行、逗号、分号分隔。前台只读索引会按这些词匹配。
             </p>
           </label>

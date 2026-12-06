@@ -1,6 +1,6 @@
 <template>
   <label class="block space-y-1">
-    <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">{{ label }}</span>
+    <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ label }}</span>
     <Select :model-value="modelValue" @update:model-value="handleValueChange">
       <SelectTrigger class="h-9 w-full">
         <SelectValue />

@@ -11,10 +11,39 @@
   "partnershipChannels": {
     "title": "Choose Your Partnership Channel",
     "description": "Three ways to work together, shaped around your business or riding project.",
-    "conditionsNote": "Partnership terms are discussed for each project. MOQ, lead times and detailed cooperation terms are pending update.",
+    "conditionsNote": "Partnership terms are discussed for each project. OEM / ODM minimums, sample fees and other project costs are confirmed in the quotation.",
     "contactEyebrow": "Your partnership enquiry",
     "contactPanelTitle": "Discuss your partnership needs",
     "contactPanelDescription": "Use email or service chat to introduce your project and discuss the applicable partnership terms.",
+    "oemOdmDetails": "OEM / ODM capabilities and process",
+    "inquiryForm": {
+      "eyebrow": "Global partnerships",
+      "title": "Tell us about your project",
+      "description": "Share your contact details and partnership needs. We will add your enquiry to customer service chat and notify the support team by email.",
+      "partnershipType": "Partnership channel",
+      "businessType": "I am a",
+      "organization": "Company or organization",
+      "name": "Contact name",
+      "email": "Email address",
+      "whatsapp": "WhatsApp number (optional)",
+      "wechat": "WeChat ID or phone (optional)",
+      "message": "Project details and requirements",
+      "deliveryNote": "Your enquiry will be saved in the customer service conversation and emailed to the active support team.",
+      "cancel": "Cancel",
+      "submit": "Send enquiry",
+      "sending": "Sending...",
+      "submitFailed": "We could not send your enquiry. Please check your connection and try again.",
+      "emailDeliveryFailed": "Your enquiry is saved in customer service chat, but the support email notification could not be sent. Open the chat to continue with the support team.",
+      "openChat": "Open customer service chat",
+      "businessTypes": {
+        "brand": "Bicycle brand",
+        "bikeShop": "Bike shop or dealer",
+        "wheelBuilder": "Independent wheel builder",
+        "team": "Team or cycling club",
+        "rider": "Individual rider",
+        "other": "Other"
+      }
+    },
     "oemOdm": {
       "title": "OEM / ODM Brand Manufacturing",
       "audience": "For bicycle brands and product teams",
@@ -131,28 +160,5 @@
       "dealerBuilder": "Bike shop / wheel builder",
       "teamsAndAmbassadors": "Team / cycling ambassador"
     }
-  },
-  "partnershipFaq": {
-    "title": "B2B Partnership FAQ",
-    "description": "Information about minimum orders, lead times, samples and customs is being prepared. Confirmed policies will be added here.",
-    "pendingUpdate": "Pending update",
-    "minimumOrderQuantity": {
-      "question": "What is the minimum order quantity (MOQ) for OEM / ODM orders?",
-      "answer": "Minimum quantities and applicable conditions will be added once confirmed."
-    },
-    "leadTime": {
-      "question": "What are the production and delivery lead times?",
-      "answer": "Production schedules, delivery timelines and applicable conditions will be added once confirmed."
-    },
-    "samples": {
-      "question": "How do I request samples, and what are the costs and shipping process?",
-      "answer": "Sample requests, costs, shipping methods and next steps will be added once confirmed."
-    },
-    "customsAndDuties": {
-      "question": "Who handles customs clearance, import duties and taxes?",
-      "answer": "Customs documentation, responsibility for duties and taxes, and applicable trade terms will be added once confirmed."
-    },
-    "contactDescription": "For a current project, contact us to discuss the details.",
-    "contactCta": "Discuss a partnership"
   }
 }

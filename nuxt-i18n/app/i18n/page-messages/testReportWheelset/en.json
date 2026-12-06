@@ -5,6 +5,10 @@
     "prefix": "To learn more about wheelset shipping and assembly tests,",
     "link": "see Wheelset Assembly."
   },
+  "navigation": {
+    "previousTests": "Scroll to earlier tests",
+    "nextTests": "Scroll to later tests"
+  },
   "labels": {
     "purpose": "Purpose:",
     "testMethod": "Test Method:",

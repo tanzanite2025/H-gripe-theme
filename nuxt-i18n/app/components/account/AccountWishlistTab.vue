@@ -263,7 +263,7 @@ watch(
 .account-loading,
 .account-empty span {
   color: var(--tz-text-secondary);
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 
 .account-loading :deep(svg) {
@@ -274,7 +274,7 @@ watch(
 
 .account-message--error {
   color: #fca5a5;
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 
 .account-empty :deep(svg) {
@@ -294,7 +294,7 @@ watch(
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
   padding: var(--tz-pill-button-padding-block) 1rem;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 850;
   text-decoration: none;
   display: inline-flex;
@@ -354,7 +354,7 @@ watch(
   display: block;
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.84rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.35;
   text-decoration: none;
@@ -366,7 +366,7 @@ watch(
   display: block;
   margin-top: 0.2rem;
   color: #059669;
-  font-size: 0.79rem;
+  font-size: 14px;
   font-weight: 850;
 }
 
@@ -399,7 +399,7 @@ watch(
   color: var(--tz-text-primary);
   padding: 0.6rem 0.8rem;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 

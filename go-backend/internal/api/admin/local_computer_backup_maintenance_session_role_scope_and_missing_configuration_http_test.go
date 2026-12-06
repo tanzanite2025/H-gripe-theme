@@ -47,6 +47,7 @@ func TestLocalBackupSessionPreservesRoleScopesWithoutOpeningBusinessDatabase(t *
 			require.True(t, session.HasPermission(localbackup.PermissionView))
 			require.Equal(t, role == auth.RoleAdmin, session.HasPermission(localbackup.PermissionRestore))
 			require.Equal(t, role == auth.RoleAdmin, session.HasPermission(localbackup.PermissionExport))
+			require.Equal(t, role == auth.RoleAdmin, session.HasPermission(localbackup.PermissionDelete))
 			cfg.SiteID = "another-store"
 			_, err = cfg.AuthenticateMaintenanceSession(body.Token)
 			require.Error(t, err)

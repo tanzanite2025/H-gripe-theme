@@ -1,5 +1,6 @@
 {
   "label": "Työkalut",
+  "overviewLabel": "Työkalujen yleiskatsaus",
   "eyebrow": "Polkupyörän osien valinta",
   "description": "Hae, suodata ja vertaa osien teknisiä tietoja. Jokainen työkalu sisältää selitykset tulosten ymmärtämiseen.",
   "openTool": "Avaa työkalu",

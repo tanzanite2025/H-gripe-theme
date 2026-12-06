@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-black tracking-tighter uppercase">保修申请处理</h2>
-        <p class="mt-1 text-xs text-muted-foreground">保修申请按订单号进入这里，必要时绑定具体订单行。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">保修申请按订单号进入这里，必要时绑定具体订单行。</p>
       </div>
       <div class="w-full sm:w-48">
         <Select v-model="filters.status">
@@ -37,7 +37,7 @@
             <TableEmpty v-if="claims.length === 0" :colspan="6">
               <div class="flex flex-col items-center text-muted-foreground">
                 <FileWarning class="mb-2 size-7 opacity-55" />
-                <span class="text-xs">暂无保修申请</span>
+                <span class="text-[14px]">暂无保修申请</span>
               </div>
             </TableEmpty>
             <TableRow
@@ -48,26 +48,26 @@
               @click="$emit('select-claim', claim)"
             >
               <TableCell>
-                <span class="block font-mono text-xs font-bold">#{{ claim.id }}</span>
-                <span class="block max-w-60 truncate text-[10px] text-muted-foreground/70">
+                <span class="block font-mono text-[14px] font-bold">#{{ claim.id }}</span>
+                <span class="block max-w-60 truncate text-[14px] text-muted-foreground/70">
                   订单：{{ claim.order_number || '-' }}
                 </span>
-                <span class="block max-w-60 truncate text-[10px] text-muted-foreground/70">
+                <span class="block max-w-60 truncate text-[14px] text-muted-foreground/70">
                   邮箱：{{ claim.email || '-' }}
                 </span>
               </TableCell>
               <TableCell>
-                <span class="block text-xs font-bold">{{ claimProductName(claim) }}</span>
-                <span class="block font-mono text-[10px] text-muted-foreground/70">
+                <span class="block text-[14px] font-bold">{{ claimProductName(claim) }}</span>
+                <span class="block font-mono text-[14px] text-muted-foreground/70">
                   order_item_id={{ claim.order_item_id || '-' }}
                 </span>
               </TableCell>
               <TableCell>
-                <span class="block text-xs font-bold">{{ issueTypeLabel(claim.issue_type) }}</span>
-                <span class="block max-w-[26rem] truncate text-[10px] text-muted-foreground/70">
+                <span class="block text-[14px] font-bold">{{ issueTypeLabel(claim.issue_type) }}</span>
+                <span class="block max-w-[26rem] truncate text-[14px] text-muted-foreground/70">
                   {{ claim.description || '-' }}
                 </span>
-                <span v-if="claim.tire_pressure || claim.is_tubeless" class="block text-[10px] text-muted-foreground/70">
+                <span v-if="claim.tire_pressure || claim.is_tubeless" class="block text-[14px] text-muted-foreground/70">
                   胎压 {{ claim.tire_pressure || '-' }} / {{ claim.is_tubeless ? '真空胎' : '非真空胎' }}
                 </span>
               </TableCell>
@@ -75,12 +75,12 @@
                 <div class="flex flex-wrap gap-1.5">
                   <AuthorizedPrivateOrderAttachmentPreviewAndDownload v-for="index in claimImageAttachmentIndicesFromOriginalStoredReferences(claim)" :key="`${claim.id}-image-${index}`" :path="`/api/admin/warranty/claims/${claim.id}/attachments/images/${index}`" :label="`图 ${index + 1}`" :filename="`claim-${claim.id}-image-${index + 1}`" />
                   <AuthorizedPrivateOrderAttachmentPreviewAndDownload v-if="claim.video_url" :path="`/api/admin/warranty/claims/${claim.id}/attachments/video/0`" label="视频" :filename="`claim-${claim.id}-video`" />
-                  <span v-if="claimImages(claim).length === 0 && !claim.video_url" class="text-xs text-muted-foreground">无附件</span>
+                  <span v-if="claimImages(claim).length === 0 && !claim.video_url" class="text-[14px] text-muted-foreground">无附件</span>
                 </div>
               </TableCell>
               <TableCell>
-                <span class="block text-xs">{{ formatDateTime(claim.created_at) }}</span>
-                <span class="block text-[10px] text-muted-foreground/70">处理：{{ formatDateTime(claim.processed_at) }}</span>
+                <span class="block text-[14px]">{{ formatDateTime(claim.created_at) }}</span>
+                <span class="block text-[14px] text-muted-foreground/70">处理：{{ formatDateTime(claim.processed_at) }}</span>
               </TableCell>
               <TableCell>
                 <Select

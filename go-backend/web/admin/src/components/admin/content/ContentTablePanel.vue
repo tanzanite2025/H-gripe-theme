@@ -2,7 +2,7 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedPosts.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium">已选择 {{ selectedPosts.length }} 篇文章</span>
+        <span class="text-[14px] font-medium">已选择 {{ selectedPosts.length }} 篇文章</span>
         <div class="flex flex-wrap gap-2">
           <Button v-if="canEdit" size="sm" @click="emit('batch-status', 'published')">
             <Send class="size-3.5" />
@@ -44,7 +44,7 @@
         <TableEmpty v-if="posts.length === 0" :colspan="9">
           <div class="flex flex-col items-center text-muted-foreground">
             <Newspaper class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无文章</span>
+            <span class="text-[14px]">暂无文章</span>
           </div>
         </TableEmpty>
 
@@ -56,15 +56,15 @@
               @update:model-value="emit('toggle-post', post, $event)"
             />
           </TableCell>
-          <TableCell class="font-mono text-xs text-muted-foreground">{{ post.id }}</TableCell>
-          <TableCell class="max-w-80 truncate font-bold text-xs">{{ post.title }}</TableCell>
-          <TableCell class="max-w-56 truncate font-mono text-xs text-muted-foreground">{{ post.slug }}</TableCell>
+          <TableCell class="font-mono text-[14px] text-muted-foreground">{{ post.id }}</TableCell>
+          <TableCell class="max-w-80 truncate font-bold text-[14px]">{{ post.title }}</TableCell>
+          <TableCell class="max-w-56 truncate font-mono text-[14px] text-muted-foreground">{{ post.slug }}</TableCell>
           <TableCell>
             <AdminStatusBadge :tone="statusTone(post.status)">{{ getStatusName(post.status) }}</AdminStatusBadge>
           </TableCell>
           <TableCell>{{ localeName(post.locale) }}</TableCell>
           <TableCell class="text-right tabular-nums">{{ Number(post.view_count || 0).toLocaleString('zh-CN') }}</TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(post.created_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(post.created_at) }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>

@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "私たちについて",
+      "aboutPage": "会社紹介",
       "ourStory": "私たちの歩み",
       "globalPartners": "世界のパートナー",
       "oemOdm": "OEM・ODM 製造",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "ツール",
+    "overviewLabel": "ツール一覧",
     "eyebrow": "自転車部品の選定",
     "description": "部品の仕様を検索、絞り込み、比較できます。各ツールには結果を理解するための説明が含まれています。",
     "openTool": "ツールを開く",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "わかりません"
     },
     "support": {
       "title": "Need help choosing?",

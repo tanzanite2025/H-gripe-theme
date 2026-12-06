@@ -208,7 +208,7 @@ func TestSpokeRepairKitCategoryCannotBeRenamedOrDisabled(t *testing.T) {
 	}
 }
 
-func TestSpokesSystemCategoryCannotBeRenamedDisabledMovedOrDeleted(t *testing.T) {
+func TestSpokesSystemCategoryAllowsReparentingAndProtectsIdentityAndEnablement(t *testing.T) {
 	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
 	if err != nil {
 		t.Fatalf("open test db: %v", err)
@@ -236,12 +236,25 @@ func TestSpokesSystemCategoryCannotBeRenamedDisabledMovedOrDeleted(t *testing.T)
 	if err := db.Create(&category).Error; err != nil {
 		t.Fatalf("create spokes category: %v", err)
 	}
+	otherParent := product.ProductCategory{Name: "Retail Products", Slug: "retail-products", Depth: 1, IsEnabled: true}
+	if err := db.Create(&otherParent).Error; err != nil {
+		t.Fatalf("create other parent category: %v", err)
+	}
 
 	service := NewProductCategoryService(repository.NewProductCategoryRepository(db))
+	updated, err := service.Update(category.ID, ProductCategoryInput{
+		ParentID:  &otherParent.ID,
+		Name:      category.Name,
+		Slug:      category.Slug,
+		IsEnabled: true,
+	})
+	if err != nil || updated.ParentID == nil || *updated.ParentID != otherParent.ID || updated.Depth != 2 {
+		t.Fatalf("expected spokes category to move under the selected parent, result=%+v err=%v", updated, err)
+	}
+
 	for _, input := range []ProductCategoryInput{
-		{ParentID: &parent.ID, Name: category.Name, Slug: "spokes-renamed", IsEnabled: true},
-		{ParentID: &parent.ID, Name: category.Name, Slug: category.Slug, IsEnabled: false},
-		{ParentID: nil, Name: category.Name, Slug: category.Slug, IsEnabled: true},
+		{ParentID: &otherParent.ID, Name: category.Name, Slug: "spokes-renamed", IsEnabled: true},
+		{ParentID: &otherParent.ID, Name: category.Name, Slug: category.Slug, IsEnabled: false},
 	} {
 		_, err = service.Update(category.ID, input)
 		if !errors.Is(err, ErrProductCategorySystemProtected) {
@@ -360,8 +373,20 @@ func TestBuildProductBreadcrumbUsesEnabledCategoryAncestors(t *testing.T) {
 	if view.Items[3].Name != "爬坡" || view.Items[3].Path != "/zh_cn/shop/road-wheels/climbing" {
 		t.Fatalf("unexpected child breadcrumb item: %#v", view.Items[3])
 	}
+	categoryPath := productCategoryRoutePath(child.ID, "zh_cn", productCategoriesByID([]product.ProductCategory{root, child}))
+	if categoryPath != view.Items[3].Path {
+		t.Fatalf("category route path %q differs from its breadcrumb path %q", categoryPath, view.Items[3].Path)
+	}
 	if view.Items[4].Path != "/zh_cn/products/hyper-45" {
 		t.Fatalf("unexpected product breadcrumb item: %#v", view.Items[4])
+	}
+}
+
+func TestProductCategoryRoutePathRejectsInconsistentAncestorDepths(t *testing.T) {
+	root := product.ProductCategory{ID: 1, Name: "Root", Slug: "root", Depth: 2, IsEnabled: true}
+	child := product.ProductCategory{ID: 2, ParentID: &root.ID, Name: "Child", Slug: "child", Depth: 3, IsEnabled: true}
+	if routePath := productCategoryRoutePath(child.ID, "en", productCategoriesByID([]product.ProductCategory{root, child})); routePath != "" {
+		t.Fatalf("route path for inconsistent category depths = %q, want empty", routePath)
 	}
 }
 

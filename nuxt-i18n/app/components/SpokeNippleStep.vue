@@ -235,7 +235,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   background: var(--nipple-step-accent);
   color: #ffffff;
   font-family: var(--tz-font-ui);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -251,7 +251,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   max-width: 70rem;
   margin: 3px 0 0;
   color: var(--nipple-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -277,7 +277,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   margin-bottom: 4px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -294,7 +294,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
 .spoke-nipple-step__input-help {
   margin: 4px 0 0;
   color: var(--nipple-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -308,7 +308,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   border-radius: 12px;
   background: rgba(255, 251, 235, 0.82);
   color: #92400e;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -323,7 +323,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   background: rgba(217, 119, 6, 0.14);
   color: #b45309;
   font-family: var(--tz-font-ui);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -350,7 +350,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
 .spoke-nipple-step__wheel-card legend {
   padding: 0 6px;
   color: #047857;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -360,7 +360,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   border-radius: 9999px;
   background: rgba(5, 150, 105, 0.08);
   color: #047857;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.35;
   text-align: center;
@@ -372,7 +372,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   min-width: 0;
   margin-top: 10px;
   color: #047857;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.25;
 }
@@ -386,7 +386,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   border: 2px solid rgba(5, 150, 105, 0.38);
   padding: 8px 11px;
   color: var(--nipple-step-text);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -409,7 +409,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   color: var(--nipple-step-text);
   padding: 8px 5px 8px 11px;
   font-family: var(--tz-font-ui);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -422,7 +422,7 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   padding-right: 10px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
 }
 

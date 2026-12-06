@@ -4,7 +4,7 @@
       <div class="grid items-start gap-5 sm:gap-10 lg:grid-cols-12 lg:gap-16">
         <div class="self-start space-y-3 sm:space-y-6 lg:sticky lg:top-32 lg:col-span-3">
           <div
-            class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#059669]"
+            class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[14px] font-medium uppercase tracking-[0.16em] text-[#059669]"
           >
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
             {{ t('home.featuredProducts.eyebrow') }}

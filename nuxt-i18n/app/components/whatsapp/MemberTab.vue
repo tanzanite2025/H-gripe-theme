@@ -3,7 +3,7 @@
     <div class="member-tab-card w-full md:max-w-md md:mx-auto rounded-2xl p-3 md:p-4 space-y-3 md:space-y-4">
       <!-- 顶部：当前等级 / 提示 -->
       <div class="flex items-center gap-3">
-        <div class="member-tab-avatar w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center tz-caption md:text-xs font-semibold tz-text-primary">
+        <div class="member-tab-avatar w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center tz-caption md:text-[14px] font-semibold tz-text-primary">
           {{ isMemberLogged ? (levelName || '—') : 'Guest' }}
         </div>
         <div class="flex-1 min-w-0">
@@ -41,7 +41,7 @@
             :style="{ width: tierInfo.pct + '%' }"
           ></div>
         </div>
-        <div class="flex items-center justify-between tz-micro-label md:text-xs tz-text-secondary">
+        <div class="flex items-center justify-between tz-micro-label md:text-[14px] tz-text-secondary">
           <span>{{ tierInfo.current ? tierInfo.current.min : 0 }}</span>
           <span class="font-semibold tz-text-primary">{{ tierInfo.pct }}%</span>
           <span>

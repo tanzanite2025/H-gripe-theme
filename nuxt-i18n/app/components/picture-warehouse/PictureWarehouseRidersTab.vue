@@ -4,7 +4,7 @@
       <h2 class="mb-1 text-sm font-semibold tz-text-primary">
         {{ t('resourcesPictureWarehouseRiders.title') }}
       </h2>
-      <p class="mb-3 text-xs tz-text-secondary">
+      <p class="mb-3 text-[14px] tz-text-secondary">
         {{ t('resourcesPictureWarehouseRiders.intro') }}
       </p>
 
@@ -27,7 +27,7 @@
         </div>
 
         <template v-else>
-          <p v-if="!props.photos.length" class="text-xs tz-text-secondary">
+          <p v-if="!props.photos.length" class="text-[14px] tz-text-secondary">
             {{ t('resourcesPictureWarehouseRiders.empty') }}
           </p>
 

@@ -250,37 +250,37 @@ onMounted(() => {
 <template>
   <section class="space-y-5 rounded-[28px] border border-dashed border-border/80 bg-card p-5 shadow-sm sm:p-6">
     <div>
-      <p class="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-600">Yanwen Gateway Console</p>
+      <p class="text-[14px] font-black uppercase tracking-[0.18em] text-emerald-600">Yanwen Gateway Console</p>
       <h2 class="mt-1 text-lg font-black">网关配置</h2>
-      <p class="mt-1 text-xs leading-5 text-muted-foreground">保存燕文 FAT 或 PRD 网关凭据，并通过 common.country.getlist 验证签名和网络连通性。凭据只在后端加密保存。</p>
+      <p class="mt-1 text-[14px] leading-5 text-muted-foreground">保存燕文 FAT 或 PRD 网关凭据，并通过 common.country.getlist 验证签名和网络连通性。凭据只在后端加密保存。</p>
     </div>
 
     <p v-if="error" role="alert" class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-3 text-sm font-medium text-red-700 dark:text-red-300">{{ error }}</p>
-    <p v-if="message" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">{{ message }}</p>
+    <p v-if="message" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-[14px] text-emerald-700 dark:text-emerald-300">{{ message }}</p>
 
     <div class="grid gap-3 sm:grid-cols-2">
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">环境</span>
+        <span class="text-[14px] font-bold">环境</span>
         <select v-model="environment" :disabled="loading || saving || pinging || syncingCountries || syncingWarehouses || syncingProducts" class="h-9 w-full rounded-md border border-border bg-background px-3 text-sm">
           <option value="fat">FAT 测试</option>
           <option value="production">PRD 生产</option>
         </select>
       </label>
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">官方网关地址</span>
+        <span class="text-[14px] font-bold">官方网关地址</span>
         <Input v-model="form.endpoint" readonly />
       </label>
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">user_id（客户商户号）</span>
+        <span class="text-[14px] font-bold">user_id（客户商户号）</span>
         <Input v-model="form.user_id" :disabled="!canManage || loading" autocomplete="off" :placeholder="form.user_id_configured ? '已保存，留空保持不变' : '输入燕文客户商户号'" />
       </label>
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">apitoken（制单账号秘钥）</span>
+        <span class="text-[14px] font-bold">apitoken（制单账号秘钥）</span>
         <Input v-model="form.api_token" type="password" :disabled="!canManage || loading" autocomplete="new-password" :placeholder="form.api_token_configured ? '已保存，留空保持不变' : '输入燕文 apitoken'" />
       </label>
     </div>
 
-    <label class="flex items-center gap-2 text-xs font-bold">
+    <label class="flex items-center gap-2 text-[14px] font-bold">
       <input v-model="form.enabled" type="checkbox" :disabled="!canManage || loading" class="size-4 rounded border-border" />
       启用当前环境配置
     </label>
@@ -303,17 +303,17 @@ onMounted(() => {
       </Button>
     </div>
 
-    <div v-if="pingResult" role="status" class="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+    <div v-if="pingResult" role="status" class="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
       <CheckCircle2 class="size-4 shrink-0" />
       <span>{{ pingResult.message }} · {{ pingResult.latency_ms }} ms</span>
     </div>
-    <div v-if="productSyncSummary" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+    <div v-if="productSyncSummary" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
       产品目录已同步：扫描 {{ productSyncSummary.scanned }} 项，新增 {{ productSyncSummary.added }} 项，更新 {{ productSyncSummary.updated }} 项。
     </div>
-    <div v-if="countrySyncSummary" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+    <div v-if="countrySyncSummary" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
       国家目录已同步：扫描 {{ countrySyncSummary.scanned }} 项，新增 {{ countrySyncSummary.added }} 项，更新 {{ countrySyncSummary.updated }} 项。
     </div>
-    <div v-if="warehouseSyncSummary" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+    <div v-if="warehouseSyncSummary" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
       交货仓目录已同步：扫描 {{ warehouseSyncSummary.scanned }} 项，新增 {{ warehouseSyncSummary.added }} 项，更新 {{ warehouseSyncSummary.updated }} 项。
     </div>
   </section>
@@ -321,7 +321,7 @@ onMounted(() => {
   <section class="space-y-4 rounded-[28px] border border-dashed border-border/80 bg-card p-5 shadow-sm sm:p-6">
     <div>
       <h2 class="text-base font-black">主数据同步</h2>
-      <p class="mt-1 text-xs leading-5 text-muted-foreground">国家、交货仓与已开通产品可通过上方按钮从燕文官方目录同步；服务集合只允许选择已缓存的官方产品。</p>
+      <p class="mt-1 text-[14px] leading-5 text-muted-foreground">国家、交货仓与已开通产品可通过上方按钮从燕文官方目录同步；服务集合只允许选择已缓存的官方产品。</p>
     </div>
     <div class="grid gap-3 md:grid-cols-3">
       <article v-for="item in [
@@ -331,10 +331,10 @@ onMounted(() => {
       ]" :key="item.api" class="rounded-[24px] border border-dashed border-border/80 bg-muted/20 p-4">
         <div class="flex items-center justify-between gap-2">
           <p class="text-sm font-black">{{ item.label }}</p>
-          <span :class="((item.api === 'common.country.getlist' && (countrySyncSummary || countryCatalogLoaded)) || (item.api === 'common.warehouse.getlist' && (warehouseSyncSummary || warehouseCatalogLoaded)) || (item.api === 'express.channel.getlist' && (productSyncSummary || productCatalogLoaded))) ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-muted text-muted-foreground'" class="rounded-full px-2 py-1 text-[10px] font-bold">{{ ((item.api === 'common.country.getlist' && (countrySyncSummary || countryCatalogLoaded)) || (item.api === 'common.warehouse.getlist' && (warehouseSyncSummary || warehouseCatalogLoaded)) || (item.api === 'express.channel.getlist' && (productSyncSummary || productCatalogLoaded))) ? '已同步' : '待接入' }}</span>
+          <span :class="((item.api === 'common.country.getlist' && (countrySyncSummary || countryCatalogLoaded)) || (item.api === 'common.warehouse.getlist' && (warehouseSyncSummary || warehouseCatalogLoaded)) || (item.api === 'express.channel.getlist' && (productSyncSummary || productCatalogLoaded))) ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'bg-muted text-muted-foreground'" class="rounded-full px-2 py-1 text-[14px] font-bold">{{ ((item.api === 'common.country.getlist' && (countrySyncSummary || countryCatalogLoaded)) || (item.api === 'common.warehouse.getlist' && (warehouseSyncSummary || warehouseCatalogLoaded)) || (item.api === 'express.channel.getlist' && (productSyncSummary || productCatalogLoaded))) ? '已同步' : '待接入' }}</span>
         </div>
-        <p class="mt-2 font-mono text-[10px] text-muted-foreground">{{ item.api }}</p>
-        <p class="mt-2 text-xs leading-5 text-muted-foreground">{{ item.detail }}</p>
+        <p class="mt-2 font-mono text-[14px] text-muted-foreground">{{ item.api }}</p>
+        <p class="mt-2 text-[14px] leading-5 text-muted-foreground">{{ item.detail }}</p>
       </article>
     </div>
   </section>

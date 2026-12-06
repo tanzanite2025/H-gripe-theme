@@ -88,7 +88,7 @@
               <label
                 v-for="group in groups"
                 :key="group.id"
-                class="flex items-start gap-2 rounded-xl border border-border/70 bg-muted/20 px-3 py-2 text-xs"
+                class="flex items-start gap-2 rounded-xl border border-border/70 bg-muted/20 px-3 py-2 text-[14px]"
               >
                 <input v-model="form.group_ids" type="checkbox" :value="group.id" class="mt-0.5 size-4 accent-[var(--admin-selected)]" :disabled="saving || group.status !== 'active'" />
                 <span class="min-w-0">
@@ -97,7 +97,7 @@
                 </span>
               </label>
             </div>
-            <p v-else class="text-xs text-muted-foreground">暂无 active 展示标签，请先创建客服组。</p>
+            <p v-else class="text-[14px] text-muted-foreground">暂无 active 展示标签，请先创建客服组。</p>
           </AdminFormField>
         </div>
 

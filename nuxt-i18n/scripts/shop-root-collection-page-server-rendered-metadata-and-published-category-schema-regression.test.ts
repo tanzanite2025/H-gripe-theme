@@ -124,9 +124,11 @@ try {
     const categoryTree = [
       { id: 1, name: locale === 'zh_cn' ? '旗舰产品' : 'Flagship Products', slug: 'wheelset', route_path: `${prefix}/shop/wheelset`, children: [
         { id: 4, name: 'Road wheelsets', slug: 'road', depth: 2, route_path: `${prefix}/shop/wheelset/road` },
+        { id: 2, name: locale === 'zh_cn' ? '碳纤维车圈' : 'Carbon rims', slug: 'carbon-rim', depth: 2, route_path: `${prefix}/shop/wheelset/carbon-rim` },
       ] },
-      { id: 2, name: locale === 'zh_cn' ? '碳纤维轮圈' : 'Carbon rims', slug: 'rim', route_path: `${prefix}/shop/rim` },
-      { id: 3, name: 'Spokes & nipples </script><script>untrusted</script>', slug: 'spokes-and-nipples' },
+      { id: 3, name: locale === 'zh_cn' ? '组件与配件' : 'Components & Accessories', slug: 'wheel-components', route_path: `${prefix}/shop/wheel-components`, children: [
+        { id: 5, name: 'Spokes & nipples </script><script>untrusted</script>', slug: 'spokes-and-nipples', depth: 2, route_path: `${prefix}/shop/wheel-components/spokes-and-nipples` },
+      ] },
     ]
 
     for (const scenario of ['published-categories', 'empty-catalog'] as const) {
@@ -188,6 +190,13 @@ try {
         const renderedCategoryNames = elements.filter(element => readShopRootServerRenderedAttribute(element, 'class')
           .split(/\s+/).includes('shop-category-menu__label-line')).map(readShopRootServerRenderedText)
         for (const category of categoryTree) assert.ok(renderedCategoryNames.includes(category.name), 'Schema category names must also appear in SSR navigation')
+        const carbonRimLabel = locale === 'zh_cn' ? '碳纤维车圈' : 'Carbon rims'
+        assert.ok(elements.some(element => element.tagName === 'button'
+          && readShopRootServerRenderedAttribute(element, 'class').split(/\s+/).includes('shop-category-menu__item--child')
+          && readShopRootServerRenderedText(element).includes(carbonRimLabel)),
+        'The carbon rim category must render as a child beneath Flagship Products.')
+        assert.equal(categoryTree[0]!.children?.find(category => category.slug === 'carbon-rim')?.route_path,
+          `${prefix}/shop/wheelset/carbon-rim`)
       } else {
         assert.equal('mainEntity' in schema, false, 'An empty catalog must not invent categories')
       }

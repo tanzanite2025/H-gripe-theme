@@ -289,7 +289,7 @@ const updateElongationCompensation = (event: Event) => {
   background: var(--interlacing-step-accent);
   color: #ffffff;
   font-family: var(--tz-font-ui);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -305,7 +305,7 @@ const updateElongationCompensation = (event: Event) => {
   max-width: 70rem;
   margin: 3px 0 0;
   color: var(--interlacing-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -336,7 +336,7 @@ const updateElongationCompensation = (event: Event) => {
   margin-bottom: 4px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -353,7 +353,7 @@ const updateElongationCompensation = (event: Event) => {
 .spoke-interlacing-step__input-help {
   margin: 4px 0 0;
   color: var(--interlacing-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -367,7 +367,7 @@ const updateElongationCompensation = (event: Event) => {
   border-radius: 12px;
   background: rgba(255, 251, 235, 0.82);
   color: #92400e;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -381,7 +381,7 @@ const updateElongationCompensation = (event: Event) => {
   border-radius: 9999px;
   background: rgba(217, 119, 6, 0.14);
   color: #b45309;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -406,7 +406,7 @@ const updateElongationCompensation = (event: Event) => {
 .spoke-interlacing-step__elongation-help {
   margin: 0;
   color: #0369a1;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -419,7 +419,7 @@ const updateElongationCompensation = (event: Event) => {
   border-radius: 9999px;
   background: #ffffff;
   color: #0369a1;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.3;
   padding: 6px 10px;
@@ -451,7 +451,7 @@ const updateElongationCompensation = (event: Event) => {
 .spoke-interlacing-step__wheel-card legend {
   padding: 0 6px;
   color: #047857;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -461,7 +461,7 @@ const updateElongationCompensation = (event: Event) => {
   border-radius: 9999px;
   background: rgba(5, 150, 105, 0.08);
   color: #047857;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.35;
   text-align: center;
@@ -473,7 +473,7 @@ const updateElongationCompensation = (event: Event) => {
   min-width: 0;
   margin-top: 10px;
   color: #047857;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.25;
 }
@@ -487,7 +487,7 @@ const updateElongationCompensation = (event: Event) => {
   border: 2px solid rgba(5, 150, 105, 0.38);
   padding: 8px 11px;
   color: var(--interlacing-step-text);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -509,7 +509,7 @@ const updateElongationCompensation = (event: Event) => {
   background: transparent;
   color: var(--interlacing-step-text);
   padding: 8px 5px 8px 11px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -522,7 +522,7 @@ const updateElongationCompensation = (event: Event) => {
   padding-right: 10px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
 }
 

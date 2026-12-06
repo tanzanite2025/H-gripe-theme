@@ -31,7 +31,7 @@
           <Trash2 v-else class="size-3.5" />
         </Button>
       </div>
-      <p class="mt-1 text-[10px] font-bold text-muted-foreground">
+      <p class="mt-1 text-[14px] font-bold text-muted-foreground">
         {{ profileReady ? (avatar ? '头像已保存' : '未设置头像') : '先保存 Profile 后上传头像' }}
       </p>
       <UploadSpecHint code="customer_service_avatar" />

@@ -10,6 +10,7 @@ export interface SeoFaqQuestionAnswer {
 interface CreateFaqPageJsonLdOptions {
   canonicalUrl: string
   pageId: string
+  parentWebPageId?: string
   inLanguage: string
   visibleQuestionsAndAnswers: readonly SeoFaqQuestionAnswer[]
 }
@@ -52,6 +53,7 @@ const stripHtmlTagsAndNormalizeFaqAnswerText = (richAnswer: string): string => r
 export const createFaqPageJsonLd = ({
   canonicalUrl,
   pageId,
+  parentWebPageId,
   inLanguage,
   visibleQuestionsAndAnswers,
 }: CreateFaqPageJsonLdOptions) => {
@@ -77,6 +79,7 @@ export const createFaqPageJsonLd = ({
     '@type': 'FAQPage',
     '@id': `${canonicalUrl}#faq-${encodeURIComponent(pageId)}`,
     url: canonicalUrl,
+    ...(parentWebPageId ? { isPartOf: { '@id': parentWebPageId } } : {}),
     inLanguage,
     mainEntity,
   }

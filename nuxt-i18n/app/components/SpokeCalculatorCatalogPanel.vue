@@ -184,7 +184,7 @@ const fieldId = (side: 'front' | 'rear', field: string) => `catalog-${side}-${fi
 .spoke-catalog-system__eyebrow {
   margin: 0;
   color: var(--tz-text-accent);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.14em;
   line-height: 1.2;
@@ -209,7 +209,7 @@ const fieldId = (side: 'front' | 'rear', field: string) => `catalog-${side}-${fi
 .spoke-catalog-system__search-header p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -231,7 +231,7 @@ const fieldId = (side: 'front' | 'rear', field: string) => `catalog-${side}-${fi
 
 .spoke-catalog-system__selection-title {
   color: var(--tz-text-accent);
-  font-size: 0.82rem;
+  font-size: 14px;
   line-height: 1.3;
 }
 
@@ -249,7 +249,7 @@ const fieldId = (side: 'front' | 'rear', field: string) => `catalog-${side}-${fi
 
 .spoke-catalog-system__field label {
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.3;
 }

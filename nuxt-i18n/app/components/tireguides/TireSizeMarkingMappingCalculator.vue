@@ -261,7 +261,7 @@ const frenchTireSizeMarkingMappingOptions = computed(() => (
 }
 
 .tire-size-marking-mapping-calculator__intro p {
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -280,7 +280,7 @@ const frenchTireSizeMarkingMappingOptions = computed(() => (
 .tire-size-marking-mapping-calculator__label,
 .tire-size-marking-mapping-calculator__current-label {
   color: var(--tz-text-primary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -311,7 +311,7 @@ const frenchTireSizeMarkingMappingOptions = computed(() => (
 
 .tire-size-marking-mapping-calculator__note {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 

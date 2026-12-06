@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "Om os",
+      "aboutPage": "Virksomhedsprofil",
       "ourStory": "Vores historie",
       "globalPartners": "Globale partnere",
       "oemOdm": "OEM- og ODM-produktion",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "Værktøjer",
+    "overviewLabel": "Værktøjsoversigt",
     "eyebrow": "Valg af cykelkomponenter",
     "description": "Søg, filtrer og sammenlign komponentspecifikationer. Hvert værktøj indeholder forklaringer til at forstå resultaterne.",
     "openTool": "Åbn værktøj",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Det ved jeg ikke"
     },
     "support": {
       "title": "Need help choosing?",

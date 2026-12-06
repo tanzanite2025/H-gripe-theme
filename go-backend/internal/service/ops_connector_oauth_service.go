@@ -342,19 +342,15 @@ func (s *OpsConnectorOAuthService) Complete(
 		}
 		connectorLabel += " + " + ghcrConnector.Name
 	case ops.ConnectorProviderHostinger:
-		if err := s.bindHostinger(ctx, connector.ID, connector.Environment, result); err != nil {
-			return fail(err)
-		}
+		// Account authorization only stores credentials; resource bindings remain separate.
 	case ops.ConnectorProviderCloudflare:
-		if err := s.bindCloudflare(ctx, connector.ID, connector.Environment, result); err != nil {
-			return fail(err)
-		}
+		// Account authorization only stores credentials; resource bindings remain separate.
 	}
-	finalizeOAuthBindingResult(connectorLabel, result)
+	finalizeOAuthConnectionResult(connectorLabel, result)
 	return result, nil
 }
 
-func finalizeOAuthBindingResult(connectorName string, result *OpsConnectorOAuthCallbackResult) {
+func finalizeOAuthConnectionResult(connectorName string, result *OpsConnectorOAuthCallbackResult) {
 	if result == nil {
 		return
 	}
@@ -362,19 +358,13 @@ func finalizeOAuthBindingResult(connectorName string, result *OpsConnectorOAuthC
 	if len(result.BindingWarnings) > 0 {
 		result.Status = "connected_with_warnings"
 	}
-	result.Message = fmt.Sprintf(
-		"%s connected; bound %d VPS, %d projects, and %d domains",
-		connectorName,
-		result.BoundVPSCount,
-		result.BoundProjectCount,
-		result.BoundDomainCount,
-	)
+	result.Message = fmt.Sprintf("%s connected; resources were not automatically bound", connectorName)
 	if len(result.BindingWarnings) > 0 {
 		previewCount := len(result.BindingWarnings)
 		if previewCount > 3 {
 			previewCount = 3
 		}
-		result.Message += fmt.Sprintf("; %d binding or sync warnings require review: %s",
+		result.Message += fmt.Sprintf("; %d provider connection warnings require review: %s",
 			len(result.BindingWarnings),
 			strings.Join(result.BindingWarnings[:previewCount], "; "),
 		)

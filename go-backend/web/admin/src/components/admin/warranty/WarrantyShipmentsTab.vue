@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-black tracking-tighter uppercase">已发货</h2>
-        <p class="mt-1 text-xs text-muted-foreground">直接读取订单的已发货状态；这里仅补充售后凭据。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">直接读取订单的已发货状态；这里仅补充售后凭据。</p>
       </div>
       <div class="flex w-full flex-wrap gap-2 sm:w-auto">
         <div class="relative w-full sm:w-72">
@@ -47,7 +47,7 @@
             <TableEmpty v-if="shipments.length === 0" :colspan="6">
               <div class="flex flex-col items-center text-muted-foreground">
                 <PackageCheck class="mb-2 size-7 opacity-55" />
-                <span class="text-xs">暂无已发货订单</span>
+                <span class="text-[14px]">暂无已发货订单</span>
               </div>
             </TableEmpty>
             <TableRow
@@ -58,31 +58,31 @@
               @click="$emit('select-shipment', shipment)"
             >
               <TableCell>
-                <span class="block font-mono text-xs font-black">{{ shipment.order_number || '-' }}</span>
-                <span class="block max-w-64 truncate text-xs font-bold">{{ shipment.customer_name || '未填写姓名' }}</span>
-                <span class="block max-w-64 truncate text-[10px] text-muted-foreground/70">
+                <span class="block font-mono text-[14px] font-black">{{ shipment.order_number || '-' }}</span>
+                <span class="block max-w-64 truncate text-[14px] font-bold">{{ shipment.customer_name || '未填写姓名' }}</span>
+                <span class="block max-w-64 truncate text-[14px] text-muted-foreground/70">
                   {{ shipment.customer_email || '-' }}
                 </span>
               </TableCell>
               <TableCell>
-                <span class="block max-w-72 truncate text-xs font-bold">
+                <span class="block max-w-72 truncate text-[14px] font-bold">
                   {{ firstItemLabel(shipment) }}
                 </span>
-                <span class="block text-[10px] text-muted-foreground/70">
+                <span class="block text-[14px] text-muted-foreground/70">
                   {{ itemCountLabel(shipment) }}
                 </span>
               </TableCell>
               <TableCell>
-                <span class="block max-w-44 truncate font-mono text-xs font-bold">
+                <span class="block max-w-44 truncate font-mono text-[14px] font-bold">
                   {{ trackingLabel(shipment) }}
                 </span>
-                <span class="block text-[10px] text-muted-foreground/70">
+                <span class="block text-[14px] text-muted-foreground/70">
                   {{ shipment.order_status || '-' }} / {{ shipment.shipping_status || '-' }}
                 </span>
               </TableCell>
               <TableCell>
-                <span class="block text-xs">{{ formatDateTime(shipment.shipped_at) }}</span>
-                <span class="block text-[10px] text-muted-foreground/70">
+                <span class="block text-[14px]">{{ formatDateTime(shipment.shipped_at) }}</span>
+                <span class="block text-[14px] text-muted-foreground/70">
                   起算 {{ formatDate(shipment.warranty_start_at) }}
                 </span>
               </TableCell>
@@ -90,16 +90,16 @@
                 <AdminStatusBadge :tone="warrantyTone(shipment)">
                   {{ warrantyLabel(shipment) }}
                 </AdminStatusBadge>
-                <span class="mt-1 block text-[10px] text-muted-foreground/70">
+                <span class="mt-1 block text-[14px] text-muted-foreground/70">
                   {{ shipment.warranty_months || 0 }} 个月 · 到期 {{ formatDate(shipment.warranty_expires) }}
                 </span>
               </TableCell>
               <TableCell>
-                <span class="block text-xs">{{ shipment.shipping_images?.length || 0 }} 张图片</span>
-                <span class="block text-[10px] text-muted-foreground/70">
+                <span class="block text-[14px]">{{ shipment.shipping_images?.length || 0 }} 张图片</span>
+                <span class="block text-[14px] text-muted-foreground/70">
                   {{ shipment.product_codes?.length || 0 }} 个可选产品标识 · {{ shipment.record_bound ? '已补充' : '待补充' }}
                 </span>
-                <span class="block max-w-36 truncate text-[10px] text-muted-foreground/70">
+                <span class="block max-w-36 truncate text-[14px] text-muted-foreground/70">
                   {{ shipment.shipping_note || '无发货备注' }}
                 </span>
               </TableCell>
@@ -134,18 +134,18 @@
         <CardContent class="space-y-4 p-4">
           <div v-if="!selectedShipment" class="flex min-h-72 flex-col items-center justify-center text-center text-muted-foreground">
             <PackageCheck class="mb-2 size-8 opacity-55" />
-            <p class="text-xs leading-6">从左侧选择一条已发货订单。</p>
+            <p class="text-[14px] leading-6">从左侧选择一条已发货订单。</p>
           </div>
 
           <template v-else>
             <section class="rounded-2xl border p-3">
               <div class="mb-3 flex items-center justify-between gap-2">
-                <h3 class="text-xs font-black uppercase tracking-wider">{{ selectedShipment.order_number }}</h3>
+                <h3 class="text-[14px] font-black uppercase tracking-wider">{{ selectedShipment.order_number }}</h3>
                 <AdminStatusBadge :tone="warrantyTone(selectedShipment)">
                   {{ warrantyLabel(selectedShipment) }}
                 </AdminStatusBadge>
               </div>
-              <dl class="grid grid-cols-2 gap-2 text-xs">
+              <dl class="grid grid-cols-2 gap-2 text-[14px]">
                 <DetailItem label="客户">{{ selectedShipment.customer_name || '-' }}</DetailItem>
                 <DetailItem label="订单 ID">#{{ selectedShipment.order_id || '-' }}</DetailItem>
                 <DetailItem label="邮箱" class="col-span-2">{{ selectedShipment.customer_email || '-' }}</DetailItem>
@@ -157,8 +157,8 @@
 
             <section class="rounded-2xl border p-3">
               <div class="mb-2 flex items-center justify-between gap-2">
-                <h3 class="text-xs font-black uppercase tracking-wider">可选产品标识</h3>
-                <span class="text-[10px] font-mono text-muted-foreground/70">OPTIONAL EVIDENCE</span>
+                <h3 class="text-[14px] font-black uppercase tracking-wider">可选产品标识</h3>
+                <span class="text-[14px] font-mono text-muted-foreground/70">OPTIONAL EVIDENCE</span>
               </div>
               <Textarea
                 :model-value="draft.productCodes.join('\n')"
@@ -171,8 +171,8 @@
 
             <section class="rounded-2xl border p-3">
               <div class="mb-2 flex items-center justify-between gap-2">
-                <h3 class="text-xs font-black uppercase tracking-wider">商品快照</h3>
-                <span class="text-[10px] font-mono text-muted-foreground/70">ORDER SNAPSHOT</span>
+                <h3 class="text-[14px] font-black uppercase tracking-wider">商品快照</h3>
+                <span class="text-[14px] font-mono text-muted-foreground/70">ORDER SNAPSHOT</span>
               </div>
               <div class="space-y-2">
                 <div
@@ -181,21 +181,21 @@
                   class="rounded-xl bg-muted/35 p-2"
                 >
                   <div class="flex items-start justify-between gap-2">
-                    <span class="text-xs font-bold">{{ item.product_name || item.sku || '商品' }}</span>
-                    <span class="shrink-0 text-[10px] font-mono text-muted-foreground/70">×{{ item.quantity || 1 }}</span>
+                    <span class="text-[14px] font-bold">{{ item.product_name || item.sku || '商品' }}</span>
+                    <span class="shrink-0 text-[14px] font-mono text-muted-foreground/70">×{{ item.quantity || 1 }}</span>
                   </div>
-                  <span class="mt-1 block text-[10px] text-muted-foreground/70">
+                  <span class="mt-1 block text-[14px] text-muted-foreground/70">
                     SKU {{ item.sku || '-' }} · variant {{ item.variant_id || '-' }}
                   </span>
                 </div>
-                <p v-if="!selectedShipment.items_snapshot?.length" class="text-xs text-muted-foreground">没有商品快照。</p>
+                <p v-if="!selectedShipment.items_snapshot?.length" class="text-[14px] text-muted-foreground">没有商品快照。</p>
               </div>
             </section>
 
             <section class="rounded-2xl border p-3">
               <div class="mb-2 flex items-center justify-between gap-2">
-                <h3 class="text-xs font-black uppercase tracking-wider">发货备注</h3>
-                <span class="text-[10px] font-mono text-muted-foreground/70">SHIPPING NOTE</span>
+                <h3 class="text-[14px] font-black uppercase tracking-wider">发货备注</h3>
+                <span class="text-[14px] font-mono text-muted-foreground/70">SHIPPING NOTE</span>
               </div>
               <Textarea
                 :model-value="draft.shippingNote"
@@ -208,8 +208,8 @@
 
             <section class="rounded-2xl border p-3">
               <div class="mb-2 flex items-center justify-between gap-2">
-                <h3 class="text-xs font-black uppercase tracking-wider">保修期限</h3>
-                <span class="text-[10px] font-mono text-muted-foreground/70">WARRANTY WINDOW</span>
+                <h3 class="text-[14px] font-black uppercase tracking-wider">保修期限</h3>
+                <span class="text-[14px] font-mono text-muted-foreground/70">WARRANTY WINDOW</span>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <Input
@@ -229,7 +229,7 @@
                   @update:model-value="$emit('update-draft', { warrantyStart: String($event) })"
                 />
               </div>
-              <div class="mt-2 flex items-center justify-between text-[10px] text-muted-foreground/70">
+              <div class="mt-2 flex items-center justify-between text-[14px] text-muted-foreground/70">
                 <span>保修月数 / 起算日</span>
                 <span>预计到期 {{ projectedWarrantyEnd }}</span>
               </div>
@@ -237,8 +237,8 @@
 
             <section class="rounded-2xl border p-3">
               <div class="mb-2 flex items-center justify-between gap-2">
-                <h3 class="text-xs font-black uppercase tracking-wider">发货凭据图片</h3>
-                <span class="text-[10px] font-mono text-muted-foreground/70">{{ draft.shippingImages.length }} / 10</span>
+                <h3 class="text-[14px] font-black uppercase tracking-wider">发货凭据图片</h3>
+                <span class="text-[14px] font-mono text-muted-foreground/70">{{ draft.shippingImages.length }} / 10</span>
               </div>
               <div v-if="draft.shippingImages.length" class="grid grid-cols-3 gap-2">
                 <div v-for="image in draft.shippingImages" :key="image" class="group relative min-w-0 rounded-xl border bg-muted/30 p-2 pr-8">
@@ -255,7 +255,7 @@
                   </Button>
                 </div>
               </div>
-              <p v-else class="text-xs text-muted-foreground">暂无图片。</p>
+              <p v-else class="text-[14px] text-muted-foreground">暂无图片。</p>
               <input
                 ref="fileInput"
                 type="file"
@@ -328,7 +328,7 @@ const DetailItem = defineComponent({
   },
   setup(props, { slots, attrs }) {
     return () => h('div', { class: ['space-y-1 rounded-xl border p-2', attrs.class] }, [
-      h('dt', { class: 'text-[10px] font-black uppercase tracking-widest text-muted-foreground/70' }, props.label),
+      h('dt', { class: 'text-[14px] font-black uppercase tracking-widest text-muted-foreground/70' }, props.label),
       h('dd', { class: 'break-words font-bold text-foreground' }, slots.default ? slots.default() : '-')
     ])
   }

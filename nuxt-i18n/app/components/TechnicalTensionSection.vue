@@ -1,7 +1,7 @@
 <template>
   <div class="tension-section space-y-8">
     <div class="tension-panel tension-panel--intro p-5 md:p-6 text-center">
-      <h3 class="tension-title mb-2">{{ t('testReportTension.title') }}</h3>
+      <h2 id="wheel-building-spoke-tension-heading" class="tension-title mb-2">{{ t('testReportTension.title') }}</h2>
       <p class="tension-copy max-w-2xl mx-auto mb-6">
         {{ t('testReportTension.intro.before') }}
         <strong>{{ t('testReportTension.intro.riderWeight') }}</strong>{{ t('testReportTension.intro.betweenRiderAndUsage') }}
@@ -59,7 +59,7 @@
             <strong class="tension-option__label block">
               {{ t(`testReportTension.usage.items.${index - 1}.label`) }}
             </strong>
-            <span class="tension-option__copy text-xs">
+            <span class="tension-option__copy text-[14px]">
               {{ t(`testReportTension.usage.items.${index - 1}.body`) }}
             </span>
           </div>
@@ -70,7 +70,7 @@
     <div class="tension-panel tension-table-panel overflow-hidden">
       <div class="tension-table-header p-4 flex items-center justify-between">
         <h3 class="font-bold tz-text-primary">{{ t('testReportTension.table.title') }}</h3>
-        <span class="tension-unit text-xs font-mono">{{ t('testReportTension.table.unit') }}</span>
+        <span class="tension-unit text-[14px] font-mono">{{ t('testReportTension.table.unit') }}</span>
       </div>
       <div class="overflow-x-auto">
         <table class="tension-table min-w-full text-left text-sm">
@@ -94,7 +94,7 @@
           </tbody>
         </table>
       </div>
-      <div class="tension-note text-xs">
+      <div class="tension-note text-[14px]">
         <strong>{{ t('testReportTension.table.noteLabel') }}</strong>
         {{ t('testReportTension.table.note') }}
       </div>
@@ -118,7 +118,7 @@
           <h4 class="text-sm font-bold tz-text-primary">
             {{ t(`testReportTension.process.steps.${index - 1}.title`) }}
           </h4>
-          <p class="text-xs tz-text-secondary mt-1">
+          <p class="text-[14px] tz-text-secondary mt-1">
             {{ t(`testReportTension.process.steps.${index - 1}.body`) }}
           </p>
         </div>

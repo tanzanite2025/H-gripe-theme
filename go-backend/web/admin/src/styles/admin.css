@@ -88,6 +88,12 @@
     font: inherit;
     letter-spacing: 0;
   }
+
+  small,
+  sup,
+  sub {
+    font-size: 14px;
+  }
 }
 
 ::-webkit-scrollbar {
@@ -121,12 +127,12 @@
 }
 
 .uds-label {
-  @apply text-[10px] font-black uppercase tracking-widest text-muted-foreground/60;
+  @apply text-[14px] font-black uppercase tracking-widest text-muted-foreground/60;
 }
 
-/* 全局表格表头工业强效规范 */
+/* 全局表格表头保持移动端可读字号 */
 th, [data-slot="table-head"] {
-  font-size: 10px !important;
+  font-size: 14px !important;
   font-weight: 900 !important;
   letter-spacing: 0.15em !important;
   text-transform: uppercase !important;
@@ -134,7 +140,7 @@ th, [data-slot="table-head"] {
   opacity: 0.75 !important;
 }
 
-/* 全局终极强效覆盖：全后台所有 Input/Textarea/Select 的提示字 (Placeholder) 100% 强制 11px 400 细刻度 */
+/* 全局表单提示文字保持移动端可读字号 */
 input::-webkit-input-placeholder,
 textarea::-webkit-input-placeholder,
 input::-moz-placeholder,
@@ -146,7 +152,7 @@ textarea::placeholder,
 [data-slot="input"]::placeholder,
 [data-slot="textarea"]::placeholder,
 [data-slot="select-trigger"] [data-placeholder] {
-  font-size: 11px !important;
+  font-size: 14px !important;
   font-weight: 400 !important;
   letter-spacing: 0.02em !important;
   color: var(--muted-foreground) !important;
@@ -155,11 +161,11 @@ textarea::placeholder,
 }
 
 .uds-desc {
-  @apply text-[9px] font-black uppercase tracking-widest opacity-60;
+  @apply text-[14px] font-black uppercase tracking-widest opacity-60;
 }
 
 .uds-mono {
-  @apply text-[8px] font-mono;
+  @apply text-[14px] font-mono;
 }
 
 /* 物理容器与工业虚线边框 */
@@ -173,24 +179,24 @@ textarea::placeholder,
 
 /* 工业级状态语义徽章 */
 .uds-badge-healthy {
-  @apply bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full font-mono text-[8px] h-4 px-2 inline-flex items-center gap-1 font-bold;
+  @apply bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 rounded-full font-mono text-[14px] h-4 px-2 inline-flex items-center gap-1 font-bold;
 }
 
 .uds-badge-alert {
-  @apply bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-full font-mono text-[8px] h-4 px-2 inline-flex items-center gap-1 font-bold;
+  @apply bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 rounded-full font-mono text-[14px] h-4 px-2 inline-flex items-center gap-1 font-bold;
 }
 
 .uds-badge-critical {
-  @apply bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-full font-mono text-[8px] h-4 px-2 inline-flex items-center gap-1 font-bold animate-pulse;
+  @apply bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 rounded-full font-mono text-[14px] h-4 px-2 inline-flex items-center gap-1 font-bold animate-pulse;
 }
 
 /* 按钮 - 工业主胶囊与幽灵按钮 */
 .uds-btn-primary {
-  @apply rounded-full h-9 px-4 font-black text-[10px] uppercase tracking-widest bg-primary text-primary-foreground shadow-[var(--admin-action-primary-shadow)] hover:bg-primary/90 transition-all active:scale-[0.98];
+  @apply rounded-full h-9 px-4 font-black text-[14px] uppercase tracking-widest bg-primary text-primary-foreground shadow-[var(--admin-action-primary-shadow)] hover:bg-primary/90 transition-all active:scale-[0.98];
 }
 
   .uds-btn-ghost {
-    @apply rounded-full h-9 px-3 font-black text-[10px] uppercase tracking-widest hover:bg-muted transition-all;
+    @apply rounded-full h-9 px-3 font-black text-[14px] uppercase tracking-widest hover:bg-muted transition-all;
   }
 
 /*

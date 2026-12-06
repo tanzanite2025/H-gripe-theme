@@ -15,7 +15,7 @@
     <AdminFilterPanel>
       <form class="grid gap-3 md:grid-cols-[minmax(220px,1.3fr)_minmax(140px,.55fr)_minmax(130px,.45fr)_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
           <div class="relative">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
             <Input v-model="filters.search" class="h-9 pl-9" placeholder="LOG 编号或正文内容" />
@@ -23,7 +23,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
           <Select v-model="filters.status">
             <SelectTrigger class="h-9"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -66,33 +66,33 @@
           <TableEmpty v-if="entries.length === 0" :colspan="7">
             <div class="flex flex-col items-center text-muted-foreground">
               <ClipboardList class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">{{ filters.search ? '没有匹配的车间手记' : '还没有车间手记' }}</span>
+              <span class="text-[14px]">{{ filters.search ? '没有匹配的车间手记' : '还没有车间手记' }}</span>
             </div>
           </TableEmpty>
 
           <TableRow v-for="entry in entries" :key="entry.id">
             <TableCell>
               <div>
-                <p class="font-mono text-xs font-black">{{ entry.entry_number }}</p>
-                <p class="mt-1 text-[10px] text-muted-foreground">{{ entry.locale }}</p>
+                <p class="font-mono text-[14px] font-black">{{ entry.entry_number }}</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ entry.locale }}</p>
               </div>
             </TableCell>
             <TableCell>
-              <p class="line-clamp-2 max-w-[31rem] whitespace-pre-wrap text-xs leading-5">{{ entry.content }}</p>
+              <p class="line-clamp-2 max-w-[31rem] whitespace-pre-wrap text-[14px] leading-5">{{ entry.content }}</p>
               <div v-if="entry.tags.length" class="mt-1.5 flex flex-wrap gap-1">
-                <span v-for="tag in entry.tags.slice(0, 4)" :key="tag" class="rounded-full bg-muted px-2 py-0.5 text-[9px] font-bold text-muted-foreground">
+                <span v-for="tag in entry.tags.slice(0, 4)" :key="tag" class="rounded-full bg-muted px-2 py-0.5 text-[14px] font-bold text-muted-foreground">
                   {{ tag }}
                 </span>
               </div>
             </TableCell>
-            <TableCell class="font-mono text-xs font-bold">{{ entry.media.length }}</TableCell>
-            <TableCell class="font-mono text-xs font-bold">{{ entry.tagged_products.length }}</TableCell>
+            <TableCell class="font-mono text-[14px] font-bold">{{ entry.media.length }}</TableCell>
+            <TableCell class="font-mono text-[14px] font-bold">{{ entry.tagged_products.length }}</TableCell>
             <TableCell>
-              <span class="inline-flex rounded-full px-2 py-1 text-[10px] font-black" :class="statusClass(entry.status)">
+              <span class="inline-flex rounded-full px-2 py-1 text-[14px] font-black" :class="statusClass(entry.status)">
                 {{ statusLabel(entry.status) }}
               </span>
             </TableCell>
-            <TableCell class="font-mono text-[10px] text-muted-foreground">{{ formatDate(entry.published_at) }}</TableCell>
+            <TableCell class="font-mono text-[14px] text-muted-foreground">{{ formatDate(entry.published_at) }}</TableCell>
             <TableCell class="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger as-child>
@@ -159,7 +159,7 @@
                 maxlength="300"
                 placeholder="例如：今天换了一条断辐，顺手复核这颗花鼓的轴承预压..."
               />
-              <p class="mt-1 text-right font-mono text-[10px] text-muted-foreground">{{ form.content.length }}/300</p>
+              <p class="mt-1 text-right font-mono text-[14px] text-muted-foreground">{{ form.content.length }}/300</p>
             </AdminFormField>
             <AdminFormField label="语言">
               <StorefrontLocaleSelect
@@ -195,10 +195,10 @@
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 class="text-sm font-black tracking-tight">车间照片</h2>
-                <p class="mt-1 text-[10px] text-muted-foreground">最多 4 张。文件选择或拖放后立即上传；每张图片可添加简短实测注解。</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">最多 4 张。文件选择或拖放后立即上传；每张图片可添加简短实测注解。</p>
               </div>
               <label
-                class="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-dashed border-border px-3 text-xs font-black uppercase tracking-tight transition-colors hover:border-primary hover:bg-primary/5"
+                class="inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-dashed border-border px-3 text-[14px] font-black uppercase tracking-tight transition-colors hover:border-primary hover:bg-primary/5"
                 :class="{ 'pointer-events-none opacity-50': saving || uploadingMedia || form.media.length >= 4 }"
               >
                 <Upload class="size-3.5" />
@@ -224,7 +224,7 @@
             >
               <div v-if="form.media.length === 0" class="grid justify-items-center gap-2 text-muted-foreground">
                 <Images class="size-6" />
-                <span class="text-xs">把车间照片拖放到这里</span>
+                <span class="text-[14px]">把车间照片拖放到这里</span>
               </div>
 
               <div v-else class="grid w-full gap-3 sm:grid-cols-2">
@@ -250,7 +250,7 @@
                     maxlength="160"
                     placeholder="实测 65psi 下充气宽度 29.8mm"
                   />
-                  <p class="font-mono text-[9px] text-muted-foreground">{{ media.width }} x {{ media.height }} · {{ media.file_size_kb }}KB</p>
+                  <p class="font-mono text-[14px] text-muted-foreground">{{ media.width }} x {{ media.height }} · {{ media.file_size_kb }}KB</p>
                 </article>
               </div>
             </div>
@@ -260,7 +260,7 @@
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h2 class="text-sm font-black tracking-tight">提到 / 使用的商品</h2>
-                <p class="mt-1 text-[10px] text-muted-foreground">只读搜索商品目录。前台标签显示商品信息，点击打开商品详情抽屉，不触发 QuickBuy。</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">只读搜索商品目录。前台标签显示商品信息，点击打开商品详情抽屉，不触发 QuickBuy。</p>
               </div>
               <Button v-if="canEdit || canCreate" type="button" variant="outline" :disabled="saving || form.products.length >= 12" @click="openProductPicker">
                 <Search class="size-3.5" />
@@ -272,8 +272,8 @@
               <article v-for="(product, index) in form.products" :key="productKey(product)" class="flex min-w-0 items-center gap-3 rounded-lg border bg-muted/15 px-3 py-2.5">
                 <Package class="size-4 shrink-0 text-emerald-600" />
                 <div class="min-w-0 flex-1">
-                  <p class="truncate text-xs font-black">{{ product.display_title }}</p>
-                  <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">
+                  <p class="truncate text-[14px] font-black">{{ product.display_title }}</p>
+                  <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
                     {{ product.product_slug }} · {{ formatMoney(product.price_minor, product.currency) }}
                   </p>
                 </div>
@@ -290,7 +290,7 @@
                 </Button>
               </article>
             </div>
-            <div v-else class="rounded-lg border border-dashed px-3 py-4 text-xs text-muted-foreground">
+            <div v-else class="rounded-lg border border-dashed px-3 py-4 text-[14px] text-muted-foreground">
               暂未关联商品。可不选；如果选中，前台会在手记底部显示商品信息标签。
             </div>
           </section>
@@ -340,11 +340,11 @@
             />
           </div>
           <div class="max-h-[min(52vh,30rem)] overflow-y-auto rounded-lg border bg-background">
-            <div v-if="productOptionsLoading" class="flex items-center gap-2 px-3 py-5 text-xs text-muted-foreground">
+            <div v-if="productOptionsLoading" class="flex items-center gap-2 px-3 py-5 text-[14px] text-muted-foreground">
               <LoaderCircle class="size-4 animate-spin" />
               正在读取商品...
             </div>
-            <div v-else-if="productOptions.length === 0" class="px-3 py-5 text-xs text-muted-foreground">
+            <div v-else-if="productOptions.length === 0" class="px-3 py-5 text-[14px] text-muted-foreground">
               {{ productSearch.trim() ? '没有找到可用商品' : '输入关键词开始搜索商品' }}
             </div>
             <div v-else class="divide-y">
@@ -358,13 +358,13 @@
               >
                 <span class="flex items-start justify-between gap-3">
                   <span class="min-w-0">
-                    <span class="block truncate text-xs font-black">{{ option.product_name }}</span>
-                    <span v-if="option.variant_title" class="mt-1 block truncate text-[10px] text-muted-foreground">{{ option.variant_title }}</span>
-                    <span class="mt-1 block truncate font-mono text-[10px] text-muted-foreground">{{ option.product_slug }}</span>
+                    <span class="block truncate text-[14px] font-black">{{ option.product_name }}</span>
+                    <span v-if="option.variant_title" class="mt-1 block truncate text-[14px] text-muted-foreground">{{ option.variant_title }}</span>
+                    <span class="mt-1 block truncate font-mono text-[14px] text-muted-foreground">{{ option.product_slug }}</span>
                   </span>
                   <span class="shrink-0 text-right">
-                    <span class="block font-mono text-xs font-black">{{ formatMoney(option.price_minor, option.currency) }}</span>
-                    <span v-if="isProductSelected(option)" class="mt-1 block text-[10px] font-bold text-emerald-600">已关联</span>
+                    <span class="block font-mono text-[14px] font-black">{{ formatMoney(option.price_minor, option.currency) }}</span>
+                    <span v-if="isProductSelected(option)" class="mt-1 block text-[14px] font-bold text-emerald-600">已关联</span>
                   </span>
                 </span>
               </button>

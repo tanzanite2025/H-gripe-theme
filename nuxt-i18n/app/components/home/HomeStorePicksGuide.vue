@@ -269,7 +269,7 @@ const handleCardAction = (card: HomeStorePicksGuideCard) => {
   }
 
   .home-store-picks-guide__card p {
-    font-size: 0.78rem;
+    font-size: 14px;
   }
 }
 

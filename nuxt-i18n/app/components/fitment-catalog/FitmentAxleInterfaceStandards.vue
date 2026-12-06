@@ -68,14 +68,14 @@ const formatAxleType = (axleType: FitmentAxleInterfaceType) => {
 .fitment-axle-interface-standards__title {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .fitment-axle-interface-standards__empty {
   margin: 0;
   color: var(--tz-text-muted);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .fitment-axle-interface-standards__list {
@@ -103,14 +103,14 @@ const formatAxleType = (axleType: FitmentAxleInterfaceType) => {
 .fitment-axle-interface-standard__heading strong {
   min-width: 0;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
 .fitment-axle-interface-standard__heading span {
   flex: 0 0 auto;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   overflow-wrap: anywhere;
 }
 
@@ -127,13 +127,13 @@ const formatAxleType = (axleType: FitmentAxleInterfaceType) => {
 
 .fitment-axle-interface-standard__facts dt {
   color: var(--tz-text-muted);
-  font-size: 0.68rem;
+  font-size: 14px;
 }
 
 .fitment-axle-interface-standard__facts dd {
   margin: 0.15rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   overflow-wrap: anywhere;
 }

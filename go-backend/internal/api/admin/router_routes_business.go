@@ -151,6 +151,10 @@ func registerBusinessRoutes(
 		githubGroup := servicesGroup.Group("/github")
 		{
 			githubGroup.GET("", serviceCenterHandler.GitHub)
+			githubGroup.POST("/repository-bindings", middleware.RequirePermission(auth.PermServicesManage), serviceCenterHandler.BindGitHubRepository)
+			githubGroup.DELETE("/repository-bindings/:binding_id", middleware.RequirePermission(auth.PermServicesManage), serviceCenterHandler.UnbindGitHubRepository)
+			githubGroup.GET("/repository-bindings/:binding_id/local-diff", middleware.RequirePermission(auth.PermServicesManage), serviceCenterHandler.GetLocalGitHubRepositoryDiff)
+			githubGroup.POST("/repository-bindings/:binding_id/local-push", middleware.RequirePermission(auth.PermServicesManage), serviceCenterHandler.CommitAndPushLocalGitHubRepository)
 			githubGroup.POST("/oauth/start", middleware.RequirePermission(auth.PermServicesManage), serviceCenterHandler.StartGitHubOAuth)
 			githubGroup.POST("/connectors/:id/test", middleware.RequirePermission(auth.PermServicesManage), serviceCenterHandler.TestGitHubConnection)
 		}

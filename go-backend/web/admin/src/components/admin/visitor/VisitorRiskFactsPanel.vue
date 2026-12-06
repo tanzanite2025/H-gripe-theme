@@ -18,12 +18,12 @@
         <TableEmpty v-if="facts.length === 0" :colspan="9">
           <div class="flex flex-col items-center text-muted-foreground">
             <ShieldAlert class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无风险事实</span>
+            <span class="text-[14px]">暂无风险事实</span>
           </div>
         </TableEmpty>
 
         <TableRow v-for="fact in facts" :key="fact.id">
-          <TableCell class="font-mono text-xs font-bold text-muted-foreground">
+          <TableCell class="font-mono text-[14px] font-bold text-muted-foreground">
             {{ formatDay(fact.day) }}
           </TableCell>
           <TableCell>
@@ -31,28 +31,28 @@
               <AdminStatusBadge :tone="riskTone(fact.risk_level)">
                 {{ riskLabel(fact.risk_level) }}
               </AdminStatusBadge>
-              <span class="font-mono text-xs font-black text-foreground">R{{ fact.risk_score || 0 }}</span>
+              <span class="font-mono text-[14px] font-black text-foreground">R{{ fact.risk_score || 0 }}</span>
             </div>
-            <p class="mt-1 font-mono text-[11px] text-muted-foreground">#{{ fact.id }}</p>
-            <p v-if="fact.decision" class="mt-1 flex items-center gap-1 text-[10px] font-bold text-emerald-500">
+            <p class="mt-1 font-mono text-[14px] text-muted-foreground">#{{ fact.id }}</p>
+            <p v-if="fact.decision" class="mt-1 flex items-center gap-1 text-[14px] font-bold text-emerald-500">
               <ShieldCheck class="size-3" />
               人工：{{ decisionActionLabel(fact.decision.action) }}
             </p>
           </TableCell>
           <TableCell>
-            <p class="break-all font-mono text-[11px] font-bold text-foreground">{{ fact.ip_hash_preview }}</p>
-            <p v-if="fact.device_fingerprint_hash_preview" class="mt-1 break-all font-mono text-[10px] text-muted-foreground">
+            <p class="break-all font-mono text-[14px] font-bold text-foreground">{{ fact.ip_hash_preview }}</p>
+            <p v-if="fact.device_fingerprint_hash_preview" class="mt-1 break-all font-mono text-[14px] text-muted-foreground">
               {{ fact.device_fingerprint_hash_preview }}
             </p>
-            <p class="mt-1 break-all font-mono text-[10px] text-muted-foreground">{{ fact.user_agent_hash_preview || 'no-ua'}}</p>
-            <p v-if="fact.country_code" class="mt-1 font-mono text-[10px] text-muted-foreground">{{ fact.country_code }}</p>
+            <p class="mt-1 break-all font-mono text-[14px] text-muted-foreground">{{ fact.user_agent_hash_preview || 'no-ua'}}</p>
+            <p v-if="fact.country_code" class="mt-1 font-mono text-[14px] text-muted-foreground">{{ fact.country_code }}</p>
           </TableCell>
           <TableCell>
             <p class="font-mono text-sm font-black">{{ fact.request_count || 0 }}</p>
-            <p class="mt-1 text-[11px] text-muted-foreground">无 Cookie：{{ fact.no_cookie_request_count || 0 }}</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">无 Cookie：{{ fact.no_cookie_request_count || 0 }}</p>
           </TableCell>
           <TableCell>
-            <div class="grid grid-cols-2 gap-1.5 text-[11px] text-muted-foreground">
+            <div class="grid grid-cols-2 gap-1.5 text-[14px] text-muted-foreground">
               <span>4xx/异常 {{ fact.invalid_request_count || 0 }}</span>
               <span>认证 {{ fact.auth_failure_count || 0 }}</span>
               <span>结账 {{ fact.checkout_failure_count || 0 }}</span>
@@ -60,7 +60,7 @@
             </div>
           </TableCell>
           <TableCell>
-            <div class="grid grid-cols-1 gap-1 text-[11px] text-muted-foreground">
+            <div class="grid grid-cols-1 gap-1 text-[14px] text-muted-foreground">
               <span>路径 {{ fact.unique_path_count || 0 }}</span>
               <span>匿名 ID {{ fact.unique_anonymous_count || 0 }}</span>
               <span>Session {{ fact.unique_session_count || 0 }}</span>
@@ -72,14 +72,14 @@
               <span
                 v-for="path in (fact.sample_paths || []).slice(0, 5)"
                 :key="path"
-                class="max-w-full truncate rounded-full border border-border bg-muted/50 px-2 py-1 font-mono text-[10px] text-muted-foreground"
+                class="max-w-full truncate rounded-full border border-border bg-muted/50 px-2 py-1 font-mono text-[14px] text-muted-foreground"
               >
                 {{ path }}
               </span>
-              <span v-if="!fact.sample_paths?.length" class="text-[11px] text-muted-foreground">no-sample-path</span>
+              <span v-if="!fact.sample_paths?.length" class="text-[14px] text-muted-foreground">no-sample-path</span>
             </div>
           </TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(fact.last_seen_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(fact.last_seen_at) }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>
@@ -120,13 +120,13 @@
           </DialogDescription>
         </DialogHeader>
 
-        <div v-if="selectedFact" class="grid grid-cols-2 gap-3 rounded-2xl border border-border/70 bg-muted/30 p-3 text-xs">
+        <div v-if="selectedFact" class="grid grid-cols-2 gap-3 rounded-2xl border border-border/70 bg-muted/30 p-3 text-[14px]">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">FACT</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">FACT</p>
             <p class="mt-1 font-mono font-bold text-foreground">#{{ selectedFact.id }}</p>
           </div>
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SCOPE</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SCOPE</p>
             <p class="mt-1 font-mono font-bold text-foreground">{{ decisionScopeLabel(selectedFact) }}</p>
           </div>
         </div>
@@ -157,7 +157,7 @@
           </AdminFormField>
         </div>
 
-        <p v-if="decisionError" class="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300">
+        <p v-if="decisionError" class="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[14px] font-bold text-red-300">
           {{ decisionError }}
         </p>
 

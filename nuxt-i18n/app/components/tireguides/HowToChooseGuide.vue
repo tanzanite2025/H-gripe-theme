@@ -56,7 +56,7 @@
           {{ t('guidesTireChoose.standards.description') }}
         </p>
 
-        <div class="mb-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs tz-text-muted">
+        <div class="mb-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[14px] tz-text-muted">
           <span class="inline-flex items-center gap-2">
             <span class="tire-chart-legend__swatch tire-chart-legend__swatch--recommended"></span>
             {{ t('guidesTireChoose.standards.recommended') }}
@@ -66,7 +66,7 @@
             {{ t('guidesTireChoose.standards.possible') }}
           </span>
         </div>
-        <p class="mx-auto mb-6 max-w-3xl text-xs tz-text-muted">
+        <p class="mx-auto mb-6 max-w-3xl text-[14px] tz-text-muted">
           {{ t('guidesTireChoose.standards.legendDescription') }}
         </p>
 
@@ -161,7 +161,7 @@
               class="block h-auto w-full"
               loading="lazy"
             />
-            <figcaption class="tz-surface-panel py-2 text-xs tracking-wider tz-text-muted">
+            <figcaption class="tz-surface-panel py-2 text-[14px] tracking-wider tz-text-muted">
               {{ t('guidesTireChoose.images.hooklessCaption') }}
             </figcaption>
           </figure>
@@ -172,7 +172,7 @@
               class="block h-auto w-full"
               loading="lazy"
             />
-            <figcaption class="tz-surface-panel py-2 text-xs tracking-wider tz-text-muted">
+            <figcaption class="tz-surface-panel py-2 text-[14px] tracking-wider tz-text-muted">
               {{ t('guidesTireChoose.images.hookedCaption') }}
             </figcaption>
           </figure>
@@ -467,7 +467,7 @@ useHead(() => ({
 .tire-chart-methodology__title {
   margin: 0 0 0.35rem;
   color: var(--tz-text-primary);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -477,7 +477,7 @@ useHead(() => ({
 .tire-chart-methodology__version {
   margin: 0;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -487,7 +487,7 @@ useHead(() => ({
   margin: 0.45rem 0 0;
   padding-left: 1rem;
   color: var(--tz-text-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -519,14 +519,14 @@ useHead(() => ({
   min-width: 34rem;
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.78rem;
+  font-size: 14px;
   table-layout: fixed;
 }
 
 .tire-chart-table caption {
   padding: 0.75rem 0.85rem;
   color: var(--tz-text-muted);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.45;
   text-align: left;
 }
@@ -543,7 +543,7 @@ useHead(() => ({
 .tire-chart-table thead th {
   background: rgba(15, 23, 42, 0.65);
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
 }

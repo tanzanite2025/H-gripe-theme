@@ -2,10 +2,10 @@
   <div class="space-y-3 rounded-lg border bg-background p-3">
     <div class="flex flex-wrap items-center justify-between gap-2">
       <div>
-        <p class="text-xs font-bold">免邮国家范围</p>
-        <p class="mt-1 text-[11px] leading-4 text-muted-foreground">只有选中的国家可以使用此系统免邮模板，其他国家无法提交订单。</p>
+        <p class="text-[14px] font-bold">免邮国家范围</p>
+        <p class="mt-1 text-[14px] leading-4 text-muted-foreground">只有选中的国家可以使用此系统免邮模板，其他国家无法提交订单。</p>
       </div>
-      <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-300">
+      <span class="rounded-full bg-emerald-500/10 px-2 py-1 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
         已选 {{ selectedCountryCodes.length }} 个国家
       </span>
     </div>
@@ -20,7 +20,7 @@
       <label
         v-for="country in filteredCountryOptions"
         :key="country.code"
-        class="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-xs transition hover:bg-muted/50"
+        class="flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-[14px] transition hover:bg-muted/50"
       >
         <input
           type="checkbox"
@@ -28,11 +28,11 @@
           :checked="selectedCountryCodes.includes(country.code)"
           @change="toggleCountrySelection(country.code, $event)"
         />
-        <span class="font-mono text-[10px] text-muted-foreground">{{ country.code }}</span>
+        <span class="font-mono text-[14px] text-muted-foreground">{{ country.code }}</span>
         <span class="truncate">{{ country.nameZh }} / {{ country.name }}</span>
       </label>
     </div>
-    <p v-else class="rounded-md border border-dashed px-3 py-4 text-center text-xs text-muted-foreground">没有匹配的国家</p>
+    <p v-else class="rounded-md border border-dashed px-3 py-4 text-center text-[14px] text-muted-foreground">没有匹配的国家</p>
   </div>
 </template>
 

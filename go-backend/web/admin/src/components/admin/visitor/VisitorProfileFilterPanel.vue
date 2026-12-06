@@ -2,7 +2,7 @@
   <AdminFilterPanel>
     <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(240px,1.5fr)_112px_112px_112px_112px_112px_112px_112px_112px_auto]" @submit.prevent="emit('apply')">
       <label class="space-y-1 block md:col-span-2 xl:col-span-1">
-        <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">SEARCH / 搜索</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">SEARCH / 搜索</span>
         <div class="relative">
           <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
           <Input v-model="filters.search" class="h-9 pl-9" placeholder="邮箱、用户 ID、visitor hash、cart session、地区" />
@@ -18,18 +18,18 @@
       <AdminFilterSelect v-model="filters.status" label="STATUS / 状态" :options="statusOptions" />
 
       <label class="space-y-1 block">
-        <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">COUNTRY / 国家</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">COUNTRY / 国家</span>
         <Input v-model="filters.countryCode" class="h-9 font-mono uppercase" placeholder="US" maxlength="8" />
       </label>
 
       <label class="space-y-1 block">
-        <span class="block text-[10px] font-black uppercase tracking-widest text-transparent select-none">ACTION</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-transparent select-none">ACTION</span>
         <div class="flex items-center gap-2">
-          <Button type="submit" class="h-9 rounded-full px-3 font-black text-xs uppercase tracking-wider" :disabled="loading">
+          <Button type="submit" class="h-9 rounded-full px-3 font-black text-[14px] uppercase tracking-wider" :disabled="loading">
             <Search class="size-3.5" />
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 rounded-full px-3 font-black text-xs uppercase tracking-wider" @click="emit('reset')">
+          <Button type="button" variant="outline" class="h-9 rounded-full px-3 font-black text-[14px] uppercase tracking-wider" @click="emit('reset')">
             <RotateCcw class="size-3.5" />
             重置
           </Button>

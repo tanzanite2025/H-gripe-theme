@@ -10,6 +10,7 @@ import (
 
 const PermissionView = "ops:backup:view"
 const PermissionExport = "ops:backup:export"
+const PermissionDelete = "ops:backup:delete"
 const PermissionUpload = "ops:backup:upload"
 const PermissionRestore = "ops:backup:restore"
 
@@ -34,7 +35,7 @@ func (cfg Configuration) AuthenticateMaintenanceSession(value string) (*Maintena
 		return nil, err
 	}
 	if len(value) == len(key) && subtle.ConstantTimeCompare([]byte(value), []byte(key)) == 1 {
-		return &MaintenanceSession{Permissions: []string{PermissionView, PermissionExport, PermissionUpload, PermissionRestore}, RegisteredClaims: jwt.RegisteredClaims{Subject: "independent-recovery-operator"}}, nil
+		return &MaintenanceSession{Permissions: []string{PermissionView, PermissionExport, PermissionDelete, PermissionUpload, PermissionRestore}, RegisteredClaims: jwt.RegisteredClaims{Subject: "independent-recovery-operator"}}, nil
 	}
 	claims := &MaintenanceSession{}
 	token, err := jwt.ParseWithClaims(value, claims, func(token *jwt.Token) (any, error) { return []byte(key), nil }, jwt.WithValidMethods([]string{"HS256"}), jwt.WithExpirationRequired(), jwt.WithIssuer("independent-local-backup"), jwt.WithAudience(cfg.SiteID+"/"+cfg.Environment))

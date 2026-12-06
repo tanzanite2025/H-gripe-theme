@@ -17,12 +17,12 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <h3 class="text-sm font-semibold tz-text-primary">Recently Viewed</h3>
-      <span class="text-xs tz-text-muted">({{ historyCount }})</span>
+      <span class="text-[14px] tz-text-muted">({{ historyCount }})</span>
       </div>
       <button
         v-if="hasHistory"
         @click="handleClearHistory"
-        class="text-xs tz-text-muted hover:text-red-400 transition-colors"
+        class="text-[14px] tz-text-muted hover:text-red-400 transition-colors"
       >
         Clear History
       </button>
@@ -36,7 +36,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
         <p class="tz-text-secondary text-sm">No browsing history</p>
-        <p class="tz-text-muted text-xs mt-1">Products you view will appear here</p>
+        <p class="tz-text-muted text-[14px] mt-1">Products you view will appear here</p>
       </div>
       
       <!-- 商品列表 -->
@@ -87,7 +87,7 @@
 
             <!-- 商品信息 -->
             <div class="p-2">
-              <h4 class="text-xs font-medium tz-text-primary line-clamp-2 mb-1">
+              <h4 class="text-[14px] font-medium tz-text-primary line-clamp-2 mb-1">
                 {{ item.title }}
               </h4>
               <p
@@ -113,7 +113,7 @@
                 <!-- 查看详情按钮 -->
                 <NuxtLink
                   :to="item.url"
-                  class="flex-1 px-2 py-1.5 tz-surface-subtle hover:tz-surface-subtle border tz-border-subtle hover:tz-border-strong/40 rounded text-xs tz-text-primary text-center transition-all"
+                  class="flex-1 px-2 py-1.5 tz-surface-subtle hover:tz-surface-subtle border tz-border-subtle hover:tz-border-strong/40 rounded text-[14px] tz-text-primary text-center transition-all"
                   title="View Product"
                 >
                   <svg class="w-3.5 h-3.5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -125,7 +125,7 @@
                 <!-- 分享到聊天按钮 -->
                 <button
                   @click="(e) => handleShareToChat(e, item)"
-                  class="browsing-history-dark__share-btn flex-1 px-2 py-1.5 rounded text-xs tz-text-primary transition-all"
+                  class="browsing-history-dark__share-btn flex-1 px-2 py-1.5 rounded text-[14px] tz-text-primary transition-all"
                   :class="density === 'cart'
                     ? 'border tz-border-subtle tz-surface-subtle hover:tz-border-strong/40 hover:tz-surface-subtle'
                     : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-lg'"
@@ -164,7 +164,7 @@
 
     <!-- 移动端滑动提示 -->
     <div v-if="hasHistory" class="browsing-history-dark__mobile-hint md:hidden px-4 pb-3 text-center">
-      <p class="text-xs tz-text-muted">← Swipe to see more →</p>
+      <p class="text-[14px] tz-text-muted">← Swipe to see more →</p>
     </div>
   </div>
 </template>

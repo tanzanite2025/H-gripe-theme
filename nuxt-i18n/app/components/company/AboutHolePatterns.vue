@@ -261,7 +261,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
 .hole-pattern-section-eyebrow {
   margin: 0 0 0.75rem;
   color: var(--tz-text-accent);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -278,7 +278,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
 .hole-pattern-alignment-eyebrow {
   margin: 0 0 0.6rem;
   color: var(--tz-text-accent);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.06em;
 }
@@ -327,7 +327,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
   margin-top: 0.65rem;
   padding-top: 0.65rem;
   border-top: 1px solid var(--tz-border-subtle);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .hole-pattern-drilling-plane-grid {
@@ -345,7 +345,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
 .hole-pattern-drilling-plane-reference {
   margin: 0 0 0.4rem;
   color: var(--tz-text-accent);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 600;
 }
 
@@ -420,7 +420,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
   border-radius: 50%;
   color: var(--tz-text-accent);
   background: var(--tz-card-surface);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -453,7 +453,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
 .hole-pattern-carbon-rim-interior-manufacturing-limit h3 {
   margin: 0 0 0.5rem;
   color: var(--tz-text-primary);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.6;
 }
@@ -461,7 +461,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
 .hole-pattern-carbon-rim-interior-manufacturing-limit p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.85;
 }
 
@@ -509,7 +509,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
 .hole-pattern-mechanical-risk-mechanism {
   margin: 0.6rem 0 0.75rem;
   color: var(--tz-text-accent);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -518,7 +518,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
   padding-top: 1.25rem;
   border-top: 1px solid var(--tz-border-subtle);
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.8;
 }
 
@@ -600,7 +600,7 @@ const holePatternDrawingSimulationAndDrillingWorkflowKeys = ['hubDrawingGeometry
 .hole-pattern-drawing-consultation p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.85;
 }
 

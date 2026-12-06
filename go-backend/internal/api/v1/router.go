@@ -159,11 +159,12 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	referralHandler := referralapi.NewHandler(services.Referral, cookieOptions, services.Referral.StorefrontURL())
 	reviewHandler := review.NewHandler(reviewService)
 	ticketHandler := ticket.NewHandler(ticketService, ticket.Options{
-		MediaService:          services.Media,
-		AllowedOrigins:        cfg.CORS.AllowedOrigins,
-		VisitorSecret:         cfg.JWT.Secret,
-		VisitorProfileService: services.VisitorProfile,
-		CustomerServiceEvents: services.CustomerServiceEvents,
+		MediaService:            services.Media,
+		AllowedOrigins:          cfg.CORS.AllowedOrigins,
+		VisitorSecret:           cfg.JWT.Secret,
+		VisitorProfileService:   services.VisitorProfile,
+		CustomerServiceEvents:   services.CustomerServiceEvents,
+		PartnershipInquiryEmail: deps.EmailService,
 		CustomerServiceWebSocketLimiter: realtime.NewCustomerServiceWebSocketLimiter(
 			deps.RedisClient,
 			cfg.CustomerServiceRealtime.WebSocketMaxConnectionsPerIP,
@@ -571,6 +572,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			customerServiceGroup.GET("/has-conversation", middleware.OptionalAuthMiddleware(authService), ticketHandler.HasPublicCustomerServiceConversation)
 			customerServiceGroup.POST("/attachments", middleware.OptionalAuthMiddleware(authService), middleware.RateLimitByUserPerMinute(6, 2), ticketHandler.UploadPublicCustomerServiceAttachment)
 			customerServiceGroup.POST("/messages", middleware.OptionalAuthMiddleware(authService), middleware.RateLimitByUser(5), ticketHandler.SendPublicCustomerServiceMessage)
+			customerServiceGroup.POST("/partnership-inquiries", middleware.OptionalAuthMiddleware(authService), middleware.RateLimitByUserPerMinute(3, 2), ticketHandler.SendPublicGlobalPartnershipInquiryToCustomerServiceChatAndAgentEmail)
 			customerServiceGroup.GET("/messages/:conversation_id", middleware.OptionalAuthMiddleware(authService), ticketHandler.GetPublicCustomerServiceMessages)
 			customerServiceGroup.GET("/conversations/:conversation_id/messages/:message_id/attachments/:attachment_index/file", middleware.OptionalAuthMiddleware(authService), ticketHandler.ServePublicCustomerServiceMessageAttachmentFile)
 			customerServiceGroup.GET("/conversations/:conversation_id/attachment-uploads/:upload_session_id/file", middleware.OptionalAuthMiddleware(authService), ticketHandler.ServePublicCustomerServicePendingAttachmentUploadPreview)

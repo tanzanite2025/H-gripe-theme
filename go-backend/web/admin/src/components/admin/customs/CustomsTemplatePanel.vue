@@ -19,31 +19,31 @@
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <p class="font-semibold">{{ template.name }}</p>
-              <span v-if="template.source === 'built_in'" class="rounded-full border border-sky-500/20 bg-sky-500/10 px-2 py-0.5 text-[11px] text-sky-700 dark:text-sky-200">
+              <span v-if="template.source === 'built_in'" class="rounded-full border border-sky-500/20 bg-sky-500/10 px-2 py-0.5 text-[14px] text-sky-700 dark:text-sky-200">
                 内置
               </span>
-              <span class="rounded-full bg-muted px-2 py-0.5 text-[11px] text-muted-foreground">
+              <span class="rounded-full bg-muted px-2 py-0.5 text-[14px] text-muted-foreground">
                 {{ template.status === 'paused' ? '暂停' : template.status === 'draft' ? '草稿' : '启用' }}
               </span>
               <span
-                class="rounded-full border px-2 py-0.5 text-[11px] font-medium"
+                class="rounded-full border px-2 py-0.5 text-[14px] font-medium"
                 :class="getCustomsReviewLifecycleStatusBadgeClass(getCustomsReviewLifecycleStatus(template.verified_at, template.review_due_at))"
               >
                 {{ getCustomsReviewLifecycleStatusLabel(getCustomsReviewLifecycleStatus(template.verified_at, template.review_due_at)) }}
               </span>
             </div>
-            <p class="mt-1 font-mono text-xs text-muted-foreground">
+            <p class="mt-1 font-mono text-[14px] text-muted-foreground">
               {{ template.component_kind || '未分组件' }} · {{ template.material || '未分材质' }}
             </p>
-            <p class="mt-2 font-mono text-xs text-foreground">
+            <p class="mt-2 font-mono text-[14px] text-foreground">
               HS {{ template.hs_code }}<span v-if="template.cn_code"> · CN {{ template.cn_code }}</span>
             </p>
-            <p v-if="template.customs_description" class="mt-1 line-clamp-2 text-xs text-muted-foreground">
+            <p v-if="template.customs_description" class="mt-1 line-clamp-2 text-[14px] text-muted-foreground">
               {{ template.customs_description }}
             </p>
             <div
               v-if="hasTradeRemedyRisk(template)"
-              class="mt-3 rounded-md border px-3 py-2 text-xs"
+              class="mt-3 rounded-md border px-3 py-2 text-[14px]"
               :class="tradeRemedyRiskClass(template)"
             >
               <div class="flex flex-wrap items-center gap-1.5 font-semibold">
@@ -53,7 +53,7 @@
                 {{ template.trade_remedy_declaration_advice }}
               </p>
             </div>
-            <p class="mt-2 text-xs text-muted-foreground">
+            <p class="mt-2 text-[14px] text-muted-foreground">
               <template v-if="template.verified_at">
                 数据核验截至 {{ formatCustomsVerificationDate(template.verified_at) }}
               </template>
@@ -62,7 +62,7 @@
             </p>
             <div
               v-if="template.source_url_us || template.source_url_eu || template.source_url_uk || template.source_url"
-              class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs"
+              class="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[14px]"
             >
               <span class="text-muted-foreground">目的国官方来源：</span>
               <a

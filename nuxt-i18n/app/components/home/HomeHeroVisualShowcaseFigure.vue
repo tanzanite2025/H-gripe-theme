@@ -120,13 +120,13 @@ withDefaults(defineProps<{
 }
 
 .home-hero-visual-showcase-figure__title {
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.1;
 }
 
 .home-hero-visual-showcase-figure__description {
-  font-size: 0.6rem;
+  font-size: 14px;
   line-height: 1.2;
   opacity: 0.72;
 }
@@ -142,11 +142,11 @@ withDefaults(defineProps<{
   }
 
   .home-hero-visual-showcase-figure__title {
-    font-size: 0.65rem;
+    font-size: 14px;
   }
 
   .home-hero-visual-showcase-figure__description {
-    font-size: 0.54rem;
+    font-size: 14px;
   }
 }
 </style>

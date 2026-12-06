@@ -61,9 +61,9 @@
     </TabsContent>
 
     <TabsContent value="levels" class="space-y-3">
-      <div class="rounded-2xl border bg-card/75 px-4 py-3 text-xs text-muted-foreground shadow-sm">
+      <div class="rounded-2xl border bg-card/75 px-4 py-3 text-[14px] text-muted-foreground shadow-sm">
         <p>系统内置普通、铜牌、银牌、金牌、铂金、钻石六个会员等级。这里维护积分区间、折扣率和权益说明，不再新建或删除等级。</p>
-        <p v-if="levelsUsingFallback" class="mt-1 text-[11px] font-bold text-amber-600 dark:text-amber-300">
+        <p v-if="levelsUsingFallback" class="mt-1 text-[14px] font-bold text-amber-600 dark:text-amber-300">
           接口暂未返回真实会员等级，当前显示默认预览；请确认后端迁移已执行并重启服务后再编辑。
         </p>
       </div>

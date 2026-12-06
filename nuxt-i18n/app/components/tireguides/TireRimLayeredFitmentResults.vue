@@ -137,27 +137,27 @@ const normalFitmentManufacturerNames = computed(() => readManufacturerNamesFromF
 </script>
 
 <style scoped>
-.tire-rim-layered-results { display: grid; gap: 0.75rem; text-align: left; color: var(--tz-text-secondary); font-size: 0.8rem; }
+.tire-rim-layered-results { display: grid; gap: 0.75rem; text-align: left; color: var(--tz-text-secondary); font-size: 14px; }
 .tire-rim-layered-results section { min-width: 0; padding: 1rem; border: 1px solid var(--tz-border-subtle); border-radius: 0.85rem; background: var(--tz-form-panel-surface); }
 .tire-rim-layered-results .tire-rim-layered-results__best { border-color: color-mix(in srgb, var(--tz-site-accent) 40%, transparent); background: color-mix(in srgb, var(--tz-site-accent) 7%, var(--tz-form-panel-surface)); }
 .tire-rim-layered-results .tire-rim-layered-results__best--empty { border-color: var(--tz-border-subtle); background: var(--tz-form-panel-surface); }
-.tire-rim-layered-results h4 { margin: 0; font-size: 0.84rem; font-weight: 700; color: var(--tz-text-primary); }
+.tire-rim-layered-results h4 { margin: 0; font-size: 14px; font-weight: 700; color: var(--tz-text-primary); }
 .tire-rim-layered-results__heading { display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap; }
-.tire-rim-layered-results__heading span { font-size: 0.72rem; color: var(--tz-text-muted); }
+.tire-rim-layered-results__heading span { font-size: 14px; color: var(--tz-text-muted); }
 .tire-rim-layered-results__value { display: block; margin: 0.45rem 0; color: var(--tz-site-accent); font-size: 2rem; line-height: 1.1; }
-.tire-rim-layered-results__value small { margin-left: 0.35rem; font-size: 0.85rem; font-weight: 500; }
+.tire-rim-layered-results__value small { margin-left: 0.35rem; font-size: 14px; font-weight: 500; }
 .tire-rim-layered-results__empty-title { display: block; margin-top: 0.5rem; color: var(--tz-text-primary); font-size: 0.95rem; }
 .tire-rim-layered-results p { margin: 0.4rem 0 0; line-height: 1.6; overflow-wrap: anywhere; text-align: left; }
-.tire-rim-layered-results .tire-rim-layered-results__note { color: var(--tz-text-muted); font-size: 0.74rem; }
+.tire-rim-layered-results .tire-rim-layered-results__note { color: var(--tz-text-muted); font-size: 14px; }
 .tire-rim-layered-results dl { margin: 0.55rem 0 0; }
-.tire-rim-layered-results dt { font-size: 0.74rem; color: var(--tz-text-muted); }
+.tire-rim-layered-results dt { font-size: 14px; color: var(--tz-text-muted); }
 .tire-rim-layered-results dd { margin: 0.2rem 0 0; color: var(--tz-text-primary); font-size: 0.9rem; font-weight: 600; }
-.tire-rim-layered-results__standards { color: var(--tz-text-primary); font-size: 0.72rem; }
+.tire-rim-layered-results__standards { color: var(--tz-text-primary); font-size: 14px; }
 .tire-rim-layered-results__reference { margin-top: 0.75rem; padding-top: 0.7rem; border-top: 1px solid var(--tz-border-subtle); }
-.tire-rim-layered-results__reference h5 { margin: 0; color: var(--tz-text-primary); font-size: 0.76rem; font-weight: 600; }
+.tire-rim-layered-results__reference h5 { margin: 0; color: var(--tz-text-primary); font-size: 14px; font-weight: 600; }
 .tire-rim-layered-results__clearance { margin-top: 0.75rem; padding-top: 0.7rem; border-top: 1px solid var(--tz-border-subtle); }
-.tire-rim-layered-results__clearance h5 { margin: 0; color: var(--tz-text-primary); font-size: 0.76rem; font-weight: 600; }
-.tire-rim-layered-results__clearance-link { display: inline-block; margin-top: 0.45rem; color: var(--tz-text-accent); font-size: 0.76rem; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+.tire-rim-layered-results__clearance h5 { margin: 0; color: var(--tz-text-primary); font-size: 14px; font-weight: 600; }
+.tire-rim-layered-results__clearance-link { display: inline-block; margin-top: 0.45rem; color: var(--tz-text-accent); font-size: 14px; font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 .tire-rim-layered-results__entered { margin-top: 0.75rem; padding-top: 0.7rem; border-top: 1px solid var(--tz-border-subtle); }
 .tire-rim-layered-results__entered--critical { color: var(--tz-error, #dc2626); }
 @media (max-width: 767px) { .tire-rim-layered-results section { padding: 0.75rem; } }

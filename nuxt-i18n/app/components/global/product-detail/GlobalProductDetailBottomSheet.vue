@@ -757,7 +757,7 @@ watch(selectedVariantId, () => {
 .global-product-detail-bottom-sheet-eyebrow {
   display: block;
   color: var(--tz-text-muted);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -940,7 +940,7 @@ watch(selectedVariantId, () => {
 .global-product-detail-bottom-sheet-product-specification-template {
   margin: 0.35rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
 }
 
 .global-product-detail-bottom-sheet-price {
@@ -951,7 +951,7 @@ watch(selectedVariantId, () => {
 
 .global-product-detail-bottom-sheet-description {
   color: var(--tz-text-secondary);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -981,7 +981,7 @@ watch(selectedVariantId, () => {
   display: block;
   margin-bottom: 0.4rem;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -1037,7 +1037,7 @@ watch(selectedVariantId, () => {
   border-radius: 0.45rem;
   color: var(--tz-text-secondary);
   background: var(--tz-surface-subtle);
-  font-size: 0.74rem;
+  font-size: 14px;
 }
 
 .global-product-detail-bottom-sheet-fact--unavailable {
@@ -1056,7 +1056,7 @@ watch(selectedVariantId, () => {
 .global-product-detail-bottom-sheet-specification-group h5 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -1067,7 +1067,7 @@ watch(selectedVariantId, () => {
 
 .global-product-detail-bottom-sheet-specification-group h5 {
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   text-transform: uppercase;
 }
 
@@ -1088,7 +1088,7 @@ watch(selectedVariantId, () => {
   border: 1px solid var(--tz-border-subtle);
   border-radius: 0.4rem;
   background: var(--tz-surface-subtle);
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .global-product-detail-bottom-sheet-specification-item dt {
@@ -1183,7 +1183,7 @@ watch(selectedVariantId, () => {
   border: 1px solid var(--tz-border-strong);
   border-radius: 0.5rem;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -1210,7 +1210,7 @@ watch(selectedVariantId, () => {
 .global-product-detail-bottom-sheet-feedback {
   margin: 0;
   color: #059669;
-  font-size: 0.78rem;
+  font-size: 14px;
 }
 
 .global-product-detail-bottom-sheet-fade-enter-active,

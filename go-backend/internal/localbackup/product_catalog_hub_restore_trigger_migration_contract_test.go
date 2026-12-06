@@ -25,7 +25,7 @@ func TestHubRestoreTriggerContractsMatchDedicatedProductMigrationBodies(t *testi
 		function string
 		body     string
 	}{
-		{"protect_hub_system_category_identity_and_tree_position", productCatalogHubSystemCategoryIdentityAndTreeProtectionFunctionBody},
+		{"protect_hub_system_category_identity_and_tree_position", historicalHubCategoryTriggerFunctionBody},
 		{"require_hub_product_type_and_system_category_binding", productCatalogHubProductTypeAndCategoryBindingFunctionBody},
 		{"require_hub_sku_specification_for_hub_products", productCatalogHubVariantSpecificationBindingFunctionBody},
 		{"require_sales_variant_axle_interface_catalog_references", productCatalogSalesVariantAxleInterfaceReferenceFunctionBody},

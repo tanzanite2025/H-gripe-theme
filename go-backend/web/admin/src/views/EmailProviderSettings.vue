@@ -24,14 +24,14 @@
           </span>
           <div class="min-w-0">
             <h2 class="text-sm font-black">邮件域配置中心</h2>
-            <p class="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
+            <p class="mt-1 max-w-3xl text-[14px] leading-5 text-muted-foreground">
               设置默认且启用的 Provider 后，新产生的事务邮件会动态使用它。没有数据库默认通道时，系统才会回退到部署环境中的 SMTP 配置。
             </p>
           </div>
         </div>
         <RouterLink
           to="/email/templates"
-          class="inline-flex shrink-0 items-center justify-center rounded-full border border-border/80 border-dashed px-3 py-2 text-xs font-black tracking-tight transition-colors hover:bg-muted"
+          class="inline-flex shrink-0 items-center justify-center rounded-full border border-border/80 border-dashed px-3 py-2 text-[14px] font-black tracking-tight transition-colors hover:bg-muted"
         >
           管理事务邮件模板
         </RouterLink>
@@ -42,7 +42,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
         <div>
           <h2 class="text-sm font-black">发件通道</h2>
-          <p class="mt-1 text-xs text-muted-foreground">密码只保存为加密密文，列表和编辑表单不会回显原密码。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">密码只保存为加密密文，列表和编辑表单不会回显原密码。</p>
         </div>
         <AdminStatusBadge :tone="defaultEmailProvider ? 'green' : 'amber'">
           {{ defaultEmailProvider ? '默认通道已配置' : '当前使用环境变量回退' }}
@@ -55,7 +55,7 @@
       <div v-else-if="emailProviderSettingsRecords.length === 0" class="px-4 py-12 text-center">
         <Mail class="mx-auto size-8 text-muted-foreground/50" />
         <p class="mt-3 text-sm font-bold">还没有数据库邮件通道</p>
-        <p class="mt-1 text-xs text-muted-foreground">可以继续使用环境变量 SMTP，也可以添加一个可动态切换的 Provider。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">可以继续使用环境变量 SMTP，也可以添加一个可动态切换的 Provider。</p>
         <Button v-if="canEditEmailProviderSettings" class="mt-4" @click="openCreateEmailProviderDialog">
           <Plus class="size-4" />
           添加第一个通道
@@ -63,7 +63,7 @@
       </div>
       <div v-else class="overflow-x-auto">
         <table class="w-full min-w-[1080px] text-sm">
-          <thead class="border-b bg-muted/30 text-left text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <thead class="border-b bg-muted/30 text-left text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             <tr>
               <th class="px-4 py-3">通道</th>
               <th class="px-4 py-3">SMTP</th>
@@ -82,18 +82,18 @@
                   </span>
                   <div class="min-w-0">
                     <p class="font-bold">{{ provider.name }}</p>
-                    <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ provider.code }}</p>
+                    <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ provider.code }}</p>
                   </div>
                 </div>
               </td>
               <td class="px-4 py-4">
-                <p class="font-mono text-xs font-bold">{{ provider.host }}:{{ provider.port }}</p>
-                <p class="mt-1 text-[10px] uppercase text-muted-foreground">{{ provider.encryption_type }} · {{ provider.username || '无用户名' }}</p>
+                <p class="font-mono text-[14px] font-bold">{{ provider.host }}:{{ provider.port }}</p>
+                <p class="mt-1 text-[14px] uppercase text-muted-foreground">{{ provider.encryption_type }} · {{ provider.username || '无用户名' }}</p>
               </td>
               <td class="px-4 py-4">
                 <p class="font-bold">{{ provider.from_name || '-' }}</p>
-                <p class="mt-1 max-w-56 truncate font-mono text-[10px] text-muted-foreground" :title="provider.from_email">{{ provider.from_email }}</p>
-                <p v-if="provider.reply_to" class="mt-1 max-w-56 truncate text-[10px] text-muted-foreground" :title="provider.reply_to">回复至 {{ provider.reply_to }}</p>
+                <p class="mt-1 max-w-56 truncate font-mono text-[14px] text-muted-foreground" :title="provider.from_email">{{ provider.from_email }}</p>
+                <p v-if="provider.reply_to" class="mt-1 max-w-56 truncate text-[14px] text-muted-foreground" :title="provider.reply_to">回复至 {{ provider.reply_to }}</p>
               </td>
               <td class="px-4 py-4">
                 <div class="flex flex-wrap items-center gap-1.5">
@@ -112,7 +112,7 @@
                     :aria-label="`${provider.name}启用状态`"
                     @update:model-value="toggleEmailProviderActive(provider, Boolean($event))"
                   />
-                  <span class="text-[10px] text-muted-foreground">切换启用</span>
+                  <span class="text-[14px] text-muted-foreground">切换启用</span>
                 </div>
               </td>
               <td class="px-4 py-4">
@@ -121,8 +121,8 @@
                     {{ emailProviderTestLabel(provider) }}
                   </AdminStatusBadge>
                 </div>
-                <p class="mt-1 text-[10px] text-muted-foreground">{{ formatEmailProviderTestTime(provider.last_tested_at) }}</p>
-                <p v-if="provider.last_test_error" class="mt-1 max-w-56 truncate text-[10px] text-destructive" :title="provider.last_test_error">{{ provider.last_test_error }}</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ formatEmailProviderTestTime(provider.last_tested_at) }}</p>
+                <p v-if="provider.last_test_error" class="mt-1 max-w-56 truncate text-[14px] text-destructive" :title="provider.last_test_error">{{ provider.last_test_error }}</p>
               </td>
               <td class="px-4 py-4 text-right">
                 <div class="flex flex-wrap justify-end gap-1">
@@ -198,14 +198,14 @@
             <label class="flex items-center justify-between gap-4 rounded-xl border border-dashed px-3 py-3 text-sm">
               <span>
                 <span class="block font-bold">启用通道</span>
-                <span class="mt-1 block text-[10px] text-muted-foreground">停用后不能作为默认发送通道。</span>
+                <span class="mt-1 block text-[14px] text-muted-foreground">停用后不能作为默认发送通道。</span>
               </span>
               <Switch v-model="emailProviderSettingsForm.is_active" />
             </label>
             <label class="flex items-center justify-between gap-4 rounded-xl border border-dashed px-3 py-3 text-sm">
               <span>
                 <span class="block font-bold">设为默认</span>
-                <span class="mt-1 block text-[10px] text-muted-foreground">同一时间只保留一个默认通道。</span>
+                <span class="mt-1 block text-[14px] text-muted-foreground">同一时间只保留一个默认通道。</span>
               </span>
               <Switch v-model="emailProviderSettingsForm.is_default" />
             </label>
@@ -234,7 +234,7 @@
           <AdminFormField label="测试收件地址" required>
             <Input v-model="emailProviderTestTargetEmail" type="email" autocomplete="email" placeholder="your-email@example.com" />
           </AdminFormField>
-          <p class="text-xs leading-5 text-muted-foreground">测试结果会保存在通道记录中；失败时不会回退到其他 Provider。</p>
+          <p class="text-[14px] leading-5 text-muted-foreground">测试结果会保存在通道记录中；失败时不会回退到其他 Provider。</p>
           <DialogFooter>
             <Button type="button" variant="outline" @click="emailProviderTestDialogOpen = false">取消</Button>
             <Button type="submit" :disabled="testingEmailProviderID !== null">

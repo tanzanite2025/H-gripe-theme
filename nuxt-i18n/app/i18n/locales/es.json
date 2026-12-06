@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "Quiénes somos",
+      "aboutPage": "Perfil de la empresa",
       "ourStory": "Nuestra historia",
       "globalPartners": "Socios internacionales",
       "oemOdm": "Fabricación OEM y ODM",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "Herramientas",
+    "overviewLabel": "Resumen de herramientas",
     "eyebrow": "Selección de componentes de bicicleta",
     "description": "Busca, filtra y compara las especificaciones de los componentes. Cada herramienta incluye explicaciones para interpretar sus resultados.",
     "openTool": "Abrir herramienta",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "No lo sé"
     },
     "support": {
       "title": "Need help choosing?",

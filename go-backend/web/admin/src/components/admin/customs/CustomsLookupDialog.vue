@@ -35,7 +35,7 @@
                 <div class="min-w-0">
                   <p class="font-mono text-sm font-semibold">{{ candidate.source_code }}</p>
                   <p class="mt-1 text-sm">{{ candidate.description }}</p>
-                  <p class="mt-2 text-xs text-muted-foreground">
+                  <p class="mt-2 text-[14px] text-muted-foreground">
                     HS {{ candidate.hs_code }}<span v-if="candidate.cn_code"> · CN {{ candidate.cn_code }}</span>
                     <span v-if="candidate.duty"> · {{ candidate.duty }}</span>
                   </p>

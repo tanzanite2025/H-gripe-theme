@@ -97,7 +97,7 @@ export function useStripePayment() {
           },
           '.Label': {
             color: 'rgba(245,247,248,0.72)',
-            fontSize: '13px',
+            fontSize: '14px',
           },
         },
       },

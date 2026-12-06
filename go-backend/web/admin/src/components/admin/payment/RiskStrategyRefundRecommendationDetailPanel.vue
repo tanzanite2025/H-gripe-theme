@@ -2,11 +2,11 @@
   <aside class="min-h-0 overflow-auto rounded-[24px] border border-dashed border-border/80 bg-card p-4">
     <div class="mb-4">
       <h2 class="text-sm font-black uppercase tracking-tight">退款建议处理</h2>
-      <p class="mt-1 text-xs text-muted-foreground">建议处理与本地待处理退款分开记录，支付渠道退款需人工后续执行。</p>
+      <p class="mt-1 text-[14px] text-muted-foreground">建议处理与本地待处理退款分开记录，支付渠道退款需人工后续执行。</p>
     </div>
 
     <div v-if="recommendation" class="space-y-3">
-      <dl class="grid grid-cols-2 gap-2 text-xs">
+      <dl class="grid grid-cols-2 gap-2 text-[14px]">
         <div class="rounded-xl bg-muted/40 p-3">
           <dt class="font-black uppercase text-muted-foreground">Recommendation</dt>
           <dd class="mt-1 font-mono">#{{ recommendation.id }}</dd>
@@ -46,7 +46,7 @@
       </dl>
 
       <label class="block space-y-1">
-        <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION / 处理结果</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION / 处理结果</span>
         <select
           :value="decisionStatus"
           class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm"
@@ -60,7 +60,7 @@
         </select>
       </label>
       <label class="block space-y-1">
-        <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION NOTES / 决策备注</span>
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION NOTES / 决策备注</span>
         <Textarea
           :model-value="decisionNotes"
           rows="5"
@@ -94,14 +94,14 @@
           </DialogHeader>
           <div class="space-y-3">
             <label class="block space-y-1">
-              <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">AMOUNT / 金额</span>
+              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">AMOUNT / 金额</span>
               <Input v-model="draftAmount" inputmode="decimal" :placeholder="recommendedAmountPlaceholder" />
             </label>
             <label class="block space-y-1">
-              <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">REASON / 退款原因</span>
+              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">REASON / 退款原因</span>
               <Textarea v-model="draftReason" rows="4" placeholder="默认使用风险建议原因，可填写人工审核结论" />
             </label>
-            <label class="flex items-start gap-2 rounded-2xl border border-dashed border-border/80 p-3 text-xs font-bold text-muted-foreground">
+            <label class="flex items-start gap-2 rounded-2xl border border-dashed border-border/80 p-3 text-[14px] font-bold text-muted-foreground">
               <input v-model="draftConfirmed" type="checkbox" class="mt-0.5 size-4 accent-primary" />
               我确认只生成本地待处理退款，由人工后续核对并执行支付渠道退款。
             </label>
@@ -136,7 +136,7 @@
               此操作会调用支付渠道退款接口，并把本地 pending 退款标记为 completed。
             </DialogDescription>
           </DialogHeader>
-          <div class="space-y-3 text-xs text-muted-foreground">
+          <div class="space-y-3 text-[14px] text-muted-foreground">
             <div class="grid grid-cols-2 gap-2">
               <div class="rounded-xl bg-muted/40 p-3">
                 <p class="font-black uppercase">Refund Draft</p>
@@ -164,7 +164,7 @@
         </DialogContent>
       </Dialog>
 
-      <p v-if="!canCreateDraft && !recommendation.linked_refund_id" class="rounded-2xl border border-dashed border-amber-500/30 bg-amber-500/10 p-3 text-xs font-bold text-amber-700">
+      <p v-if="!canCreateDraft && !recommendation.linked_refund_id" class="rounded-2xl border border-dashed border-amber-500/30 bg-amber-500/10 p-3 text-[14px] font-bold text-amber-700">
         当前建议缺少订单或交易关联，需先在风控策略事件中补齐映射后再生成退款。
       </p>
     </div>
@@ -197,7 +197,7 @@ const StatusPill = defineComponent({
       if (['pending', 'under_review', 'processing'].includes(props.status)) return 'border-amber-500/25 bg-amber-500/10 text-amber-700'
       return 'border-border bg-muted text-muted-foreground'
     })
-    return () => h('span', { class: ['inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-wider', tone.value] }, props.status || '-')
+    return () => h('span', { class: ['inline-flex items-center rounded-full border px-2 py-0.5 text-[14px] font-black uppercase tracking-wider', tone.value] }, props.status || '-')
   },
 })
 

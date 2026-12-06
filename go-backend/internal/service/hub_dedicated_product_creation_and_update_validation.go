@@ -161,7 +161,7 @@ func (s *ProductService) validateHubProductTypeAndSystemCategoryBinding(productT
 	if category.Slug != SystemProductCategoryHubSlug || !category.IsEnabled {
 		return fmt.Errorf("%w: hub products require the enabled hub system category", ErrProductCategoryInvalid)
 	}
-	return nil
+	return s.validateEnabledSystemProductCategoryPath(*category)
 }
 
 func (s *ProductService) buildDedicatedHubProductVariants(specification *product.HubSpecification, inputs []ProductVariantInput, currency string) ([]product.ProductVariant, error) {

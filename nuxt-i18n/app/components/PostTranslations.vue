@@ -195,7 +195,7 @@ const getFlagEmoji = (locale: string): string => {
 }
 
 .current-badge {
-  font-size: 0.75rem;
+  font-size: 14px;
   opacity: 0.8;
 }
 

@@ -219,7 +219,7 @@ onBeforeUnmount(() => {
   color: var(--tz-action-primary-foreground);
   padding: 0.55rem 1rem;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 750;
   cursor: pointer;
 }

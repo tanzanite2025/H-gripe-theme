@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "เกี่ยวกับเรา",
+      "aboutPage": "ข้อมูลบริษัท",
       "ourStory": "เรื่องราวของเรา",
       "globalPartners": "พันธมิตรทั่วโลก",
       "oemOdm": "การผลิตแบบ OEM และ ODM",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "เครื่องมือ",
+    "overviewLabel": "ภาพรวมเครื่องมือ",
     "eyebrow": "การเลือกชิ้นส่วนจักรยาน",
     "description": "ค้นหา กรอง และเปรียบเทียบข้อมูลจำเพาะของชิ้นส่วน แต่ละเครื่องมือมีคำอธิบายเพื่อช่วยให้เข้าใจผลลัพธ์",
     "openTool": "เปิดเครื่องมือ",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "ไม่ทราบ"
     },
     "support": {
       "title": "Need help choosing?",

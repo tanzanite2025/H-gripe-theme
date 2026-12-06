@@ -210,7 +210,7 @@ onMounted(() => {
 
  .warranty-card__desc {
    margin: 0;
-   font-size: 13px;
+   font-size: 14px;
     color: var(--tz-text-secondary);
    line-height: 1.4;
  }
@@ -222,7 +222,7 @@ onMounted(() => {
    padding: 0.5rem 1rem;
    background: var(--tz-site-accent);
    border-radius: 999px;
-   font-size: 13px;
+   font-size: 14px;
    font-weight: 600;
     color: #ffffff;
    text-decoration: none;
@@ -342,7 +342,7 @@ onMounted(() => {
    padding: 4px 12px;
    background: var(--tz-site-accent);
    border-radius: 999px;
-   font-size: 12px;
+   font-size: 14px;
    font-weight: 700;
    color: #000;
    text-transform: uppercase;
@@ -495,7 +495,7 @@ onMounted(() => {
  }
 
  .stat-label {
-   font-size: 13px;
+   font-size: 14px;
    color: var(--tz-text-secondary);
  }
 
@@ -513,13 +513,13 @@ onMounted(() => {
 
   .stat-desc {
    max-width: 36rem;
-   font-size: 11px;
+   font-size: 14px;
    line-height: 1.38;
     color: var(--tz-text-muted);
  }
 
   .member-benefits-card .stat-desc {
-   font-size: 13px;
+   font-size: 14px;
    line-height: 1.48;
     color: var(--tz-text-secondary);
  }
@@ -592,7 +592,7 @@ onMounted(() => {
  }
 
   .asset-label {
-   font-size: 13px;
+   font-size: 14px;
     color: var(--tz-text-secondary);
  }
 
@@ -635,7 +635,7 @@ onMounted(() => {
    display: flex;
    justify-content: space-between;
    margin-top: 4px;
-   font-size: 12px;
+   font-size: 14px;
     color: var(--tz-text-secondary);
  }
 
@@ -754,7 +754,7 @@ onMounted(() => {
  .tier-table td {
    padding: 0.75rem;
    text-align: left;
-   font-size: 13px;
+   font-size: 14px;
  }
 
   .tier-table th {
@@ -821,14 +821,14 @@ onMounted(() => {
  }
 
   .rule-title {
-   font-size: 13px;
+   font-size: 14px;
    font-weight: 600;
     color: var(--tz-text-primary);
    margin-bottom: 4px;
  }
 
   .rule-desc {
-    font-size: 13px;
+    font-size: 14px;
     color: var(--tz-text-secondary);
  }
 

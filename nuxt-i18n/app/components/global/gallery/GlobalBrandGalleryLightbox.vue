@@ -140,7 +140,7 @@ const {
   margin: 0 0 0.25rem;
   overflow: hidden;
   color: #059669;
-  font-size: 0.625rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   text-overflow: ellipsis;

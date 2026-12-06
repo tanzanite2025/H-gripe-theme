@@ -84,7 +84,7 @@ const shouldShowSpecGroupHeading = (name: string, groupCount: number) => {
   min-width: 0;
   overflow: hidden;
   color: var(--tz-text-muted);
-  font-size: 0.74rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   text-overflow: ellipsis;
@@ -95,7 +95,7 @@ const shouldShowSpecGroupHeading = (name: string, groupCount: number) => {
   min-width: 0;
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 600;
   text-align: right;
   line-height: 1;

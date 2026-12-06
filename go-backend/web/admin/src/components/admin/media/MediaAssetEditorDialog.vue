@@ -14,16 +14,16 @@
         </div>
         <div class="space-y-3">
           <label class="block space-y-1.5">
-            <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">ALT 文本</span>
+            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">ALT 文本</span>
             <Input :model-value="alt" @update:model-value="(value) => emit('update:alt', String(value))" />
           </label>
           <label class="block space-y-1.5">
-            <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">说明</span>
+            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">说明</span>
             <Textarea :model-value="caption" class="min-h-24" @update:model-value="(value) => emit('update:caption', String(value))" />
           </label>
           <div class="grid grid-cols-2 gap-3">
             <label class="block space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">状态</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">状态</span>
               <Select :model-value="status" @update:model-value="(value) => emit('update:status', String(value))">
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
@@ -33,7 +33,7 @@
               </Select>
             </label>
             <label class="block space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">可见性</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">可见性</span>
               <Select :model-value="visibility" @update:model-value="(value) => emit('update:visibility', String(value))">
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>

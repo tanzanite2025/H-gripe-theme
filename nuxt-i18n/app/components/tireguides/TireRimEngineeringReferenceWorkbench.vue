@@ -753,7 +753,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 .tire-rim-engineering-workbench__version {
   margin: 0 0 0.35rem;
   color: var(--tz-text-muted);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -806,7 +806,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 .tire-rim-engineering-workbench__board-metric-label {
   display: block;
   color: var(--tz-text-muted);
-  font-size: 0.64rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -825,7 +825,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 .tire-rim-engineering-workbench__board-metric p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.64rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -835,7 +835,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 .tire-rim-engineering-workbench__diagram p {
   margin: 0.45rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -852,7 +852,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   background: var(--tz-form-control-surface);
   color: var(--tz-text-secondary);
   cursor: pointer;
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 600;
   transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
 }
@@ -893,7 +893,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   background: var(--tz-form-control-surface);
   color: var(--tz-text-primary);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  font-size: 0.75rem;
+  font-size: 14px;
   text-align: left;
   cursor: pointer;
 }
@@ -915,7 +915,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   display: block;
   margin-bottom: 0.4rem;
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -965,7 +965,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   border-radius: 999px;
   background: var(--tz-text-primary);
   color: #fff;
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -1004,14 +1004,14 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 
 .tire-rim-engineering-workbench__metrics dt {
   color: var(--tz-text-muted);
-  font-size: 0.62rem;
+  font-size: 14px;
 }
 
 .tire-rim-engineering-workbench__metrics dd {
   margin: 0.2rem 0 0;
   color: var(--tz-text-primary);
   font-family: var(--tz-font-ui);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -1019,13 +1019,13 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   display: block;
   margin-top: 0.15rem;
   color: var(--tz-text-muted);
-  font-size: 0.62rem;
+  font-size: 14px;
 }
 
 .tire-rim-engineering-workbench__diagnostic-note {
   padding-top: 0.6rem;
   border-top: 1px solid var(--tz-border-subtle);
-  font-size: 0.68rem !important;
+  font-size: 14px !important;
 }
 
 .tire-rim-engineering-workbench__diagram {
@@ -1038,7 +1038,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 }
 
 .tire-rim-engineering-workbench__diagram figcaption {
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .tire-rim-engineering-workbench__diagram-stage {
@@ -1065,7 +1065,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   background: rgb(15 23 42 / 0.88);
   color: #fff;
   font-family: var(--tz-font-ui);
-  font-size: 0.52rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
 }
@@ -1185,7 +1185,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   stroke: none;
   fill: #dc2626;
   font-family: var(--tz-font-ui);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -1216,7 +1216,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   fill: #0369a1;
   stroke: none;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -1230,13 +1230,13 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
   fill: #0f172a;
   stroke: none;
   font-family: var(--tz-font-ui);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 900;
 }
 
 .tire-rim-engineering-workbench__diagram-callout-sub {
   fill: #64748b !important;
-  font-size: 8px !important;
+  font-size: 14px !important;
   font-weight: 700 !important;
 }
 
@@ -1246,7 +1246,7 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 
 .tire-rim-engineering-workbench__diagram-tire-label {
   font-family: var(--tz-font-ui);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   stroke: none;
 }
@@ -1266,11 +1266,11 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 }
 
 .tire-rim-engineering-workbench__explanations h4 {
-  font-size: 0.78rem;
+  font-size: 14px;
 }
 
 .tire-rim-engineering-workbench__explanations p {
-  font-size: 0.7rem;
+  font-size: 14px;
 }
 
 .tire-rim-engineering-workbench__examples {
@@ -1285,14 +1285,14 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 .tire-rim-engineering-workbench__examples h4 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .tire-rim-engineering-workbench__examples > div:first-child > p {
   margin: 0.3rem 0 0;
   color: var(--tz-text-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -1324,21 +1324,21 @@ const diagramGeometry = computed<TireRimEngineeringDiagramGeometry>(() => {
 
 .tire-rim-engineering-workbench__example-badge {
   color: var(--tz-text-muted);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .tire-rim-engineering-workbench__example h5 {
   margin: 0.45rem 0 0;
   color: var(--tz-text-primary);
-  font-size: 0.73rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .tire-rim-engineering-workbench__example p {
   margin: 0.4rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 

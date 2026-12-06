@@ -80,7 +80,7 @@ const handleSelect = (category: ShopCategory | null) => {
 .shop-category-chips__state {
   width: 100%;
   color: var(--tz-text-secondary);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.45;
   text-align: center;
 }
@@ -100,7 +100,7 @@ const handleSelect = (category: ShopCategory | null) => {
   border-radius: 9999px;
   background: var(--tz-surface-muted);
   color: var(--tz-text-secondary);
-  font-size: clamp(0.85rem, 2.8vw, 1rem);
+  font-size: max(14px, clamp(0.85rem, 2.8vw, 1rem));
   font-weight: 600;
   line-height: var(--tz-pill-button-line-height);
   white-space: nowrap;

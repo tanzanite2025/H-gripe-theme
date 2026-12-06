@@ -34,12 +34,12 @@ func TestPublicCarbonRimCategoryLoadsTranslationsForProductDetailListsAndBreadcr
 		&productdomain.Product{}, &productdomain.ProductMedia{},
 		&productdomain.ProductSpecValue{}, &productdomain.ProductVariant{},
 	))
-	root := productdomain.ProductCategory{ID: 317, Name: "Wheel Components", Slug: "wheel-components", Depth: 1, IsEnabled: true}
+	root := productdomain.ProductCategory{ID: 620, Name: "Flagship Products", Slug: "wheelset", Depth: 1, IsEnabled: true}
 	require.NoError(t, db.Create(&root).Error)
 	category := productdomain.ProductCategory{ID: 975, ParentID: &root.ID, Name: "Carbon Rim", Slug: "carbon-rim", Depth: 2, IsEnabled: true}
 	require.NoError(t, db.Create(&category).Error)
 	require.NoError(t, db.Create(&[]productdomain.ProductCategoryTranslation{
-		{ProductCategoryID: root.ID, Locale: "zh_cn", Name: "车轮配件"},
+		{ProductCategoryID: root.ID, Locale: "zh_cn", Name: "旗舰产品"},
 		{ProductCategoryID: category.ID, Locale: "en", Name: "Carbon Fiber Rims"},
 		{ProductCategoryID: category.ID, Locale: "zh_cn", Name: "碳纤维车圈"},
 	}).Error)
@@ -67,6 +67,10 @@ func TestPublicCarbonRimCategoryLoadsTranslationsForProductDetailListsAndBreadcr
 
 	for _, scenario := range []struct{ locale, name string }{{"en", "Carbon Fiber Rims"}, {"zh_cn", "碳纤维车圈"}, {"fr", "Carbon Rim"}} {
 		t.Run(scenario.locale, func(t *testing.T) {
+			rootName := "Flagship Products"
+			if scenario.locale == "zh_cn" {
+				rootName = "旗舰产品"
+			}
 			requestPublicProduct := func(path string, envelope any) {
 				t.Helper()
 				request := httptest.NewRequestWithContext(t.Context(), http.MethodGet, path, nil)
@@ -96,6 +100,12 @@ func TestPublicCarbonRimCategoryLoadsTranslationsForProductDetailListsAndBreadcr
 			require.NotEmpty(t, projectedFacts["riding_uses"])
 			require.NotNil(t, detail.Data.Breadcrumb)
 			require.Equal(t, "ready", detail.Data.Breadcrumb.Status)
+			require.Equal(t, rootName, detail.Data.Breadcrumb.Items[2].Name)
+			localePrefix := ""
+			if scenario.locale != "en" {
+				localePrefix = "/" + scenario.locale
+			}
+			require.Equal(t, localePrefix+"/shop/wheelset/carbon-rim", detail.Data.Breadcrumb.Items[3].Path)
 			require.Equal(t, scenario.name, detail.Data.Breadcrumb.Items[3].Name)
 			require.True(t, redisServer.Exists("product:slug:r45-"+scenario.locale+":"+scenario.locale))
 			require.NoError(t, db.Model(&productdomain.Product{}).Where("slug = ?", "r45-"+scenario.locale).Update("name", "Database change after cache population").Error)
@@ -104,7 +114,7 @@ func TestPublicCarbonRimCategoryLoadsTranslationsForProductDetailListsAndBreadcr
 			require.NotNil(t, cachedDetail.Data.Category)
 			require.Equal(t, "R45", cachedDetail.Data.Name, "the second response must come from Redis")
 			require.Equal(t, scenario.name, cachedDetail.Data.Category.Name, "category translation must survive a Redis cache hit")
-			for _, path := range []string{"/products", "/products?product_category=carbon-rim", "/products?product_category=wheel-components"} {
+			for _, path := range []string{"/products", "/products?product_category=carbon-rim", "/products?product_category=wheelset"} {
 				var list struct{ Data []PublicProduct }
 				requestPublicProduct(path, &list)
 				require.Len(t, list.Data, 1)

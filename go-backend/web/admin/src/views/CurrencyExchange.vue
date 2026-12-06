@@ -4,7 +4,7 @@
       <template #actions>
         <span
           v-if="activeTab === 'api'"
-          class="rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-widest"
+          class="rounded-full border px-3 py-1.5 text-[14px] font-black uppercase tracking-widest"
           :class="apiStatusClass"
         >
           {{ apiStatusLabel }}
@@ -25,9 +25,9 @@
               <Cable class="size-5" />
             </span>
             <div class="min-w-0">
-              <p class="text-[10px] font-black uppercase tracking-[0.18em] text-sky-800/70">Exchange Rate Provider</p>
+              <p class="text-[14px] font-black uppercase tracking-[0.18em] text-sky-800/70">Exchange Rate Provider</p>
               <h2 class="mt-1 text-xl font-black tracking-tight text-slate-950">汇率 API 连接</h2>
-              <p class="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
+              <p class="mt-1 max-w-2xl text-[14px] leading-relaxed text-slate-600">
                 这里仅维护汇率服务的连接状态和私有 Key；请求 base 来自后台录入币种，quote targets 来自市场展示币种。
               </p>
             </div>
@@ -35,11 +35,11 @@
 
           <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
             <div class="rounded-2xl border border-sky-500/15 bg-white/80 px-3 py-2">
-              <p class="text-[9px] font-black uppercase tracking-widest text-slate-500">Provider</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-slate-500">Provider</p>
               <p class="mt-1 text-sm font-black text-slate-950">{{ apiSettings.exchange_rate_provider || 'ExchangeRate-API' }}</p>
             </div>
             <div class="rounded-2xl border border-sky-500/15 bg-white/80 px-3 py-2">
-              <p class="text-[9px] font-black uppercase tracking-widest text-slate-500">请求 base</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-slate-500">请求 base</p>
               <p class="mt-1 font-mono text-sm font-black text-slate-950">{{ primaryPricingCurrency }}</p>
             </div>
           </div>
@@ -59,23 +59,23 @@
         <div class="rounded-2xl border bg-card p-4">
           <div class="flex items-center gap-2">
             <ShieldCheck class="size-4 text-emerald-600" />
-            <p class="text-xs font-black text-foreground">后端代理</p>
+            <p class="text-[14px] font-black text-foreground">后端代理</p>
           </div>
-          <p class="mt-2 text-xs leading-relaxed text-muted-foreground">第三方请求在后端完成，前台不会拿到接口地址或密钥。</p>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted-foreground">第三方请求在后端完成，前台不会拿到接口地址或密钥。</p>
         </div>
         <div class="rounded-2xl border bg-card p-4">
           <div class="flex items-center gap-2">
             <KeyRound class="size-4 text-sky-600" />
-            <p class="text-xs font-black text-foreground">私有 Key</p>
+            <p class="text-[14px] font-black text-foreground">私有 Key</p>
           </div>
-          <p class="mt-2 text-xs leading-relaxed text-muted-foreground">API Key 只写入后台私有设置，不会打包到 Nuxt 前台。</p>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted-foreground">API Key 只写入后台私有设置，不会打包到 Nuxt 前台。</p>
         </div>
         <div class="rounded-2xl border bg-card p-4">
           <div class="flex items-center gap-2">
             <RefreshCw class="size-4 text-amber-600" />
-            <p class="text-xs font-black text-foreground">缓存优先</p>
+            <p class="text-[14px] font-black text-foreground">缓存优先</p>
           </div>
-          <p class="mt-2 text-xs leading-relaxed text-muted-foreground">服务短暂不可用时，业务仍可读取最近一次有效汇率缓存。</p>
+          <p class="mt-2 text-[14px] leading-relaxed text-muted-foreground">服务短暂不可用时，业务仍可读取最近一次有效汇率缓存。</p>
         </div>
       </section>
     </div>

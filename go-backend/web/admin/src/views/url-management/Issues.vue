@@ -24,7 +24,7 @@
       </template>
     </AdminPageHeader>
 
-    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
+    <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-muted-foreground">
       <span v-if="syncing">正在更新 URL 来源清单…</span>
       <span v-else-if="scanning">正在重新检查问题 URL：已检查 {{ urlOperationStore.checked }} / {{ urlOperationStore.eligible }} 条</span>
       <span v-else-if="lastListRefreshAt">列表读取于 {{ formatRouteCatalogDate(lastListRefreshAt) }}</span>
@@ -62,7 +62,7 @@
       <Button variant="ghost" size="sm" :disabled="loading" @click="resetFilters">
         重置筛选
       </Button>
- <span class="ml-auto text-xs text-muted-foreground">共 {{ pagination.total }} 项</span>
+ <span class="ml-auto text-[14px] text-muted-foreground">共 {{ pagination.total }} 项</span>
     </div>
 
     <AdminTablePanel :loading="loading">
@@ -92,11 +92,11 @@
           >
             <TableCell>
  <p class="font-bold">{{ issueLabel(issue.issue_type) }}</p>
- <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ issue.issue_type }}</p>
+ <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ issue.issue_type }}</p>
             </TableCell>
             <TableCell>
- <p class="truncate font-mono text-xs">{{ issue.route_entry?.path || '-'}}</p>
- <p class="mt-1 truncate text-[10px] text-muted-foreground">
+ <p class="truncate font-mono text-[14px]">{{ issue.route_entry?.path || '-'}}</p>
+ <p class="mt-1 truncate text-[14px] text-muted-foreground">
                 {{ issue.route_entry?.source_type || '未知来源' }} · {{ issue.route_entry?.locale || '-' }}
               </p>
             </TableCell>
@@ -109,15 +109,15 @@
               <AdminStatusBadge :tone="stateTone(issue.state)">
                 {{ stateLabel(issue.state) }}
               </AdminStatusBadge>
- <p v-if="issue.assignee_id" class="mt-1 font-mono text-[10px] text-muted-foreground">#{{ issue.assignee_id }}</p>
+ <p v-if="issue.assignee_id" class="mt-1 font-mono text-[14px] text-muted-foreground">#{{ issue.assignee_id }}</p>
             </TableCell>
  <TableCell class="max-w-72">
- <p class="truncate text-xs">{{ prescribedAction(issue.issue_type) }}</p>
- <p v-if="issue.resolution_note" class="mt-1 truncate text-[10px] text-muted-foreground" :title="issue.resolution_note">
+ <p class="truncate text-[14px]">{{ prescribedAction(issue.issue_type) }}</p>
+ <p v-if="issue.resolution_note" class="mt-1 truncate text-[14px] text-muted-foreground" :title="issue.resolution_note">
                 {{ issue.resolution_note }}
               </p>
             </TableCell>
- <TableCell class="text-xs text-muted-foreground">
+ <TableCell class="text-[14px] text-muted-foreground">
               {{ formatRouteCatalogDate(issue.last_detected_at) }}
             </TableCell>
  <TableCell class="text-right">
@@ -153,7 +153,7 @@
  <div class="flex min-w-0 items-start justify-between gap-3 pr-8">
  <div class="min-w-0">
               <DialogTitle>{{ selectedIssue ? issueLabel(selectedIssue.issue_type) : 'URL 问题' }}</DialogTitle>
- <DialogDescription class="mt-1 truncate font-mono text-[10px]">
+ <DialogDescription class="mt-1 truncate font-mono text-[14px]">
                 {{ selectedIssue?.route_entry?.path || '正在读取问题详情' }}
               </DialogDescription>
             </div>
@@ -175,30 +175,30 @@
  <div v-else-if="selectedIssue" class="space-y-4 overflow-y-auto pr-1">
  <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
  <div class="border border-dashed border-border/80 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">来源</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">来源</p>
  <p class="mt-1 text-sm font-bold">{{ selectedIssue.route_entry?.source_type || '-'}}</p>
- <p class="mt-1 font-mono text-[10px] text-muted-foreground">
+ <p class="mt-1 font-mono text-[14px] text-muted-foreground">
                 {{ selectedIssue.route_entry?.source_key || '无来源键' }}
               </p>
             </div>
  <div class="border border-dashed border-border/80 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">证据</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">证据</p>
  <p class="mt-1 text-sm font-bold">
                 {{ checkLabel(selectedIssue.route_entry?.last_check_status, selectedIssue.route_entry?.last_http_status) }}
               </p>
- <p class="mt-1 font-mono text-[10px] text-muted-foreground">
+ <p class="mt-1 font-mono text-[14px] text-muted-foreground">
                 {{ selectedIssue.latest_check_result_id ? `检查 #${selectedIssue.latest_check_result_id}` : '快照证据' }}
               </p>
             </div>
  <div class="border border-dashed border-border/80 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">责任人</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">责任人</p>
  <p class="mt-1 text-sm font-bold">{{ selectedIssue.assignee_id ? `用户 #${selectedIssue.assignee_id}` : '未认领'}}</p>
- <p class="mt-1 text-[10px] text-muted-foreground">{{ formatRouteCatalogDate(selectedIssue.last_detected_at) }}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ formatRouteCatalogDate(selectedIssue.last_detected_at) }}</p>
             </div>
  <div class="border border-dashed border-border/80 p-3">
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">关联跳转</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">关联跳转</p>
  <p class="mt-1 text-sm font-bold">{{ selectedIssue.linked_redirect_rule_id ? `规则 #${selectedIssue.linked_redirect_rule_id}` : '未关联'}}</p>
- <p class="mt-1 text-[10px] text-muted-foreground">{{ prescribedAction(selectedIssue.issue_type) }}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ prescribedAction(selectedIssue.issue_type) }}</p>
             </div>
           </div>
 
@@ -243,7 +243,7 @@
  <RefreshCw :class="['size-3.5', actionKey === 'recheck'? 'animate-spin': '']" />
               {{ selectedIssue.issue_type === 'path_collision' ? '同步来源并复核' : '重新检查' }}
             </Button>
-            <span v-else-if="selectedIssue.route_entry" class="self-center text-xs text-muted-foreground">
+            <span v-else-if="selectedIssue.route_entry" class="self-center text-[14px] text-muted-foreground">
               该路径在 URL 台账中标记为不可检查。
             </span>
             <Button
@@ -260,7 +260,7 @@
  <div v-if="isActionable" class="grid gap-4 xl:grid-cols-2">
  <form class="space-y-2 border border-dashed border-border/80 p-3" @submit.prevent="addComment">
  <div class="flex items-center justify-between gap-3">
- <p class="text-xs font-bold">处理备注</p>
+ <p class="text-[14px] font-bold">处理备注</p>
                 <Button type="submit" size="sm" variant="outline" :disabled="!canEdit || actionKey !== null || !commentNote.trim()">
  <MessageSquarePlus class="size-3.5" />
                   记录
@@ -271,7 +271,7 @@
 
  <form class="space-y-2 border border-dashed border-border/80 p-3" @submit.prevent="resolve">
  <div class="flex items-center justify-between gap-3">
- <p class="text-xs font-bold">处理完成</p>
+ <p class="text-[14px] font-bold">处理完成</p>
                 <Button type="submit" size="sm" :disabled="!canEdit || actionKey !== null || !resolutionNote.trim()">
  <CheckCheck class="size-3.5" />
                   记录解决
@@ -295,11 +295,11 @@
 
  <form v-if="isActionable" class="flex flex-col gap-2 border border-dashed border-border/80 p-3 sm:flex-row sm:items-end" @submit.prevent="suppress">
  <label class="min-w-0 flex-1 space-y-1">
- <span class="text-xs font-bold">抑制原因</span>
+ <span class="text-[14px] font-bold">抑制原因</span>
               <Input v-model="suppressionReason" autocomplete="off" placeholder="说明暂不处理的原因" />
             </label>
  <label class="space-y-1">
- <span class="text-xs font-bold">复审时间</span>
+ <span class="text-[14px] font-bold">复审时间</span>
               <Input v-model="suppressedUntil" type="datetime-local" />
             </label>
             <Button type="submit" variant="outline" :disabled="!canEdit || actionKey !== null || !suppressionReason.trim() || !suppressedUntil">
@@ -311,25 +311,25 @@
  <section class="border border-dashed border-border/80">
  <div class="flex items-center justify-between gap-3 border-b border-dashed border-border/70 px-3 py-3">
               <div>
- <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">TIMELINE</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TIMELINE</p>
  <h3 class="mt-1 text-sm font-black">处理时间线</h3>
               </div>
- <span class="font-mono text-[10px] text-muted-foreground">共 {{ eventsPagination.total }} 项</span>
+ <span class="font-mono text-[14px] text-muted-foreground">共 {{ eventsPagination.total }} 项</span>
             </div>
   <div class="max-h-64 overflow-auto">
-  <div v-if="eventsLoading" class="px-3 py-8 text-center text-xs text-muted-foreground">
+  <div v-if="eventsLoading" class="px-3 py-8 text-center text-[14px] text-muted-foreground">
                 正在加载处理事件
               </div>
-  <div v-else-if="events.length === 0" class="px-3 py-8 text-center text-xs text-muted-foreground">
+  <div v-else-if="events.length === 0" class="px-3 py-8 text-center text-[14px] text-muted-foreground">
                 暂无处理事件
               </div>
  <div v-for="event in events" :key="event.id" class="border-b border-dashed border-border/60 px-3 py-3 last:border-b-0">
  <div class="flex items-center justify-between gap-3">
- <p class="text-xs font-bold">{{ eventLabel(event.event_type) }}</p>
- <p class="whitespace-nowrap text-[10px] text-muted-foreground">{{ formatRouteCatalogDate(event.created_at) }}</p>
+ <p class="text-[14px] font-bold">{{ eventLabel(event.event_type) }}</p>
+ <p class="whitespace-nowrap text-[14px] text-muted-foreground">{{ formatRouteCatalogDate(event.created_at) }}</p>
                 </div>
- <p v-if="event.note" class="mt-1 whitespace-pre-wrap text-xs text-muted-foreground">{{ event.note }}</p>
- <p v-if="event.actor_user_id" class="mt-1 font-mono text-[10px] text-muted-foreground">用户 #{{ event.actor_user_id }}</p>
+ <p v-if="event.note" class="mt-1 whitespace-pre-wrap text-[14px] text-muted-foreground">{{ event.note }}</p>
+ <p v-if="event.actor_user_id" class="mt-1 font-mono text-[14px] text-muted-foreground">用户 #{{ event.actor_user_id }}</p>
               </div>
             </div>
             <div v-if="eventsPagination.total > eventsPagination.page_size" class="border-t border-dashed border-border/70 px-3 py-2">

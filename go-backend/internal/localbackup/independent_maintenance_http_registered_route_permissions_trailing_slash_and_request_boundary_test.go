@@ -4,6 +4,8 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 
@@ -159,4 +161,73 @@ func TestMaintenanceRegisteredTaskRoutesRetainCrossSiteDownloadScopeAndUnknownBo
 			require.Equal(t, "nosniff", response.Header().Get("X-Content-Type-Options"))
 		})
 	}
+}
+
+func TestMaintenanceDeleteBackupTaskRecordRequiresDeletePermissionAndKeepsActiveRecoveryWork(t *testing.T) {
+	cfg := createIndependentRecoveryTestConfiguration(t)
+	manager, err := NewManager(cfg)
+	require.NoError(t, err)
+	defer manager.Close()
+	key, err := readProtectedCredential(cfg.AuthenticationKeyFile)
+	require.NoError(t, err)
+	viewer, err := IssueMaintenanceSession(key, cfg.SiteID, cfg.Environment, "synthetic-viewer", []string{PermissionView})
+	require.NoError(t, err)
+	deleter, err := IssueMaintenanceSession(key, cfg.SiteID, cfg.Environment, "synthetic-deleter", []string{PermissionView, PermissionDelete})
+	require.NoError(t, err)
+	removable, err := manager.createTask("backup", "synthetic-operator")
+	require.NoError(t, err)
+	removable.State = "ready_to_download"
+	require.NoError(t, manager.saveTask(removable))
+	handler := manager.HTTPHandler()
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodDelete, "/api/tasks/"+removable.ID, nil)
+	request.Header.Set("Authorization", "Bearer "+viewer)
+	response := httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	require.Equal(t, http.StatusForbidden, response.Code)
+	request = httptest.NewRequestWithContext(context.Background(), http.MethodDelete, "/api/tasks/"+removable.ID, nil)
+	request.Header.Set("Authorization", "Bearer "+deleter)
+	response = httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	require.Equal(t, http.StatusOK, response.Code)
+	_, err = manager.GetTask(removable.ID)
+	require.Error(t, err)
+
+	active, err := manager.createTask("backup", "synthetic-operator")
+	require.NoError(t, err)
+	active.State = "running"
+	require.NoError(t, manager.saveTask(active))
+	request = httptest.NewRequestWithContext(context.Background(), http.MethodDelete, "/api/tasks/"+active.ID, nil)
+	request.Header.Set("Authorization", "Bearer "+deleter)
+	response = httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	require.Equal(t, http.StatusConflict, response.Code)
+	_, err = manager.GetTask(active.ID)
+	require.NoError(t, err)
+
+	fenced, err := manager.createTask("backup", "synthetic-operator")
+	require.NoError(t, err)
+	fenced.State = "ready_to_download"
+	require.NoError(t, manager.saveTask(fenced))
+	require.NoError(t, writeDurableJSON(filepath.Join(cfg.MaintenanceDirectory, "application-maintenance.json"), map[string]string{"task_id": fenced.ID}))
+	request = httptest.NewRequestWithContext(context.Background(), http.MethodDelete, "/api/tasks/"+fenced.ID, nil)
+	request.Header.Set("Authorization", "Bearer "+deleter)
+	response = httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	require.Equal(t, http.StatusConflict, response.Code)
+	_, err = manager.GetTask(fenced.ID)
+	require.NoError(t, err)
+	require.NoError(t, os.Remove(filepath.Join(cfg.MaintenanceDirectory, "application-maintenance.json")))
+
+	candidate, err := manager.createTask("upload", "synthetic-operator")
+	require.NoError(t, err)
+	candidate.State = "module_chat_candidate_rehearsal_verified"
+	require.NoError(t, manager.saveTask(candidate))
+	require.NoError(t, os.WriteFile(filepath.Join(cfg.Workspace, candidate.ID, "customer-service-persistent-candidate-lifecycle-v1.json"), []byte(`{"invalid":true}`), 0600))
+	request = httptest.NewRequestWithContext(context.Background(), http.MethodDelete, "/api/tasks/"+candidate.ID, nil)
+	request.Header.Set("Authorization", "Bearer "+deleter)
+	response = httptest.NewRecorder()
+	handler.ServeHTTP(response, request)
+	require.Equal(t, http.StatusConflict, response.Code)
+	_, err = manager.GetTask(candidate.ID)
+	require.NoError(t, err)
 }

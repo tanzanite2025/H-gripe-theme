@@ -2,7 +2,7 @@
   <AdminTablePanel class="h-full min-h-0" :loading="loading || structureLoading" :batch-visible="selectedFaqs.length > 0" scroll-body>
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium">已选择 {{ selectedFaqs.length }} 个 FAQ</span>
+        <span class="text-[14px] font-medium">已选择 {{ selectedFaqs.length }} 个 FAQ</span>
         <Button v-if="hasPermission('faq:delete')" variant="destructive" size="sm" @click="$emit('batch-delete')">
           <Trash2 class="size-3.5" />
           批量删除
@@ -27,7 +27,7 @@
               class="size-4 shrink-0 text-muted-foreground transition-transform"
               :class="{ 'rotate-180': isPageExpanded(pageKey(page)) }"
             />
-            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-xs font-black text-primary">
+            <span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-[14px] font-black text-primary">
               {{ pageFAQCount(page) }}
             </span>
             <span class="min-w-0">
@@ -37,16 +37,16 @@
                 <AdminStatusBadge :tone="routeStatusTone(page.route_status)">{{ routeStatusName(page.route_status) }}</AdminStatusBadge>
               </span>
               <span class="block truncate text-sm font-black">{{ page.title || page.page_id }}</span>
-              <span class="mt-1 block truncate font-mono text-[11px] text-muted-foreground">
+              <span class="mt-1 block truncate font-mono text-[14px] text-muted-foreground">
                 {{ page.route_path || page.page_id }}
               </span>
-              <span v-if="page.route_key" class="mt-1 block truncate font-mono text-[10px] text-muted-foreground/80">
+              <span v-if="page.route_key" class="mt-1 block truncate font-mono text-[14px] text-muted-foreground/80">
                 {{ page.route_key }} · manifest {{ page.manifest_version || '-' }} · {{ page.last_seen_at || '未同步' }}
               </span>
             </span>
           </button>
 
-          <span class="hidden shrink-0 text-[11px] font-medium text-muted-foreground sm:inline">
+          <span class="hidden shrink-0 text-[14px] font-medium text-muted-foreground sm:inline">
             {{ pageFAQCount(page) }} 个 FAQ
           </span>
           <Button
@@ -54,7 +54,7 @@
             type="button"
             variant="ghost"
             size="sm"
-            class="h-8 shrink-0 px-2 text-xs font-bold"
+            class="h-8 shrink-0 px-2 text-[14px] font-bold"
             :aria-label="`添加 FAQ 到 ${page.title || page.page_id}`"
             @click.stop="$emit('create-faq', page)"
           >
@@ -91,14 +91,14 @@
               <Tooltip>
                 <TooltipTrigger as-child>
                   <div tabindex="0" class="min-w-0 cursor-help rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35">
-                    <p class="line-clamp-2 break-words text-xs font-bold leading-5">{{ faq.question }}</p>
-                    <p class="mt-1 font-mono text-[10px] text-muted-foreground">#{{ faq.id }}</p>
+                    <p class="line-clamp-2 break-words text-[14px] font-bold leading-5">{{ faq.question }}</p>
+                    <p class="mt-1 font-mono text-[14px] text-muted-foreground">#{{ faq.id }}</p>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent
                   side="top"
                   align="start"
-                  class="max-w-[34rem] items-start whitespace-normal rounded-lg px-3 py-2 text-left font-sans text-xs font-medium normal-case leading-5 tracking-normal"
+                  class="max-w-[34rem] items-start whitespace-normal rounded-lg px-3 py-2 text-left font-sans text-[14px] font-medium normal-case leading-5 tracking-normal"
                 >
                   {{ faq.question }}
                 </TooltipContent>
@@ -107,16 +107,16 @@
               <Tooltip>
                 <TooltipTrigger as-child>
                   <div tabindex="0" class="min-w-0 cursor-help rounded-sm text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/35">
-                    <p class="line-clamp-2 break-words text-xs leading-5 text-muted-foreground">
+                    <p class="line-clamp-2 break-words text-[14px] leading-5 text-muted-foreground">
                       {{ plainText(faq.answer) || '-' }}
                     </p>
-                    <p v-if="faq.answer_image_url" class="mt-1 text-[10px] font-bold text-sky-600">含 FAQ 图</p>
+                    <p v-if="faq.answer_image_url" class="mt-1 text-[14px] font-bold text-sky-600">含 FAQ 图</p>
                   </div>
                 </TooltipTrigger>
                 <TooltipContent
                   side="top"
                   align="start"
-                  class="max-h-72 max-w-[42rem] items-start overflow-y-auto whitespace-normal rounded-lg px-3 py-2 text-left font-sans text-xs font-medium normal-case leading-5 tracking-normal"
+                  class="max-h-72 max-w-[42rem] items-start overflow-y-auto whitespace-normal rounded-lg px-3 py-2 text-left font-sans text-[14px] font-medium normal-case leading-5 tracking-normal"
                 >
                   {{ plainText(faq.answer) || '-' }}
                 </TooltipContent>
@@ -130,7 +130,7 @@
                     type="button"
                     variant="outline"
                     size="sm"
-                    class="h-8 px-2.5 text-xs"
+                    class="h-8 px-2.5 text-[14px]"
                     :aria-label="`编辑 FAQ ${faq.question}`"
                     @click="$emit('edit', faq)"
                   >
@@ -153,12 +153,12 @@
             </article>
           </div>
           <div v-else class="mt-3 flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-border/80 bg-background/70 px-4 py-8 text-center">
-            <p class="text-xs font-medium text-muted-foreground">当前页面暂无 FAQ</p>
+            <p class="text-[14px] font-medium text-muted-foreground">当前页面暂无 FAQ</p>
             <Button
               v-if="hasPermission('faq:create')"
               type="button"
               size="sm"
-              class="h-8 text-xs font-bold"
+              class="h-8 text-[14px] font-bold"
               @click="$emit('create-faq', page)"
             >
               <Plus class="size-3.5" />
@@ -170,7 +170,7 @@
     </div>
 
     <template #footer>
-      <div class="flex items-center justify-between gap-3 text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70">
+      <div class="flex items-center justify-between gap-3 text-[14px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70">
         <span>当前语言 FAQ：{{ pagination.total }}</span>
       </div>
     </template>

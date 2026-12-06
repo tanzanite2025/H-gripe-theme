@@ -11,13 +11,13 @@
         <section class="checkout-shell tz-mobile-dialog-surface relative flex h-full w-full max-w-6xl flex-col overflow-hidden border tz-border-subtle tz-surface-card tz-text-primary shadow-lg md:h-[min(92vh,900px)] md:rounded-2xl">
           <header class="flex shrink-0 items-center justify-between border-b tz-border-subtle px-4 py-3 md:px-6">
             <div>
-              <p class="text-[10px] uppercase tracking-[0.24em] tz-text-primary/45">{{ t('checkout.modal.title', 'Checkout') }}</p>
+              <p class="text-[14px] uppercase tracking-[0.24em] tz-text-primary/45">{{ t('checkout.modal.title', 'Checkout') }}</p>
               <h2 class="mt-1 text-base font-semibold">{{ t('checkout.stepper.review.continueToCheckout', 'Complete your order') }}</h2>
             </div>
             <div class="flex items-center gap-2">
               <button
                 type="button"
-                class="inline-flex items-center gap-1.5 rounded-lg border tz-border-subtle px-3 py-2 text-xs tz-text-primary/75 transition hover:tz-surface-subtle"
+                class="inline-flex items-center gap-1.5 rounded-lg border tz-border-subtle px-3 py-2 text-[14px] tz-text-primary/75 transition hover:tz-surface-subtle"
                 @click="backToCart"
               >
                 <Icon name="lucide:shopping-cart" class="h-3.5 w-3.5" />
@@ -41,11 +41,11 @@
                   <div class="mb-3 flex items-center justify-between gap-3">
                     <div>
                       <h3 class="text-sm font-semibold">{{ t('checkout.steps.payment', 'Choose payment method') }}</h3>
-                      <p class="mt-1 text-xs tz-text-primary/55">
+                      <p class="mt-1 text-[14px] tz-text-primary/55">
                         {{ t('checkout.stepper.payment.pickProvider', 'Choose a configured payment provider') }}
                       </p>
                     </div>
-                    <span v-if="paymentMethodsLoading" class="text-xs tz-text-primary/45">
+                    <span v-if="paymentMethodsLoading" class="text-[14px] tz-text-primary/45">
                       {{ t('common.loading', 'Loading...') }}
                     </span>
                   </div>
@@ -78,12 +78,12 @@
                           {{ paymentTitle(option) }}
                           <span
                             v-if="!isPaymentOptionAvailable(option)"
-                            class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-medium text-amber-700"
+                            class="rounded-full bg-amber-50 px-2 py-0.5 text-[14px] font-medium text-amber-700"
                           >
                             {{ unavailableLabel(option) }}
                           </span>
                         </span>
-                        <span class="mt-1 block text-xs tz-text-primary/50">{{ paymentDescription(option) }}</span>
+                        <span class="mt-1 block text-[14px] tz-text-primary/50">{{ paymentDescription(option) }}</span>
                       </span>
                       <Icon
                         v-if="selectedMethod === option.id"
@@ -93,10 +93,10 @@
                     </button>
                   </div>
 
-                  <p v-if="paymentMethodsError" class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                  <p v-if="paymentMethodsError" class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[14px] text-amber-800">
                     {{ paymentMethodsError }}
                   </p>
-                  <p v-if="selectedOption && !selectedPaymentAvailable" class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                  <p v-if="selectedOption && !selectedPaymentAvailable" class="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[14px] text-amber-800">
                     {{ unavailableLabel(selectedOption) }}
                   </p>
                 </section>
@@ -104,7 +104,7 @@
                 <section class="space-y-3">
                   <div>
                     <h3 class="text-sm font-semibold">{{ t('checkout.stepper.shipping.addressTitle', 'Shipping address') }}</h3>
-                    <p class="mt-1 text-xs tz-text-primary/55">
+                    <p class="mt-1 text-[14px] tz-text-primary/55">
                       {{ t('checkout.stepper.shipping.addressHelp', 'Use the address where this order should be delivered.') }}
                     </p>
                   </div>
@@ -176,8 +176,8 @@
                     </label>
                   </div>
 
-                  <p v-if="zipHint" class="text-xs tz-text-primary/45">{{ zipHint }}</p>
-                  <p v-if="shippingValidation.reason && form.country" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                  <p v-if="zipHint" class="text-[14px] tz-text-primary/45">{{ zipHint }}</p>
+                  <p v-if="shippingValidation.reason && form.country" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[14px] text-rose-700">
                     {{ shippingValidation.reason }}
                   </p>
 
@@ -199,7 +199,7 @@
                         />
                         <span class="min-w-0">
                           <span class="block font-medium">{{ shippingPlanLabel(plan) }}</span>
-                          <span v-if="plan.eta_min_days || plan.eta_max_days" class="block text-xs tz-text-primary/50">
+                          <span v-if="plan.eta_min_days || plan.eta_max_days" class="block text-[14px] tz-text-primary/50">
                             {{ plan.eta_min_days }}-{{ plan.eta_max_days }} days
                           </span>
                         </span>
@@ -277,8 +277,8 @@
                       />
                     </label>
                   </div>
-                  <p v-if="!billingSameAsShipping && billingZipHint" class="mt-2 text-xs tz-text-primary/45">{{ billingZipHint }}</p>
-                  <p v-if="!billingSameAsShipping && !billingAddressComplete" class="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800">
+                  <p v-if="!billingSameAsShipping && billingZipHint" class="mt-2 text-[14px] tz-text-primary/45">{{ billingZipHint }}</p>
+                  <p v-if="!billingSameAsShipping && !billingAddressComplete" class="mt-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[14px] text-amber-800">
                     {{ t('checkout.stepper.billing.completeAddress', 'Please complete your billing address before continuing.') }}
                   </p>
                 </section>
@@ -286,7 +286,7 @@
                 <section v-if="stripePaymentSession" class="border-t tz-border-subtle pt-5">
                   <div class="mb-3">
                     <h3 class="text-sm font-semibold">{{ t('checkout.payment.stripe.title', 'Secure card payment') }}</h3>
-                    <p class="mt-1 text-xs tz-text-primary/55">
+                    <p class="mt-1 text-[14px] tz-text-primary/55">
                       {{ t('checkout.payment.stripe.description', 'Your card details are handled by Stripe.') }}
                     </p>
                   </div>
@@ -302,7 +302,7 @@
                   />
                 </section>
 
-                 <p v-if="checkoutError" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700">
+                 <p v-if="checkoutError" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-[14px] text-rose-700">
                   {{ checkoutError }}
                 </p>
 
@@ -311,10 +311,10 @@
                    class="rounded-xl border border-amber-200 bg-amber-50 p-3"
                   aria-live="polite"
                 >
-                   <p class="text-xs font-medium text-amber-800">
+                   <p class="text-[14px] font-medium text-amber-800">
                     {{ t('checkout.payment.gatewayFallback.title', 'This payment provider is having trouble') }}
                   </p>
-                   <p class="mt-1 text-xs text-amber-700">
+                   <p class="mt-1 text-[14px] text-amber-700">
                     {{ t('checkout.payment.gatewayFallback.description', 'The previous attempt may still be processing. Choose another available method only if you did not complete it.') }}
                   </p>
                   <div class="mt-3 flex flex-wrap gap-2">
@@ -322,7 +322,7 @@
                       v-for="option in gatewayFallbackOptions"
                       :key="`fallback-${option.id}`"
                       type="button"
-                       class="inline-flex items-center gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 text-xs font-medium text-amber-800 transition hover:bg-amber-100"
+                       class="inline-flex items-center gap-2 rounded-lg border border-amber-200 bg-white px-3 py-2 text-[14px] font-medium text-amber-800 transition hover:bg-amber-100"
                       @click="selectGatewayFallbackPaymentOption(option)"
                     >
                       <span class="checkout-payment-logos" aria-hidden="true">
@@ -355,10 +355,10 @@
                         </div>
                       </div>
                       <div class="min-w-0 flex-1">
-                        <p class="truncate text-xs font-medium">{{ item.title }}</p>
-                        <p class="mt-1 text-xs tz-text-primary/50">× {{ item.quantity }}</p>
+                        <p class="truncate text-[14px] font-medium">{{ item.title }}</p>
+                        <p class="mt-1 text-[14px] tz-text-primary/50">× {{ item.quantity }}</p>
                       </div>
-                      <span class="text-xs font-medium">{{ formatMinorPrice(item.price_minor * item.quantity, item.currency || checkoutCurrency) }}</span>
+                      <span class="text-[14px] font-medium">{{ formatMinorPrice(item.price_minor * item.quantity, item.currency || checkoutCurrency) }}</span>
                     </article>
                   </div>
                 </div>
@@ -421,7 +421,7 @@
                   <Icon v-if="isSubmitting" name="lucide:loader-circle" class="h-4 w-4 animate-spin" />
                   {{ isSubmitting ? t('checkout.common.processing', 'Processing...') : paymentCtaLabel }}
                 </button>
-                <p v-if="!selectedPaymentAvailable" class="text-center text-xs tz-text-primary/45">
+                <p v-if="!selectedPaymentAvailable" class="text-center text-[14px] tz-text-primary/45">
                   {{ t('checkout.modal.messages.paymentUnavailable', 'This payment method is temporarily unavailable.') }}
                 </p>
               </aside>
@@ -1391,7 +1391,7 @@ onBeforeUnmount(() => {
   background: rgb(245 158 11 / 0.08);
   padding: 0.85rem 0.95rem;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1416,7 +1416,7 @@ onBeforeUnmount(() => {
   align-items: flex-start;
   gap: 0.6rem;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1432,7 +1432,7 @@ onBeforeUnmount(() => {
   display: block;
   margin-bottom: 0.35rem;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .checkout-input {
@@ -1443,7 +1443,7 @@ onBeforeUnmount(() => {
   background: var(--tz-form-control-surface);
   padding: 0.65rem 0.8rem;
   color: var(--tz-text-primary);
-  font-size: 0.8rem;
+  font-size: 14px;
   outline: none;
 }
 

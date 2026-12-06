@@ -370,7 +370,7 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__state {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -398,7 +398,7 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__missing-frame p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -412,7 +412,7 @@ onMounted(() => {
   background: var(--tz-action-primary);
   padding: 0.4rem 0.85rem;
   color: var(--tz-action-primary-foreground, #fff);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -430,7 +430,7 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__brand-group h3 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -452,7 +452,7 @@ onMounted(() => {
   color: var(--tz-text-primary);
   background: var(--tz-surface-card);
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -471,7 +471,7 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__brand-option-status {
   flex: 0 0 auto;
   color: var(--tz-text-muted);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -501,7 +501,7 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__component-facts-section h3 {
   margin: 0 0 0.4rem;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -518,13 +518,13 @@ onMounted(() => {
 
 .bicycle-model-wheelset-fitment-selector__component-facts-section dt {
   color: var(--tz-text-muted);
-  font-size: 0.65rem;
+  font-size: 14px;
 }
 
 .bicycle-model-wheelset-fitment-selector__component-facts-section dd {
   margin: 0.15rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -532,7 +532,7 @@ onMounted(() => {
 .bicycle-model-wheelset-fitment-selector__scope-note {
   margin: 0;
   color: var(--tz-text-muted);
-  font-size: 0.68rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -546,7 +546,7 @@ onMounted(() => {
   background: var(--tz-site-accent, #059669);
   padding: 0 0.9rem;
   color: #ffffff;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
 }
 

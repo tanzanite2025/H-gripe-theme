@@ -46,14 +46,14 @@
             <h2 class="text-sm font-semibold tz-text-primary sm:text-base">
               {{ post.title }}
             </h2>
-            <p class="mt-2 text-xs tz-text-secondary sm:text-sm">
+            <p class="mt-2 text-[14px] tz-text-secondary sm:text-sm">
               {{ post.excerpt }}
             </p>
             <div v-if="post.categories.length" class="mt-3 flex flex-wrap gap-1.5">
               <span
                 v-for="category in post.categories"
                 :key="category.slug"
-                class="rounded-full tz-surface-subtle px-2 py-0.5 text-[11px] tz-text-secondary"
+                class="rounded-full tz-surface-subtle px-2 py-0.5 text-[14px] tz-text-secondary"
               >
                 {{ category.name }}
               </span>

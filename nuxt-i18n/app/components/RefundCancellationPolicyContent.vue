@@ -325,7 +325,7 @@ const retryPolicy = () => {
 .refund-cancellation-policy-content__window-label {
   margin: 0;
   color: var(--tz-text-accent);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
   text-transform: uppercase;
@@ -396,7 +396,7 @@ const retryPolicy = () => {
 .refund-cancellation-policy-content__updated {
   padding: 0.7rem 0.9rem;
   color: var(--tz-text-muted);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 

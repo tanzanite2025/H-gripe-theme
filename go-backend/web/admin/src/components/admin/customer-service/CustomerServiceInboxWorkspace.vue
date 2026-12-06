@@ -5,7 +5,7 @@
         <Button
           variant="ghost"
           size="sm"
-          class="min-w-0 flex-1 rounded-md text-xs"
+          class="min-w-0 flex-1 rounded-md text-[14px]"
           :class="{ 'bg-background shadow-sm': mobileView === 'conversations' }"
           @click="mobileView = 'conversations'"
         >
@@ -15,7 +15,7 @@
         <Button
           variant="ghost"
           size="sm"
-          class="min-w-0 flex-1 rounded-md text-xs"
+          class="min-w-0 flex-1 rounded-md text-[14px]"
  :class="{ 'bg-background shadow-sm': mobileView === 'messages'}"
           :disabled="!selectedConversation"
           @click="mobileView = 'messages'"
@@ -189,7 +189,7 @@
             <label for="customer-service-notification-volume" class="flex items-center gap-2 font-bold">
               <Volume1 class="size-4 text-primary" />音量
             </label>
-            <span class="font-mono text-xs text-muted-foreground">{{ Math.round(soundVolume * 100) }}%</span>
+            <span class="font-mono text-[14px] text-muted-foreground">{{ Math.round(soundVolume * 100) }}%</span>
           </div>
           <input
             id="customer-service-notification-volume"
@@ -208,15 +208,15 @@
           <span class="flex min-w-0 items-center gap-2 text-sm font-bold"><Monitor class="size-4 text-primary" />桌面通知</span>
           <Switch :model-value="desktopEnabled" aria-label="启用客服桌面通知" @update:model-value="setDesktopEnabled" />
         </label>
-        <div class="flex items-center justify-between gap-3 rounded-xl bg-muted/40 px-3 py-2 text-xs">
+        <div class="flex items-center justify-between gap-3 rounded-xl bg-muted/40 px-3 py-2 text-[14px]">
           <span class="text-muted-foreground">浏览器授权：{{ notificationPermissionLabel }}</span>
           <Button v-if="notificationPermission === 'default'" variant="outline" size="sm" class="rounded-full" @click="requestPermission">授权</Button>
-          <span v-else-if="notificationPermission === 'denied'" class="text-[11px] text-muted-foreground">请在浏览器设置中允许</span>
+          <span v-else-if="notificationPermission === 'denied'" class="text-[14px] text-muted-foreground">请在浏览器设置中允许</span>
         </div>
         <label class="flex items-start justify-between gap-4 rounded-xl border p-3">
           <span class="min-w-0">
             <span class="flex items-center gap-2 text-sm font-bold"><MessageSquare class="size-4 text-primary" />聚焦会话时静默桌面通知</span>
-            <span class="mt-1 block text-[11px] leading-5 text-muted-foreground">当前会话已在前台打开时，仅保留站内未读和提示音。</span>
+            <span class="mt-1 block text-[14px] leading-5 text-muted-foreground">当前会话已在前台打开时，仅保留站内未读和提示音。</span>
           </span>
           <Switch :model-value="suppressDesktopWhenFocused" aria-label="聚焦会话时静默桌面通知" @update:model-value="setSuppressDesktopWhenFocused" />
         </label>
@@ -226,10 +226,10 @@
             <Switch :model-value="quietHoursEnabled" aria-label="启用夜间免打扰" @update:model-value="setQuietHoursEnabled" />
           </label>
           <div class="mt-3 grid grid-cols-2 gap-3">
-            <label class="text-xs text-muted-foreground">开始<input class="mt-1 w-full rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="time" :value="quietHoursStart" :disabled="!quietHoursEnabled" @change="setQuietHoursStart(($event.target as HTMLInputElement).value)" /></label>
-            <label class="text-xs text-muted-foreground">结束<input class="mt-1 w-full rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="time" :value="quietHoursEnd" :disabled="!quietHoursEnabled" @change="setQuietHoursEnd(($event.target as HTMLInputElement).value)" /></label>
+            <label class="text-[14px] text-muted-foreground">开始<input class="mt-1 w-full rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="time" :value="quietHoursStart" :disabled="!quietHoursEnabled" @change="setQuietHoursStart(($event.target as HTMLInputElement).value)" /></label>
+            <label class="text-[14px] text-muted-foreground">结束<input class="mt-1 w-full rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="time" :value="quietHoursEnd" :disabled="!quietHoursEnabled" @change="setQuietHoursEnd(($event.target as HTMLInputElement).value)" /></label>
           </div>
-          <p class="mt-2 text-[11px] leading-5 text-muted-foreground">按当前客服浏览器本地时间静默提示音和桌面通知，不影响未读状态。</p>
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">按当前客服浏览器本地时间静默提示音和桌面通知，不影响未读状态。</p>
         </div>
         <Button type="button" variant="outline" class="w-full rounded-full" :disabled="!soundEnabled" @click="testNotificationSound">
           <Volume2 class="size-4" />

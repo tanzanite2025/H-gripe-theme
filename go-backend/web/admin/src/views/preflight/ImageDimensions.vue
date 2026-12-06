@@ -16,7 +16,7 @@
 
     <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
       <div v-for="item in summaryItems" :key="item.label" class="border bg-card px-4 py-3">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
         <p class="mt-2 text-2xl font-black" :class="item.tone">{{ item.value }}</p>
       </div>
     </section>
@@ -25,18 +25,18 @@
       <div class="flex flex-wrap items-start justify-between gap-3 border-b px-4 py-3">
         <div>
           <h2 class="text-sm font-black">当前支持的尺寸转换</h2>
-          <p class="mt-1 text-xs text-muted-foreground">按原图比例生成，小于目标宽度的图片不会被放大。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">按原图比例生成，小于目标宽度的图片不会被放大。</p>
         </div>
-        <span class="font-mono text-xs font-bold text-muted-foreground">{{ presets.length }} 个预设</span>
+        <span class="font-mono text-[14px] font-bold text-muted-foreground">{{ presets.length }} 个预设</span>
       </div>
       <div class="grid divide-y sm:grid-cols-3 sm:divide-x sm:divide-y-0">
         <div v-for="preset in presets" :key="preset.name" class="px-4 py-3">
           <div class="flex items-center justify-between gap-2">
             <p class="font-bold">{{ preset.label }}</p>
-            <span class="font-mono text-[10px] font-bold text-muted-foreground">v{{ preset.generation_version || 1 }}</span>
+            <span class="font-mono text-[14px] font-bold text-muted-foreground">v{{ preset.generation_version || 1 }}</span>
           </div>
-          <p class="mt-1 font-mono text-xs text-muted-foreground">{{ preset.name }}</p>
-          <p class="mt-2 text-xs font-bold">最大宽度 {{ preset.max_width }} px</p>
+          <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ preset.name }}</p>
+          <p class="mt-2 text-[14px] font-bold">最大宽度 {{ preset.max_width }} px</p>
         </div>
         <p v-if="presets.length === 0" class="px-4 py-5 text-sm text-muted-foreground sm:col-span-3">暂未读取到尺寸转换定义</p>
       </div>
@@ -45,11 +45,11 @@
     <section class="border bg-card p-4">
       <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_12rem_auto] lg:items-end">
         <label class="grid gap-1.5">
-          <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">搜索图片</span>
+          <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">搜索图片</span>
           <Input v-model="search" placeholder="文件名或 URL" @keyup.enter="applyFilters" />
         </label>
         <label class="grid gap-1.5">
-          <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">检测结果</span>
+          <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">检测结果</span>
           <Select v-model="state">
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -71,7 +71,7 @@
     <section class="overflow-hidden border bg-card">
       <div class="overflow-x-auto">
         <table class="w-full min-w-[860px] text-sm">
-          <thead class="border-b bg-muted/30 text-left text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <thead class="border-b bg-muted/30 text-left text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             <tr>
               <th class="px-4 py-3">图片</th>
               <th class="px-4 py-3">原图尺寸</th>
@@ -98,16 +98,16 @@
                   />
                   <div class="min-w-0">
                     <p class="truncate font-bold">{{ assetTitle(item.asset) }}</p>
-                    <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">{{ item.asset.storage_key || item.asset.url }}</p>
+                    <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ item.asset.storage_key || item.asset.url }}</p>
                   </div>
                 </div>
               </td>
-              <td class="px-4 py-3 font-mono text-xs">{{ formatMediaDimensions(item.asset.width, item.asset.height) }}</td>
+              <td class="px-4 py-3 font-mono text-[14px]">{{ formatMediaDimensions(item.asset.width, item.asset.height) }}</td>
               <td class="px-4 py-3">
-                <span v-if="item.missing_presets?.length" class="font-mono text-xs text-amber-700">
+                <span v-if="item.missing_presets?.length" class="font-mono text-[14px] text-amber-700">
                   缺少 {{ formatPresetList(item.missing_presets) }}
                 </span>
-                <span v-else class="font-mono text-xs text-emerald-700">{{ supportedPresetList }}</span>
+                <span v-else class="font-mono text-[14px] text-emerald-700">{{ supportedPresetList }}</span>
               </td>
               <td class="px-4 py-3">
                 <AdminStatusBadge :tone="stateTone(item.state)">{{ stateLabel(item.state) }}</AdminStatusBadge>
@@ -123,7 +123,7 @@
                   <WandSparkles v-else class="size-3.5" />
                   立即补齐
                 </Button>
-                <span v-else class="text-xs font-bold text-emerald-700">已就绪</span>
+                <span v-else class="text-[14px] font-bold text-emerald-700">已就绪</span>
               </td>
             </tr>
           </tbody>

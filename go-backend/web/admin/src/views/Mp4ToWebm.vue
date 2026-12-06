@@ -46,7 +46,7 @@
               </CardTitle>
               <CardDescription>{{ t('mp4ToWebm.workspaceDescription') }}</CardDescription>
             </div>
-            <span class="shrink-0 font-mono text-[10px] font-black tracking-wider text-muted-foreground">
+            <span class="shrink-0 font-mono text-[14px] font-black tracking-wider text-muted-foreground">
               MP4 / MOV / M4V → WEBM
             </span>
           </div>
@@ -57,12 +57,12 @@
             <section class="min-w-0">
               <div class="mb-2 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-black uppercase tracking-wider">{{ t('mp4ToWebm.sourceTitle') }}</p>
-                  <p class="mt-1 text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.sourceDescription') }}</p>
+                  <p class="text-[14px] font-black uppercase tracking-wider">{{ t('mp4ToWebm.sourceTitle') }}</p>
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.sourceDescription') }}</p>
                 </div>
                 <span
                   v-if="sourceFile"
-                  class="shrink-0 rounded-full bg-muted px-2 py-1 font-mono text-[10px] font-black text-muted-foreground"
+                  class="shrink-0 rounded-full bg-muted px-2 py-1 font-mono text-[14px] font-black text-muted-foreground"
                 >
                   {{ formatBytes(sourceFile.size) }}
                 </span>
@@ -108,8 +108,8 @@
                     />
                   </div>
                   <div class="min-w-0 max-w-full text-center">
-                    <p class="truncate text-xs font-black">{{ sourceFile?.name }}</p>
-                    <p class="mt-1 font-mono text-[10px] font-bold text-muted-foreground">
+                    <p class="truncate text-[14px] font-black">{{ sourceFile?.name }}</p>
+                    <p class="mt-1 font-mono text-[14px] font-bold text-muted-foreground">
                       {{ t('mp4ToWebm.sourceFormat', { format: formatSourceType(sourceFile) }) }}
                       <template v-if="sourceWidth && sourceHeight">
                         <span aria-hidden="true"> · </span>
@@ -128,7 +128,7 @@
                     <FileVideo class="size-6" />
                   </span>
                   <p class="max-w-full truncate text-sm font-black">{{ sourceFile?.name }}</p>
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.previewUnavailable') }}</p>
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.previewUnavailable') }}</p>
                 </div>
 
                 <div v-else class="flex min-h-72 flex-col items-center justify-center gap-3 px-5 text-center">
@@ -136,7 +136,7 @@
                     <FileVideo class="size-6" />
                   </span>
                   <p class="text-sm font-black">{{ t('mp4ToWebm.selectFile') }}</p>
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.dropHint') }}</p>
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.dropHint') }}</p>
                 </div>
               </div>
             </section>
@@ -144,12 +144,12 @@
             <section class="min-w-0">
               <div class="mb-2 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-black uppercase tracking-wider">{{ t('mp4ToWebm.outputTitle') }}</p>
-                  <p class="mt-1 text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputDescription') }}</p>
+                  <p class="text-[14px] font-black uppercase tracking-wider">{{ t('mp4ToWebm.outputTitle') }}</p>
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputDescription') }}</p>
                 </div>
                 <span
                   v-if="outputPreviewUrl"
-                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[10px] font-black text-emerald-700"
+                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[14px] font-black text-emerald-700"
                 >
                   {{ t('mp4ToWebm.ready') }}
                 </span>
@@ -170,13 +170,13 @@
                 />
                 <div v-else-if="outputPreviewUrl" class="flex flex-col items-center justify-center gap-3 px-5 text-center text-muted-foreground">
                   <FileVideo class="size-7 opacity-60" />
-                  <p class="text-xs font-black">{{ t('mp4ToWebm.previewUnavailable') }}</p>
-                  <p class="text-[10px] font-bold">{{ t('mp4ToWebm.downloadStillAvailable') }}</p>
+                  <p class="text-[14px] font-black">{{ t('mp4ToWebm.previewUnavailable') }}</p>
+                  <p class="text-[14px] font-bold">{{ t('mp4ToWebm.downloadStillAvailable') }}</p>
                 </div>
                 <div v-else class="flex flex-col items-center justify-center gap-3 px-5 text-center text-muted-foreground">
                   <LoaderCircle v-if="converting" class="size-7 animate-spin text-primary" />
                   <FileVideo v-else class="size-7 opacity-50" />
-                  <p class="text-xs font-black">
+                  <p class="text-[14px] font-black">
                     {{ converting ? processingLabel : t('mp4ToWebm.waiting') }}
                   </p>
                 </div>
@@ -184,29 +184,29 @@
 
               <div v-if="outputPreviewUrl" class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 border-t border-border/70 pt-3">
                 <div class="min-w-0">
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputFileSize') }}</p>
-                  <p class="mt-1 truncate font-mono text-xs font-black">{{ formatBytes(outputBytes) }}</p>
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputFileSize') }}</p>
+                  <p class="mt-1 truncate font-mono text-[14px] font-black">{{ formatBytes(outputBytes) }}</p>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputDimensions') }}</p>
-                  <p class="mt-1 truncate font-mono text-xs font-black">
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputDimensions') }}</p>
+                  <p class="mt-1 truncate font-mono text-[14px] font-black">
                     {{ outputWidth && outputHeight ? t('mp4ToWebm.dimensions', { width: outputWidth, height: outputHeight }) : t('mp4ToWebm.notAvailable') }}
                   </p>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputDuration') }}</p>
-                  <p class="mt-1 truncate font-mono text-xs font-black">{{ formatDuration(displayOutputDuration) }}</p>
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputDuration') }}</p>
+                  <p class="mt-1 truncate font-mono text-[14px] font-black">{{ formatDuration(displayOutputDuration) }}</p>
                 </div>
                 <div class="min-w-0">
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.sizeChange') }}</p>
-                  <p class="mt-1 truncate font-mono text-xs font-black" :class="sizeChangeClass">{{ sizeChangeLabel }}</p>
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.sizeChange') }}</p>
+                  <p class="mt-1 truncate font-mono text-[14px] font-black" :class="sizeChangeClass">{{ sizeChangeLabel }}</p>
                 </div>
               </div>
             </section>
           </div>
 
           <div v-if="converting" class="border border-primary/20 bg-primary/5 px-3 py-3">
-            <div class="mb-2 flex items-center justify-between gap-3 text-[10px] font-black">
+            <div class="mb-2 flex items-center justify-between gap-3 text-[14px] font-black">
               <span>{{ processingLabel }}</span>
               <span class="font-mono text-primary">{{ progressPercent }}%</span>
             </div>
@@ -215,7 +215,7 @@
             </div>
           </div>
 
-          <div v-if="errorMessage" class="flex items-start gap-2 border border-rose-500/25 bg-rose-500/5 px-3 py-2.5 text-xs font-bold text-rose-700">
+          <div v-if="errorMessage" class="flex items-start gap-2 border border-rose-500/25 bg-rose-500/5 px-3 py-2.5 text-[14px] font-bold text-rose-700">
             <TriangleAlert class="mt-0.5 size-4 shrink-0" />
             <span>{{ errorMessage }}</span>
           </div>
@@ -231,7 +231,7 @@
         <CardContent class="p-4">
           <form class="space-y-5" @submit.prevent="convertCurrent">
       <div class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('mp4ToWebm.outputSize') }}</span>
                 <output class="font-mono text-primary">
                   {{ settings.targetWidth && settings.targetHeight
@@ -241,7 +241,7 @@
               </span>
               <div class="grid grid-cols-2 gap-2">
                 <label class="grid gap-1">
-                  <span class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputWidth') }}</span>
+                  <span class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputWidth') }}</span>
                   <Input
                     v-model.number="settings.targetWidth"
                     type="number"
@@ -253,7 +253,7 @@
                   />
                 </label>
                 <label class="grid gap-1">
-                  <span class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputHeight') }}</span>
+                  <span class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.outputHeight') }}</span>
                   <Input
                     v-model.number="settings.targetHeight"
                     type="number"
@@ -265,24 +265,24 @@
                   />
                 </label>
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.outputSizeHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.outputSizeHelp') }}</span>
               <label class="mt-2 grid gap-1.5">
-                <span class="text-[10px] font-bold text-muted-foreground">{{ t('mp4ToWebm.resizeMode') }}</span>
+                <span class="text-[14px] font-bold text-muted-foreground">{{ t('mp4ToWebm.resizeMode') }}</span>
                 <select
                   v-model="settings.resizeMode"
                   :disabled="!sourceFile || converting"
-                  class="h-9 w-full min-w-0 rounded-xl border-none bg-muted/50 px-3 text-xs font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-50"
+                  class="h-9 w-full min-w-0 rounded-xl border-none bg-muted/50 px-3 text-[14px] font-bold outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:opacity-50"
                 >
                   <option value="contain">{{ t('mp4ToWebm.resizeModeContain') }}</option>
                   <option value="cover">{{ t('mp4ToWebm.resizeModeCover') }}</option>
                   <option value="stretch">{{ t('mp4ToWebm.resizeModeStretch') }}</option>
                 </select>
               </label>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ resizeModeDescription }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ resizeModeDescription }}</span>
             </div>
 
             <div class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <label for="mp4-to-webm-video-quality-range">{{ t('mp4ToWebm.quality') }}</label>
                 <output class="font-mono text-primary">{{ settings.qualityPercent }} / 100</output>
               </span>
@@ -310,23 +310,23 @@
                   class="text-right"
                 />
               </div>
-              <span id="mp4-to-webm-video-quality-help" class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.qualityHelp') }}</span>
+              <span id="mp4-to-webm-video-quality-help" class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.qualityHelp') }}</span>
             </div>
 
             <div class="flex items-center justify-between gap-4 border border-border/70 bg-muted/20 px-3 py-2.5">
               <div class="min-w-0">
-                <p class="text-xs font-black">{{ t('mp4ToWebm.keepAudio') }}</p>
-                <p class="mt-1 text-[10px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.keepAudioHelp') }}</p>
+                <p class="text-[14px] font-black">{{ t('mp4ToWebm.keepAudio') }}</p>
+                <p class="mt-1 text-[14px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.keepAudioHelp') }}</p>
               </div>
               <Switch v-model="settings.keepAudio" size="sm" :disabled="!sourceFile || converting" :aria-label="t('mp4ToWebm.keepAudio')" />
             </div>
 
-            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[10px] font-bold leading-4 text-emerald-800">
+            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[14px] font-bold leading-4 text-emerald-800">
               <ShieldCheck class="mt-0.5 size-4 shrink-0" />
               <span>{{ t('mp4ToWebm.localOnly') }}</span>
             </div>
 
-            <p class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.engineNote') }}</p>
+            <p class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.engineNote') }}</p>
 
             <Button class="w-full" size="lg" type="submit" :disabled="!sourceFile || converting">
               <LoaderCircle v-if="converting" class="size-4 animate-spin" />

@@ -10,15 +10,15 @@
 
       <section v-if="rule" class="grid gap-3 md:grid-cols-3">
         <div class="rounded-lg border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">BOX WEIGHT</p>
-          <p class="mt-1 text-xs font-bold">{{ formatWeight(rule.box_weight) }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">BOX WEIGHT</p>
+          <p class="mt-1 text-[14px] font-bold">{{ formatWeight(rule.box_weight) }}</p>
         </div>
         <div class="rounded-lg border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">DIMENSIONS</p>
-          <p class="mt-1 font-mono text-xs">{{ formatDimensions(rule) }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DIMENSIONS</p>
+          <p class="mt-1 font-mono text-[14px]">{{ formatDimensions(rule) }}</p>
         </div>
         <div class="rounded-lg border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">APPLIES</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">APPLIES</p>
           <p class="mt-1 text-2xl font-black tabular-nums">{{ localApplies.length }}</p>
         </div>
       </section>
@@ -44,7 +44,7 @@
         </div>
       </form>
 
-      <div class="rounded-lg border bg-muted/35 p-3 text-xs text-muted-foreground">
+      <div class="rounded-lg border bg-muted/35 p-3 text-[14px] text-muted-foreground">
         稳定口径：包装规则负责箱规与包装重量，SKU 负责商品实重，线路计费模板负责向客户收取运费的计费口径；同一商品可有一个默认规则，并为不同 SKU 配置覆盖规则。
       </div>
 
@@ -61,13 +61,13 @@
           </TableHeader>
           <TableBody>
             <TableEmpty v-if="localApplies.length === 0" :colspan="5">
-              <div class="py-4 text-xs text-muted-foreground">暂无适用商品，报价时不会通过商品匹配到此包装规则。</div>
+              <div class="py-4 text-[14px] text-muted-foreground">暂无适用商品，报价时不会通过商品匹配到此包装规则。</div>
             </TableEmpty>
             <TableRow v-for="apply in localApplies" :key="apply.id || apply.product_id">
- <TableCell class="font-mono text-xs">#{{ apply.id || '-'}}</TableCell>
-              <TableCell class="font-mono text-xs font-bold">product_id={{ apply.product_id || '-'}}</TableCell>
-              <TableCell class="font-mono text-xs">{{ apply.variant_id || '默认' }}</TableCell>
-              <TableCell class="font-mono text-[10px] text-muted-foreground">{{ formatDate(apply.created_at) }}</TableCell>
+ <TableCell class="font-mono text-[14px]">#{{ apply.id || '-'}}</TableCell>
+              <TableCell class="font-mono text-[14px] font-bold">product_id={{ apply.product_id || '-'}}</TableCell>
+              <TableCell class="font-mono text-[14px]">{{ apply.variant_id || '默认' }}</TableCell>
+              <TableCell class="font-mono text-[14px] text-muted-foreground">{{ formatDate(apply.created_at) }}</TableCell>
               <TableCell class="text-right">
                 <Button
                   variant="ghost"

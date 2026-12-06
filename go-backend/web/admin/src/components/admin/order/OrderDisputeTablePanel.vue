@@ -19,7 +19,7 @@
         <TableEmpty v-if="disputes.length === 0" :colspan="10">
           <div class="flex flex-col items-center text-muted-foreground">
             <ShieldCheck class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无拒付订单</span>
+            <span class="text-[14px]">暂无拒付订单</span>
           </div>
         </TableEmpty>
 
@@ -28,35 +28,35 @@
             <AdminStatusBadge :tone="providerTone(dispute.provider)">{{ providerLabel(dispute.provider) }}</AdminStatusBadge>
           </TableCell>
           <TableCell>
- <div class="max-w-[220px] truncate font-mono text-xs font-bold">{{ dispute.provider_dispute_id || '-'}}</div>
- <div class="mt-1 max-w-[220px] truncate text-[10px] text-muted-foreground">{{ dispute.reason || '-'}}</div>
+ <div class="max-w-[220px] truncate font-mono text-[14px] font-bold">{{ dispute.provider_dispute_id || '-'}}</div>
+ <div class="mt-1 max-w-[220px] truncate text-[14px] text-muted-foreground">{{ dispute.reason || '-'}}</div>
           </TableCell>
           <TableCell>
             <button
               type="button"
-              class="font-mono text-xs font-bold text-primary hover:underline disabled:text-muted-foreground disabled:no-underline"
+              class="font-mono text-[14px] font-bold text-primary hover:underline disabled:text-muted-foreground disabled:no-underline"
               :disabled="!dispute.order_id"
               @click="emit('view-order', dispute)"
             >
               {{ dispute.order_number || orderIDLabel(dispute.order_id) }}
             </button>
-            <div class="mt-1 text-[10px] text-muted-foreground">
+            <div class="mt-1 text-[14px] text-muted-foreground">
               {{ dispute.order_status || '-' }} / {{ dispute.shipping_status || '-' }}
             </div>
           </TableCell>
           <TableCell>
- <div class="text-xs font-bold">{{ dispute.customer_name || '-'}}</div>
- <div class="mt-1 max-w-[220px] truncate font-mono text-[10px] text-muted-foreground">{{ dispute.customer_email || '-'}}</div>
+ <div class="text-[14px] font-bold">{{ dispute.customer_name || '-'}}</div>
+ <div class="mt-1 max-w-[220px] truncate font-mono text-[14px] text-muted-foreground">{{ dispute.customer_email || '-'}}</div>
           </TableCell>
           <TableCell>
             <AdminStatusBadge :tone="statusTone(dispute)">{{ dispute.status || '-' }}</AdminStatusBadge>
-            <div v-if="dispute.needs_response" class="mt-1 text-[10px] font-bold text-rose-600">需响应</div>
+            <div v-if="dispute.needs_response" class="mt-1 text-[14px] font-bold text-rose-600">需响应</div>
           </TableCell>
-          <TableCell class="text-right font-mono text-xs font-bold tabular-nums">
+          <TableCell class="text-right font-mono text-[14px] font-bold tabular-nums">
             {{ formatMinorMoney(dispute.amount_minor, dispute.currency) }}
           </TableCell>
           <TableCell>
-            <div class="text-xs font-black">
+            <div class="text-[14px] font-black">
               {{ dispute.evidence_summary?.ready_count || 0 }}/{{ dispute.evidence_summary?.total_count || 0 }}
             </div>
             <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-muted">
@@ -66,7 +66,7 @@
                 :style="{ width: evidencePercent(dispute) }"
               />
             </div>
-            <div v-if="dispute.evidence_summary?.blocker_count" class="mt-1 text-[10px] font-bold text-rose-600">
+            <div v-if="dispute.evidence_summary?.blocker_count" class="mt-1 text-[14px] font-bold text-rose-600">
               阻断 {{ dispute.evidence_summary.blocker_count }}
             </div>
           </TableCell>
@@ -75,7 +75,7 @@
               {{ dispute.mistake_assessment?.label || '待判断' }}
             </AdminStatusBadge>
           </TableCell>
-          <TableCell class="text-xs" :class="deadlineClass(dispute)">
+          <TableCell class="text-[14px]" :class="deadlineClass(dispute)">
             {{ deadlineLabel(dispute) }}
           </TableCell>
           <TableCell>

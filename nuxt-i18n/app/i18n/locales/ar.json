@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "من نحن",
+      "aboutPage": "نبذة عن الشركة",
       "ourStory": "قصتنا",
       "globalPartners": "شركاؤنا حول العالم",
       "oemOdm": "التصنيع حسب الطلب OEM وODM",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "الأدوات",
+    "overviewLabel": "نظرة عامة على الأدوات",
     "eyebrow": "اختيار مكونات الدراجة",
     "description": "ابحث عن مواصفات المكونات وصفّها وقارن بينها. تتضمن كل أداة شرحًا يساعدك على فهم نتائجها.",
     "openTool": "فتح الأداة",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "لا أعرف"
     },
     "support": {
       "title": "Need help choosing?",

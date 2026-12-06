@@ -17,6 +17,9 @@
             <select v-model="form.provider" class="h-10 w-full rounded-md border bg-background px-3 text-sm" :disabled="saving">
               <option v-for="option in opsConnectorProviderOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
             </select>
+            <p v-if="form.provider === 'other'" class="mt-1 text-[14px] text-amber-700">
+              保存连接凭据不会自动启用域名读取；需要为该服务商接入只读读取适配器后，域名中心才能展示实际数据。
+            </p>
           </AdminFormField>
           <AdminFormField label="环境">
             <select v-model="form.environment" class="h-10 w-full rounded-md border bg-background px-3 text-sm" :disabled="saving">

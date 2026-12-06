@@ -10,7 +10,7 @@
       </p>
       
        <div class="mt-8">
-        <h4 class="text-xs font-bold uppercase tracking-wider tz-text-muted mb-4">{{ t('guidesTireInstallation.essential.title') }}</h4>
+        <h4 class="text-[14px] font-bold uppercase tracking-wider tz-text-muted mb-4">{{ t('guidesTireInstallation.essential.title') }}</h4>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <GuideImage
             class="rounded-xl overflow-hidden shadow-md"
@@ -92,7 +92,7 @@
             <h3 class="text-lg font-bold tz-text-secondary mb-3">{{ t('guidesTireInstallation.steps.install.title') }}</h3>
           <div class="tz-text-secondary text-sm leading-relaxed space-y-4">
                <p>{{ t('guidesTireInstallation.steps.install.body') }}</p>
-               <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-200 text-xs">
+               <div class="bg-emerald-50 p-3 rounded-lg border border-emerald-200 text-[14px]">
                   <strong>{{ t('guidesTireInstallation.steps.install.proTipTitle') }}:</strong> {{ t('guidesTireInstallation.steps.install.proTip') }}
                </div>
 

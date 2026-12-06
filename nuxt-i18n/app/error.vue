@@ -58,14 +58,14 @@ const returnHome = (): Promise<void> => clearError({ redirect: '/' })
 
 .storefront-error__code {
   color: #059669;
-  font-size: clamp(4rem, 12vw, 7rem);
+  font-size: max(14px, clamp(4rem, 12vw, 7rem));
   font-weight: 900;
   line-height: 0.95;
 }
 
 .storefront-error__title {
   color: var(--tz-text-primary);
-  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-size: max(14px, clamp(1.4rem, 3vw, 2.1rem));
   font-weight: 900;
   line-height: 1.1;
   margin-top: 1rem;

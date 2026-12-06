@@ -41,8 +41,8 @@ const companyAboutSectionNavigationTabs = computed(() => companyAboutTabs.map(ta
 
 definePageMeta({
   layout: 'products',
-  footerLabelKey: 'company.nav.about',
-  footerLabelFallback: 'About Us',
+  footerLabelKey: 'company.nav.aboutPage',
+  footerLabelFallback: 'Company profile',
 })
 </script>
 

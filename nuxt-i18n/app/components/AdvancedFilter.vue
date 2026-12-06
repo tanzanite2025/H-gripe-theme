@@ -544,7 +544,7 @@ watch(() => props.initialFilters, (newFilters) => {
 }
 
 .filter-label {
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.1em;
   margin-bottom: 0.5rem;
@@ -619,7 +619,7 @@ watch(() => props.initialFilters, (newFilters) => {
 }
 
 .compact .filter-label {
-  font-size: 0.8125rem;
+  font-size: 14px;
   margin-bottom: 0.375rem;
 }
 
@@ -652,7 +652,7 @@ watch(() => props.initialFilters, (newFilters) => {
 }
 
 .price-prefix {
-  font-size: 0.75rem;
+  font-size: 14px;
   color: var(--tz-text-secondary);
   margin-right: 0.15rem;
 }
@@ -662,7 +662,7 @@ watch(() => props.initialFilters, (newFilters) => {
   background: transparent;
   border: none;
   outline: none;
-  font-size: 0.8125rem;
+  font-size: 14px;
   color: var(--tz-text-primary);
 }
 
@@ -703,7 +703,7 @@ watch(() => props.initialFilters, (newFilters) => {
   justify-content: space-between;
   gap: 0.55rem;
   border-radius: 8px;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 700;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
   box-shadow: none;
@@ -712,7 +712,7 @@ watch(() => props.initialFilters, (newFilters) => {
 .attribute-toggle-icon {
   display: inline-block;
   flex-shrink: 0;
-  font-size: 0.68rem;
+  font-size: 14px;
   color: #059669;
   transition: transform 0.15s ease;
 }
@@ -824,7 +824,7 @@ watch(() => props.initialFilters, (newFilters) => {
 .advanced-filter .checkbox-label {
   display: inline-flex;
   align-items: center;
-  font-size: 0.82rem;
+  font-size: 14px;
   color: var(--tz-text-secondary);
   user-select: none;
 }

@@ -189,7 +189,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
 
 .controls-header span {
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -215,7 +215,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
 
 .control-box > b {
   display: block;
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.25;
 }
 
@@ -224,7 +224,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   margin-top: 0.18rem;
   overflow: hidden;
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -234,7 +234,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   display: block;
   margin-top: 0.28rem;
   color: var(--tz-text-secondary);
-  font-size: 0.62rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -242,7 +242,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   display: block;
   margin-top: 0.35rem;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -250,7 +250,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   display: grid;
   gap: 0.35rem;
   margin-top: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .manual-operating-pressure-input input {
@@ -278,7 +278,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   background: var(--tz-card-surface);
   color: var(--tz-text-primary);
   cursor: pointer;
-  font-size: 0.65rem;
+  font-size: 14px;
   line-height: 1.2;
 }
 
@@ -303,7 +303,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   display: block;
   margin-top: 0.3rem;
   color: var(--tz-text-secondary);
-  font-size: 0.6rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -314,7 +314,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   gap: 0.35rem;
   margin: 0.32rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.6rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -330,7 +330,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   background: transparent;
   color: inherit;
   cursor: pointer;
-  font-size: 0.59rem;
+  font-size: 14px;
   line-height: 1.15;
 }
 
@@ -374,13 +374,13 @@ function formatFrictionCoefficient(value: number | null | undefined) {
 
 .friction-baseline__head b {
   color: var(--tz-text-secondary);
-  font-size: 0.64rem;
+  font-size: 14px;
   line-height: 1.25;
 }
 
 .friction-baseline__head strong {
   color: var(--tz-text-primary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
   white-space: nowrap;
@@ -390,7 +390,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   display: block;
   margin-top: 0.25rem;
   color: var(--tz-text-secondary);
-  font-size: 0.59rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -418,7 +418,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   grid-column: 1 / -1;
   overflow: hidden;
   color: var(--tz-text-secondary);
-  font-size: 0.62rem;
+  font-size: 14px;
   line-height: 1.2;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -426,14 +426,14 @@ function formatFrictionCoefficient(value: number | null | undefined) {
 
 .load-distribution__item strong {
   color: var(--tz-text-primary);
-  font-size: 0.76rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
 
 .load-distribution__item small {
   color: var(--tz-text-secondary);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
 }
@@ -443,13 +443,13 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.25;
 }
 
 .control-head span {
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -469,7 +469,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   gap: 0.25rem;
   margin-top: 0.08rem;
   color: var(--tz-text-secondary);
-  font-size: 0.58rem;
+  font-size: 14px;
   line-height: 1.2;
 }
 
@@ -479,7 +479,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   gap: 0.15rem 0.5rem;
   margin-top: 0.42rem;
   color: var(--tz-text-secondary);
-  font-size: 0.61rem;
+  font-size: 14px;
   line-height: 1.25;
 }
 
@@ -487,7 +487,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   display: block;
   margin-top: 0.2rem;
   color: var(--tz-text-secondary);
-  font-size: 0.59rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -512,7 +512,7 @@ function formatFrictionCoefficient(value: number | null | undefined) {
   color: var(--tz-text-primary);
   cursor: pointer;
   padding: 0.26rem 0.42rem;
-  font-size: 0.66rem;
+  font-size: 14px;
   line-height: 1.15;
   white-space: nowrap;
 }

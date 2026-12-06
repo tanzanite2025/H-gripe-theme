@@ -24,8 +24,8 @@
 
           <div v-if="canEdit" class="flex min-w-0 flex-col gap-1 lg:items-end">
             <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
-              <span class="shrink-0 text-xs text-muted-foreground">当前接待客服：</span>
-              <strong class="min-w-0 truncate text-xs font-black text-foreground">
+              <span class="shrink-0 text-[14px] text-muted-foreground">当前接待客服：</span>
+              <strong class="min-w-0 truncate text-[14px] font-black text-foreground">
                 {{ assigneeName(selectedConversation.assigned_to, assignableAgents, authStore.user) }}
               </strong>
               <Select v-model="transferModel" :disabled="!hasAssignableAgents">
@@ -51,7 +51,7 @@
               </Button>
             </div>
           </div>
-          <div v-else class="text-xs text-muted-foreground lg:text-right">
+          <div v-else class="text-[14px] text-muted-foreground lg:text-right">
             当前接待客服：
             <strong class="text-foreground">{{ assigneeName(selectedConversation.assigned_to, assignableAgents, authStore.user) }}</strong>
           </div>
@@ -75,7 +75,7 @@
           </div>
           <div v-else-if="messages.length === 0 && !messagesError" class="flex h-72 flex-col items-center justify-center text-muted-foreground">
             <MessageCircleOff class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无消息记录</span>
+            <span class="text-[14px]">暂无消息记录</span>
           </div>
           <div v-else class="space-y-3">
             <article
@@ -86,19 +86,19 @@
             >
               <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
                 <div class="flex items-center gap-2">
- <span class="text-xs font-black">{{ message.sender_name || (message.is_agent ? '客服': '客户') }}</span>
+ <span class="text-[14px] font-black">{{ message.sender_name || (message.is_agent ? '客服': '客户') }}</span>
                   <AdminStatusBadge :tone="message.is_agent ? 'blue' : 'gray'">
                     {{ message.is_agent ? '客服' : '客户' }}
                   </AdminStatusBadge>
                 </div>
-                <time class="text-[11px] text-muted-foreground">{{ formatDate(message.created_at) }}</time>
+                <time class="text-[14px] text-muted-foreground">{{ formatDate(message.created_at) }}</time>
               </header>
 
               <div
                 v-if="isConfigConfirmMessage(message)"
                 class="mt-3 rounded-2xl border border-blue-200 bg-blue-50/70 p-3"
               >
-                <div class="mb-2 text-[11px] font-black uppercase tracking-widest text-blue-600">
+                <div class="mb-2 text-[14px] font-black uppercase tracking-widest text-blue-600">
                   配置确认请求
                 </div>
                 <div class="flex gap-3">
@@ -123,15 +123,15 @@
                     <p v-else class="truncate text-sm font-black text-foreground">
                       {{ configProduct(message).title || message.content || message.message }}
                     </p>
-                    <p v-if="configProduct(message).price" class="mt-1 text-xs font-bold text-emerald-600">
+                    <p v-if="configProduct(message).price" class="mt-1 text-[14px] font-bold text-emerald-600">
                       {{ configProduct(message).price }}
                     </p>
-                    <p v-if="configProduct(message).sku" class="mt-1 text-[11px] text-muted-foreground">
+                    <p v-if="configProduct(message).sku" class="mt-1 text-[14px] text-muted-foreground">
                       SKU：{{ configProduct(message).sku }}
                     </p>
                   </div>
                 </div>
-                <div class="mt-3 rounded-xl bg-white/70 px-3 py-2 text-xs leading-5 text-muted-foreground">
+                <div class="mt-3 rounded-xl bg-white/70 px-3 py-2 text-[14px] leading-5 text-muted-foreground">
                   <p v-if="configSelection(message).variant_title" class="font-bold text-foreground">
                     已选：{{ configSelection(message).variant_title }}
                   </p>
@@ -141,7 +141,7 @@
                       :key="option.key"
                       class="rounded-xl border border-blue-100 bg-blue-50/50 px-2.5 py-2"
                     >
-                      <span class="block text-[10px] font-black uppercase tracking-wider text-blue-500">
+                      <span class="block text-[14px] font-black uppercase tracking-wider text-blue-500">
                         {{ option.label }}
                       </span>
                       <span class="mt-0.5 block font-bold text-foreground">
@@ -164,7 +164,7 @@
                 v-else-if="isOrderMessage(message)"
                 class="mt-3 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3"
               >
-                <div class="mb-2 text-[11px] font-black uppercase tracking-widest text-emerald-600">
+                <div class="mb-2 text-[14px] font-black uppercase tracking-widest text-emerald-600">
                   订单确认请求
                 </div>
                 <div class="flex items-start justify-between gap-3">
@@ -181,7 +181,7 @@
                     <p v-else class="truncate text-sm font-black text-foreground">
                       {{ orderPayload(message).title || message.content || message.message }}
                     </p>
-                    <p class="mt-1 text-xs font-bold text-emerald-700">
+                    <p class="mt-1 text-[14px] font-bold text-emerald-700">
                       {{ formatOrderTotal(orderPayload(message)) }}
                     </p>
                   </div>
@@ -189,7 +189,7 @@
                     {{ orderPayload(message).status || 'order' }}
                   </AdminStatusBadge>
                 </div>
-                <div class="mt-2 flex flex-wrap gap-2 text-[11px] text-muted-foreground">
+                <div class="mt-2 flex flex-wrap gap-2 text-[14px] text-muted-foreground">
                   <span v-if="orderPayload(message).payment_status">支付：{{ orderPayload(message).payment_status }}</span>
                   <span v-if="orderPayload(message).shipping_status">物流：{{ orderPayload(message).shipping_status }}</span>
                   <span v-if="orderPayload(message).item_count">商品：{{ orderPayload(message).item_count }} 件</span>
@@ -198,15 +198,15 @@
                   <article
                     v-for="item in orderItems(message).slice(0, 4)"
                     :key="item.id || `${item.product_id}-${item.sku}`"
-                    class="rounded-xl border border-emerald-100 bg-white/70 px-3 py-2 text-xs"
+                    class="rounded-xl border border-emerald-100 bg-white/70 px-3 py-2 text-[14px]"
                   >
                     <div class="flex items-center justify-between gap-2">
  <p class="truncate font-bold text-foreground">{{ item.title || item.product_name || 'Product'}}</p>
                       <span class="shrink-0 font-mono text-muted-foreground">x{{ item.quantity || 1 }}</span>
                     </div>
-                    <p v-if="item.sku" class="mt-1 text-[11px] text-muted-foreground">SKU：{{ item.sku }}</p>
+                    <p v-if="item.sku" class="mt-1 text-[14px] text-muted-foreground">SKU：{{ item.sku }}</p>
                   </article>
-                  <p v-if="orderItems(message).length > 4" class="text-[11px] text-muted-foreground">
+                  <p v-if="orderItems(message).length > 4" class="text-[14px] text-muted-foreground">
                     还有 {{ orderItems(message).length - 4 }} 个商品
                   </p>
                 </div>
@@ -216,7 +216,7 @@
                 v-else-if="isProductMessage(message)"
                 class="mt-3 rounded-2xl border border-violet-200 bg-violet-50/70 p-3"
               >
-                <div class="mb-2 text-[11px] font-black uppercase tracking-widest text-violet-600">
+                <div class="mb-2 text-[14px] font-black uppercase tracking-widest text-violet-600">
                   产品链接
                 </div>
                 <div class="flex gap-3">
@@ -244,13 +244,13 @@
                     <p v-else class="truncate text-sm font-black text-foreground">
                       {{ productPayload(message).title || message.content || message.message }}
                     </p>
-                    <p v-if="formatProductPrice(productPayload(message))" class="mt-1 text-xs font-bold text-emerald-600">
+                    <p v-if="formatProductPrice(productPayload(message))" class="mt-1 text-[14px] font-bold text-emerald-600">
                       {{ formatProductPrice(productPayload(message)) }}
                     </p>
-                    <p v-if="productPayload(message).sku" class="mt-1 text-[11px] text-muted-foreground">
+                    <p v-if="productPayload(message).sku" class="mt-1 text-[14px] text-muted-foreground">
                       SKU：{{ productPayload(message).sku }}
                     </p>
-                    <p v-if="productPayload(message).url" class="mt-1 truncate text-[11px] text-muted-foreground">
+                    <p v-if="productPayload(message).url" class="mt-1 truncate text-[14px] text-muted-foreground">
                       {{ productPayload(message).url }}
                     </p>
                   </div>
@@ -261,7 +261,7 @@
                 v-else-if="isVideoMessage(message)"
                 class="mt-3 rounded-2xl border border-slate-200 bg-slate-50/70 p-3"
               >
-                <div class="mb-2 text-[11px] font-black uppercase tracking-widest text-slate-600">
+                <div class="mb-2 text-[14px] font-black uppercase tracking-widest text-slate-600">
                   视频
                 </div>
                 <div class="space-y-3">
@@ -280,7 +280,7 @@
                     <p class="truncate text-sm font-black text-foreground">
                       {{ videoPayload(message).title || message.content || message.message }}
                     </p>
-                    <p v-if="videoPayload(message).url" class="mt-1 truncate text-[11px] text-muted-foreground">
+                    <p v-if="videoPayload(message).url" class="mt-1 truncate text-[14px] text-muted-foreground">
                       {{ videoPayload(message).url }}
                     </p>
                   </div>
@@ -310,7 +310,7 @@
                 :href="message.metadata.url"
                 target="_blank"
                 rel="noreferrer"
-                class="mt-2 block rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-xs text-emerald-700 underline-offset-4 hover:underline"
+                class="mt-2 block rounded-xl border border-emerald-200 bg-emerald-50/60 px-3 py-2 text-[14px] text-emerald-700 underline-offset-4 hover:underline"
               >
                 <span class="block font-black">{{ message.metadata.title || message.content || message.message }}</span>
                 <span class="mt-1 block truncate text-emerald-700/70">{{ message.metadata.url }}</span>
@@ -320,7 +320,7 @@
                   v-for="(attachmentUrl, attachmentIndex) in messageAttachments(message)"
                   :key="`lightbox-link-${attachmentUrl}`"
                   type="button"
-                  class="mt-2 mr-3 inline-flex text-xs font-bold text-primary underline-offset-4 hover:underline"
+                  class="mt-2 mr-3 inline-flex text-[14px] font-bold text-primary underline-offset-4 hover:underline"
                   @click="openImageLightbox(messageAttachments(message), attachmentIndex)"
                 >
                   查看大图
@@ -330,7 +330,7 @@
                 v-else
                 v-for="attachmentUrl in messageAttachments(message)"
                 :key="`link-${attachmentUrl}`"
-                class="mt-2 inline-flex text-xs font-bold text-primary underline-offset-4 hover:underline"
+                class="mt-2 inline-flex text-[14px] font-bold text-primary underline-offset-4 hover:underline"
                 :href="attachmentUrl"
                 target="_blank"
                 rel="noreferrer"
@@ -341,7 +341,7 @@
           </div>
           <div
             v-if="selectedCustomerTyping?.active"
-            class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-700"
+            class="mt-3 inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-[14px] font-bold text-emerald-700"
           >
             <span>{{ selectedCustomerTyping.displayName || '客户' }} 正在输入</span>
             <span class="flex gap-0.5">
@@ -473,7 +473,7 @@
     <div v-else class="flex h-full min-h-0 flex-col items-center justify-center p-8 text-center text-muted-foreground">
       <Headset class="mb-3 size-10 opacity-50" />
       <h2 class="text-sm font-black text-foreground">选择一个客户会话</h2>
-      <p class="mt-2 max-w-sm text-xs leading-6">
+      <p class="mt-2 max-w-sm text-[14px] leading-6">
         左侧每个卡片是一条独立 Public Chat 会话。客户之间不会共用消息窗口。
       </p>
     </div>
@@ -496,7 +496,7 @@
             <Button type="button" variant="ghost" size="icon" class="text-white hover:bg-white/15 hover:text-white" aria-label="缩小图片" title="缩小图片" @click="zoomOut">
               <ZoomOut class="size-4" />
             </Button>
-            <span class="min-w-12 text-center text-xs font-bold tabular-nums">{{ lightboxZoom }}%</span>
+            <span class="min-w-12 text-center text-[14px] font-bold tabular-nums">{{ lightboxZoom }}%</span>
             <Button type="button" variant="ghost" size="icon" class="text-white hover:bg-white/15 hover:text-white" aria-label="放大图片" title="放大图片" @click="zoomIn">
               <ZoomIn class="size-4" />
             </Button>

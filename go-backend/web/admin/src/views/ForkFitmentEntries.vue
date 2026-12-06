@@ -15,7 +15,7 @@
     <AdminFilterPanel>
       <form class="grid gap-3 md:grid-cols-[minmax(260px,1.5fr)_minmax(150px,0.55fr)_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             {{ t('fitmentCatalog.searchLabel') }}
           </span>
           <div class="relative">
@@ -25,7 +25,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             {{ t('fitmentCatalog.statusLabel') }}
           </span>
           <Select v-model="filters.status">
@@ -39,11 +39,11 @@
         </label>
 
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 rounded-full px-4 text-xs font-black uppercase tracking-wider">
+          <Button type="submit" class="h-9 rounded-full px-4 text-[14px] font-black uppercase tracking-wider">
             <Search class="size-3.5" />
             {{ t('fitmentCatalog.search') }}
           </Button>
-          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             <RotateCcw class="size-3.5" />
             {{ t('fitmentCatalog.reset') }}
           </Button>
@@ -70,40 +70,40 @@
           <TableEmpty v-if="entries.length === 0" :colspan="9">
             <div class="flex flex-col items-center text-muted-foreground">
               <Waypoints class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">{{ filters.search ? t('fitmentCatalog.fork.emptySearch') : t('fitmentCatalog.fork.empty') }}</span>
+              <span class="text-[14px]">{{ filters.search ? t('fitmentCatalog.fork.emptySearch') : t('fitmentCatalog.fork.empty') }}</span>
             </div>
           </TableEmpty>
 
           <TableRow v-for="entry in entries" :key="entry.id">
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate text-xs font-black">{{ entry.brand_name }}</p>
-                <p class="mt-1 truncate text-[11px] text-muted-foreground">{{ entry.model_name }}</p>
+                <p class="truncate text-[14px] font-black">{{ entry.brand_name }}</p>
+                <p class="mt-1 truncate text-[14px] text-muted-foreground">{{ entry.model_name }}</p>
               </div>
             </TableCell>
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate text-xs font-bold">{{ entry.series_name || t('fitmentCatalog.fork.unfilledSeries') }}</p>
-                <p v-if="entry.generation_name" class="mt-1 truncate text-[10px] text-muted-foreground">
+                <p class="truncate text-[14px] font-bold">{{ entry.series_name || t('fitmentCatalog.fork.unfilledSeries') }}</p>
+                <p v-if="entry.generation_name" class="mt-1 truncate text-[14px] text-muted-foreground">
                   {{ entry.generation_name }}
                 </p>
               </div>
             </TableCell>
-            <TableCell class="font-mono text-xs font-bold">
+            <TableCell class="font-mono text-[14px] font-bold">
               {{ formatYear(entry) }}
             </TableCell>
-            <TableCell class="font-mono text-xs text-muted-foreground">
+            <TableCell class="font-mono text-[14px] text-muted-foreground">
               {{ entry.market_code || t('fitmentCatalog.fork.globalMarket') }}
             </TableCell>
-            <TableCell class="font-mono text-xs">
+            <TableCell class="font-mono text-[14px]">
               {{ entry.wheel_size || '—' }}
             </TableCell>
-            <TableCell class="font-mono text-xs font-bold">
+            <TableCell class="font-mono text-[14px] font-bold">
               {{ entry.axle_interface_standard_count }}
             </TableCell>
             <TableCell>
               <span
-                class="inline-flex rounded-full px-2 py-1 text-[10px] font-black"
+                class="inline-flex rounded-full px-2 py-1 text-[14px] font-black"
                 :class="entry.is_enabled
                   ? 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                   : 'bg-muted text-muted-foreground'"
@@ -111,7 +111,7 @@
                 {{ entry.is_enabled ? t('fitmentCatalog.enabled') : t('fitmentCatalog.disabled') }}
               </span>
             </TableCell>
-            <TableCell class="font-mono text-[10px] text-muted-foreground/80">
+            <TableCell class="font-mono text-[14px] text-muted-foreground/80">
               {{ formatDate(entry.updated_at || entry.created_at) }}
             </TableCell>
             <TableCell class="text-right">
@@ -216,10 +216,10 @@
             :error="formErrors.axle_interface_standard_ids"
             :description="t('fitmentCatalog.fork.frontAxleInterfaceDescription')"
           >
-            <div v-if="axleStandardOptionsLoading" class="rounded-xl border border-dashed px-3 py-4 text-xs text-muted-foreground">
+            <div v-if="axleStandardOptionsLoading" class="rounded-xl border border-dashed px-3 py-4 text-[14px] text-muted-foreground">
               {{ t('fitmentCatalog.fork.loadingAxleStandardOptions') }}
             </div>
-            <div v-else-if="axleStandardOptions.length === 0" class="rounded-xl border border-dashed px-3 py-4 text-xs text-muted-foreground">
+            <div v-else-if="axleStandardOptions.length === 0" class="rounded-xl border border-dashed px-3 py-4 text-[14px] text-muted-foreground">
               {{ t('fitmentCatalog.fork.noAxleStandardOptions') }}
             </div>
             <div v-else class="grid gap-2 md:grid-cols-2">
@@ -236,11 +236,11 @@
                   @update:model-value="toggleAxleInterfaceStandard(standard.id, $event)"
                 />
                 <span class="min-w-0">
-                  <span class="block truncate text-xs font-black">{{ standard.display_name }}</span>
-                  <span class="mt-1 block truncate font-mono text-[10px] text-muted-foreground">
+                  <span class="block truncate text-[14px] font-black">{{ standard.display_name }}</span>
+                  <span class="mt-1 block truncate font-mono text-[14px] text-muted-foreground">
                     {{ standard.standard_code }} · {{ formatAxleType(standard.axle_type) }} · {{ standard.hub_over_locknut_dimension_mm }} × {{ standard.dropout_interface_diameter_mm ?? '—' }} mm
                   </span>
-                  <span v-if="standard.lifecycle_status !== 'active'" class="mt-1 block text-[10px] font-bold text-amber-700 dark:text-amber-300">
+                  <span v-if="standard.lifecycle_status !== 'active'" class="mt-1 block text-[14px] font-bold text-amber-700 dark:text-amber-300">
                     {{ t('fitmentCatalog.axleStandards.statuses.' + standard.lifecycle_status) }}
                   </span>
                 </span>
@@ -256,8 +256,8 @@
 
           <div class="flex items-center justify-between gap-4 rounded-lg border bg-muted/20 px-3 py-3">
             <div>
-              <p class="text-xs font-black">{{ t('fitmentCatalog.fork.enabledTitle') }}</p>
-              <p class="mt-1 text-[10px] text-muted-foreground">{{ t('fitmentCatalog.fork.enabledDescription') }}</p>
+              <p class="text-[14px] font-black">{{ t('fitmentCatalog.fork.enabledTitle') }}</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">{{ t('fitmentCatalog.fork.enabledDescription') }}</p>
             </div>
             <Switch v-model:checked="form.is_enabled" :disabled="saving || !form.id" :aria-label="t('fitmentCatalog.fork.enabledTitle')" />
           </div>

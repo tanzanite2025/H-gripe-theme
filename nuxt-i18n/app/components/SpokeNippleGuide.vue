@@ -291,7 +291,7 @@
   <!-- ================= 常见品牌内置辐条帽技术规格对账表 ================= -->
   <section class="spec-table-container">
     <div style="margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;">
-      <h3 style="font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-main);">
+      <h3 style="font-size: 14px; font-weight: 900; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-main);">
         常用高阶轮组内置/外置条帽工程参数对照表 (INDUSTRY MASTER REFERENCE)
       </h3>
       <span class="header-badge">SAPIM / ENVE / DT SWISS</span>
@@ -424,7 +424,7 @@
       background: rgba(15, 23, 42, 0.05);
       color: #334155;
       border: 1px solid rgba(15, 23, 42, 0.12);
-      font-size: 8.5px;
+      font-size: 14px;
       font-family: var(--tz-font-ui);
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -458,7 +458,7 @@
     }
 
     .schematic-header-title {
-      font-size: 11.5px;
+      font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -467,7 +467,7 @@
 
     .schematic-header-badge {
       font-family: var(--tz-font-ui);
-      font-size: 8.5px;
+      font-size: 14px;
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 4px;
@@ -530,7 +530,7 @@
     }
 
     .legend-panel-title {
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -542,7 +542,7 @@
 
     .legend-panel-badge {
       font-family: var(--tz-font-ui);
-      font-size: 8px;
+      font-size: 14px;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 4px;
@@ -583,7 +583,7 @@
       align-items: center;
       justify-content: center;
       font-family: var(--tz-font-ui);
-      font-size: 10px;
+      font-size: 14px;
       font-weight: 900;
       flex-shrink: 0;
       margin-top: 1px;
@@ -625,7 +625,7 @@
     }
 
     .legend-item-title {
-      font-size: 10px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--text-main);
       display: flex;
@@ -634,7 +634,7 @@
     }
 
     .legend-item-desc {
-      font-size: 8.5px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.45;
       font-weight: 500;
@@ -653,7 +653,7 @@
     }
 
     .diagram-info-text strong {
-      font-size: 10px;
+      font-size: 14px;
       font-weight: 900;
       color: var(--text-main);
       display: block;
@@ -661,7 +661,7 @@
     }
 
     .diagram-info-text p {
-      font-size: 8.5px;
+      font-size: 14px;
       color: var(--text-muted);
       line-height: 1.4;
     }
@@ -700,14 +700,14 @@
       align-items: center;
       justify-content: center;
       font-family: var(--tz-font-ui);
-      font-size: 13px;
+      font-size: 14px;
       font-weight: 900;
       flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(217, 119, 6, 0.25);
     }
 
     .banner-rule-title {
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 900;
       color: #92400e;
       text-transform: uppercase;
@@ -716,7 +716,7 @@
     }
 
     .banner-rule-text {
-      font-size: 8.5px;
+      font-size: 14px;
       color: #78350f;
       line-height: 1.5;
     }
@@ -733,7 +733,7 @@
     .spec-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 9px;
+      font-size: 14px;
       text-align: left;
     }
 
@@ -763,7 +763,7 @@
       background: rgba(15, 23, 42, 0.05);
       padding: 2px 6px;
       border-radius: 4px;
-      font-size: 8.5px;
+      font-size: 14px;
       color: #0f172a;
       font-weight: 800;
     }

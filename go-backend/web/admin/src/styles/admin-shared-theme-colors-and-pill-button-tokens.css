@@ -42,7 +42,7 @@
   --admin-control-selected-surface-shadow: 0 10px 28px rgb(15 23 42 / 0.08);
   --admin-action-primary-shadow: 0 14px 26px rgb(15 23 42 / 0.18);
   --admin-action-button-radius: 9999px;
-  --admin-action-button-font-size: 12px;
+  --admin-action-button-font-size: 14px;
   --admin-action-button-font-weight: 900;
   --admin-action-button-min-height: 32px;
   --admin-action-danger: oklch(0.645 0.246 16.439);

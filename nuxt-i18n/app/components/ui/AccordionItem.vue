@@ -10,7 +10,7 @@
     >
       <div class="flex flex-col">
         <span class="text-base font-bold">{{ title }}</span>
-        <span v-if="subtitle" class="text-xs tz-text-muted font-normal mt-0.5">{{ subtitle }}</span>
+        <span v-if="subtitle" class="text-[14px] tz-text-muted font-normal mt-0.5">{{ subtitle }}</span>
       </div>
       
       <!-- Icon Indicator -->

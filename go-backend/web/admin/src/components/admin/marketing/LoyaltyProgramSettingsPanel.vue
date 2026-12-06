@@ -6,9 +6,9 @@
 
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <p class="text-xs font-black uppercase tracking-widest text-muted-foreground/60">Loyalty Program</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Loyalty Program</p>
         <h3 class="mt-1 text-base font-black text-foreground">积分规则配置</h3>
-        <p class="mt-1 text-xs leading-relaxed text-muted-foreground">
+        <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">
           保存会生成新的积分规则版本，前台积分说明、签到和推荐共用这份配置。
         </p>
       </div>
@@ -25,7 +25,7 @@
       </div>
     </div>
 
-    <div v-if="version" class="rounded-xl border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+    <div v-if="version" class="rounded-xl border bg-muted/30 px-3 py-2 text-[14px] text-muted-foreground">
       当前生效版本：<span class="font-mono font-black text-foreground">v{{ version }}</span>
     </div>
 
@@ -43,7 +43,7 @@
             :disabled="!canEdit"
           />
         </AdminFormField>
-        <div class="space-y-1.5 text-xs leading-relaxed text-muted-foreground">
+        <div class="space-y-1.5 text-[14px] leading-relaxed text-muted-foreground">
           <p><span class="font-bold text-foreground">触发时间：</span>后台把订单状态改为“已完成”后自动入账。</p>
           <p><span class="font-bold text-foreground">计算口径：</span>积分 = USD 商品成交金额 × 当前比例，向下取整。</p>
           <p><span class="font-bold text-foreground">币种基准：</span>积分规则只以 USD 为基准。</p>
@@ -130,7 +130,7 @@ const ProgramSection = defineComponent({
  return () => h('section', { class: 'grid w-full max-w-none gap-5 rounded-2xl border bg-card/75 p-4 shadow-sm lg:grid-cols-[190px_minmax(0,1fr)]'}, [
       h('div', {}, [
  h('h4', { class: 'text-sm font-black tracking-tighter uppercase text-foreground'}, sectionProps.title),
- sectionProps.description ? h('p', { class: 'mt-1 text-[10px] font-bold leading-relaxed text-muted-foreground'}, sectionProps.description) : null,
+ sectionProps.description ? h('p', { class: 'mt-1 text-[14px] font-bold leading-relaxed text-muted-foreground'}, sectionProps.description) : null,
       ]),
  h('div', { class: 'min-w-0'}, slots.default?.()),
     ])

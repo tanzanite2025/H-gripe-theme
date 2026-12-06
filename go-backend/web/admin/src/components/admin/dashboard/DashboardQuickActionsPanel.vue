@@ -2,14 +2,14 @@
   <Card class="min-w-0 gap-0 py-0 shadow-none rounded-[24px] border-dashed border-border/80">
     <CardHeader class="relative z-10 border-b border-dashed border-border/70 py-3.5">
       <CardTitle class="text-sm font-black tracking-tighter uppercase">快速操作</CardTitle>
-      <CardDescription class="text-[9px] font-black uppercase tracking-widest opacity-60">常用管理入口</CardDescription>
+      <CardDescription class="text-[14px] font-black uppercase tracking-widest opacity-60">常用管理入口</CardDescription>
     </CardHeader>
     <CardContent class="relative z-10 grid grid-cols-1 gap-1.5 p-3 sm:grid-cols-2 xl:grid-cols-1">
       <Button
         v-for="action in actions"
         :key="action.path"
         variant="ghost"
-        class="h-9 w-full justify-start gap-2.5 px-3 rounded-full hover:bg-primary/10 transition-all font-bold text-xs"
+        class="h-9 w-full justify-start gap-2.5 px-3 rounded-full hover:bg-primary/10 transition-all font-bold text-[14px]"
         @click="emit('navigate', action.path)"
       >
         <span class="flex size-6 shrink-0 items-center justify-center rounded-full" :class="metricToneClass(action.tone)">

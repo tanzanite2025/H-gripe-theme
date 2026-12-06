@@ -3,48 +3,48 @@
     <div v-if="selected" class="space-y-5">
       <div class="flex items-start justify-between gap-3">
         <div class="min-w-0">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             FEEDBACK #{{ selected.id }}
           </p>
           <h2 class="mt-1 truncate text-base font-black">{{ displayPageTitle(selected) }}</h2>
-          <p class="mt-1 truncate font-mono text-[11px] text-muted-foreground">{{ displayPagePath(selected) }}</p>
+          <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ displayPagePath(selected) }}</p>
         </div>
         <Badge :variant="pageFeedbackStatusBadgeVariant(selected.status)">
           {{ pageFeedbackStatusLabel(selected.status) }}
         </Badge>
       </div>
 
-      <div class="grid grid-cols-2 gap-2 text-xs">
+      <div class="grid grid-cols-2 gap-2 text-[14px]">
         <div class="rounded-xl bg-muted/40 p-3">
           <p class="font-black uppercase text-muted-foreground">线程</p>
           <p class="mt-1 truncate font-mono">{{ selected.thread_key }}</p>
-          <p class="mt-1 text-[10px] text-muted-foreground">{{ selected.locale || '-' }}</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">{{ selected.locale || '-' }}</p>
         </div>
         <div class="rounded-xl bg-muted/40 p-3">
           <p class="font-black uppercase text-muted-foreground">用户</p>
           <p class="mt-1 truncate">{{ selected.name || '未填写姓名' }}</p>
-          <p class="truncate text-[10px] text-muted-foreground">{{ selected.email || `用户 #${selected.user_id}` }}</p>
-          <p class="truncate font-mono text-[10px] text-muted-foreground/80">
+          <p class="truncate text-[14px] text-muted-foreground">{{ selected.email || `用户 #${selected.user_id}` }}</p>
+          <p class="truncate font-mono text-[14px] text-muted-foreground/80">
             来源 {{ displaySourceHashPreview(selected.source_hash_preview) }}
           </p>
         </div>
       </div>
 
       <div class="space-y-2">
-        <p class="text-xs font-semibold">用户留言</p>
+        <p class="text-[14px] font-semibold">用户留言</p>
         <div class="rounded-xl border border-dashed border-border/80 bg-muted/20 p-3 text-sm leading-6 whitespace-pre-wrap">
           {{ selected.content }}
         </div>
       </div>
 
-      <div class="border-y border-dashed py-3 text-xs text-muted-foreground">
+      <div class="border-y border-dashed py-3 text-[14px] text-muted-foreground">
         <p>提交：{{ formatPageFeedbackDate(selected.created_at) }}</p>
         <p v-if="selected.reviewed_at">处理：{{ formatPageFeedbackDate(selected.reviewed_at) }}</p>
         <p v-if="selected.replied_at">回复：{{ formatPageFeedbackDate(selected.replied_at) }}</p>
       </div>
 
       <div class="space-y-2">
-        <label for="feedback-reply-content" class="text-xs font-semibold">公开回复</label>
+        <label for="feedback-reply-content" class="text-[14px] font-semibold">公开回复</label>
         <Textarea
           id="feedback-reply-content"
           v-model="replyContent"
@@ -56,7 +56,7 @@
       </div>
 
       <div class="space-y-2">
-        <label class="text-xs font-semibold">处理状态</label>
+        <label class="text-[14px] font-semibold">处理状态</label>
         <select v-model="nextStatus" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm" :disabled="!canEdit">
           <option value="pending">待处理</option>
           <option value="approved">已发布</option>
@@ -99,7 +99,7 @@
         </Button>
       </div>
 
-      <div v-else class="rounded-xl border border-dashed border-border/80 bg-muted/20 p-3 text-xs text-muted-foreground">
+      <div v-else class="rounded-xl border border-dashed border-border/80 bg-muted/20 p-3 text-[14px] text-muted-foreground">
         当前账号只有查看权限，需要 content:edit 才能回复或处理留言。
       </div>
     </div>

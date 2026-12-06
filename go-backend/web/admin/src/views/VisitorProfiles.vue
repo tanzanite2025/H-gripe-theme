@@ -59,7 +59,7 @@
         <AdminFilterPanel class="shrink-0">
           <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(260px,1fr)_140px_140px_140px_auto]" @submit.prevent="applyRiskFilters">
             <label class="block space-y-1 md:col-span-2 xl:col-span-1">
-              <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
               <div class="relative">
                 <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
                 <Input v-model="riskFilters.search" class="h-9 pl-9" placeholder="IP hash、UA hash、国家、ID" />
@@ -70,18 +70,18 @@
             <AdminFilterSelect v-model="riskFilters.dayRange" label="RANGE / 时间" :options="riskDayOptions" />
 
             <label class="block space-y-1">
-              <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">MIN SCORE / 最低分</span>
+              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">MIN SCORE / 最低分</span>
               <Input v-model="riskFilters.minRiskScore" class="h-9 font-mono" inputmode="numeric" placeholder="0" />
             </label>
 
             <label class="block space-y-1">
-              <span class="block select-none text-[10px] font-black uppercase tracking-widest text-transparent">ACTION</span>
+              <span class="block select-none text-[14px] font-black uppercase tracking-widest text-transparent">ACTION</span>
               <div class="flex items-center gap-2">
-                <Button type="submit" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" :disabled="riskLoading">
+                <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="riskLoading">
                   <Search class="size-3.5" />
                   查询
                 </Button>
-                <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" @click="resetRiskFilters">
+                <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetRiskFilters">
                   <RotateCcw class="size-3.5" />
                   重置
                 </Button>

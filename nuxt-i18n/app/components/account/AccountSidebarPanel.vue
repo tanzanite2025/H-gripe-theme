@@ -267,7 +267,7 @@ watch(
 .account-sidebar__hero p:last-child {
   margin: 0.45rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 

@@ -38,7 +38,7 @@
               </CardTitle>
               <CardDescription>{{ t('imageVectorizer.workspaceDescription') }}</CardDescription>
             </div>
-            <span class="shrink-0 font-mono text-[10px] font-black tracking-wider text-muted-foreground">
+            <span class="shrink-0 font-mono text-[14px] font-black tracking-wider text-muted-foreground">
               PNG / JPG / JPEG / WEBP
             </span>
           </div>
@@ -49,10 +49,10 @@
             <section class="min-w-0">
               <div class="mb-2 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-black uppercase tracking-wider">{{ t('imageVectorizer.sourceTitle') }}</p>
-                  <p class="mt-1 text-[10px] font-bold text-muted-foreground">{{ t('imageVectorizer.sourceDescription') }}</p>
+                  <p class="text-[14px] font-black uppercase tracking-wider">{{ t('imageVectorizer.sourceTitle') }}</p>
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">{{ t('imageVectorizer.sourceDescription') }}</p>
                 </div>
-                <span v-if="sourceFile" class="shrink-0 rounded-full bg-muted px-2 py-1 font-mono text-[10px] font-black text-muted-foreground">
+                <span v-if="sourceFile" class="shrink-0 rounded-full bg-muted px-2 py-1 font-mono text-[14px] font-black text-muted-foreground">
                   {{ formatBytes(sourceFile.size) }}
                 </span>
               </div>
@@ -91,8 +91,8 @@
                     />
                   </div>
                   <div class="min-w-0 max-w-full text-center">
-                    <p class="truncate text-xs font-black">{{ sourceFile?.name }}</p>
-                    <p v-if="sourceWidth && sourceHeight" class="mt-1 font-mono text-[10px] font-bold text-muted-foreground">
+                    <p class="truncate text-[14px] font-black">{{ sourceFile?.name }}</p>
+                    <p v-if="sourceWidth && sourceHeight" class="mt-1 font-mono text-[14px] font-bold text-muted-foreground">
                       {{ t('imageVectorizer.dimensions', { width: sourceWidth, height: sourceHeight }) }}
                     </p>
                   </div>
@@ -103,7 +103,7 @@
                     <ImagePlus class="size-6" />
                   </span>
                   <p class="text-sm font-black">{{ t('imageVectorizer.selectFile') }}</p>
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('imageVectorizer.dropHint') }}</p>
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('imageVectorizer.dropHint') }}</p>
                 </div>
               </div>
             </section>
@@ -111,12 +111,12 @@
             <section class="min-w-0">
               <div class="mb-2 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-black uppercase tracking-wider">{{ t('imageVectorizer.outputTitle') }}</p>
-                  <p class="mt-1 text-[10px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputDescription') }}</p>
+                  <p class="text-[14px] font-black uppercase tracking-wider">{{ t('imageVectorizer.outputTitle') }}</p>
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputDescription') }}</p>
                 </div>
                 <span
                   v-if="svgText"
-                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[10px] font-black text-emerald-700"
+                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[14px] font-black text-emerald-700"
                 >
                   {{ t('imageVectorizer.ready') }}
                 </span>
@@ -136,19 +136,19 @@
                 >
                   <div class="flex flex-col items-center justify-center gap-3 px-5 text-center text-primary">
                     <LoaderCircle class="size-7 animate-spin" />
-                    <p class="text-xs font-black">{{ t('imageVectorizer.processing') }}</p>
+                    <p class="text-[14px] font-black">{{ t('imageVectorizer.processing') }}</p>
                   </div>
                 </div>
                 <div v-if="!svgPreviewUrl" class="flex flex-col items-center justify-center gap-3 px-5 text-center text-muted-foreground">
                   <LoaderCircle v-if="converting" class="size-7 animate-spin text-primary" />
                   <WandSparkles v-else class="size-7 opacity-50" />
-                  <p class="text-xs font-black">
+                  <p class="text-[14px] font-black">
                     {{ converting ? t('imageVectorizer.processing') : t('imageVectorizer.waiting') }}
                   </p>
                 </div>
               </div>
 
-              <div v-if="svgText" class="mt-3 flex flex-wrap items-center gap-2 text-[10px] font-mono font-bold text-muted-foreground">
+              <div v-if="svgText" class="mt-3 flex flex-wrap items-center gap-2 text-[14px] font-mono font-bold text-muted-foreground">
                 <span>{{ t('imageVectorizer.dimensions', { width: outputWidth, height: outputHeight }) }}</span>
                 <span aria-hidden="true">·</span>
                 <span>{{ formatBytes(outputBytes) }}</span>
@@ -156,7 +156,7 @@
             </section>
           </div>
 
-          <div v-if="errorMessage" class="flex items-start gap-2 border border-rose-500/25 bg-rose-500/5 px-3 py-2.5 text-xs font-bold text-rose-700">
+          <div v-if="errorMessage" class="flex items-start gap-2 border border-rose-500/25 bg-rose-500/5 px-3 py-2.5 text-[14px] font-bold text-rose-700">
             <TriangleAlert class="mt-0.5 size-4 shrink-0" />
             <span>{{ errorMessage }}</span>
           </div>
@@ -172,17 +172,17 @@
         <CardContent class="p-4">
           <form class="space-y-5" @submit.prevent="convertCurrent">
             <div class="grid gap-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider">{{ t('imageVectorizer.traceMode') }}</span>
+              <span class="text-[14px] font-black uppercase tracking-wider">{{ t('imageVectorizer.traceMode') }}</span>
               <RadioGroup v-model="traceMode" class="grid grid-cols-3 gap-2">
-                <label class="flex h-9 cursor-pointer items-center justify-center rounded-md border border-border/80 px-3 text-[10px] font-black uppercase tracking-wider text-muted-foreground transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-accent has-data-[state=checked]:text-foreground">
+                <label class="flex h-9 cursor-pointer items-center justify-center rounded-md border border-border/80 px-3 text-[14px] font-black uppercase tracking-wider text-muted-foreground transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-accent has-data-[state=checked]:text-foreground">
                   <RadioGroupItem class="sr-only" value="professional" />
                   {{ t('imageVectorizer.traceModeProfessional') }}
                 </label>
-                <label class="flex h-9 cursor-pointer items-center justify-center rounded-md border border-border/80 px-3 text-[10px] font-black uppercase tracking-wider text-muted-foreground transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-accent has-data-[state=checked]:text-foreground">
+                <label class="flex h-9 cursor-pointer items-center justify-center rounded-md border border-border/80 px-3 text-[14px] font-black uppercase tracking-wider text-muted-foreground transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-accent has-data-[state=checked]:text-foreground">
                   <RadioGroupItem class="sr-only" value="balanced" />
                   {{ t('imageVectorizer.traceModeBalanced') }}
                 </label>
-                <label class="flex h-9 cursor-pointer items-center justify-center rounded-md border border-border/80 px-3 text-[10px] font-black uppercase tracking-wider text-muted-foreground transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-accent has-data-[state=checked]:text-foreground">
+                <label class="flex h-9 cursor-pointer items-center justify-center rounded-md border border-border/80 px-3 text-[14px] font-black uppercase tracking-wider text-muted-foreground transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-accent has-data-[state=checked]:text-foreground">
                   <RadioGroupItem class="sr-only" value="photo" />
                   {{ t('imageVectorizer.traceModePhoto') }}
                 </label>
@@ -190,7 +190,7 @@
             </div>
 
             <label class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageVectorizer.colors') }}</span>
                 <output class="font-mono text-primary">{{ settings.numberofcolors }}</output>
               </span>
@@ -205,11 +205,11 @@
                 />
                 <Input v-model.number="settings.numberofcolors" type="number" min="2" max="64" step="1" class="text-right" />
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.colorsHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.colorsHelp') }}</span>
             </label>
 
             <label class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageVectorizer.linePrecision') }}</span>
                 <output class="font-mono text-primary">{{ settings.ltres }}</output>
               </span>
@@ -224,11 +224,11 @@
                 />
                 <Input v-model.number="settings.ltres" type="number" min="0.1" max="10" step="0.05" class="text-right" />
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.linePrecisionHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.linePrecisionHelp') }}</span>
             </label>
 
             <label class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageVectorizer.curvePrecision') }}</span>
                 <output class="font-mono text-primary">{{ settings.qtres }}</output>
               </span>
@@ -243,11 +243,11 @@
                 />
                 <Input v-model.number="settings.qtres" type="number" min="0.1" max="10" step="0.05" class="text-right" />
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.curvePrecisionHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.curvePrecisionHelp') }}</span>
             </label>
 
             <label class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageVectorizer.noiseFilter') }}</span>
                 <output class="font-mono text-primary">{{ settings.pathomit }}</output>
               </span>
@@ -262,11 +262,11 @@
                 />
                 <Input v-model.number="settings.pathomit" type="number" min="0" max="32" step="1" class="text-right" />
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.noiseFilterHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.noiseFilterHelp') }}</span>
             </label>
 
             <label class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageVectorizer.blurRadius') }}</span>
                 <output class="font-mono text-primary">{{ settings.blurradius }}</output>
               </span>
@@ -281,11 +281,11 @@
                 />
                 <Input v-model.number="settings.blurradius" type="number" min="0" max="5" step="1" class="text-right" />
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.blurRadiusHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.blurRadiusHelp') }}</span>
             </label>
 
             <label class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageVectorizer.maxDimension') }}</span>
                 <output class="font-mono text-primary">{{ settings.maxDimension }} px</output>
               </span>
@@ -300,28 +300,28 @@
                 />
                 <Input v-model.number="settings.maxDimension" type="number" min="256" max="4096" step="64" class="text-right" />
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.maxDimensionHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.maxDimensionHelp') }}</span>
             </label>
 
             <div class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageVectorizer.outputSize') }}</span>
                 <output class="font-mono text-primary">{{ settings.outputWidth }} × {{ settings.outputHeight }} px</output>
               </span>
               <div class="grid grid-cols-2 gap-2">
                 <label class="grid gap-1">
-                  <span class="text-[10px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputWidth') }}</span>
+                  <span class="text-[14px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputWidth') }}</span>
                   <Input v-model.number="settings.outputWidth" type="number" min="1" max="8192" step="1" class="text-right" />
                 </label>
                 <label class="grid gap-1">
-                  <span class="text-[10px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputHeight') }}</span>
+                  <span class="text-[14px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputHeight') }}</span>
                   <Input v-model.number="settings.outputHeight" type="number" min="1" max="8192" step="1" class="text-right" />
                 </label>
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.outputSizeHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.outputSizeHelp') }}</span>
             </div>
 
-            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[10px] font-bold leading-4 text-emerald-800">
+            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[14px] font-bold leading-4 text-emerald-800">
               <ShieldCheck class="mt-0.5 size-4 shrink-0" />
               <span>{{ t('imageVectorizer.localOnly') }}</span>
             </div>

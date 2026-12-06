@@ -251,7 +251,7 @@ onBeforeUnmount(() => {
   color: var(--tz-text-secondary);
   padding: var(--tz-pill-button-padding-block) 0.8rem;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: var(--tz-pill-button-line-height);
   white-space: nowrap;
@@ -303,7 +303,7 @@ onBeforeUnmount(() => {
     color: var(--tz-text-primary);
     padding: 0.55rem 0.75rem;
     font: inherit;
-    font-size: 0.84rem;
+    font-size: 14px;
     font-weight: 700;
     text-align: left;
     cursor: pointer;
@@ -389,7 +389,7 @@ onBeforeUnmount(() => {
 .schwalbe-wheel-size-dialog__status {
   margin: 0 0 0.65rem;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .schwalbe-wheel-size-dialog__options {
@@ -411,7 +411,7 @@ onBeforeUnmount(() => {
   color: var(--tz-text-primary);
   padding: 0.55rem 0.75rem;
   font: inherit;
-  font-size: 0.84rem;
+  font-size: 14px;
   font-weight: 700;
   text-align: left;
   cursor: pointer;

@@ -158,7 +158,7 @@ const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDis
   justify-content: space-between;
   margin-top: 0.5rem;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .points-progress__meta strong {
@@ -211,7 +211,7 @@ const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDis
   justify-content: center;
   gap: 0.45rem;
   border-radius: 999px;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
   text-decoration: none;
   line-height: var(--tz-pill-button-line-height);

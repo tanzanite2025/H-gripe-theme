@@ -235,7 +235,7 @@ useHead(() => ({
 .workbench-page__eyebrow {
   margin: 0;
   color: var(--tz-text-muted);
-  font: 800 0.68rem/1.2 var(--tz-font-ui);
+  font: 800 14px/1.2 var(--tz-font-ui);
   letter-spacing: 0.12em;
 }
 
@@ -267,7 +267,7 @@ useHead(() => ({
   align-content: center;
   gap: 0.7rem;
   color: var(--tz-text-muted);
-  font-size: 0.82rem;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -287,7 +287,7 @@ useHead(() => ({
   border-radius: 999px;
   color: var(--tz-text-primary);
   background: var(--tz-surface-subtle);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: var(--tz-pill-button-line-height);
 }
@@ -312,7 +312,7 @@ useHead(() => ({
 .workbench-page__end {
   margin: 1.5rem 0 0;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   text-align: center;
 }
 

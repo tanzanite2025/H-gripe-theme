@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "हमारे बारे में",
+      "aboutPage": "कंपनी परिचय",
       "ourStory": "हमारी कहानी",
       "globalPartners": "वैश्विक साझेदार",
       "oemOdm": "OEM और ODM निर्माण",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "उपकरण",
+    "overviewLabel": "उपकरणों का अवलोकन",
     "eyebrow": "साइकिल के पुर्जों का चयन",
     "description": "पुर्जों के विनिर्देश खोजें, छाँटें और तुलना करें। हर उपकरण में परिणाम समझने के लिए ज़रूरी जानकारी शामिल है।",
     "openTool": "उपकरण खोलें",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "मुझे नहीं पता"
     },
     "support": {
       "title": "Need help choosing?",

@@ -94,7 +94,7 @@ const tabLabel = computed(() => props.label || t('layout.navigation'))
   border-radius: 0.95rem;
   padding: 0.55rem 1.1rem;
   color: #64748b;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 850;
   line-height: 1.1;
   text-decoration: none;

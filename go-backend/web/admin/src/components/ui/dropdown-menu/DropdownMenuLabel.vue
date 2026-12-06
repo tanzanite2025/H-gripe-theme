@@ -16,7 +16,7 @@ const forwardedProps = useForwardProps(delegatedProps)
     data-slot="dropdown-menu-label"
     :data-inset="inset ? '' : undefined"
     v-bind="forwardedProps"
-    :class="cn('text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 px-2 py-1 data-inset:pl-7', props.class)"
+    :class="cn('text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 px-2 py-1 data-inset:pl-7', props.class)"
   >
     <slot />
   </DropdownMenuLabel>

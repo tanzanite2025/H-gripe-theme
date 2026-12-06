@@ -2,7 +2,7 @@
   <section class="w-full max-w-none space-y-3">
     <div class="max-w-3xl">
       <h2 class="text-sm font-black uppercase text-foreground">退款取消政策内容</h2>
-      <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">前台 Refund &amp; Cancellation Policy 页面使用这份内容。</p>
+      <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">前台 Refund &amp; Cancellation Policy 页面使用这份内容。</p>
     </div>
     <div class="space-y-5">
       <div class="space-y-3 border-b border-dashed border-border pb-4">
@@ -14,7 +14,7 @@
           aria-label="退款取消政策编辑语言"
           @update:model-value="emit('locale-change', $event)"
         />
-        <div class="text-xs text-muted-foreground">
+        <div class="text-[14px] text-muted-foreground">
           <span v-if="fallback">当前语言尚未单独配置，正在编辑英文默认内容的副本。</span>
           <span v-else>当前语言已配置独立内容。</span>
         </div>
@@ -36,7 +36,7 @@
         <div class="flex items-center justify-between gap-3">
           <div>
             <h3 class="text-sm font-black">政策段落</h3>
-            <p class="mt-1 text-xs text-muted-foreground">每段可以有正文、要点和一张说明图片。</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">每段可以有正文、要点和一张说明图片。</p>
             <UploadSpecHint code="refund_cancellation_image" />
           </div>
           <Button v-if="canEdit" type="button" variant="outline" size="sm" :disabled="saving" @click="addSection">
@@ -56,7 +56,7 @@
         >
           <div class="flex items-start justify-between gap-3">
             <div>
-              <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">Section {{ index + 1 }}</span>
+              <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">Section {{ index + 1 }}</span>
               <h4 class="mt-1 text-sm font-black">{{ section.title || '未命名段落' }}</h4>
             </div>
             <div class="flex items-center gap-1">

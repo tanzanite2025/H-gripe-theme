@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
 import {
+  createWheelsetLacingTopologySelectOptions,
+  normalizeWheelsetLacingTopologyCatalogResponse,
+} from '../app/utils/wheelsetLacingTopologyCatalog.ts'
+import {
   getSupportedWheelsetLacingCrossCounts,
   type WheelsetLacingTopologySelection,
 } from '../app/utils/wheelsetLacingSelectionContract.ts'
@@ -149,6 +153,69 @@ assert.throws(
     },
   ),
   /unsupported display geometry layout/,
+)
+
+const createWheelsetLacingCatalogTestEntry = (topologyId: string, spokeHeadStyle: 'j_bend' | 'straight_pull') => {
+  const hubHolesPerSide = spokeHeadStyle === 'straight_pull' ? 8 : 16
+  return {
+    topology_id: topologyId,
+    selection: '32',
+    hole_count: 32,
+    cross: 2,
+    distribution: 'symmetric_1to1',
+    display_layout: 'symmetric_1to1',
+    spoke_head_style: spokeHeadStyle,
+    hub_holes_a: Array.from({ length: hubHolesPerSide }, (_, id) => ({ id, side: 'A' })),
+    hub_holes_b: Array.from({ length: hubHolesPerSide }, (_, id) => ({ id, side: 'B' })),
+  }
+}
+
+const normalizedTopologyCatalog = normalizeWheelsetLacingTopologyCatalogResponse({
+  data: {
+    topologies: [
+      createWheelsetLacingCatalogTestEntry('32h-symmetric-1to1-2x', 'j_bend'),
+      createWheelsetLacingCatalogTestEntry('32h-symmetric-1to1-2x-straight-pull', 'straight_pull'),
+    ],
+  },
+})
+assert.deepEqual(normalizedTopologyCatalog.map(topology => topology.spokeHeadStyle), ['j_bend', 'straight_pull'])
+const normalizedTopologyCatalogSelectOptions = createWheelsetLacingTopologySelectOptions(normalizedTopologyCatalog)
+assert.deepEqual(
+  normalizedTopologyCatalogSelectOptions.map(option => option.value),
+  ['32h-symmetric-1to1-2x', '32h-symmetric-1to1-2x-straight-pull'],
+)
+assert.deepEqual(
+  normalizedTopologyCatalogSelectOptions.map(option => option.label),
+  ['32H · 1:1 · 2X', '32H · 1:1 · 2X'],
+)
+const normalizedG3TopologyCatalog = normalizeWheelsetLacingTopologyCatalogResponse({
+  data: {
+    topologies: [{
+      topology_id: '21h-g3-2to1',
+      selection: '21_g3',
+      hole_count: 21,
+      cross: 2,
+      distribution: 'g3_2to1',
+      display_layout: 'g3_21h_triplet_2to1',
+      spoke_head_style: 'straight_pull',
+      hub_holes_a: Array.from({ length: 7 }, (_, id) => ({ id, side: 'A' })),
+      hub_holes_b: Array.from({ length: 7 }, (_, id) => ({ id, side: 'B' })),
+    }],
+  },
+})
+assert.equal(normalizedG3TopologyCatalog[0]?.sideACount, 7)
+assert.equal(normalizedG3TopologyCatalog[0]?.sideBCount, 7)
+
+const unsupportedSpokeHeadStyleCatalog = {
+  data: {
+    topologies: [
+      { ...createWheelsetLacingCatalogTestEntry('32h-invalid-head-style', 'j_bend'), spoke_head_style: 'unknown' },
+    ],
+  },
+}
+assert.throws(
+  () => normalizeWheelsetLacingTopologyCatalogResponse(unsupportedSpokeHeadStyleCatalog),
+  /spoke_head_style/,
 )
 
 console.log('wheelset lacing selection contract tests passed')

@@ -2,7 +2,7 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedOrders.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium">已选择 {{ selectedOrders.length }} 个订单</span>
+        <span class="text-[14px] font-medium">已选择 {{ selectedOrders.length }} 个订单</span>
         <div class="flex flex-wrap gap-2">
           <Button v-if="canEdit" size="sm" @click="emit('batch-status', 'completed')">
             <CircleCheck class="size-3.5" />
@@ -41,7 +41,7 @@
         <TableEmpty v-if="orders.length === 0" :colspan="10">
           <div class="flex flex-col items-center text-muted-foreground">
             <ShoppingBag class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无订单</span>
+            <span class="text-[14px]">暂无订单</span>
           </div>
         </TableEmpty>
 
@@ -53,9 +53,9 @@
               @update:model-value="emit('toggle-order', order, $event)"
             />
           </TableCell>
-          <TableCell class="font-mono text-[10px] font-bold text-muted-foreground">{{ order.id }}</TableCell>
-          <TableCell class="font-mono text-xs font-bold">{{ order.order_number }}</TableCell>
-          <TableCell class="font-bold text-xs">{{ shippingName(order.shipping_address) }}</TableCell>
+          <TableCell class="font-mono text-[14px] font-bold text-muted-foreground">{{ order.id }}</TableCell>
+          <TableCell class="font-mono text-[14px] font-bold">{{ order.order_number }}</TableCell>
+          <TableCell class="font-bold text-[14px]">{{ shippingName(order.shipping_address) }}</TableCell>
           <TableCell>
             <AdminStatusBadge :tone="orderStatusTone(order.status)">{{ orderStatusName(order.status) }}</AdminStatusBadge>
           </TableCell>
@@ -65,8 +65,8 @@
           <TableCell>
             <AdminStatusBadge :tone="shippingStatusTone(order.shipping_status)">{{ shippingStatusName(order.shipping_status) }}</AdminStatusBadge>
           </TableCell>
-          <TableCell class="text-right font-mono text-xs font-bold tabular-nums">¥{{ formatMoney(order.total_amount) }}</TableCell>
-          <TableCell class="font-mono text-[10px] text-muted-foreground/80">{{ formatDate(order.created_at) }}</TableCell>
+          <TableCell class="text-right font-mono text-[14px] font-bold tabular-nums">¥{{ formatMoney(order.total_amount) }}</TableCell>
+          <TableCell class="font-mono text-[14px] text-muted-foreground/80">{{ formatDate(order.created_at) }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>

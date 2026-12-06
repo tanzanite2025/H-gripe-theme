@@ -2,7 +2,7 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedSubscriptions.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium">已选择 {{ selectedSubscriptions.length }} 个订阅</span>
+        <span class="text-[14px] font-medium">已选择 {{ selectedSubscriptions.length }} 个订阅</span>
         <Button
           v-if="canDelete"
           variant="destructive"
@@ -40,7 +40,7 @@
         <TableEmpty v-if="subscriptions.length === 0" :colspan="10">
           <div class="flex flex-col items-center text-muted-foreground">
             <MailOpen class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无订阅</span>
+            <span class="text-[14px]">暂无订阅</span>
           </div>
         </TableEmpty>
 
@@ -52,7 +52,7 @@
               @update:model-value="emit('toggle-subscription', subscription, $event)"
             />
           </TableCell>
- <TableCell class="font-mono text-xs text-muted-foreground">{{ subscription.id || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px] text-muted-foreground">{{ subscription.id || '-'}}</TableCell>
           <TableCell>
             <a :href="`mailto:${subscription.email}`" class="font-medium hover:text-primary hover:underline">
               {{ subscription.email }}
@@ -63,9 +63,9 @@
           </TableCell>
           <TableCell>{{ localeName(subscription.locale) }}</TableCell>
           <TableCell>{{ sourceName(subscription.source) }}</TableCell>
- <TableCell class="max-w-44 truncate text-xs text-muted-foreground">{{ subscription.tags || '-'}}</TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(subscription.subscribed_at) }}</TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(subscription.unsubscribed_at) }}</TableCell>
+ <TableCell class="max-w-44 truncate text-[14px] text-muted-foreground">{{ subscription.tags || '-'}}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(subscription.subscribed_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(subscription.unsubscribed_at) }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>

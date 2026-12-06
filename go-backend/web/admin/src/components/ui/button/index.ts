@@ -4,7 +4,7 @@ import { cva } from 'class-variance-authority'
 export { default as Button } from './Button.vue'
 
 export const buttonVariants = cva(
-  'focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-full border border-transparent bg-clip-padding text-xs font-black tracking-tight uppercase focus-visible:ring-3 aria-invalid:ring-3 active:scale-[0.98] [&_svg:not([class*=size-])]:size-3.5 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
+  'focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-full border border-transparent bg-clip-padding text-[14px] font-black tracking-tight uppercase focus-visible:ring-3 aria-invalid:ring-3 active:scale-[0.98] [&_svg:not([class*=size-])]:size-3.5 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -18,9 +18,9 @@ export const buttonVariants = cva(
       },
       size: {
         'default': 'h-8 gap-1.5 px-3 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2',
-        'xs': 'h-6 gap-1 px-2 text-[10px] font-black uppercase tracking-wider [&_svg:not([class*=size-])]:size-3',
-        'sm': 'h-7 gap-1 px-2.5 text-xs font-black uppercase tracking-wider [&_svg:not([class*=size-])]:size-3.5',
-        'lg': 'h-9 gap-1.5 px-4 text-xs font-black uppercase tracking-widest',
+        'xs': 'h-6 gap-1 px-2 text-[14px] font-black uppercase tracking-wider [&_svg:not([class*=size-])]:size-3',
+        'sm': 'h-7 gap-1 px-2.5 text-[14px] font-black uppercase tracking-wider [&_svg:not([class*=size-])]:size-3.5',
+        'lg': 'h-9 gap-1.5 px-4 text-[14px] font-black uppercase tracking-widest',
         'icon': 'size-8 rounded-full',
         'icon-xs': 'size-6 rounded-full [&_svg:not([class*=size-])]:size-3',
         'icon-sm': 'size-7 rounded-full',

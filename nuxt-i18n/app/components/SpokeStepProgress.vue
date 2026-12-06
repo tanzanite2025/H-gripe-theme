@@ -80,7 +80,7 @@ const { t } = useI18n()
   background: color-mix(in srgb, #0f172a 8%, transparent);
   color: #475569;
   font-family: var(--tz-font-ui);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1;
   cursor: default;

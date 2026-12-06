@@ -2,21 +2,25 @@
   "title": "OEM 与 ODM",
   "hero": {
     "title": "全球 OEM 与 ODM 解决方案",
-    "description": "助力您的品牌成长。我们依托先进的自动化制造技术，将您的产品构想转化为世界级碳纤维轮组。"
+    "description": "面向自行车品牌提供 OEM 代工与 ODM 开发，涵盖轮圈与轮组需求、模具及设计对接、样品验证和量产规划。"
+  },
+  "navigation": {
+    "ariaLabel": "OEM 与 ODM 页面导航",
+    "allPartnershipOptions": "查看全部合作方式"
   },
   "services": {
     "oem": {
       "title": "OEM 制造",
-      "description": "您的品牌，我们负责制造。依托全自动化生产线，我们确保每个轮圈在批量生产中都符合 ISO/UCI 标准，并保持微米级的一致性。",
+      "description": "您的品牌，我们负责制造。依托全自动化生产线，我们确保每个轮圈在批量生产中都符合 ISO/UCI 标准，并保持稳定的一致性。",
       "features": {
-        "consistency": "微米级一致性",
+        "consistency": "批量生产的一致性",
         "capacity": "可扩展的生产能力",
         "confidentiality": "严格保密"
       }
     },
     "odm": {
       "title": "ODM 开发",
-      "description": "从构想到落地。我们的 20 多人研发团队提供全流程支持，包括 3D 建模、模具设计、铺层排程和空气动力学分析。",
+      "description": "从构想到落地，我们根据项目需求提供开发支持，包括 3D 建模、模具设计、铺层方案和空气动力学分析。",
       "features": {
         "modeling": "3D 建模与模具设计",
         "layup": "定制铺层方案",
@@ -37,6 +41,18 @@
     "quality": {
       "title": "严格质量控制",
       "description": "每个轮圈执行 100% 全检，标准高于 ISO 4210 要求。"
+    },
+    "layupAndMolding": {
+      "title": "碳纤维铺层与成型",
+      "description": "根据轮圈不同部位准备碳纤维铺层，并通过模具和热压工序成型。"
+    },
+    "inHouseEquipment": {
+      "title": "多数设备自主研发",
+      "description": "多数生产设备由团队自主研发，用于配合工厂的制造工序。"
+    },
+    "dedicatedResin": {
+      "title": "专用树脂研发",
+      "description": "针对碳纤维轮圈制造需求开展树脂研发。"
     }
   },
   "process": {
@@ -47,12 +63,41 @@
       "prototyping": "样品试制",
       "testing": "测试验证",
       "production": "批量生产"
+    },
+    "stepDescriptions": {
+      "consultation": "沟通产品目标、目标市场和预计采购数量范围。",
+      "engineering": "评估图纸、产品参考和技术要求，确认项目范围。",
+      "prototyping": "根据确认的设计和制造规格制作代表性样品。",
+      "testing": "评估样品与测试结果，并记录需要调整的设计内容。",
+      "production": "量产前确认最终规格、订单范围和生产计划。"
+    }
+  },
+  "projectPreparation": {
+    "title": "首次沟通前可准备的信息",
+    "description": "这些信息有助于我们了解项目，并判断适合的 OEM 或 ODM 合作路径。",
+    "items": {
+      "product": {
+        "title": "产品与配置",
+        "description": "产品类型、轮圈框高、轮组配置或花鼓需求。"
+      },
+      "designReferences": {
+        "title": "设计参考",
+        "description": "现有图纸、品牌标识与表面处理参考、样品或参考产品。"
+      },
+      "orderScope": {
+        "title": "开发和订单范围",
+        "description": "是否需要设计支持、打样或量产，以及预计采购数量。"
+      },
+      "marketRequirements": {
+        "title": "目标市场与要求",
+        "description": "目标市场及适用的产品标准或测试要求。"
+      }
     }
   },
   "cta": {
     "title": "准备好打造您的品牌了吗？",
-    "description": "联系我们的工程团队，讨论您的项目需求。",
-    "button": "启动项目"
+    "description": "提交项目需求，与团队沟通 OEM 代工或 ODM 开发的下一步安排。",
+    "button": "洽谈 OEM / ODM 项目"
   },
   "feedbackTitle": "分享您对 OEM/ODM 服务的反馈"
 }

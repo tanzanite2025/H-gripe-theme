@@ -46,7 +46,7 @@
           <div class="grid gap-4 md:grid-cols-2">
             <div class="rounded-lg border bg-background p-4">
               <p
-                class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60"
+                class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60"
               >
                 Provider
               </p>
@@ -56,7 +56,7 @@
             </div>
             <div class="rounded-lg border bg-background p-4">
               <p
-                class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60"
+                class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60"
               >
                 Status
               </p>

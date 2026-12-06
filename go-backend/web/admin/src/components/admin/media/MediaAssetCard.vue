@@ -16,19 +16,19 @@
 
     <div class="flex min-w-0 flex-1 flex-col gap-2 p-2.5">
       <div class="min-w-0">
-        <p class="mb-1 text-xs font-bold">{{ mediaAssetLibraryOwnershipLabel(asset) }}</p>
+        <p class="mb-1 text-[14px] font-bold">{{ mediaAssetLibraryOwnershipLabel(asset) }}</p>
         <div class="flex items-center gap-1.5">
           <Badge :variant="asset.status === 'active' ? 'default' : 'secondary'">{{ statusLabel(asset.status) }}</Badge>
           <Badge variant="outline">{{ mediaTypeLabel(asset.media_type) }}</Badge>
         </div>
         <h2 class="mt-1 truncate text-sm font-black">{{ assetTitle(asset) }}</h2>
-        <p class="mt-0.5 truncate text-[10px] text-muted-foreground">{{ mediaAssetUploadOriginLabel(asset.upload_origin) }}</p>
-        <p v-if="asset.classification_method === 'manual_reviewed'" class="mt-0.5 text-[10px] text-muted-foreground">归属已人工整理</p>
-        <p v-if="asset.requires_conversation_access" class="mt-1 text-[10px] text-muted-foreground">请在对应会话中查看附件</p>
-        <p v-if="asset.business_draft_upload_expires_at" class="mt-1 text-[10px] text-amber-700">尚未保存到业务，上传后 24 小时可回收；请及时保存</p>
+        <p class="mt-0.5 truncate text-[14px] text-muted-foreground">{{ mediaAssetUploadOriginLabel(asset.upload_origin) }}</p>
+        <p v-if="asset.classification_method === 'manual_reviewed'" class="mt-0.5 text-[14px] text-muted-foreground">归属已人工整理</p>
+        <p v-if="asset.requires_conversation_access" class="mt-1 text-[14px] text-muted-foreground">请在对应会话中查看附件</p>
+        <p v-if="asset.business_draft_upload_expires_at" class="mt-1 text-[14px] text-amber-700">尚未保存到业务，上传后 24 小时可回收；请及时保存</p>
       </div>
 
-      <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-muted-foreground">
+      <div class="grid grid-cols-3 gap-1 text-[14px] font-bold text-muted-foreground">
         <span>{{ formatMediaDimensions(asset.width, asset.height) }}</span>
         <span class="text-right">{{ formatMediaSize(asset.size) }}</span>
         <span class="text-right">{{ formatMediaDate(typeof asset.created_at === 'string' || typeof asset.created_at === 'number' ? asset.created_at : null) }}</span>

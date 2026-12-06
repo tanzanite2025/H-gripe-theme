@@ -344,7 +344,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 .home-faq .nav-pill-item {
   flex: 0 0 auto;
   padding: var(--tz-pill-button-padding-block) 0.85rem;
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .home-faq__question {
@@ -458,7 +458,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   gap: 0.5rem;
   padding: var(--tz-pill-button-padding-block) 1.5rem;
   border-radius: 9999px;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   color: #ffffff;
   background: var(--tz-action-primary);
@@ -559,7 +559,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   .home-faq__sidebar-label {
     padding: 0.25rem 0.75rem 0.35rem;
     color: var(--tz-text-muted);
-    font-size: 0.68rem;
+    font-size: 14px;
     font-weight: 900;
     line-height: 1.2;
     text-transform: uppercase;
@@ -615,7 +615,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     background: transparent;
     color: var(--tz-text-secondary);
     text-align: left;
-    font-size: 0.86rem;
+    font-size: 14px;
     font-weight: 900;
     line-height: 1.25;
     text-transform: uppercase;
@@ -680,7 +680,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     padding-bottom: 0.55rem;
     border-bottom: 1px solid rgba(20, 32, 43, 0.12);
     color: var(--tz-text-secondary);
-    font-size: 0.86rem;
+    font-size: 14px;
     font-weight: 900;
     letter-spacing: 0.16em;
     text-transform: uppercase;

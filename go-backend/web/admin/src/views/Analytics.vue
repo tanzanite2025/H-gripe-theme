@@ -16,7 +16,7 @@
 
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="mb-4">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Tracking</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Tracking</p>
         <h2 class="mt-1 text-sm font-black">第三方统计标识</h2>
       </div>
 

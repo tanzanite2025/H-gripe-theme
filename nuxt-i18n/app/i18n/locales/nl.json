@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "Over ons",
+      "aboutPage": "Bedrijfsprofiel",
       "ourStory": "Ons verhaal",
       "globalPartners": "Internationale partners",
       "oemOdm": "OEM- en ODM-productie",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "Gereedschappen",
+    "overviewLabel": "Overzicht van gereedschappen",
     "eyebrow": "Selectie van fietsonderdelen",
     "description": "Zoek, filter en vergelijk onderdeelspecificaties. Elk gereedschap bevat uitleg om de resultaten te begrijpen.",
     "openTool": "Gereedschap openen",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Ik weet het niet"
     },
     "support": {
       "title": "Need help choosing?",

@@ -223,7 +223,7 @@ useTireGuidePageSearchAndSocialMetadata({
   border: 1px solid var(--tz-action-primary);
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   display: inline-flex;

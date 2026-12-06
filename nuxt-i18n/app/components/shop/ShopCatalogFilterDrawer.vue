@@ -233,7 +233,7 @@ watch(() => props.initialPanel, (panel) => {
   min-width: 0;
   align-items: center;
   gap: 9px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.08em;
   text-transform: uppercase;

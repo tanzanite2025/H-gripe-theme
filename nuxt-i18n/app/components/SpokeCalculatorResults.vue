@@ -1,6 +1,6 @@
 <template>
   <section class="spoke-calculator__results-shell">
-    <h2 class="text-xs font-semibold uppercase tracking-[0.18em] tz-text-secondary mb-2">
+    <h2 class="text-[14px] font-semibold uppercase tracking-[0.18em] tz-text-secondary mb-2">
       {{ t('resourcesSpokeCalculator.calculator.results.title') }}
     </h2>
 
@@ -11,7 +11,7 @@
     <div class="grid gap-3 md:grid-cols-2">
       <!-- Front Wheel Results -->
       <div class="space-y-2">
-        <div class="text-xs font-semibold tz-text-accent uppercase tracking-wide mb-1">
+        <div class="text-[14px] font-semibold tz-text-accent uppercase tracking-wide mb-1">
           {{ t('resourcesSpokeCalculator.calculator.frontWheel') }}
         </div>
         <div v-if="!frontResult || frontResult.distribution === 'symmetric_1to1'" class="grid gap-2 grid-cols-2">
@@ -24,7 +24,7 @@
             </div>
             <div class="flex items-baseline gap-1">
               <span class="text-xl font-semibold text-[var(--tz-site-accent)]">{{ frontLeftDisplay }}</span>
-              <span v-if="frontLeftDisplay !== '--'" class="text-xs tz-text-muted">
+              <span v-if="frontLeftDisplay !== '--'" class="text-[14px] tz-text-muted">
                 {{ t('resourcesSpokeCalculator.calculator.results.unit') }}
               </span>
             </div>
@@ -38,7 +38,7 @@
             </div>
             <div class="flex items-baseline gap-1">
               <span class="text-xl font-semibold text-[var(--tz-site-accent)]">{{ frontRightDisplay }}</span>
-              <span v-if="frontRightDisplay !== '--'" class="text-xs tz-text-muted">
+              <span v-if="frontRightDisplay !== '--'" class="text-[14px] tz-text-muted">
                 {{ t('resourcesSpokeCalculator.calculator.results.unit') }}
               </span>
             </div>
@@ -71,7 +71,7 @@
 
       <!-- Rear Wheel Results -->
       <div class="space-y-2">
-        <div class="text-xs font-semibold tz-text-accent uppercase tracking-wide mb-1">
+        <div class="text-[14px] font-semibold tz-text-accent uppercase tracking-wide mb-1">
           {{ t('resourcesSpokeCalculator.calculator.rearWheel') }}
         </div>
         <div v-if="!rearResult || rearResult.distribution === 'symmetric_1to1'" class="grid gap-2 grid-cols-2">
@@ -84,7 +84,7 @@
             </div>
             <div class="flex items-baseline gap-1">
               <span class="text-xl font-semibold text-[var(--tz-site-accent)]">{{ rearLeftDisplay }}</span>
-              <span v-if="rearLeftDisplay !== '--'" class="text-xs tz-text-muted">
+              <span v-if="rearLeftDisplay !== '--'" class="text-[14px] tz-text-muted">
                 {{ t('resourcesSpokeCalculator.calculator.results.unit') }}
               </span>
             </div>
@@ -98,7 +98,7 @@
             </div>
             <div class="flex items-baseline gap-1">
               <span class="text-xl font-semibold text-[var(--tz-site-accent)]">{{ rearRightDisplay }}</span>
-              <span v-if="rearRightDisplay !== '--'" class="text-xs tz-text-muted">
+              <span v-if="rearRightDisplay !== '--'" class="text-[14px] tz-text-muted">
                 {{ t('resourcesSpokeCalculator.calculator.results.unit') }}
               </span>
             </div>
@@ -261,12 +261,12 @@ const rearRightSourceLabel = computed(() => resultSourceLabel(props.rearResult?.
   background: var(--spoke-result-surface);
   padding: 0.5rem 0.6rem;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .spoke-calculator__topology-lengths-title {
   color: var(--tz-text-muted);
-  font-size: 0.65rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -291,7 +291,7 @@ const rearRightSourceLabel = computed(() => resultSourceLabel(props.rearResult?.
   border-radius: 999px;
   padding: 0.125rem 0.375rem;
   color: var(--tz-text-muted);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
 }
@@ -302,7 +302,7 @@ const rearRightSourceLabel = computed(() => resultSourceLabel(props.rearResult?.
   border-radius: 15px;
   background: var(--spoke-result-surface);
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 

@@ -16,7 +16,7 @@
           </div>
 
           <template v-else>
-            <div class="hidden grid-cols-[minmax(150px,0.6fr)_minmax(220px,1fr)_minmax(220px,1fr)] gap-2 px-3 text-xs font-medium text-muted-foreground md:grid">
+            <div class="hidden grid-cols-[minmax(150px,0.6fr)_minmax(220px,1fr)_minmax(220px,1fr)] gap-2 px-3 text-[14px] font-medium text-muted-foreground md:grid">
               <div>语言</div>
               <div>分类名称</div>
               <div>分类描述</div>
@@ -28,7 +28,7 @@
             >
               <div class="min-w-0">
                 <div class="truncate text-sm font-semibold">{{ languageLabel(translation.locale) }}</div>
-                <div class="font-mono text-[10px] text-muted-foreground">{{ translation.locale }}</div>
+                <div class="font-mono text-[14px] text-muted-foreground">{{ translation.locale }}</div>
               </div>
               <Input
                 v-model="translation.name"

@@ -235,7 +235,7 @@ onBeforeUnmount(() => {
 .fitment-catalog-lookup__eyebrow {
   margin: 0 0 0.25rem;
   color: var(--tz-action-primary);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -252,7 +252,7 @@ onBeforeUnmount(() => {
   max-width: 42rem;
   margin: 0.45rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.82rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -277,7 +277,7 @@ onBeforeUnmount(() => {
   background: transparent;
   cursor: pointer;
   font: inherit;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }

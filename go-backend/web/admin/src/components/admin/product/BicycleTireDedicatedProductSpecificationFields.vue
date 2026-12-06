@@ -16,13 +16,13 @@
           </SelectContent>
         </Select>
       </AdminFormField>
-      <p v-if="catalogLoading" class="mt-2 text-xs text-muted-foreground">正在读取 Schwalbe 型号目录。</p>
-      <p v-else-if="catalogError" class="mt-2 flex items-center gap-2 text-xs text-destructive">
+      <p v-if="catalogLoading" class="mt-2 text-[14px] text-muted-foreground">正在读取 Schwalbe 型号目录。</p>
+      <p v-else-if="catalogError" class="mt-2 flex items-center gap-2 text-[14px] text-destructive">
         {{ catalogError }}
         <Button type="button" variant="link" size="sm" class="h-auto p-0" @click="emit('retry-catalog')">重试</Button>
       </p>
-      <p v-else-if="catalogItems.length === 0" class="mt-2 text-xs text-muted-foreground">目录不可用时可以直接手工填写外胎规格。</p>
-      <p v-else class="mt-2 text-xs text-muted-foreground">选择目录型号会填入外胎规格和 EAN；各项仍可修改，缺失字段保持空白。</p>
+      <p v-else-if="catalogItems.length === 0" class="mt-2 text-[14px] text-muted-foreground">目录不可用时可以直接手工填写外胎规格。</p>
+      <p v-else class="mt-2 text-[14px] text-muted-foreground">选择目录型号会填入外胎规格和 EAN；各项仍可修改，缺失字段保持空白。</p>
     </div>
     <fieldset :disabled="locked" class="grid gap-4 md:grid-cols-3">
       <AdminFormField label="制造商型号"><Input v-model="specification.model_name" maxlength="180" /></AdminFormField>

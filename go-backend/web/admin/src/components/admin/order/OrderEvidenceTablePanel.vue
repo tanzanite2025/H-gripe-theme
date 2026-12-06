@@ -15,7 +15,7 @@
         <TableEmpty v-if="orders.length === 0" :colspan="6">
           <div class="flex flex-col items-center text-muted-foreground">
             <FileCheck2 class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无订单</span>
+            <span class="text-[14px]">暂无订单</span>
           </div>
         </TableEmpty>
 
@@ -27,13 +27,13 @@
           @click="$emit('select-order', order)"
         >
           <TableCell>
-            <span class="block font-mono text-xs font-black">{{ order.order_number || `订单 #${order.order_id}` }}</span>
-            <span class="block max-w-64 truncate text-xs font-bold">{{ customerName(order) }}</span>
-            <span class="block max-w-64 truncate text-[10px] text-muted-foreground/70">{{ order.customer_email || '-' }}</span>
+            <span class="block font-mono text-[14px] font-black">{{ order.order_number || `订单 #${order.order_id}` }}</span>
+            <span class="block max-w-64 truncate text-[14px] font-bold">{{ customerName(order) }}</span>
+            <span class="block max-w-64 truncate text-[14px] text-muted-foreground/70">{{ order.customer_email || '-' }}</span>
           </TableCell>
           <TableCell>
-            <span class="block text-xs font-black">{{ formatMoney(order.total_amount, order.currency) }}</span>
-            <span class="block text-[10px] text-muted-foreground/70">
+            <span class="block text-[14px] font-black">{{ formatMoney(order.total_amount, order.currency) }}</span>
+            <span class="block text-[14px] text-muted-foreground/70">
               USD 快照 {{ formatMoney(order.order_total_usd_snapshot, 'USD') }}
             </span>
           </TableCell>
@@ -41,7 +41,7 @@
             <AdminStatusBadge :tone="orderEvidencePackageStatusTone(order.package_status)">
               {{ orderEvidencePackageStatusName(order.package_status) }}
             </AdminStatusBadge>
-            <span v-if="order.package_version" class="mt-1 block text-[10px] text-muted-foreground/70">
+            <span v-if="order.package_version" class="mt-1 block text-[14px] text-muted-foreground/70">
               v{{ order.package_version }}
             </span>
           </TableCell>
@@ -49,14 +49,14 @@
             <div class="flex flex-wrap gap-1">
               <span v-if="order.is_high_value" class="trigger-mark trigger-mark-amber">订单 ≥ 750 USD</span>
               <span v-if="order.has_spoke_tension_qc" class="trigger-mark trigger-mark-blue">需要张力表</span>
-              <span v-if="!order.is_high_value && !order.has_spoke_tension_qc" class="text-[10px] text-muted-foreground/70">
+              <span v-if="!order.is_high_value && !order.has_spoke_tension_qc" class="text-[14px] text-muted-foreground/70">
                 基础订单证据
               </span>
             </div>
           </TableCell>
           <TableCell>
             <div class="min-w-36">
-              <div class="flex items-center justify-between gap-2 text-[10px] font-mono font-bold">
+              <div class="flex items-center justify-between gap-2 text-[14px] font-mono font-bold">
                 <span>{{ evidencePercent(order) }}%</span>
                 <span class="text-muted-foreground/70">
                   {{ satisfiedCount(order) }}/{{ order.total_evidence_items || 0 }}
@@ -69,7 +69,7 @@
                   :style="{ width: `${evidencePercent(order)}%` }"
                 />
               </div>
-              <span v-if="order.pending_evidence_items" class="mt-1 block text-[10px] text-rose-600">
+              <span v-if="order.pending_evidence_items" class="mt-1 block text-[14px] text-rose-600">
                 待处理 {{ order.pending_evidence_items }} 项
               </span>
             </div>
@@ -153,7 +153,7 @@ const satisfiedCount = (order: OrderEvidenceOrderSummary): number => (
   min-height: 1.25rem;
   border-radius: 9999px;
   padding: 0.125rem 0.5rem;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
 }

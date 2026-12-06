@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "회사 소개",
+      "aboutPage": "회사 개요",
       "ourStory": "우리의 이야기",
       "globalPartners": "글로벌 파트너",
       "oemOdm": "OEM 및 ODM 제작",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "도구",
+    "overviewLabel": "도구 전체 보기",
     "eyebrow": "자전거 부품 선택",
     "description": "부품 사양을 검색, 필터링하고 비교하세요. 각 도구에는 결과를 이해하는 데 필요한 설명이 포함되어 있습니다.",
     "openTool": "도구 열기",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "모르겠습니다"
     },
     "support": {
       "title": "Need help choosing?",

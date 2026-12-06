@@ -38,7 +38,7 @@
               </CardTitle>
               <CardDescription>{{ t('imageToWebp.workspaceDescription') }}</CardDescription>
             </div>
-            <span class="shrink-0 font-mono text-[10px] font-black tracking-wider text-muted-foreground">
+            <span class="shrink-0 font-mono text-[14px] font-black tracking-wider text-muted-foreground">
               PNG / JPG / JPEG / WEBP
             </span>
           </div>
@@ -49,10 +49,10 @@
             <section class="min-w-0">
               <div class="mb-2 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-black uppercase tracking-wider">{{ t('imageToWebp.sourceTitle') }}</p>
-                  <p class="mt-1 text-[10px] font-bold text-muted-foreground">{{ t('imageToWebp.sourceDescription') }}</p>
+                  <p class="text-[14px] font-black uppercase tracking-wider">{{ t('imageToWebp.sourceTitle') }}</p>
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">{{ t('imageToWebp.sourceDescription') }}</p>
                 </div>
-                <span v-if="sourceFile" class="shrink-0 rounded-full bg-muted px-2 py-1 font-mono text-[10px] font-black text-muted-foreground">
+                <span v-if="sourceFile" class="shrink-0 rounded-full bg-muted px-2 py-1 font-mono text-[14px] font-black text-muted-foreground">
                   {{ formatBytes(sourceFile.size) }}
                 </span>
               </div>
@@ -91,8 +91,8 @@
                     />
                   </div>
                   <div class="min-w-0 max-w-full text-center">
-                    <p class="truncate text-xs font-black">{{ sourceFile?.name }}</p>
-                    <p v-if="sourceFile && sourceWidth && sourceHeight" class="mt-1 font-mono text-[10px] font-bold text-muted-foreground">
+                    <p class="truncate text-[14px] font-black">{{ sourceFile?.name }}</p>
+                    <p v-if="sourceFile && sourceWidth && sourceHeight" class="mt-1 font-mono text-[14px] font-bold text-muted-foreground">
                       {{ t('imageToWebp.sourceFormat', { format: formatSourceType(sourceFile) }) }}
                       <span aria-hidden="true"> · </span>
                       {{ t('imageToWebp.dimensions', { width: sourceWidth, height: sourceHeight }) }}
@@ -105,7 +105,7 @@
                     <ImagePlus class="size-6" />
                   </span>
                   <p class="text-sm font-black">{{ t('imageToWebp.selectFile') }}</p>
-                  <p class="text-[10px] font-bold text-muted-foreground">{{ t('imageToWebp.dropHint') }}</p>
+                  <p class="text-[14px] font-bold text-muted-foreground">{{ t('imageToWebp.dropHint') }}</p>
                 </div>
               </div>
             </section>
@@ -113,12 +113,12 @@
             <section class="min-w-0">
               <div class="mb-2 flex items-center justify-between gap-3">
                 <div>
-                  <p class="text-xs font-black uppercase tracking-wider">{{ t('imageToWebp.outputTitle') }}</p>
-                  <p class="mt-1 text-[10px] font-bold text-muted-foreground">{{ t('imageToWebp.outputDescription') }}</p>
+                  <p class="text-[14px] font-black uppercase tracking-wider">{{ t('imageToWebp.outputTitle') }}</p>
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">{{ t('imageToWebp.outputDescription') }}</p>
                 </div>
                 <span
                   v-if="outputPreviewUrl"
-                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[10px] font-black text-emerald-700"
+                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[14px] font-black text-emerald-700"
                 >
                   {{ t('imageToWebp.ready') }}
                 </span>
@@ -138,19 +138,19 @@
                 >
                   <div class="flex flex-col items-center justify-center gap-3 px-5 text-center text-primary">
                     <LoaderCircle class="size-7 animate-spin" />
-                    <p class="text-xs font-black">{{ t('imageToWebp.processing') }}</p>
+                    <p class="text-[14px] font-black">{{ t('imageToWebp.processing') }}</p>
                   </div>
                 </div>
                 <div v-if="!outputPreviewUrl" class="flex flex-col items-center justify-center gap-3 px-5 text-center text-muted-foreground">
                   <LoaderCircle v-if="converting" class="size-7 animate-spin text-primary" />
                   <ImageDown v-else class="size-7 opacity-50" />
-                  <p class="text-xs font-black">
+                  <p class="text-[14px] font-black">
                     {{ converting ? t('imageToWebp.processing') : t('imageToWebp.waiting') }}
                   </p>
                 </div>
               </div>
 
-              <div v-if="outputPreviewUrl" class="mt-3 flex flex-wrap items-center gap-2 text-[10px] font-mono font-bold text-muted-foreground">
+              <div v-if="outputPreviewUrl" class="mt-3 flex flex-wrap items-center gap-2 text-[14px] font-mono font-bold text-muted-foreground">
                 <span>{{ t('imageToWebp.dimensions', { width: outputWidth, height: outputHeight }) }}</span>
                 <span aria-hidden="true">·</span>
                 <span>{{ formatBytes(outputBytes) }}</span>
@@ -158,7 +158,7 @@
             </section>
           </div>
 
-          <div v-if="errorMessage" class="flex items-start gap-2 border border-rose-500/25 bg-rose-500/5 px-3 py-2.5 text-xs font-bold text-rose-700">
+          <div v-if="errorMessage" class="flex items-start gap-2 border border-rose-500/25 bg-rose-500/5 px-3 py-2.5 text-[14px] font-bold text-rose-700">
             <TriangleAlert class="mt-0.5 size-4 shrink-0" />
             <span>{{ errorMessage }}</span>
           </div>
@@ -174,7 +174,7 @@
         <CardContent class="p-4">
           <form class="space-y-5" @submit.prevent="convertCurrent">
             <label class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageToWebp.quality') }}</span>
                 <output class="font-mono text-primary">{{ settings.quality }}%</output>
               </span>
@@ -189,11 +189,11 @@
                 />
                 <Input v-model.number="settings.quality" type="number" min="10" max="100" step="1" class="text-right" />
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageToWebp.qualityHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageToWebp.qualityHelp') }}</span>
             </label>
 
             <div class="grid gap-1.5">
-              <span class="flex items-center justify-between gap-3 text-[10px] font-black uppercase tracking-wider">
+              <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageToWebp.outputSize') }}</span>
                 <output class="font-mono text-primary">
                   {{ settings.targetWidth && settings.targetHeight
@@ -203,7 +203,7 @@
               </span>
               <div class="grid grid-cols-2 gap-2">
                 <label class="grid gap-1">
-                  <span class="text-[10px] font-bold text-muted-foreground">{{ t('imageToWebp.outputWidth') }}</span>
+                  <span class="text-[14px] font-bold text-muted-foreground">{{ t('imageToWebp.outputWidth') }}</span>
                   <Input
                     v-model.number="settings.targetWidth"
                     type="number"
@@ -215,7 +215,7 @@
                   />
                 </label>
                 <label class="grid gap-1">
-                  <span class="text-[10px] font-bold text-muted-foreground">{{ t('imageToWebp.outputHeight') }}</span>
+                  <span class="text-[14px] font-bold text-muted-foreground">{{ t('imageToWebp.outputHeight') }}</span>
                   <Input
                     v-model.number="settings.targetHeight"
                     type="number"
@@ -227,10 +227,10 @@
                   />
                 </label>
               </div>
-              <span class="text-[10px] font-bold leading-4 text-muted-foreground">{{ t('imageToWebp.outputSizeHelp') }}</span>
+              <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageToWebp.outputSizeHelp') }}</span>
             </div>
 
-            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[10px] font-bold leading-4 text-emerald-800">
+            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[14px] font-bold leading-4 text-emerald-800">
               <ShieldCheck class="mt-0.5 size-4 shrink-0" />
               <span>{{ t('imageToWebp.localOnly') }}</span>
             </div>

@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
   background: var(--spoke-control-surface, var(--tz-input-surface));
   color: var(--tz-text-primary);
   padding: 0.75rem 0.875rem;
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1rem;
   text-align: left;
   transition:
@@ -267,7 +267,7 @@ onBeforeUnmount(() => {
 
 .spoke-calculator-select__chevron {
   color: var(--tz-text-muted);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1;
 }
 
@@ -302,7 +302,7 @@ onBeforeUnmount(() => {
   background: transparent;
   color: var(--tz-text-secondary);
   padding: 0.65rem 0.75rem;
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1rem;
   text-align: left;
   transition:

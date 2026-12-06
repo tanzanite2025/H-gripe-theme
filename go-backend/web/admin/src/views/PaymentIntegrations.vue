@@ -9,10 +9,10 @@
     <div class="min-h-0 flex-1 overflow-auto">
       <Tabs v-model="activeTab" class="space-y-4">
         <TabsList variant="line" class="h-10 w-full justify-start border-b bg-transparent p-0">
-          <TabsTrigger value="runtime" class="gap-2 rounded-none px-3 text-xs font-black">
+          <TabsTrigger value="runtime" class="gap-2 rounded-none px-3 text-[14px] font-black">
             {{ t('payment.runtimeTab') }}
           </TabsTrigger>
-          <TabsTrigger value="guide" class="gap-2 rounded-none px-3 text-xs font-black">
+          <TabsTrigger value="guide" class="gap-2 rounded-none px-3 text-[14px] font-black">
             {{ t('payment.onboardingGuide.tab') }}
           </TabsTrigger>
         </TabsList>

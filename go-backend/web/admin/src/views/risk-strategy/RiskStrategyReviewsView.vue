@@ -18,7 +18,7 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[220px_1fr_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
           <select v-model="filters.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="">全部</option>
             <option value="pending">待复核</option>
@@ -29,11 +29,11 @@
         </label>
         <div class="hidden md:block" />
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" :disabled="loading">
+          <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="loading">
             <Search class="size-3.5" />
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             重置
           </Button>
         </div>
@@ -62,13 +62,13 @@
               :class="selectedReview?.id === review.id ? 'bg-primary/5' : ''"
               @click="selectReview(review)"
             >
-              <TableCell class="font-mono text-xs">#{{ review.id }}</TableCell>
+              <TableCell class="font-mono text-[14px]">#{{ review.id }}</TableCell>
               <TableCell><RiskStrategyStatusPill :status="review.status" /></TableCell>
-              <TableCell class="font-mono text-xs uppercase">{{ review.source || '-' }}</TableCell>
-              <TableCell class="font-mono text-xs">{{ review.order_id ? `#${review.order_id}` : '-' }}</TableCell>
-              <TableCell class="max-w-[180px] truncate font-mono text-xs">{{ review.payment_intent_id || '-' }}</TableCell>
-              <TableCell class="max-w-[220px] truncate text-xs">{{ review.reason || '-' }}</TableCell>
-              <TableCell class="text-xs text-muted-foreground">{{ formatDate(review.created_at) }}</TableCell>
+              <TableCell class="font-mono text-[14px] uppercase">{{ review.source || '-' }}</TableCell>
+              <TableCell class="font-mono text-[14px]">{{ review.order_id ? `#${review.order_id}` : '-' }}</TableCell>
+              <TableCell class="max-w-[180px] truncate font-mono text-[14px]">{{ review.payment_intent_id || '-' }}</TableCell>
+              <TableCell class="max-w-[220px] truncate text-[14px]">{{ review.reason || '-' }}</TableCell>
+              <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(review.created_at) }}</TableCell>
             </TableRow>
             <TableRow v-if="!loading && reviews.length === 0">
               <TableCell colspan="7" class="h-24 text-center text-sm text-muted-foreground">暂无支付复核记录</TableCell>
@@ -83,11 +83,11 @@
       <aside class="h-full min-h-[420px] min-w-0 overflow-y-auto overscroll-contain rounded-[24px] border border-dashed border-border/80 bg-card p-5">
         <div class="mb-4">
           <h2 class="text-sm font-black uppercase tracking-tight">复核处理</h2>
-          <p class="mt-1 text-xs text-muted-foreground">普通风控复核仅记录人工判断；逾期付款复核会创建退款意图并保持履约冻结。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">普通风控复核仅记录人工判断；逾期付款复核会创建退款意图并保持履约冻结。</p>
         </div>
 
         <div v-if="selectedReview" class="space-y-3">
-          <dl class="grid grid-cols-2 gap-2 text-xs">
+          <dl class="grid grid-cols-2 gap-2 text-[14px]">
             <div class="rounded-xl bg-muted/40 p-3">
               <dt class="font-black uppercase text-muted-foreground">Review</dt>
               <dd class="mt-1 font-mono">#{{ selectedReview.id }}</dd>
@@ -107,7 +107,7 @@
           </dl>
 
           <label class="block space-y-1">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION / 处理结果</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">DECISION / 处理结果</span>
             <select v-model="decision.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm" :disabled="selectedReview.status !== 'pending'">
               <option value="pending">保持待复核</option>
               <option v-if="isLatePaymentReview" value="approved">退款并结案</option>
@@ -119,7 +119,7 @@
             </select>
           </label>
           <label class="block space-y-1">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">OPERATOR NOTES / 操作备注</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">OPERATOR NOTES / 操作备注</span>
             <Textarea v-model="decision.notes" rows="5" :disabled="selectedReview.status !== 'pending'" placeholder="记录证据、沟通结论或拒绝原因" />
           </label>
           <Button class="w-full rounded-full font-black uppercase tracking-wider" :disabled="selectedReview.status !== 'pending' || saving" @click="submitDecision">
@@ -132,7 +132,7 @@
         </div>
 
         <div class="mt-5 border-t border-dashed border-border/70 pt-4">
-          <h3 class="mb-3 text-xs font-black uppercase tracking-widest text-muted-foreground">新建人工复核</h3>
+          <h3 class="mb-3 text-[14px] font-black uppercase tracking-widest text-muted-foreground">新建人工复核</h3>
           <form class="space-y-3" @submit.prevent="createManualReview">
             <Input v-model="manualReview.orderId" inputmode="numeric" placeholder="Order ID，可选" />
             <Input v-model="manualReview.paymentIntentId" placeholder="PaymentIntent ID，可选" />

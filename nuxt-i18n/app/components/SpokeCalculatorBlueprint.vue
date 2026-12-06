@@ -115,7 +115,7 @@ const {
   background: var(--tz-action-primary);
   color: #ffffff;
   font-family: var(--tz-font-ui);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
   white-space: nowrap;
@@ -152,7 +152,7 @@ const {
   .spoke-calculator__calculate-button {
     min-height: 2rem;
     padding: 0.35rem 0.6rem;
-    font-size: 0.68rem;
+    font-size: 14px;
   }
 }
 

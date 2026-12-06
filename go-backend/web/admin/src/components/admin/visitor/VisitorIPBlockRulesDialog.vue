@@ -13,7 +13,7 @@
       </DialogHeader>
 
       <form v-if="canCreate" class="space-y-4 rounded-lg border border-rose-500/20 bg-rose-500/5 p-4" @submit.prevent="submit">
-        <div class="flex items-start gap-2 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs leading-5 text-amber-800 dark:text-amber-200">
+        <div class="flex items-start gap-2 rounded-lg border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-[14px] leading-5 text-amber-800 dark:text-amber-200">
           <ShieldAlert class="mt-0.5 size-4 shrink-0" />
           <p>这是全局 IP/CIDR 封禁，不是单个访客封禁；共享网络、公司出口或 NAT 下的其他用户也可能无法访问 API。</p>
         </div>
@@ -50,26 +50,26 @@
         </div>
       </form>
 
-      <div v-else class="rounded-lg border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
+      <div v-else class="rounded-lg border border-amber-500/25 bg-amber-500/5 px-3 py-2 text-[14px] text-amber-700 dark:text-amber-300">
         当前账号只有规则查看权限，新增或解除封禁需要管理员角色。
       </div>
 
-      <p v-if="validationError || error" class="rounded-lg border border-rose-500/25 bg-rose-500/5 px-3 py-2 text-xs font-bold text-rose-700 dark:text-rose-300">
+      <p v-if="validationError || error" class="rounded-lg border border-rose-500/25 bg-rose-500/5 px-3 py-2 text-[14px] font-bold text-rose-700 dark:text-rose-300">
         {{ validationError || error }}
       </p>
 
       <section class="min-h-0 space-y-2">
         <div class="flex items-center justify-between gap-3">
-          <h3 class="text-xs font-black uppercase tracking-wider">规则清单</h3>
-          <span class="font-mono text-[10px] text-muted-foreground">{{ pagination.total }} 条</span>
+          <h3 class="text-[14px] font-black uppercase tracking-wider">规则清单</h3>
+          <span class="font-mono text-[14px] text-muted-foreground">{{ pagination.total }} 条</span>
         </div>
 
-        <div v-if="loading" class="flex min-h-32 items-center justify-center text-xs text-muted-foreground">
+        <div v-if="loading" class="flex min-h-32 items-center justify-center text-[14px] text-muted-foreground">
           <LoaderCircle class="mr-2 size-4 animate-spin" />
           正在读取规则
         </div>
 
-        <div v-else-if="rules.length === 0" class="flex min-h-32 items-center justify-center rounded-lg border border-dashed text-xs text-muted-foreground">
+        <div v-else-if="rules.length === 0" class="flex min-h-32 items-center justify-center rounded-lg border border-dashed text-[14px] text-muted-foreground">
           暂无全局 IP 封禁规则
         </div>
 
@@ -88,12 +88,12 @@
                     {{ statusLabel(rule.status) }}
                   </AdminStatusBadge>
                 </div>
-                <p class="mt-1 text-[10px] text-muted-foreground">
+                <p class="mt-1 text-[14px] text-muted-foreground">
                   来源：{{ sourceLabel(rule.source) }}
                   <span v-if="rule.source_reference"> · {{ rule.source_reference }}</span>
                 </p>
-                <p class="mt-2 break-words text-xs text-foreground">{{ rule.reason || '未填写原因' }}</p>
-                <p class="mt-1 text-[10px] text-muted-foreground">
+                <p class="mt-2 break-words text-[14px] text-foreground">{{ rule.reason || '未填写原因' }}</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">
                   <template v-if="rule.status === 'disabled'">
                     {{ rule.disabled_at ? `解除：${formatDate(rule.disabled_at)}` : '已解除' }}
                   </template>

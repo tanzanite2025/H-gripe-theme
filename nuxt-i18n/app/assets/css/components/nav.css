@@ -10,7 +10,7 @@
 }
 
 .nav-pill-item {
-  @apply border-none rounded-full px-5 text-[0.8rem] font-semibold cursor-pointer transition-all duration-200 inline-flex items-center no-underline;
+  @apply border-none rounded-full px-5 text-[14px] font-semibold cursor-pointer transition-all duration-200 inline-flex items-center no-underline;
   justify-content: center;
   min-height: var(--tz-pill-button-min-height);
   padding-block: var(--tz-pill-button-padding-block);

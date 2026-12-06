@@ -3,13 +3,13 @@
     <div class="border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Effective Risk Strategy Policy</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Effective Risk Strategy Policy</p>
           <h2 class="mt-1 text-lg font-black tracking-tight">当前生效风控策略</h2>
-          <p class="mt-1 max-w-4xl text-xs leading-5 text-muted-foreground">
+          <p class="mt-1 max-w-4xl text-[14px] leading-5 text-muted-foreground">
             这里展示的是代码实际会采用的基础模式和触发条件。人工保护只会增加限制，不会把高风险订单降级成更弱的认证。
           </p>
         </div>
-        <div class="flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wider">
+        <div class="flex flex-wrap gap-2 text-[14px] font-black uppercase tracking-wider">
           <span :class="statusClass(Boolean(threeDS.adaptive_enabled))" class="border px-2 py-1">
             自适应 3DS {{ threeDS.adaptive_enabled ? '已开启' : '已关闭' }}
           </span>
@@ -23,31 +23,31 @@
         <section class="border border-border/70 p-3">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <h3 class="text-xs font-black uppercase tracking-widest">Stripe 基础 3DS 模式</h3>
-              <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+              <h3 class="text-[14px] font-black uppercase tracking-widest">Stripe 基础 3DS 模式</h3>
+              <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
                 这是创建 PaymentIntent 时的起点；自适应策略只能把认证强度往上推。
               </p>
             </div>
-            <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 font-mono text-[10px] font-black text-sky-700">
+            <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 font-mono text-[14px] font-black text-sky-700">
               {{ modeLabel(stripeMode) }}
             </span>
           </div>
           <dl class="mt-3 grid grid-cols-2 gap-px overflow-hidden border border-border/70 bg-border/70">
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">实际值</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">实际值</dt>
               <dd class="mt-1 text-sm font-semibold">{{ modeLabel(stripeMode) }}</dd>
- <p class="mt-1 font-mono text-[11px] text-muted-foreground">{{ stripeMode || '未读取'}}</p>
+ <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ stripeMode || '未读取'}}</p>
             </div>
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">运行环境</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">运行环境</dt>
  <dd class="mt-1 text-sm font-semibold">{{ stripeRuntime?.environment || '未读取'}}</dd>
             </div>
           </dl>
-          <p class="mt-3 text-xs leading-5 text-muted-foreground">{{ modeDescription(stripeMode) }}</p>
-          <p class="mt-2 text-[11px] leading-5 text-muted-foreground">
+          <p class="mt-3 text-[14px] leading-5 text-muted-foreground">{{ modeDescription(stripeMode) }}</p>
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">
             自适应风控：{{ threeDS.enabled ? '配置已开启' : '配置未开启' }} · 策略服务：{{ threeDS.runtime_available ? '后端已挂载' : '后端未挂载' }}
           </p>
-          <p v-if="stripeRuntime" class="mt-2 text-[11px] text-muted-foreground">
+          <p v-if="stripeRuntime" class="mt-2 text-[14px] text-muted-foreground">
             配置来源：{{ runtimeSourceLabel(stripeRuntime.runtime_source) }} · 配置状态：{{ stripeRuntime.production_ready ? '生产就绪' : '未达到生产就绪' }}
           </p>
         </section>
@@ -55,33 +55,33 @@
         <section class="border border-border/70 p-3">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <h3 class="text-xs font-black uppercase tracking-widest">自适应升级条件</h3>
-              <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+              <h3 class="text-[14px] font-black uppercase tracking-widest">自适应升级条件</h3>
+              <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
                 每次 Stripe 支付启动时，系统会重新评估这些条件，并记录最终策略和原因。
               </p>
             </div>
-            <span class="border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 text-[10px] font-black text-emerald-700">
+            <span class="border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 text-[14px] font-black text-emerald-700">
               {{ threeDS.runtime_available ? '后端已挂载' : '后端不可用' }}
             </span>
           </div>
           <dl class="mt-3 grid grid-cols-2 gap-px overflow-hidden border border-border/70 bg-border/70 xl:grid-cols-3">
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Step-up 分数</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Step-up 分数</dt>
               <dd class="mt-1 font-mono text-sm font-semibold">≥ {{ number(threeDS.step_up_risk_score) }}</dd>
-              <p class="mt-1 text-[11px] text-muted-foreground">升级为 any</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">升级为 any</p>
             </div>
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Challenge 分数</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Challenge 分数</dt>
               <dd class="mt-1 font-mono text-sm font-semibold">≥ {{ number(threeDS.challenge_risk_score) }}</dd>
-              <p class="mt-1 text-[11px] text-muted-foreground">升级为 challenge</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">升级为 challenge</p>
             </div>
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">AVS 金额阈值</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">AVS 金额阈值</dt>
               <dd class="mt-1 font-mono text-sm font-semibold">&gt; {{ moneyUSDMinor(threeDS.avs_billing_shipping_mismatch_high_value_threshold_minor) }}</dd>
-              <p class="mt-1 text-[11px] text-muted-foreground">账单国与收货国不一致时强制 challenge</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">账单国与收货国不一致时强制 challenge</p>
             </div>
           </dl>
-          <p class="mt-3 text-xs leading-5 text-muted-foreground">
+          <p class="mt-3 text-[14px] leading-5 text-muted-foreground">
             分数来自风控策略与访客风险评估；一旦命中高风险，最终模式不会被低金额、老客或 AVS 阈值覆盖。
           </p>
         </section>
@@ -90,12 +90,12 @@
       <section class="mt-3 border border-border/70 p-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <h3 class="text-xs font-black uppercase tracking-widest">3DS 基础策略对照</h3>
-            <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+            <h3 class="text-[14px] font-black uppercase tracking-widest">3DS 基础策略对照</h3>
+            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
               设置页只保存基础策略；支付创建时，人工保护和自适应风控可以把它向更强方向提升。
             </p>
           </div>
-          <span class="text-[11px] font-semibold text-foreground">当前：{{ modeLabel(stripeMode) }}</span>
+          <span class="text-[14px] font-semibold text-foreground">当前：{{ modeLabel(stripeMode) }}</span>
         </div>
         <div class="mt-3 grid grid-cols-1 gap-2 md:grid-cols-3">
           <article
@@ -105,11 +105,11 @@
  :class="stripeMode === mode.value ? 'border-primary/50 bg-primary/5': 'border-border/70'"
           >
             <div class="flex items-start justify-between gap-2">
-              <h4 class="text-xs font-black">{{ mode.label }}</h4>
-              <code class="font-mono text-[10px] text-muted-foreground">{{ mode.value }}</code>
+              <h4 class="text-[14px] font-black">{{ mode.label }}</h4>
+              <code class="font-mono text-[14px] text-muted-foreground">{{ mode.value }}</code>
             </div>
-            <p class="mt-2 text-[11px] leading-5 text-muted-foreground">{{ mode.description }}</p>
-            <p class="mt-2 text-[11px] leading-5">
+            <p class="mt-2 text-[14px] leading-5 text-muted-foreground">{{ mode.description }}</p>
+            <p class="mt-2 text-[14px] leading-5">
               <span class="font-semibold">最终表现：</span>{{ mode.outcome }}
             </p>
           </article>
@@ -120,13 +120,13 @@
     <section class="border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Runtime &amp; Circuit State</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Runtime &amp; Circuit State</p>
           <h2 class="mt-1 text-base font-black tracking-tight">支付渠道现在能不能收款</h2>
-          <p class="mt-1 max-w-4xl text-xs leading-5 text-muted-foreground">
+          <p class="mt-1 max-w-4xl text-[14px] leading-5 text-muted-foreground">
             这里是运行时状态，不是配置文件里的理论值。熔断只统计最近窗口内的网关调用失败；它和拒付率、退款率是两套不同的指标。
           </p>
         </div>
-        <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[10px] font-black text-sky-700">
+        <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[14px] font-black text-sky-700">
           运行源：{{ runtimeSourceLabel(gatewayRuntime?.runtime_source) }}
         </span>
       </div>
@@ -135,45 +135,45 @@
         <article v-for="gateway in gatewayCards" :key="gateway.provider" class="border border-border/70 p-3">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-xs font-black uppercase tracking-widest">{{ gateway.label }}</p>
-              <p class="mt-1 text-[11px] text-muted-foreground">
+              <p class="text-[14px] font-black uppercase tracking-widest">{{ gateway.label }}</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">
                 {{ gateway.runtime?.environment || '未读取环境' }} · {{ runtimeSourceLabel(gateway.runtime?.runtime_source) }}
               </p>
             </div>
-            <span :class="gatewayStatusClass(gateway)" class="border px-2 py-1 text-[10px] font-black">
+            <span :class="gatewayStatusClass(gateway)" class="border px-2 py-1 text-[14px] font-black">
               {{ gatewayStatusLabel(gateway) }}
             </span>
           </div>
           <dl class="mt-3 grid grid-cols-2 gap-px overflow-hidden border border-border/70 bg-border/70">
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">网关调用</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">网关调用</dt>
  <dd class="mt-1 text-sm font-semibold">{{ gateway.health?.allowed === false ? '当前拦截': '允许调用'}}</dd>
-              <p class="mt-1 text-[11px] text-muted-foreground">
+              <p class="mt-1 text-[14px] text-muted-foreground">
                 {{ number(gateway.health?.failure_count) }} / {{ number(gateway.health?.sample_count) }} 次失败
               </p>
             </div>
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">失败率</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">失败率</dt>
               <dd class="mt-1 font-mono text-sm font-semibold">{{ percent(gateway.health?.failure_rate) }}</dd>
-              <p class="mt-1 text-[11px] text-muted-foreground">
+              <p class="mt-1 text-[14px] text-muted-foreground">
                 {{ gateway.health?.retry_after_seconds ? `恢复倒计时 ${seconds(gateway.health.retry_after_seconds)}` : '未进入熔断倒计时' }}
               </p>
             </div>
           </dl>
-          <p v-if="gateway.provider === 'stripe'" class="mt-3 text-xs leading-5 text-muted-foreground">
+          <p v-if="gateway.provider === 'stripe'" class="mt-3 text-[14px] leading-5 text-muted-foreground">
             实际基础 3DS：<span class="font-mono font-semibold text-foreground">{{ modeLabel(gateway.runtime?.three_ds_mode || 'automatic') }}</span>。
             这只是 PaymentIntent 的起点，最终模式还会被人工保护、组合风险、单笔风险和访客风险向上提升。
           </p>
-          <p v-else class="mt-3 text-xs leading-5 text-muted-foreground">
+          <p v-else class="mt-3 text-[14px] leading-5 text-muted-foreground">
             PayPal 当前参与统一风险快照与网关健康监控；本页的自适应 3DS 决策只在 Stripe 支付创建链路执行。
           </p>
-          <p v-if="gateway.runtime?.missing?.length" class="mt-2 text-[11px] text-amber-700">
+          <p v-if="gateway.runtime?.missing?.length" class="mt-2 text-[14px] text-amber-700">
             运行配置缺失：{{ gateway.runtime.missing.join('、') }}
           </p>
-          <p v-if="gateway.runtime?.blockers?.length" class="mt-2 text-[11px] text-rose-700">
+          <p v-if="gateway.runtime?.blockers?.length" class="mt-2 text-[14px] text-rose-700">
             生产阻断：{{ gateway.runtime.blockers.join('、') }}
           </p>
-          <p v-else-if="gateway.runtime?.warnings?.length" class="mt-2 text-[11px] text-amber-700">
+          <p v-else-if="gateway.runtime?.warnings?.length" class="mt-2 text-[14px] text-amber-700">
             运行提醒：{{ gateway.runtime.warnings.join('、') }}
           </p>
         </article>
@@ -185,11 +185,11 @@
 
     <div class="grid grid-cols-1 gap-3 xl:grid-cols-3">
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <h3 class="text-xs font-black uppercase tracking-widest">豁免候选</h3>
-        <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+        <h3 class="text-[14px] font-black uppercase tracking-widest">豁免候选</h3>
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
           这只是记录为候选，不等于 Stripe 一定免验证，也不代表订单已经通过。
         </p>
-        <dl class="mt-3 space-y-2 text-xs">
+        <dl class="mt-3 space-y-2 text-[14px]">
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
             <dt class="text-muted-foreground">低金额上限</dt>
             <dd class="font-mono font-semibold">{{ moneyMinor(threeDS.low_risk_max_amount_minor) }}</dd>
@@ -206,11 +206,11 @@
       </section>
 
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <h3 class="text-xs font-black uppercase tracking-widest">风控策略预检</h3>
-        <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+        <h3 class="text-[14px] font-black uppercase tracking-widest">风控策略预检</h3>
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
           发生在创建 Stripe PaymentIntent 之前；它可以延迟、要求站点挑战，或直接阻止支付启动。
         </p>
-        <dl class="mt-3 space-y-2 text-xs">
+        <dl class="mt-3 space-y-2 text-[14px]">
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
             <dt class="text-muted-foreground">状态</dt>
  <dd class="font-semibold">{{ riskStrategyPrecheck.enabled ? '已开启': '未开启'}}</dd>
@@ -235,11 +235,11 @@
       </section>
 
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <h3 class="text-xs font-black uppercase tracking-widest">卡测与网关保护</h3>
-        <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+        <h3 class="text-[14px] font-black uppercase tracking-widest">卡测与网关保护</h3>
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
           这些规则不改变 3DS 模式，而是在支付尝试前或网关调用层阻止异常流量。
         </p>
-        <dl class="mt-3 space-y-2 text-xs">
+        <dl class="mt-3 space-y-2 text-[14px]">
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
             <dt class="text-muted-foreground">BIN 限流</dt>
  <dd class="font-semibold">{{ binRateLimit.enabled ? '已开启': '未开启'}}</dd>
@@ -270,11 +270,11 @@
 
     <section class="grid grid-cols-1 gap-3 xl:grid-cols-3">
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <h3 class="text-xs font-black uppercase tracking-widest">访客风险画像</h3>
-        <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+        <h3 class="text-[14px] font-black uppercase tracking-widest">访客风险画像</h3>
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
           记录 IP / UA 的历史行为，给 3DS 决策提供观察信号；它本身不是 Stripe 的分数。
         </p>
-        <dl class="mt-3 space-y-2 text-xs">
+        <dl class="mt-3 space-y-2 text-[14px]">
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
             <dt class="text-muted-foreground">采集状态</dt>
  <dd class="font-semibold">{{ visitorRisk.enabled ? '已开启': '未开启'}}</dd>
@@ -299,11 +299,11 @@
       </section>
 
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <h3 class="text-xs font-black uppercase tracking-widest">站点挑战与反滥用</h3>
-        <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+        <h3 class="text-[14px] font-black uppercase tracking-widest">站点挑战与反滥用</h3>
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
           当重复支付失败达到阈值时，支付接口先要求 Turnstile/站点挑战；这和银行 3DS 不是同一个验证。
         </p>
-        <dl class="mt-3 space-y-2 text-xs">
+        <dl class="mt-3 space-y-2 text-[14px]">
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
             <dt class="text-muted-foreground">Turnstile</dt>
  <dd class="font-semibold">{{ antiAbuse.turnstile_required ? (antiAbuse.turnstile_configured ? '已启用且已配置': '启用但缺密钥') : '未强制'}}</dd>
@@ -332,11 +332,11 @@
       </section>
 
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <h3 class="text-xs font-black uppercase tracking-widest">订单创建保护</h3>
-        <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+        <h3 class="text-[14px] font-black uppercase tracking-widest">订单创建保护</h3>
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
           这是订单层的滥用限流，早于 PaymentIntent；它不是拒付率，也不会修改 Stripe 的 3DS。
         </p>
-        <dl class="mt-3 space-y-2 text-xs">
+        <dl class="mt-3 space-y-2 text-[14px]">
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
             <dt class="text-muted-foreground">状态</dt>
  <dd class="font-semibold">{{ orderAbuse.enabled ? '已开启': '未开启'}}</dd>
@@ -360,23 +360,23 @@
     <section class="border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 class="text-xs font-black uppercase tracking-widest">一次支付的实际决策链路</h3>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+          <h3 class="text-[14px] font-black uppercase tracking-widest">一次支付的实际决策链路</h3>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
             3DS 不是第一道拦截。页面上的“3DS 升级率”只统计已经进入支付创建并被记录的最终模式；
             EFW 到达后当前代码会写入风险事件并生成退款建议/人工处理任务，不会在 webhook 里自动退款。
           </p>
         </div>
- <span :class="circuitOpen ? 'border-rose-500/25 bg-rose-500/10 text-rose-700': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700'" class="border px-2 py-1 text-[10px] font-black uppercase tracking-wider">
+ <span :class="circuitOpen ? 'border-rose-500/25 bg-rose-500/10 text-rose-700': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700'" class="border px-2 py-1 text-[14px] font-black uppercase tracking-wider">
           Stripe 网关 {{ circuitOpen ? '当前熔断' : '当前可用' }}
         </span>
       </div>
       <ol class="mt-4 grid grid-cols-1 gap-2 md:grid-cols-2 xl:grid-cols-4">
         <li v-for="step in decisionSteps" :key="step.index" class="border border-border/70 p-3">
           <div class="flex items-center gap-2">
-            <span class="flex size-6 items-center justify-center rounded-full bg-primary text-[10px] font-black text-primary-foreground">{{ step.index }}</span>
-            <span class="text-xs font-black">{{ step.title }}</span>
+            <span class="flex size-6 items-center justify-center rounded-full bg-primary text-[14px] font-black text-primary-foreground">{{ step.index }}</span>
+            <span class="text-[14px] font-black">{{ step.title }}</span>
           </div>
-          <p class="mt-2 text-[11px] leading-5 text-muted-foreground">{{ step.description }}</p>
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">{{ step.description }}</p>
         </li>
       </ol>
     </section>
@@ -384,34 +384,34 @@
     <section class="border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 class="text-xs font-black uppercase tracking-widest">风控监控本身</h3>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+          <h3 class="text-[14px] font-black uppercase tracking-widest">风控监控本身</h3>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
             这是 30 天滚动统计和自动升级的控制面，不等于支付创建时的单笔风险分数。
           </p>
         </div>
-        <span :class="statusClass(Boolean(monitoring.worker_enabled))" class="border px-2 py-1 text-[10px] font-black">
+        <span :class="statusClass(Boolean(monitoring.worker_enabled))" class="border px-2 py-1 text-[14px] font-black">
           定时重算 {{ monitoring.worker_enabled ? '已开启' : '未开启' }}
         </span>
       </div>
       <dl class="mt-3 grid grid-cols-2 gap-px overflow-hidden border border-border/70 bg-border/70 md:grid-cols-4">
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">滚动窗口</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">滚动窗口</dt>
           <dd class="mt-1 font-mono text-sm font-semibold">{{ number(monitoring.window_days) }} 天</dd>
         </div>
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">最小样本</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">最小样本</dt>
           <dd class="mt-1 font-mono text-sm font-semibold">{{ number(monitoring.minimum_successful_payments) }} 笔</dd>
         </div>
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">预警 / 严重争议率</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">预警 / 严重争议率</dt>
           <dd class="mt-1 font-mono text-sm font-semibold">{{ percent(monitoring.warning_dispute_activity_rate) }} / {{ percent(monitoring.critical_dispute_activity_rate) }}</dd>
         </div>
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">自动升级</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">自动升级</dt>
  <dd class="mt-1 text-sm font-semibold">{{ monitoring.auto_step_up_enabled ? '风险快照异常时开启': '关闭'}}</dd>
         </div>
       </dl>
-      <p class="mt-3 text-[11px] text-muted-foreground">
+      <p class="mt-3 text-[14px] text-muted-foreground">
         监控任务间隔：{{ seconds(monitoring.worker_interval_seconds) }} · 退款阈值 {{ percent(monitoring.warning_refund_rate) }} / {{ percent(monitoring.critical_refund_rate) }} · EFW 阈值 {{ percent(monitoring.warning_early_fraud_rate) }} / {{ percent(monitoring.critical_early_fraud_rate) }}
       </p>
     </section>

@@ -404,7 +404,7 @@ const handleContactSupport = () => {
   padding: 0.35rem 0.65rem;
   color: var(--tz-text-secondary);
   background: transparent;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -483,7 +483,7 @@ const handleContactSupport = () => {
   background: var(--tz-site-accent, #059669);
   padding: 0 0.9rem;
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 800;
 }
 

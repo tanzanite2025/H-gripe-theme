@@ -13,12 +13,12 @@
           <span class="tz-text-primary text-sm font-semibold md:font-medium">
             {{ order.order_number ? `Order #${order.order_number}` : 'Order' }}
           </span>
-          <span class="tz-micro-label md:text-xs px-2 py-0.5 rounded-full tz-surface-subtle md:tz-surface-subtle tz-text-secondary">
+          <span class="tz-micro-label md:text-[14px] px-2 py-0.5 rounded-full tz-surface-subtle md:tz-surface-subtle tz-text-secondary">
             {{ order.status || 'Processing' }}
           </span>
         </div>
-        <p class="tz-text-secondary text-xs">{{ formatOrderMoney(order.total_minor, order.currency) }}</p>
-        <p v-if="order.item_count" class="tz-caption md:text-xs tz-text-secondary mt-1">
+        <p class="tz-text-secondary text-[14px]">{{ formatOrderMoney(order.total_minor, order.currency) }}</p>
+        <p v-if="order.item_count" class="tz-caption md:text-[14px] tz-text-secondary mt-1">
           {{ order.item_count }} {{ Number(order.item_count) > 1 ? t('chatModal.orders.items', 'items') : t('chatModal.orders.item', 'item') }}
         </p>
         <div class="mt-2 flex flex-wrap gap-1.5">
@@ -38,7 +38,7 @@
             {{ t('chatModal.orders.signatureRequired', 'Signature required at delivery') }}
           </span>
         </div>
-        <div v-if="isMadeToOrderOrder(order)" class="mt-2 space-y-1 tz-caption md:text-xs tz-text-secondary">
+        <div v-if="isMadeToOrderOrder(order)" class="mt-2 space-y-1 tz-caption md:text-[14px] tz-text-secondary">
           <p v-if="order.production_started_at">
             {{ t('chatModal.orders.productionStartedAt', 'Production started') }}: {{ formatOrderDate(order.production_started_at) }}
           </p>
@@ -59,7 +59,7 @@
             +{{ order.items.length - 2 }} more
           </p>
         </div>
-        <p class="tz-text-muted tz-caption md:text-xs mt-1">{{ order.date }}</p>
+        <p class="tz-text-muted tz-caption md:text-[14px] mt-1">{{ order.date }}</p>
         <button
           type="button"
           class="mt-3 w-full rounded-full border tz-border-strong/40 bg-white px-3 py-2 tz-caption font-semibold text-slate-950 transition-colors hover:bg-white/90"

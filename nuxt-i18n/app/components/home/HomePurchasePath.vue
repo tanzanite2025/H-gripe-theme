@@ -4,7 +4,7 @@
         <div class="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div class="max-w-3xl">
             <span
-              class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.16em] text-[#059669]"
+              class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[14px] font-medium uppercase tracking-[0.16em] text-[#059669]"
             >
               <Icon name="lucide:route" class="h-3.5 w-3.5" aria-hidden="true" />
               {{ section.eyebrow }}
@@ -42,7 +42,7 @@
                 <span
                   v-for="highlight in card.highlights"
                   :key="highlight"
-                  class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-semibold uppercase leading-none tracking-[0.12em] tz-text-muted"
+                  class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-[14px] font-semibold uppercase leading-none tracking-[0.12em] tz-text-muted"
                 >
                   {{ highlight }}
                 </span>

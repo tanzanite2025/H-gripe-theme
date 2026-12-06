@@ -8,12 +8,16 @@
     <div
       id="storefront-dock-actions"
       class="dock-surface mx-auto w-full md:max-w-[500px] rounded-none px-1 py-2.5 md:px-4 md:py-3 items-center"
-      :class="{ 'dock-surface--desktop-navigation': !isStorefrontHeaderUsingMobileNavigation }"
+      :class="{
+        'dock-surface--desktop-navigation': !isStorefrontHeaderUsingMobileNavigation,
+        'dock-surface--mobile-navigation': isStorefrontHeaderUsingMobileNavigation,
+      }"
       role="group"
       :aria-label="$t('dockMenu.menu')"
     >
       <!-- 1. User center -->
       <button
+        v-if="!isStorefrontHeaderUsingMobileNavigation"
         class="dock-icon-button h-11 md:h-12 tz-text-secondary hover:tz-text-primary"
         @click="openUserCenterFromDock"
         :aria-label="$t('dockMenu.userCenter')"
@@ -300,6 +304,10 @@ onBeforeUnmount(() => {
   grid-template-columns: repeat(2, minmax(3rem, 1fr)) minmax(9.25rem, 1.85fr);
 }
 
+.dock-surface--mobile-navigation {
+  grid-template-columns: repeat(2, minmax(3rem, 1fr)) minmax(9.25rem, 1.85fr);
+}
+
 .dock-mobile-toggle {
   display: none;
 }
@@ -494,6 +502,10 @@ onBeforeUnmount(() => {
     padding: 0.625rem 0.25rem calc(0.625rem + var(--tz-safe-area-bottom, 0px));
   }
 
+  .dock-surface--mobile-navigation {
+    grid-template-columns: repeat(2, minmax(2.75rem, 1fr)) minmax(9.15rem, 1.85fr);
+  }
+
   .dock-cart-button {
     height: 2.5rem;
     padding-inline: 0.4rem;
@@ -513,6 +525,10 @@ onBeforeUnmount(() => {
   .dock-surface {
     grid-template-columns: repeat(3, minmax(2.55rem, 1fr)) minmax(8.65rem, 1.9fr);
     column-gap: 0.125rem;
+  }
+
+  .dock-surface--mobile-navigation {
+    grid-template-columns: repeat(2, minmax(2.55rem, 1fr)) minmax(8.65rem, 1.9fr);
   }
 
   .dock-cart-button {

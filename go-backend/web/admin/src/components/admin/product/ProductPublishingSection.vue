@@ -1,7 +1,7 @@
 <template>
   <AdminFormSection title="发布设置" :description="description">
     <div class="grid gap-4 md:grid-cols-2">
-      <div v-if="notice" class="md:col-span-2 rounded-lg border bg-muted/30 px-3 py-2.5 text-xs text-muted-foreground">
+      <div v-if="notice" class="md:col-span-2 rounded-lg border bg-muted/30 px-3 py-2.5 text-[14px] text-muted-foreground">
         {{ notice }}
       </div>
       <AdminFormField label="状态" required>
@@ -39,7 +39,7 @@
       <div class="flex items-center justify-between gap-4 rounded-lg border px-3 py-2.5 md:col-span-2">
         <div>
           <Label :for="`${idPrefix}-featured`">精选商品</Label>
-          <p class="mt-0.5 text-xs text-muted-foreground">在前台精选区域优先展示该商品。</p>
+          <p class="mt-0.5 text-[14px] text-muted-foreground">在前台精选区域优先展示该商品。</p>
         </div>
         <Switch :id="`${idPrefix}-featured`" v-model="form.featured" />
       </div>

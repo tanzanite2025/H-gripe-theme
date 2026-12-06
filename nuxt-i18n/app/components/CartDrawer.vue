@@ -171,7 +171,7 @@
             </div>
           </div>
 
-          <p class="text-xs tz-text-secondary mb-3 text-center">
+          <p class="text-[14px] tz-text-secondary mb-3 text-center">
             {{ t('cartDrawer.summary.finalShippingNote') }}
           </p>
 
@@ -196,7 +196,7 @@
             />
             <p
               v-if="stripeExpressCheckoutError"
-              class="mt-2 rounded-lg border border-rose-300/20 bg-rose-300/10 px-3 py-2 text-xs text-rose-100"
+              class="mt-2 rounded-lg border border-rose-300/20 bg-rose-300/10 px-3 py-2 text-[14px] text-rose-100"
             >
               {{ stripeExpressCheckoutError }}
             </p>

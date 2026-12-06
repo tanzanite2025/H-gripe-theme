@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestOpsBindingRequestsPreserveConnectorPresence(t *testing.T) {
+func TestOpsProjectBindingRequestPreservesConnectorPresence(t *testing.T) {
 	var projectOmitted opsProjectBindingRequest
 	if err := json.Unmarshal([]byte(`{"name":"project","vps_binding_id":1}`), &projectOmitted); err != nil {
 		t.Fatalf("unmarshal project omitted connector: %v", err)
@@ -24,26 +24,9 @@ func TestOpsBindingRequestsPreserveConnectorPresence(t *testing.T) {
 		t.Fatalf("project explicit null connector = set:%t value:%#v", projectInput.ConnectorIDSet, projectInput.ConnectorID)
 	}
 
-	var vpsOmitted opsVPSBindingRequest
-	if err := json.Unmarshal([]byte(`{"name":"vps","provider":"hostinger"}`), &vpsOmitted); err != nil {
-		t.Fatalf("unmarshal VPS omitted connector: %v", err)
-	}
-	vpsInput := vpsOmitted.toServiceInput()
-	if vpsInput.ConnectorIDSet {
-		t.Fatal("VPS omitted connector was marked as set")
-	}
-
-	var vpsNull opsVPSBindingRequest
-	if err := json.Unmarshal([]byte(`{"name":"vps","provider":"hostinger","connector_id":null}`), &vpsNull); err != nil {
-		t.Fatalf("unmarshal VPS null connector: %v", err)
-	}
-	vpsInput = vpsNull.toServiceInput()
-	if !vpsInput.ConnectorIDSet || vpsInput.ConnectorID != nil {
-		t.Fatalf("VPS explicit null connector = set:%t value:%#v", vpsInput.ConnectorIDSet, vpsInput.ConnectorID)
-	}
 }
 
-func TestOpsBindingRequestsDoNotAcceptObservedStateAsWriteInput(t *testing.T) {
+func TestOpsProjectBindingRequestDoesNotAcceptObservedStateAsWriteInput(t *testing.T) {
 	var projectRequest opsProjectBindingRequest
 	if err := json.Unmarshal([]byte(`{
 		"name":"project",
@@ -68,25 +51,6 @@ func TestOpsBindingRequestsDoNotAcceptObservedStateAsWriteInput(t *testing.T) {
 		}
 	}
 
-	var vpsRequest opsVPSBindingRequest
-	if err := json.Unmarshal([]byte(`{
-		"name":"vps",
-		"provider":"hostinger",
-		"observed_status":"offline",
-		"last_error":"forged"
-	}`), &vpsRequest); err != nil {
-		t.Fatalf("unmarshal VPS observed fields: %v", err)
-	}
-	vpsInput := vpsRequest.toServiceInput()
-	vpsJSON, err := json.Marshal(vpsInput)
-	if err != nil {
-		t.Fatalf("marshal VPS service input: %v", err)
-	}
-	for _, field := range []string{"observed_status", "last_error"} {
-		if containsJSONField(vpsJSON, field) {
-			t.Fatalf("VPS service input still exposes observed field %q: %s", field, vpsJSON)
-		}
-	}
 }
 
 func TestOpsProjectBindingRequestPreservesQuickBuyRateLimitPolicy(t *testing.T) {

@@ -95,7 +95,7 @@ useHead(() => ({
 .website-hub__eyebrow {
   margin: 0;
   color: var(--tz-text-accent);
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.18em;
   line-height: 1.4;
@@ -171,7 +171,7 @@ useHead(() => ({
 
 .website-hub__link small {
   color: var(--tz-text-secondary);
-  font-size: 0.82rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 

@@ -27,7 +27,7 @@ export const opsConnectorProviderOptions = [
   { value: 'hostinger', label: 'Hostinger' },
   { value: 'github', label: 'GitHub' },
   { value: 'ghcr', label: 'GitHub / GHCR' },
-  { value: 'other', label: '其他' },
+  { value: 'other', label: '其他服务商（域名读取需接入适配器）' },
 ]
 
 export const opsConnectorEnvironmentOptions = [

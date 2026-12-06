@@ -28,11 +28,11 @@
           <div v-if="overview" class="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             <div v-for="scope in overview.scopes" :key="scope.group" class="rounded-lg border px-4 py-3">
               <p class="text-sm">{{ scope.label }}</p>
-              <p class="mt-1 text-xl font-semibold tabular-nums">{{ scope.count }} <span class="text-xs font-normal text-muted-foreground">项</span></p>
+              <p class="mt-1 text-xl font-semibold tabular-nums">{{ scope.count }} <span class="text-[14px] font-normal text-muted-foreground">项</span></p>
             </div>
           </div>
           <p class="mt-4 text-sm leading-6 text-muted-foreground">此文件只包含上方列出的普通配置。付款渠道、市场与税率规则、积分规则、独立邮件通道、密码和服务器密钥需通过整站加密备份及独立恢复材料保存。图片只保存引用，不包含图片文件。</p>
-          <p v-if="overview" class="mt-2 text-xs text-muted-foreground">可导出 {{ overview.configuration_count }} 项；另有 {{ overview.excluded_setting_count }} 项保存记录不在此配置文件范围内。</p>
+          <p v-if="overview" class="mt-2 text-[14px] text-muted-foreground">可导出 {{ overview.configuration_count }} 项；另有 {{ overview.excluded_setting_count }} 项保存记录不在此配置文件范围内。</p>
           <p v-if="configurationDownloadMessage" role="status" class="mt-3 text-sm text-primary">{{ configurationDownloadMessage }}</p>
         </section>
 
@@ -41,8 +41,8 @@
             <h2 class="text-base font-semibold">从电脑导入配置</h2>
             <p class="text-sm leading-6 text-muted-foreground">选择此前导出的 JSON 文件。先查看新增、更新和不变的项目，确认后再保存；文件中没有的配置保持当前值。</p>
           </div>
-          <input ref="configurationFileInput" type="file" accept=".json,application/json" aria-label="选择配置 JSON 文件" class="block w-full max-w-full rounded-lg border p-3 text-sm file:mr-3 file:rounded-full file:border file:border-dashed file:border-border/80 file:bg-background file:px-3 file:py-1.5 file:text-xs file:font-black file:text-foreground hover:file:bg-muted" :disabled="inspectingConfiguration || importingConfiguration || !overview" @change="selectAndPreviewSettingsConfigurationFile" />
-          <p class="text-xs text-muted-foreground">文件最大 8 MiB；仅导入本站支持的配置项。引用的图片必须已在当前商城存在。</p>
+          <input ref="configurationFileInput" type="file" accept=".json,application/json" aria-label="选择配置 JSON 文件" class="block w-full max-w-full rounded-lg border p-3 text-sm file:mr-3 file:rounded-full file:border file:border-dashed file:border-border/80 file:bg-background file:px-3 file:py-1.5 file:text-[14px] file:font-black file:text-foreground hover:file:bg-muted" :disabled="inspectingConfiguration || importingConfiguration || !overview" @change="selectAndPreviewSettingsConfigurationFile" />
+          <p class="text-[14px] text-muted-foreground">文件最大 8 MiB；仅导入本站支持的配置项。引用的图片必须已在当前商城存在。</p>
           <p v-if="selectedConfigurationFilename" class="break-all text-sm text-muted-foreground">已选择：{{ selectedConfigurationFilename }}</p>
           <p v-if="inspectingConfiguration" role="status" class="text-sm">正在校验文件并读取当前配置…</p>
           <p v-if="configurationImportError" role="alert" class="break-words text-sm text-destructive">{{ configurationImportError }}</p>
@@ -58,10 +58,10 @@
               <table class="w-full min-w-[600px] table-fixed text-left text-sm">
                 <thead class="bg-muted/40"><tr><th class="w-1/4 p-3">配置 / 语言</th><th class="w-20 p-3">变更</th><th class="p-3">当前值</th><th class="p-3">导入值</th></tr></thead>
                 <tbody><tr v-for="change in visibleConfigurationChanges" :key="`${change.key}:${change.locale}`" class="border-t align-top">
-                  <td class="break-all p-3">{{ change.key }}<span class="mt-1 block text-xs text-muted-foreground">{{ change.group }} · {{ change.locale }}</span></td>
+                  <td class="break-all p-3">{{ change.key }}<span class="mt-1 block text-[14px] text-muted-foreground">{{ change.group }} · {{ change.locale }}</span></td>
                   <td class="p-3">{{ configurationChangeLabel(change.action) }}</td>
-                  <td class="p-3"><p class="line-clamp-4 break-all whitespace-pre-wrap">{{ change.current_value || '（空）' }}</p><p v-if="change.action !== 'create'" class="mt-2 break-all text-xs text-muted-foreground">{{ change.current_type }} · {{ change.current_is_public ? '公开' : '非公开' }}<br />说明：{{ change.current_description || '（无）' }}</p></td>
-                  <td class="p-3"><p class="line-clamp-4 break-all whitespace-pre-wrap">{{ change.imported_value || '（空）' }}</p><p class="mt-2 break-all text-xs text-muted-foreground">{{ change.imported_type }} · {{ change.imported_is_public ? '公开' : '非公开' }}<br />说明：{{ change.imported_description || '（无）' }}</p></td>
+                  <td class="p-3"><p class="line-clamp-4 break-all whitespace-pre-wrap">{{ change.current_value || '（空）' }}</p><p v-if="change.action !== 'create'" class="mt-2 break-all text-[14px] text-muted-foreground">{{ change.current_type }} · {{ change.current_is_public ? '公开' : '非公开' }}<br />说明：{{ change.current_description || '（无）' }}</p></td>
+                  <td class="p-3"><p class="line-clamp-4 break-all whitespace-pre-wrap">{{ change.imported_value || '（空）' }}</p><p class="mt-2 break-all text-[14px] text-muted-foreground">{{ change.imported_type }} · {{ change.imported_is_public ? '公开' : '非公开' }}<br />说明：{{ change.imported_description || '（无）' }}</p></td>
                 </tr></tbody>
               </table>
             </div>

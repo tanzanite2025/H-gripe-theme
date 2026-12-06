@@ -78,7 +78,7 @@ const emit = defineEmits<{
 
 .wheelset-selection-support-cta__copy p {
   color: var(--tz-text-muted);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 

@@ -2,7 +2,7 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedProducts.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium">已选择 {{ selectedProducts.length }} 个商品</span>
+        <span class="text-[14px] font-medium">已选择 {{ selectedProducts.length }} 个商品</span>
         <div class="flex flex-wrap gap-2">
           <Button v-if="canEdit" size="sm" @click="emit('batch-status', 'active')">
             <CircleCheck class="size-3.5" />
@@ -49,7 +49,7 @@
         <TableEmpty v-if="products.length === 0" :colspan="14">
           <div class="flex flex-col items-center text-muted-foreground">
             <PackageOpen class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无商品</span>
+            <span class="text-[14px]">暂无商品</span>
           </div>
         </TableEmpty>
 
@@ -99,14 +99,14 @@
               </DropdownMenu>
             </div>
           </TableCell>
-          <TableCell class="font-mono text-[10px] font-bold text-muted-foreground">{{ product.id }}</TableCell>
+          <TableCell class="font-mono text-[14px] font-bold text-muted-foreground">{{ product.id }}</TableCell>
           <TableCell class="max-w-36">
             <div v-if="skuEntries(product).length" class="flex max-w-36 flex-wrap gap-1" :title="skuTitle(product)">
               <span
                 v-for="entry in skuEntries(product)"
                 :key="entry.sku"
                 :class="[
-                  'max-w-full break-all rounded-md border px-1.5 py-0.5 font-mono text-[10px] font-bold leading-tight',
+                  'max-w-full break-all rounded-md border px-1.5 py-0.5 font-mono text-[14px] font-bold leading-tight',
                   entry.isDefault
                     ? 'border-admin-selected-border bg-admin-selected-soft text-admin-selected'
                     : entry.isInactive
@@ -115,23 +115,23 @@
                 ]"
               >
                 {{ entry.sku }}
-                <span v-if="entry.isDefault" class="ml-1 text-[9px] font-black">默认</span>
-                <span v-else-if="entry.isInactive" class="ml-1 text-[9px] font-black">停用</span>
+                <span v-if="entry.isDefault" class="ml-1 text-[14px] font-black">默认</span>
+                <span v-else-if="entry.isInactive" class="ml-1 text-[14px] font-black">停用</span>
               </span>
             </div>
-            <span v-else class="font-mono text-[11px] font-bold text-muted-foreground/80">-</span>
+            <span v-else class="font-mono text-[14px] font-bold text-muted-foreground/80">-</span>
           </TableCell>
           <TableCell>
             <ProductThumbnail :product="product" />
           </TableCell>
-          <TableCell class="max-w-72 truncate font-bold text-xs">{{ product.name }}</TableCell>
-          <TableCell class="max-w-32 truncate text-xs">
+          <TableCell class="max-w-72 truncate font-bold text-[14px]">{{ product.name }}</TableCell>
+          <TableCell class="max-w-32 truncate text-[14px]">
             <span v-if="product.brand?.name" class="font-semibold">{{ product.brand.name }}</span>
             <span v-else class="text-muted-foreground/60">未设置</span>
           </TableCell>
           <TableCell>
             <div class="flex items-baseline gap-1.5 tabular-nums">
- <span class="font-mono text-xs font-bold">
+ <span class="font-mono text-[14px] font-bold">
                 {{ formatMoney(Number(product.price_decimal), product.currency) }}
               </span>
             </div>
@@ -139,7 +139,7 @@
           <TableCell>
             <AdminStatusBadge v-if="Number(product.stock) === 0" tone="coral">缺货</AdminStatusBadge>
             <AdminStatusBadge v-else-if="Number(product.stock) < 10" tone="amber">{{ product.stock }}</AdminStatusBadge>
-            <span v-else class="font-mono text-xs font-bold tabular-nums">{{ product.stock }}</span>
+            <span v-else class="font-mono text-[14px] font-bold tabular-nums">{{ product.stock }}</span>
           </TableCell>
           <TableCell>
             <AdminStatusBadge :tone="statusTone(product.status)">{{ getStatusName(product.status) }}</AdminStatusBadge>
@@ -148,14 +148,14 @@
             <Star v-if="product.featured" class="mx-auto size-4 fill-amber-400 text-amber-500" aria-label="精选商品" />
             <span v-else class="text-muted-foreground/50">-</span>
           </TableCell>
-          <TableCell class="font-bold text-xs">{{ localeName(product.locale) }}</TableCell>
+          <TableCell class="font-bold text-[14px]">{{ localeName(product.locale) }}</TableCell>
           <TableCell>
             <ProductTranslationCoverage
               :group="product.translation_group"
               :locale-name="localeName"
             />
           </TableCell>
-          <TableCell class="font-mono text-[10px] text-muted-foreground/80">{{ formatDate(product.created_at) }}</TableCell>
+          <TableCell class="font-mono text-[14px] text-muted-foreground/80">{{ formatDate(product.created_at) }}</TableCell>
         </TableRow>
       </TableBody>
     </Table>

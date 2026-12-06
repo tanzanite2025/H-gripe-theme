@@ -1,5 +1,6 @@
 {
   "label": "Værktøjer",
+  "overviewLabel": "Værktøjsoversigt",
   "eyebrow": "Valg af cykelkomponenter",
   "description": "Søg, filtrer og sammenlign komponentspecifikationer. Hvert værktøj indeholder forklaringer til at forstå resultaterne.",
   "openTool": "Åbn værktøj",

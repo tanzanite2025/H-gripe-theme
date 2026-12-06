@@ -40,7 +40,7 @@
                {{ t('guidesTireTubeless.definitions.innerTube.description') }}
              </p>
              <div class="mt-auto pt-4 border-t tz-border-subtle w-full text-center">
-                <span class="text-xs font-mono tz-text-muted uppercase">{{ t('guidesTireTubeless.definitions.innerTube.label') }}</span>
+                <span class="text-[14px] font-mono tz-text-muted uppercase">{{ t('guidesTireTubeless.definitions.innerTube.label') }}</span>
              </div>
           </div>
 
@@ -51,7 +51,7 @@
                {{ t('guidesTireTubeless.definitions.tubeless.description') }}
              </p>
              <div class="mt-auto pt-4 border-t tz-border-subtle w-full text-center">
-                <span class="text-xs font-mono tz-text-muted uppercase">{{ t('guidesTireTubeless.definitions.tubeless.label') }}</span>
+                <span class="text-[14px] font-mono tz-text-muted uppercase">{{ t('guidesTireTubeless.definitions.tubeless.label') }}</span>
              </div>
           </div>
        </div>
@@ -59,7 +59,7 @@
        <div class="mt-8">
           <NuxtLink
             :to="localePath('/tools/tire-rim-width-compatibility-engine')"
-              class="inline-flex items-center justify-center rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-6 py-2 text-xs font-bold uppercase tracking-wider tz-text-primary shadow-md transition-colors hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)]"
+              class="inline-flex items-center justify-center rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-6 py-2 text-[14px] font-bold uppercase tracking-wider tz-text-primary shadow-md transition-colors hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)]"
           >
              {{ t('guidesTireTubeless.definitions.button') }}
           </NuxtLink>
@@ -78,7 +78,7 @@
         <!-- Compatibility Note -->
         <div class="mt-6 p-4 rounded-xl bg-[var(--tz-card-surface)] border border-amber-500/20 text-left max-w-3xl mx-auto shadow-md">
           <strong class="block text-amber-400 text-sm mb-2">{{ t('guidesTireTubeless.suitability.noteTitle') }}:</strong>
-              <p class="tz-text-secondary text-xs leading-relaxed">
+              <p class="tz-text-secondary text-[14px] leading-relaxed">
             {{ t('guidesTireTubeless.suitability.note') }}
           </p>
         </div>
@@ -91,15 +91,15 @@
        <div class="grid gap-4 md:grid-cols-3">
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-4 shadow-md border tz-border-subtle">
               <strong class="block tz-text-primary text-sm mb-2">{{ t('guidesTireTubeless.advantages.selfSealing.title') }}</strong>
-              <p class="text-xs tz-text-secondary leading-relaxed">{{ t('guidesTireTubeless.advantages.selfSealing.description') }}</p>
+              <p class="text-[14px] tz-text-secondary leading-relaxed">{{ t('guidesTireTubeless.advantages.selfSealing.description') }}</p>
           </div>
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-4 shadow-md border tz-border-subtle">
               <strong class="block tz-text-primary text-sm mb-2">{{ t('guidesTireTubeless.advantages.lowerPressure.title') }}</strong>
-              <p class="text-xs tz-text-secondary leading-relaxed">{{ t('guidesTireTubeless.advantages.lowerPressure.description') }}</p>
+              <p class="text-[14px] tz-text-secondary leading-relaxed">{{ t('guidesTireTubeless.advantages.lowerPressure.description') }}</p>
           </div>
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-4 shadow-md border tz-border-subtle">
               <strong class="block tz-text-primary text-sm mb-2">{{ t('guidesTireTubeless.advantages.rollingResistance.title') }}</strong>
-              <p class="text-xs tz-text-secondary leading-relaxed">{{ t('guidesTireTubeless.advantages.rollingResistance.description') }}</p>
+              <p class="text-[14px] tz-text-secondary leading-relaxed">{{ t('guidesTireTubeless.advantages.rollingResistance.description') }}</p>
           </div>
        </div>
     </div>
@@ -108,10 +108,10 @@
     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="rounded-2xl bg-[var(--tz-card-surface)] shadow-md p-6 text-center flex flex-col justify-center items-center hover:-translate-y-1 transition-transform">
            <h4 class="tz-text-secondary font-bold mb-2">{{ t('guidesTireTubeless.navigation.installation.title') }}</h4>
-           <p class="text-xs tz-text-muted mb-4">{{ t('guidesTireTubeless.navigation.installation.description') }}</p>
+           <p class="text-[14px] tz-text-muted mb-4">{{ t('guidesTireTubeless.navigation.installation.description') }}</p>
            <a
              href="#tubeless-installation"
-             class="rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-6 py-2 text-xs font-bold uppercase tracking-wider tz-text-primary shadow-md transition-colors hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)]"
+             class="rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-6 py-2 text-[14px] font-bold uppercase tracking-wider tz-text-primary shadow-md transition-colors hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)]"
            >
              {{ t('guidesTireTubeless.navigation.installation.button') }}
            </a>
@@ -119,10 +119,10 @@
 
         <div class="rounded-2xl bg-[var(--tz-card-surface)] shadow-md p-6 text-center flex flex-col justify-center items-center hover:-translate-y-1 transition-transform">
            <h4 class="tz-text-secondary font-bold mb-2">{{ t('guidesTireTubeless.navigation.pressure.title') }}</h4>
-           <p class="text-xs tz-text-muted mb-4">{{ t('guidesTireTubeless.navigation.pressure.description') }}</p>
+           <p class="text-[14px] tz-text-muted mb-4">{{ t('guidesTireTubeless.navigation.pressure.description') }}</p>
            <NuxtLink
              :to="localePath('/tools/dynamic-tire-pressure-calculator')"
-              class="rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-6 py-2 text-xs font-bold uppercase tracking-wider tz-text-primary shadow-md transition-colors hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)]"
+              class="rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-6 py-2 text-[14px] font-bold uppercase tracking-wider tz-text-primary shadow-md transition-colors hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)]"
            >
              {{ t('guidesTireTubeless.navigation.pressure.button') }}
            </NuxtLink>

@@ -103,7 +103,7 @@ const { openQuickBuy, openWhatsAppChat } = defineProps<{
   border: 1px solid var(--tz-action-primary);
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(5, 150, 105, 0.16);

@@ -21,7 +21,7 @@
           <Info class="mt-0.5 size-5 shrink-0 text-amber-600" />
           <div class="min-w-0">
             <p class="text-sm font-black">Google Indexing API</p>
-            <p class="mt-1 text-xs leading-5 text-muted-foreground">
+            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
               商品页不属于 Google Indexing API 的允许范围。请通过站点地图提交商品 URL，避免触发搜索政策风控。
             </p>
           </div>
@@ -33,7 +33,7 @@
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Product Resources</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Product Resources</p>
           <h2 class="mt-1 text-sm font-black">产品名称与实际路由</h2>
         </div>
         <div class="flex flex-col gap-2 sm:flex-row">

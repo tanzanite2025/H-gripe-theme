@@ -160,37 +160,37 @@ onMounted(() => { void load() })
 <template>
   <section class="space-y-5 rounded-[28px] border border-dashed border-border/80 bg-card p-5 shadow-sm sm:p-6">
     <div>
-      <p class="text-[10px] font-black uppercase tracking-[0.18em] text-violet-600">4PX Gateway Console</p>
+      <p class="text-[14px] font-black uppercase tracking-[0.18em] text-violet-600">4PX Gateway Console</p>
       <h2 class="mt-1 text-lg font-black">网关配置</h2>
-      <p class="mt-1 text-xs leading-5 text-muted-foreground">生产与测试凭据独立保存；Ping 只读验证，不写渠道或同步状态。</p>
+      <p class="mt-1 text-[14px] leading-5 text-muted-foreground">生产与测试凭据独立保存；Ping 只读验证，不写渠道或同步状态。</p>
     </div>
 
     <p v-if="error" role="alert" class="rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-3 text-sm font-medium text-red-700 dark:text-red-300">{{ error }}</p>
-    <p v-if="message" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-xs text-emerald-700">{{ message }}</p>
+    <p v-if="message" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-2 text-[14px] text-emerald-700">{{ message }}</p>
     <p v-if="syncResult" role="status" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3 py-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300">{{ syncSummary }}</p>
 
     <div class="grid gap-3 sm:grid-cols-2">
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">环境</span>
+        <span class="text-[14px] font-bold">环境</span>
         <select v-model="environment" :disabled="loading || saving || pinging || syncing" class="h-9 w-full rounded-md border border-border bg-background px-3 text-sm">
           <option value="production">生产</option>
           <option value="test">测试</option>
         </select>
       </label>
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">官方网关地址</span>
+        <span class="text-[14px] font-bold">官方网关地址</span>
         <Input v-model="form.endpoint" readonly />
       </label>
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">AppKey</span>
+        <span class="text-[14px] font-bold">AppKey</span>
         <Input v-model="form.app_key" type="password" :disabled="!canManage || loading" :placeholder="form.app_key_configured ? '已保存，留空保持不变' : '输入 AppKey'" />
       </label>
       <label class="space-y-1.5">
-        <span class="text-xs font-bold">AppSecret</span>
+        <span class="text-[14px] font-bold">AppSecret</span>
         <Input v-model="form.app_secret" type="password" :disabled="!canManage || loading" :placeholder="form.app_secret_configured ? '已保存，留空保持不变' : '输入 AppSecret'" />
       </label>
       <label class="space-y-1.5 sm:col-span-2">
-        <span class="text-xs font-bold">Access Token（可选）</span>
+        <span class="text-[14px] font-bold">Access Token（可选）</span>
         <Input v-model="form.access_token" type="password" :disabled="!canManage || loading" :placeholder="form.access_token_configured ? '已保存，留空保持不变' : '输入 Access Token（可选）'" />
       </label>
     </div>
@@ -207,12 +207,12 @@ onMounted(() => { void load() })
       </Button>
     </div>
 
-    <div v-if="pingResult" role="status" class="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
+    <div v-if="pingResult" role="status" class="flex items-center gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
       <CheckCircle2 class="size-4 shrink-0" />
       <span>{{ pingResult.message }} · {{ pingResult.latency_ms }} ms</span>
     </div>
 
-    <div v-if="form.last_sync_status" class="rounded-xl border border-border/70 bg-muted/30 p-3 text-xs text-muted-foreground">
+    <div v-if="form.last_sync_status" class="rounded-xl border border-border/70 bg-muted/30 p-3 text-[14px] text-muted-foreground">
       <p class="font-bold text-foreground">此环境最近同步：{{ form.last_sync_status === 'success' ? '成功' : '失败' }}</p>
       <p class="mt-1">扫描 {{ form.last_sync_scanned }} 项，新增 {{ form.last_sync_added }} 项，更新 {{ form.last_sync_updated }} 项，保留已启用 {{ form.last_sync_preserved_enabled }} 项</p>
       <p v-if="form.last_error" class="mt-1 break-words text-red-700 dark:text-red-300">{{ form.last_error }}</p>

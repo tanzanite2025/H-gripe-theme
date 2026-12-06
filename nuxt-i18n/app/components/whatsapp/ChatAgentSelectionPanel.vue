@@ -6,7 +6,7 @@
       class="chat-drawer-top-bar tz-mobile-chrome-top border-b tz-border-strong/[0.08] backdrop-blur-md"
     >
       <div class="px-3 py-2 flex items-center justify-between gap-3">
-        <div class="text-[11px] font-semibold uppercase tracking-[0.18em] tz-text-primary/45 select-none">Chat</div>
+        <div class="text-[14px] font-semibold uppercase tracking-[0.18em] tz-text-primary/45 select-none">Chat</div>
         <button
           type="button"
           class="tz-global-close-btn pointer-events-auto"
@@ -37,7 +37,7 @@
         <div class="space-y-2 mb-0">
           <div class="flex items-center gap-2 mb-2 pl-1">
             <div class="w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(5, 150, 105,0.8)] animate-pulse"></div>
-            <div class="text-xs font-bold text-emerald-600 uppercase tracking-wider">
+            <div class="text-[14px] font-bold text-emerald-600 uppercase tracking-wider">
               {{ t('chatModal.welcome.onlineTeam') }}
             </div>
           </div>

@@ -28,7 +28,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h2 class="text-sm font-black uppercase tracking-tight">{{ editorTitle }}</h2>
-            <p class="text-[11px] font-bold text-muted-foreground">{{ editorSubtitle }}</p>
+            <p class="text-[14px] font-bold text-muted-foreground">{{ editorSubtitle }}</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <Badge :variant="statusBadgeVariant">{{ versionStatusLabel }}</Badge>
@@ -71,7 +71,7 @@
                 <p
                   v-for="issue in validationIssues"
                   :key="`${issue.severity}-${issue.code}-${issue.step_key || issue.rule_key || issue.product_category_id || issue.message}`"
-                  class="text-xs font-bold"
+                  class="text-[14px] font-bold"
                 >
                   [{{ issue.severity }}] {{ issue.message }}
                 </p>
@@ -84,7 +84,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="text-sm font-black uppercase tracking-tight">步骤配置</h3>
-                <p class="text-[11px] font-bold text-muted-foreground">每一步只绑定产品分类，名称由系统按顺序生成。</p>
+                <p class="text-[14px] font-bold text-muted-foreground">每一步只绑定产品分类，名称由系统按顺序生成。</p>
               </div>
             </div>
 
@@ -118,7 +118,7 @@
                 </label>
 
                 <div class="mt-auto flex items-center justify-between gap-2 pt-3">
-                  <p class="font-mono text-[10px] font-bold text-muted-foreground">
+                  <p class="font-mono text-[14px] font-bold text-muted-foreground">
                     {{ normalizeKey(step.step_key) }}
                   </p>
                 </div>
@@ -133,7 +133,7 @@
             <div class="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h3 class="text-sm font-black uppercase tracking-tight">QUICK 统一弹层说明</h3>
-                <p class="text-[11px] font-bold text-muted-foreground">前台左右两列的问号都打开这同一份说明，未填写的语言回退基础文案。</p>
+                <p class="text-[14px] font-bold text-muted-foreground">前台左右两列的问号都打开这同一份说明，未填写的语言回退基础文案。</p>
               </div>
               <Badge variant="outline">{{ filledFlowHelpTranslationCount }}/{{ languageOptions.length }} languages</Badge>
             </div>
@@ -149,9 +149,9 @@
             </label>
 
             <details class="rounded-lg border border-dashed border-border/80 bg-background/50 px-3 py-2">
-              <summary class="cursor-pointer list-none text-xs font-black">
+              <summary class="cursor-pointer list-none text-[14px] font-black">
                 多语言说明
-                <span class="ml-1 font-mono text-[10px] text-muted-foreground">
+                <span class="ml-1 font-mono text-[14px] text-muted-foreground">
                   {{ filledFlowHelpTranslationCount }}/{{ languageOptions.length }}
                 </span>
               </summary>
@@ -162,12 +162,12 @@
                   class="min-w-0 rounded-lg border border-border/70 bg-background/70 p-2.5"
                 >
                   <div class="mb-2 flex items-center justify-between gap-2">
-                    <span class="truncate text-xs font-black">{{ languageLabel(translation.locale) }}</span>
-                    <span class="font-mono text-[10px] text-muted-foreground">{{ translation.locale }}</span>
+                    <span class="truncate text-[14px] font-black">{{ languageLabel(translation.locale) }}</span>
+                    <span class="font-mono text-[14px] text-muted-foreground">{{ translation.locale }}</span>
                   </div>
                   <Textarea
                     v-model="translation.help_text"
-                    class="min-h-14 resize-y text-xs"
+                    class="min-h-14 resize-y text-[14px]"
                     :placeholder="`请输入${languageLabel(translation.locale)}QUICK 弹层说明`"
                     :disabled="formDisabled"
                   />
@@ -180,7 +180,7 @@
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h3 class="text-sm font-black uppercase tracking-tight">候选预览</h3>
-                <p class="text-[11px] font-bold text-muted-foreground">基于已保存 version 查看某一步实际可选商品。</p>
+                <p class="text-[14px] font-bold text-muted-foreground">基于已保存 version 查看某一步实际可选商品。</p>
               </div>
               <div class="flex min-w-0 flex-1 flex-wrap items-end justify-end gap-2">
                 <label class="min-w-40 space-y-1.5">
@@ -208,7 +208,7 @@
             </div>
 
             <div v-if="previewResult" class="rounded-lg border border-dashed border-border/80 bg-background/70 p-3">
-              <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold text-muted-foreground">
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2 text-[14px] font-bold text-muted-foreground">
                 <span>{{ previewStepLabel }} / {{ previewResult.total }} products</span>
                 <span class="font-mono">v{{ previewResult.flow_version_id || selectedFlow?.version?.id }}</span>
               </div>
@@ -224,16 +224,16 @@
                     :alt="previewProductName(product)"
                     class="size-12 shrink-0 rounded-md object-cover"
                   >
-                  <div v-else class="grid size-12 shrink-0 place-items-center rounded-md bg-muted text-[10px] font-black text-muted-foreground">
+                  <div v-else class="grid size-12 shrink-0 place-items-center rounded-md bg-muted text-[14px] font-black text-muted-foreground">
                     QUICK
                   </div>
                   <div class="min-w-0 flex-1">
-                    <p class="truncate text-xs font-black">{{ previewProductName(product) }}</p>
-                    <p class="truncate font-mono text-[10px] font-bold text-muted-foreground">{{ product.sku || product.slug }}</p>
+                    <p class="truncate text-[14px] font-black">{{ previewProductName(product) }}</p>
+                    <p class="truncate font-mono text-[14px] font-bold text-muted-foreground">{{ product.sku || product.slug }}</p>
                     <div class="mt-1 flex flex-wrap items-center gap-1">
                       <Badge variant="outline">{{ previewProductScopeLabel }}</Badge>
                       <Badge :variant="product.availability === 'in_stock' ? 'secondary' : 'outline'">{{ product.availability || 'unknown' }}</Badge>
-                      <span class="text-[11px] font-black">{{ previewProductPrice(product) }}</span>
+                      <span class="text-[14px] font-black">{{ previewProductPrice(product) }}</span>
                     </div>
                   </div>
                 </div>
@@ -327,7 +327,7 @@ const previewResult = ref<QuickBuyPreviewResult | null>(null)
 const authStore = useAuthStore()
 let nextStepClientID = 1
 
-const nativeSelectClass = 'h-9 w-full rounded-lg border border-dashed border-border/80 bg-background px-3 text-xs font-bold outline-none transition focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50'
+const nativeSelectClass = 'h-9 w-full rounded-lg border border-dashed border-border/80 bg-background px-3 text-[14px] font-bold outline-none transition focus:ring-2 focus:ring-ring/40 disabled:cursor-not-allowed disabled:opacity-50'
 
 const editorTitle = computed(() => selectedFlow.value ? selectedFlow.value.name : '新建 QUICK Flow')
 const editorSubtitle = computed(() => {
@@ -713,7 +713,7 @@ onMounted(() => {
 <style scoped>
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;

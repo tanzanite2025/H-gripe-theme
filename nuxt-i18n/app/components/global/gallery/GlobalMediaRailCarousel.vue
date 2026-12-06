@@ -280,7 +280,7 @@ const updateActiveSlide = () => {
 .global-media-rail-carousel__eyebrow {
   margin: 0;
   color: #059669;
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
@@ -319,7 +319,7 @@ const updateActiveSlide = () => {
   border-radius: 999px;
   background: var(--tz-surface-card);
   color: var(--tz-text-accent);
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -432,7 +432,7 @@ const updateActiveSlide = () => {
 .global-media-rail-carousel__caption-title {
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -443,7 +443,7 @@ const updateActiveSlide = () => {
   display: -webkit-box;
   overflow: hidden;
   color: var(--tz-text-secondary);
-  font-size: 0.625rem;
+  font-size: 14px;
   line-height: 1.45;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

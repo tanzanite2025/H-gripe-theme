@@ -1,6 +1,10 @@
 {
   "title": "Rim Test",
   "intro": "This section summarises how our carbon rims are validated in our in-house lab, including strength, impact, inflation pressure, radial load, spoke-hole tension, cutting-piece inspection, and X-ray flatness checks.",
+  "navigation": {
+    "previousTests": "Scroll to earlier tests",
+    "nextTests": "Scroll to later tests"
+  },
   "labels": {
     "purpose": "Purpose:",
     "testMethod": "Test Method:",

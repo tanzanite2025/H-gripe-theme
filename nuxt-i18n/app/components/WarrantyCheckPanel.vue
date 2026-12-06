@@ -365,7 +365,7 @@ const resetForm = () => {
 }
 
 .warranty-check__help {
-  font-size: 0.8rem;
+  font-size: 14px;
   color: var(--tz-text-muted);
   margin-top: 0.5rem;
 }
@@ -398,7 +398,7 @@ const resetForm = () => {
   text-align: left;
   padding-left: 1.5rem;
   color: var(--tz-text-secondary);
-  font-size: 0.85rem;
+  font-size: 14px;
   margin-bottom: 1rem;
 }
 
@@ -407,7 +407,7 @@ const resetForm = () => {
 }
 
 .warranty-check__error-contact {
-  font-size: 0.85rem;
+  font-size: 14px;
   margin-bottom: 1rem;
 }
 
@@ -419,7 +419,7 @@ const resetForm = () => {
   border-radius: 9999px;
   color: var(--tz-text-primary);
   text-decoration: none;
-  font-size: 0.85rem;
+  font-size: 14px;
   box-shadow: 0 6px 16px rgba(20, 32, 43, 0.08);
   transition: all 0.18s ease;
   align-items: center;
@@ -483,7 +483,7 @@ const resetForm = () => {
 
 .warranty-check__info-label {
   color: var(--tz-text-secondary);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 .warranty-check__info-value {
@@ -538,7 +538,7 @@ const resetForm = () => {
   gap: 0.5rem;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--tz-border-subtle);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 .warranty-check__record-item:last-child {
@@ -550,7 +550,7 @@ const resetForm = () => {
   background: var(--tz-site-accent-soft-surface);
   color: var(--tz-site-accent);
   border-radius: 9999px;
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .warranty-check__record-date {
@@ -569,7 +569,7 @@ const resetForm = () => {
 
 .warranty-check__no-records p {
   color: var(--tz-text-muted);
-  font-size: 0.85rem;
+  font-size: 14px;
   margin: 0;
 }
 
@@ -585,7 +585,7 @@ const resetForm = () => {
   flex: 1;
   padding: var(--tz-pill-button-padding-block) 1rem;
   border-radius: 9999px;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 500;
   text-align: center;
   text-decoration: none;

@@ -36,16 +36,16 @@
             </TableCell>
           </TableRow>
           <TableRow v-for="rule in rules" :key="rule.id">
- <TableCell class="font-mono text-xs">{{ rule.source_path }}</TableCell>
- <TableCell class="font-mono text-xs">{{ rule.target_path }}</TableCell>
- <TableCell class="font-mono text-xs">{{ rule.status_code }}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ rule.source_path }}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ rule.target_path }}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ rule.status_code }}</TableCell>
             <TableCell>
               <AdminStatusBadge :tone="stateTone(rule.state)">
                 {{ stateLabel(rule.state) }}
               </AdminStatusBadge>
             </TableCell>
- <TableCell class="max-w-72 truncate text-xs" :title="rule.reason">{{ rule.reason }}</TableCell>
- <TableCell class="text-xs text-muted-foreground">{{ formatRouteCatalogDate(rule.published_at) }}</TableCell>
+ <TableCell class="max-w-72 truncate text-[14px]" :title="rule.reason">{{ rule.reason }}</TableCell>
+ <TableCell class="text-[14px] text-muted-foreground">{{ formatRouteCatalogDate(rule.published_at) }}</TableCell>
  <TableCell class="text-right">
  <div class="inline-flex gap-1">
                 <Button
@@ -86,15 +86,15 @@
 
  <form class="space-y-4" @submit.prevent="create">
  <label class="block space-y-1">
- <span class="text-xs font-bold">来源路径</span>
+ <span class="text-[14px] font-bold">来源路径</span>
             <Input v-model="form.source_path" autocomplete="off" placeholder="/legacy-page" />
           </label>
  <label class="block space-y-1">
- <span class="text-xs font-bold">目标路径</span>
+ <span class="text-[14px] font-bold">目标路径</span>
             <Input v-model="form.target_path" autocomplete="off" placeholder="/support/faqs" />
           </label>
  <label class="block space-y-1">
- <span class="text-xs font-bold">永久跳转状态码</span>
+ <span class="text-[14px] font-bold">永久跳转状态码</span>
             <Select v-model="form.status_code">
               <SelectTrigger><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -104,7 +104,7 @@
             </Select>
           </label>
  <label class="block space-y-1">
- <span class="text-xs font-bold">变更原因</span>
+ <span class="text-[14px] font-bold">变更原因</span>
             <Input v-model="form.reason" autocomplete="off" placeholder="例如：旧版帮助中心路径迁移" />
           </label>
 

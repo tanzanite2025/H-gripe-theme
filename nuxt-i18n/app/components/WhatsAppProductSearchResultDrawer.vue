@@ -17,7 +17,7 @@
             <div class="flex flex-col gap-1 min-w-0">
               <div class="wa-drawer-title">
                 Search results
-                <span v-if="agent" class="text-xs tz-text-secondary ml-1">({{ agent.name }})</span>
+                <span v-if="agent" class="text-[14px] tz-text-secondary ml-1">({{ agent.name }})</span>
               </div>
               <div v-if="query" class="tz-caption tz-text-muted truncate">
                 Keyword: <span class="tz-text-primary">{{ query }}</span>
@@ -88,7 +88,7 @@
                         <div class="text-sm font-semibold tz-text-primary truncate">
                           {{ product.title }}
                         </div>
-                        <div v-if="product.price" class="text-xs text-[#059669] mt-1">
+                        <div v-if="product.price" class="text-[14px] text-[#059669] mt-1">
                           {{ product.price }}
                         </div>
                         <div v-if="product.variants?.length" class="mt-1 tz-caption tz-text-muted">
@@ -134,7 +134,7 @@
                   class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full border tz-border-strong/30 tz-caption tz-text-secondary hover:tz-surface-subtle transition-colors"
                   @click="backToList"
                 >
-                  <span class="text-xs">←</span>
+                  <span class="text-[14px]">←</span>
                   <span>返回商品列表</span>
                 </button>
                 <div class="text-sm font-semibold tz-text-primary truncate">
@@ -159,7 +159,7 @@
                       </div>
                       <div
                         v-if="selectedConfigPriceLabel"
-                        class="text-xs text-[#059669] mt-1"
+                        class="text-[14px] text-[#059669] mt-1"
                       >
                         {{ selectedConfigPriceLabel }}
                       </div>
@@ -189,7 +189,7 @@
                       v-if="configVariants.length > 1"
                       id="wa-config-variant"
                       v-model.number="selectedConfigVariantId"
-                      class="mt-2 w-full rounded-xl border tz-border-subtle tz-surface-panel px-3 py-2 text-xs tz-text-primary focus:border-emerald-600 focus:outline-none"
+                      class="mt-2 w-full rounded-xl border tz-border-subtle tz-surface-panel px-3 py-2 text-[14px] tz-text-primary focus:border-emerald-600 focus:outline-none"
                     >
                       <option
                         v-for="variant in configVariants"
@@ -213,7 +213,7 @@
                           <dt class="tz-compact-label tz-text-muted">
                             {{ option.label }}
                           </dt>
-                          <dd class="mt-1 text-xs font-semibold tz-text-primary">
+                          <dd class="mt-1 text-[14px] font-semibold tz-text-primary">
                             {{ option.value }}<span v-if="option.unit"> {{ option.unit }}</span>
                           </dd>
                         </div>
@@ -231,7 +231,7 @@
                   </div>
                   <button
                     type="button"
-                    class="tz-pill-button-standard-size mt-1 inline-flex items-center justify-center px-4 rounded-full bg-white text-xs font-medium text-slate-950 border tz-border-strong/70 hover:bg-white/90 transition-colors"
+                    class="tz-pill-button-standard-size mt-1 inline-flex items-center justify-center px-4 rounded-full bg-white text-[14px] font-medium text-slate-950 border tz-border-strong/70 hover:bg-white/90 transition-colors"
                     @click="handleConfirmConfig"
                   >
                     发送配置给客服

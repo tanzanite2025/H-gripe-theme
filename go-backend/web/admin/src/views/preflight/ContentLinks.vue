@@ -16,7 +16,7 @@
 
     <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
       <div v-for="item in summaryItems" :key="item.label" class="border bg-card px-4 py-3">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
         <p class="mt-2 text-2xl font-black" :class="item.tone">{{ item.value }}</p>
       </div>
     </section>
@@ -24,7 +24,7 @@
     <section class="border bg-card p-4">
       <div class="grid gap-3 xl:grid-cols-[minmax(0,1fr)_auto] xl:items-end">
         <label class="grid gap-1.5">
-          <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">检测页面</span>
+          <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">检测页面</span>
           <Select v-model="targetURL" :disabled="running || targetOptionsLoading">
             <SelectTrigger class="h-10 w-full min-w-0">
               <SelectValue placeholder="选择页面" />
@@ -47,7 +47,7 @@
     <section class="border bg-card p-4">
       <div class="grid gap-3 lg:grid-cols-[11rem_11rem_minmax(0,1fr)_auto] lg:items-end">
         <label class="grid gap-1.5">
-          <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">状态</span>
+          <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">状态</span>
           <Select v-model="stateFilter">
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -61,7 +61,7 @@
           </Select>
         </label>
         <label class="grid gap-1.5">
-          <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">修正</span>
+          <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">修正</span>
           <Select v-model="fixableFilter">
             <SelectTrigger><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -72,7 +72,7 @@
           </Select>
         </label>
         <label class="grid gap-1.5">
-          <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">搜索</span>
+          <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">搜索</span>
           <Input v-model="search" placeholder="页面、目标或文案" @keyup.enter="applyFilters" />
         </label>
         <Button variant="outline" :disabled="loading" @click="applyFilters">
@@ -85,7 +85,7 @@
     <section class="overflow-hidden border bg-card">
       <div class="overflow-x-auto">
         <table class="w-full min-w-[1120px] text-sm">
-          <thead class="border-b bg-muted/30 text-left text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <thead class="border-b bg-muted/30 text-left text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             <tr>
               <th class="px-4 py-3">页面</th>
               <th class="px-4 py-3">链接目标</th>
@@ -106,40 +106,40 @@
             <tr v-for="issue in issues" :key="issue.id">
               <td class="px-4 py-3">
                 <div class="max-w-72">
-                  <p class="truncate font-mono text-xs" :title="issue.target_url">{{ pathLabel(issue.target_url) }}</p>
-                  <p class="mt-1 text-[10px] text-muted-foreground">{{ formatDate(issue.last_detected_at) }}</p>
+                  <p class="truncate font-mono text-[14px]" :title="issue.target_url">{{ pathLabel(issue.target_url) }}</p>
+                  <p class="mt-1 text-[14px] text-muted-foreground">{{ formatDate(issue.last_detected_at) }}</p>
                 </div>
               </td>
               <td class="px-4 py-3">
                 <button
                   type="button"
-                  class="flex max-w-72 items-center gap-1 truncate font-mono text-xs text-primary"
+                  class="flex max-w-72 items-center gap-1 truncate font-mono text-[14px] text-primary"
                   :title="issue.link_url"
                   @click="openExternal(issue.link_url)"
                 >
                   <ExternalLink class="size-3 shrink-0" />
                   <span class="truncate">{{ pathLabel(issue.link_url) }}</span>
                 </button>
-                <p class="mt-1 truncate text-[10px] text-muted-foreground" :title="issue.selector">{{ issue.selector }}</p>
+                <p class="mt-1 truncate text-[14px] text-muted-foreground" :title="issue.selector">{{ issue.selector }}</p>
               </td>
               <td class="px-4 py-3">
                 <p class="max-w-44 truncate font-bold" :title="issue.link_text">{{ issue.link_text }}</p>
               </td>
               <td class="px-4 py-3">
                 <p class="max-w-64 truncate font-bold" :title="issue.suggested_text">{{ issue.suggested_text || '-' }}</p>
-                <p v-if="issue.fix_error" class="mt-1 max-w-64 truncate text-[10px] text-rose-600" :title="issue.fix_error">{{ issue.fix_error }}</p>
+                <p v-if="issue.fix_error" class="mt-1 max-w-64 truncate text-[14px] text-rose-600" :title="issue.fix_error">{{ issue.fix_error }}</p>
               </td>
               <td class="px-4 py-3">
                 <AdminStatusBadge :tone="fixStatusTone(issue.fix_status)">
                   {{ fixStatusLabel(issue.fix_status) }}
                 </AdminStatusBadge>
-                <p class="mt-1 max-w-48 truncate font-mono text-[10px] text-muted-foreground" :title="sourceLabel(issue)">
+                <p class="mt-1 max-w-48 truncate font-mono text-[14px] text-muted-foreground" :title="sourceLabel(issue)">
                   {{ sourceLabel(issue) }}
                 </p>
-                <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground" :title="issue.rule_id">
+                <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground" :title="issue.rule_id">
                   rule={{ issue.rule_id }}
                 </p>
-                <p v-if="issue.provider_audit_id" class="truncate font-mono text-[10px] text-muted-foreground" :title="issue.provider_audit_id">
+                <p v-if="issue.provider_audit_id" class="truncate font-mono text-[14px] text-muted-foreground" :title="issue.provider_audit_id">
                   provider={{ issue.provider_audit_id }}
                 </p>
               </td>

@@ -247,7 +247,7 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
       <div class="flex min-w-[12rem] flex-1 items-center gap-1">
         <Input
           v-model="linkURL"
-          class="h-7 min-w-0 text-xs"
+          class="h-7 min-w-0 text-[14px]"
           placeholder="链接 URL"
           @keydown.enter.prevent="insertLink"
         />
@@ -259,7 +259,7 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
       <div class="flex min-w-[14rem] flex-1 items-center gap-1">
         <Input
           v-model="mediaURL"
-          class="h-7 min-w-0 text-xs"
+          class="h-7 min-w-0 text-[14px]"
           placeholder="视频 URL"
           @keydown.enter.prevent="insertVideoURL"
         />

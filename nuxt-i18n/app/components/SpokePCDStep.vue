@@ -325,7 +325,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   background: var(--pcd-step-accent);
   color: #ffffff;
   font-family: var(--tz-font-ui);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -341,7 +341,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   max-width: 70rem;
   margin: 3px 0 0;
   color: var(--pcd-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -372,7 +372,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   margin-bottom: 4px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -389,7 +389,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
 .spoke-pcd-step__input-help {
   margin: 4px 0 0;
   color: var(--pcd-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -403,7 +403,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.72);
   color: #065f46;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -417,14 +417,14 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   border-radius: 9999px;
   background: rgba(5, 150, 105, 0.12);
   color: #047857;
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
 .spoke-pcd-step__orientation-note strong {
   display: block;
   margin-bottom: 2px;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -452,7 +452,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
 .spoke-pcd-step__wheel-card legend {
   padding: 0 6px;
   color: #047857;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -462,7 +462,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   border-radius: 9999px;
   background: rgba(5, 150, 105, 0.08);
   color: #047857;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.35;
   text-align: center;
@@ -479,7 +479,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   gap: 5px;
   min-width: 0;
   color: #047857;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.25;
 }
@@ -502,7 +502,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   background: transparent;
   color: var(--pcd-step-text);
   padding: 8px 5px 8px 11px;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -515,7 +515,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   padding-right: 10px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
 }
 

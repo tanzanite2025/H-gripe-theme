@@ -2,7 +2,7 @@
   <section class="space-y-3 border-t border-dashed pt-5">
     <div class="flex items-center justify-between gap-3">
       <h3 class="text-sm font-black uppercase text-foreground">客户附件</h3>
-      <span class="text-xs text-muted-foreground">{{ attachments.length }} 个</span>
+      <span class="text-[14px] text-muted-foreground">{{ attachments.length }} 个</span>
     </div>
 
     <div v-if="loading" class="rounded-lg border border-dashed p-5 text-center text-sm text-muted-foreground">
@@ -18,7 +18,7 @@
         class="overflow-hidden rounded-lg border bg-background"
       >
         <AuthorizedPrivateOrderAttachmentPreviewAndDownload class="p-3" :path="attachmentUrl(attachment)" :label="attachment.filename || '售后附件'" :filename="attachment.filename || 'attachment'" />
-        <p class="px-3 pb-3 text-xs text-muted-foreground">{{ attachment.content_type || attachment.kind || '文件附件' }} · {{ attachment.size_bytes || 0 }} B</p>
+        <p class="px-3 pb-3 text-[14px] text-muted-foreground">{{ attachment.content_type || attachment.kind || '文件附件' }} · {{ attachment.size_bytes || 0 }} B</p>
       </article>
     </div>
   </section>

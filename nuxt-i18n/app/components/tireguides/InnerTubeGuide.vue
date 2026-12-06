@@ -4,9 +4,9 @@
       :title="t('guidesTireInnerTube.page.title')"
       :description="t('guidesTireInnerTube.page.summary')"
     >
-      <p v-if="siteTitle.trim()" class="mt-2 text-xs tz-text-muted">{{ t('guidesTireInnerTube.page.publisher', { brand: siteTitle.trim() }) }}</p>
+      <p v-if="siteTitle.trim()" class="mt-2 text-[14px] tz-text-muted">{{ t('guidesTireInnerTube.page.publisher', { brand: siteTitle.trim() }) }}</p>
       <nav :aria-label="t('guidesTireInnerTube.page.contentsLabel')" class="mt-4 border-t tz-border-subtle pt-3">
-        <ul class="flex flex-wrap gap-x-5 gap-y-2 text-xs font-semibold">
+        <ul class="flex flex-wrap gap-x-5 gap-y-2 text-[14px] font-semibold">
           <li v-for="section in innerTubeGuideContentSectionLinks" :key="section.id">
             <a :href="router.resolve(createInnerTubeGuideContentSectionRouteLocation(section.id)).href" class="tz-text-primary underline underline-offset-4" @click="navigateToInnerTubeGuideContentSection(section.id, $event)">{{ t(`guidesTireInnerTube.page.contents.${section.labelKey}`) }}</a>
           </li>
@@ -20,7 +20,7 @@
         :tab-list-label="t('guidesTireInnerTube.tabs.ariaLabel')"
         @select="selectInnerTubeGuideContentPanel"
       />
-      <p class="mt-2 px-2 text-center text-xs leading-relaxed tz-text-secondary">
+      <p class="mt-2 px-2 text-center text-[14px] leading-relaxed tz-text-secondary">
         {{ activeInnerTubeGuideTab === 'introduction'
           ? t('guidesTireInnerTube.tabs.introductionDescription')
           : t('guidesTireInnerTube.tabs.calculatorDescription') }}
@@ -46,7 +46,7 @@
             </h2>
           </div>
 
-          <p class="tz-text-secondary text-xs leading-snug">
+          <p class="tz-text-secondary text-[14px] leading-snug">
             {{ t('guidesTireInnerTube.steps.size.description') }}
           </p>
         </div>
@@ -54,7 +54,7 @@
        <div class="shrink-0">
          <button
           type="button"
-          class="inline-flex items-center justify-center rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-5 py-2 text-xs font-bold uppercase tracking-wider tz-text-primary shadow-md hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)] transition-colors"
+          class="inline-flex items-center justify-center rounded-full bg-[var(--tz-card-surface)] border tz-border-subtle px-5 py-2 text-[14px] font-bold uppercase tracking-wider tz-text-primary shadow-md hover:border-[rgba(5, 150, 105,0.28)] hover:tz-surface-subtle hover:text-[var(--tz-site-accent)] transition-colors"
           @click="openInnerTubeSearch"
         >
           {{ t('guidesTireInnerTube.actions.findTube') }}
@@ -78,7 +78,7 @@
           <h2 class="sizecharts-section__step-title">
             {{ t('guidesTireInnerTube.steps.valve.title') }}
           </h2>
-          <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('guidesTireInnerTube.valves.introduction') }}
           </p>
         </div>
@@ -108,10 +108,10 @@
               {{ t(`guidesTireInnerTube.valves.${valveType}.type`) }}
             </span>
           </div>
-          <p class="mt-2 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-2 text-[14px] leading-relaxed tz-text-secondary">
             {{ t(`guidesTireInnerTube.valves.${valveType}.description`) }}
           </p>
-          <p class="mt-2 text-[11px] font-semibold leading-relaxed tz-text-primary">
+          <p class="mt-2 text-[14px] font-semibold leading-relaxed tz-text-primary">
             {{ t(`guidesTireInnerTube.valves.${valveType}.fit`) }}
           </p>
         </article>
@@ -122,7 +122,7 @@
           <h3 class="text-sm font-bold tz-text-primary">
             {{ t('guidesTireInnerTube.valves.measure.title') }}
           </h3>
-          <ol class="mt-2 space-y-2 text-xs leading-relaxed tz-text-secondary">
+          <ol class="mt-2 space-y-2 text-[14px] leading-relaxed tz-text-secondary">
             <li class="flex gap-2">
               <span class="font-bold tz-text-primary">1.</span>
               <span>{{ t('guidesTireInnerTube.valves.measure.stepOne') }}</span>
@@ -136,7 +136,7 @@
               <span>{{ t('guidesTireInnerTube.valves.measure.stepThree') }}</span>
             </li>
           </ol>
-          <p class="mt-3 rounded-lg bg-amber-50/70 p-2 text-[11px] font-semibold leading-relaxed text-amber-900">
+          <p class="mt-3 rounded-lg bg-amber-50/70 p-2 text-[14px] font-semibold leading-relaxed text-amber-900">
             {{ t('guidesTireInnerTube.valves.measure.warning') }}
           </p>
         </section>
@@ -146,7 +146,7 @@
             {{ t('guidesTireInnerTube.valves.holeReference.title') }}
           </h3>
           <div class="mt-2 overflow-hidden rounded-lg border tz-border-subtle">
-            <table class="min-w-full text-left text-[11px] leading-relaxed">
+            <table class="min-w-full text-left text-[14px] leading-relaxed">
               <thead class="tz-surface-muted">
                 <tr>
                   <th class="px-2 py-2 font-semibold tz-text-primary">
@@ -169,7 +169,7 @@
               </tbody>
             </table>
           </div>
-          <p class="mt-2 text-[11px] leading-relaxed tz-text-secondary">
+          <p class="mt-2 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('guidesTireInnerTube.valves.holeReference.note') }}
           </p>
         </section>
@@ -179,7 +179,7 @@
         <h3 class="text-sm font-bold text-sky-950">
           {{ t('guidesTireInnerTube.valves.tubeless.title') }}
         </h3>
-        <p class="mt-1 text-xs leading-relaxed text-sky-950/80">
+        <p class="mt-1 text-[14px] leading-relaxed text-sky-950/80">
           {{ t('guidesTireInnerTube.valves.tubeless.description') }}
         </p>
       </div>
@@ -198,7 +198,7 @@
          <h3 class="text-sm font-semibold tz-text-primary">
            {{ t('guidesTireInnerTube.materials.title') }}
          </h3>
-         <p class="mx-auto mt-1 max-w-3xl text-xs leading-relaxed tz-text-secondary">
+         <p class="mx-auto mt-1 max-w-3xl text-[14px] leading-relaxed tz-text-secondary">
            {{ t('guidesTireInnerTube.materials.description') }}
          </p>
          <div class="mt-3 grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -210,10 +210,10 @@
              <strong class="block text-sm font-bold tz-text-primary">
                {{ t(`guidesTireInnerTube.materials.${material}.title`) }}
              </strong>
-             <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+             <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
                {{ t(`guidesTireInnerTube.materials.${material}.description`) }}
              </p>
-             <p class="mt-2 text-[11px] font-semibold leading-relaxed tz-text-primary">
+             <p class="mt-2 text-[14px] font-semibold leading-relaxed tz-text-primary">
                {{ t(`guidesTireInnerTube.materials.${material}.fit`) }}
              </p>
            </div>
@@ -224,7 +224,7 @@
           <!-- Standard -->
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-3 shadow-md border tz-border-subtle hover:tz-surface-subtle transition-colors">
                 <strong class="block tz-text-primary text-sm font-bold mb-2">{{ t('guidesTireInnerTube.models.standard.title') }}</strong>
-                <p class="text-xs tz-text-secondary leading-relaxed">
+                <p class="text-[14px] tz-text-secondary leading-relaxed">
                 {{ t('guidesTireInnerTube.models.standard.description') }}
               </p>
           </div>
@@ -232,7 +232,7 @@
           <!-- Air Plus -->
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-3 shadow-md border tz-border-subtle hover:tz-surface-subtle transition-colors">
               <strong class="block tz-text-primary text-sm font-bold mb-2">{{ t('guidesTireInnerTube.models.airPlus.title') }}</strong>
-                <p class="text-xs tz-text-secondary leading-relaxed">
+                <p class="text-[14px] tz-text-secondary leading-relaxed">
                 {{ t('guidesTireInnerTube.models.airPlus.description') }}
               </p>
           </div>
@@ -240,7 +240,7 @@
           <!-- Extralight -->
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-3 shadow-md border tz-border-subtle hover:tz-surface-subtle transition-colors">
               <strong class="block tz-text-primary text-sm font-bold mb-2">{{ t('guidesTireInnerTube.models.extralight.title') }}</strong>
-                <p class="text-xs tz-text-secondary leading-relaxed">
+                <p class="text-[14px] tz-text-secondary leading-relaxed">
                 {{ t('guidesTireInnerTube.models.extralight.description') }}
               </p>
           </div>
@@ -248,7 +248,7 @@
            <!-- Freeride -->
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-3 shadow-md border tz-border-subtle hover:tz-surface-subtle transition-colors">
                 <strong class="block tz-text-primary text-sm font-bold mb-2">{{ t('guidesTireInnerTube.models.freeride.title') }}</strong>
-                <p class="text-xs tz-text-secondary leading-relaxed">
+                <p class="text-[14px] tz-text-secondary leading-relaxed">
                 {{ t('guidesTireInnerTube.models.freeride.description') }}
               </p>
           </div>
@@ -256,7 +256,7 @@
            <!-- Downhill -->
           <div class="rounded-xl bg-[var(--tz-card-surface)] p-3 shadow-md border tz-border-subtle hover:tz-surface-subtle transition-colors">
                 <strong class="block tz-text-primary text-sm font-bold mb-2">{{ t('guidesTireInnerTube.models.downhill.title') }}</strong>
-                <p class="text-xs tz-text-secondary leading-relaxed">
+                <p class="text-[14px] tz-text-secondary leading-relaxed">
                 {{ t('guidesTireInnerTube.models.downhill.description') }}
               </p>
           </div>
@@ -270,7 +270,7 @@
           <h2 class="sizecharts-section__step-title">
             {{ t('guidesTireInnerTube.advanced.title') }}
           </h2>
-          <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('guidesTireInnerTube.advanced.description') }}
           </p>
         </div>
@@ -281,10 +281,10 @@
           <h3 class="text-sm font-bold tz-text-primary">
             {{ t('guidesTireInnerTube.advanced.carbonValveHole.title') }}
           </h3>
-          <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('guidesTireInnerTube.advanced.carbonValveHole.description') }}
           </p>
-          <p class="mt-2 text-[11px] font-semibold leading-relaxed tz-text-primary">
+          <p class="mt-2 text-[14px] font-semibold leading-relaxed tz-text-primary">
             {{ t('guidesTireInnerTube.advanced.carbonValveHole.rule') }}
           </p>
         </article>
@@ -293,10 +293,10 @@
           <h3 class="text-sm font-bold tz-text-primary">
             {{ t('guidesTireInnerTube.advanced.co2Seal.title') }}
           </h3>
-          <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('guidesTireInnerTube.advanced.co2Seal.description') }}
           </p>
-          <p class="mt-2 text-[11px] font-semibold leading-relaxed tz-text-primary">
+          <p class="mt-2 text-[14px] font-semibold leading-relaxed tz-text-primary">
             {{ t('guidesTireInnerTube.advanced.co2Seal.rule') }}
           </p>
         </article>
@@ -323,7 +323,7 @@
           <p class="mt-1">{{ t(`guidesTireInnerTube.references.source${index + 1}.description`) }}</p>
         </li>
       </ul>
-      <p class="mt-3 text-xs leading-relaxed tz-text-muted">{{ t('guidesTireInnerTube.references.scope') }}</p>
+      <p class="mt-3 text-[14px] leading-relaxed tz-text-muted">{{ t('guidesTireInnerTube.references.scope') }}</p>
     </section>
   </article>
 </template>

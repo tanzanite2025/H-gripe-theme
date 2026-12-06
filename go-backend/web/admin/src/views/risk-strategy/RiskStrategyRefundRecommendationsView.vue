@@ -18,7 +18,7 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_180px_1fr_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
           <select v-model="filters.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="">全部</option>
             <option value="pending">待处理</option>
@@ -28,7 +28,7 @@
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
           <select v-model="filters.provider" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="">全部</option>
             <option value="stripe">Stripe</option>
@@ -37,11 +37,11 @@
         </label>
         <div class="hidden md:block" />
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" :disabled="loading">
+          <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="loading">
             <Search class="size-3.5" />
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             重置
           </Button>
         </div>
@@ -71,14 +71,14 @@
               :class="selectedRecommendation?.id === item.id ? 'bg-primary/5' : ''"
               @click="selectRecommendation(item)"
             >
-              <TableCell class="font-mono text-xs">#{{ item.id }}</TableCell>
-              <TableCell class="font-mono text-xs uppercase">{{ item.provider || '-' }}</TableCell>
+              <TableCell class="font-mono text-[14px]">#{{ item.id }}</TableCell>
+              <TableCell class="font-mono text-[14px] uppercase">{{ item.provider || '-' }}</TableCell>
               <TableCell><RiskStrategyStatusPill :status="item.status" /></TableCell>
-              <TableCell class="text-xs">{{ refundRecommendationSourceLabel(item.source_kind) }}</TableCell>
-              <TableCell class="font-mono text-xs">{{ formatMinorMoney(item.recommended_amount_minor, item.currency) }}</TableCell>
-              <TableCell class="font-mono text-xs">{{ item.order_id ? `#${item.order_id}` : '-' }}</TableCell>
-              <TableCell class="max-w-[180px] truncate font-mono text-xs">{{ item.provider_payment_id || item.payment_intent_id || item.charge_id || '-' }}</TableCell>
-              <TableCell class="text-xs" :class="isEvidenceSoon(item.review_by) ? 'font-semibold text-rose-600' : 'text-muted-foreground'">{{ formatDate(item.review_by) }}</TableCell>
+              <TableCell class="text-[14px]">{{ refundRecommendationSourceLabel(item.source_kind) }}</TableCell>
+              <TableCell class="font-mono text-[14px]">{{ formatMinorMoney(item.recommended_amount_minor, item.currency) }}</TableCell>
+              <TableCell class="font-mono text-[14px]">{{ item.order_id ? `#${item.order_id}` : '-' }}</TableCell>
+              <TableCell class="max-w-[180px] truncate font-mono text-[14px]">{{ item.provider_payment_id || item.payment_intent_id || item.charge_id || '-' }}</TableCell>
+              <TableCell class="text-[14px]" :class="isEvidenceSoon(item.review_by) ? 'font-semibold text-rose-600' : 'text-muted-foreground'">{{ formatDate(item.review_by) }}</TableCell>
             </TableRow>
             <TableRow v-if="!loading && recommendations.length === 0">
               <TableCell colspan="8" class="h-24 text-center text-sm text-muted-foreground">暂无退款建议</TableCell>

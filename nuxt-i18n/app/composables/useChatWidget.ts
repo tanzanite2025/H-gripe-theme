@@ -8,12 +8,14 @@ export type ChatWidgetConversation = any
 // 全局单例状态：是否打开聊天窗口 & 当前会话配置
 const currentConversation = ref<ChatWidgetConversation | null>(null)
 const isChatCollapsed = ref(false)
+const isChatModalReady = ref(false)
 const overlayBackStack = useOverlayBackStack()
 
 const isChatOpen = computed(() => !!currentConversation.value)
 
 const closeChatState = () => {
   isChatCollapsed.value = false
+  isChatModalReady.value = false
   currentConversation.value = null
 }
 
@@ -36,8 +38,15 @@ const toggleChatCollapse = () => {
 const openChat = (conversation: ChatWidgetConversation = { showAgentList: true }) => {
   activateStorefrontClientOverlays()
   isChatCollapsed.value = false
+  isChatModalReady.value = false
   currentConversation.value = conversation
   overlayBackStack.open('whatsapp-chat', closeChatState)
+}
+
+const markChatModalReady = () => {
+  if (currentConversation.value) {
+    isChatModalReady.value = true
+  }
 }
 
 /** 关闭聊天窗口 */
@@ -66,10 +75,12 @@ export const useChatWidget = () => {
     currentConversation,
     isChatOpen,
     isChatCollapsed,
+    isChatModalReady,
     // 操作方法
     openChat,
     closeChat,
     expandChat,
+    markChatModalReady,
     toggleChatCollapse,
     toggleChat,
   }

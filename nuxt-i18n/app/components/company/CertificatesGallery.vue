@@ -20,7 +20,7 @@
             <div class="p-4 md:p-12 flex flex-col justify-center">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full tz-surface-subtle border tz-border-subtle w-fit mb-6">
                    <div class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
-                   <span class="text-xs font-semibold tz-text-secondary tracking-wider uppercase">{{ t('companyCertificates.uci.status') }}</span>
+                   <span class="text-[14px] font-semibold tz-text-secondary tracking-wider uppercase">{{ t('companyCertificates.uci.status') }}</span>
                 </div>
                 <h3 class="text-2xl md:text-3xl font-bold tz-text-primary mb-4">{{ t('companyCertificates.uci.title') }}</h3>
                 <p class="tz-text-secondary mb-6 leading-relaxed text-sm md:text-base">
@@ -70,11 +70,11 @@
             <div v-for="(cert, index) in certificates" :key="index" class="group relative bg-[var(--tz-card-surface)] rounded-2xl p-4 md:p-6 border tz-border-subtle hover:border-emerald-300 transition-all duration-300 hover:shadow-lg hover:shadow-emerald-500/5 hover:-translate-y-1">
                 
                 <h4 class="text-lg font-bold tz-text-primary mb-2">{{ t(`companyCertificates.standards.certificates.${cert.key}.title`) }}</h4>
-                <p class="text-xs tz-text-secondary mb-4 h-10 line-clamp-2">{{ t(`companyCertificates.standards.certificates.${cert.key}.description`) }}</p>
+                <p class="text-[14px] tz-text-secondary mb-4 h-10 line-clamp-2">{{ t(`companyCertificates.standards.certificates.${cert.key}.description`) }}</p>
                 
                 <div class="flex items-center justify-between mt-auto pt-4 border-t tz-border-subtle">
-                    <span class="text-xs font-mono tz-text-muted">{{ cert.code }}</span>
-                    <button class="text-xs font-semibold tz-text-primary tz-surface-panel hover:tz-surface-panel px-3 py-1.5 rounded-lg transition-colors cursor-not-allowed opacity-50">
+                    <span class="text-[14px] font-mono tz-text-muted">{{ cert.code }}</span>
+                    <button class="text-[14px] font-semibold tz-text-primary tz-surface-panel hover:tz-surface-panel px-3 py-1.5 rounded-lg transition-colors cursor-not-allowed opacity-50">
                         {{ t('companyCertificates.standards.viewReport') }}
                     </button>
                 </div>

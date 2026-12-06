@@ -26,21 +26,21 @@
           :class="selectedId === item.id ? 'bg-primary/5' : ''"
           @click="emit('select', item)"
         >
-          <TableCell class="font-mono text-xs">#{{ item.id }}</TableCell>
+          <TableCell class="font-mono text-[14px]">#{{ item.id }}</TableCell>
           <TableCell>
-            <p class="truncate text-xs font-semibold">{{ displayPageTitle(item) }}</p>
-            <p class="truncate font-mono text-[10px] text-muted-foreground">{{ displayPagePath(item) }}</p>
-            <p class="truncate font-mono text-[10px] text-muted-foreground/80">{{ item.thread_key }}</p>
+            <p class="truncate text-[14px] font-semibold">{{ displayPageTitle(item) }}</p>
+            <p class="truncate font-mono text-[14px] text-muted-foreground">{{ displayPagePath(item) }}</p>
+            <p class="truncate font-mono text-[14px] text-muted-foreground/80">{{ item.thread_key }}</p>
           </TableCell>
           <TableCell>
-            <p class="truncate text-xs font-semibold">{{ item.name || '未填写' }}</p>
-            <p class="truncate text-[10px] text-muted-foreground">{{ item.email || `用户 #${item.user_id}` }}</p>
-            <p class="truncate font-mono text-[10px] text-muted-foreground/80">
+            <p class="truncate text-[14px] font-semibold">{{ item.name || '未填写' }}</p>
+            <p class="truncate text-[14px] text-muted-foreground">{{ item.email || `用户 #${item.user_id}` }}</p>
+            <p class="truncate font-mono text-[14px] text-muted-foreground/80">
               来源 {{ displaySourceHashPreview(item.source_hash_preview) }}
             </p>
           </TableCell>
           <TableCell>
-            <p class="max-w-[360px] truncate text-xs text-muted-foreground">{{ item.content }}</p>
+            <p class="max-w-[360px] truncate text-[14px] text-muted-foreground">{{ item.content }}</p>
           </TableCell>
           <TableCell>
             <Badge :variant="item.reply_content ? 'default' : 'outline'">
@@ -52,7 +52,7 @@
               {{ pageFeedbackStatusLabel(item.status) }}
             </Badge>
           </TableCell>
-          <TableCell class="text-xs text-muted-foreground">
+          <TableCell class="text-[14px] text-muted-foreground">
             {{ formatPageFeedbackDate(item.created_at) }}
           </TableCell>
         </TableRow>

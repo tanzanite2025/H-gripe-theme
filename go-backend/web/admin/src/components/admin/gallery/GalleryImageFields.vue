@@ -7,7 +7,7 @@
     <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
       <AdminFormField label="媒体库图片" required :error="errors.media_asset_id" class="sm:col-span-2 lg:col-span-3">
         <div class="flex flex-wrap items-center gap-2 rounded-xl bg-background/70 p-2">
-          <span class="min-w-0 flex-1 truncate text-xs font-bold text-muted-foreground">
+          <span class="min-w-0 flex-1 truncate text-[14px] font-bold text-muted-foreground">
             {{ form.media_asset_id ? `媒体资源 #${form.media_asset_id}` : '尚未选择图片' }}
           </span>
           <Button type="button" variant="outline" size="sm" @click="emit('pick-media')">

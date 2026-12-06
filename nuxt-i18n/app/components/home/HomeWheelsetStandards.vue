@@ -40,21 +40,21 @@
     >
       <article
         v-for="(step, index) in steps"
-        :key="step.title"
+        :key="step.messageKey"
         :data-wheelset-standard-step="index"
         class="wheelset-standards__card"
       >
         <div class="wheelset-standards__visual" aria-hidden="true">
           <Icon :name="step.icon" class="wheelset-standards__visual-icon" />
-          <span class="wheelset-standards__visual-label">{{ t(step.visualLabel) }}</span>
-          <strong>{{ t(step.visualValue) }}</strong>
+          <span class="wheelset-standards__visual-label">{{ t(`${step.messageKey}.visualLabel`) }}</span>
+          <strong>{{ t(`${step.messageKey}.visualValue`) }}</strong>
           <span class="wheelset-standards__visual-line" />
         </div>
 
         <div class="wheelset-standards__copy">
-          <span class="wheelset-standards__step">{{ t(step.step) }}</span>
-          <h4>{{ t(step.title) }}</h4>
-          <p>{{ t(step.description) }}</p>
+          <span class="wheelset-standards__step">{{ t(`${step.messageKey}.step`) }}</span>
+          <h4>{{ t(`${step.messageKey}.title`) }}</h4>
+          <p>{{ t(`${step.messageKey}.description`) }}</p>
         </div>
       </article>
     </div>
@@ -66,7 +66,7 @@
     >
       <button
         v-for="(step, index) in steps"
-        :key="step.step"
+        :key="step.messageKey"
         type="button"
         class="tz-carousel-pagination__dot"
         :class="{ 'is-active': activeStep === index }"
@@ -76,66 +76,48 @@
         @click="scrollToStep(index)"
       />
     </div>
+
+    <div class="mt-3 text-center">
+      <NuxtLink
+        :to="wheelBuildingGuidePath"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="premium-button inline-flex items-center gap-2"
+      >
+        {{ t('testReportAssembly.homePreview.viewGuide') }}
+        <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+        <span class="sr-only">{{ t('testReportAssembly.homePreview.opensInNewTab') }}</span>
+      </NuxtLink>
+    </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
-import { useI18n } from '#imports'
+import { computed, ref, watch } from 'vue'
+import { useI18n, useLocalePath } from '#imports'
+import { usePageMessages } from '~/composables/usePageMessages'
+import { normalizeStorefrontLocaleCode } from '~/utils/storefrontLocales'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
+const localePath = useLocalePath()
+const { loadPageMessages, resolvedLocale } = usePageMessages('testReportAssembly')
+await loadPageMessages(locale.value)
+watch(locale, nextLocale => { void loadPageMessages(nextLocale) })
+
+const wheelBuildingGuidePath = computed(() => localePath(
+  '/technology/wheel-building-quality-checks',
+  normalizeStorefrontLocaleCode(resolvedLocale.value) || 'en',
+))
 const rail = ref<HTMLElement | null>(null)
 const activeStep = ref(0)
 
 const steps = [
-  {
-    step: 'home.wheelsetStandards.steps.0.step',
-    title: 'home.wheelsetStandards.steps.0.title',
-    description: 'home.wheelsetStandards.steps.0.description',
-    icon: 'lucide:crosshair',
-    visualLabel: 'home.wheelsetStandards.steps.0.visualLabel',
-    visualValue: 'home.wheelsetStandards.steps.0.visualValue',
-  },
-  {
-    step: 'home.wheelsetStandards.steps.1.step',
-    title: 'home.wheelsetStandards.steps.1.title',
-    description: 'home.wheelsetStandards.steps.1.description',
-    icon: 'lucide:scale',
-    visualLabel: 'home.wheelsetStandards.steps.1.visualLabel',
-    visualValue: 'home.wheelsetStandards.steps.1.visualValue',
-  },
-  {
-    step: 'home.wheelsetStandards.steps.2.step',
-    title: 'home.wheelsetStandards.steps.2.title',
-    description: 'home.wheelsetStandards.steps.2.description',
-    icon: 'lucide:refresh-cw',
-    visualLabel: 'home.wheelsetStandards.steps.2.visualLabel',
-    visualValue: 'home.wheelsetStandards.steps.2.visualValue',
-  },
-  {
-    step: 'home.wheelsetStandards.steps.3.step',
-    title: 'home.wheelsetStandards.steps.3.title',
-    description: 'home.wheelsetStandards.steps.3.description',
-    icon: 'lucide:move-horizontal',
-    visualLabel: 'home.wheelsetStandards.steps.3.visualLabel',
-    visualValue: 'home.wheelsetStandards.steps.3.visualValue',
-  },
-  {
-    step: 'home.wheelsetStandards.steps.4.step',
-    title: 'home.wheelsetStandards.steps.4.title',
-    description: 'home.wheelsetStandards.steps.4.description',
-    icon: 'lucide:sliders-horizontal',
-    visualLabel: 'home.wheelsetStandards.steps.4.visualLabel',
-    visualValue: 'home.wheelsetStandards.steps.4.visualValue',
-  },
-  {
-    step: 'home.wheelsetStandards.steps.5.step',
-    title: 'home.wheelsetStandards.steps.5.title',
-    description: 'home.wheelsetStandards.steps.5.description',
-    icon: 'lucide:badge-check',
-    visualLabel: 'home.wheelsetStandards.steps.5.visualLabel',
-    visualValue: 'home.wheelsetStandards.steps.5.visualValue',
-  },
+  { messageKey: 'testReportAssembly.homePreview.preparationAndLacing', icon: 'lucide:sliders-horizontal' },
+  { messageKey: 'testReportAssembly.homePreview.spokeTension', icon: 'lucide:scale' },
+  { messageKey: 'testReportAssembly.homePreview.truingAndDish', icon: 'lucide:move-horizontal' },
+  { messageKey: 'testReportAssembly.homePreview.stressRelief', icon: 'lucide:refresh-cw' },
+  { messageKey: 'testReportAssembly.homePreview.finalInspection', icon: 'lucide:crosshair' },
+  { messageKey: 'testReportAssembly.homePreview.packing', icon: 'lucide:badge-check' },
 ] as const
 
 const scrollSteps = (direction: -1 | 1) => {
@@ -214,7 +196,7 @@ const updateActiveStep = () => {
 .wheelset-standards__eyebrow {
   margin: 0;
   color: #059669;
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
@@ -324,7 +306,7 @@ const updateActiveStep = () => {
 .wheelset-standards__visual-label {
   position: relative;
   color: var(--tz-text-secondary);
-  font-size: 0.625rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;
@@ -361,7 +343,7 @@ const updateActiveStep = () => {
 .wheelset-standards__step {
   display: inline-flex;
   color: #059669;
-  font-size: 0.625rem;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
   line-height: 1.2;
@@ -382,7 +364,7 @@ const updateActiveStep = () => {
   margin: 0.4rem 0 0;
   overflow: hidden;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
   letter-spacing: 0;
   line-height: 1.4;
   -webkit-box-orient: vertical;
@@ -394,6 +376,31 @@ const updateActiveStep = () => {
 }
 
 @media (max-width: 767px) {
+  .wheelset-standards__controls {
+    gap: 1rem;
+  }
+
+  .wheelset-standards__arrow {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-color: #748399;
+    background: var(--tz-surface-muted);
+    color: var(--tz-text-secondary);
+  }
+
+  .wheelset-standards__arrow:hover,
+  .wheelset-standards__arrow:focus-visible {
+    border-color: #64748b;
+    background: var(--tz-site-accent-soft-surface);
+    color: var(--tz-text-secondary);
+  }
+
+  .wheelset-standards__arrow :deep(svg) {
+    width: 1.375rem;
+    height: 1.375rem;
+    stroke-width: 2.25;
+  }
+
   .wheelset-standards__card {
     flex-basis: min(82vw, 20rem);
   }
@@ -401,6 +408,10 @@ const updateActiveStep = () => {
   .wheelset-standards__rail {
     padding-inline-end: 1rem;
     scroll-padding-inline-end: 1rem;
+  }
+
+  .wheelset-standards__pagination {
+    display: none;
   }
 }
 </style>

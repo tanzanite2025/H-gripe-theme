@@ -214,7 +214,7 @@ const rearErdMm = computed({
   background: var(--erd-step-accent);
   color: #ffffff;
   font-family: var(--tz-font-ui);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -230,7 +230,7 @@ const rearErdMm = computed({
   max-width: 70rem;
   margin: 3px 0 0;
   color: var(--erd-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -266,7 +266,7 @@ const rearErdMm = computed({
   background: rgba(5, 150, 105, 0.1);
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -288,7 +288,7 @@ const rearErdMm = computed({
 .spoke-erd-step__measurement-copy {
   min-width: 0;
   color: var(--erd-step-muted);
-  font-size: 13px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -312,7 +312,7 @@ const rearErdMm = computed({
 .spoke-erd-step__measurement-note {
   margin-top: 12px !important;
   color: var(--erd-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   font-style: italic;
 }
 
@@ -379,7 +379,7 @@ const rearErdMm = computed({
   margin-bottom: 4px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   line-height: 1.2;
@@ -408,7 +408,7 @@ const rearErdMm = computed({
 
 .spoke-erd-step__input-field-label {
   color: #047857;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.25;
 }
@@ -416,7 +416,7 @@ const rearErdMm = computed({
 .spoke-erd-step__input-help {
   margin: 4px 0 0;
   color: var(--erd-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -452,7 +452,7 @@ const rearErdMm = computed({
   padding: 0 14px 0 4px;
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 800;
 }
 

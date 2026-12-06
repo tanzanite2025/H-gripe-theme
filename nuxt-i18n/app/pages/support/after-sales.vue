@@ -180,7 +180,7 @@ useHead(() => ({
   gap: 0.45rem;
   margin: 0 0 0.7rem;
   color: var(--tz-site-accent);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.14em;
   line-height: 1.3;
@@ -210,7 +210,7 @@ useHead(() => ({
 .after-sales-page__updated {
   margin: 0.85rem 0 0;
   color: var(--tz-text-muted);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -249,7 +249,7 @@ useHead(() => ({
 
 .after-sales-summary__item p {
   margin: 0.35rem 0 0;
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 

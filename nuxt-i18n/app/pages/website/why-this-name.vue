@@ -51,7 +51,7 @@ useHead(() => ({
 .website-name-eyebrow {
   margin: 0;
   color: var(--tz-text-accent);
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.18em;
   line-height: 1.4;
@@ -61,7 +61,7 @@ useHead(() => ({
 .website-name-status {
   margin: 0 0 0.75rem;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 750;
   letter-spacing: 0.08em;
   line-height: 1.4;
@@ -153,7 +153,7 @@ useHead(() => ({
   display: inline-flex;
   margin-top: 2rem;
   color: var(--tz-text-muted);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 750;
   line-height: 1.3;
 }

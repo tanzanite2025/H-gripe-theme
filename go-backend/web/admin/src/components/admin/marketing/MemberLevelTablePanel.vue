@@ -15,14 +15,14 @@
         <TableEmpty v-if="levels.length === 0" :colspan="6">
           <div class="flex flex-col items-center text-muted-foreground">
             <Crown class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无会员等级</span>
+            <span class="text-[14px]">暂无会员等级</span>
           </div>
         </TableEmpty>
         <TableRow v-for="level in levels" :key="level.id || level.name">
           <TableCell>
             <div class="flex items-center gap-2">
  <span class="size-3 rounded-full border" :style="{ backgroundColor: level.color || '#94a3b8'}" />
-              <span class="font-bold text-xs">{{ memberLevelLabel(level.name) }}</span>
+              <span class="font-bold text-[14px]">{{ memberLevelLabel(level.name) }}</span>
             </div>
           </TableCell>
           <TableCell class="tabular-nums">{{ level.min_points }} - {{ level.max_points }}</TableCell>

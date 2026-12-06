@@ -35,7 +35,7 @@
 
       <div v-for="(gauge, index) in specification.gauge_options" :key="index" class="rounded-md border p-3">
         <div class="mb-3 flex items-center justify-between gap-3">
-          <span class="text-xs font-semibold text-muted-foreground">线规 {{ index + 1 }}</span>
+          <span class="text-[14px] font-semibold text-muted-foreground">线规 {{ index + 1 }}</span>
           <Button v-if="specification.gauge_options.length > 1" type="button" variant="ghost" size="icon" :disabled="locked" :aria-label="`移除线规 ${index + 1}`" @click="specification.gauge_options.splice(index, 1)">
             <Trash2 class="size-4" />
           </Button>

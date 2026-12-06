@@ -61,7 +61,7 @@ function openSelectedTestReportDialog(): void {
   border-radius: 0.5rem;
   background: var(--tz-card-surface);
   color: var(--tz-text-accent);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.4;
   cursor: pointer;
 }

@@ -126,7 +126,7 @@ const handleYearInput = (event: Event) => {
 
 .fitment-catalog-search-form__field label {
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -200,7 +200,7 @@ const handleYearInput = (event: Event) => {
   background: var(--tz-action-primary);
   cursor: pointer;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }

@@ -458,6 +458,7 @@ export default defineNuxtConfig({
       script: [
         {
           src: '/zod-global-config.js',
+          defer: true,
         },
       ],
     }

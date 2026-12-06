@@ -1,13 +1,8 @@
 <template>
-  <div class="wheelset-assembly-section space-y-12">
-    <div class="rounded-2xl bg-[var(--tz-card-surface)] shadow-md p-5 md:p-6 text-center">
-      <h2 class="text-xl font-bold tz-text-primary mb-4 flex items-center justify-center gap-2">
-        {{ t('testReportAssembly.title') }}
-      </h2>
-      <p class="tz-text-secondary text-sm leading-relaxed mb-6 max-w-3xl mx-auto">
-        {{ t('testReportAssembly.intro') }}
-      </p>
-    </div>
+  <section id="wheelset-assembly-instructions" class="wheelset-assembly-section" aria-labelledby="wheelset-assembly-instructions-heading">
+    <h2 id="wheelset-assembly-instructions-heading" class="sr-only">
+      {{ t('testReportAssembly.title') }}
+    </h2>
 
     <div class="relative space-y-8 before:absolute before:inset-0 before:ml-5 before:h-full before:w-0.5 before:-translate-x-px before:bg-slate-300 md:before:mx-auto md:before:translate-x-0">
       <div
@@ -47,7 +42,7 @@
                 <span>{{ t(`testReportAssembly.steps.${step.id}.items.${index - 1}`) }}</span>
                 <div
                   v-if="step.id === 'nipples' && index === 2"
-                  class="mt-2 text-xs bg-emerald-50 p-2 rounded border border-emerald-200"
+                  class="mt-2 text-[14px] bg-emerald-50 p-2 rounded border border-emerald-200"
                 >
                   <strong class="text-emerald-700">
                     {{ t('testReportAssembly.steps.nipples.note.jBendLabel') }}
@@ -63,12 +58,11 @@
 
             <div
               v-if="step.imageSources.length"
-              class="grid grid-cols-2 gap-3 mt-4"
+              class="grid grid-cols-2 items-start gap-3 mt-4"
             >
               <GuideImage
                 v-for="(source, index) in step.imageSources"
                 :key="source"
-                class="rounded-lg overflow-hidden shadow-md aspect-square object-cover"
                 :src="source"
                 :alt="t(`testReportAssembly.steps.${step.id}.images.${index}.alt`)"
                 :caption="step.id === 'preparation'
@@ -98,7 +92,7 @@
                   </svg>
                 </div>
               </div>
-              <div class="absolute bottom-3 right-3 px-2 py-1 bg-black/70 rounded text-xs tz-text-primary font-medium backdrop-blur-sm">
+              <div class="absolute bottom-3 right-3 px-2 py-1 bg-black/70 rounded text-[14px] tz-text-primary font-medium backdrop-blur-sm">
                 {{ t('testReportAssembly.video.clickToPlay') }}
               </div>
             </div>
@@ -200,7 +194,7 @@
         </video>
       </div>
     </div>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">

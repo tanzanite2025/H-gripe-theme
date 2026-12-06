@@ -12,6 +12,7 @@ import (
 	"net/url"
 	"os"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -36,12 +37,6 @@ var (
 type OpsConnectorService struct {
 	repo       *repository.OpsConnectorRepository
 	httpClient *http.Client
-}
-
-type OpsHostingerUpdateResult struct {
-	StatusCode  int    `json:"status_code"`
-	OperationID string `json:"operation_id,omitempty"`
-	Message     string `json:"message"`
 }
 
 type OpsConnectorInput struct {
@@ -427,11 +422,79 @@ func (s *OpsConnectorService) HostingerRead(ctx context.Context, id uint, path s
 }
 
 func (s *OpsConnectorService) GitHubRead(ctx context.Context, id uint, path string, query url.Values, target interface{}) (int, error) {
+	if path != "/user/repos" {
+		return 0, fmt.Errorf("%w: GitHub read path is not allowed", ErrInvalidOpsConnector)
+	}
+	return s.githubReadRequest(ctx, id, path, query, target)
+}
+
+func (s *OpsConnectorService) GitHubReadRepositoryResource(
+	ctx context.Context,
+	id uint,
+	repositoryFullName string,
+	resource string,
+	resourceID int64,
+	query url.Values,
+	target interface{},
+) (int, error) {
+	owner, repositoryName, valid := splitGitHubRepositoryFullName(repositoryFullName)
+	if !valid {
+		return 0, fmt.Errorf("%w: GitHub repository name is invalid", ErrInvalidOpsConnector)
+	}
+	basePath := "/repos/" + url.PathEscape(owner) + "/" + url.PathEscape(repositoryName)
+	switch resource {
+	case "repository":
+		return s.githubReadRequest(ctx, id, basePath, query, target)
+	case "latest_commit":
+		return s.githubReadRequest(ctx, id, basePath+"/commits", query, target)
+	case "workflow_runs":
+		return s.githubReadRequest(ctx, id, basePath+"/actions/runs", query, target)
+	case "workflow_jobs":
+		if resourceID <= 0 {
+			return 0, fmt.Errorf("%w: GitHub workflow run ID is invalid", ErrInvalidOpsConnector)
+		}
+		return s.githubReadRequest(ctx, id, basePath+"/actions/runs/"+strconv.FormatInt(resourceID, 10)+"/jobs", query, target)
+	default:
+		return 0, fmt.Errorf("%w: GitHub repository resource is not allowed", ErrInvalidOpsConnector)
+	}
+}
+
+func splitGitHubRepositoryFullName(value string) (string, string, bool) {
+	parts := strings.Split(strings.TrimSpace(value), "/")
+	if len(parts) != 2 || !isGitHubRepositoryNameSegment(parts[0]) || !isGitHubRepositoryNameSegment(parts[1]) {
+		return "", "", false
+	}
+	return parts[0], parts[1], true
+}
+
+func isGitHubRepositoryNameSegment(value string) bool {
+	if value == "" || value == "." || value == ".." {
+		return false
+	}
+	for _, character := range value {
+		if (character >= 'a' && character <= 'z') ||
+			(character >= 'A' && character <= 'Z') ||
+			(character >= '0' && character <= '9') ||
+			character == '-' || character == '_' || character == '.' {
+			continue
+		}
+		return false
+	}
+	return true
+}
+
+func (s *OpsConnectorService) githubReadRequest(
+	ctx context.Context,
+	id uint,
+	path string,
+	query url.Values,
+	target interface{},
+) (int, error) {
 	if s == nil || s.repo == nil {
 		return 0, errors.New("operations connector service is not configured")
 	}
-	if path != "/user/repos" {
-		return 0, fmt.Errorf("%w: GitHub read path is not allowed", ErrInvalidOpsConnector)
+	if query == nil {
+		query = url.Values{}
 	}
 
 	record, err := s.repo.FindByID(id)
@@ -498,110 +561,6 @@ func (s *OpsConnectorService) GitHubRead(ctx context.Context, id uint, path stri
 		return response.StatusCode, fmt.Errorf("decode GitHub response: %w", err)
 	}
 	return response.StatusCode, nil
-}
-
-func (s *OpsConnectorService) HostingerUpdateProject(
-	ctx context.Context,
-	id uint,
-	virtualMachineID string,
-	projectName string,
-	idempotencyKey string,
-) (*OpsHostingerUpdateResult, error) {
-	if s == nil || s.repo == nil {
-		return nil, errors.New("operations connector service is not configured")
-	}
-	virtualMachineID = strings.TrimSpace(virtualMachineID)
-	projectName = strings.TrimSpace(projectName)
-	if virtualMachineID == "" || projectName == "" {
-		return nil, fmt.Errorf("%w: Hostinger virtual machine and project names are required", ErrInvalidOpsConnector)
-	}
-	if strings.Contains(virtualMachineID, "..") || strings.Contains(projectName, "..") {
-		return nil, fmt.Errorf("%w: Hostinger project path is not allowed", ErrInvalidOpsConnector)
-	}
-
-	record, err := s.repo.FindByID(id)
-	if err != nil {
-		return nil, err
-	}
-	if record.Provider != ops.ConnectorProviderHostinger {
-		return nil, fmt.Errorf("%w: connector is not a Hostinger connector", ErrInvalidOpsConnector)
-	}
-	if !record.Enabled {
-		return nil, errors.New("Hostinger connector is disabled")
-	}
-	credentials, err := s.readCredentialsForRequest(ctx, *record)
-	if err != nil {
-		return nil, err
-	}
-	if len(credentials) == 0 {
-		return nil, errors.New("Hostinger connector credentials are not configured")
-	}
-
-	path := "/api/vps/v1/virtual-machines/" + url.PathEscape(virtualMachineID) +
-		"/docker/" + url.PathEscape(projectName) + "/update"
-	endpoint, err := url.Parse(hostingerAPIBaseURL + path)
-	if err != nil {
-		return nil, fmt.Errorf("build Hostinger update request: %w", err)
-	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint.String(), bytes.NewReader(nil))
-	if err != nil {
-		return nil, fmt.Errorf("build Hostinger update request: %w", err)
-	}
-	req.Header.Set("Accept", "application/json")
-	req.Header.Set("User-Agent", "tanzanite-ops-hostinger-update/1.0")
-	if key := strings.TrimSpace(idempotencyKey); key != "" {
-		req.Header.Set("Idempotency-Key", key)
-	}
-	applyConnectorAuth(req, record.AuthType, credentials)
-	if err := ensureConnectorEndpointSafe(ctx, req.URL, record.Environment); err != nil {
-		return nil, err
-	}
-
-	client := s.httpClient
-	if client == nil {
-		client = &http.Client{Timeout: 12 * time.Second}
-	}
-	clientCopy := *client
-	clientCopy.CheckRedirect = func(redirectRequest *http.Request, _ []*http.Request) error {
-		return ensureConnectorEndpointSafe(redirectRequest.Context(), redirectRequest.URL, record.Environment)
-	}
-	response, err := clientCopy.Do(req)
-	if err != nil {
-		return nil, fmt.Errorf("Hostinger update request failed: %w", err)
-	}
-	defer response.Body.Close()
-	body, err := io.ReadAll(io.LimitReader(response.Body, 1<<20))
-	if err != nil {
-		return nil, fmt.Errorf("read Hostinger update response: %w", err)
-	}
-	result := &OpsHostingerUpdateResult{
-		StatusCode: response.StatusCode,
-		Message:    "Hostinger Docker project update accepted",
-	}
-	if response.StatusCode < 200 || response.StatusCode >= 300 {
-		return nil, fmt.Errorf("Hostinger update API returned HTTP %d", response.StatusCode)
-	}
-	var envelope struct {
-		Data struct {
-			ID          string `json:"id"`
-			OperationID string `json:"operation_id"`
-			TaskID      string `json:"task_id"`
-		} `json:"data"`
-		ID          string `json:"id"`
-		OperationID string `json:"operation_id"`
-		TaskID      string `json:"task_id"`
-	}
-	if len(body) > 0 && json.Unmarshal(body, &envelope) == nil {
-		result.OperationID = firstNonEmptyWorkflowValue(
-			envelope.Data.OperationID,
-			envelope.Data.TaskID,
-			envelope.Data.ID,
-			envelope.OperationID,
-			envelope.TaskID,
-			envelope.ID,
-		)
-	}
-	return result, nil
 }
 
 func (s *OpsConnectorService) CloudflareWrite(

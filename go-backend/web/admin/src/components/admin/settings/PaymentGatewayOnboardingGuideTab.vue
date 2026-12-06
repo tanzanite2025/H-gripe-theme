@@ -3,26 +3,26 @@
     <header class="rounded-[32px] border border-dashed border-border/80 bg-muted/5 p-6">
       <div class="flex flex-col justify-between gap-4 md:flex-row md:items-center">
         <div>
-          <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+          <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
             {{ t('payment.onboardingGuide.eyebrow') }}
           </span>
           <h1 class="mt-1 text-lg font-black uppercase italic tracking-tighter text-foreground">
             {{ providerLabel }} {{ t('payment.onboardingGuide.titleSuffix') }}
           </h1>
-          <p class="mt-1 max-w-3xl text-[10px] leading-relaxed tracking-wide text-muted-foreground">
+          <p class="mt-1 max-w-3xl text-[14px] leading-relaxed tracking-wide text-muted-foreground">
             {{ t('payment.onboardingGuide.description') }}
           </p>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
-          <span class="rounded-full border border-admin-selected-border/60 bg-admin-selected-soft/50 px-3 py-1 text-[9px] font-black uppercase tracking-widest text-admin-selected">
+          <span class="rounded-full border border-admin-selected-border/60 bg-admin-selected-soft/50 px-3 py-1 text-[14px] font-black uppercase tracking-widest text-admin-selected">
             {{ t('payment.onboardingGuide.readOnly') }}
           </span>
           <Button
             type="button"
             variant="outline"
             size="sm"
-            class="h-9 rounded-full px-3 text-[10px] font-black uppercase"
+            class="h-9 rounded-full px-3 text-[14px] font-black uppercase"
             :disabled="!webhookURL"
             @click="copyWebhookURL"
           >
@@ -35,7 +35,7 @@
             :href="consoleURL"
             target="_blank"
             rel="noreferrer"
-            class="inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-3 text-[10px] font-black uppercase text-background transition-opacity hover:opacity-85"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full bg-foreground px-3 text-[14px] font-black uppercase text-background transition-opacity hover:opacity-85"
           >
             <ExternalLink class="size-3.5" />
             {{ t('payment.onboardingGuide.openConsole') }}
@@ -45,13 +45,13 @@
 
       <div class="mt-5 grid gap-3 sm:grid-cols-3">
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
             {{ t('payment.onboardingGuide.provider') }}
           </p>
           <p class="mt-1 text-sm font-black text-foreground">{{ providerLabel }}</p>
         </div>
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
             {{ t('payment.onboardingGuide.runtime') }}
           </p>
           <p class="mt-1 text-sm font-black" :class="status?.production_ready ? 'text-emerald-600 dark:text-emerald-300' : 'text-amber-600 dark:text-amber-300'">
@@ -59,10 +59,10 @@
           </p>
         </div>
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
             {{ t('payment.onboardingGuide.webhookURL') }}
           </p>
-          <code class="mt-1 block truncate text-[11px] font-bold text-foreground" :title="webhookURL || t('payment.onboardingGuide.webhookMissing')">
+          <code class="mt-1 block truncate text-[14px] font-bold text-foreground" :title="webhookURL || t('payment.onboardingGuide.webhookMissing')">
             {{ webhookURL || t('payment.onboardingGuide.webhookMissing') }}
           </code>
         </div>
@@ -74,7 +74,7 @@
         <AlertTriangle class="mt-0.5 size-5 shrink-0 text-amber-600 dark:text-amber-300" />
         <div>
           <h2 class="text-sm font-black text-foreground">{{ t('payment.onboardingGuide.unsupportedTitle') }}</h2>
-          <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{{ t('payment.onboardingGuide.unsupportedDescription') }}</p>
+          <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">{{ t('payment.onboardingGuide.unsupportedDescription') }}</p>
         </div>
       </div>
     </div>
@@ -85,25 +85,25 @@
           <div class="space-y-4">
             <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">01</p>
+                <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">01</p>
                 <h2 class="mt-1 text-sm font-black italic tracking-tighter text-foreground">
                   {{ t('payment.onboardingGuide.settlementTitle') }}
                 </h2>
               </div>
-              <span class="rounded-full bg-rose-500/10 px-2 py-0.5 text-[8px] font-mono font-bold uppercase text-rose-600 dark:text-rose-300">
+              <span class="rounded-full bg-rose-500/10 px-2 py-0.5 text-[14px] font-mono font-bold uppercase text-rose-600 dark:text-rose-300">
                 {{ t('payment.onboardingGuide.critical') }}
               </span>
             </div>
-            <p class="text-xs leading-relaxed text-muted-foreground">
+            <p class="text-[14px] leading-relaxed text-muted-foreground">
               {{ guideProvider === 'paypal' ? t('payment.onboardingGuide.paypalSettlement') : t('payment.onboardingGuide.stripeSettlement') }}
             </p>
-            <ol class="space-y-2 text-[11px] leading-relaxed text-muted-foreground">
+            <ol class="space-y-2 text-[14px] leading-relaxed text-muted-foreground">
               <li v-for="(step, index) in settlementSteps" :key="step" class="flex items-start gap-2">
                 <span class="font-mono font-black text-admin-selected">{{ index + 1 }}.</span>
                 <span>{{ step }}</span>
               </li>
             </ol>
-            <div class="rounded-xl bg-muted/40 p-3 text-[11px] leading-relaxed">
+            <div class="rounded-xl bg-muted/40 p-3 text-[14px] leading-relaxed">
               <p class="font-mono text-muted-foreground">
                 <span class="font-black uppercase tracking-widest">{{ t('payment.onboardingGuide.path') }}:</span>
                 {{ guideProvider === 'paypal' ? t('payment.onboardingGuide.paypalSettlementPath') : t('payment.onboardingGuide.stripeSettlementPath') }}
@@ -119,16 +119,16 @@
         <section class="rounded-[24px] border border-dashed border-border/80 bg-card p-6 shadow-sm">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">02</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">02</p>
               <h2 class="mt-1 text-sm font-black italic tracking-tighter text-foreground">
                 {{ t('payment.onboardingGuide.webhookTitle') }}
               </h2>
             </div>
-            <span class="rounded-full bg-rose-500/10 px-2 py-0.5 text-[8px] font-mono font-bold uppercase text-rose-600 dark:text-rose-300">
+            <span class="rounded-full bg-rose-500/10 px-2 py-0.5 text-[14px] font-mono font-bold uppercase text-rose-600 dark:text-rose-300">
               {{ eventCount }} {{ t('payment.onboardingGuide.events') }}
             </span>
           </div>
-          <p class="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <p class="mt-3 text-[14px] leading-relaxed text-muted-foreground">
             {{ t('payment.onboardingGuide.webhookDescription') }}
           </p>
           <ul class="mt-4 grid gap-2 sm:grid-cols-2">
@@ -138,13 +138,13 @@
               class="flex min-w-0 items-start gap-2 rounded-lg border bg-muted/20 px-2.5 py-2"
             >
               <CheckCircle2 class="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
-              <code class="break-all text-[10px] font-bold leading-relaxed text-foreground">{{ event }}</code>
+              <code class="break-all text-[14px] font-bold leading-relaxed text-foreground">{{ event }}</code>
             </li>
           </ul>
           <div class="mt-4 rounded-xl border border-admin-selected-border/40 bg-admin-selected-soft/30 p-3">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.onboardingGuide.webhookURL') }}</p>
-            <p class="mt-1 break-all font-mono text-[11px] font-bold text-foreground">{{ webhookURL || t('payment.onboardingGuide.webhookMissing') }}</p>
-            <p class="mt-2 text-[11px] leading-relaxed text-amber-700 dark:text-amber-300">
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.onboardingGuide.webhookURL') }}</p>
+            <p class="mt-1 break-all font-mono text-[14px] font-bold text-foreground">{{ webhookURL || t('payment.onboardingGuide.webhookMissing') }}</p>
+            <p class="mt-2 text-[14px] leading-relaxed text-amber-700 dark:text-amber-300">
               {{ status?.webhook_events_verified ? 'Webhook 事件清单已确认。' : '系统无法读取官方控制台订阅状态；请在官方后台逐项核对并完成事件清单。' }}
             </p>
             <a
@@ -152,7 +152,7 @@
               :href="status.webhook_event_setup_url"
               target="_blank"
               rel="noreferrer"
-              class="mt-2 inline-flex items-center gap-1 text-[10px] font-black uppercase text-admin-selected hover:underline"
+              class="mt-2 inline-flex items-center gap-1 text-[14px] font-black uppercase text-admin-selected hover:underline"
             >
               <ExternalLink class="size-3" />
               {{ t('payment.onboardingGuide.openConsole') }}
@@ -163,17 +163,17 @@
         <section class="rounded-[24px] border border-dashed border-border/80 bg-card p-6 shadow-sm">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">03</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">03</p>
               <h2 class="mt-1 text-sm font-black italic tracking-tighter text-foreground">
                 {{ guideProvider === 'paypal' ? t('payment.onboardingGuide.paypalProtectionTitle') : t('payment.onboardingGuide.stripeRiskTitle') }}
               </h2>
             </div>
             <ShieldCheck class="size-5 text-admin-selected" />
           </div>
-          <p class="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <p class="mt-3 text-[14px] leading-relaxed text-muted-foreground">
             {{ guideProvider === 'paypal' ? t('payment.onboardingGuide.paypalProtectionDescription') : t('payment.onboardingGuide.stripeRiskDescription') }}
           </p>
-          <ul class="mt-4 space-y-2 text-[11px] leading-relaxed text-muted-foreground">
+          <ul class="mt-4 space-y-2 text-[14px] leading-relaxed text-muted-foreground">
             <li v-for="rule in riskRules" :key="rule" class="flex items-start gap-2">
               <CheckCircle2 class="mt-0.5 size-3.5 shrink-0 text-emerald-500" />
               <span>{{ rule }}</span>
@@ -184,17 +184,17 @@
         <section class="rounded-[24px] border border-dashed border-border/80 bg-card p-6 shadow-sm">
           <div class="flex items-start justify-between gap-3">
             <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">04</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">04</p>
               <h2 class="mt-1 text-sm font-black italic tracking-tighter text-foreground">
                 {{ t('payment.onboardingGuide.billingTitle') }}
               </h2>
             </div>
             <KeyRound class="size-5 text-admin-selected" />
           </div>
-          <p class="mt-3 text-xs leading-relaxed text-muted-foreground">
+          <p class="mt-3 text-[14px] leading-relaxed text-muted-foreground">
             {{ guideProvider === 'paypal' ? t('payment.onboardingGuide.paypalBilling') : t('payment.onboardingGuide.stripeBilling') }}
           </p>
-          <div class="mt-4 rounded-xl bg-muted/40 p-3 text-[11px] leading-relaxed text-muted-foreground">
+          <div class="mt-4 rounded-xl bg-muted/40 p-3 text-[14px] leading-relaxed text-muted-foreground">
             <p class="font-black uppercase tracking-widest text-foreground">{{ t('payment.onboardingGuide.beforeGoLive') }}</p>
             <p class="mt-1">{{ t('payment.onboardingGuide.addressOutcome') }}</p>
           </div>

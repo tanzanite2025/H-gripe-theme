@@ -20,19 +20,106 @@
         <Button
           v-if="canManage"
           :disabled="Boolean(oauthPending)"
-          :title="connections.length ? '重新授权 Cloudflare' : '连接 Cloudflare'"
+          :title="connections.some((connection) => connection.credential_configured) ? '重新授权 Cloudflare' : '连接 Cloudflare'"
           @click="startOAuth()"
         >
  <LoaderCircle v-if="oauthPending" class="size-4 animate-spin" />
  <KeyRound v-else class="size-4" />
-          {{ connections.length ? '重新授权' : '连接 Cloudflare' }}
+          {{ connections.some((connection) => connection.credential_configured) ? '重新授权' : '连接 Cloudflare' }}
         </Button>
       </template>
     </AdminPageHeader>
 
-    <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+    <section aria-labelledby="cloudflare-configuration-guidance" class="space-y-3 border bg-card p-4">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 id="cloudflare-configuration-guidance" class="text-sm font-black">Cloudflare 配置建议与快捷入口</h2>
+          <p class="mt-1 text-[14px] text-muted-foreground">下方是生产配置建议。请在 Cloudflare 控制台查看实际设置。</p>
+        </div>
+        <select
+          v-if="!loading && zones.length"
+          v-model="selectedCloudflareDashboardZoneKey"
+          aria-label="选择快捷入口对应的 Cloudflare Zone"
+          class="h-9 max-w-full border bg-background px-3 text-sm"
+        >
+          <option v-for="zone in zones" :key="zoneKey(zone)" :value="zoneKey(zone)">
+            {{ zone.name }} · {{ environmentLabel(zone.environment) }} · {{ zone.connector_name }}
+          </option>
+        </select>
+      </div>
+      <p v-if="!selectedCloudflareDashboardZone?.account_id" class="text-[14px] text-muted-foreground">
+        打开控制台后，请选择对应的 Cloudflare 账户或站点。
+      </p>
+      <ul class="divide-y border-t">
+        <li
+          v-for="setting in cloudflareRecommendedSettings"
+          :key="setting.label"
+          class="flex flex-wrap items-center justify-between gap-2 py-3 last:pb-0"
+        >
+          <div class="min-w-0 space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <p class="text-sm font-bold">{{ setting.label }}</p>
+              <AdminStatusBadge :tone="setting.tone">{{ setting.recommendation }}</AdminStatusBadge>
+            </div>
+            <p class="text-[14px] text-muted-foreground">{{ setting.description }}</p>
+          </div>
+          <Button
+            as="a"
+            size="sm"
+            variant="outline"
+            :href="setting.href"
+            :aria-label="`${setting.linkLabel} · ${setting.label}（新标签页）`"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {{ setting.linkLabel }}
+            <ExternalLink aria-hidden="true" class="size-3.5" />
+          </Button>
+        </li>
+      </ul>
+    </section>
+
+    <section v-if="loading" class="border border-dashed p-8 text-center text-sm text-muted-foreground">
+      正在读取 Cloudflare 授权和线上配置…
+    </section>
+
+    <section v-else-if="loadError" class="border border-dashed p-8 text-center text-sm text-rose-700">
+      {{ loadError }}
+    </section>
+
+    <section v-else-if="!hasLiveCloudflareAccess" class="space-y-3 border bg-card p-4">
+      <div>
+        <h2 class="text-sm font-black">{{ connections.length ? 'Cloudflare 尚未完成授权' : '尚未连接 Cloudflare' }}</h2>
+        <p class="mt-1 text-[14px] text-muted-foreground">授权并成功读取后，这里才会显示 Cloudflare 实际返回的 Zone、DNS、代理 / TLS 和 Cache Rules。</p>
+      </div>
+      <div v-if="connections.length" class="divide-y border-t border-dashed">
+        <article v-for="connection in connections" :key="connection.id" class="py-3 first:pt-3 last:pb-0">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold">{{ connection.name }}</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">{{ environmentLabel(connection.environment) }}</p>
+            </div>
+            <AdminStatusBadge :tone="liveConnectionTone(connection)">
+              {{ liveConnectionStatusLabel(connection) }}
+            </AdminStatusBadge>
+          </div>
+          <p class="mt-2 text-[14px] text-muted-foreground">
+            {{ connection.read_error || (connection.credential_configured ? 'Cloudflare API 尚未读取成功' : '尚未配置 Cloudflare 授权凭据') }}
+          </p>
+          <p v-if="connection.last_tested_at" class="mt-1 text-[14px] text-muted-foreground">
+            最近测试 {{ formatDate(connection.last_tested_at) }} · {{ testLabel(connection.last_test_status) }}
+          </p>
+        </article>
+      </div>
+      <p v-else class="border-t border-dashed pt-3 text-[14px] text-muted-foreground">
+        当前环境没有 Cloudflare 连接。
+      </p>
+    </section>
+
+    <template v-else>
+    <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
  <div v-for="item in summaryItems" :key="item.label" class="border bg-card p-3">
- <p class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
  <p class="mt-2 text-2xl font-black" :class="item.tone">{{ item.value }}</p>
       </div>
     </section>
@@ -45,9 +132,9 @@
         class="border border-dashed border-border/80 bg-card p-3 text-left transition-colors hover:border-primary/50 hover:bg-muted/20"
         @click="activeTab = item.tab"
       >
-        <p class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
         <p class="mt-2 text-sm font-black">{{ item.value }}</p>
-        <p class="mt-1 text-[10px] text-muted-foreground">{{ item.detail }}</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">{{ item.detail }}</p>
       </button>
     </section>
 
@@ -68,34 +155,37 @@
  <div class="flex items-start justify-between gap-4">
  <div class="min-w-0">
  <p class="truncate font-black">{{ connection.name }}</p>
- <p class="mt-1 text-xs text-muted-foreground">{{ environmentLabel(connection.environment) }}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ environmentLabel(connection.environment) }}</p>
               </div>
-              <AdminStatusBadge :tone="connectionTone(connection.status)">
-                {{ connectionStatusLabel(connection.status) }}
+              <AdminStatusBadge :tone="liveConnectionTone(connection)">
+                {{ liveConnectionStatusLabel(connection) }}
               </AdminStatusBadge>
             </div>
 
- <dl class="mt-5 grid gap-3 text-xs sm:grid-cols-2">
+ <dl class="mt-5 grid gap-3 text-[14px] sm:grid-cols-2">
               <div>
- <dt class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">授权</dt>
+ <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">授权</dt>
  <dd class="mt-1 font-bold">{{ connection.credential_configured ? '已配置': '待配置'}}</dd>
               </div>
               <div>
- <dt class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">权限范围</dt>
+ <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">权限范围</dt>
  <dd class="mt-1 truncate font-bold" :title="connection.scopes">{{ connection.scopes || '-'}}</dd>
               </div>
               <div>
- <dt class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">最近测试</dt>
+ <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">最近测试</dt>
  <dd class="mt-1 font-bold">{{ formatDate(connection.last_tested_at) }}</dd>
               </div>
               <div>
- <dt class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">测试状态</dt>
+ <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">测试状态</dt>
  <dd class="mt-1 font-bold">{{ testLabel(connection.last_test_status) }}</dd>
               </div>
             </dl>
 
- <p v-if="connection.last_error" class="mt-4 border-l-2 border-rose-500 pl-3 text-xs text-rose-700">
+ <p v-if="connection.last_error" class="mt-4 border-l-2 border-rose-500 pl-3 text-[14px] text-rose-700">
               {{ connection.last_error }}
+            </p>
+            <p v-if="connection.read_error" class="mt-2 border-l-2 border-amber-500 pl-3 text-[14px] text-amber-800">
+              {{ connection.read_error }}
             </p>
 
  <div v-if="canManage" class="mt-5 flex justify-end gap-2 border-t border-dashed pt-3">
@@ -125,31 +215,37 @@
 
  <TabsContent value="zones" class="mt-3">
  <div v-if="zones.length === 0" class="border border-dashed p-8 text-center text-sm text-muted-foreground">
-          尚未绑定 Cloudflare Zone
+          Cloudflare 当前没有返回 Zone
         </div>
  <section v-else class="space-y-3">
  <article v-for="zone in zones" :key="zoneKey(zone)" class="border bg-card">
  <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
  <div class="min-w-0">
  <p class="truncate font-black">{{ zone.name }}</p>
- <p class="mt-1 text-xs text-muted-foreground">
-                  {{ environmentLabel(zone.environment) }}<span v-if="zone.connector_name"> · {{ zone.connector_name }}</span>
+ <p class="mt-1 text-[14px] text-muted-foreground">
+                  {{ environmentLabel(zone.environment) }} · {{ zone.connector_name }} · Cloudflare 实时读取
                 </p>
               </div>
-              <AdminStatusBadge tone="blue">{{ zone.domain_count }} 个域名</AdminStatusBadge>
+              <div class="flex items-center gap-2">
+                <AdminStatusBadge :tone="zone.status === 'active' ? 'green' : 'amber'">{{ zone.status || '状态未知' }}</AdminStatusBadge>
+                <span class="text-[14px] text-muted-foreground">SSL/TLS {{ zone.ssl_mode || '未读取' }}</span>
+              </div>
             </div>
- <div class="divide-y">
- <div v-for="domain in zone.domains" :key="domain.id" class="grid gap-3 px-4 py-3 text-xs sm:grid-cols-[minmax(0,1fr)_auto_auto_auto] sm:items-center">
- <div class="min-w-0">
- <p class="truncate font-bold">{{ domain.domain }}</p>
- <p class="mt-1 truncate text-[10px] text-muted-foreground">{{ domain.target || '-'}}</p>
-                </div>
-                <span>{{ roleLabel(domain.role) }}</span>
-                <span>{{ proxyLabel(domain.proxy_mode) }}</span>
-                <AdminStatusBadge :tone="domainTone(domain)">
-                  {{ domainStatusLabel(domain) }}
+            <div v-if="zone.read_errors.length" class="space-y-1 border-b border-amber-200 bg-amber-50/70 px-4 py-3 text-[14px] text-amber-900">
+              <p v-for="error in zone.read_errors" :key="error">{{ error }}</p>
+            </div>
+            <div v-if="zone.records.length" class="divide-y">
+              <div v-for="record in zone.records" :key="record.id" class="grid gap-3 px-4 py-3 text-[14px] sm:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)_auto] sm:items-center">
+                <span class="truncate font-mono font-bold">{{ record.name }}</span>
+                <span class="font-mono">{{ record.type }}</span>
+                <span class="truncate font-mono text-muted-foreground" :title="record.content">{{ record.content || '—' }}</span>
+                <AdminStatusBadge :tone="record.proxied ? 'green' : 'gray'">
+                  {{ record.proxied ? '已代理' : '仅 DNS' }}
                 </AdminStatusBadge>
               </div>
+            </div>
+            <div v-else-if="!zone.read_errors.length" class="p-6 text-center text-[14px] text-muted-foreground">
+              Cloudflare 没有返回 DNS 记录。
             </div>
           </article>
         </section>
@@ -179,7 +275,7 @@
         </div>
 
  <div v-if="cacheTargets.length === 0" class="mt-3 border border-dashed p-8 text-center text-sm text-muted-foreground">
-          尚未绑定可读取缓存规则的 Cloudflare Zone
+          当前 Cloudflare 账号没有已读取的 Zone
         </div>
  <div v-else-if="cacheLoading" class="mt-3 border border-dashed p-8 text-center text-sm text-muted-foreground">
           正在读取 Cache Rules
@@ -187,14 +283,14 @@
  <div v-else-if="cacheRules" class="mt-3 space-y-3">
  <section class="grid gap-3 md:grid-cols-3">
  <div class="border bg-card p-4">
- <p class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">来源策略</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">来源策略</p>
  <p class="mt-3 text-sm font-black">{{ cacheOriginPolicyLabel(cacheRules.origin_cache_control_status) }}</p>
  <AdminStatusBadge class="mt-3" :tone="cacheOriginPolicyTone(cacheRules.origin_cache_control_status)">
                 {{ cacheRules.origin_cache_control_status }}
               </AdminStatusBadge>
             </div>
  <div class="border bg-card p-4">
- <p class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">Ruleset</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">Ruleset</p>
  <p class="mt-3 truncate text-sm font-black" :title="cacheRules.ruleset_name || ''">
                 {{ cacheRules.ruleset_name || '未配置' }}
               </p>
@@ -203,9 +299,9 @@
               </AdminStatusBadge>
             </div>
  <div class="border bg-card p-4">
- <p class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">规则数</p>
+ <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">规则数</p>
  <p class="mt-3 text-sm font-black">{{ cacheRules.rules.length }}</p>
- <p class="mt-3 text-[10px] text-muted-foreground">{{ cacheRules.zone }}</p>
+ <p class="mt-3 text-[14px] text-muted-foreground">{{ cacheRules.zone }}</p>
             </div>
           </section>
 
@@ -221,20 +317,20 @@
                     {{ cacheOriginPolicyLabel(rule.origin_cache_control_status) }}
                   </AdminStatusBadge>
                 </div>
- <p class="mt-2 truncate font-mono text-[10px] text-muted-foreground" :title="rule.expression">{{ rule.expression }}</p>
+ <p class="mt-2 truncate font-mono text-[14px] text-muted-foreground" :title="rule.expression">{{ rule.expression }}</p>
               </div>
- <dl class="grid grid-cols-2 gap-3 text-xs">
+ <dl class="grid grid-cols-2 gap-3 text-[14px]">
                 <div>
- <dt class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">动作</dt>
+ <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">动作</dt>
  <dd class="mt-1 font-bold">{{ rule.action || '-'}}</dd>
                 </div>
                 <div>
- <dt class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">Edge TTL</dt>
+ <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">Edge TTL</dt>
  <dd class="mt-1 font-bold">{{ rule.edge_ttl_mode || '-'}}</dd>
                 </div>
               </dl>
  <div class="flex items-center justify-between gap-3 lg:justify-end">
- <span class="text-xs font-bold">{{ rule.enabled ? '已启用': '已停用'}}</span>
+ <span class="text-[14px] font-bold">{{ rule.enabled ? '已启用': '已停用'}}</span>
                 <Switch
                   size="sm"
                   :model-value="rule.enabled"
@@ -253,10 +349,10 @@
           暂无连接状态记录
         </div>
  <section v-else class="divide-y border bg-card">
- <div v-for="connection in connections" :key="`status-${connection.id}`" class="grid gap-2 px-4 py-3 text-xs sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center">
+ <div v-for="connection in connections" :key="`status-${connection.id}`" class="grid gap-2 px-4 py-3 text-[14px] sm:grid-cols-[minmax(0,1fr)_auto_auto] sm:items-center">
  <div class="min-w-0">
  <p class="truncate font-bold">{{ connection.name }}</p>
- <p class="mt-1 truncate text-[10px] text-muted-foreground">{{ connection.last_error || '无最近错误'}}</p>
+ <p class="mt-1 truncate text-[14px] text-muted-foreground">{{ connection.read_error || connection.last_error || '无最近错误'}}</p>
             </div>
             <span>{{ formatDate(connection.last_tested_at) }}</span>
             <AdminStatusBadge :tone="testTone(connection.last_test_status)">
@@ -276,6 +372,7 @@
       @update:open="handleRuleChangeDialog"
       @confirm="applyPendingRuleChange"
     />
+    </template>
   </div>
 </template>
 
@@ -283,7 +380,7 @@
 import { computed, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { Activity, Gauge, Globe2, KeyRound, Link2, LoaderCircle, PlugZap, RefreshCw } from '@lucide/vue'
+import { Activity, ExternalLink, Gauge, Globe2, KeyRound, Link2, LoaderCircle, PlugZap, RefreshCw } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatusBadge, { type AdminStatusTone } from '@/components/admin/AdminStatusBadge.vue'
 import { Button } from '@/components/ui/button'
@@ -294,10 +391,10 @@ import AdminConfirmDialog from '@/components/admin/AdminConfirmDialog.vue'
 import servicesApi, {
   type CloudflareCacheRule,
   type CloudflareCacheRules,
+  type ServiceCenterCloudflareConnection,
   type ServiceCenterCloudflare,
-  type ServiceCenterCloudflareZone,
 } from '@/api/services'
-import type { OpsConnector, OpsDomain, OpsEnvironment } from '@/api/ops'
+import type { LiveDomainZoneConfiguration, OpsEnvironment } from '@/api/ops'
 import { readOpsEnvironmentQuery, withOpsEnvironmentQuery } from '@/lib/opsEnvironment'
 import { useAuthStore } from '@/stores/auth'
 
@@ -306,6 +403,7 @@ const router = useRouter()
 const authStore = useAuthStore()
 const canManage = computed(() => authStore.hasPermission('services:manage'))
 const loading = ref(false)
+const loadError = ref('')
 const oauthPending = ref(false)
 const testingID = ref(0)
 const cloudflareTabs = ['connections', 'zones', 'cache', 'status']
@@ -322,10 +420,85 @@ const cacheLoading = ref(false)
 const cacheMutationRuleID = ref('')
 const pendingRuleChange = ref<{ rule: CloudflareCacheRule; enabled: boolean } | null>(null)
 
-const connections = computed<OpsConnector[]>(() => cloudflare.value?.connections || [])
-const zones = computed<ServiceCenterCloudflareZone[]>(() => cloudflare.value?.zones || [])
+const connections = computed<ServiceCenterCloudflareConnection[]>(() => cloudflare.value?.connections || [])
+const zones = computed<LiveDomainZoneConfiguration[]>(() => cloudflare.value?.zones || [])
+const preferredCloudflareDashboardZoneKey = ref('')
+const selectedCloudflareDashboardZone = computed(() => {
+  if (loading.value) return undefined
+  return zones.value.find(zone => zoneKey(zone) === preferredCloudflareDashboardZoneKey.value) ?? zones.value[0]
+})
+const selectedCloudflareDashboardZoneKey = computed({
+  get: () => selectedCloudflareDashboardZone.value ? zoneKey(selectedCloudflareDashboardZone.value) : '',
+  set: (key: string) => { preferredCloudflareDashboardZoneKey.value = key },
+})
+const cloudflareRecommendedSettings = computed(() => {
+  const zone = selectedCloudflareDashboardZone.value
+  const accountID = zone?.account_id
+  const dashboardOrigin = 'https://dash.cloudflare.com'
+  const settings: Array<{
+    label: string
+    description: string
+    recommendation: string
+    tone: AdminStatusTone
+    linkLabel: string
+    href: string
+  }> = [
+    {
+      label: 'Web Analytics RUM',
+      description: '已有 Lighthouse 合成检测。无需真实访客指标时，在 Web Analytics 选中站点 → 管理 → 禁用，省去 Beacon 下载与上报。排除欧盟仍会向其他地区访客注入。',
+      recommendation: '强烈建议禁用',
+      tone: 'amber',
+      linkLabel: '打开 Web Analytics',
+      href: '/:account/web-analytics',
+    },
+    {
+      label: 'JavaScript Detections',
+      description: '在 Security Settings 筛选 Bot traffic，有独立开关时建议关闭 HTML 注入。普通 Bot Fight Mode 会自动启用此项。',
+      recommendation: '前台建议关闭',
+      tone: 'amber',
+      linkLabel: '打开安全设置',
+      href: '/:account/:zone/security/settings',
+    },
+    {
+      label: 'Rocket Loader',
+      description: '在 Content Optimization 关闭此项，保留 Nuxt 设定的脚本执行顺序。',
+      recommendation: '建议关闭',
+      tone: 'amber',
+      linkLabel: '打开速度设置',
+      href: '/:account/:zone/speed/optimization',
+    },
+    {
+      label: 'Zaraz',
+      description: '进入 Zaraz 设置并确认目标站点。没有使用 Zaraz 管理脚本时，将 Auto-inject script 设为关闭。',
+      recommendation: '建议关闭自动注入',
+      tone: 'amber',
+      linkLabel: '打开 Zaraz 设置',
+      href: '/:account/tag-management/settings',
+    },
+  ]
+  return [
+    ...settings.map(setting => ({
+      ...setting,
+      href: accountID && zone
+        ? dashboardOrigin + setting.href
+          .replace(':account', encodeURIComponent(accountID))
+          .replace(':zone', encodeURIComponent(zone.name))
+        : `${dashboardOrigin}/?to=${setting.href}`,
+    })),
+    {
+      label: 'Auto Minify',
+      description: 'Cloudflare 已弃用此功能。旧站点如仍启用，可按官方说明通过 API 检查和关闭。',
+      recommendation: '已弃用',
+      tone: 'gray' as const,
+      linkLabel: '查看旧设置关闭说明',
+      href: 'https://developers.cloudflare.com/speed/optimization/content/troubleshooting/disable-auto-minify/',
+    },
+  ]
+})
+const hasLiveCloudflareAccess = computed(() => (cloudflare.value?.readable_connection_count || 0) > 0)
+const liveDNSRecords = computed(() => zones.value.flatMap((zone) => zone.records))
+const proxiedDNSRecordCount = computed(() => liveDNSRecords.value.filter((record) => record.proxied).length)
 const cacheTargets = computed(() => zones.value
-  .filter((zone): zone is ServiceCenterCloudflareZone & { connector_id: number } => Boolean(zone.connector_id))
   .map((zone) => ({
     key: `${zone.environment}:${zone.connector_id}:${zone.name}`,
     connectorID: zone.connector_id,
@@ -336,33 +509,33 @@ const selectedCacheTarget = computed(() => cacheTargets.value.find((target) => t
 const summaryItems = computed(() => [
   { label: '连接', value: cloudflare.value?.connection_count || 0, tone: '' },
   { label: '已启用', value: cloudflare.value?.active_connection_count || 0, tone: 'text-emerald-600' },
-  { label: '授权', value: cloudflare.value?.credential_configured_count || 0, tone: 'text-primary' },
+  { label: '实时读取', value: cloudflare.value?.readable_connection_count || 0, tone: 'text-primary' },
   { label: 'Zone', value: cloudflare.value?.zone_count || 0, tone: '' },
+  { label: 'DNS 记录', value: cloudflare.value?.record_count || 0, tone: '' },
   { label: '待处理', value: cloudflare.value?.attention_count || 0, tone: 'text-amber-600' },
 ])
 const capabilityItems = computed(() => {
   const configuredConnections = connections.value.filter((connection) => connection.credential_configured).length
-  const proxiedDomains = (cloudflare.value?.domains || []).filter((domain) => domain.proxy_mode === 'proxied').length
   return [
     {
       key: 'authorization',
       label: 'API 授权',
-      value: configuredConnections ? `${configuredConnections} 个已授权` : '未完成授权',
-      detail: connections.value.length ? '查看权限范围与最近测试' : '需要先连接 Cloudflare',
+      value: `${cloudflare.value?.readable_connection_count || 0} 个连接读取成功`,
+      detail: `${configuredConnections} 个连接已配置凭据`,
       tab: 'connections',
     },
     {
       key: 'dns',
       label: 'Zone / DNS',
       value: `${zones.value.length} 个 Zone`,
-      detail: `${cloudflare.value?.domains.length || 0} 个域名绑定`,
+      detail: `${cloudflare.value?.record_count || 0} 条 Cloudflare DNS 记录`,
       tab: 'zones',
     },
     {
       key: 'proxy',
       label: '代理 / TLS',
-      value: proxiedDomains ? `${proxiedDomains} 个已代理` : '暂无已代理域名',
-      detail: (cloudflare.value?.domains.length || 0) ? '进入 Zone / DNS 查看每个域名' : '尚未关联域名',
+      value: `${proxiedDNSRecordCount.value} 条记录已代理`,
+      detail: `${liveDNSRecords.value.length - proxiedDNSRecordCount.value} 条记录仅 DNS`,
       tab: 'zones',
     },
     {
@@ -382,11 +555,15 @@ const pendingRuleChangeDescription = computed(() => {
 
 const loadCloudflare = async (): Promise<void> => {
   loading.value = true
+  loadError.value = ''
   try {
     cloudflare.value = await servicesApi.getCloudflare(environmentFilter.value || undefined)
     syncCacheTarget()
   } catch (error: any) {
-    toast.error(error?.response?.data?.message || error?.response?.data?.error || 'Cloudflare 服务加载失败')
+    cloudflare.value = null
+    cacheRules.value = null
+    cacheTargetKey.value = ''
+    loadError.value = error?.response?.data?.message || error?.response?.data?.error || 'Cloudflare 服务加载失败'
   } finally {
     loading.value = false
   }
@@ -499,48 +676,20 @@ const environmentLabel = (value: string): string => (
 )
 const formatDate = (value?: string): string => value ? new Date(value).toLocaleString('zh-CN') : '未测试'
 const testLabel = (value: string): string => value === 'success' ? '成功' : value === 'failed' ? '失败' : '未测试'
-const connectionStatusLabel = (value: string): string => ({
-  active: '已连接',
-  pending: '待验证',
-  error: '异常',
-  disabled: '已停用',
-}[value] || value)
-const connectionTone = (value: string): AdminStatusTone => (
-  value === 'active' ? 'green' : value === 'error' ? 'coral' : value === 'pending' ? 'amber' : 'gray'
+const liveConnectionStatusLabel = (connection: ServiceCenterCloudflareConnection): string => {
+  if (!connection.enabled) return '已停用'
+  if (!connection.credential_configured) return '未授权'
+  if (!connection.reader_supported) return '未接入读取'
+  if (connection.read_error) return '读取失败'
+  return '读取成功'
+}
+const liveConnectionTone = (connection: ServiceCenterCloudflareConnection): AdminStatusTone => (
+  !connection.enabled || !connection.credential_configured || connection.read_error
+    ? 'amber'
+    : connection.reader_supported ? 'green' : 'gray'
 )
 const testTone = (value: string): AdminStatusTone => value === 'success' ? 'green' : value === 'failed' ? 'coral' : 'gray'
-const roleLabel = (value: string): string => ({
-  canonical: '主域名',
-  alias: '别名',
-  admin: '后台',
-  redirect: '重定向',
-  verification: '验证',
-  internal: '内部',
-}[value] || value)
-const proxyLabel = (value: string): string => ({
-  proxied: '已代理',
-  dns_only: '仅 DNS',
-  unknown: '待确认',
-}[value] || value)
-const domainStatusLabel = (domain: OpsDomain): string => (
-  domain.observed_status === 'drifted' || domain.status === 'drifted'
-    ? '有漂移'
-    : domain.observed_status === 'error' || domain.status === 'error'
-      ? '异常'
-      : domain.observed_status === 'matched'
-        ? '已匹配'
-        : '待检查'
-)
-const domainTone = (domain: OpsDomain): AdminStatusTone => (
-  domain.observed_status === 'drifted' || domain.status === 'drifted'
-    ? 'amber'
-    : domain.observed_status === 'error' || domain.status === 'error'
-      ? 'coral'
-      : domain.observed_status === 'matched'
-        ? 'green'
-        : 'gray'
-)
-const zoneKey = (zone: ServiceCenterCloudflareZone): string => `${zone.environment}-${zone.connector_id || 0}-${zone.name}`
+const zoneKey = (zone: LiveDomainZoneConfiguration): string => `${zone.environment}-${zone.connector_id}-${zone.id}`
 const cacheOriginPolicyLabel = (value: string): string => ({
   overridden: '覆盖源站',
   respected: '尊重源站',

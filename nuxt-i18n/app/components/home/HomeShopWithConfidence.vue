@@ -132,7 +132,7 @@ const paymentAssuranceKeys = [
   align-items: center;
   gap: 0.5rem;
   color: var(--tz-site-accent);
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.14em;
   line-height: 1.25;
@@ -220,7 +220,7 @@ const paymentAssuranceKeys = [
   margin: 0;
   padding: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.4;
   list-style: none;
 }

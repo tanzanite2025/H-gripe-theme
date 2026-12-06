@@ -3,6 +3,7 @@ import { parse, parseFragment, type DefaultTreeAdapterMap } from 'parse5'
 
 const faqStorefrontOrigin = process.env.COMPANY_ABOUT_SSR_ORIGIN || 'http://127.0.0.1:10240'
 const faqBackendOrigin = process.env.COMPANY_ABOUT_FAQ_BACKEND_ORIGIN || 'http://127.0.0.1:10241'
+const wheelBuildingFaqRoutePath = '/technology/wheel-building-quality-checks'
 
 type BackendConfiguredFaqRenderedNode = DefaultTreeAdapterMap['node']
 type BackendConfiguredFaqRenderedElement = DefaultTreeAdapterMap['element']
@@ -38,12 +39,13 @@ for (const locale of ['en', 'zh_cn']) {
   for (const routePath of [
     '/company/about/appearance',
     '/company/about/hole-patterns',
+    '/company/global-partners',
     '/tools/dynamic-tire-pressure-calculator',
     '/tools/tire-rim-width-compatibility-engine',
     '/tools/schwalbe-tire-selector',
     '/technology/rim-test-report',
     '/technology/wheelset-test-report',
-    '/technology/wheel-building-quality-checks',
+    wheelBuildingFaqRoutePath,
   ]) {
     const backendFaqUrl = new URL('/api/v1/content/faq-pages/by-route', faqBackendOrigin)
     backendFaqUrl.searchParams.set('route_path', routePath)
@@ -57,7 +59,7 @@ for (const locale of ['en', 'zh_cn']) {
     const backendPage: BackendConfiguredFaqPage = (await backendResponse.json()).page
     const elements = collectBackendConfiguredFaqRenderedElements(parse(await storefrontResponse.text()))
     const faqSections = elements.filter(element => readBackendConfiguredFaqRenderedAttribute(element, 'class').split(/\s+/).includes('page-faq'))
-    if (routePath.startsWith('/technology/') && backendPage.items.length === 0) {
+    if (routePath.startsWith('/technology/') && routePath !== wheelBuildingFaqRoutePath && backendPage.items.length === 0) {
       assert.equal(faqSections.length, 0, `${localizedRoutePath}: an unpublished FAQ renders no empty module`)
       const structuredData = elements.filter(element => element.tagName === 'script'
         && readBackendConfiguredFaqRenderedAttribute(element, 'type') === 'application/ld+json')
@@ -76,10 +78,17 @@ for (const locale of ['en', 'zh_cn']) {
       const feedbackSections = elements.filter(element => readBackendConfiguredFaqRenderedAttribute(element, 'class').split(/\s+/).includes('share-your-feedback-card'))
       assert.equal(feedbackSections.length, 1, `${localizedRoutePath}: one feedback section`)
       assert.ok(elements.indexOf(faqSections[0]!) < elements.indexOf(feedbackSections[0]!), 'The backend FAQ appears before the feedback section')
+    }
+    if (routePath === '/company/about/hole-patterns' || routePath === '/company/global-partners' || routePath === wheelBuildingFaqRoutePath) {
       const faqTitle = collectBackendConfiguredFaqRenderedElements(faqSections[0]!)
         .find(element => readBackendConfiguredFaqRenderedAttribute(element, 'class').split(/\s+/).includes('page-faq__title'))
       assert.equal(faqTitle?.tagName, 'h2')
       assert.equal(readBackendConfiguredFaqRenderedText(faqTitle!).trim(), backendPage.title)
+    }
+    if (routePath === wheelBuildingFaqRoutePath) {
+      const spokeTensionSection = elements.find(element => readBackendConfiguredFaqRenderedAttribute(element, 'id') === 'spoke-tension')
+      assert.ok(spokeTensionSection, `${localizedRoutePath}: spoke tension section is present`)
+      assert.ok(elements.indexOf(spokeTensionSection) < elements.indexOf(faqSections[0]!), `${localizedRoutePath}: FAQ follows the wheel building and tension sections`)
     }
     const faqSectionElements = collectBackendConfiguredFaqRenderedElements(faqSections[0]!)
     const serverRenderedAnswers = faqSectionElements.filter(element => readBackendConfiguredFaqRenderedAttribute(element, 'class').split(/\s+/).includes('page-faq__answer'))

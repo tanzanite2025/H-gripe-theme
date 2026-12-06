@@ -2,7 +2,7 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedUsers.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-bold text-muted-foreground/80">已选择 {{ selectedUsers.length }} 个用户</span>
+        <span class="text-[14px] font-bold text-muted-foreground/80">已选择 {{ selectedUsers.length }} 个用户</span>
         <Button v-if="canDelete" variant="destructive" size="sm" @click="emit('batch-delete')">
           <Trash2 class="size-3.5" />
           批量删除
@@ -34,7 +34,7 @@
         <TableEmpty v-if="users.length === 0" :colspan="9">
           <div class="flex flex-col items-center text-muted-foreground">
             <UsersRound class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无用户</span>
+            <span class="text-[14px]">暂无用户</span>
           </div>
         </TableEmpty>
 
@@ -47,8 +47,8 @@
               @update:model-value="emit('toggle-user', user, $event)"
             />
           </TableCell>
-          <TableCell class="font-mono text-xs text-muted-foreground">{{ user.id }}</TableCell>
-          <TableCell class="font-bold text-xs">{{ user.username }}</TableCell>
+          <TableCell class="font-mono text-[14px] text-muted-foreground">{{ user.id }}</TableCell>
+          <TableCell class="font-bold text-[14px]">{{ user.username }}</TableCell>
           <TableCell class="max-w-64 truncate text-muted-foreground">{{ user.email }}</TableCell>
           <TableCell>{{ formatFullName(user) }}</TableCell>
           <TableCell>
@@ -57,7 +57,7 @@
           <TableCell>
             <AdminStatusBadge :tone="statusTone(user.status)">{{ getStatusName(user.status) }}</AdminStatusBadge>
           </TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(user.created_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(user.created_at) }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>

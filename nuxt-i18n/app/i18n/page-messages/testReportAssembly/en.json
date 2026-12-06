@@ -1,6 +1,51 @@
 {
   "title": "Wheelset Assembly Instructions",
-  "intro": "This guide outlines the standard procedure for assembling our wheelsets, ensuring durability, safety, and optimal performance.",
+  "homePreview": {
+    "viewGuide": "View the full wheel building guide",
+    "opensInNewTab": "(opens in a new tab)",
+    "preparationAndLacing": {
+      "step": "01 / Lacing",
+      "title": "Check parts and lace the wheel",
+      "description": "Check the rim, hub, spokes and nipples, then lace the specified pattern.",
+      "visualLabel": "Components",
+      "visualValue": "LACING"
+    },
+    "spokeTension": {
+      "step": "02 / Tension",
+      "title": "Balance tension on each side",
+      "description": "Raise tension in stages and compare spokes on the same side with a meter.",
+      "visualLabel": "Spoke tension",
+      "visualValue": "SAME SIDE"
+    },
+    "truingAndDish": {
+      "step": "03 / Truing",
+      "title": "Check trueness and dish",
+      "description": "Measure lateral and radial runout, then check rim centering at the hub.",
+      "visualLabel": "Alignment",
+      "visualValue": "RUNOUT & DISH"
+    },
+    "stressRelief": {
+      "step": "04 / Stress relief",
+      "title": "Recheck after stress relief",
+      "description": "Repeat stress relief and remeasure until tension and trueness are stable.",
+      "visualLabel": "Stress relief",
+      "visualValue": "RECHECKED"
+    },
+    "finalInspection": {
+      "step": "05 / Inspection",
+      "title": "Inspect the finished wheel",
+      "description": "Verify final tension and dish, then spin the wheel to check smooth rotation.",
+      "visualLabel": "Quality check",
+      "visualValue": "FINAL CHECK"
+    },
+    "packing": {
+      "step": "06 / Packing",
+      "title": "Match the order and pack",
+      "description": "Fit rim tape and tires as specified, then check the build against the order before packing.",
+      "visualLabel": "Order configuration",
+      "visualValue": "TO SPEC"
+    }
+  },
   "steps": {
     "preparation": {
       "title": "Preparation",

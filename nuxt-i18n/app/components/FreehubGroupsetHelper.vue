@@ -3,7 +3,7 @@
     <h3 class="mb-2 text-sm font-semibold tz-text-secondary">
       {{ title || t('wheelsetFreehubHelper.title') }}
     </h3>
-    <p class="mb-3 text-xs tz-text-secondary">
+    <p class="mb-3 text-[14px] tz-text-secondary">
       {{ description || t('wheelsetFreehubHelper.description') }}
     </p>
 
@@ -12,7 +12,7 @@
         class="freehub-groupset-helper__field"
         :class="{ 'freehub-groupset-helper__field--current': !selectedBrand }"
       >
-        <label class="freehub-groupset-helper__label text-xs font-medium tz-text-secondary" :for="brandSelectId">
+        <label class="freehub-groupset-helper__label text-[14px] font-medium tz-text-secondary" :for="brandSelectId">
           <span class="freehub-groupset-helper__step-number" aria-hidden="true">1</span>
           {{ t('wheelsetFreehubHelper.drivetrainBrand') }}
         </label>
@@ -33,7 +33,7 @@
         class="freehub-groupset-helper__field"
         :class="{ 'freehub-groupset-helper__field--current': selectedBrand && !selectedCassetteSpec }"
       >
-        <label class="freehub-groupset-helper__label text-xs font-medium tz-text-secondary" :for="groupsetSelectId">
+        <label class="freehub-groupset-helper__label text-[14px] font-medium tz-text-secondary" :for="groupsetSelectId">
           <span class="freehub-groupset-helper__step-number" aria-hidden="true">2</span>
           {{ t('wheelsetFreehubHelper.groupset') }}
         </label>
@@ -56,16 +56,16 @@
       </div>
     </div>
 
-    <p v-if="matrixError" class="mt-3 text-xs text-amber-700">
+    <p v-if="matrixError" class="mt-3 text-[14px] text-amber-700">
       {{ t('wheelsetFreehubHelper.loadError') }}
     </p>
 
     <div class="freehub-groupset-helper__status">
-      <p v-if="!activeRule" class="text-xs tz-text-muted">
+      <p v-if="!activeRule" class="text-[14px] tz-text-muted">
         {{ t('wheelsetFreehubHelper.empty') }}
       </p>
 
-      <div v-else class="text-xs tz-text-secondary">
+      <div v-else class="text-[14px] tz-text-secondary">
         <p class="font-semibold text-emerald-700">
           {{ t('wheelsetFreehubHelper.recommended') }}
           <span class="ml-1">{{ recommendedOption ? optionDisplayName(recommendedOption) : activeRule.recommended_freehub }}</span>
@@ -315,7 +315,7 @@ const updateActiveFact = () => {
 }
 .freehub-groupset-helper__select { min-width: 0; }
 .freehub-groupset-helper__label { display: flex; align-items: center; gap: 0.375rem; }
-.freehub-groupset-helper__step-number { display: inline-flex; width: 1.125rem; height: 1.125rem; flex-shrink: 0; align-items: center; justify-content: center; border: 1px solid var(--tz-border-strong); border-radius: 50%; background: var(--tz-surface-muted); color: var(--tz-text-secondary); font-size: 0.6875rem; line-height: 1; }
+.freehub-groupset-helper__step-number { display: inline-flex; width: 1.125rem; height: 1.125rem; flex-shrink: 0; align-items: center; justify-content: center; border: 1px solid var(--tz-border-strong); border-radius: 50%; background: var(--tz-surface-muted); color: var(--tz-text-secondary); font-size: 14px; line-height: 1; }
 .freehub-groupset-helper__field--current {
   --spoke-border: var(--tz-site-accent-hover);
   --spoke-border-strong: var(--tz-text-accent-hover);
@@ -340,12 +340,12 @@ const updateActiveFact = () => {
 .freehub-groupset-helper__fact { min-width: 0; padding: 0.75rem; border: 1px solid var(--tz-border-subtle); border-radius: 0.5rem; background: var(--tz-surface-panel); scroll-snap-align: start; }
 .freehub-groupset-helper__fact--xdr-xd { border-color: #d6a23d; background: #fffaf0; }
 .freehub-groupset-helper__fact--shimano-road-12-speed { border-color: #5aa88e; background: #f2fbf7; }
-.freehub-groupset-helper__fact-heading h4 { margin-top: 0.25rem; color: var(--tz-text-primary); font-size: 0.75rem; font-weight: 650; line-height: 1.35; }
-.freehub-groupset-helper__fact-label { color: var(--tz-text-muted); font-size: 0.625rem; font-weight: 600; }
-.freehub-groupset-helper__fact-callout { margin-top: 0.5rem; color: var(--tz-text-primary); font-size: 0.7rem; font-weight: 650; line-height: 1.45; }
+.freehub-groupset-helper__fact-heading h4 { margin-top: 0.25rem; color: var(--tz-text-primary); font-size: 14px; font-weight: 650; line-height: 1.35; }
+.freehub-groupset-helper__fact-label { color: var(--tz-text-muted); font-size: 14px; font-weight: 600; }
+.freehub-groupset-helper__fact-callout { margin-top: 0.5rem; color: var(--tz-text-primary); font-size: 14px; font-weight: 650; line-height: 1.45; }
 .freehub-groupset-helper__fact--xdr-xd .freehub-groupset-helper__fact-callout { color: #a16207; }
 .freehub-groupset-helper__fact--shimano-road-12-speed .freehub-groupset-helper__fact-callout { color: #047857; }
-.freehub-groupset-helper__fact-copy { margin-top: 0.25rem; color: var(--tz-text-secondary); font-size: 0.675rem; line-height: 1.5; }
+.freehub-groupset-helper__fact-copy { margin-top: 0.25rem; color: var(--tz-text-secondary); font-size: 14px; line-height: 1.5; }
 .freehub-groupset-helper__pagination { margin-top: 0.5rem; }
 @media (min-width: 640px) {
   .freehub-groupset-helper__fields { width: min(100%, 37rem); grid-template-columns: 10rem minmax(0, 1fr); }

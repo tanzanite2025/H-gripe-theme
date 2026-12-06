@@ -167,7 +167,7 @@
             @change="handleImages"
             class="hidden"
           />
-          <p class="mt-1 text-xs tz-text-muted">{{ uploadSpecHint('warranty_evidence') }}</p>
+          <p class="mt-1 text-[14px] tz-text-muted">{{ uploadSpecHint('warranty_evidence') }}</p>
         </div>
 
         <div>
@@ -193,7 +193,7 @@
             @change="handleVideo"
             class="hidden"
           />
-          <p class="mt-1 text-xs tz-text-muted">{{ t('warrantySubmitClaim.uploads.video.hint') }}</p>
+          <p class="mt-1 text-[14px] tz-text-muted">{{ t('warrantySubmitClaim.uploads.video.hint') }}</p>
         </div>
 
         <div class="pt-2">

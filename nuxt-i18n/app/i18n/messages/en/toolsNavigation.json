@@ -1,5 +1,6 @@
 {
   "label": "Tools",
+  "overviewLabel": "Tools overview",
   "eyebrow": "Bicycle component selection",
   "description": "Search, filter, and compare component specifications. Each tool includes the explanations you need to interpret its results.",
   "openTool": "Open tool",

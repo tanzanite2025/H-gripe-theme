@@ -15,6 +15,7 @@ const port = await resolvePreviewPort(process.env.CRITICAL_CSS_CHECK_PORT, 4021)
 const origin = `http://127.0.0.1:${port}`
 const maxBlockingCssGzipBytes = 20 * 1024
 const maxInlineCriticalCssGzipBytes = 16 * 1024
+const maxBuyerGuideCriticalCssGzipBytes = 20 * 1024
 const forbiddenStylesheetNames = [
   'AuthModal',
   'BrowsingHistoryDark',
@@ -58,6 +59,23 @@ const hasEntryCssLoader = (html: string): boolean => (
   /<script\b[^>]*\bdata-storefront-critical-css-loader=(['"])entry\1[^>]*>/i.test(html)
 )
 
+const findBuyerGuideCriticalCss = (html: string): string => (
+  html.match(/<style\b[^>]*\bdata-storefront-critical-css=(['"])buyer-guide\1[^>]*>([\s\S]*?)<\/style>/i)?.[2] || ''
+)
+
+const findBuyerGuideCriticalCssLoaderScript = (html: string): string => (
+  html.match(/<script\b[^>]*\bdata-storefront-critical-css-loader=(['"])buyer-guide\1[^>]*>([\s\S]*?)<\/script>/i)?.[2] || ''
+)
+
+const findNuxtStylesheetPreloadHrefs = (html: string): string[] => {
+  const linkTags = html.match(/<link\b[^>]*>/gi) || []
+
+  return linkTags
+    .filter(tag => /\brel=(['"])preload\1/i.test(tag) && /\bas=(['"])style\1/i.test(tag))
+    .map((tag) => tag.match(/\bhref=(['"])(.*?)\1/i)?.[2] || '')
+    .filter(href => href.startsWith('/_nuxt/') && /\.css(?:[?#]|$)/i.test(href))
+}
+
 const assertServerRenderedHeaderLayoutAndContentSecurityPolicy = (html: string, contentSecurityPolicy: string): string => {
   if (/<img\b[^>]*\son[a-z]+\s*=/i.test(html)) {
     throw new Error('Server-rendered images must not contain inline event handlers blocked by production CSP')
@@ -85,6 +103,57 @@ const assertServerRenderedHeaderLayoutAndContentSecurityPolicy = (html: string, 
     throw new Error('Production CSP must allow the server-rendered header layout style')
   }
   return headerLayoutCss
+}
+
+const assertBuyerGuideCriticalCssAndContentSecurityPolicy = (
+  html: string,
+  contentSecurityPolicy: string,
+): string => {
+  const criticalCss = findBuyerGuideCriticalCss(html)
+  if (!criticalCss) {
+    throw new Error('Buyer guide route critical CSS was not inlined')
+  }
+  if (!/@font-face\b/i.test(criticalCss)) {
+    throw new Error('Buyer guide route critical CSS is missing font-face declarations')
+  }
+
+  const requiredSelectors = [
+    '.site-header-layout-spacer',
+    '.page-content-shell',
+  ]
+  for (const selector of requiredSelectors) {
+    if (!criticalCss.includes(selector)) {
+      throw new Error(`Buyer guide route critical CSS is missing ${selector}`)
+    }
+  }
+
+  const loaderScript = findBuyerGuideCriticalCssLoaderScript(html)
+  if (!loaderScript) {
+    throw new Error('Buyer guide route full CSS loader was not rendered')
+  }
+
+  const directives = contentSecurityPolicy.split(';').map(directive => directive.trim())
+  const styleDirective = directives.find(directive => directive.startsWith('style-src-elem ')) || ''
+  const scriptDirective = directives.find(directive => directive.startsWith('script-src-elem ')) || ''
+  const criticalStyleHash = `'sha256-${createHash('sha256').update(criticalCss).digest('base64')}'`
+  const loaderScriptHash = `'sha256-${createHash('sha256').update(loaderScript).digest('base64')}'`
+
+  if (!styleDirective.includes(criticalStyleHash)) {
+    throw new Error('Production CSP must allow the buyer guide route critical CSS')
+  }
+  if (!scriptDirective.includes(loaderScriptHash)) {
+    throw new Error('Production CSP must allow the buyer guide route CSS loader')
+  }
+
+  const inlineComponentStyles = (html.match(/<style\b[^>]*>[\s\S]*?<\/style>/gi) || []).join('')
+  if (!inlineComponentStyles.includes('.guide-category-child-route-navigation-cards[data-v-')) {
+    throw new Error('Buyer guide route component CSS must remain inline with the SSR HTML')
+  }
+  if (!inlineComponentStyles.includes('.buyer-guide-category-landing[data-v-')) {
+    throw new Error('Buyer guide mobile content gutter must remain inline with the SSR HTML')
+  }
+
+  return criticalCss
 }
 
 const waitForReady = async (): Promise<void> => {
@@ -155,6 +224,16 @@ try {
   if (shopResponse.status !== 200) throw new Error(`Shop returned HTTP ${shopResponse.status}`)
   assertServerRenderedHeaderLayoutAndContentSecurityPolicy(await shopResponse.text(), shopResponse.headers.get('content-security-policy') || '')
 
+  const buyerGuideResponse = await fetch(`${origin}/guides/wheelset-buyers`)
+  if (buyerGuideResponse.status !== 200) {
+    throw new Error(`Buyer guide returned HTTP ${buyerGuideResponse.status}`)
+  }
+  const buyerGuideHtml = await buyerGuideResponse.text()
+  const buyerGuideCriticalCss = assertBuyerGuideCriticalCssAndContentSecurityPolicy(
+    buyerGuideHtml,
+    buyerGuideResponse.headers.get('content-security-policy') || '',
+  )
+
   const stylesheets = findStylesheetHrefs(html)
   const blockingEntryStylesheets = stylesheets.filter(href => new URL(href, origin).pathname.startsWith('/_nuxt/entry.'))
   if (blockingEntryStylesheets.length > 0) {
@@ -191,6 +270,33 @@ try {
     throw new Error(`Deferred UI CSS was rendered as blocking: ${forbiddenStylesheets.join(', ')}`)
   }
 
+  const buyerGuideBlockingNuxtStylesheets = findStylesheetHrefs(buyerGuideHtml).filter(href => (
+    new URL(href, origin).pathname.startsWith('/_nuxt/')
+  ))
+  if (buyerGuideBlockingNuxtStylesheets.length > 0) {
+    throw new Error(
+      `Buyer guide Nuxt CSS is still blocking: ${buyerGuideBlockingNuxtStylesheets.join(', ')}`,
+    )
+  }
+
+  const buyerGuidePreloadedStylesheets = findNuxtStylesheetPreloadHrefs(buyerGuideHtml)
+  if (buyerGuidePreloadedStylesheets.length === 0) {
+    throw new Error('Buyer guide full CSS stylesheets were not preloaded')
+  }
+  for (const href of buyerGuidePreloadedStylesheets) {
+    if (!existsSync(getAssetPath(href))) {
+      throw new Error(`Missing buyer guide stylesheet asset: ${href}`)
+    }
+  }
+
+  const buyerGuideCriticalCssGzipBytes = gzipSync(buyerGuideCriticalCss + headerLayoutCss).byteLength
+  if (buyerGuideCriticalCssGzipBytes > maxBuyerGuideCriticalCssGzipBytes) {
+    throw new Error(
+      `Buyer guide critical CSS and header layout is ${(buyerGuideCriticalCssGzipBytes / 1024).toFixed(2)} KiB gzip; `
+      + `budget is ${(maxBuyerGuideCriticalCssGzipBytes / 1024).toFixed(0)} KiB`,
+    )
+  }
+
   const blockingCssGzipBytes = stylesheets.reduce((total, href) => {
     const assetPath = getAssetPath(href)
     if (!existsSync(assetPath)) {
@@ -209,7 +315,8 @@ try {
   console.log(
     `[critical-css] OK: ${stylesheets.length} blocking stylesheet(s), `
     + `${(blockingCssGzipBytes / 1024).toFixed(2)} KiB blocking gzip, `
-    + `${(inlineCriticalCssGzipBytes / 1024).toFixed(2)} KiB entry and header critical gzip `
+    + `${(inlineCriticalCssGzipBytes / 1024).toFixed(2)} KiB home entry and header critical gzip, `
+    + `${(buyerGuideCriticalCssGzipBytes / 1024).toFixed(2)} KiB buyer guide and header critical gzip `
     + `(${(headerLayoutCssGzipBytes / 1024).toFixed(2)} KiB header)`,
   )
 } catch (error: unknown) {

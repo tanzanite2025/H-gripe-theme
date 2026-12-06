@@ -17,7 +17,7 @@ func TestSpokesSystemCategoryRestoreTriggerContractsMatchMigration444(t *testing
 		function string
 		body     string
 	}{
-		{"protect_spokes_system_category_identity_and_tree_position", productCatalogSpokesSystemCategoryIdentityAndTreeProtectionFunctionBody},
+		{"protect_spokes_system_category_identity_and_tree_position", historicalSpokesCategoryTriggerFunctionBody},
 		{"reject_product_binding_to_unimplemented_spokes_category", productCatalogRejectProductBindingToUnimplementedSpokesCategoryFunctionBody},
 	} {
 		t.Run(contract.function, func(t *testing.T) {

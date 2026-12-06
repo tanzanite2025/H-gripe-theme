@@ -8,6 +8,14 @@ export const opsEnvironmentOptions = [
   { value: 'local', label: '本地' },
 ]
 
+export const environmentLabel = (value: string): string => ({
+  all: '全部',
+  production: '生产',
+  staging: '预发布',
+  test: '测试',
+  local: '本地',
+}[value] || value || '-')
+
 export const isOpsEnvironment = (value: unknown): value is OpsEnvironment => (
   value === 'production' || value === 'staging' || value === 'test' || value === 'local'
 )

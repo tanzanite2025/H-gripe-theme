@@ -66,7 +66,7 @@ const orderNumber = computed(() => firstQueryValue(route.query.order_number).tri
 .checkout-success-eyebrow {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;

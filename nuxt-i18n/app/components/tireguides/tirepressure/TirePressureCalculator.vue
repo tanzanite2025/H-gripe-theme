@@ -441,7 +441,7 @@ provide('tirePressureModel', {
   border-radius: 0.7rem;
   background: #fffaf0;
   color: #713f12;
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -461,7 +461,7 @@ provide('tirePressureModel', {
 .wide-tire-deformation-reference-note {
   margin: 0.5rem 0;
   color: var(--simulator-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -486,7 +486,7 @@ provide('tirePressureModel', {
   max-width: 34rem;
   margin: 0;
   color: var(--simulator-muted);
-  font-size: 0.74rem;
+  font-size: 14px;
   line-height: 1.45;
   text-align: right;
 }
@@ -509,7 +509,7 @@ provide('tirePressureModel', {
   gap: 0.55rem;
   cursor: pointer;
   list-style: none;
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.25;
 }
 
@@ -542,7 +542,7 @@ provide('tirePressureModel', {
   border-radius: 999px;
   background: #f59e0b;
   color: #ffffff;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -550,7 +550,7 @@ provide('tirePressureModel', {
 .model-info > p {
   margin: 0.2rem 0 0;
   color: #92400e;
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -563,14 +563,14 @@ provide('tirePressureModel', {
 
 .model-info summary {
   color: var(--simulator-muted);
-  font-size: 0.64rem;
+  font-size: 14px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .model-info > p {
   color: var(--simulator-muted);
-  font-size: 0.64rem;
+  font-size: 14px;
   line-height: 1.3;
 }
 
@@ -605,7 +605,7 @@ provide('tirePressureModel', {
 .hero-card b {
   overflow: hidden;
   color: var(--tz-text-primary, #0f172a);
-  font-size: 0.78rem;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -613,7 +613,7 @@ provide('tirePressureModel', {
 .hero-card .load-tag {
   justify-self: end;
   color: var(--simulator-muted);
-  font-size: 0.64rem;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -625,7 +625,7 @@ provide('tirePressureModel', {
 }
 
 .hero-card strong small {
-  font-size: 0.58rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -633,7 +633,7 @@ provide('tirePressureModel', {
   align-self: end;
   margin: 0 0 0 0.35rem;
   color: var(--simulator-muted);
-  font-size: 0.65rem;
+  font-size: 14px;
   font-style: normal;
   white-space: nowrap;
 }
@@ -642,7 +642,7 @@ provide('tirePressureModel', {
   grid-column: 1 / -1;
   margin: 0.35rem 0 0;
   color: var(--simulator-muted);
-  font-size: 0.64rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -656,7 +656,7 @@ provide('tirePressureModel', {
   flex: 0 0 auto;
   border-radius: 999px;
   padding: 0.25rem 0.45rem;
-  font-size: 0.61rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
@@ -707,12 +707,12 @@ provide('tirePressureModel', {
   justify-content: space-between;
   gap: 0.75rem;
   color: var(--tz-text-primary, #0f172a);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .station.force-data > header .ok {
   color: #047857;
-  font-size: 0.65rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -744,12 +744,12 @@ provide('tirePressureModel', {
   justify-content: space-between;
   gap: 0.5rem;
   color: var(--tz-text-primary, #0f172a);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .force-wheel-card > header span {
   color: var(--simulator-muted);
-  font-size: 0.64rem;
+  font-size: 14px;
 }
 
 .metric-grid {
@@ -776,7 +776,7 @@ provide('tirePressureModel', {
 .metric span {
   overflow: hidden;
   color: var(--simulator-muted);
-  font-size: 0.61rem;
+  font-size: 14px;
   line-height: 1.25;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -785,7 +785,7 @@ provide('tirePressureModel', {
 .metric strong {
   margin-top: 0.18rem;
   color: var(--tz-text-primary, #0f172a);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.15;
   overflow-wrap: anywhere;
 }
@@ -797,7 +797,7 @@ provide('tirePressureModel', {
 .metric small {
   margin-top: 0.2rem;
   color: var(--simulator-muted);
-  font-size: 0.58rem;
+  font-size: 14px;
   line-height: 1.25;
 }
 
@@ -821,12 +821,12 @@ provide('tirePressureModel', {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem;
-  font-size: 0.68rem;
+  font-size: 14px;
 }
 
 .meter strong {
   color: var(--tz-text-primary, #0f172a);
-  font-size: 0.64rem;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -848,7 +848,7 @@ provide('tirePressureModel', {
   display: block;
   margin-top: 0.28rem;
   color: var(--simulator-muted);
-  font-size: 0.59rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -863,12 +863,12 @@ provide('tirePressureModel', {
 }
 
 .diagnostic b {
-  font-size: 0.7rem;
+  font-size: 14px;
 }
 
 .diagnostic span {
   align-self: start;
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -890,7 +890,7 @@ provide('tirePressureModel', {
   grid-column: 1 / -1;
   margin: 0;
   color: var(--simulator-muted);
-  font-size: 0.67rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -907,7 +907,7 @@ provide('tirePressureModel', {
   background: #e2e8f0;
   color: #475569;
   padding: 0.2rem 0.45rem;
-  font-size: 0.6rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -937,13 +937,13 @@ provide('tirePressureModel', {
 
 .science-grid b {
   display: block;
-  font-size: 0.7rem;
+  font-size: 14px;
 }
 
 .science-grid p {
   margin: 0.25rem 0 0;
   color: var(--simulator-muted);
-  font-size: 0.65rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 

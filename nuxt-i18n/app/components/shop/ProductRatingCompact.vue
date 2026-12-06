@@ -101,7 +101,7 @@ const starFillPercentages = computed(() => {
   align-items: center;
   gap: 0.28rem;
   color: var(--product-rating-text, var(--tz-text-secondary));
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -110,7 +110,7 @@ const starFillPercentages = computed(() => {
 .product-rating-compact--xs {
   --product-rating-star-size: 0.76rem;
   gap: 0.22rem;
-  font-size: 0.66rem;
+  font-size: 14px;
 }
 
 .product-rating-compact--empty {

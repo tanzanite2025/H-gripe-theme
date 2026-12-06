@@ -14,13 +14,14 @@ const { t } = useAdminI18n()
 
 <style scoped>
 .admin-bottom-utility-dock {
+  position: fixed;
+  right: max(1rem, env(safe-area-inset-right));
+  bottom: max(1rem, env(safe-area-inset-bottom));
   z-index: 30;
   display: flex;
-  flex-shrink: 0;
-  justify-content: center;
-  padding: 0.625rem 0.75rem max(0.75rem, env(safe-area-inset-bottom));
-  border-top: 1px dashed var(--border);
-  background: var(--card);
+  justify-content: flex-end;
+  padding: 0;
+  pointer-events: none;
 }
 
 .admin-bottom-utility-dock__menu {
@@ -28,7 +29,8 @@ const { t } = useAdminI18n()
   max-width: 100%;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-end;
   gap: 0.75rem;
+  pointer-events: auto;
 }
 </style>

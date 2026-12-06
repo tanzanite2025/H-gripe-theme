@@ -4,15 +4,15 @@
     class="min-w-24 space-y-1"
     :title="missingTitle"
   >
-    <div class="flex items-center gap-1.5 text-xs font-bold">
+    <div class="flex items-center gap-1.5 text-[14px] font-bold">
       <Languages class="size-3.5 text-admin-selected" />
       <span>{{ group.translations.length }}/{{ totalLanguages }}</span>
     </div>
-    <div v-if="group.missing_locales.length > 0" class="flex items-center gap-1 text-[10px] font-medium text-amber-600 dark:text-amber-400">
+    <div v-if="group.missing_locales.length > 0" class="flex items-center gap-1 text-[14px] font-medium text-amber-600 dark:text-amber-400">
       <CircleAlert class="size-3" />
       缺 {{ group.missing_locales.length }} 语言
     </div>
-    <div v-else class="flex items-center gap-1 text-[10px] font-medium text-emerald-600 dark:text-emerald-400">
+    <div v-else class="flex items-center gap-1 text-[14px] font-medium text-emerald-600 dark:text-emerald-400">
       <CircleCheck class="size-3" />
       已覆盖
     </div>

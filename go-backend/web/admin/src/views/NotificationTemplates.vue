@@ -3,7 +3,7 @@
     <AdminPageHeader class="shrink-0" title="邮件模板" description="按前台 20 种语言独立维护订单与售后邮件，保存会生成版本快照。" />
 
     <div class="shrink-0 space-y-2">
-      <p class="px-1 text-[10px] font-bold text-muted-foreground">邮件内容语言 · 与后台界面语言独立</p>
+      <p class="px-1 text-[14px] font-bold text-muted-foreground">邮件内容语言 · 与后台界面语言独立</p>
       <AdminStorefrontLanguageDisplayCard
         :model-value="notificationTemplateContentLocale"
         :language-options="notificationTemplateContentLanguageOptions"
@@ -24,17 +24,17 @@
           </CardAction>
         </CardHeader>
         <CardContent class="min-h-0 flex-1 overflow-y-auto">
-          <div v-if="loading" class="py-8 text-center text-xs text-muted-foreground">正在加载...</div>
+          <div v-if="loading" class="py-8 text-center text-[14px] text-muted-foreground">正在加载...</div>
           <div v-else class="space-y-3">
             <section v-for="group in notificationTemplateGroups" :key="group.key" class="border-b border-dashed border-border/60 pb-3 last:border-0 last:pb-0">
               <button
                 type="button"
-                class="flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left text-xs font-black transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                class="flex w-full items-center justify-between gap-2 rounded-xl px-2 py-2 text-left text-[14px] font-black transition-colors hover:bg-muted/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 :aria-expanded="isNotificationTemplateGroupExpanded(group.key)"
                 @click="toggleNotificationTemplateGroup(group.key)"
               >
                 <span>{{ group.label }}</span>
-                <span class="flex items-center gap-2 text-xs text-muted-foreground">
+                <span class="flex items-center gap-2 text-[14px] text-muted-foreground">
                   <span>{{ group.templates.length }}</span>
                   <ChevronDown class="size-4 transition-transform" :class="isNotificationTemplateGroupExpanded(group.key) ? 'rotate-180' : ''" />
                 </span>
@@ -44,7 +44,7 @@
                   v-for="template in group.templates"
                 :key="template.code"
                   type="button"
-                  class="w-full rounded-xl border border-dashed px-3 py-2 text-left text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  class="w-full rounded-xl border border-dashed px-3 py-2 text-left text-[14px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   :class="selected?.code === template.code ? 'border-admin-selected-border bg-admin-selected-soft' : 'border-transparent hover:bg-muted/70'"
                   :aria-pressed="selected?.code === template.code"
                   :disabled="saving || rollingBack"
@@ -52,9 +52,9 @@
                 >
                   <div class="flex items-center justify-between gap-2">
                     <span class="truncate font-bold">{{ getNotificationTemplateDisplayName(template) }}</span>
-                    <span class="shrink-0 font-mono text-[10px] text-muted-foreground">{{ template.locale }}</span>
+                    <span class="shrink-0 font-mono text-[14px] text-muted-foreground">{{ template.locale }}</span>
                   </div>
-                  <div class="mt-1.5 flex items-center justify-between gap-2 text-[10px] text-muted-foreground">
+                  <div class="mt-1.5 flex items-center justify-between gap-2 text-[14px] text-muted-foreground">
                     <span class="min-w-0 truncate font-mono" :title="template.code">{{ template.code }}</span>
                     <span class="flex shrink-0 items-center gap-1.5">
                       <span v-if="template.id">v{{ template.version }}</span>
@@ -76,7 +76,7 @@
                 <CardTitle><h2>{{ getNotificationTemplateDisplayName(selected) }}</h2></CardTitle>
                 <AdminStatusBadge :tone="selected.id && selected.is_enabled ? 'green' : 'gray'">{{ selected.id ? (selected.is_enabled ? '启用' : '停用') : '未配置' }}</AdminStatusBadge>
               </div>
-              <p class="break-all font-mono text-[10px] text-muted-foreground">
+              <p class="break-all font-mono text-[14px] text-muted-foreground">
                 {{ selected.code }} / {{ notificationTemplateContentLanguageLabel }} · {{ selected.id ? `当前版本 v${selected.version}` : '尚未创建此语言版本' }}
               </p>
             </div>
@@ -91,7 +91,7 @@
 
         <CardContent class="space-y-5">
           <div v-if="!selected.id" class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-dashed border-border/80 bg-muted/25 p-3">
-            <p class="min-w-0 flex-1 text-xs leading-5 text-muted-foreground">
+            <p class="min-w-0 flex-1 text-[14px] leading-5 text-muted-foreground">
               {{ notificationTemplateContentLanguageLabel }}尚未配置此模板。填写并保存后创建独立版本；未配置或停用时，发信会回退到已启用的英文模板。
             </p>
             <Button v-if="englishNotificationTemplateForSelectedCode" variant="outline" size="sm" :disabled="!canEditNotificationTemplates" @click="copyEnglishNotificationTemplateIntoCurrentLocaleDraft">从英文复制</Button>
@@ -101,7 +101,7 @@
               <Input id="notification-template-name" v-model="draft.name" :disabled="!canEditNotificationTemplates" />
             </AdminFormField>
             <div class="flex h-9 items-center gap-3 px-1">
-              <label for="notification-template-enabled" class="text-xs font-bold">启用模板</label>
+              <label for="notification-template-enabled" class="text-[14px] font-bold">启用模板</label>
               <Switch id="notification-template-enabled" v-model="draft.is_enabled" size="sm" :disabled="!canEditNotificationTemplates" />
             </div>
             <AdminFormField label="邮件标题" for-id="notification-template-subject" class="sm:col-span-2">
@@ -130,8 +130,8 @@
             <AdminFormField label="实时预览">
               <div class="flex h-[28rem] min-h-0 flex-col overflow-hidden rounded-2xl border border-dashed border-border/70 bg-muted/10 p-3">
                 <div class="mb-3 border-b border-dashed border-border/60 px-1 pb-3">
-                  <div class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">邮件标题</div>
-                  <div class="mt-1 break-words text-xs font-bold">
+                  <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">邮件标题</div>
+                  <div class="mt-1 break-words text-[14px] font-bold">
                     {{ liveNotificationTemplatePreviewSubject }}
                   </div>
                 </div>
@@ -151,17 +151,17 @@
           <div v-if="versions.length" class="border-t border-dashed pt-4">
             <button
               type="button"
-              class="flex w-full items-center justify-between gap-2 rounded-xl text-left text-xs font-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              class="flex w-full items-center justify-between gap-2 rounded-xl text-left text-[14px] font-black focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               :aria-expanded="versionsHistoryExpanded"
               @click="versionsHistoryExpanded = !versionsHistoryExpanded"
             >
               <span>版本历史</span>
-              <span class="flex items-center gap-2 text-xs text-muted-foreground">
+              <span class="flex items-center gap-2 text-[14px] text-muted-foreground">
                 <span>{{ versions.length }}</span>
                 <ChevronDown class="size-4 transition-transform" :class="versionsHistoryExpanded ? 'rotate-180' : ''" />
               </span>
             </button>
-            <div v-if="versionsHistoryExpanded" class="mt-3 divide-y divide-dashed text-xs">
+            <div v-if="versionsHistoryExpanded" class="mt-3 divide-y divide-dashed text-[14px]">
               <div v-for="version in versions" :key="version.id" class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2">
                 <span class="min-w-0 truncate">v{{ version.version }} {{ version.change_reason || '无说明' }}</span>
                 <span class="flex shrink-0 items-center gap-2 text-muted-foreground">
@@ -184,7 +184,7 @@
         </CardContent>
       </Card>
       <Card v-else class="min-h-0 min-w-0 items-center justify-center">
-        <CardContent class="py-10 text-center text-xs text-muted-foreground">请选择一个模板</CardContent>
+        <CardContent class="py-10 text-center text-[14px] text-muted-foreground">请选择一个模板</CardContent>
       </Card>
     </div>
   </div>

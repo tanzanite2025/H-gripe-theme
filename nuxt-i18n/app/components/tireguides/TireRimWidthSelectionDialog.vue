@@ -20,7 +20,7 @@
             <h2 :id="dialogTitleId" class="text-base font-semibold tz-text-primary">
               {{ t('guidesTireRimHelper.tireWidthPickerTitle') }}
             </h2>
-            <p class="mt-1 text-xs tz-text-secondary">
+            <p class="mt-1 text-[14px] tz-text-secondary">
               {{ description || t('guidesTireRimHelper.tireWidthPickerDescription') }}
             </p>
           </div>
@@ -35,7 +35,7 @@
         </div>
 
         <div class="tire-rim-width-selection-dialog__picker-options mt-4 min-h-0 flex-1 overflow-y-auto pr-1">
-          <p class="mb-2 text-xs font-semibold tz-text-primary">
+          <p class="mb-2 text-[14px] font-semibold tz-text-primary">
             {{ t('guidesTireRimHelper.tireWidthPresetCSection') }}
           </p>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -54,7 +54,7 @@
             </button>
           </div>
 
-          <p class="mb-2 mt-5 text-xs font-semibold tz-text-primary">
+          <p class="mb-2 mt-5 text-[14px] font-semibold tz-text-primary">
             {{ t('guidesTireRimHelper.tireWidthPresetInchSection') }}
           </p>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -73,7 +73,7 @@
             </button>
           </div>
 
-          <p class="mb-2 mt-5 text-xs font-semibold tz-text-primary">
+          <p class="mb-2 mt-5 text-[14px] font-semibold tz-text-primary">
             {{ t('guidesTireRimHelper.tireWidthPresetMillimeterSection') }}
           </p>
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
@@ -118,7 +118,7 @@
             <h2 :id="dialogTitleId" class="text-base font-semibold tz-text-primary">
               {{ t('guidesTireRimHelper.rimInnerWidthPickerTitle') }}
             </h2>
-            <p class="mt-1 text-xs tz-text-secondary">
+            <p class="mt-1 text-[14px] tz-text-secondary">
               {{ description || t('guidesTireRimHelper.rimInnerWidthPickerDescription') }}
             </p>
           </div>

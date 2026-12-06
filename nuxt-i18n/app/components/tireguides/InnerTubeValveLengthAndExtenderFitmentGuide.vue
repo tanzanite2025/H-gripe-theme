@@ -6,7 +6,7 @@
         <h2 class="sizecharts-section__step-title">
           {{ t('guidesTireInnerTube.fitment.title') }}
         </h2>
-        <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+        <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
           {{ t('guidesTireInnerTube.fitment.description') }}
         </p>
       </div>
@@ -16,13 +16,13 @@
       <div class="min-w-0 space-y-4">
         <div class="rounded-xl border tz-border-subtle tz-surface-subtle p-3">
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold uppercase tracking-wider tz-text-primary">
+            <span class="text-[14px] font-bold uppercase tracking-wider tz-text-primary">
               {{ t('guidesTireInnerTube.fitment.controls.modeLabel') }}
             </span>
             <div class="inline-flex rounded-full border tz-border-subtle p-1">
               <button
                 type="button"
-                class="rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors"
+                class="rounded-full px-3 py-1.5 text-[14px] font-bold transition-colors"
                 :class="fitmentMode === 'automatic' ? 'bg-[var(--tz-action-primary)] text-[var(--tz-action-primary-foreground)]' : 'tz-text-secondary hover:tz-text-primary'"
                 :aria-pressed="fitmentMode === 'automatic'"
                 @click="setInnerTubeFitmentMode('automatic')"
@@ -31,7 +31,7 @@
               </button>
               <button
                 type="button"
-                class="rounded-full px-3 py-1.5 text-[11px] font-bold transition-colors"
+                class="rounded-full px-3 py-1.5 text-[14px] font-bold transition-colors"
                 :class="fitmentMode === 'manual' ? 'bg-[var(--tz-action-primary)] text-[var(--tz-action-primary-foreground)]' : 'tz-text-secondary hover:tz-text-primary'"
                 :aria-pressed="fitmentMode === 'manual'"
                 @click="setInnerTubeFitmentMode('manual')"
@@ -41,7 +41,7 @@
             </div>
           </div>
 
-          <label class="block text-xs font-semibold tz-text-secondary" for="inner-tube-rim-depth-input">
+          <label class="block text-[14px] font-semibold tz-text-secondary" for="inner-tube-rim-depth-input">
             {{ t('guidesTireInnerTube.fitment.controls.rimDepth') }}
           </label>
           <div class="mt-2 flex flex-wrap items-center gap-3">
@@ -60,7 +60,7 @@
               <input
                 id="inner-tube-rim-depth-input"
                 v-model="rimDepthInputValue"
-                class="w-[5.5rem] rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] px-2.5 py-1.5 text-center font-mono text-xs font-bold tz-text-primary"
+                class="w-[5.5rem] rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] px-2.5 py-1.5 text-center font-mono text-[14px] font-bold tz-text-primary"
                 type="number"
                 inputmode="numeric"
                 step="1"
@@ -70,10 +70,10 @@
                 @change="commitInnerTubeRimDepthInput"
                 @keydown.enter.prevent="commitInnerTubeRimDepthInput"
               >
-              <span class="font-mono text-xs font-bold tz-text-primary">mm</span>
+              <span class="font-mono text-[14px] font-bold tz-text-primary">mm</span>
             </div>
           </div>
-          <p id="inner-tube-rim-depth-hint" class="mt-2 text-[11px] leading-relaxed tz-text-muted">
+          <p id="inner-tube-rim-depth-hint" class="mt-2 text-[14px] leading-relaxed tz-text-muted">
             {{ t('guidesTireInnerTube.fitment.controls.rimDepthRange', { min: rimDepthMinimum, max: rimDepthMaximum }) }}
           </p>
           <div class="mt-3 flex flex-wrap gap-1.5">
@@ -81,7 +81,7 @@
               v-for="preset in rimDepthPresets"
               :key="preset"
               type="button"
-              class="rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+              class="rounded-full border px-2.5 py-1 text-[14px] font-semibold transition-colors"
               :class="rimDepth === preset ? 'border-[var(--tz-action-primary)] bg-[var(--tz-action-primary)] text-[var(--tz-action-primary-foreground)]' : 'tz-border-subtle tz-text-secondary hover:tz-text-primary'"
               @click="setInnerTubeRimDepthPreset(preset)"
             >
@@ -89,17 +89,17 @@
             </button>
           </div>
           <div class="mt-3 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-2.5">
-            <div class="text-[11px] font-bold tz-text-primary">
+            <div class="text-[14px] font-bold tz-text-primary">
               {{ t('guidesTireInnerTube.fitment.controls.measurementNoteTitle') }}
             </div>
-            <p class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+            <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t('guidesTireInnerTube.fitment.controls.measurementNote', { tolerance: rimDepthMeasurementTolerance }) }}
             </p>
           </div>
 
           <div class="mt-3 grid min-w-0 gap-3 sm:grid-cols-2">
             <div class="min-w-0 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-2.5">
-              <label class="block text-[11px] font-bold tz-text-primary" for="inner-tube-pump-head-grip-depth-input">
+              <label class="block text-[14px] font-bold tz-text-primary" for="inner-tube-pump-head-grip-depth-input">
                 {{ t('guidesTireInnerTube.fitment.controls.pumpHeadGripDepth') }}
               </label>
               <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -118,7 +118,7 @@
                   <input
                     id="inner-tube-pump-head-grip-depth-input"
                     v-model="pumpHeadGripDepthInputValue"
-                    class="w-[4.5rem] rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] px-2 py-1.5 text-center font-mono text-xs font-bold tz-text-primary"
+                    class="w-[4.5rem] rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] px-2 py-1.5 text-center font-mono text-[14px] font-bold tz-text-primary"
                     type="number"
                     inputmode="numeric"
                     step="1"
@@ -127,16 +127,16 @@
                     @change="commitInnerTubePumpHeadGripDepthInput"
                     @keydown.enter.prevent="commitInnerTubePumpHeadGripDepthInput"
                   >
-                  <span class="font-mono text-xs font-bold tz-text-primary">mm</span>
+                  <span class="font-mono text-[14px] font-bold tz-text-primary">mm</span>
                 </div>
               </div>
-              <p class="mt-1.5 text-[10px] leading-relaxed tz-text-muted">
+              <p class="mt-1.5 text-[14px] leading-relaxed tz-text-muted">
                 {{ t('guidesTireInnerTube.fitment.controls.pumpHeadGripDepthRange', { min: pumpHeadGripDepthMinimum, max: pumpHeadGripDepthMaximum }) }}
               </p>
             </div>
 
             <div class="min-w-0 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-2.5">
-              <label class="block text-[11px] font-bold tz-text-primary" for="inner-tube-rim-depth-uncertainty-input">
+              <label class="block text-[14px] font-bold tz-text-primary" for="inner-tube-rim-depth-uncertainty-input">
                 {{ t('guidesTireInnerTube.fitment.controls.rimDepthUncertainty') }}
               </label>
               <div class="mt-2 flex flex-wrap items-center gap-2">
@@ -155,7 +155,7 @@
                   <input
                     id="inner-tube-rim-depth-uncertainty-input"
                     v-model="rimDepthUncertaintyInputValue"
-                    class="w-[4.5rem] rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] px-2 py-1.5 text-center font-mono text-xs font-bold tz-text-primary"
+                    class="w-[4.5rem] rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] px-2 py-1.5 text-center font-mono text-[14px] font-bold tz-text-primary"
                     type="number"
                     inputmode="numeric"
                     step="1"
@@ -164,10 +164,10 @@
                     @change="commitInnerTubeRimDepthUncertaintyInput"
                     @keydown.enter.prevent="commitInnerTubeRimDepthUncertaintyInput"
                   >
-                  <span class="font-mono text-xs font-bold tz-text-primary">mm</span>
+                  <span class="font-mono text-[14px] font-bold tz-text-primary">mm</span>
                 </div>
               </div>
-              <p class="mt-1.5 text-[10px] leading-relaxed tz-text-muted">
+              <p class="mt-1.5 text-[14px] leading-relaxed tz-text-muted">
                 {{ t('guidesTireInnerTube.fitment.controls.rimDepthUncertaintyRange', { max: rimDepthUncertaintyMaximum }) }}
               </p>
             </div>
@@ -176,7 +176,7 @@
 
         <div v-if="fitmentMode === 'manual'" class="grid gap-3 sm:grid-cols-2">
           <div class="rounded-xl border tz-border-subtle tz-surface-subtle p-3">
-            <div class="text-xs font-semibold tz-text-secondary">
+            <div class="text-[14px] font-semibold tz-text-secondary">
               {{ t('guidesTireInnerTube.fitment.controls.baseValveLength') }}
             </div>
             <div class="mt-2 flex flex-wrap gap-1.5">
@@ -184,7 +184,7 @@
                 v-for="length in baseValveLengthOptions"
                 :key="length"
                 type="button"
-                class="rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                class="rounded-full border px-2.5 py-1 text-[14px] font-semibold transition-colors"
                 :class="manualValveLength === length ? 'border-[var(--tz-action-primary)] bg-[var(--tz-action-primary)] text-[var(--tz-action-primary-foreground)]' : 'tz-border-subtle tz-text-secondary hover:tz-text-primary'"
                 :aria-pressed="manualValveLength === length"
                 @click="selectManualInnerTubeValveLength(length)"
@@ -195,7 +195,7 @@
           </div>
 
           <div class="rounded-xl border tz-border-subtle tz-surface-subtle p-3">
-            <div class="text-xs font-semibold tz-text-secondary">
+            <div class="text-[14px] font-semibold tz-text-secondary">
               {{ t('guidesTireInnerTube.fitment.controls.extenderLength') }}
             </div>
             <div class="mt-2 flex flex-wrap gap-1.5">
@@ -203,7 +203,7 @@
                 v-for="length in extenderLengthOptions"
                 :key="length"
                 type="button"
-                class="rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors"
+                class="rounded-full border px-2.5 py-1 text-[14px] font-semibold transition-colors"
                 :class="manualExtenderLength === length ? 'border-[var(--tz-action-primary)] bg-[var(--tz-action-primary)] text-[var(--tz-action-primary-foreground)]' : 'tz-border-subtle tz-text-secondary hover:tz-text-primary'"
                 :aria-pressed="manualExtenderLength === length"
                 @click="selectManualInnerTubeExtenderLength(length)"
@@ -221,7 +221,7 @@
               <div class="text-sm font-bold">
                 {{ t(`guidesTireInnerTube.fitment.status.${fitmentStatus}.title`) }}
               </div>
-              <p class="mt-1 text-xs leading-relaxed">
+              <p class="mt-1 text-[14px] leading-relaxed">
               {{ t(`guidesTireInnerTube.fitment.status.${fitmentStatus}.description`, {
                 clearance: formatInnerTubeMillimetres(exposedValveLength),
                 totalLength: `${totalAssemblyLength} mm`,
@@ -233,7 +233,7 @@
           </div>
         </div>
 
-        <div class="inner-tube-fitment-request-status text-xs" aria-live="polite" aria-atomic="true">
+        <div class="inner-tube-fitment-request-status text-[14px]" aria-live="polite" aria-atomic="true">
           <p v-if="innerTubeFitmentResultsAreLoading" class="tz-text-muted">
             {{ t('guidesTireInnerTube.fitment.loading') }}
           </p>
@@ -244,29 +244,29 @@
 
         <div class="inner-tube-fitment-result-metrics grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2" :class="{ 'inner-tube-fitment-result-metrics--initial-skeleton': !activeInnerTubeFitmentResult }" :aria-hidden="!activeInnerTubeFitmentResult">
           <div class="min-w-0 rounded-xl border tz-border-subtle tz-surface-subtle p-3">
-            <div class="text-[11px] font-semibold tz-text-muted">
+            <div class="text-[14px] font-semibold tz-text-muted">
               {{ t('guidesTireInnerTube.fitment.metrics.passageDepth') }}
             </div>
             <div class="mt-1 font-mono text-xl font-bold tz-text-primary">
               {{ formatInnerTubeMillimetres(passageDepth) }}
             </div>
-            <div class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+            <div class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t('guidesTireInnerTube.fitment.metrics.passageFormula', { rimDepth: activeInnerTubeFitmentResult?.rim_depth_mm ?? rimDepth, offset: outerLipOffset }) }}
             </div>
           </div>
           <div class="min-w-0 rounded-xl border tz-border-subtle tz-surface-subtle p-3">
-            <div class="text-[11px] font-semibold tz-text-muted">
+            <div class="text-[14px] font-semibold tz-text-muted">
               {{ t('guidesTireInnerTube.fitment.metrics.totalValveLength') }}
             </div>
             <div class="mt-1 font-mono text-xl font-bold tz-text-primary">
               {{ totalAssemblyLength }} mm
             </div>
-            <div class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+            <div class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ activeExtenderLength > 0
                 ? t('guidesTireInnerTube.fitment.metrics.totalValveWithExtender', { valve: activeValveLength, extender: activeExtenderLength })
                 : t('guidesTireInnerTube.fitment.metrics.totalValveWithoutExtender') }}
             </div>
-            <div class="mt-2 grid grid-cols-2 gap-2 border-t tz-border-subtle pt-2 text-[11px]">
+            <div class="mt-2 grid grid-cols-2 gap-2 border-t tz-border-subtle pt-2 text-[14px]">
               <div>
                 <div class="tz-text-muted">{{ t('guidesTireInnerTube.fitment.metrics.minimumRequiredLength') }}</div>
                 <div class="mt-0.5 font-mono font-bold tz-text-primary">{{ minimumRequiredLength }} mm</div>
@@ -276,13 +276,13 @@
                 <div class="mt-0.5 font-mono font-bold tz-text-primary">{{ preferredMinimumLength }} mm</div>
               </div>
             </div>
-            <div class="mt-2 text-[11px] font-semibold" :class="fitmentStatusTextClass">
+            <div class="mt-2 text-[14px] font-semibold" :class="fitmentStatusTextClass">
               {{ t('guidesTireInnerTube.fitment.metrics.lengthMargins', {
                 minimumMargin: formatInnerTubeSignedMillimetres(minimumLengthMargin),
                 preferredMargin: formatInnerTubeSignedMillimetres(preferredLengthMargin),
               }) }}
             </div>
-            <div class="mt-2 grid grid-cols-2 gap-2 border-t tz-border-subtle pt-2 text-[11px]">
+            <div class="mt-2 grid grid-cols-2 gap-2 border-t tz-border-subtle pt-2 text-[14px]">
               <div>
                 <div class="tz-text-muted">{{ t('guidesTireInnerTube.fitment.metrics.pumpHeadGripDepth') }}</div>
                 <div class="mt-0.5 font-mono font-bold tz-text-primary">{{ pumpHeadGripDepthResult }} mm</div>
@@ -294,18 +294,18 @@
             </div>
           </div>
           <div class="min-w-0 rounded-xl border tz-border-subtle tz-surface-subtle p-3">
-            <div class="text-[11px] font-semibold tz-text-muted">
+            <div class="text-[14px] font-semibold tz-text-muted">
               {{ t('guidesTireInnerTube.fitment.metrics.exposedLength') }}
             </div>
             <div class="mt-1 font-mono text-xl font-bold" :class="fitmentStatusTextClass">
               {{ formatInnerTubeMillimetres(exposedValveLength) }}
             </div>
-            <div class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+            <div class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t('guidesTireInnerTube.fitment.metrics.exposedFormula') }}
             </div>
           </div>
           <div class="min-w-0 rounded-xl border tz-border-subtle tz-surface-subtle p-3">
-            <div class="text-[11px] font-semibold tz-text-muted">
+            <div class="text-[14px] font-semibold tz-text-muted">
               {{ t('guidesTireInnerTube.fitment.metrics.recommendation') }}
             </div>
             <div class="mt-1 text-sm font-bold tz-text-primary">
@@ -316,12 +316,12 @@
                   })
                 : t('guidesTireInnerTube.fitment.loading') }}
             </div>
-            <div class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+            <div class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ activeInnerTubeFitmentResultMode === 'automatic'
                 ? t('guidesTireInnerTube.fitment.metrics.automaticRecommendation')
                 : t('guidesTireInnerTube.fitment.metrics.manualSelection') }}
             </div>
-            <div class="mt-2 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-2 text-[11px] leading-relaxed tz-text-primary">
+            <div class="mt-2 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-2 text-[14px] leading-relaxed tz-text-primary">
               {{ t(`guidesTireInnerTube.fitment.recommendationReasons.${activeRecommendationReasonKey}`, {
                 minimumLength: minimumRequiredLength,
                 totalLength: totalAssemblyLength,
@@ -339,11 +339,11 @@
               <h3 class="text-sm font-bold tz-text-primary">
                 {{ t('guidesTireInnerTube.fitment.visuals.title') }}
               </h3>
-              <p class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+              <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
                 {{ t('guidesTireInnerTube.fitment.visuals.description') }}
               </p>
             </div>
-            <span class="rounded-full border tz-border-subtle px-2.5 py-1 text-[10px] font-bold tz-text-muted">
+            <span class="rounded-full border tz-border-subtle px-2.5 py-1 text-[14px] font-bold tz-text-muted">
               {{ formatInnerTubeMillimetres(exposedValveLength) }}
             </span>
           </div>
@@ -434,7 +434,7 @@
               <h3 class="text-sm font-bold tz-text-primary">
                 {{ t('guidesTireInnerTube.fitment.uncertainty.title') }}
               </h3>
-              <p class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+              <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
                 {{ t('guidesTireInnerTube.fitment.uncertainty.description', {
                   lower: uncertaintyReview?.lower_bound.rim_depth_mm,
                   upper: uncertaintyReview?.upper_bound.rim_depth_mm,
@@ -442,16 +442,16 @@
                 }) }}
               </p>
             </div>
-            <span class="rounded-full border px-2.5 py-1 text-[10px] font-bold" :class="`inner-tube-fitment-text--${uncertaintyReview?.worst_case_status ?? 'unsafe'}`">
+            <span class="rounded-full border px-2.5 py-1 text-[14px] font-bold" :class="`inner-tube-fitment-text--${uncertaintyReview?.worst_case_status ?? 'unsafe'}`">
               {{ t(`guidesTireInnerTube.fitment.status.${uncertaintyReview?.worst_case_status ?? 'unsafe'}.title`) }}
             </span>
           </div>
           <div class="mt-3 grid min-w-0 gap-2 sm:grid-cols-2">
             <div class="min-w-0 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-2.5">
-              <div class="text-[11px] font-bold tz-text-primary">
+              <div class="text-[14px] font-bold tz-text-primary">
                 {{ t('guidesTireInnerTube.fitment.uncertainty.lowerBound', { rimDepth: uncertaintyReview?.lower_bound.rim_depth_mm }) }}
               </div>
-              <div class="mt-1 grid grid-cols-2 gap-2 text-[11px]">
+              <div class="mt-1 grid grid-cols-2 gap-2 text-[14px]">
                 <div>
                   <div class="tz-text-muted">{{ t('guidesTireInnerTube.fitment.uncertainty.exposedLength') }}</div>
                   <div class="mt-0.5 font-mono font-bold" :class="`inner-tube-fitment-text--${uncertaintyReview?.lower_bound.status ?? 'unsafe'}`">
@@ -465,15 +465,15 @@
                   </div>
                 </div>
               </div>
-              <div class="mt-2 text-[11px] font-semibold" :class="`inner-tube-fitment-text--${uncertaintyReview?.lower_bound.status ?? 'unsafe'}`">
+              <div class="mt-2 text-[14px] font-semibold" :class="`inner-tube-fitment-text--${uncertaintyReview?.lower_bound.status ?? 'unsafe'}`">
                 {{ t(`guidesTireInnerTube.fitment.status.${uncertaintyReview?.lower_bound.status ?? 'unsafe'}.title`) }}
               </div>
             </div>
             <div class="min-w-0 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-2.5">
-              <div class="text-[11px] font-bold tz-text-primary">
+              <div class="text-[14px] font-bold tz-text-primary">
                 {{ t('guidesTireInnerTube.fitment.uncertainty.upperBound', { rimDepth: uncertaintyReview?.upper_bound.rim_depth_mm }) }}
               </div>
-              <div class="mt-1 grid grid-cols-2 gap-2 text-[11px]">
+              <div class="mt-1 grid grid-cols-2 gap-2 text-[14px]">
                 <div>
                   <div class="tz-text-muted">{{ t('guidesTireInnerTube.fitment.uncertainty.exposedLength') }}</div>
                   <div class="mt-0.5 font-mono font-bold" :class="`inner-tube-fitment-text--${uncertaintyReview?.upper_bound.status ?? 'unsafe'}`">
@@ -487,12 +487,12 @@
                   </div>
                 </div>
               </div>
-              <div class="mt-2 text-[11px] font-semibold" :class="`inner-tube-fitment-text--${uncertaintyReview?.upper_bound.status ?? 'unsafe'}`">
+              <div class="mt-2 text-[14px] font-semibold" :class="`inner-tube-fitment-text--${uncertaintyReview?.upper_bound.status ?? 'unsafe'}`">
                 {{ t(`guidesTireInnerTube.fitment.status.${uncertaintyReview?.upper_bound.status ?? 'unsafe'}.title`) }}
               </div>
             </div>
           </div>
-          <div class="mt-3 rounded-lg border p-2.5 text-[11px] leading-relaxed" :class="uncertaintyReview?.is_status_stable ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'">
+          <div class="mt-3 rounded-lg border p-2.5 text-[14px] leading-relaxed" :class="uncertaintyReview?.is_status_stable ? 'border-emerald-200 bg-emerald-50 text-emerald-800' : 'border-amber-200 bg-amber-50 text-amber-800'">
             {{ uncertaintyReview?.is_status_stable
               ? t('guidesTireInnerTube.fitment.uncertainty.stable', { status: t(`guidesTireInnerTube.fitment.status.${uncertaintyReview.lower_bound.status}.title`) })
               : t('guidesTireInnerTube.fitment.uncertainty.unstable', { status: t(`guidesTireInnerTube.fitment.status.${uncertaintyReview?.worst_case_status ?? 'unsafe'}.title`) }) }}
@@ -501,21 +501,21 @@
 
         <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border tz-border-subtle tz-surface-subtle p-3">
           <div>
-            <div class="text-xs font-bold tz-text-primary">
+            <div class="text-[14px] font-bold tz-text-primary">
               {{ t('guidesTireInnerTube.fitment.share.title') }}
             </div>
-            <p class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+            <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t('guidesTireInnerTube.fitment.share.description') }}
             </p>
           </div>
           <button
             type="button"
-            class="rounded-lg bg-[var(--tz-action-primary)] px-3 py-2 text-[11px] font-bold text-[var(--tz-action-primary-foreground)] transition-opacity hover:opacity-90"
+            class="rounded-lg bg-[var(--tz-action-primary)] px-3 py-2 text-[14px] font-bold text-[var(--tz-action-primary-foreground)] transition-opacity hover:opacity-90"
             @click="copyInnerTubeFitmentShareLink"
           >
             {{ sharedCalculationCopied ? t('guidesTireInnerTube.fitment.share.copied') : t('guidesTireInnerTube.fitment.share.copy') }}
           </button>
-          <p v-if="sharedCalculationCopyError" class="basis-full text-[11px] text-red-600" role="alert">
+          <p v-if="sharedCalculationCopyError" class="basis-full text-[14px] text-red-600" role="alert">
             {{ t('guidesTireInnerTube.fitment.share.error') }}
           </p>
         </div>
@@ -526,11 +526,11 @@
               <h3 class="text-sm font-bold tz-text-primary">
                 {{ t('guidesTireInnerTube.fitment.alternatives.title') }}
               </h3>
-              <p class="mt-1 text-[11px] leading-relaxed tz-text-secondary">
+              <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
                 {{ t('guidesTireInnerTube.fitment.alternatives.description') }}
               </p>
             </div>
-            <span class="rounded-full border tz-border-subtle px-2.5 py-1 text-[10px] font-bold tz-text-muted">
+            <span class="rounded-full border tz-border-subtle px-2.5 py-1 text-[14px] font-bold tz-text-muted">
               {{ t('guidesTireInnerTube.fitment.alternatives.referenceBadge') }}
             </span>
           </div>
@@ -544,24 +544,24 @@
               @click="selectInnerTubeFitmentAlternative(alternative)"
             >
               <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <span class="text-xs font-bold tz-text-primary">
+                <span class="text-[14px] font-bold tz-text-primary">
                   {{ alternative.valve_length_mm }} mm
                   <template v-if="alternative.extender_length_mm > 0">
                     + {{ alternative.extender_length_mm }} mm
                   </template>
                   {{ t('guidesTireInnerTube.fitment.alternatives.assemblySuffix') }}
                 </span>
-                <span v-if="alternative.is_automatic_recommendation" class="rounded-full bg-[var(--tz-action-primary)] px-2 py-0.5 text-[10px] font-bold text-[var(--tz-action-primary-foreground)]">
+                <span v-if="alternative.is_automatic_recommendation" class="rounded-full bg-[var(--tz-action-primary)] px-2 py-0.5 text-[14px] font-bold text-[var(--tz-action-primary-foreground)]">
                   {{ t('guidesTireInnerTube.fitment.alternatives.automaticBadge') }}
                 </span>
               </div>
-              <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[11px] tz-text-secondary">
+              <div class="mt-1 flex flex-wrap gap-x-3 gap-y-1 text-[14px] tz-text-secondary">
                 <span>{{ t('guidesTireInnerTube.fitment.alternatives.total', { total: alternative.total_assembly_length_mm }) }}</span>
                 <span :class="`inner-tube-fitment-text--${alternative.status}`">
                   {{ t(`guidesTireInnerTube.fitment.status.${alternative.status}.title`) }} · {{ formatInnerTubeMillimetres(alternative.effective_exposure_mm) }}
                 </span>
               </div>
-              <div class="mt-1 text-[10px] tz-text-muted">
+              <div class="mt-1 text-[14px] tz-text-muted">
                 {{ t('guidesTireInnerTube.fitment.alternatives.margin', { margin: formatInnerTubeSignedMillimetres(alternative.minimum_length_margin_mm) }) }}
               </div>
             </button>
@@ -589,16 +589,16 @@
               <h3 class="text-sm font-bold tz-text-primary">
             {{ t('guidesTireInnerTube.fitment.matrix.title') }}
               </h3>
-          <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('guidesTireInnerTube.fitment.matrix.description') }}
           </p>
         </div>
-        <span class="rounded-full border tz-border-subtle px-2.5 py-1 text-[10px] font-bold tz-text-muted">
+        <span class="rounded-full border tz-border-subtle px-2.5 py-1 text-[14px] font-bold tz-text-muted">
           {{ t('guidesTireInnerTube.fitment.matrix.referenceBadge') }}
         </span>
       </div>
       <div class="mt-3 overflow-x-auto rounded-lg border tz-border-subtle">
-        <table class="min-w-[820px] w-full text-center text-xs tz-text-secondary">
+        <table class="min-w-[820px] w-full text-center text-[14px] tz-text-secondary">
           <thead class="tz-surface-muted">
             <tr>
               <th class="px-3 py-2 text-left font-semibold tz-text-primary">
@@ -658,7 +658,7 @@
         </table>
       </div>
     </div>
-    <div v-else-if="!innerTubeFitmentMatrixError && !innerTubeFitmentRequestError" class="mt-5 rounded-xl border tz-border-subtle tz-surface-subtle p-6 text-center text-xs tz-text-muted">
+    <div v-else-if="!innerTubeFitmentMatrixError && !innerTubeFitmentRequestError" class="mt-5 rounded-xl border tz-border-subtle tz-surface-subtle p-6 text-center text-[14px] tz-text-muted">
       {{ t('guidesTireInnerTube.fitment.loading') }}
     </div>
 
@@ -672,7 +672,7 @@
             v-for="structure in innerTubeValveStructureOptions"
             :key="structure"
             type="button"
-            class="rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition-colors"
+            class="rounded-full border px-2.5 py-1.5 text-[14px] font-semibold transition-colors"
             :class="activeValveStructure === structure ? 'border-[var(--tz-action-primary)] bg-[var(--tz-action-primary)] text-[var(--tz-action-primary-foreground)]' : 'tz-border-subtle tz-text-secondary hover:tz-text-primary'"
             @click="selectInnerTubeValveStructure(structure)"
           >
@@ -708,13 +708,13 @@
           </svg>
         </div>
         <div class="mt-3 rounded-lg border tz-border-subtle bg-[var(--tz-card-surface)] p-3">
-          <div class="text-xs font-bold tz-text-primary">
+          <div class="text-[14px] font-bold tz-text-primary">
             {{ t(`guidesTireInnerTube.fitment.structure.options.${activeValveStructure}.title`) }}
           </div>
-          <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
             {{ t(`guidesTireInnerTube.fitment.structure.options.${activeValveStructure}.description`) }}
           </p>
-          <p class="mt-2 text-[11px] font-semibold leading-relaxed tz-text-primary">
+          <p class="mt-2 text-[14px] font-semibold leading-relaxed tz-text-primary">
             {{ t(`guidesTireInnerTube.fitment.structure.options.${activeValveStructure}.rule`) }}
           </p>
         </div>
@@ -730,13 +730,13 @@
             :key="pitfall"
             class="min-w-0 rounded-xl border tz-border-subtle p-3"
           >
-            <div class="text-xs font-bold tz-text-primary">
+            <div class="text-[14px] font-bold tz-text-primary">
               {{ t(`guidesTireInnerTube.fitment.pitfalls.items.${pitfall}.title`) }}
             </div>
-            <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+            <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t(`guidesTireInnerTube.fitment.pitfalls.items.${pitfall}.description`) }}
             </p>
-            <p class="mt-2 text-[11px] font-semibold leading-relaxed tz-text-primary">
+            <p class="mt-2 text-[14px] font-semibold leading-relaxed tz-text-primary">
               {{ t(`guidesTireInnerTube.fitment.pitfalls.items.${pitfall}.rule`) }}
             </p>
           </article>
@@ -744,7 +744,7 @@
       </div>
     </div>
 
-    <p class="mt-4 text-[11px] leading-relaxed tz-text-muted">
+    <p class="mt-4 text-[14px] leading-relaxed tz-text-muted">
       {{ t('guidesTireInnerTube.fitment.disclaimer') }}
     </p>
   </section>
@@ -1319,13 +1319,13 @@ useHead(() => ({
 .inner-tube-fitment-svg-label,
 .inner-tube-fitment-svg-value {
   font-family: var(--tz-font-ui);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   fill: var(--tz-text-secondary);
 }
 
 .inner-tube-fitment-svg-value {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   fill: var(--tz-text-primary);
 }

@@ -51,7 +51,7 @@
           {{ saving ? '保存中' : '保存' }}
         </Button>
       </div>
-      <p class="truncate text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+      <p class="truncate text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
         {{ item.storage_key || '未上传到专用目录' }}
       </p>
     </div>

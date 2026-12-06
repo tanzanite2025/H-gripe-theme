@@ -279,8 +279,13 @@ const getFooterMenuNavigationItemKey = (
 .footer-menus__title-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
   min-width: 0;
+  max-width: 100%;
+  padding: 0.3rem 0.75rem 0.3rem 0.375rem;
+  border-radius: 999px;
+  background: var(--tz-site-accent-soft-surface);
+  box-shadow: inset 0 0 0 1px var(--tz-site-accent-selected-surface);
 }
 
 .footer-menus__title-text > span,
@@ -294,9 +299,9 @@ const getFooterMenuNavigationItemKey = (
   width: 1.125rem;
   height: 1.125rem;
   padding: 0.375rem;
-  border-radius: 0.5rem;
+  border-radius: 50%;
   color: var(--tz-text-accent);
-  background: var(--tz-site-accent-soft-surface);
+  background: var(--tz-site-accent-selected-surface);
 }
 
 .footer-menus__title-link {
@@ -307,6 +312,10 @@ const getFooterMenuNavigationItemKey = (
 .footer-menus__title-link:hover,
 .footer-menus__title-link:focus-visible {
   color: var(--tz-text-accent, #059669);
+}
+
+.footer-menus__title-link:hover {
+  background: var(--tz-site-accent-selected-surface);
 }
 
 .footer-menus__title-link:focus-visible,

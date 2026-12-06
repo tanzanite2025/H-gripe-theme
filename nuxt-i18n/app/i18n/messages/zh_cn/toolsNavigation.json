@@ -1,5 +1,6 @@
 {
   "label": "工具",
+  "overviewLabel": "工具总览",
   "eyebrow": "自行车零部件选型",
   "description": "搜索、筛选和比较零部件规格。每个工具均保留理解结果所需的说明。",
   "openTool": "打开工具",

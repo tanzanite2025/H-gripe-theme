@@ -18,7 +18,7 @@
         @submit.prevent="applyFilters"
       >
         <label class="block space-y-1">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             SEARCH / 搜索
           </span>
           <div class="relative">
@@ -28,14 +28,14 @@
         </label>
 
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 rounded-full px-4 text-xs font-black uppercase tracking-wider">
+          <Button type="submit" class="h-9 rounded-full px-4 text-[14px] font-black uppercase tracking-wider">
             <Search class="size-3.5" />
             搜索
           </Button>
           <Button
             type="button"
             variant="outline"
-            class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider"
+            class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider"
             @click="resetFilters"
           >
             <RotateCcw class="size-3.5" />
@@ -62,40 +62,40 @@
           <TableEmpty v-if="records.length === 0" :colspan="7">
             <div class="flex flex-col items-center text-muted-foreground">
               <ClipboardList class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无商品成本资料</span>
+              <span class="text-[14px]">暂无商品成本资料</span>
             </div>
           </TableEmpty>
 
           <TableRow v-for="record in records" :key="record.id">
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate text-xs font-black">{{ record.product_name }}</p>
-                <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">{{ record.product_code }}</p>
+                <p class="truncate text-[14px] font-black">{{ record.product_name }}</p>
+                <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ record.product_code }}</p>
               </div>
             </TableCell>
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate text-xs font-bold">{{ record.supplier_name || '未填写来源' }}</p>
-                <p v-if="record.supplier_contact_name" class="mt-1 truncate text-[10px] text-muted-foreground">
+                <p class="truncate text-[14px] font-bold">{{ record.supplier_name || '未填写来源' }}</p>
+                <p v-if="record.supplier_contact_name" class="mt-1 truncate text-[14px] text-muted-foreground">
                   {{ record.supplier_contact_name }}
                 </p>
-                <p v-if="record.supplier_phone || record.supplier_email" class="mt-1 truncate text-[10px] text-muted-foreground/70">
+                <p v-if="record.supplier_phone || record.supplier_email" class="mt-1 truncate text-[14px] text-muted-foreground/70">
                   {{ record.supplier_phone || record.supplier_email }}
                 </p>
               </div>
             </TableCell>
             <TableCell>
-              <span class="font-mono text-xs font-black tabular-nums">
+              <span class="font-mono text-[14px] font-black tabular-nums">
                 {{ formatMinorMoney(record.unit_cost_minor, record.currency) }}
               </span>
             </TableCell>
-            <TableCell class="font-mono text-xs font-bold tabular-nums">
+            <TableCell class="font-mono text-[14px] font-bold tabular-nums">
               {{ record.lead_time_days > 0 ? `${record.lead_time_days} 天` : '待确认' }}
             </TableCell>
-            <TableCell class="font-mono text-xs font-bold tabular-nums">
+            <TableCell class="font-mono text-[14px] font-bold tabular-nums">
               {{ record.minimum_order_quantity }}
             </TableCell>
-            <TableCell class="font-mono text-[10px] text-muted-foreground/80">
+            <TableCell class="font-mono text-[14px] text-muted-foreground/80">
               {{ formatDate(record.updated_at || record.created_at) }}
             </TableCell>
             <TableCell class="text-right">
@@ -150,37 +150,37 @@
           <section class="space-y-3">
             <div>
               <h2 class="text-sm font-black tracking-tight">绑定真实商品</h2>
-              <p class="mt-1 text-[10px] text-muted-foreground">成本资料按真实商品变体 SKU 保存，不加载库存、媒体或商品详情。</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">成本资料按真实商品变体 SKU 保存，不加载库存、媒体或商品详情。</p>
             </div>
             <div class="flex min-h-20 items-center justify-between gap-4 rounded-lg border bg-muted/20 px-3 py-3">
               <div class="min-w-0">
-                <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">当前商品变体</p>
+                <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">当前商品变体</p>
                 <template v-if="selectedProductOption">
-                  <p class="mt-1 truncate text-xs font-black">{{ selectedProductOption.product_name }}</p>
-                  <p v-if="selectedProductOption.variant_title" class="mt-1 truncate text-[10px] text-muted-foreground">
+                  <p class="mt-1 truncate text-[14px] font-black">{{ selectedProductOption.product_name }}</p>
+                  <p v-if="selectedProductOption.variant_title" class="mt-1 truncate text-[14px] text-muted-foreground">
                     {{ selectedProductOption.variant_title }}
                   </p>
-                  <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ selectedProductOption.sku }}</p>
+                  <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ selectedProductOption.sku }}</p>
                 </template>
                 <template v-else-if="form.id && historicalProductUnavailable">
-                  <p class="mt-1 text-xs font-bold text-amber-700 dark:text-amber-300">原商品当前不可用</p>
-                  <p class="mt-1 break-words font-mono text-[10px] text-muted-foreground">{{ form.sku }} · {{ form.product_name }}</p>
+                  <p class="mt-1 text-[14px] font-bold text-amber-700 dark:text-amber-300">原商品当前不可用</p>
+                  <p class="mt-1 break-words font-mono text-[14px] text-muted-foreground">{{ form.sku }} · {{ form.product_name }}</p>
                 </template>
                 <template v-else-if="form.id">
-                  <p class="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                  <p class="mt-1 flex items-center gap-2 text-[14px] text-muted-foreground">
                     <LoaderCircle class="size-3.5 animate-spin" />
                     正在确认历史商品 SKU...
                   </p>
                 </template>
                 <template v-else>
-                  <p class="mt-1 text-xs font-bold text-muted-foreground">尚未选择商品变体 SKU</p>
-                  <p class="mt-1 text-[10px] text-muted-foreground/80">点击右侧按钮，从真实商品目录中搜索并选择。</p>
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">尚未选择商品变体 SKU</p>
+                  <p class="mt-1 text-[14px] text-muted-foreground/80">点击右侧按钮，从真实商品目录中搜索并选择。</p>
                 </template>
               </div>
               <div class="flex shrink-0 items-center gap-2">
                 <span
                   v-if="selectedProductOption"
-                  class="hidden text-[10px] font-bold text-muted-foreground sm:inline"
+                  class="hidden text-[14px] font-bold text-muted-foreground sm:inline"
                 >
                   {{ form.id
                     ? (selectedProductOption.available ? '当前可用' : '原商品当前不可用')
@@ -199,7 +199,7 @@
                 </Button>
               </div>
             </div>
-            <div v-if="form.id && historicalProductUnavailable" class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-xs leading-5 text-amber-800 dark:text-amber-200">
+            <div v-if="form.id && historicalProductUnavailable" class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5 text-[14px] leading-5 text-amber-800 dark:text-amber-200">
               <div class="flex items-start gap-2">
                 <TriangleAlert class="mt-0.5 size-4 shrink-0" />
                 <div class="min-w-0">
@@ -213,7 +213,7 @@
           <section class="space-y-3">
             <div>
               <h2 class="text-sm font-black tracking-tight">成本与来源</h2>
-              <p class="mt-1 text-[10px] text-muted-foreground">单位成本价与供应商资料只在这个独立附加域中维护。</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">单位成本价与供应商资料只在这个独立附加域中维护。</p>
             </div>
             <div class="grid gap-3 md:grid-cols-2">
               <AdminFormField label="SKU 单位成本" required description="包装和其他费用请自行计入此成本；运费不单独计入毛利。">
@@ -249,7 +249,7 @@
           <section class="space-y-3">
             <div>
               <h2 class="text-sm font-black tracking-tight">到货与起订量</h2>
-              <p class="mt-1 text-[10px] text-muted-foreground">只记录产品成本资料，不生成供应商订单或库存数量。</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">只记录产品成本资料，不生成供应商订单或库存数量。</p>
             </div>
             <div class="grid gap-3 md:grid-cols-2">
               <AdminFormField label="到货周期">
@@ -262,7 +262,7 @@
                     min="0"
                     step="1"
                   />
-                  <span class="pointer-events-none absolute inset-y-0 right-8 flex items-center text-xs font-bold text-muted-foreground" aria-hidden="true">
+                  <span class="pointer-events-none absolute inset-y-0 right-8 flex items-center text-[14px] font-bold text-muted-foreground" aria-hidden="true">
                     天
                   </span>
                 </div>
@@ -306,11 +306,11 @@
             />
           </div>
           <div class="max-h-[min(52vh,28rem)] overflow-y-auto rounded-lg border bg-background">
-            <div v-if="productOptionsLoading" class="flex items-center gap-2 px-3 py-5 text-xs text-muted-foreground">
+            <div v-if="productOptionsLoading" class="flex items-center gap-2 px-3 py-5 text-[14px] text-muted-foreground">
               <LoaderCircle class="size-4 animate-spin" />
               正在读取商品选项...
             </div>
-            <div v-else-if="productOptions.length === 0" class="px-3 py-5 text-xs text-muted-foreground">
+            <div v-else-if="productOptions.length === 0" class="px-3 py-5 text-[14px] text-muted-foreground">
               {{ productSearch.trim() ? '没有找到可用商品变体' : '输入关键词开始搜索商品' }}
             </div>
             <div v-else class="divide-y">
@@ -324,12 +324,12 @@
               >
                 <span class="flex items-start justify-between gap-3">
                   <span class="min-w-0">
-                    <span class="block truncate text-xs font-black">{{ option.product_name }}</span>
-                    <span v-if="option.variant_title" class="mt-0.5 block truncate text-[10px] text-muted-foreground">
+                    <span class="block truncate text-[14px] font-black">{{ option.product_name }}</span>
+                    <span v-if="option.variant_title" class="mt-0.5 block truncate text-[14px] text-muted-foreground">
                       {{ option.variant_title }}
                     </span>
                   </span>
-                  <span class="shrink-0 font-mono text-[10px] font-bold text-foreground">{{ option.sku }}</span>
+                  <span class="shrink-0 font-mono text-[14px] font-bold text-foreground">{{ option.sku }}</span>
                 </span>
               </button>
             </div>

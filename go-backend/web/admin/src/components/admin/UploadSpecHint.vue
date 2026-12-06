@@ -1,7 +1,7 @@
 <template>
   <p
-    class="mt-1 text-[11px] leading-4 text-muted-foreground"
-    :class="compact ? 'line-clamp-2 break-words text-[10px]' : ''"
+    class="mt-1 text-[14px] leading-4 text-muted-foreground"
+    :class="compact ? 'line-clamp-2 break-words text-[14px]' : ''"
     :title="fullHint"
   >
     {{ compact ? compactHint : fullHint }}

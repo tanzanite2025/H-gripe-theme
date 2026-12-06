@@ -23,14 +23,14 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_220px_1fr_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 渠道</span>
           <select v-model="disputeProvider" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="stripe">Stripe</option>
             <option value="paypal">PayPal</option>
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
           <select v-model="filters.status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="">全部</option>
             <option v-for="status in disputeStatusOptions" :key="status" :value="status">{{ status }}</option>
@@ -38,11 +38,11 @@
         </label>
         <div class="hidden md:block" />
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" :disabled="loading">
+          <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="loading">
             <Search class="size-3.5" />
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             重置
           </Button>
         </div>
@@ -72,16 +72,16 @@
               :class="selectedDispute?.id === dispute.id ? 'bg-primary/5' : ''"
               @click="selectDispute(dispute)"
             >
-              <TableCell class="font-mono text-xs">#{{ dispute.id }}</TableCell>
-              <TableCell class="max-w-[220px] truncate font-mono text-xs">{{ disputeReference(dispute) }}</TableCell>
+              <TableCell class="font-mono text-[14px]">#{{ dispute.id }}</TableCell>
+              <TableCell class="max-w-[220px] truncate font-mono text-[14px]">{{ disputeReference(dispute) }}</TableCell>
               <TableCell><RiskStrategyStatusPill :status="dispute.status" /></TableCell>
-              <TableCell class="font-mono text-xs">{{ formatMinorMoney(dispute.amount_minor, dispute.currency) }}</TableCell>
-              <TableCell class="text-xs">{{ dispute.reason || '-' }}</TableCell>
-              <TableCell class="font-mono text-xs">{{ dispute.order_id ? `#${dispute.order_id}` : '-' }}</TableCell>
-              <TableCell class="text-xs" :class="isEvidenceSoon(dispute.evidence_due_at) ? 'font-semibold text-rose-600' : 'text-muted-foreground'">
+              <TableCell class="font-mono text-[14px]">{{ formatMinorMoney(dispute.amount_minor, dispute.currency) }}</TableCell>
+              <TableCell class="text-[14px]">{{ dispute.reason || '-' }}</TableCell>
+              <TableCell class="font-mono text-[14px]">{{ dispute.order_id ? `#${dispute.order_id}` : '-' }}</TableCell>
+              <TableCell class="text-[14px]" :class="isEvidenceSoon(dispute.evidence_due_at) ? 'font-semibold text-rose-600' : 'text-muted-foreground'">
                 {{ formatDate(disputeProvider === 'paypal' ? dispute.evidence_submitted_at : dispute.evidence_due_at) }}
               </TableCell>
-              <TableCell class="text-xs text-muted-foreground">{{ formatDate(dispute.updated_at) }}</TableCell>
+              <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(dispute.updated_at) }}</TableCell>
             </TableRow>
             <TableRow v-if="!loading && disputes.length === 0">
               <TableCell colspan="8" class="h-24 text-center text-sm text-muted-foreground">暂无 {{ disputeProviderLabel }} 拒付记录</TableCell>
@@ -97,31 +97,31 @@
         <div class="mb-4 flex items-start justify-between gap-3">
           <div>
             <h2 class="text-sm font-black uppercase tracking-tight">拒付证据工作台</h2>
-            <p class="mt-1 text-xs text-muted-foreground">{{ disputeWorkbenchSubtitle }}</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">{{ disputeWorkbenchSubtitle }}</p>
           </div>
           <div v-if="selectedDispute" class="flex items-center gap-2">
             <Button
               v-if="selectedDispute.order_id"
               variant="outline"
               size="sm"
-              class="rounded-full text-xs font-black"
+              class="rounded-full text-[14px] font-black"
               @click="openOrderEvidence"
             >
               <FileCheck2 class="size-3.5" />
               打开订单证据包
             </Button>
-            <Button v-if="disputeProvider === 'paypal'" variant="outline" size="sm" class="rounded-full text-xs font-black" @click="openPayPalInvoicePDF">
+            <Button v-if="disputeProvider === 'paypal'" variant="outline" size="sm" class="rounded-full text-[14px] font-black" @click="openPayPalInvoicePDF">
               <FileText class="size-3.5" />
               PDF
             </Button>
-            <Button variant="outline" size="sm" class="rounded-full text-xs font-black" :disabled="evidenceLoading" @click="fetchDisputeEvidence">
+            <Button variant="outline" size="sm" class="rounded-full text-[14px] font-black" :disabled="evidenceLoading" @click="fetchDisputeEvidence">
               <RefreshCw :class="['size-3.5', { 'animate-spin': evidenceLoading }]" />
             </Button>
           </div>
         </div>
 
         <div v-if="selectedDispute" class="space-y-4">
-          <dl class="grid grid-cols-2 gap-2 text-xs">
+          <dl class="grid grid-cols-2 gap-2 text-[14px]">
             <div class="rounded-xl bg-muted/40 p-3">
               <dt class="font-black uppercase text-muted-foreground">Dispute</dt>
               <dd class="mt-1 break-all font-mono">{{ disputeReference(selectedDispute) }}</dd>
@@ -146,7 +146,7 @@
 
           <div v-else-if="disputeEvidence" class="space-y-4">
             <div v-if="disputeEvidence.warnings?.length" class="space-y-2">
-              <div v-for="warning in disputeEvidence.warnings" :key="warning" class="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-800">
+              <div v-for="warning in disputeEvidence.warnings" :key="warning" class="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-[14px] text-amber-800">
                 {{ warning }}
               </div>
             </div>
@@ -154,14 +154,14 @@
             <section class="rounded-2xl border border-dashed border-border/80 p-3">
               <div class="flex items-start justify-between gap-3">
                 <div>
-                  <h3 class="text-xs font-black uppercase tracking-widest">拒付证据链（人工复核清单）</h3>
-                  <p class="mt-1 text-[11px] text-muted-foreground">这里只展示当前材料和待补充提示，不代表系统能判断照片、张力表或事实真伪。</p>
+                  <h3 class="text-[14px] font-black uppercase tracking-widest">拒付证据链（人工复核清单）</h3>
+                  <p class="mt-1 text-[14px] text-muted-foreground">这里只展示当前材料和待补充提示，不代表系统能判断照片、张力表或事实真伪。</p>
                 </div>
-                <span class="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[11px] font-black">
+                <span class="shrink-0 rounded-full bg-muted px-2.5 py-1 text-[14px] font-black">
                   {{ disputeEvidence.evidence_checklist?.ready_count || 0 }}/{{ disputeEvidence.evidence_checklist?.total_count || 0 }} 已核验
                 </span>
               </div>
-              <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-muted-foreground">
+              <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] text-muted-foreground">
                 <span>需人工：{{ disputeEvidence.evidence_checklist?.manual_required_count || 0 }}</span>
                 <span>缺失：{{ disputeEvidence.evidence_checklist?.missing_count || 0 }}</span>
                 <span>尚未接入：{{ disputeEvidence.evidence_checklist?.unavailable_count || 0 }}</span>
@@ -181,21 +181,21 @@
                   <div class="flex items-start justify-between gap-2">
                     <div class="min-w-0">
                       <div class="flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-black">{{ item.title }}</span>
-                        <span v-if="item.required" class="text-[10px] font-black uppercase tracking-widest opacity-70">必需</span>
+                        <span class="text-[14px] font-black">{{ item.title }}</span>
+                        <span v-if="item.required" class="text-[14px] font-black uppercase tracking-widest opacity-70">必需</span>
                       </div>
-                      <div class="mt-1 text-[10px] font-mono opacity-70">{{ item.provider_field || '-' }}</div>
+                      <div class="mt-1 text-[14px] font-mono opacity-70">{{ item.provider_field || '-' }}</div>
                     </div>
-                    <span class="shrink-0 rounded-full px-2 py-1 text-[10px] font-black" :class="evidenceStatusPillClass(item.status)">
+                    <span class="shrink-0 rounded-full px-2 py-1 text-[14px] font-black" :class="evidenceStatusPillClass(item.status)">
                       {{ evidenceStatusLabel(item.status) }}
                     </span>
                   </div>
-                  <p class="mt-2 text-xs leading-5">{{ item.summary || '-' }}</p>
-                  <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] opacity-75">
+                  <p class="mt-2 text-[14px] leading-5">{{ item.summary || '-' }}</p>
+                  <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] opacity-75">
                     <span>来源：{{ item.source || '-' }}</span>
                     <span>时间：{{ formatDate(item.observed_at) }}</span>
                   </div>
-                  <p v-if="item.missing_reason" class="mt-2 text-[11px] font-semibold leading-5 opacity-80">
+                  <p v-if="item.missing_reason" class="mt-2 text-[14px] font-semibold leading-5 opacity-80">
                     缺失说明：{{ item.missing_reason }}
                   </p>
                 </div>
@@ -203,7 +203,7 @@
 
               <div
                 v-if="disputeEvidence.submission_check"
-                class="mt-3 rounded-xl border p-3 text-xs"
+                class="mt-3 rounded-xl border p-3 text-[14px]"
                 :class="disputeEvidence.submission_check.ready ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-800' : 'border-rose-500/30 bg-rose-500/10 text-rose-800'"
               >
                 <div class="font-black">
@@ -225,8 +225,8 @@
             </section>
 
             <section class="rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground">{{ disputeEvidencePreviewTitle }}</h3>
-              <dl class="space-y-2 text-xs">
+              <h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ disputeEvidencePreviewTitle }}</h3>
+              <dl class="space-y-2 text-[14px]">
                 <div v-for="field in evidenceFields" :key="field.key" class="grid gap-1">
                   <dt class="font-black uppercase text-muted-foreground">{{ field.label }}</dt>
                   <dd class="whitespace-pre-wrap break-words rounded-lg bg-muted/35 p-2 font-mono">{{ field.value || '-' }}</dd>
@@ -235,26 +235,26 @@
             </section>
 
             <section class="rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground">Tracking Events</h3>
+              <h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground">Tracking Events</h3>
               <div v-if="disputeEvidence.tracking_events?.length" class="max-h-44 space-y-2 overflow-auto pr-1">
-                <div v-for="event in disputeEvidence.tracking_events.slice(0, 12)" :key="event.id || `${event.event_time}-${event.status}`" class="rounded-lg bg-muted/35 p-2 text-xs">
+                <div v-for="event in disputeEvidence.tracking_events.slice(0, 12)" :key="event.id || `${event.event_time}-${event.status}`" class="rounded-lg bg-muted/35 p-2 text-[14px]">
                   <div class="font-mono text-muted-foreground">{{ formatDate(event.event_time) }}</div>
                   <div class="font-semibold">{{ event.status || '-' }}</div>
                   <div class="text-muted-foreground">{{ event.location || '-' }}</div>
                   <p class="mt-1 whitespace-pre-wrap">{{ event.description || '-' }}</p>
                 </div>
               </div>
-              <p v-else class="text-xs text-muted-foreground">暂无物流事件。</p>
+              <p v-else class="text-[14px] text-muted-foreground">暂无物流事件。</p>
             </section>
 
             <section class="rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground">Customer Communication</h3>
-              <label v-if="disputeProvider === 'stripe'" class="mb-2 flex items-center gap-2 text-xs font-bold text-muted-foreground">
+              <h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground">Customer Communication</h3>
+              <label v-if="disputeProvider === 'stripe'" class="mb-2 flex items-center gap-2 text-[14px] font-bold text-muted-foreground">
                 <input v-model="evidenceForm.include_customer_communication" type="checkbox" class="size-4 accent-primary" />
                 将沟通摘要放入 Uncategorized Text
               </label>
               <div v-if="disputeEvidence.communications?.length" class="max-h-44 space-y-2 overflow-auto pr-1">
-                <div v-for="message in disputeEvidence.communications.slice(0, 16)" :key="message.id" class="rounded-lg bg-muted/35 p-2 text-xs">
+                <div v-for="message in disputeEvidence.communications.slice(0, 16)" :key="message.id" class="rounded-lg bg-muted/35 p-2 text-[14px]">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-semibold">{{ message.sender }}</span>
                     <span class="font-mono text-muted-foreground">{{ formatDate(message.created_at) }}</span>
@@ -262,30 +262,30 @@
                   <p class="mt-1 whitespace-pre-wrap">{{ message.content }}</p>
                 </div>
               </div>
-              <p v-else class="text-xs text-muted-foreground">没有找到可关联的客服沟通。</p>
+              <p v-else class="text-[14px] text-muted-foreground">没有找到可关联的客服沟通。</p>
             </section>
 
             <section v-if="disputeProvider === 'stripe'" class="space-y-3 rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">Stripe File IDs</h3>
-              <p class="text-[11px] leading-5 text-muted-foreground">这些是 Stripe 外部文件引用，不是系统自动生成的凭证。请先打开订单证据包检查和修正材料，再填写最终 File ID。</p>
+              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Stripe File IDs</h3>
+              <p class="text-[14px] leading-5 text-muted-foreground">这些是 Stripe 外部文件引用，不是系统自动生成的凭证。请先打开订单证据包检查和修正材料，再填写最终 File ID。</p>
               <label class="grid gap-1">
-                <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">履约 / POD</span>
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">履约 / POD</span>
                 <Input v-model="evidenceForm.shipping_documentation_file_id" placeholder="Shipping documentation File ID (file_...)" />
               </label>
               <label class="grid gap-1">
-                <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">客服沟通</span>
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">客服沟通</span>
                 <Input v-model="evidenceForm.customer_communication_file_id" placeholder="Customer communication File ID (file_...)" />
               </label>
               <label class="grid gap-1">
-                <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">订单收据</span>
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">订单收据</span>
                 <Input v-model="evidenceForm.receipt_file_id" placeholder="Receipt File ID (file_...)" />
               </label>
               <label class="grid gap-1">
-                <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">其他说明文件</span>
+                <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">其他说明文件</span>
                 <Input v-model="evidenceForm.uncategorized_file_id" placeholder="Uncategorized File ID (file_...)" />
               </label>
               <Textarea v-model="evidenceForm.additional_statement" rows="4" placeholder="人工补充说明，可选" />
-              <label class="flex items-start gap-2 text-xs font-bold text-muted-foreground">
+              <label class="flex items-start gap-2 text-[14px] font-bold text-muted-foreground">
                 <input v-model="evidenceForm.confirm" type="checkbox" class="mt-0.5 size-4 accent-primary" />
                 我已打开并检查当前订单证据包、缺失说明、证据文本和附件，确认提交给 Stripe。
               </label>
@@ -296,10 +296,10 @@
             </section>
 
             <section v-else class="space-y-3 rounded-2xl border border-dashed border-border/80 p-3">
-              <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">PayPal 手动提交</h3>
-              <p class="text-[11px] leading-5 text-muted-foreground">拒付发生时不会自动提交，也不会锁定证据包。提交前可反复打开订单证据包，核对、补录、修改或移除错误的物流、照片、POD、沟通记录和其他人工材料；系统只保存和组装你最终确认的内容。</p>
+              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">PayPal 手动提交</h3>
+              <p class="text-[14px] leading-5 text-muted-foreground">拒付发生时不会自动提交，也不会锁定证据包。提交前可反复打开订单证据包，核对、补录、修改或移除错误的物流、照片、POD、沟通记录和其他人工材料；系统只保存和组装你最终确认的内容。</p>
               <Textarea v-model="evidenceForm.additional_statement" rows="4" placeholder="人工补充说明，可选" />
-              <label class="flex items-start gap-2 text-xs font-bold text-muted-foreground">
+              <label class="flex items-start gap-2 text-[14px] font-bold text-muted-foreground">
                 <input v-model="evidenceForm.confirm" type="checkbox" class="mt-0.5 size-4 accent-primary" />
                 我已检查当前订单证据包和 PayPal 证据说明，确认提交。
               </label>

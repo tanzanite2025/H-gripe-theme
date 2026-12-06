@@ -144,7 +144,7 @@ const features = [
 .account-login-prompt__copy p:last-child {
   margin: 0.45rem 0 0;
   color: rgba(232, 232, 232, 0.82);
-  font-size: 0.84rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -158,7 +158,7 @@ const features = [
 .account-login-prompt__secondary {
   min-height: var(--tz-pill-button-min-height);
   border-radius: 999px;
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 800;
   transition: transform 0.18s ease, filter 0.18s ease, background 0.18s ease;
   display: inline-flex;
@@ -215,13 +215,13 @@ const features = [
 
 .account-login-prompt__feature strong {
   color: var(--tz-text-primary);
-  font-size: 0.86rem;
+  font-size: 14px;
 }
 
 .account-login-prompt__feature span {
   margin-top: 0.1rem;
   color: var(--tz-text-secondary);
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 </style>

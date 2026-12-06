@@ -26,7 +26,7 @@
           <span class="block truncate font-semibold">
             {{ product.name || product.slug }}
           </span>
-          <span class="mt-0.5 block truncate font-mono text-[10px] tz-text-muted">
+          <span class="mt-0.5 block truncate font-mono text-[14px] tz-text-muted">
             {{ product.slug }}
           </span>
         </NuxtLink>
@@ -74,7 +74,7 @@ const productLinkPath = (product: PictureWarehouseProductLink): string => {
 .brand-gallery-lightbox__description {
   margin: 0;
   color: rgba(226, 232, 240, 0.72);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -82,7 +82,7 @@ const productLinkPath = (product: PictureWarehouseProductLink): string => {
 .brand-gallery-lightbox__loading {
   margin: 0.75rem 0 0;
   color: rgba(5, 150, 105, 0.76);
-  font-size: 0.6875rem;
+  font-size: 14px;
 }
 
 .brand-gallery-lightbox__products {
@@ -92,7 +92,7 @@ const productLinkPath = (product: PictureWarehouseProductLink): string => {
 .brand-gallery-lightbox__section-title {
   margin: 0 0 0.65rem;
   color: #fff;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
 }
@@ -105,7 +105,7 @@ const productLinkPath = (product: PictureWarehouseProductLink): string => {
   background: rgba(255, 255, 255, 0.04);
   padding: 0.6rem 0.7rem;
   color: #e2e8f0;
-  font-size: 0.75rem;
+  font-size: 14px;
   transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease;
 }
 
@@ -119,7 +119,7 @@ const productLinkPath = (product: PictureWarehouseProductLink): string => {
 .brand-gallery-lightbox__muted {
   margin: 0;
   color: rgba(226, 232, 240, 0.5);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 @media (max-width: 767px) {

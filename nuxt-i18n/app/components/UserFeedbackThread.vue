@@ -11,7 +11,7 @@
 
     <!-- Search -->
     <div v-if="showSearchComputed" class="mb-4 flex flex-col gap-2 md:flex-row md:items-center">
-      <label class="text-xs font-medium uppercase tracking-wide tz-text-secondary">
+      <label class="text-[14px] font-medium uppercase tracking-wide tz-text-secondary">
         {{ $t('feedback.searchLabel', 'Search feedback') }}
       </label>
       <div class="flex flex-1 items-center gap-2">
@@ -42,7 +42,7 @@
           <span class="text-sm font-medium tz-text-secondary">
             {{ item.name || $t('feedback.anonymous', 'Member') }}
           </span>
-          <span class="text-xs tz-text-muted">
+          <span class="text-[14px] tz-text-muted">
             {{ formatDate(item.created_at) }}
           </span>
         </header>
@@ -53,7 +53,7 @@
           v-if="item.reply_content"
           class="mt-3 rounded-lg border border-[#059669]/20 bg-[#059669]/10 px-3 py-2"
         >
-          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#059669]">
+          <p class="text-[14px] font-semibold uppercase tracking-[0.12em] text-[#059669]">
             {{ $t('feedback.storeReply', 'Store reply') }}
           </p>
           <p class="mt-1 text-sm leading-relaxed tz-text-secondary whitespace-pre-line">
@@ -105,7 +105,7 @@
         </p>
 
         <div class="space-y-2">
-          <label class="block text-xs font-medium tz-text-secondary">
+          <label class="block text-[14px] font-medium tz-text-secondary">
             {{ $t('feedback.messageLabel', 'Your feedback') }}
           </label>
           <textarea
@@ -118,7 +118,7 @@
 
         <div class="grid gap-3 md:grid-cols-2">
           <div class="space-y-1.5">
-            <label class="block text-xs font-medium tz-text-secondary">
+            <label class="block text-[14px] font-medium tz-text-secondary">
               {{ $t('feedback.optionalName', 'Name (optional)') }}
             </label>
             <input
@@ -129,7 +129,7 @@
             />
           </div>
           <div class="space-y-1.5">
-            <label class="block text-xs font-medium tz-text-secondary">
+            <label class="block text-[14px] font-medium tz-text-secondary">
               {{ $t('feedback.optionalEmail', 'Email (optional, not public)') }}
             </label>
             <input
@@ -155,10 +155,10 @@
             </span>
           </button>
 
-          <p v-if="submitMessage" class="text-xs text-emerald-600">
+          <p v-if="submitMessage" class="text-[14px] text-emerald-600">
             {{ submitMessage }}
           </p>
-          <p v-else-if="submitError" class="text-xs text-red-400">
+          <p v-else-if="submitError" class="text-[14px] text-red-400">
             {{ submitError }}
           </p>
         </div>

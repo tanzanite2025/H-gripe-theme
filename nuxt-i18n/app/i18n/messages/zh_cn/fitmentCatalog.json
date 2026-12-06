@@ -56,7 +56,7 @@
     },
     "axleTypes": {
       "quickRelease": "快拆",
-      "thruAxle": "筒轴",
+      "thruAxle": "桶轴",
       "boltOn": "螺栓固定",
       "other": "其他"
     },

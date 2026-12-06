@@ -17,7 +17,7 @@
         class="spoke-calculator__setting-field"
         :class="{ 'spoke-calculator__setting-field--inline': props.layout === 'inline' }"
       >
-        <label :for="fieldId('topology')" class="block text-xs font-medium tz-text-secondary">
+        <label :for="fieldId('topology')" class="block text-[14px] font-medium tz-text-secondary">
           {{ t('resourcesSpokeCalculator.calculator.buildSettings.topology') }}
         </label>
         <SpokeCalculatorSelect
@@ -111,7 +111,7 @@ const updateTopology = (value: string | number | null) => {
 .spoke-calculator__build-settings-title {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -149,13 +149,13 @@ const updateTopology = (value: string | number | null) => {
   background: var(--spoke-result-surface, var(--tz-surface-subtle));
   padding: 0.65rem 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
 .spoke-calculator__topology-summary-title {
   color: var(--tz-text-muted);
-  font-size: 0.65rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;

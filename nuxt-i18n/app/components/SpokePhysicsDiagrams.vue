@@ -1166,7 +1166,7 @@ onMounted(() => {
       background: rgba(15, 23, 42, 0.05);
       color: #334155;
       border: 1px solid rgba(15, 23, 42, 0.12);
-      font-size: 8.5px;
+      font-size: 14px;
       font-family: var(--tz-font-ui);
       font-weight: 800;
       letter-spacing: 0.08em;
@@ -1184,7 +1184,7 @@ onMounted(() => {
       color: var(--text-main);
       padding: 10px 12px;
       font-family: var(--tz-font-ui);
-      font-size: 12px;
+      font-size: 14px;
       font-weight: 800;
       text-align: left;
       cursor: pointer;
@@ -1200,7 +1200,7 @@ onMounted(() => {
       align-items: center;
       gap: 6px;
       color: #047857;
-      font-size: 10px;
+      font-size: 14px;
       white-space: nowrap;
     }
 
@@ -1236,7 +1236,7 @@ onMounted(() => {
       border: 1px solid transparent;
       background: transparent;
       color: var(--text-muted);
-      font-size: 9px;
+      font-size: 14px;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1262,7 +1262,7 @@ onMounted(() => {
 
     .schematic-tab span.num {
       font-family: var(--tz-font-ui);
-      font-size: 7.5px;
+      font-size: 14px;
       padding: 1px 4px;
       background: rgba(15, 23, 42, 0.06);
       color: #334155;
@@ -1367,7 +1367,7 @@ onMounted(() => {
     }
 
     .legend-title {
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
@@ -1379,7 +1379,7 @@ onMounted(() => {
 
     .legend-badge {
       font-family: var(--tz-font-ui);
-      font-size: 8px;
+      font-size: 14px;
       font-weight: 800;
       padding: 2px 7px;
       border-radius: 4px;
@@ -1417,7 +1417,7 @@ onMounted(() => {
       align-items: center;
       justify-content: center;
       font-family: var(--tz-font-ui);
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 900;
       flex-shrink: 0;
       margin-top: 1px;
@@ -1452,7 +1452,7 @@ onMounted(() => {
     }
 
     .legend-item-title {
-      font-size: 10.5px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--text-main);
       display: flex;
@@ -1462,7 +1462,7 @@ onMounted(() => {
     }
 
     .legend-item-desc {
-      font-size: 9.5px;
+      font-size: 14px;
       color: var(--text-secondary);
       line-height: 1.45;
     }
@@ -1481,12 +1481,12 @@ onMounted(() => {
 
     .diagram-info-text strong {
       color: var(--text-main);
-      font-size: 11px;
+      font-size: 14px;
       font-weight: 800;
     }
 
     .diagram-info-text p {
-      font-size: 9.5px;
+      font-size: 14px;
       color: var(--text-secondary);
       margin-top: 2px;
     }

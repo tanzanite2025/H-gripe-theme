@@ -350,11 +350,11 @@ const productDetailUrl = computed(() => {
 }
 
 .shop-product-display-card--quick-buy .shop-product-display-card__title {
-  font-size: 0.6875rem;
+  font-size: 14px;
 }
 
 .shop-product-display-card--quick-buy .shop-product-display-card__facts {
-  font-size: 0.6875rem;
+  font-size: 14px;
 }
 
 .shop-product-display-card--quick-buy.shop-product-display-card--selected {
@@ -442,7 +442,7 @@ const productDetailUrl = computed(() => {
   margin: 0 0 0.25rem;
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
   -webkit-box-orient: vertical;
@@ -458,7 +458,7 @@ const productDetailUrl = computed(() => {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.5rem;
   margin: auto 0 0;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.25;
 }

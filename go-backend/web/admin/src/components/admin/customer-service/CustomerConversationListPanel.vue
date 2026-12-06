@@ -4,7 +4,7 @@
       <CardTitle>会话列表</CardTitle>
       <CardDescription>按客户会话隔离；归档只清理收件箱，不删除聊天记录</CardDescription>
       <div v-if="canEdit && selectableConversations.length > 0" class="mt-2 flex items-center justify-between gap-2 rounded-xl border bg-background/80 px-3 py-2">
-        <label class="flex min-w-0 items-center gap-2 text-xs font-bold">
+        <label class="flex min-w-0 items-center gap-2 text-[14px] font-bold">
           <Checkbox
             :model-value="pageSelectionState"
             aria-label="选择当前页可归档会话"
@@ -32,7 +32,7 @@
       </div>
       <div v-else-if="conversations.length === 0" class="flex h-52 flex-col items-center justify-center text-muted-foreground">
         <MessageCircleOff class="mb-2 size-7 opacity-55" />
-        <span class="text-xs">暂无客服对话</span>
+        <span class="text-[14px]">暂无客服对话</span>
       </div>
       <div v-else class="space-y-2">
         <div
@@ -59,7 +59,7 @@
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-2">
-                <strong class="truncate text-xs font-black">{{ conversationDisplayName(conversation) }}</strong>
+                <strong class="truncate text-[14px] font-black">{{ conversationDisplayName(conversation) }}</strong>
                 <div class="flex items-center gap-1">
                   <AdminStatusBadge :tone="statusTone(conversation.display_status)">
                     {{ statusLabel(conversation.display_status) }}
@@ -97,7 +97,7 @@
                   </DropdownMenu>
                 </div>
               </div>
-              <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[10px] font-black">
+              <div class="mt-1 flex flex-wrap items-center gap-1.5 text-[14px] font-black">
                 <span :class="identityPillClass(conversation)">
                   <UserCheck v-if="conversationIsMember(conversation)" class="size-3" />
                   <UserRound v-else class="size-3" />
@@ -118,12 +118,12 @@
                 </span>
               </div>
               <p
-                class="mt-1 truncate text-xs leading-5 text-muted-foreground"
+                class="mt-1 truncate text-[14px] leading-5 text-muted-foreground"
                 :title="conversation.last_message || '暂无消息'"
               >
                 {{ conversation.last_message || '暂无消息' }}
               </p>
-              <div class="mt-2 flex flex-wrap items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70">
+              <div class="mt-2 flex flex-wrap items-center gap-2 text-[14px] font-bold uppercase tracking-wider text-muted-foreground/70">
                 <span>#{{ conversation.ticket_number || conversation.id }}</span>
                 <span>·</span>
                 <span class="max-w-28 truncate normal-case">{{ assigneeName(conversation.assigned_to, assignableAgents, authStore.user) }}</span>
@@ -140,11 +140,11 @@
       </div>
     </div>
 
-    <CardFooter class="shrink-0 justify-between gap-3 text-xs text-muted-foreground">
+    <CardFooter class="shrink-0 justify-between gap-3 text-[14px] text-muted-foreground">
       <span>共 {{ pagination.total }} 条</span>
       <div class="flex items-center gap-2">
         <Button variant="outline" size="sm" :disabled="pagination.page <= 1 || loading" @click="emit('change-page', pagination.page - 1)">上一页</Button>
-        <span class="font-mono text-[10px]">{{ pagination.page }} / {{ totalPages }}</span>
+        <span class="font-mono text-[14px]">{{ pagination.page }} / {{ totalPages }}</span>
         <Button variant="outline" size="sm" :disabled="pagination.page >= totalPages || loading" @click="emit('change-page', pagination.page + 1)">下一页</Button>
       </div>
     </CardFooter>

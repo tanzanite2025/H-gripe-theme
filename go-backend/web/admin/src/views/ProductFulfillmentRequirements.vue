@@ -20,7 +20,7 @@
     <div class="rounded-lg border border-blue-500/20 bg-blue-500/5 px-4 py-3">
       <div class="flex items-start gap-2">
         <ShieldCheck class="mt-0.5 size-4 shrink-0 text-blue-600 dark:text-blue-400" />
-        <div class="min-w-0 text-xs leading-5">
+        <div class="min-w-0 text-[14px] leading-5">
           <p class="font-bold">规则入口独立于订单金额和 QUICKBUY</p>
           <p class="mt-1 text-muted-foreground">
             订单金额只负责高价触发；张力表只由这里保存的商品级或 Variant 级规则触发。未配置规则不会因为商品分类或名称自动加入。
@@ -32,7 +32,7 @@
     <AdminFilterPanel>
       <form class="grid gap-3 md:grid-cols-[minmax(260px,1.5fr)_180px_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
           <div class="relative">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
             <Input v-model="filters.search" class="h-9 pl-9" placeholder="商品名称、SKU 或描述" />
@@ -42,11 +42,11 @@
         <AdminFilterSelect v-model="filters.status" label="商品状态" :options="statusOptions" />
 
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 rounded-full px-4 text-xs font-black uppercase tracking-wider">
+          <Button type="submit" class="h-9 rounded-full px-4 text-[14px] font-black uppercase tracking-wider">
             <Search class="size-3.5" />
             搜索
           </Button>
-          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             <RotateCcw class="size-3.5" />
             重置
           </Button>
@@ -70,30 +70,30 @@
           <TableEmpty v-if="products.length === 0" :colspan="6">
             <div class="flex flex-col items-center text-muted-foreground">
               <ShieldCheck class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无匹配商品</span>
+              <span class="text-[14px]">暂无匹配商品</span>
             </div>
           </TableEmpty>
 
           <TableRow v-for="product in products" :key="String(product.id)">
-            <TableCell class="font-mono text-[10px] font-bold text-muted-foreground">{{ product.id }}</TableCell>
+            <TableCell class="font-mono text-[14px] font-bold text-muted-foreground">{{ product.id }}</TableCell>
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate text-xs font-black">{{ product.name || `商品 #${product.id}` }}</p>
-                <p class="mt-1 truncate text-[10px] text-muted-foreground">{{ product.short_description || '未填写简短描述' }}</p>
+                <p class="truncate text-[14px] font-black">{{ product.name || `商品 #${product.id}` }}</p>
+                <p class="mt-1 truncate text-[14px] text-muted-foreground">{{ product.short_description || '未填写简短描述' }}</p>
               </div>
             </TableCell>
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate font-mono text-xs font-bold">{{ primarySku(product) }}</p>
-                <p class="mt-1 text-[10px] text-muted-foreground">{{ variantCount(product) }} 个 Variant 可单独配置</p>
+                <p class="truncate font-mono text-[14px] font-bold">{{ primarySku(product) }}</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ variantCount(product) }} 个 Variant 可单独配置</p>
               </div>
             </TableCell>
             <TableCell>
               <AdminStatusBadge :tone="statusTone(product.status)">{{ statusName(product.status) }}</AdminStatusBadge>
             </TableCell>
             <TableCell>
-              <span class="text-xs font-bold">商品级 + Variant 级</span>
-              <span class="mt-1 block text-[10px] text-muted-foreground">打开后读取当前显式规则</span>
+              <span class="text-[14px] font-bold">商品级 + Variant 级</span>
+              <span class="mt-1 block text-[14px] text-muted-foreground">打开后读取当前显式规则</span>
             </TableCell>
             <TableCell class="text-right">
               <Button

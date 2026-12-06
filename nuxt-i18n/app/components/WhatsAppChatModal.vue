@@ -1,7 +1,14 @@
 <template>
   <Teleport to="body">
     <!-- 遮罩层 -->
-    <Transition name="fade">
+    <Transition
+      appear
+      name="fade"
+      @before-enter="handleChatModalEnter"
+      @before-appear="handleChatModalEnter"
+      @after-enter="handleChatModalAfterEnter"
+      @after-appear="handleChatModalAfterEnter"
+    >
       <div
         v-if="conversation"
         class="chat-drawer-mask fixed inset-0 z-[10050] flex items-stretch justify-end pointer-events-none"
@@ -64,20 +71,20 @@
               </div>
 
               <!-- 头部 - 当前客服信息 -->
-              <div class="relative z-30 border-b tz-border-strong/[0.08] tz-mobile-chrome-bottom">
-                <div class="px-4 py-3 flex items-center gap-3">
+              <div class="chat-agent-header relative z-30 border-b tz-border-strong/[0.08] tz-mobile-chrome-bottom">
+                <div class="flex items-center gap-1 px-2 py-2 md:gap-3 md:px-4 md:py-3">
                   <div
-                    class="flex min-w-0 flex-1 items-center gap-2 rounded-full tz-surface-subtle px-2.5 py-2 transition-colors hover:tz-surface-muted"
+                    class="chat-agent-card flex min-w-0 flex-1 items-center gap-1.5 rounded-full tz-surface-subtle px-2 py-1.5 transition-colors hover:tz-surface-muted md:gap-2 md:px-2.5 md:py-2"
                   >
                     <button
                       type="button"
-                      class="flex min-w-0 flex-1 items-center gap-3 text-left"
+                      class="flex min-w-0 flex-1 items-center gap-1 md:gap-3 text-left"
                       :aria-expanded="agentPickerOpen"
                       aria-haspopup="listbox"
                       @click="toggleAgentPicker"
                     >
                       <span
-                        class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-xs font-semibold tz-text-primary overflow-hidden flex-shrink-0"
+                        class="h-9 w-9 rounded-full bg-slate-100 flex items-center justify-center text-[14px] font-semibold tz-text-primary overflow-hidden flex-shrink-0 md:h-10 md:w-10"
                       >
                         <StorefrontImage
                           v-if="selectedAgent?.avatar"
@@ -90,39 +97,39 @@
                       </span>
 
                       <span class="flex-1 min-w-0">
-                        <span class="flex min-w-0 items-center gap-2">
+                        <span class="flex min-w-0 items-center gap-1 md:gap-2">
                           <span id="chat-current-agent-title" class="block min-w-0 tz-text-primary font-medium text-sm truncate">{{ selectedAgent?.name || t('chatModal.fallback.agent') }}</span>
                           <span
-                            class="inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border border-border/60 bg-white/70 px-2 py-0.5 text-[10px] font-semibold leading-none tz-text-secondary truncate"
+                            class="chat-agent-group-label inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border border-border/60 bg-white/70 px-2 py-0.5 text-[14px] font-semibold leading-none tz-text-secondary truncate"
                             :title="selectedAgentPresentation.groupLabel"
                           >
                             {{ selectedAgentPresentation.groupLabel }}
                           </span>
                         </span>
-                        <span class="block tz-text-muted text-xs truncate">{{ selectedAgentContactLabel }}</span>
+                        <span class="chat-agent-contact-label block tz-text-muted text-[14px] truncate">{{ selectedAgentContactLabel }}</span>
                       </span>
 
                     </button>
 
-                    <span class="flex shrink-0 items-center gap-1">
+                    <span class="flex shrink-0 items-center gap-0.5 md:gap-1">
                       <a
                         v-if="getAgentEmailHref(selectedAgent)"
                         :href="getAgentEmailHref(selectedAgent)"
-                        class="flex h-8 w-8 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted"
+                        class="chat-agent-contact-action flex h-11 w-11 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted md:h-8 md:w-8"
                         :title="t('chatModal.actions.email')"
                         :aria-label="t('chatModal.actions.email')"
                         @click.stop
                       >
-                        <Icon name="lucide:mail" class="h-4 w-4" />
+                        <Icon name="lucide:mail" class="h-5 w-5 md:h-4 md:w-4" />
                       </a>
                       <span
                         v-else
-                        class="flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24"
+                        class="chat-agent-contact-action flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24 md:h-8 md:w-8"
                         :title="t('chatModal.actions.email')"
                         :aria-label="t('chatModal.actions.email')"
                         aria-disabled="true"
                       >
-                        <Icon name="lucide:mail" class="h-4 w-4" />
+                        <Icon name="lucide:mail" class="h-5 w-5 md:h-4 md:w-4" />
                       </span>
 
                       <a
@@ -130,35 +137,35 @@
                         :href="getAgentWhatsAppHref(selectedAgent)"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="flex h-8 w-8 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted"
+                        class="chat-agent-contact-action flex h-11 w-11 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted md:h-8 md:w-8"
                         :title="t('chatModal.actions.contactViaWhatsApp')"
                         :aria-label="t('chatModal.actions.contactViaWhatsApp')"
                         @click.stop
                       >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <svg class="h-5 w-5 md:h-4 md:w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                         </svg>
                       </a>
                       <span
                         v-else
-                        class="flex h-8 w-8 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24"
+                        class="chat-agent-contact-action flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24 md:h-8 md:w-8"
                         :title="t('chatModal.actions.contactViaWhatsApp')"
                         :aria-label="t('chatModal.actions.contactViaWhatsApp')"
                         aria-disabled="true"
                       >
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <svg class="h-5 w-5 md:h-4 md:w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                         </svg>
                       </span>
                     </span>
                     <button
                       type="button"
-                      class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/55 transition-colors hover:tz-border-subtle hover:tz-surface-card hover:tz-text-primary"
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/55 transition-colors hover:tz-border-subtle hover:tz-surface-card hover:tz-text-primary md:h-8 md:w-8"
                       :aria-expanded="agentPickerOpen"
                       aria-haspopup="listbox"
                       @click="toggleAgentPicker"
                     >
-                      <svg class="h-4 w-4 transition-transform" :class="{ 'rotate-180': agentPickerOpen }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <svg class="h-5 w-5 transition-transform md:h-4 md:w-4" :class="{ 'rotate-180': agentPickerOpen }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="m6 9 6 6 6-6"/>
                       </svg>
                     </button>
@@ -186,7 +193,7 @@
                           class="flex min-w-0 flex-1 items-center gap-3 text-left"
                           @click="handleAgentPickerSelect(agentEntry.agent)"
                         >
-                          <span class="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-full bg-slate-100 text-xs font-semibold tz-text-primary flex items-center justify-center">
+                          <span class="relative h-10 w-10 flex-shrink-0 overflow-hidden rounded-full bg-slate-100 text-[14px] font-semibold tz-text-primary flex items-center justify-center">
                           <StorefrontImage v-if="agentEntry.agent.avatar" :src="agentEntry.agent.avatar" :alt="agentEntry.agent.name" class="h-full w-full object-cover" preset="avatar" />
                           <span v-else>{{ agentEntry.presentation.initials }}</span>
                           <span class="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border border-black" :class="getAgentStatusDotClass(agentEntry.agent)"></span>
@@ -195,13 +202,13 @@
                             <span class="flex min-w-0 items-center gap-2">
                               <span class="block min-w-0 truncate text-sm font-semibold tz-text-primary">{{ agentEntry.agent.name || t('chatModal.fallback.agent') }}</span>
                               <span
-                                class="inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border border-border/60 bg-white/70 px-2 py-0.5 text-[10px] font-semibold leading-none tz-text-secondary truncate"
+                                class="inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border border-border/60 bg-white/70 px-2 py-0.5 text-[14px] font-semibold leading-none tz-text-secondary truncate"
                                 :title="agentEntry.presentation.groupLabel"
                               >
                                 {{ agentEntry.presentation.groupLabel }}
                               </span>
                             </span>
-                            <span class="block truncate text-xs tz-text-primary/58">{{ agentEntry.presentation.contactLabel || t('chatModal.agentSelector.descriptions.default') }}</span>
+                            <span class="block truncate text-[14px] tz-text-primary/58">{{ agentEntry.presentation.contactLabel || t('chatModal.agentSelector.descriptions.default') }}</span>
                           </span>
                         </button>
                         <span v-if="isSelectedAgent(agentEntry.agent)" class="h-2 w-2 rounded-full bg-[#059669]"></span>
@@ -301,6 +308,7 @@
           <button
             type="button"
             class="chat-drawer-handle"
+            ref="chatDrawerHandleRef"
             :aria-label="t(isChatCollapsed ? 'chatModal.actions.expand' : 'chatModal.actions.collapse')"
             :title="t(isChatCollapsed ? 'chatModal.actions.expand' : 'chatModal.actions.collapse')"
             :aria-expanded="!isChatCollapsed"
@@ -422,8 +430,15 @@ const emit = defineEmits<{
 
 const { t } = useI18n()
 const dialogStack = useDialogStack()
-const { isChatCollapsed, toggleChatCollapse } = useChatWidget()
+const {
+  isChatCollapsed,
+  isChatModalReady,
+  markChatModalReady,
+  toggleChatCollapse,
+} = useChatWidget()
 const dialogStackId = createDialogStackId('whatsapp-chat-modal')
+const chatDrawerHandleRef = ref<HTMLButtonElement | null>(null)
+const shouldFocusChatDrawerHandleAfterEnter = ref(false)
 const agentPickerOpen = ref(false)
 let unregisterDialogStack: (() => void) | null = null
 
@@ -614,6 +629,25 @@ const handleAgentPickerSelect = (agent: any) => {
   showAgentSelectionPanel.value = false
   agentPickerOpen.value = false
 }
+
+const handleChatModalEnter = () => {
+  if (isChatModalReady.value) return
+
+  shouldFocusChatDrawerHandleAfterEnter.value = Boolean(
+    typeof document !== 'undefined'
+    && document.activeElement instanceof HTMLElement
+    && document.activeElement.hasAttribute('data-storefront-chat-entry-handle'),
+  )
+  markChatModalReady()
+}
+
+const handleChatModalAfterEnter = () => {
+  if (shouldFocusChatDrawerHandleAfterEnter.value) {
+    chatDrawerHandleRef.value?.focus()
+    shouldFocusChatDrawerHandleAfterEnter.value = false
+  }
+}
+
 </script>
 
 <style src="~/assets/css/components/whatsapp-mobile-drawer.css"></style>
@@ -628,6 +662,40 @@ const handleAgentPickerSelect = (agent: any) => {
 .fade-enter-from,
 .fade-leave-to {
   opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .chat-drawer-top-bar {
+    background: rgba(241, 245, 249, 0.72);
+    border-bottom-color: #dbe3eb;
+  }
+
+  .chat-agent-card {
+    border: 1px solid #cbd5e1;
+    background: #e2e8f0;
+  }
+
+  .chat-agent-contact-label {
+    color: var(--tz-text-secondary);
+  }
+
+  .chat-agent-group-label {
+    border-color: #94a3b8;
+    background: #fff;
+    color: #334155;
+  }
+
+  .chat-agent-contact-action {
+    border-color: #cbd5e1;
+    background: #f8fafc;
+    color: var(--tz-text-primary);
+  }
+
+  .chat-agent-contact-action[aria-disabled='true'] {
+    border-color: #d5dee8;
+    background: #eef2f6;
+    color: #64748b;
+  }
 }
 
 /* 滑入动画 - FAQ 从底部滑上来 */
@@ -773,17 +841,20 @@ const handleAgentPickerSelect = (agent: any) => {
   place-items: center;
   border: 1px solid var(--tz-border-subtle);
   border-right: 0;
+  border-color: #059669;
   border-radius: 1.5rem 0 0 1.5rem;
-  background: var(--tz-card-surface);
-  color: var(--tz-text-primary);
-  box-shadow: none;
+  background: #404040;
+  color: #fff;
+  box-shadow:
+    -4px 8px 22px rgba(15, 23, 42, 0.16),
+    0 0 0 2px rgba(5, 150, 105, 0.2);
   cursor: pointer;
   pointer-events: auto;
   transition: color 160ms ease, background-color 160ms ease;
 }
 
 .chat-drawer-handle:hover {
-  background: var(--tz-surface-subtle);
+  background: #262626;
 }
 
 .chat-drawer-handle:focus-visible {
@@ -828,7 +899,8 @@ const handleAgentPickerSelect = (agent: any) => {
 
 @media (max-width: 767px) {
   .chat-drawer-stage {
-    width: min(100%, calc(100vw - 2.5rem));
+    width: 100%;
+    max-width: 100%;
   }
 
   .chat-drawer-handle {

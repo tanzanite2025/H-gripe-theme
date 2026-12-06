@@ -9,8 +9,8 @@
       <div class="flex min-h-[24rem] max-h-[72dvh] flex-col overflow-hidden">
         <div class="flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3">
           <div class="min-w-0">
-            <p class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">最近订单</p>
-            <p class="mt-1 text-xs text-muted-foreground">只显示当前会话可见的订单。</p>
+            <p class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">最近订单</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">只显示当前会话可见的订单。</p>
           </div>
           <AdminStatusBadge tone="gray">
             {{ orders.length }} 单
@@ -19,7 +19,7 @@
 
         <div v-if="!orders.length" class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 text-muted-foreground">
           <ShoppingCart class="size-8 opacity-50" />
-          <span class="text-xs font-bold">暂无可发送订单</span>
+          <span class="text-[14px] font-bold">暂无可发送订单</span>
         </div>
 
         <div v-else class="min-h-0 flex-1 overflow-y-auto p-4">
@@ -32,17 +32,17 @@
               @click="select(order)"
             >
               <span class="min-w-0 flex-1">
-                <span class="block truncate text-xs font-black text-foreground">
+                <span class="block truncate text-[14px] font-black text-foreground">
                   订单 #{{ order.order_number || order.id }}
                 </span>
-                <span class="mt-1 block text-[11px] leading-5 text-muted-foreground">
+                <span class="mt-1 block text-[14px] leading-5 text-muted-foreground">
                   {{ order.status || 'order' }} / {{ order.payment_status || 'payment' }} / {{ order.shipping_status || 'shipping' }}
                 </span>
-                <span class="mt-1 block text-[11px] text-muted-foreground">
+                <span class="mt-1 block text-[14px] text-muted-foreground">
                   {{ formatShortDate(order.created_at) }}
                 </span>
               </span>
-              <span class="shrink-0 text-right text-xs font-black text-foreground">
+              <span class="shrink-0 text-right text-[14px] font-black text-foreground">
                 {{ formatMoney(order.total_amount) }}
               </span>
             </button>

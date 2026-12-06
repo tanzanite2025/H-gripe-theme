@@ -12,7 +12,7 @@
         <div class="h-full flex items-center gap-3 px-3" :class="getInnerClass(agentEntry.agent)">
           <span class="relative shrink-0 w-14 h-14">
             <span
-              class="w-full h-full rounded-full tz-surface-muted flex items-center justify-center text-xs font-semibold overflow-hidden"
+              class="w-full h-full rounded-full tz-surface-muted flex items-center justify-center text-[14px] font-semibold overflow-hidden"
                 :class="isSelected(agentEntry.agent) ? 'text-white/80' : 'tz-text-primary'"
             >
               <template v-if="getAvatarSrc(agentEntry.agent)">
@@ -40,7 +40,7 @@
                 {{ agentEntry.agent.name }}
               </span>
               <span
-                class="inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border px-2 py-0.5 text-[10px] font-semibold leading-none truncate"
+                class="inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border px-2 py-0.5 text-[14px] font-semibold leading-none truncate"
                 :class="getGroupBadgeClass(agentEntry.agent)"
                 :title="agentEntry.presentation.groupLabel"
               >
@@ -48,7 +48,7 @@
               </span>
             </span>
             <span
-              class="mt-0.5 block text-xs truncate"
+              class="mt-0.5 block text-[14px] truncate"
               :class="isSelected(agentEntry.agent) ? 'text-white/70' : 'tz-text-secondary'"
             >
               {{ agentEntry.presentation.contactLabel || t('chatModal.agentSelector.descriptions.default') }}
@@ -70,7 +70,7 @@
       >
         <div class="flex items-center gap-3 px-3 py-2">
           <span class="relative shrink-0 w-14 h-14">
-            <span class="w-full h-full rounded-full tz-surface-muted flex items-center justify-center text-xs font-semibold overflow-hidden tz-text-primary">
+            <span class="w-full h-full rounded-full tz-surface-muted flex items-center justify-center text-[14px] font-semibold overflow-hidden tz-text-primary">
               <template v-if="getAvatarSrc(agentEntry.agent)">
                 <StorefrontImage :src="getAvatarSrc(agentEntry.agent)" :alt="agentEntry.agent.name" class="w-full h-full rounded-full object-cover" preset="avatar" />
               </template>
@@ -90,13 +90,13 @@
             <span class="flex min-w-0 items-center gap-2">
               <span class="text-sm font-semibold tz-text-primary truncate">{{ agentEntry.agent.name }}</span>
               <span
-                class="inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border border-border/60 bg-white/70 px-2 py-0.5 text-[10px] font-semibold leading-none tz-text-secondary truncate"
+                class="inline-flex max-w-[8.5rem] shrink-0 items-center rounded-full border border-border/60 bg-white/70 px-2 py-0.5 text-[14px] font-semibold leading-none tz-text-secondary truncate"
                 :title="agentEntry.presentation.groupLabel"
               >
                 {{ agentEntry.presentation.groupLabel }}
               </span>
             </span>
-            <span class="mt-0.5 block text-xs tz-text-secondary truncate">{{ agentEntry.presentation.contactLabel || t('chatModal.agentSelector.descriptions.default') }}</span>
+            <span class="mt-0.5 block text-[14px] tz-text-secondary truncate">{{ agentEntry.presentation.contactLabel || t('chatModal.agentSelector.descriptions.default') }}</span>
           </span>
 
           <span class="shrink-0 tz-text-muted">→</span>

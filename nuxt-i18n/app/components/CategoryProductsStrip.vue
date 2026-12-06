@@ -196,7 +196,7 @@ watch(
 }
 
 .category-strip__body {
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 .category-strip__loading,
@@ -268,7 +268,7 @@ watch(
 
 .category-strip__name {
   margin: 0 0 0.2rem;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 500;
   color: var(--tz-text-primary);
   display: -webkit-box;
@@ -280,7 +280,7 @@ watch(
 
 .category-strip__price {
   margin: 0 0 0.35rem;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 600;
   color: #059669;
 }

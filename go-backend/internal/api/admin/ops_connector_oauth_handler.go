@@ -98,10 +98,6 @@ func (h *OpsConnectorHandler) redirectOAuthResult(
 		query.Set("ops_oauth_status", result.Status)
 		query.Set("ops_oauth_provider", result.Provider)
 		query.Set("ops_oauth_connector_id", strconv.FormatUint(uint64(result.ConnectorID), 10))
-		query.Set("ops_oauth_bound_vps", strconv.Itoa(result.BoundVPSCount))
-		query.Set("ops_oauth_bound_projects", strconv.Itoa(result.BoundProjectCount))
-		query.Set("ops_oauth_bound_domains", strconv.Itoa(result.BoundDomainCount))
-		query.Set("ops_oauth_binding_warnings", strconv.Itoa(len(result.BindingWarnings)))
 		query.Set("ops_oauth_message", result.Message)
 	}
 	parsed.RawQuery = query.Encode()

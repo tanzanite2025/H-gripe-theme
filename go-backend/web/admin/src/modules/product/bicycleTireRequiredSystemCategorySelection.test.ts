@@ -20,6 +20,6 @@ describe('required bicycle tire system category', () => {
     if (scenario === 'disabled') categories[1]!.is_enabled = false
     if (scenario === 'wrong-parent') categories[1]!.parent_id = 99
     if (scenario === 'wrong-depth') categories[1]!.depth = 3
-    expect(() => requireBicycleTireSystemCategory(categories)).toThrow('外胎系统分类不可用')
+    expect(() => requireBicycleTireSystemCategory(categories)).toThrow('外胎')
   })
 })

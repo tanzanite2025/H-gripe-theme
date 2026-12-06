@@ -4,18 +4,18 @@
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-sm font-bold text-foreground">商品成本与利润预估</h2>
-          <span class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+          <span class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
             独立附加域
           </span>
-          <span v-if="!canEdit" class="rounded-full bg-muted px-2 py-0.5 text-[10px] font-semibold text-muted-foreground">
+          <span v-if="!canEdit" class="rounded-full bg-muted px-2 py-0.5 text-[14px] font-semibold text-muted-foreground">
             只读
           </span>
         </div>
-        <p class="mt-1 text-xs leading-5 text-muted-foreground">
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
           资料按 SKU 保存；预计毛利 = 商品售价 - SKU 单位成本。包装和其他费用请自行计入单位成本，运费不单独计入；优惠券优惠在订单结算时计算。
         </p>
       </div>
-      <div class="text-right text-xs text-muted-foreground">
+      <div class="text-right text-[14px] text-muted-foreground">
         <span v-if="loading">正在读取成本资料...</span>
         <span v-else-if="saving">正在保存成本与利润...</span>
         <span v-else-if="lastSavedAt">最近保存 {{ formatSavedAt(lastSavedAt) }}</span>
@@ -23,7 +23,7 @@
     </div>
 
     <div v-if="pending || error" class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5">
-      <div class="flex min-w-0 items-start gap-2 text-xs leading-5 text-amber-800 dark:text-amber-200">
+      <div class="flex min-w-0 items-start gap-2 text-[14px] leading-5 text-amber-800 dark:text-amber-200">
         <TriangleAlert class="mt-0.5 size-4 shrink-0" />
         <span>{{ error || '商品已保存，但成本与利润资料尚未保存。' }}</span>
       </div>
@@ -40,7 +40,7 @@
       </Button>
     </div>
 
-    <div v-if="!variants.length" class="rounded-lg border border-dashed px-3 py-5 text-center text-xs text-muted-foreground">
+    <div v-if="!variants.length" class="rounded-lg border border-dashed px-3 py-5 text-center text-[14px] text-muted-foreground">
       保存商品 SKU 后，这里会显示对应的成本和利润资料。
     </div>
 
@@ -60,8 +60,8 @@
           @click="selectVariantTab(index)"
           @keydown="handleVariantTabKeydown($event, index)"
         >
-          <span class="max-w-56 truncate text-xs font-semibold">{{ variant.sku || `待填写 SKU ${index + 1}` }}</span>
-          <span class="flex w-full items-center justify-between gap-2 text-[10px]">
+          <span class="max-w-56 truncate text-[14px] font-semibold">{{ variant.sku || `待填写 SKU ${index + 1}` }}</span>
+          <span class="flex w-full items-center justify-between gap-2 text-[14px]">
             <span class="max-w-32 truncate">{{ variant.title || '商品规格' }}</span>
             <span :class="variantTabStatusClass(index)" class="shrink-0 font-semibold">{{ variantTabStatusLabel(index) }}</span>
           </span>
@@ -80,12 +80,12 @@
       >
         <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
           <div class="flex min-w-0 items-center gap-2">
-            <span class="rounded-md bg-muted px-2 py-1 font-mono text-xs font-bold">
+            <span class="rounded-md bg-muted px-2 py-1 font-mono text-[14px] font-bold">
               {{ variant.sku || `待填写 SKU ${index + 1}` }}
             </span>
-            <span v-if="variant.title" class="min-w-0 truncate text-xs text-muted-foreground">{{ variant.title }}</span>
+            <span v-if="variant.title" class="min-w-0 truncate text-[14px] text-muted-foreground">{{ variant.title }}</span>
           </div>
-          <div class="flex flex-wrap items-center gap-2 text-[11px] text-muted-foreground">
+          <div class="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
             <span>商品售价 {{ formatMinorMoney(effectiveSellingPriceMinor(variant, currency), currency) }}</span>
             <span v-if="calculationFor(index).status === 'ready' || calculationFor(index).status === 'warning'" class="font-semibold text-emerald-700 dark:text-emerald-300">
               预计毛利 {{ formatMinorMoney(calculationFor(index).grossProfitMinor, currency) }}
@@ -125,19 +125,19 @@
               </AdminFormField>
             </div>
 
-            <div class="rounded-lg border border-dashed bg-muted/20 px-3 py-2 text-[11px] leading-5 text-muted-foreground">
+            <div class="rounded-lg border border-dashed bg-muted/20 px-3 py-2 text-[14px] leading-5 text-muted-foreground">
               包装和其他费用请自行计入 SKU 单位成本；运费不单独计入本项毛利计算。
             </div>
 
             <div class="rounded-lg border bg-background">
               <button
                 type="button"
-                class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-xs font-semibold text-foreground"
+                class="flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left text-[14px] font-semibold text-foreground"
                 :aria-expanded="isSupplierDetailsExpanded(variant, index)"
                 @click="toggleSupplierDetails(variant, index)"
               >
                 <span>供应商资料 <span class="ml-1 font-normal text-muted-foreground">选填</span></span>
-                <span class="text-[11px] font-medium text-muted-foreground">
+                <span class="text-[14px] font-medium text-muted-foreground">
                   {{ isSupplierDetailsExpanded(variant, index) ? '收起' : '展开' }}
                 </span>
               </button>
@@ -168,9 +168,9 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-semibold text-foreground">利润预估</h3>
-              <p class="mt-1 text-xs text-muted-foreground">后端保存时会重新计算并作为最终结果。</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">后端保存时会重新计算并作为最终结果。</p>
             </div>
-            <span :class="statusClass(calculationFor(index).status)" class="rounded-full px-2.5 py-1 text-[11px] font-semibold">
+            <span :class="statusClass(calculationFor(index).status)" class="rounded-full px-2.5 py-1 text-[14px] font-semibold">
               {{ statusLabel(calculationFor(index).status) }}
             </span>
           </div>
@@ -184,7 +184,7 @@
           <div class="rounded-lg border bg-background px-3 py-3">
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p class="text-xs text-muted-foreground">预计单位毛利</p>
+                <p class="text-[14px] text-muted-foreground">预计单位毛利</p>
                 <p
                   :class="calculationFor(index).grossProfitMinor != null && calculationFor(index).grossProfitMinor < 0 ? 'text-destructive' : 'text-emerald-700 dark:text-emerald-300'"
                   class="mt-1 text-2xl font-black tabular-nums"
@@ -192,13 +192,13 @@
                   {{ calculationFor(index).grossProfitMinor == null ? '待填写' : formatMinorMoney(calculationFor(index).grossProfitMinor, currency) }}
                 </p>
               </div>
-              <div v-if="calculationFor(index).currencyMismatch" class="max-w-xs text-right text-xs leading-5 text-amber-700 dark:text-amber-300">
+              <div v-if="calculationFor(index).currencyMismatch" class="max-w-xs text-right text-[14px] leading-5 text-amber-700 dark:text-amber-300">
                 成本币种 {{ drafts[index].currency || '未设置' }} 与商品币种 {{ currency }} 不一致
               </div>
             </div>
           </div>
 
-          <ul v-if="calculationFor(index).warnings.length" class="space-y-1.5 text-xs leading-5 text-amber-700 dark:text-amber-300">
+          <ul v-if="calculationFor(index).warnings.length" class="space-y-1.5 text-[14px] leading-5 text-amber-700 dark:text-amber-300">
             <li v-for="warning in calculationFor(index).warnings" :key="warning" class="flex items-start gap-1.5">
               <TriangleAlert class="mt-0.5 size-3.5 shrink-0" />
               <span>{{ warningLabel(warning) }}</span>
@@ -508,7 +508,7 @@ const Metric = defineComponent({
   },
   setup(metricProps) {
     return () => h('div', { class: 'rounded-lg border bg-background px-2.5 py-2' }, [
-      h('p', { class: 'text-[11px] text-muted-foreground' }, metricProps.label),
+      h('p', { class: 'text-[14px] text-muted-foreground' }, metricProps.label),
       h('p', { class: 'mt-1 truncate text-sm font-bold tabular-nums text-foreground' }, metricProps.value),
     ])
   },

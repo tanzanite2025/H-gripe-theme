@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div>
         <h3 class="text-sm font-black uppercase text-foreground">退款审批</h3>
-        <p class="mt-1 text-xs text-muted-foreground">
+        <p class="mt-1 text-[14px] text-muted-foreground">
           退款审批、待处理退款与支付渠道执行分开记录。
         </p>
       </div>
@@ -28,7 +28,7 @@
             :max="refundMaximumAmountMinor || undefined"
             :disabled="!canEditRefundReview || refundSubmitting"
           />
-          <span class="text-[11px] text-muted-foreground">
+          <span class="text-[14px] text-muted-foreground">
             可审批上限 {{ formatMoney(record?.refund_review_maximum_amount_minor, record?.refund_review_currency) }}
           </span>
         </label>
@@ -50,11 +50,11 @@
           placeholder="说明退款依据、商品处理结果或客户沟通结论"
         />
       </label>
-      <div v-else class="rounded-md border border-dashed p-3 text-xs text-muted-foreground">
+      <div v-else class="rounded-md border border-dashed p-3 text-[14px] text-muted-foreground">
         <span class="font-bold text-foreground">申请说明：</span>{{ refundReview?.request_notes || '-' }}
       </div>
 
-      <div v-if="refundReview" class="grid gap-3 text-xs sm:grid-cols-2">
+      <div v-if="refundReview" class="grid gap-3 text-[14px] sm:grid-cols-2">
         <div class="rounded-md border border-dashed p-3">
           <span class="field-label">CREATED BY / 提交人</span>
           <p class="mt-1 font-bold">{{ refundReview.creator_name || operatorFallback(refundReview.created_by) }}</p>
@@ -99,10 +99,10 @@
       </div>
 
       <div v-if="canCreatePendingRefund" class="space-y-3 border-t border-dashed pt-4">
-        <div class="rounded-md border border-dashed bg-background/70 p-3 text-xs text-muted-foreground">
+        <div class="rounded-md border border-dashed bg-background/70 p-3 text-[14px] text-muted-foreground">
           审批金额 {{ formatMoney(refundReview?.proposed_amount_minor, refundReview?.currency) }} 将写入本地待处理退款单。
         </div>
-        <label class="flex items-start gap-2 rounded-md border border-dashed p-3 text-xs font-bold text-muted-foreground">
+        <label class="flex items-start gap-2 rounded-md border border-dashed p-3 text-[14px] font-bold text-muted-foreground">
           <input v-model="refundForm.draftConfirmed" type="checkbox" class="mt-0.5 size-4 accent-primary" :disabled="refundSubmitting" />
           我确认仅生成本地 pending 退款，尚未调用支付渠道退款接口。
         </label>
@@ -114,11 +114,11 @@
         </div>
       </div>
 
-      <div v-else-if="refundReview?.linked_refund_id" class="rounded-md border border-dashed bg-background/70 p-3 text-xs text-muted-foreground">
+      <div v-else-if="refundReview?.linked_refund_id" class="rounded-md border border-dashed bg-background/70 p-3 text-[14px] text-muted-foreground">
         <span class="font-bold text-foreground">待处理退款：</span>#{{ refundReview.linked_refund_id }}。支付渠道退款仍需在后续步骤中单独确认执行。
       </div>
 
-      <div v-if="refundReview && !canDecideRefundReview" class="rounded-md border border-dashed p-3 text-xs text-muted-foreground">
+      <div v-if="refundReview && !canDecideRefundReview" class="rounded-md border border-dashed p-3 text-[14px] text-muted-foreground">
         <span class="font-bold text-foreground">审批说明：</span>{{ refundReview.decision_notes || '尚未填写' }}
       </div>
     </div>
@@ -232,7 +232,7 @@ watch(
 .field-label {
   display: block;
   color: hsl(var(--muted-foreground) / 0.7);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -254,7 +254,7 @@ watch(
   align-items: center;
   border-radius: 999px;
   padding: 0.25rem 0.55rem;
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }

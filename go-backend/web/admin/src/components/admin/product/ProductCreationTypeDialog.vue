@@ -16,7 +16,7 @@
           <RadioGroupItem class="mt-0.5" :value="option.value" />
           <span class="min-w-0">
             <span class="block text-sm font-semibold text-foreground">{{ option.title }}</span>
-            <span class="mt-1 block text-xs leading-5 text-muted-foreground">{{ option.description }}</span>
+            <span class="mt-1 block text-[14px] leading-5 text-muted-foreground">{{ option.description }}</span>
           </span>
         </label>
       </RadioGroup>

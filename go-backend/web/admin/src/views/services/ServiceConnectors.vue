@@ -2,7 +2,7 @@
   <div class="space-y-4">
     <AdminPageHeader
       title="服务中心 / 连接器配置"
-      description="网页登录授权并自动绑定 Cloudflare、Hostinger 资源；发现和同步只读，不直接执行发布或 DNS 写入。"
+      description="连接服务商账号并保存加密凭据。授权不会自动绑定服务器、项目或域名；各功能按自身接口使用已连接账号。"
     >
       <template #actions>
         <OpsEnvironmentSelect
@@ -21,7 +21,7 @@
           v-if="canEdit"
           variant="outline"
           :disabled="Boolean(oauthProvider) || !environmentFilter"
-          title="选择具体环境后，网页登录并自动绑定 Cloudflare 账号与已有域名"
+          title="授权 Cloudflare 账号；不会自动绑定域名"
           @click="startOAuth('cloudflare')"
         >
           <LoaderCircle v-if="oauthProvider === 'cloudflare'" class="size-4 animate-spin" />
@@ -32,22 +32,12 @@
           v-if="canEdit"
           variant="outline"
           :disabled="Boolean(oauthProvider) || !environmentFilter"
-          title="选择具体环境后，网页登录并自动绑定 Hostinger 服务器与 Docker 项目"
+          title="授权 Hostinger 账号；不会自动绑定服务器或项目"
           @click="startOAuth('hostinger')"
         >
           <LoaderCircle v-if="oauthProvider === 'hostinger'" class="size-4 animate-spin" />
           <Server v-else class="size-4" />
           连接 Hostinger
-        </Button>
-        <Button
-          v-if="canEdit"
-          :disabled="Boolean(oauthProvider) || !environmentFilter"
-          title="选择具体环境后，依次网页登录 Hostinger 和 Cloudflare，并自动绑定服务器、项目与域名"
-          @click="connectAll"
-        >
-          <LoaderCircle v-if="oauthProvider === 'all'" class="size-4 animate-spin" />
-          <Link2 v-else class="size-4" />
-          一键连接全部
         </Button>
         <Button v-if="canEdit" @click="openCreate">
           <Plus class="size-4" />
@@ -74,44 +64,44 @@
         </TableHeader>
         <TableBody>
           <TableEmpty v-if="connectors.length === 0" :colspan="8">
-            <div class="py-8 text-center text-xs text-muted-foreground">还没有登记连接器</div>
+            <div class="py-8 text-center text-[14px] text-muted-foreground">还没有登记连接器</div>
           </TableEmpty>
           <TableRow v-for="connector in connectors" :key="connector.id">
             <TableCell>
               <div class="min-w-0">
                 <p class="truncate font-bold">{{ connector.name }}</p>
-                <p class="mt-1 truncate text-[10px] text-muted-foreground" :title="connector.endpoint">
+                <p class="mt-1 truncate text-[14px] text-muted-foreground" :title="connector.endpoint">
                   {{ connector.endpoint || defaultEndpointLabel(connector.provider) }}
                 </p>
               </div>
             </TableCell>
             <TableCell>
-              <p class="text-xs font-bold">{{ providerLabel(connector.provider) }}</p>
-              <p class="mt-1 text-[10px] text-muted-foreground">{{ environmentLabel(connector.environment) }}</p>
+              <p class="text-[14px] font-bold">{{ providerLabel(connector.provider) }}</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">{{ environmentLabel(connector.environment) }}</p>
             </TableCell>
-            <TableCell class="text-xs">{{ authTypeLabel(connector.auth_type) }}</TableCell>
+            <TableCell class="text-[14px]">{{ authTypeLabel(connector.auth_type) }}</TableCell>
             <TableCell>
               <AdminStatusBadge :tone="connector.credential_configured ? 'green' : 'amber'">
                 {{ connector.credential_configured ? '已配置' : '未配置' }}
               </AdminStatusBadge>
-              <p v-if="connector.credential_fields?.length" class="mt-1 text-[10px] text-muted-foreground">
+              <p v-if="connector.credential_fields?.length" class="mt-1 text-[14px] text-muted-foreground">
                 {{ connector.credential_fields.join(', ') }}
               </p>
-              <p v-else-if="connector.credential_ref" class="mt-1 truncate text-[10px] text-muted-foreground">
+              <p v-else-if="connector.credential_ref" class="mt-1 truncate text-[14px] text-muted-foreground">
                 {{ connector.credential_ref }}
               </p>
             </TableCell>
-            <TableCell class="max-w-44 truncate text-xs" :title="connector.scopes">
+            <TableCell class="max-w-44 truncate text-[14px]" :title="connector.scopes">
               {{ connector.scopes || '-' }}
             </TableCell>
             <TableCell>
               <AdminStatusBadge :tone="testTone(connector.last_test_status)">
                 {{ testLabel(connector.last_test_status) }}
               </AdminStatusBadge>
-              <p v-if="connector.last_tested_at" class="mt-1 text-[10px] text-muted-foreground">
+              <p v-if="connector.last_tested_at" class="mt-1 text-[14px] text-muted-foreground">
                 {{ formatDate(connector.last_tested_at) }}
               </p>
-              <p v-if="connector.last_error" class="mt-1 max-w-36 truncate text-[10px] text-rose-600" :title="connector.last_error">
+              <p v-if="connector.last_error" class="mt-1 max-w-36 truncate text-[14px] text-rose-600" :title="connector.last_error">
                 {{ connector.last_error }}
               </p>
             </TableCell>
@@ -177,7 +167,7 @@
 import { computed, onMounted, reactive, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { toast } from 'vue-sonner'
-import { Cloud, KeyRound, Link2, LoaderCircle, Pencil, PlugZap, Plus, Power, RefreshCw, Server } from '@lucide/vue'
+import { Cloud, KeyRound, LoaderCircle, Pencil, PlugZap, Plus, Power, RefreshCw, Server } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatusBadge, { type AdminStatusTone } from '@/components/admin/AdminStatusBadge.vue'
 import AdminTablePanel from '@/components/admin/AdminTablePanel.vue'
@@ -362,9 +352,8 @@ const isOpsEnvironment = (value: string | null): value is OpsEnvironment => (
   value === 'production' || value === 'staging' || value === 'test' || value === 'local'
 )
 
-const oauthReturnPath = (environment: OpsEnvironment, nextProvider?: 'cloudflare'): string => {
+const oauthReturnPath = (environment: OpsEnvironment): string => {
   const query = new URLSearchParams({ ops_oauth_environment: environment })
-  if (nextProvider) query.set('ops_oauth_next', nextProvider)
   return `/services/connectors?${query.toString()}`
 }
 
@@ -389,29 +378,11 @@ const startOAuth = async (
   }
 }
 
-const connectAll = async (): Promise<void> => {
-  const environment = environmentFilter.value || 'production'
-  oauthProvider.value = 'all'
-  try {
-    const result = await opsApi.startConnectorOAuth(
-      'hostinger',
-      undefined,
-      oauthReturnPath(environment, 'cloudflare'),
-      environment,
-    )
-    window.location.assign(result.authorization_url)
-  } catch (error: any) {
-    toast.error(error?.response?.data?.message || error?.response?.data?.error || '一键网页登录授权启动失败')
-    oauthProvider.value = ''
-  }
-}
-
 const handleOAuthReturn = async (): Promise<void> => {
   const query = new URLSearchParams(window.location.search)
   const status = query.get('ops_oauth_status')
   if (!status) return
   const message = query.get('ops_oauth_message') || (status === 'connected' ? '网页登录授权成功' : '网页登录授权失败')
-  const nextProvider = query.get('ops_oauth_next')
   const oauthEnvironment = query.get('ops_oauth_environment')
   if (isOpsEnvironment(oauthEnvironment)) {
     environmentFilter.value = oauthEnvironment
@@ -419,11 +390,7 @@ const handleOAuthReturn = async (): Promise<void> => {
   const connected = status === 'connected' || status === 'connected_with_warnings'
   if (connected) {
     const provider = query.get('ops_oauth_provider') === 'hostinger' ? 'Hostinger' : 'Cloudflare'
-    const vps = query.get('ops_oauth_bound_vps') || '0'
-    const projects = query.get('ops_oauth_bound_projects') || '0'
-    const domains = query.get('ops_oauth_bound_domains') || '0'
-    const warnings = query.get('ops_oauth_binding_warnings') || '0'
-    const summary = `${provider} 已连接，自动绑定 ${vps} 台服务器、${projects} 个项目、${domains} 个域名；${warnings} 项绑定或同步需要复核`
+    const summary = `${provider} 账号已连接，资源未自动绑定`
     if (status === 'connected_with_warnings') {
       toast.warning(message || summary)
     } else {
@@ -434,10 +401,6 @@ const handleOAuthReturn = async (): Promise<void> => {
   }
   const cleanURL = `${window.location.pathname}${window.location.hash}`
   window.history.replaceState({}, document.title, cleanURL)
-  if (connected && nextProvider === 'cloudflare') {
-    toast.info('Hostinger 已连接，继续授权 Cloudflare')
-    await startOAuth('cloudflare', undefined, isOpsEnvironment(oauthEnvironment) ? oauthEnvironment : environmentFilter.value)
-  }
 }
 
 const optionLabel = (options: Array<{ value: string; label: string }>, value: string): string => (

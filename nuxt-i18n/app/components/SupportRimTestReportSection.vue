@@ -6,17 +6,22 @@
       {{ t('testReportRim.intro') }}
     </p>
 
-    <component
-      :is="testReportBlockRegistrationsById[testDefinition.sectionId].component"
-      v-for="testDefinition in rimTestReportTestDefinitions"
-      :key="testDefinition.id"
-      :use-page-anchor="true"
-      :heading-tag="headingTag === 'h1' ? 'h2' : 'h4'"
+    <TestReportTabbedTestSelection
+      :tests="rimTestReportTestDefinitions"
+      message-namespace="testReportRim"
     >
-      <template #header-actions>
-        <TestReportDialogTriggerButton :test-id="testDefinition.sectionId" />
+      <template #default="{ test }">
+        <component
+          :is="testReportBlockRegistrationsById[test.sectionId].component"
+          :heading-tag="headingTag === 'h1' ? 'h2' : 'h4'"
+          use-page-anchor
+        >
+          <template #header-actions>
+            <TestReportDialogTriggerButton :test-id="test.sectionId" />
+          </template>
+        </component>
       </template>
-    </component>
+    </TestReportTabbedTestSelection>
 
     <div class="support-rim-test-report__disclaimer mt-6 rounded-lg px-4 py-3 text-sm leading-relaxed">
       <component :is="headingTag === 'h1' ? 'h2' : 'h4'" class="support-rim-test-report__disclaimer-label mb-3 font-semibold">
@@ -33,6 +38,7 @@ import { watch } from 'vue'
 import { useI18n } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 import TestReportDialogTriggerButton from '~/components/technology/test-reports/TestReportDialogTriggerButton.vue'
+import TestReportTabbedTestSelection from '~/components/technology/test-reports/TestReportTabbedTestSelection.vue'
 import { testReportBlockRegistrationsById } from '~/utils/testReportBlockComponentRegistry'
 import { rimTestReportTestDefinitions } from '~/data/rimTestReportTestDefinitionsAndMediaConfiguration'
 

@@ -33,6 +33,7 @@ interface CompanyAboutSectionRegressionMessages {
   title: string
   seo: { title: string; description: string; imageAlt: string; videoName?: string }
   lacingPhotoWall?: { title: string }
+  staticDrillingIllustrations?: { openInteractivePreview: string }
 }
 
 const companyAboutSectionMessageNamespaces = {
@@ -221,6 +222,13 @@ for (const locale of ['en', 'zh_cn', 'fr']) {
       assert.ok(actions.some(element => element.tagName === 'button'))
       assert.ok(elements.some(element => element.tagName === 'a'
         && readCompanyAboutServerRenderedAttribute(element, 'href') === `${localePrefix}/tools/spoke-lacing-topology-simulator`))
+      const lacingPreviewTrigger = elements.find(element => element.tagName === 'button'
+        && readCompanyAboutServerRenderedAttribute(element, 'aria-haspopup') === 'dialog'
+        && readCompanyAboutServerRenderedText(element).trim() === messages.staticDrillingIllustrations?.openInteractivePreview)
+      assert.ok(lacingPreviewTrigger, 'The localized interactive topology trigger is server rendered')
+      assert.equal(readCompanyAboutServerRenderedAttribute(lacingPreviewTrigger, 'aria-expanded'), 'false')
+      assert.ok(!elements.some(element => readCompanyAboutServerRenderedAttribute(element, 'id').startsWith('hole-pattern-lacing-topology-preview-')),
+        'The dialog body mounts only after the visitor opens it')
     }
     console.log(`PASS ${routePath}: visible heading, localized metadata and section-specific JSON-LD`)
   }

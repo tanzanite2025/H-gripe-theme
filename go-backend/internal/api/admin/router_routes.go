@@ -189,13 +189,11 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	yanwenTrackingAlertHandler := NewYanwenTrackingAlertHandler(services.YanwenTrackingAlerts)
 	yanwenKoreaPersonalCustomsClearanceCodeHandler := NewYanwenKoreaPersonalCustomsClearanceCodeHandler(services.YanwenKoreaPCCCVerification)
 	yanwenUnitedStatesAddressVerificationHandler := NewYanwenUnitedStatesAddressVerificationHandler(services.YanwenUSAddressVerification)
-	opsDomainBindingHandler := NewOpsDomainBindingHandler(
-		services.OpsDomainBinding,
-		services.OpsDomainDiff,
-		services.OpsDomainPreview,
-		services.OpsDomainSync,
+	liveDomainConfigurationReader := service.NewLiveDomainConfigurationReader(
+		services.OpsConnector,
+		service.NewReadOnlyServerCaddyRouteReaderFromEnvironment(),
 	)
-	opsDomainBindingHandler.ConfigureAuditService(services.Audit)
+	opsLiveDomainConfigurationHandler := NewOpsLiveDomainConfigurationHandler(liveDomainConfigurationReader)
 	opsConnectorHandler := NewOpsConnectorHandler(services.OpsConnector)
 	opsConnectorHandler.ConfigureAuditService(services.Audit)
 	opsConnectorHandler.ConfigureOAuthService(services.OpsConnectorOAuth)
@@ -206,21 +204,20 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	)
 	serviceCenterHandler.ConfigureOpsOverviewService(services.OpsOverview)
 	serviceCenterHandler.ConfigureOpsNetworkSummaryService(services.OpsNetworkSummary)
+	serviceCenterHandler.ConfigureGitHubRepositoryBindingService(services.OpsGitHubRepositoryBinding)
 	serviceCenterHandler.ConfigureCloudflareCacheRulesService(
 		service.NewCloudflareCacheRulesService(services.OpsConnector),
 	)
+	serviceCenterHandler.ConfigureLiveDomainConfigurationReader(liveDomainConfigurationReader)
 	serviceCenterHandler.ConfigureAuditService(services.Audit)
 	siteQualityHandler := NewSiteQualityHandler(services.LighthouseRunner, services.SiteQualityEngine)
 	siteQualityHandler.ConfigureAuditService(services.Audit)
-	opsVPSBindingHandler := NewOpsVPSBindingHandler(services.OpsVPSBinding)
-	opsVPSBindingHandler.ConfigureAuditService(services.Audit)
-	opsVPSBindingHandler.ConfigureSyncService(services.OpsHostingerSync)
+	opsLiveProductionVPSConfigurationHandler := NewOpsLiveProductionVPSConfigurationHandler(
+		service.NewLiveProductionVPSConfigurationReader(services.OpsConnector),
+	)
 	opsProjectBindingHandler := NewOpsProjectBindingHandler(services.OpsProjectBinding)
 	opsProjectBindingHandler.ConfigureAuditService(services.Audit)
 	opsProjectBindingHandler.ConfigureSyncService(services.OpsHostingerSync)
-	opsDeploymentPreflightHandler := NewOpsDeploymentPreflightHandler(services.OpsDeploymentPreflight)
-	opsDeploymentWorkflowHandler := NewOpsDeploymentWorkflowHandler(services.OpsDeploymentWorkflow)
-	opsDeploymentWorkflowHandler.ConfigureAuditService(services.Audit)
 	opsOverviewHandler := NewOpsOverviewHandler(services.OpsOverview)
 	opsNetworkSummaryHandler := NewOpsNetworkSummaryHandler(services.OpsNetworkSummary)
 	outboxReconciliationHandler := NewOutboxReconciliationHandler(services.Outbox)
@@ -372,11 +369,9 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		opsOverviewHandler,
 		opsNetworkSummaryHandler,
 		outboxReconciliationHandler,
-		opsDeploymentPreflightHandler,
-		opsDeploymentWorkflowHandler,
-		opsDomainBindingHandler,
+		opsLiveDomainConfigurationHandler,
 		opsConnectorHandler,
-		opsVPSBindingHandler,
+		opsLiveProductionVPSConfigurationHandler,
 		opsProjectBindingHandler,
 		auditHandler,
 	)

@@ -5,10 +5,25 @@ function taskActionButton(container, label, action, style = 'secondary') {
   button.addEventListener('click', async () => {button.disabled = true; try {await action();await refreshMaintenanceTasks();} catch (error) {showMessage(error.message,true);} finally {button.disabled=false;}});
   container.append(button);
 }
+const backupTaskRecordDisplayLimit = 5;
+let showAllBackupTaskRecords = false;
+function backupTaskRecordCanBeDeleted(task) {
+  return ['ready_to_download','generated_with_gaps','uploaded','failed','interrupted','expired','module_package_integrity_verified','module_isolated_restore_verified','module_restore_conflicts_found','module_chat_candidate_rehearsal_verified','completed'].includes(task.state)
+    && !task.recovery_journal && !task.reconciliation && !task.stage_database && !task.selected_module_disposable_stage && !task.product_catalog_preview_binding
+    && !(task.product_catalog_stopped_handoff_preparation && task.product_catalog_stopped_handoff_preparation.phase !== 'cancelled')
+    && !(task.product_view_stopped_drain && task.product_view_stopped_drain.phase !== 'candidate_rebuilt');
+}
+async function deleteBackupTaskRecord(task) {
+  const confirmed = window.confirm(`确定删除 ${task.id} 的备份记录吗？服务器工作副本和备份文件会一并永久删除，电脑中已经下载的文件不受影响。`);
+  if (!confirmed) return;
+  await maintenanceRequest(`/api/tasks/${task.id}`, {method:'DELETE'});
+  showMessage('备份记录已删除；电脑中已经下载的文件不受影响。');
+}
 function renderBackupTasks(tasks) {
   const container = getMaintenanceConsoleElement('tasks'); container.replaceChildren();
   if (!tasks.length) {container.textContent='还没有本地备份或上传记录。';return;}
-  for (const task of tasks) {
+  const visibleTasks = showAllBackupTaskRecords ? tasks : tasks.slice(0, backupTaskRecordDisplayLimit);
+  for (const task of visibleTasks) {
     const article = document.createElement('article'); const title = document.createElement('strong');
     const stoppedDrain=task.product_view_stopped_drain;
     const unresolvedStoppedDrain=Boolean(stoppedDrain&&stoppedDrain.phase!=='candidate_rebuilt');
@@ -93,7 +108,16 @@ function renderBackupTasks(tasks) {
     }
     if (hasPermission('restore') && task.recovery_journal && !stoppedSwitch && !['completed','rolled_back','running','resuming','releasing_rollback'].includes(task.state)) taskActionButton(article,'成对回退',()=>confirmAndRollBackWholeStorefrontDatabaseAndMedia(task),'danger');
     if (hasPermission('restore') && !orderRestore && !chatRestore && !profileRestore && !mediaRestore && !configurationRestore && targetStatus.application_fenced && !task.recovery_journal && !['running','queued'].includes(task.state) && !unresolvedStoppedDrain && !unresolvedStoppedHandoff) taskActionButton(article,stoppedDrain?'解除已重建预览的维护隔离':'解除未改数据的维护隔离',async()=>{await postMaintenanceRequest(`/api/tasks/${task.id}/release`);showMessage('已解除未发生切换的维护隔离。');});
+    if (hasPermission('delete') && !targetStatus.application_fenced && backupTaskRecordCanBeDeleted(task)) taskActionButton(article,'删除记录',()=>deleteBackupTaskRecord(task),'danger');
     container.append(article);
+  }
+  if (tasks.length > backupTaskRecordDisplayLimit) {
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'secondary task-history-toggle';
+    toggle.textContent = showAllBackupTaskRecords ? '收起记录' : `显示全部记录（${tasks.length} 条）`;
+    toggle.addEventListener('click', () => { showAllBackupTaskRecords = !showAllBackupTaskRecords; renderBackupTasks(tasks); });
+    container.append(toggle);
   }
 }
 function showOverwritePreview(task) {

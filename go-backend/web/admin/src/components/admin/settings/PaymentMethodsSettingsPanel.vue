@@ -9,7 +9,7 @@
     <div class="min-h-0 flex-1 overflow-auto">
       <section class="max-w-none space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs text-muted-foreground">
+          <div class="text-[14px] text-muted-foreground">
             {{ t('payment.paymentMethodsHelp') }}
           </div>
           <div class="flex items-center gap-2">
@@ -24,7 +24,7 @@
           </div>
         </div>
 
-        <div class="flex gap-2 border-l-2 border-primary/40 px-3 py-2 text-xs text-muted-foreground">
+        <div class="flex gap-2 border-l-2 border-primary/40 px-3 py-2 text-[14px] text-muted-foreground">
           <Info class="mt-0.5 size-4 shrink-0 text-primary" />
           <p>
             {{ t('payment.paymentMethodCurrencyHelp') }}
@@ -32,7 +32,7 @@
         </div>
 
         <div class="overflow-hidden rounded-lg border">
-          <div v-if="loading" class="flex h-32 items-center justify-center text-xs text-muted-foreground">
+          <div v-if="loading" class="flex h-32 items-center justify-center text-[14px] text-muted-foreground">
             <LoaderCircle class="mr-2 size-4 animate-spin" />
             {{ t('payment.loadingPaymentMethods') }}
           </div>
@@ -48,7 +48,7 @@
             </TableHeader>
             <TableBody>
               <TableRow v-if="paymentMethods.length === 0">
-                <TableCell :colspan="canEdit ? 4 : 3" class="h-28 text-center text-xs text-muted-foreground">
+                <TableCell :colspan="canEdit ? 4 : 3" class="h-28 text-center text-[14px] text-muted-foreground">
                   {{ t('payment.noPaymentMethods') }}
                 </TableCell>
               </TableRow>
@@ -61,10 +61,10 @@
                 <TableCell>
                   <div class="min-w-0">
                     <div class="truncate text-sm font-bold text-foreground">{{ method.name }}</div>
-                    <div class="mt-0.5 font-mono text-[11px] text-muted-foreground">{{ method.code }}</div>
+                    <div class="mt-0.5 font-mono text-[14px] text-muted-foreground">{{ method.code }}</div>
                   </div>
                 </TableCell>
-                <TableCell class="hidden text-right font-mono text-xs text-muted-foreground md:table-cell">
+                <TableCell class="hidden text-right font-mono text-[14px] text-muted-foreground md:table-cell">
                   {{ method.sort_order ?? 0 }}
                 </TableCell>
                 <TableCell v-if="canEdit" class="text-right">
@@ -137,8 +137,8 @@
 
             <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
               <div>
-                <span class="text-xs font-medium">{{ t('common.enabled') }}</span>
-                <p class="mt-0.5 text-xs text-muted-foreground">{{ t('payment.disabledMethodHelp') }}</p>
+                <span class="text-[14px] font-medium">{{ t('common.enabled') }}</span>
+                <p class="mt-0.5 text-[14px] text-muted-foreground">{{ t('payment.disabledMethodHelp') }}</p>
               </div>
               <Switch v-model="form.enabled" :aria-label="t('payment.paymentMethodEnabled')" />
             </div>

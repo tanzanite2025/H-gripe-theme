@@ -7,9 +7,9 @@
             <Coins class="size-5" />
           </span>
           <div class="min-w-0">
-            <p class="text-[10px] font-black uppercase tracking-[0.18em] text-emerald-700/70">Currency &amp; FX Center</p>
+            <p class="text-[14px] font-black uppercase tracking-[0.18em] text-emerald-700/70">Currency &amp; FX Center</p>
             <h2 class="mt-1 text-xl font-black tracking-tight text-slate-950">后台录入币种与汇率缓存</h2>
-            <p class="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600">
+            <p class="mt-1 max-w-2xl text-[14px] leading-relaxed text-slate-600">
               后台只维护一个商品录入币种；前台地区展示币种来自“市场与本地化语种”TAB，汇率 API 每日同步这些市场目标。
             </p>
           </div>
@@ -17,15 +17,15 @@
 
         <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:justify-end">
           <div class="rounded-2xl border border-emerald-500/15 bg-white/75 px-3 py-2">
-            <p class="text-[9px] font-black uppercase tracking-widest text-slate-500">录入币种</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-slate-500">录入币种</p>
             <p class="mt-1 font-mono text-sm font-black text-slate-950">{{ primaryCurrency }}</p>
           </div>
           <div class="rounded-2xl border border-emerald-500/15 bg-white/75 px-3 py-2">
-            <p class="text-[9px] font-black uppercase tracking-widest text-slate-500">市场目标</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-slate-500">市场目标</p>
             <p class="mt-1 text-sm font-black text-slate-950">{{ rateTargetCurrencies.length }} 个</p>
           </div>
           <div class="rounded-2xl border border-emerald-500/15 bg-white/75 px-3 py-2">
-            <p class="text-[9px] font-black uppercase tracking-widest text-slate-500">缓存状态</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-slate-500">缓存状态</p>
             <p class="mt-1 text-sm font-black text-slate-950">{{ cachedRateCount }}/{{ rateTargetCurrencies.length }}</p>
           </div>
         </div>
@@ -35,9 +35,9 @@
     <section class="uds-card-box space-y-5 p-4 sm:p-5">
       <div class="flex flex-col gap-3 border-b border-dashed border-border/80 pb-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground/60">Live Rate Board</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground/60">Live Rate Board</p>
           <h3 class="mt-1 text-base font-black tracking-tight text-foreground">当前汇率看板</h3>
-          <p class="mt-1 text-xs text-muted-foreground">
+          <p class="mt-1 text-[14px] text-muted-foreground">
             Base 使用后台录入币种 {{ primaryCurrency }}；Quote targets 来自启用市场的展示币种配置。
           </p>
         </div>
@@ -69,7 +69,7 @@
         </div>
       </div>
 
-      <div v-if="loading" class="flex min-h-56 items-center justify-center text-xs text-muted-foreground">
+      <div v-if="loading" class="flex min-h-56 items-center justify-center text-[14px] text-muted-foreground">
         <LoaderCircle class="mr-2 size-4 animate-spin" />
         正在读取币种策略
       </div>
@@ -77,7 +77,7 @@
       <div v-else-if="currencyCards.length === 1" class="rounded-2xl border border-dashed border-border bg-muted/20 px-4 py-10 text-center">
         <Coins class="mx-auto size-8 text-muted-foreground/50" />
         <p class="mt-3 text-sm font-black text-foreground">暂无市场展示币种目标</p>
-        <p class="mt-1 text-xs text-muted-foreground">请在“设置 / 市场与本地化语种”TAB 为启用市场配置默认展示币种和展示币种。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">请在“设置 / 市场与本地化语种”TAB 为启用市场配置默认展示币种和展示币种。</p>
       </div>
 
       <div v-else class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
@@ -101,32 +101,32 @@
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
                 <h4 class="truncate text-sm font-black text-foreground">{{ currency.name }}</h4>
-                <span class="font-mono text-xs font-black text-muted-foreground">({{ currency.code }})</span>
+                <span class="font-mono text-[14px] font-black text-muted-foreground">({{ currency.code }})</span>
               </div>
-              <p class="mt-1 text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
                 精度：{{ currency.minor_units }} 位小数
               </p>
             </div>
           </div>
 
           <div class="mt-auto pt-8">
-            <p class="text-[10px] font-black uppercase tracking-[0.16em] text-muted-foreground/65">
+            <p class="text-[14px] font-black uppercase tracking-[0.16em] text-muted-foreground/65">
               {{ currency.isBase ? '后台录入币种' : '当前汇率' }}
             </p>
             <p class="mt-1 font-mono text-3xl font-black tracking-tight text-foreground">
               {{ currency.isBase ? '1.0000' : rateValueLabel(currency.code) }}
             </p>
-            <p class="mt-1 font-mono text-[11px] text-muted-foreground">
+            <p class="mt-1 font-mono text-[14px] text-muted-foreground">
               1 {{ primaryCurrency }} = {{ currency.isBase ? '1.0000' : rateValueLabel(currency.code) }} {{ currency.code }}
             </p>
           </div>
 
           <div class="mt-4 flex items-center justify-between gap-2 border-t border-border/60 pt-3">
-            <span class="text-[10px] text-muted-foreground">
+            <span class="text-[14px] text-muted-foreground">
               {{ currency.isBase ? 'Entry currency' : rateFetchedAtLabel(currency.code) }}
             </span>
             <span
-              class="rounded-full border px-2 py-0.5 text-[10px] font-black"
+              class="rounded-full border px-2 py-0.5 text-[14px] font-black"
               :class="currency.isBase ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700' : rateStatusClass(currency.code)"
             >
               {{ currency.isBase ? '录入基准' : rateStatusLabel(currency.code) }}
@@ -135,14 +135,14 @@
         </article>
       </div>
 
-      <div class="flex flex-col gap-2 rounded-2xl border border-sky-500/20 bg-sky-50/70 px-4 py-3 text-xs text-sky-900 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-col gap-2 rounded-2xl border border-sky-500/20 bg-sky-50/70 px-4 py-3 text-[14px] text-sky-900 sm:flex-row sm:items-center sm:justify-between">
         <div class="flex items-start gap-2">
           <Info class="mt-0.5 size-4 shrink-0 text-sky-700" />
           <p class="leading-relaxed">
             汇率 API 由后端代理并写入缓存，前台不会暴露第三方地址或 API Key；同步不会修改商品主金额。
           </p>
         </div>
-        <span class="shrink-0 font-mono text-[10px] text-sky-800/70">
+        <span class="shrink-0 font-mono text-[14px] text-sky-800/70">
           {{ latestFetchedAtLabel }}
         </span>
       </div>
@@ -151,9 +151,9 @@
     <section class="rounded-2xl border bg-card p-4 sm:p-5">
       <div class="flex flex-col gap-3 border-b border-dashed border-border/80 pb-4 sm:flex-row sm:items-start sm:justify-between">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground/60">Backend Entry Currency</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground/60">Backend Entry Currency</p>
           <h3 class="mt-1 text-base font-black tracking-tight text-foreground">后台默认录入币种</h3>
-          <p class="mt-1 text-xs text-muted-foreground">
+          <p class="mt-1 text-[14px] text-muted-foreground">
             商品、SKU、运费和商业金额统一按这个币种录入；前台展示币种请在市场 TAB 配置。
           </p>
         </div>
@@ -178,7 +178,7 @@
           </Select>
         </AdminFormField>
 
-        <div class="rounded-2xl border border-dashed border-border bg-muted/20 p-4 text-xs leading-relaxed text-muted-foreground">
+        <div class="rounded-2xl border border-dashed border-border bg-muted/20 p-4 text-[14px] leading-relaxed text-muted-foreground">
           <p class="font-black text-foreground">市场展示币种不在这里新增。</p>
           <p class="mt-1">
             当前汇率目标：<span class="font-mono font-black text-foreground">{{ rateTargetLabel }}</span>
@@ -191,15 +191,15 @@
 
       <div class="mt-5 grid gap-3 sm:grid-cols-3">
         <div class="rounded-xl border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Base</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Base</p>
           <p class="mt-1 font-mono text-sm font-black text-foreground">{{ primaryCurrency }}</p>
         </div>
         <div class="rounded-xl border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Market targets</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Market targets</p>
           <p class="mt-1 text-sm font-black text-foreground">{{ rateTargetCurrencies.length }} 个</p>
         </div>
         <div class="rounded-xl border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Refresh policy</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Refresh policy</p>
           <p class="mt-1 text-sm font-black text-foreground">每日自动 / 手动同步</p>
         </div>
       </div>
@@ -216,11 +216,11 @@
             </span>
             <div>
               <p class="text-sm font-black text-foreground">商品录入币种一致性检测</p>
-              <p v-if="auditLoading" class="mt-1 text-xs text-muted-foreground">正在检测商品和 SKU 币种...</p>
-              <p v-else-if="currencyAuditHasMismatch" class="mt-1 text-xs leading-relaxed text-amber-900/80">
+              <p v-if="auditLoading" class="mt-1 text-[14px] text-muted-foreground">正在检测商品和 SKU 币种...</p>
+              <p v-else-if="currencyAuditHasMismatch" class="mt-1 text-[14px] leading-relaxed text-amber-900/80">
                 发现 {{ currencyAudit?.total_mismatch_count || 0 }} 条商品/SKU 币种与当前后台录入币种 {{ auditExpectedCurrency }} 不一致，请人工确认金额后再修正币种。
               </p>
-              <p v-else class="mt-1 text-xs leading-relaxed text-emerald-900/80">
+              <p v-else class="mt-1 text-[14px] leading-relaxed text-emerald-900/80">
                 当前商品和 SKU 币种都与后台录入币种 {{ auditExpectedCurrency }} 一致。
               </p>
             </div>
@@ -232,8 +232,8 @@
         </div>
 
         <div v-if="currencyAuditHasMismatch" class="mt-4 overflow-hidden rounded-xl border border-amber-500/20 bg-white/75">
-          <table class="w-full min-w-[560px] text-left text-xs">
-            <thead class="border-b bg-amber-50 text-[10px] font-black uppercase tracking-widest text-amber-900/70">
+          <table class="w-full min-w-[560px] text-left text-[14px]">
+            <thead class="border-b bg-amber-50 text-[14px] font-black uppercase tracking-widest text-amber-900/70">
               <tr>
                 <th class="px-3 py-2">类型</th>
                 <th class="px-3 py-2">ID</th>

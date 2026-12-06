@@ -32,8 +32,8 @@
           </select>
         </label>
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 px-4 text-xs font-black uppercase tracking-wider">查询</Button>
-          <Button type="button" variant="outline" class="h-9 px-4 text-xs font-black uppercase tracking-wider" @click="resetEmailDeliveryRecordFilters">重置</Button>
+          <Button type="submit" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider">查询</Button>
+          <Button type="button" variant="outline" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider" @click="resetEmailDeliveryRecordFilters">重置</Button>
         </div>
       </form>
     </AdminFilterPanel>
@@ -60,25 +60,25 @@
           >
             <td class="table-cell">
               <span class="status-mark" :class="getEmailDeliveryRecordStatusClass(record.status)">{{ getEmailDeliveryRecordStatusName(record.status) }}</span>
-              <p v-if="record.last_error" class="mt-1 max-w-44 truncate text-[10px] text-rose-600" :title="record.last_error">
+              <p v-if="record.last_error" class="mt-1 max-w-44 truncate text-[14px] text-rose-600" :title="record.last_error">
                 {{ record.last_error }}
               </p>
             </td>
             <td class="table-cell">
               <p class="font-semibold text-foreground">{{ getEmailDeliveryRecordTemplateName(record.template_code) }}</p>
-              <p class="mt-0.5 text-[10px] text-muted-foreground">v{{ record.template_version }} · {{ getEmailDeliveryRecordLocaleName(record.locale) }}</p>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">v{{ record.template_version }} · {{ getEmailDeliveryRecordLocaleName(record.locale) }}</p>
             </td>
-            <td class="table-cell whitespace-nowrap text-xs text-muted-foreground">{{ record.recipient_email }}</td>
+            <td class="table-cell whitespace-nowrap text-[14px] text-muted-foreground">{{ record.recipient_email }}</td>
             <td class="table-cell max-w-[300px]">
               <p class="truncate font-semibold text-foreground" :title="record.subject || ''">{{ record.subject || '-' }}</p>
             </td>
             <td class="table-cell">
-              <span v-if="record.reference_number" class="text-xs font-bold">{{ record.reference_number }}</span>
+              <span v-if="record.reference_number" class="text-[14px] font-bold">{{ record.reference_number }}</span>
               <span v-else class="text-muted-foreground">-</span>
             </td>
-            <td class="table-cell text-xs text-muted-foreground">{{ record.provider_code || '-' }}</td>
-            <td class="table-cell text-xs text-muted-foreground">{{ record.attempt_count || 0 }}</td>
-            <td class="table-cell whitespace-nowrap text-xs text-muted-foreground">{{ formatEmailDeliveryRecordDate(record.last_attempt_at) }}</td>
+            <td class="table-cell text-[14px] text-muted-foreground">{{ record.provider_code || '-' }}</td>
+            <td class="table-cell text-[14px] text-muted-foreground">{{ record.attempt_count || 0 }}</td>
+            <td class="table-cell whitespace-nowrap text-[14px] text-muted-foreground">{{ formatEmailDeliveryRecordDate(record.last_attempt_at) }}</td>
           </tr>
           <tr v-if="!loading && records.length === 0">
             <td colspan="8" class="px-4 py-14 text-center text-sm text-muted-foreground">暂无发送记录</td>
@@ -213,7 +213,7 @@ onMounted(() => {
 .filter-label {
   display: block;
   color: hsl(var(--muted-foreground) / 0.7);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -227,7 +227,7 @@ onMounted(() => {
   background: hsl(var(--muted) / 0.5);
   padding: 0 0.75rem;
   color: hsl(var(--foreground));
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   outline: none;
 }
@@ -235,7 +235,7 @@ onMounted(() => {
 .table-heading {
   padding: 0.75rem 1rem;
   color: hsl(var(--muted-foreground) / 0.7);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -253,7 +253,7 @@ onMounted(() => {
   border-radius: 999px;
   border: 1px solid transparent;
   padding: 0.125rem 0.5rem;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }

@@ -8,7 +8,7 @@
       <h2 id="global-partner-directory-and-location-map-heading" class="text-sm font-semibold tz-text-primary">
         {{ t(hasPublicGlobalPartners ? 'companyGlobalPartners.map.directoryTitle' : 'companyGlobalPartners.map.title') }}
       </h2>
-      <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+      <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
         {{ t('companyGlobalPartners.map.description') }}
       </p>
     </header>
@@ -16,7 +16,7 @@
     <div class="grid lg:grid-cols-[minmax(16rem,0.3fr)_minmax(0,0.7fr)]">
       <div class="flex min-w-0 flex-col border-b tz-border-subtle p-5 sm:p-6 lg:border-b-0 lg:border-r">
         <template v-if="hasPublicGlobalPartners">
-          <h3 class="text-xs font-semibold tz-text-primary">
+          <h3 class="text-[14px] font-semibold tz-text-primary">
             {{ t('companyGlobalPartners.map.directoryHeading') }}
           </h3>
           <ul class="mt-3 max-h-72 space-y-2 overflow-y-auto">
@@ -34,19 +34,19 @@
                 </span>
                 <span class="min-w-0">
                   <span class="block text-sm font-semibold tz-text-primary">{{ partner.name }}</span>
-                  <span class="mt-1 block text-xs tz-text-secondary">{{ partner.cityName }}, {{ partner.countryName }}</span>
-                  <span class="mt-1 block text-xs tz-text-accent">{{ t(globalPartnerTypeTranslationKeys[partner.partnershipChannelId]) }}</span>
+                  <span class="mt-1 block text-[14px] tz-text-secondary">{{ partner.cityName }}, {{ partner.countryName }}</span>
+                  <span class="mt-1 block text-[14px] tz-text-accent">{{ t(globalPartnerTypeTranslationKeys[partner.partnershipChannelId]) }}</span>
                 </span>
               </button>
             </li>
           </ul>
         </template>
         <div v-else>
-          <p class="text-xs font-medium tz-text-accent">{{ t('companyGlobalPartners.map.contactEyebrow') }}</p>
+          <p class="text-[14px] font-medium tz-text-accent">{{ t('companyGlobalPartners.map.contactEyebrow') }}</p>
           <h3 class="mt-3 text-base font-semibold leading-snug tz-text-primary">
             {{ t('companyGlobalPartners.map.contactTitle') }}
           </h3>
-          <p class="mt-3 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-3 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('companyGlobalPartners.map.contactDescription') }}
           </p>
         </div>
@@ -63,13 +63,13 @@
               <Icon name="lucide:map-pin" class="h-4 w-4" />
             </span>
             <span>
-              <span class="block text-xs font-semibold tz-text-primary">{{ t('companyGlobalPartners.map.xiamenLocation') }}</span>
-              <span class="mt-1 block text-xs tz-text-secondary">{{ t('companyGlobalPartners.map.contactTeam') }}</span>
+              <span class="block text-[14px] font-semibold tz-text-primary">{{ t('companyGlobalPartners.map.xiamenLocation') }}</span>
+              <span class="mt-1 block text-[14px] tz-text-secondary">{{ t('companyGlobalPartners.map.contactTeam') }}</span>
             </span>
           </button>
           <NuxtLink
             :to="localePath('/company/contact')"
-            class="premium-button premium-button--active mt-3 w-full justify-center gap-2 text-xs"
+            class="premium-button premium-button--active mt-3 w-full justify-center gap-2 text-[14px]"
           >
             <span>{{ t('companyGlobalPartners.map.contactCta') }}</span>
             <Icon name="lucide:arrow-right" class="h-4 w-4" aria-hidden="true" />
@@ -78,7 +78,7 @@
       </div>
 
       <div class="flex min-w-0 flex-col tz-surface-muted p-4 sm:p-6">
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs tz-text-secondary">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] tz-text-secondary">
           <span>{{ t('companyGlobalPartners.map.locationHeading') }}</span>
           <div class="flex flex-wrap items-center gap-4">
             <span class="inline-flex items-center gap-1.5">
@@ -134,7 +134,7 @@
           </button>
         </div>
 
-        <div class="border-t tz-border-subtle pt-3 text-xs leading-relaxed" aria-live="polite" aria-atomic="true">
+        <div class="border-t tz-border-subtle pt-3 text-[14px] leading-relaxed" aria-live="polite" aria-atomic="true">
           <template v-if="selectedGlobalPartner">
             <p class="font-semibold tz-text-primary">{{ selectedGlobalPartner.name }}</p>
             <p class="mt-1 tz-text-secondary">{{ selectedGlobalPartner.cityName }}, {{ selectedGlobalPartner.countryName }} · {{ t(globalPartnerTypeTranslationKeys[selectedGlobalPartner.partnershipChannelId]) }}</p>
@@ -151,7 +151,7 @@
       </div>
     </div>
 
-    <p class="border-t tz-border-subtle px-5 py-3 text-xs leading-relaxed tz-text-secondary sm:px-6">
+    <p class="border-t tz-border-subtle px-5 py-3 text-[14px] leading-relaxed tz-text-secondary sm:px-6">
       {{ t('companyGlobalPartners.confidentiality') }}
     </p>
   </section>

@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "关于我们",
+      "aboutPage": "公司介绍",
       "ourStory": "我们的故事",
       "globalPartners": "全球合作伙伴",
       "oemOdm": "代工与设计制造服务",
@@ -1111,7 +1112,7 @@
       },
       "axleTypes": {
         "quickRelease": "快拆",
-        "thruAxle": "筒轴",
+        "thruAxle": "桶轴",
         "boltOn": "螺栓固定",
         "other": "其他"
       },
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "工具",
+    "overviewLabel": "工具总览",
     "eyebrow": "自行车零部件选型",
     "description": "搜索、筛选和比较零部件规格。每个工具均保留理解结果所需的说明。",
     "openTool": "打开工具",
@@ -2066,6 +2068,9 @@
     "eyebrow": "轮组选型指南",
     "question": {
       "back": "返回"
+    },
+    "axleQuestion": {
+      "unknown": "我不知道"
     },
     "questionPagination": {
       "label": "问题卡片",

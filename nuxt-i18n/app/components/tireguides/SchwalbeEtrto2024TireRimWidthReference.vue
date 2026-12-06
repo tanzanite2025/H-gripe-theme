@@ -108,7 +108,7 @@ const schwalbeReferenceTableColumnRows = [
 
 .schwalbe-width-reference__source {
   color: var(--tz-text-muted);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .schwalbe-width-reference__notice {
@@ -140,7 +140,7 @@ const schwalbeReferenceTableColumnRows = [
 .schwalbe-width-reference__table-heading {
   padding: 0.75rem 1rem;
   color: var(--tz-text-muted);
-  font-size: 0.8rem;
+  font-size: 14px;
   text-align: left;
 }
 
@@ -167,7 +167,7 @@ const schwalbeReferenceTableColumnRows = [
 .schwalbe-width-reference__table thead {
   background: var(--tz-form-panel-surface);
   color: var(--tz-text-primary);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .schwalbe-width-reference__table tbody th {
@@ -204,7 +204,7 @@ const schwalbeReferenceTableColumnRows = [
 .schwalbe-width-reference__manufacturer-note {
   margin-top: 0.75rem;
   color: var(--tz-text-muted);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .schwalbe-width-reference__image-title {
@@ -227,7 +227,7 @@ const schwalbeReferenceTableColumnRows = [
 .schwalbe-width-reference__figure figcaption {
   padding: 0.65rem 1rem;
   color: var(--tz-text-muted);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 @media (max-width: 640px) {

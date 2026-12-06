@@ -45,6 +45,12 @@ func (s *ProductService) buildSpokeRepairKitModels(categoryID *uint, keys []stri
 		}
 		return nil, nil
 	}
+	if !category.IsEnabled {
+		return nil, fmt.Errorf("%w: the spoke-repair-kits system category must be enabled", ErrProductCategoryInvalid)
+	}
+	if err := s.validateEnabledSystemProductCategoryPath(*category); err != nil {
+		return nil, err
+	}
 	seen := make(map[string]struct{}, len(keys))
 	models := make([]product.SpokeRepairKitModel, 0, len(keys))
 	for index, rawKey := range keys {

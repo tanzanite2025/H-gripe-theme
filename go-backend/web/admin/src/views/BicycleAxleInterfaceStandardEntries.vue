@@ -39,11 +39,11 @@
           </Select>
         </AdminFormField>
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 px-4 text-xs font-bold">
+          <Button type="submit" class="h-9 px-4 text-[14px] font-bold">
             <Search class="size-3.5" />
             {{ t('fitmentCatalog.search') }}
           </Button>
-          <Button type="button" variant="outline" class="h-9 px-3 text-xs" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 px-3 text-[14px]" @click="resetFilters">
             <RotateCcw class="size-3.5" />
             {{ t('fitmentCatalog.reset') }}
           </Button>
@@ -67,7 +67,7 @@
         </TableHeader>
         <TableBody>
           <TableEmpty v-if="standards.length === 0" :colspan="8">
-            <div class="flex items-center justify-center gap-2 text-xs text-muted-foreground">
+            <div class="flex items-center justify-center gap-2 text-[14px] text-muted-foreground">
               <Database class="size-4" />
               {{ t('fitmentCatalog.axleStandards.empty') }}
             </div>
@@ -75,28 +75,28 @@
           <TableRow v-for="standard in standards" :key="standard.id">
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate text-xs font-bold">{{ standard.display_name }}</p>
-                <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">{{ standard.standard_code }}</p>
+                <p class="truncate text-[14px] font-bold">{{ standard.display_name }}</p>
+                <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ standard.standard_code }}</p>
               </div>
             </TableCell>
             <TableCell>{{ t(`fitmentCatalog.axleStandards.positionOptions.${standard.position}`) }}</TableCell>
             <TableCell>
-              <div class="text-xs">{{ t(`fitmentCatalog.axleStandards.axleTypes.${standard.axle_type}`) }}</div>
-              <div class="text-[10px] text-muted-foreground">
+              <div class="text-[14px]">{{ t(`fitmentCatalog.axleStandards.axleTypes.${standard.axle_type}`) }}</div>
+              <div class="text-[14px] text-muted-foreground">
                 {{ standard.dropout_interface_diameter_mm === null ? '—' : `${standard.dropout_interface_diameter_mm} mm` }}
                 <span v-if="standard.interface_variant">· {{ standard.interface_variant }}</span>
               </div>
             </TableCell>
-            <TableCell class="font-mono text-xs">{{ standard.hub_over_locknut_dimension_mm }} mm</TableCell>
+            <TableCell class="font-mono text-[14px]">{{ standard.hub_over_locknut_dimension_mm }} mm</TableCell>
             <TableCell>
-              <span class="inline-flex rounded-full px-2 py-1 text-[10px] font-bold" :class="statusClass(standard.lifecycle_status)">
+              <span class="inline-flex rounded-full px-2 py-1 text-[14px] font-bold" :class="statusClass(standard.lifecycle_status)">
                 {{ t(`fitmentCatalog.axleStandards.statuses.${standard.lifecycle_status}`) }}
               </span>
             </TableCell>
-            <TableCell class="text-xs">
+            <TableCell class="text-[14px]">
               {{ verifiedSourceCount(standard) }} / {{ standard.sources.length }}
             </TableCell>
-            <TableCell class="font-mono text-[10px] text-muted-foreground">{{ formatDate(standard.updated_at) }}</TableCell>
+            <TableCell class="font-mono text-[14px] text-muted-foreground">{{ formatDate(standard.updated_at) }}</TableCell>
             <TableCell class="text-right">
               <Button variant="ghost" size="sm" @click="openEdit(standard)">
                 <Pencil class="size-3.5" />
@@ -175,23 +175,23 @@
           <section v-if="form.id" class="space-y-3 border-t pt-4">
             <div class="flex items-center justify-between gap-3">
               <div>
-                <h3 class="text-xs font-bold">{{ t('fitmentCatalog.axleStandards.sourceEvidence') }}</h3>
-                <p v-if="!form.sources.length" class="mt-1 text-[10px] text-muted-foreground">{{ t('fitmentCatalog.axleStandards.addEvidenceFirst') }}</p>
+                <h3 class="text-[14px] font-bold">{{ t('fitmentCatalog.axleStandards.sourceEvidence') }}</h3>
+                <p v-if="!form.sources.length" class="mt-1 text-[14px] text-muted-foreground">{{ t('fitmentCatalog.axleStandards.addEvidenceFirst') }}</p>
               </div>
             </div>
             <div v-for="source in form.sources" :key="source.id" class="space-y-3 border-l-2 pl-3" :class="source.review_status === 'verified' ? 'border-emerald-500' : 'border-muted-foreground/30'">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div class="min-w-0">
-                  <p class="text-xs font-semibold">{{ source.document_title }}</p>
-                  <p class="text-[10px] text-muted-foreground">{{ source.publisher_name }} · {{ t(`fitmentCatalog.axleStandards.reviewStatuses.${source.review_status}`) }}</p>
-                  <a v-if="source.source_url" :href="source.source_url" target="_blank" rel="noreferrer" class="break-all text-[10px] text-primary underline">{{ source.source_url }}</a>
-                  <p v-else class="text-[10px] text-muted-foreground">{{ source.document_identifier }} {{ source.page_reference }}</p>
+                  <p class="text-[14px] font-semibold">{{ source.document_title }}</p>
+                  <p class="text-[14px] text-muted-foreground">{{ source.publisher_name }} · {{ t(`fitmentCatalog.axleStandards.reviewStatuses.${source.review_status}`) }}</p>
+                  <a v-if="source.source_url" :href="source.source_url" target="_blank" rel="noreferrer" class="break-all text-[14px] text-primary underline">{{ source.source_url }}</a>
+                  <p v-else class="text-[14px] text-muted-foreground">{{ source.document_identifier }} {{ source.page_reference }}</p>
                 </div>
-                <span v-if="source.review_status === 'verified'" class="text-[10px] text-emerald-700">{{ source.verified_at ? formatDate(source.verified_at) : '' }}</span>
+                <span v-if="source.review_status === 'verified'" class="text-[14px] text-emerald-700">{{ source.verified_at ? formatDate(source.verified_at) : '' }}</span>
               </div>
               <div v-if="source.review_status === 'submitted'" class="space-y-2 rounded border p-3">
-                <p class="text-[10px] text-muted-foreground">{{ t('fitmentCatalog.axleStandards.descriptions.verifiedFields') }}</p>
-                <label v-for="field in verifiedFieldOptions" :key="field" class="flex items-center gap-2 text-xs">
+                <p class="text-[14px] text-muted-foreground">{{ t('fitmentCatalog.axleStandards.descriptions.verifiedFields') }}</p>
+                <label v-for="field in verifiedFieldOptions" :key="field" class="flex items-center gap-2 text-[14px]">
                   <input v-model="reviewedFieldsBySource[source.id]" type="checkbox" :value="field" :disabled="saving" class="size-4 accent-primary" />
                   {{ t(`fitmentCatalog.axleStandards.requiredFacts.${field}`) }}
                 </label>
@@ -253,7 +253,7 @@
           </section>
 
           <section v-if="form.id && lifecycleTargets.length" class="space-y-3 border-t pt-4">
-            <h3 class="text-xs font-bold">{{ t('fitmentCatalog.axleStandards.lifecycleAction') }}</h3>
+            <h3 class="text-[14px] font-bold">{{ t('fitmentCatalog.axleStandards.lifecycleAction') }}</h3>
             <div class="grid gap-3 md:grid-cols-[minmax(180px,0.5fr)_minmax(0,1fr)_auto] md:items-end">
               <AdminFormField :label="t('fitmentCatalog.statusLabel')">
                 <Select v-model="nextLifecycleStatus" :disabled="saving">
@@ -273,7 +273,7 @@
                 {{ t('fitmentCatalog.axleStandards.lifecycleAction') }}
               </Button>
             </div>
-            <p v-if="nextLifecycleStatus === 'active' && !hasCompleteVerifiedSource(form.sources)" class="text-[10px] text-amber-700">
+            <p v-if="nextLifecycleStatus === 'active' && !hasCompleteVerifiedSource(form.sources)" class="text-[14px] text-amber-700">
               {{ t('fitmentCatalog.axleStandards.sourceRequired') }}
             </p>
           </section>

@@ -102,7 +102,7 @@ defineExpose<ProductDetailExpressCheckoutExposed>({
   border-radius: 0.55rem;
   background: var(--tz-status-danger-bg);
   color: var(--tz-status-danger-text);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.4;
   padding: 0.55rem 0.7rem;
 }

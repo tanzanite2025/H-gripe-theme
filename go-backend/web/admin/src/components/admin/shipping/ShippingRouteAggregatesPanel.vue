@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-black tracking-tighter uppercase">聚合线路</h2>
-        <p class="mt-1 text-xs text-muted-foreground">读取并整理 4PX、燕文等承运商已发布的线路身份和覆盖国家。这里不配置客户运费。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">读取并整理 4PX、燕文等承运商已发布的线路身份和覆盖国家。这里不配置客户运费。</p>
       </div>
       <Button v-if="canCreate" size="sm" @click="emit('create')">
         <Plus class="size-3.5" />
@@ -26,15 +26,15 @@
           <TableEmpty v-if="routeAggregates.length === 0" :colspan="5">
             <div class="flex flex-col items-center text-muted-foreground">
               <Route class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无聚合线路</span>
+              <span class="text-[14px]">暂无聚合线路</span>
             </div>
           </TableEmpty>
           <TableRow v-for="aggregate in routeAggregates" :key="aggregate.id">
             <TableCell>
-              <span class="block text-xs font-bold">{{ aggregate.name || '-' }}</span>
-              <span class="block max-w-80 truncate text-[10px] text-muted-foreground/70">{{ aggregate.description || '暂无说明' }}</span>
+              <span class="block text-[14px] font-bold">{{ aggregate.name || '-' }}</span>
+              <span class="block max-w-80 truncate text-[14px] text-muted-foreground/70">{{ aggregate.description || '暂无说明' }}</span>
             </TableCell>
-            <TableCell class="max-w-[30rem] text-xs">
+            <TableCell class="max-w-[30rem] text-[14px]">
               <div v-if="aggregate.carrier_services?.length" class="flex flex-wrap gap-1">
                 <span v-for="service in aggregate.carrier_services" :key="service.id" class="rounded border px-1.5 py-0.5">
                   {{ carrierServiceLabel(service) }}
@@ -42,7 +42,7 @@
               </div>
               <span v-else class="text-muted-foreground">未选择已发布线路</span>
             </TableCell>
-            <TableCell class="max-w-56 truncate font-mono text-xs text-muted-foreground">{{ countryLabel(aggregate.countries) }}</TableCell>
+            <TableCell class="max-w-56 truncate font-mono text-[14px] text-muted-foreground">{{ countryLabel(aggregate.countries) }}</TableCell>
             <TableCell>
               <AdminStatusBadge :tone="aggregate.enabled ? 'green' : 'gray'">{{ aggregate.enabled ? '启用' : '停用' }}</AdminStatusBadge>
             </TableCell>
@@ -61,7 +61,7 @@
       </Table>
     </AdminTablePanel>
 
-    <div class="rounded-lg border border-blue-500/25 bg-blue-500/5 p-3 text-xs leading-5 text-muted-foreground">
+    <div class="rounded-lg border border-blue-500/25 bg-blue-500/5 p-3 text-[14px] leading-5 text-muted-foreground">
       线路覆盖范围来自承运商发布数据；需要设置买家支付金额时，请到“线路计费模板”配置。两者的数据和职责完全分开。
     </div>
   </TabsContent>

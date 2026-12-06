@@ -13,6 +13,7 @@ import type {
   OpsConnectorTestResult,
   OpsDomain,
   OpsEnvironment,
+  LiveDomainZoneConfiguration,
   OpsNetworkSummary,
   OpsProject,
   OpsVPS,
@@ -40,13 +41,9 @@ export interface ServiceCenterOverview {
   network: OpsNetworkSummary
 }
 
-export interface ServiceCenterCloudflareZone {
-  name: string
-  environment: string
-  connector_id?: number
-  connector_name?: string
-  domain_count: number
-  domains: OpsDomain[]
+export interface ServiceCenterCloudflareConnection extends OpsConnector {
+  reader_supported: boolean
+  read_error?: string
 }
 
 export interface ServiceCenterCloudflare {
@@ -55,12 +52,12 @@ export interface ServiceCenterCloudflare {
   connection_count: number
   active_connection_count: number
   credential_configured_count: number
-  domain_count: number
+  readable_connection_count: number
+  record_count: number
   zone_count: number
   attention_count: number
-  connections: OpsConnector[]
-  domains: OpsDomain[]
-  zones: ServiceCenterCloudflareZone[]
+  connections: ServiceCenterCloudflareConnection[]
+  zones: LiveDomainZoneConfiguration[]
 }
 
 export interface ServiceCenterGitHubRepository {
@@ -77,18 +74,82 @@ export interface ServiceCenterGitHubRepository {
   connector_name: string
 }
 
+export interface GitHubRepositoryFailedJob {
+  name: string
+  conclusion: string
+  failed_steps: string[]
+}
+
+export interface GitHubRepositoryBindingStatus {
+  id: number
+  connector_id: number
+  connector_name: string
+  environment: string
+  repository_full_name: string
+  branch: string
+  repository_url?: string
+  repository_private: boolean
+  repository_archived: boolean
+  repository_description?: string
+  latest_commit?: {
+    sha: string
+    message: string
+    author: string
+    committed_at: string
+    url: string
+  }
+  workflow_run?: {
+    id: number
+    name: string
+    display_title: string
+    event: string
+    status: string
+    conclusion: string
+    branch: string
+    head_sha: string
+    url: string
+    created_at: string
+    updated_at: string
+  }
+  failed_jobs: GitHubRepositoryFailedJob[]
+  read_errors: string[]
+  read_at: string
+}
+
+export interface GitHubRepositoryBindingInput {
+  connector_id: number
+  repository_full_name: string
+  branch?: string
+}
+
+export interface GitHubLocalRepositoryDiffStatus {
+  available: boolean
+  repository_matches: boolean
+  current_branch: string
+  target_branch: string
+  changed_files: Array<{
+    path: string
+    status: string
+  }>
+  diff_preview: string
+  ahead_commits: number
+  behind_commits: number
+  can_push: boolean
+  push_disabled_reason?: string
+}
+
 export interface ServiceCenterGitHub {
   environment: string
+  runtime_environment: string
   generated_at: string
   connection_count: number
   active_connection_count: number
   credential_configured_count: number
-  project_count: number
   repository_count: number
   attention_count: number
   connections: OpsConnector[]
-  projects: OpsProject[]
   repositories: ServiceCenterGitHubRepository[]
+  repository_bindings: GitHubRepositoryBindingStatus[]
   repository_read_errors: string[]
 }
 
@@ -146,10 +207,10 @@ const readCloudflarePayload = (response: unknown, endpoint: string): ServiceCent
   const payload = readObjectPayload(response, endpoint)
   requireApiStringField(payload, 'generated_at', endpoint)
   requireApiNumberField(payload, 'connection_count', endpoint)
-  requireApiNumberField(payload, 'domain_count', endpoint)
   requireApiNumberField(payload, 'zone_count', endpoint)
+  requireApiNumberField(payload, 'record_count', endpoint)
+  requireApiNumberField(payload, 'readable_connection_count', endpoint)
   requireApiArrayField(payload, 'connections', endpoint)
-  requireApiArrayField(payload, 'domains', endpoint)
   requireApiArrayField(payload, 'zones', endpoint)
   return payload as ServiceCenterCloudflare
 }
@@ -157,18 +218,35 @@ const readCloudflarePayload = (response: unknown, endpoint: string): ServiceCent
 const readGitHubPayload = (response: unknown, endpoint: string): ServiceCenterGitHub => {
   const payload = readObjectPayload(response, endpoint)
   requireApiStringField(payload, 'environment', endpoint)
+  requireApiStringField(payload, 'runtime_environment', endpoint)
   requireApiStringField(payload, 'generated_at', endpoint)
   requireApiNumberField(payload, 'connection_count', endpoint)
   requireApiNumberField(payload, 'active_connection_count', endpoint)
   requireApiNumberField(payload, 'credential_configured_count', endpoint)
-  requireApiNumberField(payload, 'project_count', endpoint)
   requireApiNumberField(payload, 'repository_count', endpoint)
   requireApiNumberField(payload, 'attention_count', endpoint)
   requireApiArrayField(payload, 'connections', endpoint)
-  requireApiArrayField(payload, 'projects', endpoint)
   requireApiArrayField(payload, 'repositories', endpoint)
+  requireApiArrayField(payload, 'repository_bindings', endpoint)
   requireApiArrayField(payload, 'repository_read_errors', endpoint)
   return payload as ServiceCenterGitHub
+}
+
+const readGitHubLocalRepositoryDiffStatusPayload = (
+  response: unknown,
+  endpoint: string,
+): GitHubLocalRepositoryDiffStatus => {
+  const payload = readObjectPayload(response, endpoint)
+  requireApiBooleanField(payload, 'available', endpoint)
+  requireApiBooleanField(payload, 'repository_matches', endpoint)
+  requireApiStringField(payload, 'current_branch', endpoint)
+  requireApiStringField(payload, 'target_branch', endpoint)
+  requireApiArrayField(payload, 'changed_files', endpoint)
+  requireApiStringField(payload, 'diff_preview', endpoint)
+  requireApiNumberField(payload, 'ahead_commits', endpoint)
+  requireApiNumberField(payload, 'behind_commits', endpoint)
+  requireApiBooleanField(payload, 'can_push', endpoint)
+  return payload as GitHubLocalRepositoryDiffStatus
 }
 
 const readOAuthStartPayload = (response: unknown, endpoint: string): OpsConnectorOAuthStartResult => {
@@ -234,6 +312,27 @@ export default {
     requireApiBooleanField(payload, 'success', endpoint)
     requireApiStringField(payload, 'message', endpoint)
     return payload as OpsConnectorTestResult
+  },
+  async bindGitHubRepository(input: GitHubRepositoryBindingInput) {
+    const endpoint = '/api/admin/services/github/repository-bindings'
+    const payload = readObjectPayload(await axios.post(endpoint, input), endpoint)
+    requireApiNumberField(payload, 'connector_id', endpoint)
+    requireApiStringField(payload, 'repository_full_name', endpoint)
+    return payload
+  },
+  async unbindGitHubRepository(bindingID: number): Promise<void> {
+    await axios.delete(`/api/admin/services/github/repository-bindings/${bindingID}`)
+  },
+  async getLocalGitHubRepositoryDiff(bindingID: number): Promise<GitHubLocalRepositoryDiffStatus> {
+    const endpoint = `/api/admin/services/github/repository-bindings/${bindingID}/local-diff`
+    return readGitHubLocalRepositoryDiffStatusPayload(await axios.get(endpoint), endpoint)
+  },
+  async commitAndPushLocalGitHubRepository(bindingID: number, commitMessage: string): Promise<GitHubLocalRepositoryDiffStatus> {
+    const endpoint = `/api/admin/services/github/repository-bindings/${bindingID}/local-push`
+    return readGitHubLocalRepositoryDiffStatusPayload(
+      await axios.post(endpoint, { commit_message: commitMessage }),
+      endpoint,
+    )
   },
   async startCloudflareOAuth(
     connectorID?: number,

@@ -524,7 +524,7 @@ const compoundCatalogGuides = [
   margin: 0 0 0.25rem;
   color: var(--tz-text-accent);
   font-family: var(--tz-font-ui);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   line-height: 1.35;
@@ -550,7 +550,7 @@ const compoundCatalogGuides = [
 }
 
 .schwalbe-telemetry h4 {
-  font-size: 0.84rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -561,7 +561,7 @@ const compoundCatalogGuides = [
 .schwalbe-telemetry__footer {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -584,7 +584,7 @@ const compoundCatalogGuides = [
   border-radius: 999px;
   padding: 0.25rem 0.55rem;
   font-family: var(--tz-font-ui);
-  font-size: 0.65rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
@@ -627,7 +627,7 @@ const compoundCatalogGuides = [
   color: var(--tz-text-secondary);
   padding: 0.35rem 0.55rem;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 650;
   cursor: pointer;
 }
@@ -693,7 +693,7 @@ const compoundCatalogGuides = [
 }
 
 .schwalbe-telemetry__compound p {
-  font-size: 0.68rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -727,7 +727,7 @@ const compoundCatalogGuides = [
 .schwalbe-telemetry__radial-card p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.65;
 }
 
@@ -762,7 +762,7 @@ const compoundCatalogGuides = [
 .schwalbe-telemetry__catalog-section-heading p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -798,14 +798,14 @@ const compoundCatalogGuides = [
   background: var(--tz-text-primary);
   color: var(--tz-card-surface);
   font-family: var(--tz-font-ui);
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .schwalbe-telemetry__level p {
   margin: 0.25rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.66rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -821,7 +821,7 @@ const compoundCatalogGuides = [
 .schwalbe-telemetry__protection-extra p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.66rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -867,21 +867,21 @@ const compoundCatalogGuides = [
   min-width: 0;
   color: var(--tz-text-primary);
   font-family: var(--tz-font-ui);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.45;
   overflow-wrap: anywhere;
 }
 
 .schwalbe-telemetry__catalog-card h5 {
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .schwalbe-telemetry__catalog-card p {
   margin: 0.25rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -961,14 +961,14 @@ const compoundCatalogGuides = [
 .schwalbe-telemetry__list-title strong {
   color: var(--tz-text-primary);
   font-family: var(--tz-font-ui);
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .schwalbe-telemetry__footer {
   border-top: 1px solid var(--tz-border-subtle);
   padding-top: 0.85rem;
   color: var(--tz-text-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
 }
 
 @media (max-width: 760px) {

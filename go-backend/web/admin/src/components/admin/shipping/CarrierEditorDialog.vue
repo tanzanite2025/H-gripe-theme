@@ -33,8 +33,8 @@
 
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">启用承运商 / ENABLED</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">停用后前台和后台默认不再作为可选物流公司展示。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">启用承运商 / ENABLED</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">停用后前台和后台默认不再作为可选物流公司展示。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用承运商" />
           </div>
@@ -56,7 +56,7 @@
             class="lg:col-span-3"
             description="先按文本/JSON 维护，国家/地区范围由已发布线路和运费模板规则提供。"
           >
- <Textarea v-model="form.service_area" class="min-h-24 font-mono text-xs" placeholder='["US","CA","EU"]'/>
+ <Textarea v-model="form.service_area" class="min-h-24 font-mono text-[14px]" placeholder='["US","CA","EU"]'/>
           </AdminFormField>
         </div>
 

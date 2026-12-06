@@ -133,14 +133,14 @@ const selectPaymentMethod = (method: StorefrontPaymentMethod | '') => {
   justify-content: space-between;
   gap: 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   text-transform: uppercase;
 }
 
 .product-payment-selector__header small {
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 600;
   text-transform: none;
 }
@@ -222,7 +222,7 @@ const selectPaymentMethod = (method: StorefrontPaymentMethod | '') => {
 .product-payment-option__title {
   min-width: 0;
   overflow: hidden;
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.1;
   text-overflow: ellipsis;
@@ -236,7 +236,7 @@ const selectPaymentMethod = (method: StorefrontPaymentMethod | '') => {
   border-radius: 999px;
   background: var(--tz-status-warning-bg);
   color: var(--tz-status-warning-text);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   padding: 0 0.34rem;
@@ -247,7 +247,7 @@ const selectPaymentMethod = (method: StorefrontPaymentMethod | '') => {
   display: -webkit-box;
   overflow: hidden;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.35;
   -webkit-box-orient: vertical;
@@ -264,7 +264,7 @@ const selectPaymentMethod = (method: StorefrontPaymentMethod | '') => {
   flex-basis: 100%;
   margin: 0;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .product-payment-option:focus-visible {

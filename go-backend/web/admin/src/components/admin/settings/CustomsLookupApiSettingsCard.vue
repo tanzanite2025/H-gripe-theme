@@ -6,9 +6,9 @@
           <FileSearch class="size-4" />
         </span>
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Customs Lookup API</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Customs Lookup API</p>
           <h3 class="mt-1 text-sm font-black tracking-tight text-foreground">清关编码查询接口</h3>
-          <p class="mt-1 text-xs text-muted-foreground">官方查询地址已内置，通常无需手动填写；只有切换镜像或服务地址时才需要修改。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">官方查询地址已内置，通常无需手动填写；只有切换镜像或服务地址时才需要修改。</p>
         </div>
       </div>
       <Button v-if="canEdit" type="button" :disabled="effectiveSaving" @click="saveSettings">
@@ -18,7 +18,7 @@
       </Button>
     </div>
 
-    <p v-if="lastSaveMessage" class="mt-3 rounded-lg border px-3 py-2 text-xs font-semibold" :class="lastSaveMessageClass">
+    <p v-if="lastSaveMessage" class="mt-3 rounded-lg border px-3 py-2 text-[14px] font-semibold" :class="lastSaveMessageClass">
       {{ lastSaveMessage }}
     </p>
 
@@ -26,18 +26,18 @@
       <div class="rounded-xl border bg-background/70 p-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">US HTS</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">US HTS</p>
             <p class="mt-1 text-sm font-black text-foreground">美国商品协调关税表</p>
           </div>
-          <span class="rounded-full border px-2.5 py-1 text-[11px] font-black" :class="statusBadgeClass(apiSettings.customs_lookup_us_hts_enabled, apiSettings.customs_lookup_us_hts_endpoint)">
+          <span class="rounded-full border px-2.5 py-1 text-[14px] font-black" :class="statusBadgeClass(apiSettings.customs_lookup_us_hts_enabled, apiSettings.customs_lookup_us_hts_endpoint)">
             {{ statusLabel(apiSettings.customs_lookup_us_hts_enabled, apiSettings.customs_lookup_us_hts_endpoint) }}
           </span>
         </div>
         <div class="mt-4 space-y-4">
           <div class="flex items-center justify-between gap-3 rounded-xl border bg-muted/30 px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold text-foreground">启用 US HTS</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">公开接口默认可用，无 Key 也可以查询。</p>
+              <span class="text-[14px] font-bold text-foreground">启用 US HTS</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">公开接口默认可用，无 Key 也可以查询。</p>
             </div>
             <Switch v-model="usHTSEnabled" :disabled="controlsDisabled" aria-label="启用 US HTS" />
           </div>
@@ -62,18 +62,18 @@
       <div class="rounded-xl border bg-background/70 p-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">UK TRADE TARIFF</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">UK TRADE TARIFF</p>
             <p class="mt-1 text-sm font-black text-foreground">英国商品编码查询</p>
           </div>
-          <span class="rounded-full border px-2.5 py-1 text-[11px] font-black" :class="statusBadgeClass(apiSettings.customs_lookup_uk_trade_tariff_enabled, apiSettings.customs_lookup_uk_trade_tariff_endpoint)">
+          <span class="rounded-full border px-2.5 py-1 text-[14px] font-black" :class="statusBadgeClass(apiSettings.customs_lookup_uk_trade_tariff_enabled, apiSettings.customs_lookup_uk_trade_tariff_endpoint)">
             {{ statusLabel(apiSettings.customs_lookup_uk_trade_tariff_enabled, apiSettings.customs_lookup_uk_trade_tariff_endpoint) }}
           </span>
         </div>
         <div class="mt-4 space-y-4">
           <div class="flex items-center justify-between gap-3 rounded-xl border bg-muted/30 px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold text-foreground">启用 UK Trade Tariff</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">默认根据 8 或 10 位 commodity code 查询。</p>
+              <span class="text-[14px] font-bold text-foreground">启用 UK Trade Tariff</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">默认根据 8 或 10 位 commodity code 查询。</p>
             </div>
             <Switch v-model="ukTradeTariffEnabled" :disabled="controlsDisabled" aria-label="启用 UK Trade Tariff" />
           </div>
@@ -98,7 +98,7 @@
 
     <div class="mt-4 flex items-start gap-3 rounded-xl border border-sky-500/20 bg-sky-500/10 p-3 text-sky-900 dark:text-sky-100">
       <KeyRound class="mt-0.5 size-4 flex-none" />
-      <p class="text-xs leading-relaxed text-sky-800/80 dark:text-sky-100/75">
+      <p class="text-[14px] leading-relaxed text-sky-800/80 dark:text-sky-100/75">
         API Key 只保存在后台私有设置中，由后端代理请求；清关资料中心不会把 Key 下发到前台或浏览器。
       </p>
     </div>

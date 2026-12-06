@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "Tietoa meistä",
+      "aboutPage": "Yritysesittely",
       "ourStory": "Tarinamme",
       "globalPartners": "Kansainväliset kumppanit",
       "oemOdm": "OEM- ja ODM-valmistus",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "Työkalut",
+    "overviewLabel": "Työkalujen yleiskatsaus",
     "eyebrow": "Polkupyörän osien valinta",
     "description": "Hae, suodata ja vertaa osien teknisiä tietoja. Jokainen työkalu sisältää selitykset tulosten ymmärtämiseen.",
     "openTool": "Avaa työkalu",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "En tiedä"
     },
     "support": {
       "title": "Need help choosing?",

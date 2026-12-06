@@ -4,18 +4,18 @@
     <h3 class="mb-2 text-sm font-semibold tz-text-primary">
       {{ title || t('guidesTireRimHelper.title') }}
     </h3>
-    <p class="mb-3 text-xs tz-text-secondary">
+    <p class="mb-3 text-[14px] tz-text-secondary">
       {{ description || t('guidesTireRimHelper.description') }}
     </p>
     <div class="tire-rim-helper__controls mx-auto flex w-full max-w-xl flex-col gap-3 items-stretch sm:flex-row sm:items-end">
       <div v-if="calculationMode === 'tire'" class="w-full min-w-0 sm:flex-1">
-        <label class="block text-left text-xs font-medium tz-text-secondary" for="tire-width-input">
+        <label class="block text-left text-[14px] font-medium tz-text-secondary" for="tire-width-input">
             {{ t('guidesTireRimHelper.tireWidthLabel') }}
         </label>
         <button
           id="tire-width-input"
           type="button"
-          class="tire-rim-helper__picker-trigger mt-1 flex w-full items-center justify-between gap-3 rounded-md px-3 py-0 text-left text-xs outline-none transition-colors focus-visible:ring-2"
+          class="tire-rim-helper__picker-trigger mt-1 flex w-full items-center justify-between gap-3 rounded-md px-3 py-0 text-left text-[14px] outline-none transition-colors focus-visible:ring-2"
           aria-haspopup="dialog"
           :aria-expanded="tireWidthPickerOpen"
           @click="openTireWidthPicker"
@@ -30,13 +30,13 @@
       </div>
 
       <div v-else class="w-full min-w-0 sm:flex-1">
-        <label class="block text-left text-xs font-medium tz-text-secondary" for="rim-inner-width-input">
+        <label class="block text-left text-[14px] font-medium tz-text-secondary" for="rim-inner-width-input">
           {{ t('guidesTireRimHelper.rimInnerWidthLabel') }}
         </label>
         <button
           id="rim-inner-width-input"
           type="button"
-          class="tire-rim-helper__picker-trigger mt-1 flex w-full items-center justify-between gap-3 rounded-md px-3 py-0 text-left text-xs outline-none transition-colors focus-visible:ring-2"
+          class="tire-rim-helper__picker-trigger mt-1 flex w-full items-center justify-between gap-3 rounded-md px-3 py-0 text-left text-[14px] outline-none transition-colors focus-visible:ring-2"
           aria-haspopup="dialog"
           :aria-expanded="rimInnerWidthPickerOpen"
           @click="openRimInnerWidthPicker"
@@ -51,7 +51,7 @@
       </div>
 
       <div class="w-full shrink-0 sm:w-52">
-        <div class="tire-rim-helper__rim-system-label mb-1 text-xs font-medium tz-text-secondary">
+        <div class="tire-rim-helper__rim-system-label mb-1 text-[14px] font-medium tz-text-secondary">
           <span>{{ t('guidesTireRimHelper.rimSystemLabel') }}</span>
           <button
             type="button"
@@ -90,7 +90,7 @@
     <div class="tire-rim-helper__direction-switch mt-2">
       <button
         type="button"
-        class="tire-rim-helper__direction-link text-xs font-medium"
+        class="tire-rim-helper__direction-link text-[14px] font-medium"
         @click="toggleCalculationMode"
       >
         {{ t(calculationMode === 'tire'
@@ -100,18 +100,18 @@
     </div>
 
     <div class="mt-3">
-      <p v-if="calculationMode === 'tire' && tireWidthOutOfRange" class="text-xs tz-text-muted">{{ t('guidesTireRimHelper.outOfRange') }}</p>
-      <p v-else-if="activeRecommendationPending" class="text-xs tz-text-muted">{{ t('guidesTireRimHelper.loading') }}</p>
-      <p v-else-if="calculationMode === 'tire' && tireWidthHasNoPublishedBracket" class="text-xs tz-text-muted">{{ t('guidesTireRimHelper.noPublishedBracket') }}</p>
-      <p v-else-if="activeRecommendationError" role="alert" class="text-xs tz-text-secondary">{{ t('guidesTireRimHelper.requestError') }}</p>
+      <p v-if="calculationMode === 'tire' && tireWidthOutOfRange" class="text-[14px] tz-text-muted">{{ t('guidesTireRimHelper.outOfRange') }}</p>
+      <p v-else-if="activeRecommendationPending" class="text-[14px] tz-text-muted">{{ t('guidesTireRimHelper.loading') }}</p>
+      <p v-else-if="calculationMode === 'tire' && tireWidthHasNoPublishedBracket" class="text-[14px] tz-text-muted">{{ t('guidesTireRimHelper.noPublishedBracket') }}</p>
+      <p v-else-if="activeRecommendationError" role="alert" class="text-[14px] tz-text-secondary">{{ t('guidesTireRimHelper.requestError') }}</p>
       <TireRimLayeredFitmentResults v-else-if="activeSuggestion" :suggestion="activeSuggestion" />
-      <p v-else class="text-xs tz-text-muted">{{ t(calculationMode === 'tire' ? 'guidesTireRimHelper.empty' : 'guidesTireRimHelper.reverseEmpty') }}</p>
+      <p v-else class="text-[14px] tz-text-muted">{{ t(calculationMode === 'tire' ? 'guidesTireRimHelper.empty' : 'guidesTireRimHelper.reverseEmpty') }}</p>
     </div>
 
     <div v-if="!hideSearchButton" class="mt-4 flex justify-center">
       <button
         type="button"
-        class="tire-rim-helper__search inline-flex items-center justify-center rounded-full px-4 py-1.5 text-xs font-semibold shadow-md transition-all"
+        class="tire-rim-helper__search inline-flex items-center justify-center rounded-full px-4 py-1.5 text-[14px] font-semibold shadow-md transition-all"
         @click="tireRimSearchSheetOpen = true"
       >
         {{ t('guidesTireRimHelper.search') }}
@@ -158,7 +158,7 @@
             <h2 id="tire-rim-system-help-title" class="text-base font-semibold tz-text-primary md:text-lg">
               {{ t('guidesTireRimHelper.rimSystemHelpTitle') }}
             </h2>
-            <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+            <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t('guidesTireRimHelper.rimSystemHelpIntro') }}
             </p>
           </div>
@@ -186,7 +186,7 @@
                 decoding="async"
               >
             </div>
-            <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+            <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t('guidesTireRimHelper.rimSystemHelpHookedBody') }}
             </p>
           </article>
@@ -204,7 +204,7 @@
                 decoding="async"
               >
             </div>
-            <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+            <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
               {{ t('guidesTireRimHelper.rimSystemHelpHooklessBody') }}
             </p>
           </article>
@@ -214,20 +214,20 @@
           <h3 class="text-sm font-semibold tz-text-primary">
             {{ t('guidesTireRimHelper.rimSystemHelpUseTitle') }}
           </h3>
-          <p class="mt-1 text-xs leading-relaxed tz-text-secondary">
+          <p class="mt-1 text-[14px] leading-relaxed tz-text-secondary">
             {{ t('guidesTireRimHelper.rimSystemHelpUseBody') }}
           </p>
         </div>
 
-        <p class="mt-3 text-xs leading-relaxed tz-text-muted">
+        <p class="mt-3 text-[14px] leading-relaxed tz-text-muted">
           {{ t('guidesTireRimHelper.rimSystemHelpSafety') }}
         </p>
 
         <div class="mt-4 border-t tz-border-subtle pt-3">
-          <p class="text-[11px] font-semibold uppercase tracking-wide tz-text-muted">
+          <p class="text-[14px] font-semibold uppercase tracking-wide tz-text-muted">
             {{ t('guidesTireRimHelper.rimSystemHelpSourcesTitle') }}
           </p>
-          <ul class="mt-2 space-y-1 text-xs tz-text-secondary">
+          <ul class="mt-2 space-y-1 text-[14px] tz-text-secondary">
             <li>
               {{ t('guidesTireRimHelper.rimSystemHelpSourceZipp') }}
             </li>

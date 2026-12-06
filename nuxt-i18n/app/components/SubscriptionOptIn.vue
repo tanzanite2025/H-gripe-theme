@@ -6,7 +6,7 @@
       label="Corporate tax number"
     />
     <div ref="turnstileContainer" class="sr-only" aria-hidden="true"></div>
-    <label v-if="label" class="block text-xs font-medium tz-text-secondary mb-2 tracking-wide uppercase text-center">
+    <label v-if="label" class="block text-[14px] font-medium tz-text-secondary mb-2 tracking-wide uppercase text-center">
       {{ label }}
     </label>
     <div class="subscription-opt-in__control">
@@ -40,7 +40,7 @@
     <p
       v-if="successMessage"
       role="status"
-      class="text-xs text-emerald-600 text-center mt-2 font-medium"
+      class="text-[14px] text-emerald-600 text-center mt-2 font-medium"
     >
       {{ t(successMessage) }}
     </p>
@@ -48,7 +48,7 @@
     <p
       v-if="errorMessage"
       role="alert"
-      class="text-xs text-red-400 text-center mt-2"
+      class="text-[14px] text-red-400 text-center mt-2"
     >
       {{ t(errorMessage) }}
     </p>

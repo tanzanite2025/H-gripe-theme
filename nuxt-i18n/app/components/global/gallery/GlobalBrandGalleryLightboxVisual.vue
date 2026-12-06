@@ -151,7 +151,7 @@ const currentTags = computed(() =>
   min-height: 12rem;
   place-items: center;
   color: rgba(255, 255, 255, 0.48);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .brand-gallery-lightbox__arrow {
@@ -193,7 +193,7 @@ const currentTags = computed(() =>
   margin: 0;
   overflow: hidden;
   color: #fff;
-  font-size: 0.8125rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -204,13 +204,13 @@ const currentTags = computed(() =>
   flex: none;
   color: rgba(255, 255, 255, 0.5);
   font-family: var(--tz-font-ui);
-  font-size: 0.625rem;
+  font-size: 14px;
 }
 
 .brand-gallery-lightbox__image-description {
   margin: 0.35rem 0 0;
   color: rgba(226, 232, 240, 0.72);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }
@@ -227,7 +227,7 @@ const currentTags = computed(() =>
   border-radius: 999px;
   padding: 0.2rem 0.45rem;
   color: #059669;
-  font-size: 0.625rem;
+  font-size: 14px;
   line-height: 1.2;
 }
 

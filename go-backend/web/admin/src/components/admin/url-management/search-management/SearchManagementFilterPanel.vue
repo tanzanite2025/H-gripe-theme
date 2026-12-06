@@ -2,18 +2,18 @@
   <AdminFilterPanel>
     <div class="flex flex-col gap-3 xl:flex-row xl:items-start xl:justify-between">
       <div class="min-w-0">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
           URL Search Control
         </p>
         <h2 class="mt-1 text-sm font-black">
           URL 搜索管理筛选
         </h2>
-        <p class="mt-1 text-xs text-muted-foreground">
+        <p class="mt-1 text-[14px] text-muted-foreground">
           先按语言、配置状态和关键词缩小范围，再编辑每条 URL 的搜索词和展示文案。
         </p>
       </div>
 
-      <div class="shrink-0 text-left text-[10px] font-mono text-muted-foreground xl:text-right">
+      <div class="shrink-0 text-left text-[14px] font-mono text-muted-foreground xl:text-right">
         <p>SHOWING / {{ paginationTotal }} 条</p>
         <p class="mt-1">LANG / {{ currentLocaleLabel }}</p>
         <p class="mt-1">CONFIG / {{ currentProfileStatusLabel }}</p>
@@ -25,7 +25,7 @@
       @submit.prevent="emit('apply')"
     >
       <label class="block space-y-1">
-        <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
           SEARCH / 搜索
         </span>
         <Input
@@ -60,19 +60,19 @@
       />
 
       <label class="block space-y-1">
-        <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+        <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
           ALIASES / 兼容路由
         </span>
         <div class="flex h-9 items-center gap-2 rounded-md border border-input bg-background px-3">
           <Switch v-model="filters.includeAliases" size="sm" />
-          <span class="text-xs text-muted-foreground">显示 /faq、旧路径等兼容链接</span>
+          <span class="text-[14px] text-muted-foreground">显示 /faq、旧路径等兼容链接</span>
         </div>
       </label>
 
       <div class="flex items-end gap-2 md:col-span-2 xl:col-span-6 xl:justify-end">
         <Button
           type="submit"
-          class="h-9 px-3 text-xs font-black uppercase tracking-wider"
+          class="h-9 px-3 text-[14px] font-black uppercase tracking-wider"
           :disabled="loading"
         >
           <Search class="size-3.5" />
@@ -81,7 +81,7 @@
         <Button
           type="button"
           variant="outline"
-          class="h-9 px-3 text-xs font-black uppercase tracking-wider"
+          class="h-9 px-3 text-[14px] font-black uppercase tracking-wider"
           :disabled="loading"
           @click="emit('reset')"
         >

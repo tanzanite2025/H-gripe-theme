@@ -7,7 +7,7 @@ header{margin-bottom:20px}
 h1{margin:0;font-size:18px;font-weight:900;line-height:1.5;letter-spacing:-.025em}
 h2{margin:0;font-size:16px;font-weight:600;line-height:1.5}
 h3{font-size:14px;font-weight:600;line-height:1.5}
-h4{font-size:12px;font-weight:600;line-height:1.5}
+h4{font-size:14px;font-weight:600;line-height:1.5}
 p{font-size:14px;line-height:1.5;color:var(--muted-foreground)}
 a{color:var(--primary);text-underline-offset:4px}
 section{background:var(--card);border:1px solid var(--border);border-radius:12px;margin:16px 0;padding:24px}
@@ -19,6 +19,7 @@ progress{width:100%;height:14px;margin-top:15px;accent-color:var(--admin-control
 article{padding:18px 0;border-top:1px solid var(--border)}
 article:first-child{border-top:0}
 article p{margin:6px 0;overflow-wrap:anywhere}
+.task-history-toggle{margin-top:12px}
 .status{font-weight:600;color:var(--ring)}
 .error{color:var(--destructive);white-space:pre-wrap}
 .scroll{max-height:380px;overflow:auto}
@@ -35,7 +36,7 @@ td,th{text-align:left;border-bottom:1px solid var(--border);padding:8px;font-var
 .backup-module-option input{margin-top:4px}
 .backup-module-option strong,.backup-module-option span span{display:block}
 .backup-module-option strong{font-size:14px;font-weight:600}
-.backup-module-option span span{margin-top:4px;font-size:12px;line-height:1.65;color:var(--muted-foreground)}
+.backup-module-option span span{margin-top:4px;font-size:14px;line-height:1.65;color:var(--muted-foreground)}
 .backup-export-mode label{display:flex;align-items:center;gap:8px}
 #business-backup-range-preview{margin-top:18px;padding:16px;background:var(--muted);border-radius:12px}
 #business-backup-range-preview li{line-height:1.65;margin:6px 0}

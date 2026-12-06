@@ -1,7 +1,7 @@
 <template>
   <div class="space-y-4">
     <div class="flex flex-wrap items-start justify-between gap-3">
-      <p class="text-[11px] font-bold text-muted-foreground">
+      <p class="text-[14px] font-bold text-muted-foreground">
         只从轮组商品里真实出现过的规格字段和值里选择，保存时会自动生成 `spec_filters`。
       </p>
       <Button type="button" size="sm" variant="outline" :disabled="!canAddRule" @click="addRow">
@@ -19,10 +19,10 @@
       />
     </AdminFormField>
 
-    <p v-if="loading" class="text-[11px] font-bold text-muted-foreground">
+    <p v-if="loading" class="text-[14px] font-bold text-muted-foreground">
       正在读取轮组商品动态值...
     </p>
-    <p v-else-if="!filterOptions.length" class="text-[11px] font-bold text-muted-foreground">
+    <p v-else-if="!filterOptions.length" class="text-[14px] font-bold text-muted-foreground">
       当前没有可用的轮组商品动态值，请先补充轮组商品参数。
     </p>
 
@@ -34,10 +34,10 @@
       >
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2">
-            <span class="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-black">
+            <span class="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-[14px] font-black">
               {{ index + 1 }}
             </span>
-            <span class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/70">
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
               条件 {{ index + 1 }}
             </span>
           </div>
@@ -56,13 +56,13 @@
 
         <div class="mt-3 grid gap-3 lg:grid-cols-[240px_minmax(0,1fr)]">
           <label class="space-y-1.5">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
               规格字段
             </span>
             <select
               :value="row.slug"
               :disabled="disabled || loading"
-              class="h-9 w-full rounded-md border border-input bg-background px-3 text-xs font-bold outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50"
+              class="h-9 w-full rounded-md border border-input bg-background px-3 text-[14px] font-bold outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50"
               @change="handleFieldChange(row, $event)"
             >
               <option value="">请选择字段</option>
@@ -77,8 +77,8 @@
 
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">可选值</p>
-              <p v-if="fieldForRow(row)" class="text-[10px] font-bold text-muted-foreground">
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">可选值</p>
+              <p v-if="fieldForRow(row)" class="text-[14px] font-bold text-muted-foreground">
                 {{ fieldForRow(row)?.field_type }}
                 <span v-if="fieldForRow(row)?.unit"> · {{ fieldForRow(row)?.unit }}</span>
               </p>
@@ -90,14 +90,14 @@
                 :key="value.value"
                 type="button"
                 :disabled="disabled || loading"
-                class="rounded-full border px-3 py-1 text-xs font-bold transition"
+                class="rounded-full border px-3 py-1 text-[14px] font-bold transition"
                 :class="valueButtonClass(row, value)"
                 @click="toggleValue(row, value.value)"
               >
                 {{ value.value }}
               </button>
             </div>
-            <p v-else class="rounded-md border border-dashed border-border/70 px-3 py-2 text-xs font-bold text-muted-foreground">
+            <p v-else class="rounded-md border border-dashed border-border/70 px-3 py-2 text-[14px] font-bold text-muted-foreground">
               先选择字段，再从真实轮组商品里选值。
             </p>
           </div>

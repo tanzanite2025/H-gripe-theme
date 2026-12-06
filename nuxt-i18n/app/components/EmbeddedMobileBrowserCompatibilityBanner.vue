@@ -211,7 +211,7 @@ onBeforeUnmount(() => {
 .embedded-mobile-browser-compatibility-banner__description {
   margin: 0.4rem 0;
   color: var(--tz-text-secondary, #475569);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
   color: #fff;
   cursor: pointer;
   font: inherit;
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .embedded-mobile-browser-compatibility-banner__copy:disabled {

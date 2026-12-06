@@ -40,10 +40,10 @@
       <Card>
         <CardContent class="flex h-full items-center">
           <div class="rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/5 px-3 py-2.5">
-            <p class="text-xs font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
+            <p class="text-[14px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
               前台发布逻辑
             </p>
-            <p class="mt-1 text-[11px] leading-relaxed text-muted-foreground">
+            <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">
               未配置或全部关闭时，前台会保留模块框架并显示未配置提示；配置保存后只展示发布状态打开的卡片。
             </p>
           </div>
@@ -60,12 +60,12 @@
       </CardHeader>
       <CardContent class="space-y-2.5 p-2.5 sm:p-3">
         <div class="rounded-xl border border-dashed border-border bg-muted/30 px-2.5 py-1.5">
-          <p class="text-[10px] font-black uppercase tracking-wider text-muted-foreground/70">
+          <p class="text-[14px] font-black uppercase tracking-wider text-muted-foreground/70">
             统一上传规范
           </p>
           <UploadSpecHint code="visual_showcase_home_categories" compact />
         </div>
-        <div v-if="loading" class="flex min-h-64 items-center justify-center text-xs font-bold text-muted-foreground">
+        <div v-if="loading" class="flex min-h-64 items-center justify-center text-[14px] font-bold text-muted-foreground">
           正在加载首页主力产品配置
         </div>
         <div v-else class="space-y-2.5">

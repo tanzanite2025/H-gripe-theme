@@ -51,25 +51,25 @@
                 class="grid gap-3 px-4 py-4 lg:grid-cols-[1.1fr_1fr_1fr_0.6fr_0.6fr_auto]"
               >
                 <div>
-                  <div class="text-xs font-black uppercase tracking-widest text-muted-foreground/70">Code</div>
+                  <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">Code</div>
                   <div class="mt-1 font-mono text-sm font-bold">{{ key.code }}</div>
                 </div>
                 <div>
-                  <div class="text-xs font-black uppercase tracking-widest text-muted-foreground/70">显示名称</div>
+                  <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">显示名称</div>
                   <div class="mt-1 text-sm font-bold">{{ key.display_label }}</div>
                 </div>
                 <div>
-                  <div class="text-xs font-black uppercase tracking-widest text-muted-foreground/70">说明</div>
+                  <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">说明</div>
                   <div class="mt-1 text-sm text-muted-foreground">{{ key.description || '无' }}</div>
                 </div>
                 <div>
-                  <div class="text-xs font-black uppercase tracking-widest text-muted-foreground/70">状态</div>
+                  <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">状态</div>
                   <Badge class="mt-1" :variant="key.is_enabled ? 'default' : 'secondary'">
                     {{ key.is_enabled ? '启用' : '停用' }}
                   </Badge>
                 </div>
                 <div>
-                  <div class="text-xs font-black uppercase tracking-widest text-muted-foreground/70">排序</div>
+                  <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">排序</div>
                   <div class="mt-1 font-mono text-sm font-bold">{{ key.sort_order }}</div>
                 </div>
                 <div class="flex items-center gap-2 lg:justify-end">

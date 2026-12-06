@@ -38,7 +38,7 @@
           >
           <span class="min-w-0 break-words">
             <span class="block text-sm font-medium">{{ template.name }}</span>
-            <span class="mt-1 block text-xs text-muted-foreground">
+            <span class="mt-1 block text-[14px] text-muted-foreground">
               #{{ template.id }}{{ template.unavailable ? ' · 不在当前模板列表中' : template.enabled === false ? ' · 已停用' : '' }}
             </span>
           </span>
@@ -48,7 +48,7 @@
         </p>
       </div>
       <div class="flex shrink-0 items-center justify-between gap-3 border-t pt-3">
-        <span class="text-xs text-muted-foreground" aria-live="polite">已选 {{ draftSelectedTemplateIDs.length }} 项</span>
+        <span class="text-[14px] text-muted-foreground" aria-live="polite">已选 {{ draftSelectedTemplateIDs.length }} 项</span>
         <Button type="button" variant="ghost" size="sm" :disabled="draftSelectedTemplateIDs.length === 0" @click="draftSelectedTemplateIDs = []">清空选择</Button>
       </div>
       <DialogFooter class="shrink-0">

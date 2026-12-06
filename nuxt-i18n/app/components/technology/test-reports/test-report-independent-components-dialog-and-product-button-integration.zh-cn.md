@@ -77,7 +77,7 @@ import TestReportDialogTriggerButton from '~/components/technology/test-reports/
 启动 Nuxt 开发服务后，在 `nuxt-i18n` 目录运行：
 
 ```powershell
-playwright-cli open http://127.0.0.1:10240/zh_cn/technology/wheelset-test-report
+playwright-cli open http://127.0.0.1:10240/zh_cn/technology/wheel-building-quality-checks
 playwright-cli run-code --filename=scripts/test-report-independent-components-network-recovery-and-dialog-lifecycle-browser-regression.js
 playwright-cli close
 ```

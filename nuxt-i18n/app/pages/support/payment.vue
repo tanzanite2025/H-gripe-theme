@@ -5,7 +5,7 @@
 <section class="rounded-2xl tz-surface-card px-5 py-6 shadow-[0_16px_42px_rgba(15,23,42,0.12)] md:px-8 md:py-8">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
         <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
+          <p class="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#059669]">
             {{ t('supportPayment.hero.eyebrow') }}
           </p>
           <h2 class="mt-2 text-xl font-semibold leading-tight tz-text-primary md:text-2xl">
@@ -52,7 +52,7 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
 
     <section class="mt-10">
       <div class="mb-5 tz-mobile-text-inset">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
+        <p class="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#059669]">
           {{ t('supportPayment.methods.eyebrow') }}
         </p>
         <h2 class="mt-2 text-lg font-semibold tz-text-primary md:text-xl">
@@ -79,7 +79,7 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
             {{ t('supportPayment.methods.cards.creditDebit.body') }}
           </p>
           <div class="mt-auto pt-5">
-<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
+<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[14px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
               {{ t('supportPayment.methods.cards.creditDebit.badge') }}
             </span>
           </div>
@@ -98,7 +98,7 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
             {{ t('supportPayment.methods.cards.paypal.body') }}
           </p>
           <div class="mt-auto pt-5">
-<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
+<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[14px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
               {{ t('supportPayment.methods.cards.paypal.badge') }}
             </span>
           </div>
@@ -117,7 +117,7 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
             {{ t('supportPayment.methods.cards.alipay.body') }}
           </p>
           <div class="mt-auto pt-5">
-<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
+<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[14px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
               {{ t('supportPayment.methods.cards.alipay.badge') }}
             </span>
           </div>
@@ -136,7 +136,7 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
             {{ t('supportPayment.methods.cards.wechatPay.body') }}
           </p>
           <div class="mt-auto pt-5">
-<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[11px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
+<span class="inline-flex w-fit items-center rounded-full border tz-border-subtle tz-surface-muted px-2.5 py-1 text-[14px] font-medium uppercase tracking-[0.08em] tz-text-secondary">
               {{ t('supportPayment.methods.cards.wechatPay.badge') }}
             </span>
           </div>
@@ -146,7 +146,7 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
 
     <section class="mt-10">
       <div class="mb-5 tz-mobile-text-inset">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
+        <p class="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#059669]">
           {{ t('supportPayment.security.eyebrow') }}
         </p>
         <h2 class="mt-2 text-lg font-semibold tz-text-primary md:text-xl">
@@ -218,7 +218,7 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
 
     <section class="mt-10">
       <div class="mb-5 tz-mobile-text-inset">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
+        <p class="text-[14px] font-semibold uppercase tracking-[0.18em] text-[#059669]">
           {{ t('supportPayment.concerns.eyebrow') }}
         </p>
         <h2 class="mt-2 text-lg font-semibold tz-text-primary md:text-xl">

@@ -4,6 +4,9 @@
   "question": {
     "back": "Back"
   },
+  "axleQuestion": {
+    "unknown": "Non lo so"
+  },
   "support": {
     "title": "Need help choosing?",
     "description": "Contact support with your bike model or requirements.",

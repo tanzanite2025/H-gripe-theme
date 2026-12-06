@@ -17,7 +17,7 @@
       ]"
     >
       <div :class="['relative z-10 flex min-w-0 flex-1 items-baseline', compact ? 'gap-1.5' : 'gap-2']">
-        <span :class="['min-w-0 truncate font-black uppercase tracking-widest text-muted-foreground/60', compact ? 'text-[9px]' : 'text-[10px]']">{{ item.label }}</span>
+        <span :class="['min-w-0 truncate font-black uppercase tracking-widest text-muted-foreground/60', compact ? 'text-[14px]' : 'text-[14px]']">{{ item.label }}</span>
         <strong :class="['shrink-0 truncate font-black tabular-nums text-foreground', compact ? 'text-lg' : 'text-xl']">{{ item.value }}</strong>
       </div>
       <span

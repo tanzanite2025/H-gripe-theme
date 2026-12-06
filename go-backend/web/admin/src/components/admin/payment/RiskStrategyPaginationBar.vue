@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+  <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-muted-foreground">
     <span>共 {{ pagination.total || 0 }} 条，第 {{ pagination.page || 1 }} / {{ pagination.total_pages || 1 }} 页</span>
     <div class="flex items-center gap-2">
       <button

@@ -46,10 +46,10 @@
               >
                 <div class="min-w-0">
                   <p class="truncate text-sm font-black">{{ orderItem.product_name || '未命名产品' }}</p>
-                  <p class="mt-1 text-[11px] text-muted-foreground">
+                  <p class="mt-1 text-[14px] text-muted-foreground">
                     {{ orderItem.sku || '无 SKU' }} · 数量 {{ orderItem.quantity || 0 }} · 订单行 #{{ orderItem.id || '-' }}
                   </p>
-                  <p class="mt-1 text-[11px] text-muted-foreground">
+                  <p class="mt-1 text-[14px] text-muted-foreground">
                     已有附件 {{ attachmentCount(identityItem(orderItem.id)) }} 个
                   </p>
                 </div>
@@ -136,7 +136,7 @@
                     <PackageOpen class="size-3.5" />
                     添加包装照片
                   </label>
-                  <span class="text-[11px] text-muted-foreground">
+                  <span class="text-[14px] text-muted-foreground">
                     已有附件 {{ attachmentCount(outboundItem) }} 个
                   </span>
                   <span v-for="file in outbound.files" :key="fileKey(file)" class="file-chip">
@@ -162,7 +162,7 @@
               <div v-for="item in tensionItems" :key="String(item.id)" class="evidence-row">
                 <div>
                   <p class="text-sm font-black">订单行 #{{ item.order_item_id }}</p>
-                  <p class="mt-1 text-[11px] text-muted-foreground">
+                  <p class="mt-1 text-[14px] text-muted-foreground">
                     已有附件 {{ attachmentCount(item) }} 个 · 规则已在下单时锁定
                   </p>
                 </div>
@@ -249,23 +249,23 @@
                   </select>
                 </label>
               </div>
-              <div class="rounded-xl border border-dashed border-border/80 bg-muted/30 p-3 text-xs text-muted-foreground">
+              <div class="rounded-xl border border-dashed border-border/80 bg-muted/30 p-3 text-[14px] text-muted-foreground">
                 当前 Provider Carrier Code：
                 <span class="font-mono font-bold text-foreground">{{ resolvedProviderCarrierCodeLabel }}</span>
               </div>
             </section>
 
-            <label v-if="order?.signature_required" class="flex items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50/70 p-3 text-xs text-amber-900">
+            <label v-if="order?.signature_required" class="flex items-start gap-2 rounded-xl border border-amber-300/70 bg-amber-50/70 p-3 text-[14px] text-amber-900">
               <input v-model="signatureConfirmed" type="checkbox" class="mt-0.5 size-4 accent-amber-600">
               <span>我确认该订单达到高价签收要求，已选择需要签名的运输服务。</span>
             </label>
           </template>
 
-          <div v-else class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-xs text-rose-700">
+          <div v-else class="rounded-xl border border-rose-200 bg-rose-50 p-3 text-[14px] text-rose-700">
             该订单没有可用的证据包，不能从此处直接发货。请先检查订单创建时的证据快照。
           </div>
 
-          <p v-if="validationError" class="text-xs font-bold text-rose-600">{{ validationError }}</p>
+          <p v-if="validationError" class="text-[14px] font-bold text-rose-600">{{ validationError }}</p>
         </div>
 
         <DialogFooter>
@@ -677,7 +677,7 @@ const submit = (): void => {
 <style scoped>
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -691,19 +691,19 @@ const submit = (): void => {
   border: 1px dashed hsl(var(--border));
   background: hsl(var(--background));
   padding: 0 0.75rem;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
 .section-title {
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
 }
 
 .section-description {
   margin-top: 0.25rem;
-  font-size: 0.6875rem;
+  font-size: 14px;
   line-height: 1.25rem;
   color: hsl(var(--muted-foreground));
 }
@@ -724,7 +724,7 @@ const submit = (): void => {
 }
 
 .summary-note {
-  font-size: 0.6875rem;
+  font-size: 14px;
   color: hsl(var(--muted-foreground));
 }
 
@@ -745,7 +745,7 @@ const submit = (): void => {
   border-radius: 9999px;
   border: 1px solid hsl(var(--border));
   padding: 0.375rem 0.75rem;
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -762,7 +762,7 @@ const submit = (): void => {
   border-radius: 9999px;
   background: hsl(var(--muted));
   padding: 0.375rem 0.5rem 0.375rem 0.625rem;
-  font-size: 0.6875rem;
+  font-size: 14px;
 }
 
 .file-chip::first-line {

@@ -12,7 +12,7 @@
         <TabsTrigger value="tracking">物流轨迹</TabsTrigger>
         <TabsTrigger value="disputes">
           拒付分析
-          <span v-if="disputeAnalysis?.summary?.total" class="ml-1 rounded-full bg-rose-500/10 px-1.5 py-0.5 text-[9px] text-rose-600">
+          <span v-if="disputeAnalysis?.summary?.total" class="ml-1 rounded-full bg-rose-500/10 px-1.5 py-0.5 text-[14px] text-rose-600">
             {{ disputeAnalysis.summary.total }}
           </span>
         </TabsTrigger>
@@ -35,8 +35,8 @@
         <div v-if="currentTrackingShipments.length" class="space-y-3 rounded-xl border bg-muted/30 p-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">PACKAGE SHIPMENTS / 包裹发货</p>
-              <p class="mt-1 text-xs text-muted-foreground">每个运单都是独立包裹；订单只有所有启用包裹妥投后才会显示为已送达。</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PACKAGE SHIPMENTS / 包裹发货</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">每个运单都是独立包裹；订单只有所有启用包裹妥投后才会显示为已送达。</p>
             </div>
           </div>
           <div class="grid gap-2">
@@ -49,12 +49,12 @@
               @click="emit('select-tracking', shipment.tracking_number || '')"
             >
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="font-mono text-xs font-bold">{{ shipment.tracking_number || '-' }}</span>
+                <span class="font-mono text-[14px] font-bold">{{ shipment.tracking_number || '-' }}</span>
                 <AdminStatusBadge :tone="trackingSyncStatusTone(shipment.sync_status)">
                   {{ trackingSyncStatusName(shipment.sync_status) }}
                 </AdminStatusBadge>
               </div>
-              <div class="mt-2 grid gap-2 text-[10px] text-muted-foreground sm:grid-cols-4">
+              <div class="mt-2 grid gap-2 text-[14px] text-muted-foreground sm:grid-cols-4">
                 <span>登记：{{ trackingRegistrationStatusName(shipment.registration_status) }}</span>
                 <span>事件：{{ shipment.event_count ?? 0 }}</span>
                 <span>最后同步：{{ formatDate(shipment.last_synced_at) }}</span>
@@ -62,7 +62,7 @@
                 <span>承运商：{{ shipment.carrier?.name || shipment.carrier?.code || shipment.carrier_id || '-' }}</span>
                 <span>线路：{{ shipment.carrier_service?.service_name || shipment.carrier_service?.service_code || shipment.carrier_service_id || '-' }}</span>
               </div>
-              <p v-if="shipment.last_error" class="mt-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-xs font-medium text-destructive">
+              <p v-if="shipment.last_error" class="mt-2 rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2 text-[14px] font-medium text-destructive">
                 {{ shipment.last_error }}
               </p>
             </button>
@@ -91,7 +91,7 @@
 
       <OrderDetailSection v-if="historicalFXBackfillVisible" title="历史汇率快照补录">
         <div class="space-y-3 rounded-xl border border-amber-500/30 bg-amber-500/5 p-3">
-          <p class="text-xs leading-relaxed text-muted-foreground">
+          <p class="text-[14px] leading-relaxed text-muted-foreground">
             退款提示历史 FX snapshot 缺失或无效时，在此补录。请由财务根据订单时点的支付/结算凭证核实汇率和来源；不要用当前汇率估算。保存后重新发起退款；已有有效快照不会被覆盖。
           </p>
           <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
@@ -102,8 +102,8 @@
             <label class="space-y-1"><span class="field-label">采集时间</span><Input v-model="fxBackfill.captured_at" type="datetime-local" class="h-9" /></label>
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <span v-if="fxBackfillResult" class="text-xs text-emerald-700">已写入 {{ fxBackfillResult }}</span>
-            <span v-else class="text-[11px] text-muted-foreground">按“1 基准币种 = N 订单币种”填写。客服无财务凭证或订单编辑权限时，请转交财务/管理员处理。</span>
+            <span v-if="fxBackfillResult" class="text-[14px] text-emerald-700">已写入 {{ fxBackfillResult }}</span>
+            <span v-else class="text-[14px] text-muted-foreground">按“1 基准币种 = N 订单币种”填写。客服无财务凭证或订单编辑权限时，请转交财务/管理员处理。</span>
             <Button v-if="canEdit" type="button" size="sm" variant="outline" :disabled="fxBackfillSaving" @click="backfillHistoricalFXSnapshot">
               <Save :class="['size-3.5', fxBackfillSaving ? 'animate-pulse' : '']" />
               {{ fxBackfillSaving ? '保存中' : '补录历史快照' }}
@@ -137,11 +137,11 @@
             <TableEmpty v-if="!currentOrder.items?.length" :colspan="6">暂无商品明细</TableEmpty>
             <TableRow v-for="item in currentOrder.items || []" :key="item.id || item.sku">
               <TableCell class="font-medium">{{ item.product_name }}</TableCell>
-              <TableCell class="font-mono text-xs">{{ item.sku }}</TableCell>
+              <TableCell class="font-mono text-[14px]">{{ item.sku }}</TableCell>
               <TableCell class="max-w-80 align-top">
-                <details v-if="hasConfigurationSnapshot(item)" class="text-xs">
+                <details v-if="hasConfigurationSnapshot(item)" class="text-[14px]">
                   <summary class="cursor-pointer font-medium text-primary">查看下单配置</summary>
-                  <pre class="mt-2 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-2 font-mono text-[10px] leading-relaxed">{{ formatConfigurationSnapshot(item.configuration_snapshot) }}</pre>
+                  <pre class="mt-2 max-h-48 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-muted/50 p-2 font-mono text-[14px] leading-relaxed">{{ formatConfigurationSnapshot(item.configuration_snapshot) }}</pre>
                 </details>
                 <span v-else class="text-muted-foreground">-</span>
               </TableCell>
@@ -155,7 +155,7 @@
 
       <OrderDetailSection title="清关资料">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <p class="text-xs text-muted-foreground">按订单商品逐行导出，申报价值以当前人工确认结果为准。</p>
+          <p class="text-[14px] text-muted-foreground">按订单商品逐行导出，申报价值以当前人工确认结果为准。</p>
           <Button
             variant="outline"
             size="sm"
@@ -182,10 +182,10 @@
             <TableEmpty v-if="!currentOrder.items?.length" :colspan="7">暂无清关资料</TableEmpty>
             <TableRow v-for="item in currentOrder.items || []" :key="`customs-${item.id || item.sku}`">
  <TableCell class="max-w-40 truncate font-medium" :title="item.product_name || undefined">{{ item.product_name || '-'}}</TableCell>
- <TableCell class="font-mono text-xs">{{ item.hs_code || '-'}}</TableCell>
- <TableCell class="font-mono text-xs">{{ item.cn_code || '-'}}</TableCell>
- <TableCell class="font-mono text-xs">{{ item.country_of_origin || '-'}}</TableCell>
- <TableCell class="max-w-52 truncate text-xs" :title="item.customs_description || undefined">{{ item.customs_description || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ item.hs_code || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ item.cn_code || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ item.country_of_origin || '-'}}</TableCell>
+ <TableCell class="max-w-52 truncate text-[14px]" :title="item.customs_description || undefined">{{ item.customs_description || '-'}}</TableCell>
               <TableCell class="min-w-52">
                 <div v-if="canEdit" class="flex items-center gap-2">
                   <Input
@@ -209,7 +209,7 @@
  <Save :class="['size-3.5', isSavingCustomsItem(item) ? 'animate-pulse': '']" />
                   </Button>
                 </div>
-                <span v-else class="font-mono text-xs">{{ formatDeclaredValue(item.declared_value) }}</span>
+                <span v-else class="font-mono text-[14px]">{{ formatDeclaredValue(item.declared_value) }}</span>
               </TableCell>
               <TableCell>
                 <div class="flex items-center gap-2">
@@ -245,7 +245,7 @@
 
       <TabsContent value="tracking" class="space-y-6">
       <OrderDetailSection title="物流轨迹">
-        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed p-3 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-dashed p-3 text-[14px]">
           <span class="text-muted-foreground">当前包裹</span>
           <span class="font-mono font-bold">{{ selectedTrackingNumber || '请选择上方包裹' }}</span>
         </div>
@@ -261,10 +261,10 @@
           <TableBody>
             <TableEmpty v-if="currentTrackingEvents.length === 0" :colspan="4">暂无物流轨迹</TableEmpty>
             <TableRow v-for="event in currentTrackingEvents" :key="event.id || `${event.tracking_number}-${event.event_time}-${event.status}`">
-              <TableCell class="font-mono text-[10px] text-muted-foreground">{{ formatDate(event.event_time) }}</TableCell>
+              <TableCell class="font-mono text-[14px] text-muted-foreground">{{ formatDate(event.event_time) }}</TableCell>
               <TableCell><AdminStatusBadge tone="blue">{{ event.status || '-' }}</AdminStatusBadge></TableCell>
- <TableCell class="text-xs">{{ event.location || '-'}}</TableCell>
- <TableCell class="text-xs">{{ event.description || '-'}}</TableCell>
+ <TableCell class="text-[14px]">{{ event.location || '-'}}</TableCell>
+ <TableCell class="text-[14px]">{{ event.description || '-'}}</TableCell>
             </TableRow>
           </TableBody>
         </Table>
@@ -281,19 +281,19 @@
         <div v-else class="space-y-4">
           <div class="grid gap-2 sm:grid-cols-4">
             <div class="rounded-lg border bg-muted/30 p-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">TOTAL / 拒付</div>
+              <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TOTAL / 拒付</div>
               <div class="mt-1 font-mono text-lg font-black">{{ disputeAnalysis.summary?.total || 0 }}</div>
             </div>
             <div class="rounded-lg border bg-muted/30 p-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">RESPONSE / 需响应</div>
+              <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">RESPONSE / 需响应</div>
               <div class="mt-1 font-mono text-lg font-black text-rose-600">{{ disputeAnalysis.summary?.needs_response || 0 }}</div>
             </div>
             <div class="rounded-lg border bg-muted/30 p-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">MISTAKE / 疑似误操作</div>
+              <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">MISTAKE / 疑似误操作</div>
               <div class="mt-1 font-mono text-lg font-black text-amber-600">{{ disputeAnalysis.summary?.likely_mistake || 0 }}</div>
             </div>
             <div class="rounded-lg border bg-muted/30 p-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">BLOCKER / 证据阻断</div>
+              <div class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">BLOCKER / 证据阻断</div>
               <div class="mt-1 font-mono text-lg font-black">{{ disputeAnalysis.summary?.evidence_blocked || 0 }}</div>
             </div>
           </div>
@@ -312,8 +312,8 @@
                     {{ dispute.mistake_assessment?.label || '待判断' }}
                   </AdminStatusBadge>
                 </div>
- <div class="mt-2 break-all font-mono text-xs font-bold">{{ dispute.provider_dispute_id || '-'}}</div>
- <p class="mt-1 text-xs text-muted-foreground">{{ dispute.suggested_action || dispute.mistake_assessment?.reason || '-'}}</p>
+ <div class="mt-2 break-all font-mono text-[14px] font-bold">{{ dispute.provider_dispute_id || '-'}}</div>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ dispute.suggested_action || dispute.mistake_assessment?.reason || '-'}}</p>
               </div>
               <div class="flex shrink-0 gap-2">
                 <Button
@@ -337,7 +337,7 @@
               </div>
             </div>
 
-            <dl class="mt-4 grid overflow-hidden rounded-lg border text-xs sm:grid-cols-3">
+            <dl class="mt-4 grid overflow-hidden rounded-lg border text-[14px] sm:grid-cols-3">
               <DetailItem label="金额">{{ disputeMoney(dispute.amount_minor, dispute.currency) }}</DetailItem>
               <DetailItem label="原因">{{ dispute.reason || '-' }}</DetailItem>
               <DetailItem label="截止/提交">{{ disputeDeadline(dispute) }}</DetailItem>
@@ -350,8 +350,8 @@
             </dl>
 
             <div v-if="dispute.submission_blockers?.length" class="mt-3 rounded-lg border border-rose-500/20 bg-rose-500/5 p-3">
-              <div class="text-[10px] font-black uppercase tracking-widest text-rose-700">BLOCKERS / 提交阻断</div>
-              <ul class="mt-2 space-y-1 text-xs text-rose-700">
+              <div class="text-[14px] font-black uppercase tracking-widest text-rose-700">BLOCKERS / 提交阻断</div>
+              <ul class="mt-2 space-y-1 text-[14px] text-rose-700">
                 <li v-for="blocker in dispute.submission_blockers" :key="blocker">{{ blocker }}</li>
               </ul>
             </div>
@@ -363,7 +363,7 @@
       <OrderDetailSection title="备注">
         <div class="space-y-4">
           <div>
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">NOTE / 客户备注</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">NOTE / 客户备注</span>
  <p class="mt-1 text-sm">{{ currentOrder.customer_note || '-'}}</p>
           </div>
           <div>
@@ -436,8 +436,8 @@ const DetailItem = defineComponent({
   props: { label: { type: String, required: true } },
   setup(props, { slots, attrs }) {
     return () => h('div', { ...attrs, class: ['border-b p-3 last:border-b-0 sm:border-r sm:last:border-r-0', attrs.class] }, [
- h('dt', { class: 'text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block'}, props.label),
- h('dd', { class: 'mt-1 text-xs font-bold'}, slots.default?.()),
+ h('dt', { class: 'text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block'}, props.label),
+ h('dd', { class: 'mt-1 text-[14px] font-bold'}, slots.default?.()),
     ])
   },
 })

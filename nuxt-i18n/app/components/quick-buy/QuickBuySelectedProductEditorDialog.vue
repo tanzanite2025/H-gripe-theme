@@ -264,7 +264,7 @@ const handleQuantityBlur = () => {
   display: block;
   margin-bottom: 0.2rem;
   color: rgba(5, 150, 105, 0.78);
-  font-size: 0.65rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -333,12 +333,12 @@ const handleQuantityBlur = () => {
 
 .quickbuy-selected-product-editor-product-copy strong {
   color: var(--tz-text-primary);
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 
 .quickbuy-selected-product-editor-product-copy span {
   color: var(--tz-text-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
 }
 
 .quickbuy-selected-product-editor-price {
@@ -365,7 +365,7 @@ const handleQuantityBlur = () => {
 .quickbuy-selected-product-editor-facts small {
   overflow: hidden;
   color: var(--tz-text-muted);
-  font-size: 0.62rem;
+  font-size: 14px;
   text-overflow: ellipsis;
   text-transform: uppercase;
   white-space: nowrap;
@@ -374,7 +374,7 @@ const handleQuantityBlur = () => {
 .quickbuy-selected-product-editor-facts strong {
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -386,7 +386,7 @@ const handleQuantityBlur = () => {
   gap: 1rem;
   padding-top: 0.25rem;
   color: var(--tz-text-primary);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -449,7 +449,7 @@ const handleQuantityBlur = () => {
   border-radius: 0.5rem;
   color: var(--tz-text-primary);
   background: var(--tz-surface-subtle);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
 }
 

@@ -9,7 +9,7 @@
         :aria-expanded="inboxOpen"
         @click="openCustomerServiceInboxFromDock"
       >
-        <Headset class="size-6" aria-hidden="true" />
+        <Headset class="size-7" aria-hidden="true" />
       </AdminBottomUtilityDockActionButton>
     </TooltipTrigger>
     <TooltipContent side="top" :side-offset="12">

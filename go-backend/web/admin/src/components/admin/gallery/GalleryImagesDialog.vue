@@ -8,7 +8,7 @@
 
       <div class="space-y-4 px-5 py-5">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span class="text-xs text-muted-foreground">共 {{ images.length }} 张图片</span>
+          <span class="text-[14px] text-muted-foreground">共 {{ images.length }} 张图片</span>
           <Button v-if="canCreate" size="sm" @click="emit('create')">
             <Plus class="size-3.5" />
             添加图片

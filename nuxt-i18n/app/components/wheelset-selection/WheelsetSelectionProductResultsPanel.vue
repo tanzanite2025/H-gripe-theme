@@ -203,7 +203,7 @@ const toggleMobileResults = () => {
 .wheelset-selection-product-results-panel__header span,
 .wheelset-selection-product-results-panel__header strong {
   color: var(--tz-site-accent, #059669);
-  font-size: 0.63rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -269,7 +269,7 @@ const toggleMobileResults = () => {
   place-items: center;
   gap: 0.5rem;
   color: var(--tz-text-muted, #94a3b8);
-  font-size: 0.8rem;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -283,7 +283,7 @@ const toggleMobileResults = () => {
   background: var(--tz-site-accent, #059669);
   padding: 0 0.9rem;
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -307,7 +307,7 @@ const toggleMobileResults = () => {
   border-radius: 0.45rem;
   color: var(--tz-text-secondary, #cbd5e1);
   background: var(--quickbuy-control-surface-raised, var(--tz-surface-subtle));
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -349,7 +349,7 @@ const toggleMobileResults = () => {
   .wheelset-selection-product-results-panel__mobile-toggle-copy span {
     overflow: hidden;
     color: var(--tz-site-accent, #059669);
-    font-size: 0.63rem;
+    font-size: 14px;
     font-weight: 850;
     letter-spacing: 0.12em;
     text-overflow: ellipsis;
@@ -383,7 +383,7 @@ const toggleMobileResults = () => {
     background: var(--tz-site-accent, #059669);
     padding-inline: 0.45rem;
     color: #ffffff;
-    font-size: 0.75rem;
+    font-size: 14px;
     font-weight: 850;
   }
 

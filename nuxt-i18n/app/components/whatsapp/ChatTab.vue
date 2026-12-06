@@ -9,7 +9,7 @@
       <button
         v-if="hasOlderMessages"
         type="button"
-        class="sticky top-0 z-10 mx-auto block rounded-md border tz-border-subtle tz-surface-card px-3 py-1.5 text-xs tz-text-secondary shadow-sm disabled:cursor-wait disabled:opacity-60"
+        class="sticky top-0 z-10 mx-auto block rounded-md border tz-border-subtle tz-surface-card px-3 py-1.5 text-[14px] tz-text-secondary shadow-sm disabled:cursor-wait disabled:opacity-60"
         :disabled="isLoadingOlderMessages"
         @click="emit('loadOlderMessages')"
       >
@@ -65,7 +65,7 @@
               <div v-else class="truncate text-sm font-semibold tz-text-primary">
                 {{ configProduct(message).title || message.message }}
               </div>
-              <div v-if="configProduct(message).price" class="mt-1 text-xs text-[#059669]">
+              <div v-if="configProduct(message).price" class="mt-1 text-[14px] text-[#059669]">
                 {{ configProduct(message).price }}
               </div>
               <div v-if="configProduct(message).sku" class="mt-1 tz-caption tz-text-primary/55">
@@ -136,7 +136,7 @@
               <span v-if="orderPayload(message).payment_status">Payment: {{ orderPayload(message).payment_status }}</span>
               <span v-if="orderPayload(message).shipping_status">Shipping: {{ orderPayload(message).shipping_status }}</span>
             </div>
-            <div class="mt-2 text-xs font-semibold text-[#059669]">
+            <div class="mt-2 text-[14px] font-semibold text-[#059669]">
               {{ formatOrderTotal(orderPayload(message)) }}
             </div>
           </div>
@@ -189,7 +189,7 @@
               <div class="break-words text-sm font-semibold leading-5 tz-text-primary">
                 {{ faqQuestion(message) }}
               </div>
-              <div v-if="faqExcerpt(message)" class="mt-2 line-clamp-3 text-xs leading-5 tz-text-muted">
+              <div v-if="faqExcerpt(message)" class="mt-2 line-clamp-3 text-[14px] leading-5 tz-text-muted">
                 {{ faqExcerpt(message) }}
               </div>
             </div>
@@ -200,7 +200,7 @@
             :href="faqUrl(message)"
             :target="isExternalFaqUrl(message) ? '_blank' : undefined"
             rel="noopener"
-            class="mt-3 flex items-center justify-between gap-3 rounded-xl border tz-border-subtle tz-surface-subtle px-3 py-2 text-xs font-semibold tz-text-primary/85 transition-colors hover:border-[#059669]/45 hover:text-[#059669]"
+            class="mt-3 flex items-center justify-between gap-3 rounded-xl border tz-border-subtle tz-surface-subtle px-3 py-2 text-[14px] font-semibold tz-text-primary/85 transition-colors hover:border-[#059669]/45 hover:text-[#059669]"
           >
             <span>{{ t('faq.ui.viewAll') }}</span>
             <span aria-hidden="true">↗</span>
@@ -222,7 +222,7 @@
             class="w-14 h-14 object-cover rounded-xl md:rounded-lg"
             preset="thumbnail"
           />
-          <div class="text-xs md:text-sm tz-text-primary">{{ message.title || message.message }}</div>
+          <div class="text-[14px] md:text-sm tz-text-primary">{{ message.title || message.message }}</div>
         </a>
 
         <!-- 普通/图片消息 -->
@@ -247,7 +247,7 @@
           <!-- 桌面端 Agent 样式覆盖 (如果需要精确对齐原版) -->
           <!-- 注意: :style 优先级高于 class。原版 PC 端 visitor 是蓝色背景。 -->
           
-          <div class="tz-caption md:text-xs mb-1 opacity-70">
+          <div class="tz-caption md:text-[14px] mb-1 opacity-70">
             {{ message.is_agent ? 'Agent' : message.sender_name }}
           </div>
           
@@ -276,7 +276,7 @@
             :href="messageMetadata(message).url"
             target="_blank"
             rel="noopener noreferrer"
-            class="mt-2 block rounded-xl border tz-border-subtle tz-surface-subtle px-3 py-2 text-xs text-[#059669] underline-offset-4 hover:underline"
+            class="mt-2 block rounded-xl border tz-border-subtle tz-surface-subtle px-3 py-2 text-[14px] text-[#059669] underline-offset-4 hover:underline"
           >
             <span class="block font-semibold tz-text-secondary">
               {{ messageMetadata(message).title || message.message }}
@@ -288,14 +288,14 @@
 
           <div
             v-if="isMessageSending(message) || isMessageFailed(message)"
-            class="mt-2 flex items-center gap-2 text-[11px] font-semibold leading-4"
+            class="mt-2 flex items-center gap-2 text-[14px] font-semibold leading-4"
             :class="isMessageFailed(message) ? 'text-red-600' : 'tz-text-primary/45'"
           >
             <span>{{ isMessageFailed(message) ? 'Not delivered' : 'Sending...' }}</span>
             <button
               v-if="isMessageFailed(message)"
               type="button"
-              class="rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-[11px] font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-50"
+              class="rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-[14px] font-semibold text-red-700 transition-colors hover:bg-red-100 disabled:opacity-50"
               :disabled="isSending"
               @click.stop.prevent="$emit('retryMessage', message)"
               @mousedown.stop
@@ -357,7 +357,7 @@
             <div class="truncate text-sm font-semibold tz-text-primary">
               {{ pendingProductTitle }}
             </div>
-            <div class="mt-0.5 flex min-w-0 gap-2 text-xs tz-text-primary/50">
+            <div class="mt-0.5 flex min-w-0 gap-2 text-[14px] tz-text-primary/50">
               <span v-if="pendingProductPrice" class="shrink-0 text-[#059669]">{{ pendingProductPrice }}</span>
               <span v-if="pendingProductSku" class="min-w-0 truncate">SKU: {{ pendingProductSku }}</span>
             </div>
@@ -452,7 +452,7 @@
           </span>
         </button>
       </form>
-      <p class="mt-1 px-1 text-[10px] leading-4 tz-text-muted">
+      <p class="mt-1 px-1 text-[14px] leading-4 tz-text-muted">
         Image attachments: {{ uploadSpecHint('customer_service_attachment') }}
       </p>
     </div>

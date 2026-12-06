@@ -12,24 +12,24 @@
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input v-model="filters.search" class="pl-8" placeholder="搜索文件名、ALT、说明或 URL" @keyup.enter="reload" />
           </div>
-          <span class="text-xs text-muted-foreground">仅启用素材</span>
+          <span class="text-[14px] text-muted-foreground">仅启用素材</span>
           <Button variant="outline" size="sm" :disabled="loading" @click="reload">
             <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
             刷新
           </Button>
         </div>
 
-        <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-xs font-bold text-muted-foreground">
+        <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-[14px] font-bold text-muted-foreground">
           正在加载媒体库
         </div>
-        <div v-else-if="loadError" role="alert" class="flex min-h-0 flex-1 items-center justify-center gap-3 text-xs text-muted-foreground">
+        <div v-else-if="loadError" role="alert" class="flex min-h-0 flex-1 items-center justify-center gap-3 text-[14px] text-muted-foreground">
           {{ loadError }}
           <Button variant="outline" size="sm" @click="reload">重试</Button>
         </div>
         <div v-else-if="assets.length === 0" class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 text-muted-foreground">
           <Video v-if="mediaType === 'video'" class="size-8 opacity-50" />
           <ImageOff v-else class="size-8 opacity-50" />
-          <span class="text-xs font-bold">暂无可选{{ dialogMediaTypeLabel }}</span>
+          <span class="text-[14px] font-bold">暂无可选{{ dialogMediaTypeLabel }}</span>
         </div>
         <div v-else class="grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 md:grid-cols-3 xl:grid-cols-5">
           <button
@@ -63,12 +63,12 @@
               </span>
             </span>
             <span class="block min-w-0 space-y-1 px-3 py-2">
-              <span class="block truncate text-xs font-black">{{ assetTitle(asset) }}</span>
-              <span class="flex items-center justify-between gap-2 text-[10px] font-bold text-muted-foreground">
+              <span class="block truncate text-[14px] font-black">{{ assetTitle(asset) }}</span>
+              <span class="flex items-center justify-between gap-2 text-[14px] font-bold text-muted-foreground">
                 <span>{{ mediaTypeLabel(asset.media_type) }} · {{ assetDimensionLabel(asset) }}</span>
                 <span>{{ formatMediaSize(asset.size) }}</span>
               </span>
-              <span class="flex justify-end text-[10px] font-bold text-muted-foreground">
+              <span class="flex justify-end text-[14px] font-bold text-muted-foreground">
                 <span :class="isAssetSelected(asset) ? 'text-[var(--admin-selected)]' : ''">
                   {{ isAssetSelected(asset) ? '已加入' : '选择' }}
                 </span>

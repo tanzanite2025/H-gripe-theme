@@ -13,7 +13,7 @@
           <dt class="text-muted-foreground">上传来源</dt><dd>{{ mediaAssetUploadOriginLabel(ownershipReview.review.value.current.upload_origin) }}</dd>
           <dt class="text-muted-foreground">归属依据</dt><dd>{{ ownershipReview.review.value.current.classification_method === 'manual_reviewed' ? '人工整理' : ownershipReview.review.value.current.classification_method === 'recorded_upload_context' ? '上传入口记录' : '历史待确认' }}</dd>
         </dl>
-        <div v-if="ownershipReview.review.value.can_reclassify" class="space-y-1 text-xs text-muted-foreground">
+        <div v-if="ownershipReview.review.value.can_reclassify" class="space-y-1 text-[14px] text-muted-foreground">
           <p>已识别可见使用 {{ ownershipReview.review.value.recognized_reference_total }} 处<span v-for="(count, category) in ownershipReview.review.value.reference_category_counts" :key="category"> · {{ referenceCategoryLabel(String(category)) }} {{ count }}</span></p>
           <p v-if="ownershipReview.review.value.has_restricted_references">另含受限引用，相关数量与来源不展示，请人工核查归属。</p>
           <p v-if="ownershipReview.review.value.retained_deleted_parent_references">已删除业务记录保留引用 {{ ownershipReview.review.value.retained_deleted_parent_references }} 处</p>
@@ -22,7 +22,7 @@
         </div>
         <p v-if="!ownershipReview.review.value.can_reclassify" class="rounded-lg border p-3 text-sm">{{ ownershipRestrictionLabel(ownershipReview.review.value.restriction_reason) }}</p>
         <template v-else>
-          <div v-if="ownershipReview.review.value.suggested_ownership" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-xs">
+          <div v-if="ownershipReview.review.value.suggested_ownership" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-[14px]">
             <span>当前已识别使用集中在{{ ownershipChoiceLabel(ownershipReview.review.value.suggested_ownership) }}，请人工核对。</span>
             <Button size="xs" variant="outline" :disabled="ownershipReview.saving.value || ownershipReview.revisionConflict.value" @click="ownershipReview.selectedPartition.value = ownershipReview.review.value.suggested_ownership.library_partition">采用建议</Button>
           </div>
@@ -32,10 +32,10 @@
               <SelectContent><SelectItem v-for="choice in ownershipReview.review.value.allowed_choices" :key="choice.library_partition" :value="choice.library_partition">{{ ownershipChoiceLabel(choice) }}</SelectItem></SelectContent>
             </Select>
           </label>
-          <p v-if="ownershipReview.review.value.current.classification_method === 'manual_reviewed' && ownershipReview.selectedPartition.value === ownershipReview.review.value.current.library_partition" class="text-xs text-muted-foreground">当前归属已人工整理，选择不同归属后可保存变更。</p>
+          <p v-if="ownershipReview.review.value.current.classification_method === 'manual_reviewed' && ownershipReview.selectedPartition.value === ownershipReview.review.value.current.library_partition" class="text-[14px] text-muted-foreground">当前归属已人工整理，选择不同归属后可保存变更。</p>
           <label class="block space-y-2 text-sm"><span>整理理由</span>
             <Textarea v-model="ownershipReview.reason.value" :disabled="ownershipReview.saving.value || ownershipReview.revisionConflict.value" aria-label="整理理由" placeholder="例如：已核对为商品详情通用说明图" class="min-h-20" />
-            <span class="text-xs text-muted-foreground">3–1000 字，随归属变更保存到操作审计。</span>
+            <span class="text-[14px] text-muted-foreground">3–1000 字，随归属变更保存到操作审计。</span>
           </label>
         </template>
       </div>

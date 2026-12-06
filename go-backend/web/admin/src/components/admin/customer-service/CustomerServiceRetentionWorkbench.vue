@@ -22,21 +22,21 @@
     <Card v-else class="shrink-0 shadow-none">
       <CardHeader class="pb-3">
         <CardTitle class="text-sm font-black uppercase tracking-tight">运维目标</CardTitle>
-        <CardDescription class="text-xs">先预览资格，再确认软删除或恢复期结束后的 purge。</CardDescription>
+        <CardDescription class="text-[14px]">先预览资格，再确认软删除或恢复期结束后的 purge。</CardDescription>
       </CardHeader>
       <CardContent class="grid gap-4 p-4 pt-0 lg:grid-cols-[1fr_1fr_auto] lg:items-end">
-        <label class="grid gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+        <label class="grid gap-1.5 text-[14px] font-black uppercase tracking-wider text-muted-foreground">
           会话 ID 列表
           <Textarea
             v-model="idsInput"
             rows="2"
             placeholder="例如：101, 102, 103"
             :disabled="loading || busy || confirmOpen"
-            class="rounded-xl text-xs normal-case tracking-normal"
+            class="rounded-xl text-[14px] normal-case tracking-normal"
           />
           <span class="font-medium normal-case tracking-normal text-muted-foreground/70">最多 100 个，支持逗号、空格或换行分隔。</span>
         </label>
-        <label class="grid gap-1.5 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+        <label class="grid gap-1.5 text-[14px] font-black uppercase tracking-wider text-muted-foreground">
           运维原因
           <Textarea
             v-model="reason"
@@ -44,7 +44,7 @@
             maxlength="500"
             placeholder="例如：已完成留存策略审批"
             :disabled="loading || busy || confirmOpen"
-            class="rounded-xl text-xs normal-case tracking-normal"
+            class="rounded-xl text-[14px] normal-case tracking-normal"
           />
           <span class="font-medium normal-case tracking-normal text-muted-foreground/70">原因会写入 retention 审计记录。</span>
         </label>
@@ -73,7 +73,7 @@
           </Button>
         </div>
       </CardContent>
-      <div v-if="validationError" class="border-t border-destructive/15 px-4 py-3 text-xs font-bold text-destructive">
+      <div v-if="validationError" class="border-t border-destructive/15 px-4 py-3 text-[14px] font-bold text-destructive">
         {{ validationError }}
       </div>
     </Card>
@@ -81,20 +81,20 @@
     <Card v-if="isAdmin" class="shrink-0 shadow-none">
       <CardHeader class="pb-3">
         <CardTitle class="text-sm font-black uppercase tracking-tight">自动清理策略</CardTitle>
-        <CardDescription class="text-xs">修改后无需重启服务；关闭时保留数据，不会自动 purge。</CardDescription>
+        <CardDescription class="text-[14px]">修改后无需重启服务；关闭时保留数据，不会自动 purge。</CardDescription>
       </CardHeader>
       <CardContent class="space-y-3 p-4 pt-0">
-        <div v-if="runtimeError" role="alert" class="text-xs font-bold text-destructive">
+        <div v-if="runtimeError" role="alert" class="text-[14px] font-bold text-destructive">
           {{ runtimeError }}
           <Button variant="outline" size="sm" :disabled="runtimeLoading" @click="loadRuntimeConfig">重新加载策略</Button>
         </div>
-        <p v-else-if="runtimeLoading" class="text-xs text-muted-foreground">正在读取已保存的保留策略……</p>
+        <p v-else-if="runtimeLoading" class="text-[14px] text-muted-foreground">正在读取已保存的保留策略……</p>
         <fieldset v-if="appliedRuntimeConfig" :disabled="runtimeLoading || runtimeSaving || busy || confirmOpen" class="grid gap-4 md:grid-cols-5 md:items-end">
-          <label class="flex items-center gap-2 text-xs font-bold"><input v-model="runtimeConfig.enabled" type="checkbox" />启用自动 purge</label>
-          <label class="grid gap-1 text-xs text-muted-foreground">运行间隔（秒）<input v-model.number="runtimeConfig.interval_seconds" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="60" max="604800" /></label>
-          <label class="grid gap-1 text-xs text-muted-foreground">最小保留（天）<input v-model.number="runtimeConfig.minimum_retention_days" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="1" max="36500" /></label>
-          <label class="grid gap-1 text-xs text-muted-foreground">恢复窗口（天）<input v-model.number="runtimeConfig.recovery_window_days" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="1" max="3650" /></label>
-          <div class="flex gap-2"><label class="grid flex-1 gap-1 text-xs text-muted-foreground">批量<input v-model.number="runtimeConfig.batch_limit" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="1" max="1000" /></label><Button size="sm" :disabled="runtimeLoading || runtimeSaving || busy || confirmOpen" @click="saveRuntimeConfig">保存</Button></div>
+          <label class="flex items-center gap-2 text-[14px] font-bold"><input v-model="runtimeConfig.enabled" type="checkbox" />启用自动 purge</label>
+          <label class="grid gap-1 text-[14px] text-muted-foreground">运行间隔（秒）<input v-model.number="runtimeConfig.interval_seconds" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="60" max="604800" /></label>
+          <label class="grid gap-1 text-[14px] text-muted-foreground">最小保留（天）<input v-model.number="runtimeConfig.minimum_retention_days" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="1" max="36500" /></label>
+          <label class="grid gap-1 text-[14px] text-muted-foreground">恢复窗口（天）<input v-model.number="runtimeConfig.recovery_window_days" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="1" max="3650" /></label>
+          <div class="flex gap-2"><label class="grid flex-1 gap-1 text-[14px] text-muted-foreground">批量<input v-model.number="runtimeConfig.batch_limit" class="rounded-md border bg-background px-2 py-1 text-sm text-foreground" type="number" min="1" max="1000" /></label><Button size="sm" :disabled="runtimeLoading || runtimeSaving || busy || confirmOpen" @click="saveRuntimeConfig">保存</Button></div>
         </fieldset>
       </CardContent>
     </Card>
@@ -103,7 +103,7 @@
       <CardHeader class="flex-row items-start justify-between gap-3 pb-3">
         <div>
           <CardTitle class="text-sm font-black uppercase tracking-tight">历史会话检索与附件检查</CardTitle>
-          <CardDescription class="text-xs">从这里按客户、邮箱、会话编号或消息内容查找历史记录；软删除恢复期内的记录也会保留在清单中。</CardDescription>
+          <CardDescription class="text-[14px]">从这里按客户、邮箱、会话编号或消息内容查找历史记录；软删除恢复期内的记录也会保留在清单中。</CardDescription>
         </div>
         <Button variant="outline" size="sm" :disabled="historicalLoading" @click="loadHistoricalRecords">
           <RefreshCw :class="['size-3.5', { 'animate-spin': historicalLoading }]" />
@@ -112,14 +112,14 @@
       </CardHeader>
       <CardContent class="space-y-4 p-4 pt-0">
         <form class="grid gap-3 md:grid-cols-[minmax(0,1fr)_180px_auto]" @submit.prevent="applyHistoricalSearch">
-          <label class="grid gap-1 text-xs font-bold text-muted-foreground">
+          <label class="grid gap-1 text-[14px] font-bold text-muted-foreground">
             搜索历史会话
             <div class="relative">
               <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
               <Input v-model="historicalSearch" class="h-9 pl-9" placeholder="客户、邮箱、会话 ID、消息内容" />
             </div>
           </label>
-          <label class="grid gap-1 text-xs font-bold text-muted-foreground">
+          <label class="grid gap-1 text-[14px] font-bold text-muted-foreground">
             生命周期
             <Select v-model="historicalStatus">
               <SelectTrigger class="h-9"><SelectValue /></SelectTrigger>
@@ -137,7 +137,7 @@
           </Button>
         </form>
 
-        <div class="grid gap-2 rounded-xl border bg-muted/25 p-3 text-xs text-muted-foreground md:grid-cols-3">
+        <div class="grid gap-2 rounded-xl border bg-muted/25 p-3 text-[14px] text-muted-foreground md:grid-cols-3">
           <span>当前最小保留：<strong class="text-foreground">{{ appliedRuntimeConfig ? `${appliedRuntimeConfig.minimum_retention_days} 天` : '策略尚未读取' }}</strong></span>
           <span>软删除恢复窗口：<strong class="text-foreground">{{ appliedRuntimeConfig ? `${appliedRuntimeConfig.recovery_window_days} 天` : '策略尚未读取' }}</strong></span>
           <span>备份：<strong class="text-foreground">需单独配置数据库与附件备份</strong></span>
@@ -145,15 +145,15 @@
           <span class="md:col-span-3">附件检查统计旧附件字段的引用与格式异常；新附件按其绑定关系执行保留和清理。</span>
         </div>
 
-        <div v-if="historicalError" class="rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-xs font-bold text-destructive">
+        <div v-if="historicalError" class="rounded-lg border border-destructive/20 bg-destructive/5 p-3 text-[14px] font-bold text-destructive">
           {{ historicalError }}
         </div>
-        <div v-else-if="!historicalRecords.length && !historicalLoading" class="flex min-h-28 items-center justify-center rounded-lg border border-dashed px-4 text-center text-xs font-bold text-muted-foreground">
+        <div v-else-if="!historicalRecords.length && !historicalLoading" class="flex min-h-28 items-center justify-center rounded-lg border border-dashed px-4 text-center text-[14px] font-bold text-muted-foreground">
           没有符合条件的历史会话。
         </div>
         <div v-else class="overflow-x-auto rounded-lg border">
-          <table class="w-full min-w-[1060px] text-left text-xs">
-            <thead class="border-b bg-muted/25 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+          <table class="w-full min-w-[1060px] text-left text-[14px]">
+            <thead class="border-b bg-muted/25 text-[14px] font-black uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th class="px-3 py-3">会话 / 客户</th>
                 <th class="px-3 py-3">生命周期</th>
@@ -171,10 +171,10 @@
                 </td>
                 <td class="px-3 py-3 font-bold text-muted-foreground">{{ lifecycleLabel(record.retention.lifecycle_status) }}</td>
                 <td class="px-3 py-3">
-                  <span :class="['inline-flex rounded-full px-2 py-1 text-[10px] font-black', actionTone(record.retention.action)]">
+                  <span :class="['inline-flex rounded-full px-2 py-1 text-[14px] font-black', actionTone(record.retention.action)]">
                     {{ retentionActionLabel(record.retention) }}
                   </span>
-                  <div class="mt-1 max-w-[240px] text-[11px] text-muted-foreground">{{ retentionTimingLabel(record.retention) }}</div>
+                  <div class="mt-1 max-w-[240px] text-[14px] text-muted-foreground">{{ retentionTimingLabel(record.retention) }}</div>
                 </td>
                 <td class="px-3 py-3 whitespace-nowrap text-muted-foreground">{{ formatDate(record.retention.last_activity_at) }}</td>
                 <td class="px-3 py-3">
@@ -188,14 +188,14 @@
                   <Button v-if="!record.retention.soft_deleted_at" variant="outline" size="sm" class="rounded-full" @click="openHistoricalConversationHistory(record)">
                     查看会话
                   </Button>
-                  <span v-else class="text-[11px] text-muted-foreground">需维护恢复</span>
+                  <span v-else class="text-[14px] text-muted-foreground">需维护恢复</span>
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[14px] text-muted-foreground">
           <span>共 {{ historicalTotal }} 条，当前第 {{ historicalPage }} / {{ historicalTotalPages }} 页</span>
           <div class="flex gap-2">
             <Button variant="outline" size="sm" :disabled="historicalLoading || historicalPage <= 1" @click="changeHistoricalPage(historicalPage - 1)">上一页</Button>
@@ -209,18 +209,18 @@
       <CardHeader class="flex-row items-center justify-between gap-3 pb-3">
         <div>
           <CardTitle class="text-sm font-black uppercase tracking-tight">资格结果</CardTitle>
-          <CardDescription class="text-xs">资格检查会重新执行依赖 hold、最小保留期限和已保存的恢复窗口判断。</CardDescription>
+          <CardDescription class="text-[14px]">资格检查会重新执行依赖 hold、最小保留期限和已保存的恢复窗口判断。</CardDescription>
         </div>
-        <span class="rounded-full bg-muted px-2.5 py-1 text-[10px] font-black text-muted-foreground">{{ eligibility.length }} 条</span>
+        <span class="rounded-full bg-muted px-2.5 py-1 text-[14px] font-black text-muted-foreground">{{ eligibility.length }} 条</span>
       </CardHeader>
       <CardContent class="p-0">
         <div v-if="!eligibility.length" class="flex min-h-40 flex-col items-center justify-center gap-2 px-4 text-center text-muted-foreground">
           <Clock3 class="size-5 opacity-50" />
-          <p class="text-xs font-bold">输入会话 ID 后预览 retention 资格。</p>
+          <p class="text-[14px] font-bold">输入会话 ID 后预览 retention 资格。</p>
         </div>
         <div v-else class="overflow-x-auto">
-          <table class="w-full min-w-[760px] text-left text-xs">
-            <thead class="border-y border-border/60 bg-muted/25 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+          <table class="w-full min-w-[760px] text-left text-[14px]">
+            <thead class="border-y border-border/60 bg-muted/25 text-[14px] font-black uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th class="px-4 py-3">会话</th>
                 <th class="px-4 py-3">生命周期</th>
@@ -235,7 +235,7 @@
                 <td class="px-4 py-3 font-black">#{{ item.ticket_id }}</td>
                 <td class="px-4 py-3 font-bold text-muted-foreground">{{ item.lifecycle_status || '—' }}</td>
                 <td class="px-4 py-3">
-                  <span :class="['inline-flex rounded-full px-2 py-1 text-[10px] font-black', actionTone(item.action)]">
+                  <span :class="['inline-flex rounded-full px-2 py-1 text-[14px] font-black', actionTone(item.action)]">
                     {{ retentionActionLabel(item) }}
                   </span>
                 </td>

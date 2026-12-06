@@ -3,10 +3,10 @@
  <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
       <div>
  <p class="text-sm font-black">质量事项</p>
- <p class="mt-1 text-xs text-muted-foreground">跨样本确认且未关闭的质量事项</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">跨样本确认且未关闭的质量事项</p>
       </div>
  <div class="flex items-center gap-2">
- <select v-model="state" class="h-8 border bg-background px-2 text-xs" :disabled="loading" @change="$emit('change-filter', state)">
+ <select v-model="state" class="h-8 border bg-background px-2 text-[14px]" :disabled="loading" @change="$emit('change-filter', state)">
           <option value="active">待处理</option>
           <option value="open">未确认</option>
           <option value="acknowledged">处理中</option>
@@ -29,17 +29,17 @@
             <AdminStatusBadge :tone="issueTone(finding.severity)">{{ issueSeverityLabel(finding.severity) }}</AdminStatusBadge>
             <AdminStatusBadge :tone="findingStateTone(finding.state)">{{ findingStateLabel(finding.state) }}</AdminStatusBadge>
           </div>
- <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">{{ finding.target_url }} · {{ strategyLabel(finding.strategy) }} · {{ finding.rule_id || finding.audit_id }}</p>
+ <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">{{ finding.target_url }} · {{ strategyLabel(finding.strategy) }} · {{ finding.rule_id || finding.audit_id }}</p>
         </div>
- <span class="text-xs font-bold text-muted-foreground">{{ findingSavings(finding) || '-'}}</span>
- <span class="text-xs text-muted-foreground">{{ finding.resource_count }} 个资源</span>
+ <span class="text-[14px] font-bold text-muted-foreground">{{ findingSavings(finding) || '-'}}</span>
+ <span class="text-[14px] text-muted-foreground">{{ finding.resource_count }} 个资源</span>
         <Button size="icon" variant="ghost" title="查看质量事项详情" :disabled="loading" @click="$emit('open', finding.id)">
  <Eye class="size-4" />
         </Button>
       </article>
     </div>
  <div class="flex items-center justify-between border-t px-4 py-2">
- <span class="text-xs text-muted-foreground">共 {{ pagination.total }} 项</span>
+ <span class="text-[14px] text-muted-foreground">共 {{ pagination.total }} 项</span>
  <div class="flex items-center gap-1">
         <Button size="icon" variant="outline" title="上一页" :disabled="loading || pagination.page <= 1" @click="$emit('change-page', pagination.page - 1)">
  <ChevronLeft class="size-4" />

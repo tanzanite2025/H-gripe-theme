@@ -220,7 +220,7 @@ const setActiveIndex = (index: number): void => {
 .home-hero-visual-showcase-desktop__detail-description {
   margin: 0.35rem 0 0;
   color: rgba(17, 19, 24, 0.7);
-  font-size: 0.82rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -269,7 +269,7 @@ const setActiveIndex = (index: number): void => {
   }
 
   .home-hero-visual-showcase-desktop__detail-description {
-    font-size: 0.76rem;
+    font-size: 14px;
   }
 }
 

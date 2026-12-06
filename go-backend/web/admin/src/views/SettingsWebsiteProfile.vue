@@ -24,8 +24,8 @@
       <section class="border-b border-dashed border-border/80 pb-4">
         <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
           <div class="min-w-0">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">内容编辑语言</span>
-            <span class="mt-0.5 block text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">这里只决定正在编辑哪一套页面文案，不代表市场范围、语言范围或站点全局语言配置。</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">内容编辑语言</span>
+            <span class="mt-0.5 block text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">这里只决定正在编辑哪一套页面文案，不代表市场范围、语言范围或站点全局语言配置。</span>
             <AdminStorefrontLanguageDisplayCard
               :model-value="contentLocale"
               :language-options="languageOptions"
@@ -38,9 +38,9 @@
           </div>
 
           <div class="rounded-2xl border border-dashed border-border/80 bg-muted/25 px-3 py-2.5">
-            <p class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">当前编辑对象</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">当前编辑对象</p>
             <p class="mt-0.5 text-sm font-black text-foreground">{{ selectedLanguageLabel }}</p>
-            <p class="mt-0.5 text-[10px] leading-relaxed text-muted-foreground">
+            <p class="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">
               头像、工厂图片和工厂入口为全局资源，不会因切换语言而变成不同市场配置。
             </p>
           </div>
@@ -58,7 +58,7 @@
           <section class="grid w-full max-w-none gap-4 lg:grid-cols-[160px_minmax(0,1fr)]">
             <div>
               <h2 class="text-sm font-black tracking-tighter uppercase text-foreground">页面身份</h2>
-              <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
                 首屏说明与头像信息
               </p>
             </div>
@@ -145,7 +145,7 @@
           <section class="grid w-full max-w-none gap-4 lg:grid-cols-[160px_minmax(0,1fr)]">
             <div>
               <h2 class="text-sm font-black tracking-tighter uppercase text-foreground">页面说明</h2>
-              <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
                 解释页面为什么存在
               </p>
             </div>
@@ -167,7 +167,7 @@
           <section class="grid w-full max-w-none gap-4 lg:grid-cols-[160px_minmax(0,1fr)]">
             <div>
               <h2 class="text-sm font-black tracking-tighter uppercase text-foreground">工厂关联</h2>
-              <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+              <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
                 保持网站与工厂工作的同一口径
               </p>
             </div>
@@ -211,7 +211,7 @@
                   <div v-if="form.factory_image_url" class="aspect-[16/9] bg-muted">
                     <img :src="form.factory_image_url" :alt="form.factory_image_alt" class="size-full object-cover" />
                   </div>
-                  <div v-else class="flex aspect-[16/9] items-center justify-center text-xs font-bold text-muted-foreground">
+                  <div v-else class="flex aspect-[16/9] items-center justify-center text-[14px] font-bold text-muted-foreground">
                     暂无图片预览
                   </div>
                 </div>

@@ -12,18 +12,18 @@
                 </span>
                 <strong v-if="brandName" class="truncate text-sm font-black uppercase">{{ brandName }}</strong>
               </div>
-              <span v-if="panelLabel" class="ml-auto shrink-0 text-[9px] font-black uppercase tracking-widest text-muted-foreground/70">{{ panelLabel }}</span>
+              <span v-if="panelLabel" class="ml-auto shrink-0 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ panelLabel }}</span>
             </div>
           </div>
-          <span class="block text-[9px] font-black uppercase tracking-[0.16em] text-muted-foreground/60">{{ t('auth.controlAccess') }}</span>
+          <span class="block text-[14px] font-black uppercase tracking-[0.16em] text-muted-foreground/60">{{ t('auth.controlAccess') }}</span>
           <div class="min-h-7">
             <CardTitle v-if="loginTitle" class="text-lg font-black uppercase text-foreground">{{ loginTitle }}</CardTitle>
           </div>
-          <CardDescription class="text-[10px] font-medium leading-5 text-muted-foreground">{{ t('auth.description') }}</CardDescription>
+          <CardDescription class="text-[14px] font-medium leading-5 text-muted-foreground">{{ t('auth.description') }}</CardDescription>
           <div class="min-h-[52px]" aria-live="assertive">
             <div
               v-if="loginError"
-              class="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-left text-xs font-semibold leading-5 text-destructive"
+              class="flex items-start gap-2 rounded-lg border border-destructive/40 bg-destructive/10 px-3 py-2 text-left text-[14px] font-semibold leading-5 text-destructive"
               role="alert"
             >
               <AlertCircle class="mt-0.5 size-4 shrink-0" />
@@ -50,7 +50,7 @@
                   </div>
                 </FormControl>
                 <div class="min-h-5 text-left" aria-live="polite">
-                  <FormMessage class="text-[11px] leading-5" />
+                  <FormMessage class="text-[14px] leading-5" />
                 </div>
               </FormItem>
             </FormField>
@@ -82,12 +82,12 @@
                   </div>
                 </FormControl>
                 <div class="min-h-5 text-left" aria-live="polite">
-                  <FormMessage class="text-[11px] leading-5" />
+                  <FormMessage class="text-[14px] leading-5" />
                 </div>
               </FormItem>
             </FormField>
 
-            <Button type="submit" size="lg" class="h-11 w-full rounded-full font-black text-xs uppercase tracking-widest" :disabled="loading">
+            <Button type="submit" size="lg" class="h-11 w-full rounded-full font-black text-[14px] uppercase tracking-widest" :disabled="loading">
               <LoaderCircle v-if="loading" class="size-4 animate-spin" />
               <LogIn v-else class="size-4" />
               {{ loading ? t('auth.loggingIn') : t('auth.login') }}
@@ -95,7 +95,7 @@
           </form>
 
           <div v-if="googleAvailable" class="mt-5 space-y-3">
-            <div class="flex items-center gap-3 text-[10px] font-bold uppercase tracking-[0.16em] text-muted-foreground/60">
+            <div class="flex items-center gap-3 text-[14px] font-bold uppercase tracking-[0.16em] text-muted-foreground/60">
               <span class="h-px flex-1 bg-border/70" />
               <span>{{ t('auth.or') }}</span>
               <span class="h-px flex-1 bg-border/70" />
@@ -103,7 +103,7 @@
             <Button
               type="button"
               variant="outline"
-              class="h-11 w-full rounded-lg border-border/80 bg-background/75 font-bold text-xs hover:bg-muted"
+              class="h-11 w-full rounded-lg border-border/80 bg-background/75 font-bold text-[14px] hover:bg-muted"
               :disabled="loading || googleLoading"
               @click="onGoogleSubmit"
             >
@@ -116,13 +116,13 @@
               </svg>
               {{ googleLoading ? t('auth.connecting') : t('auth.googleLogin') }}
             </Button>
-            <p v-if="googleError" class="text-center text-xs text-destructive">{{ googleError }}</p>
+            <p v-if="googleError" class="text-center text-[14px] text-destructive">{{ googleError }}</p>
           </div>
         </CardContent>
       </Card>
     </main>
 
-    <footer v-if="footerText" class="absolute inset-x-0 bottom-5 z-10 px-4 text-center text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">{{ footerText }}</footer>
+    <footer v-if="footerText" class="absolute inset-x-0 bottom-5 z-10 px-4 text-center text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ footerText }}</footer>
   </div>
 </template>
 

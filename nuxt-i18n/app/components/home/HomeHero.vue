@@ -184,7 +184,7 @@ const retryHomeHeroVisualShowcase = () => {
 
 @media (max-width: 380px) {
   .home-hero__cta {
-    font-size: 0.72rem;
+    font-size: 14px;
     padding-inline: 0.65rem;
   }
 

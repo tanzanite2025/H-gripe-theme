@@ -3,12 +3,12 @@
     <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
       <div>
         <h2 class="text-sm font-black">H1 层级检查</h2>
-        <p class="mt-1 text-xs text-muted-foreground">只检查页面标题层级与 H1 结构</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">只检查页面标题层级与 H1 结构</p>
       </div>
       <div class="flex items-center gap-2">
         <select
           v-model="state"
-          class="h-8 border bg-background px-2 text-xs"
+          class="h-8 border bg-background px-2 text-[14px]"
           :disabled="loading"
           @change="$emit('change-filter', state)"
         >
@@ -48,14 +48,14 @@
               {{ findingStateLabel(finding.state) }}
             </AdminStatusBadge>
           </div>
-          <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground" :title="finding.target_url">
+          <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground" :title="finding.target_url">
             {{ finding.target_url }}
           </p>
-          <p v-if="finding.description" class="mt-1 line-clamp-2 text-xs leading-5 text-muted-foreground">
+          <p v-if="finding.description" class="mt-1 line-clamp-2 text-[14px] leading-5 text-muted-foreground">
             {{ finding.description }}
           </p>
         </div>
-        <span class="text-xs text-muted-foreground">
+        <span class="text-[14px] text-muted-foreground">
           {{ strategyLabel(finding.strategy) }} · {{ formatDate(finding.last_detected_at) }}
         </span>
         <Button
@@ -71,7 +71,7 @@
     </div>
 
     <div class="flex items-center justify-between border-t px-4 py-2">
-      <span class="text-xs text-muted-foreground">共 {{ pagination.total }} 项</span>
+      <span class="text-[14px] text-muted-foreground">共 {{ pagination.total }} 项</span>
       <div class="flex items-center gap-1">
         <Button
           size="icon"

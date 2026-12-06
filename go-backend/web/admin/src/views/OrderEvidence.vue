@@ -63,10 +63,10 @@
           </select>
         </label>
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 px-4 text-xs font-black uppercase tracking-wider">
+          <Button type="submit" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider">
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 px-4 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             重置
           </Button>
         </div>
@@ -507,7 +507,7 @@ onMounted(() => {
 <style scoped>
 .filter-label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;

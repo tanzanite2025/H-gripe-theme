@@ -203,7 +203,7 @@ watch(locale, (nextLocale) => {
 .tire-frame-clearance-guide__measurement-item p {
   margin: 0.35rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -240,7 +240,7 @@ watch(locale, (nextLocale) => {
   width: 100%;
   border-collapse: collapse;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.4;
   table-layout: fixed;
 }
@@ -249,7 +249,7 @@ watch(locale, (nextLocale) => {
 .tire-frame-clearance-guide__table caption {
   padding: 0.75rem 0.85rem;
   color: var(--tz-text-muted);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.45;
   text-align: left;
 }
@@ -266,7 +266,7 @@ watch(locale, (nextLocale) => {
 .tire-frame-clearance-guide__table thead th {
   background: var(--tz-surface-muted);
   color: var(--tz-text-primary);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
 }

@@ -1,6 +1,51 @@
 {
   "title": "轮组组装说明",
-  "intro": "本指南概述我们轮组的标准组装流程，以确保耐久性、安全性和最佳性能。",
+  "homePreview": {
+    "viewGuide": "查看完整编轮与质检流程",
+    "opensInNewTab": "（在新标签页打开）",
+    "preparationAndLacing": {
+      "step": "01 / 编装",
+      "title": "检查零件与编法",
+      "description": "检查轮圈、花鼓、辐条和辐条帽，再按对应编法装配。",
+      "visualLabel": "零件",
+      "visualValue": "按编法装配"
+    },
+    "spokeTension": {
+      "step": "02 / 张力",
+      "title": "平衡同侧辐条张力",
+      "description": "分多轮逐步上张力，用张力计对比同一侧的辐条。",
+      "visualLabel": "辐条张力",
+      "visualValue": "同侧对比"
+    },
+    "truingAndDish": {
+      "step": "03 / 校正",
+      "title": "校正跳动与轮圈居中",
+      "description": "测量侧向和径向跳动，再核对轮圈相对花鼓的居中位置。",
+      "visualLabel": "校正",
+      "visualValue": "跳动与居中"
+    },
+    "stressRelief": {
+      "step": "04 / 去应力",
+      "title": "去应力后复测",
+      "description": "分轮去应力并复测，直到张力和跳动读数稳定。",
+      "visualLabel": "去应力",
+      "visualValue": "循环复测"
+    },
+    "finalInspection": {
+      "step": "05 / 终检",
+      "title": "检查成品轮组",
+      "description": "确认最终张力和居中量，转动轮组检查旋转是否顺畅。",
+      "visualLabel": "质量检查",
+      "visualValue": "出厂终检"
+    },
+    "packing": {
+      "step": "06 / 包装",
+      "title": "核对配置后包装",
+      "description": "按配置安装胎垫，需配胎时装上轮胎，核对订单后包装。",
+      "visualLabel": "订单配置",
+      "visualValue": "按规格完成"
+    }
+  },
   "steps": {
     "preparation": {
       "title": "准备工作",

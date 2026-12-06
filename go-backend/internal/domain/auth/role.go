@@ -154,27 +154,21 @@ const (
 
 	PermSystemManage Permission = "system:manage"
 
-	PermOpsDomainView      Permission = "ops:domain:view"
-	PermOpsDomainEdit      Permission = "ops:domain:edit"
-	PermOpsDomainSync      Permission = "ops:domain:sync"
-	PermOpsView            Permission = "ops:view"
-	PermOpsConnectorView   Permission = "ops:connector:view"
-	PermOpsConnectorEdit   Permission = "ops:connector:edit"
-	PermOpsVPSView         Permission = "ops:vps:view"
-	PermOpsVPSEdit         Permission = "ops:vps:edit"
-	PermOpsVPSSync         Permission = "ops:vps:sync"
-	PermOpsProjectView     Permission = "ops:project:view"
-	PermOpsProjectEdit     Permission = "ops:project:edit"
-	PermOpsProjectSync     Permission = "ops:project:sync"
-	PermOpsDeployView      Permission = "ops:deploy:view"
-	PermOpsDeployDryRun    Permission = "ops:deploy:dry_run"
-	PermOpsDeployExecute   Permission = "ops:deploy:execute"
-	PermOpsDeployRollback  Permission = "ops:deploy:rollback"
-	PermOpsWorkflowApprove Permission = "ops:workflow:approve"
-	PermOpsBackupView      Permission = "ops:backup:view"
-	PermOpsBackupExport    Permission = "ops:backup:export"
-	PermOpsBackupUpload    Permission = "ops:backup:upload"
-	PermOpsBackupRestore   Permission = "ops:backup:restore"
+	PermOpsDomainView    Permission = "ops:domain:view"
+	PermOpsDomainEdit    Permission = "ops:domain:edit"
+	PermOpsDomainSync    Permission = "ops:domain:sync"
+	PermOpsView          Permission = "ops:view"
+	PermOpsConnectorView Permission = "ops:connector:view"
+	PermOpsConnectorEdit Permission = "ops:connector:edit"
+	PermOpsVPSView       Permission = "ops:vps:view"
+	PermOpsProjectView   Permission = "ops:project:view"
+	PermOpsProjectEdit   Permission = "ops:project:edit"
+	PermOpsProjectSync   Permission = "ops:project:sync"
+	PermOpsBackupView    Permission = "ops:backup:view"
+	PermOpsBackupExport  Permission = "ops:backup:export"
+	PermOpsBackupDelete  Permission = "ops:backup:delete"
+	PermOpsBackupUpload  Permission = "ops:backup:upload"
+	PermOpsBackupRestore Permission = "ops:backup:restore"
 
 	PermServicesView   Permission = "services:view"
 	PermServicesManage Permission = "services:manage"
@@ -209,12 +203,11 @@ var RolePermissions = map[Role][]Permission{
 		PermSEOView, PermSEOEdit, PermURLView, PermURLEdit, PermAnalyticsView, PermAnalyticsEdit,
 		PermLogsView,
 		PermSystemManage,
-		PermOpsBackupView, PermOpsBackupExport, PermOpsBackupUpload, PermOpsBackupRestore,
+		PermOpsBackupView, PermOpsBackupExport, PermOpsBackupDelete, PermOpsBackupUpload, PermOpsBackupRestore,
 		PermOpsView, PermOpsDomainView, PermOpsDomainEdit, PermOpsDomainSync,
 		PermOpsConnectorView, PermOpsConnectorEdit,
-		PermOpsVPSView, PermOpsVPSEdit, PermOpsVPSSync,
-		PermOpsProjectView, PermOpsProjectEdit, PermOpsProjectSync, PermOpsDeployView,
-		PermOpsDeployDryRun, PermOpsDeployExecute, PermOpsDeployRollback, PermOpsWorkflowApprove,
+		PermOpsVPSView,
+		PermOpsProjectView, PermOpsProjectEdit, PermOpsProjectSync,
 		PermServicesView, PermServicesManage,
 		PermWorkbenchFeedView, PermWorkbenchFeedCreate, PermWorkbenchFeedEdit, PermWorkbenchFeedDelete,
 	},
@@ -242,9 +235,8 @@ var RolePermissions = map[Role][]Permission{
 		PermLogsView,
 		PermOpsView, PermOpsDomainView, PermOpsDomainEdit, PermOpsDomainSync,
 		PermOpsConnectorView, PermOpsConnectorEdit,
-		PermOpsVPSView, PermOpsVPSEdit, PermOpsVPSSync,
-		PermOpsProjectView, PermOpsProjectEdit, PermOpsProjectSync, PermOpsDeployView,
-		PermOpsDeployDryRun, PermOpsDeployExecute, PermOpsDeployRollback, PermOpsWorkflowApprove,
+		PermOpsVPSView,
+		PermOpsProjectView, PermOpsProjectEdit, PermOpsProjectSync,
 		PermServicesView, PermServicesManage,
 		PermWorkbenchFeedView, PermWorkbenchFeedCreate, PermWorkbenchFeedEdit, PermWorkbenchFeedDelete,
 	},

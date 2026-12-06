@@ -290,7 +290,7 @@ onMounted(() => {
 .product-category-navigation-cards__title {
   min-width: 0;
   color: var(--tz-text-primary);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 850;
   line-height: 1.2;
   overflow: hidden;
@@ -322,7 +322,7 @@ onMounted(() => {
   background: rgba(5, 150, 105, 0.18);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
   color: var(--tz-text-primary);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0;
   line-height: 1.15;
@@ -459,11 +459,11 @@ onMounted(() => {
 }
 
 .product-category-navigation-cards--compact .product-category-navigation-cards__name {
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .product-category-navigation-cards--compact .product-category-navigation-cards__count {
-  font-size: 11px;
+  font-size: 14px;
 }
 
 .product-category-navigation-cards__footer::before {
@@ -499,7 +499,7 @@ onMounted(() => {
 
 .product-category-navigation-cards__count {
   color: var(--tz-text-muted);
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 750;
   line-height: 1;
   white-space: nowrap;

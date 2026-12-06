@@ -26,15 +26,8 @@ func (s *ProductService) validateBicycleTireProductTypeAndSystemCategoryBinding(
 	if err != nil {
 		return err
 	}
-	if category.Slug != product.BicycleTireProductCategorySlug || !category.IsEnabled || category.Depth != 2 || category.ParentID == nil {
-		return fmt.Errorf("%w: bicycle tires require the enabled tire category under wheel-components", ErrProductCategoryInvalid)
+	if category.Slug != product.BicycleTireProductCategorySlug || !category.IsEnabled {
+		return fmt.Errorf("%w: bicycle tires require the enabled tire system category", ErrProductCategoryInvalid)
 	}
-	parent, err := s.productCategoryRepo.FindByID(*category.ParentID)
-	if err != nil {
-		return fmt.Errorf("%w: tire category parent is unavailable", ErrProductCategoryInvalid)
-	}
-	if parent.Slug != SystemProductCategoryWheelComponentsSlug || !parent.IsEnabled || parent.Depth != 1 || parent.ParentID != nil {
-		return fmt.Errorf("%w: tire category must remain under the enabled wheel-components root", ErrProductCategoryInvalid)
-	}
-	return nil
+	return s.validateEnabledSystemProductCategoryPath(*category)
 }

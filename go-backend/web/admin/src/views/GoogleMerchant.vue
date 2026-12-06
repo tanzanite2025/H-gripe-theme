@@ -20,9 +20,9 @@
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Channel Connection</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Channel Connection</p>
           <h2 class="mt-1 text-sm font-black">Google 账号与 API 连接</h2>
-          <p class="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
+          <p class="mt-1 max-w-3xl text-[14px] leading-5 text-muted-foreground">
             账号连接和 Merchant 配置只属于这个渠道页面，不会写入站内商品。
           </p>
         </div>
@@ -31,7 +31,7 @@
 
       <div class="mt-4 grid gap-3 md:grid-cols-5">
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Google 账号</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Google 账号</p>
  <p class="mt-2 truncate text-sm font-bold">{{ connection.google_account_email || '尚未绑定'}}</p>
         </div>
         <AdminFormField label="Merchant Account ID">
@@ -75,13 +75,13 @@
         </div>
       </div>
 
-      <p v-if="connection.last_error" class="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-xs text-destructive">
+      <p v-if="connection.last_error" class="mt-3 rounded-lg border border-destructive/30 bg-destructive/10 px-3 py-2 text-[14px] text-destructive">
         {{ connection.last_error }}
       </p>
-      <p v-if="!connection.oauth_configured || !connection.token_encryption_configured" class="mt-3 text-xs text-amber-700 dark:text-amber-200">
+      <p v-if="!connection.oauth_configured || !connection.token_encryption_configured" class="mt-3 text-[14px] text-amber-700 dark:text-amber-200">
         服务端尚未完成 Google Merchant OAuth 配置，连接按钮暂不可用。
       </p>
-      <p v-else-if="connection.connected" class="mt-3 text-xs text-muted-foreground">
+      <p v-else-if="connection.connected" class="mt-3 text-[14px] text-muted-foreground">
         Merchant Account: {{ connection.merchant_account_id || '未配置' }} · Data Source: {{ connection.data_source_id || '未配置' }} · Storefront: {{ connection.storefront_base_url || '未配置' }}
       </p>
     </section>
@@ -89,7 +89,7 @@
     <section class="border-y bg-muted/10 py-4">
       <div class="flex flex-wrap items-center justify-between gap-3 px-1">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Remote Catalog</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Remote Catalog</p>
           <h2 class="mt-1 text-sm font-black">Google Merchant 已处理商品</h2>
         </div>
         <Button
@@ -117,7 +117,7 @@
         </TableHeader>
         <TableBody>
           <TableEmpty v-if="remoteProducts.length === 0" :colspan="6">
-            <div class="py-7 text-center text-xs text-muted-foreground">Google Merchant 中暂未返回已处理商品</div>
+            <div class="py-7 text-center text-[14px] text-muted-foreground">Google Merchant 中暂未返回已处理商品</div>
           </TableEmpty>
           <TableRow v-for="remoteProduct in remoteProducts" :key="remoteProduct.name">
             <TableCell>
@@ -139,17 +139,17 @@
                     {{ remoteProduct.product_attributes?.title || remoteProduct.offer_id }}
                   </a>
                   <p v-else class="truncate text-sm font-bold">{{ remoteProduct.product_attributes?.title || remoteProduct.offer_id }}</p>
-                  <p class="mt-0.5 truncate text-xs text-muted-foreground">{{ remoteProduct.name }}</p>
+                  <p class="mt-0.5 truncate text-[14px] text-muted-foreground">{{ remoteProduct.name }}</p>
                 </div>
               </div>
             </TableCell>
- <TableCell class="font-mono text-xs">{{ remoteProduct.offer_id || '-'}}</TableCell>
-            <TableCell class="font-mono text-xs">
+ <TableCell class="font-mono text-[14px]">{{ remoteProduct.offer_id || '-'}}</TableCell>
+            <TableCell class="font-mono text-[14px]">
               <span>{{ formatRemotePrice(remoteProduct.product_attributes?.price) }}</span>
             </TableCell>
             <TableCell><AdminStatusBadge :tone="remoteAvailabilityTone(remoteProduct.product_attributes?.availability)">{{ remoteAvailabilityLabel(remoteProduct.product_attributes?.availability) }}</AdminStatusBadge></TableCell>
             <TableCell><AdminStatusBadge :tone="remoteStatusTone(remoteProduct)">{{ remoteStatusLabel(remoteProduct) }}</AdminStatusBadge></TableCell>
- <TableCell class="font-mono text-xs">{{ remoteProduct.content_language || '-'}} / {{ remoteProduct.feed_label || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ remoteProduct.content_language || '-'}} / {{ remoteProduct.feed_label || '-'}}</TableCell>
           </TableRow>
         </TableBody>
       </Table>
@@ -161,7 +161,7 @@
       </div>
     </AdminTablePanel>
 
-    <section v-else class="border-y py-5 text-center text-xs text-muted-foreground">
+    <section v-else class="border-y py-5 text-center text-[14px] text-muted-foreground">
       连接 Google 账号并填写 Merchant Account ID 后，可在这里查看 Google 已处理商品。
     </section>
 
@@ -180,15 +180,15 @@
         </TableHeader>
         <TableBody>
           <TableEmpty v-if="offers.length === 0" :colspan="7">
-            <div class="py-8 text-center text-xs text-muted-foreground">还没有选择要同步的 SKU</div>
+            <div class="py-8 text-center text-[14px] text-muted-foreground">还没有选择要同步的 SKU</div>
           </TableEmpty>
           <TableRow v-for="offer in offers" :key="offer.id">
             <TableCell class="font-bold">{{ offer.product?.name || `商品 #${offer.product_id}` }}</TableCell>
-            <TableCell class="font-mono text-xs">{{ offer.variant?.sku || `SKU #${offer.variant_id}` }}</TableCell>
- <TableCell class="font-mono text-xs">{{ offer.target_country || '-'}} / {{ offer.currency_code || '-'}}</TableCell>
-            <TableCell class="font-mono text-xs">{{ offer.offer_id }}</TableCell>
+            <TableCell class="font-mono text-[14px]">{{ offer.variant?.sku || `SKU #${offer.variant_id}` }}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ offer.target_country || '-'}} / {{ offer.currency_code || '-'}}</TableCell>
+            <TableCell class="font-mono text-[14px]">{{ offer.offer_id }}</TableCell>
             <TableCell><AdminStatusBadge :tone="statusTone(offer.sync_status)">{{ statusLabel(offer.sync_status) }}</AdminStatusBadge></TableCell>
-            <TableCell class="text-xs text-muted-foreground">
+            <TableCell class="text-[14px] text-muted-foreground">
               <div>{{ formatDate(offer.last_validated_at) }}</div>
               <div v-if="offer.last_sync_at" class="mt-1">同步 {{ formatDate(offer.last_sync_at) }}</div>
               <div v-if="offer.last_error" class="mt-1 max-w-56 truncate text-destructive" :title="offer.last_error">{{ offer.last_error }}</div>

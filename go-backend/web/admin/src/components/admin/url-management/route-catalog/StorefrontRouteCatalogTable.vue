@@ -31,15 +31,15 @@
                 :href="storefrontHref(item.path)"
                 target="_blank"
                 rel="noreferrer"
- class="mt-1 block truncate font-mono text-[10px] text-primary hover:underline"
+ class="mt-1 block truncate font-mono text-[14px] text-primary hover:underline"
                 @click.stop
               >
                 {{ item.path }}
               </a>
- <p v-if="item.source_key" class="mt-1 truncate text-[10px] text-muted-foreground">
+ <p v-if="item.source_key" class="mt-1 truncate text-[14px] text-muted-foreground">
                 KEY / {{ item.source_key }}
               </p>
- <p v-if="item.duplicate_group_key" class="mt-1 truncate text-[10px] text-rose-600">
+ <p v-if="item.duplicate_group_key" class="mt-1 truncate text-[14px] text-rose-600">
                 路径冲突 / {{ item.duplicate_group_key }}
               </p>
             </div>
@@ -48,7 +48,7 @@
             <AdminStatusBadge :tone="sourceTone(item.source_type)">
               {{ sourceLabel(item.source_type) }}
             </AdminStatusBadge>
- <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ item.locale }}</p>
+ <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ item.locale }}</p>
           </TableCell>
           <TableCell>
  <div class="flex flex-wrap items-center gap-1">
@@ -57,7 +57,7 @@
               </AdminStatusBadge>
               <AdminStatusBadge v-if="item.is_alias" tone="gray">Alias</AdminStatusBadge>
             </div>
- <div class="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[10px] text-muted-foreground">
+ <div class="mt-2 flex flex-wrap gap-x-2 gap-y-1 text-[14px] text-muted-foreground">
  <span :class="item.is_searchable ? 'text-emerald-600': ''">搜 {{ item.is_searchable ? '是': '否'}}</span>
  <span :class="item.is_checkable ? 'text-emerald-600': ''">检 {{ item.is_checkable ? '是': '否'}}</span>
  <span :class="item.is_indexable ? 'text-emerald-600': ''">索引 {{ item.is_indexable ? '是': '否'}}</span>
@@ -67,23 +67,23 @@
             <AdminStatusBadge :tone="checkTone(item.last_check_status)">
               {{ checkLabel(item.last_check_status, item.last_http_status) }}
             </AdminStatusBadge>
- <p class="mt-1 text-[10px] text-muted-foreground">
+ <p class="mt-1 text-[14px] text-muted-foreground">
               {{ item.last_response_ms ? `${item.last_response_ms} ms` : '暂无响应耗时' }}
               <span v-if="item.last_redirect_count"> · {{ item.last_redirect_count }} 次跳转</span>
             </p>
- <p v-if="item.last_check_error" class="mt-1 max-w-40 truncate text-[10px] text-rose-600" :title="item.last_check_error">
+ <p v-if="item.last_check_error" class="mt-1 max-w-40 truncate text-[14px] text-rose-600" :title="item.last_check_error">
               {{ item.last_check_error }}
             </p>
           </TableCell>
           <TableCell>
- <p class="truncate font-mono text-[10px] text-muted-foreground" :title="item.canonical_path || ''">
+ <p class="truncate font-mono text-[14px] text-muted-foreground" :title="item.canonical_path || ''">
               预期 / {{ item.canonical_path || '-' }}
             </p>
- <p class="mt-1 truncate font-mono text-[10px]" :class="item.last_final_url ? 'text-foreground': 'text-muted-foreground'">
+ <p class="mt-1 truncate font-mono text-[14px]" :class="item.last_final_url ? 'text-foreground': 'text-muted-foreground'">
               实际 / {{ item.last_final_url || '尚未检查' }}
             </p>
           </TableCell>
- <TableCell class="text-xs text-muted-foreground">
+ <TableCell class="text-[14px] text-muted-foreground">
             {{ formatRouteCatalogDate(item.last_checked_at) }}
           </TableCell>
  <TableCell class="text-right">

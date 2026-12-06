@@ -29,20 +29,20 @@
     </AdminPageHeader>
 
     <AdminStatsGrid :items="statItems" />
-    <p class="-mt-2 text-xs text-muted-foreground">
+    <p class="-mt-2 text-[14px] text-muted-foreground">
       统计仅包含当前路由清单，异常路由按最近一次检查统计。同步检查后，恢复的问题和移出的 URL 自动清理。
     </p>
 
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Sitemap Mapping</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Sitemap Mapping</p>
           <h2 class="mt-1 text-sm font-black">Sitemap 映射</h2>
-          <p class="mt-1 text-xs text-muted-foreground">
+          <p class="mt-1 text-[14px] text-muted-foreground">
             sitemap.xml 由后台路由台账驱动。同步来源清单时会保留未变化 URL 的检查结果；公开入口指向 {{ sitemapOverview.public_path || '/sitemap.xml' }}。
           </p>
         </div>
-        <div class="text-right text-[10px] font-mono text-muted-foreground">
+        <div class="text-right text-[14px] font-mono text-muted-foreground">
           <p>VERSION / {{ sitemapOverview.manifest_version || stats.manifest_version || '未同步' }}</p>
           <p class="mt-1">台账同步 / {{ formatDate(sitemapOverview.last_synced_at || stats.last_synced_at, '未同步') }}</p>
           <p class="mt-1">最近检测 / {{ formatDate(stats.last_checked_at, '尚无检测') }}</p>
@@ -51,26 +51,26 @@
 
       <div class="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">公开入口</p>
-          <p class="mt-1 break-all font-mono text-xs text-foreground">{{ sitemapOverview.sitemap_url || sitemapHref }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">公开入口</p>
+          <p class="mt-1 break-all font-mono text-[14px] text-foreground">{{ sitemapOverview.sitemap_url || sitemapHref }}</p>
         </div>
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">数据源</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">数据源</p>
           <p class="mt-1 text-sm font-black text-foreground">{{ sitemapOverview.source || 'storefront route catalog' }}</p>
-          <p class="mt-1 text-[10px] text-muted-foreground">{{ sitemapOverview.dynamic_source_path || '/api/v1/storefront/sitemap-routes' }}</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">{{ sitemapOverview.dynamic_source_path || '/api/v1/storefront/sitemap-routes' }}</p>
         </div>
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">标记可索引</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">标记可索引</p>
           <p class="mt-1 text-sm font-black text-foreground">{{ sitemapOverview.indexable ?? stats.indexable }}</p>
-          <p class="mt-1 text-[10px] text-muted-foreground">按台账的可索引标记统计</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">按台账的可索引标记统计</p>
         </div>
         <div class="rounded-xl border bg-background/70 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">总映射</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">总映射</p>
           <p class="mt-1 text-sm font-black text-foreground">{{ sitemapOverview.entries ?? stats.sitemap_eligible }}</p>
         </div>
       </div>
 
-      <p class="mt-3 text-xs text-muted-foreground">“标记可索引”按台账字段统计；Sitemap 映射只计符合实际导出规则的路由。</p>
+      <p class="mt-3 text-[14px] text-muted-foreground">“标记可索引”按台账字段统计；Sitemap 映射只计符合实际导出规则的路由。</p>
     </section>
   </div>
 </template>

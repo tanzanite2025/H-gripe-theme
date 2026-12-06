@@ -136,7 +136,7 @@ const emit = defineEmits<{
   background: #059669;
   color: #ffffff;
   font-family: var(--tz-font-ui);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -152,7 +152,7 @@ const emit = defineEmits<{
   max-width: 70rem;
   margin: 3px 0 0;
   color: var(--rim-geometry-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -174,7 +174,7 @@ const emit = defineEmits<{
 .spoke-rim-geometry-step__section-title {
   margin: 0;
   color: #047857;
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.35;
 }

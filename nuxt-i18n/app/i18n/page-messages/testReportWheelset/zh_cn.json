@@ -5,6 +5,10 @@
     "prefix": "如需了解更多轮组运输和组装测试信息，",
     "link": "请查看轮组组装。"
   },
+  "navigation": {
+    "previousTests": "向前浏览测试项目",
+    "nextTests": "向后浏览测试项目"
+  },
   "labels": {
     "purpose": "测试目的：",
     "testMethod": "测试方法：",

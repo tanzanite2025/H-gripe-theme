@@ -3,7 +3,7 @@
     <p class="font-semibold tz-text-primary">
       {{ t('privacy.policyHeading') }}
     </p>
-    <p class="tz-text-muted text-xs">
+    <p class="tz-text-muted text-[14px]">
       {{ t('privacy.effectiveDate') }}
     </p>
 

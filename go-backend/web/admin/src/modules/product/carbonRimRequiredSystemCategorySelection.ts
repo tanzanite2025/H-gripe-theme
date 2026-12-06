@@ -1,20 +1,15 @@
 import type { ProductCategoryRecord } from '@/api/productCategories'
+import {
+  buildEnabledSystemProductCategoryDisplayPath,
+  requireEnabledSystemProductCategory,
+} from './requiredSystemProductCategorySelection'
 
 export const carbonRimSystemCategorySlug = 'carbon-rim'
 
-export const requireCarbonRimSystemCategory = (categories: ProductCategoryRecord[]): ProductCategoryRecord => {
-  const category = categories.find(item => item.slug === carbonRimSystemCategorySlug)
-  const parent = categories.find(item => item.id === category?.parent_id)
-  if (!category || category.id <= 0 || !category.is_enabled || category.depth !== 2
-    || !parent || parent.slug !== 'wheel-components' || !parent.is_enabled
-    || parent.parent_id != null || parent.depth !== 1) {
-    throw new Error('碳圈系统分类不可用，请检查数据库迁移和 Wheel Components → Carbon Rim 分类配置')
-  }
-  return category
-}
+export const requireCarbonRimSystemCategory = (categories: ProductCategoryRecord[]): ProductCategoryRecord => (
+  requireEnabledSystemProductCategory(categories, carbonRimSystemCategorySlug, '碳圈')
+)
 
-export const buildCarbonRimRequiredSystemCategoryDisplayPath = (categories: ProductCategoryRecord[]): string => {
-  const category = requireCarbonRimSystemCategory(categories)
-  const parent = categories.find(item => item.id === category.parent_id)!
-  return `${parent.name} → ${category.name}`
-}
+export const buildCarbonRimRequiredSystemCategoryDisplayPath = (categories: ProductCategoryRecord[]): string => (
+  buildEnabledSystemProductCategoryDisplayPath(categories, carbonRimSystemCategorySlug, '碳圈')
+)

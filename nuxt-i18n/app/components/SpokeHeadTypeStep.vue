@@ -192,7 +192,7 @@ const selectedType = computed({
   height: 24px;
   flex: 0 0 auto;
   border-radius: 9999px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -255,7 +255,7 @@ const selectedType = computed({
   border-radius: 14px;
   background: #f8fafc;
   color: var(--head-step-muted);
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.55;
 }
 

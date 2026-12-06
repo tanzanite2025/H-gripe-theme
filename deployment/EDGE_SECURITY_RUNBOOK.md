@@ -4,6 +4,9 @@ This runbook defines the production boundary for CDN, WAF, client IP handling,
 and upload protection. Nginx and the Go API are origin controls; they are not
 a replacement for a CDN or a network-layer DDoS service.
 
+For the Cloudflare Zone setting baseline, Web Analytics policy, cache boundaries,
+and investigation sequence, use [CLOUDFLARE_PRODUCTION_CONFIGURATION_AND_TROUBLESHOOTING_RUNBOOK.md](CLOUDFLARE_PRODUCTION_CONFIGURATION_AND_TROUBLESHOOTING_RUNBOOK.md).
+
 ## Required Topology
 
 ```text

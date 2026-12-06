@@ -12,7 +12,7 @@
         <div class="flex min-w-0 items-start justify-between gap-4 rounded-lg border bg-muted/20 px-3 py-3">
           <div class="min-w-0">
             <p class="truncate text-sm font-black">{{ product.name || `商品 #${product.id}` }}</p>
-            <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">
+            <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
               ID {{ product.id }} · {{ primarySku(product) }}
             </p>
           </div>
@@ -28,7 +28,7 @@
             <div class="flex items-end justify-between gap-3">
               <div>
                 <h2 class="text-sm font-black tracking-tight">商品默认规则</h2>
-                <p class="mt-1 text-[10px] text-muted-foreground">所有没有单独 Variant 规则的 SKU 都按这里解析。</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">所有没有单独 Variant 规则的 SKU 都按这里解析。</p>
               </div>
               <Button
                 v-if="canEdit"
@@ -44,8 +44,8 @@
 
             <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
               <div class="min-w-0">
-                <p class="text-xs font-bold">{{ ruleSummary(productRule) }}</p>
-                <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">
+                <p class="text-[14px] font-bold">{{ ruleSummary(productRule) }}</p>
+                <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
                   {{ productRule ? `${productRule.rule_version || '无版本'} · ${productRule.reason || '未填写原因'}` : '未配置商品默认规则' }}
                 </p>
               </div>
@@ -58,7 +58,7 @@
           <section class="space-y-2">
             <div>
               <h2 class="text-sm font-black tracking-tight">Variant 规则</h2>
-              <p class="mt-1 text-[10px] text-muted-foreground">只有这里明确保存的 SKU 规则才会覆盖商品默认规则。</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">只有这里明确保存的 SKU 规则才会覆盖商品默认规则。</p>
             </div>
 
             <div v-if="variantRows.length" class="divide-y rounded-lg border">
@@ -68,11 +68,11 @@
                 class="flex items-center justify-between gap-3 px-3 py-3"
               >
                 <div class="min-w-0">
-                  <p class="truncate text-xs font-bold">{{ row.variant.title || '未命名 Variant' }}</p>
-                  <p class="mt-1 truncate font-mono text-[10px] text-muted-foreground">
+                  <p class="truncate text-[14px] font-bold">{{ row.variant.title || '未命名 Variant' }}</p>
+                  <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
                     {{ row.variant.sku || `Variant #${row.variant.id}` }}
                   </p>
-                  <p class="mt-1 text-[10px] text-muted-foreground/80">{{ row.summary }}</p>
+                  <p class="mt-1 text-[14px] text-muted-foreground/80">{{ row.summary }}</p>
                 </div>
                 <div class="flex shrink-0 items-center gap-2">
                   <AdminStatusBadge :tone="ruleTone(row.rule)">
@@ -92,7 +92,7 @@
                 </div>
               </div>
             </div>
-            <div v-else class="rounded-lg border border-dashed px-3 py-4 text-center text-xs text-muted-foreground">
+            <div v-else class="rounded-lg border border-dashed px-3 py-4 text-center text-[14px] text-muted-foreground">
               当前商品没有可维护的 Variant。
             </div>
           </section>
@@ -102,7 +102,7 @@
               <Info class="mt-0.5 size-4 shrink-0 text-primary" />
               <div>
                 <h2 class="text-sm font-black tracking-tight">{{ editingScopeTitle }}</h2>
-                <p class="mt-1 text-[10px] leading-5 text-muted-foreground">
+                <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
                   停用规则仍保留为历史配置，但不会参与新订单的规则解析；规则版本和原因会随订单履约快照保存。
                 </p>
               </div>
@@ -111,8 +111,8 @@
             <div class="grid gap-3 md:grid-cols-2">
               <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
                 <div>
-                  <p class="text-xs font-bold">需要编轮质检张力表</p>
-                  <p class="mt-0.5 text-[10px] text-muted-foreground">仅表示是否追加张力表证据项。</p>
+                  <p class="text-[14px] font-bold">需要编轮质检张力表</p>
+                  <p class="mt-0.5 text-[14px] text-muted-foreground">仅表示是否追加张力表证据项。</p>
                 </div>
                 <Switch v-model="ruleForm.spoke_tension_qc_required" :disabled="!canEdit || saving" aria-label="需要编轮质检张力表" />
               </div>

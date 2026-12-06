@@ -2,21 +2,25 @@
   "title": "OEM & ODM",
   "hero": {
     "title": "Global OEM & ODM Solutions",
-    "description": "Empowering your brand. We transform your concepts into world-class carbon fiber wheelsets using our advanced automated manufacturing technology."
+    "description": "OEM manufacturing and ODM development for bicycle brands, with support across rim and wheelset design, mould development, samples, testing and production planning."
+  },
+  "navigation": {
+    "ariaLabel": "OEM and ODM page navigation",
+    "allPartnershipOptions": "All partnership options"
   },
   "services": {
     "oem": {
       "title": "OEM Manufacturing",
-      "description": "Your brand, our manufacturing. Leveraging our fully automated production lines, we ensure every rim meets ISO/UCI standards with micron-level consistency in mass production.",
+      "description": "Your brand, our manufacturing. Leveraging our fully automated production lines, we ensure every rim meets ISO/UCI standards with consistent quality in mass production.",
       "features": {
-        "consistency": "Micron-level consistency",
+        "consistency": "Consistency in mass production",
         "capacity": "Scalable production capacity",
         "confidentiality": "Strict confidentiality"
       }
     },
     "odm": {
       "title": "ODM Development",
-      "description": "From concept to reality. Our 20+ member R&D team provides full-process support, including 3D modeling, mold design, layup scheduling, and aerodynamic analysis.",
+      "description": "From concept to reality, we provide development support based on project needs, including 3D modeling, mold design, layup planning and aerodynamic analysis.",
       "features": {
         "modeling": "3D Modeling & Mold Design",
         "layup": "Custom Layup Schedules",
@@ -37,6 +41,18 @@
     "quality": {
       "title": "Strict QC",
       "description": "100% full inspection on every rim. Standards that exceed ISO 4210 requirements."
+    },
+    "layupAndMolding": {
+      "title": "Carbon Layup & Molding",
+      "description": "Prepare carbon layups for different rim sections, then form rims in molds under heat and pressure."
+    },
+    "inHouseEquipment": {
+      "title": "In-House Equipment Development",
+      "description": "Most production equipment is developed in-house for the factory's manufacturing processes."
+    },
+    "dedicatedResin": {
+      "title": "Dedicated Resin Development",
+      "description": "Resin development for the requirements of carbon rim manufacturing."
     }
   },
   "process": {
@@ -47,12 +63,41 @@
       "prototyping": "Prototyping",
       "testing": "Testing",
       "production": "Production"
+    },
+    "stepDescriptions": {
+      "consultation": "Align on product goals, target market and expected order range.",
+      "engineering": "Review drawings, product references and technical requirements to agree on the project scope.",
+      "prototyping": "Build representative samples from the agreed design and manufacturing specifications.",
+      "testing": "Review the sample and test results, then record any required design adjustments.",
+      "production": "Confirm the final specification, order scope and production plan before batch manufacturing."
+    }
+  },
+  "projectPreparation": {
+    "title": "Prepare for your first discussion",
+    "description": "These details help us understand the project and identify the right OEM or ODM path.",
+    "items": {
+      "product": {
+        "title": "Product and configuration",
+        "description": "Product type, rim profile, wheelset configuration or hub requirements."
+      },
+      "designReferences": {
+        "title": "Design references",
+        "description": "Existing drawings, logo and finish references, samples or example products."
+      },
+      "orderScope": {
+        "title": "Development and order scope",
+        "description": "Whether you need design support, samples or production, plus an approximate quantity."
+      },
+      "marketRequirements": {
+        "title": "Market requirements",
+        "description": "Target market and any applicable product standards or testing requirements."
+      }
     }
   },
   "cta": {
     "title": "Ready to Build Your Brand?",
-    "description": "Get in touch with our engineering team to discuss your project requirements.",
-    "button": "Start Your Project"
+    "description": "Share your project requirements with our team and discuss the next steps for OEM manufacturing or ODM development.",
+    "button": "Discuss an OEM / ODM project"
   },
   "feedbackTitle": "Share your feedback about our OEM/ODM Services"
 }

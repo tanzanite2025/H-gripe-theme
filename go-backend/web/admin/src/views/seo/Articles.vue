@@ -18,7 +18,7 @@
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Article Resources</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Article Resources</p>
           <h2 class="mt-1 text-sm font-black">文章标题与实际路由</h2>
         </div>
         <div class="flex flex-col gap-2 sm:flex-row">

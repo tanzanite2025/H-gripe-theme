@@ -31,7 +31,7 @@
         <section class="space-y-3">
           <div>
             <h3 class="text-sm font-black uppercase text-foreground">申请商品</h3>
-            <p class="mt-1 text-xs text-muted-foreground">选择本次售后涉及的订单商品及数量。</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">选择本次售后涉及的订单商品及数量。</p>
           </div>
 
           <div class="overflow-x-auto rounded-lg border">
@@ -57,7 +57,7 @@
                     />
                   </TableCell>
                   <TableCell class="font-medium">{{ item.product_name || '-' }}</TableCell>
-                  <TableCell class="font-mono text-xs text-muted-foreground">{{ item.sku || '-' }}</TableCell>
+                  <TableCell class="font-mono text-[14px] text-muted-foreground">{{ item.sku || '-' }}</TableCell>
                   <TableCell>
                     <Input
                       :model-value="quantityFor(item)"
@@ -69,7 +69,7 @@
                       :aria-label="`${item.product_name || '商品'}的申请数量`"
                       @update:model-value="setQuantity(item, $event)"
                     />
-                    <p class="mt-1 text-right text-[10px] font-medium text-muted-foreground">最多 {{ maxQuantity(item) }} 件</p>
+                    <p class="mt-1 text-right text-[14px] font-medium text-muted-foreground">最多 {{ maxQuantity(item) }} 件</p>
                   </TableCell>
                 </TableRow>
                 <TableEmpty v-if="eligibleItems.length === 0" :colspan="4">订单中没有可申请售后的商品</TableEmpty>
@@ -209,7 +209,7 @@ watch(
 .field-label {
   display: block;
   color: hsl(var(--muted-foreground) / 0.7);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;

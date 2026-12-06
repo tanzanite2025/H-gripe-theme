@@ -24,16 +24,16 @@
       <component :is="activeJobIcon" class="size-4" />
       <div class="min-w-0 space-y-1">
         <div class="flex flex-wrap items-center gap-2">
-          <p class="text-xs font-black">{{ activeJobTitle }}</p>
+          <p class="text-[14px] font-black">{{ activeJobTitle }}</p>
           <AdminStatusBadge :tone="activeJobTone">
             {{ activeJobStatusLabel }}
           </AdminStatusBadge>
-          <span class="font-mono text-[10px] text-muted-foreground">#{{ activeJob.id }}</span>
+          <span class="font-mono text-[14px] text-muted-foreground">#{{ activeJob.id }}</span>
           <Button
             v-if="activeJobIsLive"
             size="sm"
             variant="outline"
-            class="ml-auto h-7 px-2 text-xs"
+            class="ml-auto h-7 px-2 text-[14px]"
             :disabled="cancellingJob"
             @click="cancelActiveJob"
           >
@@ -42,14 +42,14 @@
             {{ cancellingJob ? '取消中' : '取消检测' }}
           </Button>
         </div>
-        <p class="text-xs leading-5 text-foreground">
+        <p class="text-[14px] leading-5 text-foreground">
           {{ activeJobSummary }}
         </p>
-        <p class="text-[11px] leading-5 text-muted-foreground">
+        <p class="text-[14px] leading-5 text-muted-foreground">
           {{ activeJobDetail }}
         </p>
         <div v-if="activeJobIsLive" class="max-w-xl space-y-1.5 pt-1">
-          <div class="flex items-center justify-between gap-3 text-[11px]">
+          <div class="flex items-center justify-between gap-3 text-[14px]">
             <span class="text-muted-foreground">{{ activeJobProgressStageLabel }}</span>
             <span class="font-mono text-foreground">{{ activeJobProgress.completed }}/{{ activeJobProgress.total }}</span>
           </div>
@@ -60,7 +60,7 @@
             />
           </div>
         </div>
-        <p v-if="activeJob.last_error && activeJob.status !== 'cancelled'" class="text-xs leading-5 text-destructive">
+        <p v-if="activeJob.last_error && activeJob.status !== 'cancelled'" class="text-[14px] leading-5 text-destructive">
           {{ activeJob.last_error }}
         </p>
       </div>
@@ -71,7 +71,7 @@
     <section class="border bg-card p-4">
  <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_10rem_auto] lg:items-end">
  <label class="grid gap-1.5">
- <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">页面地址</span>
+ <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">页面地址</span>
           <Select
             v-model="targetURL"
             :disabled="running || !canManage || targetOptionsLoading"
@@ -91,7 +91,7 @@
           </Select>
         </label>
  <label class="grid gap-1.5">
- <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">策略</span>
+ <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">策略</span>
  <select v-model="strategy" class="h-10 border bg-background px-3 text-sm" :disabled="running">
             <option value="mobile">移动端</option>
             <option value="desktop">桌面端</option>

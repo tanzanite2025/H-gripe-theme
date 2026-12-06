@@ -1,6 +1,6 @@
 <template>
   <div class="mt-3 border-t pt-3">
-    <p v-if="comments == null" class="text-xs leading-relaxed text-muted-foreground">
+    <p v-if="comments == null" class="text-[14px] leading-relaxed text-muted-foreground">
       此快照尚未采集适用范围附注，请在数据源配置中同步最新快照。
     </p>
     <details v-else-if="commentGroups.length">
@@ -8,7 +8,7 @@
         适用范围与附注 · {{ commentCount }} 条
       </summary>
       <div class="mt-2 space-y-3 rounded-xl border bg-muted/30 p-3">
-        <p class="text-xs leading-relaxed text-muted-foreground">
+        <p class="text-[14px] leading-relaxed text-muted-foreground">
           以下为数据源原文，按税率分组，包含具体商品、服务及地区限制；同一税率下的附注不一定适用于每个类别。
         </p>
         <section v-for="group in commentGroups" :key="group.rate">
@@ -19,7 +19,7 @@
         </section>
       </div>
     </details>
-    <p v-else class="text-xs text-muted-foreground">本次采集的数据源未提供适用范围附注。</p>
+    <p v-else class="text-[14px] text-muted-foreground">本次采集的数据源未提供适用范围附注。</p>
   </div>
 </template>
 

@@ -192,7 +192,7 @@ const answerId = (itemId: string) => (
   min-width: 0;
   overflow-wrap: anywhere;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.45;
 }
@@ -254,7 +254,7 @@ const answerId = (itemId: string) => (
   justify-content: center;
   gap: 0.65rem;
   color: var(--tz-text-muted);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.5;
   text-align: center;
 }
@@ -270,7 +270,7 @@ const answerId = (itemId: string) => (
   margin-top: 1rem;
   overflow-wrap: anywhere;
   color: var(--tz-text-secondary);
-  font-size: 0.77rem;
+  font-size: 14px;
   line-height: 1.7;
 }
 

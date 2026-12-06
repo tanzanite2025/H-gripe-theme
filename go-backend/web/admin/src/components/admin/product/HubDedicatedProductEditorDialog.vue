@@ -97,7 +97,7 @@
                 @set-active="(...args) => emit('set-variant-active', ...args)"
               />
             </div>
-            <p v-if="errors.variants" class="mt-2 text-xs font-medium text-destructive">{{ errors.variants }}</p>
+            <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
           <ProductProfitabilitySection

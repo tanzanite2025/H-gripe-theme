@@ -5,13 +5,13 @@
       :key="item.key"
       class="rounded-2xl border border-dashed border-border/80 bg-card p-3"
     >
-      <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">
+      <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
         {{ item.label }}
       </p>
       <p class="mt-2 text-2xl font-black" :class="valueClass(item.tone)">
         {{ item.value }}
       </p>
-      <p class="mt-1 text-[10px] text-muted-foreground">
+      <p class="mt-1 text-[14px] text-muted-foreground">
         {{ item.detail }}
       </p>
     </div>

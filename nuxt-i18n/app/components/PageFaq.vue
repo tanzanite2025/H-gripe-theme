@@ -313,7 +313,7 @@ const answerId = (itemId: string) => (
     max-width: none;
     margin: 0.25rem 0 0;
     color: var(--tz-text-secondary) !important;
-    font-size: 0.78rem;
+    font-size: 14px;
     text-align: left;
   }
 

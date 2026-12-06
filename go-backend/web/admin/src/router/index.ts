@@ -1019,18 +1019,6 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '备份与恢复', permission: 'settings:view' }
       },
       {
-        path: 'ops/projects',
-        name: 'OpsProjects',
-        component: () => import('@/views/OpsProjects.vue'),
-        meta: { title: '项目中心', permission: 'ops:project:view' }
-      },
-      {
-        path: 'ops/deployments',
-        name: 'OpsDeployments',
-        component: () => import('@/views/OpsDeployments.vue'),
-        meta: { title: '部署中心', permission: 'ops:deploy:view' }
-      },
-      {
         path: 'ops/outbox-failures',
         name: 'OpsOutboxFailures',
         component: () => import('@/views/OpsOutboxFailures.vue'),

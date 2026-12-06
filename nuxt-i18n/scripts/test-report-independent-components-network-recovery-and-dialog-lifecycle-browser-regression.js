@@ -12,7 +12,7 @@ async function verifyIndependentTestReportNetworkRecoveryAndDialogLifecycle(page
   }
 
   async function mountIndependentTestReportControlsOnColdPage() {
-    await page.goto(`${origin}/zh_cn/technology/wheelset-test-report`)
+    await page.goto(`${origin}/zh_cn/technology/wheel-building-quality-checks`)
     await page.waitForFunction(() => {
       const nuxtApp = document.querySelector('#__nuxt')?.__vue_app__?.$nuxt
       return nuxtApp && !nuxtApp.isHydrating
@@ -174,8 +174,8 @@ async function verifyIndependentTestReportNetworkRecoveryAndDialogLifecycle(page
       const dialog = document.querySelector('dialog[open]')
       return {
         selectedTests: dialog.querySelectorAll('[data-test-report-id]').length,
-        title: dialog.querySelector('.rim-test-media-layout__title').textContent.trim(),
-        photoSlots: dialog.querySelectorAll('.rim-test-media-layout__photo-frame').length,
+        title: dialog.querySelector('.test-report-media-layout__title').textContent.trim(),
+        photoSlots: dialog.querySelectorAll('.test-report-media-layout__photo-frame').length,
       }
     })
     assertTestReportRegressionCondition(inflationTestState.selectedTests === 1 && inflationTestState.title === '打气测试' && inflationTestState.photoSlots === 4, 'An independent button must open only the inflation test', inflationTestState)
@@ -204,15 +204,15 @@ async function verifyIndependentTestReportNetworkRecoveryAndDialogLifecycle(page
     await page.locator('[data-regression-test-report-trigger]').click()
     await page.locator('dialog[open] [data-test-report-loading-state=loading]').waitFor()
     await page.evaluate(async () => {
-      await document.querySelector('#__nuxt').__vue_app__.$nuxt.$router.push('/zh_cn/technology/wheel-building-quality-checks')
+      await document.querySelector('#__nuxt').__vue_app__.$nuxt.$router.push('/zh_cn/technology/wheelset-test-report')
     })
-    await page.waitForURL('**/zh_cn/technology/wheel-building-quality-checks')
+    await page.waitForURL('**/zh_cn/technology/wheelset-test-report')
     await assertTestReportOverlayResourcesReleased('Route navigation must clean up independent dialogs')
     releaseNavigatingTestComponent()
     await page.waitForLoadState('networkidle')
     await page.unroute('**/RimImpactTestReportBlock.vue*')
     const stateAfterNavigatingResponse = await readTestReportOverlayState()
-    assertTestReportRegressionCondition(stateAfterNavigatingResponse.path === '/zh_cn/technology/wheel-building-quality-checks' && !stateAfterNavigatingResponse.dialogs && !stateAfterNavigatingResponse.layers.length && !stateAfterNavigatingResponse.overflow, 'A late response after navigation must not reopen or redirect the page', stateAfterNavigatingResponse)
+    assertTestReportRegressionCondition(stateAfterNavigatingResponse.path === '/zh_cn/technology/wheelset-test-report' && !stateAfterNavigatingResponse.dialogs && !stateAfterNavigatingResponse.layers.length && !stateAfterNavigatingResponse.overflow, 'A late response after navigation must not reopen or redirect the page', stateAfterNavigatingResponse)
     results.push('route navigation while loading from an independent root')
 
     assertTestReportRegressionCondition(!uncaughtBrowserErrors.length, 'No uncaught browser exceptions are permitted', uncaughtBrowserErrors)

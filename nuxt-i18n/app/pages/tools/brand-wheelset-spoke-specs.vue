@@ -569,7 +569,7 @@ useHead(() => ({
 .wheelset-spoke-lookup__filters h2 {
   grid-column: 1 / -1;
   margin: 0;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -605,7 +605,7 @@ useHead(() => ({
   border-radius: 999px;
   background: rgba(37, 99, 235, 0.08);
   color: #1d4ed8;
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
   text-decoration: none;
@@ -627,7 +627,7 @@ useHead(() => ({
   background: #fff;
   color: #475569;
   font: inherit;
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
@@ -654,7 +654,7 @@ useHead(() => ({
   background: #fff;
   color: var(--spoke-ink);
   font: inherit;
-  font-size: 0.74rem;
+  font-size: 14px;
 }
 
 .wheelset-spoke-lookup__search input:focus-visible,
@@ -681,14 +681,14 @@ useHead(() => ({
 
 .wheelset-spoke-lookup__matrix-heading h2 {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 850;
 }
 
 .wheelset-spoke-lookup__matrix-count {
   flex: 0 0 auto;
   color: var(--spoke-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -719,7 +719,7 @@ useHead(() => ({
   border-radius: 0.55rem;
   background: #fff;
   color: #475569;
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
   text-decoration: none;
@@ -751,7 +751,7 @@ useHead(() => ({
 .wheelset-spoke-lookup__page-summary {
   margin-left: 0.35rem;
   color: var(--spoke-muted);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -762,7 +762,7 @@ useHead(() => ({
   border-collapse: collapse;
   table-layout: fixed;
   text-align: left;
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .wheelset-spoke-lookup__table th,
@@ -778,7 +778,7 @@ useHead(() => ({
   padding-bottom: 0.75rem;
   background: var(--spoke-wash);
   color: #64748b;
-  font-size: 0.64rem;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -818,7 +818,7 @@ useHead(() => ({
   border-radius: 0.6rem;
   background: #1d4ed8;
   color: #fff;
-  font-size: 0.58rem;
+  font-size: 14px;
   font-weight: 850;
 }
 
@@ -847,7 +847,7 @@ useHead(() => ({
   border-radius: 999px;
   background: #fff7ed;
   color: #9a3412;
-  font-size: 0.57rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
   white-space: nowrap;
@@ -858,20 +858,20 @@ useHead(() => ({
 .wheelset-spoke-lookup__spoke-summary strong {
   overflow-wrap: anywhere;
   color: var(--spoke-ink);
-  font-size: 0.76rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.4;
 }
 
 .wheelset-spoke-lookup__model-copy small {
   color: var(--spoke-muted);
-  font-size: 0.65rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .wheelset-spoke-lookup__rim-depth-cell {
   color: #334155;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }
@@ -891,12 +891,12 @@ useHead(() => ({
 .wheelset-spoke-lookup__hole-crossing-row > span {
   min-width: 2.5rem;
   color: var(--spoke-muted);
-  font-size: 0.63rem;
+  font-size: 14px;
 }
 
 .wheelset-spoke-lookup__hole-crossing-row > strong {
   color: #334155;
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -909,7 +909,7 @@ useHead(() => ({
 .wheelset-spoke-lookup__spoke-summary > span,
 .wheelset-spoke-lookup__nipple-cell > span {
   color: #475569;
-  font-size: 0.69rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.45;
 }
@@ -927,7 +927,7 @@ useHead(() => ({
 .wheelset-spoke-lookup__nipple-cell > span {
   margin-top: 0.18rem;
   color: var(--spoke-blue);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -989,7 +989,7 @@ useHead(() => ({
   }
 
   .wheelset-spoke-lookup__matrix-heading h2 {
-    font-size: 0.76rem;
+    font-size: 14px;
   }
 
   .wheelset-spoke-lookup__table {

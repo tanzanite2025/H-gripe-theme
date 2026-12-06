@@ -5,7 +5,7 @@
         <DialogTitle>{{ form.id ? '编辑清关资料模板' : '新建清关资料模板' }}</DialogTitle>
         <DialogDescription>模板保存后，可在商品编辑器中一键填入四项清关资料。</DialogDescription>
       </DialogHeader>
-      <div v-if="form.id" class="rounded-md border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+      <div v-if="form.id" class="rounded-md border bg-muted/30 px-3 py-2 text-[14px] text-muted-foreground">
         <p>数据核验截至：{{ formatCustomsVerificationDate(form.verified_at) }}</p>
         <p class="mt-1">
           建议复核：{{ formatCustomsVerificationDate(form.review_due_at) }}
@@ -76,7 +76,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <p class="text-sm font-semibold">贸易救济敏感度</p>
-                <p class="mt-1 text-xs text-muted-foreground">标签只记录复核重点，不替代目的国当日的 TARIC / HTS 判定。</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">标签只记录复核重点，不替代目的国当日的 TARIC / HTS 判定。</p>
               </div>
               <Select
                 :model-value="form.trade_remedy_risk_level"
@@ -94,7 +94,7 @@
               <label
                 v-for="option in customsTradeRemedyRiskTagOptions"
                 :key="option.value"
-                class="flex items-start gap-2 rounded-md border bg-background/70 px-2.5 py-2 text-xs"
+                class="flex items-start gap-2 rounded-md border bg-background/70 px-2.5 py-2 text-[14px]"
               >
                 <input
                   type="checkbox"

@@ -240,7 +240,7 @@ watch(
   color: #ffffff;
   outline: none;
   padding: 0 0.72rem;
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 
 .address-form input:focus,
@@ -266,7 +266,7 @@ watch(
   border-radius: 999px;
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 900;
   display: inline-flex;
   align-items: center;
@@ -288,7 +288,7 @@ watch(
   color: #e7ffd1;
   padding: 0.6rem 0.8rem;
   text-align: center;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 

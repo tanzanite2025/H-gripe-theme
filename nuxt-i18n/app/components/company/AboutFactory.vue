@@ -41,7 +41,7 @@
             >
             <div class="absolute inset-0 bg-black/20"></div>
             <!-- Step Badge -->
-            <div class="absolute top-3 left-3 tz-surface-panel backdrop-blur border tz-border-subtle tz-text-primary text-xs font-mono font-bold px-2 py-1 rounded">
+            <div class="absolute top-3 left-3 tz-surface-panel backdrop-blur border tz-border-subtle tz-text-primary text-[14px] font-mono font-bold px-2 py-1 rounded">
               {{ t('companyAboutFactory.process.stepLabel') }} {{ step.step }}
             </div>
           </div>

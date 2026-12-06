@@ -148,7 +148,7 @@ const close = () => {
 
 .guide-image__caption {
   margin-top: 0.35rem;
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.4;
   color: var(--tz-text-secondary);
 }

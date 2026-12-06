@@ -163,7 +163,7 @@ const formatPriceDelta = (minor: number) => {
 .variant-option-group legend {
   margin-bottom: 0.5rem;
   color: var(--tz-text-secondary);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -172,7 +172,7 @@ const formatPriceDelta = (minor: number) => {
 .custom-option-group__error {
   margin-left: 0.5rem;
   color: var(--tz-status-danger-text);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 600;
   text-transform: none;
 }
@@ -221,7 +221,7 @@ const formatPriceDelta = (minor: number) => {
   justify-content: center;
   border-radius: 999px;
   color: var(--tz-status-danger-text);
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
 }
@@ -272,7 +272,7 @@ const formatPriceDelta = (minor: number) => {
 
 .product-variants label {
   color: var(--tz-text-secondary);
-  font-size: 0.85rem;
+  font-size: 14px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0;
@@ -320,7 +320,7 @@ const formatPriceDelta = (minor: number) => {
 
 .selected-sku-facts dt {
   color: var(--tz-text-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
@@ -329,7 +329,7 @@ const formatPriceDelta = (minor: number) => {
 .selected-sku-facts dd {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   overflow-wrap: anywhere;

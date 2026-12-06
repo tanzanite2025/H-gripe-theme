@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-black tracking-tighter uppercase">追踪任务</h2>
-        <p class="mt-1 text-xs text-muted-foreground">这里展示订单发货后生成的运单同步状态；后续定时轮询和 17TRACK webhook 都以这张任务表为落点。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">这里展示订单发货后生成的运单同步状态；后续定时轮询和 17TRACK webhook 都以这张任务表为落点。</p>
       </div>
       <div class="flex flex-wrap gap-2">
         <Button variant="outline" size="sm" :disabled="loading.trackingShipments" @click="fetchTrackingShipments">
@@ -19,7 +19,7 @@
 
     <section class="grid gap-3 md:grid-cols-3 xl:grid-cols-6">
       <div v-for="item in trackingShipmentStatusCards" :key="item.key" class="rounded-lg border bg-card p-3">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ item.label }}</p>
         <p class="mt-1 text-2xl font-black tabular-nums">{{ item.value }}</p>
       </div>
     </section>
@@ -33,7 +33,7 @@
               {{ trackingPollingState.enabled ? (trackingPollingState.running ? '运行中' : '已启用') : '已禁用' }}
             </AdminStatusBadge>
           </div>
-          <p class="mt-1 text-xs text-muted-foreground">
+          <p class="mt-1 text-[14px] text-muted-foreground">
             后端 scheduler 的当前状态。这里不取数据库历史，只显示当前服务进程内最近一次运行结果，用来判断自动同步链路是否活着。
           </p>
         </div>
@@ -45,25 +45,25 @@
 
       <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">POLICY / 策略</p>
-          <p class="mt-1 text-xs font-bold">间隔 {{ trackingPollingIntervalLabel }}</p>
-          <p class="mt-0.5 text-[10px] text-muted-foreground">每批 {{ trackingPollingState.batch_limit || 0 }} 条</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">POLICY / 策略</p>
+          <p class="mt-1 text-[14px] font-bold">间隔 {{ trackingPollingIntervalLabel }}</p>
+          <p class="mt-0.5 text-[14px] text-muted-foreground">每批 {{ trackingPollingState.batch_limit || 0 }} 条</p>
         </div>
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">LAST RUN / 最近运行</p>
-          <p class="mt-1 font-mono text-xs">{{ formatDate(trackingPollingState.last_started_at) }}</p>
-          <p class="mt-0.5 text-[10px] text-muted-foreground">结束 {{ formatDate(trackingPollingState.last_finished_at) }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">LAST RUN / 最近运行</p>
+          <p class="mt-1 font-mono text-[14px]">{{ formatDate(trackingPollingState.last_started_at) }}</p>
+          <p class="mt-0.5 text-[14px] text-muted-foreground">结束 {{ formatDate(trackingPollingState.last_finished_at) }}</p>
         </div>
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">RESULT / 结果</p>
-          <p class="mt-1 text-xs font-bold">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">RESULT / 结果</p>
+          <p class="mt-1 text-[14px] font-bold">
             命中 {{ trackingPollingState.last_matched || 0 }} / 成功 {{ trackingPollingState.last_synced || 0 }} / 失败 {{ trackingPollingState.last_failed || 0 }}
           </p>
-          <p class="mt-0.5 text-[10px] text-muted-foreground">耗时 {{ trackingPollingDurationLabel }}</p>
+          <p class="mt-0.5 text-[14px] text-muted-foreground">耗时 {{ trackingPollingDurationLabel }}</p>
         </div>
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">ERROR / 最近错误</p>
- <p class="mt-1 line-clamp-2 text-xs" :class="trackingPollingState.last_error ? 'text-destructive': 'text-muted-foreground'">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">ERROR / 最近错误</p>
+ <p class="mt-1 line-clamp-2 text-[14px]" :class="trackingPollingState.last_error ? 'text-destructive': 'text-muted-foreground'">
             {{ trackingPollingState.last_error || trackingPollingLastItemError || '无错误' }}
           </p>
         </div>
@@ -79,7 +79,7 @@
               {{ trackingWebhookState.last_accepted ? '最近成功' : (trackingWebhookState.last_error ? '最近失败' : '暂无回调') }}
             </AdminStatusBadge>
           </div>
-          <p class="mt-1 text-xs text-muted-foreground">
+          <p class="mt-1 text-[14px] text-muted-foreground">
             展示当前服务进程最近一次 17TRACK 或内部 webhook 处理结果。用于排查 URL、验签密钥、Provider 开关和运单匹配问题。
           </p>
         </div>
@@ -91,25 +91,25 @@
 
       <div class="mt-3 grid gap-3 md:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">RECEIVED / 最近接收</p>
-          <p class="mt-1 font-mono text-xs">{{ formatDate(trackingWebhookState.last_received_at) }}</p>
- <p class="mt-0.5 text-[10px] text-muted-foreground">HTTP {{ trackingWebhookState.last_http_status || '-'}} / {{ trackingWebhookDurationLabel }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">RECEIVED / 最近接收</p>
+          <p class="mt-1 font-mono text-[14px]">{{ formatDate(trackingWebhookState.last_received_at) }}</p>
+ <p class="mt-0.5 text-[14px] text-muted-foreground">HTTP {{ trackingWebhookState.last_http_status || '-'}} / {{ trackingWebhookDurationLabel }}</p>
         </div>
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SIGNATURE / 验签</p>
-          <p class="mt-1 text-xs font-bold">{{ trackingWebhookSignatureLabel }}</p>
- <p class="mt-0.5 text-[10px] text-muted-foreground">Provider {{ trackingWebhookState.last_provider_code || '-'}}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SIGNATURE / 验签</p>
+          <p class="mt-1 text-[14px] font-bold">{{ trackingWebhookSignatureLabel }}</p>
+ <p class="mt-0.5 text-[14px] text-muted-foreground">Provider {{ trackingWebhookState.last_provider_code || '-'}}</p>
         </div>
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SHIPMENT / 命中任务</p>
- <p class="mt-1 font-mono text-xs">{{ trackingWebhookState.last_tracking_number || '-'}}</p>
-          <p class="mt-0.5 text-[10px] text-muted-foreground">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SHIPMENT / 命中任务</p>
+ <p class="mt-1 font-mono text-[14px]">{{ trackingWebhookState.last_tracking_number || '-'}}</p>
+          <p class="mt-0.5 text-[14px] text-muted-foreground">
             订单 #{{ trackingWebhookState.last_order_id || '-' }} / {{ trackingWebhookState.last_carrier_code || '-' }} / {{ trackingWebhookState.last_event_count || 0 }} 事件
           </p>
         </div>
         <div class="rounded-md border bg-muted/25 p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">ERROR / 最近错误</p>
- <p class="mt-1 line-clamp-2 text-xs" :class="trackingWebhookState.last_error ? 'text-destructive': 'text-muted-foreground'">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">ERROR / 最近错误</p>
+ <p class="mt-1 line-clamp-2 text-[14px]" :class="trackingWebhookState.last_error ? 'text-destructive': 'text-muted-foreground'">
             {{ trackingWebhookState.last_error || '无错误' }}
           </p>
         </div>
@@ -119,7 +119,7 @@
     <section class="rounded-lg border bg-card p-3 shadow-xs">
       <div class="grid gap-3 lg:grid-cols-6">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SYNC / 同步状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SYNC / 同步状态</span>
           <Select v-model="filters.sync_status">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -133,7 +133,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">REGISTER / 登记状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">REGISTER / 登记状态</span>
           <Select v-model="filters.registration_status">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -146,7 +146,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 服务商</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER / 服务商</span>
           <Select v-model="filters.provider_id">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -159,7 +159,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">CARRIER / 承运商</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">CARRIER / 承运商</span>
           <Select v-model="filters.carrier_id" @update:model-value="handleCarrierFilterChange">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -172,7 +172,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SERVICE / 计费线路</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SERVICE / 计费线路</span>
           <Select v-model="filters.carrier_service_id">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -185,7 +185,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SCOPE / 轮询范围</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SCOPE / 轮询范围</span>
           <Select v-model="filters.due_only">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -198,7 +198,7 @@
 
       <div class="mt-3 grid gap-3 lg:grid-cols-[1fr_12rem_12rem_auto]">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">KEYWORD / 订单、单号、承运商代码、错误</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">KEYWORD / 订单、单号、承运商代码、错误</span>
           <Input
             v-model="filters.keyword"
             class="h-9"
@@ -208,7 +208,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">ENABLED / 启用</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">ENABLED / 启用</span>
           <Select v-model="filters.enabled">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -220,7 +220,7 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">LIMIT / 数量</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">LIMIT / 数量</span>
           <Select v-model="filters.limit">
             <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
             <SelectContent>
@@ -263,34 +263,34 @@
           <TableEmpty v-if="trackingShipments.length === 0" :colspan="10">
             <div class="flex flex-col items-center text-muted-foreground">
               <Radar class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无追踪任务；订单填写物流单号后会自动生成。</span>
+              <span class="text-[14px]">暂无追踪任务；订单填写物流单号后会自动生成。</span>
             </div>
           </TableEmpty>
           <TableRow v-for="shipment in trackingShipments" :key="shipment.id">
-            <TableCell class="font-mono text-xs font-bold">#{{ shipment.order_id }}</TableCell>
+            <TableCell class="font-mono text-[14px] font-bold">#{{ shipment.order_id }}</TableCell>
             <TableCell>
- <span class="block font-mono text-xs font-bold">{{ shipment.tracking_number || '-'}}</span>
- <span class="block font-mono text-[10px] text-muted-foreground/70">{{ shipment.provider_carrier_code || '-'}}</span>
+ <span class="block font-mono text-[14px] font-bold">{{ shipment.tracking_number || '-'}}</span>
+ <span class="block font-mono text-[14px] text-muted-foreground/70">{{ shipment.provider_carrier_code || '-'}}</span>
             </TableCell>
             <TableCell>
-              <span class="block font-bold text-xs">{{ trackingShipmentProviderName(shipment) }}</span>
+              <span class="block font-bold text-[14px]">{{ trackingShipmentProviderName(shipment) }}</span>
               <AdminStatusBadge :tone="trackingShipmentRegistrationTone(shipment.registration_status)" class="mt-1">
                 {{ trackingShipmentRegistrationLabel(shipment.registration_status) }}
               </AdminStatusBadge>
             </TableCell>
             <TableCell>
-              <span class="block text-xs font-bold">{{ trackingShipmentCarrierLabel(shipment) }}</span>
-              <span class="block text-[10px] text-muted-foreground/70">{{ trackingShipmentServiceLabel(shipment) }}</span>
+              <span class="block text-[14px] font-bold">{{ trackingShipmentCarrierLabel(shipment) }}</span>
+              <span class="block text-[14px] text-muted-foreground/70">{{ trackingShipmentServiceLabel(shipment) }}</span>
             </TableCell>
             <TableCell>
               <AdminStatusBadge :tone="trackingShipmentStatusTone(shipment.sync_status)">
                 {{ trackingShipmentStatusLabel(shipment.sync_status) }}
               </AdminStatusBadge>
             </TableCell>
-            <TableCell class="text-right font-mono text-xs tabular-nums">{{ shipment.event_count || 0 }}</TableCell>
-            <TableCell class="font-mono text-[10px] text-muted-foreground">{{ formatDate(shipment.last_synced_at) }}</TableCell>
-            <TableCell class="font-mono text-[10px] text-muted-foreground">{{ formatDate(shipment.next_sync_at) }}</TableCell>
- <TableCell class="max-w-80 truncate text-xs text-destructive">{{ shipment.last_error || '-'}}</TableCell>
+            <TableCell class="text-right font-mono text-[14px] tabular-nums">{{ shipment.event_count || 0 }}</TableCell>
+            <TableCell class="font-mono text-[14px] text-muted-foreground">{{ formatDate(shipment.last_synced_at) }}</TableCell>
+            <TableCell class="font-mono text-[14px] text-muted-foreground">{{ formatDate(shipment.next_sync_at) }}</TableCell>
+ <TableCell class="max-w-80 truncate text-[14px] text-destructive">{{ shipment.last_error || '-'}}</TableCell>
             <TableCell class="text-right">
               <div class="inline-flex items-center gap-1">
                 <Button variant="outline" size="sm" :disabled="loading.trackingEvents" @click="openTrackingEvents(shipment)">
@@ -334,26 +334,26 @@
 
         <section v-if="selectedTrackingShipment" class="grid gap-3 md:grid-cols-4">
           <div class="rounded-lg border bg-muted/25 p-3">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER</p>
-            <p class="mt-1 text-xs font-bold">{{ trackingShipmentProviderName(selectedTrackingShipment) }}</p>
- <p class="mt-0.5 font-mono text-[10px] text-muted-foreground">{{ selectedTrackingShipment.provider_carrier_code || '-'}}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">PROVIDER</p>
+            <p class="mt-1 text-[14px] font-bold">{{ trackingShipmentProviderName(selectedTrackingShipment) }}</p>
+ <p class="mt-0.5 font-mono text-[14px] text-muted-foreground">{{ selectedTrackingShipment.provider_carrier_code || '-'}}</p>
           </div>
           <div class="rounded-lg border bg-muted/25 p-3">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">CARRIER</p>
-            <p class="mt-1 text-xs font-bold">{{ trackingShipmentCarrierLabel(selectedTrackingShipment) }}</p>
-            <p class="mt-0.5 text-[10px] text-muted-foreground">{{ trackingShipmentServiceLabel(selectedTrackingShipment) }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">CARRIER</p>
+            <p class="mt-1 text-[14px] font-bold">{{ trackingShipmentCarrierLabel(selectedTrackingShipment) }}</p>
+            <p class="mt-0.5 text-[14px] text-muted-foreground">{{ trackingShipmentServiceLabel(selectedTrackingShipment) }}</p>
           </div>
           <div class="rounded-lg border bg-muted/25 p-3">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SYNC</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SYNC</p>
             <AdminStatusBadge :tone="trackingShipmentStatusTone(selectedTrackingShipment.sync_status)" class="mt-1">
               {{ trackingShipmentStatusLabel(selectedTrackingShipment.sync_status) }}
             </AdminStatusBadge>
-            <p class="mt-2 font-mono text-[10px] text-muted-foreground">{{ formatDate(selectedTrackingShipment.last_synced_at) }}</p>
+            <p class="mt-2 font-mono text-[14px] text-muted-foreground">{{ formatDate(selectedTrackingShipment.last_synced_at) }}</p>
           </div>
           <div class="rounded-lg border bg-muted/25 p-3">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">EVENTS</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">EVENTS</p>
             <p class="mt-1 text-2xl font-black tabular-nums">{{ trackingEvents.length }}</p>
-            <p class="mt-0.5 text-[10px] text-muted-foreground">任务记录 {{ selectedTrackingShipment.event_count || 0 }} 条</p>
+            <p class="mt-0.5 text-[14px] text-muted-foreground">任务记录 {{ selectedTrackingShipment.event_count || 0 }} 条</p>
           </div>
         </section>
 
@@ -365,7 +365,7 @@
         <div v-else-if="trackingEvents.length === 0" class="flex flex-col items-center rounded-lg border border-dashed p-8 text-muted-foreground">
           <Radar class="mb-2 size-8 opacity-55" />
           <p class="text-sm font-bold">暂无轨迹事件</p>
-          <p class="mt-1 text-xs">同步或 Webhook 成功后会写入 tracking_events，并在这里展示。</p>
+          <p class="mt-1 text-[14px]">同步或 Webhook 成功后会写入 tracking_events，并在这里展示。</p>
         </div>
 
         <ol v-else class="relative ml-2 space-y-4 border-l pl-5">
@@ -378,14 +378,14 @@
                     <AdminStatusBadge :tone="trackingEventStatusTone(event.status)">
                       {{ event.status || 'UNKNOWN' }}
                     </AdminStatusBadge>
- <span class="font-mono text-xs text-muted-foreground">{{ event.provider_carrier_code || selectedTrackingShipment?.provider_carrier_code || '-'}}</span>
+ <span class="font-mono text-[14px] text-muted-foreground">{{ event.provider_carrier_code || selectedTrackingShipment?.provider_carrier_code || '-'}}</span>
                   </div>
  <p class="mt-2 text-sm font-bold">{{ event.description || '无事件描述'}}</p>
- <p class="mt-1 text-xs text-muted-foreground">{{ event.location || '无地点信息'}}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ event.location || '无地点信息'}}</p>
                 </div>
                 <div class="text-right">
-                  <p class="font-mono text-xs font-bold">{{ formatDate(event.event_time) }}</p>
-                  <p class="mt-1 font-mono text-[10px] text-muted-foreground">created {{ formatDate(event.created_at) }}</p>
+                  <p class="font-mono text-[14px] font-bold">{{ formatDate(event.event_time) }}</p>
+                  <p class="mt-1 font-mono text-[14px] text-muted-foreground">created {{ formatDate(event.created_at) }}</p>
                 </div>
               </div>
             </div>

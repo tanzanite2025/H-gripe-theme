@@ -1014,12 +1014,12 @@
     --tz-type-section-title: clamp(1rem, 0.24vw + 0.94rem, 1.16rem);
     --tz-type-card-title: clamp(0.94rem, 0.2vw + 0.88rem, 1.08rem);
     --tz-type-faq-title: clamp(1.06rem, 0.32vw + 0.92rem, 1.28rem);
-    --tz-type-faq-category: clamp(0.84rem, 0.16vw + 0.8rem, 0.95rem);
-    --tz-type-faq-question: clamp(0.84rem, 0.1vw + 0.8rem, 0.92rem);
-    --tz-type-faq-answer: clamp(0.82rem, 0.08vw + 0.79rem, 0.88rem);
-    --tz-type-description: clamp(0.8125rem, 0.12vw + 0.78rem, 0.9rem);
-    --tz-type-caption: clamp(0.75rem, 0.08vw + 0.73rem, 0.8125rem);
-    --tz-type-micro-label: clamp(0.6875rem, 0.06vw + 0.67rem, 0.75rem);
+    --tz-type-faq-category: clamp(0.875rem, 0.16vw + 0.8rem, 0.95rem);
+    --tz-type-faq-question: clamp(0.875rem, 0.1vw + 0.8rem, 0.92rem);
+    --tz-type-faq-answer: clamp(0.875rem, 0.08vw + 0.79rem, 0.88rem);
+    --tz-type-description: clamp(0.875rem, 0.12vw + 0.78rem, 0.9rem);
+    --tz-type-caption: 0.875rem;
+    --tz-type-micro-label: 0.875rem;
     /* Match the compact pill buttons in the page feedback card. */
     --tz-pill-button-min-height: 2.25rem;
     --tz-pill-button-line-height: 1.25rem;
@@ -1029,10 +1029,10 @@
       navigation. Page roots must not add their own arbitrary top offsets.
     */
     --tz-page-content-top-gap: clamp(1rem, 1vw, 1.25rem);
-    --tz-site-header-mobile-topbar-height: 50px;
+    --tz-site-header-mobile-topbar-height: 54px;
     --tz-site-header-mobile-nav-height: 44px;
     --tz-site-header-mobile-breadcrumb-height: 32px;
-    --tz-site-header-mobile-stack-height: 126px;
+    --tz-site-header-mobile-stack-height: calc(var(--tz-site-header-mobile-topbar-height) + var(--tz-site-header-mobile-nav-height) + var(--tz-site-header-mobile-breadcrumb-height));
     --tz-site-header-desktop-mainbar-height: 64px;
     --tz-site-header-desktop-breadcrumb-height: 31px;
     --tz-site-header-desktop-stack-height: 95px;
@@ -1150,6 +1150,12 @@
   textarea,
   select {
     font: inherit;
+  }
+
+  small,
+  sup,
+  sub {
+    font-size: max(14px, 0.8em);
   }
 
   @supports (height: 100svh) {
@@ -1542,7 +1548,7 @@
 
   .tz-page-title {
     margin: 0 0 0.75rem;
-    font-size: var(--tz-type-page-title);
+    font-size: max(14px, var(--tz-type-page-title));
     line-height: 1.18;
     font-weight: 700;
     letter-spacing: -0.015em;
@@ -1550,35 +1556,35 @@
 
   .tz-section-title {
     margin: 0 0 0.5rem;
-    font-size: var(--tz-type-section-title);
+    font-size: max(14px, var(--tz-type-section-title));
     line-height: 1.35;
     font-weight: 600;
   }
 
   .tz-card-title {
     margin: 0;
-    font-size: var(--tz-type-card-title);
+    font-size: max(14px, var(--tz-type-card-title));
     line-height: 1.35;
     font-weight: 700;
   }
 
   .tz-description {
-    font-size: var(--tz-type-description);
+    font-size: max(14px, var(--tz-type-description));
     line-height: 1.58;
   }
 
   .tz-caption {
-    font-size: var(--tz-type-caption);
+    font-size: max(14px, var(--tz-type-caption));
     line-height: 1.5;
   }
 
   .tz-micro-label {
-    font-size: var(--tz-type-micro-label);
+    font-size: max(14px, var(--tz-type-micro-label));
     line-height: 1.22;
   }
 
   .tz-compact-label {
-    font-size: var(--tz-type-micro-label);
+    font-size: max(14px, var(--tz-type-micro-label));
     line-height: 1.2;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -1587,27 +1593,27 @@
   .support-page__title,
   .company-page__title,
   .products-page__title {
-    font-size: var(--tz-type-page-title);
+    font-size: max(14px, var(--tz-type-page-title));
     line-height: 1.18;
   }
 
   .support-section__title,
   .company-section__title,
   .sizecharts-section__title {
-    font-size: var(--tz-type-section-title);
+    font-size: max(14px, var(--tz-type-section-title));
     line-height: 1.35;
   }
 
   .support-card__title,
   .company-card__title,
   .sizecharts-section__subheading {
-    font-size: var(--tz-type-card-title);
+    font-size: max(14px, var(--tz-type-card-title));
     line-height: 1.35;
   }
 
   .tz-faq-title {
     margin: 0 0 0.35rem;
-    font-size: var(--tz-type-faq-title);
+    font-size: max(14px, var(--tz-type-faq-title));
     line-height: 1.25;
     font-weight: 700;
     letter-spacing: -0.01em;
@@ -1615,13 +1621,13 @@
 
   .tz-faq-subtitle {
     margin: 0;
-    font-size: clamp(0.86rem, 0.16vw + 0.82rem, 0.95rem);
+    font-size: max(14px, clamp(0.86rem, 0.16vw + 0.82rem, 0.95rem));
     line-height: 1.55;
   }
 
   .tz-faq-page-title {
     margin: 0;
-    font-size: var(--tz-type-faq-category);
+    font-size: max(14px, var(--tz-type-faq-category));
     line-height: 1.35;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -1629,19 +1635,19 @@
   }
 
   .tz-faq-question {
-    font-size: var(--tz-type-faq-question);
+    font-size: max(14px, var(--tz-type-faq-question));
     line-height: 1.45;
     font-weight: 500;
   }
 
   .tz-faq-answer {
-    font-size: var(--tz-type-faq-answer);
+    font-size: max(14px, var(--tz-type-faq-answer));
     line-height: 1.7;
   }
 
   .tz-faq-answer :where(h1, h2, h3, h4, h5, h6) {
     margin: 0.75rem 0 0.35rem;
-    font-size: clamp(0.9rem, 0.16vw + 0.84rem, 1rem);
+    font-size: max(14px, clamp(0.9rem, 0.16vw + 0.84rem, 1rem));
     line-height: 1.35;
     font-weight: 600;
   }
@@ -1705,7 +1711,7 @@
   }
 
   .premium-button {
-    @apply tz-pill-button-standard-size border-none rounded-full px-5 text-[0.8rem] font-semibold cursor-pointer transition-all duration-200 no-underline;
+    @apply tz-pill-button-standard-size border-none rounded-full px-5 text-[14px] font-semibold cursor-pointer transition-all duration-200 no-underline;
     background: var(--tz-surface-card);
     color: var(--tz-text-secondary);
     border: 1px solid var(--tz-border-strong);

@@ -894,7 +894,7 @@ onBeforeUnmount(() => {
     grid-area: title;
     display: block;
     color: rgba(5, 150, 105, 0.88);
-    font-size: 0.7rem;
+    font-size: 14px;
     font-weight: 850;
     letter-spacing: 0.08em;
     text-transform: uppercase;

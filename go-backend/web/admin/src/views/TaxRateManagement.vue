@@ -53,15 +53,15 @@
               <Database class="size-5" />
             </span>
             <div class="min-w-0">
-              <p class="text-[10px] font-black uppercase tracking-[0.18em] text-sky-800/70 dark:text-sky-200/70">Tax rate data source</p>
+              <p class="text-[14px] font-black uppercase tracking-[0.18em] text-sky-800/70 dark:text-sky-200/70">Tax rate data source</p>
               <h2 class="mt-1 text-xl font-black tracking-tight text-slate-950 dark:text-white">{{ sourceConfiguration.provider_name || 'VATcomply' }}</h2>
-              <p class="mt-1 max-w-2xl text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+              <p class="mt-1 max-w-2xl text-[14px] leading-relaxed text-slate-600 dark:text-slate-300">
                 当前接入欧盟 VAT 参考数据接口，无需 API Key。接口地址由系统固定维护，不接受任意 URL。
               </p>
             </div>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <span class="rounded-full border border-emerald-600/20 bg-white/80 px-3 py-1.5 text-[10px] font-black text-emerald-700 dark:bg-card dark:text-emerald-300">
+            <span class="rounded-full border border-emerald-600/20 bg-white/80 px-3 py-1.5 text-[14px] font-black text-emerald-700 dark:bg-card dark:text-emerald-300">
               无需 API Key
             </span>
             <a
@@ -69,7 +69,7 @@
               :href="sourceConfiguration.endpoint"
               target="_blank"
               rel="noreferrer"
-              class="inline-flex items-center gap-1 rounded-full border border-sky-600/20 bg-white/80 px-3 py-1.5 text-[10px] font-black text-sky-800 hover:bg-white dark:bg-card dark:text-sky-200"
+              class="inline-flex items-center gap-1 rounded-full border border-sky-600/20 bg-white/80 px-3 py-1.5 text-[14px] font-black text-sky-800 hover:bg-white dark:bg-card dark:text-sky-200"
             >
               查看数据接口 <ExternalLink class="size-3" />
             </a>
@@ -78,7 +78,7 @@
               :href="sourceConfiguration.documentation_url"
               target="_blank"
               rel="noreferrer"
-              class="inline-flex items-center gap-1 rounded-full border border-sky-600/20 bg-white/80 px-3 py-1.5 text-[10px] font-black text-sky-800 hover:bg-white dark:bg-card dark:text-sky-200"
+              class="inline-flex items-center gap-1 rounded-full border border-sky-600/20 bg-white/80 px-3 py-1.5 text-[14px] font-black text-sky-800 hover:bg-white dark:bg-card dark:text-sky-200"
             >
               接口说明 <ExternalLink class="size-3" />
             </a>
@@ -91,10 +91,10 @@
           <div class="flex items-start justify-between gap-4">
             <div>
               <h2 class="text-base font-black tracking-tight text-foreground">采集计划</h2>
-              <p class="mt-1 text-xs leading-relaxed text-muted-foreground">启用后按所选间隔创建新的数据快照；也可以随时手动同步。</p>
+              <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">启用后按所选间隔创建新的数据快照；也可以随时手动同步。</p>
             </div>
             <span
-              class="shrink-0 rounded-full border px-3 py-1.5 text-[10px] font-black"
+              class="shrink-0 rounded-full border px-3 py-1.5 text-[14px] font-black"
               :class="sourceConfiguration.enabled
                 ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300'
                 : 'border-border bg-muted text-muted-foreground'"
@@ -112,17 +112,17 @@
                 class="size-4 rounded border-input accent-primary"
               >
               <span>
-                <span class="block text-xs font-black text-foreground">启用定时采集</span>
-                <span class="mt-1 block text-[11px] leading-relaxed text-muted-foreground">只生成来源快照，不发布到结算。</span>
+                <span class="block text-[14px] font-black text-foreground">启用定时采集</span>
+                <span class="mt-1 block text-[14px] leading-relaxed text-muted-foreground">只生成来源快照，不发布到结算。</span>
               </span>
             </label>
 
             <label class="rounded-2xl border bg-background p-4">
-              <span class="block text-xs font-black text-foreground">刷新间隔</span>
+              <span class="block text-[14px] font-black text-foreground">刷新间隔</span>
               <select
                 v-model.number="sourceConfiguration.refresh_interval_hours"
                 :disabled="!canEdit || loadingConfiguration"
-                class="mt-2 h-9 w-full rounded-xl border border-input bg-card px-3 text-xs font-bold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                class="mt-2 h-9 w-full rounded-xl border border-input bg-card px-3 text-[14px] font-bold text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <option v-for="option in refreshIntervalOptions" :key="option.hours" :value="option.hours">{{ option.label }}</option>
               </select>
@@ -130,7 +130,7 @@
           </div>
 
           <div class="mt-4 flex flex-col gap-3 rounded-2xl border border-dashed p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p class="text-xs leading-relaxed text-muted-foreground">
+            <p class="text-[14px] leading-relaxed text-muted-foreground">
               {{ sourceConfiguration.last_successful_sync_at
                 ? `上次成功采集：${formatTaxRateSnapshotTimestamp(sourceConfiguration.last_successful_sync_at)}`
                 : '尚未成功采集；启用后后台会在下一次检查时开始采集。' }}
@@ -147,30 +147,30 @@
             </Button>
           </div>
 
-          <p v-if="sourceConfiguration.last_sync_error" class="mt-4 rounded-2xl border border-rose-500/20 bg-rose-500/5 px-4 py-3 text-xs leading-relaxed text-rose-700 dark:text-rose-300">
+          <p v-if="sourceConfiguration.last_sync_error" class="mt-4 rounded-2xl border border-rose-500/20 bg-rose-500/5 px-4 py-3 text-[14px] leading-relaxed text-rose-700 dark:text-rose-300">
             最近一次采集失败：{{ sourceConfiguration.last_sync_error }}
           </p>
-          <p v-if="loadingConfiguration" class="mt-4 text-xs text-muted-foreground">正在读取税率数据源配置…</p>
+          <p v-if="loadingConfiguration" class="mt-4 text-[14px] text-muted-foreground">正在读取税率数据源配置…</p>
         </div>
 
         <div class="space-y-4 rounded-3xl border bg-card p-5">
           <div>
             <h2 class="text-base font-black tracking-tight text-foreground">数据范围与职责</h2>
-            <p class="mt-2 text-xs leading-relaxed text-muted-foreground">{{ sourceConfiguration.coverage_description || '当前数据源提供欧盟成员国 VAT 参考税率。' }}</p>
+            <p class="mt-2 text-[14px] leading-relaxed text-muted-foreground">{{ sourceConfiguration.coverage_description || '当前数据源提供欧盟成员国 VAT 参考税率。' }}</p>
           </div>
           <div class="rounded-2xl border border-amber-500/20 bg-amber-500/5 p-4">
             <div class="flex items-center gap-2 text-amber-800 dark:text-amber-200">
               <ShieldCheck class="size-4" />
-              <span class="text-xs font-black">快照只供核对</span>
+              <span class="text-[14px] font-black">快照只供核对</span>
             </div>
-            <p class="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p class="mt-2 text-[14px] leading-relaxed text-muted-foreground">
               这份来源数据不会覆盖现有税率记录，也不会改变 Checkout 的税费计算或缺失税率处理。它目前不覆盖美国州税、英国、加拿大、中国等市场。
             </p>
           </div>
           <div class="rounded-2xl border bg-muted/40 p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">最近检查时间</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">最近检查时间</p>
             <p class="mt-1 text-sm font-black text-foreground">{{ formatTaxRateSnapshotTimestamp(sourceConfiguration.last_checked_at) || '尚无记录' }}</p>
-            <p class="mt-3 text-[10px] font-black uppercase tracking-widest text-muted-foreground">自动采集频率</p>
+            <p class="mt-3 text-[14px] font-black uppercase tracking-widest text-muted-foreground">自动采集频率</p>
             <p class="mt-1 text-sm font-black text-foreground">{{ formatRefreshInterval(sourceConfiguration.refresh_interval_hours) }}</p>
           </div>
         </div>
@@ -181,7 +181,7 @@
       <section class="rounded-3xl border border-amber-500/20 bg-amber-500/5 p-4">
         <div class="flex items-start gap-3">
           <ShieldCheck class="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-300" />
-          <p class="text-xs leading-relaxed text-muted-foreground">
+          <p class="text-[14px] leading-relaxed text-muted-foreground">
             这里展示 VATcomply 最近一次有效采集的只读快照。该快照用于核对外部数据，不会被 Checkout 读取，也不会自动写入当前税率规则。
           </p>
         </div>
@@ -194,19 +194,19 @@
       <template v-else-if="currentSnapshot.snapshot">
         <section class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <div class="rounded-2xl border bg-card p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">快照版本</p>
-            <p class="mt-2 break-all font-mono text-xs font-black text-foreground">{{ currentSnapshot.snapshot.version }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">快照版本</p>
+            <p class="mt-2 break-all font-mono text-[14px] font-black text-foreground">{{ currentSnapshot.snapshot.version }}</p>
           </div>
           <div class="rounded-2xl border bg-card p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">采集时间</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">采集时间</p>
             <p class="mt-2 text-sm font-black text-foreground">{{ formatTaxRateSnapshotTimestamp(currentSnapshot.snapshot.captured_at) }}</p>
           </div>
           <div class="rounded-2xl border bg-card p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">国家 / 地区</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">国家 / 地区</p>
             <p class="mt-2 text-sm font-black text-foreground">{{ currentSnapshot.snapshot.country_count }}</p>
           </div>
           <div class="rounded-2xl border bg-card p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">税率记录</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">税率记录</p>
             <p class="mt-2 text-sm font-black text-foreground">{{ currentSnapshot.snapshot.rate_count }}</p>
           </div>
         </section>
@@ -215,20 +215,20 @@
           <div class="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
               <h2 class="text-sm font-black text-foreground">各国税率快照</h2>
-              <p class="mt-1 text-xs text-muted-foreground">标准税率、商品与服务类别，以及数据源提供的适用范围附注。</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">标准税率、商品与服务类别，以及数据源提供的适用范围附注。</p>
             </div>
             <input
               v-model="countrySearchText"
               type="search"
               aria-label="搜索国家或地区"
               placeholder="搜索国家或代码"
-              class="h-9 w-full rounded-full border border-input bg-background px-4 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:max-w-xs"
+              class="h-9 w-full rounded-full border border-input bg-background px-4 text-[14px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:max-w-xs"
             >
           </div>
 
           <div class="overflow-x-auto">
-            <table class="w-full min-w-[920px] text-left text-xs">
-              <thead class="bg-muted/50 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+            <table class="w-full min-w-[920px] text-left text-[14px]">
+              <thead class="bg-muted/50 text-[14px] font-black uppercase tracking-wider text-muted-foreground">
                 <tr>
                   <th class="px-4 py-3">国家 / 地区</th>
                   <th class="px-4 py-3">币种</th>
@@ -241,7 +241,7 @@
                 <tr v-for="country in filteredTaxRateCountryRows" :key="country.countryCode" class="align-top">
                   <td class="px-4 py-4">
                     <p class="font-black text-foreground">{{ country.countryName }}</p>
-                    <p class="mt-1 font-mono text-[10px] text-muted-foreground">
+                    <p class="mt-1 font-mono text-[14px] text-muted-foreground">
                       {{ country.countryCode }}<span v-if="country.sourceCountryCode !== country.countryCode"> · API {{ country.sourceCountryCode }}</span>
                     </p>
                   </td>
@@ -249,7 +249,7 @@
                   <td class="px-4 py-4 font-mono font-black text-foreground">{{ formatTaxRatePercentage(country.standardRate) }}</td>
                   <td class="px-4 py-4">
                     <div v-if="country.otherRates.length" class="flex flex-wrap gap-1.5">
-                      <span v-for="rate in country.otherRates" :key="`${rate.rateType}-${rate.rateDecimal}`" class="rounded-full border bg-background px-2 py-1 font-mono text-[10px] font-bold text-foreground">
+                      <span v-for="rate in country.otherRates" :key="`${rate.rateType}-${rate.rateDecimal}`" class="rounded-full border bg-background px-2 py-1 font-mono text-[14px] font-bold text-foreground">
                         {{ formatTaxRateType(rate.rateType) }} {{ formatTaxRatePercentage(rate.rateDecimal) }}
                       </span>
                     </div>
@@ -278,7 +278,7 @@
             </table>
           </div>
           <div class="border-t px-4 py-3">
-            <p class="break-all font-mono text-[10px] leading-relaxed text-muted-foreground">SHA-256 · {{ currentSnapshot.snapshot.content_sha256 }}</p>
+            <p class="break-all font-mono text-[14px] leading-relaxed text-muted-foreground">SHA-256 · {{ currentSnapshot.snapshot.content_sha256 }}</p>
           </div>
         </section>
       </template>
@@ -286,7 +286,7 @@
       <section v-else class="rounded-3xl border border-dashed bg-card p-10 text-center">
         <Database class="mx-auto size-8 text-muted-foreground/60" />
         <h2 class="mt-3 text-base font-black text-foreground">还没有可核对的快照</h2>
-        <p class="mx-auto mt-2 max-w-lg text-xs leading-relaxed text-muted-foreground">请先在“数据源配置”页启用 VATcomply，并手动同步一次或等待定时采集。</p>
+        <p class="mx-auto mt-2 max-w-lg text-[14px] leading-relaxed text-muted-foreground">请先在“数据源配置”页启用 VATcomply，并手动同步一次或等待定时采集。</p>
         <Button class="mt-4" @click="activeTab = 'config'">前往数据源配置</Button>
       </section>
     </template>
@@ -295,40 +295,40 @@
       <section class="rounded-3xl border border-amber-500/20 bg-amber-500/5 p-4">
         <div class="flex items-start gap-3">
           <ShieldCheck class="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-300" />
-          <div class="space-y-1 text-xs leading-relaxed text-muted-foreground">
+          <div class="space-y-1 text-[14px] leading-relaxed text-muted-foreground">
             <p>这里对照启用运费模板声明的国家、当前快照和 Checkout 已启用规则。快照只用于发现数据缺口或数值差异；“数值一致”不代表该税率已被确认适用于本店商品和当地纳税义务。</p>
             <p>运输范围通过运费模板校验后，Checkout 才读取下方已启用税率规则。未匹配税率不会把国家从运费模板范围移除，但因为不能按零税结算，本次含税金额会返回 tax_rate_unavailable；显式配置的 0% 仍是一条有效规则。</p>
           </div>
         </div>
       </section>
 
-      <section v-if="taxRateCoverageError" class="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4 text-xs leading-relaxed text-rose-700 dark:text-rose-300">
+      <section v-if="taxRateCoverageError" class="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4 text-[14px] leading-relaxed text-rose-700 dark:text-rose-300">
         {{ taxRateCoverageError }}
       </section>
 
-      <section v-if="unresolvedShippingTemplateRegions.length > 0 && !taxRateCoverageError" class="rounded-2xl border border-sky-500/20 bg-sky-500/5 p-4 text-xs leading-relaxed text-sky-800 dark:text-sky-200">
+      <section v-if="unresolvedShippingTemplateRegions.length > 0 && !taxRateCoverageError" class="rounded-2xl border border-sky-500/20 bg-sky-500/5 p-4 text-[14px] leading-relaxed text-sky-800 dark:text-sky-200">
         有运费模板使用了区域表达式（{{ unresolvedShippingTemplateRegions.join('、') }}），当前页面不会自行复制一套区域国家字典。请在运费模板中核对这些区域，Checkout 仍以运费模板实际匹配结果为准。
       </section>
 
-      <section v-if="shippingTemplateCountryCount === 0 && !loadingTaxRateCoverage && !taxRateCoverageError" class="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4 text-xs leading-relaxed text-rose-700 dark:text-rose-300">
+      <section v-if="shippingTemplateCountryCount === 0 && !loadingTaxRateCoverage && !taxRateCoverageError" class="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4 text-[14px] leading-relaxed text-rose-700 dark:text-rose-300">
         当前没有启用且声明国家范围的运费模板。本页无法据此判断税率核对范围，请先检查“运费模板”配置。
       </section>
 
       <section v-if="!taxRateCoverageError" class="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-2xl border bg-card p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">运费模板国家</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">运费模板国家</p>
           <p class="mt-2 text-2xl font-black text-foreground">{{ shippingTemplateCountryCount }}</p>
         </div>
         <div class="rounded-2xl border bg-card p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">有国家默认税率</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">有国家默认税率</p>
           <p class="mt-2 text-2xl font-black text-foreground">{{ shippingTemplateCountriesWithDefaultRuleCount }}</p>
         </div>
         <div class="rounded-2xl border bg-card p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">仅部分地区有税率</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">仅部分地区有税率</p>
           <p class="mt-2 text-2xl font-black text-foreground">{{ shippingTemplateCountriesWithRegionalRulesOnlyCount }}</p>
         </div>
         <div class="rounded-2xl border bg-card p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">快照含标准税率</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">快照含标准税率</p>
           <p class="mt-2 text-2xl font-black text-foreground">{{ shippingTemplateCountriesWithSnapshotStandardRateCount }}</p>
         </div>
       </section>
@@ -337,8 +337,8 @@
         <div class="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="text-sm font-black text-foreground">运费模板范围内的税率核对</h2>
-            <p class="mt-1 text-xs text-muted-foreground">这里只核对启用运费模板声明的国家；运费模板负责国家是否可以下单，税率负责该订单应收多少税。</p>
-            <p class="mt-1 text-[10px] text-muted-foreground">
+            <p class="mt-1 text-[14px] text-muted-foreground">这里只核对启用运费模板声明的国家；运费模板负责国家是否可以下单，税率负责该订单应收多少税。</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">
               核对快照：{{ currentSnapshot.snapshot
                 ? `${currentSnapshot.snapshot.version} · ${formatTaxRateSnapshotTimestamp(currentSnapshot.snapshot.captured_at)}`
                 : '尚未采集' }}
@@ -349,14 +349,14 @@
             type="search"
             aria-label="搜索税率覆盖国家或地区"
             placeholder="搜索国家或代码"
-            class="h-9 w-full rounded-full border border-input bg-background px-4 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:max-w-xs"
+            class="h-9 w-full rounded-full border border-input bg-background px-4 text-[14px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50 sm:max-w-xs"
           >
         </div>
 
         <div v-if="loadingTaxRateCoverage" class="p-10 text-center text-sm text-muted-foreground">正在读取运费模板、快照和 Checkout 规则…</div>
         <div v-else-if="!taxRateCoverageError" class="overflow-x-auto">
-          <table class="w-full min-w-[1100px] text-left text-xs">
-            <thead class="bg-muted/50 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+          <table class="w-full min-w-[1100px] text-left text-[14px]">
+            <thead class="bg-muted/50 text-[14px] font-black uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th class="px-4 py-3">国家 / 运费模板</th>
                 <th class="px-4 py-3">快照标准税率</th>
@@ -370,29 +370,29 @@
               <tr v-for="row in filteredTaxRateCoverageRows" :key="row.countryCode" class="align-top">
                 <td class="px-4 py-4">
                   <p class="font-black text-foreground">{{ row.countryName }}</p>
-                  <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ row.countryCode }}</p>
+                  <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ row.countryCode }}</p>
                   <div v-if="row.enabledShippingTemplateNames.length || row.disabledShippingTemplateNames.length" class="mt-2 flex flex-wrap gap-1">
-                    <span v-for="templateName in row.enabledShippingTemplateNames" :key="`enabled-${templateName}`" class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[9px] font-bold text-emerald-700 dark:text-emerald-300">{{ templateName }}</span>
-                    <span v-for="templateName in row.disabledShippingTemplateNames" :key="`disabled-${templateName}`" class="rounded-full border bg-muted px-2 py-0.5 text-[9px] font-bold text-muted-foreground">{{ templateName }} · 停用</span>
+                    <span v-for="templateName in row.enabledShippingTemplateNames" :key="`enabled-${templateName}`" class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 text-[14px] font-bold text-emerald-700 dark:text-emerald-300">{{ templateName }}</span>
+                    <span v-for="templateName in row.disabledShippingTemplateNames" :key="`disabled-${templateName}`" class="rounded-full border bg-muted px-2 py-0.5 text-[14px] font-bold text-muted-foreground">{{ templateName }} · 停用</span>
                   </div>
-                  <p v-else class="mt-2 text-[10px] text-muted-foreground">不在启用运费模板范围中</p>
+                  <p v-else class="mt-2 text-[14px] text-muted-foreground">不在启用运费模板范围中</p>
                 </td>
                 <td class="px-4 py-4">
                   <p v-if="row.snapshotStandardRate !== null" class="font-mono font-black text-foreground">{{ formatTaxRatePercentage(row.snapshotStandardRate) }}</p>
                   <p v-else class="text-muted-foreground">{{ row.hasSnapshotData ? '有快照数据，但无标准税率' : '快照未覆盖' }}</p>
-                  <p v-if="row.hasSnapshotData" class="mt-1 text-[10px] text-muted-foreground">{{ currentSnapshot.snapshot?.version || '当前快照' }}</p>
+                  <p v-if="row.hasSnapshotData" class="mt-1 text-[14px] text-muted-foreground">{{ currentSnapshot.snapshot?.version || '当前快照' }}</p>
                 </td>
                 <td class="px-4 py-4">
-                  <span class="rounded-full border px-2.5 py-1 text-[10px] font-black" :class="taxRateCoverageStatusClass(row)">{{ taxRateCoverageStatusLabel(row) }}</span>
-                  <p v-if="row.enabledRegionalRuleCount > 0" class="mt-2 text-[10px] text-muted-foreground">{{ row.enabledRegionalRuleCount }} 条州省 / 邮编规则</p>
-                  <p v-if="row.disabledRuleCount > 0" class="mt-1 text-[10px] text-muted-foreground">另有 {{ row.disabledRuleCount }} 条停用规则</p>
+                  <span class="rounded-full border px-2.5 py-1 text-[14px] font-black" :class="taxRateCoverageStatusClass(row)">{{ taxRateCoverageStatusLabel(row) }}</span>
+                  <p v-if="row.enabledRegionalRuleCount > 0" class="mt-2 text-[14px] text-muted-foreground">{{ row.enabledRegionalRuleCount }} 条州省 / 邮编规则</p>
+                  <p v-if="row.disabledRuleCount > 0" class="mt-1 text-[14px] text-muted-foreground">另有 {{ row.disabledRuleCount }} 条停用规则</p>
                 </td>
                 <td class="px-4 py-4 font-mono font-black text-foreground">
                   <template v-if="row.enabledCountryDefaultRule">{{ formatTaxRatePercentage(row.enabledCountryDefaultRule.rate_decimal) }}</template>
                   <span v-else class="font-sans font-normal text-muted-foreground">无</span>
                 </td>
                 <td class="px-4 py-4">
-                  <span class="rounded-full border px-2.5 py-1 text-[10px] font-black" :class="taxRateSnapshotComparisonClass(row)">{{ taxRateSnapshotComparisonLabel(row) }}</span>
+                  <span class="rounded-full border px-2.5 py-1 text-[14px] font-black" :class="taxRateSnapshotComparisonClass(row)">{{ taxRateSnapshotComparisonLabel(row) }}</span>
                 </td>
                 <td class="px-4 py-4 text-right">
                   <Button variant="outline" size="sm" @click="activeTab = 'rules'">查看结算规则</Button>
@@ -408,7 +408,7 @@
 
       <section class="rounded-3xl border bg-card p-5">
         <h2 class="text-sm font-black text-foreground">怎么看这个结果</h2>
-        <div class="mt-3 grid gap-3 text-xs leading-relaxed text-muted-foreground lg:grid-cols-3">
+        <div class="mt-3 grid gap-3 text-[14px] leading-relaxed text-muted-foreground lg:grid-cols-3">
           <p class="rounded-2xl border bg-background p-4"><strong class="text-foreground">未配置：</strong>当前没有能匹配该国的启用规则；Checkout 会返回税率不可用，无法生成含税金额，但不会改变运费模板的配送范围。</p>
           <p class="rounded-2xl border bg-background p-4"><strong class="text-foreground">部分覆盖：</strong>只有州省或邮编规则；未命中这些细分规则的地址会返回税率不可用。</p>
           <p class="rounded-2xl border bg-background p-4"><strong class="text-foreground">数值一致：</strong>只说明结算国家默认率与快照标准率相同。仍需确认销售方纳税义务、商品税务类别、地区范围和生效日期。</p>
@@ -420,14 +420,14 @@
       <section class="rounded-3xl border border-amber-500/20 bg-amber-500/5 p-4">
         <div class="flex items-start gap-3">
           <ShieldCheck class="mt-0.5 size-4 shrink-0 text-amber-700 dark:text-amber-300" />
-          <div class="space-y-1 text-xs leading-relaxed text-muted-foreground">
+          <div class="space-y-1 text-[14px] leading-relaxed text-muted-foreground">
             <p>这里维护 Checkout 实际读取的税率。匹配顺序为精确邮编、州默认、国家默认；外部快照不会自动写入这些规则。</p>
             <p>显式配置 0% 是有效规则；未匹配到规则时 Checkout 无法生成本次含税报价，并返回“税率不可用”。</p>
           </div>
         </div>
       </section>
 
-      <section v-if="shippingTemplateScopeError" class="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4 text-xs leading-relaxed text-rose-700 dark:text-rose-300">
+      <section v-if="shippingTemplateScopeError" class="rounded-2xl border border-rose-500/20 bg-rose-500/5 p-4 text-[14px] leading-relaxed text-rose-700 dark:text-rose-300">
         {{ shippingTemplateScopeError }}
       </section>
 
@@ -435,52 +435,52 @@
         <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="text-base font-black text-foreground">{{ editingTaxRateRule.id ? '编辑结算规则' : '新建结算规则' }}</h2>
-            <p class="mt-1 text-xs text-muted-foreground">税率为百分比数值，例如 7.25 表示 7.25%，0 表示明确免税。</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">税率为百分比数值，例如 7.25 表示 7.25%，0 表示明确免税。</p>
           </div>
-          <button type="button" class="text-xs font-bold text-muted-foreground hover:text-foreground" @click="cancelTaxRateRuleEdit">取消</button>
+          <button type="button" class="text-[14px] font-bold text-muted-foreground hover:text-foreground" @click="cancelTaxRateRuleEdit">取消</button>
         </div>
 
         <form class="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4" @submit.prevent="saveTaxRateRule">
           <label class="sm:col-span-2">
-            <span class="block text-xs font-bold text-foreground">规则名称</span>
+            <span class="block text-[14px] font-bold text-foreground">规则名称</span>
             <input v-model.trim="editingTaxRateRule.name" required maxlength="255" type="text" class="mt-1.5 h-10 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
           </label>
           <label>
-            <span class="block text-xs font-bold text-foreground">国家</span>
+            <span class="block text-[14px] font-bold text-foreground">国家</span>
             <select v-model="editingTaxRateRule.country" required class="mt-1.5 h-10 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50" @change="clearLocationFieldsAfterTaxRateRuleCountryChange">
               <option value="" disabled>选择国家</option>
               <option v-for="country in taxRateRuleCountryOptions" :key="country.code" :value="country.code">{{ country.name }} ({{ country.code }})</option>
             </select>
-            <span v-if="loadingShippingTemplateScopes" class="mt-1.5 block text-[10px] leading-relaxed text-muted-foreground">正在读取启用运费模板的国家范围…</span>
-            <span v-else-if="taxRateRuleCountryOptions.length === 0" class="mt-1.5 block text-[10px] leading-relaxed text-rose-700 dark:text-rose-300">当前没有可选国家。请先在启用运费模板中声明明确的国家代码；EU 等区域表达式不会在税率页面复制字典。</span>
-            <span v-else class="mt-1.5 block text-[10px] leading-relaxed text-muted-foreground">国家选项来自启用运费模板的已声明范围。</span>
+            <span v-if="loadingShippingTemplateScopes" class="mt-1.5 block text-[14px] leading-relaxed text-muted-foreground">正在读取启用运费模板的国家范围…</span>
+            <span v-else-if="taxRateRuleCountryOptions.length === 0" class="mt-1.5 block text-[14px] leading-relaxed text-rose-700 dark:text-rose-300">当前没有可选国家。请先在启用运费模板中声明明确的国家代码；EU 等区域表达式不会在税率页面复制字典。</span>
+            <span v-else class="mt-1.5 block text-[14px] leading-relaxed text-muted-foreground">国家选项来自启用运费模板的已声明范围。</span>
           </label>
           <label>
-            <span class="block text-xs font-bold text-foreground">州 / 省代码（可空）</span>
+            <span class="block text-[14px] font-bold text-foreground">州 / 省代码（可空）</span>
             <select v-model="editingTaxRateRule.state" :disabled="!editingTaxRateRule.country" class="mt-1.5 h-10 w-full rounded-xl border border-input bg-background px-3 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50" @change="clearPostalCodeAfterTaxRateRuleStateChange">
               <option value="">不限定州 / 省（国家默认）</option>
               <option v-for="region in selectedTaxRateRuleRegionOptions" :key="region.code" :value="region.code">{{ region.name }} ({{ region.code }})</option>
             </select>
-            <span v-if="editingTaxRateRule.country && selectedTaxRateRuleRegionOptions.length === 0" class="mt-1.5 block text-[10px] leading-relaxed text-muted-foreground">当前目录没有该国家的州 / 省代码；可配置国家默认税率。</span>
-            <span v-else-if="editingTaxRateRule.country" class="mt-1.5 block text-[10px] leading-relaxed text-muted-foreground">州 / 省保存为标准代码（如美国 CA）；税率仍按结账地址提交的值精确匹配。</span>
+            <span v-if="editingTaxRateRule.country && selectedTaxRateRuleRegionOptions.length === 0" class="mt-1.5 block text-[14px] leading-relaxed text-muted-foreground">当前目录没有该国家的州 / 省代码；可配置国家默认税率。</span>
+            <span v-else-if="editingTaxRateRule.country" class="mt-1.5 block text-[14px] leading-relaxed text-muted-foreground">州 / 省保存为标准代码（如美国 CA）；税率仍按结账地址提交的值精确匹配。</span>
           </label>
           <label>
-            <span class="block text-xs font-bold text-foreground">邮编（可空）</span>
+            <span class="block text-[14px] font-bold text-foreground">邮编（可空）</span>
             <input v-model.trim="editingTaxRateRule.postal_code" list="tax-rate-rule-postal-code-options" maxlength="100" placeholder="精确邮编，例如 90210" type="text" class="mt-1.5 h-10 w-full rounded-xl border border-input bg-background px-3 font-mono text-sm uppercase outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
             <datalist id="tax-rate-rule-postal-code-options">
               <option v-for="postalCode in selectedTaxRateRulePostalCodeSuggestions" :key="postalCode" :value="postalCode" />
             </datalist>
-            <span class="mt-1.5 block text-[10px] leading-relaxed text-muted-foreground">邮编没有全球完整的可选清单；这里提供当前国家 / 州省已配置的邮编建议。新增邮编请按税务资料填写，系统按完整邮编精确匹配。</span>
+            <span class="mt-1.5 block text-[14px] leading-relaxed text-muted-foreground">邮编没有全球完整的可选清单；这里提供当前国家 / 州省已配置的邮编建议。新增邮编请按税务资料填写，系统按完整邮编精确匹配。</span>
           </label>
           <label>
-            <span class="block text-xs font-bold text-foreground">税率（%）</span>
+            <span class="block text-[14px] font-bold text-foreground">税率（%）</span>
             <input v-model.trim="editingTaxRateRule.rate_decimal" required inputmode="decimal" placeholder="7.25" type="text" class="mt-1.5 h-10 w-full rounded-xl border border-input bg-background px-3 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
           </label>
           <label>
-            <span class="block text-xs font-bold text-foreground">优先级</span>
+            <span class="block text-[14px] font-bold text-foreground">优先级</span>
             <input v-model.number="editingTaxRateRule.priority" type="number" step="1" class="mt-1.5 h-10 w-full rounded-xl border border-input bg-background px-3 font-mono text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
           </label>
-          <label class="flex items-center gap-2 self-end rounded-xl border bg-background px-3 py-2.5 text-xs font-bold text-foreground">
+          <label class="flex items-center gap-2 self-end rounded-xl border bg-background px-3 py-2.5 text-[14px] font-bold text-foreground">
             <input v-model="editingTaxRateRule.enabled" type="checkbox" class="size-4 accent-primary">
             启用此规则
           </label>
@@ -499,7 +499,7 @@
         <div class="flex flex-col gap-3 border-b p-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h2 class="text-sm font-black text-foreground">结算税率规则</h2>
-            <p class="mt-1 text-xs text-muted-foreground">规则变更会立即影响新的结算报价；已创建订单保留其订单金额快照。</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">规则变更会立即影响新的结算报价；已创建订单保留其订单金额快照。</p>
           </div>
           <Button variant="outline" :disabled="loadingTaxRateRules" @click="loadTaxRateRules">
             <LoaderCircle v-if="loadingTaxRateRules" class="size-4 animate-spin" />
@@ -510,8 +510,8 @@
 
         <div v-if="loadingTaxRateRules" class="p-10 text-center text-sm text-muted-foreground">正在读取结算税率规则…</div>
         <div v-else class="overflow-x-auto">
-          <table class="w-full min-w-[900px] text-left text-xs">
-            <thead class="bg-muted/50 text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+          <table class="w-full min-w-[900px] text-left text-[14px]">
+            <thead class="bg-muted/50 text-[14px] font-black uppercase tracking-wider text-muted-foreground">
               <tr>
                 <th class="px-4 py-3">规则</th>
                 <th class="px-4 py-3">地区</th>
@@ -525,16 +525,16 @@
               <tr v-for="rule in taxRateRules" :key="rule.id" class="align-top">
                 <td class="px-4 py-4">
                   <p class="font-black text-foreground">{{ rule.name }}</p>
-                  <p class="mt-1 font-mono text-[10px] text-muted-foreground">#{{ rule.id }}</p>
+                  <p class="mt-1 font-mono text-[14px] text-muted-foreground">#{{ rule.id }}</p>
                 </td>
                 <td class="px-4 py-4 font-mono font-bold text-foreground">
                   {{ rule.country }}<span v-if="rule.state"> · {{ rule.state }}</span><span v-if="rule.postal_code"> · {{ rule.postal_code }}</span>
-                  <p class="mt-1 font-sans text-[10px] font-normal text-muted-foreground">{{ rule.postal_code ? '精确邮编' : rule.state ? '州 / 省默认' : '国家默认' }}</p>
+                  <p class="mt-1 font-sans text-[14px] font-normal text-muted-foreground">{{ rule.postal_code ? '精确邮编' : rule.state ? '州 / 省默认' : '国家默认' }}</p>
                 </td>
                 <td class="px-4 py-4 font-mono font-black text-foreground">{{ formatTaxRatePercentage(rule.rate_decimal) }}</td>
                 <td class="px-4 py-4 font-mono text-foreground">{{ rule.priority }}</td>
                 <td class="px-4 py-4">
-                  <span class="rounded-full border px-2.5 py-1 text-[10px] font-black" :class="rule.enabled ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-border bg-muted text-muted-foreground'">
+                  <span class="rounded-full border px-2.5 py-1 text-[14px] font-black" :class="rule.enabled ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300' : 'border-border bg-muted text-muted-foreground'">
                     {{ rule.enabled ? '启用' : '停用' }}
                   </span>
                 </td>

@@ -5,7 +5,7 @@
         <DialogTitle>存储容量核对</DialogTitle>
         <DialogDescription>核对当前配置的公有、私有及 Logo 存储中的文件字节。</DialogDescription>
       </DialogHeader>
-      <div class="max-h-[65vh] space-y-4 overflow-y-auto text-xs">
+      <div class="max-h-[65vh] space-y-4 overflow-y-auto text-[14px]">
         <p v-if="audit.loading.value" role="status">正在核对，关闭窗口可取消本次请求。</p>
         <p v-if="audit.error.value" role="alert" class="text-destructive">{{ audit.error.value }}</p>
         <template v-if="audit.report.value">

@@ -101,7 +101,7 @@
 										<img :src="currentLocaleFlagSrc" alt="" width="20" height="20" class="block h-5 w-5" />
 								</span>
 								<Icon v-else name="lucide:languages" class="h-5 w-5" aria-hidden="true" />
-								<span class="text-[13px] font-bold uppercase leading-none">{{ currentLocaleLabel }}</span>
+								<span class="text-[14px] font-bold uppercase leading-none">{{ currentLocaleLabel }}</span>
 							</button>
 
 						</div>
@@ -181,45 +181,21 @@
 				</nav>
 			</div>
 
-			<!-- 移动端和平板：品牌工具栏、主导航、面包屑三行独立布局 -->
+				<!-- 移动端和平板：品牌工具栏、主导航、面包屑三行独立布局 -->
 			<div v-else class="flex flex-col gap-0">
 				<div class="site-header-mobile-surface -mx-4 -mt-2 flex flex-col px-4 pt-2 pb-0">
 
-				<!-- 第一行：左侧 Shop、Guides 图标，居中 Logo，右侧搜索与语言；Tools 由移动端底栏提供。 -->
+				<!-- 第一行：左侧用户中心，居中 Logo，右侧搜索与语言；Tools 由移动端底栏提供。 -->
 				<div ref="mobileTopbarRef" class="site-header-mobile-topbar grid grid-cols-3 items-center px-1">
-					<div class="site-header-mobile-shop-slot flex items-center justify-start">
+					<div class="site-header-mobile-account-slot flex items-center justify-start">
 						<button
-							v-if="mobileShopSection"
 							type="button"
-							class="site-header-mobile-shop-trigger"
-							:class="{ 'site-header-mobile-shop-trigger--active': currentMegaNavId === mobileShopSection.id }"
-							:aria-controls="megaPanelId"
-							:aria-expanded="activeMegaNavId === mobileShopSection.id"
-							aria-haspopup="dialog"
-							:aria-label="mobileShopLabel"
-							:title="mobileShopLabel"
-							@pointerenter="warmPrimaryNavigationSectionOnIntent(mobileShopSection.id)"
-							@focus="warmPrimaryNavigationSectionOnIntent(mobileShopSection.id)"
-							@click.prevent.stop="toggleMegaNav(mobileShopSection.id)"
+							class="site-header-action-button site-header-mobile-account-trigger tz-text-secondary transition-colors"
+							:aria-label="mobileUserCenterLabel"
+							:title="mobileUserCenterLabel"
+							@click.prevent.stop="openAccountSidebarFromMobileHeader"
 						>
-							<Icon name="lucide:shopping-bag" class="h-5 w-5" aria-hidden="true" />
-						</button>
-						<button
-							v-if="mobileGuidesSection"
-							type="button"
-							class="site-header-mobile-guides-trigger"
-							:class="{ 'site-header-mobile-guides-trigger--active': currentMegaNavId === mobileGuidesSection.id }"
-							:aria-controls="megaPanelId"
-							:aria-expanded="activeMegaNavId === mobileGuidesSection.id"
-							aria-haspopup="dialog"
-							:aria-label="mobileGuidesLabel"
-							:title="mobileGuidesLabel"
-							@pointerenter="warmPrimaryNavigationSectionOnIntent(mobileGuidesSection.id)"
-							@focus="warmPrimaryNavigationSectionOnIntent(mobileGuidesSection.id)"
-							@click.prevent.stop="toggleMegaNav(mobileGuidesSection.id)"
-							@keydown.down.prevent="openMegaNav(mobileGuidesSection.id)"
-						>
-							<Icon name="lucide:book-open" class="h-5 w-5" aria-hidden="true" />
+							<Icon name="lucide:user-round-check" class="site-header-mobile-account-trigger__icon" aria-hidden="true" />
 						</button>
 					</div>
 
@@ -275,7 +251,7 @@
 										<img :src="currentLocaleFlagSrc" alt="" width="20" height="20" class="block h-5 w-5" />
 								</span>
 								<Icon v-else name="lucide:languages" class="h-5 w-5" aria-hidden="true" />
-								<span class="site-header-language-label--mobile text-[13px] font-bold uppercase leading-none">{{ currentLocaleLabel }}</span>
+								<span class="site-header-language-label--mobile text-[14px] font-bold uppercase leading-none">{{ currentLocaleLabel }}</span>
 							</button>
 						</div>
 
@@ -284,29 +260,57 @@
 
 				</div>
 
-				<!-- 第二行：其余四个大类独立于品牌工具栏，保持固定可控的行高。 -->
+				<!-- 第二行：六个主要分类使用固定宽度胶囊，支持横向滚动。 -->
 				<div class="site-header-mobile-nav-row -mx-4 px-0">
-					<nav class="site-header-mobile-nav w-full rounded-none px-0 py-0 grid grid-cols-4 gap-0 relative shadow-md" aria-label="Mobile primary navigation">
-					<button
-						v-for="section in mobileSecondaryNavSections"
-						:key="section.id"
-						type="button"
-						class="site-header-mobile-nav__button min-w-0 w-full py-2 px-0.5 rounded-none text-[13px] font-semibold uppercase leading-none text-center tz-text-primary transition-all inline-flex items-center justify-center gap-1"
-						:class="{ 'site-header-mobile-nav__button--active': currentMegaNavId === section.id }"
-						:aria-controls="megaPanelId"
-						:aria-expanded="activeMegaNavId === section.id"
-						aria-haspopup="dialog"
-						@pointerenter="warmPrimaryNavigationSectionOnIntent(section.id)"
-						@focus="warmPrimaryNavigationSectionOnIntent(section.id)"
-						@click.stop="toggleMegaNav(section.id)"
-					>
-						<span class="min-w-0 truncate">{{ t(section.labelKey, section.labelFallback) }}</span>
-						<Icon
-							name="lucide:chevron-down"
-							class="h-3.5 w-3.5 shrink-0 transition-transform duration-200"
-							:class="{ 'rotate-180 text-[#059669]': activeMegaNavId === section.id }"
-						/>
-					</button>
+					<nav class="site-header-mobile-nav" aria-label="Mobile primary navigation">
+						<button
+							type="button"
+							class="site-header-mobile-nav__arrow site-header-mobile-nav__arrow--previous"
+							:disabled="!mobilePrimaryNavigationCanScrollLeft"
+							aria-label="Scroll navigation left"
+							@click.stop="scrollMobilePrimaryNavigation('left')"
+						>
+							<Icon name="lucide:chevron-left" aria-hidden="true" />
+						</button>
+
+						<div
+							ref="mobileSecondaryNavScrollRef"
+							class="site-header-mobile-nav__scroll"
+							@scroll.passive="updateMobilePrimaryNavigationScrollState"
+						>
+							<div ref="mobileSecondaryNavListRef" class="site-header-mobile-nav__list">
+								<button
+								v-for="section in mobileNavigationSections"
+									:key="section.id"
+									type="button"
+									class="site-header-mobile-nav__button"
+									:class="{ 'site-header-mobile-nav__button--active': currentMegaNavId === section.id }"
+									:aria-controls="megaPanelId"
+									:aria-expanded="activeMegaNavId === section.id"
+									aria-haspopup="dialog"
+									@pointerenter="warmPrimaryNavigationSectionOnIntent(section.id)"
+									@focus="warmPrimaryNavigationSectionOnIntent(section.id)"
+									@click.stop="toggleMegaNav(section.id)"
+								>
+									<span>{{ t(section.labelKey, section.labelFallback) }}</span>
+									<Icon
+										name="lucide:chevron-down"
+										aria-hidden="true"
+										:class="{ 'rotate-180 text-[#6ee7b7]': activeMegaNavId === section.id }"
+									/>
+								</button>
+							</div>
+						</div>
+
+						<button
+							type="button"
+							class="site-header-mobile-nav__arrow site-header-mobile-nav__arrow--next"
+							:disabled="!mobilePrimaryNavigationCanScrollRight"
+							aria-label="Scroll navigation right"
+							@click.stop="scrollMobilePrimaryNavigation('right')"
+						>
+							<Icon name="lucide:chevron-right" aria-hidden="true" />
+						</button>
 					</nav>
 				</div>
 
@@ -462,6 +466,12 @@
 			:mobile-anchor="mobileContentNavigationTriggerRef"
 			@select="handleContentNavigationOption"
 		/>
+		<LazyHeaderProductQuickSearchDialog
+			v-if="globalProductQuickSearchMounted"
+			:open="globalProductQuickSearchOpen"
+			@close="closeHeaderProductQuickSearchDialog"
+			@submit="handleHeaderProductQuickSearchSubmit"
+		/>
 		<LazyFaqGlobalAllFaqsSearchOverlay
 			v-if="globalFaqSearchMounted"
 			:open="globalFaqSearchOpen"
@@ -511,7 +521,9 @@ import { useThrottleFn } from '@vueuse/core'
 import { useI18n, useLocalePath, useRequestHeaders, useRoute, useRouter, useState } from '#imports'
 import { useSiteSettings } from '~/composables/usePublicSettings'
 import { useOverlayBackStack, type OverlayCloseReason } from '~/composables/useOverlayBackStack'
+import { useSidePanelState } from '~/composables/useSidePanelState'
 import { usePagesSearchOverlayState } from '~/composables/usePagesSearchOverlayState'
+import { useShopSearchNavigation } from '~/composables/useShopSearchNavigation'
 import { usePrimaryMegaNavState } from '~/composables/usePrimaryMegaNavState'
 import GlobalContentNavigationTransitionOverlay from '~/components/GlobalContentNavigationTransitionOverlay.vue'
 import HeaderMegaMenu from '~/components/HeaderMegaMenu.vue'
@@ -567,6 +579,8 @@ watch(siteLogo, () => {
 
 const headerRootRef = ref<HTMLElement | null>(null)
 const mobileTopbarRef = ref<HTMLElement | null>(null)
+const mobileSecondaryNavScrollRef = ref<HTMLElement | null>(null)
+const mobileSecondaryNavListRef = ref<HTMLElement | null>(null)
 const desktopContentNavigationTriggerRef = ref<HTMLElement | null>(null)
 const mobileContentNavigationTriggerRef = ref<HTMLElement | null>(null)
 const desktopLanguageTriggerRef = ref<HTMLElement | null>(null)
@@ -594,14 +608,16 @@ let headerClientNavigationInitialized = false
 
 const megaPanelId = 'header-primary-mega-menu'
 const { activePrimaryMegaNavSectionId: activeMegaNavId } = usePrimaryMegaNavState()
-const mobileShopSection = primaryMegaNavSections.find((section) => section.id === 'products') || null
-const mobileGuidesSection = primaryMegaNavSections.find((section) => section.id === 'guides') || null
-const mobileSecondaryNavSections = primaryMegaNavSections.filter((section) => (
-  section.id !== 'products' && section.id !== 'tools' && section.id !== 'guides'
-))
+const { submit: submitProductSearchToResultsPage } = useShopSearchNavigation()
+const { openLeft: openAccountSidebar } = useSidePanelState()
+const mobileNavigationSections = primaryMegaNavSections.filter(section => section.id !== 'tools')
+const mobilePrimaryNavigationCanScrollLeft = ref(false)
+const mobilePrimaryNavigationCanScrollRight = ref(true)
 const activeBreadcrumbSubNavId = ref<string | null>(null)
 const breadcrumbSubNavMobileTop = ref('8.5rem')
 const contentNavigationTransitionOpen = ref(false)
+const globalProductQuickSearchMounted = ref(false)
+const globalProductQuickSearchOpen = ref(false)
 const globalFaqSearchMounted = ref(false)
 const globalFaqSearchOpen = ref(false)
 const { openPagesSearch } = usePagesSearchOverlayState()
@@ -629,17 +645,11 @@ const activeMegaNavSection = computed<PrimaryMegaNavSection | null>(() => {
   return primaryMegaNavSections.find(section => section.id === activeMegaNavId.value) || null
 })
 
-const mobileShopLabel = computed(() => (
-  mobileShopSection
-    ? t(mobileShopSection.labelKey, mobileShopSection.labelFallback) as string
-    : 'Shop'
-))
+const mobileUserCenterLabel = computed(() => t('dockMenu.userCenter', 'User center') as string)
 
-const mobileGuidesLabel = computed(() => (
-  mobileGuidesSection
-    ? t(mobileGuidesSection.labelKey, mobileGuidesSection.labelFallback) as string
-    : 'Guides'
-))
+const openAccountSidebarFromMobileHeader = () => {
+  openAccountSidebar()
+}
 
 const openMegaNav = (id: PrimaryMegaNavId) => {
   scheduleHeaderOffsetUpdate()
@@ -657,6 +667,26 @@ const toggleMegaNav = (id: PrimaryMegaNavId) => {
   }
 
   openMegaNav(id)
+}
+
+const updateMobilePrimaryNavigationScrollState = () => {
+  const scrollElement = mobileSecondaryNavScrollRef.value
+  if (!scrollElement) return
+
+  mobilePrimaryNavigationCanScrollLeft.value = scrollElement.scrollLeft > 1
+  mobilePrimaryNavigationCanScrollRight.value = (
+    scrollElement.scrollLeft + scrollElement.clientWidth < scrollElement.scrollWidth - 1
+  )
+}
+
+const scrollMobilePrimaryNavigation = (direction: 'left' | 'right') => {
+  const scrollElement = mobileSecondaryNavScrollRef.value
+  if (!scrollElement) return
+
+  scrollElement.scrollBy({
+    left: direction === 'left' ? -scrollElement.clientWidth * 0.75 : scrollElement.clientWidth * 0.75,
+    behavior: 'smooth',
+  })
 }
 
 const getSiteHeaderMegaNavigationSectionIdFromEvent = (event: Event): PrimaryMegaNavId | null => {
@@ -787,6 +817,34 @@ const openGlobalFaqSearch = () => {
 	)
 }
 
+const closeHeaderProductQuickSearchState = () => {
+	globalProductQuickSearchOpen.value = false
+}
+
+const closeHeaderProductQuickSearchDialog = (
+	reason: 'user' | 'navigate' | 'replace' = 'user',
+) => {
+	void overlayBackStack.close('header-product-quick-search', reason)
+	closeHeaderProductQuickSearchState()
+}
+
+const openHeaderProductQuickSearchDialog = () => {
+	globalProductQuickSearchMounted.value = true
+	globalProductQuickSearchOpen.value = true
+	overlayBackStack.open(
+		'header-product-quick-search',
+		closeHeaderProductQuickSearchState,
+	)
+}
+
+const handleHeaderProductQuickSearchSubmit = async (query: string) => {
+	closeHeaderProductQuickSearchDialog('navigate')
+	await submitProductSearchToResultsPage({
+		query,
+		filters: {},
+	})
+}
+
 // Language Switcher
 const { locale, locales, setLocale, t, te } = useI18n() as any
 const localePath = useLocalePath()
@@ -843,15 +901,7 @@ const handleContentNavigationOption = (option: ContentNavigationOptionId) => {
   if (option !== 'products') return
 
   closeContentNavigationTransition('navigate')
-
-  if (isCompactViewport.value) {
-    if (typeof window !== 'undefined') {
-      window.dispatchEvent(new CustomEvent('ui:product-category-sidebar-open'))
-    }
-    return
-  }
-
-	void router.push(localePath('/shop'))
+  openHeaderProductQuickSearchDialog()
 }
 
 const getLocaleCodes = () => {
@@ -2100,6 +2150,7 @@ const handleHeaderKeydown = (event: KeyboardEvent) => {
 	if (event.key !== 'Escape') return
 	closeLanguage('user')
 	closeContentNavigationTransition()
+	closeHeaderProductQuickSearchDialog()
 	closeGlobalFaqSearch()
 	closeMegaNav()
 	closeBreadcrumbSubNav()
@@ -2112,6 +2163,7 @@ const syncHeaderViewportMode = () => {
 		isMobileDevice || window.matchMedia('(max-width: 1279px)').matches
 	isMobileViewport.value = nextIsMobileViewport
 	isCompactViewport.value = nextIsMobileViewport
+	nextTick(updateMobilePrimaryNavigationScrollState)
 }
 
 watch(
@@ -2119,6 +2171,7 @@ watch(
   () => {
     closeMegaNav()
     closeBreadcrumbSubNav()
+    closeHeaderProductQuickSearchDialog('navigate')
     nextTick(scheduleHeaderOffsetUpdate)
   },
 )
@@ -2144,6 +2197,7 @@ function initializeHydratedHeaderClientNavigation(): void {
   window.addEventListener(SITE_HEADER_TOGGLE_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationToggleEvent)
   syncHeaderViewportMode()
   window.addEventListener('resize', syncHeaderViewportMode)
+  window.addEventListener('resize', updateMobilePrimaryNavigationScrollState)
   window.addEventListener('resize', handleLanguageDropdownViewportChange)
   window.addEventListener('scroll', handleLanguageDropdownViewportChange, true)
 
@@ -2152,11 +2206,22 @@ function initializeHydratedHeaderClientNavigation(): void {
     scheduleHeaderOffsetUpdate()
     window.addEventListener('resize', throttledUpdateHeaderOffset)
     if ('ResizeObserver' in window) {
-      headerResizeObserver = new ResizeObserver(() => throttledUpdateHeaderOffset())
+      headerResizeObserver = new ResizeObserver(() => {
+        throttledUpdateHeaderOffset()
+        updateMobilePrimaryNavigationScrollState()
+      })
       if (headerRootRef.value) {
         headerResizeObserver.observe(headerRootRef.value)
       }
+      if (mobileSecondaryNavScrollRef.value) {
+        headerResizeObserver.observe(mobileSecondaryNavScrollRef.value)
+      }
+      if (mobileSecondaryNavListRef.value) {
+        headerResizeObserver.observe(mobileSecondaryNavListRef.value)
+      }
     }
+    updateMobilePrimaryNavigationScrollState()
+    window.requestAnimationFrame(updateMobilePrimaryNavigationScrollState)
   })
 
 }
@@ -2171,6 +2236,7 @@ onBeforeUnmount(() => {
 
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', syncHeaderViewportMode)
+    window.removeEventListener('resize', updateMobilePrimaryNavigationScrollState)
     window.removeEventListener('resize', handleLanguageDropdownViewportChange)
     window.removeEventListener('scroll', handleLanguageDropdownViewportChange, true)
     window.removeEventListener('resize', throttledUpdateHeaderOffset)
@@ -2218,7 +2284,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 
 <style scoped>
 .header-mobile-nav-text {
-  font-size: 12px !important;
+  font-size: 14px !important;
 }
 
 .site-header-brand {
@@ -2537,7 +2603,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	box-shadow: none !important;
 	color: var(--tz-text-primary);
 	padding: 0 !important;
-	font-size: 0.82rem;
+	font-size: 14px;
 	font-weight: 720;
 }
 
@@ -2626,7 +2692,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 
 .site-header-search-hint__title {
 	color: var(--tz-text-primary);
-	font-size: 0.78rem;
+	font-size: 14px;
 	font-weight: 720;
 	line-height: 1.25;
 	white-space: nowrap;
@@ -2634,7 +2700,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 
 .site-header-search-hint__body {
 	color: var(--tz-text-secondary);
-	font-size: 0.72rem;
+	font-size: 14px;
 	font-weight: 500;
 	line-height: 1.35;
 }
@@ -2815,116 +2881,168 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	outline-offset: 0.16rem;
 }
 
-.site-header-mobile-shop-slot {
+.site-header-mobile-account-slot {
 	min-width: 0;
-	gap: clamp(0.625rem, 3vw, 0.875rem);
 }
 
-.site-header-mobile-shop-trigger,
-.site-header-mobile-guides-trigger {
+.site-header-mobile-account-trigger {
 	display: inline-flex;
-	width: var(--site-header-action-height, 2.25rem);
-	height: var(--site-header-action-height, 2.25rem);
+	width: var(--site-header-action-height, 2.25rem) !important;
+	min-width: var(--site-header-action-height, 2.25rem) !important;
+	height: var(--site-header-action-height, 2.25rem) !important;
 	align-items: center;
 	justify-content: center;
-	border: 0;
-	border-radius: 9999px;
-	background: transparent;
 	padding: 0;
-	color: var(--tz-text-primary);
-	cursor: pointer;
-	transition:
-		background-color 0.18s ease,
-		color 0.18s ease,
-		transform 0.18s ease;
 }
 
-.site-header-mobile-shop-trigger > .iconify,
-.site-header-mobile-guides-trigger > .iconify {
+.site-header-mobile-account-trigger__icon {
 	width: var(--site-header-action-icon-size, 1.5rem);
 	height: var(--site-header-action-icon-size, 1.5rem);
 	flex: 0 0 var(--site-header-action-icon-size, 1.5rem);
 }
 
-.site-header-mobile-shop-trigger:hover,
-.site-header-mobile-shop-trigger:focus-visible,
-.site-header-mobile-shop-trigger[aria-expanded='true'],
-.site-header-mobile-guides-trigger:hover,
-.site-header-mobile-guides-trigger:focus-visible,
-.site-header-mobile-guides-trigger[aria-expanded='true'] {
-	background: rgba(5, 150, 105, 0.1);
-	color: #059669;
-	transform: translateY(-1px);
-}
-
-.site-header-mobile-shop-trigger:focus-visible,
-.site-header-mobile-guides-trigger:focus-visible {
-	outline: 1px solid rgb(16 185 129 / 0.55);
-	outline-offset: 0.12rem;
-}
-
-.site-header-mobile-shop-trigger--active,
-.site-header-mobile-guides-trigger--active {
-	color: #059669;
+.site-header-mobile-account-trigger:hover,
+.site-header-mobile-account-trigger:focus-visible {
+	color: var(--tz-text-primary);
 }
 
 .site-header-mobile-nav-row {
 	display: flex;
 	overflow: hidden;
-	min-height: 2.875rem;
+	min-height: var(--tz-site-header-mobile-nav-height);
 	align-items: stretch;
-    background: var(--tz-mobile-bottom-chrome-surface);
+	background: var(--tz-mobile-bottom-chrome-surface);
 	border-bottom: 1px solid var(--tz-mobile-chrome-edge-border);
 }
 
+.site-header-mobile-nav {
+	display: grid;
+	width: 100%;
+	min-width: 0;
+	height: 100%;
+	grid-template-columns: auto minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 0.5rem;
+	padding-inline: max(0.65rem, env(safe-area-inset-left)) max(0.65rem, env(safe-area-inset-right));
+}
+
+.site-header-mobile-nav__scroll {
+	min-width: 0;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-x: contain;
+	scrollbar-width: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+.site-header-mobile-nav__scroll::-webkit-scrollbar {
+	display: none;
+}
+
+.site-header-mobile-nav__list {
+	display: flex;
+	width: max-content;
+	flex: 0 0 auto;
+	min-width: 100%;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.5rem;
+}
+
+.site-header-mobile-nav__arrow,
 .site-header-mobile-nav__button {
-	position: relative;
-	overflow: hidden;
-	border: 1px solid transparent;
-	background: transparent;
-	color: var(--tz-text-secondary);
-}
-
-.site-header-mobile-nav__button::after {
-	position: absolute;
-	bottom: 0.18rem;
-	left: 50%;
-	width: 0;
-	height: 2px;
-	content: '';
-	transform: translateX(-50%);
-	border-radius: 9999px;
-	background: #059669;
-	box-shadow: 0 0 10px rgb(16 185 129 / 0.72);
-	opacity: 0;
+	display: inline-flex;
+	min-height: 2.125rem;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid rgb(255 255 255 / 0.08);
+	background: #111827;
+	color: #f8fafc;
+	box-shadow: 0 2px 5px rgb(15 23 42 / 0.18);
 	transition:
-		width 0.28s cubic-bezier(0.4, 0, 0.2, 1),
-		opacity 0.22s ease;
+		background-color 0.18s ease,
+		border-color 0.18s ease,
+		box-shadow 0.18s ease,
+		color 0.18s ease,
+		transform 0.18s ease;
 }
 
-.site-header-mobile-nav__button:hover,
-.site-header-mobile-nav__button:focus-visible,
-.site-header-mobile-nav__button[aria-expanded='true'] {
+.site-header-mobile-nav__arrow {
+	width: 2.125rem;
+	flex: 0 0 2.125rem;
+	border-radius: 9999px;
+	cursor: pointer;
+}
+
+.site-header-mobile-nav__arrow :deep(svg) {
+	width: 1rem;
+	height: 1rem;
+}
+
+.site-header-mobile-nav__arrow:disabled {
+	border-color: transparent;
 	background: transparent;
-	color: var(--tz-text-primary);
+	color: #94a3b8;
+	box-shadow: none;
+	cursor: default;
 }
 
-.site-header-mobile-nav__button:focus-visible {
-	outline: 1px solid rgb(16 185 129 / 0.55);
-	outline-offset: 0.12rem;
+.site-header-mobile-nav__button {
+	width: 5.5rem;
+	flex: 0 0 5.5rem;
+	max-width: min(70vw, 13rem);
+	gap: 0.4rem;
+	padding: 0.4rem 0.9rem;
+	border-radius: 9999px;
+	font-size: 0.875rem;
+	font-weight: 650;
+	line-height: 1;
+	min-height: 2rem;
+	white-space: nowrap;
+	cursor: pointer;
 }
 
-.site-header-mobile-nav__button:hover::after,
-.site-header-mobile-nav__button:focus-visible::after,
-.site-header-mobile-nav__button[aria-expanded='true']::after,
-.site-header-mobile-nav__button--active::after {
-	width: calc(100% - 1.25rem);
-	opacity: 1;
+.site-header-mobile-nav__button > span {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.site-header-mobile-nav__button > :deep(svg) {
+	width: 0.875rem;
+	height: 0.875rem;
+	flex: 0 0 0.875rem;
+}
+
+.site-header-mobile-nav__arrow:not(:disabled):hover,
+.site-header-mobile-nav__button:hover,
+.site-header-mobile-nav__button[aria-expanded='true'] {
+	border-color: rgb(110 231 183 / 0.42);
+	background: #1f2937;
+	box-shadow: 0 3px 9px rgb(15 23 42 / 0.24);
+}
+
+.site-header-mobile-nav__button:focus-visible,
+.site-header-mobile-nav__arrow:focus-visible {
+	outline: 2px solid #34d399;
+	outline-offset: 2px;
 }
 
 .site-header-mobile-nav__button--active {
-	color: #059669;
-	font-weight: 800;
+	border-color: rgb(52 211 153 / 0.55);
+	background: #172c28;
+	color: #6ee7b7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.site-header-mobile-nav__arrow,
+	.site-header-mobile-nav__button {
+		transition: none;
+	}
 }
 
 .language-dropdown-layer {
@@ -3002,7 +3120,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	border-radius: 0.75rem;
 	background: #f4f7f8;
 	color: var(--tz-text-primary);
-	font-size: 0.78rem;
+	font-size: 14px;
 	font-weight: 700;
 	line-height: 1.25;
 	padding: 0.6rem 0.65rem !important;
@@ -3017,7 +3135,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 
 @media (max-width: 1279px) {
 	.language-dropdown-layer {
-		top: calc(var(--site-header-mobile-topbar-bottom, 3.5rem) + 1px);
+		top: calc(var(--site-header-mobile-topbar-bottom, var(--tz-site-header-mobile-topbar-height)) + 1px);
 		right: 1px;
 		bottom: max(1px, var(--tz-safe-area-bottom, 0px));
 		left: 1px;
@@ -3220,7 +3338,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	border-radius: 0.72rem;
 	padding: 0.58rem 0.72rem;
 	color: var(--tz-text-secondary);
-	font-size: 0.78rem;
+	font-size: 14px;
 	font-weight: 700;
 	line-height: 1.15;
 	text-decoration: none;
@@ -3322,16 +3440,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	}
 
 	.site-header-mobile-nav {
-		background: transparent !important;
-		box-shadow: none !important;
-		height: 100%;
-		min-width: 0;
-		min-height: 0;
-		align-items: stretch;
-		grid-template-columns: none;
-		grid-auto-columns: minmax(0, 1fr);
-		grid-auto-flow: column;
-		overflow: hidden;
+		padding-inline: 0.5rem;
 	}
 
 	.site-header-mobile-surface {
@@ -3343,7 +3452,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 		height: var(--tz-site-header-mobile-topbar-height);
 		min-height: var(--tz-site-header-mobile-topbar-height);
 		box-sizing: border-box;
-		background: var(--tz-input-surface);
+		background: var(--tz-surface-subtle);
 		border-bottom: 0;
 		box-shadow: none;
 	}
@@ -3402,45 +3511,14 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 		height: var(--tz-site-header-mobile-nav-height);
 		min-height: var(--tz-site-header-mobile-nav-height);
 		box-sizing: border-box;
-    background: var(--tz-mobile-bottom-chrome-surface);
+		background: var(--tz-mobile-bottom-chrome-surface);
 		border-top: 0;
 		border-bottom: 1px solid var(--tz-mobile-chrome-edge-border);
 	}
 
 	.site-header-mobile-nav__button {
-		height: 100%;
-		min-width: 0 !important;
-		width: 100% !important;
-		gap: 0.18rem;
-		overflow: hidden;
-		padding-top: 0;
-		padding-bottom: 0;
-		color: var(--tz-text-secondary);
-		text-transform: uppercase;
-	}
-
-	.site-header-mobile-nav__button > span:first-child {
-		min-width: 0;
-		max-width: calc(100% - 1rem);
-		overflow: hidden;
-		text-overflow: ellipsis;
-		white-space: nowrap;
-	}
-
-	.site-header-mobile-nav__button > :deep(svg) {
-		flex: 0 0 0.875rem;
-		width: 0.875rem;
-		height: 0.875rem;
-	}
-
-	.site-header-mobile-nav__button:hover,
-	.site-header-mobile-nav__button:focus-visible,
-	.site-header-mobile-nav__button[aria-expanded='true'] {
-		color: var(--tz-text-primary);
-	}
-
-	.site-header-mobile-nav__button--active {
-		color: #059669;
+		max-width: 70vw;
+		padding-inline: 0.8rem;
 	}
 
 	.site-header-breadcrumb-row--mobile {
@@ -3603,13 +3681,19 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 :global(.tz-light-theme) .site-header-mobile-nav__button {
-	color: var(--tz-text-secondary);
+	color: #f8fafc;
 }
 
 :global(.tz-light-theme) .site-header-mobile-nav__button:hover,
 :global(.tz-light-theme) .site-header-mobile-nav__button:focus-visible,
 :global(.tz-light-theme) .site-header-mobile-nav__button[aria-expanded='true'] {
-	color: var(--tz-text-primary);
+	color: #f8fafc;
+}
+
+:global(.tz-light-theme) .site-header-mobile-nav__button--active {
+	border-color: rgb(52 211 153 / 0.55);
+	background: #172c28;
+	color: #6ee7b7;
 }
 
 :global(.tz-light-theme) .site-header-breadcrumb-row,

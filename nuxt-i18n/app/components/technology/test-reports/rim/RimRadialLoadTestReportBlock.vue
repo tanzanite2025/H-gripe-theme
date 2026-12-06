@@ -1,11 +1,11 @@
 <template>
-  <RimTestDescriptionVideoAndFourPhotoGridLayout v-bind="props" :test-definition="radialLoadTestDefinition">
+  <TestReportDescriptionVideoAndFourPhotoGridLayout v-bind="props" :test-definition="radialLoadTestDefinition">
     <template #header-actions><slot name="header-actions" /></template>
-  </RimTestDescriptionVideoAndFourPhotoGridLayout>
+  </TestReportDescriptionVideoAndFourPhotoGridLayout>
 </template>
 
 <script setup lang="ts">
-import RimTestDescriptionVideoAndFourPhotoGridLayout from '~/components/RimTestDescriptionVideoAndFourPhotoGridLayout.vue'
+import TestReportDescriptionVideoAndFourPhotoGridLayout from '~/components/TestReportDescriptionVideoAndFourPhotoGridLayout.vue'
 import { getRimTestReportTestDefinition } from '~/data/rimTestReportTestDefinitionsAndMediaConfiguration'
 import type { TestReportBlockPresentationProps } from '~/types/testReportBlock'
 

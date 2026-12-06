@@ -128,45 +128,6 @@ func countServiceVPS(records []ops.VPSBinding, provider string) int {
 	return count
 }
 
-func filterServiceProjectsForConnectors(
-	projects []ops.ProjectBindingView,
-	connectors []ops.ConnectorView,
-) []ops.ProjectBindingView {
-	connectorIDs := make(map[uint]struct{}, len(connectors))
-	for _, connector := range connectors {
-		connectorIDs[connector.ID] = struct{}{}
-	}
-
-	filtered := make([]ops.ProjectBindingView, 0)
-	for _, project := range projects {
-		if project.ConnectorID == nil {
-			continue
-		}
-		if _, ok := connectorIDs[*project.ConnectorID]; ok {
-			filtered = append(filtered, project)
-		}
-	}
-	sort.Slice(filtered, func(i, j int) bool {
-		if filtered[i].Environment == filtered[j].Environment {
-			return filtered[i].Name < filtered[j].Name
-		}
-		return filtered[i].Environment < filtered[j].Environment
-	})
-	return filtered
-}
-
-func countServiceProjectAttention(projects []ops.ProjectBindingView) int {
-	count := 0
-	for _, project := range projects {
-		if project.Status == ops.ProjectStatusPending || project.Status == ops.ProjectStatusDrifted ||
-			project.Status == ops.ProjectStatusError || project.HealthStatus == ops.ProjectHealthUnknown ||
-			project.HealthStatus == ops.ProjectHealthDegraded || project.HealthStatus == ops.ProjectHealthOffline {
-			count++
-		}
-	}
-	return count
-}
-
 func countServiceProjectsForConnector(
 	projects []ops.ProjectBindingView,
 	connectors []ops.ConnectorView,
@@ -198,7 +159,7 @@ func (h *ServiceCenterHandler) readGitHubRepositories(
 		return repositories, readErrors
 	}
 	query := url.Values{
-		"per_page":  []string{"20"},
+		"per_page":  []string{"100"},
 		"sort":      []string{"updated"},
 		"direction": []string{"desc"},
 	}
@@ -236,58 +197,6 @@ func (h *ServiceCenterHandler) readGitHubRepositories(
 		return repositories[i].ConnectorID < repositories[j].ConnectorID
 	})
 	return repositories, readErrors
-}
-
-func buildServiceCenterCloudflareZones(
-	domains []ops.DomainBinding,
-	connectors []ops.ConnectorView,
-) []serviceCenterCloudflareZone {
-	connectorNames := make(map[uint]string, len(connectors))
-	for _, connector := range connectors {
-		connectorNames[connector.ID] = connector.Name
-	}
-
-	zones := make(map[string]*serviceCenterCloudflareZone)
-	for _, domain := range domains {
-		name := strings.TrimSpace(domain.Zone)
-		if name == "" {
-			name = domain.Domain
-		}
-		key := domain.Environment + ":" + name
-		if domain.ConnectorID != nil {
-			key += ":" + strconv.FormatUint(uint64(*domain.ConnectorID), 10)
-		}
-		zone := zones[key]
-		if zone == nil {
-			zone = &serviceCenterCloudflareZone{
-				Name:        name,
-				Environment: domain.Environment,
-				ConnectorID: domain.ConnectorID,
-				Domains:     []ops.DomainBinding{},
-			}
-			if domain.ConnectorID != nil {
-				zone.ConnectorName = connectorNames[*domain.ConnectorID]
-			}
-			zones[key] = zone
-		}
-		zone.Domains = append(zone.Domains, domain)
-		zone.DomainCount++
-	}
-
-	result := make([]serviceCenterCloudflareZone, 0, len(zones))
-	for _, zone := range zones {
-		sort.Slice(zone.Domains, func(i, j int) bool {
-			return zone.Domains[i].Domain < zone.Domains[j].Domain
-		})
-		result = append(result, *zone)
-	}
-	sort.Slice(result, func(i, j int) bool {
-		if result[i].Environment == result[j].Environment {
-			return result[i].Name < result[j].Name
-		}
-		return result[i].Environment < result[j].Environment
-	})
-	return result
 }
 
 func (h *ServiceCenterHandler) loadResources(environment string) ([]ops.ConnectorView, []ops.DomainBinding, error) {

@@ -110,7 +110,7 @@ const aeroTargetTireWidthMm = computed(() => {
 .tire-rim-calculator-guidance__checklist h4 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -124,7 +124,7 @@ const aeroTargetTireWidthMm = computed(() => {
 .tire-rim-calculator-guidance__checklist li {
   margin: 0.45rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -148,14 +148,14 @@ const aeroTargetTireWidthMm = computed(() => {
 .tire-rim-calculator-guidance__board-section-heading h4 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
 .tire-rim-calculator-guidance__board-section-heading span {
   color: var(--tz-text-muted);
   font-family: var(--tz-font-ui);
-  font-size: 0.58rem;
+  font-size: 14px;
   font-weight: 800;
   text-align: right;
 }
@@ -163,7 +163,7 @@ const aeroTargetTireWidthMm = computed(() => {
 .tire-rim-calculator-guidance__board-section-intro {
   margin: 0.65rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -188,7 +188,7 @@ const aeroTargetTireWidthMm = computed(() => {
 .tire-rim-calculator-guidance__traps-grid h5 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -197,7 +197,7 @@ const aeroTargetTireWidthMm = computed(() => {
   margin-top: 0.45rem;
   color: var(--tz-text-primary);
   font-family: var(--tz-font-ui);
-  font-size: 0.66rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -205,7 +205,7 @@ const aeroTargetTireWidthMm = computed(() => {
 .tire-rim-calculator-guidance__traps-grid p {
   margin: 0.45rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.66rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -220,7 +220,7 @@ const aeroTargetTireWidthMm = computed(() => {
   border-radius: 0.7rem;
   background: var(--tz-card-surface);
   color: var(--tz-text-secondary);
-  font-size: 0.66rem;
+  font-size: 14px;
 }
 
 .tire-rim-calculator-guidance__aero-formula strong,
@@ -246,7 +246,7 @@ const aeroTargetTireWidthMm = computed(() => {
   background: #fee2e2;
   color: #b91c1c;
   font-family: var(--tz-font-ui);
-  font-size: 0.56rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -258,7 +258,7 @@ const aeroTargetTireWidthMm = computed(() => {
   border-radius: 0.3rem;
   background: rgb(239 246 255 / 0.8);
   color: #075985;
-  font-size: 0.62rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 

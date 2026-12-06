@@ -18,10 +18,10 @@
           </Button>
         </div>
 
-        <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-xs font-bold text-muted-foreground">
+        <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-[14px] font-bold text-muted-foreground">
           正在加载商品
         </div>
-        <div v-else-if="products.length === 0" class="flex min-h-0 flex-1 items-center justify-center text-xs font-bold text-muted-foreground">
+        <div v-else-if="products.length === 0" class="flex min-h-0 flex-1 items-center justify-center text-[14px] font-bold text-muted-foreground">
           暂无可选商品
         </div>
         <div v-else class="min-h-0 flex-1 overflow-y-auto p-4">
@@ -34,13 +34,13 @@
               @click="toggle(product)"
             >
               <span class="min-w-0">
- <span class="block truncate text-xs font-black text-foreground">{{ product.name || '-'}}</span>
-                <span class="mt-0.5 block truncate font-mono text-[10px] font-bold text-muted-foreground">
+ <span class="block truncate text-[14px] font-black text-foreground">{{ product.name || '-'}}</span>
+                <span class="mt-0.5 block truncate font-mono text-[14px] font-bold text-muted-foreground">
                   #{{ product.id }} · {{ product.sku || '-' }} · {{ product.slug || '-' }}
                 </span>
               </span>
               <span
-                class="shrink-0 rounded-full px-2.5 py-1 text-[10px] font-black"
+                class="shrink-0 rounded-full px-2.5 py-1 text-[14px] font-black"
  :class="isSelected(product.id) ? 'bg-primary text-primary-foreground': 'bg-background text-muted-foreground'"
               >
                 {{ isSelected(product.id) ? '已选择' : '选择' }}

@@ -18,7 +18,7 @@
           </label>
           <select
             :value="props.uploadOrderId"
-            class="picture-upload-control h-8 rounded-lg px-2.5 text-xs"
+            class="picture-upload-control h-8 rounded-lg px-2.5 text-[14px]"
             :disabled="props.uploadOrdersLoading || props.uploading || !props.uploadOrders.length"
             required
             @change="emit('update:uploadOrderId', ($event.target as HTMLSelectElement).value)"
@@ -57,7 +57,7 @@
             <input
               :value="props.uploadRegion"
               type="text"
-              class="picture-upload-control h-8 rounded-lg px-2.5 text-xs"
+              class="picture-upload-control h-8 rounded-lg px-2.5 text-[14px]"
               :placeholder="t('resourcesPictureWarehouseShared.upload.regionPlaceholder')"
               required
               @input="emit('update:uploadRegion', ($event.target as HTMLInputElement).value)"
@@ -70,7 +70,7 @@
             <input
               :value="props.uploadLocation"
               type="text"
-              class="picture-upload-control h-8 rounded-lg px-2.5 text-xs"
+              class="picture-upload-control h-8 rounded-lg px-2.5 text-[14px]"
               :placeholder="t('resourcesPictureWarehouseShared.upload.locationPlaceholder')"
               @input="emit('update:uploadLocation', ($event.target as HTMLInputElement).value)"
             />
@@ -84,7 +84,7 @@
           <input
             :value="props.uploadNickname"
             type="text"
-            class="picture-upload-control h-8 rounded-lg px-2.5 text-xs"
+            class="picture-upload-control h-8 rounded-lg px-2.5 text-[14px]"
             :placeholder="t('resourcesPictureWarehouseShared.upload.nicknamePlaceholder')"
             @input="emit('update:uploadNickname', ($event.target as HTMLInputElement).value)"
           />
@@ -97,7 +97,7 @@
           <textarea
             :value="props.uploadNotes"
             rows="2"
-            class="picture-upload-control rounded-lg px-2.5 py-1.5 text-xs"
+            class="picture-upload-control rounded-lg px-2.5 py-1.5 text-[14px]"
             :placeholder="t('resourcesPictureWarehouseShared.upload.notesPlaceholder')"
             @input="emit('update:uploadNotes', ($event.target as HTMLTextAreaElement).value)"
           ></textarea>
@@ -111,7 +111,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <button
                 type="button"
-                class="picture-upload-file-trigger inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+                class="picture-upload-file-trigger inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-[14px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
                 :disabled="props.uploading || props.uploadFiles.length >= 10 || !props.selectedUploadOrderEligible"
                 @click="openUploadFilePicker"
               >
@@ -172,7 +172,7 @@
                     <Icon name="lucide:x" class="h-3.5 w-3.5" aria-hidden="true" />
                   </button>
                 </div>
-                <p class="mt-1 truncate text-[10px] tz-text-muted" :title="preview.file.name">
+                <p class="mt-1 truncate text-[14px] tz-text-muted" :title="preview.file.name">
                   {{ preview.file.name }}
                 </p>
               </div>
@@ -191,7 +191,7 @@
           </div>
           <button
             type="submit"
-            class="picture-upload-submit inline-flex h-9 items-center justify-center rounded-full px-5 text-xs font-semibold disabled:cursor-not-allowed disabled:opacity-50"
+            class="picture-upload-submit inline-flex h-9 items-center justify-center rounded-full px-5 text-[14px] font-semibold disabled:cursor-not-allowed disabled:opacity-50"
             :disabled="props.uploading || !props.selectedUploadOrderEligible"
           >
             {{ props.uploading

@@ -2,7 +2,7 @@
   <AdminTablePanel :loading="loading" :batch-visible="selectedImages.length > 0">
     <template #batch>
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span class="text-xs font-medium">已选择 {{ selectedImages.length }} 张图片</span>
+        <span class="text-[14px] font-medium">已选择 {{ selectedImages.length }} 张图片</span>
         <Button v-if="canDelete" variant="destructive" size="sm" @click="emit('batch-delete')">
           <Trash2 class="size-3.5" />
           批量删除
@@ -32,7 +32,7 @@
         <TableEmpty v-if="images.length === 0" :colspan="7">
           <div class="flex flex-col items-center text-muted-foreground">
             <ImageOff class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">该图库暂无图片</span>
+            <span class="text-[14px]">该图库暂无图片</span>
           </div>
         </TableEmpty>
 
@@ -54,9 +54,9 @@
               <img :src="image.thumbnail || image.url" :alt="image.title" class="size-full object-cover" />
             </button>
           </TableCell>
- <TableCell class="max-w-64 font-bold text-xs">{{ image.title || '-'}}</TableCell>
+ <TableCell class="max-w-64 font-bold text-[14px]">{{ image.title || '-'}}</TableCell>
  <TableCell class="max-w-72"><p class="line-clamp-2 text-muted-foreground">{{ image.description || '-'}}</p></TableCell>
- <TableCell class="max-w-40 truncate text-xs text-muted-foreground">{{ image.tags || '-'}}</TableCell>
+ <TableCell class="max-w-40 truncate text-[14px] text-muted-foreground">{{ image.tags || '-'}}</TableCell>
           <TableCell class="text-right tabular-nums">{{ image.order ?? image.sort_order ?? 0 }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>

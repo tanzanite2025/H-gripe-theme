@@ -59,8 +59,8 @@
             <!-- ETRTO -->
             <div class="tz-surface-panel flex flex-col items-center rounded-xl p-3 shadow-md">
                <strong class="mb-1.5 block text-[var(--tz-site-accent)] text-sm font-bold uppercase tracking-wider">{{ t('guidesTireSize.standards.etrto.name') }}</strong>
-               <div class="mb-2 rounded px-2 py-1 text-xs font-mono tz-surface-panel tz-text-primary">{{ t('guidesTireSize.standards.etrto.example') }}</div>
-               <p class="text-xs tz-text-secondary leading-relaxed">
+               <div class="mb-2 rounded px-2 py-1 text-[14px] font-mono tz-surface-panel tz-text-primary">{{ t('guidesTireSize.standards.etrto.example') }}</div>
+               <p class="text-[14px] tz-text-secondary leading-relaxed">
                  {{ t('guidesTireSize.standards.etrto.description') }}
                </p>
             </div>
@@ -68,8 +68,8 @@
             <!-- Inch -->
             <div class="tz-surface-panel flex flex-col items-center rounded-xl p-3 shadow-md">
                <strong class="mb-1.5 block text-amber-400 text-sm font-bold uppercase tracking-wider">{{ t('guidesTireSize.standards.inch.name') }}</strong>
-               <div class="mb-2 rounded px-2 py-1 text-xs font-mono tz-surface-panel tz-text-primary">{{ t('guidesTireSize.standards.inch.example') }}</div>
-               <p class="text-xs tz-text-secondary leading-relaxed">
+               <div class="mb-2 rounded px-2 py-1 text-[14px] font-mono tz-surface-panel tz-text-primary">{{ t('guidesTireSize.standards.inch.example') }}</div>
+               <p class="text-[14px] tz-text-secondary leading-relaxed">
                  {{ t('guidesTireSize.standards.inch.description') }}
                </p>
             </div>
@@ -77,8 +77,8 @@
             <!-- French -->
             <div class="tz-surface-panel flex flex-col items-center rounded-xl p-3 shadow-md">
                <strong class="mb-1.5 block text-emerald-700 text-sm font-bold uppercase tracking-wider">{{ t('guidesTireSize.standards.french.name') }}</strong>
-               <div class="mb-2 rounded px-2 py-1 text-xs font-mono tz-surface-panel tz-text-primary">{{ t('guidesTireSize.standards.french.example') }}</div>
-               <p class="text-xs tz-text-secondary leading-relaxed">
+               <div class="mb-2 rounded px-2 py-1 text-[14px] font-mono tz-surface-panel tz-text-primary">{{ t('guidesTireSize.standards.french.example') }}</div>
+               <p class="text-[14px] tz-text-secondary leading-relaxed">
                  {{ t('guidesTireSize.standards.french.description') }}
                </p>
             </div>
@@ -156,9 +156,9 @@
        <div class="grid md:grid-cols-2 gap-8 items-center max-w-4xl mx-auto">
           <div class="tz-surface-panel rounded-xl p-5 shadow-md h-full flex flex-col justify-center">
              <strong class="block text-[var(--tz-site-accent)] text-3xl font-bold mb-2">{{ t('guidesTireSize.mystery.same') }}</strong>
-             <span class="text-xs uppercase tracking-widest tz-text-muted mb-3">{{ t('guidesTireSize.mystery.innerDiameter') }}</span>
+             <span class="text-[14px] uppercase tracking-widest tz-text-muted mb-3">{{ t('guidesTireSize.mystery.innerDiameter') }}</span>
              <p class="tz-text-primary font-mono text-lg">622 mm</p>
-             <p class="text-xs tz-text-muted mt-2 leading-relaxed">
+             <p class="text-[14px] tz-text-muted mt-2 leading-relaxed">
                 {{ t('guidesTireSize.mystery.sameDescription') }}
              </p>
           </div>
@@ -224,7 +224,7 @@ const tireSizeMarkingMappingColumns = [
   background: var(--tz-surface-muted);
   padding: var(--tz-pill-button-padding-block) 1rem;
   color: var(--tz-text-primary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.035em;
   line-height: var(--tz-pill-button-line-height);
@@ -293,7 +293,7 @@ const tireSizeMarkingMappingColumns = [
 .tire-size-availability-card__header h4 {
   margin: 0;
   color: var(--tz-text-accent);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0;
   text-transform: uppercase;
@@ -305,7 +305,7 @@ const tireSizeMarkingMappingColumns = [
   gap: 0.45rem;
   flex: 0 0 auto;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -327,7 +327,7 @@ const tireSizeMarkingMappingColumns = [
   min-width: 25rem;
   border-collapse: collapse;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -344,7 +344,7 @@ const tireSizeMarkingMappingColumns = [
 
 .tire-size-availability-table th {
   color: var(--tz-text-primary);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -377,7 +377,7 @@ const tireSizeMarkingMappingColumns = [
 
   .tire-size-availability-table {
     min-width: 22rem;
-    font-size: 0.74rem;
+    font-size: 14px;
   }
 
   .tire-size-availability-table th,

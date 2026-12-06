@@ -272,7 +272,7 @@ onBeforeUnmount(() => {
   min-width: 0;
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.79rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
@@ -313,7 +313,7 @@ onBeforeUnmount(() => {
 .home-ride-category-strip__state {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -327,7 +327,7 @@ onBeforeUnmount(() => {
   }
 
   .home-ride-category-strip__name {
-    font-size: 0.74rem;
+    font-size: 14px;
   }
 }
 

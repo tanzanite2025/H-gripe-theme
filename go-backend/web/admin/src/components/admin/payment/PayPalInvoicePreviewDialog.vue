@@ -9,7 +9,7 @@
       <div class="grid min-h-0 gap-5 lg:grid-cols-[minmax(360px,0.8fr)_minmax(0,1.2fr)]">
         <form class="min-h-0 space-y-4 overflow-auto pr-1" @submit.prevent="renderPreview">
           <section class="space-y-3">
-            <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">Document</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Document</h3>
             <div class="grid gap-3 sm:grid-cols-2">
               <Input v-model="form.document_number" placeholder="Document number" />
               <Input v-model="form.document_date" type="date" />
@@ -21,7 +21,7 @@
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">Seller</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Seller</h3>
             <Input v-model="form.seller.name" placeholder="Seller name" />
             <Textarea v-model="form.seller.address" rows="3" placeholder="Seller address" />
             <div class="grid gap-3 sm:grid-cols-2">
@@ -33,7 +33,7 @@
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">Bill To</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Bill To</h3>
             <div class="grid gap-3 sm:grid-cols-2">
               <Input v-model="form.bill_to.name" placeholder="Customer name" />
               <Input v-model="form.bill_to.email" placeholder="Customer email" />
@@ -47,7 +47,7 @@
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">Ship To</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Ship To</h3>
             <div class="grid gap-3 sm:grid-cols-2">
               <Input v-model="form.ship_to.name" placeholder="Recipient name" />
               <Input v-model="form.ship_to.email" placeholder="Recipient email" />
@@ -62,7 +62,7 @@
 
           <section class="space-y-3">
             <div class="flex items-center justify-between gap-3">
-              <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">Items</h3>
+              <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Items</h3>
               <Button type="button" variant="outline" size="sm" class="rounded-full" @click="addItem">
                 <Plus class="size-3.5" />
                 添加商品
@@ -70,7 +70,7 @@
             </div>
             <div v-for="(item, index) in form.items" :key="item.key" class="space-y-2 rounded-xl border border-dashed border-border/80 p-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-muted-foreground">商品 {{ index + 1 }}</span>
+                <span class="text-[14px] font-bold text-muted-foreground">商品 {{ index + 1 }}</span>
                 <Button v-if="form.items.length > 1" type="button" variant="ghost" size="icon-sm" @click="removeItem(index)">
                   <Trash2 class="size-3.5" />
                 </Button>
@@ -86,7 +86,7 @@
           </section>
 
           <section class="space-y-3">
-            <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">Totals</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Totals</h3>
             <div class="grid gap-3 sm:grid-cols-2">
               <Input v-model="form.subtotal" type="text" inputmode="decimal" placeholder="Subtotal" />
               <Input v-model="form.shipping" type="text" inputmode="decimal" placeholder="Shipping" />

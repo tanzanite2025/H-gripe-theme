@@ -103,7 +103,7 @@ func (s *OpsCloudflareCachePurgeService) PurgeProject(ctx context.Context, proje
 	result.ZoneCount = len(groupKeys)
 
 	for _, groupKey := range groupKeys {
-		if err := contextError(ctx); err != nil {
+		if err := cloudflareCachePurgeContextError(ctx); err != nil {
 			return result, fmt.Errorf("%w: %v", ErrOpsCloudflareCachePurge, err)
 		}
 		group := groups[groupKey]
@@ -118,7 +118,7 @@ func (s *OpsCloudflareCachePurgeService) PurgeProject(ctx context.Context, proje
 			ZoneID:      zoneID,
 			Hosts:       hosts,
 		}
-		if err := contextError(ctx); err != nil {
+		if err := cloudflareCachePurgeContextError(ctx); err != nil {
 			return result, fmt.Errorf("%w: %v", ErrOpsCloudflareCachePurge, err)
 		}
 		// Host/tag/prefix purge requires Enterprise Flex Purge. A zone-wide
@@ -258,4 +258,11 @@ func isCachePurgeDomainRole(role string) bool {
 	default:
 		return false
 	}
+}
+
+func cloudflareCachePurgeContextError(ctx context.Context) error {
+	if ctx == nil {
+		return nil
+	}
+	return ctx.Err()
 }

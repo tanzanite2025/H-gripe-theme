@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3 pt-3">
       <div>
         <h3 class="text-sm font-black tracking-tighter uppercase">承运商代码映射</h3>
-        <p class="mt-1 text-xs text-muted-foreground">把本地承运商或承运商线路映射到 Provider carrier code，后续追踪号注册和轨迹同步统一读取这里。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">把本地承运商或承运商线路映射到 Provider carrier code，后续追踪号注册和轨迹同步统一读取这里。</p>
       </div>
       <Button
         v-if="canCreate"
@@ -32,23 +32,23 @@
           <TableEmpty v-if="trackingCarrierMappings.length === 0" :colspan="6">
             <div class="flex flex-col items-center text-muted-foreground">
               <Radar class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无承运商代码映射</span>
+              <span class="text-[14px]">暂无承运商代码映射</span>
             </div>
           </TableEmpty>
           <TableRow v-for="mapping in trackingCarrierMappings" :key="mapping.id">
             <TableCell>
-              <span class="block font-bold text-xs">{{ trackingProviderName(mapping, trackingProviders) }}</span>
-              <span class="block font-mono text-[10px] text-muted-foreground/70">
+              <span class="block font-bold text-[14px]">{{ trackingProviderName(mapping, trackingProviders) }}</span>
+              <span class="block font-mono text-[14px] text-muted-foreground/70">
                 provider_id={{ mapping.provider_id || '-' }}
               </span>
             </TableCell>
             <TableCell>
-              <span class="block font-bold text-xs">{{ trackingMappingLocalTargetLabel(mapping, carriers, carrierServices) }}</span>
-              <span class="block text-[10px] text-muted-foreground/70">{{ trackingMappingScopeLabel(mapping.scope) }}</span>
+              <span class="block font-bold text-[14px]">{{ trackingMappingLocalTargetLabel(mapping, carriers, carrierServices) }}</span>
+              <span class="block text-[14px] text-muted-foreground/70">{{ trackingMappingScopeLabel(mapping.scope) }}</span>
             </TableCell>
             <TableCell>
- <span class="block font-mono text-xs font-bold">{{ mapping.provider_carrier_code || '-'}}</span>
-              <span class="block max-w-80 truncate text-[10px] text-muted-foreground/70">
+ <span class="block font-mono text-[14px] font-bold">{{ mapping.provider_carrier_code || '-'}}</span>
+              <span class="block max-w-80 truncate text-[14px] text-muted-foreground/70">
                 {{ mapping.provider_carrier_name || mapping.description || '暂无 Provider 名称' }}
               </span>
             </TableCell>

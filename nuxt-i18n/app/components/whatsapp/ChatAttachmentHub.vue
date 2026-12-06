@@ -34,12 +34,12 @@
             <span class="flex h-9 w-9 items-center justify-center rounded-full tz-surface-subtle tz-text-primary">
               <Icon :name="action.icon" class="h-5 w-5" />
             </span>
-            <span class="text-xs font-semibold leading-4">
+            <span class="text-[14px] font-semibold leading-4">
               {{ t(action.labelKey) }}
             </span>
           </button>
         </div>
-        <p class="mt-2 px-1 text-[11px] leading-4 tz-text-muted">
+        <p class="mt-2 px-1 text-[14px] leading-4 tz-text-muted">
           {{ uploadSpecHint('customer_service_attachment') }}
         </p>
       </div>

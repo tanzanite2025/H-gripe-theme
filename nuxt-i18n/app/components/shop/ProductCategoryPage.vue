@@ -52,7 +52,7 @@
               <p class="tz-text-primary">
                 {{ t('shopPage.products.empty.categoryTitle', 'No products found in this category.') }}
               </p>
-              <p class="tz-text-secondary text-xs">
+              <p class="tz-text-secondary text-[14px]">
                 {{ t('shopPage.products.empty.categoryDescription', 'Products will appear here automatically once they are published.') }}
               </p>
             </div>

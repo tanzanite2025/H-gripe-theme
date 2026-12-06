@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-end justify-between gap-3">
       <div>
         <h2 class="text-sm font-black tracking-tighter uppercase">线路计费模板</h2>
-        <p class="mt-1 text-xs text-muted-foreground">独立定义向客户收取的运费、首续重、附加费和免邮条件。产品及 SKU 可以绑定多个计费模板，Checkout 返回可选运输方案。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">独立定义向客户收取的运费、首续重、附加费和免邮条件。产品及 SKU 可以绑定多个计费模板，Checkout 返回可选运输方案。</p>
       </div>
       <Button v-if="canCreate" size="sm" @click="emit('create-template')">
         <Plus class="size-3.5" />
@@ -29,24 +29,24 @@
           <TableEmpty v-if="templates.length === 0" :colspan="8">
             <div class="flex flex-col items-center text-muted-foreground">
               <Calculator class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无线路计费模板</span>
+              <span class="text-[14px]">暂无线路计费模板</span>
             </div>
           </TableEmpty>
           <TableRow v-for="template in templates" :key="template.id">
             <TableCell>
- <span class="block font-bold text-xs">{{ template.name || '-'}}</span>
- <span class="block max-w-96 truncate text-[10px] text-muted-foreground/70">{{ template.description || '暂无说明'}}</span>
+ <span class="block font-bold text-[14px]">{{ template.name || '-'}}</span>
+ <span class="block max-w-96 truncate text-[14px] text-muted-foreground/70">{{ template.description || '暂无说明'}}</span>
             </TableCell>
             <TableCell>
               <span class="block">{{ templateKindLabel(template.template_kind, template.type) }}</span>
-              <span v-if="template.template_kind !== 'system_free_shipping' && template.type !== 'free_shipping'" class="text-[10px] text-muted-foreground">{{ templateTypeLabel(template.type) }}</span>
+              <span v-if="template.template_kind !== 'system_free_shipping' && template.type !== 'free_shipping'" class="text-[14px] text-muted-foreground">{{ templateTypeLabel(template.type) }}</span>
             </TableCell>
             <TableCell class="font-mono font-bold">{{ template.currency || '-' }}</TableCell>
             <TableCell class="text-right tabular-nums">{{ formatMoney(template.default_fee_minor, template.currency) }}</TableCell>
             <TableCell class="text-right tabular-nums">
               {{ template.free_shipping ? formatMoney(template.free_threshold_minor, template.currency) : '未开启' }}
             </TableCell>
-            <TableCell class="max-w-[28rem] truncate text-xs text-muted-foreground">
+            <TableCell class="max-w-[28rem] truncate text-[14px] text-muted-foreground">
               <template v-if="template.template_kind === 'system_free_shipping' || template.type === 'free_shipping'">
                 {{ freeShippingCountriesLabel(template.free_shipping_countries) }}
               </template>

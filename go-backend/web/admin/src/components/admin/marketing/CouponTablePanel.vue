@@ -2,7 +2,7 @@
   <div class="space-y-3">
     <div class="flex flex-wrap items-end justify-between gap-3">
       <label class="w-48 space-y-1 block">
-        <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">STATUS / 状态</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">STATUS / 状态</span>
         <Select v-model="filters.status" @update:model-value="emit('filter-change')">
           <SelectTrigger class="h-9 w-full"><SelectValue /></SelectTrigger>
           <SelectContent>
@@ -38,17 +38,17 @@
           <TableEmpty v-if="coupons.length === 0" :colspan="9">
             <div class="flex flex-col items-center text-muted-foreground">
               <BadgePercent class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无优惠券</span>
+              <span class="text-[14px]">暂无优惠券</span>
             </div>
           </TableEmpty>
           <TableRow v-for="coupon in coupons" :key="coupon.id">
-            <TableCell class="font-mono text-xs font-bold">{{ coupon.code }}</TableCell>
+            <TableCell class="font-mono text-[14px] font-bold">{{ coupon.code }}</TableCell>
             <TableCell>{{ coupon.type === 'fixed' ? '固定金额' : '百分比' }}</TableCell>
             <TableCell class="text-right font-medium tabular-nums">{{ couponValue(coupon) }}</TableCell>
  <TableCell class="max-w-64 truncate text-muted-foreground">{{ coupon.description || '-'}}</TableCell>
             <TableCell class="text-right tabular-nums">{{ formatCurrency(Number(coupon.min_amount_minor || 0) / (['JPY', 'KRW', 'CLP'].includes(String(coupon.currency || '').toUpperCase()) ? 1 : 100), coupon.currency || 'USD') }}</TableCell>
  <TableCell class="tabular-nums">{{ coupon.used_count || 0 }} / {{ coupon.usage_limit || '不限'}}</TableCell>
-            <TableCell class="text-xs text-muted-foreground">
+            <TableCell class="text-[14px] text-muted-foreground">
               {{ formatDate(coupon.start_date) }}<br />{{ formatDate(coupon.end_date) }}
             </TableCell>
             <TableCell>

@@ -7,7 +7,7 @@
     </Alert>
 
     <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-xs text-muted-foreground">从已有后台用户中选择客服账号，生成或更新 Public Chat 对外 Profile。</p>
+      <p class="text-[14px] text-muted-foreground">从已有后台用户中选择客服账号，生成或更新 Public Chat 对外 Profile。</p>
       <div class="flex flex-wrap justify-end gap-2">
         <Button v-if="canEdit" variant="outline" size="sm" @click="emit('open-group-dialog')">
           <Plus class="size-3.5" />
@@ -33,9 +33,9 @@
       <div class="flex items-center justify-between gap-3 border-b px-4 py-3">
         <div>
           <h3 class="text-sm font-black">客服分组</h3>
-          <p class="mt-1 text-xs text-muted-foreground">分组只作为前台客服卡片的展示标签，不参与会话筛选或转接目标选择。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">分组只作为前台客服卡片的展示标签，不参与会话筛选或转接目标选择。</p>
         </div>
-        <span class="text-xs font-bold text-muted-foreground">{{ groups.length }} 个组</span>
+        <span class="text-[14px] font-bold text-muted-foreground">{{ groups.length }} 个组</span>
       </div>
       <Table class="min-w-[920px]">
         <TableHeader>
@@ -51,14 +51,14 @@
         </TableHeader>
         <TableBody>
           <TableEmpty v-if="groups.length === 0" :colspan="7">
-            <span class="text-xs">暂无客服组</span>
+            <span class="text-[14px]">暂无客服组</span>
           </TableEmpty>
           <TableRow v-for="group in groups" :key="group.id">
-            <TableCell class="font-mono text-xs text-muted-foreground">{{ group.id }}</TableCell>
+            <TableCell class="font-mono text-[14px] text-muted-foreground">{{ group.id }}</TableCell>
             <TableCell class="font-bold">{{ group.name }}</TableCell>
-            <TableCell class="font-mono text-xs">{{ group.code }}</TableCell>
- <TableCell class="max-w-[360px] truncate text-xs text-muted-foreground">{{ group.description || '-'}}</TableCell>
-            <TableCell class="font-mono text-xs">{{ group.sort_order || 0 }}</TableCell>
+            <TableCell class="font-mono text-[14px]">{{ group.code }}</TableCell>
+ <TableCell class="max-w-[360px] truncate text-[14px] text-muted-foreground">{{ group.description || '-'}}</TableCell>
+            <TableCell class="font-mono text-[14px]">{{ group.sort_order || 0 }}</TableCell>
             <TableCell>
               <AdminStatusBadge :tone="group.status === 'active' ? 'green' : 'gray'">{{ group.status }}</AdminStatusBadge>
             </TableCell>
@@ -81,11 +81,11 @@
 
     <section class="grid gap-3 sm:grid-cols-2" aria-label="Public Chat 客服统计">
       <div class="rounded-[20px] border border-dashed border-border/80 bg-muted/20 p-3">
-        <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">可分配 Agent Profile</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">可分配 Agent Profile</span>
         <strong class="mt-1 block text-2xl font-black tracking-tighter tabular-nums">{{ summary.profile_count || 0 }}</strong>
       </div>
       <div class="rounded-[20px] border border-dashed border-border/80 bg-muted/20 p-3">
-        <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">目前生效（只读）</span>
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">目前生效（只读）</span>
         <strong class="mt-1 block text-2xl font-black tracking-tighter tabular-nums">{{ summary.exposed_agents || 0 }}</strong>
       </div>
     </section>
@@ -117,11 +117,11 @@
           <TableEmpty v-if="agents.length === 0" :colspan="11">
             <div class="flex flex-col items-center text-muted-foreground">
               <Headset class="mb-2 size-7 opacity-55" />
-              <span class="text-xs">暂无 Public Chat 客服 Profile</span>
+              <span class="text-[14px]">暂无 Public Chat 客服 Profile</span>
             </div>
           </TableEmpty>
           <TableRow v-for="agent in agents" :key="agent.id">
-            <TableCell class="font-mono text-xs text-muted-foreground">{{ agent.id }}</TableCell>
+            <TableCell class="font-mono text-[14px] text-muted-foreground">{{ agent.id }}</TableCell>
             <TableCell>
               <div class="flex items-center gap-2.5">
                 <Avatar class="size-8">
@@ -129,13 +129,13 @@
                   <AvatarFallback>{{ agentInitials(agent) }}</AvatarFallback>
                 </Avatar>
                 <div class="min-w-0">
- <span class="block truncate font-bold text-xs">{{ agent.display_name || agent.username || '-'}}</span>
- <span class="block truncate text-xs text-muted-foreground">{{ agent.email || agent.whatsapp || '-'}}</span>
+ <span class="block truncate font-bold text-[14px]">{{ agent.display_name || agent.username || '-'}}</span>
+ <span class="block truncate text-[14px] text-muted-foreground">{{ agent.email || agent.whatsapp || '-'}}</span>
                 </div>
               </div>
             </TableCell>
- <TableCell class="font-mono text-xs">{{ agent.agent_id || '-'}}</TableCell>
- <TableCell class="font-mono text-xs">{{ agent.user_id || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ agent.agent_id || '-'}}</TableCell>
+ <TableCell class="font-mono text-[14px]">{{ agent.user_id || '-'}}</TableCell>
             <TableCell>{{ agent.raw_role || '-' }}</TableCell>
             <TableCell>{{ agent.normalized_role || '-' }}</TableCell>
             <TableCell>
@@ -152,12 +152,12 @@
                 <span
                   v-for="group in agent.groups"
                   :key="group.id"
-                  class="rounded-full border border-border bg-muted/50 px-2 py-0.5 text-[10px] font-bold"
+                  class="rounded-full border border-border bg-muted/50 px-2 py-0.5 text-[14px] font-bold"
                 >
                   {{ group.name }}
                 </span>
               </div>
-              <span v-else class="text-xs text-muted-foreground">未分组</span>
+              <span v-else class="text-[14px] text-muted-foreground">未分组</span>
             </TableCell>
             <TableCell>
               <AdminStatusBadge :tone="agent.exposed ? 'green' : 'coral'">{{ agent.exposed ? '是' : '否' }}</AdminStatusBadge>

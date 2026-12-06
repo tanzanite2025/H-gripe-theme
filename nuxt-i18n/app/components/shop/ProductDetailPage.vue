@@ -426,7 +426,7 @@ useProductDetailTracking({
   padding: 0;
   list-style: none;
   color: var(--tz-text-secondary);
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 
 .product-breadcrumb__item {
@@ -544,7 +544,7 @@ useProductDetailTracking({
   background: rgb(245 158 11 / 0.08);
   padding: 0.9rem 1rem;
   color: var(--tz-text-secondary);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -566,7 +566,7 @@ useProductDetailTracking({
 
 .product-signature-note {
   color: var(--tz-text-muted);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -593,7 +593,7 @@ useProductDetailTracking({
 
 .product-spoke-repair-kit-coverage__eyebrow {
   color: var(--tz-site-accent) !important;
-  font-size: 0.7rem !important;
+  font-size: 14px !important;
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -637,7 +637,7 @@ useProductDetailTracking({
 .product-spoke-repair-kit-coverage__brand {
   width: 100%;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -657,7 +657,7 @@ useProductDetailTracking({
   border-radius: 999px;
   background: rgb(5 150 105 / 0.1);
   color: #047857;
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.2;
   white-space: nowrap;
@@ -674,7 +674,7 @@ useProductDetailTracking({
   align-items: center;
   gap: 0.25rem;
   color: var(--tz-site-accent);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
   text-decoration: none;
   white-space: nowrap;

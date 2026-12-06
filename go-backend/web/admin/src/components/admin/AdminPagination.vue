@@ -3,7 +3,7 @@
     class="flex flex-col gap-3 sm:flex-row sm:items-center"
     :class="compact ? 'sm:justify-start sm:gap-6' : 'sm:justify-between'"
   >
-    <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70">
+    <span class="text-[14px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70">
       TOTAL: {{ total }}<span v-if="total"> ({{ rangeStart }}-{{ rangeEnd }})</span>
     </span>
 
@@ -37,14 +37,14 @@
             :key="pageNumber"
             :variant="pageNumber === page ? 'default' : 'outline'"
             size="icon"
-            class="rounded-full size-8 font-mono font-bold text-xs"
+            class="rounded-full size-8 font-mono font-bold text-[14px]"
             @click="goTo(pageNumber)"
           >
             {{ pageNumber }}
           </Button>
         </div>
 
-        <span class="min-w-14 text-center text-[10px] font-mono font-bold text-muted-foreground sm:hidden">
+        <span class="min-w-14 text-center text-[14px] font-mono font-bold text-muted-foreground sm:hidden">
           {{ page }}/{{ totalPages }}
         </span>
 
@@ -60,14 +60,14 @@
         </Button>
       </div>
 
-      <label class="hidden items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70 lg:flex">
+      <label class="hidden items-center gap-1.5 text-[14px] font-mono font-bold uppercase tracking-wider text-muted-foreground/70 lg:flex">
         GOTO / 前往
         <Input
           v-model="jumpValue"
           type="number"
           min="1"
           :max="totalPages"
-          class="h-8 w-16 text-center font-mono font-bold text-xs rounded-xl"
+          class="h-8 w-16 text-center font-mono font-bold text-[14px] rounded-xl"
           @keyup.enter="jumpToPage"
           @change="jumpToPage"
         />

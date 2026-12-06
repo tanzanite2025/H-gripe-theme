@@ -16,7 +16,14 @@
       :page-id="resolvedFaqPageId"
       :data="resolvedFaqData"
       :render-faq-structured-data="false"
-      :heading-tag="faqLookupRoutePath === innerTubeGuideCanonicalRoutePath || faqLookupRoutePath === '/company/about/appearance' || faqLookupRoutePath === '/company/about/hole-patterns' || faqLookupRoutePath === '/tools/freehub-cassette-fitment-engine' ? 'h2' : 'h3'"
+      :heading-tag="faqLookupRoutePath === innerTubeGuideCanonicalRoutePath
+        || faqLookupRoutePath === '/company/about/appearance'
+        || faqLookupRoutePath === '/company/about/hole-patterns'
+        || faqLookupRoutePath === '/company/global-partners'
+        || faqLookupRoutePath === '/technology/wheel-building-quality-checks'
+        || faqLookupRoutePath === '/tools/freehub-cassette-fitment-engine'
+        ? 'h2'
+        : 'h3'"
     />
   </div>
 </template>
@@ -58,6 +65,13 @@ const faqLookupRoutePath = computed(() => resolveFaqRouteLookupPath(route.path))
 const configuredFaqContentPageId = computed(() => (
   typeof route.meta.faqPageId === 'string' ? route.meta.faqPageId.trim() : ''
 ))
+const faqParentWebPageId = computed(() => {
+  const fragment = route.meta.structuredDataPageIdFragment
+  const publishedLocales = route.meta.publishedSeoLocales
+  if (typeof fragment !== 'string' || !fragment) return undefined
+  if (Array.isArray(publishedLocales) && !publishedLocales.includes(locale.value)) return undefined
+  return `${canonicalUrl.value}#${fragment}`
+})
 
 const { data: faqData, pending, error, refresh } = await useStorefrontFaqAsyncDataWithLastSuccessfulResponse(
   () => `faq-slot-${locale.value}-${shouldLoadFaqSlot.value ? configuredFaqContentPageId.value || faqLookupRoutePath.value : 'disabled'}`,
@@ -77,6 +91,7 @@ const pageFaqStructuredData = computed(() => shouldLoadFaqSlot.value && resolved
   ? createFaqPageJsonLd({
     canonicalUrl: canonicalUrl.value,
     pageId: resolvedFaqPageId.value,
+    parentWebPageId: faqParentWebPageId.value,
     inLanguage: getStorefrontLocaleLanguageTag(locale.value),
     visibleQuestionsAndAnswers: resolvedFaqData.value.items,
   })

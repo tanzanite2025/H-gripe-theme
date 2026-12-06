@@ -5,7 +5,7 @@
         <DialogTitle>媒体使用汇总</DialogTitle>
         <DialogDescription>核对媒体库当前筛选范围，最多 200 个资源。仅统计已接入的引用来源。</DialogDescription>
       </DialogHeader>
-      <div class="max-h-[65vh] min-w-0 space-y-3 overflow-y-auto text-xs">
+      <div class="max-h-[65vh] min-w-0 space-y-3 overflow-y-auto text-[14px]">
         <p v-if="summary.loading.value" role="status">正在核对使用位置，关闭窗口可取消请求。</p>
         <p v-if="summary.error.value" role="alert" class="text-destructive">{{ summary.error.value }}</p>
         <template v-if="summary.report.value">

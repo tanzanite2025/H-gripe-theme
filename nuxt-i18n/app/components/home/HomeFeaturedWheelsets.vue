@@ -198,7 +198,7 @@ watch(mobilePageCount, (pageCount) => {
   gap: 0.375rem;
   margin-top: 0.75rem;
   color: #059669;
-  font-size: 0.8125rem;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.25;
   text-decoration: none;

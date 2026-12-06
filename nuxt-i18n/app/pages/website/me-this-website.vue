@@ -116,7 +116,7 @@ useHead(() => ({
 .website-eyebrow {
   margin: 0;
   color: var(--tz-text-accent);
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.18em;
   line-height: 1.4;
@@ -146,7 +146,7 @@ useHead(() => ({
   gap: 0.55rem;
   margin-top: 1.5rem;
   color: var(--tz-text-muted);
-  font-size: 0.74rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.4;
 }
@@ -197,7 +197,7 @@ useHead(() => ({
 
 .website-profile__label {
   color: var(--tz-text-muted);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.14em;
   line-height: 1.3;
@@ -213,7 +213,7 @@ useHead(() => ({
 
 .website-profile__meta > span:last-child {
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -319,7 +319,7 @@ useHead(() => ({
 .website-factory__visual figcaption {
   margin-top: 0.65rem;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -344,7 +344,7 @@ useHead(() => ({
   background: rgba(5, 150, 105, 0.08);
   padding: var(--tz-pill-button-padding-block) 1rem;
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 750;
   line-height: var(--tz-pill-button-line-height);
   text-decoration: none;

@@ -3,12 +3,12 @@
     <section class="rounded-2xl border bg-muted/30 p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Commercial Intelligence Crawler Protection</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Commercial Intelligence Crawler Protection</p>
           <h2 class="mt-1 text-sm font-black text-foreground">商业爬虫防护</h2>
         </div>
         <div class="flex items-center gap-2">
           <span
-            class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-black"
+            class="inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[14px] font-black"
  :class="enabled ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200': 'border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-200'"
           >
             <ShieldCheck v-if="enabled" class="size-3.5" />
@@ -34,22 +34,22 @@
           :key="layer.layer"
           class="rounded-xl border bg-background/70 p-3"
         >
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ layer.layer }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ layer.layer }}</p>
  <p class="mt-1 text-sm font-black text-foreground">{{ layer.status === 'enabled'? '生效': layer.status }}</p>
         </div>
       </div>
 
-      <div class="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2.5 text-xs text-amber-800 dark:text-amber-100">
+      <div class="mt-4 rounded-xl border border-amber-500/20 bg-amber-500/10 px-3 py-2.5 text-[14px] text-amber-800 dark:text-amber-100">
         命中规则的请求返回 HTTP {{ responseStatus }}，前台页面在公网 Nginx 拦截，API 直连也由 Go 中间件拦截。
       </div>
 
       <div class="mt-4 rounded-xl border bg-background/70 p-3">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Robots TXT Mirror</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Robots TXT Mirror</p>
             <h3 class="mt-1 text-sm font-black text-foreground">robots.txt 同步</h3>
           </div>
-          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-xs font-black text-emerald-700 dark:text-emerald-200">
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[14px] font-black text-emerald-700 dark:text-emerald-200">
             <ShieldCheck class="size-3.5" />
             {{ robotsTxt?.path || '/robots.txt' }} 已映射
           </span>
@@ -57,18 +57,18 @@
 
         <div class="mt-3 grid gap-3 md:grid-cols-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">源文件</p>
-            <code class="mt-1 block break-all text-xs font-bold text-admin-selected">{{ robotsTxt?.source || 'nuxt-i18n/server/routes/robots.txt.ts' }}</code>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">源文件</p>
+            <code class="mt-1 block break-all text-[14px] font-bold text-admin-selected">{{ robotsTxt?.source || 'nuxt-i18n/server/routes/robots.txt.ts' }}</code>
           </div>
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">TXT 拦截规则</p>
-            <p class="mt-1 text-xs text-muted-foreground">
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">TXT 拦截规则</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">
               {{ robotsTxt?.blocked_user_agents?.length || rules.length }} 个 UA · Disallow {{ robotsTxt?.disallow || '/' }}
             </p>
           </div>
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">物理响应</p>
-            <p class="mt-1 text-xs text-muted-foreground">HTTP {{ robotsTxt?.block_status || responseStatus }}，与边缘 / API 防护保持一致</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">物理响应</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">HTTP {{ robotsTxt?.block_status || responseStatus }}，与边缘 / API 防护保持一致</p>
           </div>
         </div>
       </div>
@@ -77,10 +77,10 @@
     <section class="rounded-2xl border bg-muted/30 p-4">
       <div class="flex items-center justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Blocked User Agents</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Blocked User Agents</p>
           <h3 class="mt-1 text-sm font-black text-foreground">已封禁规则</h3>
         </div>
-        <span class="text-xs font-bold text-muted-foreground">{{ rules.length }} 条</span>
+        <span class="text-[14px] font-bold text-muted-foreground">{{ rules.length }} 条</span>
       </div>
 
       <div v-if="loading && rules.length === 0" class="flex h-32 items-center justify-center text-sm text-muted-foreground">
@@ -95,7 +95,7 @@
           class="rounded-xl border bg-background/70 p-3"
         >
           <p class="text-sm font-black text-foreground">{{ rule.provider }}</p>
-          <code class="mt-2 block break-all text-xs font-bold text-admin-selected">{{ rule.user_agent }}</code>
+          <code class="mt-2 block break-all text-[14px] font-bold text-admin-selected">{{ rule.user_agent }}</code>
         </div>
       </div>
     </section>
@@ -103,11 +103,11 @@
     <section class="border-t pt-5">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Built-In Intelligence Seeds</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Built-In Intelligence Seeds</p>
           <h3 class="mt-1 text-sm font-black text-foreground">内置商业情报种子</h3>
-          <p class="mt-1 text-xs text-muted-foreground">种子为行为检测提供统一识别依据；标记为“已启用”或“已拦截”的规则正在执行。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">种子为行为检测提供统一识别依据；标记为“已启用”或“已拦截”的规则正在执行。</p>
         </div>
-        <span class="text-xs font-bold text-muted-foreground">{{ intelligenceSeeds.length }} 条</span>
+        <span class="text-[14px] font-bold text-muted-foreground">{{ intelligenceSeeds.length }} 条</span>
       </div>
 
       <div v-if="loading && intelligenceSeeds.length === 0" class="flex h-32 items-center justify-center text-sm text-muted-foreground">
@@ -123,11 +123,11 @@
         >
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ seedCategoryLabel(seed.category) }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ seedCategoryLabel(seed.category) }}</p>
               <h4 class="mt-1 text-sm font-black text-foreground">{{ seed.name }}</h4>
             </div>
             <span
-              class="inline-flex shrink-0 rounded-full border px-2 py-1 text-[11px] font-black"
+              class="inline-flex shrink-0 rounded-full border px-2 py-1 text-[14px] font-black"
               :class="seed.enforcement === 'enforced'
                 ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200'
                 : 'border-sky-500/20 bg-sky-500/10 text-sky-700 dark:text-sky-200'"
@@ -136,24 +136,24 @@
             </span>
           </div>
 
-          <p class="mt-3 text-xs leading-5 text-muted-foreground">{{ seed.identification }}</p>
+          <p class="mt-3 text-[14px] leading-5 text-muted-foreground">{{ seed.identification }}</p>
 
           <div v-if="seed.aliases?.length" class="mt-3">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Aliases</p>
- <p class="mt-1 text-xs font-semibold text-foreground">{{ seed.aliases.join('· ') }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Aliases</p>
+ <p class="mt-1 text-[14px] font-semibold text-foreground">{{ seed.aliases.join('· ') }}</p>
           </div>
 
           <div v-if="seed.detection_signals?.length" class="mt-3">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">识别信号</p>
-            <ul class="mt-1 space-y-1 text-xs leading-5 text-muted-foreground">
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">识别信号</p>
+            <ul class="mt-1 space-y-1 text-[14px] leading-5 text-muted-foreground">
               <li v-for="signal in seed.detection_signals" :key="signal">{{ signal }}</li>
             </ul>
           </div>
 
-          <p v-if="seed.threshold" class="mt-3 text-xs leading-5 text-muted-foreground">
+          <p v-if="seed.threshold" class="mt-3 text-[14px] leading-5 text-muted-foreground">
             <span class="font-black text-foreground">触发阈值：</span>{{ seed.threshold }}
           </p>
-          <p class="mt-3 text-xs font-bold text-admin-selected">{{ seedActionLabel(seed.action) }}</p>
+          <p class="mt-3 text-[14px] font-bold text-admin-selected">{{ seedActionLabel(seed.action) }}</p>
         </article>
       </div>
     </section>
@@ -161,12 +161,12 @@
     <section v-if="orderNumberProtection" class="border-t pt-5">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Opaque Order Numbers</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Opaque Order Numbers</p>
           <h3 class="mt-1 text-sm font-black text-foreground">订单号隐私防护</h3>
-          <p class="mt-1 text-xs text-muted-foreground">客户侧、支付网关和客服订单卡仅使用公开订单号；数据库自增 ID 保留在受控后台边界内。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">客户侧、支付网关和客服订单卡仅使用公开订单号；数据库自增 ID 保留在受控后台边界内。</p>
         </div>
         <span
-          class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-black"
+          class="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-2.5 py-1 text-[14px] font-black"
           :class="orderNumberProtection.configured
             ? 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-200'
             : 'border-rose-500/20 bg-rose-500/10 text-rose-700 dark:text-rose-200'"
@@ -179,33 +179,33 @@
 
       <div class="mt-4 grid gap-3 lg:grid-cols-2 xl:grid-cols-4">
         <div class="rounded-lg border bg-muted/20 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Public Format</p>
-          <code class="mt-2 block break-all text-xs font-bold text-admin-selected">{{ orderNumberProtection.format }}</code>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Public Format</p>
+          <code class="mt-2 block break-all text-[14px] font-bold text-admin-selected">{{ orderNumberProtection.format }}</code>
         </div>
         <div class="rounded-lg border bg-muted/20 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Verification</p>
-          <p class="mt-2 text-xs leading-5 text-muted-foreground">{{ orderNumberProtection.verification }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Verification</p>
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">{{ orderNumberProtection.verification }}</p>
         </div>
         <div class="rounded-lg border bg-muted/20 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Boundary</p>
-          <p class="mt-2 text-xs leading-5 text-muted-foreground">公开 API 不返回订单数据库 ID；后台管理功能仍在鉴权后使用内部主键。</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Boundary</p>
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">公开 API 不返回订单数据库 ID；后台管理功能仍在鉴权后使用内部主键。</p>
         </div>
         <div class="rounded-lg border bg-muted/20 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Key Rotation</p>
-          <p class="mt-2 text-xs leading-5 text-muted-foreground">{{ orderNumberProtection.key_rotation }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Key Rotation</p>
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">{{ orderNumberProtection.key_rotation }}</p>
         </div>
       </div>
 
       <div class="mt-4 grid gap-3 lg:grid-cols-2">
         <div class="rounded-lg border bg-background/70 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Public Policy</p>
-          <ul class="mt-2 space-y-1.5 text-xs leading-5 text-muted-foreground">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Public Policy</p>
+          <ul class="mt-2 space-y-1.5 text-[14px] leading-5 text-muted-foreground">
             <li v-for="item in orderNumberProtection.public_id_policy" :key="item">{{ item }}</li>
           </ul>
         </div>
         <div class="rounded-lg border bg-background/70 p-4">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Internal Boundary</p>
-          <ul class="mt-2 space-y-1.5 text-xs leading-5 text-muted-foreground">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Internal Boundary</p>
+          <ul class="mt-2 space-y-1.5 text-[14px] leading-5 text-muted-foreground">
             <li v-for="item in orderNumberProtection.internal_id_policy" :key="item">{{ item }}</li>
           </ul>
         </div>

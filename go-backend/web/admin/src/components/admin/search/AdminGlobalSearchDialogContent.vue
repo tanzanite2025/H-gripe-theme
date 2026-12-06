@@ -33,7 +33,7 @@
     </div>
 
     <section class="min-h-0 overflow-y-auto overscroll-contain border-t px-3 pb-3" :aria-label="t('adminGlobalSearch.results')" :aria-busy="loading">
-      <div class="sticky top-0 z-10 flex items-center justify-between bg-popover px-2 py-3 text-xs text-muted-foreground">
+      <div class="sticky top-0 z-10 flex items-center justify-between bg-popover px-2 py-3 text-[14px] text-muted-foreground">
         <h2 class="font-semibold">{{ resultGroups.length === 1 ? resultGroups[0].label : t(query.trim() ? 'adminGlobalSearch.results' : 'adminGlobalSearch.commonLinks') }}</h2>
         <span role="status" aria-live="polite">
           {{ t('adminGlobalSearch.resultCount', { count: resultCount }) }}
@@ -41,14 +41,14 @@
         </span>
       </div>
 
-      <div v-if="failedSourceLabels.length" role="alert" class="px-2 pb-3 text-xs text-destructive">
+      <div v-if="failedSourceLabels.length" role="alert" class="px-2 pb-3 text-[14px] text-destructive">
         {{ t('adminGlobalSearch.sourceUnavailable', { sources: failedSourceLabels.join('、') }) }}
         <button type="button" class="ml-2 rounded underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" @click="emit('retry-search')">{{ t('adminGlobalSearch.retry') }}</button>
       </div>
-      <p v-if="navigationFailed" role="alert" class="px-2 pb-3 text-xs text-destructive">{{ t('adminGlobalSearch.navigationFailed') }}</p>
+      <p v-if="navigationFailed" role="alert" class="px-2 pb-3 text-[14px] text-destructive">{{ t('adminGlobalSearch.navigationFailed') }}</p>
 
       <template v-for="group in resultGroups" :key="group.sourceId">
-        <div v-if="resultGroups.length > 1 && (group.results.length || group.loading)" class="flex items-center justify-between px-2 py-2 text-xs text-muted-foreground">
+        <div v-if="resultGroups.length > 1 && (group.results.length || group.loading)" class="flex items-center justify-between px-2 py-2 text-[14px] text-muted-foreground">
           <h3 class="font-semibold">{{ group.label }}</h3>
           <span v-if="group.loading" role="status">{{ t('common.loading') }}</span>
         </div>
@@ -65,10 +65,10 @@
               <span class="min-w-0 flex-1">
                 <span class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
                   <span class="text-sm font-semibold">{{ entry.title }}</span>
-                  <span v-if="entry.categoryLabel" class="text-[10px] text-muted-foreground">{{ entry.categoryLabel }}</span>
+                  <span v-if="entry.categoryLabel" class="text-[14px] text-muted-foreground">{{ entry.categoryLabel }}</span>
                 </span>
-                <span class="mt-0.5 block text-xs leading-relaxed text-muted-foreground">{{ entry.description }}</span>
-                <span class="mt-1 block break-all text-[10px] text-muted-foreground/75">{{ entry.linkLabel }}</span>
+                <span class="mt-0.5 block text-[14px] leading-relaxed text-muted-foreground">{{ entry.description }}</span>
+                <span class="mt-1 block break-all text-[14px] text-muted-foreground/75">{{ entry.linkLabel }}</span>
               </span>
               <ArrowUpRight class="size-4 shrink-0 text-muted-foreground/60 group-hover:text-foreground" aria-hidden="true" />
             </RouterLink>
@@ -79,11 +79,11 @@
       <div v-if="!resultCount && !loading && !failedSourceLabels.length" class="px-4 py-12 text-center">
         <Search class="mx-auto mb-3 size-8 text-muted-foreground/50" aria-hidden="true" />
         <p class="text-sm font-semibold">{{ t('adminGlobalSearch.noResults') }}</p>
-        <p class="mt-1 text-xs text-muted-foreground">{{ t('adminGlobalSearch.tryAnotherQuery') }}</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">{{ t('adminGlobalSearch.tryAnotherQuery') }}</p>
       </div>
     </section>
 
-    <div class="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3 text-[10px] text-muted-foreground">
+    <div class="flex flex-wrap items-center justify-between gap-2 border-t px-5 py-3 text-[14px] text-muted-foreground">
       <span>{{ t('adminGlobalSearch.openLinkHint') }}</span>
       <span>{{ t('adminGlobalSearch.keyboardHint') }}</span>
     </div>

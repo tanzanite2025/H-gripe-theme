@@ -11,7 +11,7 @@
        
        <button
         type="button"
-        class="inline-flex items-center gap-2 px-6 py-2 rounded-full tz-surface-panel hover:tz-surface-panel text-emerald-600 text-xs font-bold uppercase tracking-wider transition-all shadow-lg hover:shadow-emerald-500/20"
+        class="inline-flex items-center gap-2 px-6 py-2 rounded-full tz-surface-panel hover:tz-surface-panel text-emerald-600 text-[14px] font-bold uppercase tracking-wider transition-all shadow-lg hover:shadow-emerald-500/20"
         @click="goToAboutAppearance"
       >
         <span>{{ t('guidesWheelsetBuyersAppearance.recommendation.button') }}</span>
@@ -36,12 +36,12 @@
               <li
                 v-for="(item, index) in decalsItems"
                 :key="index"
-                class="flex items-center gap-2 text-xs tz-text-secondary"
+                class="flex items-center gap-2 text-[14px] tz-text-secondary"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> {{ rt(item) }}
              </li>
           </ul>
-          <p class="text-xs tz-text-muted italic">
+          <p class="text-[14px] tz-text-muted italic">
              {{ t('guidesWheelsetBuyersAppearance.decals.note') }}
           </p>
        </div>
@@ -68,12 +68,12 @@
               <li
                 v-for="(item, index) in laserItems"
                 :key="index"
-                class="flex items-center gap-2 text-xs tz-text-secondary"
+                class="flex items-center gap-2 text-[14px] tz-text-secondary"
               >
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> {{ rt(item) }}
              </li>
           </ul>
-          <p class="text-xs tz-text-muted italic">
+          <p class="text-[14px] tz-text-muted italic">
              {{ t('guidesWheelsetBuyersAppearance.laser.note') }}
           </p>
        </div>
@@ -81,7 +81,7 @@
 
     <!-- Gallery 1: Laser Examples -->
     <div>
-        <h2 class="text-xs font-bold tz-text-muted uppercase tracking-widest mb-3 pl-1">
+        <h2 class="text-[14px] font-bold tz-text-muted uppercase tracking-widest mb-3 pl-1">
           {{ t('guidesWheelsetBuyersAppearance.gallery.title') }}
         </h2>
         <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

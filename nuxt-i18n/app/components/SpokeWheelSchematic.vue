@@ -167,7 +167,7 @@ const spokeLines = [
 .spoke-wheel__eyebrow {
   margin: 0;
   color: rgba(5, 150, 105, 0.82);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -255,7 +255,7 @@ const spokeLines = [
 
 .spoke-wheel__hub-zoom-label {
   fill: #ef4444;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-anchor: middle;
@@ -264,7 +264,7 @@ const spokeLines = [
 
 .spoke-wheel__side-mark {
   fill: rgba(100, 116, 139, 0.92);
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-anchor: middle;
@@ -279,14 +279,14 @@ const spokeLines = [
 
 .spoke-wheel__callout-number {
   fill: #ef4444;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
   text-anchor: middle;
 }
 
 .spoke-wheel__callout-label {
   fill: #ef4444;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-anchor: middle;

@@ -264,7 +264,7 @@ watch(
 .product-reviews__eyebrow {
   margin: 0 0 0.25rem;
   color: var(--tz-text-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -316,7 +316,7 @@ watch(
 .product-reviews__item-date,
 .product-reviews__helpful {
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .product-reviews__overview {
@@ -335,7 +335,7 @@ watch(
   align-items: center;
   gap: 0.35rem;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
 }
 
 .product-reviews__distribution-row > svg {
@@ -394,7 +394,7 @@ watch(
   color: var(--tz-text-primary);
   background: var(--tz-surface-muted);
   padding: 0.45rem 0.75rem;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -470,7 +470,7 @@ watch(
   align-items: center;
   gap: 0.3rem;
   color: #059669;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -485,7 +485,7 @@ watch(
   border-left: 2px solid rgba(5, 150, 105, 0.68);
   color: var(--tz-text-secondary);
   padding-left: 0.7rem;
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 

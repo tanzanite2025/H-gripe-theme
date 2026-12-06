@@ -23,7 +23,7 @@
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h2 class="text-sm font-semibold">BLOG 分类管理</h2>
-          <p class="mt-1 text-xs text-muted-foreground">分类由后台维护，前台仅读取并用于 Blog 页面筛选。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">分类由后台维护，前台仅读取并用于 Blog 页面筛选。</p>
         </div>
         <div class="flex flex-wrap items-end gap-2">
           <Input v-model="categoryDraft.name" class="w-44" placeholder="分类名称" />
@@ -43,7 +43,7 @@
       <div v-if="categories.length" class="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
         <div v-for="category in categories" :key="category.id" class="flex items-center gap-2 rounded-md border px-3 py-2">
           <span class="min-w-0 flex-1 truncate text-sm font-medium">{{ category.name }}</span>
-          <span class="text-xs text-muted-foreground">{{ category.locale }} / {{ category.slug }}</span>
+          <span class="text-[14px] text-muted-foreground">{{ category.locale }} / {{ category.slug }}</span>
           <Button variant="ghost" size="sm" @click="editCategory(category)">编辑</Button>
           <Button variant="ghost" size="sm" class="text-destructive" @click="deleteCategory(category)">删除</Button>
         </div>

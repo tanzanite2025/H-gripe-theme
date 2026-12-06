@@ -3,13 +3,13 @@
     <div class="border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">3DS Policy Center</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">3DS Policy Center</p>
           <h2 class="mt-1 text-lg font-black tracking-tight">3DS 策略与执行解释</h2>
-          <p class="mt-1 max-w-4xl text-xs leading-5 text-muted-foreground">
+          <p class="mt-1 max-w-4xl text-[14px] leading-5 text-muted-foreground">
             这页把“支付设置里的基础模式”和“风控运行时的动态升级”合并展示。你可以直接看出当前每一步会做什么、哪些值能修改，以及 3DS 统计到底在数什么。
           </p>
         </div>
-        <div class="flex flex-wrap gap-2 text-[10px] font-black uppercase tracking-wider">
+        <div class="flex flex-wrap gap-2 text-[14px] font-black uppercase tracking-wider">
           <span :class="badgeClass(Boolean(stripeRuntime?.production_ready))" class="border px-2 py-1">
             Stripe {{ stripeRuntime?.production_ready ? '生产就绪' : '未达到生产就绪' }}
           </span>
@@ -21,24 +21,24 @@
 
       <div class="mt-4 grid grid-cols-1 gap-px overflow-hidden border border-border/70 bg-border/70 sm:grid-cols-2 xl:grid-cols-4">
         <div class="bg-card p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">基础模式</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">基础模式</p>
           <p class="mt-1 text-sm font-black">{{ modeLabel(stripeMode) }}</p>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">PaymentIntent 创建时的起点</p>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">PaymentIntent 创建时的起点</p>
         </div>
         <div class="bg-card p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Step-up</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Step-up</p>
           <p class="mt-1 font-mono text-sm font-black">≥ {{ number(threeDS.step_up_risk_score) }} 分</p>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">至少升到 any</p>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">至少升到 any</p>
         </div>
         <div class="bg-card p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Challenge</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Challenge</p>
           <p class="mt-1 font-mono text-sm font-black">≥ {{ number(threeDS.challenge_risk_score) }} 分</p>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">请求更强挑战路径</p>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">请求更强挑战路径</p>
         </div>
         <div class="bg-card p-3">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">人工保护</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">人工保护</p>
  <p class="mt-1 text-sm font-black">{{ protection.enabled ? '可临时强制': '未启用'}}</p>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">强制 3DS 至少 any</p>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">强制 3DS 至少 any</p>
         </div>
       </div>
     </div>
@@ -47,23 +47,23 @@
       <section class="border border-dashed border-border/80 bg-card p-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Runtime Decision Flow</p>
+            <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Runtime Decision Flow</p>
             <h3 class="mt-1 text-base font-black tracking-tight">一笔 Stripe 支付实际怎么走</h3>
           </div>
- <span :class="stripeHealth.circuit_open ? 'border-rose-500/25 bg-rose-500/10 text-rose-700': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700'" class="border px-2 py-1 text-[10px] font-black">
+ <span :class="stripeHealth.circuit_open ? 'border-rose-500/25 bg-rose-500/10 text-rose-700': 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700'" class="border px-2 py-1 text-[14px] font-black">
             {{ stripeHealth.circuit_open ? '网关熔断中' : '网关允许调用' }}
           </span>
         </div>
 
         <ol class="mt-4 space-y-2">
           <li v-for="step in decisionSteps" :key="step.index" class="flex gap-3 border border-border/70 p-3">
-            <span class="flex size-7 flex-none items-center justify-center rounded-full bg-primary text-[11px] font-black text-primary-foreground">{{ step.index }}</span>
+            <span class="flex size-7 flex-none items-center justify-center rounded-full bg-primary text-[14px] font-black text-primary-foreground">{{ step.index }}</span>
             <div class="min-w-0">
               <div class="flex flex-wrap items-center gap-2">
-                <h4 class="text-xs font-black">{{ step.title }}</h4>
-                <span class="font-mono text-[10px] text-muted-foreground">{{ step.code }}</span>
+                <h4 class="text-[14px] font-black">{{ step.title }}</h4>
+                <span class="font-mono text-[14px] text-muted-foreground">{{ step.code }}</span>
               </div>
-              <p class="mt-1 text-[11px] leading-5 text-muted-foreground">{{ step.description }}</p>
+              <p class="mt-1 text-[14px] leading-5 text-muted-foreground">{{ step.description }}</p>
             </div>
           </li>
         </ol>
@@ -72,47 +72,47 @@
       <section class="border border-dashed border-border/80 bg-card p-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Effective Settings</p>
+            <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Effective Settings</p>
             <h3 class="mt-1 text-base font-black tracking-tight">当前生效设置</h3>
           </div>
-          <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[10px] font-black text-sky-700">
+          <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[14px] font-black text-sky-700">
             运行源：{{ runtimeSourceLabel(stripeRuntime?.runtime_source) }}
           </span>
         </div>
 
-        <dl class="mt-4 divide-y divide-dashed divide-border/70 border-y border-dashed border-border/70 text-xs">
+        <dl class="mt-4 divide-y divide-dashed divide-border/70 border-y border-dashed border-border/70 text-[14px]">
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3">
             <div>
               <dt class="font-semibold">Stripe 基础 3DS 模式</dt>
-              <dd class="mt-1 text-[11px] leading-5 text-muted-foreground">可在支付设置中修改；这里显示真实运行值。</dd>
+              <dd class="mt-1 text-[14px] leading-5 text-muted-foreground">可在支付设置中修改；这里显示真实运行值。</dd>
             </div>
             <dd class="text-right font-mono font-semibold">{{ modeLabel(stripeMode) }}</dd>
           </div>
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3">
             <div>
               <dt class="font-semibold">自适应 3DS</dt>
-              <dd class="mt-1 text-[11px] leading-5 text-muted-foreground">根据单笔风险、访客画像和历史支付动态升级。</dd>
+              <dd class="mt-1 text-[14px] leading-5 text-muted-foreground">根据单笔风险、访客画像和历史支付动态升级。</dd>
             </div>
  <dd class="text-right font-semibold">{{ threeDS.adaptive_enabled ? '开启': '关闭'}}</dd>
           </div>
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3">
             <div>
               <dt class="font-semibold">30 天组合风险升级</dt>
-              <dd class="mt-1 text-[11px] leading-5 text-muted-foreground">争议、EFW 或退款进入预警/严重级别时生效。</dd>
+              <dd class="mt-1 text-[14px] leading-5 text-muted-foreground">争议、EFW 或退款进入预警/严重级别时生效。</dd>
             </div>
             <dd class="text-right font-semibold">{{ monitoring.auto_step_up_enabled ? '开启' : '关闭' }}</dd>
           </div>
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3">
             <div>
               <dt class="font-semibold">AVS 交叉阈值</dt>
-              <dd class="mt-1 text-[11px] leading-5 text-muted-foreground">账单国与收货国不一致且金额超过这个值时，直接请求 challenge。</dd>
+              <dd class="mt-1 text-[14px] leading-5 text-muted-foreground">账单国与收货国不一致且金额超过这个值时，直接请求 challenge。</dd>
             </div>
             <dd class="text-right font-mono font-semibold">&gt; {{ moneyUSDMinor(threeDS.avs_billing_shipping_mismatch_high_value_threshold_minor) }}</dd>
           </div>
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3">
             <div>
               <dt class="font-semibold">低风险豁免候选</dt>
-              <dd class="mt-1 text-[11px] leading-5 text-muted-foreground">低金额或老客条件只记录为候选，不保证银行免验证。</dd>
+              <dd class="mt-1 text-[14px] leading-5 text-muted-foreground">低金额或老客条件只记录为候选，不保证银行免验证。</dd>
             </div>
             <dd class="text-right font-mono font-semibold">
               {{ lowRiskMaxAmountMinor > 0 ? `≤ ${(lowRiskMaxAmountMinor / 100).toFixed(2)}` : '未设金额' }}
@@ -121,13 +121,13 @@
           <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3 py-3">
             <div>
               <dt class="font-semibold">人工保护动作</dt>
-              <dd class="mt-1 text-[11px] leading-5 text-muted-foreground">强制 3DS 会把新支付至少提高到 any；暂停支付会在创建 PaymentIntent 前拦截。</dd>
+              <dd class="mt-1 text-[14px] leading-5 text-muted-foreground">强制 3DS 会把新支付至少提高到 any；暂停支付会在创建 PaymentIntent 前拦截。</dd>
             </div>
  <dd class="text-right font-semibold">{{ protection.enabled ? '可用': '不可用'}}</dd>
           </div>
         </dl>
 
-        <div class="mt-4 border border-sky-500/20 bg-sky-500/5 p-3 text-[11px] leading-5 text-sky-900 dark:text-sky-100">
+        <div class="mt-4 border border-sky-500/20 bg-sky-500/5 p-3 text-[14px] leading-5 text-sky-900 dark:text-sky-100">
           <p class="font-black">可修改位置</p>
           <p class="mt-1">基础模式：支付设置 → Stripe → 基础 3DS 认证策略；人工保护：本页“人工保护”；Step-up、Challenge、AVS 金额阈值和 30 天阈值：当前由服务端运行配置提供，页面只读展示。</p>
         </div>
@@ -142,10 +142,10 @@
     <section class="border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Mode Comparison</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Mode Comparison</p>
           <h3 class="mt-1 text-base font-black tracking-tight">三个模式分别代表什么</h3>
         </div>
-        <p class="max-w-xl text-[11px] leading-5 text-muted-foreground">
+        <p class="max-w-xl text-[14px] leading-5 text-muted-foreground">
           这是“请求强度”的比较，不是银行最终结果的保证。发卡行、卡片能力和 SCA 规则仍会决定最终是无感完成、challenge、失败还是拒绝。
         </p>
       </div>
@@ -158,11 +158,11 @@
  :class="stripeMode === mode.value ? 'border-primary/50 bg-primary/5': 'border-border/70'"
         >
           <div class="flex items-start justify-between gap-2">
-            <h4 class="text-xs font-black">{{ mode.title }}</h4>
-            <code class="font-mono text-[10px] text-muted-foreground">{{ mode.value }}</code>
+            <h4 class="text-[14px] font-black">{{ mode.title }}</h4>
+            <code class="font-mono text-[14px] text-muted-foreground">{{ mode.value }}</code>
           </div>
-          <p class="mt-2 text-[11px] leading-5 text-muted-foreground">{{ mode.description }}</p>
-          <dl class="mt-3 space-y-2 text-[11px]">
+          <p class="mt-2 text-[14px] leading-5 text-muted-foreground">{{ mode.description }}</p>
+          <dl class="mt-3 space-y-2 text-[14px]">
             <div class="flex items-start justify-between gap-3 border-t border-dashed border-border/70 pt-2">
               <dt class="text-muted-foreground">系统请求</dt>
               <dd class="text-right font-semibold">{{ mode.request }}</dd>
@@ -180,39 +180,39 @@
       <section class="border border-dashed border-border/80 bg-card p-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">3DS Observability</p>
+            <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">3DS Observability</p>
             <h3 class="mt-1 text-base font-black tracking-tight">最近 30 天实际记录</h3>
           </div>
- <span class="text-[11px] text-muted-foreground">{{ stripeReport?.snapshot ? formatPeriod(stripeReport.snapshot) : '尚未生成快照'}}</span>
+ <span class="text-[14px] text-muted-foreground">{{ stripeReport?.snapshot ? formatPeriod(stripeReport.snapshot) : '尚未生成快照'}}</span>
         </div>
 
         <template v-if="stripeReport?.snapshot">
           <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden border border-border/70 bg-border/70 sm:grid-cols-4">
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">支付启动</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">支付启动</dt>
               <dd class="mt-1 font-mono text-base font-semibold">{{ count(stripeReport.snapshot.checkout_attempt_count) }}</dd>
             </div>
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">要求 3DS</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">要求 3DS</dt>
               <dd class="mt-1 font-mono text-base font-semibold">{{ count(stripeReport.snapshot.three_ds_upgrade_count) }}</dd>
             </div>
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">升级率</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">升级率</dt>
               <dd class="mt-1 font-mono text-base font-semibold">{{ percent(stripeReport.snapshot.three_ds_upgrade_rate) }}</dd>
             </div>
             <div class="bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">challenge 模式</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">challenge 模式</dt>
               <dd class="mt-1 font-mono text-base font-semibold">{{ count(stripeReport.snapshot.three_ds_challenge_count) }}</dd>
             </div>
           </dl>
           <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
-            <div class="border border-border/70 p-3 text-xs leading-5">
+            <div class="border border-border/70 p-3 text-[14px] leading-5">
               <p class="font-black">页面这个百分比怎么算</p>
               <p class="mt-1 text-muted-foreground">
                 3DS 要求认证率 = {{ count(stripeReport.snapshot.three_ds_upgrade_count) }} ÷ {{ count(stripeReport.snapshot.checkout_attempt_count) }} = {{ percent(stripeReport.snapshot.three_ds_upgrade_rate) }}。
               </p>
             </div>
-            <div class="border border-border/70 p-3 text-xs leading-5">
+            <div class="border border-border/70 p-3 text-[14px] leading-5">
               <p class="font-black">不要把它当成什么</p>
               <p class="mt-1 text-muted-foreground">
                 这个数字表示系统记录了多少次升级请求，不代表银行实际弹出了多少次 challenge，也不代表认证成功率。
@@ -226,9 +226,9 @@
       </section>
 
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Important Distinctions</p>
+        <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Important Distinctions</p>
         <h3 class="mt-1 text-base font-black tracking-tight">几个容易混淆的点</h3>
-        <div class="mt-4 space-y-3 text-xs leading-5">
+        <div class="mt-4 space-y-3 text-[14px] leading-5">
           <div class="border-l-2 border-sky-500/50 pl-3">
             <p class="font-black">要求 3DS ≠ 一定弹窗</p>
             <p class="mt-1 text-muted-foreground">`any` 可以无感完成，`challenge` 也只是请求更强路径，最终交互由发卡行决定。</p>

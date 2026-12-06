@@ -132,7 +132,7 @@ const {
 .fitment-catalog-lookup-panel__state p {
   max-width: 28rem;
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -156,7 +156,7 @@ const {
   background: var(--tz-surface-subtle);
   cursor: pointer;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -176,7 +176,7 @@ const {
   gap: 0.85rem;
   padding-top: 0.25rem;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
 }
 
 .fitment-catalog-lookup-panel__pagination button {

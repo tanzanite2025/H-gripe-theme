@@ -1,5 +1,5 @@
 <template>
-  <aside class="w-full text-xs tz-text-secondary">
+  <aside class="w-full text-[14px] tz-text-secondary">
     <h3 class="mb-3 text-sm font-semibold tz-text-primary">Categories</h3>
 
     <div v-if="loading" class="py-4 tz-text-secondary">

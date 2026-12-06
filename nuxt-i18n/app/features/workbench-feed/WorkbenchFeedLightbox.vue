@@ -45,5 +45,5 @@ defineEmits<{
 .workbench-feed-lightbox__nav { top: 50%; transform: translateY(-50%); }
 .workbench-feed-lightbox__nav--prev { left: .75rem; }
 .workbench-feed-lightbox__nav--next { right: .75rem; }
-.workbench-feed-lightbox__caption { margin: .75rem 0 0; color: #fff; font-size: .8rem; text-align: center; }
+.workbench-feed-lightbox__caption { margin: .75rem 0 0; color: #fff; font-size: max(14px, .8rem); text-align: center; }
 </style>

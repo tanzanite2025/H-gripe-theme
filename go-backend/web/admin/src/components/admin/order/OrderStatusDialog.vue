@@ -17,7 +17,7 @@
 
         <div class="space-y-4 py-5">
           <label v-if="!fulfillmentMode && !trackingCorrection" class="block space-y-1">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">STATUS / 订单状态</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">STATUS / 订单状态</span>
             <Select v-model="statusForm.status">
               <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -34,7 +34,7 @@
           </label>
 
           <label v-if="!fulfillmentMode && !trackingCorrection" class="block space-y-1">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">SHIPPING / 物流状态</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">SHIPPING / 物流状态</span>
             <Select v-model="statusForm.shipping_status">
               <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -51,12 +51,12 @@
           </label>
 
           <label class="block space-y-1">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">TRACKING / 物流单号</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">TRACKING / 物流单号</span>
             <Input v-model="statusForm.tracking_number" />
           </label>
 
           <label class="block space-y-1">
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">PROVIDER / 追踪服务商</span>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">PROVIDER / 追踪服务商</span>
             <Select v-model="statusForm.tracking_provider_id">
               <SelectTrigger class="w-full"><SelectValue placeholder="请选择追踪 Provider" /></SelectTrigger>
               <SelectContent>
@@ -70,7 +70,7 @@
 
           <div class="grid gap-3 sm:grid-cols-2">
             <label class="block space-y-1">
-              <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">CARRIER / 本地承运商</span>
+              <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">CARRIER / 本地承运商</span>
               <Select v-model="statusForm.carrier_id" @update:model-value="(value) => emit('carrier-change', String(value))">
                 <SelectTrigger class="w-full"><SelectValue placeholder="可选：选择承运商" /></SelectTrigger>
                 <SelectContent>
@@ -83,7 +83,7 @@
             </label>
 
             <label class="block space-y-1">
-              <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70 block">SERVICE / 承运商线路</span>
+              <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">SERVICE / 承运商线路</span>
               <Select v-model="statusForm.carrier_service_id" @update:model-value="(value) => emit('carrier-service-change', String(value))">
                 <SelectTrigger class="w-full"><SelectValue placeholder="可选：选择承运商线路" /></SelectTrigger>
                 <SelectContent>
@@ -96,11 +96,11 @@
             </label>
           </div>
 
-          <div v-if="!trackingCorrection" class="rounded-lg border bg-muted/35 p-3 text-xs text-muted-foreground">
+          <div v-if="!trackingCorrection" class="rounded-lg border bg-muted/35 p-3 text-[14px] text-muted-foreground">
             保存时系统会按“承运商线路映射优先、承运商映射其次”解析 Provider Carrier Code。
             当前可预览：<span class="font-mono font-bold text-foreground">{{ resolvedProviderCarrierCodeLabel }}</span>
           </div>
-          <div v-else class="rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-xs leading-5 text-amber-900">
+          <div v-else class="rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-[14px] leading-5 text-amber-900">
             这是已发货订单的物流纠正入口。保存只更新订单与追踪任务，不会再次调用发货取证，也不会把错误物流号写入发货证据。
           </div>
         </div>

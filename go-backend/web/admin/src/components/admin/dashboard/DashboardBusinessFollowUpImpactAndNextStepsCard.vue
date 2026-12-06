@@ -2,11 +2,11 @@
   <article :id="`business-follow-up-${item.id}`" class="min-w-0 space-y-4 rounded-2xl border border-border/80 bg-background p-4" :class="highlighted ? 'ring-2 ring-primary' : ''">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div class="min-w-0 space-y-1">
-        <p class="text-xs text-muted-foreground">{{ item.category }} · 事项 #{{ item.id }}</p>
+        <p class="text-[14px] text-muted-foreground">{{ item.category }} · 事项 #{{ item.id }}</p>
         <h3 class="break-words text-sm font-bold">{{ item.title }}</h3>
         <p v-if="item.related_record" class="break-words text-sm text-muted-foreground">{{ item.related_record.label }}</p>
       </div>
-      <span class="rounded-full px-3 py-1 text-xs font-bold" :class="isManualAttention ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400' : 'bg-amber-500/10 text-amber-700 dark:text-amber-400'">
+      <span class="rounded-full px-3 py-1 text-[14px] font-bold" :class="isManualAttention ? 'bg-rose-500/10 text-rose-700 dark:text-rose-400' : 'bg-amber-500/10 text-amber-700 dark:text-amber-400'">
         {{ isManualAttention ? '需要负责人处理' : '已安排自动重试' }}
       </span>
     </div>
@@ -14,7 +14,7 @@
       <p class="font-bold">对业务有什么影响</p>
       <p>{{ item.business_impact }}</p>
     </div>
-    <div class="rounded-xl bg-muted/50 p-3 text-xs leading-relaxed text-muted-foreground">
+    <div class="rounded-xl bg-muted/50 p-3 text-[14px] leading-relaxed text-muted-foreground">
       <p><span class="font-bold text-foreground">当前情况：</span>{{ item.reason_summary }}</p>
       <p class="mt-1">已尝试 {{ item.attempts }} 次，最多自动尝试 {{ item.max_attempts }} 次。
         {{ isManualAttention ? '自动尝试已停止，请联系下方负责人核查实际结果。' : '系统已记录下一次尝试计划；是否已恢复需刷新确认。' }}</p>
@@ -28,7 +28,7 @@
         <li v-for="step in item.sales_next_steps" :key="step">{{ step }}</li>
       </ol>
       <p><span class="font-bold">建议联系：</span>{{ item.responsible_team }}</p>
-      <p v-if="item.related_record_notice" class="text-xs text-amber-700 dark:text-amber-400">{{ item.related_record_notice }}</p>
+      <p v-if="item.related_record_notice" class="text-[14px] text-amber-700 dark:text-amber-400">{{ item.related_record_notice }}</p>
     </div>
     <div class="flex flex-wrap gap-2">
       <Button v-if="item.related_record?.path && authStore.hasPermission(item.related_record.required_permission)" variant="outline" size="sm" @click="router.push(item.related_record.path)">{{ relatedRecordActionLabel }}</Button>
@@ -36,7 +36,7 @@
       <Button v-if="showFollowUpDetailLink" variant="ghost" size="sm" @click="router.push({ path: '/dashboard/business-follow-ups', query: { event_id: String(item.id) } })">查看跟进详情</Button>
       <Button v-if="authStore.hasPermission('ops:view')" variant="ghost" size="sm" @click="router.push({ path: '/ops/outbox-failures', query: { event_id: String(item.id) } })">负责人查看技术详情</Button>
     </div>
-    <p class="text-xs text-muted-foreground">复制后请通过现有工作渠道交给负责人；复制操作不会通知任何人或改变任务状态。</p>
+    <p class="text-[14px] text-muted-foreground">复制后请通过现有工作渠道交给负责人；复制操作不会通知任何人或改变任务状态。</p>
   </article>
 </template>
 

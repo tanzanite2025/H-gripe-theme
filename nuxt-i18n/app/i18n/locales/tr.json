@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "Hakkımızda",
+      "aboutPage": "Şirket profili",
       "ourStory": "Hikâyemiz",
       "globalPartners": "Küresel iş ortakları",
       "oemOdm": "OEM ve ODM üretimi",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "Araçlar",
+    "overviewLabel": "Araçlara genel bakış",
     "eyebrow": "Bisiklet bileşeni seçimi",
     "description": "Bileşen özelliklerini arayın, filtreleyin ve karşılaştırın. Her araç, sonuçları anlamak için gerekli açıklamaları içerir.",
     "openTool": "Aracı aç",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Bilmiyorum"
     },
     "support": {
       "title": "Need help choosing?",

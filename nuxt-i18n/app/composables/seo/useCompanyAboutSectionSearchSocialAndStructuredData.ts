@@ -121,7 +121,7 @@ export function useCompanyAboutSectionSearchSocialAndStructuredData(
               '@id': breadcrumbId,
               itemListElement: [
                 { name: t(`${namespace}.seo.breadcrumbHome`), url: new URL(localePath('/'), canonicalUrl.value).toString() },
-                { name: t('company.nav.about'), url: new URL(localePath('/company/about'), canonicalUrl.value).toString() },
+                { name: t('company.nav.aboutPage'), url: new URL(localePath('/company/about'), canonicalUrl.value).toString() },
                 ...(options.sectionId === 'factory' && canonicalUrl.value.endsWith('/company/about')
                   ? [] : [{ name: pageName, url: canonicalUrl.value }]),
               ].map((item, index) => ({

@@ -3,7 +3,7 @@
     <DialogSecondaryContent @open-auto-focus.prevent>
       <DialogHeader class="shrink-0 border-b px-4 py-3 pr-12 sm:px-5 sm:py-4">
         <DialogTitle class="truncate">{{ conversationTitle }}</DialogTitle>
-        <DialogDescription class="break-all text-xs">
+        <DialogDescription class="break-all text-[14px]">
           {{ conversationDescription }}
         </DialogDescription>
       </DialogHeader>

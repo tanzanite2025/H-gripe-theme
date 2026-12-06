@@ -6,7 +6,7 @@
         <DialogDescription>{{ description }}</DialogDescription>
       </DialogHeader>
 
-      <div class="rounded-2xl border border-dashed border-border/80 bg-muted/35 p-3 text-xs">
+      <div class="rounded-2xl border border-dashed border-border/80 bg-muted/35 p-3 text-[14px]">
         <dl class="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-2 gap-y-1">
           <dt class="font-black text-muted-foreground">动作</dt>
           <dd>{{ actionLabel }}</dd>
@@ -18,13 +18,13 @@
       </div>
 
       <label class="block space-y-2">
-        <span class="text-[11px] font-black uppercase tracking-widest text-muted-foreground">
+        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">
           输入 {{ confirmationToken }} 确认
         </span>
         <Input v-model="confirmationText" :placeholder="confirmationToken" autocomplete="off" />
       </label>
 
-      <p class="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-800">
+      <p class="rounded-2xl border border-amber-500/20 bg-amber-500/10 p-3 text-[14px] text-amber-800">
         {{ boundaryText }}
       </p>
 

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "tanzanite-theme storefront",
-  "generated_at": "2026-12-04T14:31:17.932Z",
+  "generated_at": "2026-12-06T09:52:17.677Z",
   "overall_status": "pass",
   "baseline": {
     "id": "storefront-built-in-font-shards-v1",
@@ -1278,7 +1278,7 @@
   "coverage": {
     "locale_count": 20,
     "source_file_count": 1110,
-    "checked_characters": 5107,
+    "checked_characters": 5110,
     "missing_characters": 0,
     "locales": [
       {
@@ -1413,7 +1413,7 @@
       {
         "locale": "ja",
         "source_files": 50,
-        "checked_characters": 612,
+        "checked_characters": 614,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [
@@ -1425,7 +1425,7 @@
       {
         "locale": "ko",
         "source_files": 50,
-        "checked_characters": 497,
+        "checked_characters": 498,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [

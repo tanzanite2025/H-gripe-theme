@@ -116,7 +116,7 @@ const pathFor = (item: StorefrontURLSearchProfile): string => {
   display: block;
   margin-bottom: 0.18rem;
   color: var(--tz-text-muted);
-  font-size: 0.55rem;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.13em;
   line-height: 1.2;
@@ -126,7 +126,7 @@ const pathFor = (item: StorefrontURLSearchProfile): string => {
 .global-url-search-results__section-heading h3 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.25;
 }
@@ -139,7 +139,7 @@ const pathFor = (item: StorefrontURLSearchProfile): string => {
   border: 1px solid rgba(20, 32, 43, 0.16);
   border-radius: 999px;
   color: var(--tz-text-accent);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -179,7 +179,7 @@ const pathFor = (item: StorefrontURLSearchProfile): string => {
 .global-url-search-results__title {
   min-width: 0;
   overflow: hidden;
-  font-size: 0.76rem;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -189,14 +189,14 @@ const pathFor = (item: StorefrontURLSearchProfile): string => {
 .global-url-search-results__path {
   flex: 0 0 auto;
   color: var(--tz-text-muted);
-  font-size: 0.58rem;
+  font-size: 14px;
   letter-spacing: 0.05em;
 }
 
 .global-url-search-results__summary {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -213,7 +213,7 @@ const pathFor = (item: StorefrontURLSearchProfile): string => {
   border-radius: 999px;
   background: rgba(5, 150, 105, 0.08);
   color: var(--tz-text-accent);
-  font-size: 0.56rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -224,6 +224,6 @@ const pathFor = (item: StorefrontURLSearchProfile): string => {
   border: 1px dashed rgba(20, 32, 43, 0.16);
   border-radius: 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 </style>

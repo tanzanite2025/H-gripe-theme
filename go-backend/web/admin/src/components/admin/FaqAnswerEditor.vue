@@ -116,8 +116,8 @@ const removeImage = () => {
           <Italic class="size-4" />
         </Button>
         <div class="flex min-w-[16rem] flex-1 items-center gap-1">
-          <Input v-model="linkURL" class="h-8 text-xs" placeholder="https://... 或 /support/..." @keydown.enter.prevent="insertLink" />
-          <Button type="button" variant="outline" size="sm" class="h-8 px-2 text-xs" @click="insertLink">
+          <Input v-model="linkURL" class="h-8 text-[14px]" placeholder="https://... 或 /support/..." @keydown.enter.prevent="insertLink" />
+          <Button type="button" variant="outline" size="sm" class="h-8 px-2 text-[14px]" @click="insertLink">
             <Link2 class="size-3.5" />
             插入链接
           </Button>
@@ -133,14 +133,14 @@ const removeImage = () => {
         @input="emitContent"
       />
     </div>
-    <p class="text-[11px] text-muted-foreground">
+    <p class="text-[14px] text-muted-foreground">
       仅支持轻量文本和链接；图片不放入答案正文，单独上传一张 800×800 WebP。
     </p>
 
     <div class="rounded-2xl border border-dashed bg-muted/15 p-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p class="text-xs font-black">FAQ 答案图片</p>
+          <p class="text-[14px] font-black">FAQ 答案图片</p>
         <UploadSpecHint code="faq_answer_image" />
         </div>
         <Button type="button" variant="outline" size="sm" class="h-8 px-3" :disabled="uploading" @click="chooseImage">

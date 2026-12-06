@@ -14,15 +14,13 @@ import (
 func verifyProductCatalogStandardTriggerContractsBeforeAnyWriteAndDedicatedSystemCategoryAtomicRollback(t *testing.T, manager *Manager, stage *sql.DB, snapshot productCatalogModuleSnapshot, packageData []byte) {
 	t.Helper()
 	ctx, cfg := context.Background(), manager.Configuration
-	const categoryTrigger = "protect_carbon_rim_system_category_identity_and_tree_position"
+	const categoryIdentityTrigger = "protect_system_product_category_identity_and_enabled_state"
+	const categoryPathsTrigger = "validate_system_product_category_paths"
+	const categoryWriteSerializationTrigger = "serialize_product_category_hierarchy_writes"
 	const productTrigger = "require_carbon_rim_product_type_and_system_category_binding"
-	const tireCategoryTrigger = "protect_bicycle_tire_system_category_identity_and_tree_position"
 	const tireProductTrigger = "require_bicycle_tire_product_type_and_tire_category"
-	const wheelsetCategoryTrigger = "protect_wheelset_system_category_identity"
 	const wheelsetProductTrigger = "require_wheelset_product_type_and_system_category_binding"
-	const spokesCategoryTrigger = "protect_spokes_system_category_identity_and_tree_position"
 	const spokesProductTrigger = "require_spoke_product_type_and_system_category_binding"
-	const hubCategoryTrigger = "protect_hub_system_category_identity_and_tree_position"
 	const hubProductTrigger = "require_hub_product_type_and_system_category_binding"
 	const hubVariantTrigger = "require_hub_sku_specification_for_hub_products"
 	originalFunctions, originalTriggers := []string{}, []string{}
@@ -33,52 +31,50 @@ func verifyProductCatalogStandardTriggerContractsBeforeAnyWriteAndDedicatedSyste
 		originalTriggers = append(originalTriggers, trigger)
 	}
 	for _, scenario := range []struct{ name, setupSQL string }{
-		{"missing_category_trigger", `DROP TRIGGER ` + categoryTrigger + ` ON product_categories`},
+		{"missing_category_identity_trigger", `DROP TRIGGER ` + categoryIdentityTrigger + ` ON product_categories`},
+		{"missing_category_paths_trigger", `DROP TRIGGER ` + categoryPathsTrigger + ` ON product_categories`},
+		{"missing_category_write_serialization_trigger", `DROP TRIGGER ` + categoryWriteSerializationTrigger + ` ON product_categories`},
 		{"missing_product_trigger", `DROP TRIGGER ` + productTrigger + ` ON products`},
-		{"missing_tire_category_trigger", `DROP TRIGGER ` + tireCategoryTrigger + ` ON product_categories`},
 		{"missing_tire_product_trigger", `DROP TRIGGER ` + tireProductTrigger + ` ON products`},
-		{"missing_wheelset_category_trigger", `DROP TRIGGER ` + wheelsetCategoryTrigger + ` ON product_categories`},
 		{"missing_wheelset_product_trigger", `DROP TRIGGER ` + wheelsetProductTrigger + ` ON products`},
-		{"missing_spokes_category_trigger", `DROP TRIGGER ` + spokesCategoryTrigger + ` ON product_categories`},
 		{"missing_spokes_product_trigger", `DROP TRIGGER ` + spokesProductTrigger + ` ON products`},
-		{"missing_hub_category_trigger", `DROP TRIGGER ` + hubCategoryTrigger + ` ON product_categories`},
 		{"missing_hub_product_trigger", `DROP TRIGGER ` + hubProductTrigger + ` ON products`},
 		{"missing_hub_variant_trigger", `DROP TRIGGER ` + hubVariantTrigger + ` ON product_variants`},
-		{"disabled_category_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + categoryTrigger},
+		{"disabled_category_identity_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + categoryIdentityTrigger},
+		{"disabled_category_paths_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + categoryPathsTrigger},
+		{"disabled_category_write_serialization_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + categoryWriteSerializationTrigger},
 		{"disabled_product_trigger", `ALTER TABLE products DISABLE TRIGGER ` + productTrigger},
-		{"disabled_tire_category_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + tireCategoryTrigger},
 		{"disabled_tire_product_trigger", `ALTER TABLE products DISABLE TRIGGER ` + tireProductTrigger},
-		{"disabled_wheelset_category_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + wheelsetCategoryTrigger},
 		{"disabled_wheelset_product_trigger", `ALTER TABLE products DISABLE TRIGGER ` + wheelsetProductTrigger},
-		{"disabled_spokes_category_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + spokesCategoryTrigger},
 		{"disabled_spokes_product_trigger", `ALTER TABLE products DISABLE TRIGGER ` + spokesProductTrigger},
-		{"disabled_hub_category_trigger", `ALTER TABLE product_categories DISABLE TRIGGER ` + hubCategoryTrigger},
 		{"disabled_hub_product_trigger", `ALTER TABLE products DISABLE TRIGGER ` + hubProductTrigger},
 		{"disabled_hub_variant_trigger", `ALTER TABLE product_variants DISABLE TRIGGER ` + hubVariantTrigger},
-		{"always_category_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + categoryTrigger},
+		{"always_category_identity_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + categoryIdentityTrigger},
+		{"always_category_paths_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + categoryPathsTrigger},
+		{"always_category_write_serialization_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + categoryWriteSerializationTrigger},
 		{"replica_product_trigger", `ALTER TABLE products ENABLE REPLICA TRIGGER ` + productTrigger},
-		{"always_tire_category_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + tireCategoryTrigger},
 		{"replica_tire_product_trigger", `ALTER TABLE products ENABLE REPLICA TRIGGER ` + tireProductTrigger},
-		{"always_wheelset_category_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + wheelsetCategoryTrigger},
 		{"replica_wheelset_product_trigger", `ALTER TABLE products ENABLE REPLICA TRIGGER ` + wheelsetProductTrigger},
-		{"always_spokes_category_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + spokesCategoryTrigger},
 		{"replica_spokes_product_trigger", `ALTER TABLE products ENABLE REPLICA TRIGGER ` + spokesProductTrigger},
-		{"always_hub_category_trigger", `ALTER TABLE product_categories ENABLE ALWAYS TRIGGER ` + hubCategoryTrigger},
 		{"replica_hub_product_trigger", `ALTER TABLE products ENABLE REPLICA TRIGGER ` + hubProductTrigger},
 		{"always_hub_variant_trigger", `ALTER TABLE product_variants ENABLE ALWAYS TRIGGER ` + hubVariantTrigger},
+		{"same_name_changed_category_path_function_body", `CREATE OR REPLACE FUNCTION ` + categoryPathsTrigger + `() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM nextval('products_id_seq'); RETURN NULL; END $$`},
+		{"same_name_changed_category_write_serialization_function_body", `CREATE OR REPLACE FUNCTION ` + categoryWriteSerializationTrigger + `() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM nextval('products_id_seq'); RETURN NULL; END $$`},
 		{"same_name_changed_function_body", `CREATE OR REPLACE FUNCTION ` + productTrigger + `() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM nextval('products_id_seq'); RETURN NEW; END $$`},
 		{"same_name_changed_tire_function_body", `CREATE OR REPLACE FUNCTION ` + tireProductTrigger + `() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM nextval('products_id_seq'); RETURN NEW; END $$`},
 		{"same_name_changed_wheelset_function_body", `CREATE OR REPLACE FUNCTION ` + wheelsetProductTrigger + `() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM nextval('products_id_seq'); RETURN NEW; END $$`},
 		{"same_name_changed_spokes_function_body", `CREATE OR REPLACE FUNCTION ` + spokesProductTrigger + `() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM nextval('products_id_seq'); RETURN NEW; END $$`},
 		{"same_name_changed_hub_function_body", `CREATE OR REPLACE FUNCTION ` + hubProductTrigger + `() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM nextval('products_id_seq'); RETURN NEW; END $$`},
 		{"security_definer_function", `ALTER FUNCTION ` + productTrigger + `() SECURITY DEFINER`},
-		{"function_local_configuration", `ALTER FUNCTION ` + categoryTrigger + `() SET search_path=public`},
+		{"function_local_configuration", `ALTER FUNCTION ` + categoryIdentityTrigger + `() SET search_path=public`},
 		{"stable_function", `ALTER FUNCTION ` + productTrigger + `() STABLE`},
 		{"parallel_safe_function", `ALTER FUNCTION ` + productTrigger + `() PARALLEL SAFE`},
 		{"leakproof_function", `ALTER FUNCTION ` + productTrigger + `() LEAKPROOF`},
 		{"different_trigger_function_identity", `CREATE FUNCTION synthetic_product_restore_side_effect_guard() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN RETURN NEW; END $$; DROP TRIGGER ` + productTrigger + ` ON products; CREATE TRIGGER ` + productTrigger + ` BEFORE INSERT OR UPDATE OF product_type,product_category_id ON products FOR EACH ROW EXECUTE FUNCTION synthetic_product_restore_side_effect_guard()`},
 		{"changed_update_columns", `DROP TRIGGER ` + productTrigger + ` ON products; CREATE TRIGGER ` + productTrigger + ` BEFORE INSERT OR UPDATE OF product_type ON products FOR EACH ROW EXECUTE FUNCTION ` + productTrigger + `()`},
-		{"changed_trigger_events", `DROP TRIGGER ` + categoryTrigger + ` ON product_categories; CREATE TRIGGER ` + categoryTrigger + ` BEFORE INSERT OR UPDATE ON product_categories FOR EACH ROW EXECUTE FUNCTION ` + categoryTrigger + `()`},
+		{"changed_trigger_events", `DROP TRIGGER ` + categoryIdentityTrigger + ` ON product_categories; CREATE TRIGGER ` + categoryIdentityTrigger + ` BEFORE INSERT OR UPDATE ON product_categories FOR EACH ROW EXECUTE FUNCTION ` + categoryIdentityTrigger + `()`},
+		{"changed_category_write_serialization_trigger_scope", `DROP TRIGGER ` + categoryWriteSerializationTrigger + ` ON product_categories; CREATE TRIGGER ` + categoryWriteSerializationTrigger + ` BEFORE INSERT OR UPDATE OR DELETE ON product_categories FOR EACH ROW EXECUTE FUNCTION ` + categoryWriteSerializationTrigger + `()`},
+		{"changed_category_paths_trigger_deferrability", `DROP TRIGGER ` + categoryPathsTrigger + ` ON product_categories; CREATE CONSTRAINT TRIGGER ` + categoryPathsTrigger + ` AFTER INSERT OR UPDATE OR DELETE ON product_categories NOT DEFERRABLE FOR EACH ROW EXECUTE FUNCTION ` + categoryPathsTrigger + `()`},
 		{"changed_trigger_timing", `DROP TRIGGER ` + productTrigger + ` ON products; CREATE TRIGGER ` + productTrigger + ` AFTER INSERT OR UPDATE OF product_type,product_category_id ON products FOR EACH ROW EXECUTE FUNCTION ` + productTrigger + `()`},
 		{"conditional_trigger", `DROP TRIGGER ` + productTrigger + ` ON products; CREATE TRIGGER ` + productTrigger + ` BEFORE INSERT OR UPDATE OF product_type,product_category_id ON products FOR EACH ROW WHEN (NEW.id>0) EXECUTE FUNCTION ` + productTrigger + `()`},
 		{"trigger_arguments", `DROP TRIGGER ` + productTrigger + ` ON products; CREATE TRIGGER ` + productTrigger + ` BEFORE INSERT OR UPDATE OF product_type,product_category_id ON products FOR EACH ROW EXECUTE FUNCTION ` + productTrigger + `('unexpected')`},
@@ -130,26 +126,26 @@ func verifyProductCatalogStandardTriggerContractsBeforeAnyWriteAndDedicatedSyste
 	for _, scenario := range []struct {
 		name, table, slug, mutationJSON, currentSQL, cleanupSQL, expectedError string
 	}{
-		{name: "disabled_root", table: "product_categories", slug: "wheel-components", mutationJSON: `{"is_enabled":false}`, expectedError: "enabled wheel-components"},
-		{name: "disabled_carbon_category", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"is_enabled":false}`, expectedError: "enabled wheel-components"},
-		{name: "disabled_tire_category", table: "product_categories", slug: "tire", mutationJSON: `{"is_enabled":false}`, expectedError: "enabled wheel-components"},
-		{name: "disabled_wheelset_category", table: "product_categories", slug: "wheelset", mutationJSON: `{"is_enabled":false}`, expectedError: "enabled wheelset category"},
-		{name: "disabled_spokes_category", table: "product_categories", slug: "spokes", mutationJSON: `{"is_enabled":false}`, expectedError: "enabled directly under wheel-components"},
-		{name: "disabled_hub_category", table: "product_categories", slug: "hub", mutationJSON: `{"is_enabled":false}`, expectedError: "enabled directly under wheel-components"},
-		{name: "wrong_root_depth", table: "product_categories", slug: "wheel-components", mutationJSON: `{"depth":2}`, expectedError: "enabled wheel-components"},
-		{name: "wrong_root_parent", table: "product_categories", slug: "wheel-components", mutationJSON: fmt.Sprintf(`{"parent_id":%d}`, carbonID), expectedError: "enabled wheel-components"},
-		{name: "wrong_carbon_depth", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"depth":3}`, expectedError: "enabled wheel-components"},
-		{name: "wrong_carbon_parent", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"parent_id":null}`, expectedError: "enabled wheel-components"},
-		{name: "wrong_tire_depth", table: "product_categories", slug: "tire", mutationJSON: `{"depth":3}`, expectedError: "enabled wheel-components"},
-		{name: "wrong_tire_parent", table: "product_categories", slug: "tire", mutationJSON: `{"parent_id":null}`, expectedError: "enabled wheel-components"},
-		{name: "wrong_spokes_depth", table: "product_categories", slug: "spokes", mutationJSON: `{"depth":3}`, expectedError: "enabled directly under wheel-components"},
-		{name: "wrong_spokes_parent", table: "product_categories", slug: "spokes", mutationJSON: `{"parent_id":null}`, expectedError: "enabled directly under wheel-components"},
-		{name: "wrong_hub_depth", table: "product_categories", slug: "hub", mutationJSON: `{"depth":3}`, expectedError: "enabled directly under wheel-components"},
-		{name: "wrong_hub_parent", table: "product_categories", slug: "hub", mutationJSON: `{"parent_id":null}`, expectedError: "enabled directly under wheel-components"},
-		{name: "renamed_root_slug", table: "product_categories", slug: "wheel-components", mutationJSON: `{"slug":"renamed-system-root"}`, expectedError: "enabled wheel-components"},
-		{name: "renamed_carbon_slug", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"slug":"renamed-system-carbon"}`, expectedError: "enabled wheel-components"},
-		{name: "renamed_tire_slug", table: "product_categories", slug: "tire", mutationJSON: `{"slug":"renamed-system-tire"}`, expectedError: "enabled wheel-components"},
-		{name: "renamed_wheelset_slug", table: "product_categories", slug: "wheelset", mutationJSON: `{"slug":"renamed-system-wheelset"}`, expectedError: "enabled wheelset category"},
+		{name: "disabled_root", table: "product_categories", slug: "wheel-components", mutationJSON: `{"is_enabled":false}`, expectedError: "complete, consistent paths"},
+		{name: "disabled_carbon_category", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"is_enabled":false}`, expectedError: "complete, consistent paths"},
+		{name: "disabled_tire_category", table: "product_categories", slug: "tire", mutationJSON: `{"is_enabled":false}`, expectedError: "complete, consistent paths"},
+		{name: "disabled_wheelset_category", table: "product_categories", slug: "wheelset", mutationJSON: `{"is_enabled":false}`, expectedError: "complete, consistent paths"},
+		{name: "disabled_spokes_category", table: "product_categories", slug: "spokes", mutationJSON: `{"is_enabled":false}`, expectedError: "complete, consistent paths"},
+		{name: "disabled_hub_category", table: "product_categories", slug: "hub", mutationJSON: `{"is_enabled":false}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_root_depth", table: "product_categories", slug: "wheel-components", mutationJSON: `{"depth":2}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_root_parent", table: "product_categories", slug: "wheel-components", mutationJSON: fmt.Sprintf(`{"parent_id":%d}`, carbonID), expectedError: "complete, consistent paths"},
+		{name: "wrong_carbon_depth", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"depth":3}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_carbon_parent", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"parent_id":null}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_tire_depth", table: "product_categories", slug: "tire", mutationJSON: `{"depth":3}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_tire_parent", table: "product_categories", slug: "tire", mutationJSON: `{"parent_id":null}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_spokes_depth", table: "product_categories", slug: "spokes", mutationJSON: `{"depth":3}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_spokes_parent", table: "product_categories", slug: "spokes", mutationJSON: `{"parent_id":null}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_hub_depth", table: "product_categories", slug: "hub", mutationJSON: `{"depth":3}`, expectedError: "complete, consistent paths"},
+		{name: "wrong_hub_parent", table: "product_categories", slug: "hub", mutationJSON: `{"parent_id":null}`, expectedError: "complete, consistent paths"},
+		{name: "renamed_root_slug", table: "product_categories", slug: "wheel-components", mutationJSON: `{"slug":"renamed-system-root"}`, expectedError: "complete, consistent paths"},
+		{name: "renamed_carbon_slug", table: "product_categories", slug: "carbon-rim", mutationJSON: `{"slug":"renamed-system-carbon"}`, expectedError: "complete, consistent paths"},
+		{name: "renamed_tire_slug", table: "product_categories", slug: "tire", mutationJSON: `{"slug":"renamed-system-tire"}`, expectedError: "complete, consistent paths"},
+		{name: "renamed_wheelset_slug", table: "product_categories", slug: "wheelset", mutationJSON: `{"slug":"renamed-system-wheelset"}`, expectedError: "complete, consistent paths"},
 		{name: "renamed_spokes_slug", table: "product_categories", slug: "spokes", mutationJSON: `{"slug":"renamed-system-spokes"}`, expectedError: "system category identity cannot be changed"},
 		{name: "renamed_hub_slug", table: "product_categories", slug: "hub", mutationJSON: `{"slug":"renamed-system-hub"}`, expectedError: "system category identity cannot be changed"},
 		{name: "existing_normal_cannot_become_carbon", table: "products", slug: "product-backup-original", mutationJSON: fmt.Sprintf(`{"product_type":"carbon_rim","product_category_id":%d}`, carbonID), expectedError: "cannot change an existing dedicated"},
@@ -160,10 +156,10 @@ func verifyProductCatalogStandardTriggerContractsBeforeAnyWriteAndDedicatedSyste
 		{name: "existing_tire_cannot_become_normal", currentSQL: fmt.Sprintf(`BEGIN; SET LOCAL session_replication_role=replica; UPDATE products SET product_type='bicycle_tire',carbon_rim_specification=NULL,bicycle_tire_specification='{"schema_version":1}',product_category_id=%d WHERE id=%d; COMMIT`, tireID, originalProductID), cleanupSQL: fmt.Sprintf(`BEGIN; SET LOCAL session_replication_role=replica; UPDATE products SET product_type='',bicycle_tire_specification=NULL,product_category_id=NULL WHERE id=%d; COMMIT`, originalProductID), expectedError: "cannot change an existing dedicated"},
 		{name: "retained_product_wrong_binding", currentSQL: fmt.Sprintf(`BEGIN; SET LOCAL session_replication_role=replica; UPDATE products SET product_category_id=%d WHERE slug='target-only-product'; COMMIT`, carbonID), cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE products SET product_category_id=NULL WHERE slug='target-only-product'; COMMIT`, expectedError: "system category bindings"},
 		{name: "retained_carbon_without_category", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE products SET product_type='carbon_rim',carbon_rim_specification='{"schema_version":1}' WHERE slug='target-only-product'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE products SET product_type='',carbon_rim_specification=NULL WHERE slug='target-only-product'; COMMIT`, expectedError: "system category bindings"},
-		{name: "preexisting_invalid_system_tree", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='carbon-rim'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='carbon-rim'; COMMIT`, expectedError: "enabled wheel-components"},
-		{name: "preexisting_invalid_tire_system_tree", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='tire'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='tire'; COMMIT`, expectedError: "enabled wheel-components"},
-		{name: "preexisting_invalid_wheelset_category", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='wheelset'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='wheelset'; COMMIT`, expectedError: "enabled wheelset category"},
-		{name: "preexisting_invalid_spokes_category", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='spokes'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='spokes'; COMMIT`, expectedError: "product restore requires the enabled wheel-components root"},
+		{name: "preexisting_invalid_system_tree", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='carbon-rim'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='carbon-rim'; COMMIT`, expectedError: "complete, consistent paths"},
+		{name: "preexisting_invalid_tire_system_tree", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='tire'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='tire'; COMMIT`, expectedError: "complete, consistent paths"},
+		{name: "preexisting_invalid_wheelset_category", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='wheelset'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='wheelset'; COMMIT`, expectedError: "complete, consistent paths"},
+		{name: "preexisting_invalid_spokes_category", currentSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=false WHERE slug='spokes'; COMMIT`, cleanupSQL: `BEGIN; SET LOCAL session_replication_role=replica; UPDATE product_categories SET is_enabled=true WHERE slug='spokes'; COMMIT`, expectedError: "complete, consistent paths"},
 	} {
 		t.Run("product_system_category_"+scenario.name, func(t *testing.T) {
 			if scenario.cleanupSQL != "" {

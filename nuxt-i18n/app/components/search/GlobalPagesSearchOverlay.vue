@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
 .global-pages-search-overlay__eyebrow {
   margin-bottom: 0.3rem;
   color: var(--tz-text-accent);
-  font-size: 0.6rem;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -278,7 +278,7 @@ onBeforeUnmount(() => {
   outline: 0;
   background: transparent;
   color: var(--tz-text-primary);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .global-pages-search-overlay__search input::placeholder {
@@ -317,7 +317,7 @@ onBeforeUnmount(() => {
   border: 1px dashed rgba(20, 32, 43, 0.18);
   border-radius: 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.5;
   text-align: center;
 }
@@ -355,7 +355,7 @@ onBeforeUnmount(() => {
   }
 
   .global-pages-search-overlay__search input {
-    font-size: 0.76rem;
+    font-size: 14px;
   }
 
   .global-pages-search-overlay__body {

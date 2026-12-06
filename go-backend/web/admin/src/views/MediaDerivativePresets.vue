@@ -32,9 +32,9 @@
       <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
         <div>
           <h2 class="text-sm font-black">资源转换工具</h2>
-          <p class="mt-1 text-xs text-muted-foreground">独立本地工具，不写入媒体库派生尺寸。</p>
+          <p class="mt-1 text-[14px] text-muted-foreground">独立本地工具，不写入媒体库派生尺寸。</p>
         </div>
-        <span class="font-mono text-xs font-bold text-muted-foreground">{{ conversionTools.length }} 个工具</span>
+        <span class="font-mono text-[14px] font-bold text-muted-foreground">{{ conversionTools.length }} 个工具</span>
       </div>
       <div class="grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0">
         <RouterLink
@@ -48,7 +48,7 @@
           </span>
           <span class="min-w-0 flex-1">
             <span class="block text-sm font-bold">{{ tool.label }}</span>
-            <span class="mt-1 block text-[10px] font-bold text-muted-foreground">{{ tool.description }}</span>
+            <span class="mt-1 block text-[14px] font-bold text-muted-foreground">{{ tool.description }}</span>
           </span>
           <ArrowUpRight class="size-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
         </RouterLink>
@@ -58,11 +58,11 @@
     <section class="overflow-hidden border bg-card">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
         <h2 class="text-sm font-black">转换定义</h2>
-        <span class="font-mono text-xs font-bold text-muted-foreground">{{ presets.length }} 项</span>
+        <span class="font-mono text-[14px] font-bold text-muted-foreground">{{ presets.length }} 项</span>
       </div>
       <div class="overflow-x-auto">
         <table class="w-full min-w-[900px] text-sm">
-          <thead class="border-b bg-muted/30 text-left text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <thead class="border-b bg-muted/30 text-left text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             <tr>
               <th class="px-4 py-3">转换</th>
               <th class="px-4 py-3">最大宽度</th>
@@ -83,11 +83,11 @@
             <tr v-for="preset in presets" :key="preset.id">
               <td class="px-4 py-3">
                 <p class="font-bold">{{ preset.label }}</p>
-                <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ preset.code }}</p>
+                <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ preset.code }}</p>
               </td>
-              <td class="px-4 py-3 font-mono text-xs font-bold">{{ preset.max_width }} px</td>
-              <td class="px-4 py-3 font-mono text-xs">v{{ preset.generation_version }}</td>
-              <td class="px-4 py-3 font-mono text-xs">{{ formatCount(preset.generated_derivatives) }}</td>
+              <td class="px-4 py-3 font-mono text-[14px] font-bold">{{ preset.max_width }} px</td>
+              <td class="px-4 py-3 font-mono text-[14px]">v{{ preset.generation_version }}</td>
+              <td class="px-4 py-3 font-mono text-[14px]">{{ formatCount(preset.generated_derivatives) }}</td>
               <td class="px-4 py-3">
                 <AdminStatusBadge :tone="preset.is_system ? 'blue' : 'gray'">
                   {{ preset.is_system ? '系统' : '自定义' }}
@@ -142,7 +142,7 @@
     <section class="overflow-hidden border bg-card">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
         <h2 class="text-sm font-black">重建队列</h2>
-        <span class="font-mono text-xs font-bold text-muted-foreground">{{ rebuildJobs.length }} 条</span>
+        <span class="font-mono text-[14px] font-bold text-muted-foreground">{{ rebuildJobs.length }} 条</span>
       </div>
       <div v-if="rebuildJobs.length === 0" class="px-4 py-8 text-sm text-muted-foreground">暂无图片重建任务</div>
       <div v-else class="divide-y">
@@ -150,12 +150,12 @@
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
               <AdminStatusBadge :tone="rebuildJobTone(job.status)">{{ rebuildJobLabel(job.status) }}</AdminStatusBadge>
-              <span class="font-mono text-xs text-muted-foreground">#{{ job.id }}</span>
-              <span class="text-xs text-muted-foreground">{{ job.scanned_assets }} 已扫描 / {{ job.generated_derivatives }} 已生成 / {{ job.failed_assets }} 失败</span>
+              <span class="font-mono text-[14px] text-muted-foreground">#{{ job.id }}</span>
+              <span class="text-[14px] text-muted-foreground">{{ job.scanned_assets }} 已扫描 / {{ job.generated_derivatives }} 已生成 / {{ job.failed_assets }} 失败</span>
             </div>
-            <p v-if="job.last_error" class="mt-1 truncate text-xs text-destructive" :title="job.last_error">{{ job.last_error }}</p>
+            <p v-if="job.last_error" class="mt-1 truncate text-[14px] text-destructive" :title="job.last_error">{{ job.last_error }}</p>
           </div>
-          <span class="font-mono text-xs text-muted-foreground">{{ formatJobTime(job.updated_at || job.created_at) }}</span>
+          <span class="font-mono text-[14px] text-muted-foreground">{{ formatJobTime(job.updated_at || job.created_at) }}</span>
         </div>
       </div>
     </section>
@@ -192,7 +192,7 @@
           </div>
           <p
             v-if="form.id && form.max_width !== originalMaxWidth"
-            class="text-xs font-medium text-amber-700"
+            class="text-[14px] font-medium text-amber-700"
           >
             保存后将从 v{{ form.generation_version }} 更新到 v{{ form.generation_version + 1 }}。
           </p>

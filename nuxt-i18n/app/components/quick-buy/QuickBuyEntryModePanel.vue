@@ -121,7 +121,7 @@ const handleEntryModeClick = (key: string, enabled: boolean) => {
 
 .quickbuy-entry-mode-panel__eyebrow {
   color: rgba(5, 150, 105, 0.86);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -207,7 +207,7 @@ const handleEntryModeClick = (key: string, enabled: boolean) => {
 
 .quickbuy-entry-mode-card__description {
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
@@ -223,7 +223,7 @@ const handleEntryModeClick = (key: string, enabled: boolean) => {
   border-radius: 999px;
   color: var(--tz-text-primary);
   background: #ffffff;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.2;
   text-align: center;

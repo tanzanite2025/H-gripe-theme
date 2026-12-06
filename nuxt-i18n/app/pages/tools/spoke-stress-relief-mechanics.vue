@@ -926,7 +926,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
   border: 1px dashed;
   border-radius: 999px;
   padding: 0.25rem 0.55rem;
-  font: 800 0.66rem/1.2 var(--tz-font-ui);
+  font: 800 14px/1.2 var(--tz-font-ui);
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
@@ -938,7 +938,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 
 .spoke-dislocation-page__body-copy {
   margin-bottom: 0;
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -985,14 +985,14 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 }
 
 .spoke-dislocation-page__load-step b {
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
 .spoke-dislocation-page__load-step span {
   margin-top: 0.15rem;
   color: var(--spoke-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -1042,7 +1042,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
   border: 1px dashed;
   border-radius: 0.85rem;
   padding: 0.75rem 0.85rem;
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.55;
 }
 
@@ -1062,7 +1062,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
   width: 100%;
   min-width: 58rem;
   border-collapse: collapse;
-  font-size: 0.78rem;
+  font-size: 14px;
   text-align: left;
 }
 
@@ -1076,7 +1076,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 .spoke-dislocation-page__table thead th {
   background: var(--spoke-muted-surface);
   color: var(--spoke-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -1100,12 +1100,12 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
   display: block;
   margin-top: 0.22rem;
   color: var(--spoke-muted);
-  font: 700 0.65rem/1.35 var(--tz-font-ui);
+  font: 700 14px/1.35 var(--tz-font-ui);
   overflow-wrap: anywhere;
 }
 .spoke-dislocation-page__catalog-pending {
   color: var(--spoke-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 .spoke-dislocation-page__backend-catalog-table {
@@ -1131,7 +1131,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
   justify-content: space-between;
   gap: 0.75rem;
   color: var(--spoke-secondary);
-  font-size: 0.76rem;
+  font-size: 14px;
   font-weight: 750;
 }
 
@@ -1143,7 +1143,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
   background: var(--spoke-card-surface);
   color: var(--spoke-text);
   padding: 0.45rem 0.55rem;
-  font: 700 0.78rem/1.2 var(--tz-font-ui);
+  font: 700 14px/1.2 var(--tz-font-ui);
 }
 
 .spoke-dislocation-page__calculator-inputs select { max-width: 22rem; }
@@ -1158,19 +1158,19 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
   background: var(--spoke-muted-surface);
   color: var(--spoke-secondary);
   padding: 0.45rem 0.55rem;
-  font: 700 0.78rem/1.2 var(--tz-font-ui);
+  font: 700 14px/1.2 var(--tz-font-ui);
   text-align: right;
 }
 .spoke-dislocation-page__calculator-readonly-note {
   margin: 0.55rem 0 0;
   color: var(--spoke-muted);
-  font: 700 0.7rem/1.5 var(--tz-font-ui);
+  font: 700 14px/1.5 var(--tz-font-ui);
 }
 
 .spoke-dislocation-page__calculator-input-note {
   margin: 0.55rem 0 0;
   color: var(--spoke-secondary);
-  font: 700 0.7rem/1.5 var(--tz-font-ui);
+  font: 700 14px/1.5 var(--tz-font-ui);
 }
 
 .spoke-dislocation-page__results {
@@ -1187,8 +1187,8 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 
 .spoke-dislocation-page__results > div { min-width: 0; }
 .spoke-dislocation-page__results strong { display: block; font: 900 1.1rem/1.15 var(--tz-font-ui); }
-.spoke-dislocation-page__results span { display: block; margin-top: 0.2rem; color: var(--spoke-muted); font-size: 0.65rem; font-weight: 800; line-height: 1.35; text-transform: uppercase; }
-.spoke-dislocation-page__results small { display: block; margin-top: 0.3rem; color: var(--spoke-muted); font: 700 0.65rem/1.35 var(--tz-font-ui); }
+.spoke-dislocation-page__results span { display: block; margin-top: 0.2rem; color: var(--spoke-muted); font-size: 14px; font-weight: 800; line-height: 1.35; text-transform: uppercase; }
+.spoke-dislocation-page__results small { display: block; margin-top: 0.3rem; color: var(--spoke-muted); font: 700 14px/1.35 var(--tz-font-ui); }
 .spoke-dislocation-page__result-value--emerald { color: var(--spoke-emerald); }
 .spoke-dislocation-page__result-value--blue { color: var(--spoke-blue); }
 .spoke-dislocation-page__result-value--amber { color: var(--spoke-amber); }
@@ -1196,12 +1196,12 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 
 .spoke-dislocation-page__callout--safety { margin-top: 0.85rem; }
 .spoke-dislocation-page__callout--safety strong { display: block; margin-bottom: 0.15rem; }
-.spoke-dislocation-page__callout--safety p { font-size: 0.78rem; }
+.spoke-dislocation-page__callout--safety p { font-size: 14px; }
 
 .spoke-dislocation-page__boundary-notes {
   margin-top: 0.85rem;
   color: var(--spoke-muted);
-  font: 700 0.7rem/1.6 var(--tz-font-ui);
+  font: 700 14px/1.6 var(--tz-font-ui);
 }
 
 .spoke-dislocation-page__boundary-notes p { margin-bottom: 0.35rem; }
@@ -1209,7 +1209,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 .spoke-dislocation-page__material-basis {
   margin: 0.55rem 0 0;
   color: var(--spoke-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.65;
 }
 .spoke-dislocation-page__source-references {
@@ -1217,7 +1217,7 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 }
 .spoke-dislocation-page__source-references h3 {
   margin: 0;
-  font-size: 0.85rem;
+  font-size: 14px;
 }
 .spoke-dislocation-page__source-reference-list {
   margin: 0.6rem 0 0;
@@ -1246,19 +1246,19 @@ const synchronizeStainlessSteelSpokeCustomAreaSelection = () => {
 }
 .spoke-dislocation-page__material-values dt {
   color: var(--spoke-muted);
-  font-size: 0.66rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.35;
 }
 .spoke-dislocation-page__material-values dd {
   margin: 0.2rem 0 0;
   color: var(--spoke-text);
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 .spoke-dislocation-page__notice { margin-top: 0; border-color: var(--spoke-amber-border); background: var(--spoke-amber-bg); color: #92400e; padding: 0.9rem 1rem; }
 .spoke-dislocation-page__notice strong { display: block; margin-bottom: 0.2rem; }
-.spoke-dislocation-page__notice p { margin-bottom: 0; font-size: 0.8rem; line-height: 1.6; }
+.spoke-dislocation-page__notice p { margin-bottom: 0; font-size: 14px; line-height: 1.6; }
 .spoke-dislocation-page__sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 @media (max-width: 1050px) {

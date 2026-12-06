@@ -296,7 +296,7 @@ watch(
 .admin-sidebar__brand-copy strong {
   overflow: hidden;
   color: #0f172a;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 950;
   letter-spacing: 0;
   text-overflow: ellipsis;
@@ -306,7 +306,7 @@ watch(
   margin-top: 0.25rem;
   overflow: hidden;
   color: #94a3b8;
-  font-size: 0.5rem;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-overflow: ellipsis;
@@ -339,7 +339,7 @@ watch(
   min-width: 0;
   overflow: hidden;
   color: #065f46;
-  font-size: 0.5625rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0.14em;
   text-overflow: ellipsis;
@@ -376,7 +376,7 @@ watch(
   background: transparent;
   padding-inline: 0.9rem;
   color: #475569;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0;
   line-height: 1;
@@ -472,7 +472,7 @@ watch(
   border-radius: 999px;
   background: #0f172a;
   color: #ffffff;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0;
 }
@@ -493,14 +493,14 @@ watch(
 
 .admin-sidebar__user-copy strong {
   color: #0f172a;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
 .admin-sidebar__user-copy small {
   margin-top: 0.25rem;
   color: #64748b;
-  font-size: 0.5625rem;
+  font-size: 14px;
 }
 
 .admin-sidebar__logout {
@@ -603,7 +603,7 @@ watch(
   background: #0f172a;
   color: #ffffff;
   box-shadow: 0 14px 26px rgb(15 23 42 / 0.24);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 850;
   letter-spacing: 0;
   line-height: 1;

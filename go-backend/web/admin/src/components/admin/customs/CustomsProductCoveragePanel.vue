@@ -7,7 +7,7 @@
           <CardDescription>默认聚焦有缺失字段的商品，逐个补齐后即可进入正常结算和清关流程。</CardDescription>
         </div>
         <div class="flex items-center gap-2">
-          <span class="rounded-full bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-700">
+          <span class="rounded-full bg-amber-500/10 px-2.5 py-1 text-[14px] font-semibold text-amber-700">
             当前 {{ productTotal }} 件
           </span>
           <Button variant="ghost" size="icon" aria-label="刷新商品清关状态" @click="emit('refresh')">
@@ -47,7 +47,7 @@
 
       <div class="overflow-x-auto rounded-lg border">
         <table class="w-full min-w-[640px] text-sm">
-          <thead class="bg-muted/40 text-left text-xs text-muted-foreground">
+          <thead class="bg-muted/40 text-left text-[14px] text-muted-foreground">
             <tr>
               <th class="px-3 py-2.5 font-medium">商品</th>
               <th class="px-3 py-2.5 font-medium">资料状态</th>
@@ -65,11 +65,11 @@
             <tr v-for="product in productRows" v-else :key="product.id" class="align-top">
               <td class="px-3 py-3">
                 <p class="font-semibold">{{ product.name }}</p>
-                <p class="mt-1 font-mono text-xs text-muted-foreground">{{ product.sku }}</p>
+                <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ product.sku }}</p>
               </td>
               <td class="px-3 py-3">
                 <span
-                  class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-medium"
+                  class="inline-flex items-center gap-1 rounded-full px-2 py-1 text-[14px] font-medium"
  :class="missingFields(product).length ? 'bg-amber-500/10 text-amber-700': 'bg-emerald-500/10 text-emerald-700'"
                 >
                   <CircleAlert v-if="missingFields(product).length" class="size-3.5" />
@@ -82,12 +82,12 @@
                   <span
                     v-for="field in missingFields(product)"
                     :key="field"
-                    class="rounded-full bg-amber-500/10 px-2 py-0.5 text-[11px] text-amber-700"
+                    class="rounded-full bg-amber-500/10 px-2 py-0.5 text-[14px] text-amber-700"
                   >
                     {{ field }}
                   </span>
                 </div>
-                <span v-else class="text-xs text-muted-foreground">HS / CN / 原产国 / 英文品名</span>
+                <span v-else class="text-[14px] text-muted-foreground">HS / CN / 原产国 / 英文品名</span>
               </td>
               <td class="px-3 py-3 text-right">
                 <Button variant="outline" size="sm" @click="emit('edit-product', product)">

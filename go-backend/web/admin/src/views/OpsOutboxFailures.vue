@@ -15,15 +15,15 @@
     <p v-else-if="selectedEventMissing" role="status" class="rounded-2xl border border-dashed border-border/80 bg-muted/10 p-4 text-sm text-muted-foreground">当前失败队列中无法找到事件 #{{ selectedOutboxEventId }}，可能已离开清单、已删除或编号有误。请核查实际事件与业务记录；找不到事件不能证明投递成功。</p>
 
     <section class="flex flex-wrap items-end gap-3 rounded-2xl border border-dashed border-border/80 bg-muted/10 p-4">
-      <label class="min-w-44 space-y-1 text-xs font-bold">
+      <label class="min-w-44 space-y-1 text-[14px] font-bold">
         <span>状态</span>
-        <select v-model="status" class="h-9 w-full rounded-xl bg-muted/50 px-3 text-xs font-bold">
+        <select v-model="status" class="h-9 w-full rounded-xl bg-muted/50 px-3 text-[14px] font-bold">
           <option value="">失败与死信</option>
           <option value="failed">失败</option>
           <option value="dead_letter">死信</option>
         </select>
       </label>
-      <label class="min-w-64 space-y-1 text-xs font-bold">
+      <label class="min-w-64 space-y-1 text-[14px] font-bold">
         <span>事件类型</span>
         <Input v-model="eventType" placeholder="例如 order.payment_succeeded" @keyup.enter="load" />
       </label>
@@ -31,7 +31,7 @@
     </section>
 
     <AdminTablePanel :loading="loading">
-      <table class="w-full min-w-[980px] text-left text-xs">
+      <table class="w-full min-w-[980px] text-left text-[14px]">
         <thead class="border-b border-dashed border-border/70 text-muted-foreground">
           <tr>
             <th class="px-4 py-3">事件</th>

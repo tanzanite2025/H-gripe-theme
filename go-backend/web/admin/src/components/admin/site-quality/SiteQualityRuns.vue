@@ -3,7 +3,7 @@
  <div class="flex flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
       <div>
  <p class="text-sm font-black">检测历史</p>
- <p class="mt-1 text-xs text-muted-foreground">{{ pagination.total }} 条记录</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">{{ pagination.total }} 条记录</p>
       </div>
  <div class="flex items-center gap-1">
         <Button size="icon" variant="outline" title="上一页" :disabled="loading || pagination.page <= 1" @click="$emit('change-page', pagination.page - 1)">
@@ -27,9 +27,9 @@
       >
  <span class="min-w-0">
  <span class="block truncate text-sm font-bold">{{ run.final_url || run.target_url }}</span>
- <span class="mt-1 block text-[10px] text-muted-foreground">{{ formatDate(run.created_at) }}</span>
+ <span class="mt-1 block text-[14px] text-muted-foreground">{{ formatDate(run.created_at) }}</span>
         </span>
- <span class="text-xs font-bold">{{ strategyLabel(run.strategy) }}</span>
+ <span class="text-[14px] font-bold">{{ strategyLabel(run.strategy) }}</span>
  <span class="text-sm font-black" :class="scoreTone(run.performance_score)">{{ displayScore(run.performance_score) }}</span>
         <AdminStatusBadge :tone="runTone(run.status)">
           {{ run.status === 'success' ? '完成' : '失败' }}

@@ -30,7 +30,7 @@
           <h2 class="text-sm font-black tracking-tighter uppercase text-foreground">
             {{ t('settings.copyrightEvidence') }}
           </h2>
-          <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+          <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
             {{ t('settings.copyrightEvidenceDescription') }}
           </p>
         </div>

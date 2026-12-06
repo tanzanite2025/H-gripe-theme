@@ -19,16 +19,16 @@
       </div>
     </CardHeader>
     <CardContent class="pt-1">
-      <div v-if="loading" class="flex items-center justify-center gap-2 py-8 text-xs text-muted-foreground">
+      <div v-if="loading" class="flex items-center justify-center gap-2 py-8 text-[14px] text-muted-foreground">
         <LoaderCircle class="size-4 animate-spin" />
         正在读取账号
       </div>
-      <div v-else-if="accounts.length === 0" class="py-8 text-center text-xs text-muted-foreground">
+      <div v-else-if="accounts.length === 0" class="py-8 text-center text-[14px] text-muted-foreground">
         当前环境没有后台账号，请先使用发布前 CLI 创建首个账号。
       </div>
       <div v-else class="overflow-x-auto">
-        <table class="w-full min-w-[680px] text-left text-xs">
-          <thead class="border-b border-dashed border-border/70 text-[10px] uppercase tracking-widest text-muted-foreground/70">
+        <table class="w-full min-w-[680px] text-left text-[14px]">
+          <thead class="border-b border-dashed border-border/70 text-[14px] uppercase tracking-widest text-muted-foreground/70">
             <tr>
               <th class="px-3 py-3 font-black">账号</th>
               <th class="px-3 py-3 font-black">角色</th>
@@ -41,11 +41,11 @@
             <tr v-for="account in accounts" :key="account.id" class="border-b border-dashed border-border/60 last:border-0">
               <td class="px-3 py-3">
                 <p class="font-black">{{ account.email }}</p>
-                <p class="mt-1 font-mono text-[10px] text-muted-foreground">{{ account.username }}</p>
+                <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ account.username }}</p>
               </td>
               <td class="px-3 py-3">{{ roleLabel(account.role) }}</td>
               <td class="px-3 py-3">
-                <span class="rounded-full px-2 py-1 text-[10px] font-black" :class="statusClass(account.status)">
+                <span class="rounded-full px-2 py-1 text-[14px] font-black" :class="statusClass(account.status)">
                   {{ statusLabel(account.status) }}
                 </span>
               </td>

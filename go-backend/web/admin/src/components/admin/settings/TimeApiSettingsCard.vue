@@ -6,12 +6,12 @@
           <Clock3 class="size-4" />
         </span>
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Timezone Policy</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Timezone Policy</p>
           <h3 class="mt-1 text-sm font-black tracking-tight text-foreground">时区规则</h3>
         </div>
       </div>
       <div class="flex items-center gap-2">
-        <span class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-black text-emerald-700 dark:text-emerald-200">
+        <span class="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[14px] font-black text-emerald-700 dark:text-emerald-200">
           内置
         </span>
         <Button v-if="canEdit" type="button" size="sm" :disabled="effectiveSaving" @click="saveTimezoneSettings">
@@ -22,20 +22,20 @@
       </div>
     </div>
 
-    <p v-if="lastSaveMessage" class="mt-3 rounded-lg border px-3 py-2 text-xs font-semibold" :class="lastSaveMessageClass">
+    <p v-if="lastSaveMessage" class="mt-3 rounded-lg border px-3 py-2 text-[14px] font-semibold" :class="lastSaveMessageClass">
       {{ lastSaveMessage }}
     </p>
 
     <p
       v-if="hasLegacyExternalTimeApi"
-      class="mt-3 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-xs font-semibold text-amber-700 dark:text-amber-200"
+      class="mt-3 rounded-lg border border-amber-500/20 bg-amber-500/10 px-3 py-2 text-[14px] font-semibold text-amber-700 dark:text-amber-200"
     >
       检测到旧时间 API 配置；保存本卡片会清空 Endpoint、参数规则和 Key 引用，切换为内置时区。
     </p>
 
     <div class="mt-4 grid gap-4 md:grid-cols-2">
       <div class="rounded-xl border bg-background/70 px-3 py-2.5 md:col-span-2">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">时间来源</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">时间来源</p>
         <p class="mt-1 text-sm font-bold leading-relaxed text-foreground">
           后端时间统一使用 UTC 存储和计算；时区只负责后台展示、统计窗口和排查口径，不再接第三方时间 API。
         </p>
@@ -46,30 +46,30 @@
       </AdminFormField>
 
       <div class="rounded-xl border bg-background/70 px-3 py-2.5">
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">外部时间 API</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">外部时间 API</p>
         <p class="mt-1 text-sm font-black text-foreground">关闭</p>
-        <p class="mt-1 text-xs leading-relaxed text-muted-foreground">只有以后出现跨系统签名校时需求，才重新评估服务端校时。</p>
+        <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">只有以后出现跨系统签名校时需求，才重新评估服务端校时。</p>
       </div>
     </div>
 
     <div class="mt-4 grid gap-3 sm:grid-cols-3">
       <div class="rounded-xl border bg-background/70 p-3">
-        <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">Timezone</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Timezone</p>
         <p class="mt-1 text-sm font-black text-foreground">{{ normalizedTimezone }}</p>
       </div>
       <div class="rounded-xl border bg-background/70 p-3">
-        <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">Source</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Source</p>
         <p class="mt-1 text-sm font-black text-foreground">Built-in</p>
       </div>
       <div class="rounded-xl border bg-background/70 p-3">
-        <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">Refresh</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Refresh</p>
         <p class="mt-1 text-sm font-black text-foreground">不刷新</p>
       </div>
     </div>
 
     <div class="mt-4 rounded-xl border bg-background/70 px-3 py-3">
-      <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">不要重复建设</p>
-      <div class="mt-2 grid gap-2 text-xs leading-relaxed text-muted-foreground md:grid-cols-3">
+      <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">不要重复建设</p>
+      <div class="mt-2 grid gap-2 text-[14px] leading-relaxed text-muted-foreground md:grid-cols-3">
         <p><span class="font-black text-foreground">业务存储：</span>继续用 UTC，不按时区写入数据库。</p>
         <p><span class="font-black text-foreground">本地统计：</span>需要日界线时由调用端传 offset 或显式时区。</p>
         <p><span class="font-black text-foreground">访客画像：</span>继续记录 CF-Timezone / X-Timezone 请求头。</p>

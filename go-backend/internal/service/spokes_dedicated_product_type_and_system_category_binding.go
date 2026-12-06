@@ -116,7 +116,7 @@ func (s *ProductService) validateSpokeProductTypeAndSystemCategoryBinding(produc
 		if !category.IsEnabled {
 			return fmt.Errorf("%w: the spokes system category must be enabled", ErrProductCategoryInvalid)
 		}
-		return nil
+		return s.validateEnabledSystemProductCategoryPath(*category)
 	}
 	if productType == product.ProductTypeSpoke {
 		return fmt.Errorf("%w: spoke products must belong to the spokes system category", ErrProductCategoryInvalid)

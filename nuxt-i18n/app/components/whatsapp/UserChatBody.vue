@@ -3,25 +3,54 @@
     <!-- Container -->
     <div class="flex flex-col h-full min-h-0">
       <!-- 二级导航栏 -->
-      <div class="flex-none px-2 pt-3 pb-2 md:py-3 md:px-4 md:border-b md:tz-border-strong/[0.08] md:tz-surface-subtle">
-        <div class="grid grid-cols-5 md:flex md:flex-wrap gap-1 md:gap-2 justify-center">
+      <div class="chat-tools-tab-bar flex-none px-1 pt-2 pb-2 md:py-3 md:px-4 md:border-b md:tz-border-strong/[0.08] md:tz-surface-subtle">
+        <nav class="chat-tools-tab-navigation flex min-w-0 items-center gap-1" aria-label="Chat tools">
           <button
-            v-for="tab in tabs"
-            :key="tab.id"
-            @click="handleTabClick(tab.id)"
-            class="relative h-9 w-9 md:h-8 md:w-8 rounded-full border transition-all flex items-center justify-center"
-            :class="[
-              activeTab === tab.id
-                ? 'tz-border-strong bg-white text-slate-950 shadow-md'
-                : 'tz-border-subtle tz-surface-subtle tz-text-primary shadow-[0_3px_9px_rgba(20,32,43,0.1)] hover:border-[#059669]/60 hover:tz-surface-muted',
-              tab.id === 'chat' && activeTab !== 'chat' ? 'chat-return-attention' : ''
-            ]"
-            :title="t(tab.labelKey)"
-            :aria-label="t(tab.labelKey)"
+            type="button"
+            class="chat-tools-tab-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full border md:hidden"
+            :disabled="!canScrollTabsLeft"
+            aria-label="Scroll chat tools left"
+            @click="scrollChatTools('left')"
           >
-            <Icon :name="tab.icon" class="h-4 w-4" />
+            <Icon name="lucide:chevron-left" class="h-5 w-5" aria-hidden="true" />
           </button>
-        </div>
+
+          <div
+            ref="chatToolsScrollContainer"
+            class="chat-tools-tab-scroll min-w-0 flex-1 overflow-x-auto overscroll-x-contain scroll-smooth"
+            @scroll.passive="updateChatToolsScrollState"
+          >
+            <div class="chat-tools-tab-list flex min-w-max items-center justify-start gap-2 px-1 md:min-w-0 md:flex-wrap md:justify-center md:gap-2 md:px-0">
+              <button
+                v-for="tab in tabs"
+                :key="tab.id"
+                type="button"
+                @click="handleTabClick(tab.id)"
+                class="chat-tools-tab-button relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all md:h-8 md:w-8"
+                :class="[
+                  activeTab === tab.id
+                    ? 'chat-tools-tab-button--active tz-border-strong bg-white text-slate-950 shadow-md'
+                    : 'tz-border-subtle tz-surface-subtle tz-text-primary shadow-[0_3px_9px_rgba(20,32,43,0.1)] hover:border-[#059669]/60 hover:tz-surface-muted',
+                  tab.id === 'chat' && activeTab !== 'chat' ? 'chat-return-attention' : ''
+                ]"
+                :title="t(tab.labelKey)"
+                :aria-label="t(tab.labelKey)"
+              >
+                <Icon :name="tab.icon" class="h-5 w-5 md:h-4 md:w-4" />
+              </button>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            class="chat-tools-tab-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full border md:hidden"
+            :disabled="!canScrollTabsRight"
+            aria-label="Scroll chat tools right"
+            @click="scrollChatTools('right')"
+          >
+            <Icon name="lucide:chevron-right" class="h-5 w-5" aria-hidden="true" />
+          </button>
+        </nav>
       </div>
 
       <!-- 内容区域 -->
@@ -88,7 +117,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import ChatTab from './ChatTab.vue'
 import OrderTab from './OrderTab.vue'
@@ -97,6 +126,9 @@ import WarrantyTab from './WarrantyTab.vue'
 import SpokeSmartSearch from '~/components/SpokeSmartSearch.vue'
 
 const { t } = useI18n()
+const chatToolsScrollContainer = ref<HTMLElement | null>(null)
+const canScrollTabsLeft = ref(false)
+const canScrollTabsRight = ref(false)
 
 const props = defineProps<{
   activeTab: string
@@ -170,6 +202,35 @@ const handleTabClick = (id: string) => {
   emit('update:activeTab', id)
 }
 
+const updateChatToolsScrollState = () => {
+  const scrollElement = chatToolsScrollContainer.value
+  if (!scrollElement) return
+
+  canScrollTabsLeft.value = scrollElement.scrollLeft > 1
+  canScrollTabsRight.value = (
+    scrollElement.scrollLeft + scrollElement.clientWidth < scrollElement.scrollWidth - 1
+  )
+}
+
+const scrollChatTools = (direction: 'left' | 'right') => {
+  const scrollElement = chatToolsScrollContainer.value
+  if (!scrollElement) return
+
+  scrollElement.scrollBy({
+    left: direction === 'left' ? -scrollElement.clientWidth * 0.75 : scrollElement.clientWidth * 0.75,
+    behavior: 'smooth',
+  })
+}
+
+onMounted(() => {
+  nextTick(updateChatToolsScrollState)
+  window.addEventListener('resize', updateChatToolsScrollState)
+})
+
+onUnmounted(() => {
+  window.removeEventListener('resize', updateChatToolsScrollState)
+})
+
 const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
   emit('uploadImage', event, source)
 }
@@ -200,6 +261,40 @@ const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
 
 .chat-return-attention {
   isolation: isolate;
+}
+
+.chat-tools-tab-scroll {
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.chat-tools-tab-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .chat-tools-tab-button,
+  .chat-tools-tab-arrow {
+    border-color: #cbd5e1;
+    background: #e2e8f0;
+    color: #0f172a;
+    box-shadow: 0 3px 9px rgba(15, 23, 42, 0.14);
+  }
+
+  .chat-tools-tab-button--active {
+    border-color: #64748b;
+    background: #fff;
+    color: #020617;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  }
+
+  .chat-tools-tab-arrow:disabled {
+    border-color: #e2e8f0;
+    background: #f8fafc;
+    color: #94a3b8;
+    box-shadow: none;
+    opacity: 0.72;
+  }
 }
 
 .chat-return-attention::after {

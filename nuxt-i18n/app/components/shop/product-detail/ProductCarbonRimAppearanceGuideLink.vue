@@ -24,7 +24,7 @@ const isRimSpecificationTemplate = computed(() => (
 .product-rim-appearance-guide-link {
   align-self: flex-start;
   color: var(--tz-text-accent);
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1.5;
   text-decoration: underline;
   text-underline-offset: 0.2em;

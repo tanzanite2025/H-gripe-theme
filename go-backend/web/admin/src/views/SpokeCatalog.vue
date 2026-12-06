@@ -21,7 +21,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-black uppercase tracking-tight">轮圈数据库</h2>
-                <p class="text-[11px] font-bold text-muted-foreground">ERD 允许为空，前台会保留型号但不自动计算。</p>
+                <p class="text-[14px] font-bold text-muted-foreground">ERD 允许为空，前台会保留型号但不自动计算。</p>
               </div>
               <Button size="sm" variant="outline" :disabled="loading" @click="openRimBrandPicker">
                 <Plus class="size-3.5" />
@@ -30,8 +30,8 @@
             </div>
           </template>
 
-          <table class="w-full min-w-[860px] text-xs">
-            <thead class="border-b border-dashed border-border/70 text-[10px] uppercase tracking-widest text-muted-foreground">
+          <table class="w-full min-w-[860px] text-[14px]">
+            <thead class="border-b border-dashed border-border/70 text-[14px] uppercase tracking-widest text-muted-foreground">
               <tr>
                 <th class="px-3 py-2 text-left">Code</th>
                 <th class="px-3 py-2 text-left">Name</th>
@@ -88,12 +88,12 @@
           <template #header>
             <div>
               <h2 class="text-sm font-black uppercase tracking-tight">花鼓几何</h2>
-              <p class="text-[11px] font-bold text-muted-foreground">花鼓数据来自“花鼓规格”页面；当前页只读，新增、编辑和启停请在那里完成。</p>
+              <p class="text-[14px] font-bold text-muted-foreground">花鼓数据来自“花鼓规格”页面；当前页只读，新增、编辑和启停请在那里完成。</p>
             </div>
           </template>
 
-          <table class="w-full min-w-[1280px] text-xs">
-            <thead class="border-b border-dashed border-border/70 text-[10px] uppercase tracking-widest text-muted-foreground">
+          <table class="w-full min-w-[1280px] text-[14px]">
+            <thead class="border-b border-dashed border-border/70 text-[14px] uppercase tracking-widest text-muted-foreground">
               <tr>
                 <th class="px-3 py-2 text-left">Code</th>
                 <th class="px-3 py-2 text-left">Name</th>
@@ -133,7 +133,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-black uppercase tracking-tight">Smart Search 装配预设</h2>
-                <p class="text-[11px] font-bold text-muted-foreground">列表只展示关键配置；完整预设统一在弹窗中添加和编辑。</p>
+                <p class="text-[14px] font-bold text-muted-foreground">列表只展示关键配置；完整预设统一在弹窗中添加和编辑。</p>
               </div>
               <Button size="sm" variant="outline" @click="addPreset">
                 <Plus class="size-3.5" />
@@ -152,7 +152,7 @@
                   placeholder="搜索 code、名称、花鼓、轮圈、关键词..."
                 >
               </div>
-              <div class="flex items-center gap-2 text-[11px] font-bold text-muted-foreground">
+              <div class="flex items-center gap-2 text-[14px] font-bold text-muted-foreground">
                 <span>每页</span>
                 <select v-model.number="presetPageSize" :class="[selectClass, 'w-20']">
                   <option :value="25">25</option>
@@ -161,14 +161,14 @@
                 </select>
                 <span>条</span>
               </div>
-              <div class="flex items-center justify-end text-[11px] font-bold text-muted-foreground">
+              <div class="flex items-center justify-end text-[14px] font-bold text-muted-foreground">
                 {{ presetRangeLabel }}
               </div>
             </div>
 
             <div class="overflow-x-auto">
-              <table class="w-full min-w-[980px] text-xs">
-                <thead class="border-b border-dashed border-border/70 text-[10px] uppercase tracking-widest text-muted-foreground">
+              <table class="w-full min-w-[980px] text-[14px]">
+                <thead class="border-b border-dashed border-border/70 text-[14px] uppercase tracking-widest text-muted-foreground">
                   <tr>
                     <th class="px-3 py-2 text-left">Preset</th>
                     <th class="px-3 py-2 text-left">Hub</th>
@@ -181,7 +181,7 @@
                 </thead>
                 <tbody>
                   <tr v-if="paginatedPresets.length === 0">
-                    <td colspan="7" class="px-4 py-10 text-center text-xs font-bold text-muted-foreground">
+                    <td colspan="7" class="px-4 py-10 text-center text-[14px] font-bold text-muted-foreground">
                       {{ presetSearch ? '没有匹配的装配预设' : '暂无装配预设' }}
                     </td>
                   </tr>
@@ -192,7 +192,7 @@
                   >
                     <td class="px-3 py-3">
  <div class="max-w-[240px] truncate font-black" :title="preset.name">{{ preset.name || '未命名预设'}}</div>
- <div class="mt-1 max-w-[240px] truncate font-mono text-[10px] text-muted-foreground" :title="preset.id">{{ preset.id || '未设置 code'}}</div>
+ <div class="mt-1 max-w-[240px] truncate font-mono text-[14px] text-muted-foreground" :title="preset.id">{{ preset.id || '未设置 code'}}</div>
                     </td>
                     <td class="px-3 py-3">
                       <div class="max-w-[220px] truncate font-bold" :title="presetHubLabel(preset)">{{ presetHubLabel(preset) }}</div>
@@ -203,9 +203,9 @@
  <td class="px-3 py-3 font-black">{{ preset.spokeCount || '—'}}</td>
                     <td class="px-3 py-3">
                       <div class="font-black">{{ preset.crossing }}</div>
-                      <div class="mt-1 text-[10px] text-muted-foreground">{{ optionLabel(catalog.options.crossings, preset.crossing) }}</div>
+                      <div class="mt-1 text-[14px] text-muted-foreground">{{ optionLabel(catalog.options.crossings, preset.crossing) }}</div>
                     </td>
-                    <td class="px-3 py-3 font-mono text-[10px] leading-relaxed">
+                    <td class="px-3 py-3 font-mono text-[14px] leading-relaxed">
                       <div>F {{ lengthPair(preset.actualLengths?.frontLeft, preset.actualLengths?.frontRight) }}</div>
                       <div>R {{ lengthPair(preset.actualLengths?.rearLeft, preset.actualLengths?.rearRight) }}</div>
                     </td>
@@ -225,7 +225,7 @@
             </div>
 
             <div v-if="filteredPresets.length > 0" class="flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-border/60 pt-3">
-              <span class="text-[11px] font-bold text-muted-foreground">第 {{ presetPage }} / {{ presetPageCount }} 页</span>
+              <span class="text-[14px] font-bold text-muted-foreground">第 {{ presetPage }} / {{ presetPageCount }} 页</span>
               <div class="flex items-center gap-1">
                 <Button size="icon-xs" variant="outline" :disabled="presetPage <= 1" title="上一页" @click="presetPage -= 1">
                   <ChevronLeft class="size-3.5" />
@@ -245,7 +245,7 @@
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 class="text-sm font-black uppercase tracking-tight">模板导入</h2>
-                <p class="text-[11px] font-bold text-muted-foreground">通过系统模板批量导入装配预设。</p>
+                <p class="text-[14px] font-bold text-muted-foreground">通过系统模板批量导入装配预设。</p>
               </div>
               <div class="flex flex-wrap gap-2">
                 <Button size="sm" variant="outline" :disabled="saving" @click="downloadPresetTemplate">
@@ -264,20 +264,20 @@
           <div class="border-b border-dashed border-border/70 p-4">
             <div class="grid gap-3 lg:grid-cols-3">
               <div>
-                <div class="text-xs font-black">标准预设模板</div>
-                <p class="mt-1 text-[11px] font-bold leading-relaxed text-muted-foreground">
+                <div class="text-[14px] font-black">标准预设模板</div>
+                <p class="mt-1 text-[14px] font-bold leading-relaxed text-muted-foreground">
                   表头已锁定；轮圈、轮位、辐条数、交叉数和辐条帽类型只能从系统字典下拉选择，花鼓只读取已启用的花鼓规格。
                 </p>
               </div>
               <div>
-                <div class="text-xs font-black">导入范围</div>
-                <p class="mt-1 text-[11px] font-bold leading-relaxed text-muted-foreground">
+                <div class="text-[14px] font-black">导入范围</div>
+                <p class="mt-1 text-[14px] font-bold leading-relaxed text-muted-foreground">
                   只新增或更新装配预设，不覆盖轮圈、花鼓规格和计算器选项基础数据。
                 </p>
               </div>
               <div>
-                <div class="text-xs font-black">清洗规则</div>
-                <p class="mt-1 text-[11px] font-bold leading-relaxed text-muted-foreground">
+                <div class="text-[14px] font-black">清洗规则</div>
+                <p class="mt-1 text-[14px] font-bold leading-relaxed text-muted-foreground">
                   服务端会清理首尾空格、统一 ID 大小写、去重关键词，并再次校验系统关联关系。
                 </p>
               </div>
@@ -381,8 +381,8 @@ const presetDialogIndex = ref(-1)
 const productBrands = ref<ProductBrandRecord[]>([])
 const rimBrandPickerOpen = ref(false)
 
-const inputClass = 'h-8 w-full min-w-0 rounded-xl border-none bg-muted/50 px-2.5 text-xs font-bold outline-none transition focus:ring-2 focus:ring-ring/40'
-const selectClass = 'h-8 w-full min-w-0 rounded-xl border-none bg-muted/50 px-2.5 text-xs font-bold outline-none transition focus:ring-2 focus:ring-ring/40'
+const inputClass = 'h-8 w-full min-w-0 rounded-xl border-none bg-muted/50 px-2.5 text-[14px] font-bold outline-none transition focus:ring-2 focus:ring-ring/40'
+const selectClass = 'h-8 w-full min-w-0 rounded-xl border-none bg-muted/50 px-2.5 text-[14px] font-bold outline-none transition focus:ring-2 focus:ring-ring/40'
 
 const hubNumberFields: Array<{ key: string; side: HubSide; prop: HubGeometryProp }> = [
   { key: 'front-left-flange', side: 'front', prop: 'leftFlange' },

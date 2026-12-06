@@ -6,7 +6,7 @@
       :class="{ 'opacity-60': isConfirming }"
     />
 
-    <p v-if="errorMessage" class="rounded-lg border border-rose-300/25 bg-rose-300/10 px-3 py-2 text-xs text-rose-100">
+    <p v-if="errorMessage" class="rounded-lg border border-rose-300/25 bg-rose-300/10 px-3 py-2 text-[14px] text-rose-100">
       {{ errorMessage }}
     </p>
 

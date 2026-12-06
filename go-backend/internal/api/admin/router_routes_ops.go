@@ -13,15 +13,13 @@ func registerOperationsRoutes(
 	opsOverviewHandler *OpsOverviewHandler,
 	opsNetworkSummaryHandler *OpsNetworkSummaryHandler,
 	outboxReconciliationHandler *OutboxReconciliationHandler,
-	opsDeploymentPreflightHandler *OpsDeploymentPreflightHandler,
-	opsDeploymentWorkflowHandler *OpsDeploymentWorkflowHandler,
-	opsDomainBindingHandler *OpsDomainBindingHandler,
+	opsLiveDomainConfigurationHandler *OpsLiveDomainConfigurationHandler,
 	opsConnectorHandler *OpsConnectorHandler,
-	opsVPSBindingHandler *OpsVPSBindingHandler,
+	opsLiveProductionVPSConfigurationHandler *OpsLiveProductionVPSConfigurationHandler,
 	opsProjectBindingHandler *OpsProjectBindingHandler,
 	auditHandler *AuditHandler,
 ) {
-	// 运维中心：当前维护域名、连接器、VPS 和项目的声明式台账。
+	// 运维中心提供生产域名与 VPS 实际配置的只读查询。
 	opsGroup := authenticated.Group("/ops")
 	opsGroup.Use(middleware.RequirePermission(auth.PermOpsView))
 	{
@@ -37,29 +35,10 @@ func registerOperationsRoutes(
 		opsGroup.POST("/outbox/failures/:id/ignore", middleware.RequirePermission(auth.PermSystemManage), outboxReconciliationHandler.IgnoreFailure)
 		opsGroup.GET("/admin-accounts", middleware.AdminOnly(), adminAccountHandler.List)
 		opsGroup.POST("/admin-accounts/ensure", middleware.AdminOnly(), adminAccountHandler.Ensure)
-		opsGroup.GET("/deployments/preflight-overview", middleware.RequirePermission(auth.PermOpsDeployView), opsDeploymentPreflightHandler.GetOverview)
-		opsGroup.GET("/deployments/preflight", middleware.RequirePermission(auth.PermOpsDeployView), opsDeploymentPreflightHandler.GetProjectReportByQuery)
-		opsGroup.GET("/workflows", middleware.RequirePermission(auth.PermOpsDeployView), opsDeploymentWorkflowHandler.List)
-		opsGroup.GET("/workflows/:id", middleware.RequirePermission(auth.PermOpsDeployView), opsDeploymentWorkflowHandler.Get)
-		opsGroup.POST("/workflows", middleware.RequireAnyPermission(auth.PermOpsDeployDryRun, auth.PermOpsDeployExecute), opsDeploymentWorkflowHandler.Create)
-		opsGroup.POST("/workflows/:id/validate", middleware.RequireAnyPermission(auth.PermOpsDeployDryRun, auth.PermOpsDeployExecute), opsDeploymentWorkflowHandler.Validate)
-		opsGroup.POST("/workflows/:id/approve", middleware.RequirePermission(auth.PermOpsWorkflowApprove), opsDeploymentWorkflowHandler.Approve)
-		opsGroup.POST("/workflows/:id/execute", middleware.RequireAnyPermission(auth.PermOpsDeployDryRun, auth.PermOpsDeployExecute), opsDeploymentWorkflowHandler.Execute)
-		opsGroup.POST("/workflows/:id/retry", middleware.RequireAnyPermission(auth.PermOpsDeployDryRun, auth.PermOpsDeployExecute), opsDeploymentWorkflowHandler.RetryFailedStep)
-		opsGroup.POST("/workflows/:id/rollback", middleware.RequirePermission(auth.PermOpsDeployRollback), opsDeploymentWorkflowHandler.Rollback)
-		opsGroup.POST("/workflows/:id/cancel", middleware.RequireAnyPermission(auth.PermOpsDeployDryRun, auth.PermOpsDeployExecute), opsDeploymentWorkflowHandler.Cancel)
-
 		domainsGroup := opsGroup.Group("/domains")
 		domainsGroup.Use(middleware.RequirePermission(auth.PermOpsDomainView))
 		{
-			domainsGroup.GET("", opsDomainBindingHandler.List)
-			domainsGroup.GET("/:id", opsDomainBindingHandler.Get)
-			domainsGroup.GET("/:id/diff", opsDomainBindingHandler.Diff)
-			domainsGroup.GET("/:id/preview", opsDomainBindingHandler.Preview)
-			domainsGroup.POST("/:id/sync", middleware.RequirePermission(auth.PermOpsDomainSync), opsDomainBindingHandler.Sync)
-			domainsGroup.POST("", middleware.RequirePermission(auth.PermOpsDomainEdit), opsDomainBindingHandler.Create)
-			domainsGroup.PUT("/:id", middleware.RequirePermission(auth.PermOpsDomainEdit), opsDomainBindingHandler.Update)
-			domainsGroup.PATCH("/:id/enabled", middleware.RequirePermission(auth.PermOpsDomainEdit), opsDomainBindingHandler.UpdateStatus)
+			domainsGroup.GET("/live", opsLiveDomainConfigurationHandler.List)
 		}
 
 		connectorsGroup := opsGroup.Group("/connectors")
@@ -77,19 +56,13 @@ func registerOperationsRoutes(
 		vpsGroup := opsGroup.Group("/vps")
 		vpsGroup.Use(middleware.RequirePermission(auth.PermOpsVPSView))
 		{
-			vpsGroup.GET("", opsVPSBindingHandler.List)
-			vpsGroup.GET("/:id", opsVPSBindingHandler.Get)
-			vpsGroup.POST("/:id/sync", middleware.RequirePermission(auth.PermOpsVPSSync), opsVPSBindingHandler.Sync)
-			vpsGroup.POST("", middleware.RequirePermission(auth.PermOpsVPSEdit), opsVPSBindingHandler.Create)
-			vpsGroup.PUT("/:id", middleware.RequirePermission(auth.PermOpsVPSEdit), opsVPSBindingHandler.Update)
-			vpsGroup.PATCH("/:id/enabled", middleware.RequirePermission(auth.PermOpsVPSEdit), opsVPSBindingHandler.UpdateStatus)
+			vpsGroup.GET("/live", opsLiveProductionVPSConfigurationHandler.List)
 		}
 
 		projectsGroup := opsGroup.Group("/projects")
 		projectsGroup.Use(middleware.RequirePermission(auth.PermOpsProjectView))
 		{
 			projectsGroup.GET("", opsProjectBindingHandler.List)
-			projectsGroup.GET("/:id/preflight", middleware.RequirePermission(auth.PermOpsDeployView), opsDeploymentPreflightHandler.GetProjectReport)
 			projectsGroup.GET("/:id", opsProjectBindingHandler.Get)
 			projectsGroup.POST("/:id/sync", middleware.RequirePermission(auth.PermOpsProjectSync), opsProjectBindingHandler.Sync)
 			projectsGroup.POST("", middleware.RequirePermission(auth.PermOpsProjectEdit), opsProjectBindingHandler.Create)

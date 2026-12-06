@@ -86,7 +86,7 @@ const emit = defineEmits<{
 .shop-category-menu__eyebrow {
   margin: 0 0 1.4rem;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.1em;
   line-height: 1.2;
@@ -153,7 +153,7 @@ const emit = defineEmits<{
   display: block;
   min-width: 0;
   overflow: hidden;
-  font-size: clamp(0.82rem, 1.15vw, 1.25rem);
+  font-size: max(14px, clamp(0.82rem, 1.15vw, 1.25rem));
   font-weight: 850;
   letter-spacing: 0;
   text-overflow: ellipsis;
@@ -165,7 +165,7 @@ const emit = defineEmits<{
 }
 
 .shop-category-menu :deep(.shop-category-menu__item--child .shop-category-menu__label-line) {
-  font-size: clamp(0.75rem, 0.9vw, 1rem);
+  font-size: max(14px, clamp(0.75rem, 0.9vw, 1rem));
 }
 
 .shop-category-menu :deep(.shop-category-menu__item--child .shop-category-menu__copy) {
@@ -182,7 +182,7 @@ const emit = defineEmits<{
   position: relative;
   z-index: 2;
   color: var(--tz-text-muted);
-  font-size: 0.7rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.06em;
   line-height: 1.2;

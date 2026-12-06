@@ -11,8 +11,8 @@
       <div v-if="translationGroup" class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 px-4 py-3">
           <div>
-            <p class="text-xs font-bold">语言覆盖</p>
-            <p class="mt-1 text-[11px] text-muted-foreground">
+            <p class="text-[14px] font-bold">语言覆盖</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">
               已覆盖 {{ translationGroup.translations.length }} / {{ totalLanguages }} 个启用语言
             </p>
           </div>
@@ -27,9 +27,9 @@
           <div class="flex items-center justify-between gap-3">
             <div>
               <h3 class="text-sm font-bold">已加入翻译组</h3>
-              <p class="text-[11px] text-muted-foreground">每个语言版本都是独立商品记录，共享同一个根商品。</p>
+              <p class="text-[14px] text-muted-foreground">每个语言版本都是独立商品记录，共享同一个根商品。</p>
             </div>
-            <span class="font-mono text-[10px] text-muted-foreground">ROOT #{{ translationGroup.root_id }}</span>
+            <span class="font-mono text-[14px] text-muted-foreground">ROOT #{{ translationGroup.root_id }}</span>
           </div>
 
           <div class="relative min-h-28 overflow-x-auto rounded-lg border">
@@ -54,13 +54,13 @@
                 <TableRow v-for="translation in translationGroup.translations" :key="translation.id">
                   <TableCell>
                     <div class="flex items-center gap-1.5">
-                      <span v-if="translation.is_root" class="font-mono text-[10px] text-admin-selected">ROOT</span>
-                      <span class="font-bold text-xs">{{ localeName(translation.locale) }}</span>
+                      <span v-if="translation.is_root" class="font-mono text-[14px] text-admin-selected">ROOT</span>
+                      <span class="font-bold text-[14px]">{{ localeName(translation.locale) }}</span>
                     </div>
                   </TableCell>
- <TableCell class="max-w-64 truncate text-xs font-bold">{{ translation.name || '-'}}</TableCell>
- <TableCell class="max-w-48 truncate font-mono text-[10px] text-muted-foreground">{{ translation.slug || '-'}}</TableCell>
- <TableCell class="max-w-40 truncate font-mono text-[10px] text-muted-foreground">{{ translation.sku || '-'}}</TableCell>
+ <TableCell class="max-w-64 truncate text-[14px] font-bold">{{ translation.name || '-'}}</TableCell>
+ <TableCell class="max-w-48 truncate font-mono text-[14px] text-muted-foreground">{{ translation.slug || '-'}}</TableCell>
+ <TableCell class="max-w-40 truncate font-mono text-[14px] text-muted-foreground">{{ translation.sku || '-'}}</TableCell>
                   <TableCell>
                     <AdminStatusBadge :tone="statusTone(translation.status)">
                       {{ statusName(translation.status) }}
@@ -86,7 +86,7 @@
         <section class="space-y-2 border-t border-dashed pt-5">
           <div>
             <h3 class="text-sm font-bold">缺失语言</h3>
-            <p class="text-[11px] text-muted-foreground">复制会创建独立商品，并自动生成不冲突的 slug 与 SKU。</p>
+            <p class="text-[14px] text-muted-foreground">复制会创建独立商品，并自动生成不冲突的 slug 与 SKU。</p>
           </div>
           <div v-if="translationGroup.missing_locales.length > 0" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             <div
@@ -94,7 +94,7 @@
               :key="locale"
               class="flex items-center justify-between gap-2 rounded-lg border px-3 py-2"
             >
-              <span class="text-xs font-bold">{{ localeName(locale) }}</span>
+              <span class="text-[14px] font-bold">{{ localeName(locale) }}</span>
               <Button
                 v-if="canCreateTranslation"
                 size="sm"
@@ -105,17 +105,17 @@
                 <Copy v-else class="size-3.5" />
                 {{ copyingLocale === locale ? '复制中' : '复制到' }}
               </Button>
-              <span v-else class="text-[10px] text-muted-foreground">无创建权限</span>
+              <span v-else class="text-[14px] text-muted-foreground">无创建权限</span>
             </div>
           </div>
-          <div v-else class="flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-xs text-emerald-700 dark:text-emerald-300">
+          <div v-else class="flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-[14px] text-emerald-700 dark:text-emerald-300">
             <CircleCheck class="size-4" />
             当前翻译组已覆盖所有启用语言。
           </div>
         </section>
       </div>
 
-      <div v-else-if="!translationsLoading" class="rounded-lg border border-dashed px-4 py-8 text-center text-xs text-muted-foreground">
+      <div v-else-if="!translationsLoading" class="rounded-lg border border-dashed px-4 py-8 text-center text-[14px] text-muted-foreground">
         暂无翻译组数据
       </div>
     </DialogContent>

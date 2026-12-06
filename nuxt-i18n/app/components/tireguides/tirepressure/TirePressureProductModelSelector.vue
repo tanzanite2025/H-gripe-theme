@@ -277,7 +277,7 @@ onBeforeUnmount(() => {
 .tire-pressure-product-model-selector__header p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.76rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -297,7 +297,7 @@ onBeforeUnmount(() => {
 .tire-pressure-product-model-selector__search label {
   grid-column: 1 / -1;
   color: var(--tz-text-primary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -311,7 +311,7 @@ onBeforeUnmount(() => {
   color: var(--tz-text-primary);
   padding: 0.5rem 0.65rem;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 
 .tire-pressure-product-model-selector__popover {
@@ -333,7 +333,7 @@ onBeforeUnmount(() => {
 
 .tire-pressure-product-model-selector__catalog-count {
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
   white-space: nowrap;
 }
 
@@ -343,7 +343,7 @@ onBeforeUnmount(() => {
   background: var(--tz-surface-muted);
   color: var(--tz-text-secondary);
   padding: 0.7rem;
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 
@@ -362,7 +362,7 @@ onBeforeUnmount(() => {
   color: var(--tz-action-primary);
   padding: 0;
   font: inherit;
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
 }
@@ -382,23 +382,23 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   gap: 0.5rem;
   color: var(--tz-text-secondary);
-  font-size: 0.68rem;
+  font-size: 14px;
 }
 
 .tire-pressure-product-model-selector__selected strong {
-  font-size: 0.86rem;
+  font-size: 14px;
 }
 
 .tire-pressure-product-model-selector__selected > span,
 .tire-pressure-product-model-selector__selected small {
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
   line-height: 1.35;
 }
 
 .tire-pressure-product-model-selector__results-heading {
   color: var(--tz-text-secondary);
-  font-size: 0.7rem;
+  font-size: 14px;
 }
 
 .tire-pressure-product-model-selector__results {
@@ -445,14 +445,14 @@ onBeforeUnmount(() => {
 }
 
 .tire-pressure-product-model-selector__result-main strong {
-  font-size: 0.78rem;
+  font-size: 14px;
 }
 
 .tire-pressure-product-model-selector__result-main small,
 .tire-pressure-product-model-selector__result-pressure,
 .tire-pressure-product-model-selector__result-limit {
   color: var(--tz-text-secondary);
-  font-size: 0.66rem;
+  font-size: 14px;
   line-height: 1.3;
 }
 

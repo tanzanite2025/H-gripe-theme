@@ -130,7 +130,7 @@ try {
   const renderedFooterKeys = [
     'footer.subscription.label', 'footer.subscription.placeholder', 'footer.subscription.emailLabel',
     'footer.subscription.button', 'footer.securityNotice', 'footer.accessibility.navigation',
-    'footer.accessibility.paymentMethods', 'footer.accessibility.sslSecure', 'footer.accessibility.cardPayment',
+    'footer.accessibility.paymentMethods', 'footer.accessibility.sslSecure',
     ...['wheelset', 'wheelComponents', 'tire', 'spokeRepairKits', 'carbonRim'].map(key => `footer.categories.${key}`),
   ]
 
@@ -173,6 +173,7 @@ try {
     const markup = await renderToString(application)
     assert.deepEqual(renderErrors, [], `${locale}: complete footer must render successfully`)
     assert.deepEqual(missingKeys, [], `${locale}: complete footer must not use missing translation keys`)
+    assert.ok(!markup.includes('/icons/payment/default.svg'), `${locale}: footer must omit the generic card icon`)
     for (const key of [...navigationKeys, ...renderedFooterKeys]) {
       const label = i18n.global.t(key)
       assert.notEqual(label, key, `${locale}: ${key} must resolve`)

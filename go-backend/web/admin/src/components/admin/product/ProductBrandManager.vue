@@ -26,14 +26,14 @@
                 <div class="flex flex-wrap items-center gap-2">
                   <p class="font-semibold">{{ brand.name }}</p>
                   <span
-                    class="rounded-full px-2 py-0.5 text-[11px]"
+                    class="rounded-full px-2 py-0.5 text-[14px]"
                     :class="brand.is_enabled ? 'bg-emerald-500/10 text-emerald-700' : 'bg-muted text-muted-foreground'"
                   >
                     {{ brand.is_enabled ? '启用' : '停用' }}
                   </span>
                 </div>
-                <p class="mt-1 font-mono text-xs text-muted-foreground">{{ brand.slug }}</p>
-                <p v-if="brand.website_url" class="mt-1 truncate text-xs text-muted-foreground">{{ brand.website_url }}</p>
+                <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ brand.slug }}</p>
+                <p v-if="brand.website_url" class="mt-1 truncate text-[14px] text-muted-foreground">{{ brand.website_url }}</p>
                 <p v-if="brand.description" class="mt-2 line-clamp-2 text-sm text-muted-foreground">{{ brand.description }}</p>
               </div>
             </div>

@@ -22,7 +22,7 @@
 
     <section class="space-y-4">
       <div>
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">SEO Defaults</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">SEO Defaults</p>
         <h2 class="mt-1 text-sm font-black">{{ sectionTitle }}</h2>
       </div>
 

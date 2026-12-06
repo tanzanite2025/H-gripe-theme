@@ -29,7 +29,7 @@
               <p class="text-sm leading-relaxed mb-2">
                 {{ t('cookie.sections.types.essential.body') }}
               </p>
-              <p class="text-xs tz-text-muted">
+              <p class="text-[14px] tz-text-muted">
                 {{ t('cookie.sections.types.essential.status') }}
               </p>
             </div>
@@ -41,7 +41,7 @@
               <p class="text-sm leading-relaxed mb-2">
                 {{ t('cookie.sections.types.performance.body') }}
               </p>
-              <p class="text-xs tz-text-muted">
+              <p class="text-[14px] tz-text-muted">
                 {{ t('cookie.sections.types.performance.status') }}
               </p>
             </div>
@@ -53,7 +53,7 @@
               <p class="text-sm leading-relaxed mb-2">
                 {{ t('cookie.sections.types.functional.body') }}
               </p>
-              <p class="text-xs tz-text-muted">
+              <p class="text-[14px] tz-text-muted">
                 {{ t('cookie.sections.types.functional.status') }}
               </p>
             </div>
@@ -65,7 +65,7 @@
               <p class="text-sm leading-relaxed mb-2">
                 {{ t('cookie.sections.types.advertising.body') }}
               </p>
-              <p class="text-xs tz-text-muted">
+              <p class="text-[14px] tz-text-muted">
                 {{ t('cookie.sections.types.advertising.status') }}
               </p>
             </div>
@@ -109,7 +109,7 @@
         </section>
 
         <div class="pt-6 border-t tz-border-subtle">
-          <p class="text-xs tz-text-muted">{{ t('cookie.lastUpdated') }}</p>
+          <p class="text-[14px] tz-text-muted">{{ t('cookie.lastUpdated') }}</p>
         </div>
       </div>
     </div>

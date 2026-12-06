@@ -20,24 +20,24 @@
             <select v-model="selectedPublishedRouteKeys" multiple class="min-h-36 w-full rounded-md border bg-background px-3 py-2 text-sm">
               <option v-for="channel in publishedRouteChoices" :key="channel.key" :value="channel.key">{{ channel.label }}</option>
             </select>
-            <p v-if="!publishedRouteChoices.length" class="mt-2 text-xs text-muted-foreground">请先在 4PX 或燕文的服务集合发布线路，并配置对应承运商。</p>
+            <p v-if="!publishedRouteChoices.length" class="mt-2 text-[14px] text-muted-foreground">请先在 4PX 或燕文的服务集合发布线路，并配置对应承运商。</p>
           </AdminFormField>
           <AdminFormField label="配送国家" description="只读取已发布线路的国家范围。" class="md:col-span-2">
-            <div class="rounded-md border bg-muted/30 px-3 py-2 font-mono text-xs">{{ form.countries }}</div>
+            <div class="rounded-md border bg-muted/30 px-3 py-2 font-mono text-[14px]">{{ form.countries }}</div>
           </AdminFormField>
           <AdminFormField label="说明" class="md:col-span-2">
             <Textarea v-model="form.description" class="min-h-20" placeholder="线路身份、来源或渠道说明" />
           </AdminFormField>
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 md:col-span-2">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">启用聚合线路 / ENABLED</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">停用后不能被客户线路计费模板用于 Checkout 报价。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">启用聚合线路 / ENABLED</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">停用后不能被客户线路计费模板用于 Checkout 报价。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用聚合线路" />
           </div>
         </section>
 
-        <div class="rounded-lg border border-blue-500/25 bg-blue-500/5 p-3 text-xs leading-5 text-muted-foreground">
+        <div class="rounded-lg border border-blue-500/25 bg-blue-500/5 p-3 text-[14px] leading-5 text-muted-foreground">
           4PX/燕文的内部结算成本属于承运商侧数据；本页不会把它当作客户运费。客户实际支付金额只由“线路计费模板”决定。
         </div>
 

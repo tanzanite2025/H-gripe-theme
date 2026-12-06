@@ -169,7 +169,7 @@ func TestDashboardOutboxPostgreSQLAuthenticatedHTTPFailureRetryDispatchAndRecove
 	adminGroup := router.Group("/api/admin", middleware.CSRFProtection(nil, securecookie.AdminCookieNames()))
 	authenticated := adminGroup.Group("", middleware.AuthMiddleware(authService, securecookie.AdminCookieNames()), middleware.RequireBackofficeAccess())
 	registerAuthenticatedCoreRoutes(authenticated, nil, NewDashboardHandler(nil, createDashboardBusinessFollowUpReadServiceForTestDatabase(db)), nil, nil)
-	registerOperationsRoutes(authenticated, nil, nil, nil, NewOutboxReconciliationHandler(outboxService), nil, nil, nil, nil, nil, nil, nil)
+	registerOperationsRoutes(authenticated, nil, nil, nil, NewOutboxReconciliationHandler(outboxService), nil, nil, nil, nil, nil)
 	apiServer := httptest.NewServer(router)
 	t.Cleanup(apiServer.Close)
 	requestAuthenticatedBusinessFollowUp := func(method, path string, role auth.Role, includeCSRF bool) *httptest.ResponseRecorder {

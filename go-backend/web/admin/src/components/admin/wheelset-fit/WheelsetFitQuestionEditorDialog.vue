@@ -89,7 +89,7 @@
  <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
  <h3 class="text-sm font-black tracking-tight">选项</h3>
- <p class="text-[11px] font-bold text-muted-foreground">{{ form.options.length }} 个选项</p>
+ <p class="text-[14px] font-bold text-muted-foreground">{{ form.options.length }} 个选项</p>
             </div>
             <Button type="button" size="sm" variant="outline" :disabled="disabled" @click="addOption">
  <Plus class="size-3.5" />
@@ -101,8 +101,8 @@
  <section v-for="(option, index) in form.options" :key="option.client_id" class="space-y-3 py-4">
  <div class="flex flex-wrap items-center justify-between gap-3">
  <div class="flex min-w-0 items-center gap-2">
- <span class="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-[11px] font-black">{{ index + 1 }}</span>
- <span class="truncate font-mono text-xs font-black">{{ option.option_key || 'new_option'}}</span>
+ <span class="grid size-6 shrink-0 place-items-center rounded-full bg-muted text-[14px] font-black">{{ index + 1 }}</span>
+ <span class="truncate font-mono text-[14px] font-black">{{ option.option_key || 'new_option'}}</span>
                 </div>
  <div class="flex items-center gap-1">
                   <Tooltip>
@@ -134,10 +134,10 @@
 
               <div class="space-y-3">
                 <div class="rounded-lg border border-border/60 bg-muted/20 px-3 py-2">
-                  <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+                  <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
                     前台展示文案 · 当前语言
                   </p>
-                  <p class="mt-1 text-xs font-bold text-muted-foreground">
+                  <p class="mt-1 text-[14px] font-bold text-muted-foreground">
                     用户在前台看到的是下面的名称和说明；切换右上角语言后，分别维护对应语言的文字。
                   </p>
                 </div>
@@ -161,11 +161,11 @@
 
                 <details class="rounded-lg border border-dashed border-border/70 px-3 py-2">
                   <summary class="flex cursor-pointer list-none items-center justify-between gap-3 text-left [&::-webkit-details-marker]:hidden">
-                    <span class="text-xs font-black text-muted-foreground/70">系统字段 · 不展示给用户</span>
+                    <span class="text-[14px] font-black text-muted-foreground/70">系统字段 · 不展示给用户</span>
                     <ChevronRight class="size-4 shrink-0 text-muted-foreground" />
                   </summary>
                   <div class="mt-3 space-y-3">
-                    <p class="text-xs font-bold text-muted-foreground">
+                    <p class="text-[14px] font-bold text-muted-foreground">
                       这两个值用于系统识别选项、生成答案和执行商品筛选；即使前台名称按语言变化，也应保持稳定。
                     </p>
                     <div class="grid gap-3 sm:grid-cols-2">
@@ -284,7 +284,7 @@ const emit = defineEmits<{
 const activeLocale = ref(props.sourceLocale)
 let nextClientID = 1
 
-const selectClass = 'h-9 min-w-44 rounded-md border border-input bg-background px-3 text-xs font-bold outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50'
+const selectClass = 'h-9 min-w-44 rounded-md border border-input bg-background px-3 text-[14px] font-bold outline-none transition focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring/30 disabled:cursor-not-allowed disabled:opacity-50'
 
 const currentQuestionTranslation = computed(() => {
   const existing = props.form.translations.find((translation) => translation.locale === activeLocale.value)

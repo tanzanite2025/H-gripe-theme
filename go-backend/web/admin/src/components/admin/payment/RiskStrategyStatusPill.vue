@@ -1,6 +1,6 @@
 <template>
   <span
-    class="inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-wider"
+    class="inline-flex items-center rounded-full border px-2 py-0.5 text-[14px] font-black uppercase tracking-wider"
     :class="toneClass"
   >
     {{ status || '-' }}

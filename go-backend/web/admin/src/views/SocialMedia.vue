@@ -32,13 +32,13 @@
               </span>
               <div class="min-w-0">
                 <h2 class="truncate text-sm font-black">{{ platform.label }}</h2>
-                <p class="mt-1 truncate text-[10px] text-muted-foreground">{{ platform.description }}</p>
+                <p class="mt-1 truncate text-[14px] text-muted-foreground">{{ platform.description }}</p>
               </div>
             </div>
             <AdminStatusBadge :tone="platform.tone">{{ platform.status }}</AdminStatusBadge>
           </div>
           <div class="mt-4 flex items-center justify-between gap-2 border-t border-dashed pt-3">
-            <span class="text-[10px] font-bold text-muted-foreground">{{ platform.capability }}</span>
+            <span class="text-[14px] font-bold text-muted-foreground">{{ platform.capability }}</span>
             <Button size="sm" variant="outline" @click="openPlatform(platform.routeName)">
               查看
             </Button>
@@ -49,9 +49,9 @@
       <section class="border-y bg-muted/10 px-1 py-5">
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Social Workspace</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Social Workspace</p>
             <h2 class="mt-1 text-sm font-black">社交账号与内容发布工作区</h2>
-            <p class="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
+            <p class="mt-1 max-w-3xl text-[14px] leading-5 text-muted-foreground">
               公开链接、平台账号连接和发布任务分开管理。后续绑定 YouTube 后，可以从媒体库选择视频，再在对应平台 TAB 中完成发布。
             </p>
           </div>
@@ -63,25 +63,25 @@
 
         <div class="mt-5 grid gap-3 md:grid-cols-3">
           <div class="rounded-xl border bg-background/70 p-3">
-            <div class="flex items-center gap-2 text-xs font-black">
+            <div class="flex items-center gap-2 text-[14px] font-black">
               <Link2 class="size-4 text-sky-600" />
               前台展示
             </div>
-            <p class="mt-2 text-xs leading-5 text-muted-foreground">保存官网页脚、联系页和二维码使用的官方账号链接。</p>
+            <p class="mt-2 text-[14px] leading-5 text-muted-foreground">保存官网页脚、联系页和二维码使用的官方账号链接。</p>
           </div>
           <div class="rounded-xl border bg-background/70 p-3">
-            <div class="flex items-center gap-2 text-xs font-black">
+            <div class="flex items-center gap-2 text-[14px] font-black">
               <ShieldCheck class="size-4 text-emerald-600" />
               账号连接
             </div>
-            <p class="mt-2 text-xs leading-5 text-muted-foreground">账号、频道、权限范围和加密 Token 独立保存。</p>
+            <p class="mt-2 text-[14px] leading-5 text-muted-foreground">账号、频道、权限范围和加密 Token 独立保存。</p>
           </div>
           <div class="rounded-xl border bg-background/70 p-3">
-            <div class="flex items-center gap-2 text-xs font-black">
+            <div class="flex items-center gap-2 text-[14px] font-black">
               <Send class="size-4 text-emerald-600" />
               内容发布
             </div>
-            <p class="mt-2 text-xs leading-5 text-muted-foreground">发布任务、定时任务和平台返回结果统一进入发布记录。</p>
+            <p class="mt-2 text-[14px] leading-5 text-muted-foreground">发布任务、定时任务和平台返回结果统一进入发布记录。</p>
           </div>
         </div>
       </section>
@@ -90,14 +90,14 @@
     <template v-else-if="activeTab === 'profiles'">
       <section class="border-y bg-background px-1 py-5">
         <div class="max-w-3xl">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Storefront Profiles</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Storefront Profiles</p>
           <h2 class="mt-1 text-sm font-black">前台展示链接</h2>
-          <p class="mt-1 text-xs leading-5 text-muted-foreground">
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
             这里保留原系统设置中的公开账号配置。它只负责展示，不代表已经绑定了可发布内容的平台账号。
           </p>
         </div>
 
-        <div v-if="loading" class="flex min-h-48 items-center justify-center text-xs font-bold text-muted-foreground">
+        <div v-if="loading" class="flex min-h-48 items-center justify-center text-[14px] font-bold text-muted-foreground">
           正在加载社交媒体链接
         </div>
         <div v-else class="mt-5 grid gap-4 md:grid-cols-2">
@@ -112,7 +112,7 @@
           <Link2 class="mt-0.5 size-4 shrink-0 text-sky-600" />
           <div>
             <h2 class="text-sm font-black">数据边界</h2>
-            <p class="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
+            <p class="mt-1 max-w-3xl text-[14px] leading-5 text-muted-foreground">
               这些 URL 写入 `settings.social`，只用于前台展示。YouTube 等平台的 OAuth 账号、频道和发布凭据不会写入这里。
             </p>
           </div>
@@ -127,7 +127,7 @@
             <Send class="size-5 text-muted-foreground" />
           </span>
           <h2 class="mt-4 text-sm font-black">还没有发布任务</h2>
-          <p class="mt-2 max-w-md text-xs leading-5 text-muted-foreground">
+          <p class="mt-2 max-w-md text-[14px] leading-5 text-muted-foreground">
             绑定平台账号并从媒体库选择视频后，发布任务、计划发布时间、平台返回链接和失败原因会显示在这里。
           </p>
         </div>
@@ -136,18 +136,18 @@
       <section class="grid gap-3 md:grid-cols-3">
         <div class="rounded-xl border border-dashed bg-background p-4">
           <Clock3 class="size-4 text-amber-600" />
-          <h3 class="mt-3 text-xs font-black">定时发布</h3>
-          <p class="mt-1 text-xs leading-5 text-muted-foreground">为不同平台使用各自的发布时间和发布策略。</p>
+          <h3 class="mt-3 text-[14px] font-black">定时发布</h3>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">为不同平台使用各自的发布时间和发布策略。</p>
         </div>
         <div class="rounded-xl border border-dashed bg-background p-4">
           <ShieldCheck class="size-4 text-emerald-600" />
-          <h3 class="mt-3 text-xs font-black">状态追踪</h3>
-          <p class="mt-1 text-xs leading-5 text-muted-foreground">记录平台任务 ID、发布链接、失败原因和重试次数。</p>
+          <h3 class="mt-3 text-[14px] font-black">状态追踪</h3>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">记录平台任务 ID、发布链接、失败原因和重试次数。</p>
         </div>
         <div class="rounded-xl border border-dashed bg-background p-4">
           <Link2 class="size-4 text-sky-600" />
-          <h3 class="mt-3 text-xs font-black">资源关联</h3>
-          <p class="mt-1 text-xs leading-5 text-muted-foreground">每条发布记录都关联媒体库资源和实际使用的账号。</p>
+          <h3 class="mt-3 text-[14px] font-black">资源关联</h3>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">每条发布记录都关联媒体库资源和实际使用的账号。</p>
         </div>
       </section>
     </template>
@@ -160,9 +160,9 @@
               <component :is="currentPlatform.icon" class="size-5" />
             </span>
             <div class="min-w-0">
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Platform Connection</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Platform Connection</p>
               <h2 class="mt-1 text-sm font-black">{{ currentPlatform.label }} 账号连接</h2>
-              <p class="mt-1 max-w-2xl text-xs leading-5 text-muted-foreground">{{ currentPlatform.description }}</p>
+              <p class="mt-1 max-w-2xl text-[14px] leading-5 text-muted-foreground">{{ currentPlatform.description }}</p>
             </div>
           </div>
           <AdminStatusBadge :tone="connectionTone(currentConnection)">{{ connectionStatusLabel(currentConnection) }}</AdminStatusBadge>
@@ -170,47 +170,47 @@
 
         <div class="mt-5 grid gap-3 md:grid-cols-3">
           <div class="rounded-xl border bg-muted/20 p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">账号状态</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">账号状态</p>
             <p class="mt-2 truncate text-sm font-black">{{ currentConnection.connected ? currentConnection.provider_account_name : '尚未绑定' }}</p>
-            <p class="mt-1 break-words text-xs leading-5 text-muted-foreground">
+            <p class="mt-1 break-words text-[14px] leading-5 text-muted-foreground">
               {{ currentConnection.connected ? (currentConnection.provider_account_email || currentConnection.provider_account_url || '账号已授权') : currentConnection.configured ? '点击授权按钮绑定官方账号。' : '后台尚未配置该平台 OAuth 应用。' }}
             </p>
           </div>
           <div class="rounded-xl border bg-muted/20 p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">发布能力</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">发布能力</p>
             <p class="mt-2 text-sm font-black">{{ currentPlatform.capability }}</p>
-            <p class="mt-1 text-xs leading-5 text-muted-foreground">平台发布参数会在绑定账号后按平台单独配置。</p>
+            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">平台发布参数会在绑定账号后按平台单独配置。</p>
           </div>
           <div class="rounded-xl border bg-muted/20 p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">安全边界</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">安全边界</p>
             <p class="mt-2 text-sm font-black">独立凭据存储</p>
-            <p class="mt-1 text-xs leading-5 text-muted-foreground">不会复用公开链接配置，也不会把 Token 写进通用 settings 字段。</p>
+            <p class="mt-1 text-[14px] leading-5 text-muted-foreground">不会复用公开链接配置，也不会把 Token 写进通用 settings 字段。</p>
           </div>
         </div>
 
         <div v-if="activeTab === 'meta' && currentConnection.connected" class="mt-4 grid gap-3 md:grid-cols-2">
           <div class="rounded-xl border bg-muted/20 p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Facebook Page</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Facebook Page</p>
             <template v-if="metaResources.pages?.length">
               <a v-for="page in metaResources.pages" :key="page.id" :href="page.url" target="_blank" rel="noreferrer" class="mt-2 block text-sm font-black text-sky-700 hover:underline">
                 {{ page.name || page.id }}
               </a>
             </template>
-            <p v-else class="mt-2 text-xs text-muted-foreground">未发现可管理的 Facebook Page。</p>
+            <p v-else class="mt-2 text-[14px] text-muted-foreground">未发现可管理的 Facebook Page。</p>
           </div>
           <div class="rounded-xl border bg-muted/20 p-4">
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Instagram</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Instagram</p>
             <template v-if="metaResources.instagram_accounts?.length">
               <a v-for="account in metaResources.instagram_accounts" :key="account.id" :href="account.url" target="_blank" rel="noreferrer" class="mt-2 block text-sm font-black text-pink-700 hover:underline">
                 {{ account.username ? `@${account.username}` : account.name || account.id }}
               </a>
             </template>
-            <p v-else class="mt-2 text-xs text-muted-foreground">未发现已关联的 Instagram Professional Account。</p>
+            <p v-else class="mt-2 text-[14px] text-muted-foreground">未发现已关联的 Instagram Professional Account。</p>
           </div>
         </div>
 
         <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-dashed pt-4">
-          <p class="text-xs text-muted-foreground">
+          <p class="text-[14px] text-muted-foreground">
             {{ currentConnection.connected ? `已连接 ${currentConnection.provider_account_name || currentPlatform.label}` : currentConnection.configured ? '授权后会回到当前后台页面。' : '请先在后端配置该平台 OAuth 应用。' }}
           </p>
           <div class="flex items-center gap-2">

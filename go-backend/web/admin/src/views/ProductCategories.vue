@@ -49,7 +49,7 @@
           加载中...
         </div>
         <div v-else>
-          <div class="product-category-tree-header hidden border-b bg-muted/30 px-4 py-2 text-xs font-medium text-muted-foreground xl:grid">
+          <div class="product-category-tree-header hidden border-b bg-muted/30 px-4 py-2 text-[14px] font-medium text-muted-foreground xl:grid">
             <div>名称</div>
             <div>分类图片</div>
             <div>Slug</div>

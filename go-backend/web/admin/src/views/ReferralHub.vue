@@ -18,10 +18,10 @@
 
     <Tabs v-model="activeTab" class="min-h-0 gap-3">
       <TabsList class="h-11 w-full justify-start rounded-2xl bg-muted/50 p-1.5">
-        <TabsTrigger value="ledger" class="max-w-48 gap-2 px-4 text-xs font-black normal-case tracking-normal">
+        <TabsTrigger value="ledger" class="max-w-48 gap-2 px-4 text-[14px] font-black normal-case tracking-normal">
           <ClipboardList class="size-3.5" /> 台账与风控审计
         </TabsTrigger>
-        <TabsTrigger value="config" class="max-w-48 gap-2 px-4 text-xs font-black normal-case tracking-normal">
+        <TabsTrigger value="config" class="max-w-48 gap-2 px-4 text-[14px] font-black normal-case tracking-normal">
           <SlidersHorizontal class="size-3.5" /> 规则配置
         </TabsTrigger>
       </TabsList>
@@ -32,22 +32,22 @@
     <AdminFilterPanel>
       <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(220px,1fr)_160px_160px_160px_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">搜索</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">搜索</span>
           <Input v-model="filters.keyword" class="h-9" placeholder="邀请码、邮箱或订单号" />
         </label>
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">状态</span>
           <select v-model="filters.status" class="h-9 w-full rounded-md border border-input bg-background px-3 text-sm">
             <option value="">全部</option>
             <option v-for="option in statusOptions" :key="option.value" :value="option.value">{{ option.label }}</option>
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">开始日期（UTC）</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">开始日期（UTC）</span>
           <Input v-model="filters.from" type="date" :max="filters.to || undefined" class="h-9" />
         </label>
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">结束日期（UTC）</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">结束日期（UTC）</span>
           <Input v-model="filters.to" type="date" :min="filters.from || undefined" class="h-9" />
         </label>
         <div class="flex items-end gap-2">
@@ -63,7 +63,7 @@
       <div v-else-if="items.length === 0" class="p-10 text-center text-sm text-muted-foreground">暂无推荐记录</div>
       <div v-else class="overflow-x-auto">
         <table class="w-full min-w-[900px] text-sm">
-          <thead class="border-b border-border/70 bg-muted/30 text-left text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">
+          <thead class="border-b border-border/70 bg-muted/30 text-left text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">
             <tr>
               <th class="px-4 py-3">邀请码</th>
               <th class="px-4 py-3">推荐关系</th>
@@ -79,15 +79,15 @@
               <td class="px-4 py-3 font-mono font-bold">{{ item.referral_code }}</td>
               <td class="px-4 py-3">
                 <div class="font-medium">{{ item.referrer?.name || '—' }} → {{ item.referee?.name || '—' }}</div>
-                <div class="mt-1 text-xs text-muted-foreground">{{ item.referee?.email_masked || item.referrer?.email_masked || '' }}</div>
+                <div class="mt-1 text-[14px] text-muted-foreground">{{ item.referee?.email_masked || item.referrer?.email_masked || '' }}</div>
               </td>
               <td class="px-4 py-3">
                 <div class="font-medium">{{ item.order?.order_number || '等待首单' }}</div>
-                <div v-if="item.order" class="mt-1 text-xs text-muted-foreground">{{ formatMoney(item.order.amount_minor, item.order.currency) }}</div>
+                <div v-if="item.order" class="mt-1 text-[14px] text-muted-foreground">{{ formatMoney(item.order.amount_minor, item.order.currency) }}</div>
               </td>
               <td class="px-4 py-3">
-                <span :class="['inline-flex rounded-full px-2 py-0.5 text-[10px] font-black uppercase', statusClass(item.status)]">{{ statusLabel(item.status) }}</span>
-                <div v-if="item.vesting_until" class="mt-1 text-xs text-muted-foreground">
+                <span :class="['inline-flex rounded-full px-2 py-0.5 text-[14px] font-black uppercase', statusClass(item.status)]">{{ statusLabel(item.status) }}</span>
+                <div v-if="item.vesting_until" class="mt-1 text-[14px] text-muted-foreground">
                   {{ item.days_remaining > 0 ? `剩余 ${item.days_remaining} 天` : '已到期候选' }}
                 </div>
               </td>
@@ -105,7 +105,7 @@
           </tbody>
         </table>
       </div>
-      <div class="flex items-center justify-between border-t border-border/70 px-4 py-3 text-xs text-muted-foreground">
+      <div class="flex items-center justify-between border-t border-border/70 px-4 py-3 text-[14px] text-muted-foreground">
         <span>共 {{ pagination.total }} 条</span>
         <div class="flex items-center gap-2">
           <Button variant="outline" size="sm" :disabled="pagination.page <= 1 || loading" @click="updatePage(pagination.page - 1)">上一页</Button>
@@ -120,11 +120,11 @@
         <section class="space-y-5 rounded-2xl border border-dashed border-border/80 bg-card p-5">
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">Referral Incentive Policy</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">Referral Incentive Policy</p>
               <h2 class="mt-1 text-base font-black tracking-tight">推荐返利经济模型与全局规则</h2>
-              <p class="mt-1 text-xs leading-relaxed text-muted-foreground">发布会生成不可变的新版本。被推荐人积分在注册绑定时进入统一积分余额；推荐人订单奖励仍按订单履约规则结算。</p>
+              <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">发布会生成不可变的新版本。被推荐人积分在注册绑定时进入统一积分余额；推荐人订单奖励仍按订单履约规则结算。</p>
             </div>
-            <div class="rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-xs text-muted-foreground">
+            <div class="rounded-full border border-border/70 bg-muted/40 px-3 py-1 text-[14px] text-muted-foreground">
               当前版本 <span class="font-mono font-black text-foreground">v{{ config.version || '—' }}</span>
             </div>
           </div>
@@ -136,22 +136,22 @@
                 <Switch v-model:checked="config.enabled" :disabled="!canEdit || configSaving" aria-label="启用推荐返利系统" />
                 启用推荐返利系统
               </label>
-              <label class="space-y-1 text-xs font-bold"><span>首单最低实付（分）</span><Input v-model.number="config.min_order_amount_minor" type="number" min="0" :disabled="!canEdit || configSaving" /></label>
-              <label class="space-y-1 text-xs font-bold"><span>单用户月度上限</span><Input v-model.number="config.monthly_cap_per_referrer" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
+              <label class="space-y-1 text-[14px] font-bold"><span>首单最低实付（分）</span><Input v-model.number="config.min_order_amount_minor" type="number" min="0" :disabled="!canEdit || configSaving" /></label>
+              <label class="space-y-1 text-[14px] font-bold"><span>单用户月度上限</span><Input v-model.number="config.monthly_cap_per_referrer" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
             </div>
             <div class="grid gap-4 rounded-xl border border-border/70 p-4 md:grid-cols-2">
-              <label class="space-y-1 text-xs font-bold"><span>推荐人奖励积分</span><Input v-model.number="config.referrer_reward_points" type="number" min="0" :disabled="!canEdit || configSaving" /></label>
-              <label class="space-y-1 text-xs font-bold"><span>被推荐人注册积分</span><Input v-model.number="config.referee_benefit_value" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
-              <p class="text-xs leading-relaxed text-muted-foreground md:col-span-2">推荐积分直接进入统一积分余额，消费时与账户内其他积分使用同一套规则。</p>
+              <label class="space-y-1 text-[14px] font-bold"><span>推荐人奖励积分</span><Input v-model.number="config.referrer_reward_points" type="number" min="0" :disabled="!canEdit || configSaving" /></label>
+              <label class="space-y-1 text-[14px] font-bold"><span>被推荐人注册积分</span><Input v-model.number="config.referee_benefit_value" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
+              <p class="text-[14px] leading-relaxed text-muted-foreground md:col-span-2">推荐积分直接进入统一积分余额，消费时与账户内其他积分使用同一套规则。</p>
             </div>
             <div class="grid gap-4 rounded-xl border border-border/70 p-4 md:grid-cols-2 lg:grid-cols-4">
-              <label class="space-y-1 text-xs font-bold"><span>妥投后冷静期（天）</span><Input v-model.number="config.vesting_period_days" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
-              <label class="space-y-1 text-xs font-bold"><span>未妥投兜底（天）</span><Input v-model.number="config.undelivered_fallback_days" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
-              <label class="space-y-1 text-xs font-bold"><span>归因 Cookie（天）</span><Input v-model.number="config.attribution_ttl_days" type="number" min="1" max="90" :disabled="!canEdit || configSaving" /></label>
-              <label class="space-y-1 text-xs font-bold"><span>反作弊模式</span><select v-model="config.anti_fraud_mode" :disabled="!canEdit || configSaving" class="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"><option value="monitor">影子监控</option><option value="strict">严格阻断</option></select></label>
+              <label class="space-y-1 text-[14px] font-bold"><span>妥投后冷静期（天）</span><Input v-model.number="config.vesting_period_days" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
+              <label class="space-y-1 text-[14px] font-bold"><span>未妥投兜底（天）</span><Input v-model.number="config.undelivered_fallback_days" type="number" min="1" :disabled="!canEdit || configSaving" /></label>
+              <label class="space-y-1 text-[14px] font-bold"><span>归因 Cookie（天）</span><Input v-model.number="config.attribution_ttl_days" type="number" min="1" max="90" :disabled="!canEdit || configSaving" /></label>
+              <label class="space-y-1 text-[14px] font-bold"><span>反作弊模式</span><select v-model="config.anti_fraud_mode" :disabled="!canEdit || configSaving" class="h-9 w-full rounded-md border border-input bg-background px-3 text-sm"><option value="monitor">影子监控</option><option value="strict">严格阻断</option></select></label>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-3 border-t border-border/70 pt-4">
-              <p class="text-xs text-muted-foreground">发布时会校验当前版本 v{{ config.version }}，避免覆盖其他管理员刚发布的规则。</p>
+              <p class="text-[14px] text-muted-foreground">发布时会校验当前版本 v{{ config.version }}，避免覆盖其他管理员刚发布的规则。</p>
               <Button type="submit" :disabled="!canEdit || configSaving || !config.version" class="rounded-full">
                 <LoaderCircle v-if="configSaving" class="size-3.5 animate-spin" /><Save v-else class="size-3.5" />
                 {{ configSaving ? '发布中' : '保存并发布新版本' }}
@@ -167,11 +167,11 @@
         <DialogHeader><DialogTitle>推荐记录详情</DialogTitle><DialogDescription v-if="detail">记录 #{{ detail.item.id }} · {{ detail.item.referral_code }}</DialogDescription></DialogHeader>
         <div v-if="detailLoading" class="py-8 text-center text-sm text-muted-foreground">正在加载详情...</div>
         <div v-else-if="detail" class="space-y-4">
-          <div class="grid gap-3 rounded-xl border border-border/70 p-4 text-sm md:grid-cols-3"><div><span class="text-xs text-muted-foreground">状态</span><p class="mt-1 font-bold">{{ statusLabel(detail.item.status) }}</p></div><div><span class="text-xs text-muted-foreground">推荐人</span><p class="mt-1 font-bold">{{ detail.item.referrer?.name || '—' }}</p></div><div><span class="text-xs text-muted-foreground">被推荐人</span><p class="mt-1 font-bold">{{ detail.item.referee?.name || '—' }}</p></div></div>
-          <div><h3 class="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground/70">风控信号与证据维度</h3><div v-if="detail.item.risk_flags?.length" class="space-y-2"> <div v-for="(flag, index) in detail.item.risk_flags" :key="index" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800"><div>{{ flag.type || 'risk_signal' }} · {{ flag.level || 'unknown' }}<span v-if="flag.source" class="ml-2 text-xs opacity-70">{{ flag.source }}</span></div><div v-if="flag.dimensions?.length" class="mt-1 text-xs text-rose-700">命中维度：{{ flag.dimensions.join('、') }}</div></div></div><p v-else class="text-sm text-emerald-700">未发现风控标记</p><p class="mt-2 text-[11px] text-muted-foreground">敏感原始值仅保留哈希；此处展示命中的证据维度，不暴露地址、手机号、设备或支付凭据。</p></div>
-          <div><h3 class="mb-2 text-xs font-black uppercase tracking-widest text-muted-foreground/70">状态迁移审计</h3><div v-if="detail.transitions.length" class="divide-y rounded-lg border border-border/70"> <div v-for="transition in detail.transitions" :key="transition.id" class="grid gap-1 px-3 py-2 text-xs md:grid-cols-[140px_1fr]"> <span class="font-mono text-muted-foreground">{{ formatDate(transition.created_at) }}</span><span><b>{{ transition.from_status }} → {{ transition.to_status }}</b> · {{ transition.trigger }}<span v-if="transition.reason" class="ml-1 text-muted-foreground">{{ transition.reason }}</span></span></div></div><p v-else class="text-sm text-muted-foreground">暂无迁移记录</p></div>
+          <div class="grid gap-3 rounded-xl border border-border/70 p-4 text-sm md:grid-cols-3"><div><span class="text-[14px] text-muted-foreground">状态</span><p class="mt-1 font-bold">{{ statusLabel(detail.item.status) }}</p></div><div><span class="text-[14px] text-muted-foreground">推荐人</span><p class="mt-1 font-bold">{{ detail.item.referrer?.name || '—' }}</p></div><div><span class="text-[14px] text-muted-foreground">被推荐人</span><p class="mt-1 font-bold">{{ detail.item.referee?.name || '—' }}</p></div></div>
+          <div><h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">风控信号与证据维度</h3><div v-if="detail.item.risk_flags?.length" class="space-y-2"> <div v-for="(flag, index) in detail.item.risk_flags" :key="index" class="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm text-rose-800"><div>{{ flag.type || 'risk_signal' }} · {{ flag.level || 'unknown' }}<span v-if="flag.source" class="ml-2 text-[14px] opacity-70">{{ flag.source }}</span></div><div v-if="flag.dimensions?.length" class="mt-1 text-[14px] text-rose-700">命中维度：{{ flag.dimensions.join('、') }}</div></div></div><p v-else class="text-sm text-emerald-700">未发现风控标记</p><p class="mt-2 text-[14px] text-muted-foreground">敏感原始值仅保留哈希；此处展示命中的证据维度，不暴露地址、手机号、设备或支付凭据。</p></div>
+          <div><h3 class="mb-2 text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">状态迁移审计</h3><div v-if="detail.transitions.length" class="divide-y rounded-lg border border-border/70"> <div v-for="transition in detail.transitions" :key="transition.id" class="grid gap-1 px-3 py-2 text-[14px] md:grid-cols-[140px_1fr]"> <span class="font-mono text-muted-foreground">{{ formatDate(transition.created_at) }}</span><span><b>{{ transition.from_status }} → {{ transition.to_status }}</b> · {{ transition.trigger }}<span v-if="transition.reason" class="ml-1 text-muted-foreground">{{ transition.reason }}</span></span></div></div><p v-else class="text-sm text-muted-foreground">暂无迁移记录</p></div>
           <div v-if="canEdit && ['vesting', 'pending', 'ordered'].includes(detail.item.status)" class="space-y-3 border-t border-border/70 pt-4">
-            <label class="block space-y-1 text-xs font-bold"><span>操作原因（必填）</span><Textarea v-model="actionReason" rows="2" placeholder="填写可审计的业务原因" /></label>
+            <label class="block space-y-1 text-[14px] font-bold"><span>操作原因（必填）</span><Textarea v-model="actionReason" rows="2" placeholder="填写可审计的业务原因" /></label>
             <div class="flex flex-wrap justify-end gap-2">
               <Button v-if="detail.item.status === 'vesting'" variant="outline" class="rounded-full" :disabled="actionLoading" @click="requestAction('settle')"><Unlock class="size-3.5" /> 提前结算</Button>
               <Button variant="destructive" class="rounded-full" :disabled="actionLoading" @click="requestAction('revoke')"><Ban class="size-3.5" /> 风控作废</Button>

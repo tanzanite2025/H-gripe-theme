@@ -11,7 +11,7 @@ import (
 
 func createCarbonRimProductServiceTestInput(t *testing.T, db *gorm.DB) ProductCreateInput {
 	t.Helper()
-	root := seedProductCategoryForProductServiceTest(t, db, "Wheel Components", SystemProductCategoryWheelComponentsSlug, nil)
+	root := seedProductCategoryForProductServiceTest(t, db, "Flagship Products", SystemProductCategoryWheelsetSlug, nil)
 	category := seedProductCategoryForProductServiceTest(t, db, "Carbon Rim", SystemProductCategoryCarbonRimSlug, &root.ID)
 	kind := product.ProductTypeCarbonRim
 	tubeless := true
@@ -150,7 +150,25 @@ func TestDedicatedCarbonRimTranslationUsesSourceEngineeringFactsAndMasterInvento
 	require.Equal(t, product.ProductTypeCarbonRim, translated.ProductType)
 	require.Equal(t, source.CarbonRimSpecification, translated.CarbonRimSpecification)
 	require.Equal(t, source.ProductCategoryID, translated.ProductCategoryID)
-	for _, categorySlug := range []string{SystemProductCategoryCarbonRimSlug, SystemProductCategoryWheelComponentsSlug} {
+	require.NotNil(t, source.ProductCategoryID)
+	var productCategories []product.ProductCategory
+	require.NoError(t, db.Find(&productCategories).Error)
+	categoriesByID := make(map[uint]product.ProductCategory, len(productCategories))
+	for _, category := range productCategories {
+		categoriesByID[category.ID] = category
+	}
+	currentCategory, categoryFound := categoriesByID[*source.ProductCategoryID]
+	require.True(t, categoryFound)
+	categorySlugs := []string{currentCategory.Slug}
+	for range ProductCategoryMaxDepth {
+		if currentCategory.ParentID == nil {
+			break
+		}
+		currentCategory, categoryFound = categoriesByID[*currentCategory.ParentID]
+		require.True(t, categoryFound)
+		categorySlugs = append(categorySlugs, currentCategory.Slug)
+	}
+	for _, categorySlug := range categorySlugs {
 		listed, total, searchErr := svc.SearchPublic(ProductSearchInput{Locale: "fr", CategorySlug: categorySlug, Page: 1, PageSize: 20})
 		require.NoError(t, searchErr)
 		require.EqualValues(t, 1, total)

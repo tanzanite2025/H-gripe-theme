@@ -21,9 +21,9 @@
                 :ref="(element) => setStorefrontLanguageTabTriggerElement(language.value, element)"
                 :value="language.value"
                 :disabled="disabled || loading"
-                class="h-8 flex-none gap-1.5 px-3.5 text-xs font-bold normal-case tracking-normal"
+                class="h-8 flex-none gap-1.5 px-3.5 text-[14px] font-bold normal-case tracking-normal"
               >
-                <span class="font-mono text-[11px] opacity-60">{{ formatStorefrontLanguageTabNumber(index) }}</span>
+                <span class="font-mono text-[14px] opacity-60">{{ formatStorefrontLanguageTabNumber(index) }}</span>
                 <span>{{ language.label }}</span>
               </TabsTrigger>
             </TabsList>
@@ -53,7 +53,7 @@
               :disabled="disabled || loading"
               @select="selectStorefrontLanguage(language.value)"
             >
-              <span class="w-5 shrink-0 text-center font-mono text-[10px] text-muted-foreground">
+              <span class="w-5 shrink-0 text-center font-mono text-[14px] text-muted-foreground">
                 {{ formatStorefrontLanguageTabNumber(index) }}
               </span>
               <span class="min-w-0 flex-1 truncate">{{ language.label }}</span>

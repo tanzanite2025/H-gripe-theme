@@ -3,13 +3,13 @@
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <h3 class="text-sm font-semibold text-foreground">适配轮组型号</h3>
-        <p class="mt-1 text-xs leading-5 text-muted-foreground">从已核验的轮组型号目录中多选。选中的型号会直接成为前台买家下单时的型号选项。</p>
+        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">从已核验的轮组型号目录中多选。选中的型号会直接成为前台买家下单时的型号选项。</p>
       </div>
-      <span class="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">已选 {{ selectedKeys.length }}</span>
+      <span class="rounded-full bg-primary/10 px-2.5 py-1 text-[14px] font-semibold text-primary">已选 {{ selectedKeys.length }}</span>
     </div>
 
-    <div v-if="loading" class="rounded-lg border border-dashed px-3 py-5 text-center text-xs text-muted-foreground">正在读取轮组型号目录…</div>
-    <div v-else-if="error" class="flex items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-3 text-xs text-destructive">
+    <div v-if="loading" class="rounded-lg border border-dashed px-3 py-5 text-center text-[14px] text-muted-foreground">正在读取轮组型号目录…</div>
+    <div v-else-if="error" class="flex items-center justify-between gap-3 rounded-lg border border-destructive/30 bg-destructive/5 px-3 py-3 text-[14px] text-destructive">
       <span>{{ error }}</span>
       <Button type="button" variant="outline" size="sm" @click="emit('retry')">重试</Button>
     </div>
@@ -29,11 +29,11 @@
             @change="toggleSpokeRepairKitWheelsetModelSelection(model)"
           >
           <span class="min-w-0">
-            <span class="block truncate text-xs font-semibold text-foreground">{{ model.brandName }} / {{ model.model }}</span>
-            <span class="mt-0.5 block truncate font-mono text-[10px] text-muted-foreground">{{ model.slug }}{{ model.lifecycleStatus === 'legacy' ? ' · 旧型号' : '' }}</span>
+            <span class="block truncate text-[14px] font-semibold text-foreground">{{ model.brandName }} / {{ model.model }}</span>
+            <span class="mt-0.5 block truncate font-mono text-[14px] text-muted-foreground">{{ model.slug }}{{ model.lifecycleStatus === 'legacy' ? ' · 旧型号' : '' }}</span>
           </span>
         </label>
-        <p v-if="filteredModels.length === 0" class="col-span-full py-5 text-center text-xs text-muted-foreground">没有匹配的轮组型号。</p>
+        <p v-if="filteredModels.length === 0" class="col-span-full py-5 text-center text-[14px] text-muted-foreground">没有匹配的轮组型号。</p>
       </div>
     </template>
   </div>

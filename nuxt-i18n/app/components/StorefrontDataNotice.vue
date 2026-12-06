@@ -114,7 +114,7 @@ const iconName = computed(() => {
 
 .storefront-data-notice__title {
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 750;
   line-height: 1.3;
 }
@@ -122,7 +122,7 @@ const iconName = computed(() => {
 .storefront-data-notice__description {
   margin-top: 0.2rem;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -144,7 +144,7 @@ const iconName = computed(() => {
   border-radius: 999px;
   background: var(--tz-surface-muted);
   color: var(--tz-text-primary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 750;
   line-height: 1.2;
   text-decoration: none;

@@ -13,7 +13,7 @@
     </div>
     <AdminFormField label="本 SKU 适用骑行用途" required>
       <fieldset :disabled="locked" class="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
-        <label v-for="choice in productRidingUseFormChoices" :key="choice.value" class="flex items-center gap-2 rounded border px-2 py-2 text-xs">
+        <label v-for="choice in productRidingUseFormChoices" :key="choice.value" class="flex items-center gap-2 rounded border px-2 py-2 text-[14px]">
           <input v-model="specification.riding_uses" type="checkbox" :value="choice.value" class="size-4 accent-primary" />{{ choice.label }}
         </label>
       </fieldset>

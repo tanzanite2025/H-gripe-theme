@@ -16,12 +16,12 @@
         <TableEmpty v-if="galleries.length === 0" :colspan="7">
           <div class="flex flex-col items-center text-muted-foreground">
             <Images class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无图库</span>
+            <span class="text-[14px]">暂无图库</span>
           </div>
         </TableEmpty>
 
         <TableRow v-for="gallery in galleries" :key="gallery.id">
-          <TableCell class="font-mono text-xs text-muted-foreground">{{ gallery.id }}</TableCell>
+          <TableCell class="font-mono text-[14px] text-muted-foreground">{{ gallery.id }}</TableCell>
           <TableCell>
             <button
               v-if="galleryCover(gallery)"
@@ -38,15 +38,15 @@
           </TableCell>
           <TableCell>
             <button type="button" class="block max-w-72 text-left" @click="emit('view-images', gallery)">
-              <span class="block truncate font-bold text-xs hover:text-primary">{{ galleryTitle(gallery) }}</span>
- <span class="mt-1 block truncate font-mono text-xs text-muted-foreground">{{ gallery.slug || '-'}}</span>
+              <span class="block truncate font-bold text-[14px] hover:text-primary">{{ galleryTitle(gallery) }}</span>
+ <span class="mt-1 block truncate font-mono text-[14px] text-muted-foreground">{{ gallery.slug || '-'}}</span>
             </button>
           </TableCell>
           <TableCell class="max-w-80">
  <p class="line-clamp-2 text-muted-foreground">{{ gallery.description || '-'}}</p>
           </TableCell>
           <TableCell class="text-right tabular-nums">{{ galleryImageCount(gallery) }}</TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(gallery.created_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(gallery.created_at) }}</TableCell>
           <TableCell class="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger as-child>

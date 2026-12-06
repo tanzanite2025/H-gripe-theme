@@ -1,5 +1,6 @@
 {
   "label": "Outils",
+  "overviewLabel": "Vue d’ensemble des outils",
   "eyebrow": "Choix des composants vélo",
   "description": "Recherchez, filtrez et comparez les caractéristiques des composants. Chaque outil comprend les explications nécessaires pour comprendre ses résultats.",
   "openTool": "Ouvrir l’outil",

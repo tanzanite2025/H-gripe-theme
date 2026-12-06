@@ -155,6 +155,10 @@ func (b *dependencyServicesBuilder) build() error {
 	opsDomainDiffService := service.NewOpsDomainDiffService(b.repos.OpsDomainBinding)
 	opsDomainPreviewService := service.NewOpsDomainPreviewService(b.repos.OpsDomainBinding)
 	opsConnectorService := service.NewOpsConnectorService(b.repos.OpsConnector)
+	opsGitHubRepositoryBindingService := service.NewGitHubRepositoryBindingStatusService(
+		b.repos.OpsGitHubRepositoryBinding,
+		opsConnectorService,
+	)
 	opsNetworkSummaryService := service.NewOpsNetworkSummaryService(
 		b.repos.OpsNetworkRule,
 		b.repos.OpsVPSBinding,
@@ -180,27 +184,7 @@ func (b *dependencyServicesBuilder) build() error {
 		opsDomainSyncService,
 		b.cfg.Server.BaseURL,
 	)
-	opsDeploymentPreflightService := service.NewOpsDeploymentPreflightService(
-		b.repos.OpsProjectBinding,
-		b.repos.OpsVPSBinding,
-		b.repos.OpsConnector,
-		b.repos.OpsDomainBinding,
-	)
-	opsDeploymentHealthCheckService := service.NewOpsDeploymentHealthCheckService(b.repos.OpsDomainBinding)
 	opsCloudflareCachePurgeService := service.NewOpsCloudflareCachePurgeService(b.repos.OpsDomainBinding, opsConnectorService)
-	opsDeploymentWorkflowService := service.NewOpsDeploymentWorkflowService(
-		b.repos.OpsDeploymentWorkflow,
-		b.repos.OpsProjectBinding,
-		opsDeploymentPreflightService,
-	)
-	opsDeploymentWorkflowService.ConfigureCachePurgeService(opsCloudflareCachePurgeService)
-	opsDeploymentWorkflowService.ConfigureRollbackExecutor(service.NewOpsDeploymentSSHRollbackExecutorFromEnv())
-	opsDeploymentWorkflowService.ConfigureProductionDependencies(
-		b.repos.OpsVPSBinding,
-		opsConnectorService,
-		opsHostingerSyncService,
-		opsDeploymentHealthCheckService,
-	)
 	lighthouseRunnerService := service.NewLighthouseRunnerService(
 		b.repos.SiteQualityRuns,
 		b.repos.SiteQualityFindings,
@@ -392,14 +376,12 @@ func (b *dependencyServicesBuilder) build() error {
 		OpsDomainSync:                     opsDomainSyncService,
 		OpsConnector:                      opsConnectorService,
 		OpsConnectorOAuth:                 opsConnectorOAuthService,
+		OpsGitHubRepositoryBinding:        opsGitHubRepositoryBindingService,
 		OpsVPSBinding:                     service.NewOpsVPSBindingService(b.repos.OpsVPSBinding, b.repos.OpsConnector, b.repos.OpsProjectBinding),
 		OpsProjectBinding:                 service.NewOpsProjectBindingService(b.repos.OpsProjectBinding, b.repos.OpsVPSBinding, b.repos.OpsConnector),
 		OpsNetworkSummary:                 opsNetworkSummaryService,
 		OpsHostingerSync:                  opsHostingerSyncService,
-		OpsDeploymentPreflight:            opsDeploymentPreflightService,
-		OpsDeploymentHealthCheck:          opsDeploymentHealthCheckService,
 		OpsCloudflareCachePurge:           opsCloudflareCachePurgeService,
-		OpsDeploymentWorkflow:             opsDeploymentWorkflowService,
 		StorefrontContext:                 service.NewStorefrontContextServiceWithMarkets(currencyPolicyService, storefrontMarketService),
 		GoogleMerchant:                    googleMerchantService,
 		SocialOAuth:                       socialOAuthService,

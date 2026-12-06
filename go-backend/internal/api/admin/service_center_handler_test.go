@@ -17,7 +17,7 @@ import (
 	"gorm.io/gorm/logger"
 )
 
-func TestServiceCenterHandlerCloudflareFiltersResources(t *testing.T) {
+func TestServiceCenterHandlerCloudflareShowsOnlyLiveAuthorizedConfiguration(t *testing.T) {
 	handler := newServiceCenterTestHandler(t)
 
 	recorder := httptest.NewRecorder()
@@ -30,24 +30,30 @@ func TestServiceCenterHandlerCloudflareFiltersResources(t *testing.T) {
 	var body struct {
 		Code int `json:"code"`
 		Data struct {
-			ConnectionCount int `json:"connection_count"`
-			DomainCount     int `json:"domain_count"`
-			ZoneCount       int `json:"zone_count"`
-			Connections     []struct {
-				Name string `json:"name"`
+			ConnectionCount         int `json:"connection_count"`
+			ReadableConnectionCount int `json:"readable_connection_count"`
+			RecordCount             int `json:"record_count"`
+			ZoneCount               int `json:"zone_count"`
+			Connections             []struct {
+				Name      string `json:"name"`
+				ReadError string `json:"read_error"`
 			} `json:"connections"`
-			Domains []struct {
-				Domain string `json:"domain"`
-			} `json:"domains"`
+			Zones []struct {
+				Name string `json:"name"`
+			} `json:"zones"`
 		} `json:"data"`
 	}
 	require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &body))
 	require.Equal(t, 0, body.Code)
 	require.Equal(t, 1, body.Data.ConnectionCount)
-	require.Equal(t, 1, body.Data.DomainCount)
-	require.Equal(t, 1, body.Data.ZoneCount)
+	require.Equal(t, 0, body.Data.ReadableConnectionCount)
+	require.Equal(t, 0, body.Data.RecordCount)
+	require.Equal(t, 0, body.Data.ZoneCount)
+	require.Len(t, body.Data.Connections, 1)
 	require.Equal(t, "Cloudflare Production", body.Data.Connections[0].Name)
-	require.Equal(t, "www.example.com", body.Data.Domains[0].Domain)
+	require.NotEmpty(t, body.Data.Connections[0].ReadError)
+	require.Empty(t, body.Data.Zones)
+	require.NotContains(t, recorder.Body.String(), "www.example.com")
 }
 
 func TestServiceCenterHandlerGitHubFiltersResources(t *testing.T) {
@@ -64,34 +70,75 @@ func TestServiceCenterHandlerGitHubFiltersResources(t *testing.T) {
 		Code int `json:"code"`
 		Data struct {
 			ConnectionCount      int      `json:"connection_count"`
-			ProjectCount         int      `json:"project_count"`
 			RepositoryCount      int      `json:"repository_count"`
 			RepositoryReadErrors []string `json:"repository_read_errors"`
 			Connections          []struct {
 				Name     string `json:"name"`
 				Provider string `json:"provider"`
 			} `json:"connections"`
-			Projects []struct {
-				Name string `json:"name"`
-			} `json:"projects"`
 			Repositories []struct {
 				FullName string `json:"full_name"`
 			} `json:"repositories"`
+			RepositoryBindings []service.GitHubRepositoryBindingStatus `json:"repository_bindings"`
 		} `json:"data"`
 	}
 	require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &body))
 	require.Equal(t, 0, body.Code)
-	require.Equal(t, 2, body.Data.ConnectionCount)
-	require.Equal(t, 1, body.Data.ProjectCount)
+	require.Equal(t, 1, body.Data.ConnectionCount)
 	require.Equal(t, 0, body.Data.RepositoryCount)
 	require.Empty(t, body.Data.RepositoryReadErrors)
-	require.Len(t, body.Data.Connections, 2)
+	require.Len(t, body.Data.Connections, 1)
 	require.Equal(t, "GitHub Production", body.Data.Connections[0].Name)
 	require.Equal(t, ops.ConnectorProviderGitHub, body.Data.Connections[0].Provider)
-	require.Equal(t, "GHCR Production", body.Data.Connections[1].Name)
-	require.Equal(t, ops.ConnectorProviderGHCR, body.Data.Connections[1].Provider)
-	require.Equal(t, "commerce-platform", body.Data.Projects[0].Name)
 	require.Empty(t, body.Data.Repositories)
+	require.Empty(t, body.Data.RepositoryBindings)
+}
+
+func TestServiceCenterHandlerGitHubUsesLocalRuntimeAndKeepsExistingProductionConnectionVisible(t *testing.T) {
+	t.Setenv("SERVER_MODE", "debug")
+	handler := newServiceCenterTestHandler(t)
+
+	recorder := httptest.NewRecorder()
+	context, _ := gin.CreateTestContext(recorder)
+	context.Request = httptest.NewRequestWithContext(t.Context(), http.MethodGet, "/api/admin/services/github", nil)
+
+	handler.GitHub(context)
+
+	require.Equal(t, http.StatusOK, recorder.Code)
+	var body struct {
+		Data struct {
+			Environment        string `json:"environment"`
+			RuntimeEnvironment string `json:"runtime_environment"`
+			Connections        []struct {
+				Name string `json:"name"`
+			} `json:"connections"`
+		} `json:"data"`
+	}
+	require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &body))
+	require.Equal(t, ops.ConnectorEnvironmentProduction, body.Data.Environment)
+	require.Equal(t, ops.ConnectorEnvironmentLocal, body.Data.RuntimeEnvironment)
+	require.Len(t, body.Data.Connections, 1)
+	require.Equal(t, "GitHub Production", body.Data.Connections[0].Name)
+}
+
+func TestServiceCenterGitHubRuntimeEnvironmentUsesLocalOnlyForDevelopmentModes(t *testing.T) {
+	tests := []struct {
+		serverMode string
+		want       string
+	}{
+		{serverMode: "debug", want: ops.ConnectorEnvironmentLocal},
+		{serverMode: "development", want: ops.ConnectorEnvironmentLocal},
+		{serverMode: "release", want: ops.ConnectorEnvironmentProduction},
+		{serverMode: "", want: ops.ConnectorEnvironmentProduction},
+	}
+	for _, test := range tests {
+		t.Run(test.serverMode, func(t *testing.T) {
+			t.Setenv("SERVER_MODE", test.serverMode)
+			if actual := serviceCenterGitHubRuntimeEnvironment(); actual != test.want {
+				t.Fatalf("serviceCenterGitHubRuntimeEnvironment() = %q, want %q", actual, test.want)
+			}
+		})
+	}
 }
 
 func TestServiceCenterHandlerOverviewIncludesProviders(t *testing.T) {
@@ -252,6 +299,7 @@ func newServiceCenterTestHandler(t *testing.T) *ServiceCenterHandler {
 		repository.NewOpsConnectorRepository(db),
 	)
 	handler := NewServiceCenterHandler(connectorService, domainService, NewOpsConnectorHandler(connectorService))
+	handler.ConfigureLiveDomainConfigurationReader(service.NewLiveDomainConfigurationReader(connectorService))
 	handler.ConfigureOpsNetworkSummaryService(service.NewOpsNetworkSummaryService(
 		repository.NewOpsNetworkRuleRepository(db),
 		repository.NewOpsVPSBindingRepository(db),

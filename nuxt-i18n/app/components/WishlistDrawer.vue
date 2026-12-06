@@ -77,7 +77,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" d="M12.1 19.3 12 19.4l-.1-.1C7.14 15.24 4 12.39 4 9.2 4 7 5.7 5.3 7.9 5.3c1.4 0 2.8.7 3.6 1.9 0.8-1.2 2.2-1.9 3.6-1.9 2.2 0 3.9 1.7 3.9 3.9 0 3.19-3.14 6.04-7.9 10.1z" />
               </svg>
               <p class="font-medium tz-text-primary">{{ t('wishlistDrawer.empty.title') }}</p>
-              <p class="text-xs tz-text-secondary max-w-md">
+              <p class="text-[14px] tz-text-secondary max-w-md">
                 {{ t('wishlistDrawer.empty.description') }}
               </p>
             </div>
@@ -102,20 +102,20 @@
                   <div class="text-sm font-semibold tz-text-primary truncate">
                     {{ item.product?.name || t('wishlistDrawer.productFallback') }}
                   </div>
-                  <div v-if="displayPrice(item)" class="text-xs text-[#059669] mt-1">
+                  <div v-if="displayPrice(item)" class="text-[14px] text-[#059669] mt-1">
                     {{ displayPrice(item) }}
                   </div>
                   <div class="mt-3 flex justify-end gap-2">
                     <button
                       type="button"
-                      class="text-xs px-2 py-1 rounded-full bg-[var(--tz-action-primary)] text-white hover:bg-[var(--tz-action-primary-hover)] transition-colors shadow-sm"
+                      class="text-[14px] px-2 py-1 rounded-full bg-[var(--tz-action-primary)] text-white hover:bg-[var(--tz-action-primary-hover)] transition-colors shadow-sm"
                       @click="handleShare(item)"
                     >
                       {{ t('wishlistDrawer.actions.shareToChat') }}
                     </button>
                     <button
                       type="button"
-                      class="text-xs px-2 py-1 rounded-full border tz-border-strong/30 tz-text-secondary hover:tz-surface-subtle transition-colors"
+                      class="text-[14px] px-2 py-1 rounded-full border tz-border-strong/30 tz-text-secondary hover:tz-surface-subtle transition-colors"
                       @click="handleRemove(item.id)"
                     >
                       {{ t('wishlistDrawer.actions.remove') }}

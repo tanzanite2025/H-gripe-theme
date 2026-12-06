@@ -21,7 +21,7 @@ func issueLocalComputerBackupMaintenanceSession(c *gin.Context) {
 	}
 	role := auth.Role(c.GetString("user_role"))
 	permissions := []string{}
-	for _, permission := range []auth.Permission{auth.PermOpsBackupView, auth.PermOpsBackupExport, auth.PermOpsBackupUpload, auth.PermOpsBackupRestore} {
+	for _, permission := range []auth.Permission{auth.PermOpsBackupView, auth.PermOpsBackupExport, auth.PermOpsBackupDelete, auth.PermOpsBackupUpload, auth.PermOpsBackupRestore} {
 		if role.HasPermission(permission) {
 			permissions = append(permissions, string(permission))
 		}

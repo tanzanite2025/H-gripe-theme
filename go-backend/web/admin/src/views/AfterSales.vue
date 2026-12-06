@@ -40,10 +40,10 @@
           </select>
         </label>
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 px-4 text-xs font-black uppercase tracking-wider">
+          <Button type="submit" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider">
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 px-4 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 px-4 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             重置
           </Button>
         </div>
@@ -72,7 +72,7 @@
             <td class="table-cell">
               <RouterLink
                 :to="{ name: 'OrdersList', query: record.order_number ? { search: record.order_number } : undefined }"
-                class="font-mono text-xs font-bold text-primary hover:underline"
+                class="font-mono text-[14px] font-bold text-primary hover:underline"
               >
                 {{ record.order_number || `订单 #${record.order_id || '-'}` }}
               </RouterLink>
@@ -82,10 +82,10 @@
             </td>
             <td class="table-cell max-w-[260px]">
               <p class="truncate font-semibold text-foreground" :title="record.reason || ''">{{ record.reason || '-' }}</p>
-              <p v-if="record.description" class="mt-0.5 truncate text-xs text-muted-foreground" :title="record.description">{{ record.description }}</p>
+              <p v-if="record.description" class="mt-0.5 truncate text-[14px] text-muted-foreground" :title="record.description">{{ record.description }}</p>
             </td>
             <td class="table-cell">
-              <span class="font-mono text-xs text-muted-foreground">
+              <span class="font-mono text-[14px] text-muted-foreground">
                 {{ itemSummary(record) }}
               </span>
             </td>
@@ -94,7 +94,7 @@
                 {{ getStatusName(record.status) }}
               </span>
             </td>
-            <td class="table-cell whitespace-nowrap text-xs text-muted-foreground">
+            <td class="table-cell whitespace-nowrap text-[14px] text-muted-foreground">
               {{ formatDate(record.created_at) }}
             </td>
             <td class="table-cell">
@@ -369,7 +369,7 @@ watch(
 .filter-label {
   display: block;
   color: hsl(var(--muted-foreground) / 0.7);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -391,13 +391,13 @@ watch(
   width: 7.75rem;
   height: 2rem;
   padding-inline: 0.5rem;
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .table-heading {
   padding: 0.75rem 1rem;
   color: hsl(var(--muted-foreground) / 0.65);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -415,7 +415,7 @@ watch(
   align-items: center;
   border-radius: 999px;
   padding: 0.25rem 0.55rem;
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }

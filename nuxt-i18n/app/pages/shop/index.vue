@@ -4,7 +4,7 @@
       {{ t('shopRootCollectionPageSeo.heading') }}
     </h1>
 
-    <section class="rounded-xl tz-surface-card p-4 text-sm tz-text-secondary shadow-[8px_8px_22px_rgb(15_23_42_/_0.08)]">
+    <section class="shop-page-search-panel rounded-xl tz-surface-card p-4 text-sm tz-text-secondary shadow-[8px_8px_22px_rgb(15_23_42_/_0.08)]">
       <ShopProductQuickSearchForm
         density="page"
         show-filter-button
@@ -53,7 +53,7 @@
 
           <div v-else-if="products.length === 0" class="shop-products-state py-10 text-center space-y-2">
             <p class="tz-text-primary">{{ emptyProductsTitle }}</p>
-            <p class="tz-text-secondary text-xs">
+            <p class="tz-text-secondary text-[14px]">
               {{ emptyProductsDescription }}
             </p>
           </div>
@@ -630,6 +630,10 @@ const handleAddToWishlist = async (product: ShopProduct) => {
 @media (max-width: 768px) {
   .shop-page {
     padding-inline: 0;
+  }
+
+  .shop-page-search-panel :deep(.shop-price-range) {
+    display: none;
   }
 
   .shop-catalog-layout {

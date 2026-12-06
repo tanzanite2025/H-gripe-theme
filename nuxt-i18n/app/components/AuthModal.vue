@@ -88,7 +88,7 @@
 
                 <!-- Privacy Notice -->
                 <div class="mt-3 px-4 py-3 rounded-xl tz-surface-subtle backdrop-blur-sm shadow-[0_4px_16px_rgba(20,32,43,0.08)]">
-                  <p class="text-center text-xs tz-text-secondary leading-relaxed">
+                  <p class="text-center text-[14px] tz-text-secondary leading-relaxed">
                     <Icon name="lucide:shield-check" class="inline-block mr-1 h-3.5 w-3.5 text-[#059669]" />
                     {{ t('authModal.privacyNotice') }}
                   </p>
@@ -119,10 +119,10 @@
                       </span>
                       <svg v-else viewBox="0 0 48 48" class="w-5 h-5"><path fill="#FFC107" d="M43.611 20.083H42V20H24v8h11.303C33.565 32.664 29.177 36 24 36c-6.627 0-12-5.373-12-12s5.373-12 12-12c3.059 0 5.842 1.156 7.961 3.039l5.657-5.657C33.797 6.053 29.139 4 24 4 12.955 4 4 12.955 4 24s8.955 20 20 20 20-9 20-20c0-1.341-.138-2.651-.389-3.917z"/><path fill="#FF3D00" d="M6.306 14.691l6.571 4.819C14.655 15.108 19 12 24 12c3.059 0 5.842 1.156 7.961 3.039l5.657-5.657C33.797 6.053 29.139 4 24 4 15.322 4 8.135 9.069 6.306 14.691z"/><path fill="#4CAF50" d="M24 44c5.114 0 9.725-1.961 13.261-5.174l-6.132-5.198C29.16 34.488 26.715 35.5 24 35.5c-5.139 0-9.479-3.335-11.029-8.014l-6.57 5.055C8.122 38.897 15.348 44 24 44z"/><path fill="#1976D2" d="M43.611 20.083H42V20H24v8h11.303c-.685 2.316-2.172 4.285-4.134 5.628l.003-.001 6.132 5.198C39.846 35.896 44 30.5 44 24c0-1.341-.138-2.651-.389-3.917z"/></svg>
                     </button>
-                    <p v-if="googleAuthError" class="text-red-400 text-xs text-center mt-1">{{ googleAuthError }}</p>
+                    <p v-if="googleAuthError" class="text-red-400 text-[14px] text-center mt-1">{{ googleAuthError }}</p>
                   </div>
 
-                  <div class="flex items-center gap-2 tz-text-muted text-xs uppercase tracking-[0.2em] justify-center">
+                  <div class="flex items-center gap-2 tz-text-muted text-[14px] uppercase tracking-[0.2em] justify-center">
                     <span class="flex-1 h-px tz-surface-subtle"></span>
                     <span>{{ t('authModal.divider.email') }}</span>
                     <span class="flex-1 h-px tz-surface-subtle"></span>
@@ -200,7 +200,7 @@
                         maxlength="64"
                         :placeholder="t('authModal.fields.referralCodePlaceholder')"
                       />
-                      <p class="mt-1 text-xs tz-text-muted">{{ t('authModal.fields.referralCodeHint') }}</p>
+                      <p class="mt-1 text-[14px] tz-text-muted">{{ t('authModal.fields.referralCodeHint') }}</p>
                     </div>
                     <button type="submit" :disabled="registerForm.loading" class="primary-btn w-full">
                       {{ registerForm.loading ? t('authModal.actions.signingUp') : t('authModal.actions.signUp') }}

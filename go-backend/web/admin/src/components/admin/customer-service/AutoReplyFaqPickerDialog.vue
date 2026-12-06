@@ -9,10 +9,10 @@
       <div class="flex min-h-[30rem] max-h-[72dvh] flex-col overflow-hidden">
         <div class="flex shrink-0 flex-wrap items-center justify-between gap-3 border-b px-4 py-3">
           <div class="min-w-0">
-            <p class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+            <p class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">
               当前语言：{{ normalizedLocale }}
             </p>
-            <p class="mt-1 text-xs font-medium text-muted-foreground">
+            <p class="mt-1 text-[14px] font-medium text-muted-foreground">
               只显示 published FAQ，避免引用草稿内容。
             </p>
           </div>
@@ -21,7 +21,7 @@
               <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 v-model="searchQuery"
-                class="h-9 pl-8 text-xs font-bold"
+                class="h-9 pl-8 text-[14px] font-bold"
                 placeholder="搜索问题、答案或页面"
               />
             </label>
@@ -32,13 +32,13 @@
           </div>
         </div>
 
-        <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-xs text-muted-foreground">
+        <div v-if="loading" class="flex min-h-0 flex-1 items-center justify-center text-[14px] text-muted-foreground">
           正在加载 FAQ
         </div>
 
         <div v-else-if="filteredPages.length === 0" class="flex min-h-0 flex-1 flex-col items-center justify-center gap-2 text-muted-foreground">
           <HelpCircle class="size-8 opacity-50" />
-          <span class="text-xs">没有找到可引用的已发布 FAQ</span>
+          <span class="text-[14px]">没有找到可引用的已发布 FAQ</span>
         </div>
 
         <div v-else class="min-h-0 flex-1 overflow-y-auto p-4">
@@ -51,11 +51,11 @@
               <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="min-w-0">
                   <h3 class="truncate text-sm font-black">{{ page.title || page.page_id }}</h3>
-                  <p class="mt-1 truncate font-mono text-[11px] text-muted-foreground">
+                  <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
                     {{ page.route_path || page.page_id }}
                   </p>
                 </div>
-                <span class="rounded-full bg-muted px-2.5 py-1 text-[10px] font-black text-muted-foreground">
+                <span class="rounded-full bg-muted px-2.5 py-1 text-[14px] font-black text-muted-foreground">
                   {{ pageFaqCount(page) }} FAQ
                 </span>
               </div>
@@ -75,13 +75,13 @@
                   <HelpCircle v-else class="size-4" />
                 </span>
                 <span class="min-w-0 flex-1">
-                  <span class="line-clamp-2 break-words text-xs font-black leading-5 text-foreground">
+                  <span class="line-clamp-2 break-words text-[14px] font-black leading-5 text-foreground">
                     {{ faq.question }}
                   </span>
-                  <span class="mt-1 line-clamp-2 break-words text-[11px] leading-5 text-muted-foreground">
+                  <span class="mt-1 line-clamp-2 break-words text-[14px] leading-5 text-muted-foreground">
                     {{ plainText(faq.answer) || '-' }}
                   </span>
-                  <span v-if="faq.answer_image_url" class="mt-2 inline-flex items-center gap-1 text-[10px] font-black text-sky-600">
+                  <span v-if="faq.answer_image_url" class="mt-2 inline-flex items-center gap-1 text-[14px] font-black text-sky-600">
                     <ImageIcon class="size-3" />
                     含 FAQ 图片
                   </span>

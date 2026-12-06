@@ -3,15 +3,15 @@
     <div class="border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Risk Strategy Observability</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Risk Strategy Observability</p>
           <h2 class="mt-1 text-lg font-black tracking-tight">风控策略实时总览</h2>
-          <p class="mt-1 max-w-3xl text-xs leading-5 text-muted-foreground">
+          <p class="mt-1 max-w-3xl text-[14px] leading-5 text-muted-foreground">
             所有比例都展示实际分子 / 分母。风险快照来自最近一次计算，3DS 数据来自支付启动时记录的策略决定。
           </p>
         </div>
         <span
  :class="enabled ? 'border-emerald-500/25 bg-emerald-500/10 text-emerald-700': 'border-amber-500/25 bg-amber-500/10 text-amber-700'"
-          class="border px-2 py-1 text-[10px] font-black uppercase tracking-wider"
+          class="border px-2 py-1 text-[14px] font-black uppercase tracking-wider"
         >
           {{ enabled ? '监控已启用' : '监控未启用' }}
         </span>
@@ -19,24 +19,24 @@
 
       <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden border border-border/70 bg-border/70 md:grid-cols-4">
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">观察窗口</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">观察窗口</dt>
           <dd class="mt-1 font-mono text-sm font-semibold">{{ windowDays }} 天</dd>
         </div>
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">最小样本</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">最小样本</dt>
           <dd class="mt-1 font-mono text-sm font-semibold">{{ minimumPayments }} 笔成功支付</dd>
         </div>
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">自动升级 3DS</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">自动升级 3DS</dt>
  <dd class="mt-1 text-sm font-semibold">{{ policy?.auto_step_up_enabled ? '已开启': '未开启'}}</dd>
         </div>
         <div class="bg-card p-3">
-          <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">外部告警</dt>
+          <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">外部告警</dt>
  <dd class="mt-1 text-sm font-semibold">{{ policy?.alerting_enabled ? '已接入': '未接入'}}</dd>
         </div>
       </dl>
 
-      <div class="mt-3 border-t border-dashed border-border/70 pt-3 text-[11px] leading-5 text-muted-foreground">
+      <div class="mt-3 border-t border-dashed border-border/70 pt-3 text-[14px] leading-5 text-muted-foreground">
         <span class="font-semibold text-foreground">数据来源：</span>
         成功支付取已完成交易；Stripe 争议合并拒付表与标准化拒付事件；EFW 取风控策略事件；退款取已完成退款；
         3DS 取支付启动时的决策记录。3DS 这里表示“系统要求升级认证”，不等于银行挑战已经成功或失败。
@@ -51,13 +51,13 @@
       >
         <div class="flex items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Provider</p>
+            <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Provider</p>
             <h3 class="mt-1 text-base font-black uppercase tracking-wide">{{ provider.label }}</h3>
-            <p class="mt-1 text-xs text-muted-foreground">
+            <p class="mt-1 text-[14px] text-muted-foreground">
               {{ provider.snapshot ? formatPeriod(provider.snapshot) : '尚未生成风险快照' }}
             </p>
           </div>
-          <span :class="levelClass(provider.snapshot?.level)" class="border px-2 py-1 text-[10px] font-black uppercase tracking-wider">
+          <span :class="levelClass(provider.snapshot?.level)" class="border px-2 py-1 text-[14px] font-black uppercase tracking-wider">
             {{ levelLabel(provider.snapshot?.level) }}
           </span>
         </div>
@@ -66,16 +66,16 @@
         <template v-else-if="provider.snapshot">
           <dl class="mt-4 grid grid-cols-2 gap-px overflow-hidden border border-border/70 bg-border/70 xl:grid-cols-3">
             <div v-for="metric in provider.metrics" :key="metric.label" class="min-w-0 bg-card p-3">
-              <dt class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{{ metric.label }}</dt>
+              <dt class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">{{ metric.label }}</dt>
               <dd class="mt-1 truncate font-mono text-base font-semibold">{{ metric.value }}</dd>
-              <dd class="mt-1 truncate text-[11px] text-muted-foreground">{{ metric.detail }}</dd>
+              <dd class="mt-1 truncate text-[14px] text-muted-foreground">{{ metric.detail }}</dd>
             </div>
           </dl>
 
           <div class="mt-4 grid grid-cols-1 gap-3 xl:grid-cols-2">
             <section class="border border-border/70 p-3">
-              <h4 class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">计算口径</h4>
-              <div class="mt-2 space-y-2 text-xs leading-5">
+              <h4 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">计算口径</h4>
+              <div class="mt-2 space-y-2 text-[14px] leading-5">
                 <p><span class="font-semibold">争议 / 拒付率</span> = {{ count(provider.snapshot.dispute_count) }} ÷ {{ count(provider.snapshot.successful_payment_count) }} = {{ percent(provider.snapshot.dispute_activity_rate) }}</p>
                 <p><span class="font-semibold">早期欺诈预警率</span> = {{ count(provider.snapshot.early_fraud_warning_count) }} ÷ {{ count(provider.snapshot.successful_payment_count) }} = {{ percent(provider.snapshot.early_fraud_warning_rate) }}</p>
                 <p><span class="font-semibold">退款率</span> = {{ count(provider.snapshot.refund_count) }} ÷ {{ count(provider.snapshot.successful_payment_count) }} = {{ percent(provider.snapshot.refund_rate) }}</p>
@@ -84,8 +84,8 @@
             </section>
 
             <section class="border border-border/70 p-3">
-              <h4 class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">当前阈值与动作</h4>
-              <div class="mt-2 space-y-2 text-xs leading-5">
+              <h4 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">当前阈值与动作</h4>
+              <div class="mt-2 space-y-2 text-[14px] leading-5">
                 <p>争议率：预警 {{ threshold(policy?.warning_dispute_activity_rate) }} / 严重 {{ threshold(policy?.critical_dispute_activity_rate) }}</p>
                 <p>EFW：预警 {{ threshold(policy?.warning_early_fraud_rate) }} / 严重 {{ threshold(policy?.critical_early_fraud_rate) }}</p>
                 <p>退款率：预警 {{ threshold(policy?.warning_refund_rate) }} / 严重 {{ threshold(policy?.critical_refund_rate) }}</p>
@@ -94,7 +94,7 @@
             </section>
           </div>
 
-          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-border/70 pt-3 text-xs">
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-dashed border-border/70 pt-3 text-[14px]">
             <p v-if="provider.reasons.length" class="text-amber-700">
               触发原因：{{ provider.reasons.map(reasonLabel).join(' · ') }}
             </p>
@@ -108,7 +108,7 @@
       </article>
     </section>
 
-    <p class="text-[11px] text-muted-foreground">
+    <p class="text-[14px] text-muted-foreground">
       注：成功支付金额、争议金额和退款金额按原始币种累计，当前页面不做跨币种换汇；金额仅用于量级观察，比例以笔数为准。
     </p>
   </section>

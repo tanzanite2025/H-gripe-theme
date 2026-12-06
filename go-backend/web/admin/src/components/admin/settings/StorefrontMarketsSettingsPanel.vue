@@ -2,9 +2,9 @@
   <section class="rounded-2xl border bg-muted/30 p-4">
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
-        <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">Markets</p>
+        <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Markets</p>
         <h3 class="mt-1 text-sm font-black tracking-tight text-foreground">市场与本地化语种</h3>
-        <p class="mt-1 max-w-2xl text-xs leading-relaxed text-muted-foreground">
+        <p class="mt-1 max-w-2xl text-[14px] leading-relaxed text-muted-foreground">
           国家/IP 只用于匹配市场；默认语种、支持语种、展示币种、物流和税务策略从市场上下文继续向后传递。支付按钮由支付设置里启用的收款方式决定。
         </p>
       </div>
@@ -20,18 +20,18 @@
       </div>
     </div>
 
-    <div v-if="loading" class="mt-5 flex h-28 items-center justify-center text-xs text-muted-foreground">
+    <div v-if="loading" class="mt-5 flex h-28 items-center justify-center text-[14px] text-muted-foreground">
       <LoaderCircle class="mr-2 size-4 animate-spin" />
       正在读取市场配置
     </div>
 
     <div v-else class="mt-5 overflow-hidden rounded-xl border bg-background/70">
-      <div v-if="markets.length === 0" class="flex h-28 items-center justify-center text-xs text-muted-foreground">
+      <div v-if="markets.length === 0" class="flex h-28 items-center justify-center text-[14px] text-muted-foreground">
         暂无市场配置
       </div>
       <div v-else class="overflow-x-auto">
-        <table class="w-full min-w-[860px] text-left text-xs">
-          <thead class="border-b bg-muted/60 text-[10px] font-black uppercase tracking-widest text-muted-foreground">
+        <table class="w-full min-w-[860px] text-left text-[14px]">
+          <thead class="border-b bg-muted/60 text-[14px] font-black uppercase tracking-widest text-muted-foreground">
             <tr>
               <th class="px-3 py-2">市场</th>
               <th class="px-3 py-2">国家</th>
@@ -67,7 +67,7 @@
               </td>
               <td class="px-3 py-3 align-top">
                 <Badge :variant="market.enabled ? 'default' : 'outline'">{{ market.enabled ? '启用' : '停用' }}</Badge>
-                <div class="mt-1 text-[10px] text-muted-foreground">{{ market.priority || 100 }}</div>
+                <div class="mt-1 text-[14px] text-muted-foreground">{{ market.priority || 100 }}</div>
               </td>
               <td class="px-3 py-3 align-top">
                 <div class="flex justify-end gap-1.5">
@@ -102,7 +102,7 @@
             </AdminFormField>
 
             <AdminFormField label="国家代码" class="lg:col-span-2" :error="errors.countries" description="用逗号分隔，例如 US, CA, MX；同一个国家只能归属一个市场。">
-              <Textarea v-model="countryInput" class="min-h-20 font-mono text-xs uppercase" placeholder="US, CA" @input="clearError('countries')" />
+              <Textarea v-model="countryInput" class="min-h-20 font-mono text-[14px] uppercase" placeholder="US, CA" @input="clearError('countries')" />
             </AdminFormField>
 
             <AdminFormField label="默认语种" required :error="errors.default_locale">
@@ -133,7 +133,7 @@
                   v-for="languageLocale in availableLanguageLocales"
                   :key="languageLocale.code"
                   type="button"
-                  class="rounded-full border px-3 py-1.5 text-xs font-black transition hover:border-admin-selected-border hover:bg-admin-selected-soft"
+                  class="rounded-full border px-3 py-1.5 text-[14px] font-black transition hover:border-admin-selected-border hover:bg-admin-selected-soft"
  :class="form.supported_locales.includes(languageLocale.code) ? 'border-admin-selected-border bg-admin-selected-soft text-admin-selected shadow-[var(--admin-control-selected-surface-shadow)]': 'bg-background/70 text-foreground'"
                   @click="toggleListValue(form.supported_locales, languageLocale.code)"
                 >
@@ -148,7 +148,7 @@
                   v-for="currency in availableCurrencies"
                   :key="currency.code"
                   type="button"
-                  class="rounded-full border px-3 py-1.5 text-xs font-black transition hover:border-admin-selected-border hover:bg-admin-selected-soft"
+                  class="rounded-full border px-3 py-1.5 text-[14px] font-black transition hover:border-admin-selected-border hover:bg-admin-selected-soft"
  :class="form.display_currencies.includes(currency.code) ? 'border-admin-selected-border bg-admin-selected-soft text-admin-selected shadow-[var(--admin-control-selected-surface-shadow)]': 'bg-background/70 text-foreground'"
                   @click="toggleListValue(form.display_currencies, currency.code)"
                 >
@@ -169,8 +169,8 @@
 
             <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 lg:col-span-2">
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider">启用市场 / ENABLED</span>
-                <p class="mt-0.5 text-xs text-muted-foreground">停用后公开上下文解析不会命中该市场。</p>
+                <span class="text-[14px] font-bold uppercase tracking-wider">启用市场 / ENABLED</span>
+                <p class="mt-0.5 text-[14px] text-muted-foreground">停用后公开上下文解析不会命中该市场。</p>
               </div>
               <Switch v-model="form.enabled" aria-label="启用市场" />
             </div>

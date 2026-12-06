@@ -297,7 +297,7 @@ const handleSearchInput = (event: Event) => {
 .quickbuy-filter-bar__title,
 .quickbuy-filter-group__label {
   color: var(--tz-text-secondary);
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -306,7 +306,7 @@ const handleSearchInput = (event: Event) => {
   padding: 0;
   color: rgba(5, 150, 105, 0.9);
   background: transparent;
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -338,7 +338,7 @@ const handleSearchInput = (event: Event) => {
   border-radius: 0.4rem;
   color: var(--tz-text-secondary);
   background: var(--tz-surface-subtle);
-  font-size: 0.6875rem;
+  font-size: 14px;
 }
 
 .quickbuy-filter-option input {
@@ -351,7 +351,7 @@ const handleSearchInput = (event: Event) => {
   display: inline-block;
   margin-top: 0.3rem;
   color: var(--tz-text-muted);
-  font-size: 0.6875rem;
+  font-size: 14px;
 }
 
 .quickbuy-product-grid-shell {
@@ -400,7 +400,7 @@ const handleSearchInput = (event: Event) => {
   place-items: center;
   padding: 1rem;
   color: var(--tz-text-muted);
-  font-size: 0.8125rem;
+  font-size: 14px;
   text-align: center;
 }
 
@@ -424,7 +424,7 @@ const handleSearchInput = (event: Event) => {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -1px 0 rgba(20, 32, 43, 0.08);
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -453,7 +453,7 @@ const handleSearchInput = (event: Event) => {
   .quickbuy-panel-heading-row > .quickbuy-search-input {
     width: min(14rem, calc(100% - 7rem));
     padding: 0.55rem 0.625rem;
-    font-size: 0.75rem;
+    font-size: 14px;
   }
 
   .quickbuy-product-grid-shell {

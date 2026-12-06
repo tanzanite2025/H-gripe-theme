@@ -11,7 +11,7 @@
         <span
           v-for="category in post.categories"
           :key="category.slug"
-          class="rounded-full tz-surface-subtle px-3 py-1 text-xs tz-text-secondary"
+          class="rounded-full tz-surface-subtle px-3 py-1 text-[14px] tz-text-secondary"
         >
           {{ category.name }}
         </span>

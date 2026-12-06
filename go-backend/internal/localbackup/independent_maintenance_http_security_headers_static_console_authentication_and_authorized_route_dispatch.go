@@ -118,6 +118,9 @@ func (manager *Manager) HTTPHandler() http.Handler {
 			actionDefinition, registeredAction = taskActions[segments[3]]
 		}
 		permission := requiredMaintenancePermissionForUnregisteredRequestPath(path)
+		if len(segments) == 3 && segments[0] == "api" && segments[1] == "tasks" && request.Method == http.MethodDelete {
+			permission = PermissionDelete
+		}
 		if registeredAction {
 			permission = actionDefinition.Permission
 		}

@@ -15,19 +15,19 @@
         <TableEmpty v-if="customers.length === 0" :colspan="6">
           <div class="flex flex-col items-center text-muted-foreground">
             <UsersRound class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无客户账户</span>
+            <span class="text-[14px]">暂无客户账户</span>
           </div>
         </TableEmpty>
 
         <TableRow v-for="customer in customers" :key="customer.id">
-          <TableCell class="font-mono text-xs text-muted-foreground">{{ customer.id }}</TableCell>
-          <TableCell class="font-bold text-xs">{{ customer.username }}</TableCell>
+          <TableCell class="font-mono text-[14px] text-muted-foreground">{{ customer.id }}</TableCell>
+          <TableCell class="font-bold text-[14px]">{{ customer.username }}</TableCell>
           <TableCell class="max-w-64 truncate text-muted-foreground">{{ customer.email }}</TableCell>
           <TableCell>{{ formatFullName(customer) }}</TableCell>
           <TableCell>
             <AdminStatusBadge :tone="statusTone(customer.status)">{{ getStatusName(customer.status) }}</AdminStatusBadge>
           </TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(customer.created_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(customer.created_at) }}</TableCell>
         </TableRow>
       </TableBody>
     </Table>

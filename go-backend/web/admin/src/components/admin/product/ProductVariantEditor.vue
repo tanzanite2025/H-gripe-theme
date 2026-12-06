@@ -9,7 +9,7 @@
     </Alert>
 
     <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2">
-      <div class="text-xs leading-5 text-muted-foreground">
+      <div class="text-[14px] leading-5 text-muted-foreground">
         主价格按商品基准币种录入；展示价由独立读模型刷新任务生成。
       </div>
     </div>
@@ -174,7 +174,7 @@ const checkboxValue = (event: Event): boolean => Boolean((event.target as HTMLIn
   .carbon-rim-sales-variants :deep(tbody) { display: block; }
   .carbon-rim-sales-variants :deep(.carbon-rim-sales-fields-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding-top: 1rem; }
   .carbon-rim-sales-variants :deep(.carbon-rim-sales-fields-row > td) { display: block; min-width: 0; text-align: left; }
-  .carbon-rim-sales-variants :deep(.carbon-rim-sales-fields-row > td::before) { display: block; font-size: 0.75rem; margin-bottom: 0.375rem; }
+  .carbon-rim-sales-variants :deep(.carbon-rim-sales-fields-row > td::before) { display: block; font-size: 14px; margin-bottom: 0.375rem; }
   .carbon-rim-sales-variants :deep(.carbon-rim-sales-fields-row > td:nth-child(1)::before) { content: '默认'; }
   .carbon-rim-sales-variants :deep(.carbon-rim-sales-fields-row > td:nth-child(2)::before) { content: 'SKU'; }
    .carbon-rim-sales-variants :deep(.carbon-rim-sales-fields-row > td:nth-child(3)::before) { content: 'SKU 名称'; }

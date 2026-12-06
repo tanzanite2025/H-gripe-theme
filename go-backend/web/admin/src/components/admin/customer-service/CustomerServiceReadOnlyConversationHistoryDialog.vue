@@ -6,7 +6,7 @@
     >
       <DialogHeader class="shrink-0 border-b px-5 py-4 pr-14 text-left">
         <DialogTitle>聊天记录</DialogTitle>
-        <DialogDescription class="break-words text-xs leading-5">
+        <DialogDescription class="break-words text-[14px] leading-5">
           <span class="font-bold text-foreground">{{ conversationDisplayName(conversation) }}</span>
           <span class="mx-1.5">·</span>
           #{{ conversation?.id }}<span v-if="conversation?.ticket_number || conversation?.conversation_id"> · {{ conversation.ticket_number || conversation.conversation_id }}</span>
@@ -32,15 +32,15 @@
         <ol v-else class="space-y-5">
           <li v-for="entry in historyMessageEntries" :key="entry.message.id" :class="['flex', entry.message.is_agent ? 'justify-end' : 'justify-start']">
             <article class="min-w-0 max-w-[92%] sm:max-w-[85%]">
-              <div :class="['mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-xs text-muted-foreground', { 'justify-end': entry.message.is_agent }]">
+              <div :class="['mb-1.5 flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[14px] text-muted-foreground', { 'justify-end': entry.message.is_agent }]">
                 <span class="break-words font-bold text-foreground">{{ entry.message.sender_name || (entry.message.is_agent ? '客服' : conversationDisplayName(conversation)) }}</span>
                 <span>{{ entry.message.is_agent ? '客服' : '客户' }}</span>
                 <time>{{ formatConversationHistoryMessageTime(entry.message.created_at) }}</time>
               </div>
               <div :class="['min-w-0 rounded-2xl border px-4 py-3 text-sm leading-6 [overflow-wrap:anywhere]', entry.message.is_agent ? 'border-primary/10 bg-primary/5' : 'border-border/60 bg-background']">
                 <p v-if="entry.content" class="whitespace-pre-wrap">{{ entry.content }}</p>
-                <p v-if="entry.details" :class="['whitespace-pre-wrap text-xs leading-5', { 'mt-2 border-t border-border/50 pt-2': entry.content }]">{{ entry.details }}</p>
-                <a v-if="entry.link" :href="entry.link" target="_blank" rel="noopener noreferrer" class="mt-2 block text-xs text-primary underline underline-offset-4">{{ entry.link }}</a>
+                <p v-if="entry.details" :class="['whitespace-pre-wrap text-[14px] leading-5', { 'mt-2 border-t border-border/50 pt-2': entry.content }]">{{ entry.details }}</p>
+                <a v-if="entry.link" :href="entry.link" target="_blank" rel="noopener noreferrer" class="mt-2 block text-[14px] text-primary underline underline-offset-4">{{ entry.link }}</a>
                 <div v-if="entry.message.message_type === 'image'" class="mt-2 grid gap-2">
                   <a v-for="(attachment, index) in entry.attachments" :key="attachment" :href="attachment" target="_blank" rel="noopener noreferrer" :aria-label="`查看图片附件 ${index + 1}`">
                     <img :src="attachment" :alt="`图片附件 ${index + 1}`" loading="lazy" class="max-h-64 max-w-full rounded-lg object-contain" />
@@ -48,7 +48,7 @@
                 </div>
                 <video v-else-if="entry.videoUrl" :src="entry.videoUrl" controls playsinline preload="none" class="mt-2 max-h-64 max-w-full rounded-lg" />
                 <template v-else>
-                  <a v-for="(attachment, index) in entry.attachments" :key="attachment" :href="attachment" target="_blank" rel="noopener noreferrer" class="mt-2 mr-3 inline-block text-xs text-primary underline underline-offset-4">查看附件 {{ index + 1 }}</a>
+                  <a v-for="(attachment, index) in entry.attachments" :key="attachment" :href="attachment" target="_blank" rel="noopener noreferrer" class="mt-2 mr-3 inline-block text-[14px] text-primary underline underline-offset-4">查看附件 {{ index + 1 }}</a>
                 </template>
               </div>
             </article>
@@ -56,7 +56,7 @@
         </ol>
       </div>
 
-      <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-5 py-3 text-xs text-muted-foreground">
+      <div class="flex shrink-0 flex-wrap items-center justify-between gap-2 border-t px-5 py-3 text-[14px] text-muted-foreground">
         <span aria-live="polite">共 {{ totalMessages }} 条 · 第 {{ pageNumber }} / {{ totalPages }} 页</span>
         <div class="flex gap-2">
           <Button variant="outline" size="sm" :disabled="loading || pageNumber <= 1" @click="loadConversationHistoryPage(pageNumber - 1)">上一页</Button>

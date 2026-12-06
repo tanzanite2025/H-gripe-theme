@@ -97,7 +97,7 @@ const { t } = useI18n()
   background: rgba(5, 150, 105, 0.08);
   color: #047857;
   font-family: var(--tz-font-ui);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
   cursor: pointer;

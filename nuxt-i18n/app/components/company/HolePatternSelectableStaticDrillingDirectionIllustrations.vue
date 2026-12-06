@@ -5,12 +5,27 @@
         <h2 id="hole-pattern-static-illustrations-title">{{ t('companyAboutHolePatterns.staticDrillingIllustrations.title') }}</h2>
         <p>{{ t('companyAboutHolePatterns.staticDrillingIllustrations.introduction') }}</p>
       </div>
-      <NuxtLink class="hole-pattern-topology-simulator-link" :to="localePath('/tools/spoke-lacing-topology-simulator')">
-        <span>{{ t('companyAboutHolePatterns.staticDrillingIllustrations.openSimulator') }}</span>
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-          <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
-        </svg>
-      </NuxtLink>
+      <div class="hole-pattern-illustrations-actions">
+        <button
+          ref="holePatternLacingTopologyPreviewDialogTriggerElement"
+          type="button"
+          class="hole-pattern-topology-preview-button"
+          aria-haspopup="dialog"
+          :aria-expanded="isHolePatternLacingTopologyPreviewDialogOpen"
+          @click="openHolePatternLacingTopologyPreviewDialog"
+        >
+          <span>{{ t('companyAboutHolePatterns.staticDrillingIllustrations.openInteractivePreview') }}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M4 5h16v14H4zM8 9h8M8 13h5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <NuxtLink class="hole-pattern-topology-simulator-link" :to="localePath('/tools/spoke-lacing-topology-simulator')">
+          <span>{{ t('companyAboutHolePatterns.staticDrillingIllustrations.openSimulator') }}</span>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+            <path d="M5 12h14m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </NuxtLink>
+      </div>
     </div>
 
     <div class="hole-pattern-illustration-selection" role="group" :aria-label="t('companyAboutHolePatterns.staticDrillingIllustrations.selectionLabel')">
@@ -90,36 +105,63 @@
     </ul>
     <p class="hole-pattern-selected-lacing-description" aria-live="polite" aria-atomic="true">{{ t(`companyAboutHolePatterns.staticDrillingIllustrations.examples.${selectedHolePatternDrillingIllustration.key}.description`) }}</p>
     <p class="hole-pattern-static-illustration-drawing-limit">{{ t('companyAboutHolePatterns.staticDrillingIllustrations.drawingLimit') }}</p>
+    <HolePatternLacingTopologyPreviewDialog
+      v-if="isHolePatternLacingTopologyPreviewDialogOpen"
+      :initial-topology-selection="selectedHolePatternLacingTopologyPreviewInitialSelection"
+      @close="closeHolePatternLacingTopologyPreviewDialog"
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, defineAsyncComponent, nextTick, ref } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 
 const { t } = useI18n()
+const HolePatternLacingTopologyPreviewDialog = defineAsyncComponent(() => import('~/components/company/HolePatternLacingTopologyPreviewDialog.vue'))
 const localePath = useLocalePath()
 const holePatternAxialDrillingIllustrationImagePath = '/company/ourstory/holepatterns/left-right-offset-rim-holes-and-hub-flange-axial-drilling-projection.svg'
 
 const holePatternStaticDrillingIllustrationExamples = [
   {
     key: 'radial',
+    cross: 0,
     wheelImagePath: '/company/ourstory/holepatterns/32-hole-radial-single-flange-lacing-with-counted-crossings.svg',
     longitudinalImagePath: '/company/ourstory/holepatterns/radial-lacing-longitudinal-rim-hole-drilling-detail.svg',
   },
   {
     key: 'twoCross',
+    cross: 2,
     wheelImagePath: '/company/ourstory/holepatterns/32-hole-two-cross-single-flange-lacing-with-counted-crossings.svg',
     longitudinalImagePath: '/company/ourstory/holepatterns/two-cross-lacing-longitudinal-rim-hole-drilling-detail.svg',
   },
   {
     key: 'threeCross',
+    cross: 3,
     wheelImagePath: '/company/ourstory/holepatterns/32-hole-three-cross-single-flange-lacing-with-counted-crossings.svg',
     longitudinalImagePath: '/company/ourstory/holepatterns/three-cross-lacing-longitudinal-rim-hole-drilling-detail.svg',
   },
 ] as const
 
 const selectedHolePatternDrillingIllustrationKey = ref<typeof holePatternStaticDrillingIllustrationExamples[number]['key']>('twoCross')
+const isHolePatternLacingTopologyPreviewDialogOpen = ref(false)
+const holePatternLacingTopologyPreviewDialogTriggerElement = ref<HTMLButtonElement | null>(null)
+const selectedHolePatternLacingTopologyPreviewInitialSelection = computed(() => ({
+  holeCount: 32,
+  distribution: 'symmetric_1to1' as const,
+  cross: selectedHolePatternDrillingIllustration.value.cross,
+  spokeHeadStyle: 'j_bend' as const,
+}))
+
+async function closeHolePatternLacingTopologyPreviewDialog(): Promise<void> {
+  isHolePatternLacingTopologyPreviewDialogOpen.value = false
+  await nextTick()
+  holePatternLacingTopologyPreviewDialogTriggerElement.value?.focus()
+}
+
+function openHolePatternLacingTopologyPreviewDialog(): void {
+  isHolePatternLacingTopologyPreviewDialogOpen.value = true
+}
 const selectedHolePatternDrillingIllustration = computed(() => (
   holePatternStaticDrillingIllustrationExamples.find((drillingIllustrationExample) => (
     drillingIllustrationExample.key === selectedHolePatternDrillingIllustrationKey.value
@@ -160,6 +202,46 @@ const selectedHolePatternDrillingIllustration = computed(() => (
   line-height: 1.7;
 }
 
+.hole-pattern-illustrations-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+}
+
+.hole-pattern-topology-preview-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: var(--tz-pill-button-min-height);
+  padding: var(--tz-pill-button-padding-block) 1rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 9999px;
+  color: var(--tz-text-primary);
+  background: var(--tz-card-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: var(--tz-pill-button-line-height);
+  cursor: pointer;
+}
+
+.hole-pattern-topology-preview-button svg {
+  flex-shrink: 0;
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.hole-pattern-topology-preview-button:hover {
+  border-color: var(--tz-site-accent);
+  color: var(--tz-text-accent);
+}
+
+.hole-pattern-topology-preview-button:focus-visible {
+  outline: 2px solid var(--tz-action-primary);
+  outline-offset: 3px;
+}
 .hole-pattern-topology-simulator-link {
   display: inline-flex;
   align-items: center;
@@ -260,7 +342,7 @@ const selectedHolePatternDrillingIllustration = computed(() => (
 .hole-pattern-illustration-grid figcaption p {
   margin: 0.4rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -291,7 +373,7 @@ const selectedHolePatternDrillingIllustration = computed(() => (
   margin: 1rem 0 0;
   list-style: none;
   color: var(--tz-text-secondary);
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .hole-pattern-illustration-legend li {
@@ -322,7 +404,7 @@ const selectedHolePatternDrillingIllustration = computed(() => (
   padding-top: 1rem;
   border-top: 1px solid var(--tz-border-subtle);
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.7;
 }
 

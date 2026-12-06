@@ -188,7 +188,7 @@ const setActiveItem = (index: number) => {
 
 .home-hero-visual-showcase-mobile__detail-title {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.2;
 }
@@ -196,7 +196,7 @@ const setActiveItem = (index: number) => {
 .home-hero-visual-showcase-mobile__detail-description {
   margin: 0.3rem 0 0;
   color: rgba(17, 19, 24, 0.7);
-  font-size: 0.68rem;
+  font-size: 14px;
   line-height: 1.4;
 }
 

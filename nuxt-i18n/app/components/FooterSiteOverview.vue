@@ -121,7 +121,7 @@ onMounted(() => {
 
 .footer-site-overview__content {
   min-width: 0;
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1.7;
   color: var(--tz-text-secondary);
 }

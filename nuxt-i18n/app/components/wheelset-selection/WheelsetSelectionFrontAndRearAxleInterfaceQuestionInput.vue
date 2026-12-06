@@ -9,47 +9,120 @@
       {{ t('wheelsetSelectionAssistant.states.retry') }}
     </button>
   </div>
-  <p v-else-if="frontStandards.length === 0 || rearStandards.length === 0" class="wheelset-axle-question-input__state" role="status">
-    {{ t('fitmentCatalog.states.noAxleInterfaceStandards') }}
-  </p>
   <div v-else class="wheelset-axle-question-input__selectors">
-    <label class="wheelset-axle-question-input__field" for="wheelset-selection-front-axle-standard">
-      <span>
+    <fieldset class="wheelset-axle-question-input__position">
+      <legend>
         {{ t('fitmentCatalog.axleInterface.positions.front') }}
         ·
         {{ t('fitmentCatalog.axleInterface.hubOverLocknutDimension') }}
-      </span>
-      <select
-        id="wheelset-selection-front-axle-standard"
-        v-model="selectedFrontStandardCode"
-        :disabled="isSelecting"
-        @change="submitWhenBothAxlesAreSelected"
-      >
-        <option value="" disabled>{{ t('fitmentCatalog.entry.axleInterfaceStandards') }}</option>
-        <option v-for="standard in frontStandards" :key="standard.standard_code" :value="standard.standard_code">
-          {{ formatStandardLabel(standard) }}
-        </option>
-      </select>
-    </label>
+      </legend>
+      <div class="wheelset-axle-question-input__choices">
+        <label
+          v-for="standard in frontStandards"
+          :key="standard.standard_code"
+          class="wheelset-axle-question-input__choice"
+          :class="{ 'is-selected': selectedFrontStandardCode === standard.standard_code }"
+        >
+          <input
+            v-model="selectedFrontStandardCode"
+            type="radio"
+            name="wheelset-selection-front-axle-standard"
+            :value="standard.standard_code"
+            :disabled="isSelecting"
+            @change="submitWhenBothAxlesAreSelected"
+          >
+          <span class="wheelset-axle-question-input__indicator" aria-hidden="true">
+            <span />
+          </span>
+          <span class="wheelset-axle-question-input__choice-details">
+            <span class="wheelset-axle-question-input__dimension">
+              {{ axleTypeLabel(standard) }} · {{ formatAxleDimension(standard) }}
+            </span>
+            <span v-if="standard.interface_variant" class="wheelset-axle-question-input__variant">
+              {{ formatInterfaceVariant(standard.interface_variant) }}
+            </span>
+          </span>
+        </label>
+        <label
+          class="wheelset-axle-question-input__choice wheelset-axle-question-input__choice--unknown"
+          :class="{ 'is-selected': selectedFrontStandardCode === unknownStandardCode }"
+        >
+          <input
+            v-model="selectedFrontStandardCode"
+            type="radio"
+            name="wheelset-selection-front-axle-standard"
+            :value="unknownStandardCode"
+            :disabled="isSelecting"
+            @change="submitWhenBothAxlesAreSelected"
+          >
+          <span class="wheelset-axle-question-input__indicator" aria-hidden="true">
+            <span />
+          </span>
+          <span class="wheelset-axle-question-input__choice-details">
+            <span class="wheelset-axle-question-input__dimension">
+              {{ t('wheelsetSelectionAssistant.axleQuestion.unknown') }}
+            </span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
 
-    <label class="wheelset-axle-question-input__field" for="wheelset-selection-rear-axle-standard">
-      <span>
+    <fieldset class="wheelset-axle-question-input__position">
+      <legend>
         {{ t('fitmentCatalog.axleInterface.positions.rear') }}
         ·
         {{ t('fitmentCatalog.axleInterface.hubOverLocknutDimension') }}
-      </span>
-      <select
-        id="wheelset-selection-rear-axle-standard"
-        v-model="selectedRearStandardCode"
-        :disabled="isSelecting"
-        @change="submitWhenBothAxlesAreSelected"
-      >
-        <option value="" disabled>{{ t('fitmentCatalog.entry.axleInterfaceStandards') }}</option>
-        <option v-for="standard in rearStandards" :key="standard.standard_code" :value="standard.standard_code">
-          {{ formatStandardLabel(standard) }}
-        </option>
-      </select>
-    </label>
+      </legend>
+      <div class="wheelset-axle-question-input__choices">
+        <label
+          v-for="standard in rearStandards"
+          :key="standard.standard_code"
+          class="wheelset-axle-question-input__choice"
+          :class="{ 'is-selected': selectedRearStandardCode === standard.standard_code }"
+        >
+          <input
+            v-model="selectedRearStandardCode"
+            type="radio"
+            name="wheelset-selection-rear-axle-standard"
+            :value="standard.standard_code"
+            :disabled="isSelecting"
+            @change="submitWhenBothAxlesAreSelected"
+          >
+          <span class="wheelset-axle-question-input__indicator" aria-hidden="true">
+            <span />
+          </span>
+          <span class="wheelset-axle-question-input__choice-details">
+            <span class="wheelset-axle-question-input__dimension">
+              {{ axleTypeLabel(standard) }} · {{ formatAxleDimension(standard) }}
+            </span>
+            <span v-if="standard.interface_variant" class="wheelset-axle-question-input__variant">
+              {{ formatInterfaceVariant(standard.interface_variant) }}
+            </span>
+          </span>
+        </label>
+        <label
+          class="wheelset-axle-question-input__choice wheelset-axle-question-input__choice--unknown"
+          :class="{ 'is-selected': selectedRearStandardCode === unknownStandardCode }"
+        >
+          <input
+            v-model="selectedRearStandardCode"
+            type="radio"
+            name="wheelset-selection-rear-axle-standard"
+            :value="unknownStandardCode"
+            :disabled="isSelecting"
+            @change="submitWhenBothAxlesAreSelected"
+          >
+          <span class="wheelset-axle-question-input__indicator" aria-hidden="true">
+            <span />
+          </span>
+          <span class="wheelset-axle-question-input__choice-details">
+            <span class="wheelset-axle-question-input__dimension">
+              {{ t('wheelsetSelectionAssistant.axleQuestion.unknown') }}
+            </span>
+          </span>
+        </label>
+      </div>
+    </fieldset>
   </div>
 </template>
 
@@ -71,6 +144,7 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const { fetchAxleInterfaceStandards } = useFitmentCatalogApi()
 const standards = ref<FitmentAxleInterfaceStandard[]>([])
+const unknownStandardCode = 'unknown'
 const selectedFrontStandardCode = ref('')
 const selectedRearStandardCode = ref('')
 const isLoading = ref(false)
@@ -110,22 +184,36 @@ const formatInterfaceVariant = (interfaceVariant: string) => (
     .replace(/\bMm\b/g, 'mm')
 )
 
-const formatStandardLabel = (standard: FitmentAxleInterfaceStandard) => {
-  const axleTypeTranslationKey = {
+const axleTypeLabel = (standard: FitmentAxleInterfaceStandard) => {
+  const translationKey = {
     quick_release: 'quickRelease',
     thru_axle: 'thruAxle',
     bolt_on: 'boltOn',
     other: 'other',
   }[standard.axle_type]
+
+  const label = t(`fitmentCatalog.axleInterface.axleTypes.${translationKey}`)
+  return standard.axle_type === 'quick_release' ? `${label} QR` : label
+}
+
+const formatAxleDimension = (standard: FitmentAxleInterfaceStandard) => {
+  const old = standard.hub_over_locknut_dimension_mm
+  const interfaceDiameter = standard.dropout_interface_diameter_mm
+  const dimensionLabel = t('fitmentCatalog.axleInterface.millimetres')
+
+  return interfaceDiameter == null
+    ? `${old} ${dimensionLabel} OLD`
+    : `${old} × ${interfaceDiameter} ${dimensionLabel}`
+}
+
+const formatStandardLabel = (standard: FitmentAxleInterfaceStandard) => {
   const positionLabel = t(`fitmentCatalog.axleInterface.positions.${standard.position}`)
-  const axleTypeLabel = t(`fitmentCatalog.axleInterface.axleTypes.${axleTypeTranslationKey}`)
+  const axleTypeName = axleTypeLabel(standard)
   const interfaceVariantLabel = formatInterfaceVariant(standard.interface_variant)
   const standardDetails = [
     positionLabel,
-    `${t('fitmentCatalog.axleInterface.hubOverLocknutDimension')} ${standard.hub_over_locknut_dimension_mm} ${t('fitmentCatalog.axleInterface.millimetres')}`,
-    axleTypeLabel,
+    `${axleTypeName} · ${formatAxleDimension(standard)}`,
     interfaceVariantLabel,
-    standard.standard_code,
   ].filter(Boolean)
 
   return standardDetails.join(' · ')
@@ -133,19 +221,25 @@ const formatStandardLabel = (standard: FitmentAxleInterfaceStandard) => {
 
 const submitWhenBothAxlesAreSelected = () => {
   if (props.isSelecting || hasEmittedSelection) return
+  const frontIsUnknown = selectedFrontStandardCode.value === unknownStandardCode
+  const rearIsUnknown = selectedRearStandardCode.value === unknownStandardCode
   const frontStandard = frontStandards.value.find(standard => standard.standard_code === selectedFrontStandardCode.value)
   const rearStandard = rearStandards.value.find(standard => standard.standard_code === selectedRearStandardCode.value)
-  if (!frontStandard || !rearStandard) return
+  if ((!frontIsUnknown && !frontStandard) || (!rearIsUnknown && !rearStandard)) return
 
   hasEmittedSelection = true
   emit('selectAxleInterfaces', {
     front: {
-      standardCode: frontStandard.standard_code,
-      label: formatStandardLabel(frontStandard),
+      standardCode: frontStandard?.standard_code || unknownStandardCode,
+      label: frontStandard
+        ? formatStandardLabel(frontStandard)
+        : `${t('fitmentCatalog.axleInterface.positions.front')} · ${t('wheelsetSelectionAssistant.axleQuestion.unknown')}`,
     },
     rear: {
-      standardCode: rearStandard.standard_code,
-      label: formatStandardLabel(rearStandard),
+      standardCode: rearStandard?.standard_code || unknownStandardCode,
+      label: rearStandard
+        ? formatStandardLabel(rearStandard)
+        : `${t('fitmentCatalog.axleInterface.positions.rear')} · ${t('wheelsetSelectionAssistant.axleQuestion.unknown')}`,
     },
   })
 }
@@ -164,25 +258,117 @@ onMounted(loadAxleInterfaceStandards)
   scrollbar-gutter: stable;
 }
 
-.wheelset-axle-question-input__field {
-  display: grid;
+.wheelset-axle-question-input__position {
   min-width: 0;
-  gap: 0.55rem;
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.wheelset-axle-question-input__position legend {
+  margin-bottom: 0.55rem;
   color: var(--tz-text-primary);
   font-size: 0.88rem;
   font-weight: 800;
 }
 
-.wheelset-axle-question-input__field select {
-  width: 100%;
-  min-height: 2.85rem;
+.wheelset-axle-question-input__choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.wheelset-axle-question-input__choice {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 3.5rem;
+  align-items: flex-start;
+  gap: 0.55rem;
   border: 1px solid var(--quickbuy-divider-strong, var(--tz-border-strong));
   border-radius: 0.75rem;
   background: var(--quickbuy-panel-surface-raised, var(--tz-surface-muted));
-  padding: 0.55rem 0.75rem;
+  padding: 0.65rem;
   color: var(--tz-text-primary);
-  font-size: 0.88rem;
-  font-weight: 650;
+  cursor: pointer;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.wheelset-axle-question-input__choice:hover {
+  border-color: color-mix(in srgb, var(--tz-site-accent, #059669) 55%, var(--tz-border-strong));
+}
+
+.wheelset-axle-question-input__choice.is-selected {
+  border-color: var(--tz-site-accent, #059669);
+  background: color-mix(in srgb, var(--quickbuy-panel-surface-raised, var(--tz-surface-muted)) 84%, var(--tz-site-accent, #059669));
+}
+
+.wheelset-axle-question-input__choice:focus-within {
+  outline: 2px solid var(--tz-site-accent, #059669);
+  outline-offset: 2px;
+}
+
+.wheelset-axle-question-input__choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.wheelset-axle-question-input__indicator {
+  display: grid;
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-top: 0.08rem;
+  border: 2px solid var(--tz-border-strong);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.wheelset-axle-question-input__indicator > span {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: var(--tz-site-accent, #059669);
+  opacity: 0;
+  transform: scale(0.55);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.wheelset-axle-question-input__choice.is-selected .wheelset-axle-question-input__indicator {
+  border-color: var(--tz-site-accent, #059669);
+}
+
+.wheelset-axle-question-input__choice.is-selected .wheelset-axle-question-input__indicator > span {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.wheelset-axle-question-input__choice-details {
+  display: grid;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.wheelset-axle-question-input__dimension {
+  font-size: 1rem;
+  font-weight: 850;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.wheelset-axle-question-input__variant {
+  color: var(--tz-text-secondary, #cbd5e1);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .wheelset-axle-question-input__state {
@@ -206,7 +392,7 @@ onMounted(loadAxleInterfaceStandards)
   background: var(--tz-site-accent, #059669);
   padding: 0.4rem 0.9rem;
   color: #ffffff;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 800;
 }
 

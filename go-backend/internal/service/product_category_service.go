@@ -202,31 +202,20 @@ func (s *ProductCategoryService) BuildProductBreadcrumb(item product.Product, lo
 
 	byID := productCategoriesByID(categories)
 	categoryID := *item.ProductCategoryID
-	chain := make([]product.ProductCategory, 0, ProductCategoryMaxDepth)
-	visited := make(map[uint]struct{}, len(byID))
-	for currentID := categoryID; currentID > 0; {
-		if _, seen := visited[currentID]; seen {
-			result.Status = "unavailable"
-			result.Reason = "category_cycle"
-			return result, nil
-		}
-		visited[currentID] = struct{}{}
-
-		category, ok := byID[currentID]
-		if !ok || !category.IsEnabled || strings.TrimSpace(category.Slug) == "" {
-			result.Status = "unavailable"
-			result.Reason = "category_path_incomplete"
-			return result, nil
-		}
-		chain = append(chain, category)
-		if category.ParentID == nil {
-			break
-		}
-		currentID = *category.ParentID
+	category, found := byID[categoryID]
+	if !found {
+		result.Status = "unavailable"
+		result.Reason = "category_path_incomplete"
+		return result, nil
 	}
-
-	for left, right := 0, len(chain)-1; left < right; left, right = left+1, right-1 {
-		chain[left], chain[right] = chain[right], chain[left]
+	chain, reason, err := resolveProductCategoryAncestorPath(category, productCategoryPathLookupFromMap(byID), true)
+	if err != nil {
+		return nil, err
+	}
+	if reason != "" {
+		result.Status = "unavailable"
+		result.Reason = reason
+		return result, nil
 	}
 
 	categorySlugs := make([]string, 0, len(chain))
@@ -494,9 +483,6 @@ func (s *ProductCategoryService) Update(id uint, input ProductCategoryInput) (*P
 		if !category.IsEnabled {
 			return nil, fmt.Errorf("%w: %s must remain enabled", ErrProductCategorySystemProtected, existing.Slug)
 		}
-		if _, ok := systemProductCategoryDefinitionForSlug(existing.Slug); !ok {
-			return nil, fmt.Errorf("%w: unknown system category %s", ErrProductCategorySystemProtected, existing.Slug)
-		}
 	}
 
 	exists, err := s.repo.ExistsBySlug(category.Slug, id)
@@ -534,23 +520,9 @@ func (s *ProductCategoryService) Update(id uint, input ProductCategoryInput) (*P
 		return nil, err
 	}
 	category.Depth = newDepth
-
-	if definition, ok := systemProductCategoryDefinitionForSlug(existing.Slug); ok && definition.Depth > 0 {
-		if category.Depth != definition.Depth {
-			return nil, fmt.Errorf("%w: %s must remain at depth %d", ErrProductCategorySystemProtected, existing.Slug, definition.Depth)
-		}
-		if definition.Parent == "" {
-			if category.ParentID != nil {
-				return nil, fmt.Errorf("%w: %s must remain a root category", ErrProductCategorySystemProtected, existing.Slug)
-			}
-		} else {
-			parentID, parentErr := systemProductCategoryParentID(all, definition.Parent)
-			if parentErr != nil {
-				return nil, parentErr
-			}
-			if category.ParentID == nil || *category.ParentID != parentID {
-				return nil, fmt.Errorf("%w: %s must remain under %s", ErrProductCategorySystemProtected, existing.Slug, definition.Parent)
-			}
+	if isSystemProductCategorySlug(existing.Slug) {
+		if err := validateEnabledSystemProductCategoryPathWithLookup(*category, productCategoryPathLookupFromMap(byID)); err != nil {
+			return nil, err
 		}
 	}
 
@@ -992,28 +964,17 @@ func applyProductCategoryRoutePaths(
 }
 
 func productCategoryRoutePath(id uint, locale string, byID map[uint]product.ProductCategory) string {
-	segments := make([]string, 0, ProductCategoryMaxDepth)
-	visited := make(map[uint]struct{}, len(byID))
-	currentID := id
-	for currentID > 0 {
-		if _, seen := visited[currentID]; seen {
-			return ""
-		}
-		visited[currentID] = struct{}{}
-
-		category, ok := byID[currentID]
-		if !ok || strings.TrimSpace(category.Slug) == "" {
-			return ""
-		}
-		segments = append(segments, category.Slug)
-		if category.ParentID == nil {
-			break
-		}
-		currentID = *category.ParentID
+	category, found := byID[id]
+	if !found {
+		return ""
 	}
-
-	for left, right := 0, len(segments)-1; left < right; left, right = left+1, right-1 {
-		segments[left], segments[right] = segments[right], segments[left]
+	chain, reason, err := resolveProductCategoryAncestorPath(category, productCategoryPathLookupFromMap(byID), false)
+	if err != nil || reason != "" {
+		return ""
+	}
+	segments := make([]string, 0, len(chain))
+	for _, item := range chain {
+		segments = append(segments, item.Slug)
 	}
 	return seodomain.BuildCategoryRoute(locale, segments...).Path
 }

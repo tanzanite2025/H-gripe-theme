@@ -249,7 +249,7 @@ const tirePressureSectionTabs = computed(() => [
   min-width: 40rem;
   border-collapse: collapse;
   color: var(--tz-text-primary);
-  font-size: 0.75rem;
+  font-size: 14px;
   text-align: left;
 }
 
@@ -286,7 +286,7 @@ const tirePressureSectionTabs = computed(() => [
   border-radius: 0.35rem;
   background: var(--tz-surface-muted);
   color: var(--tz-text-primary);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0;
   line-height: 1.2;

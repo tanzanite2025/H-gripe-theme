@@ -15,7 +15,7 @@
       </h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div v-for="key in primaryAppearanceOptionKeys" :key="key" class="premium-card p-5">
-          <span class="inline-block text-xs font-medium tz-text-secondary tz-surface-panel px-2 py-1 rounded border tz-border-subtle mb-3">
+          <span class="inline-block text-[14px] font-medium tz-text-secondary tz-surface-panel px-2 py-1 rounded border tz-border-subtle mb-3">
             {{ t('companyAboutAppearance.primaryAppearance.label') }}
           </span>
           <h3 class="font-bold tz-text-primary mb-2">
@@ -52,7 +52,7 @@
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="premium-card p-6 border-l-4 border-l-[var(--tz-site-accent)]">
-          <span class="inline-block text-xs font-medium tz-text-secondary tz-surface-panel px-2 py-1 rounded border tz-border-subtle mb-3">
+          <span class="inline-block text-[14px] font-medium tz-text-secondary tz-surface-panel px-2 py-1 rounded border tz-border-subtle mb-3">
             {{ t('companyAboutAppearance.brakeTracks.recommendedLabel') }}
           </span>
           <h3 class="font-bold tz-text-primary mb-2">
@@ -63,7 +63,7 @@
           </p>
         </div>
         <div class="premium-card p-6">
-          <span class="inline-block text-xs font-medium tz-text-secondary tz-surface-panel px-2 py-1 rounded border tz-border-subtle mb-3">
+          <span class="inline-block text-[14px] font-medium tz-text-secondary tz-surface-panel px-2 py-1 rounded border tz-border-subtle mb-3">
             {{ t('companyAboutAppearance.brakeTracks.optionalLabel') }}
           </span>
           <h3 class="font-bold tz-text-primary mb-2">

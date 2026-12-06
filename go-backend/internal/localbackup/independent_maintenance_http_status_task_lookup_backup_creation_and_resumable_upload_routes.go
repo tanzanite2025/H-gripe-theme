@@ -34,6 +34,14 @@ func (manager *Manager) serveMaintenanceStatusTasksBackupAndUploadRoute(response
 		writeMaintenanceJSON(response, http.StatusOK, map[string]any{"tasks": tasks})
 		return true
 	}
+	if len(segments) == 3 && segments[0] == "api" && segments[1] == "tasks" && request.Method == http.MethodDelete {
+		if err := manager.DeleteBackupTaskRecord(segments[2]); err != nil {
+			writeMaintenanceError(response, err)
+			return true
+		}
+		writeMaintenanceJSON(response, http.StatusOK, map[string]string{"message": "备份记录已删除"})
+		return true
+	}
 	if path == "/api/backups" && request.Method == http.MethodPost {
 		var body struct {
 			Confirmation string `json:"confirmation"`

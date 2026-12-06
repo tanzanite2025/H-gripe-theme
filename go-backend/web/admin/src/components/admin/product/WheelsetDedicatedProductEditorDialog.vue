@@ -19,9 +19,9 @@
           @wheel.stop
           @touchmove.stop
         >
-          <ol class="grid gap-1.5 rounded-lg border border-dashed bg-muted/20 p-2 text-xs text-muted-foreground sm:grid-cols-2 xl:grid-cols-5">
+          <ol class="grid gap-1.5 rounded-lg border border-dashed bg-muted/20 p-2 text-[14px] text-muted-foreground sm:grid-cols-2 xl:grid-cols-5">
             <li v-for="step in wheelsetEditorSteps" :key="step.no" class="flex min-w-0 items-center gap-2 rounded-md bg-background/70 px-2.5 py-1.5">
-              <span class="font-mono text-[10px] font-black text-primary">{{ step.no }}</span>
+              <span class="font-mono text-[14px] font-black text-primary">{{ step.no }}</span>
               <strong class="min-w-0 truncate text-foreground">{{ step.label }}</strong>
             </li>
           </ol>
@@ -103,7 +103,7 @@
                 @set-active="(...args) => emit('set-variant-active', ...args)"
               />
             </div>
-            <p v-if="errors.variants" class="mt-2 text-xs font-medium text-destructive">{{ errors.variants }}</p>
+            <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
           <ProductProfitabilitySection

@@ -29,7 +29,7 @@
           <AdminFormField label="折扣值" required :error="errors.value">
             <div class="relative">
               <Input v-model="form.value" type="text" inputmode="decimal" class="pr-10" @input="emit('clear-error', 'value')" />
-              <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-xs text-muted-foreground">
+              <span class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[14px] text-muted-foreground">
                 {{ form.type === 'percentage' ? '%' : '元' }}
               </span>
             </div>
@@ -48,8 +48,8 @@
           </AdminFormField>
           <div class="flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5">
             <div>
-              <span class="text-xs font-bold uppercase tracking-wider">启用优惠券 / ENABLED</span>
-              <p class="mt-0.5 text-xs text-muted-foreground">停用后无法在结账时使用。</p>
+              <span class="text-[14px] font-bold uppercase tracking-wider">启用优惠券 / ENABLED</span>
+              <p class="mt-0.5 text-[14px] text-muted-foreground">停用后无法在结账时使用。</p>
             </div>
             <Switch v-model="form.enabled" aria-label="启用优惠券" />
           </div>
@@ -68,13 +68,13 @@
           <h3 class="text-sm font-black tracking-tighter uppercase text-foreground">适用范围</h3>
           <div class="grid gap-4 sm:grid-cols-2">
             <AdminFormField label="适用商品" description="JSON 数组；留空表示全部商品">
- <Textarea v-model="form.applicable_products" class="min-h-20 font-mono text-xs" placeholder='[1, 2, 3]'/>
+ <Textarea v-model="form.applicable_products" class="min-h-20 font-mono text-[14px]" placeholder='[1, 2, 3]'/>
             </AdminFormField>
             <AdminFormField label="排除商品" description="JSON 数组">
- <Textarea v-model="form.excluded_products" class="min-h-20 font-mono text-xs" placeholder='[4, 5]'/>
+ <Textarea v-model="form.excluded_products" class="min-h-20 font-mono text-[14px]" placeholder='[4, 5]'/>
             </AdminFormField>
             <AdminFormField label="适用分类" description="JSON 数组；留空表示全部分类" class="sm:col-span-2">
- <Textarea v-model="form.applicable_categories" class="min-h-20 font-mono text-xs" placeholder='["bracelets","rings"]'/>
+ <Textarea v-model="form.applicable_categories" class="min-h-20 font-mono text-[14px]" placeholder='["bracelets","rings"]'/>
             </AdminFormField>
           </div>
         </div>

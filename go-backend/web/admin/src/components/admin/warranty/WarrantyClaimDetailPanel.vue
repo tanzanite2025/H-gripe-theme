@@ -14,18 +14,18 @@
     <CardContent class="space-y-4 p-4">
       <div v-if="!selectedClaim" class="flex min-h-72 flex-col items-center justify-center text-center text-muted-foreground">
         <FileWarning class="mb-2 size-8 opacity-55" />
-        <p class="text-xs leading-6">从左侧列表选择一个保修申请，查看详情并填写处理记录。</p>
+        <p class="text-[14px] leading-6">从左侧列表选择一个保修申请，查看详情并填写处理记录。</p>
       </div>
 
       <template v-else>
         <section class="rounded-2xl border p-3">
           <div class="mb-3 flex items-center justify-between gap-2">
-            <h3 class="text-xs font-black uppercase tracking-wider">申请</h3>
+            <h3 class="text-[14px] font-black uppercase tracking-wider">申请</h3>
             <AdminStatusBadge :tone="claimStatusTone(selectedClaim.status)">
               {{ claimStatusLabel(selectedClaim.status) }}
             </AdminStatusBadge>
           </div>
-          <dl class="grid grid-cols-2 gap-2 text-xs">
+          <dl class="grid grid-cols-2 gap-2 text-[14px]">
             <DetailItem label="Claim ID">#{{ selectedClaim.id }}</DetailItem>
             <DetailItem label="Order" class="col-span-2">{{ selectedClaim.order_number || '-'}}</DetailItem>
             <DetailItem label="Email" class="col-span-2">{{ selectedClaim.email || '-'}}</DetailItem>
@@ -34,10 +34,10 @@
 
         <section class="rounded-2xl border p-3">
           <div class="mb-2 flex items-center justify-between gap-2">
-            <h3 class="text-xs font-black uppercase tracking-wider">订单行绑定</h3>
-            <span class="text-[10px] font-mono text-muted-foreground/70">ORDER ITEM</span>
+            <h3 class="text-[14px] font-black uppercase tracking-wider">订单行绑定</h3>
+            <span class="text-[14px] font-mono text-muted-foreground/70">ORDER ITEM</span>
           </div>
-          <div v-if="!selectedClaim.order_number" class="rounded-xl bg-muted/35 p-3 text-xs leading-5 text-muted-foreground">
+          <div v-if="!selectedClaim.order_number" class="rounded-xl bg-muted/35 p-3 text-[14px] leading-5 text-muted-foreground">
             当前申请没有订单号，不能绑定订单行。这里保持真实为空，不用文本备注兜底。
           </div>
           <div v-else class="space-y-2">
@@ -57,7 +57,7 @@
               </SelectContent>
             </Select>
             <div class="flex items-center justify-between gap-3">
-              <span class="truncate text-[10px] text-muted-foreground/70">
+              <span class="truncate text-[14px] text-muted-foreground/70">
                 当前：{{ orderItemLabel(selectedClaim.order_item) }}
               </span>
               <Button
@@ -75,14 +75,14 @@
         </section>
 
         <section class="rounded-2xl border p-3">
-          <h3 class="mb-2 text-xs font-black uppercase tracking-wider">问题描述</h3>
- <p class="whitespace-pre-wrap text-xs leading-5 text-foreground">{{ selectedClaim.description || '-'}}</p>
+          <h3 class="mb-2 text-[14px] font-black uppercase tracking-wider">问题描述</h3>
+ <p class="whitespace-pre-wrap text-[14px] leading-5 text-foreground">{{ selectedClaim.description || '-'}}</p>
         </section>
 
         <section class="rounded-2xl border p-3">
           <div class="mb-2 flex items-center justify-between gap-2">
-            <h3 class="text-xs font-black uppercase tracking-wider">处理备注</h3>
-            <span class="text-[10px] font-mono text-muted-foreground/70">RESOLUTION</span>
+            <h3 class="text-[14px] font-black uppercase tracking-wider">处理备注</h3>
+            <span class="text-[14px] font-mono text-muted-foreground/70">RESOLUTION</span>
           </div>
           <Textarea
             :model-value="resolutionDraft"
@@ -92,7 +92,7 @@
             @update:model-value="$emit('update-resolution-draft', String($event))"
           />
           <div class="mt-3 flex items-center justify-between gap-3">
-            <span class="text-[10px] text-muted-foreground/70">最后处理：{{ formatDateTime(selectedClaim.processed_at) }}</span>
+            <span class="text-[14px] text-muted-foreground/70">最后处理：{{ formatDateTime(selectedClaim.processed_at) }}</span>
             <Button
               size="sm"
               class="rounded-full font-black uppercase tracking-wider"
@@ -107,28 +107,28 @@
 
         <section class="rounded-2xl border p-3">
           <div class="mb-3 flex items-center justify-between gap-2">
-            <h3 class="text-xs font-black uppercase tracking-wider">服务记录</h3>
-            <span class="text-[10px] font-mono text-muted-foreground/70">SERVICE LOG</span>
+            <h3 class="text-[14px] font-black uppercase tracking-wider">服务记录</h3>
+            <span class="text-[14px] font-mono text-muted-foreground/70">SERVICE LOG</span>
           </div>
 
           <div class="space-y-2">
-            <div v-if="serviceRecordsLoading" class="flex items-center gap-2 rounded-xl bg-muted/35 p-3 text-xs text-muted-foreground">
+            <div v-if="serviceRecordsLoading" class="flex items-center gap-2 rounded-xl bg-muted/35 p-3 text-[14px] text-muted-foreground">
               <LoaderCircle class="size-3.5 animate-spin" />
               正在读取服务记录
             </div>
-            <div v-else-if="serviceRecords.length === 0" class="rounded-xl bg-muted/35 p-3 text-xs leading-5 text-muted-foreground">
+            <div v-else-if="serviceRecords.length === 0" class="rounded-xl bg-muted/35 p-3 text-[14px] leading-5 text-muted-foreground">
               暂无服务记录。维修、更换、检测、退款等动作应写到这里，不再挤进处理备注。
             </div>
             <template v-else>
               <div v-for="record in serviceRecords" :key="record.id" class="rounded-xl border p-2">
                 <div class="mb-1 flex items-center justify-between gap-2">
-                  <span class="text-xs font-black">{{ serviceTypeLabel(record.service_type) }}</span>
+                  <span class="text-[14px] font-black">{{ serviceTypeLabel(record.service_type) }}</span>
                   <AdminStatusBadge :tone="serviceStatusTone(record.status)">
                     {{ serviceStatusLabel(record.status) }}
                   </AdminStatusBadge>
                 </div>
-                <p class="whitespace-pre-wrap text-xs leading-5 text-foreground">{{ record.summary }}</p>
-                <p class="mt-1 text-[10px] text-muted-foreground/70">
+                <p class="whitespace-pre-wrap text-[14px] leading-5 text-foreground">{{ record.summary }}</p>
+                <p class="mt-1 text-[14px] text-muted-foreground/70">
                   {{ formatMoney(record.cost_amount, record.currency) }} · {{ formatDateTime(record.performed_at || record.created_at) }}
                 </p>
               </div>
@@ -252,7 +252,7 @@ const DetailItem = defineComponent({
   },
   setup(props, { slots, attrs }) {
     return () => h('div', { class: ['space-y-1 rounded-xl border p-2', attrs.class] }, [
- h('dt', { class: 'text-[10px] font-black uppercase tracking-widest text-muted-foreground/70'}, props.label),
+ h('dt', { class: 'text-[14px] font-black uppercase tracking-widest text-muted-foreground/70'}, props.label),
  h('dd', { class: 'break-words font-bold text-foreground'}, slots.default ? slots.default() : '-')
     ])
   }

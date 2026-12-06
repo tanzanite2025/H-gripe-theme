@@ -179,7 +179,6 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
         id: 'blog',
         labelKey: 'footer.links.blog',
         labelFallback: 'Blog',
-        title: 'Blog',
         childLabelNamespace: 'blog.nav',
         description: 'Articles, updates, and long-form content.',
         to: '/resources/blog',
@@ -275,8 +274,8 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
       },
       {
         id: 'about',
-        labelKey: 'company.nav.about',
-        labelFallback: 'About',
+        labelKey: 'company.nav.aboutPage',
+        labelFallback: 'Company profile',
         description: 'A short company introduction and entry point for visitors.',
         to: '/company/about',
         icon: 'lucide:landmark',
@@ -336,9 +335,9 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
         // Complete tool routes are listed as cards below, not inferred from
         // page filenames that can have an explicit public path override.
         discoverChildPages: false,
-        labelKey: 'toolsNavigation.label',
-        labelFallback: 'Tools',
-        description: 'Browse interactive tools for bicycle component selection.',
+        labelKey: 'toolsNavigation.overviewLabel',
+        labelFallback: 'Tools overview',
+        description: 'Browse the complete catalog of interactive tools for bicycle component selection.',
         to: '/tools',
         icon: 'lucide:wrench',
         size: 'wide',

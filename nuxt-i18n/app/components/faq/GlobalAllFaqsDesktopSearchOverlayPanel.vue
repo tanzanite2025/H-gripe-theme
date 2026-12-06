@@ -159,7 +159,7 @@ const handleSearchInput = (event: Event) => {
 .global-all-faqs-desktop-search-overlay-panel__eyebrow {
   margin-bottom: 0.3rem;
   color: var(--tz-text-accent);
-  font-size: 0.6rem;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -177,7 +177,7 @@ const handleSearchInput = (event: Event) => {
   max-width: 48rem;
   margin: 0.35rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   line-height: 1.45;
 }
 
@@ -207,7 +207,7 @@ const handleSearchInput = (event: Event) => {
   outline: 0;
   background: transparent;
   color: var(--tz-text-primary);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .global-all-faqs-desktop-search-overlay-panel__search input::placeholder {
@@ -281,7 +281,7 @@ const handleSearchInput = (event: Event) => {
   display: block;
   margin-bottom: 0.18rem;
   color: var(--tz-text-muted);
-  font-size: 0.55rem;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.13em;
   line-height: 1.2;
@@ -291,7 +291,7 @@ const handleSearchInput = (event: Event) => {
 .global-all-faqs-desktop-search-overlay-panel__section-heading h3 {
   margin: 0;
   color: var(--tz-text-primary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 900;
   line-height: 1.25;
 }
@@ -304,7 +304,7 @@ const handleSearchInput = (event: Event) => {
   border: 1px solid rgba(20, 32, 43, 0.16);
   border-radius: 999px;
   color: var(--tz-text-accent);
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -316,7 +316,7 @@ const handleSearchInput = (event: Event) => {
   border: 1px dashed rgba(20, 32, 43, 0.18);
   border-radius: 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.5;
   text-align: center;
 }

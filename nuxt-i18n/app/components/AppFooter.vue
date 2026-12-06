@@ -47,7 +47,7 @@
               <span v-for="icon in paymentIcons" :key="icon.src" class="payment-icon-tile">
                 <img
                   :src="icon.src"
-                  :alt="icon.altKey ? t(icon.altKey) : icon.alt"
+                  :alt="icon.alt"
                   :width="icon.width"
                   :height="icon.height"
                   :class="['payment-icon-tile__img', icon.className]"
@@ -114,7 +114,6 @@ onMounted(() => {
 interface PaymentIcon {
   src: string
   alt: string
-  altKey?: string
   width: number
   height: number
   className?: string
@@ -132,7 +131,6 @@ const paymentIcons: PaymentIcon[] = [
   { src: '/icons/payment/wechatpay.svg', alt: 'WeChat Pay', width: 200, height: 120 },
   { src: '/icons/payment/applepay.svg?v=7', alt: 'Apple Pay', width: 200, height: 120 },
   { src: '/icons/payment/googlepay.svg', alt: 'Google Pay', width: 200, height: 120 },
-  { src: '/icons/payment/default.svg', alt: 'Card Payment', altKey: 'footer.accessibility.cardPayment', width: 750, height: 471 },
 ]
 </script>
 

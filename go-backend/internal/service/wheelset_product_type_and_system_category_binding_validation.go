@@ -29,5 +29,5 @@ func (s *ProductService) validateWheelsetProductTypeAndSystemCategoryBinding(pro
 	if category.Slug != SystemProductCategoryWheelsetSlug || !category.IsEnabled {
 		return fmt.Errorf("%w: wheelset products require the enabled wheelset system category", ErrProductCategoryInvalid)
 	}
-	return nil
+	return s.validateEnabledSystemProductCategoryPath(*category)
 }

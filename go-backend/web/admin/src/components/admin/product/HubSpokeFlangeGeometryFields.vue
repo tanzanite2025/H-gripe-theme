@@ -17,7 +17,7 @@
       <AdminFormField :label="`${label}右法兰 PCD（mm）`">
         <Input v-model="facts.spoke_flange_geometry.right_flange_pcd_mm" type="number" min="0.01" max="150" step="any" />
       </AdminFormField>
-      <p class="text-xs text-muted-foreground sm:col-span-2">左右按骑行者正常坐姿下的车辆左右侧定义。</p>
+      <p class="text-[14px] text-muted-foreground sm:col-span-2">左右按骑行者正常坐姿下的车辆左右侧定义。</p>
     </fieldset>
   </div>
 </template>

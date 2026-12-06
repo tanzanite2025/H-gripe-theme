@@ -125,7 +125,7 @@ const positions = computed(() => {
   gap: 0.75rem;
   border-bottom: 1px solid var(--tz-border-subtle);
   padding: 0.375rem 0;
-  font-size: 0.8125rem;
+  font-size: 14px;
 }
 
 .hub-selected-sku-facts__row dt {

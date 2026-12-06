@@ -133,7 +133,7 @@
       </section>
 
       <div class="pt-6 border-t tz-border-subtle">
-        <p class="text-xs tz-text-muted">{{ t('terms.lastUpdated') }}</p>
+        <p class="text-[14px] tz-text-muted">{{ t('terms.lastUpdated') }}</p>
       </div>
     </div>
   </div>

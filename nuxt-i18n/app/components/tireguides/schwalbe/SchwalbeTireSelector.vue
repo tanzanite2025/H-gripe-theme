@@ -505,7 +505,7 @@ const activeFilterCount = computed(() => [
 
 .schwalbe-selector__label {
   color: var(--tz-text-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
 }
 
@@ -524,7 +524,7 @@ const activeFilterCount = computed(() => [
   color: var(--tz-text-primary);
   padding: 0.55rem 0.7rem;
   font: inherit;
-  font-size: 0.86rem;
+  font-size: 14px;
 }
 
 .schwalbe-selector__search input {
@@ -540,7 +540,7 @@ const activeFilterCount = computed(() => [
   color: var(--tz-action-primary-foreground);
   padding: 0.55rem 0.85rem;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -575,7 +575,7 @@ const activeFilterCount = computed(() => [
   color: var(--tz-text-primary);
   padding: 0;
   font: inherit;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
@@ -598,7 +598,7 @@ const activeFilterCount = computed(() => [
 }
 
 .schwalbe-selector__sort-direction {
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
 }
@@ -666,7 +666,7 @@ const activeFilterCount = computed(() => [
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
   padding: 0 0.2rem;
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
 }
@@ -684,7 +684,7 @@ const activeFilterCount = computed(() => [
   gap: 0.35rem 1rem;
   justify-content: space-between;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
 }
 
 .schwalbe-selector__state {
@@ -740,7 +740,7 @@ const activeFilterCount = computed(() => [
   background: var(--tz-card-surface);
   color: var(--tz-text-primary);
   padding: 0.25rem 0.5rem;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   text-decoration: none;

@@ -39,7 +39,7 @@
           @click="toggleLeft"
           :aria-expanded="leftOpen"
         >
-          <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-xs leading-none">{{ leftArrow }}</span>
+          <span class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[14px] leading-none">{{ leftArrow }}</span>
         </button>
 
         <!-- 左侧内容 -->

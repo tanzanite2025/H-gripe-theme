@@ -10,7 +10,7 @@
         >
           <ImageIcon class="size-5 text-muted-foreground" />
           <span class="text-sm font-medium">上传商品图片</span>
-          <span class="text-xs text-muted-foreground">主图或图库图片，按排序展示在商品页媒体区</span>
+          <span class="text-[14px] text-muted-foreground">主图或图库图片，按排序展示在商品页媒体区</span>
           <UploadSpecHint code="product_image" />
         </button>
 
@@ -22,7 +22,7 @@
         >
           <Video class="size-5 text-muted-foreground" />
           <span class="text-sm font-medium">上传商品视频</span>
-          <span class="text-xs text-muted-foreground">支持 MP4 / MOV / WEBM，视频可配置封面图</span>
+          <span class="text-[14px] text-muted-foreground">支持 MP4 / MOV / WEBM，视频可配置封面图</span>
         </button>
       </div>
 
@@ -54,13 +54,13 @@
           <Plus class="size-3.5" />
           添加视频 URL
         </Button>
-        <span v-if="uploading" class="inline-flex items-center gap-1.5 text-xs text-muted-foreground">
+        <span v-if="uploading" class="inline-flex items-center gap-1.5 text-[14px] text-muted-foreground">
           <LoaderCircle class="size-3.5 animate-spin" />
           媒体上传中…
         </span>
       </div>
 
-      <p v-if="error" class="text-xs font-medium text-destructive">{{ error }}</p>
+      <p v-if="error" class="text-[14px] font-medium text-destructive">{{ error }}</p>
 
       <div v-if="mediaItems.length" class="grid gap-3 lg:grid-cols-2">
         <div
@@ -88,12 +88,12 @@
                 <ImageIcon v-if="mediaItem.media_type === 'image'" class="size-7" />
                 <Video v-else class="size-7" />
               </div>
-              <span class="absolute left-2 top-2 rounded-full bg-background/90 px-2 py-0.5 text-[11px] font-medium shadow-sm">
+              <span class="absolute left-2 top-2 rounded-full bg-background/90 px-2 py-0.5 text-[14px] font-medium shadow-sm">
                 {{ getProductMediaTypeLabel(mediaItem.media_type) }}
               </span>
               <span
                 v-if="mediaItem.is_primary"
-                class="absolute right-2 top-2 rounded-full bg-amber-500 px-2 py-0.5 text-[11px] font-bold text-white shadow-sm"
+                class="absolute right-2 top-2 rounded-full bg-amber-500 px-2 py-0.5 text-[14px] font-bold text-white shadow-sm"
               >
                 主图
               </span>
@@ -136,7 +136,7 @@
                     </SelectItem>
                   </SelectContent>
                 </Select>
-                <p class="mt-1 text-[11px] leading-4 text-muted-foreground">
+                <p class="mt-1 text-[14px] leading-4 text-muted-foreground">
                   可把同一组图片绑定到某个 SKU；其他图片保持为商品公共媒体。
                 </p>
               </AdminFormField>

@@ -138,7 +138,7 @@ useHead(() => ({
 .ourstory-cta__eyebrow {
   margin: 0;
   color: var(--tz-text-accent);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.18em;
   line-height: 1.4;
@@ -182,7 +182,7 @@ useHead(() => ({
 .ourstory-hero__caption {
   margin-top: 0.65rem;
   color: var(--tz-text-muted);
-  font-size: 0.78rem;
+  font-size: 14px;
   line-height: 1.5;
   text-align: center;
 }
@@ -234,7 +234,7 @@ useHead(() => ({
   border-radius: 9999px;
   background: var(--tz-surface-muted);
   color: var(--tz-text-accent);
-  font-size: 0.68rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
 }

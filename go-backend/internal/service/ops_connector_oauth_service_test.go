@@ -9,7 +9,7 @@ import (
 	"commerce-platform/internal/domain/ops"
 )
 
-func TestFinalizeOAuthBindingResultMarksPartialSuccess(t *testing.T) {
+func TestFinalizeOAuthConnectionResultMarksPartialSuccess(t *testing.T) {
 	result := &OpsConnectorOAuthCallbackResult{
 		BoundVPSCount:     1,
 		BoundProjectCount: 2,
@@ -17,25 +17,25 @@ func TestFinalizeOAuthBindingResultMarksPartialSuccess(t *testing.T) {
 		BindingWarnings:   []string{"project sync failed"},
 	}
 
-	finalizeOAuthBindingResult("Hostinger Production", result)
+	finalizeOAuthConnectionResult("Hostinger Production", result)
 
 	if result.Status != "connected_with_warnings" {
 		t.Fatalf("status = %q, want connected_with_warnings", result.Status)
 	}
-	if result.Message != "Hostinger Production connected; bound 1 VPS, 2 projects, and 3 domains; 1 binding or sync warnings require review: project sync failed" {
+	if result.Message != "Hostinger Production connected; resources were not automatically bound; 1 provider connection warnings require review: project sync failed" {
 		t.Fatalf("message = %q, want partial-success summary", result.Message)
 	}
 }
 
-func TestFinalizeOAuthBindingResultMarksCompleteSuccess(t *testing.T) {
+func TestFinalizeOAuthConnectionResultMarksCompleteSuccess(t *testing.T) {
 	result := &OpsConnectorOAuthCallbackResult{}
 
-	finalizeOAuthBindingResult("Cloudflare Production", result)
+	finalizeOAuthConnectionResult("Cloudflare Production", result)
 
 	if result.Status != "connected" {
 		t.Fatalf("status = %q, want connected", result.Status)
 	}
-	if result.Message != "Cloudflare Production connected; bound 0 VPS, 0 projects, and 0 domains" {
+	if result.Message != "Cloudflare Production connected; resources were not automatically bound" {
 		t.Fatalf("message = %q, want complete-success summary", result.Message)
 	}
 }

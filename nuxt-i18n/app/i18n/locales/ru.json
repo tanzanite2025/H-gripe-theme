@@ -794,6 +794,7 @@
   "company": {
     "nav": {
       "about": "О нас",
+      "aboutPage": "О компании",
       "ourStory": "Наша история",
       "globalPartners": "Международные партнёры",
       "oemOdm": "Производство OEM и ODM",
@@ -2021,6 +2022,7 @@
   },
   "toolsNavigation": {
     "label": "Инструменты",
+    "overviewLabel": "Обзор инструментов",
     "eyebrow": "Подбор велосипедных компонентов",
     "description": "Ищите, фильтруйте и сравнивайте характеристики компонентов. Каждый инструмент содержит пояснения к результатам.",
     "openTool": "Открыть инструмент",
@@ -2066,6 +2068,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "axleQuestion": {
+      "unknown": "Не знаю"
     },
     "support": {
       "title": "Need help choosing?",

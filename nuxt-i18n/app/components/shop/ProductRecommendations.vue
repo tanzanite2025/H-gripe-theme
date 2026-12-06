@@ -416,7 +416,7 @@ watch(
   border-radius: 8px;
   background: var(--tz-card-surface);
   color: var(--tz-text-muted);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.2;
   padding: 1rem;

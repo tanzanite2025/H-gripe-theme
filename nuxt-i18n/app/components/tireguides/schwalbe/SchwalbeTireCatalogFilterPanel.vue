@@ -154,7 +154,7 @@ const hasSelection = computed(() => (
   background: var(--tz-card-surface);
   color: var(--tz-text-primary);
   padding: 0.25rem 0.6rem;
-  font-size: 0.76rem;
+  font-size: 14px;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -207,7 +207,7 @@ const hasSelection = computed(() => (
   flex: 0 0 auto;
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 700;
   white-space: nowrap;
 }
@@ -228,7 +228,7 @@ const hasSelection = computed(() => (
   color: var(--tz-text-primary);
   padding: 0.4rem 0.65rem;
   font: inherit;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;

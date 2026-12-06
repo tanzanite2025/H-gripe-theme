@@ -13,7 +13,7 @@ func TestWheelsetRestoreTriggerContractsMatchTheirMigrationBodies(t *testing.T) 
 		body     string
 	}{
 		{"require_wheelset_product_type_and_system_category_binding", productCatalogWheelsetProductTypeAndCategoryBindingFunctionBody},
-		{"protect_wheelset_system_category_identity", productCatalogWheelsetSystemCategoryIdentityProtectionFunctionBody},
+		{"protect_wheelset_system_category_identity", historicalWheelsetCategoryTriggerFunctionBody},
 	} {
 		t.Run(contract.function, func(t *testing.T) {
 			migrationSQL, err := os.ReadFile(filepath.Join("..", "..", "migrations", "442_add_dedicated_wheelset_product_specification.up.sql"))

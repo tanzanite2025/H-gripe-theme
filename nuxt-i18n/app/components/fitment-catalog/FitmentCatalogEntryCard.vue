@@ -109,7 +109,7 @@ const formatDate = (value?: string | null) => {
 .fitment-catalog-entry__brand {
   margin: 0 0 0.2rem;
   color: var(--tz-text-muted);
-  font-size: 0.72rem;
+  font-size: 14px;
   font-weight: 800;
   text-transform: uppercase;
 }
@@ -125,7 +125,7 @@ const formatDate = (value?: string | null) => {
 .fitment-catalog-entry__year {
   flex: 0 0 auto;
   color: var(--tz-action-primary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 800;
   text-align: right;
 }
@@ -143,13 +143,13 @@ const formatDate = (value?: string | null) => {
 
 .fitment-catalog-entry__meta dt {
   color: var(--tz-text-muted);
-  font-size: 0.68rem;
+  font-size: 14px;
 }
 
 .fitment-catalog-entry__meta dd {
   margin: 0.15rem 0 0;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   overflow-wrap: anywhere;
 }
@@ -157,7 +157,7 @@ const formatDate = (value?: string | null) => {
 .fitment-catalog-entry__notes {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.55;
   overflow-wrap: anywhere;
 }

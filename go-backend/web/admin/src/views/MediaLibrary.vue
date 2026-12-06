@@ -21,7 +21,7 @@
     <UploadSpecHint v-if="canCreate" code="media_library_image" compact class="shrink-0" />
 
     <MediaLibraryBusinessPartitionNavigation :selected-partition="filters.libraryPartition" :counts="partitionCounts" @select="selectAndRememberMediaLibraryPartition" />
-    <div v-if="filters.libraryPartition === 'unclassified' || (filters.libraryPartition === 'operational' && partitionCounts.unclassified)" class="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-xs text-muted-foreground">
+    <div v-if="filters.libraryPartition === 'unclassified' || (filters.libraryPartition === 'operational' && partitionCounts.unclassified)" class="flex shrink-0 flex-wrap items-center justify-between gap-2 rounded-lg border bg-muted/30 px-3 py-2 text-[14px] text-muted-foreground">
       <span>历史来源未确认的文件保留在待整理区，已有内容中的使用保持有效。</span>
       <Button v-if="filters.libraryPartition !== 'unclassified'" size="xs" variant="outline" @click="selectAndRememberMediaLibraryPartition('unclassified')">查看待整理文件</Button>
     </div>
@@ -48,13 +48,13 @@
 
     <Card class="min-h-0 shrink-0 gap-0 overflow-hidden py-0 lg:flex-1 lg:shrink">
       <CardContent class="min-h-0 p-4 lg:flex-1 lg:overflow-y-auto">
-        <div v-if="loading" class="flex min-h-64 items-center justify-center text-xs font-bold text-muted-foreground">
+        <div v-if="loading" class="flex min-h-64 items-center justify-center text-[14px] font-bold text-muted-foreground">
           正在加载媒体资源
         </div>
-        <div v-else-if="loadError" role="alert" class="flex min-h-64 items-center justify-center text-xs text-destructive">{{ loadError }}</div>
+        <div v-else-if="loadError" role="alert" class="flex min-h-64 items-center justify-center text-[14px] text-destructive">{{ loadError }}</div>
         <div v-else-if="assets.length === 0" class="flex min-h-64 flex-col items-center justify-center gap-3 text-muted-foreground">
           <ImageOff class="size-9 opacity-50" />
-          <span class="text-xs font-bold">当前分区暂无符合筛选的资源</span>
+          <span class="text-[14px] font-bold">当前分区暂无符合筛选的资源</span>
         </div>
         <div v-else class="grid auto-rows-min grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-5">
           <MediaAssetCard

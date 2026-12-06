@@ -14,7 +14,7 @@ func TestBicycleTireRestoreTriggerContractsMatchTheirMigrations(t *testing.T) {
 		body      string
 	}{
 		{"439_add_dedicated_bicycle_tire_product_specification.up.sql", "require_bicycle_tire_product_type_and_tire_category", productCatalogBicycleTireProductTypeAndCategoryBindingFunctionBody},
-		{"440_isolate_bicycle_tire_product_constraints_and_protect_category.up.sql", "protect_bicycle_tire_system_category_identity_and_tree_position", productCatalogBicycleTireSystemCategoryIdentityAndTreeProtectionFunctionBody},
+		{"440_isolate_bicycle_tire_product_constraints_and_protect_category.up.sql", "protect_bicycle_tire_system_category_identity_and_tree_position", historicalBicycleTireCategoryTriggerFunctionBody},
 	} {
 		t.Run(contract.function, func(t *testing.T) {
 			migrationSQL, err := os.ReadFile(filepath.Join("..", "..", "migrations", contract.migration))

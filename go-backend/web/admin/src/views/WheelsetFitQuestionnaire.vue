@@ -42,7 +42,7 @@
       <AlertTitle>{{ validationResult.valid ? '校验通过' : '校验未通过' }}</AlertTitle>
       <AlertDescription>
  <div v-if="validationResult.issues.length" class="mt-1 space-y-1">
- <p v-for="issue in validationResult.issues" :key="validationIssueKey(issue)" class="text-xs font-bold">
+ <p v-for="issue in validationResult.issues" :key="validationIssueKey(issue)" class="text-[14px] font-bold">
             [{{ issue.severity }}] {{ issue.message }}
           </p>
         </div>
@@ -55,7 +55,7 @@
  <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
  <h2 class="text-sm font-black uppercase tracking-tight">问题列表</h2>
- <p class="text-[11px] font-bold text-muted-foreground">
+ <p class="text-[14px] font-bold text-muted-foreground">
               <template v-if="currentVersion">版本 {{ currentVersion.version_number }} · {{ versionStatusLabel }}</template>
               <template v-else>尚未创建问卷</template>
             </p>
@@ -77,7 +77,7 @@
               <Badge variant="outline">{{ question.is_required ? '必答' : '可跳过' }}</Badge>
               <Badge v-if="question.allow_unknown" variant="outline">允许不确定</Badge>
             </div>
- <p class="mt-1 truncate font-mono text-[11px] font-bold text-muted-foreground">
+ <p class="mt-1 truncate font-mono text-[14px] font-bold text-muted-foreground">
               {{ question.question_key }} / {{ question.answer_key }} · {{ questionOptionSummary(question) }}
             </p>
           </div>

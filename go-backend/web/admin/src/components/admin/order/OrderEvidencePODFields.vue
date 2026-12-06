@@ -2,7 +2,7 @@
   <section class="space-y-3 rounded-2xl border border-dashed border-border/80 p-3">
     <div>
       <span class="field-label">MANUAL POD / 人工签收记录</span>
-      <p class="mt-1 text-[11px] text-muted-foreground">
+      <p class="mt-1 text-[14px] text-muted-foreground">
         这里登记人工证据对应的物流单号和送达信息；物流商事件只作为只读上下文，不会自动完成 POD。
       </p>
     </div>
@@ -92,7 +92,7 @@ const updateText = (
 <style scoped>
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;

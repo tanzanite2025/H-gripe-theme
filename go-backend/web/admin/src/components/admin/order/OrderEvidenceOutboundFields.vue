@@ -2,7 +2,7 @@
   <section class="space-y-3 rounded-2xl border border-dashed border-border/80 p-3">
     <div>
       <span class="field-label">OUTBOUND RECORD / 出库记录</span>
-      <p class="mt-1 text-[11px] text-muted-foreground">
+      <p class="mt-1 text-[14px] text-muted-foreground">
         记录实际完成包装后的总毛重；照片或扫描件请通过下方附件上传。
       </p>
     </div>
@@ -105,7 +105,7 @@ const updateText = (
 <style scoped>
 .field-label {
   display: block;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;

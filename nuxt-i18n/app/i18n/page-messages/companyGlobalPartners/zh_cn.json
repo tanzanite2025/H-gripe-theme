@@ -11,10 +11,39 @@
   "partnershipChannels": {
     "title": "选择适合您的合作通道",
     "description": "围绕品牌制造、批发采购与骑行项目，提供三种合作方向。",
-    "conditionsNote": "各通道的合作条件按项目沟通确认；起订量、交期及具体合作细则待更新。",
+    "conditionsNote": "各通道的合作条件按项目沟通确认；OEM/ODM 起订量、样品费用及其他项目费用以报价为准。",
     "contactEyebrow": "您的合作咨询方向",
     "contactPanelTitle": "沟通您的合作需求",
     "contactPanelDescription": "通过邮件或在线客服介绍您的项目，并沟通对应通道的合作条件。",
+    "oemOdmDetails": "了解 OEM / ODM 能力与流程",
+    "inquiryForm": {
+      "eyebrow": "全球合作伙伴",
+      "title": "介绍您的合作项目",
+      "description": "填写联系方式和合作需求，提交后会同步保存到客服聊天，并通过邮件通知客服团队。",
+      "partnershipType": "合作方向",
+      "businessType": "您的身份",
+      "organization": "公司或组织",
+      "name": "联系人",
+      "email": "联系邮箱",
+      "whatsapp": "WhatsApp 号码（选填）",
+      "wechat": "微信号或手机号（选填）",
+      "message": "项目情况与合作意向",
+      "deliveryNote": "您的咨询会保存到客服会话，并邮件通知当前已启用的客服团队。",
+      "cancel": "取消",
+      "submit": "发送咨询",
+      "sending": "正在发送…",
+      "submitFailed": "咨询发送失败，请检查网络连接后重试。",
+      "emailDeliveryFailed": "咨询已保存到客服聊天，但邮件通知发送失败。您可以打开客服聊天继续沟通。",
+      "openChat": "打开客服聊天",
+      "businessTypes": {
+        "brand": "自行车品牌",
+        "bikeShop": "车店或经销商",
+        "wheelBuilder": "独立编轮技师",
+        "team": "车队或骑行俱乐部",
+        "rider": "个人车手",
+        "other": "其他"
+      }
+    },
     "oemOdm": {
       "title": "OEM / ODM 品牌深度代工",
       "audience": "面向自行车品牌与产品团队",
@@ -131,28 +160,5 @@
       "dealerBuilder": "车店 / 编轮技师",
       "teamsAndAmbassadors": "车队 / 骑行大使"
     }
-  },
-  "partnershipFaq": {
-    "title": "合作伙伴常见问答",
-    "description": "起订量、交期、样品及关税等合作信息正在整理，具体规则待更新。",
-    "pendingUpdate": "待更新",
-    "minimumOrderQuantity": {
-      "question": "OEM / ODM 订单的起订量（MOQ）是多少？",
-      "answer": "起订数量及适用条件将在确认后补充。"
-    },
-    "leadTime": {
-      "question": "生产及交货期（Lead Time）需要多久？",
-      "answer": "生产周期、交货时间及适用条件待确认后补充。"
-    },
-    "samples": {
-      "question": "如何申请样品，费用和寄送流程是什么？",
-      "answer": "样品申请、费用、寄送方式及后续安排待确认后补充。"
-    },
-    "customsAndDuties": {
-      "question": "海关清关、进口关税及税费由谁承担？",
-      "answer": "清关所需资料、税费责任及适用贸易条款待确认后补充。"
-    },
-    "contactDescription": "如有具体合作项目，欢迎联系我们沟通详情。",
-    "contactCta": "洽谈合作"
   }
 }

@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
 
 .quickbuy-contact-service-modal__eyebrow {
   color: rgba(5, 150, 105, 0.82);
-  font-size: 0.625rem;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.18em;
   line-height: 1.25;

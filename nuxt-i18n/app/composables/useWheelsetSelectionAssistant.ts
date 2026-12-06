@@ -2,7 +2,7 @@ import { computed, ref, watch } from 'vue'
 import { useAsyncData, useI18n } from '#imports'
 import { useApiRequest } from '~/composables/useApiRequest'
 import type {
-	WheelsetSelectionAnswerValue,
+  WheelsetSelectionAnswerValue,
   WheelsetSelectionAnswers,
   WheelsetSelectionAssistantConfig,
   WheelsetSelectionAssistantFlow,
@@ -23,8 +23,8 @@ interface AssistantSelectionState {
   optionKey: string
   label: string
   nextNodeKey: string
-  unknownAnswerKey: string
-	answerEffects: Record<string, WheelsetSelectionAnswerValue>
+  unknownAnswerKeys: string[]
+  answerEffects: Record<string, WheelsetSelectionAnswerValue>
   queryEffects: {
     keyword?: string
     spec_filters?: Record<string, string[]>
@@ -144,7 +144,7 @@ export const useWheelsetSelectionAssistant = (
     next_node_key: entry.nextNodeKey,
   })))
   const unknowns = computed(() => path.value.flatMap(entry => (
-    entry.unknownAnswerKey ? [entry.unknownAnswerKey] : []
+    entry.unknownAnswerKeys
   )))
 
   const isComplete = computed(() => (
@@ -170,12 +170,13 @@ export const useWheelsetSelectionAssistant = (
     if (!node || node.type !== 'question' || !option) return
 
     const effects = option.query_effects || {}
+    const unknownAnswerKey = String(option.unknown_answer_key || '')
     path.value.push({
       nodeKey: node.key,
       optionKey: option.key,
       label: localizedText(option.label, String(locale.value)) || option.key,
       nextNodeKey: String(option.next_node_key || ''),
-      unknownAnswerKey: String(option.unknown_answer_key || ''),
+      unknownAnswerKeys: unknownAnswerKey ? [unknownAnswerKey] : [],
       answerEffects: { ...(option.answer_effects || {}) },
       queryEffects: {
         keyword: effects.keyword,
@@ -208,7 +209,10 @@ export const useWheelsetSelectionAssistant = (
       optionKey: `${frontStandardCode}|${rearStandardCode}`,
       label,
       nextNodeKey: String(node.next_node_key || ''),
-      unknownAnswerKey: '',
+      unknownAnswerKeys: [
+        ...(frontStandardCode === 'unknown' ? ['front_axle'] : []),
+        ...(rearStandardCode === 'unknown' ? ['rear_axle'] : []),
+      ],
       answerEffects: {
         [answerKey]: {
           front: frontStandardCode,
@@ -217,8 +221,8 @@ export const useWheelsetSelectionAssistant = (
       },
       queryEffects: {
         spec_filters: {
-          front_axle: [frontStandardCode],
-          rear_axle: [rearStandardCode],
+          ...(frontStandardCode === 'unknown' ? {} : { front_axle: [frontStandardCode] }),
+          ...(rearStandardCode === 'unknown' ? {} : { rear_axle: [rearStandardCode] }),
         },
       },
     })

@@ -156,7 +156,7 @@ const cartImage = (item: CartItem) => item.thumbnail || item.image || ''
 .account-loading,
 .account-empty span {
   color: var(--tz-text-secondary);
-  font-size: 0.82rem;
+  font-size: 14px;
 }
 
 .account-loading :deep(svg) {
@@ -182,7 +182,7 @@ const cartImage = (item: CartItem) => item.thumbnail || item.image || ''
   background: var(--tz-action-primary);
   color: #ffffff;
   padding: var(--tz-pill-button-padding-block) 1rem;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 850;
   text-decoration: none;
   display: inline-flex;
@@ -241,7 +241,7 @@ const cartImage = (item: CartItem) => item.thumbnail || item.image || ''
 .account-cart-item__title {
   overflow: hidden;
   color: var(--tz-text-primary);
-  font-size: 0.84rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -291,7 +291,7 @@ const cartImage = (item: CartItem) => item.thumbnail || item.image || ''
   min-width: 1.5rem;
   color: var(--tz-text-primary);
   text-align: center;
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 850;
 }
 
@@ -315,7 +315,7 @@ const cartImage = (item: CartItem) => item.thumbnail || item.image || ''
   justify-content: space-between;
   gap: 1rem;
   color: var(--tz-text-secondary);
-  font-size: 0.78rem;
+  font-size: 14px;
 }
 
 .account-cart-summary strong {
@@ -338,7 +338,7 @@ const cartImage = (item: CartItem) => item.thumbnail || item.image || ''
   border-radius: 999px;
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
-  font-size: 0.86rem;
+  font-size: 14px;
   font-weight: 900;
   display: inline-flex;
   align-items: center;

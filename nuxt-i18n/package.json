@@ -30,6 +30,7 @@
     "test:company-about-section-seo-ssr": "tsx scripts/company-about-section-server-rendered-search-social-video-and-heading-regression.test.ts",
     "test:shop-and-wheelset-guide-seo-ssr": "tsx scripts/shop-and-wheelset-guide-localized-server-rendered-headings-and-search-metadata-regression.test.ts",
     "test:backend-configured-page-faq-ssr": "tsx scripts/backend-configured-page-faq-complete-answers-and-json-ld-server-rendering-regression.test.ts",
+    "check:wheel-building-quality-checks-seo": "tsx scripts/wheel-building-quality-checks-search-indexing-and-structured-data-regression.test.ts",
     "test:freehub-cassette-fitment-backend-faq-seo-ssr": "tsx scripts/freehub-cassette-fitment-backend-faq-complete-html-and-localized-json-ld-server-rendering-regression.test.ts",
     "test:product-rim-appearance-guide-link": "tsx scripts/product-rim-appearance-guide-link-localized-server-rendering-regression.test.ts",
     "test:footer-menu-route-discovery": "tsx scripts/footer-menu-route-discovery-contract.test.ts",

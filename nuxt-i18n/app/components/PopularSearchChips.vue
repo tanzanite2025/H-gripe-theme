@@ -51,7 +51,7 @@ const toggle = (keyword: string) => {
 
 .popular-searches__title {
   margin: 0 0 8px;
-  font-size: 0.74rem;
+  font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -75,7 +75,7 @@ const toggle = (keyword: string) => {
   background: var(--tz-surface-subtle);
   border: 1px solid var(--tz-border-subtle);
   box-shadow: 0 4px 12px rgba(20, 32, 43, 0.05);
-  font-size: 0.8125rem;
+  font-size: 14px;
   font-weight: 500;
   color: var(--tz-text-secondary);
   transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.08s ease;
@@ -98,7 +98,7 @@ const toggle = (keyword: string) => {
 
   .popular-searches__title {
     margin: 0;
-    font-size: 0.68rem;
+    font-size: 14px;
     white-space: nowrap;
   }
 

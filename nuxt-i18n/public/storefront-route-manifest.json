@@ -389,6 +389,7 @@
       "path": "/technology/wheel-building-quality-checks",
       "label": "Wheel Building & Quality Checks",
       "description": "Wheel building, spoke tension standards, and final quality checks",
+      "sitemap_locales": ["en", "zh_cn"],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true

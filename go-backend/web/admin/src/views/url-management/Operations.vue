@@ -29,7 +29,7 @@
       @update:model-value="selectLocale"
     />
 
-    <p class="text-xs text-muted-foreground">
+    <p class="text-[14px] text-muted-foreground">
       当前检查范围：{{ selectedLocaleLabel }}（{{ filters.locale }}）。同步会更新路由清单并检查当前语言全部 URL；检查结果覆盖上一次，恢复的问题和移出的 URL 自动清理。
     </p>
 

@@ -4,6 +4,9 @@
   "question": {
     "back": "Back"
   },
+  "axleQuestion": {
+    "unknown": "I don't know"
+  },
   "questionPagination": {
     "label": "Question cards",
     "goToQuestion": "Show question"

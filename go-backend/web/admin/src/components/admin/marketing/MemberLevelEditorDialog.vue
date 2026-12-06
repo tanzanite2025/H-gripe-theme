@@ -18,7 +18,7 @@
             />
             <div v-else class="flex h-9 items-center justify-between rounded-xl border bg-muted/30 px-3 text-sm">
               <span class="font-bold text-foreground">{{ memberLevelLabel(form.name) }}</span>
-              <span class="font-mono text-[11px] uppercase text-muted-foreground">{{ form.name }}</span>
+              <span class="font-mono text-[14px] uppercase text-muted-foreground">{{ form.name }}</span>
             </div>
           </AdminFormField>
           <AdminFormField label="最小积分" required :error="errors.min_points">

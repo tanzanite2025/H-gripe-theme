@@ -41,7 +41,7 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 		registerContentRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerBusinessRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 		registerSystemRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
-		registerOperationsRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil)
+		registerOperationsRoutes(authenticated, nil, nil, nil, nil, nil, nil, nil, nil, nil)
 	})
 
 	seen := make(map[string]struct{}, len(router.Routes()))
@@ -53,6 +53,8 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 		seen[key] = struct{}{}
 	}
 	for _, requiredRoute := range []string{
+		"GET /api/admin/services/github/repository-bindings/:binding_id/local-diff",
+		"POST /api/admin/services/github/repository-bindings/:binding_id/local-push",
 		"GET /api/admin/settings/tax-rates/rules",
 		"POST /api/admin/settings/tax-rates/rules",
 		"PUT /api/admin/settings/tax-rates/rules/:id",
@@ -60,6 +62,19 @@ func TestAdminRouteRegistrationHasNoDuplicateRoutes(t *testing.T) {
 	} {
 		if _, exists := seen[requiredRoute]; !exists {
 			t.Errorf("required tax rate rule route is not registered: %s", requiredRoute)
+		}
+	}
+	for _, removedWorkflowRoute := range []string{
+		"GET /api/admin/ops/deployments/preflight-overview",
+		"GET /api/admin/ops/deployments/preflight",
+		"GET /api/admin/ops/workflows",
+		"POST /api/admin/ops/workflows",
+		"POST /api/admin/ops/workflows/:id/execute",
+		"POST /api/admin/ops/workflows/:id/rollback",
+		"GET /api/admin/ops/projects/:id/preflight",
+	} {
+		if _, exists := seen[removedWorkflowRoute]; exists {
+			t.Errorf("removed deployment workflow route remains registered: %s", removedWorkflowRoute)
 		}
 	}
 }

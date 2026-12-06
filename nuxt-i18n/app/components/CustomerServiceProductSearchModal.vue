@@ -142,13 +142,13 @@
                   <p v-if="product.priceLabel" class="mt-1 text-sm font-semibold text-[#059669]">
                     {{ product.priceLabel }}
                   </p>
-                  <p v-if="product.sku" class="mt-1 truncate text-xs tz-text-primary/45">
+                  <p v-if="product.sku" class="mt-1 truncate text-[14px] tz-text-primary/45">
                     {{ product.sku }}
                   </p>
 
                   <button
                     type="button"
-                    class="mt-auto flex h-9 items-center justify-center gap-2 border tz-border-strong/30 tz-surface-subtle px-3 text-xs font-semibold tz-text-primary transition-colors hover:border-[#059669]/70 hover:bg-[#059669]/10"
+                    class="mt-auto flex h-9 items-center justify-center gap-2 border tz-border-strong/30 tz-surface-subtle px-3 text-[14px] font-semibold tz-text-primary transition-colors hover:border-[#059669]/70 hover:bg-[#059669]/10"
                     @click="handleSelectCustomerServiceProductForChat(product)"
                   >
                     <Icon name="lucide:check" class="h-3.5 w-3.5" />

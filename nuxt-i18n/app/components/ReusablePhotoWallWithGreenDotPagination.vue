@@ -149,7 +149,7 @@ watch(photoWallPageCount, (pageCount) => {
   grid-row: 1;
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -204,7 +204,7 @@ watch(photoWallPageCount, (pageCount) => {
   padding: 0.45rem 0.6rem;
   background: color-mix(in srgb, var(--tz-card-surface) 92%, transparent);
   color: var(--tz-text-primary);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.45;
   white-space: pre-line;
 }

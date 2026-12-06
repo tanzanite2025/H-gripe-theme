@@ -14,11 +14,11 @@
 
     <section class="flex items-start gap-3 rounded-2xl border border-dashed border-amber-500/30 bg-amber-500/5 p-4">
       <ShieldAlert class="mt-0.5 size-5 shrink-0 text-amber-600" />
-      <div class="space-y-1 text-xs">
+      <div class="space-y-1 text-[14px]">
         <p class="font-black">首次发布且数据库没有后台账号时，页面还不能登录。</p>
         <p class="text-muted-foreground">
           先在目标环境执行一次
-          <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-[11px]">/app/adminctl ensure-admin</code>
+          <code class="rounded bg-muted px-1.5 py-0.5 font-mono text-[14px]">/app/adminctl ensure-admin</code>
           创建首个管理员；之后就可以从这里维护账号。
         </p>
       </div>

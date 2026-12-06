@@ -25,7 +25,7 @@
           {{ option.label }}
         </Button>
       </div>
-      <span class="text-xs text-muted-foreground">
+      <span class="text-[14px] text-muted-foreground">
         共 {{ pagination.total }} 条
       </span>
     </div>
@@ -57,7 +57,7 @@
  :class="selected?.id === item.id ? 'bg-muted/50': ''"
             @click="selectItem(item)"
           >
-            <TableCell class="font-mono text-xs">#{{ item.id }}</TableCell>
+            <TableCell class="font-mono text-[14px]">#{{ item.id }}</TableCell>
             <TableCell>
               <div class="relative size-16 overflow-hidden rounded-md border bg-muted">
                 <img
@@ -69,19 +69,19 @@
                 <div v-else class="flex size-full items-center justify-center text-muted-foreground">
                   <ImageOff class="size-4" />
                 </div>
-                <span class="absolute bottom-1 right-1 rounded bg-black/70 px-1 text-[9px] text-white">
+                <span class="absolute bottom-1 right-1 rounded bg-black/70 px-1 text-[14px] text-white">
                   {{ item.image_count }}
                 </span>
               </div>
             </TableCell>
             <TableCell>
               <div class="space-y-1">
- <p class="text-xs font-semibold">{{ item.nickname || '未填写昵称'}}</p>
-                <p class="font-mono text-[10px] text-muted-foreground">USER #{{ item.user_id }}</p>
+ <p class="text-[14px] font-semibold">{{ item.nickname || '未填写昵称'}}</p>
+                <p class="font-mono text-[14px] text-muted-foreground">USER #{{ item.user_id }}</p>
               </div>
             </TableCell>
             <TableCell>
-              <div class="space-y-1 text-xs">
+              <div class="space-y-1 text-[14px]">
                 <p>{{ locationLabel(item) }}</p>
                 <p class="text-muted-foreground">
                   订单 {{ item.order_id ? `#${item.order_id}` : '未关联订单' }}
@@ -89,10 +89,10 @@
               </div>
             </TableCell>
             <TableCell>
-              <p class="max-w-xl whitespace-pre-wrap text-xs leading-5 text-muted-foreground">
+              <p class="max-w-xl whitespace-pre-wrap text-[14px] leading-5 text-muted-foreground">
                 {{ item.notes || '未填写投稿说明' }}
               </p>
-              <p v-if="item.rejected_reason" class="mt-1 text-xs text-rose-600">
+              <p v-if="item.rejected_reason" class="mt-1 text-[14px] text-rose-600">
                 拒绝原因：{{ item.rejected_reason }}
               </p>
             </TableCell>
@@ -101,7 +101,7 @@
                 {{ statusLabel(item.status) }}
               </Badge>
             </TableCell>
-            <TableCell class="text-xs text-muted-foreground">
+            <TableCell class="text-[14px] text-muted-foreground">
               {{ formatDate(item.created_at) }}
             </TableCell>
             <TableCell class="text-right">
@@ -153,15 +153,15 @@
 
         <div class="grid gap-4 border-y py-4 sm:grid-cols-2">
           <div>
-            <p class="text-[10px] font-bold uppercase text-muted-foreground">投稿信息</p>
+            <p class="text-[14px] font-bold uppercase text-muted-foreground">投稿信息</p>
  <p class="mt-1 text-sm">{{ selected.nickname || '未填写昵称'}}</p>
-            <p class="text-xs text-muted-foreground">{{ locationLabel(selected) }}</p>
-            <p class="text-xs text-muted-foreground">
+            <p class="text-[14px] text-muted-foreground">{{ locationLabel(selected) }}</p>
+            <p class="text-[14px] text-muted-foreground">
               订单 {{ selected.order_id ? `#${selected.order_id}` : '未关联订单' }}
             </p>
           </div>
           <div>
-            <p class="text-[10px] font-bold uppercase text-muted-foreground">当前状态</p>
+            <p class="text-[14px] font-bold uppercase text-muted-foreground">当前状态</p>
             <Badge class="mt-1" :variant="statusBadgeVariant(selected.status)">
               {{ statusLabel(selected.status) }}
             </Badge>
@@ -169,14 +169,14 @@
         </div>
 
         <div>
-          <p class="text-[10px] font-bold uppercase text-muted-foreground">投稿说明</p>
+          <p class="text-[14px] font-bold uppercase text-muted-foreground">投稿说明</p>
           <p class="mt-1 whitespace-pre-wrap text-sm leading-6">
             {{ selected.notes || '未填写投稿说明' }}
           </p>
         </div>
 
  <div v-if="selected.status === 'pending'&& canModerate" class="space-y-2">
-          <label for="showcase-reject-reason" class="text-xs font-semibold">拒绝原因</label>
+          <label for="showcase-reject-reason" class="text-[14px] font-semibold">拒绝原因</label>
           <Textarea
             id="showcase-reject-reason"
             v-model="rejectReason"

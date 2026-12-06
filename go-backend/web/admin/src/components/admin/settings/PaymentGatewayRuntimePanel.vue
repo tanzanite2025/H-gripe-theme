@@ -3,29 +3,29 @@
     <div class="rounded-2xl border border-admin-selected-border/60 bg-admin-selected-soft/40 p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.gatewayConnection') }}</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.gatewayConnection') }}</p>
           <h3 class="mt-1 text-sm font-black tracking-tight text-foreground">{{ t('payment.paymentAccountReady') }}</h3>
-          <p class="mt-1 max-w-3xl text-xs leading-relaxed text-muted-foreground">
+          <p class="mt-1 max-w-3xl text-[14px] leading-relaxed text-muted-foreground">
             {{ t('payment.runtimeDescription') }}
           </p>
         </div>
-        <span class="rounded-full border border-admin-selected-border/60 bg-background/80 px-2.5 py-1 text-[11px] font-black text-admin-selected">
+        <span class="rounded-full border border-admin-selected-border/60 bg-background/80 px-2.5 py-1 text-[14px] font-black text-admin-selected">
           {{ t('payment.selectedGateway', { gateway: paymentGatewayLabel(selectedGateway) }) }}
         </span>
       </div>
 
       <div class="mt-4 grid gap-3 md:grid-cols-3">
         <div class="rounded-xl border bg-background/70 p-3">
-            <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">1 · {{ t('payment.officialBackend') }}</p>
-            <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{{ t('payment.officialBackendDescription') }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">1 · {{ t('payment.officialBackend') }}</p>
+            <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">{{ t('payment.officialBackendDescription') }}</p>
         </div>
         <div class="rounded-xl border bg-background/70 p-3">
-            <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">2 · {{ t('payment.merchantCredentials') }}</p>
-            <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{{ t('payment.merchantCredentialsDescription') }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">2 · {{ t('payment.merchantCredentials') }}</p>
+            <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">{{ t('payment.merchantCredentialsDescription') }}</p>
         </div>
         <div class="rounded-xl border bg-background/70 p-3">
-            <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">3 · {{ t('payment.webhook') }}</p>
-            <p class="mt-1 text-xs leading-relaxed text-muted-foreground">{{ t('payment.webhookDescription') }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">3 · {{ t('payment.webhook') }}</p>
+            <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">{{ t('payment.webhookDescription') }}</p>
         </div>
       </div>
 
@@ -35,7 +35,7 @@
           :href="selectedGatewayOption.officialDashboardURL"
           target="_blank"
           rel="noreferrer"
-          class="inline-flex items-center gap-2 rounded-md border bg-background px-3 py-2 text-xs font-black text-foreground transition-colors hover:border-admin-selected-border hover:bg-admin-selected-soft"
+          class="inline-flex items-center gap-2 rounded-md border bg-background px-3 py-2 text-[14px] font-black text-foreground transition-colors hover:border-admin-selected-border hover:bg-admin-selected-soft"
         >
           <ExternalLink class="size-3.5" />
           {{ t('payment.openOfficialDashboard', { gateway: paymentGatewayLabel(selectedGateway) }) }}
@@ -49,10 +49,10 @@
       <div class="mt-4 border-t border-admin-selected-border/40 pt-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.boundGateways') }}</p>
-            <p class="mt-1 text-xs text-muted-foreground">{{ t('payment.boundGatewaysDescription') }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.boundGateways') }}</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">{{ t('payment.boundGatewaysDescription') }}</p>
           </div>
-          <span class="rounded-full border bg-background/80 px-2.5 py-1 text-[11px] font-black text-foreground">
+          <span class="rounded-full border bg-background/80 px-2.5 py-1 text-[14px] font-black text-foreground">
             {{ t('payment.boundCount', { bound: adminBoundGateways.length, total: visiblePaymentGatewayOptions.length }) }}
           </span>
         </div>
@@ -66,20 +66,20 @@
  :class="selectedGateway === gateway.provider ? 'border-admin-selected-border bg-background shadow-[var(--admin-control-selected-surface-shadow)]': ''"
             @click="emit('update:selectedGateway', gateway.provider)"
           >
-            <span class="text-xs font-black text-foreground">{{ paymentGatewayLabel(gateway.provider) }}</span>
-            <span class="text-[11px] font-bold" :class="bindingStatusClass(gateway)">
+            <span class="text-[14px] font-black text-foreground">{{ paymentGatewayLabel(gateway.provider) }}</span>
+            <span class="text-[14px] font-bold" :class="bindingStatusClass(gateway)">
               {{ bindingStatusLabel(gateway) }}
             </span>
           </button>
         </div>
-        <p v-else class="mt-3 rounded-lg border border-dashed px-3 py-2 text-xs text-muted-foreground">
+        <p v-else class="mt-3 rounded-lg border border-dashed px-3 py-2 text-[14px] text-muted-foreground">
           {{ t('payment.noBoundGateways') }}
         </p>
       </div>
 
       <p
         v-if="selectedGateway === 'paypal'"
-        class="mt-3 rounded-xl border border-sky-500/20 bg-sky-500/10 px-3 py-2 text-xs leading-relaxed text-sky-900 dark:text-sky-100"
+        class="mt-3 rounded-xl border border-sky-500/20 bg-sky-500/10 px-3 py-2 text-[14px] leading-relaxed text-sky-900 dark:text-sky-100"
       >
         {{ t('payment.paypalBinNote') }}
       </p>
@@ -89,18 +89,18 @@
       <div class="rounded-2xl border bg-muted/30 p-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.gatewayRuntime') }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.gatewayRuntime') }}</p>
             <h3 class="mt-1 text-sm font-black tracking-tight text-foreground">{{ t('payment.runtimeReady') }}</h3>
           </div>
           <div class="flex flex-wrap items-center justify-end gap-3">
             <div class="text-right">
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.selectedGatewayLabel') }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.selectedGatewayLabel') }}</p>
               <p class="mt-1 text-sm font-black text-foreground">{{ paymentGatewayLabel(selectedGateway) }}</p>
             </div>
             <div class="hidden h-8 w-px bg-border sm:block" aria-hidden="true" />
             <div class="text-right">
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.credentialSource') }}</p>
-              <p class="mt-1 text-xs font-bold text-foreground">{{ credentialSourceLabel(runtime?.runtime_source) }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.credentialSource') }}</p>
+              <p class="mt-1 text-[14px] font-bold text-foreground">{{ credentialSourceLabel(runtime?.runtime_source) }}</p>
             </div>
             <Button
               type="button"
@@ -135,10 +135,10 @@
               />
               <AlertTriangle v-else class="size-4 text-amber-500" />
             </div>
-            <p class="mt-2 text-xs leading-relaxed text-muted-foreground">
+            <p class="mt-2 text-[14px] leading-relaxed text-muted-foreground">
               {{ paymentGatewayDescription(gateway.value) }}
             </p>
-            <span class="mt-3 inline-flex rounded-full border px-2 py-0.5 text-[11px] font-black" :class="runtimeStatusBadgeClass(gatewayRuntimeStatus(gateway.value))">
+            <span class="mt-3 inline-flex rounded-full border px-2 py-0.5 text-[14px] font-black" :class="runtimeStatusBadgeClass(gatewayRuntimeStatus(gateway.value))">
               {{ runtimeStatusLabel(gatewayRuntimeStatus(gateway.value), loading) }}
             </span>
           </button>
@@ -150,15 +150,15 @@
       <div class="rounded-2xl border bg-muted/30 p-4">
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
-            <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.readinessDetail') }}</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.readinessDetail') }}</p>
             <h3 class="mt-1 text-sm font-black tracking-tight text-foreground">{{ t('payment.productionReadiness') }}</h3>
           </div>
-          <span class="rounded-full border px-2.5 py-1 text-[11px] font-black" :class="runtimeStatusBadgeClass(selectedRuntimeStatus)">
+          <span class="rounded-full border px-2.5 py-1 text-[14px] font-black" :class="runtimeStatusBadgeClass(selectedRuntimeStatus)">
             {{ runtimeStatusLabel(selectedRuntimeStatus, loading) }}
           </span>
         </div>
 
-        <div v-if="loading" class="mt-4 flex h-28 items-center justify-center text-xs text-muted-foreground">
+        <div v-if="loading" class="mt-4 flex h-28 items-center justify-center text-[14px] text-muted-foreground">
           <RefreshCw class="mr-2 size-4 animate-spin" />
           {{ t('payment.checkingRuntime') }}
         </div>
@@ -166,17 +166,17 @@
         <div v-else-if="selectedRuntimeStatus" class="mt-4 space-y-4">
           <div class="grid gap-3 md:grid-cols-3">
             <div class="rounded-xl border bg-background/70 p-3">
-              <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.environment') }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.environment') }}</p>
  <p class="mt-1 text-sm font-black text-foreground">{{ selectedRuntimeStatus.environment || 'unknown'}}</p>
             </div>
             <div class="rounded-xl border bg-background/70 p-3">
-              <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.credentials') }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.credentials') }}</p>
  <p class="mt-1 text-sm font-black" :class="selectedRuntimeStatus.configured ? 'text-emerald-500': 'text-amber-500'">
                 {{ selectedRuntimeStatus.configured ? t('common.configured') : t('payment.missingFields') }}
               </p>
             </div>
             <div class="rounded-xl border bg-background/70 p-3">
-              <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.webhookStatus') }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.webhookStatus') }}</p>
  <p class="mt-1 text-sm font-black" :class="selectedRuntimeStatus.webhook_configured ? 'text-emerald-500': 'text-amber-500'">
                 {{ selectedRuntimeStatus.webhook_configured ? t('common.configured') : t('payment.missingConfig') }}
               </p>
@@ -185,7 +185,7 @@
 
           <div class="rounded-xl border bg-background/70 p-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-[11px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.callbackUrl') }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">{{ t('payment.callbackUrl') }}</p>
               <div class="flex items-center gap-1">
                 <Button
                   type="button"
@@ -210,7 +210,7 @@
                 </Button>
               </div>
             </div>
-            <p class="mt-1 break-all font-mono text-xs text-foreground">
+            <p class="mt-1 break-all font-mono text-[14px] text-foreground">
               {{ selectedRuntimeStatus.callback_url }}
             </p>
           </div>
@@ -221,15 +221,15 @@
             :class="callbackCheckResultClass(callbackCheckResult)"
           >
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="text-xs font-black">{{ callbackCheckResultTitle(callbackCheckResult) }}</p>
-              <span class="font-mono text-[11px] font-black">
+              <p class="text-[14px] font-black">{{ callbackCheckResultTitle(callbackCheckResult) }}</p>
+              <span class="font-mono text-[14px] font-black">
                 HTTP {{ callbackCheckResult.status_code || 'N/A' }}
               </span>
             </div>
-            <p class="mt-1 text-xs leading-relaxed">
+            <p class="mt-1 text-[14px] leading-relaxed">
               {{ callbackCheckResultMessage(callbackCheckResult) }}
             </p>
-            <p class="mt-2 font-mono text-[11px] opacity-80">
+            <p class="mt-2 font-mono text-[14px] opacity-80">
               {{ callbackCheckResult.method || 'POST' }} · {{ callbackCheckResult.duration_ms ?? 0 }}ms
             </p>
           </div>
@@ -240,22 +240,22 @@
           </div>
 
           <div v-if="selectedRuntimeStatus.missing?.length" class="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3">
-            <p class="text-xs font-black text-amber-800 dark:text-amber-100">{{ t('payment.missingFields') }}</p>
-            <p class="mt-1 text-xs leading-relaxed text-amber-800/80 dark:text-amber-100/75">
+            <p class="text-[14px] font-black text-amber-800 dark:text-amber-100">{{ t('payment.missingFields') }}</p>
+            <p class="mt-1 text-[14px] leading-relaxed text-amber-800/80 dark:text-amber-100/75">
               {{ selectedRuntimeStatus.missing.join(', ') }}
             </p>
           </div>
 
           <div v-if="selectedRuntimeStatus.blockers?.length" class="rounded-xl border border-rose-500/20 bg-rose-500/10 p-3">
-            <p class="text-xs font-black text-rose-700 dark:text-rose-100">{{ t('payment.productionBlockers') }}</p>
-            <ul class="mt-1 space-y-1 text-xs leading-relaxed text-rose-700/85 dark:text-rose-100/80">
+            <p class="text-[14px] font-black text-rose-700 dark:text-rose-100">{{ t('payment.productionBlockers') }}</p>
+            <ul class="mt-1 space-y-1 text-[14px] leading-relaxed text-rose-700/85 dark:text-rose-100/80">
               <li v-for="blocker in selectedRuntimeStatus.blockers" :key="blocker">{{ blocker }}</li>
             </ul>
           </div>
 
           <div v-if="selectedRuntimeStatus.warnings?.length" class="rounded-xl border border-amber-500/20 bg-amber-500/10 p-3">
-            <p class="text-xs font-black text-amber-800 dark:text-amber-100">{{ t('payment.runtimeWarnings') }}</p>
-            <ul class="mt-1 space-y-1 text-xs leading-relaxed text-amber-800/80 dark:text-amber-100/75">
+            <p class="text-[14px] font-black text-amber-800 dark:text-amber-100">{{ t('payment.runtimeWarnings') }}</p>
+            <ul class="mt-1 space-y-1 text-[14px] leading-relaxed text-amber-800/80 dark:text-amber-100/75">
               <li v-for="warning in selectedRuntimeStatus.warnings" :key="warning">{{ warning }}</li>
             </ul>
           </div>
@@ -265,7 +265,7 @@
             :href="selectedRuntimeStatus.documentation_url"
             target="_blank"
             rel="noreferrer"
-            class="inline-flex items-center gap-2 text-xs font-black text-admin-selected hover:text-admin-selected/80"
+            class="inline-flex items-center gap-2 text-[14px] font-black text-admin-selected hover:text-admin-selected/80"
           >
             <ShieldCheck class="size-3.5" />
             {{ selectedRuntimeStatus.documentation_label }}
@@ -520,17 +520,17 @@ const FieldList = defineComponent({
   },
   setup(props) {
  return () => h('div', { class: 'rounded-xl border bg-background/70 p-3'}, [
- h('p', { class: 'text-[11px] font-black uppercase tracking-widest text-muted-foreground/60'}, props.title),
+ h('p', { class: 'text-[14px] font-black uppercase tracking-widest text-muted-foreground/60'}, props.title),
  h('div', { class: 'mt-2 flex flex-wrap gap-1.5'}, [
         ...(props.fields || []).map((field) =>
           h('span', {
             key: field,
             class: props.configured
-              ? 'rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-200'
-              : 'rounded-full border bg-muted px-2 py-0.5 font-mono text-[11px] font-bold text-foreground',
+              ? 'rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2 py-0.5 font-mono text-[14px] font-bold text-emerald-700 dark:text-emerald-200'
+              : 'rounded-full border bg-muted px-2 py-0.5 font-mono text-[14px] font-bold text-foreground',
           }, String(field))
         ),
- props.fields?.length ? null : h('span', { class: 'text-xs text-muted-foreground'}, t('common.none')),
+ props.fields?.length ? null : h('span', { class: 'text-[14px] text-muted-foreground'}, t('common.none')),
       ]),
     ])
   },

@@ -31,7 +31,7 @@
         <TableEmpty v-if="profiles.length === 0" :colspan="10">
           <div class="flex flex-col items-center text-muted-foreground">
             <Fingerprint class="mb-2 size-7 opacity-55" />
-            <span class="text-xs">暂无访客画像</span>
+            <span class="text-[14px]">暂无访客画像</span>
           </div>
         </TableEmpty>
 
@@ -39,33 +39,33 @@
           v-for="profile in profiles"
           :key="profile.id"
         >
-          <TableCell class="font-mono text-xs text-muted-foreground">#{{ profile.id }}</TableCell>
+          <TableCell class="font-mono text-[14px] text-muted-foreground">#{{ profile.id }}</TableCell>
           <TableCell>
             <AdminStatusBadge :tone="profile.identity === 'account' ? 'green' : 'amber'">
               {{ profile.identity === 'account' ? '会员' : '匿名' }}
             </AdminStatusBadge>
-            <span v-if="profile.user_id" class="mt-1 block font-mono text-[11px] text-muted-foreground">UID {{ profile.user_id }}</span>
+            <span v-if="profile.user_id" class="mt-1 block font-mono text-[14px] text-muted-foreground">UID {{ profile.user_id }}</span>
           </TableCell>
           <TableCell>
             <div class="flex flex-wrap items-center gap-1.5">
               <AdminStatusBadge :tone="statusTone(profile.profile_status)">
                 {{ statusLabel(profile.profile_status) }}
               </AdminStatusBadge>
-              <span class="font-mono text-[11px] font-black text-foreground">Q{{ profile.profile_quality_score || 0 }}</span>
+              <span class="font-mono text-[14px] font-black text-foreground">Q{{ profile.profile_quality_score || 0 }}</span>
             </div>
-            <p class="mt-1 truncate font-mono text-[11px] text-muted-foreground">
+            <p class="mt-1 truncate font-mono text-[14px] text-muted-foreground">
               {{ actionLabel(profile.last_meaningful_action) }}
             </p>
           </TableCell>
           <TableCell>
             <div class="min-w-0">
  <p class="truncate font-medium">{{ profile.email || '未采集邮箱'}}</p>
- <p class="mt-1 text-[11px] text-muted-foreground">来源：{{ profile.email_source || 'not_captured'}}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">来源：{{ profile.email_source || 'not_captured'}}</p>
             </div>
           </TableCell>
           <TableCell>
- <p class="truncate text-xs font-bold">{{ profile.region_label || '未采集地区'}}</p>
- <p class="mt-1 font-mono text-[11px] text-muted-foreground">{{ profile.locale || 'no-locale'}}</p>
+ <p class="truncate text-[14px] font-bold">{{ profile.region_label || '未采集地区'}}</p>
+ <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ profile.locale || 'no-locale'}}</p>
           </TableCell>
           <TableCell>
             <div class="flex flex-wrap gap-1.5">
@@ -73,7 +73,7 @@
               <AdminStatusBadge :tone="profile.has_cart_session ? 'blue' : 'gray'">Cart</AdminStatusBadge>
               <AdminStatusBadge :tone="profile.has_email ? 'green' : 'gray'">Email</AdminStatusBadge>
             </div>
-            <p class="mt-2 break-all font-mono text-[11px] text-muted-foreground">
+            <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground">
               {{ profile.customer_service_visitor_hash_preview || 'no-chat-visitor' }}
             </p>
           </TableCell>
@@ -86,8 +86,8 @@
               </AdminStatusBadge>
             </div>
           </TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(profile.last_seen_at) }}</TableCell>
-          <TableCell class="text-xs text-muted-foreground">{{ formatDate(profile.created_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(profile.last_seen_at) }}</TableCell>
+          <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(profile.created_at) }}</TableCell>
           <TableCell class="sticky right-0 z-10 border-l border-dashed border-border/60 bg-card text-right">
             <Tooltip>
               <TooltipTrigger as-child>

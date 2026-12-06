@@ -3,7 +3,7 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <div class="min-w-0">
         <h2 class="text-sm font-black text-foreground">优惠叠加风险</h2>
-        <p class="mt-1 text-xs text-muted-foreground">最近计算：{{ generatedAtLabel }}</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">最近计算：{{ generatedAtLabel }}</p>
       </div>
       <Button variant="outline" size="sm" :disabled="loading" @click="emit('refresh')">
         <RefreshCw :class="['size-3.5', loading ? 'animate-spin' : '']" />
@@ -43,7 +43,7 @@
             <TableEmpty v-if="riskItems?.length === 0" :colspan="8">
               <div class="flex flex-col items-center text-muted-foreground">
                 <ShieldCheck class="mb-2 size-7 opacity-55" />
-                <span class="text-xs">当前规则未发现低实付风险</span>
+                <span class="text-[14px]">当前规则未发现低实付风险</span>
               </div>
             </TableEmpty>
             <TableRow v-for="item in riskItems" :key="riskItemKey(item)">
@@ -52,26 +52,26 @@
                   {{ severityLabel(item.severity) }}
                 </AdminStatusBadge>
               </TableCell>
-              <TableCell class="text-xs font-medium">{{ scenarioLabel(item.scenario) }}</TableCell>
+              <TableCell class="text-[14px] font-medium">{{ scenarioLabel(item.scenario) }}</TableCell>
               <TableCell>
                 <div class="space-y-1">
-                  <div class="font-mono text-xs font-bold">{{ item.coupon_code || '无优惠券' }}</div>
-                  <div class="text-[11px] text-muted-foreground">
+                  <div class="font-mono text-[14px] font-bold">{{ item.coupon_code || '无优惠券' }}</div>
+                  <div class="text-[14px] text-muted-foreground">
                     {{ couponTypeLabel(item.coupon_type) }}
                     <span v-if="item.coupon_status"> · {{ couponStatusLabel(item.coupon_status) }}</span>
                   </div>
                 </div>
               </TableCell>
-              <TableCell class="text-xs text-muted-foreground">
+              <TableCell class="text-[14px] text-muted-foreground">
                 <div>{{ item.member_level_name || '-' }} · {{ formatRate(item.member_discount_rate) }}</div>
               </TableCell>
-              <TableCell class="text-right text-xs tabular-nums">
+              <TableCell class="text-right text-[14px] tabular-nums">
                 <div>{{ thresholdLabel(item) }}</div>
-                <div class="text-[11px] text-muted-foreground">样本 {{ money(item.estimated_subtotal) }}</div>
+                <div class="text-[14px] text-muted-foreground">样本 {{ money(item.estimated_subtotal) }}</div>
               </TableCell>
-              <TableCell class="text-right text-xs tabular-nums">
+              <TableCell class="text-right text-[14px] tabular-nums">
                 <div>{{ money(item.estimated_discount_amount) }}</div>
-                <div class="text-[11px] text-muted-foreground">实付 {{ money(item.estimated_payable_amount) }}</div>
+                <div class="text-[14px] text-muted-foreground">实付 {{ money(item.estimated_payable_amount) }}</div>
               </TableCell>
               <TableCell>
                 <div class="flex flex-wrap gap-1">
@@ -84,7 +84,7 @@
                   </AdminStatusBadge>
                 </div>
               </TableCell>
-              <TableCell class="text-xs text-muted-foreground">{{ recommendationLabel(item.kind) }}</TableCell>
+              <TableCell class="text-[14px] text-muted-foreground">{{ recommendationLabel(item.kind) }}</TableCell>
             </TableRow>
           </TableBody>
         </Table>

@@ -1,12 +1,17 @@
 <template>
   <button
-    v-if="!isChatOpen"
+    v-if="!isChatOpen || !isChatModalReady"
     type="button"
     class="storefront-chat-entry-handle"
+    :class="{ 'storefront-chat-entry-handle--chat-pending': isChatOpen && !isChatModalReady }"
     data-storefront-chat-entry-handle
-    :aria-label="chatEntryLabel"
-    :title="chatEntryLabel"
-    @click="openChatFromStorefrontChatEntryHandle"
+    :aria-label="isChatOpen ? closeChatLabel : chatEntryLabel"
+    :title="isChatOpen ? closeChatLabel : chatEntryLabel"
+    :aria-expanded="isChatOpen && isChatModalReady ? !isChatCollapsed : false"
+    :aria-busy="isChatOpen && !isChatModalReady"
+    @click="handleStorefrontChatEntryHandleClick"
+    @pointerenter="preloadChatModalOnIntent"
+    @focus="preloadChatModalOnIntent"
   >
     <span class="storefront-chat-entry-handle__icon" aria-hidden="true">
       <Icon name="lucide:headset" />
@@ -33,10 +38,18 @@ type StorefrontAuthenticatedUserState = {
 } | null
 
 const { t } = useI18n()
-const { isChatOpen, openChat } = useChatWidget()
+const {
+  isChatOpen,
+  isChatCollapsed,
+  isChatModalReady,
+  openChat,
+  closeChat,
+  toggleChatCollapse,
+} = useChatWidget()
 const authenticatedUserState = useState<StorefrontAuthenticatedUserState>('auth-user', () => null)
 const totalUnreadCount = ref(0)
 const chatEntryLabel = computed(() => String(t('dockMenu.chat')))
+const closeChatLabel = computed(() => String(t('chatModal.actions.close')))
 
 let unreadStorageModulePromise: Promise<typeof import('~/composables/chat/useChatStorage')> | null = null
 let cancelUnreadWarmup: (() => void) | null = null
@@ -65,12 +78,25 @@ const calculateStorefrontChatUnreadCount = async () => {
   }
 }
 
-const openChatFromStorefrontChatEntryHandle = () => {
+const handleStorefrontChatEntryHandleClick = () => {
+  if (isChatOpen.value) {
+    if (isChatModalReady.value) {
+      toggleChatCollapse()
+    } else {
+      closeChat()
+    }
+    return
+  }
+
   window.dispatchEvent(new Event('quickbuy:close-all'))
   openChat({
     showAgentList: true,
     source: 'storefront-chat-entry-handle',
   })
+}
+
+const preloadChatModalOnIntent = () => {
+  void import('./WhatsAppChatModal.vue').catch(() => undefined)
 }
 
 watch(
@@ -114,19 +140,24 @@ onBeforeUnmount(() => {
   border: 1px solid var(--tz-border-subtle);
   border-right: 0;
   border-radius: 1.5rem 0 0 1.5rem;
-  background: var(--tz-card-surface);
-  color: var(--tz-site-accent, #059669);
-  border-color: rgba(5, 150, 105, 0.55);
+  color: #fff;
+  border-color: #059669;
+  background: #404040;
   box-shadow:
     -4px 8px 22px rgba(15, 23, 42, 0.16),
-    0 0 0 2px rgba(5, 150, 105, 0.14);
+    0 0 0 2px rgba(5, 150, 105, 0.2);
   cursor: pointer;
   transition: color 160ms ease, background-color 160ms ease, transform 160ms ease;
 }
 
 .storefront-chat-entry-handle:hover {
-  background: var(--tz-surface-subtle);
+  background: #262626;
   transform: translateY(-50%) translateX(-2px);
+}
+
+.storefront-chat-entry-handle--chat-pending {
+  right: calc(clamp(22.5rem, 42vw, 47.5rem) + var(--tz-safe-area-right, 0px));
+  z-index: 10051;
 }
 
 .storefront-chat-entry-handle:focus-visible {
@@ -162,7 +193,7 @@ onBeforeUnmount(() => {
   border-radius: 9999px;
   background: #ef4444;
   color: #fff;
-  font-size: 0.62rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1;
 }
@@ -171,6 +202,10 @@ onBeforeUnmount(() => {
   .storefront-chat-entry-handle {
     width: 2.5rem;
     height: 4.75rem;
+  }
+
+  .storefront-chat-entry-handle--chat-pending {
+    right: calc(100vw - 2.5rem + var(--tz-safe-area-right, 0px));
   }
 
 }

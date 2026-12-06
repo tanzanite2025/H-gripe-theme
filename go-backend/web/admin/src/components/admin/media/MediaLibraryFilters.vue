@@ -25,7 +25,7 @@
           </SelectContent>
         </Select>
       </div>
-      <div class="flex shrink-0 items-center gap-2 text-[10px] font-bold text-muted-foreground">
+      <div class="flex shrink-0 items-center gap-2 text-[14px] font-bold text-muted-foreground">
         <Badge variant="outline" class="whitespace-nowrap">TOTAL {{ total }}</Badge>
       </div>
       <Select :model-value="uploadOrigin" @update:model-value="(value) => emit('update:upload-origin', String(value))">

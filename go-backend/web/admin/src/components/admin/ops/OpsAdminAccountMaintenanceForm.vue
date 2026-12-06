@@ -7,7 +7,7 @@
     <CardContent class="space-y-4 pt-5">
       <div
         v-if="feedback.message"
-        class="flex items-start gap-2 rounded-lg border px-3 py-2 text-xs font-semibold leading-5"
+        class="flex items-start gap-2 rounded-lg border px-3 py-2 text-[14px] font-semibold leading-5"
         :class="feedback.type === 'success'
           ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-700'
           : 'border-destructive/40 bg-destructive/10 text-destructive'"
@@ -20,17 +20,17 @@
 
       <div class="grid gap-4 sm:grid-cols-2">
         <label class="space-y-1.5">
-          <span class="text-xs font-bold">管理员邮箱</span>
+          <span class="text-[14px] font-bold">管理员邮箱</span>
           <Input v-model="form.email" type="email" autocomplete="email" placeholder="admin@example.com" />
         </label>
 
         <label class="space-y-1.5">
-          <span class="text-xs font-bold">用户名（可选）</span>
+          <span class="text-[14px] font-bold">用户名（可选）</span>
           <Input v-model="form.username" autocomplete="username" placeholder="留空按邮箱生成" />
         </label>
 
         <label class="space-y-1.5 sm:col-span-2">
-          <span class="text-xs font-bold">新密码</span>
+          <span class="text-[14px] font-bold">新密码</span>
           <div class="relative">
             <Input
               v-model="form.password"
@@ -55,7 +55,7 @@
         </label>
 
         <label class="space-y-1.5">
-          <span class="text-xs font-bold">角色</span>
+          <span class="text-[14px] font-bold">角色</span>
           <Select v-model="form.role">
             <SelectTrigger class="w-full"><SelectValue placeholder="选择角色" /></SelectTrigger>
             <SelectContent>
@@ -68,7 +68,7 @@
         </label>
 
         <label class="space-y-1.5">
-          <span class="text-xs font-bold">后台语言</span>
+          <span class="text-[14px] font-bold">后台语言</span>
           <Select v-model="form.locale">
             <SelectTrigger class="w-full"><SelectValue placeholder="选择语言" /></SelectTrigger>
             <SelectContent>
@@ -79,17 +79,17 @@
         </label>
 
         <label class="space-y-1.5">
-          <span class="text-xs font-bold">名字</span>
+          <span class="text-[14px] font-bold">名字</span>
           <Input v-model="form.first_name" autocomplete="given-name" />
         </label>
 
         <label class="space-y-1.5">
-          <span class="text-xs font-bold">姓氏</span>
+          <span class="text-[14px] font-bold">姓氏</span>
           <Input v-model="form.last_name" autocomplete="family-name" />
         </label>
       </div>
 
-      <label class="flex items-start gap-2 rounded-lg border border-border/70 bg-muted/30 px-3 py-2 text-xs leading-5">
+      <label class="flex items-start gap-2 rounded-lg border border-border/70 bg-muted/30 px-3 py-2 text-[14px] leading-5">
         <input v-model="confirmed" type="checkbox" class="mt-1 size-3.5 accent-primary" />
         <span>我确认这是后台账号维护操作，并已通过安全渠道确认新密码。</span>
       </label>

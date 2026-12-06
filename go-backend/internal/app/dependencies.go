@@ -9,6 +9,7 @@ import (
 	"commerce-platform/internal/pkg/cache"
 	"commerce-platform/internal/pkg/cardtesting"
 	"commerce-platform/internal/pkg/config"
+	"commerce-platform/internal/pkg/email"
 	"commerce-platform/internal/pkg/orderabuse"
 	"commerce-platform/internal/pkg/storage"
 	"commerce-platform/internal/repository"
@@ -23,6 +24,7 @@ type Dependencies struct {
 	Repositories                 Repositories
 	Services                     Services
 	Storage                      storage.StorageService
+	EmailService                 email.EmailService
 	SiteLogoStorage              storage.StorageService
 	AntiBot                      *antibot.Service
 	AntiFraud                    *antifraud.Service
@@ -115,11 +117,11 @@ type Repositories struct {
 	OpsDomainBinding                     *repository.OpsDomainBindingRepository
 	OpsConnector                         *repository.OpsConnectorRepository
 	OpsConnectorOAuth                    *repository.OpsConnectorOAuthRepository
+	OpsGitHubRepositoryBinding           *repository.OpsGitHubRepositoryBindingRepository
 	OpsVPSBinding                        *repository.OpsVPSBindingRepository
 	OpsProjectBinding                    *repository.OpsProjectBindingRepository
 	OpsNetworkRule                       *repository.OpsNetworkRuleRepository
 	GlobalIPBlockRule                    *repository.GlobalIPBlockRuleRepository
-	OpsDeploymentWorkflow                *repository.OpsDeploymentWorkflowRepository
 	GoogleMerchant                       *repository.GoogleMerchantRepository
 	SocialOAuth                          *repository.SocialOAuthRepository
 	ShipmentRecord                       *repository.ShipmentRecordRepository
@@ -263,14 +265,12 @@ type Services struct {
 	OpsDomainSync                      *service.OpsDomainSyncService
 	OpsConnector                       *service.OpsConnectorService
 	OpsConnectorOAuth                  *service.OpsConnectorOAuthService
+	OpsGitHubRepositoryBinding         *service.GitHubRepositoryBindingStatusService
 	OpsVPSBinding                      *service.OpsVPSBindingService
 	OpsProjectBinding                  *service.OpsProjectBindingService
 	OpsNetworkSummary                  *service.OpsNetworkSummaryService
 	OpsHostingerSync                   *service.OpsHostingerSyncService
-	OpsDeploymentPreflight             *service.OpsDeploymentPreflightService
-	OpsDeploymentHealthCheck           *service.OpsDeploymentHealthCheckService
 	OpsCloudflareCachePurge            *service.OpsCloudflareCachePurgeService
-	OpsDeploymentWorkflow              *service.OpsDeploymentWorkflowService
 	OpsOverview                        *service.OpsOverviewService
 	StorefrontContext                  *service.StorefrontContextService
 	GoogleMerchant                     *service.GoogleMerchantService
@@ -300,6 +300,7 @@ func NewDependencies(db *gorm.DB, redisCache *cache.RedisCache, cfg *config.Conf
 		Repositories:                 repos,
 		Services:                     services,
 		Storage:                      support.StorageSvc,
+		EmailService:                 support.EmailSvc,
 		SiteLogoStorage:              support.SiteLogoStorageSvc,
 		AntiBot:                      support.AntiBotService,
 		AntiFraud:                    support.AntiFraudService,

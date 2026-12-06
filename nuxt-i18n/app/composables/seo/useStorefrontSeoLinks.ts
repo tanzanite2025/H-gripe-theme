@@ -131,6 +131,16 @@ export const useStorefrontSeoLinks = (options: StorefrontSeoLinksOptions = {}) =
         path: `${entry.path}${innerTubeGuideCalculatorCanonicalQuery.value}`,
       }))
     }
+    const publishedSeoLocales = route.meta.publishedSeoLocales
+    if (Array.isArray(publishedSeoLocales) && publishedSeoLocales.length) {
+      return resolvedLocales.value
+        .filter(entry => publishedSeoLocales.includes(entry.code))
+        .map(entry => ({
+          code: entry.code,
+          path: (switchLocalePath(entry.code as any) || '').split(/[?#]/, 1)[0] || '',
+        }))
+        .filter(entry => entry.path)
+    }
     if (!Array.isArray(alternateLinksOverride.value) || !alternateLinksOverride.value.length) {
       return null
     }

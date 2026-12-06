@@ -306,7 +306,7 @@ onBeforeUnmount(() => {
   box-shadow: 0 8px 20px rgba(20, 32, 43, 0.08);
   color: var(--tz-text-primary);
   padding: 0.75rem;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.25;
   text-align: left;
@@ -360,7 +360,7 @@ onBeforeUnmount(() => {
     min-height: 3.6rem;
     align-items: center;
     padding: 0.6rem;
-    font-size: 0.72rem;
+    font-size: 14px;
   }
 
   .global-content-navigation-transition-overlay__icon {

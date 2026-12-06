@@ -7,13 +7,13 @@
       </DialogHeader>
 
       <div class="space-y-4">
-        <div v-if="loading" class="flex min-h-24 items-center justify-center gap-2 text-xs font-bold text-muted-foreground">
+        <div v-if="loading" class="flex min-h-24 items-center justify-center gap-2 text-[14px] font-bold text-muted-foreground">
           <LoaderCircle class="size-3.5 animate-spin" />
           正在检查引用关系
         </div>
 
         <div v-else-if="hasReferences" class="space-y-3">
-          <div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs font-bold text-amber-800">
+          <div class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[14px] font-bold text-amber-800">
             当前资源仍有 {{ total }} 处引用或登记占用。请先处理对应的业务引用或登记，再回到媒体库删除。
           </div>
           <div class="max-h-72 space-y-2 overflow-y-auto rounded-lg border bg-muted/20 p-2">
@@ -22,24 +22,24 @@
               :key="`${item.resource_type}-${item.resource_id || index}-${item.field}`"
               class="rounded-md border bg-background px-3 py-2"
             >
-              <div class="truncate text-xs font-black">{{ item.label || referenceTypeLabel(item.resource_type) }}</div>
-              <div class="mt-1 flex flex-wrap gap-2 text-[10px] font-bold text-muted-foreground">
+              <div class="truncate text-[14px] font-black">{{ item.label || referenceTypeLabel(item.resource_type) }}</div>
+              <div class="mt-1 flex flex-wrap gap-2 text-[14px] font-bold text-muted-foreground">
                 <span>{{ referenceCategoryLabel(item.category) }}</span>
                 <span>{{ referenceTypeLabel(item.resource_type) }}</span>
                 <span v-if="item.field">字段：{{ item.field }}</span>
               </div>
-              <p v-if="item.usage_state === 'retained_deleted_parent' || item.usage_state === 'retained_deleted_placement'" class="mt-1 text-xs text-amber-700">已删除记录仍保留此引用，文件继续受保护。</p>
-              <p v-else-if="item.usage_state === 'disabled'" class="mt-1 text-xs text-amber-700">已停用的自动回复仍保留此媒体，移除引用后才能清理。</p>
+              <p v-if="item.usage_state === 'retained_deleted_parent' || item.usage_state === 'retained_deleted_placement'" class="mt-1 text-[14px] text-amber-700">已删除记录仍保留此引用，文件继续受保护。</p>
+              <p v-else-if="item.usage_state === 'disabled'" class="mt-1 text-[14px] text-amber-700">已停用的自动回复仍保留此媒体，移除引用后才能清理。</p>
             </div>
           </div>
         </div>
 
         <div v-else class="space-y-3">
-          <div class="rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2 text-xs font-bold text-destructive">
+          <div class="rounded-lg border border-destructive/25 bg-destructive/5 px-3 py-2 text-[14px] font-bold text-destructive">
             未发现引用。确认后会永久删除数据库记录和服务器/对象存储里的物理文件，版权证据包也将不可再导出。
           </div>
           <label class="block space-y-1.5">
-            <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">
+            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">
               输入 {{ expectedConfirmation }} 确认删除
             </span>
             <Input

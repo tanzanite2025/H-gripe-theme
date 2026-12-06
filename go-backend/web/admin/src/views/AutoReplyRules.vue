@@ -23,13 +23,13 @@
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
               <CardTitle class="text-sm font-black">规则列表</CardTitle>
-              <CardDescription class="mt-1 text-xs">
+              <CardDescription class="mt-1 text-[14px]">
                 后端负责匹配、冷却和消息落库，前台只负责展示。
               </CardDescription>
             </div>
             <select
               v-model="typeFilter"
-              class="h-8 rounded-xl border border-border bg-muted/50 px-2 text-xs font-bold outline-none focus:ring-2 focus:ring-ring/50"
+              class="h-8 rounded-xl border border-border bg-muted/50 px-2 text-[14px] font-bold outline-none focus:ring-2 focus:ring-ring/50"
               aria-label="筛选规则类型"
             >
               <option value="all">全部类型</option>
@@ -40,12 +40,12 @@
         </CardHeader>
 
         <CardContent class="min-h-0 overflow-y-auto p-0">
-          <div v-if="loading" class="flex min-h-48 items-center justify-center text-xs text-muted-foreground">
+          <div v-if="loading" class="flex min-h-48 items-center justify-center text-[14px] text-muted-foreground">
             正在加载规则
           </div>
           <div v-else-if="filteredRules.length === 0" class="flex min-h-48 flex-col items-center justify-center gap-2 text-muted-foreground">
             <Bot class="size-7 opacity-40" />
-            <span class="text-xs">暂无自动回复规则</span>
+            <span class="text-[14px]">暂无自动回复规则</span>
           </div>
           <div v-else class="divide-y divide-border/70">
             <article
@@ -60,7 +60,7 @@
                 @click="editRule(rule)"
               >
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="font-mono text-[10px] font-black text-muted-foreground">#{{ rule.id }}</span>
+                  <span class="font-mono text-[14px] font-black text-muted-foreground">#{{ rule.id }}</span>
                   <Badge variant="outline">{{ rule.type === 'welcome' ? '欢迎语' : '关键词' }}</Badge>
                   <Badge variant="outline">{{ rule.message_type || 'text' }}</Badge>
                   <Badge :variant="rule.is_active ? 'default' : 'secondary'">
@@ -70,10 +70,10 @@
                 <h2 class="mt-2 truncate text-sm font-black text-foreground">
                   {{ rule.type === 'keyword' ? rule.trigger_keyword : '进入客服会话' }}
                 </h2>
-                <p class="mt-1 line-clamp-2 whitespace-pre-wrap break-words text-xs leading-5 text-muted-foreground">
+                <p class="mt-1 line-clamp-2 whitespace-pre-wrap break-words text-[14px] leading-5 text-muted-foreground">
                   {{ rule.reply_message }}
                 </p>
-                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[10px] font-bold text-muted-foreground">
+                <div class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[14px] font-bold text-muted-foreground">
                   <span>语言：{{ localeLabel(rule.locale) }}</span>
                   <span>优先级：{{ rule.priority || 0 }}</span>
                   <span>冷却：{{ formatCooldown(rule.cooldown_seconds) }}</span>
@@ -102,7 +102,7 @@
           <CardTitle class="text-sm font-black">
             {{ editingId ? '编辑自动回复' : '新建自动回复' }}
           </CardTitle>
-          <CardDescription class="mt-1 text-xs">
+          <CardDescription class="mt-1 text-[14px]">
             回复内容先使用安全结构化字段，避免把链接和图片编码进文本。
           </CardDescription>
         </CardHeader>
@@ -110,14 +110,14 @@
         <CardContent class="space-y-4 p-4">
           <div class="grid grid-cols-2 gap-3">
             <label class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">触发类型</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">触发类型</span>
               <select v-model="form.type" class="admin-auto-reply-input">
                 <option value="welcome">欢迎语</option>
                 <option value="keyword">关键词</option>
               </select>
             </label>
             <div class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">保存类型</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">保存类型</span>
               <div class="admin-auto-reply-type-preview">
                 <component :is="detectedMessageTypeIcon" class="size-3.5" />
                 {{ detectedMessageTypeLabel }}
@@ -126,13 +126,13 @@
           </div>
 
           <label v-if="form.type === 'keyword'" class="block space-y-1.5">
-            <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">触发关键词</span>
+            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">触发关键词</span>
             <Input v-model="form.trigger_keyword" placeholder="例如：shipping" />
           </label>
 
           <div class="grid grid-cols-2 gap-3">
             <div class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">语言</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">语言</span>
               <StorefrontLocaleSelect
                 v-model="form.locale"
                 :language-options="languageOptions"
@@ -141,7 +141,7 @@
               />
             </div>
             <label class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">客服用户 ID</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">客服用户 ID</span>
               <select v-model="form.agent_id" class="admin-auto-reply-input">
                 <option value="">全部客服</option>
                 <option v-for="agent in agents" :key="agent.id" :value="String(agent.id)">
@@ -150,7 +150,7 @@
               </select>
             </label>
             <label class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">客服组</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">客服组</span>
               <select v-model="form.group_id" class="admin-auto-reply-input">
                 <option value="">全部客服组</option>
                 <option v-for="group in groups" :key="group.id" :value="String(group.id)">
@@ -162,28 +162,28 @@
 
           <div v-if="form.type === 'keyword'" class="grid grid-cols-2 gap-3">
             <label class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">匹配方式</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">匹配方式</span>
               <select v-model="form.match_type" class="admin-auto-reply-input">
                 <option value="exact">完全匹配</option>
                 <option value="contains">包含匹配</option>
               </select>
             </label>
             <label class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">优先级</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">优先级</span>
               <Input v-model.number="form.priority" type="number" min="0" />
             </label>
           </div>
 
           <label class="block space-y-1.5">
-            <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">回复文本</span>
+            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">回复文本</span>
             <Textarea v-model="form.reply_message" class="min-h-24 resize-y" placeholder="客户最终看到的安全文本内容" />
           </label>
 
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">引用 FAQ</span>
-                <p class="mt-1 text-[11px] font-medium text-muted-foreground">
+                <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">引用 FAQ</span>
+                <p class="mt-1 text-[14px] font-medium text-muted-foreground">
                   前台会按 FAQ 卡片展示，并可直接打开对应答案。
                 </p>
               </div>
@@ -206,46 +206,46 @@
                   <HelpCircle class="size-4" />
                 </div>
                 <div class="min-w-0 flex-1">
-                  <p class="text-[10px] font-black uppercase tracking-wider text-[var(--admin-selected)]">
+                  <p class="text-[14px] font-black uppercase tracking-wider text-[var(--admin-selected)]">
                     {{ faqMetadata.page_title || faqMetadata.page_id || 'FAQ' }}
                   </p>
                   <h3 class="mt-1 break-words text-sm font-black text-foreground">
                     {{ faqMetadata.question }}
                   </h3>
-                  <p v-if="faqMetadata.answer_excerpt" class="mt-2 line-clamp-3 text-xs leading-5 text-muted-foreground">
+                  <p v-if="faqMetadata.answer_excerpt" class="mt-2 line-clamp-3 text-[14px] leading-5 text-muted-foreground">
                     {{ faqMetadata.answer_excerpt }}
                   </p>
-                  <p class="mt-2 break-all font-mono text-[10px] text-muted-foreground/80">
+                  <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground/80">
                     {{ faqMetadata.url }}
                   </p>
                 </div>
               </div>
             </div>
 
-            <div v-else class="rounded-2xl border border-dashed border-border bg-muted/20 px-3 py-4 text-center text-xs font-bold text-muted-foreground">
+            <div v-else class="rounded-2xl border border-dashed border-border bg-muted/20 px-3 py-4 text-center text-[14px] font-bold text-muted-foreground">
               尚未选择 FAQ
             </div>
           </div>
 
           <label class="block space-y-1.5">
-            <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">结构化 metadata JSON</span>
+            <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">结构化 metadata JSON</span>
             <Textarea
               v-model="form.metadata"
-              class="min-h-24 resize-y font-mono text-[11px]"
+              class="min-h-24 resize-y font-mono text-[14px]"
               :placeholder="metadataPlaceholder"
             />
           </label>
 
           <div class="space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">图片附件</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">图片附件</span>
               <Button variant="outline" size="xs" type="button" @click="imagePickerOpen = true">
                 <ImagePlus class="size-3" />
                 选择内部图片
               </Button>
             </div>
 
-            <div v-if="attachmentUrls.length === 0" class="rounded-xl border border-dashed border-border bg-muted/30 px-3 py-4 text-center text-xs font-bold text-muted-foreground">
+            <div v-if="attachmentUrls.length === 0" class="rounded-xl border border-dashed border-border bg-muted/30 px-3 py-4 text-center text-[14px] font-bold text-muted-foreground">
               尚未选择图片附件
             </div>
             <div v-else class="space-y-2">
@@ -255,7 +255,7 @@
                 class="flex min-w-0 items-center gap-3 rounded-xl border bg-background p-2"
               >
                 <img :src="url" alt="" class="size-14 shrink-0 rounded-lg border object-cover" />
-                <span class="min-w-0 flex-1 truncate font-mono text-[11px] text-muted-foreground">{{ url }}</span>
+                <span class="min-w-0 flex-1 truncate font-mono text-[14px] text-muted-foreground">{{ url }}</span>
                 <Button variant="ghost" size="icon-sm" type="button" aria-label="移除图片附件" @click="removeAttachmentUrl(url)">
                   <X class="size-3.5" />
                 </Button>
@@ -265,16 +265,16 @@
 
           <div class="grid grid-cols-2 gap-3">
             <label class="space-y-1.5">
-              <span class="text-[10px] font-black uppercase tracking-wider text-muted-foreground">冷却秒数</span>
+              <span class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">冷却秒数</span>
               <Input v-model.number="form.cooldown_seconds" type="number" min="0" />
             </label>
             <label class="flex items-end gap-2 pb-2">
               <input v-model="form.is_active" type="checkbox" class="size-4 accent-[var(--admin-selected)]" />
-              <span class="text-xs font-black">启用规则</span>
+              <span class="text-[14px] font-black">启用规则</span>
             </label>
           </div>
 
-          <p v-if="errorMessage" class="rounded-xl border border-rose-500/20 bg-rose-500/5 px-3 py-2 text-xs font-bold text-rose-600">
+          <p v-if="errorMessage" class="rounded-xl border border-rose-500/20 bg-rose-500/5 px-3 py-2 text-[14px] font-bold text-rose-600">
             {{ errorMessage }}
           </p>
 
@@ -611,7 +611,7 @@ onMounted(() => {
   border-radius: 0.75rem;
   background: hsl(var(--muted) / 0.5);
   padding-inline: 0.75rem;
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 700;
   outline: none;
 }
@@ -630,7 +630,7 @@ onMounted(() => {
   background: hsl(var(--muted) / 0.5);
   padding-inline: 0.75rem;
   color: hsl(var(--foreground));
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 </style>

@@ -82,7 +82,7 @@
               />
               <div>
                 <label for="essential" class="text-sm font-semibold tz-text-primary">{{ t('cookieConsent.options.essential.title') }}</label>
-                <p class="text-xs tz-text-muted mt-0.5">{{ t('cookieConsent.options.essential.description') }}</p>
+                <p class="text-[14px] tz-text-muted mt-0.5">{{ t('cookieConsent.options.essential.description') }}</p>
               </div>
             </div>
 
@@ -96,7 +96,7 @@
               />
               <div>
                 <label for="performance" class="text-sm font-semibold tz-text-primary cursor-pointer">{{ t('cookieConsent.options.performance.title') }}</label>
-                <p class="text-xs tz-text-muted mt-0.5">{{ t('cookieConsent.options.performance.description') }}</p>
+                <p class="text-[14px] tz-text-muted mt-0.5">{{ t('cookieConsent.options.performance.description') }}</p>
               </div>
             </div>
 
@@ -110,7 +110,7 @@
               />
               <div>
                 <label for="preference" class="text-sm font-semibold tz-text-primary cursor-pointer">{{ t('cookieConsent.options.preference.title') }}</label>
-                <p class="text-xs tz-text-muted mt-0.5">{{ t('cookieConsent.options.preference.description') }}</p>
+                <p class="text-[14px] tz-text-muted mt-0.5">{{ t('cookieConsent.options.preference.description') }}</p>
               </div>
             </div>
 
@@ -124,7 +124,7 @@
               />
               <div>
                 <label for="advertising" class="text-sm font-semibold tz-text-primary cursor-pointer">{{ t('cookieConsent.options.advertising.title') }}</label>
-                <p class="text-xs tz-text-muted mt-0.5">{{ t('cookieConsent.options.advertising.description') }}</p>
+                <p class="text-[14px] tz-text-muted mt-0.5">{{ t('cookieConsent.options.advertising.description') }}</p>
               </div>
             </div>
           </div>

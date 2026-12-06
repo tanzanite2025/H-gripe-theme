@@ -16,7 +16,7 @@
     <AdminFilterPanel class="shrink-0">
       <form class="grid grid-cols-1 gap-3 md:grid-cols-[180px_minmax(0,1fr)_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">STATUS / 状态</span>
           <select v-model="status" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="pending">待审核</option>
             <option value="approved">已通过</option>
@@ -25,15 +25,15 @@
           </select>
         </label>
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
           <Input v-model="searchInput" placeholder="商品、SKU、用户、标题或内容" />
         </label>
         <div class="flex items-end gap-2">
-          <Button type="submit" class="h-9 px-3 text-xs font-black uppercase tracking-wider" :disabled="loading">
+          <Button type="submit" class="h-9 px-3 text-[14px] font-black uppercase tracking-wider" :disabled="loading">
             <Search class="size-3.5" />
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 px-3 text-xs font-black uppercase tracking-wider" @click="resetFilters">
+          <Button type="button" variant="outline" class="h-9 px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             重置
           </Button>
         </div>
@@ -67,7 +67,7 @@
  :class="selected?.id === item.id ? 'bg-primary/5': ''"
               @click="selectReview(item)"
             >
-              <TableCell class="font-mono text-xs">#{{ item.id }}</TableCell>
+              <TableCell class="font-mono text-[14px]">#{{ item.id }}</TableCell>
               <TableCell>
                 <div class="flex items-center gap-0.5 text-amber-500">
                   <Star
@@ -78,23 +78,23 @@
                 </div>
               </TableCell>
               <TableCell>
- <p class="truncate text-xs font-semibold">{{ item.product?.name || '商品已删除'}}</p>
- <p class="font-mono text-[10px] text-muted-foreground">{{ item.product?.sku || '-'}}</p>
+ <p class="truncate text-[14px] font-semibold">{{ item.product?.name || '商品已删除'}}</p>
+ <p class="font-mono text-[14px] text-muted-foreground">{{ item.product?.sku || '-'}}</p>
               </TableCell>
               <TableCell>
- <p class="truncate text-xs font-semibold">{{ item.user?.display_name || '未知用户'}}</p>
- <p class="truncate text-[10px] text-muted-foreground">{{ item.user?.email || '-'}}</p>
+ <p class="truncate text-[14px] font-semibold">{{ item.user?.display_name || '未知用户'}}</p>
+ <p class="truncate text-[14px] text-muted-foreground">{{ item.user?.email || '-'}}</p>
               </TableCell>
               <TableCell>
- <p class="truncate text-xs font-semibold">{{ item.title || '无标题'}}</p>
- <p class="max-w-[300px] truncate text-xs text-muted-foreground">{{ item.content || '无内容'}}</p>
+ <p class="truncate text-[14px] font-semibold">{{ item.title || '无标题'}}</p>
+ <p class="max-w-[300px] truncate text-[14px] text-muted-foreground">{{ item.content || '无内容'}}</p>
               </TableCell>
               <TableCell>
                 <Badge :variant="statusBadgeVariant(item.status)">
                   {{ statusLabel(item.status) }}
                 </Badge>
               </TableCell>
-              <TableCell class="text-xs text-muted-foreground">
+              <TableCell class="text-[14px] text-muted-foreground">
                 {{ formatDate(item.created_at) }}
               </TableCell>
             </TableRow>
@@ -117,7 +117,7 @@
         <div v-if="selected" class="space-y-5">
           <div class="flex items-start justify-between gap-3">
             <div class="min-w-0">
-              <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">REVIEW #{{ selected.id }}</p>
+              <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">REVIEW #{{ selected.id }}</p>
  <h2 class="mt-1 truncate text-base font-black">{{ selected.title || '无标题评价'}}</h2>
             </div>
             <Badge :variant="statusBadgeVariant(selected.status)">
@@ -125,16 +125,16 @@
             </Badge>
           </div>
 
-          <div class="grid grid-cols-2 gap-2 text-xs">
+          <div class="grid grid-cols-2 gap-2 text-[14px]">
             <div class="rounded-xl bg-muted/40 p-3">
               <p class="font-black uppercase text-muted-foreground">商品</p>
  <p class="mt-1 truncate">{{ selected.product?.name || '商品已删除'}}</p>
- <p class="font-mono text-[10px] text-muted-foreground">{{ selected.product?.sku || '-'}}</p>
+ <p class="font-mono text-[14px] text-muted-foreground">{{ selected.product?.sku || '-'}}</p>
             </div>
             <div class="rounded-xl bg-muted/40 p-3">
               <p class="font-black uppercase text-muted-foreground">用户</p>
  <p class="mt-1 truncate">{{ selected.user?.display_name || '未知用户'}}</p>
- <p class="truncate text-[10px] text-muted-foreground">{{ selected.user?.email || '-'}}</p>
+ <p class="truncate text-[14px] text-muted-foreground">{{ selected.user?.email || '-'}}</p>
             </div>
           </div>
 
@@ -144,15 +144,15 @@
               :key="star"
  :class="['size-4', star <= selected.rating ? 'fill-current': 'text-muted-foreground/30']"
             />
-            <span class="ml-1 text-xs font-semibold text-foreground">{{ selected.rating }}/5</span>
+            <span class="ml-1 text-[14px] font-semibold text-foreground">{{ selected.rating }}/5</span>
           </div>
 
           <div class="space-y-2 text-sm">
  <p class="whitespace-pre-wrap leading-6">{{ selected.content || '无评价内容'}}</p>
-            <div v-if="selected.pros" class="border-l-2 border-emerald-500/50 pl-3 text-xs text-muted-foreground">
+            <div v-if="selected.pros" class="border-l-2 border-emerald-500/50 pl-3 text-[14px] text-muted-foreground">
               优点：{{ selected.pros }}
             </div>
-            <div v-if="selected.cons" class="border-l-2 border-rose-500/50 pl-3 text-xs text-muted-foreground">
+            <div v-if="selected.cons" class="border-l-2 border-rose-500/50 pl-3 text-[14px] text-muted-foreground">
               缺点：{{ selected.cons }}
             </div>
           </div>
@@ -168,7 +168,7 @@
             />
           </div>
 
-          <div class="border-y border-dashed py-3 text-xs text-muted-foreground">
+          <div class="border-y border-dashed py-3 text-[14px] text-muted-foreground">
             <p>提交：{{ formatDate(selected.created_at) }}</p>
             <p v-if="selected.moderated_at">审核：{{ formatDate(selected.moderated_at) }}</p>
             <p v-if="selected.moderation_reason" class="mt-1 text-rose-600">
@@ -177,7 +177,7 @@
           </div>
 
           <div v-if="canModerate" class="space-y-2">
-            <label for="review-moderation-reason" class="text-xs font-semibold">审核备注</label>
+            <label for="review-moderation-reason" class="text-[14px] font-semibold">审核备注</label>
             <Textarea
               id="review-moderation-reason"
               v-model="moderationReason"

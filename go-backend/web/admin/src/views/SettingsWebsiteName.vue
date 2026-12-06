@@ -28,8 +28,8 @@
       <section class="border-b border-dashed border-border/80 pb-4">
         <div class="grid gap-3 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-end">
           <div class="min-w-0">
-            <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">内容编辑语言</span>
-            <span class="mt-0.5 block text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">选择要编辑的前台语言。系统当前支持 20 种语言。</span>
+            <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">内容编辑语言</span>
+            <span class="mt-0.5 block text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">选择要编辑的前台语言。系统当前支持 20 种语言。</span>
             <AdminStorefrontLanguageDisplayCard
               :model-value="contentLocale"
               :language-options="languageOptions"
@@ -42,9 +42,9 @@
           </div>
 
           <div class="rounded-2xl border border-dashed border-border/80 bg-muted/25 px-3 py-2.5">
-            <p class="text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">当前编辑对象</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">当前编辑对象</p>
             <p class="mt-0.5 text-sm font-black text-foreground">{{ selectedLanguageLabel }}</p>
-            <p class="mt-0.5 text-[10px] leading-relaxed text-muted-foreground">
+            <p class="mt-0.5 text-[14px] leading-relaxed text-muted-foreground">
               只影响当前选中的语言，不会覆盖其他语言内容。
             </p>
           </div>
@@ -54,7 +54,7 @@
       <section class="grid w-full max-w-none gap-4 lg:grid-cols-[160px_minmax(0,1fr)]">
         <div>
           <h2 class="text-sm font-black tracking-tighter uppercase text-foreground">页面文案</h2>
-          <p class="mt-1 text-[9px] font-black uppercase tracking-widest text-muted-foreground/60">
+          <p class="mt-1 text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">
             控制页面首屏与正文内容
           </p>
         </div>

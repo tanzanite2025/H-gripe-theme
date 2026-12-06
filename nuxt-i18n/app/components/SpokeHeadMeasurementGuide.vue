@@ -287,7 +287,7 @@ const { t } = useI18n()
 .spoke-head-measurement-guide__kicker {
   margin: 0 0 3px;
   color: #059669;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -308,7 +308,7 @@ const { t } = useI18n()
   border: 1px solid rgba(15, 23, 42, 0.12);
   border-radius: 9999px;
   color: #64748b;
-  font-size: 9px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.06em;
   white-space: nowrap;
@@ -374,13 +374,13 @@ const { t } = useI18n()
 
 .spoke-head-measurement-guide__legend-title {
   color: #0f172a;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 900;
 }
 
 .spoke-head-measurement-guide__legend-meta {
   padding: 3px 7px;
-  font-size: 8px;
+  font-size: 14px;
 }
 
 .spoke-head-measurement-guide__legend-list {
@@ -407,7 +407,7 @@ const { t } = useI18n()
   height: 23px;
   border-radius: 9999px;
   color: #ffffff;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
 }
 
@@ -429,14 +429,14 @@ const { t } = useI18n()
   gap: 2px 6px;
   min-width: 0;
   color: #475569;
-  font-size: 10.5px;
+  font-size: 14px;
   line-height: 1.4;
 }
 
 .spoke-head-measurement-guide__copy strong {
   min-width: 0;
   color: #0f172a;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
   line-height: 1.35;
 }
@@ -448,7 +448,7 @@ const { t } = useI18n()
   border-radius: 9999px;
   background: rgba(5, 150, 105, 0.08);
   color: #047857;
-  font-size: 8px;
+  font-size: 14px;
   font-style: normal;
   font-weight: 800;
   white-space: nowrap;

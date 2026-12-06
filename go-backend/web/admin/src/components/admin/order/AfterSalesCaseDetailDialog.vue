@@ -18,7 +18,7 @@
           </div>
           <RouterLink
             :to="{ name: 'OrdersList', query: record.order_number ? { search: record.order_number } : undefined }"
-            class="font-mono text-xs font-bold text-primary hover:underline"
+            class="font-mono text-[14px] font-bold text-primary hover:underline"
           >
             查看订单
           </RouterLink>
@@ -48,7 +48,7 @@
         <section class="space-y-3 border-t border-dashed pt-5">
           <div class="flex items-center justify-between gap-3">
             <h3 class="text-sm font-black uppercase text-foreground">状态记录</h3>
-            <span class="text-xs text-muted-foreground">{{ record.events?.length || 0 }} 条</span>
+            <span class="text-[14px] text-muted-foreground">{{ record.events?.length || 0 }} 条</span>
           </div>
           <div v-if="loading" class="rounded-lg border border-dashed p-5 text-center text-sm text-muted-foreground">
             状态记录加载中
@@ -60,11 +60,11 @@
             <li v-for="event in record.events" :key="String(event.id || `${event.created_at}-${event.to_status}`)" class="relative">
               <span class="absolute -left-[1.31rem] top-1 size-2 rounded-full border border-background bg-primary" />
               <div class="flex flex-wrap items-center justify-between gap-2">
-                <span class="text-xs font-black text-foreground">{{ eventLabel(event) }}</span>
-                <time class="font-mono text-[10px] text-muted-foreground">{{ formatDate(event.created_at) }}</time>
+                <span class="text-[14px] font-black text-foreground">{{ eventLabel(event) }}</span>
+                <time class="font-mono text-[14px] text-muted-foreground">{{ formatDate(event.created_at) }}</time>
               </div>
-              <p class="mt-1 whitespace-pre-wrap text-xs text-muted-foreground">{{ event.resolution || '未填写处理说明' }}</p>
-              <p class="mt-1 text-[10px] text-muted-foreground">操作人 {{ eventOperatorLabel(event) }}</p>
+              <p class="mt-1 whitespace-pre-wrap text-[14px] text-muted-foreground">{{ event.resolution || '未填写处理说明' }}</p>
+              <p class="mt-1 text-[14px] text-muted-foreground">操作人 {{ eventOperatorLabel(event) }}</p>
             </li>
           </ol>
         </section>
@@ -83,7 +83,7 @@
               <TableBody>
                 <TableRow v-for="item in record.items || []" :key="String(item.id || item.order_item_id)">
                   <TableCell class="font-medium">{{ item.product_name || '-' }}</TableCell>
-                  <TableCell class="font-mono text-xs text-muted-foreground">{{ item.sku || '-' }}</TableCell>
+                  <TableCell class="font-mono text-[14px] text-muted-foreground">{{ item.sku || '-' }}</TableCell>
                   <TableCell class="text-right font-mono">{{ item.quantity || 0 }}</TableCell>
                 </TableRow>
                 <TableEmpty v-if="!record.items?.length" :colspan="3">暂无商品明细</TableEmpty>
@@ -94,7 +94,7 @@
 
         <section v-if="record.return_shipments?.length" class="space-y-3">
           <h3 class="text-sm font-black uppercase text-foreground">退货物流</h3>
-          <div class="space-y-2 rounded-lg border bg-muted/20 p-3 text-xs">
+          <div class="space-y-2 rounded-lg border bg-muted/20 p-3 text-[14px]">
             <div v-for="shipment in record.return_shipments" :key="String(shipment.id)" class="grid gap-2 sm:grid-cols-2">
               <div><span class="text-muted-foreground">仓库：</span>{{ shipment.warehouse_name || '-' }}</div>
               <div><span class="text-muted-foreground">承运商：</span>{{ shipment.carrier || '-' }}</div>
@@ -121,7 +121,7 @@
                 </option>
               </select>
             </label>
-            <div class="rounded-lg border border-dashed bg-muted/20 p-3 text-xs text-muted-foreground">
+            <div class="rounded-lg border border-dashed bg-muted/20 p-3 text-[14px] text-muted-foreground">
               当前状态：<span class="font-bold text-foreground">{{ getStatusName(record.status) }}</span>
               <p class="mt-1">本次状态流转必须填写新的处理说明。</p>
             </div>
@@ -210,8 +210,8 @@ const DetailItem = defineComponent({
   props: { label: { type: String, required: true } },
   setup(props, { slots, attrs }) {
     return () => h('div', { ...attrs, class: ['border-b p-3 last:border-b-0 sm:border-r sm:last:border-r-0', attrs.class] }, [
-      h('dt', { class: 'text-[10px] font-black uppercase tracking-widest text-muted-foreground/70' }, props.label),
-      h('dd', { class: 'mt-1 whitespace-pre-wrap text-xs font-bold' }, slots.default?.()),
+      h('dt', { class: 'text-[14px] font-black uppercase tracking-widest text-muted-foreground/70' }, props.label),
+      h('dd', { class: 'mt-1 whitespace-pre-wrap text-[14px] font-bold' }, slots.default?.()),
     ])
   },
 })
@@ -317,7 +317,7 @@ watch(
 .field-label {
   display: block;
   color: hsl(var(--muted-foreground) / 0.7);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 900;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -340,7 +340,7 @@ watch(
   align-items: center;
   border-radius: 999px;
   padding: 0.25rem 0.55rem;
-  font-size: 0.6875rem;
+  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }

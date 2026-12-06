@@ -23,7 +23,7 @@
             <div v-for="item in group.items" :key="item.id" class="flex items-start justify-between gap-3 p-4">
               <div class="min-w-0">
                 <p class="font-semibold">{{ item.name }}</p>
-                <p class="mt-1 font-mono text-xs text-muted-foreground">{{ item.slug }} · {{ localeName(item.locale) }}</p>
+                <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ item.slug }} · {{ localeName(item.locale) }}</p>
                 <p class="mt-2 line-clamp-2 text-sm text-muted-foreground" v-html="item.content || '暂无内容'" />
               </div>
               <div class="flex shrink-0 items-center gap-1">

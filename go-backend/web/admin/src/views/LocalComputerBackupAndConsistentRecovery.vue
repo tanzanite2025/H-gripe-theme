@@ -15,14 +15,14 @@
       <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <label v-for="option in businessBackupModuleOptions" :key="option.id" class="flex cursor-pointer items-start gap-3 rounded-lg border p-4" :class="{ 'border-admin-selected bg-admin-selected-soft': backupScope === 'whole' || selectedBackupModules.includes(option.id) }">
           <input type="checkbox" class="mt-1 accent-admin-selected" :disabled="maintenanceConnected && !maintenanceExportAllowed" :checked="backupScope === 'whole' || selectedBackupModules.includes(option.id)" @change="toggleBusinessBackupModule(option.id, ($event.target as HTMLInputElement).checked)" />
-          <span><strong class="block text-sm">{{ option.label }}</strong><span class="mt-1 block text-xs leading-5 text-muted-foreground">{{ option.description }}</span></span>
+          <span><strong class="block text-sm">{{ option.label }}</strong><span class="mt-1 block text-[14px] leading-5 text-muted-foreground">{{ option.description }}</span></span>
         </label>
       </div>
       <p role="status" class="text-sm">{{ backupScope === 'whole' ? '当前范围：全部商城数据与实际文件' : selectedBackupModuleSummary }}</p>
       <div class="flex flex-wrap gap-2"><Button :disabled="!maintenanceConnected || !maintenanceExportAllowed || (backupScope === 'modules' && !selectedBackupModules.length)" @click="openSelectedBackupExportWorkflow">{{ backupScope === 'whole' ? '继续导出全部数据' : '预览所选模块并导出' }}</Button><Button variant="outline" :disabled="!maintenanceConnected || !maintenanceUploadAllowed" @click="openLocalBackupUploadWorkflow">上传本地备份并恢复</Button></div>
       <p v-if="maintenanceOperationBusy" role="status" class="text-sm text-muted-foreground">正在处理备份操作，请等待完成后调整范围。</p>
       <p v-if="!maintenanceConnected" class="text-sm text-muted-foreground">{{ maintenanceConfigured === false ? '本地备份服务尚未配置。模块选择会保留；连接服务后才能生成、下载或上传恢复。' : '连接备份服务后，可以生成备份、下载到电脑或上传本地包。' }}</p>
-      <p class="text-xs leading-5 text-muted-foreground">上传后按备份包识别恢复模块，并先验证内容及依赖。整站恢复、各模块支持的恢复范围以验证结果为准。多选模块组合包的正式导入仍待完成。Hostinger 周备份独立管理。</p>
+      <p class="text-[14px] leading-5 text-muted-foreground">上传后按备份包识别恢复模块，并先验证内容及依赖。整站恢复、各模块支持的恢复范围以验证结果为准。多选模块组合包的正式导入仍待完成。Hostinger 周备份独立管理。</p>
     </section>
     <p class="text-sm text-muted-foreground">整体备份生成期间商城会暂时停止服务。请先安排维护窗口，并单独保管维护凭据和备份解密凭据；原数据库或业务登录不可用时，可直接访问独立恢复入口。</p>
     <p v-if="connectionError" role="alert" class="text-sm text-destructive">{{ connectionError }}</p>

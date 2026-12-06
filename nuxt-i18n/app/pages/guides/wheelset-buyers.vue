@@ -2,6 +2,7 @@
   <div>
     <GuideCategoryChildRouteNavigationCards
       v-if="isGuideCategoryLandingPage"
+      class="buyer-guide-category-landing"
       id="wheelset-guide-navigation"
       eyebrow="Wheelset Guides"
       :heading="t('guidesWheelsetBuyers.title')"
@@ -486,7 +487,7 @@ const goToAboutAppearance = async () => {
   border-radius: 9999px;
   color: var(--tz-text-primary);
   padding: 0.28rem 0.65rem;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -494,7 +495,7 @@ const goToAboutAppearance = async () => {
 .wheelset-buying-action__copy p {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.86rem;
+  font-size: 14px;
   line-height: 1.7;
   text-align: left;
 }
@@ -527,7 +528,7 @@ const goToAboutAppearance = async () => {
   border-radius: 999px;
   background: var(--tz-surface-muted);
   color: var(--tz-text-secondary);
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1;
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
@@ -603,7 +604,7 @@ const goToAboutAppearance = async () => {
   background: transparent;
   color: var(--tz-text-primary);
   padding: 0.28rem 0.65rem;
-  font-size: 0.78rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: 1.35;
   white-space: normal;
@@ -618,7 +619,7 @@ const goToAboutAppearance = async () => {
 .wheelset-page :deep(.wheelset-guide-panel li) {
   margin: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.65;
   text-align: left;
 }
@@ -648,7 +649,7 @@ const goToAboutAppearance = async () => {
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
   padding: var(--tz-pill-button-padding-block) 1rem;
-  font-size: 0.82rem;
+  font-size: 14px;
   font-weight: 700;
   line-height: var(--tz-pill-button-line-height);
   letter-spacing: 0;
@@ -680,7 +681,7 @@ const goToAboutAppearance = async () => {
   border: none;
   padding-left: 0;
   color: var(--tz-text-secondary);
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.55;
   text-align: left;
 }
@@ -743,7 +744,7 @@ const goToAboutAppearance = async () => {
   border: 1px solid var(--tz-action-primary);
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground);
-  font-size: 0.8rem;
+  font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   box-shadow: 0 8px 18px rgba(5, 150, 105, 0.16);

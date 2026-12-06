@@ -665,7 +665,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       if (payload.product_type === 'carbon_rim') {
         const category = await loadRequiredCarbonRimSystemCategory()
         if (payload.product_category_id !== category.id) {
-          formErrors.product_category_id = '碳圈商品必须属于 Wheel Components → Carbon Rim'
+          formErrors.product_category_id = `碳圈商品必须属于 ${carbonRimSystemCategoryDisplayPath.value}`
           toast.error(formErrors.product_category_id)
           return
         }
@@ -673,7 +673,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       if (payload.product_type === 'bicycle_tire') {
         const category = await loadRequiredBicycleTireSystemCategory()
         if (payload.product_category_id !== category.id) {
-          formErrors.product_category_id = '自行车外胎必须归入 Wheel Components → Tires'
+          formErrors.product_category_id = `自行车外胎必须归入 ${bicycleTireSystemCategoryDisplayPath.value}`
           toast.error(formErrors.product_category_id)
           return
         }
@@ -681,7 +681,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       if (payload.product_type === 'wheelset') {
         const category = await loadRequiredWheelsetSystemCategory()
         if (payload.product_category_id !== category.id) {
-          formErrors.product_category_id = 'WHEELSET 商品必须归入 WHEELSET 系统分类'
+          formErrors.product_category_id = `WHEELSET 商品必须归入 ${wheelsetSystemCategoryDisplayPath.value}`
           toast.error(formErrors.product_category_id)
           return
         }
@@ -689,7 +689,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       if (payload.product_type === 'spoke') {
         const category = await loadRequiredSpokesSystemCategory()
         if (payload.product_category_id !== category.id) {
-          formErrors.product_category_id = '辐条商品必须归入辐条系统分类'
+          formErrors.product_category_id = `辐条商品必须归入 ${spokesSystemCategoryDisplayPath.value}`
           toast.error(formErrors.product_category_id)
           return
         }
@@ -697,7 +697,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       if (payload.product_type === 'hub') {
         const category = await loadRequiredHubSystemCategory()
         if (payload.product_category_id !== category.id) {
-          formErrors.product_category_id = '花鼓商品必须归入 Wheel Components → Hubs 系统分类'
+          formErrors.product_category_id = `花鼓商品必须归入 ${hubSystemCategoryDisplayPath.value}`
           toast.error(formErrors.product_category_id)
           return
         }

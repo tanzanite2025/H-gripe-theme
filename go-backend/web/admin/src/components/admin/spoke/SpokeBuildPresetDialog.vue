@@ -4,7 +4,7 @@
       <form class="space-y-3" @submit.prevent="emit('submit')">
         <DialogHeader>
           <DialogTitle>{{ mode === 'create' ? '添加装配预设' : '编辑装配预设' }}</DialogTitle>
-          <DialogDescription class="text-[11px]">完整配置只在这里维护，列表页只保留便于检索和核对的关键结果。</DialogDescription>
+          <DialogDescription class="text-[14px]">完整配置只在这里维护，列表页只保留便于检索和核对的关键结果。</DialogDescription>
         </DialogHeader>
 
         <div class="grid gap-2 sm:grid-cols-2">
@@ -22,7 +22,7 @@
         <section class="space-y-3 border-t border-dashed border-border/70 pt-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-black tracking-tight">装配选择</h3>
-            <p class="text-[10px] font-bold text-muted-foreground">选项与前端计算器字典保持一致</p>
+            <p class="text-[14px] font-bold text-muted-foreground">选项与前端计算器字典保持一致</p>
           </div>
 
           <div class="grid gap-2 lg:grid-cols-4">
@@ -115,8 +115,8 @@
         <section class="space-y-2 border-t border-dashed border-border/70 pt-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h3 class="text-sm font-black tracking-tight">实际编制长度结果</h3>
-            <p class="text-[10px] font-bold text-muted-foreground">缺失项允许为空，Smart Search 不会自行计算</p>
-            <span class="text-[10px] font-black uppercase tracking-widest text-muted-foreground">mm</span>
+            <p class="text-[14px] font-bold text-muted-foreground">缺失项允许为空，Smart Search 不会自行计算</p>
+            <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">mm</span>
           </div>
 
           <div class="grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
@@ -138,7 +138,7 @@
         </section>
 
         <AdminFormField label="搜索关键词" description="每行一个关键词，可为空">
-          <Textarea v-model="keywordsModel" class="min-h-12 resize-none py-2 font-mono text-xs" placeholder="DT Swiss 350&#10;AR45&#10;28H 2-cross" />
+          <Textarea v-model="keywordsModel" class="min-h-12 resize-none py-2 font-mono text-[14px]" placeholder="DT Swiss 350&#10;AR45&#10;28H 2-cross" />
         </AdminFormField>
 
         <DialogFooter>
@@ -189,7 +189,7 @@ const emit = defineEmits<{
 }>()
 
 const form = toRef(props, 'form')
-const selectClass = 'h-9 w-full min-w-0 rounded-xl border-none bg-muted/50 px-3 text-xs font-bold outline-none transition focus:ring-2 focus:ring-ring/40'
+const selectClass = 'h-9 w-full min-w-0 rounded-xl border-none bg-muted/50 px-3 text-[14px] font-bold outline-none transition focus:ring-2 focus:ring-ring/40'
 const actualLengthFields: Array<{ key: ActualLengthProp; label: string }> = [
   { key: 'frontLeft', label: '前轮左侧' },
   { key: 'frontRight', label: '前轮右侧' },

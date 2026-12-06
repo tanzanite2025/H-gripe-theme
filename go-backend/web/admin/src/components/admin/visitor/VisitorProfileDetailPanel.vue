@@ -19,7 +19,7 @@
     >
       <div v-if="!selectedProfile" class="flex min-h-72 flex-col items-center justify-center text-center text-muted-foreground">
         <UserRound class="mb-2 size-8 opacity-55" />
-        <p class="text-xs leading-6">从左侧列表选择一个访客画像查看详情。</p>
+        <p class="text-[14px] leading-6">从左侧列表选择一个访客画像查看详情。</p>
       </div>
 
       <template v-else>
@@ -30,7 +30,7 @@
               {{ selectedProfile.identity === 'account' ? '会员账号' : '匿名访客' }}
             </AdminStatusBadge>
           </div>
-          <dl class="grid grid-cols-2 gap-2 text-xs lg:grid-cols-4">
+          <dl class="grid grid-cols-2 gap-2 text-[14px] lg:grid-cols-4">
             <VisitorProfileDetailField label="画像 ID">#{{ selectedProfile.id }}</VisitorProfileDetailField>
             <VisitorProfileDetailField label="用户 ID">{{ selectedProfile.user_id || '-' }}</VisitorProfileDetailField>
             <VisitorProfileDetailField label="状态">
@@ -46,7 +46,7 @@
 
         <section class="rounded-xl border border-border/70 p-3">
           <h3 class="mb-3 text-sm font-semibold">绑定事实</h3>
-          <div class="grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid gap-2 text-[14px] sm:grid-cols-2 lg:grid-cols-3">
             <VisitorProfileCollectionFact label="聊天访客" :active="selectedProfile.has_customer_service_visitor">
               {{ selectedProfile.customer_service_visitor_hash_preview || '未绑定' }}
             </VisitorProfileCollectionFact>
@@ -61,7 +61,7 @@
 
         <section class="rounded-xl border border-border/70 p-3">
           <h3 class="mb-3 text-sm font-semibold">地区与采集状态</h3>
-          <dl class="grid grid-cols-1 gap-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
+          <dl class="grid grid-cols-1 gap-2 text-[14px] sm:grid-cols-2 lg:grid-cols-4">
             <VisitorProfileDetailField label="国家">{{ selectedProfile.country_code || '-' }}</VisitorProfileDetailField>
             <VisitorProfileDetailField label="时区">{{ selectedProfile.timezone || '-' }}</VisitorProfileDetailField>
             <VisitorProfileDetailField label="省 / 州">{{ selectedProfile.region || '-' }}</VisitorProfileDetailField>
@@ -80,22 +80,22 @@
               {{ selectedProfile.ip_block_match ? 'IP 实际已拦截' : selectedProfile.ip_address ? 'IP 当前未拦截' : '当前 IP 未保留' }}
             </AdminStatusBadge>
           </div>
-          <dl class="text-xs">
+          <dl class="text-[14px]">
             <VisitorProfileDetailField label="IP（已脱敏）">
               <span class="break-all font-mono">{{ selectedProfile.ip_address || '未保留可操作 IP' }}</span>
             </VisitorProfileDetailField>
           </dl>
-          <p class="mt-3 text-xs leading-5 text-amber-800/80 dark:text-amber-100/80">
+          <p class="mt-3 text-[14px] leading-5 text-amber-800/80 dark:text-amber-100/80">
             画像中的 IP 仅展示脱敏值。这里的封禁是全局 IP 封禁，会影响使用同一出口 IP 的其他用户。
           </p>
 
-          <div v-if="profileBlockRules.length" class="mt-3 rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-xs">
+          <div v-if="profileBlockRules.length" class="mt-3 rounded-xl border border-rose-500/20 bg-rose-500/10 p-3 text-[14px]">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <p class="font-black text-rose-700 dark:text-rose-200">
                   画像归属规则 · {{ profileBlockRules.length }} 条有效规则
                 </p>
-                <p class="mt-1 text-[11px] text-muted-foreground">
+                <p class="mt-1 text-[14px] text-muted-foreground">
                   规则按最近一次变更排序；IP 漂移后旧规则仍会保留，解除会批量解除此画像的有效规则。
                 </p>
               </div>
@@ -108,26 +108,26 @@
                 class="rounded-lg border border-rose-500/15 bg-background/50 p-2"
               >
                 <div class="flex flex-wrap items-start justify-between gap-2">
-                  <span class="break-all font-mono text-[11px] font-bold text-rose-800 dark:text-rose-100">
+                  <span class="break-all font-mono text-[14px] font-bold text-rose-800 dark:text-rose-100">
                     #{{ rule.id }} · {{ rule.cidr || 'unknown-cidr' }}
                   </span>
-                  <span class="shrink-0 text-[10px] text-muted-foreground">
+                  <span class="shrink-0 text-[14px] text-muted-foreground">
                     {{ rule.expires_at ? `到期：${formatDate(rule.expires_at)}` : '持续有效' }}
                   </span>
                 </div>
-                <p class="mt-1 break-words text-[11px] text-muted-foreground">{{ rule.reason || '未填写原因' }}</p>
+                <p class="mt-1 break-words text-[14px] text-muted-foreground">{{ rule.reason || '未填写原因' }}</p>
               </div>
             </div>
           </div>
 
-          <div v-if="selectedProfile.ip_block_match" class="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs">
+          <div v-if="selectedProfile.ip_block_match" class="mt-3 rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-[14px]">
             <div class="flex items-start justify-between gap-3">
               <div class="min-w-0">
                 <p class="font-black text-amber-800 dark:text-amber-200">当前 IP 实际命中规则 #{{ selectedProfile.ip_block_match.id }}</p>
-                <p class="mt-1 break-all font-mono text-[11px] text-amber-900/80 dark:text-amber-100/80">
+                <p class="mt-1 break-all font-mono text-[14px] text-amber-900/80 dark:text-amber-100/80">
                   {{ selectedProfile.ip_block_match.cidr || 'unknown-cidr' }}
                 </p>
-                <p class="mt-1 text-[11px] text-muted-foreground">
+                <p class="mt-1 text-[14px] text-muted-foreground">
                   来源：{{ sourceLabel(selectedProfile.ip_block_match.source) }}
                   <span v-if="selectedProfile.ip_block_match.expires_at"> · 到期：{{ formatDate(selectedProfile.ip_block_match.expires_at) }}</span>
                 </p>
@@ -142,10 +142,10 @@
             </p>
           </div>
 
-          <p v-else-if="!selectedProfile.ip_address" class="mt-3 text-xs leading-5 text-muted-foreground">
+          <p v-else-if="!selectedProfile.ip_address" class="mt-3 text-[14px] leading-5 text-muted-foreground">
             该历史画像没有保留原始 IP，或原始 IP 已按保留策略清除，无法从这里创建封禁规则。
           </p>
-          <p v-else class="mt-3 text-xs leading-5 text-muted-foreground">
+          <p v-else class="mt-3 text-[14px] leading-5 text-muted-foreground">
             当前 IP 未命中任何有效的全局封禁规则。
           </p>
 
@@ -177,7 +177,7 @@
 
         <section class="rounded-xl border border-border/70 p-3">
           <h3 class="mb-3 text-sm font-semibold">时间</h3>
-          <dl class="grid gap-2 text-xs sm:grid-cols-2 lg:grid-cols-4">
+          <dl class="grid gap-2 text-[14px] sm:grid-cols-2 lg:grid-cols-4">
             <VisitorProfileDetailField label="最后访问">{{ formatDate(selectedProfile.last_seen_at) }}</VisitorProfileDetailField>
             <VisitorProfileDetailField label="最后有效活动">{{ formatDate(selectedProfile.last_meaningful_seen_at) }}</VisitorProfileDetailField>
             <VisitorProfileDetailField label="首次有效活动">{{ formatDate(selectedProfile.first_meaningful_seen_at) }}</VisitorProfileDetailField>
@@ -201,8 +201,8 @@
           </DialogDescription>
         </DialogHeader>
 
-        <div v-if="selectedProfile" class="rounded-xl border border-border/70 bg-muted/30 p-3 text-xs">
-          <p class="text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">TARGET</p>
+        <div v-if="selectedProfile" class="rounded-xl border border-border/70 bg-muted/30 p-3 text-[14px]">
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TARGET</p>
           <p class="mt-1 break-all font-mono font-bold text-foreground">{{ selectedProfile.ip_address }}</p>
         </div>
 
@@ -219,7 +219,7 @@
           </AdminFormField>
         </div>
 
-        <p v-if="blockError" class="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-300">
+        <p v-if="blockError" class="rounded-xl border border-red-500/30 bg-red-500/10 px-3 py-2 text-[14px] font-bold text-red-300">
           {{ blockError }}
         </p>
 
@@ -390,7 +390,7 @@ const VisitorProfileDetailField = defineComponent({
   },
   setup(props, { slots }) {
     return () => h('div', { class: 'min-w-0 space-y-1 rounded-lg bg-muted/60 px-3 py-2' }, [
-      h('dt', { class: 'text-[11px] font-medium text-muted-foreground' }, props.label),
+      h('dt', { class: 'text-[14px] font-medium text-muted-foreground' }, props.label),
       h('dd', { class: 'font-medium leading-5 text-foreground [overflow-wrap:anywhere]' }, slots.default ? slots.default() : '-')
     ])
   }
@@ -404,7 +404,7 @@ const VisitorProfileCollectionFact = defineComponent({
   setup(props, { slots }) {
     return () => h('div', { class: 'min-w-0 rounded-lg bg-muted/60 px-3 py-2' }, [
       h('div', { class: 'mb-1 flex flex-wrap items-center justify-between gap-2' }, [
-        h('span', { class: 'text-[11px] font-medium text-muted-foreground' }, props.label),
+        h('span', { class: 'text-[14px] font-medium text-muted-foreground' }, props.label),
         h(AdminStatusBadge, { tone: props.active ? 'green' : 'gray' }, { default: () => props.active ? '已采集' : '未采集' })
       ]),
       h('p', { class: 'font-medium leading-5 text-foreground [overflow-wrap:anywhere]' }, slots.default ? slots.default() : '-')

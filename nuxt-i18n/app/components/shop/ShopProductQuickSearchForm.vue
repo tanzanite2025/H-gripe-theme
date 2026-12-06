@@ -194,7 +194,7 @@ watch(defaultPriceRange, (range, previousRange) => {
   border: none;
   background: transparent;
   color: var(--tz-text-primary);
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
 }
 
@@ -238,7 +238,7 @@ watch(defaultPriceRange, (range, previousRange) => {
   padding: 2px 5px;
   color: var(--tz-text-primary);
   background: rgba(5, 150, 105, 0.08);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1.1;
@@ -268,7 +268,7 @@ watch(defaultPriceRange, (range, previousRange) => {
   border: none;
   background: transparent;
   color: var(--tz-text-primary);
-  font-size: 13px;
+  font-size: 14px;
   outline: none;
 }
 

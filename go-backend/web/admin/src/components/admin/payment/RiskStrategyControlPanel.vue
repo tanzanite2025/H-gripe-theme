@@ -3,37 +3,37 @@
     <section class="shrink-0 border border-dashed border-border/80 bg-card p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p class="text-[10px] font-black uppercase tracking-[0.18em] text-muted-foreground">Manual Protection Meaning</p>
+          <p class="text-[14px] font-black uppercase tracking-[0.18em] text-muted-foreground">Manual Protection Meaning</p>
           <h2 class="mt-1 text-base font-black tracking-tight">人工保护会改变哪一步</h2>
-          <p class="mt-1 max-w-4xl text-xs leading-5 text-muted-foreground">
+          <p class="mt-1 max-w-4xl text-[14px] leading-5 text-muted-foreground">
             这是临时覆盖层，不是 3DS 参数配置页。它只匹配新订单/新支付启动，并且必须有过期时间；自适应风险只能把认证强度提高，不能把人工保护降级。
           </p>
         </div>
-        <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[10px] font-black text-sky-700">
+        <span class="border border-sky-500/25 bg-sky-500/10 px-2 py-1 text-[14px] font-black text-sky-700">
           当前 Stripe 基础模式：{{ stripeModeLabel }}
         </span>
       </div>
       <div class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
         <div class="border border-border/70 p-3">
-          <p class="text-xs font-black">强制 3DS</p>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+          <p class="text-[14px] font-black">强制 3DS</p>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
             匹配范围内的 Stripe 支付至少提升到 <span class="font-mono font-semibold text-foreground">any</span>；它可能是无感验证，也可能进入银行 challenge，不等于一定出现弹窗。
           </p>
         </div>
         <div class="border border-border/70 p-3">
-          <p class="text-xs font-black">暂停新支付</p>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+          <p class="text-[14px] font-black">暂停新支付</p>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
             在创建 PaymentIntent 前直接拒绝匹配请求；不会自动退款，也不会切换备用渠道，已经创建的支付不受影响。
           </p>
         </div>
         <div class="border border-border/70 p-3">
-          <p class="text-xs font-black">实际决策顺序</p>
-          <p class="mt-1 text-[11px] leading-5 text-muted-foreground">
+          <p class="text-[14px] font-black">实际决策顺序</p>
+          <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
             订单可支付检查 → 人工暂停 → 单笔风险预检 → BIN 限流 → 网关熔断 → 自适应 3DS → 创建 PaymentIntent。
           </p>
         </div>
       </div>
-      <p class="mt-3 border-t border-dashed border-border/70 pt-3 text-[11px] leading-5 text-muted-foreground">
+      <p class="mt-3 border-t border-dashed border-border/70 pt-3 text-[14px] leading-5 text-muted-foreground">
         当前自适应 3DS：{{ riskConfiguration?.three_ds?.adaptive_enabled ? '已开启' : '未开启' }}；
         Step-up ≥ {{ riskConfiguration?.three_ds?.step_up_risk_score ?? '-' }} 分；
         Challenge ≥ {{ riskConfiguration?.three_ds?.challenge_risk_score ?? '-' }} 分；
@@ -47,7 +47,7 @@
         <div class="flex items-start justify-between gap-3">
           <div>
             <h2 class="text-sm font-black uppercase tracking-wide">人工保护控制</h2>
-            <p class="mt-1 text-xs text-muted-foreground">按范围临时强制 3DS 或暂停新订单/新支付启动，所有控制都必须设置过期时间。</p>
+            <p class="mt-1 text-[14px] text-muted-foreground">按范围临时强制 3DS 或暂停新订单/新支付启动，所有控制都必须设置过期时间。</p>
           </div>
           <Button variant="outline" size="sm" class="rounded-full" :disabled="loading" @click="refresh">
             <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
@@ -73,11 +73,11 @@
  :class="selectedControl?.id === control.id ? 'bg-primary/5': ''"
             @click="selectControl(control)"
           >
-            <TableCell class="font-mono text-xs">{{ actionLabel(control.action) }}</TableCell>
-            <TableCell class="text-xs">{{ formatScope(control) }}</TableCell>
+            <TableCell class="font-mono text-[14px]">{{ actionLabel(control.action) }}</TableCell>
+            <TableCell class="text-[14px]">{{ formatScope(control) }}</TableCell>
             <TableCell><StatusPill :status="control.status" /></TableCell>
-            <TableCell class="text-xs text-muted-foreground">{{ formatDate(control.expires_at) }}</TableCell>
-            <TableCell class="max-w-[260px] truncate text-xs">{{ control.reason }}</TableCell>
+            <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(control.expires_at) }}</TableCell>
+            <TableCell class="max-w-[260px] truncate text-[14px]">{{ control.reason }}</TableCell>
           </TableRow>
           <TableRow v-if="!loading && controls.length === 0">
             <TableCell colspan="5" class="h-24 text-center text-sm text-muted-foreground">暂无人工保护控制</TableCell>
@@ -89,21 +89,21 @@
     <aside class="h-full min-h-[460px] min-w-0 overflow-y-auto overscroll-contain rounded-[24px] border border-dashed border-border/80 bg-card p-5">
       <div class="mb-4">
         <h2 class="text-sm font-black uppercase tracking-tight">新增保护控制</h2>
-        <p class="mt-1 text-xs text-muted-foreground">只影响匹配范围内的新订单与新支付启动，不会退款、切换通道或影响已创建支付。</p>
+        <p class="mt-1 text-[14px] text-muted-foreground">只影响匹配范围内的新订单与新支付启动，不会退款、切换通道或影响已创建支付。</p>
       </div>
 
       <form class="space-y-3" @submit.prevent="createControl">
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">动作</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">动作</span>
           <select v-model="form.action" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="force_3ds">强制 3DS（至少 any）</option>
             <option value="pause_payment">暂停新支付</option>
           </select>
-          <span class="block text-[11px] text-muted-foreground">{{ actionDescription(form.action) }}</span>
+          <span class="block text-[14px] text-muted-foreground">{{ actionDescription(form.action) }}</span>
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">范围类型</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">范围类型</span>
           <select v-model="form.scope_type" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option value="global">全局</option>
             <option value="provider">支付提供商</option>
@@ -113,7 +113,7 @@
         </label>
 
         <label v-if="form.scope_type !== 'global'" class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">范围值</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">范围值</span>
           <select v-if="form.scope_type === 'provider'" v-model="form.scope_value" class="h-9 w-full rounded-md border border-dashed border-border bg-background px-3 text-sm">
             <option v-for="provider in providerScopeOptions" :key="provider.value" :value="provider.value">{{ provider.label }}</option>
           </select>
@@ -121,13 +121,13 @@
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">过期时间</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">过期时间</span>
           <Input v-model="form.expires_at" type="datetime-local" :max="maxExpiryInput" required />
-          <span class="block text-[11px] text-muted-foreground">当前动作最长 {{ currentMaxDurationHours }} 小时。</span>
+          <span class="block text-[14px] text-muted-foreground">当前动作最长 {{ currentMaxDurationHours }} 小时。</span>
         </label>
 
         <label class="block space-y-1">
-          <span class="block text-[10px] font-black uppercase tracking-widest text-muted-foreground/70">原因</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">原因</span>
           <Textarea v-model="form.reason" rows="4" maxlength="2000" required placeholder="记录触发背景、观察窗口或关联工单" />
         </label>
 
@@ -138,28 +138,28 @@
         </Button>
       </form>
 
-      <div v-if="!enabled" class="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-xs text-amber-800">
+      <div v-if="!enabled" class="mt-3 rounded-xl border border-amber-500/20 bg-amber-500/10 p-3 text-[14px] text-amber-800">
         支付保护模块当前未启用。
       </div>
 
       <section v-if="selectedControl" class="mt-5 border-t border-dashed border-border/70 pt-4">
         <div class="flex items-start justify-between gap-3">
           <div>
-            <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">控制详情</h3>
-            <p class="mt-1 font-mono text-xs">#{{ selectedControl.id }}</p>
+            <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">控制详情</h3>
+            <p class="mt-1 font-mono text-[14px]">#{{ selectedControl.id }}</p>
           </div>
           <Button
             v-if="selectedControl.active"
             variant="outline"
             size="sm"
-            class="rounded-full text-xs font-black text-rose-700"
+            class="rounded-full text-[14px] font-black text-rose-700"
             :disabled="saving"
             @click="openRevokeConfirmation"
           >
             撤销
           </Button>
         </div>
-        <dl class="mt-3 grid grid-cols-2 gap-2 text-xs">
+        <dl class="mt-3 grid grid-cols-2 gap-2 text-[14px]">
           <div class="rounded-xl bg-muted/40 p-3">
             <dt class="font-black text-muted-foreground">动作</dt>
             <dd class="mt-1">{{ actionLabel(selectedControl.action) }}</dd>
@@ -179,9 +179,9 @@
         </dl>
 
         <div class="mt-4">
-          <h3 class="text-xs font-black uppercase tracking-widest text-muted-foreground">操作审计</h3>
+          <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">操作审计</h3>
           <div v-if="auditLogs.length" class="mt-2 space-y-2">
-            <div v-for="log in auditLogs" :key="log.id" class="rounded-xl bg-muted/40 p-3 text-xs">
+            <div v-for="log in auditLogs" :key="log.id" class="rounded-xl bg-muted/40 p-3 text-[14px]">
               <div class="flex items-center justify-between gap-2">
  <span class="font-semibold">{{ log.action === 'create'? '创建': '撤销'}} · {{ log.username || `用户 ${log.user_id}` }}</span>
                 <span class="font-mono text-muted-foreground">{{ formatDate(log.created_at) }}</span>
@@ -189,7 +189,7 @@
  <div class="mt-1 text-muted-foreground">{{ log.ip_address || '-'}}</div>
             </div>
           </div>
-          <p v-else class="mt-2 text-xs text-muted-foreground">暂无审计记录。</p>
+          <p v-else class="mt-2 text-[14px] text-muted-foreground">暂无审计记录。</p>
         </div>
       </section>
     </aside>
@@ -237,7 +237,7 @@ const StatusPill = defineComponent({
       expired: 'border-amber-500/25 bg-amber-500/10 text-amber-700',
       revoked: 'border-border bg-muted text-muted-foreground',
     }[statusProps.status] || 'border-border bg-muted text-muted-foreground'))
-    return () => h('span', { class: ['inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-black uppercase tracking-wider', tone.value] }, statusLabel(statusProps.status))
+    return () => h('span', { class: ['inline-flex items-center rounded-full border px-2 py-0.5 text-[14px] font-black uppercase tracking-wider', tone.value] }, statusLabel(statusProps.status))
   },
 })
 

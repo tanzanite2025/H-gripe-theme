@@ -139,7 +139,7 @@ const emit = defineEmits<{
   align-items: center;
   gap: 0.35rem;
   color: var(--tz-text-muted, #94a3b8);
-  font-size: 0.75rem;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -283,7 +283,7 @@ const emit = defineEmits<{
 .wheelset-selection-question-panel__option small {
   min-width: 0;
   color: var(--tz-text-muted, #94a3b8);
-  font-size: 0.75rem;
+  font-size: 14px;
   line-height: 1.35;
   overflow-wrap: anywhere;
   white-space: normal;

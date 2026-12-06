@@ -33,15 +33,8 @@ func (s *ProductService) validateCarbonRimProductTypeAndSystemCategoryBinding(pr
 		}
 		return nil
 	}
-	if category.Slug != product.CarbonRimProductCategorySlug || !category.IsEnabled || category.Depth != 2 || category.ParentID == nil {
-		return fmt.Errorf("%w: carbon rims require the enabled carbon-rim system category under wheel-components", ErrProductCategoryInvalid)
+	if category.Slug != product.CarbonRimProductCategorySlug || !category.IsEnabled {
+		return fmt.Errorf("%w: carbon rims require the enabled carbon-rim system category", ErrProductCategoryInvalid)
 	}
-	parent, err := s.productCategoryRepo.FindByID(*category.ParentID)
-	if err != nil {
-		return fmt.Errorf("%w: carbon-rim parent category is unavailable", ErrProductCategoryInvalid)
-	}
-	if parent.Slug != SystemProductCategoryWheelComponentsSlug || !parent.IsEnabled || parent.Depth != 1 || parent.ParentID != nil {
-		return fmt.Errorf("%w: carbon-rim must remain under the enabled wheel-components root", ErrProductCategoryInvalid)
-	}
-	return nil
+	return s.validateEnabledSystemProductCategoryPath(*category)
 }
