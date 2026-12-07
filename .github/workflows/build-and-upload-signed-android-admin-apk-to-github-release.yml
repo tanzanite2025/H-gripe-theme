@@ -112,12 +112,13 @@ jobs:
           signing_verification_report_path="$RUNNER_TEMP/android-apk-signature-verification.txt"
           "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose --print-certs "$release_apk_path" > "$signing_verification_report_path"
 
-          signing_certificate_fingerprint="$(sed -nE 's/^Signer #1 certificate SHA-256 digest: (.*)$/\1/p' "$signing_verification_report_path")"
-          if [[ ! "$signing_certificate_fingerprint" =~ ^([A-Fa-f0-9]{2}:){31}[A-Fa-f0-9]{2}$ ]]; then
+          signing_certificate_fingerprint_hex="$(sed -nE 's/^Signer #1 certificate SHA-256 digest: (.*)$/\1/p' "$signing_verification_report_path")"
+          if [[ ! "$signing_certificate_fingerprint_hex" =~ ^[A-Fa-f0-9]{64}$ ]]; then
             echo '::error::Could not verify the Android release signing certificate fingerprint.'
             exit 1
           fi
 
+          signing_certificate_fingerprint="$(printf '%s' "$signing_certificate_fingerprint_hex" | sed -E 's/../&:/g; s/:$//' | tr '[:lower:]' '[:upper:]')"
           signing_fingerprint_asset_path="$RUNNER_TEMP/H-GRIPE-Admin-Android-${release_version}-certificate-sha256.txt"
           printf '%s\n' "$signing_certificate_fingerprint" > "$signing_fingerprint_asset_path"
 
