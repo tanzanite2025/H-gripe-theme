@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="learn_gripe_admin_application_name" translatable="false">H-GRIPE 管理后台</string>
+    <string name="learn_gripe_admin_website_url" translatable="false">https://admin.learn.gripe</string>
+    <string name="learn_gripe_admin_website_asset_statements" translatable="false">
+        [{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://admin.learn.gripe\"}}]
+    </string>
+</resources>

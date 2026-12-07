@@ -1,0 +1,184 @@
+name: Build and upload signed H-GRIPE admin Android APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: signed-android-admin-apk-github-release
+  cancel-in-progress: false
+
+jobs:
+  build-and-upload-draft-release:
+    name: Build and upload signed Android APK to a draft release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check out the master branch
+        uses: actions/checkout@v7
+        with:
+          ref: master
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android SDK Platform 36 and Build Tools 36.1.0
+        shell: bash
+        run: sdkmanager 'platforms;android-36' 'build-tools;36.1.0' 'platform-tools'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare the Android release signing key
+        working-directory: android-admin-website-apk
+        shell: bash
+        env:
+          ANDROID_RELEASE_KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+          ANDROID_RELEASE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          ANDROID_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+          ANDROID_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+
+          for signing_secret_name in \
+            ANDROID_RELEASE_KEYSTORE_BASE64 \
+            ANDROID_RELEASE_KEYSTORE_PASSWORD \
+            ANDROID_RELEASE_KEY_ALIAS \
+            ANDROID_RELEASE_KEY_PASSWORD; do
+            if [[ -z "${!signing_secret_name:-}" ]]; then
+              printf '::error::Add the repository secret %s before building a release.\n' "$signing_secret_name"
+              exit 1
+            fi
+          done
+
+          signing_keystore_path="$RUNNER_TEMP/h-gripe-admin-android-release.jks"
+          printf '%s' "$ANDROID_RELEASE_KEYSTORE_BASE64" | base64 --decode > "$signing_keystore_path"
+
+          if [[ ! -s "$signing_keystore_path" ]]; then
+            echo '::error::The encoded signing keystore did not produce a file.'
+            exit 1
+          fi
+
+          chmod 600 "$signing_keystore_path"
+          echo "ANDROID_RELEASE_KEYSTORE_PATH=$signing_keystore_path" >> "$GITHUB_ENV"
+
+      - name: Build the signed release APK
+        working-directory: android-admin-website-apk
+        shell: bash
+        env:
+          ANDROID_RELEASE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEYSTORE_PASSWORD }}
+          ANDROID_RELEASE_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+          ANDROID_RELEASE_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+        run: ./gradlew assembleRelease
+
+      - name: Verify and prepare GitHub release files
+        id: release-files
+        working-directory: android-admin-website-apk
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          release_version="$(sed -nE "s/^[[:space:]]*versionName[[:space:]]*'([^']+)'.*$/\1/p" build.gradle)"
+          if [[ -z "$release_version" || "$release_version" == *$'\n'* ]]; then
+            echo '::error::Expected exactly one non-empty Android versionName in build.gradle.'
+            exit 1
+          fi
+
+          apk_paths=()
+          while IFS= read -r -d '' apk_path; do
+            apk_paths+=("$apk_path")
+          done < <(find build/outputs/apk/release -maxdepth 1 -type f -name '*.apk' -print0)
+
+          if [[ "${#apk_paths[@]}" -ne 1 ]]; then
+            printf '::error::Expected exactly one release APK, found %s.\n' "${#apk_paths[@]}"
+            exit 1
+          fi
+
+          release_apk_name="H-GRIPE-Admin-Android-${release_version}.apk"
+          release_apk_path="$RUNNER_TEMP/$release_apk_name"
+          cp "${apk_paths[0]}" "$release_apk_path"
+
+          signing_verification_report_path="$RUNNER_TEMP/android-apk-signature-verification.txt"
+          "$ANDROID_HOME/build-tools/36.1.0/apksigner" verify --verbose --print-certs "$release_apk_path" > "$signing_verification_report_path"
+
+          signing_certificate_fingerprint="$(sed -nE 's/^Signer #1 certificate SHA-256 digest: (.*)$/\1/p' "$signing_verification_report_path")"
+          if [[ ! "$signing_certificate_fingerprint" =~ ^([A-Fa-f0-9]{2}:){31}[A-Fa-f0-9]{2}$ ]]; then
+            echo '::error::Could not verify the Android release signing certificate fingerprint.'
+            exit 1
+          fi
+
+          signing_fingerprint_asset_path="$RUNNER_TEMP/H-GRIPE-Admin-Android-${release_version}-certificate-sha256.txt"
+          printf '%s\n' "$signing_certificate_fingerprint" > "$signing_fingerprint_asset_path"
+
+          (
+            cd "$RUNNER_TEMP"
+            sha256sum "$release_apk_name" > "${release_apk_name}.sha256"
+          )
+
+          release_notes_path="$RUNNER_TEMP/android-release-notes.md"
+          cat > "$release_notes_path" <<EOF
+          Android release $release_version for H-GRIPE Admin.
+
+          This APK opens the existing admin website at https://admin.learn.gripe. It uses the existing backend API, permissions, and business data.
+
+          Install this signed APK after the Android app association is configured for the published signing certificate. This release is a draft until it is reviewed.
+          EOF
+
+          echo "version=$release_version" >> "$GITHUB_OUTPUT"
+          echo "apk_path=$release_apk_path" >> "$GITHUB_OUTPUT"
+          echo "apk_name=$release_apk_name" >> "$GITHUB_OUTPUT"
+          echo "fingerprint_path=$signing_fingerprint_asset_path" >> "$GITHUB_OUTPUT"
+          echo "fingerprint=$signing_certificate_fingerprint" >> "$GITHUB_OUTPUT"
+          echo "checksum_path=$RUNNER_TEMP/${release_apk_name}.sha256" >> "$GITHUB_OUTPUT"
+          echo "notes_path=$release_notes_path" >> "$GITHUB_OUTPUT"
+
+      - name: Create a GitHub draft release with the APK and certificate fingerprint
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_VERSION: ${{ steps.release-files.outputs.version }}
+          APK_NAME: ${{ steps.release-files.outputs.apk_name }}
+          APK_PATH: ${{ steps.release-files.outputs.apk_path }}
+          CHECKSUM_PATH: ${{ steps.release-files.outputs.checksum_path }}
+          FINGERPRINT_PATH: ${{ steps.release-files.outputs.fingerprint_path }}
+          SIGNING_CERTIFICATE_FINGERPRINT: ${{ steps.release-files.outputs.fingerprint }}
+          RELEASE_NOTES_PATH: ${{ steps.release-files.outputs.notes_path }}
+        run: |
+          set -euo pipefail
+
+          if [[ "$GITHUB_REF" != 'refs/heads/master' ]]; then
+            echo '::error::Run this workflow from the master branch.'
+            exit 1
+          fi
+
+          release_tag="android-admin-v${RELEASE_VERSION}"
+          release_title="H-GRIPE Admin Android ${RELEASE_VERSION}"
+
+          if gh release view "$release_tag" >/dev/null 2>&1; then
+            echo '::error::A GitHub release already exists for this Android version. Increment versionCode and versionName before packaging another release.'
+            exit 1
+          fi
+
+          gh release create "$release_tag" \
+            --draft \
+            --target "$GITHUB_SHA" \
+            --title "$release_title" \
+            --notes-file "$RELEASE_NOTES_PATH" \
+            "$APK_PATH" \
+            "$CHECKSUM_PATH" \
+            "$FINGERPRINT_PATH"
+
+          {
+            echo '## Android draft release uploaded to GitHub'
+            printf '\n- Version: `%s`\n- APK: `%s`\n- Signing certificate SHA-256: `%s`\n' \
+              "$RELEASE_VERSION" "$APK_NAME" "$SIGNING_CERTIFICATE_FINGERPRINT"
+          } >> "$GITHUB_STEP_SUMMARY"
