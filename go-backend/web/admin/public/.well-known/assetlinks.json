@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "gripe.learn.admin",
+      "sha256_cert_fingerprints": [
+        "08:46:2F:CC:13:8F:5C:A2:69:AB:94:F0:84:14:95:08:76:78:17:AF:F8:7E:0F:CA:16:70:FA:A9:38:67:8B:7E"
+      ]
+    }
+  }
+]

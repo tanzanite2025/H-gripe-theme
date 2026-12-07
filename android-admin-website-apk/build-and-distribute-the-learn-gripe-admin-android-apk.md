@@ -4,7 +4,7 @@ APK 通过支持 Trusted Web Activity 的 Android 浏览器打开 `https://admin
 
 项目架构、单一业务事实源和禁止新增独立手机后台的约束见 [安卓 APK 项目现状与范围说明](安卓管理后台APK现状、唯一事实源、禁止新增手机适配与后续发布步骤说明.md)。
 
-GitHub 已发布当前可下载的 [Android 预览版 0.1.0](https://github.com/tanzanite2025/H-gripe-theme/releases/tag/android-admin-preview-v0.1.0)。它使用预览包名和调试签名。正式签名 APK 需先配置本文件列出的 Actions secrets，再运行 GitHub Actions 发布流程。
+GitHub 已发布可下载的 [Android 预览版 0.1.0](https://github.com/tanzanite2025/H-gripe-theme/releases/tag/android-admin-preview-v0.1.0)。正式签名 APK 已通过 GitHub Actions 上传到 [Android 0.1.0 Draft Release](https://github.com/tanzanite2025/H-gripe-theme/releases/tag/untagged-0d1ce292ff30f21b3736)。预览版使用预览包名和调试签名，正式版使用 `gripe.learn.admin` 和固定的正式签名密钥。
 
 ## 构建和安装试装包
 
@@ -20,7 +20,9 @@ APK 位于 `build/outputs/apk/debug/learn-gripe-admin-website-apk-debug.apk`。�
 
 正式发布须使用包名 `gripe.learn.admin` 和长期保管的同一把 Android 签名密钥。APK 通过仓库内的 GitHub Actions 发布流程构建并上传为 GitHub Draft Release。工作流构建的正式 APK 使用仓库签名密钥生成并验证签名，同时将 APK、SHA-256 校验文件和签名证书指纹上传到该 Draft Release。
 
-在 GitHub 仓库的 **Settings → Secrets and variables → Actions** 中配置以下 repository secrets。签名 keystore 必须事先生成并备份。`ANDROID_RELEASE_KEYSTORE_BASE64` 是 keystore 文件字节的标准 Base64 编码，其他三项是密钥库密码、密钥别名和该密钥的密码。
+上述正式密钥已生成，四项签名配置已写入仓库 Actions secrets。正式 keystore 保存在当前 Windows 用户文档目录 `H-GRIPE-Admin-Android-Signing`。同目录的 `h-gripe-admin-release-signing-credentials.dpapi.xml` 使用当前 Windows 账户加密密钥库密码和密钥密码。应将 keystore 与恢复文件一起另行备份。该恢复文件由生成它的 Windows 账户解密。
+
+新环境配置时，需要将以下四项值写入 GitHub 仓库 **Settings → Secrets and variables → Actions**。`ANDROID_RELEASE_KEYSTORE_BASE64` 是 keystore 文件字节的标准 Base64 编码，其他三项是密钥库密码、密钥别名和该密钥的密码。
 
 ```text
 ANDROID_RELEASE_KEYSTORE_BASE64
@@ -31,11 +33,13 @@ ANDROID_RELEASE_KEY_PASSWORD
 
 配置完成后，在 GitHub Actions 中手动运行 **Build and upload signed H-GRIPE admin Android APK**，并从 `master` 分支运行。版本号和 Release tag `android-admin-v<versionName>` 取自 `build.gradle`。同一版本只能发布一次，升级时先提高 `versionCode` 和 `versionName`。
 
-工作流创建 Draft Release 后，取得附上的 `*-certificate-sha256.txt` 内容，在服务器为同一包名 `gripe.learn.admin` 发布 Android 应用关联文件，并从公网核对 HTTP 状态、JSON 内容和 `Content-Type: application/json`。应用关联配置并验证成功后，再到 GitHub 将 Draft Release 发布。正式升级继续沿用完全相同的应用包名和签名证书。签名 key 丢失会导致现有安装版无法由新版本原位升级，因此应保留多份离线备份。
+当前正式签名证书 SHA-256 指纹为 `08:46:2F:CC:13:8F:5C:A2:69:AB:94:F0:84:14:95:08:76:78:17:AF:F8:7E:0F:CA:16:70:FA:A9:38:67:8B:7E`。相同指纹已经写入管理后台静态资源 `go-backend/web/admin/public/.well-known/assetlinks.json`。GitHub Actions 打包产生的 Draft Release 附有 `*-certificate-sha256.txt` 指纹文件。需将此后台构建部署到线上后，从公网确认该路径返回 HTTP 200、对应应用关联 JSON 和 `Content-Type: application/json`，再发布 GitHub Draft Release。
+
+正式升级继续沿用完全相同的应用包名和签名证书。签名密钥丢失会导致现有安装版无法由新版本原位升级，因此必须保留多份密钥备份及可恢复的密码记录。
 
 本机未配置正式签名密钥时，可以用 `./gradlew.bat assembleRelease` 构建本机待签名包。该包仅用于检查 Android 构建，不得上传成用户可安装的正式 APK。
 
-在后台域名的 `/.well-known/assetlinks.json` 发布以下内容，将示例指纹替换成正式 APK 的证书指纹。该路径需要直接返回 HTTP 200 和 `Content-Type: application/json`。
+管理后台的 `/.well-known/assetlinks.json` 由 Vite 的 `public` 目录发布。当前签名证书、包名和指纹已写入该 JSON。新签名密钥或新应用包名发布前，必须更新 JSON，并在公网核验该路径的 HTTP 200 响应、JSON 内容和 `Content-Type: application/json`。
 
 ```json
 [
@@ -44,7 +48,9 @@ ANDROID_RELEASE_KEY_PASSWORD
     "target": {
       "namespace": "android_app",
       "package_name": "gripe.learn.admin",
-      "sha256_cert_fingerprints": ["替换为正式 APK 的 SHA-256 签名证书指纹"]
+      "sha256_cert_fingerprints": [
+        "08:46:2F:CC:13:8F:5C:A2:69:AB:94:F0:84:14:95:08:76:78:17:AF:F8:7E:0F:CA:16:70:FA:A9:38:67:8B:7E"
+      ]
     }
   }
 ]
