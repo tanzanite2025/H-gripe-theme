@@ -4,6 +4,8 @@ APK 通过支持 Trusted Web Activity 的 Android 浏览器打开 `https://admin
 
 项目架构、单一业务事实源和禁止新增独立手机后台的约束见 [安卓 APK 项目现状与范围说明](安卓管理后台APK现状、唯一事实源、禁止新增手机适配与后续发布步骤说明.md)。
 
+GitHub 已发布当前可下载的 [Android 预览版 0.1.0](https://github.com/tanzanite2025/H-gripe-theme/releases/tag/android-admin-preview-v0.1.0)。它使用预览包名和调试签名。正式签名 APK 需先配置本文件列出的 Actions secrets，再运行 GitHub Actions 发布流程。
+
 ## 构建和安装试装包
 
 使用 JDK 17 或 21、Android SDK Platform 36 和 Android SDK Build Tools 35.0.0 或 36.1.0。将 `ANDROID_HOME` 指向 Android SDK，然后在本目录运行以下命令。
