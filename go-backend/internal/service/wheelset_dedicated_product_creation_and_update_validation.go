@@ -1,18 +1,15 @@
 package service
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 
 	"commerce-platform/internal/domain/product"
-
-	"gorm.io/gorm"
 )
 
 func (s *ProductService) validateDedicatedWheelsetCreation(input ProductCreateInput) error {
 	if dedicatedProductTypeValue(input.ProductType) != product.ProductTypeWheelset {
-		return s.rejectNewProductBindingToWheelsetCategory(input.ProductCategoryID)
+		return nil
 	}
 	input.WheelsetSpecification.Normalize()
 	if err := product.ValidateWheelsetSpecification(input.WheelsetSpecification); err != nil {
@@ -24,24 +21,14 @@ func (s *ProductService) validateDedicatedWheelsetCreation(input ProductCreateIn
 	if err := s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeWheelset, input.Variants, nil); err != nil {
 		return err
 	}
-	return s.validateWheelsetProductTypeAndSystemCategoryBinding(product.ProductTypeWheelset, input.ProductCategoryID)
+	return nil
 }
 
 func (s *ProductService) validateDedicatedWheelsetUpdate(existing *product.Product, input *ProductUpdateInput) error {
 	if existing.ProductType != product.ProductTypeWheelset {
-		if input.UpdateProductCategoryID && !uintPointerEqual(existing.ProductCategoryID, input.ProductCategoryID) {
-			return s.rejectNewProductBindingToWheelsetCategory(input.ProductCategoryID)
-		}
 		return nil
 	}
 
-	effectiveCategoryID := existing.ProductCategoryID
-	if input.UpdateProductCategoryID {
-		effectiveCategoryID = input.ProductCategoryID
-	}
-	if err := s.validateWheelsetProductTypeAndSystemCategoryBinding(existing.ProductType, effectiveCategoryID); err != nil {
-		return err
-	}
 	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
 		return fmt.Errorf("%w: wheelset products use their dedicated product specification, not a generic template, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
 	}
@@ -66,26 +53,6 @@ func (s *ProductService) validateDedicatedWheelsetUpdate(existing *product.Produ
 	}
 	if input.UpdateVariants {
 		return s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeWheelset, input.Variants, existing)
-	}
-	return nil
-}
-
-func (s *ProductService) rejectNewProductBindingToWheelsetCategory(categoryID *uint) error {
-	if categoryID == nil || *categoryID == 0 {
-		return nil
-	}
-	if s.productCategoryRepo == nil {
-		return fmt.Errorf("%w: category repository is not configured", ErrProductCategoryInvalid)
-	}
-	category, err := s.productCategoryRepo.FindByID(*categoryID)
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return ErrProductCategoryNotFound
-	}
-	if err != nil {
-		return err
-	}
-	if category.Slug == SystemProductCategoryWheelsetSlug {
-		return fmt.Errorf("%w: the wheelset system category is reserved for wheelset products", ErrProductCategoryInvalid)
 	}
 	return nil
 }

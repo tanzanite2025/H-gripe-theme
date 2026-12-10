@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "الخلوص بين الإطار والهيكل",
+    "schwalbeCircumference": "محيط إطارات Schwalbe",
+    "tubeless": "الإطارات بدون أنبوب وتركيبها",
+    "overview": "نظرة عامة على الشراء",
+    "safetyInstructions": "تعليمات السلامة",
+    "sampleAssembly": "تجميع العجلات حسب الطلب",
+    "appearanceLogo": "المظهر والشعارات"
+  }
 }

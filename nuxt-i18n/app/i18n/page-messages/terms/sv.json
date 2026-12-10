@@ -1,0 +1,66 @@
+{
+  "title": "Användarvillkor",
+  "pageIntro": "Läs dessa villkor tillsammans med vår policy för återbetalning och avbeställning samt vår policy för garanti och kundservice efter köp innan du använder webbplatsen eller gör ett köp.",
+  "sections": {
+    "agreement": {
+      "title": "1. Godkännande av villkoren",
+      "body": "Genom att besöka eller använda webbplatsen godkänner du dessa användarvillkor och alla tillämpliga lagar och regler. Använd inte webbplatsen om du inte godkänner villkoren."
+    },
+    "license": {
+      "title": "2. Användningslicens",
+      "body": "Du får tillfälligt visa material på webbplatsen för personligt bruk som inte är kommersiellt. Licensen tillåter inte att materialet ändras, kopieras eller återskapas genom reverse engineering.",
+      "restrictions": {
+        "0": "Använda material i kommersiellt syfte",
+        "1": "Ta bort meddelanden om upphovsrätt eller äganderätt",
+        "2": "Överföra material till någon annan"
+      }
+    },
+    "products": {
+      "title": "3. Produkter och priser",
+      "body": "Produkter säljs i mån av tillgång och priser kan ändras. Vi kan rätta fel och neka eller avbryta beställningar om priser eller beskrivningar är felaktiga."
+    },
+    "orders": {
+      "title": "4. Beställningar och betalning",
+      "body": "Beställningar måste betalas i sin helhet innan de behandlas. Vi accepterar de vanligaste betalningsmetoderna som visas i kassan. Alla beställningar förutsätter att de godkänns och att varan finns tillgänglig. Beställningsvaror kan köpas även om färdiga produkter saknas i lager, eftersom tillverkningen börjar när betalningen har bekräftats."
+    },
+    "shipping": {
+      "title": "5. Frakt och leverans",
+      "body": "Leveranstiden varierar beroende på plats och fraktsätt. För beställningsvaror tillkommer tillverkningstiden utöver frakttiden, och det beräknade leveransintervallet bekräftas med beställningen. Leveransuppskattningar är inga garantier. Beställningar på sammanlagt minst 750 USD kräver personlig underskrift vid leverans. Risken för förlust övergår när paketet lämnas till transportören."
+    },
+    "returns": {
+      "title": "6. Returer och återbetalningar",
+      "prefix": "Returer, avbeställningar, återbetalningar, skadade eller förlorade leveranser och byten regleras av den aktuella ",
+      "link": "policyn för återbetalning och avbeställning",
+      "suffix": ". Produktspecifika villkor som visas på produktsidan eller i kassan kan också gälla. Läs policyn innan du beställer. Den beskriver villkor, tidsfrister, avgifter, ansvar för fraktkostnader och handläggningstider för återbetalningar."
+    },
+    "warranty": {
+      "title": "7. Garanti",
+      "prefix": "Garantin för produkter som omfattas beskrivs i den aktuella ",
+      "link": "policyn för garanti och kundservice efter köp",
+      "suffix": ". Omfattningen varierar mellan produkter och gäller inte felaktig användning, obehöriga ändringar, olyckor eller normalt slitage, om inte den tillämpliga policyn anger något annat."
+    },
+    "liability": {
+      "title": "8. Ansvarsbegränsning",
+      "body": "I den utsträckning tillämplig lag tillåter ansvarar vi inte för indirekta skador eller följdskador som uppstår genom användning av webbplatsen eller produkterna. Inget i villkoren begränsar rättigheter eller rättsmedel som inte får uteslutas enligt lag. När lagen tillåter en ansvarsbegränsning är vårt sammanlagda ansvar begränsat till det belopp som betalats för den aktuella produkten."
+    },
+    "intellectualProperty": {
+      "title": "9. Immateriella rättigheter",
+      "body": "Webbplatsens innehåll tillhör oss eller våra leverantörer och skyddas av upphovsrätts- och varumärkeslagstiftning."
+    },
+    "governingLaw": {
+      "title": "10. Tillämplig lag",
+      "body": "Dessa villkor regleras av tillämplig lag utan hänsyn till lagvalsregler. Tvister avgörs av behörig domstol."
+    },
+    "changes": {
+      "title": "11. Ändringar av villkoren",
+      "body": "Vi kan ändra dessa villkor när som helst. Om du fortsätter använda webbplatsen efter en ändring godkänner du de uppdaterade villkoren."
+    },
+    "contact": {
+      "title": "12. Kontakta oss",
+      "prefix": "Om du har frågor om villkoren kan du kontakta vårt supportteam via ",
+      "link": "kontaktsidan",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Senast uppdaterad: 4 september 2026"
+}

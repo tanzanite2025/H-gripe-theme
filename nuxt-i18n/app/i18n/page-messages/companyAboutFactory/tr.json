@@ -1,0 +1,129 @@
+{
+  "title": "Fabrika",
+  "intro": {
+    "history": {
+      "title": "Tarih ve Uzmanlık",
+      "description": "2013 yılında Çin'in Xiamen kentinde başladı. Karbon fiber bisiklet jantları ve tekerlekleri üretiminde, bisiklet endüstrisine hafif karbon fiber jantların tedarikini başarılı bir şekilde yenilemek ve endüstriyelleştirmek konusunda uzmanız."
+    },
+    "scale": {
+      "title": "Ölçek ve Kapasite",
+      "description": "Ar-Ge (R&D) alanında 20’den fazla deneyimli mühendis ve 250’den fazla çalışanımız var. Aylık üretim kapasitemiz 25,000 janttır. Tüm jantlar UCI/ISO standartlarına uygunluk için 100% kalite testinden ve denetiminden geçirilir."
+    },
+    "innovation": {
+      "title": "İnovasyon ve Teknoloji",
+      "description": "Çoklu patentli teknolojiler üretimi destekler. Ağırlığı, sertliği ve dayanıklılığı dengelemek için esas olarak T700'ün T800/T1000 ile karıştırıldığı Toray karbon fiberini kullanıyoruz."
+    },
+    "leader": {
+      "title": "Endüstri Lideri",
+      "description": "Karbon fiber jant sektöründe güvenilir bir OEM/ODM tedarikçisiyiz ve dünya çapındaki bisiklet markalarıyla güçlü ilişkilerimiz var."
+    }
+  },
+  "process": {
+    "title": "Üretim Süreci",
+    "description": "Hammaddeden son paketlemeye kadar: her adımda hassasiyet.",
+    "stepLabel": "Adım"
+  },
+  "steps": {
+    "step01": {
+      "title": "Epoksi reçineyi hazırlayın ve kontrol edin",
+      "description": "Hammaddeleri güvenilir tedarikçilerden satın alıyor ve karbon jantlar için en uygun epoksi reçineyi üretiyoruz.",
+      "alt": "Epoksi reçine hazırlama atölyesi"
+    },
+    "step02": {
+      "title": "Karbon prepregleri üretin",
+      "description": "Toray Japonya'nın farklı türdeki karbon fiberleri, karbon prepregleri üretmek için dokuma makinelerinde epoksi reçineyle doyurulur.",
+      "alt": "Karbon prepreg üretim atölyesi"
+    },
+    "step03": {
+      "title": "Prepregleri sabit sıcaklıkta saklayın",
+      "description": "Karbon prepregleri, reçineyi en iyi durumda koruyan sabit bir sıcaklık olan -5°C'de tutulur.",
+      "alt": "Karbon ön emprenye depolama odası"
+    },
+    "step04": {
+      "title": "Karbon tabakalarını hassas açılarla kesin",
+      "description": "Levhalar 0, +/-45, +/-30 ve +/-90 derecelerde kesilir, ardından makinede hassas şekilde parçalara ayrılır.",
+      "alt": "Karbon sac kesme atölyesi"
+    },
+    "step05": {
+      "title": "Jant bölümleri için laminasyonların hazırlanması",
+      "description": "Laminasyon, karbon levhalarla farklı jant bölümleri hazırlayarak ürünün ağırlığını, dayanıklılığını ve sağlamlığını dengelerken daha kolay düzenlenebilmesini sağlar.",
+      "alt": "Karbon jant laminasyon hazırlık atölyesi"
+    },
+    "step06": {
+      "title": "Ön kalıplama ve elle yerleştirme",
+      "description": "Teknisyenler, ön kalıbı kapatmadan önce kırışıklıkları, kırılmaları ve hava kabarcıklarını önlemek için kumaş katmanlarını dıştan içe doğru elle yerleştiriyor ve her bir örtüşmeyi yumuşatıyor.",
+      "alt": "Karbon jant ön kalıplama ve elle yerleştirme atölyesi"
+    },
+    "step07": {
+      "title": "Jantları ısı ve basınç altında kürleyin",
+      "description": "Komple kalıplar, kürleme fırınlarında ısı ve basıncın hassas bir şekilde kontrol edildiği ve izlendiği kalıplama makinelerine taşınır.",
+      "alt": "Karbon jant kalıplama atölyesi"
+    },
+    "step08": {
+      "title": "Her jantı görsel olarak inceleyin",
+      "description": "Bir sonraki işleme geçmeden önce tüm jantlar görünüm ve belirgin kusurlar açısından incelenir.",
+      "alt": "Karbon jant görünüm denetimi"
+    },
+    "step09": {
+      "title": "Jant teli ve valf deliklerini delin",
+      "description": "Doğru açıları ve temiz delikleri sağlamak için jantlar havacılık sınıfı CNC makinelerinde kompozite özel uçlarla delinir.",
+      "alt": "Karbon jantlar için CNC işleme atölyesi"
+    },
+    "step10": {
+      "title": "Jant ağırlığını hassas şekilde kontrol edin",
+      "description": "Ağırlık standartları, 1 grama kadar doğru ölçümlerle sıkı bir şekilde kontrol edilmektedir.",
+      "alt": "Karbon jant ağırlığı tespiti"
+    },
+    "step11": {
+      "title": "Zımparalayarak yüzeyleri hazırlayın",
+      "description": "Muayene sonrasında jantlar, sonraki işlemlere yüzey hazırlamak üzere zımpara atölyesine taşınır.",
+      "alt": "Karbon jant zımparalama atölyesi"
+    },
+    "step12": {
+      "title": "Kritik yüzeyleri iyileştirin",
+      "description": "Zımparalamanın ardından jantlar, kilit yüzeyleri iyileştirmek ve tutarlılık sağlamak için taşlama işlemine geçer.",
+      "alt": "Karbon jant taşlama atölyesi"
+    },
+    "step13": {
+      "title": "İnce ayrıntıları ele alın",
+      "description": "Özel bir atölye, jant detaylarına odaklanır, böylece küçük bitirme kararları kaliteden ödün vermez.",
+      "alt": "Karbon jant detayı işleme atölyesi"
+    },
+    "step14": {
+      "title": "Ek testler gerçekleştirin",
+      "description": "Drenaj delikleri, jant teli delikleri ve görünüm sevkıyattan önce tekrar kontrol edilir.",
+      "alt": "Ek karbon jant test atölyesi"
+    },
+    "step15": {
+      "title": "Gerektiğinde son katları uygulayın",
+      "description": "Ultra hafif jantlar boyasızdır; geleneksel jantlar ise boyama atölyesinde parlak, mat veya özel kaplamalarla kaplanır.",
+      "alt": "Karbon jant boyama atölyesi"
+    },
+    "step16": {
+      "title": "Su kaydırağı çıkartmaları uygulayın",
+      "description": "Su kaydırağı çıkartması gerektiren jantlar, markalama ve grafik amacıyla burada işlenir.",
+      "alt": "Karbon jant su kaydırağı çıkartma atölyesi"
+    },
+    "step17": {
+      "title": "Lazer oyma logolar ve işaretler",
+      "description": "Lazerle oyulmuş logolar gerektiren jantlar, dayanıklı, hassas bir yüzey elde etmek için burada işlenir.",
+      "alt": "Karbon jant lazer gravür atölyesi"
+    },
+    "step18": {
+      "title": "Son muayene ve paketleme",
+      "description": "Tüm jantlar tekrar kontrol edilir, köpük torbalarla korunur ve kartonlara özenle paketlenir.",
+      "alt": "Karbon jant muayenesi ve paketleme atölyesi"
+    },
+    "step19": {
+      "title": "Jantları düzenli bir depoda saklayın",
+      "description": "Açık sınıflandırma ve uyumlu depo operasyonları, model ve sipariş doğruluğunun korunmasına yardımcı olur.",
+      "alt": "Karbon jant deposu"
+    }
+  },
+  "seo": {
+    "title": "Karbon Bisiklet Jantı Fabrikası ve Üretim Süreci",
+    "description": "Reçine ve ön emprenyeden kaplama, kalıplama, CNC işleme, son işlem, inceleme ve paketlemeye kadar karbon bisiklet jantı ve tekerlek üretimimizi keşfedin.",
+    "imageAlt": "Karbon bisiklet jantı fabrikasındaki CNC işleme atölyesi",
+    "breadcrumbHome": "Ana Sayfa"
+  }
+}

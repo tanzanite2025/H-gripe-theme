@@ -3,13 +3,13 @@
     <transition name="shop-catalog-filter-drawer">
       <div
         v-if="open"
-        class="shop-catalog-filter-drawer"
+        class="shop-catalog-filter-drawer tz-mobile-dialog-mask"
         role="dialog"
         aria-modal="true"
         :aria-label="t('filter.filters', 'Filters')"
         @click.self="emit('close')"
       >
-        <section class="shop-catalog-filter-drawer__panel">
+        <section class="shop-catalog-filter-drawer__panel tz-mobile-dialog-surface">
           <header class="shop-catalog-filter-drawer__header">
             <span>{{ t('filter.filters', 'Filters') }}</span>
             <button
@@ -176,6 +176,14 @@ watch(() => props.initialPanel, (panel) => {
   border-right: 1px solid var(--tz-border-strong);
   background: var(--tz-card-surface);
   box-shadow: 24px 0 60px -28px rgb(15 23 42 / 0.16);
+}
+
+@media (max-width: 767px) {
+  .shop-catalog-filter-drawer__panel {
+    min-width: min(17rem, 100%);
+    max-width: 100%;
+    max-height: var(--tz-mobile-dialog-max-height);
+  }
 }
 
 .shop-catalog-filter-drawer__header {

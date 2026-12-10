@@ -1,0 +1,45 @@
+{
+  "title": "Kisah Kami",
+  "eyebrow": "Kisah Kami",
+  "intro": "Kisah kami dibentuk oleh keyakinan bahwa seluruh proses harus terkendali dan dikerjakan secara internal. Keyakinan ini menjadi dasar cara kami merancang, membuat, dan mendukung komponen bersepeda berperforma tinggi.",
+  "hero": {
+    "imageAlt": "Insinyur dan pesepeda kami membahas pengembangan produk",
+    "caption": "Insinyur dan pesepeda bersama-sama membentuk tahap perjalanan berikutnya."
+  },
+  "timeline": {
+    "ariaLabel": "Tonggak Kisah Kami",
+    "phaseLabel": "Fase",
+    "milestones": {
+      "belief": {
+        "title": "Keyakinan Awal",
+        "body": "Kisah kami dimulai dari keyakinan yang jelas: komponen karbon berperforma tinggi membutuhkan lebih dari sekadar material yang baik, yaitu kendali penuh atas seluruh proses."
+      },
+      "problem": {
+        "title": "Masalah yang Kami Lihat",
+        "body": "Sebagai insinyur dan pesepeda, kami melihat terlalu banyak produk dibuat melalui proses yang terpisah-pisah, sehingga desain, manufaktur, dan kendali mutu berjalan sendiri-sendiri. Akibatnya, kualitas tidak konsisten, komunikasi terlambat, dan risiko yang sebenarnya dapat dihindari."
+      },
+      "firstFocus": {
+        "title": "Fokus Pertama Kami",
+        "body": "Kami memulai dengan rim karbon, salah satu komponen bersepeda yang paling menantang secara teknis. Dari struktur lapisan dan pengendalian resin hingga ketahanan benturan, setiap keputusan mempertimbangkan performa dan keselamatan."
+      },
+      "completeSystems": {
+        "title": "Sistem Lengkap",
+        "body": "Seiring berkembangnya kemampuan kami, kami mulai membuat wheelset lengkap dan setang karbon. Tujuannya bukan sekadar memperluas ragam produk, tetapi memastikan setiap komponen bekerja bersama sebagai satu sistem yang utuh."
+      },
+      "builtInHouse": {
+        "title": "Dibuat secara Internal",
+        "body": "Kini, mitra di seluruh dunia mempercayai solusi OEM dan ODM kami. Dari desain dan rekayasa hingga manufaktur dan pengujian, semuanya dikerjakan secara internal. Dengan demikian, kami dapat memberikan mutu yang konsisten, waktu pengerjaan yang dapat diandalkan, dan produk yang memenuhi harapan pasar global."
+      },
+      "partnerships": {
+        "title": "Kemitraan Jangka Panjang",
+        "body": "Kami percaya kemitraan jangka panjang dibangun melalui transparansi, kualitas yang stabil, dan tanggung jawab. Prinsip ini terus memandu kerja sama kami dengan merek, distributor, dan pesepeda di seluruh dunia. Baik mengembangkan produk baru maupun menyempurnakan desain yang sudah ada, kami bekerja sebagai bagian dari tim mitra."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Lihat pekerjaan di balik kisah kami",
+    "body": "Jelajahi pabrik, alur manufaktur, dan sistem mutu yang mendukung produk kami.",
+    "button": "Pabrik"
+  },
+  "feedbackTitle": "Bagikan masukan Anda tentang kisah kami"
+}

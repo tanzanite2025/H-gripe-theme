@@ -13,18 +13,20 @@ import (
 )
 
 type ProductSearchQuery struct {
-	Locale        string
-	Status        string
-	Featured      *bool
-	Keyword       string
-	CategorySlug  string
-	BrandSlug     string
-	PriceMin      *int64
-	PriceMax      *int64
-	PriceCurrency string
-	SpecFilters   map[string][]string
-	Offset        int
-	Limit         int
+	Locale             string
+	Status             string
+	Featured           *bool
+	Keyword            string
+	CategorySlug       string
+	ProductID          uint
+	ProductIDSpecified bool
+	BrandSlug          string
+	PriceMin           *int64
+	PriceMax           *int64
+	PriceCurrency      string
+	SpecFilters        map[string][]string
+	Offset             int
+	Limit              int
 }
 
 type ProductQuickBuyCandidateQuery struct {
@@ -844,7 +846,7 @@ func (r *ProductRepository) SearchPublicCompact(input ProductSearchQuery) ([]pro
 }
 
 func applyPublicProductSearchFilters(query *gorm.DB, input ProductSearchQuery, dialect string) (*gorm.DB, error) {
-	if input.Locale != "" {
+	if input.Locale != "" && !input.ProductIDSpecified {
 		query = query.Where("products.locale = ?", input.Locale)
 	}
 	if input.Status != "" {
@@ -869,6 +871,9 @@ func applyPublicProductSearchFilters(query *gorm.DB, input ProductSearchQuery, d
 			)
 			SELECT id FROM category_tree
 		)`, input.CategorySlug)
+	}
+	if input.ProductIDSpecified {
+		query = query.Where("products.id = ?", input.ProductID)
 	}
 	if input.BrandSlug != "" {
 		query = query.Joins("JOIN product_brands ON product_brands.id = products.brand_id AND product_brands.slug = ? AND product_brands.is_enabled = TRUE", input.BrandSlug)
@@ -911,7 +916,7 @@ func applyPublicProductSearchFilters(query *gorm.DB, input ProductSearchQuery, d
 	return applyProductSpecFilters(query, input.SpecFilters, dialect)
 }
 
-func (r *ProductRepository) FindAllWithFilters(page, pageSize int, status, locale, search, featured, customsStatus string) ([]product.Product, int64, error) {
+func (r *ProductRepository) FindAllWithFilters(page, pageSize int, status, locale, search, featured, customsStatus, categoryID string) ([]product.Product, int64, error) {
 	var products []product.Product
 	var total int64
 
@@ -923,6 +928,19 @@ func (r *ProductRepository) FindAllWithFilters(page, pageSize int, status, local
 	}
 	if locale != "" {
 		query = query.Where("locale = ?", locale)
+	}
+	if categoryID != "" {
+		query = query.Where(`product_category_id IN (
+			WITH RECURSIVE category_tree AS (
+				SELECT id FROM product_categories WHERE id = ? AND is_enabled = TRUE
+				UNION ALL
+				SELECT child.id
+				FROM product_categories child
+				JOIN category_tree parent ON child.parent_id = parent.id
+				WHERE child.is_enabled = TRUE
+			)
+			SELECT id FROM category_tree
+		)`, categoryID)
 	}
 	if search != "" {
 		pattern := "%" + search + "%"

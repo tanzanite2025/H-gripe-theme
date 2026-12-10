@@ -1,17 +1,11 @@
 <template>
   <div
     v-show="!isWheelsetSelectionAssistantOpen"
-    ref="dockRootElement"
     class="dock-bar fixed inset-x-0 bottom-0 w-full z-[101] pointer-events-auto"
-    :class="{ 'dock-bar--mobile-collapsed': !mobileDockActionsExpanded }"
   >
     <div
       id="storefront-dock-actions"
       class="dock-surface mx-auto w-full md:max-w-[500px] rounded-none px-1 py-2.5 md:px-4 md:py-3 items-center"
-      :class="{
-        'dock-surface--desktop-navigation': !isStorefrontHeaderUsingMobileNavigation,
-        'dock-surface--mobile-navigation': isStorefrontHeaderUsingMobileNavigation,
-      }"
       role="group"
       :aria-label="$t('dockMenu.menu')"
     >
@@ -48,9 +42,28 @@
         </span>
       </button>
 
-      <!-- 3. Quick Buy -->
+      <button
+        class="dock-icon-button dock-chat-button h-11 md:h-12 tz-text-secondary hover:tz-text-primary"
+        type="button"
+        :aria-label="chatDockButtonLabel"
+        :title="$t('dockMenu.chat')"
+        :aria-expanded="isChatOpen"
+        aria-haspopup="dialog"
+        @pointerenter="warmStorefrontChatModalFromDock"
+        @focus="warmStorefrontChatModalFromDock"
+        @click="openStorefrontChatFromDock"
+      >
+        <span class="dock-icon-slot">
+          <Icon name="lucide:headset" class="w-full h-full" aria-hidden="true" />
+        </span>
+        <span v-if="chatUnreadCount > 0" class="dock-chat-unread-count" aria-hidden="true">
+          {{ chatUnreadBadge }}
+        </span>
+      </button>
+
+      <!-- Quick Buy -->
       <ClientOnly>
-        <GradientDockQuickBuy
+        <LazyGradientDockQuickBuy
           v-if="quickBuyDockMounted"
           @open="isOpen = false"
         />
@@ -117,36 +130,37 @@
         </span>
       </button>
     </div>
-    <GradientDockMenuShell
-      class="dock-mobile-toggle"
-      :expanded="mobileDockActionsExpanded"
-      @expand="toggleMobileDockActionPanel"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, nextTick, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n, useRequestHeaders, useState } from '#imports'
-import GradientDockMenuShell from '~/components/GradientDockMenuShell.vue'
+import { useChatWidget } from '~/composables/useChatWidget'
 import { usePrimaryMegaNavState } from '~/composables/usePrimaryMegaNavState'
 import { useSidePanelState } from '~/composables/useSidePanelState'
 import { useQuickBuyOpenRequestState } from '~/composables/useQuickBuyOpenRequestState'
+import { useStorefrontChatUnreadCount } from '~/composables/useStorefrontChatUnreadCount'
 import { useWheelsetSelectionAssistantModalState } from '~/composables/useWheelsetSelectionAssistantModalState'
 import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
+import { loadStorefrontCustomerServiceChatModal } from '~/utils/loadStorefrontCustomerServiceChatModal'
 import {
   dispatchSiteHeaderMegaNavigationToggleEvent,
   dispatchSiteHeaderMegaNavigationWarmEvent,
 } from '~/utils/siteHeaderMegaNavigationEvents'
 
 const isOpen = ref(false)
-const dockRootElement = ref<HTMLElement | null>(null)
-const mobileDockActionsExpanded = ref(true)
 const quickBuyDockMounted = ref(false)
 const { openRequestCount, requestOpen: requestQuickBuyOpen } = useQuickBuyOpenRequestState()
 const { openLeft } = useSidePanelState()
 const { isOpen: isWheelsetSelectionAssistantOpen } = useWheelsetSelectionAssistantModalState()
 const { t: $t } = useI18n()
+const { isChatOpen, openChat } = useChatWidget()
+const chatUnreadCount = useStorefrontChatUnreadCount()
+const chatUnreadBadge = computed(() => chatUnreadCount.value > 99 ? '99+' : String(chatUnreadCount.value))
+const chatDockButtonLabel = computed(() => chatUnreadCount.value > 0
+  ? `${$t('dockMenu.chat')} (${chatUnreadBadge.value})`
+  : $t('dockMenu.chat'))
 // Share the header layout state so compact desktop windows and mobile devices
 // keep their Tools entry whenever the full desktop navigation is unavailable.
 const isStorefrontHeaderUsingMobileNavigation = useState(
@@ -157,26 +171,24 @@ const { isPrimaryMegaNavSectionActive } = usePrimaryMegaNavState()
 const isToolsMegaMenuOpen = isPrimaryMegaNavSectionActive('tools')
 const toolsDockButtonLabel = computed(() => String($t('toolsNavigation.label', 'Tools')))
 
-function toggleMobileDockActionPanel(): void {
-  mobileDockActionsExpanded.value = !mobileDockActionsExpanded.value
-}
-
-function closeMobileDockActionsWhenPressingEscape(event: KeyboardEvent): void {
-  if (event.key !== 'Escape' || window.matchMedia('(min-width: 768px)').matches || !mobileDockActionsExpanded.value) return
-  // A dialog above the action panel owns its own Escape key and focus.
-  const visibleDialogOwnsEscape = Array.from(document.querySelectorAll<HTMLElement>(
-    '[role="dialog"], .quickbuy-entry-router-layer, .sidebar-backdrop--open',
-  )).some(element => element.getClientRects().length > 0 && getComputedStyle(element).visibility !== 'hidden')
-  if (event.defaultPrevented || visibleDialogOwnsEscape) return
-  mobileDockActionsExpanded.value = false
-  dockRootElement.value?.querySelector<HTMLButtonElement>('.dock-shell__toggle')?.focus()
-}
-
 const closeAll = () => {
   isOpen.value = false
   if (typeof window !== 'undefined') {
     window.dispatchEvent(new Event('quickbuy:close-all'))
   }
+}
+
+const warmStorefrontChatModalFromDock = () => {
+  void loadStorefrontCustomerServiceChatModal().catch(() => undefined)
+}
+
+const openStorefrontChatFromDock = (event: MouseEvent) => {
+  if (isChatOpen.value) return
+
+  closeAll()
+  openChat({ showAgentList: true, source: 'storefront-dock-chat' }, {
+    returnFocusTo: event.currentTarget as HTMLButtonElement,
+  })
 }
 
 const openDeferredQuickBuyDock = async () => {
@@ -271,13 +283,11 @@ watch(
 )
 
 onMounted(() => {
-  document.addEventListener('keydown', closeMobileDockActionsWhenPressingEscape)
   window.addEventListener('dock:open-quick-buy', openQuickBuyFromGlobalEvent)
   window.addEventListener('dock:open-cart', openCartDrawer)
 })
 
 onBeforeUnmount(() => {
-  document.removeEventListener('keydown', closeMobileDockActionsWhenPressingEscape)
   window.removeEventListener('dock:open-quick-buy', openQuickBuyFromGlobalEvent)
   window.removeEventListener('dock:open-cart', openCartDrawer)
 })
@@ -300,23 +310,32 @@ onBeforeUnmount(() => {
   max-width: min(100%, 500px);
 }
 
-.dock-surface--desktop-navigation {
-  grid-template-columns: repeat(2, minmax(3rem, 1fr)) minmax(9.25rem, 1.85fr);
-}
-
-.dock-surface--mobile-navigation {
-  grid-template-columns: repeat(2, minmax(3rem, 1fr)) minmax(9.25rem, 1.85fr);
-}
-
-.dock-mobile-toggle {
-  display: none;
-}
-
 .dock-icon-button {
   display: flex;
   min-width: 0;
   align-items: center;
   justify-content: center;
+}
+
+.dock-chat-button {
+  position: relative;
+}
+
+.dock-chat-unread-count {
+  position: absolute;
+  top: 0;
+  inset-inline-start: calc(50% + 0.45rem);
+  min-width: 1.1rem;
+  padding: 0 0.2rem;
+  border: 1px solid var(--tz-card-surface);
+  border-radius: 9999px;
+  background: #b91c1c;
+  color: #fff;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1rem;
+  text-align: center;
+  pointer-events: none;
 }
 
 .dock-icon-slot {
@@ -445,47 +464,16 @@ onBeforeUnmount(() => {
 
 @media (max-width: 767.98px) {
   .dock-bar {
-    left: 2px;
-    right: 2px;
+    left: 0;
+    right: 0;
     bottom: 0;
-    width: calc(100% - 4px);
+    width: 100%;
     min-height: 0;
     padding: 0;
     border: 1px solid var(--tz-border-subtle);
     border-bottom: 0;
-    border-radius: 1rem 1rem 0 0;
+    border-radius: 0;
     background: var(--tz-mobile-bottom-chrome-surface);
-  }
-
-  .dock-bar .dock-mobile-toggle {
-    display: flex;
-    position: absolute;
-    top: -2rem;
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: 100%;
-    padding: 0;
-  }
-
-  .dock-bar--mobile-collapsed {
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-    pointer-events: none;
-  }
-
-  .dock-bar--mobile-collapsed .dock-mobile-toggle {
-    position: fixed;
-    top: auto;
-    right: 2px;
-    bottom: 0;
-    left: 2px;
-    width: calc(100% - 4px);
-  }
-
-  .dock-bar--mobile-collapsed .dock-surface {
-    display: none;
   }
 
   .dock-icon-slot {
@@ -498,12 +486,8 @@ onBeforeUnmount(() => {
     grid-template-columns: repeat(3, minmax(2.75rem, 1fr)) minmax(9.15rem, 1.85fr);
     gap: 0.25rem;
     max-width: none;
-    min-height: calc(4.5rem + var(--tz-safe-area-bottom, 0px));
+    min-height: var(--tz-bottom-dock-height, 4rem);
     padding: 0.625rem 0.25rem calc(0.625rem + var(--tz-safe-area-bottom, 0px));
-  }
-
-  .dock-surface--mobile-navigation {
-    grid-template-columns: repeat(2, minmax(2.75rem, 1fr)) minmax(9.15rem, 1.85fr);
   }
 
   .dock-cart-button {
@@ -525,10 +509,6 @@ onBeforeUnmount(() => {
   .dock-surface {
     grid-template-columns: repeat(3, minmax(2.55rem, 1fr)) minmax(8.65rem, 1.9fr);
     column-gap: 0.125rem;
-  }
-
-  .dock-surface--mobile-navigation {
-    grid-template-columns: repeat(2, minmax(2.55rem, 1fr)) minmax(8.65rem, 1.9fr);
   }
 
   .dock-cart-button {

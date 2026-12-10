@@ -1,0 +1,89 @@
+{
+  "title": "Maksaminen",
+  "hero": {
+    "eyebrow": "Turvallinen maksaminen",
+    "title": "Käytä tuttua maksutapaa, joka on suojattu joka vaiheessa.",
+    "description": "Käytämme luotettavia maksupalveluntarjoajia ja tarkistamme maksun tuloksen palvelimella, ennen kuin tilaus katsotaan maksetuksi. Arkaluonteiset korttitiedot jäävät maksupalveluntarjoajalle, eikä verkkokauppamme tallenna niitä.",
+    "https": "HTTPS-salattu maksu",
+    "links": {
+      "ourStory": "Tarinamme",
+      "shipping": "Toimitusohjeet",
+      "testReport": "Testiraportti"
+    }
+  },
+  "methods": {
+    "eyebrow": "Tuetut maksutavat",
+    "title": "Valitse kassalla näkyvä maksutapa",
+    "description": "Saatavilla olevat maksutavat voivat vaihdella tilauksen ja alueen mukaan. Kassalla näet, mitä maksutapoja voit käyttää ostoksesi maksamiseen.",
+    "cards": {
+      "creditDebit": {
+        "title": "Luotto- ja pankkikortit",
+        "body": "Visa-, Mastercard- ja American Express -korttien sekä muiden yleisten korttien maksut käsitellään Stripen kautta.",
+        "badge": "Korttimaksu Stripen kautta"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Siirry PayPalin maksusivulle, hyväksy maksu siellä ja palaa sivustollemme vahvistuksen jälkeen.",
+        "badge": "PayPalin ylläpitämä maksusivu"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Siirry Alipayhin viimeistelemään maksu. Tarkistamme maksupalveluntarjoajan ilmoituksen ennen kuin merkitsemme tilauksen maksetuksi.",
+        "badge": "Tarkistettu maksupalveluntarjoajan ilmoitus"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Skannaa kassalla näkyvä WeChat Payn QR-koodi. Varmistamme maksun tilan palveluntarjoajalta ennen tilauksen viimeistelyä.",
+        "badge": "QR-koodimaksu WeChatissa"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Turvatoimet",
+    "title": "Näin suojaamme maksusi",
+    "flow": {
+      "title": "Suojaus maksun eri vaiheissa",
+      "encrypted": {
+        "title": "Salattu yhteys",
+        "body": "Kaikki sivut käyttävät HTTPS/TLS-yhteyttä, joten maksutiedot salataan, kun ne siirtyvät selaimesi ja palveluidemme välillä."
+      },
+      "trusted": {
+        "title": "Luotettavat maksupalveluntarjoajat",
+        "body": "Kortti- ja digilompakkomaksun tiedot annetaan Stripelle, PayPalille, Alipaylle tai WeChat Paylle. Verkkokauppamme ei käsittele suojaamattomia korttitietoja."
+      },
+      "server": {
+        "title": "Tarkistus palvelimella",
+        "body": "Ennen maksun viimeistelyä vertaamme palveluntarjoajan webhook-ilmoituksen tai varmennetun tilatarkistuksen tietoja tilauksen summaan ja valuuttaan."
+      }
+    },
+    "storage": {
+      "title": "Tiedot, joita emme tallenna",
+      "body": "Emme tallenna kokonaista korttinumeroa, kortin CVV-turvakoodia tai PIN-koodia. Saamme maksun tuloksen ja palveluntarjoajan viitteen, jotta voimme yhdistää maksun tilaukseesi ja auttaa sinua.",
+      "verification": {
+        "title": "Lisätunnistautuminen voi olla tarpeen",
+        "body": "Pankkisi tai kortinmyöntäjäsi voi pyytää 3D Secure -tunnistautumista omassa sovelluksessaan, kertakäyttöisellä koodilla tai muulla tavalla. Kortinmyöntäjä hallinnoi tätä vaihetta, joka auttaa estämään kortin luvattoman käytön."
+      },
+      "pin": {
+        "title": "Emme koskaan pyydä PIN-koodiasi",
+        "body": "Älä lähetä kokonaista korttinumeroa, CVV-turvakoodia, salasanaa tai kortin PIN-koodia chatissa tai sähköpostitse. Ota yhteyttä asiakaspalveluun, jos maksuun liittyvä viesti vaikuttaa epäilyttävältä."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Yleisiä ongelmia",
+    "title": "Jos jokin vaikuttaa olevan vialla",
+    "declined": {
+      "title": "Maksu hylättiin",
+      "body": "Tarkista laskutustietosi ja käytettävissä olevat varat. Yritä sitten uudelleen tai valitse toinen kassalla näkyvä maksutapa. Pankkisi tai maksupalveluntarjoajasi voi yleensä kertoa tarkemmin, miksi maksu hylättiin."
+    },
+    "completed": {
+      "title": "Maksu onnistui, mutta sivu ei päivittynyt",
+      "body": "Älä lähetä maksua uudelleen. Säilytä palveluntarjoajan viite tai maksukuitti ja ota yhteyttä asiakaspalveluun, jotta voimme tarkistaa tilauksen tilan palvelimella."
+    }
+  },
+  "help": {
+    "title": "Tarvitsetko apua maksun kanssa?",
+    "body": "Ota meihin yhteyttä ja ilmoita tilausnumerosi tai maksupalveluntarjoajan viite. Älä liitä mukaan kokonaista korttinumeroa, CVV-turvakoodia, salasanaa tai PIN-koodia."
+  },
+  "feedbackTitle": "Anna palautetta maksamisesta ja laskutuksesta"
+}

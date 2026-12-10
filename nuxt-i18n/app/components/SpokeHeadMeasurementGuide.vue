@@ -9,7 +9,16 @@
     </header>
 
     <div class="spoke-head-measurement-guide__grid">
-      <div class="spoke-head-measurement-guide__diagram" role="img" :aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.guideAriaLabel', '弯头与直拉式辐条测量基准示意图')">
+      <p id="spoke-head-measurement-guide-diagram-hint" class="spoke-head-measurement-guide__diagram-hint">
+        {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.diagramSwipeHint', '左右滑动查看完整图示') }}
+      </p>
+      <div
+        class="spoke-head-measurement-guide__diagram"
+        role="img"
+        tabindex="0"
+        aria-describedby="spoke-head-measurement-guide-diagram-hint"
+        :aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.guideAriaLabel', '弯头与直拉式辐条测量基准示意图')"
+      >
 <svg viewBox="0 0 760 510" preserveAspectRatio="xMidYMid meet">
           <defs>
             <marker id="arrow-emerald" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -217,7 +226,6 @@
           </g>
         </svg>
       </div>
-
       <div class="spoke-head-measurement-guide__legend">
         <div class="spoke-head-measurement-guide__legend-header">
           <span class="spoke-head-measurement-guide__legend-title">{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.guideLegendTitle', '测量要点') }}</span>
@@ -356,6 +364,10 @@ const { t } = useI18n()
   font-family: inherit;
 }
 
+.spoke-head-measurement-guide__diagram-hint {
+  display: none;
+}
+
 .spoke-head-measurement-guide__legend {
   display: flex;
   flex-direction: column;
@@ -476,13 +488,71 @@ const { t } = useI18n()
 
 @media (max-width: 767px) {
   .spoke-head-measurement-guide {
-    padding: 14px;
+    padding: 10px;
     border-radius: 18px;
+    scroll-margin-top: 9rem;
   }
 
   .spoke-head-measurement-guide__header {
     align-items: flex-start;
     flex-direction: column;
+    margin-bottom: 10px;
+  }
+
+  .spoke-head-measurement-guide__grid {
+    gap: 8px;
+  }
+
+  .spoke-head-measurement-guide__diagram-hint {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .spoke-head-measurement-guide__diagram {
+    grid-column: 1;
+    grid-row: 2;
+    justify-content: flex-start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 3px;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .spoke-head-measurement-guide__diagram:focus-visible {
+    outline: 2px solid #059669;
+    outline-offset: 3px;
+  }
+
+  .spoke-head-measurement-guide__diagram svg {
+    width: 760px;
+    max-width: none;
+    max-height: none;
+    flex: 0 0 760px;
+  }
+
+  .spoke-head-measurement-guide__diagram-hint {
+    display: block;
+    margin: 0 0 4px;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: right;
+  }
+
+  .spoke-head-measurement-guide__legend {
+    grid-column: 1;
+    padding: 10px;
+  }
+
+  .spoke-head-measurement-guide__copy {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .spoke-head-measurement-guide__copy strong {
+    font-size: 15px;
   }
 
   .spoke-head-measurement-guide__copy {

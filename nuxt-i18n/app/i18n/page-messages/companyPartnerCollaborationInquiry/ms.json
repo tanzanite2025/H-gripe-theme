@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Pembuatan OEM/ODM untuk jenama"
+    },
+    "dealerBuilder": {
+      "title": "Pemborongan untuk kedai basikal dan pembina roda"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Pasukan lumba dan duta jenama"
+    },
+    "inquiryForm": {
+      "eyebrow": "Perkongsian global",
+      "title": "Beritahu kami tentang projek anda",
+      "description": "Kongsi butiran hubungan dan keperluan perkongsian anda. Kami akan menambahkan pertanyaan anda pada sembang perkhidmatan pelanggan dan memberitahu pasukan sokongan melalui e-mel.",
+      "partnershipType": "Saluran perkongsian",
+      "businessType": "saya seorang",
+      "organization": "Syarikat atau organisasi",
+      "name": "Nama kenalan",
+      "email": "Alamat e-mel",
+      "whatsapp": "Nombor WhatsApp (pilihan)",
+      "wechat": "ID atau telefon WeChat (pilihan)",
+      "message": "Butiran dan keperluan projek",
+      "deliveryNote": "Pertanyaan anda akan disimpan dalam perbualan perkhidmatan pelanggan dan dihantar melalui e-mel kepada pasukan sokongan aktif.",
+      "cancel": "Batal",
+      "submit": "Hantar pertanyaan",
+      "sending": "Menghantar...",
+      "submitFailed": "Kami tidak dapat menghantar pertanyaan anda. Sila semak sambungan anda dan cuba lagi.",
+      "emailDeliveryFailed": "Pertanyaan anda disimpan dalam sembang perkhidmatan pelanggan, tetapi pemberitahuan e-mel sokongan tidak dapat dihantar. Buka sembang untuk meneruskan dengan pasukan sokongan.",
+      "openChat": "Buka sembang perkhidmatan pelanggan",
+      "businessTypes": {
+        "brand": "Jenama basikal",
+        "bikeShop": "Kedai basikal atau peniaga",
+        "wheelBuilder": "Pembina roda bebas",
+        "team": "Pasukan atau kelab berbasikal",
+        "rider": "Penunggang individu",
+        "other": "Lain-lain"
+      }
+    }
+  }
+}

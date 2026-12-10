@@ -1,0 +1,45 @@
+{
+  "title": "Notre histoire",
+  "eyebrow": "Notre histoire",
+  "intro": "Née de notre conviction en la maîtrise complète et la fabrication en interne, notre histoire s’est construite autour de notre façon de concevoir, fabriquer et accompagner des composants de cyclisme haute performance.",
+  "hero": {
+    "imageAlt": "Nos ingénieurs et cyclistes discutent du développement des produits",
+    "caption": "Ingénieurs et cyclistes façonnent la suite de notre parcours."
+  },
+  "timeline": {
+    "ariaLabel": "Étapes clés de notre histoire",
+    "phaseLabel": "Phase",
+    "milestones": {
+      "belief": {
+        "title": "Notre conviction",
+        "body": "Notre histoire a commencé par une conviction simple : les composants en carbone haute performance exigent plus que de bons matériaux, ils nécessitent une maîtrise complète."
+      },
+      "problem": {
+        "title": "Le problème que nous avons constaté",
+        "body": "En tant qu’ingénieurs et cyclistes, nous avons vu trop de produits issus de processus fragmentés, où la conception, la fabrication et le contrôle qualité étaient séparés. Cela entraînait des résultats irréguliers, des échanges retardés et des risques évitables."
+      },
+      "firstFocus": {
+        "title": "Notre premier domaine d’expertise",
+        "body": "Nous avons commencé par les jantes en carbone, parmi les composants les plus exigeants techniquement du cyclisme. De la structure des plis au contrôle de la résine et à la résistance aux impacts, chaque décision tenait compte des performances et de la sécurité."
+      },
+      "completeSystems": {
+        "title": "Des systèmes complets",
+        "body": "À mesure que nos compétences se sont développées, nous avons naturellement élargi notre activité aux roues complètes et aux cintres en carbone. L’objectif n’était pas d’élargir la gamme, mais de faire fonctionner chaque composant au sein d’un système cohérent."
+      },
+      "builtInHouse": {
+        "title": "Une fabrication en interne",
+        "body": "Aujourd’hui, des partenaires du monde entier font confiance à nos solutions OEM et ODM. De la conception et l’ingénierie à la fabrication et aux essais, tout est réalisé en interne. Nous pouvons ainsi assurer une qualité constante, des délais fiables et des produits adaptés aux attentes des marchés internationaux."
+      },
+      "partnerships": {
+        "title": "Des partenariats durables",
+        "body": "Nous sommes convaincus que les partenariats durables reposent sur la transparence, une qualité constante et le sens des responsabilités. Ce principe guide toujours nos relations avec les marques, les distributeurs et les cyclistes du monde entier. Pour développer un nouveau produit ou faire évoluer une conception existante, nous travaillons comme un prolongement des équipes de nos partenaires."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Découvrez le travail derrière cette histoire",
+    "body": "Découvrez l’usine, les processus de fabrication et les systèmes qualité qui soutiennent nos produits.",
+    "button": "Usine"
+  },
+  "feedbackTitle": "Partagez votre avis sur notre histoire"
+}

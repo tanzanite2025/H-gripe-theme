@@ -1,0 +1,169 @@
+{
+  "title": "Benutzerdefinierte Lochmuster und Bohrwinkel für Carbonfelgen",
+  "alignmentEyebrow": "Individuelles Bohren in vier Winkeln · Geradlinige Ausrichtung",
+  "intro": "Normalerweise modellieren wir die Nabenzeichnung, die Felgenabmessungen und die Einspeichung, um Lochpositionen und Winkel anzupassen, die den Speichenrichtungen entsprechen.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Herstellungsprozess",
+    "alignmentBenefits": "Lastausrichtung und Haltbarkeit",
+    "customization": "Kundenspezifisches Bohren"
+  },
+  "openVideo": "Spielen Sie das Video zum automatisierten Bohren abgewinkelter Felgen ab",
+  "videoCaption": "Automatisiertes Winkelbohren · Beobachten Sie den Bearbeitungsprozess",
+  "lacingPhotoWall": {
+    "title": "Fotos mit gebohrtem Rand und Schnürung",
+    "paginationLabel": "Wählen Sie eine Schnürfotogruppe",
+    "showPage": "Fotogruppe {page} von {total} anzeigen"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL/WR",
+      "label": "Links/rechts versetzte Löcher und axiale Winkel",
+      "description": "Wir unterstützen links/rechts versetzte Felgenlöcher und passen jeden axialen Bohrwinkel an die Lochposition und den entsprechenden Nabenflanschversatz an."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Lochanzahl · Schnürung",
+      "label": "Längswinkel für die Schnürung",
+      "description": "Stellen Sie die beiden Längsbohrwinkel so ein, dass sie zum Flansch-PCD, zur Lochanzahl und zum Schnürmuster passen."
+    },
+    "alignmentPrinciple": {
+      "title": "Entwickelt, um erzwungene Biegungen zu vermeiden",
+      "description": "Passen Sie zwei Axial- und zwei Längswinkel aneinander an, um die erzwungene Biegung am Nippelausgang zu reduzieren und die Spannungsübertragung näher an die koaxiale Ausrichtung zu bringen.",
+      "manufacturingLimit": "Das Vermeiden erzwungener Biegungen ist ein Konstruktionsziel und keine Garantie für eine exakte koaxiale Ausrichtung im fertigen Rad."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Wählen Sie ein Schnürmuster, um die Bohrrichtungen anzuzeigen",
+    "introduction": "Lesen Sie die Anzahl der Schnürungen und Kreuzungen an einem Flansch ab und vergleichen Sie dann die örtlichen Angaben, um die Bohrrichtungen zu verstehen.",
+    "additionalSupportedPatterns": "Diese drei gängigen Schnürmuster sind Beispiele. Wir unterstützen auch 2:1, G3 und andere Layouts. Verwenden Sie die Schaltfläche „{simulatorButtonLabel}“, um weitere Muster zu erkunden.",
+    "openSimulator": "Topologiesimulator für offene Speichenschnürung",
+    "openInteractivePreview": "Sehen Sie sich die interaktive Schnürtopologie an",
+    "previewDialogTitle": "Entdecken Sie Speichenschnürmuster",
+    "previewLoading": "Unterstützte Schnürmuster werden geladen...",
+    "previewDialogDescription": "Wählen Sie ein unterstütztes Lochlayout und Kreuzungsmuster, um die entsprechende Speichenkarte anzuzeigen.",
+    "closePreviewDialog": "Schnürvorschau schließen",
+    "previewDiagramLimit": "Die Radansicht zeigt nur die Spitzentopologie. Die angezeigten Koordinaten dienen der Veranschaulichung und stellen keine Bohrwinkel oder tatsächlichen Nabenabmessungen dar.",
+    "selectionLabel": "Wählen Sie ein Schnürmuster für die statischen Bohrabbildungen",
+    "wheelViewLabel": "32-Loch-Rad · 16 Speichen an einem Flansch",
+    "spokeDirectionLegend": "Lokale Details · Durchgezogen: Speichenrichtung",
+    "drillingAxisLegend": "Lokale Details · Gestrichelt: übereinstimmende Lochachse",
+    "longitudinalViewTitle": "Längswinkel · Lokale Lochdetails",
+    "longitudinalViewDescription": "Grün und Blau zeigen einen Sitz an jedem Flansch, wobei jede Lochachse ihrer Speiche durch die Felgenwand folgt.",
+    "axialViewTitle": "Links/rechts versetzte Löcher · Axialwinkel",
+    "axialViewDescription": "Wir unterstützen links/rechts versetzte Felgenlöcher (L/R) mit axialen Winkeln, die auf die Flansche abgestimmt sind. WL/WR messen den Abstand jedes Flansches von der Nabenmittelebene.",
+    "axialImageAlt": "Axiale Projektion der links/rechts versetzten Felgenlöcher. L und R kennzeichnen Löcher auf beiden Seiten der Felgenmittellinie, wobei jede Lochachse in Richtung des Nabenflansches zeigt. WL und WR zeigen die Flanschversätze.",
+    "drawingLimit": "Diese Abbildungen zeigen nur Richtungsbeziehungen. Tatsächliche Lochwinkel erfordern eine Zeichnung und Bemaßungsmodellierung. Der Topologiesimulator zeigt die Verflechtung an; Es werden keine Bearbeitungswinkel ausgegeben.",
+    "examples": {
+      "radial": {
+        "label": "Radiale Speichenführung",
+        "crossingGuide": "Die grüne Referenzspeiche verläuft radial zur Felge, ohne eine andere Speiche am gleichen Flansch zu kreuzen.",
+        "description": "In der Frontprojektion verlaufen die Speichen radial zwischen Flansch und Felge. Die Längsachsen der Bohrungen folgen ihnen, während die axiale Ausrichtung weiterhin von beiden Flanschpositionen abhängt.",
+        "wheelImageAlt": "Ein-Flansch-Ansicht eines 32-Loch-Radialspeichenrads mit allen 16 Speichen auf diesem Flansch. Die grüne Referenzspeiche weist keine Kreuzungen mit demselben Flansch auf.",
+        "longitudinalImageAlt": "Separate lokale Details von zwei radial eingespeichten Sitzen, wobei die Längslochachsen den radialen Speichen durch die Felgenwand folgen."
+      },
+      "twoCross": {
+        "label": "Zweifach gekreuzte Speichenführung",
+        "crossingGuide": "Folgen Sie der grünen Referenzspeiche von der Nabe zur Felge: 1 und 2 markieren Kreuzungen mit Speichen auf demselben Flansch.",
+        "description": "Zweifach gekreuzt bedeutet, dass jede Speiche zwei andere Speichen kreuzt, die am selben Flansch befestigt sind. Sein Ansatz zur Felge neigt sich vom lokalen Radius weg, daher muss die Lochlängsachse der Speiche folgen.",
+        "wheelImageAlt": "Ein-Flansch-Ansicht eines 32-Loch-Zweikreuzrads mit allen 16 Speichen auf diesem Flansch. Die Kreuzungen 1 und 2 sind entlang der grünen Referenzspeiche von der Nabe zur Felge markiert.",
+        "longitudinalImageAlt": "Separate lokale Details von zwei zweikreuzigen Sitzen, wobei jede Lochachse der Neigung ihrer Speiche durch die Felgenwand folgt."
+      },
+      "threeCross": {
+        "label": "Dreifach gekreuzte Speichenführung",
+        "crossingGuide": "Folgen Sie der grünen Referenzspeiche von der Nabe zur Felge: 1, 2 und 3 markieren Kreuzungen mit Speichen auf demselben Flansch.",
+        "description": "Dreifach gekreuzt bedeutet, dass jede Speiche drei andere Speichen kreuzt, die am selben Flansch befestigt sind. Die Annäherung an die Felge unterscheidet sich von der Zweikreuzeinspeichung, daher müssen die Längsbohrwinkel erneut angepasst werden.",
+        "wheelImageAlt": "Ein-Flansch-Ansicht eines 32-Loch-Dreikreuzrads mit allen 16 Speichen auf diesem Flansch. Die Kreuzungen 1, 2 und 3 sind entlang der grünen Referenzspeiche von der Nabe bis zur Felge markiert.",
+        "longitudinalImageAlt": "Separate lokale Details von zwei Drei-Kreuz-Sitzen, mit Längslochachsen, die an die Speichen-Annäherungsrichtungen angepasst sind."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Von der zeichnungsbasierten Simulation bis zur Bearbeitung",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simulieren Sie die Geometrie anhand der Nabenzeichnung",
+        "description": "Normalerweise verwenden wir Zeichnungsmaße für WL/WR, linkes/rechtes Flansch-PKD und Speichenausgänge, zusammen mit Felgen-ERD, Lochpositionen und Schnürung, um die Speichenrichtungen im Raum zu modellieren."
+      },
+      "matchedDrillingAngles": {
+        "title": "Passen Sie vier Bohrwinkel an",
+        "description": "Wandeln Sie die modellierten Speichenrichtungen in Lochpositionen und -achsen um. Zeichnungsüberarbeitung, Lochanordnung und Bearbeitungsplan werden direkt bestätigt."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Berücksichtigen Sie Herstellungs- und Montagetoleranzen",
+        "description": "Zeichnungsmaße unterliegen Toleranzen und tatsächliche Naben, Felgenformen, Bohrungen und Montage können ebenfalls variieren. Nominalmaße in der Simulation können nicht als identisch mit der fertigen Passform betrachtet werden."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Grenzen des Innenraums der geformten Carbonfelge",
+      "description": "Die inneren Speichennippelsitze einer geschlossenen Carbonfelge werden beim Formen geformt. Eine interne CNC-Bearbeitung über den gesamten Umfang kann diese Sitze nicht bearbeiten. Lokale Oberflächenvariationen können sich darauf auswirken, wie jeder Speichennippel seinen Sitz berührt. Durch kundenspezifische Bohrungen kann eine genaue Übereinstimmung mit der Nabenzeichnung erzielt werden, Abweichungen in der Felgenform oder bei der Radmontage können jedoch nicht beseitigt werden."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Reduzieren Sie Ermüdungsrisiken an drei lastkritischen Punkten",
+    "misalignmentExplanation": "Bei einem Fahrradlaufrad verbinden die Speichen die Nabe mit der Felge. Ein Speichennippel ist die Gewindeverbindung an der Felge. Das Speichenmuster ist die Anordnung der Speichen um die Nabe. Wenn feste Bohrwinkel nicht mit dem tatsächlichen Naben- und Speichenmuster übereinstimmen, kann Spannung den Speichennippel neigen und die Speiche am Gewindeübergang verbiegen. Dies kann zu Rissen am Sitz der Speichennippel und Ermüdung der Speichen führen.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Weniger erzwungenes Biegen und zusätzliches Biegemoment",
+        "title": "Geringeres Risiko eines Gewindewurzelfehlers der Speiche",
+        "description": "Reduzieren Sie zusätzliche Biegespannungen am Speichengewindeübergang und verringern Sie so das Risiko lokaler Ermüdung und Brüche bei wiederholten Belastungen."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Besserer Sitz und Spannungsübertragung",
+        "title": "Weniger seitliche Belastung und Schäden am Nippel",
+        "description": "Lassen Sie den Nippel der Belastungsrichtung der Speiche freier folgen, wodurch Neigung, einseitige Belastung und lokale Verformung reduziert werden."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Weniger Sitzseitenbelastung und Stresskonzentration",
+        "title": "Es besteht die Gefahr, dass der Nippelsitz der unteren Carbonfelge reißt",
+        "description": "Reduzieren Sie den seitlichen Nippeldruck gegen die Lochwand und den Sitzrand und begrenzen Sie so lokale Spannungskonzentrationen und Ermüdungsschäden."
+      }
+    },
+    "assemblyContext": "Die Winkelanpassung funktioniert zusammen mit geeigneten Nippeln, Unterlegscheiben, sofern dies durch die Konstruktion vorgesehen ist, und der richtigen Radbauspannung."
+  },
+  "sections": {
+    "support": {
+      "title": "Lochanzahl und Anpassungsmöglichkeiten",
+      "items": {
+        "customCounts": {
+          "label": "Benutzerdefinierte Lochanzahlen",
+          "description": "Erhältlich in 16-, 20-, 24-, 28-, 32- und 36-Loch-Konfigurationen."
+        },
+        "holeLayout": {
+          "label": "Lochanordnungen und Links-/Rechts-Versatz",
+          "description": "Links/rechts versetzte Löcher, Standard- und Sonderanordnungen werden unterstützt. Lochversätze und Achswinkel werden anhand der Zeichnungen und des Raddesigns bestätigt."
+        },
+        "oemOdm": {
+          "label": "OEM/ODM",
+          "description": "Individuelle Kompatibilität mit Naben- und Schnürdesigns."
+        }
+      }
+    },
+    "customization": {
+      "title": "Details, die für kundenspezifische Bohrungen benötigt werden",
+      "intro": "Bereiten Sie diese Angaben vor, damit wir den Bohrplan direkt bestätigen können:",
+      "items": {
+        "hubDrawingAndRevision": "Nabenzeichnung und Überarbeitung, einschließlich WL/WR, Flansch-PCDs und Speichenausgänge",
+        "rimDimensionsAndHoleCount": "Anforderungen an Felgenmodell, ERD, Lochanzahl und Lochversatz links/rechts",
+        "lacingAndNippleAssembly": "Vorgesehene Anordnung von Schnürung, Nippeln und Unterlegscheiben"
+      }
+    },
+    "commitment": {
+      "title": "Automatisierte Bearbeitung und Konsistenz",
+      "body": "Unsere selbst entwickelten automatisierten Maschinen kontrollieren die Konsistenz der Lochplatzierung und Achsrichtung und ermöglichen so die wiederholbare Produktion individueller Bohrmuster."
+    }
+  },
+  "closeVideo": "Video schließen",
+  "seo": {
+    "title": "Bohren individueller Carbonfelgen: Nabenzeichnungen und Einspeichwinkel",
+    "description": "Kundenspezifische Carbonfelgenbohrungen, abgestimmt auf Nabenzeichnungen und Einspeichung. Unterstützt links/rechts versetzte Löcher, Zwei-Kreuz-, Drei-Kreuz-, 2:1- und G3-Layouts mit echten Radfotos.",
+    "imageAlt": "Automatisierte Ausrüstung bohrt ein Speichenloch für eine Carbonfelge in einem bestimmten Winkel",
+    "breadcrumbHome": "Zuhause",
+    "videoName": "Automatisiertes abgewinkeltes Speichenlochbohren für Carbonfelgen",
+    "videoDescription": "Werksaufnahmen von automatisierten Geräten, die in einer bestimmten Richtung ein Speichenloch für eine Carbonfelge bohren. Lochpositionen und -winkel werden anhand von Nabenzeichnungen, Felgenabmessungen und Speicheneinspeichung bestätigt."
+  },
+  "consultation": {
+    "title": "Bestätigen Sie die Bohrungen für Ihre Nabe und die Schnürung",
+    "description": "Bereiten Sie Ihre Nabenzeichnung, das Felgenmodell, die Lochanzahl und die geplante Einspeichung vor. Kontaktieren Sie uns, um passende Geometrie- und Bearbeitungsanforderungen zu prüfen.",
+    "provideDrawings": "Konsultieren Sie Ihre Zeichnungen",
+    "contactSupport": "Kontaktieren Sie den Support"
+  }
+}

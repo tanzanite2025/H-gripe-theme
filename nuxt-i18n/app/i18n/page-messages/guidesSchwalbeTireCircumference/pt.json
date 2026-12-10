@@ -1,0 +1,20 @@
+{
+  "title": "Guia da circunferência dos pneus Schwalbe",
+  "intro": "Valores de referência da circunferência dos pneus de bicicleta Schwalbe, organizados por medida em polegadas e ETRTO. A circunferência depois de montado varia consoante a largura da jante, a pressão e a carga do ciclista. Para configurar o ciclocomputador com precisão, meça a roda com o pneu cheio.",
+  "circumference": {
+    "title": "Referências da circunferência dos pneus Schwalbe",
+    "intro": "Para configurar um ciclocomputador com precisão, é muitas vezes necessário conhecer a circunferência exata do pneu. A circunferência da roda varia consoante a largura interna da jante, a proteção contra furos, a pressão e a carga. Os valores seguintes são aproximados e não substituem a medição do pneu montado.",
+    "test": "Para uma configuração precisa, recomendamos um teste de rolamento simples com o ciclista sentado na bicicleta: coloque a válvula da roda dianteira em baixo, na posição das 6 horas, e marque o chão. Faça a bicicleta avançar o mais em linha reta possível até a válvula voltar às 6 horas e meça a distância entre as duas marcas.",
+    "caption": "Circunferência aproximada dos pneus de bicicleta em milímetros, por medida em polegadas e ETRTO",
+    "headers": {
+      "wheelSize": "Medida da roda",
+      "etrto": "Medida ETRTO",
+      "circumference": "Circunferência aproximada da roda"
+    },
+    "visualTitle": "Gráfico visual de referência"
+  },
+  "images": {
+    "circumferenceAlt": "Gráfico da circunferência aproximada dos pneus de bicicleta Schwalbe por medida em polegadas e ETRTO",
+    "circumferenceCaption": "Gráfico de referência das circunferências aproximadas dos pneus"
+  }
+}

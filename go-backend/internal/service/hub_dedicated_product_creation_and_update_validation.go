@@ -1,19 +1,16 @@
 package service
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"strings"
 
 	"commerce-platform/internal/domain/product"
-
-	"gorm.io/gorm"
 )
 
 func (s *ProductService) validateDedicatedHubCreation(input ProductCreateInput) error {
 	if dedicatedProductTypeValue(input.ProductType) != product.ProductTypeHub {
-		return s.rejectNewProductBindingToHubCategory(input.ProductCategoryID)
+		return nil
 	}
 	input.HubSpecification.Normalize()
 	if err := product.ValidateHubSpecification(input.HubSpecification); err != nil {
@@ -21,9 +18,6 @@ func (s *ProductService) validateDedicatedHubCreation(input ProductCreateInput) 
 	}
 	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
 		return fmt.Errorf("%w: hub products use their dedicated product and SKU specifications, not generic templates, options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
-	}
-	if err := s.validateHubProductTypeAndSystemCategoryBinding(product.ProductTypeHub, input.ProductCategoryID); err != nil {
-		return err
 	}
 	if err := s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeHub, input.Variants, nil); err != nil {
 		return err
@@ -41,19 +35,9 @@ func (s *ProductService) validateDedicatedHubCreation(input ProductCreateInput) 
 
 func (s *ProductService) validateDedicatedHubUpdate(existing *product.Product, input *ProductUpdateInput) error {
 	if existing.ProductType != product.ProductTypeHub {
-		if input.UpdateProductCategoryID && !uintPointerEqual(existing.ProductCategoryID, input.ProductCategoryID) {
-			return s.rejectNewProductBindingToHubCategory(input.ProductCategoryID)
-		}
 		return nil
 	}
 
-	effectiveCategoryID := existing.ProductCategoryID
-	if input.UpdateProductCategoryID {
-		effectiveCategoryID = input.ProductCategoryID
-	}
-	if err := s.validateHubProductTypeAndSystemCategoryBinding(existing.ProductType, effectiveCategoryID); err != nil {
-		return err
-	}
 	if input.ProductSpecificationTemplateID != nil || input.UpdateProductSpecificationTemplateID || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateSpokeRepairKitModelKeys || input.UpdateParentID {
 		return fmt.Errorf("%w: hub products use their dedicated product and SKU specifications, not generic templates, options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
 	}
@@ -119,49 +103,6 @@ func (s *ProductService) validateDedicatedHubUpdate(existing *product.Product, i
 		}
 	}
 	return s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeHub, input.Variants, existing)
-}
-
-func (s *ProductService) rejectNewProductBindingToHubCategory(categoryID *uint) error {
-	if categoryID == nil || *categoryID == 0 {
-		return nil
-	}
-	if s.productCategoryRepo == nil {
-		return fmt.Errorf("%w: category repository is not configured", ErrProductCategoryInvalid)
-	}
-	category, err := s.productCategoryRepo.FindByID(*categoryID)
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return ErrProductCategoryNotFound
-	}
-	if err != nil {
-		return err
-	}
-	if category.Slug == SystemProductCategoryHubSlug {
-		return fmt.Errorf("%w: the hub system category is reserved for hub products", ErrProductCategoryInvalid)
-	}
-	return nil
-}
-
-func (s *ProductService) validateHubProductTypeAndSystemCategoryBinding(productType string, categoryID *uint) error {
-	if productType != product.ProductTypeHub {
-		return nil
-	}
-	if categoryID == nil || *categoryID == 0 {
-		return fmt.Errorf("%w: hub products require the hub system category", ErrProductCategoryInvalid)
-	}
-	if s.productCategoryRepo == nil {
-		return fmt.Errorf("%w: category repository is not configured", ErrProductCategoryInvalid)
-	}
-	category, err := s.productCategoryRepo.FindByID(*categoryID)
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return ErrProductCategoryNotFound
-	}
-	if err != nil {
-		return err
-	}
-	if category.Slug != SystemProductCategoryHubSlug || !category.IsEnabled {
-		return fmt.Errorf("%w: hub products require the enabled hub system category", ErrProductCategoryInvalid)
-	}
-	return s.validateEnabledSystemProductCategoryPath(*category)
 }
 
 func (s *ProductService) buildDedicatedHubProductVariants(specification *product.HubSpecification, inputs []ProductVariantInput, currency string) ([]product.ProductVariant, error) {

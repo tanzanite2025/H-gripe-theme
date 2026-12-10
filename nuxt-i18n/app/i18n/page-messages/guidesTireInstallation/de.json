@@ -1,0 +1,64 @@
+{
+  "title": "Montageanleitung für Tubeless-Reifen",
+  "intro": "Das Tubeless-System beruht auf einer luftdichten Verbindung zwischen Reifen, Felge und Ventil und ersetzt den herkömmlichen Schlauch. Der Ablauf umfasst drei Hauptschritte: Montage, Dichtmittel einfüllen und aufpumpen.",
+  "actions": {
+    "viewAccessories": "Benötigtes Zubehör ansehen"
+  },
+  "essential": {
+    "title": "Erforderliche Komponenten",
+    "images": {
+      "tirePadAlt": "Tubeless-Felgenband für Fahrräder",
+      "tirePadLabel": "Felgenband",
+      "sealantAlt": "Fahrrad-Dichtmittel",
+      "sealantLabel": "Dichtmittel",
+      "valveAlt": "Tubeless-Ventil für Fahrräder",
+      "valveLabel": "Tubeless-Ventil"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Vorbereitung und Felgenband anbringen",
+      "items": {
+        "0": "Reinigen Sie das Felgenbett gründlich.",
+        "1": "Bringen Sie Tubeless-Felgenband straff an und decken Sie dabei die Speichenlöcher ab.",
+        "2": "Lassen Sie das Band am Ventilloch etwa 10 cm überlappen.",
+        "3": "Stechen Sie ein kleines Loch für das Ventil ein und ziehen Sie die Mutter nur von Hand fest."
+      },
+      "images": {
+        "tapingAlt": "Felgenband anbringen",
+        "valveHoleAlt": "Ventilloch vorbereiten",
+        "overlapAlt": "Bandüberlappung"
+      }
+    },
+    "install": {
+      "title": "Reifen montieren",
+      "body": "Montieren Sie den Reifen wie einen herkömmlichen Drahtreifen. Drücken Sie den Wulst in die mittlere Felgenrinne, auch Drop Center genannt, um die Montage zu erleichtern. Walken Sie den Reifen durch, damit der Wulst gleichmäßig sitzt.",
+      "proTipTitle": "Profi-Tipp",
+      "proTip": "Tragen Sie Seifenwasser oder Montageflüssigkeit auf den Wulst auf, damit er leichter in Position gleitet.",
+      "images": {
+        "beadAlt": "Reifenwulst montieren",
+        "seatingAlt": "Reifen setzen",
+        "valveCheckAlt": "Ventil prüfen"
+      }
+    },
+    "sealant": {
+      "title": "Dichtmittel einfüllen",
+      "items": {
+        "0": "Entfernen Sie den Ventileinsatz.",
+        "1": "Füllen Sie etwa 30–60 ml Dichtmittel für Rennradreifen durch das Ventil ein.",
+        "2": "Setzen Sie den Ventileinsatz wieder ein."
+      },
+      "images": {
+        "removeCoreAlt": "Ventileinsatz entfernen",
+        "injectAlt": "Dichtmittel einfüllen",
+        "toolAlt": "Ventilwerkzeug"
+      }
+    },
+    "inflate": {
+      "title": "Aufpumpen und schütteln",
+      "inflate": "Pumpen Sie schnell auf. Eine Pumpe mit Lufttank oder ein CO2-Inflator kann helfen, die Reifenwülste in Position springen zu lassen. Dabei sollte ein deutliches Ploppgeräusch zu hören sein.",
+      "shake": "Schütteln Sie das Laufrad, damit sich das Dichtmittel gleichmäßig verteilt.",
+      "ready": "Bereit für die Fahrt!"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "title": "Vores historie",
+  "eyebrow": "Vores historie",
+  "intro": "Vores historie er formet af troen på fuld kontrol og produktion internt. Den præger måden, vi designer, fremstiller og understøtter cykelkomponenter med høj ydeevne på.",
+  "hero": {
+    "imageAlt": "Vores ingeniører og cyklister taler om produktudvikling",
+    "caption": "Ingeniører og cyklister former det næste kapitel på rejsen."
+  },
+  "timeline": {
+    "ariaLabel": "Vigtige milepæle i vores historie",
+    "phaseLabel": "Fase",
+    "milestones": {
+      "belief": {
+        "title": "Overbevisningen",
+        "body": "Vores historie begyndte med en klar overbevisning: Carbonkomponenter med høj ydeevne kræver mere end gode materialer. De kræver fuld kontrol."
+      },
+      "problem": {
+        "title": "Det problem, vi så",
+        "body": "Som ingeniører og cyklister så vi for mange produkter fremstillet gennem opsplittede processer, hvor design, produktion og kvalitetskontrol var adskilt. Det førte til ujævn kvalitet, forsinket kommunikation og unødvendige risici."
+      },
+      "firstFocus": {
+        "title": "Vores første fokus",
+        "body": "Vi begyndte med carbonfælge, en af de teknisk mest krævende komponenter inden for cykling. Fra lagopbygning og harpikskontrol til slagfasthed tog vi hensyn til ydeevne og sikkerhed i alle beslutninger."
+      },
+      "completeSystems": {
+        "title": "Komplette systemer",
+        "body": "I takt med at vores kompetencer voksede, udvidede vi naturligt til komplette hjulsæt og carbonstyr. Målet var ikke blot et større sortiment, men at sikre, at hver komponent fungerer som del af et samlet system."
+      },
+      "builtInHouse": {
+        "title": "Bygget internt",
+        "body": "I dag har partnere over hele verden tillid til vores OEM- og ODM-løsninger. Fra design og konstruktion til produktion og test foregår alt internt. Det giver os mulighed for at levere ensartet kvalitet, pålidelige leveringstider og produkter, der lever op til de globale markeders forventninger."
+      },
+      "partnerships": {
+        "title": "Langvarige partnerskaber",
+        "body": "Vi mener, at langvarige partnerskaber bygger på gennemsigtighed, stabil kvalitet og ansvarlighed. Det princip styrer stadig vores samarbejde med brands, distributører og cyklister verden over. Uanset om vi udvikler et nyt produkt eller videreudvikler et eksisterende design, arbejder vi som en forlængelse af vores partneres teams."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Se arbejdet bag vores historie",
+    "body": "Udforsk fabrikken, produktionsforløbet og de kvalitetssystemer, der understøtter vores produkter.",
+    "button": "Fabrik"
+  },
+  "feedbackTitle": "Del din feedback om vores historie"
+}

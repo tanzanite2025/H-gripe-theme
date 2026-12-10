@@ -1,0 +1,48 @@
+{
+  "title": "Certificazioni",
+  "hero": {
+    "title": "Qualità",
+    "highlight": "e sicurezza certificate",
+    "description": "I nostri prodotti sono approvati dall’UCI e superano i requisiti delle norme internazionali ISO 4210, per garantire sicurezza a ogni uscita."
+  },
+  "uci": {
+    "status": "Certificazione ufficiale",
+    "title": "Ruote approvate dall’UCI",
+    "description": "Le nostre ruote hanno superato i rigorosi test d’impatto richiesti dall’Union Cycliste Internationale (UCI). Sono approvate per tutte le gare su strada, su pista e di ciclocross riconosciute dall’UCI.",
+    "viewWebsite": "Visita il sito UCI",
+    "sticker": "Adesivo\nApprovato UCI"
+  },
+  "standards": {
+    "title": "Conformità agli standard internazionali",
+    "description": "Verificata da laboratori di prova indipendenti di primo piano, tra cui SGS e Intertek.",
+    "viewReport": "Visualizza il rapporto",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Requisiti di sicurezza per le biciclette — Parte 7: metodi di prova per ruote e cerchi."
+      },
+      "sgs": {
+        "title": "Test d’impatto SGS",
+        "description": "Test d’impatto verticale con livelli di energia superiori ai requisiti della norma."
+      },
+      "intertek": {
+        "title": "Test di fatica Intertek",
+        "description": "Prove dinamiche di fatica per garantire durata e affidabilità nel tempo."
+      }
+    }
+  },
+  "internal": {
+    "title": "Standard interno",
+    "bodyBefore": "Non ci limitiamo a rispettare gli standard: puntiamo a superarli. I nostri rigorosi protocolli di prova interni sottopongono le ruote a forze che simulano le condizioni stradali, ",
+    "bodyHighlight": "dal 120% al 150%",
+    "bodyAfter": "superiori ai requisiti ISO 4210.",
+    "stats": {
+      "testCycles": "Cicli di prova",
+      "qcInspection": "Controllo qualità",
+      "warrantyValue": "3 anni",
+      "warranty": "Garanzia",
+      "support": "Assistenza"
+    }
+  },
+  "feedbackTitle": "Condividi il tuo feedback sulle nostre certificazioni"
+}

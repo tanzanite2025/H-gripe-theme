@@ -1,0 +1,21 @@
+{
+  "title": "Garansi",
+  "tabs": {
+    "damagedLost": {
+      "label": "Barang rusak atau hilang",
+      "description": "Hal yang perlu dilakukan jika barang tiba dalam keadaan rusak atau tidak lengkap."
+    },
+    "warranty": {
+      "label": "Garansi",
+      "description": "Informasi tentang cakupan, masa berlaku, dan langkah awal pengajuan klaim."
+    },
+    "accidentalDamage": {
+      "label": "Kerusakan akibat kecelakaan",
+      "description": "Bantuan untuk kerusakan akibat kecelakaan saat penggunaan atau penanganan."
+    },
+    "submitWarranty": {
+      "label": "Ajukan klaim garansi",
+      "description": "Kirimkan dokumen dan mulai pengajuan garansi."
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Articles endommagés ou manquants",
+  "alert": "Veuillez inspecter soigneusement le colis avant de signer le reçu.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Réception du colis",
+      "items": {
+        "0": "Si le colis est intact, vous pouvez signer le reçu.",
+        "1": "Si vous constatez des dommages, notez-les sur le bon de livraison ou refusez le colis. Les articles nous seront retournés.",
+        "2": "Si vous devez déposer une réclamation auprès du transporteur, celui-ci vous communiquera un numéro de dossier. Transmettez-le à notre équipe d’assistance pour que nous puissions suivre l’envoi. Dès réception des articles retournés, nous organiserons une nouvelle expédition sous"
+      },
+      "reshipmentWindow": "10 jours ouvrés",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Colis endommagé accepté",
+      "items": {
+        "0": "Si les articles sont endommagés à la livraison et que vous les acceptez sans le signaler, le transporteur ne pourra pas être tenu responsable.",
+        "1": "Dans ce cas, vous devrez acheter vous-même les articles de remplacement."
+      }
+    },
+    "transit": {
+      "title": "Dommages pendant le transport",
+      "items": {
+        "packaging": "Si le colis semble intact mais que le produit a été gravement endommagé pendant le transport, conservez le bordereau de transport, l’emballage et les documents associés.",
+        "contactPrefix": "Contactez-nous dans les",
+        "contactWindow": "7 jours suivant la réception",
+        "contactEmailPrefix": " par e-mail ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Envoi perdu",
+      "items": {
+        "contactPrefix": "Si les articles sont perdus pendant le transport, veuillez nous contacter immédiatement",
+        "contactEmailPrefix": " à l’adresse ",
+        "contactSuffix": ".",
+        "insured": "Tous les envois sont assurés et nous vous aiderons dans vos démarches de réclamation."
+      }
+    }
+  }
+}

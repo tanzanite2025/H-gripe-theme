@@ -124,8 +124,8 @@ if [ ! -f ".env" ]; then
     cat > .env <<EOF
 # 应用配置
 APP_ENV=development
-SERVER_PORT=:10241
-SERVER_BASE_URL=http://localhost:10241
+SERVER_PORT=:20241
+SERVER_BASE_URL=http://localhost:20241
 SERVER_MODE=debug
 
 # 数据库配置
@@ -167,7 +167,7 @@ WECHAT_MCH_ID=your_mch_id_here
 WECHAT_API_KEY=your_api_key_here
 
 # CORS配置
-CORS_ORIGINS=http://localhost:10240,http://127.0.0.1:10240,http://localhost:10241,http://127.0.0.1:10241,http://localhost:10242,http://127.0.0.1:10242
+CORS_ORIGINS=http://localhost:20240,http://127.0.0.1:20240,http://localhost:20241,http://127.0.0.1:20241,http://localhost:20242,http://127.0.0.1:20242
 
 # 日志配置
 LOG_LEVEL=debug
@@ -318,10 +318,10 @@ echo "2. 启动生产模式："
 echo "   ${GREEN}make run${NC}"
 echo ""
 echo "3. 查看API文档："
-echo "   ${GREEN}http://localhost:10241/swagger/index.html${NC}"
+echo "   ${GREEN}http://localhost:20241/swagger/index.html${NC}"
 echo ""
 echo "4. 查看健康状态："
-echo "   ${GREEN}curl http://localhost:10241/health${NC}"
+echo "   ${GREEN}curl http://localhost:20241/health${NC}"
 echo ""
 echo "5. 运行测试："
 echo "   ${GREEN}make test${NC}"

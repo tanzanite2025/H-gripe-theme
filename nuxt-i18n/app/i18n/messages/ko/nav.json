@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "타이어와 프레임 사이의 공간",
+    "schwalbeCircumference": "Schwalbe 타이어 둘레",
+    "tubeless": "튜블리스 타이어와 장착",
+    "overview": "구매 안내 개요",
+    "safetyInstructions": "안전 지침",
+    "sampleAssembly": "휠 조립 및 맞춤 제작",
+    "appearanceLogo": "외관 및 로고"
+  }
 }

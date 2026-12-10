@@ -86,6 +86,7 @@ func (h *ProductHandler) ListProducts(c *gin.Context) {
 	search := c.Query("search")
 	featured := c.Query("featured")
 	customsStatus := c.Query("customs_status")
+	categoryID := c.Query("category_id")
 
 	if page < 1 {
 		page = 1
@@ -94,7 +95,7 @@ func (h *ProductHandler) ListProducts(c *gin.Context) {
 		pageSize = 20
 	}
 
-	products, total, err := h.productService.ListAdmin(page, pageSize, status, locale, search, featured, customsStatus)
+	products, total, err := h.productService.ListAdmin(page, pageSize, status, locale, search, featured, customsStatus, categoryID)
 	if err != nil {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to fetch products"})
 		return
@@ -221,6 +222,8 @@ func (h *ProductHandler) CreateProduct(c *gin.Context) {
 		WheelsetSpecification:          req.WheelsetSpecification,
 		HubSpecification:               req.HubSpecification,
 		SpokeSpecification:             req.SpokeSpecification,
+		SpokeNippleSpecification:       req.SpokeNippleSpecification,
+		CarbonSpokeSpecification:       req.CarbonSpokeSpecification,
 		GenericProductSchema:           req.GenericProductSchema,
 		ProductCategoryID:              req.ProductCategoryID,
 		BrandID:                        req.BrandID,
@@ -293,6 +296,8 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 	_, updateWheelsetSpecification := raw["wheelset_specification"]
 	_, updateHubSpecification := raw["hub_specification"]
 	_, updateSpokeSpecification := raw["spoke_specification"]
+	_, updateSpokeNippleSpecification := raw["spoke_nipple_specification"]
+	_, updateCarbonSpokeSpecification := raw["carbon_spoke_specification"]
 	_, updateGenericProductSchema := raw["generic_product_schema"]
 	_, updateParentID := raw["parent_id"]
 	_, updateProductCategoryID := raw["product_category_id"]
@@ -333,6 +338,10 @@ func (h *ProductHandler) UpdateProduct(c *gin.Context) {
 		UpdateHubSpecification:               updateHubSpecification,
 		SpokeSpecification:                   req.SpokeSpecification,
 		UpdateSpokeSpecification:             updateSpokeSpecification,
+		SpokeNippleSpecification:             req.SpokeNippleSpecification,
+		CarbonSpokeSpecification:             req.CarbonSpokeSpecification,
+		UpdateSpokeNippleSpecification:       updateSpokeNippleSpecification,
+		UpdateCarbonSpokeSpecification:       updateCarbonSpokeSpecification,
 		GenericProductSchema:                 req.GenericProductSchema,
 		UpdateGenericProductSchema:           updateGenericProductSchema,
 		ProductCategoryID:                    req.ProductCategoryID,

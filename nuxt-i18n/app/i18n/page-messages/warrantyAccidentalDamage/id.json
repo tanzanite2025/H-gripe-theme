@@ -1,0 +1,37 @@
+{
+  "title": "Kerusakan akibat kecelakaan",
+  "sections": {
+    "scope": {
+      "title": "Cakupan",
+      "body": "Kebijakan ini mencakup kecelakaan atau kerusakan akibat penggunaan yang tidak semestinya, seperti lompatan atau jatuh, tabrakan, maupun benturan batu."
+    },
+    "productGroup": {
+      "title": "Kelompok produk",
+      "body": "Berlaku untuk semua roda dan pelek yang memenuhi syarat. Gunakan filter produk di situs kami untuk mengetahui seri wheelset Anda."
+    },
+    "coverage": {
+      "title": "Cakupan penggantian",
+      "items": {
+        "0": "Penggantian akibat kecelakaan tersedia dalam waktu tiga tahun sejak tanggal pembelian.",
+        "1": "Produk pengganti ditawarkan dengan diskon 10%."
+      }
+    },
+    "conditions": {
+      "title": "Ketentuan",
+      "items": {
+        "0": "Kebijakan penggantian akibat kecelakaan standar tidak dapat dialihkan dan hanya berlaku bagi pembeli pertama.",
+        "1": "Masalah pada produk pengganti harus dilaporkan dalam 7 hari sejak diterima. Jika tidak, kasus akan dianggap selesai.",
+        "2": "Biaya pengiriman, bea masuk, pajak, dan biaya terkait ditanggung pelanggan."
+      },
+      "note": "Garansi dihitung dari tanggal pembelian awal. Penggantian pelek tidak memulai ulang masa garansi."
+    },
+    "claimProcess": {
+      "title": "Proses klaim",
+      "items": {
+        "0": "Setelah klaim diajukan, tim purnajual kami akan menghubungi Anda dalam 24 jam untuk memverifikasi detail.",
+        "1": "Dalam kebanyakan kasus, Anda tidak perlu mengembalikan barang yang rusak untuk menerima penggantinya."
+      },
+      "submitClaim": "Ajukan klaim"
+    }
+  }
+}

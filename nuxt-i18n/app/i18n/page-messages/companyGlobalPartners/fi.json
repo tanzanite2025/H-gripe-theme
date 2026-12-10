@@ -1,0 +1,133 @@
+{
+  "title": "Globaalit kumppanit",
+  "seo": {
+    "title": "Globaalit kumppanit ja OEM/ODM-valmistusverkosto",
+    "factoryTitle": "{brandName} -polkupyörän kiekkotehdas",
+    "description": "Tutustu maailmanlaajuiseen polkupyörien valmistuskumppaniverkostoomme. Xiamenissa sijaitsevasta pääkonttoristamme toimitamme OEM/ODM-hiilikuituvanteita, tarkasti koottuja kiekkoja ja hiljaisia naparatkaisuja yli {brandPartnersMinimumCount}+ tuotemerkille yli {countriesAndRegionsMinimumCount}+ maassa."
+  },
+  "hero": {
+    "tagline": "Kiekkokomponentteja ja kumppanuuksia tuotemerkeille, jälleenmyyjille, kiekonrakentajille ja kilpatiimeille"
+  },
+  "partnershipChannels": {
+    "title": "Valitse kumppanuuskanava",
+    "description": "Kolme tapaa tehdä yhteistyötä yrityksesi tai pyöräilyprojektisi tarpeiden mukaan.",
+    "conditionsNote": "Kumppanuuden ehdoista sovitaan projektikohtaisesti. OEM/ODM-tilausten vähimmäismäärät, näytemaksut ja muut projektikustannukset vahvistetaan tarjouksessa.",
+    "contactEyebrow": "Kumppanuustiedustelusi",
+    "contactPanelTitle": "Keskustele kumppanuustarpeistasi",
+    "contactPanelDescription": "Esittele projektisi sähköpostitse tai asiakaspalvelun chatissa ja keskustele soveltuvista kumppanuusehdoista.",
+    "oemOdmDetails": "OEM/ODM-valmiudet ja prosessi",
+    "oemOdm": {
+      "audience": "Polkupyörämerkeille ja tuotekehitystiimeille",
+      "description": "Kehitä omalla tuotemerkilläsi myytäviä vanteita ja räätälöityjä kiekkosarjoja tuotevaatimustesi mukaan.",
+      "features": {
+        "tooling": "Erillisten muottien kehitys ja tuotesuunnittelu",
+        "privateLabelAndWheelsets": "Omalla tuotemerkillä varustetut hiilikuituvanteet ja räätälöidyt kiekkosarjat suurina erinä",
+        "drawingsAndSampleTesting": "Tekniset piirustukset ja näytteiden testaus"
+      },
+      "cta": "Keskustele OEM-minimitilausmääristä ja toimitusajoista",
+      "contactDescription": "Kerro tuotteestasi, räätälöintivaatimuksista ja suunnitellusta tilausmäärästä, niin voimme keskustella OEM/ODM-minimitilauksista, näytteiden testauksesta ja toimitusajoista.",
+      "emailSubject": "OEM/ODM-tiedustelu: minimitilausmäärät ja toimitusajat"
+    },
+    "dealerBuilder": {
+      "audience": "Pyöräliikkeille ja itsenäisille kiekonrakentajille",
+      "description": "Hanki komponentteja liikkeeseesi tai kiekonrakennusyritykseesi tukkukanavamme kautta.",
+      "features": {
+        "mixedOrders": "Pieniä sekatilauksia eri tuotteista",
+        "technicalSupport": "Tuotteiden valintaan ja kiekonrakennukseen perehtynyt tuki",
+        "wholesalePricing": "Tukkuhinnat jälleenmyyjille ja kiekonrakentajille"
+      },
+      "cta": "Keskustele pyöräliikkeiden ja rakentajien tukkumyynnistä",
+      "contactDescription": "Esittele pyöräliikkeesi tai kiekonrakennusyrityksesi, ostotarpeesi ja markkina-alueesi, jotta voimme keskustella tukkuyhteistyöstä, sekatilauksista ja teknisestä tuesta.",
+      "emailSubject": "Jälleenmyyjän / kiekonrakentajan tukkumyyntitiedustelu"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Seuroille sekä ammattilais- ja harrastajapyöräilijöille",
+      "description": "Keskustele sponsoroinnista ja varusteiden testauksesta harjoituksissa, ajossa ja kilpailuissa.",
+      "features": {
+        "clubsAndRiders": "Yhteistyö paikallisten ja kansainvälisten seurojen ja pyöräilijöiden kanssa",
+        "sponsorship": "Sponsorointi- ja varustetukiehdotuksia",
+        "equipmentValidation": "Varusteiden testaus sekä palaute harjoituksista ja kilpailuista"
+      },
+      "cta": "Ehdota joukkue- tai lähettiläskumppanuutta",
+      "contactDescription": "Kerro seurastasi tai pyöräilytaustastasi, suunnitelluista tapahtumista ja varustetarpeista, jotta voimme keskustella sponsorituesta ja varusteiden testauksesta.",
+      "emailSubject": "Kilpajoukkueen / lähettilään kumppanuusehdotus"
+    }
+  },
+  "stats": {
+    "asOf": "Tilanne päivänä",
+    "countries": {
+      "label": "Maat / alueet",
+      "description": "Maat ja alueet, joita olemme palvelleet."
+    },
+    "brandPartners": {
+      "label": "Tuotemerkkikumppanit",
+      "description": "Tuotemerkit, joiden kanssa olemme toteuttaneet OEM/ODM-projekteja."
+    },
+    "productsDelivered": {
+      "label": "Toimitetut tuotteet",
+      "description": "Kiekkokomponenttien kumulatiiviset toimitukset."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Sertifioinnit ja standardit",
+    "description": "Kilpailuhyväksynnät, standarditestit ja soveltuvien tuotteiden vientivaatimusten noudattamisen tuki.",
+    "uci": {
+      "title": "UCI-kilpailuhyväksyntä",
+      "description": "Hyväksytyt kiekkotallit täyttävät Union Cycliste Internationalen vaatimukset niihin soveltuvissa kilpailuissa."
+    },
+    "iso": {
+      "title": "Turvallisuus- ja mittastandardit",
+      "description": "Tuotteet täyttävät polkupyörien ISO 4210 -turvallisuustestit sekä renkaiden ja vanteiden ISO 5775 -mittavaatimukset."
+    },
+    "sgs": {
+      "title": "100 000 syklin rumpuväsymistesti",
+      "description": "Kiekkosarjat ovat läpäisseet SGS:n dynaamisen rumpuväsymistestin yli 100 000 syklillä. Testillä arvioidaan kestävyyttä toistuvassa kuormituksessa."
+    },
+    "exportCompliance": {
+      "title": "Kansainvälisten vientivaatimusten noudattaminen",
+      "description": "Soveltuvilla tuotteilla on TÜV-sertifiointi ja CE-vaatimustenmukaisuusasiakirjat kohdemarkkinoilleen."
+    },
+    "scopeNote": "Sertifioinnit ja testit koskevat tiettyjä tuotemalleja. Tarkista niiden laajuus ja tulokset vastaavista sertifikaateista ja raporteista.",
+    "contactCta": "Kysy sertifikaateista ja testiraporteista"
+  },
+  "confidentiality": "Kunnioitamme kumppaneidemme tuotemerkkejä ja projekteja koskevia salassapitosopimuksia. Kumppanuuslukuihin sisältyy julkisia ja luottamuksellisia yhteistyöhankkeita. Kartalla ja hakemistossa näytetään vain tiedot, joiden julkaisemiseen molemmat osapuolet ovat antaneet luvan.",
+  "whyPartner": {
+    "title": "Näin teemme yhteistyötä",
+    "trust": {
+      "title": "Projektiviestintä",
+      "description": "Keskustele projektisi tuotetiedoista, hinnoista ja aikatauluista."
+    },
+    "technology": {
+      "title": "Tuotekehitys",
+      "description": "Käy läpi vanteiden, napojen ja kiekkokokoonpanojen suunnittelu-, näyte- ja valmistusvaatimukset."
+    },
+    "support": {
+      "title": "Toimitusten koordinointi",
+      "description": "Sovita yhteen kunkin projektin pakkaus, toimitus ja jatkokysymykset."
+    }
+  },
+  "map": {
+    "title": "Aloita kumppanuus Xiamenissa",
+    "description": "Kiekkokomponentteja ja kumppanuuspalveluita tuotemerkeille, pyöräliikkeille ja pyöräilyjoukkueille ympäri maailmaa.",
+    "directoryTitle": "Kumppanit ja yhteyspisteet",
+    "directoryHeading": "Julkinen kumppanihakemisto",
+    "contactEyebrow": "Kumppanuustiedustelut",
+    "contactTitle": "Tehdään seuraava projektisi yhdessä",
+    "contactDescription": "Tuotemerkit, pyöräliikkeet ja pyöräilyjoukkueet voivat keskustella kanssamme tuotteista ja yhteistyömahdollisuuksista.",
+    "contactCta": "Keskustele kumppanuudesta",
+    "locationHeading": "Yhteyspisteet",
+    "xiamenLocation": "Xiamen, Kiina",
+    "contactTeam": "Yhteystiimi",
+    "xiamenContactMarker": "Xiamen · Yhteystiimi",
+    "contactLocationDescription": "Xiamenin tiimimme koordinoi tuotekehitystä, hankintaa ja projektitiedusteluja.",
+    "partnerWebsite": "Siirry kumppanin verkkosivustolle",
+    "svgTitle": "Kumppanien ja Xiamenin yhteystiimin sijaintikartta",
+    "svgDescription": "Yksinkertainen maailmankartta, johon on merkitty yhteystiimin sijainti Xiamenissa Kiinassa.",
+    "svgDescriptionWithPartners": "Maailmankartta, johon on merkitty Xiamenin yhteystiimi ja julkiseen esittelyyn hyväksyneet kumppanit. Valitse kumppani karttamerkistä tai hakemistosta.",
+    "partnerTypes": {
+      "oemOdm": "OEM/ODM-tuotemerkkikumppani",
+      "dealerBuilder": "Pyöräliike / kiekonrakentaja",
+      "teamsAndAmbassadors": "Joukkue / pyöräilylähettiläs"
+    }
+  }
+}

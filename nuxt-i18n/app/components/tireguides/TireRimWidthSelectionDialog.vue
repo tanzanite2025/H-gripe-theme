@@ -152,6 +152,7 @@
 
 <script setup lang="ts">
 import { nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from 'vue'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import { useFocusTrap } from '@vueuse/integrations/useFocusTrap'
 import { useI18n } from '#imports'
 import {
@@ -198,6 +199,9 @@ const formatTireWidthMillimetersAsInches = (widthMm: number): string =>
 const closeTireRimWidthSelectionDialog = (): void => {
   emit('update:modelValue', false)
 }
+
+useVisibleOverlayBackRegistration('tire-rim-width-selection-dialog', () => props.modelValue, closeTireRimWidthSelectionDialog)
+
 const selectTireWidthPresetAndCloseDialog = (preset: TireWidthInputPreset): void => {
   emit('selectTireWidthPreset', preset)
   closeTireRimWidthSelectionDialog()

@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Takuu- ja jälkipalveluehdot",
+  "eyebrow": "Asiakaspalvelu",
+  "title": "Takuu- ja jälkipalveluehdot",
+  "intro": "Tällä sivulla kerrotaan, miten käsittelemme palautuksia, peruutuksia, toimitusongelmia, takuuhakemuksia ja vahinkoja. Tutustu ehtoihin ennen tilaamista ja säilytä tilausnumerosi myöhempää asiointia varten.",
+  "updated": "Voimassa 4. syyskuuta 2026 alkaen. Ehdot eivät rajoita sovellettavan lain mukaisia pakottavia kuluttajanoikeuksia.",
+  "summaryLabel": "Ehdot lyhyesti",
+  "summary": {
+    "returns": {
+      "title": "Palautukset",
+      "description": "Palautusehdot täyttävän varastotuotteen voi palauttaa käyttämättömänä 30 päivän kuluessa toimituksesta."
+    },
+    "warranty": {
+      "title": "Takuu",
+      "description": "Takuuehdot täyttävillä kiekoilla ja vanteilla on 5 vuoden vakiotakuu ostopäivästä lähtien."
+    },
+    "crashReplacement": {
+      "title": "Vaihto onnettomuuden jälkeen",
+      "description": "Tapaturmaisen vaurion jälkeen voi saada vaihtotuotteen 10 %:n alennuksella 3 vuoden kuluessa."
+    },
+    "delivery": {
+      "title": "Toimitusongelmat",
+      "description": "Säilytä pakkaus ja ota meihin yhteyttä 7 päivän kuluessa, jos tuote vaurioituu kuljetuksessa."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Palautukset, hyvitykset ja peruutukset",
+      "stockedTitle": "Varastotuotteet",
+      "stocked": {
+        "0": "Pyydä palautusta 30 päivän kuluessa toimituksesta.",
+        "1": "Tuotteen on oltava käyttämätön ja vahingoittumaton, ja se on palautettava alkuperäispakkauksessa alkuperäisine tarvikkeineen.",
+        "2": "Asiakas maksaa palautuskulut, paitsi jos tuote on viallinen tai väärä.",
+        "3": "Alkuperäisiä toimituskuluja, tulleja ja veroja ei hyvitetä, ellei sovellettava laki sitä edellytä."
+      },
+      "customTitle": "Tilauksesta valmistettavat ja räätälöidyt tuotteet",
+      "custom": {
+        "0": "Pyydä peruutusta ennen tuotannon tai materiaalien leikkaamisen aloittamista.",
+        "1": "Kun tuotanto tai materiaalien leikkaaminen alkaa, suora peruutus ei välttämättä enää onnistu.",
+        "2": "Jos peruutus tuotannon aloittamisen jälkeen hyväksytään, jo varatuista materiaaleista ja työstä voidaan vähentää 15–20 %:n käsittelymaksu."
+      },
+      "refundIntro": "Hyvitys maksetaan alkuperäiselle maksutavalle 5–10 arkipäivän kuluessa hyväksytyn palautuksen vastaanottamisesta ja tarkastamisesta. Ajantasaiset peruutusajat ja palautusohjeet löydät kohdasta ",
+      "refundLink": "Hyvitys- ja peruutusehdot",
+      "refundSuffix": "."
+    },
+    "warranty": {
+      "title": "2. Takuun kattavuus",
+      "bullets": {
+        "0": "Takuu koskee tuotetiedoissa takuun piiriin merkittyjä kiekkoja ja vanteita.",
+        "1": "Vakiotakuu kestää 5 vuotta alkuperäisestä ostopäivästä.",
+        "2": "Jos tuotteelle tarjotaan elinikäistä takuulaajennusta, sen hinta on 100 USD vannetta kohden.",
+        "3": "Takuu kattaa materiaalien ja työn valmistusvirheet.",
+        "4": "Hyväksytty vaihto ei aloita alkuperäistä takuuaikaa uudelleen.",
+        "5": "Takuu koskee alkuperäistä ostajaa ja edellyttää voimassa olevaa ostotositetta.",
+        "6": "Jos mallin valmistus on lopetettu, voimme toimittaa uusimman vastaavan mallin ilman lisämaksua tuotteesta."
+      },
+      "shipping": "Korvaamme kohtuulliset kuljetuskulut 30 päivän kuluessa vastaanottamisesta, kun valmistusvirhettä koskeva hakemus hyväksytään. Sen jälkeen kulut kuuluvat yleensä asiakkaalle, ellei sovellettava laki tai hyväksytty ratkaisu määrää toisin."
+    },
+    "exclusions": {
+      "title": "3. Vakiotakuun rajoitukset",
+      "bullets": {
+        "0": "Valtuuttamattoman teknikon virheellinen kokoonpano, asennus, huolto tai käyttö.",
+        "1": "Yhteensopimattomat osat, tarvikkeet tai renkaat sekä luvattomat muutokset.",
+        "2": "Kaatuminen, isku, väärinkäyttö, lämpövaurio tai julkaistujen ohjeiden vastainen käyttö.",
+        "3": "Pinnoihin, pinnojen nippoihin tai kiekon rakentamiseen liittyvät ongelmat, kun tiimimme ei ole koonnut kiekkoa.",
+        "4": "Normaali kuluminen, kuten laakereiden, tarrojen ja muiden kuluvien pinnoitteiden kuluminen."
+      }
+    },
+    "accidental": {
+      "title": "4. Tapaturmaiset vauriot ja vaihto onnettomuuden jälkeen",
+      "bullets": {
+        "0": "Kaatumisesta, hypystä, putoamisesta, törmäyksestä tai kiveniskusta aiheutuvat tapaturmaiset vauriot käsitellään erillään valmistusvirheistä.",
+        "1": "Ehdot täyttävä alkuperäinen ostaja voi hakea vaihtoa onnettomuuden jälkeen 3 vuoden kuluessa ostosta.",
+        "2": "Hyväksytyssä tapauksessa vaihtotuote tarjotaan 10 %:n alennuksella.",
+        "3": "Asiakas maksaa yleensä toimituskulut, tullit, verot ja muut niihin liittyvät kulut."
+      }
+    },
+    "delivery": {
+      "title": "5. Vaurioituneet, puutteelliset tai kadonneet toimitukset",
+      "bullets": {
+        "0": "Tarkasta pakkaus ennen toimituksen kuittaamista. Kuvaa näkyvät vauriot ja merkitse ne mahdollisuuksien mukaan toimitusasiakirjaan.",
+        "1": "Säilytä lähetyslaatikko, tarrat, rahtikirja ja kaikki pakkausmateriaalit.",
+        "2": "Ota piilevästä kuljetusvauriosta yhteyttä 7 päivän kuluessa vastaanottamisesta.",
+        "3": "Jos lähetys katoaa, ota meihin yhteyttä mahdollisimman pian, jotta voimme hoitaa asian kuljetusliikkeen tai vakuutusyhtiön kanssa."
+      }
+    },
+    "claims": {
+      "title": "6. Hakemuksen tekeminen",
+      "prepare": "Varaa tilausnumero, ostotosite, selkeä kuvaus sekä kuvia tai video ongelmasta.",
+      "warrantyPrefix": "Tee takuu- tai vahingon jälkeinen vaihtohakemus täällä: ",
+      "warrantyLink": "takuu- ja reklamaatiokeskus",
+      "warrantySuffix": ".",
+      "authorization": "Älä lähetä tuotetta takaisin ennen kuin asiakaspalvelumme antaa palautusohjeet tai luvan.",
+      "review": "Tarkistamme aineiston ja vahvistamme seuraavan vaiheen. Se voi olla vian selvittäminen, tarkastus, vaihto, korjaus tai hyväksytty hyvitys.",
+      "contactPrefix": "Yleisissä palautus-, peruutus- tai toimituskysymyksissä käytä ",
+      "contactLink": "yhteydenottosivua",
+      "contactEmailJoiner": " tai lähetä sähköpostia osoitteeseen ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Avaa takuu- ja reklamaatiokeskus",
+    "refundLink": "Lue hyvitys- ja peruutusehdot"
+  }
+}

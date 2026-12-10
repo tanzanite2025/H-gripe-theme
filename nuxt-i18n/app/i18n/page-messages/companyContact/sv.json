@@ -1,0 +1,66 @@
+{
+  "title": "Kontakt",
+  "hero": {
+    "title": "Global",
+    "joiner": " ",
+    "highlight": "anslutning",
+    "description": "Från vår produktionsbas i Xiamen till vårt globala huvudkontor i Hongkong hjälper vi partner världen över med effektivitet och precision."
+  },
+  "serviceEntry": {
+    "eyebrow": "Kontakta oss",
+    "title": "Starta en dialog med vårt team.",
+    "description": "Kontakta oss via e-post eller servicechatten för produktrådgivning, återförsäljarfrågor, OEM/ODM-projekt eller orderhjälp. Chattmeddelanden hanteras i vår vanliga supportinkorg.",
+    "actions": {
+      "email": {
+        "label": "E-post",
+        "unavailable": "E-postsupport"
+      },
+      "chat": {
+        "label": "Rådgivning online",
+        "value": "Öppna servicechatten"
+      }
+    },
+    "panel": {
+      "status": "Supportkanalen är tillgänglig",
+      "title": "Prata med vårt supportteam",
+      "description": "Använd servicechatten för att prata direkt med teamet utan att fylla i ett separat kontaktformulär.",
+      "button": "Öppna servicechatten"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Globalt huvudkontor",
+      "region": "Hongkong",
+      "description": "Strategiskt nav för internationell handel, logistik och kundsupport världen över."
+    },
+    "xiamen": {
+      "title": "Produktions- och utvecklingsbas",
+      "region": "Xiamen, Kina",
+      "description": "Modern anläggning för kolfiberläggning, precisionsformning och noggranna tester."
+    }
+  },
+  "bank": {
+    "title": "Uppgifter för banköverföring (B2B/grossist)",
+    "description": "För grossistpartner och OEM/ODM-kunder.",
+    "secureInfo": "Säker information",
+    "beneficiaryName": "Mottagarens namn",
+    "bankName": "Bankens namn",
+    "accountDetails": "Konto- och SWIFT-uppgifter",
+    "accountDetailsIntro": "Av säkerhetsskäl lämnas fullständiga uppgifter för banköverföring (kontonummer och SWIFT) endast på din officiella ",
+    "proformaInvoice": "proformafaktura",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "SÄKERHETSMEDDELANDE",
+    "securityNoticeBefore": "Vi kommer ",
+    "securityNoticeNever": "ALDRIG",
+    "securityNoticeAfter": " att ändra vårt bankkonto via ett e-postmeddelande. Om du får ett e-postmeddelande om att våra bankuppgifter har ändrats ska du kontakta oss omedelbart via telefon eller WhatsApp för att bekräfta uppgifterna innan du betalar."
+  },
+  "locationMap": {
+    "title": "Vår plats",
+    "getDirections": "Hämta vägbeskrivning",
+    "openGoogle": "Öppna i Google Maps",
+    "openApple": "Öppna i Apple Kartor",
+    "loadMap": "Läs in interaktiv karta",
+    "previewAlt": "Kartförhandsvisning",
+    "iframeTitle": "Google-karta"
+  }
+}

@@ -9,6 +9,40 @@ import (
 	"github.com/stretchr/testify/require"
 )
 
+func TestDedicatedProductCategoryBindingDistinguishesRequiredAndExclusiveCategories(t *testing.T) {
+	db, productService := newTestProductService(t)
+	catalogRoot := seedProductCategoryForProductServiceTest(t, db, "Catalog root", "catalog-root", nil)
+
+	for _, entry := range []struct {
+		productType           string
+		categorySlug          string
+		allowsOrdinaryProduct bool
+	}{
+		{product.ProductTypeCarbonRim, "carbon-rim", false},
+		{product.ProductTypeCarbonSpoke, "carbon-spokes", true},
+		{product.ProductTypeWheelset, "wheelset", false},
+		{product.ProductTypeHub, "hub", false},
+		{product.ProductTypeBicycleTire, "tire", true},
+		{product.ProductTypeSpoke, "spokes", false},
+		{product.ProductTypeSpokeNipple, "spoke-nipples", true},
+	} {
+		t.Run(entry.categorySlug, func(t *testing.T) {
+			category := seedProductCategoryForProductServiceTest(t, db, entry.categorySlug, entry.categorySlug, &catalogRoot.ID)
+			require.NoError(t, productService.validateAdminProductCategoryBinding(entry.productType, &category.ID, nil))
+			require.ErrorIs(t, productService.validateAdminProductCategoryBinding(entry.productType, &catalogRoot.ID, nil), ErrProductCategoryInvalid)
+			err := productService.validateAdminProductCategoryBinding("", &category.ID, nil)
+			if entry.allowsOrdinaryProduct {
+				require.NoError(t, err)
+			} else {
+				require.ErrorIs(t, err, ErrProductCategoryInvalid)
+			}
+			if entry.productType == product.ProductTypeWheelset {
+				require.NoError(t, productService.validateAdminProductCategoryBinding("", &category.ID, &category.ID))
+			}
+		})
+	}
+}
+
 func TestProductServiceAdminProductCategoryBindingCanBeCleared(t *testing.T) {
 	db, productService := newTestProductService(t)
 	require.NoError(t, db.AutoMigrate(&product.ProductCategory{}))

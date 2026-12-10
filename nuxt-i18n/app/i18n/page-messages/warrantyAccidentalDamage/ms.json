@@ -1,0 +1,37 @@
+{
+  "title": "Kerosakan Akibat Kemalangan",
+  "sections": {
+    "scope": {
+      "title": "Skop",
+      "body": "Polisi ini meliputi kemalangan atau kerosakan akibat penyalahgunaan, seperti lompatan atau jatuh, perlanggaran atau hentaman batu."
+    },
+    "productGroup": {
+      "title": "Kumpulan produk",
+      "body": "Terpakai kepada semua roda dan rim yang memenuhi syarat. Gunakan penapis produk pada laman web kami untuk mengenal pasti siri set roda anda."
+    },
+    "coverage": {
+      "title": "Perlindungan",
+      "items": {
+        "0": "Penggantian akibat kemalangan tersedia dalam tempoh tiga tahun dari tarikh pembelian.",
+        "1": "Produk gantian ditawarkan dengan diskaun 10%."
+      }
+    },
+    "conditions": {
+      "title": "Syarat",
+      "items": {
+        "0": "Polisi standard penggantian akibat kemalangan tidak boleh dipindah milik dan hanya terpakai kepada pembeli asal.",
+        "1": "Masalah produk gantian mesti dilaporkan dalam masa 7 hari selepas penerimaan. Jika tidak, kes akan dianggap selesai.",
+        "2": "Kos penghantaran, duti, cukai dan kos berkaitan ditanggung oleh pelanggan."
+      },
+      "note": "Tempoh waranti dikira dari tarikh pembelian asal. Penggantian rim tidak memulakan semula tempoh waranti."
+    },
+    "claimProcess": {
+      "title": "Proses tuntutan",
+      "items": {
+        "0": "Selepas tuntutan dihantar, pasukan selepas jualan kami akan menghubungi anda dalam masa 24 jam untuk mengesahkan butiran.",
+        "1": "Dalam kebanyakan kes, anda tidak perlu memulangkan peralatan yang rosak untuk menerima penggantian."
+      },
+      "submitClaim": "Hantar tuntutan"
+    }
+  }
+}

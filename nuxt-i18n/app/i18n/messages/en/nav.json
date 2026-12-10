@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Tire and frame clearance",
+    "schwalbeCircumference": "Schwalbe tire circumference",
+    "tubeless": "Tubeless tires & installation",
+    "overview": "Buying overview",
+    "safetyInstructions": "Safety instructions",
+    "sampleAssembly": "Wheel building & custom builds",
+    "appearanceLogo": "Appearance & logos"
+  }
 }

@@ -2,9 +2,9 @@
   <Dialog :open="open" @update:open="requestHubProductEditorOpenChange">
     <DialogContent
       size="full"
+      mobile-height="available"
       data-hub-product-editor-dialog
-      class="!flex h-[94dvh] max-h-[calc(100dvh-1rem)] !w-[95dvw] !max-w-[95dvw] flex-col gap-0 overflow-hidden p-0"
-      style="overflow: hidden;"
+      class="admin-product-editor-dialog flex h-[94dvh] max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 data-[size=full]:w-[95dvw]"
       @open-auto-focus="handleHubEditorOpenAutoFocus"
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
@@ -12,6 +12,8 @@
           <DialogTitle>{{ mode === 'create' ? '新建花鼓商品' : '编辑花鼓商品' }}</DialogTitle>
           <DialogDescription>商品填写系列资料；每个 SKU 独立选择前花鼓、后花鼓或套装，并填写对应规格。</DialogDescription>
         </DialogHeader>
+
+        <ProductEditorSectionNavigation :sections="hubEditorSections" :scroll-container="scrollContainer" />
 
         <div
           ref="scrollContainer"
@@ -23,7 +25,7 @@
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
 
-          <AdminFormSection id="hub-basic-information" title="商品资料" description="填写花鼓商品信息和销售分类。">
+          <AdminFormSection id="hub-basic-information" tabindex="-1" title="商品资料" description="填写花鼓商品信息和销售分类。">
             <div class="grid gap-4 md:grid-cols-3">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
@@ -61,6 +63,8 @@
           </AdminFormSection>
 
           <ProductCustomsSection
+            id="hub-customs-information"
+            tabindex="-1"
             :form="form"
             :errors="errors"
             :customs-classifications="customsClassifications"
@@ -77,12 +81,13 @@
           />
 
           <HubDedicatedProductSpecificationFields
+            tabindex="-1"
             :specification="form.hub_specification!"
             :locked="Boolean(form.parent_id)"
             :error="errors.hub_specification"
           />
 
-          <AdminFormSection id="hub-sales-variants" title="销售 SKU" description="每行对应真实库存、价格和机械接口一致的可售配置。">
+          <AdminFormSection id="hub-sales-variants" tabindex="-1" title="销售 SKU" description="每行对应真实库存、价格和机械接口一致的可售配置。">
             <div class="min-w-0 overflow-x-auto rounded-md border">
               <ProductVariantEditor
                 :variants="form.variants"
@@ -116,6 +121,7 @@
 
           <ProductMediaSection
             id="hub-media-section"
+            tabindex="-1"
             :media-items="form.media"
             :variants="form.variants"
             :uploading="uploadingMedia"
@@ -154,6 +160,7 @@
 import { nextTick, ref, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
+import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import HubDedicatedProductSpecificationFields from '@/components/admin/product/HubDedicatedProductSpecificationFields.vue'
 import ProductCustomsSection from '@/components/admin/product/ProductCustomsSection.vue'
@@ -201,6 +208,14 @@ interface LanguageOption {
   value: string
   label: string
 }
+
+const hubEditorSections = [
+  { id: 'hub-basic-information', label: '商品资料' },
+  { id: 'hub-customs-information', label: '清关与编号' },
+  { id: 'hub-product-specification', label: '花鼓规格' },
+  { id: 'hub-sales-variants', label: '销售 SKU' },
+  { id: 'hub-media-section', label: '媒体与发布' },
+]
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -291,14 +306,3 @@ const requestHubProductEditorOpenChange = (open: boolean): void => {
 
 
 </script>
-
-<style scoped>
-:global([data-hub-product-editor-dialog]) {
-  display: flex !important;
-  overflow: hidden !important;
-}
-
-:global([data-hub-product-editor-dialog] > form) {
-  min-height: 0;
-}
-</style>

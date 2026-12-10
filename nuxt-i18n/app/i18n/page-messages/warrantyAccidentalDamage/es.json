@@ -1,0 +1,37 @@
+{
+  "title": "Daños accidentales",
+  "sections": {
+    "scope": {
+      "title": "Alcance",
+      "body": "Esta política cubre accidentes o daños por uso indebido, como saltos o caídas, colisiones o impactos contra rocas."
+    },
+    "productGroup": {
+      "title": "Grupo de productos",
+      "body": "Se aplica a todas las ruedas y llantas aptas. Puedes usar el filtro de productos de nuestro sitio para identificar la serie a la que pertenece tu juego de ruedas."
+    },
+    "coverage": {
+      "title": "Cobertura",
+      "items": {
+        "0": "La sustitución por accidente está disponible durante los tres años posteriores a la fecha de compra.",
+        "1": "Los productos de sustitución se ofrecen con un 10 % de descuento."
+      }
+    },
+    "conditions": {
+      "title": "Condiciones",
+      "items": {
+        "0": "La política estándar de sustitución por accidente no es transferible y solo se aplica al comprador original.",
+        "1": "Si surge algún problema con el producto de sustitución, debes presentar la reclamación en los 7 días siguientes a su recepción. De lo contrario, el caso se considerará resuelto.",
+        "2": "Ten en cuenta que el cliente debe pagar los gastos de envío, aranceles, impuestos y costes relacionados."
+      },
+      "note": "La garantía se calcula desde la fecha de compra original. La sustitución de una llanta no reinicia el periodo de garantía."
+    },
+    "claimProcess": {
+      "title": "Proceso de reclamación",
+      "items": {
+        "0": "Una vez presentada la solicitud, nuestro equipo de posventa se pondrá en contacto contigo en un plazo de 24 horas para verificar los datos.",
+        "1": "En la mayoría de los casos, no tendrás que devolver el equipo dañado para recibir un producto de sustitución."
+      },
+      "submitClaim": "Presentar una reclamación"
+    }
+  }
+}

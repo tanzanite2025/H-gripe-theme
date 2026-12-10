@@ -4,8 +4,8 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5'
 import localeManifest from '../app/i18n/locales.manifest.ts'
 import { wheelsetBuyerTabs } from '../app/utils/pageSubNavigationData.ts'
 
-const storefrontOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_SSR_ORIGIN || 'http://127.0.0.1:10240'
-const backendOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_BACKEND_ORIGIN || 'http://127.0.0.1:10241'
+const storefrontOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_SSR_ORIGIN || 'http://127.0.0.1:20240'
+const backendOrigin = process.env.SHOP_AND_WHEELSET_GUIDE_BACKEND_ORIGIN || 'http://127.0.0.1:20241'
 type ServerRenderedNode = DefaultTreeAdapterMap['node']
 type ServerRenderedElement = DefaultTreeAdapterMap['element']
 
@@ -31,10 +31,10 @@ interface WheelsetGuidePageMessages {
     description: string
     sections: Record<string, { description: string }>
   }
-  tabs: Record<string, { label: string }>
 }
 
 interface BackendProductCategory {
+  slug: string
   name: string
   route_path: string
 }
@@ -46,25 +46,26 @@ for (const locale of ['en', 'zh_cn', 'fr']) {
   const guideMessages: WheelsetGuidePageMessages = JSON.parse(await readFile(
     new URL(`../app/i18n/page-messages/guidesWheelsetBuyers/${pageContentLocale}.json`, import.meta.url), 'utf8',
   ))
-  const guideNavigationMessages: { tabs?: Record<string, { label?: string }> } = JSON.parse(await readFile(
-    new URL(`../app/i18n/page-messages/guidesWheelsetBuyers/${locale}.json`, import.meta.url), 'utf8',
+  const guideNavigationMessages: { nav: { guideTabs: Record<string, string> } } = JSON.parse(await readFile(
+    new URL(`../app/i18n/locales/${locale}.json`, import.meta.url), 'utf8',
   ))
   const overviewMessages: { title: string } = JSON.parse(await readFile(
     new URL(`../app/i18n/page-messages/guidesWheelsetBuyersOverview/${pageContentLocale}.json`, import.meta.url), 'utf8',
   ))
   const shopMessages: { heading: string; title: string; description: string } = JSON.parse(await readFile(
-    new URL(`../app/i18n/page-messages/shopRootCollectionPageSeo/${pageContentLocale}.json`, import.meta.url), 'utf8',
+    new URL(`../app/i18n/page-messages/shopRootCollectionPageSeo/${locale}.json`, import.meta.url), 'utf8',
   ))
   const categoryResponse = await fetch(new URL('/api/v1/products/categories', backendOrigin), {
     headers: { 'Accept-Language': locale },
   })
   assert.equal(categoryResponse.status, 200)
   const categoryPayload = await categoryResponse.json() as { data: { flat: BackendProductCategory[] } }
-  const checkedCategoryRoutes = ['/shop/wheelset', '/shop/wheel-components', '/shop/wheel-components/tire']
-  const checkedCategories = checkedCategoryRoutes.map(routePath => {
-    const category = categoryPayload.data.flat.find(category => category.route_path === `${localePrefix}${routePath}`)
-    assert.ok(category, `Missing backend category fixture: ${routePath}`)
-    return { path: routePath, name: category.name }
+  const checkedCategorySlugs = ['wheelset', 'wheel-components', 'tire']
+  const checkedCategories = checkedCategorySlugs.map(slug => {
+    const category = categoryPayload.data.flat.find(category => category.slug === slug)
+    assert.ok(category, `Missing backend category fixture: ${slug}`)
+    assert.ok(category.route_path.startsWith(`${localePrefix}/shop/`), `Missing localized shop route for ${slug}: ${category.route_path}`)
+    return { path: category.route_path.slice(localePrefix.length), name: category.name }
   })
 
   const routeCases = [
@@ -77,9 +78,11 @@ for (const locale of ['en', 'zh_cn', 'fr']) {
       title: guideMessages.title, description: guideMessages.seo.description,
     },
     ...wheelsetBuyerTabs.map(tab => {
-      const tabMessageKey = tab.labelKey.split('.').at(-2)!
+      const tabMessageKey = tab.labelKey.split('.').at(-1)!
+      const tabLabel = guideNavigationMessages.nav.guideTabs[tabMessageKey]
+      assert.ok(tabLabel, `Missing ${locale} guide navigation label: ${tab.labelKey}`)
       const heading = tab.id === 'overview' ? overviewMessages.title
-        : guideNavigationMessages.tabs?.[tabMessageKey]?.label || guideMessages.tabs[tabMessageKey]!.label
+        : tabLabel
       return {
         path: `/guides/wheelset-buyers/${tab.id}`, heading,
         title: `${heading} | ${guideMessages.title}`,

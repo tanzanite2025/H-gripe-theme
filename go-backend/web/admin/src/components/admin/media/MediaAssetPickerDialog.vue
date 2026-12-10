@@ -1,14 +1,14 @@
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent size="xl" class="gap-0 p-0" @open-auto-focus.prevent>
+    <DialogContent size="xl" mobile-height="available" class="grid-rows-[auto_minmax(0,1fr)] gap-0 p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
         <DialogTitle>选择媒体库{{ dialogMediaTypeLabel }}</DialogTitle>
         <DialogDescription>选择启用且可公开复用的{{ dialogMediaTypeLabel }}素材；会话附件请在对应会话中查看。</DialogDescription>
       </DialogHeader>
 
-      <div class="flex min-h-[30rem] max-h-[74dvh] min-w-0 flex-col overflow-hidden">
+      <div class="flex min-h-0 min-w-0 flex-col overflow-y-auto sm:min-h-[min(30rem,50dvh)] sm:max-h-[74dvh]">
         <div class="flex shrink-0 flex-wrap items-center gap-3 border-b px-4 py-3">
-          <div class="relative min-w-[16rem] flex-1">
+          <div class="relative min-w-0 flex-[1_1_10rem]">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input v-model="filters.search" class="pl-8" placeholder="搜索文件名、ALT、说明或 URL" @keyup.enter="reload" />
           </div>
@@ -31,7 +31,7 @@
           <ImageOff v-else class="size-8 opacity-50" />
           <span class="text-[14px] font-bold">暂无可选{{ dialogMediaTypeLabel }}</span>
         </div>
-        <div v-else class="grid min-h-0 flex-1 auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 md:grid-cols-3 xl:grid-cols-5">
+        <div v-else class="grid min-h-28 flex-1 auto-rows-min grid-cols-2 gap-3 overflow-y-auto p-4 md:grid-cols-3 xl:grid-cols-5">
           <button
             v-for="asset in assets"
             :key="asset.id"

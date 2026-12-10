@@ -1,0 +1,66 @@
+{
+  "title": "Terma Perkhidmatan",
+  "pageIntro": "Baca terma ini bersama-sama dengan Dasar Bayaran Balik dan Pembatalan serta Dasar Waranti dan Sokongan Selepas Jualan sebelum menggunakan laman web atau membuat pembelian.",
+  "sections": {
+    "agreement": {
+      "title": "1. Persetujuan terhadap Terma",
+      "body": "Dengan mengakses atau menggunakan laman web ini, anda bersetuju untuk terikat dengan Terma Perkhidmatan ini dan semua undang-undang serta peraturan yang berkenaan. Jika anda tidak bersetuju, sila jangan gunakan laman ini."
+    },
+    "license": {
+      "title": "2. Lesen Penggunaan",
+      "body": "Anda dibenarkan melihat bahan di laman web ini buat sementara waktu untuk kegunaan peribadi dan bukan komersial. Lesen ini tidak membenarkan bahan diubah suai, disalin atau kejuruteraan songsang dilakukan terhadapnya.",
+      "restrictions": {
+        "0": "Menggunakan bahan untuk tujuan komersial",
+        "1": "Membuang notis hak cipta atau pemilikan",
+        "2": "Memindahkan bahan kepada orang lain"
+      }
+    },
+    "products": {
+      "title": "3. Produk dan Harga",
+      "body": "Produk tertakluk pada ketersediaan dan harga boleh berubah. Kami boleh membetulkan kesilapan serta menolak atau membatalkan pesanan jika harga atau penerangan tidak tepat."
+    },
+    "orders": {
+      "title": "4. Pesanan dan Pembayaran",
+      "body": "Pesanan mesti dibayar sepenuhnya sebelum diproses. Kami menerima kaedah pembayaran utama yang dipaparkan semasa pembayaran. Semua pesanan tertakluk pada penerimaan dan ketersediaan. Produk yang dibuat mengikut pesanan boleh dibeli walaupun tiada stok produk siap kerana pengeluaran bermula selepas pembayaran disahkan."
+    },
+    "shipping": {
+      "title": "5. Penghantaran dan Penyerahan",
+      "body": "Tempoh penghantaran berbeza mengikut lokasi dan kaedah. Bagi produk yang dibuat mengikut pesanan, tempoh pengeluaran ditambah pada tempoh penghantaran dan anggaran jangka masa ketibaan disahkan bersama pesanan. Anggaran penghantaran bukan jaminan. Pesanan berjumlah 750 USD atau lebih memerlukan tandatangan secara langsung semasa penghantaran diterima. Risiko kehilangan berpindah apabila bungkusan diserahkan kepada pengangkut."
+    },
+    "returns": {
+      "title": "6. Pemulangan dan Bayaran Balik",
+      "prefix": "Pemulangan, pembatalan, bayaran balik, penghantaran yang rosak atau hilang dan pertukaran tertakluk pada ",
+      "link": "Dasar Bayaran Balik dan Pembatalan",
+      "suffix": " yang berkuat kuasa. Terma khusus produk yang dipaparkan pada halaman produk atau semasa pembayaran juga boleh terpakai. Semak dasar sebelum membuat pesanan. Dasar tersebut menetapkan syarat kelayakan, tempoh, fi, tanggungjawab kos penghantaran dan tempoh pemprosesan bayaran balik."
+    },
+    "warranty": {
+      "title": "7. Waranti",
+      "prefix": "Perlindungan waranti untuk produk yang layak diterangkan dalam ",
+      "link": "Dasar Waranti dan Sokongan Selepas Jualan",
+      "suffix": " yang berkuat kuasa. Perlindungan berbeza mengikut produk dan tidak meliputi penyalahgunaan, pengubahsuaian tanpa kebenaran, kemalangan atau haus dan lusuh biasa, melainkan dasar yang berkenaan menyatakan sebaliknya."
+    },
+    "liability": {
+      "title": "8. Had Liabiliti",
+      "body": "Setakat yang dibenarkan oleh undang-undang yang berkenaan, kami tidak bertanggungjawab atas kerugian tidak langsung atau berbangkit akibat penggunaan laman atau produk. Tiada apa-apa dalam terma ini mengehadkan hak atau remedi yang tidak boleh dikecualikan di sisi undang-undang. Jika undang-undang membenarkan had liabiliti, jumlah liabiliti kami dihadkan kepada amaun yang dibayar untuk produk berkenaan."
+    },
+    "intellectualProperty": {
+      "title": "9. Harta Intelek",
+      "body": "Kandungan laman dimiliki oleh kami atau pembekal kami dan dilindungi oleh undang-undang hak cipta dan tanda dagangan."
+    },
+    "governingLaw": {
+      "title": "10. Undang-undang yang Berkenaan",
+      "body": "Terma ini ditadbir oleh undang-undang yang berkenaan tanpa mengambil kira prinsip konflik undang-undang. Pertikaian diselesaikan di mahkamah yang mempunyai bidang kuasa."
+    },
+    "changes": {
+      "title": "11. Perubahan pada Terma",
+      "body": "Kami boleh mengubah terma ini pada bila-bila masa. Jika anda terus menggunakan laman selepas perubahan dibuat, anda dianggap menerima terma yang telah dikemas kini."
+    },
+    "contact": {
+      "title": "12. Hubungi Kami",
+      "prefix": "Jika anda mempunyai soalan tentang terma ini, hubungi pasukan sokongan kami melalui ",
+      "link": "halaman hubungan",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Kemas kini terakhir: 4 September 2026"
+}

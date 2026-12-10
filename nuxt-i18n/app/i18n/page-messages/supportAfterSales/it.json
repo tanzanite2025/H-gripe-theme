@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Condizioni di garanzia e assistenza post-vendita",
+  "eyebrow": "Assistenza clienti",
+  "title": "Condizioni di garanzia e assistenza post-vendita",
+  "intro": "Qui spieghiamo come gestiamo resi, annullamenti, problemi di consegna, richieste di garanzia e danni accidentali. Leggi queste condizioni prima di ordinare e conserva il numero d’ordine per eventuali richieste di assistenza.",
+  "updated": "In vigore dal 4 settembre 2026. Queste condizioni non limitano i diritti inderogabili dei consumatori previsti dalla legge applicabile.",
+  "summaryLabel": "Riepilogo delle condizioni",
+  "summary": {
+    "returns": {
+      "title": "Resi",
+      "description": "Gli articoli disponibili a magazzino che soddisfano i requisiti possono essere restituiti inutilizzati entro 30 giorni dalla consegna."
+    },
+    "warranty": {
+      "title": "Garanzia",
+      "description": "Le ruote e i cerchi idonei hanno una garanzia standard di 5 anni dalla data d’acquisto."
+    },
+    "crashReplacement": {
+      "title": "Sostituzione in caso di incidente",
+      "description": "In caso di danno accidentale potrebbe essere possibile ottenere una sostituzione entro 3 anni con uno sconto del 10%."
+    },
+    "delivery": {
+      "title": "Problemi di consegna",
+      "description": "In caso di danni durante il trasporto, conserva l’imballaggio e contattaci entro 7 giorni."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Resi, rimborsi e annullamenti",
+      "stockedTitle": "Articoli disponibili a magazzino",
+      "stocked": {
+        "0": "Richiedi il reso entro 30 giorni dalla consegna.",
+        "1": "Gli articoli devono essere inutilizzati, integri e restituiti con l’imballaggio e gli accessori originali.",
+        "2": "Le spese di spedizione del reso sono a carico del cliente, salvo per articoli difettosi o errati.",
+        "3": "Le spese di spedizione originali, i dazi e le imposte non sono rimborsabili, salvo quanto previsto dalla legge applicabile."
+      },
+      "customTitle": "Articoli realizzati su ordinazione o personalizzati",
+      "custom": {
+        "0": "Richiedi l’annullamento prima che inizino la produzione o il taglio dei materiali.",
+        "1": "Una volta iniziata la produzione o il taglio dei materiali, potrebbe non essere più possibile annullare direttamente l’ordine.",
+        "2": "Se l’annullamento dopo l’inizio della produzione viene approvato, può essere detratto un costo di personalizzazione dal 15% al 20% per materiali e manodopera già impegnati."
+      },
+      "refundIntro": "Il rimborso viene emesso sul metodo di pagamento originale entro 5–10 giorni lavorativi dalla ricezione e dall’ispezione del reso approvato. Consulta la ",
+      "refundLink": "politica di rimborso e annullamento",
+      "refundSuffix": " per le scadenze di annullamento e la procedura di reso in vigore."
+    },
+    "warranty": {
+      "title": "2. Copertura della garanzia",
+      "bullets": {
+        "0": "La garanzia si applica alle ruote e ai cerchi indicati come idonei nella scheda prodotto.",
+        "1": "La garanzia standard dura 5 anni dalla data di acquisto originale.",
+        "2": "Se prevista per il prodotto, l’estensione alla garanzia a vita costa 100 USD per cerchio.",
+        "3": "La garanzia copre i difetti di fabbricazione relativi a materiali e lavorazione.",
+        "4": "Una sostituzione approvata non fa ripartire il periodo di garanzia originale.",
+        "5": "La garanzia si applica all’acquirente originale e richiede una prova d’acquisto valida.",
+        "6": "Se un modello è fuori produzione, possiamo fornire il modello equivalente più recente senza costi aggiuntivi per il prodotto."
+      },
+      "shipping": "Entro 30 giorni dalla ricezione copriamo le spese di spedizione ragionevoli per una richiesta approvata per difetto di fabbricazione. Oltre tale termine, le spese sono normalmente a carico del cliente, salvo diversa previsione di legge o della soluzione approvata."
+    },
+    "exclusions": {
+      "title": "3. Esclusioni dalla garanzia standard",
+      "bullets": {
+        "0": "Montaggio, installazione, manutenzione o utilizzo impropri da parte di un tecnico non autorizzato.",
+        "1": "Componenti, accessori o pneumatici incompatibili o modifiche non autorizzate.",
+        "2": "Caduta, impatto, uso improprio, danni da calore o uso al di fuori delle linee guida pubblicate.",
+        "3": "Problemi a raggi, nippli o montaggio della ruota quando questa non è stata assemblata dal nostro team.",
+        "4": "Normale usura, inclusi cuscinetti, adesivi e altre finiture soggette a consumo."
+      }
+    },
+    "accidental": {
+      "title": "4. Danni accidentali e sostituzione in caso di incidente",
+      "bullets": {
+        "0": "I danni accidentali causati da incidenti, salti, cadute, collisioni o urti con pietre sono gestiti separatamente dai difetti di fabbricazione.",
+        "1": "Gli acquirenti originali idonei possono richiedere una sostituzione in caso di incidente entro 3 anni dall’acquisto.",
+        "2": "Se la richiesta è approvata, il ricambio è offerto con uno sconto del 10%.",
+        "3": "Spedizione, dazi, imposte e costi correlati sono normalmente a carico del cliente."
+      }
+    },
+    "delivery": {
+      "title": "5. Consegne danneggiate, incomplete o smarrite",
+      "bullets": {
+        "0": "Ispeziona il pacco prima di firmare la consegna. Fotografa i danni visibili e, se possibile, annotali sul documento di consegna.",
+        "1": "Conserva il cartone di spedizione, le etichette, la lettera di vettura e tutti i materiali di imballaggio.",
+        "2": "Per danni da trasporto non visibili alla consegna, contattaci entro 7 giorni dalla ricezione.",
+        "3": "In caso di spedizione smarrita, contattaci il prima possibile per permetterci di gestire la pratica con il corriere o l’assicurazione."
+      }
+    },
+    "claims": {
+      "title": "6. Come presentare una richiesta",
+      "prepare": "Prepara il numero d’ordine, la prova d’acquisto, una descrizione chiara e foto o video del problema.",
+      "warrantyPrefix": "Usa il ",
+      "warrantyLink": "Centro garanzia e reclami",
+      "warrantySuffix": " per una richiesta di garanzia o di sostituzione in caso di incidente.",
+      "authorization": "Non restituire il prodotto senza le istruzioni di reso o l’autorizzazione del nostro servizio clienti.",
+      "review": "Esamineremo la documentazione e confermeremo il passo successivo, che può prevedere diagnosi, ispezione, sostituzione, riparazione o un rimborso approvato.",
+      "contactPrefix": "Per domande generali su resi, annullamenti o consegne, usa la nostra ",
+      "contactLink": "pagina dei contatti",
+      "contactEmailJoiner": " o scrivi a ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Apri il Centro garanzia e reclami",
+    "refundLink": "Leggi la politica di rimborso e annullamento"
+  }
+}

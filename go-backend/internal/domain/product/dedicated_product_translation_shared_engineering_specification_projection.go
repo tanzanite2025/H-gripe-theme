@@ -20,7 +20,26 @@ func (p *Product) AfterFind(tx *gorm.DB) error {
 		if err := hydrateTranslatedSpokesProductSpecificationFromRootProduct(tx, p); err != nil {
 			return err
 		}
+	case ProductTypeCarbonSpoke:
+		var source Product
+		if err := tx.Session(&gorm.Session{NewDB: true}).Select("carbon_spoke_specification").Where("id = ? AND product_type = ?", *p.ParentID, ProductTypeCarbonSpoke).First(&source).Error; err != nil {
+			return err
+		}
+		p.CarbonSpokeSpecification = source.CarbonSpokeSpecification
+	case ProductTypeSpokeNipple:
+		if err := hydrateTranslatedSpokeNippleProductSpecificationFromRootProduct(tx, p); err != nil {
+			return err
+		}
 	}
+	return nil
+}
+
+func hydrateTranslatedSpokeNippleProductSpecificationFromRootProduct(tx *gorm.DB, translatedProduct *Product) error {
+	var source Product
+	if err := tx.Session(&gorm.Session{NewDB: true}).Select("spoke_nipple_specification").Where("id = ? AND product_type = ?", *translatedProduct.ParentID, ProductTypeSpokeNipple).First(&source).Error; err != nil {
+		return err
+	}
+	translatedProduct.SpokeNippleSpecification = source.SpokeNippleSpecification
 	return nil
 }
 

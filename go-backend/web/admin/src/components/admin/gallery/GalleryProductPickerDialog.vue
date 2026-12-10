@@ -1,14 +1,14 @@
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent size="lg" class="gap-0 p-0" @open-auto-focus.prevent>
+    <DialogContent size="lg" mobile-height="available" class="grid-rows-[auto_minmax(0,1fr)] gap-0 p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
         <DialogTitle>选择关联产品</DialogTitle>
         <DialogDescription>从商品库选择，这里只保存产品 ID，前台链接由产品 Slug 生成。</DialogDescription>
       </DialogHeader>
 
-      <div class="flex min-h-[28rem] max-h-[74dvh] min-w-0 flex-col overflow-hidden">
+      <div class="flex min-h-0 min-w-0 flex-col overflow-y-auto sm:min-h-[min(28rem,50dvh)] sm:max-h-[74dvh]">
         <div class="flex shrink-0 flex-wrap items-center gap-3 border-b px-4 py-3">
-          <div class="relative min-w-[16rem] flex-1">
+          <div class="relative min-w-0 flex-[1_1_10rem]">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input v-model="search" class="pl-8" placeholder="搜索商品名称、SKU 或 Slug" @keyup.enter="reload" />
           </div>
@@ -24,7 +24,7 @@
         <div v-else-if="products.length === 0" class="flex min-h-0 flex-1 items-center justify-center text-[14px] font-bold text-muted-foreground">
           暂无可选商品
         </div>
-        <div v-else class="min-h-0 flex-1 overflow-y-auto p-4">
+        <div v-else class="min-h-28 flex-1 overflow-y-auto p-4">
           <div class="grid gap-2">
             <button
               v-for="product in products"

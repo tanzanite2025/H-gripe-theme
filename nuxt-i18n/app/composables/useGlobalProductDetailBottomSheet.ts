@@ -42,7 +42,7 @@ export const useGlobalProductDetailBottomSheet = () => {
       thumbnail: reference.thumbnail || '',
     }
     isGlobalProductDetailBottomSheetOpen.value = true
-    overlayBackStack.open('product-detail-sheet', closeGlobalProductDetailBottomSheetState)
+    overlayBackStack.open('product-detail-sheet', closeGlobalProductDetailBottomSheetState, { mode: 'push' })
   }
 
   const closeGlobalProductDetailBottomSheet = () => {

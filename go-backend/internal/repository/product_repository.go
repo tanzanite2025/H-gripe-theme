@@ -251,6 +251,27 @@ func (r *ProductRepository) FindByIDContext(ctx context.Context, id uint) (*prod
 	return &p, nil
 }
 
+func (r *ProductRepository) FindActivePrimaryProductImage(ctx context.Context, productID uint) (*product.ProductMedia, error) {
+	if r == nil || r.db == nil || productID == 0 {
+		return nil, gorm.ErrInvalidData
+	}
+
+	var image product.ProductMedia
+	err := r.db.WithContext(ctx).
+		Model(&product.ProductMedia{}).
+		Joins("JOIN products ON products.id = product_media.product_id AND products.deleted_at IS NULL").
+		Where("product_media.product_id = ?", productID).
+		Where("products.status = ?", "active").
+		Where("product_media.media_type = ? AND product_media.is_primary = ? AND product_media.is_visible = ?", "image", true, true).
+		Where("TRIM(product_media.url) <> ''").
+		Order("product_media.sort_order ASC, product_media.id ASC").
+		First(&image).Error
+	if err != nil {
+		return nil, err
+	}
+	return &image, nil
+}
+
 // ReplaceSkuShippingTemplateBindings replaces SKU billing selections atomically. The order supplied by the
 // caller is persisted as priority so Checkout can keep stable alternatives.
 func (r *ProductRepository) ReplaceSkuShippingTemplateBindings(productID uint, variantID uint, templateIDs []uint) error {
@@ -673,6 +694,12 @@ func (r *ProductRepository) Update(p *product.Product) error {
 		if err := synchronizeTranslatedSpokesProductSpecificationsInTransaction(tx, p); err != nil {
 			return err
 		}
+		if err := synchronizeTranslatedSpokeNippleProductSpecificationsInTransaction(tx, p); err != nil {
+			return err
+		}
+		if err := synchronizeTranslatedCarbonSpokeProductSpecificationsInTransaction(tx, p); err != nil {
+			return err
+		}
 		return synchronizeTranslatedHubSeriesAndSalesVariantFactsInTransaction(tx, p, false)
 	})
 }
@@ -741,6 +768,14 @@ func productUpdateColumns(p *product.Product) map[string]interface{} {
 	if p.SpokeSpecificationDirty {
 		encodedSpecification, _ := json.Marshal(p.SpokeSpecification)
 		columns["spoke_specification"] = string(encodedSpecification)
+	}
+	if p.CarbonSpokeSpecificationDirty {
+		encodedSpecification, _ := json.Marshal(p.CarbonSpokeSpecification)
+		columns["carbon_spoke_specification"] = string(encodedSpecification)
+	}
+	if p.SpokeNippleSpecificationDirty {
+		encodedSpecification, _ := json.Marshal(p.SpokeNippleSpecification)
+		columns["spoke_nipple_specification"] = string(encodedSpecification)
 	}
 	if p.GenericProductSchemaDirty {
 		if p.GenericProductSchema == nil {
@@ -813,6 +848,12 @@ func (r *ProductRepository) UpdateWithSpecValuesVariantsOptionValuesAndMedia(
 			return err
 		}
 		if err := synchronizeTranslatedSpokesProductSpecificationsInTransaction(tx, p); err != nil {
+			return err
+		}
+		if err := synchronizeTranslatedSpokeNippleProductSpecificationsInTransaction(tx, p); err != nil {
+			return err
+		}
+		if err := synchronizeTranslatedCarbonSpokeProductSpecificationsInTransaction(tx, p); err != nil {
 			return err
 		}
 		if p.ProductCategoryID == nil {

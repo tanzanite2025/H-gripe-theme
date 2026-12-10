@@ -1,7 +1,7 @@
 param(
   [Parameter(Mandatory = $true)][string]$PreparedApiExecutablePath,
   [Parameter(Mandatory = $true)][string]$ReviewedHistoricalAttachmentOrigins,
-  [int]$ApiPort = 10241,
+  [int]$ApiPort = 20241,
   [int]$ExpectedExistingApiProcessId = 0,
   [switch]$ValidateOnly
 )

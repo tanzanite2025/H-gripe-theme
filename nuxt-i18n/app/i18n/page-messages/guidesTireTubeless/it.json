@@ -1,0 +1,57 @@
+{
+  "title": "Panoramica sugli pneumatici tubeless",
+  "images": {
+    "constructionAlt": "Confronto tra pneumatici tubeless, con camera d’aria e tubolari da strada",
+    "constructionCaption": "Differenze costruttive: camera d’aria, tubeless e tubolare",
+    "performanceAlt": "Tabella comparativa dei pro e contro di pneumatici tubeless, con camera d’aria e tubolari",
+    "performanceCaption": "Matrice delle prestazioni: resistenza, protezione e comfort"
+  },
+  "definitions": {
+    "title": "Definizione dei sistemi",
+    "innerTube": {
+      "title": "Sistema con camera d’aria",
+      "description": "La configurazione classica: uno pneumatico abbinato a una camera d’aria, posizionata all’interno della copertura esterna.",
+      "label": "Compatibilità universale"
+    },
+    "tubeless": {
+      "title": "Sistema tubeless",
+      "description": "Non serve la camera d’aria. Lo pneumatico, un cerchio specifico e la valvola formano una camera d’aria ermetica simile a quella di un pneumatico per auto.",
+      "label": "Standard prestazionale"
+    },
+    "button": "Verifica le specifiche"
+  },
+  "suitability": {
+    "title": "Il tubeless fa per me?",
+    "innerTube": "Se usi la bici per gli spostamenti quotidiani o per uscite tranquille, la camera d’aria è sufficiente e richiede poca manutenzione.",
+    "tubeless": "Se pedali su terreni accidentati, vuoi ridurre la resistenza al rotolamento o ti serve una protezione avanzata contro le forature, il tubeless può essere la scelta più adatta.",
+    "noteTitle": "Nota",
+    "note": "Se in precedenza usavi un cerchio in alluminio con la tradizionale combinazione di camera d’aria e pneumatico e ora vuoi passare al tubeless, controlla prima lo schema in sezione del cerchio qui sopra. I cerchi progettati per la compatibilità tubeless possono supportare sia la configurazione con camera d’aria sia gli pneumatici tubeless. Se il tuo cerchio corrisponde al primo esempio, progettato solo per l’uso tradizionale con camera d’aria, non è compatibile con gli pneumatici tubeless e deve essere sostituito."
+  },
+  "advantages": {
+    "title": "Panoramica dei principali vantaggi",
+    "selfSealing": {
+      "title": "Autosigillante",
+      "description": "Il sigillante può chiudere automaticamente le piccole forature e aiuta a evitare le pizzicature della camera d’aria."
+    },
+    "lowerPressure": {
+      "title": "Pressione inferiore",
+      "description": "La pressione del sistema tubeless deve basarsi sulla documentazione del produttore dello specifico pneumatico, cerchio e ruota. Questa pagina non stabilisce un limite massimo universale per i sistemi hookless. Rispetta tutti i documenti applicabili e il limite più basso."
+    },
+    "rollingResistance": {
+      "title": "Resistenza al rotolamento",
+      "description": "Ridurre l’attrito tra camera d’aria e pneumatico può migliorare la velocità di rotolamento."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Guida all’installazione",
+      "description": "Istruzioni visive passo dopo passo",
+      "button": "Visualizza i passaggi di installazione"
+    },
+    "pressure": {
+      "title": "Controllo della pressione",
+      "description": "Verifica i requisiti di pneumatico, cerchio e carico, oltre ai limiti indicati nelle fonti",
+      "button": "Controlla la pressione"
+    }
+  }
+}

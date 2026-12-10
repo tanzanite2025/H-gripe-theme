@@ -1,0 +1,20 @@
+{
+  "title": "Schwalbe-renkaiden vierintäkehäopas",
+  "intro": "Schwalbe-polkupyöränrenkaiden vierintäkehän viitearvot on järjestetty tuuma- ja ETRTO-koon mukaan. Asennetun renkaan vierintäkehään vaikuttavat vanteen sisäleveys, rengaspaine ja ajajan kuormitus. Mittaa täytetty rengas, jos haluat asettaa pyörätietokoneen tarkasti.",
+  "circumference": {
+    "title": "Schwalbe-renkaiden vierintäkehän viitearvot",
+    "intro": "Pyörätietokoneen tarkkaan ohjelmointiin tarvitaan usein renkaan tarkka vierintäkehä. Vanteen sisäleveys, pistosuojaus, ilmanpaine ja kuormitus vaikuttavat vierintäkehään. Alla olevat arvot ovat likimääräisiä eivätkä korvaa asennetun renkaan mittaamista.",
+    "test": "Tarkan asetuksen varmistamiseksi suosittelemme yksinkertaista vierintäkoetta, jossa ajaja istuu pyörän päällä: Aseta etupyörän venttiili alas kello kuuden kohtaan ja merkitse kohta maahan. Vieritä pyörää mahdollisimman suoraan eteenpäin, kunnes venttiili palaa kello kuuteen. Mittaa merkkien välinen matka.",
+    "caption": "Polkupyörän renkaan likimääräinen vierintäkehä millimetreinä tuuma- ja ETRTO-koon mukaan",
+    "headers": {
+      "wheelSize": "Pyörän koko",
+      "etrto": "ETRTO-koko",
+      "circumference": "Pyörän likimääräinen vierintäkehä"
+    },
+    "visualTitle": "Visuaalinen viitetaulukko"
+  },
+  "images": {
+    "circumferenceAlt": "Kaavio Schwalbe-polkupyöränrenkaiden likimääräisestä vierintäkehästä tuuma- ja ETRTO-koon mukaan",
+    "circumferenceCaption": "Renkaiden likimääräisten vierintäkehien viitetaulukko"
+  }
+}

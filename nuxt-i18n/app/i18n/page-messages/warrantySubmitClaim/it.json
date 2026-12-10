@@ -1,0 +1,73 @@
+{
+  "title": "Invia una richiesta di garanzia",
+  "fields": {
+    "orderNumber": {
+      "label": "Numero d’ordine",
+      "placeholder": "Ad esempio: TANZ-12345"
+    },
+    "email": {
+      "label": "Indirizzo e-mail",
+      "placeholder": "Il tuo indirizzo e-mail"
+    },
+    "tirePressure": {
+      "label": "Pressione degli pneumatici (PSI)",
+      "placeholder": "Ad esempio: 80"
+    },
+    "tubeless": {
+      "label": "Configurazione tubeless?",
+      "yes": "Sì",
+      "no": "No"
+    },
+    "issueDescription": {
+      "label": "Descrizione del problema",
+      "placeholder": "Descrivi il problema in dettaglio…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Carica immagini",
+      "chooseFiles": "Scegli file",
+      "selected": "{count} file selezionati",
+      "none": "Nessun file selezionato"
+    },
+    "video": {
+      "label": "Carica video (facoltativo)",
+      "chooseFile": "Scegli file",
+      "none": "Nessun file selezionato",
+      "hint": "Facoltativo. MP4, MOV o WebM. Massimo 50 MB. Per i video più grandi, aggiungi un link nella descrizione."
+    }
+  },
+  "actions": {
+    "verifying": "Verifica in corso…",
+    "verifyOrder": "Verifica ordine",
+    "processing": "Elaborazione in corso…",
+    "submitClaim": "Invia richiesta"
+  },
+  "verified": "Ordine verificato. Completa i campi seguenti.",
+  "messages": {
+    "emailVerified": "E-mail verificata. Completa e invia la richiesta di garanzia.",
+    "verificationLinkSent": "Controlla la posta e apri il link di verifica prima di completare la richiesta.",
+    "submitted": "La richiesta è stata inviata correttamente. Ti contatteremo al più presto.",
+    "verificationExpired": "Il link di verifica non è valido o è scaduto.",
+    "orderVerificationFailed": "La verifica dell’ordine non è riuscita. Controlla i dati inseriti.",
+    "genericError": "Si è verificato un errore. Riprova."
+  },
+  "claimStatus": {
+    "title": "La tua richiesta di garanzia",
+    "claimId": "Richiesta n. {id}",
+    "status": "Stato",
+    "resolution": "Decisione tecnica",
+    "noResolution": "Non è stata ancora registrata una decisione tecnica.",
+    "refresh": "Aggiorna",
+    "refreshing": "Aggiornamento in corso…",
+    "loadFailed": "Impossibile caricare lo stato della richiesta. Riprova."
+  },
+  "errors": {
+    "imagesFallback": "Puoi caricare fino a {count} immagini.",
+    "videoUnsupported": "Il formato di {file} non è supportato. Usa MP4, MOV o WebM.",
+    "videoTooLarge": "{file} supera il limite video di {size}.",
+    "emailVerificationFailed": "Verifica dell’e-mail per la garanzia non riuscita",
+    "orderVerificationFailedRequest": "Verifica dell’ordine non riuscita",
+    "submissionFailed": "Invio non riuscito"
+  }
+}

@@ -11,21 +11,20 @@ function getBackendUrlSearchLocale() {
   }
 }
 
-export async function fetchAllUrlSearchData(): Promise<StorefrontURLSearchProfile[]> {
-  try {
-    const { request } = useApiRequest()
-    const response = await request<{ items?: StorefrontURLSearchProfile[] }>(
-      '/storefront/url-search-index',
-      {
-        query: { locale: getBackendUrlSearchLocale() },
-        headers: { accept: 'application/json' },
-      },
-      'Failed to fetch storefront URL search index',
-    )
-    if (Array.isArray(response?.items)) return response.items
-  } catch (error) {
-    console.error('Failed to fetch storefront URL search index from Go backend:', error)
+export async function fetchAllUrlSearchData(
+  locale = getBackendUrlSearchLocale(),
+): Promise<StorefrontURLSearchProfile[]> {
+  const { request } = useApiRequest()
+  const response = await request<{ items?: StorefrontURLSearchProfile[] }>(
+    '/storefront/url-search-index',
+    {
+      query: { locale },
+      headers: { accept: 'application/json' },
+    },
+    'Failed to fetch storefront URL search index',
+  )
+  if (!Array.isArray(response?.items)) {
+    throw new Error('Storefront URL search index response is malformed')
   }
-
-  return []
+  return response.items
 }

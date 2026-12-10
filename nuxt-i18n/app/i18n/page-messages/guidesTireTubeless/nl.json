@@ -1,0 +1,57 @@
+{
+  "title": "Overzicht van tubelessbanden",
+  "images": {
+    "constructionAlt": "Vergelijking van tubeless racefietsbanden, banden met binnenband en tubes",
+    "constructionCaption": "Constructieverschillen: met binnenband, tubeless en tube",
+    "performanceAlt": "Vergelijking van de voor- en nadelen van tubelessbanden, banden met binnenband en tubes",
+    "performanceCaption": "Prestatiematrix: weerstand, bescherming en comfort"
+  },
+  "definitions": {
+    "title": "Systeemdefinities",
+    "innerTube": {
+      "title": "Systeem met binnenband",
+      "description": "De klassieke opstelling: een buitenband met een binnenband. De opgepompte binnenband zit in de buitenband.",
+      "label": "Universele compatibiliteit"
+    },
+    "tubeless": {
+      "title": "Tubelesssysteem",
+      "description": "Er is geen binnenband nodig. De band, een speciale velg en het ventiel vormen samen een luchtdichte kamer, vergelijkbaar met een autoband.",
+      "label": "Prestatiestandaard"
+    },
+    "button": "Specificaties controleren"
+  },
+  "suitability": {
+    "title": "Is tubeless geschikt voor mij?",
+    "innerTube": "Voor dagelijks woon-werkverkeer of ontspannen ritten volstaan binnenbanden en is weinig onderhoud nodig.",
+    "tubeless": "Als u op ruig terrein fietst, minder rolweerstand wilt of betere lekbescherming nodig hebt, kan tubeless een betere keuze zijn.",
+    "noteTitle": "Opmerking",
+    "note": "Als u eerder een aluminium velg met een traditionele band en binnenband gebruikte en nu wilt overstappen op tubeless, bekijk dan eerst de doorsnede van de velg hierboven. Velgen die geschikt zijn voor tubeless kunnen zowel met binnenband als met tubelessbanden worden gebruikt. Lijkt uw velg op het eerste voorbeeld, dat alleen voor gebruik met een binnenband is ontworpen, dan is deze niet geschikt voor tubelessbanden en moet u de velg vervangen."
+  },
+  "advantages": {
+    "title": "Belangrijkste voordelen",
+    "selfSealing": {
+      "title": "Zelfdichtend",
+      "description": "Afdichtmiddel kan kleine gaatjes automatisch dichten. Ook voorkomt het snakebites in de binnenband."
+    },
+    "lowerPressure": {
+      "title": "Lagere druk",
+      "description": "Bepaal de druk van een tubelesssysteem aan de hand van de documentatie van de fabrikant van de specifieke band, velg en het wiel. Deze pagina geeft geen universele maximumdruk voor hookless-systemen. Volg alle toepasselijke documenten en houd de laagste grens aan."
+    },
+    "rollingResistance": {
+      "title": "Rolweerstand",
+      "description": "Minder wrijving tussen binnenband en buitenband kan de rolsnelheid verbeteren."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Montagehandleiding",
+      "description": "Visuele stapsgewijze instructies",
+      "button": "Montagestappen bekijken"
+    },
+    "pressure": {
+      "title": "Druk controleren",
+      "description": "Controleer de vereisten voor band, velg en belasting en de grenzen in de brondocumenten",
+      "button": "Druk controleren"
+    }
+  }
+}

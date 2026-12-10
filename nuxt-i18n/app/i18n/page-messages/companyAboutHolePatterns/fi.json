@@ -1,0 +1,169 @@
+{
+  "title": "Mukautetut hiilikuituvanteen reikäkuviot ja porauskulmat",
+  "alignmentEyebrow": "Neljän kulman mukautettu poraus · Suoraviivaus",
+  "intro": "Normaalisti mallinnamme napapiirustuksen, vanteen mitat ja nauhoituksen mukauttaaksemme reikien asennot ja kulmat, jotka noudattavat pinnojen suuntaa.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Valmistusprosessi",
+    "alignmentBenefits": "Kuorman kohdistus ja kestävyys",
+    "customization": "Räätälöity poraus"
+  },
+  "openVideo": "Toista automatisoitu kulmavanteen porausvideo",
+  "videoCaption": "Automaattinen kulmaporaus · Tarkkaile koneistusprosessia",
+  "lacingPhotoWall": {
+    "title": "Porattu vanne ja nyöritys kuvia",
+    "paginationLabel": "Valitse nyörityskuvaryhmä",
+    "showPage": "Näytä valokuvaryhmä {page} / {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL / WR",
+      "label": "Vasen/oikea offset-reiät ja aksiaalikulmat",
+      "description": "Tuemme vasen/oikea offset-vanteen reikiä sovittamalla jokainen aksiaalinen porauskulma reiän asentoon ja vastaavaan navan laipan siirtymään."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Reikämäärä · Nauhat",
+      "label": "Pituuskulmat puolausta varten",
+      "description": "Aseta kaksi pituussuuntaista porauskulmaa vastaamaan laipan PCD:tä, reikien määrää ja puolauskuviota."
+    },
+    "alignmentPrinciple": {
+      "title": "Suunniteltu välttämään pakollisia mutkia",
+      "description": "Yhdistä kaksi aksiaalista ja kaksi pitkittäistä kulmaa yhteen vähentääksesi pakotettua taivutusta nipan ulostulossa ja tuoda jännityksen siirto lähemmäksi koaksiaalista kohdistusta.",
+      "manufacturingLimit": "Pakotettujen mutkien välttäminen on suunnittelun tavoite, ei tae valmiin pyörän tarkasta koaksiaalista linjauksesta."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Valitse nyörityskuvio nähdäksesi porausohjeet",
+    "introduction": "Lue puolaus- ja risteysmäärä yhdestä laipasta ja vertaa sitten paikallisia yksityiskohtia ymmärtääksesi porausohjeet.",
+    "additionalSupportedPatterns": "Nämä kolme yleistä nyöritysmallia ovat esimerkkejä. Tuemme myös 2:1-, G3- ja muita asetteluja. Käytä \"{simulatorButtonLabel}\" -painiketta tutkiaksesi lisää kuvioita.",
+    "openSimulator": "Avoin pinnan puolaustopologiasimulaattori",
+    "openInteractivePreview": "Katso interaktiivinen puolaustopologia",
+    "previewDialogTitle": "Tutustu pinnojen puolauskuvioihin",
+    "previewLoading": "Ladataan tuettuja puolauskuvioita...",
+    "previewDialogDescription": "Valitse tuettu reikäasetelma ja risteyskuvio nähdäksesi vastaavan pinnan kartan.",
+    "closePreviewDialog": "Sulje nauhan esikatselu",
+    "previewDiagramLimit": "Pyöränäkymässä näkyy vain puolaustopologia. Näytön koordinaatit ovat havainnollistavia eivätkä edusta porauskulmia tai todellisia navan mittoja.",
+    "selectionLabel": "Valitse staattisen porauksen kuvien nyörityskuvio",
+    "wheelViewLabel": "32-reikäinen pyörä · 16 pinnoja yhdessä laipassa",
+    "spokeDirectionLegend": "Paikalliset tiedot · Kiinteä: pinnan suunta",
+    "drillingAxisLegend": "Paikalliset tiedot · Katkoviiva: sovitettu reiän akseli",
+    "longitudinalViewTitle": "Pituuskulmat · Paikallinen reiän yksityiskohta",
+    "longitudinalViewDescription": "Vihreä ja sininen osoittavat yhden istukan kustakin laipasta, ja jokainen reiän akseli seuraa pinnojaan vanteen seinämän läpi.",
+    "axialViewTitle": "Vasen/oikea siirtymäreiät · Aksiaalikulmat",
+    "axialViewDescription": "Tuemme vasen/oikea offset-vanteen reikiä (L / R), joiden aksiaalikulmat on sovitettu laippoihin. WL / WR mittaa kunkin laipan etäisyyden navan keskitasosta.",
+    "axialImageAlt": "Vasemman/oikean offset-vanteen reikien aksiaalinen projektio. L ja R osoittavat reiät vanteen keskilinjan kummallakin puolella, ja kunkin reiän akseli osoittaa kohti navan laippaa. WL ja WR näyttävät laipan siirtymät.",
+    "drawingLimit": "Nämä kuvat näyttävät vain suuntasuhteet. Todelliset reiän kulmat vaativat piirustuksen ja mittamallinnuksen. Topologiasimulaattori näyttää nauhat; se ei tulosta koneistuskulmia.",
+    "examples": {
+      "radial": {
+        "label": "Radiaalinen puolaus",
+        "crossingGuide": "Vihreä referenssipinna kulkee säteittäisesti reunaan ylittämättä toista samassa laipassa olevaa puolaa.",
+        "description": "Etuulokkeessa pinnat kulkevat radiaalisesti laipan ja vanteen välissä. Pituussuuntaiset reiän akselit seuraavat niitä, kun taas aksiaalinen kohdistus riippuu edelleen molemmista laipan asennoista.",
+        "wheelImageAlt": "Yhden laipan näkymä 32-reikäisestä säteittäisesti nauhoitetusta pyörästä, jossa näkyy kaikki laipan 16 pintaa. Vihreässä vertailupinnassa ei ole samanlaippaisia ​​risteyksiä.",
+        "longitudinalImageAlt": "Erilliset paikalliset yksityiskohdat kahdesta säteittäisnauhallisesta istuimesta, joissa pituussuuntaiset reikäakselit seuraavat säteittäisiä pinnoja vanteen seinämän läpi."
+      },
+      "twoCross": {
+        "label": "2-ristiin puolaus",
+        "crossingGuide": "Noudata vihreää referenssipuolaa navalta vanteeseen: 1 ja 2 merkitse risteykset pinnoilla samassa laipassa.",
+        "description": "Kaksiristi tarkoittaa, että jokainen puoli ylittää kaksi muuta pinnoja, jotka on kiinnitetty samaan laippaan. Sen lähestyminen vanteeseen kallistuu poispäin paikallisesta säteestä, joten pitkittäisen reiän akselin on seurattava pinnaa.",
+        "wheelImageAlt": "Yhden laipan kuva 32-reikäisestä kaksiristipyörästä, jossa näkyvät kaikki 16 pinnaa laipassa. Risteys 1 ja 2 on merkitty vihreää referenssipuolaa pitkin navalta vanteeseen.",
+        "longitudinalImageAlt": "Kahden ristikkäisen istuimen erilliset paikalliset yksityiskohdat, jolloin kukin reiän akseli seuraa pinnansa kallistusta vanteen seinämän läpi."
+      },
+      "threeCross": {
+        "label": "3-ristiin puolaus",
+        "crossingGuide": "Noudata vihreää referenssipuolaa navalta vanteeseen: 1, 2 ja 3 merkin risteykset pinnoilla samassa laipassa.",
+        "description": "Kolmiristikko tarkoittaa, että jokainen puoli ylittää kolme muuta pinnoja, jotka on kiinnitetty samaan laippaan. Sen lähestyminen vanteeseen eroaa kaksiristinauhasta, joten pitkittäiset porauskulmat on sovitettava uudelleen.",
+        "wheelImageAlt": "Yhden laipan kuva 32-reikäisestä kolmiristipyörästä, jossa näkyvät kaikki 16 pinnaa laipassa. Risteys 1, 2 ja 3 on merkitty vihreää referenssipuolaa pitkin navalta vanteeseen.",
+        "longitudinalImageAlt": "Kahden kolmen ristikkäisen istuimen erilliset paikalliset yksityiskohdat, joiden pituussuuntaiset reiän akselit on säädetty pinnojen lähestymissuuntiin."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Piirustuspohjaisesta simulaatiosta koneistukseen",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simuloi geometriaa napapiirroksesta",
+        "description": "Käytämme tavallisesti piirustusmittoja WL / WR:lle, vasemmalle/oikealle laipan PCD:lle ja pinnan ulostuloille sekä vanteen ERD:lle, reikien asemille ja nauhoille mallintaaksemme pinnojen suunnat avaruudessa."
+      },
+      "matchedDrillingAngles": {
+        "title": "Yhdistä neljä porauskulmaa",
+        "description": "Muunna mallinnetut pinnojen suunnat reikien paikoiksi ja akseleiksi. Piirustuksen tarkistus, reiän layout ja koneistussuunnitelma vahvistetaan suoraan."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Ota huomioon valmistus- ja kokoonpanotoleranssit",
+        "description": "Piirustusmitoilla on toleransseja, ja myös todelliset navat, vanteen muovaus, poraus ja kokoonpano vaihtelevat. Simulaatiossa olevia nimellismittoja ei voida pitää identtisinä valmiin sovituksen kanssa."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Valetun hiilivanteen sisäpuolen rajat",
+      "description": "Suljetun hiilivanteen sisäiset pinnan nipan istuimet muodostuvat muovauksen aikana. Täyskehän sisäinen CNC-työstö ei voi toteuttaa näitä istuimia. Paikallinen pinnan vaihtelu voi vaikuttaa siihen, miten kukin pinnan nippa koskettaa istuinta. Mukautettu poraus voi vastata napapiirustusta, mutta se ei voi poistaa vanteen muotojen vaihtelua tai pyöräkokoonpanon poikkeamia."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Vähennä väsymisriskiä kolmessa kuormituskriittisessä kohdassa",
+    "misalignmentExplanation": "Polkupyörän pyörässä pinnat yhdistävät navan vanteeseen. Pinnanippa on vanteen kierreliitin. Pinnakuvio on pinnojen järjestely navan ympärillä. Kun kiinteät porauskulmat eivät vastaa todellista navan ja pinnan kuviota, jännitys voi kallistaa pinnan nippaa ja taivuttaa pinnoja sen kierteitetyssä siirtymäkohdassa. Tämä voi aiheuttaa pinnan nännin halkeilua ja pinnan väsymistä.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Vähemmän pakkotaivutus ja ylimääräinen taivutusmomentti",
+        "title": "Alapuolan langanjuuren vian riski",
+        "description": "Vähennä ylimääräistä taivutusjännitystä pinnan kierteen siirtymäkohdassa, mikä vähentää paikallisen väsymisen ja rikkoutumisen riskiä toistuvissa kuormiuksissa."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Parempi istuvuus ja jännityksen siirto",
+        "title": "Vähemmän nippelin sivukuormitusta ja vaurioita",
+        "description": "Anna nipan seurata pinnan kuormitussuuntaa vapaammin, mikä vähentää kallistusta, yksipuolista kuormitusta ja paikallista muodonmuutosta."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Vähemmän istuimen sivukuormitusta ja stressin keskittymistä",
+        "title": "Pienempi hiilikuituvanteen nippa-istuimen halkeiluriski",
+        "description": "Vähennä sivuttaista nipan painetta reiän seinämää ja istuimen reunaa vasten, mikä rajoittaa paikallisia jännityskeskittymiä ja väsymisvaurioita."
+      }
+    },
+    "assemblyContext": "Kulmansovitus toimii yhdessä sopivien nippojen, aluslevyjen, mikäli suunnittelussa määrätään, ja oikean pyöränrakennuksen kireyden kanssa."
+  },
+  "sections": {
+    "support": {
+      "title": "Reikien määrä ja räätälöintialue",
+      "items": {
+        "customCounts": {
+          "label": "Mukautetut reikämäärät",
+          "description": "Saatavana 16, 20, 24, 28, 32 ja 36-reikäisinä kokoonpanoina."
+        },
+        "holeLayout": {
+          "label": "Reikien asettelut ja vasen/oikea siirtymät",
+          "description": "Vasen/oikea offset-reiät, vakio- ja erikoisjärjestelyt ovat tuettuja. Reikien siirtymät ja aksiaalikulmat on vahvistettu piirustuksista ja pyörän suunnittelusta."
+        },
+        "oemOdm": {
+          "label": "OEM / ODM",
+          "description": "Mukautettu yhteensopivuus napa- ja puolausmallien kanssa."
+        }
+      }
+    },
+    "customization": {
+      "title": "Räätälöityyn poraukseen tarvittavat tiedot",
+      "intro": "Valmistele nämä tiedot, jotta voimme vahvistaa poraussuunnitelman suoraan:",
+      "items": {
+        "hubDrawingAndRevision": "Navan piirustus ja tarkistus, mukaan lukien WL / WR, laippa PCD ja pinnan ulostulot",
+        "rimDimensionsAndHoleCount": "Vanteen malli, ERD, reikien määrä ja vasen/oikea reiän siirtymävaatimukset",
+        "lacingAndNippleAssembly": "Tarkoitettu nyöritys, nippelit ja aluslevyjärjestely"
+      }
+    },
+    "commitment": {
+      "title": "Automatisoitu koneistus ja johdonmukaisuus",
+      "body": "Itse kehittämä automatisoitu koneistomme ohjaa reikien sijoittelun ja akselin suunnan johdonmukaisuutta, mikä mahdollistaa räätälöityjen porauskuvioiden toistettavan tuotannon."
+    }
+  },
+  "closeVideo": "Sulje video",
+  "seo": {
+    "title": "Mukautettu hiilivanteen poraus: napapiirrokset ja puolauskulmat",
+    "description": "Räätälöity hiilivanteen poraus napapiirustusten ja puolausten mukaan. Tukee vasen/oikea offset-reikiä, kahden ristin, kolmen ristin, 2:1- ja G3-asetteluja oikeilla pyöräkuvilla.",
+    "imageAlt": "Automaattinen laite poraa hiilivanteen pinnan reiän tietyssä kulmassa",
+    "breadcrumbHome": "Kotiin",
+    "videoName": "Automaattinen kulmareikien poraus hiilivanteille",
+    "videoDescription": "Tehdasmateriaalia automatisoidusta laitteesta poraamassa hiilikehän pinnanreikää tiettyyn suuntaan. Reikien sijainnit ja kulmat varmistetaan napapiirustuksista, vanteen mitoista ja pinnoista."
+  },
+  "consultation": {
+    "title": "Vahvista navan ja nauhoituksen poraus",
+    "description": "Valmistele napapiirustus, vanteen malli, reikien määrä ja suunniteltu puolaus. Ota meihin yhteyttä, jotta voimme tarkastella yhteensopivia geometrioita ja koneistusvaatimuksia.",
+    "provideDrawings": "Ota yhteyttä piirustuksiin",
+    "contactSupport": "Ota yhteyttä tukeen"
+  }
+}

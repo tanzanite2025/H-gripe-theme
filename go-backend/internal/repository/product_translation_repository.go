@@ -144,6 +144,24 @@ func (r *ProductRepository) CreateTranslatedCopy(source, target *product.Product
 			// update. Persist only the value observed while holding the root lock.
 			target.SpokeSpecification = canonicalSource.SpokeSpecification
 		}
+		if target.ProductType == product.ProductTypeCarbonSpoke {
+			if err := reloadCarbonSpokeTranslationSpecificationUnderSourceLock(tx, target); err != nil {
+				return err
+			}
+		}
+		if target.ProductType == product.ProductTypeSpokeNipple {
+			if target.ParentID == nil || *target.ParentID == 0 {
+				return fmt.Errorf("spoke nipple translation requires a source product")
+			}
+			var canonicalSource product.Product
+			if err := tx.Clauses(clause.Locking{Strength: "UPDATE"}).
+				Select("spoke_nipple_specification").
+				Where("id = ? AND product_type = ? AND (parent_id IS NULL OR parent_id = 0)", *target.ParentID, product.ProductTypeSpokeNipple).
+				First(&canonicalSource).Error; err != nil {
+				return err
+			}
+			target.SpokeNippleSpecification = canonicalSource.SpokeNippleSpecification
+		}
 
 		// A translation creates new placements and must revalidate the current
 		// asset lifecycle, rather than trusting a previously loaded source copy.

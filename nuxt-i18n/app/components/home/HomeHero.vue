@@ -1,6 +1,6 @@
 <template>
   <section class="home-hero bg-transparent tz-text-primary">
-    <div class="page-content-shell px-0 md:px-4 pb-6 pt-1 sm:pt-2 lg:pb-8 lg:pt-3">
+    <div class="page-content-shell px-0 md:px-4 pb-6 pt-1 sm:pt-2 lg:pb-4 lg:pt-3">
       <div class="flex flex-col items-center text-center">
         <div class="home-hero__content mt-3 grid w-full gap-7 sm:mt-5 lg:mt-2 lg:grid-cols-[minmax(0,3fr)_minmax(0,7fr)] lg:items-center lg:gap-12">
           <div class="home-hero__copy flex flex-col items-center px-2 text-center lg:h-full lg:justify-center lg:items-start lg:px-0 lg:text-left">
@@ -35,7 +35,7 @@
                 Find my wheelset
               </NuxtLink>
               <NuxtLink
-                :to="`${localePath('/shop/wheelset')}#shop-category-products`"
+                :to="`${localePath('/shop/flagship-products/carbon-wheelset')}#shop-category-products`"
                 class="premium-button home-hero__cta inline-flex min-w-0 flex-1 items-center justify-center sm:w-auto sm:flex-none"
                 @click.capture="scrollToHomepageSectionFromHeroLink($event, 'featured-products')"
               >

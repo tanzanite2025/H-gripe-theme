@@ -5,7 +5,6 @@ export const STOREFRONT_LOADING_TIERS = {
     'SiteHeader',
     'HeaderMegaMenu',
     'HomeHero',
-    'GradientDockMenuShell',
   ],
   visibleHydration: [
     'SiteHeader',
@@ -49,10 +48,10 @@ export const STOREFRONT_LOADING_TIERS = {
 } as const
 
 // Storefront loading contract:
-// 1. SSR immediately: hero, header and primary menu shell/links, dock shell.
+// 1. SSR immediately: hero, header and primary menu shell/links.
 // 2. Near-fold hydration: sections that are likely to become visible next.
 // 3. Primary navigation: stable-paint idle warmup, intent accelerates it.
-// 4. Intent-only: other drawers, overlays, chat, cart, quick-buy.
+// 4. Intent-only: dock, drawers, overlays, chat, cart and quick-buy.
 // 5. Idle/background: analytics, fingerprinting, attribution, consent shell.
 export const STOREFRONT_PRIMARY_NAVIGATION_RESOURCE_WARMUP = {
   minimumDelayMs: 2500,

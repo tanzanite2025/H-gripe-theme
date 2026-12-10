@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Käytämme evästeitä paremman käyttökokemuksen tarjoamiseksi.",
+    "learnMore": "Lue lisää",
+    "customize": "Mukauta",
+    "accept": "Hyväksy"
+  },
+  "modal": {
+    "title": "Evästeasetuksesi",
+    "closeAriaLabel": "Sulje evästeasetukset",
+    "descriptionBeforePolicy": "Käytämme evästeitä parantaaksemme käyttökokemustasi tällä sivustolla. Voit valita, minkä tyyppiset evästeet sallit, ja muuttaa asetuksia milloin tahansa. Evästeiden poistaminen käytöstä voi vaikuttaa käyttökokemukseen. Lisätietoja saat ",
+    "policyLink": "evästekäytännöstämme",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Välttämättömät evästeet",
+      "description": "Sivuston perustoimintoihin tarvittavat evästeet."
+    },
+    "performance": {
+      "title": "Suorituskykyevästeet",
+      "description": "Evästeet, joiden avulla ymmärrämme sivuston käyttöä."
+    },
+    "preference": {
+      "title": "Toiminnalliset evästeet",
+      "description": "Sivuston toimintoja parantavat evästeet."
+    },
+    "advertising": {
+      "title": "Mainosevästeet",
+      "description": "Evästeet, joita käytetään kiinnostuksen kohteisiisi sopivampien mainosten näyttämiseen."
+    }
+  },
+  "actions": {
+    "savePreferences": "Tallenna asetukset",
+    "rejectAll": "Hylkää kaikki",
+    "acceptAll": "Hyväksy kaikki"
+  }
+}

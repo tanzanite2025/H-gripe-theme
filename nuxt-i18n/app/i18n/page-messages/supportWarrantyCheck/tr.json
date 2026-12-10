@@ -1,0 +1,45 @@
+{
+  "title": "Garantiyi kontrol et",
+  "subtitle": "Ürününüzün garanti durumunu kontrol edin",
+  "loginRequired": "Ürün garantisini kontrol etmek için lütfen giriş yapın.",
+  "loginButton": "Giriş yap",
+  "inputLabel": "Sipariş numaranızı girin:",
+  "inputPlaceholder": "Örneğin: TZ202608230001",
+  "checkButton": "Kontrol et",
+  "helpText": "Sipariş gönderildikten sonra sipariş numaranızla gönderilen ürünleri ve kalan garanti süresini kontrol edebilirsiniz.",
+  "months": "ay",
+  "days": "gün",
+  "result": {
+    "valid": "Garanti geçerli",
+    "expired": "Garanti süresi doldu",
+    "notFound": "Gönderi bulunamadı"
+  },
+  "fields": {
+    "orderNumber": "Sipariş numarası",
+    "productType": "Ürün türü",
+    "productName": "Ürün adı",
+    "shipDate": "Gönderim tarihi",
+    "warrantyPeriod": "Garanti süresi",
+    "warrantyUntil": "Garanti bitiş tarihi",
+    "remaining": "Kalan süre",
+    "expiredAgo": "{days} gün önce sona erdi"
+  },
+  "records": {
+    "title": "Servis kayıtları",
+    "noRecords": "Servis kaydı yok"
+  },
+  "actions": {
+    "checkAnother": "Başka bir siparişi kontrol et",
+    "contactSupport": "Destek ekibiyle iletişime geç"
+  },
+  "errors": {
+    "notFoundMessage": "Bu sipariş numarası için gönderi kaydı bulunamadı: {code}",
+    "checkTips": {
+      "0": "Sipariş numarasının siparişte göründüğü şekilde girildiğinden emin olun.",
+      "1": "Gönderilen sipariş hâlâ bulunamıyorsa destek ekibiyle iletişime geçin."
+    },
+    "errorContact": "Bir hata olduğunu düşünüyorsanız lütfen bize ulaşın."
+  },
+  "cardDesc": "Gönderilen ürünleri, garanti süresini ve servis geçmişini kontrol etmek için sipariş numaranızı girin.",
+  "checkNow": "Şimdi kontrol et"
+}

@@ -3,6 +3,19 @@
     "loading": "Läser in menyn…",
     "loadFailed": "Menyn kunde inte läsas in. Försök igen."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Huvudnavigering på mobil",
+    "previousCategories": "Föregående kategorier",
+    "nextCategories": "Nästa kategorier",
+    "sections": {
+      "products": "Butik",
+      "technology": "Teknik",
+      "resources": "Resurser",
+      "support": "Kundsupport",
+      "company": "Företag",
+      "guides": "Guider"
+    }
+  },
   "searchHint": {
     "title": "Sök produkter och FAQ",
     "body": "Klicka för att söka produkter, FAQ och mer."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Hitta produkter efter namn eller sökord.",
+      "faqDescription": "Sök bland vanliga frågor och svar.",
+      "pagesDescription": "Hitta sidor efter titel, sökord eller URL.",
+      "blogDescription": "Bläddra bland artiklar och ämnen på bloggen."
     }
   }
 }

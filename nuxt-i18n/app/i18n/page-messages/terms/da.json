@@ -1,0 +1,66 @@
+{
+  "title": "Servicevilkår",
+  "pageIntro": "Læs disse vilkår sammen med vores politik for tilbagebetaling og annullering samt vores politik for garanti og kundeservice efter køb, før du bruger webstedet eller foretager et køb.",
+  "sections": {
+    "agreement": {
+      "title": "1. Accept af vilkårene",
+      "body": "Når du besøger eller bruger dette websted, accepterer du at være bundet af disse servicevilkår og alle gældende love og regler. Brug ikke webstedet, hvis du ikke accepterer vilkårene."
+    },
+    "license": {
+      "title": "2. Brugslicens",
+      "body": "Du må midlertidigt se materialet på dette websted til personlig, ikke-kommerciel brug. Licensen tillader ikke ændring eller kopiering af materialet eller reverse engineering.",
+      "restrictions": {
+        "0": "Bruge materialet til kommercielle formål",
+        "1": "Fjerne meddelelser om ophavsret eller ejerskab",
+        "2": "Overføre materialet til en anden person"
+      }
+    },
+    "products": {
+      "title": "3. Produkter og priser",
+      "body": "Produkter afhænger af tilgængelighed, og priser kan ændres. Vi kan rette fejl og afvise eller annullere ordrer, hvis priser eller beskrivelser er unøjagtige."
+    },
+    "orders": {
+      "title": "4. Ordrer og betaling",
+      "body": "Ordrer skal betales fuldt ud, før de behandles. Vi accepterer de mest almindelige betalingsmetoder, der vises ved betaling. Alle ordrer afhænger af accept og tilgængelighed. Bestillingsvarer kan købes, selvom færdigvarer ikke er på lager, da produktionen begynder efter bekræftelse af betalingen."
+    },
+    "shipping": {
+      "title": "5. Forsendelse og levering",
+      "body": "Leveringstiden varierer efter destination og metode. For bestillingsvarer lægges produktionstiden til forsendelsestiden, og det forventede leveringsinterval bekræftes med ordren. Leveringsestimater er ikke garantier. Ordrer på i alt 750 USD eller mere kræver personlig underskrift ved levering. Risikoen for tab overgår, når pakken afleveres til transportøren."
+    },
+    "returns": {
+      "title": "6. Returnering og tilbagebetaling",
+      "prefix": "Returnering, annullering, tilbagebetaling, beskadigede eller bortkomne leverancer og ombytning er omfattet af den gældende ",
+      "link": "politik for tilbagebetaling og annullering",
+      "suffix": ". Produktspecifikke vilkår, der vises på produktsiden eller ved betaling, kan også gælde. Læs politikken, før du bestiller. Den beskriver betingelser, frister, gebyrer, ansvar for forsendelsesomkostninger og behandlingstid for tilbagebetaling."
+    },
+    "warranty": {
+      "title": "7. Garanti",
+      "prefix": "Garantidækning for produkter, der er omfattet, er beskrevet i den gældende ",
+      "link": "politik for garanti og kundeservice efter køb",
+      "suffix": ". Dækningen varierer efter produkt og omfatter ikke forkert brug, uautoriserede ændringer, ulykker eller normal slitage, medmindre den gældende politik angiver andet."
+    },
+    "liability": {
+      "title": "8. Ansvarsbegrænsning",
+      "body": "I det omfang gældende lov tillader det, er vi ikke ansvarlige for indirekte skader eller følgeskader, der skyldes brug af webstedet eller produkterne. Intet i disse vilkår begrænser rettigheder eller retsmidler, der ikke lovligt kan udelukkes. Hvor loven tillader en ansvarsbegrænsning, er vores samlede ansvar begrænset til det beløb, der er betalt for det pågældende produkt."
+    },
+    "intellectualProperty": {
+      "title": "9. Intellektuel ejendomsret",
+      "body": "Indholdet på webstedet tilhører os eller vores leverandører og er beskyttet af ophavsrets- og varemærkelovgivning."
+    },
+    "governingLaw": {
+      "title": "10. Gældende lov",
+      "body": "Disse vilkår er underlagt gældende lov uden hensyn til lovvalgsprincipper. Tvister afgøres ved de kompetente domstole."
+    },
+    "changes": {
+      "title": "11. Ændringer af vilkårene",
+      "body": "Vi kan ændre disse vilkår når som helst. Hvis du fortsat bruger webstedet efter en ændring, accepterer du de opdaterede vilkår."
+    },
+    "contact": {
+      "title": "12. Kontakt",
+      "prefix": "Hvis du har spørgsmål til vilkårene, kan du kontakte vores supportteam via ",
+      "link": "kontaktsiden",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Senest opdateret: 4. september 2026"
+}

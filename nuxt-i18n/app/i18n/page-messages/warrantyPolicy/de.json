@@ -1,0 +1,63 @@
+{
+  "title": "Erweiterte Garantiebestimmungen",
+  "sections": {
+    "applicableProducts": {
+      "title": "Geltende Produkte",
+      "items": {
+        "0": "Diese Bestimmungen gelten für alle berechtigten Laufräder und Felgen.",
+        "1": "Mit dem Produktfilter auf unserer Website können Sie feststellen, zu welcher Serie Ihr Laufradsatz gehört."
+      }
+    },
+    "coverageOptions": {
+      "title": "Garantieoptionen",
+      "items": {
+        "0": "5 Jahre Garantie: gilt ab dem Kaufdatum fünf Jahre lang ohne zusätzliche Kosten.",
+        "1": "Lebenslange Garantie: Für 100 USD pro Felge können Sie die Garantie auf eine lebenslange Laufzeit erweitern."
+      }
+    },
+    "policyConditions": {
+      "title": "Garantiebedingungen",
+      "manufacturingDefects": {
+        "title": "1. Herstellungsfehler",
+        "items": {
+          "0": "Innerhalb von 30 Tagen nach Erhalt: Wir ersetzen die Felge und übernehmen die Versandkosten.",
+          "1": "Nach 31 Tagen innerhalb der Garantiezeit: Wir ersetzen die Felge, die Versandkosten trägt jedoch der Kunde."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Produktaufwertung",
+        "items": {
+          "0": "Wir behalten uns vor, Ihre Felge durch ein stabileres und langlebigeres Modell zu ersetzen.",
+          "1": "Wird das Modell eingestellt, bieten wir kostenlos das neueste gleichwertige Modell an."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Nicht übertragbar",
+        "body": "Diese Garantie gilt nur für den Erstkäufer und kann nicht übertragen werden."
+      },
+      "claimTimeframe": {
+        "title": "4. Frist für Garantieanträge",
+        "items": {
+          "0": "Probleme mit Ersatzprodukten müssen innerhalb von 7 Tagen nach Erhalt gemeldet werden.",
+          "1": "Die Garantiezeit wird ab dem ursprünglichen Kaufdatum berechnet und beginnt nach einem Austausch nicht erneut."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Ausschlüsse",
+      "intro": "Diese Garantie deckt Folgendes nicht ab:",
+      "items": {
+        "0": "Unsachgemäße Montage oder Wartung durch nicht autorisierte Techniker.",
+        "1": "Montage inkompatibler Teile, Zubehörteile oder Reifen.",
+        "2": "Schäden durch Stürze, Unfälle, Fehlgebrauch, Hitze oder die Missachtung der Nutzungshinweise.",
+        "3": "Probleme mit Speichen, Speichennippeln oder dem Laufradaufbau, wenn unser Team das Laufrad nicht aufgebaut hat.",
+        "4": "Normalen Verschleiß, etwa an Lagern oder Aufklebern."
+      }
+    },
+    "contact": {
+      "title": "Kontakt",
+      "emailLabel": "E-Mail:",
+      "submitClaim": "Garantieantrag einreichen"
+    }
+  }
+}

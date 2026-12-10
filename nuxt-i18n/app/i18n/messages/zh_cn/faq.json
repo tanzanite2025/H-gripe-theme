@@ -15,6 +15,7 @@
     "loadingAnswers": "正在加载答案",
     "illustrationAlt": "FAQ 配图",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "查看来源页面",
     "loadFailed": "答案暂时无法加载，请重试。",
     "showingSavedAnswers": "答案暂时无法更新，正在显示上次加载的内容。"
   }

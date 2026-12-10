@@ -1,0 +1,20 @@
+{
+  "title": "Panduan Keliling Ban Schwalbe",
+  "intro": "Nilai referensi keliling ban sepeda Schwalbe dikelompokkan menurut ukuran inci dan ETRTO. Keliling setelah ban dipasang dapat berbeda karena lebar pelek, tekanan ban, dan beban pengendara. Untuk mengatur komputer sepeda dengan tepat, ukur roda setelah dipompa.",
+  "circumference": {
+    "title": "Referensi Keliling Ban Schwalbe",
+    "intro": "Keliling ban yang tepat sering diperlukan untuk mengatur komputer sepeda secara akurat. Keliling roda dipengaruhi lebar bagian dalam pelek, perlindungan terhadap tusukan, tekanan udara, dan beban. Nilai di bawah hanya perkiraan dan tidak menggantikan pengukuran ban setelah dipasang.",
+    "test": "Untuk pengaturan yang akurat, lakukan uji gelinding sederhana dengan pengendara duduk di sepeda: arahkan katup roda depan ke bawah pada posisi pukul enam dan beri tanda di lantai. Gelindingkan sepeda selurus mungkin hingga katup kembali ke posisi pukul enam, lalu ukur jarak antara kedua tanda.",
+    "caption": "Perkiraan keliling roda ban sepeda dalam milimeter menurut ukuran inci dan ETRTO",
+    "headers": {
+      "wheelSize": "Ukuran roda",
+      "etrto": "Ukuran ETRTO",
+      "circumference": "Perkiraan keliling roda"
+    },
+    "visualTitle": "Bagan referensi visual"
+  },
+  "images": {
+    "circumferenceAlt": "Bagan perkiraan keliling roda ban sepeda Schwalbe menurut ukuran inci dan ETRTO",
+    "circumferenceCaption": "Bagan referensi perkiraan keliling ban"
+  }
+}

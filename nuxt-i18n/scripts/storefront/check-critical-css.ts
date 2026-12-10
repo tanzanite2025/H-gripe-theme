@@ -5,6 +5,14 @@ import { gzipSync } from 'node:zlib'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { resolvePreviewPort } from './preview-port.js'
+import postcss from 'postcss'
+import { locales, type LocaleManifestEntry } from '../../app/i18n/locales.manifest.ts'
+import {
+  storefrontAdditionalFontPreloadLinkForLocale,
+  storefrontFirstViewportCjkFontPreloadLinksForLocale,
+} from '../../app/utils/storefrontFonts.ts'
+import { findPreloadedLocalFontAssetPaths } from '../../server/utils/filterCriticalCssFontFacesByDocumentPreload.ts'
+import { LATIN_FONT_PRELOAD_HREF } from '../../server/utils/fontPreloadPriority.ts'
 
 const scriptDir = dirname(fileURLToPath(import.meta.url))
 const projectRoot = resolve(scriptDir, '../..')
@@ -16,6 +24,13 @@ const origin = `http://127.0.0.1:${port}`
 const maxBlockingCssGzipBytes = 20 * 1024
 const maxInlineCriticalCssGzipBytes = 16 * 1024
 const maxBuyerGuideCriticalCssGzipBytes = 20 * 1024
+
+interface RouteCriticalCssUsage {
+  routePath: string
+  fontFaces: number
+  gzipBytes: number
+}
+
 const forbiddenStylesheetNames = [
   'AuthModal',
   'BrowsingHistoryDark',
@@ -66,6 +81,82 @@ const findBuyerGuideCriticalCss = (html: string): string => (
 const findBuyerGuideCriticalCssLoaderScript = (html: string): string => (
   html.match(/<script\b[^>]*\bdata-storefront-critical-css-loader=(['"])buyer-guide\1[^>]*>([\s\S]*?)<\/script>/i)?.[2] || ''
 )
+
+const assertRouteCriticalCssFontFaces = (
+  html: string,
+  criticalCss: string,
+  contentSecurityPolicy: string,
+  routePath: string,
+  locale: LocaleManifestEntry,
+): number => {
+  const actualLanguageTag = html.match(/<html\b[^>]*\blang=(['"])(.*?)\1/i)?.[2]
+  if (actualLanguageTag !== locale.iso) {
+    throw new Error(`${routePath} rendered language ${actualLanguageTag}; expected ${locale.iso}`)
+  }
+
+  const expectedFontPaths = new Set([
+    LATIN_FONT_PRELOAD_HREF,
+    storefrontAdditionalFontPreloadLinkForLocale(locale.code)?.href,
+    ...storefrontFirstViewportCjkFontPreloadLinksForLocale(locale.code).map(link => link.href),
+  ].filter((path): path is string => Boolean(path)))
+  const preloadedFontPaths = findPreloadedLocalFontAssetPaths(html)
+  if (preloadedFontPaths.size !== expectedFontPaths.size) {
+    throw new Error(`${routePath} rendered an unexpected number of font preloads: ${[...preloadedFontPaths].join(', ')}`)
+  }
+
+  for (const assetPath of expectedFontPaths) {
+    if (!preloadedFontPaths.has(assetPath)) {
+      throw new Error(`${routePath} did not preload the expected font ${assetPath}`)
+    }
+    if (!existsSync(resolve(publicDirectory, `.${assetPath}`))) {
+      throw new Error(`${routePath} preloads a missing production font ${assetPath}`)
+    }
+  }
+
+  const fontFacePaths = new Set<string>()
+  postcss.parse(criticalCss).walkAtRules('font-face', (rule) => {
+    const sources: string[] = []
+    rule.walkDecls('src', (declaration) => {
+      for (const url of declaration.value.matchAll(/url\(\s*(?:"([^"]*)"|'([^']*)'|([^)'"\s]+))\s*\)/gi)) {
+        sources.push(url[1] ?? url[2] ?? url[3] ?? '')
+      }
+    })
+    const [fontFacePath] = sources
+    if (sources.length !== 1 || !fontFacePath || !expectedFontPaths.has(fontFacePath) || fontFacePaths.has(fontFacePath)) {
+      throw new Error(`${routePath} inlines an unexpected font-face rule: ${rule}`)
+    }
+    fontFacePaths.add(fontFacePath)
+  })
+  for (const assetPath of expectedFontPaths) {
+    if (!fontFacePaths.has(assetPath)) {
+      throw new Error(`${routePath} preloads ${assetPath} without an inline critical font-face rule`)
+    }
+  }
+
+  const criticalStyleHash = `'sha256-${createHash('sha256').update(criticalCss).digest('base64')}'`
+  const styleElementDirective = contentSecurityPolicy.split(';').find(directive => directive.trim().startsWith('style-src-elem ')) || ''
+  if (!styleElementDirective.includes(criticalStyleHash)) {
+    throw new Error(`${routePath} production CSP does not allow its filtered critical CSS`)
+  }
+
+  return fontFacePaths.size
+}
+
+const checkInlineCssBudget = (
+  criticalCss: string,
+  headerLayoutCss: string,
+  maximumGzipBytes: number,
+  routePath: string,
+): number => {
+  const gzipBytes = gzipSync(criticalCss + headerLayoutCss).byteLength
+  if (gzipBytes > maximumGzipBytes) {
+    throw new Error(
+      `${routePath} inline critical CSS with the header is ${(gzipBytes / 1024).toFixed(2)} KiB gzip; `
+      + `budget is ${maximumGzipBytes / 1024} KiB`,
+    )
+  }
+  return gzipBytes
+}
 
 const findNuxtStylesheetPreloadHrefs = (html: string): string[] => {
   const linkTags = html.match(/<link\b[^>]*>/gi) || []
@@ -224,15 +315,52 @@ try {
   if (shopResponse.status !== 200) throw new Error(`Shop returned HTTP ${shopResponse.status}`)
   assertServerRenderedHeaderLayoutAndContentSecurityPolicy(await shopResponse.text(), shopResponse.headers.get('content-security-policy') || '')
 
-  const buyerGuideResponse = await fetch(`${origin}/guides/wheelset-buyers`)
-  if (buyerGuideResponse.status !== 200) {
-    throw new Error(`Buyer guide returned HTTP ${buyerGuideResponse.status}`)
+  const homepageCriticalCssChecks: RouteCriticalCssUsage[] = []
+  for (const locale of locales) {
+    const routePath = locale.code === 'en' ? '/' : `/${locale.code}`
+    const localizedResponse = routePath === '/' ? response : await fetch(`${origin}${routePath}`)
+    if (!localizedResponse.ok) throw new Error(`${routePath} returned HTTP ${localizedResponse.status}`)
+    const localizedHtml = routePath === '/' ? html : await localizedResponse.text()
+    const contentSecurityPolicy = localizedResponse.headers.get('content-security-policy') || ''
+    const inlineCriticalCss = findInlineCriticalCss(localizedHtml)
+    if (!inlineCriticalCss || !hasEntryCssPreload(localizedHtml) || !hasEntryCssLoader(localizedHtml)) {
+      throw new Error(`${routePath} did not render inline critical CSS and its asynchronous entry stylesheet`)
+    }
+    const localizedHeaderLayoutCss = routePath === '/' ? headerLayoutCss
+      : assertServerRenderedHeaderLayoutAndContentSecurityPolicy(localizedHtml, contentSecurityPolicy)
+    const fontFaces = assertRouteCriticalCssFontFaces(localizedHtml, inlineCriticalCss, contentSecurityPolicy, routePath, locale)
+    const gzipBytes = checkInlineCssBudget(inlineCriticalCss, localizedHeaderLayoutCss, maxInlineCriticalCssGzipBytes, routePath)
+    homepageCriticalCssChecks.push({ routePath, fontFaces, gzipBytes })
   }
-  const buyerGuideHtml = await buyerGuideResponse.text()
-  const buyerGuideCriticalCss = assertBuyerGuideCriticalCssAndContentSecurityPolicy(
-    buyerGuideHtml,
-    buyerGuideResponse.headers.get('content-security-policy') || '',
-  )
+
+  const buyerGuideCriticalCssChecks: RouteCriticalCssUsage[] = []
+  for (const locale of locales.filter(entry => entry.code === 'en' || entry.code === 'zh_cn')) {
+    const localePrefix = locale.code === 'en' ? '' : `/${locale.code}`
+    const routePath = `${localePrefix}/guides/wheelset-buyers`
+    const buyerGuideResponse = await fetch(`${origin}${routePath}`)
+    if (!buyerGuideResponse.ok) throw new Error(`${routePath} returned HTTP ${buyerGuideResponse.status}`)
+    const buyerGuideHtml = await buyerGuideResponse.text()
+    const contentSecurityPolicy = buyerGuideResponse.headers.get('content-security-policy') || ''
+    const buyerGuideCriticalCss = assertBuyerGuideCriticalCssAndContentSecurityPolicy(buyerGuideHtml, contentSecurityPolicy)
+    const buyerGuideHeaderLayoutCss = assertServerRenderedHeaderLayoutAndContentSecurityPolicy(buyerGuideHtml, contentSecurityPolicy)
+    const fontFaces = assertRouteCriticalCssFontFaces(buyerGuideHtml, buyerGuideCriticalCss, contentSecurityPolicy, routePath, locale)
+    const gzipBytes = checkInlineCssBudget(buyerGuideCriticalCss, buyerGuideHeaderLayoutCss, maxBuyerGuideCriticalCssGzipBytes, routePath)
+    buyerGuideCriticalCssChecks.push({ routePath, fontFaces, gzipBytes })
+
+    const blockingStylesheets = findStylesheetHrefs(buyerGuideHtml).filter(href => href.startsWith('/_nuxt/'))
+    if (blockingStylesheets.length > 0) {
+      throw new Error(`${routePath} Nuxt CSS is still blocking: ${blockingStylesheets.join(', ')}`)
+    }
+    const preloadedStylesheets = findNuxtStylesheetPreloadHrefs(buyerGuideHtml)
+    if (preloadedStylesheets.length === 0) {
+      throw new Error(`${routePath} full CSS stylesheets were not preloaded`)
+    }
+    for (const href of preloadedStylesheets) {
+      if (!existsSync(getAssetPath(href))) {
+        throw new Error(`Missing buyer guide stylesheet asset: ${href}`)
+      }
+    }
+  }
 
   const stylesheets = findStylesheetHrefs(html)
   const blockingEntryStylesheets = stylesheets.filter(href => new URL(href, origin).pathname.startsWith('/_nuxt/entry.'))
@@ -240,61 +368,11 @@ try {
     throw new Error(`Homepage entry CSS is still blocking: ${blockingEntryStylesheets.join(', ')}`)
   }
 
-  const inlineCriticalCss = findInlineCriticalCss(html)
-  if (!inlineCriticalCss) {
-    throw new Error('Homepage entry critical CSS was not inlined')
-  }
-  if (!/@font-face\b/i.test(inlineCriticalCss)) {
-    throw new Error('Homepage inline critical CSS is missing font-face declarations')
-  }
-  if (!hasEntryCssPreload(html)) {
-    throw new Error('Homepage entry CSS preload was not rendered')
-  }
-  if (!hasEntryCssLoader(html)) {
-    throw new Error('Homepage entry CSS async loader was not rendered')
-  }
-
-  const headerLayoutCssGzipBytes = gzipSync(headerLayoutCss).byteLength
-  const inlineCriticalCssGzipBytes = gzipSync(inlineCriticalCss + headerLayoutCss).byteLength
-  if (inlineCriticalCssGzipBytes > maxInlineCriticalCssGzipBytes) {
-    throw new Error(
-      `Homepage entry and header critical CSS is ${(inlineCriticalCssGzipBytes / 1024).toFixed(2)} KiB gzip; `
-      + `budget is ${(maxInlineCriticalCssGzipBytes / 1024).toFixed(0)} KiB`,
-    )
-  }
-
   const forbiddenStylesheets = stylesheets.filter(href =>
     forbiddenStylesheetNames.some(name => href.includes(name)),
   )
   if (forbiddenStylesheets.length > 0) {
     throw new Error(`Deferred UI CSS was rendered as blocking: ${forbiddenStylesheets.join(', ')}`)
-  }
-
-  const buyerGuideBlockingNuxtStylesheets = findStylesheetHrefs(buyerGuideHtml).filter(href => (
-    new URL(href, origin).pathname.startsWith('/_nuxt/')
-  ))
-  if (buyerGuideBlockingNuxtStylesheets.length > 0) {
-    throw new Error(
-      `Buyer guide Nuxt CSS is still blocking: ${buyerGuideBlockingNuxtStylesheets.join(', ')}`,
-    )
-  }
-
-  const buyerGuidePreloadedStylesheets = findNuxtStylesheetPreloadHrefs(buyerGuideHtml)
-  if (buyerGuidePreloadedStylesheets.length === 0) {
-    throw new Error('Buyer guide full CSS stylesheets were not preloaded')
-  }
-  for (const href of buyerGuidePreloadedStylesheets) {
-    if (!existsSync(getAssetPath(href))) {
-      throw new Error(`Missing buyer guide stylesheet asset: ${href}`)
-    }
-  }
-
-  const buyerGuideCriticalCssGzipBytes = gzipSync(buyerGuideCriticalCss + headerLayoutCss).byteLength
-  if (buyerGuideCriticalCssGzipBytes > maxBuyerGuideCriticalCssGzipBytes) {
-    throw new Error(
-      `Buyer guide critical CSS and header layout is ${(buyerGuideCriticalCssGzipBytes / 1024).toFixed(2)} KiB gzip; `
-      + `budget is ${(maxBuyerGuideCriticalCssGzipBytes / 1024).toFixed(0)} KiB`,
-    )
   }
 
   const blockingCssGzipBytes = stylesheets.reduce((total, href) => {
@@ -312,13 +390,15 @@ try {
     )
   }
 
-  console.log(
-    `[critical-css] OK: ${stylesheets.length} blocking stylesheet(s), `
-    + `${(blockingCssGzipBytes / 1024).toFixed(2)} KiB blocking gzip, `
-    + `${(inlineCriticalCssGzipBytes / 1024).toFixed(2)} KiB home entry and header critical gzip, `
-    + `${(buyerGuideCriticalCssGzipBytes / 1024).toFixed(2)} KiB buyer guide and header critical gzip `
-    + `(${(headerLayoutCssGzipBytes / 1024).toFixed(2)} KiB header)`,
+  const formatRouteUsage = ({ routePath, fontFaces, gzipBytes }: RouteCriticalCssUsage) => (
+    `${routePath} ${(gzipBytes / 1024).toFixed(2)} KiB / ${fontFaces} faces`
   )
+  console.log(
+    `[critical-css] OK: ${stylesheets.length} homepage blocking stylesheet(s), `
+    + `${(blockingCssGzipBytes / 1024).toFixed(2)} KiB blocking gzip`,
+  )
+  console.log(`[critical-css] Homepage routes: ${homepageCriticalCssChecks.map(formatRouteUsage).join(', ')}`)
+  console.log(`[critical-css] Buyer guide routes: ${buyerGuideCriticalCssChecks.map(formatRouteUsage).join(', ')}`)
 } catch (error: unknown) {
   console.error(`[critical-css] FAILED: ${error instanceof Error ? error.message : String(error)}`)
   if (logs.length > 0) {

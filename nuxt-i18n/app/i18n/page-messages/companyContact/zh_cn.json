@@ -39,6 +39,15 @@
       "description": "配备先进设备，专注于碳纤维铺层、精密成型和严格测试。"
     }
   },
+  "locationMap": {
+    "title": "我们的位置",
+    "getDirections": "查看路线",
+    "openGoogle": "在 Google 地图中打开",
+    "openApple": "在 Apple 地图中打开",
+    "loadMap": "加载互动地图",
+    "previewAlt": "地图预览",
+    "iframeTitle": "Google 地图"
+  },
   "bank": {
     "title": "电汇信息（B2B/批发）",
     "description": "适用于批发合作伙伴和 OEM/ODM 客户。",

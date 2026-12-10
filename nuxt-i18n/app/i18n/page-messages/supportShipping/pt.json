@@ -1,0 +1,22 @@
+{
+  "title": "Informações de envio",
+  "intro": "Esta página apresenta um resumo das nossas modalidades de envio, incluindo os prazos de preparação, as opções de entrega e o que esperar de uma encomenda internacional.",
+  "sections": {
+    "overview": {
+      "title": "Visão geral",
+      "body": "Reuniremos aqui as principais orientações para o envio de conjuntos de rodas e componentes. Mais tarde, acrescentaremos exemplos por região, prazos de entrega habituais e ligações para guias mais específicos."
+    },
+    "processing": {
+      "title": "Processamento e preparação de encomendas",
+      "body": "O prazo de processamento pode variar consoante o conjunto de rodas esteja em stock ou seja montado por encomenda. Explicaremos quanto tempo demora habitualmente a preparação antes de entregar a encomenda à transportadora e de que forma a montagem de rodas por medida afeta esse prazo."
+    },
+    "international": {
+      "title": "Envios internacionais e alfândega",
+      "body": "Nas entregas internacionais, o desalfandegamento e os direitos de importação locais podem afetar o prazo de entrega. Esta secção incluirá mais tarde os destinos mais comuns, exemplos de como são tratados os direitos aduaneiros e informações sobre os documentos que eventualmente acompanham o envio."
+    },
+    "comingSoon": {
+      "title": "Mais informações em breve",
+      "body": "Se precisar agora de informações específicas sobre o envio, contacte a nossa equipa de apoio e indique o seu país e os produtos que lhe interessam. Podemos partilhar os dados mais recentes enquanto completamos esta página."
+    }
+  }
+}

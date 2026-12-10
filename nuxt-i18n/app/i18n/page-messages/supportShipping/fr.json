@@ -1,0 +1,22 @@
+{
+  "title": "Informations sur la livraison",
+  "intro": "Cette page présente nos modalités d’expédition, notamment les délais de préparation, les options de livraison et le déroulement des commandes internationales.",
+  "sections": {
+    "overview": {
+      "title": "Vue d’ensemble",
+      "body": "Nous réunirons ici les principales consignes d’expédition pour les paires de roues et les composants. Nous ajouterons ensuite des exemples par région, les délais de livraison habituels et des liens vers des guides plus détaillés."
+    },
+    "processing": {
+      "title": "Traitement et préparation des commandes",
+      "body": "Le délai de traitement peut varier selon que la paire de roues est en stock ou assemblée à la commande. Nous préciserons le temps généralement nécessaire avant la remise du colis au transporteur et l’incidence du montage de roues sur mesure sur ce délai."
+    },
+    "international": {
+      "title": "Livraison internationale et douane",
+      "body": "Pour les livraisons internationales, le dédouanement et les droits d’importation locaux peuvent influer sur le délai de livraison. Cette rubrique présentera ensuite les destinations courantes, des exemples de traitement des droits de douane et les éventuels documents joints à l’envoi."
+    },
+    "comingSoon": {
+      "title": "Informations complémentaires à venir",
+      "body": "Si vous avez besoin de précisions dès maintenant, contactez notre service client en indiquant votre pays et les produits qui vous intéressent. Nous pourrons vous communiquer les informations à jour pendant que nous complétons cette page."
+    }
+  }
+}

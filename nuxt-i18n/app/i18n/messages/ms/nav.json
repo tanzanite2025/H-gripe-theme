@@ -2,5 +2,14 @@
   "home": "Laman Utama",
   "shop": "Kedai",
   "about": "Tentang Kami",
-  "contact": "Hubungi"
+  "contact": "Hubungi",
+  "guideTabs": {
+    "tireFrameClearance": "Ruang antara tayar dengan rangka",
+    "schwalbeCircumference": "Lilitan tayar Schwalbe",
+    "tubeless": "Tayar tanpa tiub dan pemasangan",
+    "overview": "Ringkasan pembelian",
+    "safetyInstructions": "Arahan keselamatan",
+    "sampleAssembly": "Pemasangan roda dan binaan tersuai",
+    "appearanceLogo": "Kemasan dan logo"
+  }
 }

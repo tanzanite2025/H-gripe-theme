@@ -1,0 +1,133 @@
+{
+  "title": "グローバルパートナー",
+  "seo": {
+    "title": "グローバルパートナーとOEM/ODM製造ネットワーク",
+    "factoryTitle": "{brandName} 自転車ホイール工場",
+    "description": "世界各地の自転車製造パートナーをご紹介します。厦門の本社から、{countriesAndRegionsMinimumCount}+か国の{brandPartnersMinimumCount}+以上のブランドに、OEM/ODMカーボンリム、精密なホイール組み、静音ハブソリューションを提供しています。"
+  },
+  "hero": {
+    "tagline": "ブランド、販売店、ホイールビルダー、レースチーム向けのホイール部品とパートナーシップ"
+  },
+  "partnershipChannels": {
+    "title": "パートナーシップの窓口を選択",
+    "description": "事業やライドプロジェクトに合わせた3つの協業方法をご用意しています。",
+    "conditionsNote": "パートナーシップ条件はプロジェクトごとに相談します。OEM/ODMの最小注文数、サンプル費用、その他のプロジェクト費用は見積もりで確定します。",
+    "contactEyebrow": "パートナーシップに関するお問い合わせ",
+    "contactPanelTitle": "パートナーシップのご要望をお聞かせください",
+    "contactPanelDescription": "メールまたはカスタマーサービスチャットでプロジェクトをご紹介いただき、該当するパートナーシップ条件をご相談ください。",
+    "oemOdmDetails": "OEM/ODMの対応力と進行手順",
+    "oemOdm": {
+      "audience": "自転車ブランドと製品チーム向け",
+      "description": "製品要件に合わせて、プライベートブランドのリムやカスタムホイールセットを開発します。",
+      "features": {
+        "tooling": "専用金型の開発と製品設計",
+        "privateLabelAndWheelsets": "プライベートブランドのカーボンリムと特注ホイールセットの一括製作",
+        "drawingsAndSampleTesting": "技術図面の確認とサンプル試験"
+      },
+      "cta": "OEMの最小注文数と納期を相談",
+      "contactDescription": "製品、カスタマイズの要件、予定注文数をお知らせください。OEM/ODMの最小注文数、サンプル試験、納期についてご案内します。",
+      "emailSubject": "OEM/ODMのお問い合わせ：最小注文数と納期"
+    },
+    "dealerBuilder": {
+      "audience": "自転車店と独立系ホイールビルダー向け",
+      "description": "卸売チャネルを通じて、店舗やホイール組み事業に必要な部品を調達できます。",
+      "features": {
+        "mixedOrders": "複数製品を組み合わせた少量注文",
+        "technicalSupport": "製品選びとホイール組みに関する専任サポート",
+        "wholesalePricing": "販売店とビルダー向け卸売価格"
+      },
+      "cta": "販売店・ビルダー向け卸売を相談",
+      "contactDescription": "自転車店またはホイール組み事業、仕入れニーズ、市場についてお聞かせください。卸売、混載注文、技術サポートをご相談いただけます。",
+      "emailSubject": "販売店 / ビルダー向け卸売のお問い合わせ"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "クラブ、プロ選手、アマチュアライダー向け",
+      "description": "トレーニング、ライド、レースを通じたスポンサー支援や機材検証について相談できます。",
+      "features": {
+        "clubsAndRiders": "国内外のクラブやライダーとの協業",
+        "sponsorship": "スポンサー支援と機材サポートのご提案",
+        "equipmentValidation": "トレーニングやレースでの機材検証とフィードバック"
+      },
+      "cta": "チーム / アンバサダーとのパートナーシップを提案",
+      "contactDescription": "クラブやライダーとしての活動歴、予定している活動、機材のニーズをお知らせください。スポンサー支援や機材検証についてご相談いただけます。",
+      "emailSubject": "レースチーム / アンバサダーのパートナーシップ提案"
+    }
+  },
+  "stats": {
+    "asOf": "現在",
+    "countries": {
+      "label": "国・地域",
+      "description": "これまでにサービスを提供した国と地域。"
+    },
+    "brandPartners": {
+      "label": "ブランドパートナー",
+      "description": "OEM/ODMプロジェクトで協業したブランド。"
+    },
+    "productsDelivered": {
+      "label": "納品済み製品",
+      "description": "ホイール部品の累計出荷数。"
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "認証と規格",
+    "description": "対象製品のレース承認、規格試験、輸出適合に関するサポート。",
+    "uci": {
+      "title": "UCIレース承認",
+      "description": "承認済みホイールモデルは、対象となる大会での使用に関する国際自転車競技連合（UCI）の要件を満たしています。"
+    },
+    "iso": {
+      "title": "安全性・寸法規格",
+      "description": "製品は自転車安全試験 ISO 4210、およびタイヤとリムの寸法要件 ISO 5775 に適合しています。"
+    },
+    "sgs": {
+      "title": "100,000サイクルのドラム疲労試験",
+      "description": "ホイールセットは、繰り返し荷重に対する耐久性を評価するSGS動的ドラム疲労試験を100,000サイクル以上で完了しています。"
+    },
+    "exportCompliance": {
+      "title": "国際輸出適合",
+      "description": "対象製品には、仕向け市場向けのTUV認証とCE適合文書があります。"
+    },
+    "scopeNote": "認証と試験は特定の製品モデルに適用されます。適用範囲と結果は、該当する証明書および報告書をご確認ください。",
+    "contactCta": "証明書・試験報告書について問い合わせる"
+  },
+  "confidentiality": "パートナーのブランドやプロジェクトに関する機密保持契約を尊重します。パートナー数には公開・非公開の協業が含まれます。地図と一覧には、双方が公開を承認した情報のみを掲載しています。",
+  "whyPartner": {
+    "title": "私たちの協業方法",
+    "trust": {
+      "title": "プロジェクトの相談",
+      "description": "プロジェクトの製品仕様、価格、スケジュールについて相談します。"
+    },
+    "technology": {
+      "title": "製品開発",
+      "description": "リム、ハブ、ホイール組みに関する設計、サンプル、製造要件を確認します。"
+    },
+    "support": {
+      "title": "納品の調整",
+      "description": "各プロジェクトの梱包、発送、納品後のご質問に対応します。"
+    }
+  },
+  "map": {
+    "title": "厦門からパートナーシップを始めましょう",
+    "description": "世界各地のブランド、自転車店、サイクリングチーム向けに、ホイール部品とパートナーシップサービスを提供します。",
+    "directoryTitle": "パートナーと連絡拠点",
+    "directoryHeading": "公開パートナー一覧",
+    "contactEyebrow": "パートナーシップに関するお問い合わせ",
+    "contactTitle": "次のプロジェクトについて相談しましょう",
+    "contactDescription": "ブランド、自転車店、サイクリングチームの皆さまから、製品やパートナーシップについてのお問い合わせをお待ちしています。",
+    "contactCta": "パートナーシップを相談",
+    "locationHeading": "連絡拠点",
+    "xiamenLocation": "中国・厦門",
+    "contactTeam": "連絡チーム",
+    "xiamenContactMarker": "厦門 · 連絡チーム",
+    "contactLocationDescription": "厦門のチームが製品開発、調達、プロジェクトに関するお問い合わせを担当します。",
+    "partnerWebsite": "パートナーのウェブサイトを見る",
+    "svgTitle": "パートナーと厦門の連絡チームの所在地マップ",
+    "svgDescription": "中国・厦門にある連絡チームの場所を示した簡易世界地図です。",
+    "svgDescriptionWithPartners": "厦門の連絡チームと、公開掲載の承認を得たパートナーを示す世界地図です。地図上のマーカーまたは一覧からパートナーを選択できます。",
+    "partnerTypes": {
+      "oemOdm": "OEM/ODMブランドパートナー",
+      "dealerBuilder": "自転車店 / ホイールビルダー",
+      "teamsAndAmbassadors": "チーム / サイクリングアンバサダー"
+    }
+  }
+}

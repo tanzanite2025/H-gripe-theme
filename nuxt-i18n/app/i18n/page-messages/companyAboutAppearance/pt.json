@@ -1,0 +1,132 @@
+{
+  "title": "Aparência e personalização do aro de carbono",
+  "seo": {
+    "title": "Acabamentos de aro de carbono e padrões de trama: logotipos UD, sem pintura, 3K/12K e laser",
+    "description": "Compare revestimentos UD, acabamentos de carbono bruto/sem pintura, padrões de sarja e mármore 3K/12K e aros foscos versus brilhantes. Explore logotipos de laser e prazos de entrega personalizados.",
+    "imageAlt": "Gravação a laser de um logotipo em um aro de fibra de carbono",
+    "breadcrumbHome": "Página inicial",
+    "videoName": "Gravação a laser de um logotipo em um aro de bicicleta de carbono",
+    "videoDescription": "Imagens de fábrica mostrando equipamento a laser gravando um logotipo no aro de uma bicicleta de carbono. Esta é a gravação do logotipo; o tratamento a laser de uma pista de freio tem compensações separadas entre fricção e superfície de carbono."
+  },
+  "intro": "Nosso foco atual são revestimentos UD, superfícies sem pintura e logotipos gravados a laser. Escolha entre um revestimento UD e uma superfície sem pintura e, em seguida, confirme o método do logotipo para o acabamento escolhido. Outras aparências estão disponíveis mediante pedido personalizado e requerem tempo de produção adicional.",
+  "primaryAppearance": {
+    "label": "Foco atual",
+    "ud": {
+      "name": "Revestimento UD",
+      "description": "Nossa principal opção de revestimento de aro confere à superfície uma aparência simples. Também pode ser aplicado sobre tecido de carbono 3K; consulte as especificações específicas do aro para o material subjacente e a disposição."
+    },
+    "paintless": {
+      "name": "Superfície sem pintura",
+      "description": "Mantém a superfície de carbono sem processo de pintura adicional. Este é o nosso principal acabamento superficial."
+    },
+    "laserLogo": {
+      "name": "Logotipos gravados a laser",
+      "description": "Nosso principal método para adicionar logotipos e letras. A gravação do logotipo tem uma finalidade diferente do tratamento a laser de uma pista de freio."
+    }
+  },
+  "customizationLeadTime": "Outros padrões de carbono, acabamentos pintados e níveis de brilho ainda estão disponíveis mediante pedido personalizado, com tempos de produção mais longos do que nossas opções principais. Confirme a disponibilidade e o tempo adicional para o modelo e design do seu aro antes de fazer o pedido.",
+  "images": {
+    "weavePatternsAlt": "Comparação da aparência de um revestimento UD e padrões de aro de carbono borboleta, mármore, 3K e 12K",
+    "weavePatternsCaption": "Referência de aparência · Revestimento UD é nossa principal opção; outras aparências requerem personalização",
+    "surfaceFinishesAlt": "Comparação de acabamentos de aro de carbono fosco, acetinado, brilhante, sem pintura e cristal",
+    "surfaceFinishesCaption": "Referência de superfície · Paintless é a nossa principal opção; confirme prazos de entrega personalizados para outros acabamentos"
+  },
+  "sections": {
+    "primaryAppearance": "Nossas principais opções de aparência",
+    "customAppearance": "Padrões personalizados de trama de carbono e acabamentos de superfície",
+    "weavePatterns": "Padrões de trama de fibra de carbono: 3K, 12K, sarja e mármore",
+    "glossLevels": "Jantes de carbono fosco vs acetinado vs brilhante",
+    "brakeTracks": "Resistência ao calor e tratamento de superfície da pista de freio",
+    "laserEngraving": "Logotipos gravados a laser"
+  },
+  "rimBrakeOnly": "(Apenas freio de aro)",
+  "weaves": {
+    "butterfly": {
+      "name": "Borboleta",
+      "description": "Padrão orgânico único com alto impacto visual."
+    },
+    "marble": {
+      "name": "Mármore",
+      "description": "Textura semelhante a pedra, ousada e distinta."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Tabuleiro de xadrez clássico com visual equilibrado."
+    },
+    "threeKTwillVertical": {
+      "name": "Sarja 3K (Vertical)",
+      "description": "Tecido diagonal com aparência dinâmica."
+    },
+    "threeKTwillHorizontal": {
+      "name": "Sarja 3K (horizontal)",
+      "description": "Sarja horizontal com estética moderna."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Tecido grosso com textura visual poderosa."
+    },
+    "twelveKTwillVertical": {
+      "name": "Sarja 12K (Vertical)",
+      "description": "Tecido diagonal ousado em um layout vertical."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "Sarja 12K (horizontal)",
+      "description": "Sarja horizontal com estilo agressivo."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Fosco",
+      "description": "Uma aparência de baixo brilho. Confirme o tratamento de superfície e o prazo de entrega personalizado."
+    },
+    "satin": {
+      "name": "Cetim",
+      "description": "Brilho suave com textura equilibrada."
+    },
+    "glossy": {
+      "name": "Brilhante",
+      "description": "Alto brilho com aparência premium."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Resistência ao calor da pista de freio: 260°C",
+    "resinDescription": "Usamos um sistema de resina otimizado para alta temperatura. A especificação de resistência ao calor para a pista de freio como um todo é de 260°C.",
+    "recommendedLabel": "Primeira escolha recomendada",
+    "standardTitle": "Pista de freio padrão com superfície otimizada",
+    "standardDescription": "Recomendamos a aparência padrão com sua superfície já otimizada como primeira escolha para uma pista de freio. A superfície específica depende do modelo de jante selecionado.",
+    "optionalLabel": "Personalização opcional · Considere a compensação",
+    "laserTitle": "Pista de freio tratada a laser",
+    "laserBenefit": "Tratamento a laser e outros tratamentos de superfície estão disponíveis para a pista de freio. O tratamento a laser aumenta o atrito da superfície.",
+    "laserTradeoff": "O tratamento a laser também afeta a camada externa de fibra de carbono. Embora essas configurações tenham sido testadas, os testes não as tornam uma solução perfeita. Considere esta compensação antes de escolher."
+  },
+  "laser": {
+    "body": "A gravação a laser é o nosso principal método para adicionar logotipos e letras. Depois de escolher um revestimento UD ou uma superfície sem pintura, confirme a colocação do logotipo e o efeito de gravação para o seu acabamento específico. Decalques tradicionais, gráficos pintados e outras opções estão disponíveis mediante pedido personalizado com tempo de produção adicional.",
+    "bullets": {
+      "0": "Cria o logotipo na superfície do aro sem aplicar um decalque separado.",
+      "1": "Confirme a arte, o posicionamento e a aparência desejada antes de fazer o pedido.",
+      "2": "Outros métodos de logotipo permanecem disponíveis mediante pedido personalizado; confirme o tempo de produção adicional separadamente."
+    },
+    "guideNote": "Este vídeo mostra a gravação do logotipo. Para obter os benefícios do atrito e a compensação da superfície de carbono das esteiras de freio tratadas a laser, consulte a seção sobre esteiras de freio acima.",
+    "videoAlt": "Vídeo do processo de gravação a laser do logotipo do aro de carbono",
+    "watchVideo": "Assista ao vídeo de gravação de logotipo"
+  },
+  "selectionAdvice": {
+    "footer": "Para pedidos de OEM, equipe ou marca, entre em contato conosco para confirmar o modelo do aro, a arte do logotipo, os requisitos de aparência e o prazo de entrega."
+  },
+  "relatedResources": {
+    "title": "Guias relacionados e pedidos personalizados",
+    "buyingGuide": {
+      "title": "Aparência do rodado e guia do logotipo",
+      "description": "Saiba mais sobre como escolher aparências e logotipos de rodados."
+    },
+    "oemCustomization": {
+      "title": "Personalização OEM / ODM",
+      "description": "Explore os serviços disponíveis para pedidos de equipe e marca."
+    },
+    "customizationContact": {
+      "title": "Confirme seu design e prazo de entrega",
+      "description": "Entre em contato conosco para confirmar o modelo do aro, arte do logotipo, acabamento e prazo de produção."
+    }
+  },
+  "closeVideo": "Fechar vídeo"
+}

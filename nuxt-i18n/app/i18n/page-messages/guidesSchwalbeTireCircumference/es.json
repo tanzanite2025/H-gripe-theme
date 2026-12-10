@@ -1,0 +1,20 @@
+{
+  "title": "Guía de circunferencia de neumáticos Schwalbe",
+  "intro": "Valores de referencia de la circunferencia de neumáticos Schwalbe para bicicleta, organizados por medida en pulgadas y ETRTO. La circunferencia con el neumático montado varía según la anchura de la llanta, la presión y la carga del ciclista. Para configurar el ciclocomputador con precisión, mide la rueda inflada.",
+  "circumference": {
+    "title": "Referencias de circunferencia de neumáticos Schwalbe",
+    "intro": "A menudo se necesita conocer la circunferencia exacta del neumático para configurar con precisión un ciclocomputador. La circunferencia de la rueda varía según la anchura interna de la llanta, la protección antipinchazos, la presión y la carga. Los valores siguientes son aproximados y no sustituyen la medición del neumático montado.",
+    "test": "Para configurar el ciclocomputador con precisión, recomendamos una sencilla prueba de rodadura con el ciclista sentado en la bicicleta: coloca la válvula de la rueda delantera abajo, en la posición de las seis, y marca el suelo. Haz avanzar la bicicleta lo más recta posible hasta que la válvula vuelva a las seis y mide la distancia entre las dos marcas.",
+    "caption": "Circunferencia aproximada de neumáticos de bicicleta en milímetros, por medida en pulgadas y ETRTO",
+    "headers": {
+      "wheelSize": "Medida de rueda",
+      "etrto": "Medida ETRTO",
+      "circumference": "Circunferencia aproximada de la rueda"
+    },
+    "visualTitle": "Gráfico visual de referencia"
+  },
+  "images": {
+    "circumferenceAlt": "Gráfico de la circunferencia aproximada de neumáticos Schwalbe para bicicleta, por medida en pulgadas y ETRTO",
+    "circumferenceCaption": "Gráfico de referencia de circunferencias aproximadas de neumáticos"
+  }
+}

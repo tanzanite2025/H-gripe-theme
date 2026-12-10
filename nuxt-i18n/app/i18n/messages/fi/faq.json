@@ -13,6 +13,7 @@
     "loadingAnswers": "Ladataan vastauksia",
     "illustrationAlt": "FAQ-kuvitus",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Näytä lähdesivu",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "Vastauksia ei voitu ladata. Yritä uudelleen.",

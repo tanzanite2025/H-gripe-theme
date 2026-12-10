@@ -45,6 +45,115 @@ func TestCalculateWheelsetLacingAngularLayoutCoversRegisteredTopologySpokes(t *t
 	}
 }
 
+func TestCalculateWheelsetLacingAngularLayoutBalancesJbendUniformTwoToOneWithoutChangingOtherLayouts(t *testing.T) {
+	catalog := NewDefaultCatalog()
+	eighteenHoleJBendTopology, err := catalog.Get("18h-uniform-2to1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	eighteenHoleJBendLayout, err := CalculateWheelsetLacingAngularLayout(
+		WheelsetLacingAngularLayoutRequest{TopologyID: eighteenHoleJBendTopology.ID},
+		eighteenHoleJBendTopology,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	driveSpokeCount := 0
+	for _, spoke := range eighteenHoleJBendLayout.Spokes {
+		if spoke.Side != SideA {
+			continue
+		}
+		driveSpokeCount++
+		wantRelativeAngle := 55 * math.Pi / 180
+		if spoke.Type == SpokeTypeTrailing {
+			wantRelativeAngle = -wantRelativeAngle
+		}
+		if math.Abs(spoke.RelativeAngleRadians-wantRelativeAngle) > 1e-9 {
+			t.Fatalf("18H J-bend drive spoke %d relative angle = %v radians, want %v", spoke.ID, spoke.RelativeAngleRadians, wantRelativeAngle)
+		}
+	}
+	if driveSpokeCount != 12 {
+		t.Fatalf("18H J-bend drive spoke count = %d, want 12", driveSpokeCount)
+	}
+
+	for _, driveSideHole := range eighteenHoleJBendLayout.HubHolesA {
+		nearestNonDriveHolePhaseDifference := math.Pi
+		for _, nonDriveSideHole := range eighteenHoleJBendLayout.HubHolesB {
+			phaseDifference := math.Abs(normalizeWheelsetLacingAngularDifference(
+				driveSideHole.AngleRadians - nonDriveSideHole.AngleRadians,
+			))
+			if phaseDifference < nearestNonDriveHolePhaseDifference {
+				nearestNonDriveHolePhaseDifference = phaseDifference
+			}
+		}
+		if math.Abs(nearestNonDriveHolePhaseDifference-math.Pi/12) > 1e-9 {
+			t.Fatalf("18H J-bend drive flange hole %d is %v radians from the nearest non-drive hole, want a half-pitch separation", driveSideHole.ID, nearestNonDriveHolePhaseDifference)
+		}
+	}
+
+	twentyFourHoleJBendTopology, err := catalog.Get("24h-uniform-2to1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	twentyFourHoleJBendLayout, err := CalculateWheelsetLacingAngularLayout(
+		WheelsetLacingAngularLayoutRequest{TopologyID: twentyFourHoleJBendTopology.ID},
+		twentyFourHoleJBendTopology,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	driveSpokeCount = 0
+	for _, spoke := range twentyFourHoleJBendLayout.Spokes {
+		if spoke.Side != SideA {
+			continue
+		}
+		driveSpokeCount++
+		wantRelativeAngle := 41.25 * math.Pi / 180
+		if spoke.Type == SpokeTypeTrailing {
+			wantRelativeAngle = -wantRelativeAngle
+		}
+		if math.Abs(spoke.RelativeAngleRadians-wantRelativeAngle) > 1e-9 {
+			t.Fatalf("24H J-bend drive spoke %d relative angle = %v radians, want %v", spoke.ID, spoke.RelativeAngleRadians, wantRelativeAngle)
+		}
+	}
+	if driveSpokeCount != 16 {
+		t.Fatalf("24H J-bend drive spoke count = %d, want 16", driveSpokeCount)
+	}
+
+	twentyFourHoleSymmetricJBendTopology, err := catalog.Get("24h-symmetric-1to1-2x")
+	if err != nil {
+		t.Fatal(err)
+	}
+	twentyFourHoleSymmetricJBendLayout, err := CalculateWheelsetLacingAngularLayout(
+		WheelsetLacingAngularLayoutRequest{TopologyID: twentyFourHoleSymmetricJBendTopology.ID},
+		twentyFourHoleSymmetricJBendTopology,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for index, driveSideHole := range twentyFourHoleSymmetricJBendLayout.HubHolesA {
+		wantAngle := float64(index)*2*math.Pi/12 - math.Pi/2 + math.Pi/24
+		if math.Abs(normalizeWheelsetLacingAngularDifference(driveSideHole.AngleRadians-wantAngle)) > 1e-9 {
+			t.Fatalf("24H 1:1 J-bend drive flange hole %d angle changed to %v radians, want %v", driveSideHole.ID, driveSideHole.AngleRadians, wantAngle)
+		}
+	}
+
+	eighteenHoleStraightPullTopology, err := catalog.Get("18h-uniform-2to1-straight-pull")
+	if err != nil {
+		t.Fatal(err)
+	}
+	eighteenHoleStraightPullLayout, err := CalculateWheelsetLacingAngularLayout(
+		WheelsetLacingAngularLayoutRequest{TopologyID: eighteenHoleStraightPullTopology.ID},
+		eighteenHoleStraightPullTopology,
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(eighteenHoleStraightPullLayout.HubHolesA) != 6 {
+		t.Fatalf("18H straight-pull drive flange has %d holes, want 6 paired anchors", len(eighteenHoleStraightPullLayout.HubHolesA))
+	}
+}
+
 func TestCalculateWheelsetLacingAngularLayoutG3SpacingDefaultsAndCustomClosure(t *testing.T) {
 	topology, err := NewDefaultCatalog().Get("21h-g3-2to1")
 	if err != nil {

@@ -1,0 +1,22 @@
+{
+  "title": "Informazioni sulla spedizione",
+  "intro": "Questa pagina riepiloga le nostre modalità di spedizione, tra cui i tempi di preparazione, le opzioni di consegna e le informazioni utili per gli ordini internazionali.",
+  "sections": {
+    "overview": {
+      "title": "Panoramica",
+      "body": "Qui raccoglieremo le principali indicazioni per la spedizione di set di ruote e componenti. In seguito aggiungeremo esempi per varie aree geografiche, i tempi di consegna abituali e i link a guide più dettagliate."
+    },
+    "processing": {
+      "title": "Elaborazione e preparazione degli ordini",
+      "body": "I tempi di elaborazione possono variare a seconda che il set di ruote sia a magazzino o venga assemblato su ordinazione. Spiegheremo quanto richiede di solito la preparazione dell’ordine prima della consegna al corriere e come incidono i servizi di assemblaggio su misura."
+    },
+    "international": {
+      "title": "Spedizioni internazionali e dogana",
+      "body": "Per le consegne internazionali, lo sdoganamento e i dazi locali all’importazione possono influire sui tempi di consegna. In questa sezione aggiungeremo le destinazioni più comuni, esempi di gestione dei dazi e informazioni sui documenti eventualmente allegati alla spedizione."
+    },
+    "comingSoon": {
+      "title": "Altri dettagli in arrivo",
+      "body": "Se le servono subito informazioni specifiche sulla spedizione, contatti il nostro servizio clienti indicando il suo Paese e i prodotti che le interessano. Potremo così fornirle i dettagli aggiornati mentre completiamo questa pagina."
+    }
+  }
+}

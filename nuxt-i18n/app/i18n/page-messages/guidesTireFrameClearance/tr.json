@@ -1,0 +1,47 @@
+{
+  "title": "Lastik ve Kadro Boşluğu Rehberi",
+  "intro": "Özellikle geniş lastiklerde, kadroya sığıp sığmayacakları sıkça merak edilir. Bisiklet modelleri çok farklı olduğundan her kadroyu kontrol edemeyiz. Aşağıdaki tablolarda Schwalbe çizelgelerinden alınan lastik genişliği ve çapı referans değerleri yer alır. Montajdan önce bu değerleri kadro, maşa ve arka çubuklardaki mevcut boşlukla karşılaştırın. Gerçek ölçüler jant iç genişliğine, lastik basıncına, yüke ve lastik-jant kombinasyonuna göre değişebilir.",
+  "measurement": {
+    "title": "Kadro boşluğunu kontrol etmeden önce A, B ve C ölçülerini anlayın",
+    "intro": "A yatay maksimum genişliktir. Schwalbe, B ve C değerlerini çap olarak verir: maksimum çap ve maksimum genişlikte omuz çapı. Şemada, jant omzu referans alınarak ilgili üst ölçüm noktaları dikey oklarla gösterilir.",
+    "important": "Önemli: B ve C, jant kenarından tek tarafta ölçülen yükseklik değildir. Jant omzunun üzerindeki yüksekliği tahmin etmek için bildirilen çaptan jant damak oturma çapını çıkarıp sonucu ikiye bölün.",
+    "items": {
+      "width": {
+        "title": "Maksimum lastik genişliği",
+        "body": "Maksimum hava basıncında takılı lastiğin, dış diş çıkıntısından karşı dış çıkıntıya kadar ölçülen en geniş dış ölçüsüdür. Lastik ile kadro, maşa veya arka çubuklar arasındaki yanal boşluğu kontrol etmek için A değerini kullanın."
+      },
+      "diameter": {
+        "title": "Maksimum dış çap",
+        "body": "Takılı lastik ve tekerlek için Schwalbe'nin maksimum çap değeridir. Şişirilmiş sırtın veya diş çıkıntısının en yüksek noktası üzerinden geçen tam dış çapı ifade eder. En büyük toplam radyal dış sınırı kontrol etmek için B değerini kullanın. Jant omzunun üzerindeki tek taraflı yükseklik için (B - jant damak oturma çapı) / 2 formülünü kullanın."
+      },
+      "shoulder": {
+        "title": "Maksimum genişlikte omuz çapı",
+        "body": "Lastiğin maksimum genişliğe ulaştığı noktada ölçülen Schwalbe omuz çapıdır. Bu, söz konusu omuz seviyesindeki tam çapı ifade eder ve dişli lastiklerde genellikle en dış omuz dişlerinin yakınına denk gelir. Jant omzunun üzerindeki tek taraflı yükseklik için (C - jant damak oturma çapı) / 2 formülünü kullanın."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "maksimum lastik genişliği, maksimum lastik çapı ve maksimum genişlikte omuz çapı dahil; ölçüler milimetredir",
+    "headers": {
+      "wheelSize": "Tekerlek boyutu",
+      "etrto": "ETRTO boyutu",
+      "tire": "Lastik modeli",
+      "maxWidth": "Maksimum genişlik (A)",
+      "maxDiameter": "Maksimum çap (B)",
+      "shoulderDiameter": "Maksimum genişlikte omuz çapı (C)"
+    },
+    "tables": {
+      "24-26-inch": "24 ve 26 inç lastikler için kadro boşluğu",
+      "27-29-inch": "27, 27,5, 28 ve 29 inç lastikler için kadro boşluğu"
+    }
+  },
+  "images": {
+    "measurementAlt": "Lastik-kadro boşluğu ölçümlerini gösteren şema: A maksimum genişlik, B maksimum çap ve C omuz çapı",
+    "measurementCaption": "A, B ve C ölçülerinin ölçüm şeması",
+    "chart2729Alt": "27,5, 28 ve 29 inç lastikler için Schwalbe kadro boşluğu çizelgesi",
+    "chart2729Caption": "Referans çizelgesi: 27,5, 28 ve 29 inç lastikler",
+    "chart2426Alt": "24 ve 26 inç lastikler için Schwalbe kadro boşluğu çizelgesi",
+    "chart2426Caption": "Referans çizelgesi: 24 ve 26 inç lastikler"
+  },
+  "sourceChartsTitle": "Kaynak çizelge görselleri"
+}

@@ -1,0 +1,132 @@
+{
+  "title": "Aussehen und Anpassung der Carbonfelge",
+  "seo": {
+    "title": "Carbon-Felgenoberflächen und Webmuster: UD, lackfrei, 3K/12K und Laserlogos",
+    "description": "Vergleichen Sie UD-Beschichtungen, rohe/lackierte Carbon-Oberflächen, 3K/12K-Twill- und Marmormuster sowie matte und glänzende Felgen. Entdecken Sie Laserlogos und individuelle Lieferzeiten.",
+    "imageAlt": "Lasergravur eines Logos auf einer Carbonfaserfelge",
+    "breadcrumbHome": "Zuhause",
+    "videoName": "Lasergravur eines Logos auf einer Carbon-Fahrradfelge",
+    "videoDescription": "Fabrikaufnahmen, die zeigen, wie Lasergeräte ein Logo auf eine Carbon-Fahrradfelge gravieren. Dies ist eine Logo-Gravur; Die Laserbehandlung einer Bremsschiene hat unterschiedliche Kompromisse bei Reibung und Kohlenstoffoberfläche."
+  },
+  "intro": "Unser aktueller Fokus liegt auf UD-Beschichtungen, lackfreien Oberflächen und lasergravierten Logos. Wählen Sie zwischen einer UD-Beschichtung und einer lackfreien Oberfläche und bestätigen Sie dann die Logo-Methode für Ihr gewähltes Finish. Andere Erscheinungsbilder sind auf Sonderbestellung erhältlich und erfordern zusätzliche Produktionszeit.",
+  "primaryAppearance": {
+    "label": "Aktueller Schwerpunkt",
+    "ud": {
+      "name": "UD-Beschichtung",
+      "description": "Unsere Variante der Hauptrandbeschichtung verleiht der Oberfläche ein schlichtes Aussehen. Es kann auch auf 3K-Carbongewebe aufgetragen werden; Konsultieren Sie die spezifischen Felgenspezifikationen für das zugrunde liegende Material und den Aufbau."
+    },
+    "paintless": {
+      "name": "Lackfreie Oberfläche",
+      "description": "Behält die Carbonoberfläche ohne zusätzlichen Lackiervorgang. Dies ist unser Hauptoberflächenfinish."
+    },
+    "laserLogo": {
+      "name": "Lasergravierte Logos",
+      "description": "Unsere Hauptmethode zum Hinzufügen von Logos und Schriftzügen. Die Logogravur dient einem anderen Zweck als die Laserbehandlung einer Bremsschiene."
+    }
+  },
+  "customizationLeadTime": "Andere Carbonmuster, Lackierungen und Glanzgrade sind weiterhin auf Sonderbestellung erhältlich, wobei die Produktionszeiten länger sind als bei unseren Hauptoptionen. Bestätigen Sie vor der Bestellung die Verfügbarkeit und die zusätzliche Zeit für Ihr Felgenmodell und -design.",
+  "images": {
+    "weavePatternsAlt": "Vergleich des Aussehens einer UD-Beschichtung und der Felgenmuster „Butterfly“, „Marmor“, „3K“ und „12K“ aus Carbon",
+    "weavePatternsCaption": "Aussehensreferenz · UD-Beschichtung ist unsere Hauptoption; Andere Erscheinungsbilder erfordern eine individuelle Anpassung",
+    "surfaceFinishesAlt": "Vergleich der matten, satinierten, glänzenden, lackfreien und kristallklaren Carbon-Felgenoberflächen",
+    "surfaceFinishesCaption": "Oberflächenreferenz · Paintless ist unsere Hauptoption; Bestätigen Sie die individuellen Lieferzeiten für andere Ausführungen"
+  },
+  "sections": {
+    "primaryAppearance": "Unsere Hauptauftrittsoptionen",
+    "customAppearance": "Kundenspezifische Carbon-Webmuster und Oberflächenveredelungen",
+    "weavePatterns": "Kohlefaser-Webmuster: 3K, 12K, Twill und Marmor",
+    "glossLevels": "Matte vs. satinierte vs. glänzende Carbonfelgen",
+    "brakeTracks": "Hitzebeständigkeit und Oberflächenbehandlung der Bremsschiene",
+    "laserEngraving": "Lasergravierte Logos"
+  },
+  "rimBrakeOnly": "(Nur Felgenbremse)",
+  "weaves": {
+    "butterfly": {
+      "name": "Schmetterling",
+      "description": "Einzigartiges organisches Muster mit hoher visueller Wirkung."
+    },
+    "marble": {
+      "name": "Marmor",
+      "description": "Steinähnliche Textur, kräftig und unverwechselbar."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Klassisches Schachbrettmuster mit ausgewogener Optik."
+    },
+    "threeKTwillVertical": {
+      "name": "3K-Twill (vertikal)",
+      "description": "Diagonales Gewebe mit dynamischem Erscheinungsbild."
+    },
+    "threeKTwillHorizontal": {
+      "name": "3K-Twill (horizontal)",
+      "description": "Horizontaler Twill mit moderner Ästhetik."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Grobes Gewebe mit kraftvoller optischer Textur."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K Twill (vertikal)",
+      "description": "Kräftiges Diagonalgewebe in vertikaler Anordnung."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K Twill (horizontal)",
+      "description": "Horizontaler Twill mit aggressivem Stil."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Matt",
+      "description": "Ein glanzarmes Erscheinungsbild. Bestätigen Sie die Oberflächenbehandlung und die kundenspezifische Vorlaufzeit."
+    },
+    "satin": {
+      "name": "Satin",
+      "description": "Sanfter Glanz mit ausgewogener Textur."
+    },
+    "glossy": {
+      "name": "Glänzend",
+      "description": "Hoher Glanz mit Premium-Optik."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Hitzebeständigkeit der Bremsschiene: 260 °C",
+    "resinDescription": "Wir verwenden ein optimiertes Hochtemperaturharzsystem. Die Hitzebeständigkeit der gesamten Bremsschiene beträgt 260°C.",
+    "recommendedLabel": "Empfohlene erste Wahl",
+    "standardTitle": "Standard-Bremsschiene mit optimierter Oberfläche",
+    "standardDescription": "Als erste Wahl für eine Bremsschiene empfehlen wir die Standardoptik mit bereits optimierter Oberfläche. Die konkrete Oberfläche hängt vom gewählten Felgenmodell ab.",
+    "optionalLabel": "Optionale Anpassung · Berücksichtigen Sie den Kompromiss",
+    "laserTitle": "Laserbehandelte Bremsschiene",
+    "laserBenefit": "Für die Bremsschiene stehen Laserbehandlung und andere Oberflächenbehandlungen zur Verfügung. Die Laserbehandlung erhöht die Oberflächenreibung.",
+    "laserTradeoff": "Die Laserbehandlung wirkt sich auch auf die äußere Kohlefaserschicht aus. Obwohl diese Konfigurationen getestet wurden, stellen Tests sie nicht als perfekte Lösung dar. Berücksichtigen Sie diesen Kompromiss, bevor Sie sich entscheiden."
+  },
+  "laser": {
+    "body": "Die Lasergravur ist unsere Hauptmethode zum Anbringen von Logos und Schriftzügen. Nachdem Sie sich für eine UD-Beschichtung oder eine lackfreie Oberfläche entschieden haben, bestätigen Sie die Platzierung des Logos und den Gravureffekt für Ihr spezifisches Finish. Herkömmliche Abziehbilder, gemalte Grafiken und andere Optionen sind auf Sonderbestellung mit zusätzlicher Produktionszeit erhältlich.",
+    "bullets": {
+      "0": "Erstellt das Logo auf der Felgenoberfläche, ohne einen separaten Aufkleber anzubringen.",
+      "1": "Bestätigen Sie vor der Bestellung das Bildmaterial, die Platzierung und das gewünschte Erscheinungsbild.",
+      "2": "Andere Logo-Methoden sind weiterhin auf Bestellung erhältlich; bestätigen Sie die zusätzliche Produktionszeit separat."
+    },
+    "guideNote": "Dieses Video zeigt die Logogravur. Informationen zum Reibungsvorteil und zum Kompromiss zwischen der Kohlenstoffoberfläche laserbehandelter Bremsschienen finden Sie im Abschnitt „Bremsschienen“ oben.",
+    "videoAlt": "Video zum Prozess der Lasergravur des Carbonfelgenlogos",
+    "watchVideo": "Sehen Sie sich das Video zur Logogravur an"
+  },
+  "selectionAdvice": {
+    "footer": "Für OEM-, Team- oder Branding-Bestellungen kontaktieren Sie uns, um das Felgenmodell, das Logo, die Anforderungen an das Erscheinungsbild und die Lieferzeit zu bestätigen."
+  },
+  "relatedResources": {
+    "title": "Verwandte Anleitungen und Sonderanfertigungen",
+    "buyingGuide": {
+      "title": "Leitfaden zum Aussehen und Logo des Laufradsatzes",
+      "description": "Erfahren Sie mehr über die Auswahl des Erscheinungsbilds und der Logos von Radsätzen."
+    },
+    "oemCustomization": {
+      "title": "OEM-/ODM-Anpassung",
+      "description": "Entdecken Sie die verfügbaren Services für Team- und Markenbestellungen."
+    },
+    "customizationContact": {
+      "title": "Bestätigen Sie Ihr Design und Ihre Lieferzeit",
+      "description": "Kontaktieren Sie uns, um das Felgenmodell, das Logo, das Finish und die Produktionszeit zu bestätigen."
+    }
+  },
+  "closeVideo": "Video schließen"
+}

@@ -3,6 +3,19 @@
     "loading": "मेन्यू लोड हो रहा है…",
     "loadFailed": "मेन्यू लोड नहीं हो सका। कृपया फिर से प्रयास करें।"
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "मोबाइल का मुख्य मेनू",
+    "previousCategories": "पिछली श्रेणियाँ",
+    "nextCategories": "अगली श्रेणियाँ",
+    "sections": {
+      "products": "दुकान",
+      "technology": "तकनीक",
+      "resources": "संसाधन",
+      "support": "सहायता",
+      "company": "कंपनी",
+      "guides": "मार्गदर्शिकाएँ"
+    }
+  },
   "searchHint": {
     "title": "उत्पाद और FAQ खोजें",
     "body": "उत्पाद, FAQ और अधिक खोजने के लिए क्लिक करें।"
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "नाम या कीवर्ड से उत्पाद खोजें।",
+      "faqDescription": "अक्सर पूछे जाने वाले सवालों और उनके जवाबों में खोजें।",
+      "pagesDescription": "शीर्षक, कीवर्ड या URL से पेज खोजें।",
+      "blogDescription": "ब्लॉग के लेख और विषय देखें।"
     }
   }
 }

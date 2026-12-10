@@ -1,5 +1,6 @@
 import { computed, ref } from 'vue'
 import { useNuxtApp } from '#imports'
+import { fullyTranslatedStorefrontPageMessageNamespaces } from '../i18n/fullyTranslatedStorefrontPageMessageNamespaces'
 
 type PageMessageValue = Record<string, unknown>
 type PageMessageModule = { default?: unknown }
@@ -102,15 +103,18 @@ export function usePageMessages(namespace: string) {
         }
 
         const resolvedOverride = resolveLocaleLoader(namespace, locale)
+        const useOnlyLocalizedMessages = resolvedOverride && fullyTranslatedStorefrontPageMessageNamespaces.has(namespace)
+        const primaryLoader = useOnlyLocalizedMessages ? resolvedOverride.loader : baseLoader
+        const overrideLoader = resolvedOverride?.loader
         const [baseModule, overrideModule] = await Promise.all([
-          baseLoader(),
-          resolvedOverride?.loader(),
+          primaryLoader(),
+          overrideLoader !== primaryLoader ? overrideLoader?.() : undefined,
         ])
         const baseMessage = baseModule.default ?? baseModule
         const rawOverrideMessage = overrideModule?.default ?? overrideModule
 
         if (!isPageMessageValue(baseMessage)) {
-          throw new Error(`Page message resource must be an object: ${namespace}/en`)
+          throw new Error(`Page message resource must be an object: ${namespace}/${useOnlyLocalizedMessages ? resolvedOverride.locale : 'en'}`)
         }
 
         let overrideMessage: PageMessageValue | undefined

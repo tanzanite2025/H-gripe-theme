@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Utilizamos cookies para proporcionar uma melhor experiência.",
+    "learnMore": "Saber mais",
+    "customize": "Personalizar",
+    "accept": "Aceitar"
+  },
+  "modal": {
+    "title": "As suas preferências de cookies",
+    "closeAriaLabel": "Fechar preferências de cookies",
+    "descriptionBeforePolicy": "Utilizamos cookies para melhorar a sua experiência neste site. Pode escolher que tipos de cookies permite e alterar as suas preferências a qualquer momento. A desativação de cookies pode afetar a sua experiência. Saiba mais na nossa ",
+    "policyLink": "Política de Cookies",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Cookies essenciais",
+      "description": "Cookies necessários para as funcionalidades básicas do site."
+    },
+    "performance": {
+      "title": "Cookies de desempenho",
+      "description": "Cookies utilizados para compreender como o site é utilizado."
+    },
+    "preference": {
+      "title": "Cookies funcionais",
+      "description": "Cookies utilizados para melhorar as funcionalidades do site."
+    },
+    "advertising": {
+      "title": "Cookies publicitários",
+      "description": "Cookies utilizados para apresentar anúncios mais relevantes para os seus interesses."
+    }
+  },
+  "actions": {
+    "savePreferences": "Guardar preferências",
+    "rejectAll": "Rejeitar todos",
+    "acceptAll": "Aceitar todos"
+  }
+}

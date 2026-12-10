@@ -96,17 +96,17 @@
 import { computed, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
-import { normalizeStorefrontLocaleCode } from '~/utils/storefrontLocales'
+import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
-const { loadPageMessages, resolvedLocale } = usePageMessages('testReportAssembly')
+const { loadPageMessages } = usePageMessages('testReportAssembly')
 await loadPageMessages(locale.value)
 watch(locale, nextLocale => { void loadPageMessages(nextLocale) })
 
 const wheelBuildingGuidePath = computed(() => localePath(
   '/technology/wheel-building-quality-checks',
-  normalizeStorefrontLocaleCode(resolvedLocale.value) || 'en',
+  isSimplifiedChineseStorefrontLocale(locale.value) ? 'zh_cn' : 'en',
 ))
 const rail = ref<HTMLElement | null>(null)
 const activeStep = ref(0)

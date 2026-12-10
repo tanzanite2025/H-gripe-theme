@@ -1,0 +1,66 @@
+{
+  "title": "Servicevoorwaarden",
+  "pageIntro": "Lees deze voorwaarden samen met ons beleid voor terugbetalingen en annuleringen en ons garantie- en nazorgbeleid voordat je onze website gebruikt of een aankoop doet.",
+  "sections": {
+    "agreement": {
+      "title": "1. Akkoord met de voorwaarden",
+      "body": "Door deze website te bezoeken of te gebruiken, ga je akkoord met deze servicevoorwaarden en alle toepasselijke wet- en regelgeving. Ga niet verder als je niet akkoord gaat."
+    },
+    "license": {
+      "title": "2. Gebruikslicentie",
+      "body": "Je mag het materiaal op deze website tijdelijk bekijken voor persoonlijk, niet-commercieel gebruik. Deze licentie staat het wijzigen, kopiëren of reverse-engineeren van het materiaal niet toe.",
+      "restrictions": {
+        "0": "Materiaal gebruiken voor commerciële doeleinden",
+        "1": "Auteursrecht- of eigendomsvermeldingen verwijderen",
+        "2": "Materiaal aan iemand anders overdragen"
+      }
+    },
+    "products": {
+      "title": "3. Producten en prijzen",
+      "body": "Producten zijn afhankelijk van beschikbaarheid en prijzen kunnen veranderen. We kunnen fouten corrigeren en bestellingen weigeren of annuleren als prijzen of beschrijvingen onjuist zijn."
+    },
+    "orders": {
+      "title": "4. Bestellingen en betaling",
+      "body": "Bestellingen moeten volledig zijn betaald voordat we ze verwerken. We accepteren de belangrijkste betaalmethoden die tijdens het afrekenen worden getoond. Alle bestellingen zijn onder voorbehoud van aanvaarding en beschikbaarheid. Producten die op bestelling worden gemaakt, kunnen ook zonder voorraad van afgewerkte producten worden gekocht, omdat de productie begint nadat de betaling is bevestigd."
+    },
+    "shipping": {
+      "title": "5. Verzending en levering",
+      "body": "De verzendtijd verschilt per bestemming en verzendmethode. Voor producten die op bestelling worden gemaakt, komt de productietijd boven op de verzendtijd. Het verwachte leveringsvenster wordt bij de bestelling bevestigd. Leveringsschattingen zijn geen garanties. Voor bestellingen met een totaalbedrag van 750 USD of meer is bij levering een persoonlijke handtekening vereist. Het risico op verlies gaat over wanneer het pakket aan de vervoerder wordt overgedragen."
+    },
+    "returns": {
+      "title": "6. Retouren en terugbetalingen",
+      "prefix": "Retouren, annuleringen, terugbetalingen, beschadigde of verloren leveringen en omruilingen vallen onder het actuele ",
+      "link": "beleid voor terugbetalingen en annuleringen",
+      "suffix": ". Ook kunnen productspecifieke voorwaarden gelden die op de productpagina of tijdens het afrekenen worden vermeld. Lees het beleid voordat je bestelt. Daarin staan de voorwaarden, termijnen, kosten, verantwoordelijkheid voor verzendkosten en verwerkingstijd van terugbetalingen."
+    },
+    "warranty": {
+      "title": "7. Garantie",
+      "prefix": "De garantiedekking voor in aanmerking komende producten staat beschreven in het actuele ",
+      "link": "garantie- en nazorgbeleid",
+      "suffix": ". De dekking verschilt per product en geldt niet voor verkeerd gebruik, ongeoorloofde aanpassingen, ongelukken of normale slijtage, tenzij het toepasselijke beleid anders bepaalt."
+    },
+    "liability": {
+      "title": "8. Beperking van aansprakelijkheid",
+      "body": "Voor zover de toepasselijke wet dit toestaat, zijn we niet aansprakelijk voor indirecte schade of gevolgschade door het gebruik van de website of producten. Niets in deze voorwaarden beperkt rechten of rechtsmiddelen die wettelijk niet kunnen worden uitgesloten. Waar een beperking is toegestaan, is onze totale aansprakelijkheid beperkt tot het bedrag dat voor het betreffende product is betaald."
+    },
+    "intellectualProperty": {
+      "title": "9. Intellectueel eigendom",
+      "body": "De inhoud van deze website is ons eigendom of dat van onze leveranciers en wordt beschermd door auteursrecht- en merkenwetgeving."
+    },
+    "governingLaw": {
+      "title": "10. Toepasselijk recht",
+      "body": "Op deze voorwaarden is het toepasselijke recht van toepassing, zonder rekening te houden met regels voor conflicterende rechtsstelsels. Geschillen worden voorgelegd aan de bevoegde rechter."
+    },
+    "changes": {
+      "title": "11. Wijzigingen in de voorwaarden",
+      "body": "We kunnen deze voorwaarden op elk moment wijzigen. Als je de website na een wijziging blijft gebruiken, accepteer je de aangepaste voorwaarden."
+    },
+    "contact": {
+      "title": "12. Contact",
+      "prefix": "Heb je vragen over deze voorwaarden, neem dan contact op met ons supportteam via de ",
+      "link": "contactpagina",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Laatst bijgewerkt: 4 september 2026"
+}

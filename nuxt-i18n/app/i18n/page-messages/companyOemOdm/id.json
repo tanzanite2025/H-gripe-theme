@@ -1,0 +1,103 @@
+{
+  "title": "OEM & ODM",
+  "hero": {
+    "title": "Solusi OEM & ODM Global",
+    "description": "Manufaktur OEM dan pengembangan ODM untuk merek sepeda, dengan dukungan pada desain pelek dan wheelset, pengembangan cetakan, sampel, pengujian, dan perencanaan produksi."
+  },
+  "navigation": {
+    "ariaLabel": "Navigasi halaman OEM dan ODM",
+    "allPartnershipOptions": "Semua opsi kemitraan"
+  },
+  "services": {
+    "oem": {
+      "title": "Manufaktur OEM",
+      "description": "Merek Anda, produksi kami. Memanfaatkan lini produksi kami yang sepenuhnya otomatis, kami memastikan setiap pelek memenuhi standar ISO/UCI dengan kualitas yang konsisten dalam produksi massal.",
+      "features": {
+        "consistency": "Konsistensi dalam produksi massal",
+        "capacity": "Kapasitas produksi yang terukur",
+        "confidentiality": "Kerahasiaan yang ketat"
+      }
+    },
+    "odm": {
+      "title": "Pengembangan ODM",
+      "description": "Dari konsep hingga kenyataan, kami memberikan dukungan pengembangan berdasarkan kebutuhan proyek, termasuk pemodelan 3D, desain cetakan, perencanaan layup, dan analisis aerodinamis.",
+      "features": {
+        "modeling": "Pemodelan 3D & Desain Cetakan",
+        "layup": "Jadwal susunan lapisan karbon khusus",
+        "aerodynamics": "Analisis Aerodinamis"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Mengapa Bermitra Dengan Kami",
+    "drilling": {
+      "title": "Pengeboran Otomatis",
+      "description": "Mesin berpemilik yang mendukung jumlah lubang dan sudut khusus untuk geometri hub apa pun."
+    },
+    "molds": {
+      "title": "Cetakan Eksklusif",
+      "description": "Kustomisasi cetakan pribadi untuk estetika unik, branding, dan kinerja aerodinamis."
+    },
+    "quality": {
+      "title": "QC yang ketat",
+      "description": "Inspeksi penuh 100% pada setiap pelek. Standar yang melebihi persyaratan ISO 4210."
+    },
+    "layupAndMolding": {
+      "title": "Penempatan & Pencetakan Karbon",
+      "description": "Siapkan susunan lapisan karbon untuk berbagai bagian pelek, lalu cetak pelek dalam cetakan dengan panas dan tekanan."
+    },
+    "inHouseEquipment": {
+      "title": "Pengembangan Peralatan In-House",
+      "description": "Sebagian besar peralatan produksi dikembangkan sendiri untuk proses manufaktur pabrik."
+    },
+    "dedicatedResin": {
+      "title": "Pengembangan Resin Khusus",
+      "description": "Pengembangan resin untuk kebutuhan pembuatan pelek karbon."
+    }
+  },
+  "process": {
+    "title": "Proses Kerja Sama",
+    "steps": {
+      "consultation": "Konsultasi",
+      "engineering": "Rekayasa",
+      "prototyping": "Pembuatan prototipe",
+      "testing": "Pengujian",
+      "production": "Produksi"
+    },
+    "stepDescriptions": {
+      "consultation": "Selaraskan tujuan produk, target pasar, dan kisaran pesanan yang diharapkan.",
+      "engineering": "Tinjau gambar, referensi produk, dan persyaratan teknis untuk menyetujui ruang lingkup proyek.",
+      "prototyping": "Buat sampel yang representatif dari desain dan spesifikasi manufaktur yang disepakati.",
+      "testing": "Tinjau sampel dan hasil pengujian, lalu catat setiap penyesuaian desain yang diperlukan.",
+      "production": "Konfirmasikan spesifikasi akhir, cakupan pesanan, dan rencana produksi sebelum pembuatan batch."
+    }
+  },
+  "projectPreparation": {
+    "title": "Persiapkan untuk diskusi pertama Anda",
+    "description": "Detail ini membantu kami memahami proyek dan mengidentifikasi jalur OEM atau ODM yang tepat.",
+    "items": {
+      "product": {
+        "title": "Produk dan konfigurasi",
+        "description": "Jenis produk, profil pelek, konfigurasi wheelset, atau persyaratan hub."
+      },
+      "designReferences": {
+        "title": "Referensi desain",
+        "description": "Gambar, logo dan referensi akhir yang ada, sampel atau contoh produk."
+      },
+      "orderScope": {
+        "title": "Ruang lingkup pengembangan dan ketertiban",
+        "description": "Apakah Anda memerlukan dukungan desain, sampel atau produksi, ditambah perkiraan kuantitas."
+      },
+      "marketRequirements": {
+        "title": "Persyaratan pasar",
+        "description": "Target pasar dan standar produk atau persyaratan pengujian apa pun yang berlaku."
+      }
+    }
+  },
+  "cta": {
+    "title": "Siap Membangun Merek Anda?",
+    "description": "Bagikan persyaratan proyek Anda dengan tim kami dan diskusikan langkah selanjutnya untuk manufaktur OEM atau pengembangan ODM.",
+    "button": "Diskusikan proyek OEM / ODM"
+  },
+  "feedbackTitle": "Bagikan tanggapan Anda tentang Layanan OEM/ODM kami"
+}

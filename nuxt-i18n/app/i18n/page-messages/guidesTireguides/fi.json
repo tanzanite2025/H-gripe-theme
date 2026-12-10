@@ -1,0 +1,71 @@
+{
+  "title": "Rengasoppaat",
+  "intro": "Viitetaulukoita yleisille renkaiden ja vanteiden kokoluokille.",
+  "feedbackTitle": "Kerro palautteesi tästä rengasoppaasta",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Schwalbe-renkaiden vierintäkehätaulukko ja pyörätietokoneen asetukset",
+      "description": "Etsi Schwalbe-pyörän likimääräinen vierintäkehä millimetreinä ETRTO- tai tuumakoon mukaan Garminia, Wahoota ja muita pyörätietokoneita varten. Mittaa tarkkaa kalibrointia varten kuormitetun pyörän yhden kierroksen vierintämatka.",
+      "imageAlt": "Schwalbe-polkupyöränrenkaiden vierintäkehän viitetaulukko, jossa on tuuma- ja ETRTO-koot sekä likimääräiset kehät millimetreinä."
+    },
+    "tireSizeMarkings": {
+      "title": "Polkupyörän rengaskokojen muunnos: ETRTO, tuumat ja ranskalainen merkintä",
+      "description": "Lue polkupyörän renkaan kokomerkintöjä ja vertaa ETRTO/ISO-, tuuma- ja ranskalaisia kokoja, kuten 700C, 650B ja 29 tuumaa. Tarkista vanteen bead seat diameter (BSD) ennen renkaan sovittamista vanteeseen.",
+      "imageAlt": "Polkupyörän rengaskokotaulukko, jossa verrataan ETRTO/ISO-, tuuma- ja ranskalaisia merkintöjä."
+    },
+    "tubeless": {
+      "title": "Tubeless-polkupyöränrenkaan asennus: vannenauha, venttiilit ja tiivistysneste",
+      "description": "Tutustu tubeless-renkaiden perusteisiin ja asennukseen: valmistele vanne, asenna vannenauha ja venttiili, sovita rengas, lisää tiivistysneste ja täytä rengas. Tarkista renkaan ja vanteen yhteensopivuus ennen asennusta.",
+      "imageAlt": "Kaavio tubeless-polkupyöränrenkaan asennuksesta ja renkaan reunan asettumisesta vanteelle."
+    },
+    "tirePressure": {
+      "title": "Polkupyörän rengaspaineopas: ajajan paino, renkaan leveys ja alusta",
+      "description": "Selvitä, miten ajajan paino, renkaan leveys, alusta ja vanteen rakenne vaikuttavat rengaspaineeseen. Tutustu painetta ja kosketuspinta-alaa havainnollistaviin esimerkkeihin ja noudata kyseisen renkaan ja vanteen valmistajan rajoja."
+    },
+    "innerTubeCalculator": {
+      "title": "Polkupyörän sisärenkaan venttiilin pituus- ja jatkolaskuri",
+      "description": "Laske syvän vanteen sisärenkaan venttiilin ja venttiilijatkeen pituus vanteen syvyyden, pumppupään otteen ja mittausepävarmuuden perusteella. Vertaa automaattisia suosituksia manuaalisiin sopivuustarkistuksiin."
+    },
+    "innerTube": {
+      "title": "Polkupyörän sisärenkaiden kokojen ja venttiilien laskuri",
+      "description": "Vertaa Presta-, Schrader- ja Dunlop-venttiilejä, valitse TPU-, lateksi- tai butyylisisärengas ja arvioi syvään vanteeseen sopiva venttiilin pituus. Sisältää ETRTO-koko-ohjeita.",
+      "imageAlt": "Polkupyörän sisärengasopas, jossa esitellään Presta-, Schrader- ja Dunlop-venttiilit, sisärengasmateriaalit sekä vanteen syvyyttä ja venttiilin näkyvää osaa havainnollistava kaavio.",
+      "openGraphLocale": "fi_FI"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Renkaan kokomerkinnät",
+      "description": "Lue ETRTO-, tuuma- ja ranskalaisia kokomerkintöjä ennen renkaan ja vanteen sopivuuden tarkistamista."
+    },
+    "tireFrameClearance": {
+      "description": "Tarkista renkaan mitat suhteessa rungon, etuhaarukan ja takahaarukan välyksiin."
+    },
+    "schwalbeCircumference": {
+      "description": "Schwalbe-polkupyöränrenkaiden kokokohtaiset vierintäkehän viitearvot."
+    },
+    "tubeless": {
+      "description": "Yksi opas tubeless-yhteensopivuuteen, asennukseen ja vaiheittaiseen käyttöönottoon."
+    },
+    "choose": {
+      "label": "Renkaan ja vanteen leveyden laskuri",
+      "description": "Laske sopiva renkaan leveys tai vanteen sisäleveys ja tarkista tavalliset sopivuusalueet."
+    },
+    "pressure": {
+      "label": "Rengaspaine",
+      "description": "Suositellut painealueet ja säätöohjeet."
+    },
+    "pressureCalculator": {
+      "label": "Rengaspaineen laskuri",
+      "description": "Katso, miten paine, kuormitus, nopeus ja kallistus muuttavat voimaa ja arvioitua kosketuspinta-alaa."
+    },
+    "innerTube": {
+      "label": "Näin valitset sisärenkaan",
+      "description": "Sisärenkaiden kokojen, venttiilityyppien ja valinnan ohjeet."
+    },
+    "schwalbe": {
+      "label": "Schwalbe-renkaiden valitsin",
+      "description": "Hae lähteistetyistä Schwalbe-rengastiedoista mallin ja koon perusteella."
+    }
+  }
+}

@@ -4,11 +4,8 @@ export interface HomeMainProductCategoryItem {
   altText: string
   title: string
   caption: string
-  width: number
-  height: number
   desktopOrder: number
-  targetUrl?: string
-  targetLabel?: string
+  targetUrl: string
 }
 
 export interface HomeMainProductCategoryApiItem {
@@ -18,11 +15,8 @@ export interface HomeMainProductCategoryApiItem {
   alt_text?: string
   title?: string
   caption?: string
-  width?: number | string
-  height?: number | string
   desktop_order?: number | string
-  target_url?: string
-  target_label?: string
+  target_url: string
 }
 
 export interface HomeMainProductCategoriesApiEnvelope {

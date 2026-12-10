@@ -1,12 +1,12 @@
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent size="lg" class="gap-0 p-0" @open-auto-focus.prevent>
+    <DialogContent size="lg" mobile-height="available" class="grid-rows-[auto_minmax(0,1fr)] gap-0 p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
         <DialogTitle>选择订单</DialogTitle>
         <DialogDescription>从当前客户的最近订单中选择，发送为订单卡片。</DialogDescription>
       </DialogHeader>
 
-      <div class="flex min-h-[24rem] max-h-[72dvh] flex-col overflow-hidden">
+      <div class="flex min-h-0 min-w-0 flex-col overflow-y-auto sm:min-h-[min(24rem,50dvh)] sm:max-h-[72dvh]">
         <div class="flex shrink-0 items-center justify-between gap-3 border-b px-4 py-3">
           <div class="min-w-0">
             <p class="text-[14px] font-black uppercase tracking-wider text-muted-foreground">最近订单</p>
@@ -22,7 +22,7 @@
           <span class="text-[14px] font-bold">暂无可发送订单</span>
         </div>
 
-        <div v-else class="min-h-0 flex-1 overflow-y-auto p-4">
+        <div v-else class="min-h-28 flex-1 overflow-y-auto p-4">
           <div class="grid gap-2">
             <button
               v-for="order in orders"

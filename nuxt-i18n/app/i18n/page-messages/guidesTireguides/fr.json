@@ -1,0 +1,71 @@
+{
+  "title": "Guides sur les pneus",
+  "intro": "Tableaux de référence des dimensions courantes de pneus et de jantes.",
+  "feedbackTitle": "Donnez votre avis sur ce guide des pneus",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Tableau de circonférence des pneus Schwalbe et réglage du compteur vélo",
+      "description": "Trouvez la circonférence approximative d’une roue Schwalbe en mm selon la dimension ETRTO ou en pouces, pour Garmin, Wahoo et d’autres compteurs vélo. Pour un étalonnage précis, mesurez la distance parcourue sur un tour de roue en charge.",
+      "imageAlt": "Tableau de référence de la circonférence des pneus de vélo Schwalbe, avec les dimensions en pouces, ETRTO et les circonférences approximatives en millimètres."
+    },
+    "tireSizeMarkings": {
+      "title": "Conversion des dimensions de pneus vélo : ETRTO, pouces et marquage français",
+      "description": "Apprenez à lire les dimensions des pneus de vélo et à comparer les marquages ETRTO/ISO, en pouces et français, notamment 700C, 650B et 29 pouces. Vérifiez le diamètre au siège du talon (BSD) avant d’associer un pneu à une jante.",
+      "imageAlt": "Tableau des dimensions de pneus de vélo comparant les marquages ETRTO/ISO, en pouces et français."
+    },
+    "tubeless": {
+      "title": "Montage d’un pneu tubeless de vélo : fond de jante, valves et liquide préventif",
+      "description": "Découvrez les bases des pneus tubeless et leur montage : préparez la jante, posez le fond de jante, installez la valve et le pneu, ajoutez le liquide préventif puis gonflez. Vérifiez la compatibilité du pneu et de la jante avant de commencer.",
+      "imageAlt": "Schéma du montage d’un pneu tubeless de vélo et du positionnement de son talon sur la jante."
+    },
+    "tirePressure": {
+      "title": "Guide de pression des pneus de vélo : poids du cycliste, largeur et terrain",
+      "description": "Découvrez comment le poids du cycliste, la largeur du pneu, le terrain et la conception de la jante influent sur la pression. Consultez les démonstrations de pression et de surface de contact, et respectez les limites du fabricant pour le pneu et la jante concernés."
+    },
+    "innerTubeCalculator": {
+      "title": "Calculateur de longueur de valve de chambre à air et de prolongateur",
+      "description": "Calculez la longueur de valve et de prolongateur nécessaire pour une jante à profil haut à partir de la profondeur de jante, de la prise de la tête de pompe et de l’incertitude de mesure. Comparez les recommandations automatiques aux vérifications manuelles de compatibilité."
+    },
+    "innerTube": {
+      "title": "Guide des tailles de chambres à air et calculateur de valves vélo",
+      "description": "Comparez les valves Presta, Schrader et Dunlop, choisissez du TPU, du latex ou du butyle, et estimez la longueur de valve adaptée aux jantes à profil haut. Avec des conseils sur les dimensions ETRTO.",
+      "imageAlt": "Guide des chambres à air de vélo présentant les valves Presta, Schrader et Dunlop, les matériaux et un schéma de la profondeur de jante et de la longueur de valve exposée.",
+      "openGraphLocale": "fr_FR"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Marquages des dimensions de pneus",
+      "description": "Apprenez à lire les dimensions ETRTO, en pouces et françaises avant de vérifier la compatibilité avec la jante."
+    },
+    "tireFrameClearance": {
+      "description": "Comparez les dimensions du pneu à l’espace disponible au niveau du cadre, de la fourche et des bases."
+    },
+    "schwalbeCircumference": {
+      "description": "Valeurs de référence de circonférence pour les différentes dimensions de pneus vélo Schwalbe."
+    },
+    "tubeless": {
+      "description": "Un guide sur la compatibilité tubeless, la préparation et le montage étape par étape."
+    },
+    "choose": {
+      "label": "Calculateur de largeur de pneu et de jante",
+      "description": "Calculez la largeur de pneu ou la largeur interne de jante adaptée et vérifiez les plages de compatibilité courantes."
+    },
+    "pressure": {
+      "label": "Pression des pneus",
+      "description": "Plages de pression recommandées et repères pour les ajuster."
+    },
+    "pressureCalculator": {
+      "label": "Calculateur de pression des pneus",
+      "description": "Visualisez comment la pression, la charge, la vitesse et l’inclinaison modifient la force et la surface de contact estimée."
+    },
+    "innerTube": {
+      "label": "Comment choisir une chambre à air",
+      "description": "Conseils sur les dimensions de chambre à air, les types de valve et le choix."
+    },
+    "schwalbe": {
+      "label": "Sélecteur de pneus Schwalbe",
+      "description": "Recherchez par modèle et dimension dans le catalogue de pneus Schwalbe référencé."
+    }
+  }
+}

@@ -16,7 +16,7 @@
           {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFivePrompt', '选择外置或内置辐条帽') }}
         </h2>
         <p class="spoke-nipple-step__subtitle">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFiveSubtitle', '外置辐条帽作为长度基准；本计算器按 SAPIM POLYAX 14 mm 外置辐条帽建立基准。选择内置式后，请输入实际辐条帽长度。') }}
+          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFiveSubtitle', '外置式以 SAPIM POLYAX 为基准，按单侧 1.5 mm 计入；内置式请填写实际长度。12 mm 内置辐条帽会比外置基准增加 10.5 mm。') }}
         </p>
       </div>
     </div>
@@ -26,18 +26,22 @@
         <span class="spoke-nipple-step__input-kicker">
           {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.nippleInputKicker', '第 5 步输入') }}
         </span>
-        <strong class="spoke-nipple-step__input-label">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.nippleInputLabel', '辐条帽位置与长度') }}
-        </strong>
+        <div class="spoke-nipple-step__input-label-row">
+          <strong class="spoke-nipple-step__input-label">
+            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.nippleInputLabel', '辐条帽位置与长度') }}
+          </strong>
+          <QuickBuyLocalizedHelpQuestionMarkDialog
+            :title="t('resourcesSpokeCalculator.calculator.physicalCorrections.nippleHelpDialogTitle', '辐条帽长度说明')"
+            :content="t('resourcesSpokeCalculator.calculator.physicalCorrections.nippleInputNote', 'SAPIM POLYAX 外置辐条帽作为基准，按单侧 1.5 mm 计入辐条长度；使用外置式时无需填写长度。使用内置式时，请填写实际长度，计算时会用该长度减去 1.5 mm。比如内置辐条帽长 12 mm，辐条会比外置式基准加长 10.5 mm（12 − 1.5）。请按实际型号或官方图纸填写。')"
+            :trigger-aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.nippleHelpDialogTrigger', '查看辐条帽长度说明')"
+            :trigger-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.helpLabel', '说明')"
+            :close-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.closeHelpDialog', '关闭')"
+            show-mobile-backdrop
+          />
+        </div>
         <p class="spoke-nipple-step__input-help">
           {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.nipplePairHelp', '请分别设置前轮和后轮的辐条帽类型；选择内置式后，再填写实际长度。') }}
         </p>
-        <div class="spoke-nipple-step__input-note" role="note">
-          <span class="spoke-nipple-step__input-note-icon" aria-hidden="true">14</span>
-          <p>
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.nippleInputNote', '外置式以 SAPIM POLYAX 14 mm 为测长基准，不额外填写长度。内置式请按实际型号或官方图纸填写辐条帽长度；不要直接用外置式的 14 mm 代替。') }}
-          </p>
-        </div>
       </div>
 
       <div class="spoke-nipple-step__wheel-grid">
@@ -127,6 +131,7 @@ import { useI18n } from '#imports'
 import SpokeCalculatorSelect from '~/components/SpokeCalculatorSelect.vue'
 import SpokeNippleGuide from '~/components/SpokeNippleGuide.vue'
 import SpokeStepNavigation from '~/components/SpokeStepNavigation.vue'
+import QuickBuyLocalizedHelpQuestionMarkDialog from '~/components/quick-buy/QuickBuyLocalizedHelpQuestionMarkDialog.vue'
 import type { SpokeNippleType } from '~/types/spokeCalculator'
 
 const { t } = useI18n()
@@ -160,7 +165,7 @@ const nippleOptions = computed(() => [
     value: 'standard',
     label: t(
       'resourcesSpokeCalculator.calculator.physicalCorrections.nippleExternal',
-      '外置式（SAPIM POLYAX 14 mm 基准）',
+      '外置式（SAPIM POLYAX 基准）',
     ),
   },
   {
@@ -291,44 +296,39 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   line-height: 1.35;
 }
 
+.spoke-nipple-step__input-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spoke-nipple-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label) {
+  min-height: 2rem;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.08);
+  animation: none;
+}
+
+.spoke-nipple-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label:hover) {
+  color: #ffffff;
+  background: #b45309;
+}
+
+.spoke-nipple-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label .quickbuy-localized-help-question-trigger__icon) {
+  background: rgba(217, 119, 6, 0.16);
+}
+
+.spoke-nipple-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label:hover .quickbuy-localized-help-question-trigger__icon) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .spoke-nipple-step__input-help {
   margin: 4px 0 0;
   color: var(--nipple-step-muted);
   font-size: 14px;
   line-height: 1.45;
-}
-
-.spoke-nipple-step__input-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 9px 10px;
-  border: 1px solid rgba(217, 119, 6, 0.24);
-  border-radius: 12px;
-  background: rgba(255, 251, 235, 0.82);
-  color: #92400e;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.spoke-nipple-step__input-note-icon {
-  display: inline-flex;
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: rgba(217, 119, 6, 0.14);
-  color: #b45309;
-  font-family: var(--tz-font-ui);
-  font-size: 14px;
-  font-weight: 900;
-}
-
-.spoke-nipple-step__input-note p {
-  margin: 0;
 }
 
 .spoke-nipple-step__wheel-grid {
@@ -430,6 +430,14 @@ const updateNippleLength = (side: 'front' | 'rear', event: Event) => {
   .spoke-nipple-step {
     padding: 16px;
     border-radius: 20px;
+  }
+
+  .spoke-nipple-step__subtitle {
+    display: none;
+  }
+
+  .spoke-nipple-step__input-help {
+    display: none;
   }
 
   .spoke-nipple-step__input-panel {

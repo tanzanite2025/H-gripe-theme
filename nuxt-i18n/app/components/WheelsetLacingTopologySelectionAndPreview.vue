@@ -1,18 +1,17 @@
 <template>
-<div ref="wheelsetLacingWorkbenchRoot" class="spoke-lacing-page" :class="{ 'spoke-lacing-page--preview': isPreviewMode }">
+<div
+  ref="wheelsetLacingWorkbenchRoot"
+  class="spoke-lacing-page"
+  :class="{
+    'spoke-lacing-page--preview': isPreviewMode,
+    'spoke-lacing-page--diagram': isDiagramMode,
+  }"
+>
 <!-- ================= 顶部工程页眉 ================= -->
-  <InteractiveToolPageHeader v-if="!isPreviewMode"
+  <InteractiveToolPageHeader
+    v-if="!isPreviewMode"
     :title="t('wheelsetLacingTopology.title')"
-    :description="t('wheelsetLacingTopology.subtitle')"
-  >
-    <div class="header-controls">
-      <span class="header-badge badge-primary">{{ t('wheelsetLacingTopology.versionBadge') }}</span>
-      <span class="header-badge">{{ t('wheelsetLacingTopology.topologyTag') }}</span>
-      <span class="header-badge" style="background: rgba(5, 150, 105, 0.06); color: #047857; border-color: rgba(5, 150, 105, 0.2);">
-        {{ t('wheelsetLacingTopology.standaloneBadge') }}
-      </span>
-    </div>
-  </InteractiveToolPageHeader>
+  />
 
   <!-- ================= 核心工作台主网格 ================= -->
   <div class="blueprint-grid" :aria-label="t('wheelsetLacingTopology.workbenchLabel')">
@@ -46,24 +45,47 @@
           <span>{{ t('wheelsetLacingTopology.controls.holeLabel') }}</span>
           <span id="current-hole-label" style="font-family: var(--tz-font-ui); color: var(--accent-primary);">{{ selectedTopologySelectionLabel }}</span>
         </div>
-        <div v-if="availableTopologySelectionOptions.length" class="hole-pill-grid">
-          <button
-            v-for="topologySelectionOption in availableTopologySelectionOptions"
-            :key="topologySelectionOption.selection"
-            type="button"
-            class="uds-pill-btn"
-            :class="{ active: String(state.topologySelection) === topologySelectionOption.selection }"
-            :data-selection="topologySelectionOption.selection"
-            :aria-pressed="String(String(state.topologySelection) === topologySelectionOption.selection)"
-            @click="setTopologySelection(topologySelectionOption.selection)"
+        <template v-if="availableTopologySelectionOptions.length">
+          <div class="hole-pill-grid">
+            <button
+              v-for="topologySelectionOption in availableTopologySelectionOptions"
+              :key="topologySelectionOption.selection"
+              type="button"
+              class="uds-pill-btn"
+              :class="{ active: String(state.topologySelection) === topologySelectionOption.selection }"
+              :data-selection="topologySelectionOption.selection"
+              :aria-pressed="String(String(state.topologySelection) === topologySelectionOption.selection)"
+              @click="setTopologySelection(topologySelectionOption.selection)"
+            >
+              <span>{{ topologySelectionOption.label }}</span>
+              <span v-if="topologySelectionOption.subtitle" class="sub-text">{{ topologySelectionOption.subtitle }}</span>
+            </button>
+          </div>
+          <p
+            v-if="wheelsetLacingTopologyCatalogSource === 'stale'"
+            class="flange-geometry-help"
+            role="status"
+            aria-live="polite"
           >
-            <span>{{ topologySelectionOption.label }}</span>
-            <span v-if="topologySelectionOption.subtitle" class="sub-text">{{ topologySelectionOption.subtitle }}</span>
-          </button>
-        </div>
+            {{ t('wheelsetLacingTopology.review.catalogRefreshFailed') }}
+          </p>
+        </template>
         <p v-else class="flange-geometry-help" role="status" aria-live="polite">
-          {{ wheelsetLacingTopologyCatalogError ? t('wheelsetLacingTopology.review.backendRejectedTitle') : t('wheelsetLacingTopology.review.backendPendingTitle') }}
+          {{ wheelsetLacingTopologyCatalogError
+            ? t('wheelsetLacingTopology.review.catalogLoadFailed')
+            : wheelsetLacingTopologyCatalogSource === 'empty'
+              ? t('wheelsetLacingTopology.review.catalogEmpty')
+              : t('wheelsetLacingTopology.review.backendPendingTitle') }}
         </p>
+        <button
+          v-if="wheelsetLacingTopologyCatalogError"
+          type="button"
+          class="uds-pill-btn"
+          :disabled="wheelsetLacingTopologyCatalogLoading"
+          @click="void loadWheelsetLacingTopologies()"
+        >
+          {{ t('common.retry') }}
+        </button>
       </div>
 
       <!-- 2. 编法交叉数选择 (Cross Pattern) -->
@@ -253,6 +275,14 @@
             {{ t('wheelsetLacingTopology.review.previewDetail', { holes: 24, cross: 2 }) }}
           </p>
         </div>
+        <button
+          v-if="displayGeometryFailureKind === 'request'"
+          type="button"
+          class="uds-pill-btn mt-3"
+          @click="retryDisplayGeometry"
+        >
+          {{ t('common.retry') }}
+        </button>
       </div>
 
     </section>
@@ -281,18 +311,24 @@ const props = defineProps({
   initialTopologyId: { type: String, default: '' },
   initialTopologySelection: { type: Object, default: null },
 })
-const isPreviewMode = computed(() => props.mode === 'preview')
+const isPreviewMode = computed(() => props.mode === 'preview' || props.mode === 'diagram')
+const isDiagramMode = computed(() => props.mode === 'diagram')
 const wheelsetLacingWorkbenchRoot = ref(null)
 const findWorkbenchElement = selector => wheelsetLacingWorkbenchRoot.value?.querySelector(selector) || null
 const findWorkbenchElements = selector => wheelsetLacingWorkbenchRoot.value?.querySelectorAll(selector) || []
 const { locale, t } = useI18n()
 const { request } = useApiRequest()
 const { loadPageMessages } = usePageMessages('wheelsetLacingTopology')
-const { topologies: wheelsetLacingTopologies, error: wheelsetLacingTopologyCatalogError, loadTopologies: loadWheelsetLacingTopologies } = useWheelsetLacingTopologyOptions()
-const wheelsetLacingTopologyCatalogLoadPromise = loadWheelsetLacingTopologies()
+const {
+  topologies: wheelsetLacingTopologies,
+  error: wheelsetLacingTopologyCatalogError,
+  loading: wheelsetLacingTopologyCatalogLoading,
+  source: wheelsetLacingTopologyCatalogSource,
+  loadTopologies: loadWheelsetLacingTopologies,
+} = await useWheelsetLacingTopologyOptions()
 let isInteractiveBlueprintMounted = false
 
-const loadedWheelsetLacingTopologies = await wheelsetLacingTopologyCatalogLoadPromise
+const loadedWheelsetLacingTopologies = wheelsetLacingTopologies.value
 const serverRenderedWheelsetLacingDisplayGeometrySelection = (
   (props.initialTopologyId
     ? loadedWheelsetLacingTopologies.find(topology => topology.topologyId === props.initialTopologyId)
@@ -336,6 +372,7 @@ const { data: serverRenderedWheelsetLacingDisplayGeometry } = await useAsyncData
 )
 
 const displayGeometryError = ref(null)
+const displayGeometryFailureKind = ref(null)
 const backendDisplayGeometry = ref(null)
 const initialServerRenderedDisplayGeometry = serverRenderedWheelsetLacingDisplayGeometry.value
 if (initialServerRenderedDisplayGeometry && serverRenderedWheelsetLacingDisplayGeometrySelection) {
@@ -344,6 +381,7 @@ if (initialServerRenderedDisplayGeometry && serverRenderedWheelsetLacingDisplayG
     backendDisplayGeometry.value = initialServerRenderedDisplayGeometry
   } catch (error) {
     displayGeometryError.value = error instanceof Error ? error.message : 'invalid server-rendered display geometry'
+    displayGeometryFailureKind.value = 'validation'
   }
 }
 let displayGeometryRequestSequence = 0
@@ -486,6 +524,7 @@ watch(locale, async nextLocale => {
       if (!selectedTopology) {
         displayGeometryError.value = wheelsetLacingTopologyCatalogError.value
           || 'The selected wheelset lacing topology is unavailable in the backend catalog';
+        displayGeometryFailureKind.value = 'catalog';
         renderBlueprint();
         return;
       }
@@ -498,6 +537,7 @@ watch(locale, async nextLocale => {
         if (backendDisplayGeometry.value?.topology?.topology_id !== selectedTopologyId) {
           backendDisplayGeometry.value = null;
           displayGeometryError.value = null;
+          displayGeometryFailureKind.value = null;
         }
         renderBlueprint();
         return;
@@ -509,7 +549,9 @@ watch(locale, async nextLocale => {
         backendDisplayGeometry.value = null;
       }
       displayGeometryError.value = null;
+      displayGeometryFailureKind.value = null;
       renderBlueprint();
+      let receivedGeometryResponse = false;
       try {
         const response = isPreviewMode.value
           ? await request('/wheelset-lacing/display-geometry', {
@@ -524,8 +566,10 @@ watch(locale, async nextLocale => {
             body: JSON.stringify(requestBody),
           });
         if (requestId !== displayGeometryRequestSequence || selectedTopologyId !== resolveWheelsetLacingBackendTopologyIdentifier(state.topologySelection, state.cross)) return;
+        receivedGeometryResponse = true;
         validateWheelsetLacingDisplayGeometryResponse(response?.data, selectedTopology);
         backendDisplayGeometry.value = response.data;
+        displayGeometryFailureKind.value = null;
         const resolvedG3Spacing = response?.data?.g3_group_spacing;
         if (selectedTopology.displayLayout === WHEELSET_LACING_DISPLAY_GEOMETRY_LAYOUT.g3TwentyOneHoleTriplet2To1
           && resolvedG3Spacing?.enabled === true) {
@@ -538,8 +582,13 @@ watch(locale, async nextLocale => {
         if (requestId !== displayGeometryRequestSequence || (error instanceof DOMException && error.name === 'AbortError')) return;
         backendDisplayGeometry.value = null;
         displayGeometryError.value = error instanceof Error ? error.message : 'wheelset lacing display geometry request failed';
+        displayGeometryFailureKind.value = receivedGeometryResponse ? 'validation' : 'request';
         renderBlueprint();
       }
+    };
+
+    const retryDisplayGeometry = () => {
+      void refreshWheelsetLacingDisplayGeometryFromBackend();
     };
 
     const scheduleWheelsetLacingDisplayGeometryRefresh = () => {
@@ -612,9 +661,7 @@ watch(locale, async nextLocale => {
           ? t('wheelsetLacingTopology.holes.18_2to1')
           : selectionKey === '24_2to1'
             ? t('wheelsetLacingTopology.holes.24_2to1')
-            : selectionKey === '24'
-              ? `${t('wheelsetLacingTopology.holes.24')} (1:1)`
-              : t(`wheelsetLacingTopology.holes.${selectionKey}`, `${selectedTopology?.holeCount ?? selectionKey}H`);
+            : `${t(`wheelsetLacingTopology.holes.${selectionKey}`, `${selectedTopology?.holeCount ?? selectionKey}H`)} (1:1)`;
       const allowedCross = matchingTopologies.map(topology => topology.cross);
       const preferredCross = DEFAULT_PREVIEW_CROSS_COUNT_BY_SELECTION[selectionKey];
 
@@ -987,9 +1034,8 @@ watch(locale, async nextLocale => {
       appendSvgElement(bgGroup, 'line', { x1: 0, y1: -280, x2: 0, y2: 280, stroke: 'rgba(15, 23, 42, 0.08)', 'stroke-width': 1, 'stroke-dasharray': '4 4' });
       svg.appendChild(bgGroup);
 
-      // The backend owns topology generation and geometry projection. The
-      // browser only filters the returned line segments for the selected view
-      // and creates SVG nodes.
+      // The backend supplies the canonical topology and projected endpoints.
+      // The browser filters the returned lines and creates the SVG nodes.
       const geometry = backendDisplayGeometry.value;
       if (!geometry) {
         appendSvgElement(
@@ -997,7 +1043,11 @@ watch(locale, async nextLocale => {
           'text',
           { x: 0, y: 0, 'text-anchor': 'middle', fill: displayGeometryError.value ? '#b91c1c' : '#64748b', 'font-size': 12 },
           displayGeometryError.value
-            ? t('wheelsetLacingTopology.review.backendRejectedTitle')
+            ? displayGeometryFailureKind.value === 'validation'
+              ? t('wheelsetLacingTopology.review.backendRejectedTitle')
+              : displayGeometryFailureKind.value === 'catalog'
+                ? t('wheelsetLacingTopology.review.catalogLoadFailed')
+                : t('wheelsetLacingTopology.review.requestFailedTitle')
             : t('wheelsetLacingTopology.review.backendPendingTitle'),
         );
         renderFlangeProfile(null);
@@ -1007,12 +1057,6 @@ watch(locale, async nextLocale => {
       const topology = geometry.topology;
       svg.setAttribute('data-spoke-head-style', topology.spoke_head_style);
       const rimHoles = geometry.rim_holes;
-      // The blueprint is a centred topological plan view. Axial flange offsets
-      // belong to the profile below; projecting them into this X/Y plane would
-      // make the wheel look tilted and would move the two spokes away from the
-      // shared straight-pull hole centre. The backend straight-pull projection
-      // is still validated as contract data, while this view uses the canonical
-      // centre-origin endpoints for every head style.
       const hubHolesA = geometry.hub_holes_a;
       const hubHolesB = geometry.hub_holes_b;
       const spokes = geometry.spokes;
@@ -1179,14 +1223,23 @@ watch(locale, async nextLocale => {
         const statusDetail = findWorkbenchElement('#status-detail-text');
         const statusTag = findWorkbenchElement('#canvas-status-tag');
         const hasDisplayGeometryError = Boolean(displayGeometryError.value);
+        const displayGeometryFailureMessage = displayGeometryFailureKind.value === 'validation'
+          ? 'backendRejected'
+          : displayGeometryFailureKind.value === 'catalog'
+            ? 'catalogLoadFailed'
+            : 'requestFailed';
         statusBox.className = hasDisplayGeometryError
           ? 'topology-status-card topology-status-error'
           : 'topology-status-card topology-status-preview';
         statusTitle.innerText = hasDisplayGeometryError
-          ? t('wheelsetLacingTopology.review.backendRejectedTitle')
+          ? displayGeometryFailureKind.value === 'validation'
+            ? t('wheelsetLacingTopology.review.backendRejectedTitle')
+            : displayGeometryFailureKind.value === 'catalog'
+              ? t('wheelsetLacingTopology.review.catalogLoadFailed')
+              : t('wheelsetLacingTopology.review.requestFailedTitle')
           : t('wheelsetLacingTopology.review.backendPendingTitle');
         statusDetail.innerText = hasDisplayGeometryError
-          ? t('wheelsetLacingTopology.review.backendRejectedDetail')
+          ? t(`wheelsetLacingTopology.review.${displayGeometryFailureMessage}Detail`)
           : t('wheelsetLacingTopology.review.backendPendingDetail');
         statusTag.innerText = hasDisplayGeometryError
           ? t('wheelsetLacingTopology.review.tagUnavailable')
@@ -1313,32 +1366,6 @@ onBeforeUnmount(() => {
       width: 100%;
       max-width: none;
       margin: 0 auto;
-    }
-
-    .header-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .header-badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 3px 10px;
-      border-radius: 9999px;
-      background: rgba(15, 23, 42, 0.05);
-      color: #334155;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      font-size: 14px;
-      font-family: var(--tz-font-ui);
-      font-weight: 800;
-      letter-spacing: 0.08em;
-    }
-
-    .header-badge.badge-primary {
-      background: rgba(5, 150, 105, 0.08);
-      color: var(--accent-primary);
-      border-color: rgba(5, 150, 105, 0.25);
     }
 
     @media (max-width: 640px) {
@@ -1850,5 +1877,53 @@ onBeforeUnmount(() => {
   .spoke-lacing-page--preview .svg-viewport {
     min-height: 20rem;
   }
+}
+
+.spoke-lacing-page--diagram {
+  width: 100%;
+  min-height: 0;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  gap: 0;
+  background: transparent;
+}
+
+.spoke-lacing-page--diagram .blueprint-grid {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "canvas";
+  width: 100%;
+  gap: 0;
+}
+
+.spoke-lacing-page--diagram .controls-column,
+.spoke-lacing-page--diagram .topology-preview-column,
+.spoke-lacing-page--diagram .canvas-toolbar,
+.spoke-lacing-page--diagram .flange-profile-viewport {
+  display: none !important;
+}
+
+.spoke-lacing-page--diagram .canvas-card {
+  grid-area: canvas;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  gap: 0;
+}
+
+.spoke-lacing-page--diagram .svg-viewport {
+  height: 164px;
+  min-height: 164px;
+  background: transparent;
+}
+
+.spoke-lacing-page--diagram .svg-viewport svg {
+  max-width: 164px;
+  max-height: 164px;
+  filter: none;
 }
 </style>

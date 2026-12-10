@@ -5,6 +5,7 @@
       <div
         v-if="modelValue"
         class="wa-drawer-mask"
+        data-mobile-page-scroll-lock="true"
         :class="{ '!items-end': props.variant === 'bottom' }"
         @click.self="handleClose"
       >
@@ -162,10 +163,9 @@ const handleClose = () => {
 
 const syncDialogStack = (isOpen: boolean) => {
   if (isOpen && !unregisterDialogStack) {
-    unregisterDialogStack = dialogStack.register(dialogStackId, () => {
-      handleClose()
-    }, {
+    unregisterDialogStack = dialogStack.register(dialogStackId, handleClose, {
       priority: 10060,
+      closeOnBrowserBack: handleClose,
     })
     return
   }

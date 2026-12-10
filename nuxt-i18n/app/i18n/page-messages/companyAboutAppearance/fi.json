@@ -1,0 +1,132 @@
+{
+  "title": "Hiilivanteen ulkonäkö ja räätälöinti",
+  "seo": {
+    "title": "Hiilivanteen viimeistely ja kudontakuviot: UD, maaliton, 3K/12K ja laserlogot",
+    "description": "Vertaa UD-pinnoitteita, raaka/maalattomia hiilipinnoitteita, 3K/12K twill- ja marmorikuvioita sekä matta- ja kiiltäviä vanteita. Tutustu laserlogoihin ja mukautettuihin toimitusaikoihin.",
+    "imageAlt": "Laserkaiverrus logo hiilikuituvanteeseen",
+    "breadcrumbHome": "Kotiin",
+    "videoName": "Laserkaiverrus logo hiilipolkupyörän vanteeseen",
+    "videoDescription": "Tehdasmateriaalia, jossa laserlaitteet kaivertavat logon hiilipolkupyörän vanteeseen. Tämä on logokaiverrus; jarruradan laserkäsittelyssä on erilliset kitka- ja hiilipinnan kompromissit."
+  },
+  "intro": "Tällä hetkellä painopisteemme ovat UD-pinnoitteet, maalittomat pinnat ja laserkaiverretut logot. Valitse joko UD-pinnoite tai maaliton pinta ja vahvista sitten valitsemasi viimeistelyn logomenetelmä. Muut esitykset ovat saatavilla tilauksesta ja vaativat lisätuotantoaikaa.",
+  "primaryAppearance": {
+    "label": "Nykyinen painopiste",
+    "ud": {
+      "name": "UD-pinnoite",
+      "description": "Päävanteen pinnoitusvaihtoehtomme antaa pinnalle yksinkertaisen ulkonäön. Voidaan myös levittää 3K-hiilikankaalle; katso erityisiä vanteen teknisiä tietoja pohjamateriaalista ja kokoonpanosta."
+    },
+    "paintless": {
+      "name": "Maaliton pinta",
+      "description": "Säilyttää hiilipinnan ilman ylimääräistä maalausprosessia. Tämä on tärkein pintakäsittelymme."
+    },
+    "laserLogo": {
+      "name": "Laserkaiverretut logot",
+      "description": "Tärkein tapamme lisätä logoja ja kirjaimia. Logokaiverrus palvelee eri tarkoitusta kuin jarruradan laserkäsittely."
+    }
+  },
+  "customizationLeadTime": "Muita hiilikuvioita, maalattuja pintakäsittelyjä ja kiiltotasoja on edelleen saatavana tilauksesta päävaihtoehtoja pidemmillä tuotantoajoilla. Varmista vannemallisi ja mallisi saatavuus ja lisäaika ennen tilaamista.",
+  "images": {
+    "weavePatternsAlt": "UD-pinnoitteen ja perhos-, marmori-, 3K- ja 12K-hiilikuvioiden ulkonäkövertailu",
+    "weavePatternsCaption": "Ulkonäköviittaus · UD-pinnoite on tärkein vaihtoehtomme; muut ulkoasut vaativat mukauttamista",
+    "surfaceFinishesAlt": "Vertailu mattapintaisten, satiinisten, kiiltojen, maalaamattomien ja kristallihiilen vanteiden viimeistelyihin",
+    "surfaceFinishesCaption": "Pintaviittaus · Maaliton on tärkein vaihtoehtomme; vahvista mukautetut toimitusajat muille viimeistelyille"
+  },
+  "sections": {
+    "primaryAppearance": "Tärkeimmät ulkoasuvaihtoehdot",
+    "customAppearance": "Mukautetut hiilikudontakuviot ja pintaviimeistelyt",
+    "weavePatterns": "Hiilikuitukuviot: 3K, 12K, Twill & Marble",
+    "glossLevels": "Matta vs satiini vs kiiltävä hiilivanteet",
+    "brakeTracks": "Jarrutelan lämmönkestävyys ja pintakäsittely",
+    "laserEngraving": "Laserkaiverretut logot"
+  },
+  "rimBrakeOnly": "(vain vanteen jarrut)",
+  "weaves": {
+    "butterfly": {
+      "name": "Perhonen",
+      "description": "Ainutlaatuinen orgaaninen kuvio, jolla on suuri visuaalinen vaikutus."
+    },
+    "marble": {
+      "name": "Marmori",
+      "description": "Kivimäinen rakenne, rohkea ja erottuva."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Klassinen shakkilauta tasapainoisella ilmeellä."
+    },
+    "threeKTwillVertical": {
+      "name": "3K Twill (pysty)",
+      "description": "Diagonaalinen kudos, jolla on dynaaminen ulkonäkö."
+    },
+    "threeKTwillHorizontal": {
+      "name": "3K Twill (vaaka)",
+      "description": "Vaakasuuntainen twill modernia estetiikkaa."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Karkea kudos voimakkaalla visuaalisella tekstuurilla."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K Twill (pysty)",
+      "description": "Rohkea diagonaalinen kudos pystysuorassa asettelussa."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K Twill (vaaka)",
+      "description": "Vaakasuora toimikas aggressiivisella tyylillä."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Matta",
+      "description": "Vähän kiiltävä ulkonäkö. Vahvista pintakäsittely ja mukautettu toimitusaika."
+    },
+    "satin": {
+      "name": "Satiini",
+      "description": "Pehmeä kiilto ja tasapainoinen rakenne."
+    },
+    "glossy": {
+      "name": "Kiiltävä",
+      "description": "Korkea kiilto ja ensiluokkainen ulkoasu."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Jarrutelan lämmönkestävyys: 260°C",
+    "resinDescription": "Käytämme optimoitua korkean lämpötilan hartsijärjestelmää. Koko jarruradan lämmönkestävyysarvo on 260°C.",
+    "recommendedLabel": "Suositeltu ensimmäinen valinta",
+    "standardTitle": "Vakiojarruteline optimoidulla pinnalla",
+    "standardDescription": "Suosittelemme vakioulkoasua sen jo optimoidun pinnan kanssa ensimmäiseksi jarrutelaksi. Ominaispinta riippuu valitusta vannemallista.",
+    "optionalLabel": "Valinnainen räätälöinti · Harkitse kompromissia",
+    "laserTitle": "Laserkäsitelty jarrukisko",
+    "laserBenefit": "Jarruradalle on saatavilla laserkäsittelyä ja muita pintakäsittelyjä. Laserkäsittely lisää pintakitkaa.",
+    "laserTradeoff": "Laserkäsittely vaikuttaa myös ulompaan hiilikuitukerrokseen. Vaikka nämä kokoonpanot on testattu, testaus ei tee niistä täydellistä ratkaisua. Harkitse tätä kompromissia ennen valintaa."
+  },
+  "laser": {
+    "body": "Laserkaiverrus on tärkein tapamme lisätä logoja ja kirjaimia. Kun olet valinnut UD-pinnoitteen tai maalaamattoman pinnan, vahvista logon sijoitus ja kaiverrustehoste sinun viimeistelyllesi. Perinteiset tarrat, maalatut grafiikat ja muut vaihtoehdot ovat saatavilla tilauksesta lisätuotantoajalla.",
+    "bullets": {
+      "0": "Luo logon vanteen pintaan ilman erillistä tarraa.",
+      "1": "Vahvista kuvitus, sijoitus ja haluttu ulkonäkö ennen tilaamista.",
+      "2": "Muut logomenetelmät ovat saatavilla tilauksesta; vahvista lisätuotantoaika erikseen."
+    },
+    "guideNote": "Tässä videossa näkyy logokaiverrus. Katso laserkäsiteltyjen jarrutelojen kitkaedut ja hiilipinnan kompromissi yllä olevasta jarrutelasta.",
+    "videoAlt": "Hiilivanteen logon laserkaiverrusprosessivideo",
+    "watchVideo": "Katso logokaiverrusvideo"
+  },
+  "selectionAdvice": {
+    "footer": "OEM-, tiimi- tai tuotemerkkitilauksia varten ota meihin yhteyttä vahvistaaksesi vanteen malli, logokuvio, ulkonäkövaatimukset ja toimitusaika."
+  },
+  "relatedResources": {
+    "title": "Aiheeseen liittyvät oppaat ja mukautetut tilaukset",
+    "buyingGuide": {
+      "title": "Pyöräsarjan ulkoasu ja logoopas",
+      "description": "Lue lisää pyöräkertojen ulkoasun ja logojen valitsemisesta."
+    },
+    "oemCustomization": {
+      "title": "OEM / ODM-räätälöinti",
+      "description": "Tutustu tiimi- ja bränditilauksiin saatavilla oleviin palveluihin."
+    },
+    "customizationContact": {
+      "title": "Vahvista suunnittelusi ja toimitusaikasi",
+      "description": "Ota yhteyttä vahvistaaksesi vanteen malli, logokuva, viimeistely ja tuotantoaika."
+    }
+  },
+  "closeVideo": "Sulje video"
+}

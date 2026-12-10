@@ -166,11 +166,9 @@ export const useProductCategories = () => {
   const emptyState = createEmptyState()
 
   const getState = (key = stateKey.value): ProductCategoryState => {
-    const existing = stateStore.value[key]
-    if (existing) return existing
-    const next = createEmptyState()
-    stateStore.value[key] = next
-    return next
+    if (!stateStore.value[key]) stateStore.value[key] = createEmptyState()
+    // Always use the same reactive entry for state updates and in-flight requests.
+    return stateStore.value[key]!
   }
 
   const currentState = computed(() => stateStore.value[stateKey.value] || emptyState)

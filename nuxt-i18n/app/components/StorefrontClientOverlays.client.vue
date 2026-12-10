@@ -44,6 +44,7 @@ import { useCart } from '~/composables/useCart'
 import { useGlobalProductDetailBottomSheet } from '~/composables/useGlobalProductDetailBottomSheet'
 import { usePagesSearchOverlayState } from '~/composables/usePagesSearchOverlayState'
 import { useShopSearchSheet } from '~/composables/useShopSearchSheet'
+import { loadStorefrontCustomerServiceChatModal } from '~/utils/loadStorefrontCustomerServiceChatModal'
 import StorefrontCustomerServiceChatLoadingPanel from './StorefrontCustomerServiceChatLoadingPanel.vue'
 
 const { currentConversation, closeChat } = useChatWidget()
@@ -53,12 +54,6 @@ const { isPagesSearchOpen } = usePagesSearchOverlayState()
 const { isOpen: isShopSearchSheetOpen } = useShopSearchSheet()
 const isWhatsAppChatModalLoading = ref(false)
 const whatsAppChatModalComponent: ShallowRef<Component | null> = shallowRef(null)
-let whatsAppChatModalModulePromise: Promise<{ default: Component }> | null = null
-
-const loadWhatsAppChatModal = () => {
-  whatsAppChatModalModulePromise ??= import('./WhatsAppChatModal.vue')
-  return whatsAppChatModalModulePromise
-}
 
 const createDeferredOverlay = (
   loader: () => Promise<{ default: Component }>,
@@ -118,11 +113,10 @@ watch(currentConversation, async (conversation) => {
 
   isWhatsAppChatModalLoading.value = true
   try {
-    whatsAppChatModalComponent.value = (await loadWhatsAppChatModal()).default
+    whatsAppChatModalComponent.value = (await loadStorefrontCustomerServiceChatModal()).default
   } catch (error) {
-    whatsAppChatModalModulePromise = null
     console.error('Failed to load storefront customer-service chat modal', error)
-    closeChat()
+    if (currentConversation.value === conversation) closeChat()
   } finally {
     isWhatsAppChatModalLoading.value = false
   }

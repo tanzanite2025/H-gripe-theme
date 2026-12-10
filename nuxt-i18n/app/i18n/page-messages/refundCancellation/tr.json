@@ -1,0 +1,44 @@
+{
+  "title": "Para İadesi ve İptal Politikası",
+  "cancellation": {
+    "intro": "Özel siparişlerin iptal talepleri, ödeme ve siparişin yerine getirilme aşamasına göre değerlendirilir.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Üretim veya malzeme kesimi başlamadan önce",
+        "title": "İptal talebinde bulunabilirsiniz",
+        "body": "Üretim ve malzeme kesimi henüz başlamadıysa iptal talep edebilirsiniz. Tam para iadesi, sipariş incelendikten sonra ve yalnızca özel üretim için henüz malzeme veya iş gücü ayrılmamışsa mümkündür."
+      },
+      "afterProduction": {
+        "label": "Üretim veya malzeme kesimi başladıktan sonra",
+        "title": "İptal sınırlıdır",
+        "body": "Üretim veya malzeme kesimi başladığında doğrudan iptal mümkün olmayabilir. İptal onaylanırsa, ayrılmış malzeme ve iş gücü için özel sipariş işlem veya yeniden stoklama ücreti olarak %15 ila %20 kesinti yapılabilir."
+      },
+      "shipped": {
+        "label": "Sipariş gönderildi",
+        "title": "Standart iade sürecini izleyin",
+        "body": "Sipariş gönderildikten sonra doğrudan iptal kabul edilmez. Önce paketi teslim alın, ardından koşulları karşılayan siparişler için standart iade sürecini izleyin."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Yüksek değerli siparişlerin teslimatı",
+    "title": "750 ABD doları ve üzerindeki siparişler için imza gerekir",
+    "body": "Toplam tutarı 750 ABD doları veya daha fazla olan siparişlerde teslimat sırasında bizzat imza gerekir. Bu şart, teslimat ve anlaşmazlıkları önleme sürecimizin bir parçasıdır."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Para iadesi ve iptal politikası görüntülenemiyor",
+      "description": "İptal, ürün iadesi veya para iadesi konusunda yardım almak için müşteri hizmetleriyle iletişime geçin."
+    },
+    "loading": {
+      "title": "Para iadesi ve iptal politikası yükleniyor",
+      "description": "Güncel politikanın ayrıntıları hazırlanıyor."
+    },
+    "fallbackNotice": {
+      "title": "Standart para iadesi ve iptal politikası",
+      "description": "İstenen politika görüntülenemediğinde standart sürüm gösterilir."
+    },
+    "contactSupport": "Müşteri hizmetleriyle iletişime geçin",
+    "lastUpdated": "Son güncelleme: {date}"
+  }
+}

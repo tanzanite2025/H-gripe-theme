@@ -1,0 +1,42 @@
+{
+  "title": "Barang rusak atau hilang",
+  "alert": "Periksa paket dengan teliti sebelum menandatangani penerimaan.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Penerimaan normal",
+      "items": {
+        "0": "Jika paket utuh, silakan tanda tangani penerimaan.",
+        "1": "Jika Anda menemukan kerusakan, catat pada surat jalan atau tolak paket. Barang akan dikirim kembali kepada kami.",
+        "2": "Jika perlu mengajukan klaim kepada perusahaan pengiriman, Anda akan menerima nomor klaim. Berikan nomor tersebut kepada tim dukungan kami agar kami dapat melacak pengiriman. Setelah menerima barang yang dikembalikan, kami akan mengatur pengiriman ulang dalam"
+      },
+      "reshipmentWindow": "10 hari kerja",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Barang rusak tetap diterima",
+      "items": {
+        "0": "Jika barang rusak saat diantar tetapi Anda menerimanya tanpa melaporkan kerusakan, perusahaan pengiriman tidak dapat dimintai pertanggungjawaban.",
+        "1": "Dalam hal ini, Anda harus membeli sendiri barang pengganti."
+      }
+    },
+    "transit": {
+      "title": "Kerusakan selama pengiriman",
+      "items": {
+        "packaging": "Jika paket tampak utuh tetapi produk rusak parah selama pengiriman, simpan surat jalan, kemasan, dan dokumen terkait.",
+        "contactPrefix": "Hubungi kami dalam",
+        "contactWindow": "7 hari sejak barang diterima",
+        "contactEmailPrefix": " melalui email ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Kiriman hilang",
+      "items": {
+        "contactPrefix": "Jika kiriman hilang dalam perjalanan, segera hubungi kami",
+        "contactEmailPrefix": " melalui email ",
+        "contactSuffix": ".",
+        "insured": "Semua kiriman diasuransikan dan kami akan membantu proses klaim."
+      }
+    }
+  }
+}

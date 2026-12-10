@@ -44,21 +44,21 @@ export interface PageSubNavigationTabFromPathOptions {
 export const tireGuideTabs = [
   {
     id: 'tire-frame-clearance',
-    labelKey: 'guidesTireguides.tabs.tireFrameClearance.label',
+    labelKey: 'nav.guideTabs.tireFrameClearance',
     fallback: 'Tire and frame clearance',
     descriptionKey: 'guidesTireguides.tabs.tireFrameClearance.description',
     description: 'Check tire dimensions against frame, fork, and stay clearance.',
   },
   {
     id: 'schwalbe-tire-circumference',
-    labelKey: 'guidesTireguides.tabs.schwalbeCircumference.label',
+    labelKey: 'nav.guideTabs.schwalbeCircumference',
     fallback: 'Schwalbe tire circumference',
     descriptionKey: 'guidesTireguides.tabs.schwalbeCircumference.description',
     description: 'Reference circumference values for Schwalbe bicycle tire sizes.',
   },
   {
     id: 'tubeless',
-    labelKey: 'guidesTireguides.tabs.tubeless.label',
+    labelKey: 'nav.guideTabs.tubeless',
     fallback: 'Tubeless tires & installation',
     descriptionKey: 'guidesTireguides.tabs.tubeless.description',
     description: 'Tubeless compatibility, setup, and step-by-step installation in one guide.',
@@ -72,28 +72,28 @@ export type TireGuideTabId = (typeof tireGuideTabs)[number]['id'] | 'tire-pressu
 export const wheelsetBuyerTabs = [
   {
     id: 'overview',
-    labelKey: 'guidesWheelsetBuyers.tabs.overview.label',
+    labelKey: 'nav.guideTabs.overview',
     fallback: 'Buying overview',
     descriptionKey: 'guidesWheelsetBuyers.tabs.overview.description',
     description: 'Start here for the wheelset buying path and key checks.',
   },
   {
     id: 'safety-instructions',
-    labelKey: 'guidesWheelsetBuyers.tabs.safetyInstructions.label',
+    labelKey: 'nav.guideTabs.safetyInstructions',
     fallback: 'Safety instructions',
     descriptionKey: 'guidesWheelsetBuyers.tabs.safetyInstructions.description',
     description: 'Core safety checks before riding and servicing.',
   },
   {
     id: 'sample-assembly',
-    labelKey: 'guidesWheelsetBuyers.tabs.sampleAssembly.label',
+    labelKey: 'nav.guideTabs.sampleAssembly',
     fallback: 'Wheel building & custom builds',
     descriptionKey: 'guidesWheelsetBuyers.tabs.sampleAssembly.description',
     description: 'Wheel building service, custom builds, replacement wheels, parts, and fees.',
   },
   {
     id: 'appearance-logo',
-    labelKey: 'guidesWheelsetBuyers.tabs.appearanceLogo.label',
+    labelKey: 'nav.guideTabs.appearanceLogo',
     fallback: 'Appearance Logo',
     descriptionKey: 'guidesWheelsetBuyers.tabs.appearanceLogo.description',
     description: 'Decal, finish, and logo customization notes.',

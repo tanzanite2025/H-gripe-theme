@@ -1,15 +1,19 @@
 <template>
   <div>
-    <GuideCategoryChildRouteNavigationCards
-      v-if="isGuideCategoryLandingPage"
-      class="buyer-guide-category-landing"
-      id="wheelset-guide-navigation"
-      eyebrow="Wheelset Guides"
-      :heading="t('guidesWheelsetBuyers.title')"
-      :description="wheelsetGuidePageDescription"
-      open-label="Open guide"
-      :cards="wheelsetGuideNavigationCards"
-    />
+    <template v-if="isGuideCategoryLandingPage">
+      <GuideCategoryChildRouteNavigationCards
+        class="buyer-guide-category-landing"
+        id="wheelset-guide-navigation"
+        eyebrow="Wheelset Guides"
+        :heading="t('guidesWheelsetBuyers.title')"
+        :description="wheelsetGuidePageDescription"
+        open-label="Open guide"
+        :cards="wheelsetGuideNavigationCards"
+      />
+      <div class="my-8 flex justify-center">
+        <StorefrontPageShareToolbar />
+      </div>
+    </template>
 
     <div v-else class="wheelset-page">
       <!-- Buying overview -->
@@ -92,45 +96,48 @@
                     />
                   </div>
                   <div class="wheelset-guide-actions">
-                    <button
-                      type="button"
+                    <NuxtLink
+                      :to="localePath('/tools/tire-rim-width-compatibility-engine')"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       class="wheelset-guide-button"
                       :aria-label="ctaNotes.tireWidthGuideNewTab"
                       :data-cta-note="ctaNotes.tireWidthGuideNewTab"
-                      @click="goToHookedHooklessGuide"
                     >
                       {{ t('guidesWheelsetBuyersOverview.step2.tireWidth.button') }}
-                    </button>
+                    </NuxtLink>
                   </div>
                 </div>
                 <div class="wheelset-guide-panel">
                   <strong>{{ t('guidesWheelsetBuyersOverview.step2.tireSystem.title') }}</strong>
                   <p>{{ t('guidesWheelsetBuyersOverview.step2.tireSystem.body') }}</p>
                   <div class="wheelset-guide-actions">
-                    <button
-                      type="button"
+                    <NuxtLink
+                      :to="localePath('/guides/tireguides/tubeless')"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       class="wheelset-guide-button"
                       :aria-label="ctaNotes.tireSystemGuideNewTab"
                       :data-cta-note="ctaNotes.tireSystemGuideNewTab"
-                      @click="goToTubelessSystemGuide"
                     >
                       {{ t('guidesWheelsetBuyersOverview.step2.tireSystem.button') }}
-                    </button>
+                    </NuxtLink>
                   </div>
                 </div>
                 <div class="wheelset-guide-panel">
                   <strong>{{ t('guidesWheelsetBuyersOverview.step2.freehub.title') }}</strong>
                   <p>{{ t('guidesWheelsetBuyersOverview.step2.freehub.body') }}</p>
                   <div class="wheelset-guide-actions">
-                    <button
-                      type="button"
+                    <NuxtLink
+                      :to="localePath('/tools/freehub-cassette-fitment-engine')"
+                      target="_blank"
+                      rel="noopener noreferrer"
                       class="wheelset-guide-button"
                       :aria-label="ctaNotes.freehubGuideNewTab"
                       :data-cta-note="ctaNotes.freehubGuideNewTab"
-                      @click="goToFreehubGuide"
                     >
                       {{ t('guidesWheelsetBuyersOverview.step2.freehub.button') }}
-                    </button>
+                    </NuxtLink>
                   </div>
                 </div>
               </div>
@@ -205,10 +212,9 @@
         class="wheelset-section sizecharts-section"
       >
         <h1 class="sizecharts-section__title">
-          {{ t('guidesWheelsetBuyers.tabs.safetyInstructions.label') }}
+          {{ t('nav.guideTabs.safetyInstructions') }}
         </h1>
         <WheelsetSafetyInstructionsSection
-          :goToTubelessInstallation="goToTubelessInstallation"
           :goToTechnicalTension="goToTechnicalTension"
           :goToWarranty="goToWarranty"
         />
@@ -221,7 +227,7 @@
         class="wheelset-section sizecharts-section wheelset-section--sample"
       >
         <h1 class="sizecharts-section__title">
-          {{ t('guidesWheelsetBuyers.tabs.sampleAssembly.label') }}
+          {{ t('nav.guideTabs.sampleAssembly') }}
         </h1>
         <WheelsetSampleAssemblySection
           :openWhatsAppChat="openWhatsAppChat"
@@ -238,10 +244,14 @@
         class="wheelset-section sizecharts-section"
       >
         <h1 class="sizecharts-section__title">
-          {{ t('guidesWheelsetBuyers.tabs.appearanceLogo.label') }}
+          {{ t('nav.guideTabs.appearanceLogo') }}
         </h1>
         <WheelsetAppearanceLogoSection :goToAboutAppearance="goToAboutAppearance" />
       </section>
+
+      <div class="my-8 flex justify-center">
+        <StorefrontPageShareToolbar />
+      </div>
 
       <!-- Feedback / Leave a message -->
       <section class="wheelset-feedback">
@@ -257,6 +267,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useHead, useI18n, useLocalePath, useRoute, useRouter } from '#imports'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import WheelsetSafetyInstructionsSection from '~/components/WheelsetSafetyInstructionsSection.vue'
 import WheelsetSampleAssemblySection from '~/components/WheelsetSampleAssemblySection.vue'
 import WheelsetAppearanceLogoSection from '~/components/WheelsetAppearanceLogoSection.vue'
@@ -271,6 +282,7 @@ import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
 
 definePageMeta({
   layout: 'products',
+  pageShareToolbarInContent: true,
   footerLabelKey: 'products.nav.wheelsetBuyersGuide',
   footerLabelFallback: 'Wheelset Guide',
 })
@@ -362,31 +374,6 @@ const openWhatsAppChat = () => {
   openChat({ showAgentList: true })
 }
 
-const openLocalizedRouteInNewTab = (target: string) => {
-  if (typeof window === 'undefined') return
-  const href = router.resolve(target).href
-  const opened = window.open(href, '_blank', 'noopener,noreferrer')
-  if (opened) {
-    opened.opener = null
-  }
-}
-
-const goToTubelessInstallation = () => {
-  openLocalizedRouteInNewTab(localePath('/guides/tireguides/tubeless'))
-}
-
-const goToHookedHooklessGuide = () => {
-  openLocalizedRouteInNewTab(localePath('/tools/tire-rim-width-compatibility-engine'))
-}
-
-const goToTubelessSystemGuide = () => {
-  openLocalizedRouteInNewTab(localePath('/guides/tireguides/tubeless'))
-}
-
-const goToFreehubGuide = () => {
-  openLocalizedRouteInNewTab(localePath('/tools/freehub-cassette-fitment-engine'))
-}
-
 const goToSafetyInstructions = () => {
   setActiveTab('safety-instructions')
 }
@@ -422,12 +409,6 @@ const goToAboutAppearance = async () => {
 <style scoped>
 #wheelset-guide-navigation {
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
-}
-
-.products-page__intro {
-  margin: 0 0 0.75rem;
-  font-size: 0.95rem;
-  color: var(--tz-text-secondary);
 }
 
 .wheelset-page {
@@ -655,6 +636,7 @@ const goToAboutAppearance = async () => {
   letter-spacing: 0;
   text-transform: none;
   white-space: normal;
+  text-decoration: none;
   transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 

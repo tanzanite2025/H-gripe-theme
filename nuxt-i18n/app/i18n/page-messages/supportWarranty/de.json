@@ -1,0 +1,21 @@
+{
+  "title": "Garantie",
+  "tabs": {
+    "damagedLost": {
+      "label": "Beschädigte oder fehlende Ware",
+      "description": "Was zu tun ist, wenn Ware beschädigt oder unvollständig ankommt."
+    },
+    "warranty": {
+      "label": "Garantie",
+      "description": "Geltungsbereich, Dauer der Garantie und erste Schritte im Garantiefall."
+    },
+    "accidentalDamage": {
+      "label": "Unfallschäden",
+      "description": "Hilfe bei Schäden durch Unfälle beim Fahren oder bei der Handhabung."
+    },
+    "submitWarranty": {
+      "label": "Garantieantrag einreichen",
+      "description": "Unterlagen einreichen und einen Garantieantrag starten."
+    }
+  }
+}

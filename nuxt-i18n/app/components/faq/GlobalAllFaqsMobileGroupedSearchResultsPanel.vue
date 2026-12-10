@@ -68,6 +68,16 @@
                   :image-width="item.answerImageWidth"
                   :image-height="item.answerImageHeight"
                 />
+                <a
+                  v-if="item.sourcePagePath"
+                  :href="localePath(item.sourcePagePath)"
+                  class="global-all-faqs-mobile-grouped-search-results-panel__source-page"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {{ t('faq.ui.viewSourcePage') }}: {{ item.pageTitle }}
+                  <Icon name="lucide:external-link" aria-hidden="true" />
+                </a>
               </div>
             </div>
           </Transition>
@@ -79,12 +89,16 @@
 
 <script setup lang="ts">
 import FaqAnswerContent from '~/components/FaqAnswerContent.vue'
+import { useI18n, useLocalePath } from '#imports'
 import type { GlobalAllFaqsDisplayGroup } from '~/data/faq'
 
 defineProps<{
   groups: GlobalAllFaqsDisplayGroup[]
   expandedItems: ReadonlySet<string>
 }>()
+
+const { t } = useI18n()
+const localePath = useLocalePath()
 
 const emit = defineEmits<{
   'toggle-item': [itemId: string]
@@ -196,6 +210,24 @@ const emit = defineEmits<{
   padding: 0.25rem 0.9rem 1rem;
   color: var(--tz-text-secondary);
   line-height: 1.7;
+}
+
+.global-all-faqs-mobile-grouped-search-results-panel__source-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.85rem;
+  color: var(--tz-text-accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.global-all-faqs-mobile-grouped-search-results-panel__source-page :deep(svg) {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
 }
 
 @media (min-width: 768px) {

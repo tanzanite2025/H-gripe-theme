@@ -2,6 +2,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "./admin-shared-theme-colors-and-pill-button-tokens.css";
+@import "./admin-mobile-modal-viewport-layout.css";
 
 /* Admin uses the same built-in Maple UI CJK shard as the storefront. */
 @font-face {

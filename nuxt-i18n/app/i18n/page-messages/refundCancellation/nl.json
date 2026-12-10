@@ -1,0 +1,44 @@
+{
+  "title": "Beleid voor terugbetalingen en annuleringen",
+  "cancellation": {
+    "intro": "Annuleringsverzoeken voor maatwerkbestellingen worden behandeld op basis van de betaal- en verwerkingsfase.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Voordat de productie of het snijden van materialen begint",
+        "title": "Je kunt annulering aanvragen",
+        "body": "Je kunt annulering aanvragen zolang de productie en het snijden van materialen nog niet zijn begonnen. Volledige terugbetaling is alleen mogelijk na beoordeling van de bestelling en zolang er nog geen materialen of arbeid voor het maatwerk zijn ingezet."
+      },
+      "afterProduction": {
+        "label": "Nadat de productie of het snijden van materialen is begonnen",
+        "title": "Annuleren is beperkt mogelijk",
+        "body": "Zodra de productie of het snijden begint, is directe annulering mogelijk niet meer beschikbaar. Wordt de annulering goedgekeurd, dan kan 15 tot 20% aan kosten voor verwerking van de maatwerkbestelling of herbevoorrading worden ingehouden voor al ingezette materialen en arbeid."
+      },
+      "shipped": {
+        "label": "Verzonden",
+        "title": "Volg de gebruikelijke retourprocedure",
+        "body": "Na verzending kun je de bestelling niet meer rechtstreeks annuleren. Neem eerst het pakket in ontvangst en volg daarna de gebruikelijke retourprocedure als de bestelling daarvoor in aanmerking komt."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Levering van bestellingen met een hoge waarde",
+    "title": "Handtekening vereist bij bestellingen vanaf 750 USD",
+    "body": "Bij bestellingen met een totale waarde van 750 USD of meer is bij levering een persoonlijke handtekening vereist. Dit maakt deel uit van onze bezorgprocedure en helpt geschillen te voorkomen."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Beleid voor terugbetalingen en annuleringen niet beschikbaar",
+      "description": "Neem contact op met de klantenservice voor hulp bij annuleren, retourneren of terugbetaling."
+    },
+    "loading": {
+      "title": "Beleid voor terugbetalingen en annuleringen wordt geladen",
+      "description": "We laden de gegevens van het huidige beleid."
+    },
+    "fallbackNotice": {
+      "title": "Standaardbeleid voor terugbetalingen en annuleringen",
+      "description": "Als de gevraagde versie niet beschikbaar is, wordt het standaardbeleid weergegeven."
+    },
+    "contactSupport": "Contact opnemen met de klantenservice",
+    "lastUpdated": "Laatst bijgewerkt op {date}"
+  }
+}

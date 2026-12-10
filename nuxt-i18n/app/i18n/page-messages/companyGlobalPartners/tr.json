@@ -1,0 +1,133 @@
+{
+  "title": "Küresel İş Ortakları",
+  "seo": {
+    "title": "Küresel İş Ortakları ve OEM/ODM Üretim Ağı",
+    "factoryTitle": "{brandName} Bisiklet Jant Seti Fabrikası",
+    "description": "Küresel bisiklet üretim ortaklıklarımızı keşfedin. Merkezi Xiamen'de bulunan şirketimiz, {countriesAndRegionsMinimumCount}+ ülkede {brandPartnersMinimumCount}+ markaya OEM/ODM karbon jantlar, hassas jant dizimi ve sessiz göbek çözümleri sunar."
+  },
+  "hero": {
+    "tagline": "Markalar, bayiler, jant toplayıcıları ve yarış takımları için tekerlek bileşenleri ve iş ortaklıkları"
+  },
+  "partnershipChannels": {
+    "title": "İş Ortaklığı Kanalınızı Seçin",
+    "description": "İşletmenize veya sürüş projenize göre şekillenen üç iş birliği yolu.",
+    "conditionsNote": "İş ortaklığı koşulları her proje için ayrı olarak görüşülür. OEM/ODM minimum sipariş miktarları, numune ücretleri ve diğer proje maliyetleri teklifte kesinleştirilir.",
+    "contactEyebrow": "İş ortaklığı talebiniz",
+    "contactPanelTitle": "İş ortaklığı ihtiyaçlarınızı görüşün",
+    "contactPanelDescription": "Projenizi e-posta veya müşteri hizmetleri sohbeti üzerinden tanıtın ve geçerli iş ortaklığı koşullarını görüşün.",
+    "oemOdmDetails": "OEM/ODM yetenekleri ve süreç",
+    "oemOdm": {
+      "audience": "Bisiklet markaları ve ürün ekipleri için",
+      "description": "Ürün gereksinimlerinize göre özel markalı jantlar ve özelleştirilmiş jant setleri geliştirin.",
+      "features": {
+        "tooling": "Özel kalıp geliştirme ve ürün tasarımı",
+        "privateLabelAndWheelsets": "Özel markalı karbon jantlar ve toplu özel jant setleri",
+        "drawingsAndSampleTesting": "Mühendislik çizimleri ve numune testleri"
+      },
+      "cta": "OEM minimum sipariş miktarlarını ve teslim sürelerini görüşün",
+      "contactDescription": "Ürününüzü, özelleştirme gereksinimlerinizi ve planlanan sipariş miktarını paylaşın. OEM/ODM minimum siparişleri, numune testlerini ve teslim sürelerini görüşelim.",
+      "emailSubject": "OEM/ODM talebi: minimum sipariş miktarları ve teslim süreleri"
+    },
+    "dealerBuilder": {
+      "audience": "Bisiklet mağazaları ve bağımsız jant toplayıcıları için",
+      "description": "Toptan satış kanalımız üzerinden mağazanız veya jant toplama işletmeniz için bileşen tedarik edin.",
+      "features": {
+        "mixedOrders": "Farklı ürünlerden oluşan küçük karma siparişler",
+        "technicalSupport": "Ürün seçimi ve jant dizimi için özel destek",
+        "wholesalePricing": "Bayiler ve jant toplayıcıları için toptan fiyatlar"
+      },
+      "cta": "Mağaza / jant toplayıcı toptan satışını görüşün",
+      "contactDescription": "Toptan iş birliği, karma siparişler ve teknik desteği görüşmek için bisiklet mağazanızı veya jant toplama işletmenizi, satın alma ihtiyaçlarınızı ve pazarınızı tanıtın.",
+      "emailSubject": "Bayi / jant toplayıcı toptan satış talebi"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Kulüpler, profesyonel ve amatör bisikletçiler için",
+      "description": "Antrenman, sürüş ve yarışlar aracılığıyla sponsorluk ve ekipman doğrulamasını görüşün.",
+      "features": {
+        "clubsAndRiders": "Yerel ve uluslararası kulüpler ve bisikletçilerle iş birliği",
+        "sponsorship": "Sponsorluk ve ekipman desteği önerileri",
+        "equipmentValidation": "Antrenman ve yarışlardan ekipman doğrulaması ve geri bildirim"
+      },
+      "cta": "Takım / marka elçisi iş ortaklığı önerin",
+      "contactDescription": "Sponsorluk desteği ve ekipman doğrulamasını görüşmek için kulübünüzü veya bisikletçi geçmişinizi, planlanan etkinlikleri ve ekipman ihtiyaçlarınızı tanıtın.",
+      "emailSubject": "Yarış takımı / marka elçisi iş ortaklığı önerisi"
+    }
+  },
+  "stats": {
+    "asOf": "Tarihi itibarıyla",
+    "countries": {
+      "label": "Ülkeler / bölgeler",
+      "description": "Hizmet verdiğimiz ülkeler ve bölgeler."
+    },
+    "brandPartners": {
+      "label": "Marka ortakları",
+      "description": "OEM/ODM projelerinde birlikte çalıştığımız markalar."
+    },
+    "productsDelivered": {
+      "label": "Teslim edilen ürünler",
+      "description": "Tekerlek bileşenlerinin toplam sevkiyatı."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Sertifikalar ve Standartlar",
+    "description": "İlgili ürünler için yarış onayları, standart testleri ve ihracat uyumluluğu desteği.",
+    "uci": {
+      "title": "UCI yarış onayı",
+      "description": "Onaylı jant modelleri, uygun etkinliklerde kullanım için Union Cycliste Internationale gerekliliklerini karşılar."
+    },
+    "iso": {
+      "title": "Güvenlik ve boyut standartları",
+      "description": "Ürünler ISO 4210 bisiklet güvenliği testlerini ve ISO 5775 lastik ve jant boyut gerekliliklerini karşılar."
+    },
+    "sgs": {
+      "title": "100.000 çevrim tambur yorulma testi",
+      "description": "Jant setleri, tekrarlanan yükler altındaki dayanıklılığı değerlendirmek için 100.000 çevrimi aşan SGS dinamik tambur yorulma testini geçmiştir."
+    },
+    "exportCompliance": {
+      "title": "Uluslararası ihracat uyumluluğu",
+      "description": "İlgili ürünler, hedef pazarlarına yönelik TÜV sertifikasına ve CE uygunluk belgelerine sahiptir."
+    },
+    "scopeNote": "Sertifikalar ve testler belirli ürün modelleri için geçerlidir. Kapsam ve sonuçlar için ilgili sertifikalara ve raporlara bakın.",
+    "contactCta": "Sertifika ve test raporlarını sorun"
+  },
+  "confidentiality": "İş ortaklarımızın markalarına ve projelerine ilişkin gizlilik anlaşmalarına saygı duyuyoruz. İş ortaklığı verilerimiz kamuya açık ve gizli iş birliklerini kapsar. Harita ve dizinde yalnızca iki tarafın da yayımlanmasını onayladığı bilgiler gösterilir.",
+  "whyPartner": {
+    "title": "Sizinle nasıl çalışıyoruz",
+    "trust": {
+      "title": "Proje iletişimi",
+      "description": "Projenizin ürün özelliklerini, fiyatlarını ve takvimini görüşün."
+    },
+    "technology": {
+      "title": "Ürün geliştirme",
+      "description": "Jantlar, göbekler ve jant montajı için tasarım, numune ve üretim gereksinimlerini inceleyin."
+    },
+    "support": {
+      "title": "Teslimat koordinasyonu",
+      "description": "Her proje için paketleme, sevkiyat ve takip sorularını koordine edin."
+    }
+  },
+  "map": {
+    "title": "İş ortaklığınıza Xiamen'de başlayın",
+    "description": "Dünya genelindeki markalara, bisiklet mağazalarına ve bisiklet takımlarına tekerlek bileşenleri ve iş ortaklığı hizmetleri sunuyoruz.",
+    "directoryTitle": "İş ortakları ve iletişim konumları",
+    "directoryHeading": "Kamuya açık iş ortağı dizini",
+    "contactEyebrow": "İş ortaklığı talepleri",
+    "contactTitle": "Gelin, sıradaki projenizi birlikte ele alalım",
+    "contactDescription": "Markalar, bisiklet mağazaları ve bisiklet takımları ürünleri ve iş ortaklığı fırsatlarını görüşmek için bize ulaşabilir.",
+    "contactCta": "İş ortaklığını görüşün",
+    "locationHeading": "İletişim konumları",
+    "xiamenLocation": "Xiamen, Çin",
+    "contactTeam": "İletişim ekibi",
+    "xiamenContactMarker": "Xiamen · İletişim ekibi",
+    "contactLocationDescription": "Xiamen ekibimiz ürün geliştirme, tedarik ve proje taleplerini koordine eder.",
+    "partnerWebsite": "İş ortağının web sitesini ziyaret edin",
+    "svgTitle": "İş ortakları ve Xiamen iletişim ekibi konum haritası",
+    "svgDescription": "Çin'in Xiamen kentindeki iletişim ekibini işaretleyen basit bir dünya haritası.",
+    "svgDescriptionWithPartners": "Xiamen iletişim ekibini ve kamuya açık gösterime onay veren iş ortaklarını işaretleyen dünya haritası. Harita işaretçisi veya dizin üzerinden bir iş ortağı seçin.",
+    "partnerTypes": {
+      "oemOdm": "OEM/ODM marka iş ortağı",
+      "dealerBuilder": "Bisiklet mağazası / jant toplayıcısı",
+      "teamsAndAmbassadors": "Takım / bisiklet elçisi"
+    }
+  }
+}

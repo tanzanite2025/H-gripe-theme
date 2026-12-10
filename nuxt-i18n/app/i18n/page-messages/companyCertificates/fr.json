@@ -1,0 +1,48 @@
+{
+  "title": "Certificats",
+  "hero": {
+    "title": "Qualité et sécurité",
+    "highlight": "certifiées",
+    "description": "Nos produits sont homologués par l’UCI et dépassent les exigences des normes internationales ISO 4210, pour assurer la sécurité de chaque sortie."
+  },
+  "uci": {
+    "status": "Certification officielle",
+    "title": "Roues homologuées par l’UCI",
+    "description": "Nos roues ont réussi les essais d’impact rigoureux exigés par l’Union Cycliste Internationale (UCI). Elles sont homologuées pour les courses sur route, sur piste et de cyclo-cross sanctionnées par l’UCI.",
+    "viewWebsite": "Voir sur le site de l’UCI",
+    "sticker": "Autocollant\nHomologué UCI"
+  },
+  "standards": {
+    "title": "Conformité aux normes internationales",
+    "description": "Vérifiée par des laboratoires d’essais indépendants de premier plan, dont SGS et Intertek.",
+    "viewReport": "Voir le rapport",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Exigences de sécurité pour les bicyclettes — Partie 7 : méthodes d’essai des roues et des jantes."
+      },
+      "sgs": {
+        "title": "Essai d’impact SGS",
+        "description": "Essai d’impact vertical avec des niveaux d’énergie supérieurs aux exigences de la norme."
+      },
+      "intertek": {
+        "title": "Essai de fatigue Intertek",
+        "description": "Essais dynamiques de fatigue visant à garantir la durabilité et la fiabilité à long terme."
+      }
+    }
+  },
+  "internal": {
+    "title": "Normes internes",
+    "bodyBefore": "Nous ne nous contentons pas de respecter les normes, nous les faisons progresser. Nos protocoles d’essai internes sont rigoureux et soumettent les roues à des forces simulant les conditions routières, ",
+    "bodyHighlight": "120 % à 150 %",
+    "bodyAfter": "supérieures aux exigences de l’ISO 4210.",
+    "stats": {
+      "testCycles": "Cycles d’essai",
+      "qcInspection": "Contrôle qualité",
+      "warrantyValue": "3 ans",
+      "warranty": "Garantie",
+      "support": "Assistance"
+    }
+  },
+  "feedbackTitle": "Partagez votre avis sur nos certificats"
+}

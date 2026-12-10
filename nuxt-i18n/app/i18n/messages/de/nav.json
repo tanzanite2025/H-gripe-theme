@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Reifen- und Rahmenfreiheit",
+    "schwalbeCircumference": "Umfang von Schwalbe-Reifen",
+    "tubeless": "Tubeless-Reifen und Montage",
+    "overview": "Kaufübersicht",
+    "safetyInstructions": "Sicherheitshinweise",
+    "sampleAssembly": "Laufradbau und Sonderaufbauten",
+    "appearanceLogo": "Optik und Logos"
+  }
 }

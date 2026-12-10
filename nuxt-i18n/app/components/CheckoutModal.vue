@@ -8,7 +8,7 @@
         aria-modal="true"
         @click.self="closeCheckout"
       >
-        <section class="checkout-shell tz-mobile-dialog-surface relative flex h-full w-full max-w-6xl flex-col overflow-hidden border tz-border-subtle tz-surface-card tz-text-primary shadow-lg md:h-[min(92vh,900px)] md:rounded-2xl">
+        <section class="checkout-shell tz-mobile-dialog-surface relative flex tz-mobile-safe-full-height w-full max-w-6xl flex-col overflow-hidden border tz-border-subtle tz-surface-card tz-text-primary shadow-lg md:h-[min(92vh,900px)] md:rounded-2xl">
           <header class="flex shrink-0 items-center justify-between border-b tz-border-subtle px-4 py-3 md:px-6">
             <div>
               <p class="text-[14px] uppercase tracking-[0.24em] tz-text-primary/45">{{ t('checkout.modal.title', 'Checkout') }}</p>

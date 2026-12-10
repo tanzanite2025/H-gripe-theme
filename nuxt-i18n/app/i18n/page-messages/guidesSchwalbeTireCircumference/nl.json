@@ -1,0 +1,20 @@
+{
+  "title": "Gids voor Schwalbe-bandomtrek",
+  "intro": "Referentiewaarden voor de omtrek van Schwalbe-fietsbanden, ingedeeld op inch- en ETRTO-maat. De gemonteerde omtrek verschilt door de velgbreedte, bandenspanning en belasting door de fietser. Meet het opgepompte wiel voor een nauwkeurige instelling van de fietscomputer.",
+  "circumference": {
+    "title": "Referentiewaarden voor Schwalbe-bandomtrek",
+    "intro": "Voor een nauwkeurige instelling van een fietscomputer is vaak de exacte bandomtrek nodig. De wielomtrek verandert door de binnenbreedte van de velg, lekbescherming, bandenspanning en belasting. De waarden hieronder zijn schattingen en vervangen de meting van de gemonteerde band niet.",
+    "test": "Voor een nauwkeurige instelling raden we een eenvoudige rolmeting aan met de fietser op het zadel: zet het ventiel van het voorwiel onderaan op de 6-uurspositie en markeer de grond. Rol de fiets zo recht mogelijk vooruit totdat het ventiel weer op 6 uur staat. Meet de afstand tussen de twee markeringen.",
+    "caption": "Geschatte omtrek van fietsbanden in millimeters, ingedeeld op inch- en ETRTO-maat",
+    "headers": {
+      "wheelSize": "Wielmaat",
+      "etrto": "ETRTO-maat",
+      "circumference": "Geschatte wielomtrek"
+    },
+    "visualTitle": "Visuele referentietabel"
+  },
+  "images": {
+    "circumferenceAlt": "Schema van de geschatte omtrek van Schwalbe-fietsbanden per inch- en ETRTO-maat",
+    "circumferenceCaption": "Referentietabel met geschatte bandenomtrekken"
+  }
+}

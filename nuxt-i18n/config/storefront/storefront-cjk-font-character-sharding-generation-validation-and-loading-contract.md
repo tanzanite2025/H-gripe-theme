@@ -1,6 +1,6 @@
 # CJK 与扩展字符字库分片、生成和加载契约
 
-更新日期：2026-11-19。
+更新日期：2026-12-08。
 
 前台保留原内置 Maple UI 字体、字体族、字形、字宽和 `font-display: block`。本次只细化 `MapleUICJK` 的文件粒度，不采用系统字体替换，不增加页面等待字体的遮罩，也不修改主导航或底部菜单的加载时序。
 
@@ -20,6 +20,8 @@
 
 首页首屏另外按当前 locale 预加载实际命中的常用界面字符分片：简中加载 2 个 Han 分片和 1 个 CJK 标点分片，日文加载 1 个 Han 分片和 1 个 CJK 标点分片，韩文加载 1 个 Hangul 分片，俄文加载 1 个 Greek/Cyrillic 分片。其余完整覆盖分片不预加载；页面中已参与排版的屏外文本仍会按实际字符请求所需字体。
 
+首页和轮组购买指南的内联关键 CSS 由同一页面 HTML 的字体 preload 决定。预加载资源必须对应生产字体文件和有效的 `@font-face`，其余规则随完整 CSS 应用。遇到缺少 preload 或预加载路径与关键 CSS 对不上时，运行时保留完整规则，生产检查会报告配置不一致。
+
 原 6.4 MB 文件移动到 `scripts/font-source-assets/`，仅用于生成与完整性校验，不复制到 `.output/public/fonts/`，也不作为线上回退文件。后台管理端自己的完整字体资源不属于此次前台修改。
 
 ## 生成方式
@@ -33,7 +35,7 @@ py -3.12 scripts/generate-storefront-cjk-and-extended-font-character-shards.py
 
 可用 `--decoded-source-ttf /absolute/path/to/original-decoded.ttf` 复用原字库预解码结果以加快生成；正式检查仍会将每个分片与仓库保留的原 WOFF2 比较。生成时保留 hinting 与布局特性，不转换字体外观。
 
-提交生成的 WOFF2、字符范围清单与两处 CSS。普通生产构建只验证已提交的产物，不执行 Python，也不因翻译或后台内容变化而自动重新分配所有分片、破坏缓存。需要调整常见界面字符分组或更新原字体时，显式重新生成并重新验收。
+提交生成的 WOFF2、字符范围清单、首屏 preload 路径表和两处 CSS。生成器从本次生成的常用分片写出 `generated-storefront-first-viewport-cjk-font-preload-paths.json`，应用和浏览器测试共用这份小型路径表。普通生产构建验证已提交的产物。需要调整常见界面字符分组或更新原字体时，显式重新生成并重新验收。
 
 ## 验收约束
 

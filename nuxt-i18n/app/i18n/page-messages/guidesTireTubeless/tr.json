@@ -1,0 +1,57 @@
+{
+  "title": "Tubeless Lastiklere Genel Bakış",
+  "images": {
+    "constructionAlt": "Yol bisikletleri için tubeless, iç lastikli ve tubular lastiklerin karşılaştırması",
+    "constructionCaption": "Yapı farkları: iç lastikli, tubeless ve tubular",
+    "performanceAlt": "Tubeless, iç lastikli ve tubular lastiklerin artı ve eksilerini karşılaştıran çizelge",
+    "performanceCaption": "Performans matrisi: direnç, koruma ve konfor"
+  },
+  "definitions": {
+    "title": "Sistem Tanımları",
+    "innerTube": {
+      "title": "İç Lastikli Sistem",
+      "description": "Klasik yapı: dış lastikle eşleşen bir iç lastik. Şişirilebilir iç lastik, dış lastiğin içinde bulunur.",
+      "label": "Evrensel Uyumluluk"
+    },
+    "tubeless": {
+      "title": "Tubeless Sistem",
+      "description": "İç lastik gerekmez. Lastik, özel jant ve valf, otomobil lastiğine benzer hava sızdırmaz bir hazne oluşturur.",
+      "label": "Performans Standardı"
+    },
+    "button": "Özellikleri Kontrol Edin"
+  },
+  "suitability": {
+    "title": "Tubeless Bana Uygun mu?",
+    "innerTube": "Bisikleti günlük ulaşım veya sakin geziler için kullanıyorsanız iç lastik yeterlidir ve bakımı kolaydır.",
+    "tubeless": "Bozuk arazide sürüyor, yuvarlanma direncini azaltmak istiyor veya daha gelişmiş patlak korumasına ihtiyaç duyuyorsanız tubeless daha uygun olabilir.",
+    "noteTitle": "Not",
+    "note": "Daha önce geleneksel iç ve dış lastik düzeniyle alüminyum jant kullandıysanız ve şimdi tubeless sisteme geçmeyi planlıyorsanız önce yukarıdaki jant kesit çizimini kontrol edin. Tubeless uyumluluğu için tasarlanan jantlar hem iç lastikle hem tubeless lastiklerle kullanılabilir. Jantınız yalnızca standart iç lastik kullanımı için tasarlanan ilk örneğe benziyorsa tubeless lastiklerle uyumlu değildir ve değiştirilmelidir."
+  },
+  "advantages": {
+    "title": "Başlıca Avantajlara Genel Bakış",
+    "selfSealing": {
+      "title": "Kendiliğinden Sızdırmazlık",
+      "description": "Sızdırmazlık sıvısı küçük delikleri otomatik olarak kapatabilir. İç lastikte sıkışma kaynaklı patlaklar da oluşmaz."
+    },
+    "lowerPressure": {
+      "title": "Daha Düşük Basınç",
+      "description": "Tubeless sistem basıncını ilgili lastik, jant ve tekerlek modelinin üretici belgelerine göre belirleyin. Bu sayfada hookless sistemler için evrensel bir üst sınır belirtilmez. Geçerli tüm belgeleri karşılayın ve en düşük sınırı uygulayın."
+    },
+    "rollingResistance": {
+      "title": "Yuvarlanma Direnci",
+      "description": "İç lastik ile lastik arasındaki sürtünmeyi azaltmak yuvarlanma hızını artırabilir."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Montaj Rehberi",
+      "description": "Adım adım görsel talimatlar",
+      "button": "Montaj adımlarını görüntüle"
+    },
+    "pressure": {
+      "title": "Basınç Kontrolü",
+      "description": "Lastik, jant ve yük gerekliliklerini ve kaynak belgelerdeki sınırları kontrol edin",
+      "button": "Basıncı Kontrol Et"
+    }
+  }
+}

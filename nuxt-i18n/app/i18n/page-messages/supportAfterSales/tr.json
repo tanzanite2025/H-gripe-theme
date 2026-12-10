@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Garanti ve Satış Sonrası Hizmet Politikası",
+  "eyebrow": "Müşteri desteği",
+  "title": "Garanti ve Satış Sonrası Hizmet Politikası",
+  "intro": "Bu sayfa iadeleri, sipariş iptallerini, teslimat sorunlarını, garanti taleplerini ve kaza sonucu oluşan hasarları nasıl ele aldığımızı açıklar. Sipariş vermeden önce okuyun ve daha sonra destek almak için sipariş numaranızı saklayın.",
+  "updated": "4 Eylül 2026 itibarıyla geçerlidir. Bu politika, yürürlükteki mevzuatın tanıdığı vazgeçilemez tüketici haklarını sınırlamaz.",
+  "summaryLabel": "Politika özeti",
+  "summary": {
+    "returns": {
+      "title": "İadeler",
+      "description": "Koşulları karşılayan stok ürünleri, kullanılmamışsa teslimattan sonraki 30 gün içinde iade edilebilir."
+    },
+    "warranty": {
+      "title": "Garanti",
+      "description": "Koşulları karşılayan tekerlek ve jantların satın alma tarihinden itibaren 5 yıl standart garantisi vardır."
+    },
+    "crashReplacement": {
+      "title": "Kaza sonrası değişim",
+      "description": "Kaza sonucu oluşan hasarlarda 3 yıl içinde %10 indirimle değişim mümkün olabilir."
+    },
+    "delivery": {
+      "title": "Teslimat sorunları",
+      "description": "Taşıma hasarı varsa ambalajı saklayın ve 7 gün içinde bizimle iletişime geçin."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. İade, para iadesi ve iptal",
+      "stockedTitle": "Stoktaki ürünler",
+      "stocked": {
+        "0": "İade talebinizi teslimattan sonraki 30 gün içinde gönderin.",
+        "1": "Ürünler kullanılmamış ve hasarsız olmalı, orijinal ambalaj ve aksesuarlarıyla iade edilmelidir.",
+        "2": "Ürün kusurlu veya yanlış gönderilmiş değilse iade kargo ücretini müşteri öder.",
+        "3": "Geçerli mevzuat gerektirmedikçe ilk gönderim ücreti, gümrük vergileri ve diğer vergiler iade edilmez."
+      },
+      "customTitle": "Sipariş üzerine üretilen ve özel yapılandırılan ürünler",
+      "custom": {
+        "0": "Üretim veya malzemelerin kesimi başlamadan önce iptal talep edin.",
+        "1": "Üretim veya malzeme kesimi başladıktan sonra doğrudan iptal mümkün olmayabilir.",
+        "2": "Üretim başladıktan sonra iptal onaylanırsa ayrılmış malzeme ve işçilik için %15–%20 özel işlem ücreti kesilebilir."
+      },
+      "refundIntro": "Onaylanmış iade bize ulaşıp incelendikten sonra geri ödeme 5–10 iş günü içinde ilk ödeme yöntemine yapılır. Geçerli iptal süreleri ve iade işlemleri için ",
+      "refundLink": "Para İadesi ve İptal Politikası",
+      "refundSuffix": " sayfasını inceleyin."
+    },
+    "warranty": {
+      "title": "2. Garanti kapsamı",
+      "bullets": {
+        "0": "Garanti, ürün bilgilerinde kapsam dahilinde olduğu belirtilen tekerlek ve jantlar için geçerlidir.",
+        "1": "Standart garanti ilk satın alma tarihinden itibaren 5 yıl sürer.",
+        "2": "Ürünle birlikte sunuluyorsa jant başına 100 USD karşılığında ömür boyu garantiye geçilebilir.",
+        "3": "Garanti, malzeme ve işçilikteki üretim kusurlarını kapsar.",
+        "4": "Onaylanmış değişim ilk garanti süresini yeniden başlatmaz.",
+        "5": "Garanti ilk alıcı için geçerlidir ve geçerli bir satın alma belgesi gerektirir.",
+        "6": "Bir model üretimden kalkarsa ürün için ek ücret almadan en yeni eşdeğer modeli sağlayabiliriz."
+      },
+      "shipping": "Ürünü teslim aldıktan sonraki 30 gün içinde onaylanan üretim kusuru taleplerinde makul gönderim masraflarını karşılarız. Bu süreden sonra, geçerli mevzuat veya onaylanan çözüm aksini belirtmedikçe masraflar genellikle müşteriye aittir."
+    },
+    "exclusions": {
+      "title": "3. Standart garanti kapsamı dışındaki durumlar",
+      "bullets": {
+        "0": "Yetkisiz bir teknisyen tarafından yapılan hatalı montaj, kurulum, bakım veya kullanım.",
+        "1": "Uyumsuz parçalar, aksesuarlar, lastikler veya izinsiz değişiklikler.",
+        "2": "Kaza, darbe, yanlış kullanım, ısı hasarı veya yayımlanan kurallara aykırı kullanım.",
+        "3": "Tekerlek ekibimiz tarafından örülmediyse tel, tel başı veya tekerlek örümü sorunları.",
+        "4": "Rulmanlar, çıkartmalar ve diğer aşınabilir yüzey öğeleri dahil normal aşınma ve yıpranma."
+      }
+    },
+    "accidental": {
+      "title": "4. Kaza hasarı ve kaza sonrası değişim",
+      "bullets": {
+        "0": "Kaza, atlayış, düşme, çarpışma veya taş darbesi gibi nedenlerden doğan hasarlar üretim kusurlarından ayrı değerlendirilir.",
+        "1": "Koşulları karşılayan ilk alıcılar satın alma tarihinden itibaren 3 yıl içinde kaza sonrası değişim talep edebilir.",
+        "2": "Onaylanan değişimlerde yedek ürün %10 indirimle sunulur.",
+        "3": "Gönderim, gümrük, vergi ve ilgili masraflar genellikle müşteriye aittir."
+      }
+    },
+    "delivery": {
+      "title": "5. Hasarlı, eksik veya kayıp teslimatlar",
+      "bullets": {
+        "0": "Teslimatı imzalamadan önce paketi inceleyin. Görünür hasarı fotoğraflayın ve mümkünse teslimat belgesine yazın.",
+        "1": "Gönderim kutusunu, etiketleri, taşıma belgesini ve tüm ambalaj malzemelerini saklayın.",
+        "2": "Gizli taşıma hasarlarında teslim aldıktan sonraki 7 gün içinde bizimle iletişime geçin.",
+        "3": "Gönderi kaybolursa taşıyıcı veya sigorta talebini koordine edebilmemiz için en kısa sürede bizimle iletişime geçin."
+      }
+    },
+    "claims": {
+      "title": "6. Talep oluşturma",
+      "prepare": "Sipariş numaranızı, satın alma belgenizi, sorunun açık bir açıklamasını ve fotoğraflarını ya da videosunu hazırlayın.",
+      "warrantyPrefix": "Garanti veya kaza sonrası değişim talebi için ",
+      "warrantyLink": "Garanti ve Talep Merkezi",
+      "warrantySuffix": " sayfasını kullanın.",
+      "authorization": "Destek ekibimizden iade talimatı veya onayı almadan ürünü geri göndermeyin.",
+      "review": "Belgeleri inceleyip sonraki adımı bildireceğiz. Bu adım sorun giderme, inceleme, değişim, onarım veya onaylı para iadesi olabilir.",
+      "contactPrefix": "Genel iade, iptal veya teslimat sorularınız için ",
+      "contactLink": "iletişim sayfamızı kullanın",
+      "contactEmailJoiner": " veya e-posta adresimizi kullanın: ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Garanti ve Talep Merkezi’ni aç",
+    "refundLink": "Para iadesi ve iptal politikasını oku"
+  }
+}

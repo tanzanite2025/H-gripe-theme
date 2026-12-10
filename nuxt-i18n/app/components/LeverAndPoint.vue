@@ -40,6 +40,7 @@
         <div
           v-if="showPrivacyModal"
           class="fixed inset-0 z-[12000] flex items-end justify-center p-0 md:p-4 pointer-events-none tz-mobile-safe-modal-mask tz-mobile-dialog-mask"
+          data-mobile-page-scroll-lock="true"
         >
           <div class="wa-drawer-backdrop" @click="closePrivacy"></div>
           <div class="relative z-10 pointer-events-none w-full max-w-[1400px]">
@@ -56,6 +57,7 @@
 import { ref, onMounted, watch, onBeforeUnmount } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import MembershipAndPointsTabs from '~/components/MembershipAndPointsTabs.vue'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import { setSidebarHandlesHidden } from '~/utils/sidebarHandles'
 
 const emit = defineEmits<{
@@ -89,6 +91,8 @@ const handlePrivacy = (): void => {
 const closePrivacy = (): void => {
   showPrivacyModal.value = false
 }
+
+useVisibleOverlayBackRegistration('membership-privacy-statement', () => showPrivacyModal.value, closePrivacy)
 
 // Member Center - 跳转到会员中心页面
 const handleMemberCenter = (): void => {

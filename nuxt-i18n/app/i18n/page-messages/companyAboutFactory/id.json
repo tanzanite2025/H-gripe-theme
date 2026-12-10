@@ -1,0 +1,129 @@
+{
+  "title": "Pabrik",
+  "intro": {
+    "history": {
+      "title": "Sejarah & Keahlian",
+      "description": "Dimulai pada tahun 2013 di Xiamen, Tiongkok. Kami mengkhususkan diri dalam pembuatan pelek dan roda sepeda serat karbon, berhasil berinovasi dan melakukan industrialisasi pasokan pelek serat karbon ringan ke industri sepeda."
+    },
+    "scale": {
+      "title": "Skala & Kapasitas",
+      "description": "Lebih dari 20 insinyur berpengalaman dalam R&D dan 250+ pekerja efektif. Kapasitas bulanan 25,000 pelek. Pengujian dan inspeksi kualitas 100% membantu memastikan semua pelek memenuhi standar UCI/ISO."
+    },
+    "innovation": {
+      "title": "Inovasi & Teknologi",
+      "description": "Berbagai teknologi yang dipatenkan mendukung produksi. Kami terutama menggunakan serat karbon Toray, termasuk T700 yang dicampur dengan T800/T1000, untuk menyeimbangkan berat, kekakuan, dan daya tahan."
+    },
+    "leader": {
+      "title": "Pemimpin Industri",
+      "description": "Kami adalah pemasok OEM/ODM tepercaya di industri pelek serat karbon, dengan hubungan kuat dengan merek sepeda di seluruh dunia."
+    }
+  },
+  "process": {
+    "title": "Proses Manufaktur",
+    "description": "Dari bahan mentah hingga pengemasan akhir: presisi di setiap langkah.",
+    "stepLabel": "Langkah"
+  },
+  "steps": {
+    "step01": {
+      "title": "Mempersiapkan dan mengontrol resin epoksi",
+      "description": "Kami membeli bahan mentah dari pemasok terpercaya dan memproduksi resin epoksi optimal untuk pelek karbon.",
+      "alt": "Lokakarya persiapan resin epoksi"
+    },
+    "step02": {
+      "title": "Menghasilkan prepreg karbon",
+      "description": "Berbagai jenis serat karbon dari Toray Jepang dijenuhkan dengan resin epoksi melalui mesin tenun untuk menghasilkan prepreg karbon.",
+      "alt": "Bengkel produksi prepreg karbon"
+    },
+    "step03": {
+      "title": "Simpan prepreg pada suhu stabil",
+      "description": "Prepreg karbon disimpan pada suhu -5°C, suhu stabil yang menjaga resin dalam kondisi optimal.",
+      "alt": "Ruang penyimpanan prepreg karbon"
+    },
+    "step04": {
+      "title": "Potong lembaran karbon dengan sudut yang tepat",
+      "description": "Lembaran dipotong menjadi 0, +/-45, +/-30, dan +/-90 derajat, kemudian dipotong-potong dengan mesin secara presisi.",
+      "alt": "Bengkel pemotongan lembaran karbon"
+    },
+    "step05": {
+      "title": "Siapkan laminasi untuk bagian pelek",
+      "description": "Laminasi menyiapkan bagian pelek yang berbeda dengan lembaran karbon sehingga produk dapat disusun lebih mudah sekaligus menyeimbangkan bobot, daya tahan, dan kekakuan.",
+      "alt": "Lokakarya persiapan laminasi pelek karbon"
+    },
+    "step06": {
+      "title": "Cetakan awal dan layup tangan",
+      "description": "Teknisi meletakkan lapisan kain dengan tangan dari luar ke dalam, menghaluskan setiap tumpang tindih untuk menghindari kerutan, patah, dan gelembung udara sebelum menutup cetakan awal.",
+      "alt": "Lokakarya cetakan awal pelek karbon dan tata letak tangan"
+    },
+    "step07": {
+      "title": "Menyembuhkan pelek di bawah panas dan tekanan",
+      "description": "Cetakan lengkap dipindahkan ke mesin cetak di mana panas dan tekanan dikontrol dan dipantau secara akurat dalam oven pengawetan.",
+      "alt": "Bengkel pencetakan pelek karbon"
+    },
+    "step08": {
+      "title": "Periksa setiap pelek secara visual",
+      "description": "Semua pelek diperiksa penampilan dan cacatnya sebelum melanjutkan ke proses berikutnya.",
+      "alt": "Pemeriksaan penampilan pelek karbon"
+    },
+    "step09": {
+      "title": "Bor jari-jari dan lubang katup",
+      "description": "Pelek dibor pada mesin CNC kelas penerbangan dengan bit khusus komposit untuk memastikan sudut yang benar dan lubang yang bersih.",
+      "alt": "Bengkel permesinan CNC untuk pelek karbon"
+    },
+    "step10": {
+      "title": "Kontrol berat pelek dengan tepat",
+      "description": "Standar berat dikontrol secara ketat, dengan pengukuran akurat hingga 1 gram.",
+      "alt": "Deteksi berat pelek karbon"
+    },
+    "step11": {
+      "title": "Siapkan permukaan dengan mengampelas",
+      "description": "Setelah pemeriksaan, pelek dipindahkan ke bengkel pengamplasan untuk mempersiapkan permukaan untuk proses selanjutnya.",
+      "alt": "Bengkel pengamplasan pelek karbon"
+    },
+    "step12": {
+      "title": "Sempurnakan permukaan kritis",
+      "description": "Setelah pengamplasan, pelek dipindahkan ke penggilingan untuk menghaluskan permukaan utama dan memastikan konsistensi.",
+      "alt": "Bengkel penggilingan pelek karbon"
+    },
+    "step13": {
+      "title": "Tangani detail halus",
+      "description": "Bengkel khusus berfokus pada detail pelek sehingga keputusan penyelesaian kecil tidak mengurangi kualitas.",
+      "alt": "Workshop perawatan detail pelek karbon"
+    },
+    "step14": {
+      "title": "Lakukan tes tambahan",
+      "description": "Lubang drainase, lubang jeruji, dan tampilan diperiksa kembali sebelum pengiriman.",
+      "alt": "Lokakarya pengujian pelek karbon tambahan"
+    },
+    "step15": {
+      "title": "Terapkan hasil akhir jika diperlukan",
+      "description": "Pelek ultralight tidak dicat, sedangkan pelek tradisional menerima hasil akhir mengkilap, matte, atau khusus di bengkel pengecatan.",
+      "alt": "Workshop pengecatan pelek karbon"
+    },
+    "step16": {
+      "title": "Oleskan stiker seluncuran air",
+      "description": "Pelek yang memerlukan stiker seluncuran air diproses di sini untuk branding dan grafis.",
+      "alt": "Bengkel stiker seluncuran air pelek karbon"
+    },
+    "step17": {
+      "title": "Logo dan tanda ukiran laser",
+      "description": "Pelek yang memerlukan logo ukiran laser diproses di sini untuk mendapatkan hasil akhir yang tahan lama dan presisi.",
+      "alt": "Lokakarya pengukiran laser pelek karbon"
+    },
+    "step18": {
+      "title": "Inspeksi akhir dan pengepakan",
+      "description": "Semua pelek diperiksa kembali, dilindungi dengan kantong busa, dan dikemas dengan hati-hati ke dalam karton.",
+      "alt": "Bengkel inspeksi dan pengepakan pelek karbon"
+    },
+    "step19": {
+      "title": "Simpan pelek di gudang yang terorganisir",
+      "description": "Klasifikasi yang jelas dan operasi gudang yang patuh membantu menjaga keakuratan model dan pesanan.",
+      "alt": "Gudang pelek karbon"
+    }
+  },
+  "seo": {
+    "title": "Pabrik & Proses Pembuatan Pelek Sepeda Karbon",
+    "description": "Jelajahi manufaktur pelek dan roda sepeda karbon kami, mulai dari resin dan prepreg hingga layup, pencetakan, pemesinan CNC, penyelesaian akhir, inspeksi, dan pengepakan.",
+    "imageAlt": "Bengkel permesinan CNC di pabrik pelek sepeda karbon",
+    "breadcrumbHome": "Rumah"
+  }
+}

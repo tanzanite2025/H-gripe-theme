@@ -1,0 +1,64 @@
+{
+  "title": "Panduan Pemasangan Ban Tubeless",
+  "intro": "Sistem tubeless mengandalkan segel kedap udara antara ban, pelek, dan katup, sehingga tidak memerlukan ban dalam konvensional. Prosesnya terdiri dari tiga tahap utama: memasang ban, mengisi sealant, dan memompa udara.",
+  "actions": {
+    "viewAccessories": "Lihat Aksesori yang Diperlukan"
+  },
+  "essential": {
+    "title": "Komponen Penting",
+    "images": {
+      "tirePadAlt": "Pita pelek tubeless sepeda",
+      "tirePadLabel": "Pita pelek",
+      "sealantAlt": "Sealant sepeda",
+      "sealantLabel": "Sealant",
+      "valveAlt": "Katup tubeless sepeda",
+      "valveLabel": "Katup tubeless"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Persiapan dan Pemasangan Pita Pelek",
+      "items": {
+        "0": "Bersihkan dudukan ban pada pelek secara menyeluruh.",
+        "1": "Pasang pita tubeless dengan kencang hingga menutupi lubang jari-jari.",
+        "2": "Tumpangkan pita sekitar 10 cm di bagian lubang katup.",
+        "3": "Buat lubang kecil untuk katup dan kencangkan mur hanya dengan tangan."
+      },
+      "images": {
+        "tapingAlt": "Memasang Pita Pelek",
+        "valveHoleAlt": "Menyiapkan Lubang Katup",
+        "overlapAlt": "Sambungan Tumpang Tindih Pita"
+      }
+    },
+    "install": {
+      "title": "Pasang Ban",
+      "body": "Pasang ban seperti ban clincher biasa. Dorong bead ke kanal tengah pelek, atau drop center, agar pemasangan lebih mudah. Pijat ban untuk memastikan bead terpasang rata.",
+      "proTipTitle": "Tips Profesional",
+      "proTip": "Gunakan air sabun atau cairan pemasangan pada bead agar mudah bergeser ke posisinya.",
+      "images": {
+        "beadAlt": "Memasang Bead Ban",
+        "seatingAlt": "Mendudukkan Ban",
+        "valveCheckAlt": "Memeriksa Katup"
+      }
+    },
+    "sealant": {
+      "title": "Masukkan Sealant",
+      "items": {
+        "0": "Lepaskan inti katup.",
+        "1": "Masukkan sekitar 30-60 ml sealant untuk ban jalan raya melalui katup.",
+        "2": "Pasang kembali inti katup."
+      },
+      "images": {
+        "removeCoreAlt": "Melepas Inti Katup",
+        "injectAlt": "Memasukkan Sealant",
+        "toolAlt": "Alat Katup"
+      }
+    },
+    "inflate": {
+      "title": "Pompa dan Goyangkan",
+      "inflate": "Pompa dengan cepat. Pompa dengan tabung penyimpan udara atau inflator CO2 dapat membantu bead masuk ke posisinya. Anda seharusnya mendengar bunyi letupan yang jelas.",
+      "shake": "Goyangkan roda agar sealant tersebar merata.",
+      "ready": "Siap Digunakan!"
+    }
+  }
+}

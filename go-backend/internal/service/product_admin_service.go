@@ -74,6 +74,8 @@ type ProductCreateInput struct {
 	WheelsetSpecification          *product.WheelsetSpecification
 	HubSpecification               *product.HubSpecification
 	SpokeSpecification             *product.SpokesProductSpecification
+	SpokeNippleSpecification       *product.SpokeNippleProductSpecification
+	CarbonSpokeSpecification       *product.CarbonSpokeProductSpecification
 	GenericProductSchema           *product.GenericProductSchema
 	ProductSpecificationTemplateID *uint
 	ProductCategoryID              *uint
@@ -122,6 +124,10 @@ type ProductUpdateInput struct {
 	UpdateHubSpecification               bool
 	SpokeSpecification                   *product.SpokesProductSpecification
 	UpdateSpokeSpecification             bool
+	SpokeNippleSpecification             *product.SpokeNippleProductSpecification
+	CarbonSpokeSpecification             *product.CarbonSpokeProductSpecification
+	UpdateSpokeNippleSpecification       bool
+	UpdateCarbonSpokeSpecification       bool
 	GenericProductSchema                 *product.GenericProductSchema
 	UpdateGenericProductSchema           bool
 	ProductSpecificationTemplateID       *uint
@@ -171,8 +177,8 @@ type ProductUpdateInput struct {
 	UpdateSpokeRepairKitModelKeys        bool
 }
 
-func (s *ProductService) ListAdmin(page, pageSize int, status, locale, search, featured, customsStatus string) ([]product.Product, int64, error) {
-	products, total, err := s.productRepo.FindAllWithFilters(page, pageSize, status, locale, search, featured, customsStatus)
+func (s *ProductService) ListAdmin(page, pageSize int, status, locale, search, featured, customsStatus, categoryID string) ([]product.Product, int64, error) {
+	products, total, err := s.productRepo.FindAllWithFilters(page, pageSize, status, locale, search, featured, customsStatus, categoryID)
 	if err != nil {
 		return nil, 0, err
 	}
@@ -249,6 +255,12 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	if err := s.validateDedicatedSpokeCreation(input); err != nil {
 		return nil, err
 	}
+	if err := s.validateDedicatedSpokeNippleCreation(input); err != nil {
+		return nil, err
+	}
+	if err := s.validateDedicatedCarbonSpokeCreation(input); err != nil {
+		return nil, err
+	}
 	if len(input.OptionValueRelations) > 0 {
 		return nil, fmt.Errorf("%w: save the product before configuring option value relations", ErrProductOptionRelationInvalid)
 	}
@@ -273,7 +285,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	// A spoke repair-kit product has no generic specification template, so the
 	// dedicated type error must win even when the supplied template is missing
 	// required fields.
-	if err := s.validateProductCategory(input.ProductCategoryID, false); err != nil {
+	if err := s.validateAdminProductCategoryBinding(dedicatedProductTypeValue(input.ProductType), input.ProductCategoryID, nil); err != nil {
 		return nil, err
 	}
 	if err := s.validateSpokeRepairKitProductCreationType(input.ProductCategoryID, input.ProductSpecificationTemplateID); err != nil {
@@ -361,6 +373,8 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 		WheelsetSpecification:          input.WheelsetSpecification,
 		HubSpecification:               input.HubSpecification,
 		SpokeSpecification:             input.SpokeSpecification,
+		SpokeNippleSpecification:       input.SpokeNippleSpecification,
+		CarbonSpokeSpecification:       input.CarbonSpokeSpecification,
 		GenericProductSchema:           input.GenericProductSchema,
 		ProductSpecificationTemplateID: input.ProductSpecificationTemplateID,
 		ProductCategoryID:              input.ProductCategoryID,
@@ -490,6 +504,13 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	if err := validateGenericProductSchemaUpdate(existingProduct, &input); err != nil {
 		return nil, err
 	}
+	categoryID := existingProduct.ProductCategoryID
+	if input.UpdateProductCategoryID {
+		categoryID = input.ProductCategoryID
+	}
+	if err := s.validateAdminProductCategoryBinding(existingProduct.ProductType, categoryID, existingProduct.ProductCategoryID); err != nil {
+		return nil, err
+	}
 	if err := s.validateDedicatedBicycleTireUpdate(existingProduct, &input); err != nil {
 		return nil, err
 	}
@@ -505,11 +526,20 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	if err := s.validateDedicatedSpokeUpdate(existingProduct, &input); err != nil {
 		return nil, err
 	}
+	if err := s.validateDedicatedSpokeNippleUpdate(existingProduct, &input); err != nil {
+		return nil, err
+	}
+	if err := s.validateDedicatedCarbonSpokeUpdate(existingProduct, &input); err != nil {
+		return nil, err
+	}
 	if input.UpdateSpokeSpecification && s.txManager == nil {
 		return nil, ErrTransactionalOutboxNotConfigured
 	}
+	if (input.UpdateSpokeNippleSpecification || input.UpdateCarbonSpokeSpecification) && s.txManager == nil {
+		return nil, ErrTransactionalOutboxNotConfigured
+	}
 	cacheInvalidationProductIDs := []uint{existingProduct.ID}
-	updatesSharedTranslationFacts := input.UpdateSpokeSpecification || (existingProduct.ProductType == product.ProductTypeHub && existingProduct.ParentID == nil && (input.UpdateHubSpecification || input.UpdateVariants))
+	updatesSharedTranslationFacts := input.UpdateSpokeSpecification || input.UpdateSpokeNippleSpecification || input.UpdateCarbonSpokeSpecification || (existingProduct.ProductType == product.ProductTypeHub && existingProduct.ParentID == nil && (input.UpdateHubSpecification || input.UpdateVariants))
 	var sharedSpecificationTranslationGroup []product.ProductTranslation
 	if input.UpdateCarbonRimSpecification {
 		existingProduct.CarbonRimSpecification = input.CarbonRimSpecification
@@ -531,6 +561,14 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		existingProduct.SpokeSpecification = input.SpokeSpecification
 		existingProduct.SpokeSpecificationDirty = true
 	}
+	if input.UpdateSpokeNippleSpecification {
+		existingProduct.SpokeNippleSpecification = input.SpokeNippleSpecification
+		existingProduct.SpokeNippleSpecificationDirty = true
+	}
+	if input.UpdateCarbonSpokeSpecification {
+		existingProduct.CarbonSpokeSpecification = input.CarbonSpokeSpecification
+		existingProduct.CarbonSpokeSpecificationDirty = true
+	}
 	if input.UpdateGenericProductSchema {
 		existingProduct.GenericProductSchema = input.GenericProductSchema
 		existingProduct.GenericProductSchemaDirty = true
@@ -544,12 +582,6 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 		existingProduct.ProductSpecificationTemplateID = input.ProductSpecificationTemplateID
 	}
 	if input.UpdateProductCategoryID {
-		allowDisabled := existingProduct.ProductCategoryID != nil &&
-			input.ProductCategoryID != nil &&
-			*existingProduct.ProductCategoryID == *input.ProductCategoryID
-		if err := s.validateProductCategory(input.ProductCategoryID, allowDisabled); err != nil {
-			return nil, err
-		}
 		existingProduct.ProductCategoryID = input.ProductCategoryID
 		existingProduct.ProductCategory = nil
 	}

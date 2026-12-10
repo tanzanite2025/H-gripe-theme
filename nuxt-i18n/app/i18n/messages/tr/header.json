@@ -3,6 +3,19 @@
     "loading": "Menü yükleniyor…",
     "loadFailed": "Menü yüklenemedi. Lütfen tekrar deneyin."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobil ana gezinme menüsü",
+    "previousCategories": "Önceki kategoriler",
+    "nextCategories": "Sonraki kategoriler",
+    "sections": {
+      "products": "Mağaza",
+      "technology": "Teknoloji",
+      "resources": "Kaynaklar",
+      "support": "Destek",
+      "company": "Şirket",
+      "guides": "Rehberler"
+    }
+  },
   "searchHint": {
     "title": "Ürünleri ve SSSyi ara",
     "body": "Ürün arama, SSS arama ve daha fazlası için tıklayın."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Ürünleri ada veya anahtar kelimeye göre bulun.",
+      "faqDescription": "Sık sorulan soruları ve yanıtlarını arayın.",
+      "pagesDescription": "Sayfaları başlığa, anahtar kelimeye veya URL'ye göre bulun.",
+      "blogDescription": "Blog yazılarını ve konularını keşfedin."
     }
   }
 }

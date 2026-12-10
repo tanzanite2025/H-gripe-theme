@@ -13,6 +13,7 @@
     "loadingAnswers": "กำลังโหลดคำตอบ",
     "illustrationAlt": "ภาพประกอบ FAQ",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "ดูหน้าต้นทาง",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "ไม่สามารถโหลดคำตอบได้ โปรดลองอีกครั้ง",

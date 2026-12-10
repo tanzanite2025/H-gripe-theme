@@ -75,7 +75,7 @@ func (s *ProductService) updateProductStatusByID(id uint, status string, shouldI
 	if err != nil {
 		return err
 	}
-	if existingProduct.ProductType == product.ProductTypeSpoke && status == "active" {
+	if (existingProduct.ProductType == product.ProductTypeSpoke || existingProduct.ProductType == product.ProductTypeSpokeNipple) && status == "active" {
 		if len(existingProduct.ActiveVariants()) == 0 {
 			return fmt.Errorf("%w: add a sales SKU before activating a spoke product", ErrProductVariantInvalid)
 		}

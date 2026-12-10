@@ -145,7 +145,7 @@ watch(isManufacturingProcessVideoDialogOpen, async (isOpen) => {
   unregisterManufacturingProcessVideoDialogFromStack = manufacturingProcessVideoDialogStack.register(
     manufacturingProcessVideoDialogId,
     closeManufacturingProcessVideoDialog,
-    { priority: 9999 },
+    { priority: 9999, closeOnBrowserBack: closeManufacturingProcessVideoDialog },
   )
   await nextTick()
   if (isManufacturingProcessVideoDialogOpen.value) activateManufacturingProcessVideoDialogFocusTrap()

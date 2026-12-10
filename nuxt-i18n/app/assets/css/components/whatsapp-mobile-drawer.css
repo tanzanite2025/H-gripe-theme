@@ -15,10 +15,10 @@
     /* Mobile: Bottom aligned */
     align-items: flex-end;
     padding:
-        calc(var(--tz-safe-area-top, 0px) + 2px)
-        calc(var(--tz-safe-area-right, 0px) + 2px)
-        calc(var(--tz-safe-area-bottom, 0px) + 2px)
-        calc(var(--tz-safe-area-left, 0px) + 2px);
+        calc(var(--tz-safe-area-top, 0px) + var(--tz-mobile-dialog-inset))
+        calc(var(--tz-safe-area-right, 0px) + var(--tz-mobile-dialog-inset))
+        calc(var(--tz-safe-area-bottom, 0px) + var(--tz-mobile-dialog-inset))
+        calc(var(--tz-safe-area-left, 0px) + var(--tz-mobile-dialog-inset));
 }
 
 @media (min-width: 768px) {
@@ -84,8 +84,8 @@
 /* Mobile Safe Area Fixes */
 @media (max-width: 767px) {
     .wa-drawer-shell {
-        height: calc(var(--tz-mobile-safe-viewport-height, 100vh) - 4px);
-        max-height: calc(var(--tz-mobile-safe-viewport-height, 100vh) - 4px);
+        height: var(--tz-mobile-dialog-max-height);
+        max-height: var(--tz-mobile-dialog-max-height);
         border-radius: 0.75rem;
         border-bottom-width: 1px;
     }

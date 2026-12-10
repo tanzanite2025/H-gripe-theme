@@ -1,0 +1,48 @@
+{
+  "title": "Certificados",
+  "hero": {
+    "title": "Calidad",
+    "highlight": "y seguridad certificadas",
+    "description": "Nuestros productos cuentan con la aprobación de la UCI y superan los requisitos de las normas internacionales ISO 4210 para ofrecer seguridad en cada salida."
+  },
+  "uci": {
+    "status": "Certificación oficial",
+    "title": "Ruedas aprobadas por la UCI",
+    "description": "Nuestras ruedas han superado las rigurosas pruebas de impacto exigidas por la Unión Ciclista Internacional (UCI). Están aprobadas para competir en todas las carreras de carretera, pista y ciclocross autorizadas por la UCI.",
+    "viewWebsite": "Ver en el sitio web de la UCI",
+    "sticker": "Adhesivo\nAprobado por la UCI"
+  },
+  "standards": {
+    "title": "Cumplimiento de normas internacionales",
+    "description": "Verificado por laboratorios de ensayo independientes de referencia, como SGS e Intertek.",
+    "viewReport": "Ver informe",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Requisitos de seguridad para bicicletas. Parte 7: métodos de ensayo para ruedas y llantas."
+      },
+      "sgs": {
+        "title": "Prueba de impacto SGS",
+        "description": "Prueba de impacto vertical con niveles de energía superiores a los requisitos de la norma."
+      },
+      "intertek": {
+        "title": "Prueba de fatiga Intertek",
+        "description": "Pruebas dinámicas de fatiga para garantizar la durabilidad y fiabilidad a largo plazo."
+      }
+    }
+  },
+  "internal": {
+    "title": "Estándar interno",
+    "bodyBefore": "No nos limitamos a cumplir las normas; nos esforzamos por superarlas. Nuestros protocolos internos de ensayo son rigurosos y someten las ruedas a fuerzas que simulan las condiciones de la carretera, ",
+    "bodyHighlight": "del 120 % al 150 %",
+    "bodyAfter": "superiores a los requisitos de ISO 4210.",
+    "stats": {
+      "testCycles": "Ciclos de prueba",
+      "qcInspection": "Inspección de calidad",
+      "warrantyValue": "3 años",
+      "warranty": "Garantía",
+      "support": "Asistencia"
+    }
+  },
+  "feedbackTitle": "Comparte tu opinión sobre nuestros certificados"
+}

@@ -62,7 +62,7 @@
             <!-- 外露方形扳手受力部 -->
             <rect x="175" y="335" width="30" height="25" fill="none" stroke="#d97706" stroke-width="1.5" stroke-dasharray="2 2" />
 
-            <!-- 基准线 ①：车圈条帽承托座底面 (ERD Datum) -->
+            <!-- 基准线 ①：车圈内壁条帽承托面，不是 ERD 端点 -->
             <line x1="60" y1="270" x2="330" y2="270" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" />
 
             <!-- 序号 ① 指向承托座底 -->
@@ -191,8 +191,8 @@
           <div class="legend-item">
             <div class="legend-badge-num num-emerald">1</div>
             <div class="legend-content">
-              <div class="legend-item-title">外置条帽承托座底面 (External Nipple Bed / Seat)</div>
-              <div class="legend-item-desc">车圈内壁与外置条帽喇叭头贴合的承托受力面；计算器按标准 ERD 将此处设为测长初始零基准。</div>
+              <div class="legend-item-title">轮圈内壁条帽承托面 (External Nipple Seat)</div>
+              <div class="legend-item-desc">外置条帽头部与车圈内壁接触的位置，与辐条端部的测量位置不同。</div>
             </div>
           </div>
 
@@ -200,8 +200,8 @@
           <div class="legend-item">
             <div class="legend-badge-num num-slate">2</div>
             <div class="legend-content">
-              <div class="legend-item-title">外置满扣平齐面 (Slot Base Datum - 14mm 基准)</div>
-              <div class="legend-item-desc">辐条末端旋入条帽的理想黄金咬合位置（位于一字刀槽底），标准 14mm 条帽在此处达到 100% 满牙受力。</div>
+              <div class="legend-item-title">外置条帽一字槽底部 (Spoke-end Measurement Datum)</div>
+              <div class="legend-item-desc">辐条末端旋入条帽后到达的测量端点，也是本计算器 ERD 定义所对应的位置。</div>
             </div>
           </div>
 
@@ -257,7 +257,7 @@
     <div class="diagram-info-bar">
       <div class="diagram-info-text">
         <strong>工程基准 ⑦：外置与内置辐条帽几何基准与螺纹咬合深度差异 (Nipple Bed & Thread Engagement)</strong>
-        <p>标明外置式以 SAPIM POLYAX 14mm 设为零基准（无需额外填长）；内置式必须依据实际条帽长度输入测长补偿值，严禁混淆！</p>
+        <p>ERD 的辐条端点位于一字槽底部。外置条帽长度修正另以 SAPIM POLYAX 14mm 为零基准；内置式需按实际型号输入长度。</p>
       </div>
       <span class="header-badge" style="background: rgba(5, 150, 105, 0.08); color: #047857; border-color: rgba(5, 150, 105, 0.25);">
         测长基准已对齐
@@ -272,7 +272,7 @@
       <div>
         <div class="banner-rule-title">为什么外置式不需要额外输入长度？</div>
         <p class="banner-rule-text">
-          本计算器的底层力学引擎是以 <strong>SAPIM POLYAX 14 mm 外置辐条帽</strong> 作为测量基准建立的。在标准外置装配下，辐条旋入一字刀槽底部即为 100% 满扣，公式已直接包含此项常数，因此外置式无需用户填写长度。
+          外置条帽的长度修正以 <strong>SAPIM POLYAX 14 mm</strong> 为零基准，因此标准外置式无需额外填写条帽长度。ERD 使用辐条端部到达条帽头部一字槽底部的位置作为测量端点，两种基准分别处理。
         </p>
       </div>
     </div>
@@ -297,63 +297,63 @@
       <span class="header-badge">SAPIM / ENVE / DT SWISS</span>
     </div>
 
-    <table class="spec-table">
-      <thead>
-        <tr>
-          <th>品牌与型号 (Model)</th>
-          <th>结构类型 (Type)</th>
-          <th>标称长度 (Length)</th>
-          <th>调圈工具规格 (Tool Interface)</th>
-          <th>车圈外侧穿孔直径 (Rim Outer Hole)</th>
-          <th>计算器建议输入 (Input Value)</th>
-          <th>技师工程建议 (Builder Notes)</th>
+    <table class="spec-table" role="table">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th scope="col" role="columnheader">品牌与型号 (Model)</th>
+          <th scope="col" role="columnheader">结构类型 (Type)</th>
+          <th scope="col" role="columnheader">标称长度 (Length)</th>
+          <th scope="col" role="columnheader">调圈工具规格 (Tool Interface)</th>
+          <th scope="col" role="columnheader">车圈外侧穿孔直径 (Rim Outer Hole)</th>
+          <th scope="col" role="columnheader">计算器建议输入 (Input Value)</th>
+          <th scope="col" role="columnheader">技师工程建议 (Builder Notes)</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td><strong>SAPIM Polyax Brass / Alloy</strong></td>
-          <td><span class="header-badge badge-primary">外置式 (Standard)</span></td>
-          <td><code>14.0 mm</code></td>
-          <td>3.23 mm 方口外置扳手</td>
-          <td>Ø 4.2 mm ~ 4.5 mm</td>
-          <td><strong>选择外置式即可</strong></td>
-          <td>行业黄金基准，自动补偿满扣位置</td>
+      <tbody role="rowgroup">
+        <tr role="row">
+          <td role="cell" data-label="品牌与型号"><strong>SAPIM Polyax Brass / Alloy</strong></td>
+          <td role="cell" data-label="结构类型"><span class="header-badge badge-primary">外置式 (Standard)</span></td>
+          <td role="cell" data-label="标称长度"><code>14.0 mm</code></td>
+          <td role="cell" data-label="调圈工具规格">3.23 mm 方口外置扳手</td>
+          <td role="cell" data-label="车圈外侧穿孔直径">Ø 4.2 mm ~ 4.5 mm</td>
+          <td role="cell" data-label="计算器建议输入"><strong>选择外置式即可</strong></td>
+          <td role="cell" data-label="技师工程建议">行业黄金基准，自动补偿满扣位置</td>
         </tr>
-        <tr>
-          <td><strong>SAPIM Polyax Inverted</strong></td>
-          <td><span class="header-badge" style="background: rgba(2, 132, 199, 0.08); color: #0284c7; border-color: rgba(2, 132, 199, 0.2);">内置式 (Hidden)</span></td>
-          <td><code>10.0 mm</code></td>
-          <td>依具体型号选配（矩形或六角）</td>
-          <td>Ø 2.3 mm ~ 2.5 mm 微孔</td>
-          <td><strong>输入 10 mm</strong></td>
-          <td>常见于轻量化爬坡碳圈，辐条增大约 +7.5mm</td>
+        <tr role="row">
+          <td role="cell" data-label="品牌与型号"><strong>SAPIM Polyax Inverted</strong></td>
+          <td role="cell" data-label="结构类型"><span class="header-badge" style="background: rgba(2, 132, 199, 0.08); color: #0284c7; border-color: rgba(2, 132, 199, 0.2);">内置式 (Hidden)</span></td>
+          <td role="cell" data-label="标称长度"><code>10.0 mm</code></td>
+          <td role="cell" data-label="调圈工具规格">依具体型号选配（矩形或六角）</td>
+          <td role="cell" data-label="车圈外侧穿孔直径">Ø 2.3 mm ~ 2.5 mm 微孔</td>
+          <td role="cell" data-label="计算器建议输入"><strong>输入 10 mm</strong></td>
+          <td role="cell" data-label="技师工程建议">常见于轻量化爬坡碳圈，辐条增大约 +7.5mm</td>
         </tr>
-        <tr>
-          <td><strong>SAPIM Polyax Inverted</strong></td>
-          <td><span class="header-badge" style="background: rgba(2, 132, 199, 0.08); color: #0284c7; border-color: rgba(2, 132, 199, 0.2);">内置式 (Hidden)</span></td>
-          <td><code>12.0 mm</code></td>
-          <td>依具体型号选配（矩形或六角）</td>
-          <td>Ø 2.5 mm 微孔</td>
-          <td><strong>输入 12 mm</strong></td>
-          <td>深框气动轮组高刚性推荐，辐条增大约 +9.0mm</td>
+        <tr role="row">
+          <td role="cell" data-label="品牌与型号"><strong>SAPIM Polyax Inverted</strong></td>
+          <td role="cell" data-label="结构类型"><span class="header-badge" style="background: rgba(2, 132, 199, 0.08); color: #0284c7; border-color: rgba(2, 132, 199, 0.2);">内置式 (Hidden)</span></td>
+          <td role="cell" data-label="标称长度"><code>12.0 mm</code></td>
+          <td role="cell" data-label="调圈工具规格">依具体型号选配（矩形或六角）</td>
+          <td role="cell" data-label="车圈外侧穿孔直径">Ø 2.5 mm 微孔</td>
+          <td role="cell" data-label="计算器建议输入"><strong>输入 12 mm</strong></td>
+          <td role="cell" data-label="技师工程建议">深框气动轮组高刚性推荐，辐条增大约 +9.0mm</td>
         </tr>
-        <tr>
-          <td><strong>ENVE Internal Brass / Alloy</strong></td>
-          <td><span class="header-badge" style="background: rgba(2, 132, 199, 0.08); color: #0284c7; border-color: rgba(2, 132, 199, 0.2);">内置式 (Hidden)</span></td>
-          <td><code>10.0 mm</code></td>
-          <td>依具体型号选配（矩形或六角）</td>
-          <td>Ø 2.4 mm 模压成型孔 (无钻孔)</td>
-          <td><strong>输入 10 mm</strong></td>
-          <td>必须配合 ENVE 专用球面垫片使用，防拉脱</td>
+        <tr role="row">
+          <td role="cell" data-label="品牌与型号"><strong>ENVE Internal Brass / Alloy</strong></td>
+          <td role="cell" data-label="结构类型"><span class="header-badge" style="background: rgba(2, 132, 199, 0.08); color: #0284c7; border-color: rgba(2, 132, 199, 0.2);">内置式 (Hidden)</span></td>
+          <td role="cell" data-label="标称长度"><code>10.0 mm</code></td>
+          <td role="cell" data-label="调圈工具规格">依具体型号选配（矩形或六角）</td>
+          <td role="cell" data-label="车圈外侧穿孔直径">Ø 2.4 mm 模压成型孔 (无钻孔)</td>
+          <td role="cell" data-label="计算器建议输入"><strong>输入 10 mm</strong></td>
+          <td role="cell" data-label="技师工程建议">必须配合 ENVE 专用球面垫片使用，防拉脱</td>
         </tr>
-        <tr>
-          <td><strong>DT SWISS Squorx Pro Head</strong></td>
-          <td><span class="header-badge badge-primary">半隐藏外置 (Hybrid)</span></td>
-          <td><code>15.0 mm</code></td>
-          <td>Torx E-10 / 3.25mm 双接口</td>
-          <td>Ø 4.3 mm</td>
-          <td><strong>按外置式计算</strong></td>
-          <td>具备内侧星形头，但安装面仍为外置底座</td>
+        <tr role="row">
+          <td role="cell" data-label="品牌与型号"><strong>DT SWISS Squorx Pro Head</strong></td>
+          <td role="cell" data-label="结构类型"><span class="header-badge badge-primary">半隐藏外置 (Hybrid)</span></td>
+          <td role="cell" data-label="标称长度"><code>15.0 mm</code></td>
+          <td role="cell" data-label="调圈工具规格">Torx E-10 / 3.25mm 双接口</td>
+          <td role="cell" data-label="车圈外侧穿孔直径">Ø 4.3 mm</td>
+          <td role="cell" data-label="计算器建议输入"><strong>按外置式计算</strong></td>
+          <td role="cell" data-label="技师工程建议">具备内侧星形头，但安装面仍为外置底座</td>
         </tr>
       </tbody>
     </table>
@@ -766,6 +766,83 @@
       font-size: 14px;
       color: #0f172a;
       font-weight: 800;
+    }
+
+    @media (max-width: 767px) {
+      .spec-table-container {
+        overflow: visible;
+        padding: 12px;
+      }
+
+      .spec-table-container > div:first-child {
+        align-items: flex-start !important;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .spec-table-container h3 {
+        line-height: 1.4;
+      }
+
+      .spec-table {
+        display: block;
+      }
+
+      .spec-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .spec-table tbody {
+        display: grid;
+        gap: 10px;
+      }
+
+      .spec-table tbody tr {
+        display: grid;
+        overflow: hidden;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 12px;
+        background: #ffffff;
+      }
+
+      .spec-table td {
+        display: grid;
+        grid-template-columns: minmax(7rem, 0.8fr) minmax(0, 1.2fr);
+        gap: 8px;
+        padding: 8px 10px;
+        overflow-wrap: anywhere;
+      }
+
+      .spec-table td::before {
+        color: var(--text-muted);
+        content: attr(data-label);
+        font-weight: 800;
+      }
+
+      .spec-table td:first-child {
+        display: block;
+        border-bottom: 1px dashed rgba(15, 23, 42, 0.12);
+        background: #f8fafc;
+        color: var(--text-main);
+        font-size: 15px;
+        font-weight: 900;
+      }
+
+      .spec-table td:first-child::before {
+        display: none;
+      }
+
+      .spec-table td:last-child {
+        border-bottom: 0;
+      }
     }
 
 /* The reference document is embedded below the Step 5 input panel. */

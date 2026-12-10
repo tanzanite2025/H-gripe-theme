@@ -1,0 +1,45 @@
+{
+  "title": "Semak waranti",
+  "subtitle": "Semak status waranti produk anda",
+  "loginRequired": "Sila log masuk untuk menyemak waranti produk.",
+  "loginButton": "Log masuk",
+  "inputLabel": "Masukkan nombor pesanan anda:",
+  "inputPlaceholder": "Contohnya: TZ202608230001",
+  "checkButton": "Semak",
+  "helpText": "Selepas pesanan dihantar, gunakan nombor pesanan untuk menyemak barang yang dihantar dan baki tempoh waranti.",
+  "months": "bulan",
+  "days": "hari",
+  "result": {
+    "valid": "Waranti masih sah",
+    "expired": "Waranti telah tamat tempoh",
+    "notFound": "Penghantaran tidak ditemui"
+  },
+  "fields": {
+    "orderNumber": "Nombor pesanan",
+    "productType": "Jenis produk",
+    "productName": "Nama produk",
+    "shipDate": "Tarikh penghantaran",
+    "warrantyPeriod": "Tempoh waranti",
+    "warrantyUntil": "Waranti sehingga",
+    "remaining": "Baki tempoh",
+    "expiredAgo": "Tamat {days} hari yang lalu"
+  },
+  "records": {
+    "title": "Sejarah servis",
+    "noRecords": "Tiada rekod servis"
+  },
+  "actions": {
+    "checkAnother": "Semak pesanan lain",
+    "contactSupport": "Hubungi khidmat pelanggan"
+  },
+  "errors": {
+    "notFoundMessage": "Rekod penghantaran untuk nombor pesanan {code} tidak ditemui.",
+    "checkTips": {
+      "0": "Pastikan nombor pesanan yang dimasukkan sama seperti yang tertera pada pesanan.",
+      "1": "Hubungi khidmat pelanggan jika rekod pesanan yang dihantar masih tidak ditemui."
+    },
+    "errorContact": "Sila hubungi kami jika anda menganggap perkara ini satu kesilapan."
+  },
+  "cardDesc": "Masukkan nombor pesanan untuk menyemak barang yang dihantar, tempoh waranti dan sejarah servis.",
+  "checkNow": "Semak sekarang"
+}

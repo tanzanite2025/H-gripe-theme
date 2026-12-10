@@ -411,7 +411,8 @@ const validateTwentyOneHoleG3TopologyShape = (
   }
 
   for (let group = 0; group < driveSideFlangeHoleCount; group++) {
-    const nextGroup = (group + 1) % driveSideFlangeHoleCount
+    const trailingRimGroup = (group + 2) % driveSideFlangeHoleCount
+    const leadingRimGroup = (group + driveSideFlangeHoleCount - 1) % driveSideFlangeHoleCount
     const spokes = driveSpokesByHubHoleId.get(group)
     if (!spokes || spokes.length !== 2) {
       throw new Error(`G3 drive flange hole ${group} must serve exactly two drive spokes`)
@@ -419,9 +420,9 @@ const validateTwentyOneHoleG3TopologyShape = (
     const trailingSpoke = spokes.find(spoke => requireSpokeType(spoke.type, `G3 drive spoke in flange hole ${group}`) === 'trailing')
     const leadingSpoke = spokes.find(spoke => requireSpokeType(spoke.type, `G3 drive spoke in flange hole ${group}`) === 'leading')
     if (!trailingSpoke || !leadingSpoke
-      || requireInteger(trailingSpoke.rim_hole_id, `G3 trailing spoke in flange hole ${group} rim hole id`) !== group * 3 + 2
-      || requireInteger(leadingSpoke.rim_hole_id, `G3 leading spoke in flange hole ${group} rim hole id`) !== nextGroup * 3) {
-      throw new Error(`G3 drive flange hole ${group} must span the adjacent group boundary between the two outer A rim holes`)
+      || requireInteger(trailingSpoke.rim_hole_id, `G3 trailing spoke in flange hole ${group} rim hole id`) !== trailingRimGroup * 3
+      || requireInteger(leadingSpoke.rim_hole_id, `G3 leading spoke in flange hole ${group} rim hole id`) !== leadingRimGroup * 3 + 2) {
+      throw new Error(`G3 drive flange hole ${group} must follow the registered crossed A-rim mapping`)
     }
   }
 
@@ -441,11 +442,14 @@ const validateTwentyOneHoleG3TopologyShape = (
   }
 }
 
-const validatePairedStraightPullTopologyShape = (
+const validateStraightPullTopologyShape = (
+  topology: UnknownRecord,
   hubHolesA: unknown[],
   hubHolesB: unknown[],
   topologySpokes: unknown[],
 ): void => {
+  const cross = requireInteger(topology.cross, 'straight-pull topology cross')
+  const expectedSpokesPerHubHole = cross === 0 ? 1 : 2
   const spokeCountByHubHoleKey = new Map<string, number>()
   for (const spokeValue of topologySpokes) {
     const spoke = requireUnknownRecord(spokeValue, 'straight-pull topology spoke')
@@ -460,14 +464,14 @@ const validatePairedStraightPullTopologyShape = (
       const hole = requireUnknownRecord(holeValue, `straight-pull hub ${expectedSide} hole`)
       const id = requireInteger(hole.id, `straight-pull hub ${expectedSide} hole id`)
       const side = requireSide(hole.side, `straight-pull hub ${expectedSide} hole side`)
-      if (side !== expectedSide || spokeCountByHubHoleKey.get(`${side}:${id}`) !== 2) {
-        throw new Error(`straight-pull hub hole ${expectedSide}:${id} must be shared by exactly two spokes`)
+      if (side !== expectedSide || spokeCountByHubHoleKey.get(`${side}:${id}`) !== expectedSpokesPerHubHole) {
+        throw new Error(`straight-pull hub hole ${expectedSide}:${id} must map to exactly ${expectedSpokesPerHubHole} spoke(s)`)
       }
       spokeCountByHubHoleKey.delete(`${side}:${id}`)
     }
   }
   if (spokeCountByHubHoleKey.size !== 0) {
-    throw new Error('straight-pull topology spokes must map only to registered shared flange holes')
+    throw new Error('straight-pull topology spokes must map only to registered flange holes')
   }
 }
 
@@ -613,7 +617,7 @@ export const validateWheelsetLacingDisplayGeometryResponse = (
   if (expectedSelection.displayLayout === WHEELSET_LACING_DISPLAY_GEOMETRY_LAYOUT.g3TwentyOneHoleTriplet2To1) {
     validateTwentyOneHoleG3TopologyShape(topology, topologyRimHoles, topologyHubHolesA, topologyHubHolesB, topologySpokes)
   } else if (expectedSelection.spokeHeadStyle === WHEELSET_LACING_SPOKE_HEAD_STYLE.straightPull) {
-    validatePairedStraightPullTopologyShape(topologyHubHolesA, topologyHubHolesB, topologySpokes)
+    validateStraightPullTopologyShape(topology, topologyHubHolesA, topologyHubHolesB, topologySpokes)
   }
   const rimPointsByKey = validatePointListAgainstHoleList(geometry.rim_holes, topologyRimHoles, 'rim')
   const hubPointsAByKey = validatePointListAgainstHoleList(geometry.hub_holes_a, topologyHubHolesA, 'hub A')

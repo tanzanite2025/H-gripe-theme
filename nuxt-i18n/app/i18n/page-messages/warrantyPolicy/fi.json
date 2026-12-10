@@ -1,0 +1,63 @@
+{
+  "title": "Laajennetut takuuehdot",
+  "sections": {
+    "applicableProducts": {
+      "title": "Takuun piiriin kuuluvat tuotteet",
+      "items": {
+        "0": "Nämä ehdot koskevat kaikkia takuun piiriin kuuluvia kiekkoja ja vanteita.",
+        "1": "Voit tarkistaa kiekkosarjan sivustomme tuotesuodattimella."
+      }
+    },
+    "coverageOptions": {
+      "title": "Takuuvaihtoehdot",
+      "items": {
+        "0": "5 vuoden takuu: voimassa viisi vuotta ostopäivästä ilman lisämaksua.",
+        "1": "Elinikäinen takuu: laajenna takuu elinikäiseksi hintaan 100 USD vannetta kohden."
+      }
+    },
+    "policyConditions": {
+      "title": "Takuuehdot",
+      "manufacturingDefects": {
+        "title": "1. Valmistusvirheet",
+        "items": {
+          "0": "30 päivän kuluessa tuotteen vastaanottamisesta: vaihdamme vanteen ja maksamme toimituskulut.",
+          "1": "Yli 31 päivän jälkeen takuuaikana: vaihdamme vanteen, mutta asiakas maksaa toimituskulut."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Tuotteen päivittäminen",
+        "items": {
+          "0": "Pidätämme oikeuden vaihtaa vanteen vahvempaan ja kestävämpään malliin.",
+          "1": "Jos mallin valmistus lopetetaan, toimitamme uusimman vastaavan mallin veloituksetta."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Takuuta ei voi siirtää",
+        "body": "Takuu koskee vain alkuperäistä ostajaa, eikä sitä voi siirtää."
+      },
+      "claimTimeframe": {
+        "title": "4. Hakemuksen määräaika",
+        "items": {
+          "0": "Vaihtotuotteen ongelmista on ilmoitettava 7 päivän kuluessa vastaanottamisesta.",
+          "1": "Takuuaika lasketaan alkuperäisestä ostopäivästä eikä ala vaihdon jälkeen uudelleen."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Takuun rajoitukset",
+      "intro": "Takuu ei kata:",
+      "items": {
+        "0": "Valtuuttamattoman teknikon virheellistä kokoamista tai huoltoa.",
+        "1": "Yhteensopimattomien osien, tarvikkeiden tai renkaiden asennusta.",
+        "2": "Kaatumisen, vahingossa tapahtuneen iskun, väärinkäytön, lämpövaurion tai käyttöohjeiden noudattamatta jättämisen aiheuttamia vaurioita.",
+        "3": "Pinnoihin, pinnojen nippoihin tai kokoamiseen liittyviä ongelmia, jos tiimimme ei ole koonnut kiekkoa.",
+        "4": "Normaalia kulumista, kuten laakereiden tai tarrojen kulumista."
+      }
+    },
+    "contact": {
+      "title": "Yhteystiedot",
+      "emailLabel": "Sähköposti:",
+      "submitClaim": "Tee hakemus"
+    }
+  }
+}

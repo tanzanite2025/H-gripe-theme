@@ -1,0 +1,44 @@
+{
+  "title": "Richtlinie für Rückerstattungen und Stornierungen",
+  "cancellation": {
+    "intro": "Stornierungsanfragen für Sonderanfertigungen werden je nach Zahlungs- und Abwicklungsstand bearbeitet.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Vor Beginn der Fertigung oder des Materialzuschnitts",
+        "title": "Eine Stornierung kann beantragt werden",
+        "body": "Sie können eine Stornierung beantragen, solange weder die Fertigung noch der Materialzuschnitt begonnen hat. Eine vollständige Rückerstattung ist nach Prüfung der Bestellung nur möglich, wenn noch keine kundenspezifischen Materialien oder Arbeitsleistungen eingesetzt wurden."
+      },
+      "afterProduction": {
+        "label": "Nach Beginn der Fertigung oder des Materialzuschnitts",
+        "title": "Eine Stornierung ist nur eingeschränkt möglich",
+        "body": "Sobald die Fertigung oder der Materialzuschnitt begonnen hat, ist eine direkte Stornierung möglicherweise nicht mehr möglich. Wird sie genehmigt, können für bereits eingesetzte Materialien und Arbeitsleistungen 15 bis 20 % als Bearbeitungs- oder Wiedereinlagerungsgebühr abgezogen werden."
+      },
+      "shipped": {
+        "label": "Versandt",
+        "title": "Nutzen Sie das reguläre Rückgabeverfahren",
+        "body": "Nach dem Versand ist eine direkte Stornierung ausgeschlossen. Nehmen Sie zuerst das Paket entgegen und nutzen Sie dann das reguläre Rückgabeverfahren, sofern Ihre Bestellung die Voraussetzungen erfüllt."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Zustellung hochwertiger Bestellungen",
+    "title": "Unterschrift bei Bestellungen ab 750 USD erforderlich",
+    "body": "Bei einem Gesamtbestellwert ab 750 USD ist bei der Zustellung eine persönliche Unterschrift erforderlich. Diese Vorgabe ist Teil unserer Zustell- und Streitfallvorsorge."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Richtlinie für Rückerstattungen und Stornierungen nicht verfügbar",
+      "description": "Wenden Sie sich bei Fragen zu Stornierungen, Rückgaben oder Rückerstattungen an den Kundenservice."
+    },
+    "loading": {
+      "title": "Richtlinie für Rückerstattungen und Stornierungen wird geladen",
+      "description": "Die Details der aktuellen Richtlinie werden geladen."
+    },
+    "fallbackNotice": {
+      "title": "Standardrichtlinie für Rückerstattungen und Stornierungen",
+      "description": "Wenn die angeforderte Richtlinie nicht verfügbar ist, wird die Standardfassung angezeigt."
+    },
+    "contactSupport": "Kundenservice kontaktieren",
+    "lastUpdated": "Zuletzt aktualisiert am {date}"
+  }
+}

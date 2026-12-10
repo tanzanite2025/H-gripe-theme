@@ -74,10 +74,9 @@ const handleClose = () => {
 }
 
 onMounted(() => {
-  unregisterDialogStack = dialogStack.register(dialogStackId, () => {
-    handleClose()
-  }, {
+  unregisterDialogStack = dialogStack.register(dialogStackId, handleClose, {
     priority: 10040,
+    closeOnBrowserBack: handleClose,
   })
   void nextTick(() => modalElement.value?.focus())
 })

@@ -3,6 +3,19 @@
     "loading": "Ladataan valikkoa…",
     "loadFailed": "Valikkoa ei voitu ladata. Yritä uudelleen."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobiilisivuston päävalikko",
+    "previousCategories": "Edelliset kategoriat",
+    "nextCategories": "Seuraavat kategoriat",
+    "sections": {
+      "products": "Kauppa",
+      "technology": "Teknologia",
+      "resources": "Aineistot",
+      "support": "Asiakastuki",
+      "company": "Yritys",
+      "guides": "Oppaat"
+    }
+  },
   "searchHint": {
     "title": "Hae tuotteita ja UKK:ta",
     "body": "Napsauta hakeaksesi tuotteita, UKK:ta ja muuta."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Löydä tuotteita nimen tai hakusanan avulla.",
+      "faqDescription": "Etsi usein kysyttyjä kysymyksiä ja vastauksia.",
+      "pagesDescription": "Löydä sivuja otsikon, hakusanan tai URL-osoitteen avulla.",
+      "blogDescription": "Selaa blogin artikkeleita ja aiheita."
     }
   }
 }

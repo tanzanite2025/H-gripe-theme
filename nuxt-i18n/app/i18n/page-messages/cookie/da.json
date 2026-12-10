@@ -1,0 +1,53 @@
+{
+  "title": "Cookiepolitik",
+  "pageIntro": "På denne side forklarer vi, hvordan vi bruger cookies og lignende teknologier til at forbedre din browseroplevelse.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Hvad er cookies?",
+      "body": "Cookies er små tekstfiler, der gemmes på din enhed, når du besøger et websted. De hjælper webstedet med at huske dine præferencer og forbedre din browseroplevelse."
+    },
+    "types": {
+      "title": "Typer af cookies, vi bruger",
+      "essential": {
+        "title": "Nødvendige cookies",
+        "body": "Disse cookies er nødvendige for, at webstedet fungerer korrekt. De muliggør grundlæggende funktioner som sidenavigation, adgang til sikre områder og brug af indkøbskurven.",
+        "status": "Kan ikke deaktiveres"
+      },
+      "performance": {
+        "title": "Ydelsescookies",
+        "body": "Disse cookies indsamler og rapporterer oplysninger anonymt, så vi kan forstå, hvordan besøgende bruger webstedet, og forbedre dets ydeevne.",
+        "status": "Kan deaktiveres"
+      },
+      "functional": {
+        "title": "Funktionelle cookies",
+        "body": "Disse cookies giver udvidede funktioner og tilpasning, f.eks. ved at huske dit sprog eller din region. De kan sættes af os eller af tredjepartsudbydere.",
+        "status": "Kan deaktiveres"
+      },
+      "advertising": {
+        "title": "Annonceringscookies",
+        "body": "Disse cookies bruges til at vise annoncer, der er mere relevante for dig og dine interesser. De hjælper også med at begrænse, hvor ofte du ser den samme annonce.",
+        "status": "Kan deaktiveres"
+      }
+    },
+    "preferences": {
+      "title": "Administrer dine cookiepræferencer",
+      "intro": "Du kan til enhver tid administrere dine cookiepræferencer. De fleste browsere giver dig mulighed for at styre cookies via indstillingerne. Du kan:",
+      "options": {
+        "0": "Se, hvilke cookies der er gemt på din enhed",
+        "1": "Slette alle cookies eller bestemte cookies",
+        "2": "Blokere, at cookies bliver sat",
+        "3": "Indstille browseren til at give dig besked, når der sættes cookies"
+      },
+      "note": "Bemærk, at deaktivering af visse cookies kan påvirke webstedets funktionalitet."
+    },
+    "thirdParty": {
+      "title": "Tredjepartscookies",
+      "body": "Nogle cookies på vores websted sættes af tredjepartstjenester, herunder analyseudbydere og betalingsformidlere. Disse tredjeparter har deres egne privatlivspolitikker, som vi opfordrer dig til at læse."
+    },
+    "updates": {
+      "title": "Opdateringer af denne politik",
+      "body": "Vi kan opdatere denne cookiepolitik for at afspejle ændringer i vores praksis eller af andre driftsmæssige, juridiske eller lovgivningsmæssige grunde. Besøg denne side med jævne mellemrum for at holde dig orienteret om vores brug af cookies."
+    }
+  },
+  "lastUpdated": "Senest opdateret: december 2024"
+}

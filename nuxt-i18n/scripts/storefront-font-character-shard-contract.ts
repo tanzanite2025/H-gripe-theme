@@ -52,7 +52,7 @@ export const expectedStorefrontFontFaceFiles = [
 export const originalStorefrontCjkFontSourcePath = path.join(projectRoot, storefrontCjkCharacterShardManifest.sourceFontPath)
 
 const primaryStorefrontInterfaceMessageNamespaces = new Set([
-  'header', 'common', 'dockMenu', 'cookieConsent', 'home', 'footer',
+  'header', 'common', 'dockMenu', 'home', 'footer',
   'nav', 'menu', 'shopCategoryMenu', 'productCategoryNavigationCards',
   'storefrontDataNotice', 'faq',
 ])
@@ -78,7 +78,13 @@ function collectStorefrontMessageCodePoints(value: unknown, codePoints: Set<numb
 
 function collectPrimaryStorefrontInterfaceMessageCodePoints(): Set<number> {
   const messagesDirectory = path.join(projectRoot, 'app/i18n/messages')
+  const pageMessagesDirectory = path.join(projectRoot, 'app/i18n/page-messages')
   const codePoints = new Set<number>()
+
+  function collectMessageFileCodePoints(filePath: string): void {
+    const messages = JSON.parse(fs.readFileSync(filePath, 'utf8')) as unknown
+    collectStorefrontMessageCodePoints(messages, codePoints)
+  }
 
   for (const localeEntry of fs.readdirSync(messagesDirectory, { withFileTypes: true })) {
     if (!localeEntry.isDirectory()) continue
@@ -89,8 +95,16 @@ function collectPrimaryStorefrontInterfaceMessageCodePoints(): Set<number> {
       const namespace = path.basename(messageEntry.name, '.json')
       if (!primaryStorefrontInterfaceMessageNamespaces.has(namespace)) continue
 
-      const messages = JSON.parse(fs.readFileSync(path.join(localeDirectory, messageEntry.name), 'utf8')) as unknown
-      collectStorefrontMessageCodePoints(messages, codePoints)
+      collectMessageFileCodePoints(path.join(localeDirectory, messageEntry.name))
+    }
+  }
+
+  for (const namespace of primaryStorefrontInterfaceMessageNamespaces) {
+    const namespaceDirectory = path.join(pageMessagesDirectory, namespace)
+    if (!fs.existsSync(namespaceDirectory)) continue
+    for (const localeFile of fs.readdirSync(namespaceDirectory, { withFileTypes: true })) {
+      if (!localeFile.isFile() || !localeFile.name.endsWith('.json')) continue
+      collectMessageFileCodePoints(path.join(namespaceDirectory, localeFile.name))
     }
   }
 

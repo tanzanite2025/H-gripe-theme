@@ -1,0 +1,20 @@
+{
+  "title": "Ratgeber zum Schwalbe-Reifenumfang",
+  "intro": "Referenzwerte zum Umfang von Schwalbe-Fahrradreifen, geordnet nach Zoll- und ETRTO-Größe. Der tatsächliche Umfang hängt von Felgeninnenbreite, Reifendruck und Fahrerlast ab. Miss deshalb das aufgepumpte Rad, um den Fahrradcomputer genau einzustellen.",
+  "circumference": {
+    "title": "Referenzwerte zum Schwalbe-Reifenumfang",
+    "intro": "Für die genaue Einstellung eines Fahrradcomputers wird häufig der exakte Reifenumfang benötigt. Der Radumfang hängt von Felgeninnenbreite, Pannenschutz, Reifendruck und Belastung ab. Die folgenden Werte sind Näherungswerte und ersetzen nicht die Messung des montierten Reifens.",
+    "test": "Für eine genaue Einstellung empfehlen wir eine einfache Rollmessung mit sitzendem Fahrer: Richte das Ventil des Vorderrads unten auf die 6-Uhr-Position aus und markiere die Stelle auf dem Boden. Rolle das Rad möglichst gerade vorwärts, bis das Ventil wieder auf der 6-Uhr-Position steht. Miss den Abstand zwischen den beiden Markierungen.",
+    "caption": "Ungefährer Fahrradreifen-Radumfang in Millimetern nach Zoll- und ETRTO-Größe",
+    "headers": {
+      "wheelSize": "Radgröße",
+      "etrto": "ETRTO-Größe",
+      "circumference": "Ungefährer Radumfang"
+    },
+    "visualTitle": "Visuelle Referenztabelle"
+  },
+  "images": {
+    "circumferenceAlt": "Diagramm des ungefähren Schwalbe-Fahrradreifenumfangs nach Zoll- und ETRTO-Größe",
+    "circumferenceCaption": "Referenzdiagramm für ungefähre Reifenumfänge"
+  }
+}

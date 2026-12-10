@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Зазор между покрышкой и рамой",
+    "schwalbeCircumference": "Окружность покрышек Schwalbe",
+    "tubeless": "Бескамерные покрышки и монтаж",
+    "overview": "Обзор перед покупкой",
+    "safetyInstructions": "Инструкции по безопасности",
+    "sampleAssembly": "Сборка колёс на заказ",
+    "appearanceLogo": "Внешний вид и логотипы"
+  }
 }

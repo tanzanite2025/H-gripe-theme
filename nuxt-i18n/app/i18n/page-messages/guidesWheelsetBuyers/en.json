@@ -20,19 +20,15 @@
   "feedbackTitle": "Share your feedback or leave a message about the Wheelset Buyers Guide",
   "tabs": {
     "overview": {
-      "label": "Buying overview",
       "description": "Start here for the wheelset buying path and key checks."
     },
     "safetyInstructions": {
-      "label": "Safety instructions",
       "description": "Core safety checks before riding and servicing."
     },
     "sampleAssembly": {
-      "label": "Wheel building & custom builds",
       "description": "Wheel building service, mullet setups, single-wheel replacements, mixed rims, and fees."
     },
     "appearanceLogo": {
-      "label": "Appearance & logos",
       "description": "Decal, finish, and logo customization notes."
     },
     "chooseFreehub": {

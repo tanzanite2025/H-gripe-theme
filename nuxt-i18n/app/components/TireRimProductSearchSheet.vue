@@ -59,6 +59,7 @@ import { onBeforeUnmount, onMounted, watch } from 'vue'
 import ShopProductQuickSearchForm from '~/components/shop/ShopProductQuickSearchForm.vue'
 import type { ShopSearchPayload } from '~/composables/useShopSearchSheet'
 import { useTireGuideTireProductSearch } from '~/composables/useTireGuideTireProductSearch'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import { setSidebarHandlesHidden } from '~/utils/sidebarHandles'
 
 const props = defineProps<{
@@ -77,6 +78,8 @@ const handleClose = () => {
   emit('update:modelValue', false)
   emit('close')
 }
+
+useVisibleOverlayBackRegistration('tire-rim-product-search-sheet', () => props.modelValue, handleClose)
 
 const handleSearch = async (payload: ShopSearchPayload) => {
   handleClose()
@@ -109,8 +112,6 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .tire-rim-search-sheet__panel {
-  height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
-  max-height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
   background: var(--tz-card-surface);
   background-image: none;
   border: 1px solid rgba(5, 150, 105, 0.22);

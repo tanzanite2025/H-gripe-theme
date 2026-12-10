@@ -10,9 +10,6 @@ import {
   normalizeStorefrontMediaUrl,
 } from '~/utils/storefrontMedia'
 
-const defaultCategoryImageWidth = 1600
-const defaultCategoryImageHeight = 900
-
 const numericValue = (value: unknown, fallback: number): number => {
   const parsed = Number(value)
   return Number.isFinite(parsed) ? parsed : fallback
@@ -24,7 +21,8 @@ const normalizeCategoryItem = (
   mediaContext: ReturnType<typeof createStorefrontMediaContext>,
 ): HomeMainProductCategoryItem | null => {
   const src = normalizeStorefrontMediaUrl(raw.image_url || raw.thumbnail_url, mediaContext)
-  if (!src) return null
+  const targetUrl = String(raw.target_url || '').trim()
+  if (!src || !targetUrl) return null
 
   return {
     id: String(raw.id || `api-home-main-product-category-${index + 1}`),
@@ -32,27 +30,19 @@ const normalizeCategoryItem = (
     altText: String(raw.alt_text || raw.title || 'Featured store pick'),
     title: String(raw.title || 'Featured store pick'),
     caption: String(raw.caption || ''),
-    width: Math.max(1, numericValue(raw.width, defaultCategoryImageWidth)),
-    height: Math.max(1, numericValue(raw.height, defaultCategoryImageHeight)),
     desktopOrder: Math.max(1, numericValue(raw.desktop_order, index + 1)),
-    targetUrl: String(raw.target_url || '').trim() || undefined,
-    targetLabel: String(raw.target_label || '').trim() || undefined,
+    targetUrl,
   }
 }
 
-export async function useHomeMainProductCategories() {
+export async function useHomeMainProductCategories(options: { lazy?: boolean; server?: boolean } = {}) {
   const { locale } = useI18n()
   const { request } = useApiRequest()
   const runtimeConfig = useRuntimeConfig()
   const mediaContext = createStorefrontMediaContext(runtimeConfig)
   const requestKey = computed(() => `home-main-product-categories-${locale.value}`)
 
-  const {
-    data,
-    pending,
-    error,
-    refresh,
-  } = await useAsyncData<HomeMainProductCategoriesApiEnvelope | null>(
+  const requestData = useAsyncData<HomeMainProductCategoriesApiEnvelope | null>(
     requestKey,
     () => request<HomeMainProductCategoriesApiEnvelope>(
       '/visual-showcases/home-main-product-categories',
@@ -62,8 +52,10 @@ export async function useHomeMainProductCategories() {
       },
       'Failed to load home main product categories',
     ),
-    { default: () => null },
+    { default: () => null, lazy: options.lazy, server: options.server },
   )
+  if (!options.lazy) await requestData
+  const { data, pending, status, error, refresh } = requestData
 
   const configuredItems = computed(() => (
     Array.isArray(data.value?.data?.items)
@@ -80,7 +72,7 @@ export async function useHomeMainProductCategories() {
     homeMainProductCategoryItems: configuredItems,
     homeMainProductCategoriesIsConfigured: computed(() => configuredCount.value > 0),
     homeMainProductCategoriesIsLocaleFallback: computed(() => Boolean(data.value?.data?.fallback)),
-    homeMainProductCategoriesPending: pending,
+    homeMainProductCategoriesPending: computed(() => pending.value || (options.lazy === true && status.value === 'idle')),
     homeMainProductCategoriesError: error,
     refreshHomeMainProductCategories: refresh,
   }

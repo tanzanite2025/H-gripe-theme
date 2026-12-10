@@ -1,0 +1,66 @@
+{
+  "title": "Ketentuan Layanan",
+  "pageIntro": "Baca ketentuan ini bersama Kebijakan Pengembalian Dana dan Pembatalan serta Kebijakan Garansi dan Layanan Purnajual sebelum menggunakan situs web atau melakukan pembelian.",
+  "sections": {
+    "agreement": {
+      "title": "1. Persetujuan atas Ketentuan",
+      "body": "Dengan mengakses atau menggunakan situs web ini, Anda setuju untuk terikat oleh Ketentuan Layanan ini serta semua hukum dan peraturan yang berlaku. Jika tidak setuju, jangan gunakan situs ini."
+    },
+    "license": {
+      "title": "2. Lisensi Penggunaan",
+      "body": "Anda diizinkan melihat materi di situs ini untuk sementara waktu untuk keperluan pribadi dan nonkomersial. Lisensi ini tidak mengizinkan pengubahan, penyalinan, atau rekayasa balik atas materi.",
+      "restrictions": {
+        "0": "Menggunakan materi untuk tujuan komersial",
+        "1": "Menghapus pemberitahuan hak cipta atau kepemilikan",
+        "2": "Mengalihkan materi kepada orang lain"
+      }
+    },
+    "products": {
+      "title": "3. Produk dan Harga",
+      "body": "Produk bergantung pada ketersediaan dan harga dapat berubah. Kami dapat memperbaiki kesalahan serta menolak atau membatalkan pesanan jika harga atau deskripsi tidak akurat."
+    },
+    "orders": {
+      "title": "4. Pesanan dan Pembayaran",
+      "body": "Pesanan harus dibayar penuh sebelum diproses. Kami menerima metode pembayaran utama yang ditampilkan saat checkout. Semua pesanan bergantung pada persetujuan dan ketersediaan. Produk yang dibuat berdasarkan pesanan dapat dibeli meskipun stok produk jadi tidak tersedia karena produksi dimulai setelah pembayaran dikonfirmasi."
+    },
+    "shipping": {
+      "title": "5. Pengiriman dan Penyerahan",
+      "body": "Waktu pengiriman berbeda-beda menurut lokasi dan metode. Untuk produk yang dibuat berdasarkan pesanan, waktu produksi ditambahkan ke waktu pengiriman dan perkiraan rentang tiba dikonfirmasi bersama pesanan. Perkiraan pengiriman bukan jaminan. Pesanan dengan total 750 USD atau lebih memerlukan tanda tangan langsung saat diterima. Risiko kehilangan beralih ketika paket diserahkan kepada kurir."
+    },
+    "returns": {
+      "title": "6. Pengembalian dan Pengembalian Dana",
+      "prefix": "Pengembalian barang, pembatalan, pengembalian dana, pengiriman yang rusak atau hilang, dan penukaran diatur oleh ",
+      "link": "Kebijakan Pengembalian Dana dan Pembatalan",
+      "suffix": " yang berlaku. Ketentuan khusus produk yang tercantum di halaman produk atau saat checkout juga dapat berlaku. Tinjau kebijakan sebelum memesan. Kebijakan tersebut menjelaskan persyaratan, batas waktu, biaya, tanggung jawab atas biaya pengiriman, dan waktu pemrosesan pengembalian dana."
+    },
+    "warranty": {
+      "title": "7. Garansi",
+      "prefix": "Cakupan garansi untuk produk yang memenuhi syarat dijelaskan dalam ",
+      "link": "Kebijakan Garansi dan Layanan Purnajual",
+      "suffix": " yang berlaku. Cakupan berbeda menurut produk dan tidak termasuk penyalahgunaan, modifikasi tanpa izin, kecelakaan, atau keausan normal, kecuali kebijakan yang berlaku menyatakan sebaliknya."
+    },
+    "liability": {
+      "title": "8. Batasan Tanggung Jawab",
+      "body": "Sejauh diizinkan oleh hukum yang berlaku, kami tidak bertanggung jawab atas kerugian tidak langsung atau konsekuensial yang timbul dari penggunaan situs atau produk. Tidak ada bagian dalam ketentuan ini yang membatasi hak atau upaya hukum yang tidak dapat dikesampingkan secara sah. Jika hukum mengizinkan pembatasan tanggung jawab, total tanggung jawab kami dibatasi sebesar jumlah yang dibayarkan untuk produk terkait."
+    },
+    "intellectualProperty": {
+      "title": "9. Kekayaan Intelektual",
+      "body": "Konten situs dimiliki oleh kami atau pemasok kami dan dilindungi oleh undang-undang hak cipta dan merek dagang."
+    },
+    "governingLaw": {
+      "title": "10. Hukum yang Berlaku",
+      "body": "Ketentuan ini diatur oleh hukum yang berlaku tanpa memperhatikan prinsip pertentangan hukum. Sengketa diselesaikan di pengadilan yang berwenang."
+    },
+    "changes": {
+      "title": "11. Perubahan Ketentuan",
+      "body": "Kami dapat mengubah ketentuan ini kapan saja. Jika Anda tetap menggunakan situs setelah perubahan, Anda dianggap menyetujui ketentuan yang telah diperbarui."
+    },
+    "contact": {
+      "title": "12. Hubungi Kami",
+      "prefix": "Jika ada pertanyaan tentang ketentuan ini, hubungi tim dukungan melalui ",
+      "link": "halaman kontak",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Terakhir diperbarui: 4 September 2026"
+}

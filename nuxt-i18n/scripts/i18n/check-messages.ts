@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { fullyTranslatedStorefrontPageMessageNamespaces } from '../../app/i18n/fullyTranslatedStorefrontPageMessageNamespaces.ts'
 import {
   collectJsonFilesDeep,
   findDuplicateJsonKeys,
@@ -160,6 +161,11 @@ async function main(): Promise<void> {
   const localeCodes = locales.map((locale) => locale.code)
   const duplicateKeys = []
   const pageMessages = buildPageMessages()
+  const missingFullyTranslatedPageMessageFiles = [...fullyTranslatedStorefrontPageMessageNamespaces].flatMap(namespace => (
+    localeCodes
+      .filter(code => !pageMessages.get(namespace)?.has(normalizeLocale(code)))
+      .map(code => `${namespace}/${code}.json`)
+  ))
 
   for (const filePath of collectJsonFilesDeep(messagesDir)) {
     for (const duplicate of findDuplicateJsonKeys(filePath)) {
@@ -303,6 +309,10 @@ async function main(): Promise<void> {
     '\nPage keys incorrectly included in global locale:',
     pageKeysInGlobal,
   )
+  printList(
+    '\nMissing translations required by fully translated page namespaces:',
+    missingFullyTranslatedPageMessageFiles,
+  )
 
   for (const report of localeReports) {
     if (!report.missingFromBase.length && !report.extraVsBase.length && !report.missingUsed.length) {
@@ -347,7 +357,10 @@ async function main(): Promise<void> {
   )
   const hasPageFailures = pageNamespacesMissingBase.length ||
     pageMissingUsedKeys.length ||
-    pageKeysInGlobal.length
+    pageKeysInGlobal.length ||
+    missingFullyTranslatedPageMessageFiles.length ||
+    pageLocaleReports.some(report => fullyTranslatedStorefrontPageMessageNamespaces.has(report.namespace)
+      && report.missingFromBase.length > 0)
 
   if (duplicateKeys.length || baseMissingUsedKeys.length || hasLocaleFailures || hasPageFailures) {
     process.exit(1)

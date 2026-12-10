@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Dégagement entre pneu et cadre",
+    "schwalbeCircumference": "Circonférence des pneus Schwalbe",
+    "tubeless": "Pneus sans chambre et montage",
+    "overview": "Vue d’ensemble avant l’achat",
+    "safetyInstructions": "Consignes de sécurité",
+    "sampleAssembly": "Montage de roues sur mesure",
+    "appearanceLogo": "Finitions et logos"
+  }
 }

@@ -2,7 +2,7 @@ export const globalPartnerCollaborationChannelDefinitions = [
   {
     id: 'oem-odm',
     icon: 'lucide:factory',
-    titleKey: 'companyGlobalPartners.partnershipChannels.oemOdm.title',
+    titleKey: 'companyPartnerCollaborationInquiry.partnershipChannels.oemOdm.title',
     audienceKey: 'companyGlobalPartners.partnershipChannels.oemOdm.audience',
     descriptionKey: 'companyGlobalPartners.partnershipChannels.oemOdm.description',
     featureKeys: [
@@ -17,7 +17,7 @@ export const globalPartnerCollaborationChannelDefinitions = [
   {
     id: 'dealer-builder',
     icon: 'lucide:wrench',
-    titleKey: 'companyGlobalPartners.partnershipChannels.dealerBuilder.title',
+    titleKey: 'companyPartnerCollaborationInquiry.partnershipChannels.dealerBuilder.title',
     audienceKey: 'companyGlobalPartners.partnershipChannels.dealerBuilder.audience',
     descriptionKey: 'companyGlobalPartners.partnershipChannels.dealerBuilder.description',
     featureKeys: [
@@ -32,7 +32,7 @@ export const globalPartnerCollaborationChannelDefinitions = [
   {
     id: 'teams-ambassadors',
     icon: 'lucide:flag',
-    titleKey: 'companyGlobalPartners.partnershipChannels.teamsAndAmbassadors.title',
+    titleKey: 'companyPartnerCollaborationInquiry.partnershipChannels.teamsAndAmbassadors.title',
     audienceKey: 'companyGlobalPartners.partnershipChannels.teamsAndAmbassadors.audience',
     descriptionKey: 'companyGlobalPartners.partnershipChannels.teamsAndAmbassadors.description',
     featureKeys: [

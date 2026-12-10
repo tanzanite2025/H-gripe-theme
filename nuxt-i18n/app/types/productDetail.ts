@@ -166,6 +166,49 @@ export interface SpokesProductSpecification {
   source_urls?: string[]
 }
 
+export type CarbonSpokeEndFittingMaterial = 'aluminum_alloy' | 'stainless_steel' | 'alloy_steel' | 'titanium_alloy' | 'carbon_fiber' | 'other'
+
+export interface CarbonSpokeProductSpecification {
+  schema_version: 1
+  model: string
+  body_material: 'carbon_fiber'
+  length_mm?: number
+  midsection_profile?: 'bladed' | 'round' | 'oval' | 'other'
+  body_width_mm?: number
+  body_thickness_mm?: number
+  hub_end_interface?: string
+  hub_end_material?: CarbonSpokeEndFittingMaterial
+  hub_end_material_detail?: string
+  rim_end_interface?: string
+  rim_end_material?: CarbonSpokeEndFittingMaterial
+  rim_end_material_detail?: string
+  hub_compatibility?: 'standard_hub' | 'dedicated_hub_required'
+  hub_compatibility_notes?: string
+  net_weight_grams?: number
+  technical_notes?: string
+}
+
+export interface SpokeNippleProductSpecification {
+  schema_version: 1
+  model_name: string
+  manufacturer_part_number?: string
+  manufacturer_family?: string
+  material?: string
+  thread_standard?: string
+  compatible_spoke_gauges?: string[]
+  length_options_mm?: number[]
+  rim_nipple_position?: 'internal' | 'external'
+  anti_loosening_method?: 'none' | 'mechanical_self_locking' | 'thread_locking_treatment' | 'manufacturer_specific'
+  head_type?: string
+  head_diameter_mm?: number
+  coating?: string
+  color_options?: string[]
+  manufacturer_options?: string[]
+  manufacturer_description?: string
+  manufacturer_claims?: string[]
+  source_urls?: string[]
+}
+
 export interface GenericProductSchema {
   schema_version: 1
   model?: string
@@ -371,6 +414,8 @@ export interface GoProduct {
   wheelset_specification?: WheelsetProductSpecification
   hub_specification?: HubProductSpecification
   spoke_specification?: SpokesProductSpecification
+  spoke_nipple_specification?: SpokeNippleProductSpecification
+  carbon_spoke_specification?: CarbonSpokeProductSpecification
   generic_product_schema?: GenericProductSchema
   product_type?: string
   mpn?: string

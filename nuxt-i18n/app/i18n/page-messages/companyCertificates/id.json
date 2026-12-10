@@ -1,0 +1,48 @@
+{
+  "title": "Sertifikat",
+  "hero": {
+    "title": "Kualitas",
+    "highlight": "dan keselamatan tersertifikasi",
+    "description": "Produk kami disetujui UCI dan melampaui persyaratan standar internasional ISO 4210 untuk mendukung keselamatan dalam setiap perjalanan."
+  },
+  "uci": {
+    "status": "Sertifikasi resmi",
+    "title": "Roda yang disetujui UCI",
+    "description": "Roda kami telah lulus uji benturan ketat yang diwajibkan oleh Union Cycliste Internationale (UCI). Roda ini disetujui untuk digunakan dalam semua balap jalan raya, trek, dan siklokros yang disahkan UCI.",
+    "viewWebsite": "Lihat di situs web UCI",
+    "sticker": "Stiker\nDisetujui UCI"
+  },
+  "standards": {
+    "title": "Memenuhi standar global",
+    "description": "Diverifikasi oleh laboratorium pengujian independen terkemuka, termasuk SGS dan Intertek.",
+    "viewReport": "Lihat laporan",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Persyaratan keselamatan sepeda — Bagian 7: metode pengujian roda dan pelek."
+      },
+      "sgs": {
+        "title": "Uji benturan SGS",
+        "description": "Uji benturan vertikal dengan tingkat energi yang melampaui persyaratan standar."
+      },
+      "intertek": {
+        "title": "Uji kelelahan Intertek",
+        "description": "Pengujian kelelahan dinamis untuk memastikan daya tahan dan keandalan jangka panjang."
+      }
+    }
+  },
+  "internal": {
+    "title": "Standar internal",
+    "bodyBefore": "Kami tidak hanya memenuhi standar, tetapi juga menetapkan standar yang lebih tinggi. Protokol pengujian internal kami yang ketat memberi roda beban simulasi kondisi jalan sebesar ",
+    "bodyHighlight": "120%–150%",
+    "bodyAfter": "lebih tinggi daripada persyaratan ISO 4210.",
+    "stats": {
+      "testCycles": "Siklus pengujian",
+      "qcInspection": "Pemeriksaan kendali mutu",
+      "warrantyValue": "3 tahun",
+      "warranty": "Garansi",
+      "support": "Dukungan"
+    }
+  },
+  "feedbackTitle": "Bagikan masukan Anda tentang sertifikat kami"
+}

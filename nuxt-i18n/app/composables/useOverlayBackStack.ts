@@ -169,11 +169,11 @@ export const installOverlayBackStack = (router?: Router) => {
 
   if (router && !routerListenerInstalled) {
     routerListenerInstalled = true
-    router.afterEach((to, from) => {
+    router.afterEach((to, from, failure) => {
       // Traversing an overlay history entry keeps the route URL unchanged.
       // Vue Router still emits afterEach for that popstate, but it must not
       // clear an overlay that handlePopState has just preserved or resumed.
-      if (to.fullPath === from.fullPath) return
+      if (failure || to.fullPath === from.fullPath) return
 
       const closingLayers = [...activeLayers.value].reverse()
       const hasOverlayHistory = Boolean(readOverlayHistoryState()?.stack.length)
@@ -241,8 +241,8 @@ export const useOverlayBackStack = () => {
       activeLayers.value = [...activeLayers.value, nextLayer]
     } else {
       const previousLayer = activeLayers.value.at(-1)
-      if (previousLayer) closeLayerState(previousLayer, 'replace')
       activeLayers.value = [...activeLayers.value.slice(0, -1), nextLayer]
+      if (previousLayer) closeLayerState(previousLayer, 'replace')
     }
 
     replaceCurrentHistoryState(activeLayers.value.map(layer => layer.id))
@@ -263,22 +263,10 @@ export const useOverlayBackStack = () => {
     activeLayers.value = nextLayers
   }
 
-  const close = async (
-    id: string,
-    reason: OverlayCloseReason = 'user',
-  ): Promise<void> => {
-    if (!isClient()) return
-
-    const index = activeLayers.value.findIndex(layer => layer.id === id)
-    if (index < 0) return
-
-    const closingLayers = activeLayers.value.slice(index).reverse()
-    activeLayers.value = activeLayers.value.slice(0, index)
-    closingLayers.forEach(layer => closeLayerState(layer, reason))
-
+  const syncHistoryAfterRemovingOverlays = async (reason: OverlayCloseReason, topLayerChanged: boolean) => {
     if (activeLayers.value.length) {
       replaceCurrentHistoryState(activeLayers.value.map(layer => layer.id))
-      resumeTopLayer()
+      if (topLayerChanged) resumeTopLayer()
       return
     }
 
@@ -310,6 +298,29 @@ export const useOverlayBackStack = () => {
     await pendingHistoryOperation?.promise
   }
 
+  const close = async (
+    id: string,
+    reason: OverlayCloseReason = 'user',
+  ): Promise<void> => {
+    if (!isClient()) return
+
+    const index = activeLayers.value.findIndex(layer => layer.id === id)
+    if (index < 0) return
+
+    const closingLayers = activeLayers.value.slice(index).reverse()
+    activeLayers.value = activeLayers.value.slice(0, index)
+    closingLayers.forEach(layer => closeLayerState(layer, reason))
+    await syncHistoryAfterRemovingOverlays(reason, true)
+  }
+
+  const unregisterClosedOverlay = (id: string) => {
+    if (!isClient() || !isActive(id)) return
+
+    const topLayerChanged = activeLayers.value.at(-1)?.id === id
+    activeLayers.value = activeLayers.value.filter(layer => layer.id !== id)
+    void syncHistoryAfterRemovingOverlays('user', topLayerChanged)
+  }
+
   const closeAll = async (reason: OverlayCloseReason = 'user') => {
     const firstLayer = activeLayers.value[0]
     if (!firstLayer) return
@@ -323,5 +334,6 @@ export const useOverlayBackStack = () => {
     close,
     closeAll,
     setResume,
+    unregisterClosedOverlay,
   }
 }

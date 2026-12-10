@@ -1,0 +1,53 @@
+{
+  "title": "Politique relative aux cookies",
+  "pageIntro": "Cette page explique comment nous utilisons les cookies et les technologies similaires pour améliorer votre expérience de navigation.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Que sont les cookies ?",
+      "body": "Les cookies sont de petits fichiers texte enregistrés sur votre appareil lorsque vous consultez un site web. Ils permettent au site de mémoriser vos préférences et d’améliorer votre expérience de navigation."
+    },
+    "types": {
+      "title": "Types de cookies que nous utilisons",
+      "essential": {
+        "title": "Cookies essentiels",
+        "body": "Ces cookies sont nécessaires au bon fonctionnement du site. Ils permettent notamment la navigation entre les pages, l’accès aux espaces sécurisés et l’utilisation du panier.",
+        "status": "Ne peuvent pas être désactivés"
+      },
+      "performance": {
+        "title": "Cookies de performance",
+        "body": "Ces cookies recueillent et transmettent des informations de manière anonyme pour nous aider à comprendre comment les visiteurs utilisent notre site et à en améliorer les performances.",
+        "status": "Peuvent être désactivés"
+      },
+      "functional": {
+        "title": "Cookies fonctionnels",
+        "body": "Ces cookies permettent des fonctionnalités améliorées et la personnalisation, par exemple en mémorisant votre langue ou votre région. Ils peuvent être installés par nous ou par des prestataires tiers.",
+        "status": "Peuvent être désactivés"
+      },
+      "advertising": {
+        "title": "Cookies publicitaires",
+        "body": "Ces cookies servent à afficher des publicités plus pertinentes pour vous et vos centres d’intérêt. Ils contribuent également à limiter le nombre de fois où une même publicité est affichée.",
+        "status": "Peuvent être désactivés"
+      }
+    },
+    "preferences": {
+      "title": "Gérer vos préférences en matière de cookies",
+      "intro": "Vous pouvez gérer vos préférences en matière de cookies à tout moment. La plupart des navigateurs permettent de contrôler les cookies dans leurs paramètres. Vous pouvez :",
+      "options": {
+        "0": "Voir les cookies enregistrés sur votre appareil",
+        "1": "Supprimer tous les cookies ou seulement certains",
+        "2": "Empêcher l’installation de cookies",
+        "3": "Demander à votre navigateur de vous avertir lorsqu’un cookie est installé"
+      },
+      "note": "Veuillez noter que la désactivation de certains cookies peut affecter le fonctionnement du site."
+    },
+    "thirdParty": {
+      "title": "Cookies de tiers",
+      "body": "Certains cookies utilisés sur notre site sont installés par des services tiers, notamment des fournisseurs d’analyses et des prestataires de paiement. Ces tiers disposent de leurs propres politiques de confidentialité. Nous vous invitons à les consulter."
+    },
+    "updates": {
+      "title": "Mises à jour de cette politique",
+      "body": "Nous pouvons mettre à jour cette politique relative aux cookies pour tenir compte de l’évolution de nos pratiques ou pour d’autres raisons opérationnelles, juridiques ou réglementaires. Consultez régulièrement cette page pour rester informé de notre utilisation des cookies."
+    }
+  },
+  "lastUpdated": "Dernière mise à jour : décembre 2024"
+}

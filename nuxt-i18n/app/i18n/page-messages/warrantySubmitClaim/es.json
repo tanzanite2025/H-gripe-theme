@@ -1,0 +1,73 @@
+{
+  "title": "Presentar una solicitud de garantía",
+  "fields": {
+    "orderNumber": {
+      "label": "Número de pedido",
+      "placeholder": "Por ejemplo: TANZ-12345"
+    },
+    "email": {
+      "label": "Correo electrónico",
+      "placeholder": "Tu dirección de correo electrónico"
+    },
+    "tirePressure": {
+      "label": "Presión de los neumáticos (PSI)",
+      "placeholder": "Por ejemplo: 80"
+    },
+    "tubeless": {
+      "label": "¿Sistema tubeless?",
+      "yes": "Sí",
+      "no": "No"
+    },
+    "issueDescription": {
+      "label": "Descripción del problema",
+      "placeholder": "Describe el problema con detalle…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Subir imágenes",
+      "chooseFiles": "Elegir archivos",
+      "selected": "{count} archivo(s) seleccionado(s)",
+      "none": "No se ha seleccionado ningún archivo"
+    },
+    "video": {
+      "label": "Subir vídeo (opcional)",
+      "chooseFile": "Elegir archivo",
+      "none": "No se ha seleccionado ningún archivo",
+      "hint": "Opcional. MP4, MOV o WebM. Máximo 50 MB. Para vídeos más grandes, añade un enlace en la descripción."
+    }
+  },
+  "actions": {
+    "verifying": "Verificando…",
+    "verifyOrder": "Verificar pedido",
+    "processing": "Procesando…",
+    "submitClaim": "Enviar reclamación"
+  },
+  "verified": "Pedido verificado. Completa los datos siguientes.",
+  "messages": {
+    "emailVerified": "Correo electrónico verificado. Completa y envía tu solicitud de garantía.",
+    "verificationLinkSent": "Revisa el correo electrónico y abre el enlace de verificación antes de completar la solicitud.",
+    "submitted": "La solicitud se ha enviado correctamente. Nos pondremos en contacto contigo pronto.",
+    "verificationExpired": "El enlace de verificación no es válido o ha caducado.",
+    "orderVerificationFailed": "No se ha podido verificar el pedido. Comprueba los datos.",
+    "genericError": "Se ha producido un error. Inténtalo de nuevo."
+  },
+  "claimStatus": {
+    "title": "Tu solicitud de garantía",
+    "claimId": "Reclamación n.º {id}",
+    "status": "Estado",
+    "resolution": "Decisión técnica",
+    "noResolution": "Todavía no se ha registrado ninguna decisión técnica.",
+    "refresh": "Actualizar",
+    "refreshing": "Actualizando…",
+    "loadFailed": "No se ha podido cargar el estado de la solicitud. Inténtalo de nuevo."
+  },
+  "errors": {
+    "imagesFallback": "Puedes subir hasta {count} imágenes.",
+    "videoUnsupported": "{file} no es compatible. Usa MP4, MOV o WebM.",
+    "videoTooLarge": "{file} supera el límite de tamaño de vídeo de {size}.",
+    "emailVerificationFailed": "No se ha podido verificar el correo electrónico de la garantía",
+    "orderVerificationFailedRequest": "No se ha podido verificar el pedido",
+    "submissionFailed": "No se ha podido enviar la solicitud"
+  }
+}

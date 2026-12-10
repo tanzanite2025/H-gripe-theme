@@ -1,0 +1,42 @@
+{
+  "title": "Beschädigte oder verlorene Ware",
+  "alert": "Prüfen Sie das Paket sorgfältig, bevor Sie den Empfang bestätigen.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Unbeschädigte Annahme",
+      "items": {
+        "0": "Ist das Paket unbeschädigt, können Sie den Empfang bestätigen.",
+        "1": "Wenn Sie Schäden feststellen, vermerken Sie diese auf dem Lieferschein oder verweigern Sie das Paket. Die Ware wird an uns zurückgeschickt.",
+        "2": "Wenn Sie einen Anspruch beim Transportunternehmen geltend machen müssen, erhalten Sie dort eine Schadensnummer. Teilen Sie diese unserem Support mit, damit wir die Sendung nachverfolgen können. Sobald die zurückgesendete Ware eingetroffen ist, veranlassen wir den erneuten Versand innerhalb von"
+      },
+      "reshipmentWindow": "10 Werktagen",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Beschädigte Ware angenommen",
+      "items": {
+        "0": "Waren die Artikel bei der Zustellung beschädigt und haben Sie sie ohne Meldung angenommen, kann das Transportunternehmen nicht mehr dafür haftbar gemacht werden.",
+        "1": "In diesem Fall müssen Sie Ersatz selbst kaufen."
+      }
+    },
+    "transit": {
+      "title": "Transportschäden",
+      "items": {
+        "packaging": "Sieht das Paket unbeschädigt aus, wurde das Produkt aber auf dem Transportweg stark beschädigt, bewahren Sie bitte den Frachtbrief, die Verpackung und die dazugehörigen Unterlagen auf.",
+        "contactPrefix": "Kontaktieren Sie uns innerhalb von",
+        "contactWindow": "7 Tagen nach Erhalt",
+        "contactEmailPrefix": " per E-Mail ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Verlorene Sendung",
+      "items": {
+        "contactPrefix": "Kontaktieren Sie uns umgehend, wenn die Ware auf dem Transportweg verloren geht",
+        "contactEmailPrefix": " per E-Mail ",
+        "contactSuffix": ".",
+        "insured": "Alle Sendungen sind versichert. Wir unterstützen Sie bei der Schadenmeldung."
+      }
+    }
+  }
+}

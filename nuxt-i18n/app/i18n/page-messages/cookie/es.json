@@ -1,0 +1,53 @@
+{
+  "title": "Política de cookies",
+  "pageIntro": "En esta página se explica cómo utilizamos cookies y tecnologías similares para mejorar tu experiencia de navegación.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "¿Qué son las cookies?",
+      "body": "Las cookies son pequeños archivos de texto que se guardan en tu dispositivo cuando visitas un sitio web. Ayudan al sitio a recordar tus preferencias y mejorar tu experiencia de navegación."
+    },
+    "types": {
+      "title": "Tipos de cookies que utilizamos",
+      "essential": {
+        "title": "Cookies esenciales",
+        "body": "Estas cookies son necesarias para que el sitio web funcione correctamente. Permiten funciones básicas como la navegación entre páginas, el acceso a áreas seguras y el uso del carrito.",
+        "status": "No se pueden desactivar"
+      },
+      "performance": {
+        "title": "Cookies de rendimiento",
+        "body": "Estas cookies recopilan y comunican información de forma anónima para ayudarnos a entender cómo interactúan los visitantes con el sitio y mejorar su rendimiento.",
+        "status": "Se pueden desactivar"
+      },
+      "functional": {
+        "title": "Cookies funcionales",
+        "body": "Estas cookies permiten funciones mejoradas y personalización, como recordar tu idioma o región. Podemos instalarlas nosotros o proveedores externos.",
+        "status": "Se pueden desactivar"
+      },
+      "advertising": {
+        "title": "Cookies publicitarias",
+        "body": "Estas cookies se utilizan para mostrar anuncios más relevantes para ti y tus intereses. También ayudan a limitar cuántas veces ves un mismo anuncio.",
+        "status": "Se pueden desactivar"
+      }
+    },
+    "preferences": {
+      "title": "Cómo gestionar tus preferencias de cookies",
+      "intro": "Puedes gestionar tus preferencias de cookies en cualquier momento. La mayoría de los navegadores permiten controlarlas desde sus ajustes. Puedes:",
+      "options": {
+        "0": "Ver qué cookies están guardadas en tu dispositivo",
+        "1": "Eliminar todas las cookies o algunas en concreto",
+        "2": "Bloquear la instalación de cookies",
+        "3": "Configurar el navegador para que te avise cuando se instalen cookies"
+      },
+      "note": "Ten en cuenta que desactivar algunas cookies puede afectar al funcionamiento del sitio web."
+    },
+    "thirdParty": {
+      "title": "Cookies de terceros",
+      "body": "Algunas cookies de nuestro sitio las instalan servicios externos, incluidos proveedores de análisis y procesadores de pago. Estos terceros tienen sus propias políticas de privacidad, que te recomendamos consultar."
+    },
+    "updates": {
+      "title": "Actualizaciones de esta política",
+      "body": "Podemos actualizar esta Política de cookies para reflejar cambios en nuestras prácticas u otros motivos operativos, legales o normativos. Vuelve a consultar esta página periódicamente para mantenerte al tanto de nuestro uso de cookies."
+    }
+  },
+  "lastUpdated": "Última actualización: diciembre de 2024"
+}

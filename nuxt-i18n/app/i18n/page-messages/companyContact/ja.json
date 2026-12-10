@@ -1,0 +1,66 @@
+{
+  "title": "お問い合わせ",
+  "hero": {
+    "title": "世界との",
+    "joiner": "",
+    "highlight": "つながり",
+    "description": "厦門の製造拠点から香港のグローバル本社まで、効率と精度を大切にしながら世界各地のパートナーをサポートしています。"
+  },
+  "serviceEntry": {
+    "eyebrow": "お問い合わせください",
+    "title": "担当チームにご相談ください。",
+    "description": "製品のご相談、販売代理店に関するお問い合わせ、OEM/ODMプロジェクト、注文サポートは、メールまたはサービスチャットでご連絡ください。チャットのメッセージは既存のサポート窓口で対応します。",
+    "actions": {
+      "email": {
+        "label": "メール",
+        "unavailable": "メールサポート"
+      },
+      "chat": {
+        "label": "オンライン相談",
+        "value": "サービスチャットを開く"
+      }
+    },
+    "panel": {
+      "status": "サポート窓口をご利用いただけます",
+      "title": "サポートチームに相談する",
+      "description": "専用のお問い合わせフォームに入力せず、サービスチャットからチームに直接ご相談いただけます。",
+      "button": "サービスチャットを開く"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "グローバル本社",
+      "region": "香港",
+      "description": "国際取引、物流、世界各地のお客様へのサポートを担う戦略拠点です。"
+    },
+    "xiamen": {
+      "title": "製造・研究開発拠点",
+      "region": "中国・厦門",
+      "description": "カーボンファイバーの積層、精密成形、厳格な試験を行う先進的な施設です。"
+    }
+  },
+  "bank": {
+    "title": "銀行振込情報（B2B・卸売）",
+    "description": "卸売パートナーおよびOEM/ODMのお客様向けです。",
+    "secureInfo": "安全な情報",
+    "beneficiaryName": "受取人名",
+    "bankName": "銀行名",
+    "accountDetails": "口座・SWIFT情報",
+    "accountDetailsIntro": "安全上の理由から、振込に必要な全情報（口座番号とSWIFT）は正式な",
+    "proformaInvoice": "プロフォーマインボイス",
+    "accountDetailsEnding": "でのみご案内します。",
+    "securityNoticeTitle": "セキュリティに関する注意",
+    "securityNoticeBefore": "メール通知によって銀行口座を変更することは",
+    "securityNoticeNever": "決してありません",
+    "securityNoticeAfter": "。銀行口座情報が変更されたというメールを受け取った場合は、お支払いの前に電話またはWhatsAppで至急ご連絡いただき、必ずご確認ください。"
+  },
+  "locationMap": {
+    "title": "所在地",
+    "getDirections": "ルートを検索",
+    "openGoogle": "Google マップで開く",
+    "openApple": "Apple マップで開く",
+    "loadMap": "インタラクティブマップを読み込む",
+    "previewAlt": "地図のプレビュー",
+    "iframeTitle": "Google マップ"
+  }
+}

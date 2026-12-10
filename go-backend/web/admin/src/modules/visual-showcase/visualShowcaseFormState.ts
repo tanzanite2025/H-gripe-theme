@@ -23,15 +23,6 @@ const homeHeroFallbackLabels = [
   ['Carbon prepreg preparation', 'Material preparation is part of the finished wheelset story.', 'Carbon prepreg preparation workshop'],
 ] as const
 
-const homeMainProductCategoriesFallbackLabels = [
-  ['Road wheelsets', 'Fast, balanced wheelsets for everyday road speed.', 'Road wheelset being built and checked for spoke tension'],
-  ['Gravel wheelsets', 'Stable carbon builds for mixed surfaces and long rides.', 'Carbon rim hooked and hookless profile comparison'],
-  ['MTB wheelsets', 'Confident handling with component choices built for the trail.', 'Bicycle hub and spoke type comparison'],
-  ['Carbon rims', 'Start with the rim profile, depth, and finish that suit your build.', 'Finished carbon bicycle rim detail'],
-  ['Hubs and spokes', 'Choose the component foundation behind a complete wheelset.', 'DT Swiss hub for a custom wheel build'],
-  ['Custom builds', 'Need a specific setup? Build the right combination with support.', 'Wheel building tools used during final assembly'],
-] as const
-
 const toInteger = (value: unknown, fallback: number): number => {
   const parsed = Number(value)
   return Number.isFinite(parsed) ? Math.trunc(parsed) : fallback
@@ -57,7 +48,9 @@ const mobilePairIndex = (value: unknown, fallback: number): number => {
 const fallbackForIndex = (
   index: number,
   labels: readonly (readonly [string, string, string])[],
-) => labels[index % labels.length]
+): readonly [string, string, string] => labels.length
+  ? labels[index % labels.length]
+  : ['', '', '']
 
 const hasValidAspectRatio = (
   width: number,
@@ -121,14 +114,23 @@ export const createVisualShowcaseHomeHeroAdministrationItemFormState = (
 export const createVisualShowcaseHomeMainProductCategoryAdministrationItemFormState = (
   index: number,
   source: VisualShowcaseAdministrationItemApiRecord = {},
-): VisualShowcaseAdministrationItemFormState => createVisualShowcaseAdministrationItemFormState(
-  index,
-  source,
-  homeMainProductCategoriesFallbackLabels,
-  'home-main-product-category-item',
-  1600,
-  900,
-)
+): VisualShowcaseAdministrationItemFormState => ({
+  ...createVisualShowcaseAdministrationItemFormState(
+    index,
+    source,
+    [],
+    'home-main-product-category-item',
+    1,
+    1,
+  ),
+  title: text(source.title),
+  caption: text(source.caption),
+  alt_text: text(source.alt_text),
+  target_label: '',
+  storage_key: '',
+  width: 1,
+  height: 1,
+})
 
 const rowsFromApiItems = (
   items: VisualShowcaseAdministrationItemApiRecord[] = [],
@@ -216,7 +218,19 @@ export const visualShowcaseHomeHeroAdministrationSavePayloadFromFormRow = (
 export const visualShowcaseHomeMainProductCategoriesAdministrationSavePayloadFromFormRow = (
   row: VisualShowcaseAdministrationItemFormState,
   index: number,
-): VisualShowcaseAdministrationItemSavePayload => visualShowcaseAdministrationSavePayloadFromFormRow(row, index, 1600, 900)
+): VisualShowcaseAdministrationItemSavePayload => {
+  const imageURL = text(row.image_url)
+  return {
+    ...visualShowcaseAdministrationSavePayloadFromFormRow(row, index, 1, 1),
+    image_url: imageURL,
+    thumbnail_url: imageURL,
+    storage_key: '',
+    target_label: '',
+    is_published: true,
+    width: 1,
+    height: 1,
+  }
+}
 
 const visualShowcaseAdministrationValidationMessage = (
   rows: VisualShowcaseAdministrationItemFormState[],
@@ -250,6 +264,23 @@ const visualShowcaseAdministrationValidationMessage = (
   return ''
 }
 
+const isValidHomeMainProductTargetURL = (value: string): boolean => {
+  try {
+    const target = new URL(text(value), 'https://home-main-products.invalid')
+    const productID = target.searchParams.get('product_id') || ''
+    const queryKeys = Array.from(target.searchParams.keys())
+    return target.origin === 'https://home-main-products.invalid'
+      && target.pathname.startsWith('/shop/')
+      && !target.hash
+      && queryKeys.length === 1
+      && queryKeys[0] === 'product_id'
+      && /^\d+$/.test(productID)
+      && Number(productID) > 0
+  } catch {
+    return false
+  }
+}
+
 export const visualShowcaseHomeHeroAdministrationValidationMessage = (
   rows: VisualShowcaseAdministrationItemFormState[],
 ): string => visualShowcaseAdministrationValidationMessage(
@@ -264,16 +295,19 @@ export const visualShowcaseHomeHeroAdministrationValidationMessage = (
   true,
 )
 
-export const visualShowcaseHomeMainProductCategoriesAdministrationValidationMessage = (
-  rows: VisualShowcaseAdministrationItemFormState[],
-): string => visualShowcaseAdministrationValidationMessage(
-  rows,
-  HOME_MAIN_PRODUCT_CATEGORIES_REQUIRED_ITEM_COUNT,
-  '首页主力产品',
-  16,
-  9,
-  '16:9',
-)
+export const visualShowcaseHomeMainProductCategoryAdministrationItemValidationMessage = (
+  row: VisualShowcaseAdministrationItemFormState,
+  index: number,
+): string => {
+  const label = `第 ${index + 1} 个入口`
+  if (!text(row.image_url)) return `${label} 请通过分类和产品选择器选择有主图的商品`
+  if (!text(row.title)) return `${label} 缺少标题`
+  if (!text(row.alt_text)) return `${label} 缺少 ALT 文本`
+  if (!isValidHomeMainProductTargetURL(row.target_url)) {
+    return `${label} 请通过分类和单个产品选择器选择跳转目标`
+  }
+  return ''
+}
 
 const titleBaseFromUpload = (upload: VisualShowcaseAdministrationImageUploadResponse): string => (
   text(upload.original_filename || upload.filename).replace(/\.[^.]+$/, '') || 'Visual Showcase Image'

@@ -216,7 +216,8 @@ onMounted(() => {
 .test-report-tabs__button {
   max-inline-size: calc(100cqi - 8px);
   flex: none;
-  padding-block: 0.375rem;
+  min-height: 2.2rem;
+  padding-block: 0.25rem;
   padding-inline: clamp(0.75rem, 1.65vw, 1.25rem);
   font-size: 0.9rem;
   font-weight: 600;
@@ -242,7 +243,8 @@ onMounted(() => {
 }
 
 .test-report-tabs__arrow {
-  width: 2.75rem;
+  width: 2.2rem;
+  min-height: 2.2rem;
   flex: none;
   padding: 0;
 }

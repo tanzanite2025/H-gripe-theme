@@ -1,0 +1,20 @@
+{
+  "title": "Guida alla circonferenza degli pneumatici Schwalbe",
+  "intro": "Valori di riferimento della circonferenza degli pneumatici da bicicletta Schwalbe, suddivisi per misura in pollici ed ETRTO. La circonferenza a pneumatico montato varia in base alla larghezza del cerchio, alla pressione e al carico del ciclista. Per impostare con precisione il ciclocomputer, misura la ruota gonfiata.",
+  "circumference": {
+    "title": "Riferimenti della circonferenza degli pneumatici Schwalbe",
+    "intro": "Per impostare con precisione un ciclocomputer è spesso necessario conoscere l’esatta circonferenza dello pneumatico. La circonferenza della ruota varia in base alla larghezza interna del cerchio, alla protezione antiforatura, alla pressione e al carico. I valori seguenti sono approssimativi e non sostituiscono la misurazione dello pneumatico montato.",
+    "test": "Per una configurazione precisa, consigliamo una semplice prova di rotolamento con il ciclista seduto sulla bici: porta la valvola della ruota anteriore in basso, sulla posizione delle ore 6, e fai un segno a terra. Fai avanzare la bici il più diritto possibile finché la valvola torna alle ore 6, quindi misura la distanza tra i due segni.",
+    "caption": "Circonferenza approssimativa delle ruote da bicicletta in millimetri per misura in pollici ed ETRTO",
+    "headers": {
+      "wheelSize": "Misura della ruota",
+      "etrto": "Misura ETRTO",
+      "circumference": "Circonferenza approssimativa della ruota"
+    },
+    "visualTitle": "Tabella di riferimento visiva"
+  },
+  "images": {
+    "circumferenceAlt": "Schema della circonferenza approssimativa degli pneumatici da bicicletta Schwalbe per misura in pollici ed ETRTO",
+    "circumferenceCaption": "Tabella di riferimento delle circonferenze approssimative degli pneumatici"
+  }
+}

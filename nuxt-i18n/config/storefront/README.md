@@ -4,6 +4,8 @@
 
 加载与构建的长期约束见 [Nuxt 用户端加载、延迟激活与生产构建架构](storefront-loading-hydration-and-production-bundler-architecture.md)：包括 Nuxt/Vite/Rollup/Rolldown 分层、实际 builder 版本、SSR 与 CSR 差异、异步 loader 提前下载、FAQ 结构化数据归属及框架升级复验。本文维护缓存策略，历史体积见[构建分析报告](../../../frontend-bundle-tree-shaking-analysis-and-safe-optimization-guide.md)。
 
+全局面包屑布局文档目前是暂停使用的讨论草稿，最终交互尚未确定。用户明确要求开始实施前，请勿阅读或依赖[面包屑布局与移动端滚动维护契约](storefront-breadcrumb-layout-and-mobile-scroll-maintenance-contract.md)。
+
 长期约束：不要把新的页面缓存规则继续堆回 `nuxt.config.ts`。所有用户端公开页面的缓存策略，必须先在这里声明，再由 `route-rules.ts` 转成 Nuxt/Nitro `routeRules`。
 
 ## 商品路由和缓存说明

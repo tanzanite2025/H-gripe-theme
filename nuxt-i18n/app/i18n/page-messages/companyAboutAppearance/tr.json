@@ -1,0 +1,132 @@
+{
+  "title": "Karbon Jant Görünümü ve Özelleştirme",
+  "seo": {
+    "title": "Karbon Jant Kaplamaları ve Dokuma Desenleri: UD, Boyasız, 3K/12K ve Lazer Logolar",
+    "description": "UD kaplamaları, ham/boyasız karbon kaplamaları, 3K/12K dimi ve mermer desenlerini ve mat ve parlak jantları karşılaştırın. Lazer logolarını ve özel teslim sürelerini keşfedin.",
+    "imageAlt": "Karbon fiber jant üzerine lazerle logo kazıma",
+    "breadcrumbHome": "Ana Sayfa",
+    "videoName": "Karbon bisiklet jantına lazerle logo kazıma",
+    "videoDescription": "Lazer ekipmanının karbon bisiklet jantına logo kazıdığını gösteren fabrika görüntüleri. Bu logo gravürüdür; Bir fren yolunun lazerle işlenmesi ayrı sürtünme ve karbon yüzeyi değişimlerine sahiptir."
+  },
+  "intro": "Şu anki odak noktamız UD kaplamalar, boyasız yüzeyler ve lazerle kazınmış logolardır. UD kaplama ve boyasız yüzey arasında seçim yapın, ardından seçtiğiniz kaplama için logo yöntemini onaylayın. Diğer görünümler özel sipariş üzerine mevcuttur ve ek üretim süresi gerektirir.",
+  "primaryAppearance": {
+    "label": "Mevcut odak",
+    "ud": {
+      "name": "UD Kaplama",
+      "description": "Ana jant kaplama seçeneğimiz yüzeye sade bir görünüm kazandırır. 3K karbon kumaş üzerine de uygulanabilmektedir; Temel malzeme ve döşeme için özel jant spesifikasyonlarına bakın."
+    },
+    "paintless": {
+      "name": "Boyasız Yüzey",
+      "description": "İlave bir boyama işlemi gerektirmeden karbon yüzeyini korur. Bu bizim ana yüzey kaplamamızdır."
+    },
+    "laserLogo": {
+      "name": "Lazer Kazınmış Logolar",
+      "description": "Logo ve yazı eklemek için ana yöntemimiz. Logo gravürü, fren rayının lazerle işlenmesinden farklı bir amaca hizmet eder."
+    }
+  },
+  "customizationLeadTime": "Ana seçeneklerimize göre daha uzun üretim süreleri ile diğer karbon desenleri, boyalı yüzeyler ve parlaklık seviyeleri hala özel sipariş üzerine mevcuttur. Sipariş vermeden önce jant modeliniz ve tasarımınız için kullanılabilirliği ve ek süreyi onaylayın.",
+  "images": {
+    "weavePatternsAlt": "UD kaplama ile kelebek, mermer, 3K ve 12K karbon jant desenlerinin görünüm karşılaştırması",
+    "weavePatternsCaption": "Görünüm referansı · UD kaplama ana seçeneğimizdir; diğer görünümler özelleştirme gerektirir",
+    "surfaceFinishesAlt": "Mat, saten, parlak, boyasız ve kristal karbon jant kaplamalarının karşılaştırılması",
+    "surfaceFinishesCaption": "Yüzey referansı · Boyasız ana seçeneğimizdir; diğer yüzey işlemleri için özel teslim sürelerini onaylayın"
+  },
+  "sections": {
+    "primaryAppearance": "Ana Görünüm Seçeneklerimiz",
+    "customAppearance": "Özel Karbon Dokuma Desenleri ve Yüzey Kaplamaları",
+    "weavePatterns": "Karbon Fiber Dokuma Desenleri: 3K, 12K, Fitilli ve Mermer",
+    "glossLevels": "Mat vs Saten vs Parlak Karbon Jantlar",
+    "brakeTracks": "Fren Pisti Isı Direnci ve Yüzey İşlemi",
+    "laserEngraving": "Lazer Kazınmış Logolar"
+  },
+  "rimBrakeOnly": "(Yalnızca Jant Freni)",
+  "weaves": {
+    "butterfly": {
+      "name": "Kelebek",
+      "description": "Yüksek görsel etkiye sahip benzersiz organik desen."
+    },
+    "marble": {
+      "name": "Mermer",
+      "description": "Taş benzeri doku, cesur ve farklı."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Dengeli görünüme sahip klasik dama tahtası."
+    },
+    "threeKTwillVertical": {
+      "name": "3K Dimi (Dikey)",
+      "description": "Dinamik görünüme sahip çapraz dokuma."
+    },
+    "threeKTwillHorizontal": {
+      "name": "3K Dimi (Yatay)",
+      "description": "Modern estetiğe sahip yatay dimi."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Güçlü görsel dokuya sahip kaba dokuma."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K Dimi (Dikey)",
+      "description": "Dikey düzende kalın çapraz örgü."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K Dimi (Yatay)",
+      "description": "Agresif bir tarza sahip yatay dimi."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Mat",
+      "description": "Düşük parlaklıkta bir görünüm. Yüzey işlemini ve özel teslim süresini onaylayın."
+    },
+    "satin": {
+      "name": "Saten",
+      "description": "Dengeli dokuya sahip yumuşak parlaklık."
+    },
+    "glossy": {
+      "name": "parlak",
+      "description": "Birinci sınıf bir görünüme sahip yüksek parlaklık."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Fren Pisti Isı Direnci: 260°C",
+    "resinDescription": "Optimize edilmiş yüksek sıcaklık reçine sistemi kullanıyoruz. Fren hattının bir bütün olarak ısıya dayanıklılık özelliği 260°C'dir.",
+    "recommendedLabel": "Önerilen ilk tercih",
+    "standardTitle": "Optimize Edilmiş Yüzeyli Standart Fren Pisti",
+    "standardDescription": "Bir fren yolu için ilk tercih olarak halihazırda optimize edilmiş yüzeye sahip standart görünümü öneriyoruz. Spesifik yüzey seçilen jant modeline bağlıdır.",
+    "optionalLabel": "İsteğe bağlı özelleştirme · Dengeyi düşünün",
+    "laserTitle": "Lazer İşlemli Fren Pisti",
+    "laserBenefit": "Fren yolu için lazer tedavisi ve diğer yüzey işlemleri mevcuttur. Lazer tedavisi yüzey sürtünmesini artırır.",
+    "laserTradeoff": "Lazer tedavisi aynı zamanda dış karbon fiber katmanını da etkiler. Bu yapılandırmalar test edilmiş olsa da, test edilmesi onları mükemmel bir çözüm yapmaz. Seçim yapmadan önce bu ödünleşimi düşünün."
+  },
+  "laser": {
+    "body": "Lazer gravür, logo ve yazı eklemek için ana yöntemimizdir. Bir UD kaplama veya boyasız bir yüzey seçtikten sonra, özel kaplamanız için logo yerleşimini ve gravür efektini onaylayın. Geleneksel çıkartmalar, boyalı grafikler ve diğer seçenekler, ek üretim süresiyle birlikte özel siparişle mevcuttur.",
+    "bullets": {
+      "0": "Ayrı bir çıkartma uygulamadan jant yüzeyinde logo oluşturur.",
+      "1": "Sipariş vermeden önce resmi, yerleşimi ve istenen görünümü onaylayın.",
+      "2": "Diğer logo yöntemleri özel siparişle kullanılabilir; Ek üretim süresini ayrıca onaylayın."
+    },
+    "guideNote": "Bu videoda logo gravürü gösterilmektedir. Lazerle işlenmiş fren paletlerinin sürtünme avantajı ve karbon yüzey değişimi için yukarıdaki fren yolu bölümüne bakın.",
+    "videoAlt": "Karbon jant logosu lazer kazıma işlemi videosu",
+    "watchVideo": "Logo Kazıma Videosunu İzle"
+  },
+  "selectionAdvice": {
+    "footer": "OEM, ekip veya markalama siparişleri için jant modelini, logo resmini, görünüm gereksinimlerini ve teslim süresini onaylamak için bizimle iletişime geçin."
+  },
+  "relatedResources": {
+    "title": "İlgili Kılavuzlar ve Özel Siparişler",
+    "buyingGuide": {
+      "title": "Tekerlek Seti Görünümü ve Logo Kılavuzu",
+      "description": "Tekerlek seti görünümlerini ve logolarını seçme hakkında daha fazla bilgi edinin."
+    },
+    "oemCustomization": {
+      "title": "OEM / ODM Özelleştirme",
+      "description": "Ekip ve marka siparişleri için mevcut hizmetleri keşfedin."
+    },
+    "customizationContact": {
+      "title": "Tasarımınızı ve Teslimat Sürenizi Onaylayın",
+      "description": "Jant modelini, logo resmini, kaplamayı ve üretim süresini onaylamak için bizimle iletişime geçin."
+    }
+  },
+  "closeVideo": "Videoyu kapat"
+}

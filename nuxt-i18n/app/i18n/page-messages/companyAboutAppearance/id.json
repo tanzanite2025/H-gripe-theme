@@ -1,0 +1,132 @@
+{
+  "title": "Penampilan & Kustomisasi Pelek Karbon",
+  "seo": {
+    "title": "Pelapisan Pelek Karbon & Pola Tenun: Logo UD, Tanpa Cat, 3K/12K & Laser",
+    "description": "Bandingkan pelapis UD, lapisan akhir karbon mentah/tanpa cat, pola kepar dan marmer 3K/12K, serta pelek matte vs glossy. Jelajahi logo laser dan waktu tunggu khusus.",
+    "imageAlt": "Mengukir logo dengan laser pada pelek serat karbon",
+    "breadcrumbHome": "Rumah",
+    "videoName": "Mengukir logo dengan laser pada pelek sepeda karbon",
+    "videoDescription": "Rekaman pabrik menunjukkan peralatan laser mengukir logo pada pelek sepeda karbon. Ini adalah ukiran logo; perawatan laser pada jalur rem memiliki pertukaran gesekan dan permukaan karbon yang terpisah."
+  },
+  "intro": "Fokus kami saat ini adalah pelapis UD, permukaan tanpa cat, dan logo yang diukir dengan laser. Pilih antara lapisan UD dan permukaan tanpa cat, lalu konfirmasikan metode logo untuk hasil akhir pilihan Anda. Penampilan lain tersedia berdasarkan pesanan khusus dan memerlukan waktu produksi tambahan.",
+  "primaryAppearance": {
+    "label": "Fokus saat ini",
+    "ud": {
+      "name": "Lapisan UD",
+      "description": "Opsi pelapisan pelek utama kami memberikan tampilan sederhana pada permukaan. Ini juga dapat diterapkan pada kain karbon 3K; lihat spesifikasi pelek khusus untuk material dasar dan tata letaknya."
+    },
+    "paintless": {
+      "name": "Permukaan Tanpa Cat",
+      "description": "Mempertahankan permukaan karbon tanpa proses pengecatan tambahan. Ini adalah penyelesaian permukaan utama kami."
+    },
+    "laserLogo": {
+      "name": "Logo yang Diukir dengan Laser",
+      "description": "Metode utama kami untuk menambahkan logo dan tulisan. Pengukiran logo memiliki tujuan yang berbeda dari perawatan laser pada jalur rem."
+    }
+  },
+  "customizationLeadTime": "Pola karbon lainnya, penyelesaian akhir pengecatan, dan tingkat kilap masih tersedia berdasarkan pesanan khusus, dengan waktu produksi lebih lama daripada opsi utama kami. Konfirmasikan ketersediaan dan waktu tambahan untuk model dan desain pelek Anda sebelum memesan.",
+  "images": {
+    "weavePatternsAlt": "Perbandingan penampilan lapisan UD dan pola pelek karbon kupu-kupu, marmer, 3K, dan 12K",
+    "weavePatternsCaption": "Referensi penampilan · Lapisan UD adalah pilihan utama kami; penampilan lain memerlukan penyesuaian",
+    "surfaceFinishesAlt": "Perbandingan lapisan pelek karbon matte, satin, glossy, tanpa cat, dan kristal",
+    "surfaceFinishesCaption": "Referensi permukaan · Paintless adalah pilihan utama kami; konfirmasi waktu tunggu khusus untuk penyelesaian lainnya"
+  },
+  "sections": {
+    "primaryAppearance": "Pilihan Penampilan Utama Kami",
+    "customAppearance": "Pola Tenunan Karbon Khusus & Penyelesaian Permukaan",
+    "weavePatterns": "Pola Tenun Serat Karbon: 3K, 12K, Twill & Marmer",
+    "glossLevels": "Pelek Karbon Matte vs Satin vs Glossy",
+    "brakeTracks": "Ketahanan Panas Jalur Rem dan Perawatan Permukaan",
+    "laserEngraving": "Logo yang Diukir dengan Laser"
+  },
+  "rimBrakeOnly": "(Hanya Rem Pelek)",
+  "weaves": {
+    "butterfly": {
+      "name": "kupu-kupu",
+      "description": "Pola organik unik dengan dampak visual tinggi."
+    },
+    "marble": {
+      "name": "Marmer",
+      "description": "Tekstur seperti batu, berani dan khas."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Kotak-kotak klasik dengan tampilan seimbang."
+    },
+    "threeKTwillVertical": {
+      "name": "Kepar 3K (Vertikal)",
+      "description": "Tenunan diagonal dengan tampilan dinamis."
+    },
+    "threeKTwillHorizontal": {
+      "name": "Kepar 3K (Horizontal)",
+      "description": "Twill horizontal dengan estetika modern."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Tenunan kasar dengan tekstur visual yang kuat."
+    },
+    "twelveKTwillVertical": {
+      "name": "Kepar 12K (Vertikal)",
+      "description": "Tenunan diagonal tebal dalam tata letak vertikal."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "Kepar 12K (Horizontal)",
+      "description": "Twill horizontal dengan gaya agresif."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Matte",
+      "description": "Penampilan yang kurang berkilau. Konfirmasikan perawatan permukaan dan waktu tunggu khusus."
+    },
+    "satin": {
+      "name": "satin",
+      "description": "Kemilau lembut dengan tekstur seimbang."
+    },
+    "glossy": {
+      "name": "Mengkilap",
+      "description": "Kilau tinggi dengan tampilan premium."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Ketahanan Panas Jalur Rem: 260°C",
+    "resinDescription": "Kami menggunakan sistem resin suhu tinggi yang dioptimalkan. Spesifikasi tahan panas untuk track rem secara keseluruhan adalah 260°C.",
+    "recommendedLabel": "Pilihan pertama yang direkomendasikan",
+    "standardTitle": "Track Rem Standar dengan Permukaan yang Dioptimalkan",
+    "standardDescription": "Kami merekomendasikan tampilan standar dengan permukaan yang sudah dioptimalkan sebagai pilihan pertama untuk jalur rem. Permukaan spesifiknya tergantung pada model pelek yang dipilih.",
+    "optionalLabel": "Kustomisasi opsional · Pertimbangkan pengorbanannya",
+    "laserTitle": "Jalur Rem yang Diolah dengan Laser",
+    "laserBenefit": "Perawatan laser dan perawatan permukaan lainnya tersedia untuk jalur rem. Perawatan laser meningkatkan gesekan permukaan.",
+    "laserTradeoff": "Perawatan laser juga mempengaruhi lapisan luar serat karbon. Meskipun konfigurasi ini telah diuji, pengujian tidak menjadikannya solusi sempurna. Pertimbangkan pengorbanan ini sebelum memilih."
+  },
+  "laser": {
+    "body": "Pengukiran laser adalah metode utama kami untuk menambahkan logo dan tulisan. Setelah memilih lapisan UD atau permukaan tanpa cat, konfirmasikan penempatan logo dan efek pengukiran untuk hasil akhir spesifik Anda. Stiker tradisional, gambar grafis, dan opsi lainnya tersedia berdasarkan pesanan khusus dengan waktu produksi tambahan.",
+    "bullets": {
+      "0": "Membuat logo pada permukaan pelek tanpa menerapkan stiker terpisah.",
+      "1": "Konfirmasikan karya seni, penempatan, dan tampilan yang diinginkan sebelum memesan.",
+      "2": "Metode logo lainnya tetap tersedia berdasarkan pesanan khusus; konfirmasi waktu produksi tambahan secara terpisah."
+    },
+    "guideNote": "Video ini menunjukkan ukiran logo. Untuk mengetahui manfaat gesekan dan tradeoff permukaan karbon pada track rem yang diberi perlakuan laser, lihat bagian track rem di atas.",
+    "videoAlt": "Video proses pengukiran laser logo pelek karbon",
+    "watchVideo": "Tonton Video Pengukiran Logo"
+  },
+  "selectionAdvice": {
+    "footer": "Untuk pesanan OEM, tim, atau merek, hubungi kami untuk mengonfirmasi model pelek, karya seni logo, persyaratan penampilan, dan waktu tunggu."
+  },
+  "relatedResources": {
+    "title": "Panduan Terkait dan Pesanan Khusus",
+    "buyingGuide": {
+      "title": "Penampilan Wheelset dan Panduan Logo",
+      "description": "Pelajari lebih lanjut tentang memilih tampilan dan logo wheelset."
+    },
+    "oemCustomization": {
+      "title": "Kustomisasi OEM / ODM",
+      "description": "Jelajahi layanan yang tersedia untuk pesanan tim dan merek."
+    },
+    "customizationContact": {
+      "title": "Konfirmasikan Desain dan Waktu Pimpin Anda",
+      "description": "Hubungi kami untuk mengonfirmasi model pelek, karya seni logo, penyelesaian akhir, dan waktu produksi."
+    }
+  },
+  "closeVideo": "Tutup videonya"
+}

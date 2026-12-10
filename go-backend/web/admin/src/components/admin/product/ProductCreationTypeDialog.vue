@@ -35,7 +35,7 @@ import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 
-export type ProductCreationType = 'standard' | 'spoke' | 'spoke-repair-kit' | 'carbon-rim' | 'bicycle-tire' | 'wheelset' | 'hub'
+export type ProductCreationType = 'standard' | 'spoke' | 'spoke-nipple' | 'spoke-repair-kit' | 'carbon-rim' | 'carbon-spoke' | 'bicycle-tire' | 'wheelset' | 'hub'
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -53,8 +53,10 @@ const emit = defineEmits<{
 const options: Array<{ value: ProductCreationType; title: string; description: string }> = [
   { value: 'bicycle-tire', title: '自行车外胎', description: '按外胎专用规格新建商品；制造商资料缺失的字段可以留空。' },
   { value: 'spoke', title: '自行车辐条', description: '按辐条专用产品规格新建；型号必填，其它技术资料可留空。' },
+  { value: 'spoke-nipple', title: '自行车辐条帽', description: '按辐条帽专用产品规格新建；型号必填，其它制造商资料可留空。' },
   { value: 'wheelset', title: 'WHEELSET 轮组', description: '分别填写前后轮的产品级规格；没有可靠资料的可选字段可以留空。' },
   { value: 'hub', title: '自行车花鼓', description: '同一系列下，每个销售 SKU 独立选择前花鼓、后花鼓或套装，并从共享目录选择轴接口规格。' },
+  { value: 'carbon-spoke', title: '碳纤维辐条', description: '填写辐条型号、长度、两端接口和单支净重，再维护销售 SKU。' },
   { value: 'carbon-rim', title: '碳纤维车圈', description: '单只碟刹车圈：填写截面规格、孔数与涂装，分别维护各销售 SKU 的价格和库存。' },
   {
     value: 'standard',

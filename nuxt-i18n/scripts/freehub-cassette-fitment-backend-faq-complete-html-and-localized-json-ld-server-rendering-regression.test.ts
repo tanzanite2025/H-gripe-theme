@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import { parse, parseFragment, type DefaultTreeAdapterMap } from 'parse5'
 import storefrontLocales from '../app/i18n/locales.manifest.ts'
 
-const freehubFaqStorefrontOrigin = process.env.FREEHUB_CASSETTE_FITMENT_BASE_URL || 'http://127.0.0.1:10240'
-const freehubFaqBackendOrigin = process.env.FREEHUB_CASSETTE_FITMENT_BACKEND_ORIGIN || 'http://127.0.0.1:10241'
+const freehubFaqStorefrontOrigin = process.env.FREEHUB_CASSETTE_FITMENT_BASE_URL || 'http://127.0.0.1:20240'
+const freehubFaqBackendOrigin = process.env.FREEHUB_CASSETTE_FITMENT_BACKEND_ORIGIN || 'http://127.0.0.1:20241'
 const freehubFaqRoutePath = '/tools/freehub-cassette-fitment-engine'
 
 type FreehubFaqRenderedNode = DefaultTreeAdapterMap['node']

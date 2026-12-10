@@ -2,9 +2,9 @@
   <Dialog :open="open" @update:open="requestSpokesProductEditorOpenChange">
     <DialogContent
       size="full"
+      mobile-height="available"
       data-spokes-product-editor-dialog
-      class="!flex h-[94dvh] max-h-[calc(100dvh-1rem)] !w-[95dvw] !max-w-[95dvw] flex-col gap-0 overflow-hidden p-0"
-      style="overflow: hidden;"
+      class="admin-product-editor-dialog flex h-[94dvh] max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 data-[size=full]:w-[95dvw]"
       @open-auto-focus="handleSpokesEditorOpenAutoFocus"
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
@@ -13,24 +13,19 @@
           <DialogDescription>辐条拥有独立的产品级规格和 Product Schema 字段。</DialogDescription>
         </DialogHeader>
 
+        <ProductEditorSectionNavigation :sections="spokesEditorSections" :scroll-container="scrollContainer" />
+
         <div
           ref="scrollContainer"
           class="min-h-0 min-w-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 pt-4 [scrollbar-gutter:stable]"
           @wheel.stop
           @touchmove.stop
         >
-          <ol class="grid gap-1.5 rounded-md border border-dashed bg-muted/20 p-2 text-[14px] text-muted-foreground sm:grid-cols-2 xl:grid-cols-5">
-            <li v-for="step in spokesEditorSteps" :key="step.no" class="flex min-w-0 items-center gap-2 rounded-md bg-background/70 px-2.5 py-1.5">
-              <span class="font-mono text-[14px] font-black text-primary">{{ step.no }}</span>
-              <strong class="min-w-0 truncate text-foreground">{{ step.label }}</strong>
-            </li>
-          </ol>
-
           <div v-if="Object.keys(errors).length" role="alert" class="rounded-md border border-destructive/40 p-3 text-sm text-destructive">
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
 
-          <AdminFormSection id="spokes-basic-information" title="商品资料" description="商品类型固定为单支辐条；产品技术事实与销售配置分开维护。">
+          <AdminFormSection id="spokes-basic-information" tabindex="-1" title="商品资料" description="商品类型固定为单支辐条；产品技术事实与销售配置分开维护。">
             <div class="grid gap-4 md:grid-cols-3">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="例如 SAPIM CX-Ray" @input="emit('clear-error', 'name')" />
@@ -68,6 +63,8 @@
           </AdminFormSection>
 
           <ProductCustomsSection
+            id="spokes-customs-information"
+            tabindex="-1"
             :form="form"
             :errors="errors"
             :customs-classifications="customsClassifications"
@@ -84,12 +81,13 @@
           />
 
           <SpokesDedicatedProductSpecificationFields
+            tabindex="-1"
             :specification="form.spoke_specification"
             :locked="Boolean(form.parent_id)"
             :error="errors.spoke_specification"
           />
 
-          <AdminFormSection id="spokes-sales-variants" title="销售 SKU 与库存" description="此处只维护实际销售编码、价格、库存与履约配置；未添加销售项时商品保持草稿。">
+          <AdminFormSection id="spokes-sales-variants" tabindex="-1" title="销售 SKU 与库存" description="此处只维护实际销售编码、价格、库存与履约配置；未添加销售项时商品保持草稿。">
             <div class="min-w-0 rounded-md border">
               <ProductVariantEditor
                 :variants="form.variants"
@@ -121,6 +119,7 @@
 
           <ProductMediaSection
             id="spokes-media-section"
+            tabindex="-1"
             :media-items="form.media"
             :variants="form.variants"
             :uploading="uploadingMedia"
@@ -160,6 +159,7 @@
 import { nextTick, ref, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
+import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import ProductCustomsSection from '@/components/admin/product/ProductCustomsSection.vue'
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
@@ -182,12 +182,12 @@ interface ProductInformationTemplateRecord { id: number | string; name: string; 
 interface CustomsClassificationRecord { id: number; name: string; hs_code: string; cn_code?: string; verified_at?: string | null; review_due_at?: string | null }
 interface LanguageOption { value: string; label: string }
 
-const spokesEditorSteps = [
-  { no: '01', label: '商品资料' },
-  { no: '02', label: '识别码' },
-  { no: '03', label: '辐条规格' },
-  { no: '04', label: '销售项' },
-  { no: '05', label: '媒体与发布' },
+const spokesEditorSections = [
+  { id: 'spokes-basic-information', label: '商品资料' },
+  { id: 'spokes-customs-information', label: '识别码' },
+  { id: 'spokes-product-specification', label: '辐条规格' },
+  { id: 'spokes-sales-variants', label: '销售项' },
+  { id: 'spokes-media-section', label: '媒体与发布' },
 ]
 
 const props = withDefaults(defineProps<{
@@ -277,14 +277,3 @@ const requestSpokesProductEditorOpenChange = (open: boolean): void => {
   emit('update:open', open)
 }
 </script>
-
-<style scoped>
-:global([data-spokes-product-editor-dialog]) {
-  display: flex !important;
-  overflow: hidden !important;
-}
-
-:global([data-spokes-product-editor-dialog] > form) {
-  min-height: 0;
-}
-</style>

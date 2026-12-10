@@ -14,38 +14,39 @@
         <h2 id="spoke-pcd-step-title" class="spoke-pcd-step__title">
           {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepThreePrompt', '输入花鼓 PCD 与 WL / WR') }}
         </h2>
-        <p class="spoke-pcd-step__subtitle">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepThreeSubtitle', '确认花鼓节圆直径，以及左右法兰到轮组中心线的距离。') }}
-        </p>
       </div>
     </div>
 
     <div class="spoke-pcd-step__input-panel">
-      <div class="spoke-pcd-step__input-copy">
-        <span class="spoke-pcd-step__input-kicker">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.pcdInputKicker', 'STEP 3 INPUT') }}
-        </span>
-        <strong class="spoke-pcd-step__input-label">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.pcdInputLabel', '花鼓 PCD / WL / WR') }}
-        </strong>
-        <p class="spoke-pcd-step__input-help">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.pcdPairHelp', '请分别填写前轮和后轮花鼓的 PCD、WL、WR。') }}
-        </p>
-        <div class="spoke-pcd-step__orientation-note" role="note">
-          <span class="spoke-pcd-step__orientation-icon" aria-hidden="true">↔</span>
-          <div>
-            <strong>
-              {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.flangeOrientationTitle', '左右法兰方向') }}
-            </strong>
-            <p>
-              {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.flangeOrientationNote', '左右方向按骑行者坐在车上、面向前方定义；请与花鼓厂商图纸保持一致。') }}
-            </p>
-          </div>
-        </div>
+      <div
+        class="spoke-pcd-step__wheel-switch"
+        role="group"
+        :aria-label="`${t('resourcesSpokeCalculator.calculator.frontWheel')} / ${t('resourcesSpokeCalculator.calculator.rearWheel')}`"
+      >
+        <button
+          type="button"
+          :aria-controls="'spoke-pcd-front-wheel-card'"
+          :aria-pressed="activeWheelSide === 'front'"
+          @click="activeWheelSide = 'front'"
+        >
+          {{ t('resourcesSpokeCalculator.calculator.frontWheel') }}
+        </button>
+        <button
+          type="button"
+          :aria-controls="'spoke-pcd-rear-wheel-card'"
+          :aria-pressed="activeWheelSide === 'rear'"
+          @click="activeWheelSide = 'rear'"
+        >
+          {{ t('resourcesSpokeCalculator.calculator.rearWheel') }}
+        </button>
       </div>
 
       <div class="spoke-pcd-step__wheel-grid">
-        <fieldset class="spoke-pcd-step__wheel-card">
+        <fieldset
+          id="spoke-pcd-front-wheel-card"
+          class="spoke-pcd-step__wheel-card"
+          :class="{ 'spoke-pcd-step__wheel-card--inactive-mobile': activeWheelSide !== 'front' }"
+        >
           <legend>{{ t('resourcesSpokeCalculator.calculator.frontWheel') }}</legend>
           <p class="spoke-pcd-step__wheel-side-note">
             {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.frontFlangeSideNote', '左法兰 = 碟刹侧 · 右法兰 = 非碟刹侧') }}
@@ -128,7 +129,11 @@
           </div>
         </fieldset>
 
-        <fieldset class="spoke-pcd-step__wheel-card">
+        <fieldset
+          id="spoke-pcd-rear-wheel-card"
+          class="spoke-pcd-step__wheel-card"
+          :class="{ 'spoke-pcd-step__wheel-card--inactive-mobile': activeWheelSide !== 'rear' }"
+        >
           <legend>{{ t('resourcesSpokeCalculator.calculator.rearWheel') }}</legend>
           <p class="spoke-pcd-step__wheel-side-note">
             {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.rearFlangeSideNote', '左法兰 = 非驱动侧（NDS）· 右法兰 = 驱动侧（DS，飞轮/塔基侧）') }}
@@ -213,14 +218,27 @@
       </div>
     </div>
 
-    <!-- Reuse only the existing PCD / WL / WR engineering panel for this step. -->
-    <SpokePhysicsDiagrams class="spoke-pcd-step__reference" />
+    <div class="spoke-pcd-step__reference-copy">
+      <h3 class="spoke-pcd-step__reference-title">
+        {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.flangeOrientationTitle', '左右法兰方向') }}
+      </h3>
+      <p class="spoke-pcd-step__reference-help">
+        {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.pcdPairHelp', '请分别填写前轮和后轮花鼓的 PCD、WL、WR。') }}
+      </p>
+      <div class="spoke-pcd-step__orientation-note" role="note">
+        <span class="spoke-pcd-step__orientation-icon" aria-hidden="true">↔</span>
+        <p>
+          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.flangeOrientationNote', '左右方向按骑行者坐在车上、面向前方定义；请与花鼓厂商图纸保持一致。') }}
+        </p>
+      </div>
+    </div>
 
+    <SpokePhysicsDiagrams class="spoke-pcd-step__reference" />
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from '#imports'
 import type { HubGeometry } from '~/data/spoke-calculator/database'
 import type {
@@ -263,6 +281,7 @@ const emptyGeometry = (): HubGeometry => ({
 
 const frontGeometry = computed(() => props.frontGeometry ?? emptyGeometry())
 const rearGeometry = computed(() => props.rearGeometry ?? emptyGeometry())
+const activeWheelSide = ref<'front' | 'rear'>('front')
 
 type GeometryField = 'leftFlange' | 'rightFlange' | 'leftFlangePcd' | 'rightFlangePcd'
 
@@ -311,7 +330,7 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .spoke-pcd-step__eyebrow {
@@ -337,60 +356,12 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   line-height: 1.35;
 }
 
-.spoke-pcd-step__subtitle {
-  max-width: 70rem;
-  margin: 3px 0 0;
-  color: var(--pcd-step-muted);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
 .spoke-pcd-step__reference {
-  margin: 0 0 14px;
+  margin: 12px 0 14px;
 }
 
 .spoke-pcd-step__input-panel {
-  display: grid;
-  grid-template-columns: minmax(210px, 0.55fr) minmax(0, 1.45fr);
-  gap: 18px;
-  align-items: start;
-  margin-bottom: 24px;
-  padding: 18px 20px;
-  border: 1px solid rgba(5, 150, 105, 0.32);
-  border-left: 5px solid var(--pcd-step-accent);
-  border-radius: 18px;
-  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 54%, #ffffff 100%);
-  box-shadow: 0 10px 24px rgba(5, 150, 105, 0.1);
-}
-
-.spoke-pcd-step__input-copy {
-  min-width: 0;
-}
-
-.spoke-pcd-step__input-kicker {
-  display: block;
-  margin-bottom: 4px;
-  color: #047857;
-  font-family: var(--tz-font-ui);
-  font-size: 14px;
-  font-weight: 900;
-  letter-spacing: 0.08em;
-  line-height: 1.2;
-}
-
-.spoke-pcd-step__input-label {
-  display: block;
-  color: #064e3b;
-  font-size: 15px;
-  font-weight: 800;
-  line-height: 1.35;
-}
-
-.spoke-pcd-step__input-help {
-  margin: 4px 0 0;
-  color: var(--pcd-step-muted);
-  font-size: 14px;
-  line-height: 1.45;
+  margin-bottom: 12px;
 }
 
 .spoke-pcd-step__orientation-note {
@@ -421,16 +392,27 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   font-weight: 900;
 }
 
-.spoke-pcd-step__orientation-note strong {
-  display: block;
-  margin-bottom: 2px;
+.spoke-pcd-step__orientation-note p {
+  margin: 0;
+  color: var(--pcd-step-muted);
+}
+
+.spoke-pcd-step__reference-copy {
+  margin-top: 8px;
+}
+
+.spoke-pcd-step__reference-title {
+  margin: 0;
+  color: #047857;
   font-size: 14px;
   font-weight: 900;
 }
 
-.spoke-pcd-step__orientation-note p {
-  margin: 0;
+.spoke-pcd-step__reference-help {
+  margin: 4px 0 0;
   color: var(--pcd-step-muted);
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 .spoke-pcd-step__wheel-grid {
@@ -438,6 +420,10 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
   min-width: 0;
+}
+
+.spoke-pcd-step__wheel-switch {
+  display: none;
 }
 
 .spoke-pcd-step__wheel-card {
@@ -470,12 +456,14 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
 
 .spoke-pcd-step__fields {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+  align-items: start;
   gap: 10px;
 }
 
 .spoke-pcd-step__field {
   display: grid;
+  grid-column: 1;
   gap: 5px;
   min-width: 0;
   color: #047857;
@@ -519,19 +507,25 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   font-weight: 800;
 }
 
-/* Keep the source component untouched while showing only its PCD/WL/WR panel. */
-.spoke-pcd-step__reference :deep(.physics-collapse-toggle),
+/* Keep the embedded reference focused on its PCD / WL / WR panel. */
 .spoke-pcd-step__reference :deep(.schematic-nav),
 .spoke-pcd-step__reference :deep(.diagram-panel:not(#diagram-pcd)) {
   display: none !important;
 }
 
-.spoke-pcd-step__reference :deep(.physics-collapse-content) {
-  display: block !important;
-}
-
 .spoke-pcd-step__reference :deep(.diagram-panel#diagram-pcd) {
   display: grid !important;
+}
+
+.spoke-pcd-step__wheel-card :deep(.spoke-lacing-page--diagram .svg-viewport) {
+  height: clamp(200px, 26vw, 320px);
+  min-height: clamp(200px, 26vw, 320px);
+}
+
+.spoke-pcd-step__wheel-card :deep(.spoke-lacing-page--diagram .svg-viewport svg) {
+  width: 100%;
+  max-width: min(100%, 320px);
+  max-height: 320px;
 }
 
 @media (max-width: 767px) {
@@ -541,14 +535,57 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   }
 
   .spoke-pcd-step__input-panel {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin-bottom: 18px;
-    padding: 15px;
+    margin-bottom: 10px;
   }
 
   .spoke-pcd-step__wheel-grid {
     grid-template-columns: 1fr;
+  }
+
+  .spoke-pcd-step__fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .spoke-pcd-step__field {
+    grid-column: auto;
+  }
+
+  .spoke-pcd-step__wheel-switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .spoke-pcd-step__wheel-switch button {
+    min-height: 42px;
+    border: 1px solid rgba(5, 150, 105, 0.24);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.8);
+    color: #047857;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .spoke-pcd-step__wheel-switch button[aria-pressed='true'] {
+    border-color: var(--pcd-step-accent);
+    background: var(--pcd-step-accent);
+    color: #ffffff;
+  }
+
+  .spoke-pcd-step__wheel-switch button:focus-visible {
+    outline: 2px solid var(--pcd-step-accent);
+    outline-offset: 2px;
+  }
+
+  .spoke-pcd-step__wheel-card {
+    grid-area: 1 / 1;
+  }
+
+  .spoke-pcd-step__wheel-card--inactive-mobile {
+    visibility: hidden;
+    pointer-events: none;
   }
 }
 </style>

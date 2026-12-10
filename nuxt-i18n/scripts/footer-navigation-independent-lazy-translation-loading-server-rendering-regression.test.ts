@@ -74,7 +74,7 @@ try {
   ])
   const guideItems = flattenFooterNavigationItemsForTranslationVerification(
     menuSections.flatMap(section => section.links),
-  ).filter(item => item.labelKey?.startsWith('guides'))
+  ).filter(item => item.labelKey?.startsWith('nav.guideTabs.'))
   assert.equal(guideItems.length, 7, 'All tire and wheelset guide child links must be exercised')
 
   for (const { code: locale } of storefrontLocales) {
@@ -95,12 +95,13 @@ try {
       loadedNamespaces.push(...Object.keys(messages))
       applicationTranslations.global.mergeLocaleMessage(requestedLocale, messages)
     }
-    assert.equal(applicationTranslations.global.te(guideItems[0]!.labelKey!), false)
+    assert.equal(applicationTranslations.global.te(guideItems[0]!.labelKey!), true)
 
-    // Render the recursive item before any page translations have loaded. This
-    // is also the state seen briefly when an already open menu changes locale.
+    // A pending or unavailable locale lookup should still render the link.
     const fallbackApplication = createSSRApp({
-      render: () => h(footerNavigationItemComponent, { item: guideItems[0] }),
+      render: () => h(footerNavigationItemComponent, {
+        item: { ...guideItems[0], labelKey: 'nav.guideTabs.unavailableLabel' },
+      }),
     })
     fallbackApplication.use(applicationTranslations)
     fallbackApplication.component('NuxtLink', defineComponent({
@@ -111,8 +112,7 @@ try {
     assert.ok(fallbackMarkup.includes(guideItems[0]!.fallback!))
     assert.deepEqual(missingTranslationKeys, [], 'Pending item translations must use the fallback without warnings')
 
-    // A fresh footer on an unrelated page has only global messages. Use the
-    // real lazy JSON loader so no sibling header or page can supply its copy.
+    // A fresh footer only needs the shared navigation dictionary for guide links.
     const application = createSSRApp({
       render: () => h(footerMenusComponent, { menus: menuSections }),
     })
@@ -128,22 +128,15 @@ try {
     application.config.errorHandler = error => { renderErrors.push(error) }
     const markup = await renderToString(application)
     assert.deepEqual(renderErrors, [])
-    assert.deepEqual(loadedNamespaces.sort(), ['guidesTireguides', 'guidesWheelsetBuyers'])
+    assert.deepEqual(loadedNamespaces, [], 'Guide labels must not request guide page message namespaces')
     assert.deepEqual(missingTranslationKeys, [], 'Fresh footer SSR must not produce missing-key warnings')
-    const localizedGuideResources = Object.fromEntries(await Promise.all(
-      ['guidesTireguides', 'guidesWheelsetBuyers'].map(async namespace => [
-        namespace,
-        JSON.parse(await readFile(
-          path.join(frontendDirectory, `app/i18n/page-messages/${namespace}/${locale}.json`), 'utf8',
-        )),
-      ]),
-    ))
+    const localizedNavigationMessages = JSON.parse(await readFile(
+      path.join(frontendDirectory, `app/i18n/messages/${locale}/nav.json`), 'utf8',
+    )) as { guideTabs: Record<string, string> }
     for (const item of guideItems) {
       const translatedLabel = applicationTranslations.global.t(item.labelKey!)
       assert.notEqual(translatedLabel, item.labelKey)
-      const expectedLocalizedLabel = item.labelKey!.split('.').reduce(
-        (resource, segment) => resource?.[segment], localizedGuideResources,
-      )
+      const expectedLocalizedLabel = localizedNavigationMessages.guideTabs[item.labelKey!.slice('nav.guideTabs.'.length)]
       assert.equal(typeof expectedLocalizedLabel, 'string', `${locale}: every guide link needs its own translation`)
       assert.equal(translatedLabel, expectedLocalizedLabel, `${locale}: guide links must use the selected language`)
       const escapedLabel = translatedLabel.replaceAll('&', '&amp;').replaceAll('<', '&lt;')
@@ -152,7 +145,7 @@ try {
       assert.ok(markup.includes(`href="${item.to}"`), 'Translated child links must keep their canonical routes')
     }
   }
-  console.log('Footer independent translation loading passed for all 20 locales: guide links render in the selected language without missing-key events, including unloaded recursive item fallbacks.')
+  console.log('Footer guide links render in all 20 languages from shared navigation messages, with no guide page dictionaries requested.')
 } finally {
   await componentCompilationServer.close()
   delete globalFooterTranslationTestContext.footerTranslationTestContext

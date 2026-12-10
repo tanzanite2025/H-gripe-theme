@@ -1,0 +1,66 @@
+{
+  "title": "Termini di servizio",
+  "pageIntro": "Prima di utilizzare il sito o effettuare un acquisto, leggi questi termini insieme alla Politica di rimborsi e annullamenti e alla Politica di garanzia e assistenza post-vendita.",
+  "sections": {
+    "agreement": {
+      "title": "1. Accettazione dei termini",
+      "body": "Accedendo o utilizzando questo sito, accetti di essere vincolato da questi Termini di servizio e da tutte le leggi e normative applicabili. Se non accetti, non utilizzare il sito."
+    },
+    "license": {
+      "title": "2. Licenza d’uso",
+      "body": "È consentito consultare temporaneamente i materiali di questo sito per uso personale e non commerciale. Questa licenza non consente di modificare, copiare o sottoporre a ingegneria inversa i materiali.",
+      "restrictions": {
+        "0": "Utilizzare i materiali per scopi commerciali",
+        "1": "Rimuovere avvisi di copyright o di proprietà",
+        "2": "Trasferire i materiali a un’altra persona"
+      }
+    },
+    "products": {
+      "title": "3. Prodotti e prezzi",
+      "body": "I prodotti sono soggetti a disponibilità e i prezzi possono cambiare. Possiamo correggere eventuali errori e rifiutare o annullare ordini con prezzi o descrizioni inesatti."
+    },
+    "orders": {
+      "title": "4. Ordini e pagamento",
+      "body": "Gli ordini devono essere pagati per intero prima dell’elaborazione. Accettiamo i principali metodi di pagamento mostrati al checkout. Tutti gli ordini sono soggetti ad accettazione e disponibilità. I prodotti realizzati su ordinazione possono essere acquistati anche in assenza di prodotti finiti in magazzino, poiché la produzione inizia dopo la conferma del pagamento."
+    },
+    "shipping": {
+      "title": "5. Spedizione e consegna",
+      "body": "I tempi di spedizione variano in base alla destinazione e al metodo scelto. Per i prodotti realizzati su ordinazione, i tempi di produzione si aggiungono a quelli di spedizione e la finestra di consegna prevista viene confermata con l’ordine. Le stime di consegna non sono garanzie. Gli ordini con un totale pari o superiore a 750 USD richiedono una firma di persona alla consegna. Il rischio di perdita si trasferisce al momento della consegna al corriere."
+    },
+    "returns": {
+      "title": "6. Resi e rimborsi",
+      "prefix": "Resi, annullamenti, rimborsi, consegne danneggiate o smarrite e cambi sono disciplinati dalla ",
+      "link": "Politica di rimborsi e annullamenti",
+      "suffix": ". Possono inoltre applicarsi le condizioni specifiche indicate nella pagina del prodotto o al checkout. Consulta la politica prima di ordinare: definisce i requisiti, le scadenze, i costi, la responsabilità delle spese di spedizione e i tempi di rimborso."
+    },
+    "warranty": {
+      "title": "7. Garanzia",
+      "prefix": "La copertura della garanzia per i prodotti idonei è descritta nella ",
+      "link": "Politica di garanzia e assistenza post-vendita",
+      "suffix": ". La copertura varia in base al prodotto ed esclude uso improprio, modifiche non autorizzate, incidenti e normale usura, salvo diversa indicazione della politica applicabile."
+    },
+    "liability": {
+      "title": "8. Limitazione di responsabilità",
+      "body": "Nella misura massima consentita dalla legge applicabile, non siamo responsabili per danni indiretti o consequenziali derivanti dall’uso del sito o dei prodotti. Nulla in questi termini limita diritti o rimedi che non possono essere legalmente esclusi. Quando la legge consente una limitazione, la nostra responsabilità totale è limitata all’importo pagato per il prodotto in questione."
+    },
+    "intellectualProperty": {
+      "title": "9. Proprietà intellettuale",
+      "body": "I contenuti del sito appartengono a noi o ai nostri fornitori e sono protetti dalle leggi sul diritto d’autore e sui marchi."
+    },
+    "governingLaw": {
+      "title": "10. Legge applicabile",
+      "body": "Questi termini sono disciplinati dalle leggi applicabili, senza riguardo ai principi sul conflitto di leggi. Le controversie saranno risolte dai tribunali competenti."
+    },
+    "changes": {
+      "title": "11. Modifiche ai termini",
+      "body": "Possiamo modificare questi termini in qualsiasi momento. Continuare a utilizzare il sito dopo una modifica costituisce accettazione dei termini aggiornati."
+    },
+    "contact": {
+      "title": "12. Contatti",
+      "prefix": "Per domande su questi termini, contatta il nostro team di assistenza tramite la ",
+      "link": "pagina dei contatti",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Ultimo aggiornamento: 4 settembre 2026"
+}

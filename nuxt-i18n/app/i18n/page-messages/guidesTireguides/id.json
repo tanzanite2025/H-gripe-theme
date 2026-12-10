@@ -1,0 +1,71 @@
+{
+  "title": "Panduan Ban",
+  "intro": "Tabel referensi untuk ukuran ban dan pelek yang umum.",
+  "feedbackTitle": "Bagikan masukan Anda tentang panduan ban ini",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Tabel keliling ban Schwalbe dan pengaturan komputer sepeda",
+      "description": "Cari perkiraan keliling roda Schwalbe dalam mm berdasarkan ukuran ETRTO atau inci untuk Garmin, Wahoo, dan komputer sepeda lainnya. Untuk kalibrasi yang akurat, ukur jarak tempuh satu putaran roda saat menahan beban.",
+      "imageAlt": "Tabel referensi keliling ban sepeda Schwalbe yang memuat ukuran inci, ukuran ETRTO, dan perkiraan keliling dalam milimeter."
+    },
+    "tireSizeMarkings": {
+      "title": "Konversi ukuran ban sepeda: ETRTO, inci, dan ukuran Prancis",
+      "description": "Pelajari cara membaca ukuran ban sepeda dan membandingkan ukuran ETRTO/ISO, inci, dan Prancis, termasuk 700C, 650B, dan 29 inci. Periksa diameter dudukan bead (BSD) sebelum mencocokkan ban dengan pelek.",
+      "imageAlt": "Tabel ukuran ban sepeda yang membandingkan penandaan ETRTO/ISO, inci, dan Prancis."
+    },
+    "tubeless": {
+      "title": "Pemasangan ban tubeless sepeda: pita pelek, katup, dan sealant",
+      "description": "Pelajari dasar ban tubeless sepeda dan cara memasangnya: siapkan pelek, pasang pita pelek dan katup, pasang ban, tambahkan sealant, lalu pompa. Periksa kecocokan ban dan pelek sebelum mulai.",
+      "imageAlt": "Diagram pemasangan ban tubeless sepeda yang menunjukkan bead ban terpasang pada pelek."
+    },
+    "tirePressure": {
+      "title": "Panduan tekanan ban sepeda: berat pengendara, lebar ban, dan medan",
+      "description": "Pahami pengaruh berat pengendara, lebar ban, medan, dan desain pelek terhadap tekanan ban sepeda. Tinjau demonstrasi tekanan dan area kontak, serta ikuti batas yang ditetapkan produsen ban dan pelek terkait."
+    },
+    "innerTubeCalculator": {
+      "title": "Kalkulator panjang katup dan ekstender ban dalam sepeda",
+      "description": "Hitung panjang katup dan ekstender ban dalam untuk pelek berprofil tinggi berdasarkan kedalaman pelek, cengkeraman kepala pompa, dan ketidakpastian pengukuran. Bandingkan rekomendasi otomatis dengan pemeriksaan kecocokan manual."
+    },
+    "innerTube": {
+      "title": "Panduan ukuran ban dalam dan kalkulator katup sepeda",
+      "description": "Bandingkan katup Presta, Schrader, dan Dunlop, pilih TPU, lateks, atau butil, serta perkirakan panjang katup untuk pelek berprofil tinggi. Dilengkapi panduan ukuran ETRTO.",
+      "imageAlt": "Panduan ban dalam sepeda yang mencakup katup Presta, Schrader, dan Dunlop, bahan ban dalam, serta diagram kedalaman pelek dan panjang katup yang terlihat.",
+      "openGraphLocale": "id_ID"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Penandaan ukuran ban",
+      "description": "Pelajari penandaan ukuran ETRTO, inci, dan Prancis sebelum memeriksa kecocokan ban dengan pelek."
+    },
+    "tireFrameClearance": {
+      "description": "Periksa dimensi ban terhadap ruang bebas pada rangka, garpu, dan chainstay."
+    },
+    "schwalbeCircumference": {
+      "description": "Nilai referensi keliling untuk berbagai ukuran ban sepeda Schwalbe."
+    },
+    "tubeless": {
+      "description": "Satu panduan tentang kompatibilitas tubeless, persiapan, dan pemasangan langkah demi langkah."
+    },
+    "choose": {
+      "label": "Kalkulator lebar ban dan pelek",
+      "description": "Hitung lebar ban atau lebar dalam pelek yang sesuai, lalu periksa rentang kecocokan yang umum."
+    },
+    "pressure": {
+      "label": "Tekanan ban",
+      "description": "Rentang tekanan yang disarankan dan panduan penyesuaiannya."
+    },
+    "pressureCalculator": {
+      "label": "Kalkulator tekanan ban",
+      "description": "Lihat bagaimana tekanan, beban, kecepatan, dan kemiringan mengubah gaya serta perkiraan area kontak."
+    },
+    "innerTube": {
+      "label": "Cara memilih ban dalam",
+      "description": "Panduan ukuran ban dalam, jenis katup, dan cara memilihnya."
+    },
+    "schwalbe": {
+      "label": "Pemilih ban Schwalbe",
+      "description": "Cari katalog ban Schwalbe yang bersumber menurut model dan ukuran."
+    }
+  }
+}

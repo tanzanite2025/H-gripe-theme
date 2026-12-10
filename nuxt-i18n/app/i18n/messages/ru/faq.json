@@ -13,6 +13,7 @@
     "loadingAnswers": "Загрузка ответов",
     "illustrationAlt": "Иллюстрация FAQ",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Открыть исходную страницу",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "Не удалось загрузить ответы. Попробуйте ещё раз.",

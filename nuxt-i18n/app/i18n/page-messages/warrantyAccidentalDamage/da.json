@@ -1,0 +1,37 @@
+{
+  "title": "Skader ved uheld",
+  "sections": {
+    "scope": {
+      "title": "Omfang",
+      "body": "Denne politik dækker ulykker eller skader fra forkert brug, for eksempel hop eller fald, sammenstød eller stenslag."
+    },
+    "productGroup": {
+      "title": "Produktgruppe",
+      "body": "Gælder alle berettigede hjul og fælge. Brug produktfilteret på vores websted til at se, hvilken serie dit hjulsæt tilhører."
+    },
+    "coverage": {
+      "title": "Dækning",
+      "items": {
+        "0": "Erstatning efter styrt er mulig inden for tre år fra købsdatoen.",
+        "1": "Erstatningsprodukter tilbydes med 10 % rabat."
+      }
+    },
+    "conditions": {
+      "title": "Betingelser",
+      "items": {
+        "0": "Standardordningen for erstatning efter styrt kan ikke overdrages og gælder kun for den oprindelige køber.",
+        "1": "Problemer med erstatningsproduktet skal anmeldes inden for 7 dage efter modtagelsen. Ellers betragtes sagen som afsluttet.",
+        "2": "Kunden betaler fragt, told, skatter og relaterede omkostninger."
+      },
+      "note": "Garantien beregnes fra den oprindelige købsdato. Udskiftning af en fælg starter ikke garantiperioden forfra."
+    },
+    "claimProcess": {
+      "title": "Sådan foregår en reklamation",
+      "items": {
+        "0": "Når du indsender en reklamation, kontakter vores kundeservice dig inden for 24 timer for at kontrollere oplysningerne.",
+        "1": "I de fleste tilfælde behøver du ikke at returnere det beskadigede udstyr for at få en erstatning."
+      },
+      "submitClaim": "Indsend en reklamation"
+    }
+  }
+}

@@ -7,14 +7,18 @@
       {{ t('guidesTireguides.intro') }}
     </p>
 
-    <GuideCategoryChildRouteNavigationCards
-      v-if="isGuideCategoryLandingPage"
-      eyebrow="Tire Guides"
-      :heading="t('guidesTireguides.title')"
-      :description="t('guidesTireguides.intro')"
-      open-label="Open guide"
-      :cards="tireGuideNavigationCards"
-    />
+    <template v-if="isGuideCategoryLandingPage">
+      <GuideCategoryChildRouteNavigationCards
+        eyebrow="Tire Guides"
+        :heading="t('guidesTireguides.title')"
+        :description="t('guidesTireguides.intro')"
+        open-label="Open guide"
+        :cards="tireGuideNavigationCards"
+      />
+      <div class="my-8 flex justify-center">
+        <StorefrontPageShareToolbar />
+      </div>
+    </template>
 
     <div v-else class="sizecharts-page">
       <!-- Tire frame clearance -->
@@ -48,6 +52,10 @@
         </div>
       </section>
 
+      <div class="my-8 flex justify-center">
+        <StorefrontPageShareToolbar />
+      </div>
+
       <div class="sizecharts-feedback">
         <UserFeedbackThread
           threadKey="guides-tireguides"
@@ -62,6 +70,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { createError, useI18n, useLocalePath, useRoute } from '#imports'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import TireFrameClearanceGuide from '~/components/tireguides/TireFrameClearanceGuide.vue'
 import SchwalbeTireCircumferenceGuide from '~/components/tireguides/SchwalbeTireCircumferenceGuide.vue'
@@ -75,6 +84,7 @@ import { useTireGuidePageSearchAndSocialMetadata } from '~/composables/seo/useTi
 
 definePageMeta({
   layout: 'products',
+  pageShareToolbarInContent: true,
   footerLabelKey: 'products.nav.tireSizeCharts',
   footerLabelFallback: 'Tire Guides',
 })
@@ -135,13 +145,13 @@ const activePageTitle = computed(() => {
   }
 
   if (activeTab.value === 'tubeless') {
-    return t('guidesTireguides.tabs.tubeless.label')
+    return t('nav.guideTabs.tubeless')
   }
   if (activeTab.value === 'tire-frame-clearance') {
-    return t('guidesTireguides.tabs.tireFrameClearance.label')
+    return t('nav.guideTabs.tireFrameClearance')
   }
   if (activeTab.value === 'schwalbe-tire-circumference') {
-    return t('guidesTireguides.tabs.schwalbeCircumference.label')
+    return t('nav.guideTabs.schwalbeCircumference')
   }
   return t('guidesTireguides.title')
 })

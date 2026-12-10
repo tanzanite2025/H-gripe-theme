@@ -1,0 +1,20 @@
+{
+  "title": "Guide til Schwalbe-dæks omkreds",
+  "intro": "Referenceværdier for omkredsen af Schwalbe-cykeldæk, opdelt efter tomme- og ETRTO-størrelse. Den monterede omkreds varierer med fælgbredde, dæktryk og rytterens belastning. Mål derfor det oppumpede hjul for at indstille cykelcomputeren præcist.",
+  "circumference": {
+    "title": "Referenceværdier for Schwalbe-dæks omkreds",
+    "intro": "En præcis dækstørrelse er ofte nødvendig for at indstille en cykelcomputer korrekt. Hjulets omkreds varierer med fælgens indvendige bredde, punkteringsbeskyttelse, dæktryk og belastning. Værdierne nedenfor er omtrentlige og kan ikke erstatte måling af det monterede dæk.",
+    "test": "Til præcis indstilling anbefaler vi en enkel rulletest med rytteren siddende på cyklen: Placér forhjulets ventil nederst ved klokken 6, markér stedet på jorden, og tril cyklen frem så lige som muligt, indtil ventilen igen står ved klokken 6. Mål afstanden mellem de to mærker.",
+    "caption": "Omtrentlig omkreds af cykeldæk i millimeter efter tomme- og ETRTO-størrelse",
+    "headers": {
+      "wheelSize": "Hjulstørrelse",
+      "etrto": "ETRTO-størrelse",
+      "circumference": "Omtrentlig hjulomkreds"
+    },
+    "visualTitle": "Visuelt referencediagram"
+  },
+  "images": {
+    "circumferenceAlt": "Diagram over Schwalbe-cykeldæks omtrentlige omkreds efter tomme- og ETRTO-størrelse",
+    "circumferenceCaption": "Referencediagram over omtrentlige dækomkredse"
+  }
+}

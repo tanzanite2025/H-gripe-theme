@@ -1,0 +1,89 @@
+{
+  "title": "Pembayaran",
+  "hero": {
+    "eyebrow": "Pembayaran aman",
+    "title": "Bayar dengan metode yang Anda kenal, dengan perlindungan di setiap langkah.",
+    "description": "Kami bekerja sama dengan penyedia pembayaran tepercaya dan memverifikasi hasil pembayaran di server sebelum pesanan dianggap lunas. Data sensitif kartu tetap berada di penyedia pembayaran dan tidak disimpan oleh toko kami.",
+    "https": "Pembayaran terenkripsi dengan HTTPS",
+    "links": {
+      "ourStory": "Kisah Kami",
+      "shipping": "Informasi pengiriman",
+      "testReport": "Laporan pengujian"
+    }
+  },
+  "methods": {
+    "eyebrow": "Metode pembayaran yang didukung",
+    "title": "Pilih metode pembayaran yang ditampilkan saat menyelesaikan pembelian",
+    "description": "Metode pembayaran yang tersedia dapat berbeda menurut pesanan dan wilayah. Halaman pembayaran menampilkan metode yang dapat digunakan untuk pembelian Anda.",
+    "cards": {
+      "creditDebit": {
+        "title": "Kartu kredit dan debit",
+        "body": "Pembayaran dengan Visa, Mastercard, American Express, dan kartu utama lainnya diproses melalui Stripe.",
+        "badge": "Pembayaran kartu melalui Stripe"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Lanjutkan ke halaman pembayaran PayPal, setujui pembayaran di sana, lalu kembali ke situs kami setelah pembayaran dikonfirmasi.",
+        "badge": "Halaman pembayaran yang dikelola PayPal"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Lanjutkan ke Alipay untuk menyelesaikan pembayaran. Kami memverifikasi notifikasi dari penyedia sebelum menandai pesanan sebagai lunas.",
+        "badge": "Notifikasi penyedia terverifikasi"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Pindai kode QR WeChat Pay yang ditampilkan saat pembayaran. Kami mengonfirmasi status pembayaran kepada penyedia sebelum menyelesaikan pesanan.",
+        "badge": "Pembayaran dengan kode QR di WeChat"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Langkah keamanan",
+    "title": "Cara kami melindungi pembayaran Anda",
+    "flow": {
+      "title": "Perlindungan dalam proses pembayaran",
+      "encrypted": {
+        "title": "Koneksi terenkripsi",
+        "body": "Setiap halaman menggunakan HTTPS/TLS agar data terkait pembayaran terenkripsi saat dikirim antara browser Anda dan layanan kami."
+      },
+      "trusted": {
+        "title": "Penyedia pembayaran tepercaya",
+        "body": "Data pembayaran kartu dan dompet digital dimasukkan di Stripe, PayPal, Alipay, atau WeChat Pay. Toko kami tidak menangani data mentah kartu secara langsung."
+      },
+      "server": {
+        "title": "Verifikasi di server",
+        "body": "Sebelum menyelesaikan pembayaran, kami mencocokkan data dari webhook atau pemeriksaan status terverifikasi dari penyedia dengan jumlah dan mata uang pesanan."
+      }
+    },
+    "storage": {
+      "title": "Data yang tidak kami simpan",
+      "body": "Kami tidak menyimpan nomor kartu lengkap, CVV, atau PIN kartu Anda. Kami menerima hasil pembayaran dan nomor referensi penyedia untuk mencocokkan pembayaran dengan pesanan dan membantu Anda.",
+      "verification": {
+        "title": "Verifikasi tambahan mungkin diperlukan",
+        "body": "Bank atau penerbit kartu Anda dapat meminta verifikasi 3D Secure melalui aplikasinya, kode sekali pakai, atau pemeriksaan identitas lainnya. Langkah ini dikendalikan oleh penerbit kartu dan membantu mencegah penggunaan kartu tanpa izin."
+      },
+      "pin": {
+        "title": "Kami tidak akan pernah meminta PIN Anda",
+        "body": "Jangan kirim nomor kartu lengkap, CVV, kata sandi, atau PIN kartu melalui chat atau email. Hubungi tim dukungan jika pesan terkait pembayaran terlihat mencurigakan."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Masalah umum",
+    "title": "Jika terjadi masalah",
+    "declined": {
+      "title": "Pembayaran ditolak",
+      "body": "Periksa informasi penagihan dan dana yang tersedia, lalu coba lagi atau pilih metode lain yang ditampilkan di halaman pembayaran. Bank atau penyedia pembayaran Anda biasanya dapat menjelaskan alasan penolakan tersebut."
+    },
+    "completed": {
+      "title": "Pembayaran berhasil, tetapi halaman belum diperbarui",
+      "body": "Jangan melakukan pembayaran berulang kali. Simpan nomor referensi penyedia atau bukti pembayaran dan hubungi tim dukungan agar kami dapat memverifikasi status pesanan di server."
+    }
+  },
+  "help": {
+    "title": "Perlu bantuan terkait pembayaran?",
+    "body": "Hubungi kami dengan menyertakan nomor pesanan atau nomor referensi penyedia pembayaran. Jangan sertakan nomor kartu lengkap, CVV, kata sandi, atau PIN."
+  },
+  "feedbackTitle": "Bagikan masukan Anda tentang pembayaran dan penagihan"
+}

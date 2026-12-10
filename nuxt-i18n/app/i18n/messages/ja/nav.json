@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "タイヤとフレームのすき間",
+    "schwalbeCircumference": "Schwalbe タイヤの周長",
+    "tubeless": "チューブレスタイヤと取り付け",
+    "overview": "購入ガイドの概要",
+    "safetyInstructions": "安全に関する注意",
+    "sampleAssembly": "ホイール組み立てとカスタム",
+    "appearanceLogo": "外観とロゴ"
+  }
 }

@@ -1,10 +1,20 @@
 <template>
-  <transition name="header-mega">
+  <transition
+    name="header-mega"
+    :duration="section?.id === 'tools' && isMobileViewport ? 280 : 360"
+    appear
+  >
     <div
       v-if="section"
       :id="panelId"
       class="header-mega"
+      :class="{
+        'tz-mobile-dialog-mask': section.id !== 'tools',
+        'header-mega--tools-drawer': section.id === 'tools',
+      }"
+      data-mobile-page-scroll-lock="true"
       role="dialog"
+      :aria-modal="section.id === 'tools' && isMobileViewport ? 'true' : undefined"
       :aria-label="`${sectionLabel} menu`"
       @click.stop
     >
@@ -14,7 +24,25 @@
         @click="closePanel"
       ></div>
 
-      <div class="header-mega__shell">
+      <div
+        class="header-mega__shell"
+        :class="{
+          'tz-mobile-dialog-surface': section.id !== 'tools',
+          'tz-mobile-safe-full-height': section.id !== 'tools',
+        }"
+      >
+        <header class="header-mega__mobile-header">
+          <h2 class="text-base font-semibold">{{ sectionLabel }}</h2>
+          <button
+            type="button"
+            class="tz-global-close-btn"
+            :aria-label="t('common.close', 'Close')"
+            @click="emit('close')"
+          >
+            <Icon name="lucide:x" aria-hidden="true" />
+          </button>
+        </header>
+
         <div class="header-mega__content">
           <div v-if="section.id === 'products'" class="header-mega__products-grid">
             <div v-if="!shopComponents" class="header-mega__shop-loading" :aria-busy="!shopComponentsLoadFailed">
@@ -156,6 +184,7 @@
 
 <script setup lang="ts">
 import { computed, shallowRef, ref, unref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import { preloadHeaderPrimaryNavigationShopComponents } from '~/utils/headerPrimaryNavigationShopComponentPreloading'
 import type {
@@ -174,6 +203,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
+  close: []
   navigate: []
 }>()
 
@@ -199,6 +229,7 @@ const separatedColumnSectionIds = new Set<PrimaryMegaNavSection['id']>([
 
 const { t, te, locales } = useI18n() as any
 const localePath = useLocalePath()
+const isMobileViewport = useMediaQuery('(max-width: 767px)')
 const shopComponents = shallowRef<Awaited<ReturnType<typeof preloadHeaderPrimaryNavigationShopComponents>> | null>(null)
 const shopComponentsLoadFailed = ref(false)
 
@@ -385,7 +416,6 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   --header-mega-edge: var(--tz-text-accent, #059669);
   --header-mega-max-height: min(560px, calc(var(--tz-mobile-safe-viewport-height, 100vh) - var(--site-header-overlay-offset, 92px) - 18px));
 
-  height: auto;
   max-height: var(--header-mega-max-height);
   overflow: hidden;
   clip-path: inset(0 0 0 0);
@@ -404,6 +434,10 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 }
 
 .header-mega__shell::after {
+  display: none;
+}
+
+.header-mega__mobile-header {
   display: none;
 }
 
@@ -1099,7 +1133,6 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     --header-mega-max-height: calc(var(--tz-mobile-safe-viewport-height, 100vh) - var(--site-header-overlay-offset, 7rem) - 18px);
     --header-mega-collapse-reserved-height: calc(54px + env(safe-area-inset-bottom));
 
-    height: auto;
     max-height: var(--header-mega-max-height);
     /* Keep the collapse button outside the menu's scrolling area. */
     padding-bottom: var(--header-mega-collapse-reserved-height);
@@ -1260,6 +1293,125 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 6px;
     row-gap: 2px;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-mega {
+    inset: 0;
+    display: grid;
+    align-items: center;
+  }
+
+  .header-mega__below-panel-backdrop {
+    inset: 0;
+    height: auto;
+  }
+
+  .header-mega__shell {
+    --header-mega-max-height: var(--tz-mobile-dialog-max-height);
+
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+    border-color: var(--tz-border-subtle);
+  }
+
+  .header-mega__mobile-header {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--tz-border-subtle);
+  }
+
+  .header-mega__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overscroll-behavior-y: contain;
+  }
+
+  .header-mega__collapse {
+    display: none;
+  }
+
+  .header-mega--tools-drawer {
+    position: fixed;
+    inset: 0;
+    display: block;
+    transform: none;
+    opacity: 1;
+  }
+
+  .header-mega--tools-drawer.header-mega-enter-active,
+  .header-mega--tools-drawer.header-mega-leave-active {
+    transition: none;
+  }
+
+  .header-mega--tools-drawer.header-mega-enter-from,
+  .header-mega--tools-drawer.header-mega-enter-to,
+  .header-mega--tools-drawer.header-mega-leave-from,
+  .header-mega--tools-drawer.header-mega-leave-to {
+    transform: none;
+    opacity: 1;
+  }
+
+  .header-mega--tools-drawer .header-mega__below-panel-backdrop {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    background: rgba(15, 23, 42, 0.2);
+    backdrop-filter: blur(4px);
+    transition: opacity 160ms ease-out;
+  }
+
+  .header-mega--tools-drawer.header-mega-enter-from .header-mega__below-panel-backdrop,
+  .header-mega--tools-drawer.header-mega-leave-to .header-mega__below-panel-backdrop {
+    opacity: 0;
+  }
+
+  .header-mega--tools-drawer .header-mega__shell {
+    position: absolute;
+    top: var(--tz-safe-area-top, 0px);
+    bottom: auto;
+    left: 0;
+    width: 85vw;
+    max-width: none;
+    height: var(--tz-mobile-safe-viewport-height, 100vh);
+    max-height: var(--tz-mobile-safe-viewport-height, 100vh);
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 0;
+    overflow: hidden;
+    border-radius: 0;
+    transform: translateX(0);
+    transform-origin: left center;
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .header-mega--tools-drawer.header-mega-enter-from .header-mega__shell,
+  .header-mega--tools-drawer.header-mega-leave-to .header-mega__shell {
+    transform: translateX(-100%);
+  }
+
+  .header-mega--tools-drawer .header-mega__mobile-header {
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  .header-mega--tools-drawer .header-mega__content {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
   }
 }
 </style>

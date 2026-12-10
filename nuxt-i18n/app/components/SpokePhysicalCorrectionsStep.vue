@@ -3,9 +3,11 @@
     <SpokeStepNavigation
       :current-step="currentStep"
       :show-previous="true"
+      :previous-label="previousNavigationLabel"
+      :next-label="nextNavigationLabel"
       @select="emit('select-step', $event)"
-      @previous="emit('previous')"
-      @next="emit('next')"
+      @previous="handlePreviousNavigation"
+      @next="handleNextNavigation"
     />
 
     <div class="spoke-physical-corrections-step__intro">
@@ -20,30 +22,107 @@
       </div>
     </div>
 
-    <div class="spoke-physical-corrections-step__sections">
-      <SpokeHoleEngagementStep
-        embedded
-        :front-hole-diameter="props.frontHoleDiameter"
-        :rear-hole-diameter="props.rearHoleDiameter"
-        @update:front-hole-diameter="emit('update:frontHoleDiameter', $event)"
-        @update:rear-hole-diameter="emit('update:rearHoleDiameter', $event)"
-      />
+    <div class="spoke-physical-corrections-step__slide-viewport">
+      <div
+        class="spoke-physical-corrections-step__slide-track"
+        :class="{
+          'spoke-physical-corrections-step__slide-track--interlacing-active': activeCorrectionSlide === 'interlacing',
+          'spoke-physical-corrections-step__slide-track--compensation-active': activeCorrectionSlide === 'compensation',
+        }"
+      >
+        <section
+          id="spoke-physical-corrections-hole-slide"
+          class="spoke-physical-corrections-step__slide"
+          tabindex="-1"
+          :aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.holeInputKicker', '第 4-1 步 · 法兰孔径')"
+          :aria-hidden="activeCorrectionSlide !== 'hole'"
+          :inert="activeCorrectionSlide !== 'hole'"
+        >
+          <SpokeHoleEngagementStep
+            embedded
+            :front-hole-diameter="props.frontHoleDiameter"
+            :rear-hole-diameter="props.rearHoleDiameter"
+            @update:front-hole-diameter="emit('update:frontHoleDiameter', $event)"
+            @update:rear-hole-diameter="emit('update:rearHoleDiameter', $event)"
+          />
+          <button
+            class="spoke-physical-corrections-step__continue-button"
+            type="button"
+            @click="handleNextNavigation"
+          >
+            <span>{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFourHoleContinueButton', '填写完成，继续 4-2：选择是否压条') }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
 
-      <SpokeInterlacingStep
-        embedded
-        :front-interlacing="props.frontInterlacing"
-        :rear-interlacing="props.rearInterlacing"
-        :front-compensation="props.frontCompensation"
-        :rear-compensation="props.rearCompensation"
-        :spoke-elongation-compensation="props.spokeElongationCompensation"
-        :front-crossing="props.frontCrossing"
-        :rear-crossing="props.rearCrossing"
-        @update:front-interlacing="emit('update:frontInterlacing', $event)"
-        @update:rear-interlacing="emit('update:rearInterlacing', $event)"
-        @update:front-compensation="emit('update:frontCompensation', $event)"
-        @update:rear-compensation="emit('update:rearCompensation', $event)"
-        @update:spoke-elongation-compensation="emit('update:spokeElongationCompensation', $event)"
-      />
+        <section
+          id="spoke-physical-corrections-interlacing-slide"
+          class="spoke-physical-corrections-step__slide"
+          tabindex="-1"
+          :aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacingInputKicker', '第 4-2 步 · 选择是否压条')"
+          :aria-hidden="activeCorrectionSlide !== 'interlacing'"
+          :inert="activeCorrectionSlide !== 'interlacing'"
+        >
+          <SpokeInterlacingStep
+            embedded
+            stage="interlacing"
+            :front-interlacing="props.frontInterlacing"
+            :rear-interlacing="props.rearInterlacing"
+            :front-compensation="props.frontCompensation"
+            :rear-compensation="props.rearCompensation"
+            :spoke-elongation-compensation="props.spokeElongationCompensation"
+            :front-crossing="props.frontCrossing"
+            :rear-crossing="props.rearCrossing"
+            @update:front-interlacing="emit('update:frontInterlacing', $event)"
+            @update:rear-interlacing="emit('update:rearInterlacing', $event)"
+            @update:front-compensation="emit('update:frontCompensation', $event)"
+            @update:rear-compensation="emit('update:rearCompensation', $event)"
+            @update:spoke-elongation-compensation="emit('update:spokeElongationCompensation', $event)"
+          />
+          <button
+            class="spoke-physical-corrections-step__continue-button"
+            type="button"
+            @click="handleNextNavigation"
+          >
+            <span>{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFourInterlacingContinueButton', '选择完成，继续 4-3：填写补偿') }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+
+        <section
+          id="spoke-physical-corrections-compensation-slide"
+          class="spoke-physical-corrections-step__slide"
+          tabindex="-1"
+          :aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.compensationInputKicker', '第 4-3 步 · 填写补偿')"
+          :aria-hidden="activeCorrectionSlide !== 'compensation'"
+          :inert="activeCorrectionSlide !== 'compensation'"
+        >
+          <SpokeInterlacingStep
+            embedded
+            stage="compensation"
+            :front-interlacing="props.frontInterlacing"
+            :rear-interlacing="props.rearInterlacing"
+            :front-compensation="props.frontCompensation"
+            :rear-compensation="props.rearCompensation"
+            :spoke-elongation-compensation="props.spokeElongationCompensation"
+            :front-crossing="props.frontCrossing"
+            :rear-crossing="props.rearCrossing"
+            @update:front-interlacing="emit('update:frontInterlacing', $event)"
+            @update:rear-interlacing="emit('update:rearInterlacing', $event)"
+            @update:front-compensation="emit('update:frontCompensation', $event)"
+            @update:rear-compensation="emit('update:rearCompensation', $event)"
+            @update:spoke-elongation-compensation="emit('update:spokeElongationCompensation', $event)"
+          />
+          <button
+            class="spoke-physical-corrections-step__continue-button"
+            type="button"
+            @click="handleNextNavigation"
+          >
+            <span>{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFourCompensationFinishButton', '补偿填写完成，继续第 5 步：辐条帽') }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </section>
+      </div>
     </div>
 
     <SpokePhysicsDiagrams class="spoke-physical-corrections-step__reference" />
@@ -51,6 +130,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed, nextTick, ref } from 'vue'
 import { useI18n } from '#imports'
 import SpokeHoleEngagementStep from '~/components/SpokeHoleEngagementStep.vue'
 import SpokeInterlacingStep from '~/components/SpokeInterlacingStep.vue'
@@ -59,7 +139,6 @@ import SpokeStepNavigation from '~/components/SpokeStepNavigation.vue'
 import type { SpokeInterlacing } from '~/types/spokeCalculator'
 
 const { t } = useI18n()
-
 const props = withDefaults(defineProps<{
   currentStep?: number
   frontHoleDiameter?: number | null
@@ -96,6 +175,80 @@ const emit = defineEmits<{
   previous: []
   next: []
 }>()
+
+type PhysicalCorrectionSlide = 'hole' | 'interlacing' | 'compensation'
+
+const activeCorrectionSlide = ref<PhysicalCorrectionSlide>('hole')
+
+const previousNavigationLabel = computed(() => {
+  if (activeCorrectionSlide.value === 'compensation') {
+    return t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFourBackToInterlacing', '返回 4-2：是否压条')
+  }
+
+  if (activeCorrectionSlide.value === 'interlacing') {
+    return t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFourBackToHoleDiameter', '返回 4-1：法兰孔径')
+  }
+
+  return t('resourcesSpokeCalculator.calculator.physicalCorrections.stepPrevious', '上一步')
+})
+
+const nextNavigationLabel = computed(() => {
+  if (activeCorrectionSlide.value === 'hole') {
+    return t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFourContinueToInterlacing', '继续 4-2：选择是否压条')
+  }
+
+  if (activeCorrectionSlide.value === 'interlacing') {
+    return t('resourcesSpokeCalculator.calculator.physicalCorrections.stepFourContinueToCompensation', '继续 4-3：填写压条补偿')
+  }
+
+  return t('resourcesSpokeCalculator.calculator.physicalCorrections.stepNext', '下一步')
+})
+
+const handlePreviousNavigation = () => {
+  if (activeCorrectionSlide.value === 'compensation') {
+    void showInterlacingSlide()
+    return
+  }
+
+  if (activeCorrectionSlide.value === 'interlacing') {
+    void showHoleDiameterSlide()
+    return
+  }
+
+  emit('previous')
+}
+
+const handleNextNavigation = () => {
+  if (activeCorrectionSlide.value === 'hole') {
+    void showInterlacingSlide()
+    return
+  }
+
+  if (activeCorrectionSlide.value === 'interlacing') {
+    void showCompensationSlide()
+    return
+  }
+
+  emit('next')
+}
+
+const showInterlacingSlide = async () => {
+  activeCorrectionSlide.value = 'interlacing'
+  await nextTick()
+  document.getElementById('spoke-physical-corrections-interlacing-slide')?.focus({ preventScroll: true })
+}
+
+const showCompensationSlide = async () => {
+  activeCorrectionSlide.value = 'compensation'
+  await nextTick()
+  document.getElementById('spoke-physical-corrections-compensation-slide')?.focus({ preventScroll: true })
+}
+
+const showHoleDiameterSlide = async () => {
+  activeCorrectionSlide.value = 'hole'
+  await nextTick()
+  document.getElementById('spoke-physical-corrections-hole-slide')?.focus({ preventScroll: true })
+}
 </script>
 
 <style scoped>
@@ -153,9 +306,67 @@ const emit = defineEmits<{
   line-height: 1.5;
 }
 
-.spoke-physical-corrections-step__sections {
-  display: grid;
-  gap: 18px;
+.spoke-physical-corrections-step__slide-viewport {
+  width: 100%;
+  overflow: hidden;
+}
+
+.spoke-physical-corrections-step__slide-track {
+  display: flex;
+  width: 300%;
+  align-items: stretch;
+  gap: 0;
+  transform: translateX(0);
+  transition: transform 320ms cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.spoke-physical-corrections-step__slide {
+  display: flex;
+  flex: 0 0 33.333333%;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 33.333333%;
+  min-width: 0;
+}
+
+.spoke-physical-corrections-step__slide-track--interlacing-active {
+  transform: translateX(-33.333333%);
+}
+
+.spoke-physical-corrections-step__slide-track--compensation-active {
+  transform: translateX(-66.666667%);
+}
+
+.spoke-physical-corrections-step__continue-button {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+  padding: 11px 16px;
+  border: 1px solid #059669;
+  border-radius: 9999px;
+  background: #059669;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.spoke-physical-corrections-step__continue-button:hover {
+  background: #047857;
+  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.16);
+  transform: translateY(-1px);
+}
+
+.spoke-physical-corrections-step__continue-button:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 3px;
 }
 
 .spoke-physical-corrections-step__reference {
@@ -177,6 +388,16 @@ const emit = defineEmits<{
   .spoke-physical-corrections-step {
     padding: 16px;
     border-radius: 20px;
+  }
+
+  .spoke-physical-corrections-step__slide {
+    width: 33.333333%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spoke-physical-corrections-step__slide-track {
+    transition: none;
   }
 }
 </style>

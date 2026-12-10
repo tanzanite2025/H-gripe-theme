@@ -47,11 +47,11 @@
             <Button
               variant="ghost"
               size="icon"
-              class="lg:hidden rounded-full"
+              class="size-12 lg:hidden"
               :aria-label="t('layout.openNavigation')"
               @click="mobileSidebarOpen = true"
             >
-              <Menu class="size-4" />
+              <Menu class="size-6" aria-hidden="true" />
             </Button>
 
             <Tooltip>

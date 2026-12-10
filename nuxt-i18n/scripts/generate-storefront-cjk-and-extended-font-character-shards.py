@@ -23,8 +23,15 @@ SOURCE_FONT_PATH = PROJECT_ROOT / "scripts/font-source-assets/MapleUI-Original-C
 PUBLIC_FONT_DIRECTORY = PROJECT_ROOT / "public/fonts"
 LATIN_FONT_PATH = PUBLIC_FONT_DIRECTORY / "MapleUI-Latin.00af3fec5b34.woff2"
 MANIFEST_PATH = PROJECT_ROOT / "config/storefront/storefront-cjk-and-extended-font-character-shards.manifest.json"
+FIRST_VIEWPORT_FONT_PRELOAD_PATHS = PROJECT_ROOT / "config/storefront/generated-storefront-first-viewport-cjk-font-preload-paths.json"
+FIRST_VIEWPORT_FONT_GROUPS_BY_LOCALE = {
+    "zh_cn": [("Han-Ideographs", 1), ("Han-Ideographs", 2), ("Kana-And-CJK-Punctuation", 1)],
+    "ja": [("Han-Ideographs", 1), ("Kana-And-CJK-Punctuation", 1)],
+    "ko": [("Korean-Hangul", 1)],
+    "ru": [("Greek-And-Cyrillic", 1)],
+}
 PRIMARY_INTERFACE_NAMESPACES = {
-    "header", "common", "dockMenu", "cookieConsent", "home", "footer",
+    "header", "common", "dockMenu", "home", "footer",
     "nav", "menu", "shopCategoryMenu", "productCategoryNavigationCards",
     "storefrontDataNotice", "faq",
 }
@@ -137,11 +144,16 @@ def generate_storefront_font_character_shards():
     latin_code_points = set(latin_font.getBestCmap())
     original_code_points = source_code_points - latin_code_points
     primary_frequency = Counter()
-    for source_path in sorted((PROJECT_ROOT / "app/i18n/messages").glob("*/*.json")):
+    primary_message_paths = [
+        source_path
+        for source_path in (PROJECT_ROOT / "app/i18n/messages").glob("*/*.json")
+        if source_path.stem in PRIMARY_INTERFACE_NAMESPACES
+    ]
+    for namespace in PRIMARY_INTERFACE_NAMESPACES:
+        primary_message_paths.extend((PROJECT_ROOT / "app/i18n/page-messages" / namespace).glob("*.json"))
+    for source_path in sorted(primary_message_paths):
         for message in collect_message_strings(json.loads(source_path.read_text(encoding="utf-8"))):
-            characters = [ord(character) for character in message if ord(character) in original_code_points]
-            if source_path.stem in PRIMARY_INTERFACE_NAMESPACES:
-                primary_frequency.update(characters)
+            primary_frequency.update(ord(character) for character in message if ord(character) in original_code_points)
 
     character_groups = {}
     for code_point in sorted(original_code_points):
@@ -193,6 +205,20 @@ def generate_storefront_font_character_shards():
         "shards": shards,
     }
     MANIFEST_PATH.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    common_character_shards_by_script = {}
+    for shard in shards:
+        if shard["role"] == "Common-Storefront-Interface":
+            common_character_shards_by_script.setdefault(shard["script"], []).append(shard["filename"])
+    preload_paths_by_locale = {
+        locale: [
+            f"/fonts/{common_character_shards_by_script[script][group_index - 1]}"
+            for script, group_index in font_groups
+        ]
+        for locale, font_groups in FIRST_VIEWPORT_FONT_GROUPS_BY_LOCALE.items()
+    }
+    FIRST_VIEWPORT_FONT_PRELOAD_PATHS.write_text(
+        json.dumps(preload_paths_by_locale, indent=2) + "\n", encoding="utf-8"
+    )
     font_faces = "\n\n".join(
         "@font-face {\n  font-family: 'MapleUICJK';\n"
         f"  src: url('/fonts/{shard['filename']}') format('woff2');\n"

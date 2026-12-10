@@ -78,6 +78,8 @@ func (h *Handler) ListProducts(c *gin.Context) {
 	locale := publicContext.Locale
 	featured := c.Query("featured") == "true"
 	categorySlug := strings.TrimSpace(c.Query("product_category"))
+	rawProductID, productIDSpecified := c.GetQuery("product_id")
+	parsedProductID := parsePublicProductID(rawProductID)
 	specFilters := parseSpecFilterQuery(c)
 	params := pagination.ParsePagination(c)
 
@@ -91,7 +93,7 @@ func (h *Handler) ListProducts(c *gin.Context) {
 	var products []productdomain.Product
 	var total int64
 	var err error
-	if categorySlug == "" && len(specFilters) == 0 {
+	if categorySlug == "" && !productIDSpecified && len(specFilters) == 0 {
 		products, total, err = h.productService.ListPublic(
 			locale,
 			featured,
@@ -104,13 +106,15 @@ func (h *Handler) ListProducts(c *gin.Context) {
 			featuredFilter = &featured
 		}
 		products, total, err = h.productService.SearchPublic(service.ProductSearchInput{
-			Locale:        locale,
-			Featured:      featuredFilter,
-			CategorySlug:  categorySlug,
-			PriceCurrency: publicContext.DisplayCurrency,
-			SpecFilters:   specFilters,
-			Page:          params.Page,
-			PageSize:      params.PageSize,
+			Locale:             locale,
+			Featured:           featuredFilter,
+			CategorySlug:       categorySlug,
+			ProductID:          parsedProductID,
+			ProductIDSpecified: productIDSpecified,
+			PriceCurrency:      publicContext.DisplayCurrency,
+			SpecFilters:        specFilters,
+			Page:               params.Page,
+			PageSize:           params.PageSize,
 		})
 	}
 	if err != nil {
@@ -454,4 +458,12 @@ func hasMorePublicProductPage(total int64, page, pageSize int) bool {
 		return false
 	}
 	return total > int64(page)*int64(pageSize)
+}
+
+func parsePublicProductID(value string) uint {
+	id, err := strconv.ParseUint(strings.TrimSpace(value), 10, 32)
+	if err != nil || id == 0 {
+		return 0
+	}
+	return uint(id)
 }

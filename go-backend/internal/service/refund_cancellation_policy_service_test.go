@@ -1,7 +1,11 @@
 package service
 
 import (
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
 	"testing"
+	"time"
 
 	refundcancellationdomain "commerce-platform/internal/domain/refundcancellation"
 	settingdomain "commerce-platform/internal/domain/setting"
@@ -31,6 +35,35 @@ func TestRefundCancellationPolicyServiceFallsBackAndPersistsLocaleContent(t *tes
 	require.Equal(t, "en", defaultResult.Locale)
 	require.NotEmpty(t, defaultResult.Policy.Sections)
 
+	type CachePurgeRequest struct {
+		Method string
+		Token  string
+		Reason string
+	}
+	cachePurgeRequests := make(chan CachePurgeRequest, 1)
+	storefrontCache := httptest.NewServer(http.HandlerFunc(func(response http.ResponseWriter, request *http.Request) {
+		var payload struct {
+			Reason string `json:"reason"`
+		}
+		if err := json.NewDecoder(request.Body).Decode(&payload); err != nil {
+			response.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		cachePurgeRequests <- CachePurgeRequest{
+			Method: request.Method,
+			Token:  request.Header.Get(storefrontHTMLCachePurgeHeader),
+			Reason: payload.Reason,
+		}
+		response.WriteHeader(http.StatusNoContent)
+	}))
+	defer storefrontCache.Close()
+	policyService.SetStorefrontHTMLCacheInvalidator(&StorefrontHTMLCacheInvalidator{
+		purgeURL: storefrontCache.URL,
+		token:    "refund-policy-test-token",
+		client:   storefrontCache.Client(),
+		timeout:  3 * time.Second,
+	})
+
 	policy := refundcancellationdomain.DefaultPolicy()
 	policy.Title = "Politique de retour"
 	policy.Sections = []refundcancellationdomain.Section{{
@@ -45,6 +78,15 @@ func TestRefundCancellationPolicyServiceFallsBackAndPersistsLocaleContent(t *tes
 	}}
 	_, err = policyService.Update("fr-FR", policy)
 	require.NoError(t, err)
+
+	select {
+	case purgeRequest := <-cachePurgeRequests:
+		require.Equal(t, http.MethodPost, purgeRequest.Method)
+		require.Equal(t, "refund-policy-test-token", purgeRequest.Token)
+		require.Equal(t, "refund and cancellation policy updated", purgeRequest.Reason)
+	case <-time.After(3 * time.Second):
+		t.Fatal("saving the refund and cancellation policy must trigger a storefront HTML cache purge")
+	}
 
 	savedResult, err := policyService.GetPublic("fr")
 	require.NoError(t, err)

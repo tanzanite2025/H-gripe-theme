@@ -1,0 +1,64 @@
+{
+  "title": "Guia de instalação de pneus tubeless",
+  "intro": "O sistema tubeless depende da vedação estanque entre o pneu, a jante e a válvula, substituindo a câmara de ar tradicional. O processo inclui três etapas principais: montar o pneu, adicionar líquido selante e encher.",
+  "actions": {
+    "viewAccessories": "Ver os acessórios necessários"
+  },
+  "essential": {
+    "title": "Componentes essenciais",
+    "images": {
+      "tirePadAlt": "Fita tubeless para jante de bicicleta",
+      "tirePadLabel": "Fita de jante",
+      "sealantAlt": "Líquido selante para ciclismo",
+      "sealantLabel": "Líquido selante",
+      "valveAlt": "Válvula tubeless para bicicleta",
+      "valveLabel": "Válvula tubeless"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Preparação e aplicação da fita de jante",
+      "items": {
+        "0": "Limpe cuidadosamente o leito da jante.",
+        "1": "Aplique a fita tubeless bem esticada, cobrindo os orifícios dos raios.",
+        "2": "Sobreponha a fita cerca de 10 cm na zona do orifício da válvula.",
+        "3": "Faça um pequeno furo para a válvula e aperte a porca apenas à mão."
+      },
+      "images": {
+        "tapingAlt": "Aplicação da fita na jante",
+        "valveHoleAlt": "Preparação do orifício da válvula",
+        "overlapAlt": "Sobreposição da fita"
+      }
+    },
+    "install": {
+      "title": "Instalar o pneu",
+      "body": "Instale o pneu como um pneu convencional de talão. Empurre o talão para o canal central da jante, ou drop center, para facilitar a montagem. Massaje o pneu para garantir que o talão fica bem assentado de forma uniforme.",
+      "proTipTitle": "Dica profissional",
+      "proTip": "Aplique água com sabão ou líquido de montagem no talão para o ajudar a deslizar para a posição.",
+      "images": {
+        "beadAlt": "Instalação do talão do pneu",
+        "seatingAlt": "Assentamento do pneu",
+        "valveCheckAlt": "Verificação da válvula"
+      }
+    },
+    "sealant": {
+      "title": "Adicionar líquido selante",
+      "items": {
+        "0": "Retire o núcleo da válvula.",
+        "1": "Injete cerca de 30-60 ml de líquido selante para estrada através da válvula.",
+        "2": "Volte a instalar o núcleo da válvula."
+      },
+      "images": {
+        "removeCoreAlt": "Retirar o núcleo da válvula",
+        "injectAlt": "Injetar líquido selante",
+        "toolAlt": "Ferramenta para válvula"
+      }
+    },
+    "inflate": {
+      "title": "Encher e agitar",
+      "inflate": "Encha rapidamente. Uma bomba com reservatório ou um insuflador de CO2 pode ajudar os talões a encaixar. Deverá ouvir um estalido nítido.",
+      "shake": "Agite a roda para distribuir o líquido selante uniformemente.",
+      "ready": "Pronto para pedalar!"
+    }
+  }
+}

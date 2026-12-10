@@ -3,6 +3,19 @@
     "loading": "กำลังโหลดเมนู…",
     "loadFailed": "ไม่สามารถโหลดเมนูได้ โปรดลองอีกครั้ง"
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "เมนูหลักบนมือถือ",
+    "previousCategories": "หมวดหมู่ก่อนหน้า",
+    "nextCategories": "หมวดหมู่ถัดไป",
+    "sections": {
+      "products": "ร้านค้า",
+      "technology": "เทคโนโลยี",
+      "resources": "แหล่งข้อมูล",
+      "support": "ช่วยเหลือ",
+      "company": "บริษัท",
+      "guides": "คู่มือ"
+    }
+  },
   "searchHint": {
     "title": "ค้นหาสินค้าและ FAQ",
     "body": "คลิกเพื่อค้นหาสินค้า FAQ และอื่นๆ"
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "ค้นหาสินค้าด้วยชื่อหรือคำค้น",
+      "faqDescription": "ค้นหาคำถามที่พบบ่อยและคำตอบ",
+      "pagesDescription": "ค้นหาหน้าด้วยชื่อ คำค้น หรือ URL",
+      "blogDescription": "เลือกดูบทความและหัวข้อในบล็อก"
     }
   }
 }

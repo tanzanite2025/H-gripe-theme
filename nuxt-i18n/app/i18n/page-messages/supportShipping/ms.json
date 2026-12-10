@@ -1,0 +1,22 @@
+{
+  "title": "Panduan penghantaran",
+  "intro": "Halaman ini menerangkan penghantaran kami secara umum, termasuk tempoh penyediaan pesanan, pilihan penghantaran dan perkara yang perlu diketahui bagi pesanan antarabangsa.",
+  "sections": {
+    "overview": {
+      "title": "Gambaran keseluruhan",
+      "body": "Kami akan menghimpunkan panduan utama untuk penghantaran set roda dan komponen di sini. Kami juga akan menambah contoh terperinci untuk pelbagai wilayah, tempoh penghantaran yang lazim dan pautan kepada panduan yang lebih khusus."
+    },
+    "processing": {
+      "title": "Pemprosesan dan penyediaan pesanan",
+      "body": "Tempoh pemprosesan mungkin berbeza mengikut sama ada set roda tersedia dalam stok atau dipasang mengikut pesanan. Kami akan menerangkan tempoh yang biasanya diperlukan sebelum pesanan diserahkan kepada syarikat penghantaran dan bagaimana perkhidmatan pemasangan roda tersuai mempengaruhi tempoh tersebut."
+    },
+    "international": {
+      "title": "Penghantaran antarabangsa dan kastam",
+      "body": "Bagi penghantaran antarabangsa, pelepasan kastam dan duti import tempatan boleh mempengaruhi masa ketibaan. Bahagian ini akan menyenaraikan destinasi lazim, contoh pengendalian duti dan maklumat tentang dokumen yang kami sertakan jika berkenaan."
+    },
+    "comingSoon": {
+      "title": "Maklumat lanjut akan menyusul",
+      "body": "Jika anda memerlukan maklumat penghantaran yang khusus sekarang, hubungi pasukan khidmat pelanggan kami dan nyatakan negara anda serta produk yang diminati. Kami boleh berkongsi maklumat terkini sementara halaman ini dilengkapkan."
+    }
+  }
+}

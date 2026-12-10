@@ -13,6 +13,7 @@
     "loadingAnswers": "답변 불러오는 중",
     "illustrationAlt": "FAQ 이미지",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "원본 페이지 보기",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "답변을 불러올 수 없습니다. 다시 시도해 주세요.",

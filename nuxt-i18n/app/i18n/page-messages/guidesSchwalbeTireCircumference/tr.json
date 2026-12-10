@@ -1,0 +1,20 @@
+{
+  "title": "Schwalbe lastik çevresi rehberi",
+  "intro": "Schwalbe bisiklet lastiklerinin çevre referans değerleri inç ve ETRTO ölçülerine göre düzenlenmiştir. Lastik takıldıktan sonraki çevre; jant genişliğine, lastik basıncına ve sürücü yüküne göre değişir. Bisiklet bilgisayarını doğru ayarlamak için şişirilmiş tekerleği ölçün.",
+  "circumference": {
+    "title": "Schwalbe lastik çevresi referansları",
+    "intro": "Bisiklet bilgisayarını hassas biçimde ayarlamak için çoğu zaman lastiğin tam çevresini bilmek gerekir. Tekerlek çevresi jant iç genişliğine, delinme korumasına, hava basıncına ve yüke göre değişir. Aşağıdaki değerler yaklaşık değerlerdir ve takılı lastiğin ölçümünün yerini tutmaz.",
+    "test": "Doğru ayar için sürücü bisikletin üzerindeyken basit bir yuvarlanma testi öneriyoruz: Ön tekerleğin supabını en alt noktada, saat 6 konumuna getirin ve zemini işaretleyin. Supap yeniden saat 6 konumuna gelene kadar bisikleti mümkün olduğunca düz ilerletin, ardından iki işaret arasındaki mesafeyi ölçün.",
+    "caption": "İnç ve ETRTO ölçülerine göre milimetre cinsinden yaklaşık bisiklet lastiği çevresi",
+    "headers": {
+      "wheelSize": "Tekerlek ölçüsü",
+      "etrto": "ETRTO ölçüsü",
+      "circumference": "Yaklaşık tekerlek çevresi"
+    },
+    "visualTitle": "Görsel referans tablosu"
+  },
+  "images": {
+    "circumferenceAlt": "İnç ve ETRTO ölçülerine göre yaklaşık Schwalbe bisiklet lastiği çevresi grafiği",
+    "circumferenceCaption": "Yaklaşık lastik çevreleri için referans grafiği"
+  }
+}

@@ -1,6 +1,6 @@
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent size="xl" class="max-h-[calc(100dvh-1.5rem)]" @open-auto-focus.prevent>
+    <DialogContent size="xl" mobile-height="available" class="max-h-[calc(100dvh-1.5rem)]" @open-auto-focus.prevent>
       <form class="space-y-3" @submit.prevent="emit('submit')">
         <DialogHeader>
           <DialogTitle>{{ mode === 'create' ? '创建图库' : '编辑图库' }}</DialogTitle>

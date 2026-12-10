@@ -161,26 +161,6 @@ func (s *ProductService) validateProductBrand(id *uint, allowDisabled bool) erro
 	return nil
 }
 
-func (s *ProductService) validateProductCategory(id *uint, allowDisabled bool) error {
-	if id == nil || *id == 0 {
-		return nil
-	}
-	if s.productCategoryRepo == nil {
-		return fmt.Errorf("%w: category repository is not configured", ErrProductCategoryInvalid)
-	}
-	category, err := s.productCategoryRepo.FindByID(*id)
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return ErrProductCategoryNotFound
-	}
-	if err != nil {
-		return err
-	}
-	if !category.IsEnabled && !allowDisabled {
-		return fmt.Errorf("%w: category is disabled", ErrProductCategoryInvalid)
-	}
-	return nil
-}
-
 // validateSpokeRepairKitProductCreationType prevents a caller from creating a
 // repair-kit category product through the generic specification-template path.
 // Repair-kit products are owned by the dedicated product editor and their
@@ -305,18 +285,20 @@ var (
 )
 
 type ProductSearchInput struct {
-	Locale        string
-	Status        string
-	Featured      *bool
-	Keyword       string
-	CategorySlug  string
-	BrandSlug     string
-	PriceMin      *int64
-	PriceMax      *int64
-	PriceCurrency string
-	SpecFilters   map[string][]string
-	Page          int
-	PageSize      int
+	Locale             string
+	Status             string
+	Featured           *bool
+	Keyword            string
+	CategorySlug       string
+	ProductID          uint
+	ProductIDSpecified bool
+	BrandSlug          string
+	PriceMin           *int64
+	PriceMax           *int64
+	PriceCurrency      string
+	SpecFilters        map[string][]string
+	Page               int
+	PageSize           int
 	// OffsetPageSize lets lookahead callers fetch PageSize rows while keeping
 	// the page offset based on the nominal user-visible page size.
 	OffsetPageSize int
@@ -697,18 +679,20 @@ func (s *ProductService) ListRecommendationCandidates(input ProductRecommendatio
 func (s *ProductService) SearchPublic(input ProductSearchInput) ([]product.Product, int64, error) {
 	offset, limit := resolveProductSearchPagination(input)
 	query := repository.ProductSearchQuery{
-		Locale:        input.Locale,
-		Status:        "active",
-		Featured:      input.Featured,
-		Keyword:       input.Keyword,
-		CategorySlug:  input.CategorySlug,
-		BrandSlug:     input.BrandSlug,
-		PriceMin:      input.PriceMin,
-		PriceMax:      input.PriceMax,
-		PriceCurrency: input.PriceCurrency,
-		SpecFilters:   input.SpecFilters,
-		Offset:        offset,
-		Limit:         limit,
+		Locale:             input.Locale,
+		Status:             "active",
+		Featured:           input.Featured,
+		Keyword:            input.Keyword,
+		CategorySlug:       input.CategorySlug,
+		ProductID:          input.ProductID,
+		ProductIDSpecified: input.ProductIDSpecified,
+		BrandSlug:          input.BrandSlug,
+		PriceMin:           input.PriceMin,
+		PriceMax:           input.PriceMax,
+		PriceCurrency:      input.PriceCurrency,
+		SpecFilters:        input.SpecFilters,
+		Offset:             offset,
+		Limit:              limit,
 	}
 	products, total, err := s.productRepo.SearchPublic(query)
 	return sanitizeProductSliceHTML(products), total, err
@@ -721,18 +705,20 @@ func (s *ProductService) SearchPublicCompact(input ProductSearchInput) ([]produc
 	offset, limit := resolveProductSearchPagination(input)
 
 	products, err := s.productRepo.SearchPublicCompact(repository.ProductSearchQuery{
-		Locale:        input.Locale,
-		Status:        "active",
-		Featured:      input.Featured,
-		Keyword:       input.Keyword,
-		CategorySlug:  input.CategorySlug,
-		BrandSlug:     input.BrandSlug,
-		PriceMin:      input.PriceMin,
-		PriceMax:      input.PriceMax,
-		PriceCurrency: input.PriceCurrency,
-		SpecFilters:   input.SpecFilters,
-		Offset:        offset,
-		Limit:         limit,
+		Locale:             input.Locale,
+		Status:             "active",
+		Featured:           input.Featured,
+		Keyword:            input.Keyword,
+		CategorySlug:       input.CategorySlug,
+		ProductID:          input.ProductID,
+		ProductIDSpecified: input.ProductIDSpecified,
+		BrandSlug:          input.BrandSlug,
+		PriceMin:           input.PriceMin,
+		PriceMax:           input.PriceMax,
+		PriceCurrency:      input.PriceCurrency,
+		SpecFilters:        input.SpecFilters,
+		Offset:             offset,
+		Limit:              limit,
 	})
 	return sanitizeProductSliceHTML(products), err
 }

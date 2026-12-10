@@ -1,0 +1,66 @@
+{
+  "title": "Contacte-nos",
+  "hero": {
+    "title": "Ligação",
+    "joiner": " ",
+    "highlight": "global",
+    "description": "Da nossa unidade de produção em Xiamen à sede global em Hong Kong, servimos parceiros em todo o mundo com eficiência e precisão."
+  },
+  "serviceEntry": {
+    "eyebrow": "Fale connosco",
+    "title": "Comece uma conversa com a nossa equipa.",
+    "description": "Para obter aconselhamento sobre produtos, informações para revendedores, projetos OEM/ODM ou apoio com encomendas, contacte-nos por e-mail ou através do chat de apoio. As mensagens do chat são tratadas na nossa caixa de entrada habitual de apoio.",
+    "actions": {
+      "email": {
+        "label": "E-mail",
+        "unavailable": "Apoio por e-mail"
+      },
+      "chat": {
+        "label": "Consulta online",
+        "value": "Abrir o chat de apoio"
+      }
+    },
+    "panel": {
+      "status": "Canal de apoio disponível",
+      "title": "Fale com a nossa equipa de apoio",
+      "description": "Utilize o chat de apoio para falar diretamente com a equipa, sem preencher um formulário de contacto separado.",
+      "button": "Abrir o chat de apoio"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Sede global",
+      "region": "Hong Kong",
+      "description": "Polo estratégico para o comércio internacional, a logística e o apoio a clientes em todo o mundo."
+    },
+    "xiamen": {
+      "title": "Unidade de produção e I&D",
+      "region": "Xiamen, China",
+      "description": "Instalações avançadas para laminação de fibra de carbono, moldagem de precisão e testes rigorosos."
+    }
+  },
+  "bank": {
+    "title": "Dados para transferência bancária (B2B/atacado)",
+    "description": "Para parceiros grossistas e clientes OEM/ODM.",
+    "secureInfo": "Informação segura",
+    "beneficiaryName": "Nome do beneficiário",
+    "bankName": "Nome do banco",
+    "accountDetails": "Dados da conta e SWIFT",
+    "accountDetailsIntro": "Por motivos de segurança, os dados completos da transferência (número da conta e SWIFT) serão fornecidos exclusivamente na sua ",
+    "proformaInvoice": "fatura pró-forma oficial",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "AVISO DE SEGURANÇA",
+    "securityNoticeBefore": "Não alteraremos a nossa conta bancária ",
+    "securityNoticeNever": "NUNCA",
+    "securityNoticeAfter": " através de uma notificação por e-mail. Se receber uma mensagem que alegue que os nossos dados bancários foram alterados, contacte-nos imediatamente por telefone ou WhatsApp para confirmar antes de efetuar qualquer pagamento."
+  },
+  "locationMap": {
+    "title": "A nossa localização",
+    "getDirections": "Obter direções",
+    "openGoogle": "Abrir no Google Maps",
+    "openApple": "Abrir no Apple Maps",
+    "loadMap": "Carregar o mapa interativo",
+    "previewAlt": "Pré-visualização do mapa",
+    "iframeTitle": "Mapa Google"
+  }
+}

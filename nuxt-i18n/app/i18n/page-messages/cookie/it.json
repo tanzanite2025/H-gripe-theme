@@ -1,0 +1,53 @@
+{
+  "title": "Informativa sui cookie",
+  "pageIntro": "Questa pagina spiega come utilizziamo cookie e tecnologie simili per migliorare la tua esperienza di navigazione.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Cosa sono i cookie?",
+      "body": "I cookie sono piccoli file di testo che vengono salvati sul tuo dispositivo quando visiti un sito web. Aiutano il sito a ricordare le tue preferenze e a migliorare la tua esperienza di navigazione."
+    },
+    "types": {
+      "title": "Tipi di cookie che utilizziamo",
+      "essential": {
+        "title": "Cookie essenziali",
+        "body": "Questi cookie sono necessari per il corretto funzionamento del sito. Consentono funzioni di base come la navigazione tra le pagine, l’accesso alle aree protette e l’utilizzo del carrello.",
+        "status": "Non possono essere disattivati"
+      },
+      "performance": {
+        "title": "Cookie di prestazione",
+        "body": "Questi cookie raccolgono e comunicano informazioni in forma anonima per aiutarci a capire come i visitatori utilizzano il sito e a migliorarne le prestazioni.",
+        "status": "Possono essere disattivati"
+      },
+      "functional": {
+        "title": "Cookie funzionali",
+        "body": "Questi cookie consentono funzionalità avanzate e la personalizzazione, ad esempio ricordando la lingua o la regione. Possono essere impostati da noi o da fornitori terzi.",
+        "status": "Possono essere disattivati"
+      },
+      "advertising": {
+        "title": "Cookie pubblicitari",
+        "body": "Questi cookie vengono utilizzati per mostrare annunci più pertinenti ai tuoi interessi e per limitare il numero di volte in cui visualizzi lo stesso annuncio.",
+        "status": "Possono essere disattivati"
+      }
+    },
+    "preferences": {
+      "title": "Gestire le preferenze dei cookie",
+      "intro": "Puoi gestire le preferenze dei cookie in qualsiasi momento. La maggior parte dei browser consente di controllarli dalle impostazioni. Puoi:",
+      "options": {
+        "0": "Visualizzare i cookie salvati sul tuo dispositivo",
+        "1": "Eliminare tutti i cookie o solo alcuni",
+        "2": "Bloccare l’installazione dei cookie",
+        "3": "Impostare il browser affinché ti avvisi quando vengono installati dei cookie"
+      },
+      "note": "La disattivazione di alcuni cookie può compromettere il funzionamento del sito."
+    },
+    "thirdParty": {
+      "title": "Cookie di terze parti",
+      "body": "Alcuni cookie presenti sul nostro sito sono impostati da servizi di terze parti, inclusi fornitori di analisi e gestori dei pagamenti. Questi soggetti hanno proprie informative sulla privacy, che ti invitiamo a consultare."
+    },
+    "updates": {
+      "title": "Aggiornamenti di questa informativa",
+      "body": "Potremmo aggiornare questa Informativa sui cookie per riflettere modifiche alle nostre pratiche o per altri motivi operativi, legali o normativi. Consulta periodicamente questa pagina per restare informato sul nostro uso dei cookie."
+    }
+  },
+  "lastUpdated": "Ultimo aggiornamento: dicembre 2024"
+}

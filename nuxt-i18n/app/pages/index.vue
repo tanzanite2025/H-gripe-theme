@@ -13,8 +13,10 @@
     <HomeDeferredSection
       min-height="38rem"
       module-id="components/home/HomeMainProductCategories.vue"
+      section-anchor-id="home-main-product-categories"
       :loader="loadHomeMainProductCategories"
       :root-margin="sectionMountRootMargin"
+      paginate-cards
     />
 
     <HomeDeferredSection
@@ -54,6 +56,10 @@
       :root-margin="sectionMountRootMargin"
     />
 
+    <div class="page-content-shell my-8">
+      <StorefrontPageShareToolbar />
+    </div>
+
     <!-- FAQ Preview Section -->
     <div class="pt-[21px] pb-0">
       <div class="page-content-shell">
@@ -81,8 +87,10 @@
 
 <script setup lang="ts">
 import { onMounted, type Component } from 'vue'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import HomeDeferredSection from '~/components/home/HomeDeferredSection.vue'
 import HomeHero from '~/components/home/HomeHero.vue'
+import { usePageMessages } from '~/composables/usePageMessages'
 import { STOREFRONT_NEAR_FOLD_HYDRATION_OPTIONS } from '~/utils/storefrontLoadingPolicy'
 
 type DeferredHomeSectionLoader = () => Promise<{ default: Component }>
@@ -113,4 +121,7 @@ onMounted(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'auto' })
   })
 })
+
+const { locale } = useI18n()
+await usePageMessages('home').loadPageMessages(locale.value)
 </script>

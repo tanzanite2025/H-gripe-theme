@@ -190,7 +190,7 @@
     <Transition name="quickbuy-mobile-picker">
       <div
         v-if="mobileProductPickerOpen"
-        class="quickbuy-mobile-picker-mask"
+        class="quickbuy-mobile-picker-mask tz-mobile-dialog-mask"
         tabindex="-1"
         @click.self="closeMobileProductPicker"
         @keydown.esc="closeMobileProductPicker"
@@ -201,7 +201,7 @@
           @click="closeMobileProductPicker"
         ></div>
         <section
-          class="quickbuy-mobile-picker-shell"
+          class="quickbuy-mobile-picker-shell tz-mobile-dialog-surface"
           role="dialog"
           aria-modal="true"
           :aria-label="mobilePickerStep.name || t('quickBuy.placeholder.stepTitle', { step: mobilePickerStepIndex })"
@@ -275,6 +275,7 @@ import { useCart } from '~/composables/useCart'
 import { useGlobalProductDetailBottomSheet } from '~/composables/useGlobalProductDetailBottomSheet'
 import { useQuickBuySelectionState } from '~/composables/useQuickBuySelectionState'
 import { useQuickBuySession } from '~/composables/useQuickBuySession'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import QuickBuyCandidateProductSelectionPanel from '~/components/quick-buy/QuickBuyCandidateProductSelectionPanel.vue'
 import QuickBuyLocalizedHelpQuestionMarkDialog from '~/components/quick-buy/QuickBuyLocalizedHelpQuestionMarkDialog.vue'
 import QuickBuySelectedProductsSummaryPanel from '~/components/quick-buy/QuickBuySelectedProductsSummaryPanel.vue'
@@ -582,6 +583,9 @@ const handleClose = () => {
   emit('close')
 }
 
+useVisibleOverlayBackRegistration('quickbuy-modal', () => true, handleClose)
+useVisibleOverlayBackRegistration('quickbuy-mobile-product-picker', () => mobileProductPickerOpen.value, closeMobileProductPicker)
+
 const addSelectedProductsToCart = () => {
   for (const item of selectedProducts.value) {
     addToCart({
@@ -831,42 +835,11 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 767px) {
-  .quickbuy-modal-mask {
-    align-items: stretch;
-    justify-content: stretch;
-    width: 100vw;
-    min-width: 100vw;
-    height: 100vh;
-    min-height: 100vh;
-    box-sizing: border-box;
-  }
-
-  @supports (width: 100dvw) {
-    .quickbuy-modal-mask {
-      width: 100dvw;
-      min-width: 100dvw;
-    }
-  }
-
-  @supports (height: 100svh) {
-    .quickbuy-modal-mask {
-      height: 100svh;
-      min-height: 100svh;
-    }
-  }
-
-  @supports (height: 100dvh) {
-    .quickbuy-modal-mask {
-      height: 100dvh;
-      min-height: 100dvh;
-    }
-  }
-
   .quickbuy-modal-shell {
     width: 100%;
     max-width: 100%;
     height: 100%;
-    max-height: 100%;
+    max-height: var(--tz-mobile-dialog-max-height);
     min-height: 0;
   }
 
@@ -954,7 +927,6 @@ onBeforeUnmount(() => {
     align-items: flex-end;
     justify-content: center;
     box-sizing: border-box;
-    padding-top: 5dvh;
   }
 
   .quickbuy-mobile-picker-backdrop {
@@ -969,14 +941,12 @@ onBeforeUnmount(() => {
     z-index: 1;
     display: flex;
     width: 100%;
-    height: 95dvh;
-    max-height: 95dvh;
+    height: 95%;
+    max-height: var(--tz-mobile-dialog-max-height);
     min-height: 0;
     flex-direction: column;
     overflow: hidden;
     border: 1px solid var(--tz-border-subtle);
-    border-bottom: 0;
-    border-radius: 1rem 1rem 0 0;
     background: var(--quickbuy-shell-surface);
     box-shadow:
       0 -18px 54px rgba(0, 0, 0, 0.58),

@@ -6,6 +6,13 @@ import { createBicycleTireProductFormValuesFromSchwalbeCatalogItem, createEmptyB
 import { createEmptyWheelsetSpecificationForm, createWheelsetSpecificationFormFromProduct, normalizeWheelsetSpecificationForSubmission, validateWheelsetDedicatedProductSubmission } from '@/modules/product/wheelsetDedicatedProductSpecificationFormValuesAndValidation'
 import { createEmptyHubSpecificationForm, createEmptyHubVariantSpecificationForm, createHubSpecificationFormFromProduct, createHubVariantSpecificationFormFromProduct, normalizeHubSpecificationForSubmission, normalizeHubVariantSpecificationForSubmission, validateHubDedicatedProductSubmission } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
 import { createEmptySpokesProductSpecificationForm, createSpokesProductSpecificationFormFromProduct, normalizeSpokesProductSpecificationForSubmission, validateSpokesDedicatedProductSubmission } from '@/modules/product/spokesDedicatedProductSpecificationFormValuesAndValidation'
+import { createEmptySpokeNippleProductSpecificationForm, createSpokeNippleProductSpecificationFormFromProduct, normalizeSpokeNippleProductSpecificationForSubmission, validateSpokeNippleDedicatedProductSubmission } from '@/modules/product/spokeNippleDedicatedProductSpecificationFormValuesAndValidation'
+import {
+  createCarbonSpokeProductSpecificationForm,
+  normalizeCarbonSpokeSpecificationForSubmission,
+  validateCarbonSpokeSpecificationForSubmission,
+} from '@/modules/product/carbonSpokeDedicatedProductSpecificationFormValuesAndValidation'
+import { resolveCarbonSpokesRequiredSystemCategory } from '@/modules/product/carbonSpokesRequiredSystemCategorySelection'
 import { toast } from 'vue-sonner'
 import productApi from '@/api/products'
 import productCategoryApi from '@/api/productCategories'
@@ -13,6 +20,7 @@ import { requireCarbonRimSystemCategory, buildCarbonRimRequiredSystemCategoryDis
 import { requireBicycleTireSystemCategory, buildBicycleTireSystemCategoryDisplayPath } from '@/modules/product/bicycleTireRequiredSystemCategorySelection'
 import { requireWheelsetSystemCategory, buildWheelsetSystemCategoryDisplayPath } from '@/modules/product/wheelsetRequiredSystemCategorySelection'
 import { requireSpokesSystemCategory, buildSpokesSystemCategoryDisplayPath } from '@/modules/product/spokesRequiredSystemCategorySelection'
+import { requireSpokeNipplesSystemCategory, buildSpokeNipplesSystemCategoryDisplayPath } from '@/modules/product/spokeNipplesRequiredSystemCategorySelection'
 import { requireHubSystemCategory, buildHubSystemCategoryDisplayPath } from '@/modules/product/hubRequiredSystemCategorySelection'
 import schwalbeTireCatalogApi, { type SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import { useProductMediaManager } from '@/composables/product/useProductMediaManager'
@@ -88,10 +96,18 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   }
 
   const carbonRimSystemCategoryDisplayPath = ref('')
+  const carbonSpokeSystemCategoryDisplayPath = ref('')
   const bicycleTireSystemCategoryDisplayPath = ref('')
   const wheelsetSystemCategoryDisplayPath = ref('')
   const spokesSystemCategoryDisplayPath = ref('')
+  const spokeNipplesSystemCategoryDisplayPath = ref('')
   const hubSystemCategoryDisplayPath = ref('')
+  const loadRequiredCarbonSpokeSystemCategory = async () => {
+    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
+    const { category, displayPath } = resolveCarbonSpokesRequiredSystemCategory(categories)
+    carbonSpokeSystemCategoryDisplayPath.value = displayPath
+    return category
+  }
   const loadRequiredCarbonRimSystemCategory = async () => {
     const categories = (await productCategoryApi.list({ include_disabled: true })).flat
     const category = requireCarbonRimSystemCategory(categories)
@@ -116,6 +132,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     spokesSystemCategoryDisplayPath.value = buildSpokesSystemCategoryDisplayPath(categories)
     return category
   }
+  const loadRequiredSpokeNipplesSystemCategory = async () => {
+    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
+    const category = requireSpokeNipplesSystemCategory(categories)
+    spokeNipplesSystemCategoryDisplayPath.value = buildSpokeNipplesSystemCategoryDisplayPath(categories)
+    return category
+  }
   const loadRequiredHubSystemCategory = async () => {
     const categories = (await productCategoryApi.list({ include_disabled: true })).flat
     const category = requireHubSystemCategory(categories)
@@ -136,10 +158,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     id: null,
     product_type: '',
     carbon_rim_specification: null,
+    carbon_spoke_specification: null,
     bicycle_tire_specification: null,
     wheelset_specification: null,
     hub_specification: null,
     spoke_specification: null,
+    spoke_nipple_specification: null,
     generic_product_schema: {
       schema_version: 1,
       model: '',
@@ -360,6 +384,10 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     wheelset_specification: productForm.product_type === 'wheelset' ? normalizeWheelsetSpecificationForSubmission(productForm.wheelset_specification) : undefined,
     hub_specification: productForm.product_type === 'hub' ? normalizeHubSpecificationForSubmission(productForm.hub_specification) : undefined,
     spoke_specification: productForm.product_type === 'spoke' ? normalizeSpokesProductSpecificationForSubmission(productForm.spoke_specification) : undefined,
+    spoke_nipple_specification: productForm.product_type === 'spoke_nipple' ? normalizeSpokeNippleProductSpecificationForSubmission(productForm.spoke_nipple_specification) : undefined,
+    carbon_spoke_specification: productForm.product_type === 'carbon_spoke' && !productForm.parent_id && productForm.carbon_spoke_specification
+      ? normalizeCarbonSpokeSpecificationForSubmission(productForm.carbon_spoke_specification)
+      : undefined,
     generic_product_schema: productForm.product_type === '' ? normalizeGenericProductSchemaForSubmission(productForm.generic_product_schema) : undefined,
     id: productForm.id,
     product_category_id: productForm.product_category_id,
@@ -389,11 +417,16 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   const validateForm = (payload: any) => {
     clearFormErrors()
     Object.assign(formErrors, validateProductDeclarationIdentifiers(payload))
+    if (payload.product_type === 'carbon_spoke' && !productForm.parent_id) {
+      const error = validateCarbonSpokeSpecificationForSubmission(payload.carbon_spoke_specification)
+      if (error) formErrors.carbon_spoke_specification = error
+    }
     if (payload.product_type === 'carbon_rim') Object.assign(formErrors, validateCarbonRimDedicatedProductSubmission(payload))
     if (payload.product_type === 'bicycle_tire') Object.assign(formErrors, validateBicycleTireDedicatedProductSubmission(payload))
     if (payload.product_type === 'wheelset') Object.assign(formErrors, validateWheelsetDedicatedProductSubmission(payload))
     if (payload.product_type === 'hub') Object.assign(formErrors, validateHubDedicatedProductSubmission(payload))
     if (payload.product_type === 'spoke') Object.assign(formErrors, validateSpokesDedicatedProductSubmission(payload))
+    if (payload.product_type === 'spoke_nipple') Object.assign(formErrors, validateSpokeNippleDedicatedProductSubmission(payload))
     if (!payload.name) formErrors.name = '请输入商品名称'
     if (!payload.slug) formErrors.slug = '请输入 URL slug'
     if (!payload.locale) formErrors.locale = '请选择语言'
@@ -402,7 +435,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     if (payload.cn_code && !/^\d{8}$/.test(payload.cn_code)) formErrors.cn_code = 'CN Code 必须是 8 位数字'
     if (payload.country_of_origin && !/^[A-Z]{2}$/.test(payload.country_of_origin)) formErrors.country_of_origin = '请输入 2 位国家代码，例如 CN'
     if (payload.customs_description.length > 255) formErrors.customs_description = '英文报关品名不能超过 255 个字符'
-    if (!payload.variants.length && !(payload.product_type === 'spoke' && payload.status === 'inactive')) formErrors.variants = '请至少添加一个 SKU 变体'
+    if (!payload.variants.length && !(['spoke', 'spoke_nipple'].includes(payload.product_type) && payload.status === 'inactive')) formErrors.variants = '请至少添加一个 SKU 变体'
     else if (payload.variants.some((variant: any) => !variant.sku)) formErrors.variants = '每个变体都必须填写 SKU'
     else if (new Set(payload.variants.map((variant: any) => variant.sku.toLowerCase())).size !== payload.variants.length) formErrors.variants = '变体 SKU 不能重复'
     else if (payload.variants.some((variant: any) => Number(variant.price) <= 0)) formErrors.variants = '每个变体价格必须大于 0'
@@ -447,10 +480,12 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       id: null,
       product_type: '',
       carbon_rim_specification: null,
+      carbon_spoke_specification: null,
       bicycle_tire_specification: null,
       wheelset_specification: null,
       hub_specification: null,
       spoke_specification: null,
+      spoke_nipple_specification: null,
       generic_product_schema: createEmptyGenericProductSchema(),
       parent_id: null,
       product_category_id: null,
@@ -503,10 +538,20 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
 
   const showCreateDialog = async (productType = '') => {
     let carbonRimCategoryID: number | null = null
+    let carbonSpokeCategoryID: number | null = null
     let bicycleTireCategoryID: number | null = null
     let wheelsetCategoryID: number | null = null
     let spokesCategoryID: number | null = null
+    let spokeNipplesCategoryID: number | null = null
     let hubCategoryID: number | null = null
+    if (productType === 'carbon_spoke') {
+      try {
+        carbonSpokeCategoryID = (await loadRequiredCarbonSpokeSystemCategory()).id
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : '读取碳纤维辐条系统分类失败，请重试')
+        return
+      }
+    }
     if (productType === 'carbon_rim') {
       try {
         carbonRimCategoryID = (await loadRequiredCarbonRimSystemCategory()).id
@@ -539,6 +584,14 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
         return
       }
     }
+    if (productType === 'spoke_nipple') {
+      try {
+        spokeNipplesCategoryID = (await loadRequiredSpokeNipplesSystemCategory()).id
+      } catch (error) {
+        toast.error(error instanceof Error ? error.message : '读取辐条帽系统分类失败，请重试')
+        return
+      }
+    }
     if (productType === 'hub') {
       try {
         hubCategoryID = (await loadRequiredHubSystemCategory()).id
@@ -550,6 +603,11 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     await fetchPrimaryPricingCurrency()
     dialogMode.value = 'create'
     resetForm()
+    if (productType === 'carbon_spoke') {
+      productForm.product_type = productType
+      productForm.product_category_id = carbonSpokeCategoryID
+      productForm.carbon_spoke_specification = createCarbonSpokeProductSpecificationForm()
+    }
     if (productType === 'carbon_rim') {
       productForm.product_type = productType
       productForm.product_category_id = carbonRimCategoryID
@@ -581,6 +639,13 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       productForm.status = 'inactive'
       productForm.variants = []
     }
+    if (productType === 'spoke_nipple') {
+      productForm.product_type = productType
+      productForm.product_category_id = spokeNipplesCategoryID
+      productForm.spoke_nipple_specification = createEmptySpokeNippleProductSpecificationForm()
+      productForm.status = 'inactive'
+      productForm.variants = []
+    }
     await notifyProductLoaded(null, 'create')
     dialogVisible.value = true
     if (productType === 'bicycle_tire') void fetchSchwalbeTireCatalog()
@@ -592,6 +657,10 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     try {
       await fetchPrimaryPricingCurrency()
       detail = await productApi.get(product.id)
+      if (detail.product_type === 'carbon_spoke') {
+        const category = await loadRequiredCarbonSpokeSystemCategory()
+        if (detail.product_category_id !== category.id) throw new Error('碳纤维辐条商品分类不正确，请检查系统分类配置')
+      }
       if (detail.product_type === 'carbon_rim') {
         const category = await loadRequiredCarbonRimSystemCategory()
         if (detail.product_category_id !== category.id) throw new Error('碳圈商品分类不正确，请先检查数据库迁移')
@@ -608,6 +677,10 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
         const category = await loadRequiredSpokesSystemCategory()
         if (detail.product_category_id !== category.id) throw new Error('辐条商品分类不正确，请先检查系统分类配置')
       }
+      if (detail.product_type === 'spoke_nipple') {
+        const category = await loadRequiredSpokeNipplesSystemCategory()
+        if (detail.product_category_id !== category.id) throw new Error('辐条帽商品分类不正确，请先检查系统分类配置')
+      }
       if (detail.product_type === 'hub') {
         const category = await loadRequiredHubSystemCategory()
         if (detail.product_category_id !== category.id) throw new Error('花鼓商品分类不正确，请先检查系统分类配置')
@@ -623,6 +696,10 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       wheelset_specification: detail.product_type === 'wheelset' ? createWheelsetSpecificationFormFromProduct(detail.wheelset_specification) : null,
       hub_specification: detail.product_type === 'hub' ? createHubSpecificationFormFromProduct(detail.hub_specification) : null,
       spoke_specification: detail.product_type === 'spoke' ? createSpokesProductSpecificationFormFromProduct(detail.spoke_specification) : null,
+      spoke_nipple_specification: detail.product_type === 'spoke_nipple' ? createSpokeNippleProductSpecificationFormFromProduct(detail.spoke_nipple_specification) : null,
+      carbon_spoke_specification: detail.product_type === 'carbon_spoke'
+        ? createCarbonSpokeProductSpecificationForm(detail.carbon_spoke_specification)
+        : null,
       generic_product_schema: detail.product_type === '' ? { ...createEmptyGenericProductSchema(), ...(detail.generic_product_schema || {}) } : null,
       parent_id: detail.parent_id || null,
       id: detail.id,
@@ -662,6 +739,14 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     submitting.value = true
     try {
       const payload = buildProductPayload()
+      if (payload.product_type === 'carbon_spoke') {
+        const category = await loadRequiredCarbonSpokeSystemCategory()
+        if (payload.product_category_id !== category.id) {
+          formErrors.product_category_id = `碳纤维辐条商品必须归入 ${carbonSpokeSystemCategoryDisplayPath.value}`
+          toast.error(formErrors.product_category_id)
+          return
+        }
+      }
       if (payload.product_type === 'carbon_rim') {
         const category = await loadRequiredCarbonRimSystemCategory()
         if (payload.product_category_id !== category.id) {
@@ -690,6 +775,14 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
         const category = await loadRequiredSpokesSystemCategory()
         if (payload.product_category_id !== category.id) {
           formErrors.product_category_id = `辐条商品必须归入 ${spokesSystemCategoryDisplayPath.value}`
+          toast.error(formErrors.product_category_id)
+          return
+        }
+      }
+      if (payload.product_type === 'spoke_nipple') {
+        const category = await loadRequiredSpokeNipplesSystemCategory()
+        if (payload.product_category_id !== category.id) {
+          formErrors.product_category_id = `辐条帽商品必须归入 ${spokeNipplesSystemCategoryDisplayPath.value}`
           toast.error(formErrors.product_category_id)
           return
         }
@@ -737,9 +830,11 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
 
   return {
     carbonRimSystemCategoryDisplayPath,
+    carbonSpokeSystemCategoryDisplayPath,
     bicycleTireSystemCategoryDisplayPath,
     wheelsetSystemCategoryDisplayPath,
     spokesSystemCategoryDisplayPath,
+    spokeNipplesSystemCategoryDisplayPath,
     hubSystemCategoryDisplayPath,
     schwalbeTireCatalogItems,
     schwalbeTireCatalogLoading,

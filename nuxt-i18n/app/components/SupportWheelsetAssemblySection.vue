@@ -175,13 +175,13 @@
       role="dialog"
       aria-modal="true"
     >
-      <div class="support-video-modal__backdrop" @click="showStressReliefVideo = false" />
+      <div class="support-video-modal__backdrop" @click="closeStressReliefVideo" />
       <div class="support-video-modal__content">
         <button
           type="button"
           class="tz-global-close-btn support-video-modal__close"
           :aria-label="t('common.close', 'Close')"
-          @click="showStressReliefVideo = false"
+          @click="closeStressReliefVideo"
         >
           <Icon name="lucide:x" aria-hidden="true" />
         </button>
@@ -200,6 +200,7 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import GuideImage from '~/components/GuideImage.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
@@ -214,6 +215,10 @@ watch(locale, (nextLocale) => {
 })
 
 const showStressReliefVideo = ref(false)
+const closeStressReliefVideo = () => {
+  showStressReliefVideo.value = false
+}
+useVisibleOverlayBackRegistration('wheelset-stress-relief-video', () => showStressReliefVideo.value, closeStressReliefVideo)
 
 const assemblySteps = [
   {

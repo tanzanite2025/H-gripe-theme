@@ -1,0 +1,103 @@
+{
+  "title": "OEM & ODM",
+  "hero": {
+    "title": "Globale OEM & ODM-løsninger",
+    "description": "OEM-fremstilling og ODM-udvikling til cykelmærker, med støtte på tværs af fælg- og hjulsætdesign, formudvikling, prøver, test og produktionsplanlægning."
+  },
+  "navigation": {
+    "ariaLabel": "OEM og ODM side navigation",
+    "allPartnershipOptions": "Alle partnerskabsmuligheder"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM-fremstilling",
+      "description": "Dit mærke, vores produktion. Ved at udnytte vores fuldt automatiserede produktionslinjer sikrer vi, at hver fælg opfylder ISO/UCI-standarder med ensartet kvalitet i masseproduktion.",
+      "features": {
+        "consistency": "Konsistens i masseproduktion",
+        "capacity": "Skalerbar produktionskapacitet",
+        "confidentiality": "Streng fortrolighed"
+      }
+    },
+    "odm": {
+      "title": "ODM udvikling",
+      "description": "Fra koncept til virkelighed yder vi udviklingsstøtte baseret på projektbehov, herunder 3D-modellering, formdesign, layup-planlægning og aerodynamisk analyse.",
+      "features": {
+        "modeling": "3D-modellering og formdesign",
+        "layup": "Brugerdefinerede layup-planer",
+        "aerodynamics": "Aerodynamisk analyse"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Hvorfor samarbejde med os",
+    "drilling": {
+      "title": "Automatiseret boring",
+      "description": "Proprietært maskineri, der understøtter tilpassede hultællinger og vinkler til enhver navgeometri."
+    },
+    "molds": {
+      "title": "Eksklusive forme",
+      "description": "Privat formtilpasning til unik æstetik, branding og aerodynamisk ydeevne."
+    },
+    "quality": {
+      "title": "Streng QC",
+      "description": "100% fuld inspektion på hver fælg. Standarder, der overstiger ISO 4210-kravene."
+    },
+    "layupAndMolding": {
+      "title": "Carbon Layup & Molding",
+      "description": "Vi forbereder kulfiberlag til de forskellige fælgsektioner og former derefter fælgene i forme under varme og tryk."
+    },
+    "inHouseEquipment": {
+      "title": "Udvikling af internt udstyr",
+      "description": "Det meste produktionsudstyr er udviklet internt til fabrikkens fremstillingsprocesser."
+    },
+    "dedicatedResin": {
+      "title": "Dedikeret harpiksudvikling",
+      "description": "Harpiksudvikling til kravene til fremstilling af kulfælge."
+    }
+  },
+  "process": {
+    "title": "Samarbejdsproces",
+    "steps": {
+      "consultation": "Konsultation",
+      "engineering": "Engineering",
+      "prototyping": "Prototyping",
+      "testing": "Afprøvning",
+      "production": "Produktion"
+    },
+    "stepDescriptions": {
+      "consultation": "Tilpas produktmål, målmarked og forventet ordreudvalg.",
+      "engineering": "Gennemgå tegninger, produktreferencer og tekniske krav for at blive enige om projektets omfang.",
+      "prototyping": "Byg repræsentative prøver fra de aftalte design- og fremstillingsspecifikationer.",
+      "testing": "Gennemgå prøven og testresultaterne, og noter derefter eventuelle nødvendige designjusteringer.",
+      "production": "Bekræft den endelige specifikation, ordreomfang og produktionsplan før batchfremstilling."
+    }
+  },
+  "projectPreparation": {
+    "title": "Forbered dig på din første diskussion",
+    "description": "Disse detaljer hjælper os med at forstå projektet og identificere den rigtige OEM- eller ODM-sti.",
+    "items": {
+      "product": {
+        "title": "Produkt og konfiguration",
+        "description": "Produkttype, fælgprofil, hjulsætkonfiguration eller krav til nav."
+      },
+      "designReferences": {
+        "title": "Design referencer",
+        "description": "Eksisterende tegninger, logo- og finishreferencer, prøver eller eksempelprodukter."
+      },
+      "orderScope": {
+        "title": "Udvikling og ordreomfang",
+        "description": "Uanset om du har brug for designsupport, prøver eller produktion, plus en omtrentlig mængde."
+      },
+      "marketRequirements": {
+        "title": "Markedskrav",
+        "description": "Målmarked og eventuelle gældende produktstandarder eller testkrav."
+      }
+    }
+  },
+  "cta": {
+    "title": "Klar til at opbygge dit brand?",
+    "description": "Del dine projektkrav med vores team og diskuter de næste trin for OEM-produktion eller ODM-udvikling.",
+    "button": "Diskuter et OEM/ODM-projekt"
+  },
+  "feedbackTitle": "Del din feedback om vores OEM/ODM-tjenester"
+}

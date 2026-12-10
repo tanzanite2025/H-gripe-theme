@@ -1,0 +1,64 @@
+{
+  "title": "Guide d’installation des pneus tubeless",
+  "intro": "Le système tubeless repose sur l’étanchéité entre le pneu, la jante et la valve, et remplace la chambre à air traditionnelle. L’installation comprend trois étapes principales : monter le pneu, ajouter le liquide préventif et le gonfler.",
+  "actions": {
+    "viewAccessories": "Voir les accessoires nécessaires"
+  },
+  "essential": {
+    "title": "Composants indispensables",
+    "images": {
+      "tirePadAlt": "Fond de jante tubeless pour vélo",
+      "tirePadLabel": "Fond de jante",
+      "sealantAlt": "Liquide préventif pour vélo",
+      "sealantLabel": "Liquide préventif",
+      "valveAlt": "Valve tubeless pour vélo",
+      "valveLabel": "Valve tubeless"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Préparation et pose du fond de jante",
+      "items": {
+        "0": "Nettoyez soigneusement le fond de la jante.",
+        "1": "Posez le fond de jante tubeless bien tendu, en couvrant les trous de rayons.",
+        "2": "Faites chevaucher le fond de jante d’environ 10 cm au niveau du trou de valve.",
+        "3": "Percez un petit trou pour la valve et serrez l’écrou uniquement à la main."
+      },
+      "images": {
+        "tapingAlt": "Pose du fond de jante",
+        "valveHoleAlt": "Préparation du trou de valve",
+        "overlapAlt": "Chevauchement du fond de jante"
+      }
+    },
+    "install": {
+      "title": "Monter le pneu",
+      "body": "Montez le pneu comme un pneu à tringle classique. Enfoncez la tringle dans le canal central de la jante, ou drop center, pour faciliter le montage. Massez le pneu pour vérifier que la tringle est bien positionnée partout.",
+      "proTipTitle": "Conseil de pro",
+      "proTip": "Appliquez de l’eau savonneuse ou du liquide de montage sur la tringle pour l’aider à glisser en place.",
+      "images": {
+        "beadAlt": "Montage de la tringle",
+        "seatingAlt": "Mise en place du pneu",
+        "valveCheckAlt": "Vérification de la valve"
+      }
+    },
+    "sealant": {
+      "title": "Ajouter du liquide préventif",
+      "items": {
+        "0": "Retirez l’obus de valve.",
+        "1": "Injectez environ 30 à 60 ml de liquide préventif pour pneus de route par la valve.",
+        "2": "Remettez l’obus de valve en place."
+      },
+      "images": {
+        "removeCoreAlt": "Retrait de l’obus de valve",
+        "injectAlt": "Injection de liquide préventif",
+        "toolAlt": "Outil pour valve"
+      }
+    },
+    "inflate": {
+      "title": "Gonfler et secouer",
+      "inflate": "Gonflez rapidement. Une pompe avec réservoir ou un gonfleur CO2 peut aider les tringles à se mettre en place. Un claquement net devrait se faire entendre.",
+      "shake": "Secouez la roue pour répartir le liquide préventif uniformément.",
+      "ready": "Prêt à rouler !"
+    }
+  }
+}

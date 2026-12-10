@@ -534,8 +534,7 @@ const submitClaim = async () => {
     }
 
     const response = await auth.request<{
-      message?: string
-      data?: { success?: boolean; message?: string; id?: number; claim_access_token?: string }
+      data?: { success?: boolean; id?: number; claim_access_token?: string }
       success?: boolean
       id?: number
       claim_access_token?: string
@@ -550,7 +549,7 @@ const submitClaim = async () => {
 
     const responseData = response.data || response
     submitStatus.value = 'success'
-    submitMessage.value = responseData.message || response.message || t('warrantySubmitClaim.messages.submitted')
+    submitMessage.value = t('warrantySubmitClaim.messages.submitted')
 
     if (responseData.id && responseData.claim_access_token) {
       claimAccess.value = {

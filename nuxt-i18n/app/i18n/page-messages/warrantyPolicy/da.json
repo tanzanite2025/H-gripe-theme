@@ -1,0 +1,63 @@
+{
+  "title": "Udvidede garantibetingelser",
+  "sections": {
+    "applicableProducts": {
+      "title": "Produkter, der er omfattet",
+      "items": {
+        "0": "Disse betingelser gælder for alle berettigede hjul og fælge.",
+        "1": "Brug produktfilteret på vores websted til at se, hvilken serie dit hjulsæt tilhører."
+      }
+    },
+    "coverageOptions": {
+      "title": "Garantimuligheder",
+      "items": {
+        "0": "5 års garanti: gælder i fem år fra købsdatoen uden ekstra omkostninger.",
+        "1": "Livstidsgaranti: opgrader til livstidsdækning for 100 USD pr. fælg."
+      }
+    },
+    "policyConditions": {
+      "title": "Garantibetingelser",
+      "manufacturingDefects": {
+        "title": "1. Fabrikationsfejl",
+        "items": {
+          "0": "Inden for 30 dage efter modtagelsen: Vi udskifter fælgen og betaler fragten.",
+          "1": "Efter 31 dage, men inden for garantiperioden: Vi udskifter fælgen, men kunden betaler fragten."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Produktopgradering",
+        "items": {
+          "0": "Vi forbeholder os retten til at erstatte din fælg med en stærkere og mere holdbar model.",
+          "1": "Hvis en model udgår, opgraderer vi gratis til den nyeste tilsvarende model."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Kan ikke overdrages",
+        "body": "Denne garanti gælder kun for den oprindelige køber og kan ikke overdrages."
+      },
+      "claimTimeframe": {
+        "title": "4. Frist for reklamation",
+        "items": {
+          "0": "Problemer med erstatningsprodukter skal anmeldes inden for 7 dage efter modtagelsen.",
+          "1": "Garantien beregnes fra den oprindelige købsdato og starter ikke forfra efter en udskiftning."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Undtagelser",
+      "intro": "Garantien dækker ikke:",
+      "items": {
+        "0": "Forkert samling eller vedligeholdelse udført af ikke-autoriserede teknikere.",
+        "1": "Montering af inkompatible dele, tilbehør eller dæk.",
+        "2": "Skader fra styrt, utilsigtede slag, forkert brug, varme eller manglende overholdelse af brugsvejledningen.",
+        "3": "Problemer med eger, nipler eller samling, hvis vores team ikke har bygget hjulet.",
+        "4": "Normal slitage, herunder lejer, mærkater og lignende."
+      }
+    },
+    "contact": {
+      "title": "Kontakt",
+      "emailLabel": "E-mail:",
+      "submitClaim": "Indsend en reklamation"
+    }
+  }
+}

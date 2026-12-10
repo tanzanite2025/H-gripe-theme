@@ -1,0 +1,89 @@
+{
+  "title": "Pembayaran",
+  "hero": {
+    "eyebrow": "Pembayaran selamat",
+    "title": "Bayar dengan kaedah yang anda kenali, dengan perlindungan pada setiap langkah.",
+    "description": "Kami bekerjasama dengan penyedia pembayaran yang dipercayai dan mengesahkan hasil pembayaran pada pelayan sebelum pesanan dianggap telah dibayar. Maklumat sensitif kad kekal dengan penyedia pembayaran dan tidak disimpan oleh kedai kami.",
+    "https": "Pembayaran disulitkan dengan HTTPS",
+    "links": {
+      "ourStory": "Kisah Kami",
+      "shipping": "Maklumat penghantaran",
+      "testReport": "Laporan ujian"
+    }
+  },
+  "methods": {
+    "eyebrow": "Kaedah pembayaran yang disokong",
+    "title": "Pilih kaedah pembayaran yang dipaparkan semasa daftar keluar",
+    "description": "Kaedah pembayaran yang tersedia mungkin berbeza mengikut pesanan dan wilayah. Halaman daftar keluar memaparkan kaedah yang boleh digunakan untuk pembelian anda.",
+    "cards": {
+      "creditDebit": {
+        "title": "Kad kredit dan debit",
+        "body": "Pembayaran dengan Visa, Mastercard, American Express dan kad utama yang lain diproses melalui Stripe.",
+        "badge": "Pembayaran kad melalui Stripe"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Teruskan ke halaman pembayaran yang dihoskan oleh PayPal, luluskan pembayaran di situ dan kembali ke laman kami selepas pengesahan.",
+        "badge": "Halaman pembayaran dihoskan oleh PayPal"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Teruskan ke Alipay untuk melengkapkan pembayaran. Kami mengesahkan pemberitahuan daripada penyedia sebelum menandakan pesanan sebagai telah dibayar.",
+        "badge": "Pemberitahuan penyedia yang disahkan"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Imbas kod QR WeChat Pay yang dipaparkan semasa daftar keluar. Kami mengesahkan status pembayaran dengan penyedia sebelum melengkapkan pesanan.",
+        "badge": "Pembayaran kod QR dalam WeChat"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Langkah keselamatan",
+    "title": "Cara kami melindungi pembayaran anda",
+    "flow": {
+      "title": "Perlindungan dalam proses pembayaran",
+      "encrypted": {
+        "title": "Sambungan disulitkan",
+        "body": "Semua halaman menggunakan HTTPS/TLS supaya data berkaitan pembayaran disulitkan semasa dihantar antara pelayar anda dengan perkhidmatan kami."
+      },
+      "trusted": {
+        "title": "Penyedia pembayaran yang dipercayai",
+        "body": "Maklumat pembayaran kad dan dompet digital dimasukkan dalam Stripe, PayPal, Alipay atau WeChat Pay. Kedai kami tidak mengendalikan data asal kad secara langsung."
+      },
+      "server": {
+        "title": "Pengesahan pada pelayan",
+        "body": "Sebelum memuktamadkan pembayaran, kami memadankan data daripada webhook atau semakan status yang disahkan oleh penyedia dengan amaun dan mata wang pesanan."
+      }
+    },
+    "storage": {
+      "title": "Maklumat yang tidak kami simpan",
+      "body": "Kami tidak menyimpan nombor kad penuh, CVV atau PIN kad anda. Kami menerima hasil pembayaran dan nombor rujukan penyedia untuk memadankan pembayaran dengan pesanan anda dan memberikan bantuan.",
+      "verification": {
+        "title": "Pengesahan tambahan mungkin diperlukan",
+        "body": "Bank atau pengeluar kad anda mungkin meminta pengesahan 3D Secure dalam aplikasinya, melalui kod sekali guna atau semakan identiti lain. Langkah ini dikendalikan oleh pengeluar kad dan membantu mencegah penggunaan kad tanpa kebenaran."
+      },
+      "pin": {
+        "title": "Kami tidak akan meminta PIN anda",
+        "body": "Jangan hantar nombor kad penuh, CVV, kata laluan atau PIN kad melalui sembang atau e-mel. Hubungi pasukan sokongan jika mesej berkaitan pembayaran kelihatan mencurigakan."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Masalah lazim",
+    "title": "Jika timbul masalah",
+    "declined": {
+      "title": "Pembayaran ditolak",
+      "body": "Semak butiran pengebilan dan baki yang tersedia. Kemudian cuba lagi atau pilih kaedah lain yang dipaparkan semasa daftar keluar. Bank atau penyedia pembayaran biasanya boleh menerangkan sebab pembayaran ditolak."
+    },
+    "completed": {
+      "title": "Pembayaran selesai tetapi halaman belum dikemas kini",
+      "body": "Jangan buat pembayaran berulang kali. Simpan nombor rujukan penyedia atau resit dan hubungi pasukan sokongan supaya kami boleh mengesahkan status pesanan pada pelayan."
+    }
+  },
+  "help": {
+    "title": "Perlukan bantuan dengan pembayaran?",
+    "body": "Hubungi kami dengan nombor pesanan atau nombor rujukan penyedia pembayaran. Jangan sertakan nombor kad penuh, CVV, kata laluan atau PIN."
+  },
+  "feedbackTitle": "Kongsi maklum balas anda tentang pembayaran dan pengebilan"
+}

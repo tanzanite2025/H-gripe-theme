@@ -1,0 +1,42 @@
+{
+  "title": "Productos dañados o perdidos",
+  "alert": "Inspecciona el paquete detenidamente antes de firmar la entrega.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Recepción normal",
+      "items": {
+        "0": "Si el paquete está intacto, firma la recepción.",
+        "1": "Si detectas daños, anótalos en el albarán o rechaza el paquete. Los productos se devolverán a nuestras instalaciones.",
+        "2": "Si necesitas presentar una reclamación al transportista, este te facilitará un número de reclamación. Envíanos ese número para que podamos hacer el seguimiento del envío. Cuando recibamos los productos devueltos, organizaremos un nuevo envío en un plazo de"
+      },
+      "reshipmentWindow": "10 días laborables",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Producto dañado aceptado",
+      "items": {
+        "0": "Si el producto llega dañado y lo aceptas sin informar de los daños, el transportista no podrá hacerse responsable.",
+        "1": "En ese caso, tendrás que comprar los productos de sustitución."
+      }
+    },
+    "transit": {
+      "title": "Daños durante el transporte",
+      "items": {
+        "packaging": "Si el paquete parece intacto, pero el producto ha sufrido daños graves durante el transporte, conserva el albarán, el embalaje y los documentos relacionados.",
+        "contactPrefix": "Contacta con nosotros en un plazo de",
+        "contactWindow": "7 días desde la recepción",
+        "contactEmailPrefix": " por correo electrónico ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Envío perdido",
+      "items": {
+        "contactPrefix": "Si el envío se pierde durante el transporte, ponte en contacto con nosotros de inmediato",
+        "contactEmailPrefix": " por correo electrónico ",
+        "contactSuffix": ".",
+        "insured": "Todos los envíos están asegurados y te ayudaremos con la reclamación."
+      }
+    }
+  }
+}

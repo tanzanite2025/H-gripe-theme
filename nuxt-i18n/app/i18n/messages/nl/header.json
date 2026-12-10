@@ -3,6 +3,19 @@
     "loading": "Menu wordt geladen…",
     "loadFailed": "Het menu kon niet worden geladen. Probeer het opnieuw."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobiele hoofdnavigatie",
+    "previousCategories": "Vorige categorieën",
+    "nextCategories": "Volgende categorieën",
+    "sections": {
+      "products": "Winkel",
+      "technology": "Technologie",
+      "resources": "Informatie",
+      "support": "Ondersteuning",
+      "company": "Bedrijf",
+      "guides": "Gidsen"
+    }
+  },
   "searchHint": {
     "title": "Producten en FAQ zoeken",
     "body": "Klik om producten, FAQ en meer te zoeken."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Vind producten op naam of trefwoord.",
+      "faqDescription": "Zoek in veelgestelde vragen en antwoorden.",
+      "pagesDescription": "Vind pagina's op titel, trefwoord of URL.",
+      "blogDescription": "Bekijk artikelen en onderwerpen op onze blog."
     }
   }
 }

@@ -1,0 +1,48 @@
+{
+  "title": "Sertifikalar",
+  "hero": {
+    "title": "Sertifikalı",
+    "highlight": "kalite ve güvenlik",
+    "description": "Ürünlerimiz UCI tarafından onaylanmıştır ve uluslararası ISO 4210 standardının gerekliliklerini aşarak her sürüşte güvenliği destekler."
+  },
+  "uci": {
+    "status": "Resmî sertifika",
+    "title": "UCI onaylı jant setleri",
+    "description": "Jant setlerimiz, Uluslararası Bisiklet Birliği (UCI) tarafından istenen zorlu darbe testlerini geçti. UCI onaylı tüm yol, pist ve siklokros yarışlarında kullanıma uygundur.",
+    "viewWebsite": "UCI web sitesinde görüntüle",
+    "sticker": "UCI Onaylı\nEtiketi"
+  },
+  "standards": {
+    "title": "Uluslararası standartlara uygunluk",
+    "description": "SGS ve Intertek dahil önde gelen bağımsız test laboratuvarları tarafından doğrulanmıştır.",
+    "viewReport": "Raporu görüntüle",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Bisikletler için güvenlik gereklilikleri — Bölüm 7: Tekerlek ve jant test yöntemleri."
+      },
+      "sgs": {
+        "title": "SGS darbe testi",
+        "description": "Standart gerekliliklerini aşan enerji seviyelerinde dikey darbe testi."
+      },
+      "intertek": {
+        "title": "Intertek yorulma testi",
+        "description": "Uzun süreli dayanıklılık ve güvenilirliği doğrulayan dinamik yorulma testleri."
+      }
+    }
+  },
+  "internal": {
+    "title": "Dahili standart",
+    "bodyBefore": "Yalnızca standartları karşılamakla kalmıyor, çıtayı yükseltiyoruz. Sıkı dahili test protokollerimizde tekerlekler, yol koşullarını taklit eden ve ISO 4210 gerekliliklerinden ",
+    "bodyHighlight": "%120–%150",
+    "bodyAfter": "daha yüksek kuvvetlere maruz bırakılır.",
+    "stats": {
+      "testCycles": "Test döngüleri",
+      "qcInspection": "Kalite kontrolü",
+      "warrantyValue": "3 yıl",
+      "warranty": "Garanti",
+      "support": "Destek"
+    }
+  },
+  "feedbackTitle": "Sertifikalarımız hakkındaki görüşlerinizi paylaşın"
+}

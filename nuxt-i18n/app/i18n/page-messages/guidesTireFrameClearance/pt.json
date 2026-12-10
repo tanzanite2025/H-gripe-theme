@@ -1,0 +1,47 @@
+{
+  "title": "Guia de espaço livre entre o pneu e o quadro",
+  "intro": "No caso dos pneus particularmente largos, surge muitas vezes a dúvida sobre se cabem no quadro. Como os modelos de bicicleta variam bastante, não nos é possível verificar todos os quadros. As tabelas abaixo apresentam valores de referência para a largura e o diâmetro dos pneus, com base nos gráficos da Schwalbe. Antes da montagem, compare estes valores com o espaço disponível no quadro, na forqueta e nas escoras. As dimensões reais podem variar consoante a largura interna da jante, a pressão do pneu, a carga e a combinação de pneu e jante.",
+  "measurement": {
+    "title": "Compreenda as dimensões A, B e C antes de verificar o espaço no quadro",
+    "intro": "A corresponde à largura horizontal máxima. A Schwalbe indica B e C como diâmetros: o diâmetro máximo e o diâmetro do ombro à largura máxima. O diagrama utiliza setas verticais para assinalar os pontos superiores de medição correspondentes, a partir da referência do ombro da jante.",
+    "important": "Importante: B e C não representam a altura de um dos lados a partir do bordo da jante. Para estimar a altura acima do ombro da jante, subtraia o diâmetro do assento do talão da jante ao diâmetro indicado e divida o resultado por dois.",
+    "items": {
+      "width": {
+        "title": "Largura máxima do pneu",
+        "body": "A maior medida exterior do pneu montado, de um taco exterior ao taco exterior oposto, à pressão máxima. Utilize A para verificar o espaço lateral entre o pneu e o quadro, a forqueta ou as escoras."
+      },
+      "diameter": {
+        "title": "Diâmetro exterior máximo",
+        "body": "Valor da Schwalbe para o diâmetro máximo do pneu e da roda montados. É o diâmetro exterior total sobre o ponto mais alto do piso ou dos tacos do pneu cheio. Utilize B para verificar o maior envelope radial total. Para calcular a altura de um dos lados acima do ombro da jante, utilize (B - diâmetro do assento do talão da jante) / 2."
+      },
+      "shoulder": {
+        "title": "Diâmetro do ombro à largura máxima",
+        "body": "Diâmetro do ombro indicado pela Schwalbe, medido no ponto em que o pneu atinge a largura máxima. É o diâmetro total nesse nível do ombro, normalmente perto dos tacos exteriores num pneu com tacos. Para calcular a altura de um dos lados acima do ombro da jante, utilize (C - diâmetro do assento do talão da jante) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "inclui a largura máxima do pneu, o diâmetro máximo do pneu e o diâmetro do ombro à largura máxima, medidos em milímetros",
+    "headers": {
+      "wheelSize": "Tamanho da roda",
+      "etrto": "Tamanho ETRTO",
+      "tire": "Modelo do pneu",
+      "maxWidth": "Largura máxima (A)",
+      "maxDiameter": "Diâmetro máximo (B)",
+      "shoulderDiameter": "Diâmetro do ombro à largura máxima (C)"
+    },
+    "tables": {
+      "24-26-inch": "Espaço no quadro para pneus de 24 e 26 polegadas",
+      "27-29-inch": "Espaço no quadro para pneus de 27, 27,5, 28 e 29 polegadas"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagrama das medidas de espaço entre o pneu e o quadro: A largura máxima, B diâmetro máximo e C diâmetro do ombro",
+    "measurementCaption": "Diagrama de medição das dimensões A, B e C",
+    "chart2729Alt": "Gráfico Schwalbe de espaço no quadro para pneus de 27,5, 28 e 29 polegadas",
+    "chart2729Caption": "Gráfico de referência: pneus de 27,5, 28 e 29 polegadas",
+    "chart2426Alt": "Gráfico Schwalbe de espaço no quadro para pneus de 24 e 26 polegadas",
+    "chart2426Caption": "Gráfico de referência: pneus de 24 e 26 polegadas"
+  },
+  "sourceChartsTitle": "Imagens dos gráficos de origem"
+}

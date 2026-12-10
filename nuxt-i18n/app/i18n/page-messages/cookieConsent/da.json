@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Vi bruger cookies for at give dig en bedre oplevelse.",
+    "learnMore": "Læs mere",
+    "customize": "Tilpas",
+    "accept": "Acceptér"
+  },
+  "modal": {
+    "title": "Dine cookiepræferencer",
+    "closeAriaLabel": "Luk cookiepræferencer",
+    "descriptionBeforePolicy": "Vi bruger cookies til at forbedre din oplevelse på dette websted. Du kan vælge, hvilke typer cookies du vil tillade, og ændre dine præferencer når som helst. Deaktivering af cookies kan påvirke din oplevelse. Læs mere i vores ",
+    "policyLink": "cookiepolitik",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Nødvendige cookies",
+      "description": "Cookies, der er nødvendige for webstedets grundlæggende funktioner."
+    },
+    "performance": {
+      "title": "Ydelsescookies",
+      "description": "Cookies, der bruges til at forstå, hvordan webstedet anvendes."
+    },
+    "preference": {
+      "title": "Funktionelle cookies",
+      "description": "Cookies, der bruges til at forbedre webstedets funktioner."
+    },
+    "advertising": {
+      "title": "Annonceringscookies",
+      "description": "Cookies, der bruges til at vise annoncer, som er mere relevante for dine interesser."
+    }
+  },
+  "actions": {
+    "savePreferences": "Gem præferencer",
+    "rejectAll": "Afvis alle",
+    "acceptAll": "Acceptér alle"
+  }
+}

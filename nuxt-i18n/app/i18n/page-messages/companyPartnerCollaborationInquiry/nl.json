@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM/ODM-productie voor merken"
+    },
+    "dealerBuilder": {
+      "title": "Groothandel voor fietswinkels en wielbouwers"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Raceteams en merkambassadeurs"
+    },
+    "inquiryForm": {
+      "eyebrow": "Mondiale partnerschappen",
+      "title": "Vertel ons over uw project",
+      "description": "Deel uw contactgegevens en partnerschapsbehoeften. We zullen uw vraag toevoegen aan de klantenservicechat en het ondersteuningsteam per e-mail op de hoogte stellen.",
+      "partnershipType": "Partnerschapskanaal",
+      "businessType": "Ik ben een",
+      "organization": "Bedrijf of organisatie",
+      "name": "Naam contactpersoon",
+      "email": "E-mailadres",
+      "whatsapp": "WhatsApp-nummer (optioneel)",
+      "wechat": "WeChat-ID of telefoon (optioneel)",
+      "message": "Projectdetails en vereisten",
+      "deliveryNote": "Uw vraag wordt opgeslagen in het klantenservicegesprek en per e-mail verzonden naar het actieve ondersteuningsteam.",
+      "cancel": "Annuleer",
+      "submit": "Stuur aanvraag",
+      "sending": "Verzenden...",
+      "submitFailed": "We konden uw aanvraag niet verzenden. Controleer uw verbinding en probeer het opnieuw.",
+      "emailDeliveryFailed": "Uw vraag is opgeslagen in de klantenservicechat, maar de e-mailmelding voor ondersteuning kon niet worden verzonden. Open de chat om door te gaan met het ondersteuningsteam.",
+      "openChat": "Klantenservicechat openen",
+      "businessTypes": {
+        "brand": "Fietsmerk",
+        "bikeShop": "Fietsenwinkel of dealer",
+        "wheelBuilder": "Onafhankelijke wielenbouwer",
+        "team": "Team of wielerclub",
+        "rider": "Individuele ruiter",
+        "other": "Anders"
+      }
+    }
+  }
+}

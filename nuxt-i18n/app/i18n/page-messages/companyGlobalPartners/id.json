@@ -1,0 +1,133 @@
+{
+  "title": "Mitra Global",
+  "seo": {
+    "title": "Mitra Global dan Jaringan Manufaktur OEM/ODM",
+    "factoryTitle": "Pabrik wheelset sepeda {brandName}",
+    "description": "Jelajahi jaringan kemitraan manufaktur sepeda global kami. Berkantor pusat di Xiamen, kami menyediakan pelek karbon OEM/ODM, perakitan roda presisi, dan solusi hub senyap kepada {brandPartnersMinimumCount}+ merek di lebih dari {countriesAndRegionsMinimumCount}+ negara."
+  },
+  "hero": {
+    "tagline": "Komponen roda dan kemitraan untuk merek, dealer, perakit roda, dan tim balap"
+  },
+  "partnershipChannels": {
+    "title": "Pilih jalur kemitraan Anda",
+    "description": "Tiga cara untuk bekerja sama yang disesuaikan dengan bisnis atau proyek bersepeda Anda.",
+    "conditionsNote": "Ketentuan kemitraan dibahas untuk setiap proyek. Jumlah minimum pesanan OEM/ODM, biaya sampel, dan biaya proyek lainnya dikonfirmasi dalam penawaran.",
+    "contactEyebrow": "Pertanyaan kemitraan Anda",
+    "contactPanelTitle": "Diskusikan kebutuhan kemitraan Anda",
+    "contactPanelDescription": "Perkenalkan proyek Anda melalui email atau chat layanan pelanggan dan diskusikan ketentuan kemitraan yang berlaku.",
+    "oemOdmDetails": "Kemampuan dan proses OEM/ODM",
+    "oemOdm": {
+      "audience": "Untuk merek sepeda dan tim produk",
+      "description": "Kembangkan pelek label privat dan wheelset khusus sesuai kebutuhan produk Anda.",
+      "features": {
+        "tooling": "Pengembangan cetakan khusus dan desain produk",
+        "privateLabelAndWheelsets": "Pelek karbon label privat dan wheelset khusus dalam jumlah besar",
+        "drawingsAndSampleTesting": "Gambar teknik dan pengujian sampel"
+      },
+      "cta": "Diskusikan MOQ OEM dan waktu produksi",
+      "contactDescription": "Ceritakan produk, kebutuhan kustomisasi, dan jumlah pesanan yang direncanakan agar kita dapat membahas minimum pesanan OEM/ODM, pengujian sampel, dan waktu produksi.",
+      "emailSubject": "Pertanyaan OEM/ODM: minimum pesanan dan waktu produksi"
+    },
+    "dealerBuilder": {
+      "audience": "Untuk toko sepeda dan perakit roda independen",
+      "description": "Dapatkan komponen untuk toko atau bisnis perakitan roda Anda melalui saluran grosir kami.",
+      "features": {
+        "mixedOrders": "Pesanan kecil campuran berbagai produk",
+        "technicalSupport": "Dukungan khusus untuk pemilihan produk dan perakitan roda",
+        "wholesalePricing": "Harga grosir untuk dealer dan perakit"
+      },
+      "cta": "Diskusikan grosir untuk dealer / perakit",
+      "contactDescription": "Perkenalkan toko sepeda atau bisnis perakitan roda Anda, kebutuhan pembelian, dan pasar Anda untuk membahas kerja sama grosir, pesanan campuran, dan dukungan teknis.",
+      "emailSubject": "Pertanyaan grosir dealer / perakit"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Untuk klub serta pesepeda profesional dan amatir",
+      "description": "Diskusikan sponsor dan validasi perlengkapan melalui latihan, bersepeda, dan balapan.",
+      "features": {
+        "clubsAndRiders": "Kerja sama dengan klub dan pesepeda lokal maupun internasional",
+        "sponsorship": "Usulan sponsor dan dukungan perlengkapan",
+        "equipmentValidation": "Validasi perlengkapan dan masukan dari latihan maupun balapan"
+      },
+      "cta": "Ajukan kemitraan tim / duta merek",
+      "contactDescription": "Perkenalkan klub atau latar belakang Anda sebagai pesepeda, kegiatan yang direncanakan, dan kebutuhan perlengkapan untuk membahas dukungan sponsor serta validasi perlengkapan.",
+      "emailSubject": "Usulan kemitraan tim balap / duta merek"
+    }
+  },
+  "stats": {
+    "asOf": "Per tanggal",
+    "countries": {
+      "label": "Negara / wilayah",
+      "description": "Negara dan wilayah yang pernah kami layani."
+    },
+    "brandPartners": {
+      "label": "Mitra merek",
+      "description": "Merek yang pernah bekerja sama dengan kami dalam proyek OEM/ODM."
+    },
+    "productsDelivered": {
+      "label": "Produk terkirim",
+      "description": "Total kumulatif pengiriman komponen roda."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Sertifikasi dan Standar",
+    "description": "Persetujuan balap, pengujian standar, dan dukungan kepatuhan ekspor untuk produk terkait.",
+    "uci": {
+      "title": "Persetujuan balap UCI",
+      "description": "Model roda yang disetujui memenuhi persyaratan Union Cycliste Internationale untuk digunakan dalam ajang yang memenuhi ketentuan."
+    },
+    "iso": {
+      "title": "Standar keselamatan dan dimensi",
+      "description": "Produk memenuhi pengujian keselamatan sepeda ISO 4210 dan persyaratan dimensi ban serta pelek ISO 5775."
+    },
+    "sgs": {
+      "title": "Uji kelelahan drum 100.000 siklus",
+      "description": "Wheelset telah lulus uji kelelahan drum dinamis SGS selama lebih dari 100.000 siklus untuk menilai ketahanan terhadap beban berulang."
+    },
+    "exportCompliance": {
+      "title": "Kepatuhan ekspor internasional",
+      "description": "Produk terkait memiliki sertifikasi TUV dan dokumen kesesuaian CE untuk pasar tujuan masing-masing."
+    },
+    "scopeNote": "Sertifikasi dan pengujian berlaku untuk model produk tertentu. Lihat sertifikat dan laporan terkait untuk mengetahui cakupan dan hasilnya.",
+    "contactCta": "Tanyakan sertifikat dan laporan pengujian"
+  },
+  "confidentiality": "Kami menghormati perjanjian kerahasiaan merek dan proyek milik mitra. Angka kemitraan mencakup kolaborasi publik dan rahasia. Peta dan direktori hanya menampilkan informasi yang disetujui kedua pihak untuk dipublikasikan.",
+  "whyPartner": {
+    "title": "Cara kami bekerja sama dengan Anda",
+    "trust": {
+      "title": "Komunikasi proyek",
+      "description": "Diskusikan spesifikasi produk, harga, dan jadwal proyek Anda."
+    },
+    "technology": {
+      "title": "Pengembangan produk",
+      "description": "Tinjau persyaratan desain, sampel, dan manufaktur untuk pelek, hub, dan rakitan roda."
+    },
+    "support": {
+      "title": "Koordinasi pengiriman",
+      "description": "Koordinasikan pengemasan, pengiriman, dan pertanyaan lanjutan untuk setiap proyek."
+    }
+  },
+  "map": {
+    "title": "Mulai kemitraan Anda di Xiamen",
+    "description": "Komponen roda dan layanan kemitraan bagi merek, toko sepeda, dan tim bersepeda di seluruh dunia.",
+    "directoryTitle": "Mitra dan lokasi kontak",
+    "directoryHeading": "Direktori mitra publik",
+    "contactEyebrow": "Pertanyaan kemitraan",
+    "contactTitle": "Mari kerjakan proyek Anda berikutnya bersama",
+    "contactDescription": "Merek, toko sepeda, dan tim bersepeda dapat menghubungi kami untuk membahas produk dan peluang kemitraan.",
+    "contactCta": "Diskusikan kemitraan",
+    "locationHeading": "Lokasi kontak",
+    "xiamenLocation": "Xiamen, Tiongkok",
+    "contactTeam": "Tim kontak",
+    "xiamenContactMarker": "Xiamen · Tim kontak",
+    "contactLocationDescription": "Tim kami di Xiamen mengoordinasikan pengembangan produk, pengadaan, dan pertanyaan proyek.",
+    "partnerWebsite": "Kunjungi situs web mitra",
+    "svgTitle": "Peta lokasi mitra dan tim kontak Xiamen",
+    "svgDescription": "Peta dunia sederhana yang menandai tim kontak di Xiamen, Tiongkok.",
+    "svgDescriptionWithPartners": "Peta dunia yang menandai tim kontak Xiamen dan mitra yang menyetujui publikasi. Pilih mitra melalui penanda pada peta atau direktori.",
+    "partnerTypes": {
+      "oemOdm": "Mitra merek OEM/ODM",
+      "dealerBuilder": "Toko sepeda / perakit roda",
+      "teamsAndAmbassadors": "Tim / duta bersepeda"
+    }
+  }
+}

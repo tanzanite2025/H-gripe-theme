@@ -1,0 +1,22 @@
+{
+  "title": "Gönderim bilgileri",
+  "intro": "Bu sayfada sipariş hazırlama süresi, teslimat seçenekleri ve uluslararası siparişlerde sizi nelerin beklediği dâhil olmak üzere gönderim sürecimiz hakkında genel bilgi bulabilirsiniz.",
+  "sections": {
+    "overview": {
+      "title": "Genel bakış",
+      "body": "Tekerlek setleri ve parçaların gönderimine ilişkin temel bilgileri burada bir araya getireceğiz. Daha sonra farklı bölgeler için ayrıntılı örnekler, olağan teslimat süreleri ve daha kapsamlı kılavuzlara bağlantılar ekleyeceğiz."
+    },
+    "processing": {
+      "title": "Siparişin işlenmesi ve hazırlanması",
+      "body": "İşlem süresi, tekerlek setinin stokta bulunmasına veya sipariş üzerine monte edilmesine göre değişebilir. Sipariş kargo şirketine teslim edilene kadar hazırlığın genellikle ne kadar sürdüğünü ve özel tekerlek montaj hizmetlerinin bu süreyi nasıl etkilediğini açıklayacağız."
+    },
+    "international": {
+      "title": "Uluslararası gönderim ve gümrük",
+      "body": "Uluslararası teslimatlarda gümrük işlemleri ve yerel ithalat vergileri teslimat süresini etkileyebilir. Bu bölüme daha sonra sık gönderim yapılan yerleri, ithalat vergilerinin nasıl ele alındığına ilişkin örnekleri ve gönderiye eklediğimiz belgelerle ilgili bilgileri ekleyeceğiz."
+    },
+    "comingSoon": {
+      "title": "Yakında daha fazla bilgi",
+      "body": "Şu anda belirli gönderim bilgilerine ihtiyacınız varsa ülkenizi ve ilgilendiğiniz ürünleri belirterek destek ekibimizle iletişime geçin. Bu sayfa tamamlanana kadar en güncel bilgileri sizinle paylaşabiliriz."
+    }
+  }
+}

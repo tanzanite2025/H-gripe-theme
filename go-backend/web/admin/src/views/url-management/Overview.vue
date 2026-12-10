@@ -1,37 +1,42 @@
 <template>
- <div class="space-y-4">
+  <div class="url-overview space-y-4">
     <AdminPageHeader
+      class="url-overview-header"
       title="URL 管理 / 概览"
       description="查看当前前台路由及最近检查状态"
     >
       <template #actions>
-        <Button variant="outline" title="重新读取统计数据，不会重新检测 URL" :disabled="loading || sitemapSyncing" @click="load">
- <RefreshCw :class="['size-4', loading ? 'animate-spin': '']" />
-          刷新统计
-        </Button>
-        <Button variant="outline" as-child>
-          <a :href="sitemapHref" target="_blank" rel="noreferrer">
- <ExternalLink class="size-4" />
-            打开 Sitemap
-          </a>
-        </Button>
-        <Button variant="outline" title="同步最新 URL 台账并更新 Sitemap" :disabled="loading || sitemapSyncing || checking || !canEdit" @click="syncSitemap">
-          <RefreshCw :class="['size-4', sitemapSyncing ? 'animate-spin': '']" />
-          同步台账并更新 Sitemap
-        </Button>
-        <Button as-child>
-          <RouterLink :to="{ name: 'URLIssues' }">
- <ListChecks class="size-4" />
-            问题队列
-          </RouterLink>
-        </Button>
+        <div class="url-overview-header-actions flex min-w-0 grow flex-wrap gap-2">
+          <Button class="normal-case" as-child>
+            <RouterLink :to="{ name: 'URLIssues' }">
+              <ListChecks class="size-4" aria-hidden="true" />
+              <span>问题队列</span>
+            </RouterLink>
+          </Button>
+          <Button class="normal-case" variant="outline" title="重新读取统计数据，不会重新检测 URL" :disabled="loading || sitemapSyncing" @click="load">
+            <RefreshCw class="size-4" :class="{ 'animate-spin': loading }" aria-hidden="true" />
+            <span>刷新统计</span>
+          </Button>
+          <Button class="normal-case" variant="outline" as-child>
+            <a :href="sitemapHref" target="_blank" rel="noreferrer">
+              <ExternalLink class="size-4" aria-hidden="true" />
+              <span>打开 Sitemap</span>
+            </a>
+          </Button>
+          <Button class="normal-case" variant="outline" title="同步最新 URL 台账并更新 Sitemap" :disabled="loading || sitemapSyncing || checking || !canEdit" @click="syncSitemap">
+            <RefreshCw class="size-4" :class="{ 'animate-spin': sitemapSyncing }" aria-hidden="true" />
+            <span>同步 Sitemap</span>
+          </Button>
+        </div>
       </template>
     </AdminPageHeader>
 
-    <AdminStatsGrid :items="statItems" />
-    <p class="-mt-2 text-[14px] text-muted-foreground">
-      统计仅包含当前路由清单，异常路由按最近一次检查统计。同步检查后，恢复的问题和移出的 URL 自动清理。
-    </p>
+    <div class="space-y-2">
+      <AdminStatsGrid :items="statItems" two-column-mobile-layout />
+      <p class="text-[14px] text-muted-foreground">
+        统计仅包含当前路由清单，异常路由按最近一次检查统计。同步检查后，恢复的问题和移出的 URL 自动清理。
+      </p>
+    </div>
 
     <section class="rounded-2xl border bg-muted/20 p-4">
       <div class="flex flex-wrap items-start justify-between gap-3">
@@ -168,3 +173,36 @@ onMounted(() => {
   void load()
 })
 </script>
+
+<style scoped>
+.url-overview {
+  container: url-overview / inline-size;
+}
+
+@media (pointer: coarse) {
+  .url-overview-header-actions > * {
+    min-height: 2.75rem;
+  }
+}
+
+@container url-overview (width < 52rem) {
+  .url-overview-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .url-overview-header-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .url-overview-header-actions > * {
+    height: auto;
+    min-height: 2.75rem;
+    min-width: 0;
+    padding: 0.375rem 0.5rem;
+    text-align: center;
+    white-space: normal;
+  }
+}
+</style>

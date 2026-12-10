@@ -1,0 +1,132 @@
+{
+  "title": "Utseende och anpassning av kolfälgar",
+  "seo": {
+    "title": "Kolfiberfinishar och vävmönster: UD, Paintless, 3K/12K & Laser Logos",
+    "description": "Jämför UD-beläggningar, rå/lackfri kolfinish, 3K/12K kypert och marmormönster, och matta kontra glansiga fälgar. Utforska laserlogotyper och anpassade ledtider.",
+    "imageAlt": "Lasergravering av en logotyp på en kolfiberkant",
+    "breadcrumbHome": "Hem",
+    "videoName": "Lasergravering av en logotyp på en cykelfälg i kolfiber",
+    "videoDescription": "Fabriksfilmer som visar laserutrustning som graverar en logotyp på en cykelfälg i kolfiber. Detta är logogravyr; laserbehandling av ett bromsspår har separata avvägningar mellan friktion och kol-yta."
+  },
+  "intro": "Vårt nuvarande fokus är UD-beläggningar, målarfria ytor och lasergraverade logotyper. Välj mellan en UD-beläggning och en färgfri yta, bekräfta sedan logotypen för din valda finish. Andra utseenden är tillgängliga på specialbeställning och kräver ytterligare produktionstid.",
+  "primaryAppearance": {
+    "label": "Aktuellt fokus",
+    "ud": {
+      "name": "UD-beläggning",
+      "description": "Vår huvudsakliga fälgbeläggning ger ytan ett enkelt utseende. Det kan också appliceras över 3K koltyg; se de specifika fälgspecifikationerna för det underliggande materialet och upplägget."
+    },
+    "paintless": {
+      "name": "Färgfri yta",
+      "description": "Behåller kolytan utan ytterligare målningsprocess. Detta är vår huvudsakliga ytfinish."
+    },
+    "laserLogo": {
+      "name": "Lasergraverade logotyper",
+      "description": "Vår huvudsakliga metod för att lägga till logotyper och bokstäver. Logogravering tjänar ett annat syfte än laserbehandling av ett bromsspår."
+    }
+  },
+  "customizationLeadTime": "Andra kolmönster, målade ytbehandlingar och glansnivåer är fortfarande tillgängliga på kundbeställning, med längre produktionstider än våra huvudalternativ. Bekräfta tillgängligheten och den extra tiden för din fälgmodell och design innan du beställer.",
+  "images": {
+    "weavePatternsAlt": "Utseendejämförelse av en UD-beläggning och fjärils-, marmor-, 3K och 12K kolfälgarmönster",
+    "weavePatternsCaption": "Utseendereferens · UD-beläggning är vårt huvudalternativ; andra utseenden kräver anpassning",
+    "surfaceFinishesAlt": "Jämförelse av matt, satin, blank, målarfri och kristallklar kolfälgar",
+    "surfaceFinishesCaption": "Ytreferens · Färgfritt är vårt huvudalternativ; bekräfta anpassade ledtider för andra ytbehandlingar"
+  },
+  "sections": {
+    "primaryAppearance": "Våra huvudsakliga utseendealternativ",
+    "customAppearance": "Anpassade kolvävsmönster och ytfinish",
+    "weavePatterns": "Vävmönster i kolfiber: 3K, 12K, kypert och marmor",
+    "glossLevels": "Matt vs Satin vs Glossy Carbon Fälgar",
+    "brakeTracks": "Bromsspår värmebeständighet och ytbehandling",
+    "laserEngraving": "Lasergraverade logotyper"
+  },
+  "rimBrakeOnly": "(Endast fälgbroms)",
+  "weaves": {
+    "butterfly": {
+      "name": "Fjäril",
+      "description": "Unikt organiskt mönster med hög visuell effekt."
+    },
+    "marble": {
+      "name": "Marmor",
+      "description": "Stenliknande struktur, djärv och distinkt."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Klassiskt schackbräde med en balanserad look."
+    },
+    "threeKTwillVertical": {
+      "name": "3K Twill (vertikal)",
+      "description": "Diagonalväv med ett dynamiskt utseende."
+    },
+    "threeKTwillHorizontal": {
+      "name": "3K Twill (horisontell)",
+      "description": "Horisontell kypert med modern estetik."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Grov väv med kraftfull visuell struktur."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K Twill (vertikal)",
+      "description": "Djärv diagonalväv i vertikal layout."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K Twill (horisontell)",
+      "description": "Horisontell twill med en aggressiv stil."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Matte",
+      "description": "Ett svagt glansigt utseende. Bekräfta ytbehandlingen och anpassad ledtid."
+    },
+    "satin": {
+      "name": "Satin",
+      "description": "Mjuk glans med balanserad konsistens."
+    },
+    "glossy": {
+      "name": "Blankt",
+      "description": "Hög glans med premiumlook."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Bromsspår Värmebeständighet: 260°C",
+    "resinDescription": "Vi använder ett optimerat högtemperaturhartssystem. Värmebeständighetsspecifikationen för bromsspåret som helhet är 260°C.",
+    "recommendedLabel": "Rekommenderat förstahandsval",
+    "standardTitle": "Standard bromsspår med en optimerad yta",
+    "standardDescription": "Vi rekommenderar standardutseendet med sin redan optimerade yta som förstahandsval för ett bromsspår. Den specifika ytan beror på den valda fälgmodellen.",
+    "optionalLabel": "Valfri anpassning · Överväg avvägningen",
+    "laserTitle": "Laserbehandlat bromsspår",
+    "laserBenefit": "Laserbehandling och andra ytbehandlingar finns för bromsbanan. Laserbehandling ökar ytfriktionen.",
+    "laserTradeoff": "Laserbehandling påverkar även det yttre kolfiberskiktet. Även om dessa konfigurationer har testats, gör testning dem inte till en perfekt lösning. Överväg denna avvägning innan du väljer."
+  },
+  "laser": {
+    "body": "Lasergravering är vår huvudsakliga metod för att lägga till logotyper och bokstäver. Efter att ha valt en UD-beläggning eller en målarfri yta, bekräfta logotypens placering och gravyreffekt för din specifika finish. Traditionella dekaler, målad grafik och andra alternativ är tillgängliga på specialbeställning med extra produktionstid.",
+    "bullets": {
+      "0": "Skapar logotypen på fälgytan utan att applicera en separat dekal.",
+      "1": "Bekräfta konstverket, placeringen och önskat utseende innan du beställer.",
+      "2": "Andra logotypmetoder förblir tillgängliga efter anpassad beställning; bekräfta den extra produktionstiden separat."
+    },
+    "guideNote": "Den här videon visar logotypgravering. Se avsnittet om bromsspår ovan för friktionsfördelar och avvägning av kolytan hos laserbehandlade bromsspår.",
+    "videoAlt": "Carbon rim logo lasergravering process video",
+    "watchVideo": "Titta på logograveringsvideo"
+  },
+  "selectionAdvice": {
+    "footer": "För OEM-, team- eller varumärkesbeställningar, kontakta oss för att bekräfta fälgmodell, logotyp, krav på utseende och ledtid."
+  },
+  "relatedResources": {
+    "title": "Relaterade guider och anpassade beställningar",
+    "buyingGuide": {
+      "title": "Guide för hjulsetets utseende och logotyp",
+      "description": "Läs mer om hur du väljer utseende och logotyper för hjulset."
+    },
+    "oemCustomization": {
+      "title": "OEM / ODM Anpassning",
+      "description": "Utforska tjänsterna som är tillgängliga för team- och varumärkesbeställningar."
+    },
+    "customizationContact": {
+      "title": "Bekräfta din design och ledtid",
+      "description": "Kontakta oss för att bekräfta fälgmodell, logotyp, finish och produktionstid."
+    }
+  },
+  "closeVideo": "Stäng video"
+}

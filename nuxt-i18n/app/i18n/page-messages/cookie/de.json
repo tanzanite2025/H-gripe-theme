@@ -1,0 +1,53 @@
+{
+  "title": "Cookie-Richtlinie",
+  "pageIntro": "Auf dieser Seite erfahren Sie, wie wir Cookies und ähnliche Technologien verwenden, um Ihr Surferlebnis zu verbessern.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Was sind Cookies?",
+      "body": "Cookies sind kleine Textdateien, die beim Besuch einer Website auf Ihrem Gerät gespeichert werden. Sie helfen der Website, Ihre Einstellungen zu speichern und Ihr Surferlebnis zu verbessern."
+    },
+    "types": {
+      "title": "Von uns verwendete Cookie-Arten",
+      "essential": {
+        "title": "Unbedingt erforderliche Cookies",
+        "body": "Diese Cookies sind für den ordnungsgemäßen Betrieb der Website notwendig. Sie ermöglichen grundlegende Funktionen wie die Seitennavigation, den Zugriff auf geschützte Bereiche und die Nutzung des Warenkorbs.",
+        "status": "Können nicht deaktiviert werden"
+      },
+      "performance": {
+        "title": "Leistungs-Cookies",
+        "body": "Diese Cookies erfassen und übermitteln Informationen anonym. So können wir nachvollziehen, wie Besucher unsere Website nutzen, und ihre Leistung verbessern.",
+        "status": "Können deaktiviert werden"
+      },
+      "functional": {
+        "title": "Funktionale Cookies",
+        "body": "Diese Cookies ermöglichen erweiterte Funktionen und eine individuelle Nutzung, zum Beispiel indem sie Ihre Sprach- oder Regionseinstellung speichern. Sie können von uns oder von Drittanbietern gesetzt werden.",
+        "status": "Können deaktiviert werden"
+      },
+      "advertising": {
+        "title": "Werbe-Cookies",
+        "body": "Diese Cookies werden verwendet, um Ihnen relevantere Werbung zu zeigen und die Häufigkeit zu begrenzen, mit der dieselbe Anzeige erscheint.",
+        "status": "Können deaktiviert werden"
+      }
+    },
+    "preferences": {
+      "title": "Cookie-Einstellungen verwalten",
+      "intro": "Sie können Ihre Cookie-Einstellungen jederzeit verwalten. In den meisten Browsern können Sie Cookies in den Einstellungen steuern. Sie können:",
+      "options": {
+        "0": "Ansehen, welche Cookies auf Ihrem Gerät gespeichert sind",
+        "1": "Alle oder einzelne Cookies löschen",
+        "2": "Das Setzen von Cookies blockieren",
+        "3": "Ihren Browser so einstellen, dass er Sie beim Setzen von Cookies benachrichtigt"
+      },
+      "note": "Bitte beachten Sie, dass die Deaktivierung bestimmter Cookies die Funktionen unserer Website beeinträchtigen kann."
+    },
+    "thirdParty": {
+      "title": "Cookies von Drittanbietern",
+      "body": "Einige Cookies auf unserer Website werden von Drittanbietern gesetzt, darunter Analyseanbieter und Zahlungsdienstleister. Diese Drittanbieter haben eigene Datenschutzrichtlinien, die Sie lesen sollten."
+    },
+    "updates": {
+      "title": "Änderungen an dieser Richtlinie",
+      "body": "Wir können diese Cookie-Richtlinie gelegentlich aktualisieren, um Änderungen unserer Vorgehensweise oder andere betriebliche, rechtliche oder regulatorische Gründe zu berücksichtigen. Besuchen Sie diese Seite regelmäßig, um über unsere Verwendung von Cookies informiert zu bleiben."
+    }
+  },
+  "lastUpdated": "Zuletzt aktualisiert: Dezember 2024"
+}

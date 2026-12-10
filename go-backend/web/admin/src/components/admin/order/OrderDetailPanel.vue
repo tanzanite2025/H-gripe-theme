@@ -1,5 +1,5 @@
 <template>
-  <DialogContent size="xl" class="max-h-[90dvh] overflow-y-auto">
+  <DialogContent size="xl" mobile-height="available" class="max-h-[90dvh] overflow-y-auto">
     <DialogHeader>
       <DialogTitle>订单详情</DialogTitle>
       <DialogDescription>{{ currentOrder?.order_number || '订单信息' }}</DialogDescription>

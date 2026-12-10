@@ -1,0 +1,132 @@
+{
+  "title": "Uiterlijk en aanpassing van carbonvelgen",
+  "seo": {
+    "title": "Carbon velgafwerkingen en weefpatronen: UD, verfloos, 3K/12K en laserlogo's",
+    "description": "Vergelijk UD-coatings, ruwe/verfloze carbonafwerkingen, 3K/12K twill- en marmerpatronen, en matte versus glanzende velgen. Ontdek laserlogo's en aangepaste doorlooptijden.",
+    "imageAlt": "Lasergraveren van een logo op een koolstofvezelvelg",
+    "breadcrumbHome": "Thuis",
+    "videoName": "Lasergraveren van een logo op een carbon fietsvelg",
+    "videoDescription": "Fabrieksbeelden van laserapparatuur die een logo graveert op een carbon fietsvelg. Dit is een logo-gravure; laserbehandeling van een remspoor heeft afzonderlijke wisselwerkingen tussen wrijving en koolstofoppervlak."
+  },
+  "intro": "Onze huidige focus ligt op UD-coatings, verfloze oppervlakken en lasergegraveerde logo's. Kies tussen een UD-coating en een verfloos oppervlak en bevestig vervolgens de logomethode voor de door u gekozen afwerking. Andere uitvoeringen zijn op maat verkrijgbaar en vereisen extra productietijd.",
+  "primaryAppearance": {
+    "label": "Huidige focus",
+    "ud": {
+      "name": "UD-coating",
+      "description": "Onze belangrijkste optie voor velgcoating geeft het oppervlak een eenvoudig uiterlijk. Het kan ook worden aangebracht over 3K-koolstofweefsel; raadpleeg de specifieke velgspecificaties voor het onderliggende materiaal en de lay-out."
+    },
+    "paintless": {
+      "name": "Verfloos oppervlak",
+      "description": "Behoudt het koolstofoppervlak zonder extra lakproces. Dit is onze belangrijkste oppervlakteafwerking."
+    },
+    "laserLogo": {
+      "name": "Lasergegraveerde logo's",
+      "description": "Onze belangrijkste methode voor het toevoegen van logo's en belettering. Logo graveren heeft een ander doel dan laserbehandeling van een remspoor."
+    }
+  },
+  "customizationLeadTime": "Andere koolstofpatronen, geverfde afwerkingen en glansniveaus zijn nog steeds verkrijgbaar op maat, met langere productietijden dan onze belangrijkste opties. Bevestig de beschikbaarheid en de extra tijd voor uw velgmodel en -ontwerp voordat u bestelt.",
+  "images": {
+    "weavePatternsAlt": "Uiterlijkvergelijking van een UD-coating en vlinder-, marmer-, 3K- en 12K-carbonvelgpatronen",
+    "weavePatternsCaption": "Uiterlijkreferentie · UD-coating is onze belangrijkste optie; andere verschijningen vereisen maatwerk",
+    "surfaceFinishesAlt": "Vergelijking van matte, satijnen, glanzende, verfloze en kristallen carbon velgafwerkingen",
+    "surfaceFinishesCaption": "Oppervlaktereferentie · Verfloos is onze belangrijkste optie; bevestig aangepaste levertijden voor andere afwerkingen"
+  },
+  "sections": {
+    "primaryAppearance": "Onze belangrijkste verschijningsopties",
+    "customAppearance": "Aangepaste koolstofweefselpatronen en oppervlakteafwerkingen",
+    "weavePatterns": "Koolstofvezelweefselpatronen: 3K, 12K, Twill en marmer",
+    "glossLevels": "Matte versus satijn versus glanzende carbon velgen",
+    "brakeTracks": "Hittebestendigheid en oppervlaktebehandeling van remsporen",
+    "laserEngraving": "Lasergegraveerde logo's"
+  },
+  "rimBrakeOnly": "(Alleen velgrem)",
+  "weaves": {
+    "butterfly": {
+      "name": "Vlinder",
+      "description": "Uniek organisch patroon met hoge visuele impact."
+    },
+    "marble": {
+      "name": "Marmer",
+      "description": "Steenachtige textuur, krachtig en onderscheidend."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Klassiek dambord met een evenwichtige uitstraling."
+    },
+    "threeKTwillVertical": {
+      "name": "3K-keperstof (verticaal)",
+      "description": "Diagonaal weefsel met een dynamische uitstraling."
+    },
+    "threeKTwillHorizontal": {
+      "name": "3K-keperstof (horizontaal)",
+      "description": "Horizontale twill met een moderne esthetiek."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Grof geweven met krachtige visuele textuur."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K keperstof (verticaal)",
+      "description": "Gedurfd diagonaal weefsel in een verticale lay-out."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K keperstof (horizontaal)",
+      "description": "Horizontale twill met een agressieve stijl."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Mat",
+      "description": "Een laagglanzend uiterlijk. Bevestig de oppervlaktebehandeling en aangepaste doorlooptijd."
+    },
+    "satin": {
+      "name": "Satijn",
+      "description": "Zachte glans met uitgebalanceerde textuur."
+    },
+    "glossy": {
+      "name": "Glanzend",
+      "description": "Hoge glans met een premium uitstraling."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Hittebestendigheid remspoor: 260°C",
+    "resinDescription": "We gebruiken een geoptimaliseerd harssysteem voor hoge temperaturen. De hittebestendigheidsspecificatie voor het remspoor als geheel bedraagt ​​260°C.",
+    "recommendedLabel": "Aanbevolen eerste keuze",
+    "standardTitle": "Standaard remspoor met een geoptimaliseerd oppervlak",
+    "standardDescription": "Wij raden het standaard uiterlijk met zijn reeds geoptimaliseerde oppervlak aan als eerste keuze voor een remspoor. Het specifieke oppervlak is afhankelijk van het gekozen velgmodel.",
+    "optionalLabel": "Optioneel maatwerk · Denk na over de afweging",
+    "laserTitle": "Laserbehandelde rembaan",
+    "laserBenefit": "Voor de rembaan zijn laserbehandeling en andere oppervlaktebehandelingen beschikbaar. Laserbehandeling verhoogt de oppervlaktewrijving.",
+    "laserTradeoff": "Laserbehandeling heeft ook invloed op de buitenste koolstofvezellaag. Hoewel deze configuraties zijn getest, maakt het testen ze nog niet tot een perfecte oplossing. Overweeg deze afweging voordat u een keuze maakt."
+  },
+  "laser": {
+    "body": "Lasergraveren is onze belangrijkste methode voor het toevoegen van logo’s en belettering. Nadat u een UD-coating of een verfloos oppervlak hebt gekozen, bevestigt u de plaatsing van het logo en het graveereffect voor uw specifieke afwerking. Traditionele emblemen, geschilderde afbeeldingen en andere opties zijn op maat verkrijgbaar met extra productietijd.",
+    "bullets": {
+      "0": "Creëert het logo op het velgoppervlak zonder een afzonderlijk embleem aan te brengen.",
+      "1": "Bevestig het artwork, de plaatsing en het gewenste uiterlijk voordat u bestelt.",
+      "2": "Andere logomethoden blijven beschikbaar op maat; bevestig de extra productietijd afzonderlijk."
+    },
+    "guideNote": "Deze video toont het graveren van logo's. Zie het gedeelte over de remsporen hierboven voor het wrijvingsvoordeel en de wisselwerking tussen het koolstofoppervlak van laserbehandelde remsporen.",
+    "videoAlt": "Carbon velglogo lasergraveren procesvideo",
+    "watchVideo": "Bekijk de video over het graveren van logo's"
+  },
+  "selectionAdvice": {
+    "footer": "Voor OEM-, team- of merkbestellingen kunt u contact met ons opnemen om het velgmodel, het logo-artwork, de uiterlijkeis en de doorlooptijd te bevestigen."
+  },
+  "relatedResources": {
+    "title": "Gerelateerde handleidingen en aangepaste bestellingen",
+    "buyingGuide": {
+      "title": "Uiterlijk van de wielset en logogids",
+      "description": "Lees meer over het kiezen van wielsetuiterlijk en logo's."
+    },
+    "oemCustomization": {
+      "title": "OEM/ODM-aanpassing",
+      "description": "Ontdek de beschikbare services voor team- en merkbestellingen."
+    },
+    "customizationContact": {
+      "title": "Bevestig uw ontwerp en doorlooptijd",
+      "description": "Neem contact met ons op om het velgmodel, het logo-artwork, de afwerking en de productietijd te bevestigen."
+    }
+  },
+  "closeVideo": "Sluit video"
+}

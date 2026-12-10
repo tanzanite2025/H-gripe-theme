@@ -1,0 +1,53 @@
+{
+  "title": "Dasar Kuki",
+  "pageIntro": "Halaman ini menerangkan cara kami menggunakan kuki dan teknologi serupa untuk menambah baik pengalaman pelayaran anda.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Apakah kuki?",
+      "body": "Kuki ialah fail teks kecil yang disimpan pada peranti anda apabila anda melawati laman web. Kuki membantu laman mengingati pilihan anda dan menambah baik pengalaman pelayaran."
+    },
+    "types": {
+      "title": "Jenis kuki yang kami gunakan",
+      "essential": {
+        "title": "Kuki penting",
+        "body": "Kuki ini diperlukan supaya laman web berfungsi dengan baik. Kuki ini membolehkan ciri asas seperti navigasi halaman, akses ke bahagian selamat dan fungsi troli beli-belah.",
+        "status": "Tidak boleh dilumpuhkan"
+      },
+      "performance": {
+        "title": "Kuki prestasi",
+        "body": "Kuki ini mengumpul dan melaporkan maklumat secara tanpa nama untuk membantu kami memahami cara pelawat menggunakan laman serta menambah baik prestasinya.",
+        "status": "Boleh dilumpuhkan"
+      },
+      "functional": {
+        "title": "Kuki fungsi",
+        "body": "Kuki ini membolehkan fungsi tambahan dan pemperibadian, seperti mengingati pilihan bahasa atau wilayah anda. Kuki ini mungkin ditetapkan oleh kami atau penyedia pihak ketiga.",
+        "status": "Boleh dilumpuhkan"
+      },
+      "advertising": {
+        "title": "Kuki pengiklanan",
+        "body": "Kuki ini digunakan untuk menyampaikan iklan yang lebih berkaitan dengan minat anda. Kuki ini juga membantu mengehadkan kekerapan iklan yang sama dipaparkan.",
+        "status": "Boleh dilumpuhkan"
+      }
+    },
+    "preferences": {
+      "title": "Mengurus pilihan kuki anda",
+      "intro": "Anda boleh mengurus pilihan kuki pada bila-bila masa. Kebanyakan pelayar web membolehkan anda mengawal kuki melalui tetapan. Anda boleh:",
+      "options": {
+        "0": "Melihat kuki yang disimpan pada peranti anda",
+        "1": "Memadam semua atau kuki tertentu",
+        "2": "Menyekat kuki daripada ditetapkan",
+        "3": "Menetapkan pelayar supaya memberitahu anda apabila kuki ditetapkan"
+      },
+      "note": "Harap maklum bahawa melumpuhkan kuki tertentu mungkin menjejaskan fungsi laman web."
+    },
+    "thirdParty": {
+      "title": "Kuki pihak ketiga",
+      "body": "Sesetengah kuki di laman kami ditetapkan oleh perkhidmatan pihak ketiga, termasuk penyedia analitik dan pemproses pembayaran. Pihak ketiga ini mempunyai dasar privasi masing-masing dan kami menggalakkan anda menyemaknya."
+    },
+    "updates": {
+      "title": "Kemas kini dasar ini",
+      "body": "Kami mungkin mengemas kini Dasar Kuki ini untuk mencerminkan perubahan dalam amalan kami atau atas sebab operasi, undang-undang atau peraturan yang lain. Sila lawati halaman ini dari semasa ke semasa untuk mendapatkan maklumat terkini tentang penggunaan kuki kami."
+    }
+  },
+  "lastUpdated": "Kali terakhir dikemas kini: Disember 2024"
+}

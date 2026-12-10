@@ -2,9 +2,9 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent
       size="full"
+      mobile-height="available"
       data-spoke-repair-kit-editor-dialog
-      class="!flex h-[94dvh] max-h-[calc(100dvh-1rem)] !w-[95dvw] !max-w-[95dvw] flex-col gap-0 overflow-hidden p-0"
-      style="overflow: hidden;"
+      class="admin-product-editor-dialog flex h-[94dvh] max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 data-[size=full]:w-[95dvw]"
       @open-auto-focus="handleSpokeRepairKitDialogOpenAutoFocus"
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="submitSpokeRepairKitProductForm">
@@ -13,15 +13,10 @@
       <DialogDescription>商品资料、清关、成本、媒体和发布设置独立维护；适配轮组型号是修补件专用的购买选项。</DialogDescription>
         </DialogHeader>
 
-        <div ref="scrollContainer" class="min-h-0 min-w-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 pt-4 [scrollbar-gutter:stable]" @wheel.stop @touchmove.stop>
-          <ol class="grid gap-1.5 rounded-lg border border-dashed bg-muted/20 p-2 text-[14px] text-muted-foreground sm:grid-cols-2 xl:grid-cols-5">
-            <li v-for="step in editorSteps" :key="step.no" class="flex min-w-0 items-center gap-2 rounded-md bg-background/70 px-2.5 py-1.5">
-              <span class="font-mono text-[14px] font-black text-primary">{{ step.no }}</span>
-              <strong class="min-w-0 truncate text-foreground">{{ step.label }}</strong>
-            </li>
-          </ol>
+        <ProductEditorSectionNavigation :sections="spokeRepairKitEditorSections" :scroll-container="scrollContainer" />
 
-          <AdminFormSection title="基础信息" description="商品基础识别信息直接写入商品；分类固定为“轮组配件 / 辐条修补件”。">
+        <div ref="scrollContainer" class="min-h-0 min-w-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 pt-4 [scrollbar-gutter:stable]" @wheel.stop @touchmove.stop>
+          <AdminFormSection id="spoke-repair-kit-basic-information" tabindex="-1" title="基础信息">
             <div class="grid gap-4 md:grid-cols-3">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="clearSpokeRepairKitFormError('name')" />
@@ -36,6 +31,9 @@
                     </SelectItem>
                   </SelectContent>
                 </Select>
+              </AdminFormField>
+              <AdminFormField label="商品分类" required :error="errors.category">
+                <Input :model-value="categoryDisplayPath" aria-label="商品分类" disabled />
               </AdminFormField>
               <AdminFormField label="Slug" required :error="errors.slug">
                 <Input v-model="form.slug" class="font-mono" placeholder="例如 dt-swiss-spoke-repair-kit" @input="clearSpokeRepairKitFormError('slug')" />
@@ -56,6 +54,8 @@
           </AdminFormSection>
 
           <ProductCustomsSection
+            id="spoke-repair-kit-customs-information"
+            tabindex="-1"
             :form="form"
             :errors="errors"
             :customs-classifications="availableSpokeRepairKitCustomsClassifications"
@@ -66,7 +66,7 @@
             @clear-error="clearSpokeRepairKitFormError"
           />
 
-          <AdminFormSection title="适配轮组型号" description="只能从已核验的轮组型号目录中多选；这些型号会直接成为前台买家的单选项。">
+          <AdminFormSection id="spoke-repair-kit-compatible-wheelsets" tabindex="-1" title="适配轮组型号" description="只能从已核验的轮组型号目录中多选；这些型号会直接成为前台买家的单选项。">
             <SpokeRepairKitModelPicker
               :models="models"
               :selected-keys="form.model_keys"
@@ -78,7 +78,7 @@
             <p v-if="errors.model_keys" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.model_keys }}</p>
           </AdminFormSection>
 
-          <AdminFormSection title="销售 SKU" description="修补包使用一个销售 SKU；价格、重量和库存仍按现有 SKU 字段保存。">
+          <AdminFormSection id="spoke-repair-kit-sales-variants" tabindex="-1" title="销售 SKU" description="修补包使用一个销售 SKU；价格、重量和库存仍按现有 SKU 字段保存。">
             <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
               <AdminFormField label="SKU" required :error="errors.variants">
                 <Input v-model="defaultSpokeRepairKitSalesVariant.sku" class="font-mono" placeholder="例如 DT-SPOKE-KIT" @input="clearSpokeRepairKitFormError('variants')" />
@@ -117,6 +117,8 @@
           />
 
           <ProductMediaSection
+            id="spoke-repair-kit-media-section"
+            tabindex="-1"
             :media-items="form.media"
             :variants="form.variants"
             :uploading="uploadingMedia"
@@ -159,6 +161,7 @@ import { toast } from 'vue-sonner'
 import productApi from '@/api/products'
 import spokeRepairKitCatalogApi, { type SpokeRepairKitCatalogModel } from '@/api/spokeRepairKitCatalog'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
+import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import ProductCustomsSection from '@/components/admin/product/ProductCustomsSection.vue'
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
@@ -192,12 +195,12 @@ interface CustomsClassificationRecord {
   status?: string
 }
 
-const editorSteps = [
-  { no: '01', label: '基础识别' },
-  { no: '02', label: '清关资料' },
-  { no: '03', label: '适配型号' },
-  { no: '04', label: 'SKU 与成本' },
-  { no: '05', label: '媒体与发布' },
+const spokeRepairKitEditorSections = [
+  { id: 'spoke-repair-kit-basic-information', label: '基础识别' },
+  { id: 'spoke-repair-kit-customs-information', label: '清关资料' },
+  { id: 'spoke-repair-kit-compatible-wheelsets', label: '适配型号' },
+  { id: 'spoke-repair-kit-sales-variants', label: 'SKU 与成本' },
+  { id: 'spoke-repair-kit-media-section', label: '媒体与发布' },
 ]
 
 const props = withDefaults(defineProps<{
@@ -205,6 +208,7 @@ const props = withDefaults(defineProps<{
   mode?: 'create' | 'edit'
   product?: Record<string, any> | null
   categoryId?: number | string | null
+  categoryDisplayPath?: string
   brands?: BrandRecord[]
   defaultLocale?: string
   currency?: string
@@ -220,6 +224,7 @@ const props = withDefaults(defineProps<{
   mode: 'create',
   product: null,
   categoryId: null,
+  categoryDisplayPath: '',
   brands: () => [],
   defaultLocale: 'en',
   currency: 'USD',
@@ -555,14 +560,3 @@ watch(() => props.product, (product) => {
   void loadSpokeRepairKitSupplierCostData()
 })
 </script>
-
-<style scoped>
-:global([data-spoke-repair-kit-editor-dialog]) {
-  display: flex !important;
-  overflow: hidden !important;
-}
-
-:global([data-spoke-repair-kit-editor-dialog] > form) {
-  min-height: 0;
-}
-</style>

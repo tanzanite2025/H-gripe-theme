@@ -1,0 +1,21 @@
+{
+  "title": "보증",
+  "tabs": {
+    "damagedLost": {
+      "label": "파손 또는 분실 상품",
+      "description": "상품이 파손된 상태로 도착했거나 배송에서 누락된 경우의 처리 방법입니다."
+    },
+    "warranty": {
+      "label": "보증",
+      "description": "보증 범위와 기간, 기본적인 신청 절차를 확인하세요."
+    },
+    "accidentalDamage": {
+      "label": "사고로 인한 손상",
+      "description": "주행 또는 취급 중 사고로 발생한 손상에 대한 지원입니다."
+    },
+    "submitWarranty": {
+      "label": "보증 청구 제출",
+      "description": "서류를 제출하고 보증 청구를 시작하세요."
+    }
+  }
+}

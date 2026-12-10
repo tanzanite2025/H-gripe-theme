@@ -1,0 +1,358 @@
+{
+  "meta": {
+    "title": "Factory-Direct Carbon Rims & Wheelsets",
+    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+  },
+  "hero": {
+    "title": "Factory-Direct Carbon Rims & Wheelsets",
+    "welcome": "WELCOME!",
+    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
+    "stackAriaLabel": "Hero image cards",
+    "dotAriaLabel": "Go to card {index}",
+    "cards": {
+      "0": {
+        "alt": "Factory-direct carbon rims and wheelsets"
+      },
+      "1": {
+        "alt": "Carbon pre-mold layup workshop"
+      },
+      "2": {
+        "alt": "Final inspection and packing"
+      }
+    },
+    "cta": {
+      "shop": "Shop",
+      "about": "About",
+      "pictureWarehouse": "Gallery"
+    }
+  },
+  "trust": {
+    "title": "放心购物"
+  },
+  "mainProductCategories": {
+    "eyebrow": "本店精选",
+    "heading": "本店主力产品精选",
+    "shopAll": "查看所有商品",
+    "cardAction": "查看更多",
+    "localeFallbackTitle": "正在使用默认精选",
+    "localeFallbackDescription": "当前语言的本店精选暂未单独配置。",
+    "loadingTitle": "正在加载本店精选",
+    "loadingDescription": "正在准备当前精选展示。",
+    "errorTitle": "本店精选暂时无法显示",
+    "errorDescription": "你仍可浏览全部商品。",
+    "emptyConfiguredTitle": "本店精选正在准备中",
+    "emptyConfiguredDescription": "精选内容更新期间，你仍可浏览全部商品。",
+    "emptyUnconfiguredTitle": "本店精选暂未设置",
+    "emptyUnconfiguredDescription": "你可以先浏览全部商品。"
+  },
+  "storePicksGuide": {
+    "precisionMatching": {
+      "title": "需要精准匹配？",
+      "description": "下方可查看如何选择。",
+      "action": "查看如何选择"
+    },
+    "customProduction": {
+      "title": "批量定制或寻求合作？",
+      "description": "查看我们的定制与生产全流程。",
+      "action": "查看定制流程"
+    },
+    "productGallery": {
+      "title": "或者先查看我们的产品图集？",
+      "description": "先了解产品图集，再决定选择。",
+      "action": "查看产品图集"
+    },
+    "paymentSafety": {
+      "title": "支付与售后安全",
+      "description": "查看放心购物中的支付与售后保障。",
+      "action": "查看安全保障"
+    },
+    "quickbuyBuild": {
+      "title": "想与众不同，自选配件组装轮组？",
+      "description": "打开 QuickBuy 步骤选择弹窗，自选配件组装轮组。",
+      "action": "打开 QuickBuy"
+    }
+  },
+  "shopWithConfidence": {
+    "eyebrow": "付款保障",
+    "subtitle": "使用你熟悉的支付服务商完成付款。支持直接付款、企业对公付款和发票支持，需要时也有清晰的服务入口。",
+    "paymentMethodsLabel": "支持的支付方式",
+    "paymentAssurances": {
+      "0": "支付信息由支付服务商安全处理。",
+      "1": "本店不会存储完整卡号、CVV 或 PIN。"
+    },
+    "cards": {
+      "securePayment": {
+        "title": "安全支付",
+        "description": "结账时可选择受信任的银行卡或钱包支付服务商。",
+        "action": "查看支付安全"
+      },
+      "paymentVerification": {
+        "title": "付款方式与发票",
+        "description": "支持直接付款、企业对公付款和发票开具，方便采购与结算。",
+        "action": "查看付款与发票"
+      },
+      "deliverySupport": {
+        "title": "订单与配送支持",
+        "description": "保留订单号或支付服务商凭证；需要核实付款或咨询配送时，客服可以协助跟进。",
+        "action": "查看配送说明"
+      },
+      "afterSalesSupport": {
+        "title": "保修与售后支持",
+        "description": "遇到运输损坏、保修或退换问题，可通过专门的支持入口提交和跟进。",
+        "action": "查看保修与售后"
+      }
+    }
+  },
+  "whyChooseUs": {
+    "title": "为什么选择我们",
+    "subtitle": "工厂直造碳纤维轮圈与手工编制轮组，流程透明、品质稳定，并提供面向 OEM 的支持。",
+    "items": {
+      "0": {
+        "title": "OEM 级制造",
+        "description": "为需要稳定产出、清晰沟通和可重复结果的品牌与车轮制造商打造。",
+        "bullets": {
+          "0": "支持轮圈和轮组的 OEM/ODM 项目",
+          "1": "按规格生产并进行版本变更控制",
+          "2": "确保不同批次拥有一致的表面处理"
+        }
+      },
+      "1": {
+        "title": "可追溯的质量检验流程",
+        "description": "质量来自流程。通过关键检查点及早发现问题，保持品质稳定。",
+        "bullets": {
+          "0": "来料检查与生产过程检验",
+          "1": "包装发货前的最终检验",
+          "2": "关键工序记录与可追溯管理"
+        }
+      },
+      "2": {
+        "title": "定制铺层与表面处理",
+        "description": "可根据目标刚度、骑行感受和品牌风格进行选择，同时兼顾可靠性。",
+        "bullets": {
+          "0": "针对公路、Gravel 与 MTB 场景调整铺层",
+          "1": "支持贴花、喷涂和表面处理等外观方案",
+          "2": "生产前确认完整规格"
+        }
+      },
+      "3": {
+        "title": "经过测试的标准与交期",
+        "description": "我们验证产品性能并提前提供交期范围，方便规划组装与上市。",
+        "bullets": {
+          "0": "测试设备与内部标准",
+          "1": "样品及量产排期的清晰报价",
+          "2": "针对运输安全设计的包装与发货流程"
+        }
+      },
+      "4": {
+        "title": "精准轮组编制",
+        "description": "由经验丰富的技师手工编制碳纤维轮组，注重平衡、耐用性与整洁的最终质感。",
+        "bullets": {
+          "0": "辐条张力平衡与应力释放步骤",
+          "1": "支持主流花鼓及多种编法",
+          "2": "为真实骑行环境打造的一致编制品质"
+        }
+      },
+      "5": {
+        "title": "工具、标准与对标",
+        "description": "我们使用现代化设备，并借鉴对高端花鼓和轮组拆解研究积累的实践经验。",
+        "bullets": {
+          "0": "经过校准的校圈和张力测量工具",
+          "1": "参考高端零部件拆解经验制定编制标准",
+          "2": "以流程纪律提升规模化生产的可重复性"
+        }
+      }
+    }
+  },
+  "features": {
+    "title": "Performance, Built In-House",
+    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "items": {
+      "qc": {
+        "title": "Consistent QC, Reliable Results",
+        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+      },
+      "options": {
+        "title": "Road / Gravel / MTB Options",
+        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+      },
+      "oem": {
+        "title": "OEM/ODM & Custom Layup",
+        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+      },
+      "lightweight": {
+        "title": "Lightweight Without Compromise",
+        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+      }
+    }
+  },
+  "factoryStories": {
+    "title": "Factory Stories",
+    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
+    "readMore": "Read more",
+    "viewAll": "View all",
+    "items": {
+      "0": {
+        "title": "Carbon Layup in Action",
+        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+      },
+      "1": {
+        "title": "Quality Control Checklist",
+        "description": "A practical look at the QC steps we run before every shipment."
+      },
+      "2": {
+        "title": "From Mold to Finish",
+        "description": "A tour of our process—from molding to finishing details."
+      },
+      "3": {
+        "title": "Built for Real Riding",
+        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+      }
+    }
+  },
+  "featuredProducts": {
+    "title": "Featured Products",
+    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
+    "viewAll": "Shop all",
+    "eyebrow": "轮组精选",
+    "heading": "精选轮组",
+    "description": "查看店内精选轮组、当前价格、评分，并快速进入产品详情页。",
+    "shopAll": "查看全部轮组",
+    "mobilePagesLabel": "推荐轮组分页",
+    "mobilePageLabel": "显示推荐轮组第 {page} 页",
+    "moreAvailable": "查看全部 {count} 款轮组",
+    "moreAvailableUnknown": "查看全部轮组",
+    "items": {
+      "0": {
+        "title": "Carbon Rim Set",
+        "description": "A lightweight rim option designed for consistent builds.",
+        "price": "From $—"
+      },
+      "1": {
+        "title": "Carbon Wheelset",
+        "description": "A complete wheelset built for speed and reliability.",
+        "price": "From $—"
+      },
+      "2": {
+        "title": "Gravel-Ready Build",
+        "description": "Specs tuned for mixed terrain and real-world durability.",
+        "price": "From $—"
+      },
+      "3": {
+        "title": "MTB Option",
+        "description": "Rugged configurations for trail and off-road use.",
+        "price": "From $—"
+      }
+    }
+  },
+  "wheelsetStandards": {
+    "eyebrow": "轮组标准",
+    "title": "在发货前，我们会检查这些项目",
+    "ariaLabel": "轮组标准",
+    "previous": "显示上一项轮组标准",
+    "next": "显示下一项轮组标准",
+    "progress": "轮组标准进度",
+    "showStep": "显示第 {step} 项轮组标准",
+    "steps": {
+      "0": {
+        "step": "01 / 调圈",
+        "title": "检查调圈精度",
+        "description": "在终检前，会在校正台上检查径向和横向跳动。",
+        "visualLabel": "跳动",
+        "visualValue": "百分表检查"
+      },
+      "1": {
+        "step": "02 / 张力",
+        "title": "平衡辐条张力",
+        "description": "张力会逐步建立，并在整只车轮上检查，确保受力均匀。",
+        "visualLabel": "张力",
+        "visualValue": "均匀受力"
+      },
+      "2": {
+        "step": "03 / 应力释放",
+        "title": "包含应力释放",
+        "description": "在最后一次张力与跳动检查前完成应力释放，帮助轮组稳定。",
+        "visualLabel": "应力",
+        "visualValue": "完成释放"
+      },
+      "3": {
+        "step": "04 / 对中",
+        "title": "核对碟形与对中",
+        "description": "根据选择的车架和传动配置，检查花鼓位置、圈中心和碟形。",
+        "visualLabel": "对中",
+        "visualValue": "完成核对"
+      },
+      "4": {
+        "step": "05 / 配置",
+        "title": "遵循所选配置",
+        "description": "垫带、气嘴、塔基等装配细节会对应你选择的轮组配置。",
+        "visualLabel": "配置",
+        "visualValue": "按规格完成"
+      },
+      "5": {
+        "step": "06 / 终检",
+        "title": "完成最终质检",
+        "description": "包装前会对成品轮组进行最后检查，并核对其与订单配置一致。",
+        "visualLabel": "质量",
+        "visualValue": "完成签核"
+      }
+    }
+  },
+  "brandPhotoCarousel": {
+    "eyebrow": "图库",
+    "title": "品牌图片",
+    "viewMore": "查看更多",
+    "ariaLabel": "品牌图片轮播",
+    "previous": "显示上一张品牌图片",
+    "next": "显示下一张品牌图片",
+    "progress": "品牌图片进度",
+    "showSlide": "显示第 {slide} 个品牌图库",
+    "lightboxClose": "关闭图库",
+    "lightboxPreviousImage": "上一张图片",
+    "lightboxNextImage": "下一张图片",
+    "lightboxImageThumbnails": "图库图片缩略图",
+    "lightboxLoadingDetails": "正在加载图库详情...",
+    "lightboxNoImage": "暂无图片",
+    "lightboxRelatedProducts": "关联产品",
+    "lightboxNoRelatedProducts": "暂未配置关联产品。"
+  },
+  "innovationRd": {
+    "title": "Innovation & R&D",
+    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
+    "readMore": "Read more",
+    "items": {
+      "0": {
+        "title": "Protected Design Work",
+        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "bullets": {
+          "0": "Original concepts developed with long-term product roadmaps",
+          "1": "Design iterations tracked with clear revisions and validation notes",
+          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+        }
+      },
+      "1": {
+        "title": "Silent Near‑Zero Engagement Hub",
+        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "bullets": {
+          "0": "Engagement concept tuned for responsiveness without harsh sound",
+          "1": "Balance targets: weight, durability, and serviceability",
+          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+        }
+      },
+      "2": {
+        "title": "Next‑Gen Carbon Wheel Platforms",
+        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "bullets": {
+          "0": "Lighter rim development with strict stability and consistency goals",
+          "1": "Integrated carbon wheelset direction for improved structural stability",
+          "2": "Prototypes validated through build feedback and in-house test workflows"
+        }
+      }
+    }
+  },
+  "finalCta": {
+    "title": "Ready to Build Your Next Set?",
+    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
+    "primary": "Shop",
+    "secondary": "Gallery"
+  }
+}

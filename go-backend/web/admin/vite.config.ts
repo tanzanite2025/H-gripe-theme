@@ -11,7 +11,7 @@ const sharedPortConfigurationPath = resolve(projectRoot, '../../../nuxt-i18n/con
 // Standalone admin image builds do not include the repository-root port file.
 const localDevelopmentPortConfiguration = existsSync(sharedPortConfigurationPath)
   ? JSON.parse(readFileSync(sharedPortConfigurationPath, 'utf8')) as { admin: number; api: number }
-  : { admin: 10242, api: 10241 }
+  : { admin: 20242, api: 20241 }
 const adminPort = Number(process.env.VITE_PORT || localDevelopmentPortConfiguration.admin)
 const apiOrigin = process.env.VITE_API_ORIGIN || `http://localhost:${localDevelopmentPortConfiguration.api}`
 

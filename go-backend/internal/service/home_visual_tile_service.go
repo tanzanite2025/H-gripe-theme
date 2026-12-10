@@ -5,7 +5,9 @@ import (
 	"errors"
 	"fmt"
 	"mime/multipart"
+	"net/url"
 	"path"
+	"strconv"
 	"strings"
 	"time"
 
@@ -19,18 +21,20 @@ import (
 )
 
 var (
-	ErrHomeVisualTileKeyRequired            = errors.New("visual showcase key is required")
-	ErrHomeVisualTileLocaleRequired         = errors.New("visual showcase locale is required")
-	ErrHomeVisualTileItemLimit              = errors.New("visual showcase item limit exceeded")
-	ErrHomeVisualTileTitleRequired          = errors.New("visual showcase item title is required")
-	ErrHomeVisualTileAltTextRequired        = errors.New("visual showcase item alt text is required")
-	ErrHomeVisualTileImageRequired          = errors.New("visual showcase item image is required")
-	ErrHomeVisualTileImageInvalid           = errors.New("visual showcase item image is not a visual showcase upload")
-	ErrHomeVisualTileStorageUnavailable     = errors.New("visual showcase storage is unavailable")
-	ErrHomeVisualTileUploadFileRequired     = errors.New("visual showcase upload file is required")
-	ErrHomeVisualTileItemCountInvalid       = errors.New("visual showcase item count is invalid")
-	ErrHomeVisualTileImageDimensionsInvalid = errors.New("visual showcase image dimensions are invalid")
-	ErrHomeVisualTileAspectRatioInvalid     = errors.New("visual showcase image aspect ratio is invalid")
+	ErrHomeVisualTileKeyRequired                  = errors.New("visual showcase key is required")
+	ErrHomeVisualTileLocaleRequired               = errors.New("visual showcase locale is required")
+	ErrHomeVisualTileItemLimit                    = errors.New("visual showcase item limit exceeded")
+	ErrHomeVisualTileTitleRequired                = errors.New("visual showcase item title is required")
+	ErrHomeVisualTileAltTextRequired              = errors.New("visual showcase item alt text is required")
+	ErrHomeVisualTileImageRequired                = errors.New("visual showcase item image is required")
+	ErrHomeVisualTileImageInvalid                 = errors.New("visual showcase item image is not a visual showcase upload")
+	ErrHomeVisualTileStorageUnavailable           = errors.New("visual showcase storage is unavailable")
+	ErrHomeVisualTileProductRepositoryUnavailable = errors.New("product repository is unavailable")
+	ErrHomeVisualTileUploadFileRequired           = errors.New("visual showcase upload file is required")
+	ErrHomeVisualTileItemCountInvalid             = errors.New("visual showcase item count is invalid")
+	ErrHomeVisualTileImageDimensionsInvalid       = errors.New("visual showcase image dimensions are invalid")
+	ErrHomeVisualTileAspectRatioInvalid           = errors.New("visual showcase image aspect ratio is invalid")
+	ErrHomeVisualTileTargetInvalid                = errors.New("home main product target must select a category and products")
 )
 
 const (
@@ -77,10 +81,18 @@ type HomeVisualTilePublishedResult struct {
 }
 
 type HomeVisualTileService struct {
-	repo    *repository.HomeVisualTileRepository
-	storage storage.StorageService
-	outbox  *repository.OutboxRepository
-	siteURL string
+	repo     *repository.HomeVisualTileRepository
+	products *repository.ProductRepository
+	storage  storage.StorageService
+	outbox   *repository.OutboxRepository
+	siteURL  string
+}
+
+func (s *HomeVisualTileService) ConfigureProductRepository(products *repository.ProductRepository) {
+	if s == nil {
+		return
+	}
+	s.products = products
 }
 
 func NewHomeVisualTileService(repo *repository.HomeVisualTileRepository, storageSvc storage.StorageService, siteURLs ...string) *HomeVisualTileService {
@@ -203,6 +215,9 @@ func (s *HomeVisualTileService) UploadAdminImage(
 	if normalizedLocale == "" {
 		return nil, ErrHomeVisualTileLocaleRequired
 	}
+	if key == HomeMainProductCategoriesTileSetKey {
+		return nil, ErrHomeVisualTileImageInvalid
+	}
 	if s == nil || s.storage == nil {
 		return nil, ErrHomeVisualTileStorageUnavailable
 	}
@@ -213,8 +228,6 @@ func (s *HomeVisualTileService) UploadAdminImage(
 	switch key {
 	case HomeHeroVisualShowcaseTileSetKey:
 		specCode = upload.SpecVisualShowcaseHomeHero
-	case HomeMainProductCategoriesTileSetKey:
-		specCode = upload.SpecVisualShowcaseHomeCategories
 	}
 	if err := upload.ValidateSpecFile(file, string(specCode)); err != nil {
 		return nil, err
@@ -372,9 +385,17 @@ func (s *HomeVisualTileService) buildHomeVisualTile(
 		return homevisualtile.Tile{}, ErrHomeVisualTileImageRequired
 	}
 
-	storageKey := s.visualShowcaseStorageKeyFromInput(input.StorageKey, imageURL)
-	if storageKey == "" {
-		return homevisualtile.Tile{}, ErrHomeVisualTileImageInvalid
+	storageKey := ""
+	if tileSetKey == HomeMainProductCategoriesTileSetKey {
+		if strings.TrimSpace(input.StorageKey) != "" {
+			return homevisualtile.Tile{}, ErrHomeVisualTileImageInvalid
+		}
+		thumbnailURL = imageURL
+	} else {
+		storageKey = s.visualShowcaseStorageKeyFromInput(input.StorageKey, imageURL)
+		if storageKey == "" {
+			return homevisualtile.Tile{}, ErrHomeVisualTileImageInvalid
+		}
 	}
 
 	desktopOrder := input.DesktopOrder
@@ -409,7 +430,14 @@ func (s *HomeVisualTileService) buildHomeVisualTile(
 	}
 	width := input.Width
 	height := input.Height
-	if tileSetKey != HomeHeroVisualShowcaseTileSetKey {
+	if tileSetKey == HomeMainProductCategoriesTileSetKey {
+		if width <= 0 {
+			width = 1
+		}
+		if height <= 0 {
+			height = 1
+		}
+	} else if tileSetKey != HomeHeroVisualShowcaseTileSetKey {
 		defaultWidth, defaultHeight := homeVisualTileDefaultDimensions(tileSetKey)
 		if width <= 0 {
 			width = defaultWidth
@@ -418,18 +446,27 @@ func (s *HomeVisualTileService) buildHomeVisualTile(
 			height = defaultHeight
 		}
 	}
-	if err := validateHomeVisualTileDimensionsForTileSet(tileSetKey, width, height); err != nil {
-		return homevisualtile.Tile{}, err
+	if tileSetKey != HomeMainProductCategoriesTileSetKey {
+		if err := validateHomeVisualTileDimensionsForTileSet(tileSetKey, width, height); err != nil {
+			return homevisualtile.Tile{}, err
+		}
 	}
 
 	targetURL := strings.TrimSpace(input.TargetURL)
 	targetLabel := strings.TrimSpace(input.TargetLabel)
+	if tileSetKey == HomeMainProductCategoriesTileSetKey && !isValidHomeMainProductTargetURL(targetURL) {
+		return homevisualtile.Tile{}, ErrHomeVisualTileTargetInvalid
+	}
 	if tileSetKey == HomeHeroVisualShowcaseTileSetKey {
 		targetURL = ""
+		targetLabel = ""
+	} else if tileSetKey == HomeMainProductCategoriesTileSetKey {
 		targetLabel = ""
 	}
 	isPublished := input.IsPublished
 	if tileSetKey == HomeHeroVisualShowcaseTileSetKey {
+		isPublished = true
+	} else if tileSetKey == HomeMainProductCategoriesTileSetKey {
 		isPublished = true
 	}
 
@@ -451,6 +488,25 @@ func (s *HomeVisualTileService) buildHomeVisualTile(
 		Width:           width,
 		Height:          height,
 	}, nil
+}
+
+func isValidHomeMainProductTargetURL(value string) bool {
+	_, valid := homeMainProductIDFromTargetURL(value)
+	return valid
+}
+
+func homeMainProductIDFromTargetURL(value string) (uint, bool) {
+	parsed, err := url.ParseRequestURI(strings.TrimSpace(value))
+	if err != nil || parsed.IsAbs() || parsed.Host != "" || parsed.Fragment != "" || !strings.HasPrefix(parsed.Path, "/shop/") || path.Clean(parsed.Path) != parsed.Path {
+		return 0, false
+	}
+
+	query := parsed.Query()
+	if len(query) != 1 || len(query["product_id"]) != 1 {
+		return 0, false
+	}
+	productID, err := strconv.ParseUint(strings.TrimSpace(query.Get("product_id")), 10, 32)
+	return uint(productID), err == nil && productID > 0
 }
 
 func homeVisualTileRemovedStorageKeys(
@@ -571,10 +627,6 @@ func validateHomeVisualTileDimensionsForTileSet(tileSetKey string, width, height
 				height,
 			)
 		}
-	case HomeMainProductCategoriesTileSetKey:
-		if !isValidHomeVisualTileAspectRatio(width, height, 16, 9) {
-			return homeVisualTileAspectRatioError(tileSetKey, width, height)
-		}
 	default:
 		if !isValidHomeVisualTileAspectRatio(width, height, 3, 4) {
 			return homeVisualTileAspectRatioError(tileSetKey, width, height)
@@ -597,8 +649,6 @@ func homeVisualTileAspectRatioLabel(tileSetKey string) string {
 	switch strings.TrimSpace(tileSetKey) {
 	case HomeHeroVisualShowcaseTileSetKey:
 		return "1:1"
-	case HomeMainProductCategoriesTileSetKey:
-		return "16:9"
 	default:
 		return "3:4"
 	}
@@ -608,8 +658,6 @@ func homeVisualTileDefaultDimensions(tileSetKey string) (int, int) {
 	switch strings.TrimSpace(tileSetKey) {
 	case HomeHeroVisualShowcaseTileSetKey:
 		return HomeHeroVisualShowcaseImageDimension, HomeHeroVisualShowcaseImageDimension
-	case HomeMainProductCategoriesTileSetKey:
-		return 1600, 900
 	default:
 		return 900, 1200
 	}

@@ -1,0 +1,45 @@
+{
+  "title": "Kontrollera garantin",
+  "subtitle": "Kontrollera produktens garantistatus",
+  "loginRequired": "Logga in för att kontrollera produktens garanti.",
+  "loginButton": "Logga in",
+  "inputLabel": "Ange ditt ordernummer:",
+  "inputPlaceholder": "Till exempel: TZ202608230001",
+  "checkButton": "Kontrollera",
+  "helpText": "När beställningen har skickats kan du använda ordernumret för att se skickade varor och återstående garantitid.",
+  "months": "månader",
+  "days": "dagar",
+  "result": {
+    "valid": "Garantin gäller",
+    "expired": "Garantin har gått ut",
+    "notFound": "Leveransen hittades inte"
+  },
+  "fields": {
+    "orderNumber": "Ordernummer",
+    "productType": "Produkttyp",
+    "productName": "Produktnamn",
+    "shipDate": "Leveransdatum",
+    "warrantyPeriod": "Garantiperiod",
+    "warrantyUntil": "Garantin gäller till",
+    "remaining": "Återstående tid",
+    "expiredAgo": "Gick ut för {days} dagar sedan"
+  },
+  "records": {
+    "title": "Servicehistorik",
+    "noRecords": "Inga serviceärenden"
+  },
+  "actions": {
+    "checkAnother": "Kontrollera en annan beställning",
+    "contactSupport": "Kontakta kundtjänst"
+  },
+  "errors": {
+    "notFoundMessage": "Vi hittade ingen leverans för ordernumret: {code}",
+    "checkTips": {
+      "0": "Kontrollera att ordernumret är exakt det som visas i din beställning.",
+      "1": "Kontakta kundtjänst om den skickade beställningen fortfarande inte går att hitta."
+    },
+    "errorContact": "Kontakta oss om du tror att det har blivit ett fel."
+  },
+  "cardDesc": "Ange ordernumret för att se skickade varor, garantitid och servicehistorik.",
+  "checkNow": "Kontrollera nu"
+}

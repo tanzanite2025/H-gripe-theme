@@ -1,0 +1,133 @@
+{
+  "title": "Globale partnere",
+  "seo": {
+    "title": "Globale partnere og OEM/ODM-produktionsnetværk",
+    "factoryTitle": "{brandName} cykelhjulsfabrik",
+    "description": "Udforsk vores globale partnerskaber inden for cykelproduktion. Med hovedsæde i Xiamen leverer vi OEM/ODM-carbonfælge, præcisionshjulbygning og lydløse navløsninger til {brandPartnersMinimumCount}+ mærker i {countriesAndRegionsMinimumCount}+ lande."
+  },
+  "hero": {
+    "tagline": "Hjulkomponenter og partnerskaber for mærker, forhandlere, hjulbyggere og cykelhold"
+  },
+  "partnershipChannels": {
+    "title": "Vælg din partnerskabskanal",
+    "description": "Tre måder at samarbejde på, tilpasset din virksomhed eller dit cykelprojekt.",
+    "conditionsNote": "Partnerskabsvilkår aftales for hvert projekt. Minimumsordrer for OEM/ODM, prøvegebyrer og øvrige projektomkostninger fremgår af tilbuddet.",
+    "contactEyebrow": "Din partnerskabshenvendelse",
+    "contactPanelTitle": "Drøft dine partnerskabsbehov",
+    "contactPanelDescription": "Fortæl om dit projekt via e-mail eller kundeservicechat, og drøft de relevante partnerskabsvilkår.",
+    "oemOdmDetails": "OEM/ODM-muligheder og proces",
+    "oemOdm": {
+      "audience": "Til cykelmærker og produktteams",
+      "description": "Udvikl private label-fælge og specialbyggede hjulsæt ud fra dine produktkrav.",
+      "features": {
+        "tooling": "Udvikling af dedikerede forme og produktdesign",
+        "privateLabelAndWheelsets": "Carbonfælge med eget mærke og specialbyggede hjulsæt i større partier",
+        "drawingsAndSampleTesting": "Tekniske tegninger og prøvetest"
+      },
+      "cta": "Drøft OEM-minimumsordrer og leveringstider",
+      "contactDescription": "Fortæl om dit produkt, dine tilpasningskrav og den planlagte ordremængde, så vi kan drøfte OEM/ODM-minimumsordrer, prøvetest og leveringstider.",
+      "emailSubject": "OEM/ODM-forespørgsel: minimumsordrer og leveringstider"
+    },
+    "dealerBuilder": {
+      "audience": "Til cykelbutikker og uafhængige hjulbyggere",
+      "description": "Køb komponenter til din butik eller hjulbygningsvirksomhed gennem vores engroskanal.",
+      "features": {
+        "mixedOrders": "Små blandede ordrer på tværs af produkter",
+        "technicalSupport": "Dedikeret hjælp til produktvalg og hjulbygning",
+        "wholesalePricing": "Engrospriser til forhandlere og hjulbyggere"
+      },
+      "cta": "Drøft engros for butikker og hjulbyggere",
+      "contactDescription": "Fortæl om din cykelbutik eller hjulbygningsvirksomhed, dine indkøbsbehov og dit marked, så vi kan drøfte engros, blandede ordrer og teknisk support.",
+      "emailSubject": "Engrosforespørgsel fra forhandler / hjulbygger"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Til klubber, professionelle og amatørryttere",
+      "description": "Drøft sponsorater og afprøvning af udstyr gennem træning, cykling og løb.",
+      "features": {
+        "clubsAndRiders": "Samarbejde med lokale og internationale klubber og ryttere",
+        "sponsorship": "Forslag til sponsorater og udstyrsstøtte",
+        "equipmentValidation": "Afprøvning af udstyr og feedback fra træning og løb"
+      },
+      "cta": "Foreslå et partnerskab med et hold eller en ambassadør",
+      "contactDescription": "Fortæl om din klub eller rytterbaggrund, planlagte aktiviteter og udstyrsbehov, så vi kan drøfte sponsorstøtte og afprøvning af udstyr.",
+      "emailSubject": "Forslag til partnerskab med cykelhold / ambassadør"
+    }
+  },
+  "stats": {
+    "asOf": "Pr. den",
+    "countries": {
+      "label": "Lande / regioner",
+      "description": "Lande og regioner, vi har betjent."
+    },
+    "brandPartners": {
+      "label": "Mærkepartnere",
+      "description": "Mærker, vi har samarbejdet med om OEM/ODM-projekter."
+    },
+    "productsDelivered": {
+      "label": "Leverede produkter",
+      "description": "Samlede forsendelser af hjulkomponenter."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Certificeringer og standarder",
+    "description": "Løbs godkendelser, standardtest og eksportstøtte for relevante produkter.",
+    "uci": {
+      "title": "UCI-løbs godkendelse",
+      "description": "Godkendte hjulmodeller opfylder Union Cycliste Internationales krav til brug i de relevante løb."
+    },
+    "iso": {
+      "title": "Sikkerheds- og dimensionsstandarder",
+      "description": "Produkterne opfylder ISO 4210-sikkerhedstest for cykler og ISO 5775-krav til dæk- og fælgedimensioner."
+    },
+    "sgs": {
+      "title": "Tromletræthedstest på 100.000 cyklusser",
+      "description": "Hjulsæt har bestået SGS' dynamiske tromletræthedstest på over 100.000 cyklusser for at vurdere holdbarheden under gentagen belastning."
+    },
+    "exportCompliance": {
+      "title": "International eksportoverensstemmelse",
+      "description": "Relevante produkter har TÜV-certificering og CE-overensstemmelsesdokumentation til deres målmarkeder."
+    },
+    "scopeNote": "Certificeringer og test gælder for bestemte produktmodeller. Se de tilsvarende certifikater og rapporter for omfang og resultater.",
+    "contactCta": "Spørg om certifikater og testrapporter"
+  },
+  "confidentiality": "Vi respekterer vores partneres fortrolighedsaftaler om mærker og projekter. Partnerskabstallene omfatter både offentlige og fortrolige samarbejder. Kortet og oversigten viser kun oplysninger, som begge parter har godkendt til offentlig visning.",
+  "whyPartner": {
+    "title": "Sådan samarbejder vi med dig",
+    "trust": {
+      "title": "Projektkommunikation",
+      "description": "Drøft produktspecifikationer, priser og tidsplaner for dit projekt."
+    },
+    "technology": {
+      "title": "Produktudvikling",
+      "description": "Gennemgå design-, prøve- og produktionskrav til fælge, nav og hjulbygning."
+    },
+    "support": {
+      "title": "Leveringskoordinering",
+      "description": "Koordinér emballering, forsendelse og opfølgende spørgsmål for hvert projekt."
+    }
+  },
+  "map": {
+    "title": "Start dit partnerskab i Xiamen",
+    "description": "Hjulkomponenter og partnerskabstjenester for mærker, cykelbutikker og cykelhold verden over.",
+    "directoryTitle": "Partnere og kontaktsteder",
+    "directoryHeading": "Offentlig partneroversigt",
+    "contactEyebrow": "Partnerskabshenvendelser",
+    "contactTitle": "Lad os arbejde på dit næste projekt",
+    "contactDescription": "Mærker, cykelbutikker og cykelhold er velkomne til at drøfte produkter og partnerskabsmuligheder med os.",
+    "contactCta": "Drøft et partnerskab",
+    "locationHeading": "Kontaktsteder",
+    "xiamenLocation": "Xiamen, Kina",
+    "contactTeam": "Kontaktteam",
+    "xiamenContactMarker": "Xiamen · Kontaktteam",
+    "contactLocationDescription": "Vores team i Xiamen koordinerer produktudvikling, indkøb og projekthenvendelser.",
+    "partnerWebsite": "Besøg partnerens hjemmeside",
+    "svgTitle": "Kort over partnere og kontaktteamet i Xiamen",
+    "svgDescription": "Et enkelt verdenskort med kontaktteamet i Xiamen, Kina.",
+    "svgDescriptionWithPartners": "Et verdenskort med kontaktteamet i Xiamen og partnere, der har godkendt offentlig visning. Vælg en partner via en kortmarkør eller oversigten.",
+    "partnerTypes": {
+      "oemOdm": "OEM/ODM-brandpartner",
+      "dealerBuilder": "Cykelbutik / hjulbygger",
+      "teamsAndAmbassadors": "Hold / cykelambassadør"
+    }
+  }
+}

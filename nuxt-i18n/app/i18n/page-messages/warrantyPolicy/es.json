@@ -1,0 +1,63 @@
+{
+  "title": "Política de garantía avanzada",
+  "sections": {
+    "applicableProducts": {
+      "title": "Productos incluidos",
+      "items": {
+        "0": "Esta política se aplica a todas las ruedas y llantas que cumplan los requisitos.",
+        "1": "Puedes usar el filtro de productos de nuestro sitio para identificar la serie a la que pertenece tu juego de ruedas."
+      }
+    },
+    "coverageOptions": {
+      "title": "Opciones de cobertura",
+      "items": {
+        "0": "Garantía de 5 años: válida durante cinco años desde la fecha de compra, sin coste adicional.",
+        "1": "Garantía de por vida: amplía la cobertura de por vida por 100 USD por llanta."
+      }
+    },
+    "policyConditions": {
+      "title": "Condiciones de la política",
+      "manufacturingDefects": {
+        "title": "1. Defectos de fabricación",
+        "items": {
+          "0": "Durante los 30 días posteriores a la recepción: sustituiremos la llanta y pagaremos los gastos de envío.",
+          "1": "Después de 31 días y durante el periodo de garantía: sustituiremos la llanta, pero los gastos de envío correrán a cargo del cliente."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Mejora del producto",
+        "items": {
+          "0": "Nos reservamos el derecho de sustituir la llanta por un modelo más resistente y duradero.",
+          "1": "Si el modelo se descataloga, te ofreceremos gratuitamente el modelo equivalente más reciente."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. No transferible",
+        "body": "Este plan de garantía se aplica únicamente al comprador original y no se puede transferir."
+      },
+      "claimTimeframe": {
+        "title": "4. Plazo para reclamar",
+        "items": {
+          "0": "Cualquier problema con un producto de sustitución debe notificarse en los 7 días siguientes a su recepción.",
+          "1": "La cobertura se calcula desde la fecha de compra original y no vuelve a empezar después de una sustitución."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Exclusiones",
+      "intro": "Esta garantía no cubre:",
+      "items": {
+        "0": "Montaje o mantenimiento inadecuados por parte de técnicos no autorizados.",
+        "1": "La instalación de piezas, accesorios o neumáticos incompatibles.",
+        "2": "Los daños causados por caídas, impactos accidentales, uso indebido, calor o incumplimiento de las instrucciones de uso.",
+        "3": "Problemas con radios, cabecillas o montaje si nuestro equipo no ha montado la rueda.",
+        "4": "El desgaste normal, incluido el de rodamientos y adhesivos."
+      }
+    },
+    "contact": {
+      "title": "Contacto",
+      "emailLabel": "Correo electrónico:",
+      "submitClaim": "Presentar una reclamación"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "title": "Usine",
+  "intro": {
+    "history": {
+      "title": "Histoire et expertise",
+      "description": "Nous avons démarré en 2013 à Xiamen, en Chine. Nous sommes spécialisés dans la fabrication de jantes et de roues de vélo en fibre de carbone et avons contribué à innover et à industrialiser les jantes carbone légères pour le secteur du vélo."
+    },
+    "scale": {
+      "title": "Échelle et capacité",
+      "description": "Plus de 20 ingénieurs expérimentés en R&D et plus de 250 employés. La capacité mensuelle est de 25,000 jantes. Toutes les jantes font l’objet de tests et d’inspections qualité à 100% afin de garantir leur conformité aux normes UCI/ISO."
+    },
+    "innovation": {
+      "title": "Innovation et technologie",
+      "description": "Plusieurs technologies brevetées soutiennent la production. Nous utilisons principalement la fibre de carbone Toray, notamment le T700 associé au T800/T1000, afin d’équilibrer poids, rigidité et durabilité."
+    },
+    "leader": {
+      "title": "Expérience dans le secteur",
+      "description": "Nous sommes un fournisseur OEM/ODM reconnu dans le secteur des jantes en fibre de carbone et entretenons des relations solides avec des marques de vélo du monde entier."
+    }
+  },
+  "process": {
+    "title": "Processus de fabrication",
+    "description": "Des matières premières à l’emballage final : la précision à chaque étape.",
+    "stepLabel": "Étape"
+  },
+  "steps": {
+    "step01": {
+      "title": "Préparer et contrôler la résine époxy",
+      "description": "Nous achetons nos matières premières auprès de fournisseurs fiables et préparons la résine époxy adaptée aux jantes en carbone.",
+      "alt": "Atelier de préparation de la résine époxy"
+    },
+    "step02": {
+      "title": "Produire les préimprégnés de carbone",
+      "description": "Différentes fibres de carbone Toray du Japon sont imprégnées de résine époxy dans des machines à tisser pour produire des préimprégnés.",
+      "alt": "Atelier de production des préimprégnés de carbone"
+    },
+    "step03": {
+      "title": "Stocker les préimprégnés à température stable",
+      "description": "Les préimprégnés de carbone sont conservés à -5°C. ",
+      "alt": "Salle de stockage des préimprégnés de carbone"
+    },
+    "step04": {
+      "title": "Découper les feuilles de carbone à des angles précis",
+      "description": "Les feuilles sont découpées à 0, +/-45, +/-30 et +/-90 degrés, puis débitées avec précision par machine.",
+      "alt": "Atelier de découpe des feuilles de carbone"
+    },
+    "step05": {
+      "title": "Préparer les plis des différentes sections de jante",
+      "description": "Des plis de carbone sont préparés pour les différentes sections de la jante afin de faciliter leur disposition et d’équilibrer poids, durabilité et rigidité.",
+      "alt": "Atelier de préparation des plis de jantes en carbone"
+    },
+    "step06": {
+      "title": "Préformer et réaliser le drapage à la main",
+      "description": "Les techniciens posent les couches de tissu à la main, de l’extérieur vers l’intérieur, et lissent chaque chevauchement pour éviter plis, ruptures et bulles d’air avant de fermer le moule de préformage.",
+      "alt": "Atelier de préformage et de drapage manuel des jantes"
+    },
+    "step07": {
+      "title": "Cuire les jantes sous chaleur et pression",
+      "description": "Les moules complets passent aux machines de moulage, où la chaleur et la pression sont réglées et surveillées avec précision dans les fours de cuisson.",
+      "alt": "Atelier de moulage des jantes en carbone"
+    },
+    "step08": {
+      "title": "Inspecter visuellement chaque jante",
+      "description": "Toutes les jantes sont examinées pour repérer les défauts visibles avant de passer à l’étape suivante.",
+      "alt": "Inspection visuelle d’une jante en carbone"
+    },
+    "step09": {
+      "title": "Percer les trous de rayons et de valve",
+      "description": "Les jantes sont percées sur des machines CNC de qualité aéronautique avec des outils pour matériaux composites, afin d’obtenir des angles corrects et des trous nets.",
+      "alt": "Atelier d’usinage CNC des jantes en carbone"
+    },
+    "step10": {
+      "title": "Contrôler précisément le poids des jantes",
+      "description": "Les tolérances de poids sont strictement contrôlées avec une précision de mesure de 1 gramme.",
+      "alt": "Contrôle du poids d’une jante en carbone"
+    },
+    "step11": {
+      "title": "Préparer les surfaces par ponçage",
+      "description": "Après inspection, les jantes passent à l’atelier de ponçage pour préparer les surfaces aux étapes suivantes.",
+      "alt": "Atelier de ponçage des jantes en carbone"
+    },
+    "step12": {
+      "title": "Affiner les surfaces essentielles",
+      "description": "Après le ponçage, les jantes passent au meulage pour affiner les surfaces clés et garantir leur régularité.",
+      "alt": "Atelier de meulage des jantes en carbone"
+    },
+    "step13": {
+      "title": "Traiter les détails fins",
+      "description": "Un atelier dédié traite les détails des jantes afin que les petites décisions de finition ne nuisent pas à la qualité.",
+      "alt": "Atelier de traitement des détails des jantes en carbone"
+    },
+    "step14": {
+      "title": "Effectuer des contrôles supplémentaires",
+      "description": "Les trous de drainage, les trous de rayons et l’aspect sont contrôlés une nouvelle fois avant l’expédition.",
+      "alt": "Atelier de contrôles supplémentaires des jantes en carbone"
+    },
+    "step15": {
+      "title": "Appliquer la finition nécessaire",
+      "description": "Les jantes ultralégères restent sans peinture, tandis que les jantes traditionnelles reçoivent une finition brillante, mate ou personnalisée.",
+      "alt": "Atelier de peinture des jantes en carbone"
+    },
+    "step16": {
+      "title": "Appliquer les décalcomanies par transfert à l’eau",
+      "description": "Les jantes nécessitant des décalcomanies par transfert à l’eau reçoivent ici leur marquage et leurs graphismes.",
+      "alt": "Atelier de décalcomanies par transfert à l’eau"
+    },
+    "step17": {
+      "title": "Graver les logos et marquages au laser",
+      "description": "Les jantes nécessitant des logos gravés au laser sont traitées ici pour une finition précise et durable.",
+      "alt": "Atelier de gravure laser des jantes en carbone"
+    },
+    "step18": {
+      "title": "Inspection finale et emballage",
+      "description": "Toutes les jantes sont inspectées à nouveau, protégées dans des housses en mousse et soigneusement emballées en cartons.",
+      "alt": "Atelier d’inspection et d’emballage des jantes en carbone"
+    },
+    "step19": {
+      "title": "Stocker les jantes dans un entrepôt organisé",
+      "description": "Un classement clair et une gestion conforme de l’entrepôt contribuent à l’exactitude des modèles et des commandes.",
+      "alt": "Entrepôt de jantes en carbone"
+    }
+  },
+  "seo": {
+    "title": "Usine de jantes de vélo en carbone et processus de fabrication",
+    "description": "Découvrez la fabrication de nos jantes et roues de vélo en carbone, de la résine et des préimprégnés au drapage, au moulage, à l’usinage CNC, à la finition, au contrôle et à l’emballage.",
+    "imageAlt": "Atelier d’usinage CNC dans l’usine de jantes de vélo en carbone",
+    "breadcrumbHome": "Accueil"
+  }
+}

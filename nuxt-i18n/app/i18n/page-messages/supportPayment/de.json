@@ -1,0 +1,89 @@
+{
+  "title": "Zahlung",
+  "hero": {
+    "eyebrow": "Sicher bezahlen",
+    "title": "Bezahlen Sie mit einer vertrauten Methode und bleiben Sie bei jedem Schritt geschützt.",
+    "description": "Wir arbeiten mit vertrauenswürdigen Zahlungsdienstleistern und prüfen das Zahlungsergebnis auf unserem Server, bevor eine Bestellung als bezahlt gilt. Sensible Kartendaten verbleiben beim Zahlungsdienstleister und werden in unserem Shop nicht gespeichert.",
+    "https": "HTTPS-verschlüsselte Zahlung",
+    "links": {
+      "ourStory": "Unsere Geschichte",
+      "shipping": "Versandhinweise",
+      "testReport": "Testbericht"
+    }
+  },
+  "methods": {
+    "eyebrow": "Unterstützte Zahlungsmethoden",
+    "title": "Wählen Sie eine der an der Kasse angezeigten Zahlungsmethoden",
+    "description": "Je nach Bestellung und Region können unterschiedliche Zahlungsmethoden verfügbar sein. Die für Ihren Einkauf aktuell verfügbaren Optionen sehen Sie an der Kasse.",
+    "cards": {
+      "creditDebit": {
+        "title": "Kredit- und Debitkarten",
+        "body": "Zahlungen mit Visa, Mastercard, American Express und anderen gängigen Karten werden über Stripe abgewickelt.",
+        "badge": "Kartenzahlung über Stripe"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Wechseln Sie zur Zahlungsseite von PayPal, bestätigen Sie dort die Zahlung und kehren Sie nach der Bestätigung zu unserer Website zurück.",
+        "badge": "Zahlungsseite von PayPal"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Wechseln Sie zu Alipay, um die Zahlung abzuschließen. Wir prüfen die Benachrichtigung des Zahlungsdienstleisters, bevor wir die Bestellung als bezahlt markieren.",
+        "badge": "Geprüfte Anbietermeldung"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Scannen Sie den an der Kasse angezeigten QR-Code für WeChat Pay. Vor Abschluss der Bestellung bestätigen wir den Zahlungsstatus beim Anbieter.",
+        "badge": "QR-Zahlung in WeChat"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Sicherheitsmaßnahmen",
+    "title": "So schützen wir Ihre Zahlung",
+    "flow": {
+      "title": "Schutz bei der Zahlungsabwicklung",
+      "encrypted": {
+        "title": "Verschlüsselte Verbindung",
+        "body": "Alle Seiten verwenden HTTPS/TLS, damit zahlungsbezogene Daten zwischen Ihrem Browser und unseren Diensten verschlüsselt übertragen werden."
+      },
+      "trusted": {
+        "title": "Vertrauenswürdige Zahlungsdienstleister",
+        "body": "Zahlungsdaten für Karten und digitale Geldbörsen geben Sie bei Stripe, PayPal, Alipay oder WeChat Pay ein. Unser Shop verarbeitet keine ungeschützten Kartendaten."
+      },
+      "server": {
+        "title": "Serverseitige Prüfung",
+        "body": "Bevor wir die Zahlung abschließen, gleichen wir die per Webhook empfangenen oder beim Anbieter überprüften Zahlungsdaten mit Betrag und Währung der Bestellung ab."
+      }
+    },
+    "storage": {
+      "title": "Welche Daten wir nicht speichern",
+      "body": "Wir speichern weder Ihre vollständige Kartennummer noch den CVV oder die Karten-PIN. Wir erhalten das Zahlungsergebnis und die Referenz des Anbieters, um die Zahlung Ihrer Bestellung zuzuordnen und Ihnen weiterzuhelfen.",
+      "verification": {
+        "title": "Eine zusätzliche Prüfung kann erforderlich sein",
+        "body": "Ihre Bank oder Ihr Kartenherausgeber kann eine 3D-Secure-Prüfung in der eigenen App, per Einmalcode oder mit einer anderen Identitätsprüfung verlangen. Der Kartenherausgeber steuert diesen Schritt zum Schutz vor unbefugter Kartennutzung."
+      },
+      "pin": {
+        "title": "Wir fragen Sie niemals nach Ihrer PIN",
+        "body": "Senden Sie Ihre vollständige Kartennummer, Ihren CVV, Ihr Passwort oder Ihre Karten-PIN nicht per Chat oder E-Mail. Wenden Sie sich an den Kundenservice, falls Ihnen eine Zahlungsnachricht verdächtig vorkommt."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Häufige Probleme",
+    "title": "Was tun bei Problemen?",
+    "declined": {
+      "title": "Zahlung abgelehnt",
+      "body": "Prüfen Sie Ihre Rechnungsdaten und Ihr verfügbares Guthaben. Versuchen Sie es dann erneut oder wählen Sie eine andere an der Kasse angezeigte Zahlungsmethode. Ihre Bank oder Ihr Zahlungsdienstleister kann Ihnen meist genauere Auskunft zur Ablehnung geben."
+    },
+    "completed": {
+      "title": "Zahlung abgeschlossen, aber die Seite wurde nicht aktualisiert",
+      "body": "Lösen Sie die Zahlung nicht mehrfach aus. Bewahren Sie die Referenz des Zahlungsdienstleisters oder den Zahlungsbeleg auf und wenden Sie sich an den Kundenservice, damit wir den Bestellstatus auf dem Server prüfen können."
+    }
+  },
+  "help": {
+    "title": "Benötigen Sie Hilfe bei einer Zahlung?",
+    "body": "Kontaktieren Sie uns mit Ihrer Bestellnummer oder der Referenz des Zahlungsdienstleisters. Bitte geben Sie keine vollständige Kartennummer und keinen CVV, kein Passwort und keine PIN an."
+  },
+  "feedbackTitle": "Geben Sie Feedback zu Zahlung und Abrechnung"
+}

@@ -21,6 +21,7 @@ import { usePageMessages } from '~/composables/usePageMessages'
 
 definePageMeta({
   layout: 'products',
+  pageShareToolbarInContent: true,
   footerLabelKey: 'policyTabs.privacy',
   footerLabelFallback: 'Privacy',
 })

@@ -1,0 +1,103 @@
+{
+  "title": "OEM 및 ODM",
+  "hero": {
+    "title": "글로벌 OEM 및 ODM 솔루션",
+    "description": "림 및 휠셋 설계, 금형 개발, 샘플, 테스트 및 생산 계획 전반에 걸쳐 지원을 통해 자전거 브랜드를 위한 OEM 제조 및 ODM 개발."
+  },
+  "navigation": {
+    "ariaLabel": "OEM 및 ODM 페이지 탐색",
+    "allPartnershipOptions": "모든 파트너십 옵션"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM 제조",
+      "description": "귀하의 브랜드, 우리의 제조. 완전 자동화된 생산 라인을 활용하여 모든 림이 ISO/UCI 표준을 충족하고 대량 생산 시 일관된 품질을 보장합니다.",
+      "features": {
+        "consistency": "대량 생산의 일관성",
+        "capacity": "확장 가능한 생산 능력",
+        "confidentiality": "엄격한 기밀 유지"
+      }
+    },
+    "odm": {
+      "title": "ODM 개발",
+      "description": "개념부터 현실까지 3D 모델링, 금형 설계, 레이업 계획, 공기역학적 분석 등 프로젝트 요구 사항을 기반으로 개발 지원을 제공합니다.",
+      "features": {
+        "modeling": "3D 모델링 및 금형 설계",
+        "layup": "맞춤형 레이업 일정",
+        "aerodynamics": "공기역학적 분석"
+      }
+    }
+  },
+  "advantages": {
+    "title": "우리와 파트너십을 맺어야 하는 이유",
+    "drilling": {
+      "title": "자동 드릴링",
+      "description": "모든 허브 형상에 대한 맞춤형 구멍 수 및 각도를 지원하는 독점 기계입니다."
+    },
+    "molds": {
+      "title": "전용 금형",
+      "description": "고유한 미적 아름다움, 브랜딩 및 공기역학적 성능을 위한 개별 금형 맞춤화입니다."
+    },
+    "quality": {
+      "title": "엄격한 품질관리",
+      "description": "모든 림에 대해 100% 전체 검사를 수행합니다. ISO 4210 요구 사항을 초과하는 표준입니다."
+    },
+    "layupAndMolding": {
+      "title": "카본 레이업 및 몰딩",
+      "description": "다양한 림 섹션에 대한 카본 레이업을 준비한 다음 열과 압력을 가해 금형에서 림을 형성합니다."
+    },
+    "inHouseEquipment": {
+      "title": "사내 장비 개발",
+      "description": "대부분의 생산 장비는 공장의 제조 공정을 위해 자체적으로 개발됩니다."
+    },
+    "dedicatedResin": {
+      "title": "전용 수지 개발",
+      "description": "카본 림 제조 요구사항에 맞는 수지 개발."
+    }
+  },
+  "process": {
+    "title": "협력 프로세스",
+    "steps": {
+      "consultation": "상담",
+      "engineering": "공학",
+      "prototyping": "프로토타이핑",
+      "testing": "테스트",
+      "production": "생산"
+    },
+    "stepDescriptions": {
+      "consultation": "제품 목표, 목표 시장 및 예상 주문 범위를 조정합니다.",
+      "engineering": "도면, 제품 참조 및 기술 요구 사항을 검토하여 프로젝트 범위에 동의합니다.",
+      "prototyping": "합의된 설계 및 제조 사양에 따라 대표 샘플을 만듭니다.",
+      "testing": "샘플과 테스트 결과를 검토한 후 필요한 설계 조정 사항을 기록합니다.",
+      "production": "일괄생산 전 최종사양, 주문범위, 생산계획을 확인하세요."
+    }
+  },
+  "projectPreparation": {
+    "title": "첫 번째 토론 준비",
+    "description": "이러한 세부 정보는 프로젝트를 이해하고 올바른 OEM 또는 ODM 경로를 식별하는 데 도움이 됩니다.",
+    "items": {
+      "product": {
+        "title": "제품 및 구성",
+        "description": "제품 유형, 림 프로필, 휠셋 구성 또는 허브 요구 사항."
+      },
+      "designReferences": {
+        "title": "디자인 참고자료",
+        "description": "기존 도면, 로고 및 마감 참조, 샘플 또는 예제 제품."
+      },
+      "orderScope": {
+        "title": "개발 및 수주 범위",
+        "description": "디자인 지원, 샘플 또는 생산, 대략적인 수량 등이 필요한지 여부."
+      },
+      "marketRequirements": {
+        "title": "시장 요구사항",
+        "description": "목표 시장 및 적용 가능한 제품 표준 또는 테스트 요구 사항."
+      }
+    }
+  },
+  "cta": {
+    "title": "브랜드를 구축할 준비가 되셨나요?",
+    "description": "귀하의 프로젝트 요구 사항을 우리 팀과 공유하고 OEM 제조 또는 ODM 개발을 위한 다음 단계에 대해 논의하십시오.",
+    "button": "OEM/ODM 프로젝트 논의"
+  },
+  "feedbackTitle": "OEM/ODM 서비스에 대한 피드백을 공유해 주세요"
+}

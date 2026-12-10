@@ -1,0 +1,71 @@
+{
+  "title": "Guías de neumáticos",
+  "intro": "Tablas de referencia para medidas habituales de neumáticos y llantas.",
+  "feedbackTitle": "Comparte tu opinión sobre esta guía de neumáticos",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Tabla de circunferencia de neumáticos Schwalbe y configuración del ciclocomputador",
+      "description": "Consulta la circunferencia aproximada de una rueda Schwalbe en mm según la medida ETRTO o en pulgadas para Garmin, Wahoo y otros ciclocomputadores. Para una calibración precisa, mide el recorrido de una vuelta con la rueda cargada.",
+      "imageAlt": "Tabla de referencia de la circunferencia de neumáticos Schwalbe con medidas en pulgadas y ETRTO y circunferencias aproximadas en milímetros."
+    },
+    "tireSizeMarkings": {
+      "title": "Conversión de medidas de neumáticos de bicicleta: ETRTO, pulgadas y sistema francés",
+      "description": "Aprende a leer las medidas de los neumáticos y compara ETRTO/ISO, pulgadas y sistema francés, incluidos 700C, 650B y 29 pulgadas. Comprueba el diámetro del asiento del talón (BSD) antes de elegir una llanta compatible.",
+      "imageAlt": "Tabla de medidas de neumáticos que compara las marcas ETRTO/ISO, en pulgadas y del sistema francés."
+    },
+    "tubeless": {
+      "title": "Montaje de neumáticos tubeless para bicicleta: cinta, válvulas y sellante",
+      "description": "Aprende los conceptos básicos y el montaje de neumáticos tubeless: prepara la llanta, coloca la cinta, instala la válvula, monta el neumático, añade sellante e ínflalo. Comprueba la compatibilidad entre neumático y llanta antes de empezar.",
+      "imageAlt": "Diagrama del montaje de un neumático tubeless y del asentamiento del talón en la llanta."
+    },
+    "tirePressure": {
+      "title": "Guía de presión para neumáticos de bicicleta: peso del ciclista, anchura y terreno",
+      "description": "Descubre cómo influyen el peso del ciclista, la anchura del neumático, el terreno y el diseño de la llanta en la presión. Consulta las demostraciones de presión y superficie de contacto y respeta los límites del fabricante para cada neumático y llanta."
+    },
+    "innerTubeCalculator": {
+      "title": "Calculadora de longitud de válvula y alargador para cámaras de bicicleta",
+      "description": "Calcula la longitud de la válvula y del alargador para llantas de perfil alto usando la profundidad de la llanta, el agarre del cabezal de la bomba y la incertidumbre de medición. Compara las recomendaciones automáticas con las comprobaciones manuales de ajuste."
+    },
+    "innerTube": {
+      "title": "Guía de medidas de cámaras de bicicleta y calculadora de válvulas",
+      "description": "Compara válvulas Presta, Schrader y Dunlop, elige TPU, látex o butilo y estima la longitud adecuada de la válvula para llantas de perfil alto. Incluye orientación sobre medidas ETRTO.",
+      "imageAlt": "Guía de cámaras de bicicleta con válvulas Presta, Schrader y Dunlop, materiales de cámara y un diagrama de la profundidad de la llanta y la longitud expuesta de la válvula.",
+      "openGraphLocale": "es_ES"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Medidas de neumáticos",
+      "description": "Aprende a leer las medidas ETRTO, en pulgadas y del sistema francés antes de comprobar el ajuste con la llanta."
+    },
+    "tireFrameClearance": {
+      "description": "Comprueba las dimensiones del neumático y el espacio disponible en el cuadro, la horquilla y las vainas."
+    },
+    "schwalbeCircumference": {
+      "description": "Valores de referencia de circunferencia para medidas de neumáticos Schwalbe."
+    },
+    "tubeless": {
+      "description": "Una guía con compatibilidad, configuración e instrucciones paso a paso para montar neumáticos tubeless."
+    },
+    "choose": {
+      "label": "Calculadora de anchura de neumático y llanta",
+      "description": "Calcula la anchura adecuada del neumático o la anchura interna de la llanta y comprueba los rangos de ajuste habituales."
+    },
+    "pressure": {
+      "label": "Presión del neumático",
+      "description": "Rangos de presión recomendados y pautas para ajustarla."
+    },
+    "pressureCalculator": {
+      "label": "Calculadora de presión de neumáticos",
+      "description": "Observa cómo la presión, la carga, la velocidad y la inclinación modifican la fuerza y la superficie de contacto estimada."
+    },
+    "innerTube": {
+      "label": "Cómo elegir una cámara de bicicleta",
+      "description": "Orientación sobre medidas de cámaras, tipos de válvula y cómo elegir."
+    },
+    "schwalbe": {
+      "label": "Selector de neumáticos Schwalbe",
+      "description": "Busca por modelo y medida en el catálogo de neumáticos Schwalbe con fuentes."
+    }
+  }
+}

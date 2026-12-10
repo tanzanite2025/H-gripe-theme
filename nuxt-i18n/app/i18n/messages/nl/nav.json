@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Winkel",
   "about": "Over ons",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Ruimte tussen band en frame",
+    "schwalbeCircumference": "Omtrek van Schwalbe-banden",
+    "tubeless": "Tubeless banden en montage",
+    "overview": "Koopoverzicht",
+    "safetyInstructions": "Veiligheidsinstructies",
+    "sampleAssembly": "Wielbouw en maatwerk",
+    "appearanceLogo": "Afwerking en logo’s"
+  }
 }

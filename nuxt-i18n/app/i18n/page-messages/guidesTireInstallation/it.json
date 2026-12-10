@@ -1,0 +1,64 @@
+{
+  "title": "Guida all’installazione degli pneumatici tubeless",
+  "intro": "Il sistema tubeless si basa sulla tenuta ermetica tra pneumatico, cerchio e valvola e sostituisce la camera d’aria tradizionale. La procedura prevede tre fasi principali: montaggio, aggiunta del sigillante e gonfiaggio.",
+  "actions": {
+    "viewAccessories": "Visualizza gli accessori necessari"
+  },
+  "essential": {
+    "title": "Componenti essenziali",
+    "images": {
+      "tirePadAlt": "Nastro tubeless per cerchio da bicicletta",
+      "tirePadLabel": "Nastro per cerchio",
+      "sealantAlt": "Sigillante per ciclismo",
+      "sealantLabel": "Sigillante",
+      "valveAlt": "Valvola tubeless per bicicletta",
+      "valveLabel": "Valvola tubeless"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Preparazione e applicazione del nastro sul cerchio",
+      "items": {
+        "0": "Pulisci accuratamente il canale del cerchio.",
+        "1": "Applica il nastro tubeless ben teso, coprendo i fori dei raggi.",
+        "2": "Fai sovrapporre il nastro di circa 10 cm in corrispondenza del foro della valvola.",
+        "3": "Pratica un piccolo foro per la valvola e stringi il dado soltanto a mano."
+      },
+      "images": {
+        "tapingAlt": "Applicazione del nastro sul cerchio",
+        "valveHoleAlt": "Preparazione del foro della valvola",
+        "overlapAlt": "Sovrapposizione del nastro"
+      }
+    },
+    "install": {
+      "title": "Monta lo pneumatico",
+      "body": "Monta lo pneumatico come un normale copertoncino. Spingi il tallone nel canale centrale, o drop center, del cerchio per facilitare il montaggio. Massaggia lo pneumatico per assicurarti che il tallone aderisca in modo uniforme.",
+      "proTipTitle": "Consiglio dell’esperto",
+      "proTip": "Applica acqua saponata o liquido di montaggio sul tallone per aiutarlo a scivolare in posizione.",
+      "images": {
+        "beadAlt": "Montaggio del tallone",
+        "seatingAlt": "Posizionamento dello pneumatico",
+        "valveCheckAlt": "Controllo della valvola"
+      }
+    },
+    "sealant": {
+      "title": "Aggiungi il sigillante",
+      "items": {
+        "0": "Rimuovi il nucleo della valvola.",
+        "1": "Inietta circa 30-60 ml di sigillante per pneumatici da strada attraverso la valvola.",
+        "2": "Reinstalla il nucleo della valvola."
+      },
+      "images": {
+        "removeCoreAlt": "Rimozione del nucleo della valvola",
+        "injectAlt": "Iniezione del sigillante",
+        "toolAlt": "Attrezzo per valvola"
+      }
+    },
+    "inflate": {
+      "title": "Gonfia e scuoti",
+      "inflate": "Gonfia rapidamente. Una pompa con serbatoio o un gonfiatore CO2 possono aiutare il tallone ad andare in sede. Dovresti sentire uno scatto netto.",
+      "shake": "Scuoti la ruota per distribuire il sigillante in modo uniforme.",
+      "ready": "Pronto a partire!"
+    }
+  }
+}

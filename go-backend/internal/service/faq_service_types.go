@@ -44,8 +44,9 @@ type FAQPublicItem struct {
 }
 
 type FAQPublicPageData struct {
-	PageID   string          `json:"pageId"`
-	Title    string          `json:"title,omitempty"`
-	Subtitle string          `json:"subtitle,omitempty"`
-	Items    []FAQPublicItem `json:"items"`
+	PageID    string          `json:"pageId"`
+	RoutePath string          `json:"routePath"`
+	Title     string          `json:"title,omitempty"`
+	Subtitle  string          `json:"subtitle,omitempty"`
+	Items     []FAQPublicItem `json:"items"`
 }

@@ -1,0 +1,133 @@
+{
+  "title": "Wereldwijde partners",
+  "seo": {
+    "title": "Wereldwijde partners en OEM/ODM-productienetwerk",
+    "factoryTitle": "{brandName} fietswielenfabriek",
+    "description": "Ontdek ons wereldwijde netwerk voor de productie van fietsen. Vanuit ons hoofdkantoor in Xiamen leveren we OEM/ODM-carbonvelgen, nauwkeurig wielbouwadvies en stille naafoplossingen aan {brandPartnersMinimumCount}+ merken in meer dan {countriesAndRegionsMinimumCount}+ landen."
+  },
+  "hero": {
+    "tagline": "Wielcomponenten en samenwerkingen voor merken, dealers, wielbouwers en raceteams"
+  },
+  "partnershipChannels": {
+    "title": "Kies uw samenwerkingskanaal",
+    "description": "Drie manieren om samen te werken, afgestemd op uw bedrijf of fietsproject.",
+    "conditionsNote": "De samenwerkingsvoorwaarden worden per project besproken. De minimale OEM/ODM-bestelhoeveelheden, monsterkosten en overige projectkosten worden in de offerte bevestigd.",
+    "contactEyebrow": "Uw samenwerkingsaanvraag",
+    "contactPanelTitle": "Bespreek uw samenwerkingsbehoeften",
+    "contactPanelDescription": "Vertel over uw project via e-mail of de klantenservicechat en bespreek de toepasselijke samenwerkingsvoorwaarden.",
+    "oemOdmDetails": "OEM/ODM-mogelijkheden en werkwijze",
+    "oemOdm": {
+      "audience": "Voor fietsmerken en productteams",
+      "description": "Ontwikkel private-labelvelgen en wielsets op maat volgens uw productvereisten.",
+      "features": {
+        "tooling": "Ontwikkeling van eigen mallen en productontwerp",
+        "privateLabelAndWheelsets": "Private-labelcarbonvelgen en wielsets op maat in grotere aantallen",
+        "drawingsAndSampleTesting": "Technische tekeningen en monstertests"
+      },
+      "cta": "Bespreek minimale OEM-bestelhoeveelheden en levertijden",
+      "contactDescription": "Vertel ons over uw product, aanpassingswensen en geplande bestelhoeveelheid, zodat we de minimale OEM/ODM-bestelhoeveelheden, monstertests en levertijden kunnen bespreken.",
+      "emailSubject": "OEM/ODM-aanvraag: minimale bestelhoeveelheden en levertijden"
+    },
+    "dealerBuilder": {
+      "audience": "Voor fietsenwinkels en onafhankelijke wielbouwers",
+      "description": "Koop onderdelen voor uw winkel of wielbouwbedrijf via ons groothandelskanaal.",
+      "features": {
+        "mixedOrders": "Kleine gemengde bestellingen met verschillende producten",
+        "technicalSupport": "Persoonlijke hulp bij productkeuze en wielbouw",
+        "wholesalePricing": "Groothandelsprijzen voor dealers en wielbouwers"
+      },
+      "cta": "Bespreek groothandel voor winkels en wielbouwers",
+      "contactDescription": "Vertel over uw fietsenwinkel of wielbouwbedrijf, uw inkoopbehoeften en uw markt om groothandelssamenwerking, gemengde bestellingen en technische ondersteuning te bespreken.",
+      "emailSubject": "Groothandelsaanvraag voor dealer / wielbouwer"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Voor clubs en professionele en amateurfietsers",
+      "description": "Bespreek sponsoring en productvalidatie tijdens trainingen, ritten en wedstrijden.",
+      "features": {
+        "clubsAndRiders": "Samenwerking met lokale en internationale clubs en fietsers",
+        "sponsorship": "Voorstellen voor sponsoring en materiaalondersteuning",
+        "equipmentValidation": "Productvalidatie en feedback uit trainingen en wedstrijden"
+      },
+      "cta": "Stel een samenwerking met een team of ambassadeur voor",
+      "contactDescription": "Vertel over uw club of uw achtergrond als fietser, geplande activiteiten en materiaalbehoeften om sponsorondersteuning en productvalidatie te bespreken.",
+      "emailSubject": "Voorstel voor samenwerking met een raceteam / ambassadeur"
+    }
+  },
+  "stats": {
+    "asOf": "Per",
+    "countries": {
+      "label": "Landen / regio's",
+      "description": "Landen en regio's die we hebben bediend."
+    },
+    "brandPartners": {
+      "label": "Merkpartners",
+      "description": "Merken waarmee we aan OEM/ODM-projecten hebben gewerkt."
+    },
+    "productsDelivered": {
+      "label": "Geleverde producten",
+      "description": "Cumulatieve verzendingen van wielcomponenten."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Certificeringen en normen",
+    "description": "Racegoedkeuringen, normtests en ondersteuning bij exportnaleving voor relevante producten.",
+    "uci": {
+      "title": "UCI-racegoedkeuring",
+      "description": "Goedgekeurde wielmodellen voldoen aan de eisen van de Union Cycliste Internationale voor gebruik in geschikte evenementen."
+    },
+    "iso": {
+      "title": "Veiligheids- en maataanduidingsnormen",
+      "description": "Producten voldoen aan de ISO 4210-veiligheidstests voor fietsen en aan de ISO 5775-maateisen voor banden en velgen."
+    },
+    "sgs": {
+      "title": "Trommelvermoeidheidstest van 100.000 cycli",
+      "description": "Wielsets hebben de dynamische SGS-trommelvermoeidheidstest van meer dan 100.000 cycli doorstaan om de duurzaamheid bij herhaalde belasting te beoordelen."
+    },
+    "exportCompliance": {
+      "title": "Internationale exportnaleving",
+      "description": "Relevante producten beschikken over TÜV-certificering en CE-conformiteitsdocumentatie voor hun bestemmingsmarkten."
+    },
+    "scopeNote": "Certificeringen en tests gelden voor specifieke productmodellen. Raadpleeg de bijbehorende certificaten en rapporten voor de reikwijdte en resultaten.",
+    "contactCta": "Vraag naar certificaten en testrapporten"
+  },
+  "confidentiality": "We respecteren de vertrouwelijkheidsovereenkomsten van onze partners over hun merken en projecten. De partnercijfers omvatten openbare en vertrouwelijke samenwerkingen. De kaart en lijst tonen alleen informatie die beide partijen openbaar willen maken.",
+  "whyPartner": {
+    "title": "Zo werken we met u samen",
+    "trust": {
+      "title": "Projectcommunicatie",
+      "description": "Bespreek productspecificaties, prijzen en planningen voor uw project."
+    },
+    "technology": {
+      "title": "Productontwikkeling",
+      "description": "Bekijk ontwerp-, monster- en productievereisten voor velgen, naven en wielbouw."
+    },
+    "support": {
+      "title": "Leveringscoördinatie",
+      "description": "Stem de verpakking, verzending en vervolgvragen voor elk project af."
+    }
+  },
+  "map": {
+    "title": "Start uw samenwerking in Xiamen",
+    "description": "Wielcomponenten en samenwerkingsdiensten voor merken, fietsenwinkels en fietsteams wereldwijd.",
+    "directoryTitle": "Partners en contactlocaties",
+    "directoryHeading": "Openbare partnerlijst",
+    "contactEyebrow": "Samenwerkingsaanvragen",
+    "contactTitle": "Laten we aan uw volgende project werken",
+    "contactDescription": "Merken, fietsenwinkels en fietsteams kunnen bij ons terecht om producten en samenwerkingsmogelijkheden te bespreken.",
+    "contactCta": "Bespreek een samenwerking",
+    "locationHeading": "Contactlocaties",
+    "xiamenLocation": "Xiamen, China",
+    "contactTeam": "Contactteam",
+    "xiamenContactMarker": "Xiamen · Contactteam",
+    "contactLocationDescription": "Ons team in Xiamen coördineert productontwikkeling, inkoop en projectaanvragen.",
+    "partnerWebsite": "Bezoek de website van de partner",
+    "svgTitle": "Kaart met partners en de contactlocatie in Xiamen",
+    "svgDescription": "Een eenvoudige wereldkaart met de contactlocatie in Xiamen, China.",
+    "svgDescriptionWithPartners": "Een wereldkaart met het contactteam in Xiamen en partners die toestemming hebben gegeven voor openbare vermelding. Selecteer een partner via een kaartmarkering of de lijst.",
+    "partnerTypes": {
+      "oemOdm": "OEM/ODM-merkpartner",
+      "dealerBuilder": "Fietsenwinkel / wielbouwer",
+      "teamsAndAmbassadors": "Team / fietsambassadeur"
+    }
+  }
+}

@@ -1,18 +1,22 @@
 <template>
   <div class="flex h-full min-h-0 flex-col gap-3 overflow-hidden">
-    <AdminPageHeader
-      v-if="showHeader"
-      class="shrink-0"
-      :title="title"
-      :description="description"
-    >
-      <template #actions>
-        <Button variant="outline" size="sm" class="rounded-full font-black uppercase tracking-wider" :disabled="loading" @click="refreshCustomerConversationInboxFromHeader">
-          <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
-          刷新
-        </Button>
-      </template>
-    </AdminPageHeader>
+    <div v-if="showHeader || (showStats && !conversationListError)" class="flex max-h-[35%] shrink-0 flex-col gap-3 overflow-y-auto">
+      <AdminPageHeader
+        v-if="showHeader"
+        class="shrink-0"
+        :title="title"
+        :description="description"
+      >
+        <template #actions>
+          <Button variant="outline" size="sm" class="rounded-full font-black uppercase tracking-wider" :disabled="loading" @click="refreshCustomerConversationInboxFromHeader">
+            <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
+            刷新
+          </Button>
+        </template>
+      </AdminPageHeader>
+
+      <AdminStatsGrid v-if="showStats && !conversationListError" class="shrink-0 max-sm:grid-cols-2" :items="statItems" />
+    </div>
 
     <div v-if="conversationListError" role="alert" class="rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
       <p class="font-semibold">暂时无法查看客服会话</p>
@@ -22,8 +26,6 @@
         重新加载
       </Button>
     </div>
-
-    <AdminStatsGrid v-if="showStats && !conversationListError" class="shrink-0 max-sm:grid-cols-2" :items="statItems" />
 
     <CustomerServiceInboxWorkspace
       v-if="!conversationListError"

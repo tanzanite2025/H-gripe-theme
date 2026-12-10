@@ -1,0 +1,37 @@
+{
+  "title": "Kaza sonucu hasar",
+  "sections": {
+    "scope": {
+      "title": "Kapsam",
+      "body": "Bu politika, atlama veya düşme, çarpışma ya da taşa çarpma gibi kazaları veya yanlış kullanımdan doğan hasarları kapsar."
+    },
+    "productGroup": {
+      "title": "Ürün grubu",
+      "body": "Koşulları karşılayan tüm tekerlek ve jantlar için geçerlidir. Tekerlek setinizin serisini bulmak için web sitemizdeki ürün filtresini kullanabilirsiniz."
+    },
+    "coverage": {
+      "title": "Kapsam",
+      "items": {
+        "0": "Satın alma tarihinden itibaren üç yıl içinde kaza sonrası değişim talep edilebilir.",
+        "1": "Yedek ürünler %10 indirimle sunulur."
+      }
+    },
+    "conditions": {
+      "title": "Koşullar",
+      "items": {
+        "0": "Standart kaza sonrası değişim politikası devredilemez ve yalnızca ilk alıcı için geçerlidir.",
+        "1": "Yedek üründe sorun varsa teslim aldıktan sonraki 7 gün içinde bildirim yapılmalıdır. Aksi durumda dosya çözümlenmiş sayılır.",
+        "2": "Gönderim ücretleri, gümrük vergileri, diğer vergiler ve ilgili masraflar müşteriye aittir."
+      },
+      "note": "Garanti ilk satın alma tarihinden itibaren hesaplanır. Jant değişimi garanti süresini yeniden başlatmaz."
+    },
+    "claimProcess": {
+      "title": "Talep süreci",
+      "items": {
+        "0": "Talep gönderildikten sonra satış sonrası ekibimiz ayrıntıları doğrulamak için 24 saat içinde sizinle iletişime geçer.",
+        "1": "Çoğu durumda yedek ürün alabilmek için hasarlı ürünü geri göndermeniz gerekmez."
+      },
+      "submitClaim": "Talep gönder"
+    }
+  }
+}

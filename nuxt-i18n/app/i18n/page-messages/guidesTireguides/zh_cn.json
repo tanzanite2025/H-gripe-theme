@@ -39,15 +39,12 @@
       "description": "读懂 ETRTO、英寸和法式标注，先确认尺寸含义再核对轮圈适配。"
     },
     "tireFrameClearance": {
-      "label": "轮胎与车架间隙",
       "description": "对照轮胎尺寸，查看车架、前叉和后下叉的间隙参考。"
     },
     "schwalbeCircumference": {
-      "label": "Schwalbe 外胎周长",
       "description": "查询 Schwalbe 自行车外胎的周长参考值。"
     },
     "tubeless": {
-      "label": "无内胎轮胎与安装",
       "description": "在同一指南中查看无内胎兼容性、设置和分步骤安装说明。"
     },
     "choose": {

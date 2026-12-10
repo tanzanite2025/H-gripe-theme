@@ -1,0 +1,44 @@
+{
+  "title": "Kebijakan Pengembalian Dana dan Pembatalan",
+  "cancellation": {
+    "intro": "Permintaan pembatalan pesanan khusus ditangani berdasarkan tahap pembayaran dan pemenuhan pesanan.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Sebelum produksi atau pemotongan bahan dimulai",
+        "title": "Pembatalan dapat diajukan",
+        "body": "Anda dapat mengajukan pembatalan selama produksi dan pemotongan bahan belum dimulai. Pengembalian dana penuh hanya dapat diberikan setelah peninjauan pesanan jika belum ada bahan atau tenaga kerja yang dialokasikan untuk pesanan khusus tersebut."
+      },
+      "afterProduction": {
+        "label": "Setelah produksi atau pemotongan bahan dimulai",
+        "title": "Pembatalan dibatasi",
+        "body": "Setelah produksi atau pemotongan bahan dimulai, pembatalan langsung mungkin tidak lagi tersedia. Jika pembatalan disetujui, biaya penanganan pesanan khusus atau pengembalian ke stok sebesar 15–20% dapat dipotong untuk bahan dan tenaga kerja yang telah dialokasikan."
+      },
+      "shipped": {
+        "label": "Sudah dikirim",
+        "title": "Ikuti prosedur pengembalian barang standar",
+        "body": "Setelah pesanan dikirim, pembatalan langsung tidak lagi diterima. Terima paket terlebih dahulu, lalu ikuti prosedur pengembalian barang standar jika pesanan memenuhi syarat."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Pengiriman pesanan bernilai tinggi",
+    "title": "Tanda tangan wajib untuk pesanan senilai 750 USD atau lebih",
+    "body": "Pesanan dengan nilai total 750 USD atau lebih memerlukan tanda tangan langsung saat pengiriman diterima. Persyaratan ini merupakan bagian dari prosedur pengiriman dan pencegahan sengketa kami."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Kebijakan pengembalian dana dan pembatalan tidak tersedia",
+      "description": "Hubungi layanan pelanggan untuk mendapatkan bantuan terkait pembatalan, pengembalian barang, atau pengembalian dana."
+    },
+    "loading": {
+      "title": "Memuat kebijakan pengembalian dana dan pembatalan",
+      "description": "Rincian kebijakan yang berlaku sedang disiapkan."
+    },
+    "fallbackNotice": {
+      "title": "Kebijakan standar pengembalian dana dan pembatalan",
+      "description": "Jika kebijakan yang diminta tidak tersedia, kami menampilkan versi standar."
+    },
+    "contactSupport": "Hubungi layanan pelanggan",
+    "lastUpdated": "Terakhir diperbarui pada {date}"
+  }
+}

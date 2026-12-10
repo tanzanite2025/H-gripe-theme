@@ -1,0 +1,66 @@
+{
+  "title": "İletişim",
+  "hero": {
+    "title": "Küresel",
+    "joiner": " ",
+    "highlight": "bağlantı",
+    "description": "Xiamen’deki üretim tesisimizden Hong Kong’daki küresel merkezimize kadar dünyanın dört bir yanındaki iş ortaklarımıza verimli ve hassas hizmet sunuyoruz."
+  },
+  "serviceEntry": {
+    "eyebrow": "Bizimle iletişime geçin",
+    "title": "Ekibimizle görüşmeye başlayın.",
+    "description": "Ürün danışmanlığı, bayi talepleri, OEM/ODM projeleri veya sipariş desteği için bize e-posta gönderin ya da destek sohbetini kullanın. Sohbet mesajları mevcut destek gelen kutumuzda işlenir.",
+    "actions": {
+      "email": {
+        "label": "E-posta",
+        "unavailable": "E-posta desteği"
+      },
+      "chat": {
+        "label": "Çevrimiçi danışma",
+        "value": "Destek sohbetini aç"
+      }
+    },
+    "panel": {
+      "status": "Destek kanalı kullanılabilir",
+      "title": "Destek ekibimizle görüşün",
+      "description": "Ayrı bir iletişim formu doldurmadan ekibimizle doğrudan görüşmek için destek sohbetini kullanın.",
+      "button": "Destek sohbetini aç"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Küresel merkez",
+      "region": "Hong Kong",
+      "description": "Uluslararası ticaret, lojistik ve dünya çapındaki müşteri desteği için stratejik merkez."
+    },
+    "xiamen": {
+      "title": "Üretim ve Ar-Ge tesisi",
+      "region": "Xiamen, Çin",
+      "description": "Karbon fiber katmanlama, hassas kalıplama ve titiz testler için ileri teknolojiye sahip tesis."
+    }
+  },
+  "bank": {
+    "title": "Banka havalesi bilgileri (B2B/toptan)",
+    "description": "Toptan satış ortakları ve OEM/ODM müşterileri için.",
+    "secureInfo": "Güvenli bilgiler",
+    "beneficiaryName": "Lehtar adı",
+    "bankName": "Banka adı",
+    "accountDetails": "Hesap ve SWIFT bilgileri",
+    "accountDetailsIntro": "Güvenlik nedeniyle, havale için gereken tüm bilgiler (hesap numarası ve SWIFT) yalnızca resmi ",
+    "proformaInvoice": "proforma faturanızda",
+    "accountDetailsEnding": "sunulur.",
+    "securityNoticeTitle": "GÜVENLİK UYARISI",
+    "securityNoticeBefore": "Banka hesabımızı e-posta bildirimiyle ",
+    "securityNoticeNever": "ASLA",
+    "securityNoticeAfter": " değiştirmeyiz. Banka bilgilerimizin değiştiğini bildiren bir e-posta alırsanız ödeme yapmadan önce doğrulama için bizi hemen telefonla veya WhatsApp üzerinden arayın."
+  },
+  "locationMap": {
+    "title": "Konumumuz",
+    "getDirections": "Yol tarifi al",
+    "openGoogle": "Google Haritalar’da aç",
+    "openApple": "Apple Haritalar’da aç",
+    "loadMap": "Etkileşimli haritayı yükle",
+    "previewAlt": "Harita önizlemesi",
+    "iframeTitle": "Google Haritası"
+  }
+}

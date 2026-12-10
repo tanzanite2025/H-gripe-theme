@@ -72,6 +72,8 @@
             <SpokeCalculatorBlueprint
               :front-config="spokeWizardDraft.front"
               :rear-config="spokeWizardDraft.rear"
+              :topology-options="spokeCalculatorOptions.topologyOptions"
+              :topology-summaries="spokeCalculatorOptions.topologySummaries"
               :current-step="activeWizardStep"
               @select-step="goToStep"
               @previous="previousStep"
@@ -308,7 +310,7 @@ const rearNippleLengthMm = computed<number | null>({
 
 await loadPageMessages(locale.value)
 
-const { options: spokeCalculatorOptions } = useSpokeCalculatorManualOptions()
+const { options: spokeCalculatorOptions } = await useSpokeCalculatorManualOptions()
 
 watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)
@@ -476,63 +478,117 @@ useHead(() => ({
 
 @media (max-width: 767px) {
   .spoke-page :deep(.spoke-step-navigation) {
-    grid-template-areas:
-      "progress progress"
-      "previous trailing";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 6px;
+    grid-template-areas: "previous progress trailing";
+    grid-template-columns: 36px minmax(0, 1fr) 36px;
+    gap: 4px;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 8px;
+  }
+
+  .spoke-page :deep(.spoke-calculator__step-navigation) {
+    grid-template-areas:
+      "previous progress"
+      "trailing trailing";
+    grid-template-columns: 36px minmax(0, 1fr);
+    row-gap: 8px;
   }
 
   .spoke-page :deep(.spoke-step-navigation__spacer) {
-    display: none;
+    display: block;
+    width: 36px;
+    height: 36px;
+    grid-area: previous;
   }
 
   .spoke-page :deep(.spoke-step-navigation > .spoke-step-progress) {
     grid-area: progress;
-    width: 100%;
+    width: auto;
+    min-width: 0;
     justify-content: center;
-    gap: calc(0.2rem + 5px);
+    gap: 2px;
   }
 
   .spoke-page :deep(.spoke-step-navigation__button--previous) {
     grid-area: previous;
-    justify-self: start;
+    justify-self: center;
   }
 
   .spoke-page :deep(.spoke-step-navigation__trailing) {
     grid-area: trailing;
-    justify-content: flex-end;
+    width: 36px;
+    justify-content: center;
+  }
+
+  .spoke-page :deep(.spoke-calculator__step-navigation .spoke-step-navigation__trailing) {
+    width: 100%;
+    min-width: 0;
+    justify-content: stretch;
   }
 
   .spoke-page :deep(.spoke-step-navigation__button) {
-    width: auto;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    height: auto;
-    padding-inline: 1rem;
-    font-size: 1.125rem;
+    width: 36px;
+    min-width: 36px;
+    min-height: 36px;
+    height: 36px;
+    justify-content: center;
+    padding: 0;
+    font-size: 1.35rem;
   }
 
   .spoke-page :deep(.spoke-step-navigation__label) {
-    display: inline;
-    font-size: 14px;
+    display: none;
+  }
+
+  .spoke-page :deep(.spoke-step-progress__item) {
+    width: 28px;
+    height: 36px;
+    flex: 0 0 28px;
+  }
+
+  .spoke-page :deep(.spoke-step-progress__button) {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: transparent;
+    color: transparent;
+    font-size: 0;
+    box-shadow: none;
+  }
+
+  .spoke-page :deep(.spoke-step-progress__dot) {
+    display: none;
+  }
+
+  .spoke-page :deep(.spoke-step-progress__button::before) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: rgba(15, 23, 42, 0.28);
+    content: '';
+    transform: translate(-50%, -50%);
+  }
+
+  .spoke-page :deep(.spoke-step-progress__item--complete .spoke-step-progress__button::before) {
+    background: rgba(5, 150, 105, 0.6);
+  }
+
+  .spoke-page :deep(.spoke-step-progress__item--active .spoke-step-progress__button::before) {
+    width: 10px;
+    height: 10px;
+    background: #059669;
+    box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.15);
   }
 
   .spoke-page :deep(.spoke-calculator__calculate-button) {
     min-height: 2.75rem;
   }
 
-  .spoke-page :deep(.spoke-step-progress__item) {
-    width: 35px;
-    height: 35px;
-  }
-
-  .spoke-page :deep(.spoke-step-progress__button) {
-    width: 35px;
-    height: 35px;
-    font-size: 14px;
+  .spoke-page :deep(.spoke-result-step__subtitle) {
+    display: none;
   }
 
   .spoke-page :deep(.spoke-head-step),
@@ -542,7 +598,7 @@ useHead(() => ({
   .spoke-page :deep(.spoke-nipple-step),
   .spoke-page :deep(.spoke-calculator),
   .spoke-page :deep(.spoke-catalog-system) {
-    padding-inline: 10px;
+    padding-inline: 4px;
   }
 
   .spoke-page :deep(.spoke-head-step__option),
@@ -553,7 +609,6 @@ useHead(() => ({
   .spoke-page :deep(.spoke-erd-step__measurement),
   .spoke-page :deep(.spoke-alternating-step__wheel-card),
   .spoke-page :deep(.spoke-alternating-step__guidance),
-  .spoke-page :deep(.spoke-pcd-step__input-panel),
   .spoke-page :deep(.spoke-pcd-step__wheel-card),
   .spoke-page :deep(.spoke-hole-step__input-panel),
   .spoke-page :deep(.spoke-hole-step__wheel-card),
@@ -571,7 +626,39 @@ useHead(() => ({
   .spoke-page :deep(.spoke-nipple-guide .spec-table-container),
   .spoke-page :deep(.spoke-calculator__results-shell),
   .spoke-page :deep(.spoke-catalog-system__selection-card) {
-    padding-inline: 8px;
+    padding-inline: 6px;
+  }
+
+  .spoke-page :deep(.spoke-head-measurement-guide__copy),
+  .spoke-page :deep(.spoke-erd-step__measurement-copy),
+  .spoke-page :deep(.spoke-erd-step__measurement-note),
+  .spoke-page :deep(.spoke-alternating-step__guidance-notes),
+  .spoke-page :deep(.spoke-pcd-step__orientation-note),
+  .spoke-page :deep(.spoke-hole-step__input-note),
+  .spoke-page :deep(.spoke-interlacing-step__input-note),
+  .spoke-page :deep(.spoke-nipple-step__input-help),
+  .spoke-page :deep(.spoke-nipple-step__input-note) {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .spoke-page :deep(.spoke-head-measurement-guide__copy strong) {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .spoke-page :deep(.spoke-erd-step__measurement),
+  .spoke-page :deep(.spoke-head-measurement-guide),
+  .spoke-page :deep(.spoke-alternating-step__guidance),
+  .spoke-page :deep(.spoke-pcd-step__orientation-note),
+  .spoke-page :deep(.spoke-hole-step__input-note),
+  .spoke-page :deep(.spoke-interlacing-step__input-note),
+  .spoke-page :deep(.spoke-nipple-step__input-note) {
+    padding-inline: 4px;
+  }
+
+  .spoke-page :deep(.spoke-physics-diagrams .canvas-viewport) {
+    padding-inline: 4px;
   }
 
   .spoke-page :deep(.spoke-hole-step--embedded),

@@ -496,14 +496,9 @@ const updateRimOffset = (side: 'front' | 'rear', event: Event) => {
 
 /* Reuse the exact drill diagram, legend, and two-column arrangement from the
  * seven-tab engineering reference while showing only tab 06 in this step. */
-.spoke-alternating-step__reference :deep(.physics-collapse-toggle),
 .spoke-alternating-step__reference :deep(.schematic-nav),
 .spoke-alternating-step__reference :deep(.diagram-panel:not(#diagram-drill)) {
   display: none !important;
-}
-
-.spoke-alternating-step__reference :deep(.physics-collapse-content) {
-  display: block !important;
 }
 
 .spoke-alternating-step__reference :deep(.diagram-panel#diagram-drill) {

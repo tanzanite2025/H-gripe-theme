@@ -1,0 +1,71 @@
+{
+  "title": "타이어 가이드",
+  "intro": "일반적인 타이어 및 림 크기 참고표입니다.",
+  "feedbackTitle": "이 타이어 가이드에 대한 의견을 보내 주세요",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Schwalbe 타이어 둘레표 및 자전거 컴퓨터 설정",
+      "description": "Garmin, Wahoo 및 기타 자전거 컴퓨터에 사용할 Schwalbe 휠의 대략적인 둘레를 ETRTO 또는 인치 규격별로 확인하세요. 정확하게 보정하려면 하중이 실린 상태에서 휠 한 바퀴의 주행 거리를 측정하세요.",
+      "imageAlt": "인치 및 ETRTO 규격과 밀리미터 단위의 대략적인 둘레를 제공하는 Schwalbe 자전거 타이어 둘레 참고표입니다."
+    },
+    "tireSizeMarkings": {
+      "title": "자전거 타이어 크기 변환: ETRTO, 인치 및 프랑스식 규격",
+      "description": "자전거 타이어 크기 표기를 읽고 ETRTO/ISO, 인치 및 프랑스식 규격을 비교하세요. 700C, 650B, 29인치도 포함됩니다. 타이어와 림을 맞추기 전에 비드 시트 직경(BSD)을 확인하세요.",
+      "imageAlt": "ETRTO/ISO, 인치 및 프랑스식 타이어 표기를 비교하는 자전거 타이어 크기표입니다."
+    },
+    "tubeless": {
+      "title": "자전거 튜블리스 타이어 장착: 림 테이프, 밸브 및 실란트",
+      "description": "자전거 튜블리스 타이어의 기본 원리와 장착 방법을 알아보세요. 림을 준비하고 테이프와 밸브를 설치한 뒤 타이어를 장착하고 실란트를 넣어 공기를 주입합니다. 시작하기 전에 타이어와 림의 호환성을 확인하세요.",
+      "imageAlt": "자전거 튜블리스 타이어 장착과 타이어 비드가 림에 안착된 모습을 보여 주는 도해입니다."
+    },
+    "tirePressure": {
+      "title": "자전거 타이어 공기압 가이드: 라이더 체중, 타이어 폭 및 노면",
+      "description": "라이더 체중, 타이어 폭, 노면 및 림 설계가 공기압에 미치는 영향을 알아보세요. 공기압과 접지 면적 예시를 확인하고 해당 타이어와 림 제조업체의 한계를 따르세요."
+    },
+    "innerTubeCalculator": {
+      "title": "자전거 튜브 밸브 길이 및 연장 밸브 계산기",
+      "description": "림 깊이, 펌프 헤드가 밸브를 안정적으로 잡는 데 필요한 길이, 측정 오차를 기준으로 깊은 림에 필요한 튜브 밸브와 연장 밸브 길이를 계산하세요. 자동 권장값과 수동 장착 확인을 비교할 수 있습니다."
+    },
+    "innerTube": {
+      "title": "자전거 튜브 크기 및 밸브 계산기",
+      "description": "Presta, Schrader, Dunlop 밸브를 비교하고 TPU, 라텍스 또는 부틸을 선택해 깊은 림에 적합한 밸브 길이를 추정하세요. ETRTO 크기 안내도 포함되어 있습니다.",
+      "imageAlt": "Presta, Schrader, Dunlop 밸브와 튜브 소재, 림 깊이 및 밸브 노출 길이 도해를 담은 자전거 튜브 가이드입니다.",
+      "openGraphLocale": "ko_KR"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "타이어 크기 표기",
+      "description": "림 장착 상태를 확인하기 전에 ETRTO, 인치 및 프랑스식 표기를 읽는 방법을 알아보세요."
+    },
+    "tireFrameClearance": {
+      "description": "타이어 치수와 프레임, 포크 및 스테이의 여유 공간을 확인하세요."
+    },
+    "schwalbeCircumference": {
+      "description": "Schwalbe 자전거 타이어 크기별 둘레 참고값입니다."
+    },
+    "tubeless": {
+      "description": "튜블리스 호환성, 준비 및 단계별 장착을 한 가이드에서 확인하세요."
+    },
+    "choose": {
+      "label": "타이어 및 림 폭 계산기",
+      "description": "적합한 타이어 폭 또는 림 내폭을 계산하고 일반적인 장착 범위를 확인하세요."
+    },
+    "pressure": {
+      "label": "타이어 공기압",
+      "description": "권장 공기압 범위와 조정 기준입니다."
+    },
+    "pressureCalculator": {
+      "label": "타이어 공기압 계산기",
+      "description": "공기압, 하중, 속도 및 기울기가 힘과 추정 접지 면적을 어떻게 바꾸는지 확인하세요."
+    },
+    "innerTube": {
+      "label": "자전거 튜브 선택 방법",
+      "description": "튜브 크기, 밸브 종류 및 선택 방법 안내입니다."
+    },
+    "schwalbe": {
+      "label": "Schwalbe 타이어 선택기",
+      "description": "출처가 표시된 Schwalbe 타이어 카탈로그를 모델과 크기로 검색하세요."
+    }
+  }
+}

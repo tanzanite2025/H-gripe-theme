@@ -1,0 +1,48 @@
+{
+  "title": "Certifikater",
+  "hero": {
+    "title": "Certificeret",
+    "highlight": "kvalitet og sikkerhed",
+    "description": "Vores produkter er godkendt af UCI og overgår kravene i den internationale standard ISO 4210, så du kan føle dig tryg på hver tur."
+  },
+  "uci": {
+    "status": "Officiel certificering",
+    "title": "UCI-godkendte hjul",
+    "description": "Vores hjul har bestået de strenge slagprøver, der kræves af Union Cycliste Internationale (UCI). De er godkendt til alle UCI-sanktionerede landevejs-, bane- og cykelcrossløb.",
+    "viewWebsite": "Se på UCI’s websted",
+    "sticker": "UCI-godkendt\nmærkat"
+  },
+  "standards": {
+    "title": "Overholder internationale standarder",
+    "description": "Verificeret af førende uafhængige testlaboratorier, herunder SGS og Intertek.",
+    "viewReport": "Se rapport",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Sikkerhedskrav til cykler — Del 7: prøvningsmetoder for hjul og fælge."
+      },
+      "sgs": {
+        "title": "SGS-slagprøve",
+        "description": "Lodret slagprøve med energiniveauer, der overstiger standardkravene."
+      },
+      "intertek": {
+        "title": "Intertek-udmattelsesprøve",
+        "description": "Dynamiske udmattelsesprøver, der sikrer langvarig holdbarhed og pålidelighed."
+      }
+    }
+  },
+  "internal": {
+    "title": "Intern standard",
+    "bodyBefore": "Vi nøjes ikke med at opfylde standarder, men stræber efter at hæve niveauet. Vores strenge interne testprotokoller udsætter hjulene for kræfter, der simulerer vejforhold og er ",
+    "bodyHighlight": "120–150 %",
+    "bodyAfter": "højere end kravene i ISO 4210.",
+    "stats": {
+      "testCycles": "Testcyklusser",
+      "qcInspection": "Kvalitetskontrol",
+      "warrantyValue": "3 år",
+      "warranty": "Garanti",
+      "support": "Support"
+    }
+  },
+  "feedbackTitle": "Del din feedback om vores certifikater"
+}

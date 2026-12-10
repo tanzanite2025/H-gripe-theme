@@ -1,0 +1,169 @@
+{
+  "title": "Padrões de furos e ângulos de perfuração de aro de carbono personalizados",
+  "alignmentEyebrow": "Perfuração personalizada em quatro ângulos · Alinhamento em linha reta",
+  "intro": "Normalmente modelamos o desenho do cubo, as dimensões do aro e o padrão de raios para personalizar as posições dos furos e os ângulos que seguem as direções dos raios.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Processo de fabricação",
+    "alignmentBenefits": "Alinhamento de carga e durabilidade",
+    "customization": "Perfuração personalizada"
+  },
+  "openVideo": "Reproduzir vídeo automatizado de perfuração de aro em ângulo",
+  "videoCaption": "Perfuração angular automatizada · Observe o processo de usinagem",
+  "lacingPhotoWall": {
+    "title": "Fotos de aro perfurado e padrão de raios",
+    "paginationLabel": "Escolha um grupo de fotos de padrão de raios",
+    "showPage": "Mostrar grupo de fotos {page} de {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL/WR",
+      "label": "Furos de deslocamento esquerdo/direito e ângulos axiais",
+      "description": "Oferecemos suporte para furos de aro com deslocamento esquerdo/direito, combinando cada ângulo de perfuração axial com a posição do furo e o deslocamento correspondente do flange do cubo."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Contagem de furos · Lacing",
+      "label": "Orientação longitudinal do padrão de raios",
+      "description": "Defina os dois ângulos de perfuração longitudinal para corresponder ao PCD do flange, à contagem de furos e ao padrão de padrão de raios."
+    },
+    "alignmentPrinciple": {
+      "title": "Projetado para evitar curvas forçadas",
+      "description": "Combine dois ângulos axiais e dois ângulos longitudinais para reduzir a flexão forçada na saída do niple e aproximar a transferência de tensão do alinhamento coaxial.",
+      "manufacturingLimit": "Evitar curvaturas forçadas é um objetivo do projeto e não uma garantia de alinhamento coaxial exato na roda acabada."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Escolha um padrão de cadarço para ver as instruções de perfuração",
+    "introduction": "Leia a contagem de amarrações e cruzamentos em um flange e compare os detalhes locais para entender as instruções de perfuração.",
+    "additionalSupportedPatterns": "Esses três padrões de padrão de raios comuns são exemplos. Também oferecemos suporte a 2:1, G3 e outros layouts. Use o botão “{simulatorButtonLabel}” para explorar mais padrões.",
+    "openSimulator": "Simulador de topologia Open Spoke Lacing",
+    "openInteractivePreview": "Ver topologia de padrão de raios interativo",
+    "previewDialogTitle": "Explore padrões de padrão de raios de raios",
+    "previewLoading": "Carregando padrões de cadarço suportados...",
+    "previewDialogDescription": "Escolha um layout de furo compatível e um padrão de cruzamento para ver o mapa de raios correspondente.",
+    "closePreviewDialog": "Pré-visualização do padrão de raios fechado",
+    "previewDiagramLimit": "A visualização da roda mostra apenas a topologia de padrão de raios. As coordenadas de exibição são ilustrativas e não representam ângulos de perfuração ou dimensões reais do cubo.",
+    "selectionLabel": "Escolha um padrão de padrão de raios para as ilustrações de perfuração estática",
+    "wheelViewLabel": "Roda de 32 furos · 16 raios em um flange",
+    "spokeDirectionLegend": "Detalhes locais · Sólido: direção do raio",
+    "drillingAxisLegend": "Detalhes locais · Tracejado: eixo do furo correspondente",
+    "longitudinalViewTitle": "Orientação longitudinal · detalhe local do furo",
+    "longitudinalViewDescription": "Verde e azul mostram um assento de cada flange, com cada eixo de furo seguindo seu raio através da parede do aro.",
+    "axialViewTitle": "Furos com deslocamento esquerdo/direito · orientações axiais",
+    "axialViewDescription": "Oferecemos suporte para furos de aro deslocados para esquerda/direita (L/R) com ângulos axiais correspondentes aos flanges. WL / WR medem a distância de cada flange em relação ao plano central do cubo.",
+    "axialImageAlt": "Projeção axial dos furos do aro deslocados para a esquerda/direita. L e R identificam furos em ambos os lados da linha central do aro, com cada eixo de furo apontando em direção ao flange do cubo. WL e WR mostram os deslocamentos do flange.",
+    "drawingLimit": "Estas ilustrações mostram apenas relações de direção. Os ângulos reais do furo requerem desenho e modelagem de dimensões. O simulador de topologia exibe padrão de raios; não produz ângulos de usinagem.",
+    "examples": {
+      "radial": {
+        "label": "Padrão radial de raios",
+        "crossingGuide": "O raio de referência verde corre radialmente até o aro sem cruzar outro raio no mesmo flange.",
+        "description": "Na projeção frontal, os raios correm radialmente entre o flange e o aro. Os eixos longitudinais do furo os seguem, enquanto o alinhamento axial ainda depende das posições de ambas as flanges.",
+        "wheelImageAlt": "Vista de um flange de uma roda radialmente atada de 32 furos, mostrando todos os 16 raios desse flange. O raio de referência verde não possui cruzamentos no mesmo flange.",
+        "longitudinalImageAlt": "Detalhes locais separados de dois assentos radiais, com eixos de furos longitudinais seguindo os raios radiais através da parede do aro."
+      },
+      "twoCross": {
+        "label": "Padrão de raios com dois cruzamentos",
+        "crossingGuide": "Siga o raio de referência verde do cubo ao aro: 1 e 2 marque os cruzamentos com os raios no mesmo flange.",
+        "description": "Duas cruzes significa que cada raio cruza dois outros raios presos ao mesmo flange. Sua aproximação ao aro se afasta do raio local, de modo que o eixo longitudinal do furo deve seguir o raio.",
+        "wheelImageAlt": "Vista de um flange de uma roda dupla cruzada de 32 furos, mostrando todos os 16 raios desse flange. Os cruzamentos 1 e 2 estão marcados ao longo do raio de referência verde, do cubo ao aro.",
+        "longitudinalImageAlt": "Separe os detalhes locais de dois assentos cruzados, com cada eixo de furo seguindo a inclinação de seu raio através da parede do aro."
+      },
+      "threeCross": {
+        "label": "Padrão de raios com três cruzamentos",
+        "crossingGuide": "Siga o raio de referência verde do cubo ao aro: 1, 2 e 3 marque os cruzamentos com os raios no mesmo flange.",
+        "description": "Três cruzes significa que cada raio cruza três outros raios presos ao mesmo flange. Sua abordagem ao aro difere do padrão de raios duplo, portanto os ângulos de perfuração longitudinal devem ser coincidentes novamente.",
+        "wheelImageAlt": "Vista de um flange de uma roda tripla de 32 furos, mostrando todos os 16 raios desse flange. Os cruzamentos 1, 2 e 3 estão marcados ao longo do raio de referência verde, do cubo ao aro.",
+        "longitudinalImageAlt": "Detalhes locais separados de dois assentos de três cruzes, com eixos de furos longitudinais ajustados às direções de aproximação dos raios."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Da simulação baseada em desenho à usinagem",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simule a geometria do desenho do cubo",
+        "description": "Normalmente usamos dimensões de desenho para WL/WR, PCD de flange esquerdo/direito e saídas de raios, juntamente com ERD do aro, posições de furos e padrão de raios, para modelar direções de raios no espaço."
+      },
+      "matchedDrillingAngles": {
+        "title": "Combine quatro ângulos de perfuração",
+        "description": "Converta as direções dos raios modelados em posições de furos e eixos. A revisão do desenho, o layout dos furos e o plano de usinagem são confirmados diretamente."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Considere as tolerâncias de fabricação e montagem",
+        "description": "As dimensões do desenho têm tolerâncias e os cubos reais, moldagem do aro, perfuração e montagem também variam. As dimensões nominais na simulação não podem ser tratadas como idênticas ao ajuste final."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Limites do interior do aro de carbono moldado",
+      "description": "Os assentos internos dos raios de um aro de carbono fechado são formados durante a moldagem. A usinagem CNC interna de circunferência total não pode atender a essas sedes. A variação local da superfície pode afetar o modo como cada bico do raio entra em contato com sua sede. A perfuração personalizada pode corresponder exatamente ao desenho do cubo, mas não pode remover variações na moldagem do aro ou desvios na montagem da roda."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Reduza os riscos de fadiga em três pontos críticos de carga",
+    "misalignmentExplanation": "Numa roda de bicicleta, os raios conectam o cubo ao aro. Um bico de raio é o encaixe rosqueado no aro. O padrão de raios é a disposição dos raios ao redor do cubo. Quando os ângulos de perfuração fixos não correspondem ao padrão real do cubo e do raio, a tensão pode inclinar o bocal do raio e dobrar o raio na sua transição roscada. Isso pode contribuir para rachaduras no assento do bico do raio e fadiga do raio.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Flexão menos forçada e momento fletor extra",
+        "title": "Menor risco de falha na raiz do thread do raio",
+        "description": "Reduza a tensão adicional de flexão na transição da rosca do raio, diminuindo o risco de fadiga local e quebra sob cargas repetidas."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Melhor assento e transferência de tensão",
+        "title": "Menos carga lateral e danos ao niple de raio",
+        "description": "Deixe o niple de raio seguir a direção da carga do raio com mais liberdade, reduzindo a inclinação, a carga unilateral e a deformação local."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Menos carga lateral do assento e concentração de estresse",
+        "title": "Menor risco de rachaduras no assento do aro de carbono",
+        "description": "Reduza a pressão lateral do niple de raio contra a parede do furo e a borda da sede, limitando as concentrações de tensão local e os danos por fadiga."
+      }
+    },
+    "assemblyContext": "A correspondência de ângulo funciona em conjunto com niples adequados, arruelas quando especificado pelo projeto e tensão correta de construção da roda."
+  },
+  "sections": {
+    "support": {
+      "title": "Contagens de furos e escopo de personalização",
+      "items": {
+        "customCounts": {
+          "label": "Contagens de furos personalizadas",
+          "description": "Disponível em configurações de 16, 20, 24, 28, 32 e 36 furos."
+        },
+        "holeLayout": {
+          "label": "Layouts de furos e deslocamentos esquerdo/direito",
+          "description": "Furos de deslocamento esquerdo/direito, arranjos padrão e especiais são suportados. Os deslocamentos dos furos e os ângulos axiais são confirmados a partir dos desenhos e do projeto da roda."
+        },
+        "oemOdm": {
+          "label": "OEM/ODM",
+          "description": "Compatibilidade personalizada com designs de hub e padrão de raios."
+        }
+      }
+    },
+    "customization": {
+      "title": "Detalhes necessários para perfuração personalizada",
+      "intro": "Prepare estes detalhes para que possamos confirmar diretamente o plano de perfuração:",
+      "items": {
+        "hubDrawingAndRevision": "Desenho e revisão do cubo, incluindo WL/WR, PCDs de flange e saídas de raio",
+        "rimDimensionsAndHoleCount": "Modelo de aro, ERD, contagem de furos e requisitos de deslocamento de furo esquerdo/direito",
+        "lacingAndNippleAssembly": "Arranjo pretendido de padrão de raios, niples e arruelas"
+      }
+    },
+    "commitment": {
+      "title": "Usinagem automatizada e consistência",
+      "body": "Nosso maquinário automatizado desenvolvido por nós controla a consistência na colocação dos furos e na direção do eixo, permitindo a produção repetível de padrões de furação personalizados."
+    }
+  },
+  "closeVideo": "Fechar vídeo",
+  "seo": {
+    "title": "Perfuração personalizada de aro de carbono: desenhos de cubo e ângulos de padrão de raios",
+    "description": "Perfuração personalizada do aro de carbono de acordo com os desenhos e padrão de raios do cubo. Suporta furos de deslocamento esquerdo/direito, layouts de duas cruzes, três cruzes, 2:1 e G3, com fotos reais das rodas.",
+    "imageAlt": "Equipamento automatizado que perfura um furo de raio de aro de carbono em um ângulo especificado",
+    "breadcrumbHome": "Página inicial",
+    "videoName": "Perfuração automatizada de raios angulares para aros de carbono",
+    "videoDescription": "Imagens de fábrica de equipamentos automatizados perfurando um orifício de raio de aro de carbono ao longo de uma direção especificada. As posições e ângulos dos furos são confirmados a partir dos desenhos do cubo, das dimensões do aro e do padrão de raios dos raios."
+  },
+  "consultation": {
+    "title": "Confirme a perfuração para o seu cubo e padrão de raios",
+    "description": "Prepare o desenho do cubo, modelo do aro, contagem de furos e padrão de raios pretendida. Entre em contato conosco para revisar os requisitos de geometria e usinagem correspondentes.",
+    "provideDrawings": "Consulte seus desenhos",
+    "contactSupport": "Contate o suporte"
+  }
+}

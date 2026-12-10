@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "We gebruiken cookies voor een betere ervaring.",
+    "learnMore": "Meer informatie",
+    "customize": "Aanpassen",
+    "accept": "Accepteren"
+  },
+  "modal": {
+    "title": "Je cookievoorkeuren",
+    "closeAriaLabel": "Cookievoorkeuren sluiten",
+    "descriptionBeforePolicy": "We gebruiken cookies om je ervaring op deze website te verbeteren. Je kunt kiezen welke soorten cookies je toestaat en je voorkeuren op elk moment wijzigen. Het uitschakelen van cookies kan je ervaring beïnvloeden. Lees meer in ons ",
+    "policyLink": "Cookiebeleid",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Essentiële cookies",
+      "description": "Cookies die nodig zijn voor de basisfuncties van de website."
+    },
+    "performance": {
+      "title": "Prestatiecookies",
+      "description": "Cookies waarmee we begrijpen hoe de website wordt gebruikt."
+    },
+    "preference": {
+      "title": "Functionele cookies",
+      "description": "Cookies die de functionaliteit van de website verbeteren."
+    },
+    "advertising": {
+      "title": "Advertentiecookies",
+      "description": "Cookies voor advertenties die beter aansluiten bij je interesses."
+    }
+  },
+  "actions": {
+    "savePreferences": "Voorkeuren opslaan",
+    "rejectAll": "Alles weigeren",
+    "acceptAll": "Alles accepteren"
+  }
+}

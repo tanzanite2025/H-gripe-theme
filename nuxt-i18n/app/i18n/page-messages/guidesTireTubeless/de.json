@@ -1,0 +1,57 @@
+{
+  "title": "Übersicht zu Tubeless-Reifen",
+  "images": {
+    "constructionAlt": "Vergleich von Tubeless-Reifen, Reifen mit Schlauch und Schlauchreifen für Rennräder",
+    "constructionCaption": "Konstruktionsunterschiede: Reifen mit Schlauch, Tubeless und Schlauchreifen",
+    "performanceAlt": "Übersicht der Vor- und Nachteile von Tubeless-Reifen, Reifen mit Schlauch und Schlauchreifen",
+    "performanceCaption": "Leistungsmatrix: Rollwiderstand, Schutz und Komfort"
+  },
+  "definitions": {
+    "title": "Systemdefinitionen",
+    "innerTube": {
+      "title": "Schlauchsystem",
+      "description": "Die klassische Lösung: ein Reifen mit einem Schlauch. Der aufgepumpte Schlauch liegt im Mantel.",
+      "label": "Breite Kompatibilität"
+    },
+    "tubeless": {
+      "title": "Tubeless-System",
+      "description": "Es wird kein Schlauch benötigt. Reifen, spezielle Felge und Ventil bilden eine luftdichte Kammer ähnlich wie bei einem Autoreifen.",
+      "label": "Leistungsstandard"
+    },
+    "button": "Spezifikationen prüfen"
+  },
+  "suitability": {
+    "title": "Ist Tubeless das Richtige für mich?",
+    "innerTube": "Wenn Sie täglich pendeln oder gemütlich fahren, sind Schläuche ausreichend und wartungsarm.",
+    "tubeless": "Wenn Sie auf unebenem Untergrund fahren, einen geringeren Rollwiderstand wünschen oder besseren Pannenschutz benötigen, ist Tubeless möglicherweise die bessere Wahl.",
+    "noteTitle": "Hinweis",
+    "note": "Wenn Sie bisher eine Aluminiumfelge mit herkömmlichem Schlauch und Reifen verwendet haben und auf Tubeless umsteigen möchten, prüfen Sie zuerst den obigen Felgenquerschnitt. Felgen, die für Tubeless ausgelegt sind, können sowohl mit Schlauch als auch schlauchlos gefahren werden. Entspricht Ihre Felge dem ersten Beispiel, das nur für den herkömmlichen Schlauchbetrieb ausgelegt ist, ist sie nicht mit Tubeless-Reifen kompatibel und muss ersetzt werden."
+  },
+  "advantages": {
+    "title": "Die wichtigsten Vorteile",
+    "selfSealing": {
+      "title": "Selbstabdichtung",
+      "description": "Dichtmittel kann kleine Einstiche automatisch verschließen. Zudem entstehen keine Snakebites am Schlauch."
+    },
+    "lowerPressure": {
+      "title": "Niedrigerer Druck",
+      "description": "Der Reifendruck für ein Tubeless-System muss den Unterlagen des jeweiligen Reifen-, Felgen- und Laufradherstellers entnommen werden. Diese Seite gibt keinen allgemeinen Höchstwert für Hookless-Systeme vor. Beachten Sie alle zutreffenden Unterlagen und halten Sie den niedrigsten Grenzwert ein."
+    },
+    "rollingResistance": {
+      "title": "Rollwiderstand",
+      "description": "Weniger Reibung zwischen Schlauch und Reifen kann die Rollgeschwindigkeit verbessern."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Montageanleitung",
+      "description": "Bebilderte Schritt-für-Schritt-Anleitung",
+      "button": "Montageschritte ansehen"
+    },
+    "pressure": {
+      "title": "Druck prüfen",
+      "description": "Vorgaben für Reifen, Felge, Belastung und Quellenlimits prüfen",
+      "button": "Druck prüfen"
+    }
+  }
+}

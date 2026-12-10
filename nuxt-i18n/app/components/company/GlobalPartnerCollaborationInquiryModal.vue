@@ -20,13 +20,13 @@
           <header class="flex shrink-0 items-start justify-between gap-4 border-b tz-border-subtle px-4 py-4 sm:px-6">
             <div class="min-w-0">
               <p class="text-[14px] font-bold uppercase tracking-[0.14em] tz-text-accent">
-                {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.eyebrow') }}
+                {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.eyebrow') }}
               </p>
               <h2 :id="dialogTitleId" class="mt-1 text-lg font-semibold leading-snug tz-text-primary">
-                {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.title') }}
+                {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.title') }}
               </h2>
               <p class="mt-1 text-sm leading-relaxed tz-text-secondary">
-                {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.description') }}
+                {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.description') }}
               </p>
             </div>
             <button
@@ -46,7 +46,7 @@
               <div class="grid gap-4 sm:grid-cols-2">
                 <label class="global-partner-inquiry__field sm:col-span-2">
                   <span>
-                    {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.partnershipType') }}
+                    {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.partnershipType') }}
                     <span class="global-partner-inquiry__required" aria-hidden="true">*</span>
                   </span>
                   <select v-model="form.partnershipType" required>
@@ -58,7 +58,7 @@
 
                 <label class="global-partner-inquiry__field">
                   <span>
-                    {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.businessType') }}
+                    {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.businessType') }}
                     <span class="global-partner-inquiry__required" aria-hidden="true">*</span>
                   </span>
                   <select v-model="form.businessType" required>
@@ -69,13 +69,13 @@
                 </label>
 
                 <label class="global-partner-inquiry__field">
-                  <span>{{ t('companyGlobalPartners.partnershipChannels.inquiryForm.organization') }}</span>
+                  <span>{{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.organization') }}</span>
                   <input v-model.trim="form.organization" type="text" maxlength="200" autocomplete="organization">
                 </label>
 
                 <label class="global-partner-inquiry__field">
                   <span>
-                    {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.name') }}
+                    {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.name') }}
                     <span class="global-partner-inquiry__required" aria-hidden="true">*</span>
                   </span>
                   <input v-model.trim="form.name" type="text" maxlength="100" autocomplete="name" required>
@@ -83,25 +83,25 @@
 
                 <label class="global-partner-inquiry__field">
                   <span>
-                    {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.email') }}
+                    {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.email') }}
                     <span class="global-partner-inquiry__required" aria-hidden="true">*</span>
                   </span>
                   <input v-model.trim="form.email" type="email" maxlength="254" autocomplete="email" required>
                 </label>
 
                 <label class="global-partner-inquiry__field">
-                  <span>{{ t('companyGlobalPartners.partnershipChannels.inquiryForm.whatsapp') }}</span>
+                  <span>{{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.whatsapp') }}</span>
                   <input v-model.trim="form.whatsapp" type="tel" maxlength="100" autocomplete="tel">
                 </label>
 
                 <label class="global-partner-inquiry__field">
-                  <span>{{ t('companyGlobalPartners.partnershipChannels.inquiryForm.wechat') }}</span>
+                  <span>{{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.wechat') }}</span>
                   <input v-model.trim="form.wechat" type="text" maxlength="100" autocomplete="off">
                 </label>
 
                 <label class="global-partner-inquiry__field sm:col-span-2">
                   <span>
-                    {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.message') }}
+                    {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.message') }}
                     <span class="global-partner-inquiry__required" aria-hidden="true">*</span>
                   </span>
                   <textarea v-model.trim="form.message" rows="5" maxlength="5000" required />
@@ -109,7 +109,7 @@
               </div>
 
               <p class="mt-4 text-[14px] leading-relaxed tz-text-muted">
-                {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.deliveryNote') }}
+                {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.deliveryNote') }}
               </p>
               <p v-if="submissionError" class="mt-3 text-sm font-medium text-red-700" role="alert">
                 {{ submissionError }}
@@ -118,7 +118,7 @@
 
             <footer class="flex shrink-0 flex-col-reverse justify-end gap-2 border-t tz-border-subtle bg-[var(--tz-form-panel-surface)] px-4 py-3 sm:flex-row sm:px-6">
               <button type="button" class="premium-button w-full sm:w-auto" @click="closeModal">
-                {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.cancel') }}
+                {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.cancel') }}
               </button>
               <button
                 type="submit"
@@ -129,8 +129,8 @@
                 <Icon v-if="isSubmitting" name="lucide:loader-circle" class="h-4 w-4 animate-spin" aria-hidden="true" />
                 <Icon v-else name="lucide:send" class="h-4 w-4" aria-hidden="true" />
                 {{ isSubmitting
-                  ? t('companyGlobalPartners.partnershipChannels.inquiryForm.sending')
-                  : t('companyGlobalPartners.partnershipChannels.inquiryForm.submit') }}
+                  ? t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.sending')
+                  : t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.submit') }}
               </button>
             </footer>
           </form>
@@ -138,11 +138,11 @@
           <div v-else class="p-5 sm:p-6" role="status" aria-live="polite">
             <p class="flex items-start gap-2 text-sm leading-relaxed tz-text-primary">
               <Icon name="lucide:circle-alert" class="mt-0.5 h-5 w-5 shrink-0 text-amber-700" aria-hidden="true" />
-              {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.emailDeliveryFailed') }}
+              {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.emailDeliveryFailed') }}
             </p>
             <button type="button" class="premium-button premium-button--active mt-5 w-full gap-2 sm:w-auto" @click="openSubmittedInquiryInChat">
               <Icon name="lucide:messages-square" class="h-4 w-4" aria-hidden="true" />
-              {{ t('companyGlobalPartners.partnershipChannels.inquiryForm.openChat') }}
+              {{ t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.openChat') }}
             </button>
           </div>
         </section>
@@ -185,12 +185,12 @@ const { activate, deactivate } = useFocusTrap(dialogElement, {
   initialFocus: () => closeButtonElement.value!,
 })
 const businessTypes = [
-  { value: 'brand', labelKey: 'companyGlobalPartners.partnershipChannels.inquiryForm.businessTypes.brand' },
-  { value: 'bike_shop', labelKey: 'companyGlobalPartners.partnershipChannels.inquiryForm.businessTypes.bikeShop' },
-  { value: 'wheel_builder', labelKey: 'companyGlobalPartners.partnershipChannels.inquiryForm.businessTypes.wheelBuilder' },
-  { value: 'team', labelKey: 'companyGlobalPartners.partnershipChannels.inquiryForm.businessTypes.team' },
-  { value: 'rider', labelKey: 'companyGlobalPartners.partnershipChannels.inquiryForm.businessTypes.rider' },
-  { value: 'other', labelKey: 'companyGlobalPartners.partnershipChannels.inquiryForm.businessTypes.other' },
+  { value: 'brand', labelKey: 'companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.businessTypes.brand' },
+  { value: 'bike_shop', labelKey: 'companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.businessTypes.bikeShop' },
+  { value: 'wheel_builder', labelKey: 'companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.businessTypes.wheelBuilder' },
+  { value: 'team', labelKey: 'companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.businessTypes.team' },
+  { value: 'rider', labelKey: 'companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.businessTypes.rider' },
+  { value: 'other', labelKey: 'companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.businessTypes.other' },
 ] as const
 const form = reactive({
   partnershipType: props.partnershipChannelId,
@@ -265,7 +265,7 @@ const submitInquiry = async () => {
 
     hasSubmittedWithoutEmail.value = true
   } catch {
-    submissionError.value = t('companyGlobalPartners.partnershipChannels.inquiryForm.submitFailed')
+    submissionError.value = t('companyPartnerCollaborationInquiry.partnershipChannels.inquiryForm.submitFailed')
   } finally {
     isSubmitting.value = false
   }
@@ -274,7 +274,10 @@ const submitInquiry = async () => {
 onMounted(async () => {
   documentBodyElement.value = document.body
   isDocumentBodyScrollLocked.value = true
-  unregisterDialogStack = dialogStack.register(dialogStackId, () => closeModal(), { priority: 10040 })
+  unregisterDialogStack = dialogStack.register(dialogStackId, closeModal, {
+    priority: 10040,
+    closeOnBrowserBack: closeModal,
+  })
   await nextTick()
   activate()
 })

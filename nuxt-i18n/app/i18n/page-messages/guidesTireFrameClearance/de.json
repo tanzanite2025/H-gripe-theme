@@ -1,0 +1,47 @@
+{
+  "title": "Leitfaden zum Reifen- und Rahmenfreiraum",
+  "intro": "Bei besonders breiten Reifen stellt sich häufig die Frage, ob sie in den Rahmen passen. Da sich Fahrradmodelle stark unterscheiden, können wir nicht jeden Rahmen prüfen. Die folgenden Tabellen enthalten Referenzwerte für Reifenbreiten und -durchmesser aus Schwalbe-Diagrammen. Vergleichen Sie diese Werte vor der Montage mit dem verfügbaren Freiraum in Rahmen, Gabel und Streben. Die tatsächlichen Maße können je nach Innenbreite der Felge, Reifendruck, Belastung sowie Reifen-Felgen-Kombination abweichen.",
+  "measurement": {
+    "title": "Verstehen Sie die Maße A, B und C, bevor Sie den Freiraum im Rahmen prüfen",
+    "intro": "A bezeichnet die maximale horizontale Breite. Schwalbe gibt B und C als Durchmesser an: den maximalen Durchmesser und den Schulterdurchmesser bei maximaler Breite. Das Diagramm zeigt mit senkrechten Pfeilen die zugehörigen oberen Messpunkte bezogen auf die Felgenschulter.",
+    "important": "Wichtig: B und C sind nicht die einseitige Höhe ab der Felgenkante. Um die Höhe über der Felgenschulter abzuschätzen, ziehen Sie den Felgenbeadseatdurchmesser vom angegebenen Durchmesser ab und teilen das Ergebnis durch zwei.",
+    "items": {
+      "width": {
+        "title": "Maximale Reifenbreite",
+        "body": "Das breiteste Außenmaß des montierten Reifens, von äußerem Profilstollen zu äußerem Profilstollen bei maximalem Luftdruck. Verwenden Sie A, um den seitlichen Freiraum zwischen Reifen und Rahmen, Gabel oder Streben zu prüfen."
+      },
+      "diameter": {
+        "title": "Maximaler Außendurchmesser",
+        "body": "Schwalbes Wert für den maximalen Durchmesser des montierten Reifens samt Laufrad. Er bezeichnet den vollständigen Außendurchmesser über den höchsten Punkt der aufgepumpten Lauffläche oder eines Profilstollens. Verwenden Sie B, um die größte radiale Gesamtausdehnung zu prüfen. Für die einseitige Höhe über der Felgenschulter gilt (B - Felgenbeadseatdurchmesser) / 2."
+      },
+      "shoulder": {
+        "title": "Schulterdurchmesser bei maximaler Breite",
+        "body": "Schwalbes Schulterdurchmesser, gemessen an der Stelle, an der der Reifen seine maximale Breite erreicht. Er bezeichnet den vollständigen Durchmesser auf dieser Schulterhöhe, bei Stollenreifen meist nahe den äußeren Schulterstollen. Für die einseitige Höhe über der Felgenschulter gilt (C - Felgenbeadseatdurchmesser) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "mit maximaler Reifenbreite, maximalem Reifendurchmesser und Schulterdurchmesser bei maximaler Breite, gemessen in Millimetern",
+    "headers": {
+      "wheelSize": "Laufradgröße",
+      "etrto": "ETRTO-Größe",
+      "tire": "Reifenmodell",
+      "maxWidth": "Maximale Breite (A)",
+      "maxDiameter": "Maximaler Durchmesser (B)",
+      "shoulderDiameter": "Schulterdurchmesser bei maximaler Breite (C)"
+    },
+    "tables": {
+      "24-26-inch": "Rahmenfreiraum für 24- und 26-Zoll-Reifen",
+      "27-29-inch": "Rahmenfreiraum für 27-, 27,5-, 28- und 29-Zoll-Reifen"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagramm zu Reifenfreiraum im Rahmen mit A als maximaler Breite, B als maximalem Durchmesser und C als Schulterdurchmesser",
+    "measurementCaption": "Messdiagramm für die Maße A, B und C",
+    "chart2729Alt": "Schwalbe-Diagramm zum Reifenfreiraum im Rahmen für 27,5-, 28- und 29-Zoll-Reifen",
+    "chart2729Caption": "Referenzdiagramm: 27,5-, 28- und 29-Zoll-Reifen",
+    "chart2426Alt": "Schwalbe-Diagramm zum Reifenfreiraum im Rahmen für 24- und 26-Zoll-Reifen",
+    "chart2426Caption": "Referenzdiagramm: 24- und 26-Zoll-Reifen"
+  },
+  "sourceChartsTitle": "Diagrammbilder aus der Quelle"
+}

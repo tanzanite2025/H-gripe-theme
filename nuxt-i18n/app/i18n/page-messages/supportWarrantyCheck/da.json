@@ -1,0 +1,45 @@
+{
+  "title": "Tjek garanti",
+  "subtitle": "Tjek garantistatus for dit produkt",
+  "loginRequired": "Log ind for at tjekke produktets garanti.",
+  "loginButton": "Log ind",
+  "inputLabel": "Indtast dit ordrenummer:",
+  "inputPlaceholder": "For eksempel: TZ202608230001",
+  "checkButton": "Tjek",
+  "helpText": "Når ordren er afsendt, kan du bruge ordrenummeret til at se de afsendte varer og den resterende garantiperiode.",
+  "months": "måneder",
+  "days": "dage",
+  "result": {
+    "valid": "Garantien er gyldig",
+    "expired": "Garantien er udløbet",
+    "notFound": "Forsendelse ikke fundet"
+  },
+  "fields": {
+    "orderNumber": "Ordrenummer",
+    "productType": "Produkttype",
+    "productName": "Produktnavn",
+    "shipDate": "Afsendelsesdato",
+    "warrantyPeriod": "Garantiperiode",
+    "warrantyUntil": "Garanti indtil",
+    "remaining": "Resterende tid",
+    "expiredAgo": "Udløbet for {days} dage siden"
+  },
+  "records": {
+    "title": "Servicehistorik",
+    "noRecords": "Ingen serviceregistreringer"
+  },
+  "actions": {
+    "checkAnother": "Tjek en anden ordre",
+    "contactSupport": "Kontakt kundeservice"
+  },
+  "errors": {
+    "notFoundMessage": "Vi fandt ingen forsendelse for ordrenummer: {code}",
+    "checkTips": {
+      "0": "Kontrollér, at ordrenummeret er indtastet præcis som på ordren.",
+      "1": "Kontakt kundeservice, hvis den afsendte ordre stadig ikke kan findes."
+    },
+    "errorContact": "Kontakt os, hvis du mener, at der er tale om en fejl."
+  },
+  "cardDesc": "Indtast ordrenummeret for at se afsendte varer, garantiperiode og servicehistorik.",
+  "checkNow": "Tjek nu"
+}

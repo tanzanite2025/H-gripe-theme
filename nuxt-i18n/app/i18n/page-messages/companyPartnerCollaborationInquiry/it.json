@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Produzione OEM/ODM per marchi"
+    },
+    "dealerBuilder": {
+      "title": "Forniture all’ingrosso per negozi e assemblatori di ruote"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Squadre agonistiche e ambasciatori del marchio"
+    },
+    "inquiryForm": {
+      "eyebrow": "Partenariati globali",
+      "title": "Raccontaci del tuo progetto",
+      "description": "Condividi i tuoi dati di contatto e le esigenze di partnership. Aggiungeremo la tua richiesta alla chat del servizio clienti e informeremo il team di supporto tramite e-mail.",
+      "partnershipType": "Canale di partenariato",
+      "businessType": "Sono un",
+      "organization": "Azienda o organizzazione",
+      "name": "Nome del contatto",
+      "email": "Indirizzo e-mail",
+      "whatsapp": "Numero WhatsApp (facoltativo)",
+      "wechat": "ID WeChat o telefono (opzionale)",
+      "message": "Dettagli e requisiti del progetto",
+      "deliveryNote": "La tua richiesta verrà salvata nella conversazione del servizio clienti e inviata via email al team di supporto attivo.",
+      "cancel": "Annulla",
+      "submit": "Invia richiesta",
+      "sending": "Invio...",
+      "submitFailed": "Non è stato possibile inviare la tua richiesta. Controlla la connessione e riprova.",
+      "emailDeliveryFailed": "La tua richiesta è salvata nella chat del servizio clienti, ma non è stato possibile inviare la notifica via email di supporto. Apri la chat per continuare con il team di supporto.",
+      "openChat": "Apri la chat del servizio clienti",
+      "businessTypes": {
+        "brand": "Marca di biciclette",
+        "bikeShop": "Negozio o rivenditore di biciclette",
+        "wheelBuilder": "Costruttore di ruote indipendente",
+        "team": "Squadra o club ciclistico",
+        "rider": "Pilota individuale",
+        "other": "Altro"
+      }
+    }
+  }
+}

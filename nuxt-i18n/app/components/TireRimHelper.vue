@@ -262,6 +262,7 @@ import {
 import TireRimProductSearchSheet from '~/components/TireRimProductSearchSheet.vue'
 import TireRimLayeredFitmentResults from '~/components/tireguides/TireRimLayeredFitmentResults.vue'
 import TireRimWidthSelectionDialog from '~/components/tireguides/TireRimWidthSelectionDialog.vue'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 
 const { locale, t } = useI18n()
 const { loadPageMessages } = usePageMessages('guidesTireRimHelper')
@@ -387,6 +388,8 @@ const openTireRimSystemHelp = (): void => {
 const closeTireRimSystemHelp = (): void => {
   tireRimSystemHelpOpen.value = false
 }
+
+useVisibleOverlayBackRegistration('tire-rim-system-help', () => tireRimSystemHelpOpen.value, closeTireRimSystemHelp)
 
 const handleTireRimHelperEscapeKey = (event: KeyboardEvent): void => {
   if (event.key !== 'Escape') return

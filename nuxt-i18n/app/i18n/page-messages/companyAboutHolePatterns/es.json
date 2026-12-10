@@ -1,0 +1,169 @@
+{
+  "title": "Patrones de orificios y ángulos de perforación personalizados para llantas de carbono",
+  "alignmentEyebrow": "Perforación personalizada de cuatro ángulos · Alineación en línea recta",
+  "intro": "Normalmente modelamos el dibujo del buje, las dimensiones de la llanta y el entrelazado para personalizar las posiciones de los orificios y los ángulos que siguen las direcciones de los radios.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Proceso de fabricación",
+    "alignmentBenefits": "Alineación de carga y durabilidad",
+    "customization": "Perforación personalizada"
+  },
+  "openVideo": "Reproduzca el vídeo de perforación automatizada de llantas en ángulo",
+  "videoCaption": "Taladrado en ángulo automatizado · Observe el proceso de mecanizado",
+  "lacingPhotoWall": {
+    "title": "Fotos de llanta perforada y radios.",
+    "paginationLabel": "Elige un grupo de fotos con radios",
+    "showPage": "Mostrar grupo de fotos {page} de {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "Liga/Registro",
+      "label": "Orificios desplazados hacia la izquierda/derecha y ángulos axiales",
+      "description": "Admitimos orificios de llanta desplazados hacia la izquierda/derecha, haciendo coincidir cada ángulo de perforación axial con la posición del orificio y el desplazamiento de la brida del cubo correspondiente."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Número de agujeros · Cordones",
+      "label": "Ángulos longitudinales para el radiado.",
+      "description": "Configure los dos ángulos de perforación longitudinal para que coincidan con el PCD de la brida, el número de orificios y el patrón de entrelazado."
+    },
+    "alignmentPrinciple": {
+      "title": "Diseñado para evitar curvas forzadas",
+      "description": "Haga coincidir dos ángulos axiales y dos longitudinales para reducir la flexión forzada en la salida del cabecilla y acercar la transferencia de tensión a la alineación coaxial.",
+      "manufacturingLimit": "Evitar curvaturas forzadas es un objetivo de diseño, no una garantía de alineación coaxial exacta en la rueda terminada."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Elija un patrón de radios para ver las direcciones de perforación",
+    "introduction": "Lea el recuento de radios y cruces en una brida y luego compare los detalles locales para comprender las direcciones de perforación.",
+    "additionalSupportedPatterns": "Estos tres patrones de radios comunes son ejemplos. También admitimos diseños 2:1, G3 y otros. Utilice el botón \"{simulatorButtonLabel}\" para explorar más patrones.",
+    "openSimulator": "Simulador de topología de entrelazado de radios abiertos",
+    "openInteractivePreview": "Ver topología de entrelazado interactivo",
+    "previewDialogTitle": "Explorar patrones de radios de radios",
+    "previewLoading": "Cargando patrones de radios admitidos...",
+    "previewDialogDescription": "Elija un diseño de orificios y un patrón de cruce admitidos para ver el mapa de radios correspondiente.",
+    "closePreviewDialog": "Cerrar vista previa de radios",
+    "previewDiagramLimit": "La vista de rueda muestra únicamente la topología de entrelazado. Las coordenadas mostradas son ilustrativas y no representan ángulos de perforación ni dimensiones reales del cubo.",
+    "selectionLabel": "Elija un patrón de radios para las ilustraciones de perforación estática",
+    "wheelViewLabel": "Rueda de 32 agujeros · 16 radios en una brida",
+    "spokeDirectionLegend": "Detalles locales · Sólido: dirección de los radios",
+    "drillingAxisLegend": "Detalles locales · Discontinuo: eje del agujero coincidente",
+    "longitudinalViewTitle": "Ángulos longitudinales · Detalle del agujero local",
+    "longitudinalViewDescription": "El verde y el azul muestran un asiento de cada pestaña, con el eje de cada orificio siguiendo su radio a través de la pared del borde.",
+    "axialViewTitle": "Orificios desplazados izquierda/derecha · Ángulos axiales",
+    "axialViewDescription": "Admitimos orificios de llanta desplazados hacia la izquierda/derecha (L/R) con ángulos axiales que coincidan con las pestañas. WL / WR miden la distancia de cada brida desde el plano central del cubo.",
+    "axialImageAlt": "Proyección axial de los agujeros de la llanta desplazados hacia la izquierda/derecha. L y R identifican los orificios a cada lado de la línea central de la llanta, con el eje de cada orificio apuntando hacia la brida del cubo. WL y WR muestran los desplazamientos de las bridas.",
+    "drawingLimit": "Estas ilustraciones muestran únicamente relaciones de dirección. Los ángulos reales de los agujeros requieren dibujo y modelado de dimensiones. El simulador de topología muestra radios; no genera ángulos de mecanizado.",
+    "examples": {
+      "radial": {
+        "label": "Radiado radial",
+        "crossingGuide": "El radio de referencia verde discurre radialmente a la llanta sin cruzarse con otro radio en la misma pestaña.",
+        "description": "En la proyección frontal, los radios discurren radialmente entre la pestaña y la llanta. Los ejes de los orificios longitudinales los siguen, mientras que la alineación axial todavía depende de ambas posiciones de las bridas.",
+        "wheelImageAlt": "Vista de una brida de una rueda de 32 orificios radialmente entrelazadas, que muestra los 16 radios de esa brida. El radio de referencia verde no tiene cruces de bridas iguales.",
+        "longitudinalImageAlt": "Separan los detalles locales de dos asientos de entrelazado radial, con ejes de orificios longitudinales que siguen los radios radiales a través de la pared del borde."
+      },
+      "twoCross": {
+        "label": "Radiado de dos cruces",
+        "crossingGuide": "Seguir el radio de referencia verde desde el buje hasta la llanta: 1 y 2 marcan los cruces con los radios en la misma brida.",
+        "description": "Dos cruces significa que cada radio cruza otros dos radios unidos a la misma brida. Su aproximación a la llanta se inclina alejándose del radio local, por lo que el eje del orificio longitudinal debe seguir el radio.",
+        "wheelImageAlt": "Vista de una brida de una rueda de dos cruces con 32 orificios, que muestra los 16 radios de esa brida. Los cruces 1 y 2 están marcados a lo largo del radio de referencia verde desde el buje hasta la llanta.",
+        "longitudinalImageAlt": "Separe los detalles locales de dos asientos de dos cruces, con el eje de cada orificio siguiendo la inclinación de sus radios a través de la pared del borde."
+      },
+      "threeCross": {
+        "label": "Radiado de tres cruces",
+        "crossingGuide": "Sigue el radio de referencia verde desde el buje hasta la llanta: 1, 2 y 3 marcan los cruces con los radios en la misma brida.",
+        "description": "Tres cruces significa que cada radio cruza otros tres radios unidos a la misma brida. Su aproximación a la llanta se diferencia del entrelazado de dos cruces, por lo que los ángulos de perforación longitudinal deben coincidir nuevamente.",
+        "wheelImageAlt": "Vista de una brida de una rueda de tres cruces con 32 orificios, que muestra los 16 radios de esa brida. Los cruces 1, 2 y 3 están marcados a lo largo del radio de referencia verde desde el buje hasta la llanta.",
+        "longitudinalImageAlt": "Detalles locales separados de dos asientos de tres cruces, con ejes de orificios longitudinales ajustados a las direcciones de aproximación de los radios."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "De la simulación basada en dibujos al mecanizado",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simular geometría a partir del dibujo del cubo.",
+        "description": "Normalmente utilizamos las dimensiones de los dibujos para WL / WR, PCD de brida izquierda/derecha y salidas de radios, junto con ERD de llanta, posiciones de orificios y radios, para modelar las direcciones de los radios en el espacio."
+      },
+      "matchedDrillingAngles": {
+        "title": "Haga coincidir cuatro ángulos de perforación",
+        "description": "Convierta las direcciones de los radios modeladas en posiciones de orificios y ejes. La revisión del dibujo, el diseño de los agujeros y el plan de mecanizado se confirman directamente."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Cuenta de tolerancias de fabricación y montaje.",
+        "description": "Las dimensiones del dibujo tienen tolerancias y los cubos reales, la moldura de llanta, la perforación y el ensamblaje también varían. Las dimensiones nominales en la simulación no pueden considerarse idénticas al ajuste terminado."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Límites del interior de la llanta de carbono moldeado",
+      "description": "Los asientos internos de las cabecillas de los radios de una llanta de carbono cerrada se forman durante el moldeo. El mecanizado CNC interno de circunferencia completa no puede ajustar esos asientos. La variación local de la superficie puede afectar la forma en que cada boquilla de radio hace contacto con su asiento. La perforación personalizada puede coincidir estrechamente con el dibujo del cubo, pero no puede eliminar variaciones en la moldura del rin o desviaciones en el conjunto de la rueda."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Reduzca los riesgos de fatiga en tres puntos críticos de carga",
+    "misalignmentExplanation": "En una rueda de bicicleta, los radios conectan el buje con la llanta. Una cabecilla de radio es el accesorio roscado en la llanta. El patrón de radios es la disposición de los radios alrededor del eje. Cuando los ángulos de perforación fijos no coinciden con el patrón real del cubo y de los radios, la tensión puede inclinar la cabecilla del radio y doblar el radio en su transición roscada. Esto puede contribuir al agrietamiento del asiento de la cabecilla de los radios y a la fatiga de los radios.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Menos flexión forzada y momento de flexión adicional",
+        "title": "Menor riesgo de falla en la raíz de la rosca de los radios",
+        "description": "Reduzca la tensión de flexión adicional en la transición de la rosca de los radios, lo que reduce el riesgo de fatiga local y rotura bajo cargas repetidas."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Mejor asiento y transferencia de tensión.",
+        "title": "Menos carga y daño lateral del cabecilla",
+        "description": "Deje que la cabecilla siga la dirección de carga del radio con mayor libertad, lo que reduce la inclinación, la carga unilateral y la deformación local."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Menos carga lateral del asiento y concentración de estrés",
+        "title": "Menor riesgo de agrietamiento del asiento del cabecilla de la llanta de carbono",
+        "description": "Reduzca la presión lateral del niple contra la pared del orificio y el borde del asiento, limitando las concentraciones de tensión local y los daños por fatiga."
+      }
+    },
+    "assemblyContext": "La coincidencia de ángulos funciona junto con niples adecuados, arandelas cuando lo especifique el diseño y la tensión correcta de construcción de las ruedas."
+  },
+  "sections": {
+    "support": {
+      "title": "Recuento de agujeros y alcance de personalización.",
+      "items": {
+        "customCounts": {
+          "label": "Recuentos de agujeros personalizados",
+          "description": "Disponible en configuraciones de 16, 20, 24, 28, 32 y 36 agujeros."
+        },
+        "holeLayout": {
+          "label": "Diseños de agujeros y desplazamientos izquierda/derecha",
+          "description": "Se admiten orificios desplazados hacia la izquierda/derecha y disposiciones estándar y especiales. Los desplazamientos de los orificios y los ángulos axiales se confirman a partir de los dibujos y el diseño de la rueda."
+        },
+        "oemOdm": {
+          "label": "OEM/ODM",
+          "description": "Compatibilidad personalizada con diseños de bujes y radios."
+        }
+      }
+    },
+    "customization": {
+      "title": "Detalles necesarios para la perforación personalizada",
+      "intro": "Prepare estos detalles para que podamos confirmar el plan de perforación directamente:",
+      "items": {
+        "hubDrawingAndRevision": "Dibujo y revisión del cubo, incluidos WL/WR, PCD de brida y salidas de radios",
+        "rimDimensionsAndHoleCount": "Modelo de llanta, ERD, número de orificios y requisitos de compensación de orificios izquierdo/derecho",
+        "lacingAndNippleAssembly": "Disposición prevista de radios, cabecillas y arandelas."
+      }
+    },
+    "commitment": {
+      "title": "Mecanizado automatizado y consistencia",
+      "body": "Nuestra maquinaria automatizada de desarrollo propio controla la coherencia en la ubicación de los orificios y la dirección de los ejes, lo que permite una producción repetible de patrones de perforación personalizados."
+    }
+  },
+  "closeVideo": "Cerrar vídeo",
+  "seo": {
+    "title": "Perforación personalizada de llantas de carbono: dibujos de bujes y ángulos de entrelazado",
+    "description": "Perforación de llanta de carbono personalizada que coincide con los dibujos y radios del buje. Admite orificios desplazados hacia la izquierda/derecha, diseños de dos cruces, tres cruces, 2:1 y G3, con fotografías reales de las ruedas.",
+    "imageAlt": "Equipo automatizado que perfora un orificio para un radio de llanta de carbono en un ángulo específico",
+    "breadcrumbHome": "Inicio",
+    "videoName": "Perforación automatizada de orificios de radios en ángulo para llantas de carbono",
+    "videoDescription": "Imágenes de fábrica de equipos automatizados perforando un orificio para un radio de llanta de carbono en una dirección específica. Las posiciones y los ángulos de los orificios se confirman a partir de los dibujos de los bujes, las dimensiones de las llantas y el entrelazado de los radios."
+  },
+  "consultation": {
+    "title": "Confirme la perforación para su cubo y radios",
+    "description": "Prepare el dibujo del cubo, el modelo de llanta, el número de orificios y el patrón de radiado previsto. Contáctenos para revisar los requisitos coincidentes de geometría y mecanizado.",
+    "provideDrawings": "Consulta con tus dibujos.",
+    "contactSupport": "Contactar con soporte"
+  }
+}

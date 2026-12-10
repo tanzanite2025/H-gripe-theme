@@ -1,0 +1,53 @@
+{
+  "title": "Evästekäytäntö",
+  "pageIntro": "Tällä sivulla kerrotaan, miten käytämme evästeitä ja vastaavia tekniikoita selauskokemuksen parantamiseen.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Mitä evästeet ovat?",
+      "body": "Evästeet ovat pieniä tekstitiedostoja, jotka tallennetaan laitteellesi, kun vierailet verkkosivustolla. Ne auttavat sivustoa muistamaan asetuksesi ja parantamaan selauskokemusta."
+    },
+    "types": {
+      "title": "Käyttämämme evästetyypit",
+      "essential": {
+        "title": "Välttämättömät evästeet",
+        "body": "Nämä evästeet ovat tarpeen verkkosivuston asianmukaiselle toiminnalle. Ne mahdollistavat perustoiminnot, kuten sivuilla siirtymisen, suojattujen alueiden käytön ja ostoskorin toiminnan.",
+        "status": "Ei voi poistaa käytöstä"
+      },
+      "performance": {
+        "title": "Suorituskykyevästeet",
+        "body": "Nämä evästeet keräävät ja raportoivat tietoja anonyymisti. Niiden avulla ymmärrämme, miten kävijät käyttävät sivustoa, ja voimme parantaa sen suorituskykyä.",
+        "status": "Voi poistaa käytöstä"
+      },
+      "functional": {
+        "title": "Toiminnalliset evästeet",
+        "body": "Nämä evästeet mahdollistavat lisätoiminnot ja mukauttamisen, kuten kieli- tai alueasetuksen muistamisen. Me tai kolmannen osapuolen palveluntarjoajat voimme asettaa niitä.",
+        "status": "Voi poistaa käytöstä"
+      },
+      "advertising": {
+        "title": "Mainosevästeet",
+        "body": "Näitä evästeitä käytetään näyttämään mainoksia, jotka ovat kiinnostuksen kohteidesi kannalta osuvampia. Ne auttavat myös rajoittamaan saman mainoksen näyttökertoja.",
+        "status": "Voi poistaa käytöstä"
+      }
+    },
+    "preferences": {
+      "title": "Evästeasetusten hallinta",
+      "intro": "Voit hallita evästeasetuksiasi milloin tahansa. Useimmissa selaimissa voit hallita evästeitä asetuksista. Voit:",
+      "options": {
+        "0": "Tarkistaa, mitä evästeitä laitteellesi on tallennettu",
+        "1": "Poistaa kaikki evästeet tai valitut evästeet",
+        "2": "Estää evästeiden tallentamisen",
+        "3": "Asettaa selaimen ilmoittamaan, kun evästeitä tallennetaan"
+      },
+      "note": "Huomaathan, että joidenkin evästeiden poistaminen käytöstä voi vaikuttaa verkkosivuston toimintoihin."
+    },
+    "thirdParty": {
+      "title": "Kolmannen osapuolen evästeet",
+      "body": "Osa sivustomme evästeistä on kolmansien osapuolten palveluiden, kuten analytiikkapalvelujen ja maksunvälittäjien, asettamia. Näillä tahoilla on omat tietosuojakäytäntönsä, joihin suosittelemme tutustumaan."
+    },
+    "updates": {
+      "title": "Tämän käytännön päivitykset",
+      "body": "Voimme päivittää tätä evästekäytäntöä toimintatapojemme muutosten tai muiden toiminnallisten, oikeudellisten tai sääntelyyn liittyvien syiden vuoksi. Tutustu tähän sivuun säännöllisesti pysyäksesi ajan tasalla evästeiden käytöstämme."
+    }
+  },
+  "lastUpdated": "Päivitetty viimeksi: joulukuu 2024"
+}

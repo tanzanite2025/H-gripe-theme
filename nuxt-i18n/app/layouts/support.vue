@@ -7,6 +7,9 @@
       <section class="support-content">
         <div class="support-content__inner page-content-shell">
           <slot />
+          <div v-if="shouldRenderPageShareToolbar" class="my-8">
+            <StorefrontPageShareToolbar />
+          </div>
           <PageFaqSlot />
         </div>
       </section>
@@ -20,16 +23,19 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useHead, useRequestURL, useRuntimeConfig } from '#imports'
+import { useHead, useRequestURL, useRoute, useRuntimeConfig } from '#imports'
 import BehaviorAttributionBootstrapDeferred from '~/components/BehaviorAttributionBootstrapDeferred.vue'
 import GradientDockMenuDeferred from '~/components/GradientDockMenuDeferred.vue'
 import PageFaqSlot from '~/components/PageFaqSlot.vue'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import { useSiteSettings } from '~/composables/usePublicSettings'
 import { useSiteTitle } from '~/composables/useSiteTitle'
 import { createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 
 const config = useRuntimeConfig()
 const requestUrl = useRequestURL()
+const route = useRoute()
+const shouldRenderPageShareToolbar = computed(() => route.meta.pageShareToolbarInContent !== true)
 const { siteSettings } = useSiteSettings()
 const { siteTitle } = useSiteTitle()
 

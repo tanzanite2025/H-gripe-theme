@@ -1,0 +1,47 @@
+{
+  "title": "Gids voor band- en framevrijheid",
+  "intro": "Bij bijzonder brede banden komt vaak de vraag op of ze in het frame passen. Omdat fietsmodellen sterk verschillen, kunnen we niet elk frame controleren. De tabellen hieronder bevatten referentiewaarden voor bandbreedte en diameter uit de grafieken van Schwalbe. Vergelijk deze waarden vóór montage met de beschikbare ruimte in frame, vork en achtervork. De werkelijke maten kunnen variëren door de binnenbreedte van de velg, bandenspanning, belasting en de combinatie van band en velg.",
+  "measurement": {
+    "title": "Begrijp de maten A, B en C voordat u de framevrijheid controleert",
+    "intro": "A is de maximale horizontale breedte. Schwalbe geeft B en C op als diameters: de maximale diameter en de schouderdiameter bij maximale breedte. Het diagram gebruikt verticale pijlen om de bijbehorende bovenste meetpunten vanaf de referentie van de velgschouder aan te geven.",
+    "important": "Belangrijk: B en C zijn niet de hoogte aan één zijde vanaf de velgrand. Trek voor een schatting van de hoogte boven de velgschouder de bead-seatdiameter van de velg af van de opgegeven diameter en deel de uitkomst door twee.",
+    "items": {
+      "width": {
+        "title": "Maximale bandbreedte",
+        "body": "De grootste buitenmaat van de gemonteerde band, van buitenste profielblok tot buitenste profielblok bij de maximale bandenspanning. Gebruik A om de zijdelingse ruimte tussen band en frame, vork of achtervork te controleren."
+      },
+      "diameter": {
+        "title": "Maximale buitendiameter",
+        "body": "De maximale diameterwaarde van Schwalbe voor de gemonteerde band en het wiel. Dit is de volledige buitendiameter over het hoogste punt van het opgepompte loopvlak of profielblok. Gebruik B om de grootste totale radiale omvang te controleren. Gebruik (B - bead-seatdiameter van de velg) / 2 voor de hoogte aan één zijde boven de velgschouder."
+      },
+      "shoulder": {
+        "title": "Schouderdiameter bij maximale breedte",
+        "body": "De schouderdiameter van Schwalbe, gemeten waar de band zijn maximale breedte bereikt. Dit is de volledige diameter op die schouderhoogte, bij een band met noppen meestal dicht bij de buitenste schoudernoppen. Gebruik (C - bead-seatdiameter van de velg) / 2 voor de hoogte aan één zijde boven de velgschouder."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "met maximale bandbreedte, maximale banddiameter en schouderdiameter bij maximale breedte, gemeten in millimeters",
+    "headers": {
+      "wheelSize": "Wielmaat",
+      "etrto": "ETRTO-maat",
+      "tire": "Bandmodel",
+      "maxWidth": "Maximale breedte (A)",
+      "maxDiameter": "Maximale diameter (B)",
+      "shoulderDiameter": "Schouderdiameter bij maximale breedte (C)"
+    },
+    "tables": {
+      "24-26-inch": "Framevrijheid voor 24- en 26-inchbanden",
+      "27-29-inch": "Framevrijheid voor 27-, 27,5-, 28- en 29-inchbanden"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagram van de band-framevrijheidsmetingen: A maximale breedte, B maximale diameter en C schouderdiameter",
+    "measurementCaption": "Meetdiagram voor de afmetingen A, B en C",
+    "chart2729Alt": "Schwalbe-grafiek voor framevrijheid met 27,5-, 28- en 29-inchbanden",
+    "chart2729Caption": "Referentiegrafiek: 27,5-, 28- en 29-inchbanden",
+    "chart2426Alt": "Schwalbe-grafiek voor framevrijheid met 24- en 26-inchbanden",
+    "chart2426Caption": "Referentiegrafiek: 24- en 26-inchbanden"
+  },
+  "sourceChartsTitle": "Afbeeldingen van de brongrafieken"
+}

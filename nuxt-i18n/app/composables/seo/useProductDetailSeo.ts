@@ -23,6 +23,8 @@ import { createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 import { buildCarbonRimSalesVariantEngineeringProperties } from '~/utils/seo/carbonRimSalesVariantEngineeringProperties'
 import { buildWheelsetProductLevelSeoProperties } from '~/utils/seo/wheelsetProductLevelSeoProperties'
 import { buildSpokesProductLevelSeoIdentifiers, buildSpokesProductLevelSeoProperties } from '~/utils/seo/spokesProductLevelSeoProperties'
+import { buildCarbonSpokeProductLevelSeoProperties } from '~/utils/seo/carbonSpokeProductLevelSeoProperties'
+import { buildSpokeNippleProductLevelSeoProperties } from '~/utils/seo/spokeNippleProductLevelSeoProperties'
 import { buildSalesVariantAxleInterfaceCatalogSeoProperties } from '~/utils/seo/salesVariantAxleInterfaceCatalogSeoProperties'
 import { buildHubProductLevelSeoProperties, buildHubVariantSeoProperties } from '~/utils/seo/hubProductLevelSeoProperties'
 import {
@@ -239,6 +241,12 @@ export function useProductDetailSeo(options: ProductDetailSeoOptions) {
     const spokesSeoIdentifiers = product.product_type === 'spoke'
       ? buildSpokesProductLevelSeoIdentifiers(product.mpn, product.gtin)
       : null
+    const carbonSpokeSeoProperties = product.product_type === 'carbon_spoke'
+      ? buildCarbonSpokeProductLevelSeoProperties(product.carbon_spoke_specification)
+      : undefined
+    const spokeNippleSeoProperties = product.product_type === 'spoke_nipple'
+      ? buildSpokeNippleProductLevelSeoProperties(product.spoke_nipple_specification)
+      : null
     const hubSeoProperties = product.product_type === 'hub'
       ? buildHubProductLevelSeoProperties(product.hub_specification)
       : null
@@ -251,28 +259,30 @@ export function useProductDetailSeo(options: ProductDetailSeoOptions) {
         size: product.product_type === 'carbon_rim'
           ? product.spec_values?.find(value => value.definition?.slug === 'wheel_size' && value.definition?.is_visible !== false)?.value
           : genericSchema?.size,
-        material: product.product_type === 'carbon_rim'
+        material: carbonSpokeSeoProperties?.material ?? (product.product_type === 'carbon_rim'
           ? product.spec_values?.find(value => value.definition?.slug === 'material' && value.definition?.is_visible !== false)?.value
-          : product.product_type === 'spoke' ? spokesSeoProperties?.material : product.product_type === 'wheelset' ? wheelsetSeoProperties?.material : product.product_type === 'hub' ? buildHubVariantSeoProperties(singleSalesVariant?.hub_variant_specification).material : genericSchema?.material,
-        model: product.product_type === 'spoke' ? spokesSeoProperties?.model : product.product_type === 'hub' ? buildHubVariantSeoProperties(singleSalesVariant?.hub_variant_specification).model : genericSchema?.model,
-        color: product.product_type === 'spoke' ? spokesSeoProperties?.color : genericSchema?.color,
+          : product.product_type === 'spoke' ? spokesSeoProperties?.material : product.product_type === 'spoke_nipple' ? spokeNippleSeoProperties?.material : product.product_type === 'wheelset' ? wheelsetSeoProperties?.material : product.product_type === 'hub' ? buildHubVariantSeoProperties(singleSalesVariant?.hub_variant_specification).material : genericSchema?.material),
+        model: carbonSpokeSeoProperties?.model ?? (product.product_type === 'spoke' ? spokesSeoProperties?.model : product.product_type === 'spoke_nipple' ? spokeNippleSeoProperties?.model : product.product_type === 'hub' ? buildHubVariantSeoProperties(singleSalesVariant?.hub_variant_specification).model : genericSchema?.model),
+        color: product.product_type === 'spoke' ? spokesSeoProperties?.color : product.product_type === 'spoke_nipple' ? spokeNippleSeoProperties?.color : genericSchema?.color,
         weightGrams: (product.product_type === 'carbon_rim'
           ? options.selectedVariant.value?.carbon_rim_specification?.net_weight_grams
           : product.product_type === 'wheelset' ? wheelsetSeoProperties?.weightGrams : product.product_type === 'hub' ? buildHubVariantSeoProperties(options.selectedVariant.value?.hub_variant_specification).weightGrams : genericSchema?.weight_g) ?? undefined,
-        additionalProperties: product.product_type === 'wheelset'
+        additionalProperties: carbonSpokeSeoProperties?.additionalProperties ?? (product.product_type === 'wheelset'
           ? [...(wheelsetSeoProperties?.additionalProperties || []), ...singleSalesVariantAxleProperties]
           : product.product_type === 'spoke'
             ? spokesSeoProperties?.additionalProperties
+            : product.product_type === 'spoke_nipple'
+              ? spokeNippleSeoProperties?.additionalProperties
             : product.product_type === 'hub'
               ? [...(hubSeoProperties?.additionalProperties || []), ...(singleSalesVariant ? buildHubVariantSeoProperties(singleSalesVariant.hub_variant_specification).additionalProperties : []), ...singleSalesVariantAxleProperties]
               : product.product_type === 'carbon_rim' ? [...(product.spec_values || [])
           .filter(value => value.definition?.is_visible !== false && value.definition?.slug && value.value != null && value.value !== '')
           .map(value => ({ '@type': 'PropertyValue' as const, propertyID: value.definition!.slug, name: value.definition!.name, value: String(value.value), ...(value.definition!.unit ? { unitText: value.definition!.unit } : {}) })),
           ...(options.activeVariants.value.length === 1 ? buildCarbonRimSalesVariantEngineeringProperties(options.selectedVariant.value?.carbon_rim_specification) : []),
-        ] : undefined,
+        ] : undefined),
         name: product.name,
-        mpn: product.product_type === 'hub' ? singleSalesVariant?.manufacturer_product_identifier : product.product_type === 'wheelset' ? product.mpn : spokesSeoIdentifiers?.mpn,
-        gtin: product.product_type === 'hub' ? singleSalesVariant?.standard_product_identifier : product.product_type === 'wheelset' ? product.gtin : spokesSeoIdentifiers?.gtin,
+        mpn: product.product_type === 'hub' ? singleSalesVariant?.manufacturer_product_identifier : ['wheelset', 'spoke_nipple', 'carbon_spoke'].includes(product.product_type || '') ? product.mpn : spokesSeoIdentifiers?.mpn,
+        gtin: product.product_type === 'hub' ? singleSalesVariant?.standard_product_identifier : ['wheelset', 'spoke_nipple', 'carbon_spoke'].includes(product.product_type || '') ? product.gtin : spokesSeoIdentifiers?.gtin,
         category: product.product_category?.name,
         brand: product.brand?.name,
         metaTitle: product.meta_title,

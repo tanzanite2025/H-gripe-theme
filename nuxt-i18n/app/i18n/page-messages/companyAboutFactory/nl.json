@@ -1,0 +1,129 @@
+{
+  "title": "Fabriek",
+  "intro": {
+    "history": {
+      "title": "Geschiedenis & Expertise",
+      "description": "Begonnen in 2013 in Xiamen, China. Wij zijn gespecialiseerd in de productie van fietsvelgen en -wielen van koolstofvezel, waarbij we met succes het aanbod van lichtgewicht koolstofvezelvelgen aan de fietsindustrie innoveren en industrialiseren."
+    },
+    "scale": {
+      "title": "Schaal en capaciteit",
+      "description": "Meer dan 20 ervaren ingenieurs in R&D en meer dan 250+ effectieve werknemers. Maandelijkse capaciteit van 25,000 velgen. 100% kwaliteitstesten en -inspecties zorgen ervoor dat alle velgen voldoen aan de UCI/ISO-normen."
+    },
+    "innovation": {
+      "title": "Innovatie & Technologie",
+      "description": "Meerdere gepatenteerde technologieën ondersteunen de productie. We gebruiken voornamelijk Toray-koolstofvezel, waaronder T700 gemengd met T800/T1000, om het gewicht, de stijfheid en de duurzaamheid in evenwicht te brengen."
+    },
+    "leader": {
+      "title": "Leider van de industrie",
+      "description": "Wij zijn een vertrouwde OEM/ODM-leverancier in de koolstofvezelvelgenindustrie, met sterke relaties met fietsmerken over de hele wereld."
+    }
+  },
+  "process": {
+    "title": "Productieproces",
+    "description": "Van grondstof tot uiteindelijke verpakking: precisie bij elke stap.",
+    "stepLabel": "Stap"
+  },
+  "steps": {
+    "step01": {
+      "title": "Bereid en controleer epoxyhars",
+      "description": "Wij kopen grondstoffen in bij betrouwbare leveranciers en produceren de optimale epoxyhars voor carbonvelgen.",
+      "alt": "Workshop voor het voorbereiden van epoxyhars"
+    },
+    "step02": {
+      "title": "Produceer koolstofprepregs",
+      "description": "Verschillende soorten koolstofvezels uit Toray Japan worden via weefmachines verzadigd met epoxyhars om koolstofprepregs te produceren.",
+      "alt": "Workshop voor de productie van koolstofprepreg"
+    },
+    "step03": {
+      "title": "Bewaar prepregs op een stabiele temperatuur",
+      "description": "Carbon prepregs worden bewaard op -5°C, een stabiele temperatuur waardoor de hars in optimale conditie blijft.",
+      "alt": "Koolstof prepreg opslagruimte"
+    },
+    "step04": {
+      "title": "Snijd koolstofplaten in precieze hoeken",
+      "description": "Vellen worden gesneden op 0, +/-45, +/-30 en +/-90 graden en vervolgens nauwkeurig machinaal in stukken gesneden.",
+      "alt": "Workshop carbonplaat snijden"
+    },
+    "step05": {
+      "title": "Maak lamineringen voor velgsecties klaar",
+      "description": "Door het lamineren worden verschillende velgsecties voorbereid met koolstofplaten, zodat het product gemakkelijker kan worden gerangschikt terwijl het gewicht, de duurzaamheid en de stijfheid in evenwicht zijn.",
+      "alt": "Workshop voor het voorbereiden van het lamineren van carbonvelgen"
+    },
+    "step06": {
+      "title": "Premold en handopstelling",
+      "description": "Technici leggen de stoflagen met de hand van de buitenkant naar de binnenkant, waarbij elke overlap glad wordt gemaakt om rimpels, breuken en luchtbellen te voorkomen voordat de premold wordt gesloten.",
+      "alt": "Premold- en handlay-upworkshop voor carbonvelgen"
+    },
+    "step07": {
+      "title": "Velgen uitharden onder hitte en druk",
+      "description": "Complete mallen gaan naar vormmachines waar hitte en druk nauwkeurig worden gecontroleerd en bewaakt in uithardingsovens.",
+      "alt": "Workshop voor het vormen van carbonvelgen"
+    },
+    "step08": {
+      "title": "Inspecteer elke velg visueel",
+      "description": "Alle velgen worden geïnspecteerd op uiterlijk en duidelijke gebreken voordat ze naar het volgende proces gaan.",
+      "alt": "Inspectie van het uiterlijk van carbonvelgen"
+    },
+    "step09": {
+      "title": "Boor spaak- en ventielgaten",
+      "description": "Velgen worden geboord op CNC-machines van luchtvaartkwaliteit met composietspecifieke bits om correcte hoeken en schone gaten te garanderen.",
+      "alt": "CNC-bewerkingswerkplaats voor carbonvelgen"
+    },
+    "step10": {
+      "title": "Controleer het velggewicht nauwkeurig",
+      "description": "Gewichtsnormen worden streng gecontroleerd, met metingen tot op 1 gram nauwkeurig.",
+      "alt": "Detectie van het gewicht van de carbon velg"
+    },
+    "step11": {
+      "title": "Oppervlakken voorbereiden door te schuren",
+      "description": "Na inspectie gaan de velgen naar de schuurwerkplaats om de oppervlakken voor te bereiden op de volgende processen.",
+      "alt": "Workshop carbonvelgen schuren"
+    },
+    "step12": {
+      "title": "Verfijn kritische oppervlakken",
+      "description": "Na het schuren gaan de velgen over op slijpen om de belangrijkste oppervlakken te verfijnen en consistentie te garanderen.",
+      "alt": "Workshop carbon velgen slijpen"
+    },
+    "step13": {
+      "title": "Behandel fijne details",
+      "description": "Een speciale werkplaats richt zich op velgdetails, zodat kleine afwerkingsbeslissingen de kwaliteit niet in gevaar brengen.",
+      "alt": "Workshop voor detailbehandeling van carbonvelgen"
+    },
+    "step14": {
+      "title": "Voer aanvullende tests uit",
+      "description": "Afwateringsgaten, spaakgaten en uiterlijk worden vóór verzending nogmaals gecontroleerd.",
+      "alt": "Extra workshop voor het testen van carbonvelgen"
+    },
+    "step15": {
+      "title": "Breng afwerkingen aan waar nodig",
+      "description": "Ultralichte velgen zijn verfloos, terwijl traditionele velgen een glanzende, matte of aangepaste afwerking krijgen in de schilderwerkplaats.",
+      "alt": "Workshop carbonvelgen schilderen"
+    },
+    "step16": {
+      "title": "Breng waterglijbaanstickers aan",
+      "description": "Velgen waarvoor waterglijbaanstickers nodig zijn, worden hier verwerkt voor branding en graphics.",
+      "alt": "Workshop voor waterglijbaanstickers van carbon velgen"
+    },
+    "step17": {
+      "title": "Lasergesneden logo's en markeringen",
+      "description": "Velgen waarvoor lasergesneden logo's nodig zijn, worden hier verwerkt voor een duurzame, nauwkeurige afwerking.",
+      "alt": "Workshop lasergraveren van carbonvelgen"
+    },
+    "step18": {
+      "title": "Eindinspectie en verpakking",
+      "description": "Alle velgen worden opnieuw geïnspecteerd, beschermd met schuimzakken en zorgvuldig verpakt in dozen.",
+      "alt": "Workshop voor inspectie en verpakking van carbonvelgen"
+    },
+    "step19": {
+      "title": "Bewaar velgen in een georganiseerd magazijn",
+      "description": "Duidelijke classificatie en conforme magazijnactiviteiten helpen de nauwkeurigheid van modellen en bestellingen te behouden.",
+      "alt": "Magazijn voor carbonvelgen"
+    }
+  },
+  "seo": {
+    "title": "Fabriek en productieproces van carbon fietsvelgen",
+    "description": "Ontdek onze productie van carbon fietsvelgen en -wielen, van hars en prepreg tot lay-up, gieten, CNC-bewerking, afwerking, inspectie en verpakking.",
+    "imageAlt": "CNC-bewerkingswerkplaats in de fabriek voor carbonfietsvelgen",
+    "breadcrumbHome": "Thuis"
+  }
+}

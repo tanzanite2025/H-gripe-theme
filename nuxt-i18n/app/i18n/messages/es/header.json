@@ -3,6 +3,19 @@
     "loading": "Cargando menú…",
     "loadFailed": "No se pudo cargar el menú. Inténtalo de nuevo."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Navegación principal en móviles",
+    "previousCategories": "Categorías anteriores",
+    "nextCategories": "Categorías siguientes",
+    "sections": {
+      "products": "Tienda",
+      "technology": "Tecnología",
+      "resources": "Recursos",
+      "support": "Ayuda",
+      "company": "Empresa",
+      "guides": "Guías"
+    }
+  },
   "searchHint": {
     "title": "Buscar productos y FAQ",
     "body": "Haz clic para buscar productos, FAQ y más."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Encuentra productos por nombre o palabra clave.",
+      "faqDescription": "Busca preguntas y respuestas en nuestras preguntas frecuentes.",
+      "pagesDescription": "Encuentra páginas por título, palabra clave o URL.",
+      "blogDescription": "Explora artículos y temas del blog."
     }
   }
 }

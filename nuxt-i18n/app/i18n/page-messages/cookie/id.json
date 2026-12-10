@@ -1,0 +1,53 @@
+{
+  "title": "Kebijakan Cookie",
+  "pageIntro": "Halaman ini menjelaskan cara kami menggunakan cookie dan teknologi serupa untuk meningkatkan pengalaman menjelajah Anda.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Apa itu cookie?",
+      "body": "Cookie adalah file teks kecil yang disimpan di perangkat Anda saat mengunjungi situs web. Cookie membantu situs mengingat preferensi Anda dan meningkatkan pengalaman menjelajah."
+    },
+    "types": {
+      "title": "Jenis cookie yang kami gunakan",
+      "essential": {
+        "title": "Cookie esensial",
+        "body": "Cookie ini diperlukan agar situs web berfungsi dengan baik. Cookie ini mendukung fitur dasar seperti navigasi halaman, akses ke area aman, dan fungsi keranjang belanja.",
+        "status": "Tidak dapat dinonaktifkan"
+      },
+      "performance": {
+        "title": "Cookie performa",
+        "body": "Cookie ini mengumpulkan dan melaporkan informasi secara anonim agar kami memahami cara pengunjung berinteraksi dengan situs dan dapat meningkatkan performanya.",
+        "status": "Dapat dinonaktifkan"
+      },
+      "functional": {
+        "title": "Cookie fungsional",
+        "body": "Cookie ini mendukung fungsi tambahan dan personalisasi, seperti mengingat preferensi bahasa atau wilayah Anda. Cookie ini dapat ditetapkan oleh kami atau penyedia pihak ketiga.",
+        "status": "Dapat dinonaktifkan"
+      },
+      "advertising": {
+        "title": "Cookie iklan",
+        "body": "Cookie ini digunakan untuk menampilkan iklan yang lebih sesuai dengan minat Anda. Cookie ini juga membantu membatasi berapa kali iklan yang sama ditampilkan.",
+        "status": "Dapat dinonaktifkan"
+      }
+    },
+    "preferences": {
+      "title": "Mengelola preferensi cookie",
+      "intro": "Anda dapat mengelola preferensi cookie kapan saja. Sebagian besar browser web memungkinkan Anda mengatur cookie melalui pengaturan browser. Anda dapat:",
+      "options": {
+        "0": "Melihat cookie yang tersimpan di perangkat Anda",
+        "1": "Menghapus semua atau cookie tertentu",
+        "2": "Memblokir pemasangan cookie",
+        "3": "Mengatur browser agar memberi tahu Anda saat cookie dipasang"
+      },
+      "note": "Perlu diketahui bahwa menonaktifkan cookie tertentu dapat memengaruhi fungsi situs web."
+    },
+    "thirdParty": {
+      "title": "Cookie pihak ketiga",
+      "body": "Sebagian cookie di situs kami ditetapkan oleh layanan pihak ketiga, termasuk penyedia analitik dan pemroses pembayaran. Pihak ketiga tersebut memiliki kebijakan privasi masing-masing dan kami menyarankan Anda untuk membacanya."
+    },
+    "updates": {
+      "title": "Pembaruan kebijakan ini",
+      "body": "Kami dapat memperbarui Kebijakan Cookie ini untuk mencerminkan perubahan praktik atau alasan operasional, hukum, maupun peraturan lainnya. Kunjungi halaman ini secara berkala untuk mengetahui penggunaan cookie kami."
+    }
+  },
+  "lastUpdated": "Terakhir diperbarui: Desember 2024"
+}

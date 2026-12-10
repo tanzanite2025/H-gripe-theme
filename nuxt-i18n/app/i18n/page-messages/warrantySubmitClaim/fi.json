@@ -1,0 +1,73 @@
+{
+  "title": "Tee takuuvaatimus",
+  "fields": {
+    "orderNumber": {
+      "label": "Tilausnumero",
+      "placeholder": "Esimerkiksi: TANZ-12345"
+    },
+    "email": {
+      "label": "Sähköpostiosoite",
+      "placeholder": "Sähköpostiosoitteesi"
+    },
+    "tirePressure": {
+      "label": "Renkaiden ilmanpaine (PSI)",
+      "placeholder": "Esimerkiksi: 80"
+    },
+    "tubeless": {
+      "label": "Onko järjestelmä tubeless?",
+      "yes": "Kyllä",
+      "no": "Ei"
+    },
+    "issueDescription": {
+      "label": "Ongelman kuvaus",
+      "placeholder": "Kuvaile ongelma tarkasti…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Lataa kuvia",
+      "chooseFiles": "Valitse tiedostot",
+      "selected": "Valittu {count} tiedostoa",
+      "none": "Tiedostoja ei ole valittu"
+    },
+    "video": {
+      "label": "Lataa video (valinnainen)",
+      "chooseFile": "Valitse tiedosto",
+      "none": "Tiedostoa ei ole valittu",
+      "hint": "Valinnainen. MP4, MOV tai WebM, enintään 50 Mt. Lisää suurempien videoiden linkki kuvaukseen."
+    }
+  },
+  "actions": {
+    "verifying": "Vahvistetaan…",
+    "verifyOrder": "Vahvista tilaus",
+    "processing": "Käsitellään…",
+    "submitClaim": "Lähetä hakemus"
+  },
+  "verified": "Tilaus on vahvistettu. Täydennä alla olevat tiedot.",
+  "messages": {
+    "emailVerified": "Sähköpostiosoite on vahvistettu. Täydennä takuuhakemus ja lähetä se.",
+    "verificationLinkSent": "Tarkista sähköpostisi ja avaa vahvistuslinkki ennen hakemuksen täyttämistä.",
+    "submitted": "Hakemus lähetettiin. Otamme sinuun pian yhteyttä.",
+    "verificationExpired": "Vahvistuslinkki on virheellinen tai vanhentunut.",
+    "orderVerificationFailed": "Tilauksen vahvistus epäonnistui. Tarkista tietosi.",
+    "genericError": "Tapahtui virhe. Yritä uudelleen."
+  },
+  "claimStatus": {
+    "title": "Takuuhakemuksesi",
+    "claimId": "Hakemus nro {id}",
+    "status": "Tila",
+    "resolution": "Tekninen päätös",
+    "noResolution": "Teknistä päätöstä ei ole vielä kirjattu.",
+    "refresh": "Päivitä",
+    "refreshing": "Päivitetään…",
+    "loadFailed": "Hakemuksen tilaa ei voitu ladata. Yritä uudelleen."
+  },
+  "errors": {
+    "imagesFallback": "Voit ladata enintään {count} kuvaa.",
+    "videoUnsupported": "Tiedostomuotoa {file} ei tueta. Käytä MP4-, MOV- tai WebM-tiedostoa.",
+    "videoTooLarge": "{file} ylittää videon kokorajan {size}.",
+    "emailVerificationFailed": "Takuuviestin vahvistus epäonnistui",
+    "orderVerificationFailedRequest": "Tilauksen vahvistus epäonnistui",
+    "submissionFailed": "Lähetys epäonnistui"
+  }
+}

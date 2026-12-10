@@ -1,0 +1,44 @@
+{
+  "title": "Informativa su rimborsi e annullamenti",
+  "cancellation": {
+    "intro": "Le richieste di annullamento degli ordini personalizzati vengono gestite in base allo stato del pagamento e dell’evasione.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Prima dell’inizio della produzione o del taglio dei materiali",
+        "title": "È possibile richiedere l’annullamento",
+        "body": "Puoi richiedere l’annullamento finché non sono iniziati né la produzione né il taglio dei materiali. Previa verifica dell’ordine, il rimborso integrale è possibile solo se non sono ancora stati impegnati materiali o manodopera per la personalizzazione."
+      },
+      "afterProduction": {
+        "label": "Dopo l’inizio della produzione o del taglio dei materiali",
+        "title": "L’annullamento è soggetto a restrizioni",
+        "body": "Una volta iniziata la produzione o il taglio, l’annullamento diretto potrebbe non essere più possibile. Se viene approvato, può essere trattenuta una commissione del 15–20% per la gestione dell’ordine personalizzato o il reintegro a magazzino, a copertura dei materiali e del lavoro già impegnati."
+      },
+      "shipped": {
+        "label": "Ordine spedito",
+        "title": "Segui la procedura di reso ordinaria",
+        "body": "Dopo la spedizione non è più possibile annullare direttamente l’ordine. Ricevi prima il pacco, quindi segui la procedura di reso ordinaria se l’ordine soddisfa i requisiti."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Consegna di ordini di valore elevato",
+    "title": "Firma richiesta per ordini da 750 USD in su",
+    "body": "Gli ordini di importo complessivo pari o superiore a 750 USD richiedono una firma di persona alla consegna. Questo requisito fa parte delle nostre procedure di consegna e prevenzione delle controversie."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Informativa su rimborsi e annullamenti non disponibile",
+      "description": "Contatta l’assistenza per ricevere aiuto con un annullamento, un reso o un rimborso."
+    },
+    "loading": {
+      "title": "Caricamento dell’informativa su rimborsi e annullamenti",
+      "description": "Stiamo preparando i dettagli dell’informativa in vigore."
+    },
+    "fallbackNotice": {
+      "title": "Informativa standard su rimborsi e annullamenti",
+      "description": "Quando l’informativa richiesta non è disponibile, viene mostrata la versione standard."
+    },
+    "contactSupport": "Contatta l’assistenza",
+    "lastUpdated": "Ultimo aggiornamento {date}"
+  }
+}

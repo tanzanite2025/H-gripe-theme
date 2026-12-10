@@ -13,6 +13,7 @@
     "loadingAnswers": "Antworten werden geladen",
     "illustrationAlt": "FAQ-Illustration",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Quellseite ansehen",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "Die Antworten konnten nicht geladen werden. Bitte versuche es erneut.",

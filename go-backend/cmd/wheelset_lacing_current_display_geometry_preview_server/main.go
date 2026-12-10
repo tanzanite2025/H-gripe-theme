@@ -15,7 +15,7 @@ func main() {
 	router := gin.New()
 	router.Use(gin.Recovery())
 	router.Use(func(context *gin.Context) {
-		context.Header("Access-Control-Allow-Origin", "http://127.0.0.1:10240")
+		context.Header("Access-Control-Allow-Origin", "http://127.0.0.1:20240")
 		context.Header("Access-Control-Allow-Credentials", "true")
 		context.Header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
 		context.Header("Access-Control-Allow-Headers", "Content-Type, Accept-Language, X-Locale, X-Timezone, X-Request-Timestamp, X-Request-Nonce, X-Request-Signature, X-CSRF-Token, X-Device-Fingerprint")

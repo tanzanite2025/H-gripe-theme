@@ -1,0 +1,103 @@
+{
+  "title": "OEM et ODM",
+  "hero": {
+    "title": "Solutions mondiales OEM et ODM",
+    "description": "Fabrication OEM et développement ODM pour les marques de vélos, avec un accompagnement couvrant la conception des jantes et des roues complètes, le développement des moules, les échantillons, les essais et la planification de la production."
+  },
+  "navigation": {
+    "ariaLabel": "Navigation dans les pages OEM et ODM",
+    "allPartnershipOptions": "Toutes les options de partenariat"
+  },
+  "services": {
+    "oem": {
+      "title": "Fabrication OEM",
+      "description": "Votre marque, notre fabrication. En tirant parti de nos lignes de production entièrement automatisées, nous garantissons que chaque jante répond aux normes ISO/UCI avec une qualité constante dans la production de masse.",
+      "features": {
+        "consistency": "Cohérence dans la production de masse",
+        "capacity": "Capacité de production évolutive",
+        "confidentiality": "Confidentialité stricte"
+      }
+    },
+    "odm": {
+      "title": "Développement ODM",
+      "description": "De la conception à la réalisation, nous accompagnons le développement selon les besoins du projet, notamment par la modélisation 3D, la conception des moules, la planification du drapage des fibres de carbone et l’analyse aérodynamique.",
+      "features": {
+        "modeling": "Modélisation 3D et conception de moules",
+        "layup": "Plans personnalisés de drapage des fibres de carbone",
+        "aerodynamics": "Analyse aérodynamique"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Pourquoi collaborer avec nous",
+    "drilling": {
+      "title": "Forage automatisé",
+      "description": "Machines exclusives prenant en charge un nombre de trous et des angles personnalisés pour toute géométrie de moyeu."
+    },
+    "molds": {
+      "title": "Moules exclusifs",
+      "description": "Personnalisation de moules privés pour une esthétique, une image de marque et des performances aérodynamiques uniques."
+    },
+    "quality": {
+      "title": "Contrôle qualité strict",
+      "description": "Inspection complète à 100 % sur chaque jante. Des normes qui dépassent les exigences de la norme ISO 4210."
+    },
+    "layupAndMolding": {
+      "title": "Couche et moulage de carbone",
+      "description": "Nous préparons les plis de carbone pour les différentes sections de jante, puis moulons les jantes à chaud et sous pression."
+    },
+    "inHouseEquipment": {
+      "title": "Développement d'équipements en interne",
+      "description": "La plupart des équipements de production sont développés en interne pour les processus de fabrication de l'usine."
+    },
+    "dedicatedResin": {
+      "title": "Développement de résine dédié",
+      "description": "Développement de résine pour les exigences de fabrication de jantes en carbone."
+    }
+  },
+  "process": {
+    "title": "Processus de coopération",
+    "steps": {
+      "consultation": "Consultation",
+      "engineering": "Ingénierie",
+      "prototyping": "Prototypage",
+      "testing": "Tests",
+      "production": "Fabrication"
+    },
+    "stepDescriptions": {
+      "consultation": "Alignez-vous sur les objectifs du produit, le marché cible et la plage de commandes attendue.",
+      "engineering": "Examiner les dessins, les références de produits et les exigences techniques pour convenir de la portée du projet.",
+      "prototyping": "Construisez des échantillons représentatifs à partir des spécifications de conception et de fabrication convenues.",
+      "testing": "Examinez l’échantillon et les résultats des tests, puis enregistrez tous les ajustements de conception requis.",
+      "production": "Confirmez les spécifications finales, la portée de la commande et le plan de production avant la fabrication par lots."
+    }
+  },
+  "projectPreparation": {
+    "title": "Préparez votre première discussion",
+    "description": "Ces détails nous aident à comprendre le projet et à identifier le bon chemin OEM ou ODM.",
+    "items": {
+      "product": {
+        "title": "Produit et configuration",
+        "description": "Type de produit, profil de jante, configuration d'essieux ou exigences de moyeu."
+      },
+      "designReferences": {
+        "title": "Références de conception",
+        "description": "Dessins existants, références de logo et de finition, échantillons ou exemples de produits."
+      },
+      "orderScope": {
+        "title": "Périmètre de développement et de commande",
+        "description": "Que vous ayez besoin d'une assistance à la conception, d'échantillons ou d'une production, plus une quantité approximative."
+      },
+      "marketRequirements": {
+        "title": "Exigences du marché",
+        "description": "Marché cible et toutes normes de produits ou exigences de test applicables."
+      }
+    }
+  },
+  "cta": {
+    "title": "Prêt à développer votre marque ?",
+    "description": "Partagez les exigences de votre projet avec notre équipe et discutez des prochaines étapes de la fabrication OEM ou du développement ODM.",
+    "button": "Discuter d'un projet OEM/ODM"
+  },
+  "feedbackTitle": "Partagez vos commentaires sur nos services OEM/ODM"
+}

@@ -1,0 +1,132 @@
+{
+  "title": "Apariencia y personalización de llantas de carbono",
+  "seo": {
+    "title": "Acabados de llantas de carbono y patrones de tejido: UD, sin pintura, 3K/12K y logotipos láser",
+    "description": "Compare revestimientos UD, acabados de carbono en bruto/sin pintura, patrones de mármol y sarga 3K/12K, y llantas mate versus brillantes. Explore logotipos láser y plazos de entrega personalizados.",
+    "imageAlt": "Grabado láser de un logotipo en una llanta de fibra de carbono.",
+    "breadcrumbHome": "Inicio",
+    "videoName": "Grabado láser de un logotipo en una llanta de bicicleta de carbono",
+    "videoDescription": "Imágenes de fábrica que muestran un equipo láser grabando un logotipo en una llanta de bicicleta de carbono. Este es el grabado del logotipo; El tratamiento con láser de una pista de freno tiene compensaciones separadas entre la fricción y la superficie de carbono."
+  },
+  "intro": "Nuestro enfoque actual son los recubrimientos UD, las superficies sin pintura y los logotipos grabados con láser. Elija entre un revestimiento UD y una superficie sin pintura, luego confirme el método del logotipo para el acabado elegido. Otras apariencias están disponibles mediante pedido personalizado y requieren tiempo de producción adicional.",
+  "primaryAppearance": {
+    "label": "Enfoque actual",
+    "ud": {
+      "name": "Recubrimiento UD",
+      "description": "Nuestra principal opción de revestimiento de llantas le da a la superficie una apariencia simple. También se puede aplicar sobre tejido de carbono 3K; consulte las especificaciones específicas de la llanta para conocer el material y la disposición subyacentes."
+    },
+    "paintless": {
+      "name": "Superficie sin pintura",
+      "description": "Conserva la superficie de carbono sin un proceso de pintura adicional. Este es nuestro principal acabado superficial."
+    },
+    "laserLogo": {
+      "name": "Logotipos grabados con láser",
+      "description": "Nuestro método principal para agregar logotipos y letras. El grabado del logotipo tiene un propósito diferente al del tratamiento con láser de una pista de freno."
+    }
+  },
+  "customizationLeadTime": "Otros patrones de carbono, acabados pintados y niveles de brillo todavía están disponibles mediante pedido personalizado, con tiempos de producción más largos que nuestras opciones principales. Confirma la disponibilidad y el tiempo adicional para tu modelo y diseño de llanta antes de realizar el pedido.",
+  "images": {
+    "weavePatternsAlt": "Comparación de la apariencia de un revestimiento UD y patrones de llantas de carbono mariposa, mármol, 3K y 12K",
+    "weavePatternsCaption": "Referencia de apariencia · El recubrimiento UD es nuestra principal opción; otras apariencias requieren personalización",
+    "surfaceFinishesAlt": "Comparación de acabados de llantas de carbono mate, satinado, brillante, sin pintura y cristal",
+    "surfaceFinishesCaption": "Referencia de superficie · Paintless es nuestra principal opción; confirmar plazos de entrega personalizados para otros acabados"
+  },
+  "sections": {
+    "primaryAppearance": "Nuestras principales opciones de apariencia",
+    "customAppearance": "Patrones de tejido de carbono personalizados y acabados de superficie",
+    "weavePatterns": "Patrones de tejido de fibra de carbono: 3K, 12K, sarga y mármol",
+    "glossLevels": "Llantas de carbono mate, satinadas o brillantes",
+    "brakeTracks": "Resistencia al calor de la pista de freno y tratamiento superficial",
+    "laserEngraving": "Logotipos grabados con láser"
+  },
+  "rimBrakeOnly": "(Sólo freno de llanta)",
+  "weaves": {
+    "butterfly": {
+      "name": "mariposa",
+      "description": "Patrón orgánico único con alto impacto visual."
+    },
+    "marble": {
+      "name": "mármol",
+      "description": "Textura similar a la piedra, atrevida y distintiva."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Tablero de ajedrez clásico con un aspecto equilibrado."
+    },
+    "threeKTwillVertical": {
+      "name": "Sarga 3K (vertical)",
+      "description": "Tejido diagonal de aspecto dinámico."
+    },
+    "threeKTwillHorizontal": {
+      "name": "Sarga 3K (horizontal)",
+      "description": "Sarga horizontal de estética moderna."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Tejido grueso con poderosa textura visual."
+    },
+    "twelveKTwillVertical": {
+      "name": "Sarga de 12K (vertical)",
+      "description": "Tejido diagonal atrevido en un diseño vertical."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "Sarga de 12K (horizontal)",
+      "description": "Sarga horizontal de estilo agresivo."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Mate",
+      "description": "Una apariencia de poco brillo. Confirme el tratamiento de la superficie y el plazo de entrega personalizado."
+    },
+    "satin": {
+      "name": "Satén",
+      "description": "Brillo suave con textura equilibrada."
+    },
+    "glossy": {
+      "name": "brillante",
+      "description": "Alto brillo con una apariencia premium."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Resistencia al calor de la pista de freno: 260°C",
+    "resinDescription": "Utilizamos un sistema optimizado de resina de alta temperatura. La especificación de resistencia al calor para la pista de freno en su conjunto es de 260°C.",
+    "recommendedLabel": "Primera opción recomendada",
+    "standardTitle": "Pista de freno estándar con una superficie optimizada",
+    "standardDescription": "Como primera opción para una pista de freno recomendamos el aspecto estándar con su superficie ya optimizada. La superficie específica depende del modelo de llanta seleccionado.",
+    "optionalLabel": "Personalización opcional · Considere la compensación",
+    "laserTitle": "Pista de freno tratada con láser",
+    "laserBenefit": "Se encuentran disponibles tratamientos láser y otros tratamientos superficiales para la pista de freno. El tratamiento con láser aumenta la fricción de la superficie.",
+    "laserTradeoff": "El tratamiento con láser también afecta a la capa exterior de fibra de carbono. Aunque estas configuraciones se han probado, las pruebas no las convierten en una solución perfecta. Considere esta compensación antes de elegir."
+  },
+  "laser": {
+    "body": "El grabado láser es nuestro método principal para agregar logotipos y letras. Después de elegir un recubrimiento UD o una superficie sin pintura, confirme la ubicación del logotipo y el efecto de grabado para su acabado específico. Calcomanías tradicionales, gráficos pintados y otras opciones están disponibles mediante pedido personalizado con tiempo de producción adicional.",
+    "bullets": {
+      "0": "Crea el logotipo en la superficie de la llanta sin aplicar una calcomanía separada.",
+      "1": "Confirme la obra de arte, la ubicación y la apariencia deseada antes de realizar el pedido.",
+      "2": "Otros métodos de logotipo siguen estando disponibles mediante pedido personalizado; Confirme el tiempo de producción adicional por separado."
+    },
+    "guideNote": "Este vídeo muestra el grabado del logotipo. Para conocer el beneficio de fricción y la compensación de la superficie de carbono de las pistas de freno tratadas con láser, consulte la sección de pistas de freno más arriba.",
+    "videoAlt": "Video del proceso de grabado láser del logotipo de la llanta de carbono",
+    "watchVideo": "Ver vídeo de grabado de logotipo"
+  },
+  "selectionAdvice": {
+    "footer": "Para pedidos de OEM, equipo o marca, contáctenos para confirmar el modelo de llanta, el diseño del logotipo, los requisitos de apariencia y el tiempo de entrega."
+  },
+  "relatedResources": {
+    "title": "Guías relacionadas y pedidos personalizados",
+    "buyingGuide": {
+      "title": "Guía de apariencia y logotipo del juego de ruedas",
+      "description": "Obtenga más información sobre cómo elegir apariencias y logotipos de juegos de ruedas."
+    },
+    "oemCustomization": {
+      "title": "Personalización OEM/ODM",
+      "description": "Explore los servicios disponibles para pedidos de equipos y marcas."
+    },
+    "customizationContact": {
+      "title": "Confirme su diseño y plazo de entrega",
+      "description": "Contáctenos para confirmar el modelo de llanta, el diseño del logotipo, el acabado y el tiempo de producción."
+    }
+  },
+  "closeVideo": "Cerrar vídeo"
+}

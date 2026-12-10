@@ -1235,43 +1235,11 @@ watch(selectedVariantId, () => {
 }
 
 @media (max-width: 767px) {
-  .global-product-detail-bottom-sheet-mask {
-    width: 100vw;
-    min-width: 100vw;
-    height: 100vh;
-    min-height: 100vh;
-    padding-top: calc(var(--tz-safe-area-top, 0px) + var(--tz-mobile-dialog-inset, 2px));
-    padding-right: calc(var(--tz-safe-area-right, 0px) + var(--tz-mobile-dialog-inset, 2px));
-    padding-bottom: calc(var(--tz-safe-area-bottom, 0px) + var(--tz-mobile-dialog-inset, 2px));
-    padding-left: calc(var(--tz-safe-area-left, 0px) + var(--tz-mobile-dialog-inset, 2px));
-  }
-
-  @supports (width: 100dvw) {
-    .global-product-detail-bottom-sheet-mask {
-      width: 100dvw;
-      min-width: 100dvw;
-    }
-  }
-
-  @supports (height: 100svh) {
-    .global-product-detail-bottom-sheet-mask {
-      height: 100svh;
-      min-height: 100svh;
-    }
-  }
-
-  @supports (height: 100dvh) {
-    .global-product-detail-bottom-sheet-mask {
-      height: 100dvh;
-      min-height: 100dvh;
-    }
-  }
-
   .global-product-detail-bottom-sheet-shell {
     width: 100%;
     max-width: 100%;
     height: 100%;
-    max-height: 100%;
+    max-height: var(--tz-mobile-dialog-max-height);
   }
 
   .global-product-detail-bottom-sheet-content {

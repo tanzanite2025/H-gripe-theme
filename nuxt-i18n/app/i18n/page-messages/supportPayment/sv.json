@@ -1,0 +1,89 @@
+{
+  "title": "Betalning",
+  "hero": {
+    "eyebrow": "Säker betalning",
+    "title": "Betala med en metod du känner igen och få skydd i varje steg.",
+    "description": "Vi samarbetar med betrodda betaltjänstleverantörer och kontrollerar betalningsresultatet på servern innan en beställning räknas som betald. Känsliga kortuppgifter stannar hos betaltjänstleverantören och lagras inte av vår butik.",
+    "https": "HTTPS-krypterad betalning",
+    "links": {
+      "ourStory": "Vår historia",
+      "shipping": "Leveransinformation",
+      "testReport": "Testrapport"
+    }
+  },
+  "methods": {
+    "eyebrow": "Betalningsmetoder som stöds",
+    "title": "Välj en betalningsmetod som visas i kassan",
+    "description": "Vilka betalningsmetoder som är tillgängliga kan bero på beställningen och regionen. I kassan ser du vilka metoder som är tillgängliga för ditt köp.",
+    "cards": {
+      "creditDebit": {
+        "title": "Kredit- och betalkort",
+        "body": "Betalningar med Visa, Mastercard, American Express och andra vanliga kort hanteras via Stripe.",
+        "badge": "Kortbetalning via Stripe"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Gå vidare till PayPals betalningssida, godkänn betalningen där och återvänd till vår webbplats efter bekräftelsen.",
+        "badge": "Betalningssida hos PayPal"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Gå vidare till Alipay för att slutföra betalningen. Vi kontrollerar meddelandet från betaltjänstleverantören innan vi markerar beställningen som betald.",
+        "badge": "Verifierat meddelande från leverantören"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Skanna QR-koden för WeChat Pay som visas i kassan. Vi bekräftar betalningsstatusen hos leverantören innan beställningen slutförs.",
+        "badge": "Betalning med QR-kod i WeChat"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Säkerhetsåtgärder",
+    "title": "Så skyddar vi din betalning",
+    "flow": {
+      "title": "Inbyggt skydd i betalningsflödet",
+      "encrypted": {
+        "title": "Krypterad anslutning",
+        "body": "Alla sidor använder HTTPS/TLS så att betalningsuppgifter krypteras vid överföring mellan din webbläsare och våra tjänster."
+      },
+      "trusted": {
+        "title": "Betrodda betaltjänstleverantörer",
+        "body": "Du anger uppgifter för kortbetalning eller digital plånbok hos Stripe, PayPal, Alipay eller WeChat Pay. Vår butik hanterar inte de råa kortuppgifterna."
+      },
+      "server": {
+        "title": "Verifiering på servern",
+        "body": "Innan vi slutför betalningen jämför vi uppgifter från webhooks eller verifierade statuskontroller hos leverantören med beställningens belopp och valuta."
+      }
+    },
+    "storage": {
+      "title": "Uppgifter vi inte sparar",
+      "body": "Vi sparar inte ditt fullständiga kortnummer, din CVV eller kortets PIN-kod. Vi får betalningsresultatet och leverantörens referens för att kunna koppla betalningen till din beställning och hjälpa dig.",
+      "verification": {
+        "title": "Ytterligare verifiering kan behövas",
+        "body": "Din bank eller kortutgivare kan begära 3D Secure-verifiering i sin app, med en engångskod eller genom en annan identitetskontroll. Kortutgivaren ansvarar för det här steget, som hjälper till att förhindra obehörig användning av kortet."
+      },
+      "pin": {
+        "title": "Vi frågar aldrig efter din PIN-kod",
+        "body": "Skicka inte ditt fullständiga kortnummer, din CVV, ditt lösenord eller kortets PIN-kod via chatt eller e-post. Kontakta kundtjänst om ett betalningsmeddelande verkar misstänkt."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Vanliga problem",
+    "title": "Om något verkar fel",
+    "declined": {
+      "title": "Betalningen nekades",
+      "body": "Kontrollera dina faktureringsuppgifter och ditt tillgängliga saldo. Försök sedan igen eller välj en annan metod som visas i kassan. Din bank eller betaltjänstleverantör kan oftast förklara varför betalningen nekades."
+    },
+    "completed": {
+      "title": "Betalningen är klar men sidan har inte uppdaterats",
+      "body": "Skicka inte betalningen flera gånger. Spara leverantörens referens eller betalningskvittot och kontakta kundtjänst så att vi kan kontrollera beställningens status på servern."
+    }
+  },
+  "help": {
+    "title": "Behöver du hjälp med en betalning?",
+    "body": "Kontakta oss med ditt beställningsnummer eller leverantörens referens. Ange inte ditt fullständiga kortnummer, din CVV, ditt lösenord eller din PIN-kod."
+  },
+  "feedbackTitle": "Dela dina synpunkter på betalning och fakturering"
+}

@@ -10,7 +10,7 @@
           <p class="text-sm tz-text-secondary text-center sm:text-left">
             {{ t('cookieConsent.banner.message') }}
             <NuxtLink 
-              to="/policies/cookie"
+              :to="localePath('/policies/cookie')"
               class="tz-text-accent hover:text-[var(--tz-text-accent-hover)] hover:underline underline decoration-[var(--tz-site-accent)] underline-offset-4 transition-colors"
               @click="hideBanner"
             >
@@ -41,6 +41,7 @@
       <div 
         v-if="showModal" 
         class="tz-standard-modal-mask fixed inset-0 z-[10000] flex items-center justify-center p-4 tz-mobile-safe-modal-mask"
+        data-mobile-page-scroll-lock="true"
         @click.self="closeCookieModal"
       >
         <div class="cookie-modal-panel tz-standard-modal-surface bg-white max-w-lg w-full max-h-[90vh] overflow-y-auto">
@@ -63,7 +64,7 @@
           <div class="px-6 pb-4">
             <p class="text-sm tz-text-secondary leading-relaxed">
               {{ t('cookieConsent.modal.descriptionBeforePolicy') }}
-              <NuxtLink to="/policies/cookie" class="tz-text-primary hover:underline" @click="hideAll">
+              <NuxtLink :to="localePath('/policies/cookie')" class="tz-text-primary hover:underline" @click="hideAll">
                 {{ t('cookieConsent.modal.policyLink') }}
               </NuxtLink>{{ t('cookieConsent.modal.descriptionAfterPolicy') }}
             </p>
@@ -100,7 +101,7 @@
               </div>
             </div>
 
-            <!-- Preference Cookies -->
+            <!-- Functional Cookies -->
             <div class="flex items-start gap-3">
               <input 
                 type="checkbox" 
@@ -161,8 +162,9 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
-import { useI18n } from '#imports'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n, useLocalePath } from '#imports'
+import { usePageMessages } from '~/composables/usePageMessages'
 import {
   COOKIE_CONSENT_KEY,
   COOKIE_CONSENT_UPDATED_EVENT,
@@ -170,7 +172,25 @@ import {
   type CookieConsentPreferences,
 } from '~/utils/cookieConsent'
 import { useOverlayBackStack } from '~/composables/useOverlayBackStack'
-const { t } = useI18n()
+const { locale, t } = useI18n()
+const localePath = useLocalePath()
+const { loadPageMessages } = usePageMessages('cookieConsent')
+
+const loadCookieConsentMessagesForLocale = async (requestedLocale: string) => {
+  try {
+    await loadPageMessages(requestedLocale)
+  } catch (error) {
+    if (requestedLocale === 'en') throw error
+    await loadPageMessages('en')
+  }
+}
+
+await loadCookieConsentMessagesForLocale(locale.value)
+
+watch(locale, (nextLocale) => {
+  void loadCookieConsentMessagesForLocale(nextLocale)
+})
+
 const overlayBackStack = useOverlayBackStack()
 
 const showBanner = ref(false)

@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Wir verwenden Cookies, um Ihr Nutzungserlebnis zu verbessern.",
+    "learnMore": "Mehr erfahren",
+    "customize": "Anpassen",
+    "accept": "Akzeptieren"
+  },
+  "modal": {
+    "title": "Ihre Cookie-Einstellungen",
+    "closeAriaLabel": "Cookie-Einstellungen schließen",
+    "descriptionBeforePolicy": "Wir verwenden Cookies, um Ihr Erlebnis auf dieser Website zu verbessern. Sie können auswählen, welche Arten von Cookies Sie zulassen, und Ihre Einstellungen jederzeit ändern. Das Deaktivieren von Cookies kann Ihr Nutzungserlebnis beeinträchtigen. Weitere Informationen finden Sie in unserer ",
+    "policyLink": "Cookie-Richtlinie",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Unbedingt erforderliche Cookies",
+      "description": "Cookies, die für grundlegende Funktionen der Website notwendig sind."
+    },
+    "performance": {
+      "title": "Leistungs-Cookies",
+      "description": "Cookies, mit denen wir die Nutzung der Website nachvollziehen."
+    },
+    "preference": {
+      "title": "Funktionale Cookies",
+      "description": "Cookies zur Erweiterung der Website-Funktionen."
+    },
+    "advertising": {
+      "title": "Werbe-Cookies",
+      "description": "Cookies für Werbung, die besser zu Ihren Interessen passt."
+    }
+  },
+  "actions": {
+    "savePreferences": "Einstellungen speichern",
+    "rejectAll": "Alle ablehnen",
+    "acceptAll": "Alle akzeptieren"
+  }
+}

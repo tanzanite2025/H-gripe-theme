@@ -1,0 +1,57 @@
+{
+  "title": "Gambaran Keseluruhan Tayar Tanpa Tiub",
+  "images": {
+    "constructionAlt": "Perbandingan tayar jalan tanpa tiub, tayar dengan tiub dalam dan tayar tubular",
+    "constructionCaption": "Perbezaan binaan: bertiub, tanpa tiub dan tubular",
+    "performanceAlt": "Carta perbandingan kelebihan dan kekurangan tayar tanpa tiub, bertiub dan tubular",
+    "performanceCaption": "Matriks prestasi: rintangan, perlindungan dan keselesaan"
+  },
+  "definitions": {
+    "title": "Takrif Sistem",
+    "innerTube": {
+      "title": "Sistem Tiub Dalam",
+      "description": "Konfigurasi klasik: tayar luar yang dipadankan dengan tiub dalam. Tiub berisi udara berada di dalam tayar luar.",
+      "label": "Keserasian menyeluruh"
+    },
+    "tubeless": {
+      "title": "Sistem Tanpa Tiub",
+      "description": "Tiub dalam tidak diperlukan. Tayar, rim khas dan injap membentuk ruang udara kedap seperti tayar kereta.",
+      "label": "Piawaian Prestasi"
+    },
+    "button": "Semak Spesifikasi"
+  },
+  "suitability": {
+    "title": "Adakah sistem tanpa tiub sesuai untuk saya?",
+    "innerTube": "Jika anda berbasikal untuk ulang-alik harian atau kayuhan santai, tiub dalam sudah memadai dan mudah diselenggara.",
+    "tubeless": "Jika anda menunggang di permukaan kasar, mahukan rintangan gelinciran yang lebih rendah atau memerlukan perlindungan pancit yang lebih baik, sistem tanpa tiub mungkin lebih sesuai.",
+    "noteTitle": "Nota",
+    "note": "Jika sebelum ini anda menggunakan rim aluminium dengan konfigurasi tayar dan tiub dalam biasa dan kini merancang untuk beralih kepada sistem tanpa tiub, semak dahulu rajah keratan rentas rim di atas. Rim yang direka agar serasi dengan sistem tanpa tiub boleh menyokong penggunaan tiub dalam dan juga tayar tanpa tiub. Jika rim anda sepadan dengan contoh pertama yang hanya direka untuk penggunaan tiub dalam biasa, rim itu tidak serasi dengan tayar tanpa tiub dan perlu diganti."
+  },
+  "advantages": {
+    "title": "Gambaran Kelebihan Utama",
+    "selfSealing": {
+      "title": "Kedap Sendiri",
+      "description": "Cecair pengedap boleh menutup tusukan kecil secara automatik. Sistem ini juga mengelakkan pancit akibat tiub terhimpit."
+    },
+    "lowerPressure": {
+      "title": "Tekanan Lebih Rendah",
+      "description": "Tekanan sistem tanpa tiub mesti ditentukan berdasarkan dokumen pengeluar bagi model tayar, rim dan roda yang tepat. Halaman ini tidak menetapkan had maksimum sejagat untuk sistem tanpa cangkuk. Patuhi semua dokumen yang berkenaan dan ikut had yang paling rendah."
+    },
+    "rollingResistance": {
+      "title": "Rintangan Gelinciran",
+      "description": "Mengurangkan geseran antara tiub dan tayar boleh meningkatkan kelajuan gelinciran."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Panduan Pemasangan",
+      "description": "Arahan visual langkah demi langkah",
+      "button": "Lihat langkah pemasangan"
+    },
+    "pressure": {
+      "title": "Semakan Tekanan",
+      "description": "Semak keperluan tayar, rim, beban dan had dalam dokumen sumber",
+      "button": "Semak tekanan"
+    }
+  }
+}

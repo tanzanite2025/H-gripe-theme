@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Afstand mellem dæk og stel",
+    "schwalbeCircumference": "Omkreds for Schwalbe-dæk",
+    "tubeless": "Slangeløse dæk og montering",
+    "overview": "Købsoversigt",
+    "safetyInstructions": "Sikkerhedsanvisninger",
+    "sampleAssembly": "Hjulbygning og specialbyg",
+    "appearanceLogo": "Udseende og logoer"
+  }
 }

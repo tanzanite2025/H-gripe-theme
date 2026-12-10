@@ -1,0 +1,42 @@
+{
+  "title": "Beschadigde of verloren artikelen",
+  "alert": "Controleer het pakket zorgvuldig voordat je voor ontvangst tekent.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Onbeschadigd ontvangen",
+      "items": {
+        "0": "Als het pakket intact is, kun je voor ontvangst tekenen.",
+        "1": "Zie je schade, vermeld die dan op het afleverbewijs of weiger het pakket. De artikelen worden naar ons teruggestuurd.",
+        "2": "Als je een claim bij de vervoerder moet indienen, ontvang je een claimnummer. Geef dit nummer door aan onze klantenservice, zodat we de zending kunnen volgen. Nadat we de geretourneerde artikelen hebben ontvangen, versturen we ze opnieuw binnen"
+      },
+      "reshipmentWindow": "10 werkdagen",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Beschadigd artikel aangenomen",
+      "items": {
+        "0": "Als het artikel bij de levering beschadigd is en je het zonder melding aanneemt, kan de vervoerder niet aansprakelijk worden gesteld.",
+        "1": "In dat geval moet je zelf vervangende artikelen aanschaffen."
+      }
+    },
+    "transit": {
+      "title": "Transportschade",
+      "items": {
+        "packaging": "Lijkt het pakket intact, maar is het product tijdens het transport ernstig beschadigd, bewaar dan de vrachtbrief, verpakking en bijbehorende documenten.",
+        "contactPrefix": "Neem binnen",
+        "contactWindow": "7 dagen na ontvangst",
+        "contactEmailPrefix": " via ",
+        "contactSuffix": " contact met ons op."
+      }
+    },
+    "lost": {
+      "title": "Zending kwijt",
+      "items": {
+        "contactPrefix": "Neem bij een verloren zending onmiddellijk contact met ons op",
+        "contactEmailPrefix": " via ",
+        "contactSuffix": ".",
+        "insured": "Alle zendingen zijn verzekerd. We helpen je met de schadeclaim."
+      }
+    }
+  }
+}

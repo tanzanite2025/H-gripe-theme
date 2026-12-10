@@ -1,0 +1,132 @@
+{
+  "title": "Carbon fælg udseende og tilpasning",
+  "seo": {
+    "title": "Carbon fælgfinish og vævningsmønstre: UD, malingfri, 3K/12K og laserlogoer",
+    "description": "Sammenlign UD-belægninger, rå/malingfri carbonfinish, 3K/12K twill og marmormønstre og matte vs blanke fælge. Udforsk laserlogoer og tilpassede leveringstider.",
+    "imageAlt": "Lasergravering af et logo på en kulfiberkant",
+    "breadcrumbHome": "Hjem",
+    "videoName": "Lasergravering af et logo på en carbon cykelfælg",
+    "videoDescription": "Fabriksoptagelser, der viser laserudstyr, der graverer et logo på en carbon cykelfælg. Dette er logogravering; laserbehandling af et bremsespor har separate friktions- og kulstof-overfladeafvejninger."
+  },
+  "intro": "Vores nuværende fokus er UD-belægninger, malingsfrie overflader og lasergraverede logoer. Vælg mellem en UD-belægning og en malingsfri overflade, og bekræft derefter logometoden for din valgte finish. Andre udseender er tilgængelige efter tilpasset ordre og kræver yderligere produktionstid.",
+  "primaryAppearance": {
+    "label": "Aktuelt fokus",
+    "ud": {
+      "name": "UD belægning",
+      "description": "Vores primære fælgbelægningsmulighed giver overfladen et enkelt udseende. Det kan også påføres over 3K carbon stof; se de specifikke fælgspecifikationer for det underliggende materiale og layup."
+    },
+    "paintless": {
+      "name": "Malingsfri overflade",
+      "description": "Bevarer kulstofoverfladen uden yderligere maleproces. Dette er vores primære overfladefinish."
+    },
+    "laserLogo": {
+      "name": "Lasergraverede logoer",
+      "description": "Vores vigtigste metode til at tilføje logoer og bogstaver. Logogravering tjener et andet formål end laserbehandling af et bremsespor."
+    }
+  },
+  "customizationLeadTime": "Andre kulstofmønstre, malede finish og glansniveauer er stadig tilgængelige efter brugerdefineret bestilling, med længere produktionstider end vores vigtigste muligheder. Bekræft tilgængeligheden og den ekstra tid for din fælgmodel og design, før du bestiller.",
+  "images": {
+    "weavePatternsAlt": "Udseendesammenligning af en UD-belægning og sommerfugle, marmor, 3K og 12K carbon fælgmønstre",
+    "weavePatternsCaption": "Udseende reference · UD coating er vores vigtigste mulighed; andre udseender kræver tilpasning",
+    "surfaceFinishesAlt": "Sammenligning af mat, satin, blank, malingfri og krystal carbon fælgefinish",
+    "surfaceFinishesCaption": "Overfladereference · Malingfri er vores vigtigste mulighed; bekræfte tilpassede leveringstider for andre finish"
+  },
+  "sections": {
+    "primaryAppearance": "Vores vigtigste muligheder for udseende",
+    "customAppearance": "Custom Carbon vævningsmønstre og overfladefinish",
+    "weavePatterns": "Carbon Fiber vævningsmønstre: 3K, 12K, Twill & Marmor",
+    "glossLevels": "Matte vs Satin vs Glossy Carbon fælge",
+    "brakeTracks": "Bremsesporets varmemodstand og overfladebehandling",
+    "laserEngraving": "Lasergraverede logoer"
+  },
+  "rimBrakeOnly": "(Kun fælgbremse)",
+  "weaves": {
+    "butterfly": {
+      "name": "Sommerfugl",
+      "description": "Unikt organisk mønster med høj visuel effekt."
+    },
+    "marble": {
+      "name": "Marmor",
+      "description": "Stenlignende tekstur, fed og karakteristisk."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Klassisk skakternet med et afbalanceret look."
+    },
+    "threeKTwillVertical": {
+      "name": "3K Twill (lodret)",
+      "description": "Diagonal vævning med et dynamisk udseende."
+    },
+    "threeKTwillHorizontal": {
+      "name": "3K Twill (vandret)",
+      "description": "Vandret twill med en moderne æstetik."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Grov vævning med kraftig visuel tekstur."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K Twill (lodret)",
+      "description": "Fed diagonal vævning i lodret layout."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K Twill (vandret)",
+      "description": "Vandret twill med en aggressiv stil."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Mat",
+      "description": "Et lavt glansfuldt udseende. Bekræft overfladebehandling og tilpasset leveringstid."
+    },
+    "satin": {
+      "name": "Satin",
+      "description": "Blød glans med afbalanceret tekstur."
+    },
+    "glossy": {
+      "name": "Blankt",
+      "description": "Høj glans med et premium look."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Bremseskinne varmemodstand: 260°C",
+    "resinDescription": "Vi bruger et optimeret højtemperatur-harpikssystem. Varmemodstandsspecifikationen for bremsesporet som helhed er 260°C.",
+    "recommendedLabel": "Anbefalet førstevalg",
+    "standardTitle": "Standard bremseskinne med en optimeret overflade",
+    "standardDescription": "Vi anbefaler standardudseendet med sin allerede optimerede overflade som førstevalg til et bremsespor. Den specifikke overflade afhænger af den valgte fælgmodel.",
+    "optionalLabel": "Valgfri tilpasning · Overvej afvejningen",
+    "laserTitle": "Laserbehandlet bremseskinne",
+    "laserBenefit": "Laserbehandling og andre overfladebehandlinger er tilgængelige til bremsebanen. Laserbehandling øger overfladefriktionen.",
+    "laserTradeoff": "Laserbehandling påvirker også det ydre kulfiberlag. Selvom disse konfigurationer er blevet testet, gør testning dem ikke til en perfekt løsning. Overvej denne afvejning, før du vælger."
+  },
+  "laser": {
+    "body": "Lasergravering er vores vigtigste metode til at tilføje logoer og bogstaver. Når du har valgt en UD-belægning eller en malingsfri overflade, skal du bekræfte logoplaceringen og graveringseffekten for din specifikke finish. Traditionelle mærkater, malet grafik og andre muligheder er tilgængelige efter tilpasset ordre med ekstra produktionstid.",
+    "bullets": {
+      "0": "Skaber logoet på fælgoverfladen uden at påføre en separat mærkat.",
+      "1": "Bekræft illustrationen, placeringen og det ønskede udseende før bestilling.",
+      "2": "Andre logometoder forbliver tilgængelige efter tilpasset rækkefølge; bekræfte den ekstra produktionstid separat."
+    },
+    "guideNote": "Denne video viser logogravering. For friktionsfordel og kulstofoverfladeafvejning af laserbehandlede bremseskinner, se afsnittet om bremsespor ovenfor.",
+    "videoAlt": "Carbon fælg logo lasergravering proces video",
+    "watchVideo": "Se video om logogravering"
+  },
+  "selectionAdvice": {
+    "footer": "For OEM-, team- eller brandingordrer skal du kontakte os for at bekræfte fælgmodellen, logoet, krav til udseende og leveringstid."
+  },
+  "relatedResources": {
+    "title": "Relaterede vejledninger og brugerdefinerede ordrer",
+    "buyingGuide": {
+      "title": "Guide til hjulsæts udseende og logo",
+      "description": "Lær mere om valg af hjulsæts udseende og logoer."
+    },
+    "oemCustomization": {
+      "title": "OEM / ODM tilpasning",
+      "description": "Udforsk de tilgængelige tjenester for team- og brandordrer."
+    },
+    "customizationContact": {
+      "title": "Bekræft dit design og leveringstid",
+      "description": "Kontakt os for at bekræfte fælgmodel, logokunst, finish og produktionstid."
+    }
+  },
+  "closeVideo": "Luk video"
+}

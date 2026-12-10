@@ -7,7 +7,7 @@
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
             {{ mainProductsCopy.eyebrow }}
           </span>
-          <h2 class="mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl">
+          <h2 :id="featuredCardsHeadingId" class="mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl">
             {{ mainProductsCopy.heading }}
           </h2>
         </div>
@@ -28,8 +28,29 @@
         :description="mainProductsCopy.localeFallbackDescription"
       />
 
+      <div
+        v-if="paginateCards && homeMainProductCategoriesPending && !items.length"
+        class="mt-5"
+        aria-busy="true"
+      >
+        <p class="sr-only" role="status">{{ mainProductsCopy.loadingTitle }}</p>
+        <div class="home-main-product-categories__paged-grid" aria-hidden="true">
+          <div
+            v-for="cardIndex in desktopFeaturedCardsPerPage"
+            :key="cardIndex"
+            class="home-main-product-categories__card home-main-product-categories__skeleton-card premium-card"
+          >
+            <div class="home-main-product-categories__image-wrap" />
+            <div class="home-main-product-categories__content">
+              <span class="home-main-product-categories__skeleton-line" />
+              <span class="home-main-product-categories__skeleton-line home-main-product-categories__skeleton-line--short" />
+            </div>
+          </div>
+        </div>
+      </div>
+
       <StorefrontDataNotice
-        v-if="homeMainProductCategoriesPending && !items.length"
+        v-else-if="homeMainProductCategoriesPending && !items.length"
         class="mt-5"
         tone="empty"
         :title="mainProductsCopy.loadingTitle"
@@ -57,40 +78,83 @@
         </template>
       </StorefrontDataNotice>
 
-      <div v-else-if="items.length" class="mt-5 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-        <NuxtLink
-          v-for="item in items"
-          :key="item.id"
-          :to="targetFor(item)"
-          :external="isExternalTarget(item.targetUrl)"
-          :target="isExternalTarget(item.targetUrl) ? '_blank' : undefined"
-          :rel="isExternalTarget(item.targetUrl) ? 'noopener noreferrer' : undefined"
-          class="home-main-product-categories__card premium-card group"
+      <template v-else-if="items.length">
+        <nav
+          v-if="paginateCards && featuredCardPageCount > 1"
+          class="home-main-product-categories__page-controls mt-5"
+          :aria-labelledby="featuredCardsHeadingId"
         >
-          <div class="home-main-product-categories__image-wrap">
-            <StorefrontImage
-              :src="item.src"
-              :alt="item.altText"
-              preset="card"
-              sizes="xs:100vw sm:50vw lg:33vw"
-              class="home-main-product-categories__image"
-            />
-            <span class="home-main-product-categories__order" aria-hidden="true">
-              {{ String(item.desktopOrder).padStart(2, '0') }}
-            </span>
+          <button
+            type="button"
+            class="tz-directional-arrow tz-directional-arrow--compact"
+            :aria-label="t('fitmentCatalog.pagination.previous')"
+            :aria-controls="featuredCardsGridId"
+            :disabled="activeFeaturedCardPage === 1"
+            @click="activeFeaturedCardPage--"
+          >
+            <Icon name="lucide:chevron-left" aria-hidden="true" />
+          </button>
+          <div class="home-main-product-categories__page-numbers">
+            <button
+              v-for="pageNumber in displayedFeaturedCardPageNumbers"
+              :key="pageNumber"
+              type="button"
+              class="home-main-product-categories__page-number"
+              :aria-label="t('fitmentCatalog.pagination.page', { page: pageNumber, totalPages: featuredCardPageCount })"
+              :aria-controls="featuredCardsGridId"
+              :aria-current="activeFeaturedCardPage === pageNumber ? 'page' : undefined"
+              @click="activeFeaturedCardPage = pageNumber"
+            >
+              {{ pageNumber }}
+            </button>
           </div>
-          <div class="home-main-product-categories__content">
-            <div class="min-w-0">
-              <h3 class="home-main-product-categories__title">{{ item.title }}</h3>
-              <p v-if="item.caption" class="home-main-product-categories__caption">{{ item.caption }}</p>
+          <button
+            type="button"
+            class="tz-directional-arrow tz-directional-arrow--compact"
+            :aria-label="t('fitmentCatalog.pagination.next')"
+            :aria-controls="featuredCardsGridId"
+            :disabled="activeFeaturedCardPage === featuredCardPageCount"
+            @click="activeFeaturedCardPage++"
+          >
+            <Icon name="lucide:chevron-right" aria-hidden="true" />
+          </button>
+        </nav>
+        <div
+          :id="featuredCardsGridId"
+          class="mt-5 grid"
+          :class="paginateCards ? 'home-main-product-categories__paged-grid' : 'gap-4 md:grid-cols-2 xl:grid-cols-3'"
+        >
+          <NuxtLink
+            v-for="item in visibleFeaturedCards"
+            :key="item.id"
+            :to="targetFor(item)"
+            class="home-main-product-categories__card premium-card group"
+          >
+            <div class="home-main-product-categories__image-wrap">
+              <StorefrontImage
+                :src="item.src"
+                :alt="item.altText"
+                preset="card"
+                :sizes="paginateCards ? 'xs:100vw sm:100vw md:100vw lg:16vw' : 'xs:100vw sm:50vw lg:33vw'"
+                class="home-main-product-categories__image"
+              />
+              <span class="home-main-product-categories__order" aria-hidden="true">
+                {{ String(item.desktopOrder).padStart(2, '0') }}
+              </span>
             </div>
-            <span class="home-main-product-categories__action">
-              {{ item.targetLabel || mainProductsCopy.cardAction }}
-              <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
-            </span>
-          </div>
-        </NuxtLink>
-      </div>
+            <div class="home-main-product-categories__content">
+              <div class="min-w-0">
+                <h3 class="home-main-product-categories__title">{{ item.title }}</h3>
+                <p v-if="item.caption" class="home-main-product-categories__caption">{{ item.caption }}</p>
+              </div>
+              <span class="home-main-product-categories__action">
+                {{ mainProductsCopy.cardAction }}
+                <Icon name="lucide:arrow-up-right" class="h-4 w-4" aria-hidden="true" />
+              </span>
+            </div>
+          </NuxtLink>
+        </div>
+      </template>
 
       <StorefrontDataNotice
         v-else
@@ -103,18 +167,28 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import StorefrontDataNotice from '~/components/StorefrontDataNotice.vue'
 import type { HomeMainProductCategoryItem } from '~/types/homeMainProductCategories'
 import { useHomeMainProductCategories } from '~/composables/useHomeMainProductCategories'
 
-withDefaults(defineProps<{ sectionAnchorId?: string }>(), {
+const props = withDefaults(defineProps<{ sectionAnchorId?: string; paginateCards?: boolean }>(), {
   sectionAnchorId: 'home-main-product-categories',
 })
 
 const { t } = useI18n()
 const localePath = useLocalePath()
+const featuredCardsHeadingId = computed(() => `${props.sectionAnchorId}-heading`)
+const featuredCardsGridId = computed(() => `${props.sectionAnchorId}-cards`)
+const desktopFeaturedCardsPerPage = 6
+const mobileFeaturedCardsPerPage = 2
+const hasDesktopFeaturedCardsLayout = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1024 })
+const featuredCardsPerPage = computed(() => (
+  hasDesktopFeaturedCardsLayout.value ? desktopFeaturedCardsPerPage : mobileFeaturedCardsPerPage
+))
+
 const {
   homeMainProductCategoryItems: items,
   homeMainProductCategoriesIsConfigured,
@@ -122,7 +196,30 @@ const {
   homeMainProductCategoriesPending,
   homeMainProductCategoriesError,
   refreshHomeMainProductCategories,
-} = await useHomeMainProductCategories()
+} = await useHomeMainProductCategories({
+  lazy: props.paginateCards,
+  server: props.paginateCards ? false : undefined,
+})
+
+const activeFeaturedCardPage = ref(1)
+const featuredCardPageCount = computed(() => Math.ceil(items.value.length / featuredCardsPerPage.value))
+const displayedFeaturedCardPageNumbers = computed(() => {
+  const visiblePageCount = Math.min(5, featuredCardPageCount.value)
+  const firstVisiblePage = Math.max(1, Math.min(
+    activeFeaturedCardPage.value - Math.floor(visiblePageCount / 2),
+    featuredCardPageCount.value - visiblePageCount + 1,
+  ))
+  return Array.from({ length: visiblePageCount }, (_, index) => firstVisiblePage + index)
+})
+const visibleFeaturedCards = computed(() => {
+  if (!props.paginateCards) return items.value
+  const startIndex = (activeFeaturedCardPage.value - 1) * featuredCardsPerPage.value
+  return items.value.slice(startIndex, startIndex + featuredCardsPerPage.value)
+})
+
+watch([items, featuredCardsPerPage], () => {
+  activeFeaturedCardPage.value = 1
+})
 
 const mainProductsCopy = computed(() => ({
   eyebrow: t('home.mainProductCategories.eyebrow'),
@@ -153,12 +250,8 @@ const emptyStateCopy = computed(() => (
     : mainProductsCopy.value.emptyUnconfiguredDescription
 ))
 
-const isExternalTarget = (value?: string): boolean => Boolean(value && /^(?:https?:)?\/\//i.test(value))
-
 const targetFor = (item: HomeMainProductCategoryItem): string => {
-  const target = String(item.targetUrl || '/shop').trim() || '/shop'
-  if (isExternalTarget(target)) return target
-  return localePath(target.startsWith('/') ? target : `/${target}`)
+  return localePath(item.targetUrl)
 }
 
 const retryHomeMainProductCategories = () => {
@@ -208,7 +301,7 @@ const retryHomeMainProductCategories = () => {
 
 .home-main-product-categories__image-wrap {
   position: relative;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1;
   overflow: hidden;
   background: var(--tz-card-surface);
 }
@@ -218,20 +311,7 @@ const retryHomeMainProductCategories = () => {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 300ms ease;
-}
-
-.home-main-product-categories__card:hover .home-main-product-categories__image {
-  transform: scale(1.035);
-}
-
-.home-main-product-categories__image-wrap::after {
-  position: absolute;
-  inset: 0;
-  content: '';
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.02) 42%, rgba(0, 0, 0, 0.46));
-  pointer-events: none;
+  object-fit: contain;
 }
 
 .home-main-product-categories__order {
@@ -243,6 +323,9 @@ const retryHomeMainProductCategories = () => {
   font-size: 14px;
   font-weight: 800;
   letter-spacing: 0.16em;
+  border-radius: 0.375rem;
+  background: color-mix(in srgb, var(--tz-text-primary) 70%, transparent);
+  padding: 0.2rem 0.4rem;
 }
 
 .home-main-product-categories__content {
@@ -287,6 +370,145 @@ const retryHomeMainProductCategories = () => {
   white-space: nowrap;
 }
 
+.home-main-product-categories__paged-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.home-main-product-categories__paged-grid .home-main-product-categories__card {
+  grid-template-rows: auto 1fr;
+}
+
+.home-main-product-categories__paged-grid .home-main-product-categories__image-wrap {
+  aspect-ratio: 1;
+  background: color-mix(in srgb, var(--tz-text-primary) 10%, var(--tz-card-surface));
+}
+
+.home-main-product-categories__paged-grid .home-main-product-categories__content {
+  min-height: 4rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.75rem;
+}
+
+.home-main-product-categories__paged-grid .home-main-product-categories__content > div {
+  max-width: 100%;
+}
+
+.home-main-product-categories__paged-grid .home-main-product-categories__action {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.home-main-product-categories__skeleton-card {
+  border-style: solid;
+  border-color: color-mix(in srgb, var(--tz-text-primary) 16%, var(--tz-card-surface));
+  box-shadow: none;
+}
+
+.home-main-product-categories__skeleton-card .home-main-product-categories__image-wrap {
+  animation: home-main-product-categories-skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.home-main-product-categories__skeleton-line {
+  width: 70%;
+  height: 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tz-text-primary) 18%, var(--tz-card-surface));
+  animation: home-main-product-categories-skeleton-pulse 1.4s ease-in-out infinite alternate;
+  animation-delay: 120ms;
+}
+
+.home-main-product-categories__skeleton-line--short {
+  width: 45%;
+}
+
+.home-main-product-categories__page-controls,
+.home-main-product-categories__page-numbers {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.home-main-product-categories__page-numbers {
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+.home-main-product-categories__page-number {
+  display: grid;
+  min-width: 2rem;
+  height: 2rem;
+  place-items: center;
+  padding-inline: 0.25rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 999px;
+  background: var(--tz-card-surface);
+  color: var(--tz-text-secondary);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.home-main-product-categories__page-number:hover {
+  border-color: var(--tz-site-accent);
+}
+
+.home-main-product-categories__page-number:focus-visible {
+  outline: 2px solid var(--tz-form-control-focus-border);
+  outline-offset: 1px;
+}
+
+.home-main-product-categories__page-number[aria-current='page'],
+.home-main-product-categories__page-controls .tz-directional-arrow:not(:disabled) {
+  border-color: var(--tz-action-primary);
+  background: var(--tz-action-primary);
+  color: var(--tz-action-primary-foreground);
+}
+
+.home-main-product-categories__page-controls .tz-directional-arrow:hover:not(:disabled) {
+  border-color: var(--tz-action-primary-hover);
+  background: var(--tz-action-primary-hover);
+}
+
+.home-main-product-categories__page-controls:dir(rtl) :deep(svg) {
+  transform: scaleX(-1);
+}
+
+@keyframes home-main-product-categories-skeleton-pulse {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (width < 1024px) {
+  /* Match the mobile page size before the server-rendered section hydrates. */
+  .home-main-product-categories__paged-grid > :nth-child(n + 3) {
+    display: none;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-main-product-categories__paged-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-main-product-categories__skeleton-card .home-main-product-categories__image-wrap,
+  .home-main-product-categories__skeleton-line {
+    animation: none;
+  }
+}
+
 @media (max-width: 420px) {
   .home-main-product-categories__content {
     align-items: flex-start;
@@ -297,8 +519,7 @@ const retryHomeMainProductCategories = () => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-main-product-categories__card,
-  .home-main-product-categories__image {
+  .home-main-product-categories__card {
     transition: none;
   }
 }

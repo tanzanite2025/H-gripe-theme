@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Garantie- und Kundendienstbedingungen",
+  "eyebrow": "Kundenservice",
+  "title": "Garantie- und Kundendienstbedingungen",
+  "intro": "Hier erfahren Sie, wie wir Rücksendungen, Stornierungen, Lieferprobleme, Garantieanträge und Unfallschäden behandeln. Bitte lesen Sie die Bedingungen vor der Bestellung und bewahren Sie Ihre Bestellnummer für spätere Anfragen auf.",
+  "updated": "Gültig ab dem 4. September 2026. Zwingende Verbraucherrechte nach geltendem Recht bleiben durch diese Bedingungen unberührt.",
+  "summaryLabel": "Bedingungen im Überblick",
+  "summary": {
+    "returns": {
+      "title": "Rücksendungen",
+      "description": "Berechtigte Lagerartikel können unbenutzt innerhalb von 30 Tagen nach Lieferung zurückgegeben werden."
+    },
+    "warranty": {
+      "title": "Garantie",
+      "description": "Für berechtigte Laufräder und Felgen gilt ab dem Kauf eine Standardgarantie von 5 Jahren."
+    },
+    "crashReplacement": {
+      "title": "Unfallersatz",
+      "description": "Bei Unfallschäden kann innerhalb von 3 Jahren ein Ersatz mit 10 % Rabatt möglich sein."
+    },
+    "delivery": {
+      "title": "Lieferprobleme",
+      "description": "Bewahren Sie bei Transportschäden die Verpackung auf und kontaktieren Sie uns innerhalb von 7 Tagen."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Rücksendungen, Erstattungen und Stornierungen",
+      "stockedTitle": "Lagerartikel",
+      "stocked": {
+        "0": "Beantragen Sie die Rücksendung innerhalb von 30 Tagen nach Lieferung.",
+        "1": "Artikel müssen unbenutzt und unbeschädigt sein und mit Originalverpackung und Zubehör zurückgesendet werden.",
+        "2": "Die Rücksendekosten trägt der Kunde, außer bei defekten oder falsch gelieferten Artikeln.",
+        "3": "Ursprüngliche Versandkosten, Zölle und Steuern werden nur erstattet, wenn geltendes Recht dies verlangt."
+      },
+      "customTitle": "Auf Bestellung gefertigte und individuell konfigurierte Artikel",
+      "custom": {
+        "0": "Beantragen Sie die Stornierung, bevor die Produktion oder der Materialzuschnitt beginnt.",
+        "1": "Sobald die Produktion oder der Materialzuschnitt begonnen hat, ist eine direkte Stornierung möglicherweise nicht mehr möglich.",
+        "2": "Wird eine Stornierung nach Produktionsbeginn genehmigt, können 15–20 % Bearbeitungsgebühr für bereits eingesetztes Material und geleistete Arbeit abgezogen werden."
+      },
+      "refundIntro": "Nach Eingang und Prüfung einer genehmigten Rücksendung erfolgt die Erstattung innerhalb von 5–10 Werktagen über die ursprüngliche Zahlungsmethode. Unsere ",
+      "refundLink": "Erstattungs- und Stornierungsbedingungen",
+      "refundSuffix": " enthalten die aktuellen Stornierungsfristen und den Ablauf der Rücksendung."
+    },
+    "warranty": {
+      "title": "2. Garantieumfang",
+      "bullets": {
+        "0": "Diese Garantie gilt für Laufräder und Felgen, die in den Produktinformationen als berechtigt ausgewiesen sind.",
+        "1": "Die Standardgarantie gilt 5 Jahre ab dem ursprünglichen Kaufdatum.",
+        "2": "Wenn beim Produkt angeboten, ist eine Erweiterung auf eine lebenslange Garantie für 100 USD pro Felge erhältlich.",
+        "3": "Die Garantie deckt Herstellungsfehler bei Material und Verarbeitung ab.",
+        "4": "Ein genehmigter Austausch setzt die ursprüngliche Garantiefrist nicht zurück.",
+        "5": "Die Garantie gilt für den Erstkäufer und erfordert einen gültigen Kaufnachweis.",
+        "6": "Wenn ein Modell eingestellt wurde, können wir das neueste gleichwertige Modell ohne zusätzliche Produktkosten bereitstellen."
+      },
+      "shipping": "Innerhalb von 30 Tagen nach Erhalt tragen wir bei einem genehmigten Antrag wegen eines Herstellungsfehlers die angemessenen Versandkosten. Danach trägt der Kunde die Versandkosten in der Regel selbst, sofern das geltende Recht oder die genehmigte Lösung nichts anderes vorsieht."
+    },
+    "exclusions": {
+      "title": "3. Ausschlüsse der Standardgarantie",
+      "bullets": {
+        "0": "Unsachgemäße Montage, Installation, Wartung oder Nutzung durch einen nicht autorisierten Techniker.",
+        "1": "Inkompatible Teile, Zubehör oder Reifen sowie nicht genehmigte Änderungen.",
+        "2": "Sturz, Aufprall, Fehlgebrauch, Hitzeschäden oder Nutzung außerhalb der veröffentlichten Richtlinien.",
+        "3": "Probleme mit Speichen, Speichennippeln oder dem Laufradaufbau, wenn unser Team das Laufrad nicht aufgebaut hat.",
+        "4": "Normaler Verschleiß, einschließlich Lager, Aufkleber und anderer Verschleißteile der Oberflächenausstattung."
+      }
+    },
+    "accidental": {
+      "title": "4. Unfallschäden und Unfallersatz",
+      "bullets": {
+        "0": "Unfallschäden etwa durch Sturz, Sprung, Fall, Kollision oder Steinschlag werden getrennt von Herstellungsfehlern behandelt.",
+        "1": "Berechtigte Erstkäufer können innerhalb von 3 Jahren nach dem Kauf Unfallersatz beantragen.",
+        "2": "Bei Genehmigung wird ein Ersatzprodukt mit 10 % Rabatt angeboten.",
+        "3": "Versandkosten, Zölle, Steuern und damit verbundene Kosten trägt in der Regel der Kunde."
+      }
+    },
+    "delivery": {
+      "title": "5. Beschädigte, unvollständige oder verlorene Lieferungen",
+      "bullets": {
+        "0": "Prüfen Sie das Paket vor der Unterschrift. Fotografieren Sie sichtbare Schäden und vermerken Sie sie möglichst auf dem Zustellbeleg.",
+        "1": "Bewahren Sie den Versandkarton, die Etiketten, den Frachtbrief und das gesamte Verpackungsmaterial auf.",
+        "2": "Kontaktieren Sie uns bei verdeckten Transportschäden innerhalb von 7 Tagen nach Erhalt.",
+        "3": "Bei einer verlorenen Sendung kontaktieren Sie uns bitte so schnell wie möglich, damit wir die Abwicklung mit dem Frachtführer oder der Versicherung koordinieren können."
+      }
+    },
+    "claims": {
+      "title": "6. So stellen Sie einen Antrag",
+      "prepare": "Halten Sie Ihre Bestellnummer, den Kaufnachweis, eine genaue Beschreibung sowie Fotos oder ein Video des Problems bereit.",
+      "warrantyPrefix": "Nutzen Sie für einen Garantie- oder Unfallersatzantrag das ",
+      "warrantyLink": "Garantie- und Reklamationszentrum",
+      "warrantySuffix": ".",
+      "authorization": "Senden Sie kein Produkt zurück, bevor unser Kundenservice Ihnen Rücksendeanweisungen oder eine Genehmigung erteilt hat.",
+      "review": "Wir prüfen die Nachweise und bestätigen das weitere Vorgehen. Dazu können Fehlersuche, Prüfung, Austausch, Reparatur oder eine genehmigte Erstattung gehören.",
+      "contactPrefix": "Bei allgemeinen Fragen zu Rücksendung, Stornierung oder Lieferung nutzen Sie unsere ",
+      "contactLink": "Kontaktseite",
+      "contactEmailJoiner": " oder schreiben Sie an ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Garantie- und Reklamationszentrum öffnen",
+    "refundLink": "Erstattungs- und Stornierungsbedingungen lesen"
+  }
+}

@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build:analyze": "cross-env BUNDLE_ANALYZE=true npm run build",
-    "build": "npm run clean && npm run postinstall && npm run check:apple-pay-domain-verification && npm run check:font-preflight && npm run check:route-manifest && cross-env NODE_OPTIONS=\"--max-old-space-size=8192 --disable-warning=DEP0155\" nuxt build && npm run check:sharp-runtime && npm run generate:critical-css && npm run check:critical-css && tsx scripts/storefront/check-production-artifacts.ts",
+    "build": "npm run clean && npm run postinstall && npm run check:apple-pay-domain-verification && npm run i18n:check && npm run i18n:build -- --check && npm run check:font-preflight && npm run check:route-manifest && cross-env NODE_OPTIONS=\"--max-old-space-size=8192 --disable-warning=DEP0155\" nuxt build && npm run check:sharp-runtime && npm run generate:critical-css && npm run check:critical-css && tsx scripts/storefront/check-production-artifacts.ts",
     "dev": "cross-env NODE_OPTIONS=\"--max-old-space-size=8192 --disable-warning=DEP0155\" NODE_ENV=development NUXT_HTML_CACHE_ENABLED=false tsx scripts/dev-fixed-port.ts",
     "generate": "npm run clean && npm run postinstall && npm run check:route-manifest && cross-env NODE_OPTIONS=\"--max-old-space-size=8192 --disable-warning=DEP0155\" nuxt generate && tsx scripts/storefront/check-production-artifacts.ts",
     "preview": "node scripts/storefront/run-production-server.mjs",
@@ -63,7 +63,7 @@
     "check:route-manifest": "tsx scripts/storefront/check-route-manifest.ts",
     "check:apple-pay-domain-verification": "tsx scripts/check-apple-pay-domain-verification.ts",
     "check:production-artifacts": "npm run check-locales && tsx scripts/storefront/check-production-artifacts.ts && npm run check:critical-css && npm run test:font-policy && npm run test:font-locales && npm run check:font-policy && npm run check:font-performance && npm run check:font-coverage && npm run check:font-preflight && npm run check:security",
-    "check:critical-css": "tsx scripts/storefront/check-critical-css.ts",
+    "check:critical-css": "tsx scripts/storefront/critical-css-font-face-route-filter.test.ts && tsx scripts/storefront/check-critical-css.ts",
     "generate:critical-css": "tsx scripts/storefront/generate-critical-css.ts",
     "check:sharp-runtime": "tsx scripts/storefront/ensure-sharp-runtime.ts",
     "smoke:html-cache": "tsx scripts/storefront/smoke-html-cache-preview.ts",

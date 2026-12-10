@@ -1,0 +1,71 @@
+{
+  "title": "Dækguider",
+  "intro": "Referencetabeller for almindelige dæk- og fælgestørrelser.",
+  "feedbackTitle": "Del din feedback om denne dækguide",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Skema over Schwalbe-dæks omkreds og opsætning af cykelcomputer",
+      "description": "Find den omtrentlige omkreds af et Schwalbe-hjul i mm efter ETRTO- eller tommestørrelse til Garmin, Wahoo og andre cykelcomputere. Mål hjulets rulleomkreds under belastning for præcis kalibrering.",
+      "imageAlt": "Referencetabel over omkredsen på Schwalbe-cykeldæk med tomme- og ETRTO-størrelser samt omtrentlige omkredse i millimeter."
+    },
+    "tireSizeMarkings": {
+      "title": "Konvertering af cykeldækstørrelser: ETRTO, tommer og franske mål",
+      "description": "Læs cykeldækkenes størrelsesbetegnelser, og sammenlign ETRTO/ISO, tommer og franske mål, herunder 700C, 650B og 29 tommer. Kontrollér fælgens BSD, før du vælger et dæk til fælgen.",
+      "imageAlt": "Størrelsestabel for cykeldæk, der sammenligner ETRTO/ISO-, tomme- og franske betegnelser."
+    },
+    "tubeless": {
+      "title": "Montering af slangeløse cykeldæk: fælgbånd, ventiler og tætningsvæske",
+      "description": "Lær det grundlæggende om slangeløse cykeldæk og montering: Klargør fælgen, sæt fælgbånd på, montér ventilen og dækket, tilsæt tætningsvæske, og pump dækket op. Kontrollér, at dæk og fælg passer sammen, før du begynder.",
+      "imageAlt": "Diagram over montering af et slangeløst cykeldæk og dækkets placering på fælgen."
+    },
+    "tirePressure": {
+      "title": "Guide til cykeldæktryk: ryttervægt, dækbredde og underlag",
+      "description": "Se, hvordan ryttervægt, dækbredde, underlag og fælgdesign påvirker cyklens dæktryk. Gennemgå demonstrationer af tryk og kontaktflade, og følg grænserne for det konkrete dæk og den konkrete fælg fra producenten."
+    },
+    "innerTubeCalculator": {
+      "title": "Beregner til ventillængde og ventilforlænger til cykelslanger",
+      "description": "Beregn længden på slangeventil og ventilforlænger til dybe fælge ud fra fælghøjde, pumpehovedets greb og måleusikkerhed. Sammenlign automatiske forslag med manuelle pasformskontroller."
+    },
+    "innerTube": {
+      "title": "Guide til cykelslangestørrelser og ventilberegner",
+      "description": "Sammenlign Presta-, Schrader- og Dunlop-ventiler, vælg TPU, latex eller butyl, og beregn en passende ventillængde til dybe fælge. Indeholder vejledning til ETRTO-størrelser.",
+      "imageAlt": "Guide til cykelslanger med Presta-, Schrader- og Dunlop-ventiler, slangematerialer samt diagram over fælghøjde og synlig ventillængde.",
+      "openGraphLocale": "da_DK"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Dækstørrelser",
+      "description": "Lær at læse ETRTO-, tomme- og franske størrelsesbetegnelser, før du kontrollerer dækkets pasform på fælgen."
+    },
+    "tireFrameClearance": {
+      "description": "Kontrollér dækkets mål i forhold til frigangen ved stel, forgaffel og bagstag."
+    },
+    "schwalbeCircumference": {
+      "description": "Referenceværdier for omkredsen af Schwalbe-cykeldæk i forskellige størrelser."
+    },
+    "tubeless": {
+      "description": "Én guide til kompatibilitet, opsætning og trinvis montering af slangeløse dæk."
+    },
+    "choose": {
+      "label": "Beregner til dæk- og fælgbredde",
+      "description": "Beregn den bedst egnede dækbredde eller indvendige fælgbredde, og kontrollér de almindelige pasningsområder."
+    },
+    "pressure": {
+      "label": "Dæktryk",
+      "description": "Anbefalede trykområder og vejledning til justering."
+    },
+    "pressureCalculator": {
+      "label": "Dæktryksberegner",
+      "description": "Se, hvordan tryk, belastning, hastighed og hældning ændrer kraften og det anslåede kontaktareal."
+    },
+    "innerTube": {
+      "label": "Sådan vælger du en cykelslange",
+      "description": "Vejledning til slangestørrelser, ventiltyper og valg af cykelslange."
+    },
+    "schwalbe": {
+      "label": "Schwalbe-dækfinder",
+      "description": "Søg i det kildebaserede Schwalbe-dækkatalog efter model og størrelse."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Guias de pneus",
+  "intro": "Tabelas de referência para medidas comuns de pneus e jantes.",
+  "feedbackTitle": "Partilhe a sua opinião sobre este guia de pneus",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Tabela da circunferência dos pneus Schwalbe e configuração do ciclocomputador",
+      "description": "Consulte a circunferência aproximada de uma roda Schwalbe em mm, por medida ETRTO ou em polegadas, para Garmin, Wahoo e outros ciclocomputadores. Para uma calibração precisa, meça a distância percorrida numa volta completa da roda sob carga.",
+      "imageAlt": "Tabela de referência da circunferência dos pneus de bicicleta Schwalbe, com medidas em polegadas e ETRTO e valores aproximados em milímetros."
+    },
+    "tireSizeMarkings": {
+      "title": "Conversão de medidas de pneus de bicicleta: ETRTO, polegadas e medida francesa",
+      "description": "Aprenda a ler as medidas dos pneus de bicicleta e compare ETRTO/ISO, polegadas e medidas francesas, incluindo 700C, 650B e 29 polegadas. Verifique o diâmetro do assento do talão (BSD) antes de escolher um pneu para a jante.",
+      "imageAlt": "Tabela de medidas de pneus de bicicleta que compara as marcações ETRTO/ISO, em polegadas e francesas."
+    },
+    "tubeless": {
+      "title": "Montagem de pneus tubeless para bicicleta: fita, válvulas e líquido selante",
+      "description": "Conheça os princípios dos pneus tubeless e a sua montagem: prepare a jante, aplique a fita, instale a válvula e o pneu, adicione líquido selante e encha. Antes de começar, confirme a compatibilidade entre o pneu e a jante.",
+      "imageAlt": "Diagrama da montagem de um pneu tubeless de bicicleta e do assentamento do talão na jante."
+    },
+    "tirePressure": {
+      "title": "Guia de pressão dos pneus de bicicleta: peso do ciclista, largura e terreno",
+      "description": "Compreenda como o peso do ciclista, a largura do pneu, o terreno e o design da jante influenciam a pressão. Consulte as demonstrações de pressão e área de contacto e respeite os limites do fabricante do pneu e da jante em causa."
+    },
+    "innerTubeCalculator": {
+      "title": "Calculadora do comprimento da válvula e do prolongador de câmara de ar",
+      "description": "Calcule o comprimento da válvula e do prolongador para jantes de perfil alto, considerando a profundidade da jante, a fixação da cabeça da bomba e a incerteza da medição. Compare as recomendações automáticas com verificações manuais de compatibilidade."
+    },
+    "innerTube": {
+      "title": "Guia de medidas de câmaras de ar e calculadora de válvulas para bicicleta",
+      "description": "Compare válvulas Presta, Schrader e Dunlop, escolha TPU, látex ou butilo e estime o comprimento adequado da válvula para jantes de perfil alto. Inclui orientação sobre medidas ETRTO.",
+      "imageAlt": "Guia de câmaras de ar para bicicleta com válvulas Presta, Schrader e Dunlop, materiais de câmara e um diagrama da profundidade da jante e do comprimento exposto da válvula.",
+      "openGraphLocale": "pt_PT"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Marcação das medidas dos pneus",
+      "description": "Aprenda a ler as medidas ETRTO, em polegadas e francesas antes de verificar o encaixe na jante."
+    },
+    "tireFrameClearance": {
+      "description": "Compare as dimensões do pneu com o espaço disponível no quadro, na forqueta e nas escoras."
+    },
+    "schwalbeCircumference": {
+      "description": "Valores de referência da circunferência para as várias medidas de pneus de bicicleta Schwalbe."
+    },
+    "tubeless": {
+      "description": "Um guia com compatibilidade tubeless, preparação e instruções de montagem passo a passo."
+    },
+    "choose": {
+      "label": "Calculadora da largura do pneu e da jante",
+      "description": "Calcule a largura adequada do pneu ou a largura interna da jante e verifique os intervalos de compatibilidade habituais."
+    },
+    "pressure": {
+      "label": "Pressão dos pneus",
+      "description": "Intervalos de pressão recomendados e indicações para os ajustar."
+    },
+    "pressureCalculator": {
+      "label": "Calculadora da pressão dos pneus",
+      "description": "Veja como a pressão, a carga, a velocidade e a inclinação alteram a força e a área de contacto estimada."
+    },
+    "innerTube": {
+      "label": "Como escolher uma câmara de ar",
+      "description": "Orientação sobre medidas de câmaras de ar, tipos de válvula e escolha."
+    },
+    "schwalbe": {
+      "label": "Seletor de pneus Schwalbe",
+      "description": "Pesquise no catálogo de pneus Schwalbe com fontes por modelo e medida."
+    }
+  }
+}

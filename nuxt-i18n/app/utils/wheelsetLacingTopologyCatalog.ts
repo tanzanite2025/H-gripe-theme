@@ -79,10 +79,11 @@ export const normalizeWheelsetLacingTopologyCatalogResponse = (
     const spokeHeadStyle = requireSpokeHeadStyle(value.spoke_head_style, topologyId)
     const sideACount = requireArrayLength(value.hub_holes_a, `${topologyId}.hub_holes_a`)
     const sideBCount = requireArrayLength(value.hub_holes_b, `${topologyId}.hub_holes_b`)
+    const straightPullUsesPairedHoles = spokeHeadStyle === 'straight_pull' && cross !== 0
     const expectedSideCounts = distribution === 'symmetric_1to1'
       ? {
-        sideA: holeCount / (spokeHeadStyle === 'straight_pull' ? 4 : 2),
-        sideB: holeCount / (spokeHeadStyle === 'straight_pull' ? 4 : 2),
+        sideA: holeCount / (straightPullUsesPairedHoles ? 4 : 2),
+        sideB: holeCount / (straightPullUsesPairedHoles ? 4 : 2),
       }
       : distribution === 'uniform_2to1'
         ? {
@@ -93,7 +94,6 @@ export const normalizeWheelsetLacingTopologyCatalogResponse = (
           sideA: holeCount / 3,
           sideB: holeCount / 3,
         }
-
     if (!Number.isInteger(expectedSideCounts.sideA)
       || !Number.isInteger(expectedSideCounts.sideB)
       || sideACount !== expectedSideCounts.sideA

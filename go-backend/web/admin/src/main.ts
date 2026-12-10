@@ -5,12 +5,14 @@ import 'vue-sonner/style.css'
 
 import App from './App.vue'
 import router from './router'
+import { installMobileModalPageScrollLock } from './lib/installMobileModalPageScrollLock'
 
 const app = createApp(App)
 const pinia = createPinia()
 
 app.use(pinia)
 app.use(router)
+installMobileModalPageScrollLock()
 
 async function mountAdminApplicationAfterBuiltInFontLoads(): Promise<void> {
   try {

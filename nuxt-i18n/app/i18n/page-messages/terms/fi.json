@@ -1,0 +1,66 @@
+{
+  "title": "Käyttöehdot",
+  "pageIntro": "Lue nämä ehdot yhdessä hyvitys- ja peruutusehtojen sekä takuu- ja oston jälkeisen tuen ehtojen kanssa ennen verkkosivuston käyttöä tai ostoksen tekemistä.",
+  "sections": {
+    "agreement": {
+      "title": "1. Ehtojen hyväksyminen",
+      "body": "Käyttämällä tätä verkkosivustoa tai siirtymällä sille hyväksyt nämä käyttöehdot sekä kaikki sovellettavat lait ja määräykset. Jos et hyväksy niitä, älä käytä sivustoa."
+    },
+    "license": {
+      "title": "2. Käyttöoikeus",
+      "body": "Saat katsella tämän verkkosivuston aineistoa tilapäisesti henkilökohtaiseen, ei-kaupalliseen käyttöön. Tämä käyttöoikeus ei salli aineiston muokkaamista tai kopioimista eikä sen takaisinmallinnusta.",
+      "restrictions": {
+        "0": "Aineiston käyttäminen kaupallisiin tarkoituksiin",
+        "1": "Tekijänoikeus- tai omistusoikeusmerkintöjen poistaminen",
+        "2": "Aineiston siirtäminen toiselle henkilölle"
+      }
+    },
+    "products": {
+      "title": "3. Tuotteet ja hinnat",
+      "body": "Tuotteita on saatavilla varastotilanteen mukaan, ja hinnat voivat muuttua. Voimme korjata virheitä sekä hylätä tai peruuttaa tilauksia, joiden hinnoissa tai kuvauksissa on virheitä."
+    },
+    "orders": {
+      "title": "4. Tilaukset ja maksaminen",
+      "body": "Tilaukset on maksettava kokonaan ennen niiden käsittelyä. Hyväksymme tärkeimmät kassalla näkyvät maksutavat. Kaikki tilaukset edellyttävät hyväksyntää ja tuotteiden saatavuutta. Tilaustuotteita voi ostaa, vaikka valmiita tuotteita ei olisi varastossa, sillä valmistus alkaa maksun vahvistamisen jälkeen."
+    },
+    "shipping": {
+      "title": "5. Toimitus ja luovutus",
+      "body": "Toimitusaika vaihtelee sijainnin ja toimitustavan mukaan. Tilaustuotteiden valmistusaika lisätään toimitusaikaan, ja arvioitu toimitusajankohta vahvistetaan tilauksen yhteydessä. Toimitusarviot eivät ole takuita. Vähintään 750 USD:n tilaukset edellyttävät henkilökohtaista allekirjoitusta vastaanotettaessa. Menettämisen riski siirtyy, kun paketti luovutetaan kuljetusyhtiölle."
+    },
+    "returns": {
+      "title": "6. Palautukset ja hyvitykset",
+      "prefix": "Palautuksiin, peruutuksiin, hyvityksiin, vahingoittuneisiin tai kadonneisiin toimituksiin ja vaihtoon sovelletaan voimassa olevia ",
+      "link": "hyvitys- ja peruutusehtoja",
+      "suffix": ". Myös tuotesivulla tai kassalla ilmoitetut tuotekohtaiset ehdot voivat olla voimassa. Tutustu ehtoihin ennen tilaamista. Niissä määritetään kelpoisuusehdot, määräajat, maksut, vastuu toimituskuluista ja hyvitysten käsittelyaika."
+    },
+    "warranty": {
+      "title": "7. Takuu",
+      "prefix": "Takuun piiriin kuuluvien tuotteiden takuun laajuus kuvataan voimassa olevissa ",
+      "link": "takuu- ja oston jälkeisen tuen ehdoissa",
+      "suffix": ". Takuun laajuus vaihtelee tuotteittain. Takuu ei kata väärinkäyttöä, luvattomia muutoksia, onnettomuuksia tai normaalia kulumista, ellei sovellettavissa ehdoissa toisin määrätä."
+    },
+    "liability": {
+      "title": "8. Vastuunrajoitus",
+      "body": "Sovellettavan lain sallimassa laajimmassa määrin emme vastaa verkkosivuston tai tuotteiden käytöstä aiheutuvista välillisistä tai seurannaisvahingoista. Mikään näissä ehdoissa ei rajoita oikeuksia tai oikeussuojakeinoja, joita ei lain mukaan voi sulkea pois. Kun vastuun rajoittaminen on lain mukaan sallittua, kokonaisvastuumme rajoittuu kyseisestä tuotteesta maksettuun määrään."
+    },
+    "intellectualProperty": {
+      "title": "9. Immateriaalioikeudet",
+      "body": "Sivuston sisältö kuuluu meille tai toimittajillemme, ja sitä suojaavat tekijänoikeus- ja tavaramerkkilait."
+    },
+    "governingLaw": {
+      "title": "10. Sovellettava laki",
+      "body": "Näihin ehtoihin sovelletaan sovellettavaa lakia lainvalintasäännöistä riippumatta. Riidat ratkaistaan toimivaltaisissa tuomioistuimissa."
+    },
+    "changes": {
+      "title": "11. Ehtojen muutokset",
+      "body": "Voimme muuttaa näitä ehtoja milloin tahansa. Jos jatkat sivuston käyttöä muutoksen jälkeen, hyväksyt päivitetyt ehdot."
+    },
+    "contact": {
+      "title": "12. Yhteystiedot",
+      "prefix": "Jos sinulla on kysyttävää näistä ehdoista, ota yhteyttä tukitiimiimme ",
+      "link": "yhteyssivun kautta",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Päivitetty viimeksi: 4. syyskuuta 2026"
+}

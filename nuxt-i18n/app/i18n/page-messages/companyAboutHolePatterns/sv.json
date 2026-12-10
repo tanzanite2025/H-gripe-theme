@@ -1,0 +1,169 @@
+{
+  "title": "Anpassade hålmönster för fälg i kolfiber och borrvinklar",
+  "alignmentEyebrow": "Fyrvinklar anpassad borrning · Rak linjeuppriktning",
+  "intro": "Vi modellerar normalt navritning, fälgdimensioner och ekermönster för att anpassa hålpositioner och vinklar som följer ekerriktningarna.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Tillverkningsprocess",
+    "alignmentBenefits": "Lastinriktning och hållbarhet",
+    "customization": "Anpassad borrning"
+  },
+  "openVideo": "Spela video för automatiserad borrning med vinklad fälg",
+  "videoCaption": "Automatiserad vinkelborrning · Se bearbetningsprocessen",
+  "lacingPhotoWall": {
+    "title": "Borrad fälg och ekermönstersfoton",
+    "paginationLabel": "Välj en bildgrupp för ekermönster",
+    "showPage": "Visa fotogrupp {page} av {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL / WR",
+      "label": "Vänster/höger förskjutna hål och axiella vinklar",
+      "description": "Vi stödjer vänster/höger förskjutna fälghål, som matchar varje axiell borrvinkel till hålpositionen och motsvarande navflänsförskjutning."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Antal hål · Snörning",
+      "label": "Längsgående vinklar för ekermönsteren",
+      "description": "Ställ in de två längsgående borrvinklarna för att matcha fläns PCD, hålantal och ekermönstersmönstret."
+    },
+    "alignmentPrinciple": {
+      "title": "Designad för att undvika forcerade böjar",
+      "description": "Matcha två axiella och två längsgående vinklar för att minska forcerad böjning vid nippelutgången och föra spänningsöverföringen närmare koaxial inriktning.",
+      "manufacturingLimit": "Att undvika forcerade böjar är ett designmål, inte en garanti för exakt koaxial inriktning i det färdiga hjulet."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Välj ett ekermönstersmönster för att se borrriktningar",
+    "introduction": "Läs antalet ekermönsterar och korsningar på en fläns och jämför sedan de lokala detaljerna för att förstå borranvisningarna.",
+    "additionalSupportedPatterns": "Dessa tre vanliga ekermönstersmönster är exempel. Vi stöder även 2:1, G3 och andra layouter. Använd knappen \"{simulatorButtonLabel}\" för att utforska fler mönster.",
+    "openSimulator": "Öppna eker ekermönster topologi simulator",
+    "openInteractivePreview": "Se interaktiv ekermönsterstopologi",
+    "previewDialogTitle": "Utforska ekerekermönstersmönster",
+    "previewLoading": "Laddar ekermönstersmönster som stöds...",
+    "previewDialogDescription": "Välj en stödd hållayout och korsningsmönster för att se motsvarande ekerkarta.",
+    "closePreviewDialog": "Förhandsvisning av nära ekermönster",
+    "previewDiagramLimit": "Hjulvyn visar endast ekermönsterstopologi. Visningskoordinaterna är illustrativa och representerar inte borrvinklar eller faktiska navdimensioner.",
+    "selectionLabel": "Välj ett ekermönstersmönster för de statiska borrillustrationerna",
+    "wheelViewLabel": "32-håls hjul · 16 ekrar på en fläns",
+    "spokeDirectionLegend": "Lokala detaljer · Solid: ekerriktning",
+    "drillingAxisLegend": "Lokala detaljer · Streckad: matchad hålaxel",
+    "longitudinalViewTitle": "Längsvinklar · Lokal håldetalj",
+    "longitudinalViewDescription": "Grönt och blått visar ett säte från varje fläns, där varje hålaxel följer sin eker genom fälgväggen.",
+    "axialViewTitle": "Vänster/höger förskjutna hål · Axiella vinklar",
+    "axialViewDescription": "Vi stödjer vänster/höger offset fälghål (L/R) med axiella vinklar anpassade till flänsarna. WL / WR mäter varje fläns avstånd från navets mittplan.",
+    "axialImageAlt": "Axiell projektion av vänster/höger förskjutna fälghål. L och R identifierar hål på vardera sidan av fälgens mittlinje, med varje hålaxel pekar mot dess navfläns. WL och WR visar flänsförskjutningarna.",
+    "drawingLimit": "Dessa illustrationer visar endast riktningsförhållanden. Faktiska hålvinklar kräver ritning och dimensionsmodellering. Topologisimulatorn visar ekermönster; den matar inte ut bearbetningsvinklar.",
+    "examples": {
+      "radial": {
+        "label": "Radiellt ekermönster",
+        "crossingGuide": "Den gröna referensekern löper radiellt till fälgen utan att korsa en annan eker på samma fläns.",
+        "description": "I det främre utsprånget löper ekrarna radiellt mellan fläns och fälg. Längsgående hålaxlar följer dem, medan axiell inriktning fortfarande beror på båda flänspositionerna.",
+        "wheelImageAlt": "En flänsvy av ett 32-håls radiellt snört hjul, som visar alla 16 ekrarna på den flänsen. Den gröna referensekern har inga korsningar med samma fläns.",
+        "longitudinalImageAlt": "Separera lokala detaljer av två radiellt snörande säten, med längsgående hålaxlar efter radiella ekrar genom fälgväggen."
+      },
+      "twoCross": {
+        "label": "2-kors ekermönster",
+        "crossingGuide": "Följ den gröna referensekren från nav till fälg: 1 och 2 markerar korsningar med ekrar på samma fläns.",
+        "description": "Tvåkors betyder att varje eker korsar två andra ekrar fästa vid samma fläns. Dess närmande till fälgen lutar bort från den lokala radien, så den längsgående hålaxeln måste följa ekern.",
+        "wheelImageAlt": "En flänsvy av ett 32-håls tvåkorshjul, som visar alla 16 ekrar på den flänsen. Korsningar 1 och 2 är markerade längs den gröna referensekern från nav till fälg.",
+        "longitudinalImageAlt": "Separera lokala detaljer för två två-korssäten, där varje hålaxel följer dess ekers lutning genom fälgväggen."
+      },
+      "threeCross": {
+        "label": "3-kors ekermönster",
+        "crossingGuide": "Följ den gröna referensekren från nav till fälg: 1, 2 och 3 markerar korsningar med ekrar på samma fläns.",
+        "description": "Trekors betyder att varje eker korsar tre andra ekrar som är fästa på samma fläns. Dess inställning till fälgen skiljer sig från tvåkorsekermönster, så de längsgående borrvinklarna måste matchas igen.",
+        "wheelImageAlt": "En flänsvy av ett 32-håls trekorshjul, som visar alla 16 ekrar på den flänsen. Korsningar 1, 2 och 3 är markerade längs den gröna referensekern från nav till fälg.",
+        "longitudinalImageAlt": "Separata lokala detaljer för två säten med tre kors, med längsgående hålaxlar anpassade till ekerns inflygningsriktningar."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Från ritningsbaserad simulering till bearbetning",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simulera geometri från navritningen",
+        "description": "Vi använder normalt ritningsmått för WL/WR, vänster/höger fläns PCD och ekerutgångar, tillsammans med fälg ERD, hålpositioner och ekermönster, för att modellera ekerriktningar i rymden."
+      },
+      "matchedDrillingAngles": {
+        "title": "Matcha fyra borrvinklar",
+        "description": "Konvertera de modellerade ekerriktningarna till hålpositioner och axlar. Ritningsrevision, hållayout och bearbetningsplan bekräftas direkt."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Redogör för tillverknings- och monteringstoleranser",
+        "description": "Ritningsmått har toleranser, och faktiska nav, fälgformning, borrning och montering varierar också. Nominella mått i simuleringen kan inte behandlas som identiska med den färdiga passningen."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Gränser för den gjutna kolfälgens insida",
+      "description": "De interna ekernippelsätena på en stängd kolfälg bildas under gjutning. Inre CNC-bearbetning med full omkrets kan inte uppfylla dessa säten. Lokal ytvariation kan påverka hur varje ekernippel kommer i kontakt med sitt säte. Anpassad borrning kan nära överensstämma med navritningen, men den kan inte ta bort fälgformningsvariationer eller hjulmonteringsavvikelser."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Minska utmattningsrisker vid tre belastningskritiska punkter",
+    "misalignmentExplanation": "I ett cykelhjul kopplar ekrarna navet till fälgen. En ekernippel är det gängade beslaget vid fälgen. Ekermönstret är arrangemanget av ekrar runt navet. När fasta borrvinklar inte matchar det faktiska navet och ekermönstret, kan spänningen luta ekernippeln och böja ekern vid dess gängade övergång. Detta kan bidra till att ekernipplarnas säte spricker och ekerutmattning.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Mindre forcerad böjning och extra böjmoment",
+        "title": "Minskad risk för fel på gängroten av ekern",
+        "description": "Minska ytterligare böjspänningar vid ekergängövergången, minska risken för lokal utmattning och brott vid upprepade belastningar."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Bättre sittplatser och spänningsöverföring",
+        "title": "Mindre sidobelastning och skador på nippeln",
+        "description": "Låt nippeln följa ekerns belastningsriktning mer fritt, vilket minskar lutningen, ensidig belastning och lokal deformation."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Mindre sidobelastning och stresskoncentration",
+        "title": "Risk för sprickbildning i nedre kolfälgar i nippelsäte",
+        "description": "Minska nippeltrycket i sidled mot hålväggen och säteskanten, vilket begränsar lokala spänningskoncentrationer och utmattningsskador."
+      }
+    },
+    "assemblyContext": "Vinkelmatchning fungerar tillsammans med lämpliga nipplar, brickor där konstruktionen specificerar och korrekt hjulbyggande spänning."
+  },
+  "sections": {
+    "support": {
+      "title": "Antal hål och anpassningsomfång",
+      "items": {
+        "customCounts": {
+          "label": "Anpassade hål räknas",
+          "description": "Finns i konfigurationer med 16, 20, 24, 28, 32 och 36 hål."
+        },
+        "holeLayout": {
+          "label": "Hållayouter och vänster/höger offset",
+          "description": "Vänster/höger offset hål, standard och specialarrangemang stöds. Hålförskjutningar och axiella vinklar bekräftas av ritningarna och hjuldesignen."
+        },
+        "oemOdm": {
+          "label": "OEM / ODM",
+          "description": "Anpassad kompatibilitet med nav och ekermönster."
+        }
+      }
+    },
+    "customization": {
+      "title": "Detaljer som behövs för anpassad borrning",
+      "intro": "Förbered dessa detaljer så att vi kan bekräfta borrplanen direkt:",
+      "items": {
+        "hubDrawingAndRevision": "Navritning och revision, inklusive WL/WR, fläns-PCD och ekerutgångar",
+        "rimDimensionsAndHoleCount": "Fälgmodell, ERD, hålantal och förskjutningskrav för vänster/höger hål",
+        "lacingAndNippleAssembly": "Avsedd ekermönster, nipplar och brickarrangemang"
+      }
+    },
+    "commitment": {
+      "title": "Automatiserad bearbetning och konsistens",
+      "body": "Vårt egenutvecklade automatiserade maskineri kontrollerar konsistensen i hålplacering och axelriktning, vilket möjliggör repeterbar produktion av anpassade borrmönster."
+    }
+  },
+  "closeVideo": "Stäng video",
+  "seo": {
+    "title": "Anpassad kolfälgborrning: navritningar och ekermönstersvinklar",
+    "description": "Anpassad kolfälgborrning anpassad till navritningar och ekermönster. Stöder vänster/höger offset hål, två-kors, tre-kors, 2:1 och G3 layouter, med riktiga hjulfoton.",
+    "imageAlt": "Automatiserad utrustning som borrar ett ekerhål i kolfälg i en specificerad vinkel",
+    "breadcrumbHome": "Hem",
+    "videoName": "Automatisk vinklad ekerhålsborrning för kolfälgar",
+    "videoDescription": "Fabriksfilmer av automatiserad utrustning som borrar ett ekerhål i kolfälgar längs en angiven riktning. Hålpositioner och vinklar bekräftas av navritningar, fälgmått och ekerekermönster."
+  },
+  "consultation": {
+    "title": "Bekräfta borrningen för ditt nav och ekermönster",
+    "description": "Förbered din navritning, fälgmodell, hålantal och avsedd ekermönster. Kontakta oss för att granska matchande geometri och bearbetningskrav.",
+    "provideDrawings": "Rådgör med dina ritningar",
+    "contactSupport": "Kontakta supporten"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "title": "Parceiros globais",
+  "seo": {
+    "title": "Parceiros globais e rede de fabrico OEM/ODM",
+    "factoryTitle": "Fábrica de rodas de bicicleta {brandName}",
+    "description": "Conheça a nossa rede global de parcerias no fabrico de bicicletas. A partir da nossa sede em Xiamen, fornecemos a {brandPartnersMinimumCount}+ marcas em mais de {countriesAndRegionsMinimumCount}+ países aros de carbono OEM/ODM, montagem de rodas de precisão e soluções de cubos silenciosos."
+  },
+  "hero": {
+    "tagline": "Componentes para rodas e parcerias para marcas, distribuidores, montadores de rodas e equipas de competição"
+  },
+  "partnershipChannels": {
+    "title": "Escolha o seu canal de parceria",
+    "description": "Três formas de colaborar, adaptadas à sua atividade ou ao seu projeto de ciclismo.",
+    "conditionsNote": "As condições da parceria são discutidas para cada projeto. As quantidades mínimas OEM/ODM, os custos das amostras e os restantes custos do projeto são confirmados no orçamento.",
+    "contactEyebrow": "O seu pedido de parceria",
+    "contactPanelTitle": "Fale connosco sobre as suas necessidades de parceria",
+    "contactPanelDescription": "Apresente o seu projeto por e-mail ou através do chat do apoio ao cliente e converse sobre as condições de parceria aplicáveis.",
+    "oemOdmDetails": "Capacidades e processo OEM/ODM",
+    "oemOdm": {
+      "audience": "Para marcas de bicicletas e equipas de produto",
+      "description": "Desenvolva aros de marca própria e conjuntos de rodas personalizados de acordo com os requisitos do seu produto.",
+      "features": {
+        "tooling": "Desenvolvimento de moldes dedicados e conceção de produtos",
+        "privateLabelAndWheelsets": "Aros de carbono de marca própria e conjuntos de rodas personalizados em grandes quantidades",
+        "drawingsAndSampleTesting": "Desenhos técnicos e testes de amostras"
+      },
+      "cta": "Discuta as quantidades mínimas e os prazos de entrega OEM",
+      "contactDescription": "Indique-nos o produto, os requisitos de personalização e a quantidade prevista para discutirmos os mínimos OEM/ODM, os testes de amostras e os prazos de entrega.",
+      "emailSubject": "Pedido OEM/ODM: quantidades mínimas e prazos de entrega"
+    },
+    "dealerBuilder": {
+      "audience": "Para lojas de bicicletas e montadores de rodas independentes",
+      "description": "Obtenha componentes para a sua loja ou atividade de montagem de rodas através do nosso canal grossista.",
+      "features": {
+        "mixedOrders": "Pequenas encomendas mistas de vários produtos",
+        "technicalSupport": "Apoio dedicado à seleção de produtos e à montagem de rodas",
+        "wholesalePricing": "Preços grossistas para distribuidores e montadores"
+      },
+      "cta": "Discuta o canal grossista para lojas e montadores",
+      "contactDescription": "Apresente a sua loja ou atividade de montagem de rodas, as necessidades de compra e o mercado para discutirmos a colaboração grossista, as encomendas mistas e o apoio técnico.",
+      "emailSubject": "Pedido grossista de distribuidor / montador"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Para clubes e ciclistas profissionais e amadores",
+      "description": "Converse sobre patrocínios e validação de equipamento através de treinos, voltas e competições.",
+      "features": {
+        "clubsAndRiders": "Colaboração com clubes e ciclistas locais e internacionais",
+        "sponsorship": "Propostas de patrocínio e apoio de equipamento",
+        "equipmentValidation": "Validação de equipamento e comentários de treinos e competições"
+      },
+      "cta": "Proponha uma parceria com uma equipa ou embaixador",
+      "contactDescription": "Apresente o seu clube ou percurso como ciclista, as atividades previstas e as necessidades de equipamento para discutirmos o apoio de patrocínio e a validação do equipamento.",
+      "emailSubject": "Proposta de parceria com equipa de competição / embaixador"
+    }
+  },
+  "stats": {
+    "asOf": "À data de",
+    "countries": {
+      "label": "Países / regiões",
+      "description": "Países e regiões que servimos."
+    },
+    "brandPartners": {
+      "label": "Marcas parceiras",
+      "description": "Marcas com as quais colaborámos em projetos OEM/ODM."
+    },
+    "productsDelivered": {
+      "label": "Produtos entregues",
+      "description": "Envios acumulados de componentes para rodas."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Certificações e normas",
+    "description": "Aprovações para competição, testes segundo normas e apoio à conformidade de exportação dos produtos aplicáveis.",
+    "uci": {
+      "title": "Aprovação UCI para competição",
+      "description": "Os modelos de rodas aprovados cumprem os requisitos da Union Cycliste Internationale para utilização nas provas elegíveis."
+    },
+    "iso": {
+      "title": "Normas de segurança e dimensões",
+      "description": "Os produtos cumprem os ensaios de segurança para bicicletas ISO 4210 e os requisitos dimensionais ISO 5775 para pneus e aros."
+    },
+    "sgs": {
+      "title": "Ensaio de fadiga em tambor de 100 000 ciclos",
+      "description": "Os conjuntos de rodas passaram o ensaio dinâmico de fadiga em tambor da SGS, com mais de 100 000 ciclos, para avaliar a durabilidade sob cargas repetidas."
+    },
+    "exportCompliance": {
+      "title": "Conformidade internacional de exportação",
+      "description": "Os produtos aplicáveis dispõem de certificação TÜV e documentação de conformidade CE para os respetivos mercados de destino."
+    },
+    "scopeNote": "As certificações e os ensaios aplicam-se a modelos de produto específicos. Consulte os certificados e relatórios correspondentes para conhecer o âmbito e os resultados.",
+    "contactCta": "Peça certificados e relatórios de ensaio"
+  },
+  "confidentiality": "Respeitamos os acordos de confidencialidade dos nossos parceiros relativos às respetivas marcas e projetos. Os dados de parceria incluem colaborações públicas e confidenciais. O mapa e o diretório apresentam apenas informação cuja divulgação foi aprovada por ambas as partes.",
+  "whyPartner": {
+    "title": "Como trabalhamos consigo",
+    "trust": {
+      "title": "Comunicação do projeto",
+      "description": "Converse sobre especificações dos produtos, preços e prazos do seu projeto."
+    },
+    "technology": {
+      "title": "Desenvolvimento de produtos",
+      "description": "Analise os requisitos de conceção, amostras e fabrico de aros, cubos e montagem de rodas."
+    },
+    "support": {
+      "title": "Coordenação de entregas",
+      "description": "Coordene a embalagem, o envio e as questões de acompanhamento de cada projeto."
+    }
+  },
+  "map": {
+    "title": "Inicie a sua parceria em Xiamen",
+    "description": "Componentes para rodas e serviços de parceria para marcas, lojas de bicicletas e equipas de ciclismo em todo o mundo.",
+    "directoryTitle": "Parceiros e locais de contacto",
+    "directoryHeading": "Diretório público de parceiros",
+    "contactEyebrow": "Pedidos de parceria",
+    "contactTitle": "Vamos trabalhar no seu próximo projeto",
+    "contactDescription": "Marcas, lojas de bicicletas e equipas de ciclismo podem contactar-nos para conversar sobre produtos e oportunidades de parceria.",
+    "contactCta": "Fale connosco sobre uma parceria",
+    "locationHeading": "Locais de contacto",
+    "xiamenLocation": "Xiamen, China",
+    "contactTeam": "Equipa de contacto",
+    "xiamenContactMarker": "Xiamen · Equipa de contacto",
+    "contactLocationDescription": "A nossa equipa em Xiamen coordena o desenvolvimento de produtos, o aprovisionamento e os pedidos de projeto.",
+    "partnerWebsite": "Visitar o site do parceiro",
+    "svgTitle": "Mapa dos parceiros e da equipa de contacto em Xiamen",
+    "svgDescription": "Um mapa-múndi simples com a equipa de contacto assinalada em Xiamen, na China.",
+    "svgDescriptionWithPartners": "Mapa-múndi com a equipa de contacto de Xiamen e os parceiros que autorizaram a divulgação pública. Selecione um parceiro no mapa ou no diretório.",
+    "partnerTypes": {
+      "oemOdm": "Parceiro de marca OEM/ODM",
+      "dealerBuilder": "Loja de bicicletas / montador de rodas",
+      "teamsAndAmbassadors": "Equipa / embaixador de ciclismo"
+    }
+  }
+}

@@ -24,11 +24,16 @@ type RefundCancellationPolicyResult struct {
 }
 
 type RefundCancellationPolicyService struct {
-	settings *repository.SettingRepository
+	settings                       *repository.SettingRepository
+	storefrontHTMLCacheInvalidator *StorefrontHTMLCacheInvalidator
 }
 
 func NewRefundCancellationPolicyService(settings *repository.SettingRepository) *RefundCancellationPolicyService {
 	return &RefundCancellationPolicyService{settings: settings}
+}
+
+func (s *RefundCancellationPolicyService) SetStorefrontHTMLCacheInvalidator(invalidator *StorefrontHTMLCacheInvalidator) {
+	s.storefrontHTMLCacheInvalidator = invalidator
 }
 
 func (s *RefundCancellationPolicyService) GetPublic(locale string) (RefundCancellationPolicyResult, error) {
@@ -66,6 +71,7 @@ func (s *RefundCancellationPolicyService) Update(locale string, policy refundcan
 	}}); err != nil {
 		return RefundCancellationPolicyResult{}, err
 	}
+	s.storefrontHTMLCacheInvalidator.PurgeAllAsync("refund and cancellation policy updated")
 
 	return RefundCancellationPolicyResult{
 		Policy:          normalized,

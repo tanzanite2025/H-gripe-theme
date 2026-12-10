@@ -2,6 +2,7 @@ import type { ResolvedPageFaqData } from './helpers'
 
 export interface GlobalAllFaqFlatItem {
   id: string
+  sourcePagePath: string
   pageId: string
   pageTitle: string
   question: string
@@ -25,9 +26,17 @@ export function flattenGlobalAllFaqItems(
   const items: GlobalAllFaqFlatItem[] = []
 
   for (const page of pages) {
+    const pageRoutePath = page.routePath?.trim() || ''
+    const hasNavigablePageRoute = pageRoutePath.startsWith('/')
+      && !pageRoutePath.startsWith('//')
+      && !pageRoutePath.includes(':')
+
     for (const item of page.items) {
       items.push({
         id: `${page.pageId}-${item.id}`,
+        sourcePagePath: hasNavigablePageRoute
+          ? pageRoutePath
+          : `/support/faqs?page=${encodeURIComponent(page.pageId)}&faq=${encodeURIComponent(item.id)}`,
         pageId: page.pageId,
         pageTitle: page.title || page.pageId,
         question: item.question,

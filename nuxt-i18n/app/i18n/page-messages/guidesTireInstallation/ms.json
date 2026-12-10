@@ -1,0 +1,64 @@
+{
+  "title": "Panduan Pemasangan Tayar Tanpa Tiub",
+  "intro": "Sistem tanpa tiub bergantung pada kedapan udara antara tayar, rim dan injap, sekali gus menggantikan tiub dalam tradisional. Prosesnya merangkumi tiga peringkat utama: memasang tayar, mengisi cecair pengedap dan mengepam udara.",
+  "actions": {
+    "viewAccessories": "Lihat aksesori yang diperlukan"
+  },
+  "essential": {
+    "title": "Komponen Penting",
+    "images": {
+      "tirePadAlt": "Pita rim tanpa tiub basikal",
+      "tirePadLabel": "Pita rim",
+      "sealantAlt": "Cecair pengedap basikal",
+      "sealantLabel": "Cecair pengedap",
+      "valveAlt": "Injap tanpa tiub basikal",
+      "valveLabel": "Injap tanpa tiub"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Persediaan dan pemasangan pita rim",
+      "items": {
+        "0": "Bersihkan dasar rim dengan teliti.",
+        "1": "Pasang pita tanpa tiub dengan ketat sehingga menutupi lubang jejari.",
+        "2": "Tindihkan pita kira-kira 10 cm pada bahagian lubang injap.",
+        "3": "Tebuk lubang kecil untuk injap dan ketatkan nat dengan tangan sahaja."
+      },
+      "images": {
+        "tapingAlt": "Memasang pita rim",
+        "valveHoleAlt": "Menyediakan lubang injap",
+        "overlapAlt": "Pertindihan pita"
+      }
+    },
+    "install": {
+      "title": "Pasang Tayar",
+      "body": "Pasang tayar seperti tayar clincher biasa. Tolak bead ke saluran tengah rim, atau drop center, supaya pemasangan lebih mudah. Urut tayar untuk memastikan bead duduk sekata.",
+      "proTipTitle": "Petua Pakar",
+      "proTip": "Gunakan air sabun atau cecair pemasangan pada bead untuk membantunya meluncur ke kedudukan.",
+      "images": {
+        "beadAlt": "Memasang bead tayar",
+        "seatingAlt": "Mendudukkan tayar",
+        "valveCheckAlt": "Semak injap"
+      }
+    },
+    "sealant": {
+      "title": "Masukkan cecair pengedap",
+      "items": {
+        "0": "Tanggalkan teras injap.",
+        "1": "Masukkan kira-kira 30-60 ml cecair pengedap jalan melalui injap.",
+        "2": "Pasang semula teras injap."
+      },
+      "images": {
+        "removeCoreAlt": "Menanggalkan teras injap",
+        "injectAlt": "Memasukkan cecair pengedap",
+        "toolAlt": "Alat injap"
+      }
+    },
+    "inflate": {
+      "title": "Pam dan goncang",
+      "inflate": "Pam dengan cepat. Pam yang mempunyai takungan atau pengepam CO2 boleh membantu bead masuk ke kedudukan. Anda sepatutnya mendengar bunyi letupan kecil yang jelas.",
+      "shake": "Goncang roda untuk mengagihkan cecair pengedap secara sekata.",
+      "ready": "Sedia untuk kayuh!"
+    }
+  }
+}

@@ -1,0 +1,129 @@
+{
+  "title": "Fábrica",
+  "intro": {
+    "history": {
+      "title": "Historia y experiencia",
+      "description": "Comenzó en 2013 en Xiamen, China. Nos especializamos en la fabricación de llantas y ruedas para bicicletas de fibra de carbono, innovando e industrializando con éxito el suministro de llantas ligeras de fibra de carbono para la industria de la bicicleta."
+    },
+    "scale": {
+      "title": "Escala y capacidad",
+      "description": "Más de 20 ingenieros experimentados en I+D y más de 250+ trabajadores eficaces. Capacidad mensual de 25,000 llantas. Las pruebas e inspecciones de calidad 100% ayudan a garantizar que todas las llantas cumplan con los estándares UCI/ISO. (R&D)."
+    },
+    "innovation": {
+      "title": "Innovación y tecnología",
+      "description": "Múltiples tecnologías patentadas respaldan la producción. Utilizamos principalmente fibra de carbono Toray, incluida T700 mezclada con T800/T1000, para equilibrar el peso, la rigidez y la durabilidad."
+    },
+    "leader": {
+      "title": "Líder de la industria",
+      "description": "Somos un proveedor OEM/ODM de confianza en la industria de llantas de fibra de carbono, con sólidas relaciones con marcas de bicicletas en todo el mundo."
+    }
+  },
+  "process": {
+    "title": "Proceso de fabricación",
+    "description": "Desde la materia prima hasta el embalaje final: precisión en cada paso.",
+    "stepLabel": "paso"
+  },
+  "steps": {
+    "step01": {
+      "title": "Preparar y controlar la resina epoxi.",
+      "description": "Compramos materias primas de proveedores confiables y producimos la resina epoxi óptima para llantas de carbono.",
+      "alt": "Taller de preparación de resina epoxi."
+    },
+    "step02": {
+      "title": "Producir preimpregnaciones de carbono",
+      "description": "Diferentes tipos de fibras de carbono de Toray Japón se saturan con resina epoxi mediante máquinas de tejer para producir preimpregnados de carbono.",
+      "alt": "Taller de producción de preimpregnados de carbono."
+    },
+    "step03": {
+      "title": "Almacene los preimpregnados a temperatura estable",
+      "description": "Los preimpregnados de carbono se mantienen a -5°C, una temperatura estable que preserva la resina en óptimas condiciones.",
+      "alt": "Sala de almacenamiento de preimpregnados de carbono"
+    },
+    "step04": {
+      "title": "Corta láminas de carbón en ángulos precisos",
+      "description": "Las hojas se cortan a 0, +/-45, +/-30 y +/-90 grados y luego se cortan a máquina con precisión en pedazos.",
+      "alt": "Taller de corte de chapa de carbono."
+    },
+    "step05": {
+      "title": "Preparar laminaciones para secciones de llanta.",
+      "description": "La laminación prepara diferentes secciones de llanta con láminas de carbono para que el producto se pueda organizar más fácilmente y al mismo tiempo equilibrar peso, durabilidad y rigidez.",
+      "alt": "Taller de preparación de laminación de llantas de carbono."
+    },
+    "step06": {
+      "title": "Premoldeado y laminado manual",
+      "description": "Los técnicos colocan a mano capas de tela desde el exterior hacia el interior, alisando cada superposición para evitar arrugas, fracturas y burbujas de aire antes de cerrar el premolde.",
+      "alt": "Taller de premoldeo de llantas de carbono y laminado manual."
+    },
+    "step07": {
+      "title": "Curar llantas bajo calor y presión.",
+      "description": "Los moldes completos pasan a máquinas de moldeo donde el calor y la presión se controlan y monitorean con precisión en hornos de curado.",
+      "alt": "Taller de moldeado de llantas de carbono."
+    },
+    "step08": {
+      "title": "Inspeccione visualmente cada llanta.",
+      "description": "Todas las llantas se inspeccionan en busca de apariencia y defectos obvios antes de pasar al siguiente proceso.",
+      "alt": "Inspección del aspecto de la llanta de carbono"
+    },
+    "step09": {
+      "title": "Taladre orificios para radios y válvulas",
+      "description": "Las llantas se perforan en máquinas CNC de calidad aeronáutica con brocas específicas para compuestos para garantizar ángulos correctos y orificios limpios.",
+      "alt": "Taller de mecanizado CNC para llantas de carbono."
+    },
+    "step10": {
+      "title": "Controle el peso de la llanta con precisión",
+      "description": "Los estándares de peso están estrictamente controlados, con mediciones con una precisión de 1 gramo.",
+      "alt": "Detección del peso de la llanta de carbono"
+    },
+    "step11": {
+      "title": "Preparar superficies lijando",
+      "description": "Después de la inspección, las llantas pasan al taller de lijado para preparar las superficies para los siguientes procesos.",
+      "alt": "Taller de lijado de llantas de carbono."
+    },
+    "step12": {
+      "title": "Refinar superficies críticas",
+      "description": "Después del lijado, las llantas pasan al esmerilado para refinar las superficies clave y garantizar la consistencia.",
+      "alt": "Taller de rectificado de llantas de carbono."
+    },
+    "step13": {
+      "title": "Manejar detalles finos",
+      "description": "Un taller dedicado se centra en los detalles de las llantas para que las pequeñas decisiones de acabado no comprometan la calidad.",
+      "alt": "Taller de tratamiento de detalles de llantas de carbono."
+    },
+    "step14": {
+      "title": "Realizar pruebas adicionales",
+      "description": "Los orificios de drenaje, los orificios para los radios y la apariencia se revisan nuevamente antes del envío.",
+      "alt": "Taller adicional de prueba de llantas de carbono"
+    },
+    "step15": {
+      "title": "Aplicar acabados donde sea necesario",
+      "description": "Las llantas ultraligeras no requieren pintura, mientras que las tradicionales reciben acabados brillantes, mate o personalizados en el taller de pintura.",
+      "alt": "Taller de pintura de llantas de carbono."
+    },
+    "step16": {
+      "title": "Aplicar calcas al agua",
+      "description": "Las llantas que requieren calcomanías al agua se procesan aquí para su marca y gráficos.",
+      "alt": "Taller de calcas al agua con llantas de carbono"
+    },
+    "step17": {
+      "title": "Logotipos y marcas tallados con láser.",
+      "description": "Las llantas que requieren logotipos tallados con láser se procesan aquí para obtener un acabado preciso y duradero.",
+      "alt": "Taller de grabado láser de llantas de carbono."
+    },
+    "step18": {
+      "title": "Inspección final y embalaje.",
+      "description": "Todas las llantas se inspeccionan nuevamente, se protegen con bolsas de espuma y se empaquetan cuidadosamente en cajas de cartón.",
+      "alt": "Taller de inspección y embalaje de llantas de carbono."
+    },
+    "step19": {
+      "title": "Almacenar llantas en un almacén organizado",
+      "description": "Una clasificación clara y operaciones de almacén compatibles ayudan a mantener la precisión de los modelos y pedidos.",
+      "alt": "Almacén de llantas de carbono"
+    }
+  },
+  "seo": {
+    "title": "Fábrica de llantas de bicicleta de carbono y proceso de fabricación",
+    "description": "Explore nuestra fabricación de llantas y ruedas de bicicleta de carbono, desde resina y preimpregnados hasta el laminado, moldeado, mecanizado CNC, acabado, inspección y embalaje.",
+    "imageAlt": "Taller de mecanizado CNC en la fábrica de llantas de bicicleta de carbono.",
+    "breadcrumbHome": "Inicio"
+  }
+}

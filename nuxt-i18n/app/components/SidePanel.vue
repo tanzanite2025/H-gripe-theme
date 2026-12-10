@@ -5,6 +5,7 @@
     <div
       v-if="leftEverOpened"
       class="sidebar-backdrop fixed inset-0 bg-slate-900/20 backdrop-blur-sm z-[9998]"
+      data-mobile-page-scroll-lock="true"
       :class="{ 'sidebar-backdrop--open': leftOpen }"
       :aria-hidden="!leftOpen"
       @click="handleBackdropClick"

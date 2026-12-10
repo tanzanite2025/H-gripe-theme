@@ -1,0 +1,63 @@
+{
+  "title": "Política de garantia avançada",
+  "sections": {
+    "applicableProducts": {
+      "title": "Produtos abrangidos",
+      "items": {
+        "0": "Esta política aplica-se a todas as rodas e aos aros elegíveis.",
+        "1": "Pode utilizar o filtro de produtos do nosso site para identificar a série a que pertence o seu conjunto de rodas."
+      }
+    },
+    "coverageOptions": {
+      "title": "Opções de cobertura",
+      "items": {
+        "0": "Garantia de 5 anos: válida durante cinco anos a contar da data de compra, sem custos adicionais.",
+        "1": "Garantia vitalícia: atualize para uma cobertura vitalícia por 100 USD por aro."
+      }
+    },
+    "policyConditions": {
+      "title": "Condições da política",
+      "manufacturingDefects": {
+        "title": "1. Defeitos de fabrico",
+        "items": {
+          "0": "Nos 30 dias após a receção: substituímos o aro e suportamos os portes de envio.",
+          "1": "Após 31 dias e durante o período da garantia: substituímos o aro, mas os portes ficam a cargo do cliente."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Atualização do produto",
+        "items": {
+          "0": "Reservamo-nos o direito de substituir o seu aro por um modelo mais resistente e duradouro.",
+          "1": "Se o modelo for descontinuado, atualizaremos gratuitamente para o modelo equivalente mais recente."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Intransmissível",
+        "body": "Este plano de garantia aplica-se apenas ao comprador original e não pode ser transferido."
+      },
+      "claimTimeframe": {
+        "title": "4. Prazo para reclamações",
+        "items": {
+          "0": "Os problemas com produtos de substituição devem ser comunicados nos 7 dias seguintes à receção.",
+          "1": "A garantia conta-se desde a data de compra original e não recomeça após uma substituição."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Exclusões",
+      "intro": "Esta garantia não cobre:",
+      "items": {
+        "0": "Montagem ou manutenção incorretas por técnicos não autorizados.",
+        "1": "Instalação de peças, acessórios ou pneus incompatíveis.",
+        "2": "Danos causados por quedas, impactos acidentais, utilização indevida, calor ou incumprimento das orientações de utilização.",
+        "3": "Problemas com raios, nipples ou montagem se a roda não tiver sido montada pela nossa equipa.",
+        "4": "Desgaste normal, incluindo rolamentos, autocolantes e afins."
+      }
+    },
+    "contact": {
+      "title": "Contacto",
+      "emailLabel": "E-mail:",
+      "submitClaim": "Apresentar reclamação"
+    }
+  }
+}

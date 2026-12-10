@@ -6,7 +6,9 @@ import (
 )
 
 const (
-	defaultElasticModulusNMM2 = 200000.0
+	defaultElasticModulusNMM2                    = 200000.0
+	externalNippleSpokeLengthReferencePerSpokeMM = 1.5
+	minimumInternalNippleLengthMM                = 3.0
 )
 
 var spokeProfileAreasMM2 = map[string]float64{
@@ -46,10 +48,10 @@ func applySpokePhysicalCorrections(input spokePhysicalCorrectionInput) (spokePhy
 	}
 
 	if input.NippleType == "hidden" && input.NippleLengthMM != nil {
-		correction := *input.NippleLengthMM - 3
-		if correction < 0 {
+		if *input.NippleLengthMM < minimumInternalNippleLengthMM {
 			return spokePhysicalCorrectionResult{}, fmt.Errorf("%w: hidden nipple length must be at least 3mm", ErrInvalidSpokeCalculation)
 		}
+		correction := *input.NippleLengthMM - externalNippleSpokeLengthReferencePerSpokeMM
 		left += correction
 		right += correction
 	}

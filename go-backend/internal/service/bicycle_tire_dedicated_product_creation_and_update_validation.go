@@ -25,7 +25,7 @@ func (s *ProductService) validateDedicatedBicycleTireCreation(input ProductCreat
 	if err := s.validateBicycleTireBrandAndArticleNumber(input.BrandID, input.BicycleTireSpecification, 0); err != nil {
 		return err
 	}
-	return s.validateBicycleTireProductTypeAndSystemCategoryBinding(product.ProductTypeBicycleTire, input.ProductCategoryID)
+	return nil
 }
 
 func (s *ProductService) validateDedicatedBicycleTireUpdate(existing *product.Product, input *ProductUpdateInput) error {
@@ -33,13 +33,6 @@ func (s *ProductService) validateDedicatedBicycleTireUpdate(existing *product.Pr
 		return nil
 	}
 
-	effectiveCategoryID := existing.ProductCategoryID
-	if input.UpdateProductCategoryID {
-		effectiveCategoryID = input.ProductCategoryID
-	}
-	if err := s.validateBicycleTireProductTypeAndSystemCategoryBinding(existing.ProductType, effectiveCategoryID); err != nil {
-		return err
-	}
 	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
 		return fmt.Errorf("%w: bicycle tires use their dedicated product specification, not a template, generic options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
 	}

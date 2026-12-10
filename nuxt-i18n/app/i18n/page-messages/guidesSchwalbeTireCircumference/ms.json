@@ -1,0 +1,20 @@
+{
+  "title": "Panduan Lilitan Tayar Schwalbe",
+  "intro": "Nilai rujukan lilitan tayar basikal Schwalbe disusun mengikut saiz inci dan ETRTO. Lilitan selepas tayar dipasang berbeza mengikut lebar rim, tekanan tayar dan beban penunggang. Untuk menetapkan komputer basikal dengan tepat, ukur roda yang telah dipam.",
+  "circumference": {
+    "title": "Rujukan Lilitan Tayar Schwalbe",
+    "intro": "Lilitan tayar yang tepat sering diperlukan untuk menetapkan komputer basikal dengan betul. Lilitan roda berubah mengikut lebar dalaman rim, perlindungan pancit, tekanan udara dan beban. Nilai di bawah ialah anggaran dan tidak menggantikan ukuran tayar yang telah dipasang.",
+    "test": "Untuk tetapan yang tepat, kami mengesyorkan ujian gelinding mudah dengan penunggang duduk di atas basikal: halakan injap roda hadapan ke bawah pada kedudukan pukul enam dan tandakan lantai. Gerakkan basikal ke hadapan selurus yang boleh sehingga injap kembali ke pukul enam, kemudian ukur jarak antara kedua-dua tanda.",
+    "caption": "Anggaran lilitan roda tayar basikal dalam milimeter mengikut saiz inci dan ETRTO",
+    "headers": {
+      "wheelSize": "Saiz roda",
+      "etrto": "Saiz ETRTO",
+      "circumference": "Anggaran lilitan roda"
+    },
+    "visualTitle": "Carta rujukan visual"
+  },
+  "images": {
+    "circumferenceAlt": "Carta anggaran lilitan roda tayar basikal Schwalbe mengikut saiz inci dan ETRTO",
+    "circumferenceCaption": "Carta rujukan anggaran lilitan tayar"
+  }
+}

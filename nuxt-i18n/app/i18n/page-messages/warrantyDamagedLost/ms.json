@@ -1,0 +1,42 @@
+{
+  "title": "Barang rosak atau hilang",
+  "alert": "Periksa bungkusan dengan teliti sebelum menandatangani penerimaan.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Penerimaan biasa",
+      "items": {
+        "0": "Jika bungkusan tidak rosak, sila tandatangani penerimaan.",
+        "1": "Jika anda mendapati kerosakan, catatkannya pada nota penghantaran atau tolak bungkusan itu. Barang akan dipulangkan kepada kami.",
+        "2": "Jika anda perlu membuat tuntutan kepada syarikat pengangkutan, mereka akan memberikan nombor tuntutan. Berikan nombor itu kepada pasukan sokongan kami supaya kami dapat menjejaki penghantaran. Selepas menerima barang yang dipulangkan, kami akan mengatur penghantaran semula dalam tempoh"
+      },
+      "reshipmentWindow": "10 hari bekerja",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Barang rosak diterima",
+      "items": {
+        "0": "Jika barang rosak semasa penghantaran tetapi anda menerimanya tanpa membuat laporan, syarikat pengangkutan tidak boleh dipertanggungjawabkan.",
+        "1": "Dalam keadaan ini, anda perlu membeli sendiri barang gantian."
+      }
+    },
+    "transit": {
+      "title": "Kerosakan semasa transit",
+      "items": {
+        "packaging": "Jika bungkusan kelihatan utuh tetapi produk mengalami kerosakan serius semasa transit, simpan bil muatan, bungkusan dan dokumen berkaitan.",
+        "contactPrefix": "Hubungi kami dalam tempoh",
+        "contactWindow": "7 hari selepas penerimaan",
+        "contactEmailPrefix": " melalui e-mel ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Penghantaran hilang",
+      "items": {
+        "contactPrefix": "Jika barang hilang semasa transit, sila hubungi kami dengan segera",
+        "contactEmailPrefix": " melalui e-mel ",
+        "contactSuffix": ".",
+        "insured": "Semua penghantaran diinsuranskan dan kami akan membantu proses tuntutan."
+      }
+    }
+  }
+}

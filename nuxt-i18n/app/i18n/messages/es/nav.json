@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Holgura entre neumático y cuadro",
+    "schwalbeCircumference": "Circunferencia de neumáticos Schwalbe",
+    "tubeless": "Neumáticos sin cámara y montaje",
+    "overview": "Resumen de compra",
+    "safetyInstructions": "Instrucciones de seguridad",
+    "sampleAssembly": "Montaje de ruedas a medida",
+    "appearanceLogo": "Acabados y logotipos"
+  }
 }

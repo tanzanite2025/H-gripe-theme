@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Política de garantia e pós-venda",
+  "eyebrow": "Apoio ao cliente",
+  "title": "Política de garantia e pós-venda",
+  "intro": "Esta página explica como tratamos devoluções, cancelamentos, problemas de entrega, pedidos de garantia e danos acidentais. Leia-a antes de encomendar e guarde o número da encomenda para futuros pedidos de apoio.",
+  "updated": "Em vigor desde 4 de setembro de 2026. Esta política não limita os direitos imperativos dos consumidores previstos na lei aplicável.",
+  "summaryLabel": "Resumo da política",
+  "summary": {
+    "returns": {
+      "title": "Devoluções",
+      "description": "Os artigos elegíveis em stock que não tenham sido utilizados podem ser devolvidos no prazo de 30 dias após a entrega."
+    },
+    "warranty": {
+      "title": "Garantia",
+      "description": "As rodas e os aros elegíveis têm uma garantia padrão de 5 anos a contar da compra."
+    },
+    "crashReplacement": {
+      "title": "Substituição após acidente",
+      "description": "Em caso de dano acidental, pode ser possível obter uma substituição com 10% de desconto no prazo de 3 anos."
+    },
+    "delivery": {
+      "title": "Problemas de entrega",
+      "description": "Se houver danos durante o transporte, guarde a embalagem e contacte-nos no prazo de 7 dias."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Devoluções, reembolsos e cancelamentos",
+      "stockedTitle": "Artigos em stock",
+      "stocked": {
+        "0": "Peça a devolução no prazo de 30 dias após a entrega.",
+        "1": "Os artigos devem estar por utilizar, intactos e ser devolvidos com a embalagem e os acessórios originais.",
+        "2": "Os portes de devolução ficam a cargo do cliente, salvo se o artigo tiver defeito ou for incorreto.",
+        "3": "Os portes de envio iniciais, os direitos aduaneiros e os impostos não são reembolsáveis, salvo se exigido pela lei aplicável."
+      },
+      "customTitle": "Artigos fabricados por encomenda ou personalizados",
+      "custom": {
+        "0": "Peça o cancelamento antes do início do fabrico ou do corte dos materiais.",
+        "1": "Após o início do fabrico ou do corte dos materiais, poderá deixar de ser possível cancelar diretamente a encomenda.",
+        "2": "Se o cancelamento após o início do fabrico for aprovado, pode ser deduzida uma taxa de personalização de 15% a 20% referente aos materiais e à mão de obra já afetos à encomenda."
+      },
+      "refundIntro": "O reembolso é efetuado pelo método de pagamento original no prazo de 5 a 10 dias úteis após recebermos e verificarmos a devolução aprovada. Consulte a ",
+      "refundLink": "Política de reembolso e cancelamento",
+      "refundSuffix": " para saber os prazos de cancelamento e o procedimento de devolução em vigor."
+    },
+    "warranty": {
+      "title": "2. Cobertura da garantia",
+      "bullets": {
+        "0": "A garantia aplica-se às rodas e aos aros identificados como elegíveis nas informações do produto.",
+        "1": "A garantia padrão dura 5 anos a contar da data de compra original.",
+        "2": "Quando disponível para o produto, pode alargar a garantia para toda a vida por 100 USD por aro.",
+        "3": "A garantia cobre defeitos de fabrico nos materiais e na mão de obra.",
+        "4": "Uma substituição aprovada não reinicia o prazo da garantia original.",
+        "5": "A garantia aplica-se ao comprador original mediante apresentação de um comprovativo de compra válido.",
+        "6": "Se um modelo for descontinuado, podemos fornecer o modelo equivalente mais recente sem custo adicional pelo produto."
+      },
+      "shipping": "Nos 30 dias após a receção, suportamos os portes razoáveis de um pedido aprovado por defeito de fabrico. Depois desse prazo, os portes ficam normalmente a cargo do cliente, salvo disposição em contrário da lei aplicável ou da solução aprovada."
+    },
+    "exclusions": {
+      "title": "3. Exclusões da garantia padrão",
+      "bullets": {
+        "0": "Montagem, instalação, manutenção ou utilização incorretas por um técnico não autorizado.",
+        "1": "Peças, acessórios ou pneus incompatíveis ou alterações não autorizadas.",
+        "2": "Acidentes, impactos, utilização indevida, danos térmicos ou utilização fora das orientações publicadas.",
+        "3": "Problemas de raios, niples ou montagem da roda quando esta não foi montada pela nossa equipa.",
+        "4": "Desgaste normal, incluindo rolamentos, autocolantes e outros acabamentos sujeitos a desgaste."
+      }
+    },
+    "accidental": {
+      "title": "4. Danos acidentais e substituição após acidente",
+      "bullets": {
+        "0": "Os danos acidentais por acidente, salto, queda, colisão ou impacto de pedras são tratados separadamente dos defeitos de fabrico.",
+        "1": "Os compradores originais elegíveis podem pedir a substituição após acidente no prazo de 3 anos após a compra.",
+        "2": "Quando o pedido é aprovado, a substituição é disponibilizada com 10% de desconto.",
+        "3": "Os portes, direitos aduaneiros, impostos e custos associados ficam normalmente a cargo do cliente."
+      }
+    },
+    "delivery": {
+      "title": "5. Entregas danificadas, incompletas ou extraviadas",
+      "bullets": {
+        "0": "Verifique a embalagem antes de assinar a receção. Fotografe danos visíveis e registe-os no comprovativo de entrega, se possível.",
+        "1": "Guarde a caixa de envio, as etiquetas, a guia de transporte e todos os materiais de embalagem.",
+        "2": "Em caso de danos de transporte ocultos, contacte-nos no prazo de 7 dias após a receção.",
+        "3": "Se um envio se extraviar, contacte-nos logo que possível para podermos coordenar a reclamação com a transportadora ou a seguradora."
+      }
+    },
+    "claims": {
+      "title": "6. Como apresentar um pedido",
+      "prepare": "Tenha consigo o número da encomenda, o comprovativo de compra, uma descrição clara e fotografias ou um vídeo do problema.",
+      "warrantyPrefix": "Utilize o ",
+      "warrantyLink": "Centro de garantia e reclamações",
+      "warrantySuffix": " para pedir assistência ao abrigo da garantia ou uma substituição após acidente.",
+      "authorization": "Não devolva o produto sem instruções de devolução ou autorização da nossa equipa de apoio.",
+      "review": "Analisaremos os elementos apresentados e confirmaremos o passo seguinte, que pode incluir diagnóstico, inspeção, substituição, reparação ou um reembolso aprovado.",
+      "contactPrefix": "Para questões gerais sobre devoluções, cancelamentos ou entregas, utilize a nossa ",
+      "contactLink": "página de contacto",
+      "contactEmailJoiner": " ou escreva para ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Abrir o Centro de garantia e reclamações",
+    "refundLink": "Consultar a política de reembolso e cancelamento"
+  }
+}

@@ -24,5 +24,21 @@
     "label": "高价值订单配送",
     "title": "订单总额达到 750 美元或以上时需要签名收货",
     "body": "订单总额达到 750 美元或以上时，配送需要直接签名收货。签名要求属于我们的配送与争议防护流程。"
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "退款与取消政策暂时无法显示",
+      "description": "如需取消、退货或退款帮助，请联系客户服务。"
+    },
+    "loading": {
+      "title": "正在加载退款与取消政策",
+      "description": "正在准备当前政策详情。"
+    },
+    "fallbackNotice": {
+      "title": "标准退款与取消政策",
+      "description": "当前请求的政策不可用时，将显示标准版本。"
+    },
+    "contactSupport": "联系客户服务",
+    "lastUpdated": "最后更新于 {date}"
   }
 }

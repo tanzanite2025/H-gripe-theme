@@ -3,6 +3,19 @@
     "loading": "메뉴 로드 중…",
     "loadFailed": "메뉴를 불러오지 못했습니다. 다시 시도해 주세요."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "모바일 기본 메뉴",
+    "previousCategories": "이전 카테고리",
+    "nextCategories": "이후 카테고리",
+    "sections": {
+      "products": "쇼핑몰",
+      "technology": "기술 정보",
+      "resources": "자료",
+      "support": "고객 지원",
+      "company": "회사 소개",
+      "guides": "가이드"
+    }
+  },
   "searchHint": {
     "title": "제품 및 FAQ 검색",
     "body": "클릭하여 제품 검색, FAQ 검색 등을 엽니다."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "상품명 또는 키워드로 상품을 찾아보세요.",
+      "faqDescription": "자주 묻는 질문과 답변을 검색하세요.",
+      "pagesDescription": "제목, 키워드 또는 URL로 페이지를 찾아보세요.",
+      "blogDescription": "블로그 글과 주제를 둘러보세요."
     }
   }
 }

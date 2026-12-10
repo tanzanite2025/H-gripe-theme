@@ -102,9 +102,10 @@ watch(() => props.open, async (isOpen) => {
     document.body.style.overflow = 'hidden'
     bodyScrollLockActive = true
 
-    unregisterDialogStack = dialogStack.register(dialogStackId, () => {
-      close()
-    }, { priority: 12000 })
+    unregisterDialogStack = dialogStack.register(dialogStackId, close, {
+      priority: 12000,
+      closeOnBrowserBack: close,
+    })
 
     await nextTick()
     const dialog = dialogElement.value

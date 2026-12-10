@@ -1,0 +1,21 @@
+{
+  "title": "Garantie",
+  "tabs": {
+    "damagedLost": {
+      "label": "Articles endommagés ou manquants",
+      "description": "Que faire si un article arrive endommagé ou manquant."
+    },
+    "warranty": {
+      "label": "Garantie",
+      "description": "Étendue, durée de la garantie et démarches de base."
+    },
+    "accidentalDamage": {
+      "label": "Dommages accidentels",
+      "description": "Assistance en cas de dommages accidentels pendant l’utilisation ou la manipulation."
+    },
+    "submitWarranty": {
+      "label": "Déposer une demande de garantie",
+      "description": "Envoyer les documents et démarrer une demande de garantie."
+    }
+  }
+}

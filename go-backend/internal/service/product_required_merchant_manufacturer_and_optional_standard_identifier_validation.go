@@ -14,7 +14,7 @@ func normalizeAndValidateRequiredProductIdentifiers(record *product.Product) err
 	if record.ProductType == product.ProductTypeHub && (strings.TrimSpace(record.ManufacturerProductIdentifier) != "" || strings.TrimSpace(record.StandardProductIdentifier) != "") {
 		return fmt.Errorf("%w: hub manufacturer and standard identifiers belong to individual SKUs", ErrProductCustomsInfoInvalid)
 	}
-	identifiersRequired := record.ProductType != product.ProductTypeSpoke || strings.TrimSpace(record.Status) != "inactive" || strings.TrimSpace(record.SKU) != ""
+	identifiersRequired := (record.ProductType != product.ProductTypeSpoke && record.ProductType != product.ProductTypeSpokeNipple) || strings.TrimSpace(record.Status) != "inactive" || strings.TrimSpace(record.SKU) != ""
 	fields := []struct {
 		value    *string
 		label    string
@@ -33,7 +33,7 @@ func normalizeAndValidateRequiredProductIdentifiers(record *product.Product) err
 			return fmt.Errorf("%w: %s不能超过 70 个字符", ErrProductCustomsInfoInvalid, field.label)
 		}
 	}
-	if (record.ProductType == product.ProductTypeWheelset || record.ProductType == product.ProductTypeSpoke) && record.StandardProductIdentifier != "" && !product.IsValidGS1GlobalTradeItemNumber(record.StandardProductIdentifier) {
+	if (record.ProductType == product.ProductTypeWheelset || record.ProductType == product.ProductTypeSpoke || record.ProductType == product.ProductTypeSpokeNipple) && record.StandardProductIdentifier != "" && !product.IsValidGS1GlobalTradeItemNumber(record.StandardProductIdentifier) {
 		return fmt.Errorf("%w: EAN/GTIN must be a valid 8-, 12-, 13-, or 14-digit GS1 identifier with a correct check digit", ErrProductCustomsInfoInvalid)
 	}
 	return nil

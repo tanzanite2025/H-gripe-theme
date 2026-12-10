@@ -1,0 +1,169 @@
+{
+  "title": "Modèles de trous et angles de perçage personnalisés pour les jantes en carbone",
+  "alignmentEyebrow": "Perçage personnalisé à quatre angles · Alignement en ligne droite",
+  "intro": "Nous modélisons normalement le dessin du moyeu, les dimensions de la jante et le laçage pour personnaliser la position des trous et les angles qui suivent les directions des rayons.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Processus de fabrication",
+    "alignmentBenefits": "Alignement des charges et durabilité",
+    "customization": "Forage sur mesure"
+  },
+  "openVideo": "Regarder la vidéo sur le perçage automatisé des jantes en angle",
+  "videoCaption": "Perçage angulaire automatisé · Observez le processus d'usinage",
+  "lacingPhotoWall": {
+    "title": "Photos de jante percée et de laçage",
+    "paginationLabel": "Choisissez un groupe de photos de laçage",
+    "showPage": "Afficher le groupe de photos {page} de {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL/WR",
+      "label": "Trous décalés gauche/droite et angles axiaux",
+      "description": "Nous prenons en charge les trous de jante décalés gauche/droite, en faisant correspondre chaque angle de perçage axial à la position du trou et au décalage de bride de moyeu correspondant."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Nombre de trous · Laçage",
+      "label": "Angles longitudinaux pour le laçage",
+      "description": "Réglez les deux angles de perçage longitudinaux en fonction du PCD de la bride, du nombre de trous et du modèle de laçage."
+    },
+    "alignmentPrinciple": {
+      "title": "Conçu pour éviter les virages forcés",
+      "description": "Faites correspondre deux angles axiaux et deux angles longitudinaux ensemble pour réduire la flexion forcée à la sortie du mamelon et rapprocher le transfert de tension de l'alignement coaxial.",
+      "manufacturingLimit": "Éviter les courbures forcées est un objectif de conception et non une garantie d'un alignement coaxial exact dans la roue finie."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Choisissez un modèle de laçage pour voir les directions de perçage",
+    "introduction": "Lisez le nombre de laçage et de croisement sur une bride, puis comparez les détails locaux pour comprendre les instructions de forage.",
+    "additionalSupportedPatterns": "Ces trois modèles de laçage courants sont des exemples. Nous prenons également en charge les mises en page 2:1, G3 et autres. Utilisez le bouton « {simulatorButtonLabel} » pour explorer plus de modèles.",
+    "openSimulator": "Simulateur de topologie de laçage à rayons ouverts",
+    "openInteractivePreview": "Afficher la topologie de laçage interactive",
+    "previewDialogTitle": "Explorez les modèles de laçage des rayons",
+    "previewLoading": "Chargement des modèles de laçage pris en charge...",
+    "previewDialogDescription": "Choisissez une disposition de trous et un motif de croisement pris en charge pour voir la carte des rayons correspondante.",
+    "closePreviewDialog": "Fermer l'aperçu du laçage",
+    "previewDiagramLimit": "La vue Roue affiche uniquement la topologie de laçage. Les coordonnées affichées sont illustratives et ne représentent pas les angles de perçage ou les dimensions réelles du moyeu.",
+    "selectionLabel": "Choisissez un modèle de laçage pour les illustrations de perçage statique",
+    "wheelViewLabel": "Roue 32 trous · 16 rayons sur un flasque",
+    "spokeDirectionLegend": "Détails locaux · Solide : direction des rayons",
+    "drillingAxisLegend": "Détails locaux · Pointillé : axe de trou correspondant",
+    "longitudinalViewTitle": "Angles longitudinaux · Détail du trou local",
+    "longitudinalViewDescription": "Le vert et le bleu montrent un siège de chaque bride, chaque axe de trou suivant son rayon à travers la paroi de la jante.",
+    "axialViewTitle": "Trous décalés gauche/droite · Angles axiaux",
+    "axialViewDescription": "Nous prenons en charge les trous de jante décalés gauche/droite (L/R) avec des angles axiaux adaptés aux brides. WL / WR mesurent la distance de chaque bride par rapport au plan central du moyeu.",
+    "axialImageAlt": "Projection axiale des trous de jante décalés gauche/droite. L et R identifient les trous de chaque côté de la ligne centrale de la jante, chaque axe de trou étant dirigé vers son rebord de moyeu. WL et WR affichent les décalages de bride.",
+    "drawingLimit": "Ces illustrations montrent uniquement les relations de direction. Les angles réels des trous nécessitent un dessin et une modélisation dimensionnelle. Le simulateur de topologie affiche le laçage ; il ne produit pas d'angles d'usinage.",
+    "examples": {
+      "radial": {
+        "label": "Rayonnage radial",
+        "crossingGuide": "Le rayon vert de référence s'étend radialement jusqu'à la jante sans croiser un autre rayon sur le même flasque.",
+        "description": "Dans la projection avant, les rayons s'étendent radialement entre le flasque et la jante. Les axes longitudinaux des trous les suivent, tandis que l'alignement axial dépend toujours des deux positions des brides.",
+        "wheelImageAlt": "Vue d'un flasque d'une roue à 32 trous radialement lacés, montrant les 16 rayons sur ce flasque. Le rayon de référence vert n'a pas de croisement de même bride.",
+        "longitudinalImageAlt": "Détails locaux séparés de deux sièges à laçage radial, avec des axes de trous longitudinaux suivant les rayons radiaux à travers la paroi de la jante."
+      },
+      "twoCross": {
+        "label": "Rayonnage à deux croisements",
+        "crossingGuide": "Suivre le rayon de référence vert du moyeu à la jante : 1 et 2 repères de croisements avec rayons sur un même flasque.",
+        "description": "Deux croix signifie que chaque rayon croise deux autres rayons fixés sur la même bride. Son approche de la jante s'incline par rapport au rayon local, de sorte que l'axe longitudinal du trou doit suivre le rayon.",
+        "wheelImageAlt": "Vue d'une bride d'une roue à deux croix de 32 trous, montrant les 16 rayons sur cette bride. Les croisements 1 et 2 sont marqués le long du rayon de référence vert, du moyeu à la jante.",
+        "longitudinalImageAlt": "Séparez les détails locaux de deux sièges à deux croix, chaque axe de trou suivant l'inclinaison de son rayon à travers la paroi de la jante."
+      },
+      "threeCross": {
+        "label": "Rayonnage à trois croisements",
+        "crossingGuide": "Suivre le rayon de référence vert du moyeu à la jante : 1, 2 et 3 repères de croisements avec rayons sur un même flasque.",
+        "description": "Trois croix signifie que chaque rayon croise trois autres rayons fixés à la même bride. Son approche de la jante diffère du laçage à deux croix, les angles de perçage longitudinaux doivent donc être à nouveau adaptés.",
+        "wheelImageAlt": "Vue d'une bride d'une roue à trois croix à 32 trous, montrant les 16 rayons sur cette bride. Les croisements 1, 2 et 3 sont marqués le long du rayon de référence vert, du moyeu à la jante.",
+        "longitudinalImageAlt": "Détails locaux séparés de deux sièges à trois croix, avec des axes de trous longitudinaux ajustés aux directions d'approche des rayons."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "De la simulation basée sur le dessin à l'usinage",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simuler la géométrie à partir du dessin du moyeu",
+        "description": "Nous utilisons normalement les dimensions de dessin pour WL / WR, PCD de bride gauche/droite et sorties de rayons, ainsi que l'ERD de jante, la position des trous et le laçage, pour modéliser les directions des rayons dans l'espace."
+      },
+      "matchedDrillingAngles": {
+        "title": "Faites correspondre quatre angles de perçage",
+        "description": "Convertissez les directions des rayons modélisées en positions et axes de trous. La révision du dessin, la disposition des trous et le plan d'usinage sont confirmés directement."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Tenir compte des tolérances de fabrication et d’assemblage",
+        "description": "Les dimensions du dessin ont des tolérances et les moyeux réels, le moulage des jantes, le perçage et l'assemblage varient également. Les dimensions nominales dans la simulation ne peuvent pas être traitées comme identiques à l'ajustement fini."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Limites de l'intérieur de la jante en carbone moulé",
+      "description": "Les sièges d'écrous de rayon internes d'une jante en carbone fermée sont formés lors du moulage. L'usinage CNC interne sur toute la circonférence ne peut pas réaliser ces sièges. La variation locale de la surface peut affecter la manière dont chaque écrou de rayon entre en contact avec son siège. Le perçage personnalisé peut correspondre étroitement au dessin du moyeu, mais il ne peut pas supprimer les variations de moulage de jante ou les écarts d'assemblage de roue."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Réduisez les risques de fatigue à trois points critiques de charge",
+    "misalignmentExplanation": "Dans une roue de vélo, les rayons relient le moyeu à la jante. Un écrou de rayon est le raccord fileté sur la jante. Le motif des rayons est la disposition des rayons autour du moyeu. Lorsque les angles de perçage fixes ne correspondent pas à la configuration réelle du moyeu et des rayons, la tension peut incliner l'écrou de rayon et plier le rayon au niveau de sa transition filetée. Cela peut contribuer à la fissuration du siège des écrous de rayon et à la fatigue des rayons.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Flexion moins forcée et moment de flexion supplémentaire",
+        "title": "Risque de défaillance de la racine du fil de rayon inférieur",
+        "description": "Réduisez les contraintes de flexion supplémentaires au niveau de la transition du filetage des rayons, réduisant ainsi le risque de fatigue locale et de rupture sous des charges répétées."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Meilleure assise et transfert de tension",
+        "title": "Moins de chargement et de dommages sur le côté du mamelon",
+        "description": "Laissez l'écrou suivre plus librement la direction de la charge du rayon, réduisant ainsi l'inclinaison, la charge unilatérale et la déformation locale."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Moins de charge latérale du siège et de concentration de stress",
+        "title": "Risque de fissuration du siège de l'écrou de jante en carbone inférieur",
+        "description": "Réduisez la pression latérale du mamelon contre la paroi du trou et le bord du siège, limitant ainsi les concentrations de contraintes locales et les dommages dus à la fatigue."
+      }
+    },
+    "assemblyContext": "La correspondance d'angle fonctionne avec des écrous appropriés, des rondelles lorsque cela est spécifié par la conception et une tension correcte de construction des roues."
+  },
+  "sections": {
+    "support": {
+      "title": "Nombre de trous et portée de personnalisation",
+      "items": {
+        "customCounts": {
+          "label": "Nombre de trous personnalisés",
+          "description": "Disponible en configurations 16, 20, 24, 28, 32 et 36 trous."
+        },
+        "holeLayout": {
+          "label": "Dispositions des trous et décalages gauche/droite",
+          "description": "Les trous décalés gauche/droite, les dispositions standard et spéciales sont pris en charge. Les décalages des trous et les angles axiaux sont confirmés à partir des dessins et de la conception des roues."
+        },
+        "oemOdm": {
+          "label": "OEM/ODM",
+          "description": "Compatibilité personnalisée avec les conceptions de moyeu et de laçage."
+        }
+      }
+    },
+    "customization": {
+      "title": "Détails nécessaires pour un perçage personnalisé",
+      "intro": "Préparez ces détails afin que nous puissions confirmer directement le plan de forage :",
+      "items": {
+        "hubDrawingAndRevision": "Dessin et révision du moyeu, y compris WL/WR, brides PCD et sorties de rayons",
+        "rimDimensionsAndHoleCount": "Modèle de jante, ERD, nombre de trous et exigences de décalage des trous gauche/droite",
+        "lacingAndNippleAssembly": "Disposition prévue des lacets, des écrous et des rondelles"
+      }
+    },
+    "commitment": {
+      "title": "Usinage automatisé et cohérence",
+      "body": "Nos machines automatisées auto-développées contrôlent la cohérence du placement des trous et de la direction des axes, permettant une production reproductible de modèles de perçage personnalisés."
+    }
+  },
+  "closeVideo": "Fermer la vidéo",
+  "seo": {
+    "title": "Perçage de jante en carbone personnalisé : dessins de moyeu et angles de laçage",
+    "description": "Perçage de jante en carbone personnalisé adapté aux dessins et au laçage du moyeu. Prend en charge les trous décalés gauche/droite, les dispositions à deux croix, trois croix, 2:1 et G3, avec de vraies photos de roues.",
+    "imageAlt": "Équipement automatisé perçant un trou de rayon de jante en carbone à un angle spécifié",
+    "breadcrumbHome": "Accueil",
+    "videoName": "Perçage automatisé des trous de rayons coudés pour jantes en carbone",
+    "videoDescription": "Images d'usine d'un équipement automatisé perçant un trou de rayon de jante en carbone dans une direction spécifiée. Les positions et les angles des trous sont confirmés à partir des dessins du moyeu, des dimensions de la jante et du laçage des rayons."
+  },
+  "consultation": {
+    "title": "Confirmez le perçage de votre moyeu et de votre laçage",
+    "description": "Préparez le dessin de votre moyeu, votre modèle de jante, le nombre de trous et le laçage prévu. Contactez-nous pour examiner les exigences de géométrie et d’usinage correspondantes.",
+    "provideDrawings": "Consultez vos dessins",
+    "contactSupport": "Contacter l'assistance"
+  }
+}

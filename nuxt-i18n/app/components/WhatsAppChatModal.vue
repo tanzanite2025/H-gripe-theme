@@ -4,32 +4,26 @@
     <Transition
       appear
       name="fade"
-      @before-enter="handleChatModalEnter"
-      @before-appear="handleChatModalEnter"
-      @after-enter="handleChatModalAfterEnter"
-      @after-appear="handleChatModalAfterEnter"
+      :duration="isMobileViewport ? 280 : 300"
+      @after-enter="focusCustomerServiceChatDialog"
+      @after-appear="focusCustomerServiceChatDialog"
     >
       <div
         v-if="conversation"
-        class="chat-drawer-mask fixed inset-0 z-[10050] flex items-stretch justify-end pointer-events-none"
+        class="chat-drawer-mask tz-mobile-dialog-mask fixed inset-0 z-[10050] flex items-stretch justify-end pointer-events-none"
       >
         <div
           class="chat-drawer-backdrop"
-          :class="{ 'chat-drawer-backdrop--hidden': isChatCollapsed }"
           aria-hidden="true"
           @click="handleClose"
         ></div>
-        <div
-          class="chat-drawer-stage"
-          :class="{ 'chat-drawer-stage--collapsed': isChatCollapsed }"
-        >
+        <div class="chat-drawer-stage">
           <div
             id="chat-drawer-dialog"
             class="chat-drawer-panel-region"
             role="dialog"
-            :aria-modal="!isChatCollapsed"
-            :aria-hidden="isChatCollapsed"
-            :inert="isChatCollapsed"
+            aria-modal="true"
+            tabindex="-1"
             :aria-labelledby="showAgentSelectionPanel ? 'chat-agent-selection-title' : 'chat-current-agent-title'"
           >
             <Transition name="chat-drawer-panel" mode="out-in">
@@ -115,21 +109,21 @@
                       <a
                         v-if="getAgentEmailHref(selectedAgent)"
                         :href="getAgentEmailHref(selectedAgent)"
-                        class="chat-agent-contact-action flex h-11 w-11 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted md:h-8 md:w-8"
+                        class="chat-agent-contact-action flex h-11 w-11 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted md:h-10 md:w-10"
                         :title="t('chatModal.actions.email')"
                         :aria-label="t('chatModal.actions.email')"
                         @click.stop
                       >
-                        <Icon name="lucide:mail" class="h-5 w-5 md:h-4 md:w-4" />
+                        <Icon name="lucide:mail" class="h-5 w-5 md:h-5 md:w-5" />
                       </a>
                       <span
                         v-else
-                        class="chat-agent-contact-action flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24 md:h-8 md:w-8"
+                        class="chat-agent-contact-action flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24 md:h-10 md:w-10"
                         :title="t('chatModal.actions.email')"
                         :aria-label="t('chatModal.actions.email')"
                         aria-disabled="true"
                       >
-                        <Icon name="lucide:mail" class="h-5 w-5 md:h-4 md:w-4" />
+                        <Icon name="lucide:mail" class="h-5 w-5 md:h-5 md:w-5" />
                       </span>
 
                       <a
@@ -137,35 +131,35 @@
                         :href="getAgentWhatsAppHref(selectedAgent)"
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="chat-agent-contact-action flex h-11 w-11 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted md:h-8 md:w-8"
+                        class="chat-agent-contact-action flex h-11 w-11 items-center justify-center rounded-full border tz-border-subtle tz-surface-card tz-text-primary transition-colors hover:tz-border-strong/35 hover:tz-surface-muted md:h-10 md:w-10"
                         :title="t('chatModal.actions.contactViaWhatsApp')"
                         :aria-label="t('chatModal.actions.contactViaWhatsApp')"
                         @click.stop
                       >
-                        <svg class="h-5 w-5 md:h-4 md:w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <svg class="h-5 w-5 md:h-5 md:w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                         </svg>
                       </a>
                       <span
                         v-else
-                        class="chat-agent-contact-action flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24 md:h-8 md:w-8"
+                        class="chat-agent-contact-action flex h-11 w-11 cursor-not-allowed items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/24 md:h-10 md:w-10"
                         :title="t('chatModal.actions.contactViaWhatsApp')"
                         :aria-label="t('chatModal.actions.contactViaWhatsApp')"
                         aria-disabled="true"
                       >
-                        <svg class="h-5 w-5 md:h-4 md:w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <svg class="h-5 w-5 md:h-5 md:w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                           <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
                         </svg>
                       </span>
                     </span>
                     <button
                       type="button"
-                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/55 transition-colors hover:tz-border-subtle hover:tz-surface-card hover:tz-text-primary md:h-8 md:w-8"
+                      class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border tz-border-strong/[0.07] tz-surface-muted tz-text-primary/55 transition-colors hover:tz-border-subtle hover:tz-surface-card hover:tz-text-primary md:h-10 md:w-10"
                       :aria-expanded="agentPickerOpen"
                       aria-haspopup="listbox"
                       @click="toggleAgentPicker"
                     >
-                      <svg class="h-5 w-5 transition-transform md:h-4 md:w-4" :class="{ 'rotate-180': agentPickerOpen }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <svg class="h-5 w-5 transition-transform md:h-5 md:w-5" :class="{ 'rotate-180': agentPickerOpen }" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                         <path d="m6 9 6 6 6-6"/>
                       </svg>
                     </button>
@@ -305,18 +299,6 @@
               </div>
             </Transition>
           </div>
-          <button
-            type="button"
-            class="chat-drawer-handle"
-            ref="chatDrawerHandleRef"
-            :aria-label="t(isChatCollapsed ? 'chatModal.actions.expand' : 'chatModal.actions.collapse')"
-            :title="t(isChatCollapsed ? 'chatModal.actions.expand' : 'chatModal.actions.collapse')"
-            :aria-expanded="!isChatCollapsed"
-            aria-controls="chat-drawer-dialog"
-            @click="toggleChatDrawerCollapse"
-          >
-            <Icon name="lucide:headset" class="h-6 w-6" aria-hidden="true" />
-          </button>
         </div>
       </div>
     </Transition>
@@ -403,6 +385,7 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { useMediaQuery } from '@vueuse/core'
 import { useI18n } from '#imports'
 import { useWhatsAppState } from '~/composables/chat/useWhatsAppState'
 import { buildChatAgentPresentation, buildChatAgentPresentationList } from '~/lib/chatAgentPresentation'
@@ -412,12 +395,13 @@ import WishlistDrawer from '~/components/WishlistDrawer.vue'
 import ChatAgentSelectionPanel from '~/components/whatsapp/ChatAgentSelectionPanel.vue'
 import UserChatBody from '~/components/whatsapp/UserChatBody.vue'
 import { createDialogStackId, useDialogStack } from '~/composables/useDialogStack'
-import { useChatWidget } from '~/composables/useChatWidget'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 
 // Props - 现在不需要预先传入conversation
 const props = defineProps<{
   conversation?: {
     showAgentList?: boolean
+    pendingInitialMessage?: string | null
     pendingSelectionRequest?: import('~/types/wheelsetSelectionAssistant').WheelsetSelectionRequestDraft | null
     pendingProductReference?: Record<string, any> | null
   }
@@ -429,16 +413,9 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const isMobileViewport = useMediaQuery('(max-width: 767px)')
 const dialogStack = useDialogStack()
-const {
-  isChatCollapsed,
-  isChatModalReady,
-  markChatModalReady,
-  toggleChatCollapse,
-} = useChatWidget()
 const dialogStackId = createDialogStackId('whatsapp-chat-modal')
-const chatDrawerHandleRef = ref<HTMLButtonElement | null>(null)
-const shouldFocusChatDrawerHandleAfterEnter = ref(false)
 const agentPickerOpen = ref(false)
 let unregisterDialogStack: (() => void) | null = null
 
@@ -487,7 +464,6 @@ const {
   openOrderPicker,
   openCustomerServiceProductSearchModal,
   closeCustomerServiceProductSearchModal,
-  dismissDetachedChatOverlays,
   clearPendingProductReference,
   handleWarrantyLoginRequest,
   handleChatAuthSuccess,
@@ -530,6 +506,11 @@ const handleWhatsAppEscape = () => {
   handleClose()
 }
 
+useVisibleOverlayBackRegistration('whatsapp-agent-picker', () => agentPickerOpen.value, () => {
+  agentPickerOpen.value = false
+})
+useVisibleOverlayBackRegistration('whatsapp-history-drawer', () => historyDrawerVisible.value, handleHistoryDrawerClose)
+
 const syncDialogStack = (isOpen: boolean) => {
   if (isOpen && !unregisterDialogStack) {
     unregisterDialogStack = dialogStack.register(dialogStackId, handleWhatsAppEscape, {
@@ -556,6 +537,35 @@ onBeforeUnmount(() => {
 
 const queuedConversationProductReference = ref<Record<string, any> | null>(
   props.conversation?.pendingProductReference || null
+)
+
+const queuedConversationInitialMessage = ref(String(props.conversation?.pendingInitialMessage || '').trim())
+
+const applyQueuedConversationInitialMessage = () => {
+  const initialMessage = queuedConversationInitialMessage.value
+  if (!initialMessage || !selectedAgent.value?.id) return
+
+  const existingDraft = newMessage.value.trim()
+  if (!existingDraft.includes(initialMessage)) {
+    newMessage.value = existingDraft ? `${existingDraft}\n\n${initialMessage}` : initialMessage
+  }
+  activeTab.value = 'chat'
+  queuedConversationInitialMessage.value = ''
+}
+
+watch(
+  () => props.conversation?.pendingInitialMessage,
+  (message) => {
+    queuedConversationInitialMessage.value = String(message || '').trim()
+    applyQueuedConversationInitialMessage()
+  },
+  { immediate: true },
+)
+
+watch(
+  () => selectedAgent.value?.id,
+  () => applyQueuedConversationInitialMessage(),
+  { flush: 'post' },
 )
 
 const applyQueuedConversationProductReference = () => {
@@ -616,35 +626,16 @@ const toggleAgentPicker = () => {
   agentPickerOpen.value = !agentPickerOpen.value
 }
 
-const toggleChatDrawerCollapse = () => {
-  if (!isChatCollapsed.value) {
-    agentPickerOpen.value = false
-    dismissDetachedChatOverlays()
-  }
-  toggleChatCollapse()
-}
-
 const handleAgentPickerSelect = (agent: any) => {
   selectAgent(agent)
   showAgentSelectionPanel.value = false
   agentPickerOpen.value = false
 }
 
-const handleChatModalEnter = () => {
-  if (isChatModalReady.value) return
-
-  shouldFocusChatDrawerHandleAfterEnter.value = Boolean(
-    typeof document !== 'undefined'
-    && document.activeElement instanceof HTMLElement
-    && document.activeElement.hasAttribute('data-storefront-chat-entry-handle'),
-  )
-  markChatModalReady()
-}
-
-const handleChatModalAfterEnter = () => {
-  if (shouldFocusChatDrawerHandleAfterEnter.value) {
-    chatDrawerHandleRef.value?.focus()
-    shouldFocusChatDrawerHandleAfterEnter.value = false
+const focusCustomerServiceChatDialog = (chatMask: Element) => {
+  const chatDialog = chatMask.querySelector<HTMLElement>('#chat-drawer-dialog')
+  if (chatDialog && !chatDialog.contains(document.activeElement)) {
+    chatDialog.focus({ preventScroll: true })
   }
 }
 
@@ -774,13 +765,6 @@ const handleChatModalAfterEnter = () => {
   pointer-events: auto;
   background: rgba(15, 23, 42, 0.24);
   backdrop-filter: blur(2px);
-  transition: opacity 320ms ease;
-}
-
-.chat-drawer-backdrop--hidden {
-  opacity: 0;
-  pointer-events: none;
-  backdrop-filter: none;
 }
 
 .chat-drawer-stage {
@@ -788,16 +772,11 @@ const handleChatModalAfterEnter = () => {
   z-index: 1;
   display: flex;
   width: clamp(22.5rem, 42vw, 47.5rem);
-  max-width: min(47.5rem, calc(100vw - 2.5rem));
+  max-width: 100%;
   height: 100%;
   min-height: 0;
   flex-direction: column;
   pointer-events: none;
-  transition: transform 320ms cubic-bezier(0.2, 0.75, 0.25, 1);
-}
-
-.chat-drawer-stage--collapsed {
-  transform: translateX(100%);
 }
 
 .chat-drawer-panel-region {
@@ -829,43 +808,10 @@ const handleChatModalAfterEnter = () => {
   flex: 0 0 auto;
 }
 
-.chat-drawer-handle {
-  position: absolute;
-  top: 50%;
-  left: -2.75rem;
-  z-index: 90;
-  display: grid;
-  width: 2.75rem;
-  height: 5.25rem;
-  transform: translateY(-50%);
-  place-items: center;
-  border: 1px solid var(--tz-border-subtle);
-  border-right: 0;
-  border-color: #059669;
-  border-radius: 1.5rem 0 0 1.5rem;
-  background: #404040;
-  color: #fff;
-  box-shadow:
-    -4px 8px 22px rgba(15, 23, 42, 0.16),
-    0 0 0 2px rgba(5, 150, 105, 0.2);
-  cursor: pointer;
-  pointer-events: auto;
-  transition: color 160ms ease, background-color 160ms ease;
-}
-
-.chat-drawer-handle:hover {
-  background: #262626;
-}
-
-.chat-drawer-handle:focus-visible {
-  outline: 2px solid var(--tz-form-control-focus-border);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .chat-drawer-backdrop,
-  .chat-drawer-stage {
-    transition-duration: 0.01ms;
+@media (max-height: 480px) {
+  .chat-drawer-top-bar > div,
+  .chat-agent-header > div:first-child {
+    padding-block: 0.25rem;
   }
 }
 
@@ -898,19 +844,57 @@ const handleChatModalAfterEnter = () => {
 }
 
 @media (max-width: 767px) {
+  .chat-drawer-mask {
+    align-items: center;
+  }
+
+  .chat-drawer-mask.fade-enter-active,
+  .chat-drawer-mask.fade-leave-active {
+    transition: none;
+  }
+
+  .chat-drawer-mask.fade-enter-from,
+  .chat-drawer-mask.fade-enter-to,
+  .chat-drawer-mask.fade-leave-from,
+  .chat-drawer-mask.fade-leave-to {
+    opacity: 1;
+  }
+
+  .chat-drawer-mask.fade-enter-active .chat-drawer-backdrop,
+  .chat-drawer-mask.fade-leave-active .chat-drawer-backdrop {
+    transition: opacity 160ms ease-out;
+  }
+
+  .chat-drawer-mask.fade-enter-from .chat-drawer-backdrop,
+  .chat-drawer-mask.fade-leave-to .chat-drawer-backdrop {
+    opacity: 0;
+  }
+
+  .chat-drawer-mask.fade-enter-active .chat-drawer-stage,
+  .chat-drawer-mask.fade-leave-active .chat-drawer-stage {
+    transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .chat-drawer-mask.fade-enter-from .chat-drawer-stage,
+  .chat-drawer-mask.fade-leave-to .chat-drawer-stage {
+    transform: translateX(100%);
+  }
+
+  .chat-drawer-mask.fade-enter-to .chat-drawer-stage,
+  .chat-drawer-mask.fade-leave-from .chat-drawer-stage {
+    transform: translateX(0);
+  }
+
   .chat-drawer-stage {
     width: 100%;
     max-width: 100%;
-  }
-
-  .chat-drawer-handle {
-    left: -2.5rem;
-    width: 2.5rem;
-    height: 4.75rem;
+    max-height: var(--tz-mobile-dialog-max-height);
   }
 
   .chat-drawer-panel-surface {
-    border-radius: 1rem 0 0 1rem;
+    border-right: 1px solid var(--tz-border-subtle);
+    border-radius: 0.75rem;
   }
 
   .chat-history-shell {

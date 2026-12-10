@@ -84,6 +84,7 @@ const { siteSettings } = useSiteSettings()
 const { locale, t } = useI18n()
 const { loadPageMessages } = usePageMessages('companyContact')
 const { loadPageMessages: loadPartnershipPageMessages } = usePageMessages('companyGlobalPartners')
+const { loadPageMessages: loadPartnershipInquiryPageMessages } = usePageMessages('companyPartnerCollaborationInquiry')
 
 const props = withDefaults(defineProps<{
   chatSource?: string
@@ -105,6 +106,7 @@ async function loadContactAndSelectedPartnershipTranslationMessages(requestedLoc
   await Promise.all([
     loadPageMessages(requestedLocale),
     selectedPartnershipChannel.value ? loadPartnershipPageMessages(requestedLocale) : Promise.resolve(),
+    selectedPartnershipChannel.value ? loadPartnershipInquiryPageMessages(requestedLocale) : Promise.resolve(),
   ])
 }
 

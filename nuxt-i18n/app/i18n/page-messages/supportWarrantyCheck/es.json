@@ -1,0 +1,45 @@
+{
+  "title": "Consulta de garantía",
+  "subtitle": "Consulta el estado de la garantía de tu producto",
+  "loginRequired": "Inicia sesión para consultar la garantía de tu producto.",
+  "loginButton": "Iniciar sesión",
+  "inputLabel": "Introduce tu número de pedido:",
+  "inputPlaceholder": "Por ejemplo: TZ202608230001",
+  "checkButton": "Consultar",
+  "helpText": "Después del envío, utiliza tu número de pedido para consultar los artículos enviados y la garantía que les queda.",
+  "months": "meses",
+  "days": "días",
+  "result": {
+    "valid": "Garantía vigente",
+    "expired": "Garantía caducada",
+    "notFound": "No se encontró el envío"
+  },
+  "fields": {
+    "orderNumber": "Número de pedido",
+    "productType": "Tipo de producto",
+    "productName": "Nombre del producto",
+    "shipDate": "Fecha de envío",
+    "warrantyPeriod": "Periodo de garantía",
+    "warrantyUntil": "Garantía hasta",
+    "remaining": "Tiempo restante",
+    "expiredAgo": "Caducada hace {days} días"
+  },
+  "records": {
+    "title": "Historial de servicio",
+    "noRecords": "No hay registros de servicio"
+  },
+  "actions": {
+    "checkAnother": "Consultar otro pedido",
+    "contactSupport": "Contactar con atención al cliente"
+  },
+  "errors": {
+    "notFoundMessage": "No encontramos ningún registro de envío para el número de pedido: {code}",
+    "checkTips": {
+      "0": "Comprueba que has escrito el número de pedido exactamente como aparece en tu pedido.",
+      "1": "Contacta con atención al cliente si sigues sin encontrar el pedido enviado."
+    },
+    "errorContact": "Si crees que se trata de un error, ponte en contacto con nosotros."
+  },
+  "cardDesc": "Introduce tu número de pedido para consultar los artículos enviados, la garantía restante y el historial de servicio.",
+  "checkNow": "Consultar ahora"
+}

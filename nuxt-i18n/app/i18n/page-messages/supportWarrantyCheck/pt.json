@@ -1,0 +1,45 @@
+{
+  "title": "Consulta de garantia",
+  "subtitle": "Consulte o estado da garantia do seu produto",
+  "loginRequired": "Inicie sessão para consultar a garantia do produto.",
+  "loginButton": "Iniciar sessão",
+  "inputLabel": "Introduza o número da encomenda:",
+  "inputPlaceholder": "Por exemplo: TZ202608230001",
+  "checkButton": "Consultar",
+  "helpText": "Após a expedição, utilize o número da encomenda para consultar os artigos enviados e o período de garantia restante.",
+  "months": "meses",
+  "days": "dias",
+  "result": {
+    "valid": "Garantia válida",
+    "expired": "Garantia expirada",
+    "notFound": "Envio não encontrado"
+  },
+  "fields": {
+    "orderNumber": "Número da encomenda",
+    "productType": "Tipo de produto",
+    "productName": "Nome do produto",
+    "shipDate": "Data de envio",
+    "warrantyPeriod": "Período de garantia",
+    "warrantyUntil": "Garantia até",
+    "remaining": "Tempo restante",
+    "expiredAgo": "Expirada há {days} dias"
+  },
+  "records": {
+    "title": "Histórico de assistência",
+    "noRecords": "Sem registos de assistência"
+  },
+  "actions": {
+    "checkAnother": "Consultar outra encomenda",
+    "contactSupport": "Contactar o apoio ao cliente"
+  },
+  "errors": {
+    "notFoundMessage": "Não encontrámos um registo de envio para o número de encomenda: {code}",
+    "checkTips": {
+      "0": "Confirme se introduziu o número exatamente como aparece na encomenda.",
+      "1": "Contacte o apoio ao cliente se continuar sem encontrar a encomenda expedida."
+    },
+    "errorContact": "Se considerar que se trata de um erro, contacte-nos."
+  },
+  "cardDesc": "Introduza o número da encomenda para consultar os artigos enviados, o período de garantia e o histórico de assistência.",
+  "checkNow": "Consultar agora"
+}

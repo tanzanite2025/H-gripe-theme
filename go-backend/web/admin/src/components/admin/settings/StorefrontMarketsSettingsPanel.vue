@@ -86,7 +86,7 @@
     </div>
 
     <Dialog :open="dialogOpen" @update:open="dialogOpen = $event">
-      <DialogContent size="full" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
+      <DialogContent size="full" mobile-height="available" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
         <form class="space-y-6" @submit.prevent="saveMarket">
           <DialogHeader>
             <DialogTitle>{{ dialogMode === 'create' ? '新增市场' : '编辑市场' }}</DialogTitle>

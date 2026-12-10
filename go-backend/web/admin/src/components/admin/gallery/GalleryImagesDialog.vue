@@ -1,6 +1,6 @@
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent size="xl" class="max-h-[92dvh] overflow-y-auto p-0" @open-auto-focus.prevent>
+    <DialogContent size="xl" mobile-height="available" class="max-h-[92dvh] overflow-y-auto p-0" @open-auto-focus.prevent>
       <DialogHeader class="border-b px-5 py-4 pr-12">
         <DialogTitle>{{ currentGallery ? galleryTitle(currentGallery) : '图库图片' }}</DialogTitle>
         <DialogDescription>查看和维护图库内图片、缩略图、标签及展示顺序。</DialogDescription>

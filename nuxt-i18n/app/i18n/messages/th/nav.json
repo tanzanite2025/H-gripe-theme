@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "ช่องว่างระหว่างยางกับเฟรม",
+    "schwalbeCircumference": "เส้นรอบวงยาง Schwalbe",
+    "tubeless": "ยางแบบไม่มียางในและการติดตั้ง",
+    "overview": "ภาพรวมการเลือกซื้อ",
+    "safetyInstructions": "คำแนะนำด้านความปลอดภัย",
+    "sampleAssembly": "ประกอบล้อและสั่งทำตามต้องการ",
+    "appearanceLogo": "รูปลักษณ์และโลโก้"
+  }
 }

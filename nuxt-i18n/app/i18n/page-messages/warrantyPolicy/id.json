@@ -1,0 +1,63 @@
+{
+  "title": "Kebijakan Garansi Lanjutan",
+  "sections": {
+    "applicableProducts": {
+      "title": "Produk yang tercakup",
+      "items": {
+        "0": "Kebijakan ini berlaku untuk semua roda dan pelek yang memenuhi syarat.",
+        "1": "Gunakan filter produk di situs kami untuk mengetahui seri wheelset Anda."
+      }
+    },
+    "coverageOptions": {
+      "title": "Pilihan cakupan",
+      "items": {
+        "0": "Garansi 5 tahun: berlaku selama lima tahun sejak tanggal pembelian tanpa biaya tambahan.",
+        "1": "Garansi seumur hidup: tingkatkan menjadi perlindungan seumur hidup dengan biaya 100 USD per pelek."
+      }
+    },
+    "policyConditions": {
+      "title": "Ketentuan kebijakan",
+      "manufacturingDefects": {
+        "title": "1. Cacat produksi",
+        "items": {
+          "0": "Dalam 30 hari sejak barang diterima: kami akan mengganti pelek dan menanggung biaya pengiriman.",
+          "1": "Setelah 31 hari dan selama masa garansi: kami akan mengganti pelek, tetapi biaya pengiriman ditanggung pelanggan."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Peningkatan produk",
+        "items": {
+          "0": "Kami berhak mengganti pelek Anda dengan model yang lebih kuat dan tahan lama.",
+          "1": "Jika model tidak lagi diproduksi, kami akan menggantinya dengan model setara terbaru tanpa biaya."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Tidak dapat dialihkan",
+        "body": "Garansi ini hanya berlaku bagi pembeli pertama dan tidak dapat dialihkan."
+      },
+      "claimTimeframe": {
+        "title": "4. Batas waktu klaim",
+        "items": {
+          "0": "Masalah pada produk pengganti harus dilaporkan dalam 7 hari sejak diterima.",
+          "1": "Masa garansi dihitung dari tanggal pembelian awal dan tidak dimulai ulang setelah penggantian."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Pengecualian",
+      "intro": "Garansi ini tidak mencakup:",
+      "items": {
+        "0": "Perakitan atau perawatan yang tidak tepat oleh teknisi yang tidak berwenang.",
+        "1": "Pemasangan komponen, aksesori, atau ban yang tidak kompatibel.",
+        "2": "Kerusakan akibat kecelakaan, benturan, penyalahgunaan, panas, atau ketidakpatuhan terhadap panduan penggunaan.",
+        "3": "Masalah jari-jari, nipel, atau perakitan jika roda tidak dirakit oleh tim kami.",
+        "4": "Keausan normal, termasuk bantalan, stiker, dan sejenisnya."
+      }
+    },
+    "contact": {
+      "title": "Kontak",
+      "emailLabel": "Email:",
+      "submitClaim": "Ajukan klaim"
+    }
+  }
+}

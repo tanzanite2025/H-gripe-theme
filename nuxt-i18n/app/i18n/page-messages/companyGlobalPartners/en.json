@@ -16,36 +16,7 @@
     "contactPanelTitle": "Discuss your partnership needs",
     "contactPanelDescription": "Use email or service chat to introduce your project and discuss the applicable partnership terms.",
     "oemOdmDetails": "OEM / ODM capabilities and process",
-    "inquiryForm": {
-      "eyebrow": "Global partnerships",
-      "title": "Tell us about your project",
-      "description": "Share your contact details and partnership needs. We will add your enquiry to customer service chat and notify the support team by email.",
-      "partnershipType": "Partnership channel",
-      "businessType": "I am a",
-      "organization": "Company or organization",
-      "name": "Contact name",
-      "email": "Email address",
-      "whatsapp": "WhatsApp number (optional)",
-      "wechat": "WeChat ID or phone (optional)",
-      "message": "Project details and requirements",
-      "deliveryNote": "Your enquiry will be saved in the customer service conversation and emailed to the active support team.",
-      "cancel": "Cancel",
-      "submit": "Send enquiry",
-      "sending": "Sending...",
-      "submitFailed": "We could not send your enquiry. Please check your connection and try again.",
-      "emailDeliveryFailed": "Your enquiry is saved in customer service chat, but the support email notification could not be sent. Open the chat to continue with the support team.",
-      "openChat": "Open customer service chat",
-      "businessTypes": {
-        "brand": "Bicycle brand",
-        "bikeShop": "Bike shop or dealer",
-        "wheelBuilder": "Independent wheel builder",
-        "team": "Team or cycling club",
-        "rider": "Individual rider",
-        "other": "Other"
-      }
-    },
     "oemOdm": {
-      "title": "OEM / ODM Brand Manufacturing",
       "audience": "For bicycle brands and product teams",
       "description": "Develop private-label rims and custom wheelsets around your product requirements.",
       "features": {
@@ -58,7 +29,6 @@
       "emailSubject": "OEM / ODM enquiry: minimum orders and lead times"
     },
     "dealerBuilder": {
-      "title": "Dealer & Builder Wholesale",
       "audience": "For bike shops and independent wheel builders",
       "description": "Source components for your shop or wheel-building business through our wholesale channel.",
       "features": {
@@ -71,7 +41,6 @@
       "emailSubject": "Dealer / builder wholesale enquiry"
     },
     "teamsAndAmbassadors": {
-      "title": "Racing Teams & Ambassadors",
       "audience": "For clubs, professional and amateur riders",
       "description": "Discuss sponsorship and equipment validation through training, riding and racing.",
       "features": {

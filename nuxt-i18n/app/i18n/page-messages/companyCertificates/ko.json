@@ -1,0 +1,48 @@
+{
+  "title": "인증서",
+  "hero": {
+    "title": "인증된",
+    "highlight": "품질과 안전",
+    "description": "당사 제품은 UCI 승인을 받았으며 국제 표준 ISO 4210의 요구사항을 넘어 모든 라이딩의 안전을 뒷받침합니다."
+  },
+  "uci": {
+    "status": "공식 인증",
+    "title": "UCI 승인 휠",
+    "description": "당사 휠은 국제사이클연맹(UCI)이 요구하는 엄격한 충격 테스트를 통과했습니다. UCI가 승인한 모든 도로, 트랙, 사이클로크로스 경기에 사용할 수 있습니다.",
+    "viewWebsite": "UCI 웹사이트에서 보기",
+    "sticker": "UCI 승인\n스티커"
+  },
+  "standards": {
+    "title": "국제 표준 준수",
+    "description": "SGS와 Intertek을 비롯한 주요 독립 시험 기관의 검증을 받았습니다.",
+    "viewReport": "시험 보고서 보기",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "자전거 안전 요구사항 — 제7부: 휠과 림의 시험 방법."
+      },
+      "sgs": {
+        "title": "SGS 충격 시험",
+        "description": "표준 요구 수준을 초과하는 에너지로 실시하는 수직 충격 시험."
+      },
+      "intertek": {
+        "title": "Intertek 피로 시험",
+        "description": "장기 내구성과 신뢰성을 확인하는 동적 피로 시험."
+      }
+    }
+  },
+  "internal": {
+    "title": "자체 기준",
+    "bodyBefore": "표준을 충족하는 데 그치지 않고 더 높은 기준을 세웁니다. 엄격한 자체 시험 프로토콜에 따라 도로 주행 조건을 모사하고 ISO 4210 요구사항보다 ",
+    "bodyHighlight": "120%~150%",
+    "bodyAfter": "더 높은 힘을 적용합니다.",
+    "stats": {
+      "testCycles": "시험 사이클",
+      "qcInspection": "품질 검사",
+      "warrantyValue": "3년",
+      "warranty": "보증",
+      "support": "지원"
+    }
+  },
+  "feedbackTitle": "인증서 페이지에 대한 의견을 남겨 주세요"
+}

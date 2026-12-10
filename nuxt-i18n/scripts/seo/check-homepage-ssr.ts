@@ -53,14 +53,23 @@ walk(document, (node) => {
 })
 
 if (deferredWrappers.length !== 9) {
-  throw new Error(`Expected 9 non-blank deferred wrappers in homepage SSR HTML, found ${deferredWrappers.length}.`)
+  throw new Error(`Expected 9 deferred wrappers in homepage SSR HTML, found ${deferredWrappers.length}.`)
 }
 
 for (const [index, wrapper] of deferredWrappers.entries()) {
   const hasElementChild = (wrapper.childNodes || []).some((child) => Boolean(child.tagName))
   const content = textContent(wrapper).replace(/\s+/g, ' ').trim()
 
-  if (!hasElementChild || !content) {
+  if (hasElementChild && content) continue
+
+  let hasEmptyCategoryPlaceholder = false
+  walk(wrapper, (node) => {
+    const classes = getAttribute(node, 'class').split(/\s+/)
+    if (classes.includes('home-ride-category-strip__empty') && getAttribute(node, 'aria-hidden') === 'true') {
+      hasEmptyCategoryPlaceholder = true
+    }
+  })
+  if (!hasEmptyCategoryPlaceholder) {
     throw new Error(`Deferred wrapper ${index + 1} is blank in homepage SSR HTML.`)
   }
 }
@@ -84,6 +93,15 @@ for (const id of requiredIds) {
     throw new Error(`Homepage SSR HTML is missing required section #${id}.`)
   }
 }
+
+walk(document, (node) => {
+  if (getAttribute(node, 'id') !== 'home-ride-category-strip') return
+  walk(node, (categoryContent) => {
+    if (categoryContent.tagName === 'img' || categoryContent.tagName === 'source') {
+      throw new Error('Homepage category images must wait until their cards enter the viewport.')
+    }
+  })
+})
 
 if (!/\bclass=["'][^"']*\bhome-faq\b[^"']*["']/i.test(html) || !html.includes('Frequently Asked Questions')) {
   throw new Error('Homepage SSR HTML is missing the FAQ preview content.')
@@ -175,6 +193,6 @@ if (eagerlyReferencedDeferredAssets.length > 0) {
 }
 
 console.log(
-  `Homepage SSR checks passed: ${deferredWrappers.length} populated wrappers, `
+  `Homepage SSR checks passed: ${deferredWrappers.length} rendered wrappers, `
   + `${deferredAssetPaths.length} deferred assets excluded from modulepreload/prefetch, no speculative JS/CSS prefetch.`,
 )

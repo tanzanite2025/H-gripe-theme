@@ -3,6 +3,19 @@
     "loading": "メニューを読み込んでいます…",
     "loadFailed": "メニューを読み込めませんでした。もう一度お試しください。"
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "メインナビゲーション",
+    "previousCategories": "前のカテゴリ",
+    "nextCategories": "次のカテゴリ",
+    "sections": {
+      "products": "ショップ",
+      "technology": "技術情報",
+      "resources": "資料",
+      "support": "サポート",
+      "company": "会社情報",
+      "guides": "ガイド"
+    }
+  },
   "searchHint": {
     "title": "製品とFAQを検索",
     "body": "クリックして製品検索、FAQ検索などを開きます。"
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "商品名やキーワードから商品を探せます。",
+      "faqDescription": "よくある質問と回答を検索できます。",
+      "pagesDescription": "ページ名、キーワード、URLからページを探せます。",
+      "blogDescription": "ブログの記事やカテゴリを閲覧できます。"
     }
   }
 }

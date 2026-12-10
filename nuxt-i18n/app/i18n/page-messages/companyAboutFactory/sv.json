@@ -1,0 +1,129 @@
+{
+  "title": "Fabrik",
+  "intro": {
+    "history": {
+      "title": "Historia & expertis",
+      "description": "Började 2013 i Xiamen, Kina. Vi är specialiserade på att tillverka cykelfälgar och hjul i kolfiber, med framgång förnya och industrialisera utbudet av lätta kolfiberfälgar till cykelindustrin."
+    },
+    "scale": {
+      "title": "Skala & Kapacitet",
+      "description": "Fler än 20 erfarna ingenjörer inom forskning och utveckling (R&D) samt fler än 250 medarbetare. Månadskapaciteten är 25,000 fälgar. Samtliga fälgar genomgår 100% kvalitetstestning och inspektion för att säkerställa att de uppfyller UCI/ISO-standarderna."
+    },
+    "innovation": {
+      "title": "Innovation & Teknik",
+      "description": "Flera patenterade teknologier stödjer produktionen. Vi använder främst Toray kolfiber, inklusive T700 blandat med T800/T1000, för att balansera vikt, styvhet och hållbarhet."
+    },
+    "leader": {
+      "title": "Branschledare",
+      "description": "Vi är en pålitlig OEM/ODM-leverantör inom kolfiberfälgindustrin, med starka relationer med cykelmärken över hela världen."
+    }
+  },
+  "process": {
+    "title": "Tillverkningsprocess",
+    "description": "Från råmaterial till slutförpackning: precision i varje steg.",
+    "stepLabel": "Steg"
+  },
+  "steps": {
+    "step01": {
+      "title": "Förbered och kontrollera epoxiharts",
+      "description": "Vi köper in råvaror från pålitliga leverantörer och producerar det optimala epoxihartsen för kolfälgar.",
+      "alt": "Epoxihartsberedningsverkstad"
+    },
+    "step02": {
+      "title": "Producera prepregs i kol",
+      "description": "Olika typer av kolfibrer från Toray Japan är mättade med epoxiharts genom vävmaskiner för att producera kolprepregs.",
+      "alt": "Verkstad för tillverkning av kolprepreg"
+    },
+    "step03": {
+      "title": "Förvara prepregs vid stabil temperatur",
+      "description": "Carbon prepregs hålls vid -5°C, en stabil temperatur som bevarar hartset i optimalt skick.",
+      "alt": "Carbon prepreg förråd"
+    },
+    "step04": {
+      "title": "Skär kolplåtar till exakta vinklar",
+      "description": "Ark skärs till 0, +/-45, +/-30 och +/-90 grader och skärs sedan exakt i bitar.",
+      "alt": "Verkstad för skärande kolplåt"
+    },
+    "step05": {
+      "title": "Förbered lamineringar för fälgsektioner",
+      "description": "Laminering förbereder olika fälgsektioner med kolplåtar så att produkten kan arrangeras lättare samtidigt som vikt, hållbarhet och styvhet balanseras.",
+      "alt": "Förberedelseverkstad för kolfälglaminering"
+    },
+    "step06": {
+      "title": "Premold och handlayup",
+      "description": "Tekniker lägger för hand tyglager från yttre till inre, jämnar ut varje överlappning för att undvika rynkor, frakturer och luftbubblor innan de stänger förformen.",
+      "alt": "Carbon rim premold och hand layup workshop"
+    },
+    "step07": {
+      "title": "Härda fälgar under värme och tryck",
+      "description": "Kompletta formar flyttas till formningsmaskiner där värme och tryck kontrolleras noggrant och övervakas i härdningsugnar.",
+      "alt": "Verkstad för formgjutning av kolfälgar"
+    },
+    "step08": {
+      "title": "Inspektera varje fälg visuellt",
+      "description": "Alla fälgar inspekteras med avseende på utseende och uppenbara defekter innan man går vidare till nästa process.",
+      "alt": "Kontroll av kolfälgens utseende"
+    },
+    "step09": {
+      "title": "Borra eker och ventilhål",
+      "description": "Fälgar borras på CNC-maskiner av flygkvalitet med kompositspecifika bitar för att säkerställa korrekta vinklar och rena hål.",
+      "alt": "CNC-bearbetningsverkstad för kolfälgar"
+    },
+    "step10": {
+      "title": "Kontrollera fälgvikten exakt",
+      "description": "Viktstandarder är strikt kontrollerade, med mått exakta till 1 gram.",
+      "alt": "Viktdetektering av kolfälgar"
+    },
+    "step11": {
+      "title": "Förbered ytor genom slipning",
+      "description": "Efter besiktning flyttas fälgar till slipverkstaden för att förbereda ytor för nästa processer.",
+      "alt": "Verkstad för slipning av kolfälgar"
+    },
+    "step12": {
+      "title": "Förfina kritiska ytor",
+      "description": "Efter slipning går fälgar till slipning för att förfina nyckelytor och säkerställa konsistens.",
+      "alt": "Verkstad för slipning av kolfälgar"
+    },
+    "step13": {
+      "title": "Hantera fina detaljer",
+      "description": "En dedikerad verkstad fokuserar på fälgdetaljer så att små efterbehandlingsbeslut inte kompromissar med kvaliteten.",
+      "alt": "Verkstad för detaljbehandling av kolfälgar"
+    },
+    "step14": {
+      "title": "Utför ytterligare tester",
+      "description": "Dräneringshål, ekerhål och utseende kontrolleras igen före leverans.",
+      "alt": "Ytterligare kolfälgar testverkstad"
+    },
+    "step15": {
+      "title": "Applicera ytbehandlingar vid behov",
+      "description": "Ultralätta fälgar är lackfria, medan traditionella fälgar får blank, matt eller anpassad finish i målningsverkstaden.",
+      "alt": "Verkstad för målning av kolfälgar"
+    },
+    "step16": {
+      "title": "Sätt på dekaler för vattenrutschbana",
+      "description": "Fälgar som kräver vattenrutschkana dekaler bearbetas här för varumärke och grafik.",
+      "alt": "Verkstad för dekaler för vattenrutschbanor i kolfälgar"
+    },
+    "step17": {
+      "title": "Laser carve logotyper och märken",
+      "description": "Fälgar som kräver laserskurna logotyper bearbetas här för en hållbar, exakt finish.",
+      "alt": "Verkstad för lasergravering av kolfälgar"
+    },
+    "step18": {
+      "title": "Slutbesiktning och packning",
+      "description": "Alla fälgar inspekteras igen, skyddas med skumpåsar och packas försiktigt i kartonger.",
+      "alt": "Kolfälgarbesiktning och packningsverkstad"
+    },
+    "step19": {
+      "title": "Förvara fälgar i ett organiserat lager",
+      "description": "Tydlig klassificering och överensstämmelse med lagerdrift hjälper till att upprätthålla modell- och ordernoggrannhet.",
+      "alt": "Lager av kolfälgar"
+    }
+  },
+  "seo": {
+    "title": "Cykelfälgfabrik i kolfiber och tillverkningsprocess",
+    "description": "Utforska vår tillverkning av cykelfälg och hjul i kolfiber, från harts och prepreg till uppläggning, gjutning, CNC-bearbetning, efterbehandling, inspektion och packning.",
+    "imageAlt": "CNC-bearbetningsverkstad i cykelfälgfabriken i kolfiber",
+    "breadcrumbHome": "Hem"
+  }
+}

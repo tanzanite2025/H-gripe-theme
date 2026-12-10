@@ -2,6 +2,7 @@
   <Dialog :open="Boolean(conversation)" @update:open="closeConversationHistoryWhenDismissed">
     <DialogContent
       size="md"
+      mobile-height="available"
       class="flex h-[760px] max-w-[calc(100dvw-2rem)] flex-col gap-0 overflow-hidden p-0 data-[size=md]:w-[800px]"
     >
       <DialogHeader class="shrink-0 border-b px-5 py-4 pr-14 text-left">

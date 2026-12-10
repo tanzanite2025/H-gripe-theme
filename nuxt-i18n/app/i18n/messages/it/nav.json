@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Spazio tra pneumatico e telaio",
+    "schwalbeCircumference": "Circonferenza degli pneumatici Schwalbe",
+    "tubeless": "Pneumatici tubeless e montaggio",
+    "overview": "Panoramica sull’acquisto",
+    "safetyInstructions": "Istruzioni di sicurezza",
+    "sampleAssembly": "Assemblaggio e ruote su misura",
+    "appearanceLogo": "Finiture e loghi"
+  }
 }

@@ -1,0 +1,21 @@
+{
+  "title": "Garanti",
+  "tabs": {
+    "damagedLost": {
+      "label": "Skadade eller saknade varor",
+      "description": "Vad du ska göra om en vara kommer fram skadad eller saknas i leveransen."
+    },
+    "warranty": {
+      "label": "Garanti",
+      "description": "Information om omfattning, giltighetstid och hur du inleder ett garantiärende."
+    },
+    "accidentalDamage": {
+      "label": "Olycksskador",
+      "description": "Hjälp vid olycksskador som uppstår under användning eller hantering."
+    },
+    "submitWarranty": {
+      "label": "Skicka in ett garantiärende",
+      "description": "Skicka in dokument och starta ett garantiärende."
+    }
+  }
+}

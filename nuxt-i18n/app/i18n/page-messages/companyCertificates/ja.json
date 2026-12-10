@@ -1,0 +1,48 @@
+{
+  "title": "認証・証明書",
+  "hero": {
+    "title": "認証された",
+    "highlight": "品質と安全性",
+    "description": "当社製品はUCIの承認を受け、国際規格ISO 4210の要求事項を上回る性能を備え、毎回のライドの安全を支えます。"
+  },
+  "uci": {
+    "status": "公式認証",
+    "title": "UCI承認ホイール",
+    "description": "当社のホイールは、国際自転車競技連合（UCI）が定める厳格な衝撃試験に合格しています。UCI公認のロード、トラック、シクロクロスの各レースで使用できます。",
+    "viewWebsite": "UCI公式サイトで見る",
+    "sticker": "UCI承認\nステッカー"
+  },
+  "standards": {
+    "title": "国際規格への適合",
+    "description": "SGSやIntertekを含む、主要な第三者試験機関による検証を受けています。",
+    "viewReport": "試験報告書を見る",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "自転車の安全要件―第7部：車輪およびリムの試験方法。"
+      },
+      "sgs": {
+        "title": "SGS衝撃試験",
+        "description": "規格の要求を上回るエネルギー水準で行う垂直衝撃試験。"
+      },
+      "intertek": {
+        "title": "Intertek疲労試験",
+        "description": "長期的な耐久性と信頼性を確認する動的疲労試験。"
+      }
+    }
+  },
+  "internal": {
+    "title": "社内基準",
+    "bodyBefore": "基準を満たすだけでなく、さらに高い水準を目指しています。厳格な社内試験では、実走行を想定した条件で、ISO 4210の要求を",
+    "bodyHighlight": "120%～150%",
+    "bodyAfter": "上回る力をホイールに加えています。",
+    "stats": {
+      "testCycles": "試験サイクル",
+      "qcInspection": "品質検査",
+      "warrantyValue": "3年間",
+      "warranty": "保証",
+      "support": "サポート"
+    }
+  },
+  "feedbackTitle": "認証・証明書ページへのご意見をお寄せください"
+}

@@ -1,24 +1,27 @@
 import { computed } from 'vue'
-import { useAsyncData } from '#imports'
+import { useI18n } from '#imports'
+import { useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse'
 import { fetchAllUrlSearchData } from '~/data/url-search/backend'
+import { normalizeStorefrontLocaleCode } from '~/utils/storefrontLocales'
 
 export async function useUrlSearchCatalog() {
   const { locale } = useI18n()
+  const requestedLocale = computed(() => normalizeStorefrontLocaleCode(locale.value) || 'en')
   const {
-    data: asyncUrlSearchProfiles,
+    data: urlSearchProfiles,
     pending,
     error,
     refresh: refreshUrlSearchCatalog,
-  } = await useAsyncData(
-    () => `url-search-catalog-${locale.value}`,
-    () => fetchAllUrlSearchData(),
-    { watch: [locale] },
+  } = await useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse(
+    () => `url-search-catalog-${requestedLocale.value}`,
+    () => fetchAllUrlSearchData(requestedLocale.value),
+    { lazy: false },
   )
 
-  const urlSearchProfiles = computed(() => asyncUrlSearchProfiles.value || [])
+  const profiles = computed(() => urlSearchProfiles.value || [])
 
   return {
-    urlSearchProfiles,
+    urlSearchProfiles: profiles,
     pending,
     error,
     refreshUrlSearchCatalog,

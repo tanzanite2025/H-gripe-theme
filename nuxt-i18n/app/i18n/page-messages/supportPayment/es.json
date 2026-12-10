@@ -1,0 +1,89 @@
+{
+  "title": "Pago",
+  "hero": {
+    "eyebrow": "Pago seguro",
+    "title": "Paga con un método que conoces y disfruta de protección en cada paso.",
+    "description": "Trabajamos con proveedores de pago de confianza y verificamos el resultado en nuestro servidor antes de considerar pagado un pedido. Los datos sensibles de la tarjeta quedan en manos del proveedor de pago y nuestra tienda no los almacena.",
+    "https": "Pago cifrado con HTTPS",
+    "links": {
+      "ourStory": "Nuestra historia",
+      "shipping": "Información de envío",
+      "testReport": "Informe de pruebas"
+    }
+  },
+  "methods": {
+    "eyebrow": "Métodos admitidos",
+    "title": "Elige un método de pago de los que se muestran al finalizar la compra",
+    "description": "Los métodos disponibles pueden variar según el pedido y la región. En la página de pago verás qué opciones están habilitadas para tu compra.",
+    "cards": {
+      "creditDebit": {
+        "title": "Tarjetas de crédito y débito",
+        "body": "Los pagos con Visa, Mastercard, American Express y otras tarjetas habituales se procesan a través de Stripe.",
+        "badge": "Pago con tarjeta a través de Stripe"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Continúa a la página de pago de PayPal, autoriza el pago allí y vuelve a nuestro sitio cuando se confirme.",
+        "badge": "Página de pago alojada por PayPal"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Continúa a Alipay para completar el pago. Verificamos la notificación del proveedor antes de marcar el pedido como pagado.",
+        "badge": "Notificación del proveedor verificada"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Escanea el código QR de WeChat Pay que aparece al finalizar la compra. Confirmamos el estado del pago con el proveedor antes de completar el pedido.",
+        "badge": "Pago con código QR en WeChat"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Medidas de seguridad",
+    "title": "Cómo protegemos tu pago",
+    "flow": {
+      "title": "Protección integrada en el proceso de pago",
+      "encrypted": {
+        "title": "Conexión cifrada",
+        "body": "Todas las páginas utilizan HTTPS/TLS para cifrar los datos de pago durante su transmisión entre tu navegador y nuestros servicios."
+      },
+      "trusted": {
+        "title": "Proveedores de pago de confianza",
+        "body": "Los datos de pago con tarjeta o monedero digital se introducen en Stripe, PayPal, Alipay o WeChat Pay. Nuestra tienda no procesa directamente los datos sin proteger de la tarjeta."
+      },
+      "server": {
+        "title": "Verificación en el servidor",
+        "body": "Antes de finalizar el pago, cotejamos el importe y la moneda del pedido con los datos que recibimos mediante webhooks o verificamos consultando el estado con el proveedor."
+      }
+    },
+    "storage": {
+      "title": "Qué datos no almacenamos",
+      "body": "No almacenamos el número completo de tu tarjeta, el CVV ni el PIN. Recibimos el resultado del pago y la referencia del proveedor para conciliar el pago con tu pedido y prestarte asistencia.",
+      "verification": {
+        "title": "Es posible que se solicite una verificación adicional",
+        "body": "Tu banco o la entidad emisora de la tarjeta puede solicitar una verificación 3D Secure en su aplicación, mediante un código de un solo uso u otra comprobación de identidad. La entidad emisora controla este paso para ayudar a impedir el uso no autorizado de tu tarjeta."
+      },
+      "pin": {
+        "title": "Nunca te pediremos el PIN",
+        "body": "No envíes el número completo de tu tarjeta, el CVV, la contraseña ni el PIN por chat o correo electrónico. Si un mensaje de pago te parece sospechoso, contacta con el servicio de atención al cliente."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Problemas frecuentes",
+    "title": "Qué hacer si surge un problema",
+    "declined": {
+      "title": "Pago rechazado",
+      "body": "Revisa tus datos de facturación y los fondos disponibles. Vuelve a intentarlo o elige otro método de los que se muestran al finalizar la compra. Por lo general, tu banco o proveedor de pago puede explicarte el motivo del rechazo."
+    },
+    "completed": {
+      "title": "El pago se completó, pero la página no se actualizó",
+      "body": "Evita enviar el pago varias veces. Conserva la referencia del proveedor o el recibo del pago y contacta con el servicio de atención al cliente para que podamos verificar el estado del pedido en nuestro servidor."
+    }
+  },
+  "help": {
+    "title": "¿Necesitas ayuda con un pago?",
+    "body": "Contacta con nosotros e indica el número de pedido o la referencia del proveedor. No incluyas el número completo de la tarjeta, el CVV, la contraseña ni el PIN."
+  },
+  "feedbackTitle": "Comparte tu opinión sobre los pagos y la facturación"
+}

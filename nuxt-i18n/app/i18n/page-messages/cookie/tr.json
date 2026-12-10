@@ -1,0 +1,53 @@
+{
+  "title": "Çerez Politikası",
+  "pageIntro": "Bu sayfa, gezinme deneyiminizi iyileştirmek için çerezleri ve benzer teknolojileri nasıl kullandığımızı açıklar.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Çerezler nedir?",
+      "body": "Çerezler, bir web sitesini ziyaret ettiğinizde cihazınızda saklanan küçük metin dosyalarıdır. Web sitesinin tercihlerinizi hatırlamasına ve gezinme deneyiminizi iyileştirmesine yardımcı olurlar."
+    },
+    "types": {
+      "title": "Kullandığımız çerez türleri",
+      "essential": {
+        "title": "Zorunlu çerezler",
+        "body": "Bu çerezler web sitesinin düzgün çalışması için gereklidir. Sayfa gezintisi, güvenli alanlara erişim ve alışveriş sepetinin çalışması gibi temel özellikleri sağlarlar.",
+        "status": "Devre dışı bırakılamaz"
+      },
+      "performance": {
+        "title": "Performans çerezleri",
+        "body": "Bu çerezler, ziyaretçilerin web sitemizle nasıl etkileşim kurduğunu anlamamıza ve sitenin performansını iyileştirmemize yardımcı olmak için bilgileri anonim olarak toplar ve raporlar.",
+        "status": "Devre dışı bırakılabilir"
+      },
+      "functional": {
+        "title": "İşlevsel çerezler",
+        "body": "Bu çerezler dil veya bölge tercihinizi hatırlamak gibi gelişmiş özellikler ve kişiselleştirme sunar. Biz veya üçüncü taraf hizmet sağlayıcılar tarafından ayarlanabilirler.",
+        "status": "Devre dışı bırakılabilir"
+      },
+      "advertising": {
+        "title": "Reklam çerezleri",
+        "body": "Bu çerezler ilgi alanlarınıza daha uygun reklamlar sunmak için kullanılır. Aynı reklamı kaç kez gördüğünüzü sınırlamaya da yardımcı olurlar.",
+        "status": "Devre dışı bırakılabilir"
+      }
+    },
+    "preferences": {
+      "title": "Çerez tercihlerinizi yönetme",
+      "intro": "Çerez tercihlerinizi dilediğiniz zaman yönetebilirsiniz. Çoğu web tarayıcısı, çerezleri ayarlar bölümünden kontrol etmenize izin verir. Şunları yapabilirsiniz:",
+      "options": {
+        "0": "Cihazınızda hangi çerezlerin saklandığını görüntülemek",
+        "1": "Tüm çerezleri veya belirli çerezleri silmek",
+        "2": "Çerezlerin ayarlanmasını engellemek",
+        "3": "Çerez ayarlandığında bildirim almak için tarayıcınızı yapılandırmak"
+      },
+      "note": "Bazı çerezleri devre dışı bırakmanın web sitesinin işlevlerini etkileyebileceğini unutmayın."
+    },
+    "thirdParty": {
+      "title": "Üçüncü taraf çerezleri",
+      "body": "Web sitemizdeki bazı çerezler, analiz sağlayıcıları ve ödeme işlemcileri dahil olmak üzere üçüncü taraf hizmetler tarafından ayarlanır. Bu tarafların kendi gizlilik politikaları vardır. Bunları incelemenizi öneririz."
+    },
+    "updates": {
+      "title": "Bu politikanın güncellenmesi",
+      "body": "Uygulamalarımızdaki değişiklikleri veya diğer operasyonel, yasal ya da düzenleyici nedenleri yansıtmak için bu Çerez Politikasını güncelleyebiliriz. Çerez kullanımı hakkında bilgi sahibi olmak için bu sayfayı düzenli olarak ziyaret edin."
+    }
+  },
+  "lastUpdated": "Son güncelleme: Aralık 2024"
+}

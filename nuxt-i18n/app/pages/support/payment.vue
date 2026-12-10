@@ -255,6 +255,10 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
       </p>
     </section>
 
+    <div class="my-8 flex justify-center">
+      <StorefrontPageShareToolbar :title="t('supportPayment.title')" />
+    </div>
+
     <section class="mt-10">
       <UserFeedbackThread
         threadKey="support-payment"
@@ -267,11 +271,13 @@ class="tz-pill-button-standard-size inline-flex items-center justify-center roun
 <script setup lang="ts">
 import { watch } from 'vue'
 import { definePageMeta, useHead, useI18n, useLocalePath } from '#imports'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 definePageMeta({
   layout: 'support',
+  pageShareToolbarInContent: true,
   footerLabelKey: 'support.nav.payment',
   footerLabelFallback: 'Payment',
 })

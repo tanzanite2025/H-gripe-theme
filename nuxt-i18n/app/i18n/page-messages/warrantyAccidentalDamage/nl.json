@@ -1,0 +1,37 @@
+{
+  "title": "Onopzettelijke schade",
+  "sections": {
+    "scope": {
+      "title": "Toepassingsgebied",
+      "body": "Dit beleid geldt voor ongevallen of schade door verkeerd gebruik, bijvoorbeeld bij sprongen of valpartijen, botsingen of steenslag."
+    },
+    "productGroup": {
+      "title": "Productgroep",
+      "body": "Geldt voor alle in aanmerking komende wielen en velgen. Met het productfilter op onze website kun je zien tot welke serie je wielset behoort."
+    },
+    "coverage": {
+      "title": "Dekking",
+      "items": {
+        "0": "Vervanging na een ongeval is mogelijk binnen drie jaar na de aankoopdatum.",
+        "1": "Vervangende producten worden aangeboden met 10% korting."
+      }
+    },
+    "conditions": {
+      "title": "Voorwaarden",
+      "items": {
+        "0": "De standaardregeling voor vervanging na een ongeval is niet overdraagbaar en geldt alleen voor de oorspronkelijke koper.",
+        "1": "Problemen met het vervangende product moeten binnen 7 dagen na ontvangst worden gemeld. Daarna wordt de zaak als afgehandeld beschouwd.",
+        "2": "Verzendkosten, invoerrechten, belastingen en bijkomende kosten zijn voor rekening van de klant."
+      },
+      "note": "De garantieperiode wordt berekend vanaf de oorspronkelijke aankoopdatum en begint na vervanging van een velg niet opnieuw."
+    },
+    "claimProcess": {
+      "title": "Claimprocedure",
+      "items": {
+        "0": "Na het indienen van een claim neemt onze klantenservice binnen 24 uur contact met je op om de gegevens te controleren.",
+        "1": "Meestal hoef je de beschadigde uitrusting niet terug te sturen om een vervanging te ontvangen."
+      },
+      "submitClaim": "Een claim indienen"
+    }
+  }
+}

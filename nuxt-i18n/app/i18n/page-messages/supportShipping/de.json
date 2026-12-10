@@ -1,0 +1,22 @@
+{
+  "title": "Versandhinweise",
+  "intro": "Hier finden Sie einen Überblick über unseren Versand, darunter die Bearbeitungszeit, die Lieferoptionen und den Ablauf bei internationalen Bestellungen.",
+  "sections": {
+    "overview": {
+      "title": "Überblick",
+      "body": "Hier sammeln wir die wichtigsten Versandinformationen für Laufradsätze und Komponenten. Später ergänzen wir Beispiele für verschiedene Regionen, übliche Lieferzeiten und Links zu weiterführenden Informationen."
+    },
+    "processing": {
+      "title": "Bearbeitung und Versandvorbereitung",
+      "body": "Die Bearbeitungszeit kann davon abhängen, ob der Laufradsatz auf Lager ist oder auf Bestellung aufgebaut wird. Wir werden erläutern, wie lange die Vorbereitung bis zur Übergabe an den Versanddienstleister üblicherweise dauert und wie sich der individuelle Laufradbau darauf auswirkt."
+    },
+    "international": {
+      "title": "Internationaler Versand und Zoll",
+      "body": "Bei internationalen Lieferungen können die Zollabfertigung und örtliche Einfuhrabgaben die Lieferzeit beeinflussen. Hier ergänzen wir später häufige Lieferziele, Beispiele zum Umgang mit Einfuhrabgaben und Angaben zu den Unterlagen, die wir gegebenenfalls beilegen."
+    },
+    "comingSoon": {
+      "title": "Weitere Informationen folgen",
+      "body": "Wenn Sie schon jetzt konkrete Versandinformationen benötigen, wenden Sie sich bitte an unseren Kundenservice. Geben Sie dabei Ihr Land und die gewünschten Produkte an, damit wir Ihnen den aktuellen Stand mitteilen können, während diese Seite noch ergänzt wird."
+    }
+  }
+}

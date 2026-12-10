@@ -1,12 +1,12 @@
 <template>
   <Dialog v-model:open="dialogOpen">
-    <DialogContent size="full" class="max-w-[1400px]">
+    <DialogContent size="full" mobile-height="available" class="max-w-[1400px]">
       <DialogHeader>
         <DialogTitle>PayPal 商业发票样式预览</DialogTitle>
         <DialogDescription>填写样例数据后生成 PDF，只用于查看排版，不会上传或提交 PayPal。</DialogDescription>
       </DialogHeader>
 
-      <div class="grid min-h-0 gap-5 lg:grid-cols-[minmax(360px,0.8fr)_minmax(0,1.2fr)]">
+      <div class="grid min-w-0 gap-5 lg:min-h-0 lg:grid-cols-[minmax(360px,0.8fr)_minmax(0,1.2fr)]">
         <form class="min-h-0 space-y-4 overflow-auto pr-1" @submit.prevent="renderPreview">
           <section class="space-y-3">
             <h3 class="text-[14px] font-black uppercase tracking-widest text-muted-foreground">Document</h3>
@@ -102,9 +102,9 @@
           </Button>
         </form>
 
-        <section class="min-h-[560px] overflow-hidden rounded-xl border border-dashed border-border/80 bg-muted/20">
-          <iframe v-if="pdfUrl" :src="pdfUrl" title="PayPal commercial invoice preview" class="h-full min-h-[560px] w-full bg-white" />
-          <div v-else class="flex h-full min-h-[560px] items-center justify-center p-8 text-center text-sm text-muted-foreground">
+        <section class="h-[min(35rem,70dvh)] overflow-hidden rounded-xl border border-dashed border-border/80 bg-muted/20 lg:h-auto lg:min-h-[560px]">
+          <iframe v-if="pdfUrl" :src="pdfUrl" title="PayPal commercial invoice preview" class="h-full w-full bg-white lg:min-h-[560px]" />
+          <div v-else class="flex h-full items-center justify-center p-8 text-center text-sm text-muted-foreground lg:min-h-[560px]">
             生成后将在这里显示 PDF。
           </div>
         </section>

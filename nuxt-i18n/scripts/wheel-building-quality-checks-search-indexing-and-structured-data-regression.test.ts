@@ -5,7 +5,7 @@ type HtmlNode = DefaultTreeAdapterMap['node']
 type HtmlElement = DefaultTreeAdapterMap['element']
 type StructuredData = Record<string, unknown>
 
-const storefrontOrigin = process.env.SEO_STOREFRONT_BASE_URL || 'http://127.0.0.1:10240'
+const storefrontOrigin = process.env.SEO_STOREFRONT_BASE_URL || 'http://127.0.0.1:20240'
 const wheelBuildingPath = '/technology/wheel-building-quality-checks'
 const wheelBuildingSitemapPath = '/__sitemap__'
 const expectedLanguagePaths = [

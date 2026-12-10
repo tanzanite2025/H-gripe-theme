@@ -1,0 +1,45 @@
+{
+  "title": "Periksa garansi",
+  "subtitle": "Periksa status garansi produk Anda",
+  "loginRequired": "Silakan masuk untuk memeriksa garansi produk.",
+  "loginButton": "Masuk",
+  "inputLabel": "Masukkan nomor pesanan:",
+  "inputPlaceholder": "Contoh: TZ202608230001",
+  "checkButton": "Periksa",
+  "helpText": "Setelah pesanan dikirim, gunakan nomor pesanan untuk memeriksa barang yang dikirim dan sisa masa garansi.",
+  "months": "bulan",
+  "days": "hari",
+  "result": {
+    "valid": "Garansi berlaku",
+    "expired": "Garansi kedaluwarsa",
+    "notFound": "Data pengiriman tidak ditemukan"
+  },
+  "fields": {
+    "orderNumber": "Nomor pesanan",
+    "productType": "Jenis produk",
+    "productName": "Nama produk",
+    "shipDate": "Tanggal pengiriman",
+    "warrantyPeriod": "Masa garansi",
+    "warrantyUntil": "Garansi berlaku hingga",
+    "remaining": "Sisa masa berlaku",
+    "expiredAgo": "Kedaluwarsa {days} hari yang lalu"
+  },
+  "records": {
+    "title": "Riwayat layanan",
+    "noRecords": "Tidak ada catatan layanan"
+  },
+  "actions": {
+    "checkAnother": "Periksa pesanan lain",
+    "contactSupport": "Hubungi layanan pelanggan"
+  },
+  "errors": {
+    "notFoundMessage": "Catatan pengiriman untuk nomor pesanan ini tidak ditemukan: {code}",
+    "checkTips": {
+      "0": "Pastikan nomor pesanan yang dimasukkan sama persis dengan yang tertera pada pesanan.",
+      "1": "Hubungi layanan pelanggan jika data pesanan yang sudah dikirim tetap tidak ditemukan."
+    },
+    "errorContact": "Silakan hubungi kami jika Anda merasa terjadi kesalahan."
+  },
+  "cardDesc": "Masukkan nomor pesanan untuk memeriksa barang yang dikirim, masa garansi, dan riwayat layanan.",
+  "checkNow": "Periksa sekarang"
+}

@@ -1,0 +1,73 @@
+{
+  "title": "보증 청구 제출",
+  "fields": {
+    "orderNumber": {
+      "label": "주문 번호",
+      "placeholder": "예: TANZ-12345"
+    },
+    "email": {
+      "label": "이메일 주소",
+      "placeholder": "이메일 주소를 입력하세요"
+    },
+    "tirePressure": {
+      "label": "타이어 공기압 (PSI)",
+      "placeholder": "예: 80"
+    },
+    "tubeless": {
+      "label": "튜블리스 설정인가요?",
+      "yes": "예",
+      "no": "아니요"
+    },
+    "issueDescription": {
+      "label": "문제 설명",
+      "placeholder": "문제를 자세히 설명해 주세요…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "이미지 업로드",
+      "chooseFiles": "파일 선택",
+      "selected": "{count}개 파일 선택됨",
+      "none": "선택된 파일 없음"
+    },
+    "video": {
+      "label": "동영상 업로드 (선택 사항)",
+      "chooseFile": "파일 선택",
+      "none": "선택된 파일 없음",
+      "hint": "선택 사항. MP4, MOV 또는 WebM, 최대 50MB입니다. 큰 동영상은 설명에 링크를 추가해 주세요."
+    }
+  },
+  "actions": {
+    "verifying": "확인 중…",
+    "verifyOrder": "주문 확인",
+    "processing": "처리 중…",
+    "submitClaim": "청구 제출"
+  },
+  "verified": "주문이 확인되었습니다. 아래 정보를 작성해 주세요.",
+  "messages": {
+    "emailVerified": "이메일이 확인되었습니다. 보증 청구서를 작성해 제출해 주세요.",
+    "verificationLinkSent": "청구서를 작성하기 전에 이메일을 확인하고 인증 링크를 열어 주세요.",
+    "submitted": "청구가 접수되었습니다. 곧 연락드리겠습니다.",
+    "verificationExpired": "인증 링크가 유효하지 않거나 만료되었습니다.",
+    "orderVerificationFailed": "주문 확인에 실패했습니다. 정보를 확인해 주세요.",
+    "genericError": "오류가 발생했습니다. 다시 시도해 주세요."
+  },
+  "claimStatus": {
+    "title": "보증 청구",
+    "claimId": "청구 번호 {id}",
+    "status": "상태",
+    "resolution": "기술 결정",
+    "noResolution": "아직 기술 결정이 기록되지 않았습니다.",
+    "refresh": "새로고침",
+    "refreshing": "새로고침 중…",
+    "loadFailed": "청구 상태를 불러올 수 없습니다. 다시 시도해 주세요."
+  },
+  "errors": {
+    "imagesFallback": "이미지는 최대 {count}개까지 업로드할 수 있습니다.",
+    "videoUnsupported": "{file} 형식은 지원되지 않습니다. MP4, MOV 또는 WebM을 사용해 주세요.",
+    "videoTooLarge": "{file}이(가) 동영상 용량 제한 {size}을 초과했습니다.",
+    "emailVerificationFailed": "보증 이메일 인증에 실패했습니다",
+    "orderVerificationFailedRequest": "주문 확인에 실패했습니다",
+    "submissionFailed": "제출에 실패했습니다"
+  }
+}

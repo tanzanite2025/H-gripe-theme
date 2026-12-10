@@ -1,0 +1,57 @@
+{
+  "title": "Översikt över slanglösa däck",
+  "images": {
+    "constructionAlt": "Jämförelse mellan slanglösa däck, däck med slang och tubdäck för landsväg",
+    "constructionCaption": "Konstruktionsskillnader: med slang, slanglöst och tubdäck",
+    "performanceAlt": "Jämförelse av fördelar och nackdelar med slanglösa däck, däck med slang och tubdäck",
+    "performanceCaption": "Prestandamatris: motstånd, skydd och komfort"
+  },
+  "definitions": {
+    "title": "Systemdefinitioner",
+    "innerTube": {
+      "title": "Slangsystem",
+      "description": "Den klassiska lösningen: ett däck med en innerslang. Den uppblåsbara slangen sitter inuti ytterdäcket.",
+      "label": "Universell kompatibilitet"
+    },
+    "tubeless": {
+      "title": "Slanglöst system",
+      "description": "Ingen innerslang behövs. Däcket, en särskild fälg och ventilen bildar en lufttät kammare, ungefär som i ett bildäck.",
+      "label": "Prestandastandard"
+    },
+    "button": "Kontrollera specifikationerna"
+  },
+  "suitability": {
+    "title": "Passar slanglöst mig?",
+    "innerTube": "För daglig pendling eller lugna fritidsturer räcker slangar och de kräver lite underhåll.",
+    "tubeless": "Om du cyklar på ojämnt underlag, vill ha lägre rullmotstånd eller behöver bättre punkteringsskydd kan slanglöst vara ett bättre val.",
+    "noteTitle": "Obs!",
+    "note": "Om du tidigare har använt en aluminiumfälg med ett traditionellt däck- och slangsystem och nu vill byta till slanglöst, kontrollera först fälgens genomskärningsbild ovan. Fälgar som är konstruerade för slanglös kompatibilitet kan användas både med slang och med slanglösa däck. Om din fälg motsvarar det första exemplet, som endast är avsett för traditionell användning med slang, är den inte kompatibel med slanglösa däck och måste bytas ut."
+  },
+  "advantages": {
+    "title": "Översikt över de viktigaste fördelarna",
+    "selfSealing": {
+      "title": "Självtätande",
+      "description": "Tätningsvätska kan automatiskt täta små hål. Systemet förhindrar också klämskador på slangen."
+    },
+    "lowerPressure": {
+      "title": "Lägre tryck",
+      "description": "Trycket i ett slanglöst system ska bestämmas utifrån dokumentationen från tillverkaren av det aktuella däcket, fälgen och hjulet. Den här sidan anger ingen universell maxgräns för hookless-system. Följ alla tillämpliga dokument och den lägsta gränsen."
+    },
+    "rollingResistance": {
+      "title": "Rullmotstånd",
+      "description": "Mindre friktion mellan slang och däck kan förbättra rullhastigheten."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Monteringsguide",
+      "description": "Visuella steg-för-steg-instruktioner",
+      "button": "Visa monteringsstegen"
+    },
+    "pressure": {
+      "title": "Tryckkontroll",
+      "description": "Kontrollera kraven för däck, fälg och belastning samt gränserna i källdokumenten",
+      "button": "Kontrollera trycket"
+    }
+  }
+}

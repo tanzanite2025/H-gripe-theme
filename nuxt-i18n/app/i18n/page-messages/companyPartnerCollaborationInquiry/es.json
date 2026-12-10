@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Fabricación OEM/ODM para marcas"
+    },
+    "dealerBuilder": {
+      "title": "Venta mayorista para tiendas y montadores de ruedas"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Equipos de competición y embajadores"
+    },
+    "inquiryForm": {
+      "eyebrow": "Asociaciones globales",
+      "title": "Cuéntanos tu proyecto",
+      "description": "Comparta sus datos de contacto y necesidades de asociación. Agregaremos su consulta al chat de servicio al cliente y notificaremos al equipo de soporte por correo electrónico.",
+      "partnershipType": "Canal de asociación",
+      "businessType": "soy un",
+      "organization": "Empresa u organización",
+      "name": "Nombre de contacto",
+      "email": "Dirección de correo electrónico",
+      "whatsapp": "Número de WhatsApp (opcional)",
+      "wechat": "ID de WeChat o teléfono (opcional)",
+      "message": "Detalles y requisitos del proyecto.",
+      "deliveryNote": "Su consulta se guardará en la conversación de servicio al cliente y se enviará por correo electrónico al equipo de soporte activo.",
+      "cancel": "Cancelar",
+      "submit": "Enviar consulta",
+      "sending": "Enviando...",
+      "submitFailed": "No pudimos enviar su consulta. Por favor verifique su conexión e inténtelo nuevamente.",
+      "emailDeliveryFailed": "Su consulta se ha guardado en el chat de atención al cliente, pero no se pudo enviar la notificación por correo electrónico al equipo de soporte. Abra el chat para continuar.",
+      "openChat": "Abrir chat de atención al cliente",
+      "businessTypes": {
+        "brand": "Marca de bicicleta",
+        "bikeShop": "Tienda o distribuidor de bicicletas",
+        "wheelBuilder": "Constructor de ruedas independiente",
+        "team": "Equipo o club ciclista",
+        "rider": "Jinete individual",
+        "other": "Otro"
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Fabrication OEM/ODM pour les marques"
+    },
+    "dealerBuilder": {
+      "title": "Vente en gros pour les magasins et monteurs de roues"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Équipes de course et ambassadeurs de marque"
+    },
+    "inquiryForm": {
+      "eyebrow": "Partenariats mondiaux",
+      "title": "Parlez-nous de votre projet",
+      "description": "Partagez vos coordonnées et vos besoins de partenariat. Nous ajouterons votre demande au chat du service client et informerons l'équipe d'assistance par e-mail.",
+      "partnershipType": "Canal de partenariat",
+      "businessType": "je suis un",
+      "organization": "Entreprise ou organisation",
+      "name": "Nom du contact",
+      "email": "Adresse e-mail",
+      "whatsapp": "Numéro WhatsApp (facultatif)",
+      "wechat": "Identifiant WeChat ou téléphone (facultatif)",
+      "message": "Détails et exigences du projet",
+      "deliveryNote": "Votre demande sera enregistrée dans la conversation du service client et envoyée par e-mail à l'équipe d'assistance active.",
+      "cancel": "Annuler",
+      "submit": "Envoyer une demande",
+      "sending": "Envoi...",
+      "submitFailed": "Nous n'avons pas pu envoyer votre demande. Veuillez vérifier votre connexion et réessayer.",
+      "emailDeliveryFailed": "Votre demande est enregistrée dans le chat du service client, mais la notification par e-mail d'assistance n'a pas pu être envoyée. Ouvrez le chat pour continuer avec l'équipe d'assistance.",
+      "openChat": "Ouvrir le chat du service client",
+      "businessTypes": {
+        "brand": "Marque de vélo",
+        "bikeShop": "Magasin ou revendeur de vélos",
+        "wheelBuilder": "Constructeur de roues indépendant",
+        "team": "Equipe ou club cycliste",
+        "rider": "Cavalier individuel",
+        "other": "Autre"
+      }
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Montering af slangeløse dæk",
+  "intro": "Det slangeløse system bygger på en lufttæt forsegling mellem dæk, fælg og ventil, så den traditionelle slange kan undværes. Processen består af tre hovedtrin: montering, påfyldning af tætningsvæske og oppumpning.",
+  "actions": {
+    "viewAccessories": "Se nødvendigt tilbehør"
+  },
+  "essential": {
+    "title": "Nødvendige dele",
+    "images": {
+      "tirePadAlt": "Fælgbånd til slangeløs cykelfælg",
+      "tirePadLabel": "Fælgbånd",
+      "sealantAlt": "Tætningsvæske til cykeldæk",
+      "sealantLabel": "Tætningsvæske",
+      "valveAlt": "Slangeløs cykelventil",
+      "valveLabel": "Slangeløs ventil"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Forberedelse og montering af fælgbånd",
+      "items": {
+        "0": "Rengør fælgbunden grundigt.",
+        "1": "Sæt slangeløst fælgbånd stramt på, så det dækker egerhullerne.",
+        "2": "Lad båndet overlappe med cirka 10 cm ved ventilhullet.",
+        "3": "Lav et lille hul til ventilen, og spænd kun møtrikken med hånden."
+      },
+      "images": {
+        "tapingAlt": "Montering af fælgbånd",
+        "valveHoleAlt": "Klargøring af ventilhul",
+        "overlapAlt": "Båndets overlap"
+      }
+    },
+    "install": {
+      "title": "Monter dækket",
+      "body": "Monter dækket som et almindeligt kanttrådsdæk. Skub dækkanten ned i fælgens midterkanal, også kaldet drop center, så det bliver lettere at montere. Massér dækket, så det sidder jævnt.",
+      "proTipTitle": "Tip fra fagfolk",
+      "proTip": "Brug sæbevand eller monteringsvæske på dækkanten, så den lettere glider på plads.",
+      "images": {
+        "beadAlt": "Montering af dækkant",
+        "seatingAlt": "Sæt dækket på plads",
+        "valveCheckAlt": "Kontrollér ventilen"
+      }
+    },
+    "sealant": {
+      "title": "Påfyld tætningsvæske",
+      "items": {
+        "0": "Fjern ventilkernen.",
+        "1": "Sprøjt cirka 30-60 ml tætningsvæske til landevejsdæk ind gennem ventilen.",
+        "2": "Sæt ventilkernen i igen."
+      },
+      "images": {
+        "removeCoreAlt": "Fjern ventilkernen",
+        "injectAlt": "Påfyld tætningsvæske",
+        "toolAlt": "Ventilværktøj"
+      }
+    },
+    "inflate": {
+      "title": "Pump op og ryst",
+      "inflate": "Pump hurtigt. En pumpe med luftkammer eller en CO2-pumpe kan hjælpe dækkanten med at springe på plads. Du bør høre et tydeligt pop.",
+      "shake": "Ryst hjulet, så tætningsvæsken fordeles jævnt.",
+      "ready": "Klar til at cykle!"
+    }
+  }
+}

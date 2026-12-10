@@ -1,0 +1,89 @@
+{
+  "title": "Betaling",
+  "hero": {
+    "eyebrow": "Veilig betalen",
+    "title": "Betaal op een vertrouwde manier, met bescherming bij elke stap.",
+    "description": "We werken met betrouwbare betaaldienstverleners en controleren het betaalresultaat op onze server voordat een bestelling als betaald geldt. Gevoelige kaartgegevens blijven bij de betaaldienstverlener en worden niet door onze winkel opgeslagen.",
+    "https": "Betalen via een versleutelde HTTPS-verbinding",
+    "links": {
+      "ourStory": "Ons verhaal",
+      "shipping": "Verzendinformatie",
+      "testReport": "Testrapport"
+    }
+  },
+  "methods": {
+    "eyebrow": "Ondersteunde betaalmethoden",
+    "title": "Kies een betaalmethode die bij het afrekenen wordt getoond",
+    "description": "De beschikbare betaalmethoden kunnen afhangen van je bestelling en regio. Op de betaalpagina zie je welke methoden je voor je aankoop kunt gebruiken.",
+    "cards": {
+      "creditDebit": {
+        "title": "Creditcards en betaalpassen",
+        "body": "Betalingen met Visa, Mastercard, American Express en andere gangbare kaarten worden via Stripe verwerkt.",
+        "badge": "Kaartbetaling via Stripe"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Ga naar de betaalpagina van PayPal, keur de betaling daar goed en keer na de bevestiging terug naar onze site.",
+        "badge": "Betaalpagina van PayPal"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Ga naar Alipay om de betaling af te ronden. We controleren de melding van de betaaldienstverlener voordat we de bestelling als betaald markeren.",
+        "badge": "Gecontroleerde melding van de betaaldienstverlener"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Scan de QR-code van WeChat Pay die bij het afrekenen wordt getoond. We bevestigen de betaalstatus bij de betaaldienstverlener voordat we de bestelling afronden.",
+        "badge": "Betalen met een QR-code in WeChat"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Beveiligingsmaatregelen",
+    "title": "Zo beschermen we je betaling",
+    "flow": {
+      "title": "Beveiliging tijdens het betalen",
+      "encrypted": {
+        "title": "Versleutelde verbinding",
+        "body": "Elke pagina gebruikt HTTPS/TLS, zodat betaalgegevens versleuteld zijn tijdens de overdracht tussen je browser en onze diensten."
+      },
+      "trusted": {
+        "title": "Betrouwbare betaaldienstverleners",
+        "body": "Gegevens voor kaartbetalingen en digitale portemonnees vul je in bij Stripe, PayPal, Alipay of WeChat Pay. Onze winkel verwerkt je onbewerkte kaartgegevens niet."
+      },
+      "server": {
+        "title": "Controle op de server",
+        "body": "Voordat we de betaling afronden, vergelijken we de gegevens uit webhooks of gecontroleerde statusinformatie van de betaaldienstverlener met het bedrag en de valuta van de bestelling."
+      }
+    },
+    "storage": {
+      "title": "Welke gegevens we niet opslaan",
+      "body": "We slaan je volledige kaartnummer, CVV en pincode niet op. We ontvangen het betaalresultaat en het referentienummer van de betaaldienstverlener om de betaling aan je bestelling te koppelen en je te helpen.",
+      "verification": {
+        "title": "Soms is extra verificatie nodig",
+        "body": "Je bank of kaartuitgever kan om 3D Secure-verificatie vragen in de eigen app, via een eenmalige code of met een andere identiteitscontrole. De kaartuitgever beheert deze stap om onbevoegd gebruik van je kaart tegen te gaan."
+      },
+      "pin": {
+        "title": "We vragen nooit om je pincode",
+        "body": "Stuur je volledige kaartnummer, CVV, wachtwoord of pincode niet via chat of e-mail. Neem contact op met de klantenservice als een betaalbericht verdacht lijkt."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Veelvoorkomende problemen",
+    "title": "Wat te doen als er iets misgaat",
+    "declined": {
+      "title": "Betaling geweigerd",
+      "body": "Controleer je factuurgegevens en beschikbare saldo. Probeer het daarna opnieuw of kies een andere betaalmethode die bij het afrekenen wordt getoond. Je bank of betaaldienstverlener kan meestal uitleggen waarom de betaling is geweigerd."
+    },
+    "completed": {
+      "title": "Betaling voltooid, maar de pagina is niet bijgewerkt",
+      "body": "Dien de betaling niet meerdere keren in. Bewaar het referentienummer van de betaaldienstverlener of het betaalbewijs en neem contact op met de klantenservice, zodat we de bestelstatus op de server kunnen controleren."
+    }
+  },
+  "help": {
+    "title": "Hulp nodig bij een betaling?",
+    "body": "Neem contact met ons op met je bestelnummer of het referentienummer van de betaaldienstverlener. Vermeld geen volledig kaartnummer, CVV, wachtwoord of pincode."
+  },
+  "feedbackTitle": "Deel je feedback over betalingen en facturering"
+}

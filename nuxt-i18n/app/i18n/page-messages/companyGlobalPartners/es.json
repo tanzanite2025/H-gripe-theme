@@ -1,0 +1,133 @@
+{
+  "title": "Socios globales",
+  "seo": {
+    "title": "Socios globales y red de fabricación OEM/ODM",
+    "factoryTitle": "Fábrica de ruedas de bicicleta de {brandName}",
+    "description": "Descubra nuestra red global de colaboraciones para la fabricación de bicicletas. Desde nuestra sede en Xiamen, ofrecemos llantas de carbono OEM/ODM, montaje preciso de ruedas y soluciones de bujes silenciosos a más de {brandPartnersMinimumCount}+ marcas en más de {countriesAndRegionsMinimumCount}+ países."
+  },
+  "hero": {
+    "tagline": "Componentes de ruedas y colaboraciones para marcas, distribuidores, montadores de ruedas y equipos de competición"
+  },
+  "partnershipChannels": {
+    "title": "Elija su vía de colaboración",
+    "description": "Tres formas de colaborar, adaptadas a su negocio o proyecto ciclista.",
+    "conditionsNote": "Las condiciones de colaboración se acuerdan para cada proyecto. Los pedidos mínimos OEM/ODM, las tarifas de las muestras y otros costes del proyecto se confirmarán en el presupuesto.",
+    "contactEyebrow": "Su consulta de colaboración",
+    "contactPanelTitle": "Hablemos de sus necesidades de colaboración",
+    "contactPanelDescription": "Presente su proyecto por correo electrónico o en el chat de atención al cliente y consulte las condiciones de colaboración aplicables.",
+    "oemOdmDetails": "Capacidades y proceso OEM/ODM",
+    "oemOdm": {
+      "audience": "Para marcas de bicicletas y equipos de producto",
+      "description": "Desarrolle llantas de marca blanca y juegos de ruedas personalizados según los requisitos de su producto.",
+      "features": {
+        "tooling": "Desarrollo de moldes exclusivos y diseño de productos",
+        "privateLabelAndWheelsets": "Llantas de carbono de marca blanca y juegos de ruedas personalizados al por mayor",
+        "drawingsAndSampleTesting": "Planos técnicos y pruebas de muestras"
+      },
+      "cta": "Consulte los pedidos mínimos y plazos de entrega OEM",
+      "contactDescription": "Cuéntenos qué producto necesita, qué personalizaciones requiere y qué cantidad prevé pedir para hablar sobre los mínimos OEM/ODM, las pruebas de muestras y los plazos de entrega.",
+      "emailSubject": "Consulta OEM/ODM: pedidos mínimos y plazos de entrega"
+    },
+    "dealerBuilder": {
+      "audience": "Para tiendas de bicicletas y montadores de ruedas independientes",
+      "description": "Consiga componentes para su tienda o negocio de montaje de ruedas a través de nuestro canal mayorista.",
+      "features": {
+        "mixedOrders": "Pedidos pequeños con productos variados",
+        "technicalSupport": "Asesoramiento especializado para elegir productos y montar ruedas",
+        "wholesalePricing": "Precios mayoristas para distribuidores y montadores"
+      },
+      "cta": "Consulte la venta mayorista para tiendas y montadores",
+      "contactDescription": "Presente su tienda o negocio de montaje de ruedas, sus necesidades de compra y su mercado para hablar sobre la colaboración mayorista, los pedidos variados y el soporte técnico.",
+      "emailSubject": "Consulta mayorista de distribuidor / montador"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Para clubes y ciclistas profesionales y aficionados",
+      "description": "Hablemos de patrocinio y validación del equipamiento mediante entrenamientos, salidas y competiciones.",
+      "features": {
+        "clubsAndRiders": "Colaboración con clubes y ciclistas locales e internacionales",
+        "sponsorship": "Propuestas de patrocinio y apoyo con equipamiento",
+        "equipmentValidation": "Validación del equipamiento y comentarios de entrenamientos y competiciones"
+      },
+      "cta": "Proponga una colaboración con un equipo o embajador",
+      "contactDescription": "Cuéntenos sobre su club o trayectoria como ciclista, las actividades previstas y sus necesidades de equipamiento para hablar sobre el apoyo al patrocinio y la validación del material.",
+      "emailSubject": "Propuesta de colaboración de equipo de competición / embajador"
+    }
+  },
+  "stats": {
+    "asOf": "A fecha de",
+    "countries": {
+      "label": "Países / regiones",
+      "description": "Países y regiones a los que hemos prestado servicio."
+    },
+    "brandPartners": {
+      "label": "Marcas colaboradoras",
+      "description": "Marcas con las que hemos trabajado en proyectos OEM/ODM."
+    },
+    "productsDelivered": {
+      "label": "Productos entregados",
+      "description": "Envíos acumulados de componentes para ruedas."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Certificaciones y normas",
+    "description": "Homologaciones para competición, pruebas según normas y asistencia para el cumplimiento de los requisitos de exportación de los productos aplicables.",
+    "uci": {
+      "title": "Homologación UCI para competición",
+      "description": "Los modelos de ruedas homologados cumplen los requisitos de la Union Cycliste Internationale para su uso en las pruebas correspondientes."
+    },
+    "iso": {
+      "title": "Normas de seguridad y dimensiones",
+      "description": "Los productos cumplen las pruebas de seguridad para bicicletas ISO 4210 y los requisitos dimensionales para neumáticos y llantas ISO 5775."
+    },
+    "sgs": {
+      "title": "Prueba de fatiga en tambor de 100.000 ciclos",
+      "description": "Los juegos de ruedas han superado la prueba dinámica de fatiga en tambor de SGS durante más de 100.000 ciclos para evaluar su durabilidad bajo cargas repetidas."
+    },
+    "exportCompliance": {
+      "title": "Cumplimiento internacional para la exportación",
+      "description": "Los productos aplicables cuentan con certificación TÜV y documentación de conformidad CE para sus mercados de destino."
+    },
+    "scopeNote": "Las certificaciones y pruebas se aplican a modelos de producto concretos. Consulte los certificados e informes correspondientes para conocer su alcance y resultados.",
+    "contactCta": "Pregunte por los certificados e informes de pruebas"
+  },
+  "confidentiality": "Respetamos los acuerdos de confidencialidad de nuestros socios sobre sus marcas y proyectos. Las cifras incluyen colaboraciones públicas y confidenciales; el mapa y el directorio solo muestran información cuya publicación han autorizado ambas partes.",
+  "whyPartner": {
+    "title": "Así colaboramos con usted",
+    "trust": {
+      "title": "Comunicación del proyecto",
+      "description": "Hablemos de las especificaciones del producto, los precios y los plazos de su proyecto."
+    },
+    "technology": {
+      "title": "Desarrollo de productos",
+      "description": "Revise los requisitos de diseño, muestras y fabricación de llantas, bujes y montajes de ruedas."
+    },
+    "support": {
+      "title": "Coordinación de entregas",
+      "description": "Coordine el embalaje, el envío y las consultas posteriores de cada proyecto."
+    }
+  },
+  "map": {
+    "title": "Inicie su colaboración en Xiamen",
+    "description": "Componentes de ruedas y servicios de colaboración para marcas, tiendas de bicicletas y equipos ciclistas de todo el mundo.",
+    "directoryTitle": "Socios y ubicaciones de contacto",
+    "directoryHeading": "Directorio público de socios",
+    "contactEyebrow": "Consultas de colaboración",
+    "contactTitle": "Trabajemos en su próximo proyecto",
+    "contactDescription": "Las marcas, las tiendas de bicicletas y los equipos ciclistas pueden hablar con nosotros sobre productos y oportunidades de colaboración.",
+    "contactCta": "Hablemos de una colaboración",
+    "locationHeading": "Ubicaciones de contacto",
+    "xiamenLocation": "Xiamen, China",
+    "contactTeam": "Equipo de contacto",
+    "xiamenContactMarker": "Xiamen · Equipo de contacto",
+    "contactLocationDescription": "Nuestro equipo de Xiamen coordina el desarrollo de productos, el abastecimiento y las consultas sobre proyectos.",
+    "partnerWebsite": "Visitar el sitio web del socio",
+    "svgTitle": "Mapa de socios y del equipo de contacto en Xiamen",
+    "svgDescription": "Un mapa mundial sencillo que señala al equipo de contacto en Xiamen, China.",
+    "svgDescriptionWithPartners": "Mapa mundial con el equipo de contacto de Xiamen y los socios cuya publicación ha sido autorizada. Seleccione un socio en el mapa o en el directorio.",
+    "partnerTypes": {
+      "oemOdm": "Socio de marca OEM/ODM",
+      "dealerBuilder": "Tienda de bicicletas / montador de ruedas",
+      "teamsAndAmbassadors": "Equipo / embajador ciclista"
+    }
+  }
+}

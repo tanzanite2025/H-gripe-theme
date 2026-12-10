@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Kebijakan Garansi dan Layanan Purnajual",
+  "eyebrow": "Layanan pelanggan",
+  "title": "Kebijakan Garansi dan Layanan Purnajual",
+  "intro": "Halaman ini menjelaskan penanganan pengembalian, pembatalan, masalah pengiriman, klaim garansi, dan kerusakan akibat kecelakaan. Bacalah sebelum memesan dan simpan nomor pesanan Anda untuk keperluan layanan pelanggan.",
+  "updated": "Berlaku sejak 4 September 2026. Kebijakan ini tidak membatasi hak konsumen yang wajib dilindungi berdasarkan hukum yang berlaku.",
+  "summaryLabel": "Ringkasan kebijakan",
+  "summary": {
+    "returns": {
+      "title": "Pengembalian",
+      "description": "Barang stok yang memenuhi syarat dapat dikembalikan dalam 30 hari sejak diterima jika belum digunakan."
+    },
+    "warranty": {
+      "title": "Garansi",
+      "description": "Roda dan pelek yang memenuhi syarat mendapat garansi standar 5 tahun sejak pembelian."
+    },
+    "crashReplacement": {
+      "title": "Penggantian akibat kecelakaan",
+      "description": "Kerusakan akibat kecelakaan mungkin memenuhi syarat untuk penggantian dengan diskon 10% dalam 3 tahun."
+    },
+    "delivery": {
+      "title": "Masalah pengiriman",
+      "description": "Jika terjadi kerusakan saat pengiriman, simpan kemasan dan hubungi kami dalam 7 hari."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Pengembalian barang, pengembalian dana, dan pembatalan",
+      "stockedTitle": "Barang yang tersedia",
+      "stocked": {
+        "0": "Ajukan pengembalian dalam 30 hari sejak barang diterima.",
+        "1": "Barang tidak boleh sudah digunakan atau rusak dan harus dikembalikan dengan kemasan serta aksesori aslinya.",
+        "2": "Ongkos kirim pengembalian ditanggung pelanggan, kecuali barang cacat atau tidak sesuai pesanan.",
+        "3": "Ongkos kirim awal, bea, dan pajak tidak dapat dikembalikan kecuali diwajibkan oleh hukum yang berlaku."
+      },
+      "customTitle": "Barang yang dibuat sesuai pesanan atau dikonfigurasi khusus",
+      "custom": {
+        "0": "Ajukan pembatalan sebelum produksi atau pemotongan bahan dimulai.",
+        "1": "Setelah produksi atau pemotongan bahan dimulai, pembatalan langsung mungkin tidak tersedia.",
+        "2": "Jika pembatalan setelah produksi dimulai disetujui, biaya penanganan khusus sebesar 15%–20% dapat dipotong untuk bahan dan tenaga kerja yang sudah dialokasikan."
+      },
+      "refundIntro": "Dana dikembalikan ke metode pembayaran semula dalam 5–10 hari kerja setelah pengembalian yang disetujui diterima dan diperiksa. Lihat ",
+      "refundLink": "Kebijakan Pengembalian Dana dan Pembatalan",
+      "refundSuffix": " untuk mengetahui batas waktu pembatalan dan proses pengembalian yang berlaku."
+    },
+    "warranty": {
+      "title": "2. Cakupan garansi",
+      "bullets": {
+        "0": "Garansi ini berlaku untuk roda dan pelek yang dinyatakan memenuhi syarat dalam informasi produk.",
+        "1": "Garansi standar berlaku 5 tahun sejak tanggal pembelian awal.",
+        "2": "Jika ditawarkan untuk produk tersebut, peningkatan ke garansi seumur hidup tersedia dengan biaya 100 USD per pelek.",
+        "3": "Garansi mencakup cacat produksi pada bahan dan pengerjaan.",
+        "4": "Penggantian yang disetujui tidak mengulang masa garansi awal.",
+        "5": "Garansi berlaku bagi pembeli pertama dan memerlukan bukti pembelian yang sah.",
+        "6": "Jika suatu model telah dihentikan, kami dapat menyediakan model terbaru yang setara tanpa biaya tambahan untuk produk tersebut."
+      },
+      "shipping": "Dalam 30 hari setelah penerimaan, kami menanggung ongkos kirim yang wajar untuk klaim cacat produksi yang disetujui. Setelah itu, ongkos kirim biasanya ditanggung pelanggan kecuali hukum yang berlaku atau solusi yang disetujui menentukan lain."
+    },
+    "exclusions": {
+      "title": "3. Pengecualian garansi standar",
+      "bullets": {
+        "0": "Perakitan, pemasangan, perawatan, atau penggunaan yang tidak tepat oleh teknisi yang tidak berwenang.",
+        "1": "Komponen, aksesori, atau ban yang tidak kompatibel, atau modifikasi tanpa izin.",
+        "2": "Kecelakaan, benturan, penyalahgunaan, kerusakan akibat panas, atau penggunaan di luar pedoman yang diterbitkan.",
+        "3": "Masalah jari-jari, nipel, atau perakitan roda jika roda tidak dirakit oleh tim kami.",
+        "4": "Keausan normal, termasuk pada bantalan, stiker, dan lapisan akhir lain yang dapat aus."
+      }
+    },
+    "accidental": {
+      "title": "4. Kerusakan dan penggantian akibat kecelakaan",
+      "bullets": {
+        "0": "Kerusakan akibat kecelakaan, lompatan, jatuh, tabrakan, atau benturan batu ditangani secara terpisah dari cacat produksi.",
+        "1": "Pembeli pertama yang memenuhi syarat dapat meminta penggantian akibat kecelakaan dalam 3 tahun sejak pembelian.",
+        "2": "Jika disetujui, produk pengganti ditawarkan dengan diskon 10%.",
+        "3": "Ongkos kirim, bea, pajak, dan biaya terkait biasanya ditanggung pelanggan."
+      }
+    },
+    "delivery": {
+      "title": "5. Kiriman rusak, tidak lengkap, atau hilang",
+      "bullets": {
+        "0": "Periksa paket sebelum menandatangani bukti penerimaan. Foto kerusakan yang terlihat dan catat pada bukti pengiriman jika memungkinkan.",
+        "1": "Simpan kardus, label, surat muatan, dan semua bahan kemasan.",
+        "2": "Untuk kerusakan pengiriman yang tidak tampak saat diterima, hubungi kami dalam 7 hari sejak penerimaan.",
+        "3": "Jika kiriman hilang, segera hubungi kami agar kami dapat mengoordinasikan klaim dengan jasa pengiriman atau perusahaan asuransi."
+      }
+    },
+    "claims": {
+      "title": "6. Cara mengajukan klaim",
+      "prepare": "Siapkan nomor pesanan, bukti pembelian, deskripsi yang jelas, serta foto atau video masalahnya.",
+      "warrantyPrefix": "Gunakan ",
+      "warrantyLink": "Pusat Garansi dan Klaim",
+      "warrantySuffix": " untuk mengajukan klaim garansi atau penggantian akibat kecelakaan.",
+      "authorization": "Jangan kirim kembali produk tanpa petunjuk pengembalian atau izin dari tim dukungan kami.",
+      "review": "Kami akan meninjau bukti dan mengonfirmasi langkah berikutnya, yang dapat berupa penelusuran masalah, pemeriksaan, penggantian, perbaikan, atau pengembalian dana yang disetujui.",
+      "contactPrefix": "Untuk pertanyaan umum tentang pengembalian, pembatalan, atau pengiriman, gunakan ",
+      "contactLink": "halaman kontak kami",
+      "contactEmailJoiner": " atau kirim email ke ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Buka Pusat Garansi dan Klaim",
+    "refundLink": "Baca Kebijakan Pengembalian Dana dan Pembatalan"
+  }
+}

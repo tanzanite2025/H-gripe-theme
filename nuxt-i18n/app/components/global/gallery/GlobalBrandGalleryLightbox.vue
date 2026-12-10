@@ -71,6 +71,7 @@ import {
   type GalleryLightboxLabels,
 } from '~/types/brandGalleryLightbox'
 import { useBrandGalleryImageNavigation } from '~/composables/useBrandGalleryImageNavigation'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import type { BrandGalleryPhoto } from '~/types/brandGalleryPhotos'
 
 const props = withDefaults(defineProps<{
@@ -93,6 +94,8 @@ const labels = computed<GalleryLightboxLabels>(() => ({
 }))
 
 const close = () => emit('close')
+
+useVisibleOverlayBackRegistration('brand-gallery-lightbox', () => props.open && Boolean(props.gallery), close)
 
 const {
   activeImageIndex,

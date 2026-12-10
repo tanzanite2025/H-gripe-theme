@@ -1,0 +1,45 @@
+{
+  "title": "Hikâyemiz",
+  "eyebrow": "Hikâyemiz",
+  "intro": "Tam kontrol ve şirket içi üretim anlayışımız, yüksek performanslı bisiklet bileşenlerini tasarlama, üretme ve destekleme biçimimizi şekillendiriyor.",
+  "hero": {
+    "imageAlt": "Mühendislerimiz ve bisikletçiler ürün geliştirmeyi konuşuyor",
+    "caption": "Mühendisler ve bisikletçiler yolculuğun sonraki aşamasına yön veriyor."
+  },
+  "timeline": {
+    "ariaLabel": "Hikâyemizin kilometre taşları",
+    "phaseLabel": "Aşama",
+    "milestones": {
+      "belief": {
+        "title": "İnancımız",
+        "body": "Hikâyemiz net bir inançla başladı: yüksek performanslı karbon bileşenler için iyi malzemelerden fazlası, tüm sürecin kontrolü gerekir."
+      },
+      "problem": {
+        "title": "Gördüğümüz sorun",
+        "body": "Mühendisler ve bisikletçiler olarak tasarım, üretim ve kalite kontrol süreçlerinin birbirinden ayrıldığı, parçalı iş akışlarıyla üretilen çok fazla ürün gördük. Bu durum tutarsızlığa, geciken iletişime ve önlenebilir risklere yol açıyordu."
+      },
+      "firstFocus": {
+        "title": "İlk odağımız",
+        "body": "Bisiklet sektörünün teknik açıdan en zorlu bileşenlerinden karbon jantlarla başladık. Katman yapısından reçine kontrolüne ve darbe dayanımına kadar her kararı performans ve güvenliği gözeterek aldık."
+      },
+      "completeSystems": {
+        "title": "Eksiksiz sistemler",
+        "body": "Yeteneklerimiz geliştikçe ürün kapsamımızı komple jant setleri ve karbon gidonlarla genişlettik. Amacımız yalnızca daha fazla ürün sunmak değil, her bileşenin eksiksiz bir sistemin parçası olarak uyum içinde çalışmasını sağlamaktı."
+      },
+      "builtInHouse": {
+        "title": "Şirket içinde üretim",
+        "body": "Bugün dünyanın dört bir yanındaki iş ortakları OEM ve ODM çözümlerimize güveniyor. Tasarım ve mühendislikten üretim ve testlere kadar her aşama şirket içinde yürütülüyor. Böylece istikrarlı kalite, güvenilir teslim süreleri ve küresel pazarların beklentilerini karşılayan ürünler sunabiliyoruz."
+      },
+      "partnerships": {
+        "title": "Uzun vadeli iş ortaklıkları",
+        "body": "Uzun vadeli iş ortaklıklarının şeffaflık, istikrarlı kalite ve sorumluluk üzerine kurulduğuna inanıyoruz. Markalar, distribütörler ve bisikletçilerle dünya çapında çalışırken bu ilke bize yol gösteriyor. Yeni bir ürün geliştirirken veya mevcut bir tasarımı büyütürken iş ortaklarımızın ekiplerinin bir parçası gibi çalışıyoruz."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Hikâyenin arkasındaki çalışmaları görün",
+    "body": "Ürünlerimizi destekleyen fabrikayı, üretim akışını ve kalite sistemlerini keşfedin.",
+    "button": "Fabrika"
+  },
+  "feedbackTitle": "Hikâyemiz hakkındaki görüşlerinizi paylaşın"
+}

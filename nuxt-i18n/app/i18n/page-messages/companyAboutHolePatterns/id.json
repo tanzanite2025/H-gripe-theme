@@ -1,0 +1,169 @@
+{
+  "title": "Pola Lubang Pelek Karbon & Sudut Pengeboran Kustom",
+  "alignmentEyebrow": "Pengeboran khusus empat sudut · Penyelarasan Garis Lurus",
+  "intro": "Kami biasanya membuat model gambar hub, dimensi pelek, dan pola jari-jari untuk menyesuaikan posisi lubang dan sudut yang mengikuti arah jari-jari.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Proses manufaktur",
+    "alignmentBenefits": "Penyelarasan beban & daya tahan",
+    "customization": "Pengeboran khusus"
+  },
+  "openVideo": "Putar video pengeboran pelek miring otomatis",
+  "videoCaption": "Pengeboran miring otomatis · Perhatikan proses pemesinan",
+  "lacingPhotoWall": {
+    "title": "Foto pelek dan pola jari-jari yang dibor",
+    "paginationLabel": "Pilih grup foto berpola jari-jari",
+    "showPage": "Tampilkan grup foto {page} dari {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL/WR",
+      "label": "Lubang offset kiri/kanan dan sudut aksial",
+      "description": "Kami mendukung lubang pelek offset kiri/kanan, mencocokkan setiap sudut pengeboran aksial dengan posisi lubang dan offset flensa hub yang sesuai."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Jumlah lubang · Pola jari-jari",
+      "label": "Sudut memanjang untuk pola jari-jari",
+      "description": "Atur dua sudut pengeboran memanjang agar sesuai dengan PCD flensa, jumlah lubang, dan pola pengikatan."
+    },
+    "alignmentPrinciple": {
+      "title": "Dirancang untuk menghindari tikungan paksa",
+      "description": "Cocokkan dua sudut aksial dan dua sudut memanjang untuk mengurangi pembengkokan paksa pada pintu keluar nipel dan mendekatkan transfer tegangan ke kesejajaran koaksial.",
+      "manufacturingLimit": "Menghindari tikungan paksa adalah tujuan desain, bukan jaminan keselarasan koaksial yang tepat pada roda akhir."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Pilih pola pola jari-jari untuk melihat arah pengeboran",
+    "introduction": "Baca penghitungan pola jari-jari dan penyeberangan pada satu flensa, lalu bandingkan detail setempat untuk memahami arah pengeboran.",
+    "additionalSupportedPatterns": "Tiga pola pola jari-jari yang umum ini adalah contohnya. Kami juga mendukung 2:1, G3 dan tata letak lainnya. Gunakan tombol “{simulatorButtonLabel}” untuk menjelajahi lebih banyak pola.",
+    "openSimulator": "Simulator topologi pola jari-jari jari-jari terbuka",
+    "openInteractivePreview": "Lihat topologi pola jari-jari interaktif",
+    "previewDialogTitle": "Jelajahi pola pola jari-jari jari-jari",
+    "previewLoading": "Memuat pola pengikatan pola jari-jari yang didukung...",
+    "previewDialogDescription": "Pilih tata letak lubang dan pola persilangan yang didukung untuk melihat peta jari-jari yang sesuai.",
+    "closePreviewDialog": "Tutup pratinjau pola jari-jari",
+    "previewDiagramLimit": "Tampilan roda hanya menunjukkan topologi pola jari-jari. Koordinat tampilan hanya bersifat ilustratif dan tidak mewakili sudut pengeboran atau dimensi hub sebenarnya.",
+    "selectionLabel": "Pilih pola pola jari-jari untuk ilustrasi pengeboran statis",
+    "wheelViewLabel": "Roda 32 lubang · 16 jari-jari pada satu flensa",
+    "spokeDirectionLegend": "Detail lokal · Padat: arah bicara",
+    "drillingAxisLegend": "Detail lokal · Putus-putus: sumbu lubang cocok",
+    "longitudinalViewTitle": "Sudut memanjang · Detail lubang lokal",
+    "longitudinalViewDescription": "Hijau dan biru menunjukkan satu dudukan dari masing-masing flensa, dengan setiap sumbu lubang mengikuti jari-jarinya melalui dinding pelek.",
+    "axialViewTitle": "Lubang offset kiri/kanan · Sudut aksial",
+    "axialViewDescription": "Kami mendukung lubang pelek offset kiri/kanan (L / R) dengan sudut aksial yang disesuaikan dengan flensa. WL / WR mengukur jarak masing-masing flensa dari bidang pusat hub.",
+    "axialImageAlt": "Proyeksi aksial lubang pelek offset kiri/kanan. L dan R mengidentifikasi lubang di kedua sisi garis tengah pelek, dengan masing-masing sumbu lubang mengarah ke flensa hubnya. WL dan WR menunjukkan offset flensa.",
+    "drawingLimit": "Ilustrasi ini menunjukkan hubungan arah saja. Sudut lubang sebenarnya memerlukan gambar dan pemodelan dimensi. Simulator topologi menampilkan pola jari-jari; itu tidak menghasilkan sudut pemesinan.",
+    "examples": {
+      "radial": {
+        "label": "Pola jari-jari radial",
+        "crossingGuide": "Jari-jari referensi hijau berjalan secara radial ke pelek tanpa melintasi jari-jari lain pada flensa yang sama.",
+        "description": "Pada proyeksi depan, jari-jari dipasang secara radial di antara flensa dan pelek. Sumbu lubang memanjang mengikutinya, sedangkan keselarasan aksial masih bergantung pada kedua posisi flensa.",
+        "wheelImageAlt": "Tampilan satu flensa dari roda berpola jari-jari radial 32 lubang, menampilkan 16 jari-jari pada flensa tersebut. Jari-jari referensi hijau tidak memiliki persilangan flensa yang sama.",
+        "longitudinalImageAlt": "Pisahkan detail lokal dari dua kursi berpola jari-jari radial, dengan sumbu lubang memanjang mengikuti jari-jari radial melalui dinding pelek."
+      },
+      "twoCross": {
+        "label": "Pola jari-jari silang dua",
+        "crossingGuide": "Ikuti jari-jari referensi hijau dari hub ke pelek: 1 dan 2 tanda persilangan dengan jari-jari pada flensa yang sama.",
+        "description": "Dua-silang berarti setiap jari-jari bersilangan dengan dua jari-jari lain yang menempel pada flensa yang sama. Pendekatannya terhadap pelek miring menjauhi jari-jari lokal, sehingga sumbu lubang memanjang harus mengikuti jari-jari.",
+        "wheelImageAlt": "Tampilan satu flensa dari roda dua bersilangan 32 lubang, menampilkan 16 jari-jari pada flensa tersebut. Persimpangan 1 dan 2 ditandai sepanjang jari-jari acuan hijau dari hub ke rim.",
+        "longitudinalImageAlt": "Pisahkan detail lokal dari dua kursi bersilang dua, dengan masing-masing sumbu lubang mengikuti kemiringan jari-jarinya melalui dinding pelek."
+      },
+      "threeCross": {
+        "label": "Pola jari-jari silang tiga",
+        "crossingGuide": "Ikuti jari-jari referensi hijau dari hub ke pelek: tanda perlintasan 1, 2 dan 3 dengan jari-jari pada flensa yang sama.",
+        "description": "Tiga-silang berarti setiap jari-jari bersilangan dengan tiga jari-jari lainnya yang menempel pada flensa yang sama. Pendekatannya terhadap pelek berbeda dengan pola jari-jari dua silang, sehingga sudut pengeboran memanjang harus disesuaikan kembali.",
+        "wheelImageAlt": "Tampilan satu flensa dari roda tiga bersilang 32 lubang, menampilkan 16 jari-jari pada flensa tersebut. Persimpangan 1, 2 dan 3 ditandai sepanjang jari-jari acuan hijau dari hub ke pelek.",
+        "longitudinalImageAlt": "Pisahkan detail lokal dari dua kursi tiga silang, dengan sumbu lubang memanjang disesuaikan dengan arah pendekatan jari-jari."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Dari simulasi berbasis gambar hingga permesinan",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simulasikan geometri dari gambar hub",
+        "description": "Kami biasanya menggunakan dimensi gambar untuk WL / WR, PCD flensa kiri/kanan dan pintu keluar jari-jari, bersama dengan pelek ERD, posisi lubang dan pola jari-jari, untuk memodelkan arah jari-jari di ruang angkasa."
+      },
+      "matchedDrillingAngles": {
+        "title": "Cocokkan empat sudut pengeboran",
+        "description": "Ubah arah jari-jari yang dimodelkan menjadi posisi lubang dan sumbu. Revisi gambar, tata letak lubang, dan rencana pemesinan dikonfirmasi secara langsung."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Perhitungkan toleransi produksi dan perakitan",
+        "description": "Dimensi gambar memiliki toleransi, dan hub aktual, pencetakan pelek, pengeboran, dan perakitan juga bervariasi. Dimensi nominal dalam simulasi tidak dapat dianggap identik dengan kesesuaian akhir."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Batasan interior pelek karbon yang dibentuk",
+      "description": "Dudukan nipel jari-jari bagian dalam dari pelek karbon tertutup dibentuk selama pencetakan. Pemesinan CNC internal dengan lingkar penuh tidak dapat memperbaiki kursi tersebut. Variasi permukaan lokal dapat memengaruhi cara masing-masing nipel jari-jari menyentuh dudukannya. Pengeboran khusus dapat sangat cocok dengan gambar hub, namun tidak dapat menghilangkan variasi cetakan pelek atau penyimpangan perakitan roda."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Mengurangi risiko kelelahan pada tiga titik kritis beban",
+    "misalignmentExplanation": "Pada roda sepeda, jari-jari menghubungkan hub ke pelek. Nipple jari-jari adalah fitting berulir pada pelek. Pola jari-jari adalah susunan jari-jari di sekitar hub. Bila sudut pengeboran tetap tidak sesuai dengan pola hub dan jari-jari yang sebenarnya, tegangan dapat memiringkan nipel jari-jari dan membengkokkan jari-jari pada transisi ulirnya. Hal ini dapat menyebabkan retaknya dudukan puting jari-jari dan kelelahan jari-jari.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Lenturan paksa yang lebih sedikit dan momen lentur ekstra",
+        "title": "Risiko kegagalan akar ulir jari-jari lebih rendah",
+        "description": "Mengurangi tegangan lentur tambahan pada transisi ulir jari-jari, sehingga menurunkan risiko kelelahan lokal dan kerusakan akibat beban berulang."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Tempat duduk dan transfer ketegangan yang lebih baik",
+        "title": "Lebih sedikit beban dan kerusakan pada sisi nipel jari-jari",
+        "description": "Biarkan nipel mengikuti arah beban jari-jari dengan lebih leluasa, sehingga mengurangi kemiringan, pembebanan satu sisi, dan deformasi lokal."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Lebih sedikit pembebanan di sisi kursi dan konsentrasi stres",
+        "title": "Menurunkan risiko retak pada dudukan nipel pelek karbon",
+        "description": "Mengurangi tekanan lateral nipel terhadap dinding lubang dan tepi dudukan, sehingga membatasi konsentrasi tegangan lokal dan kerusakan akibat kelelahan."
+      }
+    },
+    "assemblyContext": "Pencocokan sudut bekerja sama dengan nipel yang sesuai, ring jika ditentukan oleh desain, dan tegangan pembentuk roda yang benar."
+  },
+  "sections": {
+    "support": {
+      "title": "Jumlah lubang dan cakupan penyesuaian",
+      "items": {
+        "customCounts": {
+          "label": "Jumlah Lubang Khusus",
+          "description": "Tersedia dalam konfigurasi 16, 20, 24, 28, 32, dan 36 lubang."
+        },
+        "holeLayout": {
+          "label": "Tata letak lubang dan offset kiri/kanan",
+          "description": "Lubang offset kiri/kanan, pengaturan standar dan khusus didukung. Offset lubang dan sudut aksial dikonfirmasi dari gambar dan desain roda."
+        },
+        "oemOdm": {
+          "label": "OEM/ODM",
+          "description": "Kompatibilitas khusus dengan desain hub dan pola jari-jari."
+        }
+      }
+    },
+    "customization": {
+      "title": "Detail yang diperlukan untuk pengeboran khusus",
+      "intro": "Siapkan rincian berikut agar kami dapat memastikan langsung rencana pengeboran:",
+      "items": {
+        "hubDrawingAndRevision": "Gambar dan revisi hub, termasuk WL/WR, PCD flensa, dan pintu keluar jari-jari",
+        "rimDimensionsAndHoleCount": "Model pelek, ERD, jumlah lubang, dan persyaratan offset lubang kiri/kanan",
+        "lacingAndNippleAssembly": "Pengaturan pola jari-jari, nipel jari-jari, dan mesin cuci yang dimaksudkan"
+      }
+    },
+    "commitment": {
+      "title": "Pemesinan dan konsistensi otomatis",
+      "body": "Mesin otomatis yang kami kembangkan sendiri mengontrol konsistensi dalam penempatan lubang dan arah sumbu, memungkinkan produksi pola pengeboran khusus yang berulang."
+    }
+  },
+  "closeVideo": "Tutup videonya",
+  "seo": {
+    "title": "Pengeboran Pelek Karbon Khusus: Gambar Hub & Sudut Pengikat",
+    "description": "Pengeboran pelek karbon khusus disesuaikan dengan gambar dan pola jari-jari hub. Mendukung lubang offset kiri/kanan, tata letak dua silang, tiga silang, 2:1 dan G3, dengan foto roda asli.",
+    "imageAlt": "Peralatan otomatis mengebor lubang jari-jari pelek karbon pada sudut tertentu",
+    "breadcrumbHome": "Rumah",
+    "videoName": "Pengeboran lubang jari-jari bersudut otomatis untuk pelek karbon",
+    "videoDescription": "Rekaman pabrik dari peralatan otomatis yang mengebor lubang jari-jari tepi karbon sepanjang arah yang ditentukan. Posisi dan sudut lubang dikonfirmasi dari gambar hub, dimensi pelek, dan pola jari-jari."
+  },
+  "consultation": {
+    "title": "Konfirmasikan pengeboran untuk hub dan pola jari-jari Anda",
+    "description": "Siapkan gambar hub, model pelek, jumlah lubang, dan pola jari-jari yang diinginkan. Hubungi kami untuk meninjau persyaratan geometri dan pemesinan yang cocok.",
+    "provideDrawings": "Konsultasikan dengan gambar Anda",
+    "contactSupport": "Hubungi dukungan"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "title": "Rakan Global",
+  "seo": {
+    "title": "Rakan Global dan Rangkaian Pembuatan OEM/ODM",
+    "factoryTitle": "Kilang set roda basikal {brandName}",
+    "description": "Terokai rangkaian perkongsian pembuatan basikal global kami. Beribu pejabat di Xiamen, kami membekalkan rim karbon OEM/ODM, pembinaan roda berketepatan tinggi dan penyelesaian hab senyap kepada {brandPartnersMinimumCount}+ jenama di lebih {countriesAndRegionsMinimumCount}+ negara."
+  },
+  "hero": {
+    "tagline": "Komponen roda dan kerjasama untuk jenama, pengedar, pembina roda dan pasukan perlumbaan"
+  },
+  "partnershipChannels": {
+    "title": "Pilih Saluran Kerjasama Anda",
+    "description": "Tiga cara untuk bekerjasama, disesuaikan dengan perniagaan atau projek kayuhan anda.",
+    "conditionsNote": "Syarat kerjasama dibincangkan bagi setiap projek. Kuantiti minimum OEM/ODM, bayaran sampel dan kos projek lain akan disahkan dalam sebut harga.",
+    "contactEyebrow": "Pertanyaan kerjasama anda",
+    "contactPanelTitle": "Bincangkan keperluan kerjasama anda",
+    "contactPanelDescription": "Perkenalkan projek anda melalui e-mel atau sembang khidmat pelanggan dan bincangkan syarat kerjasama yang berkenaan.",
+    "oemOdmDetails": "Keupayaan dan proses OEM/ODM",
+    "oemOdm": {
+      "audience": "Untuk jenama basikal dan pasukan produk",
+      "description": "Bangunkan rim jenama persendirian dan set roda tersuai berdasarkan keperluan produk anda.",
+      "features": {
+        "tooling": "Pembangunan acuan khusus dan reka bentuk produk",
+        "privateLabelAndWheelsets": "Rim karbon jenama persendirian dan set roda tersuai secara pukal",
+        "drawingsAndSampleTesting": "Lukisan kejuruteraan dan pengujian sampel"
+      },
+      "cta": "Bincangkan MOQ OEM dan tempoh penghantaran",
+      "contactDescription": "Beritahu kami tentang produk, keperluan penyesuaian dan kuantiti pesanan yang dirancang supaya kita dapat membincangkan kuantiti minimum OEM/ODM, pengujian sampel dan tempoh penghantaran.",
+      "emailSubject": "Pertanyaan OEM/ODM: kuantiti minimum dan tempoh penghantaran"
+    },
+    "dealerBuilder": {
+      "audience": "Untuk kedai basikal dan pembina roda bebas",
+      "description": "Dapatkan komponen untuk kedai atau perniagaan pembinaan roda anda melalui saluran borong kami.",
+      "features": {
+        "mixedOrders": "Pesanan kecil campuran pelbagai produk",
+        "technicalSupport": "Sokongan khusus untuk pemilihan produk dan pembinaan roda",
+        "wholesalePricing": "Harga borong untuk pengedar dan pembina roda"
+      },
+      "cta": "Bincangkan borong untuk pengedar / pembina roda",
+      "contactDescription": "Perkenalkan kedai atau perniagaan pembinaan roda anda, keperluan pembelian dan pasaran anda untuk membincangkan kerjasama borong, pesanan campuran dan sokongan teknikal.",
+      "emailSubject": "Pertanyaan borong pengedar / pembina roda"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Untuk kelab serta penunggang profesional dan amatur",
+      "description": "Bincangkan tajaan dan pengesahan peralatan melalui latihan, kayuhan dan perlumbaan.",
+      "features": {
+        "clubsAndRiders": "Kerjasama dengan kelab dan penunggang tempatan serta antarabangsa",
+        "sponsorship": "Cadangan tajaan dan sokongan peralatan",
+        "equipmentValidation": "Pengesahan peralatan dan maklum balas daripada latihan dan perlumbaan"
+      },
+      "cta": "Cadangkan kerjasama pasukan / duta",
+      "contactDescription": "Perkenalkan kelab atau latar belakang anda sebagai penunggang, aktiviti yang dirancang dan keperluan peralatan untuk membincangkan sokongan tajaan serta pengesahan peralatan.",
+      "emailSubject": "Cadangan kerjasama pasukan perlumbaan / duta"
+    }
+  },
+  "stats": {
+    "asOf": "Setakat",
+    "countries": {
+      "label": "Negara / wilayah",
+      "description": "Negara dan wilayah yang pernah kami berikan perkhidmatan."
+    },
+    "brandPartners": {
+      "label": "Rakan jenama",
+      "description": "Jenama yang pernah bekerjasama dengan kami dalam projek OEM/ODM."
+    },
+    "productsDelivered": {
+      "label": "Produk dihantar",
+      "description": "Jumlah terkumpul penghantaran komponen roda."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Pensijilan dan Piawaian",
+    "description": "Kelulusan perlumbaan, ujian piawaian dan sokongan pematuhan eksport bagi produk yang berkenaan.",
+    "uci": {
+      "title": "Kelulusan perlumbaan UCI",
+      "description": "Model roda yang diluluskan memenuhi keperluan Union Cycliste Internationale untuk digunakan dalam acara yang layak."
+    },
+    "iso": {
+      "title": "Piawaian keselamatan dan dimensi",
+      "description": "Produk memenuhi ujian keselamatan basikal ISO 4210 serta keperluan dimensi tayar dan rim ISO 5775."
+    },
+    "sgs": {
+      "title": "Ujian kelesuan dram 100,000 kitaran",
+      "description": "Set roda telah lulus ujian kelesuan dram dinamik SGS melebihi 100,000 kitaran untuk menilai ketahanan di bawah beban berulang."
+    },
+    "exportCompliance": {
+      "title": "Pematuhan eksport antarabangsa",
+      "description": "Produk yang berkenaan mempunyai pensijilan TUV dan dokumentasi pematuhan CE untuk pasaran destinasi masing-masing."
+    },
+    "scopeNote": "Pensijilan dan ujian terpakai pada model produk tertentu. Rujuk sijil dan laporan berkaitan untuk skop dan hasilnya.",
+    "contactCta": "Tanya tentang sijil dan laporan ujian"
+  },
+  "confidentiality": "Kami menghormati perjanjian kerahsiaan rakan kongsi berkenaan jenama dan projek mereka. Angka kerjasama kami merangkumi kerjasama awam dan sulit. Peta dan direktori hanya memaparkan maklumat yang diluluskan oleh kedua-dua pihak untuk paparan umum.",
+  "whyPartner": {
+    "title": "Cara kami bekerjasama dengan anda",
+    "trust": {
+      "title": "Komunikasi projek",
+      "description": "Bincangkan spesifikasi produk, harga dan jadual masa untuk projek anda."
+    },
+    "technology": {
+      "title": "Pembangunan produk",
+      "description": "Semak keperluan reka bentuk, sampel dan pembuatan bagi rim, hab dan pemasangan roda."
+    },
+    "support": {
+      "title": "Penyelarasan penghantaran",
+      "description": "Selaraskan pembungkusan, penghantaran dan pertanyaan susulan bagi setiap projek."
+    }
+  },
+  "map": {
+    "title": "Mulakan kerjasama anda di Xiamen",
+    "description": "Komponen roda dan perkhidmatan kerjasama untuk jenama, kedai basikal dan pasukan kayuhan di seluruh dunia.",
+    "directoryTitle": "Rakan kongsi dan lokasi untuk dihubungi",
+    "directoryHeading": "Direktori rakan kongsi awam",
+    "contactEyebrow": "Pertanyaan kerjasama",
+    "contactTitle": "Mari usahakan projek anda yang seterusnya bersama-sama",
+    "contactDescription": "Jenama, kedai basikal dan pasukan kayuhan dialu-alukan untuk membincangkan produk serta peluang kerjasama dengan kami.",
+    "contactCta": "Bincangkan kerjasama",
+    "locationHeading": "Lokasi untuk dihubungi",
+    "xiamenLocation": "Xiamen, China",
+    "contactTeam": "Pasukan untuk dihubungi",
+    "xiamenContactMarker": "Xiamen · Pasukan untuk dihubungi",
+    "contactLocationDescription": "Pasukan kami di Xiamen menyelaraskan pembangunan produk, perolehan dan pertanyaan projek.",
+    "partnerWebsite": "Lawati laman web rakan kongsi",
+    "svgTitle": "Peta lokasi rakan kongsi dan pasukan hubungan Xiamen",
+    "svgDescription": "Peta dunia ringkas yang menandakan lokasi pasukan hubungan di Xiamen, China.",
+    "svgDescriptionWithPartners": "Peta dunia yang menandakan pasukan hubungan Xiamen dan rakan kongsi yang meluluskan paparan umum. Pilih rakan kongsi melalui penanda peta atau direktori.",
+    "partnerTypes": {
+      "oemOdm": "Rakan jenama OEM/ODM",
+      "dealerBuilder": "Kedai basikal / pembina roda",
+      "teamsAndAmbassadors": "Pasukan / duta berbasikal"
+    }
+  }
+}

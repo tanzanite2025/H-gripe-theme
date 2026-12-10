@@ -1,0 +1,64 @@
+{
+  "title": "Montagehandleiding voor tubelessbanden",
+  "intro": "Het tubelesssysteem gebruikt een luchtdichte afdichting tussen band, velg en ventiel en vervangt de traditionele binnenband. De montage bestaat uit drie hoofdstappen: de band monteren, afdichtmiddel toevoegen en oppompen.",
+  "actions": {
+    "viewAccessories": "Benodigde accessoires bekijken"
+  },
+  "essential": {
+    "title": "Benodigde onderdelen",
+    "images": {
+      "tirePadAlt": "Tubelessvelglint voor fietsen",
+      "tirePadLabel": "Velglint",
+      "sealantAlt": "Afdichtmiddel voor fietsen",
+      "sealantLabel": "Afdichtmiddel",
+      "valveAlt": "Tubelessventiel voor fietsen",
+      "valveLabel": "Tubelessventiel"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Voorbereiding en velglint aanbrengen",
+      "items": {
+        "0": "Maak het velgbed grondig schoon.",
+        "1": "Breng tubelessvelglint strak aan en bedek de spaakgaten.",
+        "2": "Laat het lint bij het ventielgat ongeveer 10 cm overlappen.",
+        "3": "Prik een klein gaatje voor het ventiel en draai de moer alleen met de hand vast."
+      },
+      "images": {
+        "tapingAlt": "Velglint aanbrengen",
+        "valveHoleAlt": "Ventielgat voorbereiden",
+        "overlapAlt": "Overlapping van het lint"
+      }
+    },
+    "install": {
+      "title": "De band monteren",
+      "body": "Monteer de band zoals een gewone clincherband. Duw de bandhiel in het middenkanaal, of drop center, van de velg om de montage te vergemakkelijken. Masseer de band zodat de bandhiel gelijkmatig zit.",
+      "proTipTitle": "Tip van de vakman",
+      "proTip": "Gebruik zeepsop of montagevloeistof op de bandhiel zodat deze gemakkelijker op zijn plaats glijdt.",
+      "images": {
+        "beadAlt": "Bandhiel monteren",
+        "seatingAlt": "De band laten zetten",
+        "valveCheckAlt": "Ventiel controleren"
+      }
+    },
+    "sealant": {
+      "title": "Afdichtmiddel toevoegen",
+      "items": {
+        "0": "Verwijder de ventielkern.",
+        "1": "Spuit ongeveer 30-60 ml afdichtmiddel voor racebanden via het ventiel in.",
+        "2": "Plaats het ventielkern terug."
+      },
+      "images": {
+        "removeCoreAlt": "Ventielkern verwijderen",
+        "injectAlt": "Afdichtmiddel inspuiten",
+        "toolAlt": "Ventielgereedschap"
+      }
+    },
+    "inflate": {
+      "title": "Oppompen en schudden",
+      "inflate": "Pomp snel op. Een pomp met reservoir of een CO2-pomp kan helpen om de bandhielen op hun plaats te laten springen. U hoort daarbij een duidelijke plop.",
+      "shake": "Schud het wiel zodat het afdichtmiddel zich gelijkmatig verspreidt.",
+      "ready": "Klaar om te fietsen!"
+    }
+  }
+}

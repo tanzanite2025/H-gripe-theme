@@ -1,0 +1,45 @@
+{
+  "title": "保証を確認",
+  "subtitle": "製品の保証状況を確認できます",
+  "loginRequired": "製品の保証を確認するにはログインしてください。",
+  "loginButton": "ログイン",
+  "inputLabel": "注文番号を入力してください：",
+  "inputPlaceholder": "例：TZ202608230001",
+  "checkButton": "確認",
+  "helpText": "発送後、注文番号から発送済みの商品と保証の残り期間を確認できます。",
+  "months": "か月",
+  "days": "日",
+  "result": {
+    "valid": "保証期間内",
+    "expired": "保証期間終了",
+    "notFound": "発送記録が見つかりません"
+  },
+  "fields": {
+    "orderNumber": "注文番号",
+    "productType": "製品タイプ",
+    "productName": "製品名",
+    "shipDate": "発送日",
+    "warrantyPeriod": "保証期間",
+    "warrantyUntil": "保証期限",
+    "remaining": "残り期間",
+    "expiredAgo": "{days}日前に期限切れ"
+  },
+  "records": {
+    "title": "サービス履歴",
+    "noRecords": "サービス記録はありません"
+  },
+  "actions": {
+    "checkAnother": "別の注文を確認",
+    "contactSupport": "サポートに問い合わせる"
+  },
+  "errors": {
+    "notFoundMessage": "注文番号「{code}」の発送記録が見つかりませんでした。",
+    "checkTips": {
+      "0": "注文番号が注文詳細の表示どおりに入力されているかご確認ください。",
+      "1": "発送済みの注文が見つからない場合は、サポートにお問い合わせください。"
+    },
+    "errorContact": "エラーと思われる場合は、お問い合わせください。"
+  },
+  "cardDesc": "注文番号を入力すると、発送済みの商品、保証期間、サービス履歴を確認できます。",
+  "checkNow": "今すぐ確認"
+}

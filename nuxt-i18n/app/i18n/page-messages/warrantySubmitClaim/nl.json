@@ -1,0 +1,73 @@
+{
+  "title": "Garantieclaim indienen",
+  "fields": {
+    "orderNumber": {
+      "label": "Bestelnummer",
+      "placeholder": "Bijvoorbeeld: TANZ-12345"
+    },
+    "email": {
+      "label": "E-mailadres",
+      "placeholder": "Je e-mailadres"
+    },
+    "tirePressure": {
+      "label": "Bandenspanning (PSI)",
+      "placeholder": "Bijvoorbeeld: 80"
+    },
+    "tubeless": {
+      "label": "Tubeless-configuratie?",
+      "yes": "Ja",
+      "no": "Nee"
+    },
+    "issueDescription": {
+      "label": "Beschrijving van het probleem",
+      "placeholder": "Beschrijf het probleem zo duidelijk mogelijk…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Afbeeldingen uploaden",
+      "chooseFiles": "Bestanden kiezen",
+      "selected": "{count} bestand(en) geselecteerd",
+      "none": "Geen bestand gekozen"
+    },
+    "video": {
+      "label": "Video uploaden (optioneel)",
+      "chooseFile": "Bestand kiezen",
+      "none": "Geen bestand gekozen",
+      "hint": "Optioneel. MP4, MOV of WebM, maximaal 50 MB. Voeg bij grotere video's een link toe aan de beschrijving."
+    }
+  },
+  "actions": {
+    "verifying": "Bezig met controleren…",
+    "verifyOrder": "Bestelling controleren",
+    "processing": "Bezig met verwerken…",
+    "submitClaim": "Claim indienen"
+  },
+  "verified": "Bestelling gecontroleerd. Vul de onderstaande gegevens in.",
+  "messages": {
+    "emailVerified": "Je e-mailadres is geverifieerd. Vul de garantieclaim in en verstuur deze.",
+    "verificationLinkSent": "Controleer je e-mail en open de verificatielink voordat je de claim invult.",
+    "submitted": "Je claim is ingediend. We nemen binnenkort contact met je op.",
+    "verificationExpired": "De verificatielink is ongeldig of verlopen.",
+    "orderVerificationFailed": "De bestelcontrole is mislukt. Controleer je gegevens.",
+    "genericError": "Er is een fout opgetreden. Probeer het opnieuw."
+  },
+  "claimStatus": {
+    "title": "Je garantieclaim",
+    "claimId": "Claimnummer {id}",
+    "status": "Status",
+    "resolution": "Technisch besluit",
+    "noResolution": "Er is nog geen technisch besluit geregistreerd.",
+    "refresh": "Vernieuwen",
+    "refreshing": "Bezig met vernieuwen…",
+    "loadFailed": "De status van je claim kan niet worden geladen. Probeer het opnieuw."
+  },
+  "errors": {
+    "imagesFallback": "Je kunt maximaal {count} afbeeldingen uploaden.",
+    "videoUnsupported": "{file} wordt niet ondersteund. Gebruik MP4, MOV of WebM.",
+    "videoTooLarge": "{file} overschrijdt de maximale videogrootte van {size}.",
+    "emailVerificationFailed": "E-mailverificatie van de garantie is mislukt",
+    "orderVerificationFailedRequest": "De bestelcontrole is mislukt",
+    "submissionFailed": "Versturen mislukt"
+  }
+}

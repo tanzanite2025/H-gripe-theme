@@ -1,0 +1,129 @@
+{
+  "title": "Fábrica",
+  "intro": {
+    "history": {
+      "title": "História e experiência",
+      "description": "Começou em 2013 em Xiamen, China. Somos especializados na fabricação de aros e rodas de bicicleta em fibra de carbono, inovando e industrializando com sucesso o fornecimento de aros leves de fibra de carbono para a indústria de bicicletas."
+    },
+    "scale": {
+      "title": "Escala e capacidade",
+      "description": "Mais de 20 engenheiros experientes em P&D e mais de 250+ trabalhadores efetivos. Capacidade mensal de 25,000 jantes. Testes e inspeção de qualidade 100% ajudam a garantir que todos os aros atendam aos padrões UCI/ISO. (R&D)."
+    },
+    "innovation": {
+      "title": "Inovação e tecnologia",
+      "description": "Várias tecnologias patenteadas apoiam a produção. Usamos principalmente fibra de carbono Toray, incluindo T700 misturado com T800/T1000, para equilibrar peso, rigidez e durabilidade."
+    },
+    "leader": {
+      "title": "Líder da indústria",
+      "description": "Somos um fornecedor OEM/ODM confiável na indústria de aros de fibra de carbono, com fortes relacionamentos com marcas de bicicletas em todo o mundo."
+    }
+  },
+  "process": {
+    "title": "Processo de Fabricação",
+    "description": "Da matéria-prima à embalagem final: precisão em cada etapa.",
+    "stepLabel": "Passo"
+  },
+  "steps": {
+    "step01": {
+      "title": "Preparar e controlar resina epóxi",
+      "description": "Compramos matérias-primas de fornecedores confiáveis e produzimos a resina epóxi ideal para aros de carbono.",
+      "alt": "Oficina de preparação de resina epóxi"
+    },
+    "step02": {
+      "title": "Produzir pré-impregnados de carbono",
+      "description": "Diferentes tipos de fibras de carbono da Toray Japão são saturadas com resina epóxi através de máquinas de tecelagem para produzir pré-impregnados de carbono.",
+      "alt": "Oficina de produção de pré-impregnado de carbono"
+    },
+    "step03": {
+      "title": "Armazene os pré-impregnados em temperatura estável",
+      "description": "Os pré-impregnados de carbono são mantidos a -5°C, uma temperatura estável que preserva a resina em ótimas condições.",
+      "alt": "Sala de armazenamento de pré-impregnado de carbono"
+    },
+    "step04": {
+      "title": "Corte folhas de carbono em ângulos precisos",
+      "description": "As folhas são cortadas a 0, +/-45, +/-30 e +/-90 graus e depois divididas com precisão por máquina.",
+      "alt": "Oficina de corte de chapas de carbono"
+    },
+    "step05": {
+      "title": "Prepare laminações para seções de aro",
+      "description": "A laminação prepara diferentes seções do aro com folhas de carbono para que o produto possa ser organizado com mais facilidade, equilibrando peso, durabilidade e rigidez.",
+      "alt": "Workshop de preparação para laminação de aros de carbono"
+    },
+    "step06": {
+      "title": "Pré-moldado e disposição manual",
+      "description": "Os técnicos colocam manualmente as camadas de tecido de fora para dentro, alisando cada sobreposição para evitar rugas, fraturas e bolhas de ar antes de fechar o pré-molde.",
+      "alt": "Oficina de pré-moldagem e disposição manual de aros de carbono"
+    },
+    "step07": {
+      "title": "Cure os aros sob calor e pressão",
+      "description": "Os moldes completos são transferidos para máquinas de moldagem, onde o calor e a pressão são controlados e monitorados com precisão nos fornos de cura.",
+      "alt": "Oficina de moldagem de aros de carbono"
+    },
+    "step08": {
+      "title": "Inspecione visualmente cada aro",
+      "description": "Todos os aros são inspecionados quanto à aparência e defeitos óbvios antes de passar para o próximo processo.",
+      "alt": "Inspeção da aparência do aro de carbono"
+    },
+    "step09": {
+      "title": "Faça furos nos raios e nas válvulas",
+      "description": "Os aros são perfurados em máquinas CNC de nível aeronáutico com brocas específicas para compósitos para garantir ângulos corretos e furos limpos.",
+      "alt": "Oficina de usinagem CNC para jantes de carbono"
+    },
+    "step10": {
+      "title": "Controle o peso do aro com precisão",
+      "description": "Os padrões de peso são rigorosamente controlados, com medições precisas de 1 grama.",
+      "alt": "Detecção de peso do aro de carbono"
+    },
+    "step11": {
+      "title": "Prepare superfícies lixando",
+      "description": "Após a inspeção, os aros seguem para a oficina de lixamento para preparar as superfícies para os próximos processos.",
+      "alt": "Oficina de lixamento de jantes de carbono"
+    },
+    "step12": {
+      "title": "Refinar superfícies críticas",
+      "description": "Após o lixamento, os aros passam para o lixamento para refinar as superfícies principais e garantir consistência.",
+      "alt": "Oficina de retificação de aros de carbono"
+    },
+    "step13": {
+      "title": "Lidar com detalhes finos",
+      "description": "Um workshop dedicado concentra-se nos detalhes dos aros para que pequenas decisões de acabamento não comprometam a qualidade.",
+      "alt": "Oficina de tratamento de detalhes de jantes de carbono"
+    },
+    "step14": {
+      "title": "Realize testes adicionais",
+      "description": "Os orifícios de drenagem, os orifícios dos raios e a aparência são verificados novamente antes do envio.",
+      "alt": "Oficina adicional de testes de aros de carbono"
+    },
+    "step15": {
+      "title": "Aplicar acabamentos onde necessário",
+      "description": "Os aros ultraleves não têm pintura, enquanto os aros tradicionais recebem acabamentos brilhantes, foscos ou personalizados na oficina de pintura.",
+      "alt": "Oficina de pintura de jantes de carbono"
+    },
+    "step16": {
+      "title": "Aplicar decalques de toboágua",
+      "description": "Os aros que exigem decalques de tobogã são processados aqui para branding e gráficos.",
+      "alt": "Oficina de decalques para tobogãs de aro de carbono"
+    },
+    "step17": {
+      "title": "Gravar logotipos e marcas a laser",
+      "description": "Os aros que exigem logotipos esculpidos a laser são processados aqui para um acabamento durável e preciso.",
+      "alt": "Oficina de gravação a laser em aros de carbono"
+    },
+    "step18": {
+      "title": "Inspeção final e embalagem",
+      "description": "Todos os aros são inspecionados novamente, protegidos com sacos de espuma e cuidadosamente embalados em caixas de papelão.",
+      "alt": "Oficina de inspeção e embalagem de aros de carbono"
+    },
+    "step19": {
+      "title": "Armazene os aros em um armazém organizado",
+      "description": "A classificação clara e as operações de armazém em conformidade ajudam a manter a precisão do modelo e do pedido.",
+      "alt": "Armazém de aros de carbono"
+    }
+  },
+  "seo": {
+    "title": "Fábrica e processo de fabricação de aros de bicicleta de carbono",
+    "description": "Explore nossa fabricação de aros e rodas de carbono para bicicletas, desde resina e pré-impregnado até disposição, moldagem, usinagem CNC, acabamento, inspeção e embalagem.",
+    "imageAlt": "Oficina de usinagem CNC na fábrica de aros de bicicleta de carbono",
+    "breadcrumbHome": "Página inicial"
+  }
+}

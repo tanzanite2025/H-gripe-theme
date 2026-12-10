@@ -1,0 +1,48 @@
+{
+  "title": "Certificados",
+  "hero": {
+    "title": "Qualidade",
+    "highlight": "e segurança certificadas",
+    "description": "Os nossos produtos são aprovados pela UCI e excedem os requisitos das normas internacionais ISO 4210, para proporcionar segurança em cada passeio."
+  },
+  "uci": {
+    "status": "Certificação oficial",
+    "title": "Rodas aprovadas pela UCI",
+    "description": "As nossas rodas passaram os rigorosos testes de impacto exigidos pela União Ciclista Internacional (UCI). Estão aprovadas para utilização em todas as provas de estrada, pista e ciclocrosse sancionadas pela UCI.",
+    "viewWebsite": "Ver no site da UCI",
+    "sticker": "Autocolante\nAprovado pela UCI"
+  },
+  "standards": {
+    "title": "Conformidade com normas internacionais",
+    "description": "Verificada por laboratórios de ensaio independentes de referência, incluindo a SGS e a Intertek.",
+    "viewReport": "Ver relatório",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Requisitos de segurança para bicicletas — Parte 7: métodos de ensaio para rodas e jantes."
+      },
+      "sgs": {
+        "title": "Ensaio de impacto SGS",
+        "description": "Ensaio de impacto vertical com níveis de energia superiores aos requisitos da norma."
+      },
+      "intertek": {
+        "title": "Ensaio de fadiga Intertek",
+        "description": "Ensaios dinâmicos de fadiga para garantir durabilidade e fiabilidade a longo prazo."
+      }
+    }
+  },
+  "internal": {
+    "title": "Norma interna",
+    "bodyBefore": "Não nos limitamos a cumprir as normas; procuramos elevá-las. Os nossos protocolos internos de ensaio são rigorosos e sujeitam as rodas a forças que simulam as condições da estrada, ",
+    "bodyHighlight": "120% a 150%",
+    "bodyAfter": "acima dos requisitos da ISO 4210.",
+    "stats": {
+      "testCycles": "Ciclos de ensaio",
+      "qcInspection": "Inspeção de qualidade",
+      "warrantyValue": "3 anos",
+      "warranty": "Garantia",
+      "support": "Assistência"
+    }
+  },
+  "feedbackTitle": "Partilhe a sua opinião sobre os nossos certificados"
+}

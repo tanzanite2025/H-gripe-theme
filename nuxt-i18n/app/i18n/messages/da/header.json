@@ -3,6 +3,19 @@
     "loading": "Indlæser menu…",
     "loadFailed": "Menuen kunne ikke indlæses. Prøv igen."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Hovednavigation på mobilen",
+    "previousCategories": "Forrige kategorier",
+    "nextCategories": "Næste kategorier",
+    "sections": {
+      "products": "Butik",
+      "technology": "Teknologi",
+      "resources": "Ressourcer",
+      "support": "Kundeservice",
+      "company": "Virksomhed",
+      "guides": "Vejledninger"
+    }
+  },
   "searchHint": {
     "title": "Søg produkter og FAQ",
     "body": "Klik for at søge produkter, FAQ og mere."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Find produkter efter navn eller søgeord.",
+      "faqDescription": "Søg i spørgsmål og svar i vores FAQ.",
+      "pagesDescription": "Find sider efter titel, søgeord eller URL.",
+      "blogDescription": "Gennemse artikler og emner på bloggen."
     }
   }
 }

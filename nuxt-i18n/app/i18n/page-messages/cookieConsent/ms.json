@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Kami menggunakan kuki untuk pengalaman yang lebih baik.",
+    "learnMore": "Ketahui lebih lanjut",
+    "customize": "Sesuaikan",
+    "accept": "Terima"
+  },
+  "modal": {
+    "title": "Pilihan Kuki Anda",
+    "closeAriaLabel": "Tutup pilihan kuki",
+    "descriptionBeforePolicy": "Kami menggunakan kuki untuk menambah baik pengalaman anda di laman ini. Anda boleh memilih jenis kuki yang dibenarkan dan mengubah pilihan pada bila-bila masa. Melumpuhkan kuki mungkin menjejaskan pengalaman anda. Ketahui lebih lanjut melalui ",
+    "policyLink": "Dasar Kuki",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Kuki penting",
+      "description": "Kuki yang diperlukan untuk membolehkan fungsi asas laman web."
+    },
+    "performance": {
+      "title": "Kuki prestasi",
+      "description": "Kuki yang digunakan untuk memahami cara laman web digunakan."
+    },
+    "preference": {
+      "title": "Kuki fungsi",
+      "description": "Kuki yang digunakan untuk menambah baik fungsi laman web."
+    },
+    "advertising": {
+      "title": "Kuki pengiklanan",
+      "description": "Kuki yang digunakan untuk menyampaikan iklan yang lebih berkaitan dengan minat anda."
+    }
+  },
+  "actions": {
+    "savePreferences": "Simpan pilihan",
+    "rejectAll": "Tolak semua",
+    "acceptAll": "Terima semua"
+  }
+}

@@ -42,18 +42,6 @@ func TestUploadSpecsRouteReturnsStablePublicContract(t *testing.T) {
 	}
 	require.True(t, sort.StringsAreSorted(codes), "spec codes are not sorted: %v", codes)
 
-	var homeVisual *upload.UploadSpec
-	for index := range payload.Specs {
-		if payload.Specs[index].Code == string(upload.SpecVisualShowcaseHomeCategories) {
-			homeVisual = &payload.Specs[index]
-			break
-		}
-	}
-	require.NotNil(t, homeVisual)
-	require.Equal(t, "16:9", homeVisual.AspectRatioLabel)
-	require.Equal(t, 1920, homeVisual.RecommendedWidth)
-	require.Equal(t, 1080, homeVisual.RecommendedHeight)
-
 	var siteLogo *upload.UploadSpec
 	for index := range payload.Specs {
 		if payload.Specs[index].Code == string(upload.SpecSiteLogo) {

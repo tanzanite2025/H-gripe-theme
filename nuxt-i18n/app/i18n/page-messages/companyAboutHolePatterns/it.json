@@ -1,0 +1,169 @@
+{
+  "title": "Modelli di fori e angoli di foratura personalizzati per cerchi in carbonio",
+  "alignmentEyebrow": "Foratura personalizzata a quattro angoli · Allineamento in linea retta",
+  "intro": "Normalmente modelliamo il disegno del mozzo, le dimensioni del cerchio e l'schema di raggiatura per personalizzare la posizione dei fori e gli angoli che seguono le direzioni dei raggi.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Processo di produzione",
+    "alignmentBenefits": "Allineamento del carico e durata",
+    "customization": "Foratura personalizzata"
+  },
+  "openVideo": "Riproduci il video sulla foratura automatica dei cerchi angolati",
+  "videoCaption": "Foratura angolata automatizzata · Osserva il processo di lavorazione",
+  "lacingPhotoWall": {
+    "title": "Foto del bordo forato e dell'schema di raggiatura",
+    "paginationLabel": "Scegli un gruppo di foto di schema di raggiatura",
+    "showPage": "Mostra il gruppo di foto {page} di {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL/WR",
+      "label": "Fori sfalsati sinistra/destra e angoli assiali",
+      "description": "Supportiamo i fori del cerchio con offset sinistro/destro, abbinando ciascun angolo di foratura assiale alla posizione del foro e al corrispondente offset della flangia del mozzo."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Conteggio dei fori · Allacciatura",
+      "label": "Angoli longitudinali per l'schema di raggiatura",
+      "description": "Impostare i due angoli di foratura longitudinale in modo che corrispondano alla flangia PCD, al numero di fori e allo schema di schema di raggiatura."
+    },
+    "alignmentPrinciple": {
+      "title": "Progettato per evitare piegature forzate",
+      "description": "Unisci insieme due angoli assiali e due longitudinali per ridurre la flessione forzata all'uscita del nipplo e avvicinare il trasferimento della tensione all'allineamento coassiale.",
+      "manufacturingLimit": "Evitare piegature forzate è un obiettivo di progettazione, non una garanzia di esatto allineamento coassiale nella ruota finita."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Scegli uno schema di schema di raggiatura per vedere le direzioni di foratura",
+    "introduction": "Leggere il numero di allacciamenti e incroci su una flangia, quindi confrontare i dettagli locali per comprendere le direzioni di foratura.",
+    "additionalSupportedPatterns": "Questi tre modelli di schema di raggiatura comuni sono esempi. Supportiamo anche 2:1, G3 e altri layout. Utilizza il pulsante \"{simulatorButtonLabel}\" per esplorare altri modelli.",
+    "openSimulator": "Simulatore di topologia di schema di raggiatura aperti",
+    "openInteractivePreview": "Visualizza la topologia di allacciamento interattiva",
+    "previewDialogTitle": "Esplora i modelli di schema di raggiatura",
+    "previewLoading": "Caricamento dei modelli di schema di raggiatura supportati...",
+    "previewDialogDescription": "Scegli un layout di fori e uno schema di incrocio supportati per visualizzare la mappa dei raggi corrispondente.",
+    "closePreviewDialog": "Chiudi l'anteprima dell'schema di raggiatura",
+    "previewDiagramLimit": "La visualizzazione della ruota mostra solo la topologia di allacciamento. Le coordinate visualizzate sono illustrative e non rappresentano gli angoli di foratura o le dimensioni effettive del mozzo.",
+    "selectionLabel": "Scegli uno schema di schema di raggiatura per le illustrazioni di foratura statica",
+    "wheelViewLabel": "Ruota a 32 fori · 16 raggi su una flangia",
+    "spokeDirectionLegend": "Dettagli locali · Solido: direzione del raggio",
+    "drillingAxisLegend": "Dettagli locali · Tratteggiato: asse del foro abbinato",
+    "longitudinalViewTitle": "Angoli longitudinali · Dettaglio del foro locale",
+    "longitudinalViewDescription": "Il verde e il blu mostrano una sede per ciascuna flangia, con ciascun asse del foro che segue il raggio attraverso la parete del cerchio.",
+    "axialViewTitle": "Fori sfalsati sinistra/destra · Angoli assiali",
+    "axialViewDescription": "Supportiamo fori del cerchio sfasati sinistra/destra (L/R) con angoli assiali abbinati alle flange. WL/WR misurano la distanza di ciascuna flangia dal piano centrale del mozzo.",
+    "axialImageAlt": "Proiezione assiale dei fori del cerchio sfasati sinistra/destra. L e R identificano i fori su entrambi i lati della linea centrale del cerchio, con l'asse di ciascun foro rivolto verso la flangia del mozzo. WL e WR mostrano gli offset della flangia.",
+    "drawingLimit": "Queste illustrazioni mostrano solo le relazioni di direzione. Gli angoli reali dei fori richiedono il disegno e la modellazione delle quote. Il simulatore della topologia visualizza l'allacciamento; non fornisce angoli di lavorazione.",
+    "examples": {
+      "radial": {
+        "label": "Raggiatura radiale",
+        "crossingGuide": "Il raggio di riferimento verde corre radialmente al cerchio senza incrociare un altro raggio sulla stessa flangia.",
+        "description": "Nella proiezione anteriore, i raggi corrono radialmente tra la flangia e il cerchio. Gli assi longitudinali dei fori li seguono, mentre l'allineamento assiale dipende ancora dalla posizione di entrambe le flange.",
+        "wheelImageAlt": "Vista di una flangia di una ruota a raggi radiali a 32 fori, che mostra tutti i 16 raggi su quella flangia. Il raggio di riferimento verde non ha incroci con la stessa flangia.",
+        "longitudinalImageAlt": "Dettagli locali separati di due sedi con schema di raggiatura radiale, con assi dei fori longitudinali che seguono i raggi radiali attraverso la parete del cerchio."
+      },
+      "twoCross": {
+        "label": "Raggiatura a due incroci",
+        "crossingGuide": "Seguire il raggio verde di riferimento dal mozzo al cerchio: 1 e 2 segnare gli incroci con raggi sulla stessa flangia.",
+        "description": "Due incroci significa che ogni raggio incrocia altri due raggi fissati alla stessa flangia. Il suo approccio al cerchio si inclina rispetto al raggio locale, quindi l'asse longitudinale del foro deve seguire il raggio.",
+        "wheelImageAlt": "Vista di una flangia di una ruota a doppia croce da 32 fori, che mostra tutti i 16 raggi su quella flangia. Gli incroci 1 e 2 sono segnati lungo il raggio verde di riferimento dal mozzo al cerchio.",
+        "longitudinalImageAlt": "Dettagli locali separati di due sedili a doppia croce, con ciascun asse del foro che segue l'inclinazione del raggio attraverso la parete del bordo."
+      },
+      "threeCross": {
+        "label": "Raggiatura a tre incroci",
+        "crossingGuide": "Seguire il raggio verde di riferimento dal mozzo al cerchio: 1, 2 e 3 segnare gli incroci con raggi sulla stessa flangia.",
+        "description": "Tre incroci significa che ogni raggio incrocia altri tre raggi fissati alla stessa flangia. Il suo approccio al cerchio è diverso dall'schema di raggiatura a due incroci, quindi gli angoli di foratura longitudinale devono essere nuovamente abbinati.",
+        "wheelImageAlt": "Vista di una flangia di una ruota a tre croci a 32 fori, che mostra tutti i 16 raggi su quella flangia. Gli incroci 1, 2 e 3 sono segnati lungo il raggio verde di riferimento dal mozzo al cerchio.",
+        "longitudinalImageAlt": "Dettagli locali separati di due sedili a tre traverse, con assi dei fori longitudinali adattati alle direzioni di avvicinamento delle razze."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Dalla simulazione basata su disegni alla lavorazione",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simulare la geometria dal disegno del mozzo",
+        "description": "Normalmente utilizziamo le dimensioni del disegno per WL/WR, PCD della flangia sinistra/destra e le uscite dei raggi, insieme all'ERD del cerchio, alle posizioni dei fori e all'schema di raggiatura, per modellare le direzioni dei raggi nello spazio."
+      },
+      "matchedDrillingAngles": {
+        "title": "Abbina quattro angoli di foratura",
+        "description": "Converti le direzioni dei raggi modellati in posizioni e assi dei fori. La revisione del disegno, la disposizione dei fori e il piano di lavorazione vengono confermati direttamente."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Tenere conto delle tolleranze di produzione e assemblaggio",
+        "description": "Le dimensioni del disegno hanno tolleranze e anche i mozzi effettivi, lo stampaggio del cerchio, la foratura e l'assemblaggio variano. Le dimensioni nominali nella simulazione non possono essere trattate come identiche all'accoppiamento finito."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Limiti dell'interno del cerchio in carbonio stampato",
+      "description": "Le sedi interne dei nippli dei raggi di un cerchio in carbonio chiuso vengono formate durante lo stampaggio. La lavorazione CNC interna a tutta circonferenza non può realizzare quei sedili. La variazione della superficie locale può influenzare il modo in cui ciascun nipplo del raggio entra in contatto con la sua sede. La foratura personalizzata può corrispondere fedelmente al disegno del mozzo, ma non può eliminare la variazione della modanatura del cerchio o le deviazioni del montaggio della ruota."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Riduci i rischi di fatica in tre punti critici di carico",
+    "misalignmentExplanation": "In una ruota di bicicletta, i raggi collegano il mozzo al cerchione. Un nipplo del raggio è il raccordo filettato sul cerchio. Lo schema dei raggi è la disposizione dei raggi attorno al mozzo. Quando gli angoli di foratura fissi non corrispondono alla configurazione effettiva del mozzo e dei raggi, la tensione può inclinare il nipplo del raggio e piegare il raggio nella sua transizione filettata. Ciò può contribuire alla rottura della sede del nipplo del raggio e all'affaticamento dei raggi.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Flessione meno forzata e momento flettente extra",
+        "title": "Rischio di guasto della radice del thread dei raggi ridotto",
+        "description": "Riduce lo stress di flessione aggiuntivo sulla transizione della filettatura del raggio, diminuendo il rischio di fatica locale e rottura sotto carichi ripetuti."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Migliore seduta e trasferimento della tensione",
+        "title": "Meno carico e danni laterali sul nipplo",
+        "description": "Lascia che il nipplo segua più liberamente la direzione del carico del raggio, riducendo l'inclinazione, il carico unilaterale e la deformazione locale."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Meno carico laterale del sedile e concentrazione di stress",
+        "title": "Rischio di rottura della sede del nipplo del cerchio inferiore in carbonio",
+        "description": "Riduce la pressione laterale del nipplo contro la parete del foro e il bordo della sede, limitando le concentrazioni di stress locali e i danni da fatica."
+      }
+    },
+    "assemblyContext": "L'adattamento dell'angolo funziona insieme ai nippli adatti, alle rondelle dove specificato dal progetto e alla corretta tensione di costruzione della ruota."
+  },
+  "sections": {
+    "support": {
+      "title": "Conteggio dei fori e ambito di personalizzazione",
+      "items": {
+        "customCounts": {
+          "label": "Conteggi dei fori personalizzati",
+          "description": "Disponibile nelle configurazioni a 16, 20, 24, 28, 32 e 36 fori."
+        },
+        "holeLayout": {
+          "label": "Disposizioni dei fori e offset sinistra/destra",
+          "description": "Sono supportati fori sfalsati sinistra/destra e disposizioni standard e speciali. Gli spostamenti dei fori e gli angoli assiali sono confermati dai disegni e dal design delle ruote."
+        },
+        "oemOdm": {
+          "label": "OEM/ODM",
+          "description": "Compatibilità personalizzata con i design del mozzo e dell'schema di raggiatura."
+        }
+      }
+    },
+    "customization": {
+      "title": "Dettagli necessari per la perforazione personalizzata",
+      "intro": "Prepara questi dettagli in modo da poter confermare direttamente il piano di perforazione:",
+      "items": {
+        "hubDrawingAndRevision": "Disegno e revisione del mozzo, inclusi WL/WR, PCD flangia e uscite raggi",
+        "rimDimensionsAndHoleCount": "Modello del cerchio, ERD, numero di fori e requisiti di offset del foro sinistro/destro",
+        "lacingAndNippleAssembly": "Disposizione prevista dell'schema di raggiatura, dei capezzoli e della rondella"
+      }
+    },
+    "commitment": {
+      "title": "Lavorazione automatizzata e consistenza",
+      "body": "I nostri macchinari automatizzati sviluppati internamente controllano la coerenza nel posizionamento dei fori e nella direzione degli assi, consentendo la produzione ripetibile di schemi di foratura personalizzati."
+    }
+  },
+  "closeVideo": "Chiudi video",
+  "seo": {
+    "title": "Foratura personalizzata del cerchio in carbonio: disegni del mozzo e angoli di schema di raggiatura",
+    "description": "Foratura personalizzata del cerchio in carbonio abbinata ai disegni e schema di raggiatura del mozzo. Supporta fori sfalsati sinistra/destra, layout a due croci, tre croci, 2:1 e G3, con foto reali delle ruote.",
+    "imageAlt": "Attrezzatura automatizzata che perfora un foro per il raggio del cerchio in carbonio con un angolo specificato",
+    "breadcrumbHome": "Casa",
+    "videoName": "Foratura automatizzata di fori raggi angolati per cerchi in carbonio",
+    "videoDescription": "Filmati di fabbrica di apparecchiature automatizzate che perforano un foro per il raggio di un cerchio in carbonio lungo una direzione specifica. Le posizioni e gli angoli dei fori sono confermati dai disegni del mozzo, dalle dimensioni del cerchio e dall'schema di raggiatura."
+  },
+  "consultation": {
+    "title": "Conferma la perforazione del mozzo e dell'schema di raggiatura",
+    "description": "Prepara il disegno del mozzo, il modello del cerchio, il numero dei fori e l'schema di raggiatura prevista. Contattaci per esaminare la geometria corrispondente e i requisiti di lavorazione.",
+    "provideDrawings": "Consulta i tuoi disegni",
+    "contactSupport": "Contatta l'assistenza"
+  }
+}

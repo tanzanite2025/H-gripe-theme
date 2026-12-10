@@ -285,6 +285,7 @@ const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const route = useRoute()
 const { loadPageMessages, resolvedLocale } = usePageMessages('companyGlobalPartners')
+const { loadPageMessages: loadPartnershipInquiryPageMessages } = usePageMessages('companyPartnerCollaborationInquiry')
 const { siteTitle } = useSiteTitle()
 const { canonicalUrl } = useStorefrontSeoLinks()
 const isGlobalPartnershipInquiryOpen = ref(false)
@@ -398,10 +399,16 @@ const globalPartnerOrganizationAndAboutPageStructuredData = computed(() => ({
   ],
 }))
 
-await loadPageMessages(locale.value)
+await Promise.all([
+  loadPageMessages(locale.value),
+  loadPartnershipInquiryPageMessages(locale.value),
+])
 
 watch(locale, (nextLocale) => {
-  void loadPageMessages(nextLocale)
+  void Promise.all([
+    loadPageMessages(nextLocale),
+    loadPartnershipInquiryPageMessages(nextLocale),
+  ])
 })
 
 definePageMeta({

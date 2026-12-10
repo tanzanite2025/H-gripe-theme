@@ -50,6 +50,16 @@
               :image-width="item.answerImageWidth"
               :image-height="item.answerImageHeight"
             />
+            <a
+              v-if="item.sourcePagePath"
+              :href="localePath(item.sourcePagePath)"
+              class="global-all-faqs-mobile-search-accordion__source-page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ t('faq.ui.viewSourcePage') }}: {{ item.pageTitle }}
+              <Icon name="lucide:external-link" aria-hidden="true" />
+            </a>
           </div>
         </div>
       </Transition>
@@ -59,6 +69,7 @@
 
 <script setup lang="ts">
 import FaqAnswerContent from '~/components/FaqAnswerContent.vue'
+import { useI18n, useLocalePath } from '#imports'
 import type { GlobalAllFaqFlatItem } from '~/data/faq'
 
 defineProps<{
@@ -69,6 +80,9 @@ defineProps<{
 const emit = defineEmits<{
   'toggle-item': [itemId: string]
 }>()
+
+const { t } = useI18n()
+const localePath = useLocalePath()
 
 const answerId = (itemId: string) => (
   `global-faq-mobile-answer-${itemId.replace(/[^a-zA-Z0-9_-]/g, '-')}`
@@ -146,5 +160,23 @@ const answerId = (itemId: string) => (
   color: var(--tz-text-secondary);
   font-size: 14px;
   line-height: 1.65;
+}
+
+.global-all-faqs-mobile-search-accordion__source-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.75rem;
+  color: var(--tz-text-accent);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.global-all-faqs-mobile-search-accordion__source-page :deep(svg) {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
 }
 </style>

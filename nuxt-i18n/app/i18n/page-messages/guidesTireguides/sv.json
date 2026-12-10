@@ -1,0 +1,71 @@
+{
+  "title": "Däckguider",
+  "intro": "Referenstabeller för vanliga däck- och fälgstorlekar.",
+  "feedbackTitle": "Dela din feedback om den här däckguiden",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Tabell över Schwalbe-däckens omkrets och inställning av cykeldator",
+      "description": "Hitta den ungefärliga omkretsen på ett Schwalbe-hjul i mm efter ETRTO- eller tumstorlek för Garmin, Wahoo och andra cykeldatorer. Mät ett belastat hjuls rullsträcka under ett varv för noggrann kalibrering.",
+      "imageAlt": "Referenstabell över omkretsen på Schwalbe-cykeldäck med tumstorlekar, ETRTO-storlekar och ungefärliga omkretsvärden i millimeter."
+    },
+    "tireSizeMarkings": {
+      "title": "Konvertera cykeldäckstorlekar: ETRTO, tum och fransk märkning",
+      "description": "Lär dig läsa cykeldäckens storleksmärkning och jämför ETRTO/ISO, tum och franska storlekar, inklusive 700C, 650B och 29 tum. Kontrollera fälgens BSD innan du matchar ett däck med en fälg.",
+      "imageAlt": "Storlekstabell för cykeldäck som jämför ETRTO/ISO-, tum- och franska märkningar."
+    },
+    "tubeless": {
+      "title": "Montering av slanglösa cykeldäck: fälgband, ventiler och tätningsvätska",
+      "description": "Lär dig grunderna i slanglösa cykeldäck och hur de monteras: förbered fälgen, sätt dit fälgband och ventil, montera däcket, tillsätt tätningsvätska och pumpa upp det. Kontrollera att däck och fälg passar ihop innan du börjar.",
+      "imageAlt": "Diagram över montering av ett slanglöst cykeldäck och hur däckets kant fäster mot fälgen."
+    },
+    "tirePressure": {
+      "title": "Guide till däcktryck för cykel: cyklistens vikt, däckbredd och underlag",
+      "description": "Se hur cyklistens vikt, däckbredd, underlag och fälgdesign påverkar däcktrycket. Granska demonstrationerna av tryck och kontaktyta och följ gränserna från tillverkaren av det aktuella däcket och fälgen."
+    },
+    "innerTubeCalculator": {
+      "title": "Kalkylator för ventillängd och ventilförlängare till cykelslangar",
+      "description": "Beräkna längden på slangventilen och ventilförlängaren för högprofilfälgar utifrån fälgdjup, pumpmunstyckets grepp och mätosäkerhet. Jämför automatiska rekommendationer med manuella passningskontroller."
+    },
+    "innerTube": {
+      "title": "Guide till cykelslangsstorlekar och ventilkalkylator",
+      "description": "Jämför Presta-, Schrader- och Dunlop-ventiler, välj TPU, latex eller butyl och uppskatta lämplig ventillängd för högprofilfälgar. Innehåller vägledning om ETRTO-storlekar.",
+      "imageAlt": "Guide till cykelslangar med Presta-, Schrader- och Dunlop-ventiler, slangmaterial samt ett diagram över fälgdjup och synlig ventillängd.",
+      "openGraphLocale": "sv_SE"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Däckstorleksmärkning",
+      "description": "Lär dig läsa ETRTO-, tum- och franska storleksmärkningar innan du kontrollerar däckets passform mot fälgen."
+    },
+    "tireFrameClearance": {
+      "description": "Kontrollera däckets mått mot frigången vid ram, gaffel och stag."
+    },
+    "schwalbeCircumference": {
+      "description": "Referensvärden för omkretsen hos Schwalbe-cykeldäck i olika storlekar."
+    },
+    "tubeless": {
+      "description": "En guide till slanglös kompatibilitet, förberedelser och montering steg för steg."
+    },
+    "choose": {
+      "label": "Kalkylator för däck- och fälgbredd",
+      "description": "Beräkna lämplig däckbredd eller fälgens innerbredd och kontrollera vanliga passningsintervall."
+    },
+    "pressure": {
+      "label": "Däcktryck",
+      "description": "Rekommenderade tryckintervall och vägledning för justering."
+    },
+    "pressureCalculator": {
+      "label": "Däcktryckskalkylator",
+      "description": "Se hur tryck, belastning, hastighet och lutning förändrar kraften och den uppskattade kontaktytan."
+    },
+    "innerTube": {
+      "label": "Så väljer du cykelslang",
+      "description": "Vägledning om slangstorlekar, ventiltyper och val av cykelslang."
+    },
+    "schwalbe": {
+      "label": "Schwalbe-däckväljare",
+      "description": "Sök i den källbelagda Schwalbe-däckkatalogen efter modell och storlek."
+    }
+  }
+}

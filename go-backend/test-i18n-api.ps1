@@ -1,8 +1,8 @@
 # 博客多语言功能 API 测试脚本 (PowerShell)
-# 使用方法: .\test-i18n-api.ps1 [-BaseUrl "http://localhost:10241"]
+# 使用方法: .\test-i18n-api.ps1 [-BaseUrl "http://localhost:20241"]
 
 param(
-    [string]$BaseUrl = "http://localhost:10241"
+    [string]$BaseUrl = "http://localhost:20241"
 )
 
 Write-Host "==========================================" -ForegroundColor Cyan

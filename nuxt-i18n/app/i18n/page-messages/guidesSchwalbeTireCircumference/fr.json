@@ -1,0 +1,20 @@
+{
+  "title": "Guide de circonférence des pneus Schwalbe",
+  "intro": "Valeurs de référence de la circonférence des pneus de vélo Schwalbe, classées par dimensions en pouces et ETRTO. La circonférence du pneu monté varie selon la largeur de jante, la pression et la charge du cycliste. Pour régler précisément votre compteur vélo, mesurez la roue gonflée.",
+  "circumference": {
+    "title": "Références de circonférence des pneus Schwalbe",
+    "intro": "La programmation précise d’un compteur vélo nécessite souvent de connaître la circonférence exacte du pneu. Celle de la roue varie selon la largeur interne de la jante, la protection anti-crevaison, la pression et la charge. Les valeurs ci-dessous sont approximatives et ne remplacent pas la mesure du pneu monté.",
+    "test": "Pour un réglage précis, nous recommandons un simple test de roulement avec le cycliste assis sur le vélo : placez la valve de la roue avant en bas, à la position 6 heures, puis marquez le sol. Faites avancer le vélo aussi droit que possible jusqu’à ce que la valve revienne à 6 heures, puis mesurez la distance entre les deux repères.",
+    "caption": "Circonférence approximative des pneus de vélo en millimètres, par dimension en pouces et ETRTO",
+    "headers": {
+      "wheelSize": "Dimension de roue",
+      "etrto": "Dimension ETRTO",
+      "circumference": "Circonférence approximative de la roue"
+    },
+    "visualTitle": "Tableau de référence visuel"
+  },
+  "images": {
+    "circumferenceAlt": "Schéma de la circonférence approximative des pneus de vélo Schwalbe par dimensions en pouces et ETRTO",
+    "circumferenceCaption": "Tableau de référence des circonférences approximatives des pneus"
+  }
+}

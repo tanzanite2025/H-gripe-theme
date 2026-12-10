@@ -1,0 +1,45 @@
+{
+  "title": "Kisah Kami",
+  "eyebrow": "Kisah Kami",
+  "intro": "Kisah kami dibentuk oleh kepercayaan terhadap kawalan menyeluruh dan pengeluaran dalaman. Kepercayaan ini mempengaruhi cara kami mereka bentuk, menghasilkan dan menyokong komponen berbasikal berprestasi tinggi.",
+  "hero": {
+    "imageAlt": "Jurutera dan penunggang kami berbincang tentang pembangunan produk",
+    "caption": "Jurutera dan penunggang membentuk langkah seterusnya dalam perjalanan ini."
+  },
+  "timeline": {
+    "ariaLabel": "Detik penting dalam kisah kami",
+    "phaseLabel": "Fasa",
+    "milestones": {
+      "belief": {
+        "title": "Kepercayaan kami",
+        "body": "Kisah kami bermula dengan kepercayaan yang jelas: komponen karbon berprestasi tinggi memerlukan lebih daripada bahan yang baik; prosesnya juga perlu dikawal sepenuhnya."
+      },
+      "problem": {
+        "title": "Masalah yang kami lihat",
+        "body": "Sebagai jurutera dan penunggang, kami melihat terlalu banyak produk dihasilkan melalui proses yang berasingan, dengan reka bentuk, pembuatan dan kawalan kualiti dilakukan secara terpisah. Akibatnya, kualiti tidak konsisten, komunikasi tertangguh dan risiko yang boleh dielakkan."
+      },
+      "firstFocus": {
+        "title": "Fokus pertama kami",
+        "body": "Kami bermula dengan rim karbon, antara komponen berbasikal yang paling mencabar dari segi teknikal. Daripada struktur lapisan dan kawalan resin hingga ketahanan hentaman, setiap keputusan mengambil kira prestasi dan keselamatan."
+      },
+      "completeSystems": {
+        "title": "Sistem lengkap",
+        "body": "Apabila keupayaan kami berkembang, kami turut menghasilkan set roda lengkap dan hendal karbon. Tujuannya bukan sekadar meluaskan rangkaian produk, tetapi memastikan setiap komponen berfungsi bersama sebagai satu sistem lengkap."
+      },
+      "builtInHouse": {
+        "title": "Dihasilkan secara dalaman",
+        "body": "Kini, rakan kongsi di seluruh dunia mempercayai penyelesaian OEM dan ODM kami. Segala-galanya dilakukan secara dalaman, daripada reka bentuk dan kejuruteraan hingga pembuatan dan pengujian. Ini membolehkan kami memberikan kualiti yang konsisten, tempoh siap yang boleh diharap dan produk yang memenuhi jangkaan pasaran global."
+      },
+      "partnerships": {
+        "title": "Kerjasama jangka panjang",
+        "body": "Kami percaya kerjasama jangka panjang dibina atas ketelusan, kualiti yang stabil dan akauntabiliti. Prinsip ini terus membimbing cara kami bekerjasama dengan jenama, pengedar dan penunggang di seluruh dunia. Sama ada membangunkan produk baharu atau memperluas reka bentuk sedia ada, kami bekerja sebagai sebahagian daripada pasukan rakan kongsi."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Lihat usaha di sebalik kisah kami",
+    "body": "Terokai kilang, aliran pembuatan dan sistem kualiti yang menyokong produk kami.",
+    "button": "Kilang"
+  },
+  "feedbackTitle": "Kongsi maklum balas anda tentang kisah kami"
+}

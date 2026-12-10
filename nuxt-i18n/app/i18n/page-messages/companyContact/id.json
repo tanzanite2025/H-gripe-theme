@@ -1,0 +1,66 @@
+{
+  "title": "Hubungi Kami",
+  "hero": {
+    "title": "Koneksi",
+    "joiner": " ",
+    "highlight": "Global",
+    "description": "Dari basis manufaktur kami di Xiamen hingga kantor pusat global di Hong Kong, kami melayani mitra di seluruh dunia dengan efisien dan cermat."
+  },
+  "serviceEntry": {
+    "eyebrow": "Hubungi kami",
+    "title": "Mulai percakapan dengan tim kami.",
+    "description": "Untuk saran produk, pertanyaan dealer, proyek OEM/ODM, atau bantuan pesanan, hubungi kami melalui email atau lanjutkan lewat obrolan layanan. Pesan obrolan ditangani melalui kotak masuk dukungan kami yang sudah ada.",
+    "actions": {
+      "email": {
+        "label": "Email",
+        "unavailable": "Dukungan email"
+      },
+      "chat": {
+        "label": "Konsultasi online",
+        "value": "Buka obrolan layanan"
+      }
+    },
+    "panel": {
+      "status": "Saluran dukungan tersedia",
+      "title": "Hubungi tim dukungan kami",
+      "description": "Gunakan obrolan layanan untuk berbicara langsung dengan tim tanpa mengisi formulir kontak terpisah.",
+      "button": "Buka obrolan layanan"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Kantor Pusat Global",
+      "region": "Hong Kong",
+      "description": "Pusat strategis untuk perdagangan internasional, logistik, dan dukungan pelanggan global."
+    },
+    "xiamen": {
+      "title": "Basis Manufaktur dan R&D",
+      "region": "Xiamen, Tiongkok",
+      "description": "Fasilitas modern untuk penyusunan lapisan serat karbon, pencetakan presisi, dan pengujian menyeluruh."
+    }
+  },
+  "bank": {
+    "title": "Detail Transfer Bank (B2B/Grosir)",
+    "description": "Untuk mitra grosir dan klien OEM/ODM.",
+    "secureInfo": "Informasi Aman",
+    "beneficiaryName": "Nama penerima",
+    "bankName": "Nama bank",
+    "accountDetails": "Detail rekening dan SWIFT",
+    "accountDetailsIntro": "Demi keamanan, detail transfer bank lengkap (nomor rekening dan SWIFT) hanya akan diberikan melalui ",
+    "proformaInvoice": "faktur proforma resmi",
+    "accountDetailsEnding": " Anda.",
+    "securityNoticeTitle": "PERINGATAN KEAMANAN",
+    "securityNoticeBefore": "Kami ",
+    "securityNoticeNever": "TIDAK AKAN PERNAH",
+    "securityNoticeAfter": " mengubah rekening bank melalui pemberitahuan email. Jika Anda menerima email yang mengklaim bahwa detail bank kami telah berubah, segera hubungi kami melalui telepon atau WhatsApp untuk verifikasi sebelum melakukan pembayaran."
+  },
+  "locationMap": {
+    "title": "Lokasi Kami",
+    "getDirections": "Petunjuk arah",
+    "openGoogle": "Buka di Google Maps",
+    "openApple": "Buka di Apple Maps",
+    "loadMap": "Muat peta interaktif",
+    "previewAlt": "Pratinjau peta",
+    "iframeTitle": "Peta Google"
+  }
+}

@@ -127,7 +127,7 @@ Migration 418 adds nine English and nine Simplified Chinese FAQs for `/tools/fre
 
 From `go-backend`, run `go run ./cmd/server migrate` during deployment; this runs all pending migrations. Synchronizing frontend routes alone creates page metadata and does not seed these answers. After migration, verify the public `/api/v1/content/faq-pages/by-route` response with `route_path=/tools/freehub-cassette-fitment-engine` and `locale=en` or `locale=zh_cn`.
 
-From `nuxt-i18n`, run `npm run test:freehub-cassette-fitment-backend-faq-seo-ssr`. Set `FREEHUB_CASSETTE_FITMENT_BASE_URL` and `FREEHUB_CASSETTE_FITMENT_BACKEND_ORIGIN` to the storefront and API origins when they differ from the local verification ports 10240 and 10241. This check compares complete answers in the initial HTML with the published backend response, checks the H2 FAQ heading, and verifies a single localized FAQPage JSON-LD with the same questions and answers. It also verifies that cassette selection query parameters retain the tool page canonical URL.
+From `nuxt-i18n`, run `npm run test:freehub-cassette-fitment-backend-faq-seo-ssr`. Set `FREEHUB_CASSETTE_FITMENT_BASE_URL` and `FREEHUB_CASSETTE_FITMENT_BACKEND_ORIGIN` to the storefront and API origins when they differ from the local verification ports 20240 and 20241. This check compares complete answers in the initial HTML with the published backend response, checks the H2 FAQ heading, and verifies a single localized FAQPage JSON-LD with the same questions and answers. It also verifies that cassette selection query parameters retain the tool page canonical URL.
 
 ## Runtime Checks
 
@@ -1180,8 +1180,8 @@ already configured:
 
 ```powershell
 $env:STORAGE_TYPE = 'local'
-$env:STORAGE_BASE_URL = 'http://localhost:10241'
-$env:STOREFRONT_BASE_URL = 'http://localhost:10240'
+$env:STORAGE_BASE_URL = 'http://localhost:20241'
+$env:STOREFRONT_BASE_URL = 'http://localhost:20240'
 go run ./cmd/adminctl audit-historical-media -format json -max-issues 10000
 ```
 

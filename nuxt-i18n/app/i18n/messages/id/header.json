@@ -3,6 +3,19 @@
     "loading": "Memuat menu…",
     "loadFailed": "Menu tidak dapat dimuat. Silakan coba lagi."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Navigasi utama seluler",
+    "previousCategories": "Kategori sebelumnya",
+    "nextCategories": "Kategori berikutnya",
+    "sections": {
+      "products": "Toko",
+      "technology": "Teknologi",
+      "resources": "Referensi",
+      "support": "Bantuan",
+      "company": "Perusahaan",
+      "guides": "Panduan"
+    }
+  },
   "searchHint": {
     "title": "Cari produk dan FAQ",
     "body": "Klik untuk mencari produk, FAQ, dan lainnya."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Cari produk berdasarkan nama atau kata kunci.",
+      "faqDescription": "Cari pertanyaan dan jawaban di FAQ kami.",
+      "pagesDescription": "Cari halaman berdasarkan judul, kata kunci, atau URL.",
+      "blogDescription": "Jelajahi artikel dan topik di blog kami."
     }
   }
 }

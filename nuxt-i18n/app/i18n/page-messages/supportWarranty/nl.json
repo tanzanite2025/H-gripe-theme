@@ -1,0 +1,21 @@
+{
+  "title": "Garantie",
+  "tabs": {
+    "damagedLost": {
+      "label": "Beschadigde of verloren artikelen",
+      "description": "Wat te doen wanneer een artikel beschadigd of onvolledig aankomt."
+    },
+    "warranty": {
+      "label": "Garantie",
+      "description": "Inzicht in de dekking, looptijd en eerste stappen bij een claim."
+    },
+    "accidentalDamage": {
+      "label": "Onopzettelijke schade",
+      "description": "Hulp bij schade door een ongeluk tijdens gebruik of behandeling."
+    },
+    "submitWarranty": {
+      "label": "Garantieclaim indienen",
+      "description": "Dien documenten in en start een garantieaanvraag."
+    }
+  }
+}

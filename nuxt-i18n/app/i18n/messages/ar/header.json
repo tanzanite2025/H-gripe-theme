@@ -3,6 +3,19 @@
     "loading": "جارٍ تحميل القائمة…",
     "loadFailed": "تعذر تحميل القائمة. يُرجى المحاولة مرة أخرى."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "قائمة التنقل الرئيسية على الجوال",
+    "previousCategories": "الفئات السابقة",
+    "nextCategories": "الفئات التالية",
+    "sections": {
+      "products": "المتجر",
+      "technology": "التقنية",
+      "resources": "الموارد",
+      "support": "الدعم",
+      "company": "الشركة",
+      "guides": "الأدلة"
+    }
+  },
   "searchHint": {
     "title": "ابحث عن المنتجات والأسئلة الشائعة",
     "body": "انقر للبحث عن المنتجات والأسئلة الشائعة والمزيد."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "اعثر على المنتجات باستخدام الاسم أو الكلمة المفتاحية.",
+      "faqDescription": "ابحث عن الأسئلة الشائعة وإجاباتها.",
+      "pagesDescription": "اعثر على الصفحات حسب العنوان أو الكلمة المفتاحية أو الرابط.",
+      "blogDescription": "تصفّح مقالات المدونة وموضوعاتها."
     }
   }
 }

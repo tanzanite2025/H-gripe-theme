@@ -1,0 +1,73 @@
+{
+  "title": "Garantieantrag einreichen",
+  "fields": {
+    "orderNumber": {
+      "label": "Bestellnummer",
+      "placeholder": "Zum Beispiel: TANZ-12345"
+    },
+    "email": {
+      "label": "E-Mail-Adresse",
+      "placeholder": "Ihre E-Mail-Adresse"
+    },
+    "tirePressure": {
+      "label": "Reifendruck (PSI)",
+      "placeholder": "Zum Beispiel: 80"
+    },
+    "tubeless": {
+      "label": "Tubeless-System?",
+      "yes": "Ja",
+      "no": "Nein"
+    },
+    "issueDescription": {
+      "label": "Problembeschreibung",
+      "placeholder": "Bitte beschreiben Sie das Problem ausführlich …"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Bilder hochladen",
+      "chooseFiles": "Dateien auswählen",
+      "selected": "{count} Datei(en) ausgewählt",
+      "none": "Keine Datei ausgewählt"
+    },
+    "video": {
+      "label": "Video hochladen (optional)",
+      "chooseFile": "Datei auswählen",
+      "none": "Keine Datei ausgewählt",
+      "hint": "Optional. MP4, MOV oder WebM, maximal 50 MB. Bei größeren Videos fügen Sie bitte einen Link in die Beschreibung ein."
+    }
+  },
+  "actions": {
+    "verifying": "Wird überprüft …",
+    "verifyOrder": "Bestellung prüfen",
+    "processing": "Wird verarbeitet …",
+    "submitClaim": "Antrag einreichen"
+  },
+  "verified": "Bestellung geprüft. Bitte ergänzen Sie die folgenden Angaben.",
+  "messages": {
+    "emailVerified": "E-Mail-Adresse bestätigt. Bitte füllen Sie den Garantieantrag aus und senden Sie ihn ab.",
+    "verificationLinkSent": "Bitte prüfen Sie Ihre E-Mails und öffnen Sie den Bestätigungslink, bevor Sie den Antrag ausfüllen.",
+    "submitted": "Ihr Antrag wurde erfolgreich eingereicht. Wir melden uns in Kürze bei Ihnen.",
+    "verificationExpired": "Der Bestätigungslink ist ungültig oder abgelaufen.",
+    "orderVerificationFailed": "Die Bestellprüfung ist fehlgeschlagen. Bitte überprüfen Sie Ihre Angaben.",
+    "genericError": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+  },
+  "claimStatus": {
+    "title": "Ihr Garantieantrag",
+    "claimId": "Antrag Nr. {id}",
+    "status": "Status",
+    "resolution": "Technische Entscheidung",
+    "noResolution": "Es wurde noch keine technische Entscheidung eingetragen.",
+    "refresh": "Aktualisieren",
+    "refreshing": "Wird aktualisiert …",
+    "loadFailed": "Der Status Ihres Antrags konnte nicht geladen werden. Bitte versuchen Sie es erneut."
+  },
+  "errors": {
+    "imagesFallback": "Sie können bis zu {count} Bilder hochladen.",
+    "videoUnsupported": "{file} wird nicht unterstützt. Verwenden Sie MP4, MOV oder WebM.",
+    "videoTooLarge": "{file} überschreitet die Videogröße von {size}.",
+    "emailVerificationFailed": "Die Prüfung Ihrer Garantie-E-Mail ist fehlgeschlagen",
+    "orderVerificationFailedRequest": "Die Bestellprüfung ist fehlgeschlagen",
+    "submissionFailed": "Übermittlung fehlgeschlagen"
+  }
+}

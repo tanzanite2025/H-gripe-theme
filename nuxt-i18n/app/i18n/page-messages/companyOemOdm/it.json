@@ -1,0 +1,103 @@
+{
+  "title": "OEM e ODM",
+  "hero": {
+    "title": "Soluzioni globali OEM e ODM",
+    "description": "Produzione OEM e sviluppo ODM per marchi di biciclette, con supporto nella progettazione di cerchi e ruote, sviluppo di stampi, campioni, test e pianificazione della produzione."
+  },
+  "navigation": {
+    "ariaLabel": "Navigazione delle pagine OEM e ODM",
+    "allPartnershipOptions": "Tutte le opzioni di partnership"
+  },
+  "services": {
+    "oem": {
+      "title": "Produzione OEM",
+      "description": "Il tuo marchio, la nostra produzione. Sfruttando le nostre linee di produzione completamente automatizzate, garantiamo che ogni cerchio soddisfi gli standard ISO/UCI con una qualità costante nella produzione di massa.",
+      "features": {
+        "consistency": "Coerenza nella produzione di massa",
+        "capacity": "Capacità produttiva scalabile",
+        "confidentiality": "Rigorosa riservatezza"
+      }
+    },
+    "odm": {
+      "title": "Sviluppo ODM",
+      "description": "Dall'idea alla realtà, forniamo supporto allo sviluppo in base alle esigenze del progetto, inclusa la modellazione 3D, la progettazione degli stampi, la pianificazione del layup e l'analisi aerodinamica.",
+      "features": {
+        "modeling": "Modellazione 3D e progettazione di stampi",
+        "layup": "Schemi personalizzati di stratificazione del carbonio",
+        "aerodynamics": "Analisi aerodinamica"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Perché collaborare con noi",
+    "drilling": {
+      "title": "Perforazione automatizzata",
+      "description": "Macchinari proprietari che supportano il numero di fori e gli angoli personalizzati per qualsiasi geometria del mozzo."
+    },
+    "molds": {
+      "title": "Stampi Esclusivi",
+      "description": "Personalizzazione privata dello stampo per estetica, marchio e prestazioni aerodinamiche unici."
+    },
+    "quality": {
+      "title": "Controllo di qualità rigoroso",
+      "description": "Ispezione completa al 100% su ogni cerchio. Standard che superano i requisiti ISO 4210."
+    },
+    "layupAndMolding": {
+      "title": "Laminazione e stampaggio del carbonio",
+      "description": "Prepariamo la stratificazione del carbonio per le diverse sezioni del cerchio, quindi stampiamo i cerchi applicando calore e pressione."
+    },
+    "inHouseEquipment": {
+      "title": "Sviluppo di attrezzature interne",
+      "description": "La maggior parte delle apparecchiature di produzione sono sviluppate internamente per i processi produttivi della fabbrica."
+    },
+    "dedicatedResin": {
+      "title": "Sviluppo dedicato della resina",
+      "description": "Sviluppo di resine per le esigenze della produzione di cerchi in carbonio."
+    }
+  },
+  "process": {
+    "title": "Processo di cooperazione",
+    "steps": {
+      "consultation": "Consultazione",
+      "engineering": "Ingegneria",
+      "prototyping": "Prototipazione",
+      "testing": "Test",
+      "production": "Produzione"
+    },
+    "stepDescriptions": {
+      "consultation": "Allinearsi sugli obiettivi del prodotto, sul mercato target e sulla gamma di ordini prevista.",
+      "engineering": "Esaminare disegni, riferimenti di prodotto e requisiti tecnici per concordare l'ambito del progetto.",
+      "prototyping": "Costruisci campioni rappresentativi dalle specifiche di progettazione e produzione concordate.",
+      "testing": "Esaminare il campione e i risultati del test, quindi registrare eventuali modifiche di progettazione necessarie.",
+      "production": "Confermare le specifiche finali, l'ambito dell'ordine e il piano di produzione prima della produzione in batch."
+    }
+  },
+  "projectPreparation": {
+    "title": "Preparati per la prima discussione",
+    "description": "Questi dettagli ci aiutano a comprendere il progetto e a identificare il giusto percorso OEM o ODM.",
+    "items": {
+      "product": {
+        "title": "Prodotto e configurazione",
+        "description": "Tipo di prodotto, profilo del cerchio, configurazione delle ruote o requisiti del mozzo."
+      },
+      "designReferences": {
+        "title": "Riferimenti progettuali",
+        "description": "Disegni esistenti, logo e riferimenti di finitura, campioni o prodotti di esempio."
+      },
+      "orderScope": {
+        "title": "Sviluppo e portata dell'ordine",
+        "description": "Se hai bisogno di supporto per la progettazione, campioni o produzione, oltre a una quantità approssimativa."
+      },
+      "marketRequirements": {
+        "title": "Requisiti del mercato",
+        "description": "Mercato di riferimento ed eventuali standard di prodotto applicabili o requisiti di test."
+      }
+    }
+  },
+  "cta": {
+    "title": "Pronto a costruire il tuo marchio?",
+    "description": "Condividi i requisiti del tuo progetto con il nostro team e discuti i passaggi successivi per la produzione OEM o lo sviluppo ODM.",
+    "button": "Discutere un progetto OEM/ODM"
+  },
+  "feedbackTitle": "Condividi il tuo feedback sui nostri servizi OEM/ODM"
+}

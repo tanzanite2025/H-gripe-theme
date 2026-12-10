@@ -78,7 +78,7 @@ Nuxt 的顶层 `build` 还包含 `analyze` 等框架选项；不能把普通 Vit
 | 首屏稳定后的菜单资源预热与 10 秒启动兜底 | [`scheduleStorefrontPrimaryNavigationResourceWarmup.ts`](../../app/utils/scheduleStorefrontPrimaryNavigationResourceWarmup.ts) |
 | 单项翻译慢请求的等待上限与过期语言任务停止 | [`warmStorefrontPrimaryNavigationMessagesWithBoundedNamespaceWait.ts`](../../app/utils/warmStorefrontPrimaryNavigationMessagesWithBoundedNamespaceWait.ts) |
 | 商店菜单组件下载复用与失败重试 | [`headerPrimaryNavigationShopComponentPreloading.ts`](../../app/utils/headerPrimaryNavigationShopComponentPreloading.ts) |
-| 底部箭头入口、首次操作下载与移动端展开／收起 | [`GradientDockMenuShell.vue`](../../app/components/GradientDockMenuShell.vue)、[`GradientDockMenuDeferred.vue`](../../app/components/GradientDockMenuDeferred.vue) 与 [`GradientDockMenu.vue`](../../app/components/GradientDockMenu.vue) |
+| 底栏首次可信操作加载、菜单常驻与按项懒加载 | [`useStorefrontBottomDockActivation.ts`](../../app/composables/useStorefrontBottomDockActivation.ts)、[`GradientDockMenuDeferred.vue`](../../app/components/GradientDockMenuDeferred.vue) 与 [`GradientDockMenu.vue`](../../app/components/GradientDockMenu.vue) |
 | HTML 与资源缓存 | [`html-cache-policies.ts`](html-cache-policies.ts)、[`route-rules.ts`](route-rules.ts) 和[缓存维护说明](README.md) |
 
 ### 顶部主导航：立即响应、稳定后预热、页面按需下载
@@ -112,37 +112,29 @@ PageSpeed / Lighthouse 与搜索引擎抓取没有统一的“10 秒结束”时
 
 同次验证通过调度与挂起请求／语言任务代次回归、面包屑与页脚翻译回归、脚本与 Vue 类型检查、生产构建的账户／支付静态依赖边界、关键 CSS、HTML cache 和首页 SSR 检查；首页仍有 9 个非空延迟区块，17 项延迟资源不进入 modulepreload／prefetch。浏览器脚本与记录保存在被 Git 忽略的 `nuxt-i18n/output/playwright/`：`verify-production-primary-navigation-immediate-shell-loading-failure-retry-and-warmup-deadline.js`、`verify-production-header-inner-page-hydration-stalled-translations-shop-anchors-and-slow-api-recovery.js`、`verify-production-header-warmup-deadline-while-page-translation-keeps-root-suspense-pending.js`，对应最新记录为 `primary-navigation-production-browser-verification-after-hidden-issues-fix.log`、`primary-navigation-hidden-issues-production-browser-verification.log`、`primary-navigation-root-suspense-independent-warmup-deadline-verification.log`。确定性回归通过 `npm run test:primary-navigation-resource-warmup` 执行。
 
-### 移动端底部菜单：上沿居中箭头、完整图标行、移动端按明确操作下载
+### 底栏：首次可信操作加载，当前标签页常驻
 
-2026-11-17 调整底部入口与展开／收起布局，加载责任仍由 `GradientDockMenuDeferred` 管理，独立于上述顶部菜单的后台预热。不能因为调整开关或尺寸而把业务组件改成静态导入、定时下载或提前挂载。2026-11-29 起，手机端点击手柄、QuickBuy 入口事件仍按需激活；滚动触发则要求最近 1.5 秒内的可信向下输入（正向滚轮、手指／指针向上移动至少 8 px，或向下滚动键），再向下滚动到约 96 px 并停止约 220 ms。任意点击不再等同于滚动意图；合成事件、程序滚动、滚动恢复和锚点跳转不会单独触发下载。这不是计时预热，首屏闲置仍不下载。
+2026-12-07 起，桌面与移动端首次打开页面时都不挂载底栏，也不请求底栏业务模块。首次可信点击、交互控件上的 Enter／Space 激活，或带有可信滚动输入的实际页面滚动后，在空闲期加载底栏。事件监听不阻止原操作。向上和向下滚动都生效，单独的程序滚动、滚动恢复和锚点跳转不会触发。
 
 | 状态与操作 | 当前契约 |
 | --- | --- |
-| 首屏收起态 | 手机底部显示与展开态同底色、同上沿圆角、同边框和阴影的压缩底栏：左右各留 2 px，主体高 40 px，底部延伸至安全区；只显示中央向上双箭头，不显示业务图标和金额。入口使用自身内联 SVG 和 CSS；业务菜单和快购组件仍不因入口可见而下载。首次点击下载完成后的收起态复用同一外观。 |
-| 第一次明确操作 | 点击箭头、手机端在最近 1.5 秒内的可信向下滚动手势后向下滚动到约 96 px 并停止约 220 ms，或全局 `quickbuy:open-entry` 均复用原有动态 import Promise，下载并挂载业务菜单。向下手势是正向滚轮、手指／指针向上移动至少 8 px 或向下滚动键；点击、向上滚动和合成事件不产生滚动意图。程序滚动、滚动恢复和锚点跳转不会单独触发下载。箭头移动至操作栏上沿中央并朝下，提供收起入口；展开态呈现与底栏连续的一体凸起，使用相同底色，底边无分隔线、无独立胶囊阴影，悬停也不变成另一块绿色背景。滚动触发只在手机视口生效，并在组件卸载时清理监听和定时器。2026-11-18 将凸起两侧与底栏的连接处改为 16 px 反向圆角，用内联 SVG 绘制连续轮廓；装饰左右各延伸 16 px，不挤占按钮、图标或金额区域，不产生额外图片请求。不添加遮罩。全局 `quickbuy:open-entry` 仍通过原有激活入口转交快购请求。 |
-| 移动端展开布局 | 小于 768 px 时底栏为视口宽度减 4 px，左右各留 2 px，解除桌面 500 px 上限并贴底。图标行高 72 px 加底部安全区；箭头独占行上方的 32 px，不占用图标列或金额宽度。2026-12-06 起，用户中心从底栏移到页头左侧，与搜索按钮共用 44 px 点击区域和 24 px 图标尺寸；移动端底栏显示 Tools、QuickBuy 和购物车。用户面板仍由 `LazyAccountSidebarPanel` 在首次打开时挂载。 |
-| 金额区比例 | 恢复原金额白色胶囊，图标入口与金额列使用 `1fr : 1.85fr`，金额列最小 146.4 px；保留原货币图标 20 px、金额字号 16.8 px、数量徽标 30 px，不能为容纳开关擅自缩小。360 px 及以下恢复原 `1fr : 1.9fr`、金额列最小 138.4 px，使用 18.4 px 货币图标、16 px 金额和 28 px 徽标；长金额仍按原规则省略。 |
-| 可访问名称 | 账户图标使用“用户中心”，全部 20 种语言同步对应词条。图标无需增加可见说明文字；箭头同步 `aria-expanded`，展开时关联操作栏。 |
-| 继续操作与收起 | 点击正文和其他入口后保留横栏，用户可以继续操作页面；点击向下箭头或按 Esc 收起。上层可见弹层优先处理自己的 Esc。收起只隐藏横栏、保留已加载实例，再次展开复用已下载模块。 |
-| 桌面与快购边界 | 桌面端在客户端挂载后立即复用同一个动态 import Promise 并显示完整底栏，不显示仅为手机准备的箭头入口；移动端继续按首次明确操作延迟下载。快购组件、弹层与数据的加载时机保持原链路，手机按钮也保持原样式；桌面端用户中心、Tools、购物车继续使用原底栏操作，移动端用户中心使用页头入口、Tools 和购物车继续执行各自原操作，聊天由独立侧边入口负责。 |
+| 激活调度 | `scheduleDeferredClientWork` 在零延迟任务后等待 `requestIdleCallback`，最长等待 700 ms。共享 Promise 只请求一次 JS／CSS；失败后允许下一次可信操作重试。全局 `quickbuy:open-entry` 保留其显式请求路径。 |
+| 激活后菜单 | 直接显示 Tools、聊天、QuickBuy 和购物车。通过 `useState` 在当前标签页内跨 Nuxt layout 保持激活，刷新后重新等待首次操作。 |
+| 响应式布局 | 小于 768 px 时底栏宽度为视口宽度减 4 px，左右各留 2 px，贴近底部安全区。图标行按原 320、390 px 金额和按钮断点布局。用户中心位于页头左侧，由 `LazyAccountSidebarPanel` 在首次打开时挂载。 |
+| QuickBuy、聊天与购物车 | QuickBuy 使用 `LazyGradientDockQuickBuy`，用户点击入口后再下载。聊天弹窗由聊天按钮的悬停／焦点预热及点击路径单独加载。`CartDrawer` 仍只在购物车打开后下载。 |
+| 桌面行为 | 与移动端共用首次操作激活。客户端挂载和桌面视口初始化不自动请求底栏。顶部 Tools 导航不受影响。 |
 
-这些约束保护现有首屏下载边界，不表示实测 LCP 或线上 PageSpeed 分数完全不变；不能用“爬虫已结束”作为提前下载底部业务模块的依据。
+2026-12-07 的开发浏览器验证通过首次点击、真实滚动、键盘激活、桌面滚轮、程序滚动不激活、模块失败重试、跨 layout 常驻以及 320、390、767 px 横向溢出检查。生产预览冷加载没有底栏 DOM、资源请求或底栏 preload。首次操作后按共享模块 Promise 加载，点击 QuickBuy 后才加载它自己的 JS／CSS，底栏出现期间没有提前请求聊天和购物车模块。以 200 KB/s 下载、150 ms 请求延迟和 4 倍 CPU 降速复查，商城点击 event timing 为 112 ms，底栏约 1.58 秒后显示；浏览器报告的最后 LCP 候选为 5.35 秒。该本机预览缺失品牌图片、两组字体和商品分类 API，因此 LCP 不作为页面基线，生产环境也尚未复测。聊天与移动端 Tools 的独立加载边界见[底栏聊天与移动端 Tools 加载约定](./storefront-dock-chat-and-mobile-tools-loading-contract.md)。
 
-2026-11-17 的本地生产构建通过 5 个浏览器场景，覆盖 390、320、767 px 手机视口、收起后切到桌面、快购弹层与用户中心操作、英文桌面布局。该次构建的 390 px 下金额区约 146 px，另外三个入口各约 73 px；320 px 下金额区约 138 px，其他入口各约 54 px，均无横向溢出。2026-12-06 用户中心移至页头后的底栏改为两个图标入口和购物车金额区，沿用对应断点金额区宽度。展开箭头与底栏底色相同、无独立阴影和底部分隔边；正文点击后横栏保留，快购先处理自己的 Esc，反复收起／展开不重复下载业务模块。首页无操作停留 16.5 秒未请求或挂载业务底栏，首次点击后仅请求一次对应模块；各场景无未捕获异常或 hydration 警告。
+### 底栏聊天与移动端 Tools
 
-2026-11-18 的反向圆角调整另外通过开发浏览器的 320、390、767 px 显示、悬停、收起／展开与切至桌面检查：图标行仍高 72 px，金额区宽度及字号不变，左右装饰共延伸 32 px，未产生横向溢出，桌面不显示该装饰。本次仅修改入口的内联 SVG 与样式，没有重新运行上述完整生产验证或线上性能测量。
+聊天入口位于底栏，点击直接打开客服主弹窗。聊天 JS 和 CSS 由按钮交互按需加载，等待时显示可关闭的骨架。约 5 秒后动态加载本地聊天存储模块用于统计未读消息。[底栏聊天与移动端 Tools 加载约定](./storefront-dock-chat-and-mobile-tools-loading-contract.md)
 
-同次验证通过 Vue 类型、生产构建、关键 CSS、HTML cache 与首页 SSR 检查；entry 与页头关键 CSS 仍合计 6.55 KiB gzip，首页仍为 9 个非空延迟区块、17 项延迟资源不进入 modulepreload／prefetch。浏览器使用手机 UA／触摸仿真，本地缺失媒体通过图片夹具隔离，未重测线上 PageSpeed。脚本和最终记录位于被忽略的 `output/playwright/verify-production-mobile-bottom-dock-centered-arrow-full-width-icon-row-cart-sizing-and-unchanged-intent-loading.js` 与 `output/playwright/mobile-bottom-dock-integrated-center-arrow-production-browser-verification.log`。
+移动端底栏 Tools 通过 `SiteHeader` 的共享 Mega Menu 状态和事件打开现有面板。桌面端使用顶部 Tools 主导航。Tools 的焦点、指针预热及点击切换继续使用公共导航加载逻辑。
 
-2026-11-29 将手机收起态改为与展开态共用底栏表面样式的压缩外观，轻量入口与已下载菜单收起后的外观保持一致。生产构建、关键 CSS、生产产物和首页 SSR 检查通过；本地浏览器在 320、390、767 px 验证收起栏高 40 px、左右各 2 px、箭头居中且无横向溢出，展开图标行仍高 72 px。手机首页闲置 17 秒后仍未请求底栏业务 JS/CSS，且没有对应 preload；首次点击后 JS/CSS 各请求一次，收起再展开仍复用该模块。滚动意图回归还确认：真实意图后的向下滚动会展开并只请求一次，未产生真实意图的程序滚动及向上回滚不会展开或下载。桌面端客户端挂载后自动请求并显示完整底栏，桌面不显示箭头入口。此次没有测量线上 LCP 或 PageSpeed；本地首页 API 返回 502，浏览器验收仅覆盖底栏布局和请求时序。
+### 底栏首次操作加载方案
 
-### 聊天侧边入口与 Tools 底栏入口：桌面／移动边界
-
-2026-11-29 新增契约见 [`storefront-chat-side-handle-and-mobile-tools-loading-contract.md`](./storefront-chat-side-handle-and-mobile-tools-loading-contract.md)。聊天由全局轻量 `StorefrontChatEntryHandle` 提供入口；首屏闲置不加载聊天面板，入口收到指针或键盘焦点意图后才预热动态模块。点击后立即显示轻量抽屉骨架，入口手柄保持可见；真实面板淡入完成后再由内部手柄接管展开／收起，避免异步加载期间入口消失。入口与内部手柄使用相同的深灰背景、白色耳机图标、绿色描边和尺寸；聊天关闭后入口重新出现。
-
-底部菜单不再渲染 Chat 按钮或同步读取聊天存储。原位置改为 Tools：移动端移除顶部第一行 Tools 图标，底栏通过 `SiteHeader` 的共享 Mega Menu 状态和事件打开同一个 Tools 面板；桌面端顶部 Tools 主导航保留。Tools 的焦点／指针预热和点击切换继续调用原有导航资源链，底栏不得复制 `HeaderMegaMenu`。
-
-独立聊天入口的未读数量沿用原约 5 秒延迟统计，但聊天存储模块通过动态 import 加载，不能回到手机首屏同步依赖。新入口和 Tools 按钮都不能改变 `GradientDockMenuDeferred` 的桌面立即加载、移动端明确操作加载、同一动态 import Promise 和 SSR/LCP 边界。
+分阶段目标、验收顺序和生产性能边界见[底栏首次操作加载与分阶段实施计划](./storefront-bottom-dock-first-user-interaction-loading-and-staged-implementation-plan.md)。共享加载、移动端和桌面端阶段已完成开发浏览器验证。生产网络与指标回归仍待执行。
 
 ### 异步 loader 与 hydration 的先后顺序
 
@@ -156,6 +148,18 @@ SSR 首次访问与 CSR 导航必须分别验收：
 - 从其他页面导航回首页没有现成 SSR DOM；`HomeDeferredSection` 使用近视口再挂载的占位路径。最小高度保留到真实内容 mounted，锚点在占位与内容之间交接，不能重复 ID 或让主按钮找不到目标。
 - Nuxt 的 `hydrate-on-visible` 面向已有 SSR DOM。FAQ 与页脚在普通 CSR 挂载时可能直接下载，不能把它描述为所有导航路径的可见范围下载门槛。
 - 延迟组件的输入在接管前发生变化也可能促使 Vue 提前接管。必须检查快速切页、切语言和异步数据更新，而非只检查静止的首屏。
+
+#### SSR 目录与公开 API 响应
+
+公开 API 的服务端结果在 hydration 阶段复用 Nuxt payload。同一页面不能在 SSR 成功后再无条件发起相同目录请求；这样会让一次短暂的客户端网络错误覆盖服务器已经交付的选项。
+
+目录、搜索索引和 FAQ 等公开数据统一使用 `useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse`。请求 key 包含影响响应的身份，例如 API base、语言和页面 ID；Nuxt 按 key 去重并复用 hydration payload。成功的空数组或 `null` 仍是成功结果，与“尚未加载”和请求错误分开表达。
+
+客户端同一 key 的请求错误会保留 24 小时内最近一次成功响应，并继续公开错误状态供界面反馈和重试。成功数据在 5 分钟内可复用以避免重复请求；过期后会尝试更新，更新失败时仍展示最近成功值。缓存只存于当前 Nuxt 应用的 `useState`，最多保留 40 项。服务端 `useState` 按 SSR 请求隔离，只把当前请求的数据写入页面 payload，不跨访客共享。该约定适用于公开且允许短时陈旧显示的数据。用户会话、购物车、付款状态和私有资料必须按自身授权与时效规则处理。
+
+公开请求的规范化函数必须让网络失败和畸形响应继续抛错，不能把它们转换为空数组。只有 API 明确返回合法空结果时才显示空目录。拓扑选择、FAQ、URL 搜索目录复用此加载器。拓扑目录失败时保留已渲染的选项，并提供显式重试。
+
+对应回归覆盖服务端拓扑目录生成后客户端同一路径请求失败的场景，检查 hydration 不重复请求且选项仍可见。修改通用加载器时，同时核对 locale/key 隔离、成功空结果、错误重试和最近成功值保留。
 
 ### SSR 资源提示：依赖内部调用顺序的兼容点
 
@@ -185,6 +189,71 @@ SSR 首次访问与 CSR 导航必须分别验收：
 - 页脚尚未激活时切语言，旧 SSR 文本可能与新 locale 不一致。公共页脚包装只替换尚未激活的实例；已激活实例保留，让翻译正常更新且订阅邮箱草稿不丢失。
 - 账户区首次打开后保留实例，页签以“首次访问才挂载 + 后续 `v-show`”保留地址等草稿。改成只按当前页签 `v-if` 会反复销毁表单。
 - 当前页面导航词条需在 SSR 就绪，并通过少量导航词条快照保持接管一致；客户端不能再次 await 整个页面翻译 namespace 才让页头接管。其他分组词条在导航意图或首屏稳定后的后台预热时请求。词条缺失或失败时使用已有文字回退，不能阻塞弹层或让首屏导航退化为原始翻译 key。
+
+### 关键 CSS 与页面翻译的加载边界
+
+首页和轮组购买指南的服务端 HTML 只内联 `<head>` 中本地字体 preload 对应的 `@font-face`。完整字符覆盖声明留在异步 entry CSS，浏览器在声明可用后按实际文本与 `unicode-range` 请求其余字形。无脚本时使用完整样式的 `noscript` 链接。构建预检核对字体文件名、CSS 声明和磁盘资源，生产检查对 20 种语言首页与英、简中指南核对字体集合、CSP 和 gzip 体积。首页关键 CSS 加页头的预算为 16 KiB，购买指南为 20 KiB。
+
+Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 `app/i18n/messages/<locale>/` 生成。首页单独从 `app/i18n/page-messages/home/<locale>.json` 读取 20 种语言的现有文案。首页在渲染正文前加载当前语言，生产构建检查每种语言文件和英文键的覆盖情况，因此已有当前语言时只请求它的首页字典。配送页和支付页也按此方式加载完整的当前语言字典。翻译尚未补齐的页面字典继续支持英文回退。
+
+页面翻译分批迁移，按以下顺序验收每一批。
+
+1. 找出页面正文、SEO 与共享导航分别使用的翻译键，核对已有文件和语言覆盖。页头、页脚和跨页面组件共同使用的键留在共用字典。
+2. 用现有 `usePageMessages` 挂载当前页面字典。逐语言保留现有内容和回退，确认模板、服务端元数据与客户端切语言后读取同一批键。
+3. 从共用源删除已迁走的键，执行 `npm run i18n:build`。生产构建校验源文件、聚合文件及页面翻译键。首页常用字符在迁移后继续参与字体分片生成与校验。
+4. 使用生产预览检查目标页直达、站内导航、语言切换和无关页面的请求。导航链接使用页面长字典的场景需验证字典是否会在首页被提前下载，再逐组调整。
+
+轮胎指南和轮组购买指南的七个子页标签已迁入 20 种语言的共享 `nav.guideTabs`。页头、页脚和指南页面共用这些标签，两份指南字典继续为指南页提供正文、描述与 SEO 文案。
+
+#### 页面翻译补齐顺序
+
+截至 2026-12-10，`app/i18n/page-messages/` 有 59 个命名空间，其中 26 个已补齐 20 种语言。已补齐的资源包括首页、Schwalbe 外胎选择器、隐私政策、配送页、支付页、售后政策、六个保修页面字典、商城入口 SEO、退款与取消页面字典、服务条款、Cookie 政策、品牌故事、认证页、工厂介绍页、外观页、孔型页和 OEM/ODM 页。其余 33 个尚未全部补齐；其中 `companyGlobalPartners` 已为 OEM 询价流程补充 18 种语言的部分表单文案。
+
+按页面目录安排顺序，在目录内按可以独立验收的功能交付。跨目录共用的命名空间跟随其功能组，只维护一份。以下顺序优先覆盖购买和售后路径，纯技术参考放在后面。
+
+| 顺序 | 页面目录与交付顺序 | 命名空间 |
+| --- | --- | --- |
+| 1 | `/support`。配送、支付和售后政策已完成。FAQ 界面暂缓，后续与后台编辑和发布链路一起验收。保修入口、查询和四个专题标签页已完成。 | `supportShipping`、`supportPayment`、`supportFaqs`、`supportAfterSales`、`supportWarranty`、`supportWarrantyCheck`、`warrantyDamagedLost`、`warrantyPolicy`、`warrantyAccidentalDamage`、`warrantySubmitClaim` |
+| 2 | `/shop` 与 `/policies`。商城入口 SEO、退款与取消页面字典、服务条款和 Cookie 政策已完成。隐私政策用作已覆盖 20 语言的对照。 | `shopRootCollectionPageSeo`、`refundCancellation`、`terms`、`cookie` |
+| 3 | `/company`。联系方式、品牌故事、认证页、工厂介绍、外观、孔型和 OEM/ODM 页已完成；下一步处理全球合作伙伴页面。合作表单与其入口一起验收。 | `companyContact`、`companyOurStory`、`companyCertificates`、`companyAboutFactory`、`companyAboutAppearance`、`companyAboutHolePatterns`、`companyOemOdm`、`companyGlobalPartners` |
+| 4 | `/resources`。会员与积分的三个标签页为一批，图片库主页面和两个子页为一批。 | `resourcesMembershipMyInfo`、`resourcesMembershipLevers`、`resourcesMembershipReferral`、`resourcesPictureWarehouseShared`、`resourcesPictureWarehouseBrand`、`resourcesPictureWarehouseRiders` |
+| 5 | `/guides/wheelset-buyers` 与塔基工具。先入口和购买概览，再处理安全、组装、外观和塔基。塔基工具、购买指南和公用选择器的术语一起校对。 | `guidesWheelsetBuyers`、`guidesWheelsetBuyersOverview`、`guidesWheelsetBuyersSafety`、`guidesWheelsetBuyersSample`、`guidesWheelsetBuyersAppearance`、`guidesWheelsetBuyersChooseFreehub`、`wheelsetFreehubHelper` |
+| 6 | `/guides/tireguides` 与轮胎相关工具。先指南入口和现有子页，再按胎压、胎宽兼容、规格标识、内胎逐项验收。共用入口词条的 Schwalbe 外胎选择器也纳入回归。 | `guidesTireguides`、`guidesTireFrameClearance`、`guidesSchwalbeTireCircumference`、`guidesTireTubeless`、`guidesTireInstallation`、`guidesTirePressure`、`guidesTireChoose`、`guidesTireRimHelper`、`guidesTireSize`、`guidesTireInnerTube` |
+| 7 | `/technology`。按轮圈、轮组、张力和组装报告验收，同时覆盖首页组装区和商品详情报告弹窗。弹窗的简中／英文专用加载分支需要随翻译改为读取当前语言。 | `supportTestReport`、`testReportRim`、`testReportWheelset`、`testReportTension`、`testReportAssembly`、`testReportDialog` |
+| 8 | `/tools` 的辐条规格、长度、编法和应力消除。按工具交付，校对单位、公式说明、数据来源和适用范围。 | `brandWheelsetSpokeSpecs`、`resourcesSpokeCalculator`、`wheelsetLacingTopology`、`guidesSpokeDislocationMechanics` |
+
+配送页试点通过标准生产构建。生产预览验证了 20 种语言的 SSR 标题和正文、法语支付页经页脚进入配送页后才请求法语配送字典、切换日语时只追加日语配送字典，以及移动端直达阿拉伯语时的 RTL 和字典请求。
+
+支付页通过标准生产构建。生产预览验证了 20 种语言的 SSR 标题、47 条页面文案及三个本地化链接。法语首页和配送页均未请求支付字典，经配送页页脚进入支付页时只请求法语支付字典，切换日语时只追加日语支付字典。移动端直达阿拉伯语支付页时采用 RTL，只请求阿拉伯语支付字典。
+
+售后政策通过标准生产构建。生产预览验证了 20 种语言的 SSR 标题、65 条政策文案、关键期限与费用、动态联系信息位置及本地化政策链接。法语首页和支付页均未请求售后字典，经页脚进入售后页时只请求法语字典，切换日语时只追加日语字典。移动端直达阿拉伯语售后页时采用 RTL，只请求阿拉伯语售后字典。FAQ 前台展示来自后台发布的分类和问答内容，该批继续暂缓；重新安排时会连同后台编辑、发布和缓存刷新一起验收。
+
+保修功能组通过标准生产构建，并检查了构建生成的六类字典每类 20 个语言版本及插值占位符。生产预览验证了保修入口、查询和四个标签页在 20 种语言下的服务端标题与正文，以及四个虚拟标签路由的语言标签和阿拉伯语 RTL。首页没有提前下载保修页面字典。保修查询只加载当前语言的查询界面字典，保修页面只加载入口和当前标签页对应的字典；切换到日语时只追加入口和当前标签页的日语字典。阿拉伯语移动端只请求入口和当前标签页字典。使用本地后端响应验证了查询页展示发货信息、服务记录、错误状态及本地化日期；申请流程展示本地化成功提示，并在刷新时继续显示接口更新后的处理结果。Go 侧两组保修 API 契约测试通过。
+
+商城入口 SEO 通过标准生产构建，首页关键 CSS 最大为 8.27 KiB gzip，预算为 16 KiB。生产预览使用模拟分类 API，验证了 20 种语言的 SSR 标题、搜索和社交元数据、canonical 以及包含 API 分类的 `CollectionPage`。法语首页未请求商城入口字典，站内进入商城时只请求法语字典，切换日语只追加日语字典。移动端直达阿拉伯语商城时采用 RTL，只请求阿拉伯语商城入口字典。连接本地后端后，商城、分类与轮组指南的英文、简中和法语组合回归共通过 27 条路由。
+
+退款与取消页的前端字典覆盖 20 种语言，包括取消阶段、签收提示、接口状态、客服链接标签与更新日期。发布的政策章节通过后台接口读取，缺少相应语言的发布版本时显示标准政策，并标注回退正文的实际语言。后台成功保存后触发已有的异步 HTML 缓存清理。Go 测试验证保存触发清理请求，生产预览用模拟政策接口验证清理前读到旧章节、清理后读到新章节，以及 20 种语言的 SSR、签收章节优先显示和接口错误提示。浏览器中法语首页与售后页没有请求退款字典，进入退款页只加载法语字典，切换日语只追加日语字典。阿拉伯语移动端通过 RTL 和字典请求检查。标准生产构建通过，首页关键 CSS 最大为 8.27 KiB gzip。
+
+服务条款页的 20 种语言字典保持原有 36 个文案字段，保留订单金额、法律适用范围和页面显示的更新时间。标准生产构建与 i18n:check 通过。生产预览核对 20 个语言路由的服务端标题、H1、12 个章节、页内本地化政策链接及 canonical；浏览器验证首页不请求条款字典，进入条款页才加载当前语言，切换语言只追加目标语言字典。阿拉伯语移动端沿用页面 RTL 设置。
+
+公司认证页的 `companyCertificates` 字典含 28 个页面文案键，现已覆盖 20 种语言，并加入完整翻译命名空间列表，使页面只加载当前语言字典。产品型号和检测报告编号继续由页面组件提供。AI 二次复核核对了 UCI 赛事类别、ISO 4210、SGS 与 Intertek 测试说明、内部测试比例及三年质保文案；母语审校和 UCI／ISO 营销主张的内容负责人确认仍待完成。生产构建和路由渲染验收记录见 [`I18N-CURRENT-STATUS.md`](../../docs/notes/I18N-CURRENT-STATUS.md)。
+
+公司介绍页默认工厂标签使用的 `companyAboutFactory` 字典现含 73 个文案、图片替代文本与 SEO 键，覆盖 20 种语言，并加入完整翻译命名空间列表。译文保留 Toray、T700/T800/T1000、UCI/ISO、R&D、OEM/ODM、CNC、-5°C、切割角度、1 克测量精度及每月 25,000 个轮圈等源数据。母语审校与制造能力主张的内容负责人确认仍待完成。生产编译、20 个本地化路由和按需字典加载验证见 [`I18N-CURRENT-STATUS.md`](../../docs/notes/I18N-CURRENT-STATUS.md)。
+
+公司介绍页的外观标签使用 `companyAboutAppearance` 字典，含 74 个页面文案、图片替代文本、视频说明和 SEO 键，现覆盖 20 种语言并加入完整翻译命名空间列表。译文保留 UD、3K/12K、OEM/ODM 与刹车边整体 260°C 耐热规格，并区分 Logo 雕刻和刹车边激光处理。标准构建及本地化路由验收见 [`I18N-CURRENT-STATUS.md`](../../docs/notes/I18N-CURRENT-STATUS.md)。各语言的母语审校仍待完成。
+
+公司介绍页的孔型标签使用 `companyAboutHolePatterns` 字典，含 101 个页面、交互预览、图示替代文本和 SEO 键，现覆盖 20 种语言并加入完整翻译命名空间列表。译文保留 WL/WR、PCD、ERD、孔数、2:1、G3 和四个钻孔角度，并区分轮组编法模拟与实际加工角度，说明成型和装配公差限制。新增的 18 种语言经机器翻译后，对辐条、辐条帽、编法和受力说明作了术语校正；母语审校仍待完成。验收见 [`I18N-CURRENT-STATUS.md`](../../docs/notes/I18N-CURRENT-STATUS.md)。
+
+OEM/ODM 页面使用 `companyOemOdm` 字典，含 53 个服务说明、制造优势、项目准备清单、流程和 SEO 文案键，现覆盖 20 种语言并加入完整翻译命名空间列表。依原文保留 ISO/UCI、100% 全检和高于 ISO 4210 的标准等制造主张；这些主张仍待内容负责人确认。新增的 18 种语言经机器翻译后，对碳纤维铺层术语作了校正，母语审校仍待完成。OEM 询价弹窗复用 `companyGlobalPartners` 中的 27 个表单与合作类型词条，已新增 18 种语言的局部覆盖；该命名空间其余全球合作伙伴页面文案仍待翻译。验收见 [`I18N-CURRENT-STATUS.md`](../../docs/notes/I18N-CURRENT-STATUS.md)。
+
+每个功能组按以下步骤交付。
+
+1. 从实际路由和组件核对正文、按钮、错误状态、无障碍标签和 SEO 文案。以 `en.json` 的键结构为基线，用 `zh_cn.json` 辅助核对术语。后端提供的 FAQ、商品数据和地区政策分别核对其来源。
+2. 在现有命名空间目录下按语言新增 JSON。校对占位符、复数规则、链接、品牌型号、单位、数值和技术术语。支付、退款、保修与安全文案逐条核对适用条件。尚未完成的语言由现有英文回退处理。
+3. 运行 `npm run i18n:check`。已补齐 20 种语言并通过键覆盖验证的命名空间，可加入 `fullyTranslatedStorefrontPageMessageNamespaces`，使完整译文只请求当前语言包。改动共享词条时运行 `npm run i18n:build` 更新聚合文件，再以生产构建验证字体覆盖和首屏 CSS 预算。
+4. 在生产预览检查直达、切语言、跨路由和相关弹窗。核对 SSR 正文、标题和元数据，并在浏览器确认无关路径的首屏没有新增该字典请求。每批更新实际覆盖语言和已验证页面。
+
+译文覆盖和搜索发布分别记录。内胎工具、辐条长度计算、编法模拟器等已有独立发布规则。需要新增可索引的语言时，先核对实际渲染语言和页面内容，再同步验收 `robots`、canonical、hreflang 与 sitemap。
 
 ## 4. 最终产物与缓存的限制
 
@@ -232,7 +301,7 @@ npm run preview -- --host 127.0.0.1 --port 10340
 $env:HOME_SSR_URL = 'http://127.0.0.1:10340/'
 npm run check:home-ssr
 $env:COMPANY_ABOUT_SSR_ORIGIN = 'http://127.0.0.1:10340'
-$env:COMPANY_ABOUT_FAQ_BACKEND_ORIGIN = 'http://127.0.0.1:10241'
+$env:COMPANY_ABOUT_FAQ_BACKEND_ORIGIN = 'http://127.0.0.1:20241'
 npm run test:backend-configured-page-faq-ssr
 ```
 

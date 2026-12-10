@@ -1,0 +1,103 @@
+{
+  "title": "OEM & ODM",
+  "hero": {
+    "title": "Globala OEM- och ODM-lösningar",
+    "description": "OEM-tillverkning och ODM-utveckling för cykelmärken, med stöd över fälg- och hjulsatsdesign, formutveckling, prover, testning och produktionsplanering."
+  },
+  "navigation": {
+    "ariaLabel": "OEM- och ODM-sidanavigering",
+    "allPartnershipOptions": "Alla partnerskapsalternativ"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM-tillverkning",
+      "description": "Ditt varumärke, vår tillverkning. Genom att utnyttja våra helautomatiska produktionslinjer säkerställer vi att varje fälg uppfyller ISO/UCI-standarder med jämn kvalitet i massproduktion.",
+      "features": {
+        "consistency": "Konsekvens i massproduktion",
+        "capacity": "Skalbar produktionskapacitet",
+        "confidentiality": "Strikt sekretess"
+      }
+    },
+    "odm": {
+      "title": "ODM utveckling",
+      "description": "Från idé till verklighet ger vi utvecklingsstöd baserat på projektbehov, inklusive 3D-modellering, formdesign, layup-planering och aerodynamisk analys.",
+      "features": {
+        "modeling": "3D-modellering och formdesign",
+        "layup": "Anpassade planer för kolfiberupplägg",
+        "aerodynamics": "Aerodynamisk analys"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Varför samarbeta med oss",
+    "drilling": {
+      "title": "Automatiserad borrning",
+      "description": "Eget maskineri som stöder anpassade håltal och vinklar för alla navgeometrier."
+    },
+    "molds": {
+      "title": "Exklusiva formar",
+      "description": "Privat formanpassning för unik estetik, varumärke och aerodynamisk prestanda."
+    },
+    "quality": {
+      "title": "Strikt kvalitetskontroll",
+      "description": "Varje fälg genomgår en fullständig kontroll. Standarderna överstiger kraven i ISO 4210."
+    },
+    "layupAndMolding": {
+      "title": "Carbon Layup & Molding",
+      "description": "Vi förbereder kolfiberlager för olika delar av fälgen och formar sedan fälgarna i formar med värme och tryck."
+    },
+    "inHouseEquipment": {
+      "title": "Utveckling av egen utrustning",
+      "description": "De flesta produktionsutrustningar är egenutvecklade för fabrikens tillverkningsprocesser."
+    },
+    "dedicatedResin": {
+      "title": "Dedikerad hartsutveckling",
+      "description": "Hartsutveckling för kraven för tillverkning av kolfälgar."
+    }
+  },
+  "process": {
+    "title": "Samarbetsprocess",
+    "steps": {
+      "consultation": "Konsultation",
+      "engineering": "Engineering",
+      "prototyping": "Prototypframställning",
+      "testing": "Testning",
+      "production": "Produktion"
+    },
+    "stepDescriptions": {
+      "consultation": "Anpassa produktmål, målmarknad och förväntat ordersortiment.",
+      "engineering": "Granska ritningar, produktreferenser och tekniska krav för att komma överens om projektets omfattning.",
+      "prototyping": "Bygg representativa prover från överenskomna design- och tillverkningsspecifikationer.",
+      "testing": "Granska provet och testresultaten och registrera sedan alla nödvändiga designjusteringar.",
+      "production": "Bekräfta den slutliga specifikationen, orderomfattningen och produktionsplanen innan batchtillverkning."
+    }
+  },
+  "projectPreparation": {
+    "title": "Förbered dig för din första diskussion",
+    "description": "Dessa detaljer hjälper oss att förstå projektet och identifiera rätt OEM- eller ODM-väg.",
+    "items": {
+      "product": {
+        "title": "Produkt och konfiguration",
+        "description": "Produkttyp, fälgprofil, hjulsatskonfiguration eller navkrav."
+      },
+      "designReferences": {
+        "title": "Designreferenser",
+        "description": "Befintliga ritningar, logo- och finishreferenser, prover eller exempelprodukter."
+      },
+      "orderScope": {
+        "title": "Utveckling och orderomfattning",
+        "description": "Oavsett om du behöver designstöd, prover eller produktion, plus en ungefärlig kvantitet."
+      },
+      "marketRequirements": {
+        "title": "Marknadens krav",
+        "description": "Målmarknad och eventuella tillämpliga produktstandarder eller testkrav."
+      }
+    }
+  },
+  "cta": {
+    "title": "Redo att bygga ditt varumärke?",
+    "description": "Dela dina projektkrav med vårt team och diskutera nästa steg för OEM-tillverkning eller ODM-utveckling.",
+    "button": "Diskutera ett OEM/ODM-projekt"
+  },
+  "feedbackTitle": "Dela din feedback om våra OEM/ODM-tjänster"
+}

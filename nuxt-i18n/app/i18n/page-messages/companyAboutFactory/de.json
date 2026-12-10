@@ -1,0 +1,129 @@
+{
+  "title": "Fabrik",
+  "intro": {
+    "history": {
+      "title": "Geschichte und Fachwissen",
+      "description": "Begonnen im Jahr 2013 in Xiamen, China. Wir sind auf die Herstellung von Carbonfaser-Fahrradfelgen und -Laufrädern spezialisiert und haben die Lieferung leichter Carbonfaserfelgen für die Fahrradindustrie erfolgreich innoviert und industrialisiert."
+    },
+    "scale": {
+      "title": "Skalierung und Kapazität",
+      "description": "Mehr als 20 erfahrene Ingenieure in Forschung und Entwicklung (R&D) und mehr als 250 Mitarbeiter. Die monatliche Kapazität beträgt 25,000 Felgen. 100% der Felgen werden auf Qualität geprüft und inspiziert, damit sie den UCI/ISO-Standards entsprechen."
+    },
+    "innovation": {
+      "title": "Innovation & Technologie",
+      "description": "Mehrere patentierte Technologien unterstützen die Produktion. Wir verwenden hauptsächlich Toray-Kohlenstofffasern, einschließlich T700 gemischt mit T800/T1000, um Gewicht, Steifigkeit und Haltbarkeit auszubalancieren."
+    },
+    "leader": {
+      "title": "Branchenführer",
+      "description": "Wir sind ein vertrauenswürdiger OEM/ODM-Lieferant in der Carbonfaser-Felgenbranche mit starken Beziehungen zu Fahrradmarken weltweit."
+    }
+  },
+  "process": {
+    "title": "Herstellungsprozess",
+    "description": "Vom Rohmaterial bis zur Endverpackung: Präzision in jedem Schritt.",
+    "stepLabel": "Schritt"
+  },
+  "steps": {
+    "step01": {
+      "title": "Epoxidharz vorbereiten und kontrollieren",
+      "description": "Wir beziehen Rohstoffe von zuverlässigen Lieferanten und produzieren das optimale Epoxidharz für Carbonfelgen.",
+      "alt": "Workshop zur Herstellung von Epoxidharz"
+    },
+    "step02": {
+      "title": "Carbon-Prepregs herstellen",
+      "description": "Verschiedene Arten von Kohlenstofffasern von Toray Japan werden durch Webmaschinen mit Epoxidharz gesättigt, um Kohlenstoff-Prepregs herzustellen.",
+      "alt": "Produktionswerkstatt für Carbon-Prepregs"
+    },
+    "step03": {
+      "title": "Lagern Sie Prepregs bei stabiler Temperatur",
+      "description": "Carbon-Prepregs werden bei -5°C, einer stabilen Temperatur, die das Harz in optimalem Zustand hält. ",
+      "alt": "Lagerraum für Carbon-Prepregs"
+    },
+    "step04": {
+      "title": "Schneiden Sie Carbonplatten in präzisen Winkeln",
+      "description": "Die Bleche werden auf 0, +/-45, +/-30 und +/-90 Grad geschnitten und dann präzise maschinell in Stücke geschnitten.",
+      "alt": "Werkstatt zum Schneiden von Carbonblechen"
+    },
+    "step05": {
+      "title": "Bereiten Sie die Lamellen für die Felgenabschnitte vor",
+      "description": "Durch die Laminierung werden verschiedene Felgenabschnitte mit Carbonplatten vorbereitet, sodass das Produkt einfacher angeordnet werden kann und gleichzeitig Gewicht, Haltbarkeit und Steifigkeit ausgeglichen werden.",
+      "alt": "Workshop zur Vorbereitung der Carbonfelgen-Laminierung"
+    },
+    "step06": {
+      "title": "Vorformen und Handauflegen",
+      "description": "Techniker legen Stoffschichten von außen nach innen und glätten jede Überlappung, um Falten, Brüche und Luftblasen zu vermeiden, bevor sie die Vorform schließen.",
+      "alt": "Workshop zum Vorformen und Handlaminieren von Carbonfelgen"
+    },
+    "step07": {
+      "title": "Felgen unter Hitze und Druck aushärten",
+      "description": "Komplette Formen werden zu Formmaschinen transportiert, wo Hitze und Druck in Härtungsöfen genau gesteuert und überwacht werden.",
+      "alt": "Werkstatt zum Formen von Carbonfelgen"
+    },
+    "step08": {
+      "title": "Überprüfen Sie jede Felge visuell",
+      "description": "Alle Felgen werden auf Aussehen und offensichtliche Mängel überprüft, bevor mit dem nächsten Prozess fortgefahren wird.",
+      "alt": "Inspektion des Aussehens der Carbonfelge"
+    },
+    "step09": {
+      "title": "Speichen- und Ventillöcher bohren",
+      "description": "Felgen werden auf CNC-Maschinen in Luftfahrtqualität mit verbundwerkstoffspezifischen Bohrern gebohrt, um korrekte Winkel und saubere Löcher zu gewährleisten.",
+      "alt": "CNC-Bearbeitungswerkstatt für Carbonfelgen"
+    },
+    "step10": {
+      "title": "Kontrollieren Sie das Felgengewicht präzise",
+      "description": "Die Gewichtsstandards werden streng kontrolliert, wobei die Messungen auf 1 Gramm genau sind.",
+      "alt": "Gewichtserkennung für Carbonfelgen"
+    },
+    "step11": {
+      "title": "Oberflächen durch Schleifen vorbereiten",
+      "description": "Nach der Inspektion werden die Felgen in die Schleifwerkstatt gebracht, um die Oberflächen für die nächsten Bearbeitungsschritte vorzubereiten.",
+      "alt": "Werkstatt zum Schleifen von Carbonfelgen"
+    },
+    "step12": {
+      "title": "Kritische Oberflächen verfeinern",
+      "description": "Nach dem Schleifen werden die Felgen geschliffen, um die wichtigsten Oberflächen zu verfeinern und die Konsistenz sicherzustellen.",
+      "alt": "Schleifwerkstatt für Carbonfelgen"
+    },
+    "step13": {
+      "title": "Behandeln Sie feine Details",
+      "description": "Eine spezielle Werkstatt konzentriert sich auf Felgendetails, sodass kleine Entscheidungen bei der Endbearbeitung nicht die Qualität beeinträchtigen.",
+      "alt": "Workshop zur Detailbehandlung von Carbonfelgen"
+    },
+    "step14": {
+      "title": "Führen Sie zusätzliche Tests durch",
+      "description": "Ablauflöcher, Speichenlöcher und Aussehen werden vor dem Versand noch einmal überprüft.",
+      "alt": "Zusätzliche Werkstatt zur Prüfung von Carbonfelgen"
+    },
+    "step15": {
+      "title": "Tragen Sie bei Bedarf Oberflächen auf",
+      "description": "Ultralight-Felgen sind lackfrei, während herkömmliche Felgen in der Lackierwerkstatt glänzende, matte oder individuelle Oberflächen erhalten.",
+      "alt": "Lackierwerkstatt für Carbonfelgen"
+    },
+    "step16": {
+      "title": "Bringen Sie Wasserschiebeaufkleber an",
+      "description": "Felgen, die Wasserschiebeaufkleber benötigen, werden hier für Branding und Grafiken verarbeitet.",
+      "alt": "Werkstatt für Carbon-Felgen-Wasserrutschen-Aufkleber"
+    },
+    "step17": {
+      "title": "Lasergravieren Sie Logos und Markierungen",
+      "description": "Felgen, die lasergeschnitzte Logos erfordern, werden hier für ein langlebiges, präzises Finish bearbeitet.",
+      "alt": "Workshop zur Lasergravur von Carbonfelgen"
+    },
+    "step18": {
+      "title": "Endkontrolle und Verpackung",
+      "description": "Alle Felgen werden nochmals geprüft, mit Schaumstoffbeuteln geschützt und sorgfältig in Kartons verpackt.",
+      "alt": "Werkstatt zur Inspektion und Verpackung von Carbonfelgen"
+    },
+    "step19": {
+      "title": "Lagern Sie Felgen in einem organisierten Lager",
+      "description": "Eine klare Klassifizierung und konforme Lagerabläufe tragen dazu bei, die Modell- und Bestellgenauigkeit aufrechtzuerhalten.",
+      "alt": "Lager für Carbonfelgen"
+    }
+  },
+  "seo": {
+    "title": "Fabrik und Herstellungsprozess für Carbon-Fahrradfelgen",
+    "description": "Entdecken Sie unsere Herstellung von Carbon-Fahrradfelgen und -Laufrädern, vom Harz und Prepreg über das Auflegen, Formen, CNC-Bearbeiten, Endbearbeiten, Prüfen und Verpacken.",
+    "imageAlt": "CNC-Bearbeitungswerkstatt in der Fabrik für Carbon-Fahrradfelgen",
+    "breadcrumbHome": "Zuhause"
+  }
+}

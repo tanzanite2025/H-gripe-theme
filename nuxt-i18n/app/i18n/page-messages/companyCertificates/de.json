@@ -1,0 +1,48 @@
+{
+  "title": "Zertifikate",
+  "hero": {
+    "title": "Zertifizierte",
+    "highlight": "Qualität und Sicherheit",
+    "description": "Unsere Produkte sind von der UCI zugelassen und übertreffen die Anforderungen der internationalen Norm ISO 4210, damit Sie bei jeder Fahrt auf Sicherheit vertrauen können."
+  },
+  "uci": {
+    "status": "Offizielle Zertifizierung",
+    "title": "UCI-zugelassene Laufräder",
+    "description": "Unsere Laufräder haben die strengen Aufpralltests der Union Cycliste Internationale (UCI) bestanden. Sie sind für alle von der UCI genehmigten Straßen-, Bahn- und Cyclocross-Rennen zugelassen.",
+    "viewWebsite": "Auf der UCI-Website ansehen",
+    "sticker": "UCI-zugelassener\nAufkleber"
+  },
+  "standards": {
+    "title": "Erfüllung internationaler Normen",
+    "description": "Geprüft durch führende unabhängige Prüflabore, darunter SGS und Intertek.",
+    "viewReport": "Prüfbericht ansehen",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Sicherheitsanforderungen an Fahrräder – Teil 7: Prüfverfahren für Laufräder und Felgen."
+      },
+      "sgs": {
+        "title": "SGS-Aufpralltest",
+        "description": "Vertikaler Aufpralltest mit Energieeinträgen oberhalb der Standardanforderungen."
+      },
+      "intertek": {
+        "title": "Intertek-Ermüdungstest",
+        "description": "Dynamische Ermüdungsprüfungen zur Sicherstellung langfristiger Haltbarkeit und Zuverlässigkeit."
+      }
+    }
+  },
+  "internal": {
+    "title": "Interner Prüfstandard",
+    "bodyBefore": "Wir erfüllen Standards nicht nur, sondern setzen eigene Maßstäbe. Unsere internen Prüfverfahren sind streng und belasten die Laufräder unter simulierten Straßenbedingungen mit Kräften, die ",
+    "bodyHighlight": "120 % bis 150 %",
+    "bodyAfter": "über den Anforderungen der ISO 4210 liegen.",
+    "stats": {
+      "testCycles": "Testzyklen",
+      "qcInspection": "Qualitätsprüfung",
+      "warrantyValue": "3 Jahre",
+      "warranty": "Garantie",
+      "support": "Support"
+    }
+  },
+  "feedbackTitle": "Teilen Sie uns Ihre Meinung zu unseren Zertifikaten mit"
+}

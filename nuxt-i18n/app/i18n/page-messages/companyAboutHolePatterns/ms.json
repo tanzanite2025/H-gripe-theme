@@ -1,0 +1,169 @@
+{
+  "title": "Corak Lubang Rim Karbon Tersuai & Sudut Penggerudian",
+  "alignmentEyebrow": "Penggerudian tersuai empat sudut · Penjajaran Garis Lurus",
+  "intro": "Kami biasanya memodelkan lukisan hab, dimensi rim dan corak jejari untuk menyesuaikan kedudukan lubang dan sudut yang mengikut arah jejari.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Proses pembuatan",
+    "alignmentBenefits": "Penjajaran beban & ketahanan",
+    "customization": "Penggerudian tersuai"
+  },
+  "openVideo": "Mainkan video penggerudian rim bersudut automatik",
+  "videoCaption": "Penggerudian bersudut automatik · Tonton proses pemesinan",
+  "lacingPhotoWall": {
+    "title": "Foto rim gerudi dan corak jejari",
+    "paginationLabel": "Pilih kumpulan foto bercorak jejari",
+    "showPage": "Tunjukkan kumpulan foto {page} daripada {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL / WR",
+      "label": "Lubang mengimbangi kiri/kanan dan sudut paksi",
+      "description": "Kami menyokong lubang rim mengimbangi kiri/kanan, memadankan setiap sudut penggerudian paksi dengan kedudukan lubang dan mengimbangi bebibir hab yang sepadan."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Kiraan lubang · Talian",
+      "label": "Sudut membujur untuk mengikat corak jejari",
+      "description": "Tetapkan dua sudut penggerudian membujur untuk memadankan bebibir PCD, kiraan lubang dan corak corak jejari."
+    },
+    "alignmentPrinciple": {
+      "title": "Direka untuk mengelakkan selekoh paksa",
+      "description": "Padankan dua sudut paksi dan dua sudut membujur bersama untuk mengurangkan lenturan paksa di pintu keluar nipel jejari dan mendekatkan pemindahan ketegangan kepada penjajaran sepaksi.",
+      "manufacturingLimit": "Mengelakkan selekoh paksa adalah matlamat reka bentuk, bukan jaminan penjajaran sepaksi tepat dalam roda siap."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Pilih corak lacing untuk melihat arah penggerudian",
+    "introduction": "Baca kiraan corak jejari dan silang pada satu bebibir, kemudian bandingkan butiran setempat untuk memahami arah penggerudian.",
+    "additionalSupportedPatterns": "Tiga corak lacing biasa ini adalah contoh. Kami juga menyokong reka letak 2:1, G3 dan lain-lain. Gunakan butang \"{simulatorButtonLabel}\" untuk meneroka lebih banyak corak.",
+    "openSimulator": "Simulator topologi lacing jejari terbuka",
+    "openInteractivePreview": "Lihat topologi lacing interaktif",
+    "previewDialogTitle": "Terokai corak lacing jejari",
+    "previewLoading": "Memuatkan corak lacing yang disokong...",
+    "previewDialogDescription": "Pilih reka letak lubang yang disokong dan corak lintasan untuk melihat peta jejari yang sepadan.",
+    "closePreviewDialog": "Tutup pratonton corak jejari",
+    "previewDiagramLimit": "Pandangan roda menunjukkan topologi lacing sahaja. Koordinat paparan adalah ilustrasi dan tidak mewakili sudut penggerudian atau dimensi hab sebenar.",
+    "selectionLabel": "Pilih corak lacing untuk ilustrasi penggerudian statik",
+    "wheelViewLabel": "Roda 32 lubang · 16 jejari pada satu bebibir",
+    "spokeDirectionLegend": "Butiran setempat · Pepejal: arah jejari",
+    "drillingAxisLegend": "Butiran setempat · Putus-putus: paksi lubang dipadankan",
+    "longitudinalViewTitle": "Sudut membujur · Perincian lubang setempat",
+    "longitudinalViewDescription": "Hijau dan biru menunjukkan satu tempat duduk dari setiap bebibir, dengan setiap paksi lubang mengikuti jejarinya melalui dinding rim.",
+    "axialViewTitle": "Lubang offset kiri/kanan · Sudut paksi",
+    "axialViewDescription": "Kami menyokong lubang rim mengimbangi kiri/kanan (L / R) dengan sudut paksi dipadankan dengan bebibir. WL / WR mengukur jarak setiap bebibir dari satah tengah hab.",
+    "axialImageAlt": "Unjuran paksi lubang rim mengimbangi kiri/kanan. L dan R mengenal pasti lubang pada kedua-dua sisi garis tengah rim, dengan setiap paksi lubang menghala ke bebibir habnya. WL dan WR menunjukkan offset bebibir.",
+    "drawingLimit": "Ilustrasi ini menunjukkan hubungan arah sahaja. Sudut lubang sebenar memerlukan lukisan dan pemodelan dimensi. Simulator topologi memaparkan lacing; ia tidak mengeluarkan sudut pemesinan.",
+    "examples": {
+      "radial": {
+        "label": "Corak jejari radial",
+        "crossingGuide": "Jejari rujukan hijau berjalan secara jejari ke rim tanpa melintasi jejari lain pada bebibir yang sama.",
+        "description": "Dalam unjuran hadapan, jejari berjalan secara jejari antara bebibir dan rim. Paksi lubang membujur mengikutinya, manakala penjajaran paksi masih bergantung pada kedua-dua kedudukan bebibir.",
+        "wheelImageAlt": "Pandangan satu bebibir bagi roda berjejari 32 lubang, menunjukkan kesemua 16 jejari pada bebibir itu. Jejari rujukan hijau tidak mempunyai lintasan bebibir yang sama.",
+        "longitudinalImageAlt": "Asingkan butiran tempatan dua tempat duduk bercorak jejari jejari, dengan paksi lubang membujur mengikuti jejari jejari melalui dinding rim."
+      },
+      "twoCross": {
+        "label": "Corak jejari silang dua",
+        "crossingGuide": "Ikut jejari rujukan hijau dari hab ke rim: tanda silang 1 dan 2 dengan jejari pada bebibir yang sama.",
+        "description": "Dua-palang bermaksud setiap jejari melintasi dua jejari lain yang dipasang pada bebibir yang sama. Pendekatannya ke rim condong dari jejari tempatan, jadi paksi lubang membujur mesti mengikut jejari.",
+        "wheelImageAlt": "Pandangan satu bebibir bagi roda dua silang 32 lubang, menunjukkan kesemua 16 jejari pada bebibir itu. Lintasan 1 dan 2 ditanda di sepanjang jejari rujukan hijau dari hab ke rim.",
+        "longitudinalImageAlt": "Pisahkan butiran tempatan dua tempat duduk dua silang, dengan setiap paksi lubang mengikuti kecondongan jejarinya melalui dinding rim."
+      },
+      "threeCross": {
+        "label": "Corak jejari silang tiga",
+        "crossingGuide": "Ikut jejari rujukan hijau dari hab ke rim: tanda silang 1, 2 dan 3 dengan jejari pada bebibir yang sama.",
+        "description": "Tiga-palang bermaksud setiap jejari melintasi tiga jejari lain yang dipasang pada bebibir yang sama. Pendekatannya kepada rim berbeza daripada lacing dua silang, jadi sudut penggerudian membujur mesti dipadankan semula.",
+        "wheelImageAlt": "Pandangan satu bebibir bagi roda tiga silang 32 lubang, menunjukkan kesemua 16 jejari pada bebibir itu. Lintasan 1, 2 dan 3 ditanda di sepanjang jejari rujukan hijau dari hab ke rim.",
+        "longitudinalImageAlt": "Asingkan butiran tempatan bagi dua tempat duduk tiga silang, dengan paksi lubang membujur dilaraskan kepada arah pendekatan jejari."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Daripada simulasi berasaskan lukisan kepada pemesinan",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simulasikan geometri daripada lukisan hab",
+        "description": "Kami biasanya menggunakan dimensi lukisan untuk WL / WR, PCD bebibir kiri/kanan dan pintu keluar jejari, bersama-sama dengan rim ERD, kedudukan lubang dan corak jejari, untuk memodelkan arah jejari di angkasa."
+      },
+      "matchedDrillingAngles": {
+        "title": "Padankan empat sudut penggerudian",
+        "description": "Tukar arah jejari yang dimodelkan kepada kedudukan lubang dan paksi. Semakan lukisan, susun atur lubang dan pelan pemesinan disahkan secara langsung."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Akaun untuk toleransi pembuatan dan pemasangan",
+        "description": "Dimensi lukisan mempunyai toleransi, dan hab sebenar, pengacuan rim, penggerudian dan pemasangan juga berbeza-beza. Dimensi nominal dalam simulasi tidak boleh dianggap sama dengan padanan siap."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Had bahagian dalam rim karbon acuan",
+      "description": "Tempat duduk puting jejari dalaman rim karbon tertutup terbentuk semasa pengacuan. Pemesinan CNC dalaman lilitan penuh tidak boleh membenarkan tempat duduk tersebut. Variasi permukaan setempat boleh menjejaskan cara setiap puting bercakap menyentuh tempat duduknya. Penggerudian tersuai boleh dipadankan rapat dengan lukisan hab, tetapi ia tidak boleh mengeluarkan variasi acuan rim atau sisihan pemasangan roda."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Kurangkan risiko keletihan pada tiga titik kritikal beban",
+    "misalignmentExplanation": "Dalam roda basikal, jejari menyambungkan hab ke rim. Puting jejari ialah pemasangan berulir pada rim. Corak jejari ialah susunan jejari di sekeliling hab. Apabila sudut penggerudian tetap tidak sepadan dengan hab dan corak jejari sebenar, ketegangan boleh menyengetkan puting jejari dan membengkokkan jejari pada peralihan berulirnya. Ini boleh menyumbang kepada keretakan kerusi puting bercakap dan keletihan bercakap.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Kurang lentur paksaan dan momen lentur tambahan",
+        "title": "Risiko kegagalan akar benang jejari yang lebih rendah",
+        "description": "Kurangkan tegasan lentur tambahan pada peralihan benang jejari, mengurangkan risiko keletihan setempat dan pecah di bawah beban berulang."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Tempat duduk yang lebih baik dan pemindahan ketegangan",
+        "title": "Kurang beban sisi nipel jejari dan kerosakan",
+        "description": "Biarkan nipel jejari mengikut arah beban jejari dengan lebih bebas, mengurangkan kecondongan, beban satu sisi dan ubah bentuk setempat."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Kurang memuatkan sisi tempat duduk dan kepekatan tekanan",
+        "title": "Risiko keretakan nipel jejari tempat duduk rim karbon rendah",
+        "description": "Kurangkan tekanan nipel jejari sisi terhadap dinding lubang dan tepi tempat duduk, mengehadkan kepekatan tekanan tempatan dan kerosakan keletihan."
+      }
+    },
+    "assemblyContext": "Padanan sudut berfungsi bersama-sama dengan nipel jejari yang sesuai, pencuci mengikut reka bentuk, dan ketegangan binaan roda yang betul."
+  },
+  "sections": {
+    "support": {
+      "title": "Kiraan lubang dan skop penyesuaian",
+      "items": {
+        "customCounts": {
+          "label": "Kiraan Lubang Tersuai",
+          "description": "Tersedia dalam konfigurasi 16, 20, 24, 28, 32, dan 36 lubang."
+        },
+        "holeLayout": {
+          "label": "Susun atur lubang dan offset kiri/kanan",
+          "description": "Lubang offset kiri/kanan, susunan standard dan khas disokong. Offset lubang dan sudut paksi disahkan daripada lukisan dan reka bentuk roda."
+        },
+        "oemOdm": {
+          "label": "OEM / ODM",
+          "description": "Keserasian tersuai dengan reka bentuk hab dan corak jejari."
+        }
+      }
+    },
+    "customization": {
+      "title": "Butiran yang diperlukan untuk penggerudian tersuai",
+      "intro": "Sediakan butiran ini supaya kami boleh mengesahkan pelan penggerudian secara langsung:",
+      "items": {
+        "hubDrawingAndRevision": "Lukisan hab dan semakan, termasuk WL / WR, PCD bebibir dan pintu keluar jejari",
+        "rimDimensionsAndHoleCount": "Model rim, ERD, kiraan lubang dan keperluan mengimbangi lubang kiri/kanan",
+        "lacingAndNippleAssembly": "Susunan corak jejari, nipel jejari dan mesin basuh yang dimaksudkan"
+      }
+    },
+    "commitment": {
+      "title": "Pemesinan dan ketekalan automatik",
+      "body": "Jentera automatik kami yang dibangunkan sendiri mengawal ketekalan dalam penempatan lubang dan arah paksi, membolehkan pengeluaran berulang corak penggerudian tersuai."
+    }
+  },
+  "closeVideo": "Tutup video",
+  "seo": {
+    "title": "Penggerudian Rim Karbon Tersuai: Lukisan Hab & Sudut Lacing",
+    "description": "Penggerudian rim karbon tersuai dipadankan dengan lukisan hab dan corak jejari. Menyokong reka letak lubang mengimbangi kiri/kanan, dua silang, tiga silang, 2:1 dan G3, dengan foto roda sebenar.",
+    "imageAlt": "Peralatan automatik menggerudi lubang jejari rim karbon pada sudut tertentu",
+    "breadcrumbHome": "Rumah",
+    "videoName": "Penggerudian lubang jejari bersudut automatik untuk rim karbon",
+    "videoDescription": "Rakaman kilang peralatan automatik menggerudi lubang jejari rim karbon di sepanjang arah yang ditentukan. Kedudukan dan sudut lubang disahkan daripada lukisan hab, dimensi rim dan corak jejari jejari."
+  },
+  "consultation": {
+    "title": "Sahkan penggerudian untuk hab dan lacing anda",
+    "description": "Sediakan lukisan hab anda, model rim, kiraan lubang dan corak jejari yang dimaksudkan. Hubungi kami untuk menyemak padanan geometri dan keperluan pemesinan.",
+    "provideDrawings": "Rujuk dengan lukisan anda",
+    "contactSupport": "Hubungi sokongan"
+  }
+}

@@ -58,8 +58,8 @@ func TestSpokeServiceCalculateAppliesHiddenNippleAndPersistsHistory(t *testing.T
 	userID := uint(7)
 	hidden, err := spokeService.Calculate(SpokeCalculationInput{RimID: "rr411_db", HubID: "hub", WheelPosition: "front", SpokeCount: 24, Crossing: 2, NippleType: "hidden", NippleLengthMM: &nippleLength, UserID: &userID})
 	require.NoError(t, err)
-	require.InDelta(t, 9, hidden.LeftLengthMM-standard.LeftLengthMM, 0.01)
-	require.InDelta(t, 9, hidden.RightLengthMM-standard.RightLengthMM, 0.01)
+	require.InDelta(t, 10.5, hidden.LeftLengthMM-standard.LeftLengthMM, 0.01)
+	require.InDelta(t, 10.5, hidden.RightLengthMM-standard.RightLengthMM, 0.01)
 
 	var histories []spokedomain.History
 	require.NoError(t, db.Order("id ASC").Find(&histories).Error)

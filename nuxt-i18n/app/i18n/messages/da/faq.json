@@ -13,6 +13,7 @@
     "loadingAnswers": "Indlæser svar",
     "illustrationAlt": "FAQ-illustration",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Se kildesiden",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "Svarene kunne ikke indlæses. Prøv igen.",

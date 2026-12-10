@@ -1,0 +1,73 @@
+{
+  "title": "Hantar tuntutan waranti",
+  "fields": {
+    "orderNumber": {
+      "label": "Nombor pesanan",
+      "placeholder": "Contohnya: TANZ-12345"
+    },
+    "email": {
+      "label": "Alamat e-mel",
+      "placeholder": "Alamat e-mel anda"
+    },
+    "tirePressure": {
+      "label": "Tekanan tayar (PSI)",
+      "placeholder": "Contohnya: 80"
+    },
+    "tubeless": {
+      "label": "Persediaan tubeless?",
+      "yes": "Ya",
+      "no": "Tidak"
+    },
+    "issueDescription": {
+      "label": "Penerangan masalah",
+      "placeholder": "Sila terangkan masalah dengan jelas…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Muat naik imej",
+      "chooseFiles": "Pilih fail",
+      "selected": "{count} fail dipilih",
+      "none": "Tiada fail dipilih"
+    },
+    "video": {
+      "label": "Muat naik video (pilihan)",
+      "chooseFile": "Pilih fail",
+      "none": "Tiada fail dipilih",
+      "hint": "Pilihan. MP4, MOV atau WebM, maksimum 50 MB. Untuk video yang lebih besar, sertakan pautan dalam penerangan."
+    }
+  },
+  "actions": {
+    "verifying": "Sedang mengesahkan…",
+    "verifyOrder": "Sahkan pesanan",
+    "processing": "Sedang memproses…",
+    "submitClaim": "Hantar tuntutan"
+  },
+  "verified": "Pesanan disahkan. Sila lengkapkan butiran di bawah.",
+  "messages": {
+    "emailVerified": "E-mel telah disahkan. Lengkapkan dan hantar tuntutan waranti anda.",
+    "verificationLinkSent": "Semak e-mel anda dan buka pautan pengesahan sebelum melengkapkan tuntutan.",
+    "submitted": "Tuntutan anda berjaya dihantar. Kami akan menghubungi anda tidak lama lagi.",
+    "verificationExpired": "Pautan pengesahan tidak sah atau telah tamat tempoh.",
+    "orderVerificationFailed": "Pengesahan pesanan gagal. Sila semak maklumat anda.",
+    "genericError": "Ralat berlaku. Sila cuba lagi."
+  },
+  "claimStatus": {
+    "title": "Tuntutan waranti anda",
+    "claimId": "Tuntutan no. {id}",
+    "status": "Status",
+    "resolution": "Keputusan teknikal",
+    "noResolution": "Keputusan teknikal belum direkodkan.",
+    "refresh": "Muat semula",
+    "refreshing": "Sedang memuat semula…",
+    "loadFailed": "Status tuntutan tidak dapat dimuatkan. Sila cuba lagi."
+  },
+  "errors": {
+    "imagesFallback": "Anda boleh memuat naik sehingga {count} imej.",
+    "videoUnsupported": "{file} tidak disokong. Gunakan MP4, MOV atau WebM.",
+    "videoTooLarge": "{file} melebihi had saiz video {size}.",
+    "emailVerificationFailed": "Pengesahan e-mel waranti gagal",
+    "orderVerificationFailedRequest": "Pengesahan pesanan gagal",
+    "submissionFailed": "Penghantaran gagal"
+  }
+}

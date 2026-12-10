@@ -6,6 +6,8 @@ export interface ProductFormRecord {
   wheelset_specification?: import('./wheelsetDedicatedProductSpecificationFormValuesAndValidation').WheelsetSpecificationForm | null
   hub_specification?: import('./hubDedicatedProductSpecificationFormValuesAndValidation').HubSpecificationForm | null
   spoke_specification?: import('./spokesDedicatedProductSpecificationFormValuesAndValidation').SpokesProductSpecificationForm | null
+  spoke_nipple_specification?: import('./spokeNippleDedicatedProductSpecificationFormValuesAndValidation').SpokeNippleProductSpecificationForm | null
+  carbon_spoke_specification?: import('./carbonSpokeDedicatedProductSpecificationFormValuesAndValidation').CarbonSpokeProductSpecificationForm | null
   generic_product_schema?: {
     schema_version: 1
     model: string
@@ -194,6 +196,7 @@ export interface ProductRecord {
   id?: number | string
   sku?: string
   name?: string
+  short_description?: string
   media?: unknown
   price_decimal?: string
   currency?: string

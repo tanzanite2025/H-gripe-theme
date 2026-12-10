@@ -1,131 +1,131 @@
 {
-  "title": "碳纤维轮圈外观与定制",
+  "title": "碳圈外观及定制",
   "seo": {
-    "title": "碳纤维轮圈外观与纹理定制：UD 涂装、免涂装、3K/12K 与激光镭射",
-    "description": "比较碳圈 UD 涂装、免涂装、3K/12K 斜纹与大理石纹，以及哑光、缎面和亮光效果。了解激光镭射标识、圈刹刹车边 260°C 耐温参数与定制交期；底材和工艺以所选轮圈规格为准。",
-    "imageAlt": "碳纤维轮圈激光镭射 Logo 的制作过程",
+    "title": "碳纤维轮圈饰面和编织图案：UD、免漆、3K/12K 和激光Logo",
+    "description": "比较 UD 涂层、原始/免涂装碳饰面、3K/12K 斜纹布和大理石图案，以及哑光与光亮轮圈。探索激光Logo和定制交货时间。",
+    "imageAlt": "在碳纤维轮圈上激光雕刻Logo",
     "breadcrumbHome": "首页",
-    "videoName": "碳纤维轮圈 Logo 激光镭射工艺实拍",
-    "videoDescription": "实拍展示激光设备在碳纤维轮圈表面制作 Logo 标识。视频展示标识工艺；圈刹刹车边激光处理的摩擦力收益与表层影响另行说明。"
+    "videoName": "在碳纤维自行车轮圈上激光雕刻Logo",
+    "videoDescription": "工厂镜头显示激光设备在碳自行车轮圈上雕刻Logo。这是标志雕刻；刹车边的激光处理具有单独的摩擦和碳表面权衡。"
   },
-  "intro": "我们目前主推 UD 涂装、免涂装表面和激光镭射标识。UD 涂装与免涂装是两种表面方案，可根据外观需求选择，并确认相应的标识工艺；其他外观也可定制，但需要更长的制作时间。",
+  "intro": "我们当前的重点是 UD 涂层、免涂装表面和激光雕刻Logo。在 UD 涂层和免涂装表面之间进行选择，然后确认您所选饰面的标志方法。其他外观可通过定制订单提供，并且需要额外的生产时间。",
   "primaryAppearance": {
-    "label": "目前主推",
+    "label": "当前焦点",
     "ud": {
-      "name": "UD 涂装",
-      "description": "通过 UD 涂装获得简洁外观，是我们目前主推的轮圈涂装方式。3K 碳布底材也可采用，底材与铺层结构以具体轮圈规格为准。"
+      "name": "UD 涂层",
+      "description": "我们的主要轮圈涂层选项使表面具有简单的外观。也可应用于3K碳布之上；请参阅底层材料和叠层的具体轮圈规格。"
     },
     "paintless": {
-      "name": "免涂装表面",
-      "description": "保留碳纤维本身的表面质感，省去额外的涂装工序，是我们目前主推的表面处理方式。"
+      "name": "表面免漆",
+      "description": "保留碳表面，无需额外的涂漆工艺。这是我们的主要表面处理。"
     },
     "laserLogo": {
-      "name": "激光镭射标识",
-      "description": "通过激光镭射制作 Logo 或文字，是我们目前主推的标识方式。标识镭射与刹车边的镭射处理用途不同。"
+      "name": "激光雕刻Logo",
+      "description": "我们添加Logo和字母的主要方法。Logo雕刻的用途与刹车边的激光处理不同。"
     }
   },
-  "customizationLeadTime": "其他纹理、涂装和光泽仍可定制，制作周期比主推方案更长。具体可行性与增加的时间，请在下单前根据轮圈型号和外观要求确认。",
+  "customizationLeadTime": "其他碳图案、涂漆饰面和光泽度仍可通过定制订单提供，生产时间比我们的主要选项更长。订购前请确认您的轮圈型号和设计的可用性和额外时间。",
   "images": {
-    "weavePatternsAlt": "碳纤维轮圈 UD 涂装与蝴蝶纹、大理石纹、3K、12K 纹理的外观对比",
-    "weavePatternsCaption": "外观参考 · UD 涂装为主推，其他外观需定制",
-    "surfaceFinishesAlt": "碳纤维轮圈哑光、缎面、亮光、免涂装与水晶效果对比",
-    "surfaceFinishesCaption": "表面效果参考 · 免涂装为主推，其他效果需确认定制交期"
+    "weavePatternsAlt": "UD 涂层与蝴蝶、大理石、3K 和 12K 碳轮圈图案的外观比较",
+    "weavePatternsCaption": "外观参考 · UD涂层是我们的主要选择；其他外观需要定制",
+    "surfaceFinishesAlt": "哑光、缎面、光亮、免漆和水晶碳轮圈饰面的比较",
+    "surfaceFinishesCaption": "表面参考 ·免漆是我们的主要选择；确认其他饰面的定制交货时间"
   },
   "sections": {
-    "primaryAppearance": "目前主推的外观方案",
-    "customAppearance": "其他外观定制：碳布纹理与表面效果",
-    "weavePatterns": "碳布纹理：3K、12K、斜纹与大理石纹",
-    "glossLevels": "哑光、缎面与亮光：如何选择光泽",
-    "brakeTracks": "刹车边耐温与表面处理",
-    "laserEngraving": "激光镭射标识"
+    "primaryAppearance": "我们的主要外观选项",
+    "customAppearance": "定制碳编织图案和表面处理",
+    "weavePatterns": "碳纤维编织图案：3K、12K、斜纹布和大理石纹",
+    "glossLevels": "哑光、缎面、光面碳纤维轮圈",
+    "brakeTracks": "刹车边耐热性和表面处理",
+    "laserEngraving": "激光雕刻Logo"
   },
-  "rimBrakeOnly": "（仅适用于圈刹）",
+  "rimBrakeOnly": "（仅轮圈刹车）",
   "weaves": {
     "butterfly": {
-      "name": "蝴蝶纹",
-      "description": "独特的自然纹理，视觉辨识度高。"
+      "name": "蝴蝶",
+      "description": "独特的有机图案，极具视觉冲击力。"
     },
     "marble": {
-      "name": "大理石纹",
-      "description": "类似石材的纹理，个性鲜明。"
+      "name": "大理石",
+      "description": "石材般的质感，大胆而独特。"
     },
     "threeK": {
       "name": "3K",
-      "description": "经典棋盘格纹理，视觉平衡。"
+      "description": "经典棋盘格，外观平衡。"
     },
     "threeKTwillVertical": {
-      "name": "3K 斜纹（纵向）",
-      "description": "斜向编织纹理，外观更具动感。"
+      "name": "3K斜纹（垂直）",
+      "description": "斜纹编织，外观动感十足。"
     },
     "threeKTwillHorizontal": {
-      "name": "3K 斜纹（横向）",
-      "description": "横向斜纹，风格更现代。"
+      "name": "3K斜纹（横向）",
+      "description": "具有现代美感的横向斜纹布。"
     },
     "twelveK": {
       "name": "12K",
-      "description": "粗纤维编织，纹理表现力强。"
+      "description": "粗织，视觉质感强烈。"
     },
     "twelveKTwillVertical": {
-      "name": "12K 斜纹（纵向）",
-      "description": "醒目的纵向斜纹布局。"
+      "name": "12K斜纹（垂直）",
+      "description": "垂直布局中大胆的对角编织。"
     },
     "twelveKTwillHorizontal": {
-      "name": "12K 斜纹（横向）",
-      "description": "横向斜纹，风格更有冲击力。"
+      "name": "12K斜纹（横）",
+      "description": "横向斜纹，风格激进。"
     }
   },
   "gloss": {
     "matte": {
       "name": "哑光",
-      "description": "低光泽的表面效果，具体处理方式与定制交期需确认。"
+      "description": "低光泽外观。确认表面处理和定制交货时间。"
     },
     "satin": {
       "name": "缎面",
-      "description": "柔和光泽，纹理平衡。"
+      "description": "光泽柔和，质地平衡。"
     },
     "glossy": {
-      "name": "亮光",
-      "description": "高亮表面，质感突出。"
+      "name": "光面",
+      "description": "高光泽、优质外观。"
     }
   },
   "brakeTracks": {
-    "resinTitle": "刹车边整体耐温 · 260°C",
-    "resinDescription": "我们采用经过优化的高温树脂，刹车边整体耐温参数为 260°C。",
-    "recommendedLabel": "优先推荐",
-    "standardTitle": "经过表面优化的常规刹车边",
-    "standardDescription": "我们更推荐本身已经优化表面的常规外观设定，作为刹车边的优先选择。具体表面形式以所选轮圈型号为准。",
-    "optionalLabel": "可选定制 · 需了解取舍",
-    "laserTitle": "镭射刹车边",
-    "laserBenefit": "刹车边可选择镭射等表面处理。镭射的好处是增加表面摩擦力。",
-    "laserTradeoff": "镭射也会对碳纤维表层造成一定影响。虽然相关方案经过测试，但这并不代表它是完美方案，选择前仍需了解这一取舍。"
+    "resinTitle": "刹车边耐热性：260°C",
+    "resinDescription": "我们使用优化的高温树脂系统。刹车边整体的耐热规格为260°C。",
+    "recommendedLabel": "推荐首选",
+    "standardTitle": "具有优化表面的标准刹车边",
+    "standardDescription": "我们建议将具有已优化表面的标准外观作为刹车边的首选。具体表面取决于所选轮圈型号。",
+    "optionalLabel": "可选定制 · 考虑权衡",
+    "laserTitle": "激光处理刹车轨道",
+    "laserBenefit": "刹车边可采用激光处理和其他表面处理。激光处理增加表面摩擦力。",
+    "laserTradeoff": "激光处理也会影响外碳纤维层。尽管这些配置已经过测试，但测试并不能使它们成为完美的解决方案。选择之前请考虑这种权衡。"
   },
   "laser": {
-    "body": "激光镭射是我们目前主推的 Logo 和文字标识方式。选择 UD 涂装或免涂装表面后，可按具体方案确认镭射标识的位置和效果。传统贴花、喷漆图案等也可定制，但需要更长的制作时间。",
+    "body": "激光雕刻是我们添加Logo和文字的主要方法。选择 UD 涂层或免涂装表面后，确认您的特定饰面的Logo位置和雕刻效果。传统贴花、彩绘图形和其他选项可通过定制订单提供，并需要额外的生产时间。",
     "bullets": {
-      "0": "通过激光在轮圈表面制作标识，无需额外粘贴贴花。",
-      "1": "标识内容、位置和效果，请在下单前确认。",
-      "2": "其他标识工艺仍可定制，增加的制作时间需单独确认。"
+      "0": "在轮圈表面创建Logo，无需应用单独的贴花。",
+      "1": "订购前请确认艺术品、位置和所需的外观。",
+      "2": "其他Logo方法仍可通过定制订单获得；另行确认追加生产时间。"
     },
-    "guideNote": "这里展示的是外观标识镭射工艺；刹车边镭射的摩擦力收益与表层影响，请参阅上方刹车边说明。",
-    "videoAlt": "轮圈 Logo 激光镭射工艺视频",
-    "watchVideo": "观看标识镭射工艺视频"
+    "guideNote": "该视频展示了Logo雕刻。有关激光处理刹车边的摩擦效益和碳表面权衡，请参阅上面的刹车边部分。",
+    "videoAlt": "碳纤维轮圈 Logo激光雕刻工艺视频",
+    "watchVideo": "观看Logo雕刻视频"
   },
   "selectionAdvice": {
-    "footer": "OEM、团队订单或品牌定制，可联系我们确认轮圈型号、标识文件、外观要求和交期。"
+    "footer": "对于 OEM、团队或品牌订单，请联系我们确认轮圈型号、Logo图稿、外观要求和交货时间。"
   },
   "relatedResources": {
-    "title": "相关指南与定制咨询",
+    "title": "相关指南和定制订单",
     "buyingGuide": {
-      "title": "轮组外观与标识指南",
-      "description": "进一步了解轮组外观和标识的选择。"
+      "title": "轮组外观及标志指南",
+      "description": "了解有关选择轮组外观和Logo的更多信息。"
     },
     "oemCustomization": {
-      "title": "OEM / ODM 定制服务",
-      "description": "了解团队订单与品牌定制的服务范围。"
+      "title": "OEM/ODM定制",
+      "description": "探索可用于团队和品牌订单的服务。"
     },
     "customizationContact": {
-      "title": "确认定制方案与交期",
-      "description": "联系我们确认轮圈型号、标识文件、外观要求与制作时间。"
+      "title": "确认您的设计和交货时间",
+      "description": "请联系我们确认轮圈型号、标志图案、表面处理和生产时间。"
     }
   },
   "closeVideo": "关闭视频"

@@ -69,7 +69,7 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 	if err := s.rejectRetiredProductSpecificationTemplateUse(source.ProductSpecificationTemplateID, nil); err != nil {
 		return nil, nil, err
 	}
-	if err := s.validateCarbonRimProductTypeAndSystemCategoryBinding(source.ProductType, source.ProductCategoryID); err != nil {
+	if err := s.validateAdminProductCategoryBinding(source.ProductType, source.ProductCategoryID, source.ProductCategoryID); err != nil {
 		return nil, nil, err
 	}
 	if source.ProductType == product.ProductTypeCarbonRim {
@@ -81,17 +81,11 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 		}
 	}
 	if source.ProductType == product.ProductTypeBicycleTire {
-		if err := s.validateBicycleTireProductTypeAndSystemCategoryBinding(source.ProductType, source.ProductCategoryID); err != nil {
-			return nil, nil, err
-		}
 		if err := product.ValidateBicycleTireSpecification(source.BicycleTireSpecification); err != nil {
 			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 		}
 	}
 	if source.ProductType == product.ProductTypeWheelset {
-		if err := s.validateWheelsetProductTypeAndSystemCategoryBinding(source.ProductType, source.ProductCategoryID); err != nil {
-			return nil, nil, err
-		}
 		if err := product.ValidateWheelsetSpecification(source.WheelsetSpecification); err != nil {
 			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 		}
@@ -102,9 +96,6 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 		}
 	}
 	if source.ProductType == product.ProductTypeHub {
-		if err := s.validateHubProductTypeAndSystemCategoryBinding(source.ProductType, source.ProductCategoryID); err != nil {
-			return nil, nil, err
-		}
 		if err := product.ValidateHubSpecification(source.HubSpecification); err != nil {
 			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 		}
@@ -118,10 +109,24 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 		if s.txManager == nil {
 			return nil, nil, ErrTransactionalOutboxNotConfigured
 		}
-		if err := s.validateSpokeProductTypeAndSystemCategoryBinding(source.ProductType, source.ProductCategoryID); err != nil {
-			return nil, nil, err
-		}
 		if err := product.ValidateSpokesProductSpecification(source.SpokeSpecification); err != nil {
+			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
+		}
+	}
+	if source.ProductType == product.ProductTypeSpokeNipple {
+		if s.txManager == nil {
+			return nil, nil, ErrTransactionalOutboxNotConfigured
+		}
+		if err := product.ValidateSpokeNippleProductSpecification(source.SpokeNippleSpecification); err != nil {
+			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
+		}
+	}
+
+	if source.ProductType == product.ProductTypeCarbonSpoke {
+		if s.txManager == nil {
+			return nil, nil, ErrTransactionalOutboxNotConfigured
+		}
+		if err := product.ValidateCarbonSpokeProductSpecification(source.CarbonSpokeSpecification); err != nil {
 			return nil, nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 		}
 	}
@@ -174,6 +179,8 @@ func (s *ProductService) CopyAdminProductTranslation(id uint, targetLocale strin
 		WheelsetSpecification:          source.WheelsetSpecification,
 		HubSpecification:               source.HubSpecification,
 		SpokeSpecification:             source.SpokeSpecification,
+		SpokeNippleSpecification:       source.SpokeNippleSpecification,
+		CarbonSpokeSpecification:       source.CarbonSpokeSpecification,
 		GenericProductSchema:           source.GenericProductSchema,
 		ProductSpecificationTemplateID: source.ProductSpecificationTemplateID,
 		ProductCategoryID:              source.ProductCategoryID,

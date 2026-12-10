@@ -32,7 +32,7 @@
 import { computed } from 'vue'
 import { useHead, useNuxtApp, useRoute } from '#imports'
 import StorefrontFaqLoadingAndFailurePlaceholder from '~/components/faq/StorefrontFaqLoadingAndFailurePlaceholder.vue'
-import { useStorefrontFaqAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontFaqAsyncDataWithLastSuccessfulResponse'
+import { useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse'
 import { innerTubeGuideCanonicalRoutePath } from '~/utils/seo/innerTubeGuidePublishedLocaleIndexingPolicy'
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
 import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
@@ -73,7 +73,7 @@ const faqParentWebPageId = computed(() => {
   return `${canonicalUrl.value}#${fragment}`
 })
 
-const { data: faqData, pending, error, refresh } = await useStorefrontFaqAsyncDataWithLastSuccessfulResponse(
+const { data: faqData, pending, error, refresh } = await useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse(
   () => `faq-slot-${locale.value}-${shouldLoadFaqSlot.value ? configuredFaqContentPageId.value || faqLookupRoutePath.value : 'disabled'}`,
   () => shouldLoadFaqSlot.value
     ? configuredFaqContentPageId.value

@@ -1,6 +1,7 @@
 <template>
   <div class="spoke-calculator">
     <SpokeStepNavigation
+      class="spoke-calculator__step-navigation"
       :current-step="currentStep"
       :show-previous="true"
       :show-next="false"
@@ -22,7 +23,7 @@
                 : t('resourcesSpokeCalculator.calculator.action.calculate') }}
             </span>
           </button>
-          <p v-if="error" class="tz-caption text-rose-400">{{ error }}</p>
+          <p v-if="error" class="spoke-calculator__error" role="alert">{{ error }}</p>
         </div>
       </template>
     </SpokeStepNavigation>
@@ -34,6 +35,10 @@
         <SpokeCalculatorResults
           :front-result="frontResult"
           :rear-result="rearResult"
+          :front-config="frontConfig"
+          :rear-config="rearConfig"
+          :topology-options="props.topologyOptions"
+          :topology-summaries="props.topologySummaries"
         />
       </section>
     </div>
@@ -44,7 +49,11 @@
 import SpokeCalculatorResults from '~/components/SpokeCalculatorResults.vue'
 import SpokeStepNavigation from '~/components/SpokeStepNavigation.vue'
 import { useSpokeCalculatorRun } from '~/composables/useSpokeCalculatorRun'
-import type { SpokeWheelBuildConfig } from '~/types/spokeCalculator'
+import type {
+  SpokeCalculatorSelectOption,
+  SpokeCalculatorTopologySummary,
+  SpokeWheelBuildConfig,
+} from '~/types/spokeCalculator'
 import { useI18n } from '#imports'
 
 const { t } = useI18n()
@@ -52,6 +61,8 @@ const { t } = useI18n()
 const props = defineProps<{
   frontConfig: SpokeWheelBuildConfig
   rearConfig: SpokeWheelBuildConfig
+  topologyOptions: SpokeCalculatorSelectOption[]
+  topologySummaries: SpokeCalculatorTopologySummary[]
   currentStep: number
 }>()
 
@@ -146,14 +157,33 @@ const {
   }
 
   .spoke-calculator__action {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
     gap: 0.35rem;
   }
 
   .spoke-calculator__calculate-button {
+    width: 100%;
+    min-width: 0;
     min-height: 2rem;
-    padding: 0.35rem 0.6rem;
+    height: auto;
+    padding: 0.7rem 0.8rem;
     font-size: 14px;
+    white-space: normal;
   }
+
+  .spoke-calculator__error {
+    text-align: center;
+  }
+}
+
+.spoke-calculator__error {
+  margin: 0;
+  color: #b91c1c;
+  font-size: 14px;
+  line-height: 1.45;
 }
 
 </style>

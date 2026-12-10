@@ -1,0 +1,66 @@
+{
+  "title": "Términos del servicio",
+  "pageIntro": "Lee estos términos junto con nuestra Política de reembolsos y cancelaciones y nuestra Política de garantía y servicio posventa antes de utilizar el sitio web o realizar una compra.",
+  "sections": {
+    "agreement": {
+      "title": "1. Aceptación de los términos",
+      "body": "Al acceder a este sitio web o utilizarlo, aceptas cumplir estos Términos del servicio y todas las leyes y normativas aplicables. Si no estás de acuerdo, no utilices este sitio."
+    },
+    "license": {
+      "title": "2. Licencia de uso",
+      "body": "Se permite consultar temporalmente los materiales de este sitio web para uso personal y no comercial. Esta licencia no permite modificar, copiar ni aplicar ingeniería inversa a dichos materiales.",
+      "restrictions": {
+        "0": "Utilizar los materiales con fines comerciales",
+        "1": "Eliminar avisos de derechos de autor o de propiedad",
+        "2": "Transferir los materiales a otra persona"
+      }
+    },
+    "products": {
+      "title": "3. Productos y precios",
+      "body": "Los productos están sujetos a disponibilidad y los precios pueden cambiar. Podemos corregir errores y rechazar o cancelar pedidos cuando los precios o las descripciones sean inexactos."
+    },
+    "orders": {
+      "title": "4. Pedidos y pago",
+      "body": "Los pedidos deben abonarse íntegramente antes de su tramitación. Aceptamos los principales medios de pago que se muestran al finalizar la compra. Todos los pedidos están sujetos a aceptación y disponibilidad. Los productos fabricados bajo pedido pueden comprarse aunque no haya unidades terminadas en stock, ya que la producción comienza tras confirmar el pago."
+    },
+    "shipping": {
+      "title": "5. Envío y entrega",
+      "body": "Los plazos de envío varían según el destino y el método. En los productos fabricados bajo pedido, el tiempo de producción se suma al plazo de envío y el pedido confirma la fecha estimada de entrega. Las estimaciones de entrega no son garantías. Los pedidos cuyo importe total sea igual o superior a 750 USD requieren una firma en persona en el momento de la entrega. El riesgo de pérdida se transfiere cuando el paquete se entrega al transportista."
+    },
+    "returns": {
+      "title": "6. Devoluciones y reembolsos",
+      "prefix": "Las devoluciones, cancelaciones, reembolsos, entregas dañadas o perdidas y los cambios se rigen por la ",
+      "link": "Política de reembolsos y cancelaciones",
+      "suffix": ". También pueden aplicarse condiciones específicas del producto que se indiquen en su página o durante el pago. Lee la política antes de realizar el pedido, ya que establece los requisitos, plazos, cargos, responsabilidad de los gastos de envío y tiempos de reembolso."
+    },
+    "warranty": {
+      "title": "7. Garantía",
+      "prefix": "La cobertura de garantía de los productos que cumplan los requisitos se describe en la ",
+      "link": "Política de garantía y servicio posventa",
+      "suffix": ". La cobertura depende del producto y excluye el uso indebido, las modificaciones no autorizadas, los accidentes y el desgaste normal, salvo que la política aplicable indique lo contrario."
+    },
+    "liability": {
+      "title": "8. Limitación de responsabilidad",
+      "body": "En la máxima medida permitida por la ley aplicable, no nos hacemos responsables de los daños indirectos o consecuentes derivados del uso del sitio o de los productos. Nada de estos términos limita derechos o recursos que legalmente no puedan excluirse. Cuando la ley permita limitar la responsabilidad, nuestra responsabilidad total se limita al importe pagado por el producto en cuestión."
+    },
+    "intellectualProperty": {
+      "title": "9. Propiedad intelectual",
+      "body": "El contenido del sitio es propiedad nuestra o de nuestros proveedores y está protegido por las leyes de derechos de autor y marcas."
+    },
+    "governingLaw": {
+      "title": "10. Legislación aplicable",
+      "body": "Estos términos se rigen por las leyes aplicables, sin tener en cuenta los principios sobre conflicto de leyes. Las controversias se resolverán ante los tribunales competentes."
+    },
+    "changes": {
+      "title": "11. Cambios en los términos",
+      "body": "Podemos modificar estos términos en cualquier momento. Si sigues utilizando el sitio después de los cambios, se entenderá que aceptas los términos modificados."
+    },
+    "contact": {
+      "title": "12. Contacto",
+      "prefix": "Si tienes preguntas sobre estos términos, ponte en contacto con nuestro equipo de atención a través de la ",
+      "link": "página de contacto",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Última actualización: 4 de septiembre de 2026"
+}

@@ -59,7 +59,7 @@ const { fetchFeaturedShopProducts } = useShopProducts()
 const WHEELSET_PRODUCT_CATEGORY_SLUG = 'wheelset'
 const HOME_FEATURED_WHEELSETS_PAGE_SIZE = 12
 
-const wheelsetShopPath = localePath('/shop/wheelset')
+const wheelsetShopPath = localePath('/shop/flagship-products/carbon-wheelset')
 
 const {
   data: featuredProductsData,

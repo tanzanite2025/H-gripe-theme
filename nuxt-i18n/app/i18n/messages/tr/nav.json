@@ -2,5 +2,14 @@
   "home": "Ana Sayfa",
   "shop": "Mağaza",
   "about": "Hakkımızda",
-  "contact": "İletişim"
+  "contact": "İletişim",
+  "guideTabs": {
+    "tireFrameClearance": "Lastik ile kadro arasındaki boşluk",
+    "schwalbeCircumference": "Schwalbe lastik çevresi",
+    "tubeless": "İç lastiksiz lastikler ve montaj",
+    "overview": "Satın almaya genel bakış",
+    "safetyInstructions": "Güvenlik talimatları",
+    "sampleAssembly": "Tekerlek toplama ve özel montaj",
+    "appearanceLogo": "Görünüm ve logolar"
+  }
 }

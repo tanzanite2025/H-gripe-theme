@@ -1,0 +1,45 @@
+{
+  "title": "Garantie prüfen",
+  "subtitle": "Prüfen Sie den Garantiestatus Ihres Produkts",
+  "loginRequired": "Bitte melden Sie sich an, um die Produktgarantie zu prüfen.",
+  "loginButton": "Anmelden",
+  "inputLabel": "Geben Sie Ihre Bestellnummer ein:",
+  "inputPlaceholder": "Zum Beispiel: TZ202608230001",
+  "checkButton": "Prüfen",
+  "helpText": "Nach dem Versand können Sie mit Ihrer Bestellnummer die versendeten Artikel und die verbleibende Garantiezeit prüfen.",
+  "months": "Monate",
+  "days": "Tage",
+  "result": {
+    "valid": "Garantie gültig",
+    "expired": "Garantie abgelaufen",
+    "notFound": "Keine Versanddaten gefunden"
+  },
+  "fields": {
+    "orderNumber": "Bestellnummer",
+    "productType": "Produkttyp",
+    "productName": "Produktname",
+    "shipDate": "Versanddatum",
+    "warrantyPeriod": "Garantiezeitraum",
+    "warrantyUntil": "Garantie gültig bis",
+    "remaining": "Verbleibende Zeit",
+    "expiredAgo": "Seit {days} Tagen abgelaufen"
+  },
+  "records": {
+    "title": "Serviceverlauf",
+    "noRecords": "Keine Serviceeinträge"
+  },
+  "actions": {
+    "checkAnother": "Weitere Bestellung prüfen",
+    "contactSupport": "Kundenservice kontaktieren"
+  },
+  "errors": {
+    "notFoundMessage": "Für die Bestellnummer {code} wurde kein Versanddatensatz gefunden.",
+    "checkTips": {
+      "0": "Prüfen Sie, ob Sie die Bestellnummer genau wie auf Ihrer Bestellung angegeben eingegeben haben.",
+      "1": "Wenden Sie sich an den Kundenservice, falls die versendete Bestellung weiterhin nicht gefunden wird."
+    },
+    "errorContact": "Wenn Sie einen Fehler vermuten, kontaktieren Sie uns bitte."
+  },
+  "cardDesc": "Geben Sie Ihre Bestellnummer ein, um versendete Artikel, Garantiezeit und Serviceverlauf zu prüfen.",
+  "checkNow": "Jetzt prüfen"
+}

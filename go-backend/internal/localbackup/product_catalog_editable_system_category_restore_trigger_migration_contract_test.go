@@ -7,21 +7,28 @@ import (
 	"testing"
 )
 
-func TestEditableSystemCategoryRestoreTriggerBodiesMatchMigration466(t *testing.T) {
+func TestEditableSystemCategoryRestoreTriggerBodiesMatchActiveMigrations(t *testing.T) {
 	migrationPath := filepath.Join("..", "..", "migrations", "466_allow_system_product_category_parent_edits.up.sql")
 	migrationBytes, err := os.ReadFile(migrationPath)
 	if err != nil {
 		t.Fatalf("read migration 466: %v", err)
 	}
 	migrationSQL := strings.ReplaceAll(string(migrationBytes), "\r\n", "\n")
+	carbonSpokeMigrationPath := filepath.Join("..", "..", "migrations", "478_add_dedicated_carbon_spoke_product_schema_and_system_category_binding.up.sql")
+	carbonSpokeMigrationBytes, err := os.ReadFile(carbonSpokeMigrationPath)
+	if err != nil {
+		t.Fatalf("read migration 478: %v", err)
+	}
+	activeMigrationSQL := migrationSQL + "\n" + strings.ReplaceAll(string(carbonSpokeMigrationBytes), "\r\n", "\n")
 	for functionName, expectedBody := range map[string]string{
-		"serialize_product_category_hierarchy_writes":                productCatalogSystemCategoryHierarchyWriteSerializationFunctionBody,
-		"protect_system_product_category_identity_and_enabled_state": productCatalogSystemCategoryIdentityProtectionFunctionBody,
-		"validate_system_product_category_paths":                     productCatalogSystemCategoryPathValidationFunctionBody,
+		"serialize_product_category_hierarchy_writes":                   productCatalogSystemCategoryHierarchyWriteSerializationFunctionBody,
+		"protect_system_product_category_identity_and_enabled_state":    productCatalogSystemCategoryIdentityProtectionFunctionBody,
+		"validate_system_product_category_paths":                        productCatalogSystemCategoryPathValidationFunctionBody,
+		"require_carbon_spoke_product_type_and_system_category_binding": productCatalogCarbonSpokeProductTypeAndCategoryBindingFunctionBody,
 	} {
-		actualBody := extractSystemCategoryTriggerFunctionBodyFromMigrationSQL(t, migrationSQL, functionName)
+		actualBody := extractLatestSystemCategoryTriggerFunctionBodyFromMigrationSQL(t, activeMigrationSQL, functionName)
 		if actualBody != expectedBody {
-			t.Errorf("restore contract body for %s differs from migration 466", functionName)
+			t.Errorf("restore contract body for %s differs from its latest migration definition", functionName)
 		}
 	}
 
@@ -39,9 +46,12 @@ func TestEditableSystemCategoryRestoreTriggerBodiesMatchMigration466(t *testing.
 	}
 }
 
-func extractSystemCategoryTriggerFunctionBodyFromMigrationSQL(t *testing.T, migrationSQL, functionName string) string {
+func extractLatestSystemCategoryTriggerFunctionBodyFromMigrationSQL(t *testing.T, migrationSQL, functionName string) string {
 	t.Helper()
-	functionStart := strings.Index(migrationSQL, "CREATE FUNCTION "+functionName+"()")
+	functionStart := max(
+		strings.LastIndex(migrationSQL, "CREATE FUNCTION "+functionName+"()"),
+		strings.LastIndex(migrationSQL, "CREATE OR REPLACE FUNCTION "+functionName+"()"),
+	)
 	if functionStart < 0 {
 		t.Fatalf("migration does not define trigger function %s", functionName)
 	}

@@ -68,6 +68,13 @@
       </div>
     </section>
 
+    <div class="my-8 flex justify-center">
+      <StorefrontPageShareToolbar
+        :title="t('companyOurStory.title')"
+        :description="t('companyOurStory.intro')"
+      />
+    </div>
+
     <div class="ourstory-feedback mt-4 mb-6 w-full max-w-none px-0">
       <UserFeedbackThread
         threadKey="company-ourstory"
@@ -80,6 +87,7 @@
 <script setup lang="ts">
 import { computed, watch } from 'vue'
 import { useHead, definePageMeta, useI18n, useLocalePath } from '#imports'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
@@ -108,6 +116,7 @@ const factoryTabTo = computed(() => {
 
 definePageMeta({
   layout: 'products',
+  pageShareToolbarInContent: true,
   footerLabelKey: 'company.nav.ourStory',
   footerLabelFallback: 'Our Story',
 })

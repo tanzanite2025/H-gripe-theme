@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Markalar için OEM/ODM üretimi"
+    },
+    "dealerBuilder": {
+      "title": "Bisiklet mağazaları ve tekerlek toplayıcıları için toptan satış"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Yarış takımları ve marka elçileri"
+    },
+    "inquiryForm": {
+      "eyebrow": "Küresel ortaklıklar",
+      "title": "Bize projenizden bahsedin",
+      "description": "İletişim bilgilerinizi ve ortaklık ihtiyaçlarınızı paylaşın. Sorunuzu müşteri hizmetleri sohbetine ekleyeceğiz ve destek ekibine e-posta yoluyla bilgi vereceğiz.",
+      "partnershipType": "Ortaklık kanalı",
+      "businessType": "ben bir",
+      "organization": "Şirket veya kuruluş",
+      "name": "Kişi adı",
+      "email": "E-posta adresi",
+      "whatsapp": "WhatsApp numarası (isteğe bağlı)",
+      "wechat": "WeChat kimliği veya telefon (isteğe bağlı)",
+      "message": "Proje ayrıntıları ve gereksinimleri",
+      "deliveryNote": "Sorunuz müşteri hizmetleri görüşmesine kaydedilecek ve aktif destek ekibine e-posta ile gönderilecektir.",
+      "cancel": "İptal",
+      "submit": "Soruşturma gönder",
+      "sending": "Gönderiliyor...",
+      "submitFailed": "Sorgunuzu gönderemedik. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
+      "emailDeliveryFailed": "Sorunuz müşteri hizmetleri sohbetine kaydedildi ancak destek e-posta bildirimi gönderilemedi. Destek ekibiyle devam etmek için sohbeti açın.",
+      "openChat": "Müşteri hizmetleri sohbetini aç",
+      "businessTypes": {
+        "brand": "Bisiklet markası",
+        "bikeShop": "Bisiklet mağazası veya satıcısı",
+        "wheelBuilder": "Bağımsız tekerlek üreticisi",
+        "team": "Takım veya bisiklet kulübü",
+        "rider": "Bireysel binici",
+        "other": "Diğer"
+      }
+    }
+  }
+}

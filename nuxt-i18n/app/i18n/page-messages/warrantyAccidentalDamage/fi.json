@@ -1,0 +1,37 @@
+{
+  "title": "Tapaturmaiset vahingot",
+  "sections": {
+    "scope": {
+      "title": "Soveltamisala",
+      "body": "Tämä käytäntö kattaa onnettomuudet ja väärinkäytöstä johtuvat vahingot, kuten hypyt, kaatumiset, törmäykset tai kiveniskut."
+    },
+    "productGroup": {
+      "title": "Tuoteryhmä",
+      "body": "Käytäntö koskee kaikkia ehtojen mukaisia kiekkoja ja vanteita. Voit tarkistaa kiekkosarjan sivustomme tuotesuodattimella."
+    },
+    "coverage": {
+      "title": "Korvaus",
+      "items": {
+        "0": "Tapaturman jälkeistä vaihtoa voi hakea kolmen vuoden kuluessa ostopäivästä.",
+        "1": "Vaihtotuotteet tarjotaan 10 %:n alennuksella."
+      }
+    },
+    "conditions": {
+      "title": "Ehdot",
+      "items": {
+        "0": "Tapaturman jälkeistä vaihtoa koskeva vakiokäytäntö ei ole siirrettävissä, ja se koskee vain alkuperäistä ostajaa.",
+        "1": "Vaihtotuotteen ongelmista on ilmoitettava 7 päivän kuluessa vastaanottamisesta. Muussa tapauksessa tapaus katsotaan käsitellyksi.",
+        "2": "Asiakas vastaa toimituskuluista, tulleista, veroista ja niihin liittyvistä kustannuksista."
+      },
+      "note": "Takuu lasketaan alkuperäisestä ostopäivästä. Vanteen vaihto ei aloita takuuaikaa uudelleen."
+    },
+    "claimProcess": {
+      "title": "Hakemuksen käsittely",
+      "items": {
+        "0": "Hakemuksen jättämisen jälkeen asiakaspalvelumme ottaa yhteyttä 24 tunnin kuluessa tarkistaakseen tiedot.",
+        "1": "Useimmissa tapauksissa vaurioitunutta varustetta ei tarvitse palauttaa, jotta saat korvaavan tuotteen."
+      },
+      "submitClaim": "Tee hakemus"
+    }
+  }
+}

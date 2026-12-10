@@ -2,28 +2,18 @@
   <div class="space-y-4">
     <AdminPageHeader
       title="首页主力产品"
-      description="管理首页本店精选展示，支持按语言配置、排序、跳转和上下架"
+      description="选择商品后自动带入商品名称、短描述和主图 ALT。可在此单独修改，修改内容仅用于首页本店精选，不会改动商品资料。"
     >
       <template #actions>
         <Button
           variant="outline"
           size="sm"
-          :disabled="loading || saving"
+          :disabled="loading || savingIndex !== null"
           @click="loadItems"
         >
           <LoaderCircle v-if="loading" class="size-3.5 animate-spin" />
           <RefreshCw v-else class="size-3.5" />
           刷新
-        </Button>
-        <Button
-          v-if="canEdit"
-          size="sm"
-          :disabled="saving || loading"
-          @click="save"
-        >
-          <LoaderCircle v-if="saving" class="size-3.5 animate-spin" />
-          <Save v-else class="size-3.5" />
-          {{ saving ? '保存中' : '保存主力产品' }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -32,8 +22,8 @@
       <AdminStorefrontLanguageDisplayCard
         :model-value="locale"
         :language-options="languageOptions"
-        :disabled="loading || saving"
-        :loading="loading || saving"
+        :disabled="loading || savingIndex !== null"
+        :loading="loading || savingIndex !== null"
         aria-label="首页主力产品内容语言"
         @update:model-value="locale = $event"
       />
@@ -41,10 +31,10 @@
         <CardContent class="flex h-full items-center">
           <div class="rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/5 px-3 py-2.5">
             <p class="text-[14px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-              前台发布逻辑
+              前台展示
             </p>
             <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">
-              未配置或全部关闭时，前台会保留模块框架并显示未配置提示；配置保存后只展示发布状态打开的卡片。
+              每个入口分别保存并发布，配置完成一张即可先展示，不需要等待其他入口。
             </p>
           </div>
         </CardContent>
@@ -55,16 +45,10 @@
       <CardHeader class="border-b">
         <CardTitle>6 个本店精选位</CardTitle>
         <CardDescription>
-          图片沿用 visual-showcase 专用上传目录，必须使用 16:9 横图；链接可指向商品详情、全部商品页或外部地址。
+          每个入口从所选商品读取主图，在 1:1 卡片中完整显示，并通过分类和产品选择生成前台链接。
         </CardDescription>
       </CardHeader>
       <CardContent class="space-y-2.5 p-2.5 sm:p-3">
-        <div class="rounded-xl border border-dashed border-border bg-muted/30 px-2.5 py-1.5">
-          <p class="text-[14px] font-black uppercase tracking-wider text-muted-foreground/70">
-            统一上传规范
-          </p>
-          <UploadSpecHint code="visual_showcase_home_categories" compact />
-        </div>
         <div v-if="loading" class="flex min-h-64 items-center justify-center text-[14px] font-bold text-muted-foreground">
           正在加载首页主力产品配置
         </div>
@@ -74,10 +58,11 @@
             :key="item.client_id"
             :item="item"
             :index="index"
-            :can-edit="canEdit"
-            :uploading="uploadingIndex === index"
+            :can-edit="canEdit && savingIndex === null"
+            :saving="savingIndex === index"
+            :product-locale="locale"
             @update:item="updateItem(index, $event)"
-            @upload-image="uploadImage"
+            @save-and-publish="saveAndPublishItem"
           />
         </div>
       </CardContent>
@@ -88,17 +73,15 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
-import { LoaderCircle, RefreshCw, Save } from '@lucide/vue'
+import { LoaderCircle, RefreshCw } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStorefrontLanguageDisplayCard from '@/components/admin/AdminStorefrontLanguageDisplayCard.vue'
-import UploadSpecHint from '@/components/admin/UploadSpecHint.vue'
 import HomeMainProductCategoryEditorRow from '@/components/admin/visual-showcase/HomeMainProductCategoryEditorRow.vue'
 import {
-  applyVisualShowcaseUploadToFormState,
   createVisualShowcaseHomeMainProductCategoryAdministrationItemFormState,
   visualShowcaseHomeMainProductCategoriesAdministrationRowsFromApiItems,
   visualShowcaseHomeMainProductCategoriesAdministrationSavePayloadFromFormRow,
-  visualShowcaseHomeMainProductCategoriesAdministrationValidationMessage,
+  visualShowcaseHomeMainProductCategoryAdministrationItemValidationMessage,
 } from '@/modules/visual-showcase/visualShowcaseFormState'
 import {
   HOME_MAIN_PRODUCT_CATEGORIES_REQUIRED_ITEM_COUNT,
@@ -106,7 +89,6 @@ import {
 } from '@/modules/visual-showcase/visualShowcaseTypes'
 import type {
   VisualShowcaseAdministrationItemFormState,
-  VisualShowcaseAdministrationUploadRequest,
 } from '@/modules/visual-showcase/visualShowcaseTypes'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -124,8 +106,7 @@ const items = ref<VisualShowcaseAdministrationItemFormState[]>(
   ),
 )
 const loading = ref(false)
-const saving = ref(false)
-const uploadingIndex = ref<number | null>(null)
+const savingIndex = ref<number | null>(null)
 
 const canEdit = computed(() => authStore.hasPermission('content:edit'))
 
@@ -134,6 +115,7 @@ const updateItem = (index: number, item: VisualShowcaseAdministrationItemFormSta
 }
 
 const loadItems = async (): Promise<void> => {
+  if (savingIndex.value !== null) return
   loading.value = true
   try {
     const response = await visualShowcaseApi.getItems(HOME_MAIN_PRODUCT_CATEGORIES_SHOWCASE_KEY, locale.value)
@@ -147,51 +129,42 @@ const loadItems = async (): Promise<void> => {
   }
 }
 
-const uploadImage = async ({ index, file }: VisualShowcaseAdministrationUploadRequest): Promise<void> => {
-  if (!canEdit.value || uploadingIndex.value !== null) return
+const saveAndPublishItem = async ({
+  index,
+  item,
+}: {
+  index: number
+  item: VisualShowcaseAdministrationItemFormState
+}): Promise<void> => {
+  if (!canEdit.value || savingIndex.value !== null) return
 
-  uploadingIndex.value = index
-  try {
-    const upload = await visualShowcaseApi.uploadImage(HOME_MAIN_PRODUCT_CATEGORIES_SHOWCASE_KEY, locale.value, file)
-    const current = items.value[index]
-    if (current) updateItem(index, applyVisualShowcaseUploadToFormState(current, upload))
-    toast.success(`第 ${index + 1} 个入口图片已上传，保存后生效`)
-  } catch (error) {
-    console.error('Failed to upload home main product category image:', error)
-    toast.error('图片上传失败，请确认图片为 16:9 比例')
-  } finally {
-    uploadingIndex.value = null
-  }
-}
-
-const save = async (): Promise<void> => {
-  if (!canEdit.value) return
-
-  const validationMessage = visualShowcaseHomeMainProductCategoriesAdministrationValidationMessage(items.value)
+  const validationMessage = visualShowcaseHomeMainProductCategoryAdministrationItemValidationMessage(item, index)
   if (validationMessage) {
     toast.error(validationMessage)
     return
   }
 
-  saving.value = true
+  savingIndex.value = index
   try {
-    const response = await visualShowcaseApi.replaceItems(
+    const response = await visualShowcaseApi.saveSingleVisualShowcaseItem(
       HOME_MAIN_PRODUCT_CATEGORIES_SHOWCASE_KEY,
       locale.value,
-      items.value.map((item, index) => visualShowcaseHomeMainProductCategoriesAdministrationSavePayloadFromFormRow(item, index)),
+      index + 1,
+      visualShowcaseHomeMainProductCategoriesAdministrationSavePayloadFromFormRow(item, index),
     )
-    items.value = visualShowcaseHomeMainProductCategoriesAdministrationRowsFromApiItems(response.items)
-    toast.success('首页主力产品已保存')
+    const savedItem = visualShowcaseHomeMainProductCategoriesAdministrationRowsFromApiItems(response.items)[index]
+    if (savedItem) updateItem(index, savedItem)
+    toast.success(`第 ${index + 1} 个入口已保存并发布`)
   } catch (error) {
-    console.error('Failed to save home main product categories:', error)
-    toast.error('首页主力产品保存失败')
+    console.error(`Failed to save and publish home main product item ${index + 1}:`, error)
+    toast.error(`第 ${index + 1} 个入口保存发布失败`)
   } finally {
-    saving.value = false
+    savingIndex.value = null
   }
 }
 
 watch(locale, () => {
-  if (!loading.value && !saving.value) void loadItems()
+  if (!loading.value && savingIndex.value === null) void loadItems()
 })
 
 onMounted(() => {

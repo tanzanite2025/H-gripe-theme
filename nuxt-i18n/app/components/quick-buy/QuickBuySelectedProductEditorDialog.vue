@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import type { QuickBuySelectedProduct } from '~/utils/quickBuy/selection'
 
 const props = defineProps<{
@@ -22,6 +23,8 @@ const emit = defineEmits<{
 }>()
 
 const draftQuantity = ref(1)
+
+useVisibleOverlayBackRegistration('quickbuy-selected-product-editor', () => Boolean(props.product), () => emit('close'))
 
 const normalizeQuantity = (value: unknown) => {
   const parsed = Math.floor(Number(value))

@@ -4,7 +4,6 @@ export type UploadSpecCode =
   | 'product_variant_swatch'
   | 'media_library_image'
   | 'faq_answer_image'
-  | 'visual_showcase_home_categories'
   | 'visual_showcase_home_hero'
   | 'visual_showcase_editorial'
   | 'site_logo'
@@ -118,21 +117,6 @@ export const UPLOAD_SPECS: Record<UploadSpecCode, UploadSpec> = {
     recommendedWidth: 800,
     recommendedHeight: 800,
     qualityNote: '必须是 800×800 px WebP，每条 FAQ 最多一张。',
-  },
-  visual_showcase_home_categories: {
-    code: 'visual_showcase_home_categories',
-    kind: 'image',
-    label: '首页视觉展示图片',
-    description: '首页产品分类视觉展示',
-    acceptedExtensions: imageExtensions,
-    acceptedContentTypes: imageTypes,
-    ...productLimits,
-    recommendedWidth: 1920,
-    recommendedHeight: 1080,
-    aspectRatioWidth: 16,
-    aspectRatioHeight: 9,
-    aspectRatioLabel: '16:9',
-    qualityNote: '必须保持 16:9，建议 1920×1080 px。',
   },
   visual_showcase_home_hero: {
     code: 'visual_showcase_home_hero',

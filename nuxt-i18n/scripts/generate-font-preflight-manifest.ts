@@ -2,6 +2,11 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { create, type Font } from 'fontkitten'
+import { locales } from '../app/i18n/locales.manifest.ts'
+import {
+  storefrontAdditionalFontPreloadLinkForLocale,
+  storefrontFirstViewportCjkFontPreloadLinksForLocale,
+} from '../app/utils/storefrontFonts.ts'
 import {
   collectStorefrontLocaleSources,
   fontStackForStorefrontLocale,
@@ -261,6 +266,7 @@ const main = (): void => {
 
   const fontFaceByFamily = new Map(fontFaces.map(fontFace => [fontFace.fontFamily, fontFace]))
   const fontFaceByFilename = new Map(fontFaces.map(fontFace => [path.basename(fontFace.sourcePath), fontFace]))
+  const storefrontFontSourcePaths = new Set(storefrontFontFaces.map(face => face.sourcePath))
   for (const expectedFontFace of expectedFontFaces) {
     const face = fontFaceByFilename.get(expectedFontFace.filename)
     if (!face) {
@@ -356,6 +362,25 @@ const main = (): void => {
 
   if (!hasLatinPreloadPriorityPlugin) {
     splitViolations.push('Nitro must prioritize the Maple UI Latin preload at the start of SSR <head> output.')
+  }
+
+  const configuredPreloadFontPaths = new Set(locales.flatMap(({ code }) => {
+    const additionalFont = storefrontAdditionalFontPreloadLinkForLocale(code)
+    return [
+      ...(additionalFont ? [additionalFont.href] : []),
+      ...storefrontFirstViewportCjkFontPreloadLinksForLocale(code).map(link => link.href),
+    ]
+  }))
+  for (const fontPath of configuredPreloadFontPaths) {
+    if (!storefrontFontSourcePaths.has(fontPath)) {
+      splitViolations.push(`Font preload path ${fontPath} does not match a current @font-face source in app/assets/css/tailwind.css.`)
+      continue
+    }
+
+    const localFontPath = path.join(projectDir, 'public', fontPath.replace(/^\//, ''))
+    if (!fs.existsSync(localFontPath)) {
+      splitViolations.push(`Font preload path ${fontPath} does not exist in public/fonts.`)
+    }
   }
 
   layoutViolations.push(...verifyStorefrontFontCharacterShardCoverageAndOriginalGlyphParity())

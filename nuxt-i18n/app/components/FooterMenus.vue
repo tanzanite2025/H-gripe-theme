@@ -19,19 +19,9 @@
               :to="localePath(section.titleLinkTo)"
               @click.stop
             >
-              <Icon
-                :name="footerMenuSectionIconNames[section.id] || 'lucide:folder'"
-                class="footer-menus__section-icon"
-                aria-hidden="true"
-              />
               <span>{{ $t(section.titleKey, section.fallback || section.id) }}</span>
             </NuxtLink>
             <span v-else class="footer-menus__title-text">
-              <Icon
-                :name="footerMenuSectionIconNames[section.id] || 'lucide:folder'"
-                class="footer-menus__section-icon"
-                aria-hidden="true"
-              />
               <span>{{ $t(section.titleKey, section.fallback || section.id) }}</span>
             </span>
             <button
@@ -83,19 +73,9 @@
             :to="localePath(section.titleLinkTo)"
             @click.stop
           >
-            <Icon
-              :name="footerMenuSectionIconNames[section.id] || 'lucide:folder'"
-              class="footer-menus__section-icon"
-              aria-hidden="true"
-            />
             <span>{{ $t(section.titleKey, section.fallback || section.id) }}</span>
           </NuxtLink>
           <span v-else class="footer-menus__title-text">
-            <Icon
-              :name="footerMenuSectionIconNames[section.id] || 'lucide:folder'"
-              class="footer-menus__section-icon"
-              aria-hidden="true"
-            />
             <span>{{ $t(section.titleKey, section.fallback || section.id) }}</span>
           </span>
           <button
@@ -139,18 +119,6 @@ import { createFooterMenusFromRoutes } from '~/utils/footerMenus'
 const props = defineProps<{
   menus?: FooterSection[]
 }>()
-
-const footerMenuSectionIconNames: Readonly<Record<string, string>> = {
-  shop: 'lucide:shopping-bag',
-  resources: 'lucide:library',
-  support: 'lucide:life-buoy',
-  company: 'lucide:building-2',
-  tools: 'lucide:wrench',
-  policies: 'lucide:shield-check',
-  technology: 'lucide:cpu',
-  guides: 'lucide:book-open',
-  siteOverview: 'lucide:globe',
-}
 
 const router = useRouter()
 const localePath = useLocalePath()
@@ -261,7 +229,7 @@ const getFooterMenuNavigationItemKey = (
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--tz-border-subtle);
   font-size: 0.95rem;
-  font-weight: 800;
+  font-weight: 900;
   line-height: 1.4;
   letter-spacing: 0.025em;
   text-transform: uppercase;
@@ -279,13 +247,9 @@ const getFooterMenuNavigationItemKey = (
 .footer-menus__title-link {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
   min-width: 0;
   max-width: 100%;
-  padding: 0.3rem 0.75rem 0.3rem 0.375rem;
-  border-radius: 999px;
-  background: var(--tz-site-accent-soft-surface);
-  box-shadow: inset 0 0 0 1px var(--tz-site-accent-selected-surface);
+  color: var(--tz-text-accent, #059669);
 }
 
 .footer-menus__title-text > span,
@@ -293,29 +257,13 @@ const getFooterMenuNavigationItemKey = (
   overflow-wrap: anywhere;
 }
 
-.footer-menus__section-icon {
-  box-sizing: content-box;
-  flex: 0 0 auto;
-  width: 1.125rem;
-  height: 1.125rem;
-  padding: 0.375rem;
-  border-radius: 50%;
-  color: var(--tz-text-accent);
-  background: var(--tz-site-accent-selected-surface);
-}
-
 .footer-menus__title-link {
-  color: inherit;
   text-decoration: none;
 }
 
 .footer-menus__title-link:hover,
 .footer-menus__title-link:focus-visible {
   color: var(--tz-text-accent, #059669);
-}
-
-.footer-menus__title-link:hover {
-  background: var(--tz-site-accent-selected-surface);
 }
 
 .footer-menus__title-link:focus-visible,

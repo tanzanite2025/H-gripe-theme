@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Vi använder cookies för att ge dig en bättre upplevelse.",
+    "learnMore": "Läs mer",
+    "customize": "Anpassa",
+    "accept": "Acceptera"
+  },
+  "modal": {
+    "title": "Dina cookieinställningar",
+    "closeAriaLabel": "Stäng cookieinställningarna",
+    "descriptionBeforePolicy": "Vi använder cookies för att förbättra din upplevelse på webbplatsen. Du kan välja vilka typer av cookies du vill tillåta och ändra inställningarna när som helst. Om du inaktiverar cookies kan det påverka din upplevelse. Läs mer i vår ",
+    "policyLink": "cookiepolicy",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Nödvändiga cookies",
+      "description": "Cookies som krävs för webbplatsens grundläggande funktioner."
+    },
+    "performance": {
+      "title": "Prestandacookies",
+      "description": "Cookies som används för att förstå hur webbplatsen används."
+    },
+    "preference": {
+      "title": "Funktionella cookies",
+      "description": "Cookies som används för att förbättra webbplatsens funktioner."
+    },
+    "advertising": {
+      "title": "Reklamcookies",
+      "description": "Cookies som används för att visa annonser som är mer relevanta för dina intressen."
+    }
+  },
+  "actions": {
+    "savePreferences": "Spara inställningar",
+    "rejectAll": "Avvisa alla",
+    "acceptAll": "Acceptera alla"
+  }
+}

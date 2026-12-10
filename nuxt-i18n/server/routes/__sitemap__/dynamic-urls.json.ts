@@ -74,9 +74,10 @@ const localeCodeByKey = new Map<string, string>()
 for (const locale of locales) {
   const code = String(locale.code || '').trim().toLowerCase()
   if (!code) continue
-  localeCodeByKey.set(localeKey(code), code)
-  localeCodeByKey.set(localeKey(locale.iso), code)
-  localeCodeByKey.set(localeKey(locale.language), code)
+  for (const alias of [code, locale.iso, locale.language]) {
+    const aliasKey = localeKey(alias)
+    if (aliasKey) localeCodeByKey.set(aliasKey, code)
+  }
 }
 
 const normalizeLocale = (value: unknown, fallback = '') => {

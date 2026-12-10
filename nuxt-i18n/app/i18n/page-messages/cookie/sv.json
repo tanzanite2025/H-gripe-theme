@@ -1,0 +1,53 @@
+{
+  "title": "Cookiepolicy",
+  "pageIntro": "På den här sidan förklarar vi hur vi använder cookies och liknande teknik för att förbättra din surfupplevelse.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Vad är cookies?",
+      "body": "Cookies är små textfiler som sparas på din enhet när du besöker en webbplats. De hjälper webbplatsen att komma ihåg dina inställningar och förbättra din surfupplevelse."
+    },
+    "types": {
+      "title": "Typer av cookies vi använder",
+      "essential": {
+        "title": "Nödvändiga cookies",
+        "body": "Dessa cookies behövs för att webbplatsen ska fungera korrekt. De möjliggör grundläggande funktioner som sidnavigering, åtkomst till säkra områden och användning av varukorgen.",
+        "status": "Kan inte inaktiveras"
+      },
+      "performance": {
+        "title": "Prestandacookies",
+        "body": "Dessa cookies samlar in och rapporterar information anonymt så att vi kan förstå hur besökare använder webbplatsen och förbättra dess prestanda.",
+        "status": "Kan inaktiveras"
+      },
+      "functional": {
+        "title": "Funktionella cookies",
+        "body": "Dessa cookies möjliggör utökade funktioner och anpassning, till exempel att komma ihåg dina inställningar för språk eller region. De kan sättas av oss eller av tredjepartsleverantörer.",
+        "status": "Kan inaktiveras"
+      },
+      "advertising": {
+        "title": "Reklamcookies",
+        "body": "Dessa cookies används för att visa annonser som är mer relevanta för dig och dina intressen. De hjälper också till att begränsa hur ofta samma annons visas.",
+        "status": "Kan inaktiveras"
+      }
+    },
+    "preferences": {
+      "title": "Hantera dina cookieinställningar",
+      "intro": "Du kan hantera dina cookieinställningar när som helst. I de flesta webbläsare kan du styra cookies i inställningarna. Du kan:",
+      "options": {
+        "0": "Se vilka cookies som har sparats på din enhet",
+        "1": "Ta bort alla cookies eller enskilda cookies",
+        "2": "Blockera cookies från att sparas",
+        "3": "Ställa in webbläsaren så att du får ett meddelande när cookies sparas"
+      },
+      "note": "Tänk på att inaktivering av vissa cookies kan påverka webbplatsens funktioner."
+    },
+    "thirdParty": {
+      "title": "Tredjepartscookies",
+      "body": "Vissa cookies på vår webbplats sätts av tredjepartstjänster, bland annat analysleverantörer och betalningsförmedlare. Dessa tredje parter har egna integritetspolicyer som vi uppmuntrar dig att läsa."
+    },
+    "updates": {
+      "title": "Uppdateringar av denna policy",
+      "body": "Vi kan uppdatera denna cookiepolicy för att återspegla ändringar i våra rutiner eller av andra driftsmässiga, juridiska eller regulatoriska skäl. Besök den här sidan regelbundet för att hålla dig informerad om hur vi använder cookies."
+    }
+  },
+  "lastUpdated": "Senast uppdaterad: december 2024"
+}

@@ -1,0 +1,45 @@
+{
+  "title": "보증 조회",
+  "subtitle": "제품의 보증 상태를 확인하세요",
+  "loginRequired": "제품 보증을 확인하려면 로그인해 주세요.",
+  "loginButton": "로그인",
+  "inputLabel": "주문 번호를 입력하세요:",
+  "inputPlaceholder": "예: TZ202608230001",
+  "checkButton": "조회",
+  "helpText": "주문 발송 후 주문 번호로 발송된 상품과 남은 보증 기간을 확인할 수 있습니다.",
+  "months": "개월",
+  "days": "일",
+  "result": {
+    "valid": "보증 유효",
+    "expired": "보증 만료",
+    "notFound": "배송 정보를 찾을 수 없음"
+  },
+  "fields": {
+    "orderNumber": "주문 번호",
+    "productType": "제품 유형",
+    "productName": "제품명",
+    "shipDate": "발송일",
+    "warrantyPeriod": "보증 기간",
+    "warrantyUntil": "보증 만료일",
+    "remaining": "남은 기간",
+    "expiredAgo": "{days}일 전에 만료됨"
+  },
+  "records": {
+    "title": "서비스 내역",
+    "noRecords": "서비스 내역 없음"
+  },
+  "actions": {
+    "checkAnother": "다른 주문 조회",
+    "contactSupport": "고객 지원팀에 문의"
+  },
+  "errors": {
+    "notFoundMessage": "주문 번호 {code}의 배송 기록을 찾을 수 없습니다.",
+    "checkTips": {
+      "0": "주문에 표시된 번호와 동일하게 입력했는지 확인해 주세요.",
+      "1": "발송된 주문을 계속 찾을 수 없다면 고객 지원팀에 문의해 주세요."
+    },
+    "errorContact": "오류라고 생각되면 문의해 주세요."
+  },
+  "cardDesc": "주문 번호를 입력하면 발송된 상품, 보증 기간 및 서비스 내역을 확인할 수 있습니다.",
+  "checkNow": "지금 조회"
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Contact",
+  "hero": {
+    "title": "Wereldwijde",
+    "joiner": " ",
+    "highlight": "verbinding",
+    "description": "Van onze productielocatie in Xiamen tot ons internationale hoofdkantoor in Hongkong bedienen we partners wereldwijd efficiënt en nauwkeurig."
+  },
+  "serviceEntry": {
+    "eyebrow": "Neem contact met ons op",
+    "title": "Ga in gesprek met ons team.",
+    "description": "Neem voor productadvies, vragen van dealers, OEM/ODM-projecten of hulp bij bestellingen contact met ons op via e-mail of de servicechat. Chatberichten komen binnen in onze bestaande supportinbox.",
+    "actions": {
+      "email": {
+        "label": "E-mail",
+        "unavailable": "E-mailsupport"
+      },
+      "chat": {
+        "label": "Online advies",
+        "value": "Servicechat openen"
+      }
+    },
+    "panel": {
+      "status": "Supportkanaal beschikbaar",
+      "title": "Praat met ons supportteam",
+      "description": "Gebruik de servicechat voor rechtstreeks contact met het team. Je hoeft hiervoor geen apart contactformulier in te vullen.",
+      "button": "Servicechat openen"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Internationaal hoofdkantoor",
+      "region": "Hongkong",
+      "description": "Strategisch centrum voor internationale handel, logistiek en wereldwijde klantenservice."
+    },
+    "xiamen": {
+      "title": "Productie- en R&D-locatie",
+      "region": "Xiamen, China",
+      "description": "Moderne faciliteit voor carbon fiber lay-up, precisievormen en grondige tests."
+    }
+  },
+  "bank": {
+    "title": "Bankgegevens voor overboekingen (B2B/groothandel)",
+    "description": "Voor groothandelspartners en OEM/ODM-klanten.",
+    "secureInfo": "Beveiligde informatie",
+    "beneficiaryName": "Naam begunstigde",
+    "bankName": "Banknaam",
+    "accountDetails": "Rekening- en SWIFT-gegevens",
+    "accountDetailsIntro": "Om veiligheidsredenen verstrekken we de volledige overboekingsgegevens (rekeningnummer en SWIFT) uitsluitend op je officiële ",
+    "proformaInvoice": "proformafactuur",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "VEILIGHEIDSMELDING",
+    "securityNoticeBefore": "We zullen onze bankrekening ",
+    "securityNoticeNever": "NOOIT",
+    "securityNoticeAfter": " wijzigen via een e-mailmelding. Ontvang je een e-mail waarin staat dat onze bankgegevens zijn gewijzigd, neem dan vóór betaling direct telefonisch of via WhatsApp contact met ons op om dit te controleren."
+  },
+  "locationMap": {
+    "title": "Onze locatie",
+    "getDirections": "Routebeschrijving",
+    "openGoogle": "Openen in Google Maps",
+    "openApple": "Openen in Apple Kaarten",
+    "loadMap": "Interactieve kaart laden",
+    "previewAlt": "Kaartvoorbeeld",
+    "iframeTitle": "Google-kaart"
+  }
+}

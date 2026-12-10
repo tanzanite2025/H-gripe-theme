@@ -104,6 +104,10 @@
       :search-query="currentSearch?.query || ''"
     />
 
+    <div class="my-8 flex justify-center">
+      <StorefrontPageShareToolbar :title="t('shopRootCollectionPageSeo.heading')" />
+    </div>
+
     <section class="mt-10">
       <UserFeedbackThread
         threadKey="shop-page"
@@ -116,6 +120,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onBeforeUnmount, watch, computed } from 'vue'
 import { useRoute, useRouter, useAsyncData, useHead, useI18n, useLocalePath } from '#imports'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import ShopProductQuickSearchForm from '~/components/shop/ShopProductQuickSearchForm.vue'
 import ShopCatalogFilterDrawer from '~/components/shop/ShopCatalogFilterDrawer.vue'
@@ -138,6 +143,7 @@ import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 
 definePageMeta({
   layout: 'products',
+  pageShareToolbarInContent: true,
 })
 
 const route = useRoute()

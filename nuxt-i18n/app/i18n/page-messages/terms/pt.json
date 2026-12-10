@@ -1,0 +1,66 @@
+{
+  "title": "Termos de Serviço",
+  "pageIntro": "Leia estes termos juntamente com a nossa Política de Reembolsos e Cancelamentos e a nossa Política de Garantia e Assistência Pós-venda antes de utilizar o site ou efetuar uma compra.",
+  "sections": {
+    "agreement": {
+      "title": "1. Aceitação dos termos",
+      "body": "Ao aceder ou utilizar este site, aceita ficar vinculado a estes Termos de Serviço e a todas as leis e regulamentos aplicáveis. Se não concordar, não utilize este site."
+    },
+    "license": {
+      "title": "2. Licença de utilização",
+      "body": "É permitida a consulta temporária dos materiais deste site para uso pessoal e não comercial. Esta licença não permite modificar, copiar nem recorrer a engenharia reversa dos materiais.",
+      "restrictions": {
+        "0": "Utilizar os materiais para fins comerciais",
+        "1": "Remover avisos de direitos de autor ou de propriedade",
+        "2": "Transferir os materiais para outra pessoa"
+      }
+    },
+    "products": {
+      "title": "3. Produtos e preços",
+      "body": "Os produtos estão sujeitos a disponibilidade e os preços podem mudar. Podemos corrigir erros e recusar ou cancelar encomendas quando os preços ou as descrições estiverem incorretos."
+    },
+    "orders": {
+      "title": "4. Encomendas e pagamento",
+      "body": "As encomendas têm de ser pagas na totalidade antes do processamento. Aceitamos os principais métodos de pagamento apresentados no checkout. Todas as encomendas estão sujeitas a aceitação e disponibilidade. Os produtos fabricados por encomenda podem ser comprados mesmo sem stock de produtos acabados, uma vez que a produção começa após a confirmação do pagamento."
+    },
+    "shipping": {
+      "title": "5. Expedição e entrega",
+      "body": "Os prazos de expedição variam consoante o destino e o método. Para produtos fabricados por encomenda, o prazo de produção acresce ao prazo de expedição e a previsão de entrega é confirmada com a encomenda. As estimativas de entrega não são garantias. As encomendas com um valor total igual ou superior a 750 USD exigem assinatura presencial no momento da entrega. O risco de perda é transferido quando a encomenda é entregue à transportadora."
+    },
+    "returns": {
+      "title": "6. Devoluções e reembolsos",
+      "prefix": "As devoluções, os cancelamentos, os reembolsos, as entregas danificadas ou extraviadas e as trocas são regidos pela ",
+      "link": "Política de Reembolsos e Cancelamentos",
+      "suffix": ". Também podem aplicar-se condições específicas do produto indicadas na respetiva página ou no checkout. Consulte a política antes de encomendar. Esta define os requisitos, os prazos, as taxas, a responsabilidade pelos custos de envio e o tempo de processamento dos reembolsos."
+    },
+    "warranty": {
+      "title": "7. Garantia",
+      "prefix": "A cobertura da garantia dos produtos elegíveis está descrita na ",
+      "link": "Política de Garantia e Assistência Pós-venda",
+      "suffix": ". A cobertura varia consoante o produto e exclui utilização indevida, modificações não autorizadas, acidentes e desgaste normal, salvo indicação em contrário na política aplicável."
+    },
+    "liability": {
+      "title": "8. Limitação de responsabilidade",
+      "body": "Na máxima medida permitida pela lei aplicável, não nos responsabilizamos por danos indiretos ou consequenciais decorrentes da utilização do site ou dos produtos. Nada nestes termos limita direitos ou meios de reparação que não possam ser legalmente excluídos. Quando a lei permitir uma limitação, a nossa responsabilidade total fica limitada ao montante pago pelo produto em causa."
+    },
+    "intellectualProperty": {
+      "title": "9. Propriedade intelectual",
+      "body": "O conteúdo do site pertence-nos ou pertence aos nossos fornecedores e está protegido pelas leis de direitos de autor e de marcas."
+    },
+    "governingLaw": {
+      "title": "10. Lei aplicável",
+      "body": "Estes termos são regidos pelas leis aplicáveis, independentemente dos princípios de conflito de leis. Os litígios serão resolvidos pelos tribunais competentes."
+    },
+    "changes": {
+      "title": "11. Alterações aos termos",
+      "body": "Podemos alterar estes termos a qualquer momento. A continuação da utilização do site após as alterações constitui aceitação dos termos atualizados."
+    },
+    "contact": {
+      "title": "12. Contactos",
+      "prefix": "Se tiver dúvidas sobre estes termos, contacte a nossa equipa de apoio através da ",
+      "link": "página de contacto",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Última atualização: 4 de setembro de 2026"
+}

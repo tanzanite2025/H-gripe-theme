@@ -1,0 +1,37 @@
+{
+  "title": "Danos acidentais",
+  "sections": {
+    "scope": {
+      "title": "Aplicação da política",
+      "body": "Esta política abrange acidentes ou danos por utilização indevida, como saltos ou quedas, colisões ou impactos com pedras."
+    },
+    "productGroup": {
+      "title": "Grupo de produtos",
+      "body": "Aplica-se a todas as rodas e aos aros elegíveis. Pode utilizar o filtro de produtos do nosso site para identificar a série do seu conjunto de rodas."
+    },
+    "coverage": {
+      "title": "Cobertura",
+      "items": {
+        "0": "A substituição em caso de acidente está disponível nos três anos seguintes à data de compra.",
+        "1": "Os produtos de substituição são disponibilizados com um desconto de 10%."
+      }
+    },
+    "conditions": {
+      "title": "Condições",
+      "items": {
+        "0": "A política padrão de substituição em caso de acidente é intransmissível e aplica-se apenas ao comprador original.",
+        "1": "Qualquer problema com o produto de substituição deve ser comunicado nos 7 dias seguintes à receção. Caso contrário, o caso será considerado resolvido.",
+        "2": "Os portes, direitos aduaneiros, impostos e custos relacionados ficam a cargo do cliente."
+      },
+      "note": "A garantia é calculada desde a data de compra original. A substituição de um aro não reinicia o prazo da garantia."
+    },
+    "claimProcess": {
+      "title": "Processo de reclamação",
+      "items": {
+        "0": "Após a apresentação de um pedido, a nossa equipa de pós-venda irá contactá-lo no prazo de 24 horas para confirmar os detalhes.",
+        "1": "Na maioria dos casos, não terá de devolver o equipamento danificado para receber uma substituição."
+      },
+      "submitClaim": "Apresentar reclamação"
+    }
+  }
+}

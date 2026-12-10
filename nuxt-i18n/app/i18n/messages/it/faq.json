@@ -13,6 +13,7 @@
     "loadingAnswers": "Caricamento risposte",
     "illustrationAlt": "Illustrazione FAQ",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Visualizza pagina di origine",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "Impossibile caricare le risposte. Riprova.",

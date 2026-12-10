@@ -2,9 +2,11 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import { useChatWidget } from '~/composables/useChatWidget'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 import type { ShopProduct } from '~/composables/useShopProducts'
 import { buildProductPath } from '~/utils/seo/urls'
+import { buildStorefrontSocialPlatformShareUrl } from '~/utils/storefrontSocialPlatformShareUrl'
 
 type ProductShareTarget = {
   id: string
@@ -23,6 +25,8 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: []
 }>()
+
+useVisibleOverlayBackRegistration('product-share-popover', () => true, () => emit('close'))
 
 const shareIconSrc = (name: string) => `/icons/social-share/${name}.svg`
 
@@ -48,8 +52,6 @@ const productUrl = computed(() => {
   return new URL(localizedPath, window.location.origin).toString()
 })
 
-const encodedProductUrl = computed(() => encodeURIComponent(productUrl.value))
-const encodedProductTitle = computed(() => encodeURIComponent(props.product.title || ''))
 const isChineseLocale = computed(() => isSimplifiedChineseStorefrontLocale(locale.value))
 const shareLabel = computed(() => (isChineseLocale.value ? '分享商品' : 'Share product'))
 const shareToChatLabel = computed(() => (isChineseLocale.value ? '发送到聊天' : 'Send to chat'))
@@ -67,14 +69,20 @@ const shareTargets = computed<ProductShareTarget[]>(() => [
     label: 'X',
     mode: 'open',
     iconSrc: shareIconSrc('x'),
-    url: `https://x.com/intent/post?url=${encodedProductUrl.value}&text=${encodedProductTitle.value}`,
+    url: buildStorefrontSocialPlatformShareUrl('x', {
+      url: productUrl.value,
+      title: props.product.title || '',
+    }),
   },
   {
     id: 'facebook',
     label: 'Facebook',
     mode: 'open',
     iconSrc: shareIconSrc('facebook'),
-    url: `https://www.facebook.com/sharer/sharer.php?u=${encodedProductUrl.value}`,
+    url: buildStorefrontSocialPlatformShareUrl('facebook', {
+      url: productUrl.value,
+      title: props.product.title || '',
+    }),
   },
   {
     id: 'instagram',

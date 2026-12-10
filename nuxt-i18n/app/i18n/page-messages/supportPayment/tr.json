@@ -1,0 +1,89 @@
+{
+  "title": "Ödeme",
+  "hero": {
+    "eyebrow": "Güvenli ödeme",
+    "title": "Bildiğiniz bir yöntemle ödeme yapın, her adımda korunun.",
+    "description": "Güvenilir ödeme sağlayıcılarıyla çalışıyor ve siparişi ödenmiş saymadan önce ödeme sonucunu sunucuda doğruluyoruz. Hassas kart bilgileri ödeme sağlayıcısında kalır ve mağazamızda saklanmaz.",
+    "https": "HTTPS şifrelemeli ödeme",
+    "links": {
+      "ourStory": "Hikâyemiz",
+      "shipping": "Gönderim bilgileri",
+      "testReport": "Test raporu"
+    }
+  },
+  "methods": {
+    "eyebrow": "Desteklenen ödeme yöntemleri",
+    "title": "Ödeme ekranında gösterilen yöntemlerden birini seçin",
+    "description": "Kullanılabilir ödeme yöntemleri siparişe ve bölgeye göre değişebilir. Alışverişiniz için geçerli yöntemleri ödeme sayfasında görebilirsiniz.",
+    "cards": {
+      "creditDebit": {
+        "title": "Kredi ve banka kartları",
+        "body": "Visa, Mastercard, American Express ve yaygın kullanılan diğer kartlarla yapılan ödemeler Stripe üzerinden işlenir.",
+        "badge": "Stripe ile kart ödemesi"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "PayPal’ın ödeme sayfasına geçin, ödemeyi orada onaylayın ve onaydan sonra sitemize dönün.",
+        "badge": "PayPal tarafından barındırılan ödeme sayfası"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Ödemeyi tamamlamak için Alipay’e geçin. Siparişi ödenmiş olarak işaretlemeden önce sağlayıcının bildirimini doğrularız.",
+        "badge": "Doğrulanmış sağlayıcı bildirimi"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Ödeme sırasında gösterilen WeChat Pay QR kodunu tarayın. Siparişi tamamlamadan önce ödeme durumunu sağlayıcıyla doğrularız.",
+        "badge": "WeChat’te QR kodla ödeme"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Güvenlik önlemleri",
+    "title": "Ödemenizi nasıl koruyoruz?",
+    "flow": {
+      "title": "Ödeme sürecine entegre koruma",
+      "encrypted": {
+        "title": "Şifreli bağlantı",
+        "body": "Tüm sayfalarda HTTPS/TLS kullanılır. Ödeme verileri tarayıcınız ile hizmetlerimiz arasında aktarılırken şifrelenir."
+      },
+      "trusted": {
+        "title": "Güvenilir ödeme sağlayıcıları",
+        "body": "Kart ve dijital cüzdanla ödeme bilgileri Stripe, PayPal, Alipay veya WeChat Pay üzerinden girilir. Mağazamız ham kart verilerini işlemez."
+      },
+      "server": {
+        "title": "Sunucu tarafında doğrulama",
+        "body": "Ödemeyi kesinleştirmeden önce sağlayıcının webhook bildiriminden veya doğrulanmış durum sorgusundan gelen bilgileri sipariş tutarı ve para birimiyle karşılaştırırız."
+      }
+    },
+    "storage": {
+      "title": "Saklamadığımız bilgiler",
+      "body": "Kartınızın tam numarasını, CVV kodunu veya kart PIN’inizi saklamayız. Ödemeyi siparişinizle eşleştirmek ve destek sağlamak için ödeme sonucunu ve sağlayıcının referans numarasını alırız.",
+      "verification": {
+        "title": "Ek doğrulama gerekebilir",
+        "body": "Bankanız veya kartınızı veren kuruluş, kendi uygulamasında, tek kullanımlık bir kodla ya da başka bir kimlik kontrolüyle 3D Secure doğrulaması isteyebilir. Kartı veren kuruluşun yönettiği bu adım, kartın izinsiz kullanılmasını önlemeye yardımcı olur."
+      },
+      "pin": {
+        "title": "PIN’inizi asla istemeyiz",
+        "body": "Tam kart numaranızı, CVV kodunuzu, parolanızı veya kart PIN’inizi sohbet veya e-posta yoluyla göndermeyin. Bir ödeme mesajı şüpheli görünüyorsa destek ekibiyle iletişime geçin."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Sık karşılaşılan sorunlar",
+    "title": "Bir sorunla karşılaşırsanız",
+    "declined": {
+      "title": "Ödeme reddedildi",
+      "body": "Fatura bilgilerinizi ve kullanılabilir bakiyenizi kontrol edin. Ardından tekrar deneyin veya ödeme ekranındaki başka bir yöntemi seçin. Bankanız veya ödeme sağlayıcınız genellikle ret nedenini daha ayrıntılı açıklayabilir."
+    },
+    "completed": {
+      "title": "Ödeme tamamlandı ancak sayfa güncellenmedi",
+      "body": "Ödemeyi tekrar tekrar göndermeyin. Sağlayıcının referans numarasını veya ödeme makbuzunu saklayın ve sipariş durumunu sunucuda doğrulayabilmemiz için destek ekibiyle iletişime geçin."
+    }
+  },
+  "help": {
+    "title": "Ödemeyle ilgili yardıma mı ihtiyacınız var?",
+    "body": "Sipariş numaranız veya ödeme sağlayıcısının referans numarasıyla bize ulaşın. Tam kart numaranızı, CVV kodunuzu, parolanızı veya PIN’inizi paylaşmayın."
+  },
+  "feedbackTitle": "Ödeme ve faturalandırma hakkındaki görüşlerinizi paylaşın"
+}

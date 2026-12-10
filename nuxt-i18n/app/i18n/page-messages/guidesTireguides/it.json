@@ -1,0 +1,71 @@
+{
+  "title": "Guide agli pneumatici",
+  "intro": "Tabelle di riferimento per le misure più comuni di pneumatici e cerchi.",
+  "feedbackTitle": "Condividi la tua opinione su questa guida agli pneumatici",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Tabella della circonferenza degli pneumatici Schwalbe e configurazione del ciclocomputer",
+      "description": "Trova la circonferenza approssimativa di una ruota Schwalbe in mm in base alla misura ETRTO o in pollici, per Garmin, Wahoo e altri ciclocomputer. Per una calibrazione precisa, misura la distanza percorsa con una ruota caricata per un giro completo.",
+      "imageAlt": "Tabella di riferimento della circonferenza degli pneumatici Schwalbe, con misure in pollici, misure ETRTO e circonferenze approssimative in millimetri."
+    },
+    "tireSizeMarkings": {
+      "title": "Conversione delle misure degli pneumatici da bicicletta: ETRTO, pollici e misure francesi",
+      "description": "Impara a leggere le misure degli pneumatici da bicicletta e confronta ETRTO/ISO, pollici e misure francesi, comprese 700C, 650B e 29 pollici. Verifica il diametro del cerchio nel punto di appoggio del tallone (BSD) prima di abbinare uno pneumatico a un cerchio.",
+      "imageAlt": "Tabella delle misure degli pneumatici da bicicletta che confronta le indicazioni ETRTO/ISO, in pollici e francesi."
+    },
+    "tubeless": {
+      "title": "Montaggio degli pneumatici tubeless da bicicletta: nastro, valvole e sigillante",
+      "description": "Scopri le basi degli pneumatici tubeless da bicicletta e come montarli: prepara il cerchio, applica il nastro, inserisci la valvola, monta lo pneumatico, aggiungi il sigillante e gonfia. Verifica la compatibilità tra pneumatico e cerchio prima di iniziare.",
+      "imageAlt": "Schema del montaggio di uno pneumatico tubeless da bicicletta e del tallone posizionato sul cerchio."
+    },
+    "tirePressure": {
+      "title": "Guida alla pressione degli pneumatici da bicicletta: peso del ciclista, larghezza e terreno",
+      "description": "Scopri come il peso del ciclista, la larghezza dello pneumatico, il terreno e il design del cerchio influiscono sulla pressione. Consulta le dimostrazioni di pressione e area di contatto e rispetta i limiti indicati dai produttori dello specifico pneumatico e cerchio."
+    },
+    "innerTubeCalculator": {
+      "title": "Calcolatore della lunghezza della valvola e della prolunga per camere d’aria da bicicletta",
+      "description": "Calcola la lunghezza della valvola e della prolunga per camere d’aria su cerchi a profilo alto, considerando profondità del cerchio, presa della testa della pompa e incertezza di misurazione. Confronta i suggerimenti automatici con le verifiche manuali di compatibilità."
+    },
+    "innerTube": {
+      "title": "Guida alle misure delle camere d’aria e calcolatore delle valvole per bicicletta",
+      "description": "Confronta le valvole Presta, Schrader e Dunlop, scegli TPU, lattice o butile e stima la lunghezza adatta della valvola per cerchi a profilo alto. Include indicazioni sulle misure ETRTO.",
+      "imageAlt": "Guida alle camere d’aria da bicicletta con valvole Presta, Schrader e Dunlop, materiali della camera e uno schema della profondità del cerchio e della lunghezza esposta della valvola.",
+      "openGraphLocale": "it_IT"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Marcature delle misure degli pneumatici",
+      "description": "Impara a leggere le misure ETRTO, in pollici e francesi prima di verificare l’abbinamento con il cerchio."
+    },
+    "tireFrameClearance": {
+      "description": "Confronta le dimensioni dello pneumatico con lo spazio disponibile nel telaio, nella forcella e nei foderi."
+    },
+    "schwalbeCircumference": {
+      "description": "Valori di riferimento della circonferenza per le diverse misure di pneumatici da bicicletta Schwalbe."
+    },
+    "tubeless": {
+      "description": "Una guida alla compatibilità tubeless, alla preparazione e al montaggio passo dopo passo."
+    },
+    "choose": {
+      "label": "Calcolatore della larghezza di pneumatico e cerchio",
+      "description": "Calcola la larghezza più adatta dello pneumatico o la larghezza interna del cerchio e verifica gli intervalli di compatibilità comuni."
+    },
+    "pressure": {
+      "label": "Pressione degli pneumatici",
+      "description": "Intervalli di pressione consigliati e indicazioni per regolarla."
+    },
+    "pressureCalculator": {
+      "label": "Calcolatore della pressione degli pneumatici",
+      "description": "Scopri come pressione, carico, velocità e inclinazione modificano la forza e l’area di contatto stimata."
+    },
+    "innerTube": {
+      "label": "Come scegliere una camera d’aria",
+      "description": "Indicazioni su misure delle camere d’aria, tipi di valvola e scelta."
+    },
+    "schwalbe": {
+      "label": "Selettore di pneumatici Schwalbe",
+      "description": "Cerca nel catalogo Schwalbe con fonti per modello e misura."
+    }
+  }
+}

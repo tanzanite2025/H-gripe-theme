@@ -1,0 +1,89 @@
+{
+  "title": "Betaling",
+  "hero": {
+    "eyebrow": "Sikker betaling",
+    "title": "Betal med en metode, du kender, og få beskyttelse ved hvert trin.",
+    "description": "Vi samarbejder med pålidelige betalingsudbydere og kontrollerer betalingsresultatet på serveren, før en ordre betragtes som betalt. Følsomme kortoplysninger bliver hos betalingsudbyderen og gemmes ikke af vores butik.",
+    "https": "Betaling med HTTPS-kryptering",
+    "links": {
+      "ourStory": "Vores historie",
+      "shipping": "Leveringsoplysninger",
+      "testReport": "Testrapport"
+    }
+  },
+  "methods": {
+    "eyebrow": "Understøttede betalingsmetoder",
+    "title": "Vælg en af de betalingsmetoder, der vises ved kassen",
+    "description": "De tilgængelige betalingsmetoder kan afhænge af ordren og din region. På betalingssiden kan du se, hvilke metoder der er tilgængelige for dit køb.",
+    "cards": {
+      "creditDebit": {
+        "title": "Kredit- og debetkort",
+        "body": "Betalinger med Visa, Mastercard, American Express og andre almindelige kort behandles via Stripe.",
+        "badge": "Kortbetaling via Stripe"
+      },
+      "paypal": {
+        "title": "PayPal",
+        "body": "Gå videre til PayPals betalingsside, godkend betalingen der, og vend tilbage til vores websted efter bekræftelsen.",
+        "badge": "Betalingsside hos PayPal"
+      },
+      "alipay": {
+        "title": "Alipay",
+        "body": "Gå videre til Alipay for at gennemføre betalingen. Vi kontrollerer meddelelsen fra udbyderen, før ordren markeres som betalt.",
+        "badge": "Verificeret meddelelse fra udbyderen"
+      },
+      "wechatPay": {
+        "title": "WeChat Pay",
+        "body": "Scan QR-koden til WeChat Pay, der vises ved kassen. Vi bekræfter betalingsstatus hos udbyderen, før ordren afsluttes.",
+        "badge": "Betaling med QR-kode i WeChat"
+      }
+    }
+  },
+  "security": {
+    "eyebrow": "Sikkerhedsforanstaltninger",
+    "title": "Sådan beskytter vi din betaling",
+    "flow": {
+      "title": "Indbygget beskyttelse ved betaling",
+      "encrypted": {
+        "title": "Krypteret forbindelse",
+        "body": "Alle sider bruger HTTPS/TLS, så betalingsoplysninger krypteres under overførsel mellem din browser og vores tjenester."
+      },
+      "trusted": {
+        "title": "Pålidelige betalingsudbydere",
+        "body": "Oplysninger til kortbetaling eller digital tegnebog indtastes hos Stripe, PayPal, Alipay eller WeChat Pay. Vores webshop behandler ikke de rå kortoplysninger."
+      },
+      "server": {
+        "title": "Verificering på serveren",
+        "body": "Før vi afslutter betalingen, sammenholder vi oplysninger fra webhooks eller verificerede statusopslag hos udbyderen med ordrens beløb og valuta."
+      }
+    },
+    "storage": {
+      "title": "Oplysninger, vi ikke gemmer",
+      "body": "Vi gemmer ikke dit fulde kortnummer, din CVV eller kortets pinkode. Vi modtager betalingsresultatet og udbyderens reference, så vi kan knytte betalingen til ordren og hjælpe dig.",
+      "verification": {
+        "title": "Ekstra verificering kan være nødvendig",
+        "body": "Din bank eller kortudsteder kan kræve 3D Secure-verificering i sin app, med en engangskode eller ved anden identitetskontrol. Kortudstederen styrer dette trin for at forebygge uautoriseret brug af kortet."
+      },
+      "pin": {
+        "title": "Vi beder aldrig om din pinkode",
+        "body": "Send ikke dit fulde kortnummer, din CVV, din adgangskode eller kortets pinkode via chat eller e-mail. Kontakt kundeservice, hvis en besked om betaling virker mistænkelig."
+      }
+    }
+  },
+  "concerns": {
+    "eyebrow": "Almindelige problemer",
+    "title": "Hvis noget ser forkert ud",
+    "declined": {
+      "title": "Betaling afvist",
+      "body": "Kontrollér dine faktureringsoplysninger og dit disponible beløb. Prøv derefter igen, eller vælg en anden metode, der vises ved kassen. Din bank eller betalingsudbyder kan som regel forklare, hvorfor betalingen blev afvist."
+    },
+    "completed": {
+      "title": "Betalingen er gennemført, men siden er ikke opdateret",
+      "body": "Indsend ikke betalingen flere gange. Gem udbyderens reference eller kvitteringen, og kontakt kundeservice, så vi kan kontrollere ordrestatus på serveren."
+    }
+  },
+  "help": {
+    "title": "Har du brug for hjælp til en betaling?",
+    "body": "Kontakt os med dit ordrenummer eller udbyderens reference. Oplys ikke dit fulde kortnummer, din CVV, din adgangskode eller din pinkode."
+  },
+  "feedbackTitle": "Giv feedback om betaling og fakturering"
+}

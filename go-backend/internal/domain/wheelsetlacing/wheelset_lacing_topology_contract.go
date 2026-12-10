@@ -49,8 +49,9 @@ const (
 
 // SpokeHeadStyle identifies the hub-side end geometry required by a topology.
 // It is separate from the lacing map: conventional topologies retain their
-// existing J-bend mappings, paired-hole straight-pull variants share each
-// anchor between two spokes, and 21-hole G3 retains its special spoke anchors.
+// existing J-bend mappings, straight-pull radial variants keep one spoke per
+// flange hole, crossed straight-pull variants share paired anchors, and
+// 21-hole G3 retains its special spoke anchors.
 type SpokeHeadStyle string
 
 const (
@@ -150,7 +151,7 @@ func NewDefaultCatalog() *Catalog {
 		if topology.SpokeHeadStyle != SpokeHeadStyleJBend {
 			continue
 		}
-		straightPullTopology, err := buildStraightPullPairedHoleTopologyVariant(topology)
+		straightPullTopology, err := buildStraightPullTopologyVariant(topology)
 		if err != nil {
 			panic(fmt.Errorf("build straight-pull variant for %q: %w", topology.ID, err))
 		}
@@ -351,18 +352,17 @@ func buildTwentyOneHoleG3Topology() Topology {
 			ID: len(topology.Spokes), Side: SideB, Type: SpokeTypeNonDrive, HubHoleID: group, RimHoleID: group*3 + 1,
 		})
 	}
-	// G3 is a straight-pull topology: each three-hole A-B-A rim group is a
-	// parallel triplet. One drive anchor spans the boundary between adjacent
-	// groups, so its two spokes leave the same flange hole in opposite
-	// tangential directions. The triplet for group N is therefore formed by the
-	// leading spoke from anchor N-1, the non-drive spoke from group N, and the
-	// trailing spoke from anchor N. There are seven drive-side flange holes for
-	// fourteen drive-side spokes, not fourteen drive-side flange holes.
+	// G3 is a straight-pull topology with seven fixed A-side hub anchors. Each
+	// anchor sends its trailing spoke to the left A hole two groups ahead and its
+	// leading spoke to the right A hole one group behind. The A-B-A rim groups
+	// keep their seven radial non-drive spokes, while the fourteen drive spokes
+	// cross between groups. Each A-side flange hole serves two spokes.
 	for group := 0; group < groups; group++ {
-		nextGroup := (group + 1) % groups
+		trailingRimGroup := (group + 2) % groups
+		leadingRimGroup := (group + groups - 1) % groups
 		topology.Spokes = append(topology.Spokes,
-			SpokeMapping{ID: len(topology.Spokes), Side: SideA, Type: SpokeTypeTrailing, HubHoleID: group, RimHoleID: group*3 + 2},
-			SpokeMapping{ID: len(topology.Spokes) + 1, Side: SideA, Type: SpokeTypeLeading, HubHoleID: group, RimHoleID: nextGroup * 3},
+			SpokeMapping{ID: len(topology.Spokes), Side: SideA, Type: SpokeTypeTrailing, HubHoleID: group, RimHoleID: trailingRimGroup * 3},
+			SpokeMapping{ID: len(topology.Spokes) + 1, Side: SideA, Type: SpokeTypeLeading, HubHoleID: group, RimHoleID: leadingRimGroup*3 + 2},
 		)
 	}
 	return topology
@@ -535,23 +535,38 @@ func expectedTopology(selection string, cross int, spokeHeadStyle SpokeHeadStyle
 	if expected.SpokeHeadStyle != SpokeHeadStyleJBend || spokeHeadStyle != SpokeHeadStyleStraightPull {
 		return nil
 	}
-	straightPullTopology, err := buildStraightPullPairedHoleTopologyVariant(*expected)
+	straightPullTopology, err := buildStraightPullTopologyVariant(*expected)
 	if err != nil {
 		return nil
 	}
 	return &straightPullTopology
 }
 
-// buildStraightPullPairedHoleTopologyVariant preserves every rim assignment
-// while pairing consecutive J-bend flange holes into one straight-pull anchor
-// shared by two spokes. G3 has its own registered straight-pull mapping.
-func buildStraightPullPairedHoleTopologyVariant(source Topology) (Topology, error) {
+// buildStraightPullTopologyVariant preserves the rim assignments and creates
+// straight-pull flange anchors. Radial 1:1 patterns keep one spoke per flange
+// hole, while crossed patterns pair consecutive flange holes at each anchor.
+// G3 has its own registered straight-pull mapping.
+func buildStraightPullTopologyVariant(source Topology) (Topology, error) {
 	if source.SpokeHeadStyle != SpokeHeadStyleJBend || source.Distribution == DistributionG32To1 {
 		return Topology{}, fmt.Errorf("topology %q is not a conventional J-bend topology", source.ID)
 	}
 	straightPullTopology := cloneTopology(source)
 	straightPullTopology.ID += "-straight-pull"
 	straightPullTopology.SpokeHeadStyle = SpokeHeadStyleStraightPull
+	if source.Distribution == DistributionSymmetric1To1 && source.Cross == 0 {
+		for index := range straightPullTopology.Spokes {
+			spoke := &straightPullTopology.Spokes[index]
+			if spoke.Side != SideA {
+				continue
+			}
+			if spoke.HubHoleID%2 == 0 {
+				spoke.Type = SpokeTypeLeading
+			} else {
+				spoke.Type = SpokeTypeTrailing
+			}
+		}
+		return straightPullTopology, nil
+	}
 	straightPullTopology.HubHolesA = make([]Hole, 0, len(source.HubHolesA)/2)
 	straightPullTopology.HubHolesB = make([]Hole, 0, len(source.HubHolesB)/2)
 	hubHoleIDByOriginalKey := make(map[string]int, len(source.HubHolesA)+len(source.HubHolesB))
@@ -661,11 +676,12 @@ func validateSpokeMappings(topology Topology) error {
 	for key := range hubByKey {
 		hub := hubByKey[key]
 		wantSpokesPerHole := 1
-		// Conventional straight-pull variants pair both flange sides. G3 is
+		// Crossed straight-pull variants pair both flange sides. G3 is
 		// asymmetric: only the fourteen-spoke drive side has two spokes per
 		// anchor; its seven non-drive anchors remain one spoke each.
 		if topology.SpokeHeadStyle == SpokeHeadStyleStraightPull &&
-			(topology.Distribution != DistributionG32To1 || hub.Side == SideA) {
+			(topology.Distribution != DistributionG32To1 || hub.Side == SideA) &&
+			!(topology.Distribution == DistributionSymmetric1To1 && topology.Cross == 0) {
 			wantSpokesPerHole = 2
 		}
 		if hubUsage[key] != wantSpokesPerHole {

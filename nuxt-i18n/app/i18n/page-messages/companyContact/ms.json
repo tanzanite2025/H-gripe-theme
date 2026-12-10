@@ -1,0 +1,66 @@
+{
+  "title": "Hubungi Kami",
+  "hero": {
+    "title": "Hubungan",
+    "joiner": " ",
+    "highlight": "global",
+    "description": "Dari pangkalan pembuatan kami di Xiamen hingga ibu pejabat global di Hong Kong, kami berkhidmat kepada rakan kongsi di seluruh dunia dengan cekap dan tepat."
+  },
+  "serviceEntry": {
+    "eyebrow": "Hubungi kami",
+    "title": "Mulakan perbualan dengan pasukan kami.",
+    "description": "Untuk nasihat produk, pertanyaan pengedar, projek OEM/ODM atau bantuan pesanan, hubungi kami melalui e-mel atau teruskan melalui sembang khidmat pelanggan. Mesej sembang diuruskan melalui peti masuk sokongan sedia ada kami.",
+    "actions": {
+      "email": {
+        "label": "E-mel",
+        "unavailable": "Sokongan e-mel"
+      },
+      "chat": {
+        "label": "Perundingan dalam talian",
+        "value": "Buka sembang khidmat pelanggan"
+      }
+    },
+    "panel": {
+      "status": "Saluran sokongan tersedia",
+      "title": "Bercakap dengan pasukan sokongan kami",
+      "description": "Gunakan sembang khidmat pelanggan untuk bercakap terus dengan pasukan tanpa mengisi borang hubungan yang berasingan.",
+      "button": "Buka sembang khidmat pelanggan"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Ibu Pejabat Global",
+      "region": "Hong Kong",
+      "description": "Hab strategik untuk perdagangan antarabangsa, logistik dan sokongan pelanggan global."
+    },
+    "xiamen": {
+      "title": "Pangkalan Pembuatan dan R&D",
+      "region": "Xiamen, China",
+      "description": "Kemudahan moden untuk susunan lapisan gentian karbon, pengacuan tepat dan ujian rapi."
+    }
+  },
+  "bank": {
+    "title": "Butiran Pindahan Bank (B2B/Pemborongan)",
+    "description": "Untuk rakan kongsi pemborongan dan pelanggan OEM/ODM.",
+    "secureInfo": "Maklumat Selamat",
+    "beneficiaryName": "Nama penerima",
+    "bankName": "Nama bank",
+    "accountDetails": "Butiran akaun dan SWIFT",
+    "accountDetailsIntro": "Atas sebab keselamatan, butiran penuh pindahan bank (nombor akaun dan SWIFT) hanya akan diberikan dalam ",
+    "proformaInvoice": "invois proforma rasmi",
+    "accountDetailsEnding": " anda.",
+    "securityNoticeTitle": "NOTIS KESELAMATAN",
+    "securityNoticeBefore": "Kami ",
+    "securityNoticeNever": "TIDAK AKAN SEKALI-KALI",
+    "securityNoticeAfter": " menukar akaun bank melalui pemberitahuan e-mel. Jika anda menerima e-mel yang mendakwa butiran bank kami telah berubah, hubungi kami segera melalui telefon atau WhatsApp untuk pengesahan sebelum membuat pembayaran."
+  },
+  "locationMap": {
+    "title": "Lokasi Kami",
+    "getDirections": "Dapatkan arah",
+    "openGoogle": "Buka dalam Google Maps",
+    "openApple": "Buka dalam Apple Maps",
+    "loadMap": "Muatkan peta interaktif",
+    "previewAlt": "Pratonton peta",
+    "iframeTitle": "Peta Google"
+  }
+}

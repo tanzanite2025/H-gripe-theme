@@ -1,0 +1,73 @@
+{
+  "title": "Skicka in ett garantiärende",
+  "fields": {
+    "orderNumber": {
+      "label": "Ordernummer",
+      "placeholder": "Till exempel: TANZ-12345"
+    },
+    "email": {
+      "label": "E-postadress",
+      "placeholder": "Din e-postadress"
+    },
+    "tirePressure": {
+      "label": "Däcktryck (PSI)",
+      "placeholder": "Till exempel: 80"
+    },
+    "tubeless": {
+      "label": "Tubeless-inställning?",
+      "yes": "Ja",
+      "no": "Nej"
+    },
+    "issueDescription": {
+      "label": "Beskrivning av problemet",
+      "placeholder": "Beskriv problemet så detaljerat som möjligt…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Ladda upp bilder",
+      "chooseFiles": "Välj filer",
+      "selected": "{count} fil(er) har valts",
+      "none": "Ingen fil har valts"
+    },
+    "video": {
+      "label": "Ladda upp video (valfritt)",
+      "chooseFile": "Välj fil",
+      "none": "Ingen fil har valts",
+      "hint": "Valfritt. MP4, MOV eller WebM. Högst 50 MB. Lägg till en länk i beskrivningen för större videor."
+    }
+  },
+  "actions": {
+    "verifying": "Kontrollerar…",
+    "verifyOrder": "Verifiera beställningen",
+    "processing": "Bearbetar…",
+    "submitClaim": "Skicka in ärendet"
+  },
+  "verified": "Beställningen har verifierats. Fyll i uppgifterna nedan.",
+  "messages": {
+    "emailVerified": "E-postadressen har verifierats. Fyll i och skicka in garantiärendet.",
+    "verificationLinkSent": "Kontrollera din e-post och öppna verifieringslänken innan du fyller i ärendet.",
+    "submitted": "Ärendet har skickats. Vi kontaktar dig snart.",
+    "verificationExpired": "Verifieringslänken är ogiltig eller har gått ut.",
+    "orderVerificationFailed": "Beställningen kunde inte verifieras. Kontrollera dina uppgifter.",
+    "genericError": "Ett fel uppstod. Försök igen."
+  },
+  "claimStatus": {
+    "title": "Ditt garantiärende",
+    "claimId": "Ärende nr {id}",
+    "status": "Status",
+    "resolution": "Tekniskt beslut",
+    "noResolution": "Inget tekniskt beslut har registrerats ännu.",
+    "refresh": "Uppdatera",
+    "refreshing": "Uppdaterar…",
+    "loadFailed": "Det gick inte att läsa in ärendets status. Försök igen."
+  },
+  "errors": {
+    "imagesFallback": "Du kan ladda upp högst {count} bilder.",
+    "videoUnsupported": "{file} stöds inte. Använd MP4, MOV eller WebM.",
+    "videoTooLarge": "{file} överskrider videogränsen på {size}.",
+    "emailVerificationFailed": "Verifieringen av garantiadressen misslyckades",
+    "orderVerificationFailedRequest": "Beställningen kunde inte verifieras",
+    "submissionFailed": "Det gick inte att skicka in"
+  }
+}

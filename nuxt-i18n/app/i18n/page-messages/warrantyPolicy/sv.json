@@ -1,0 +1,63 @@
+{
+  "title": "Utökade garantivillkor",
+  "sections": {
+    "applicableProducts": {
+      "title": "Produkter som omfattas",
+      "items": {
+        "0": "Villkoren gäller alla hjul och fälgar som uppfyller kraven.",
+        "1": "Använd produktfiltret på vår webbplats för att se vilken serie ditt hjulset tillhör."
+      }
+    },
+    "coverageOptions": {
+      "title": "Garantialternativ",
+      "items": {
+        "0": "5 års garanti: gäller i fem år från inköpsdatumet utan extra kostnad.",
+        "1": "Livstidsgaranti: uppgradera till livstidsskydd för 100 USD per fälg."
+      }
+    },
+    "policyConditions": {
+      "title": "Garantivillkor",
+      "manufacturingDefects": {
+        "title": "1. Tillverkningsfel",
+        "items": {
+          "0": "Inom 30 dagar efter mottagandet: vi byter ut fälgen och betalar frakten.",
+          "1": "Efter 31 dagar men inom garantitiden: vi byter ut fälgen, men kunden betalar frakten."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Produktuppgradering",
+        "items": {
+          "0": "Vi förbehåller oss rätten att ersätta fälgen med en starkare och tåligare modell.",
+          "1": "Om modellen har utgått uppgraderar vi kostnadsfritt till den senaste motsvarande modellen."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Kan inte överlåtas",
+        "body": "Garantin gäller endast den ursprungliga köparen och kan inte överlåtas."
+      },
+      "claimTimeframe": {
+        "title": "4. Tidsfrist för reklamation",
+        "items": {
+          "0": "Problem med ersättningsprodukter måste anmälas inom 7 dagar efter mottagandet.",
+          "1": "Garantin beräknas från det ursprungliga inköpsdatumet och börjar inte om efter ett byte."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Undantag",
+      "intro": "Garantin täcker inte:",
+      "items": {
+        "0": "Felaktig montering eller service utförd av en obehörig tekniker.",
+        "1": "Montering av inkompatibla delar, tillbehör eller däck.",
+        "2": "Skador från olyckor, oavsiktliga stötar, felanvändning, värme eller avsteg från användningsriktlinjerna.",
+        "3": "Problem med ekrar, ekernipplar eller montering om vårt team inte har byggt hjulet.",
+        "4": "Normalt slitage, till exempel på lager och dekaler."
+      }
+    },
+    "contact": {
+      "title": "Kontakt",
+      "emailLabel": "E-post:",
+      "submitClaim": "Skicka in ett garantiärende"
+    }
+  }
+}

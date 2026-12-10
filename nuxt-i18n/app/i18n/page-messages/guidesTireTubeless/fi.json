@@ -1,0 +1,57 @@
+{
+  "title": "Tubeless-renkaiden yleiskatsaus",
+  "images": {
+    "constructionAlt": "Vertailu maantiepyörän tubeless-renkaista, sisärenkaallisista renkaista ja tuubirenkaista",
+    "constructionCaption": "Rakenteiden erot: sisärengas, tubeless ja tuubirengas",
+    "performanceAlt": "Kaavio tubeless-renkaiden, sisärenkaallisten renkaiden ja tuubirenkaiden eduista ja haitoista",
+    "performanceCaption": "Suorituskykymatriisi: vierintävastus, suojaus ja mukavuus"
+  },
+  "definitions": {
+    "title": "Järjestelmien määritelmät",
+    "innerTube": {
+      "title": "Sisärengasjärjestelmä",
+      "description": "Perinteinen ratkaisu: rengas ja sisärengas. Ilmatäytteinen sisärengas on ulkorenkaan sisällä.",
+      "label": "Yleinen yhteensopivuus"
+    },
+    "tubeless": {
+      "title": "Tubeless-järjestelmä",
+      "description": "Sisärengasta ei tarvita. Rengas, erityinen vanne ja venttiili muodostavat ilmatiiviin kammion samalla tavoin kuin autonrenkaassa.",
+      "label": "Suorituskyvyn standardi"
+    },
+    "button": "Tarkista tekniset tiedot"
+  },
+  "suitability": {
+    "title": "Sopiiko tubeless minulle?",
+    "innerTube": "Jos ajat työmatkoja tai rauhallisia vapaa-ajan lenkkejä, sisärengas riittää ja vaatii vain vähän huoltoa.",
+    "tubeless": "Jos ajat epätasaisessa maastossa, haluat pienemmän vierintävastuksen tai tarvitset parempaa rengasrikkojen suojaa, tubeless voi olla sopivampi vaihtoehto.",
+    "noteTitle": "Huomautus",
+    "note": "Jos olet aiemmin käyttänyt alumiinivannetta perinteisen sisärenkaan ja ulkorenkaan kanssa ja suunnittelet siirtymistä tubeless-järjestelmään, tarkista ensin yllä oleva vanteen poikkileikkauskuva. Tubeless-yhteensopiviksi suunnitellut vanteet tukevat sekä sisärenkaan käyttöä että tubeless-renkaita. Jos vanteesi vastaa ensimmäistä esimerkkiä, joka on suunniteltu vain perinteiseen sisärenkaalliseen käyttöön, se ei sovi tubeless-renkaille ja se on vaihdettava."
+  },
+  "advantages": {
+    "title": "Tärkeimpien etujen yleiskatsaus",
+    "selfSealing": {
+      "title": "Itsestään tiivistyvä",
+      "description": "Tiivistysneste voi sulkea pienet reiät automaattisesti. Sisärenkaaseen ei myöskään tule puristumisesta aiheutuvia snakebite-reikiä."
+    },
+    "lowerPressure": {
+      "title": "Matalampi paine",
+      "description": "Tubeless-järjestelmän paine on tarkistettava kyseisen renkaan, vanteen ja kiekon valmistajien asiakirjoista. Tämä sivu ei määritä hookless-järjestelmille yleistä enimmäispainetta. Noudata kaikkia soveltuvia asiakirjoja ja niistä alinta raja-arvoa."
+    },
+    "rollingResistance": {
+      "title": "Vierintävastus",
+      "description": "Sisärenkaan ja renkaan välisen kitkan vähentäminen voi parantaa vierintänopeutta."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Asennusohje",
+      "description": "Kuvitetut vaiheittaiset ohjeet",
+      "button": "Näytä asennusvaiheet"
+    },
+    "pressure": {
+      "title": "Paineen tarkistus",
+      "description": "Tarkista renkaan, vanteen ja kuormituksen vaatimukset sekä lähdeasiakirjojen raja-arvot",
+      "button": "Tarkista paine"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "title": "Skadade eller förlorade varor",
+  "alert": "Kontrollera paketet noggrant innan du kvitterar leveransen.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Ta emot paketet utan anmärkning",
+      "items": {
+        "0": "Om paketet är helt kan du kvittera leveransen.",
+        "1": "Om du upptäcker en skada ska du anteckna den på följesedeln eller vägra ta emot paketet. Varorna skickas tillbaka till oss.",
+        "2": "Om du behöver göra en reklamation hos transportören får du ett reklamationsnummer. Ge numret till vår kundtjänst så att vi kan följa leveransen. När vi har fått tillbaka varorna ordnar vi en ny leverans inom"
+      },
+      "reshipmentWindow": "10 arbetsdagar",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Skadad vara mottagen",
+      "items": {
+        "0": "Om varorna är skadade vid leveransen men du tar emot dem utan att anmäla skadan kan transportören inte hållas ansvarig.",
+        "1": "I så fall behöver du själv köpa ersättningsprodukter."
+      }
+    },
+    "transit": {
+      "title": "Skador under transport",
+      "items": {
+        "packaging": "Om paketet verkar helt men produkten är allvarligt skadad efter transporten ska du spara fraktsedeln, förpackningen och tillhörande material.",
+        "contactPrefix": "Kontakta oss inom",
+        "contactWindow": "7 dagar efter mottagandet",
+        "contactEmailPrefix": " via e-post ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Förlorad försändelse",
+      "items": {
+        "contactPrefix": "Kontakta oss omedelbart",
+        "contactEmailPrefix": " via e-post ",
+        "contactSuffix": "om försändelsen försvinner under transporten.",
+        "insured": "Alla försändelser är försäkrade, och vi hjälper dig med skadeanmälan."
+      }
+    }
+  }
+}

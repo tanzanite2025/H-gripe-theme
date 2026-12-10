@@ -36,9 +36,11 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
 <template>
   <DialogPortal>
     <DialogOverlay
+      data-slot="dialog-scroll-overlay"
       class="fixed inset-0 z-50 grid place-items-center overflow-x-hidden overflow-y-auto overscroll-contain bg-black/80 px-4 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
     >
       <DialogContent
+        data-slot="dialog-scroll-content"
         :data-size="size"
         :class="
           cn(

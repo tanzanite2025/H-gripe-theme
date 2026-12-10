@@ -153,10 +153,9 @@ const handleTabKeydown = (event: KeyboardEvent, currentIndex: number) => {
 
 const syncDialogStack = (isOpen: boolean) => {
   if (isOpen && !unregisterDialogStack) {
-    unregisterDialogStack = dialogStack.register(dialogStackId, () => {
-      close()
-    }, {
+    unregisterDialogStack = dialogStack.register(dialogStackId, close, {
       priority: 12000,
+      closeOnBrowserBack: close,
     })
     return
   }

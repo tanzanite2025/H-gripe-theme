@@ -1,0 +1,22 @@
+{
+  "title": "Toimitusohjeet",
+  "intro": "Tällä sivulla kerrotaan toimituksistamme, kuten tilausten käsittelyajoista, toimitusvaihtoehdoista ja siitä, mitä kansainvälisissä tilauksissa kannattaa ottaa huomioon.",
+  "sections": {
+    "overview": {
+      "title": "Yleiskatsaus",
+      "body": "Kokoamme tänne kiekkosarjojen ja osien tärkeimmät toimitusohjeet. Lisäämme myöhemmin aluekohtaisia esimerkkejä, tavanomaisia toimitusaikoja ja linkkejä tarkempiin ohjeisiin."
+    },
+    "processing": {
+      "title": "Tilauksen käsittely ja valmistelu",
+      "body": "Käsittelyaika voi vaihdella sen mukaan, onko kiekkosarja varastossa vai kootaanko se tilauksesta. Kerromme, kuinka kauan tilauksen valmistelu yleensä kestää ennen sen luovuttamista kuljetusliikkeelle ja miten tilaustyönä tehtävä kiekkojen kokoaminen vaikuttaa tähän."
+    },
+    "international": {
+      "title": "Kansainväliset toimitukset ja tullaus",
+      "body": "Kansainvälisissä toimituksissa tullaus ja paikalliset tuontimaksut voivat vaikuttaa toimitusaikaan. Lisäämme tähän myöhemmin tavallisia toimituskohteita, esimerkkejä tuontimaksujen käsittelystä ja tiedot lähetyksen mukana mahdollisesti toimitettavista asiakirjoista."
+    },
+    "comingSoon": {
+      "title": "Lisätietoja tulossa",
+      "body": "Jos tarvitset tarkempia toimitustietoja nyt, ota yhteyttä asiakaspalveluumme ja kerro, missä maassa olet ja mistä tuotteista olet kiinnostunut. Saat meiltä ajantasaiset tiedot sillä välin, kun täydennämme tätä sivua."
+    }
+  }
+}

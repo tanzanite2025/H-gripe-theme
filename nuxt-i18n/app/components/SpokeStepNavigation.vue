@@ -7,12 +7,12 @@
       v-if="showPrevious"
       type="button"
       class="spoke-step-navigation__button spoke-step-navigation__button--previous"
-      :aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.stepPrevious', '上一步')"
+      :aria-label="previousLabel || t('resourcesSpokeCalculator.calculator.physicalCorrections.stepPrevious', '上一步')"
       @click="emit('previous')"
     >
       <span aria-hidden="true">←</span>
       <span class="spoke-step-navigation__label">
-        {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepPrevious', '上一步') }}
+        {{ previousLabel || t('resourcesSpokeCalculator.calculator.physicalCorrections.stepPrevious', '上一步') }}
       </span>
     </button>
     <span v-else class="spoke-step-navigation__spacer" aria-hidden="true" />
@@ -28,11 +28,11 @@
           v-if="showNext"
           type="button"
           class="spoke-step-navigation__button spoke-step-navigation__button--next"
-          :aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.stepNext', '下一步')"
+          :aria-label="nextLabel || t('resourcesSpokeCalculator.calculator.physicalCorrections.stepNext', '下一步')"
           @click="emit('next')"
         >
           <span class="spoke-step-navigation__label">
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepNext', '下一步') }}
+            {{ nextLabel || t('resourcesSpokeCalculator.calculator.physicalCorrections.stepNext', '下一步') }}
           </span>
           <span aria-hidden="true">→</span>
         </button>
@@ -50,9 +50,13 @@ withDefaults(defineProps<{
   currentStep: number
   showPrevious?: boolean
   showNext?: boolean
+  previousLabel?: string
+  nextLabel?: string
 }>(), {
   showPrevious: false,
   showNext: true,
+  previousLabel: '',
+  nextLabel: '',
 })
 
 const emit = defineEmits<{
@@ -92,10 +96,10 @@ const { t } = useI18n()
   align-items: center;
   gap: 0.45rem;
   padding: 0.45rem 0.8rem;
-  border: 1px solid rgba(5, 150, 105, 0.24);
+  border: 1px solid rgba(15, 23, 42, 0.14);
   border-radius: 9999px;
-  background: rgba(5, 150, 105, 0.08);
-  color: #047857;
+  background: rgba(255, 255, 255, 0.86);
+  color: #334155;
   font-family: var(--tz-font-ui);
   font-size: 14px;
   font-weight: 800;
@@ -110,23 +114,23 @@ const { t } = useI18n()
 
 .spoke-step-navigation__button--next {
   justify-self: end;
-  background: #059669;
-  border-color: #059669;
+  background: #0f172a;
+  border-color: #0f172a;
   color: #ffffff;
 }
 
 .spoke-step-navigation__button:hover {
-  border-color: #059669;
-  box-shadow: 0 6px 14px rgba(5, 150, 105, 0.16);
+  border-color: #475569;
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.12);
   transform: translateY(-1px);
 }
 
 .spoke-step-navigation__button--next:hover {
-  background: #047857;
+  background: #1e293b;
 }
 
 .spoke-step-navigation__button:focus-visible {
-  outline: 2px solid #059669;
+  outline: 2px solid #475569;
   outline-offset: 3px;
 }
 

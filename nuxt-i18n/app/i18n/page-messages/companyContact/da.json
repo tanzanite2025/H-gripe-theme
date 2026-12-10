@@ -1,0 +1,66 @@
+{
+  "title": "Kontakt",
+  "hero": {
+    "title": "Global",
+    "joiner": " ",
+    "highlight": "forbindelse",
+    "description": "Fra vores produktionsbase i Xiamen til vores globale hovedkontor i Hongkong betjener vi partnere verden over effektivt og præcist."
+  },
+  "serviceEntry": {
+    "eyebrow": "Kontakt os",
+    "title": "Start en samtale med vores team.",
+    "description": "Kontakt os via e-mail eller servicechat for produktrådgivning, forhandlerforespørgsler, OEM/ODM-projekter eller hjælp til ordrer. Beskeder i chatten behandles i vores eksisterende supportindbakke.",
+    "actions": {
+      "email": {
+        "label": "E-mail",
+        "unavailable": "E-mail-support"
+      },
+      "chat": {
+        "label": "Online rådgivning",
+        "value": "Åbn servicechat"
+      }
+    },
+    "panel": {
+      "status": "Supportkanal tilgængelig",
+      "title": "Tal med vores supportteam",
+      "description": "Brug servicechatten til at tale direkte med teamet uden at udfylde en separat kontaktformular.",
+      "button": "Åbn servicechat"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Globalt hovedkontor",
+      "region": "Hongkong",
+      "description": "Strategisk knudepunkt for international handel, logistik og kundesupport verden over."
+    },
+    "xiamen": {
+      "title": "Produktions- og udviklingsbase",
+      "region": "Xiamen, Kina",
+      "description": "Moderne anlæg til carbonfiberopbygning, præcisionsstøbning og grundige tests."
+    }
+  },
+  "bank": {
+    "title": "Oplysninger til bankoverførsel (B2B/engros)",
+    "description": "Til engrospartnere og OEM/ODM-kunder.",
+    "secureInfo": "Sikre oplysninger",
+    "beneficiaryName": "Modtagernavn",
+    "bankName": "Banknavn",
+    "accountDetails": "Konto- og SWIFT-oplysninger",
+    "accountDetailsIntro": "Af sikkerhedsmæssige årsager oplyses de fulde overførselsoplysninger (kontonummer og SWIFT) kun på din officielle ",
+    "proformaInvoice": "proformafaktura",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "SIKKERHEDSMEDDELELSE",
+    "securityNoticeBefore": "Vi ændrer ",
+    "securityNoticeNever": "ALDRIG",
+    "securityNoticeAfter": " vores bankkonto via e-mailmeddelelse. Hvis du modtager en e-mail om, at vores bankoplysninger er ændret, skal du straks kontakte os telefonisk eller via WhatsApp for at få ændringen bekræftet, før du betaler."
+  },
+  "locationMap": {
+    "title": "Vores placering",
+    "getDirections": "Få rutevejledning",
+    "openGoogle": "Åbn i Google Maps",
+    "openApple": "Åbn i Apple Kort",
+    "loadMap": "Indlæs interaktivt kort",
+    "previewAlt": "Kortforhåndsvisning",
+    "iframeTitle": "Google-kort"
+  }
+}

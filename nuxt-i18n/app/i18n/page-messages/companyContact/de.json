@@ -1,0 +1,66 @@
+{
+  "title": "Kontakt",
+  "hero": {
+    "title": "Globale",
+    "joiner": " ",
+    "highlight": "Vernetzung",
+    "description": "Von unserer Produktionsstätte in Xiamen bis zu unserem globalen Hauptsitz in Hongkong betreuen wir Partner weltweit effizient und präzise."
+  },
+  "serviceEntry": {
+    "eyebrow": "Kontaktieren Sie uns",
+    "title": "Sprechen Sie mit unserem Team.",
+    "description": "Bei Fragen zu Produkten, Händleranfragen, OEM/ODM-Projekten oder Bestellungen erreichen Sie uns per E-Mail oder über den Service-Chat. Chat-Nachrichten werden in unserem bestehenden Support-Postfach bearbeitet.",
+    "actions": {
+      "email": {
+        "label": "E-Mail",
+        "unavailable": "E-Mail-Support"
+      },
+      "chat": {
+        "label": "Online-Beratung",
+        "value": "Service-Chat öffnen"
+      }
+    },
+    "panel": {
+      "status": "Support-Kanal verfügbar",
+      "title": "Sprechen Sie mit unserem Support-Team",
+      "description": "Über den Service-Chat erreichen Sie unser Team direkt, ohne ein separates Kontaktformular auszufüllen.",
+      "button": "Service-Chat öffnen"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Globaler Hauptsitz",
+      "region": "Hongkong",
+      "description": "Strategischer Standort für internationalen Handel, Logistik und weltweiten Kundensupport."
+    },
+    "xiamen": {
+      "title": "Produktions- und Forschungsstandort",
+      "region": "Xiamen, China",
+      "description": "Moderne Produktionsstätte für Carbonfaser-Layup, präzise Formgebung und gründliche Prüfungen."
+    }
+  },
+  "bank": {
+    "title": "Bankverbindung für Überweisungen (B2B/Großhandel)",
+    "description": "Für Großhandelspartner und OEM/ODM-Kunden.",
+    "secureInfo": "Sicherheitsinformationen",
+    "beneficiaryName": "Name des Zahlungsempfängers",
+    "bankName": "Name der Bank",
+    "accountDetails": "Konto- und SWIFT-Angaben",
+    "accountDetailsIntro": "Aus Sicherheitsgründen erhalten Sie die vollständigen Überweisungsdaten (Kontonummer und SWIFT) ausschließlich auf Ihrer offiziellen ",
+    "proformaInvoice": "Pro-forma-Rechnung",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "SICHERHEITSHINWEIS",
+    "securityNoticeBefore": "Wir werden unsere Bankverbindung per E-Mail ",
+    "securityNoticeNever": "NIEMALS",
+    "securityNoticeAfter": " ändern. Wenn Sie eine E-Mail mit einer angeblichen Änderung unserer Bankdaten erhalten, kontaktieren Sie uns bitte vor einer Zahlung telefonisch oder über WhatsApp, damit wir die Angaben bestätigen können."
+  },
+  "locationMap": {
+    "title": "Unser Standort",
+    "getDirections": "Route planen",
+    "openGoogle": "In Google Maps öffnen",
+    "openApple": "In Apple Karten öffnen",
+    "loadMap": "Interaktive Karte laden",
+    "previewAlt": "Kartenvorschau",
+    "iframeTitle": "Google-Karte"
+  }
+}

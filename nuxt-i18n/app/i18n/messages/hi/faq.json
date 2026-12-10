@@ -13,6 +13,7 @@
     "loadingAnswers": "उत्तर लोड हो रहे हैं",
     "illustrationAlt": "FAQ चित्र",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "स्रोत पृष्ठ देखें",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "उत्तर लोड नहीं हो सके। कृपया फिर प्रयास करें।",

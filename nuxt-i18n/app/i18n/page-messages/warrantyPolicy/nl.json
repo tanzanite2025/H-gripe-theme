@@ -1,0 +1,63 @@
+{
+  "title": "Uitgebreid garantiebeleid",
+  "sections": {
+    "applicableProducts": {
+      "title": "In aanmerking komende producten",
+      "items": {
+        "0": "Dit beleid geldt voor alle in aanmerking komende wielen en velgen.",
+        "1": "Met het productfilter op onze website kun je zien tot welke serie je wielset behoort."
+      }
+    },
+    "coverageOptions": {
+      "title": "Garantieopties",
+      "items": {
+        "0": "Garantie van 5 jaar: geldig vanaf de aankoopdatum, zonder extra kosten.",
+        "1": "Levenslange garantie: upgrade naar levenslange dekking voor 100 USD per velg."
+      }
+    },
+    "policyConditions": {
+      "title": "Garantievoorwaarden",
+      "manufacturingDefects": {
+        "title": "1. Fabricagefouten",
+        "items": {
+          "0": "Binnen 30 dagen na ontvangst: we vervangen de velg en betalen de verzendkosten.",
+          "1": "Na 31 dagen, binnen de garantieperiode: we vervangen de velg, maar de klant betaalt de verzendkosten."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Productupgrade",
+        "items": {
+          "0": "We behouden ons het recht voor je velg te vervangen door een sterker en duurzamer model.",
+          "1": "Is het model uit productie genomen, dan bieden we kosteloos het nieuwste gelijkwaardige model aan."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Niet overdraagbaar",
+        "body": "Deze garantie geldt alleen voor de oorspronkelijke koper en kan niet worden overgedragen."
+      },
+      "claimTimeframe": {
+        "title": "4. Termijn voor claims",
+        "items": {
+          "0": "Problemen met vervangende producten moeten binnen 7 dagen na ontvangst worden gemeld.",
+          "1": "De garantieperiode wordt berekend vanaf de oorspronkelijke aankoopdatum en begint na vervanging niet opnieuw."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Uitsluitingen",
+      "intro": "Deze garantie dekt geen:",
+      "items": {
+        "0": "Onjuiste montage of onderhoud door niet-erkende monteurs.",
+        "1": "Montage van incompatibele onderdelen, accessoires of banden.",
+        "2": "Schade door een val of botsing, verkeerd gebruik, hitte of het niet volgen van de gebruiksinstructies.",
+        "3": "Problemen met spaken, nippels of het wiel als ons team het wiel niet heeft opgebouwd.",
+        "4": "Normale slijtage, zoals aan lagers en stickers."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "emailLabel": "E-mail:",
+      "submitClaim": "Een claim indienen"
+    }
+  }
+}

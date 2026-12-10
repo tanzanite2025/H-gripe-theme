@@ -1,0 +1,45 @@
+{
+  "title": "Ons verhaal",
+  "eyebrow": "Ons verhaal",
+  "intro": "Onze geschiedenis is gevormd door onze overtuiging dat we het proces volledig in eigen hand moeten houden. Dat bepaalt hoe we hoogwaardige fietsonderdelen ontwerpen, bouwen en ondersteunen.",
+  "hero": {
+    "imageAlt": "Onze ingenieurs en fietsers bespreken productontwikkeling",
+    "caption": "Ingenieurs en fietsers geven samen vorm aan de volgende stap."
+  },
+  "timeline": {
+    "ariaLabel": "Mijlpalen in ons verhaal",
+    "phaseLabel": "Fase",
+    "milestones": {
+      "belief": {
+        "title": "De overtuiging",
+        "body": "Ons verhaal begon met een duidelijke overtuiging: hoogwaardige carbon onderdelen vragen om meer dan goede materialen. Ze vragen om volledige controle."
+      },
+      "problem": {
+        "title": "Het probleem dat we zagen",
+        "body": "Als ingenieurs en fietsers zagen we te veel producten die via versnipperde processen werden gemaakt, waarbij ontwerp, productie en kwaliteitscontrole gescheiden waren. Dat leidde tot wisselende kwaliteit, trage communicatie en vermijdbare risico’s."
+      },
+      "firstFocus": {
+        "title": "Onze eerste focus",
+        "body": "We begonnen met carbon velgen, een van de technisch meest veeleisende fietsonderdelen. Van de lay-upstructuur en harscontrole tot slagvastheid: bij elke keuze stonden prestaties en veiligheid voorop."
+      },
+      "completeSystems": {
+        "title": "Complete systemen",
+        "body": "Naarmate onze mogelijkheden groeiden, gingen we ook complete wielsets en carbon sturen maken. Niet om het assortiment simpelweg uit te breiden, maar om ervoor te zorgen dat alle onderdelen als één systeem samenwerken."
+      },
+      "builtInHouse": {
+        "title": "In eigen huis gebouwd",
+        "body": "Partners wereldwijd vertrouwen tegenwoordig op onze OEM- en ODM-oplossingen. Van ontwerp en engineering tot productie en testen, alles gebeurt in eigen huis. Zo leveren we constante kwaliteit, betrouwbare levertijden en producten die aansluiten bij de verwachtingen van internationale markten."
+      },
+      "partnerships": {
+        "title": "Langdurige partnerschappen",
+        "body": "We geloven dat langdurige partnerschappen draaien om transparantie, stabiele kwaliteit en verantwoordelijkheid. Dat principe blijft leidend in ons werk met merken, distributeurs en fietsers wereldwijd. Of we nu een nieuw product ontwikkelen of een bestaand ontwerp opschalen, we werken als verlengstuk van het team van onze partners."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Ontdek het werk achter ons verhaal",
+    "body": "Bekijk de fabriek, de productiestappen en de kwaliteitssystemen die onze producten ondersteunen.",
+    "button": "Fabriek"
+  },
+  "feedbackTitle": "Deel je feedback over ons verhaal"
+}

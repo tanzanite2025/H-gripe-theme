@@ -1,0 +1,45 @@
+{
+  "title": "Verifica della garanzia",
+  "subtitle": "Verifica lo stato della garanzia del prodotto",
+  "loginRequired": "Accedi per verificare la garanzia del prodotto.",
+  "loginButton": "Accedi",
+  "inputLabel": "Inserisci il numero d’ordine:",
+  "inputPlaceholder": "Ad esempio: TZ202608230001",
+  "checkButton": "Verifica",
+  "helpText": "Dopo la spedizione, usa il numero d’ordine per consultare gli articoli spediti e il periodo di garanzia residuo.",
+  "months": "mesi",
+  "days": "giorni",
+  "result": {
+    "valid": "Garanzia valida",
+    "expired": "Garanzia scaduta",
+    "notFound": "Spedizione non trovata"
+  },
+  "fields": {
+    "orderNumber": "Numero d’ordine",
+    "productType": "Tipo di prodotto",
+    "productName": "Nome del prodotto",
+    "shipDate": "Data di spedizione",
+    "warrantyPeriod": "Periodo di garanzia",
+    "warrantyUntil": "Garanzia fino al",
+    "remaining": "Tempo residuo",
+    "expiredAgo": "Scaduta da {days} giorni"
+  },
+  "records": {
+    "title": "Storico degli interventi",
+    "noRecords": "Nessun intervento registrato"
+  },
+  "actions": {
+    "checkAnother": "Verifica un altro ordine",
+    "contactSupport": "Contatta l’assistenza clienti"
+  },
+  "errors": {
+    "notFoundMessage": "Non è stato trovato un record di spedizione per il numero d’ordine: {code}",
+    "checkTips": {
+      "0": "Verifica di aver inserito il numero d’ordine esattamente come appare nell’ordine.",
+      "1": "Contatta l’assistenza se non riesci a trovare la spedizione dell’ordine."
+    },
+    "errorContact": "Se ritieni che si tratti di un errore, contattaci."
+  },
+  "cardDesc": "Inserisci il numero d’ordine per consultare gli articoli spediti, la garanzia residua e lo storico degli interventi.",
+  "checkNow": "Verifica ora"
+}

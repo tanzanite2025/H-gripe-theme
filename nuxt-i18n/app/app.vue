@@ -18,7 +18,6 @@
       </template>
     </SidePanel>
 
-    <StorefrontChatEntryHandle />
     <StorefrontClientOverlaysDeferred />
     
     <!-- Cookie 同意弹窗 -->
@@ -36,10 +35,10 @@ import { useAuth } from '~/composables/useAuth'
 import { useProductCategories } from '~/composables/useProductCategories'
 import { useSiteSettings } from '~/composables/usePublicSettings'
 import { useShopCategories } from '~/composables/useShopCategories'
+import { scheduleStorefrontChatUnreadCountUpdates } from '~/composables/useStorefrontChatUnreadCount'
 import localeManifest from '~/i18n/locales.manifest'
 import CookieConsentDeferred from '~/components/CookieConsentDeferred.vue'
 import StorefrontClientOverlaysDeferred from '~/components/StorefrontClientOverlaysDeferred.vue'
-import StorefrontChatEntryHandle from '~/components/StorefrontChatEntryHandle.vue'
 import { scheduleDeferredClientWork } from '~/utils/clientDeferredWork'
 import {
   createStorefrontPreconnectLinks,
@@ -54,6 +53,7 @@ import {
 } from '~/utils/storefrontFonts'
 
 const auth = useAuth()
+scheduleStorefrontChatUnreadCountUpdates(() => auth.user.value?.id)
 const runtimeConfig = useRuntimeConfig()
 const requestUrl = useRequestURL()
 const { siteSettings } = useSiteSettings()

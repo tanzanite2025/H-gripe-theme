@@ -1,0 +1,45 @@
+{
+  "title": "La nostra storia",
+  "eyebrow": "La nostra storia",
+  "intro": "La nostra storia nasce dalla convinzione che servano controllo completo e produzione interna. È il modo in cui progettiamo, realizziamo e supportiamo componenti per il ciclismo ad alte prestazioni.",
+  "hero": {
+    "imageAlt": "I nostri ingegneri e ciclisti discutono dello sviluppo dei prodotti",
+    "caption": "Ingegneri e ciclisti danno forma alla prossima tappa del percorso."
+  },
+  "timeline": {
+    "ariaLabel": "Le tappe della nostra storia",
+    "phaseLabel": "Fase",
+    "milestones": {
+      "belief": {
+        "title": "La convinzione",
+        "body": "La nostra storia è iniziata con una convinzione precisa: i componenti in carbonio ad alte prestazioni richiedono più di buoni materiali, richiedono un controllo completo."
+      },
+      "problem": {
+        "title": "Il problema che abbiamo visto",
+        "body": "Come ingegneri e ciclisti, abbiamo visto troppi prodotti realizzati con processi frammentati, in cui progettazione, produzione e controllo qualità erano separati. Ne risultavano qualità discontinua, comunicazioni lente e rischi evitabili."
+      },
+      "firstFocus": {
+        "title": "Il nostro primo obiettivo",
+        "body": "Abbiamo iniziato con i cerchi in carbonio, tra i componenti tecnicamente più impegnativi del ciclismo. Dalla struttura della laminazione al controllo della resina e alla resistenza agli urti, ogni scelta è stata guidata da prestazioni e sicurezza."
+      },
+      "completeSystems": {
+        "title": "Sistemi completi",
+        "body": "Con la crescita delle nostre capacità, siamo passati naturalmente alle ruote complete e ai manubri in carbonio. Non per ampliare la gamma a ogni costo, ma per far funzionare ogni componente come parte di un sistema completo."
+      },
+      "builtInHouse": {
+        "title": "Produzione interna",
+        "body": "Oggi i partner di tutto il mondo si affidano alle nostre soluzioni OEM e ODM. Dalla progettazione e ingegneria alla produzione e ai test, realizziamo tutto internamente. Possiamo così offrire qualità costante, tempi affidabili e prodotti in linea con le aspettative dei mercati globali."
+      },
+      "partnerships": {
+        "title": "Collaborazioni di lungo periodo",
+        "body": "Crediamo che le collaborazioni durature si basino su trasparenza, qualità costante e responsabilità. Questo principio guida il nostro lavoro con marchi, distributori e ciclisti in tutto il mondo. Che si tratti di sviluppare un nuovo prodotto o ampliare un progetto esistente, lavoriamo come un’estensione del team dei nostri partner."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Scopri il lavoro dietro la nostra storia",
+    "body": "Scopri la fabbrica, i processi produttivi e i sistemi di qualità che sostengono i nostri prodotti.",
+    "button": "Fabbrica"
+  },
+  "feedbackTitle": "Condividi il tuo feedback sulla nostra storia"
+}

@@ -1,0 +1,129 @@
+{
+  "title": "Tehdas",
+  "intro": {
+    "history": {
+      "title": "Historia ja asiantuntemus",
+      "description": "Alkoi vuonna 2013 Xiamenissa, Kiinassa. Olemme erikoistuneet hiilikuituisten polkupyörien vanteiden ja pyörien valmistukseen, innovoimme ja teollistamme menestyksekkäästi kevyiden hiilikuituvanteiden tarjontaa polkupyöräteollisuudelle."
+    },
+    "scale": {
+      "title": "Mittakaava ja kapasiteetti",
+      "description": "Yli 20 kokenutta tutkimus- ja kehitysinsinööriä (R&D) ja yli 250 työntekijää. Kuukausikapasiteetti on 25,000 vannetta. Kaikki vanteet käyvät läpi 100%:n laatutestauksen ja tarkastuksen UCI/ISO-standardien varmistamiseksi."
+    },
+    "innovation": {
+      "title": "Innovaatio ja tekniikka",
+      "description": "Useat patentoidut tekniikat tukevat tuotantoa. Käytämme pääasiassa Toray-hiilikuitua, mukaan lukien T700 sekoitettuna T800/T1000:een tasapainottaaksemme painoa, jäykkyyttä ja kestävyyttä."
+    },
+    "leader": {
+      "title": "Toimialan johtaja",
+      "description": "Olemme luotettava OEM/ODM-toimittaja hiilikuituvanneteollisuudessa, jolla on vahvat suhteet polkupyöräbrändeihin maailmanlaajuisesti."
+    }
+  },
+  "process": {
+    "title": "Valmistusprosessi",
+    "description": "Raaka-aineesta lopulliseen pakkaukseen: tarkkuus joka vaiheessa.",
+    "stepLabel": "Vaihe"
+  },
+  "steps": {
+    "step01": {
+      "title": "Valmistele ja hallitse epoksihartsi",
+      "description": "Ostamme raaka-aineita luotettavilta toimittajilta ja valmistamme optimaalisen epoksihartsin hiilivanteisiin.",
+      "alt": "Epoksihartsin valmistuspaja"
+    },
+    "step02": {
+      "title": "Tuottaa hiiliprepregejä",
+      "description": "Erilaiset Toray Japanin hiilikuidut kyllästetään epoksihartsilla kutomakoneiden avulla hiiliprepregien valmistamiseksi.",
+      "alt": "Carbon prepreg tuotantopaja"
+    },
+    "step03": {
+      "title": "Säilytä prepregit vakaassa lämpötilassa",
+      "description": "Hiiliprepregit pidetään -5°C, vakaassa lämpötilassa, joka säilyttää hartsin optimaalisessa kunnossa. ",
+      "alt": "Carbon prepreg -varasto"
+    },
+    "step04": {
+      "title": "Leikkaa hiililevyt tarkkoihin kulmiin",
+      "description": "Arkit leikataan 0, +/-45, +/-30 ja +/-90 asteeseen, minkä jälkeen ne leikataan tarkasti koneellisesti paloiksi.",
+      "alt": "Hiililevyn leikkauspaja"
+    },
+    "step05": {
+      "title": "Valmistele laminointi vanneosille",
+      "description": "Laminointi valmistelee erilaiset vanneosat hiililevyillä, jotta tuote on helpompi järjestää ja tasapainottaa painoa, kestävyyttä ja jäykkyyttä.",
+      "alt": "Hiilivanteen laminoinnin valmistelutyöpaja"
+    },
+    "step06": {
+      "title": "Esimuotti ja käsiasetelma",
+      "description": "Teknikot levittävät kangaskerroksia käsin ulkopuolelta sisäpuolelle ja tasoittavat jokaisen päällekkäisyyden välttääkseen ryppyjä, murtumia ja ilmakuplia ennen esimuotin sulkemista.",
+      "alt": "Hiilivanteen esimuotti ja käsinasennustyöpaja"
+    },
+    "step07": {
+      "title": "Koveta vanteet lämmön ja paineen alaisena",
+      "description": "Täydelliset muotit siirtyvät muovauskoneisiin, joissa lämpöä ja painetta ohjataan ja valvotaan tarkasti kovetusuuneissa.",
+      "alt": "Hiilivanteen muovauspaja"
+    },
+    "step08": {
+      "title": "Tarkasta jokainen vanne silmämääräisesti",
+      "description": "Kaikki vanteet tarkastetaan ulkonäön ja ilmeisten vikojen varalta ennen kuin siirrytään seuraavaan prosessiin.",
+      "alt": "Hiilivanteen ulkonäön tarkastus"
+    },
+    "step09": {
+      "title": "Poraa pinnan ja venttiilin reiät",
+      "description": "Vanteet porataan ilmailuluokan CNC-koneilla komposiittikohtaisilla teräillä oikean kulman ja puhtaiden reikien varmistamiseksi.",
+      "alt": "CNC-työpaja hiilivanteille"
+    },
+    "step10": {
+      "title": "Hallitse vanteen painoa tarkasti",
+      "description": "Painostandardeja valvotaan tiukasti, ja mittaukset ovat 1 gramman tarkkuudella.",
+      "alt": "Hiilivanteen painon tunnistus"
+    },
+    "step11": {
+      "title": "Valmistele pinnat hiomalla",
+      "description": "Tarkastuksen jälkeen vanteet siirtyvät hiomapajaan valmistelemaan pintoja seuraavia prosesseja varten.",
+      "alt": "Hiilivanteiden hiontapaja"
+    },
+    "step12": {
+      "title": "Tarkenna kriittisiä pintoja",
+      "description": "Hionnan jälkeen vanteet siirtyvät hiontaan avainpintojen jalostamiseksi ja tasaisuuden varmistamiseksi.",
+      "alt": "Hiilivanteiden hiontapaja"
+    },
+    "step13": {
+      "title": "Käsittele hienoja yksityiskohtia",
+      "description": "Oma työpaja keskittyy vanteen yksityiskohtiin, joten pienet viimeistelypäätökset eivät vaaranna laatua.",
+      "alt": "Hiilivanteen yksityiskohtien käsittelypaja"
+    },
+    "step14": {
+      "title": "Suorita lisätestejä",
+      "description": "Tyhjennysreiät, pinnanreiät ja ulkonäkö tarkistetaan uudelleen ennen toimitusta.",
+      "alt": "Lisähiilivanteiden testauspaja"
+    },
+    "step15": {
+      "title": "Käytä viimeistelyjä tarvittaessa",
+      "description": "Ultrakevyet vanteet ovat maalaamattomia, kun taas perinteiset vanteet saavat maalauspajassa kiiltävän, mattapintaisen tai mukautetun viimeistelyn.",
+      "alt": "Hiilivanteiden maalauspaja"
+    },
+    "step16": {
+      "title": "Kiinnitä vesiliukumäkitarrat",
+      "description": "Vanteet, jotka vaativat vesiliukumäkitarroja, käsitellään täällä brändäystä ja grafiikkaa varten.",
+      "alt": "Hiilivanteen vesiliukumäen tarrapaja"
+    },
+    "step17": {
+      "title": "Laser carve -logot ja -merkit",
+      "description": "Vanteet, jotka vaativat laserkaiverrettuja logoja, käsitellään täällä kestävän ja tarkan viimeistelyn saamiseksi.",
+      "alt": "Hiilivanteen laserkaiverruspaja"
+    },
+    "step18": {
+      "title": "Lopputarkastus ja pakkaus",
+      "description": "Kaikki vanteet tarkastetaan uudelleen, suojataan vaahtomuovipusseilla ja pakataan huolellisesti laatikoihin.",
+      "alt": "Hiilivanteiden tarkastus- ja pakkauspaja"
+    },
+    "step19": {
+      "title": "Säilytä vanteita järjestetyssä varastossa",
+      "description": "Selkeä luokittelu ja vaatimustenmukainen varastotoiminto auttavat säilyttämään mallin ja tilauksen tarkkuuden.",
+      "alt": "Hiilivanteinen varasto"
+    }
+  },
+  "seo": {
+    "title": "Hiilipolkupyörän vanteen tehdas ja valmistusprosessi",
+    "description": "Tutustu hiilipolkupyörän vanteiden ja vanteiden valmistukseen hartsista ja prepregistä asennukseen, muovaukseen, CNC-koneistukseen, viimeistelyyn, tarkastukseen ja pakkaamiseen.",
+    "imageAlt": "CNC-työpaja hiilipolkupyörän vanteiden tehtaalla",
+    "breadcrumbHome": "Kotiin"
+  }
+}

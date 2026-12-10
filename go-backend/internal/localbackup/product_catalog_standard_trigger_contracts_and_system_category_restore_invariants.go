@@ -11,10 +11,10 @@ import (
 	"github.com/lib/pq"
 )
 
-// Version 10 serializes category writes before validating editable system category paths.
-const productCatalogStandardWriteGuardVersion = 10
+// Version 13 includes the dedicated carbon spoke category and binding.
+const productCatalogStandardWriteGuardVersion = 13
 
-// These exact bodies come from migrations 432, 439, 440, 442, 444, 445, 465 and 466. Only surrounding
+// These exact bodies come from migrations 432, 439, 440, 442, 444, 445, 465, 466, 475 and 478. Only surrounding
 // whitespace and CRLF line endings are normalized; names alone never approve a function body.
 const productCatalogSystemCategoryIdentityProtectionFunctionBody = `DECLARE
     protected_system_category_slugs CONSTANT TEXT[] := ARRAY[
@@ -24,6 +24,8 @@ const productCatalogSystemCategoryIdentityProtectionFunctionBody = `DECLARE
         'tire',
         'spoke-repair-kits',
         'spokes',
+        'spoke-nipples',
+        'carbon-spokes',
         'hub'
     ];
 BEGIN
@@ -55,6 +57,8 @@ const productCatalogSystemCategoryPathValidationFunctionBody = `DECLARE
         'tire',
         'spoke-repair-kits',
         'spokes',
+        'spoke-nipples',
+        'carbon-spokes',
         'hub'
     ];
     invalid_system_category_slug TEXT;
@@ -215,6 +219,52 @@ BEGIN
     RETURN NEW;
 END`
 
+const productCatalogCarbonSpokeProductTypeAndCategoryBindingFunctionBody = `DECLARE
+    category_slug TEXT;
+    category_enabled BOOLEAN;
+BEGIN
+    IF TG_OP = 'UPDATE'
+       AND NEW.product_type IS DISTINCT FROM OLD.product_type
+       AND (NEW.product_type = 'carbon_spoke' OR OLD.product_type = 'carbon_spoke') THEN
+        RAISE EXCEPTION 'Dedicated carbon spoke product type is immutable' USING ERRCODE = '23514';
+    END IF;
+
+    IF NEW.product_type = 'carbon_spoke' THEN
+        SELECT slug, is_enabled INTO category_slug, category_enabled
+        FROM product_categories
+        WHERE id = NEW.product_category_id;
+
+        IF category_slug IS DISTINCT FROM 'carbon-spokes' OR category_enabled IS DISTINCT FROM TRUE THEN
+            RAISE EXCEPTION 'carbon spoke products must belong to the enabled carbon-spokes system category' USING ERRCODE = '23514';
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END`
+
+const productCatalogSpokeNippleProductTypeAndCategoryBindingFunctionBody = `DECLARE
+    category_slug TEXT;
+    category_enabled BOOLEAN;
+BEGIN
+    IF TG_OP = 'UPDATE'
+       AND NEW.product_type IS DISTINCT FROM OLD.product_type
+       AND (NEW.product_type = 'spoke_nipple' OR OLD.product_type = 'spoke_nipple') THEN
+        RAISE EXCEPTION 'Dedicated spoke nipple product type is immutable' USING ERRCODE = '23514';
+    END IF;
+
+    SELECT slug, is_enabled INTO category_slug, category_enabled
+    FROM product_categories
+    WHERE id = NEW.product_category_id;
+
+    IF NEW.product_type = 'spoke_nipple' THEN
+        IF category_slug IS DISTINCT FROM 'spoke-nipples' OR category_enabled IS DISTINCT FROM TRUE THEN
+            RAISE EXCEPTION 'spoke nipple products must belong to the enabled spoke-nipples system category' USING ERRCODE = '23514';
+        END IF;
+    END IF;
+
+    RETURN NEW;
+END`
+
 const productCatalogHubProductTypeAndCategoryBindingFunctionBody = `DECLARE category_slug TEXT; category_enabled BOOLEAN;
 BEGIN
     IF TG_OP='UPDATE' AND NEW.product_type IS DISTINCT FROM OLD.product_type AND (NEW.product_type='hub' OR OLD.product_type='hub') THEN
@@ -362,6 +412,8 @@ func productCatalogApprovedStandardTriggerContracts() []productCatalogApprovedSt
 		{"products", "require_bicycle_tire_product_type_and_tire_category", "product_category_id,product_type", productCatalogBicycleTireProductTypeAndCategoryBindingFunctionBody, 23, false, false, false},
 		{"products", "require_wheelset_product_type_and_system_category_binding", "product_category_id,product_type", productCatalogWheelsetProductTypeAndCategoryBindingFunctionBody, 23, false, false, false},
 		{"products", "require_spoke_product_type_and_system_category_binding", "product_category_id,product_type", productCatalogSpokeProductTypeAndCategoryBindingFunctionBody, 23, false, false, false},
+		{"products", "require_carbon_spoke_product_type_and_system_category_binding", "product_category_id,product_type", productCatalogCarbonSpokeProductTypeAndCategoryBindingFunctionBody, 23, false, false, false},
+		{"products", "require_spoke_nipple_product_type_and_system_category_binding", "product_category_id,product_type", productCatalogSpokeNippleProductTypeAndCategoryBindingFunctionBody, 23, false, false, false},
 		{"products", "require_hub_product_type_and_system_category_binding", "hub_specification,product_category_id,product_type", productCatalogHubProductTypeAndCategoryBindingFunctionBody, 23, false, false, false},
 		{"product_variants", "require_hub_sku_specification_for_hub_products", "hub_variant_specification,manufacturer_product_identifier,product_id,standard_product_identifier", productCatalogHubVariantSpecificationBindingFunctionBody, 23, false, false, false},
 	}
@@ -415,17 +467,22 @@ FROM pg_trigger t JOIN pg_proc p ON p.oid=t.tgfoid JOIN pg_namespace namespace O
 }
 
 type productCatalogProtectedDedicatedSystemCategoryIdentities struct {
-	CarbonRimID   int64
-	BicycleTireID int64
-	WheelsetID    int64
-	SpokesID      int64
-	HubID         int64
+	CarbonRimID    int64
+	BicycleTireID  int64
+	WheelsetID     int64
+	SpokesID       int64
+	HubID          int64
+	SpokeNipplesID int64
+	CarbonSpokesID int64
 }
 
 func inspectProductCatalogRequiredDedicatedSystemCategoriesAndBindings(ctx context.Context, tx *sql.Tx) (productCatalogProtectedDedicatedSystemCategoryIdentities, error) {
 	var identities productCatalogProtectedDedicatedSystemCategoryIdentities
 	if err := tx.QueryRowContext(ctx, `
-	WITH RECURSIVE system_category_paths AS (
+	WITH RECURSIVE required_system_categories(slug) AS (
+	    VALUES ('wheelset'), ('wheel-components'), ('carbon-rim'), ('tire'), ('spoke-repair-kits'),
+	           ('spokes'), ('spoke-nipples'), ('carbon-spokes'), ('hub')
+	), system_category_paths AS (
 	    SELECT
 	        category.id AS category_id,
 	        category.id AS ancestor_id,
@@ -436,7 +493,7 @@ func inspectProductCatalogRequiredDedicatedSystemCategoriesAndBindings(ctx conte
 	        1 AS path_length,
 	        TRUE AS edges_valid
 	    FROM public.product_categories category
-	    WHERE category.slug = ANY(ARRAY['wheelset', 'wheel-components', 'carbon-rim', 'tire', 'spoke-repair-kits', 'spokes', 'hub'])
+	    JOIN required_system_categories required ON required.slug = category.slug
 
 	    UNION ALL
 
@@ -461,24 +518,22 @@ func inspectProductCatalogRequiredDedicatedSystemCategoriesAndBindings(ctx conte
 	       AND BOOL_AND(edges_valid)
 	       AND BOOL_OR(ancestor_parent_id IS NULL AND ancestor_depth = 1 AND path_length BETWEEN 1 AND 5)
 	)
-	SELECT carbon.id, tire.id, wheelset.id, spokes.id, hub.id
-	FROM public.product_categories root
-	JOIN valid_system_category_paths valid_root ON valid_root.category_id=root.id
-	JOIN public.product_categories carbon ON carbon.slug='carbon-rim'
-	JOIN valid_system_category_paths valid_carbon ON valid_carbon.category_id=carbon.id
-	JOIN public.product_categories tire ON tire.slug='tire'
-	JOIN valid_system_category_paths valid_tire ON valid_tire.category_id=tire.id
-	JOIN public.product_categories wheelset ON wheelset.slug='wheelset'
-	JOIN valid_system_category_paths valid_wheelset ON valid_wheelset.category_id=wheelset.id
-	JOIN public.product_categories repair_kits ON repair_kits.slug='spoke-repair-kits'
-	JOIN valid_system_category_paths valid_repair_kits ON valid_repair_kits.category_id=repair_kits.id
-	JOIN public.product_categories spokes ON spokes.slug='spokes'
-	JOIN valid_system_category_paths valid_spokes ON valid_spokes.category_id=spokes.id
-	JOIN public.product_categories hub ON hub.slug='hub'
-	JOIN valid_system_category_paths valid_hub ON valid_hub.category_id=hub.id
-	WHERE root.slug='wheel-components'`).Scan(&identities.CarbonRimID, &identities.BicycleTireID, &identities.WheelsetID, &identities.SpokesID, &identities.HubID); err != nil {
+	SELECT MAX(category.id) FILTER (WHERE required.slug = 'carbon-rim'),
+	       MAX(category.id) FILTER (WHERE required.slug = 'tire'),
+	       MAX(category.id) FILTER (WHERE required.slug = 'wheelset'),
+	       MAX(category.id) FILTER (WHERE required.slug = 'spokes'),
+	       MAX(category.id) FILTER (WHERE required.slug = 'hub'),
+	       MAX(category.id) FILTER (WHERE required.slug = 'spoke-nipples'),
+	       MAX(category.id) FILTER (WHERE required.slug = 'carbon-spokes')
+	FROM required_system_categories required
+	LEFT JOIN public.product_categories category ON category.slug = required.slug
+	LEFT JOIN valid_system_category_paths valid ON valid.category_id = category.id
+	HAVING COUNT(valid.category_id) = COUNT(*)`).Scan(
+		&identities.CarbonRimID, &identities.BicycleTireID, &identities.WheelsetID,
+		&identities.SpokesID, &identities.HubID, &identities.SpokeNipplesID, &identities.CarbonSpokesID,
+	); err != nil {
 		if err == sql.ErrNoRows {
-			return identities, errors.New("product restore requires all seven enabled system categories on complete, consistent paths no deeper than five levels")
+			return identities, errors.New("product restore requires all enabled system categories on complete, consistent paths no deeper than five levels")
 		}
 		return identities, err
 	}
@@ -494,7 +549,9 @@ SELECT EXISTS(
        OR (product_type<>'spoke' AND product_category_id=$4)
        OR (product_type='hub' AND product_category_id IS DISTINCT FROM $5)
        OR (product_type<>'hub' AND product_category_id=$5)
-)`, identities.CarbonRimID, identities.BicycleTireID, identities.WheelsetID, identities.SpokesID, identities.HubID).Scan(&invalid); err != nil {
+       OR (product_type='spoke_nipple' AND product_category_id IS DISTINCT FROM $6)
+       OR (product_type='carbon_spoke' AND product_category_id IS DISTINCT FROM $7)
+)`, identities.CarbonRimID, identities.BicycleTireID, identities.WheelsetID, identities.SpokesID, identities.HubID, identities.SpokeNipplesID, identities.CarbonSpokesID).Scan(&invalid); err != nil {
 		return identities, err
 	}
 	if invalid {
@@ -539,7 +596,7 @@ func lockProductCatalogWriteTablesAndValidateStandardBusinessContractsBeforeMerg
 		if err != nil {
 			return identities, err
 		}
-		if currentType != incomingType && (currentType == "carbon_rim" || incomingType == "carbon_rim" || currentType == "bicycle_tire" || incomingType == "bicycle_tire" || currentType == "wheelset" || incomingType == "wheelset" || currentType == "spoke" || incomingType == "spoke" || currentType == "hub" || incomingType == "hub") {
+		if currentType != incomingType && (currentType == "carbon_rim" || incomingType == "carbon_rim" || currentType == "bicycle_tire" || incomingType == "bicycle_tire" || currentType == "wheelset" || incomingType == "wheelset" || currentType == "spoke" || incomingType == "spoke" || currentType == "spoke_nipple" || incomingType == "spoke_nipple" || currentType == "carbon_spoke" || incomingType == "carbon_spoke" || currentType == "hub" || incomingType == "hub") {
 			return identities, errors.New("product restore cannot change an existing dedicated product type")
 		}
 	}

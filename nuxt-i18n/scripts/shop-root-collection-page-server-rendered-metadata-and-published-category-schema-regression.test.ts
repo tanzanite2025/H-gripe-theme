@@ -9,10 +9,11 @@ import { parse, type DefaultTreeAdapterMap } from 'parse5'
 import { createServer } from 'vite'
 import { createSSRApp, defineComponent, h, type Component, type Ref } from 'vue'
 import { createI18n } from 'vue-i18n'
+import localeManifest from '../app/i18n/locales.manifest.ts'
 
 const frontendDirectory = fileURLToPath(new URL('..', import.meta.url))
 const shopRootRenderingContext = {
-  route: { path: '/shop', fullPath: '/shop', query: {} as Record<string, string> },
+  route: { path: '/shop', fullPath: '/shop', query: {} as Record<string, string>, meta: {} },
   states: new Map<string, Ref>(),
   translations: {} as unknown,
   requestCategoryCatalog: async (_route: string, _options: { headers?: Record<string, string> }): Promise<unknown> => ({}),
@@ -116,10 +117,9 @@ function readShopRootServerRenderedText(node: ShopRootRenderingHtmlNode): string
 
 try {
   const page = (await compilationServer.ssrLoadModule('/app/pages/shop/index.vue')).default as Component
-  for (const locale of ['en', 'zh_cn', 'fr']) {
-    const translationLocale = locale === 'zh_cn' ? 'zh_cn' : 'en'
+  for (const { code: locale, iso } of localeManifest) {
     const messages = JSON.parse(await readFile(path.join(frontendDirectory,
-      `app/i18n/page-messages/shopRootCollectionPageSeo/${translationLocale}.json`), 'utf8'))
+      `app/i18n/page-messages/shopRootCollectionPageSeo/${locale}.json`), 'utf8'))
     const prefix = locale === 'en' ? '' : `/${locale}`
     const categoryTree = [
       { id: 1, name: locale === 'zh_cn' ? '旗舰产品' : 'Flagship Products', slug: 'wheelset', route_path: `${prefix}/shop/wheelset`, children: [
@@ -132,7 +132,12 @@ try {
     ]
 
     for (const scenario of ['published-categories', 'empty-catalog'] as const) {
-      shopRootRenderingContext.route = { path: `${prefix}/shop`, fullPath: `${prefix}/shop?currency=EUR&page=2&utm_source=regression`, query: { currency: 'EUR', page: '2', utm_source: 'regression' } }
+      shopRootRenderingContext.route = {
+        path: `${prefix}/shop`,
+        fullPath: `${prefix}/shop?currency=EUR&page=2&utm_source=regression`,
+        query: { currency: 'EUR', page: '2', utm_source: 'regression' },
+        meta: {},
+      }
       shopRootRenderingContext.states = new Map()
       const translations = createI18n({ legacy: false, locale, messages: {}, missingWarn: false, fallbackWarn: false })
       shopRootRenderingContext.translations = translations.global
@@ -157,6 +162,9 @@ try {
       assert.equal(categoryCatalogRequests, 1, 'The root page must await published categories during SSR')
       const { headTags } = await renderSSRHead(head)
       const elements = collectShopRootServerRenderedElements(parse(`<html><head>${headTags}</head><body>${bodyMarkup}</body></html>`))
+      const headings = elements.filter(element => element.tagName === 'h1')
+      assert.equal(headings.length, 1)
+      assert.equal(readShopRootServerRenderedText(headings[0]!).trim(), messages.heading)
       const titleElements = elements.filter(element => element.tagName === 'title')
       assert.equal(titleElements.length, 1)
       assert.equal(readShopRootServerRenderedText(titleElements[0]!), messages.title)
@@ -179,7 +187,7 @@ try {
       assert.equal(schema['@id'], `${schema.url}#shop-collection`)
       assert.equal(schema.name, messages.title)
       assert.equal(schema.description, messages.description)
-      assert.equal(schema.inLanguage, locale === 'zh_cn' ? 'zh-CN' : locale === 'fr' ? 'fr-FR' : 'en-US')
+      assert.equal(schema.inLanguage, iso)
       if (scenario === 'published-categories') {
         assert.equal(schema.mainEntity['@type'], 'ItemList')
         assert.equal(schema.mainEntity.numberOfItems, categoryTree.length)

@@ -17,6 +17,13 @@
       <OemOdmServices @open-inquiry="isOemOdmInquiryModalOpen = true" />
     </div>
 
+    <div class="mt-4 flex justify-end">
+      <StorefrontPageShareToolbar
+        :title="t('companyOemOdm.hero.title')"
+        :description="t('companyOemOdm.hero.description')"
+      />
+    </div>
+
     <!-- Feedback Section -->
     <div class="w-full max-w-none px-0 mt-4">
       <UserFeedbackThread
@@ -39,6 +46,7 @@ import { ref, watch } from 'vue'
 import { definePageMeta, useHead, useI18n, useLocalePath } from '#imports'
 import GlobalPartnerCollaborationInquiryModal from '~/components/company/GlobalPartnerCollaborationInquiryModal.vue'
 import OemOdmServices from '~/components/company/OemOdmServices.vue'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
@@ -47,7 +55,7 @@ const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const { canonicalUrl } = useStorefrontSeoLinks()
 const { loadPageMessages: loadOemOdmPageMessages } = usePageMessages('companyOemOdm')
-const { loadPageMessages: loadPartnershipInquiryPageMessages } = usePageMessages('companyGlobalPartners')
+const { loadPageMessages: loadPartnershipInquiryPageMessages } = usePageMessages('companyPartnerCollaborationInquiry')
 const isOemOdmInquiryModalOpen = ref(false)
 
 await Promise.all([
@@ -64,6 +72,7 @@ watch(locale, (nextLocale) => {
 
 definePageMeta({
   layout: 'products',
+  pageShareToolbarInContent: true,
   footerLabelKey: 'company.nav.oemOdm',
   footerLabelFallback: 'OEM & ODM',
 })

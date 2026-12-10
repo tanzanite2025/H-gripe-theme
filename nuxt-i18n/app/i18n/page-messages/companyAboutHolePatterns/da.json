@@ -1,0 +1,169 @@
+{
+  "title": "Brugerdefinerede carbonfælghulmønstre og borevinkler",
+  "alignmentEyebrow": "Firevinklet tilpasset boring · Lige linje",
+  "intro": "Vi modellerer normalt navetegningen, fælgdimensioner og egermønster for at tilpasse hulpositioner og vinkler, der følger egerretningerne.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Fremstillingsproces",
+    "alignmentBenefits": "Belastningsjustering og holdbarhed",
+    "customization": "Brugerdefineret boring"
+  },
+  "openVideo": "Afspil automatiseret video med vinklet fælgboring",
+  "videoCaption": "Automatiseret vinkelboring · Se bearbejdningsprocessen",
+  "lacingPhotoWall": {
+    "title": "Boret fælg og egermønster fotos",
+    "paginationLabel": "Vælg en snørefotogruppe",
+    "showPage": "Vis fotogruppe {page} af {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL / WR",
+      "label": "Venstre/højre forskudte huller og aksiale vinkler",
+      "description": "Vi understøtter venstre/højre forskudte fælghuller, der matcher hver aksial borevinkel til hulpositionen og tilsvarende navflangeforskydning."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Hulantal · Snøring",
+      "label": "Længdevinkler til egermønsteren",
+      "description": "Indstil de to langsgående borevinkler til at matche flange PCD, hulantal og snøremønsteret."
+    },
+    "alignmentPrinciple": {
+      "title": "Designet til at undgå forcerede bøjninger",
+      "description": "Match to aksiale og to langsgående vinkler sammen for at reducere tvungen bøjning ved nippeludgangen og bringe spændingsoverførsel tættere på koaksial justering.",
+      "manufacturingLimit": "At undgå forcerede bøjninger er et designmål, ikke en garanti for nøjagtig koaksial justering i det færdige hjul."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Vælg et snøremønster for at se boreretninger",
+    "introduction": "Læs tællingen af egermønster og krydsning på én flange, og sammenlign derefter de lokale detaljer for at forstå boreretningerne.",
+    "additionalSupportedPatterns": "Disse tre almindelige snøremønstre er eksempler. Vi understøtter også 2:1, G3 og andre layouts. Brug knappen \"{simulatorButtonLabel}\" for at udforske flere mønstre.",
+    "openSimulator": "Topologisimulator med åbne eger",
+    "openInteractivePreview": "Se interaktiv egermønsterstopologi",
+    "previewDialogTitle": "Udforsk snøremønstre for eger",
+    "previewLoading": "Indlæser understøttede snøremønstre...",
+    "previewDialogDescription": "Vælg et understøttet hullayout og krydsningsmønster for at se det tilsvarende egerkort.",
+    "closePreviewDialog": "Preview af tæt egermønster",
+    "previewDiagramLimit": "Hjulvisningen viser kun egermønsterstopologi. Displaykoordinater er illustrative og repræsenterer ikke borevinkler eller faktiske navdimensioner.",
+    "selectionLabel": "Vælg et snøremønster til de statiske boreillustrationer",
+    "wheelViewLabel": "32-hullers hjul · 16 eger på en flange",
+    "spokeDirectionLegend": "Lokale detaljer · Solid: egerretning",
+    "drillingAxisLegend": "Lokale detaljer · Stiplet: matchet hulakse",
+    "longitudinalViewTitle": "Længdevinkler · Lokal huldetalje",
+    "longitudinalViewDescription": "Grøn og blå viser et sæde fra hver flange, hvor hver hulakse følger sin eger gennem fælgvæggen.",
+    "axialViewTitle": "Venstre/højre forskudte huller · Aksiale vinkler",
+    "axialViewDescription": "Vi understøtter venstre/højre forskudte fælghuller (L/R) med aksiale vinkler tilpasset flangerne. WL / WR måler hver flanges afstand fra navets midterplan.",
+    "axialImageAlt": "Aksial projektion af venstre/højre forskudte fælghuller. L og R identificerer huller på hver side af fælgens midterlinje, hvor hver hulakse peger mod dens navflange. WL og WR viser flangeforskydningerne.",
+    "drawingLimit": "Disse illustrationer viser kun retningsforhold. Faktiske hulvinkler kræver tegning og dimensionsmodellering. Topologisimulatoren viser egermønster; den udsender ikke bearbejdningsvinkler.",
+    "examples": {
+      "radial": {
+        "label": "Radialt egermønster",
+        "crossingGuide": "Den grønne referenceeger løber radialt til fælgen uden at krydse en anden eger på samme flange.",
+        "description": "I det forreste fremspring løber eger radialt mellem flange og fælg. De langsgående hulakser følger dem, mens aksial justering stadig afhænger af begge flangepositioner.",
+        "wheelImageAlt": "En-flange billede af et 32-hullers radialt snøret hjul, der viser alle 16 eger på den flange. Den grønne referenceeger har ingen krydsninger med samme flange.",
+        "longitudinalImageAlt": "Separate lokale detaljer af to radial-snøresæder med langsgående hulakser efter radiale eger gennem fælgvæggen."
+      },
+      "twoCross": {
+        "label": "2-kryds egermønster",
+        "crossingGuide": "Følg den grønne referenceeger fra nav til fælg: 1 og 2 markerer krydsninger med eger på samme flange.",
+        "description": "To-kryds betyder, at hver eger krydser to andre eger, der er fastgjort til den samme flange. Dens tilgang til fælgen vipper væk fra den lokale radius, så den langsgående hulakse skal følge egerne.",
+        "wheelImageAlt": "En-flange billede af et 32-hullers to-kryds hjul, der viser alle 16 eger på den flange. Krydsning 1 og 2 er markeret langs den grønne referenceeger fra nav til fælg.",
+        "longitudinalImageAlt": "Adskil lokale detaljer om to to-krydssæder, hvor hver hulakse følger dens egers hældning gennem fælgvæggen."
+      },
+      "threeCross": {
+        "label": "3-kryds egermønster",
+        "crossingGuide": "Følg den grønne referenceeger fra nav til fælg: 1, 2 og 3 markerer krydsninger med eger på samme flange.",
+        "description": "Tre-kryds betyder, at hver eger krydser tre andre eger, der er fastgjort til den samme flange. Dens tilgang til fælgen adskiller sig fra to-kryds egermønster, så de langsgående borevinkler skal matches igen.",
+        "wheelImageAlt": "En-flange billede af et 32-hullers tre-kryds hjul, der viser alle 16 eger på den flange. Krydsning 1, 2 og 3 er markeret langs den grønne referenceeger fra nav til fælg.",
+        "longitudinalImageAlt": "Separate lokale detaljer af to tre-kryds sæder, med langsgående hulakser justeret til egernes tilgangsretninger."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Fra tegningsbaseret simulering til bearbejdning",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simuler geometri fra hub-tegningen",
+        "description": "Vi bruger normalt tegningsmål for WL / WR, venstre/højre flange PCD og egerudgange, sammen med fælg ERD, hulpositioner og egermønster, til at modellere egerretninger i rummet."
+      },
+      "matchedDrillingAngles": {
+        "title": "Match fire borevinkler",
+        "description": "Konverter de modellerede egerretninger til hulpositioner og akser. Tegningsrevision, hullayout og bearbejdningsplan bekræftes direkte."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Tag højde for fremstillings- og montagetolerancer",
+        "description": "Tegningsdimensioner har tolerancer, og faktiske nav, fælgstøbning, boring og montering varierer også. Nominelle dimensioner i simuleringen kan ikke behandles som identiske med den færdige pasform."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Grænser for den støbte carbon fælg interiør",
+      "description": "De indvendige egernippelsæder på en lukket carbonfælg dannes under støbning. Intern CNC-bearbejdning i fuld omkreds kan ikke opfylde disse sæder. Lokal overfladevariation kan påvirke, hvordan hver egernippel kommer i kontakt med sit sæde. Brugerdefineret boring kan nøje matche navtegningen, men den kan ikke fjerne fælgstøbningsvariationer eller afvigelser i hjulsamlingen."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Reducer træthedsrisici på tre belastningskritiske punkter",
+    "misalignmentExplanation": "I et cykelhjul forbinder egerne navet med fælgen. En egernippel er gevindbeslaget ved fælgen. Egermønsteret er arrangementet af egerne omkring navet. Når faste borevinkler ikke stemmer overens med det faktiske nav og egermønster, kan spændingen vippe egernippelen og bøje egeren ved dens gevindovergang. Dette kan bidrage til revner i egernipplesædet og egertræthed.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Mindre forceret bøjning og ekstra bøjningsmoment",
+        "title": "Nedre eger-tråd-rodfejlrisiko",
+        "description": "Reducer yderligere bøjningsspænding ved egergevindovergangen, sænk risikoen for lokal træthed og brud under gentagne belastninger."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Bedre siddepladser og spændingsoverførsel",
+        "title": "Mindre sidebelastning og beskadigelse af nippel",
+        "description": "Lad nippelen følge egernes belastningsretning mere frit, hvilket reducerer hældning, ensidig belastning og lokal deformation."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Mindre sædesidebelastning og stresskoncentration",
+        "title": "Risiko for revner i nippel-sædet i kulstoffælg",
+        "description": "Reducer lateralt nippeltryk mod hulvæggen og sædekanten, hvilket begrænser lokale spændingskoncentrationer og træthedsskader."
+      }
+    },
+    "assemblyContext": "Vinkeltilpasning fungerer sammen med passende nipler, skiver, hvor det er specificeret af designet, og korrekt hjulbygningsspænding."
+  },
+  "sections": {
+    "support": {
+      "title": "Hulantal og tilpasningsomfang",
+      "items": {
+        "customCounts": {
+          "label": "Brugerdefinerede huller tæller",
+          "description": "Fås i konfigurationer med 16, 20, 24, 28, 32 og 36 huller."
+        },
+        "holeLayout": {
+          "label": "Hullayouts og venstre/højre forskydninger",
+          "description": "Venstre/højre forskudte huller, standard- og specialarrangementer understøttes. Hulforskydninger og aksiale vinkler bekræftes af tegningerne og hjuldesignet."
+        },
+        "oemOdm": {
+          "label": "OEM / ODM",
+          "description": "Brugerdefineret kompatibilitet med nav og snøredesign."
+        }
+      }
+    },
+    "customization": {
+      "title": "Detaljer nødvendige for tilpasset boring",
+      "intro": "Forbered disse detaljer, så vi kan bekræfte boreplanen direkte:",
+      "items": {
+        "hubDrawingAndRevision": "Hub tegning og revision, herunder WL / WR, flange PCD'er og eger udgange",
+        "rimDimensionsAndHoleCount": "Krav til fælgmodel, ERD, hulantal og venstre/højre hul offset",
+        "lacingAndNippleAssembly": "Tiltænkt egermønster, nipler og skivearrangement"
+      }
+    },
+    "commitment": {
+      "title": "Automatiseret bearbejdning og konsistens",
+      "body": "Vores selvudviklede automatiserede maskineri kontrollerer ensartethed i hulplacering og akseretning, hvilket muliggør gentagelig produktion af tilpassede boremønstre."
+    }
+  },
+  "closeVideo": "Luk video",
+  "seo": {
+    "title": "Brugerdefineret carbonfælgboring: Navtegninger & snørevinkler",
+    "description": "Brugerdefineret carbon fælgboring matchet til navtegninger og egermønster. Understøtter venstre/højre offset huller, to-kryds, tre-kryds, 2:1 og G3 layouts, med rigtige hjulbilleder.",
+    "imageAlt": "Automatiseret udstyr, der borer et hul i carbonfælg i en specificeret vinkel",
+    "breadcrumbHome": "Hjem",
+    "videoName": "Automatisk vinklet egerhulsboring til carbonfælge",
+    "videoDescription": "Fabriksoptagelser af automatiseret udstyr, der borer et hul i carbonfælg i en bestemt retning. Hulpositioner og vinkler bekræftes af navtegninger, fælgmål og egeregermønster."
+  },
+  "consultation": {
+    "title": "Bekræft boring til dit nav og egermønster",
+    "description": "Forbered din navtegning, fælgmodel, hulantal og påtænkt egermønster. Kontakt os for at gennemgå matchende geometri og bearbejdningskrav.",
+    "provideDrawings": "Rådfør dig med dine tegninger",
+    "contactSupport": "Kontakt support"
+  }
+}

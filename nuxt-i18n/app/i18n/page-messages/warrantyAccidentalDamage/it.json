@@ -1,0 +1,37 @@
+{
+  "title": "Danni accidentali",
+  "sections": {
+    "scope": {
+      "title": "Ambito",
+      "body": "Questa politica copre incidenti o danni dovuti a uso improprio, ad esempio salti o cadute, collisioni o urti contro rocce."
+    },
+    "productGroup": {
+      "title": "Gruppo di prodotti",
+      "body": "Si applica a tutte le ruote e i cerchi idonei. Puoi usare il filtro prodotti sul nostro sito per individuare la serie della tua coppia di ruote."
+    },
+    "coverage": {
+      "title": "Copertura",
+      "items": {
+        "0": "La sostituzione in caso di incidente è disponibile entro tre anni dalla data d’acquisto.",
+        "1": "I prodotti sostitutivi sono offerti con uno sconto del 10%."
+      }
+    },
+    "conditions": {
+      "title": "Condizioni",
+      "items": {
+        "0": "La politica standard di sostituzione per incidente non è trasferibile e si applica solo all’acquirente originale.",
+        "1": "Eventuali problemi con il prodotto sostitutivo devono essere segnalati entro 7 giorni dalla ricezione. In caso contrario, la pratica sarà considerata risolta.",
+        "2": "Le spese di spedizione, i dazi, le imposte e i costi correlati sono a carico del cliente."
+      },
+      "note": "La garanzia decorre dalla data d’acquisto originale e non riparte dopo la sostituzione del cerchio."
+    },
+    "claimProcess": {
+      "title": "Procedura di reclamo",
+      "items": {
+        "0": "Dopo l’invio della richiesta, il nostro team di assistenza post-vendita ti contatterà entro 24 ore per verificare i dettagli.",
+        "1": "Nella maggior parte dei casi, per ricevere la sostituzione non sarà necessario restituire l’attrezzatura danneggiata."
+      },
+      "submitClaim": "Invia un reclamo"
+    }
+  }
+}

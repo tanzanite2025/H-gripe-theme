@@ -1,0 +1,66 @@
+{
+  "title": "Contactez-nous",
+  "hero": {
+    "title": "Connexion",
+    "joiner": " ",
+    "highlight": "mondiale",
+    "description": "De notre base de fabrication à Xiamen à notre siège mondial à Hong Kong, nous servons nos partenaires du monde entier avec efficacité et précision."
+  },
+  "serviceEntry": {
+    "eyebrow": "Échangez avec nous",
+    "title": "Entamez une conversation avec notre équipe.",
+    "description": "Pour des conseils sur les produits, des demandes de revendeurs, des projets OEM/ODM ou l’assistance concernant une commande, contactez-nous par e-mail ou échangez avec notre équipe via le chat du service client. Les messages du chat sont traités dans notre boîte de réception d’assistance habituelle.",
+    "actions": {
+      "email": {
+        "label": "E-mail",
+        "unavailable": "Assistance par e-mail"
+      },
+      "chat": {
+        "label": "Consultation en ligne",
+        "value": "Ouvrir le chat du service client"
+      }
+    },
+    "panel": {
+      "status": "Canal d’assistance disponible",
+      "title": "Parlez à notre équipe d’assistance",
+      "description": "Utilisez le chat du service client pour échanger directement avec notre équipe, sans remplir de formulaire de contact séparé.",
+      "button": "Ouvrir le chat du service client"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Siège mondial",
+      "region": "Hong Kong",
+      "description": "Pôle stratégique pour le commerce international, la logistique et l’assistance aux clients du monde entier."
+    },
+    "xiamen": {
+      "title": "Base de fabrication et de R&D",
+      "region": "Xiamen, Chine",
+      "description": "Site de pointe dédié au moulage de la fibre de carbone, au formage de précision et à des essais rigoureux."
+    }
+  },
+  "bank": {
+    "title": "Coordonnées pour les virements bancaires (B2B/gros)",
+    "description": "Pour les partenaires grossistes et les clients OEM/ODM.",
+    "secureInfo": "Informations sécurisées",
+    "beneficiaryName": "Nom du bénéficiaire",
+    "bankName": "Nom de la banque",
+    "accountDetails": "Coordonnées du compte et SWIFT",
+    "accountDetailsIntro": "Pour des raisons de sécurité, les coordonnées complètes du virement (n° de compte et SWIFT) vous seront communiquées uniquement dans votre ",
+    "proformaInvoice": "facture pro forma officielle",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "AVIS DE SÉCURITÉ",
+    "securityNoticeBefore": "Nous ne ",
+    "securityNoticeNever": "MODIFIERONS JAMAIS",
+    "securityNoticeAfter": " nos coordonnées bancaires par notification par e-mail. Si vous recevez un e-mail indiquant que nos coordonnées bancaires ont changé, veuillez nous appeler ou nous contacter sur WhatsApp pour vérification avant tout paiement."
+  },
+  "locationMap": {
+    "title": "Notre emplacement",
+    "getDirections": "Itinéraire",
+    "openGoogle": "Ouvrir Google Maps",
+    "openApple": "Ouvrir Plans",
+    "loadMap": "Charger la carte interactive",
+    "previewAlt": "Aperçu de la carte",
+    "iframeTitle": "Carte Google"
+  }
+}

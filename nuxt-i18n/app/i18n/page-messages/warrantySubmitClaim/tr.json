@@ -1,0 +1,73 @@
+{
+  "title": "Garanti talebi gönder",
+  "fields": {
+    "orderNumber": {
+      "label": "Sipariş numarası",
+      "placeholder": "Örneğin: TANZ-12345"
+    },
+    "email": {
+      "label": "E-posta adresi",
+      "placeholder": "E-posta adresiniz"
+    },
+    "tirePressure": {
+      "label": "Lastik basıncı (PSI)",
+      "placeholder": "Örneğin: 80"
+    },
+    "tubeless": {
+      "label": "Tubeless kurulum mu?",
+      "yes": "Evet",
+      "no": "Hayır"
+    },
+    "issueDescription": {
+      "label": "Sorunun açıklaması",
+      "placeholder": "Lütfen sorunu ayrıntılı olarak açıklayın…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Görsel yükle",
+      "chooseFiles": "Dosyaları seç",
+      "selected": "{count} dosya seçildi",
+      "none": "Dosya seçilmedi"
+    },
+    "video": {
+      "label": "Video yükle (isteğe bağlı)",
+      "chooseFile": "Dosya seç",
+      "none": "Dosya seçilmedi",
+      "hint": "İsteğe bağlı. MP4, MOV veya WebM, en fazla 50 MB. Daha büyük videolar için açıklamaya bağlantı ekleyin."
+    }
+  },
+  "actions": {
+    "verifying": "Doğrulanıyor…",
+    "verifyOrder": "Siparişi doğrula",
+    "processing": "İşleniyor…",
+    "submitClaim": "Talebi gönder"
+  },
+  "verified": "Sipariş doğrulandı. Lütfen aşağıdaki bilgileri tamamlayın.",
+  "messages": {
+    "emailVerified": "E-posta doğrulandı. Lütfen garanti talebini doldurup gönderin.",
+    "verificationLinkSent": "Talebi tamamlamadan önce e-postanızı kontrol edin ve doğrulama bağlantısını açın.",
+    "submitted": "Talebiniz başarıyla gönderildi. Kısa süre içinde sizinle iletişime geçeceğiz.",
+    "verificationExpired": "Doğrulama bağlantısı geçersiz veya süresi dolmuş.",
+    "orderVerificationFailed": "Sipariş doğrulanamadı. Lütfen bilgilerinizi kontrol edin.",
+    "genericError": "Bir hata oluştu. Lütfen tekrar deneyin."
+  },
+  "claimStatus": {
+    "title": "Garanti talebiniz",
+    "claimId": "Talep no. {id}",
+    "status": "Durum",
+    "resolution": "Teknik karar",
+    "noResolution": "Henüz teknik karar kaydedilmedi.",
+    "refresh": "Yenile",
+    "refreshing": "Yenileniyor…",
+    "loadFailed": "Talep durumu yüklenemedi. Lütfen tekrar deneyin."
+  },
+  "errors": {
+    "imagesFallback": "En fazla {count} görsel yükleyebilirsiniz.",
+    "videoUnsupported": "{file} desteklenmiyor. MP4, MOV veya WebM kullanın.",
+    "videoTooLarge": "{file}, {size} video boyutu sınırını aşıyor.",
+    "emailVerificationFailed": "Garanti e-postası doğrulanamadı",
+    "orderVerificationFailedRequest": "Sipariş doğrulanamadı",
+    "submissionFailed": "Gönderim başarısız"
+  }
+}

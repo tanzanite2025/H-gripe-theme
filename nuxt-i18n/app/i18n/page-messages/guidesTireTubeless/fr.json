@@ -1,0 +1,57 @@
+{
+  "title": "Présentation des pneus tubeless",
+  "images": {
+    "constructionAlt": "Comparaison des pneus tubeless, des pneus avec chambre à air et des boyaux de route",
+    "constructionCaption": "Différences de construction : chambre à air, tubeless et boyau",
+    "performanceAlt": "Tableau comparatif des avantages et inconvénients des pneus tubeless, avec chambre à air et des boyaux",
+    "performanceCaption": "Matrice de performance : résistance, protection et confort"
+  },
+  "definitions": {
+    "title": "Définition des systèmes",
+    "innerTube": {
+      "title": "Système avec chambre à air",
+      "description": "La solution classique : un pneu associé à une chambre à air. La chambre gonflable se trouve à l’intérieur du pneu extérieur.",
+      "label": "Compatibilité universelle"
+    },
+    "tubeless": {
+      "title": "Système tubeless",
+      "description": "Aucune chambre à air n’est nécessaire. Le pneu, une jante spécifique et la valve forment une chambre étanche, comme sur un pneu de voiture.",
+      "label": "Référence de performance"
+    },
+    "button": "Consulter les caractéristiques"
+  },
+  "suitability": {
+    "title": "Le tubeless est-il adapté à ma pratique ?",
+    "innerTube": "Pour les trajets quotidiens ou les sorties de loisir tranquilles, les chambres à air suffisent et demandent peu d’entretien.",
+    "tubeless": "Si vous roulez sur des terrains accidentés, souhaitez réduire la résistance au roulement ou avez besoin d’une protection anti-crevaison renforcée, le tubeless peut être plus adapté.",
+    "noteTitle": "Remarque",
+    "note": "Si vous utilisiez auparavant une jante en aluminium avec une chambre à air et un pneu classiques et souhaitez passer au tubeless, consultez d’abord le schéma en coupe de la jante ci-dessus. Les jantes conçues pour être compatibles tubeless peuvent aussi être utilisées avec une chambre à air. Si votre jante correspond au premier exemple, prévu uniquement pour une utilisation classique avec chambre à air, elle n’est pas compatible avec les pneus tubeless et doit être remplacée."
+  },
+  "advantages": {
+    "title": "Aperçu des principaux avantages",
+    "selfSealing": {
+      "title": "Auto-obturation",
+      "description": "Le liquide préventif peut colmater automatiquement les petites perforations. Il évite également les pincements de chambre à air."
+    },
+    "lowerPressure": {
+      "title": "Pression plus basse",
+      "description": "La pression d’un système tubeless doit être déterminée à partir de la documentation du fabricant du pneu, de la jante et de la roue concernés. Cette page ne définit pas de limite supérieure universelle pour les systèmes hookless. Respectez chaque document applicable et la limite la plus basse."
+    },
+    "rollingResistance": {
+      "title": "Résistance au roulement",
+      "description": "La réduction des frottements entre la chambre à air et le pneu peut améliorer la vitesse de roulement."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Guide d’installation",
+      "description": "Instructions illustrées étape par étape",
+      "button": "Voir les étapes d’installation"
+    },
+    "pressure": {
+      "title": "Vérification de la pression",
+      "description": "Vérifiez les exigences du pneu, de la jante et de la charge ainsi que les limites indiquées dans les sources",
+      "button": "Vérifier la pression"
+    }
+  }
+}

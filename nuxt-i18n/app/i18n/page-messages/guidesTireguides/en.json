@@ -39,15 +39,12 @@
       "description": "Learn to read ETRTO, inch, and French markings before checking rim fit."
     },
     "tireFrameClearance": {
-      "label": "Tire and frame clearance",
       "description": "Check tire dimensions against frame, fork, and stay clearance."
     },
     "schwalbeCircumference": {
-      "label": "Schwalbe tire circumference",
       "description": "Reference circumference values for Schwalbe bicycle tire sizes."
     },
     "tubeless": {
-      "label": "Tubeless tires & installation",
       "description": "Tubeless compatibility, setup, and step-by-step installation in one guide."
     },
     "choose": {

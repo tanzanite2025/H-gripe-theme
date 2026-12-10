@@ -38,16 +38,17 @@ export const storefrontHeaderCriticalLayoutStyles = `
 :where(.site-header-mobile-nav-row){width:100%;height:var(--tz-site-header-mobile-nav-height,44px);margin:0;padding:0;background:var(--tz-mobile-bottom-chrome-surface,#f1f5f9)}
 :where(.site-header-mobile-nav){display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.5rem;width:100%;height:100%;padding:0 .65rem}
 :where(.site-header-mobile-nav__arrow){display:inline-flex;align-items:center;justify-content:center;width:2.125rem;height:2.125rem;min-height:2.125rem;flex:0 0 2.125rem;border-radius:9999px}
+:where(html[dir=rtl] .site-header-mobile-nav__arrow svg){transform:scaleX(-1)}
 :where(.site-header-mobile-nav__scroll){display:flex;align-items:center;height:100%;min-width:0;overflow-x:auto;overflow-y:hidden}
 :where(.site-header-mobile-nav__list){display:flex;align-items:center;gap:.5rem;width:max-content;min-width:100%;flex:0 0 auto}
-:where(.site-header-mobile-nav__button){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;width:5.5rem;flex:0 0 5.5rem;min-width:0;min-height:2rem;max-width:5.5rem;padding:.4rem .9rem;overflow:hidden;border-radius:9999px;font:inherit;font-size:.875rem;font-weight:650;line-height:1;white-space:nowrap}
-:where(.site-header-mobile-nav__button>span){min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(.site-header-mobile-nav__button){display:inline-flex;align-items:center;justify-content:center;gap:.4rem;flex:none;inline-size:max-content;min-inline-size:6.25rem;min-height:2rem;padding:.4rem .8rem;border-radius:9999px;font:inherit;font-size:.875rem;font-weight:650;line-height:1.25;white-space:nowrap}
 :where(.site-header-mobile-nav__button svg){width:.875rem;height:.875rem;flex-shrink:0}
 :where(.site-header-mobile-account-trigger__icon){width:1.5rem;height:1.5rem;flex:0 0 1.5rem}
 :where(.site-header-language-label--mobile){display:none}
 :where(.header-mega){position:absolute;top:calc(100% - 1px);left:50%;z-index:116;width:100vw;transform:translateX(-50%);color:var(--tz-text-primary,#14202b)}
 :where(.header-mega,.header-mega *){box-sizing:border-box}
 :where(.header-mega__shell){position:relative;z-index:1;max-height:calc(100vh - var(--site-header-overlay-offset,95px) - 18px);border:1px solid #059669;background:var(--tz-card-surface,#fff)}
+:where(.header-mega__mobile-header){display:none}
 :where(.header-mega__content){max-height:calc(100vh - var(--site-header-overlay-offset,95px) - 74px);overflow:auto;padding:18px clamp(16px,3.4vw,48px) 54px}
 :where(.header-mega__below-panel-backdrop){position:absolute;top:100%;right:0;left:0;height:100vh;background:rgba(15,23,42,.18)}
 :where(.header-mega__collapse){position:absolute;bottom:10px;right:50%;transform:translateX(50%);display:grid;place-items:center;width:34px;height:34px;border:1px solid #059669;border-radius:50%;background:#fff;cursor:pointer}
@@ -74,5 +75,13 @@ export const storefrontHeaderCriticalLayoutStyles = `
 :where(.site-header-breadcrumb-row){height:var(--tz-site-header-mobile-breadcrumb-height,32px)}
 :where(.site-header-breadcrumb-list){padding:0 .75rem}
 :where(.site-header-layout-spacer){height:var(--tz-site-header-spacer-height,130px)}
+}
+@media(max-width:767px){
+:where(.header-mega){inset:0;display:grid;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 2px) calc(env(safe-area-inset-right,0px) + 2px) calc(env(safe-area-inset-bottom,0px) + 2px) calc(env(safe-area-inset-left,0px) + 2px)}
+:where(.header-mega__below-panel-backdrop){inset:0;height:auto}
+:where(.header-mega__shell){display:flex;flex-direction:column;height:var(--tz-mobile-dialog-max-height,100%);max-height:none;border-radius:.75rem;border-color:var(--tz-border-subtle,#cbd5e1)}
+:where(.header-mega__mobile-header){display:flex;flex-shrink:0;align-items:center;justify-content:space-between;gap:.75rem;padding:.75rem 1rem;border-bottom:1px solid var(--tz-border-subtle,#cbd5e1)}
+:where(.header-mega__content){flex:1 1 auto;min-height:0;max-height:none;padding:10px}
+:where(.header-mega__collapse){display:none}
 }
 `

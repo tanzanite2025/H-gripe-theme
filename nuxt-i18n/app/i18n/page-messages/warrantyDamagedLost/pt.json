@@ -1,0 +1,42 @@
+{
+  "title": "Artigos danificados ou perdidos",
+  "alert": "Inspecione cuidadosamente a embalagem antes de assinar a entrega.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Receção sem problemas",
+      "items": {
+        "0": "Se a embalagem estiver intacta, assine a receção.",
+        "1": "Se detetar danos, anote-os na guia de entrega ou recuse a encomenda. Os artigos ser-nos-ão devolvidos.",
+        "2": "Se precisar de apresentar uma reclamação à transportadora, esta irá fornecer-lhe um número de reclamação. Envie esse número à nossa equipa de apoio para podermos acompanhar o envio. Depois de recebermos os artigos devolvidos, organizaremos um novo envio no prazo de"
+      },
+      "reshipmentWindow": "10 dias úteis",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Artigos danificados aceites",
+      "items": {
+        "0": "Se os artigos estiverem danificados à chegada, mas os aceitar sem comunicar o problema, a transportadora não poderá ser responsabilizada.",
+        "1": "Nesse caso, terá de comprar os artigos de substituição."
+      }
+    },
+    "transit": {
+      "title": "Danos durante o transporte",
+      "items": {
+        "packaging": "Se a embalagem parecer intacta, mas o produto tiver sofrido danos graves durante o transporte, guarde a guia, a embalagem e os documentos relacionados.",
+        "contactPrefix": "Contacte-nos no prazo de",
+        "contactWindow": "7 dias após a receção",
+        "contactEmailPrefix": " por e-mail ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Envio perdido",
+      "items": {
+        "contactPrefix": "Se a encomenda se perder durante o transporte, contacte-nos imediatamente",
+        "contactEmailPrefix": " para o endereço de e-mail ",
+        "contactSuffix": ".",
+        "insured": "Todos os envios estão segurados e ajudaremos no processo de reclamação."
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "title": "Conditions d’utilisation",
+  "pageIntro": "Veuillez lire ces conditions ainsi que notre politique de remboursement et d’annulation et notre politique de garantie et de service après-vente avant d’utiliser notre site ou de passer commande.",
+  "sections": {
+    "agreement": {
+      "title": "1. Acceptation des conditions",
+      "body": "En accédant à ce site ou en l’utilisant, vous acceptez d’être lié par les présentes conditions d’utilisation ainsi que par toutes les lois et réglementations applicables. Si vous ne les acceptez pas, veuillez ne pas utiliser ce site."
+    },
+    "license": {
+      "title": "2. Licence d’utilisation",
+      "body": "Nous vous autorisons à consulter temporairement les contenus de ce site à des fins personnelles et non commerciales. Cette licence n’autorise ni la modification ou la copie des contenus ni leur rétro-ingénierie.",
+      "restrictions": {
+        "0": "Utiliser les contenus à des fins commerciales",
+        "1": "Supprimer les mentions de droits d’auteur ou de propriété",
+        "2": "Transférer les contenus à une autre personne"
+      }
+    },
+    "products": {
+      "title": "3. Produits et prix",
+      "body": "Les produits dépendent des disponibilités et les prix peuvent changer. Nous pouvons corriger les erreurs et refuser ou annuler les commandes dont le prix ou la description est inexact."
+    },
+    "orders": {
+      "title": "4. Commandes et paiement",
+      "body": "Le paiement intégral est requis avant le traitement d’une commande. Nous acceptons les principaux moyens de paiement indiqués lors du règlement. Toute commande reste soumise à notre acceptation et aux disponibilités. Les produits fabriqués à la commande peuvent être achetés même sans stock de produits finis, car leur fabrication commence après confirmation du paiement."
+    },
+    "shipping": {
+      "title": "5. Expédition et livraison",
+      "body": "Les délais d’expédition varient selon le lieu et le mode de transport. Pour les produits fabriqués à la commande, le délai de production s’ajoute au délai d’expédition et la fenêtre de livraison prévue est confirmée avec la commande. Les estimations de livraison ne constituent pas une garantie. Une signature en personne est requise à la livraison pour les commandes d’un montant total d’au moins 750 USD. Le risque de perte est transféré lors de la remise du colis au transporteur."
+    },
+    "returns": {
+      "title": "6. Retours et remboursements",
+      "prefix": "Les retours, annulations, remboursements, livraisons endommagées ou perdues et échanges sont régis par la politique en vigueur, « ",
+      "link": "Politique de remboursement et d’annulation",
+      "suffix": " ». Les conditions propres à certains produits, indiquées sur leur page ou lors du règlement, peuvent également s’appliquer. Veuillez consulter la politique avant de commander. Elle précise les critères d’éligibilité, les délais, les frais, la responsabilité des frais d’expédition et les délais de remboursement."
+    },
+    "warranty": {
+      "title": "7. Garantie",
+      "prefix": "La couverture de garantie des produits admissibles est définie dans la politique en vigueur, « ",
+      "link": "Politique de garantie et de service après-vente",
+      "suffix": " ». La couverture dépend du produit. Sauf disposition contraire de la politique applicable, elle exclut la mauvaise utilisation, les modifications non autorisées, les accidents et l’usure normale."
+    },
+    "liability": {
+      "title": "8. Limitation de responsabilité",
+      "body": "Dans toute la mesure permise par la loi applicable, nous ne sommes pas responsables des dommages indirects ou consécutifs résultant de l’utilisation du site ou des produits. Rien dans ces conditions ne limite les droits ou recours qui ne peuvent légalement être exclus. Lorsque la loi autorise une limitation, notre responsabilité totale est plafonnée au montant payé pour le produit concerné."
+    },
+    "intellectualProperty": {
+      "title": "9. Propriété intellectuelle",
+      "body": "Les contenus du site nous appartiennent ou appartiennent à nos fournisseurs et sont protégés par les lois sur le droit d’auteur et les marques."
+    },
+    "governingLaw": {
+      "title": "10. Droit applicable",
+      "body": "Les présentes conditions sont régies par les lois applicables, sans égard aux règles de conflit de lois. Les litiges sont tranchés par les tribunaux compétents."
+    },
+    "changes": {
+      "title": "11. Modifications des conditions",
+      "body": "Nous pouvons modifier ces conditions à tout moment. En continuant à utiliser le site après une modification, vous acceptez les conditions modifiées."
+    },
+    "contact": {
+      "title": "12. Nous contacter",
+      "prefix": "Pour toute question sur ces conditions, contactez notre équipe d’assistance via la ",
+      "link": "page de contact",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Dernière mise à jour : 4 septembre 2026"
+}

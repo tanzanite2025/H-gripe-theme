@@ -2,5 +2,14 @@
   "home": "Hem",
   "shop": "Butik",
   "about": "Om oss",
-  "contact": "Kontakt"
+  "contact": "Kontakt",
+  "guideTabs": {
+    "tireFrameClearance": "Utrymme mellan däck och ram",
+    "schwalbeCircumference": "Omkrets för Schwalbe-däck",
+    "tubeless": "Slanglösa däck och montering",
+    "overview": "Köpöversikt",
+    "safetyInstructions": "Säkerhetsanvisningar",
+    "sampleAssembly": "Hjulbygge och specialbyggen",
+    "appearanceLogo": "Utseende och logotyper"
+  }
 }

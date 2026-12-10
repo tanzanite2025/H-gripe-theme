@@ -1,0 +1,133 @@
+{
+  "title": "Globale Partner",
+  "seo": {
+    "title": "Globale Partner und OEM/ODM-Fertigungsnetzwerk",
+    "factoryTitle": "{brandName} Fahrradlaufrad-Fabrik",
+    "description": "Entdecken Sie unser globales Netzwerk für Fahrradfertigung. Von unserem Hauptsitz in Xiamen aus bieten wir {brandPartnersMinimumCount}+ Marken in {countriesAndRegionsMinimumCount}+ Ländern OEM/ODM-Carbonfelgen, präzisen Laufradbau und leise Nabenlösungen."
+  },
+  "hero": {
+    "tagline": "Laufradkomponenten und Partnerschaften für Marken, Händler, Laufradbauer und Rennteams"
+  },
+  "partnershipChannels": {
+    "title": "Wählen Sie Ihren Kooperationsweg",
+    "description": "Drei Möglichkeiten der Zusammenarbeit, abgestimmt auf Ihr Unternehmen oder Ihr Radsportprojekt.",
+    "conditionsNote": "Die Kooperationsbedingungen werden für jedes Projekt besprochen. Mindestbestellmengen für OEM/ODM, Mustergebühren und weitere Projektkosten werden im Angebot bestätigt.",
+    "contactEyebrow": "Ihre Kooperationsanfrage",
+    "contactPanelTitle": "Besprechen Sie Ihren Kooperationsbedarf",
+    "contactPanelDescription": "Stellen Sie Ihr Projekt per E-Mail oder im Service-Chat vor und besprechen Sie die passenden Kooperationsbedingungen.",
+    "oemOdmDetails": "OEM/ODM-Kompetenzen und Ablauf",
+    "oemOdm": {
+      "audience": "Für Fahrradmarken und Produktteams",
+      "description": "Entwickeln Sie Felgen unter Ihrer Marke und individuelle Laufradsätze nach Ihren Produktanforderungen.",
+      "features": {
+        "tooling": "Entwicklung eigener Formen und Produktdesign",
+        "privateLabelAndWheelsets": "Carbonfelgen unter Ihrer Marke und individuell konfigurierte Laufradsätze in Großmengen",
+        "drawingsAndSampleTesting": "Technische Zeichnungen und Mustertests"
+      },
+      "cta": "OEM-Mindestmengen und Lieferzeiten besprechen",
+      "contactDescription": "Nennen Sie uns Ihr Produkt, Ihre Anpassungswünsche und die geplante Bestellmenge. So können wir OEM/ODM-Mindestmengen, Mustertests und Lieferzeiten besprechen.",
+      "emailSubject": "OEM/ODM-Anfrage: Mindestmengen und Lieferzeiten"
+    },
+    "dealerBuilder": {
+      "audience": "Für Fahrradgeschäfte und unabhängige Laufradbauer",
+      "description": "Beziehen Sie Komponenten für Ihr Geschäft oder Ihren Laufradbau über unseren Großhandelskanal.",
+      "features": {
+        "mixedOrders": "Kleine gemischte Bestellungen über mehrere Produkte",
+        "technicalSupport": "Persönliche Unterstützung bei Produktauswahl und Laufradbau",
+        "wholesalePricing": "Großhandelspreise für Händler und Laufradbauer"
+      },
+      "cta": "Großhandel für Händler und Laufradbauer besprechen",
+      "contactDescription": "Stellen Sie Ihr Fahrradgeschäft oder Ihren Laufradbau, Ihren Bedarf und Ihren Markt vor, damit wir Großhandel, gemischte Bestellungen und technische Unterstützung besprechen können.",
+      "emailSubject": "Großhandelsanfrage für Händler / Laufradbauer"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Für Vereine sowie Profi- und Hobbyfahrer",
+      "description": "Besprechen Sie Sponsoring und Ausrüstungsvalidierung bei Training, Ausfahrten und Rennen.",
+      "features": {
+        "clubsAndRiders": "Zusammenarbeit mit lokalen und internationalen Vereinen und Fahrern",
+        "sponsorship": "Vorschläge für Sponsoring und Ausrüstungsunterstützung",
+        "equipmentValidation": "Ausrüstungsvalidierung und Rückmeldungen aus Training und Rennen"
+      },
+      "cta": "Schlagen Sie eine Partnerschaft für ein Team oder einen Markenbotschafter vor",
+      "contactDescription": "Stellen Sie Ihren Verein oder Ihren sportlichen Hintergrund, geplante Aktivitäten und den Ausrüstungsbedarf vor, damit wir Sponsoring und Ausrüstungsvalidierung besprechen können.",
+      "emailSubject": "Vorschlag für eine Partnerschaft mit einem Rennteam / Markenbotschafter"
+    }
+  },
+  "stats": {
+    "asOf": "Stand",
+    "countries": {
+      "label": "Länder / Regionen",
+      "description": "Länder und Regionen, in denen wir tätig waren."
+    },
+    "brandPartners": {
+      "label": "Markenpartner",
+      "description": "Marken, mit denen wir OEM/ODM-Projekte umgesetzt haben."
+    },
+    "productsDelivered": {
+      "label": "Ausgelieferte Produkte",
+      "description": "Kumulierte Lieferungen von Laufradkomponenten."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Zertifizierungen und Normen",
+    "description": "Rennfreigaben, Normprüfungen und Unterstützung bei der Exportkonformität für entsprechende Produkte.",
+    "uci": {
+      "title": "UCI-Rennfreigabe",
+      "description": "Freigegebene Laufradmodelle erfüllen die Anforderungen der Union Cycliste Internationale für den Einsatz bei geeigneten Veranstaltungen."
+    },
+    "iso": {
+      "title": "Sicherheits- und Maßnormen",
+      "description": "Die Produkte erfüllen die Fahrradsicherheitsprüfungen nach ISO 4210 und die Anforderungen an Reifen- und Felgenmaße nach ISO 5775."
+    },
+    "sgs": {
+      "title": "Trommel-Dauerprüfung mit 100.000 Zyklen",
+      "description": "Laufradsätze haben die dynamische SGS-Trommel-Dauerprüfung über 100.000 Zyklen bestanden. Sie bewertet die Haltbarkeit unter wiederholter Belastung."
+    },
+    "exportCompliance": {
+      "title": "Internationale Exportkonformität",
+      "description": "Für entsprechende Produkte liegen eine TÜV-Zertifizierung und CE-Konformitätsunterlagen für die jeweiligen Zielmärkte vor."
+    },
+    "scopeNote": "Zertifizierungen und Prüfungen gelten für bestimmte Produktmodelle. Umfang und Ergebnisse entnehmen Sie bitte den jeweiligen Zertifikaten und Prüfberichten.",
+    "contactCta": "Zertifikate und Prüfberichte anfragen"
+  },
+  "confidentiality": "Wir respektieren die Vertraulichkeitsvereinbarungen unserer Partner zu Marken und Projekten. Unsere Partnerzahlen umfassen öffentliche und vertrauliche Kooperationen. Karte und Verzeichnis zeigen nur Informationen, deren Veröffentlichung beide Seiten zugestimmt haben.",
+  "whyPartner": {
+    "title": "So arbeiten wir mit Ihnen",
+    "trust": {
+      "title": "Projektkommunikation",
+      "description": "Besprechen Sie Produktspezifikationen, Preise und Zeitpläne für Ihr Projekt."
+    },
+    "technology": {
+      "title": "Produktentwicklung",
+      "description": "Prüfen Sie Design-, Muster- und Fertigungsanforderungen für Felgen, Naben und Laufradaufbauten."
+    },
+    "support": {
+      "title": "Lieferkoordination",
+      "description": "Stimmen Sie Verpackung, Versand und Rückfragen zu jedem Projekt ab."
+    }
+  },
+  "map": {
+    "title": "Starten Sie Ihre Partnerschaft in Xiamen",
+    "description": "Laufradkomponenten und Kooperationsangebote für Marken, Fahrradgeschäfte und Radsportteams weltweit.",
+    "directoryTitle": "Partner und Kontaktstandorte",
+    "directoryHeading": "Öffentliches Partnerverzeichnis",
+    "contactEyebrow": "Kooperationsanfragen",
+    "contactTitle": "Lassen Sie uns Ihr nächstes Projekt gemeinsam angehen",
+    "contactDescription": "Marken, Fahrradgeschäfte und Radsportteams können sich gerne mit uns über Produkte und Kooperationsmöglichkeiten austauschen.",
+    "contactCta": "Kooperation besprechen",
+    "locationHeading": "Kontaktstandorte",
+    "xiamenLocation": "Xiamen, China",
+    "contactTeam": "Kontaktteam",
+    "xiamenContactMarker": "Xiamen · Kontaktteam",
+    "contactLocationDescription": "Unser Team in Xiamen koordiniert Produktentwicklung, Beschaffung und Projektanfragen.",
+    "partnerWebsite": "Partner-Website besuchen",
+    "svgTitle": "Karte der Partner und des Kontaktteams in Xiamen",
+    "svgDescription": "Eine einfache Weltkarte mit dem Kontaktteam in Xiamen, China.",
+    "svgDescriptionWithPartners": "Weltkarte mit dem Kontaktteam in Xiamen und Partnern, deren öffentliche Anzeige genehmigt wurde. Wählen Sie einen Partner über eine Kartenmarkierung oder das Verzeichnis aus.",
+    "partnerTypes": {
+      "oemOdm": "OEM/ODM-Markenpartner",
+      "dealerBuilder": "Fahrradgeschäft / Laufradbauer",
+      "teamsAndAmbassadors": "Team / Radsportbotschafter"
+    }
+  }
+}

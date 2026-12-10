@@ -10,10 +10,10 @@ import type { SpokeCalculatorManualOptions } from '~/types/spokeCalculator'
  * This composable deliberately exposes no rim/hub catalog options. Those
  * belong to the independent recorded-result lookup system.
  */
-export const useSpokeCalculatorManualOptions = () => {
+export const useSpokeCalculatorManualOptions = async () => {
   const { t } = useI18n()
   const { options: catalogOptions } = useSpokeCalculatorCatalog()
-  const { options: topologyOptions, topologies: topologySummaries } = useWheelsetLacingTopologyOptions()
+  const { options: topologyOptions, topologies: topologySummaries } = await useWheelsetLacingTopologyOptions()
 
   const nippleTypeOptions = computed(() => catalogOptions.value.nippleTypes.map(option => ({
     ...option,

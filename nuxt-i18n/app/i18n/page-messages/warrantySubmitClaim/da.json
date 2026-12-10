@@ -1,0 +1,73 @@
+{
+  "title": "Indsend et garantikrav",
+  "fields": {
+    "orderNumber": {
+      "label": "Ordrenummer",
+      "placeholder": "For eksempel: TANZ-12345"
+    },
+    "email": {
+      "label": "E-mailadresse",
+      "placeholder": "Din e-mailadresse"
+    },
+    "tirePressure": {
+      "label": "Dæktryk (PSI)",
+      "placeholder": "For eksempel: 80"
+    },
+    "tubeless": {
+      "label": "Tubeless-opsætning?",
+      "yes": "Ja",
+      "no": "Nej"
+    },
+    "issueDescription": {
+      "label": "Beskrivelse af problemet",
+      "placeholder": "Beskriv problemet så detaljeret som muligt …"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Upload billeder",
+      "chooseFiles": "Vælg filer",
+      "selected": "{count} fil(er) valgt",
+      "none": "Ingen fil valgt"
+    },
+    "video": {
+      "label": "Upload video (valgfrit)",
+      "chooseFile": "Vælg fil",
+      "none": "Ingen fil valgt",
+      "hint": "Valgfrit. MP4, MOV eller WebM. Maks. 50 MB. Tilføj et link i beskrivelsen for større videoer."
+    }
+  },
+  "actions": {
+    "verifying": "Kontrollerer …",
+    "verifyOrder": "Tjek ordre",
+    "processing": "Behandler …",
+    "submitClaim": "Indsend krav"
+  },
+  "verified": "Ordren er verificeret. Udfyld oplysningerne nedenfor.",
+  "messages": {
+    "emailVerified": "E-mailadressen er verificeret. Udfyld og indsend garantikravet.",
+    "verificationLinkSent": "Tjek din e-mail, og åbn bekræftelseslinket, før du udfylder kravet.",
+    "submitted": "Dit krav er indsendt. Vi kontakter dig snart.",
+    "verificationExpired": "Bekræftelseslinket er ugyldigt eller udløbet.",
+    "orderVerificationFailed": "Ordren kunne ikke verificeres. Kontrollér dine oplysninger.",
+    "genericError": "Der opstod en fejl. Prøv igen."
+  },
+  "claimStatus": {
+    "title": "Dit garantikrav",
+    "claimId": "Sag nr. {id}",
+    "status": "Status",
+    "resolution": "Teknisk afgørelse",
+    "noResolution": "Der er endnu ikke registreret en teknisk afgørelse.",
+    "refresh": "Opdater",
+    "refreshing": "Opdaterer …",
+    "loadFailed": "Sagens status kunne ikke indlæses. Prøv igen."
+  },
+  "errors": {
+    "imagesFallback": "Du kan uploade op til {count} billeder.",
+    "videoUnsupported": "{file} understøttes ikke. Brug MP4, MOV eller WebM.",
+    "videoTooLarge": "{file} overskrider videogrænsen på {size}.",
+    "emailVerificationFailed": "Verificering af garantimailen mislykkedes",
+    "orderVerificationFailedRequest": "Ordren kunne ikke verificeres",
+    "submissionFailed": "Indsendelse mislykkedes"
+  }
+}

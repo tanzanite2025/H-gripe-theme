@@ -17,7 +17,7 @@
 
     <ShopCatalogFilterDrawer
       :open="categorySidebarOpen"
-      :categories="categories"
+      :categories="categoryTree"
       :selected="category"
       :loading="loadingCategories"
       :error="categoriesError"
@@ -31,7 +31,7 @@
     <section class="shop-catalog-layout">
       <aside class="shop-category-rail" :aria-label="$t('shopPage.categoryRailLabel', 'Shop category navigation')">
         <ShopCategoryVerticalMenu
-          :categories="categories"
+          :categories="categoryTree"
           :selected="category"
           :loading="loadingCategories"
           :error="categoriesError"
@@ -71,6 +71,7 @@
     </section>
 
     <ShopCatalogProductRecommendations
+      v-if="!selectedProductIDQuery"
       surface="shop_category_bottom"
       :visible-products="products"
       :search-query="currentSearch?.query || ''"
@@ -125,6 +126,7 @@ const requestUrl = useRequestURL()
 const config = useRuntimeConfig()
 const overlayBackStack = useOverlayBackStack()
 const {
+  tree: categoryTree,
   categories,
   loadCategories,
   loading: loadingCategories,
@@ -205,12 +207,21 @@ const joinUniqueSearchParts = (parts: Array<string | null | undefined>) => {
 
 const buildProductKeyword = (payload?: ShopSearchPayload) => joinUniqueSearchParts([payload?.query])
 
+const selectedProductIDQuery = computed(() => {
+  const value = route.query.product_id
+  return Array.isArray(value) ? String(value[0] || '') : String(value ?? '')
+})
+
 const buildProductQueryParams = (payload?: ShopSearchPayload) => {
   const params: Record<string, any> = {
     page: 1,
     page_size: 24,
     status: 'active',
     product_category: categorySlug.value,
+  }
+
+  if (route.query.product_id !== undefined) {
+    params.product_id = selectedProductIDQuery.value
   }
 
   if (payload) {
@@ -281,7 +292,7 @@ const handleMobileSearch = (payload: ShopSearchPayload) => {
 
 const categorySlug = computed(() => category.value?.slug || '')
 const productDataKey = computed(() => (
-  `product-category:${requestedRoutePath.value}:${categorySlug.value}`
+  `product-category:${requestedRoutePath.value}:${categorySlug.value}:${selectedProductIDQuery.value}`
 ))
 
 const siteOrigin = computed(() => {
@@ -298,7 +309,7 @@ const { data: productData, pending, error: asyncError, refresh } = await useAsyn
   productDataKey,
   () => fetchPublicShopProducts(buildProductQueryParams(currentSearch.value || undefined)),
   {
-    watch: [requestedRoutePath, categorySlug],
+    watch: [requestedRoutePath, categorySlug, selectedProductIDQuery],
   },
 )
 
@@ -310,7 +321,6 @@ const fallbackMetaDescription = computed(() => {
 
 const products = computed<ShopProduct[]>(() => productData.value?.items || [])
 const error = computed(() => asyncError.value?.message || '')
-
 const itemList = computed(() => ({
   '@type': 'ItemList',
   numberOfItems: products.value.length,

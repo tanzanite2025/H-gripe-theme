@@ -90,6 +90,16 @@ func TestCalculateWheelsetLacingDisplayGeometryProjectionSharesStraightPullAncho
 				spokesBySharedHubHole[key] = append(spokesBySharedHubHole[key], spoke)
 			}
 			for key, pairedSpokes := range spokesBySharedHubHole {
+				if topology.Cross == 0 {
+					if len(pairedSpokes) != 1 {
+						t.Fatalf("radial straight-pull hub hole %s has %d spokes, want 1", key, len(pairedSpokes))
+					}
+					spoke := pairedSpokes[0]
+					if math.Abs(normalizeWheelsetLacingAngularDifference(spoke.Hub.Angle-spoke.Rim.Angle)) > 1e-9 {
+						t.Fatalf("radial straight-pull spoke %d has hub/rim phases %.9f/%.9f", spoke.ID, spoke.Hub.Angle, spoke.Rim.Angle)
+					}
+					continue
+				}
 				if len(pairedSpokes) != 2 {
 					t.Fatalf("straight-pull hub hole %s has %d spokes, want 2", key, len(pairedSpokes))
 				}
@@ -231,21 +241,12 @@ func TestCalculateWheelsetLacingDisplayGeometryProjectionDerivesG3FlangeSizeFrom
 			t.Fatalf("G3 group %d adjacent A-flange anchor spacing = %.3f mm, want %.3f mm", group, flangeAnchorSpacing, parallelHoleSpacingMM)
 		}
 
-		nonDriveSpoke := result.Spokes[group]
 		trailingDriveSpoke := result.Spokes[WheelsetLacingTwentyOneHoleG3GroupCount+group*2]
-		previousGroup := (group + WheelsetLacingTwentyOneHoleG3GroupCount - 1) % WheelsetLacingTwentyOneHoleG3GroupCount
-		leadingDriveSpoke := result.Spokes[WheelsetLacingTwentyOneHoleG3GroupCount+previousGroup*2+1]
-		for spokeLabel, spoke := range map[string]DisplayGeometrySpoke{
-			"leading":   leadingDriveSpoke,
-			"non-drive": nonDriveSpoke,
-			"trailing":  trailingDriveSpoke,
-		} {
-			angularDifference := normalizeWheelsetLacingAngularDifference(
-				displayGeometrySpokeOrientation(spoke) - displayGeometrySpokeOrientation(nonDriveSpoke),
-			)
-			if math.Abs(angularDifference) > 0.0005 {
-				t.Fatalf("G3 group %d %s spoke with custom %.2f mm hole spacing is not parallel to its non-drive spoke: %.6f radians", group, spokeLabel, parallelHoleSpacingMM, angularDifference)
-			}
+		leadingDriveSpoke := result.Spokes[WheelsetLacingTwentyOneHoleG3GroupCount+group*2+1]
+		trailingRimGroup := (group + 2) % WheelsetLacingTwentyOneHoleG3GroupCount
+		leadingRimGroup := (group + WheelsetLacingTwentyOneHoleG3GroupCount - 1) % WheelsetLacingTwentyOneHoleG3GroupCount
+		if trailingDriveSpoke.Rim.ID != trailingRimGroup*3 || leadingDriveSpoke.Rim.ID != leadingRimGroup*3+2 {
+			t.Fatalf("G3 anchor %d drive spokes target rim holes %d/%d, want %d/%d", group, trailingDriveSpoke.Rim.ID, leadingDriveSpoke.Rim.ID, trailingRimGroup*3, leadingRimGroup*3+2)
 		}
 	}
 }
@@ -286,18 +287,6 @@ func TestCalculateWheelsetLacingDisplayGeometryProjectionUsesSevenSharedG3DriveA
 			t.Fatalf("G3 group %d drive spokes do not extend in opposite tangential directions: %.4f / %.4f", group, firstTangentialComponent, secondTangentialComponent)
 		}
 
-		bSpoke := result.Spokes[group]
-		previousGroup := (group + WheelsetLacingTwentyOneHoleG3GroupCount - 1) % WheelsetLacingTwentyOneHoleG3GroupCount
-		leadingSpoke := result.Spokes[WheelsetLacingTwentyOneHoleG3GroupCount+previousGroup*2+1]
-		for spokeLabel, spoke := range map[string]DisplayGeometrySpoke{
-			"leading":   leadingSpoke,
-			"non-drive": bSpoke,
-			"trailing":  firstSpoke,
-		} {
-			if math.Abs(normalizeWheelsetLacingAngularDifference(displayGeometrySpokeOrientation(spoke)-displayGeometrySpokeOrientation(bSpoke))) > 0.0005 {
-				t.Fatalf("G3 group %d %s spoke is not parallel to its non-drive spoke", group, spokeLabel)
-			}
-		}
 		if math.Abs(normalizeWheelsetLacingAngularDifference(result.HubHolesA[group].Angle-result.HubHolesB[group].Angle)-math.Pi/float64(WheelsetLacingTwentyOneHoleG3GroupCount)) > 0.0005 {
 			t.Fatalf("G3 group %d drive anchor is not half a group pitch ahead of the non-drive anchor", group)
 		}
@@ -319,10 +308,6 @@ func TestCalculateWheelsetLacingDisplayGeometryProjectionUsesSevenSharedG3DriveA
 			t.Fatalf("G3 straight-pull projected drive pair %d does not share one anchor", group)
 		}
 	}
-}
-
-func displayGeometrySpokeOrientation(spoke DisplayGeometrySpoke) float64 {
-	return math.Atan2(spoke.Rim.Y-spoke.Hub.Y, spoke.Rim.X-spoke.Hub.X)
 }
 
 func TestCalculateWheelsetLacingDisplayGeometryProjectionDerivesOmittedG3ClosingGapForOlderCallers(t *testing.T) {

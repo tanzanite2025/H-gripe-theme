@@ -23,6 +23,7 @@ const props = withDefaults(defineProps<{
   <DialogContent
     :size="size"
     :show-close-button="showCloseButton"
+    mobile-height="available"
     v-bind="$attrs"
     :class="cn('h-[calc(100dvh-1.5rem)] max-h-[calc(100dvh-1.5rem)] grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden rounded-[24px] p-0 sm:h-[min(78dvh,50rem)] sm:max-h-[calc(100dvh-3rem)]', props.class)"
   >

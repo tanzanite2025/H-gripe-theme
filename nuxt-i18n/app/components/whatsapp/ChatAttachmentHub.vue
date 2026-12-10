@@ -3,12 +3,12 @@
     <div
       v-if="open"
       ref="hubElement"
-      class="absolute bottom-[calc(100%+0.75rem)] right-0 z-30 w-[min(20rem,calc(100vw-1.5rem))] md:w-80"
+      class="absolute bottom-[calc(100%+0.75rem)] right-0 z-30 w-full max-w-[20rem]"
       role="dialog"
       :aria-label="t('chatModal.attachments.title')"
       @click.stop
     >
-      <div class="rounded-2xl border tz-border-subtle tz-surface-card p-3 shadow-[0_18px_44px_rgba(20,32,43,0.16)] backdrop-blur-xl">
+      <div class="max-h-[calc(100dvh-7rem)] overflow-y-auto rounded-2xl border tz-border-subtle tz-surface-card p-3 shadow-[0_18px_44px_rgba(20,32,43,0.16)] backdrop-blur-xl">
         <div class="mb-2 flex items-center justify-between gap-3 px-1">
           <span class="text-sm font-semibold tz-text-primary">
             {{ t('chatModal.attachments.title') }}

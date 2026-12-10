@@ -15,35 +15,37 @@ type productCreateRequest struct {
 	ManufacturerProductIdentifier string `json:"manufacturer_product_identifier"`
 	StandardProductIdentifier     string `json:"standard_product_identifier"`
 
-	ProductType                    *string                                   `json:"product_type"`
-	CarbonRimSpecification         *productdomain.CarbonRimSpecification     `json:"carbon_rim_specification"`
-	BicycleTireSpecification       *productdomain.BicycleTireSpecification   `json:"bicycle_tire_specification"`
-	WheelsetSpecification          *productdomain.WheelsetSpecification      `json:"wheelset_specification"`
-	HubSpecification               *productdomain.HubSpecification           `json:"hub_specification"`
-	SpokeSpecification             *productdomain.SpokesProductSpecification `json:"spoke_specification"`
-	GenericProductSchema           *productdomain.GenericProductSchema       `json:"generic_product_schema"`
-	ProductCategoryID              *uint                                     `json:"product_category_id"`
-	BrandID                        *uint                                     `json:"brand_id"`
-	AfterSalesTemplateID           *uint                                     `json:"after_sales_template_id"`
-	PackagingTemplateID            *uint                                     `json:"packaging_template_id"`
-	CustomsClassificationProfileID *uint                                     `json:"customs_classification_profile_id"`
-	HSCode                         string                                    `json:"hs_code"`
-	CNCode                         string                                    `json:"cn_code"`
-	CountryOfOrigin                string                                    `json:"country_of_origin"`
-	CustomsDescription             string                                    `json:"customs_description"`
-	Name                           string                                    `json:"name" binding:"required"`
-	Slug                           string                                    `json:"slug" binding:"required"`
-	Description                    string                                    `json:"description"`
-	ShortDesc                      string                                    `json:"short_description"`
-	Currency                       string                                    `json:"currency"`
-	FulfillmentMode                string                                    `json:"fulfillment_mode"`
-	Status                         string                                    `json:"status" binding:"required,oneof=active inactive out_of_stock"`
-	Locale                         string                                    `json:"locale"`
-	ParentID                       *uint                                     `json:"parent_id"`
-	Featured                       bool                                      `json:"featured"`
-	Variants                       []productVariantRequest                   `json:"variants"`
-	Media                          []productMediaRequest                     `json:"media"`
-	SpokeRepairKitModelKeys        []string                                  `json:"spoke_repair_kit_model_keys"`
+	ProductType                    *string                                        `json:"product_type"`
+	CarbonRimSpecification         *productdomain.CarbonRimSpecification          `json:"carbon_rim_specification"`
+	BicycleTireSpecification       *productdomain.BicycleTireSpecification        `json:"bicycle_tire_specification"`
+	WheelsetSpecification          *productdomain.WheelsetSpecification           `json:"wheelset_specification"`
+	HubSpecification               *productdomain.HubSpecification                `json:"hub_specification"`
+	SpokeSpecification             *productdomain.SpokesProductSpecification      `json:"spoke_specification"`
+	SpokeNippleSpecification       *productdomain.SpokeNippleProductSpecification `json:"spoke_nipple_specification"`
+	CarbonSpokeSpecification       *productdomain.CarbonSpokeProductSpecification `json:"carbon_spoke_specification"`
+	GenericProductSchema           *productdomain.GenericProductSchema            `json:"generic_product_schema"`
+	ProductCategoryID              *uint                                          `json:"product_category_id"`
+	BrandID                        *uint                                          `json:"brand_id"`
+	AfterSalesTemplateID           *uint                                          `json:"after_sales_template_id"`
+	PackagingTemplateID            *uint                                          `json:"packaging_template_id"`
+	CustomsClassificationProfileID *uint                                          `json:"customs_classification_profile_id"`
+	HSCode                         string                                         `json:"hs_code"`
+	CNCode                         string                                         `json:"cn_code"`
+	CountryOfOrigin                string                                         `json:"country_of_origin"`
+	CustomsDescription             string                                         `json:"customs_description"`
+	Name                           string                                         `json:"name" binding:"required"`
+	Slug                           string                                         `json:"slug" binding:"required"`
+	Description                    string                                         `json:"description"`
+	ShortDesc                      string                                         `json:"short_description"`
+	Currency                       string                                         `json:"currency"`
+	FulfillmentMode                string                                         `json:"fulfillment_mode"`
+	Status                         string                                         `json:"status" binding:"required,oneof=active inactive out_of_stock"`
+	Locale                         string                                         `json:"locale"`
+	ParentID                       *uint                                          `json:"parent_id"`
+	Featured                       bool                                           `json:"featured"`
+	Variants                       []productVariantRequest                        `json:"variants"`
+	Media                          []productMediaRequest                          `json:"media"`
+	SpokeRepairKitModelKeys        []string                                       `json:"spoke_repair_kit_model_keys"`
 }
 
 type productUpdateRequest struct {
@@ -51,35 +53,37 @@ type productUpdateRequest struct {
 	ManufacturerProductIdentifier *string `json:"manufacturer_product_identifier"`
 	StandardProductIdentifier     *string `json:"standard_product_identifier"`
 
-	ProductType                    *string                                   `json:"product_type"`
-	CarbonRimSpecification         *productdomain.CarbonRimSpecification     `json:"carbon_rim_specification"`
-	BicycleTireSpecification       *productdomain.BicycleTireSpecification   `json:"bicycle_tire_specification"`
-	WheelsetSpecification          *productdomain.WheelsetSpecification      `json:"wheelset_specification"`
-	HubSpecification               *productdomain.HubSpecification           `json:"hub_specification"`
-	SpokeSpecification             *productdomain.SpokesProductSpecification `json:"spoke_specification"`
-	GenericProductSchema           *productdomain.GenericProductSchema       `json:"generic_product_schema"`
-	ProductCategoryID              *uint                                     `json:"product_category_id"`
-	BrandID                        *uint                                     `json:"brand_id"`
-	AfterSalesTemplateID           *uint                                     `json:"after_sales_template_id"`
-	PackagingTemplateID            *uint                                     `json:"packaging_template_id"`
-	CustomsClassificationProfileID *uint                                     `json:"customs_classification_profile_id"`
-	HSCode                         *string                                   `json:"hs_code"`
-	CNCode                         *string                                   `json:"cn_code"`
-	CountryOfOrigin                *string                                   `json:"country_of_origin"`
-	CustomsDescription             *string                                   `json:"customs_description"`
-	Name                           *string                                   `json:"name" binding:"omitempty,min=1"`
-	Slug                           *string                                   `json:"slug" binding:"omitempty,min=1"`
-	Description                    *string                                   `json:"description"`
-	ShortDesc                      *string                                   `json:"short_description"`
-	Currency                       *string                                   `json:"currency"`
-	FulfillmentMode                *string                                   `json:"fulfillment_mode"`
-	Status                         *string                                   `json:"status" binding:"omitempty,oneof=active inactive out_of_stock"`
-	Locale                         *string                                   `json:"locale"`
-	ParentID                       *uint                                     `json:"parent_id"`
-	Featured                       *bool                                     `json:"featured"`
-	Variants                       []productVariantRequest                   `json:"variants"`
-	Media                          []productMediaRequest                     `json:"media"`
-	SpokeRepairKitModelKeys        []string                                  `json:"spoke_repair_kit_model_keys"`
+	ProductType                    *string                                        `json:"product_type"`
+	CarbonRimSpecification         *productdomain.CarbonRimSpecification          `json:"carbon_rim_specification"`
+	BicycleTireSpecification       *productdomain.BicycleTireSpecification        `json:"bicycle_tire_specification"`
+	WheelsetSpecification          *productdomain.WheelsetSpecification           `json:"wheelset_specification"`
+	HubSpecification               *productdomain.HubSpecification                `json:"hub_specification"`
+	SpokeSpecification             *productdomain.SpokesProductSpecification      `json:"spoke_specification"`
+	SpokeNippleSpecification       *productdomain.SpokeNippleProductSpecification `json:"spoke_nipple_specification"`
+	CarbonSpokeSpecification       *productdomain.CarbonSpokeProductSpecification `json:"carbon_spoke_specification"`
+	GenericProductSchema           *productdomain.GenericProductSchema            `json:"generic_product_schema"`
+	ProductCategoryID              *uint                                          `json:"product_category_id"`
+	BrandID                        *uint                                          `json:"brand_id"`
+	AfterSalesTemplateID           *uint                                          `json:"after_sales_template_id"`
+	PackagingTemplateID            *uint                                          `json:"packaging_template_id"`
+	CustomsClassificationProfileID *uint                                          `json:"customs_classification_profile_id"`
+	HSCode                         *string                                        `json:"hs_code"`
+	CNCode                         *string                                        `json:"cn_code"`
+	CountryOfOrigin                *string                                        `json:"country_of_origin"`
+	CustomsDescription             *string                                        `json:"customs_description"`
+	Name                           *string                                        `json:"name" binding:"omitempty,min=1"`
+	Slug                           *string                                        `json:"slug" binding:"omitempty,min=1"`
+	Description                    *string                                        `json:"description"`
+	ShortDesc                      *string                                        `json:"short_description"`
+	Currency                       *string                                        `json:"currency"`
+	FulfillmentMode                *string                                        `json:"fulfillment_mode"`
+	Status                         *string                                        `json:"status" binding:"omitempty,oneof=active inactive out_of_stock"`
+	Locale                         *string                                        `json:"locale"`
+	ParentID                       *uint                                          `json:"parent_id"`
+	Featured                       *bool                                          `json:"featured"`
+	Variants                       []productVariantRequest                        `json:"variants"`
+	Media                          []productMediaRequest                          `json:"media"`
+	SpokeRepairKitModelKeys        []string                                       `json:"spoke_repair_kit_model_keys"`
 }
 
 type productVariantRequest struct {

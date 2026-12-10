@@ -1,0 +1,21 @@
+{
+  "title": "Takuu",
+  "tabs": {
+    "damagedLost": {
+      "label": "Vaurioituneet tai kadonneet tuotteet",
+      "description": "Toimi näin, jos tuote saapuu vaurioituneena tai lähetyksestä puuttuu tuote."
+    },
+    "warranty": {
+      "label": "Takuu",
+      "description": "Tietoa takuun kattavuudesta, kestosta ja hakemuksen perusvaiheista."
+    },
+    "accidentalDamage": {
+      "label": "Tapaturmaiset vahingot",
+      "description": "Apua ajon tai käsittelyn aikana sattuneiden tapaturmien aiheuttamiin vaurioihin."
+    },
+    "submitWarranty": {
+      "label": "Jätä takuuvaatimus",
+      "description": "Lähetä asiakirjat ja aloita takuuhakemus."
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "title": "Polisi Waranti Lanjutan",
+  "sections": {
+    "applicableProducts": {
+      "title": "Produk yang dilindungi",
+      "items": {
+        "0": "Polisi ini terpakai kepada semua roda dan rim yang memenuhi syarat.",
+        "1": "Gunakan penapis produk pada laman web kami untuk mengenal pasti siri set roda anda."
+      }
+    },
+    "coverageOptions": {
+      "title": "Pilihan perlindungan",
+      "items": {
+        "0": "Waranti 5 tahun: sah selama lima tahun dari tarikh pembelian tanpa caj tambahan.",
+        "1": "Waranti seumur hidup: tingkatkan kepada perlindungan seumur hidup dengan harga 100 USD bagi setiap rim."
+      }
+    },
+    "policyConditions": {
+      "title": "Syarat polisi",
+      "manufacturingDefects": {
+        "title": "1. Kecacatan pembuatan",
+        "items": {
+          "0": "Dalam masa 30 hari selepas penerimaan: kami akan menggantikan rim dan menanggung kos penghantaran.",
+          "1": "Selepas 31 hari tetapi masih dalam tempoh waranti: kami akan menggantikan rim, tetapi pelanggan menanggung kos penghantaran."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Naik taraf produk",
+        "items": {
+          "0": "Kami berhak menggantikan rim anda dengan model yang lebih kuat dan tahan lama.",
+          "1": "Jika model dihentikan, kami akan menaik taraf kepada model setara terkini tanpa kos."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Tidak boleh dipindah milik",
+        "body": "Pelan waranti ini hanya terpakai kepada pembeli asal dan tidak boleh dipindah milik."
+      },
+      "claimTimeframe": {
+        "title": "4. Tempoh tuntutan",
+        "items": {
+          "0": "Sebarang masalah dengan produk gantian mesti dilaporkan dalam masa 7 hari selepas penerimaan.",
+          "1": "Tempoh waranti dikira dari tarikh pembelian asal dan tidak bermula semula selepas penggantian."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Pengecualian",
+      "intro": "Waranti ini tidak meliputi:",
+      "items": {
+        "0": "Pemasangan atau penyelenggaraan yang tidak betul oleh juruteknik yang tidak dibenarkan.",
+        "1": "Pemasangan komponen, aksesori atau tayar yang tidak serasi.",
+        "2": "Kerosakan akibat kemalangan, hentaman tidak sengaja, penyalahgunaan, haba atau kegagalan mematuhi panduan penggunaan.",
+        "3": "Masalah jejari, puting jejari atau pemasangan jika roda tidak dipasang oleh pasukan kami.",
+        "4": "Haus dan lusuh biasa, termasuk galas, pelekat dan sebagainya."
+      }
+    },
+    "contact": {
+      "title": "Hubungi",
+      "emailLabel": "E-mel:",
+      "submitClaim": "Hantar tuntutan"
+    }
+  }
+}

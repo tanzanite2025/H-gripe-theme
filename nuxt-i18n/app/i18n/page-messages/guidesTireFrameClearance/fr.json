@@ -1,0 +1,47 @@
+{
+  "title": "Guide sur le dégagement entre le pneu et le cadre",
+  "intro": "Avec des pneus particulièrement larges, on se demande souvent s’ils peuvent passer dans le cadre. Les modèles de vélos étant très différents, nous ne pouvons pas vérifier chaque cadre. Les tableaux ci-dessous indiquent les largeurs et diamètres de référence des pneus issus des tableaux Schwalbe. Avant le montage, comparez ces valeurs au dégagement disponible dans le cadre, la fourche et les haubans. Les dimensions réelles peuvent varier selon la largeur interne de la jante, la pression du pneu, la charge et la combinaison pneu-jante.",
+  "measurement": {
+    "title": "Comprendre les dimensions A, B et C avant de vérifier le dégagement du cadre",
+    "intro": "A correspond à la largeur horizontale maximale. Schwalbe indique B et C comme des diamètres : le diamètre maximal et le diamètre d’épaulement à la largeur maximale. Le schéma utilise des flèches verticales pour montrer les points de mesure supérieurs correspondants à partir du repère de l’épaulement de la jante.",
+    "important": "Important : B et C ne correspondent pas à la hauteur d’un seul côté depuis le bord de la jante. Pour estimer la hauteur au-dessus de l’épaulement de la jante, soustrayez le diamètre du siège de tringle de la jante au diamètre indiqué, puis divisez le résultat par deux.",
+    "items": {
+      "width": {
+        "title": "Largeur maximale du pneu",
+        "body": "La plus grande mesure extérieure du pneu monté, d’un crampon extérieur à l’autre, à la pression maximale. Utilisez A pour vérifier le dégagement latéral entre le pneu et le cadre, la fourche ou les haubans."
+      },
+      "diameter": {
+        "title": "Diamètre extérieur maximal",
+        "body": "Valeur du diamètre maximal de l’ensemble pneu-roue monté selon Schwalbe. Il s’agit du diamètre extérieur complet entre les points les plus hauts de la bande de roulement gonflée ou de ses crampons. Utilisez B pour vérifier l’encombrement radial total maximal. Pour estimer la hauteur d’un seul côté au-dessus de l’épaulement de la jante, utilisez (B - diamètre du siège de tringle de la jante) / 2."
+      },
+      "shoulder": {
+        "title": "Diamètre d’épaulement à la largeur maximale",
+        "body": "Diamètre d’épaulement Schwalbe mesuré à l’endroit où le pneu atteint sa largeur maximale. Il s’agit du diamètre complet à ce niveau, généralement près des crampons d’épaulement extérieurs sur un pneu à crampons. Pour estimer la hauteur d’un seul côté au-dessus de l’épaulement de la jante, utilisez (C - diamètre du siège de tringle de la jante) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "avec la largeur maximale du pneu, son diamètre maximal et le diamètre d’épaulement à la largeur maximale, mesurés en millimètres",
+    "headers": {
+      "wheelSize": "Taille de roue",
+      "etrto": "Dimension ETRTO",
+      "tire": "Modèle de pneu",
+      "maxWidth": "Largeur maximale (A)",
+      "maxDiameter": "Diamètre maximal (B)",
+      "shoulderDiameter": "Diamètre d’épaulement à la largeur maximale (C)"
+    },
+    "tables": {
+      "24-26-inch": "Dégagement du cadre pour pneus de 24 et 26 pouces",
+      "27-29-inch": "Dégagement du cadre pour pneus de 27, 27,5, 28 et 29 pouces"
+    }
+  },
+  "images": {
+    "measurementAlt": "Schéma des mesures de dégagement du pneu dans le cadre : A largeur maximale, B diamètre maximal et C diamètre d’épaulement",
+    "measurementCaption": "Schéma de mesure des dimensions A, B et C",
+    "chart2729Alt": "Tableau Schwalbe de dégagement du cadre pour pneus de 27,5, 28 et 29 pouces",
+    "chart2729Caption": "Tableau de référence : pneus de 27,5, 28 et 29 pouces",
+    "chart2426Alt": "Tableau Schwalbe de dégagement du cadre pour pneus de 24 et 26 pouces",
+    "chart2426Caption": "Tableau de référence : pneus de 24 et 26 pouces"
+  },
+  "sourceChartsTitle": "Images des tableaux sources"
+}

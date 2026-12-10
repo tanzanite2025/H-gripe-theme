@@ -23,7 +23,7 @@ export function isValidGS1GlobalTradeItemNumber(value: string): boolean {
 
 export function validateProductDeclarationIdentifiers(fields: ProductDeclarationIdentifierFields): Record<string, string> {
   const errors: Record<string, string> = {}
-  const allowUnidentifiedSpokeDraft = fields.product_type === 'spoke' && fields.status === 'inactive' && (fields.variants || []).length === 0
+  const allowUnidentifiedSpokeDraft = ['spoke', 'spoke_nipple'].includes(fields.product_type || '') && fields.status === 'inactive' && (fields.variants || []).length === 0
   const definitions = [
     { key: 'merchant_product_identifier', label: '商家产品识别码（MPID）', required: !allowUnidentifiedSpokeDraft },
     { key: 'manufacturer_product_identifier', label: '制造商产品识别码（NSPID）', required: !allowUnidentifiedSpokeDraft && fields.product_type !== 'hub' },
@@ -35,7 +35,7 @@ export function validateProductDeclarationIdentifiers(fields: ProductDeclaration
     else if (Array.from(value).length > 70) errors[definition.key] = `${definition.label}不能超过 70 个字符`
   }
   const standardProductIdentifier = (fields.standard_product_identifier || '').trim()
-  if (['wheelset', 'spoke'].includes(fields.product_type || '') && standardProductIdentifier && !isValidGS1GlobalTradeItemNumber(standardProductIdentifier)) {
+  if (['wheelset', 'spoke', 'spoke_nipple'].includes(fields.product_type || '') && standardProductIdentifier && !isValidGS1GlobalTradeItemNumber(standardProductIdentifier)) {
     errors.standard_product_identifier = 'EAN/GTIN 必须是校验位正确的 8、12、13 或 14 位数字'
   }
   return errors

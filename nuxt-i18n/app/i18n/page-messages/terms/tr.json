@@ -1,0 +1,66 @@
+{
+  "title": "Hizmet Koşulları",
+  "pageIntro": "Web sitemizi kullanmadan veya satın alma yapmadan önce lütfen bu koşulları Para İadesi ve İptal Politikamız ile Garanti ve Satış Sonrası Destek Politikamızla birlikte okuyun.",
+  "sections": {
+    "agreement": {
+      "title": "1. Koşulların Kabulü",
+      "body": "Bu web sitesine erişerek veya siteyi kullanarak bu Hizmet Koşullarına ve yürürlükteki tüm yasa ve düzenlemelere bağlı olmayı kabul edersiniz. Kabul etmiyorsanız lütfen siteyi kullanmayın."
+    },
+    "license": {
+      "title": "2. Kullanım Lisansı",
+      "body": "Bu web sitesindeki materyalleri kişisel ve ticari olmayan amaçlarla geçici olarak görüntüleyebilirsiniz. Bu lisans materyalleri değiştirmeye, kopyalamaya veya tersine mühendisliğe tabi tutmaya izin vermez.",
+      "restrictions": {
+        "0": "Materyalleri ticari amaçlarla kullanmak",
+        "1": "Telif hakkı veya mülkiyet bildirimlerini kaldırmak",
+        "2": "Materyalleri başka bir kişiye aktarmak"
+      }
+    },
+    "products": {
+      "title": "3. Ürünler ve Fiyatlar",
+      "body": "Ürünler stok durumuna bağlıdır ve fiyatlar değişebilir. Fiyat veya açıklamalardaki hataları düzeltebilir, hatalı fiyatlandırılmış ya da açıklanmış siparişleri reddedebilir veya iptal edebiliriz."
+    },
+    "orders": {
+      "title": "4. Siparişler ve Ödeme",
+      "body": "Siparişlerin işleme alınmadan önce tamamen ödenmesi gerekir. Ödeme adımında gösterilen başlıca ödeme yöntemlerini kabul ediyoruz. Tüm siparişler kabul ve stok durumuna bağlıdır. Sipariş üzerine üretilen ürünler, hazır ürün stoğu olmasa da satın alınabilir; üretim, ödeme onaylandıktan sonra başlar."
+    },
+    "shipping": {
+      "title": "5. Gönderim ve Teslimat",
+      "body": "Gönderim süresi konuma ve yönteme göre değişir. Sipariş üzerine üretilen ürünlerde üretim süresi gönderim süresine eklenir ve tahmini teslimat aralığı siparişle birlikte onaylanır. Teslimat tahminleri garanti değildir. Toplamı 750 ABD doları veya daha fazla olan siparişlerde teslimat sırasında bizzat imza gerekir. Kayıp riski, paket taşıyıcıya teslim edildiğinde devredilir."
+    },
+    "returns": {
+      "title": "6. İadeler ve Para İadeleri",
+      "prefix": "İadeler, iptaller, para iadeleri, hasarlı veya kayıp teslimatlar ve ürün değişimleri yürürlükteki ",
+      "link": "Para İadesi ve İptal Politikası",
+      "suffix": " kapsamında değerlendirilir. Ürün sayfasında veya ödeme sırasında belirtilen ürüne özel koşullar da geçerli olabilir. Sipariş vermeden önce politikayı inceleyin. Politika uygunluk koşullarını, süreleri, ücretleri, gönderim masraflarının sorumluluğunu ve para iadesi süresini açıklar."
+    },
+    "warranty": {
+      "title": "7. Garanti",
+      "prefix": "Uygun ürünlerin garanti kapsamı yürürlükteki ",
+      "link": "Garanti ve Satış Sonrası Destek Politikası",
+      "suffix": " içinde açıklanmıştır. Kapsam ürüne göre değişir. Geçerli politika aksini belirtmedikçe hatalı kullanım, yetkisiz değişiklikler, kazalar ve normal aşınma kapsam dışındadır."
+    },
+    "liability": {
+      "title": "8. Sorumluluğun Sınırlandırılması",
+      "body": "Yürürlükteki yasaların izin verdiği en geniş ölçüde, sitenin veya ürünlerin kullanımından kaynaklanan dolaylı ya da sonuç olarak ortaya çıkan zararlardan sorumlu değiliz. Bu koşullardaki hiçbir hüküm, yasalar uyarınca hariç tutulamayacak hakları veya hukuki başvuru yollarını sınırlamaz. Yasaların sorumluluk sınırlandırmasına izin verdiği durumlarda toplam sorumluluğumuz ilgili ürün için ödenen tutarla sınırlıdır."
+    },
+    "intellectualProperty": {
+      "title": "9. Fikri Mülkiyet",
+      "body": "Site içeriği bize veya tedarikçilerimize aittir ve telif hakkı ile marka mevzuatı kapsamında korunur."
+    },
+    "governingLaw": {
+      "title": "10. Uygulanacak Hukuk",
+      "body": "Bu koşullar, kanunlar ihtilafı ilkeleri dikkate alınmaksızın yürürlükteki hukuka tabidir. Uyuşmazlıklar yetkili mahkemelerde çözülür."
+    },
+    "changes": {
+      "title": "11. Koşullardaki Değişiklikler",
+      "body": "Bu koşulları istediğimiz zaman değiştirebiliriz. Değişikliklerden sonra siteyi kullanmaya devam etmeniz, güncellenmiş koşulları kabul ettiğiniz anlamına gelir."
+    },
+    "contact": {
+      "title": "12. İletişim",
+      "prefix": "Bu koşullarla ilgili sorularınız için destek ekibimize ",
+      "link": "iletişim sayfasından",
+      "suffix": " ulaşabilirsiniz."
+    }
+  },
+  "lastUpdated": "Son güncelleme: 4 Eylül 2026"
+}

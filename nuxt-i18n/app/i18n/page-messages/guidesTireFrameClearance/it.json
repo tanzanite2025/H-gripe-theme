@@ -1,0 +1,47 @@
+{
+  "title": "Guida allo spazio tra pneumatico e telaio",
+  "intro": "Con pneumatici particolarmente larghi, ci si chiede spesso se entrino nel telaio. Poiché i modelli di bicicletta variano molto, non possiamo controllare ogni telaio. Le tabelle seguenti riportano larghezze e diametri di riferimento degli pneumatici ricavati dai grafici Schwalbe. Prima del montaggio, confronta questi valori con lo spazio disponibile nel telaio, nella forcella e nei foderi. Le dimensioni effettive possono variare in base alla larghezza interna del cerchio, alla pressione, al carico e alla combinazione di pneumatico e cerchio.",
+  "measurement": {
+    "title": "Comprendi le dimensioni A, B e C prima di controllare lo spazio nel telaio",
+    "intro": "A indica la larghezza orizzontale massima. Schwalbe riporta B e C come diametri: il diametro massimo e il diametro della spalla alla larghezza massima. Il diagramma usa frecce verticali per mostrare i punti di misurazione superiori corrispondenti, a partire dal riferimento della spalla del cerchio.",
+    "important": "Importante: B e C non indicano l’altezza su un solo lato a partire dal bordo del cerchio. Per stimare l’altezza sopra la spalla del cerchio, sottrai il diametro della sede del tallone dal diametro indicato e dividi il risultato per due.",
+    "items": {
+      "width": {
+        "title": "Larghezza massima dello pneumatico",
+        "body": "La misura esterna più ampia dello pneumatico montato, da tassello esterno a tassello esterno, alla pressione massima. Usa A per controllare lo spazio laterale tra lo pneumatico e il telaio, la forcella o i foderi."
+      },
+      "diameter": {
+        "title": "Diametro esterno massimo",
+        "body": "Valore Schwalbe del diametro massimo dello pneumatico e della ruota montati. È il diametro esterno completo tra i punti più alti del battistrada gonfio o dei suoi tasselli. Usa B per verificare il massimo ingombro radiale complessivo. Per l’altezza su un solo lato sopra la spalla del cerchio, usa (B - diametro della sede del tallone) / 2."
+      },
+      "shoulder": {
+        "title": "Diametro della spalla alla larghezza massima",
+        "body": "Diametro della spalla Schwalbe, misurato nel punto in cui lo pneumatico raggiunge la larghezza massima. È il diametro completo a quel livello della spalla, di solito vicino ai tasselli esterni su uno pneumatico tassellato. Per l’altezza su un solo lato sopra la spalla del cerchio, usa (C - diametro della sede del tallone) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "con larghezza massima dello pneumatico, diametro massimo dello pneumatico e diametro della spalla alla larghezza massima, misurati in millimetri",
+    "headers": {
+      "wheelSize": "Misura della ruota",
+      "etrto": "Misura ETRTO",
+      "tire": "Modello di pneumatico",
+      "maxWidth": "Larghezza massima (A)",
+      "maxDiameter": "Diametro massimo (B)",
+      "shoulderDiameter": "Diametro della spalla alla larghezza massima (C)"
+    },
+    "tables": {
+      "24-26-inch": "Spazio nel telaio per pneumatici da 24 e 26 pollici",
+      "27-29-inch": "Spazio nel telaio per pneumatici da 27, 27,5, 28 e 29 pollici"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagramma delle misure di spazio tra pneumatico e telaio: A larghezza massima, B diametro massimo e C diametro della spalla",
+    "measurementCaption": "Diagramma di misurazione delle dimensioni A, B e C",
+    "chart2729Alt": "Grafico Schwalbe sullo spazio nel telaio per pneumatici da 27,5, 28 e 29 pollici",
+    "chart2729Caption": "Grafico di riferimento: pneumatici da 27,5, 28 e 29 pollici",
+    "chart2426Alt": "Grafico Schwalbe sullo spazio nel telaio per pneumatici da 24 e 26 pollici",
+    "chart2426Caption": "Grafico di riferimento: pneumatici da 24 e 26 pollici"
+  },
+  "sourceChartsTitle": "Immagini dei grafici di origine"
+}

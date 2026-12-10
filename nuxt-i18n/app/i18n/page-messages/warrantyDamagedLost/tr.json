@@ -1,0 +1,42 @@
+{
+  "title": "Hasarlı veya kayıp ürünler",
+  "alert": "Teslimatı imzalamadan önce paketi dikkatlice inceleyin.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Normal teslim alma",
+      "items": {
+        "0": "Paket hasarsızsa teslim alındığını imzalayın.",
+        "1": "Hasar fark ederseniz teslimat belgesine not edin veya paketi teslim almayı reddedin. Ürünler bize geri gönderilir.",
+        "2": "Taşıyıcıya talepte bulunmanız gerekirse bir talep numarası verilir. Gönderiyi takip edebilmemiz için bu numarayı destek ekibimize iletin. İade edilen ürünleri aldıktan sonra yeni gönderimi"
+      },
+      "reshipmentWindow": "10 iş günü içinde",
+      "reshipmentSuffix": "düzenleriz."
+    },
+    "damagedAccepted": {
+      "title": "Hasarlı ürünü teslim alma",
+      "items": {
+        "0": "Ürün teslim edildiğinde hasarlıysa ve hasarı bildirmeden teslim alırsanız taşıyıcı sorumlu tutulamaz.",
+        "1": "Bu durumda yedek ürünleri kendiniz satın almanız gerekir."
+      }
+    },
+    "transit": {
+      "title": "Taşıma sırasında hasar",
+      "items": {
+        "packaging": "Paket sağlam görünmesine rağmen ürün taşıma sırasında ciddi hasar gördüyse taşıma belgesini, ambalajı ve ilgili malzemeleri saklayın.",
+        "contactPrefix": "Teslim aldıktan sonraki",
+        "contactWindow": "7 gün içinde",
+        "contactEmailPrefix": " e-posta ile ",
+        "contactSuffix": "bize ulaşın."
+      }
+    },
+    "lost": {
+      "title": "Kayıp gönderi",
+      "items": {
+        "contactPrefix": "Gönderi taşıma sırasında kaybolursa lütfen hemen",
+        "contactEmailPrefix": " e-posta ile ",
+        "contactSuffix": "bize ulaşın.",
+        "insured": "Tüm gönderiler sigortalıdır ve talep sürecinde size yardımcı oluruz."
+      }
+    }
+  }
+}

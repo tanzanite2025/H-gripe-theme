@@ -8,6 +8,7 @@ import (
 	"commerce-platform/internal/repository"
 
 	"github.com/glebarez/sqlite"
+	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 )
 
@@ -203,6 +204,39 @@ func TestProductCategoryUpdateRejectsSystemCategoryWithInvalidSelectedAncestorPa
 	if stored.ParentID == nil || *stored.ParentID != currentRoot.ID || stored.Depth != 2 {
 		t.Fatalf("invalid reparent attempts changed the system category: %+v", stored)
 	}
+}
+
+func TestProductCategoryUpdateValidatesSystemCategoryPathsAfterAncestorChanges(t *testing.T) {
+	service, db := newProductCategoryProtectionTestService(t)
+	flagship := product.ProductCategory{Name: "Flagship products", Slug: "flagship-products", Depth: 1, IsEnabled: true}
+	otherRoot := product.ProductCategory{Name: "Alternative root", Slug: "alternative-root", Depth: 1, IsEnabled: true}
+	disabledRoot := product.ProductCategory{Name: "Disabled root", Slug: "disabled-root", Depth: 1}
+	for _, category := range []*product.ProductCategory{&flagship, &otherRoot, &disabledRoot} {
+		require.NoError(t, db.Create(category).Error)
+	}
+	require.NoError(t, db.Model(&disabledRoot).Update("is_enabled", false).Error)
+	carbonSpokes := product.ProductCategory{
+		Name: "Carbon spokes", Slug: SystemProductCategoryCarbonSpokesSlug, ParentID: &flagship.ID, Depth: 2, IsEnabled: true,
+	}
+	require.NoError(t, db.Create(&carbonSpokes).Error)
+
+	change := ProductCategoryInput{Name: flagship.Name, Slug: flagship.Slug}
+	_, err := service.Update(flagship.ID, change)
+	require.ErrorIs(t, err, ErrProductCategoryInvalid)
+	require.ErrorContains(t, err, carbonSpokes.Slug)
+
+	change.IsEnabled = true
+	change.ParentID = &disabledRoot.ID
+	_, err = service.Update(flagship.ID, change)
+	require.ErrorIs(t, err, ErrProductCategoryInvalid)
+
+	change.ParentID = &otherRoot.ID
+	_, err = service.Update(flagship.ID, change)
+	require.NoError(t, err)
+	savedSpokes, err := service.GetPublicBySlug(carbonSpokes.Slug, "en")
+	require.NoError(t, err)
+	require.Equal(t, 3, savedSpokes.Depth)
+	require.Equal(t, "/shop/alternative-root/flagship-products/carbon-spokes", savedSpokes.RoutePath)
 }
 
 func TestHubSystemCategoryAllowsReparentingAndProtectsIdentityAndEnablement(t *testing.T) {

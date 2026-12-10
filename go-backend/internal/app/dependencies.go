@@ -35,7 +35,7 @@ type Dependencies struct {
 	CustomerServiceRealtimeRelay *service.CustomerServiceRealtimeRelay
 }
 
-const defaultDevStorefrontOrigin = "http://localhost:10240"
+const defaultDevStorefrontOrigin = "http://localhost:20240"
 
 type Repositories struct {
 	User                                 *repository.UserRepository

@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"strings"
 
 	"commerce-platform/internal/domain/homevisualtile"
 	"commerce-platform/internal/pkg/storage"
@@ -12,9 +13,8 @@ import (
 	"gorm.io/gorm"
 )
 
-// Called by the repository under the same namespace lock as physical cleanup.
-// Existing placements may retain historical URLs; new placements need an exact
-// provider-owned key and a readable object, including independent thumbnails.
+// The repository calls this while holding the namespace lock used for cleanup.
+// It validates uploaded showcase media and current primary-image references.
 func (s *HomeVisualTileService) validateVisualShowcaseImageBindingsWithObjectExistenceUnderTransactionLock(tx *gorm.DB, items, previous []homevisualtile.Tile) error {
 	previousBySlot := make(map[int]homevisualtile.Tile, len(previous))
 	for _, item := range previous {
@@ -22,6 +22,27 @@ func (s *HomeVisualTileService) validateVisualShowcaseImageBindingsWithObjectExi
 	}
 	checked := make(map[string]struct{})
 	for _, item := range items {
+		if item.TileSetKey == HomeMainProductCategoriesTileSetKey {
+			productID, valid := homeMainProductIDFromTargetURL(item.TargetURL)
+			if !valid {
+				return ErrHomeVisualTileTargetInvalid
+			}
+			if s.products == nil {
+				return ErrHomeVisualTileProductRepositoryUnavailable
+			}
+			image, err := s.products.WithTx(tx).FindActivePrimaryProductImage(tx.Statement.Context, productID)
+			if errors.Is(err, gorm.ErrRecordNotFound) {
+				return fmt.Errorf("%w: selected product must be active and have a visible primary image", ErrHomeVisualTileTargetInvalid)
+			}
+			if err != nil {
+				return err
+			}
+			if image == nil || strings.TrimSpace(item.ImageURL) != strings.TrimSpace(image.URL) {
+				return fmt.Errorf("%w: image must match the selected product's current primary image", ErrHomeVisualTileImageInvalid)
+			}
+			continue
+		}
+
 		old, exists := previousBySlot[item.DesktopOrder]
 		retainsSlot := exists && old.TileSetKey == item.TileSetKey && old.Locale == item.Locale
 		for index, reference := range []string{item.ImageURL, item.ThumbnailURL} {
@@ -60,6 +81,9 @@ func (s *HomeVisualTileService) validateVisualShowcaseImageBindingsWithObjectExi
 	keys := make([]string, 0, len(items)*2)
 	for _, item := range items {
 		keys = append(keys, s.dedicatedVisualShowcaseObjectKeysReferencedByItem(item)...)
+	}
+	if len(keys) == 0 {
+		return nil
 	}
 	err := s.repo.WithTx(tx).BindVisualShowcaseDraftUploadReceiptsWithinOwnerTransaction(keys, s.visualShowcaseStorageKeyFromReference)
 	if errors.Is(err, repository.ErrVisualShowcaseDraftUploadReceiptUnavailable) {

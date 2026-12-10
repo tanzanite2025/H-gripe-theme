@@ -101,6 +101,7 @@ export function useRefundCancellationPolicy(localeInput?: LocaleInput) {
   const policy = computed<RefundCancellationPolicy>(() => remotePolicy.value || refundCancellationPolicyFallback)
   const hasRemotePolicy = computed(() => Boolean(remotePolicy.value))
   const isFallbackPolicy = computed(() => Boolean(data.value?.fallback))
+  const resolvedPolicyLocale = computed(() => data.value?.locale || requestedLocale.value)
 
   return {
     policy,
@@ -108,6 +109,7 @@ export function useRefundCancellationPolicy(localeInput?: LocaleInput) {
     error,
     refresh,
     requestedLocale,
+    resolvedPolicyLocale,
     hasRemotePolicy,
     isFallbackPolicy,
   }

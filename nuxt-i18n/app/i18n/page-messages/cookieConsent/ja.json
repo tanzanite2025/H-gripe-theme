@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "より快適にご利用いただくため、Cookieを使用しています。",
+    "learnMore": "詳細を見る",
+    "customize": "設定",
+    "accept": "同意する"
+  },
+  "modal": {
+    "title": "Cookie設定",
+    "closeAriaLabel": "Cookie設定を閉じる",
+    "descriptionBeforePolicy": "当サイトでは、より良い体験を提供するためにCookieを使用しています。許可するCookieの種類は選択でき、設定はいつでも変更できます。Cookieを無効にすると、サイトの利用に影響する場合があります。詳しくは、",
+    "policyLink": "Cookieポリシー",
+    "descriptionAfterPolicy": "をご覧ください。"
+  },
+  "options": {
+    "essential": {
+      "title": "必須Cookie",
+      "description": "サイトの基本機能を有効にするために必要なCookieです。"
+    },
+    "performance": {
+      "title": "パフォーマンスCookie",
+      "description": "サイトの利用状況を把握するために使用するCookieです。"
+    },
+    "preference": {
+      "title": "機能Cookie",
+      "description": "サイトの機能を拡張するために使用するCookieです。"
+    },
+    "advertising": {
+      "title": "広告Cookie",
+      "description": "お客様の興味により関連性の高い広告を表示するために使用するCookieです。"
+    }
+  },
+  "actions": {
+    "savePreferences": "設定を保存",
+    "rejectAll": "すべて拒否",
+    "acceptAll": "すべて同意"
+  }
+}

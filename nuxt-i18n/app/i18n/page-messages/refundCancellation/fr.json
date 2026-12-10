@@ -1,0 +1,44 @@
+{
+  "title": "Politique de remboursement et d’annulation",
+  "cancellation": {
+    "intro": "Les demandes d’annulation des commandes personnalisées sont traitées selon l’étape de paiement et de traitement de la commande.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Avant le début de la fabrication ou de la découpe des matériaux",
+        "title": "Vous pouvez demander une annulation",
+        "body": "Vous pouvez demander l’annulation tant que ni la fabrication ni la découpe des matériaux n’ont commencé. Un remboursement intégral est possible uniquement si aucun matériau personnalisé ni temps de travail n’a été engagé, après examen de la commande."
+      },
+      "afterProduction": {
+        "label": "Après le début de la fabrication ou de la découpe des matériaux",
+        "title": "L’annulation est soumise à des restrictions",
+        "body": "Dès le début de la fabrication ou de la découpe, l’annulation directe peut ne plus être possible. Si l’annulation est approuvée, des frais de traitement des commandes personnalisées ou de remise en stock de 15 à 20 % peuvent être déduits pour les matériaux et le travail déjà engagés."
+      },
+      "shipped": {
+        "label": "Commande expédiée",
+        "title": "Suivez la procédure habituelle de retour",
+        "body": "Après l’expédition, les annulations directes ne sont plus acceptées. Attendez la réception du colis, puis suivez la procédure habituelle de retour si votre commande remplit les conditions."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Livraison de commandes de grande valeur",
+    "title": "Signature requise à partir de 750 USD",
+    "body": "Toute commande d’un montant total de 750 USD ou plus exige une signature en personne à la livraison. Cette exigence fait partie de nos procédures de livraison et de prévention des litiges."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Politique de remboursement et d’annulation indisponible",
+      "description": "Contactez le service client pour obtenir de l’aide concernant une annulation, un retour ou un remboursement."
+    },
+    "loading": {
+      "title": "Chargement de la politique de remboursement et d’annulation",
+      "description": "Nous préparons les détails de la politique en vigueur."
+    },
+    "fallbackNotice": {
+      "title": "Politique standard de remboursement et d’annulation",
+      "description": "La version standard s’affiche lorsque la politique demandée est indisponible."
+    },
+    "contactSupport": "Contacter le service client",
+    "lastUpdated": "Dernière mise à jour le {date}"
+  }
+}

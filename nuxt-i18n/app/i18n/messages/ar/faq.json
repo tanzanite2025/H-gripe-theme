@@ -13,6 +13,7 @@
     "loadingAnswers": "جار تحميل الإجابات",
     "illustrationAlt": "صورة FAQ",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "عرض الصفحة المصدر",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "تعذر تحميل الإجابات. يرجى المحاولة مجددًا.",

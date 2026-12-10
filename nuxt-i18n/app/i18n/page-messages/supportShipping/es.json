@@ -1,0 +1,22 @@
+{
+  "title": "Información sobre envíos",
+  "intro": "En esta página encontrará un resumen de nuestros envíos, incluidos los plazos de preparación, las opciones de entrega y lo que puede esperar de un pedido internacional.",
+  "sections": {
+    "overview": {
+      "title": "Información general",
+      "body": "Aquí reuniremos las principales indicaciones de envío para juegos de ruedas y componentes. Más adelante añadiremos ejemplos detallados por región, plazos de entrega habituales y enlaces a guías más específicas."
+    },
+    "processing": {
+      "title": "Tramitación y preparación del pedido",
+      "body": "El plazo de tramitación puede variar según si el juego de ruedas está en stock o se monta por encargo. Explicaremos cuánto suele tardar la preparación antes de entregar el pedido al transportista y cómo influye el servicio de montaje de ruedas a medida."
+    },
+    "international": {
+      "title": "Envíos internacionales y aduanas",
+      "body": "En las entregas internacionales, el despacho de aduanas y los derechos de importación locales pueden afectar al plazo de entrega. Más adelante incluiremos los destinos más habituales, ejemplos de cómo se gestionan los aranceles y los documentos que, en su caso, adjuntamos al envío."
+    },
+    "comingSoon": {
+      "title": "Próximamente, más información",
+      "body": "Si necesita información concreta sobre un envío, póngase en contacto con nuestro equipo de atención al cliente e indique su país y los productos que le interesan. Podremos facilitarle los datos más recientes mientras completamos esta página."
+    }
+  }
+}

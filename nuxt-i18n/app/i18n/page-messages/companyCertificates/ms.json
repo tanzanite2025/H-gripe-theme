@@ -1,0 +1,48 @@
+{
+  "title": "Sijil",
+  "hero": {
+    "title": "Kualiti",
+    "highlight": "dan keselamatan yang diperakui",
+    "description": "Produk kami diluluskan oleh UCI dan melebihi keperluan piawaian antarabangsa ISO 4210, demi menyokong keselamatan dalam setiap kayuhan."
+  },
+  "uci": {
+    "status": "Pensijilan rasmi",
+    "title": "Roda yang diluluskan UCI",
+    "description": "Roda kami telah lulus ujian hentaman ketat yang ditetapkan oleh Union Cycliste Internationale (UCI). Roda ini diluluskan untuk digunakan dalam semua perlumbaan jalan raya, trek dan siklokros yang dibenarkan UCI.",
+    "viewWebsite": "Lihat di laman web UCI",
+    "sticker": "Pelekat\nDiluluskan UCI"
+  },
+  "standards": {
+    "title": "Pematuhan piawaian antarabangsa",
+    "description": "Disahkan oleh makmal ujian bebas terkemuka, termasuk SGS dan Intertek.",
+    "viewReport": "Lihat laporan",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Keperluan keselamatan basikal — Bahagian 7: kaedah ujian roda dan rim."
+      },
+      "sgs": {
+        "title": "Ujian hentaman SGS",
+        "description": "Ujian hentaman menegak dengan tahap tenaga yang melebihi keperluan piawaian."
+      },
+      "intertek": {
+        "title": "Ujian kelesuan Intertek",
+        "description": "Ujian kelesuan dinamik untuk memastikan ketahanan dan kebolehpercayaan jangka panjang."
+      }
+    }
+  },
+  "internal": {
+    "title": "Piawaian dalaman",
+    "bodyBefore": "Kami bukan sahaja memenuhi piawaian, malah berusaha menetapkan tahap yang lebih tinggi. Protokol ujian dalaman kami yang ketat mengenakan daya simulasi keadaan jalan pada roda, iaitu ",
+    "bodyHighlight": "120% hingga 150%",
+    "bodyAfter": "lebih tinggi daripada keperluan ISO 4210.",
+    "stats": {
+      "testCycles": "Kitaran ujian",
+      "qcInspection": "Pemeriksaan kawalan kualiti",
+      "warrantyValue": "3 tahun",
+      "warranty": "Waranti",
+      "support": "Sokongan"
+    }
+  },
+  "feedbackTitle": "Kongsi maklum balas anda tentang sijil kami"
+}

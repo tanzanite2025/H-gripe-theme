@@ -1,0 +1,42 @@
+{
+  "title": "Articoli danneggiati o smarriti",
+  "alert": "Controlla attentamente il pacco prima di firmare per la consegna.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Accettazione senza problemi",
+      "items": {
+        "0": "Se il pacco è integro, firma per la consegna.",
+        "1": "Se noti un danno, annotalo sul documento di consegna oppure rifiuta il pacco. Gli articoli ci verranno restituiti.",
+        "2": "Se devi presentare un reclamo al corriere, ti verrà assegnato un numero di pratica. Comunicalo al nostro team di assistenza affinché possiamo seguire la spedizione. Una volta ricevuti gli articoli restituiti, organizzeremo una nuova spedizione entro"
+      },
+      "reshipmentWindow": "10 giorni lavorativi",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Articoli danneggiati accettati",
+      "items": {
+        "0": "Se gli articoli sono danneggiati alla consegna ma li accetti senza segnalare il problema, il corriere non potrà essere ritenuto responsabile.",
+        "1": "In questo caso, dovrai acquistare tu i prodotti sostitutivi."
+      }
+    },
+    "transit": {
+      "title": "Danni durante il trasporto",
+      "items": {
+        "packaging": "Se il pacco sembra integro ma il prodotto ha subito gravi danni durante il trasporto, conserva la lettera di vettura, l’imballaggio e i documenti correlati.",
+        "contactPrefix": "Contattaci entro",
+        "contactWindow": "7 giorni dalla ricezione",
+        "contactEmailPrefix": " via e-mail ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Spedizione smarrita",
+      "items": {
+        "contactPrefix": "Se la spedizione viene smarrita durante il trasporto, contattaci immediatamente",
+        "contactEmailPrefix": " all’indirizzo e-mail ",
+        "contactSuffix": ".",
+        "insured": "Tutte le spedizioni sono assicurate e ti assisteremo nella procedura di reclamo."
+      }
+    }
+  }
+}

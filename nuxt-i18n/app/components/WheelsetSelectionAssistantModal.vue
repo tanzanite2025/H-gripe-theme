@@ -15,7 +15,7 @@
 
         <section
           ref="modalElement"
-          class="wheelset-selection-assistant-modal-shell tz-mobile-dialog-surface relative flex h-full w-full max-w-none flex-col overflow-hidden tz-text-primary md:h-[95dvh] md:max-h-[95dvh] md:w-[95vw] md:max-w-[95vw] md:rounded-2xl"
+          class="wheelset-selection-assistant-modal-shell tz-mobile-dialog-surface relative flex tz-mobile-safe-full-height w-full max-w-none flex-col overflow-hidden tz-text-primary md:h-[95dvh] md:max-h-[95dvh] md:w-[95vw] md:max-w-[95vw] md:rounded-2xl"
           role="dialog"
           aria-modal="true"
           :aria-labelledby="modalTitleId"
@@ -161,10 +161,9 @@ const handleClose = () => {
 const syncOpenState = (isOpen: boolean) => {
   if (isOpen && !registeredOpenState) {
     assistantModalState.register()
-    unregisterDialogStack = dialogStack.register(dialogStackId, () => {
-      handleClose()
-    }, {
+    unregisterDialogStack = dialogStack.register(dialogStackId, handleClose, {
       priority: 10040,
+      closeOnBrowserBack: handleClose,
     })
     registeredOpenState = true
     return
@@ -324,8 +323,6 @@ onBeforeUnmount(() => {
   .wheelset-selection-assistant-modal-shell {
     width: 100%;
     max-width: none;
-    height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
-    max-height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
   }
 }
 

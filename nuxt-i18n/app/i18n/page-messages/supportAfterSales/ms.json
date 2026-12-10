@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Dasar Waranti dan Perkhidmatan Selepas Jualan",
+  "eyebrow": "Khidmat pelanggan",
+  "title": "Dasar Waranti dan Perkhidmatan Selepas Jualan",
+  "intro": "Halaman ini menerangkan cara kami mengurus pemulangan, pembatalan, masalah penghantaran, tuntutan waranti dan kerosakan akibat kemalangan. Sila baca sebelum membuat pesanan dan simpan nombor pesanan untuk mendapatkan bantuan pada masa hadapan.",
+  "updated": "Berkuat kuasa mulai 4 September 2026. Dasar ini tidak mengehadkan hak pengguna mandatori di bawah undang-undang yang terpakai.",
+  "summaryLabel": "Ringkasan dasar",
+  "summary": {
+    "returns": {
+      "title": "Pemulangan",
+      "description": "Barang dalam stok yang layak boleh dipulangkan dalam masa 30 hari selepas penghantaran jika belum digunakan."
+    },
+    "warranty": {
+      "title": "Waranti",
+      "description": "Roda dan rim yang layak dilindungi oleh waranti standard selama 5 tahun dari tarikh pembelian."
+    },
+    "crashReplacement": {
+      "title": "Penggantian selepas kemalangan",
+      "description": "Kerosakan akibat kemalangan mungkin layak untuk penggantian pada diskaun 10% dalam tempoh 3 tahun."
+    },
+    "delivery": {
+      "title": "Masalah penghantaran",
+      "description": "Jika berlaku kerosakan semasa penghantaran, simpan bungkusan dan hubungi kami dalam masa 7 hari."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Pemulangan, bayaran balik dan pembatalan",
+      "stockedTitle": "Barang dalam stok",
+      "stocked": {
+        "0": "Mohon pemulangan dalam masa 30 hari selepas penghantaran.",
+        "1": "Barang mestilah belum digunakan, tidak rosak dan dipulangkan bersama bungkusan serta aksesori asal.",
+        "2": "Kos penghantaran balik ditanggung oleh pelanggan kecuali barang itu cacat atau tersalah dihantar.",
+        "3": "Kos penghantaran asal, duti dan cukai tidak boleh dikembalikan kecuali dikehendaki oleh undang-undang yang terpakai."
+      },
+      "customTitle": "Barang yang dibuat mengikut tempahan atau mempunyai konfigurasi khas",
+      "custom": {
+        "0": "Mohon pembatalan sebelum pengeluaran atau pemotongan bahan bermula.",
+        "1": "Selepas pengeluaran atau pemotongan bahan bermula, pembatalan secara langsung mungkin tidak lagi tersedia.",
+        "2": "Jika pembatalan selepas pengeluaran bermula diluluskan, caj pengendalian khas sebanyak 15% hingga 20% boleh ditolak untuk bahan dan tenaga kerja yang telah diperuntukkan."
+      },
+      "refundIntro": "Bayaran dikembalikan melalui kaedah pembayaran asal dalam masa 5 hingga 10 hari bekerja selepas barang yang diluluskan untuk pemulangan diterima dan diperiksa. Rujuk ",
+      "refundLink": "Dasar Bayaran Balik dan Pembatalan",
+      "refundSuffix": " untuk tempoh pembatalan dan tatacara pemulangan semasa."
+    },
+    "warranty": {
+      "title": "2. Perlindungan waranti",
+      "bullets": {
+        "0": "Waranti ini terpakai kepada roda dan rim yang dinyatakan layak dalam maklumat produk.",
+        "1": "Waranti standard terpakai selama 5 tahun dari tarikh pembelian asal.",
+        "2": "Jika ditawarkan untuk produk tersebut, waranti seumur hidup boleh ditambah pada harga 100 USD bagi setiap rim.",
+        "3": "Waranti meliputi kecacatan pembuatan pada bahan dan mutu kerja.",
+        "4": "Penggantian yang diluluskan tidak memulakan semula tempoh waranti asal.",
+        "5": "Waranti terpakai kepada pembeli asal dan memerlukan bukti pembelian yang sah.",
+        "6": "Jika pengeluaran sesuatu model telah dihentikan, kami boleh menyediakan model setara yang terkini tanpa kos tambahan bagi produk tersebut."
+      },
+      "shipping": "Dalam masa 30 hari selepas penerimaan, kami menanggung kos penghantaran yang munasabah bagi tuntutan kecacatan pembuatan yang diluluskan. Selepas itu, kos penghantaran lazimnya ditanggung oleh pelanggan kecuali undang-undang yang terpakai atau penyelesaian yang diluluskan menetapkan sebaliknya."
+    },
+    "exclusions": {
+      "title": "3. Pengecualian daripada waranti standard",
+      "bullets": {
+        "0": "Pemasangan komponen, pemasangan pada basikal, penyelenggaraan atau penggunaan yang tidak betul oleh juruteknik yang tidak dibenarkan.",
+        "1": "Komponen, aksesori atau tayar yang tidak serasi, atau pengubahsuaian tanpa kebenaran.",
+        "2": "Kemalangan, hentakan, salah guna, kerosakan akibat haba atau penggunaan di luar garis panduan yang diterbitkan.",
+        "3": "Masalah jejari, puting jejari atau pemasangan roda jika roda tidak dipasang oleh pasukan kami.",
+        "4": "Haus dan lusuh biasa, termasuk galas, pelekat dan kemasan lain yang boleh haus."
+      }
+    },
+    "accidental": {
+      "title": "4. Kerosakan akibat kemalangan dan penggantian",
+      "bullets": {
+        "0": "Kerosakan akibat kemalangan, lompatan, jatuh, perlanggaran atau hentaman batu diuruskan secara berasingan daripada kecacatan pembuatan.",
+        "1": "Pembeli asal yang layak boleh memohon penggantian selepas kemalangan dalam tempoh 3 tahun dari tarikh pembelian.",
+        "2": "Jika permohonan diluluskan, produk ganti ditawarkan dengan diskaun 10%.",
+        "3": "Kos penghantaran, duti, cukai dan kos berkaitan lazimnya ditanggung oleh pelanggan."
+      }
+    },
+    "delivery": {
+      "title": "5. Penghantaran rosak, tidak lengkap atau hilang",
+      "bullets": {
+        "0": "Periksa bungkusan sebelum menandatangani penerimaan. Ambil gambar kerosakan yang kelihatan dan catatkan pada rekod penghantaran jika boleh.",
+        "1": "Simpan kotak penghantaran, label, dokumen pengangkutan dan semua bahan pembungkusan.",
+        "2": "Jika terdapat kerosakan penghantaran yang tidak kelihatan semasa penerimaan, hubungi kami dalam masa 7 hari selepas diterima.",
+        "3": "Jika penghantaran hilang, hubungi kami secepat mungkin supaya kami dapat menyelaraskan tuntutan dengan syarikat pengangkutan atau penanggung insurans."
+      }
+    },
+    "claims": {
+      "title": "6. Cara mengemukakan tuntutan",
+      "prepare": "Sediakan nombor pesanan, bukti pembelian, penerangan yang jelas serta gambar atau video masalah itu.",
+      "warrantyPrefix": "Gunakan ",
+      "warrantyLink": "Pusat Waranti dan Tuntutan",
+      "warrantySuffix": " untuk permohonan waranti atau penggantian selepas kemalangan.",
+      "authorization": "Jangan pulangkan produk tanpa arahan pemulangan atau kebenaran daripada pasukan sokongan kami.",
+      "review": "Kami akan menyemak bukti dan mengesahkan langkah seterusnya, yang mungkin termasuk penyelesaian masalah, pemeriksaan, penggantian, pembaikan atau bayaran balik yang diluluskan.",
+      "contactPrefix": "Untuk pertanyaan umum tentang pemulangan, pembatalan atau penghantaran, gunakan ",
+      "contactLink": "halaman hubungan kami",
+      "contactEmailJoiner": " atau e-mel ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Buka Pusat Waranti dan Tuntutan",
+    "refundLink": "Baca Dasar Bayaran Balik dan Pembatalan"
+  }
+}

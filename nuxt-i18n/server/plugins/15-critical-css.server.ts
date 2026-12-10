@@ -3,6 +3,7 @@ import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { getRequestURL } from 'h3'
 import { defineNitroPlugin } from 'nitropack/runtime'
+import { filterCriticalCssFontFacesByDocumentPreload } from '../utils/filterCriticalCssFontFacesByDocumentPreload'
 
 interface RenderResponse {
   body?: unknown
@@ -175,14 +176,22 @@ export default defineNitroPlugin((nitroApp) => {
       response.body.includes('site-header-root') &&
       !response.body.includes('data-storefront-critical-css="buyer-guide"')
     ) {
-      response.body = transformBuyerGuideHtml(response.body, buyerGuideCriticalCss)
+      const filteredCriticalCss = filterCriticalCssFontFacesByDocumentPreload(
+        buyerGuideCriticalCss,
+        response.body,
+      )
+      response.body = transformBuyerGuideHtml(response.body, filteredCriticalCss.css)
       return
     }
 
     if (!homepageCriticalCss || !shouldTransformHtml(response.body)) return
 
+    const filteredCriticalCss = filterCriticalCssFontFacesByDocumentPreload(
+      homepageCriticalCss,
+      response.body,
+    )
     response.body = response.body.replace(ENTRY_STYLESHEET_PATTERN, (linkTag: string, _relQuote: string, _hrefQuote: string, href: string) => (
-      buildAsyncEntryCssMarkup(linkTag, href, homepageCriticalCss)
+      buildAsyncEntryCssMarkup(linkTag, href, filteredCriticalCss.css)
     ))
   })
 })

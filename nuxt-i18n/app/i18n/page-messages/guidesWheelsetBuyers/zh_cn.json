@@ -20,19 +20,15 @@
   "feedbackTitle": "分享您对轮组购买指南的反馈或留言",
   "tabs": {
     "overview": {
-      "label": "购买概览",
       "description": "从这里开始了解轮组购买流程和关键检查项。"
     },
     "safetyInstructions": {
-      "label": "安全说明",
       "description": "骑行和维护前需要完成的核心安全检查。"
     },
     "sampleAssembly": {
-      "label": "轮组组装与定制服务",
       "description": "了解中国大陆组装服务、大小轮、单轮替换、混合车圈和定制费用。"
     },
     "appearanceLogo": {
-      "label": "外观与标识",
       "description": "查看贴花、表面处理和标识定制说明。"
     },
     "chooseFreehub": {

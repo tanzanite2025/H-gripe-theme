@@ -30,18 +30,22 @@
         <span class="spoke-hole-step__input-kicker">
           {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.holeInputKicker', 'STEP 4 INPUT') }}
         </span>
-        <strong class="spoke-hole-step__input-label">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.holeInputLabel', '法兰孔径') }}
-        </strong>
+        <div class="spoke-hole-step__input-label-row">
+          <strong class="spoke-hole-step__input-label">
+            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.holeInputLabel', '法兰孔径') }}
+          </strong>
+          <QuickBuyLocalizedHelpQuestionMarkDialog
+            :title="t('resourcesSpokeCalculator.calculator.physicalCorrections.holeHelpDialogTitle', '法兰孔径填写说明')"
+            :content="t('resourcesSpokeCalculator.calculator.physicalCorrections.holeInputNote', '部分花鼓没有官方 CAD 图纸，无法直接确认准确数值；有些花鼓的沉头或卡位区域做了内凹处理，有些没有。J 弯头按实际孔径填写，直拉式按实际结构填写；如果有官方 CAD 且已包含这部分结构，请填写 0。')"
+            :trigger-aria-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.holeHelpDialogTrigger', '查看法兰孔径填写说明')"
+            :trigger-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.helpLabel', '说明')"
+            :close-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.closeHelpDialog', '关闭')"
+            show-mobile-backdrop
+          />
+        </div>
         <p class="spoke-hole-step__input-help">
           {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.holePairHelp', '请分别填写前轮和后轮花鼓的法兰孔径，常见 14G 辐条花鼓约为 2.4–2.6 mm。') }}
         </p>
-        <div class="spoke-hole-step__input-note" role="note">
-          <span class="spoke-hole-step__input-note-icon" aria-hidden="true">Ø</span>
-          <p>
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.holeInputNote', '部分花鼓没有官方 CAD 图纸，无法直接确认准确数值；有些花鼓的沉头或卡位区域做了内凹处理，有些没有。J 弯头按实际孔径填写，直拉式按实际结构填写；如果有官方 CAD 且已包含这部分结构，请填写 0。') }}
-          </p>
-        </div>
       </div>
 
       <div class="spoke-hole-step__wheel-grid">
@@ -104,6 +108,7 @@
 import { useI18n } from '#imports'
 import SpokePhysicsDiagrams from '~/components/SpokePhysicsDiagrams.vue'
 import SpokeStepNavigation from '~/components/SpokeStepNavigation.vue'
+import QuickBuyLocalizedHelpQuestionMarkDialog from '~/components/quick-buy/QuickBuyLocalizedHelpQuestionMarkDialog.vue'
 
 const { t } = useI18n()
 
@@ -252,43 +257,39 @@ const updateHoleDiameter = (side: 'front' | 'rear', event: Event) => {
   line-height: 1.35;
 }
 
+.spoke-hole-step__input-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spoke-hole-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label) {
+  min-height: 2rem;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.08);
+  animation: none;
+}
+
+.spoke-hole-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label:hover) {
+  color: #ffffff;
+  background: #b45309;
+}
+
+.spoke-hole-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label .quickbuy-localized-help-question-trigger__icon) {
+  background: rgba(217, 119, 6, 0.16);
+}
+
+.spoke-hole-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label:hover .quickbuy-localized-help-question-trigger__icon) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .spoke-hole-step__input-help {
   margin: 4px 0 0;
   color: var(--hole-step-muted);
   font-size: 14px;
   line-height: 1.45;
-}
-
-.spoke-hole-step__input-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 9px 10px;
-  border: 1px solid rgba(225, 29, 72, 0.24);
-  border-radius: 12px;
-  background: rgba(255, 241, 242, 0.82);
-  color: #9f1239;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.spoke-hole-step__input-note-icon {
-  display: inline-flex;
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: rgba(225, 29, 72, 0.14);
-  color: #be123c;
-  font-size: 14px;
-  font-weight: 900;
-}
-
-.spoke-hole-step__input-note p {
-  margin: 0;
 }
 
 .spoke-hole-step__wheel-grid {
@@ -377,14 +378,9 @@ const updateHoleDiameter = (side: 'front' | 'rear', event: Event) => {
 
 /* Reuse the exact hole-contact diagram, legend, and two-column arrangement
  * from the seven-tab engineering reference while showing only tab 03 here. */
-.spoke-hole-step__reference :deep(.physics-collapse-toggle),
 .spoke-hole-step__reference :deep(.schematic-nav),
 .spoke-hole-step__reference :deep(.diagram-panel:not(#diagram-hole)) {
   display: none !important;
-}
-
-.spoke-hole-step__reference :deep(.physics-collapse-content) {
-  display: block !important;
 }
 
 .spoke-hole-step__reference :deep(.diagram-panel#diagram-hole) {
@@ -405,7 +401,21 @@ const updateHoleDiameter = (side: 'front' | 'rear', event: Event) => {
   }
 
   .spoke-hole-step__wheel-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .spoke-hole-step__wheel-card {
+    padding: 10px 8px;
+  }
+
+  .spoke-hole-step__wheel-note {
+    padding: 6px 4px;
+    font-size: 12px;
+  }
+
+  .spoke-hole-step__field {
+    font-size: 13px;
   }
 }
 </style>

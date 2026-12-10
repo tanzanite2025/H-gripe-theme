@@ -1,0 +1,103 @@
+{
+  "title": "OEM ve ODM",
+  "hero": {
+    "title": "Küresel OEM ve ODM Çözümleri",
+    "description": "Bisiklet markaları için jant ve tekerlek takımı tasarımı, kalıp geliştirme, numuneler, test ve üretim planlaması desteğiyle OEM üretimi ve ODM geliştirme."
+  },
+  "navigation": {
+    "ariaLabel": "OEM ve ODM sayfasında gezinme",
+    "allPartnershipOptions": "Tüm ortaklık seçenekleri"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM İmalatı",
+      "description": "Sizin markanız, bizim üretimimiz. Tam otomatik üretim hatlarımızdan yararlanarak, her jantın seri üretimde tutarlı kaliteyle ISO/UCI standartlarını karşılamasını sağlıyoruz.",
+      "features": {
+        "consistency": "Seri üretimde tutarlılık",
+        "capacity": "Ölçeklenebilir üretim kapasitesi",
+        "confidentiality": "Sıkı gizlilik"
+      }
+    },
+    "odm": {
+      "title": "ODM Geliştirme",
+      "description": "Konseptten ürüne kadar, proje ihtiyaçlarına göre 3D modelleme, kalıp tasarımı, karbon katman yerleşimi planlaması ve aerodinamik analiz dahil geliştirme desteği sunuyoruz.",
+      "features": {
+        "modeling": "3D Modelleme ve Kalıp Tasarımı",
+        "layup": "Özel karbon katman yerleşimi planları",
+        "aerodynamics": "Aerodinamik Analiz"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Neden Bizimle Ortak Olmalısınız?",
+    "drilling": {
+      "title": "Otomatik Delme",
+      "description": "Her türlü göbek geometrisi için özel delik sayılarını ve açılarını destekleyen tescilli makineler."
+    },
+    "molds": {
+      "title": "Özel Kalıplar",
+      "description": "Benzersiz estetik, markalama ve aerodinamik performans için özel kalıp özelleştirmesi."
+    },
+    "quality": {
+      "title": "Sıkı kalite kontrol",
+      "description": "Her jantın tamamı %100 incelenir. Standartlar ISO 4210 gerekliliklerini aşar."
+    },
+    "layupAndMolding": {
+      "title": "Karbon Yerleştirme ve Kalıplama",
+      "description": "Jantın farklı bölümleri için karbon katmanlarını hazırlar, ardından ısı ve basınç altında kalıplarda şekillendiririz."
+    },
+    "inHouseEquipment": {
+      "title": "Şirket İçi Ekipman Geliştirme",
+      "description": "Çoğu üretim ekipmanı, fabrikanın üretim süreçleri için şirket içinde geliştirilmektedir."
+    },
+    "dedicatedResin": {
+      "title": "Özel Reçine Geliştirme",
+      "description": "Karbon jant üretiminin gereksinimleri için reçine geliştirme."
+    }
+  },
+  "process": {
+    "title": "İşbirliği Süreci",
+    "steps": {
+      "consultation": "Danışma",
+      "engineering": "Mühendislik",
+      "prototyping": "Prototipleme",
+      "testing": "Test etme",
+      "production": "Üretim"
+    },
+    "stepDescriptions": {
+      "consultation": "Ürün hedeflerine, hedef pazara ve beklenen sipariş aralığına göre uyum sağlayın.",
+      "engineering": "Proje kapsamı üzerinde anlaşmaya varmak için çizimleri, ürün referanslarını ve teknik gereksinimleri inceleyin.",
+      "prototyping": "Kararlaştırılan tasarım ve üretim spesifikasyonlarından temsili örnekler oluşturun.",
+      "testing": "Numuneyi ve test sonuçlarını inceleyin, ardından gerekli tasarım ayarlamalarını kaydedin.",
+      "production": "Toplu üretimden önce nihai spesifikasyonu, sipariş kapsamını ve üretim planını onaylayın."
+    }
+  },
+  "projectPreparation": {
+    "title": "İlk tartışmanıza hazırlanın",
+    "description": "Bu ayrıntılar projeyi anlamamıza ve doğru OEM veya ODM yolunu belirlememize yardımcı olur.",
+    "items": {
+      "product": {
+        "title": "Ürün ve konfigürasyon",
+        "description": "Ürün tipi, jant profili, tekerlek takımı konfigürasyonu veya göbek gereksinimleri."
+      },
+      "designReferences": {
+        "title": "Tasarım referansları",
+        "description": "Mevcut çizimler, logo ve kaplama referansları, örnekler veya örnek ürünler."
+      },
+      "orderScope": {
+        "title": "Geliştirme ve sipariş kapsamı",
+        "description": "Tasarım desteğine, numunelere veya üretime ve ayrıca yaklaşık bir miktara ihtiyacınız olup olmadığı."
+      },
+      "marketRequirements": {
+        "title": "Pazar gereksinimleri",
+        "description": "Hedef pazar ve geçerli ürün standartları veya test gereklilikleri."
+      }
+    }
+  },
+  "cta": {
+    "title": "Markanızı Oluşturmaya Hazır mısınız?",
+    "description": "Proje gereksinimlerinizi ekibimizle paylaşın ve OEM üretimi veya ODM geliştirme için sonraki adımları tartışın.",
+    "button": "Bir OEM / ODM projesini tartışın"
+  },
+  "feedbackTitle": "OEM/ODM Hizmetlerimiz hakkındaki geri bildirimlerinizi paylaşın"
+}

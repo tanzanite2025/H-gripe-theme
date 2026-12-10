@@ -1,0 +1,71 @@
+{
+  "title": "Bandenwijzers",
+  "intro": "Referentietabellen voor gangbare band- en velgmaten.",
+  "feedbackTitle": "Deel je feedback over deze bandenwijzer",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Tabel met Schwalbe-bandomtrek en instellingen voor fietscomputers",
+      "description": "Zoek de geschatte omtrek van een Schwalbe-wiel in mm op basis van de ETRTO- of inchmaat voor Garmin, Wahoo en andere fietscomputers. Meet voor nauwkeurige kalibratie de afgelegde afstand van één omwenteling met een belast wiel.",
+      "imageAlt": "Referentietabel met de omtrek van Schwalbe-fietsbanden, met inchmaten, ETRTO-maten en geschatte omtrekken in millimeters."
+    },
+    "tireSizeMarkings": {
+      "title": "Fietsbandenmaten omrekenen: ETRTO, inch en Franse maten",
+      "description": "Leer fietsbandenmaten aflezen en vergelijk ETRTO/ISO-, inch- en Franse maten, waaronder 700C, 650B en 29 inch. Controleer de bead seat diameter (BSD) voordat je een band op een velg afstemt.",
+      "imageAlt": "Maattabel voor fietsbanden met een vergelijking van ETRTO/ISO-, inch- en Franse aanduidingen."
+    },
+    "tubeless": {
+      "title": "Tubeless fietsbanden monteren: velglint, ventielen en afdichtmiddel",
+      "description": "Leer de basis van tubeless fietsbanden en de montage ervan: bereid de velg voor, breng velglint en ventiel aan, monteer de band, voeg afdichtmiddel toe en pomp de band op. Controleer vooraf of band en velg compatibel zijn.",
+      "imageAlt": "Schema van de montage van een tubeless fietsband en de plaatsing van de bandhiel op de velg."
+    },
+    "tirePressure": {
+      "title": "Fietsbandenspanningswijzer: gewicht van de fietser, bandbreedte en terrein",
+      "description": "Ontdek hoe het gewicht van de fietser, de bandbreedte, het terrein en het velgontwerp de bandenspanning beïnvloeden. Bekijk de demonstraties van spanning en contactoppervlak en houd je aan de limieten van de fabrikant voor de betreffende band en velg."
+    },
+    "innerTubeCalculator": {
+      "title": "Rekentool voor ventiellengte en ventielverlenger van fietsbinnenbanden",
+      "description": "Bereken de benodigde lengte van het binnenbandventiel en de verlenger voor diepe velgen op basis van de velgdiepte, de grip van de pompkop en meetonzekerheid. Vergelijk automatische aanbevelingen met handmatige pasvormcontroles."
+    },
+    "innerTube": {
+      "title": "Maattabel voor fietsbinnenbanden en ventielcalculator",
+      "description": "Vergelijk Presta-, Schrader- en Dunlop-ventielen, kies TPU, latex of butyl en schat de juiste ventiellengte voor diepe velgen. Met uitleg over ETRTO-maten.",
+      "imageAlt": "Fietsbinnenbandengids met Presta-, Schrader- en Dunlop-ventielen, binnenbandmaterialen en een schema van velgdiepte en zichtbare ventiellengte.",
+      "openGraphLocale": "nl_NL"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Bandenmaatmarkeringen",
+      "description": "Leer ETRTO-, inch- en Franse maatmarkeringen lezen voordat je de pasvorm op de velg controleert."
+    },
+    "tireFrameClearance": {
+      "description": "Controleer de bandmaten aan de hand van de vrije ruimte bij frame, vork en achtervork."
+    },
+    "schwalbeCircumference": {
+      "description": "Referentiewaarden voor de omtrek van Schwalbe-fietsbanden per maat."
+    },
+    "tubeless": {
+      "description": "Eén gids voor tubeless-compatibiliteit, voorbereiding en montage stap voor stap."
+    },
+    "choose": {
+      "label": "Rekentool voor band- en velgbreedte",
+      "description": "Bereken de geschikte bandbreedte of binnenbreedte van de velg en controleer gangbare pasvormbereiken."
+    },
+    "pressure": {
+      "label": "Bandenspanning",
+      "description": "Aanbevolen spanningsbereiken en aanwijzingen voor aanpassing."
+    },
+    "pressureCalculator": {
+      "label": "Bandenspanningscalculator",
+      "description": "Bekijk hoe spanning, belasting, snelheid en hellingshoek de kracht en het geschatte contactoppervlak veranderen."
+    },
+    "innerTube": {
+      "label": "Een fietsbinnenband kiezen",
+      "description": "Uitleg over binnenbandmaten, ventieltypen en de keuze van een binnenband."
+    },
+    "schwalbe": {
+      "label": "Schwalbe-bandenzoeker",
+      "description": "Doorzoek de Schwalbe-bandencatalogus met bronvermelding op model en maat."
+    }
+  }
+}

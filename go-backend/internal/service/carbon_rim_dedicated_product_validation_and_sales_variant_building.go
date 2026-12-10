@@ -12,7 +12,7 @@ import (
 func (s *ProductService) validateDedicatedCarbonRimCreation(input ProductCreateInput) error {
 	kind := dedicatedProductTypeValue(input.ProductType)
 	if kind != product.ProductTypeCarbonRim {
-		return s.validateCarbonRimProductTypeAndSystemCategoryBinding(kind, input.ProductCategoryID)
+		return nil
 	}
 	if err := product.ValidateCarbonRimSpecification(input.CarbonRimSpecification); err != nil {
 		return fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
@@ -23,17 +23,10 @@ func (s *ProductService) validateDedicatedCarbonRimCreation(input ProductCreateI
 	if input.ProductSpecificationTemplateID != nil || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.ParentID != nil {
 		return fmt.Errorf("%w: carbon rims cannot bind a specification template, generic options, repair-kit models or a manual translation parent", ErrProductSpecInvalid)
 	}
-	return s.validateCarbonRimProductTypeAndSystemCategoryBinding(kind, input.ProductCategoryID)
+	return nil
 }
 
 func (s *ProductService) validateDedicatedCarbonRimUpdate(existing *product.Product, input *ProductUpdateInput) error {
-	effectiveCategoryID := existing.ProductCategoryID
-	if input.UpdateProductCategoryID {
-		effectiveCategoryID = input.ProductCategoryID
-	}
-	if err := s.validateCarbonRimProductTypeAndSystemCategoryBinding(existing.ProductType, effectiveCategoryID); err != nil {
-		return err
-	}
 	if existing.ProductType != product.ProductTypeCarbonRim {
 		return nil
 	}
@@ -94,29 +87,7 @@ func (s *ProductService) validateDedicatedCarbonRimUpdate(existing *product.Prod
 	return nil
 }
 
-func (s *ProductService) buildProductVariantsForDedicatedType(kind string, templateID *uint, inputs []ProductVariantInput, currency string, options []product.ProductVariantOptionValue, hubSpecification *product.HubSpecification) ([]product.ProductVariant, error) {
-	if kind == product.ProductTypeSpoke && len(inputs) == 0 {
-		return []product.ProductVariant{}, nil
-	}
-	if kind == product.ProductTypeHub {
-		return s.buildDedicatedHubProductVariants(hubSpecification, inputs, currency)
-	}
-	if kind == product.ProductTypeWheelset {
-		variants, err := s.buildVariants(templateID, inputs, currency, options)
-		if err != nil {
-			return nil, err
-		}
-		for index := range variants {
-			if err := product.ValidateWheelsetVariantSpecification(inputs[index].WheelsetVariantSpecification); err != nil {
-				return nil, fmt.Errorf("%w: %v", ErrProductVariantInvalid, err)
-			}
-			variants[index].WheelsetVariantSpecification = inputs[index].WheelsetVariantSpecification
-		}
-		return variants, nil
-	}
-	if kind != product.ProductTypeCarbonRim {
-		return s.buildVariants(templateID, inputs, currency, options)
-	}
+func (s *ProductService) buildDedicatedCarbonRimProductVariants(inputs []ProductVariantInput, currency string) ([]product.ProductVariant, error) {
 	variants := make([]product.ProductVariant, 0, len(inputs))
 	seenConfigurations := map[string]bool{}
 	seenSKUs := map[string]bool{}

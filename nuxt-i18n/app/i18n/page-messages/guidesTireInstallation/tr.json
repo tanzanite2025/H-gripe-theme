@@ -1,0 +1,64 @@
+{
+  "title": "Tubeless Lastik Montaj Rehberi",
+  "intro": "Tubeless sistem, geleneksel iç lastiğin yerini alan lastik, jant ve valf arasındaki hava sızdırmazlığına dayanır. İşlem üç temel aşamadan oluşur: lastiği takma, sızdırmazlık sıvısı ekleme ve şişirme.",
+  "actions": {
+    "viewAccessories": "Gerekli aksesuarları görüntüle"
+  },
+  "essential": {
+    "title": "Gerekli Bileşenler",
+    "images": {
+      "tirePadAlt": "Bisiklet tubeless jant bandı",
+      "tirePadLabel": "Jant bandı",
+      "sealantAlt": "Bisiklet sızdırmazlık sıvısı",
+      "sealantLabel": "Sızdırmazlık sıvısı",
+      "valveAlt": "Bisiklet tubeless valfi",
+      "valveLabel": "Tubeless valf"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Hazırlık ve Jant Bandı Uygulaması",
+      "items": {
+        "0": "Jant yatağını iyice temizleyin.",
+        "1": "Tubeless bandı gergin biçimde uygulayıp tel deliklerini kapatın.",
+        "2": "Valf deliğinin olduğu yerde bandı yaklaşık 10 cm bindirin.",
+        "3": "Valf için küçük bir delik açın ve somunu yalnızca elle sıkın."
+      },
+      "images": {
+        "tapingAlt": "Jant bandı uygulama",
+        "valveHoleAlt": "Valf deliği hazırlığı",
+        "overlapAlt": "Bant bindirmesi"
+      }
+    },
+    "install": {
+      "title": "Lastiği Takın",
+      "body": "Lastiği standart clincher lastik gibi takın. Montajı kolaylaştırmak için lastik dudağını jantın orta kanalına, yani drop center bölümüne itin. Dudağın eşit oturması için lastiği bastırıp düzeltin.",
+      "proTipTitle": "Uzman İpucu",
+      "proTip": "Lastik dudağına sabunlu su veya montaj sıvısı sürerek yerine kolayca kaymasını sağlayabilirsiniz.",
+      "images": {
+        "beadAlt": "Lastik dudağını takma",
+        "seatingAlt": "Lastiği oturtma",
+        "valveCheckAlt": "Valfi kontrol etme"
+      }
+    },
+    "sealant": {
+      "title": "Sızdırmazlık Sıvısı Ekleyin",
+      "items": {
+        "0": "Valf çekirdeğini çıkarın.",
+        "1": "Valften yaklaşık 30-60 ml yol tipi sızdırmazlık sıvısı enjekte edin.",
+        "2": "Valf çekirdeğini yeniden takın."
+      },
+      "images": {
+        "removeCoreAlt": "Valf çekirdeğini çıkarma",
+        "injectAlt": "Sızdırmazlık sıvısı enjekte etme",
+        "toolAlt": "Valf aleti"
+      }
+    },
+    "inflate": {
+      "title": "Şişirin ve Sallayın",
+      "inflate": "Hızlıca şişirin. Hazneli bir pompa veya CO2 şişirici, lastik dudaklarının yerine oturmasına yardımcı olabilir. Belirgin bir pat sesi duymanız gerekir.",
+      "shake": "Sızdırmazlık sıvısının eşit dağılması için tekerleği sallayın.",
+      "ready": "Sürüşe Hazır!"
+    }
+  }
+}

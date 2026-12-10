@@ -1,0 +1,44 @@
+{
+  "title": "Dasar Bayaran Balik dan Pembatalan",
+  "cancellation": {
+    "intro": "Permintaan untuk membatalkan pesanan tersuai dikendalikan mengikut peringkat pembayaran dan pemenuhan pesanan.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Sebelum pengeluaran atau pemotongan bahan bermula",
+        "title": "Pembatalan boleh dimohon",
+        "body": "Anda boleh memohon pembatalan selagi pengeluaran dan pemotongan bahan belum bermula. Bayaran balik penuh hanya boleh diberikan selepas semakan pesanan jika bahan atau tenaga kerja belum diperuntukkan untuk pesanan tersuai itu."
+      },
+      "afterProduction": {
+        "label": "Selepas pengeluaran atau pemotongan bahan bermula",
+        "title": "Pembatalan tertakluk pada sekatan",
+        "body": "Apabila pengeluaran atau pemotongan bahan bermula, pembatalan terus mungkin tidak lagi tersedia. Jika pembatalan diluluskan, fi pengendalian pesanan tersuai atau penyimpanan semula stok sebanyak 15–20% boleh ditolak bagi bahan dan tenaga kerja yang telah diperuntukkan."
+      },
+      "shipped": {
+        "label": "Telah dihantar",
+        "title": "Ikuti proses pemulangan biasa",
+        "body": "Selepas pesanan dihantar, pembatalan terus tidak lagi diterima. Terima bungkusan dahulu, kemudian ikuti proses pemulangan biasa jika pesanan layak."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Penghantaran pesanan bernilai tinggi",
+    "title": "Tandatangan diperlukan untuk pesanan bernilai 750 USD atau lebih",
+    "body": "Pesanan dengan jumlah nilai 750 USD atau lebih memerlukan tandatangan secara langsung ketika penghantaran diterima. Syarat ini ialah sebahagian daripada proses penghantaran dan pencegahan pertikaian kami."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Dasar bayaran balik dan pembatalan tidak tersedia",
+      "description": "Hubungi khidmat pelanggan untuk bantuan berkaitan pembatalan, pemulangan atau bayaran balik."
+    },
+    "loading": {
+      "title": "Sedang memuatkan dasar bayaran balik dan pembatalan",
+      "description": "Butiran dasar semasa sedang disediakan."
+    },
+    "fallbackNotice": {
+      "title": "Dasar standard bayaran balik dan pembatalan",
+      "description": "Versi standard dipaparkan apabila dasar yang diminta tidak tersedia."
+    },
+    "contactSupport": "Hubungi khidmat pelanggan",
+    "lastUpdated": "Kali terakhir dikemas kini pada {date}"
+  }
+}

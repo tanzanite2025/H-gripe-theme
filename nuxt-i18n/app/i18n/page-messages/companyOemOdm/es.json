@@ -1,0 +1,103 @@
+{
+  "title": "OEM y ODM",
+  "hero": {
+    "title": "Soluciones globales OEM y ODM",
+    "description": "Fabricación OEM y desarrollo ODM para marcas de bicicletas, con soporte en diseño de llantas y juegos de ruedas, desarrollo de moldes, muestras, pruebas y planificación de producción."
+  },
+  "navigation": {
+    "ariaLabel": "Navegación de páginas OEM y ODM",
+    "allPartnershipOptions": "Todas las opciones de asociación"
+  },
+  "services": {
+    "oem": {
+      "title": "Fabricación OEM",
+      "description": "Tu marca, nuestra fabricación. Aprovechando nuestras líneas de producción totalmente automatizadas, garantizamos que cada llanta cumpla con los estándares ISO/UCI con una calidad constante en la producción en masa.",
+      "features": {
+        "consistency": "Consistencia en la producción en masa",
+        "capacity": "Capacidad de producción escalable",
+        "confidentiality": "Estricta confidencialidad"
+      }
+    },
+    "odm": {
+      "title": "Desarrollo ODM",
+      "description": "Desde el concepto hasta el producto, ofrecemos apoyo de desarrollo según las necesidades del proyecto, incluido el modelado 3D, el diseño de moldes, la planificación del laminado de carbono y el análisis aerodinámico.",
+      "features": {
+        "modeling": "Modelado 3D y diseño de moldes",
+        "layup": "Planes personalizados de laminado de carbono",
+        "aerodynamics": "Análisis aerodinámico"
+      }
+    }
+  },
+  "advantages": {
+    "title": "¿Por qué asociarse con nosotros?",
+    "drilling": {
+      "title": "Perforación automatizada",
+      "description": "Maquinaria patentada que admite ángulos y recuentos de orificios personalizados para cualquier geometría de buje."
+    },
+    "molds": {
+      "title": "Moldes Exclusivos",
+      "description": "Personalización de moldes privados para una estética, marca y rendimiento aerodinámico únicos."
+    },
+    "quality": {
+      "title": "Control de calidad estricto",
+      "description": "Inspección 100% completa en cada llanta. Estándares que superan los requisitos de ISO 4210."
+    },
+    "layupAndMolding": {
+      "title": "Layout y moldeado de carbono",
+      "description": "Preparamos los laminados de carbono para las distintas secciones de la llanta y después moldeamos las llantas aplicando calor y presión."
+    },
+    "inHouseEquipment": {
+      "title": "Desarrollo interno de equipos",
+      "description": "La mayoría de los equipos de producción se desarrollan internamente para los procesos de fabricación de la fábrica."
+    },
+    "dedicatedResin": {
+      "title": "Desarrollo de resina dedicado",
+      "description": "Desarrollo de resinas para los requisitos de fabricación de llantas de carbono."
+    }
+  },
+  "process": {
+    "title": "Proceso de cooperación",
+    "steps": {
+      "consultation": "Consulta",
+      "engineering": "Ingeniería",
+      "prototyping": "Creación de prototipos",
+      "testing": "Pruebas",
+      "production": "Producción"
+    },
+    "stepDescriptions": {
+      "consultation": "Alinear los objetivos del producto, el mercado objetivo y el rango de pedidos esperado.",
+      "engineering": "Revisar dibujos, referencias de productos y requisitos técnicos para acordar el alcance del proyecto.",
+      "prototyping": "Construya muestras representativas a partir de las especificaciones de diseño y fabricación acordadas.",
+      "testing": "Revise los resultados de la muestra y las pruebas y luego registre los ajustes de diseño necesarios.",
+      "production": "Confirme la especificación final, el alcance del pedido y el plan de producción antes de la fabricación por lotes."
+    }
+  },
+  "projectPreparation": {
+    "title": "Prepárese para su primera discusión",
+    "description": "Estos detalles nos ayudan a comprender el proyecto e identificar la ruta OEM u ODM correcta.",
+    "items": {
+      "product": {
+        "title": "Producto y configuración",
+        "description": "Tipo de producto, perfil de llanta, configuración del juego de ruedas o requisitos de buje."
+      },
+      "designReferences": {
+        "title": "Referencias de diseño",
+        "description": "Dibujos existentes, referencias de logotipos y acabados, muestras o productos de ejemplo."
+      },
+      "orderScope": {
+        "title": "Alcance del desarrollo y pedido.",
+        "description": "Ya sea que necesite soporte de diseño, muestras o producción, más una cantidad aproximada."
+      },
+      "marketRequirements": {
+        "title": "Requisitos del mercado",
+        "description": "Mercado objetivo y cualquier estándar de producto o requisito de prueba aplicable."
+      }
+    }
+  },
+  "cta": {
+    "title": "¿Listo para construir su marca?",
+    "description": "Comparta los requisitos de su proyecto con nuestro equipo y analice los próximos pasos para la fabricación OEM o el desarrollo ODM.",
+    "button": "Discutir un proyecto OEM/ODM"
+  },
+  "feedbackTitle": "Comparta sus comentarios sobre nuestros servicios OEM/ODM"
+}

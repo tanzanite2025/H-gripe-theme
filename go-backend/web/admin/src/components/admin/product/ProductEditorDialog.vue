@@ -2,16 +2,21 @@
   <Dialog :open="open" @update:open="requestProductEditorOpenChange">
     <DialogContent
       size="full"
+      mobile-height="available"
       data-product-editor-dialog
-      class="!flex h-[94dvh] max-h-[calc(100dvh-1rem)] !w-[95dvw] !max-w-[95dvw] flex-col gap-0 overflow-hidden p-0"
-      style="overflow: hidden;"
+      class="admin-product-editor-dialog flex h-[94dvh] max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 data-[size=full]:w-[95dvw]"
       @open-auto-focus="handleOpenAutoFocus"
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
-          <DialogTitle>{{ mode === 'create' ? (isDedicatedCarbonRim ? '添加碳纤维车圈' : '添加商品') : (isDedicatedCarbonRim ? '编辑碳纤维车圈' : '编辑商品') }}</DialogTitle>
-          <DialogDescription>{{ isDedicatedCarbonRim ? '录入单只碟刹车圈的型号、尺寸和实际销售规格，再维护图片、物流及发布信息。' : '填写商品基础资料，并按实际销售方式维护 SKU、价格和库存。' }}</DialogDescription>
+          <DialogTitle>{{ mode === 'create' ? '添加' : '编辑' }}{{ productEditorTitle }}</DialogTitle>
+          <DialogDescription>{{ isDedicatedCarbonRim ? '录入单只碟刹车圈的型号、尺寸和实际销售规格，再维护图片、物流及发布信息。' : isDedicatedCarbonSpoke ? '填写碳纤维辐条规格、销售 SKU 和发布资料。' : '填写商品基础资料，并按实际销售方式维护 SKU、价格和库存。' }}</DialogDescription>
         </DialogHeader>
+
+        <ProductEditorSectionNavigation
+          :sections="visibleProductEditorSections"
+          :scroll-container="scrollContainer"
+        />
 
         <div
           ref="scrollContainer"
@@ -19,22 +24,10 @@
           @wheel.stop
           @touchmove.stop
         >
-          <ol class="grid gap-1.5 rounded-lg border border-dashed bg-muted/20 p-2 text-[14px] text-muted-foreground sm:grid-cols-2 xl:grid-cols-4">
-            <li
-              v-for="step in (isDedicatedCarbonRim ? carbonRimEditorSteps : productEditorSteps)"
-              :key="step.no"
-              class="flex min-w-0 items-center gap-2 rounded-md bg-background/70 px-2.5 py-1.5"
-            >
-              <span class="font-mono text-[14px] font-black text-primary">{{ step.no }}</span>
-              <button v-if="isDedicatedCarbonRim" type="button" class="min-w-0 truncate text-left font-semibold text-foreground" @click="navigateToCarbonRimEditorSection(step.no)">{{ step.label }}</button>
-              <strong v-else class="min-w-0 truncate text-foreground">{{ step.label }}</strong>
-            </li>
-          </ol>
-
           <div v-if="Object.keys(errors).length" role="alert" class="rounded-lg border border-destructive/40 p-3 text-sm text-destructive">
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
-          <AdminFormSection id="product-basic-information" title="基础信息" :description="isDedicatedCarbonRim ? '填写品牌、名称与销售文案；车圈工程参数在下一分区维护。' : '填写商品自身的品牌、分类、识别和销售文案。'">
+          <AdminFormSection id="product-basic-information" tabindex="-1" title="基础信息" :description="isDedicatedCarbonRim ? '填写品牌、名称与销售文案；车圈工程参数在下一分区维护。' : '填写商品自身的品牌、分类、识别和销售文案。'">
             <div class="grid gap-4 md:grid-cols-3">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
@@ -55,8 +48,8 @@
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="商品分类" :required="isDedicatedCarbonRim" :error="errors.product_category_id" :description="isDedicatedCarbonRim ? '碳圈商品固定归入此分类。' : '可选；商品可以不设置分类。'">
-                <Input v-if="isDedicatedCarbonRim" :model-value="carbonRimSystemCategoryDisplayPath" disabled />
+              <AdminFormField label="商品分类" :required="hasDedicatedSystemCategory" :error="errors.product_category_id" :description="hasDedicatedSystemCategory ? '此类型商品固定归入此分类。' : '可选；商品可以不设置分类。'">
+                <Input v-if="hasDedicatedSystemCategory" :model-value="dedicatedSystemCategoryDisplayPath" disabled />
                 <Select v-else :model-value="productCategorySelectValue" @update:model-value="emit('product-category-select', $event)">
                   <SelectTrigger class="w-full"><SelectValue placeholder="未设置分类" /></SelectTrigger>
                   <SelectContent>
@@ -139,8 +132,15 @@
             </div>
           </AdminFormSection>
 
-          <CarbonRimDedicatedProductSpecificationFields v-if="isDedicatedCarbonRim" :specification="form.carbon_rim_specification" :locked="Boolean(form.parent_id)" :error="errors.carbon_rim_specification" />
-          <AdminFormSection id="product-sales-variants" :title="isDedicatedCarbonRim ? '销售规格与库存' : 'SKU 与库存'" :description="isDedicatedCarbonRim ? '每行代表一种实际销售的孔数、钻孔和涂装组合。已保存组合保持稳定；停卖请取消启用。重量按单只录入。' : '按实际销售方式添加 SKU；名称、编码、价格、重量、线路计费和库存由每个 SKU 独立维护。'">
+          <CarbonSpokeDedicatedProductSpecificationFields
+            v-if="isDedicatedCarbonSpoke && form.carbon_spoke_specification"
+            tabindex="-1"
+            :specification="form.carbon_spoke_specification"
+            :locked="Boolean(form.parent_id)"
+            :error="errors.carbon_spoke_specification"
+          />
+          <CarbonRimDedicatedProductSpecificationFields v-if="isDedicatedCarbonRim" tabindex="-1" :specification="form.carbon_rim_specification" :locked="Boolean(form.parent_id)" :error="errors.carbon_rim_specification" />
+          <AdminFormSection id="product-sales-variants" tabindex="-1" :title="isDedicatedCarbonRim ? '销售规格与库存' : 'SKU 与库存'" :description="isDedicatedCarbonRim ? '每行代表一种实际销售的孔数、钻孔和涂装组合。已保存组合保持稳定；停卖请取消启用。重量按单只录入。' : '按实际销售方式添加 SKU；名称、编码、价格、重量、线路计费和库存由每个 SKU 独立维护。'">
             <div class="min-w-0 rounded-lg border">
               <ProductVariantEditor
                 :dedicated-carbon-rim="isDedicatedCarbonRim"
@@ -172,7 +172,9 @@
             @retry="emit('retry-supplier-cost')"
           />
 
-          <ProductMediaSection id="product-media-section"
+          <ProductMediaSection
+            id="product-media-section"
+            tabindex="-1"
             :media-items="form.media"
             :variants="form.variants"
             :uploading="uploadingMedia"
@@ -185,7 +187,9 @@
             @remove="emit('remove-media', $event)"
           />
 
-          <ProductPublishingSection id="product-publishing-section"
+          <ProductPublishingSection
+            id="product-publishing-section"
+            tabindex="-1"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
@@ -194,10 +198,9 @@
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
 
-        </div>
-
-        <div v-if="isDedicatedCarbonRim" id="carbon-rim-save-review" class="shrink-0 border-t px-5 py-2 text-[14px] text-muted-foreground">
-          单只碳纤维碟刹车圈 · {{ form.carbon_rim_specification?.model || '型号待填写' }} · {{ form.variants.length }} 个销售 SKU · {{ form.media.length }} 项媒体
+          <div v-if="isDedicatedCarbonRim" id="carbon-rim-save-review" tabindex="-1" class="border-t py-2 text-[14px] text-muted-foreground">
+            单只碳纤维碟刹车圈 · {{ form.carbon_rim_specification?.model || '型号待填写' }} · {{ form.variants.length }} 个销售 SKU · {{ form.media.length }} 项媒体
+          </div>
         </div>
         <DialogFooter class="mx-0 mb-0 shrink-0 rounded-b-[32px] border-t bg-background/95 px-5 py-4 backdrop-blur">
           <Button type="button" variant="outline" @click="requestProductEditorOpenChange(false)">取消</Button>
@@ -213,11 +216,13 @@
 
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import CarbonSpokeDedicatedProductSpecificationFields from './CarbonSpokeDedicatedProductSpecificationFields.vue'
 import CarbonRimDedicatedProductSpecificationFields from './CarbonRimDedicatedProductSpecificationFields.vue'
 import type { PropType } from 'vue'
 import { carbonRimSystemCategorySlug } from '@/modules/product/carbonRimRequiredSystemCategorySelection'
 import { LoaderCircle } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
+import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
@@ -308,6 +313,7 @@ const props = defineProps({
   defaultVariantIndex: { type: Number, default: 0 },
   productCategorySelectValue: { type: String, default: '__none__' },
   carbonRimSystemCategoryDisplayPath: { type: String, required: true },
+  carbonSpokeSystemCategoryDisplayPath: { type: String, default: '' },
   brandSelectValue: { type: String, default: '__none__' },
   shippingTemplates: { type: Array as PropType<ShippingTemplateRecord[]>, default: () => [] },
   afterSalesTemplates: { type: Array as PropType<InformationTemplateRecord[]>, default: () => [] },
@@ -326,24 +332,46 @@ const props = defineProps({
 })
 
 const isDedicatedCarbonRim = computed(() => props.form.product_type === 'carbon_rim')
-const productEditorSteps = [
-  { no: '01', label: '商品资料' }, { no: '02', label: '销售 SKU' },
-  { no: '03', label: '图片视频' }, { no: '04', label: '物流与售后' },
+const isDedicatedCarbonSpoke = computed(() => props.form.product_type === 'carbon_spoke')
+const hasDedicatedSystemCategory = computed(() => isDedicatedCarbonRim.value || isDedicatedCarbonSpoke.value)
+const dedicatedSystemCategoryDisplayPath = computed(() => (
+  isDedicatedCarbonSpoke.value ? props.carbonSpokeSystemCategoryDisplayPath : props.carbonRimSystemCategoryDisplayPath
+))
+const productEditorTitle = computed(() => {
+  if (isDedicatedCarbonSpoke.value) return '碳纤维辐条'
+  if (isDedicatedCarbonRim.value) return '碳纤维车圈'
+  return '商品'
+})
+const productEditorSections = [
+  { id: 'product-basic-information', label: '商品资料' },
+  { id: 'product-sales-variants', label: '销售 SKU' },
+  { id: 'product-media-section', label: '图片视频' },
+  { id: 'product-publishing-section', label: '物流与售后' },
 ]
-const carbonRimEditorSteps = [
-  { no: '01', label: '商品资料' }, { no: '02', label: '车圈规格' },
-  { no: '03', label: '销售规格' }, { no: '04', label: '图片视频' },
-  { no: '05', label: '物流与售后' }, { no: '06', label: '核对保存' },
+const carbonRimEditorSections = [
+  productEditorSections[0],
+  { id: 'carbon-rim-specifications', label: '车圈规格' },
+  { id: 'product-sales-variants', label: '销售规格' },
+  ...productEditorSections.slice(2),
+  { id: 'carbon-rim-save-review', label: '核对保存' },
 ]
-const navigateToCarbonRimEditorSection = (section: string): void => {
-  const ids: Record<string, string> = { '01': 'product-basic-information', '02': 'carbon-rim-specifications', '03': 'product-sales-variants', '04': 'product-media-section', '05': 'product-publishing-section', '06': 'carbon-rim-save-review' }
-  document.getElementById(ids[section] || '')?.scrollIntoView({ block: 'start', behavior: 'smooth' })
-}
+const carbonSpokeEditorSections = [
+  productEditorSections[0],
+  { id: 'carbon-spoke-specifications', label: '辐条规格' },
+  ...productEditorSections.slice(1),
+]
+const visibleProductEditorSections = computed(() => {
+  if (isDedicatedCarbonSpoke.value) return carbonSpokeEditorSections
+  if (isDedicatedCarbonRim.value) return carbonRimEditorSections
+  return productEditorSections
+})
 const initialProductEditorValues = ref('')
 watch(() => props.open, async (open) => { if (open) { await nextTick(); initialProductEditorValues.value = JSON.stringify(props.form) } })
 const requestProductEditorOpenChange = (open: boolean): void => {
   if (!open && (props.submitting || props.uploadingMedia)) return
-  if (!open && isDedicatedCarbonRim.value && initialProductEditorValues.value !== JSON.stringify(props.form) && !window.confirm('有未保存的修改，确定关闭车圈编辑窗口？')) return
+  if (!open && hasDedicatedSystemCategory.value && initialProductEditorValues.value !== JSON.stringify(props.form)) {
+    if (!window.confirm(`有未保存的修改，确定关闭${productEditorTitle.value}编辑窗口？`)) return
+  }
   emit('update:open', open)
 }
 
@@ -370,15 +398,6 @@ const emit = defineEmits([
 </script>
 
 <style scoped>
-:global([data-product-editor-dialog]) {
-  display: flex !important;
-  overflow: hidden !important;
-}
-
-:global([data-product-editor-dialog] > form) {
-  min-height: 0;
-}
-
 .product-editor-dialog__scroll {
   max-height: 100%;
 }

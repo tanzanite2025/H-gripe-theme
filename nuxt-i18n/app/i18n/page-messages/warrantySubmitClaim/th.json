@@ -1,0 +1,73 @@
+{
+  "title": "ยื่นคำขอรับประกัน",
+  "fields": {
+    "orderNumber": {
+      "label": "หมายเลขคำสั่งซื้อ",
+      "placeholder": "ตัวอย่าง: TANZ-12345"
+    },
+    "email": {
+      "label": "อีเมล",
+      "placeholder": "ที่อยู่อีเมลของคุณ"
+    },
+    "tirePressure": {
+      "label": "แรงดันลมยาง (PSI)",
+      "placeholder": "ตัวอย่าง: 80"
+    },
+    "tubeless": {
+      "label": "ใช้ระบบไม่มียางในหรือไม่?",
+      "yes": "ใช่",
+      "no": "ไม่"
+    },
+    "issueDescription": {
+      "label": "รายละเอียดปัญหา",
+      "placeholder": "โปรดอธิบายปัญหาโดยละเอียด…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "อัปโหลดรูปภาพ",
+      "chooseFiles": "เลือกไฟล์",
+      "selected": "เลือกแล้ว {count} ไฟล์",
+      "none": "ยังไม่ได้เลือกไฟล์"
+    },
+    "video": {
+      "label": "อัปโหลดวิดีโอ (ไม่บังคับ)",
+      "chooseFile": "เลือกไฟล์",
+      "none": "ยังไม่ได้เลือกไฟล์",
+      "hint": "ไม่บังคับ รองรับ MP4, MOV หรือ WebM ขนาดสูงสุด 50 MB หากวิดีโอมีขนาดใหญ่ โปรดใส่ลิงก์ไว้ในคำอธิบาย"
+    }
+  },
+  "actions": {
+    "verifying": "กำลังตรวจสอบ…",
+    "verifyOrder": "ตรวจสอบคำสั่งซื้อ",
+    "processing": "กำลังดำเนินการ…",
+    "submitClaim": "ส่งคำร้อง"
+  },
+  "verified": "ยืนยันคำสั่งซื้อแล้ว โปรดกรอกรายละเอียดด้านล่าง",
+  "messages": {
+    "emailVerified": "ยืนยันอีเมลแล้ว โปรดกรอกและส่งคำขอรับประกัน",
+    "verificationLinkSent": "โปรดตรวจสอบอีเมลและเปิดลิงก์ยืนยันก่อนกรอกคำร้อง",
+    "submitted": "ส่งคำร้องเรียบร้อยแล้ว เราจะติดต่อกลับโดยเร็ว",
+    "verificationExpired": "ลิงก์ยืนยันไม่ถูกต้องหรือหมดอายุแล้ว",
+    "orderVerificationFailed": "ตรวจสอบคำสั่งซื้อไม่สำเร็จ โปรดตรวจสอบข้อมูล",
+    "genericError": "เกิดข้อผิดพลาด โปรดลองอีกครั้ง"
+  },
+  "claimStatus": {
+    "title": "คำขอรับประกันของคุณ",
+    "claimId": "หมายเลขคำร้อง {id}",
+    "status": "สถานะ",
+    "resolution": "ผลการพิจารณาทางเทคนิค",
+    "noResolution": "ยังไม่มีการบันทึกผลการพิจารณาทางเทคนิค",
+    "refresh": "รีเฟรช",
+    "refreshing": "กำลังรีเฟรช…",
+    "loadFailed": "โหลดสถานะคำร้องไม่สำเร็จ โปรดลองอีกครั้ง"
+  },
+  "errors": {
+    "imagesFallback": "อัปโหลดรูปภาพได้สูงสุด {count} รูป",
+    "videoUnsupported": "ไม่รองรับไฟล์ {file} โปรดใช้ MP4, MOV หรือ WebM",
+    "videoTooLarge": "{file} มีขนาดเกินกำหนด {size}",
+    "emailVerificationFailed": "ยืนยันอีเมลสำหรับการรับประกันไม่สำเร็จ",
+    "orderVerificationFailedRequest": "ตรวจสอบคำสั่งซื้อไม่สำเร็จ",
+    "submissionFailed": "ส่งคำร้องไม่สำเร็จ"
+  }
+}

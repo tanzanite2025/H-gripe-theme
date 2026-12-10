@@ -1,0 +1,169 @@
+{
+  "title": "Özel Karbon Jant Deliği Desenleri ve Delme Açıları",
+  "alignmentEyebrow": "Dört açılı özel delme · Düz Çizgi Hizalaması",
+  "intro": "Normalde jant teli yönlerini izleyen delik konumlarını ve açılarını özelleştirmek için göbek çizimini, jant boyutlarını ve örgü düzeniyı modelliyoruz.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Üretim süreci",
+    "alignmentBenefits": "Yük hizalaması ve dayanıklılık",
+    "customization": "Özel delme"
+  },
+  "openVideo": "Otomatik açılı jant delme videosunu oynat",
+  "videoCaption": "Otomatik açılı delme · İşleme sürecini izleyin",
+  "lacingPhotoWall": {
+    "title": "Delinmiş jant ve bağcık fotoğrafları",
+    "paginationLabel": "Bağcıklı bir fotoğraf grubu seçin",
+    "showPage": "{total}'in {page} fotoğraf grubunu göster"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL/WR",
+      "label": "Sol/sağ ofset delikleri ve eksenel açılar",
+      "description": "Her bir eksenel delme açısını delik konumu ve karşılık gelen göbek flanşı ofsetiyle eşleştirerek sol/sağ ofset jant deliklerini destekliyoruz."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Delik sayısı · Bağlama",
+      "label": "Bağlama için uzunlamasına açılar",
+      "description": "İki uzunlamasına delme açısını flanş PCD'sine, delik sayısına ve örgü düzenine uyacak şekilde ayarlayın."
+    },
+    "alignmentPrinciple": {
+      "title": "Zorunlu bükülmeleri önlemek için tasarlandı",
+      "description": "Nipel çıkışındaki zorlamalı bükülmeyi azaltmak ve gerilim aktarımını eş eksenli hizalamaya yaklaştırmak için iki eksenel ve iki uzunlamasına açıyı eşleştirin.",
+      "manufacturingLimit": "Zorunlu bükülmelerden kaçınmak bir tasarım hedefidir, bitmiş tekerlekte tam eş eksenli hizalamanın garantisi değildir."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Delme yönlerini görmek için bir örgü düzeni seçin",
+    "introduction": "Bir flanştaki örgü düzeni ve geçiş sayısını okuyun, ardından delme yönlerini anlamak için yerel ayrıntıları karşılaştırın.",
+    "additionalSupportedPatterns": "Bu üç yaygın örgü düzeni örnektir. Ayrıca 2:1, G3 ve diğer düzenleri de destekliyoruz. Daha fazla desen keşfetmek için “{simulatorButtonLabel}” düğmesini kullanın.",
+    "openSimulator": "Açık kollu örgü düzeni topolojisi simülatörü",
+    "openInteractivePreview": "Etkileşimli örgü düzeni topolojisini görüntüleyin",
+    "previewDialogTitle": "Tel örgü düzeni desenlerini keşfedin",
+    "previewLoading": "Desteklenen bağcık desenleri yükleniyor...",
+    "previewDialogDescription": "İlgili jant teli haritasını görmek için desteklenen bir delik düzeni ve geçiş deseni seçin.",
+    "closePreviewDialog": "Bağcık önizlemesini kapat",
+    "previewDiagramLimit": "Tekerlek görünümü yalnızca örgü düzeni topolojisini gösterir. Ekran koordinatları örnek niteliğindedir ve delme açılarını veya gerçek göbek boyutlarını temsil etmez.",
+    "selectionLabel": "Statik delme çizimleri için bir örgü düzeni seçin",
+    "wheelViewLabel": "32 delikli tekerlek · Bir flanşta 16 jant teli",
+    "spokeDirectionLegend": "Yerel ayrıntılar · Düz: jant teli yönü",
+    "drillingAxisLegend": "Yerel ayrıntılar · Kesikli çizgi: eşleşen delik ekseni",
+    "longitudinalViewTitle": "Boyuna açılar · Yerel delik detayı",
+    "longitudinalViewDescription": "Yeşil ve mavi, her flanştan bir yuvası gösterir; her delik ekseni, jant duvarının içinden kendi jant telini takip eder.",
+    "axialViewTitle": "Sol/sağ ofset delikleri · Eksenel açılar",
+    "axialViewDescription": "Flanşlarla eşleşen eksenel açılarla sol/sağ ofset jant deliklerini (Sol/Sağ) destekliyoruz. WL / WR, her flanşın göbek merkez düzleminden uzaklığını ölçer.",
+    "axialImageAlt": "Sol/sağ ofset jant deliklerinin eksenel projeksiyonu. L ve R, jant merkez çizgisinin her iki tarafındaki delikleri tanımlar ve her delik ekseni göbek flanşına doğru bakar. WL ve WR flanş ofsetlerini gösterir.",
+    "drawingLimit": "Bu resimler yalnızca yön ilişkilerini gösterir. Gerçek delik açıları çizim ve boyut modelleme gerektirir. Topoloji simülatörü örgü düzeniyı görüntüler; işleme açılarının çıktısını vermez.",
+    "examples": {
+      "radial": {
+        "label": "Radyal örgü düzeni",
+        "crossingGuide": "Yeşil referans jant teli aynı flanş üzerinde başka bir jant telini geçmeden janta doğru radyal olarak uzanır.",
+        "description": "Ön projeksiyonda, jant telleri flanş ve jant arasında radyal olarak uzanır. Boyuna delik eksenleri bunları takip ederken eksenel hizalama hâlâ her iki flanş konumuna bağlıdır.",
+        "wheelImageAlt": "32 delikli radyal olarak bağcıklı bir tekerleğin tek flanşlı görünümü, bu flanştaki 16 jant telinin tamamını gösterir. Yeşil referans jant telinin aynı flanş geçişleri yoktur.",
+        "longitudinalImageAlt": "İki radyal bağcıklı koltuğun ayrı yerel ayrıntıları, uzunlamasına delik eksenleri jant duvarı boyunca radyal ispitleri takip ediyor."
+      },
+      "twoCross": {
+        "label": "İki çapraz örgü düzeni",
+        "crossingGuide": "Yeşil referans jant telini göbekten janta kadar takip edin: jant tellerinin aynı flanşta olduğu 1 ve 2 işaretli geçişler.",
+        "description": "İki çapraz, her bir jant telinin aynı flanşa bağlı diğer iki jant telini geçtiği anlamına gelir. Janta yaklaşımı yerel yarıçaptan uzağa doğru eğilir, dolayısıyla uzunlamasına delik ekseni jant telini takip etmelidir.",
+        "wheelImageAlt": "32 delikli iki çapraz tekerleğin tek flanşlı görünümü, bu flanştaki 16 jant telinin tamamını gösteriyor. 1 ve 2 numaralı geçişler, göbekten janta kadar yeşil referans jant teli boyunca işaretlenmiştir.",
+        "longitudinalImageAlt": "Her bir delik ekseninin jant duvarı boyunca jant telinin eğimini takip ettiği iki çapraz koltuğun ayrı yerel ayrıntıları."
+      },
+      "threeCross": {
+        "label": "Üç çapraz örgü düzeni",
+        "crossingGuide": "Yeşil referans jant telini göbekten janta kadar takip edin: jant tellerinin aynı flanşta olduğu 1, 2 ve 3 işaretli geçişler.",
+        "description": "Üç çapraz, her bir jant telinin aynı flanşa bağlı diğer üç jant telini geçtiği anlamına gelir. Janta yaklaşımı iki çapraz örgü düzenidan farklıdır, bu nedenle uzunlamasına delme açılarının yeniden eşleştirilmesi gerekir.",
+        "wheelImageAlt": "32 delikli üç çapraz tekerleğin tek flanşlı görünümü, bu flanştaki 16 jant telinin tamamını gösteriyor. 1, 2 ve 3 numaralı geçişler, göbekten janta kadar yeşil referans jant teli boyunca işaretlenmiştir.",
+        "longitudinalImageAlt": "Uzunlamasına delik eksenleri jant teli yaklaşma yönlerine göre ayarlanmış, iki adet üç çapraz koltuğun ayrı yerel ayrıntıları."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Çizim tabanlı simülasyondan işlemeye",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Göbek çiziminden geometriyi simüle edin",
+        "description": "Uzayda jant teli yönlerini modellemek için normalde WL / WR, sol/sağ flanş PCD ve jant teli çıkışları için çizim boyutlarını, jant ERD'si, delik konumları ve örgü düzeniyla birlikte kullanırız."
+      },
+      "matchedDrillingAngles": {
+        "title": "Dört delme açısını eşleştirin",
+        "description": "Modellenen jant teli yönlerini delik konumlarına ve eksenlere dönüştürün. Çizim revizyonu, delik düzeni ve işleme planı doğrudan onaylanır."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Üretim ve montaj toleranslarını hesaba katın",
+        "description": "Çizim boyutlarının toleransları vardır ve gerçek göbekler, jant kalıplama, delme ve montaj da farklılık gösterir. Simülasyondaki nominal boyutlar, bitmiş uyumla aynı olarak değerlendirilemez."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Kalıplanmış karbon jant iç kısmının sınırları",
+      "description": "Kapalı bir karbon jantın iç jant teli nipeli yuvaları kalıplama sırasında oluşturulur. Tam çevreli dahili CNC işleme bu koltukları doğrulayamaz. Yerel yüzey değişimi, her bir jant teli nipelinin yuvasına nasıl temas ettiğini etkileyebilir. Özel delme, göbek çizimiyle yakından eşleşebilir ancak jant kalıplama varyasyonunu veya tekerlek tertibatı sapmalarını ortadan kaldıramaz."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Yük açısından kritik üç noktada yorulma risklerini azaltın",
+    "misalignmentExplanation": "Bisiklet tekerleğinde jant telleri göbeği janta bağlar. Bir jant teli nipeli, janttaki dişli bağlantıdır. Jant deseni, jant tellerinin göbek etrafındaki düzenidir. Sabit delme açıları gerçek göbek ve jant teli modeliyle eşleşmediğinde, gerginlik jant teli nipelini eğebilir ve jant telini dişli geçiş noktasında bükebilir. Bu durum jant teli nipeli yuvasının çatlamasına ve jant teli yorgunluğuna katkıda bulunabilir.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Daha az zorlamalı bükme ve ekstra bükme momenti",
+        "title": "Alt jant teli diş kökü arızası riski",
+        "description": "Jant teli diş geçişindeki ek bükülme gerilimini azaltın, tekrarlanan yükler altında yerel yorgunluk ve kırılma riskini azaltın."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Daha iyi oturma ve gerginlik aktarımı",
+        "title": "Nipel tarafında daha az yük ve hasar",
+        "description": "Nipelin jant telinin yük yönünü daha serbest bir şekilde takip etmesini sağlayarak eğimi, tek taraflı yüklemeyi ve yerel deformasyonu azaltın."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Daha az koltuk tarafı yüklemesi ve stres konsantrasyonu",
+        "title": "Alt karbon jant nipel-yuva çatlama riski",
+        "description": "Yerel gerilim konsantrasyonlarını ve yorulma hasarını sınırlayarak delik duvarına ve yuva kenarına doğru yanal nipel basıncını azaltın."
+      }
+    },
+    "assemblyContext": "Açı eşleştirme, uygun nipeller, tasarımın belirttiği yerlerde rondelalar ve doğru tekerlek oluşturma gerilimi ile birlikte çalışır."
+  },
+  "sections": {
+    "support": {
+      "title": "Delik sayıları ve özelleştirme kapsamı",
+      "items": {
+        "customCounts": {
+          "label": "Özel Delik Sayıları",
+          "description": "16, 20, 24, 28, 32 ve 36 delikli konfigürasyonlarda mevcuttur."
+        },
+        "holeLayout": {
+          "label": "Delik düzenleri ve sol/sağ ofsetleri",
+          "description": "Sol/sağ ofset delikleri, standart ve özel düzenlemeler desteklenir. Delik ofsetleri ve eksenel açılar çizimlerden ve tekerlek tasarımından onaylanmıştır."
+        },
+        "oemOdm": {
+          "label": "OEM / ODM",
+          "description": "Göbek ve bağcık tasarımlarıyla özel uyumluluk."
+        }
+      }
+    },
+    "customization": {
+      "title": "Özel sondaj için gerekli ayrıntılar",
+      "intro": "Sondaj planını doğrudan doğrulayabilmemiz için bu ayrıntıları hazırlayın:",
+      "items": {
+        "hubDrawingAndRevision": "WL / WR, flanş PCD'leri ve jant teli çıkışları dahil olmak üzere göbek çizimi ve revizyonu",
+        "rimDimensionsAndHoleCount": "Jant modeli, ERD, delik sayısı ve sol/sağ delik ofseti gereksinimleri",
+        "lacingAndNippleAssembly": "Amaçlanan örgü düzeni, meme uçları ve rondela düzenlemesi"
+      }
+    },
+    "commitment": {
+      "title": "Otomatik işleme ve tutarlılık",
+      "body": "Kendi geliştirdiğimiz otomatik makinemiz, delik yerleştirme ve eksen yönündeki tutarlılığı kontrol ederek özel delme modellerinin tekrarlanabilir şekilde üretilmesini sağlar."
+    }
+  },
+  "closeVideo": "Videoyu kapat",
+  "seo": {
+    "title": "Özel Karbon Jant Delme: Göbek Çizimleri ve Bağlama Açıları",
+    "description": "Göbek çizimlerine ve örgü düzeniya uygun özel karbon jant delme. Gerçek tekerlek fotoğrafları ile sol/sağ ofset deliklerini, iki çapraz, üç çapraz, 2:1 ve G3 düzenlerini destekler.",
+    "imageAlt": "Belirli bir açıda karbon jant jant teli deliği açan otomatik ekipman",
+    "breadcrumbHome": "Ana Sayfa",
+    "videoName": "Karbon jantlar için otomatik açılı jant teli deliği delme",
+    "videoDescription": "Otomatik ekipmanın belirli bir yönde karbon jant jant teli deliği açmasını gösteren fabrika görüntüleri. Delik konumları ve açıları göbek çizimlerinden, jant boyutlarından ve jant teli bağlarından doğrulanır."
+  },
+  "consultation": {
+    "title": "Göbeğiniz ve örgü düzeninız için delme işlemini onaylayın",
+    "description": "Göbek çiziminizi, jant modelinizi, delik sayınızı ve amaçlanan bağcıklarınızı hazırlayın. Eşleşen geometri ve işleme gereksinimlerini incelemek için bizimle iletişime geçin.",
+    "provideDrawings": "Çizimlerinize danışın",
+    "contactSupport": "Desteğe başvurun"
+  }
+}

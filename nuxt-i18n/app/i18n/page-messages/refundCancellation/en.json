@@ -24,5 +24,21 @@
     "label": "High-value delivery",
     "title": "Signature required for orders of $750 USD or more",
     "body": "Orders totaling $750 USD or more require a direct signature at delivery. The signature requirement is part of our delivery and dispute-protection process."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "The refund and cancellation policy is unavailable",
+      "description": "Please contact support for help with a cancellation, return, or refund."
+    },
+    "loading": {
+      "title": "Loading the refund and cancellation policy",
+      "description": "Preparing the current policy details."
+    },
+    "fallbackNotice": {
+      "title": "Standard refund and cancellation policy",
+      "description": "The standard version is shown when the requested policy is unavailable."
+    },
+    "contactSupport": "Contact support",
+    "lastUpdated": "Last updated {date}"
   }
 }

@@ -1,0 +1,66 @@
+{
+  "title": "Nutzungsbedingungen",
+  "pageIntro": "Bitte lesen Sie diese Bedingungen zusammen mit unseren Rückerstattungs- und Stornierungsbedingungen sowie unseren Garantie- und Kundendienstbedingungen, bevor Sie unsere Website nutzen oder eine Bestellung aufgeben.",
+  "sections": {
+    "agreement": {
+      "title": "1. Zustimmung zu den Bedingungen",
+      "body": "Mit dem Zugriff auf diese Website oder ihrer Nutzung erklären Sie sich mit diesen Nutzungsbedingungen und allen geltenden Gesetzen und Vorschriften einverstanden. Wenn Sie nicht zustimmen, nutzen Sie diese Website bitte nicht."
+    },
+    "license": {
+      "title": "2. Nutzungslizenz",
+      "body": "Sie dürfen die Inhalte dieser Website vorübergehend für persönliche, nicht kommerzielle Zwecke ansehen. Diese Lizenz erlaubt weder das Ändern oder Kopieren noch das Zurückentwickeln der Inhalte.",
+      "restrictions": {
+        "0": "Inhalte für kommerzielle Zwecke verwenden",
+        "1": "Urheberrechts- oder Eigentumshinweise entfernen",
+        "2": "Inhalte an eine andere Person übertragen"
+      }
+    },
+    "products": {
+      "title": "3. Produkte und Preise",
+      "body": "Produkte sind nur verfügbar, solange der Vorrat reicht, und Preise können sich ändern. Wir können Fehler berichtigen und Bestellungen ablehnen oder stornieren, wenn Preise oder Beschreibungen fehlerhaft sind."
+    },
+    "orders": {
+      "title": "4. Bestellungen und Zahlung",
+      "body": "Bestellungen müssen vor ihrer Bearbeitung vollständig bezahlt werden. Wir akzeptieren die gängigen Zahlungsmethoden, die beim Bezahlvorgang angezeigt werden. Alle Bestellungen stehen unter dem Vorbehalt der Annahme und Verfügbarkeit. Produkte, die auf Bestellung gefertigt werden, können auch ohne Fertigwarenbestand gekauft werden, da die Produktion nach Bestätigung der Zahlung beginnt."
+    },
+    "shipping": {
+      "title": "5. Versand und Lieferung",
+      "body": "Die Versanddauer hängt vom Lieferort und der Versandart ab. Bei auf Bestellung gefertigten Produkten kommt die Produktionszeit zur Versandzeit hinzu. Das voraussichtliche Lieferzeitfenster wird mit der Bestellung bestätigt. Lieferzeitschätzungen sind keine Garantien. Bei Bestellungen mit einem Gesamtwert von mindestens 750 USD ist bei der Zustellung eine persönliche Unterschrift erforderlich. Das Verlustrisiko geht mit der Übergabe an den Versanddienstleister über."
+    },
+    "returns": {
+      "title": "6. Rückgaben und Rückerstattungen",
+      "prefix": "Für Rückgaben, Stornierungen, Rückerstattungen, beschädigte oder verlorene Lieferungen sowie Umtausch gelten die aktuellen ",
+      "link": "Rückerstattungs- und Stornierungsbedingungen",
+      "suffix": ". Zusätzlich können produktspezifische Bedingungen gelten, die auf der Produktseite oder beim Bezahlvorgang angezeigt werden. Bitte lesen Sie die Bedingungen vor der Bestellung. Sie legen Voraussetzungen, Fristen, Gebühren, die Verantwortung für Versandkosten und den Zeitrahmen für Rückerstattungen fest."
+    },
+    "warranty": {
+      "title": "7. Garantie",
+      "prefix": "Die Garantieabdeckung für berechtigte Produkte ist in den aktuellen ",
+      "link": "Garantie- und Kundendienstbedingungen",
+      "suffix": " beschrieben. Die Abdeckung hängt vom Produkt ab und schließt missbräuchliche Verwendung, nicht autorisierte Änderungen, Unfälle und normale Abnutzung aus, sofern die geltenden Bedingungen nichts anderes vorsehen."
+    },
+    "liability": {
+      "title": "8. Haftungsbeschränkung",
+      "body": "Soweit nach geltendem Recht zulässig, haften wir nicht für mittelbare oder Folgeschäden, die aus der Nutzung der Website oder der Produkte entstehen. Diese Bedingungen beschränken keine Rechte oder Rechtsbehelfe, die gesetzlich nicht ausgeschlossen werden dürfen. Soweit eine Haftungsbeschränkung zulässig ist, ist unsere Gesamthaftung auf den für das betreffende Produkt gezahlten Betrag begrenzt."
+    },
+    "intellectualProperty": {
+      "title": "9. Geistiges Eigentum",
+      "body": "Die Inhalte der Website gehören uns oder unseren Lieferanten und sind durch Urheber- und Markenrechte geschützt."
+    },
+    "governingLaw": {
+      "title": "10. Anwendbares Recht",
+      "body": "Diese Bedingungen unterliegen dem anwendbaren Recht ohne Berücksichtigung kollisionsrechtlicher Grundsätze. Streitigkeiten werden vor den zuständigen Gerichten beigelegt."
+    },
+    "changes": {
+      "title": "11. Änderungen der Bedingungen",
+      "body": "Wir können diese Bedingungen jederzeit ändern. Wenn Sie die Website nach einer Änderung weiter nutzen, akzeptieren Sie die geänderten Bedingungen."
+    },
+    "contact": {
+      "title": "12. Kontakt",
+      "prefix": "Bei Fragen zu diesen Bedingungen erreichen Sie unser Support-Team über die ",
+      "link": "Kontaktseite",
+      "suffix": "."
+    }
+  },
+  "lastUpdated": "Zuletzt aktualisiert: 4. September 2026"
+}

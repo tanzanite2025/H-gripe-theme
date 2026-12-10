@@ -182,8 +182,6 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .shop-search-sheet-panel {
-  height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
-  max-height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
   background: var(--tz-card-surface);
   background-image: none;
   border: 1px solid rgba(5, 150, 105, 0.22);

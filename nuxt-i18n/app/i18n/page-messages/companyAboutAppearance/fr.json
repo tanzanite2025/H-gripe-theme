@@ -1,0 +1,132 @@
+{
+  "title": "Apparence et personnalisation des jantes en carbone",
+  "seo": {
+    "title": "Finitions des jantes en carbone et motifs de tissage : logos UD, sans peinture, 3K/12K et laser",
+    "description": "Comparez les revêtements UD, les finitions en carbone brut/sans peinture, les motifs sergé et marbré 3K/12K et les jantes mates ou brillantes. Explorez les logos laser et les délais de livraison personnalisés.",
+    "imageAlt": "Gravure laser d'un logo sur une jante en fibre de carbone",
+    "breadcrumbHome": "Accueil",
+    "videoName": "Gravure au laser d'un logo sur une jante de vélo en carbone",
+    "videoDescription": "Images d'usine montrant un équipement laser gravant un logo sur une jante de vélo en carbone. Il s'agit d'une gravure de logo ; le traitement au laser d'une piste de freinage présente des compromis distincts en matière de friction et de surface de carbone."
+  },
+  "intro": "Nous nous concentrons actuellement sur les revêtements UD, les surfaces sans peinture et les logos gravés au laser. Choisissez entre un revêtement UD et une surface sans peinture, puis confirmez la méthode de logo pour la finition choisie. D'autres apparences sont disponibles sur commande personnalisée et nécessitent un temps de production supplémentaire.",
+  "primaryAppearance": {
+    "label": "Objectif actuel",
+    "ud": {
+      "name": "Revêtement UD",
+      "description": "Notre principale option de revêtement de jante donne à la surface un aspect simple. Il peut également être appliqué sur un tissu en carbone 3K ; consultez les spécifications spécifiques de la jante pour le matériau sous-jacent et la superposition."
+    },
+    "paintless": {
+      "name": "Surface sans peinture",
+      "description": "Conserve la surface du carbone sans processus de peinture supplémentaire. C'est notre finition de surface principale."
+    },
+    "laserLogo": {
+      "name": "Logos gravés au laser",
+      "description": "Notre principale méthode pour ajouter des logos et des lettrages. La gravure d’un logo a un objectif différent du traitement laser d’une piste de freinage."
+    }
+  },
+  "customizationLeadTime": "D'autres modèles de carbone, finitions peintes et niveaux de brillance sont toujours disponibles sur commande personnalisée, avec des temps de production plus longs que nos principales options. Confirmez la disponibilité et le délai supplémentaire pour votre modèle et conception de jante avant de commander.",
+  "images": {
+    "weavePatternsAlt": "Comparaison de l'apparence d'un revêtement UD et de modèles de jantes en carbone papillon, marbre, 3K et 12K",
+    "weavePatternsCaption": "Référence d'apparence · Le revêtement UD est notre option principale ; d'autres apparences nécessitent une personnalisation",
+    "surfaceFinishesAlt": "Comparaison des finitions de jantes en carbone mat, satiné, brillant, sans peinture et cristal",
+    "surfaceFinishesCaption": "Référence de surface · Le sans peinture est notre principale option ; confirmer les délais de livraison personnalisés pour d'autres finitions"
+  },
+  "sections": {
+    "primaryAppearance": "Nos principales options d'apparence",
+    "customAppearance": "Modèles de tissage de carbone et finitions de surface personnalisés",
+    "weavePatterns": "Modèles de tissage en fibre de carbone : 3K, 12K, sergé et marbre",
+    "glossLevels": "Jantes en carbone mat, satiné ou brillant",
+    "brakeTracks": "Résistance thermique et traitement de surface des voies de freinage",
+    "laserEngraving": "Logos gravés au laser"
+  },
+  "rimBrakeOnly": "(Frein sur jante uniquement)",
+  "weaves": {
+    "butterfly": {
+      "name": "Papillon",
+      "description": "Motif organique unique à fort impact visuel."
+    },
+    "marble": {
+      "name": "Marbre",
+      "description": "Texture semblable à la pierre, audacieuse et distinctive."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Damier classique au look équilibré."
+    },
+    "threeKTwillVertical": {
+      "name": "Sergé 3K (vertical)",
+      "description": "Tissage diagonal avec un aspect dynamique."
+    },
+    "threeKTwillHorizontal": {
+      "name": "Sergé 3K (horizontal)",
+      "description": "Sergé horizontal avec une esthétique moderne."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Tissage grossier avec une texture visuelle puissante."
+    },
+    "twelveKTwillVertical": {
+      "name": "Sergé 12K (vertical)",
+      "description": "Tissage diagonal audacieux dans une disposition verticale."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "Sergé 12K (horizontal)",
+      "description": "Sergé horizontal au style agressif."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Mat",
+      "description": "Un aspect peu brillant. Confirmez le traitement de surface et le délai de livraison personnalisé."
+    },
+    "satin": {
+      "name": "Satiné",
+      "description": "Brillance douce avec une texture équilibrée."
+    },
+    "glossy": {
+      "name": "Brillant",
+      "description": "Haute brillance avec un look haut de gamme."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Résistance thermique de la piste de freinage : 260 °C",
+    "resinDescription": "Nous utilisons un système de résine optimisé à haute température. La spécification de résistance à la chaleur pour l'ensemble de la piste de freinage est de 260°C.",
+    "recommendedLabel": "Premier choix recommandé",
+    "standardTitle": "Voie de freinage standard avec une surface optimisée",
+    "standardDescription": "Nous recommandons l'aspect standard avec sa surface déjà optimisée comme premier choix pour une piste de freinage. La surface spécifique dépend du modèle de jante sélectionné.",
+    "optionalLabel": "Personnalisation facultative · Considérez le compromis",
+    "laserTitle": "Voie de freinage traitée au laser",
+    "laserBenefit": "Un traitement laser et d'autres traitements de surface sont disponibles pour la piste de freinage. Le traitement au laser augmente la friction de la surface.",
+    "laserTradeoff": "Le traitement au laser affecte également la couche externe en fibre de carbone. Bien que ces configurations aient été testées, ces tests n’en font pas une solution parfaite. Considérez ce compromis avant de choisir."
+  },
+  "laser": {
+    "body": "La gravure au laser est notre principale méthode pour ajouter des logos et des lettrages. Après avoir choisi un revêtement UD ou une surface sans peinture, confirmez l'emplacement du logo et l'effet de gravure pour votre finition spécifique. Des décalcomanies traditionnelles, des graphiques peints et d’autres options sont disponibles sur commande personnalisée avec un temps de production supplémentaire.",
+    "bullets": {
+      "0": "Crée le logo sur la surface de la jante sans appliquer d'autocollant séparé.",
+      "1": "Confirmez l’illustration, l’emplacement et l’apparence souhaitée avant de commander.",
+      "2": "D'autres méthodes de logo restent disponibles sur commande personnalisée ; confirmer séparément le temps de production supplémentaire."
+    },
+    "guideNote": "Cette vidéo montre la gravure du logo. Pour connaître les avantages en termes de friction et le compromis sur la surface en carbone des chenilles de frein traitées au laser, consultez la section sur les chenilles de frein ci-dessus.",
+    "videoAlt": "Vidéo du processus de gravure laser du logo de la jante en carbone",
+    "watchVideo": "Regarder la vidéo de gravure de logo"
+  },
+  "selectionAdvice": {
+    "footer": "Pour les commandes OEM, d'équipe ou de marque, contactez-nous pour confirmer le modèle de jante, le logo, les exigences d'apparence et le délai de livraison."
+  },
+  "relatedResources": {
+    "title": "Guides connexes et commandes personnalisées",
+    "buyingGuide": {
+      "title": "Guide d’apparence et de logo des essieux",
+      "description": "Apprenez-en davantage sur le choix des apparences et des logos des essieux montés."
+    },
+    "oemCustomization": {
+      "title": "Personnalisation OEM/ODM",
+      "description": "Découvrez les services disponibles pour les commandes d’équipes et de marques."
+    },
+    "customizationContact": {
+      "title": "Confirmez votre conception et votre délai de livraison",
+      "description": "Contactez-nous pour confirmer le modèle de jante, le logo, la finition et le temps de production."
+    }
+  },
+  "closeVideo": "Fermer la vidéo"
+}

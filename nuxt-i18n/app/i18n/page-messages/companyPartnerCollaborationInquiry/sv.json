@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM/ODM-tillverkning för cykelmärken"
+    },
+    "dealerBuilder": {
+      "title": "Partihandel för cykelbutiker och hjulbyggare"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Tävlingslag och varumärkesambassadörer"
+    },
+    "inquiryForm": {
+      "eyebrow": "Globala partnerskap",
+      "title": "Berätta om ditt projekt",
+      "description": "Dela dina kontaktuppgifter och partnerskapsbehov. Vi kommer att lägga till din förfrågan i kundtjänstchatt och meddela supportteamet via e-post.",
+      "partnershipType": "Partnerskapskanal",
+      "businessType": "jag är en",
+      "organization": "Företag eller organisation",
+      "name": "Kontaktnamn",
+      "email": "E-postadress",
+      "whatsapp": "WhatsApp-nummer (valfritt)",
+      "wechat": "WeChat ID eller telefon (valfritt)",
+      "message": "Projektdetaljer och krav",
+      "deliveryNote": "Din förfrågan kommer att sparas i kundtjänstkonversationen och mailas till det aktiva supportteamet.",
+      "cancel": "Avbryt",
+      "submit": "Skicka förfrågan",
+      "sending": "Skickar...",
+      "submitFailed": "Vi kunde inte skicka din förfrågan. Kontrollera din anslutning och försök igen.",
+      "emailDeliveryFailed": "Din förfrågan sparas i kundtjänstchatt, men supportmeddelandet via e-post kunde inte skickas. Öppna chatten för att fortsätta med supportteamet.",
+      "openChat": "Öppna kundtjänstchatt",
+      "businessTypes": {
+        "brand": "Cykelmärke",
+        "bikeShop": "Cykelaffär eller återförsäljare",
+        "wheelBuilder": "Oberoende hjulbyggare",
+        "team": "Lag eller cykelklubb",
+        "rider": "Individuell ryttare",
+        "other": "Annat"
+      }
+    }
+  }
+}

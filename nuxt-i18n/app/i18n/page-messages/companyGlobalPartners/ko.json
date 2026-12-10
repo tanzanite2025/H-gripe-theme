@@ -1,0 +1,133 @@
+{
+  "title": "글로벌 파트너",
+  "seo": {
+    "title": "글로벌 파트너 및 OEM/ODM 제조 네트워크",
+    "factoryTitle": "{brandName} 자전거 휠셋 공장",
+    "description": "글로벌 자전거 제조 파트너십 네트워크를 살펴보세요. 샤먼 본사에서 {countriesAndRegionsMinimumCount}+개 국가의 {brandPartnersMinimumCount}+개 브랜드에 OEM/ODM 카본 림, 정밀 휠 빌딩 및 저소음 허브 솔루션을 제공합니다."
+  },
+  "hero": {
+    "tagline": "브랜드, 딜러, 휠 빌더 및 레이싱 팀을 위한 휠 부품과 파트너십"
+  },
+  "partnershipChannels": {
+    "title": "파트너십 채널 선택",
+    "description": "비즈니스 또는 라이딩 프로젝트에 맞춰 협력할 수 있는 세 가지 방법입니다.",
+    "conditionsNote": "파트너십 조건은 프로젝트별로 논의합니다. OEM/ODM 최소 주문 수량, 샘플 비용 및 기타 프로젝트 비용은 견적서에서 확정됩니다.",
+    "contactEyebrow": "파트너십 문의",
+    "contactPanelTitle": "파트너십 요구 사항 상담",
+    "contactPanelDescription": "이메일 또는 고객 서비스 채팅으로 프로젝트를 소개하고 적용되는 파트너십 조건을 논의하세요.",
+    "oemOdmDetails": "OEM/ODM 역량 및 진행 절차",
+    "oemOdm": {
+      "audience": "자전거 브랜드 및 제품팀 대상",
+      "description": "제품 요구 사항에 맞춰 자체 브랜드 림과 맞춤형 휠셋을 개발하세요.",
+      "features": {
+        "tooling": "전용 금형 개발 및 제품 설계",
+        "privateLabelAndWheelsets": "자체 브랜드 카본 림 및 대량 맞춤 휠셋",
+        "drawingsAndSampleTesting": "엔지니어링 도면 및 샘플 테스트"
+      },
+      "cta": "OEM 최소 주문 수량 및 납기 상담",
+      "contactDescription": "제품, 맞춤 제작 요구 사항, 예상 주문 수량을 알려주시면 OEM/ODM 최소 주문 수량과 샘플 테스트 및 납기를 논의할 수 있습니다.",
+      "emailSubject": "OEM/ODM 문의: 최소 주문 수량 및 납기"
+    },
+    "dealerBuilder": {
+      "audience": "자전거 매장 및 독립 휠 빌더 대상",
+      "description": "도매 채널을 통해 매장이나 휠 빌딩 사업에 필요한 부품을 조달하세요.",
+      "features": {
+        "mixedOrders": "여러 제품을 소량 혼합 주문",
+        "technicalSupport": "제품 선정 및 휠 빌딩 전담 지원",
+        "wholesalePricing": "딜러 및 휠 빌더 도매 가격"
+      },
+      "cta": "딜러 / 빌더 도매 상담",
+      "contactDescription": "자전거 매장 또는 휠 빌딩 사업, 구매 수요와 시장을 소개해 주시면 도매 협력, 혼합 주문 및 기술 지원을 논의할 수 있습니다.",
+      "emailSubject": "딜러 / 빌더 도매 문의"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "클럽과 프로 및 아마추어 라이더 대상",
+      "description": "훈련, 라이딩, 레이스를 통한 후원 및 장비 검증을 논의하세요.",
+      "features": {
+        "clubsAndRiders": "국내외 클럽 및 라이더와의 협력",
+        "sponsorship": "후원 및 장비 지원 제안",
+        "equipmentValidation": "훈련 및 경기 중 장비 검증과 피드백"
+      },
+      "cta": "팀 / 앰배서더 파트너십 제안",
+      "contactDescription": "클럽 또는 라이더 이력, 예정 활동, 장비 요구 사항을 소개해 주시면 후원 지원과 장비 검증을 논의할 수 있습니다.",
+      "emailSubject": "레이싱 팀 / 앰배서더 파트너십 제안"
+    }
+  },
+  "stats": {
+    "asOf": "기준일",
+    "countries": {
+      "label": "국가 / 지역",
+      "description": "서비스를 제공한 국가와 지역입니다."
+    },
+    "brandPartners": {
+      "label": "브랜드 파트너",
+      "description": "OEM/ODM 프로젝트를 함께 진행한 브랜드입니다."
+    },
+    "productsDelivered": {
+      "label": "납품 제품",
+      "description": "휠 부품 누적 출하량입니다."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "인증 및 표준",
+    "description": "해당 제품의 경기 승인, 표준 시험 및 수출 규정 준수를 지원합니다.",
+    "uci": {
+      "title": "UCI 경기 승인",
+      "description": "승인된 휠 모델은 해당 경기에서 사용하기 위한 Union Cycliste Internationale의 요구 사항을 충족합니다."
+    },
+    "iso": {
+      "title": "안전 및 치수 표준",
+      "description": "제품은 ISO 4210 자전거 안전 시험과 ISO 5775 타이어 및 림 치수 요구 사항을 충족합니다."
+    },
+    "sgs": {
+      "title": "100,000회 드럼 피로 시험",
+      "description": "휠셋은 반복 하중에서 내구성을 평가하기 위해 100,000회가 넘는 SGS 동적 드럼 피로 시험을 통과했습니다."
+    },
+    "exportCompliance": {
+      "title": "국제 수출 규정 준수",
+      "description": "해당 제품에는 대상 시장에 적용되는 TUV 인증 및 CE 적합성 문서가 있습니다."
+    },
+    "scopeNote": "인증 및 시험은 특정 제품 모델에 적용됩니다. 범위와 결과는 해당 인증서 및 보고서를 참조하세요.",
+    "contactCta": "인증서 및 시험 보고서 문의"
+  },
+  "confidentiality": "파트너의 브랜드 및 프로젝트 기밀 유지 약정을 존중합니다. 파트너십 수치에는 공개 및 비공개 협업이 포함되며, 지도와 디렉터리에는 양측이 공개를 승인한 정보만 표시됩니다.",
+  "whyPartner": {
+    "title": "함께 일하는 방식",
+    "trust": {
+      "title": "프로젝트 커뮤니케이션",
+      "description": "프로젝트의 제품 사양, 가격 및 일정을 논의합니다."
+    },
+    "technology": {
+      "title": "제품 개발",
+      "description": "림, 허브, 휠 빌드의 설계, 샘플 및 제조 요구 사항을 검토합니다."
+    },
+    "support": {
+      "title": "납품 조율",
+      "description": "프로젝트별 포장, 배송 및 후속 문의를 조율합니다."
+    }
+  },
+  "map": {
+    "title": "샤먼에서 파트너십을 시작하세요",
+    "description": "전 세계 브랜드, 자전거 매장 및 사이클링 팀을 위한 휠 부품과 파트너십 서비스를 제공합니다.",
+    "directoryTitle": "파트너 및 연락처 위치",
+    "directoryHeading": "공개 파트너 디렉터리",
+    "contactEyebrow": "파트너십 문의",
+    "contactTitle": "다음 프로젝트를 함께 진행해 보세요",
+    "contactDescription": "브랜드, 자전거 매장 및 사이클링 팀은 제품과 파트너십 기회를 논의하기 위해 언제든지 문의할 수 있습니다.",
+    "contactCta": "파트너십 상담",
+    "locationHeading": "연락처 위치",
+    "xiamenLocation": "중국 샤먼",
+    "contactTeam": "연락 팀",
+    "xiamenContactMarker": "샤먼 · 연락 팀",
+    "contactLocationDescription": "샤먼 팀이 제품 개발, 조달 및 프로젝트 문의를 조율합니다.",
+    "partnerWebsite": "파트너 웹사이트 방문",
+    "svgTitle": "파트너 및 샤먼 연락 팀 위치 지도",
+    "svgDescription": "중국 샤먼의 연락 팀 위치를 표시한 간단한 세계 지도입니다.",
+    "svgDescriptionWithPartners": "샤먼 연락 팀과 공개 게시를 승인한 파트너를 표시한 세계 지도입니다. 지도 마커나 디렉터리에서 파트너를 선택하세요.",
+    "partnerTypes": {
+      "oemOdm": "OEM/ODM 브랜드 파트너",
+      "dealerBuilder": "자전거 매장 / 휠 빌더",
+      "teamsAndAmbassadors": "팀 / 사이클링 앰배서더"
+    }
+  }
+}

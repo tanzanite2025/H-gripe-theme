@@ -1,6 +1,6 @@
 import { ref } from 'vue'
 import { useAuth } from '~/composables/useAuth'
-import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
+import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 import { warrantyResultFromResponse } from '~/utils/warrantyResponse'
 
 interface WarrantyRemaining {
@@ -95,28 +95,18 @@ export const useWarrantyCheck = () => {
   const formatDate = (dateStr: string): string => {
     if (!dateStr) return '-'
     const [year = '', month = ''] = dateStr.split('-')
-
-    if (isSimplifiedChineseStorefrontLocale(locale.value)) {
-      return `${year}年${month}月`
+    const yearNumber = Number(year)
+    const monthNumber = Number(month)
+    if (!/^\d{4}$/.test(year) || !/^\d{2}$/.test(month) || yearNumber < 100 || monthNumber < 1 || monthNumber > 12) {
+      return dateStr
     }
 
-    const monthNames = [
-      'January',
-      'February',
-      'March',
-      'April',
-      'May',
-      'June',
-      'July',
-      'August',
-      'September',
-      'October',
-      'November',
-      'December',
-    ]
-
-    const index = parseInt(month, 10) - 1
-    return `${monthNames[index] ?? month} ${year}`
+    return new Intl.DateTimeFormat(getStorefrontLocaleLanguageTag(locale.value, 'en-US'), {
+      month: 'long',
+      year: 'numeric',
+      calendar: 'gregory',
+      timeZone: 'UTC',
+    }).format(new Date(Date.UTC(yearNumber, monthNumber - 1, 1)))
   }
 
   return {

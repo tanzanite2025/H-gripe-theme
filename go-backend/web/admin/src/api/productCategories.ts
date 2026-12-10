@@ -15,6 +15,7 @@ export interface ProductCategoryRecord {
   parent_id: number | null
   name: string
   slug: string
+  route_path?: string
   description: string
   image_media_asset_id?: number | null
   image_url?: string | null

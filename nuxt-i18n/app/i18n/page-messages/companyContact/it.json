@@ -1,0 +1,66 @@
+{
+  "title": "Contatti",
+  "hero": {
+    "title": "Connessione",
+    "joiner": " ",
+    "highlight": "globale",
+    "description": "Dalla nostra base produttiva a Xiamen alla sede centrale globale di Hong Kong, serviamo partner in tutto il mondo con efficienza e precisione."
+  },
+  "serviceEntry": {
+    "eyebrow": "Entra in contatto con noi",
+    "title": "Inizia una conversazione con il nostro team.",
+    "description": "Per consigli sui prodotti, richieste dei rivenditori, progetti OEM/ODM o assistenza sugli ordini, contattaci via e-mail o tramite la chat di assistenza. I messaggi della chat vengono gestiti nella nostra casella di supporto abituale.",
+    "actions": {
+      "email": {
+        "label": "E-mail",
+        "unavailable": "Assistenza via e-mail"
+      },
+      "chat": {
+        "label": "Consulenza online",
+        "value": "Apri la chat di assistenza"
+      }
+    },
+    "panel": {
+      "status": "Canale di assistenza disponibile",
+      "title": "Parla con il nostro team di assistenza",
+      "description": "Usa la chat di assistenza per parlare direttamente con il team, senza compilare un modulo di contatto separato.",
+      "button": "Apri la chat di assistenza"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Sede centrale globale",
+      "region": "Hong Kong",
+      "description": "Centro strategico per il commercio internazionale, la logistica e l’assistenza ai clienti in tutto il mondo."
+    },
+    "xiamen": {
+      "title": "Base produttiva e di ricerca e sviluppo",
+      "region": "Xiamen, Cina",
+      "description": "Struttura all’avanguardia per la laminazione della fibra di carbonio, lo stampaggio di precisione e test rigorosi."
+    }
+  },
+  "bank": {
+    "title": "Dati per bonifici bancari (B2B/ingrosso)",
+    "description": "Per partner all’ingrosso e clienti OEM/ODM.",
+    "secureInfo": "Informazioni protette",
+    "beneficiaryName": "Nome del beneficiario",
+    "bankName": "Nome della banca",
+    "accountDetails": "Dati del conto e SWIFT",
+    "accountDetailsIntro": "Per motivi di sicurezza, i dati completi del bonifico (numero di conto e SWIFT) saranno forniti esclusivamente nella tua ",
+    "proformaInvoice": "fattura proforma ufficiale",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "AVVISO DI SICUREZZA",
+    "securityNoticeBefore": "Non cambieremo ",
+    "securityNoticeNever": "MAI",
+    "securityNoticeAfter": " il nostro conto bancario tramite una notifica e-mail. Se ricevi un’e-mail che dichiara una modifica delle nostre coordinate bancarie, contattaci subito per telefono o WhatsApp e verifica prima di effettuare qualsiasi pagamento."
+  },
+  "locationMap": {
+    "title": "Dove siamo",
+    "getDirections": "Indicazioni stradali",
+    "openGoogle": "Apri Google Maps",
+    "openApple": "Apri Apple Maps",
+    "loadMap": "Carica la mappa interattiva",
+    "previewAlt": "Anteprima della mappa",
+    "iframeTitle": "Mappa Google"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Politique de garantie et de service après-vente",
+  "eyebrow": "Service clientèle",
+  "title": "Politique de garantie et de service après-vente",
+  "intro": "Cette page explique comment nous traitons les retours, les annulations, les problèmes de livraison, les demandes de garantie et les dommages accidentels. Consultez-la avant de commander et conservez votre numéro de commande pour toute demande d’assistance.",
+  "updated": "En vigueur depuis le 4 septembre 2026. Cette politique ne limite pas les droits impératifs des consommateurs prévus par la loi applicable.",
+  "summaryLabel": "Résumé de la politique",
+  "summary": {
+    "returns": {
+      "title": "Retours",
+      "description": "Les articles en stock éligibles et inutilisés peuvent être retournés dans les 30 jours suivant la livraison."
+    },
+    "warranty": {
+      "title": "Garantie",
+      "description": "Les roues et jantes éligibles bénéficient d’une garantie standard de 5 ans à compter de l’achat."
+    },
+    "crashReplacement": {
+      "title": "Remplacement après accident",
+      "description": "Un dommage accidentel peut donner droit à un remplacement avec 10 % de remise dans un délai de 3 ans."
+    },
+    "delivery": {
+      "title": "Problèmes de livraison",
+      "description": "En cas de dommage pendant le transport, conservez l’emballage et contactez-nous dans les 7 jours."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Retours, remboursements et annulations",
+      "stockedTitle": "Articles en stock",
+      "stocked": {
+        "0": "Demandez le retour dans les 30 jours suivant la livraison.",
+        "1": "Les articles doivent être inutilisés, intacts et retournés avec leur emballage et leurs accessoires d’origine.",
+        "2": "Les frais de retour sont à la charge du client, sauf si l’article est défectueux ou incorrect.",
+        "3": "Les frais d’expédition initiaux, droits de douane et taxes ne sont pas remboursables, sauf si la loi applicable l’exige."
+      },
+      "customTitle": "Articles fabriqués sur commande ou personnalisés",
+      "custom": {
+        "0": "Demandez l’annulation avant le début de la production ou de la découpe des matériaux.",
+        "1": "Une fois la production ou la découpe commencée, l’annulation directe peut ne plus être possible.",
+        "2": "Si une annulation après le début de la production est approuvée, des frais de personnalisation de 15 à 20 % peuvent être déduits pour couvrir les matériaux et la main-d’œuvre déjà engagés."
+      },
+      "refundIntro": "Le remboursement est effectué sur le moyen de paiement d’origine dans les 5 à 10 jours ouvrés suivant la réception et le contrôle du retour approuvé. Consultez notre ",
+      "refundLink": "Politique de remboursement et d’annulation",
+      "refundSuffix": " pour connaître les délais d’annulation et la procédure de retour en vigueur."
+    },
+    "warranty": {
+      "title": "2. Couverture de la garantie",
+      "bullets": {
+        "0": "Cette garantie s’applique aux roues et jantes indiquées comme éligibles dans la fiche produit.",
+        "1": "La garantie standard dure 5 ans à compter de la date d’achat initiale.",
+        "2": "Lorsqu’elle est proposée pour le produit, l’extension de garantie à vie coûte 100 USD par jante.",
+        "3": "La garantie couvre les défauts de fabrication liés aux matériaux et à la qualité d’exécution.",
+        "4": "Un remplacement approuvé ne prolonge pas la durée de la garantie d’origine.",
+        "5": "La garantie s’applique à l’acheteur initial sur présentation d’un justificatif d’achat valide.",
+        "6": "Si un modèle n’est plus fabriqué, nous pouvons fournir le modèle équivalent le plus récent sans supplément sur le prix du produit."
+      },
+      "shipping": "Dans les 30 jours suivant la réception, nous prenons en charge les frais de transport raisonnables pour toute demande approuvée liée à un défaut de fabrication. Passé ce délai, les frais de transport incombent généralement au client, sauf disposition contraire de la loi applicable ou de la solution approuvée."
+    },
+    "exclusions": {
+      "title": "3. Exclusions de la garantie standard",
+      "bullets": {
+        "0": "Montage, installation, entretien ou utilisation incorrects par un technicien non autorisé.",
+        "1": "Pièces, accessoires ou pneus incompatibles, ou modifications non autorisées.",
+        "2": "Chute, choc, mauvaise utilisation, dommages dus à la chaleur ou utilisation hors des consignes publiées.",
+        "3": "Problèmes de rayons, d’écrous de rayon ou de montage lorsque la roue n’a pas été montée par notre équipe.",
+        "4": "Usure normale, notamment des roulements, des autocollants et des autres finitions susceptibles de s’user."
+      }
+    },
+    "accidental": {
+      "title": "4. Dommages accidentels et remplacement après accident",
+      "bullets": {
+        "0": "Les dommages accidentels dus à une chute, un saut, une collision ou un impact de pierre sont traités séparément des défauts de fabrication.",
+        "1": "Les acheteurs initiaux éligibles peuvent demander un remplacement après accident dans les 3 ans suivant l’achat.",
+        "2": "Si la demande est approuvée, le produit de remplacement est proposé avec une remise de 10 %.",
+        "3": "Les frais de transport, droits de douane, taxes et frais connexes sont généralement à la charge du client."
+      }
+    },
+    "delivery": {
+      "title": "5. Livraisons endommagées, incomplètes ou perdues",
+      "bullets": {
+        "0": "Vérifiez le colis avant de signer le bon de livraison. Photographiez les dommages visibles et signalez-les sur le bon de livraison si possible.",
+        "1": "Conservez le carton d’expédition, les étiquettes, le bordereau de transport et tous les matériaux d’emballage.",
+        "2": "En cas de dommage non apparent dû au transport, contactez-nous dans les 7 jours suivant la réception.",
+        "3": "Si l’envoi est perdu, contactez-nous au plus vite pour que nous puissions engager les démarches auprès du transporteur ou de l’assureur."
+      }
+    },
+    "claims": {
+      "title": "6. Comment déposer une demande",
+      "prepare": "Préparez votre numéro de commande, votre justificatif d’achat, une description précise et des photos ou une vidéo du problème.",
+      "warrantyPrefix": "Utilisez le ",
+      "warrantyLink": "Centre de garantie et de réclamations",
+      "warrantySuffix": " pour une demande de garantie ou de remplacement après accident.",
+      "authorization": "Ne renvoyez aucun produit avant d’avoir reçu les instructions de retour ou l’autorisation de notre service client.",
+      "review": "Nous examinerons les éléments fournis et confirmerons la suite à donner, qui peut inclure un diagnostic, une inspection, un remplacement, une réparation ou un remboursement approuvé.",
+      "contactPrefix": "Pour toute question générale sur un retour, une annulation ou une livraison, rendez-vous sur notre ",
+      "contactLink": "page de contact",
+      "contactEmailJoiner": " ou écrivez à ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Ouvrir le centre de garantie et de réclamations",
+    "refundLink": "Consulter la politique de remboursement et d’annulation"
+  }
+}

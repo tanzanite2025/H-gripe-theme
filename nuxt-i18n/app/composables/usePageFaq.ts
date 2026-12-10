@@ -1,12 +1,12 @@
 import { computed } from 'vue'
-import { useStorefrontFaqAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontFaqAsyncDataWithLastSuccessfulResponse'
+import { useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse'
 import { fetchFaqData } from '~/data/faq'
 import type { PageFaqProps } from '~/data/faq/types'
 import { useFaqAccordionState } from '~/composables/useFaqAccordionState'
 
 export async function usePageFaq(props: PageFaqProps) {
   const { locale, t } = useI18n()
-  const { data: asyncFaqData, pending, error, refresh } = await useStorefrontFaqAsyncDataWithLastSuccessfulResponse(
+  const { data: asyncFaqData, pending, error, refresh } = await useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse(
     () => `faq-${props.pageId}-${locale.value}`,
     () => props.data ? Promise.resolve(props.data) : fetchFaqData(props.pageId),
   )

@@ -1,0 +1,73 @@
+{
+  "title": "تقديم طلب ضمان",
+  "fields": {
+    "orderNumber": {
+      "label": "رقم الطلب",
+      "placeholder": "مثال: TANZ-12345"
+    },
+    "email": {
+      "label": "البريد الإلكتروني",
+      "placeholder": "عنوان بريدك الإلكتروني"
+    },
+    "tirePressure": {
+      "label": "ضغط الإطار (PSI)",
+      "placeholder": "مثال: 80"
+    },
+    "tubeless": {
+      "label": "هل تستخدم نظامًا بلا أنبوب داخلي؟",
+      "yes": "نعم",
+      "no": "لا"
+    },
+    "issueDescription": {
+      "label": "وصف المشكلة",
+      "placeholder": "يرجى وصف المشكلة بالتفصيل…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "تحميل الصور",
+      "chooseFiles": "اختيار الملفات",
+      "selected": "تم اختيار {count} ملفًا",
+      "none": "لم يتم اختيار أي ملف"
+    },
+    "video": {
+      "label": "تحميل فيديو (اختياري)",
+      "chooseFile": "اختيار ملف",
+      "none": "لم يتم اختيار أي ملف",
+      "hint": "اختياري. MP4 أو MOV أو WebM. الحد الأقصى 50 ميغابايت. أضف رابطًا إلى الوصف للفيديوهات الأكبر حجمًا."
+    }
+  },
+  "actions": {
+    "verifying": "جارٍ التحقق…",
+    "verifyOrder": "التحقق من الطلب",
+    "processing": "جارٍ المعالجة…",
+    "submitClaim": "إرسال الطلب"
+  },
+  "verified": "تم التحقق من الطلب. يرجى إكمال التفاصيل أدناه.",
+  "messages": {
+    "emailVerified": "تم التحقق من البريد الإلكتروني. يرجى إكمال طلب الضمان وإرساله.",
+    "verificationLinkSent": "تحقق من بريدك وافتح رابط التحقق قبل إكمال الطلب.",
+    "submitted": "تم إرسال طلبك بنجاح. سنتواصل معك قريبًا.",
+    "verificationExpired": "رابط التحقق غير صالح أو انتهت صلاحيته.",
+    "orderVerificationFailed": "تعذر التحقق من الطلب. يرجى مراجعة بياناتك.",
+    "genericError": "حدث خطأ. يرجى المحاولة مرة أخرى."
+  },
+  "claimStatus": {
+    "title": "طلب الضمان الخاص بك",
+    "claimId": "رقم المطالبة {id}",
+    "status": "الحالة",
+    "resolution": "القرار الفني",
+    "noResolution": "لم يُسجل أي قرار فني بعد.",
+    "refresh": "تحديث",
+    "refreshing": "جارٍ التحديث…",
+    "loadFailed": "تعذر تحميل حالة المطالبة. يرجى المحاولة مرة أخرى."
+  },
+  "errors": {
+    "imagesFallback": "يمكنك تحميل ما يصل إلى {count} صورة.",
+    "videoUnsupported": "الملف {file} غير مدعوم. استخدم MP4 أو MOV أو WebM.",
+    "videoTooLarge": "يتجاوز {file} الحد الأقصى لحجم الفيديو، وهو {size}.",
+    "emailVerificationFailed": "تعذر التحقق من البريد الإلكتروني للضمان",
+    "orderVerificationFailedRequest": "تعذر التحقق من الطلب",
+    "submissionFailed": "تعذر إرسال الطلب"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Cookiebeleid",
+  "pageIntro": "Op deze pagina leggen we uit hoe we cookies en vergelijkbare technologieën gebruiken om je surfervaring te verbeteren.",
+  "sections": {
+    "whatAreCookies": {
+      "title": "Wat zijn cookies?",
+      "body": "Cookies zijn kleine tekstbestanden die op je apparaat worden opgeslagen wanneer je een website bezoekt. Ze helpen de website je voorkeuren te onthouden en je surfervaring te verbeteren."
+    },
+    "types": {
+      "title": "Soorten cookies die we gebruiken",
+      "essential": {
+        "title": "Essentiële cookies",
+        "body": "Deze cookies zijn nodig om de website goed te laten werken. Ze maken basisfuncties mogelijk, zoals paginanavigatie, toegang tot beveiligde gedeelten en het gebruik van het winkelmandje.",
+        "status": "Kunnen niet worden uitgeschakeld"
+      },
+      "performance": {
+        "title": "Prestatiecookies",
+        "body": "Deze cookies verzamelen en rapporteren anoniem informatie, zodat we begrijpen hoe bezoekers onze website gebruiken en de prestaties ervan kunnen verbeteren.",
+        "status": "Kunnen worden uitgeschakeld"
+      },
+      "functional": {
+        "title": "Functionele cookies",
+        "body": "Deze cookies bieden extra functionaliteit en personalisatie, bijvoorbeeld door je taal- of regiovoorkeur te onthouden. Ze kunnen door ons of door externe dienstverleners worden geplaatst.",
+        "status": "Kunnen worden uitgeschakeld"
+      },
+      "advertising": {
+        "title": "Advertentiecookies",
+        "body": "Deze cookies worden gebruikt om advertenties te tonen die beter aansluiten bij je interesses. Ze helpen ook beperken hoe vaak je dezelfde advertentie ziet.",
+        "status": "Kunnen worden uitgeschakeld"
+      }
+    },
+    "preferences": {
+      "title": "Je cookievoorkeuren beheren",
+      "intro": "Je kunt je cookievoorkeuren op elk moment beheren. In de meeste browsers kun je cookies via de instellingen beheren. Je kunt:",
+      "options": {
+        "0": "Bekijken welke cookies op je apparaat zijn opgeslagen",
+        "1": "Alle cookies of specifieke cookies verwijderen",
+        "2": "Voorkomen dat cookies worden geplaatst",
+        "3": "Je browser laten melden wanneer cookies worden geplaatst"
+      },
+      "note": "Het uitschakelen van bepaalde cookies kan de werking van onze website beïnvloeden."
+    },
+    "thirdParty": {
+      "title": "Cookies van derden",
+      "body": "Sommige cookies op onze website worden geplaatst door externe diensten, waaronder analyseproviders en betalingsverwerkers. Deze derden hebben hun eigen privacybeleid. We raden je aan dit te lezen."
+    },
+    "updates": {
+      "title": "Wijzigingen in dit beleid",
+      "body": "We kunnen dit Cookiebeleid aanpassen aan wijzigingen in onze werkwijze of om andere operationele, juridische of wettelijke redenen. Bezoek deze pagina regelmatig om op de hoogte te blijven van ons cookiegebruik."
+    }
+  },
+  "lastUpdated": "Laatst bijgewerkt: december 2024"
+}

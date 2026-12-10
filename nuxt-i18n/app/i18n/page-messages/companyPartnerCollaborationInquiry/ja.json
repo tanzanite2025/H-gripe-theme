@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "ブランド向けOEM/ODM製造"
+    },
+    "dealerBuilder": {
+      "title": "販売店・ホイール組み立て事業者向け卸売"
+    },
+    "teamsAndAmbassadors": {
+      "title": "レースチーム・ブランドアンバサダー"
+    },
+    "inquiryForm": {
+      "eyebrow": "グローバルパートナーシップ",
+      "title": "あなたのプロジェクトについて教えてください",
+      "description": "連絡先の詳細とパートナーシップのニーズを共有します。お問い合わせをカスタマー サービス チャットに追加し、サポート チームに電子メールで通知します。",
+      "partnershipType": "パートナーシップチャネル",
+      "businessType": "私は",
+      "organization": "会社または団体",
+      "name": "連絡先名",
+      "email": "メールアドレス",
+      "whatsapp": "WhatsApp番号（オプション）",
+      "wechat": "WeChat ID または電話番号 (オプション)",
+      "message": "プロジェクトの詳細と要件",
+      "deliveryNote": "お問い合わせはカスタマー サービスの会話に保存され、アクティブなサポート チームに電子メールで送信されます。",
+      "cancel": "キャンセル",
+      "submit": "お問い合わせを送信する",
+      "sending": "送信中...",
+      "submitFailed": "お問い合わせを送信できませんでした。接続を確認して、もう一度試してください。",
+      "emailDeliveryFailed": "お問い合わせはカスタマー サービス チャットに保存されていますが、サポート電子メール通知を送信できませんでした。サポート チームとのやり取りを続けるには、チャットを開いてください。",
+      "openChat": "カスタマーサービスチャットを開く",
+      "businessTypes": {
+        "brand": "自転車ブランド",
+        "bikeShop": "バイクショップまたはディーラー",
+        "wheelBuilder": "独立したホイールビルダー",
+        "team": "チームまたはサイクリングクラブ",
+        "rider": "個人ライダー",
+        "other": "その他"
+      }
+    }
+  }
+}

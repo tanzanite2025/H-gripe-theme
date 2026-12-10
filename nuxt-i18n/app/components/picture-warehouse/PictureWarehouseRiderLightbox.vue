@@ -9,6 +9,7 @@
       <div
         v-if="props.open"
         class="tz-standard-modal-mask tz-standard-modal-mask--compact fixed inset-0 z-[1400] flex items-center justify-center px-3 tz-mobile-safe-modal-mask"
+        data-mobile-page-scroll-lock="true"
         @click.self="emit('close')"
       >
         <div
@@ -248,6 +249,7 @@ import type {
 } from '~/types/pictureWarehouse'
 import type { PictureWarehouseProductLink } from '~/types/brandGalleryPhotos'
 import { useI18n } from '#imports'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 
 const props = defineProps<{
   open: boolean
@@ -280,5 +282,6 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+useVisibleOverlayBackRegistration('rider-gallery-lightbox', () => props.open, () => emit('close'))
 </script>
 

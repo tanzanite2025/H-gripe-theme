@@ -1,0 +1,103 @@
+{
+  "title": "OEM & ODM",
+  "hero": {
+    "title": "Wereldwijde OEM- en ODM-oplossingen",
+    "description": "OEM-productie en ODM-ontwikkeling voor fietsmerken, met ondersteuning bij het ontwerpen van velgen en wielstellen, matrijsontwikkeling, monsters, testen en productieplanning."
+  },
+  "navigation": {
+    "ariaLabel": "OEM- en ODM-paginanavigatie",
+    "allPartnershipOptions": "Alle samenwerkingsmogelijkheden"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM-productie",
+      "description": "Uw merk, onze productie. Door gebruik te maken van onze volledig geautomatiseerde productielijnen zorgen we ervoor dat elke velg voldoet aan de ISO/UCI-normen met een consistente kwaliteit in massaproductie.",
+      "features": {
+        "consistency": "Consistentie in massaproductie",
+        "capacity": "Schaalbare productiecapaciteit",
+        "confidentiality": "Strikte vertrouwelijkheid"
+      }
+    },
+    "odm": {
+      "title": "ODM-ontwikkeling",
+      "description": "Van concept tot realiteit bieden wij ontwikkelingsondersteuning op basis van projectbehoeften, waaronder 3D-modellering, matrijsontwerp, lay-upplanning en aerodynamische analyse.",
+      "features": {
+        "modeling": "3D-modellering en matrijsontwerp",
+        "layup": "Aangepaste lay-upschema's",
+        "aerodynamics": "Aërodynamische analyse"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Waarom met ons samenwerken",
+    "drilling": {
+      "title": "Geautomatiseerd boren",
+      "description": "Eigen machines die het aantal gaten en hoeken op maat ondersteunen voor elke naafgeometrie."
+    },
+    "molds": {
+      "title": "Exclusieve mallen",
+      "description": "Privé-matrijsaanpassing voor unieke esthetiek, branding en aerodynamische prestaties."
+    },
+    "quality": {
+      "title": "Strenge kwaliteitscontrole",
+      "description": "100% volledige inspectie op elke velg. Normen die de eisen van ISO 4210 overtreffen."
+    },
+    "layupAndMolding": {
+      "title": "Koolstof lay-out en gieten",
+      "description": "Maak carbon lay-ups voor verschillende velgsecties en vorm vervolgens velgen in mallen onder hitte en druk."
+    },
+    "inHouseEquipment": {
+      "title": "Ontwikkeling van eigen apparatuur",
+      "description": "De meeste productieapparatuur wordt intern ontwikkeld voor de productieprocessen van de fabriek."
+    },
+    "dedicatedResin": {
+      "title": "Toegewijde harsontwikkeling",
+      "description": "Harsontwikkeling voor de eisen van de productie van carbonvelgen."
+    }
+  },
+  "process": {
+    "title": "Samenwerkingsproces",
+    "steps": {
+      "consultation": "Overleg",
+      "engineering": "Techniek",
+      "prototyping": "Prototyping",
+      "testing": "Testen",
+      "production": "Productie"
+    },
+    "stepDescriptions": {
+      "consultation": "Stem af op productdoelen, doelmarkt en verwacht orderbereik.",
+      "engineering": "Beoordeel tekeningen, productreferenties en technische vereisten om overeenstemming te bereiken over de projectomvang.",
+      "prototyping": "Bouw representatieve monsters op basis van de overeengekomen ontwerp- en productiespecificaties.",
+      "testing": "Bekijk de monster- en testresultaten en noteer vervolgens eventuele vereiste ontwerpaanpassingen.",
+      "production": "Bevestig de definitieve specificatie, orderomvang en productieplan vóór batchproductie."
+    }
+  },
+  "projectPreparation": {
+    "title": "Bereid je voor op je eerste gesprek",
+    "description": "Deze details helpen ons het project te begrijpen en het juiste OEM- of ODM-pad te identificeren.",
+    "items": {
+      "product": {
+        "title": "Product en configuratie",
+        "description": "Producttype, velgprofiel, wielsetconfiguratie of naafvereisten."
+      },
+      "designReferences": {
+        "title": "Ontwerpreferenties",
+        "description": "Bestaande tekeningen, logo- en afwerkingsreferenties, monsters of voorbeeldproducten."
+      },
+      "orderScope": {
+        "title": "Ontwikkeling en orderomvang",
+        "description": "Of u nu ontwerpondersteuning, monsters of productie nodig heeft, plus een geschatte hoeveelheid."
+      },
+      "marketRequirements": {
+        "title": "Marktvereisten",
+        "description": "Doelmarkt en eventuele toepasselijke productnormen of testvereisten."
+      }
+    }
+  },
+  "cta": {
+    "title": "Klaar om uw merk op te bouwen?",
+    "description": "Deel uw projectvereisten met ons team en bespreek de volgende stappen voor OEM-productie of ODM-ontwikkeling.",
+    "button": "Bespreek een OEM/ODM-project"
+  },
+  "feedbackTitle": "Deel uw feedback over onze OEM/ODM-services"
+}

@@ -5,8 +5,8 @@
         <DialogTitle>{{ image.title || '图片预览' }}</DialogTitle>
         <DialogDescription>图库图片大图预览</DialogDescription>
       </DialogHeader>
-      <div class="flex max-h-[85vh] min-h-64 items-center justify-center bg-black/95 p-3">
-        <img :src="image.url" :alt="image.title" class="max-h-[80vh] max-w-full object-contain" />
+      <div class="flex min-h-[min(16rem,50dvh)] items-center justify-center bg-black/95 p-3">
+        <img :src="image.url" :alt="image.title" class="max-h-[min(80dvh,calc(100dvh-3.5rem))] max-w-full object-contain" />
       </div>
     </DialogContent>
   </Dialog>

@@ -1,0 +1,47 @@
+{
+  "title": "Guide til frigang mellem dæk og stel",
+  "intro": "Med særligt brede dæk opstår ofte spørgsmålet, om de kan være i stellet. Da cykelmodeller varierer meget, kan vi ikke kontrollere alle stel. Tabellerne nedenfor viser referenceværdier for dækbredde og -diameter fra Schwalbes diagrammer. Sammenlign værdierne med den tilgængelige frigang i stel, forgaffel og bagstag før montering. De faktiske mål kan variere afhængigt af fælgens indvendige bredde, dæktryk, belastning og kombinationen af dæk og fælg.",
+  "measurement": {
+    "title": "Forstå målene A, B og C, før du kontrollerer frigangen i stellet",
+    "intro": "A er den maksimale vandrette bredde. Schwalbe angiver B og C som diametre: maksimal diameter og skulderdiameter ved maksimal bredde. Diagrammet bruger lodrette pile til at vise de tilsvarende øverste målepunkter fra fælgskulderens reference.",
+    "important": "Vigtigt: B og C er ikke højden på den ene side fra fælgkanten. Hvis du vil anslå højden over fælgskulderen, skal du trække fælgens bead seat-diameter fra den angivne diameter og dele resultatet med to.",
+    "items": {
+      "width": {
+        "title": "Maksimal dækbredde",
+        "body": "Det bredeste udvendige mål på det monterede dæk, fra yderste knop til yderste knop ved maksimalt lufttryk. Brug A til at kontrollere sideværts frigang mellem dækket og stellet, forgaflen eller bagstagene."
+      },
+      "diameter": {
+        "title": "Maksimal ydre diameter",
+        "body": "Schwalbes værdi for den maksimale diameter på det monterede dæk og hjul. Det er den fulde ydre diameter hen over det højeste punkt på den oppumpede slidbane eller knop. Brug B til at kontrollere den største samlede radiale udstrækning. Brug (B - fælgens bead seat-diameter) / 2 til at beregne højden på den ene side over fælgskulderen."
+      },
+      "shoulder": {
+        "title": "Skulderdiameter ved maksimal bredde",
+        "body": "Schwalbes skulderdiameter målt dér, hvor dækket når sin maksimale bredde. Det er den fulde diameter hen over skulderniveauet, typisk tæt ved de yderste skulderknopper på et knopdæk. Brug (C - fælgens bead seat-diameter) / 2 til at beregne højden på den ene side over fælgskulderen."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "med maksimal dækbredde, maksimal dækdiameter og skulderdiameter ved maksimal bredde, målt i millimeter",
+    "headers": {
+      "wheelSize": "Hjulstørrelse",
+      "etrto": "ETRTO-størrelse",
+      "tire": "Dækmodel",
+      "maxWidth": "Maksimal bredde (A)",
+      "maxDiameter": "Maksimal diameter (B)",
+      "shoulderDiameter": "Skulderdiameter ved maksimal bredde (C)"
+    },
+    "tables": {
+      "24-26-inch": "Stelfrigang for 24- og 26-tommers dæk",
+      "27-29-inch": "Stelfrigang for 27-, 27,5-, 28- og 29-tommers dæk"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagram over dækfrigang i stellet med A som maksimal bredde, B som maksimal diameter og C som skulderdiameter",
+    "measurementCaption": "Målediagram for målene A, B og C",
+    "chart2729Alt": "Schwalbe-diagram over dækfrigang i stellet for 27,5-, 28- og 29-tommers dæk",
+    "chart2729Caption": "Reference: 27,5-, 28- og 29-tommers dæk",
+    "chart2426Alt": "Schwalbe-diagram over dækfrigang i stellet for 24- og 26-tommers dæk",
+    "chart2426Caption": "Reference: 24- og 26-tommers dæk"
+  },
+  "sourceChartsTitle": "Diagrammer fra kilden"
+}

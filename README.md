@@ -63,10 +63,10 @@ npm run dev
 
 The root development command starts local infrastructure and the three app servers:
 
-- Storefront Nuxt: `http://localhost:10240`
-- Go API: `http://localhost:10241`
-- Admin console: `http://localhost:10242`
-- Site Quality runner: `http://localhost:10243/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
+- Storefront Nuxt: `http://localhost:20240`
+- Go API: `http://localhost:20241`
+- Admin console: `http://localhost:20242`
+- Site Quality runner: `http://localhost:20243/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
 - PostgreSQL host port: `localhost:9410` (override with `POSTGRES_HOST_PORT`)
 - Redis host port: `localhost:10662` (override with `REDIS_HOST_PORT`)
 
@@ -128,8 +128,8 @@ go run ./cmd/server
 
 Default backend address:
 
-- `http://localhost:10241`
-- Health check: `http://localhost:10241/health`
+- `http://localhost:20241`
+- Health check: `http://localhost:20241/health`
 
 ### Start storefront manually
 
@@ -141,8 +141,8 @@ npm run dev
 
 Default storefront address:
 
-- `http://localhost:10240`
-- API: `http://localhost:10241`
+- `http://localhost:20240`
+- API: `http://localhost:20241`
 
 ### Start admin manually
 
@@ -154,9 +154,9 @@ npm run dev
 
 Default admin address:
 
-- `http://localhost:10242`
+- `http://localhost:20242`
 - Backend API base: `/api/admin`
-- API proxy target: `http://localhost:10241`
+- API proxy target: `http://localhost:20241`
 
 ## Docker Compose
 
@@ -170,7 +170,7 @@ Compose ports:
 
 - Storefront: `http://localhost:9100`
 - API: `http://localhost:9200`
-- Site Quality runner: `http://localhost:10243/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
+- Site Quality runner: `http://localhost:20243/healthz` (override with `SITE_QUALITY_RUNNER_HOST_PORT`)
 - PostgreSQL: `localhost:9410` (override with `POSTGRES_HOST_PORT`)
 - Redis: `localhost:10662` (override with `REDIS_HOST_PORT`)
 

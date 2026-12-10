@@ -1,0 +1,129 @@
+{
+  "title": "Fabbrica",
+  "intro": {
+    "history": {
+      "title": "Storia e competenza",
+      "description": "È iniziato nel 2013 a Xiamen, in Cina. Siamo specializzati nella produzione di cerchi e ruote per biciclette in fibra di carbonio, innovando e industrializzando con successo la fornitura di cerchi leggeri in fibra di carbonio per l'industria della bicicletta."
+    },
+    "scale": {
+      "title": "Scala e capacità",
+      "description": "Più di 20 ingegneri esperti in ricerca e sviluppo e oltre 250+ lavoratori effettivi. Capacità mensile di 25,000 cerchi. Test e ispezioni di qualità al 100% aiutano a garantire che tutti i cerchi soddisfino gli standard UCI/ISO. (R&D)."
+    },
+    "innovation": {
+      "title": "Innovazione e tecnologia",
+      "description": "Molteplici tecnologie brevettate supportano la produzione. Utilizziamo principalmente fibra di carbonio Toray, incluso T700 mescolato con T800/T1000, per bilanciare peso, rigidità e durata."
+    },
+    "leader": {
+      "title": "Leader del settore",
+      "description": "Siamo un fornitore OEM/ODM di fiducia nel settore dei cerchi in fibra di carbonio, con forti rapporti con marchi di biciclette in tutto il mondo."
+    }
+  },
+  "process": {
+    "title": "Processo di produzione",
+    "description": "Dalla materia prima al confezionamento finale: precisione in ogni passaggio.",
+    "stepLabel": "Passo"
+  },
+  "steps": {
+    "step01": {
+      "title": "Preparare e controllare la resina epossidica",
+      "description": "Acquistiamo materie prime da fornitori affidabili e produciamo la resina epossidica ottimale per cerchi in carbonio.",
+      "alt": "Laboratorio di preparazione della resina epossidica"
+    },
+    "step02": {
+      "title": "Produrre preimpregnati di carbonio",
+      "description": "Diversi tipi di fibre di carbonio provenienti dal Giappone Toray vengono saturati con resina epossidica attraverso macchine per tessere per produrre preimpregnati di carbonio.",
+      "alt": "Laboratorio di produzione di preimpregnati di carbonio"
+    },
+    "step03": {
+      "title": "Conservare i preimpregnati a temperatura stabile",
+      "description": "I preimpregnati di carbonio sono mantenuti a -5°C, una temperatura stabile che preserva la resina in condizioni ottimali.",
+      "alt": "Deposito preimpregnato di carbonio"
+    },
+    "step04": {
+      "title": "Taglia i fogli di carbonio ad angoli precisi",
+      "description": "I fogli vengono tagliati a 0, +/-45, +/-30 e +/-90 gradi, quindi tagliati a macchina con precisione in pezzi.",
+      "alt": "Laboratorio di taglio lamiere di carbonio"
+    },
+    "step05": {
+      "title": "Preparare le laminazioni per le sezioni del bordo",
+      "description": "La laminazione prepara diverse sezioni del cerchio con fogli di carbonio in modo che il prodotto possa essere organizzato più facilmente bilanciando peso, durata e rigidità.",
+      "alt": "Workshop di preparazione alla laminazione dei cerchi in carbonio"
+    },
+    "step06": {
+      "title": "Prestampa e layup manuale",
+      "description": "I tecnici stendono a mano gli strati di tessuto dall'esterno all'interno, levigando ogni sovrapposizione per evitare rughe, fratture e bolle d'aria prima di chiudere il prestampato.",
+      "alt": "Laboratorio di prestampaggio e laminazione manuale di cerchi in carbonio"
+    },
+    "step07": {
+      "title": "Polimerizzare i cerchi sotto calore e pressione",
+      "description": "Gli stampi completi vengono trasferiti alle macchine per lo stampaggio dove il calore e la pressione vengono accuratamente controllati e monitorati nei forni di polimerizzazione.",
+      "alt": "Laboratorio stampaggio cerchi in carbonio"
+    },
+    "step08": {
+      "title": "Ispezionare visivamente ogni cerchio",
+      "description": "Tutti i cerchi vengono ispezionati per verificarne l'aspetto e i difetti evidenti prima di passare al processo successivo.",
+      "alt": "Controllo aspetto cerchi in carbonio"
+    },
+    "step09": {
+      "title": "Praticare i fori per i raggi e le valvole",
+      "description": "I cerchi sono forati su macchine CNC di livello aeronautico con punte specifiche per compositi per garantire angoli corretti e fori puliti.",
+      "alt": "Officina di lavorazione CNC per cerchi in carbonio"
+    },
+    "step10": {
+      "title": "Controlla con precisione il peso del cerchio",
+      "description": "Gli standard di peso sono rigorosamente controllati, con misurazioni precise fino a 1 grammo.",
+      "alt": "Rilevamento peso cerchio in carbonio"
+    },
+    "step11": {
+      "title": "Preparare le superfici carteggiando",
+      "description": "Dopo l'ispezione, i cerchi si spostano nel laboratorio di levigatura per preparare le superfici per le lavorazioni successive.",
+      "alt": "Laboratorio di levigatura di cerchi in carbonio"
+    },
+    "step12": {
+      "title": "Perfezionare le superfici critiche",
+      "description": "Dopo la levigatura, i cerchi passano alla levigatura per rifinire le superfici chiave e garantirne la consistenza.",
+      "alt": "Laboratorio di rettifica cerchi in carbonio"
+    },
+    "step13": {
+      "title": "Gestisci i dettagli più fini",
+      "description": "Un workshop dedicato si concentra sui dettagli del cerchio in modo che le piccole decisioni di finitura non compromettano la qualità.",
+      "alt": "Laboratorio di trattamento dei dettagli dei cerchi in carbonio"
+    },
+    "step14": {
+      "title": "Eseguire ulteriori test",
+      "description": "I fori di drenaggio, i fori dei raggi e l'aspetto vengono nuovamente controllati prima della spedizione.",
+      "alt": "Laboratorio aggiuntivo per i test sui cerchi in carbonio"
+    },
+    "step15": {
+      "title": "Applicare finiture dove richiesto",
+      "description": "I cerchi ultraleggeri non sono verniciati, mentre i cerchi tradizionali ricevono finiture lucide, opache o personalizzate nel laboratorio di verniciatura.",
+      "alt": "Laboratorio di verniciatura cerchi in carbonio"
+    },
+    "step16": {
+      "title": "Applicare decalcomanie per scivoli acquatici",
+      "description": "I cerchi che richiedono decalcomanie per scivoli acquatici vengono elaborati qui per il branding e la grafica.",
+      "alt": "Laboratorio di decalcomanie per scivoli acquatici con bordo in carbonio"
+    },
+    "step17": {
+      "title": "Loghi e marchi incisi al laser",
+      "description": "I cerchi che richiedono loghi intagliati al laser vengono lavorati qui per una finitura durevole e precisa.",
+      "alt": "Laboratorio di incisione laser di cerchi in carbonio"
+    },
+    "step18": {
+      "title": "Ispezione finale e imballaggio",
+      "description": "Tutti i cerchi vengono nuovamente ispezionati, protetti con sacchetti di schiuma e accuratamente imballati in cartoni.",
+      "alt": "Laboratorio di ispezione e imballaggio dei cerchi in carbonio"
+    },
+    "step19": {
+      "title": "Conservare i cerchi in un magazzino organizzato",
+      "description": "Una classificazione chiara e operazioni di magazzino conformi aiutano a mantenere l'accuratezza del modello e dell'ordine.",
+      "alt": "Magazzino cerchi in carbonio"
+    }
+  },
+  "seo": {
+    "title": "Fabbrica e processo di produzione di cerchi per biciclette in carbonio",
+    "description": "Esplora la nostra produzione di cerchi e ruote per biciclette in carbonio, dalla resina e prepreg fino alla stratificazione, allo stampaggio, alla lavorazione CNC, alla finitura, all'ispezione e all'imballaggio.",
+    "imageAlt": "Officina di lavorazione CNC nella fabbrica di cerchi per biciclette in carbonio",
+    "breadcrumbHome": "Casa"
+  }
+}

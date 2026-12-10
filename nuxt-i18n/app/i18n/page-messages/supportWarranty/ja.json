@@ -1,0 +1,21 @@
+{
+  "title": "保証",
+  "tabs": {
+    "damagedLost": {
+      "label": "破損・紛失した商品",
+      "description": "商品が破損していた場合や、注文した商品が不足していた場合の対処方法をご案内します。"
+    },
+    "warranty": {
+      "label": "保証",
+      "description": "保証の対象と期間、お問い合わせの基本情報をご案内します。"
+    },
+    "accidentalDamage": {
+      "label": "偶発的な損傷",
+      "description": "走行中や取扱中に発生した偶発的な損傷についてサポートします。"
+    },
+    "submitWarranty": {
+      "label": "保証を申請する",
+      "description": "書類を提出して保証申請を開始します。"
+    }
+  }
+}

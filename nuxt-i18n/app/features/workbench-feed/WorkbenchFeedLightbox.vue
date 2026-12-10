@@ -1,6 +1,6 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="workbench-feed-lightbox" role="dialog" aria-modal="true" aria-label="Workshop photo">
+    <div v-if="open" class="workbench-feed-lightbox" data-mobile-page-scroll-lock="true" role="dialog" aria-modal="true" aria-label="Workshop photo">
       <button type="button" class="workbench-feed-lightbox__backdrop" aria-label="Close" @click="$emit('close')"></button>
       <div class="workbench-feed-lightbox__panel">
         <button type="button" class="tz-global-close-btn workbench-feed-lightbox__close" aria-label="Close" title="Close" @click="$emit('close')">
@@ -20,19 +20,22 @@
 </template>
 
 <script setup lang="ts">
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import type { WorkbenchFeedMedia } from './types'
 
-defineProps<{
+const props = defineProps<{
   open: boolean
   media: WorkbenchFeedMedia[]
   activeMedia: WorkbenchFeedMedia | null
 }>()
 
-defineEmits<{
+const emit = defineEmits<{
   (event: 'close'): void
   (event: 'previous'): void
   (event: 'next'): void
 }>()
+
+useVisibleOverlayBackRegistration('workbench-feed-lightbox', () => props.open, () => emit('close'))
 </script>
 
 <style scoped>

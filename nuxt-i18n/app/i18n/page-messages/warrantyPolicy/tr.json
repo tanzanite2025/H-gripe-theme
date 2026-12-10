@@ -1,0 +1,63 @@
+{
+  "title": "Gelişmiş Garanti Politikası",
+  "sections": {
+    "applicableProducts": {
+      "title": "Kapsamdaki ürünler",
+      "items": {
+        "0": "Bu politika, uygun tüm tekerlek ve jantlar için geçerlidir.",
+        "1": "Tekerlek setinizin hangi seriye ait olduğunu belirlemek için web sitemizdeki ürün filtresini kullanabilirsiniz."
+      }
+    },
+    "coverageOptions": {
+      "title": "Garanti seçenekleri",
+      "items": {
+        "0": "5 yıl garanti: Satın alma tarihinden itibaren beş yıl boyunca ek ücret olmadan geçerlidir.",
+        "1": "Ömür boyu garanti: Jant başına 100 USD karşılığında kapsamı ömür boyu uzatın."
+      }
+    },
+    "policyConditions": {
+      "title": "Politika koşulları",
+      "manufacturingDefects": {
+        "title": "1. Üretim kusurları",
+        "items": {
+          "0": "Teslim alındıktan sonraki 30 gün içinde: Jantı değiştirir ve gönderim ücretini karşılarız.",
+          "1": "31. günden sonra, garanti süresi içindeyse: Jantı değiştiririz ancak gönderim ücretini müşteri karşılar."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Ürün yükseltmesi",
+        "items": {
+          "0": "Jantınızı daha güçlü ve dayanıklı bir modelle değiştirme hakkımız saklıdır.",
+          "1": "Model üretimden kalkmışsa en yeni eşdeğer modelle ücretsiz yükseltme yaparız."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Devredilemez",
+        "body": "Garanti planı yalnızca ilk alıcı için geçerlidir ve devredilemez."
+      },
+      "claimTimeframe": {
+        "title": "4. Talep süresi",
+        "items": {
+          "0": "Yedek ürünlerdeki sorunlar teslim aldıktan sonraki 7 gün içinde bildirilmelidir.",
+          "1": "Garanti ilk satın alma tarihinden itibaren hesaplanır ve değişimden sonra yeniden başlamaz."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Garanti kapsamı dışındakiler",
+      "intro": "Garanti şunları kapsamaz:",
+      "items": {
+        "0": "Yetkisiz teknisyenlerin hatalı montajı veya bakımı.",
+        "1": "Uyumsuz parçaların, aksesuarların veya lastiklerin takılması.",
+        "2": "Kaza, darbe, yanlış kullanım, ısı hasarı veya kullanım talimatlarına uyulmamasından kaynaklanan hasarlar.",
+        "3": "Tekerlek ekibimiz tarafından örülmediyse tel, tel başı veya örüm sorunları.",
+        "4": "Rulmanlar ve çıkartmalar dahil normal aşınma ve yıpranma."
+      }
+    },
+    "contact": {
+      "title": "İletişim",
+      "emailLabel": "E-posta:",
+      "submitClaim": "Talep gönder"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "title": "Guía de instalación de neumáticos tubeless",
+  "intro": "El sistema tubeless se basa en un sellado hermético entre el neumático, la llanta y la válvula, y sustituye a la cámara tradicional. El proceso consta de tres etapas principales: montar el neumático, añadir el líquido sellante e inflar.",
+  "actions": {
+    "viewAccessories": "Ver los accesorios necesarios"
+  },
+  "essential": {
+    "title": "Componentes esenciales",
+    "images": {
+      "tirePadAlt": "Cinta tubeless para llanta de bicicleta",
+      "tirePadLabel": "Cinta para llanta",
+      "sealantAlt": "Líquido sellante para ciclismo",
+      "sealantLabel": "Líquido sellante",
+      "valveAlt": "Válvula tubeless para bicicleta",
+      "valveLabel": "Válvula tubeless"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Preparación y colocación de la cinta de llanta",
+      "items": {
+        "0": "Limpia bien la base de la llanta.",
+        "1": "Coloca la cinta tubeless bien tensada y cubre los orificios de los radios.",
+        "2": "Haz que la cinta se solape unos 10 cm en el orificio de la válvula.",
+        "3": "Perfora un pequeño orificio para la válvula y aprieta la tuerca únicamente con la mano."
+      },
+      "images": {
+        "tapingAlt": "Colocación de la cinta en la llanta",
+        "valveHoleAlt": "Preparación del orificio de la válvula",
+        "overlapAlt": "Solapamiento de la cinta"
+      }
+    },
+    "install": {
+      "title": "Instalar el neumático",
+      "body": "Instala el neumático como una cubierta convencional. Empuja el talón hacia el canal central de la llanta, también llamado drop center, para facilitar el montaje. Masajea el neumático para que el talón se asiente de manera uniforme.",
+      "proTipTitle": "Consejo profesional",
+      "proTip": "Aplica agua jabonosa o líquido de montaje en el talón para ayudarlo a deslizarse hasta su sitio.",
+      "images": {
+        "beadAlt": "Montaje del talón del neumático",
+        "seatingAlt": "Asentamiento del neumático",
+        "valveCheckAlt": "Comprobación de la válvula"
+      }
+    },
+    "sealant": {
+      "title": "Añadir líquido sellante",
+      "items": {
+        "0": "Retira el obús de la válvula.",
+        "1": "Introduce unos 30-60 ml de líquido sellante para carretera a través de la válvula.",
+        "2": "Vuelve a instalar el obús de la válvula."
+      },
+      "images": {
+        "removeCoreAlt": "Retirar el obús de la válvula",
+        "injectAlt": "Inyectar líquido sellante",
+        "toolAlt": "Herramienta para válvula"
+      }
+    },
+    "inflate": {
+      "title": "Inflar y agitar",
+      "inflate": "Infla rápidamente. Una bomba con depósito o un inflador de CO2 puede ayudar a que los talones encajen en su sitio. Deberías oír un chasquido claro.",
+      "shake": "Agita la rueda para distribuir el líquido sellante de manera uniforme.",
+      "ready": "¡Lista para rodar!"
+    }
+  }
+}

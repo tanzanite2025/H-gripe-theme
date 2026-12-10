@@ -26,7 +26,7 @@
                 :key="tab.id"
                 type="button"
                 @click="handleTabClick(tab.id)"
-                class="chat-tools-tab-button relative flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition-all md:h-8 md:w-8"
+                class="chat-tools-tab-button relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all md:h-10 md:w-10"
                 :class="[
                   activeTab === tab.id
                     ? 'chat-tools-tab-button--active tz-border-strong bg-white text-slate-950 shadow-md'
@@ -36,7 +36,7 @@
                 :title="t(tab.labelKey)"
                 :aria-label="t(tab.labelKey)"
               >
-                <Icon :name="tab.icon" class="h-5 w-5 md:h-4 md:w-4" />
+                <Icon :name="tab.icon" class="h-[18px] w-[18px] md:h-5 md:w-5" />
               </button>
             </div>
           </div>
@@ -270,6 +270,19 @@ const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
 
 .chat-tools-tab-scroll::-webkit-scrollbar {
   display: none;
+}
+
+@media (max-width: 767px) {
+  .chat-tools-tab-scroll {
+    margin-block: -0.25rem;
+    padding-block: 0.25rem;
+  }
+}
+
+@media (max-height: 480px) {
+  .chat-tools-tab-bar {
+    padding-block: 0.25rem;
+  }
 }
 
 @media (max-width: 767px) {

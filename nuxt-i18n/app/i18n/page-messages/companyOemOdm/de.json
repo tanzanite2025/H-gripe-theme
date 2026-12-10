@@ -1,0 +1,103 @@
+{
+  "title": "OEM und ODM",
+  "hero": {
+    "title": "Globale OEM- und ODM-Lösungen",
+    "description": "OEM-Fertigung und ODM-Entwicklung für Fahrradmarken mit Unterstützung bei Felgen- und Laufradsatzdesign, Formenentwicklung, Mustern, Tests und Produktionsplanung."
+  },
+  "navigation": {
+    "ariaLabel": "OEM- und ODM-Seitennavigation",
+    "allPartnershipOptions": "Alle Partnerschaftsoptionen"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM-Fertigung",
+      "description": "Ihre Marke, unsere Fertigung. Mithilfe unserer vollautomatischen Produktionslinien stellen wir sicher, dass jede Felge den ISO/UCI-Standards entspricht und eine gleichbleibende Qualität in der Massenproduktion bietet.",
+      "features": {
+        "consistency": "Konsistenz in der Massenproduktion",
+        "capacity": "Skalierbare Produktionskapazität",
+        "confidentiality": "Strenge Vertraulichkeit"
+      }
+    },
+    "odm": {
+      "title": "ODM-Entwicklung",
+      "description": "Vom Konzept bis zur Realität bieten wir Entwicklungsunterstützung basierend auf den Projektanforderungen, einschließlich 3D-Modellierung, Formenbau, Layup-Planung und aerodynamischer Analyse.",
+      "features": {
+        "modeling": "3D-Modellierung und Formenbau",
+        "layup": "Individuelle Carbonfaser-Lagenpläne",
+        "aerodynamics": "Aerodynamische Analyse"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Warum sollten Sie mit uns zusammenarbeiten?",
+    "drilling": {
+      "title": "Automatisiertes Bohren",
+      "description": "Proprietäre Maschinen unterstützen kundenspezifische Lochzahlen und Winkel für jede Nabengeometrie."
+    },
+    "molds": {
+      "title": "Exklusive Formen",
+      "description": "Private Formenanpassung für einzigartige Ästhetik, Branding und aerodynamische Leistung."
+    },
+    "quality": {
+      "title": "Strenge Qualitätskontrolle",
+      "description": "100 % vollständige Inspektion jeder Felge. Standards, die über die Anforderungen von ISO 4210 hinausgehen."
+    },
+    "layupAndMolding": {
+      "title": "Carbon-Layup und -Formung",
+      "description": "Wir bereiten Carbonfaser-Lagen für verschiedene Felgenbereiche vor und formen die Felgen anschließend unter Hitze und Druck in den Formen."
+    },
+    "inHouseEquipment": {
+      "title": "Eigene Geräteentwicklung",
+      "description": "Die meisten Produktionsanlagen werden im eigenen Haus für die Fertigungsprozesse der Fabrik entwickelt."
+    },
+    "dedicatedResin": {
+      "title": "Spezielle Harzentwicklung",
+      "description": "Harzentwicklung für die Anforderungen der Carbonfelgenfertigung."
+    }
+  },
+  "process": {
+    "title": "Kooperationsprozess",
+    "steps": {
+      "consultation": "Beratung",
+      "engineering": "Ingenieurwesen",
+      "prototyping": "Prototyping",
+      "testing": "Testen",
+      "production": "Produktion"
+    },
+    "stepDescriptions": {
+      "consultation": "Richten Sie sich nach Produktzielen, Zielmarkt und erwartetem Bestellbereich.",
+      "engineering": "Überprüfen Sie Zeichnungen, Produktreferenzen und technische Anforderungen, um den Projektumfang zu vereinbaren.",
+      "prototyping": "Erstellen Sie repräsentative Muster anhand der vereinbarten Design- und Fertigungsspezifikationen.",
+      "testing": "Überprüfen Sie die Proben- und Testergebnisse und notieren Sie dann alle erforderlichen Designanpassungen.",
+      "production": "Bestätigen Sie vor der Serienfertigung die endgültige Spezifikation, den Auftragsumfang und den Produktionsplan."
+    }
+  },
+  "projectPreparation": {
+    "title": "Bereiten Sie sich auf Ihr erstes Gespräch vor",
+    "description": "Diese Details helfen uns, das Projekt zu verstehen und den richtigen OEM- oder ODM-Pfad zu identifizieren.",
+    "items": {
+      "product": {
+        "title": "Produkt und Konfiguration",
+        "description": "Produkttyp, Felgenprofil, Radsatzkonfiguration oder Nabenanforderungen."
+      },
+      "designReferences": {
+        "title": "Designreferenzen",
+        "description": "Vorhandene Zeichnungen, Logo- und Finish-Referenzen, Muster oder Beispielprodukte."
+      },
+      "orderScope": {
+        "title": "Entwicklungs- und Auftragsumfang",
+        "description": "Egal, ob Sie Designunterstützung, Muster oder Produktion sowie eine ungefähre Menge benötigen."
+      },
+      "marketRequirements": {
+        "title": "Marktanforderungen",
+        "description": "Zielmarkt und alle geltenden Produktstandards oder Testanforderungen."
+      }
+    }
+  },
+  "cta": {
+    "title": "Sind Sie bereit, Ihre Marke aufzubauen?",
+    "description": "Teilen Sie Ihre Projektanforderungen mit unserem Team und besprechen Sie die nächsten Schritte für die OEM-Fertigung oder ODM-Entwicklung.",
+    "button": "Besprechen Sie ein OEM/ODM-Projekt"
+  },
+  "feedbackTitle": "Teilen Sie uns Ihr Feedback zu unseren OEM/ODM-Services mit"
+}

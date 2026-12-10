@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
 import { parse, parseFragment, type DefaultTreeAdapterMap } from 'parse5'
 
-const faqStorefrontOrigin = process.env.COMPANY_ABOUT_SSR_ORIGIN || 'http://127.0.0.1:10240'
-const faqBackendOrigin = process.env.COMPANY_ABOUT_FAQ_BACKEND_ORIGIN || 'http://127.0.0.1:10241'
+const faqStorefrontOrigin = process.env.COMPANY_ABOUT_SSR_ORIGIN || 'http://127.0.0.1:20240'
+const faqBackendOrigin = process.env.COMPANY_ABOUT_FAQ_BACKEND_ORIGIN || 'http://127.0.0.1:20241'
 const wheelBuildingFaqRoutePath = '/technology/wheel-building-quality-checks'
 
 type BackendConfiguredFaqRenderedNode = DefaultTreeAdapterMap['node']

@@ -1,0 +1,21 @@
+{
+  "title": "Garanti",
+  "tabs": {
+    "damagedLost": {
+      "label": "Beskadigede eller bortkomne varer",
+      "description": "Sådan gør du, hvis en vare ankommer beskadiget eller mangler i leveringen."
+    },
+    "warranty": {
+      "label": "Garanti",
+      "description": "Dækning, varighed og de grundlæggende trin i en garantisag."
+    },
+    "accidentalDamage": {
+      "label": "Skader ved uheld",
+      "description": "Hjælp ved skader, der opstår ved et uheld under brug eller håndtering."
+    },
+    "submitWarranty": {
+      "label": "Indsend et garantikrav",
+      "description": "Indsend dokumentation, og start en garantisag."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "title": "Lastik Rehberleri",
+  "intro": "Yaygın lastik ve jant ölçüleri için referans tabloları.",
+  "feedbackTitle": "Bu lastik rehberi hakkındaki görüşlerinizi paylaşın",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Schwalbe lastik çevresi tablosu ve bisiklet bilgisayarı ayarı",
+      "description": "Garmin, Wahoo ve diğer bisiklet bilgisayarları için ETRTO veya inç ölçüsüne göre yaklaşık Schwalbe tekerlek çevresini mm cinsinden bulun. Hassas kalibrasyon için yük altındaki tekerleğin bir tam turda aldığı mesafeyi ölçün.",
+      "imageAlt": "İnç ve ETRTO ölçülerini ve milimetre cinsinden yaklaşık çevre değerlerini içeren Schwalbe bisiklet lastiği çevre referans tablosu."
+    },
+    "tireSizeMarkings": {
+      "title": "Bisiklet lastiği ölçüsü dönüştürme: ETRTO, inç ve Fransız ölçüleri",
+      "description": "700C, 650B ve 29 inç dâhil ETRTO/ISO, inç ve Fransız bisiklet lastiği ölçülerini okuyup karşılaştırın. Lastiği jantla eşleştirmeden önce damak oturma çapını (BSD) kontrol edin.",
+      "imageAlt": "ETRTO/ISO, inç ve Fransız lastik işaretlerini karşılaştıran bisiklet lastiği ölçü tablosu."
+    },
+    "tubeless": {
+      "title": "Bisiklet tubeless lastik montajı: jant bandı, supaplar ve sızdırmazlık sıvısı",
+      "description": "Bisiklet tubeless lastiklerin temelini ve montajını öğrenin: jantı hazırlayın, bandı ve supabı takın, lastiği yerleştirin, sızdırmazlık sıvısı ekleyin ve şişirin. Başlamadan önce lastik ile jantın uyumunu kontrol edin.",
+      "imageAlt": "Bisiklet tubeless lastiğin montajını ve lastik damağının janta oturuşunu gösteren çizim."
+    },
+    "tirePressure": {
+      "title": "Bisiklet lastiği basınç rehberi: sürücü ağırlığı, lastik genişliği ve zemin",
+      "description": "Sürücü ağırlığının, lastik genişliğinin, zeminin ve jant tasarımının lastik basıncını nasıl etkilediğini öğrenin. Basınç ve temas alanı gösterimlerini inceleyin ve ilgili lastik ile jant üreticisinin sınırlarına uyun."
+    },
+    "innerTubeCalculator": {
+      "title": "Bisiklet iç lastiği supap uzunluğu ve supap uzatıcı hesaplayıcısı",
+      "description": "Jant derinliği, pompa başlığının kavrama uzunluğu ve ölçüm belirsizliğine göre derin jantlarda gereken iç lastik supabı ve uzatıcı uzunluğunu hesaplayın. Otomatik önerileri elle yapılan uyum kontrolleriyle karşılaştırın."
+    },
+    "innerTube": {
+      "title": "Bisiklet iç lastiği ölçüleri ve supap hesaplayıcısı",
+      "description": "Presta, Schrader ve Dunlop supaplarını karşılaştırın, TPU, lateks veya bütil seçin ve derin jantlar için uygun supap uzunluğunu tahmin edin. ETRTO ölçüleri hakkında bilgi içerir.",
+      "imageAlt": "Presta, Schrader ve Dunlop supaplarını, iç lastik malzemelerini ve jant derinliği ile dışarıda kalan supap uzunluğunu gösteren çizimi içeren bisiklet iç lastiği rehberi.",
+      "openGraphLocale": "tr_TR"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Lastik ölçü işaretleri",
+      "description": "Jant uyumunu kontrol etmeden önce ETRTO, inç ve Fransız ölçü işaretlerini okumayı öğrenin."
+    },
+    "tireFrameClearance": {
+      "description": "Lastik ölçülerini kadro, maşa ve arka çatal kollarındaki boşlukla karşılaştırın."
+    },
+    "schwalbeCircumference": {
+      "description": "Schwalbe bisiklet lastiği ölçülerine göre çevre referans değerleri."
+    },
+    "tubeless": {
+      "description": "Tubeless uyumluluğu, hazırlığı ve adım adım montajı tek rehberde inceleyin."
+    },
+    "choose": {
+      "label": "Lastik ve jant genişliği hesaplayıcısı",
+      "description": "Uygun lastik genişliğini veya jant iç genişliğini hesaplayın ve yaygın uyum aralıklarını kontrol edin."
+    },
+    "pressure": {
+      "label": "Lastik basıncı",
+      "description": "Önerilen basınç aralıkları ve ayarlama ipuçları."
+    },
+    "pressureCalculator": {
+      "label": "Lastik basıncı hesaplayıcısı",
+      "description": "Basınç, yük, hız ve yatış açısının kuvveti ve tahmini temas alanını nasıl değiştirdiğini görün."
+    },
+    "innerTube": {
+      "label": "Bisiklet iç lastiği nasıl seçilir",
+      "description": "İç lastik ölçüleri, supap türleri ve seçim hakkında bilgiler."
+    },
+    "schwalbe": {
+      "label": "Schwalbe lastik seçici",
+      "description": "Kaynakları belirtilen Schwalbe lastik kataloğunda model ve ölçüye göre arama yapın."
+    }
+  }
+}

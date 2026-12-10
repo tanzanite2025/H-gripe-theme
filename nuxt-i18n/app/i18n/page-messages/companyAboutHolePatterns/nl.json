@@ -1,0 +1,169 @@
+{
+  "title": "Aangepaste carbon velgpatronen en boorhoeken",
+  "alignmentEyebrow": "Op maat boren in vier hoeken · Rechte uitlijning",
+  "intro": "Normaal gesproken modelleren we de naaftekening, velgafmetingen en spaakpatroon om de gatposities en -hoeken aan te passen die de spaakrichtingen volgen.",
+  "layoutLabels": {
+    "manufacturingWorkflow": "Productieproces",
+    "alignmentBenefits": "Laaduitlijning en duurzaamheid",
+    "customization": "Op maat boren"
+  },
+  "openVideo": "Speel de video over geautomatiseerd schuin velgboren",
+  "videoCaption": "Geautomatiseerd haaks boren · Bekijk het bewerkingsproces",
+  "lacingPhotoWall": {
+    "title": "Foto's van geboorde velg en spaakpatroon",
+    "paginationLabel": "Kies een veterfotogroep",
+    "showPage": "Toon fotogroep {page} van {total}"
+  },
+  "drillingGeometry": {
+    "axialCapability": {
+      "reference": "WL/WR",
+      "label": "Links/rechts offset gaten en axiale hoeken",
+      "description": "Wij ondersteunen links/rechts offset velggaten, waarbij elke axiale boorhoek wordt afgestemd op de gatpositie en de bijbehorende naafflens offset."
+    },
+    "longitudinalCapability": {
+      "reference": "PCD · Aantal gaten · Vetersluiting",
+      "label": "Lengtehoeken voor de spaakpatroon",
+      "description": "Stel de twee longitudinale boorhoeken in zodat deze overeenkomen met de flens-PCD, het aantal gaten en het veterpatroon."
+    },
+    "alignmentPrinciple": {
+      "title": "Ontworpen om geforceerde bochten te voorkomen",
+      "description": "Zorg ervoor dat twee axiale en twee longitudinale hoeken op elkaar aansluiten om de gedwongen buiging bij de uitgang van de nippel te verminderen en de spanningsoverdracht dichter bij de coaxiale uitlijning te brengen.",
+      "manufacturingLimit": "Het vermijden van geforceerde bochten is een ontwerpdoel en geen garantie voor een exacte coaxiale uitlijning in het voltooide wiel."
+    }
+  },
+  "staticDrillingIllustrations": {
+    "title": "Kies een veterpatroon om de boorrichtingen te zien",
+    "introduction": "Lees het aantal spaken en kruisingen op één flens en vergelijk vervolgens de lokale details om de boorrichtingen te begrijpen.",
+    "additionalSupportedPatterns": "Deze drie veel voorkomende veterpatronen zijn voorbeelden. We ondersteunen ook 2:1, G3 en andere lay-outs. Gebruik de knop “{simulatorButtonLabel}” om meer patronen te verkennen.",
+    "openSimulator": "Simulator voor topologie met open spaken",
+    "openInteractivePreview": "Bekijk de interactieve vetertopologie",
+    "previewDialogTitle": "Ontdek spaakveterpatronen",
+    "previewLoading": "Ondersteunde veterpatronen laden...",
+    "previewDialogDescription": "Kies een ondersteunde gatenindeling en kruispatroon om de bijbehorende spaakkaart te bekijken.",
+    "closePreviewDialog": "Voorbeeld van spaakpatroon sluiten",
+    "previewDiagramLimit": "De wielweergave toont alleen de vetertopologie. De weergegeven coördinaten zijn ter illustratie en geven geen boorhoeken of werkelijke naafafmetingen weer.",
+    "selectionLabel": "Kies een veterpatroon voor de statische boorillustraties",
+    "wheelViewLabel": "32-gaats wiel · 16 spaken op één flens",
+    "spokeDirectionLegend": "Lokale details · Continu: spaakrichting",
+    "drillingAxisLegend": "Lokale details · Gestippeld: overeenkomende gatenas",
+    "longitudinalViewTitle": "Lengtehoeken · Lokaal gatdetail",
+    "longitudinalViewDescription": "Groen en blauw tonen één zitting vanaf elke flens, waarbij de as van elk gat zijn spaak door de velgwand volgt.",
+    "axialViewTitle": "Links/rechts offset gaten · Axiale hoeken",
+    "axialViewDescription": "Wij ondersteunen links/rechts offset velggaten (L/R) met axiale hoeken die zijn afgestemd op de flenzen. WL / WR meten de afstand van elke flens tot het middenvlak van de naaf.",
+    "axialImageAlt": "Axiale projectie van links/rechts verschoven velggaten. L en R identificeren gaten aan weerszijden van de middellijn van de velg, waarbij elke gatas naar de naafflens wijst. WL en WR tonen de flensoffsets.",
+    "drawingLimit": "Deze illustraties tonen alleen richtingsrelaties. Werkelijke gathoeken vereisen tekening en maatvoering. De topologiesimulator geeft spaakpatroon weer; er worden geen bewerkingshoeken uitgevoerd.",
+    "examples": {
+      "radial": {
+        "label": "Radiaal spaakpatroon",
+        "crossingGuide": "De groene referentiespaak loopt radiaal naar de velg zonder een andere spaak op dezelfde flens te kruisen.",
+        "description": "In de voorste projectie lopen de spaken radiaal tussen flens en velg. De longitudinale gatassen volgen deze, terwijl de axiale uitlijning nog steeds afhankelijk is van beide flensposities.",
+        "wheelImageAlt": "Eén flensaanzicht van een radiaal geregen wiel met 32 gaten, waarbij alle 16 spaken op die flens zichtbaar zijn. De groene referentiespaak heeft geen kruisingen met dezelfde flens.",
+        "longitudinalImageAlt": "Afzonderlijke lokale details van twee radiaal geregen stoelen, met longitudinale gatassen die radiale spaken door de velgwand volgen."
+      },
+      "twoCross": {
+        "label": "2-cross spaakpatroon",
+        "crossingGuide": "Volg de groene referentiespaak van naaf tot velg: 1 en 2 markeren kruispunten met spaken op dezelfde flens.",
+        "description": "Tweekruis betekent dat elke spaak twee andere spaken kruist die aan dezelfde flens zijn bevestigd. De benadering van de velg kantelt weg van de lokale straal, dus de longitudinale gatas moet de spaak volgen.",
+        "wheelImageAlt": "Eén flensaanzicht van een tweekruiswiel met 32 gaten, waarbij alle 16 spaken op die flens zichtbaar zijn. De kruisingen 1 en 2 zijn gemarkeerd langs de groene referentiespaak van naaf tot velg.",
+        "longitudinalImageAlt": "Afzonderlijke lokale details van twee twee-kruisstoelen, waarbij elke gatas de helling van de spaak door de velgwand volgt."
+      },
+      "threeCross": {
+        "label": "3-cross spaakpatroon",
+        "crossingGuide": "Volg de groene referentiespaak van naaf tot velg: 1, 2 en 3 markeren kruispunten met spaken op dezelfde flens.",
+        "description": "Driekruis betekent dat elke spaak drie andere spaken kruist die aan dezelfde flens zijn bevestigd. De benadering van de velg verschilt van die met twee kruisspaken, dus de longitudinale boorhoeken moeten opnieuw op elkaar worden afgestemd.",
+        "wheelImageAlt": "Eén flensaanzicht van een 32-gaats driekruiswiel, met alle 16 spaken op die flens. De kruisingen 1, 2 en 3 zijn gemarkeerd langs de groene referentiespaak van naaf tot velg.",
+        "longitudinalImageAlt": "Afzonderlijke lokale details van twee driekruisstoelen, met longitudinale gatassen aangepast aan de spaakbenaderingsrichtingen."
+      }
+    }
+  },
+  "drawingSimulationAndManufacturingTolerances": {
+    "title": "Van tekeningssimulatie tot verspaning",
+    "steps": {
+      "hubDrawingGeometry": {
+        "title": "Simuleer de geometrie vanuit de naaftekening",
+        "description": "Normaal gesproken gebruiken we tekeningafmetingen voor WL / WR, linker/rechter flens PCD en spaakuitgangen, samen met velg-ERD, gatposities en spaakpatroon, om spaakrichtingen in de ruimte te modelleren."
+      },
+      "matchedDrillingAngles": {
+        "title": "Match vier boorhoeken",
+        "description": "Converteer de gemodelleerde spaakrichtingen naar gatposities en assen. Tekeningrevisie, gatenindeling en het bewerkingsplan worden direct bevestigd."
+      },
+      "manufacturingAndAssemblyTolerances": {
+        "title": "Houd rekening met productie- en montagetoleranties",
+        "description": "Tekeningafmetingen hebben toleranties, en de werkelijke naven, velggieten, boren en montage variëren ook. Nominale afmetingen in de simulatie kunnen niet worden beschouwd als identiek aan de uiteindelijke pasvorm."
+      }
+    },
+    "carbonRimInterior": {
+      "title": "Grenzen van het interieur van de gegoten carbon velg",
+      "description": "De interne spaaknippelzittingen van een gesloten carbonvelg worden tijdens het gieten gevormd. Interne CNC-bewerking over de volledige omtrek kan deze stoelen niet bewerken. Lokale variaties in het oppervlak kunnen van invloed zijn op de manier waarop elke spaaknippel contact maakt met de zitting. Op maat gemaakt boren kan nauw aansluiten bij de naaftekening, maar kan geen variaties in de velgvorm of afwijkingen in de wielmontage verwijderen."
+    }
+  },
+  "angleAlignmentBenefits": {
+    "title": "Verminder vermoeidheidsrisico's op drie belastingkritische punten",
+    "misalignmentExplanation": "Bij een fietswiel verbinden de spaken de naaf met de velg. Een spaaknippel is de schroefdraadfitting op de velg. Het spaakpatroon is de opstelling van de spaken rond de naaf. Wanneer vaste boorhoeken niet overeenkomen met het daadwerkelijke naaf- en spaakpatroon, kan spanning de spaaknippel doen kantelen en de spaak buigen bij de schroefdraadovergang. Dit kan bijdragen aan scheuren van de spaaknippelzitting en spaakmoeheid.",
+    "items": {
+      "spokeEndFatigue": {
+        "mechanism": "Minder gedwongen buiging en extra buigmoment",
+        "title": "Lager risico op falen van de spaakdraadwortel",
+        "description": "Verminder de extra buigspanning bij de spaakdraadovergang, waardoor het risico op lokale vermoeidheid en breuk bij herhaalde belasting wordt verminderd."
+      },
+      "nippleSideLoading": {
+        "mechanism": "Betere zit- en spanningsoverdracht",
+        "title": "Minder belasting en schade aan de nippelzijde",
+        "description": "Laat de nippel de belastingsrichting van de spaak vrijer volgen, waardoor kanteling, eenzijdige belasting en lokale vervorming worden verminderd."
+      },
+      "rimHoleLocalDamage": {
+        "mechanism": "Minder belasting aan de zijkant en minder stressconcentratie",
+        "title": "Risico op barsten van de nippelzitting van de lagere koolstofvelg",
+        "description": "Verminder de zijdelingse nippeldruk tegen de gatwand en de zittingrand, waardoor lokale spanningsconcentraties en vermoeidheidsschade worden beperkt."
+      }
+    },
+    "assemblyContext": "Hoekafstemming werkt samen met geschikte nippels, sluitringen waar gespecificeerd door het ontwerp, en de juiste wielbouwspanning."
+  },
+  "sections": {
+    "support": {
+      "title": "Aantal gaten en aanpassingsmogelijkheden",
+      "items": {
+        "customCounts": {
+          "label": "Aangepaste gatentellingen",
+          "description": "Verkrijgbaar in configuraties met 16, 20, 24, 28, 32 en 36 gaten."
+        },
+        "holeLayout": {
+          "label": "Gatindelingen en links/rechts-offsets",
+          "description": "Links/rechts offset gaten, standaard en speciale arrangementen worden ondersteund. Gatafwijkingen en axiale hoeken worden bevestigd op basis van de tekeningen en het wielontwerp."
+        },
+        "oemOdm": {
+          "label": "OEM/ODM",
+          "description": "Aangepaste compatibiliteit met naaf- en veterontwerpen."
+        }
+      }
+    },
+    "customization": {
+      "title": "Details die nodig zijn voor op maat boren",
+      "intro": "Bereid deze gegevens voor, zodat wij het boorplan direct kunnen bevestigen:",
+      "items": {
+        "hubDrawingAndRevision": "Naaftekening en revisie, inclusief WL/WR, flens-PCD's en spaakuitgangen",
+        "rimDimensionsAndHoleCount": "Velgmodel, ERD, aantal gaten en vereisten voor de offset van de links/rechts gaten",
+        "lacingAndNippleAssembly": "Beoogde spaakpatroon, spaaknippels en ringopstelling"
+      }
+    },
+    "commitment": {
+      "title": "Geautomatiseerde bewerking en consistentie",
+      "body": "Onze zelfontwikkelde geautomatiseerde machines controleren de consistentie in de plaatsing van de gaten en de asrichting, waardoor herhaalbare productie van aangepaste boorpatronen mogelijk is."
+    }
+  },
+  "closeVideo": "Sluit video",
+  "seo": {
+    "title": "Aangepaste carbon velgboren: naaftekeningen en veterhoeken",
+    "description": "Op maat gemaakte carbon velgboring, afgestemd op naaftekeningen en spaakpatroon. Ondersteunt links/rechts offsetgaten, tweekruis-, driekruis-, 2:1- en G3-indelingen, met echte wielfoto's.",
+    "imageAlt": "Geautomatiseerde apparatuur die onder een bepaalde hoek een spaakgat in een carbon velg boort",
+    "breadcrumbHome": "Thuis",
+    "videoName": "Geautomatiseerd schuin spaakgat boren voor carbonvelgen",
+    "videoDescription": "Fabrieksbeelden van geautomatiseerde apparatuur die een spaakgat in een carbonvelg in een bepaalde richting boort. Gatposities en -hoeken worden bevestigd aan de hand van naaftekeningen, velgafmetingen en spaakspaken."
+  },
+  "consultation": {
+    "title": "Bevestig het boren voor uw naaf en spaakpatroon",
+    "description": "Bereid uw naaftekening, velgmodel, aantal gaten en beoogde spaakpatroon voor. Neem contact met ons op om de bijpassende geometrie en bewerkingsvereisten te bekijken.",
+    "provideDrawings": "Raadpleeg uw tekeningen",
+    "contactSupport": "Neem contact op met ondersteuning"
+  }
+}

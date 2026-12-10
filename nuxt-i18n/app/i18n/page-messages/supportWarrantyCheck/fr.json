@@ -1,0 +1,45 @@
+{
+  "title": "Vérifier la garantie",
+  "subtitle": "Vérifiez l’état de la garantie de votre produit",
+  "loginRequired": "Veuillez vous connecter pour vérifier la garantie de votre produit.",
+  "loginButton": "Se connecter",
+  "inputLabel": "Saisissez votre numéro de commande :",
+  "inputPlaceholder": "Exemple : TZ202608230001",
+  "checkButton": "Vérifier",
+  "helpText": "Après l’expédition, utilisez votre numéro de commande pour consulter les articles expédiés et la durée de garantie restante.",
+  "months": "mois",
+  "days": "jours",
+  "result": {
+    "valid": "Garantie valide",
+    "expired": "Garantie expirée",
+    "notFound": "Expédition introuvable"
+  },
+  "fields": {
+    "orderNumber": "Numéro de commande",
+    "productType": "Type de produit",
+    "productName": "Nom du produit",
+    "shipDate": "Date d’expédition",
+    "warrantyPeriod": "Durée de la garantie",
+    "warrantyUntil": "Garantie valable jusqu’au",
+    "remaining": "Temps restant",
+    "expiredAgo": "Expirée depuis {days} jours"
+  },
+  "records": {
+    "title": "Historique des interventions",
+    "noRecords": "Aucune intervention"
+  },
+  "actions": {
+    "checkAnother": "Vérifier une autre commande",
+    "contactSupport": "Contacter le service client"
+  },
+  "errors": {
+    "notFoundMessage": "Aucun envoi n’a été trouvé pour le numéro de commande : {code}",
+    "checkTips": {
+      "0": "Vérifiez que le numéro de commande est identique à celui indiqué sur votre commande.",
+      "1": "Contactez le service client si l’envoi de votre commande reste introuvable."
+    },
+    "errorContact": "Si vous pensez qu’il s’agit d’une erreur, veuillez nous contacter."
+  },
+  "cardDesc": "Saisissez votre numéro de commande pour consulter les articles expédiés, la durée de garantie et l’historique des interventions.",
+  "checkNow": "Vérifier maintenant"
+}

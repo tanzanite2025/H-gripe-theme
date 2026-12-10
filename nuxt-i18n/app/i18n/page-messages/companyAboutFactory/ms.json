@@ -1,0 +1,129 @@
+{
+  "title": "Kilang",
+  "intro": {
+    "history": {
+      "title": "Sejarah & Kepakaran",
+      "description": "Bermula pada 2013 di Xiamen, China. Kami pakar dalam pembuatan rim dan roda basikal gentian karbon, berjaya menginovasi dan mengindustrikan bekalan rim gentian karbon ringan kepada industri basikal."
+    },
+    "scale": {
+      "title": "Skala & Kapasiti",
+      "description": "Lebih daripada 20 jurutera berpengalaman dalam R&D dan 250+ pekerja berkesan. Kapasiti bulanan 25,000 rim. Ujian dan pemeriksaan kualiti 100% membantu memastikan semua rim memenuhi piawaian UCI/ISO."
+    },
+    "innovation": {
+      "title": "Inovasi & Teknologi",
+      "description": "Pelbagai teknologi yang dipatenkan menyokong pengeluaran. Kami terutamanya menggunakan gentian karbon Toray, termasuk T700 dicampur dengan T800/T1000, untuk mengimbangi berat, kekakuan dan ketahanan."
+    },
+    "leader": {
+      "title": "Ketua Industri",
+      "description": "Kami adalah pembekal OEM/ODM yang dipercayai dalam industri rim gentian karbon, dengan hubungan kukuh dengan jenama basikal di seluruh dunia."
+    }
+  },
+  "process": {
+    "title": "Proses Pengilangan",
+    "description": "Daripada bahan mentah kepada pembungkusan akhir: ketepatan pada setiap langkah.",
+    "stepLabel": "Langkah"
+  },
+  "steps": {
+    "step01": {
+      "title": "Sediakan dan kawal resin epoksi",
+      "description": "Kami membeli bahan mentah daripada pembekal yang boleh dipercayai dan menghasilkan resin epoksi yang optimum untuk rim karbon.",
+      "alt": "Bengkel penyediaan resin epoksi"
+    },
+    "step02": {
+      "title": "Menghasilkan prapreg karbon",
+      "description": "Pelbagai jenis gentian karbon dari Toray Jepun tepu dengan resin epoksi melalui mesin tenunan untuk menghasilkan prapreg karbon.",
+      "alt": "Bengkel pengeluaran karbon prepreg"
+    },
+    "step03": {
+      "title": "Simpan prepregs pada suhu yang stabil",
+      "description": "Prapreg karbon disimpan pada -5°C, suhu yang stabil yang mengekalkan resin dalam keadaan optimum.",
+      "alt": "Bilik simpanan karbon prepreg"
+    },
+    "step04": {
+      "title": "Potong kepingan karbon mengikut sudut yang tepat",
+      "description": "Helaian dipotong kepada 0, +/-45, +/-30, dan +/-90 darjah, kemudian dipotong mesin dengan tepat.",
+      "alt": "Bengkel pemotongan kepingan karbon"
+    },
+    "step05": {
+      "title": "Sediakan laminasi untuk bahagian rim",
+      "description": "Laminasi menyediakan bahagian rim yang berbeza dengan kepingan karbon supaya produk boleh disusun dengan lebih mudah sambil mengimbangi berat, ketahanan dan ketegaran.",
+      "alt": "Bengkel penyediaan laminasi rim karbon"
+    },
+    "step06": {
+      "title": "Premold dan letak tangan",
+      "description": "Juruteknik meletakkan lapisan fabrik dari luar ke dalam dengan tangan, melicinkan setiap tindanan untuk mengelakkan kedutan, keretakan dan buih udara sebelum menutup acuan awal.",
+      "alt": "Bengkel praacuan rim karbon dan letak tangan"
+    },
+    "step07": {
+      "title": "Sembuhkan rim di bawah haba dan tekanan",
+      "description": "Acuan lengkap berpindah ke mesin pengacuan di mana haba dan tekanan dikawal dan dipantau dengan tepat dalam ketuhar pengawetan.",
+      "alt": "Bengkel pengacuan rim karbon"
+    },
+    "step08": {
+      "title": "Periksa setiap rim secara visual",
+      "description": "Semua rim diperiksa untuk penampilan dan kecacatan yang jelas sebelum beralih ke proses seterusnya.",
+      "alt": "Pemeriksaan penampilan rim karbon"
+    },
+    "step09": {
+      "title": "Gerudi jejari dan lubang injap",
+      "description": "Rim digerudi pada mesin CNC gred penerbangan dengan bit khusus komposit untuk memastikan sudut yang betul dan lubang yang bersih.",
+      "alt": "Bengkel pemesinan CNC untuk rim karbon"
+    },
+    "step10": {
+      "title": "Kawal berat rim dengan tepat",
+      "description": "Piawaian berat dikawal ketat, dengan ukuran tepat hingga 1 gram.",
+      "alt": "Pengesanan berat rim karbon"
+    },
+    "step11": {
+      "title": "Sediakan permukaan dengan mengampelas",
+      "description": "Selepas pemeriksaan, rim bergerak ke bengkel pengamplasan untuk menyediakan permukaan untuk proses seterusnya.",
+      "alt": "Bengkel pengamplasan rim karbon"
+    },
+    "step12": {
+      "title": "Perhalusi permukaan kritikal",
+      "description": "Selepas mengempelas, rim bergerak ke pengisaran untuk menapis permukaan utama dan memastikan konsistensi.",
+      "alt": "Bengkel pengisaran rim karbon"
+    },
+    "step13": {
+      "title": "Mengendalikan butiran halus",
+      "description": "Bengkel khusus memfokuskan pada butiran rim supaya keputusan kemasan yang kecil tidak menjejaskan kualiti.",
+      "alt": "Bengkel rawatan perincian rim karbon"
+    },
+    "step14": {
+      "title": "Lakukan ujian tambahan",
+      "description": "Lubang saliran, lubang jejari, dan penampilan diperiksa semula sebelum penghantaran.",
+      "alt": "Bengkel ujian rim karbon tambahan"
+    },
+    "step15": {
+      "title": "Sapukan kemasan jika perlu",
+      "description": "Rim ultralight tidak bercat, manakala rim tradisional menerima kemasan berkilat, matte atau tersuai di bengkel lukisan.",
+      "alt": "Bengkel mengecat rim karbon"
+    },
+    "step16": {
+      "title": "Sapukan pelekat gelongsor air",
+      "description": "Rim yang memerlukan pelekat gelongsor air diproses di sini untuk penjenamaan dan grafik.",
+      "alt": "Bengkel pelekat gelongsor air rim karbon"
+    },
+    "step17": {
+      "title": "Logo dan tanda ukiran laser",
+      "description": "Rim yang memerlukan logo ukiran laser diproses di sini untuk kemasan yang tahan lama dan tepat.",
+      "alt": "Bengkel ukiran laser rim karbon"
+    },
+    "step18": {
+      "title": "Pemeriksaan akhir dan pembungkusan",
+      "description": "Semua rim diperiksa semula, dilindungi dengan beg buih, dan dibungkus dengan teliti ke dalam karton.",
+      "alt": "Bengkel pemeriksaan rim karbon dan pembungkusan"
+    },
+    "step19": {
+      "title": "Simpan rim di gudang yang teratur",
+      "description": "Klasifikasi yang jelas dan operasi gudang yang patuh membantu mengekalkan ketepatan model dan pesanan.",
+      "alt": "Gudang rim karbon"
+    }
+  },
+  "seo": {
+    "title": "Kilang Rim Basikal Karbon & Proses Pengilangan",
+    "description": "Terokai pembuatan rim dan roda basikal karbon kami, daripada resin dan prepreg melalui susun atur, pengacuan, pemesinan CNC, kemasan, pemeriksaan dan pembungkusan.",
+    "imageAlt": "Bengkel pemesinan CNC di kilang rim basikal karbon",
+    "breadcrumbHome": "Rumah"
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "title": "OEM & ODM",
+  "hero": {
+    "title": "Penyelesaian OEM & ODM Global",
+    "description": "Pembuatan OEM dan pembangunan ODM untuk jenama basikal, dengan sokongan bagi reka bentuk rim dan set roda, pembangunan acuan, sampel, ujian dan perancangan pengeluaran."
+  },
+  "navigation": {
+    "ariaLabel": "Navigasi halaman OEM dan ODM",
+    "allPartnershipOptions": "Semua pilihan perkongsian"
+  },
+  "services": {
+    "oem": {
+      "title": "Pembuatan OEM",
+      "description": "Jenama anda, pembuatan kami. Dengan memanfaatkan barisan pengeluaran kami yang automatik sepenuhnya, kami memastikan setiap rim memenuhi piawaian ISO/UCI dengan kualiti yang konsisten dalam pengeluaran besar-besaran.",
+      "features": {
+        "consistency": "Konsisten dalam pengeluaran besar-besaran",
+        "capacity": "Kapasiti pengeluaran boleh skala",
+        "confidentiality": "Kerahsiaan yang ketat"
+      }
+    },
+    "odm": {
+      "title": "Pembangunan ODM",
+      "description": "Daripada konsep kepada realiti, kami menyediakan sokongan pembangunan berdasarkan keperluan projek, termasuk pemodelan 3D, reka bentuk acuan, perancangan susun atur dan analisis aerodinamik.",
+      "features": {
+        "modeling": "Pemodelan 3D & Reka Bentuk Acuan",
+        "layup": "Pelan susunan lapisan karbon tersuai",
+        "aerodynamics": "Analisis Aerodinamik"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Mengapa Rakan Kongsi Dengan Kami",
+    "drilling": {
+      "title": "Penggerudian Automatik",
+      "description": "Jentera proprietari yang menyokong kiraan lubang tersuai dan sudut untuk sebarang geometri hab."
+    },
+    "molds": {
+      "title": "Acuan Eksklusif",
+      "description": "Penyesuaian acuan peribadi untuk estetika unik, penjenamaan dan prestasi aerodinamik."
+    },
+    "quality": {
+      "title": "QC yang ketat",
+      "description": "100% pemeriksaan penuh pada setiap rim. Piawaian yang melebihi keperluan ISO 4210."
+    },
+    "layupAndMolding": {
+      "title": "Susun & Pengacuan Karbon",
+      "description": "Sediakan susunan lapisan karbon untuk bahagian rim yang berbeza, kemudian acukan rim dengan haba dan tekanan."
+    },
+    "inHouseEquipment": {
+      "title": "Pembangunan Peralatan Dalaman",
+      "description": "Kebanyakan peralatan pengeluaran dibangunkan secara dalaman untuk proses pembuatan kilang."
+    },
+    "dedicatedResin": {
+      "title": "Pembangunan Resin Khusus",
+      "description": "Pembangunan resin untuk keperluan pembuatan rim karbon."
+    }
+  },
+  "process": {
+    "title": "Proses Kerjasama",
+    "steps": {
+      "consultation": "Perundingan",
+      "engineering": "Kejuruteraan",
+      "prototyping": "Prototaip",
+      "testing": "Menguji",
+      "production": "Pengeluaran"
+    },
+    "stepDescriptions": {
+      "consultation": "Selaraskan pada matlamat produk, pasaran sasaran dan julat pesanan yang dijangkakan.",
+      "engineering": "Semak lukisan, rujukan produk dan keperluan teknikal untuk bersetuju dengan skop projek.",
+      "prototyping": "Bina sampel yang mewakili daripada reka bentuk dan spesifikasi pembuatan yang dipersetujui.",
+      "testing": "Semak sampel dan keputusan ujian, kemudian rekod sebarang pelarasan reka bentuk yang diperlukan.",
+      "production": "Sahkan spesifikasi akhir, skop pesanan dan pelan pengeluaran sebelum pembuatan kelompok."
+    }
+  },
+  "projectPreparation": {
+    "title": "Bersedia untuk perbincangan pertama anda",
+    "description": "Butiran ini membantu kami memahami projek dan mengenal pasti laluan OEM atau ODM yang betul.",
+    "items": {
+      "product": {
+        "title": "Produk dan konfigurasi",
+        "description": "Jenis produk, profil rim, konfigurasi set roda atau keperluan hab."
+      },
+      "designReferences": {
+        "title": "Rujukan reka bentuk",
+        "description": "Lukisan sedia ada, logo dan rujukan kemasan, sampel atau contoh produk."
+      },
+      "orderScope": {
+        "title": "Skop pembangunan dan pesanan",
+        "description": "Sama ada anda memerlukan sokongan reka bentuk, sampel atau pengeluaran, serta anggaran kuantiti."
+      },
+      "marketRequirements": {
+        "title": "Keperluan pasaran",
+        "description": "Pasaran sasaran dan sebarang piawaian produk atau keperluan ujian yang berkenaan."
+      }
+    }
+  },
+  "cta": {
+    "title": "Bersedia untuk Membina Jenama Anda?",
+    "description": "Kongsi keperluan projek anda dengan pasukan kami dan bincangkan langkah seterusnya untuk pembuatan OEM atau pembangunan ODM.",
+    "button": "Bincangkan projek OEM / ODM"
+  },
+  "feedbackTitle": "Kongsi maklum balas anda tentang Perkhidmatan OEM/ODM kami"
+}

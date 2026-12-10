@@ -1,0 +1,45 @@
+{
+  "title": "Garantie controleren",
+  "subtitle": "Controleer de garantiestatus van je product",
+  "loginRequired": "Log in om de garantie van je product te controleren.",
+  "loginButton": "Inloggen",
+  "inputLabel": "Voer je bestelnummer in:",
+  "inputPlaceholder": "Bijvoorbeeld: TZ202608230001",
+  "checkButton": "Controleren",
+  "helpText": "Gebruik na verzending je bestelnummer om de verzonden artikelen en de resterende garantieperiode te bekijken.",
+  "months": "maanden",
+  "days": "dagen",
+  "result": {
+    "valid": "Garantie geldig",
+    "expired": "Garantie verlopen",
+    "notFound": "Zending niet gevonden"
+  },
+  "fields": {
+    "orderNumber": "Bestelnummer",
+    "productType": "Producttype",
+    "productName": "Productnaam",
+    "shipDate": "Verzenddatum",
+    "warrantyPeriod": "Garantieperiode",
+    "warrantyUntil": "Garantie geldig tot",
+    "remaining": "Resterende tijd",
+    "expiredAgo": "{days} dagen geleden verlopen"
+  },
+  "records": {
+    "title": "Servicegeschiedenis",
+    "noRecords": "Geen servicegegevens"
+  },
+  "actions": {
+    "checkAnother": "Andere bestelling controleren",
+    "contactSupport": "Contact opnemen met de klantenservice"
+  },
+  "errors": {
+    "notFoundMessage": "We konden geen verzendgegevens vinden voor bestelnummer: {code}",
+    "checkTips": {
+      "0": "Controleer of je het bestelnummer precies hebt overgenomen zoals het op je bestelling staat.",
+      "1": "Neem contact op met de klantenservice als de verzonden bestelling nog steeds niet wordt gevonden."
+    },
+    "errorContact": "Neem contact met ons op als je denkt dat dit een fout is."
+  },
+  "cardDesc": "Voer je bestelnummer in om verzonden artikelen, de garantieperiode en de servicegeschiedenis te bekijken.",
+  "checkNow": "Nu controleren"
+}

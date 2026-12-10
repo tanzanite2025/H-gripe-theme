@@ -1,0 +1,21 @@
+{
+  "title": "Garantia",
+  "tabs": {
+    "damagedLost": {
+      "label": "Artigos danificados ou perdidos",
+      "description": "O que fazer quando um artigo chega danificado ou em falta."
+    },
+    "warranty": {
+      "label": "Garantia",
+      "description": "Cobertura, duração e procedimentos básicos de reclamação."
+    },
+    "accidentalDamage": {
+      "label": "Danos acidentais",
+      "description": "Assistência em caso de danos acidentais durante a utilização ou o manuseamento."
+    },
+    "submitWarranty": {
+      "label": "Apresentar pedido de garantia",
+      "description": "Envie os documentos e inicie um pedido de garantia."
+    }
+  }
+}

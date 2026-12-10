@@ -1,0 +1,22 @@
+{
+  "title": "Verzendinformatie",
+  "intro": "Op deze pagina vindt u een overzicht van onze verzending, met informatie over de voorbereidingstijd, bezorgopties en wat u kunt verwachten bij een internationale bestelling.",
+  "sections": {
+    "overview": {
+      "title": "Overzicht",
+      "body": "Hier verzamelen we de belangrijkste verzendinformatie voor wielsets en onderdelen. Later voegen we voorbeelden per regio, gebruikelijke levertijden en links naar uitgebreidere handleidingen toe."
+    },
+    "processing": {
+      "title": "Verwerking en voorbereiding van bestellingen",
+      "body": "De verwerkingstijd kan verschillen naargelang de wielset op voorraad is of op bestelling wordt opgebouwd. We zullen uitleggen hoelang het doorgaans duurt voordat een bestelling aan de vervoerder wordt overgedragen en hoe wielbouw op maat daarop van invloed is."
+    },
+    "international": {
+      "title": "Internationale verzending en douane",
+      "body": "Bij internationale bezorging kunnen inklaring en lokale invoerrechten invloed hebben op de levertijd. Hier komen later de gebruikelijke bestemmingen, voorbeelden van de afhandeling van invoerrechten en informatie over eventuele documenten bij de zending."
+    },
+    "comingSoon": {
+      "title": "Meer informatie volgt",
+      "body": "Heeft u nu al specifieke informatie over een verzending nodig? Neem dan contact op met onze klantenservice en vermeld uw land en de producten waarin u geïnteresseerd bent. Dan kunnen we u de actuele informatie geven terwijl we deze pagina aanvullen."
+    }
+  }
+}

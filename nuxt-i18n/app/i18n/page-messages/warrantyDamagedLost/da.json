@@ -1,0 +1,42 @@
+{
+  "title": "Beskadigede eller bortkomne varer",
+  "alert": "Undersøg pakken grundigt, inden du kvitterer for leveringen.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Normal modtagelse",
+      "items": {
+        "0": "Hvis pakken er intakt, kan du kvittere for den.",
+        "1": "Hvis du opdager en skade, skal du notere den på følgesedlen eller afvise pakken. Varen bliver sendt tilbage til os.",
+        "2": "Hvis du skal oprette en sag hos transportøren, får du et sagsnummer. Giv nummeret til vores supportteam, så vi kan følge forsendelsen. Når vi har modtaget den returnerede vare, sørger vi for at sende en ny inden for"
+      },
+      "reshipmentWindow": "10 hverdage",
+      "reshipmentSuffix": "."
+    },
+    "damagedAccepted": {
+      "title": "Beskadiget vare modtaget",
+      "items": {
+        "0": "Hvis varen er beskadiget ved levering, men du modtager den uden at anmelde skaden, kan transportøren ikke holdes ansvarlig.",
+        "1": "I så fald skal du selv købe en erstatningsvare."
+      }
+    },
+    "transit": {
+      "title": "Skader under transport",
+      "items": {
+        "packaging": "Hvis pakken ser intakt ud, men varen er blevet alvorligt beskadiget under transporten, skal du gemme fragtbrevet, emballagen og de tilhørende materialer.",
+        "contactPrefix": "Kontakt os inden for",
+        "contactWindow": "7 dage efter modtagelsen",
+        "contactEmailPrefix": " via e-mail ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Forsendelse bortkommet",
+      "items": {
+        "contactPrefix": "Kontakt os straks",
+        "contactEmailPrefix": " via e-mail ",
+        "contactSuffix": ", hvis varen bortkommer under transporten.",
+        "insured": "Alle forsendelser er forsikrede, og vi hjælper dig med skadesanmeldelsen."
+      }
+    }
+  }
+}

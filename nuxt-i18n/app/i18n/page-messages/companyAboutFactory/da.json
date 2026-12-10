@@ -1,0 +1,129 @@
+{
+  "title": "Fabrik",
+  "intro": {
+    "history": {
+      "title": "Historie og ekspertise",
+      "description": "Begyndte i 2013 i Xiamen, Kina. Vi er specialiseret i fremstilling af kulfiber cykelfælge og hjul, med succes med at innovere og industrialisere leveringen af ​​letvægts kulfiberfælge til cykelindustrien."
+    },
+    "scale": {
+      "title": "Skala & Kapacitet",
+      "description": "Mere end 20 erfarne ingeniører inden for forskning og udvikling (R&D) og mere end 250 medarbejdere. Den månedlige kapacitet er 25,000 fælge. 100% af fælgene kvalitetstestes og inspiceres for at sikre, at de opfylder UCI/ISO-standarderne."
+    },
+    "innovation": {
+      "title": "Innovation og teknologi",
+      "description": "Flere patenterede teknologier understøtter produktionen. Vi bruger hovedsageligt Toray kulfiber, inklusive T700 blandet med T800/T1000, for at balancere vægt, stivhed og holdbarhed."
+    },
+    "leader": {
+      "title": "Brancheleder",
+      "description": "Vi er en pålidelig OEM/ODM-leverandør i kulfiberfælgindustrien med stærke relationer til cykelmærker verden over."
+    }
+  },
+  "process": {
+    "title": "Fremstillingsproces",
+    "description": "Fra råmateriale til endelig pakning: præcision ved hvert trin.",
+    "stepLabel": "Trin"
+  },
+  "steps": {
+    "step01": {
+      "title": "Forbered og kontroller epoxyharpiks",
+      "description": "Vi køber råvarer fra pålidelige leverandører og producerer den optimale epoxyharpiks til carbonfælge.",
+      "alt": "Workshop for forberedelse af epoxyharpiks"
+    },
+    "step02": {
+      "title": "Fremstil carbon prepregs",
+      "description": "Forskellige slags kulfibre fra Toray Japan er mættet med epoxyharpiks gennem vævemaskiner til fremstilling af kulstofprepregs.",
+      "alt": "Carbon prepreg produktionsværksted"
+    },
+    "step03": {
+      "title": "Opbevar prepregs ved stabil temperatur",
+      "description": "Carbon prepregs holdes ved -5°C, en stabil temperatur, der bevarer harpiksen i optimal tilstand.",
+      "alt": "Carbon prepreg opbevaringsrum"
+    },
+    "step04": {
+      "title": "Skær carbonplader til præcise vinkler",
+      "description": "Ark skæres til 0, +/-45, +/-30 og +/-90 grader og skæres derefter præcist i stykker.",
+      "alt": "Værksted til skæring af kulplader"
+    },
+    "step05": {
+      "title": "Forbered lamineringer til fælgsektioner",
+      "description": "Laminering forbereder forskellige fælgsektioner med carbonplader, så produktet kan arrangeres lettere, mens vægt, holdbarhed og stivhed balanceres.",
+      "alt": "Værksted for forberedelse af laminering af carbonfælg"
+    },
+    "step06": {
+      "title": "Premold og håndoplægning",
+      "description": "Teknikere håndlægger stoflag fra ydre til indre og udglatter hver overlapning for at undgå rynker, brud og luftbobler, før de lukker forformen.",
+      "alt": "Carbon fælg premold og hånd layup workshop"
+    },
+    "step07": {
+      "title": "Hærd fælge under varme og tryk",
+      "description": "Komplette forme flyttes til støbemaskiner, hvor varme og tryk styres nøjagtigt og overvåges i hærdeovne.",
+      "alt": "Carbon fælgstøbeværksted"
+    },
+    "step08": {
+      "title": "Inspicer hver fælg visuelt",
+      "description": "Alle fælge inspiceres for udseende og åbenlyse defekter, inden man går videre til næste proces.",
+      "alt": "Eftersyn af carbonfælge"
+    },
+    "step09": {
+      "title": "Bor eger og ventilhuller",
+      "description": "Fælge bores på CNC-maskiner i luftfartskvalitet med kompositspecifikke bits for at sikre korrekte vinkler og rene huller.",
+      "alt": "CNC-bearbejdningsværksted for carbonfælge"
+    },
+    "step10": {
+      "title": "Styr fælgvægten præcist",
+      "description": "Vægtstandarder er strengt kontrolleret, med mål nøjagtige til 1 gram.",
+      "alt": "Carbon fælg vægt detektion"
+    },
+    "step11": {
+      "title": "Forbered overflader ved slibning",
+      "description": "Efter inspektion flyttes fælge til slibeværkstedet for at forberede overflader til de næste processer.",
+      "alt": "værksted til slibning af kulfælge"
+    },
+    "step12": {
+      "title": "Forfin kritiske overflader",
+      "description": "Efter slibning går fælgene til slibning for at forfine nøgleoverflader og sikre ensartethed.",
+      "alt": "Carbon fælg slibeværksted"
+    },
+    "step13": {
+      "title": "Håndter fine detaljer",
+      "description": "Et dedikeret værksted fokuserer på fælgdetaljer, så små efterbehandlingsbeslutninger ikke går på kompromis med kvaliteten.",
+      "alt": "Carbon fælg detalje behandling værksted"
+    },
+    "step14": {
+      "title": "Udfør yderligere test",
+      "description": "Drænhuller, egerhuller og udseende kontrolleres igen før forsendelse.",
+      "alt": "Yderligere carbon fælg test værksted"
+    },
+    "step15": {
+      "title": "Påfør finish, hvor det er nødvendigt",
+      "description": "Ultralette fælge er malingsfri, mens traditionelle fælge får blank, mat eller brugerdefineret finish på malerværkstedet.",
+      "alt": "Carbon fælg malerværksted"
+    },
+    "step16": {
+      "title": "Påfør vandrutsjemærkater",
+      "description": "Fælge, der kræver vandrutsjemærker, behandles her til branding og grafik.",
+      "alt": "Carbon fælg vandrutsjebane mærkatværksted"
+    },
+    "step17": {
+      "title": "Laser carve logoer og mærker",
+      "description": "Fælge, der kræver laserudskårne logoer, behandles her for en holdbar, præcis finish.",
+      "alt": "Carbon fælg lasergravering workshop"
+    },
+    "step18": {
+      "title": "Sluteftersyn og pakning",
+      "description": "Alle fælge inspiceres igen, beskyttes med skumposer og pakkes omhyggeligt i kartoner.",
+      "alt": "Kulfælge inspektion og pakkeværksted"
+    },
+    "step19": {
+      "title": "Opbevar fælge i et organiseret lager",
+      "description": "Klar klassificering og kompatible lagerdrift hjælper med at opretholde model- og ordrenøjagtighed.",
+      "alt": "Carbon fælg lager"
+    }
+  },
+  "seo": {
+    "title": "Carbon cykelfælgfabrik og fremstillingsproces",
+    "description": "Udforsk vores carbon cykelfælge og hjulproduktion, fra harpiks og prepreg gennem oplægning, støbning, CNC-bearbejdning, efterbehandling, inspektion og pakning.",
+    "imageAlt": "CNC-bearbejdningsværksted i carbon cykelfælgfabrikken",
+    "breadcrumbHome": "Hjem"
+  }
+}

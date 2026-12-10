@@ -39,6 +39,15 @@
       "description": "State-of-the-art facility for carbon fiber layup, precision molding, and rigorous testing."
     }
   },
+  "locationMap": {
+    "title": "Our Location",
+    "getDirections": "Get directions",
+    "openGoogle": "Open Google Maps",
+    "openApple": "Open Apple Maps",
+    "loadMap": "Load interactive map",
+    "previewAlt": "Map preview",
+    "iframeTitle": "Google map"
+  },
   "bank": {
     "title": "Wire Transfer Details (B2B/Wholesale)",
     "description": "For wholesale partners and OEM/ODM clients.",

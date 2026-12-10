@@ -13,6 +13,7 @@
     "loadingAnswers": "Yanıtlar yükleniyor",
     "illustrationAlt": "FAQ görseli",
     "selectQuestion": "Select a question to view the answer.",
+    "viewSourcePage": "Kaynak sayfayı görüntüle",
     "pagesAriaLabel": "FAQ pages",
     "pagesLabel": "FAQ pages",
     "loadFailed": "Yanıtlar yüklenemedi. Lütfen tekrar deneyin.",

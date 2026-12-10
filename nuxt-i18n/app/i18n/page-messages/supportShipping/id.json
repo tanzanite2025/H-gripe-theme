@@ -1,0 +1,22 @@
+{
+  "title": "Panduan pengiriman",
+  "intro": "Halaman ini menjelaskan pengiriman kami secara umum, termasuk waktu penyiapan pesanan, pilihan pengiriman, dan hal-hal yang perlu diketahui saat memesan dari luar negeri.",
+  "sections": {
+    "overview": {
+      "title": "Gambaran umum",
+      "body": "Di sini kami akan menghimpun panduan utama untuk pengiriman set roda dan komponen. Kami akan menambahkan contoh untuk berbagai wilayah, perkiraan waktu pengiriman yang umum, dan tautan ke panduan yang lebih terperinci."
+    },
+    "processing": {
+      "title": "Pemrosesan dan penyiapan pesanan",
+      "body": "Waktu pemrosesan bisa berbeda, tergantung apakah set roda tersedia dalam stok atau perlu dirakit sesuai pesanan. Kami akan menjelaskan waktu yang biasanya diperlukan untuk menyiapkan pesanan sebelum diserahkan kepada kurir dan bagaimana layanan perakitan roda khusus memengaruhi waktu tersebut."
+    },
+    "international": {
+      "title": "Pengiriman internasional dan bea cukai",
+      "body": "Untuk pengiriman internasional, proses bea cukai dan bea masuk setempat dapat memengaruhi waktu tiba. Bagian ini nantinya akan memuat tujuan pengiriman yang umum, contoh penanganan bea masuk, dan informasi tentang dokumen yang kami sertakan jika diperlukan."
+    },
+    "comingSoon": {
+      "title": "Informasi tambahan segera hadir",
+      "body": "Jika Anda membutuhkan informasi pengiriman tertentu sekarang, hubungi tim layanan pelanggan kami dengan menyebutkan negara Anda dan produk yang diminati. Kami akan memberikan informasi terbaru selagi halaman ini dilengkapi."
+    }
+  }
+}

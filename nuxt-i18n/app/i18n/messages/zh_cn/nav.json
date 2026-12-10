@@ -2,5 +2,14 @@
   "home": "首页",
   "shop": "商店",
   "about": "关于我们",
-  "contact": "联系我们"
+  "contact": "联系我们",
+  "guideTabs": {
+    "tireFrameClearance": "轮胎与车架间隙",
+    "schwalbeCircumference": "Schwalbe 外胎周长",
+    "tubeless": "无内胎轮胎与安装",
+    "overview": "购买概览",
+    "safetyInstructions": "安全说明",
+    "sampleAssembly": "轮组组装与定制服务",
+    "appearanceLogo": "外观与标识"
+  }
 }

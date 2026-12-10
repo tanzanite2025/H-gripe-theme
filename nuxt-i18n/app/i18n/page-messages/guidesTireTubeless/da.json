@@ -1,0 +1,57 @@
+{
+  "title": "Oversigt over slangeløse dæk",
+  "images": {
+    "constructionAlt": "Sammenligning af slangeløse dæk, dæk med slange og tubular-dæk til racercykler",
+    "constructionCaption": "Konstruktionsforskelle: slange kontra slangeløst kontra tubular",
+    "performanceAlt": "Diagram over fordele og ulemper ved slangeløse dæk, dæk med slange og tubular-dæk",
+    "performanceCaption": "Ydelsesmatrix: rullemodstand, beskyttelse og komfort"
+  },
+  "definitions": {
+    "title": "Systemdefinitioner",
+    "innerTube": {
+      "title": "Slangesystem",
+      "description": "Den klassiske løsning: et dæk kombineret med en slange. Den oppustelige slange ligger inde i det ydre dæk.",
+      "label": "Bred kompatibilitet"
+    },
+    "tubeless": {
+      "title": "Slangeløst system",
+      "description": "Der bruges ingen slange. Dækket, den særlige fælg og ventilen danner et lufttæt kammer, der minder om et bildæk.",
+      "label": "Ydelsesstandard"
+    },
+    "button": "Kontrollér specifikationerne"
+  },
+  "suitability": {
+    "title": "Er slangeløst det rigtige for mig?",
+    "innerTube": "Hvis du cykler til daglig eller mest på afslappede ture, er slanger tilstrækkelige og kræver kun lidt vedligeholdelse.",
+    "tubeless": "Hvis du cykler i ujævnt terræn, ønsker lavere rullemodstand eller har brug for bedre punkteringsbeskyttelse, kan slangeløst være et bedre valg.",
+    "noteTitle": "Bemærk",
+    "note": "Hvis du tidligere har brugt en aluminiumsfælg med traditionel slange og dæk og nu vil skifte til slangeløst, skal du først kontrollere fælgens tværsnit ovenfor. Fælge, der er beregnet til slangeløs brug, kan understøtte både slangeopsætning og slangeløse dæk. Hvis din fælg svarer til det første eksempel, som kun er beregnet til almindelig brug med slange, er den ikke kompatibel med slangeløse dæk og skal udskiftes."
+  },
+  "advantages": {
+    "title": "Vigtigste fordele",
+    "selfSealing": {
+      "title": "Selvforsegling",
+      "description": "Tætningsvæske kan automatisk lukke små punkteringer. Du undgår også snakebites i slangen."
+    },
+    "lowerPressure": {
+      "title": "Lavere tryk",
+      "description": "Dæktrykket til et slangeløst system skal fastlægges ud fra dokumentationen for den konkrete dæk-, fælg- og hjulmodel. Denne side angiver ingen universel øvre grænse for hookless-systemer. Følg alle relevante dokumenter og vælg den laveste grænse."
+    },
+    "rollingResistance": {
+      "title": "Rullemodstand",
+      "description": "Mindre friktion mellem slange og dæk kan forbedre rullehastigheden."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Monteringsvejledning",
+      "description": "Visuel trinvis vejledning",
+      "button": "Se monteringstrinnene"
+    },
+    "pressure": {
+      "title": "Trykkontrol",
+      "description": "Kontrollér krav til dæk, fælg og belastning samt grænserne i kildedokumenterne",
+      "button": "Kontrollér trykket"
+    }
+  }
+}

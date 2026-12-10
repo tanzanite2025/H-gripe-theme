@@ -431,10 +431,10 @@ func productCategorySitemapPath(id uint, locale string, byID map[uint]productdom
 		}
 		visited[currentID] = struct{}{}
 		category, ok := byID[currentID]
-		if !ok || !category.IsEnabled || strings.TrimSpace(category.Slug) == "" {
+		if !ok || !category.IsEnabled || category.PublicStorefrontRouteSegment() == "" {
 			return ""
 		}
-		segments = append(segments, category.Slug)
+		segments = append(segments, category.PublicStorefrontRouteSegment())
 		if category.ParentID == nil || *category.ParentID == 0 {
 			break
 		}

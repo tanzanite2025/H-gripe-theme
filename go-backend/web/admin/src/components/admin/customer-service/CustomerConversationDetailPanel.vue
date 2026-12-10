@@ -1,73 +1,76 @@
 <template>
-  <Card class="h-full min-h-0 overflow-hidden py-0">
+  <Card class="customer-service-conversation-detail h-full min-h-0 min-w-0 gap-0 overflow-hidden py-0">
     <template v-if="selectedConversation">
-      <CardHeader class="shrink-0 border-b bg-muted/30 px-4 py-3">
-        <div class="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
-          <div class="min-w-0">
-            <div class="flex min-w-0 items-center gap-2">
-              <CardTitle class="truncate">{{ selectedConversation.customer_name || '匿名客户' }}</CardTitle>
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-sm"
-                class="shrink-0"
-                aria-label="查看客户上下文"
-                @click="emit('open-context')"
-              >
-                <Info class="size-3.5" />
-              </Button>
+      <div class="min-h-0 max-h-[55cqh] overflow-y-auto">
+        <CardHeader class="shrink-0 border-b bg-muted/30 px-3 pt-2 [.border-b]:pb-2 lg:px-4 lg:pt-3 lg:[.border-b]:pb-4">
+          <div class="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-3">
+            <div class="min-w-0">
+              <div class="flex min-w-0 items-center gap-2">
+                <CardTitle class="truncate">{{ selectedConversation.customer_name || '匿名客户' }}</CardTitle>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon-sm"
+                  class="shrink-0"
+                  aria-label="查看客户上下文"
+                  @click="emit('open-context')"
+                >
+                  <Info class="size-3.5" />
+                </Button>
+              </div>
+              <CardDescription class="hidden break-all lg:block">
+                {{ selectedConversation.conversation_id || selectedConversation.ticket_number || selectedConversation.id }}
+              </CardDescription>
             </div>
-            <CardDescription class="break-all">
-              {{ selectedConversation.conversation_id || selectedConversation.ticket_number || selectedConversation.id }}
-            </CardDescription>
-          </div>
 
-          <div v-if="canEdit" class="flex min-w-0 flex-col gap-1 lg:items-end">
-            <div class="flex min-w-0 flex-wrap items-center justify-end gap-2">
-              <span class="shrink-0 text-[14px] text-muted-foreground">当前接待客服：</span>
-              <strong class="min-w-0 truncate text-[14px] font-black text-foreground">
-                {{ assigneeName(selectedConversation.assigned_to, assignableAgents, authStore.user) }}
-              </strong>
-              <Select v-model="transferModel" :disabled="!hasAssignableAgents">
-                <SelectTrigger class="h-8 w-40">
-                  <SelectValue :placeholder="hasAssignableAgents ? '选择客服' : '暂无可转接客服'" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem v-for="agent in assignableAgents" :key="agent.user_id || agent.id" :value="String(agent.user_id || agent.id)">
-                    {{ agentDisplayName(agent) }}
-                  </SelectItem>
-                </SelectContent>
-              </Select>
-              <Button
-                variant="outline"
-                size="sm"
-                class="rounded-full"
-                :disabled="transferring || !transferModel || !hasAssignableAgents"
-                @click="emit('transfer')"
-              >
-                <ArrowRightLeft v-if="!transferring" class="size-3.5" />
-                <LoaderCircle v-else class="size-3.5 animate-spin" />
-                转接
-              </Button>
+            <div
+              class="grid min-w-0 items-center gap-x-2 gap-y-1 lg:flex lg:flex-wrap lg:justify-end lg:gap-y-2"
+              :class="{ 'grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto]': canEdit }"
+            >
+              <div class="flex min-w-0 flex-col lg:flex-row lg:items-center lg:gap-2">
+                <span class="shrink-0 text-xs text-muted-foreground lg:text-[14px]">接待客服</span>
+                <strong class="truncate text-[14px] font-black text-foreground">
+                  {{ assigneeName(selectedConversation.assigned_to, assignableAgents, authStore.user) }}
+                </strong>
+              </div>
+              <template v-if="canEdit">
+                <Select v-model="transferModel" :disabled="!hasAssignableAgents">
+                  <SelectTrigger size="sm" class="min-w-0 lg:w-40 [&>svg]:shrink-0" aria-label="选择转接客服">
+                    <SelectValue class="min-w-0 truncate" :placeholder="hasAssignableAgents ? '选择客服' : '暂无可转接客服'" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem v-for="agent in assignableAgents" :key="agent.user_id || agent.id" :value="String(agent.user_id || agent.id)">
+                      {{ agentDisplayName(agent) }}
+                    </SelectItem>
+                  </SelectContent>
+                </Select>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  class="rounded-full"
+                  :disabled="transferring || !transferModel || !hasAssignableAgents"
+                  @click="emit('transfer')"
+                >
+                  <ArrowRightLeft v-if="!transferring" class="size-3.5" />
+                  <LoaderCircle v-else class="size-3.5 animate-spin" />
+                  转接
+                </Button>
+              </template>
             </div>
           </div>
-          <div v-else class="text-[14px] text-muted-foreground lg:text-right">
-            当前接待客服：
-            <strong class="text-foreground">{{ assigneeName(selectedConversation.assigned_to, assignableAgents, authStore.user) }}</strong>
-          </div>
+        </CardHeader>
+
+        <div v-if="messagesError || messageReadReceiptError" role="alert" class="border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+          <p class="font-semibold">{{ messagesError ? '暂时无法确认最新消息' : '消息已读状态尚未确认' }}</p>
+          <p class="mt-1">{{ messagesError || messageReadReceiptError }}</p>
+          <Button variant="outline" size="sm" class="mt-2" :disabled="messagesLoading" @click="emit('refresh-messages')">重新读取消息</Button>
         </div>
-      </CardHeader>
-
-      <div v-if="messagesError || messageReadReceiptError" role="alert" class="shrink-0 border-b border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-950">
-        <p class="font-semibold">{{ messagesError ? '暂时无法确认最新消息' : '消息已读状态尚未确认' }}</p>
-        <p class="mt-1">{{ messagesError || messageReadReceiptError }}</p>
-        <Button variant="outline" size="sm" class="mt-2" :disabled="messagesLoading" @click="emit('refresh-messages')">重新读取消息</Button>
       </div>
 
-      <CardContent class="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-0 p-0">
+      <CardContent class="flex min-h-0 min-w-0 flex-1 flex-col p-0">
         <div
           ref="messageContainerRef"
-          class="relative min-h-0 overflow-y-auto px-4 py-4"
+          class="relative min-h-0 flex-1 overflow-y-auto px-4 py-4"
           @scroll="handleMessageScroll"
         >
           <div v-if="messagesLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-card/75">
@@ -352,122 +355,90 @@
           </div>
         </div>
 
-        <form v-if="canEdit" class="border-t p-4" @submit.prevent="emit('send-reply')">
-          <Textarea
-            v-model="replyModel"
-            class="min-h-24 resize-none"
-            placeholder="输入回复内容，发送后客户侧可在原会话中看到"
-            @input="emit('typing-input')"
-            @paste="handleReplyPaste"
-            @keydown="handleReplyKeydown"
-          />
-          <div class="mt-3 flex flex-wrap items-center gap-2">
-            <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="rounded-full"
-                :disabled="replying || attachmentUploading"
-                @click="imagePickerOpen = true"
-                title="从媒体库选择图片"
-              >
-                <ImagePlus class="size-3.5" />
-                媒体库图片
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="rounded-full"
-                :disabled="replying || attachmentUploading"
-                @click="openLocalImagePicker"
-                title="从本地选择图片并直接发送；移动设备可直接拍照"
-              >
-                <ImagePlus v-if="!attachmentUploading" class="size-3.5" />
-                <LoaderCircle v-else class="size-3.5 animate-spin" />
-                本地图片
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="rounded-full"
-                :disabled="replying || attachmentUploading"
-                @click="videoPickerOpen = true"
-                title="从媒体库选择视频"
-              >
-                <Video class="size-3.5" />
-                媒体库视频
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="rounded-full"
-                :disabled="replying || attachmentUploading"
-                @click="openLocalVideoPicker"
-                title="从本地选择视频；移动设备可直接拍摄"
-              >
-                <LoaderCircle v-if="attachmentUploading" class="size-3.5 animate-spin" />
-                <Video v-else class="size-3.5" />
-                本地视频
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="rounded-full"
-                :disabled="replying || attachmentUploading || !customerOrders.length"
-                :title="customerOrders.length ? '从最近订单中选择' : '当前会话暂无可发送订单'"
-                @click="orderPickerOpen = true"
-              >
-                <ShoppingCart class="size-3.5" />
-                订单
-              </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                class="rounded-full"
-                :disabled="replying"
-                @click="productPickerOpen = true"
-              >
-                <Link2 class="size-3.5" />
-                产品链接
-              </Button>
-            </div>
-            <Button type="submit" class="ml-auto rounded-full" :disabled="replying || !replyModel.trim()">
-              <LoaderCircle v-if="replying" class="size-4 animate-spin" />
-              <Send v-else class="size-4" />
-              发送回复
-            </Button>
-          </div>
-        </form>
-
-        <MediaAssetPickerDialog
-          v-model:open="imagePickerOpen"
-          media-type="image"
-          @select="handleImageSelect"
-        />
-        <MediaAssetPickerDialog
-          v-model:open="videoPickerOpen"
-          media-type="video"
-          @select="handleVideoSelect"
-        />
-        <GalleryProductPickerDialog
-          v-model:open="productPickerOpen"
-          @select="handleProductSelect"
-        />
-        <CustomerServiceOrderPickerDialog
-          v-model:open="orderPickerOpen"
-          :orders="customerOrders"
-          @select="handleOrderSelect"
-        />
-
-        <input ref="imageFileInput" class="hidden" type="file" accept="image/*" capture="environment" @change="handleLocalImageUpload" />
-        <input ref="videoFileInput" class="hidden" type="file" accept="video/*" capture="environment" @change="handleLocalVideoUpload" />
       </CardContent>
+
+      <form v-if="canEdit" class="customer-service-reply-form grid max-h-full min-w-0 shrink-0 grid-rows-[minmax(0,1fr)_auto] gap-2 border-t p-2 sm:p-3" @submit.prevent="emit('send-reply')">
+        <Textarea
+          v-model="replyModel"
+          class="customer-service-reply-input resize-none overflow-y-auto"
+          aria-label="回复内容"
+          placeholder="输入回复内容…"
+          @input="emit('typing-input')"
+          @paste="handleReplyPaste"
+          @keydown="handleReplyKeydown"
+        />
+        <div class="flex min-w-0 items-center justify-between gap-2">
+          <DropdownMenu :modal="false">
+            <DropdownMenuTrigger as-child>
+              <Button type="button" variant="outline" class="customer-service-reply-action h-11 gap-2" :disabled="replying" :aria-busy="attachmentUploading" aria-label="附件与链接" title="附件与链接">
+                <LoaderCircle v-if="attachmentUploading" class="size-4 animate-spin" />
+                <Paperclip v-else class="size-4" />
+                <span class="customer-service-reply-action-label">附件与链接</span>
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              side="top"
+              :side-offset="8"
+              class="w-48 *:data-[slot=dropdown-menu-item]:min-h-11 *:data-[slot=dropdown-menu-item]:gap-2 *:data-[slot=dropdown-menu-item]:px-3"
+            >
+              <DropdownMenuItem :disabled="attachmentUploading" @select="imagePickerOpen = true">
+                <ImagePlus class="size-4" />
+                媒体库图片
+              </DropdownMenuItem>
+              <DropdownMenuItem :disabled="attachmentUploading" @select="openLocalImagePicker">
+                <ImagePlus class="size-4" />
+                本地图片
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem :disabled="attachmentUploading" @select="videoPickerOpen = true">
+                <Video class="size-4" />
+                媒体库视频
+              </DropdownMenuItem>
+              <DropdownMenuItem :disabled="attachmentUploading" @select="openLocalVideoPicker">
+                <Video class="size-4" />
+                本地视频
+              </DropdownMenuItem>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem :disabled="attachmentUploading || !customerOrders.length" @select="orderPickerOpen = true">
+                <ShoppingCart class="size-4" />
+                订单
+              </DropdownMenuItem>
+              <DropdownMenuItem @select="productPickerOpen = true">
+                <Link2 class="size-4" />
+                产品链接
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
+          <Button type="submit" class="customer-service-reply-action h-11 gap-2 px-4" :disabled="replying || !replyModel.trim()" :aria-busy="replying" aria-label="发送回复" title="发送回复">
+            <LoaderCircle v-if="replying" class="size-4 animate-spin" />
+            <Send v-else class="size-4" />
+            <span class="customer-service-reply-action-label">发送回复</span>
+          </Button>
+        </div>
+      </form>
+
+      <MediaAssetPickerDialog
+        v-model:open="imagePickerOpen"
+        media-type="image"
+        @select="handleImageSelect"
+      />
+      <MediaAssetPickerDialog
+        v-model:open="videoPickerOpen"
+        media-type="video"
+        @select="handleVideoSelect"
+      />
+      <GalleryProductPickerDialog
+        v-model:open="productPickerOpen"
+        @select="handleProductSelect"
+      />
+      <CustomerServiceOrderPickerDialog
+        v-model:open="orderPickerOpen"
+        :orders="customerOrders"
+        @select="handleOrderSelect"
+      />
+
+      <input ref="imageFileInput" class="hidden" type="file" accept="image/*" capture="environment" @change="handleLocalImageUpload" />
+      <input ref="videoFileInput" class="hidden" type="file" accept="video/*" capture="environment" @change="handleLocalVideoUpload" />
     </template>
 
     <div v-else class="flex h-full min-h-0 flex-col items-center justify-center p-8 text-center text-muted-foreground">
@@ -482,6 +453,7 @@
   <Teleport to="body">
     <div
       v-if="lightboxOpen"
+      data-admin-chat-image-preview-overlay
       class="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 sm:p-8"
       role="dialog"
       aria-modal="true"
@@ -489,8 +461,8 @@
       @click.self="closeImageLightbox"
       @wheel.prevent="handleLightboxWheel"
     >
-      <div class="flex max-h-full w-full max-w-7xl flex-col items-center gap-4">
-        <div class="flex w-full items-center justify-between gap-3 text-white">
+      <div data-admin-chat-image-preview-surface class="flex max-h-full w-full max-w-7xl flex-col items-center gap-4">
+        <div class="flex w-full shrink-0 items-center justify-between gap-3 text-white">
           <span class="text-sm font-bold tabular-nums">{{ lightboxIndex + 1 }} / {{ lightboxImages.length }}</span>
           <div class="flex items-center gap-2">
             <Button type="button" variant="ghost" size="icon" class="text-white hover:bg-white/15 hover:text-white" aria-label="缩小图片" title="缩小图片" @click="zoomOut">
@@ -571,6 +543,7 @@ import {
   LoaderCircle,
   MessageCircleOff,
   Package,
+  Paperclip,
 	Send,
 	ShoppingCart,
 	RotateCw,
@@ -585,8 +558,10 @@ import MediaAssetPickerDialog from '@/components/admin/media/MediaAssetPickerDia
 import CustomerServiceOrderPickerDialog from '@/components/admin/customer-service/CustomerServiceOrderPickerDialog.vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { useBodyScrollLock } from 'reka-ui'
 import { useConversationAttachmentUploadWithinCurrentAuthorizedConversation } from '@/composables/customerService/useConversationAttachmentUploadWithinCurrentAuthorizedConversation'
 import { useAuthStore } from '@/stores/auth'
 import { assetTitle } from '@/lib/mediaPresentation'
@@ -677,6 +652,7 @@ const imageFileInput = ref<HTMLInputElement | null>(null)
 const videoFileInput = ref<HTMLInputElement | null>(null)
 const { attachmentUploading, uploadAttachmentForCurrentConversation } = useConversationAttachmentUploadWithinCurrentAuthorizedConversation(() => props.selectedConversation?.id)
 const lightboxOpen = ref(false)
+const lightboxBodyScrollLock = useBodyScrollLock(false)
 const lightboxImages = ref<string[]>([])
 const lightboxIndex = ref(0)
 const lightboxZoom = ref(100)
@@ -822,21 +798,20 @@ const handleLightboxKeydown = (event: KeyboardEvent): void => {
 }
 
 watch(lightboxOpen, (open) => {
+  lightboxBodyScrollLock.value = open
   if (typeof document === 'undefined') return
   if (open) {
     document.addEventListener('keydown', handleLightboxKeydown)
-    document.body.style.overflow = 'hidden'
   } else {
     document.removeEventListener('keydown', handleLightboxKeydown)
-    document.body.style.overflow = ''
     resetLightbox()
   }
 })
 
 onBeforeUnmount(() => {
+  lightboxBodyScrollLock.value = false
   if (typeof document === 'undefined') return
   document.removeEventListener('keydown', handleLightboxKeydown)
-  document.body.style.overflow = ''
 })
 
 const toPositiveNumber = (value: unknown): number | null => {
@@ -1017,4 +992,45 @@ const handleLocalVideoUpload = async (event: Event): Promise<void> => {
   await sendUploadedAttachment(file, 'video')
 }
 </script>
+
+<style scoped>
+.customer-service-conversation-detail {
+  container-name: customer-service-conversation;
+  container-type: size;
+}
+
+.customer-service-reply-input {
+  min-height: clamp(2.75rem, 11cqh, 4rem);
+  max-height: clamp(2.75rem, 38cqh, 12rem);
+}
+
+@media (width >= 64rem) {
+  .customer-service-reply-input {
+    min-height: clamp(2.75rem, 19cqh, 6rem);
+  }
+}
+
+@container customer-service-conversation (max-height: 12rem) {
+  .customer-service-reply-form {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    align-items: end;
+    padding-block: 0.375rem;
+  }
+
+  .customer-service-reply-input {
+    height: 2.75rem;
+    min-height: 0;
+  }
+
+  .customer-service-reply-action {
+    inline-size: 2.75rem;
+    padding-inline: 0;
+  }
+
+  .customer-service-reply-action-label {
+    display: none;
+  }
+}
+</style>
 

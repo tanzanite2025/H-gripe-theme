@@ -1,0 +1,20 @@
+{
+  "title": "Guide till omkretsen på Schwalbe-däck",
+  "intro": "Referensvärden för omkretsen hos Schwalbe-cykeldäck, sorterade efter tum- och ETRTO-storlek. Omkretsen efter montering varierar med fälgbredd, däcktryck och cyklistens belastning. Mät det pumpade hjulet för att ställa in cykeldatorn exakt.",
+  "circumference": {
+    "title": "Referensvärden för Schwalbe-däckens omkrets",
+    "intro": "För att ställa in en cykeldator exakt behöver man ofta känna till däckets exakta omkrets. Hjulets omkrets varierar med fälgens innerbredd, punkteringsskydd, lufttryck och belastning. Värdena nedan är ungefärliga och ersätter inte mätning av det monterade däcket.",
+    "test": "För en exakt inställning rekommenderar vi ett enkelt rulltest med cyklisten sittande på cykeln: Rikta framhjulets ventil nedåt mot klockan sex och markera platsen på marken. Rulla cykeln så rakt fram som möjligt tills ventilen åter är vid klockan sex. Mät avståndet mellan markeringarna.",
+    "caption": "Ungefärlig omkrets för cykeldäck i millimeter efter tum- och ETRTO-storlek",
+    "headers": {
+      "wheelSize": "Hjulstorlek",
+      "etrto": "ETRTO-storlek",
+      "circumference": "Ungefärlig hjulomkrets"
+    },
+    "visualTitle": "Visuellt referensdiagram"
+  },
+  "images": {
+    "circumferenceAlt": "Diagram över ungefärlig omkrets för Schwalbe-cykeldäck efter tum- och ETRTO-storlek",
+    "circumferenceCaption": "Referensdiagram över ungefärliga däckomkretsar"
+  }
+}

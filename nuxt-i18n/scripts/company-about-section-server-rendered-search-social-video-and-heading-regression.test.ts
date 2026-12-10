@@ -8,8 +8,8 @@ import { carbonRimDrillingAndLacingPhotoWallImages } from '../app/data/company/c
 import localeManifest from '../app/i18n/locales.manifest.ts'
 
 // Run against a running storefront; the default is the repository's development port.
-const companyAboutStorefrontOrigin = process.env.COMPANY_ABOUT_SSR_ORIGIN || 'http://127.0.0.1:10240'
-const companyAboutBackendOrigin = process.env.COMPANY_ABOUT_FAQ_BACKEND_ORIGIN || 'http://127.0.0.1:10241'
+const companyAboutStorefrontOrigin = process.env.COMPANY_ABOUT_SSR_ORIGIN || 'http://127.0.0.1:20240'
+const companyAboutBackendOrigin = process.env.COMPANY_ABOUT_FAQ_BACKEND_ORIGIN || 'http://127.0.0.1:20241'
 type CompanyAboutRenderedNode = DefaultTreeAdapterMap['node']
 type CompanyAboutRenderedElement = DefaultTreeAdapterMap['element']
 

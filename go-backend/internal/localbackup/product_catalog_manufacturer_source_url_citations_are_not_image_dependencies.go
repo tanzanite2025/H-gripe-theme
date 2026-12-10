@@ -8,9 +8,10 @@ func removeManufacturerProductSourceCitationsFromMediaDiscovery(table string, fi
 	if table != "products" {
 		return
 	}
-	spokeSpecification, ok := fields["spoke_specification"].(map[string]any)
-	if !ok {
-		return
+	for _, field := range []string{"spoke_specification", "spoke_nipple_specification"} {
+		specification, ok := fields[field].(map[string]any)
+		if ok {
+			delete(specification, "source_urls")
+		}
 	}
-	delete(spokeSpecification, "source_urls")
 }

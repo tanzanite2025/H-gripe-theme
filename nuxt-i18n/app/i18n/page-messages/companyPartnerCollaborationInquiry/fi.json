@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM/ODM-merkkivalmistus"
+    },
+    "dealerBuilder": {
+      "title": "Tukku myymälöille ja kiekonrakentajille"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Kilpajoukkueet ja brändilähettiläät"
+    },
+    "inquiryForm": {
+      "eyebrow": "Globaalit kumppanuudet",
+      "title": "Kerro meille projektistasi",
+      "description": "Jaa yhteystietosi ja kumppanuustarpeesi. Lisäämme kyselysi asiakaspalvelun chattiin ja ilmoitamme asiasta tukitiimille sähköpostitse.",
+      "partnershipType": "Yhteistyökanava",
+      "businessType": "Olen a",
+      "organization": "Yritys tai organisaatio",
+      "name": "Yhteyshenkilön nimi",
+      "email": "Sähköpostiosoite",
+      "whatsapp": "WhatsApp-numero (valinnainen)",
+      "wechat": "WeChat-tunnus tai puhelin (valinnainen)",
+      "message": "Hankkeen tiedot ja vaatimukset",
+      "deliveryNote": "Kyselysi tallennetaan asiakaspalvelukeskusteluun ja lähetetään sähköpostitse aktiiviselle tukitiimille.",
+      "cancel": "Peruuta",
+      "submit": "Lähetä tiedustelu",
+      "sending": "Lähetetään...",
+      "submitFailed": "Emme voineet lähettää kyselyäsi. Tarkista yhteys ja yritä uudelleen.",
+      "emailDeliveryFailed": "Kyselysi on tallennettu asiakaspalvelun chatiin, mutta tuen sähköposti-ilmoitusta ei voitu lähettää. Avaa chat jatkaaksesi tukitiimin kanssa.",
+      "openChat": "Avaa asiakaspalvelun chat",
+      "businessTypes": {
+        "brand": "Polkupyörän merkki",
+        "bikeShop": "Pyöräkauppa tai jälleenmyyjä",
+        "wheelBuilder": "Itsenäinen pyöränrakentaja",
+        "team": "Joukkue tai pyöräilyseura",
+        "rider": "Yksittäinen ratsastaja",
+        "other": "muu"
+      }
+    }
+  }
+}

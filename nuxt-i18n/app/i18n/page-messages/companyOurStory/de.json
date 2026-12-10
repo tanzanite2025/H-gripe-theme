@@ -1,0 +1,45 @@
+{
+  "title": "Unsere Geschichte",
+  "eyebrow": "Unsere Geschichte",
+  "intro": "Aus der Überzeugung, Prozesse vollständig zu kontrollieren und intern zu fertigen, entstand unsere Geschichte. Sie wird davon geprägt, wie wir leistungsstarke Fahrradkomponenten entwickeln, fertigen und betreuen.",
+  "hero": {
+    "imageAlt": "Unsere Ingenieure und Fahrer besprechen die Produktentwicklung",
+    "caption": "Ingenieure und Fahrer gestalten den nächsten Abschnitt unseres Weges."
+  },
+  "timeline": {
+    "ariaLabel": "Meilensteine unserer Geschichte",
+    "phaseLabel": "Phase",
+    "milestones": {
+      "belief": {
+        "title": "Unsere Überzeugung",
+        "body": "Unsere Geschichte begann mit einer klaren Überzeugung: Leistungsstarke Carbonkomponenten brauchen mehr als gute Materialien. Entscheidend ist die vollständige Kontrolle."
+      },
+      "problem": {
+        "title": "Das erkannte Problem",
+        "body": "Als Ingenieure und Fahrer sahen wir zu viele Produkte aus voneinander getrennten Prozessen, in denen Entwicklung, Fertigung und Qualitätskontrolle unabhängig voneinander abliefen. Das führte zu schwankender Qualität, verzögerter Kommunikation und vermeidbaren Risiken."
+      },
+      "firstFocus": {
+        "title": "Unser erster Schwerpunkt",
+        "body": "Wir begannen mit Carbonfelgen, einer der technisch anspruchsvollsten Komponenten im Radsport. Von der Layup-Struktur über die Harzkontrolle bis zur Schlagfestigkeit richteten wir jede Entscheidung auf Leistung und Sicherheit aus."
+      },
+      "completeSystems": {
+        "title": "Komplette Systeme",
+        "body": "Mit dem Ausbau unserer Fähigkeiten kamen komplette Laufradsätze und Carbonlenker hinzu. Dabei ging es uns nicht um eine größere Produktpalette, sondern darum, dass jede Komponente als Teil eines abgestimmten Systems funktioniert."
+      },
+      "builtInHouse": {
+        "title": "Im eigenen Haus gefertigt",
+        "body": "Heute vertrauen Partner weltweit auf unsere OEM- und ODM-Lösungen. Von Entwicklung und Konstruktion bis zu Fertigung und Prüfung entsteht alles im eigenen Haus. So bieten wir gleichbleibende Qualität, verlässliche Lieferzeiten und Produkte, die den Erwartungen globaler Märkte entsprechen."
+      },
+      "partnerships": {
+        "title": "Langfristige Partnerschaften",
+        "body": "Langfristige Partnerschaften beruhen auf Transparenz, stabiler Qualität und Verantwortung. Dieser Grundsatz leitet unsere Zusammenarbeit mit Marken, Vertriebspartnern und Fahrern weltweit. Ob wir ein neues Produkt entwickeln oder ein bestehendes Design weiterentwickeln, wir arbeiten als Erweiterung der Teams unserer Partner."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Die Arbeit hinter unserer Geschichte entdecken",
+    "body": "Entdecken Sie das Werk, die Fertigungsabläufe und die Qualitätssysteme, auf denen unsere Produkte basieren.",
+    "button": "Fabrik"
+  },
+  "feedbackTitle": "Geben Sie uns Feedback zu unserer Geschichte"
+}

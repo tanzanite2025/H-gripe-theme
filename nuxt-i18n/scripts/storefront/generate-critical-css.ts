@@ -13,6 +13,7 @@ import { gzipSync } from 'node:zlib'
 import { parse } from 'parse5'
 import postcss, { type Container } from 'postcss'
 import { resolvePreviewPort } from './preview-port.js'
+import { filterCriticalCssFontFacesByDocumentPreload } from '../../server/utils/filterCriticalCssFontFacesByDocumentPreload.ts'
 
 interface ParsedHtmlNode {
   tagName?: string
@@ -148,7 +149,6 @@ const buyerGuideCriticalCssTarget: CriticalCssTarget = {
     'guide-category-child-route-navigation-cards',
     'dock-bar',
     'cookie-banner',
-    'storefront-chat-entry-handle',
     'page-faq-slot',
   ]),
   includeEveryRenderedStylesheet: true,
@@ -732,11 +732,15 @@ const generateCriticalCssForTarget = async (target: CriticalCssTarget): Promise<
   const sourceCss = stylesheetAssets
     .map(asset => readFileSync(asset.path, 'utf8'))
     .join('\n')
+    // Vite resolves these against /_nuxt/ in the external stylesheet.
+    // Inline styles resolve against the page URL, which can be nested.
+    .replace(/(url\(\s*['"]?)\.\.\/fonts\//gi, '$1/fonts/')
   const inventory = collectCriticalInventory(html, target)
   const extracted = target.usePostcssRuleExtraction
     ? extractCriticalCssWithPostcss(sourceCss, inventory)
     : extractCriticalCss(sourceCss, inventory)
-  const criticalCssGzipBytes = gzipSync(extracted.css).byteLength
+  const filteredCriticalCss = filterCriticalCssFontFacesByDocumentPreload(extracted.css, html)
+  const inlineCriticalCssGzipBytes = gzipSync(filteredCriticalCss.css).byteLength
 
   if (!extracted.css.trim()) {
     fail(`Critical CSS extraction produced an empty stylesheet for ${target.path}`)
@@ -744,9 +748,13 @@ const generateCriticalCssForTarget = async (target: CriticalCssTarget): Promise<
 
   assertRequiredCriticalSelectors(extracted.css, target.requiredGlobalCriticalClasses)
 
-  if (criticalCssGzipBytes > target.maximumGzipBytes) {
+  if (filteredCriticalCss.preloadedFontAssetPaths.length === 0 || filteredCriticalCss.missingPreloadFontAssetPaths.length > 0) {
+    fail(`Font preloads for ${target.path} do not match the generated critical CSS: ${filteredCriticalCss.missingPreloadFontAssetPaths.join(', ') || 'no local font preloads'}`)
+  }
+
+  if (inlineCriticalCssGzipBytes > target.maximumGzipBytes) {
     fail(
-      `Critical CSS for ${target.path} is ${(criticalCssGzipBytes / 1024).toFixed(2)} KiB gzip; `
+      `Critical CSS for ${target.path} is ${(inlineCriticalCssGzipBytes / 1024).toFixed(2)} KiB gzip; `
       + `budget is ${(target.maximumGzipBytes / 1024).toFixed(0)} KiB gzip`,
     )
   }
@@ -761,7 +769,8 @@ const generateCriticalCssForTarget = async (target: CriticalCssTarget): Promise<
     targetPath: target.path,
     generatedAt: new Date().toISOString(),
     bytes: Buffer.byteLength(extracted.css, 'utf8'),
-    gzipBytes: criticalCssGzipBytes,
+    gzipBytes: gzipSync(extracted.css).byteLength,
+    inlineGzipBytesForTarget: inlineCriticalCssGzipBytes,
     inventory: {
       classes: inventory.classes.size,
       ids: inventory.ids.size,
@@ -772,8 +781,7 @@ const generateCriticalCssForTarget = async (target: CriticalCssTarget): Promise<
 
   console.log(
     `[critical-css-generate] OK: ${target.path} -> ${target.cssFilename} `
-    + `${(criticalCssGzipBytes / 1024).toFixed(2)} KiB gzip `
-    + `(${Buffer.byteLength(extracted.css, 'utf8')} bytes)`,
+    + `${(inlineCriticalCssGzipBytes / 1024).toFixed(2)} KiB gzip after matching the route's font preloads`,
   )
 }
 

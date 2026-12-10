@@ -551,9 +551,9 @@ func Load(configFiles ...string) (*Config, error) {
 }
 
 func setDefaults() {
-	viper.SetDefault("server.port", ":10241")
+	viper.SetDefault("server.port", ":20241")
 	viper.SetDefault("server.mode", "debug")
-	viper.SetDefault("server.base_url", "http://localhost:10241")
+	viper.SetDefault("server.base_url", "http://localhost:20241")
 	viper.SetDefault("server.read_timeout", 60)
 	viper.SetDefault("server.read_header_timeout", 10)
 	viper.SetDefault("server.write_timeout", 60)
@@ -593,7 +593,7 @@ func setDefaults() {
 	viper.SetDefault("google_merchant.client_id", "")
 	viper.SetDefault("google_merchant.client_secret", "")
 	viper.SetDefault("google_merchant.redirect_url", "")
-	viper.SetDefault("google_merchant.post_connect_url", "http://localhost:10242/google-merchant")
+	viper.SetDefault("google_merchant.post_connect_url", "http://localhost:20242/google-merchant")
 	viper.SetDefault("google_merchant.token_encryption_key", "")
 	viper.SetDefault("google_merchant.state_ttl_seconds", 600)
 
@@ -618,7 +618,7 @@ func setDefaults() {
 	viper.SetDefault("social_oauth.reddit.client_secret", "")
 	viper.SetDefault("social_oauth.reddit.redirect_url", "")
 	viper.SetDefault("social_oauth.reddit.scopes", "")
-	viper.SetDefault("social_oauth.post_connect_url", "http://localhost:10242/social")
+	viper.SetDefault("social_oauth.post_connect_url", "http://localhost:20242/social")
 	viper.SetDefault("social_oauth.token_encryption_key", "")
 	viper.SetDefault("social_oauth.state_ttl_seconds", 600)
 	viper.SetDefault("social_oauth.meta_graph_api_version", "v23.0")
@@ -627,10 +627,10 @@ func setDefaults() {
 	viper.SetDefault("i18n.supported_locales", locales.SupportedLocaleCodes())
 
 	viper.SetDefault("cors.allowed_origins", []string{
-		"http://localhost:10240",
-		"http://127.0.0.1:10240",
-		"http://localhost:10242",
-		"http://127.0.0.1:10242",
+		"http://localhost:20240",
+		"http://127.0.0.1:20240",
+		"http://localhost:20242",
+		"http://127.0.0.1:20242",
 	})
 	viper.SetDefault("cors.allowed_methods", []string{"GET", "POST", "PUT", "DELETE", "OPTIONS"})
 	viper.SetDefault("cors.allowed_headers", []string{

@@ -1,6 +1,6 @@
 <template>
   <Dialog :open="open" @update:open="emit('update:open', $event)">
-    <DialogContent size="xl" class="max-h-[92dvh] overflow-y-auto p-0" @open-auto-focus.prevent>
+    <DialogContent size="xl" mobile-height="available" class="max-h-[92dvh] overflow-y-auto p-0" @open-auto-focus.prevent>
       <form @submit.prevent="emit('submit')">
         <DialogHeader class="border-b px-5 py-4 pr-12">
           <DialogTitle>{{ mode === 'create' ? '添加文章' : '编辑文章' }}</DialogTitle>

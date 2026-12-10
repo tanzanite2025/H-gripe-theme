@@ -172,7 +172,7 @@ const openWheelsetSelectionSupportChat = async (draft?: WheelsetSelectionRequest
     showAgentList: true,
     source: 'wheelset-selection-assistant',
     pendingSelectionRequest: draft || null,
-  })
+  }, { mode: 'push' })
   await nextTick()
 }
 

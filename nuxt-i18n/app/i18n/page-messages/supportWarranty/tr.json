@@ -1,0 +1,21 @@
+{
+  "title": "Garanti",
+  "tabs": {
+    "damagedLost": {
+      "label": "Hasarlı veya kayıp ürünler",
+      "description": "Bir ürün hasarlı ulaştığında ya da gönderide eksik olduğunda ne yapılacağı."
+    },
+    "warranty": {
+      "label": "Garanti",
+      "description": "Kapsam, süre ve garanti talebinin temel adımları."
+    },
+    "accidentalDamage": {
+      "label": "Kaza sonucu hasar",
+      "description": "Sürüş veya kullanım sırasında meydana gelen kaza hasarları için destek."
+    },
+    "submitWarranty": {
+      "label": "Garanti talebi gönder",
+      "description": "Belgeleri gönderin ve garanti talebi oluşturun."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Мы используем файлы cookie, чтобы улучшить работу сайта.",
+    "learnMore": "Подробнее",
+    "customize": "Настроить",
+    "accept": "Принять"
+  },
+  "modal": {
+    "title": "Настройки файлов cookie",
+    "closeAriaLabel": "Закрыть настройки файлов cookie",
+    "descriptionBeforePolicy": "Мы используем файлы cookie, чтобы улучшить работу сайта. Вы можете выбрать, какие типы файлов cookie разрешить, и в любое время изменить настройки. Отключение файлов cookie может повлиять на работу сайта. Подробнее читайте в нашей ",
+    "policyLink": "Политике использования файлов cookie",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Обязательные файлы cookie",
+      "description": "Файлы cookie, необходимые для работы основных функций сайта."
+    },
+    "performance": {
+      "title": "Файлы cookie производительности",
+      "description": "Файлы cookie, помогающие понять, как используется сайт."
+    },
+    "preference": {
+      "title": "Функциональные файлы cookie",
+      "description": "Файлы cookie, улучшающие функциональность сайта."
+    },
+    "advertising": {
+      "title": "Рекламные файлы cookie",
+      "description": "Файлы cookie для показа рекламы, более актуальной для ваших интересов."
+    }
+  },
+  "actions": {
+    "savePreferences": "Сохранить настройки",
+    "rejectAll": "Отклонить все",
+    "acceptAll": "Принять все"
+  }
+}

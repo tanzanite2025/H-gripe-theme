@@ -1,0 +1,71 @@
+{
+  "title": "Reifenratgeber",
+  "intro": "Referenztabellen für gängige Reifen- und Felgengrößen.",
+  "feedbackTitle": "Teile dein Feedback zu diesem Reifenratgeber",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Schwalbe-Reifenumfangstabelle und Fahrradcomputer einstellen",
+      "description": "Finde den ungefähren Schwalbe-Radumfang in mm nach ETRTO- oder Zollgröße für Garmin, Wahoo und andere Fahrradcomputer. Miss für eine präzise Kalibrierung den Abrollumfang des belasteten Rads.",
+      "imageAlt": "Referenztabelle zum Umfang von Schwalbe-Fahrradreifen mit Zoll- und ETRTO-Größen sowie ungefähren Umfangswerten in Millimetern."
+    },
+    "tireSizeMarkings": {
+      "title": "Fahrradreifen-Größen umrechnen: ETRTO, Zoll und französische Größen",
+      "description": "Lies die Größenangaben auf Fahrradreifen und vergleiche ETRTO/ISO-, Zoll- und französische Größen, darunter 700C, 650B und 29 Zoll. Prüfe den Felgensitzdurchmesser (BSD), bevor du einen Reifen der Felge zuordnest.",
+      "imageAlt": "Fahrradreifen-Größentabelle zum Vergleich von ETRTO/ISO-, Zoll- und französischen Größenangaben."
+    },
+    "tubeless": {
+      "title": "Schlauchlose Fahrradreifen montieren: Felgenband, Ventile und Dichtmittel",
+      "description": "Lerne die Grundlagen schlauchloser Fahrradreifen und ihrer Montage: Bereite die Felge vor, bringe das Felgenband an, setze das Ventil ein, montiere den Reifen, gib Dichtmittel hinzu und pumpe ihn auf. Prüfe vor dem Einbau die Kompatibilität von Reifen und Felge.",
+      "imageAlt": "Diagramm zur Montage eines schlauchlosen Fahrradreifens und zum Sitz des Reifenwulsts auf der Felge."
+    },
+    "tirePressure": {
+      "title": "Fahrradreifen-Druckratgeber: Fahrergewicht, Reifenbreite und Untergrund",
+      "description": "Erfahre, wie Fahrergewicht, Reifenbreite, Untergrund und Felgendesign den Reifendruck beeinflussen. Sieh dir die Darstellungen zu Druck und Aufstandsfläche an und halte die Grenzwerte des jeweiligen Reifen- und Felgenherstellers ein."
+    },
+    "innerTubeCalculator": {
+      "title": "Rechner für Fahrradschlauch-Ventillänge und Ventilverlängerung",
+      "description": "Berechne die erforderliche Länge von Schlauchventil und Ventilverlängerung für Hochprofilfelgen anhand der Felgentiefe, des Griffs des Pumpenkopfs und der Messunsicherheit. Vergleiche automatische Vorschläge mit manuellen Passformprüfungen."
+    },
+    "innerTube": {
+      "title": "Fahrradschlauch-Größen und Ventilrechner",
+      "description": "Vergleiche Presta-, Schrader- und Dunlop-Ventile, wähle TPU, Latex oder Butyl und schätze die passende Ventillänge für Hochprofilfelgen. Mit Hinweisen zu ETRTO-Größen.",
+      "imageAlt": "Fahrradschlauch-Ratgeber mit Presta-, Schrader- und Dunlop-Ventilen, Schlauchmaterialien sowie einer Darstellung von Felgentiefe und sichtbarer Ventillänge.",
+      "openGraphLocale": "de_DE"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Reifengrößenangaben",
+      "description": "Lerne ETRTO-, Zoll- und französische Größenangaben zu lesen, bevor du die Passform an der Felge prüfst."
+    },
+    "tireFrameClearance": {
+      "description": "Vergleiche die Reifenmaße mit dem Freiraum an Rahmen, Gabel und Sitzstreben."
+    },
+    "schwalbeCircumference": {
+      "description": "Referenzwerte für den Umfang verschiedener Schwalbe-Fahrradreifengrößen."
+    },
+    "tubeless": {
+      "description": "Kompatibilität, Einrichtung und schrittweise Montage schlauchloser Reifen in einem Ratgeber."
+    },
+    "choose": {
+      "label": "Reifen- und Felgenbreitenrechner",
+      "description": "Berechne die passende Reifenbreite oder innere Felgenbreite und prüfe die üblichen Passbereiche."
+    },
+    "pressure": {
+      "label": "Reifendruck",
+      "description": "Empfohlene Druckbereiche und Hinweise zur Anpassung."
+    },
+    "pressureCalculator": {
+      "label": "Reifendruckrechner",
+      "description": "Sieh dir an, wie Druck, Last, Geschwindigkeit und Schräglage die Kraft und die geschätzte Aufstandsfläche verändern."
+    },
+    "innerTube": {
+      "label": "Fahrradschlauch auswählen",
+      "description": "Hinweise zu Schlauchgrößen, Ventiltypen und zur Auswahl."
+    },
+    "schwalbe": {
+      "label": "Schwalbe-Reifenfinder",
+      "description": "Durchsuche den belegten Schwalbe-Reifenkatalog nach Modell und Größe."
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Unfallschäden",
+  "sections": {
+    "scope": {
+      "title": "Geltungsbereich",
+      "body": "Diese Bestimmungen gelten für Unfälle und Schäden durch Fehlgebrauch, etwa bei Sprüngen oder Stürzen, Zusammenstößen oder Steinschlägen."
+    },
+    "productGroup": {
+      "title": "Produktgruppe",
+      "body": "Gilt für alle berechtigten Laufräder und Felgen. Mit dem Produktfilter auf unserer Website können Sie feststellen, zu welcher Serie Ihr Laufradsatz gehört."
+    },
+    "coverage": {
+      "title": "Leistungsumfang",
+      "items": {
+        "0": "Ein Unfallersatz ist innerhalb von drei Jahren ab Kaufdatum möglich.",
+        "1": "Ersatzprodukte werden mit 10 % Rabatt angeboten."
+      }
+    },
+    "conditions": {
+      "title": "Bedingungen",
+      "items": {
+        "0": "Die Standardregelung für Unfallersatz ist nicht übertragbar und gilt nur für den Erstkäufer.",
+        "1": "Probleme mit dem Ersatzprodukt müssen innerhalb von 7 Tagen nach Erhalt gemeldet werden. Danach gilt der Fall als abgeschlossen.",
+        "2": "Versandkosten, Zölle, Steuern und damit verbundene Kosten trägt der Kunde."
+      },
+      "note": "Die Garantiezeit wird ab dem ursprünglichen Kaufdatum berechnet. Nach dem Austausch einer Felge beginnt sie nicht erneut."
+    },
+    "claimProcess": {
+      "title": "Ablauf eines Antrags",
+      "items": {
+        "0": "Nach Eingang eines Antrags kontaktiert Sie unser Kundendienst innerhalb von 24 Stunden, um die Angaben zu prüfen.",
+        "1": "In den meisten Fällen müssen Sie die beschädigte Ausrüstung für einen Ersatz nicht zurücksenden."
+      },
+      "submitClaim": "Garantieantrag einreichen"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "title": "Guide till däck- och ramfrigång",
+  "intro": "Med särskilt breda däck uppstår ofta frågan om de får plats i ramen. Eftersom cykelmodeller skiljer sig mycket åt kan vi inte kontrollera varje ram. Tabellerna nedan visar referensvärden för däckbredd och diameter från Schwalbes diagram. Jämför värdena med den tillgängliga frigången i ram, gaffel och stag före montering. De faktiska måtten kan variera beroende på fälgens innerbredd, däcktryck, belastning och kombinationen av däck och fälg.",
+  "measurement": {
+    "title": "Förstå måtten A, B och C innan du kontrollerar ramfrigången",
+    "intro": "A är den maximala horisontella bredden. Schwalbe anger B och C som diametrar: maximal diameter och skulderdiameter vid maximal bredd. Diagrammet använder lodräta pilar för att visa motsvarande övre mätpunkter från fälgskulderns referens.",
+    "important": "Viktigt: B och C är inte höjden på ena sidan från fälgkanten. För att uppskatta höjden ovanför fälgskuldern drar du av fälgens vulstsätesdiameter från den angivna diametern och delar resultatet med två.",
+    "items": {
+      "width": {
+        "title": "Maximal däckbredd",
+        "body": "Det största yttermåttet på det monterade däcket, från yttersta mönsterklack till yttersta mönsterklack vid maximalt lufttryck. Använd A för att kontrollera sidofrigången mellan däcket och ramen, gaffeln eller stagen."
+      },
+      "diameter": {
+        "title": "Maximal ytterdiameter",
+        "body": "Schwalbes värde för maximal diameter på det monterade däcket och hjulet. Det är den fullständiga ytterdiametern över den högsta punkten på den uppumpade slitbanan eller mönsterklacken. Använd B för att kontrollera den största totala radiella utbredningen. För höjden på ena sidan ovanför fälgskuldern använder du (B - fälgens vulstsätesdiameter) / 2."
+      },
+      "shoulder": {
+        "title": "Skulderdiameter vid maximal bredd",
+        "body": "Schwalbes skulderdiameter, mätt där däcket når sin maximala bredd. Det är den fullständiga diametern vid den skulderhöjden, vanligtvis nära de yttersta skulderklackarna på ett mönstrat däck. För höjden på ena sidan ovanför fälgskuldern använder du (C - fälgens vulstsätesdiameter) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "med maximal däckbredd, maximal däckdiameter och skulderdiameter vid maximal bredd, mått i millimeter",
+    "headers": {
+      "wheelSize": "Hjulstorlek",
+      "etrto": "ETRTO-storlek",
+      "tire": "Däckmodell",
+      "maxWidth": "Maximal bredd (A)",
+      "maxDiameter": "Maximal diameter (B)",
+      "shoulderDiameter": "Skulderdiameter vid maximal bredd (C)"
+    },
+    "tables": {
+      "24-26-inch": "Ramfrigång för 24- och 26-tumsdäck",
+      "27-29-inch": "Ramfrigång för 27-, 27,5-, 28- och 29-tumsdäck"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagram över däckets ramfrigångsmått: A maximal bredd, B maximal diameter och C skulderdiameter",
+    "measurementCaption": "Mätdiagram för måtten A, B och C",
+    "chart2729Alt": "Schwalbe-diagram över ramfrigång för 27,5-, 28- och 29-tumsdäck",
+    "chart2729Caption": "Referensdiagram: 27,5-, 28- och 29-tumsdäck",
+    "chart2426Alt": "Schwalbe-diagram över ramfrigång för 24- och 26-tumsdäck",
+    "chart2426Caption": "Referensdiagram: 24- och 26-tumsdäck"
+  },
+  "sourceChartsTitle": "Bilder av källdiagrammen"
+}

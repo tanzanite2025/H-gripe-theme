@@ -1,0 +1,45 @@
+{
+  "title": "Tarkista takuu",
+  "subtitle": "Tarkista tuotteen takuun tila",
+  "loginRequired": "Kirjaudu sisään tarkistaaksesi tuotteen takuun.",
+  "loginButton": "Kirjaudu sisään",
+  "inputLabel": "Anna tilausnumerosi:",
+  "inputPlaceholder": "Esimerkiksi: TZ202608230001",
+  "checkButton": "Tarkista",
+  "helpText": "Kun tilaus on lähetetty, näet tilausnumerolla lähetetyt tuotteet ja jäljellä olevan takuuajan.",
+  "months": "kuukautta",
+  "days": "päivää",
+  "result": {
+    "valid": "Takuu on voimassa",
+    "expired": "Takuu on päättynyt",
+    "notFound": "Lähetystä ei löytynyt"
+  },
+  "fields": {
+    "orderNumber": "Tilausnumero",
+    "productType": "Tuotetyyppi",
+    "productName": "Tuotteen nimi",
+    "shipDate": "Lähetyspäivä",
+    "warrantyPeriod": "Takuuaika",
+    "warrantyUntil": "Takuu voimassa",
+    "remaining": "Aikaa jäljellä",
+    "expiredAgo": "Vanhentunut {days} päivää sitten"
+  },
+  "records": {
+    "title": "Huoltohistoria",
+    "noRecords": "Ei huoltotietoja"
+  },
+  "actions": {
+    "checkAnother": "Tarkista toinen tilaus",
+    "contactSupport": "Ota yhteyttä asiakaspalveluun"
+  },
+  "errors": {
+    "notFoundMessage": "Tilausnumerolle {code} ei löytynyt lähetystietoa.",
+    "checkTips": {
+      "0": "Tarkista, että annoit tilausnumeron täsmälleen tilauksessa esitetyssä muodossa.",
+      "1": "Ota yhteyttä asiakaspalveluun, jos lähetettyä tilausta ei edelleenkään löydy."
+    },
+    "errorContact": "Ota meihin yhteyttä, jos epäilet virhettä."
+  },
+  "cardDesc": "Anna tilausnumerosi, niin näet lähetetyt tuotteet, takuuajan ja huoltohistorian.",
+  "checkNow": "Tarkista nyt"
+}

@@ -58,6 +58,16 @@
               :image-width="selectedItem.answerImageWidth"
               :image-height="selectedItem.answerImageHeight"
             />
+            <a
+              v-if="selectedItem.sourcePagePath"
+              :href="localePath(selectedItem.sourcePagePath)"
+              class="desktop-faq-master-detail__source-page"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ t('faq.ui.viewSourcePage') }}: {{ selectedItem.pageTitle }}
+              <Icon name="lucide:external-link" aria-hidden="true" />
+            </a>
           </div>
         </section>
         <div
@@ -75,7 +85,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n } from '#imports'
+import { useI18n, useLocalePath } from '#imports'
 import FaqAnswerContent from '~/components/FaqAnswerContent.vue'
 
 interface DesktopFaqMasterDetailItem {
@@ -86,6 +96,8 @@ interface DesktopFaqMasterDetailItem {
   answerImageAlt?: string
   answerImageWidth?: number
   answerImageHeight?: number
+  sourcePagePath?: string
+  pageTitle?: string
 }
 
 const props = withDefaults(defineProps<{
@@ -103,6 +115,7 @@ const emit = defineEmits<{
 }>()
 
 const { t } = useI18n()
+const localePath = useLocalePath()
 
 const selectedItem = computed(() => (
   props.items.find(item => props.expandedItems.has(item.id)) || null
@@ -272,6 +285,25 @@ const answerId = (itemId: string) => (
   color: var(--tz-text-secondary);
   font-size: 14px;
   line-height: 1.7;
+}
+
+.desktop-faq-master-detail__source-page {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 1rem;
+  color: var(--tz-text-accent);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.desktop-faq-master-detail__source-page :deep(svg) {
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
 }
 
 @media (max-width: 980px) {

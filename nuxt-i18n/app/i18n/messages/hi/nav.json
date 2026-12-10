@@ -2,5 +2,14 @@
   "home": "होम",
   "shop": "दुकान",
   "about": "हमारे बारे में",
-  "contact": "संपर्क करें"
+  "contact": "संपर्क करें",
+  "guideTabs": {
+    "tireFrameClearance": "टायर और फ्रेम के बीच की जगह",
+    "schwalbeCircumference": "Schwalbe टायरों की परिधि",
+    "tubeless": "बिना ट्यूब वाले टायर और उनकी फिटिंग",
+    "overview": "खरीद का परिचय",
+    "safetyInstructions": "सुरक्षा निर्देश",
+    "sampleAssembly": "पहियों की असेंबली और कस्टम विकल्प",
+    "appearanceLogo": "दिखावट और लोगो"
+  }
 }

@@ -1,5 +1,5 @@
 <template>
-  <CustomerServiceInboxWorkbench show-header show-stats :conversation-navigation-target="conversationNavigationTarget" />
+  <CustomerServiceInboxWorkbench class="min-h-[20rem] lg:min-h-[25rem]" show-header show-stats :conversation-navigation-target="conversationNavigationTarget" />
 </template>
 
 <script setup lang="ts">

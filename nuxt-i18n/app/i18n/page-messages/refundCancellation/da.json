@@ -1,0 +1,44 @@
+{
+  "title": "Politik for tilbagebetaling og annullering",
+  "cancellation": {
+    "intro": "Anmodninger om annullering af specialbestillinger behandles ud fra, hvor langt betalingen og ordrebehandlingen er nået.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Inden produktion eller tilskæring af materialer begynder",
+        "title": "Du kan anmode om annullering",
+        "body": "Du kan anmode om annullering, så længe hverken produktionen eller tilskæringen er begyndt. Fuld tilbagebetaling er kun mulig efter gennemgang af ordren, hvis der endnu ikke er afsat materialer eller arbejdstid til specialbestillingen."
+      },
+      "afterProduction": {
+        "label": "Efter at produktion eller tilskæring af materialer er begyndt",
+        "title": "Muligheden for annullering er begrænset",
+        "body": "Når produktionen eller tilskæringen er begyndt, er direkte annullering muligvis ikke længere en mulighed. Godkendes annulleringen, kan et gebyr på 15–20 % for håndtering af specialbestillingen eller genoplagring fratrækkes for materialer og arbejde, der allerede er afsat."
+      },
+      "shipped": {
+        "label": "Afsendt",
+        "title": "Følg den almindelige returproces",
+        "body": "Efter afsendelse accepteres direkte annullering ikke længere. Modtag først pakken, og følg derefter den almindelige returproces, hvis din ordre opfylder returbetingelserne."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Levering af ordrer med høj værdi",
+    "title": "Underskrift påkrævet for ordrer på mindst 750 USD",
+    "body": "Ordrer med et samlet beløb på 750 USD eller derover kræver personlig underskrift ved levering. Kravet er en del af vores procedurer for levering og forebyggelse af tvister."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Politikken for tilbagebetaling og annullering er utilgængelig",
+      "description": "Kontakt kundeservice, hvis du har brug for hjælp til annullering, returnering eller tilbagebetaling."
+    },
+    "loading": {
+      "title": "Politikken for tilbagebetaling og annullering indlæses",
+      "description": "Vi henter oplysningerne om den gældende politik."
+    },
+    "fallbackNotice": {
+      "title": "Standardpolitik for tilbagebetaling og annullering",
+      "description": "Standardversionen vises, når den ønskede politik er utilgængelig."
+    },
+    "contactSupport": "Kontakt kundeservice",
+    "lastUpdated": "Senest opdateret {date}"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Garanti- og eftersalgsbetingelser",
+  "eyebrow": "Kundeservice",
+  "title": "Garanti- og eftersalgsbetingelser",
+  "intro": "Her kan du læse, hvordan vi håndterer returnering, annullering, leveringsproblemer, garantikrav og skader ved uheld. Læs betingelserne, inden du bestiller, og gem ordrenummeret til senere henvendelser.",
+  "updated": "Gælder fra 4. september 2026. Betingelserne begrænser ikke ufravigelige forbrugerrettigheder efter gældende lov.",
+  "summaryLabel": "Betingelserne i korte træk",
+  "summary": {
+    "returns": {
+      "title": "Returnering",
+      "description": "Berettigede lagervarer kan returneres ubrugte inden for 30 dage efter levering."
+    },
+    "warranty": {
+      "title": "Garanti",
+      "description": "Berettigede hjul og fælge har 5 års standardgaranti fra købet."
+    },
+    "crashReplacement": {
+      "title": "Erstatning efter styrt",
+      "description": "Skader ved uheld kan give adgang til erstatning med 10 % rabat inden for 3 år."
+    },
+    "delivery": {
+      "title": "Leveringsproblemer",
+      "description": "Gem emballagen, og kontakt os inden for 7 dage ved transportskade."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Returnering, refundering og annullering",
+      "stockedTitle": "Lagervarer",
+      "stocked": {
+        "0": "Anmod om returnering inden for 30 dage efter levering.",
+        "1": "Varerne skal være ubrugte og ubeskadigede og returneres med original emballage og tilbehør.",
+        "2": "Kunden betaler returfragten, medmindre varen er defekt eller forkert.",
+        "3": "De oprindelige fragtomkostninger, told og afgifter refunderes kun, hvis gældende lov kræver det."
+      },
+      "customTitle": "Bestillingsvarer og specialkonfigurerede varer",
+      "custom": {
+        "0": "Anmod om annullering, før produktionen eller tilskæringen af materialer begynder.",
+        "1": "Når produktionen eller tilskæringen er begyndt, er direkte annullering muligvis ikke længere mulig.",
+        "2": "Godkendes en annullering efter produktionsstart, kan et gebyr for tilpasning på 15–20 % fratrækkes for materialer og arbejde, der allerede er afsat."
+      },
+      "refundIntro": "Pengene tilbageføres til det oprindelige betalingsmiddel inden for 5–10 hverdage, efter at vi har modtaget og kontrolleret en godkendt returvare. Se vores ",
+      "refundLink": "betingelser for refundering og annullering",
+      "refundSuffix": " for de aktuelle annulleringsfrister og returproceduren."
+    },
+    "warranty": {
+      "title": "2. Garantidækning",
+      "bullets": {
+        "0": "Garantien gælder for de hjul og fælge, der er angivet som berettigede i produktinformationen.",
+        "1": "Standardgarantien gælder i 5 år fra den oprindelige købsdato.",
+        "2": "Hvis produktet tilbyder det, kan garantien opgraderes til livstidsgaranti for 100 USD pr. fælg.",
+        "3": "Garantien dækker fabrikationsfejl i materialer og udførelse.",
+        "4": "En godkendt erstatning starter ikke den oprindelige garantiperiode forfra.",
+        "5": "Garantien gælder for den oprindelige køber og kræver gyldigt købsbevis.",
+        "6": "Hvis en model er udgået, kan vi levere den nyeste tilsvarende model uden ekstra produktomkostninger."
+      },
+      "shipping": "Inden for 30 dage efter modtagelsen dækker vi rimelige fragtomkostninger ved et godkendt krav om en fabrikationsfejl. Derefter betaler kunden normalt fragten, medmindre loven eller den godkendte løsning angiver andet."
+    },
+    "exclusions": {
+      "title": "3. Undtagelser fra standardgarantien",
+      "bullets": {
+        "0": "Forkert samling, montering, vedligeholdelse eller brug ved en ikke-autoriseret tekniker.",
+        "1": "Inkompatible dele, tilbehør eller dæk samt uautoriserede ændringer.",
+        "2": "Styrt, stød, forkert brug, varmeskader eller brug uden for de offentliggjorte retningslinjer.",
+        "3": "Problemer med eger, nipler eller hjulopbygning, når vores team ikke har bygget hjulet.",
+        "4": "Normal slitage, herunder på lejer, mærkater og andre overfladedele, der slides."
+      }
+    },
+    "accidental": {
+      "title": "4. Skader ved uheld og erstatning efter styrt",
+      "bullets": {
+        "0": "Skader ved uheld såsom styrt, hop, fald, kollision eller stenslag behandles særskilt fra fabrikationsfejl.",
+        "1": "Berettigede oprindelige købere kan anmode om erstatning efter styrt inden for 3 år fra købet.",
+        "2": "Ved godkendelse tilbydes et erstatningsprodukt med 10 % rabat.",
+        "3": "Fragt, told, afgifter og tilknyttede omkostninger betales normalt af kunden."
+      }
+    },
+    "delivery": {
+      "title": "5. Beskadigede, ufuldstændige eller bortkomne leverancer",
+      "bullets": {
+        "0": "Undersøg pakken, før du skriver under. Tag billeder af synlige skader, og notér dem om muligt på leveringskvitteringen.",
+        "1": "Gem fragtkassen, etiketterne, fragtbrevet og alt emballagemateriale.",
+        "2": "Kontakt os inden for 7 dage efter modtagelsen ved skjult transportskade.",
+        "3": "Kontakt os hurtigst muligt ved en bortkommen forsendelse, så vi kan koordinere kravet med transportøren eller forsikringsselskabet."
+      }
+    },
+    "claims": {
+      "title": "6. Sådan indsender du et krav",
+      "prepare": "Hav ordrenummer, købsbevis, en tydelig beskrivelse samt fotos eller video af problemet klar.",
+      "warrantyPrefix": "Brug vores ",
+      "warrantyLink": "center for garanti og reklamationer",
+      "warrantySuffix": " til en garantianmodning eller erstatning efter styrt.",
+      "authorization": "Send ikke varen retur uden returinstruktioner eller tilladelse fra vores kundeservice.",
+      "review": "Vi gennemgår dokumentationen og bekræfter næste trin, som kan omfatte fejlfinding, undersøgelse, erstatning, reparation eller godkendt refundering.",
+      "contactPrefix": "Brug vores ",
+      "contactLink": "kontaktside",
+      "contactEmailJoiner": ", eller skriv til ",
+      "contactSuffix": ", hvis du har generelle spørgsmål om returnering, annullering eller levering."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Åbn centeret for garanti og reklamationer",
+    "refundLink": "Læs betingelserne for refundering og annullering"
+  }
+}

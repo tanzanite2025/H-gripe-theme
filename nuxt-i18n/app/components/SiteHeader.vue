@@ -260,15 +260,15 @@
 
 				</div>
 
-				<!-- 第二行：六个主要分类使用固定宽度胶囊，支持横向滚动。 -->
+				<!-- 第二行：分类胶囊随本地化文案加宽，支持横向滚动。 -->
 				<div class="site-header-mobile-nav-row -mx-4 px-0">
-					<nav class="site-header-mobile-nav" aria-label="Mobile primary navigation">
+					<nav class="site-header-mobile-nav" :aria-label="t('header.mobilePrimaryNavigation.ariaLabel')">
 						<button
 							type="button"
 							class="site-header-mobile-nav__arrow site-header-mobile-nav__arrow--previous"
-							:disabled="!mobilePrimaryNavigationCanScrollLeft"
-							aria-label="Scroll navigation left"
-							@click.stop="scrollMobilePrimaryNavigation('left')"
+							:disabled="!mobilePrimaryNavigationCanScrollPrevious"
+							:aria-label="t('header.mobilePrimaryNavigation.previousCategories')"
+							@click.stop="scrollMobilePrimaryNavigation('previous')"
 						>
 							<Icon name="lucide:chevron-left" aria-hidden="true" />
 						</button>
@@ -292,7 +292,7 @@
 									@focus="warmPrimaryNavigationSectionOnIntent(section.id)"
 									@click.stop="toggleMegaNav(section.id)"
 								>
-									<span>{{ t(section.labelKey, section.labelFallback) }}</span>
+									<span>{{ t(`header.mobilePrimaryNavigation.sections.${section.id}`) }}</span>
 									<Icon
 										name="lucide:chevron-down"
 										aria-hidden="true"
@@ -305,9 +305,9 @@
 						<button
 							type="button"
 							class="site-header-mobile-nav__arrow site-header-mobile-nav__arrow--next"
-							:disabled="!mobilePrimaryNavigationCanScrollRight"
-							aria-label="Scroll navigation right"
-							@click.stop="scrollMobilePrimaryNavigation('right')"
+							:disabled="!mobilePrimaryNavigationCanScrollNext"
+							:aria-label="t('header.mobilePrimaryNavigation.nextCategories')"
+							@click.stop="scrollMobilePrimaryNavigation('next')"
 						>
 							<Icon name="lucide:chevron-right" aria-hidden="true" />
 						</button>
@@ -392,6 +392,7 @@
 				v-if="activeMegaNavSection"
 				:section="activeMegaNavSection"
 				:panel-id="megaPanelId"
+				@close="closeMegaNav"
 				@navigate="handleMegaNavNavigate"
 			/>
 		</teleport>
@@ -464,6 +465,7 @@
 			:open="contentNavigationTransitionOpen"
 			:desktop-anchor="desktopContentNavigationTriggerRef"
 			:mobile-anchor="mobileContentNavigationTriggerRef"
+			@close="closeContentNavigationTransition"
 			@select="handleContentNavigationOption"
 		/>
 		<LazyHeaderProductQuickSearchDialog
@@ -611,8 +613,9 @@ const { activePrimaryMegaNavSectionId: activeMegaNavId } = usePrimaryMegaNavStat
 const { submit: submitProductSearchToResultsPage } = useShopSearchNavigation()
 const { openLeft: openAccountSidebar } = useSidePanelState()
 const mobileNavigationSections = primaryMegaNavSections.filter(section => section.id !== 'tools')
-const mobilePrimaryNavigationCanScrollLeft = ref(false)
-const mobilePrimaryNavigationCanScrollRight = ref(true)
+const mobilePrimaryNavigationCanScrollPrevious = ref(false)
+const mobilePrimaryNavigationCanScrollNext = ref(true)
+const mobilePrimaryNavigationScrollTolerance = 1
 const activeBreadcrumbSubNavId = ref<string | null>(null)
 const breadcrumbSubNavMobileTop = ref('8.5rem')
 const contentNavigationTransitionOpen = ref(false)
@@ -671,20 +674,46 @@ const toggleMegaNav = (id: PrimaryMegaNavId) => {
 
 const updateMobilePrimaryNavigationScrollState = () => {
   const scrollElement = mobileSecondaryNavScrollRef.value
-  if (!scrollElement) return
+  const navigationList = mobileSecondaryNavListRef.value
+  if (!scrollElement || !navigationList) return
 
-  mobilePrimaryNavigationCanScrollLeft.value = scrollElement.scrollLeft > 1
-  mobilePrimaryNavigationCanScrollRight.value = (
-    scrollElement.scrollLeft + scrollElement.clientWidth < scrollElement.scrollWidth - 1
-  )
+  const viewportBounds = scrollElement.getBoundingClientRect()
+  const listBounds = navigationList.getBoundingClientRect()
+  const canScrollLeft = listBounds.left < viewportBounds.left - mobilePrimaryNavigationScrollTolerance
+  const canScrollRight = listBounds.right > viewportBounds.right + mobilePrimaryNavigationScrollTolerance
+  const isRightToLeft = mobilePrimaryNavigationInlineDirection.value < 0
+  mobilePrimaryNavigationCanScrollPrevious.value = isRightToLeft ? canScrollRight : canScrollLeft
+  mobilePrimaryNavigationCanScrollNext.value = isRightToLeft ? canScrollLeft : canScrollRight
 }
 
-const scrollMobilePrimaryNavigation = (direction: 'left' | 'right') => {
+const scrollMobilePrimaryNavigation = (direction: 'previous' | 'next') => {
   const scrollElement = mobileSecondaryNavScrollRef.value
-  if (!scrollElement) return
+  const navigationList = mobileSecondaryNavListRef.value
+  if (!scrollElement || !navigationList) return
+
+  const scrollDirection = (direction === 'next' ? 1 : -1) * mobilePrimaryNavigationInlineDirection.value
+  const scrollsRight = scrollDirection > 0
+  const viewportBounds = scrollElement.getBoundingClientRect()
+  const categoryButtons = Array.from(navigationList.children)
+  if (direction === 'previous') categoryButtons.reverse()
+
+  const clippedCategoryBounds = categoryButtons
+    .map(button => button.getBoundingClientRect())
+    .find(bounds => scrollsRight
+      ? bounds.right > viewportBounds.right + mobilePrimaryNavigationScrollTolerance
+      : bounds.left < viewportBounds.left - mobilePrimaryNavigationScrollTolerance)
+  if (!clippedCategoryBounds) return
+
+  // Align the first clipped category so the scroll step never skips over it.
+  const categoryAlignmentOffset = scrollsRight
+    ? clippedCategoryBounds.left - viewportBounds.left
+    : clippedCategoryBounds.right - viewportBounds.right
+  const scrollOffset = categoryAlignmentOffset * scrollDirection > mobilePrimaryNavigationScrollTolerance
+    ? categoryAlignmentOffset
+    : scrollDirection * viewportBounds.width * 0.75
 
   scrollElement.scrollBy({
-    left: direction === 'left' ? -scrollElement.clientWidth * 0.75 : scrollElement.clientWidth * 0.75,
+    left: scrollOffset,
     behavior: 'smooth',
   })
 }
@@ -847,6 +876,9 @@ const handleHeaderProductQuickSearchSubmit = async (query: string) => {
 
 // Language Switcher
 const { locale, locales, setLocale, t, te } = useI18n() as any
+const mobilePrimaryNavigationInlineDirection = computed(() => (
+  localeManifest.find(entry => entry.code === locale.value)?.dir === 'rtl' ? -1 : 1
+))
 const localePath = useLocalePath()
 const router = useRouter()
 const route = useRoute()
@@ -886,6 +918,12 @@ const contentNavigationTriggerBody = computed(() => (
 ))
 
 const handleContentNavigationOption = (option: ContentNavigationOptionId) => {
+	if (option === 'blog') {
+		closeContentNavigationTransition('navigate')
+		void router.push(localePath('/resources/blog'))
+		return
+	}
+
 	if (option === 'faq') {
 		closeContentNavigationTransition('navigate')
 		openGlobalFaqSearch()
@@ -1011,6 +1049,7 @@ watch(
 )
 
 watch(locale, () => {
+  nextTick(updateMobilePrimaryNavigationScrollState)
   if (primaryNavigationBackgroundWarmupStarted) void warmPrimaryNavigationResourcesInBackground()
 })
 
@@ -2982,6 +3021,10 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	height: 1rem;
 }
 
+.site-header-mobile-nav__arrow:dir(rtl) :deep(svg) {
+	transform: scaleX(-1);
+}
+
 .site-header-mobile-nav__arrow:disabled {
 	border-color: transparent;
 	background: transparent;
@@ -2991,25 +3034,18 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 .site-header-mobile-nav__button {
-	width: 5.5rem;
-	flex: 0 0 5.5rem;
-	max-width: min(70vw, 13rem);
+	flex: none;
+	inline-size: max-content;
+	min-inline-size: 6.25rem;
 	gap: 0.4rem;
-	padding: 0.4rem 0.9rem;
+	padding: 0.4rem 0.8rem;
 	border-radius: 9999px;
 	font-size: 0.875rem;
 	font-weight: 650;
-	line-height: 1;
+	line-height: 1.25;
 	min-height: 2rem;
 	white-space: nowrap;
 	cursor: pointer;
-}
-
-.site-header-mobile-nav__button > span {
-	min-width: 0;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
 }
 
 .site-header-mobile-nav__button > :deep(svg) {
@@ -3514,11 +3550,6 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 		background: var(--tz-mobile-bottom-chrome-surface);
 		border-top: 0;
 		border-bottom: 1px solid var(--tz-mobile-chrome-edge-border);
-	}
-
-	.site-header-mobile-nav__button {
-		max-width: 70vw;
-		padding-inline: 0.8rem;
 	}
 
 	.site-header-breadcrumb-row--mobile {

@@ -1,0 +1,64 @@
+{
+  "title": "Monteringsguide för slanglösa däck",
+  "intro": "Det slanglösa systemet bygger på en lufttät tätning mellan däck, fälg och ventil och ersätter den traditionella innerslangen. Processen har tre huvudsteg: montera däcket, fylla på tätningsvätska och pumpa upp det.",
+  "actions": {
+    "viewAccessories": "Visa nödvändiga tillbehör"
+  },
+  "essential": {
+    "title": "Viktiga komponenter",
+    "images": {
+      "tirePadAlt": "Slanglös fälgtejp för cykel",
+      "tirePadLabel": "Fälgtejp",
+      "sealantAlt": "Tätningsvätska för cykel",
+      "sealantLabel": "Tätningsvätska",
+      "valveAlt": "Slanglös cykelventil",
+      "valveLabel": "Slanglös ventil"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Förberedelse och montering av fälgtejp",
+      "items": {
+        "0": "Rengör fälgbädden noggrant.",
+        "1": "Sätt på den slanglösa tejpen stramt så att den täcker ekrarhålen.",
+        "2": "Låt tejpen överlappa cirka 10 cm vid ventilhålet.",
+        "3": "Gör ett litet hål för ventilen och dra åt muttern endast för hand."
+      },
+      "images": {
+        "tapingAlt": "Montera fälgtejp",
+        "valveHoleAlt": "Förbered ventilhålet",
+        "overlapAlt": "Tejpens överlappning"
+      }
+    },
+    "install": {
+      "title": "Montera däcket",
+      "body": "Montera däcket som ett vanligt kanttrådsdäck. Tryck in däckvulsten i fälgens mittkanal, eller drop center, för att underlätta monteringen. Massera däcket så att vulsten sitter jämnt.",
+      "proTipTitle": "Proffstips",
+      "proTip": "Använd såpvatten eller monteringsvätska på vulsten så glider den lättare på plats.",
+      "images": {
+        "beadAlt": "Montera däckvulsten",
+        "seatingAlt": "Sätt däcket på plats",
+        "valveCheckAlt": "Kontrollera ventilen"
+      }
+    },
+    "sealant": {
+      "title": "Fyll på tätningsvätska",
+      "items": {
+        "0": "Ta bort ventilkärnan.",
+        "1": "Spruta in cirka 30–60 ml tätningsvätska för landsvägsdäck genom ventilen.",
+        "2": "Sätt tillbaka ventilkärnan."
+      },
+      "images": {
+        "removeCoreAlt": "Ta bort ventilkärnan",
+        "injectAlt": "Spruta in tätningsvätska",
+        "toolAlt": "Ventilverktyg"
+      }
+    },
+    "inflate": {
+      "title": "Pumpa och skaka",
+      "inflate": "Pumpa snabbt. En pump med luftbehållare eller en CO2-pump kan hjälpa vulsterna att snäppa på plats. Ett tydligt poppljud bör höras.",
+      "shake": "Skaka hjulet så att tätningsvätskan fördelas jämnt.",
+      "ready": "Klar att cykla!"
+    }
+  }
+}

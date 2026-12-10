@@ -8,7 +8,7 @@
             class="font-bold tz-text-primary leading-tight"
             :class="variant === 'compact' ? 'text-2xl sm:text-3xl' : 'text-lg'"
           >
-            {{ t('contactLocation.title') }}
+            {{ t('companyContact.locationMap.title') }}
           </component>
           <p
             v-if="variant !== 'compact'"
@@ -26,7 +26,7 @@
             rel="noopener noreferrer"
             class="tz-pill-button-standard-size flex w-full items-center justify-center rounded-full bg-white px-4 text-sm font-semibold text-slate-950 transition-colors hover:bg-white/90"
           >
-            {{ t('contactLocation.getDirections') }}
+            {{ t('companyContact.locationMap.getDirections') }}
           </a>
           <a
             v-if="googleMapsUrl"
@@ -35,7 +35,7 @@
             rel="noopener noreferrer"
             class="tz-pill-button-standard-size flex w-full items-center justify-center rounded-full border tz-border-subtle tz-surface-subtle px-4 text-sm font-semibold tz-text-primary/85 transition-colors hover:tz-surface-subtle hover:tz-text-primary"
           >
-            {{ t('contactLocation.openGoogle') }}
+            {{ t('companyContact.locationMap.openGoogle') }}
           </a>
           <a
             v-if="appleMapsUrl"
@@ -44,7 +44,7 @@
             rel="noopener noreferrer"
             class="tz-pill-button-standard-size flex w-full items-center justify-center rounded-full border tz-border-subtle tz-surface-subtle px-4 text-sm font-semibold tz-text-primary/85 transition-colors hover:tz-surface-subtle hover:tz-text-primary"
           >
-            {{ t('contactLocation.openApple') }}
+            {{ t('companyContact.locationMap.openApple') }}
           </a>
         </div>
       </div>
@@ -59,7 +59,7 @@
           <StorefrontImage
             v-if="contactLocation.previewImageSrc && !previewImageFailed"
             :src="contactLocation.previewImageSrc"
-            :alt="t('contactLocation.previewAlt')"
+            :alt="t('companyContact.locationMap.previewAlt')"
             class="w-full object-cover"
             :class="mapHeightClass"
             preset="content"
@@ -70,7 +70,7 @@
           <div class="absolute inset-0 bg-slate-900/10"></div>
           <div class="absolute inset-0 flex items-center justify-center px-4">
             <span class="px-5 py-2.5 rounded-full text-sm font-semibold tz-surface-card tz-text-primary backdrop-blur-sm border tz-border-subtle">
-              {{ t('contactLocation.loadMap') }}
+              {{ t('companyContact.locationMap.loadMap') }}
             </span>
           </div>
         </button>
@@ -84,7 +84,7 @@
             allowfullscreen
             loading="lazy"
             referrerpolicy="strict-origin-when-cross-origin"
-            :title="t('contactLocation.iframeTitle')"
+            :title="t('companyContact.locationMap.iframeTitle')"
           ></iframe>
         </ClientOnly>
       </div>

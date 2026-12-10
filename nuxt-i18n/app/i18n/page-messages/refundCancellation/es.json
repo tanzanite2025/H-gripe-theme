@@ -1,0 +1,44 @@
+{
+  "title": "Política de reembolsos y cancelaciones",
+  "cancellation": {
+    "intro": "Las solicitudes de cancelación de pedidos personalizados se gestionan según la fase de pago y tramitación.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Antes de que comience la fabricación o el corte de materiales",
+        "title": "Puedes solicitar la cancelación",
+        "body": "Puedes solicitar la cancelación mientras no hayan comenzado ni la fabricación ni el corte de materiales. El reembolso íntegro solo es posible si todavía no se han destinado materiales ni mano de obra al pedido personalizado y está sujeto a la revisión del pedido."
+      },
+      "afterProduction": {
+        "label": "Una vez iniciada la fabricación o el corte de materiales",
+        "title": "La cancelación está sujeta a restricciones",
+        "body": "Una vez iniciada la fabricación o el corte, puede que ya no sea posible cancelar directamente. Si se aprueba la cancelación, se podrá deducir entre un 15 y un 20 % en concepto de gastos de gestión del pedido personalizado o de reposición, por los materiales y el trabajo ya comprometidos."
+      },
+      "shipped": {
+        "label": "Pedido enviado",
+        "title": "Sigue el procedimiento habitual de devolución",
+        "body": "Tras el envío ya no se admite la cancelación directa. Recibe primero el paquete y, si el pedido cumple los requisitos, sigue el procedimiento habitual de devolución."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Entrega de pedidos de importe elevado",
+    "title": "Firma obligatoria para pedidos de 750 USD o más",
+    "body": "Los pedidos por un importe total de 750 USD o más requieren una firma en persona en el momento de la entrega. Este requisito forma parte de nuestro procedimiento de entrega y prevención de disputas."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Política de reembolsos y cancelaciones no disponible",
+      "description": "Contacta con atención al cliente si necesitas ayuda con una cancelación, devolución o reembolso."
+    },
+    "loading": {
+      "title": "Cargando la política de reembolsos y cancelaciones",
+      "description": "Estamos preparando los detalles de la política vigente."
+    },
+    "fallbackNotice": {
+      "title": "Política estándar de reembolsos y cancelaciones",
+      "description": "Si la política solicitada no está disponible, se muestra la versión estándar."
+    },
+    "contactSupport": "Contactar con atención al cliente",
+    "lastUpdated": "Última actualización el {date}"
+  }
+}

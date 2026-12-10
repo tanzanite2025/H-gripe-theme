@@ -3,6 +3,19 @@
     "loading": "Memuatkan menu…",
     "loadFailed": "Menu tidak dapat dimuatkan. Sila cuba lagi."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Navigasi utama mudah alih",
+    "previousCategories": "Kategori sebelumnya",
+    "nextCategories": "Kategori seterusnya",
+    "sections": {
+      "products": "Kedai",
+      "technology": "Teknologi",
+      "resources": "Sumber",
+      "support": "Sokongan",
+      "company": "Syarikat",
+      "guides": "Panduan"
+    }
+  },
   "searchHint": {
     "title": "Cari produk dan FAQ",
     "body": "Klik untuk mencari produk, FAQ dan banyak lagi."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Cari produk mengikut nama atau kata kunci.",
+      "faqDescription": "Cari soalan dan jawapan dalam FAQ kami.",
+      "pagesDescription": "Cari halaman mengikut tajuk, kata kunci atau URL.",
+      "blogDescription": "Terokai artikel dan topik di blog kami."
     }
   }
 }

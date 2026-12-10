@@ -1,0 +1,133 @@
+{
+  "title": "Partner globali",
+  "seo": {
+    "title": "Partner globali e rete di produzione OEM/ODM",
+    "factoryTitle": "Fabbrica di ruote per biciclette {brandName}",
+    "description": "Scopri la nostra rete globale di partnership per la produzione di biciclette. Dalla sede di Xiamen forniamo cerchi in carbonio OEM/ODM, assemblaggio di ruote di precisione e mozzi silenziosi a oltre {brandPartnersMinimumCount}+ marchi in più di {countriesAndRegionsMinimumCount}+ paesi."
+  },
+  "hero": {
+    "tagline": "Componenti per ruote e partnership per marchi, rivenditori, assemblatori di ruote e squadre agonistiche"
+  },
+  "partnershipChannels": {
+    "title": "Scegli il tuo canale di partnership",
+    "description": "Tre modalità di collaborazione pensate per la tua attività o il tuo progetto ciclistico.",
+    "conditionsNote": "Le condizioni di partnership vengono concordate per ogni progetto. Quantità minime OEM/ODM, costi dei campioni e altre spese di progetto vengono confermati nel preventivo.",
+    "contactEyebrow": "La tua richiesta di partnership",
+    "contactPanelTitle": "Parliamo delle tue esigenze di partnership",
+    "contactPanelDescription": "Presenta il tuo progetto via e-mail o tramite la chat del servizio clienti e discuti le condizioni di partnership applicabili.",
+    "oemOdmDetails": "Capacità e processo OEM/ODM",
+    "oemOdm": {
+      "audience": "Per marchi di biciclette e team di prodotto",
+      "description": "Sviluppa cerchi a marchio privato e set di ruote personalizzati in base ai requisiti del tuo prodotto.",
+      "features": {
+        "tooling": "Sviluppo di stampi dedicati e progettazione del prodotto",
+        "privateLabelAndWheelsets": "Cerchi in carbonio a marchio privato e set di ruote personalizzati in grandi quantità",
+        "drawingsAndSampleTesting": "Disegni tecnici e test dei campioni"
+      },
+      "cta": "Discuti quantità minime e tempi di consegna OEM",
+      "contactDescription": "Descrivici il prodotto, le esigenze di personalizzazione e la quantità prevista, così potremo discutere i minimi OEM/ODM, i test dei campioni e i tempi di consegna.",
+      "emailSubject": "Richiesta OEM/ODM: quantità minime e tempi di consegna"
+    },
+    "dealerBuilder": {
+      "audience": "Per negozi di biciclette e assemblatori indipendenti di ruote",
+      "description": "Acquista componenti per il tuo negozio o la tua attività di assemblaggio tramite il nostro canale all’ingrosso.",
+      "features": {
+        "mixedOrders": "Piccoli ordini misti di prodotti diversi",
+        "technicalSupport": "Supporto dedicato alla scelta dei prodotti e all’assemblaggio delle ruote",
+        "wholesalePricing": "Prezzi all’ingrosso per rivenditori e assemblatori"
+      },
+      "cta": "Discuti la vendita all’ingrosso per negozi e assemblatori",
+      "contactDescription": "Presenta il tuo negozio o la tua attività di assemblaggio, le esigenze di acquisto e il mercato di riferimento per parlare di collaborazione all’ingrosso, ordini misti e supporto tecnico.",
+      "emailSubject": "Richiesta all’ingrosso per rivenditore / assemblatore"
+    },
+    "teamsAndAmbassadors": {
+      "audience": "Per club e ciclisti professionisti e amatoriali",
+      "description": "Parliamo di sponsorizzazioni e convalida dell’attrezzatura attraverso allenamenti, uscite e gare.",
+      "features": {
+        "clubsAndRiders": "Collaborazioni con club e ciclisti locali e internazionali",
+        "sponsorship": "Proposte di sponsorizzazione e supporto per l’attrezzatura",
+        "equipmentValidation": "Convalida dell’attrezzatura e feedback da allenamenti e gare"
+      },
+      "cta": "Proponi una partnership con un team o un ambasciatore",
+      "contactDescription": "Presenta il tuo club o il tuo profilo di ciclista, le attività previste e le esigenze di attrezzatura per discutere del supporto alla sponsorizzazione e della convalida dell’attrezzatura.",
+      "emailSubject": "Proposta di partnership con team agonistico / ambasciatore"
+    }
+  },
+  "stats": {
+    "asOf": "Aggiornato al",
+    "countries": {
+      "label": "Paesi / regioni",
+      "description": "Paesi e regioni in cui abbiamo operato."
+    },
+    "brandPartners": {
+      "label": "Marchi partner",
+      "description": "Marchi con cui abbiamo collaborato a progetti OEM/ODM."
+    },
+    "productsDelivered": {
+      "label": "Prodotti consegnati",
+      "description": "Spedizioni cumulative di componenti per ruote."
+    }
+  },
+  "certificationsAndStandards": {
+    "title": "Certificazioni e standard",
+    "description": "Omologazioni per le gare, test secondo gli standard e supporto alla conformità all’esportazione per i prodotti interessati.",
+    "uci": {
+      "title": "Omologazione UCI per le gare",
+      "description": "I modelli di ruote approvati soddisfano i requisiti dell’Union Cycliste Internationale per l’uso nelle competizioni idonee."
+    },
+    "iso": {
+      "title": "Standard di sicurezza e dimensionali",
+      "description": "I prodotti soddisfano i test di sicurezza per biciclette ISO 4210 e i requisiti dimensionali ISO 5775 per pneumatici e cerchi."
+    },
+    "sgs": {
+      "title": "Test di fatica al tamburo da 100.000 cicli",
+      "description": "I set di ruote hanno superato il test dinamico di fatica al tamburo SGS per oltre 100.000 cicli, volto a valutare la durata sotto carichi ripetuti."
+    },
+    "exportCompliance": {
+      "title": "Conformità internazionale all’esportazione",
+      "description": "I prodotti interessati dispongono della certificazione TÜV e della documentazione di conformità CE per i rispettivi mercati di destinazione."
+    },
+    "scopeNote": "Le certificazioni e i test si applicano a specifici modelli di prodotto. Consulta i certificati e i rapporti corrispondenti per conoscerne ambito e risultati.",
+    "contactCta": "Richiedi certificati e rapporti di prova"
+  },
+  "confidentiality": "Rispettiamo gli accordi di riservatezza dei partner relativi ai loro marchi e progetti. I dati sulle partnership comprendono collaborazioni pubbliche e riservate. La mappa e l’elenco mostrano solo le informazioni che entrambe le parti hanno autorizzato a pubblicare.",
+  "whyPartner": {
+    "title": "Come collaboriamo con te",
+    "trust": {
+      "title": "Comunicazione sul progetto",
+      "description": "Discuti specifiche dei prodotti, prezzi e tempistiche del tuo progetto."
+    },
+    "technology": {
+      "title": "Sviluppo del prodotto",
+      "description": "Esamina i requisiti di progettazione, campionatura e produzione per cerchi, mozzi e assemblaggi di ruote."
+    },
+    "support": {
+      "title": "Coordinamento delle consegne",
+      "description": "Coordina imballaggio, spedizione e domande successive per ogni progetto."
+    }
+  },
+  "map": {
+    "title": "Avvia la tua partnership a Xiamen",
+    "description": "Componenti per ruote e servizi di partnership per marchi, negozi di biciclette e squadre ciclistiche in tutto il mondo.",
+    "directoryTitle": "Partner e punti di contatto",
+    "directoryHeading": "Elenco pubblico dei partner",
+    "contactEyebrow": "Richieste di partnership",
+    "contactTitle": "Lavoriamo insieme al tuo prossimo progetto",
+    "contactDescription": "Marchi, negozi di biciclette e squadre ciclistiche possono contattarci per discutere prodotti e opportunità di partnership.",
+    "contactCta": "Discuti una partnership",
+    "locationHeading": "Punti di contatto",
+    "xiamenLocation": "Xiamen, Cina",
+    "contactTeam": "Team di contatto",
+    "xiamenContactMarker": "Xiamen · Team di contatto",
+    "contactLocationDescription": "Il nostro team di Xiamen coordina lo sviluppo dei prodotti, gli approvvigionamenti e le richieste di progetto.",
+    "partnerWebsite": "Visita il sito web del partner",
+    "svgTitle": "Mappa dei partner e del team di contatto a Xiamen",
+    "svgDescription": "Una semplice mappa del mondo con il team di contatto a Xiamen, in Cina.",
+    "svgDescriptionWithPartners": "Una mappa del mondo con il team di contatto di Xiamen e i partner che hanno autorizzato la pubblicazione. Seleziona un partner tramite un indicatore sulla mappa o dall’elenco.",
+    "partnerTypes": {
+      "oemOdm": "Partner di marca OEM/ODM",
+      "dealerBuilder": "Negozio di biciclette / assemblatore di ruote",
+      "teamsAndAmbassadors": "Squadra / ambasciatore del ciclismo"
+    }
+  }
+}

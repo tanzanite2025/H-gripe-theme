@@ -1,0 +1,47 @@
+{
+  "title": "Guía de espacio libre entre neumático y cuadro",
+  "intro": "Con los neumáticos especialmente anchos, suele surgir la duda de si cabrán en el cuadro. Como los modelos de bicicleta varían mucho, no podemos comprobar todos los cuadros. Las tablas siguientes muestran valores de referencia de anchura y diámetro de neumáticos tomados de los gráficos de Schwalbe. Antes de instalar el neumático, compare estos valores con el espacio disponible en el cuadro, la horquilla y las vainas. Las medidas reales pueden variar según la anchura interior de la llanta, la presión, la carga y la combinación de neumático y llanta.",
+  "measurement": {
+    "title": "Entienda las medidas A, B y C antes de comprobar el espacio del cuadro",
+    "intro": "A es la anchura horizontal máxima. Schwalbe indica B y C como diámetros: el diámetro máximo y el diámetro del hombro a la anchura máxima. El diagrama utiliza flechas verticales para mostrar los puntos superiores de medición correspondientes desde la referencia del hombro de la llanta.",
+    "important": "Importante: B y C no son la altura de un solo lado desde el borde de la llanta. Para estimar la altura sobre el hombro de la llanta, reste el diámetro del asiento del talón de la llanta al diámetro indicado y divida el resultado entre dos.",
+    "items": {
+      "width": {
+        "title": "Anchura máxima del neumático",
+        "body": "La medida exterior más ancha del neumático montado, de taco exterior a taco exterior, con la presión máxima. Use A para comprobar el espacio lateral entre el neumático y el cuadro, la horquilla o las vainas."
+      },
+      "diameter": {
+        "title": "Diámetro exterior máximo",
+        "body": "Valor de Schwalbe para el diámetro máximo del neumático y la rueda montados. Es el diámetro exterior completo entre los puntos más altos de la banda de rodadura inflada o sus tacos. Use B para comprobar el mayor volumen radial total. Para calcular la altura de un solo lado sobre el hombro de la llanta, use (B - diámetro del asiento del talón de la llanta) / 2."
+      },
+      "shoulder": {
+        "title": "Diámetro del hombro a la anchura máxima",
+        "body": "Diámetro del hombro de Schwalbe, medido en el punto donde el neumático alcanza su anchura máxima. Es el diámetro completo a esa altura del hombro, normalmente cerca de los tacos exteriores de un neumático con tacos. Para calcular la altura de un solo lado sobre el hombro de la llanta, use (C - diámetro del asiento del talón de la llanta) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "con la anchura máxima del neumático, el diámetro máximo del neumático y el diámetro del hombro a la anchura máxima, medidos en milímetros",
+    "headers": {
+      "wheelSize": "Tamaño de rueda",
+      "etrto": "Tamaño ETRTO",
+      "tire": "Modelo de neumático",
+      "maxWidth": "Anchura máxima (A)",
+      "maxDiameter": "Diámetro máximo (B)",
+      "shoulderDiameter": "Diámetro del hombro a la anchura máxima (C)"
+    },
+    "tables": {
+      "24-26-inch": "Espacio del cuadro para neumáticos de 24 y 26 pulgadas",
+      "27-29-inch": "Espacio del cuadro para neumáticos de 27, 27,5, 28 y 29 pulgadas"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagrama de las medidas de espacio entre neumático y cuadro: A anchura máxima, B diámetro máximo y C diámetro del hombro",
+    "measurementCaption": "Diagrama de medición de las dimensiones A, B y C",
+    "chart2729Alt": "Gráfico Schwalbe del espacio del cuadro para neumáticos de 27,5, 28 y 29 pulgadas",
+    "chart2729Caption": "Gráfico de referencia: neumáticos de 27,5, 28 y 29 pulgadas",
+    "chart2426Alt": "Gráfico Schwalbe del espacio del cuadro para neumáticos de 24 y 26 pulgadas",
+    "chart2426Caption": "Gráfico de referencia: neumáticos de 24 y 26 pulgadas"
+  },
+  "sourceChartsTitle": "Imágenes de los gráficos originales"
+}

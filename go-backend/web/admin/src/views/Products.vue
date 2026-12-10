@@ -85,6 +85,7 @@
       :brands="brands"
       :product-categories="standardProductCategories"
       :carbon-rim-system-category-display-path="carbonRimSystemCategoryDisplayPath"
+      :carbon-spoke-system-category-display-path="carbonSpokeSystemCategoryDisplayPath"
       :brand-select-value="brandSelectValue"
       :default-variant-index="defaultVariantIndex"
       :product-category-select-value="productCategorySelectValue"
@@ -299,11 +300,55 @@
       @retry-supplier-cost="retrySupplierCost"
     />
 
+    <SpokeNippleDedicatedProductEditorDialog
+      v-if="activeProductEditorKind === 'spoke-nipple'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :submitting="submitting"
+      :form="productForm"
+      :errors="formErrors"
+      :spoke-nipples-system-category-display-path="spokeNipplesSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="afterSalesTemplates"
+      :packaging-templates="packagingTemplates"
+      :customs-classifications="availableCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      :supplier-cost-visible="canViewSupplierCost"
+      :supplier-cost-can-edit="canEditSupplierCost"
+      :supplier-cost-loading="supplierCostLoading"
+      :supplier-cost-saving="supplierCostSaving"
+      :supplier-cost-pending="supplierCostPending"
+      :supplier-cost-error="supplierCostError"
+      :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+      :supplier-cost-drafts="supplierCostDraftRows"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+      @retry-supplier-cost="retrySupplierCost"
+    />
+
     <SpokeRepairKitProductEditorDialog
       v-model:open="spokeRepairKitDialogVisible"
       :mode="spokeRepairKitDialogMode"
       :product="spokeRepairKitEditingProduct"
-      :category-id="spokeRepairKitCategoryId"
+      :category-id="spokeRepairKitCategory?.id"
+      :category-display-path="spokeRepairKitCategoryDisplayPath"
       :brands="brands"
       :default-locale="supportedLanguages.defaultLocale.value"
       :currency="productForm.currency || 'USD'"
@@ -350,6 +395,7 @@ import BicycleTireDedicatedProductEditorDialog from '@/components/admin/product/
 import WheelsetDedicatedProductEditorDialog from '@/components/admin/product/WheelsetDedicatedProductEditorDialog.vue'
 import HubDedicatedProductEditorDialog from '@/components/admin/product/HubDedicatedProductEditorDialog.vue'
 import SpokesDedicatedProductEditorDialog from '@/components/admin/product/SpokesDedicatedProductEditorDialog.vue'
+import SpokeNippleDedicatedProductEditorDialog from '@/components/admin/product/SpokeNippleDedicatedProductEditorDialog.vue'
 import ProductFilterPanel from '@/components/admin/product/ProductFilterPanel.vue'
 import ProductTablePanel from '@/components/admin/product/ProductTablePanel.vue'
 import ProductTranslationGroupDialog from '@/components/admin/product/ProductTranslationGroupDialog.vue'
@@ -369,6 +415,7 @@ import {
 } from '@/lib/productSupplierCostLegacyPermissionCodes'
 import { useAuthStore } from '@/stores/auth'
 import type { ProductTranslation, ProductTranslationGroup } from '@/modules/product/productEditorTypes'
+import { resolveEnabledSystemProductCategoryPath } from '@/modules/product/requiredSystemProductCategorySelection'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -466,9 +513,11 @@ const {
   defaultVariantIndex,
   productCategorySelectValue,
   carbonRimSystemCategoryDisplayPath,
+  carbonSpokeSystemCategoryDisplayPath,
   bicycleTireSystemCategoryDisplayPath,
   wheelsetSystemCategoryDisplayPath,
   spokesSystemCategoryDisplayPath,
+  spokeNipplesSystemCategoryDisplayPath,
   hubSystemCategoryDisplayPath,
   brandSelectValue,
   setProductCategory,
@@ -519,17 +568,16 @@ const {
 })
 
 const creationTypeDialogVisible = ref(false)
-const activeProductEditorKind = ref<'generic' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke'>('generic')
+const activeProductEditorKind = ref<'generic' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke' | 'spoke-nipple'>('generic')
 const spokeRepairKitDialogVisible = ref(false)
 const spokeRepairKitDialogMode = ref<'create' | 'edit'>('create')
 const spokeRepairKitEditingProduct = ref<AdminProductRecord | null>(null)
 
-const spokeRepairKitCategoryId = computed<number | null>(() => {
-  const category = productCategories.value.find((item) => item.slug === 'spoke-repair-kits')
-  return category?.id ?? null
-})
+const spokeRepairKitCategorySlug = 'spoke-repair-kits'
+const spokeRepairKitCategory = ref<ProductCategoryRecord | null>(null)
+const spokeRepairKitCategoryDisplayPath = ref('')
 const standardProductCategories = computed(() => productCategories.value.filter((item) => {
-  if (item.slug === 'spoke-repair-kits') return false
+  if (item.slug === spokeRepairKitCategorySlug) return false
   if (item.slug === 'spokes') return false
   if (item.slug === 'hub') return false
   if (item.slug !== 'wheelset') return true
@@ -538,32 +586,35 @@ const standardProductCategories = computed(() => productCategories.value.filter(
 
 const isSpokeRepairKitProduct = (product: AdminProductRecord): boolean => {
   const categorySlug = String(product.product_category?.slug || product.product_category_slug || '').trim().toLowerCase()
-  if (categorySlug === 'spoke-repair-kits') return true
+  if (categorySlug === spokeRepairKitCategorySlug) return true
 
   // Keep the admin route aligned with backend compatibility fallback for
   // older rows whose relation exists but category assignment is missing.
   return Array.isArray(product.spoke_repair_kit_models) && product.spoke_repair_kit_models.length > 0
 }
 
-const ensureSpokeRepairKitCategory = async (): Promise<number | null> => {
-  if (!spokeRepairKitCategoryId.value) await fetchProductCategories()
-  return spokeRepairKitCategoryId.value
+const loadRequiredSpokeRepairKitSystemCategory = async (): Promise<boolean> => {
+  try {
+    const { flat } = await productCategoryApi.list({ include_disabled: true })
+    const { category, path } = resolveEnabledSystemProductCategoryPath(flat, spokeRepairKitCategorySlug, '辐条修补件')
+    spokeRepairKitCategory.value = category
+    spokeRepairKitCategoryDisplayPath.value = path.map(item => item.name).join(' → ')
+    return true
+  } catch (error) {
+    toast.error(error instanceof Error ? error.message : '读取辐条修补件分类失败，请重试')
+    return false
+  }
 }
 
 const openSpokeRepairKitCreateDialog = async (): Promise<void> => {
+  if (!await loadRequiredSpokeRepairKitSystemCategory()) return
   spokeRepairKitDialogMode.value = 'create'
   spokeRepairKitEditingProduct.value = null
   spokeRepairKitDialogVisible.value = true
-
-  const categoryID = await ensureSpokeRepairKitCategory()
-  if (!categoryID) toast.error('辐条修补件分类尚未加载，保存前请重试')
 }
 
 const openSpokeRepairKitEditDialog = async (product: AdminProductRecord): Promise<void> => {
-  if (!await ensureSpokeRepairKitCategory()) {
-    toast.error('辐条修补件分类尚未加载，请稍后重试')
-    return
-  }
+  if (!await loadRequiredSpokeRepairKitSystemCategory()) return
   try {
     const detail = await productApi.get(product.id)
     spokeRepairKitDialogMode.value = 'edit'
@@ -604,7 +655,16 @@ const handleCreationTypeContinue = async (type: ProductCreationType): Promise<vo
     await showGenericCreateDialog('spoke')
     return
   }
+  if (type === 'spoke-nipple') {
+    activeProductEditorKind.value = 'spoke-nipple'
+    await showGenericCreateDialog('spoke_nipple')
+    return
+  }
   activeProductEditorKind.value = 'generic'
+  if (type === 'carbon-spoke') {
+    await showGenericCreateDialog('carbon_spoke')
+    return
+  }
   await showGenericCreateDialog(type === 'carbon-rim' ? 'carbon_rim' : '')
 }
 
@@ -621,7 +681,9 @@ const openProductEditDialog = async (product: AdminProductRecord): Promise<void>
         ? 'hub'
         : product.product_type === 'spoke'
           ? 'spoke'
-          : 'generic'
+          : product.product_type === 'spoke_nipple'
+            ? 'spoke-nipple'
+            : 'generic'
   await showGenericEditDialog(product)
 }
 

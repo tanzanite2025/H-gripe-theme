@@ -28,61 +28,67 @@
     <div class="spoke-interlacing-step__input-panel">
       <div class="spoke-interlacing-step__input-copy">
         <span class="spoke-interlacing-step__input-kicker">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacingInputKicker', '第 4 步输入') }}
+          {{ t(
+            isCompensationStage
+              ? 'resourcesSpokeCalculator.calculator.physicalCorrections.compensationInputKicker'
+              : 'resourcesSpokeCalculator.calculator.physicalCorrections.interlacingInputKicker',
+            isCompensationStage ? '第 4-3 步 · 填写补偿' : '第 4-2 步 · 选择是否压条',
+          ) }}
         </span>
-        <strong class="spoke-interlacing-step__input-label">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacingInputLabel', '交叉压条折线') }}
-        </strong>
+        <div class="spoke-interlacing-step__input-label-row">
+          <strong class="spoke-interlacing-step__input-label">
+            {{ t(
+              isCompensationStage
+                ? 'resourcesSpokeCalculator.calculator.physicalCorrections.compensationInputLabel'
+                : 'resourcesSpokeCalculator.calculator.physicalCorrections.interlacingInputLabel',
+              isCompensationStage ? '压条与辐条拉长补偿' : '是否在交叉点压条',
+            ) }}
+          </strong>
+          <QuickBuyLocalizedHelpQuestionMarkDialog
+            :title="t(
+              isCompensationStage
+                ? 'resourcesSpokeCalculator.calculator.physicalCorrections.compensationHelpDialogTitle'
+                : 'resourcesSpokeCalculator.calculator.physicalCorrections.interlacingHelpDialogTitle',
+              isCompensationStage ? '压条补偿填写说明' : '交叉压条选择说明',
+            )"
+            :content="t(
+              isCompensationStage
+                ? 'resourcesSpokeCalculator.calculator.physicalCorrections.compensationInputNote'
+                : 'resourcesSpokeCalculator.calculator.physicalCorrections.interlacingInputNote',
+              isCompensationStage
+                ? '补偿量取决于辐条截面、厚度和花鼓出条角度，请按实际结构填写。'
+                : '补偿量不是固定值：不同辐条形状和花鼓结构会产生不同结果；不确定时可以选择“否”。',
+            )"
+            :trigger-aria-label="t(
+              isCompensationStage
+                ? 'resourcesSpokeCalculator.calculator.physicalCorrections.compensationHelpDialogTrigger'
+                : 'resourcesSpokeCalculator.calculator.physicalCorrections.interlacingHelpDialogTrigger',
+              isCompensationStage ? '查看压条补偿填写说明' : '查看交叉压条选择说明',
+            )"
+            :trigger-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.helpLabel', '说明')"
+            :close-label="t('resourcesSpokeCalculator.calculator.physicalCorrections.closeHelpDialog', '关闭')"
+            show-mobile-backdrop
+          />
+        </div>
         <p class="spoke-interlacing-step__input-help">
-          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacingPairHelp', '请分别设置前轮和后轮是否在交叉点压条；选择“是”后，按实际辐条和花鼓结构填写补偿量。') }}
+          {{ t(
+            isCompensationStage
+              ? 'resourcesSpokeCalculator.calculator.physicalCorrections.compensationPairHelp'
+              : 'resourcesSpokeCalculator.calculator.physicalCorrections.interlacingPairHelp',
+            isCompensationStage
+              ? '只为选择了压条的轮组填写实际补偿量；辐条拉长补偿为全局可选。'
+              : '请分别选择前轮和后轮是否在交叉点压条。',
+          ) }}
         </p>
-        <div class="spoke-interlacing-step__input-note" role="note">
-          <span class="spoke-interlacing-step__input-note-icon" aria-hidden="true">⌁</span>
-          <p>
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacingInputNote', '补偿量不是固定值：例如等径 2.0 mm 圆辐条、不同厚度的扁辐条和变径辐条，会产生不同折线几何；不同花鼓的出条方向也可能使角度偏差不一致。市面上多数花鼓已不采用压条，长度影响通常较小，不确定时可直接选择“否”。') }}
-          </p>
-        </div>
-        <div class="spoke-interlacing-step__elongation-control">
-          <label for="spoke-elongation-compensation" class="spoke-interlacing-step__field">
-            <span>{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationCompensationLabel', '辐条拉长补偿') }}</span>
-            <span class="spoke-interlacing-step__unit-field">
-              <input
-                id="spoke-elongation-compensation"
-                :value="props.spokeElongationCompensation ?? ''"
-                type="number"
-                min="0"
-                max="5"
-                step="0.01"
-                inputmode="decimal"
-                :placeholder="t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationCompensationPlaceholder', '例如 1.18')"
-                @input="updateElongationCompensation"
-              />
-              <span>mm</span>
-            </span>
-          </label>
-          <p class="spoke-interlacing-step__elongation-help">
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationCompensationHelp', '留空表示不使用手动拉长补偿；数值会同时应用到前轮和后轮。') }}
-          </p>
-          <a
-            class="spoke-interlacing-step__elongation-guide-button"
-            :href="spokeElongationGuidePath"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationGuideButton', '打开辐条型号拉长数据') }}
-            <span aria-hidden="true">↗</span>
-          </a>
-        </div>
       </div>
 
       <div class="spoke-interlacing-step__wheel-grid">
         <fieldset class="spoke-interlacing-step__wheel-card">
           <legend>{{ t('resourcesSpokeCalculator.calculator.frontWheel') }}</legend>
-          <p class="spoke-interlacing-step__wheel-note">
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.frontInterlacingNote', '前轮交叉点') }}
-          </p>
-          <label for="spoke-interlacing-front" class="spoke-interlacing-step__field">
-            <span>{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacing', '交叉处是否压条') }}</span>
+          <label v-if="showInterlacingSelection" for="spoke-interlacing-front" class="spoke-interlacing-step__field">
+            <span :class="{ 'spoke-interlacing-step__field-accessible-label': isInterlacingSelectionStage }">
+              {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacing', '交叉处是否压条') }}
+            </span>
             <SpokeCalculatorSelect
               id="spoke-interlacing-front"
               :model-value="props.frontInterlacing"
@@ -91,7 +97,7 @@
             />
           </label>
           <label
-            v-if="props.frontInterlacing === 'on' && (props.frontCrossing ?? 0) > 0"
+            v-if="showCompensationInputs && props.frontInterlacing === 'on' && (props.frontCrossing ?? 0) > 0"
             for="spoke-interlace-compensation-front"
             class="spoke-interlacing-step__field"
           >
@@ -111,15 +117,20 @@
               <span>mm</span>
             </span>
           </label>
+          <p
+            v-else-if="isCompensationStage"
+            class="spoke-interlacing-step__not-applicable"
+          >
+            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.frontInterlacingNotApplicable', '前轮未选择压条，无需填写') }}
+          </p>
         </fieldset>
 
         <fieldset class="spoke-interlacing-step__wheel-card">
           <legend>{{ t('resourcesSpokeCalculator.calculator.rearWheel') }}</legend>
-          <p class="spoke-interlacing-step__wheel-note">
-            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.rearInterlacingNote', '后轮交叉点') }}
-          </p>
-          <label for="spoke-interlacing-rear" class="spoke-interlacing-step__field">
-            <span>{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacing', '交叉处是否压条') }}</span>
+          <label v-if="showInterlacingSelection" for="spoke-interlacing-rear" class="spoke-interlacing-step__field">
+            <span :class="{ 'spoke-interlacing-step__field-accessible-label': isInterlacingSelectionStage }">
+              {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.interlacing', '交叉处是否压条') }}
+            </span>
             <SpokeCalculatorSelect
               id="spoke-interlacing-rear"
               :model-value="props.rearInterlacing"
@@ -128,7 +139,7 @@
             />
           </label>
           <label
-            v-if="props.rearInterlacing === 'on' && (props.rearCrossing ?? 0) > 0"
+            v-if="showCompensationInputs && props.rearInterlacing === 'on' && (props.rearCrossing ?? 0) > 0"
             for="spoke-interlace-compensation-rear"
             class="spoke-interlacing-step__field"
           >
@@ -148,7 +159,45 @@
               <span>mm</span>
             </span>
           </label>
+          <p
+            v-else-if="isCompensationStage"
+            class="spoke-interlacing-step__not-applicable"
+          >
+            {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.rearInterlacingNotApplicable', '后轮未选择压条，无需填写') }}
+          </p>
         </fieldset>
+      </div>
+
+      <div v-if="showCompensationInputs" class="spoke-interlacing-step__elongation-control">
+        <label for="spoke-elongation-compensation" class="spoke-interlacing-step__field">
+          <span>{{ t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationCompensationLabel', '辐条拉长补偿') }}</span>
+          <span class="spoke-interlacing-step__unit-field">
+            <input
+              id="spoke-elongation-compensation"
+              :value="props.spokeElongationCompensation ?? ''"
+              type="number"
+              min="0"
+              max="5"
+              step="0.01"
+              inputmode="decimal"
+              :placeholder="t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationCompensationPlaceholder', '例如 1.18')"
+              @input="updateElongationCompensation"
+            />
+            <span>mm</span>
+          </span>
+        </label>
+        <p class="spoke-interlacing-step__elongation-help">
+          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationCompensationHelp', '留空表示不使用手动拉长补偿；数值会同时应用到前轮和后轮。') }}
+        </p>
+        <NuxtLink
+          class="spoke-interlacing-step__elongation-guide-button"
+          :to="spokeElongationGuidePath"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.elongationGuideButton', '打开辐条型号拉长数据') }}
+          <span aria-hidden="true">↗</span>
+        </NuxtLink>
       </div>
     </div>
 
@@ -163,6 +212,7 @@ import { useI18n, useLocalePath } from '#imports'
 import SpokeCalculatorSelect from '~/components/SpokeCalculatorSelect.vue'
 import SpokePhysicsDiagrams from '~/components/SpokePhysicsDiagrams.vue'
 import SpokeStepNavigation from '~/components/SpokeStepNavigation.vue'
+import QuickBuyLocalizedHelpQuestionMarkDialog from '~/components/quick-buy/QuickBuyLocalizedHelpQuestionMarkDialog.vue'
 import type { SpokeInterlacing } from '~/types/spokeCalculator'
 
 const { t } = useI18n()
@@ -171,6 +221,7 @@ const spokeElongationGuidePath = localePath('/tools/spoke-stress-relief-mechanic
 
 const props = withDefaults(defineProps<{
   embedded?: boolean
+  stage?: 'combined' | 'interlacing' | 'compensation'
   currentStep?: number
   frontInterlacing?: SpokeInterlacing
   rearInterlacing?: SpokeInterlacing
@@ -182,6 +233,7 @@ const props = withDefaults(defineProps<{
 }>(), {
   currentStep: 4,
   embedded: false,
+  stage: 'combined',
   frontInterlacing: 'off',
   rearInterlacing: 'off',
   frontCompensation: null,
@@ -190,6 +242,11 @@ const props = withDefaults(defineProps<{
   frontCrossing: 3,
   rearCrossing: 3,
 })
+
+const isCompensationStage = computed(() => props.stage === 'compensation')
+const isInterlacingSelectionStage = computed(() => props.stage === 'interlacing')
+const showInterlacingSelection = computed(() => props.stage !== 'compensation')
+const showCompensationInputs = computed(() => props.stage !== 'interlacing')
 
 const emit = defineEmits<{
   'select-step': [step: number]
@@ -350,6 +407,34 @@ const updateElongationCompensation = (event: Event) => {
   line-height: 1.35;
 }
 
+.spoke-interlacing-step__input-label-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.spoke-interlacing-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label) {
+  min-height: 2rem;
+  border: 1px solid rgba(217, 119, 6, 0.28);
+  color: #b45309;
+  background: rgba(245, 158, 11, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(217, 119, 6, 0.08);
+  animation: none;
+}
+
+.spoke-interlacing-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label:hover) {
+  color: #ffffff;
+  background: #b45309;
+}
+
+.spoke-interlacing-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label .quickbuy-localized-help-question-trigger__icon) {
+  background: rgba(217, 119, 6, 0.16);
+}
+
+.spoke-interlacing-step__input-label-row :deep(.quickbuy-localized-help-question-trigger--with-label:hover .quickbuy-localized-help-question-trigger__icon) {
+  background: rgba(255, 255, 255, 0.2);
+}
+
 .spoke-interlacing-step__input-help {
   margin: 4px 0 0;
   color: var(--interlacing-step-muted);
@@ -357,42 +442,11 @@ const updateElongationCompensation = (event: Event) => {
   line-height: 1.45;
 }
 
-.spoke-interlacing-step__input-note {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 9px 10px;
-  border: 1px solid rgba(217, 119, 6, 0.24);
-  border-radius: 12px;
-  background: rgba(255, 251, 235, 0.82);
-  color: #92400e;
-  font-size: 14px;
-  line-height: 1.45;
-}
-
-.spoke-interlacing-step__input-note-icon {
-  display: inline-flex;
-  width: 1.35rem;
-  height: 1.35rem;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 9999px;
-  background: rgba(217, 119, 6, 0.14);
-  color: #b45309;
-  font-size: 14px;
-  font-weight: 900;
-}
-
-.spoke-interlacing-step__input-note p {
-  margin: 0;
-}
-
 .spoke-interlacing-step__elongation-control {
   display: grid;
+  grid-column: 1 / -1;
   gap: 7px;
-  margin-top: 12px;
+  margin-top: 0;
   padding: 10px;
   border: 1px solid rgba(14, 165, 233, 0.24);
   border-radius: 12px;
@@ -455,15 +509,11 @@ const updateElongationCompensation = (event: Event) => {
   font-weight: 900;
 }
 
-.spoke-interlacing-step__wheel-note {
-  margin: 0 0 10px;
-  padding: 6px 8px;
-  border-radius: 9999px;
-  background: rgba(5, 150, 105, 0.08);
-  color: #047857;
-  font-size: 14px;
-  font-weight: 800;
-  line-height: 1.35;
+.spoke-interlacing-step__not-applicable {
+  margin: 10px 0 0;
+  color: var(--interlacing-step-muted);
+  font-size: 13px;
+  line-height: 1.4;
   text-align: center;
 }
 
@@ -476,6 +526,17 @@ const updateElongationCompensation = (event: Event) => {
   font-size: 14px;
   font-weight: 900;
   line-height: 1.25;
+}
+
+.spoke-interlacing-step__field-accessible-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .spoke-interlacing-step__field:first-of-type {
@@ -532,14 +593,9 @@ const updateElongationCompensation = (event: Event) => {
 
 /* Reuse the exact stretch and interlacing diagrams, legends, and two-column
  * arrangement from the seven-tab engineering reference inside Step 6. */
-.spoke-interlacing-step__reference :deep(.physics-collapse-toggle),
 .spoke-interlacing-step__reference :deep(.schematic-nav),
 .spoke-interlacing-step__reference :deep(.diagram-panel:not(#diagram-interlace):not(#diagram-stretch)) {
   display: none !important;
-}
-
-.spoke-interlacing-step__reference :deep(.physics-collapse-content) {
-  display: block !important;
 }
 
 .spoke-interlacing-step__reference :deep(.diagram-panel#diagram-stretch),

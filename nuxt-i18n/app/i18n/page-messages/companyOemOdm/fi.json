@@ -1,0 +1,103 @@
+{
+  "title": "OEM & ODM",
+  "hero": {
+    "title": "Globaalit OEM- ja ODM-ratkaisut",
+    "description": "OEM-valmistus ja ODM-kehitys polkupyöräbrändeille, tuella vanteiden ja pyöräkertojen suunnittelussa, muottien kehittämisessä, näytteissä, testauksessa ja tuotannon suunnittelussa."
+  },
+  "navigation": {
+    "ariaLabel": "OEM- ja ODM-sivujen navigointi",
+    "allPartnershipOptions": "Kaikki kumppanuusvaihtoehdot"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM valmistus",
+      "description": "Sinun brändisi, tuotantomme. Hyödyntämällä täysin automatisoituja tuotantolinjojamme varmistamme, että jokainen vanne täyttää ISO/UCI-standardit ja tasainen laatu massatuotannossa.",
+      "features": {
+        "consistency": "Johdonmukaisuus massatuotannossa",
+        "capacity": "Skaalautuva tuotantokapasiteetti",
+        "confidentiality": "Tiukka luottamuksellisuus"
+      }
+    },
+    "odm": {
+      "title": "ODM-kehitys",
+      "description": "Tarjoamme konseptista todellisuuteen kehitystukea projektin tarpeisiin, mukaan lukien 3D-mallinnus, muottisuunnittelu, layup-suunnittelu ja aerodynaaminen analyysi.",
+      "features": {
+        "modeling": "3D-mallinnus ja muottien suunnittelu",
+        "layup": "Mukautetut suunnitelmat hiilikuitukerrosten asetteluun",
+        "aerodynamics": "Aerodynaaminen analyysi"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Miksi tehdä yhteistyötä kanssamme",
+    "drilling": {
+      "title": "Automaattinen poraus",
+      "description": "Oma koneisto, joka tukee mukautettuja reikien lukumäärää ja kulmia mille tahansa napageometrialle."
+    },
+    "molds": {
+      "title": "Ainutlaatuiset muotit",
+      "description": "Yksityinen muottien räätälöinti ainutlaatuista estetiikkaa, brändäystä ja aerodynaamista suorituskykyä varten."
+    },
+    "quality": {
+      "title": "Tiukka laadunvalvonta",
+      "description": "100% täysi tarkastus jokaiselle vanteelle. Standardit, jotka ylittävät ISO 4210 -standardin vaatimukset."
+    },
+    "layupAndMolding": {
+      "title": "Carbon Layup & Molding",
+      "description": "Valmistelemme hiilikuitukerrokset vanteen eri osiin ja muotoilemme vanteet sitten muoteissa lämmön ja paineen avulla."
+    },
+    "inHouseEquipment": {
+      "title": "Oma laitekehitys",
+      "description": "Suurin osa tuotantolaitteista on kehitetty itse tehtaan valmistusprosesseja varten."
+    },
+    "dedicatedResin": {
+      "title": "Omistettu hartsin kehittäminen",
+      "description": "Hartsin kehitys hiilivanteiden valmistuksen vaatimuksiin."
+    }
+  },
+  "process": {
+    "title": "Yhteistyöprosessi",
+    "steps": {
+      "consultation": "Konsultointi",
+      "engineering": "Tekniikka",
+      "prototyping": "Prototyyppien tekeminen",
+      "testing": "Testaus",
+      "production": "Tuotanto"
+    },
+    "stepDescriptions": {
+      "consultation": "Kohdista tuotetavoitteet, kohdemarkkinat ja odotettu tilausvalikoima.",
+      "engineering": "Tarkista piirustukset, tuoteviitteet ja tekniset vaatimukset sopiaksesi projektin laajuudesta.",
+      "prototyping": "Rakenna edustavia näytteitä sovituista suunnittelu- ja valmistusvaatimuksista.",
+      "testing": "Tarkista näyte- ja testitulokset ja kirjaa sitten kaikki tarvittavat suunnittelusäädöt.",
+      "production": "Vahvista lopullinen erittely, tilauslaajuus ja tuotantosuunnitelma ennen erävalmistusta."
+    }
+  },
+  "projectPreparation": {
+    "title": "Valmistaudu ensimmäiseen keskusteluusi",
+    "description": "Nämä tiedot auttavat meitä ymmärtämään projektia ja tunnistamaan oikean OEM- tai ODM-polun.",
+    "items": {
+      "product": {
+        "title": "Tuote ja kokoonpano",
+        "description": "Tuotetyyppi, vanneprofiili, pyöräsarjan kokoonpano tai navan vaatimukset."
+      },
+      "designReferences": {
+        "title": "Suunnitteluviitteet",
+        "description": "Olemassa olevat piirustukset, logo- ja viimeistelyviitteet, näytteet tai esimerkkituotteet."
+      },
+      "orderScope": {
+        "title": "Kehitys ja tilausalue",
+        "description": "Tarvitsetpa suunnittelutukea, näytteitä tai tuotantoa sekä likimääräisen määrän."
+      },
+      "marketRequirements": {
+        "title": "Markkinoiden vaatimukset",
+        "description": "Kohdemarkkinat ja sovellettavat tuotestandardit tai testausvaatimukset."
+      }
+    }
+  },
+  "cta": {
+    "title": "Oletko valmis rakentamaan brändiäsi?",
+    "description": "Jaa projektisi vaatimukset tiimimme kanssa ja keskustele OEM-tuotannon tai ODM-kehityksen seuraavista vaiheista.",
+    "button": "Keskustele OEM/ODM-projektista"
+  },
+  "feedbackTitle": "Anna palautetta OEM/ODM-palveluistamme"
+}

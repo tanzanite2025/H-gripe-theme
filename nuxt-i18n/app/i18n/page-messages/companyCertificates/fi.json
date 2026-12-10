@@ -1,0 +1,48 @@
+{
+  "title": "Sertifikaatit",
+  "hero": {
+    "title": "Sertifioitua",
+    "highlight": "laatua ja turvallisuutta",
+    "description": "Tuotteemme ovat UCI:n hyväksymiä ja ylittävät kansainvälisen ISO 4210 -standardin vaatimukset, mikä tukee turvallisuutta jokaisella ajokerralla."
+  },
+  "uci": {
+    "status": "Virallinen sertifiointi",
+    "title": "UCI:n hyväksymät kiekot",
+    "description": "Kiekkosarjamme ovat läpäisseet Union Cycliste Internationalen (UCI) edellyttämät tiukat iskunkestävyystestit. Ne on hyväksytty kaikkiin UCI:n hyväksymiin maantie-, rata- ja cyclocross-kilpailuihin.",
+    "viewWebsite": "Katso UCI:n verkkosivustolla",
+    "sticker": "UCI-hyväksytty\ntarra"
+  },
+  "standards": {
+    "title": "Kansainvälisten standardien mukaisuus",
+    "description": "Tarkastettu johtavissa riippumattomissa testauslaboratorioissa, kuten SGS:llä ja Intertekillä.",
+    "viewReport": "Katso raportti",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Polkupyörien turvallisuusvaatimukset — Osa 7: pyörien ja vanteiden testausmenetelmät."
+      },
+      "sgs": {
+        "title": "SGS:n iskunkestävyystesti",
+        "description": "Pystysuuntainen iskunkestävyystesti, jossa käytetään standardivaatimukset ylittäviä energiatasoja."
+      },
+      "intertek": {
+        "title": "Intertekin väsymistesti",
+        "description": "Dynaamiset väsymistestit varmistavat pitkäaikaisen kestävyyden ja luotettavuuden."
+      }
+    }
+  },
+  "internal": {
+    "title": "Sisäinen standardi",
+    "bodyBefore": "Emme tyydy vain täyttämään standardeja, vaan pyrimme nostamaan vaatimustasoa. Tiukoissa sisäisissä testeissämme kiekkoihin kohdistetaan tieolosuhteita simuloivia voimia, jotka ovat ",
+    "bodyHighlight": "120–150 %",
+    "bodyAfter": "ISO 4210:n vaatimuksia suurempia.",
+    "stats": {
+      "testCycles": "Testijaksot",
+      "qcInspection": "Laaduntarkastus",
+      "warrantyValue": "3 vuotta",
+      "warranty": "Takuu",
+      "support": "Tuki"
+    }
+  },
+  "feedbackTitle": "Kerro meille mielipiteesi sertifikaateistamme"
+}

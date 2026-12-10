@@ -2,9 +2,9 @@
   <Dialog :open="open" @update:open="requestBicycleTireProductEditorOpenChange">
     <DialogContent
       size="full"
+      mobile-height="available"
       data-bicycle-tire-product-editor-dialog
-      class="!flex h-[94dvh] max-h-[calc(100dvh-1rem)] !w-[95dvw] !max-w-[95dvw] flex-col gap-0 overflow-hidden p-0"
-      style="overflow: hidden;"
+      class="admin-product-editor-dialog flex h-[94dvh] max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 data-[size=full]:w-[95dvw]"
       @open-auto-focus="handleBicycleTireEditorOpenAutoFocus"
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
@@ -13,24 +13,19 @@
           <DialogDescription>商品技术规格保存在独立的外胎产品级数据中；制造商未提供的字段可以留空。</DialogDescription>
         </DialogHeader>
 
+        <ProductEditorSectionNavigation :sections="bicycleTireEditorSections" :scroll-container="scrollContainer" />
+
         <div
           ref="scrollContainer"
           class="min-h-0 min-w-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 pt-4 [scrollbar-gutter:stable]"
           @wheel.stop
           @touchmove.stop
         >
-          <ol class="grid gap-1.5 rounded-lg border border-dashed bg-muted/20 p-2 text-[14px] text-muted-foreground sm:grid-cols-2 xl:grid-cols-5">
-            <li v-for="step in bicycleTireEditorSteps" :key="step.no" class="flex min-w-0 items-center gap-2 rounded-md bg-background/70 px-2.5 py-1.5">
-              <span class="font-mono text-[14px] font-black text-primary">{{ step.no }}</span>
-              <strong class="min-w-0 truncate text-foreground">{{ step.label }}</strong>
-            </li>
-          </ol>
-
           <div v-if="Object.keys(errors).length" role="alert" class="rounded-lg border border-destructive/40 p-3 text-sm text-destructive">
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
 
-          <AdminFormSection id="bicycle-tire-basic-information" title="商品资料" description="填写商品名称、品牌和销售文案；分类固定为自行车外胎。">
+          <AdminFormSection id="bicycle-tire-basic-information" tabindex="-1" title="商品资料" description="填写商品名称、品牌和销售文案；分类固定为自行车外胎。">
             <div class="grid gap-4 md:grid-cols-3">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
@@ -84,6 +79,8 @@
           </AdminFormSection>
 
           <ProductCustomsSection
+            id="bicycle-tire-customs-information"
+            tabindex="-1"
             :form="form"
             :errors="errors"
             :customs-classifications="customsClassifications"
@@ -97,6 +94,7 @@
           />
 
           <BicycleTireDedicatedProductSpecificationFields
+            tabindex="-1"
             :specification="form.bicycle_tire_specification"
             :locked="Boolean(form.parent_id)"
             :error="errors.bicycle_tire_specification"
@@ -108,7 +106,7 @@
             @retry-catalog="emit('retry-schwalbe-tire-catalog')"
           />
 
-          <AdminFormSection id="bicycle-tire-sales-skus" title="销售 SKU 与库存" description="外胎技术规格属于商品；SKU 只维护实际销售编码、价格、履约重量、物流模板和库存。">
+          <AdminFormSection id="bicycle-tire-sales-skus" tabindex="-1" title="销售 SKU 与库存" description="外胎技术规格属于商品；SKU 只维护实际销售编码、价格、履约重量、物流模板和库存。">
             <div class="min-w-0 rounded-lg border">
               <ProductVariantEditor
                 :variants="form.variants"
@@ -140,6 +138,7 @@
 
           <ProductMediaSection
             id="bicycle-tire-media-section"
+            tabindex="-1"
             :media-items="form.media"
             :variants="form.variants"
             :uploading="uploadingMedia"
@@ -180,6 +179,7 @@ import { nextTick, ref, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import type { SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
+import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import BicycleTireDedicatedProductSpecificationFields from '@/components/admin/product/BicycleTireDedicatedProductSpecificationFields.vue'
 import ProductCustomsSection from '@/components/admin/product/ProductCustomsSection.vue'
@@ -227,12 +227,12 @@ interface LanguageOption {
   label: string
 }
 
-const bicycleTireEditorSteps = [
-  { no: '01', label: '商品资料' },
-  { no: '02', label: '清关与编号' },
-  { no: '03', label: '外胎规格' },
-  { no: '04', label: '销售 SKU' },
-  { no: '05', label: '媒体与发布' },
+const bicycleTireEditorSections = [
+  { id: 'bicycle-tire-basic-information', label: '商品资料' },
+  { id: 'bicycle-tire-customs-information', label: '清关与编号' },
+  { id: 'bicycle-tire-specifications', label: '外胎规格' },
+  { id: 'bicycle-tire-sales-skus', label: '销售 SKU' },
+  { id: 'bicycle-tire-media-section', label: '媒体与发布' },
 ]
 
 const props = withDefaults(defineProps<{
@@ -334,14 +334,3 @@ const requestBicycleTireProductEditorOpenChange = (open: boolean): void => {
   emit('update:open', open)
 }
 </script>
-
-<style scoped>
-:global([data-bicycle-tire-product-editor-dialog]) {
-  display: flex !important;
-  overflow: hidden !important;
-}
-
-:global([data-bicycle-tire-product-editor-dialog] > form) {
-  min-height: 0;
-}
-</style>

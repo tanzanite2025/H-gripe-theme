@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Política de garantía y posventa",
+  "eyebrow": "Atención al cliente",
+  "title": "Política de garantía y posventa",
+  "intro": "Aquí explicamos cómo gestionamos devoluciones, cancelaciones, problemas de entrega, solicitudes de garantía y daños accidentales. Lee esta política antes de hacer un pedido y guarda el número de pedido para futuras consultas.",
+  "updated": "En vigor desde el 4 de septiembre de 2026. Esta política no limita los derechos irrenunciables de los consumidores reconocidos por la legislación aplicable.",
+  "summaryLabel": "Resumen de la política",
+  "summary": {
+    "returns": {
+      "title": "Devoluciones",
+      "description": "Los artículos en stock que cumplan los requisitos pueden devolverse sin usar en un plazo de 30 días desde la entrega."
+    },
+    "warranty": {
+      "title": "Garantía",
+      "description": "Las ruedas y llantas que cumplan los requisitos tienen una garantía estándar de 5 años desde la compra."
+    },
+    "crashReplacement": {
+      "title": "Sustitución por accidente",
+      "description": "En caso de daños accidentales, puede solicitarse una sustitución con un 10 % de descuento durante los 3 primeros años."
+    },
+    "delivery": {
+      "title": "Problemas de entrega",
+      "description": "Si hay daños durante el transporte, conserva el embalaje y ponte en contacto con nosotros en un plazo de 7 días."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Devoluciones, reembolsos y cancelaciones",
+      "stockedTitle": "Artículos en stock",
+      "stocked": {
+        "0": "Solicita la devolución en un plazo de 30 días desde la entrega.",
+        "1": "Los artículos deben estar sin usar y sin daños, y devolverse con el embalaje y los accesorios originales.",
+        "2": "Los gastos de devolución corren a cargo del cliente, salvo si el artículo es defectuoso o incorrecto.",
+        "3": "Los gastos de envío originales, los aranceles y los impuestos no se reembolsan salvo que lo exija la legislación aplicable."
+      },
+      "customTitle": "Artículos fabricados bajo pedido o con configuración personalizada",
+      "custom": {
+        "0": "Solicita la cancelación antes de que empiece la fabricación o el corte de materiales.",
+        "1": "Una vez iniciada la fabricación o el corte de materiales, es posible que ya no se pueda cancelar directamente.",
+        "2": "Si se aprueba una cancelación después de iniciarse la fabricación, puede deducirse un cargo del 15 al 20 % por la personalización para cubrir los materiales y la mano de obra ya comprometidos."
+      },
+      "refundIntro": "El reembolso se emite al medio de pago original en un plazo de 5 a 10 días laborables tras recibir e inspeccionar la devolución autorizada. Consulta la ",
+      "refundLink": "política de reembolsos y cancelaciones",
+      "refundSuffix": " para conocer los plazos de cancelación y el proceso de devolución vigentes."
+    },
+    "warranty": {
+      "title": "2. Cobertura de la garantía",
+      "bullets": {
+        "0": "Esta garantía se aplica a las ruedas y llantas que figuren como aptas en la información del producto.",
+        "1": "La garantía estándar dura 5 años desde la fecha de compra original.",
+        "2": "Si se ofrece para el producto, puedes ampliar la garantía de por vida por 100 USD por llanta.",
+        "3": "Se cubren los defectos de fabricación en materiales y mano de obra.",
+        "4": "Una sustitución aprobada no reinicia el plazo de la garantía original.",
+        "5": "La garantía se aplica al comprador original y requiere un justificante de compra válido.",
+        "6": "Si se descataloga un modelo, podemos proporcionar el modelo equivalente más reciente sin coste adicional por el producto."
+      },
+      "shipping": "Durante los 30 días posteriores a la recepción, cubrimos los gastos de envío razonables de una reclamación aprobada por un defecto de fabricación. Transcurrido ese plazo, los gastos de envío suelen correr a cargo del cliente, salvo que la legislación aplicable o la solución aprobada indiquen lo contrario."
+    },
+    "exclusions": {
+      "title": "3. Exclusiones de la garantía estándar",
+      "bullets": {
+        "0": "Montaje, instalación, mantenimiento o uso inadecuados por parte de un técnico no autorizado.",
+        "1": "Piezas, accesorios o neumáticos incompatibles, o modificaciones no autorizadas.",
+        "2": "Caídas, impactos, uso indebido, daños por calor o uso fuera de las directrices publicadas.",
+        "3": "Problemas de radios, cabecillas o montaje cuando la rueda no ha sido montada por nuestro equipo.",
+        "4": "Desgaste normal, incluido el de rodamientos, adhesivos y otros acabados sujetos a desgaste."
+      }
+    },
+    "accidental": {
+      "title": "4. Daños accidentales y sustitución por accidente",
+      "bullets": {
+        "0": "Los daños accidentales por caídas, saltos, colisiones o impactos de piedras se tramitan por separado de los defectos de fabricación.",
+        "1": "Los compradores originales que cumplan los requisitos pueden solicitar una sustitución por accidente en los 3 años siguientes a la compra.",
+        "2": "Las sustituciones aprobadas se ofrecen con un 10 % de descuento.",
+        "3": "Los gastos de envío, aranceles, impuestos y otros gastos relacionados suelen correr a cargo del cliente."
+      }
+    },
+    "delivery": {
+      "title": "5. Entregas dañadas, incompletas o perdidas",
+      "bullets": {
+        "0": "Inspecciona el paquete antes de firmar la entrega. Fotografía los daños visibles y, cuando sea posible, deja constancia en el comprobante de entrega.",
+        "1": "Conserva la caja de envío, las etiquetas, el albarán de transporte y todo el material de embalaje.",
+        "2": "Si detectas daños de transporte ocultos, ponte en contacto con nosotros en un plazo de 7 días desde la recepción.",
+        "3": "Si se pierde un envío, ponte en contacto con nosotros lo antes posible para que podamos tramitar la reclamación ante el transportista o la aseguradora."
+      }
+    },
+    "claims": {
+      "title": "6. Cómo presentar una solicitud",
+      "prepare": "Prepara el número de pedido, el justificante de compra, una descripción clara y fotos o un vídeo del problema.",
+      "warrantyPrefix": "Utiliza el ",
+      "warrantyLink": "Centro de garantía y reclamaciones",
+      "warrantySuffix": " para solicitar la garantía o una sustitución por accidente.",
+      "authorization": "No devuelvas ningún producto sin recibir instrucciones de devolución o la autorización de nuestro equipo de atención al cliente.",
+      "review": "Revisaremos las pruebas y confirmaremos el siguiente paso, que puede incluir diagnóstico, inspección, sustitución, reparación o un reembolso aprobado.",
+      "contactPrefix": "Para preguntas generales sobre devoluciones, cancelaciones o entregas, utiliza nuestra ",
+      "contactLink": "página de contacto",
+      "contactEmailJoiner": " o escribe a ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Abrir el Centro de garantía y reclamaciones",
+    "refundLink": "Consultar la política de reembolsos y cancelaciones"
+  }
+}

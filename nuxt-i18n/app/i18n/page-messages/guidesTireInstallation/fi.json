@@ -1,0 +1,64 @@
+{
+  "title": "Tubeless-renkaan asennusohje",
+  "intro": "Tubeless-järjestelmä perustuu renkaan, vanteen ja venttiilin ilmatiiviiseen liitokseen, joka korvaa perinteisen sisärenkaan. Asennuksessa on kolme päävaihetta: renkaan asennus, tiivistysnesteen lisääminen ja täyttö.",
+  "actions": {
+    "viewAccessories": "Näytä tarvittavat lisävarusteet"
+  },
+  "essential": {
+    "title": "Tarvittavat osat",
+    "images": {
+      "tirePadAlt": "Tubeless-vannenauha polkupyörään",
+      "tirePadLabel": "Vannenauha",
+      "sealantAlt": "Polkupyörän tiivistysneste",
+      "sealantLabel": "Tiivistysneste",
+      "valveAlt": "Polkupyörän tubeless-venttiili",
+      "valveLabel": "Tubeless-venttiili"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Valmistelu ja vannenauhan asennus",
+      "items": {
+        "0": "Puhdista vanteen pohja huolellisesti.",
+        "1": "Kiinnitä tubeless-vannenauha kireälle niin, että se peittää pinnanreiät.",
+        "2": "Jätä nauhaan noin 10 cm:n limitys venttiilin reiän kohdalle.",
+        "3": "Tee venttiilille pieni reikä ja kiristä mutteri vain käsin."
+      },
+      "images": {
+        "tapingAlt": "Vannenauhan asennus",
+        "valveHoleAlt": "Venttiilin reiän valmistelu",
+        "overlapAlt": "Nauhan limitys"
+      }
+    },
+    "install": {
+      "title": "Asenna rengas",
+      "body": "Asenna rengas kuten tavallinen avorengas. Työnnä renkaan reuna vanteen keskikanavaan eli drop center -uraan, jolloin asennus helpottuu. Painele rengasta, jotta se asettuu tasaisesti.",
+      "proTipTitle": "Ammattilaisen vinkki",
+      "proTip": "Saippuavesi tai asennusneste renkaan reunassa auttaa sitä liukumaan paikalleen.",
+      "images": {
+        "beadAlt": "Renkaan reunan asennus",
+        "seatingAlt": "Renkaan asettaminen",
+        "valveCheckAlt": "Venttiilin tarkistus"
+      }
+    },
+    "sealant": {
+      "title": "Lisää tiivistysneste",
+      "items": {
+        "0": "Irrota venttiilin sisus.",
+        "1": "Lisää venttiilin kautta noin 30–60 ml maantiepyörän tiivistysnestettä.",
+        "2": "Asenna venttiilin sisus takaisin."
+      },
+      "images": {
+        "removeCoreAlt": "Venttiilin sisuksen irrotus",
+        "injectAlt": "Tiivistysnesteen lisääminen",
+        "toolAlt": "Venttiilityökalu"
+      }
+    },
+    "inflate": {
+      "title": "Täytä ja ravista",
+      "inflate": "Täytä rengas nopeasti. Säiliöllinen pumppu tai CO2-täyttölaite voi auttaa renkaan reunoja napsahtamaan paikalleen. Tällöin pitäisi kuulua selkeä napsahdus.",
+      "shake": "Ravista kiekkoa, jotta tiivistysneste jakautuu tasaisesti.",
+      "ready": "Valmis ajoon!"
+    }
+  }
+}

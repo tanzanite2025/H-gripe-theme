@@ -1,20 +1,6 @@
 <template>
   <div class="spoke-physics-diagrams" aria-label="辐条几何与物理图解工程蓝图">
-    <button
-      type="button"
-      class="physics-collapse-toggle"
-      aria-controls="spoke-physics-diagrams-content"
-      :aria-expanded="!isCollapsed"
-      @click="isCollapsed = !isCollapsed"
-    >
-      <span>辐条几何与物理图解</span>
-      <span class="physics-collapse-toggle__state">
-        {{ isCollapsed ? '展开图解' : '收起图解' }}
-        <span aria-hidden="true">{{ isCollapsed ? '⌄' : '⌃' }}</span>
-      </span>
-    </button>
-
-    <div id="spoke-physics-diagrams-content" class="physics-collapse-content" v-show="!isCollapsed">
+    <div class="physics-diagram-content">
       <!-- 中间图解看板交互区 -->
       <section class="schematic-showcase">
     <!-- 图解快速切换 Tab -->
@@ -49,6 +35,8 @@
       </button>
     </nav>
 
+    <p class="diagram-swipe-hint">左右滑动查看完整图解</p>
+
     <!-- 矢量画布与技术索引视口 -->
     <div class="canvas-viewport">
       <!-- SVG 全局共享 Defs 标记与滤镜 -->
@@ -73,6 +61,7 @@
            图解 01: 轮圈有效直径 ERD 全景与截面几何解剖图
            ============================================== -->
       <div class="diagram-panel" id="diagram-erd" :class="{ active: activeDiagram === 'erd' }">
+        <div class="diagram-image-viewport">
         <svg viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet">
           <!-- 标题栏 (通用代号) -->
           <text x="380" y="24" fill="#0f172a" font-size="12" font-weight="900" text-anchor="middle" letter-spacing="0.1em">
@@ -87,8 +76,10 @@
           <circle cx="180" cy="205" r="135" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="6 4" />
           <!-- 车圈真空胎唇卡槽 (BSD 622mm) -->
           <circle cx="180" cy="205" r="128" fill="none" stroke="#94a3b8" stroke-width="1.8" />
-          <!-- 车圈条帽着力底面 (ERD 对应圆周，高亮翡翠绿) -->
-          <circle cx="180" cy="205" r="114" fill="rgba(5, 150, 105, 0.03)" stroke="#059669" stroke-width="2.5" />
+          <!-- 轮圈内壁条帽承托位置 -->
+          <circle cx="180" cy="205" r="114" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4 3" />
+          <!-- ERD 有效端点在条帽一字槽底部，位于承托位置外侧 -->
+          <circle cx="180" cy="205" r="120" fill="rgba(5, 150, 105, 0.03)" stroke="#059669" stroke-width="2.5" />
           <!-- 车圈内壁 -->
           <circle cx="180" cy="205" r="92" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2" />
 
@@ -97,14 +88,16 @@
           <line x1="160" y1="205" x2="200" y2="205" stroke="#64748b" stroke-width="1.5" />
           <circle cx="180" cy="205" r="4" fill="#475569" />
 
-          <!-- 对径两端条帽座定位点 (12点钟与6点钟) -->
-          <circle cx="180" cy="91" r="5" fill="#059669" />
-          <line x1="165" y1="91" x2="195" y2="91" stroke="#059669" stroke-width="2" />
-          <circle cx="180" cy="319" r="5" fill="#059669" />
-          <line x1="165" y1="319" x2="195" y2="319" stroke="#059669" stroke-width="2" />
+          <!-- 对径两端条帽承托位置与一字槽底部有效端点 -->
+          <circle cx="180" cy="91" r="3" fill="#94a3b8" />
+          <circle cx="180" cy="319" r="3" fill="#94a3b8" />
+          <circle cx="180" cy="85" r="5" fill="#059669" />
+          <line x1="165" y1="85" x2="195" y2="85" stroke="#059669" stroke-width="2" />
+          <circle cx="180" cy="325" r="5" fill="#059669" />
+          <line x1="165" y1="325" x2="195" y2="325" stroke="#059669" stroke-width="2" />
 
           <!-- 穿过轴心的 ERD 连续贯通尺寸线 -->
-          <line x1="180" y1="98" x2="180" y2="312" stroke="#059669" stroke-width="2" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)" />
+          <line x1="180" y1="90" x2="180" y2="320" stroke="#059669" stroke-width="2" marker-start="url(#arrow-emerald)" marker-end="url(#arrow-emerald)" />
           
           <!-- 尺寸代号徽标牌 -->
           <rect x="120" y="193" width="120" height="24" rx="6" fill="#ffffff" stroke="#059669" stroke-width="1.5" />
@@ -118,7 +111,7 @@
             <text cx="0" cy="4" fill="#ffffff" font-family="var(--tz-font-ui)" font-size="11" font-weight="900" text-anchor="middle">1</text>
           </g>
 
-          <!-- 序号 ②：条帽承托座底 -->
+          <!-- 序号 ②：条帽承托位置 -->
           <g transform="translate(225, 91)">
             <line x1="-20" y1="0" x2="-8" y2="0" stroke="#059669" stroke-width="1.5" />
             <circle cx="0" cy="0" r="11" fill="#059669" stroke="#ffffff" stroke-width="1.8" />
@@ -157,7 +150,7 @@
           <line x1="430" y1="230" x2="690" y2="230" stroke="#059669" stroke-width="2" stroke-dasharray="5 3" />
           <line x1="430" y1="180" x2="480" y2="180" stroke="#059669" stroke-width="1.5" />
           <line x1="480" y1="180" x2="512" y2="228" stroke="#059669" stroke-width="1.5" marker-end="url(#arrow-emerald)" />
-          
+
           <!-- 序号 ② 指向底面 -->
           <g transform="translate(420, 180)">
             <circle cx="0" cy="0" r="11" fill="#059669" stroke="#ffffff" stroke-width="1.8" />
@@ -172,6 +165,7 @@
             <text cx="0" cy="4" fill="#ffffff" font-family="var(--tz-font-ui)" font-size="11" font-weight="900" text-anchor="middle">5</text>
           </g>
         </svg>
+        </div>
 
         <!-- 结构化技术规范与序号索引 (Legend & Annotation Grid) -->
         <div class="schematic-legend-panel">
@@ -184,14 +178,14 @@
               <div class="legend-badge-num num-emerald">1</div>
               <div class="legend-content">
                 <div class="legend-item-title">ERD 极轴贯通主尺寸 (Effective Rim Diameter)</div>
-                <div class="legend-item-desc">两端对径条帽着力底面穿过轴心线的绝对极轴跨距，是精确求解辐条三角长度的唯一基准值。</div>
+                <div class="legend-item-desc">两根相对辐条端部到达条帽一字槽底部后，两个有效端点穿过轴心线的直径。</div>
               </div>
             </div>
             <div class="legend-item">
               <div class="legend-badge-num num-emerald">2</div>
               <div class="legend-content">
-                <div class="legend-item-title">条帽承托座底面 (Nipple Bed / Seat)</div>
-                <div class="legend-item-desc">车圈内壁与条帽头部贴合的物理承载平面，是 ERD 物理测量的唯一起始面与终止面。</div>
+                <div class="legend-item-title">轮圈内壁条帽承托面 (Nipple Seat)</div>
+                <div class="legend-item-desc">外置条帽头部与轮圈内壁接触的位置；图中的 ERD 有效端点位于条帽一字槽底部。</div>
               </div>
             </div>
             <div class="legend-item">
@@ -212,7 +206,7 @@
               <div class="legend-badge-num num-slate">5</div>
               <div class="legend-content">
                 <div class="legend-item-title">螺牙满牙平齐面 (Nipple Slot Base - 满扣基准)</div>
-                <div class="legend-item-desc">辐条末端旋入条帽的理想黄金咬合位置（位于一字刀槽底），保证 100% 满牙受力且不顶破胎垫。</div>
+                <div class="legend-item-desc">辐条末端到达的测量位置，也是本计算器 ERD 定义所对应的端点。</div>
               </div>
             </div>
           </div>
@@ -221,9 +215,9 @@
         <div class="diagram-info-bar">
           <div class="diagram-info-text">
             <strong>基础几何 ①：轮圈有效直径 ERD (Effective Rim Diameter)</strong>
-            <p>标明 ERD 物理测量面仅对应序号 ② 条帽座底，杜绝误量序号 ③ 外沿或序号 ④ 胎唇槽。</p>
+            <p>绿色线标示 ERD 的有效端点，灰色虚线标示轮圈内壁的条帽承托位置。</p>
           </div>
-          <span class="header-badge" style="background: rgba(5, 150, 105, 0.08); color: #047857; border-color: rgba(5, 150, 105, 0.25);">ERD 基准已锁定</span>
+          <span class="header-badge" style="background: rgba(5, 150, 105, 0.08); color: #047857; border-color: rgba(5, 150, 105, 0.25);">测量端点：一字槽底部</span>
         </div>
       </div>
 
@@ -231,6 +225,7 @@
            图解 02: 花鼓节圆 PCD 与中心法兰距 (WL / WR / OLD) 空间解剖图
            ============================================== -->
       <div class="diagram-panel" id="diagram-pcd" :class="{ active: activeDiagram === 'pcd' }">
+        <div class="diagram-image-viewport">
         <svg viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet">
           <!-- 标题栏 -->
           <text x="380" y="24" fill="#0f172a" font-size="12" font-weight="900" text-anchor="middle" letter-spacing="0.1em">
@@ -359,6 +354,7 @@
           <line x1="460" y1="160" x2="535" y2="65" stroke="#475569" stroke-width="2" />
           <line x1="576" y1="170" x2="535" y2="65" stroke="#d97706" stroke-width="2" />
         </svg>
+        </div>
 
         <!-- 结构化技术规范与序号索引 (Legend & Annotation Grid) -->
         <div class="schematic-legend-panel">
@@ -432,6 +428,7 @@
            图解 03: 法兰孔内缘切点扣减 (Spoke Hole Edge)
            ============================================== -->
       <div class="diagram-panel" id="diagram-hole" :class="{ active: activeDiagram === 'hole' }">
+        <div class="diagram-image-viewport">
         <svg viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet">
           <defs>
             <pattern id="hatch-metal-hole-p" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -552,6 +549,7 @@
             <text cx="0" cy="4" fill="#ffffff" font-family="var(--tz-font-ui)" font-size="11" font-weight="900" text-anchor="middle">3</text>
           </g>
         </svg>
+        </div>
 
         <!-- 结构化技术规范与序号索引 (Legend & Annotation Grid) -->
         <div class="schematic-legend-panel">
@@ -611,6 +609,7 @@
            图解 04: 直拉切线槽位 vs 弯头同心圆 (Straight Pull)
            ============================================== -->
       <div class="diagram-panel" id="diagram-sp" :class="{ active: activeDiagram === 'sp' }">
+        <div class="diagram-image-viewport">
         <svg viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet">
           <!-- 标题栏 -->
           <text x="380" y="24" fill="#0f172a" font-size="12" font-weight="900" text-anchor="middle" letter-spacing="0.08em">
@@ -667,6 +666,7 @@
             <text cx="0" cy="4" fill="#ffffff" font-family="var(--tz-font-ui)" font-size="11" font-weight="900" text-anchor="middle">4</text>
           </g>
         </svg>
+        </div>
 
         <!-- 结构化技术规范与序号索引 (Legend & Annotation Grid) -->
         <div class="schematic-legend-panel">
@@ -719,6 +719,7 @@
            图解 05: 高张力弹性拉伸量 (Spoke Stretch)
            ============================================== -->
       <div class="diagram-panel" id="diagram-stretch" :class="{ active: activeDiagram === 'stretch' }">
+        <div class="diagram-image-viewport">
         <svg viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet">
           <defs>
             <linearGradient id="grad-stretch-steel-p" x1="0" y1="0" x2="0" y2="1">
@@ -802,6 +803,7 @@
             <line x1="512" y1="8" x2="512" y2="38" stroke="#059669" stroke-width="1.5" stroke-dasharray="2 2" />
           </g>
         </svg>
+        </div>
 
         <!-- 结构化技术规范与序号索引 (Legend & Annotation Grid) -->
         <div class="schematic-legend-panel">
@@ -861,6 +863,7 @@
            图解 06: 轮圈孔位交错偏移 (Alternating Rim Offset)
            ============================================== -->
       <div class="diagram-panel" id="diagram-drill" :class="{ active: activeDiagram === 'drill' }">
+        <div class="diagram-image-viewport">
         <svg viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet">
           <!-- 标题栏 -->
           <text x="380" y="24" fill="#0f172a" font-size="12" font-weight="900" text-anchor="middle" letter-spacing="0.08em">
@@ -912,6 +915,7 @@
           <line x1="160" y1="340" x2="405" y2="160" stroke="#475569" stroke-width="2" stroke-dasharray="4 2" />
           <line x1="600" y1="340" x2="435" y2="220" stroke="#64748b" stroke-width="2" stroke-dasharray="4 2" />
         </svg>
+        </div>
 
         <!-- 结构化技术规范与序号索引 (Legend & Annotation Grid) -->
         <div class="schematic-legend-panel">
@@ -971,6 +975,7 @@
            图解 07: 编法双条交叠压条物理折线 (Interlacing)
            ============================================== -->
       <div class="diagram-panel" id="diagram-interlace" :class="{ active: activeDiagram === 'interlace' }">
+        <div class="diagram-image-viewport">
         <svg viewBox="0 0 760 380" preserveAspectRatio="xMidYMid meet">
           <!-- 标题栏 -->
           <text x="380" y="24" fill="#0f172a" font-size="12" font-weight="900" text-anchor="middle" letter-spacing="0.08em">
@@ -1022,6 +1027,7 @@
             ΔL_interlace = √(L1² + δ²) + √(L2² + δ²) - (L1+L2)
           </text>
         </svg>
+        </div>
 
         <!-- 结构化技术规范与序号索引 (Legend & Annotation Grid) -->
         <div class="schematic-legend-panel">
@@ -1085,24 +1091,9 @@
 </template>
 
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { ref } from 'vue'
 
 const activeDiagram = ref('erd')
-const isCollapsed = ref(false)
-
-onMounted(() => {
-  const mobileQuery = window.matchMedia('(max-width: 767px)')
-  const syncCollapseState = () => {
-    isCollapsed.value = mobileQuery.matches
-  }
-
-  syncCollapseState()
-  mobileQuery.addEventListener?.('change', syncCollapseState)
-
-  onBeforeUnmount(() => {
-    mobileQuery.removeEventListener?.('change', syncCollapseState)
-  })
-})
 </script>
 
 <style scoped>
@@ -1172,39 +1163,7 @@ onMounted(() => {
       letter-spacing: 0.08em;
     }
 
-    .physics-collapse-toggle {
-      display: none;
-      width: 100%;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      border-radius: 9999px;
-      background: #ffffff;
-      color: var(--text-main);
-      padding: 10px 12px;
-      font-family: var(--tz-font-ui);
-      font-size: 14px;
-      font-weight: 800;
-      text-align: left;
-      cursor: pointer;
-    }
-
-    .physics-collapse-toggle:focus-visible {
-      outline: 2px solid #059669;
-      outline-offset: 2px;
-    }
-
-    .physics-collapse-toggle__state {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #047857;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .physics-collapse-content {
+    .physics-diagram-content {
       display: contents;
     }
 
@@ -1318,14 +1277,19 @@ onMounted(() => {
       display: grid;
     }
 
+    .diagram-panel .diagram-image-viewport {
+      grid-column: 1;
+      grid-row: 1;
+      min-width: 0;
+      width: 100%;
+    }
+
     @keyframes fadeIn {
       from { opacity: 0; transform: scale(0.99); }
       to { opacity: 1; transform: scale(1); }
     }
 
     .diagram-panel svg {
-      grid-column: 1;
-      grid-row: 1;
       width: 100%;
       height: auto;
       max-height: 380px;
@@ -1503,30 +1467,49 @@ onMounted(() => {
   isolation: isolate;
 }
 
+.diagram-swipe-hint {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .spoke-physics-diagrams {
-    padding: 16px;
+    min-width: 0;
+    padding: 10px;
     gap: 14px;
   }
 
-  .spoke-physics-diagrams .physics-collapse-toggle {
-    display: flex;
-  }
-
-  .spoke-physics-diagrams .physics-collapse-content {
+  .spoke-physics-diagrams .physics-diagram-content {
     display: block;
   }
 
   .spoke-physics-diagrams .canvas-viewport {
-    padding: 12px;
+    min-width: 0;
+    overflow: visible;
+    padding: 6px;
     border-radius: 18px;
   }
 
   .spoke-physics-diagrams .diagram-panel {
-    grid-template-columns: 1fr;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .spoke-physics-diagrams .diagram-panel svg,
+  .spoke-physics-diagrams .diagram-panel .diagram-image-viewport {
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .spoke-physics-diagrams .diagram-panel svg {
+    width: 760px;
+    max-width: none;
+    height: auto;
+  }
+
   .spoke-physics-diagrams .diagram-panel .schematic-legend-panel,
   .spoke-physics-diagrams .diagram-panel .diagram-info-bar {
     grid-column: 1;
@@ -1540,13 +1523,33 @@ onMounted(() => {
   }
 
   .spoke-physics-diagrams .schematic-legend-panel {
-    padding: 12px;
+    padding: 10px;
+  }
+
+  .spoke-physics-diagrams .legend-item-title,
+  .spoke-physics-diagrams .diagram-info-text strong {
+    font-size: 15px;
+  }
+
+  .spoke-physics-diagrams .legend-item-desc,
+  .spoke-physics-diagrams .diagram-info-text p {
+    font-size: 15px;
+    line-height: 1.5;
   }
 
   .spoke-physics-diagrams .legend-header {
     align-items: flex-start;
     flex-direction: column;
     gap: 6px;
+  }
+
+  .spoke-physics-diagrams .diagram-swipe-hint {
+    display: block;
+    margin: 5px 0 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: right;
   }
 }
 </style>

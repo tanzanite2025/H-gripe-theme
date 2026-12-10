@@ -1,0 +1,103 @@
+{
+  "title": "OEMおよびODM",
+  "hero": {
+    "title": "グローバル OEM および ODM ソリューション",
+    "description": "自転車ブランド向けの OEM 製造および ODM 開発。リムとホイールセットの設計、金型開発、サンプル、テスト、生産計画にわたるサポートを提供します。"
+  },
+  "navigation": {
+    "ariaLabel": "OEM および ODM ページのナビゲーション",
+    "allPartnershipOptions": "すべてのパートナーシップのオプション"
+  },
+  "services": {
+    "oem": {
+      "title": "OEM製造",
+      "description": "あなたのブランド、私たちの製造。当社は完全に自動化された生産ラインを活用し、すべてのリムが ISO/UCI 規格を満たし、量産でも一貫した品質を確保します。",
+      "features": {
+        "consistency": "量産時の一貫性",
+        "capacity": "スケーラブルな生産能力",
+        "confidentiality": "秘密厳守"
+      }
+    },
+    "odm": {
+      "title": "ODM開発",
+      "description": "コンセプトから現実に至るまで、3D モデリング、金型設計、レイアップ計画、空力解析など、プロジェクトのニーズに基づいた開発サポートを提供します。",
+      "features": {
+        "modeling": "3Dモデリングと金型設計",
+        "layup": "カーボン積層のカスタム設計",
+        "aerodynamics": "空力解析"
+      }
+    }
+  },
+  "advantages": {
+    "title": "私たちと提携する理由",
+    "drilling": {
+      "title": "自動穴あけ",
+      "description": "独自の機械により、あらゆるハブ形状のカスタム穴数と角度をサポートします。"
+    },
+    "molds": {
+      "title": "専用金型",
+      "description": "独自の美学、ブランディング、空力性能を実現するプライベート金型のカスタマイズ。"
+    },
+    "quality": {
+      "title": "厳格な品質管理",
+      "description": "すべてのリムを 100% 完全に検査します。 ISO 4210 の要件を超える規格。"
+    },
+    "layupAndMolding": {
+      "title": "カーボンレイアップとモールディング",
+      "description": "リムの各部位に合わせてカーボンの積層を準備し、金型の中で熱と圧力を加えてリムを成形します。"
+    },
+    "inHouseEquipment": {
+      "title": "自社設備開発",
+      "description": "ほとんどの生産設備は工場の製造プロセスに合わせて社内で開発されています。"
+    },
+    "dedicatedResin": {
+      "title": "専用樹脂開発",
+      "description": "カーボンリム製造の要件に応じた樹脂の開発。"
+    }
+  },
+  "process": {
+    "title": "協力プロセス",
+    "steps": {
+      "consultation": "相談",
+      "engineering": "エンジニアリング",
+      "prototyping": "プロトタイピング",
+      "testing": "テスト",
+      "production": "生産"
+    },
+    "stepDescriptions": {
+      "consultation": "製品目標、ターゲット市場、予想される注文範囲を調整します。",
+      "engineering": "図面、製品リファレンス、技術要件を確認して、プロジェクトの範囲に同意します。",
+      "prototyping": "合意された設計および製造仕様から代表的なサンプルを作成します。",
+      "testing": "サンプルとテスト結果を確認し、必要な設計調整を記録します。",
+      "production": "バッチ生産の前に、最終仕様、注文範囲、生産計画を確認します。"
+    }
+  },
+  "projectPreparation": {
+    "title": "最初のディスカッションの準備をする",
+    "description": "これらの詳細は、プロジェクトを理解し、適切な OEM または ODM パスを特定するのに役立ちます。",
+    "items": {
+      "product": {
+        "title": "製品と構成",
+        "description": "製品タイプ、リム プロファイル、ホイールセット構成、またはハブの要件。"
+      },
+      "designReferences": {
+        "title": "設計の参考資料",
+        "description": "既存の図面、ロゴおよび仕上げの参考資料、サンプルまたはサンプル製品。"
+      },
+      "orderScope": {
+        "title": "開発・受注範囲",
+        "description": "設計サポート、サンプルまたは生産が必要かどうかに加えて、おおよその数量も必要です。"
+      },
+      "marketRequirements": {
+        "title": "市場の要件",
+        "description": "ターゲット市場および該当する製品規格またはテスト要件。"
+      }
+    }
+  },
+  "cta": {
+    "title": "ブランドを構築する準備はできていますか?",
+    "description": "プロジェクトの要件を当社のチームと共有し、OEM 製造または ODM 開発の次のステップについて話し合います。",
+    "button": "OEM/ODMプロジェクトについて話し合う"
+  },
+  "feedbackTitle": "当社の OEM/ODM サービスに関するフィードバックを共有してください"
+}

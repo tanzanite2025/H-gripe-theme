@@ -1,0 +1,66 @@
+{
+  "title": "문의하기",
+  "hero": {
+    "title": "글로벌",
+    "joiner": " ",
+    "highlight": "연결",
+    "description": "샤먼 생산 거점부터 홍콩 글로벌 본사까지 효율성과 정밀성을 바탕으로 전 세계 파트너를 지원합니다."
+  },
+  "serviceEntry": {
+    "eyebrow": "문의해 주세요",
+    "title": "담당 팀과 상담을 시작해 보세요.",
+    "description": "제품 상담, 대리점 문의, OEM/ODM 프로젝트 또는 주문 지원이 필요하시면 이메일이나 서비스 채팅으로 연락해 주세요. 채팅 메시지는 기존 고객 지원 받은편지함에서 처리됩니다.",
+    "actions": {
+      "email": {
+        "label": "이메일",
+        "unavailable": "이메일 지원"
+      },
+      "chat": {
+        "label": "온라인 상담",
+        "value": "서비스 채팅 열기"
+      }
+    },
+    "panel": {
+      "status": "지원 채널 이용 가능",
+      "title": "지원 팀과 상담하기",
+      "description": "별도의 문의 양식을 작성하지 않고 서비스 채팅으로 팀과 바로 상담할 수 있습니다.",
+      "button": "서비스 채팅 열기"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "글로벌 본사",
+      "region": "홍콩",
+      "description": "국제 무역, 물류 및 전 세계 고객 지원을 위한 전략 거점입니다."
+    },
+    "xiamen": {
+      "title": "제조 및 연구개발 거점",
+      "region": "중국 샤먼",
+      "description": "카본 파이버 적층, 정밀 성형, 엄격한 테스트를 위한 최첨단 시설입니다."
+    }
+  },
+  "bank": {
+    "title": "은행 송금 정보(B2B/도매)",
+    "description": "도매 파트너 및 OEM/ODM 고객 대상입니다.",
+    "secureInfo": "보안 정보",
+    "beneficiaryName": "수취인명",
+    "bankName": "은행명",
+    "accountDetails": "계좌 및 SWIFT 정보",
+    "accountDetailsIntro": "보안을 위해 전체 송금 정보(계좌 번호 및 SWIFT)는 공식 ",
+    "proformaInvoice": "견적 송장",
+    "accountDetailsEnding": "에서만 제공됩니다.",
+    "securityNoticeTitle": "보안 안내",
+    "securityNoticeBefore": "이메일 알림으로 은행 계좌를 변경하는 일은 ",
+    "securityNoticeNever": "절대 변경하지 않습니다",
+    "securityNoticeAfter": ". 은행 정보가 변경되었다는 이메일을 받으시면 결제하기 전에 전화 또는 WhatsApp으로 즉시 문의하여 사실 여부를 확인해 주세요."
+  },
+  "locationMap": {
+    "title": "위치",
+    "getDirections": "길 찾기",
+    "openGoogle": "Google 지도에서 열기",
+    "openApple": "Apple 지도에서 열기",
+    "loadMap": "인터랙티브 지도 불러오기",
+    "previewAlt": "지도 미리보기",
+    "iframeTitle": "Google 지도"
+  }
+}

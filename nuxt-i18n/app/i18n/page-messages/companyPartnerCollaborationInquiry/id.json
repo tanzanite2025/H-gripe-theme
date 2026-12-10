@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Manufaktur OEM/ODM untuk merek"
+    },
+    "dealerBuilder": {
+      "title": "Grosir untuk toko sepeda dan perakit roda"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Tim balap dan duta merek"
+    },
+    "inquiryForm": {
+      "eyebrow": "Kemitraan global",
+      "title": "Beritahu kami tentang proyek Anda",
+      "description": "Bagikan detail kontak dan kebutuhan kemitraan Anda. Kami akan menambahkan pertanyaan Anda ke obrolan layanan pelanggan dan memberi tahu tim dukungan melalui email.",
+      "partnershipType": "Saluran kemitraan",
+      "businessType": "saya seorang",
+      "organization": "Perusahaan atau organisasi",
+      "name": "Nama kontak",
+      "email": "Alamat email",
+      "whatsapp": "Nomor WhatsApp (opsional)",
+      "wechat": "ID WeChat atau telepon (opsional)",
+      "message": "Detail dan persyaratan proyek",
+      "deliveryNote": "Pertanyaan Anda akan disimpan dalam percakapan layanan pelanggan dan dikirim melalui email ke tim dukungan aktif.",
+      "cancel": "Batalkan",
+      "submit": "Kirim pertanyaan",
+      "sending": "Mengirim...",
+      "submitFailed": "Kami tidak dapat mengirimkan pertanyaan Anda. Silakan periksa koneksi Anda dan coba lagi.",
+      "emailDeliveryFailed": "Pertanyaan Anda disimpan dalam obrolan layanan pelanggan, tetapi pemberitahuan email dukungan tidak dapat dikirim. Buka obrolan untuk melanjutkan dengan tim dukungan.",
+      "openChat": "Buka obrolan layanan pelanggan",
+      "businessTypes": {
+        "brand": "Merek sepeda",
+        "bikeShop": "Toko atau dealer sepeda",
+        "wheelBuilder": "Pembuat roda independen",
+        "team": "Klub tim atau bersepeda",
+        "rider": "Pengendara individu",
+        "other": "Lainnya"
+      }
+    }
+  }
+}

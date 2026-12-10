@@ -16,6 +16,8 @@ const SystemProductCategoryTireSlug = "tire"
 const SystemProductCategorySpokeRepairKitsSlug = product.SpokeRepairKitProductCategorySlug
 const SystemProductCategoryCarbonRimSlug = product.CarbonRimProductCategorySlug
 const SystemProductCategorySpokesSlug = "spokes"
+const SystemProductCategorySpokeNipplesSlug = product.SpokeNippleProductCategorySlug
+const SystemProductCategoryCarbonSpokesSlug = product.CarbonSpokeProductCategorySlug
 const SystemProductCategoryHubSlug = product.ProductTypeHub
 
 var systemProductCategorySlugs = map[string]struct{}{
@@ -25,6 +27,8 @@ var systemProductCategorySlugs = map[string]struct{}{
 	SystemProductCategorySpokeRepairKitsSlug: {},
 	SystemProductCategoryCarbonRimSlug:       {},
 	SystemProductCategorySpokesSlug:          {},
+	SystemProductCategorySpokeNipplesSlug:    {},
+	SystemProductCategoryCarbonSpokesSlug:    {},
 	SystemProductCategoryHubSlug:             {},
 }
 

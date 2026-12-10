@@ -1,0 +1,42 @@
+{
+  "title": "Vaurioituneet tai kadonneet tuotteet",
+  "alert": "Tarkasta pakkaus huolellisesti ennen vastaanoton kuittaamista.",
+  "sections": {
+    "normalAcceptance": {
+      "title": "Pakkauksen vastaanottaminen",
+      "items": {
+        "0": "Jos pakkaus on ehjä, voit kuitata vastaanoton.",
+        "1": "Jos huomaat vaurion, merkitse se toimitusasiakirjaan tai kieltäydy vastaanottamasta pakettia. Tuotteet palautetaan meille.",
+        "2": "Jos teet kuljetusyhtiölle korvaushakemuksen, saat hakemusnumeron. Anna se tukitiimillemme, jotta voimme seurata lähetystä. Kun palautetut tuotteet ovat saapuneet, järjestämme uuden lähetyksen"
+      },
+      "reshipmentWindow": "10 arkipäivän",
+      "reshipmentSuffix": "kuluessa."
+    },
+    "damagedAccepted": {
+      "title": "Vaurioituneen tuotteen vastaanottaminen",
+      "items": {
+        "0": "Jos tuote on vaurioitunut toimituksen yhteydessä mutta otat sen vastaan ilmoittamatta vauriosta, kuljetusyhtiötä ei voida pitää vastuussa.",
+        "1": "Tällöin sinun on ostettava korvaavat tuotteet itse."
+      }
+    },
+    "transit": {
+      "title": "Kuljetusvauriot",
+      "items": {
+        "packaging": "Jos pakkaus näyttää ehjältä mutta tuote on vaurioitunut vakavasti kuljetuksessa, säilytä rahtikirja, pakkaus ja asiaan liittyvät materiaalit.",
+        "contactPrefix": "Ota meihin yhteyttä",
+        "contactWindow": "7 päivän kuluessa vastaanottamisesta",
+        "contactEmailPrefix": " sähköpostitse ",
+        "contactSuffix": "."
+      }
+    },
+    "lost": {
+      "title": "Kadonnut lähetys",
+      "items": {
+        "contactPrefix": "Jos lähetys katoaa kuljetuksen aikana, ota meihin heti yhteyttä",
+        "contactEmailPrefix": " sähköpostitse ",
+        "contactSuffix": ".",
+        "insured": "Kaikki lähetykset on vakuutettu, ja autamme vahinkoilmoituksen tekemisessä."
+      }
+    }
+  }
+}

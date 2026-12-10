@@ -1,0 +1,44 @@
+{
+  "title": "Política de reembolsos e cancelamentos",
+  "cancellation": {
+    "intro": "Os pedidos de cancelamento de encomendas personalizadas são tratados consoante a fase do pagamento e do processamento da encomenda.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Antes do início da produção ou do corte de materiais",
+        "title": "Pode pedir o cancelamento",
+        "body": "Pode pedir o cancelamento enquanto nem a produção nem o corte de materiais tiverem começado. O reembolso total só é possível se ainda não tiverem sido afetados materiais ou mão de obra à personalização, mediante análise da encomenda."
+      },
+      "afterProduction": {
+        "label": "Após o início da produção ou do corte de materiais",
+        "title": "O cancelamento está sujeito a restrições",
+        "body": "Assim que a produção ou o corte começarem, o cancelamento direto pode deixar de ser possível. Se o cancelamento for aprovado, poderá ser deduzida uma taxa de 15 a 20% pelo tratamento da encomenda personalizada ou pela reposição em stock, relativa aos materiais e ao trabalho já afetados."
+      },
+      "shipped": {
+        "label": "Encomenda expedida",
+        "title": "Siga o procedimento habitual de devolução",
+        "body": "Após a expedição, o cancelamento direto deixa de ser aceite. Receba primeiro a encomenda e, se esta cumprir os requisitos, siga o procedimento habitual de devolução."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Entrega de encomendas de valor elevado",
+    "title": "É exigida assinatura para encomendas de 750 USD ou mais",
+    "body": "As encomendas com um valor total igual ou superior a 750 USD exigem uma assinatura presencial no momento da entrega. Este requisito faz parte do nosso procedimento de entrega e prevenção de litígios."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Política de reembolsos e cancelamentos indisponível",
+      "description": "Contacte o apoio ao cliente para obter ajuda com um cancelamento, uma devolução ou um reembolso."
+    },
+    "loading": {
+      "title": "A carregar a política de reembolsos e cancelamentos",
+      "description": "Estamos a preparar os detalhes da política em vigor."
+    },
+    "fallbackNotice": {
+      "title": "Política padrão de reembolsos e cancelamentos",
+      "description": "Quando a política solicitada está indisponível, é apresentada a versão padrão."
+    },
+    "contactSupport": "Contactar o apoio ao cliente",
+    "lastUpdated": "Última atualização em {date}"
+  }
+}

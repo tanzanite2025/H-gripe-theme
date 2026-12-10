@@ -1,3 +1,4 @@
+import generatedStorefrontFirstViewportCjkFontPreloadPaths from '../../config/storefront/generated-storefront-first-viewport-cjk-font-preload-paths.json'
 import { getStorefrontLocaleEntry } from '~/utils/storefrontLocales'
 import type { LocaleFontFamily } from '~/i18n/locales.manifest'
 
@@ -34,23 +35,7 @@ const storefrontAdditionalFontPreloadPathByShard: Partial<Record<LocaleFontFamil
   devanagari: storefrontFontPreloadPathByShard.devanagari,
   thai: storefrontFontPreloadPathByShard.thai,
 }
-const storefrontFirstViewportCjkFontPreloadPathsByLocale: Partial<Record<string, string[]>> = {
-  zh_cn: [
-    '/fonts/MapleUI-CJK-Han-Ideographs-Common-Storefront-Interface-Character-Group-001.b9c988b34e22.woff2',
-    '/fonts/MapleUI-CJK-Han-Ideographs-Common-Storefront-Interface-Character-Group-002.d78176f77521.woff2',
-    '/fonts/MapleUI-CJK-Kana-And-CJK-Punctuation-Common-Storefront-Interface-Character-Group-001.809b9143c728.woff2',
-  ],
-  ja: [
-    '/fonts/MapleUI-CJK-Han-Ideographs-Common-Storefront-Interface-Character-Group-001.b9c988b34e22.woff2',
-    '/fonts/MapleUI-CJK-Kana-And-CJK-Punctuation-Common-Storefront-Interface-Character-Group-001.809b9143c728.woff2',
-  ],
-  ko: [
-    '/fonts/MapleUI-CJK-Korean-Hangul-Common-Storefront-Interface-Character-Group-001.cb1c1a092210.woff2',
-  ],
-  ru: [
-    '/fonts/MapleUI-CJK-Greek-And-Cyrillic-Common-Storefront-Interface-Character-Group-001.c9869ab43163.woff2',
-  ],
-}
+const storefrontFirstViewportCjkFontPreloadPathsByLocale: Readonly<Partial<Record<string, string[]>>> = generatedStorefrontFirstViewportCjkFontPreloadPaths
 
 export const storefrontFontFamilyByShard: Record<LocaleFontFamily, string> = {
   latin: storefrontLatinFontFamily,

@@ -1,0 +1,48 @@
+{
+  "title": "Certificaten",
+  "hero": {
+    "title": "Gecertificeerde",
+    "highlight": "kwaliteit en veiligheid",
+    "description": "Onze producten zijn goedgekeurd door de UCI en voldoen ruimschoots aan de internationale norm ISO 4210, voor veiligheid tijdens elke rit."
+  },
+  "uci": {
+    "status": "Officiële certificering",
+    "title": "UCI-goedgekeurde wielen",
+    "description": "Onze wielen hebben de strenge impacttests van de Union Cycliste Internationale (UCI) doorstaan. Ze zijn goedgekeurd voor alle door de UCI erkende weg-, baan- en veldritwedstrijden.",
+    "viewWebsite": "Bekijk op de UCI-website",
+    "sticker": "UCI-goedgekeurde\nsticker"
+  },
+  "standards": {
+    "title": "Voldoet aan internationale normen",
+    "description": "Gecontroleerd door toonaangevende onafhankelijke testlaboratoria, waaronder SGS en Intertek.",
+    "viewReport": "Bekijk rapport",
+    "certificates": {
+      "iso": {
+        "title": "ISO 4210-7:2014",
+        "description": "Veiligheidseisen voor fietsen — Deel 7: testmethoden voor wielen en velgen."
+      },
+      "sgs": {
+        "title": "SGS-impacttest",
+        "description": "Verticale impacttest met energieniveaus die de normvereisten overtreffen."
+      },
+      "intertek": {
+        "title": "Intertek-vermoeiingstest",
+        "description": "Dynamische vermoeiingstests die de duurzaamheid en betrouwbaarheid op lange termijn controleren."
+      }
+    }
+  },
+  "internal": {
+    "title": "Interne norm",
+    "bodyBefore": "We voldoen niet alleen aan normen, we leggen de lat hoger. Onze strenge interne testprotocollen onderwerpen wielen aan krachten die wegomstandigheden simuleren en ",
+    "bodyHighlight": "120% tot 150%",
+    "bodyAfter": "hoger zijn dan de eisen van ISO 4210.",
+    "stats": {
+      "testCycles": "Testcycli",
+      "qcInspection": "Kwaliteitscontrole",
+      "warrantyValue": "3 jaar",
+      "warranty": "Garantie",
+      "support": "Ondersteuning"
+    }
+  },
+  "feedbackTitle": "Deel je feedback over onze certificaten"
+}

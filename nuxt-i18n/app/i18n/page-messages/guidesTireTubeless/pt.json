@@ -1,0 +1,57 @@
+{
+  "title": "Visão geral dos pneus tubeless",
+  "images": {
+    "constructionAlt": "Comparação entre pneus tubeless, pneus com câmara de ar e pneus tubulares de estrada",
+    "constructionCaption": "Diferenças de construção: com câmara, tubeless e tubular",
+    "performanceAlt": "Gráfico comparativo das vantagens e desvantagens de pneus tubeless, com câmara de ar e tubulares",
+    "performanceCaption": "Matriz de desempenho: resistência, proteção e conforto"
+  },
+  "definitions": {
+    "title": "Definições dos sistemas",
+    "innerTube": {
+      "title": "Sistema com câmara de ar",
+      "description": "A configuração clássica: um pneu combinado com uma câmara de ar. A câmara insuflável fica dentro do pneu exterior.",
+      "label": "Compatibilidade universal"
+    },
+    "tubeless": {
+      "title": "Sistema tubeless",
+      "description": "Não requer câmara de ar. O pneu, uma jante específica e a válvula formam uma câmara estanque semelhante à de um pneu de automóvel.",
+      "label": "Padrão de desempenho"
+    },
+    "button": "Consultar especificações"
+  },
+  "suitability": {
+    "title": "O sistema tubeless é adequado para mim?",
+    "innerTube": "Se utiliza a bicicleta nas deslocações diárias ou em passeios tranquilos, a câmara de ar é suficiente e exige pouca manutenção.",
+    "tubeless": "Se pedala em terrenos irregulares, pretende reduzir a resistência ao rolamento ou precisa de maior proteção contra furos, o sistema tubeless poderá ser mais adequado.",
+    "noteTitle": "Nota",
+    "note": "Se utilizava uma jante de alumínio com a configuração tradicional de pneu e câmara de ar e pretende agora passar para tubeless, consulte primeiro o esquema da secção da jante acima. As jantes concebidas para compatibilidade tubeless podem suportar tanto câmaras de ar como pneus tubeless. Se a sua jante corresponder ao primeiro exemplo, concebido apenas para utilização tradicional com câmara, não é compatível com pneus tubeless e tem de ser substituída."
+  },
+  "advantages": {
+    "title": "Visão geral das principais vantagens",
+    "selfSealing": {
+      "title": "Autovedante",
+      "description": "O líquido selante pode vedar automaticamente pequenos furos. Também evita furos por esmagamento da câmara de ar."
+    },
+    "lowerPressure": {
+      "title": "Pressão mais baixa",
+      "description": "A pressão do sistema tubeless deve ser determinada com base na documentação do fabricante do pneu, da jante e da roda específicos. Esta página não estabelece um limite máximo universal para sistemas hookless. Cumpra todos os documentos aplicáveis e respeite o limite mais baixo."
+    },
+    "rollingResistance": {
+      "title": "Resistência ao rolamento",
+      "description": "Reduzir o atrito entre a câmara de ar e o pneu pode melhorar a velocidade de rolamento."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Guia de instalação",
+      "description": "Instruções visuais passo a passo",
+      "button": "Ver os passos de instalação"
+    },
+    "pressure": {
+      "title": "Verificação da pressão",
+      "description": "Verifique os requisitos do pneu, da jante e da carga, bem como os limites indicados nas fontes",
+      "button": "Verificar a pressão"
+    }
+  }
+}

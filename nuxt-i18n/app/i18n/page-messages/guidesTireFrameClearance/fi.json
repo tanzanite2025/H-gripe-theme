@@ -1,0 +1,47 @@
+{
+  "title": "Renkaan ja rungon välysohje",
+  "intro": "Erityisen leveiden renkaiden kohdalla herää usein kysymys, mahtuvatko ne runkoon. Koska polkupyörämallit vaihtelevat paljon, emme voi tarkistaa jokaista runkoa. Alla olevissa taulukoissa on Schwalben kaavioihin perustuvat renkaan leveyden ja halkaisijan viitearvot. Vertaa niitä ennen asennusta rungon, etuhaarukan ja takahaarukan käytettävissä olevaan tilaan. Todelliset mitat voivat vaihdella vanteen sisäleveyden, rengaspaineen, kuormituksen sekä rengas- ja vannemallin yhdistelmän mukaan.",
+  "measurement": {
+    "title": "Ymmärrä mitat A, B ja C ennen rungon välyksen tarkistamista",
+    "intro": "A tarkoittaa suurinta vaakasuuntaista leveyttä. Schwalbe ilmoittaa B:n ja C:n halkaisijoina: suurimpana halkaisijana ja olkapään halkaisijana suurimmalla leveydellä. Kaavion pystynuolilla merkitään vastaavat yläpuoliset mittauskohdat vanteen olkapään viitteestä.",
+    "important": "Tärkeää: B ja C eivät tarkoita yksipuolista korkeutta vanteen reunasta. Arvioi korkeus vanteen olkapään yläpuolella vähentämällä ilmoitetusta halkaisijasta vanteen renkaan istukkahalkaisija ja jakamalla tulos kahdella.",
+    "items": {
+      "width": {
+        "title": "Renkaan suurin leveys",
+        "body": "Asennetun renkaan levein ulkomitta uloimmasta nappulasta uloimpaan nappulaan suurimmalla ilmanpaineella. Tarkista A:n avulla renkaan ja rungon, etuhaarukan tai takahaarukan välinen sivuttaisvälys."
+      },
+      "diameter": {
+        "title": "Suurin ulkohalkaisija",
+        "body": "Schwalben ilmoittama asennetun renkaan ja kiekon suurin halkaisija. Se on koko ulkohalkaisija täytetyn kulutuspinnan tai nappulan korkeimman kohdan yli. Tarkista B:n avulla suurin säteittäinen kokonaisulottuvuus. Vanneolkapään yläpuolisen yksipuolisen korkeuden laskukaava on (B - vanteen renkaan istukkahalkaisija) / 2."
+      },
+      "shoulder": {
+        "title": "Olkapään halkaisija suurimmalla leveydellä",
+        "body": "Schwalben ilmoittama olkapään halkaisija mitattuna kohdasta, jossa rengas saavuttaa suurimman leveytensä. Se on koko halkaisija tällä olkapään tasolla, yleensä kuviorenkaan uloimpien olkapäänappuloiden lähellä. Vanneolkapään yläpuolisen yksipuolisen korkeuden laskukaava on (C - vanteen renkaan istukkahalkaisija) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "renkaan suurin leveys, suurin halkaisija ja olkapään halkaisija suurimmalla leveydellä millimetreinä",
+    "headers": {
+      "wheelSize": "Kiekon koko",
+      "etrto": "ETRTO-koko",
+      "tire": "Rengasmalli",
+      "maxWidth": "Suurin leveys (A)",
+      "maxDiameter": "Suurin halkaisija (B)",
+      "shoulderDiameter": "Olkapään halkaisija suurimmalla leveydellä (C)"
+    },
+    "tables": {
+      "24-26-inch": "Runkovälys 24- ja 26-tuumaisille renkaille",
+      "27-29-inch": "Runkovälys 27-, 27,5-, 28- ja 29-tuumaisille renkaille"
+    }
+  },
+  "images": {
+    "measurementAlt": "Kaavio renkaan ja rungon välyksen mittauksista: A suurin leveys, B suurin halkaisija ja C olkapään halkaisija",
+    "measurementCaption": "Mitat A, B ja C esittävä mittauskaavio",
+    "chart2729Alt": "Schwalben runkovälyskaavio 27,5-, 28- ja 29-tuumaisille renkaille",
+    "chart2729Caption": "Viitekaavio: 27,5-, 28- ja 29-tuumaiset renkaat",
+    "chart2426Alt": "Schwalben runkovälyskaavio 24- ja 26-tuumaisille renkaille",
+    "chart2426Caption": "Viitekaavio: 24- ja 26-tuumaiset renkaat"
+  },
+  "sourceChartsTitle": "Alkuperäiset kaaviokuvat"
+}

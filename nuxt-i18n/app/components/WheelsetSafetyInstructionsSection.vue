@@ -32,9 +32,14 @@
             <strong>{{ t('guidesWheelsetBuyersSafety.installation.tire.title') }}</strong>
             <p>{{ t('guidesWheelsetBuyersSafety.installation.tire.body') }}</p>
             <div class="wheelset-guide-actions">
-              <button type="button" class="wheelset-guide-button" @click="goToTubelessInstallation">
-                  {{ t('guidesWheelsetBuyersSafety.installation.tire.button') }}
-              </button>
+              <NuxtLink
+                :to="localePath('/guides/tireguides/tubeless')"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="wheelset-guide-button"
+              >
+                {{ t('guidesWheelsetBuyersSafety.installation.tire.button') }}
+              </NuxtLink>
             </div>
           </div>
           <div class="wheelset-guide-panel">
@@ -149,10 +154,11 @@
 
 <script setup lang="ts">
 import { computed, watch } from 'vue'
-import { useI18n } from '#imports'
+import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 const { locale, t, tm, rt } = useI18n()
+const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('guidesWheelsetBuyersSafety')
 await loadPageMessages(locale.value)
 watch(locale, (nextLocale) => {
@@ -166,9 +172,8 @@ const prohibitedItems = computed<string[]>(() => (
   tm('guidesWheelsetBuyersSafety.emergency.prohibited.items') as string[]
 ))
 
-const { goToTubelessInstallation, goToTechnicalTension, goToWarranty } = defineProps<{
-  goToTubelessInstallation: () => void | Promise<void>
+const { goToTechnicalTension, goToWarranty } = defineProps<{
   goToTechnicalTension: () => void | Promise<void>
   goToWarranty: () => void | Promise<void>
-  }>()
+}>()
 </script>

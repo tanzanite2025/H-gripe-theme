@@ -3,6 +3,19 @@
     "loading": "Загрузка меню…",
     "loadFailed": "Не удалось загрузить меню. Повторите попытку."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Основная навигация на мобильных устройствах",
+    "previousCategories": "Предыдущие категории",
+    "nextCategories": "Следующие категории",
+    "sections": {
+      "products": "Магазин",
+      "technology": "Технологии",
+      "resources": "Материалы",
+      "support": "Поддержка",
+      "company": "Компания",
+      "guides": "Руководства"
+    }
+  },
   "searchHint": {
     "title": "Поиск товаров и FAQ",
     "body": "Нажмите, чтобы искать товары, FAQ и многое другое."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Найдите товары по названию или ключевому слову.",
+      "faqDescription": "Ищите вопросы и ответы в разделе FAQ.",
+      "pagesDescription": "Найдите страницы по заголовку, ключевому слову или URL.",
+      "blogDescription": "Просматривайте статьи и темы блога."
     }
   }
 }

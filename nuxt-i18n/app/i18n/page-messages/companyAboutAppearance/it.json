@@ -1,0 +1,132 @@
+{
+  "title": "Aspetto e personalizzazione del cerchio in carbonio",
+  "seo": {
+    "title": "Finiture del bordo in carbonio e motivi di tessitura: UD, senza vernice, 3K/12K e loghi laser",
+    "description": "Confronta rivestimenti UD, finiture in carbonio grezzo/non verniciato, twill 3K/12K e motivi in marmo e cerchi opachi e lucidi. Esplora i loghi laser e i tempi di consegna personalizzati.",
+    "imageAlt": "Incisione laser di un logo su un cerchio in fibra di carbonio",
+    "breadcrumbHome": "Casa",
+    "videoName": "Incisione laser di un logo su un cerchione di bicicletta in carbonio",
+    "videoDescription": "Filmati di fabbrica che mostrano un'attrezzatura laser che incide un logo su un cerchione di bicicletta in carbonio. Questa è l'incisione del logo; il trattamento laser di una pista frenante presenta compromessi separati tra attrito e superficie del carbonio."
+  },
+  "intro": "Il nostro focus attuale sono i rivestimenti UD, le superfici senza vernice e i loghi incisi al laser. Scegli tra un rivestimento UD e una superficie senza vernice, quindi conferma il metodo del logo per la finitura scelta. Altri aspetti sono disponibili su ordinazione personalizzata e richiedono tempi di produzione aggiuntivi.",
+  "primaryAppearance": {
+    "label": "Focus attuale",
+    "ud": {
+      "name": "Rivestimento UD",
+      "description": "La nostra opzione di rivestimento principale del bordo conferisce alla superficie un aspetto semplice. Può essere applicato anche su tessuto di carbonio 3K; consultare le specifiche specifiche del cerchio per il materiale sottostante e la stratificazione."
+    },
+    "paintless": {
+      "name": "Superficie senza vernice",
+      "description": "Mantiene la superficie del carbonio senza un ulteriore processo di verniciatura. Questa è la nostra finitura superficiale principale."
+    },
+    "laserLogo": {
+      "name": "Loghi incisi al laser",
+      "description": "Il nostro metodo principale per aggiungere loghi e scritte. L'incisione del logo ha uno scopo diverso dal trattamento laser della pista frenante."
+    }
+  },
+  "customizationLeadTime": "Altri modelli in carbonio, finiture verniciate e livelli di brillantezza sono ancora disponibili su ordinazione personalizzata, con tempi di produzione più lunghi rispetto alle nostre opzioni principali. Conferma la disponibilità e il tempo aggiuntivo per il modello e il design del tuo cerchio prima di ordinare.",
+  "images": {
+    "weavePatternsAlt": "Confronto dell'aspetto di un rivestimento UD e di modelli di cerchi in carbonio a farfalla, marmo, 3K e 12K",
+    "weavePatternsCaption": "Riferimento all'aspetto · Il rivestimento UD è la nostra opzione principale; altri aspetti richiedono personalizzazione",
+    "surfaceFinishesAlt": "Confronto tra le finiture dei cerchi in carbonio opaca, satinata, lucida, non verniciata e Crystal",
+    "surfaceFinishesCaption": "Riferimento superficiale · Paintless è la nostra opzione principale; confermare i tempi di consegna personalizzati per altre finiture"
+  },
+  "sections": {
+    "primaryAppearance": "Le nostre principali opzioni di aspetto",
+    "customAppearance": "Modelli di trama di carbonio personalizzati e finiture superficiali",
+    "weavePatterns": "Modelli di trama in fibra di carbonio: 3K, 12K, twill e marmo",
+    "glossLevels": "Cerchi in carbonio opaco, satinato o lucido",
+    "brakeTracks": "Resistenza al calore della pista frenante e trattamento superficiale",
+    "laserEngraving": "Loghi incisi al laser"
+  },
+  "rimBrakeOnly": "(Solo freno a cerchione)",
+  "weaves": {
+    "butterfly": {
+      "name": "Farfalla",
+      "description": "Modello organico unico ad alto impatto visivo."
+    },
+    "marble": {
+      "name": "Marmo",
+      "description": "Texture simile alla pietra, audace e distintiva."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Scacchiera classica dall'aspetto equilibrato."
+    },
+    "threeKTwillVertical": {
+      "name": "Twill 3K (verticale)",
+      "description": "Intreccio diagonale dall'aspetto dinamico."
+    },
+    "threeKTwillHorizontal": {
+      "name": "Twill 3K (orizzontale)",
+      "description": "Twill orizzontale dall'estetica moderna."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Tessitura grossa con potente trama visiva."
+    },
+    "twelveKTwillVertical": {
+      "name": "Twill 12K (verticale)",
+      "description": "Audace trama diagonale in una disposizione verticale."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "Twill 12K (orizzontale)",
+      "description": "Twill orizzontale dallo stile aggressivo."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Opaco",
+      "description": "Un aspetto a bassa lucentezza. Conferma il trattamento superficiale e i tempi di consegna personalizzati."
+    },
+    "satin": {
+      "name": "Raso",
+      "description": "Lucentezza morbida con texture equilibrata."
+    },
+    "glossy": {
+      "name": "Lucido",
+      "description": "Elevata brillantezza con un look premium."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Resistenza al calore della pista frenante: 260°C",
+    "resinDescription": "Utilizziamo un sistema ottimizzato di resina ad alta temperatura. La specifica di resistenza al calore per la pista frenante nel suo complesso è di 260°C.",
+    "recommendedLabel": "Prima scelta consigliata",
+    "standardTitle": "Pista frenante standard con superficie ottimizzata",
+    "standardDescription": "Consigliamo l'aspetto standard con la sua superficie già ottimizzata come prima scelta per una pista frenante. La superficie specifica dipende dal modello di cerchio selezionato.",
+    "optionalLabel": "Personalizzazione opzionale · Considera il compromesso",
+    "laserTitle": "Pista frenante trattata al laser",
+    "laserBenefit": "Per la pista frenante sono disponibili trattamenti laser e altri trattamenti superficiali. Il trattamento laser aumenta l'attrito superficiale.",
+    "laserTradeoff": "Il trattamento laser interessa anche lo strato esterno in fibra di carbonio. Sebbene queste configurazioni siano state testate, i test non le rendono una soluzione perfetta. Considera questo compromesso prima di scegliere."
+  },
+  "laser": {
+    "body": "L'incisione laser è il nostro metodo principale per aggiungere loghi e scritte. Dopo aver scelto un rivestimento UD o una superficie senza vernice, conferma il posizionamento del logo e l'effetto dell'incisione per la tua finitura specifica. Decalcomanie tradizionali, grafica verniciata e altre opzioni sono disponibili su ordine personalizzato con tempi di produzione aggiuntivi.",
+    "bullets": {
+      "0": "Crea il logo sulla superficie del cerchio senza applicare una decalcomania separata.",
+      "1": "Conferma la grafica, il posizionamento e l'aspetto desiderato prima di ordinare.",
+      "2": "Altri metodi per il logo rimangono disponibili su ordine personalizzato; confermare separatamente il tempo di produzione aggiuntivo."
+    },
+    "guideNote": "Questo video mostra l'incisione del logo. Per il vantaggio in termini di attrito e il compromesso della superficie del carbonio delle piste frenanti trattate con laser, vedere la sezione relativa alla pista frenante sopra.",
+    "videoAlt": "Video sul processo di incisione laser del logo del cerchio in carbonio",
+    "watchVideo": "Guarda il video sull'incisione del logo"
+  },
+  "selectionAdvice": {
+    "footer": "Per ordini OEM, team o branding, contattaci per confermare il modello del cerchio, la grafica del logo, i requisiti di aspetto e i tempi di consegna."
+  },
+  "relatedResources": {
+    "title": "Guide correlate e ordini personalizzati",
+    "buyingGuide": {
+      "title": "Aspetto delle ruote e guida al logo",
+      "description": "Scopri di più sulla scelta dell'aspetto e dei loghi delle ruote."
+    },
+    "oemCustomization": {
+      "title": "Personalizzazione OEM/ODM",
+      "description": "Esplora i servizi disponibili per gli ordini di team e marchi."
+    },
+    "customizationContact": {
+      "title": "Conferma il tuo design e i tempi di consegna",
+      "description": "Contattaci per confermare il modello del cerchio, la grafica del logo, la finitura e i tempi di produzione."
+    }
+  },
+  "closeVideo": "Chiudi video"
+}

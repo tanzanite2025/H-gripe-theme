@@ -107,9 +107,6 @@
               {{ t(`resourcesSpokeCalculator.parameter.workflow.stepOneItems.${index - 1}`) }}
             </li>
           </ul>
-          <p class="spoke-erd-step__measurement-note">
-            {{ t('resourcesSpokeCalculator.parameter.workflow.stepOneNote') }}
-          </p>
         </div>
 
         <div class="spoke-erd-step__measurement-illustration">
@@ -309,13 +306,6 @@ const rearErdMm = computed({
   list-style: disc;
 }
 
-.spoke-erd-step__measurement-note {
-  margin-top: 12px !important;
-  color: var(--erd-step-muted);
-  font-size: 14px;
-  font-style: italic;
-}
-
 .spoke-erd-step__measurement-illustration {
   min-width: 0;
   width: 100%;
@@ -328,14 +318,9 @@ const rearErdMm = computed({
 }
 
 /* Reuse the existing ERD panel exactly while leaving the seven-tab card below intact. */
-.spoke-erd-step__reference :deep(.physics-collapse-toggle),
 .spoke-erd-step__reference :deep(.schematic-nav),
 .spoke-erd-step__reference :deep(.diagram-panel:not(#diagram-erd)) {
   display: none !important;
-}
-
-.spoke-erd-step__reference :deep(.physics-collapse-content) {
-  display: block !important;
 }
 
 .spoke-erd-step__reference :deep(.diagram-panel#diagram-erd) {
@@ -478,16 +463,33 @@ const rearErdMm = computed({
   }
 
   .spoke-erd-step__measurement {
-    padding: 15px;
+    padding: 10px;
     border-radius: 18px;
+    margin-bottom: 14px;
+  }
+
+  .spoke-erd-step__measurement-heading {
+    gap: 8px;
+    margin-bottom: 10px;
   }
 
   .spoke-erd-step__measurement-grid {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 10px;
+  }
+
+  .spoke-erd-step__measurement-copy {
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .spoke-erd-step__measurement-copy ul {
+    gap: 5px;
+    margin-top: 8px;
   }
 
   .spoke-erd-step__measurement-illustration {
+    max-width: none;
     justify-self: center;
   }
 }

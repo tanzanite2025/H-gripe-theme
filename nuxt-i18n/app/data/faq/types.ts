@@ -33,6 +33,8 @@ export interface FaqItem {
 export interface PageFaqData {
   /** Page identifier (e.g., 'home', 'shop', 'product-detail') */
   pageId: string
+  /** Storefront route used by FAQs displayed on this page */
+  routePath?: string
   /** Page display title for the FAQ section */
   title?: string
   /** Optional subtitle or description */

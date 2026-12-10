@@ -1,14 +1,11 @@
 package service
 
 import (
-	"errors"
 	"fmt"
 	"reflect"
 	"strings"
 
 	"commerce-platform/internal/domain/product"
-
-	"gorm.io/gorm"
 )
 
 func (s *ProductService) validateDedicatedSpokeCreation(input ProductCreateInput) error {
@@ -17,7 +14,7 @@ func (s *ProductService) validateDedicatedSpokeCreation(input ProductCreateInput
 		if input.SpokeSpecification != nil {
 			return fmt.Errorf("%w: spoke specification requires spoke product_type", ErrProductSpecInvalid)
 		}
-		return s.validateSpokeProductTypeAndSystemCategoryBinding(kind, input.ProductCategoryID)
+		return nil
 	}
 	if input.SpokeSpecification == nil {
 		return fmt.Errorf("%w: spoke specification document is required", ErrProductSpecInvalid)
@@ -32,13 +29,13 @@ func (s *ProductService) validateDedicatedSpokeCreation(input ProductCreateInput
 	if len(input.Variants) == 0 && strings.TrimSpace(input.Status) != "inactive" {
 		return fmt.Errorf("%w: a spoke without sales variants must remain an inactive draft", ErrProductSpecInvalid)
 	}
-	return s.validateSpokeProductTypeAndSystemCategoryBinding(kind, input.ProductCategoryID)
+	return nil
 }
 
 func (s *ProductService) validateDedicatedSpokeUpdate(existing *product.Product, input *ProductUpdateInput) error {
 	if existing.ProductType != product.ProductTypeSpoke {
 		if input.UpdateProductCategoryID {
-			return s.validateSpokeProductTypeAndSystemCategoryBinding(existing.ProductType, input.ProductCategoryID)
+			return nil
 		}
 		if input.UpdateSpokeSpecification || input.SpokeSpecification != nil {
 			return fmt.Errorf("%w: spoke specification requires spoke product_type", ErrProductSpecInvalid)
@@ -46,13 +43,6 @@ func (s *ProductService) validateDedicatedSpokeUpdate(existing *product.Product,
 		return nil
 	}
 
-	effectiveCategoryID := existing.ProductCategoryID
-	if input.UpdateProductCategoryID {
-		effectiveCategoryID = input.ProductCategoryID
-	}
-	if err := s.validateSpokeProductTypeAndSystemCategoryBinding(existing.ProductType, effectiveCategoryID); err != nil {
-		return err
-	}
 	if (input.UpdateProductSpecificationTemplateID && input.ProductSpecificationTemplateID != nil) || len(input.SpecValues) != 0 || len(input.VariantOptionValues) != 0 || len(input.OptionValueRelations) != 0 || len(input.SpokeRepairKitModelKeys) != 0 || input.UpdateParentID {
 		return fmt.Errorf("%w: spoke products cannot use templates, generic options, repair-kit models or manual translation parents", ErrProductSpecInvalid)
 	}
@@ -88,38 +78,6 @@ func (s *ProductService) validateDedicatedSpokeUpdate(existing *product.Product,
 		if len(variants) == 0 {
 			return fmt.Errorf("%w: add a sales SKU before activating a spoke product", ErrProductVariantInvalid)
 		}
-	}
-	return nil
-}
-
-func (s *ProductService) validateSpokeProductTypeAndSystemCategoryBinding(productType string, categoryID *uint) error {
-	if categoryID == nil || *categoryID == 0 {
-		if productType == product.ProductTypeSpoke {
-			return fmt.Errorf("%w: spoke products require the spokes system category", ErrProductCategoryInvalid)
-		}
-		return nil
-	}
-	if s.productCategoryRepo == nil {
-		return fmt.Errorf("%w: category repository is not configured", ErrProductCategoryInvalid)
-	}
-	category, err := s.productCategoryRepo.FindByID(*categoryID)
-	if errors.Is(err, gorm.ErrRecordNotFound) {
-		return ErrProductCategoryNotFound
-	}
-	if err != nil {
-		return err
-	}
-	if strings.EqualFold(strings.TrimSpace(category.Slug), product.SpokesProductCategorySlug) {
-		if productType != product.ProductTypeSpoke {
-			return fmt.Errorf("%w: spokes is reserved for the dedicated spoke product type", ErrProductCategoryInvalid)
-		}
-		if !category.IsEnabled {
-			return fmt.Errorf("%w: the spokes system category must be enabled", ErrProductCategoryInvalid)
-		}
-		return s.validateEnabledSystemProductCategoryPath(*category)
-	}
-	if productType == product.ProductTypeSpoke {
-		return fmt.Errorf("%w: spoke products must belong to the spokes system category", ErrProductCategoryInvalid)
 	}
 	return nil
 }

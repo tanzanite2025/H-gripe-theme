@@ -1,0 +1,103 @@
+{
+  "title": "OEM e ODM",
+  "hero": {
+    "title": "Soluções globais de OEM e ODM",
+    "description": "Fabricação OEM e desenvolvimento ODM para marcas de bicicletas, com suporte em design de aros e rodados, desenvolvimento de moldes, amostras, testes e planejamento de produção."
+  },
+  "navigation": {
+    "ariaLabel": "Navegação de páginas OEM e ODM",
+    "allPartnershipOptions": "Todas as opções de parceria"
+  },
+  "services": {
+    "oem": {
+      "title": "Fabricação OEM",
+      "description": "Sua marca, nossa fabricação. Aproveitando nossas linhas de produção totalmente automatizadas, garantimos que cada aro atenda aos padrões ISO/UCI com qualidade consistente na produção em massa.",
+      "features": {
+        "consistency": "Consistência na produção em massa",
+        "capacity": "Capacidade de produção escalável",
+        "confidentiality": "Confidencialidade estrita"
+      }
+    },
+    "odm": {
+      "title": "Desenvolvimento ODM",
+      "description": "Do conceito à realidade, oferecemos suporte ao desenvolvimento com base nas necessidades do projeto, incluindo modelagem 3D, projeto de moldes, planejamento de layup e análise aerodinâmica.",
+      "features": {
+        "modeling": "Modelagem 3D e Design de Moldes",
+        "layup": "Planos personalizados de laminação das camadas de carbono",
+        "aerodynamics": "Análise Aerodinâmica"
+      }
+    }
+  },
+  "advantages": {
+    "title": "Por que ser nosso parceiro",
+    "drilling": {
+      "title": "Perfuração Automatizada",
+      "description": "Máquinas proprietárias que suportam contagens de furos e ângulos personalizados para qualquer geometria de cubo."
+    },
+    "molds": {
+      "title": "Moldes Exclusivos",
+      "description": "Personalização privada de moldes para estética, marca e desempenho aerodinâmico exclusivos."
+    },
+    "quality": {
+      "title": "Controle de qualidade rigoroso",
+      "description": "Inspeção 100% completa em cada aro. Normas que excedem os requisitos da ISO 4210."
+    },
+    "layupAndMolding": {
+      "title": "Laminação e Moldagem de Carbono",
+      "description": "Preparamos as camadas de carbono para as diferentes seções do aro e depois moldamos os aros com calor e pressão."
+    },
+    "inHouseEquipment": {
+      "title": "Desenvolvimento interno de equipamentos",
+      "description": "A maior parte dos equipamentos de produção é desenvolvida internamente para os processos de fabricação da fábrica."
+    },
+    "dedicatedResin": {
+      "title": "Desenvolvimento de resina dedicado",
+      "description": "Desenvolvimento de resina para as exigências da fabricação de aros de carbono."
+    }
+  },
+  "process": {
+    "title": "Processo de Cooperação",
+    "steps": {
+      "consultation": "Consulta",
+      "engineering": "Engenharia",
+      "prototyping": "Prototipagem",
+      "testing": "Teste",
+      "production": "Produção"
+    },
+    "stepDescriptions": {
+      "consultation": "Alinhe-se com as metas do produto, mercado-alvo e faixa de pedidos esperada.",
+      "engineering": "Revise desenhos, referências de produtos e requisitos técnicos para chegar a um acordo sobre o escopo do projeto.",
+      "prototyping": "Construa amostras representativas a partir das especificações acordadas de projeto e fabricação.",
+      "testing": "Revise os resultados da amostra e do teste e registre quaisquer ajustes de projeto necessários.",
+      "production": "Confirme a especificação final, o escopo do pedido e o plano de produção antes da fabricação em lote."
+    }
+  },
+  "projectPreparation": {
+    "title": "Prepare-se para sua primeira discussão",
+    "description": "Esses detalhes nos ajudam a entender o projeto e identificar o caminho correto de OEM ou ODM.",
+    "items": {
+      "product": {
+        "title": "Produto e configuração",
+        "description": "Tipo de produto, perfil do aro, configuração do rodado ou requisitos do cubo."
+      },
+      "designReferences": {
+        "title": "Referências de design",
+        "description": "Desenhos existentes, referências de logotipo e acabamento, amostras ou produtos de exemplo."
+      },
+      "orderScope": {
+        "title": "Escopo de desenvolvimento e pedido",
+        "description": "Se você precisa de suporte de design, amostras ou produção, além de uma quantidade aproximada."
+      },
+      "marketRequirements": {
+        "title": "Requisitos do mercado",
+        "description": "Mercado-alvo e quaisquer padrões de produto ou requisitos de teste aplicáveis."
+      }
+    }
+  },
+  "cta": {
+    "title": "Pronto para construir sua marca?",
+    "description": "Compartilhe os requisitos do seu projeto com nossa equipe e discuta as próximas etapas para fabricação OEM ou desenvolvimento ODM.",
+    "button": "Discuta um projeto OEM/ODM"
+  },
+  "feedbackTitle": "Compartilhe seus comentários sobre nossos serviços OEM/ODM"
+}

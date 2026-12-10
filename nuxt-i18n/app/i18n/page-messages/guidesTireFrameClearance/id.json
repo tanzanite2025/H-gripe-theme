@@ -1,0 +1,47 @@
+{
+  "title": "Panduan Jarak Bebas Ban dan Rangka",
+  "intro": "Untuk ban yang sangat lebar, pertanyaan yang sering muncul adalah apakah ban tersebut muat pada rangka. Karena model sepeda sangat beragam, kami tidak dapat memeriksa setiap rangka. Tabel di bawah berisi referensi lebar dan diameter ban dari bagan Schwalbe. Sebelum pemasangan, bandingkan nilainya dengan jarak bebas yang tersedia pada rangka, garpu, dan stay. Dimensi sebenarnya dapat berbeda bergantung pada lebar bagian dalam pelek, tekanan ban, beban, serta kombinasi ban dan pelek.",
+  "measurement": {
+    "title": "Pahami dimensi A, B, dan C sebelum memeriksa jarak bebas rangka",
+    "intro": "A adalah lebar maksimum horizontal. Schwalbe mencantumkan B dan C sebagai nilai diameter: diameter maksimum dan diameter bahu pada lebar maksimum. Diagram menggunakan panah vertikal untuk menunjukkan titik ukur bagian atas yang sesuai dari acuan bahu pelek.",
+    "important": "Penting: B dan C bukan tinggi satu sisi yang diukur dari tepi pelek. Untuk memperkirakan tinggi di atas bahu pelek, kurangi diameter dudukan bead pelek dari diameter yang dilaporkan, lalu bagi hasilnya dengan dua.",
+    "items": {
+      "width": {
+        "title": "Lebar maksimum ban",
+        "body": "Ukuran luar terlebar pada ban yang telah terpasang, dari tonjolan tapak terluar ke tonjolan terluar, pada tekanan udara maksimum. Gunakan A untuk memeriksa jarak bebas samping antara ban dan rangka, garpu, atau stay."
+      },
+      "diameter": {
+        "title": "Diameter luar maksimum",
+        "body": "Nilai diameter maksimum Schwalbe untuk ban dan roda yang terpasang. Ini adalah diameter luar penuh yang melewati titik tertinggi tapak atau tonjolan ban yang dipompa. Gunakan B untuk memeriksa batas radial keseluruhan yang paling besar. Untuk menghitung tinggi satu sisi di atas bahu pelek, gunakan (B - diameter dudukan bead pelek) / 2."
+      },
+      "shoulder": {
+        "title": "Diameter bahu pada lebar maksimum",
+        "body": "Diameter bahu Schwalbe yang diukur pada posisi ban mencapai lebar maksimum. Ini adalah diameter penuh pada ketinggian bahu tersebut, biasanya dekat tonjolan bahu terluar pada ban berpola knop. Untuk menghitung tinggi satu sisi di atas bahu pelek, gunakan (C - diameter dudukan bead pelek) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "dengan lebar maksimum ban, diameter maksimum ban, dan diameter bahu pada lebar maksimum, diukur dalam milimeter",
+    "headers": {
+      "wheelSize": "Ukuran roda",
+      "etrto": "Ukuran ETRTO",
+      "tire": "Model ban",
+      "maxWidth": "Lebar maksimum (A)",
+      "maxDiameter": "Diameter maksimum (B)",
+      "shoulderDiameter": "Diameter bahu pada lebar maksimum (C)"
+    },
+    "tables": {
+      "24-26-inch": "Jarak bebas rangka untuk ban 24 dan 26 inci",
+      "27-29-inch": "Jarak bebas rangka untuk ban 27, 27,5, 28, dan 29 inci"
+    }
+  },
+  "images": {
+    "measurementAlt": "Diagram ukuran jarak bebas ban dan rangka: A lebar maksimum, B diameter maksimum, dan C diameter bahu",
+    "measurementCaption": "Diagram pengukuran untuk dimensi A, B, dan C",
+    "chart2729Alt": "Bagan Schwalbe tentang jarak bebas rangka untuk ban 27,5, 28, dan 29 inci",
+    "chart2729Caption": "Bagan referensi: ban 27,5, 28, dan 29 inci",
+    "chart2426Alt": "Bagan Schwalbe tentang jarak bebas rangka untuk ban 24 dan 26 inci",
+    "chart2426Caption": "Bagan referensi: ban 24 dan 26 inci"
+  },
+  "sourceChartsTitle": "Gambar bagan sumber"
+}

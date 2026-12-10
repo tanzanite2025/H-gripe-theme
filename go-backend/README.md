@@ -189,8 +189,8 @@ go run ./cmd/server
 
 Default native DEV address:
 
-- `http://localhost:10241`
-- health check: `http://localhost:10241/health`
+- `http://localhost:20241`
+- health check: `http://localhost:20241/health`
 
 ## Testing
 

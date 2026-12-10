@@ -1,0 +1,45 @@
+{
+  "title": "Tarinamme",
+  "eyebrow": "Tarinamme",
+  "intro": "Tarinamme pohjautuu ajatukseen täydellisestä hallinnasta ja omasta tuotannosta. Se näkyy tavassamme suunnitella, valmistaa ja tukea suorituskykyisiä pyöräilykomponentteja.",
+  "hero": {
+    "imageAlt": "Insinöörimme ja pyöräilijämme keskustelevat tuotekehityksestä",
+    "caption": "Insinöörit ja pyöräilijät rakentavat yhdessä matkan seuraavaa vaihetta."
+  },
+  "timeline": {
+    "ariaLabel": "Tarinamme tärkeät vaiheet",
+    "phaseLabel": "Vaihe",
+    "milestones": {
+      "belief": {
+        "title": "Ajatus",
+        "body": "Tarinamme alkoi selkeästä ajatuksesta: suorituskykyiset hiilikuitukomponentit vaativat hyvien materiaalien lisäksi koko prosessin hallintaa."
+      },
+      "problem": {
+        "title": "Havaitsemamme ongelma",
+        "body": "Insinööreinä ja pyöräilijöinä näimme liian paljon tuotteita, jotka valmistettiin hajanaisissa prosesseissa suunnittelun, valmistuksen ja laadunvalvonnan ollessa erillään. Se johti epätasaiseen laatuun, viivästyneeseen viestintään ja vältettävissä oleviin riskeihin."
+      },
+      "firstFocus": {
+        "title": "Ensimmäinen painopisteemme",
+        "body": "Aloitimme hiilikuituvanteista, jotka ovat yksi pyöräilyn teknisesti vaativimmista komponenteista. Kerrosrakenteesta hartsin hallintaan ja iskunkestävyyteen jokaisessa päätöksessä huomioitiin suorituskyky ja turvallisuus."
+      },
+      "completeSystems": {
+        "title": "Kokonaiset järjestelmät",
+        "body": "Osaamisemme laajentuessa siirryimme luontevasti kokonaisiin kiekkosetteihin ja hiilikuituohjaustankoihin. Tarkoituksena ei ollut vain laajentaa valikoimaa, vaan varmistaa, että jokainen komponentti toimii osana kokonaisuutta."
+      },
+      "builtInHouse": {
+        "title": "Valmistettu omissa tiloissa",
+        "body": "Nykyään kumppanit ympäri maailmaa luottavat OEM- ja ODM-ratkaisuihimme. Suunnittelu, tuotekehitys, valmistus ja testaus tehdään kaikki omissa tiloissamme. Näin voimme tarjota tasaista laatua, luotettavat toimitusajat ja maailmanmarkkinoiden odotuksia vastaavia tuotteita."
+      },
+      "partnerships": {
+        "title": "Pitkäaikaiset kumppanuudet",
+        "body": "Uskomme, että pitkäaikaiset kumppanuudet perustuvat avoimuuteen, tasaiseen laatuun ja vastuullisuuteen. Tämä periaate ohjaa yhä työtämme tuotemerkkien, jakelijoiden ja pyöräilijöiden kanssa kaikkialla maailmassa. Kehitämme sitten uutta tuotetta tai laajennamme olemassa olevaa mallia, toimimme kumppaniemme tiimin jatkeena."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Tutustu tarinan takana olevaan työhön",
+    "body": "Tutustu tehtaaseen, valmistusvaiheisiin ja tuotteitamme tukeviin laatujärjestelmiin.",
+    "button": "Tehdas"
+  },
+  "feedbackTitle": "Kerro palautteesi tarinastamme"
+}

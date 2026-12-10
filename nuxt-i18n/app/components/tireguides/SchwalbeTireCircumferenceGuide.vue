@@ -39,7 +39,7 @@
         </h3>
         <GuideImage
           class="mt-4 overflow-hidden rounded-xl shadow-md"
-          src="/public/tiresizecharts/schwalbe-tire-circumference/exact-circumference-of-tire.webp"
+          :src="circumferenceChartImageSource"
           :alt="t('guidesSchwalbeTireCircumference.images.circumferenceAlt')"
           :caption="t('guidesSchwalbeTireCircumference.images.circumferenceCaption')"
           :zoomOnClick="true"
@@ -50,14 +50,19 @@
 </template>
 
 <script setup lang="ts">
-import { watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useI18n } from '#imports'
 import GuideImage from '~/components/GuideImage.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { schwalbeTireCircumferenceRows } from '~/data/tireguides/schwalbeTireCircumference'
+import { normalizeStorefrontLocaleCode } from '~/utils/storefrontLocales'
 
 const { locale, t } = useI18n()
 const { loadPageMessages } = usePageMessages('guidesSchwalbeTireCircumference')
+const circumferenceChartImageSource = computed(() => {
+  const chartLocale = normalizeStorefrontLocaleCode(locale.value) || 'en'
+  return `/images/guides/schwalbe-tire-circumference/schwalbe-tire-circumference-reference-chart-${chartLocale}.svg`
+})
 
 await loadPageMessages(locale.value)
 

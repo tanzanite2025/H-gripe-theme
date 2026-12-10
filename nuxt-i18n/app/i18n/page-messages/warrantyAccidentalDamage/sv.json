@@ -1,0 +1,37 @@
+{
+  "title": "Olycksskador",
+  "sections": {
+    "scope": {
+      "title": "Omfattning",
+      "body": "Villkoren omfattar olyckor eller skador på grund av felanvändning, till exempel hopp, fall, kollisioner eller stenskott."
+    },
+    "productGroup": {
+      "title": "Produktgrupp",
+      "body": "Gäller alla hjul och fälgar som uppfyller kraven. Använd produktfiltret på vår webbplats för att se vilken serie ditt hjulset tillhör."
+    },
+    "coverage": {
+      "title": "Ersättning",
+      "items": {
+        "0": "Ersättning efter olycka kan begäras inom tre år från inköpsdatumet.",
+        "1": "Ersättningsprodukter erbjuds med 10 % rabatt."
+      }
+    },
+    "conditions": {
+      "title": "Villkor",
+      "items": {
+        "0": "Standardvillkoren för ersättning efter olycka kan inte överlåtas och gäller endast den ursprungliga köparen.",
+        "1": "Problem med ersättningsprodukten måste anmälas inom 7 dagar efter mottagandet. Annars betraktas ärendet som avslutat.",
+        "2": "Kunden betalar frakt, tull, skatter och relaterade kostnader."
+      },
+      "note": "Garantitiden beräknas från det ursprungliga inköpsdatumet. Byte av fälg startar inte om garantitiden."
+    },
+    "claimProcess": {
+      "title": "Så går reklamationen till",
+      "items": {
+        "0": "Efter att du har skickat in ett ärende kontaktar vårt kundtjänstteam dig inom 24 timmar för att kontrollera uppgifterna.",
+        "1": "I de flesta fall behöver du inte returnera den skadade utrustningen för att få en ersättningsprodukt."
+      },
+      "submitClaim": "Skicka in ett garantiärende"
+    }
+  }
+}

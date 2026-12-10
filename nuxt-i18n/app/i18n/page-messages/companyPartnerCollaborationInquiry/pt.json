@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "Fabricação OEM/ODM para marcas"
+    },
+    "dealerBuilder": {
+      "title": "Atacado para lojas e montadores de rodas"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Equipes de competição e embaixadores de marca"
+    },
+    "inquiryForm": {
+      "eyebrow": "Parcerias globais",
+      "title": "Conte-nos sobre seu projeto",
+      "description": "Compartilhe seus dados de contato e necessidades de parceria. Adicionaremos sua consulta ao chat de atendimento ao cliente e notificaremos a equipe de suporte por e-mail.",
+      "partnershipType": "Canal de parceria",
+      "businessType": "eu sou um",
+      "organization": "Empresa ou organização",
+      "name": "Nome do contato",
+      "email": "Endereço de e-mail",
+      "whatsapp": "Número do WhatsApp (opcional)",
+      "wechat": "ID WeChat ou telefone (opcional)",
+      "message": "Detalhes e requisitos do projeto",
+      "deliveryNote": "Sua consulta será salva na conversa de atendimento ao cliente e enviada por e-mail para a equipe de suporte ativa.",
+      "cancel": "Cancelar",
+      "submit": "Enviar consulta",
+      "sending": "Enviando...",
+      "submitFailed": "Não foi possível enviar sua consulta. Verifique sua conexão e tente novamente.",
+      "emailDeliveryFailed": "Sua consulta foi salva no chat de atendimento ao cliente, mas a notificação por e-mail de suporte não pôde ser enviada. Abra o chat para continuar com a equipe de suporte.",
+      "openChat": "Abrir chat de atendimento ao cliente",
+      "businessTypes": {
+        "brand": "Marca de bicicleta",
+        "bikeShop": "Loja ou revendedor de bicicletas",
+        "wheelBuilder": "Construtor de rodas independente",
+        "team": "Equipe ou clube de ciclismo",
+        "rider": "Piloto individual",
+        "other": "Outro"
+      }
+    }
+  }
+}

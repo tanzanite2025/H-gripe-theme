@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Daha iyi bir deneyim için çerezleri kullanıyoruz.",
+    "learnMore": "Daha fazla bilgi",
+    "customize": "Özelleştir",
+    "accept": "Kabul et"
+  },
+  "modal": {
+    "title": "Çerez Tercihleriniz",
+    "closeAriaLabel": "Çerez tercihlerini kapat",
+    "descriptionBeforePolicy": "Bu web sitesindeki deneyiminizi iyileştirmek için çerezleri kullanıyoruz. İzin vermek istediğiniz çerez türlerini seçebilir ve tercihlerinizi istediğiniz zaman değiştirebilirsiniz. Çerezleri devre dışı bırakmak deneyiminizi etkileyebilir. Ayrıntılı bilgi için ",
+    "policyLink": "Çerez Politikamızı",
+    "descriptionAfterPolicy": "inceleyebilirsiniz."
+  },
+  "options": {
+    "essential": {
+      "title": "Zorunlu çerezler",
+      "description": "Web sitesinin temel işlevleri için gerekli olan çerezler."
+    },
+    "performance": {
+      "title": "Performans çerezleri",
+      "description": "Web sitesinin nasıl kullanıldığını anlamak için kullanılan çerezler."
+    },
+    "preference": {
+      "title": "İşlevsel çerezler",
+      "description": "Web sitesinin işlevlerini geliştirmek için kullanılan çerezler."
+    },
+    "advertising": {
+      "title": "Reklam çerezleri",
+      "description": "İlgi alanlarınıza daha uygun reklamlar sunmak için kullanılan çerezler."
+    }
+  },
+  "actions": {
+    "savePreferences": "Tercihleri kaydet",
+    "rejectAll": "Tümünü reddet",
+    "acceptAll": "Tümünü kabul et"
+  }
+}

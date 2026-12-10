@@ -107,6 +107,7 @@
     <Dialog :open="profileDetailDialogOpen" @update:open="updateProfileDetailDialogOpen">
       <DialogContent
         size="lg"
+        mobile-height="available"
         class="h-[min(90dvh,56rem)] grid-rows-[minmax(0,1fr)] gap-0 overflow-hidden p-0"
         @open-auto-focus.prevent
       >

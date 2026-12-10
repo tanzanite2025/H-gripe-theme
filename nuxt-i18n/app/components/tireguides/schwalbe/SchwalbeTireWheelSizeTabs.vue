@@ -183,9 +183,10 @@ watch(mobileDialogOpen, async (isOpen) => {
       : mobileTriggerElement.value
     previousBodyOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    unregisterDialogStack = dialogStack.register(dialogStackId, () => {
-      closeMobileDialog()
-    }, { priority: 12000 })
+    unregisterDialogStack = dialogStack.register(dialogStackId, closeMobileDialog, {
+      priority: 12000,
+      closeOnBrowserBack: closeMobileDialog,
+    })
 
     await nextTick()
     const dialog = dialogElement.value

@@ -4,7 +4,7 @@
     <div 
       ref="messagesContainer"
       @scroll="handleMessagesScroll"
-      class="flex-1 overflow-y-auto space-y-3 px-1 md:px-6 md:py-7 md:space-y-4"
+      class="chat-message-history min-h-0 flex-1 overflow-y-auto space-y-3 px-1 md:px-6 md:py-7 md:space-y-4"
     >
       <button
         v-if="hasOlderMessages"
@@ -53,11 +53,20 @@
               preset="thumbnail"
             />
             <div class="min-w-0 flex-1">
+              <NuxtLink
+                v-if="isInternalStorefrontRoute(configProduct(message).url)"
+                :to="localizedStorefrontRoute(configProduct(message).url)"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block truncate text-sm font-semibold tz-text-primary hover:underline"
+              >
+                {{ configProduct(message).title || message.message }}
+              </NuxtLink>
               <a
-                v-if="configProduct(message).url"
+                v-else-if="configProduct(message).url"
                 :href="configProduct(message).url"
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 class="block truncate text-sm font-semibold tz-text-primary hover:underline"
               >
                 {{ configProduct(message).title || message.message }}
@@ -119,11 +128,20 @@
             </div>
           </div>
           <div class="mt-2">
+            <NuxtLink
+              v-if="isInternalStorefrontRoute(orderPayload(message).url)"
+              :to="localizedStorefrontRoute(orderPayload(message).url)"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="block truncate text-sm font-semibold tz-text-primary hover:underline"
+            >
+              {{ orderPayload(message).title || message.message }}
+            </NuxtLink>
             <a
-              v-if="orderPayload(message).url"
+              v-else-if="orderPayload(message).url"
               :href="orderPayload(message).url"
               target="_blank"
-              rel="noopener"
+              rel="noopener noreferrer"
               class="block truncate text-sm font-semibold tz-text-primary hover:underline"
             >
               {{ orderPayload(message).title || message.message }}
@@ -195,11 +213,19 @@
             </div>
           </div>
 
+          <NuxtLink
+            v-if="faqUrl(message) && !isExternalFaqUrl(message)"
+            :to="localizedStorefrontRoute(faqUrl(message))"
+            class="mt-3 flex items-center justify-between gap-3 rounded-xl border tz-border-subtle tz-surface-subtle px-3 py-2 text-[14px] font-semibold tz-text-primary/85 transition-colors hover:border-[#059669]/45 hover:text-[#059669]"
+          >
+            <span>{{ t('faq.ui.viewAll') }}</span>
+            <span aria-hidden="true">↗</span>
+          </NuxtLink>
           <a
-            v-if="faqUrl(message)"
+            v-else-if="faqUrl(message)"
             :href="faqUrl(message)"
-            :target="isExternalFaqUrl(message) ? '_blank' : undefined"
-            rel="noopener"
+            target="_blank"
+            rel="noopener noreferrer"
             class="mt-3 flex items-center justify-between gap-3 rounded-xl border tz-border-subtle tz-surface-subtle px-3 py-2 text-[14px] font-semibold tz-text-primary/85 transition-colors hover:border-[#059669]/45 hover:text-[#059669]"
           >
             <span>{{ t('faq.ui.viewAll') }}</span>
@@ -208,11 +234,27 @@
         </div>
 
         <!-- 卡片类型消息 (Card) -->
+        <NuxtLink
+          v-else-if="message.type === 'card' && isInternalStorefrontRoute(message.url)"
+          :to="localizedStorefrontRoute(message.url)"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex gap-2.5 p-2 border tz-border-subtle rounded-2xl tz-surface-subtle hover:tz-surface-muted transition-colors max-w-[75%] md:max-w-[70%]"
+        >
+          <StorefrontImage
+            v-if="message.thumbnail"
+            :src="message.thumbnail"
+            alt="thumbnail"
+            class="w-14 h-14 object-cover rounded-xl md:rounded-lg"
+            preset="thumbnail"
+          />
+          <div class="text-[14px] md:text-sm tz-text-primary">{{ message.title || message.message }}</div>
+        </NuxtLink>
         <a
           v-else-if="message.type === 'card'"
           :href="message.url || '#'"
           target="_blank"
-          rel="noopener"
+          rel="noopener noreferrer"
           class="flex gap-2.5 p-2 border tz-border-subtle rounded-2xl tz-surface-subtle hover:tz-surface-muted transition-colors max-w-[75%] md:max-w-[70%]"
         >
           <StorefrontImage
@@ -271,8 +313,22 @@
             />
           </div>
 
+          <NuxtLink
+            v-if="message.message_type === 'link' && isInternalStorefrontRoute(messageMetadata(message).url)"
+            :to="localizedStorefrontRoute(messageMetadata(message).url)"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="mt-2 block rounded-xl border tz-border-subtle tz-surface-subtle px-3 py-2 text-[14px] text-[#059669] underline-offset-4 hover:underline"
+          >
+            <span class="block font-semibold tz-text-secondary">
+              {{ messageMetadata(message).title || message.message }}
+            </span>
+            <span class="mt-1 block truncate tz-text-primary/55">
+              {{ messageMetadata(message).url }}
+            </span>
+          </NuxtLink>
           <a
-            v-if="message.message_type === 'link' && messageMetadata(message).url"
+            v-else-if="message.message_type === 'link' && messageMetadata(message).url"
             :href="messageMetadata(message).url"
             target="_blank"
             rel="noopener noreferrer"
@@ -321,64 +377,66 @@
     </div>
 
     <!-- 底部输入栏 -->
-    <div class="chat-composer-bar tz-mobile-chrome-bottom px-3 pb-4 md:px-5 md:pt-5 md:pb-6 border-t tz-border-subtle md:tz-border-strong/[0.08]">
-      <div v-if="showVisitorEmailCapture" class="chat-email-capture mb-2 rounded-2xl border tz-border-subtle tz-surface-subtle px-3 py-2">
-        <label class="block tz-compact-label tz-text-primary/55">Email for follow-up · optional</label>
-        <input
-          :value="visitorEmail"
-          @input="$emit('update:visitorEmail', ($event.target as HTMLInputElement).value)"
-          type="email"
-          inputmode="email"
-          autocomplete="email"
-          placeholder="you@example.com"
-          class="chat-email-capture__input mt-1 h-8 w-full bg-transparent tz-caption tz-text-primary placeholder:tz-text-primary/35 focus:outline-none"
-        />
-      </div>
+    <div class="chat-composer-bar tz-mobile-chrome-bottom flex max-h-full min-w-0 shrink-0 flex-col border-t tz-border-subtle px-3 pb-4 md:tz-border-strong/[0.08] md:px-5 md:pt-5 md:pb-6">
+      <div v-if="showVisitorEmailCapture || pendingProductReference" class="min-h-0 overflow-y-auto">
+        <div v-if="showVisitorEmailCapture" class="chat-email-capture mb-2 rounded-2xl border tz-border-subtle tz-surface-subtle px-3 py-2">
+          <label class="block tz-compact-label tz-text-primary/55">Email for follow-up · optional</label>
+          <input
+            :value="visitorEmail"
+            @input="$emit('update:visitorEmail', ($event.target as HTMLInputElement).value)"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="chat-email-capture__input mt-1 h-8 w-full bg-transparent tz-caption tz-text-primary placeholder:tz-text-primary/35 focus:outline-none"
+          />
+        </div>
 
-      <div
-        v-if="pendingProductReference"
-            class="mb-2 border border-[#059669]/35 bg-emerald-50 px-3 py-2 tz-text-primary shadow-[0_8px_24px_rgba(15,23,42,0.1)]"
-      >
-        <div class="flex items-center gap-3">
-          <div class="h-12 w-12 shrink-0 overflow-hidden tz-surface-subtle">
-            <StorefrontImage
-              v-if="pendingProductReference.thumbnail"
-              :src="pendingProductReference.thumbnail"
-              :alt="pendingProductTitle"
-              class="h-full w-full object-cover"
-              preset="thumbnail"
-            />
+        <div
+          v-if="pendingProductReference"
+          class="mb-2 border border-[#059669]/35 bg-emerald-50 px-3 py-2 tz-text-primary shadow-[0_8px_24px_rgba(15,23,42,0.1)]"
+        >
+          <div class="flex items-center gap-3">
+            <div class="h-12 w-12 shrink-0 overflow-hidden tz-surface-subtle">
+              <StorefrontImage
+                v-if="pendingProductReference.thumbnail"
+                :src="pendingProductReference.thumbnail"
+                :alt="pendingProductTitle"
+                class="h-full w-full object-cover"
+                preset="thumbnail"
+              />
+            </div>
+
+            <div class="min-w-0 flex-1">
+              <div class="tz-micro-label uppercase tracking-[0.14em] text-[#059669]">
+                {{ t('chatModal.productDraft.selected') }}
+              </div>
+              <div class="truncate text-sm font-semibold tz-text-primary">
+                {{ pendingProductTitle }}
+              </div>
+              <div class="mt-0.5 flex min-w-0 gap-2 text-[14px] tz-text-primary/50">
+                <span v-if="pendingProductPrice" class="shrink-0 text-[#059669]">{{ pendingProductPrice }}</span>
+                <span v-if="pendingProductSku" class="min-w-0 truncate">SKU: {{ pendingProductSku }}</span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              class="flex h-8 w-8 shrink-0 items-center justify-center border tz-border-subtle tz-text-muted transition-colors hover:tz-border-strong/50 hover:tz-text-primary"
+              :aria-label="t('chatModal.productDraft.remove')"
+              :title="t('chatModal.productDraft.remove')"
+              @click="$emit('clearPendingProductReference')"
+            >
+              <Icon name="lucide:x" class="h-4 w-4" />
+            </button>
           </div>
-
-          <div class="min-w-0 flex-1">
-            <div class="tz-micro-label uppercase tracking-[0.14em] text-[#059669]">
-              {{ t('chatModal.productDraft.selected') }}
-            </div>
-            <div class="truncate text-sm font-semibold tz-text-primary">
-              {{ pendingProductTitle }}
-            </div>
-            <div class="mt-0.5 flex min-w-0 gap-2 text-[14px] tz-text-primary/50">
-              <span v-if="pendingProductPrice" class="shrink-0 text-[#059669]">{{ pendingProductPrice }}</span>
-              <span v-if="pendingProductSku" class="min-w-0 truncate">SKU: {{ pendingProductSku }}</span>
-            </div>
-          </div>
-
-          <button
-            type="button"
-            class="flex h-8 w-8 shrink-0 items-center justify-center border tz-border-subtle tz-text-muted transition-colors hover:tz-border-strong/50 hover:tz-text-primary"
-            :aria-label="t('chatModal.productDraft.remove')"
-            :title="t('chatModal.productDraft.remove')"
-            @click="$emit('clearPendingProductReference')"
-          >
-            <Icon name="lucide:x" class="h-4 w-4" />
-          </button>
         </div>
       </div>
 
       <form
         ref="attachmentActionsRoot"
         @submit.prevent="handleSendMessage"
-        class="relative flex items-center gap-2"
+        class="relative grid shrink-0 grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2"
       >
         <input
           ref="messageInputElement"
@@ -386,7 +444,7 @@
           @input="$emit('update:newMessage', ($event.target as HTMLInputElement).value)"
           type="text"
           placeholder="Type a message..."
-          class="flex-1 h-11 rounded-full border tz-border-strong/14 tz-surface-input px-4 tz-caption tz-text-primary placeholder:tz-text-primary/58 shadow-[inset_0_0_0_1px_rgba(15,23,42,0.04),0_2px_6px_rgba(15,23,42,0.08)] transition-colors focus:border-[#059669]/70 focus:tz-surface-card focus:outline-none md:text-base"
+          class="h-11 w-full min-w-0 rounded-full border tz-border-strong/14 tz-surface-input px-4 tz-caption tz-text-primary placeholder:tz-text-primary/58 shadow-[inset_0_0_0_1px_rgba(15,23,42,0.04),0_2px_6px_rgba(15,23,42,0.08)] transition-colors focus:border-[#059669]/70 focus:tz-surface-card focus:outline-none md:text-base"
           :style="{ borderColor: currentThemeColor }"
           :disabled="isSending"
         />
@@ -414,7 +472,7 @@
             type="button"
             @click="attachmentHubOpen = !attachmentHubOpen"
             :disabled="isUploadingImage || isSending"
-            class="shrink-0 w-10 h-10 md:w-11 md:h-11 rounded-full tz-surface-subtle hover:bg-white/[0.18] tz-text-primary flex items-center justify-center shadow-sm disabled:opacity-50 transition-colors"
+            class="flex h-11 w-11 items-center justify-center rounded-full tz-surface-subtle tz-text-primary shadow-sm transition-colors hover:bg-white/[0.18] disabled:opacity-50"
             :aria-label="t('chatModal.attachments.open')"
             :title="t('chatModal.attachments.open')"
           >
@@ -428,31 +486,29 @@
 
         <ChatAttachmentHub
           :open="attachmentHubOpen"
-          @close="attachmentHubOpen = false"
+          @close="closeChatAttachmentHub"
           @select="handleAttachmentAction"
         />
         
         <button
           type="submit"
           :disabled="(!newMessage.trim() && !pendingProductReference) || isSending"
-          class="shrink-0 px-4 md:px-6 h-11 rounded-full bg-[#059669] font-semibold text-sm md:text-base text-white flex items-center justify-center transition-colors hover:bg-[#047857] disabled:cursor-not-allowed disabled:bg-[#059669] disabled:text-white [&_svg]:text-white"
+          class="flex h-11 w-11 items-center justify-center rounded-full bg-[#059669] text-white transition-colors hover:bg-[#047857] disabled:cursor-not-allowed disabled:bg-[#059669] disabled:text-white [&_svg]:text-white"
+          :aria-busy="isSending"
+          aria-label="Send message"
           title="Send message"
         >
-          <span v-if="!isSending">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l14-8-4 16-3-7-7-1z" />
-            </svg>
-          </span>
-          <span v-else class="flex items-center gap-2">
-            <svg class="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
-              <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-              <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-            </svg>
-            <span class="hidden md:inline">Sending...</span>
-          </span>
+          <svg v-if="!isSending" class="h-4 w-4" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12l14-8-4 16-3-7-7-1z" />
+          </svg>
+          <svg v-else class="h-4 w-4 animate-spin" aria-hidden="true" fill="none" viewBox="0 0 24 24">
+            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+          </svg>
         </button>
+        <span class="sr-only" role="status">{{ isSending ? 'Sending...' : '' }}</span>
       </form>
-      <p class="mt-1 px-1 text-[14px] leading-4 tz-text-muted">
+      <p class="chat-composer-attachment-hint mt-1 min-h-0 overflow-y-auto px-1 text-[14px] leading-4 tz-text-muted">
         Image attachments: {{ uploadSpecHint('customer_service_attachment') }}
       </p>
     </div>
@@ -465,6 +521,7 @@ import { useThrottleFn } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import ChatAttachmentHub from './ChatAttachmentHub.vue'
 import type { ChatAttachmentActionId } from '~/composables/chat/useChatAttachmentActions'
+import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import { getStorefrontLocaleEntry } from '~/utils/storefrontLocales'
 import { uploadSpecAccept, uploadSpecHint } from '~/utils/uploadSpecs'
 
@@ -497,6 +554,7 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
+const storefrontRequestUrl = useRequestURL()
 const messagesContainer = ref<HTMLElement | null>(null)
 const messageInputElement = ref<HTMLInputElement | null>(null)
 const imageLibraryInput = ref<HTMLInputElement | null>(null)
@@ -504,6 +562,12 @@ const cameraInput = ref<HTMLInputElement | null>(null)
 const attachmentActionsRoot = ref<HTMLElement | null>(null)
 const attachmentHubOpen = ref(false)
 const isDesktop = ref(false)
+
+const closeChatAttachmentHub = () => {
+  attachmentHubOpen.value = false
+}
+
+useVisibleOverlayBackRegistration('chat-attachment-hub', () => attachmentHubOpen.value, closeChatAttachmentHub)
 
 const pendingProductTitle = computed(() => {
   return String(props.pendingProductReference?.title || props.pendingProductReference?.name || 'Product').trim()
@@ -547,7 +611,7 @@ const handleImageUpload = (event: Event, source: 'library' | 'camera') => {
 }
 
 const handleAttachmentAction = (action: ChatAttachmentActionId) => {
-  attachmentHubOpen.value = false
+  closeChatAttachmentHub()
 
   if (action === 'image_library') {
     imageLibraryInput.value?.click()
@@ -570,7 +634,7 @@ const handleAttachmentAction = (action: ChatAttachmentActionId) => {
 const handleDocumentPointerDown = (event: PointerEvent) => {
   if (!attachmentHubOpen.value) return
   if (attachmentActionsRoot.value?.contains(event.target as Node)) return
-  attachmentHubOpen.value = false
+  closeChatAttachmentHub()
 }
 
 // 自动滚动到底部
@@ -734,7 +798,7 @@ const faqExcerpt = (message: any) => {
 const isSafeFaqUrl = (value: any) => {
   const raw = String(value || '').trim()
   if (!raw) return false
-  if (raw.startsWith('/') && !raw.startsWith('//')) return true
+  if (isInternalStorefrontRoute(raw)) return true
   try {
     const parsed = new URL(raw)
     return parsed.protocol === 'http:' || parsed.protocol === 'https:'
@@ -743,33 +807,49 @@ const isSafeFaqUrl = (value: any) => {
   }
 }
 
-const localizeFaqUrl = (value: string) => {
-  const [pathname, query = ''] = value.split('?', 2)
-  if (pathname !== '/support/faqs' && pathname !== '/faq') return value
+const isInternalStorefrontRoute = (value: unknown) => {
+  const route = String(value || '').trim()
+  if (!route.startsWith('/') && !/^https?:\/\//i.test(route)) return false
 
-  const localizedPath = localePath('/support/faqs')
-  return query ? `${localizedPath}?${query}` : localizedPath
+  try {
+    return new URL(route, storefrontRequestUrl.origin).origin === storefrontRequestUrl.origin
+  } catch {
+    return false
+  }
+}
+
+const localizedStorefrontRoute = (value: unknown) => {
+  const route = String(value || '').trim()
+  if (!isInternalStorefrontRoute(route)) return route
+
+  const routeUrl = new URL(route, storefrontRequestUrl.origin)
+  return `${localePath(routeUrl.pathname || '/')}${routeUrl.search}${routeUrl.hash}`
+}
+
+const normalizeFaqStorefrontRoute = (value: string) => {
+  const routeUrl = new URL(value, storefrontRequestUrl.origin)
+  const pathname = routeUrl.pathname === '/faq' ? '/support/faqs' : routeUrl.pathname
+  return `${pathname}${routeUrl.search}${routeUrl.hash}`
 }
 
 const faqUrl = (message: any) => {
   const payload = faqPayload(message)
   if (isSafeFaqUrl(payload.url)) {
     const safeURL = String(payload.url).trim()
-    return safeURL.startsWith('/') && !safeURL.startsWith('//')
-      ? localizeFaqUrl(safeURL)
+    return isInternalStorefrontRoute(safeURL)
+      ? normalizeFaqStorefrontRoute(safeURL)
       : safeURL
   }
   const pageID = String(payload.page_id || payload.pageId || '').trim()
   const faqID = String(payload.faq_id || payload.faqId || '').trim()
   if (pageID && faqID) {
-    return localizeFaqUrl(`/support/faqs?page=${encodeURIComponent(pageID)}&faq=${encodeURIComponent(faqID)}`)
+    return `/support/faqs?page=${encodeURIComponent(pageID)}&faq=${encodeURIComponent(faqID)}`
   }
-  return localePath('/support/faqs')
+  return '/support/faqs'
 }
 
 const isExternalFaqUrl = (message: any) => {
-  const value = faqUrl(message)
-  return value.startsWith('http://') || value.startsWith('https://')
+  return !isInternalStorefrontRoute(faqUrl(message))
 }
 
 // 长按逻辑
@@ -848,6 +928,21 @@ const handleMessageContextMenu = (message: any) => {
   .chat-composer-bar {
     border-top-color: var(--tz-mobile-chrome-edge-border);
     padding-bottom: var(--tz-mobile-modal-safe-padding-bottom, 1rem);
+  }
+}
+
+@media (max-height: 480px) {
+  .chat-message-history {
+    padding-block: 0;
+  }
+
+  .chat-composer-bar {
+    padding-block-start: 0.25rem;
+    padding-block-end: max(0.5rem, calc(0.5rem + var(--tz-safe-area-bottom, 0px)));
+  }
+
+  .chat-composer-attachment-hint {
+    display: none;
   }
 }
 </style>

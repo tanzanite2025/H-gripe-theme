@@ -4,7 +4,7 @@
       {{ t('resourcesSpokeCalculator.calculator.results.title') }}
     </h2>
 
-    <p class="tz-description mb-3 tz-text-secondary">
+    <p class="spoke-calculator__results-description tz-description mb-3 tz-text-secondary">
       {{ t('resourcesSpokeCalculator.calculator.results.description') }}
     </p>
 
@@ -54,13 +54,16 @@
           </div>
         </div>
         <div class="spoke-calculator__tension-summary">
-          <div class="flex items-baseline justify-between gap-3">
-            <span class="tz-compact-label tz-text-muted">
+          <div class="spoke-calculator__tension-summary-heading flex items-baseline justify-between gap-3">
+            <span class="spoke-calculator__tension-summary-title tz-compact-label tz-text-muted">
               {{ t('resourcesSpokeCalculator.calculator.results.predictedTensionRatio') }}
             </span>
             <span class="text-lg font-semibold text-[var(--tz-site-accent)]">{{ formatTensionRatio(frontResult?.tensionRatio) }}</span>
           </div>
-          <div class="mt-1 tz-caption tz-text-muted">
+          <div
+            v-if="frontResult?.tensionRatio && frontResult.tensionRatio.lowerSide !== 'balanced'"
+            class="spoke-calculator__tension-summary-direction tz-caption tz-text-muted"
+          >
             {{ t('resourcesSpokeCalculator.calculator.results.directionalRatio', {
               ratio: formatDirectionalTensionRatio(frontResult?.tensionRatio),
               side: lowerTensionSideLabel(frontResult?.tensionRatio),
@@ -114,13 +117,16 @@
           </div>
         </div>
         <div class="spoke-calculator__tension-summary">
-          <div class="flex items-baseline justify-between gap-3">
-            <span class="tz-compact-label tz-text-muted">
+          <div class="spoke-calculator__tension-summary-heading flex items-baseline justify-between gap-3">
+            <span class="spoke-calculator__tension-summary-title tz-compact-label tz-text-muted">
               {{ t('resourcesSpokeCalculator.calculator.results.predictedTensionRatio') }}
             </span>
             <span class="text-lg font-semibold text-[var(--tz-site-accent)]">{{ formatTensionRatio(rearResult?.tensionRatio) }}</span>
           </div>
-          <div class="mt-1 tz-caption tz-text-muted">
+          <div
+            v-if="rearResult?.tensionRatio && rearResult.tensionRatio.lowerSide !== 'balanced'"
+            class="spoke-calculator__tension-summary-direction tz-caption tz-text-muted"
+          >
             {{ t('resourcesSpokeCalculator.calculator.results.directionalRatio', {
               ratio: formatDirectionalTensionRatio(rearResult?.tensionRatio),
               side: lowerTensionSideLabel(rearResult?.tensionRatio),
@@ -133,21 +139,78 @@
     <div class="spoke-calculator__results-note mt-2">
       {{ t('resourcesSpokeCalculator.calculator.results.fallbackNote') }}
     </div>
+
+    <div class="spoke-calculator__result-actions">
+      <button
+        type="button"
+        class="spoke-calculator__result-action-button"
+        :disabled="!hasCalculationResults"
+        :aria-expanded="isShareOptionsOpen"
+        aria-controls="spoke-calculator-share-options"
+        @click="isShareOptionsOpen = !isShareOptionsOpen"
+      >
+        <Icon name="lucide:share-2" class="h-4 w-4" aria-hidden="true" />
+        {{ t('resourcesSpokeCalculator.calculator.results.shareSetup') }}
+      </button>
+      <button
+        ref="sendResultsToCustomerServiceButton"
+        type="button"
+        class="spoke-calculator__result-action-button spoke-calculator__result-action-button--support"
+        :disabled="!hasCalculationResults"
+        @click="sendSpokeCalculationResultsToCustomerService"
+      >
+        <Icon name="lucide:message-circle" class="h-4 w-4" aria-hidden="true" />
+        {{ t('resourcesSpokeCalculator.calculator.results.sendToCustomerService') }}
+      </button>
+    </div>
+
+    <StorefrontPageShareToolbar
+      v-if="isShareOptionsOpen"
+      id="spoke-calculator-share-options"
+      :title="shareTitle"
+      :description="shareDescription"
+      :platform-share-text="platformShareText"
+      :url="canonicalUrl"
+      :label="t('resourcesSpokeCalculator.calculator.results.shareSetup')"
+      :copy-action-label="t('resourcesSpokeCalculator.calculator.results.copySetup')"
+      :copy-success-label="t('resourcesSpokeCalculator.calculator.results.setupCopied')"
+      :copy-failure-label="t('resourcesSpokeCalculator.calculator.results.setupCopyFailed')"
+      :manual-copy-label="t('resourcesSpokeCalculator.calculator.results.manualCopySetup')"
+      copy-content
+    />
   </section>
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import { useI18n } from '#imports'
 import type { SpokeTensionRatio } from '~~/types/spoke'
-import type { SpokeWheelResult } from '~/types/spokeCalculator'
+import { useChatWidget } from '~/composables/useChatWidget'
+import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
+import type {
+  SpokeCalculatorSelectOption,
+  SpokeCalculatorTopologySummary,
+  SpokeWheelBuildConfig,
+  SpokeWheelResult,
+} from '~/types/spokeCalculator'
 
 const props = defineProps<{
   frontResult: SpokeWheelResult | null
   rearResult: SpokeWheelResult | null
+  frontConfig: SpokeWheelBuildConfig
+  rearConfig: SpokeWheelBuildConfig
+  topologyOptions: SpokeCalculatorSelectOption[]
+  topologySummaries: SpokeCalculatorTopologySummary[]
 }>()
 
 const { t } = useI18n()
+const { openChat } = useChatWidget()
+const { canonicalUrl } = useStorefrontSeoLinks()
+const StorefrontPageShareToolbar = defineAsyncComponent(
+  () => import('~/components/StorefrontPageShareToolbar.vue'),
+)
+const isShareOptionsOpen = ref(false)
+const sendResultsToCustomerServiceButton = ref<HTMLButtonElement | null>(null)
 
 const formatResultLength = (value: number | null | undefined) => (
   value == null ? '--' : value.toFixed(2)
@@ -227,9 +290,122 @@ const frontLeftSourceLabel = computed(() => resultSourceLabel(props.frontResult?
 const frontRightSourceLabel = computed(() => resultSourceLabel(props.frontResult?.rightSource))
 const rearLeftSourceLabel = computed(() => resultSourceLabel(props.rearResult?.leftSource))
 const rearRightSourceLabel = computed(() => resultSourceLabel(props.rearResult?.rightSource))
+const hasCalculationResults = computed(() => Boolean(props.frontResult || props.rearResult))
+
+const shareWheelLines = (
+  wheel: 'front' | 'rear',
+  config: SpokeWheelBuildConfig,
+  result: SpokeWheelResult | null,
+  topologyLengthRows: TopologyLengthRow[],
+) => {
+  if (!result) return []
+
+  const wheelLabel = t(`resourcesSpokeCalculator.calculator.${wheel === 'front' ? 'frontWheel' : 'rearWheel'}`)
+  const topology = props.topologySummaries.find(item => item.topologyId === config.topologyId)
+  const topologyLabel = props.topologyOptions.find(option => option.value === config.topologyId)?.label
+    || `${topology?.holeCount ?? config.spokeCount}H · ${config.crossing}X`
+  const headTypeLabel = t(config.spokeHeadType === 'straight_pull'
+    ? 'resourcesSpokeCalculator.calculator.physicalCorrections.straightPull'
+    : 'resourcesSpokeCalculator.calculator.physicalCorrections.jBend')
+
+  const lines = [t('resourcesSpokeCalculator.calculator.results.shareWheelSetup', {
+    wheel: wheelLabel,
+    topology: topologyLabel,
+    headType: headTypeLabel,
+  })]
+
+  if (topologyLengthRows.length) {
+    lines.push(...topologyLengthRows.map(row => t('resourcesSpokeCalculator.calculator.results.shareTopologyLength', {
+      pattern: row.label,
+      count: row.count,
+      spokes: t('resourcesSpokeCalculator.calculator.results.spokes'),
+      length: formatResultLength(row.lengthMm),
+      unit: t('resourcesSpokeCalculator.calculator.results.unit'),
+    })))
+    return lines
+  }
+
+  lines.push(t('resourcesSpokeCalculator.calculator.results.shareSideLength', {
+    side: t('resourcesSpokeCalculator.calculator.results.leftSide'),
+    length: formatResultLength(result.leftLengthMm),
+    unit: t('resourcesSpokeCalculator.calculator.results.unit'),
+  }))
+  lines.push(t('resourcesSpokeCalculator.calculator.results.shareSideLength', {
+    side: t('resourcesSpokeCalculator.calculator.results.rightSide'),
+    length: formatResultLength(result.rightLengthMm),
+    unit: t('resourcesSpokeCalculator.calculator.results.unit'),
+  }))
+  return lines
+}
+
+const shareTitle = computed(() => t('resourcesSpokeCalculator.calculator.results.shareTitle'))
+const shareDescription = computed(() => [
+  ...shareWheelLines('front', props.frontConfig, props.frontResult, frontTopologyLengthRows.value),
+  ...shareWheelLines('rear', props.rearConfig, props.rearResult, rearTopologyLengthRows.value),
+].join('\n'))
+const platformShareText = computed(() => [shareTitle.value, shareDescription.value].filter(Boolean).join('\n\n'))
+const customerServiceMessage = computed(() => [
+  shareTitle.value,
+  shareDescription.value,
+  canonicalUrl.value,
+].filter(Boolean).join('\n\n'))
+
+const sendSpokeCalculationResultsToCustomerService = () => {
+  openChat({
+    showAgentList: true,
+    pendingInitialMessage: customerServiceMessage.value,
+  }, { returnFocusTo: sendResultsToCustomerServiceButton.value || undefined })
+}
 </script>
 
 <style scoped>
+.spoke-calculator__result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.75rem;
+}
+
+.spoke-calculator__result-action-button {
+  display: inline-flex;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border: 1px solid var(--spoke-border);
+  border-radius: 999px;
+  background: var(--spoke-result-surface);
+  padding: 0.45rem 0.8rem;
+  color: var(--tz-text-primary);
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.spoke-calculator__result-action-button:hover,
+.spoke-calculator__result-action-button:focus-visible {
+  border-color: var(--spoke-step-accent);
+}
+
+.spoke-calculator__result-action-button:disabled,
+.spoke-calculator__result-action-button--support:disabled {
+  border-color: rgba(100, 116, 139, 0.2);
+  background: rgba(148, 163, 184, 0.12);
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.spoke-calculator__result-action-button:focus-visible {
+  outline: 2px solid var(--spoke-step-accent);
+  outline-offset: 2px;
+}
+
+.spoke-calculator__result-action-button--support {
+  border-color: rgba(5, 150, 105, 0.4);
+  background: rgba(5, 150, 105, 0.08);
+}
+
 .spoke-calculator__results-shell {
   min-width: 0;
   padding: 12px 14px;
@@ -251,6 +427,17 @@ const rearRightSourceLabel = computed(() => resultSourceLabel(props.rearResult?.
   border-radius: 15px;
   background: var(--spoke-result-surface);
   padding: 0.6rem 0.75rem;
+}
+
+.spoke-calculator__tension-summary-title {
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  line-height: 1.25;
+}
+
+.spoke-calculator__tension-summary-direction {
+  margin-top: 0.2rem;
+  line-height: 1.3;
 }
 
 .spoke-calculator__topology-lengths {
@@ -311,6 +498,14 @@ const rearRightSourceLabel = computed(() => resultSourceLabel(props.rearResult?.
     padding: 12px;
     border-left-width: 4px;
     border-radius: 16px;
+  }
+
+  .spoke-calculator__tension-summary {
+    padding: 0.4rem 0.6rem;
+  }
+
+  .spoke-calculator__results-description {
+    display: none;
   }
 }
 </style>

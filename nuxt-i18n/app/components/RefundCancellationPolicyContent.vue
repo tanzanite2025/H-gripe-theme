@@ -27,19 +27,19 @@
         class="refund-cancellation-policy-content__signature-window"
       >
         <p class="refund-cancellation-policy-content__window-label">
-          {{ t('refundCancellation.highValue.label', 'High-value delivery') }}
+          {{ t('refundCancellation.highValue.label') }}
         </p>
         <h3 class="refund-cancellation-policy-content__window-title">
-          {{ t('refundCancellation.highValue.title', 'Signature required for orders of $750 USD or more') }}
+          {{ t('refundCancellation.highValue.title') }}
         </h3>
         <p class="refund-cancellation-policy-content__window-body">
-          {{ t('refundCancellation.highValue.body', 'Orders totaling $750 USD or more require a direct signature at delivery. The signature requirement is part of our delivery and dispute-protection process.') }}
+          {{ t('refundCancellation.highValue.body') }}
         </p>
       </section>
     </section>
 
     <header v-if="canShowPolicy && policy.intro" class="refund-cancellation-policy-content__header">
-      <p v-if="policy.intro" class="refund-cancellation-policy-content__intro">
+      <p class="refund-cancellation-policy-content__intro" v-bind="publishedPolicyLanguageAttributes">
         {{ policy.intro }}
         <template v-if="contactEmail">
           (<a :href="contactEmailHref" class="refund-cancellation-policy-content__link">{{ contactEmail }}</a>)
@@ -59,8 +59,8 @@
       <StorefrontDataNotice
         tone="error"
         role="alert"
-        :title="t('storefrontDataNotice.refundCancellationPolicy.error.title')"
-        :description="t('storefrontDataNotice.refundCancellationPolicy.error.description')"
+        :title="t('refundCancellation.policyDetails.unavailable.title')"
+        :description="t('refundCancellation.policyDetails.unavailable.description')"
       >
         <template #actions>
           <button
@@ -79,20 +79,20 @@
     <div v-else-if="pending && !hasResolvedPolicy" class="refund-cancellation-policy-content__state">
       <StorefrontDataNotice
         tone="empty"
-        :title="t('storefrontDataNotice.refundCancellationPolicy.loading.title')"
-        :description="t('storefrontDataNotice.refundCancellationPolicy.loading.description')"
+        :title="t('refundCancellation.policyDetails.loading.title')"
+        :description="t('refundCancellation.policyDetails.loading.description')"
       />
     </div>
 
     <div v-else-if="!hasContent" class="refund-cancellation-policy-content__state">
       <StorefrontDataNotice
         tone="empty"
-        :title="t('storefrontDataNotice.refundCancellationPolicy.empty.title')"
-        :description="t('storefrontDataNotice.refundCancellationPolicy.empty.description')"
+        :title="t('refundCancellation.policyDetails.unavailable.title')"
+        :description="t('refundCancellation.policyDetails.unavailable.description')"
       />
     </div>
 
-    <div v-else class="refund-cancellation-policy-content__sections">
+    <div v-else class="refund-cancellation-policy-content__sections" v-bind="publishedPolicyLanguageAttributes">
       <section
         v-for="(section, index) in policy.sections"
         :id="sectionAnchor(section.id, index)"
@@ -132,13 +132,15 @@
     </div>
 
     <footer v-if="canShowPolicy && (policy.contact_label || policy.contact_url || policy.updated_at)" class="refund-cancellation-policy-content__footer">
-      <p v-if="policy.contact_label" class="refund-cancellation-policy-content__contact">{{ policy.contact_label }}</p>
+      <p v-if="policy.contact_label" class="refund-cancellation-policy-content__contact" v-bind="publishedPolicyLanguageAttributes">
+        {{ policy.contact_label }}
+      </p>
       <NuxtLink
         v-if="policy.contact_url && !isExternalURL(policy.contact_url)"
         :to="policy.contact_url"
         class="refund-cancellation-policy-content__link"
       >
-        {{ t('storefrontDataNotice.refundCancellationPolicy.contactSupport') }}
+        {{ t('refundCancellation.policyDetails.contactSupport') }}
       </NuxtLink>
       <a
         v-else-if="policy.contact_url"
@@ -147,10 +149,10 @@
         target="_blank"
         rel="noopener noreferrer"
       >
-        {{ t('storefrontDataNotice.refundCancellationPolicy.contactSupport') }}
+        {{ t('refundCancellation.policyDetails.contactSupport') }}
       </a>
       <p v-if="policy.updated_at" class="refund-cancellation-policy-content__updated">
-        {{ t('storefrontDataNotice.refundCancellationPolicy.lastUpdated', { date: formatDate(policy.updated_at) }) }}
+        {{ t('refundCancellation.policyDetails.lastUpdated', { date: formatPolicyUpdatedDate(policy.updated_at) }) }}
       </p>
     </footer>
   </article>
@@ -163,8 +165,9 @@ import StorefrontDataNotice from '~/components/StorefrontDataNotice.vue'
 import StorefrontImage from '~/components/StorefrontImage.vue'
 import { useRefundCancellationPolicy } from '~/composables/useRefundCancellationPolicy'
 import type { RefundCancellationPolicy } from '~/types/refundCancellationPolicy'
+import { getStorefrontLocaleEntry, getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 
-const { t } = useI18n()
+const { locale, t } = useI18n()
 const props = withDefaults(defineProps<{
   policy?: RefundCancellationPolicy | null
   contactEmail?: string
@@ -184,6 +187,7 @@ const {
   refresh,
   hasRemotePolicy,
   isFallbackPolicy,
+  resolvedPolicyLocale,
 } = useRefundCancellationPolicy()
 const policy = computed(() => props.policy || fetchedPolicy.value)
 const cancellationPolicy = computed(() => ({
@@ -214,18 +218,23 @@ const hasProvidedPolicy = computed(() => Boolean(props.policy))
 const hasResolvedPolicy = computed(() => hasProvidedPolicy.value || hasRemotePolicy.value)
 const loadError = computed(() => !hasProvidedPolicy.value && Boolean(error.value))
 const canShowPolicy = computed(() => !loadError.value && hasResolvedPolicy.value)
+const publishedPolicyLanguageAttributes = computed(() => {
+  const publishedLocale = getStorefrontLocaleEntry(resolvedPolicyLocale.value)
+  if (hasProvidedPolicy.value || !publishedLocale || publishedLocale.code === locale.value) return {}
+  return { lang: publishedLocale.iso, dir: publishedLocale.dir || 'ltr' }
+})
 const contactEmail = computed(() => props.contactEmail.trim())
 const contactEmailHref = computed(() => `mailto:${contactEmail.value}`)
-const hasContent = computed(() => policy.value.sections.length > 0 || Boolean(policy.value.intro))
-const hasHighValuePolicySection = computed(() => policy.value.sections.some(section => (
+const hasContent = computed(() => canShowPolicy.value && (policy.value.sections.length > 0 || Boolean(policy.value.intro)))
+const hasHighValuePolicySection = computed(() => canShowPolicy.value && policy.value.sections.some(section => (
   section.id === 'high-value-signature'
 )))
 const policyFallbackNotice = computed(() => {
   if (hasProvidedPolicy.value || !isFallbackPolicy.value || !hasResolvedPolicy.value) return null
 
   return {
-    title: t('storefrontDataNotice.refundCancellationPolicy.fallbackNotice.title'),
-    description: t('storefrontDataNotice.refundCancellationPolicy.fallbackNotice.description'),
+    title: t('refundCancellation.policyDetails.fallbackNotice.title'),
+    description: t('refundCancellation.policyDetails.fallbackNotice.description'),
   }
 })
 
@@ -245,11 +254,16 @@ const sectionAnchor = (id: string, index: number): string => {
 
 const isExternalURL = (value: string): boolean => /^(?:https?:|mailto:)/i.test(value)
 
-const formatDate = (value: string): string => {
+const formatPolicyUpdatedDate = (value: string): string => {
   const date = new Date(value)
   return Number.isNaN(date.getTime())
     ? value
-    : new Intl.DateTimeFormat(undefined, { year: 'numeric', month: 'long', day: 'numeric' }).format(date)
+    : new Intl.DateTimeFormat(getStorefrontLocaleLanguageTag(locale.value, 'en-US'), {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      timeZone: 'UTC',
+    }).format(date)
 }
 
 const retryPolicy = () => {
@@ -305,7 +319,7 @@ const retryPolicy = () => {
   padding: 1rem;
   overflow-wrap: anywhere;
   border: 1px solid rgba(148, 163, 184, 0.18);
-  border-left: 3px solid var(--tz-site-accent);
+  border-inline-start: 3px solid var(--tz-site-accent);
   border-radius: 0.5rem;
   background: var(--tz-surface-card);
 }
@@ -317,7 +331,7 @@ const retryPolicy = () => {
   padding: 1rem;
   overflow-wrap: anywhere;
   border: 1px solid rgb(5 150 105 / 0.28);
-  border-left: 3px solid #059669;
+  border-inline-start: 3px solid #059669;
   border-radius: 0.5rem;
   background: rgb(5 150 105 / 0.08);
 }

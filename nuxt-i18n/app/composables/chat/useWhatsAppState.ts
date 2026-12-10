@@ -369,17 +369,6 @@ export const useWhatsAppState = (
     void overlayBackStack.close(customerProductSearchOverlayId)
   }
 
-  const dismissDetachedChatOverlays = () => {
-    productDrawerVisible.value = false
-    customerServiceProductSearchModalVisible.value = false
-    historyDrawerVisible.value = false
-    wishlistDrawerVisible.value = false
-    showAuthModal.value = false
-    showToast.value = false
-    void overlayBackStack.close(productDrawerOverlayId)
-    void overlayBackStack.close(customerProductSearchOverlayId)
-  }
-
   const clearPendingProductReference = () => {
     pendingProductReference.value = null
     saveMessagesToStorage()
@@ -1147,7 +1136,6 @@ export const useWhatsAppState = (
     openOrderPicker,
     openCustomerServiceProductSearchModal,
     closeCustomerServiceProductSearchModal,
-    dismissDetachedChatOverlays,
     clearPendingProductReference,
     handleWarrantyLoginRequest,
     handleChatAuthSuccess,

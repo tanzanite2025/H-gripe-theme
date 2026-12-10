@@ -3,6 +3,19 @@
     "loading": "Chargement du menu…",
     "loadFailed": "Impossible de charger le menu. Veuillez réessayer."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Navigation principale sur mobile",
+    "previousCategories": "Catégories précédentes",
+    "nextCategories": "Catégories suivantes",
+    "sections": {
+      "products": "Boutique",
+      "technology": "Technologie",
+      "resources": "Ressources",
+      "support": "Assistance",
+      "company": "Entreprise",
+      "guides": "Guides"
+    }
+  },
   "searchHint": {
     "title": "Rechercher produits et FAQ",
     "body": "Cliquez pour rechercher des produits, la FAQ et plus encore."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Trouvez des produits par nom ou mot-clé.",
+      "faqDescription": "Recherchez dans les questions fréquentes et leurs réponses.",
+      "pagesDescription": "Trouvez des pages par titre, mot-clé ou URL.",
+      "blogDescription": "Parcourez les articles et les thèmes du blog."
     }
   }
 }

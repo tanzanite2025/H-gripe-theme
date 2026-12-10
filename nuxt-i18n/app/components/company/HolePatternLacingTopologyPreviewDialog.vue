@@ -112,7 +112,7 @@ onMounted(async () => {
   unregisterHolePatternLacingTopologyPreviewDialogFromStack = holePatternLacingTopologyPreviewDialogStack.register(
     holePatternLacingTopologyPreviewDialogId,
     closeHolePatternLacingTopologyPreviewDialog,
-    { priority: 9999 },
+    { priority: 9999, closeOnBrowserBack: closeHolePatternLacingTopologyPreviewDialog },
   )
   await nextTick()
   activateHolePatternLacingTopologyPreviewDialogFocusTrap()

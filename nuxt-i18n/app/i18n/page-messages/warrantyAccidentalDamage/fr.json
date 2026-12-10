@@ -1,0 +1,37 @@
+{
+  "title": "Dommages accidentels",
+  "sections": {
+    "scope": {
+      "title": "Champ d’application",
+      "body": "Cette politique couvre les accidents ou les dommages dus à une mauvaise utilisation, par exemple lors de sauts ou de chutes, de collisions ou d’impacts contre des pierres."
+    },
+    "productGroup": {
+      "title": "Groupe de produits",
+      "body": "Cette politique s’applique à toutes les roues et jantes éligibles. Utilisez le filtre de produits sur notre site pour identifier la série à laquelle appartient votre paire de roues."
+    },
+    "coverage": {
+      "title": "Couverture",
+      "items": {
+        "0": "Le remplacement après accident est disponible dans les trois ans suivant la date d’achat.",
+        "1": "Les produits de remplacement sont proposés avec une remise de 10 %."
+      }
+    },
+    "conditions": {
+      "title": "Conditions",
+      "items": {
+        "0": "La politique standard de remplacement après accident est non transférable et s’applique uniquement à l’acheteur initial.",
+        "1": "Tout problème concernant le produit de remplacement doit être signalé dans les 7 jours suivant sa réception. Passé ce délai, le dossier sera considéré comme résolu.",
+        "2": "Veuillez noter que tous les frais d’expédition, droits de douane, taxes et frais connexes sont à la charge du client."
+      },
+      "note": "La garantie est calculée à partir de la date d’achat initiale. Le remplacement d’une jante ne réinitialise pas la période de garantie."
+    },
+    "claimProcess": {
+      "title": "Procédure de réclamation",
+      "items": {
+        "0": "Après le dépôt d’une réclamation, notre équipe après-vente vous contactera sous 24 heures pour vérifier les informations.",
+        "1": "Dans la plupart des cas, vous n’aurez pas besoin de renvoyer l’équipement endommagé pour recevoir un remplacement."
+      },
+      "submitClaim": "Déposer une réclamation"
+    }
+  }
+}

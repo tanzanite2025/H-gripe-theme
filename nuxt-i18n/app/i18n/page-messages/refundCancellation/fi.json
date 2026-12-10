@@ -1,0 +1,44 @@
+{
+  "title": "Hyvitys- ja peruutusehdot",
+  "cancellation": {
+    "intro": "Räätälöityjen tilausten peruutuspyynnöt käsitellään maksun ja tilauksen käsittelyvaiheen perusteella.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Ennen valmistuksen tai materiaalien leikkaamisen aloittamista",
+        "title": "Peruutusta voi pyytää",
+        "body": "Voit pyytää peruutusta, kun valmistusta ja materiaalien leikkaamista ei ole vielä aloitettu. Täysi hyvitys on mahdollinen tilauksen tarkistamisen jälkeen vain, jos tilausta varten ei ole vielä varattu räätälöityjä materiaaleja tai työpanosta."
+      },
+      "afterProduction": {
+        "label": "Valmistuksen tai materiaalien leikkaamisen aloittamisen jälkeen",
+        "title": "Peruuttaminen on rajoitettua",
+        "body": "Kun valmistus tai materiaalien leikkaaminen on aloitettu, suora peruutus ei välttämättä ole enää mahdollinen. Jos peruutus hyväksytään, jo varatuista materiaaleista ja työstä voidaan vähentää 15–20 %:n käsittely- tai varastoonpalautusmaksu."
+      },
+      "shipped": {
+        "label": "Lähetetty",
+        "title": "Noudata tavallista palautusmenettelyä",
+        "body": "Lähettämisen jälkeen suoraa peruutusta ei hyväksytä. Ota paketti ensin vastaan ja noudata sitten tavallista palautusmenettelyä, jos tilaus täyttää palautusehdot."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Arvokkaiden tilausten toimitus",
+    "title": "Vähintään 750 USD:n tilauksille vaaditaan allekirjoitus",
+    "body": "Kun tilauksen kokonaissumma on vähintään 750 USD, toimitus edellyttää henkilökohtaista allekirjoitusta. Vaatimus on osa toimitus- ja riitojen ehkäisymenettelyämme."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Hyvitys- ja peruutusehdot eivät ole saatavilla",
+      "description": "Ota yhteyttä asiakaspalveluun, jos tarvitset apua peruutuksessa, palautuksessa tai hyvityksessä."
+    },
+    "loading": {
+      "title": "Hyvitys- ja peruutusehtoja ladataan",
+      "description": "Valmistelemme voimassa olevien ehtojen tiedot."
+    },
+    "fallbackNotice": {
+      "title": "Yleiset hyvitys- ja peruutusehdot",
+      "description": "Kun pyydettyjä ehtoja ei ole saatavilla, näytetään yleiset ehdot."
+    },
+    "contactSupport": "Ota yhteyttä asiakaspalveluun",
+    "lastUpdated": "Päivitetty viimeksi {date}"
+  }
+}

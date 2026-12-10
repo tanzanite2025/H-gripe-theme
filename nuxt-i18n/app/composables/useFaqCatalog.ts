@@ -1,5 +1,5 @@
 import { computed } from 'vue'
-import { useStorefrontFaqAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontFaqAsyncDataWithLastSuccessfulResponse'
+import { useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse'
 import { fetchAllFaqData, resolvePageFaqDataList } from '~/data/faq'
 
 export async function useFaqCatalog() {
@@ -9,7 +9,7 @@ export async function useFaqCatalog() {
     pending,
     error,
     refresh: refreshFaqCatalog,
-  } = await useStorefrontFaqAsyncDataWithLastSuccessfulResponse(
+  } = await useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse(
     () => `faq-catalog-${locale.value}`,
     () => fetchAllFaqData(),
   )

@@ -1,0 +1,63 @@
+{
+  "title": "Condizioni di garanzia avanzate",
+  "sections": {
+    "applicableProducts": {
+      "title": "Prodotti coperti",
+      "items": {
+        "0": "Queste condizioni si applicano a tutte le ruote e i cerchi idonei.",
+        "1": "Puoi usare il filtro prodotti sul nostro sito per individuare la serie a cui appartiene la tua coppia di ruote."
+      }
+    },
+    "coverageOptions": {
+      "title": "Opzioni di copertura",
+      "items": {
+        "0": "Garanzia di 5 anni: valida per cinque anni dalla data d’acquisto, senza costi aggiuntivi.",
+        "1": "Garanzia a vita: puoi passare alla copertura a vita per 100 USD per cerchio."
+      }
+    },
+    "policyConditions": {
+      "title": "Condizioni di garanzia",
+      "manufacturingDefects": {
+        "title": "1. Difetti di fabbricazione",
+        "items": {
+          "0": "Entro 30 giorni dalla ricezione: sostituiremo il cerchio e copriremo le spese di spedizione.",
+          "1": "Dopo 31 giorni, ma entro il periodo di garanzia: sostituiremo il cerchio, ma le spese di spedizione sono a carico del cliente."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Aggiornamento del prodotto",
+        "items": {
+          "0": "Ci riserviamo il diritto di sostituire il cerchio con un modello più resistente e durevole.",
+          "1": "Se il modello è fuori produzione, ti offriremo gratuitamente il modello equivalente più recente."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Non trasferibile",
+        "body": "La garanzia si applica solo all’acquirente originale e non è trasferibile."
+      },
+      "claimTimeframe": {
+        "title": "4. Termini per i reclami",
+        "items": {
+          "0": "Eventuali problemi con i prodotti sostitutivi devono essere segnalati entro 7 giorni dalla ricezione.",
+          "1": "La copertura decorre dalla data d’acquisto originale e non riparte dopo una sostituzione."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Esclusioni",
+      "intro": "La garanzia non copre:",
+      "items": {
+        "0": "Montaggio o manutenzione impropri da parte di tecnici non autorizzati.",
+        "1": "Installazione di componenti, accessori o pneumatici incompatibili.",
+        "2": "Danni dovuti a cadute, urti accidentali, uso improprio, calore o mancato rispetto delle linee guida.",
+        "3": "Problemi relativi a raggi, nippli o assemblaggio se la ruota non è stata assemblata dal nostro team.",
+        "4": "Normale usura, inclusi cuscinetti, adesivi e simili."
+      }
+    },
+    "contact": {
+      "title": "Contatti",
+      "emailLabel": "E-mail:",
+      "submitClaim": "Invia un reclamo"
+    }
+  }
+}

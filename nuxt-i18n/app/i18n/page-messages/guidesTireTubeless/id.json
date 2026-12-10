@@ -1,0 +1,57 @@
+{
+  "title": "Sekilas tentang Ban Tubeless",
+  "images": {
+    "constructionAlt": "Perbandingan ban tubeless, ban dengan ban dalam, dan ban tubular untuk sepeda jalan raya",
+    "constructionCaption": "Perbedaan konstruksi: ban dalam, tubeless, dan tubular",
+    "performanceAlt": "Bagan perbandingan kelebihan dan kekurangan ban tubeless, ban dengan ban dalam, dan ban tubular",
+    "performanceCaption": "Matriks performa: hambatan, perlindungan, dan kenyamanan"
+  },
+  "definitions": {
+    "title": "Definisi Sistem",
+    "innerTube": {
+      "title": "Sistem Ban Dalam",
+      "description": "Konfigurasi klasik: ban luar yang dipasangkan dengan ban dalam. Ban dalam berisi udara berada di dalam ban luar.",
+      "label": "Kompatibilitas universal"
+    },
+    "tubeless": {
+      "title": "Sistem Tubeless",
+      "description": "Ban dalam tidak diperlukan. Ban, pelek khusus, dan katup membentuk ruang udara kedap seperti pada ban mobil.",
+      "label": "Standar performa"
+    },
+    "button": "Periksa Spesifikasi"
+  },
+  "suitability": {
+    "title": "Apakah Tubeless Cocok untuk Saya?",
+    "innerTube": "Jika Anda bersepeda untuk perjalanan harian atau rekreasi santai, ban dalam sudah cukup dan perawatannya mudah.",
+    "tubeless": "Jika Anda bersepeda di medan kasar, ingin mengurangi hambatan gulir, atau memerlukan perlindungan bocor yang lebih baik, tubeless dapat menjadi pilihan yang lebih sesuai.",
+    "noteTitle": "Catatan",
+    "note": "Jika sebelumnya Anda memakai pelek aluminium dengan ban dan ban dalam biasa lalu ingin beralih ke tubeless, periksa dulu diagram penampang pelek di atas. Pelek yang dirancang kompatibel dengan tubeless dapat mendukung penggunaan ban dalam maupun ban tubeless. Jika pelek Anda sama seperti contoh pertama yang hanya dirancang untuk ban dalam standar, pelek tersebut tidak kompatibel dengan ban tubeless dan harus diganti."
+  },
+  "advantages": {
+    "title": "Ringkasan Keunggulan Utama",
+    "selfSealing": {
+      "title": "Menutup Bocor Sendiri",
+      "description": "Cairan sealant dapat menutup lubang kecil secara otomatis. Sistem ini juga menghindari pinch flat pada ban dalam."
+    },
+    "lowerPressure": {
+      "title": "Tekanan Lebih Rendah",
+      "description": "Tekanan sistem tubeless harus mengacu pada dokumen produsen ban, pelek, dan roda yang digunakan. Halaman ini tidak menetapkan batas maksimum universal untuk sistem hookless. Penuhi semua dokumen yang berlaku dan ikuti batas terendah."
+    },
+    "rollingResistance": {
+      "title": "Hambatan Gulir",
+      "description": "Mengurangi gesekan antara ban dalam dan ban luar dapat meningkatkan kecepatan gulir."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Panduan Pemasangan",
+      "description": "Petunjuk visual langkah demi langkah",
+      "button": "Lihat Langkah Pemasangan"
+    },
+    "pressure": {
+      "title": "Pemeriksaan Tekanan",
+      "description": "Periksa persyaratan ban, pelek, beban, dan batas yang tercantum pada dokumen sumber",
+      "button": "Periksa Tekanan"
+    }
+  }
+}

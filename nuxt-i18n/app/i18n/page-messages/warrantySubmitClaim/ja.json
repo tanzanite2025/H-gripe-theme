@@ -1,0 +1,73 @@
+{
+  "title": "保証を申請",
+  "fields": {
+    "orderNumber": {
+      "label": "注文番号",
+      "placeholder": "例：TANZ-12345"
+    },
+    "email": {
+      "label": "メールアドレス",
+      "placeholder": "メールアドレスを入力してください"
+    },
+    "tirePressure": {
+      "label": "タイヤ空気圧（PSI）",
+      "placeholder": "例：80"
+    },
+    "tubeless": {
+      "label": "チューブレス仕様ですか？",
+      "yes": "はい",
+      "no": "いいえ"
+    },
+    "issueDescription": {
+      "label": "問題の説明",
+      "placeholder": "問題の詳細を入力してください…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "画像をアップロード",
+      "chooseFiles": "ファイルを選択",
+      "selected": "{count}件のファイルを選択中",
+      "none": "ファイルが選択されていません"
+    },
+    "video": {
+      "label": "動画をアップロード（任意）",
+      "chooseFile": "ファイルを選択",
+      "none": "ファイルが選択されていません",
+      "hint": "任意。MP4、MOV、WebMに対応、最大50MBです。大きい動画は説明欄にリンクを記載してください。"
+    }
+  },
+  "actions": {
+    "verifying": "確認中…",
+    "verifyOrder": "注文を確認",
+    "processing": "処理中…",
+    "submitClaim": "申請を送信"
+  },
+  "verified": "注文を確認しました。以下の内容を入力してください。",
+  "messages": {
+    "emailVerified": "メールアドレスを確認しました。保証申請を入力して送信してください。",
+    "verificationLinkSent": "申請を続ける前に、メールを確認して認証リンクを開いてください。",
+    "submitted": "申請を送信しました。まもなくご連絡いたします。",
+    "verificationExpired": "認証リンクが無効か、有効期限が切れています。",
+    "orderVerificationFailed": "注文を確認できませんでした。入力内容をご確認ください。",
+    "genericError": "エラーが発生しました。もう一度お試しください。"
+  },
+  "claimStatus": {
+    "title": "保証申請",
+    "claimId": "申請番号 {id}",
+    "status": "ステータス",
+    "resolution": "技術的な判断",
+    "noResolution": "技術的な判断はまだ記録されていません。",
+    "refresh": "更新",
+    "refreshing": "更新中…",
+    "loadFailed": "申請状況を読み込めません。もう一度お試しください。"
+  },
+  "errors": {
+    "imagesFallback": "画像は最大{count}枚までアップロードできます。",
+    "videoUnsupported": "{file}には対応していません。MP4、MOV、WebMを使用してください。",
+    "videoTooLarge": "{file}のサイズが動画の上限{size}を超えています。",
+    "emailVerificationFailed": "保証メールアドレスの確認に失敗しました",
+    "orderVerificationFailedRequest": "注文の確認に失敗しました",
+    "submissionFailed": "申請の送信に失敗しました"
+  }
+}

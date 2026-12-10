@@ -1,6 +1,9 @@
 package product
 
-import "time"
+import (
+	"strings"
+	"time"
+)
 
 // SpokeRepairKitProductCategorySlug is the durable product type marker used
 // by the repair-kit workflow. Keep this value in the product domain so the
@@ -19,6 +22,7 @@ type ProductCategory struct {
 	Translations      []ProductCategoryTranslation `gorm:"foreignKey:ProductCategoryID" json:"-"`
 	Name              string                       `gorm:"type:varchar(120);not null" json:"name"`
 	Slug              string                       `gorm:"type:varchar(120);uniqueIndex;not null" json:"slug"`
+	PublicRouteSlug   string                       `gorm:"type:varchar(120);not null;default:''" json:"public_route_slug,omitempty"`
 	Description       string                       `gorm:"type:text" json:"description"`
 	MetaTitle         string                       `gorm:"type:varchar(160);not null;default:''" json:"meta_title"`
 	MetaDesc          string                       `gorm:"column:meta_description;type:text;not null;default:''" json:"meta_description"`
@@ -34,4 +38,11 @@ type ProductCategory struct {
 
 func (ProductCategory) TableName() string {
 	return "product_categories"
+}
+
+func (category ProductCategory) PublicStorefrontRouteSegment() string {
+	if publicRouteSlug := strings.TrimSpace(category.PublicRouteSlug); publicRouteSlug != "" {
+		return publicRouteSlug
+	}
+	return strings.TrimSpace(category.Slug)
 }

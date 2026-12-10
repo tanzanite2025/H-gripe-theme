@@ -1,4 +1,5 @@
 import { shallowRef } from 'vue'
+import { useOverlayBackStack } from './useOverlayBackStack'
 
 type DialogEscapeHandler = (event: KeyboardEvent) => boolean | void
 
@@ -11,6 +12,7 @@ interface DialogStackLayer {
 
 interface DialogStackRegisterOptions {
   priority?: number
+  closeOnBrowserBack?: () => void
 }
 
 const activeDialogLayers = shallowRef<DialogStackLayer[]>([])
@@ -59,6 +61,8 @@ const ensureKeyboardListener = () => {
 }
 
 export const useDialogStack = () => {
+  const overlayBackStack = useOverlayBackStack()
+
   const register = (
     id: string,
     onEscape: DialogEscapeHandler,
@@ -79,7 +83,14 @@ export const useDialogStack = () => {
       },
     ]
 
-    return () => unregisterDialogLayer(id)
+    if (options.closeOnBrowserBack) {
+      overlayBackStack.open(id, options.closeOnBrowserBack, { mode: 'push' })
+    }
+
+    return () => {
+      unregisterDialogLayer(id)
+      if (options.closeOnBrowserBack) overlayBackStack.unregisterClosedOverlay(id)
+    }
   }
 
   const unregister = (id: string) => {

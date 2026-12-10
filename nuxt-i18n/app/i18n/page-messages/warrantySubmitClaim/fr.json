@@ -1,0 +1,73 @@
+{
+  "title": "Déposer une demande de garantie",
+  "fields": {
+    "orderNumber": {
+      "label": "Numéro de commande",
+      "placeholder": "Exemple : TANZ-12345"
+    },
+    "email": {
+      "label": "Adresse e-mail",
+      "placeholder": "Votre adresse e-mail"
+    },
+    "tirePressure": {
+      "label": "Pression des pneus (PSI)",
+      "placeholder": "Exemple : 80"
+    },
+    "tubeless": {
+      "label": "Configuration tubeless ?",
+      "yes": "Oui",
+      "no": "Non"
+    },
+    "issueDescription": {
+      "label": "Description du problème",
+      "placeholder": "Veuillez décrire le problème en détail…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Téléverser des images",
+      "chooseFiles": "Choisir des fichiers",
+      "selected": "{count} fichier(s) sélectionné(s)",
+      "none": "Aucun fichier sélectionné"
+    },
+    "video": {
+      "label": "Téléverser une vidéo (facultatif)",
+      "chooseFile": "Choisir un fichier",
+      "none": "Aucun fichier sélectionné",
+      "hint": "Facultatif. MP4, MOV ou WebM. Taille maximale : 50 Mo. Pour les vidéos plus volumineuses, ajoutez un lien dans la description."
+    }
+  },
+  "actions": {
+    "verifying": "Vérification en cours…",
+    "verifyOrder": "Vérifier la commande",
+    "processing": "Traitement en cours…",
+    "submitClaim": "Déposer la demande"
+  },
+  "verified": "Commande vérifiée. Veuillez compléter les informations ci-dessous.",
+  "messages": {
+    "emailVerified": "L’adresse e-mail a été vérifiée. Veuillez remplir et envoyer votre demande de garantie.",
+    "verificationLinkSent": "Consultez votre messagerie et ouvrez le lien de vérification avant de compléter la demande.",
+    "submitted": "Votre demande a bien été envoyée. Nous vous contacterons prochainement.",
+    "verificationExpired": "Le lien de vérification est invalide ou a expiré.",
+    "orderVerificationFailed": "La vérification de la commande a échoué. Vérifiez les informations saisies.",
+    "genericError": "Une erreur s’est produite. Veuillez réessayer."
+  },
+  "claimStatus": {
+    "title": "Votre demande de garantie",
+    "claimId": "Dossier nº {id}",
+    "status": "Statut",
+    "resolution": "Décision technique",
+    "noResolution": "Aucune décision technique n’a encore été enregistrée.",
+    "refresh": "Actualiser",
+    "refreshing": "Actualisation en cours…",
+    "loadFailed": "Impossible de charger l’état de votre demande. Veuillez réessayer."
+  },
+  "errors": {
+    "imagesFallback": "Votre demande peut contenir jusqu’à {count} images.",
+    "videoUnsupported": "Le format de {file} n’est pas pris en charge. Utilisez MP4, MOV ou WebM.",
+    "videoTooLarge": "{file} dépasse la taille maximale de {size} pour une vidéo.",
+    "emailVerificationFailed": "Échec de la vérification de l’adresse e-mail pour la garantie",
+    "orderVerificationFailedRequest": "Échec de la vérification de la commande",
+    "submissionFailed": "Échec de l’envoi"
+  }
+}

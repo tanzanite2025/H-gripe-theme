@@ -2,5 +2,14 @@
   "home": "Home",
   "shop": "Shop",
   "about": "About",
-  "contact": "Contact"
+  "contact": "Contact",
+  "guideTabs": {
+    "tireFrameClearance": "Renkaan ja rungon välys",
+    "schwalbeCircumference": "Schwalbe-renkaiden ympärysmitta",
+    "tubeless": "Sisärenkaattomat renkaat ja asennus",
+    "overview": "Ostajan yleiskatsaus",
+    "safetyInstructions": "Turvallisuusohjeet",
+    "sampleAssembly": "Kiekkojen kasaus ja räätälöinti",
+    "appearanceLogo": "Ulkoasu ja logot"
+  }
 }

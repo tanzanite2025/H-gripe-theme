@@ -95,7 +95,8 @@ func (r *ProductCategoryRepository) FindBySlug(slug string, includeDisabled bool
 }
 
 func (r *ProductCategoryRepository) ExistsBySlug(slug string, excludeID uint) (bool, error) {
-	query := r.db.Model(&product.ProductCategory{}).Where("slug = ?", slug)
+	query := r.db.Model(&product.ProductCategory{}).
+		Where("slug = ? OR public_route_slug = ?", slug, slug)
 	if excludeID > 0 {
 		query = query.Where("id <> ?", excludeID)
 	}

@@ -1,0 +1,47 @@
+{
+  "title": "Panduan Kelegaan Tayar dan Rangka",
+  "intro": "Bagi tayar yang sangat lebar, persoalan yang sering timbul ialah sama ada tayar itu muat pada rangka. Oleh sebab model basikal berbeza-beza, kami tidak dapat menyemak setiap rangka. Jadual di bawah memberikan nilai rujukan lebar dan diameter tayar daripada carta Schwalbe. Sebelum pemasangan, bandingkan nilai ini dengan ruang kelegaan yang tersedia pada rangka, fork dan stay. Dimensi sebenar mungkin berbeza mengikut lebar dalaman rim, tekanan tayar, beban serta gabungan tayar dan rim.",
+  "measurement": {
+    "title": "Fahami ukuran A, B dan C sebelum menyemak kelegaan rangka",
+    "intro": "A ialah lebar maksimum mendatar. Schwalbe menyatakan B dan C sebagai nilai diameter: diameter maksimum dan diameter bahu pada lebar maksimum. Rajah menggunakan anak panah menegak untuk menunjukkan titik ukuran atas yang sepadan berdasarkan rujukan bahu rim.",
+    "important": "Penting: B dan C bukan ketinggian sebelah yang diukur dari tepi rim. Untuk menganggarkan ketinggian di atas bahu rim, tolak diameter tempat duduk bead rim daripada diameter yang dilaporkan, kemudian bahagikan hasilnya dengan dua.",
+    "items": {
+      "width": {
+        "title": "Lebar maksimum tayar",
+        "body": "Ukuran luar paling lebar bagi tayar yang telah dipasang, dari tombol luar ke tombol luar pada tekanan udara maksimum. Gunakan A untuk menyemak kelegaan sisi antara tayar dengan rangka, fork atau stay."
+      },
+      "diameter": {
+        "title": "Diameter luar maksimum",
+        "body": "Nilai diameter maksimum Schwalbe bagi tayar dan roda yang telah dipasang. Ini ialah diameter luar penuh merentasi titik tertinggi bunga tayar atau tombol apabila tayar dipam. Gunakan B untuk menyemak sampul jejari keseluruhan yang terbesar. Untuk mengira ketinggian sebelah di atas bahu rim, gunakan (B - diameter tempat duduk bead rim) / 2."
+      },
+      "shoulder": {
+        "title": "Diameter bahu pada lebar maksimum",
+        "body": "Diameter bahu Schwalbe yang diukur pada bahagian tayar mencapai lebar maksimum. Ini ialah diameter penuh pada aras bahu tersebut, biasanya berhampiran tombol bahu luar pada tayar bertombol. Untuk mengira ketinggian sebelah di atas bahu rim, gunakan (C - diameter tempat duduk bead rim) / 2."
+      }
+    }
+  },
+  "clearance": {
+    "captionSuffix": "merangkumi lebar maksimum tayar, diameter maksimum tayar dan diameter bahu pada lebar maksimum, diukur dalam milimeter",
+    "headers": {
+      "wheelSize": "Saiz roda",
+      "etrto": "Saiz ETRTO",
+      "tire": "Model tayar",
+      "maxWidth": "Lebar maksimum (A)",
+      "maxDiameter": "Diameter maksimum (B)",
+      "shoulderDiameter": "Diameter bahu pada lebar maksimum (C)"
+    },
+    "tables": {
+      "24-26-inch": "Kelegaan rangka untuk tayar 24 dan 26 inci",
+      "27-29-inch": "Kelegaan rangka untuk tayar 27, 27.5, 28 dan 29 inci"
+    }
+  },
+  "images": {
+    "measurementAlt": "Rajah ukuran kelegaan tayar dan rangka: A lebar maksimum, B diameter maksimum dan C diameter bahu",
+    "measurementCaption": "Rajah ukuran bagi dimensi A, B dan C",
+    "chart2729Alt": "Carta kelegaan rangka Schwalbe untuk tayar 27.5, 28 dan 29 inci",
+    "chart2729Caption": "Carta rujukan: tayar 27.5, 28 dan 29 inci",
+    "chart2426Alt": "Carta kelegaan rangka Schwalbe untuk tayar 24 dan 26 inci",
+    "chart2426Caption": "Carta rujukan: tayar 24 dan 26 inci"
+  },
+  "sourceChartsTitle": "Imej carta sumber"
+}

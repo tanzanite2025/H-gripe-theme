@@ -664,22 +664,8 @@ const onQuantityInput = (id: number | string, event: Event) => {
   .cart-drawer-shell {
     width: 100%;
     max-width: 100%;
-    height: calc(100vh - var(--tz-safe-area-top) - var(--tz-safe-area-bottom));
-    max-height: calc(100vh - var(--tz-safe-area-top) - var(--tz-safe-area-bottom));
-  }
-
-  @supports (height: 100svh) {
-    .cart-drawer-shell {
-      height: calc(100svh - var(--tz-safe-area-top) - var(--tz-safe-area-bottom));
-      max-height: calc(100svh - var(--tz-safe-area-top) - var(--tz-safe-area-bottom));
-    }
-  }
-
-  @supports (height: 100dvh) {
-    .cart-drawer-shell {
-      height: calc(100dvh - var(--tz-safe-area-top) - var(--tz-safe-area-bottom));
-      max-height: calc(100dvh - var(--tz-safe-area-top) - var(--tz-safe-area-bottom));
-    }
+    height: var(--tz-mobile-dialog-max-height);
+    max-height: var(--tz-mobile-dialog-max-height);
   }
 
   .cart-drawer-content {

@@ -2,7 +2,7 @@ import { ref, watch } from 'vue'
 import { useI18n } from '#imports'
 import { useBehaviorEvents } from '~/composables/useBehaviorEvents'
 import { useSpokeCalculator } from '~/composables/useSpokeCalculator'
-import { toSpokeCalcInput } from '~/utils/spokeCalculatorPayload'
+import { hasSpokeCalculationGeometry, toSpokeCalcInput } from '~/utils/spokeCalculatorPayload'
 import type {
   SpokeWheelBuildConfig,
   SpokeWheelResult,
@@ -83,6 +83,15 @@ export const useSpokeCalculatorRun = (
 
   const onCalculate = async () => {
     error.value = null
+
+    if (
+      !hasSpokeCalculationGeometry(frontConfig)
+      || !hasSpokeCalculationGeometry(rearConfig)
+    ) {
+      error.value = t('resourcesSpokeCalculator.calculator.action.completeRequiredMeasurements')
+      return
+    }
+
     loading.value = true
 
     try {

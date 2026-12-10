@@ -1,0 +1,22 @@
+{
+  "title": "Forsendelsesvejledning",
+  "intro": "Her får du et overblik over vores forsendelse, herunder klargøringstid, leveringsmuligheder og hvad du kan forvente ved internationale ordrer.",
+  "sections": {
+    "overview": {
+      "title": "Overblik",
+      "body": "Her samler vi de vigtigste oplysninger om forsendelse af hjulsæt og komponenter. Senere tilføjer vi detaljerede eksempler for forskellige regioner, typiske leveringstider og links til mere specifikke vejledninger."
+    },
+    "processing": {
+      "title": "Ordrebehandling og klargøring",
+      "body": "Behandlingstiden kan variere, alt efter om hjulsættet er på lager eller bygges på bestilling. Vi beskriver, hvor længe klargøringen normalt tager, før ordren overdrages til transportøren, og hvordan det hænger sammen med specialbygning af hjul."
+    },
+    "international": {
+      "title": "International forsendelse og told",
+      "body": "Ved internationale leverancer kan toldbehandling og lokale importafgifter påvirke leveringstiden. Her tilføjer vi senere almindelige destinationer, eksempler på håndtering af told og afgifter samt oplysninger om eventuelle dokumenter, der følger med forsendelsen."
+    },
+    "comingSoon": {
+      "title": "Flere oplysninger på vej",
+      "body": "Hvis du har brug for konkrete forsendelsesoplysninger nu, kan du kontakte vores kundeservice og oplyse dit land og de produkter, du er interesseret i. Så kan vi give dig de seneste oplysninger, mens siden bliver færdiggjort."
+    }
+  }
+}

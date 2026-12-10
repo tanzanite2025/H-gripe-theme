@@ -63,12 +63,14 @@ func homeVisualTileInputFromRequest(item visualShowcaseItemRequest) service.Home
 
 func respondVisualShowcaseError(c *gin.Context, err error) {
 	switch {
-	case errors.Is(err, service.ErrHomeVisualTileStorageUnavailable):
+	case errors.Is(err, service.ErrHomeVisualTileStorageUnavailable),
+		errors.Is(err, service.ErrHomeVisualTileProductRepositoryUnavailable):
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrObjectStorageCleanupUnavailable):
 		c.JSON(http.StatusServiceUnavailable, gin.H{"error": err.Error()})
 	case errors.Is(err, service.ErrHomeVisualTileKeyRequired),
 		errors.Is(err, service.ErrHomeVisualTileLocaleRequired),
+		errors.Is(err, service.ErrHomeVisualTileTargetInvalid),
 		errors.Is(err, service.ErrHomeVisualTileItemLimit),
 		errors.Is(err, service.ErrHomeVisualTileItemCountInvalid),
 		errors.Is(err, service.ErrHomeVisualTileTitleRequired),

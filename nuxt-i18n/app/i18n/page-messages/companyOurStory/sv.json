@@ -1,0 +1,45 @@
+{
+  "title": "Vår berättelse",
+  "eyebrow": "Vår berättelse",
+  "intro": "Vår berättelse har formats av övertygelsen om full kontroll och egen produktion. Den präglar hur vi utformar, tillverkar och ger support för cykelkomponenter med hög prestanda.",
+  "hero": {
+    "imageAlt": "Våra ingenjörer och cyklister diskuterar produktutveckling",
+    "caption": "Ingenjörer och cyklister formar nästa del av resan."
+  },
+  "timeline": {
+    "ariaLabel": "Milstolpar i vår berättelse",
+    "phaseLabel": "Fas",
+    "milestones": {
+      "belief": {
+        "title": "Övertygelsen",
+        "body": "Vår berättelse började med en tydlig övertygelse: kolfiberkomponenter med hög prestanda kräver mer än bra material. De kräver full kontroll."
+      },
+      "problem": {
+        "title": "Problemet vi såg",
+        "body": "Som ingenjörer och cyklister såg vi alltför många produkter byggda genom splittrade processer där design, tillverkning och kvalitetskontroll var åtskilda. Resultatet blev ojämn kvalitet, försenad kommunikation och risker som hade gått att undvika."
+      },
+      "firstFocus": {
+        "title": "Vårt första fokus",
+        "body": "Vi började med kolfälgar, en av de tekniskt mest krävande komponenterna inom cykling. Från lagerstruktur och hartskontroll till slagtålighet vägleddes varje beslut av prestanda och säkerhet."
+      },
+      "completeSystems": {
+        "title": "Kompletta system",
+        "body": "I takt med att vår kapacitet växte gick vi naturligt vidare till kompletta hjulset och kolfiberstyren. Målet var inte ett bredare sortiment i sig, utan att varje komponent skulle fungera tillsammans som ett komplett system."
+      },
+      "builtInHouse": {
+        "title": "Tillverkat internt",
+        "body": "I dag litar partner världen över på våra OEM- och ODM-lösningar. Allt görs internt, från design och konstruktion till tillverkning och testning. Det gör att vi kan leverera jämn kvalitet, tillförlitliga ledtider och produkter som motsvarar globala marknaders förväntningar."
+      },
+      "partnerships": {
+        "title": "Långsiktiga partnerskap",
+        "body": "Vi tror att långsiktiga partnerskap bygger på transparens, stabil kvalitet och ansvar. Den principen vägleder fortfarande vårt arbete med varumärken, distributörer och cyklister världen över. Oavsett om vi utvecklar en ny produkt eller vidareutvecklar en befintlig design arbetar vi som en förlängning av våra partners team."
+      }
+    }
+  },
+  "cta": {
+    "eyebrow": "Se arbetet bakom vår berättelse",
+    "body": "Utforska fabriken, tillverkningsflödet och kvalitetssystemen som våra produkter bygger på.",
+    "button": "Fabrik"
+  },
+  "feedbackTitle": "Dela din feedback om vår berättelse"
+}

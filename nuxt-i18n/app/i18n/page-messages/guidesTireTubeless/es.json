@@ -1,0 +1,57 @@
+{
+  "title": "Resumen de los neumáticos tubeless",
+  "images": {
+    "constructionAlt": "Comparación de neumáticos tubeless, con cámara y tubulares para carretera",
+    "constructionCaption": "Diferencias de construcción: con cámara, tubeless y tubular",
+    "performanceAlt": "Gráfico comparativo de ventajas e inconvenientes de neumáticos tubeless, con cámara y tubulares",
+    "performanceCaption": "Matriz de rendimiento: resistencia, protección y comodidad"
+  },
+  "definitions": {
+    "title": "Definiciones de los sistemas",
+    "innerTube": {
+      "title": "Sistema con cámara",
+      "description": "La configuración clásica: un neumático con cámara. La cámara inflable se encuentra dentro de la cubierta exterior.",
+      "label": "Compatibilidad universal"
+    },
+    "tubeless": {
+      "title": "Sistema tubeless",
+      "description": "No requiere cámara. El neumático, una llanta específica y la válvula forman una cámara de aire estanca similar a la de un neumático de automóvil.",
+      "label": "Estándar de rendimiento"
+    },
+    "button": "Consultar especificaciones"
+  },
+  "suitability": {
+    "title": "¿Me conviene el tubeless?",
+    "innerTube": "Si usas la bicicleta para desplazamientos diarios o paseos tranquilos, las cámaras son suficientes y requieren poco mantenimiento.",
+    "tubeless": "Si circulas por terrenos irregulares, quieres reducir la resistencia a la rodadura o necesitas una protección antipinchazos avanzada, el tubeless puede ser una opción más adecuada.",
+    "noteTitle": "Nota",
+    "note": "Si antes usabas una llanta de aluminio con la configuración tradicional de cámara y cubierta y ahora quieres pasar a tubeless, consulta primero el esquema de sección de la llanta que aparece arriba. Las llantas diseñadas para tubeless pueden admitir tanto cámaras como neumáticos tubeless. Si tu llanta corresponde al primer ejemplo, diseñado únicamente para el uso convencional con cámara, no es compatible con neumáticos tubeless y debe sustituirse."
+  },
+  "advantages": {
+    "title": "Resumen de las principales ventajas",
+    "selfSealing": {
+      "title": "Autosellado",
+      "description": "El líquido sellante puede cerrar pequeños pinchazos automáticamente. También evita los pinchazos por pellizco de la cámara."
+    },
+    "lowerPressure": {
+      "title": "Menor presión",
+      "description": "La presión de un sistema tubeless debe determinarse según la documentación del fabricante del neumático, la llanta y la rueda concretos. Esta página no establece un límite máximo universal para los sistemas hookless. Cumple todos los documentos aplicables y respeta el límite más bajo."
+    },
+    "rollingResistance": {
+      "title": "Resistencia a la rodadura",
+      "description": "Reducir la fricción entre la cámara y la cubierta puede mejorar la velocidad de rodadura."
+    }
+  },
+  "navigation": {
+    "installation": {
+      "title": "Guía de instalación",
+      "description": "Instrucciones visuales paso a paso",
+      "button": "Ver los pasos de instalación"
+    },
+    "pressure": {
+      "title": "Comprobar la presión",
+      "description": "Comprueba los requisitos del neumático, la llanta y la carga, así como los límites indicados en las fuentes",
+      "button": "Comprobar la presión"
+    }
+  }
+}

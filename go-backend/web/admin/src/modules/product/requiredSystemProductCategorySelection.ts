@@ -5,7 +5,7 @@ interface ResolvedSystemProductCategoryPath {
   path: ProductCategoryRecord[]
 }
 
-const resolveEnabledSystemProductCategoryPath = (
+export const resolveEnabledSystemProductCategoryPath = (
   categories: ProductCategoryRecord[],
   categorySlug: string,
   categoryLabel: string,

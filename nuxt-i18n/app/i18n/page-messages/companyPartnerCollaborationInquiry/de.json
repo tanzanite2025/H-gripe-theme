@@ -1,0 +1,41 @@
+{
+  "partnershipChannels": {
+    "oemOdm": {
+      "title": "OEM-/ODM-Fertigung für Marken"
+    },
+    "dealerBuilder": {
+      "title": "Großhandel für Händler und Laufradbauer"
+    },
+    "teamsAndAmbassadors": {
+      "title": "Rennteams und Markenbotschafter"
+    },
+    "inquiryForm": {
+      "eyebrow": "Globale Partnerschaften",
+      "title": "Erzählen Sie uns von Ihrem Projekt",
+      "description": "Teilen Sie Ihre Kontaktdaten und Partnerschaftsbedürfnisse mit. Wir fügen Ihre Anfrage dem Kundendienst-Chat hinzu und benachrichtigen das Support-Team per E-Mail.",
+      "partnershipType": "Partnerschaftskanal",
+      "businessType": "Ich bin ein",
+      "organization": "Unternehmen oder Organisation",
+      "name": "Kontaktname",
+      "email": "E-Mail-Adresse",
+      "whatsapp": "WhatsApp-Nummer (optional)",
+      "wechat": "WeChat-ID oder Telefon (optional)",
+      "message": "Projektdetails und Anforderungen",
+      "deliveryNote": "Ihre Anfrage wird im Kundenservice-Gespräch gespeichert und per E-Mail an das aktive Support-Team gesendet.",
+      "cancel": "Abbrechen",
+      "submit": "Anfrage senden",
+      "sending": "Senden...",
+      "submitFailed": "Wir konnten Ihre Anfrage nicht senden. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+      "emailDeliveryFailed": "Ihre Anfrage wird im Kundenservice-Chat gespeichert, die Support-E-Mail-Benachrichtigung konnte jedoch nicht gesendet werden. Öffnen Sie den Chat, um mit dem Support-Team fortzufahren.",
+      "openChat": "Öffnen Sie den Kundenservice-Chat",
+      "businessTypes": {
+        "brand": "Fahrradmarke",
+        "bikeShop": "Fahrradladen oder Händler",
+        "wheelBuilder": "Unabhängiger Radbauer",
+        "team": "Team oder Radsportverein",
+        "rider": "Einzelfahrer",
+        "other": "Andere"
+      }
+    }
+  }
+}

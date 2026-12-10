@@ -3,6 +3,19 @@
     "loading": "Loading menu…",
     "loadFailed": "The menu could not be loaded. Please try again."
   },
+  "mobilePrimaryNavigation": {
+    "ariaLabel": "Mobile primary navigation",
+    "previousCategories": "Previous categories",
+    "nextCategories": "Next categories",
+    "sections": {
+      "products": "Shop",
+      "technology": "Technology",
+      "resources": "Resources",
+      "support": "Support",
+      "company": "Company",
+      "guides": "Guides"
+    }
+  },
   "searchHint": {
     "title": "Search products and FAQ",
     "body": "Click to search products, FAQ, and more."
@@ -19,7 +32,11 @@
     "trigger": "Open content navigation",
     "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
     "options": {
-      "pages": "Pages"
+      "pages": "Pages",
+      "productsDescription": "Find products by name or keyword.",
+      "faqDescription": "Search questions and answers in our FAQs.",
+      "pagesDescription": "Find pages by title, keyword, or URL.",
+      "blogDescription": "Browse articles and topics in our blog."
     }
   }
 }

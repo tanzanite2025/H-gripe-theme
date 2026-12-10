@@ -1,0 +1,71 @@
+{
+  "title": "Panduan Tayar",
+  "intro": "Carta rujukan bagi saiz tayar dan rim yang biasa digunakan.",
+  "feedbackTitle": "Kongsikan maklum balas anda tentang panduan tayar ini",
+  "seo": {
+    "schwalbeCircumference": {
+      "title": "Carta lilitan tayar Schwalbe dan tetapan komputer basikal",
+      "description": "Cari anggaran lilitan roda Schwalbe dalam mm mengikut saiz ETRTO atau inci untuk Garmin, Wahoo dan komputer basikal lain. Untuk penentukuran tepat, ukur jarak satu putaran roda ketika roda menanggung beban.",
+      "imageAlt": "Carta rujukan lilitan tayar basikal Schwalbe yang merangkumi saiz inci, saiz ETRTO dan anggaran lilitan dalam milimeter."
+    },
+    "tireSizeMarkings": {
+      "title": "Penukaran saiz tayar basikal: ETRTO, inci dan ukuran Perancis",
+      "description": "Pelajari cara membaca tanda saiz tayar basikal dan membandingkan ukuran ETRTO/ISO, inci dan Perancis, termasuk 700C, 650B dan 29 inci. Periksa diameter tempat duduk bead (BSD) sebelum memadankan tayar dengan rim.",
+      "imageAlt": "Carta saiz tayar basikal yang membandingkan tanda ETRTO/ISO, inci dan Perancis."
+    },
+    "tubeless": {
+      "title": "Pemasangan tayar tubeless basikal: pita rim, injap dan cecair pengedap",
+      "description": "Pelajari asas tayar tubeless basikal dan cara memasangnya: sediakan rim, pasang pita dan injap, pasangkan tayar, tambah cecair pengedap dan pam tayar. Periksa keserasian tayar dengan rim sebelum bermula.",
+      "imageAlt": "Rajah pemasangan tayar tubeless basikal dan bead tayar yang terletak pada rim."
+    },
+    "tirePressure": {
+      "title": "Panduan tekanan tayar basikal: berat penunggang, lebar tayar dan permukaan jalan",
+      "description": "Fahami cara berat penunggang, lebar tayar, permukaan jalan dan reka bentuk rim mempengaruhi tekanan tayar basikal. Lihat demonstrasi tekanan dan luas sentuhan, serta patuhi had pengeluar bagi tayar dan rim yang berkenaan."
+    },
+    "innerTubeCalculator": {
+      "title": "Kalkulator panjang injap tiub dalam dan penyambung injap basikal",
+      "description": "Kira panjang injap tiub dalam dan penyambung untuk rim berprofil tinggi berdasarkan kedalaman rim, cengkaman kepala pam dan ketidakpastian ukuran. Bandingkan cadangan automatik dengan pemeriksaan padanan secara manual."
+    },
+    "innerTube": {
+      "title": "Panduan saiz tiub dalam dan kalkulator injap basikal",
+      "description": "Bandingkan injap Presta, Schrader dan Dunlop, pilih TPU, lateks atau butil, dan anggarkan panjang injap yang sesuai untuk rim berprofil tinggi. Termasuk panduan saiz ETRTO.",
+      "imageAlt": "Panduan tiub dalam basikal yang memaparkan injap Presta, Schrader dan Dunlop, bahan tiub serta rajah kedalaman rim dan panjang injap yang terdedah.",
+      "openGraphLocale": "ms_MY"
+    }
+  },
+  "tabs": {
+    "tireSizeMarkings": {
+      "label": "Tanda saiz tayar",
+      "description": "Pelajari tanda saiz ETRTO, inci dan Perancis sebelum memeriksa kesesuaian tayar dengan rim."
+    },
+    "tireFrameClearance": {
+      "description": "Semak dimensi tayar berbanding ruang kelegaan pada rangka, fork dan stay."
+    },
+    "schwalbeCircumference": {
+      "description": "Nilai rujukan lilitan bagi saiz tayar basikal Schwalbe."
+    },
+    "tubeless": {
+      "description": "Satu panduan untuk keserasian tubeless, persediaan dan pemasangan langkah demi langkah."
+    },
+    "choose": {
+      "label": "Kalkulator lebar tayar dan rim",
+      "description": "Kira lebar tayar atau lebar dalaman rim yang sesuai, kemudian semak julat padanan biasa."
+    },
+    "pressure": {
+      "label": "Tekanan tayar",
+      "description": "Julat tekanan yang disyorkan dan panduan pelarasan."
+    },
+    "pressureCalculator": {
+      "label": "Kalkulator tekanan tayar",
+      "description": "Lihat cara tekanan, beban, kelajuan dan kecondongan mengubah daya serta anggaran luas sentuhan."
+    },
+    "innerTube": {
+      "label": "Cara memilih tiub dalam",
+      "description": "Panduan saiz tiub dalam, jenis injap dan cara memilihnya."
+    },
+    "schwalbe": {
+      "label": "Pemilih tayar Schwalbe",
+      "description": "Cari katalog tayar Schwalbe bersumber mengikut model dan saiz."
+    }
+  }
+}

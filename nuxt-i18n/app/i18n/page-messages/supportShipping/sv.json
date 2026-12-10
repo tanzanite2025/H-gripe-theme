@@ -1,0 +1,22 @@
+{
+  "title": "Fraktinformation",
+  "intro": "Här får du en översikt över vår frakt, med information om förberedelsetid, leveransalternativ och vad du kan förvänta dig vid en internationell beställning.",
+  "sections": {
+    "overview": {
+      "title": "Översikt",
+      "body": "Här samlar vi den viktigaste fraktinformationen för hjulset och komponenter. Senare lägger vi till exempel för olika regioner, vanliga leveranstider och länkar till mer detaljerade guider."
+    },
+    "processing": {
+      "title": "Orderhantering och förberedelser",
+      "body": "Hanteringstiden kan variera beroende på om hjulsetet finns i lager eller byggs på beställning. Vi kommer att beskriva hur lång tid det brukar ta innan beställningen lämnas över till transportören och hur specialbyggen av hjul påverkar tiden."
+    },
+    "international": {
+      "title": "Internationell frakt och tull",
+      "body": "Vid internationella leveranser kan tullhantering och lokala importavgifter påverka leveranstiden. Här lägger vi senare till vanliga destinationer, exempel på hur tullavgifter hanteras och information om eventuella dokument som följer med försändelsen."
+    },
+    "comingSoon": {
+      "title": "Mer information kommer",
+      "body": "Om du behöver specifik fraktinformation redan nu, kontakta vår kundtjänst och ange ditt land och vilka produkter du är intresserad av. Vi kan ge dig aktuella uppgifter medan vi kompletterar sidan."
+    }
+  }
+}

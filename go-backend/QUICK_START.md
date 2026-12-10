@@ -48,14 +48,14 @@ go run ./cmd/server
 
 Default native DEV address:
 
-- API: `http://localhost:10241`
-- Health: `http://localhost:10241/health`
-- Ready: `http://localhost:10241/ready`
+- API: `http://localhost:20241`
+- Health: `http://localhost:20241/health`
+- Ready: `http://localhost:20241/ready`
 
 ## Smoke Test
 
 ```powershell
-Invoke-RestMethod http://localhost:10241/health
+Invoke-RestMethod http://localhost:20241/health
 ```
 
 Expected shape:

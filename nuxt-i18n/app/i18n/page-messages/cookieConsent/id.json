@@ -1,0 +1,38 @@
+{
+  "banner": {
+    "message": "Kami menggunakan cookie agar pengalaman Anda lebih baik.",
+    "learnMore": "Pelajari selengkapnya",
+    "customize": "Sesuaikan",
+    "accept": "Terima"
+  },
+  "modal": {
+    "title": "Preferensi Cookie Anda",
+    "closeAriaLabel": "Tutup preferensi cookie",
+    "descriptionBeforePolicy": "Kami menggunakan cookie untuk meningkatkan pengalaman Anda di situs ini. Anda dapat memilih jenis cookie yang diizinkan dan mengubah preferensi kapan saja. Menonaktifkan cookie dapat memengaruhi pengalaman Anda. Informasi selengkapnya tersedia di ",
+    "policyLink": "Kebijakan Cookie",
+    "descriptionAfterPolicy": "."
+  },
+  "options": {
+    "essential": {
+      "title": "Cookie esensial",
+      "description": "Cookie yang diperlukan untuk mengaktifkan fungsi dasar situs web."
+    },
+    "performance": {
+      "title": "Cookie performa",
+      "description": "Cookie yang digunakan untuk memahami penggunaan situs web."
+    },
+    "preference": {
+      "title": "Cookie fungsional",
+      "description": "Cookie yang digunakan untuk meningkatkan fungsi situs web."
+    },
+    "advertising": {
+      "title": "Cookie iklan",
+      "description": "Cookie yang digunakan untuk menampilkan iklan yang lebih sesuai dengan minat Anda."
+    }
+  },
+  "actions": {
+    "savePreferences": "Simpan preferensi",
+    "rejectAll": "Tolak semua",
+    "acceptAll": "Terima semua"
+  }
+}

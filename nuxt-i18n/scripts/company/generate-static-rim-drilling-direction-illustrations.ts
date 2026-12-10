@@ -39,7 +39,7 @@ interface StaticDrillingIllustrationBackendGeometry {
   }
 }
 
-const staticDrillingIllustrationBackendOrigin = process.env.RIM_DRILLING_ILLUSTRATION_BACKEND_ORIGIN ?? 'http://127.0.0.1:10241'
+const staticDrillingIllustrationBackendOrigin = process.env.RIM_DRILLING_ILLUSTRATION_BACKEND_ORIGIN ?? 'http://127.0.0.1:20241'
 const staticDrillingIllustrationOutputDirectory = new URL('../../public/company/ourstory/holepatterns/', import.meta.url)
 const staticDrillingIllustrationHighlightedSpokeColors = ['#047857', '#0369a1'] as const
 const staticDrillingIllustrationExamples = [

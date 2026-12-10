@@ -1,0 +1,44 @@
+{
+  "title": "Villkor för återbetalning och avbeställning",
+  "cancellation": {
+    "intro": "Begäran om att avbeställa specialbeställningar hanteras utifrån hur långt betalningen och orderhanteringen har kommit.",
+    "windows": {
+      "beforeProduction": {
+        "label": "Innan tillverkning eller tillskärning av material påbörjas",
+        "title": "Du kan begära avbeställning",
+        "body": "Du kan begära avbeställning så länge varken tillverkningen eller tillskärningen har påbörjats. Full återbetalning är möjlig först efter granskning av beställningen och endast om material eller arbete ännu inte har avsatts för specialbeställningen."
+      },
+      "afterProduction": {
+        "label": "Efter att tillverkning eller tillskärning av material har påbörjats",
+        "title": "Möjligheten att avbeställa är begränsad",
+        "body": "När tillverkningen eller tillskärningen har påbörjats kan direkt avbeställning vara omöjlig. Om avbeställningen godkänns kan en avgift på 15–20 % för hantering av specialbeställningen eller återinlagring dras av för material och arbete som redan har avsatts."
+      },
+      "shipped": {
+        "label": "Skickad",
+        "title": "Följ det vanliga returförfarandet",
+        "body": "Efter avsändning godtas inte längre direkt avbeställning. Ta först emot paketet och följ sedan det vanliga returförfarandet om beställningen uppfyller returvillkoren."
+      }
+    }
+  },
+  "highValue": {
+    "label": "Leverans av beställningar med högt värde",
+    "title": "Underskrift krävs för beställningar på minst 750 USD",
+    "body": "För beställningar med ett totalbelopp på 750 USD eller mer krävs en personlig underskrift vid leverans. Det är en del av våra rutiner för leverans och förebyggande av tvister."
+  },
+  "policyDetails": {
+    "unavailable": {
+      "title": "Villkoren för återbetalning och avbeställning är otillgängliga",
+      "description": "Kontakta kundtjänst om du behöver hjälp med avbeställning, retur eller återbetalning."
+    },
+    "loading": {
+      "title": "Villkoren för återbetalning och avbeställning läses in",
+      "description": "Vi hämtar de aktuella villkoren."
+    },
+    "fallbackNotice": {
+      "title": "Standardvillkor för återbetalning och avbeställning",
+      "description": "Standardversionen visas när de begärda villkoren inte är tillgängliga."
+    },
+    "contactSupport": "Kontakta kundtjänst",
+    "lastUpdated": "Senast uppdaterad {date}"
+  }
+}

@@ -25,41 +25,43 @@ const (
 // shipping configuration, internal relationships, and audit timestamps are kept
 // out of this response.
 type PublicProduct struct {
-	ProductType              string                                    `json:"product_type,omitempty"`
-	MPN                      string                                    `json:"mpn,omitempty"`
-	GTIN                     string                                    `json:"gtin,omitempty"`
-	CarbonRimSpecification   *productdomain.CarbonRimSpecification     `json:"carbon_rim_specification,omitempty"`
-	BicycleTireSpecification *productdomain.BicycleTireSpecification   `json:"bicycle_tire_specification,omitempty"`
-	WheelsetSpecification    *productdomain.WheelsetSpecification      `json:"wheelset_specification,omitempty"`
-	HubSpecification         *productdomain.HubSpecification           `json:"hub_specification,omitempty"`
-	SpokeSpecification       *productdomain.SpokesProductSpecification `json:"spoke_specification,omitempty"`
-	GenericProductSchema     *productdomain.GenericProductSchema       `json:"generic_product_schema,omitempty"`
-	ID                       uint                                      `json:"id"`
-	Name                     string                                    `json:"name"`
-	Slug                     string                                    `json:"slug"`
-	LocalizedRoutes          []PublicProductTranslationRoute           `json:"localized_routes,omitempty"`
-	Breadcrumb               *service.ProductBreadcrumbView            `json:"breadcrumb,omitempty"`
-	SKU                      string                                    `json:"sku,omitempty"`
-	Description              string                                    `json:"description"`
-	ShortDesc                string                                    `json:"short_description"`
-	Currency                 string                                    `json:"currency"`
-	PriceDecimal             string                                    `json:"price_decimal"`
-	DisplayPrice             *PublicDisplayPrice                       `json:"display_price,omitempty"`
-	DisplayPrices            []PublicDisplayPrice                      `json:"display_prices,omitempty"`
-	FulfillmentMode          string                                    `json:"fulfillment_mode,omitempty"`
-	MetaTitle                string                                    `json:"meta_title"`
-	MetaDesc                 string                                    `json:"meta_description"`
-	Brand                    *PublicProductBrand                       `json:"brand,omitempty"`
-	Category                 *PublicProductCategory                    `json:"product_category,omitempty"`
-	AfterSalesTemplate       *PublicProductInformationTemplate         `json:"after_sales_template,omitempty"`
-	PackagingTemplate        *PublicProductInformationTemplate         `json:"packaging_template,omitempty"`
-	Availability             Availability                              `json:"availability"`
-	Media                    []PublicProductMedia                      `json:"media,omitempty"`
-	SpecValues               []PublicProductSpecValue                  `json:"spec_values,omitempty"`
-	Variants                 []PublicProductVariant                    `json:"variants,omitempty"`
-	SpokeRepairKitModels     []PublicSpokeRepairKitModel               `json:"spoke_repair_kit_models,omitempty"`
-	ReviewSummary            *PublicProductReviewSummary               `json:"review_summary,omitempty"`
-	ShippingDetails          *PublicProductShippingDetails             `json:"shipping_details,omitempty"`
+	ProductType              string                                         `json:"product_type,omitempty"`
+	MPN                      string                                         `json:"mpn,omitempty"`
+	GTIN                     string                                         `json:"gtin,omitempty"`
+	CarbonRimSpecification   *productdomain.CarbonRimSpecification          `json:"carbon_rim_specification,omitempty"`
+	BicycleTireSpecification *productdomain.BicycleTireSpecification        `json:"bicycle_tire_specification,omitempty"`
+	WheelsetSpecification    *productdomain.WheelsetSpecification           `json:"wheelset_specification,omitempty"`
+	HubSpecification         *productdomain.HubSpecification                `json:"hub_specification,omitempty"`
+	SpokeSpecification       *productdomain.SpokesProductSpecification      `json:"spoke_specification,omitempty"`
+	SpokeNippleSpecification *productdomain.SpokeNippleProductSpecification `json:"spoke_nipple_specification,omitempty"`
+	CarbonSpokeSpecification *productdomain.CarbonSpokeProductSpecification `json:"carbon_spoke_specification,omitempty"`
+	GenericProductSchema     *productdomain.GenericProductSchema            `json:"generic_product_schema,omitempty"`
+	ID                       uint                                           `json:"id"`
+	Name                     string                                         `json:"name"`
+	Slug                     string                                         `json:"slug"`
+	LocalizedRoutes          []PublicProductTranslationRoute                `json:"localized_routes,omitempty"`
+	Breadcrumb               *service.ProductBreadcrumbView                 `json:"breadcrumb,omitempty"`
+	SKU                      string                                         `json:"sku,omitempty"`
+	Description              string                                         `json:"description"`
+	ShortDesc                string                                         `json:"short_description"`
+	Currency                 string                                         `json:"currency"`
+	PriceDecimal             string                                         `json:"price_decimal"`
+	DisplayPrice             *PublicDisplayPrice                            `json:"display_price,omitempty"`
+	DisplayPrices            []PublicDisplayPrice                           `json:"display_prices,omitempty"`
+	FulfillmentMode          string                                         `json:"fulfillment_mode,omitempty"`
+	MetaTitle                string                                         `json:"meta_title"`
+	MetaDesc                 string                                         `json:"meta_description"`
+	Brand                    *PublicProductBrand                            `json:"brand,omitempty"`
+	Category                 *PublicProductCategory                         `json:"product_category,omitempty"`
+	AfterSalesTemplate       *PublicProductInformationTemplate              `json:"after_sales_template,omitempty"`
+	PackagingTemplate        *PublicProductInformationTemplate              `json:"packaging_template,omitempty"`
+	Availability             Availability                                   `json:"availability"`
+	Media                    []PublicProductMedia                           `json:"media,omitempty"`
+	SpecValues               []PublicProductSpecValue                       `json:"spec_values,omitempty"`
+	Variants                 []PublicProductVariant                         `json:"variants,omitempty"`
+	SpokeRepairKitModels     []PublicSpokeRepairKitModel                    `json:"spoke_repair_kit_models,omitempty"`
+	ReviewSummary            *PublicProductReviewSummary                    `json:"review_summary,omitempty"`
+	ShippingDetails          *PublicProductShippingDetails                  `json:"shipping_details,omitempty"`
 }
 
 // PublicSpokeRepairKitModel is the small product option contract exposed to
@@ -280,6 +282,10 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 		specValues = publicHubSpecificationValues(item.HubSpecification, locale)
 	} else if item.ProductType == productdomain.ProductTypeSpoke {
 		specValues = publicSpokesProductSpecificationValues(item.SpokeSpecification, locale)
+	} else if item.ProductType == productdomain.ProductTypeCarbonSpoke {
+		specValues = publicCarbonSpokeProductSpecificationValues(item.CarbonSpokeSpecification, locale)
+	} else if item.ProductType == productdomain.ProductTypeSpokeNipple {
+		specValues = publicSpokeNippleProductSpecificationValues(item.SpokeNippleSpecification, locale)
 	} else {
 		specValues = publicCarbonRimSpecificationValues(item.CarbonRimSpecification, locale)
 	}
@@ -300,6 +306,8 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 	var wheelsetSpecification *productdomain.WheelsetSpecification
 	var hubSpecification *productdomain.HubSpecification
 	var spokeSpecification *productdomain.SpokesProductSpecification
+	var spokeNippleSpecification *productdomain.SpokeNippleProductSpecification
+	var carbonSpokeSpecification *productdomain.CarbonSpokeProductSpecification
 	var genericProductSchema *productdomain.GenericProductSchema
 	if item.ProductType == productdomain.ProductTypeWheelset {
 		wheelsetSpecification = item.WheelsetSpecification
@@ -309,6 +317,12 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 	} else if item.ProductType == productdomain.ProductTypeSpoke {
 		spokeSpecification = item.SpokeSpecification
 		mpn, gtin = spokesStructuredDataProductIdentifiers(item)
+	} else if item.ProductType == productdomain.ProductTypeCarbonSpoke {
+		carbonSpokeSpecification = item.CarbonSpokeSpecification
+		mpn, gtin = carbonSpokeStructuredDataProductIdentifiers(item)
+	} else if item.ProductType == productdomain.ProductTypeSpokeNipple {
+		spokeNippleSpecification = item.SpokeNippleSpecification
+		mpn, gtin = spokeNippleStructuredDataProductIdentifiers(item)
 	} else if item.ProductType == "" {
 		genericProductSchema = item.GenericProductSchema
 	}
@@ -322,6 +336,8 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 		WheelsetSpecification:    wheelsetSpecification,
 		HubSpecification:         hubSpecification,
 		SpokeSpecification:       spokeSpecification,
+		SpokeNippleSpecification: spokeNippleSpecification,
+		CarbonSpokeSpecification: carbonSpokeSpecification,
 		GenericProductSchema:     genericProductSchema,
 		ID:                       item.ID,
 		Name:                     item.Name,
@@ -369,6 +385,17 @@ func spokesStructuredDataProductIdentifiers(item productdomain.Product) (string,
 		gtin = ""
 	}
 	return strings.TrimSpace(item.SpokeSpecification.ManufacturerPartNumber), gtin
+}
+
+func spokeNippleStructuredDataProductIdentifiers(item productdomain.Product) (string, string) {
+	if item.ProductType != productdomain.ProductTypeSpokeNipple || item.SpokeNippleSpecification == nil {
+		return "", ""
+	}
+	gtin := strings.TrimSpace(item.StandardProductIdentifier)
+	if !productdomain.IsValidGS1GlobalTradeItemNumber(gtin) {
+		gtin = ""
+	}
+	return strings.TrimSpace(item.SpokeNippleSpecification.ManufacturerPartNumber), gtin
 }
 
 func wheelsetStructuredDataProductIdentifiers(item productdomain.Product) (string, string) {

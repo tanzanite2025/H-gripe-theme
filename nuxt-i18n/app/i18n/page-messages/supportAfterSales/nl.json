@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Garantie- en aftersalesbeleid",
+  "eyebrow": "Klantenservice",
+  "title": "Garantie- en aftersalesbeleid",
+  "intro": "Hier lees je hoe wij omgaan met retouren, annuleringen, bezorgproblemen, garantieclaims en onopzettelijke schade. Lees dit beleid voordat je bestelt en bewaar je bestelnummer voor eventuele hulpvragen.",
+  "updated": "Van kracht sinds 4 september 2026. Dit beleid beperkt je dwingende consumentenrechten onder toepasselijk recht niet.",
+  "summaryLabel": "Beleid in het kort",
+  "summary": {
+    "returns": {
+      "title": "Retouren",
+      "description": "In aanmerking komende voorraadartikelen kunnen ongebruikt binnen 30 dagen na levering worden geretourneerd."
+    },
+    "warranty": {
+      "title": "Garantie",
+      "description": "Op in aanmerking komende wielen en velgen geldt vanaf aankoop een standaardgarantie van 5 jaar."
+    },
+    "crashReplacement": {
+      "title": "Vervanging na een ongeval",
+      "description": "Bij onopzettelijke schade kom je mogelijk binnen 3 jaar in aanmerking voor vervanging met 10% korting."
+    },
+    "delivery": {
+      "title": "Bezorgproblemen",
+      "description": "Bewaar bij transportschade de verpakking en neem binnen 7 dagen contact op."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Retouren, terugbetalingen en annuleringen",
+      "stockedTitle": "Voorraadartikelen",
+      "stocked": {
+        "0": "Vraag binnen 30 dagen na levering een retour aan.",
+        "1": "Artikelen moeten ongebruikt en onbeschadigd zijn en met hun oorspronkelijke verpakking en accessoires worden geretourneerd.",
+        "2": "De klant betaalt de retourzending, behalve bij een defect of verkeerd geleverd artikel.",
+        "3": "De oorspronkelijke verzendkosten, invoerrechten en belastingen worden alleen vergoed als toepasselijk recht dit vereist."
+      },
+      "customTitle": "Op bestelling gemaakte of op maat samengestelde artikelen",
+      "custom": {
+        "0": "Vraag annulering aan voordat de productie of het snijden van materiaal begint.",
+        "1": "Na het begin van de productie of het snijden van materiaal is directe annulering mogelijk niet meer beschikbaar.",
+        "2": "Bij goedgekeurde annulering na de start van de productie kunnen maatwerkkosten van 15% tot 20% worden ingehouden voor reeds ingezet materiaal en arbeid."
+      },
+      "refundIntro": "Bij een goedgekeurde retour storten we het bedrag binnen 5 tot 10 werkdagen na ontvangst en inspectie terug via de oorspronkelijke betaalmethode. Bekijk ons ",
+      "refundLink": "terugbetalings- en annuleringsbeleid",
+      "refundSuffix": " voor de actuele annuleringstermijnen en retourprocedure."
+    },
+    "warranty": {
+      "title": "2. Garantiedekking",
+      "bullets": {
+        "0": "Deze garantie geldt voor wielen en velgen die volgens de productinformatie in aanmerking komen.",
+        "1": "De standaardgarantie duurt 5 jaar vanaf de oorspronkelijke aankoopdatum.",
+        "2": "Als het product deze optie biedt, kun je voor 100 USD per velg overstappen op levenslange garantie.",
+        "3": "De garantie dekt fabricagefouten in materiaal en afwerking.",
+        "4": "Bij een goedgekeurde vervanging begint de oorspronkelijke garantieperiode niet opnieuw.",
+        "5": "De garantie geldt voor de oorspronkelijke koper en vereist een geldig aankoopbewijs.",
+        "6": "Als een model uit productie is genomen, kunnen we het nieuwste gelijkwaardige model leveren zonder extra productkosten."
+      },
+      "shipping": "Binnen 30 dagen na ontvangst vergoeden we redelijke verzendkosten bij een goedgekeurde claim wegens een fabricagefout. Na die termijn betaalt de klant doorgaans de verzendkosten, tenzij toepasselijk recht of de goedgekeurde oplossing anders bepaalt."
+    },
+    "exclusions": {
+      "title": "3. Uitsluitingen van de standaardgarantie",
+      "bullets": {
+        "0": "Onjuiste montage, installatie, onderhoud of gebruik door een niet-erkende monteur.",
+        "1": "Incompatibele onderdelen, accessoires of banden, of ongeoorloofde aanpassingen.",
+        "2": "Valpartijen, botsingen, verkeerd gebruik, schade door hitte of gebruik buiten de gepubliceerde richtlijnen.",
+        "3": "Problemen met spaken, spaaknippels of wielbouw als ons team het wiel niet heeft opgebouwd.",
+        "4": "Normale slijtage, waaronder slijtage aan lagers, stickers en andere slijtagegevoelige afwerkingen."
+      }
+    },
+    "accidental": {
+      "title": "4. Onopzettelijke schade en vervanging na een ongeval",
+      "bullets": {
+        "0": "Onopzettelijke schade door bijvoorbeeld een ongeval, sprong, val, botsing of steeninslag wordt apart van fabricagefouten behandeld.",
+        "1": "In aanmerking komende oorspronkelijke kopers kunnen binnen 3 jaar na aankoop vervanging na een ongeval aanvragen.",
+        "2": "Bij een goedgekeurde aanvraag wordt het vervangende product met 10% korting aangeboden.",
+        "3": "Verzendkosten, invoerrechten, belastingen en bijkomende kosten zijn doorgaans voor rekening van de klant."
+      }
+    },
+    "delivery": {
+      "title": "5. Beschadigde, onvolledige of verloren zendingen",
+      "bullets": {
+        "0": "Controleer het pakket voordat je voor ontvangst tekent. Fotografeer zichtbare schade en vermeld die zo mogelijk op het ontvangstbewijs.",
+        "1": "Bewaar de verzenddoos, etiketten, vrachtbrief en al het verpakkingsmateriaal.",
+        "2": "Neem bij verborgen transportschade binnen 7 dagen na ontvangst contact op.",
+        "3": "Neem bij een verloren zending zo snel mogelijk contact op, zodat we de claim bij de vervoerder of verzekeraar kunnen regelen."
+      }
+    },
+    "claims": {
+      "title": "6. Een claim indienen",
+      "prepare": "Houd je bestelnummer, aankoopbewijs, een duidelijke beschrijving en foto’s of een video van het probleem bij de hand.",
+      "warrantyPrefix": "Gebruik het ",
+      "warrantyLink": "garantie- en claimcentrum",
+      "warrantySuffix": " voor een garantieaanvraag of vervanging na een ongeval.",
+      "authorization": "Stuur geen product retour zonder retourinstructies of toestemming van onze klantenservice.",
+      "review": "We beoordelen het bewijsmateriaal en bevestigen de volgende stap. Dat kan een probleemanalyse, inspectie, vervanging, reparatie of goedgekeurde terugbetaling zijn.",
+      "contactPrefix": "Ga bij algemene vragen over retouren, annuleringen of leveringen naar onze ",
+      "contactLink": "contactpagina",
+      "contactEmailJoiner": " of e-mail naar ",
+      "contactSuffix": "."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Open het garantie- en claimcentrum",
+    "refundLink": "Lees het terugbetalings- en annuleringsbeleid"
+  }
+}

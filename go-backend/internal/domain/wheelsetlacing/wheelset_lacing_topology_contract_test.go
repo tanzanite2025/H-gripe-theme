@@ -66,7 +66,7 @@ func TestDefaultCatalogExposesExactSupportedCrossCombinations(t *testing.T) {
 	}
 }
 
-func TestStraightPullTopologyVariantsShareEachFlangeHoleBetweenTwoSpokesAndPreserveJbendMaps(t *testing.T) {
+func TestStraightPullTopologyVariantsPreserveRadialZeroCrossAndPairedCrossedMappings(t *testing.T) {
 	catalog := NewDefaultCatalog()
 	for _, straightPullTopology := range catalog.List() {
 		if straightPullTopology.SpokeHeadStyle != SpokeHeadStyleStraightPull || straightPullTopology.Distribution == DistributionG32To1 {
@@ -83,9 +83,14 @@ func TestStraightPullTopologyVariantsShareEachFlangeHoleBetweenTwoSpokesAndPrese
 		if !reflect.DeepEqual(straightPullTopology.RimHoles, jBendTopology.RimHoles) {
 			t.Fatalf("straight-pull topology %q changed the rim hole assignments", straightPullTopology.ID)
 		}
-		if len(straightPullTopology.HubHolesA)*2 != len(jBendTopology.HubHolesA) ||
+		if straightPullTopology.Cross == 0 {
+			if len(straightPullTopology.HubHolesA) != len(jBendTopology.HubHolesA) ||
+				len(straightPullTopology.HubHolesB) != len(jBendTopology.HubHolesB) {
+				t.Fatalf("radial straight-pull topology %q changed the one-spoke-per-hole flange counts", straightPullTopology.ID)
+			}
+		} else if len(straightPullTopology.HubHolesA)*2 != len(jBendTopology.HubHolesA) ||
 			len(straightPullTopology.HubHolesB)*2 != len(jBendTopology.HubHolesB) {
-			t.Fatalf("straight-pull topology %q flange holes are not paired: A=%d/%d B=%d/%d", straightPullTopology.ID,
+			t.Fatalf("crossed straight-pull topology %q flange holes are not paired: A=%d/%d B=%d/%d", straightPullTopology.ID,
 				len(straightPullTopology.HubHolesA), len(jBendTopology.HubHolesA),
 				len(straightPullTopology.HubHolesB), len(jBendTopology.HubHolesB))
 		}
@@ -96,14 +101,36 @@ func TestStraightPullTopologyVariantsShareEachFlangeHoleBetweenTwoSpokesAndPrese
 		for index, straightPullSpoke := range straightPullTopology.Spokes {
 			jBendSpoke := jBendTopology.Spokes[index]
 			if straightPullSpoke.ID != jBendSpoke.ID || straightPullSpoke.Side != jBendSpoke.Side ||
-				straightPullSpoke.Type != jBendSpoke.Type || straightPullSpoke.RimHoleID != jBendSpoke.RimHoleID {
+				straightPullSpoke.RimHoleID != jBendSpoke.RimHoleID {
 				t.Fatalf("straight-pull topology %q changed spoke-to-rim mapping at spoke %d", straightPullTopology.ID, straightPullSpoke.ID)
+			}
+			if straightPullTopology.Cross == 0 {
+				if straightPullSpoke.HubHoleID != jBendSpoke.HubHoleID {
+					t.Fatalf("radial straight-pull topology %q changed hub assignment at spoke %d", straightPullTopology.ID, straightPullSpoke.ID)
+				}
+				if straightPullSpoke.Side == SideA {
+					wantType := SpokeTypeTrailing
+					if straightPullSpoke.HubHoleID%2 == 0 {
+						wantType = SpokeTypeLeading
+					}
+					if straightPullSpoke.Type != wantType {
+						t.Fatalf("radial straight-pull spoke %d has type %q, want alternating drive-side type %q", straightPullSpoke.ID, straightPullSpoke.Type, wantType)
+					}
+				} else if straightPullSpoke.Type != jBendSpoke.Type {
+					t.Fatalf("radial straight-pull spoke %d changed non-drive type %q", straightPullSpoke.ID, straightPullSpoke.Type)
+				}
+			} else if straightPullSpoke.Type != jBendSpoke.Type {
+				t.Fatalf("crossed straight-pull topology %q changed spoke type at spoke %d", straightPullTopology.ID, straightPullSpoke.ID)
 			}
 			spokeUsageByHubHole[hubKey(straightPullSpoke.Side, straightPullSpoke.HubHoleID)]++
 		}
 		for key, usageCount := range spokeUsageByHubHole {
-			if usageCount != 2 {
-				t.Fatalf("straight-pull topology %q hub hole %s serves %d spokes, want 2", straightPullTopology.ID, key, usageCount)
+			wantUsageCount := 2
+			if straightPullTopology.Cross == 0 {
+				wantUsageCount = 1
+			}
+			if usageCount != wantUsageCount {
+				t.Fatalf("straight-pull topology %q hub hole %s serves %d spokes, want %d", straightPullTopology.ID, key, usageCount, wantUsageCount)
 			}
 		}
 	}
@@ -128,10 +155,11 @@ func TestG3AndUniformTwoToOneHaveIndependentMappings(t *testing.T) {
 		}
 	}
 	for group := 0; group < WheelsetLacingTwentyOneHoleG3GroupCount; group++ {
-		nextGroup := (group + 1) % WheelsetLacingTwentyOneHoleG3GroupCount
+		trailingRimGroup := (group + 2) % WheelsetLacingTwentyOneHoleG3GroupCount
+		leadingRimGroup := (group + WheelsetLacingTwentyOneHoleG3GroupCount - 1) % WheelsetLacingTwentyOneHoleG3GroupCount
 		wantDriveSpokes := []SpokeMapping{
-			{ID: WheelsetLacingTwentyOneHoleG3GroupCount + group*2, Side: SideA, Type: SpokeTypeTrailing, HubHoleID: group, RimHoleID: group*3 + 2},
-			{ID: WheelsetLacingTwentyOneHoleG3GroupCount + group*2 + 1, Side: SideA, Type: SpokeTypeLeading, HubHoleID: group, RimHoleID: nextGroup * 3},
+			{ID: WheelsetLacingTwentyOneHoleG3GroupCount + group*2, Side: SideA, Type: SpokeTypeTrailing, HubHoleID: group, RimHoleID: trailingRimGroup * 3},
+			{ID: WheelsetLacingTwentyOneHoleG3GroupCount + group*2 + 1, Side: SideA, Type: SpokeTypeLeading, HubHoleID: group, RimHoleID: leadingRimGroup*3 + 2},
 		}
 		for _, want := range wantDriveSpokes {
 			spoke := g3.Spokes[want.ID]

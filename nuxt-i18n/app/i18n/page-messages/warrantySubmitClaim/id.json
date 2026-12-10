@@ -1,0 +1,73 @@
+{
+  "title": "Ajukan Klaim Garansi",
+  "fields": {
+    "orderNumber": {
+      "label": "Nomor pesanan",
+      "placeholder": "Contoh: TANZ-12345"
+    },
+    "email": {
+      "label": "Alamat email",
+      "placeholder": "Alamat email Anda"
+    },
+    "tirePressure": {
+      "label": "Tekanan ban (PSI)",
+      "placeholder": "Contoh: 80"
+    },
+    "tubeless": {
+      "label": "Pengaturan tubeless?",
+      "yes": "Ya",
+      "no": "Tidak"
+    },
+    "issueDescription": {
+      "label": "Deskripsi masalah",
+      "placeholder": "Jelaskan masalah secara terperinci…"
+    }
+  },
+  "uploads": {
+    "images": {
+      "label": "Unggah gambar",
+      "chooseFiles": "Pilih file",
+      "selected": "{count} file dipilih",
+      "none": "Tidak ada file yang dipilih"
+    },
+    "video": {
+      "label": "Unggah video (opsional)",
+      "chooseFile": "Pilih file",
+      "none": "Tidak ada file yang dipilih",
+      "hint": "Opsional. MP4, MOV, atau WebM, maksimal 50 MB. Untuk video yang lebih besar, cantumkan tautannya dalam deskripsi."
+    }
+  },
+  "actions": {
+    "verifying": "Memverifikasi…",
+    "verifyOrder": "Verifikasi pesanan",
+    "processing": "Memproses…",
+    "submitClaim": "Kirim klaim"
+  },
+  "verified": "Pesanan berhasil diverifikasi. Lengkapi detail di bawah ini.",
+  "messages": {
+    "emailVerified": "Email berhasil diverifikasi. Lengkapi dan kirim klaim garansi Anda.",
+    "verificationLinkSent": "Periksa email dan buka tautan verifikasi sebelum melengkapi klaim.",
+    "submitted": "Klaim berhasil dikirim. Kami akan segera menghubungi Anda.",
+    "verificationExpired": "Tautan verifikasi tidak valid atau sudah kedaluwarsa.",
+    "orderVerificationFailed": "Verifikasi pesanan gagal. Periksa informasi Anda.",
+    "genericError": "Terjadi kesalahan. Silakan coba lagi."
+  },
+  "claimStatus": {
+    "title": "Klaim garansi Anda",
+    "claimId": "Nomor klaim {id}",
+    "status": "Status",
+    "resolution": "Keputusan teknis",
+    "noResolution": "Belum ada keputusan teknis yang dicatat.",
+    "refresh": "Segarkan",
+    "refreshing": "Menyegarkan…",
+    "loadFailed": "Status klaim tidak dapat dimuat. Silakan coba lagi."
+  },
+  "errors": {
+    "imagesFallback": "Anda dapat mengunggah hingga {count} gambar.",
+    "videoUnsupported": "Format {file} tidak didukung. Gunakan MP4, MOV, atau WebM.",
+    "videoTooLarge": "{file} melebihi batas ukuran video {size}.",
+    "emailVerificationFailed": "Verifikasi email garansi gagal",
+    "orderVerificationFailedRequest": "Verifikasi pesanan gagal",
+    "submissionFailed": "Pengiriman gagal"
+  }
+}

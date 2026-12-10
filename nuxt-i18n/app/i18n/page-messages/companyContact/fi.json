@@ -1,0 +1,66 @@
+{
+  "title": "Ota yhteyttä",
+  "hero": {
+    "title": "Maailmanlaajuinen",
+    "joiner": " ",
+    "highlight": "yhteys",
+    "description": "Palvelemme kumppaneita ympäri maailmaa tehokkaasti ja tarkasti Xiamenin tuotantokeskuksestamme Hongkongin kansainväliseen pääkonttoriimme."
+  },
+  "serviceEntry": {
+    "eyebrow": "Ota yhteyttä",
+    "title": "Aloita keskustelu tiimimme kanssa.",
+    "description": "Tuoteneuvontaa, jälleenmyyjätietoja, OEM/ODM-projekteja tai tilaustukea varten voit lähettää meille sähköpostia tai jatkaa palveluchatissa. Chat-viestit käsitellään nykyisessä tukipalvelumme postilaatikossa.",
+    "actions": {
+      "email": {
+        "label": "Sähköposti",
+        "unavailable": "Sähköpostituki"
+      },
+      "chat": {
+        "label": "Verkkoneuvonta",
+        "value": "Avaa palveluchat"
+      }
+    },
+    "panel": {
+      "status": "Tukikanava käytettävissä",
+      "title": "Keskustele tukitiimimme kanssa",
+      "description": "Palveluchatissa voit keskustella suoraan tiimimme kanssa ilman erillisen yhteydenottolomakkeen täyttämistä.",
+      "button": "Avaa palveluchat"
+    }
+  },
+  "locations": {
+    "hongKong": {
+      "title": "Kansainvälinen pääkonttori",
+      "region": "Hongkong",
+      "description": "Kansainvälisen kaupan, logistiikan ja maailmanlaajuisen asiakastuen strateginen keskus."
+    },
+    "xiamen": {
+      "title": "Tuotanto- ja tutkimuskeskus",
+      "region": "Xiamen, Kiina",
+      "description": "Huipputason laitos hiilikuitukerrosten valmistukseen, tarkkuusmuovaukseen ja perusteellisiin testeihin."
+    }
+  },
+  "bank": {
+    "title": "Pankkisiirtotiedot (B2B/tukkukauppa)",
+    "description": "Tukkukauppakumppaneille ja OEM/ODM-asiakkaille.",
+    "secureInfo": "Suojatut tiedot",
+    "beneficiaryName": "Maksunsaajan nimi",
+    "bankName": "Pankin nimi",
+    "accountDetails": "Tilin ja SWIFTin tiedot",
+    "accountDetailsIntro": "Turvallisuussyistä täydelliset pankkisiirtotiedot (tilinumero ja SWIFT) toimitetaan vain virallisessa ",
+    "proformaInvoice": "proformalaskussasi",
+    "accountDetailsEnding": ".",
+    "securityNoticeTitle": "TURVALLISUUSHUOMAUTUS",
+    "securityNoticeBefore": "Emme ",
+    "securityNoticeNever": "KOSKAAN",
+    "securityNoticeAfter": " muuta pankkitiliämme sähköposti-ilmoituksella. Jos saat sähköpostin, jossa väitetään pankkitietojemme muuttuneen, ota meihin heti yhteyttä puhelimitse tai WhatsAppissa ja varmista asia ennen maksamista."
+  },
+  "locationMap": {
+    "title": "Sijaintimme",
+    "getDirections": "Reittiohjeet",
+    "openGoogle": "Avaa Google Mapsissa",
+    "openApple": "Avaa Applen Kartat -palvelussa",
+    "loadMap": "Lataa interaktiivinen kartta",
+    "previewAlt": "Karttanäkymän esikatselu",
+    "iframeTitle": "Google-kartta"
+  }
+}

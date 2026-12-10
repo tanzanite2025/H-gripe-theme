@@ -256,21 +256,9 @@ func buildWheelsetLacingTwentyOneHoleG3AngularPoints(
 	}
 	hubHolesA := make([]WheelsetLacingAngularPoint, 0, len(topology.HubHolesA))
 	hubHolesB := make([]WheelsetLacingAngularPoint, 0, len(topology.HubHolesB))
-	rimByID := make(map[int]WheelsetLacingAngularPoint, len(rimHoles))
-	for _, point := range rimHoles {
-		rimByID[point.ID] = point
-	}
 	for group := 0; group < WheelsetLacingTwentyOneHoleG3GroupCount; group++ {
-		// One straight-pull A-flange hole spans the boundary between this group
-		// and the next group. Its display angle is the midpoint of the current
-		// group's right A hole and the next group's left A hole, so the seven
-		// physical A anchors remain seven points. With the radius-derived
-		// closing gap, each A-B-A rim group then has three parallel spoke lines.
-		aAngle, err := calculateWheelsetLacingStraightPullHubHoleAngle(topology, SideA, group, rimByID)
-		if err != nil {
-			return wheelsetLacingAngularPointSet{}, WheelsetLacingG3GroupSpacing{}, err
-		}
 		centerAngle := (float64(group) * 2 * math.Pi / float64(WheelsetLacingTwentyOneHoleG3GroupCount)) - math.Pi/2
+		aAngle := centerAngle + math.Pi/float64(WheelsetLacingTwentyOneHoleG3GroupCount)
 		hubHolesA = append(hubHolesA, WheelsetLacingAngularPoint{ID: group, Side: SideA, AngleRadians: aAngle})
 		hubHolesB = append(hubHolesB, WheelsetLacingAngularPoint{ID: group, Side: SideB, AngleRadians: centerAngle})
 	}
@@ -304,8 +292,17 @@ func buildWheelsetLacingUniformTwoToOneAngularPoints(
 		rimByID[hole.ID] = point
 	}
 	hubHolesA := make([]WheelsetLacingAngularPoint, 0, len(topology.HubHolesA))
+	driveSidePhaseOffset := 0.0
+	if topology.SpokeHeadStyle == SpokeHeadStyleJBend && (topology.DisplayLayout == DisplayGeometryLayoutUniform18H2To1 ||
+		topology.DisplayLayout == DisplayGeometryLayoutUniform2To1) {
+		// Uniform 2:1 J-bend layouts need a half-pitch drive-flange phase offset.
+		// This balances the alternating rim-hole gaps so leading and trailing
+		// drive-side spokes have equal planar lengths without aligning the two
+		// flange hole patterns.
+		driveSidePhaseOffset = math.Pi / float64(driveSideHoleCount)
+	}
 	for index, hole := range topology.HubHolesA {
-		angle := (float64(index) * 2 * math.Pi / float64(driveSideHoleCount)) - math.Pi/2
+		angle := (float64(index) * 2 * math.Pi / float64(driveSideHoleCount)) - math.Pi/2 + driveSidePhaseOffset
 		if topology.SpokeHeadStyle == SpokeHeadStyleStraightPull {
 			var err error
 			angle, err = calculateWheelsetLacingStraightPullHubHoleAngle(topology, SideA, hole.ID, rimByID)
@@ -364,6 +361,9 @@ func calculateWheelsetLacingStraightPullHubHoleAngle(
 		connectedRimAngles[spokeCount] = rim.AngleRadians
 		spokeCount++
 	}
+	if spokeCount == 1 && topology.Distribution == DistributionSymmetric1To1 && topology.Cross == 0 {
+		return connectedRimAngles[0], nil
+	}
 	if spokeCount != len(connectedRimAngles) {
 		return 0, fmt.Errorf("%w: straight-pull flange hole %s:%d must connect two spokes", ErrInvalidTopology, side, hubHoleID)
 	}
@@ -391,11 +391,10 @@ func resolveWheelsetLacingG3RimHoleSpacingValues(
 }
 
 // calculateWheelsetLacingTwentyOneHoleG3ParallelSpacing derives the symmetric
-// A-to-B and B-to-A gaps for the cross-group G3 mapping. The chord
-// between the two outer A rim holes in a group equals the chord between
-// adjacent seven-hole A-flange anchors. The remaining A-to-next-group-A gap
-// is the value that makes the two spokes from one shared anchor and the
-// group's non-drive spoke parallel.
+// A-to-B and B-to-A gaps for the cross-group G3 mapping. The chord between the
+// two outer A rim holes in each group equals the chord between adjacent
+// seven-hole A-flange anchors. The remaining gap closes each three-hole group
+// within one seven-group pitch.
 func calculateWheelsetLacingTwentyOneHoleG3ParallelSpacing(
 	rimHoleCircleRadiusMM, sideAFlangeHoleCircleRadiusMM float64,
 ) (float64, float64, float64, error) {

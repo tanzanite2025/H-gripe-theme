@@ -10,42 +10,54 @@
       :aria-label="triggerAriaLabel || dialogTitle"
       :title="triggerAriaLabel || dialogTitle"
       :aria-expanded="isQuickBuyLocalizedHelpDialogOpen"
+      :class="{ 'quickbuy-localized-help-question-trigger--with-label': hasLocalizedTriggerLabel }"
       @click.stop="toggleQuickBuyLocalizedHelpDialog"
     >
-      <span aria-hidden="true">?</span>
+      <span v-if="hasLocalizedTriggerLabel" class="quickbuy-localized-help-question-trigger__label">
+        {{ normalizedLocalizedTriggerLabel }}
+      </span>
+      <span class="quickbuy-localized-help-question-trigger__icon" aria-hidden="true">?</span>
     </button>
 
     <Teleport to="body">
       <Transition name="quickbuy-localized-help-dialog-fade">
-        <section
-          v-if="isQuickBuyLocalizedHelpDialogOpen"
-          ref="quickBuyLocalizedHelpDialogRef"
-          class="quickbuy-localized-help-dialog"
-          :style="quickBuyLocalizedHelpDialogStyle"
-          role="dialog"
-          :aria-modal="false"
-          :aria-label="dialogTitle"
-          @click.stop
-        >
-          <header class="quickbuy-localized-help-dialog__header">
-            <h3 class="quickbuy-localized-help-dialog__title">
-              {{ dialogTitle }}
-            </h3>
-            <button
-              class="quickbuy-localized-help-dialog__close tz-global-close-btn"
-              type="button"
-              :aria-label="closeLabel"
-              :title="closeLabel"
-              @click="closeQuickBuyLocalizedHelpDialog"
-            >
-              <Icon name="lucide:x" class="h-4 w-4" aria-hidden="true" />
-            </button>
-          </header>
+        <div v-if="isQuickBuyLocalizedHelpDialogOpen">
+          <button
+            v-if="props.showMobileBackdrop"
+            class="quickbuy-localized-help-dialog-backdrop"
+            type="button"
+            :aria-label="closeLabel"
+            @click="closeQuickBuyLocalizedHelpDialog"
+          />
+          <section
+            ref="quickBuyLocalizedHelpDialogRef"
+            class="quickbuy-localized-help-dialog"
+            :style="quickBuyLocalizedHelpDialogStyle"
+            role="dialog"
+            :aria-modal="props.showMobileBackdrop && isQuickBuyLocalizedHelpMobileViewport"
+            :aria-label="dialogTitle"
+            @click.stop
+          >
+            <header class="quickbuy-localized-help-dialog__header">
+              <h3 class="quickbuy-localized-help-dialog__title">
+                {{ dialogTitle }}
+              </h3>
+              <button
+                class="quickbuy-localized-help-dialog__close tz-global-close-btn"
+                type="button"
+                :aria-label="closeLabel"
+                :title="closeLabel"
+                @click="closeQuickBuyLocalizedHelpDialog"
+              >
+                <Icon name="lucide:x" class="h-4 w-4" aria-hidden="true" />
+              </button>
+            </header>
 
-          <div class="quickbuy-localized-help-dialog__content">
-            {{ normalizedLocalizedHelpContent }}
-          </div>
-        </section>
+            <div class="quickbuy-localized-help-dialog__content">
+              {{ normalizedLocalizedHelpContent }}
+            </div>
+          </section>
+        </div>
       </Transition>
     </Teleport>
   </span>
@@ -59,22 +71,29 @@ const props = withDefaults(defineProps<{
   title: string
   content: string
   triggerAriaLabel?: string
+  triggerLabel?: string
   closeLabel?: string
+  showMobileBackdrop?: boolean
 }>(), {
   triggerAriaLabel: '',
+  triggerLabel: '',
   closeLabel: 'Close',
+  showMobileBackdrop: false,
 })
 
 const isQuickBuyLocalizedHelpDialogOpen = ref(false)
 const quickBuyLocalizedHelpDialogRoot = ref<HTMLElement | null>(null)
 const quickBuyLocalizedHelpDialogRef = ref<HTMLElement | null>(null)
 const quickBuyLocalizedHelpDialogStyle = ref<Record<string, string>>({})
+const isQuickBuyLocalizedHelpMobileViewport = ref(false)
 const dialogStack = useDialogStack()
 const dialogStackId = createDialogStackId('quickbuy-localized-help-dialog')
 let unregisterDialogStack: (() => void) | null = null
 
 const normalizedLocalizedHelpContent = computed(() => String(props.content || '').trim())
 const hasLocalizedHelpContent = computed(() => normalizedLocalizedHelpContent.value.length > 0)
+const normalizedLocalizedTriggerLabel = computed(() => String(props.triggerLabel || '').trim())
+const hasLocalizedTriggerLabel = computed(() => normalizedLocalizedTriggerLabel.value.length > 0)
 const dialogTitle = computed(() => props.title || props.triggerAriaLabel || 'Help')
 
 const toggleQuickBuyLocalizedHelpDialog = () => {
@@ -94,13 +113,15 @@ const updateQuickBuyLocalizedHelpDialogPosition = async () => {
   const root = quickBuyLocalizedHelpDialogRoot.value
   if (!dialog || !root) return
 
+  const isMobile = window.matchMedia('(max-width: 767px)').matches
+  isQuickBuyLocalizedHelpMobileViewport.value = isMobile
+
   const rootRect = root.getBoundingClientRect()
   const boundary = root.closest<HTMLElement>('[role="dialog"]')
   const boundaryRect = boundary?.getBoundingClientRect()
-  const viewportInset = window.matchMedia('(max-width: 767px)').matches ? 8 : 2
+  const viewportInset = isMobile ? 8 : 2
   const boundaryInset = 8
   const gap = 8
-  const isMobile = window.matchMedia('(max-width: 767px)').matches
   const dialogRect = dialog.getBoundingClientRect()
   const preferredTop = rootRect.bottom + gap
   const boundaryTop = Math.max(viewportInset, boundaryRect?.top ?? viewportInset)
@@ -152,10 +173,9 @@ const closeQuickBuyLocalizedHelpDialogWhenClickingOutside = (event: PointerEvent
 
 const syncDialogStack = (isOpen: boolean) => {
   if (isOpen && !unregisterDialogStack) {
-    unregisterDialogStack = dialogStack.register(dialogStackId, () => {
-      closeQuickBuyLocalizedHelpDialog()
-    }, {
+    unregisterDialogStack = dialogStack.register(dialogStackId, closeQuickBuyLocalizedHelpDialog, {
       priority: 10045,
+      closeOnBrowserBack: closeQuickBuyLocalizedHelpDialog,
     })
     return
   }
@@ -228,6 +248,37 @@ onBeforeUnmount(() => {
     var(--quickbuy-control-surface-raised, var(--tz-surface-subtle));
 }
 
+.quickbuy-localized-help-question-trigger--with-label {
+  display: inline-flex;
+  width: auto;
+  height: auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 999px;
+  animation: none;
+}
+
+.quickbuy-localized-help-question-trigger__label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.quickbuy-localized-help-question-trigger__icon {
+  display: inline-grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.08);
+  font-size: 0.8125rem;
+  line-height: 1;
+}
+
 .quickbuy-localized-help-dialog {
   position: fixed;
   top: calc(100% + 0.5rem);
@@ -247,6 +298,10 @@ onBeforeUnmount(() => {
   box-shadow:
     0 22px 60px rgba(20, 32, 43, 0.16),
     inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.quickbuy-localized-help-dialog-backdrop {
+  display: none;
 }
 
 .quickbuy-localized-help-dialog__header {
@@ -318,6 +373,11 @@ onBeforeUnmount(() => {
     height: 1.875rem;
   }
 
+  .quickbuy-localized-help-question-trigger--with-label {
+    width: auto;
+    height: auto;
+  }
+
   .quickbuy-localized-help-dialog {
     position: fixed;
     top: 0;
@@ -327,6 +387,18 @@ onBeforeUnmount(() => {
     max-width: none;
     max-height: min(60vh, 30rem);
     border-radius: 0.75rem;
+  }
+
+  .quickbuy-localized-help-dialog-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 10059;
+    display: block;
+    border: 0;
+    background: rgba(15, 23, 42, 0.48);
+    backdrop-filter: blur(2px);
+    touch-action: none;
+    overscroll-behavior: contain;
   }
 }
 </style>

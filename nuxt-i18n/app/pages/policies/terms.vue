@@ -61,12 +61,10 @@
         <h2 class="text-lg font-semibold tz-text-primary mb-3">
           {{ t('terms.sections.returns.title') }}
         </h2>
-        <p class="text-sm leading-relaxed">
-          {{ t('terms.sections.returns.prefix') }}
-          <NuxtLink :to="localePath('/policies/refund-cancellation')" class="tz-text-accent underline">
-            {{ t('terms.sections.returns.link') }}
-          </NuxtLink>
-          {{ t('terms.sections.returns.suffix') }}
+        <p class="text-sm leading-relaxed">{{ t('terms.sections.returns.prefix') }}<NuxtLink
+          :to="localePath('/policies/refund-cancellation')"
+          class="tz-text-accent underline"
+        >{{ t('terms.sections.returns.link') }}</NuxtLink>{{ t('terms.sections.returns.suffix') }}
         </p>
       </section>
 
@@ -74,12 +72,10 @@
         <h2 class="text-lg font-semibold tz-text-primary mb-3">
           {{ t('terms.sections.warranty.title') }}
         </h2>
-        <p class="text-sm leading-relaxed">
-          {{ t('terms.sections.warranty.prefix') }}
-          <NuxtLink :to="localePath('/support/after-sales')" class="tz-text-accent underline">
-            {{ t('terms.sections.warranty.link') }}
-          </NuxtLink>
-          {{ t('terms.sections.warranty.suffix') }}
+        <p class="text-sm leading-relaxed">{{ t('terms.sections.warranty.prefix') }}<NuxtLink
+          :to="localePath('/support/after-sales')"
+          class="tz-text-accent underline"
+        >{{ t('terms.sections.warranty.link') }}</NuxtLink>{{ t('terms.sections.warranty.suffix') }}
         </p>
       </section>
 
@@ -123,12 +119,10 @@
         <h2 class="text-lg font-semibold tz-text-primary mb-3">
           {{ t('terms.sections.contact.title') }}
         </h2>
-        <p class="text-sm leading-relaxed">
-          {{ t('terms.sections.contact.prefix') }}
-          <NuxtLink :to="localePath('/company/contact')" class="tz-text-accent underline">
-            {{ t('terms.sections.contact.link') }}
-          </NuxtLink>
-          {{ t('terms.sections.contact.suffix') }}
+        <p class="text-sm leading-relaxed">{{ t('terms.sections.contact.prefix') }}<NuxtLink
+          :to="localePath('/company/contact')"
+          class="tz-text-accent underline"
+        >{{ t('terms.sections.contact.link') }}</NuxtLink>{{ t('terms.sections.contact.suffix') }}
         </p>
       </section>
 

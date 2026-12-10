@@ -1,0 +1,63 @@
+{
+  "title": "Politique de garantie détaillée",
+  "sections": {
+    "applicableProducts": {
+      "title": "Produits concernés",
+      "items": {
+        "0": "Cette politique s’applique à toutes les roues et jantes éligibles.",
+        "1": "Utilisez le filtre de produits sur notre site pour identifier la série à laquelle appartient votre paire de roues."
+      }
+    },
+    "coverageOptions": {
+      "title": "Options de garantie",
+      "items": {
+        "0": "Garantie de 5 ans : valable cinq ans à compter de la date d’achat, sans frais supplémentaires.",
+        "1": "Garantie à vie : passez à une couverture à vie pour 100 USD par jante."
+      }
+    },
+    "policyConditions": {
+      "title": "Conditions de garantie",
+      "manufacturingDefects": {
+        "title": "1. Défauts de fabrication",
+        "items": {
+          "0": "Dans les 30 jours suivant la réception : nous remplaçons la jante et prenons en charge les frais d’expédition.",
+          "1": "Après 31 jours (pendant la période de garantie) : nous remplaçons la jante, mais les frais d’expédition sont à la charge du client."
+        }
+      },
+      "productUpgrade": {
+        "title": "2. Évolution du produit",
+        "items": {
+          "0": "Nous nous réservons le droit de remplacer votre jante par un modèle plus solide et plus durable.",
+          "1": "Si le modèle n’est plus fabriqué, nous le remplacerons gratuitement par le modèle équivalent le plus récent."
+        }
+      },
+      "nonTransferable": {
+        "title": "3. Garantie non transférable",
+        "body": "Cette garantie s’applique uniquement à l’acheteur initial et ne peut pas être transférée."
+      },
+      "claimTimeframe": {
+        "title": "4. Délais de réclamation",
+        "items": {
+          "0": "Tout problème concernant un produit de remplacement doit être signalé dans les 7 jours suivant sa réception.",
+          "1": "La garantie est calculée à partir de la date d’achat initiale et ne recommence pas après un remplacement."
+        }
+      }
+    },
+    "exclusions": {
+      "title": "Exclusions",
+      "intro": "Cette garantie ne couvre pas :",
+      "items": {
+        "0": "Un montage ou un entretien incorrect par des techniciens non autorisés.",
+        "1": "L’installation de pièces, d’accessoires ou de pneus incompatibles.",
+        "2": "Les dommages dus à une chute, un choc accidentel, une mauvaise utilisation, la chaleur ou le non-respect des consignes d’utilisation.",
+        "3": "Les problèmes liés aux rayons, aux écrous de rayon ou au montage si notre équipe n’a pas assemblé la roue.",
+        "4": "L’usure normale, notamment des roulements et des autocollants."
+      }
+    },
+    "contact": {
+      "title": "Contact",
+      "emailLabel": "E-mail :",
+      "submitClaim": "Déposer une réclamation"
+    }
+  }
+}

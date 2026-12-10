@@ -1,0 +1,21 @@
+{
+  "title": "Waranti",
+  "tabs": {
+    "damagedLost": {
+      "label": "Barang rosak atau hilang",
+      "description": "Perkara yang perlu dilakukan jika barang tiba dalam keadaan rosak atau tidak lengkap."
+    },
+    "warranty": {
+      "label": "Waranti",
+      "description": "Maklumat tentang perlindungan, tempoh dan langkah asas untuk membuat tuntutan."
+    },
+    "accidentalDamage": {
+      "label": "Kerosakan akibat kemalangan",
+      "description": "Bantuan untuk kerosakan akibat kemalangan semasa penggunaan atau pengendalian."
+    },
+    "submitWarranty": {
+      "label": "Hantar tuntutan waranti",
+      "description": "Hantar dokumen dan mulakan permohonan waranti."
+    }
+  }
+}

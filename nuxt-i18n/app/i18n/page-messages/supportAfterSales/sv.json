@@ -1,0 +1,105 @@
+{
+  "metaTitle": "Villkor för garanti och eftermarknadsservice",
+  "eyebrow": "Kundservice",
+  "title": "Villkor för garanti och eftermarknadsservice",
+  "intro": "Här förklarar vi hur vi hanterar returer, avbeställningar, leveransproblem, garantiärenden och olycksskador. Läs villkoren innan du beställer och spara ordernumret för framtida kontakt.",
+  "updated": "Gäller från den 4 september 2026. Villkoren inskränker inte tvingande konsumenträttigheter enligt tillämplig lag.",
+  "summaryLabel": "Villkoren i korthet",
+  "summary": {
+    "returns": {
+      "title": "Returer",
+      "description": "Berättigade lagervaror får returneras oanvända inom 30 dagar efter leverans."
+    },
+    "warranty": {
+      "title": "Garanti",
+      "description": "Berättigade hjul och fälgar har 5 års standardgaranti från köpet."
+    },
+    "crashReplacement": {
+      "title": "Ersättning efter olycka",
+      "description": "Olycksskada kan ge möjlighet till ersättning med 10 % rabatt inom 3 år."
+    },
+    "delivery": {
+      "title": "Leveransproblem",
+      "description": "Spara förpackningen och kontakta oss inom 7 dagar vid transportskada."
+    }
+  },
+  "sections": {
+    "returns": {
+      "title": "1. Returer, återbetalningar och avbeställningar",
+      "stockedTitle": "Lagervaror",
+      "stocked": {
+        "0": "Begär retur inom 30 dagar efter leverans.",
+        "1": "Varan ska vara oanvänd och oskadad och returneras med originalförpackning och originaltillbehör.",
+        "2": "Kunden betalar returfrakten, utom vid en defekt eller felaktigt levererad vara.",
+        "3": "Ursprunglig frakt, tull och skatter återbetalas endast om tillämplig lag kräver det."
+      },
+      "customTitle": "Beställningsvaror och anpassade varor",
+      "custom": {
+        "0": "Begär avbeställning innan tillverkningen eller tillskärningen av material börjar.",
+        "1": "När tillverkningen eller tillskärningen har börjat kan direkt avbeställning vara omöjlig.",
+        "2": "Om avbeställning efter produktionsstart godkänns får en anpassningsavgift på 15–20 % dras av för material och arbete som redan har avsatts."
+      },
+      "refundIntro": "Återbetalning sker till det ursprungliga betalningssättet inom 5–10 arbetsdagar efter att vi tagit emot och kontrollerat en godkänd retur. Se våra ",
+      "refundLink": "villkor för återbetalning och avbeställning",
+      "refundSuffix": " för aktuella avbeställningsfrister och returrutiner."
+    },
+    "warranty": {
+      "title": "2. Garantins omfattning",
+      "bullets": {
+        "0": "Garantin gäller de hjul och fälgar som anges som berättigade i produktinformationen.",
+        "1": "Standardgarantin gäller i 5 år från det ursprungliga inköpsdatumet.",
+        "2": "Om produkten har detta tillval kan garantin uppgraderas till livstidsgaranti för 100 USD per fälg.",
+        "3": "Garantin täcker tillverkningsfel i material och utförande.",
+        "4": "En godkänd ersättning startar inte om den ursprungliga garantitiden.",
+        "5": "Garantin gäller den ursprungliga köparen och kräver ett giltigt inköpsbevis.",
+        "6": "Om en modell har utgått kan vi erbjuda den senaste motsvarande modellen utan extra produktkostnad."
+      },
+      "shipping": "Inom 30 dagar från mottagandet täcker vi skäliga fraktkostnader vid godkända ärenden om tillverkningsfel. Därefter står kunden normalt för frakten, om inte tillämplig lag eller den godkända lösningen anger annat."
+    },
+    "exclusions": {
+      "title": "3. Undantag från standardgarantin",
+      "bullets": {
+        "0": "Felaktig montering, installation, underhåll eller användning av en obehörig tekniker.",
+        "1": "Inkompatibla delar, tillbehör eller däck samt ändringar utan godkännande.",
+        "2": "Olycka, stötar, felanvändning, värmeskador eller användning utanför publicerade riktlinjer.",
+        "3": "Problem med ekrar, ekernipplar eller hjulbygge när vårt team inte har byggt hjulet.",
+        "4": "Normalt slitage, bland annat på lager, dekaler och andra ytdetaljer som slits."
+      }
+    },
+    "accidental": {
+      "title": "4. Olycksskador och ersättning efter olycka",
+      "bullets": {
+        "0": "Olycksskador vid exempelvis en krasch, ett hopp, ett fall, en kollision eller ett stenskott hanteras separat från tillverkningsfel.",
+        "1": "Berättigade ursprungliga köpare får begära ersättning efter olycka inom 3 år från köpet.",
+        "2": "När begäran godkänns erbjuds ersättningsprodukten med 10 % rabatt.",
+        "3": "Frakt, tull, skatter och tillhörande kostnader betalas normalt av kunden."
+      }
+    },
+    "delivery": {
+      "title": "5. Skadade, ofullständiga eller förlorade leveranser",
+      "bullets": {
+        "0": "Kontrollera paketet innan du kvitterar leveransen. Fotografera synliga skador och anteckna dem om möjligt på leveranskvittot.",
+        "1": "Spara fraktkartongen, etiketterna, fraktsedeln och allt förpackningsmaterial.",
+        "2": "Kontakta oss inom 7 dagar efter mottagandet om en transportskada inte syntes vid leveransen.",
+        "3": "Kontakta oss snarast om en försändelse försvinner så att vi kan samordna ärendet med transportören eller försäkringsbolaget."
+      }
+    },
+    "claims": {
+      "title": "6. Så gör du en anmälan",
+      "prepare": "Ta fram ditt ordernummer, inköpsbevis, en tydlig beskrivning och foton eller en video av problemet.",
+      "warrantyPrefix": "Använd vårt ",
+      "warrantyLink": "garanti- och reklamationscenter",
+      "warrantySuffix": " för garantiärenden eller ersättning efter olycka.",
+      "authorization": "Skicka inte tillbaka någon produkt utan returinstruktioner eller godkännande från vår kundservice.",
+      "review": "Vi granskar underlaget och bekräftar nästa steg. Det kan vara felsökning, inspektion, ersättning, reparation eller godkänd återbetalning.",
+      "contactPrefix": "Besök vår ",
+      "contactLink": "kontaktsida",
+      "contactEmailJoiner": " eller mejla ",
+      "contactSuffix": " vid allmänna frågor om retur, avbeställning eller leverans."
+    }
+  },
+  "footer": {
+    "warrantyLink": "Öppna garanti- och reklamationscentret",
+    "refundLink": "Läs villkoren för återbetalning och avbeställning"
+  }
+}

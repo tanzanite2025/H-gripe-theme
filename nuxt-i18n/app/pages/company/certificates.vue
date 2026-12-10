@@ -6,6 +6,10 @@
       <CertificatesGallery />
     </div>
 
+    <div class="my-8 flex justify-center">
+      <StorefrontPageShareToolbar :title="t('companyCertificates.title')" />
+    </div>
+
     <!-- Feedback Section -->
     <div class="w-full max-w-none px-0 mt-4">
       <UserFeedbackThread
@@ -20,6 +24,7 @@
 import { watch } from 'vue'
 import { definePageMeta, useHead, useI18n } from '#imports'
 import CertificatesGallery from '~/components/company/CertificatesGallery.vue'
+import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
@@ -34,6 +39,7 @@ watch(locale, (nextLocale) => {
 
 definePageMeta({
   layout: 'products',
+  pageShareToolbarInContent: true,
   footerLabelKey: 'company.nav.certificates',
   footerLabelFallback: 'Certificates',
 })

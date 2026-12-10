@@ -1,0 +1,132 @@
+{
+  "title": "Penampilan & Penyesuaian Rim Karbon",
+  "seo": {
+    "title": "Corak Kemasan & Anyaman Rim Karbon: Logo UD, Tanpa Cat, 3K/12K & Laser",
+    "description": "Bandingkan salutan UD, kemasan karbon mentah/tanpa cat, corak jelujur dan marmar 3K/12K, dan rim matte vs berkilat. Terokai logo laser dan masa petunjuk tersuai.",
+    "imageAlt": "Mengukir logo dengan laser pada rim gentian karbon",
+    "breadcrumbHome": "Rumah",
+    "videoName": "Laser mengukir logo pada rim basikal karbon",
+    "videoDescription": "Rakaman kilang menunjukkan peralatan laser mengukir logo pada rim basikal karbon. Ini adalah ukiran logo; rawatan laser bagi trek brek mempunyai geseran yang berasingan dan pertukaran permukaan karbon."
+  },
+  "intro": "Fokus semasa kami ialah salutan UD, permukaan tanpa cat dan logo terukir laser. Pilih antara salutan UD dan permukaan tanpa cat, kemudian sahkan kaedah logo untuk kemasan pilihan anda. Penampilan lain tersedia mengikut pesanan tersuai dan memerlukan masa pengeluaran tambahan.",
+  "primaryAppearance": {
+    "label": "Fokus semasa",
+    "ud": {
+      "name": "Salutan UD",
+      "description": "Pilihan salutan rim utama kami memberikan permukaan penampilan yang ringkas. Ia juga boleh digunakan pada fabrik karbon 3K; rujuk spesifikasi rim khusus untuk bahan asas dan susun atur."
+    },
+    "paintless": {
+      "name": "Permukaan Tanpa Cat",
+      "description": "Mengekalkan permukaan karbon tanpa proses pengecatan tambahan. Ini adalah kemasan permukaan utama kami."
+    },
+    "laserLogo": {
+      "name": "Logo Berukir Laser",
+      "description": "Kaedah utama kami untuk menambah logo dan huruf. Ukiran logo mempunyai tujuan yang berbeza daripada rawatan laser pada trek brek."
+    }
+  },
+  "customizationLeadTime": "Corak karbon lain, kemasan dicat dan tahap gloss masih tersedia mengikut pesanan tersuai, dengan masa pengeluaran yang lebih lama daripada pilihan utama kami. Sahkan ketersediaan dan masa tambahan untuk model dan reka bentuk rim anda sebelum membuat pesanan.",
+  "images": {
+    "weavePatternsAlt": "Perbandingan rupa salutan UD dan corak rama-rama, marmar, 3K dan 12K rim karbon",
+    "weavePatternsCaption": "Rujukan penampilan · Salutan UD adalah pilihan utama kami; penampilan lain memerlukan penyesuaian",
+    "surfaceFinishesAlt": "Perbandingan kemasan rim karbon matte, satin, berkilat, tanpa cat dan kristal",
+    "surfaceFinishesCaption": "Rujukan permukaan · Paintless ialah pilihan utama kami; mengesahkan masa utama tersuai untuk kemasan lain"
+  },
+  "sections": {
+    "primaryAppearance": "Pilihan Penampilan Utama Kami",
+    "customAppearance": "Corak Anyaman Karbon Tersuai & Kemasan Permukaan",
+    "weavePatterns": "Corak Tenunan Gentian Karbon: 3K, 12K, Twill & Marmar",
+    "glossLevels": "Matte lwn Satin lwn Rim Karbon Berkilat",
+    "brakeTracks": "Rintangan Haba Trek Brek dan Rawatan Permukaan",
+    "laserEngraving": "Logo Berukir Laser"
+  },
+  "rimBrakeOnly": "(Brek Rim Sahaja)",
+  "weaves": {
+    "butterfly": {
+      "name": "rama-rama",
+      "description": "Corak organik yang unik dengan impak visual yang tinggi."
+    },
+    "marble": {
+      "name": "Marmar",
+      "description": "Tekstur seperti batu, tebal dan tersendiri."
+    },
+    "threeK": {
+      "name": "3K",
+      "description": "Papan dam klasik dengan rupa yang seimbang."
+    },
+    "threeKTwillVertical": {
+      "name": "3K Twill (Menegak)",
+      "description": "Anyaman pepenjuru dengan penampilan yang dinamik."
+    },
+    "threeKTwillHorizontal": {
+      "name": "Twill 3K (Mendatar)",
+      "description": "Twill mendatar dengan estetika moden."
+    },
+    "twelveK": {
+      "name": "12K",
+      "description": "Anyaman kasar dengan tekstur visual yang kuat."
+    },
+    "twelveKTwillVertical": {
+      "name": "12K Twill (Menegak)",
+      "description": "Anyaman pepenjuru yang berani dalam susun atur menegak."
+    },
+    "twelveKTwillHorizontal": {
+      "name": "12K Twill (Mendatar)",
+      "description": "Twill mendatar dengan gaya yang agresif."
+    }
+  },
+  "gloss": {
+    "matte": {
+      "name": "Matte",
+      "description": "Penampilan yang rendah kilauan. Sahkan rawatan permukaan dan masa utama tersuai."
+    },
+    "satin": {
+      "name": "Satin",
+      "description": "Kilauan lembut dengan tekstur seimbang."
+    },
+    "glossy": {
+      "name": "Berkilat",
+      "description": "Kilauan tinggi dengan rupa premium."
+    }
+  },
+  "brakeTracks": {
+    "resinTitle": "Rintangan Haba Trek Brek: 260°C",
+    "resinDescription": "Kami menggunakan sistem resin suhu tinggi yang dioptimumkan. Spesifikasi rintangan haba untuk trek brek secara keseluruhan ialah 260°C.",
+    "recommendedLabel": "Pilihan pertama yang disyorkan",
+    "standardTitle": "Trek Brek Standard dengan Permukaan Dioptimumkan",
+    "standardDescription": "Kami mengesyorkan penampilan standard dengan permukaan yang telah dioptimumkan sebagai pilihan pertama untuk trek brek. Permukaan khusus bergantung pada model rim yang dipilih.",
+    "optionalLabel": "Penyesuaian pilihan · Pertimbangkan pertukaran",
+    "laserTitle": "Trek Brek Dirawat Laser",
+    "laserBenefit": "Rawatan laser dan rawatan permukaan lain tersedia untuk trek brek. Rawatan laser meningkatkan geseran permukaan.",
+    "laserTradeoff": "Rawatan laser juga menjejaskan lapisan gentian karbon luar. Walaupun konfigurasi ini telah diuji, ujian tidak menjadikannya penyelesaian yang sempurna. Pertimbangkan pertukaran ini sebelum memilih."
+  },
+  "laser": {
+    "body": "Ukiran laser adalah kaedah utama kami untuk menambah logo dan huruf. Selepas memilih salutan UD atau permukaan tanpa cat, sahkan peletakan logo dan kesan ukiran untuk kemasan khusus anda. Pelekat tradisional, grafik dicat dan pilihan lain tersedia mengikut pesanan tersuai dengan masa pengeluaran tambahan.",
+    "bullets": {
+      "0": "Mencipta logo pada permukaan rim tanpa menggunakan pelekat berasingan.",
+      "1": "Sahkan karya seni, peletakan dan penampilan yang diingini sebelum membuat pesanan.",
+      "2": "Kaedah logo lain kekal tersedia melalui pesanan tersuai; mengesahkan masa pengeluaran tambahan secara berasingan."
+    },
+    "guideNote": "Video ini menunjukkan ukiran logo. Untuk faedah geseran dan pertukaran permukaan karbon bagi trek brek yang dirawat laser, lihat bahagian trek brek di atas.",
+    "videoAlt": "Video proses ukiran laser logo rim karbon",
+    "watchVideo": "Tonton Video Ukiran Logo"
+  },
+  "selectionAdvice": {
+    "footer": "Untuk pesanan OEM, pasukan atau penjenamaan, hubungi kami untuk mengesahkan model rim, karya seni logo, keperluan penampilan dan masa utama."
+  },
+  "relatedResources": {
+    "title": "Panduan Berkaitan dan Pesanan Tersuai",
+    "buyingGuide": {
+      "title": "Panduan Rupa dan Logo Set Roda",
+      "description": "Ketahui lebih lanjut tentang memilih penampilan dan logo set roda."
+    },
+    "oemCustomization": {
+      "title": "Penyesuaian OEM / ODM",
+      "description": "Terokai perkhidmatan yang tersedia untuk pesanan pasukan dan jenama."
+    },
+    "customizationContact": {
+      "title": "Sahkan Reka Bentuk dan Masa Utama Anda",
+      "description": "Hubungi kami untuk mengesahkan model rim, karya seni logo, kemasan dan masa pengeluaran."
+    }
+  },
+  "closeVideo": "Tutup video"
+}

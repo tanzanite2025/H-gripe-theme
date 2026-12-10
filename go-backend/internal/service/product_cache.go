@@ -92,7 +92,7 @@ func (s *ProductService) clearProductCache(p *product.Product) {
 	if s == nil || s.productCacheInvalidator == nil {
 		return
 	}
-	if p != nil && (p.ProductType == product.ProductTypeCarbonRim || p.ProductType == product.ProductTypeBicycleTire || p.ProductType == product.ProductTypeWheelset || p.ProductType == product.ProductTypeHub) {
+	if p != nil && (p.ProductType == product.ProductTypeCarbonRim || p.ProductType == product.ProductTypeBicycleTire || p.ProductType == product.ProductTypeWheelset || p.ProductType == product.ProductTypeHub || p.ProductType == product.ProductTypeSpokeNipple || p.ProductType == product.ProductTypeCarbonSpoke) {
 		s.productCacheInvalidator.InvalidateProductCacheByIDs([]uint{p.ID})
 		return
 	}

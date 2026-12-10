@@ -173,7 +173,12 @@ func (s *ProductCategoryService) GetPublicBySlug(slug, locale string) (*ProductC
 		return nil, err
 	}
 	for index := range view.Flat {
-		if view.Flat[index].Slug == slug {
+		routePath := strings.TrimRight(strings.TrimSpace(view.Flat[index].RoutePath), "/")
+		routeSegment := routePath
+		if separator := strings.LastIndex(routePath, "/"); separator >= 0 {
+			routeSegment = routePath[separator+1:]
+		}
+		if view.Flat[index].Slug == slug || routeSegment == slug {
 			result := view.Flat[index]
 			return &result, nil
 		}
@@ -218,9 +223,9 @@ func (s *ProductCategoryService) BuildProductBreadcrumb(item product.Product, lo
 		return result, nil
 	}
 
-	categorySlugs := make([]string, 0, len(chain))
+	categoryRouteSegments := make([]string, 0, len(chain))
 	for _, category := range chain {
-		categorySlugs = append(categorySlugs, category.Slug)
+		categoryRouteSegments = append(categoryRouteSegments, category.PublicStorefrontRouteSegment())
 	}
 
 	items := make([]ProductBreadcrumbItemView, 0, len(chain)+3)
@@ -231,7 +236,7 @@ func (s *ProductCategoryService) BuildProductBreadcrumb(item product.Product, lo
 			ID:   category.ID,
 			Name: productCategoryToLocalizedView(category, normalizedLocale).Name,
 			Slug: category.Slug,
-			Path: seodomain.BuildCategoryRoute(normalizedLocale, categorySlugs[:index+1]...).Path,
+			Path: seodomain.BuildCategoryRoute(normalizedLocale, categoryRouteSegments[:index+1]...).Path,
 		})
 	}
 	items = append(items, ProductBreadcrumbItemView{
@@ -520,27 +525,32 @@ func (s *ProductCategoryService) Update(id uint, input ProductCategoryInput) (*P
 		return nil, err
 	}
 	category.Depth = newDepth
-	if isSystemProductCategorySlug(existing.Slug) {
-		if err := validateEnabledSystemProductCategoryPathWithLookup(*category, productCategoryPathLookupFromMap(byID)); err != nil {
-			return nil, err
-		}
-	}
 
 	depthShift := newDepth - existing.Depth
 	descendantDepths := make(map[uint]int)
+	byID[id] = *category
 	for _, descendantID := range productCategorySubtreeIDs(id, childMap) {
 		item, ok := byID[descendantID]
 		if !ok {
 			continue
 		}
-		depth := item.Depth + depthShift
-		if descendantID == id {
-			depth = newDepth
+		if descendantID != id {
+			item.Depth += depthShift
 		}
-		if depth < 1 || depth > ProductCategoryMaxDepth {
+		if item.Depth < 1 || item.Depth > ProductCategoryMaxDepth {
 			return nil, fmt.Errorf("%w: category tree supports at most %d levels", ErrProductCategoryInvalid, ProductCategoryMaxDepth)
 		}
-		descendantDepths[descendantID] = depth
+		byID[descendantID] = item
+		descendantDepths[descendantID] = item.Depth
+	}
+	lookupUpdatedCategory := productCategoryPathLookupFromMap(byID)
+	for descendantID := range descendantDepths {
+		item := byID[descendantID]
+		if isSystemProductCategorySlug(item.Slug) {
+			if err := validateEnabledSystemProductCategoryPathWithLookup(item, lookupUpdatedCategory); err != nil {
+				return nil, fmt.Errorf("%w: %s", err, item.Slug)
+			}
+		}
 	}
 
 	if err := s.repo.Update(category, descendantDepths); err != nil {
@@ -974,7 +984,7 @@ func productCategoryRoutePath(id uint, locale string, byID map[uint]product.Prod
 	}
 	segments := make([]string, 0, len(chain))
 	for _, item := range chain {
-		segments = append(segments, item.Slug)
+		segments = append(segments, item.PublicStorefrontRouteSegment())
 	}
 	return seodomain.BuildCategoryRoute(locale, segments...).Path
 }
