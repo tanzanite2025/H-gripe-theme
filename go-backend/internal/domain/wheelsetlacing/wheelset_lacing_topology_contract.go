@@ -681,7 +681,7 @@ func validateSpokeMappings(topology Topology) error {
 		// anchor; its seven non-drive anchors remain one spoke each.
 		if topology.SpokeHeadStyle == SpokeHeadStyleStraightPull &&
 			(topology.Distribution != DistributionG32To1 || hub.Side == SideA) &&
-			!(topology.Distribution == DistributionSymmetric1To1 && topology.Cross == 0) {
+			(topology.Distribution != DistributionSymmetric1To1 || topology.Cross != 0) {
 			wantSpokesPerHole = 2
 		}
 		if hubUsage[key] != wantSpokesPerHole {

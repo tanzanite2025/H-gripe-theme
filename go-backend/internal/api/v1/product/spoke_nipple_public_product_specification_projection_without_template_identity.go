@@ -35,12 +35,13 @@ func publicSpokeNippleProductSpecificationValues(specification *productdomain.Sp
 	appendRow("material", "Material", "材质", specification.Material, "")
 	appendRow("thread_standard", "Thread standard", "螺纹规格", specification.ThreadStandard, "")
 	rimNipplePosition := ""
-	if specification.RimNipplePosition == productdomain.SpokeNippleRimNipplePositionInternal {
+	switch specification.RimNipplePosition {
+	case productdomain.SpokeNippleRimNipplePositionInternal:
 		rimNipplePosition = "内置式"
 		if locale != "zh_cn" {
 			rimNipplePosition = "Internal"
 		}
-	} else if specification.RimNipplePosition == productdomain.SpokeNippleRimNipplePositionExternal {
+	case productdomain.SpokeNippleRimNipplePositionExternal:
 		rimNipplePosition = "外置式"
 		if locale != "zh_cn" {
 			rimNipplePosition = "External"
