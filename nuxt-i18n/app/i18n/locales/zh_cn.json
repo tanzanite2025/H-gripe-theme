@@ -1395,6 +1395,7 @@
       "option": "Option",
       "inStock": "In stock",
       "outOfStock": "Out of stock",
+      "fulfillmentWeight": "配送重量",
       "specifications": "Specifications",
       "quantity": "Quantity",
       "decreaseQuantity": "Decrease quantity",
