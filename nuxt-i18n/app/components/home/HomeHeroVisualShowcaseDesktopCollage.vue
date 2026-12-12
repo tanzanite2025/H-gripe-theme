@@ -40,19 +40,6 @@
         </div>
       </div>
 
-      <div class="tz-carousel-pagination home-hero-visual-showcase-desktop__pagination" role="tablist" :aria-label="ariaLabel">
-        <button
-          v-for="(item, index) in desktopItems"
-          :key="`${item.id}-dot`"
-          type="button"
-          class="tz-carousel-pagination__dot"
-          :class="{ 'is-active': index === activeIndex }"
-          :aria-label="`${ariaLabel} ${index + 1}`"
-          :aria-selected="index === activeIndex"
-          role="tab"
-          @click="setActiveIndex(index)"
-        ></button>
-      </div>
     </div>
   </div>
 </template>
@@ -74,14 +61,15 @@ type FanSlot = {
 }
 
 const FAN_SLOTS: FanSlot[] = [
-  { x: 14, y: 26, widthFactor: 0.62, rotation: -30, scale: 0.82, opacity: 0.42, zIndex: 1, blur: 0.6 },
-  { x: 22, y: 15, widthFactor: 0.68, rotation: -21, scale: 0.87, opacity: 0.58, zIndex: 2, blur: 0.35 },
-  { x: 30, y: 7, widthFactor: 0.78, rotation: -13, scale: 0.92, opacity: 0.74, zIndex: 3, blur: 0 },
-  { x: 43, y: 2, widthFactor: 0.88, rotation: -5, scale: 0.97, opacity: 0.9, zIndex: 4, blur: 0 },
-  { x: 57, y: 2, widthFactor: 0.88, rotation: 5, scale: 0.97, opacity: 0.9, zIndex: 5, blur: 0 },
-  { x: 70, y: 7, widthFactor: 0.78, rotation: 13, scale: 0.92, opacity: 0.74, zIndex: 4, blur: 0 },
-  { x: 78, y: 15, widthFactor: 0.68, rotation: 21, scale: 0.87, opacity: 0.58, zIndex: 2, blur: 0.35 },
-  { x: 86, y: 26, widthFactor: 0.62, rotation: 30, scale: 0.82, opacity: 0.42, zIndex: 1, blur: 0.6 },
+  { x: 10, y: 28, widthFactor: 0.56, rotation: -32, scale: 0.78, opacity: 0.36, zIndex: 1, blur: 0.7 },
+  { x: 19, y: 19, widthFactor: 0.62, rotation: -24, scale: 0.82, opacity: 0.46, zIndex: 2, blur: 0.55 },
+  { x: 29, y: 10, widthFactor: 0.68, rotation: -16, scale: 0.87, opacity: 0.58, zIndex: 3, blur: 0.35 },
+  { x: 40, y: 4, widthFactor: 0.78, rotation: -8, scale: 0.92, opacity: 0.74, zIndex: 4, blur: 0 },
+  { x: 50, y: 2, widthFactor: 0.88, rotation: 0, scale: 0.97, opacity: 0.9, zIndex: 5, blur: 0 },
+  { x: 60, y: 4, widthFactor: 0.78, rotation: 8, scale: 0.92, opacity: 0.74, zIndex: 4, blur: 0 },
+  { x: 71, y: 10, widthFactor: 0.68, rotation: 16, scale: 0.87, opacity: 0.58, zIndex: 3, blur: 0.35 },
+  { x: 81, y: 19, widthFactor: 0.62, rotation: 24, scale: 0.82, opacity: 0.46, zIndex: 2, blur: 0.55 },
+  { x: 90, y: 28, widthFactor: 0.56, rotation: 32, scale: 0.78, opacity: 0.36, zIndex: 1, blur: 0.7 },
 ]
 const CENTER_FAN_SLOT = FAN_SLOTS[Math.floor((FAN_SLOTS.length - 1) / 2)]!
 
@@ -162,13 +150,13 @@ const setActiveIndex = (index: number): void => {
 
   position: relative;
   width: 100%;
-  height: clamp(29rem, 34vw, 33rem);
+  height: 27rem;
   container-type: inline-size;
   overflow: hidden;
   isolation: isolate;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .home-hero-visual-showcase-desktop__content {
@@ -178,14 +166,14 @@ const setActiveIndex = (index: number): void => {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.6rem;
+  gap: 0.25rem;
 }
 
 .home-hero-visual-showcase-desktop__stage {
   position: relative;
   width: 100%;
-  height: clamp(18rem, 21vw, 20rem);
-  transform: translateY(2rem);
+  height: clamp(15rem, 17vw, 16rem);
+  transform: translateY(0);
   overflow: visible;
 }
 
@@ -196,7 +184,7 @@ const setActiveIndex = (index: number): void => {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  margin: 0.5rem auto 0;
+  margin: 0 auto;
   padding: 0.9rem 1.1rem;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0.85rem;
@@ -258,11 +246,6 @@ const setActiveIndex = (index: number): void => {
   width: 100%;
 }
 
-.home-hero-visual-showcase-desktop__pagination {
-  position: relative;
-  margin-top: 0.7rem;
-}
-
 @media (max-width: 1100px) {
   .home-hero-visual-showcase-desktop__detail {
     width: min(100%, 26rem);
@@ -274,8 +257,7 @@ const setActiveIndex = (index: number): void => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-hero-visual-showcase-desktop__card,
-  .home-hero-visual-showcase-desktop__pagination .tz-carousel-pagination__dot {
+  .home-hero-visual-showcase-desktop__card {
     transition: none;
   }
 }

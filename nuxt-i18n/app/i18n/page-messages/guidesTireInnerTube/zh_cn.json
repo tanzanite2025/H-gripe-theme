@@ -188,15 +188,15 @@
     "status": {
       "optimal": {
         "title": "外露充裕",
-        "description": "当前组合总长 {totalLength}，有效外露 {clearance}，达到 {preferredExposure} mm 以上，通常更容易稳定夹持。"
+        "description": "当前组合总长为 {totalLength}，气嘴高出车圈的有效长度为 {clearance} mm。达到 {preferredExposure} mm 或更长时，气筒夹头通常能更稳定地咬合。"
       },
       "marginal": {
         "title": "外露处于临界区",
-        "description": "当前组合总长 {totalLength}，有效外露 {clearance}，达到 {gripDepth} mm 夹持基准但余量有限；深孔或不同夹头可能需要更长规格。"
+        "description": "当前组合总长为 {totalLength}，气嘴高出车圈的有效长度为 {clearance} mm。虽然达到 {gripDepth} mm 的夹头咬合参考值，但余量很小；凹陷较深的气门孔或其他气筒夹头可能需要更长气嘴。"
       },
       "unsafe": {
         "title": "外露不足",
-        "description": "当前组合总长 {totalLength}，有效外露仅 {clearance}；低于 {gripDepth} mm 时不要依靠硬塞夹头充气，应更换更长内胎或使用合适的延长嘴。"
+        "description": "当前组合总长为 {totalLength}，气嘴高出车圈的有效长度仅为 {clearance} mm。低于 {gripDepth} mm 时不要强行把气筒夹头套上气嘴，应更换更长的内胎或使用兼容的延长嘴。"
       }
     },
     "metrics": {
@@ -318,7 +318,7 @@
         }
       }
     },
-    "disclaimer": "这是基于看板公式的选型参考，不是某个轮圈、内胎或打气筒型号的认证。安装前请核对轮胎尺寸、车圈孔径、气门芯结构、最大胎压和制造商说明。"
+    "disclaimer": "这是基于本页所列公式的参考选型模型，并非对某个具体车圈、内胎或打气筒型号的认证。安装前请核对轮胎尺寸、车圈气门孔径、气门芯结构、最大胎压和制造商说明。"
   },
   "models": {
     "standard": {

@@ -1,0 +1,167 @@
+{
+  "title": "vannetesti",
+  "intro": "Tässä osiossa esitetään yhteenveto siitä, kuinka hiilivanteemme validoidaan omassa laboratoriossamme, mukaan lukien lujuus, isku, täyttöpaine, säteittäinen kuormitus, pinnan reiän kireys, leikkauskappaleiden tarkastus ja röntgentasaisuustarkistukset.",
+  "navigation": {
+    "previousTests": "Selaa aikaisempiin testeihin",
+    "nextTests": "Vieritä myöhempiin testeihin"
+  },
+  "labels": {
+    "purpose": "Tarkoitus:",
+    "testMethod": "Testimenetelmä:",
+    "criteriaForEvaluation": "Arviointikriteerit:",
+    "evaluationCriteria": "Arviointikriteerit:"
+  },
+  "media": {
+    "videoTitle": "{test} video",
+    "videoPending": "Video lisättävä",
+    "photoTitle": "{test} valokuvat",
+    "photoPending": "Valokuva {number} lisätään",
+    "photoAlt": "{test}, valokuva {number}",
+    "paginationLabel": "Vaihda {test}-videon ja valokuvien välillä"
+  },
+  "tests": {
+    "strength": {
+      "title": "lujuustesti",
+      "media": {
+        "videoCaption": "Vanteen kiinnitys, staattinen kuormitus ja syklinen kuormitusjärjestys.",
+        "photoCaption": "Kuormauslaitteet, testiasennot ja vanne testauksen jälkeen."
+      },
+      "purpose": "Tarkista vanteen kyky kestää staattista ja dynaamista kuormitusta ja varmistaa, ettei ajon aikana tapahdu rakenteellisia vikoja.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kiinnitä vanne tai koko pyöräsarja testaustelineeseen.",
+        "Kohdista vanteeseen pystysuora staattinen kuormitus, tyypillisesti alueella 600-1000 N (noin 60-100 kgf), ja säilytä tietyn ajan (esim. 1 minuuttia).",
+        "Suorita dynaamista syklistä kuormitusta, esimerkiksi käyttämällä 300-400 N vuorottelevia voimia 100,000-syklien yli simuloidaksesi pitkäaikaisia ajo-olosuhteita."
+      ],
+      "criteria": [
+        "Vanteessa ei saa olla halkeamia, murtumia tai pysyviä rakenteellisia vaurioita.",
+        "Sallitun muodonmuutoksen on pysyttävä määritetyissä rajoissa (esim. säteittäinen poikkeama ≤ 1.0 mm, sivusuuntainen poikkeama ≤ 1.5 mm).",
+        "Testauksen jälkeen vanteen on säilytettävä täysin toimiva eheys."
+      ]
+    },
+    "impact": {
+      "title": "-iskutesti",
+      "media": {
+        "videoCaption": "Testiasetukset, pudotusjärjestys ja törmäyksen kohteena oleva vanne.",
+        "photoCaption": "Iskun sijainti ja vanteen kunto testauksen jälkeen."
+      },
+      "purpose": "Simuloi ulkoisia vaikutuksia (esim. kallion törmäyksiä tai laskuja) arvioidakseen vanteen kestävyyttä ja rakenteellista eheyttä.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kiinnitä vanne tai koko pyöräsarja testitelineeseen.",
+        "Pudota standardoitu iskukappale (esim. 22.5 kg teräsmassa) 300 mm korkeudelta vanteen päälle.",
+        "Sijoita iskukohta pinnojen reikien väliin tai edustavaan heikompaan vanteen osaan toistaaksesi todellisia ajoiskuja."
+      ],
+      "criteria": [
+        "Vanteessa ei saa olla halkeamia, murtumia tai vakavia muodonmuutoksia.",
+        "Paikallisten kolhujen tai naarmujen on pysyttävä määritetyissä rajoissa (esim. kolhusyvyys ≤ 2.0 mm).",
+        "Törmäyksen jälkeen vanteen on säilytettävä täysi toimintakyky, mikä varmistaa renkaan turvallisen asennuksen ja ajon."
+      ]
+    },
+    "inflation": {
+      "title": "Täyttöpainetesti",
+      "media": {
+        "videoCaption": "Renkaiden asennus, porrastettu täyttö, painelukemat ja paineen säilymisen havainnot.",
+        "photoCaption": "Vanteen istukka, vanteen sivuseinät, painelukemat ja kunto testauksen jälkeen."
+      },
+      "purpose": "Arvioi vanteen kunto, renkaan vanteen pysyminen ja paineen vakaus täytön ja paineen säilymisen aikana yhteensopivalla renkaalla.",
+      "method": [
+        "Tarkista vanteiden ja renkaiden koot, vanteen rakenne ja sovellettavat painerajat. Kirjaa ylös näytemalli, rengaskoko ja kokoonpanotyyppi.",
+        "Asenna yhteensopiva rengas, vannenauha ja venttiili laboratorioprotokollan mukaisesti. Kirjaa muistiin putkittomien kokoonpanojen tiivistyskokoonpano.",
+        "Lisää painetta asteittain suojatussa laboratoriotestissä. Tallenna paine, vanteen kunto ja vanteen istuvuus jokaisessa vaiheessa.",
+        "Pidä paine vahvistetun testiprotokollan mukaisesti ja kirjaa paineen muutokset. Poista paine ja tarkasta sivuseinät, vanteen istukat ja venttiilialue."
+      ],
+      "criteria": [
+        "Määritetyllä paine- ja pitoajalla sivuseinissä ja vanteen paikoissa ei saa olla halkeamia, delaminaatiota tai pysyviä muodonmuutoksia protokollan rajojen ulkopuolella.",
+        "Renkaan palojen tulee pysyä oikein paikoillaan ilman epänormaalia nostoa, luistamista tai irtoamista jalkateristä.",
+        "Arvioi paineen muutokset suhteessa lämpötilaan, renkaiden ominaisuuksiin ja tiivistysjärjestelmään. Tutki epänormaali painehäviö ennen testin toistamista.",
+        "Tavoitepaine, pitoaika ja numeeriset hyväksymisrajat määritellään vannemallin vahvistetussa protokollassa ja testitietueissa."
+      ]
+    },
+    "radial": {
+      "title": "radiaalikuormitustesti",
+      "media": {
+        "videoCaption": "Säteittäinen kuormitus, toistuvat kuormitusjaksot ja muodonmuutostarkistukset.",
+        "photoCaption": "Säteittäisen kuormituksen asetus, voiman käyttö ja vanteen muodonmuutostarkistukset."
+      },
+      "purpose": "Testaa vanteen muodonmuutoksia ja kantavuutta pystysuorissa voimissa turvallisuuden ja kestävyyden varmistamiseksi.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kiinnitä vanne tai koko pyöräsarja testitelineeseen.",
+        "Käytä pystysuoraa staattista kuormitusta, tyypillisesti 1000-1200 N (noin 100-120 kgf) ja säilytä tietyn ajan (esim. 1 minuutti).",
+        "Suorita dynaamista syklistä kuormitusta, esimerkiksi kohdistamalla 600-800 N vuorottelevia voimia 100,000-syklien yli simuloidaksesi pitkäaikaisia ​​pystysuuntaisia ​​rasituksia ajon aikana."
+      ],
+      "criteria": [
+        "Vanteessa ei saa olla halkeamia, murtumia tai pysyviä rakenteellisia vaurioita.",
+        "Säteittäisen muodonmuutoksen on pysyttävä määritetyissä rajoissa (esim. säteittäinen poikkeama ≤ 1.0 mm).",
+        "Testauksen jälkeen vanteen on säilytettävä täysi toimintakyky, mikä varmistaa turvallisen renkaan asennuksen ja ajon suorituskyvyn."
+      ]
+    },
+    "holeTension": {
+      "title": "Reiän kireystesti",
+      "media": {
+        "videoCaption": "Pinanreiän latausasento ja vetolujuustestijärjestys.",
+        "photoCaption": "Pinareikäkiinnitys ja kuormitetun alueen kunto."
+      },
+      "purpose": "Arvioi vanteen kyvyn kestää pinnojen reikien jännitystä staattisen ja dynaamisen kuormituksen alaisena, mikä varmistaa pinnan liitäntöjen kestävyyden ja turvallisuuden.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kiinnitä vanne testaustelineeseen ja käytä standardoituja pultteja tai vetolaitteita pinnojen reikien kohdissa.",
+        "Aseta staattinen vetokuormitus jokaiseen pinnan reikään, tyypillisesti 1000-1200 N (noin 100-120 kgf), ja säilytä tietyn ajan (esim. 1 minuuttia).",
+        "Suorita dynaamista syklistä vetokuormitusta, esimerkiksi käyttämällä 600-800 N vuorottelevia voimia 100,000-syklien päälle simuloidaksesi pitkiä vaihteluita pinnan jännityksessä ajon aikana."
+      ],
+      "criteria": [
+        "Pinnareikien ympärillä ei saa esiintyä halkeamia, murtumia tai pysyviä rakenteellisia vikoja.",
+        "Paikallisen muodonmuutoksen on pysyttävä määritetyissä rajoissa (esim. reiän halkaisijan muutos ≤ 0.2 mm).",
+        "Testauksen jälkeen vanteen on säilytettävä täysi toimintakyky, mikä varmistaa pinnan turvallisen asennuksen ja käytön."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Vanteen leikkauskappaleiden testi",
+      "media": {
+        "videoCaption": "Vanneosan näytteenotto, tarkastus ja mittaus.",
+        "photoCaption": "Vanteen poikkileikkaukset, sisäinen kokoonpano ja seinämän paksuustiedot."
+      },
+      "purpose": "Analysoi vanteen poikkileikkaukset leikkaamalla osa ja arvioi sekä sisäiset että ulkoiset ominaisuudet ja varmista mitta- ja laatustandardien noudattaminen.",
+      "method": [
+        "Leikkaa edustavat osat vanteesta kriittisistä kohdista (esim. pinnan reiän alue, liitososa, jarrutuspinta).",
+        "Tarkista poikkileikkaukset suurennuksella tai tarkkuusmittaustyökaluilla.",
+        "Tunnista kaikki purseet, terävät reunat, epäsäännöllisyydet tai poikkeamat seinämän paksuudessa, materiaalin jakautumisessa tai mittatiedoissa.",
+        "Vertaa mittoja suunnittelutoleransseihin (esim. seinämän paksuus ±0.1 mm, reiän halkaisija ±0.05 mm)."
+      ],
+      "criteria": [
+        "Ei purseita tai teräviä reunoja, jotka voisivat vaarantaa pinnan tai renkaan turvallisuuden.",
+        "Mittapoikkeamien on pysyttävä määritettyjen toleranssien sisällä.",
+        "Sisä- ja ulkopintojen on oltava sileitä ja tasaisia, eikä niissä saa olla aukkoja, halkeamia tai sulkeumia.",
+        "Vanneosien on osoitettava yhtenäisyyttä ja laatustandardien mukaisuutta ennen massatuotantoon hyväksymistä."
+      ]
+    },
+    "xray": {
+      "title": "-röntgentasaisuuden tarkastus",
+      "media": {
+        "videoCaption": "Röntgenpaikannus, kuvantaminen ja sisäisen rakenteen tarkastus.",
+        "photoCaption": "Röntgenkuvat sisäisen rakenteen ja tasaisuuden tarkistamiseen."
+      },
+      "purpose": "Arvioi vanteen sisäinen tasaisuus ja rakenteellinen tasaisuus käyttämällä korkearesoluutioista röntgenkuvausta. Tämä ainetta rikkomaton testi varmistaa, että piilotetut viat eivät vaaranna suorituskykyä tai turvallisuutta.",
+      "method": [
+        "Aseta vanne korkearesoluutioiseen röntgentarkastusjärjestelmään.",
+        "Ota poikkileikkaus- ja koko profiilikuvia vanteesta arvioidaksesi sisäistä geometriaa.",
+        "Analysoi kuvat epäjohdonmukaisuuksien, kuten vääntymisen, aukkojen, sulkeumien tai epätasaisen materiaalin jakautumisen varalta.",
+        "Vertaa tuloksia suunnitteluvaatimuksiin (esim. tasaisuustoleranssi ≤ 0.2 mm, tasainen seinämän paksuus ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Ei sisäisiä aukkoja, halkeamia tai sulkeumia, jotka voisivat heikentää vanteen rakennetta.",
+        "Tasaisuuspoikkeamien on pysyttävä määritettyjen toleranssien sisällä.",
+        "Materiaalin jakautumisen on oltava tasainen, mikä varmistaa tasaisen lujuuden ja kestävyyden.",
+        "Vanteen on läpäistävä tarkastus ilman tuhoavaa näytteenottoa, mikä varmistaa tuotannon laadun."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Vastuuvapauslauseke",
+    "body": {
+      "0": "Valitsemme vain yhden näytteen jokaista testiraporttia kohden, ja tulokset todennäköisesti vaihtelevat vanteen halkaisijoiden muuttuessa. Huomaa, että mallien väliset erot testituloksissa ovat suunnittelijamme erityisesti suunnitelleet käyttötarkoituksia varten.",
+      "1": "Kaikki tämän osan testitulokset perustuvat laboratoriokriteereihimme, ja ne toteutetaan vakiintuneissa testauslaitoksissamme. Tiimimme on vastuussa vain itse testituloksista, joita ei ole asetettu vertailuun muihin merkkeihin tai vastaaviin seikkoihin."
+    }
+  }
+}

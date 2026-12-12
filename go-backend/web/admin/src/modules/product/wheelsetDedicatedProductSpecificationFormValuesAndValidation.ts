@@ -3,17 +3,19 @@ import { isValidProductRidingUseSelection } from './productRidingUseSelectionVal
 
 export interface WheelsetProductWheelSpecificationForm {
   wheel_size: string
-  spoke_hole_counts: string
-  lacing_patterns: string
+  spoke_hole_count: number | string | null
+  left_side_lacing_pattern: string
+  right_side_lacing_pattern: string
   bead_seat_diameter_mm: number | string | null
-  material: string
+  rim_material: string
+  hub_material: string
+  spoke_material: string
   brake_interface: string
   rim_profile: string
   tire_system: string
   rim_depth_mm: number | string | null
   rim_internal_width_mm: number | string | null
   rim_external_width_mm: number | string | null
-  hub_interface: string
   freehub_body: string
   spoke_type: string
   weight_g: number | string | null
@@ -31,17 +33,19 @@ export interface WheelsetSpecificationForm {
 
 const createEmptyWheelSpecificationForm = (): WheelsetProductWheelSpecificationForm => ({
   wheel_size: '',
-  spoke_hole_counts: '',
-  lacing_patterns: '',
+  spoke_hole_count: '',
+  left_side_lacing_pattern: '',
+  right_side_lacing_pattern: '',
   bead_seat_diameter_mm: '',
-  material: '',
+  rim_material: '',
+  hub_material: '',
+  spoke_material: '',
   brake_interface: '',
   rim_profile: '',
   tire_system: '',
   rim_depth_mm: '',
   rim_internal_width_mm: '',
   rim_external_width_mm: '',
-  hub_interface: '',
   freehub_body: '',
   spoke_type: '',
   weight_g: '',
@@ -73,21 +77,21 @@ const splitList = (value: unknown): string[] => (Array.isArray(value) ? value.ma
   .filter(Boolean)
 
 const normalizeWheelsetWheelSpecificationForSubmission = (specification: WheelsetProductWheelSpecificationForm) => {
-  const spokeHoleCounts = splitList(specification.spoke_hole_counts).map(Number)
-  const lacingPatterns = splitList(specification.lacing_patterns)
   return {
     wheel_size: String(specification.wheel_size || '').trim(),
-    spoke_hole_counts: spokeHoleCounts,
-    lacing_patterns: lacingPatterns,
+    spoke_hole_count: optionalNumber(specification.spoke_hole_count),
+    left_side_lacing_pattern: String(specification.left_side_lacing_pattern || '').trim(),
+    right_side_lacing_pattern: String(specification.right_side_lacing_pattern || '').trim(),
     bead_seat_diameter_mm: optionalNumber(specification.bead_seat_diameter_mm),
-    material: optionalText(specification.material),
+    rim_material: optionalText(specification.rim_material),
+    hub_material: optionalText(specification.hub_material),
+    spoke_material: optionalText(specification.spoke_material),
     brake_interface: optionalText(specification.brake_interface),
     rim_profile: optionalText(specification.rim_profile),
     tire_system: optionalText(specification.tire_system),
     rim_depth_mm: optionalNumber(specification.rim_depth_mm),
     rim_internal_width_mm: optionalNumber(specification.rim_internal_width_mm),
     rim_external_width_mm: optionalNumber(specification.rim_external_width_mm),
-    hub_interface: optionalText(specification.hub_interface),
     freehub_body: optionalText(specification.freehub_body),
     spoke_type: optionalText(specification.spoke_type),
     weight_g: optionalNumber(specification.weight_g),
@@ -96,7 +100,7 @@ const normalizeWheelsetWheelSpecificationForSubmission = (specification: Wheelse
 }
 
 export const normalizeWheelsetSpecificationForSubmission = (specification: WheelsetSpecificationForm) => ({
-  schema_version: 1,
+  schema_version: 4,
   riding_uses: [...specification.riding_uses],
   front_wheel: normalizeWheelsetWheelSpecificationForSubmission(specification.front_wheel),
   rear_wheel: normalizeWheelsetWheelSpecificationForSubmission(specification.rear_wheel),
@@ -110,18 +114,20 @@ const formTextFromList = (value: unknown): string => Array.isArray(value) ? valu
 const wheelSpecificationFormFromProduct = (value: Record<string, any> | undefined): WheelsetProductWheelSpecificationForm => ({
   ...createEmptyWheelSpecificationForm(),
   ...(value || {}),
-  spoke_hole_counts: formTextFromList(value?.spoke_hole_counts),
-  lacing_patterns: formTextFromList(value?.lacing_patterns),
+  spoke_hole_count: value?.spoke_hole_count ?? '',
 })
 
-export const createWheelsetSpecificationFormFromProduct = (value: Record<string, any> | null | undefined): WheelsetSpecificationForm => ({
-  riding_uses: Array.isArray(value?.riding_uses) ? value.riding_uses.map(String) : [],
-  front_wheel: wheelSpecificationFormFromProduct(value?.front_wheel),
-  rear_wheel: wheelSpecificationFormFromProduct(value?.rear_wheel),
-  net_weight_g: value?.net_weight_g ?? '',
-  max_system_weight_kg: value?.max_system_weight_kg ?? '',
-  certifications: formTextFromList(value?.certifications),
-})
+export const createWheelsetSpecificationFormFromProduct = (value: Record<string, any> | null | undefined): WheelsetSpecificationForm => {
+  if (value?.schema_version !== 4) throw new Error('轮组产品规格版本不匹配，请先完成数据库和服务升级')
+  return {
+    riding_uses: Array.isArray(value.riding_uses) ? value.riding_uses.map(String) : [],
+    front_wheel: wheelSpecificationFormFromProduct(value.front_wheel),
+    rear_wheel: wheelSpecificationFormFromProduct(value.rear_wheel),
+    net_weight_g: value.net_weight_g ?? '',
+    max_system_weight_kg: value.max_system_weight_kg ?? '',
+    certifications: formTextFromList(value.certifications),
+  }
+}
 
 const validateTextList = (value: string, fieldLabel: string, maximumBytes: number, errors: string[]): string[] => {
   const items = splitList(value)
@@ -145,15 +151,17 @@ const validateWheelsetWheel = (
   if (!String(specification.wheel_size || '').trim()) errors.push(`${positionLabel}必须填写轮径`)
   if (new TextEncoder().encode(String(specification.wheel_size || '').trim()).length > 32) errors.push(`${positionLabel}轮径不能超过 32 个字节`)
 
-  const holeCounts = validateTextList(specification.spoke_hole_counts, `${positionLabel}孔数`, 8, errors)
-  if (!holeCounts.length) errors.push(`${positionLabel}至少填写一个支持孔数`)
-  for (const countText of holeCounts) {
-    const count = Number(countText)
-    if (!Number.isInteger(count) || count < 1 || count > 128) errors.push(`${positionLabel}孔数必须是 1 到 128 之间的整数`)
-  }
+  const spokeHoleCount = Number(specification.spoke_hole_count)
+  if (!Number.isInteger(spokeHoleCount) || spokeHoleCount < 1 || spokeHoleCount > 128) errors.push(`${positionLabel}辐条孔数必须是 1 到 128 之间的整数`)
 
-  const lacingPatterns = validateTextList(specification.lacing_patterns, `${positionLabel}编法`, 64, errors)
-  if (!lacingPatterns.length) errors.push(`${positionLabel}至少填写一个支持编法`)
+  for (const [key, sideLabel] of [
+    ['left_side_lacing_pattern', '左侧'],
+    ['right_side_lacing_pattern', '右侧'],
+  ] as const) {
+    const pattern = String(specification[key] || '').trim()
+    if (!pattern) errors.push(`${positionLabel}必须填写${sideLabel}辐条编法`)
+    if (new TextEncoder().encode(pattern).length > 64) errors.push(`${positionLabel}${sideLabel}辐条编法不能超过 64 个字节`)
+  }
 
   const optionalMeasurements: Array<[keyof WheelsetProductWheelSpecificationForm, string]> = [
     ['bead_seat_diameter_mm', `${positionLabel}BSD`],
@@ -172,11 +180,12 @@ const validateWheelsetWheel = (
   }
 
   const optionalTextLimits: Array<[keyof WheelsetProductWheelSpecificationForm, string, number]> = [
-    ['material', `${positionLabel}材质`, 120],
+    ['rim_material', `${positionLabel}车圈材质`, 120],
+    ['hub_material', `${positionLabel}花鼓材质`, 120],
+    ['spoke_material', `${positionLabel}辐条材质`, 120],
     ['brake_interface', `${positionLabel}制动接口`, 80],
     ['rim_profile', `${positionLabel}胎圈结构`, 80],
     ['tire_system', `${positionLabel}轮胎系统`, 80],
-    ['hub_interface', `${positionLabel}花鼓接口`, 120],
     ['freehub_body', `${positionLabel}塔基`, 120],
     ['spoke_type', `${positionLabel}辐条类型`, 120],
   ]

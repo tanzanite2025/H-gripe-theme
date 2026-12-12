@@ -10,18 +10,34 @@
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="submitSpokeRepairKitProductForm">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
           <DialogTitle>{{ mode === 'create' ? '新建辐条修补件' : '编辑辐条修补件' }}</DialogTitle>
-      <DialogDescription>商品资料、清关、成本、媒体和发布设置独立维护；适配轮组型号是修补件专用的购买选项。</DialogDescription>
         </DialogHeader>
 
-        <ProductEditorSectionNavigation :sections="spokeRepairKitEditorSections" :scroll-container="scrollContainer" />
+        <div class="grid shrink-0 grid-cols-1 gap-3 border-b px-5 py-3 md:grid-cols-3">
+          <AdminFormField label="商品分类" inline required :error="errors.category">
+            <Input :model-value="categoryDisplayPath" class="truncate" aria-label="商品分类" disabled />
+          </AdminFormField>
+          <AdminFormField label="语言" inline required :error="errors.locale">
+            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
+          </AdminFormField>
+          <AdminFormField label="主基准币种" inline required :error="errors.currency">
+            <Input v-model="form.currency" class="font-mono uppercase" disabled />
+          </AdminFormField>
+        </div>
+
+        <ProductEditorStepNavigation
+          :steps="spokeRepairKitEditorSteps"
+          :active-step-id="activeStepId"
+          :disabled="submitting"
+          @select-step="selectProductEditorStep"
+        />
 
         <div ref="scrollContainer" class="min-h-0 min-w-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 pt-4 [scrollbar-gutter:stable]" @wheel.stop @touchmove.stop>
-          <AdminFormSection id="spoke-repair-kit-basic-information" tabindex="-1" title="基础信息">
+          <AdminFormSection v-if="activeStepId === 'product-details'" id="spoke-repair-kit-basic-information" tabindex="-1" title="基础信息">
             <div class="grid gap-4 md:grid-cols-3">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="clearSpokeRepairKitFormError('name')" />
               </AdminFormField>
-              <AdminFormField label="商品品牌" description="品牌会用于前台详情、SEO 和 Merchant 数据。">
+              <AdminFormField label="商品品牌">
                 <Select :model-value="form.brand_id || '__none__'" @update:model-value="setSpokeRepairKitProductBrand($event)">
                   <SelectTrigger class="w-full"><SelectValue placeholder="未设置品牌" /></SelectTrigger>
                   <SelectContent>
@@ -32,17 +48,8 @@
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="商品分类" required :error="errors.category">
-                <Input :model-value="categoryDisplayPath" aria-label="商品分类" disabled />
-              </AdminFormField>
               <AdminFormField label="Slug" required :error="errors.slug">
                 <Input v-model="form.slug" class="font-mono" placeholder="例如 dt-swiss-spoke-repair-kit" @input="clearSpokeRepairKitFormError('slug')" />
-              </AdminFormField>
-              <AdminFormField label="语言" required :error="errors.locale" :description="mode === 'edit' ? '编辑商品时语言已锁定；如需其他语言，请新建对应语种商品。' : ''">
-                <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
-              </AdminFormField>
-              <AdminFormField label="主基准币种" required :error="errors.currency" description="商品和 SKU 的金额使用这个基准币种。">
-                <Input v-model="form.currency" class="font-mono uppercase" disabled />
               </AdminFormField>
               <AdminFormField label="简短描述" class="md:col-span-2">
                 <Textarea v-model="form.short_description" class="min-h-20" placeholder="用于列表和摘要展示" />
@@ -54,6 +61,7 @@
           </AdminFormSection>
 
           <ProductCustomsSection
+            v-if="activeStepId === 'customs-information'"
             id="spoke-repair-kit-customs-information"
             tabindex="-1"
             :form="form"
@@ -66,7 +74,7 @@
             @clear-error="clearSpokeRepairKitFormError"
           />
 
-          <AdminFormSection id="spoke-repair-kit-compatible-wheelsets" tabindex="-1" title="适配轮组型号" description="只能从已核验的轮组型号目录中多选；这些型号会直接成为前台买家的单选项。">
+          <AdminFormSection v-if="activeStepId === 'fitment'" id="spoke-repair-kit-compatible-wheelsets" tabindex="-1" title="适配轮组型号" description="只能从已核验的轮组型号目录中多选；这些型号会直接成为前台买家的单选项。">
             <SpokeRepairKitModelPicker
               :models="models"
               :selected-keys="form.model_keys"
@@ -78,18 +86,32 @@
             <p v-if="errors.model_keys" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.model_keys }}</p>
           </AdminFormSection>
 
-          <AdminFormSection id="spoke-repair-kit-sales-variants" tabindex="-1" title="销售 SKU" description="修补包使用一个销售 SKU；价格、重量和库存仍按现有 SKU 字段保存。">
-            <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-5">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="spoke-repair-kit-sales-variants" tabindex="-1" title="销售 SKU" description="修补包使用一个销售 SKU；价格、成本、重量和库存按 SKU 维护。">
+            <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-6">
               <AdminFormField label="SKU" required :error="errors.variants">
                 <Input v-model="defaultSpokeRepairKitSalesVariant.sku" class="font-mono" placeholder="例如 DT-SPOKE-KIT" @input="clearSpokeRepairKitFormError('variants')" />
               </AdminFormField>
               <AdminFormField label="价格" required :error="errors.variants">
                 <Input v-model="defaultSpokeRepairKitSalesVariant.price" inputmode="decimal" type="text" placeholder="例如 29.90" @input="clearSpokeRepairKitFormError('variants')" />
               </AdminFormField>
+              <AdminFormField v-if="supplierCostVisible && supplierCostDrafts[0]" label="成本">
+                <ProductVariantSupplierCostDialog
+                  :variant="defaultSpokeRepairKitSalesVariant"
+                  :draft="supplierCostDrafts[0]"
+                  :currency="form.currency"
+                  :can-edit="supplierCostCanEdit"
+                  :loading="supplierCostLoading"
+                  :saving="supplierCostSaving"
+                  :pending="supplierCostPending"
+                  :error="supplierCostError"
+                  :last-saved-at="supplierCostLastSavedAt"
+                  @retry="retrySpokeRepairKitSupplierCostSave"
+                />
+              </AdminFormField>
               <AdminFormField label="重量（克）">
                 <Input v-model.number="defaultSpokeRepairKitSalesVariant.weight_grams" type="number" min="0" step="1" />
               </AdminFormField>
-              <AdminFormField label="线路计费模板" description="仅用于这个 SKU，可选择一个或多个模板。">
+              <AdminFormField label="线路计费模板" description-on-demand description="仅用于这个 SKU，可选择一个或多个模板。">
                 <ProductShippingBillingTemplateSelectionDialog
                   v-model="defaultSpokeRepairKitSalesVariant.shipping_template_ids"
                   :shipping-templates="shippingTemplates"
@@ -102,21 +124,8 @@
             </div>
           </AdminFormSection>
 
-          <ProductProfitabilitySection
-            v-if="supplierCostVisible"
-            :variants="form.variants"
-            :drafts="supplierCostDrafts"
-            :currency="form.currency"
-            :can-edit="supplierCostCanEdit"
-            :loading="supplierCostLoading"
-            :saving="supplierCostSaving"
-            :pending="supplierCostPending"
-            :error="supplierCostError"
-            :last-saved-at="supplierCostLastSavedAt"
-            @retry="retrySpokeRepairKitSupplierCostSave"
-          />
-
           <ProductMediaSection
+            v-if="activeStepId === 'media'"
             id="spoke-repair-kit-media-section"
             tabindex="-1"
             :media-items="form.media"
@@ -132,6 +141,7 @@
           />
 
           <ProductPublishingSection
+            v-if="activeStepId === 'publishing'"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
@@ -143,6 +153,8 @@
 
         <DialogFooter class="mx-0 mb-0 w-full min-w-0 shrink-0 flex-wrap border-t px-5 py-3 overflow-visible">
           <Button type="button" variant="outline" @click="emit('update:open', false)">取消</Button>
+          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">上一步</Button>
+          <Button v-if="activeStepIndex < spokeRepairKitEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">下一步</Button>
           <Button type="submit" :disabled="submitting || supplierCostPending">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
             {{ supplierCostPending ? '请先处理成本资料' : submitting ? '保存中' : (mode === 'create' ? '创建修补件商品' : '保存修补件商品') }}
@@ -155,30 +167,31 @@
 
 <script setup lang="ts">
 import { validateProductDeclarationIdentifiers } from '@/modules/product/productRequiredMerchantManufacturerAndOptionalStandardIdentifierValidation'
-import { computed, nextTick, reactive, ref, watch } from 'vue'
+import { computed, nextTick, reactive, ref, toRef, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import { toast } from 'vue-sonner'
 import productApi from '@/api/products'
 import spokeRepairKitCatalogApi, { type SpokeRepairKitCatalogModel } from '@/api/spokeRepairKitCatalog'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
-import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
+import ProductEditorStepNavigation from '@/components/admin/product/ProductEditorStepNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import ProductCustomsSection from '@/components/admin/product/ProductCustomsSection.vue'
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
-import ProductProfitabilitySection from '@/components/admin/product/ProductProfitabilitySection.vue'
+import ProductVariantSupplierCostDialog from '@/components/admin/product/ProductVariantSupplierCostDialog.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
 import ProductShippingBillingTemplateSelectionDialog from '@/components/admin/product/ProductShippingBillingTemplateSelectionDialog.vue'
 import SpokeRepairKitModelPicker from '@/components/admin/product/SpokeRepairKitModelPicker.vue'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { buildProductMediaFormValues } from '@/lib/productMedia'
 import { useProductMediaManager } from '@/composables/product/useProductMediaManager'
 import { useProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
+import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
 
 interface BrandRecord { id: number | string; name: string; is_enabled?: boolean }
 interface LanguageOption { value: string; label: string }
@@ -195,12 +208,13 @@ interface CustomsClassificationRecord {
   status?: string
 }
 
-const spokeRepairKitEditorSections = [
-  { id: 'spoke-repair-kit-basic-information', label: '基础识别' },
-  { id: 'spoke-repair-kit-customs-information', label: '清关资料' },
-  { id: 'spoke-repair-kit-compatible-wheelsets', label: '适配型号' },
-  { id: 'spoke-repair-kit-sales-variants', label: 'SKU 与成本' },
-  { id: 'spoke-repair-kit-media-section', label: '媒体与发布' },
+const spokeRepairKitEditorSteps = [
+  { id: 'product-details', label: '基础信息', errorKeys: ['category', 'name', 'slug', 'locale', 'currency', 'description'] },
+  { id: 'customs-information', label: '清关资料', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
+  { id: 'fitment', label: '适配型号', errorKeys: ['model_keys'] },
+  { id: 'sales-variants', label: 'SKU 与成本', errorKeys: ['variants'] },
+  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
+  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
 ]
 
 const props = withDefaults(defineProps<{
@@ -248,6 +262,19 @@ const modelsLoading = ref(false)
 const modelsError = ref('')
 const submitting = ref(false)
 const errors = reactive<Record<string, string>>({})
+const spokeRepairKitStepErrors = computed(() => errors)
+const {
+  activeStepId,
+  activeStepIndex,
+  selectProductEditorStep,
+  moveToPreviousProductEditorStep,
+  moveToNextProductEditorStep,
+} = useProductEditorStepNavigation({
+  steps: spokeRepairKitEditorSteps,
+  open: toRef(props, 'open'),
+  errors: spokeRepairKitStepErrors,
+  scrollContainer,
+})
 
 const createEmptySpokeRepairKitSalesVariant = (overrides: Record<string, any> = {}): Record<string, any> => ({
   id: null,

@@ -7,22 +7,10 @@ import (
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/pkg/locales"
 	"commerce-platform/internal/repository"
-
-	"github.com/glebarez/sqlite"
-	"gorm.io/gorm"
 )
 
 func TestProductCategoryListPublicLocalizesTreeAndFallsBackToDefaults(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(
-		&product.ProductCategory{},
-		&product.ProductCategoryTranslation{},
-	); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+	db := newProductCategoryServiceTestDatabase(t)
 
 	root := product.ProductCategory{
 		Name:        "Wheel Parts",
@@ -102,16 +90,7 @@ func TestProductCategoryListPublicLocalizesTreeAndFallsBackToDefaults(t *testing
 }
 
 func TestProductCategoryListIncludesTranslationSummary(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(
-		&product.ProductCategory{},
-		&product.ProductCategoryTranslation{},
-	); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+	db := newProductCategoryServiceTestDatabase(t)
 
 	category := product.ProductCategory{
 		Name:      "Wheel Parts",
@@ -157,14 +136,8 @@ func TestProductCategoryListIncludesTranslationSummary(t *testing.T) {
 	}
 }
 
-func TestSpokeRepairKitCategoryCannotBeRenamedOrDisabled(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(&product.ProductCategory{}, &product.ProductCategoryTranslation{}); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+func TestSpokeRepairKitCategoryAllowsDisablingAndProtectsIdentity(t *testing.T) {
+	db := newProductCategoryServiceTestDatabase(t)
 
 	parent := product.ProductCategory{
 		Name:      "Wheel Components",
@@ -187,7 +160,7 @@ func TestSpokeRepairKitCategoryCannotBeRenamedOrDisabled(t *testing.T) {
 	}
 
 	service := NewProductCategoryService(repository.NewProductCategoryRepository(db))
-	_, err = service.Update(category.ID, ProductCategoryInput{
+	_, err := service.Update(category.ID, ProductCategoryInput{
 		ParentID:  &parent.ID,
 		Name:      category.Name,
 		Slug:      "spoke-repair-kits-renamed",
@@ -197,25 +170,19 @@ func TestSpokeRepairKitCategoryCannotBeRenamedOrDisabled(t *testing.T) {
 		t.Fatalf("rename error = %v, want system protection", err)
 	}
 
-	_, err = service.Update(category.ID, ProductCategoryInput{
+	updated, err := service.Update(category.ID, ProductCategoryInput{
 		ParentID:  &parent.ID,
 		Name:      category.Name,
 		Slug:      category.Slug,
 		IsEnabled: false,
 	})
-	if !errors.Is(err, ErrProductCategorySystemProtected) {
-		t.Fatalf("disable error = %v, want system protection", err)
+	if err != nil || updated.IsEnabled {
+		t.Fatalf("expected system category to be disabled, result=%+v err=%v", updated, err)
 	}
 }
 
-func TestSpokesSystemCategoryAllowsReparentingAndProtectsIdentityAndEnablement(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(&product.ProductCategory{}, &product.ProductCategoryTranslation{}); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+func TestSpokesSystemCategoryAllowsDisablingAndProtectsIdentity(t *testing.T) {
+	db := newProductCategoryServiceTestDatabase(t)
 
 	parent := product.ProductCategory{
 		Name:      "Wheel Components",
@@ -252,14 +219,24 @@ func TestSpokesSystemCategoryAllowsReparentingAndProtectsIdentityAndEnablement(t
 		t.Fatalf("expected spokes category to move under the selected parent, result=%+v err=%v", updated, err)
 	}
 
-	for _, input := range []ProductCategoryInput{
-		{ParentID: &otherParent.ID, Name: category.Name, Slug: "spokes-renamed", IsEnabled: true},
-		{ParentID: &otherParent.ID, Name: category.Name, Slug: category.Slug, IsEnabled: false},
-	} {
-		_, err = service.Update(category.ID, input)
-		if !errors.Is(err, ErrProductCategorySystemProtected) {
-			t.Fatalf("update error = %v, want system protection", err)
-		}
+	_, err = service.Update(category.ID, ProductCategoryInput{
+		ParentID:  &otherParent.ID,
+		Name:      category.Name,
+		Slug:      "spokes-renamed",
+		IsEnabled: true,
+	})
+	if !errors.Is(err, ErrProductCategorySystemProtected) {
+		t.Fatalf("rename error = %v, want system protection", err)
+	}
+
+	updated, err = service.Update(category.ID, ProductCategoryInput{
+		ParentID:  &otherParent.ID,
+		Name:      category.Name,
+		Slug:      category.Slug,
+		IsEnabled: false,
+	})
+	if err != nil || updated.IsEnabled {
+		t.Fatalf("expected system category to be disabled, result=%+v err=%v", updated, err)
 	}
 	if err = service.Delete(category.ID); !errors.Is(err, ErrProductCategorySystemProtected) {
 		t.Fatalf("delete error = %v, want system protection", err)
@@ -267,16 +244,7 @@ func TestSpokesSystemCategoryAllowsReparentingAndProtectsIdentityAndEnablement(t
 }
 
 func TestProductCategorySEOUpdateDoesNotPersistDescriptionAsIntro(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(
-		&product.ProductCategory{},
-		&product.ProductCategoryTranslation{},
-	); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+	db := newProductCategoryServiceTestDatabase(t)
 
 	category := product.ProductCategory{
 		Name:        "Road Wheels",
@@ -312,16 +280,7 @@ func TestProductCategorySEOUpdateDoesNotPersistDescriptionAsIntro(t *testing.T) 
 }
 
 func TestBuildProductBreadcrumbUsesEnabledCategoryAncestors(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(
-		&product.ProductCategory{},
-		&product.ProductCategoryTranslation{},
-	); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+	db := newProductCategoryServiceTestDatabase(t)
 
 	root := product.ProductCategory{
 		Name:      "Road Wheels",
@@ -391,16 +350,7 @@ func TestProductCategoryRoutePathRejectsInconsistentAncestorDepths(t *testing.T)
 }
 
 func TestBuildProductBreadcrumbDoesNotExposePartialDisabledCategoryPath(t *testing.T) {
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(
-		&product.ProductCategory{},
-		&product.ProductCategoryTranslation{},
-	); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+	db := newProductCategoryServiceTestDatabase(t)
 
 	root := product.ProductCategory{
 		Name:      "Hidden Wheels",

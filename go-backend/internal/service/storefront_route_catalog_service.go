@@ -127,18 +127,19 @@ const (
 // by the admin polling API. The catalog persists only the latest result for
 // each current URL, independently of the lifetime of this progress tracker.
 type StorefrontRouteCatalogCheckTask struct {
-	ID        string                             `json:"task_id"`
-	Status    string                             `json:"status"`
-	StartedAt time.Time                          `json:"started_at"`
-	UpdatedAt time.Time                          `json:"updated_at"`
-	EndedAt   *time.Time                         `json:"ended_at,omitempty"`
-	Locale    string                             `json:"locale,omitempty"`
-	Checked   int                                `json:"checked"`
-	Eligible  int                                `json:"eligible"`
-	Remaining int                                `json:"remaining"`
-	BatchSize int                                `json:"batch_size"`
-	Summary   StorefrontRouteCatalogCheckSummary `json:"summary"`
-	Error     string                             `json:"error,omitempty"`
+	ID                string                             `json:"task_id"`
+	Status            string                             `json:"status"`
+	StartedAt         time.Time                          `json:"started_at"`
+	UpdatedAt         time.Time                          `json:"updated_at"`
+	EndedAt           *time.Time                         `json:"ended_at,omitempty"`
+	Locale            string                             `json:"locale,omitempty"`
+	FullLocaleCatalog bool                               `json:"full_locale_catalog"`
+	Checked           int                                `json:"checked"`
+	Eligible          int                                `json:"eligible"`
+	Remaining         int                                `json:"remaining"`
+	BatchSize         int                                `json:"batch_size"`
+	Summary           StorefrontRouteCatalogCheckSummary `json:"summary"`
+	Error             string                             `json:"error,omitempty"`
 }
 
 type storefrontRouteCatalogCheckTask struct {

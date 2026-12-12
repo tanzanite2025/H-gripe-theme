@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Bisiklet İç Lastiği Nasıl Seçilir",
+    "summary": "Lastiğinizin ETRTO çapını ve genişlik aralığını eşleştirin, Presta, Schrader veya Dunlop jant deliği uyumluluğunu kontrol edin ve bütil, lateks ve TPU arasından seçim yapın. Satın almadan önce valf uzunluklarını, pompa kafası kavramasını ve uzatıcıları karşılaştırmak için jant derinliği hesaplayıcıyı kullanın.",
+    "publisher": "Yayınlayan: {brand}",
+    "breadcrumbLabel": "Ekmek kırıntısı",
+    "home": "Ana Sayfa",
+    "tools": "Araçlar",
+    "tireGuides": "Lastik Kılavuzları",
+    "contentsLabel": "Bu sayfada",
+    "contents": {
+      "size": "Beden ve ETRTO",
+      "valves": "Vana çeşitleri",
+      "materials": "Malzemeler ve modeller",
+      "installation": "Kurulum detayları",
+      "calculator": "Valf uzunluğu hesaplayıcı",
+      "references": "Üretici referansları"
+    }
+  },
+  "references": {
+    "title": "Üretici referansları ve donanım sınırları",
+    "source1": {
+      "title": "Schwalbe: lastik boyutları ve ETRTO",
+      "description": "Lastik genişliği ve damak yuvası çapı işaretlerinin yanı sıra lastik ve jant boyutu uyumluluğunu açıklar."
+    },
+    "source2": {
+      "title": "Tubolito: TPU tüpü SSS",
+      "description": "Ürüne özel montaj, tamir ve şişirme talimatlarını verir. Tubolito CO2'ye izin veriyor ancak gaz kaybının daha hızlı olduğunu belirtiyor; özel tüpünüz için talimatları kontrol edin."
+    },
+    "scope": "Bu kaynaklar boyutlandırma açıklamasını ve ürüne özel TPU kılavuzunu desteklemektedir. Hesaplayıcı bir jantın, valfin veya contanın ölçülmüş sertifikasyonunu değil, bir referans modelini kullanır. Gerçek boyutları, jant-fren ısı sınırlarını, valf göbeği tasarımını ve CO2 uyumluluğunu ilgili üreticiden doğrulayın."
+  },
+  "calculatorInstructions": {
+    "title": "Valf uzunluğu hesaplayıcı nasıl kullanılır?",
+    "steps": {
+      "measureRim": {
+        "name": "Jant derinliğini ölçün",
+        "text": "Jant üreticisinin spesifikasyonuna veya ölçümünüze göre jant derinliğini milimetre cinsinden girin. Supap geçişini ve supap tabanını kontrol edin: Nominal kasnak derinliği tek başına her kasnak profilini tanımlamaz."
+      },
+      "measurePumpGrip": {
+        "name": "Pompa başlığı kavramanızı kontrol edin",
+        "text": "Pompa kafanızın kavraması ve mühürlemesi gereken düz, erişilebilir valf uzunluğunu girin. Tüm pompaların aynı maruziyete ihtiyaç duyduğunu varsaymak yerine, kendi pompa basma yüksekliğinizin gereksinimini kullanın."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Ölçüm belirsizliğine izin verin",
+        "text": "Ölçüm toleransınızı temsil edecek şekilde jant derinliği belirsizliğini ayarlayın. Ortaya çıkan aralıktaki pozlamayı ve marjı inceleyin."
+      },
+      "chooseSelectionMode": {
+        "name": "Otomatik ve manuel seçimi karşılaştırın",
+        "text": "Referans önerisi için otomatik modu kullanın. Belirli bir taban valfi ve genişletici kombinasyonunu test etmek için manuel moda geçin."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Pozlamayı ve referans matrisini inceleyin",
+        "text": "Açıkta kalan uzunluğu ve montaj marjını matrisle karşılaştırın. Belirsizlik aralığınız genelinde yeterli pompa tutuşuna sahip bir kombinasyon tercih edin."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Valfin ve genişleticinin gerçek uyumunu doğrulayın",
+        "text": "Valf çekirdeğinin çıkarılabilir olup olmadığını ve borunun desteklediği genişleticinin tasarımını kontrol edin. Satın almadan veya şişirmeden önce üreticiden diş açma, conta ve kurulum talimatlarını doğrulayın."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "İç boru kılavuz bölümleri",
+    "introduction": "Giriş",
+    "introductionDescription": "Hesap makinesini açmadan önce boyut, valf, malzeme ve model temellerini inceleyin.",
+    "calculator": "Hesap Makinesi",
+    "calculatorDescription": "Valf uzunluğunu, uzatıcıları ve etkili açıklığı incelemek için jant derinliği ve pompa kafası parametrelerini girin."
+  },
+  "steps": {
+    "size": {
+      "title": "Bedeninizi Seçin",
+      "description": "ETRTO veya inç ölçüsü gibi gerekli tüm ebat bilgileri lastiğinizin yanağında mevcuttur.",
+      "etrtoExample": "Örnek: 28-622, 28 mm nominal lastik genişliği ve 622 mm damak yuvası çapı anlamına gelir. Aynı 622 mm çap ve 28 mm'yi içeren genişlik aralığı için belirtilen bir tüp seçin.",
+      "widthRangeExample": "25–32-622 işaretli bir iç lastik, belirtilen genişlik aralığı dahilinde bir 28-622 lastik içerir. Bir 35–47-622 tüpü bunu yapmaz; 622 mm çapın paylaşılması yeterli değildir.",
+      "markingCaution": "700C ve inç etiketleri tek başına doğru genişlik aralığını oluşturmaz. ETRTO işaretini ve boru üreticisinin uyumluluk listesini doğrulayın, ardından valf ve fren sistemi uyumluluğunu kontrol edin.",
+      "markingsLink": "ETRTO, inç ve 700C lastik işaretlerini nasıl okuyacağınızı öğrenin"
+    },
+    "valve": {
+      "title": "Vana Tipini Seçin"
+    },
+    "model": {
+      "title": "Malzeme ve Model Seçiniz"
+    }
+  },
+  "actions": {
+    "findTube": "Tüpümü Bul"
+  },
+  "valves": {
+    "introduction": "Önce valf şeklini tanımlayın, ardından jant deliğinin minimum etkin çapından uyumluluğu doğrulayın. Valf tipi, delik boyutu ve tüpsüz contanın tümü aynı olmalıdır; Lastik ebadı tek başına yeterli değildir.",
+    "imageOverviewAlt": "Schwalbe iç boru valf tipleri ve uzunlukları: Schrader, Dunlop ve Presta",
+    "av": {
+      "type": "Otomatik / Schrader",
+      "description": "Genellikle yaklaşık 8.5 mm'lik bir delik kullanır. İç lastiklerle donatılmış bazı dağ ve banliyö bisikletlerinde bulunur; Schrader uyumlu bir pompa kafası kullanın.",
+      "fit": "Uyum kontrolü: jantın açıkça bir Schrader/AV deliğini desteklediğini doğrulayın; bir deliği genişletmeyin veya büyük bir valfi Presta jantına zorla sokmayın."
+    },
+    "dv": {
+      "type": "Dunlop / Woods",
+      "description": "Şehir bisikletlerinde ve bazı Avrupa bisikletlerinde bulunan geleneksel bir valf. Delik boyutu ve tespit donanımı jant ve valf versiyonuna göre değişiklik gösterebilir, dolayısıyla görünüm tek başına yeterli değildir.",
+      "fit": "Yerleşim kontrolü: jant deliğini ölçün ve valf özelliklerini onaylayın; AV veya SV ölçümünü körü körüne uygulamayın."
+    },
+    "sv": {
+      "type": "Presta / Fransızca",
+      "description": "Genellikle yaklaşık 6 mm'lik bir delik kullanır. Yol bisikletlerinde, çakıl bisikletlerinde ve birçok derin karbon jantta yaygındır; yerel uzunluklar arasında 40, 50, 60, 80 ve 100 mm bulunur.",
+      "fit": "Uyum kontrolü: yol, çakıl ve ana akım dağ bisikleti iç lastiksiz tekerlek setleri genellikle Presta'yı kullanır. Bir iç lastik seçerken jantın orijinal supap özelliklerini eşleştirin ve delik çapını ve supap uzunluğunu kontrol edin."
+    },
+    "measure": {
+      "title": "Janta hangi valfin uyduğunu nasıl doğrularım?",
+      "stepOne": "Presta/SV, Schrader/AV veya Dunlop/DV için jant etiketini, kılavuzu veya üretici spesifikasyonunu kontrol edin. Borusuz bir jant için ayrıca valf tabanını ve sızdırmazlık profilini de onaylayın.",
+      "stepTwo": "Lastiği ve iç lastiği sökün, ardından jant deliğinin en dar kısmını kumpasla ölçün. Dış havşayı, pahı, rondelayı veya valf tabanının dışını ölçmeyin.",
+      "stepThree": "Ölçülen deliği aşağıdaki referans aralıklarıyla karşılaştırın, ardından borunun valf kökü şeklini ve jant üreticisinin talimatlarını doğrulayın. Boyut belirsiz olduğunda jantın orijinal valf özelliklerini koruyun.",
+      "warning": "Çok küçük bir delik vanayı sıkıştırabilir veya geçmesini engelleyebilir; çok büyük bir delik valfin hareket etmesine ve boru kökünü aşındırmasına neden olur. Kendiniz daha büyük bir karbon jantı delmeyin. Bir redüksiyonu, rondelayı veya salmastrayı yalnızca üretici desteklediğinde kullanın."
+    },
+    "holeReference": {
+      "title": "Jant supap deliği çapı referansı",
+      "headers": {
+        "valve": "Vana",
+        "diameter": "Tipik minimum etkili delik"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Yaklaşık 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Yaklaşık 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Çoğunlukla 8.5 mm'ye yakın; tam spesifikasyonu onaylayın"
+        }
+      },
+      "note": "Bunlar evrensel bir standart değil, ortak referans değerleridir. Pahlar, rondelalar ve valf tabanı gerçek uyumu değiştirebilir."
+    },
+    "tubeless": {
+      "title": "Tubeless jantta iç lastik hangi valfi kullanmalıdır?",
+      "description": "Yol, çakıl ve ana akım dağ bisikleti tubeless tekerlek setleri genellikle Presta'yı kullanır. Bir iç boru takarken, jantın orijinal valf özelliklerini eşleştirin ve jant derinliği ve pompa yüksekliği için yeterince uzun bir valf seçin. Ayrıca lastik ve jant kurulumunun bir iç lastikle desteklendiğini de doğrulayın."
+    }
+  },
+  "materials": {
+    "title": "Önce malzeme rotasını seçin",
+    "description": "Malzeme hava tutmayı, ağırlığı, montaj hissini ve bakımı değiştirir. Bir malzeme seçtikten sonra boyutu, valf uzunluğunu ve jant uyumluluğunu onaylayın.",
+    "butyl": {
+      "title": "Butil",
+      "description": "Kararlı hava tutma, dayanıklı yapı ve kolay maliyet ve bakım, onu işe gidip gelme, eğitim ve günlük tekerleklerin çoğu için uygun hale getirir.",
+      "fit": "Güvenilirlik ve kolay bakım ilk sırada geldiğinde onu seçin."
+    },
+    "latex": {
+      "title": "Lateks",
+      "description": "Çekici bir yuvarlanma hissi ve ağırlık sunabilir, ancak genellikle sıkışmayı veya bükülmeyi önlemek için daha sık şişirilmeye ve dikkatli kuruluma ihtiyaç duyar.",
+      "fit": "Daha sık kontrol ve bakım konusunda rahat olduğunuzda seçin."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Hafif ve kompakt saklama kıyafeti sürücüleri, düşük ağırlığa ve küçük bir yedek parçaya odaklanmıştır. Onarım, valf kökleri ve kilitli somunlar için marka talimatlarını izleyin.",
+      "fit": "Tam modelin kurulum, onarım ve valf aksesuarı gereksinimlerini onayladıktan sonra seçin."
+    }
+  },
+  "advanced": {
+    "title": "Teknisyen düzeyinde arızaya dayanıklı bilgi",
+    "description": "Supap kökü ömrünü ve derin jantlarda güvenilir şişirmeyi doğrudan etkileyen, gözden kaçması kolay iki montaj kontrolü.",
+    "carbonValveHole": {
+      "title": "Karbon jant frezeleri TPU valf boynunu kesebilir",
+      "description": "Birçok ultra hafif TPU tüpün duvarları 0.3 mm civarındadır, ancak tam kalınlık modele bağlıdır. Tamamlanmamış bir karbon jantlı supap deliği, bir çapak veya gevşek bir metal gövde, şişirme ve sürüş sırasında supap kökünde bir kesik oluşturabilir.",
+      "rule": "Takmadan önce deliği görerek ve dokunarak inceleyin. Jant üreticisinin spesifikasyonlarına uygun bir supap deliği pulu veya rondelası kullanın; asla bir tüpü çapaktan geçirmeye zorlamayın."
+    },
+    "co2Seal": {
+      "title": "CO₂ şişirme zayıf genişletici contayı daraltabilir",
+      "description": "Hızlı CO₂ genleşmesi vanayı soğutabilir ve sert bir şekilde sızdırmaz hale getirebilir. Sıradan veya düşük kaliteli bir O-halkası veya doğaçlama bir iplik bandı contası, hızlı şişirme sırasında sertleşebilir, büzülebilir veya sızıntı yapabilir.",
+      "rule": "RVC genişletici için, açıkça CO₂ ve düşük sıcaklık için derecelendirilmiş bir OEM conta kullanın. Spesifikasyon FKM'ye (floroelastomer) izin veriyorsa conta ve genişletici uyumluluk talimatlarını izleyin; FKM etiketi tek başına evrensel bir garanti değildir."
+    }
+  },
+  "fitment": {
+    "title": "Jant Derinliği, Supap Uzunluğu ve Uzatıcı Bağlantısı",
+    "description": "Nominal jant derinliğinden valf geçiş derinliğini tahmin edin, ardından boru ve genişleticiden etkili valf açıklığını kontrol edin. 6.5 mm ofset ve yapılandırılabilir pompa kafası kavrama eşikleri referans model parametreleridir; kurulumdan önce tam jant, boru ve pompa özelliklerini doğrulayın.",
+    "loading": "Valf montajı sonuçları arka uçtan yükleniyor…",
+    "error": "Valf takma hizmeti geçici olarak kullanılamıyor. Kısa süre sonra tekrar deneyin.",
+    "visuals": {
+      "title": "Valf geçişi ve maruz kalma diyagramı",
+      "description": "Gri jant, koyu doğal valf ve mavi genişletici, jant derinliği ve seçim moduyla güncellenir.",
+      "ariaLabel": "Jant derinliği, iç boru valfi, genişletici ve etkin açık uzunluk diyagramı",
+      "rimBase": "BSD temel referansı",
+      "outerLip": "Dış dudak ofseti",
+      "passageLabel": "{rimDepth} mm'de geçiş derinliği",
+      "tubeRoot": "Tüp kökü",
+      "tubeBody": "İç boru gövde",
+      "valveStem": "Doğal valf {valve} mm",
+      "extender": "+{extender} mm uzatıcı",
+      "exposed": "Açıkta {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Seçim modu",
+      "automaticMode": "Akıllı öneri",
+      "manualMode": "Manuel uyum kontrolü",
+      "rimDepth": "Nominal jant derinliği",
+      "rimDepthRange": "{min}–{max} mm arasında herhangi bir tam sayı girin; kaydırıcı 1 mm'lik adımlarla ayarlanır.",
+      "measurementNoteTitle": "Ölçüm esasını onaylayın",
+      "measurementNote": "Lastiğin dış çapını değil, jant üreticisinin nominal jant derinliğini girin. Seçilen ±{tolerance} mm her iki aralık sınırında da kontrol edilir; durum aralıkta değiştiğinde tam jant bölümünü onaylayın.",
+      "pumpHeadGripDepth": "Pompa kafası kavrama derinliği",
+      "pumpHeadGripDepthRange": "Pompa kafasının ne kadar valf milini güvenilir bir şekilde tutması gerekir: {min}–{max} mm.",
+      "rimDepthUncertainty": "Kenar derinliği ölçüm belirsizliği",
+      "rimDepthUncertaintyRange": "Aynı kurulumu nominal derinlikte ± seçilen değerde (0–{max} mm) gözden geçirin.",
+      "baseValveLength": "Yerel boru vana uzunluğu",
+      "extenderLength": "Uzatma uzunluğu",
+      "noExtender": "Genişletici yok"
+    },
+    "status": {
+      "optimal": {
+        "title": "Rahat pozlama",
+        "description": "Mevcut toplam uzunluk {totalLength} olup, {clearance} mm valf uzunluğu jantın ötesine açıktır. {preferredExposure} mm veya daha fazla olduğunda, pompa kafası genellikle daha stabil bir tutuşa sahiptir."
+      },
+      "marginal": {
+        "title": "Maruz kalma marjinaldir",
+        "description": "Mevcut toplam uzunluk {totalLength} olup, {clearance} mm valf uzunluğu jantın ötesine açıktır. {gripDepth} mm pompa kafası kavrama referansına ulaşır ancak çok az marj bırakır. Gömülü bir valf deliği veya farklı bir pompa kafasının daha fazla uzunluğa ihtiyacı olabilir."
+      },
+      "unsafe": {
+        "title": "Pozlama çok kısa",
+        "description": "Mevcut toplam uzunluk {totalLength} olup, yalnızca {clearance} mm valf uzunluğu jantın ötesinde açığa çıkar. {gripDepth} mm'nin altında, pompa kafasını vanaya doğru zorlamayın. Daha uzun bir iç tüp veya uyumlu bir genişletici kullanın."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Tahmini geçiş derinliği",
+      "passageFormula": "Jant derinliği {rimDepth} mm − dış dudak ofseti {offset} mm",
+      "totalValveLength": "Toplam montaj uzunluğu",
+      "totalValveWithExtender": "Yerli {valve} mm + genişletici {extender} mm",
+      "totalValveWithoutExtender": "Yalnızca yerel boru valfi",
+      "minimumRequiredLength": "Gerekli minimum toplam",
+      "preferredMinimumLength": "Tercih edilen toplam",
+      "lengthMargins": "Minimum marj {minimumMargin}; tercih edilen uzunluk kenar boşluğu {preferredMargin}",
+      "pumpHeadGripDepth": "Pompa kafası kavrama derinliği",
+      "preferredExposure": "Tercih edilen açık uzunluk",
+      "exposedLength": "Etkili açık uzunluk",
+      "exposedFormula": "Montajlı toplam uzunluk − geçiş derinliği",
+      "recommendation": "Güncel öneri",
+      "automaticRecommendation": "Referans kombinasyonu jant derinliği aralığından seçilir.",
+      "manualSelection": "Manuel kombinasyonlar açıklığı kontrol etmek içindir ve üretici spesifikasyonlarının yerine geçmez."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Arka uç, gereken minimum toplam {minimumLength} mm'ye ulaşan en kısa yerel valfi seçti.",
+      "shortestExtenderAssemblyReachesMinimum": "Yerel valf tek başına gereken minimum {minimumLength} mm toplamına ulaşamaz, dolayısıyla arka uç bunu başaran en kısa desteklenen düzeneği seçer.",
+      "manualCombination": "Bu manuel bir kombinasyondur; arka uç marjlarını hesaplar ancak bunu otomatik bir öneri olarak değerlendirmez."
+    },
+    "uncertainty": {
+      "title": "Ölçüm-hata aralığı incelemesi",
+      "description": "Mevcut montaj, jant derinliğinin {lower} ila {upper} mm'si (nominal ±{uncertainty} mm) arasında yeniden kontrol edilir.",
+      "lowerBound": "Alt sınır · {rimDepth} mm",
+      "upperBound": "Üst sınır · {rimDepth} mm",
+      "exposedLength": "Etkili maruz kalma",
+      "minimumMargin": "Minimum marj",
+      "stable": "Seçilen ölçüm aralığı boyunca durum {status} olarak kalır.",
+      "unstable": "Seçilen aralıkta durum değişir; En kötü durumu ({status}) kullanın ve kurulumdan önce yeniden ölçün."
+    },
+    "share": {
+      "title": "Bu hesaplamayı paylaş",
+      "description": "Bağlantı, mevcut hesaplama girişlerini URL'de saklar; ürünleri veya envanteri saklamaz.",
+      "copy": "Sonuç bağlantısını kopyala",
+      "copied": "Bağlantı kopyalandı",
+      "error": "Bağlantı kopyalanamadı. Bunun yerine sayfa URL'sini adres çubuğundan kopyalayın."
+    },
+    "alternatives": {
+      "title": "Kullanılabilir düzenekleri karşılaştırın",
+      "description": "Bunlar belirli ürünler değil, mevcut jant derinliği için arka uç tarafından hesaplanan referans düzenekleridir. Manuel uyum kontrolüne yüklemek için birine tıklayın.",
+      "referenceBadge": "Yalnızca uzunluk",
+      "automaticBadge": "Arka uç seçimi",
+      "assemblySuffix": "montajı",
+      "total": "Toplam {total} mm",
+      "margin": "Minimum marj {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm kısa valf borusu",
+      "standardValve": "{valve} mm valf borusu",
+      "mediumValve": "{valve} mm valf borusu",
+      "highRimValve": "{valve} mm derin kenarlı valf borusu",
+      "mediumValveWithExtender": "{valve} mm boru + {extender} mm RVC uzatıcı",
+      "highRimValveWithExtender": "{valve} mm boru + {extender} mm RVC uzatıcı"
+    },
+    "matrix": {
+      "title": "Jant derinliği ve valf pozlama referansı",
+      "description": "Jant derinliğini yukarıdaki uyum kontrolüne yüklemek için bir satıra tıklayın. Her hücre, söz konusu doğal kapak uzunluğu için tahmini etkin maruziyeti gösterir.",
+      "referenceBadge": "Referans modeli",
+      "rimDepth": "Jant derinliği",
+      "passageDepth": "Geçiş derinliği",
+      "minimumRequiredLength": "Gerekli minimum toplam",
+      "recommendation": "Önerilen kurulum"
+    },
+    "structure": {
+      "title": "Önce valf göbeği yapısını doğrulayın",
+      "options": {
+        "removableCore": {
+          "label": "Çıkarılabilir çekirdek",
+          "title": "Çıkarılabilir valf göbeği (RVC)",
+          "description": "Çekirdek doğru aletle çıkarılabilir, bu da orijinal çekirdeğin normal şişirme ve basınç kontrolleri için bir genişleticinin dış ucuna taşınmasına olanak sağlar.",
+          "rule": "Uzatıcıya ihtiyaç duyabilecek derin bir kenar için, çıkarılabilir valf göbeğine sahip olduğu açıkça işaretlenmiş bir boruya öncelik verin."
+        },
+        "fixedCore": {
+          "label": "Sabit çekirdek",
+          "title": "Sabit valf çekirdeği",
+          "description": "Çekirdek perçinlenmiştir veya valf gövdesi ile tek parça halinde oluşturulmuştur ve RVC kurulumu kullanılarak aktarılamaz.",
+          "rule": "Genel bir kol genişleticiyi RVC genişletici olarak değerlendirmeyin; önce tüp ve genişletici talimatlarını onaylayın."
+        },
+        "rvcExtender": {
+          "label": "RVC genişletici",
+          "title": "RVC uzatma aksamı",
+          "description": "Orijinal göbeği çıkarıp genişleticinin üst kısmına takın ve ürünün belirttiği sızdırmazlık ve sıkma adımlarını tamamlayın.",
+          "rule": "Tek başına toplam uzunluğu kontrol etmek yerine uzatıcıyı jant derinliği ve pompa kafası açıklığıyla birlikte hesaplayın."
+        },
+        "rootProtection": {
+          "label": "Kök koruması",
+          "title": "Supap kökü ve jant deliği koruması",
+          "description": "Tüp kökü doğal oturmalı ve ağız deliği düzgün olmalıdır. Karbon jantlarda koruyucu veya çıngırak önleyici parçayı yalnızca jant üreticisi önerdiğinde kullanın.",
+          "rule": "Dış somunu elle yavaşça sıkın; pense kullanmayın veya borunun kökünü sıkıca çekmeyin."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Montaj tuzakları",
+      "items": {
+        "shortValve": {
+          "title": "Valf açıklığı çok kısa",
+          "description": "Çok az gövde açığa çıktığında, pompa kafası çekirdek boynunu güvenilir bir şekilde geçemeyebilir ve şişirme sırasında valf pimi kayabilir veya bükülebilir.",
+          "rule": "En az 15 mm'yi hedefleyin; derin jantlar için daha uzun bir doğal valfe geçin veya uyumlu bir RVC genişletici kullanın."
+        },
+        "overTightenedLocknut": {
+          "title": "Aşırı sıkılmış kilitli somun",
+          "description": "Aşırı sıkma, jant deliği ile boru arasındaki küçük hareketi boru kökünde gerginliğe dönüştürerek yavaş sızıntı ve yırtılma riskini artırır.",
+          "rule": "Somunu iki parmağınızla yerine çevirin ve tüp üreticisinin talimatlarını izleyin."
+        },
+        "fixedCoreExtender": {
+          "title": "Sabit çekirdek üzerinde genişletici kullanma",
+          "description": "Sabit çekirdekli bir tüp genellikle orijinal çekirdeğini RVC genişleticinin tepesine taşıyamaz, bu da basınç okuma hatalarına veya bağlantı sızıntısına neden olabilir.",
+          "rule": "Derin kenar için satın almadan önce çıkarılabilir göbek ve genişletici uyumluluğunu kontrol edin."
+        },
+        "carbonHole": {
+          "title": "Pürüzlü jant supap deliği",
+          "description": "Karbon jant deliğindeki çapak veya gevşek metal gövde tıkırtı oluşturabilir ve valf kökünü yavaş yavaş aşındırabilir.",
+          "rule": "Deliği ve gövde uyumunu kontrol edin, ardından koruyucu veya tıkırtı önleyici parçalar için jant üreticisinin talimatlarını izleyin."
+        }
+      }
+    },
+    "disclaimer": "Bu, belirli bir jant, iç lastik veya pompa modelinin sertifikasyonu değil, bu sayfada sağlanan formüle dayalı bir referans seçim modelidir. Kurulumdan önce lastik boyutunu, jant supap deliği çapını, supap göbeği yapısını, maksimum basıncı ve üretici talimatlarını doğrulayın."
+  },
+  "models": {
+    "standard": {
+      "title": "Standart",
+      "description": "Güvenilir hava tutma, yüksek saflıkta kauçuk ve eşit duvar kalınlığı."
+    },
+    "airPlus": {
+      "title": "Hava Plus",
+      "description": "Daha kalın duvarlar havayı daha uzun süre tutar ve delinmeye karşı daha iyi koruma sağlar."
+    },
+    "extralight": {
+      "title": "Ekstra Hafif / XXLlight",
+      "description": "Yarış için azaltılmış ağırlık. Seçili boyutlarda mevcuttur."
+    },
+    "freeride": {
+      "title": "Serbest Sürüş",
+      "description": "Düşük ağırlıklı, geniş hacimli."
+    },
+    "downhill": {
+      "title": "Yokuş Aşağı",
+      "description": "Güçlendirilmiş tabanı ve valf kesme korumasıyla son derece sağlam."
+    }
+  }
+}

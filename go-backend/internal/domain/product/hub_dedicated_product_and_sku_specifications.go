@@ -141,7 +141,7 @@ func ValidateHubVariantSpecification(productSpecification *HubSpecification, var
 	if strings.TrimSpace(variantSpecification.Model) == "" || len(variantSpecification.Model) > 160 {
 		return fmt.Errorf("hub_variant_specification.model is required and must not exceed 160 bytes")
 	}
-	if err := ValidateProductRidingUses(variantSpecification.RidingUses, true); err != nil {
+	if err := ValidateProductRidingUseCodes(variantSpecification.RidingUses, true); err != nil {
 		return err
 	}
 	if requiresFrontHub(variantSpecification.SalesUnit) != (variantSpecification.FrontHub != nil) {

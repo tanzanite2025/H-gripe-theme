@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "Valitse vapaarattaan runko",
+    "body": "Kattava opas freehubin sovittamiseen voimansiirtokasetteihin (Shimano, SRAM, Campagnolo). Freehub on pyörän yhteensopivuusvalinta, ja se tulee vahvistaa ennen tilaamista tai rakentamista; vararunko auttaa vasta, kun keskitinliitäntä ja kasettistandardi ovat tiedossa."
+  },
+  "guideIntro": {
+    "title": "Oikean vapaanapan valitseminen",
+    "body": "Noudata näitä ohjeita ennen kuin valitset pyöräkerran vapaanapan. Kasettivakio ja pienin hammasratas ovat tärkeämpiä kuin takavaihtajan merkki.",
+    "step1": {
+      "title": "Tunnista voimansiirron merkki",
+      "body": "Valitse kasetille tai ryhmäsarjaan painettu merkki, kuten Shimano, SRAM, Campagnolo, L-TWOO, SENSAH, microSHIFT, SUNSHINE, ZTTO tai Wheeltop."
+    },
+    "step2": {
+      "title": "Valitse kasettimääritys",
+      "body": "Yhdistä nopeus ja hammasalue, erityisesti pienin hammasratas: 10T, 11T tai 9T. Pienin hammasratas määrää, mitkä freehub-standardit sopivat fyysisesti."
+    },
+    "step3": {
+      "title": "Lue tulos",
+      "body": "Tarkista suositeltu vapaanapa-, välikappale- tai sovitinvaatimus ja mekaaninen huomautus ennen pyöräkerran kokoonpanon valitsemista."
+    },
+    "identifyTitle": "Mistä löytää kasettitiedot",
+    "identifyBody": "Etsi merkki, malli, nopeus ja hammasalue, jotka on leimattu kasetin tai lukkorenkaan takaosaan tai painettu kasetin pakkaukseen. Kaiverrus voi olla pieni ja vaikealukuinen.",
+    "photoTitle": "Jos merkintää on vaikea lukea",
+    "photoBody": "Ota selkeä kuva kasetista sivulta ja takaa, mukaan lukien lukitusrengas ja suurin hammaspyörä. Tuki voi auttaa tunnistamaan tekniset tiedot ennen kuin valitset freehubin.",
+    "chatButton": "Kysy tukea kasettistani"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "Shimanon ekosysteemi",
+      "cards": {
+        "microSpline": {
+          "caption": "MTB 12-Speedille",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "Tielle 11/12-nopeus",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "MTB-kaseteille, 8–11 vaihdetta",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "Yhteensopivuus Cheatsheet",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): Välttämätön Shimanon 12-nopeuksisille MTB-kasetteille (10T start). Ei taaksepäin yhteensopiva.",
+        "hyperglide": "HG (HyperGlide): Kultastandardi vuosikymmeniä. Sopii 8-11 sp MTB ja 8-12 sp Road kasetteihin. Huomautus: Road 11sp HG -freehubit ovat pidempiä; vaativat 1.85 mm:n välikappaleen MTB-kasetteja varten."
+      }
+    },
+    "sram": {
+      "title": "SRAM-ekosysteemi",
+      "cards": {
+        "xd": {
+          "caption": "MTB 11/12-Speedille",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "Maantielle 12-nopeus",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "Yhteensopivuus Cheatsheet",
+      "cheatsheet": {
+        "xd": "XD: Kompakti muotoilu MTB-kasetteille, joissa on 10T:n pieni hammasratas.",
+        "xdr": "XDR: XD:n maantieversio, 1.85 mm pidempi. Voi käyttää XD-kasetteja 1.85 mm:n välikappaleella. Suunniteltu 12-nopeuksisille AXS-tieryhmille."
+      }
+    },
+    "campagnolo": {
+      "title": "Campagnolon ekosysteemi",
+      "cards": {
+        "n3w": {
+          "caption": "13-nopeuksiselle / soralle",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Classic Road",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "Yhteensopivuus Cheatsheet",
+      "cheatsheet": {
+        "n3w": "N3W: Tulevaisuuden standardi. Alkuperäinen Ekar 13sp. Sopii vanhemmille 10-12 sp:n kasetteille sovittimella.",
+        "classic": "Classic: perinteinen booriprofiili Super Record-, Record- ja Chorus-kaseteille (11/12 vaihdetta)."
+      }
+    }
+  },
+  "seo": {
+    "title": "Polkupyörän vapaanaparungon yhteensopivuusopas: HG-11, Micro Spline, XD, XDR ja N3W",
+    "description": "Tarkista Shimanon, SRAM:n, Campagnolon ja kolmannen osapuolen kasettien yhteensopivuus, 1.85 mm:n pyöräsarjan vapaat välikevaatimukset, rungon mekaanisen sovituksen vaatimukset.",
+    "howToName": "Polkupyörän kasetin ja vapaanaparungon sopivuuden tarkistaminen",
+    "howToStep1Name": "Kasetin tunnistaminen",
+    "howToStep1Text": "Tarkista kasetin merkki, nopeus, pienin hammasratas ja suurin hammasratas kasetin etiketistä tai valmistajan tiedoista.",
+    "howToStep2Name": "Yhdistä freehub-standardi",
+    "howToStep2Text": "Käytä yhteensopivuusmatriisia yhdistääksesi HG-11, HG, Micro Spline, XD, XDR, N3W tai Campagnolo Classic kasettiin.",
+    "howToStep3Name": "Asenna tarvittava välike tai sovitin",
+    "howToStep3Text": "Asenna määritetty välike vapaanapan sisäpohjaan tai käytä AC21-N3W sovitinholkkia ja pidennettyä lukitusrengasta, kun sääntö vaatii sitä.",
+    "datasetDescription": "Versioitu tietojoukko {count} polkupyörän kasetista, vapaanaparungosta ja välikappaleen yhteensopivuussäännöistä."
+  },
+  "reference": {
+    "standardsTitle": "Tekninen viite: Freehub-standardit ja ryhmäsarjat",
+    "standardsHeaders": {
+      "type": "Tyyppi",
+      "groupsets": "Esimerkkiryhmäsarjat",
+      "features": "Ominaisuudet"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "MTB 12-nopeuksinen; tukee 10T hammastusta."
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "Lähtötason tie/MTB (11-32T)."
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "Yleisin standardi. Vahva ristiinsopivuus."
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s, tukee 10T hammasratasta, kevyt."
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "Road 12s -kohtainen, 1.85 mm pidempi kuin XD."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "Native 13s. Sopii 10-12s adapterilla."
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "Vain perinteinen 11s Road. Ei 12/13s tukea."
+      }
+    ],
+    "matrixTitle": "Tekninen viite: Yhteensopivuus ja välimatriisi",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "Freehub Body",
+      "cassette": "Kasetti",
+      "spacer": "Tarvitaanko välikettä?",
+      "mechanicalFact": "Mekaaninen asennusohje",
+      "source": "Lähde"
+    },
+    "sourceLabel": "Valmistajan viite",
+    "knowledgeAsOf": "Yhteensopivuussäännöt vahvistettu {date} mennessä. Tämä on versioitu tietokanta, ei reaaliaikainen valmistajahaku.",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "Ei",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "Ei",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "Ei",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "Ei",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "Ei",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "Ei",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85mm",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "Ei",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "AC21-N3W-sovitin",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75 mm Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

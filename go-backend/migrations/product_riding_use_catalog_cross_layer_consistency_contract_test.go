@@ -20,9 +20,11 @@ func TestProductRidingUseCatalogKeysMatchAdminAndHubDatabaseContract(t *testing.
 	}
 
 	hubMigration := readLatestProductRidingUseHubDatabaseConstraintMigration(t)
-	databaseKeys := readProductRidingUseHubDatabaseConstraintKeys(t, hubMigration)
-	if !sameProductRidingUseKeySet(domainKeys, databaseKeys) {
-		t.Fatalf("hub database riding-use constraint differs from the Go catalog: Go=%v Database=%v", sortedProductRidingUseKeys(domainKeys), sortedProductRidingUseKeys(databaseKeys))
+	if !strings.Contains(hubMigration, "product_riding_uses AS catalog") {
+		t.Fatal("hub database riding-use constraint does not validate against the editable catalog")
+	}
+	if strings.Contains(hubMigration, "value NOT IN (") {
+		t.Fatal("hub database riding-use constraint still hard-codes its option list")
 	}
 }
 
@@ -128,40 +130,6 @@ func readProductRidingUseAdminChoiceKeys(t *testing.T, path string) []string {
 	}
 	if len(keys) == 0 {
 		t.Fatal("Admin product riding-use choices were not found")
-	}
-	return keys
-}
-
-func readProductRidingUseHubDatabaseConstraintKeys(t *testing.T, migration string) []string {
-	t.Helper()
-	definitionPattern := regexp.MustCompile(`(?i)CREATE\s+(?:OR\s+REPLACE\s+)?FUNCTION\s+is_valid_hub_product_riding_uses\s*\(`)
-	definition := definitionPattern.FindStringIndex(migration)
-	if len(definition) != 2 {
-		t.Fatal("latest hub product riding-use migration has no validator function")
-	}
-	functionBodyStart := strings.Index(migration[definition[1]:], "AS $$")
-	if functionBodyStart < 0 {
-		t.Fatal("latest hub product riding-use validator has no SQL body")
-	}
-	functionBodyStart += definition[1] + len("AS $$")
-	functionBodyEnd := strings.Index(migration[functionBodyStart:], "$$;")
-	if functionBodyEnd < 0 {
-		t.Fatal("latest hub product riding-use validator has no closing dollar quote")
-	}
-	functionBody := migration[functionBodyStart : functionBodyStart+functionBodyEnd]
-	constraintPattern := regexp.MustCompile(`(?is)WHERE\s+value\s+NOT\s+IN\s*\((.*?)\)`)
-	constraint := constraintPattern.FindStringSubmatch(functionBody)
-	if len(constraint) != 2 {
-		t.Fatal("latest hub product riding-use migration has no value constraint")
-	}
-	keyPattern := regexp.MustCompile(`'([^']+)'`)
-	matches := keyPattern.FindAllStringSubmatch(constraint[1], -1)
-	keys := make([]string, 0, len(matches))
-	for _, match := range matches {
-		keys = append(keys, match[1])
-	}
-	if len(keys) == 0 {
-		t.Fatal("latest hub product riding-use database constraint has no keys")
 	}
 	return keys
 }

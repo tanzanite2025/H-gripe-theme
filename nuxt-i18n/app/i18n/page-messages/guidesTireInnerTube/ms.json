@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Cara Memilih Tiub Dalam Basikal",
+    "summary": "Padankan diameter dan julat lebar ETRTO tayar anda, semak keserasian lubang rim Presta, Schrader atau Dunlop dan pilih antara butil, lateks dan TPU. Gunakan kalkulator kedalaman rim untuk membandingkan panjang injap, cengkaman kepala pam dan pemanjang sebelum membeli.",
+    "publisher": "Diterbitkan oleh {brand}",
+    "breadcrumbLabel": "Serbuk roti",
+    "home": "Rumah",
+    "tools": "Alatan",
+    "tireGuides": "Panduan Tayar",
+    "contentsLabel": "Pada halaman ini",
+    "contents": {
+      "size": "Saiz dan ETRTO",
+      "valves": "Jenis injap",
+      "materials": "Bahan dan model",
+      "installation": "Butiran pemasangan",
+      "calculator": "Kalkulator panjang injap",
+      "references": "Rujukan pengilang"
+    }
+  },
+  "references": {
+    "title": "Rujukan pengilang dan had pemasangan",
+    "source1": {
+      "title": "Schwalbe: dimensi tayar dan ETRTO",
+      "description": "Menjelaskan lebar tayar dan tanda diameter tempat duduk manik, serta keserasian dimensi tayar dan rim."
+    },
+    "source2": {
+      "title": "Tubolito: Soalan Lazim tiub TPU",
+      "description": "Memberi arahan pemasangan, pembaikan dan inflasi khusus produk. Tubolito membenarkan CO2, tetapi mencatatkan kehilangan gas yang lebih cepat; semak arahan untuk tiub tertentu anda."
+    },
+    "scope": "Sumber ini menyokong penjelasan saiz dan panduan TPU khusus produk. Kalkulator menggunakan model rujukan, bukan pensijilan terukur bagi rim, injap atau pengedap. Sahkan dimensi sebenar, had haba brek rim, reka bentuk teras injap dan keserasian CO2 dengan pengeluar yang berkaitan."
+  },
+  "calculatorInstructions": {
+    "title": "Cara menggunakan kalkulator panjang injap",
+    "steps": {
+      "measureRim": {
+        "name": "Ukur kedalaman rim",
+        "text": "Masukkan kedalaman rim dalam milimeter daripada spesifikasi pembuat rim atau ukuran anda. Periksa laluan injap dan tapak injap: kedalaman rim nominal sahaja tidak menggambarkan setiap profil rim."
+      },
+      "measurePumpGrip": {
+        "name": "Periksa cengkaman kepala pam anda",
+        "text": "Masukkan panjang injap lurus yang boleh diakses oleh kepala pam anda yang perlu digenggam dan dikedap. Gunakan keperluan untuk kepala pam anda sendiri dan bukannya menganggap semua pam memerlukan pendedahan yang sama."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Benarkan ketidakpastian pengukuran",
+        "text": "Tetapkan ketidakpastian kedalaman rim untuk mewakili toleransi pengukuran anda. Semak pendedahan dan margin merentas julat yang terhasil."
+      },
+      "chooseSelectionMode": {
+        "name": "Bandingkan pemilihan automatik dan manual",
+        "text": "Gunakan mod automatik untuk cadangan rujukan. Tukar kepada mod manual untuk menguji kombinasi injap asas dan pemanjang tertentu."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Semak pendedahan dan matriks rujukan",
+        "text": "Bandingkan panjang terdedah dan margin kesesuaian dengan matriks. Lebih suka kombinasi dengan cengkaman pam yang mencukupi merentasi julat ketidakpastian anda."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Sahkan kesesuaian injap dan pemanjang sebenar",
+        "text": "Periksa sama ada teras injap boleh ditanggalkan dan reka bentuk pemanjang mana yang disokong oleh tiub. Sahkan arahan benang, pengedap dan pemasangan dengan pengilang sebelum membeli atau mengembung."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Bahagian panduan tiub dalam",
+    "introduction": "Pengenalan",
+    "introductionDescription": "Semak saiz, injap, bahan dan asas model sebelum membuka kalkulator.",
+    "calculator": "Kalkulator",
+    "calculatorDescription": "Masukkan kedalaman rim dan parameter kepala pam untuk menyemak panjang injap, pemanjang dan pendedahan berkesan."
+  },
+  "steps": {
+    "size": {
+      "title": "Pilih Saiz Anda",
+      "description": "Semua maklumat saiz yang diperlukan, seperti ETRTO atau saiz inci, boleh didapati di dinding sisi tayar anda.",
+      "etrtoExample": "Contoh: 28-622 bermaksud lebar tayar nominal 28 mm dan diameter tempat duduk manik 622 mm. Pilih tiub yang ditentukan untuk diameter 622 mm yang sama dan julat lebar yang termasuk 28 mm.",
+      "widthRangeExample": "Tiub bertanda 25–32-622 termasuk tayar 28-622 dalam julat lebar yang dinyatakan. Tiub 35–47-622 tidak; berkongsi diameter 622 mm tidak mencukupi.\nLabel",
+      "markingCaution": "700C dan inci sahaja tidak menetapkan julat lebar yang betul. Sahkan tanda ETRTO dan senarai keserasian pembuat tiub, kemudian periksa keserasian injap dan sistem brek.",
+      "markingsLink": "Ketahui cara membaca tanda tayar ETRTO, inci dan 700C"
+    },
+    "valve": {
+      "title": "Pilih Jenis Injap"
+    },
+    "model": {
+      "title": "Pilih Bahan dan Model"
+    }
+  },
+  "actions": {
+    "findTube": "Cari Tiub Saya"
+  },
+  "valves": {
+    "introduction": "Kenal pasti bentuk injap dahulu, kemudian sahkan keserasian daripada diameter efektif minimum lubang rim. Jenis injap, saiz lubang dan pengedap tanpa tiub mestilah sepadan; saiz tayar sahaja tidak mencukupi.",
+    "imageOverviewAlt": "Jenis dan panjang injap tiub dalam Schwalbe: Schrader, Dunlop dan Presta",
+    "av": {
+      "type": "Auto / Schrader",
+      "description": "Biasanya menggunakan lubang kira-kira 8.5 mm. Ditemui pada beberapa basikal gunung dan komuter yang dipasang dengan tiub dalam; gunakan kepala pam yang serasi dengan Schrader.",
+      "fit": "Pemeriksaan muat: sahkan bahawa rim secara jelas menyokong lubang Schrader/AV; jangan besarkan lubang atau paksa injap besar ke dalam rim Presta."
+    },
+    "dv": {
+      "type": "Dunlop / Woods",
+      "description": "Injap tradisional yang terdapat pada basikal bandar dan beberapa basikal Eropah. Saiz lubang dan perkakasan penahan boleh berbeza mengikut versi rim dan injap, jadi penampilan sahaja tidak mencukupi.",
+      "fit": "Pemeriksaan muat: ukur lubang rim dan sahkan spesifikasi injap; jangan gunakan ukuran AV atau SV secara membuta tuli."
+    },
+    "sv": {
+      "type": "Presta / Perancis",
+      "description": "Biasanya menggunakan lubang kira-kira 6 mm. Biasa pada basikal jalan raya, basikal batu kelikir dan banyak rim karbon dalam; panjang asli termasuk 40, 50, 60, 80 dan 100 mm.",
+      "fit": "Pemeriksaan muat: set roda tanpa tiub basikal jalan raya, batu kelikir dan arus perdana biasanya menggunakan Presta. Padankan spesifikasi injap asal rim apabila memilih tiub dalam, dan periksa diameter lubang dan panjang injap."
+    },
+    "measure": {
+      "title": "Bagaimanakah saya mengesahkan injap yang sesuai dengan rim?",
+      "stepOne": "Semak label rim, manual atau spesifikasi pengilang untuk Presta/SV, Schrader/AV atau Dunlop/DV. Untuk rim tanpa tiub, sahkan juga profil pangkalan injap dan pengedap.",
+      "stepTwo": "Tanggalkan tayar dan tiub, kemudian ukur bahagian paling sempit lubang rim dengan caliper. Jangan ukur bahagian luar sinki kaunter, talang, mesin basuh atau bahagian luar tapak injap.",
+      "stepThree": "Bandingkan lubang yang diukur dengan julat rujukan di bawah, kemudian sahkan bentuk injap-akar tiub dan arahan pembuat rim. Apabila saiznya tidak pasti, pastikan spesifikasi injap asal rim.",
+      "warning": "Lubang yang terlalu kecil boleh mencubit injap atau menghalangnya melaluinya; lubang yang terlalu besar membolehkan injap bergerak dan memakai akar tiub. Jangan menggerudi rim karbon yang lebih besar sendiri. Gunakan pengurang, mesin basuh atau grommet hanya apabila pengilang menyokongnya."
+    },
+    "holeReference": {
+      "title": "Rujukan diameter lubang injap rim",
+      "headers": {
+        "valve": "Injap",
+        "diameter": "Lubang berkesan minimum biasa"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Kira-kira 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Kira-kira 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Selalunya hampir kepada 8.5 mm; mengesahkan spesifikasi yang tepat"
+        }
+      },
+      "note": "Ini adalah nilai rujukan biasa, bukan standard universal. Chamfers, pencuci dan tapak injap boleh mengubah kesesuaian sebenar."
+    },
+    "tubeless": {
+      "title": "Injap manakah yang harus digunakan oleh tiub dalam dalam rim tanpa tiub?",
+      "description": "Set roda tanpa tiub basikal jalan raya, batu kelikir dan arus perdana biasanya menggunakan Presta. Apabila memasang tiub dalam, padankan spesifikasi injap asal rim dan pilih injap yang cukup panjang untuk kedalaman rim dan kepala pam. Juga sahkan bahawa pemasangan sokongan tayar dan rim dengan tiub dalam."
+    }
+  },
+  "materials": {
+    "title": "Pilih laluan material dahulu",
+    "description": "Bahan mengubah pengekalan udara, berat, rasa pemasangan dan penyelenggaraan. Selepas memilih bahan, sahkan saiz, panjang injap dan keserasian rim.",
+    "butyl": {
+      "title": "Butil",
+      "description": "Pengekalan udara yang stabil, pembinaan tahan lasak, dan kos dan penyelenggaraan yang mudah menjadikannya sesuai untuk berulang-alik, latihan dan kebanyakan roda setiap hari.",
+      "fit": "Pilihnya apabila kebolehpercayaan dan penyelenggaraan yang mudah diutamakan."
+    },
+    "latex": {
+      "title": "Lateks",
+      "description": "Ia boleh menawarkan rasa dan berat berguling yang menarik, tetapi biasanya memerlukan inflasi yang lebih kerap dan pemasangan yang teliti untuk mengelakkan cubitan atau berpusing.",
+      "fit": "Pilihnya apabila anda selesa dengan pemeriksaan dan penyelenggaraan yang lebih kerap."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Penunggang sut storan ringan dan padat memfokuskan pada berat rendah dan alat ganti kecil. Ikut arahan jenama untuk pembaikan, akar injap dan kacang kunci.",
+      "fit": "Pilihnya selepas mengesahkan keperluan pemasangan, pembaikan dan aksesori injap model yang tepat."
+    }
+  },
+  "advanced": {
+    "title": "Pengetahuan kalis kegagalan peringkat juruteknik",
+    "description": "Dua pemeriksaan pemasangan yang mudah dilepaskan yang secara langsung menjejaskan hayat akar injap dan inflasi yang boleh dipercayai pada rim dalam.",
+    "carbonValveHole": {
+      "title": "Burr rim karbon boleh memotong leher injap TPU",
+      "description": "Banyak tiub TPU ultralight mempunyai dinding sekitar 0.3 mm, tetapi ketebalan tepat bergantung pada model. Lubang injap rim karbon yang belum siap, duri atau batang logam yang longgar boleh membuat luka pada akar injap semasa inflasi dan penunggangan.",
+      "rule": "Periksa lubang dengan melihat dan menyentuh sebelum memasang. Gunakan mesin basuh lubang injap atau grommet yang sepadan dengan spesifikasi pembuat rim; jangan sekali-kali memaksa tiub melalui burr."
+    },
+    "co2Seal": {
+      "title": "Inflasi CO₂ boleh mengecutkan pengedap pemanjang yang lemah",
+      "description": "Pengembangan CO₂ pantas boleh menyejukkan injap dan mengelak dengan tajam. Cincin O biasa atau berkualiti rendah, atau pengedap pita benang yang diperbaiki, boleh mengeras, mengecut atau bocor semasa inflasi yang pesat.",
+      "rule": "Untuk pemanjang RVC, gunakan pengedap OEM yang dinilai secara eksplisit untuk CO₂ dan suhu rendah. Jika spesifikasi membenarkan FKM (fluoroelastomer), ikut arahan keserasian meterai dan pemanjang; label FKM sahaja bukanlah jaminan sejagat."
+    }
+  },
+  "fitment": {
+    "title": "Kedalaman Rim, Panjang Injap dan Kelengkapan Pemanjang",
+    "description": "Anggarkan kedalaman laluan injap dari kedalaman rim nominal, kemudian periksa pendedahan injap berkesan dari tiub dan pemanjang. Ambang genggaman 6.5 mm mengimbangi dan boleh dikonfigurasikan ialah parameter model rujukan; sahkan spesifikasi rim, tiub dan pam yang tepat sebelum pemasangan.",
+    "loading": "Pemuatan injap terhasil daripada bahagian belakang…",
+    "error": "Perkhidmatan pemasangan injap tidak tersedia buat sementara waktu. Cuba lagi sebentar lagi.",
+    "visuals": {
+      "title": "Laluan injap dan gambar rajah pendedahan",
+      "description": "Kemas kini rim kelabu, injap asli gelap dan pemanjang biru dengan kedalaman rim dan mod pemilihan.",
+      "ariaLabel": "Gambar rajah kedalaman rim, injap tiub dalam, pemanjang dan panjang terdedah berkesan",
+      "rimBase": "Rujukan asas BSD",
+      "outerLip": "mengimbangi bibir luar",
+      "passageLabel": "Kedalaman laluan pada {rimDepth} mm",
+      "tubeRoot": "Akar tiub",
+      "tubeBody": "Badan tiub dalam",
+      "valveStem": "Injap asli {valve} mm",
+      "extender": "+{extender} mm pemanjang",
+      "exposed": "Terdedah {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Mod pemilihan",
+      "automaticMode": "Cadangan pintar",
+      "manualMode": "Pemeriksaan manual muat",
+      "rimDepth": "Kedalaman rim nominal",
+      "rimDepthRange": "Masukkan sebarang nombor bulat dari {min}–{max} mm; peluncur melaraskan dalam langkah 1 mm.",
+      "measurementNoteTitle": "Sahkan asas pengukuran",
+      "measurementNote": "Masukkan kedalaman rim nominal pembuat rim, bukan diameter luar tayar. ±{tolerance} mm yang dipilih disemak pada kedua-dua sempadan selang; sahkan bahagian rim yang tepat apabila status berubah merentasi julat.",
+      "pumpHeadGripDepth": "Kedalaman cengkaman kepala pam",
+      "pumpHeadGripDepthRange": "Berapa banyak batang injap yang perlu dipegang oleh kepala pam dengan boleh dipercayai: {min}–{max} mm.",
+      "rimDepthUncertainty": "Ketidakpastian ukuran kedalaman rim",
+      "rimDepthUncertaintyRange": "Semak tetapan yang sama pada kedalaman nominal ± nilai yang dipilih (0–{max} mm).",
+      "baseValveLength": "Panjang injap tiub asli",
+      "extenderLength": "Panjang pemanjang",
+      "noExtender": "Tiada extender"
+    },
+    "status": {
+      "optimal": {
+        "title": "Pendedahan yang selesa",
+        "description": "Jumlah panjang semasa ialah {totalLength}, dengan {clearance} mm panjang injap terdedah di luar rim. Pada {preferredExposure} mm atau lebih, kepala pam biasanya mempunyai cengkaman yang lebih stabil."
+      },
+      "marginal": {
+        "title": "Pendedahan adalah kecil",
+        "description": "Jumlah panjang semasa ialah {totalLength}, dengan {clearance} mm panjang injap terdedah di luar rim. Ia mencapai rujukan cengkaman kepala pam {gripDepth} mm tetapi meninggalkan sedikit margin. Lubang injap ceruk atau kepala pam yang berbeza mungkin memerlukan lebih panjang."
+      },
+      "unsafe": {
+        "title": "Pendedahan terlalu singkat",
+        "description": "Jumlah panjang semasa ialah {totalLength}, dengan hanya {clearance} mm panjang injap terdedah di luar rim. Di bawah {gripDepth} mm, jangan paksa kepala pam ke injap. Gunakan tiub dalam yang lebih panjang atau pemanjang yang serasi."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Anggaran kedalaman laluan",
+      "passageFormula": "Kedalaman rim {rimDepth} mm − mengimbangi bibir luar {offset} mm",
+      "totalValveLength": "Jumlah panjang terpasang",
+      "totalValveWithExtender": "Asli {valve} mm + pemanjang {extender} mm",
+      "totalValveWithoutExtender": "Injap tiub asli sahaja",
+      "minimumRequiredLength": "Jumlah minimum yang diperlukan",
+      "preferredMinimumLength": "Jumlah pilihan",
+      "lengthMargins": "Margin minimum {minimumMargin}; margin panjang pilihan {preferredMargin}",
+      "pumpHeadGripDepth": "Kedalaman cengkaman kepala pam",
+      "preferredExposure": "Panjang terdedah yang diutamakan",
+      "exposedLength": "Panjang terdedah yang berkesan",
+      "exposedFormula": "Jumlah panjang terpasang − kedalaman laluan",
+      "recommendation": "Cadangan semasa",
+      "automaticRecommendation": "Gabungan rujukan dipilih daripada julat kedalaman rim.",
+      "manualSelection": "Gabungan manual adalah untuk memeriksa kelegaan dan tidak menggantikan spesifikasi pengeluar."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Bahagian belakang memilih injap asli terpendek yang mencapai jumlah minimum yang diperlukan {minimumLength} mm.",
+      "shortestExtenderAssemblyReachesMinimum": "Injap asli sahaja tidak mencapai jumlah minimum yang diperlukan {minimumLength} mm, jadi bahagian belakang memilih pemasangan disokong terpendek yang mencapainya.",
+      "manualCombination": "Ini adalah gabungan manual; bahagian belakang mengira marginnya tetapi tidak menganggapnya sebagai pengesyoran automatik."
+    },
+    "uncertainty": {
+      "title": "Semakan selang ralat pengukuran",
+      "description": "Pemasangan semasa disemak semula dari {lower} hingga {upper} mm kedalaman rim (nominal ±{uncertainty} mm).",
+      "lowerBound": "Batas bawah · {rimDepth} mm",
+      "upperBound": "Batas atas · {rimDepth} mm",
+      "exposedLength": "Pendedahan yang berkesan",
+      "minimumMargin": "Margin minimum",
+      "stable": "Status kekal {status} merentas selang pengukuran yang dipilih.",
+      "unstable": "Status berubah dalam selang waktu yang dipilih; gunakan kes terburuk ({status}) dan ukur semula sebelum pemasangan."
+    },
+    "share": {
+      "title": "Kongsi pengiraan ini",
+      "description": "Pautan menyimpan input pengiraan semasa dalam URL; ia tidak menyimpan produk atau inventori.",
+      "copy": "Salin pautan hasil",
+      "copied": "Pautan disalin",
+      "error": "Pautan tidak dapat disalin. Salin URL halaman daripada bar alamat sebaliknya."
+    },
+    "alternatives": {
+      "title": "Bandingkan pemasangan yang boleh digunakan",
+      "description": "Ini adalah pemasangan rujukan pengiraan bahagian belakang untuk kedalaman rim semasa, bukan produk khusus. Klik satu untuk memuatkannya ke dalam pemeriksaan kesesuaian manual.",
+      "referenceBadge": "Panjang sahaja",
+      "automaticBadge": "Pilihan hujung belakang",
+      "assemblySuffix": "pemasangan",
+      "total": "Jumlah {total} mm",
+      "margin": "Margin minimum {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm tiub injap pendek",
+      "standardValve": "{valve} tiub injap mm",
+      "mediumValve": "{valve} mm tiub injap",
+      "highRimValve": "{valve} mm tiub injap rim dalam",
+      "mediumValveWithExtender": "{valve} mm tiub + {extender} mm RVC extender",
+      "highRimValveWithExtender": "{valve} mm tiub + {extender} mm RVC extender"
+    },
+    "matrix": {
+      "title": "Rujukan kedalaman rim dan pendedahan injap",
+      "description": "Klik satu baris untuk memuatkan kedalaman rimnya ke dalam pemeriksaan kesesuaian di atas. Setiap sel menunjukkan anggaran pendedahan berkesan untuk panjang injap asli itu.",
+      "referenceBadge": "Model rujukan",
+      "rimDepth": "Kedalaman rim",
+      "passageDepth": "Kedalaman laluan",
+      "minimumRequiredLength": "Jumlah minimum yang diperlukan",
+      "recommendation": "Persediaan yang disyorkan"
+    },
+    "structure": {
+      "title": "Sahkan struktur teras injap terlebih dahulu",
+      "options": {
+        "removableCore": {
+          "label": "Teras boleh tanggal",
+          "title": "Teras injap boleh tanggal (RVC)",
+          "description": "Teras boleh dikeluarkan dengan alat yang betul, membolehkan teras asal dialihkan ke hujung luar pemanjang untuk pemeriksaan inflasi dan tekanan biasa.",
+          "rule": "Untuk rim dalam yang mungkin memerlukan pemanjang, utamakan tiub yang ditandakan dengan jelas sebagai mempunyai teras injap boleh tanggal."
+        },
+        "fixedCore": {
+          "label": "Teras tetap",
+          "title": "Teras injap tetap",
+          "description": "Teras diikat atau dibentuk sebagai satu bahagian dengan batang injap dan tidak boleh dipindahkan menggunakan persediaan RVC.",
+          "rule": "Jangan layan pemanjang lengan generik sebagai pemanjang RVC; sahkan tiub dan arahan extender terlebih dahulu."
+        },
+        "rvcExtender": {
+          "label": "RVC extender",
+          "title": "Pemasangan pemanjang RVC",
+          "description": "Keluarkan teras asal, pasangkannya di bahagian atas pemanjang, dan lengkapkan langkah pengedap dan pengetatan yang ditentukan oleh produk.",
+          "rule": "Kira pemanjang bersama dengan kedalaman rim dan kelegaan kepala pam dan bukannya memeriksa jumlah panjang sahaja."
+        },
+        "rootProtection": {
+          "label": "Perlindungan akar",
+          "title": "Perlindungan akar injap dan lubang rim",
+          "description": "Akar tiub harus duduk secara semula jadi dan lubang rim hendaklah licin. Pada rim karbon, gunakan bahagian pelindung atau anti-rattle hanya apabila pembuat rim mengesyorkannya.",
+          "rule": "Ketatkan nat luar dengan lembut dengan tangan; jangan gunakan playar atau tarik akar tiub dengan kuat."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Perangkap pemasangan",
+      "items": {
+        "shortValve": {
+          "title": "Pendedahan injap terlalu pendek",
+          "description": "Apabila terlalu sedikit batang terdedah, kepala pam mungkin tidak melepasi leher teras dengan pasti dan boleh tergelincir atau membengkokkan pin injap semasa mengembang.",
+          "rule": "Sasarkan sekurang-kurangnya 15 mm; untuk rim dalam, alihkan ke injap asli yang lebih panjang atau gunakan pemanjang RVC yang serasi."
+        },
+        "overTightenedLocknut": {
+          "title": "Kunci pengunci yang terlalu ketat",
+          "description": "Pengetatan yang berlebihan menjadikan pergerakan kecil antara lubang rim dan tiub menjadi ketegangan pada akar tiub, meningkatkan risiko kebocoran perlahan dan koyak.",
+          "rule": "Putar nat ke tempatnya dengan dua jari dan ikut arahan pembuat tiub."
+        },
+        "fixedCoreExtender": {
+          "title": "Menggunakan pemanjang pada teras tetap",
+          "description": "Tiub teras tetap biasanya tidak boleh menggerakkan teras asalnya ke bahagian atas pemanjang RVC, yang boleh menyebabkan ralat bacaan tekanan atau sendi bocor.",
+          "rule": "Sebelum membeli untuk rim dalam, sahkan keserasian teras boleh tanggal dan pemanjang."
+        },
+        "carbonHole": {
+          "title": "Lubang injap rim yang kasar",
+          "description": "Burr atau batang logam longgar dalam lubang rim karbon boleh membuat gemeretak dan secara beransur-ansur memakai akar injap.",
+          "rule": "Periksa kesesuaian lubang dan batang, kemudian ikuti panduan pembuat rim untuk bahagian pelindung atau anti-rattle."
+        }
+      }
+    },
+    "disclaimer": "Ini ialah model pemilihan rujukan berdasarkan formula yang disediakan pada halaman ini, bukan pensijilan untuk model rim, tiub dalam atau pam tertentu. Sahkan saiz tayar, diameter lubang injap rim, struktur teras injap, tekanan maksimum dan arahan pengeluar sebelum pemasangan."
+  },
+  "models": {
+    "standard": {
+      "title": "Standard",
+      "description": "Pengekalan udara yang boleh dipercayai, getah ketulenan tinggi, dan ketebalan dinding yang seragam."
+    },
+    "airPlus": {
+      "title": "Air Plus",
+      "description": "Dinding yang lebih tebal menahan udara lebih lama dan memberikan perlindungan tusukan yang lebih baik."
+    },
+    "extralight": {
+      "title": "Extralight / XXLlight",
+      "description": "Berat badan berkurangan untuk perlumbaan. Tersedia dalam pilihan saiz."
+    },
+    "freeride": {
+      "title": "Tunggangan Percuma",
+      "description": "Isipadu yang besar dengan berat yang rendah."
+    },
+    "downhill": {
+      "title": "Turun bukit",
+      "description": "Sangat teguh, dengan tapak bertetulang dan perlindungan ricih injap."
+    }
+  }
+}

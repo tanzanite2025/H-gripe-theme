@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Como escolher uma câmara de ar para bicicleta",
+    "summary": "Combine o diâmetro ETRTO e a faixa de largura do seu pneu, verifique a compatibilidade dos furos do aro Presta, Schrader ou Dunlop e escolha entre butil, látex e TPU. Use a calculadora de profundidade do aro para comparar comprimentos de válvulas, punho da cabeça da bomba e extensores antes de comprar.",
+    "publisher": "Publicado por {brand}",
+    "breadcrumbLabel": "Pão ralado",
+    "home": "Página inicial",
+    "tools": "Ferramentas",
+    "tireGuides": "Guias de pneus",
+    "contentsLabel": "Nesta página",
+    "contents": {
+      "size": "Tamanho e ETRTO",
+      "valves": "Tipos de válvula",
+      "materials": "Materiais e modelos",
+      "installation": "Detalhes de instalação",
+      "calculator": "Calculadora de comprimento de válvula",
+      "references": "Referências do fabricante"
+    }
+  },
+  "references": {
+    "title": "Referências do fabricante e limites de instalação",
+    "source1": {
+      "title": "Schwalbe: dimensões dos pneus e ETRTO",
+      "description": "Explica as marcações da largura do pneu e do diâmetro do assento do talão, além da compatibilidade das dimensões do pneu e do aro."
+    },
+    "source2": {
+      "title": "Tubolito: Perguntas frequentes sobre tubo TPU",
+      "description": "Fornece instruções específicas de instalação, reparo e inflação do produto. Tubolito permite CO2, mas observa perda de gás mais rápida; verifique as instruções do seu tubo específico."
+    },
+    "scope": "Essas fontes apoiam a explicação de dimensionamento e as orientações de TPU específicas do produto. A calculadora usa um modelo de referência, não uma certificação medida de um aro, válvula ou vedação. Confirme as dimensões reais, os limites de calor do freio de aro, o projeto do núcleo da válvula e a compatibilidade de CO2 com o fabricante relevante."
+  },
+  "calculatorInstructions": {
+    "title": "Como usar a calculadora de comprimento de válvula",
+    "steps": {
+      "measureRim": {
+        "name": "Meça a profundidade do aro",
+        "text": "Insira a profundidade do aro em milímetros a partir da especificação do fabricante do aro ou de sua medida. Verifique a passagem e a base da válvula: a profundidade nominal do aro por si só não descreve todos os perfis do aro."
+      },
+      "measurePumpGrip": {
+        "name": "Verifique a aderência da cabeça da bomba",
+        "text": "Insira o comprimento reto e acessível da válvula que a cabeça da bomba precisa para segurar e vedar. Use o requisito para a cabeça da sua própria bomba em vez de presumir que todas as bombas precisam da mesma exposição."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Permitir incerteza de medição",
+        "text": "Defina a incerteza da profundidade do aro para representar sua tolerância de medição. Revise a exposição e a margem em todo o intervalo resultante."
+      },
+      "chooseSelectionMode": {
+        "name": "Compare seleção automática e manual",
+        "text": "Use o modo automático para uma recomendação de referência. Mude para o modo manual para testar uma combinação específica de válvula base e extensor."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Revise a exposição e a matriz de referência",
+        "text": "Compare o comprimento exposto e a margem de ajuste com a matriz. Prefira uma combinação com aderência suficiente da bomba em toda a sua faixa de incerteza."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Confirme o ajuste real da válvula e do extensor",
+        "text": "Verifique se o núcleo da válvula é removível e qual projeto de extensor o tubo suporta. Confirme a rosca, as vedações e as instruções de instalação com o fabricante antes de comprar ou inflar."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Seções guia do tubo interno",
+    "introduction": "Introdução",
+    "introductionDescription": "Revise os princípios básicos de tamanho, válvula, material e modelo antes de abrir a calculadora.",
+    "calculator": "Calculadora",
+    "calculatorDescription": "Insira a profundidade do aro e os parâmetros da cabeça da bomba para revisar o comprimento da válvula, extensores e exposição efetiva."
+  },
+  "steps": {
+    "size": {
+      "title": "Escolha seu tamanho",
+      "description": "Todas as informações de tamanho necessárias, como ETRTO ou tamanho em polegadas, podem ser encontradas na parede lateral do pneu.",
+      "etrtoExample": "Exemplo: 28-622 significa uma largura nominal do pneu de 28 mm e um diâmetro do assento do talão de 622 mm. Escolha um tubo especificado para o mesmo diâmetro de 622 mm e uma faixa de largura que inclua 28 mm.",
+      "widthRangeExample": "Uma câmara marcada com 25–32-622 inclui um pneu 28-622 dentro de sua faixa de largura declarada. Um tubo 35–47-622 não; compartilhar o diâmetro 622 mm não é suficiente.",
+      "markingCaution": "700As etiquetas C e em polegadas por si só não estabelecem a faixa de largura correta. Confirme a marcação ETRTO e a lista de compatibilidade do fabricante do tubo e, em seguida, verifique a compatibilidade da válvula e do sistema de freio.",
+      "markingsLink": "Aprenda a ler as marcações de pneus ETRTO, polegadas e 700C"
+    },
+    "valve": {
+      "title": "Selecione o tipo de válvula"
+    },
+    "model": {
+      "title": "Escolha Material e Modelo"
+    }
+  },
+  "actions": {
+    "findTube": "Encontre meu tubo"
+  },
+  "valves": {
+    "introduction": "Identifique primeiro o formato da válvula e depois confirme a compatibilidade a partir do diâmetro efetivo mínimo do furo do aro. O tipo de válvula, o tamanho do furo e a vedação tubeless devem corresponder; o tamanho do pneu por si só não é suficiente.",
+    "imageOverviewAlt": "Tipos e comprimentos de válvulas de tubo interno Schwalbe: Schrader, Dunlop e Presta",
+    "av": {
+      "type": "Automóvel / Schrader",
+      "description": "Geralmente usa um furo de aproximadamente 8.5 mm. Encontrado em algumas bicicletas de montanha e suburbanas equipadas com câmaras de ar; use um cabeçote de bomba compatível com Schrader.",
+      "fit": "Verificação de ajuste: confirme se o aro suporta explicitamente um furo Schrader/AV; não amplie um orifício nem force uma válvula grande em um aro Presta."
+    },
+    "dv": {
+      "type": "Dunlop / Madeiras",
+      "description": "Uma válvula tradicional encontrada em bicicletas urbanas e em algumas bicicletas europeias. O tamanho do furo e as ferragens de retenção podem variar de acordo com a versão do aro e da válvula, portanto, a aparência por si só não é suficiente.",
+      "fit": "Verificação de ajuste: meça o furo do aro e confirme a especificação da válvula; não aplique a medição AV ou SV cegamente."
+    },
+    "sv": {
+      "type": "Presta / Francês",
+      "description": "Geralmente usa um furo de aproximadamente 6 mm. Comum em bicicletas de estrada, bicicletas de cascalho e muitos aros profundos de carbono; comprimentos nativos incluem 40, 50, 60, 80 e 100 mm.",
+      "fit": "Verificação de ajuste: rodados tubeless de estrada, cascalho e mountain bike convencionais normalmente usam Presta. Combine a especificação original da válvula do aro ao escolher um tubo interno e verifique o diâmetro do furo e o comprimento da válvula."
+    },
+    "measure": {
+      "title": "Como posso confirmar qual válvula se ajusta ao aro?",
+      "stepOne": "Verifique a etiqueta do aro, o manual ou as especificações do fabricante para Presta/SV, Schrader/AV ou Dunlop/DV. Para um aro tubeless, confirme também a base da válvula e o perfil de vedação.",
+      "stepTwo": "Remova o pneu e a câmara de ar e meça a parte mais estreita do furo do aro com um paquímetro. Não meça o escareador externo, o chanfro, a arruela ou a parte externa da base da válvula.",
+      "stepThree": "Compare o furo medido com as faixas de referência abaixo e confirme o formato da raiz da válvula do tubo e as instruções do fabricante do aro. Quando o tamanho for incerto, mantenha a especificação da válvula original do aro.",
+      "warning": "Um orifício muito pequeno pode prender a válvula ou impedir sua passagem; um orifício muito grande permite que a válvula se mova e desgaste a raiz do tubo. Não perfure você mesmo um aro de carbono maior. Use um redutor, arruela ou anel isolante somente quando o fabricante permitir."
+    },
+    "holeReference": {
+      "title": "Referência do diâmetro do orifício da válvula do aro",
+      "headers": {
+        "valve": "Válvula",
+        "diameter": "Furo efetivo mínimo típico"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Sobre 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Sobre 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Frequentemente próximo de 8.5 mm; confirme a especificação exata"
+        }
+      },
+      "note": "Estes são valores de referência comuns, não um padrão universal. Chanfros, arruelas e a base da válvula podem alterar o ajuste real."
+    },
+    "tubeless": {
+      "title": "Qual válvula uma câmara de ar deve usar em um aro tubeless?",
+      "description": "Os rodados tubeless de estrada, cascalho e mountain bike convencionais normalmente usam Presta. Ao instalar uma câmara de ar, corresponda à especificação da válvula original do aro e escolha uma válvula longa o suficiente para a profundidade do aro e a cabeça da bomba. Confirme também se a instalação do suporte do pneu e do aro tem câmara de ar."
+    }
+  },
+  "materials": {
+    "title": "Escolha primeiro a rota do material",
+    "description": "O material altera a retenção de ar, peso, sensação de instalação e manutenção. Depois de escolher um material, confirme o tamanho, o comprimento da válvula e a compatibilidade do aro.",
+    "butyl": {
+      "title": "Butil",
+      "description": "Retenção de ar estável, construção durável e custo e manutenção simples o tornam adequado para deslocamento, treinamento e a maioria das rodas do dia a dia.",
+      "fit": "Escolha-o quando a confiabilidade e a fácil manutenção estiverem em primeiro lugar."
+    },
+    "latex": {
+      "title": "Látex",
+      "description": "Pode oferecer sensação de rolamento e peso atraentes, mas geralmente precisa de inflação mais frequente e instalação cuidadosa para evitar beliscões ou torções.",
+      "fit": "Escolha quando estiver confortável com verificações e manutenções mais frequentes."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Pilotos de trajes de armazenamento leves e compactos focados em baixo peso e um pequeno sobressalente. Siga as instruções da marca para reparo, raízes de válvulas e contraporcas.",
+      "fit": "Escolha-o após confirmar os requisitos exatos de instalação, reparo e acessórios da válvula do modelo."
+    }
+  },
+  "advanced": {
+    "title": "Conhecimento à prova de falhas de nível técnico",
+    "description": "Duas verificações de montagem fáceis de perder que afetam diretamente a vida útil da raiz da válvula e a inflação confiável em aros profundos.",
+    "carbonValveHole": {
+      "title": "Rebarbas de aro de carbono podem cortar o pescoço de uma válvula de TPU",
+      "description": "Muitos tubos de TPU ultraleves têm paredes em torno de 0.3 mm, mas a espessura exata depende do modelo. Um orifício de válvula de aro de carbono inacabado, uma rebarba ou uma haste de metal solta podem criar um corte na raiz da válvula durante o enchimento e a pilotagem.",
+      "rule": "Inspecione o furo visualmente e toque antes de encaixar. Use uma arruela ou anel isolante que corresponda às especificações do fabricante do aro; nunca force um tubo através de uma rebarba."
+    },
+    "co2Seal": {
+      "title": "A inflação de CO₂ pode encolher uma vedação de extensor deficiente",
+      "description": "A rápida expansão de CO₂ pode resfriar a válvula e vedar bruscamente. Um anel de vedação comum ou de baixa qualidade, ou uma vedação de fita roscada improvisada, pode endurecer, encolher ou vazar durante uma inflação rápida.",
+      "rule": "Para um extensor RVC, use uma vedação OEM explicitamente classificada para CO₂ e baixa temperatura. Se a especificação permitir FKM (fluoroelastômero), siga as instruções de compatibilidade do selo e do extensor; um rótulo FKM por si só não é uma garantia universal."
+    }
+  },
+  "fitment": {
+    "title": "Profundidade do aro, comprimento da válvula e ajuste do extensor",
+    "description": "Estime a profundidade de passagem da válvula a partir da profundidade nominal do aro e, em seguida, verifique a exposição efetiva da válvula do tubo e do extensor. O deslocamento de 6.5 mm e os limites configuráveis ​​do aperto do cabeçote da bomba são parâmetros do modelo de referência; confirme as especificações exatas do aro, do tubo e da bomba antes da instalação.",
+    "loading": "Carregando os resultados do encaixe da válvula no backend…",
+    "error": "O serviço de montagem de válvulas está temporariamente indisponível. Tente novamente em breve.",
+    "visuals": {
+      "title": "Diagrama de passagem e exposição da válvula",
+      "description": "O aro cinza, a válvula nativa escura e o extensor azul são atualizados com a profundidade do aro e o modo de seleção.",
+      "ariaLabel": "Diagrama da profundidade do aro, válvula do tubo interno, extensor e comprimento exposto efetivo",
+      "rimBase": "Referência base BSD",
+      "outerLip": "Deslocamento do lábio externo",
+      "passageLabel": "Profundidade de passagem em {rimDepth} mm",
+      "tubeRoot": "Raiz tubular",
+      "tubeBody": "Corpo do tubo interno",
+      "valveStem": "Válvula nativa {valve} mm",
+      "extender": "+{extender} extensor mm",
+      "exposed": "Exposto {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Modo de seleção",
+      "automaticMode": "Recomendação inteligente",
+      "manualMode": "Verificação de ajuste manual",
+      "rimDepth": "Profundidade nominal do aro",
+      "rimDepthRange": "Insira qualquer número inteiro de {min}–{max} mm; o controle deslizante é ajustado em passos de 1 mm.",
+      "measurementNoteTitle": "Confirme a base de medição",
+      "measurementNote": "Insira a profundidade nominal do aro do fabricante do aro, e não o diâmetro externo do pneu. O ±{tolerance} mm selecionado é verificado em ambos os limites do intervalo; confirme a seção exata do aro quando o status mudar em toda a faixa.",
+      "pumpHeadGripDepth": "Profundidade de aderência da cabeça da bomba",
+      "pumpHeadGripDepthRange": "Quanta haste da válvula a cabeça da bomba precisa para segurar de forma confiável: {min}–{max} mm.",
+      "rimDepthUncertainty": "Incerteza na medição da profundidade do aro",
+      "rimDepthUncertaintyRange": "Revise a mesma configuração na profundidade nominal ± o valor selecionado (0–{max} mm).",
+      "baseValveLength": "Comprimento da válvula do tubo nativo",
+      "extenderLength": "Comprimento do extensor",
+      "noExtender": "Sem extensor"
+    },
+    "status": {
+      "optimal": {
+        "title": "Exposição confortável",
+        "description": "O comprimento total atual é {totalLength}, com {clearance} mm de comprimento da válvula exposto além do aro. Em {preferredExposure} mm ou mais, o cabeçote da bomba geralmente tem uma aderência mais estável."
+      },
+      "marginal": {
+        "title": "A exposição é marginal",
+        "description": "O comprimento total atual é {totalLength}, com {clearance} mm de comprimento da válvula exposto além do aro. Atinge a referência de aderência do cabeçote da bomba {gripDepth} mm, mas deixa pouca margem. Um orifício de válvula rebaixado ou uma cabeça de bomba diferente pode necessitar de mais comprimento."
+      },
+      "unsafe": {
+        "title": "A exposição é muito curta",
+        "description": "O comprimento total atual é {totalLength}, com apenas {clearance} mm de comprimento da válvula exposto além do aro. Abaixo de {gripDepth} mm, não force a cabeça da bomba na válvula. Use um tubo interno mais longo ou um extensor compatível."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Profundidade estimada de passagem",
+      "passageFormula": "Profundidade do aro {rimDepth} mm − deslocamento da borda externa {offset} mm",
+      "totalValveLength": "Comprimento total montado",
+      "totalValveWithExtender": "Nativo {valve} mm + extensor {extender} mm",
+      "totalValveWithoutExtender": "Somente válvula de tubo nativo",
+      "minimumRequiredLength": "Total mínimo exigido",
+      "preferredMinimumLength": "Total preferencial",
+      "lengthMargins": "Margem mínima {minimumMargin}; margem de comprimento preferencial {preferredMargin}",
+      "pumpHeadGripDepth": "Profundidade de aderência da cabeça da bomba",
+      "preferredExposure": "Comprimento exposto preferido",
+      "exposedLength": "Comprimento exposto efetivo",
+      "exposedFormula": "Comprimento total montado − profundidade de passagem",
+      "recommendation": "Recomendação atual",
+      "automaticRecommendation": "A combinação de referência é selecionada na faixa de profundidade do aro.",
+      "manualSelection": "As combinações manuais servem para verificar a folga e não substituem as especificações do fabricante."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "O backend selecionou a válvula nativa mais curta que atinge o total mínimo necessário de {minimumLength} mm.",
+      "shortestExtenderAssemblyReachesMinimum": "A válvula nativa sozinha não atinge o total mínimo exigido de {minimumLength} mm, então o back-end selecionou o conjunto suportado mais curto que atinge.",
+      "manualCombination": "Esta é uma combinação manual; o backend calcula suas margens, mas não as trata como uma recomendação automática."
+    },
+    "uncertainty": {
+      "title": "Revisão do intervalo de erro de medição",
+      "description": "A montagem atual é verificada novamente de {lower} a {upper} mm de profundidade do aro (nominal ±{uncertainty} mm).",
+      "lowerBound": "Limite inferior · {rimDepth} mm",
+      "upperBound": "Limite superior · {rimDepth} mm",
+      "exposedLength": "Exposição efetiva",
+      "minimumMargin": "Margem mínima",
+      "stable": "O status permanece {status} durante o intervalo de medição selecionado.",
+      "unstable": "O status muda dentro do intervalo selecionado; use o pior caso ({status}) e meça novamente antes da instalação."
+    },
+    "share": {
+      "title": "Compartilhe este cálculo",
+      "description": "O link armazena as entradas de cálculo atuais na URL; não armazena produtos ou estoque.",
+      "copy": "Copiar link do resultado",
+      "copied": "Link copiado",
+      "error": "O link não pôde ser copiado. Copie o URL da página da barra de endereço."
+    },
+    "alternatives": {
+      "title": "Compare montagens utilizáveis",
+      "description": "Estes são conjuntos de referência calculados no backend para a profundidade atual do aro, não para produtos específicos. Clique em um para carregá-lo na verificação de ajuste manual.",
+      "referenceBadge": "Somente comprimento",
+      "automaticBadge": "Escolha de back-end\nMontagem",
+      "assemblySuffix": "",
+      "total": "Total {total} mm",
+      "margin": "Margem mínima {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} tubo de válvula curta mm",
+      "standardValve": "{valve} tubo de válvula mm",
+      "mediumValve": "{valve} tubo de válvula mm",
+      "highRimValve": "{valve} tubo de válvula de aro profundo mm",
+      "mediumValveWithExtender": "Tubo {valve} mm + extensor RVC {extender} mm",
+      "highRimValveWithExtender": "Tubo {valve} mm + extensor RVC {extender} mm"
+    },
+    "matrix": {
+      "title": "Referência de profundidade do aro e exposição da válvula",
+      "description": "Clique em uma linha para carregar a profundidade do aro na verificação de ajuste acima. Cada célula mostra a exposição efetiva estimada para o comprimento da válvula nativa.",
+      "referenceBadge": "Modelo de referência",
+      "rimDepth": "Profundidade do aro",
+      "passageDepth": "Profundidade de passagem",
+      "minimumRequiredLength": "Total mínimo exigido",
+      "recommendation": "Configuração recomendada"
+    },
+    "structure": {
+      "title": "Confirme primeiro a estrutura do núcleo da válvula",
+      "options": {
+        "removableCore": {
+          "label": "Núcleo removível",
+          "title": "Núcleo de válvula removível (RVC)",
+          "description": "O núcleo pode ser removido com a ferramenta correta, permitindo que o núcleo original seja movido para a extremidade externa de um extensor para inflação normal e verificações de pressão.",
+          "rule": "Para um aro profundo que pode precisar de um extensor, priorize um tubo explicitamente marcado como tendo um núcleo de válvula removível."
+        },
+        "fixedCore": {
+          "label": "Núcleo fixo",
+          "title": "Núcleo de válvula fixa",
+          "description": "O núcleo é rebitado ou formado como uma peça única com a haste da válvula e não pode ser transferido usando uma configuração RVC.",
+          "rule": "Não trate um extensor de manga genérico como um extensor RVC; confirme primeiro as instruções do tubo e do extensor."
+        },
+        "rvcExtender": {
+          "label": "Extensor RVC",
+          "title": "Conjunto extensor RVC",
+          "description": "Remova o núcleo original, instale-o na parte superior do extensor e conclua as etapas de vedação e aperto especificadas pelo produto.",
+          "rule": "Calcule o extensor juntamente com a profundidade do aro e a folga da cabeça da bomba em vez de verificar apenas o comprimento total."
+        },
+        "rootProtection": {
+          "label": "Proteção raiz",
+          "title": "Proteção da raiz da válvula e do orifício do aro",
+          "description": "A raiz tubular deve assentar naturalmente e o orifício da borda deve ser liso. Em aros de carbono, utilize uma peça protetora ou anti-vibração somente quando o fabricante do aro recomendar.",
+          "rule": "Aperte a porca externa suavemente com a mão; não use um alicate nem puxe bem a raiz do tubo."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Armadilhas de montagem",
+      "items": {
+        "shortValve": {
+          "title": "A exposição da válvula é muito curta",
+          "description": "Quando muito pouca haste fica exposta, a cabeça da bomba pode não passar pelo pescoço do núcleo de forma confiável e pode escorregar ou entortar o pino da válvula durante o enchimento.",
+          "rule": "Alvo pelo menos 15 mm; para aros profundos, mude para uma válvula nativa mais longa ou use um extensor RVC compatível."
+        },
+        "overTightenedLocknut": {
+          "title": "Porca de travamento apertada demais",
+          "description": "O aperto excessivo transforma pequenos movimentos entre o orifício do aro e o tubo em tensão na raiz do tubo, aumentando o risco de vazamento lento e rasgo.",
+          "rule": "Gire a porca no lugar com dois dedos e siga as instruções do fabricante do tubo."
+        },
+        "fixedCoreExtender": {
+          "title": "Usando um extensor em um núcleo fixo",
+          "description": "Um tubo de núcleo fixo geralmente não consegue mover seu núcleo original para o topo de um extensor RVC, o que pode causar erros de leitura de pressão ou vazamento na junta.",
+          "rule": "Antes de comprar um aro profundo, confirme a compatibilidade do núcleo removível e do extensor."
+        },
+        "carbonHole": {
+          "title": "Furo áspero da válvula do aro",
+          "description": "Rebarbas ou uma haste de metal solta em um orifício de aro de carbono podem criar ruídos e desgastar gradualmente a raiz da válvula.",
+          "rule": "Inspecione o furo e o encaixe da haste e siga as orientações do fabricante do aro para obter peças protetoras ou anti-vibração."
+        }
+      }
+    },
+    "disclaimer": "Este é um modelo de seleção de referência com base na fórmula fornecida nesta página, e não uma certificação para um modelo específico de aro, câmara de ar ou bomba. Confirme o tamanho do pneu, o diâmetro do orifício da válvula do aro, a estrutura do núcleo da válvula, a pressão máxima e as instruções do fabricante antes da instalação."
+  },
+  "models": {
+    "standard": {
+      "title": "Padrão",
+      "description": "Retenção de ar confiável, borracha de alta pureza e espessura de parede uniforme."
+    },
+    "airPlus": {
+      "title": "Air Plus",
+      "description": "Paredes mais espessas retêm o ar por mais tempo e proporcionam melhor proteção contra furos."
+    },
+    "extralight": {
+      "title": "Extraleve / XXLight",
+      "description": "Peso reduzido para corridas. Disponível em tamanhos selecionados."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Grande volume com baixo peso."
+    },
+    "downhill": {
+      "title": "Descida",
+      "description": "Extremamente robusto, com base reforçada e proteção contra cisalhamento da válvula."
+    }
+  }
+}

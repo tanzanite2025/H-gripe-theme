@@ -22,6 +22,7 @@ const allowedFontFamilies = new Set([
   'MapleUICoverageNotoSansArabic',
   'MapleUICoverageNotoSansDevanagari',
   'MapleUICoverageNotoSansLatinAccents',
+  'MapleUICoverageNotoSansCyrillic',
   'MapleUICoverageNotoSansThai',
 ])
 const expectedFontFamilyByFilename = new Map(expectedStorefrontFontFaceFiles.map(face => [face.filename, face.fontFamily]))

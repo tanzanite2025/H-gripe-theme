@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "Rim dan set roda karbon, dihasilkan dengan teliti",
+    "description": "Susunan karbon dalaman dan QC—dicipta untuk kelajuan, kekakuan dan kebolehpercayaan."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "Dihasilkan dengan teliti",
+    "subtitle": "Susunan karbon dalaman dan QC—dicipta untuk kelajuan, kekakuan dan kebolehpercayaan.",
+    "stackAriaLabel": "Kad imej wira",
+    "dotAriaLabel": "Pergi ke kad {index}",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "Rim karbon langsung kilang dan set roda"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "Bengkel susun atur pra-acuan karbon"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "Pemeriksaan akhir dan pembungkusan"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "Kedai",
+      "about": "Tentang",
+      "pictureWarehouse": "Galeri",
+      "findWheelset": "Cari set roda saya",
+      "shopBestSellers": "Kedai terlaris"
     },
-    "welcome": "WELCOME!"
+    "welcome": "SELAMAT DATANG!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "Belilah dengan Yakin"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "Perlindungan pembayaran",
+    "subtitle": "Bayar melalui pembekal yang anda kenali. Pilih pembayaran langsung atau pengebilan perniagaan dengan sokongan invois apabila diperlukan.",
+    "paymentMethodsLabel": "Kaedah pembayaran yang disokong",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "Butiran pembayaran dikendalikan dengan selamat oleh penyedia pembayaran.",
+      "1": "Kami tidak menyimpan nombor kad penuh, CVV atau PIN anda."
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "Pembayaran selamat",
+        "description": "Pilih pembekal kad atau dompet yang dipercayai semasa membuat pembayaran.",
+        "action": "Lihat keselamatan pembayaran"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "Kaedah pembayaran dan invois",
+        "description": "Pembayaran langsung, pengebilan perniagaan dan sokongan invois tersedia untuk pembayaran ini.",
+        "action": "Lihat pembayaran dan invois"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "Sokongan pesanan dan penghantaran",
+        "description": "Simpan nombor pesanan atau rujukan pembekal anda. Pasukan kami boleh membantu menyemak soalan pembayaran dan penghantaran dengan anda.",
+        "action": "Lihat maklumat penghantaran"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "Jaminan dan bantuan selepas jualan",
+        "description": "Untuk kerosakan transit, soalan waranti atau permintaan pemulangan, gunakan laluan sokongan khusus.",
+        "action": "Lihat jaminan dan sokongan"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "Kenapa Pilih Kami",
+    "subtitle": "Rim karbon binaan kilang dan set roda buatan tangan dengan proses yang didokumenkan, kualiti yang konsisten dan sokongan sedia OEM.",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "Pengilangan Sedia OEM",
+        "description": "Dibina untuk jenama dan pembina yang memerlukan output yang stabil, komunikasi yang jelas dan hasil yang boleh diulang.",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "Sokongan OEM/ODM untuk rim dan set roda",
+          "1": "Kawalan pengeluaran dan semakan berdasarkan spesifikasi",
+          "2": "Kemasan yang konsisten merentas kelompok"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "Aliran Kerja QC yang didokumenkan",
+        "description": "Kualiti adalah satu proses. Kami menjalankan pusat pemeriksaan yang membantu menangani isu lebih awal dan mengekalkan konsistensi yang tinggi.",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "Pemeriksaan bahan masuk dan pemeriksaan dalam proses",
+          "1": "Pemeriksaan akhir sebelum pembungkusan dan penghantaran",
+          "2": "Rekod dan kebolehkesanan untuk langkah utama"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "Susun & Kemasan Tersuai",
+        "description": "Pilih sasaran kekakuan, rasa tunggangan dan rupa jenama—tanpa menjejaskan kebolehpercayaan.",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "Penalaan susun atur untuk kes penggunaan jalan, batu kelikir dan MTB",
+          "1": "Pilihan kemasan: decal, cat dan rawatan permukaan",
+          "2": "Pengesahan spesifikasi yang jelas sebelum pengeluaran"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "Piawaian & Masa Utama yang Diuji",
+        "description": "Kami mengesahkan prestasi dan menyediakan julat masa pendahuluan terlebih dahulu supaya anda boleh merancang binaan dan pelancaran.",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "Peralatan ujian dan piawaian dalaman",
+          "1": "Petikan yang jelas untuk jadual pensampelan dan pengeluaran",
+          "2": "Amalan pembungkusan dan penghantaran dibina untuk keselamatan transit"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "Bangunan Roda Ketepatan",
+        "description": "Set roda karbon yang dibina oleh pembina berpengalaman—memfokuskan pada keseimbangan, ketahanan dan kemasan akhir yang bersih.",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "Bercakap mengimbangi ketegangan dan langkah melegakan tekanan",
+          "1": "Sokongan untuk hab popular dan berbilang corak lacing",
+          "2": "Bina konsistensi yang direka untuk keadaan tunggangan sebenar"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "Alat, Piawaian & Penandaarasan",
+        "description": "Kami menggunakan peralatan moden dan pengetahuan amali daripada hab peringkat atasan dan pembongkaran set roda.",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "Alat pengukuran truing dan tegangan yang ditentukur",
+          "1": "Bina piawaian yang dimaklumkan oleh pengalaman pembongkaran komponen premium",
+          "2": "Disiplin proses yang meningkatkan kebolehulangan pada skala"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "Prestasi, Dibina Dalam Rumah",
+    "subtitle": "Pemikiran kilang rim karbon—tertumpu pada kualiti, konsistensi dan prestasi dunia sebenar.",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "QC Konsisten, Hasil Boleh Dipercayai",
+        "description": "Kawalan kualiti dalaman untuk binaan berulang, toleransi yang ketat dan penghantaran yang boleh dipercayai."
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "Pilihan Jalan / Kerikil / MTB",
+        "description": "Pilih spesifikasi yang sesuai untuk tunggangan anda—dibina agar sepadan dengan laluan sebenar dan keadaan sebenar."
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM & Susun Tersuai",
+        "description": "Sokongan untuk projek tersuai—dari penalaan susun atur kepada aliran kerja pembuatan sedia jenama."
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "Ringan Tanpa Kompromi",
+        "description": "Berat seimbang, kekakuan dan ketahanan—dicipta untuk berprestasi tanpa pertukaran."
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "Cerita Kilang",
+    "subtitle": "Lihat di belakang tabir proses, bahan, ujian dan binaan kami yang meninggalkan bengkel kami.",
+    "readMore": "Baca lagi",
+    "viewAll": "Lihat semua",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "Susun Karbon dalam Tindakan",
+        "description": "Cara kami menala jadual susun atur untuk kekuatan, kekakuan dan konsistensi."
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "Senarai Semak Kawalan Kualiti",
+        "description": "Pandangan praktikal pada langkah QC yang kami jalankan sebelum setiap penghantaran."
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "Dari Acuan hingga Selesai",
+        "description": "Lawatan ke proses kami—daripada mengacu kepada butiran kemasan."
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "Dibina untuk Menunggang Sebenar",
+        "description": "Perkara yang kami utamakan semasa membina untuk keadaan jalan raya, batu kelikir dan MTB."
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "Inovasi & R&D",
+    "subtitle": "Lihat apa yang kami bina seterusnya—konsep hab, kerja reka bentuk yang dilindungi dan platform roda karbon generasi seterusnya kami.",
+    "readMore": "Baca lagi",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "Kerja Reka Bentuk Terlindung",
+        "description": "Kami membangunkan penyelesaian asal merentas pelbagai program. Butiran tidak terbuka, tetapi kerja kami adalah sedar IP dan didorong oleh dokumentasi.",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "Konsep asal dibangunkan dengan pelan hala tuju produk jangka panjang",
+          "1": "Lelaran reka bentuk dijejaki dengan semakan yang jelas dan nota pengesahan",
+          "2": "Perkongsian terpilih—salinan awam kekal tepat dan tidak sensitif"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "Hab Penglibatan Dekat-Sifar Senyap",
+        "description": "Arah hab tertumpu pada penglibatan yang senyap dan hampir serta-merta—seimbang dengan berat rendah dan ketahanan jangka panjang.",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "Konsep penglibatan ditala untuk responsif tanpa bunyi yang kasar",
+          "1": "Sasaran keseimbangan: berat, ketahanan dan kebolehkhidmatan",
+          "2": "Penandaarasan dimaklumkan oleh kerja merobek hab dan set roda premium"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "Platform Roda Karbon Generasi Seterusnya",
+        "description": "Fokus 6–12 bulan kami: menolak rim yang lebih ringan dan membangunkan platform set roda karbon bersepadu yang lebih stabil.",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "Pembangunan rim yang lebih ringan dengan matlamat kestabilan dan konsistensi yang ketat",
+          "1": "Arah set roda karbon bersepadu untuk kestabilan struktur yang lebih baik",
+          "2": "Prototaip disahkan melalui maklum balas binaan dan aliran kerja ujian dalaman"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "Bersedia untuk Membina Set Seterusnya Anda?",
+    "subtitle": "Semak imbas produk kami sekarang atau teroka galeri untuk melihat lebih banyak binaan dan butiran.",
+    "primary": "Kedai",
+    "secondary": "Galeri",
+    "availableForWork": "Tersedia untuk bekerja"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "Standard set roda",
+    "title": "Ketahui perkara yang diperiksa sebelum dihantar",
+    "ariaLabel": "Standard set roda",
+    "previous": "Tunjukkan standard set roda sebelumnya",
+    "next": "Tunjukkan standard set roda seterusnya",
+    "progress": "Kemajuan standard set roda",
+    "showStep": "Tunjukkan set roda standard {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01 / Pelarasan",
+        "title": "Ketepatan diperiksa",
+        "description": "Runout jejari dan sisi diperiksa pada dirian truing sebelum pemeriksaan akhir.",
+        "visualLabel": "Larian sisi",
+        "visualValue": "SEMAK DAIL"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / Ketegangan",
+        "title": "Ketegangan bercakap adalah seimbang",
+        "description": "Ketegangan dibangkitkan secara progresif dan diperiksa merentasi roda untuk laluan beban yang sekata.",
+        "visualLabel": "Ketegangan",
+        "visualValue": "MALAH MUAT"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / Melegakan tekanan",
+        "title": "Pelepasan tekanan disertakan",
+        "description": "Roda dilepaskan tekanan sebelum ketegangan terakhir dan pemeriksaan sebenar, membantu binaan selesai.",
+        "visualLabel": "Tekanan",
+        "visualValue": "LEga"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / Penjajaran",
+        "title": "Hidangan dan penjajaran disahkan",
+        "description": "Kedudukan hab, tengah rim dan hidangan disemak terhadap tetapan rangka dan pacuan yang dipilih.",
+        "visualLabel": "Penjajaran",
+        "visualValue": "DISAHKAN"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / Persediaan",
+        "title": "Persediaan yang dipilih dihormati",
+        "description": "Pita rim, injap, freehub dan butiran binaan lain mengikut konfigurasi set roda yang anda pilih.",
+        "visualLabel": "bina",
+        "visualValue": "UNTUK SPEC"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / Daftar keluar",
+        "title": "Pemeriksaan kualiti akhir",
+        "description": "Set roda yang telah siap mendapat semakan terakhir sebelum pembungkusan, dengan binaan dipadankan dengan pesanan.",
+        "visualLabel": "Kualiti",
+        "visualValue": "DITETAPKAN"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "Galeri",
+    "title": "Foto Jenama",
+    "ariaLabel": "Karusel foto jenama",
+    "previous": "Tunjukkan foto jenama sebelumnya",
+    "next": "Tunjukkan foto jenama seterusnya",
+    "progress": "Kemajuan foto jenama",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "Lihat lagi",
+    "lightboxClose": "Tutup galeri",
+    "lightboxPreviousImage": "Imej sebelumnya",
+    "lightboxNextImage": "Imej seterusnya",
+    "lightboxImageThumbnails": "Lakaran kenit imej galeri",
+    "lightboxLoadingDetails": "Memuatkan butiran galeri...",
+    "lightboxNoImage": "Tiada imej tersedia",
+    "lightboxRelatedProducts": "Produk berkaitan",
+    "lightboxNoRelatedProducts": "Tiada produk berkaitan dikonfigurasikan."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "Perlukan padanan ketepatan?",
+      "description": "Lihat di bawah cara memilih.",
+      "action": "Lihat bagaimana untuk memilih"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "Tersuai atau perkongsian pukal?",
+      "description": "Lihat pesanan tersuai kami dan aliran kerja pengeluaran penuh.",
+      "action": "Lihat aliran kerja tersuai"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "Mahu menyemak imbas galeri produk dahulu?",
+      "description": "Lihat galeri produk kami sebelum membuat keputusan.",
+      "action": "Lihat galeri produk"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "Keselamatan pembayaran dan selepas jualan",
+      "description": "Semak pembayaran dan perlindungan selepas jualan dalam Beli dengan Keyakinan.",
+      "action": "Lihat butiran keselamatan"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "Ingin membina set roda dengan komponen anda sendiri?",
+      "description": "Buka pemilih langkah QuickBuy untuk memilih komponen anda sendiri dan membina laluan.",
+      "action": "Buka QuickBuy"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "Pilihan kedai",
+    "heading": "Pilihan pilihan dari kedai kami",
+    "shopAll": "Beli semua",
     "cardAction": "Lihat lagi",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "Menggunakan pilihan kedai lalai",
+    "localeFallbackDescription": "Pilihan pilihan kedai setempat belum tersedia lagi.",
+    "loadingTitle": "Memuatkan pilihan kedai",
+    "loadingDescription": "Menyediakan pilihan yang ditampilkan semasa.",
+    "errorTitle": "Pilihan kedai tidak tersedia",
+    "errorDescription": "Anda masih boleh menyemak imbas semua produk.",
+    "emptyConfiguredTitle": "Pilihan kedai sedang disediakan",
+    "emptyConfiguredDescription": "Semak imbas semua produk semasa pilihan yang ditampilkan sedang dikemas kini.",
+    "emptyUnconfiguredTitle": "Pilihan kedai belum ditetapkan lagi",
+    "emptyUnconfiguredDescription": "Anda boleh menyemak imbas semua produk buat masa ini."
+  },
+  "purchasePath": {
+    "eyebrow": "Panduan pembelian",
+    "title": "Tidak pasti wheelset mana yang sesuai untuk anda?",
+    "cards": {
+      "fitGuide": {
+        "title": "Perlukan bantuan menyemak keserasian?",
+        "description": "Rujuk panduan pembeli untuk mencari pilihan yang lebih sesuai sebelum membeli.",
+        "action": "Buka panduan"
+      },
+      "contactSupport": {
+        "title": "Hubungi sokongan",
+        "description": "Buka pilihan sokongan QuickBuy untuk menghantar e-mel kepada kami atau berbual dengan pasukan sokongan tentang konfigurasi wheelset anda.",
+        "action": "E-mel atau berbual dengan sokongan"
+      },
+      "quickBuy": {
+        "title": "Pilih cara QuickBuy",
+        "description": "Sudah tahu spesifikasi yang diperlukan atau perlukan bantuan mencarinya? Pilih cara yang sesuai untuk anda.",
+        "actions": {
+          "directSelect": "Saya tahu spesifikasi yang diperlukan",
+          "findBikeSpecs": "Cari spesifikasi basikal saya"
+        }
+      }
+    }
   }
 }

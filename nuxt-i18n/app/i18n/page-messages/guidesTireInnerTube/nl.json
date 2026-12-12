@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Hoe kies je een fietsbinnenband?",
+    "summary": "Pas de ETRTO-diameter en -breedte van uw band aan, controleer de compatibiliteit met Presta-, Schrader- of Dunlop-velggaten en kies tussen butyl, latex en TPU. Gebruik de velgdieptecalculator om ventiellengtes, pompkopgreep en verlengstukken te vergelijken voordat u koopt.",
+    "publisher": "Gepubliceerd door {brand}",
+    "breadcrumbLabel": "Broodkruimel",
+    "home": "Thuis",
+    "tools": "Gereedschap",
+    "tireGuides": "Bandengeleiders",
+    "contentsLabel": "Op deze pagina",
+    "contents": {
+      "size": "Grootte en ETRTO",
+      "valves": "Ventieltypen",
+      "materials": "Materialen en modellen",
+      "installation": "Installatiedetails",
+      "calculator": "Ventiellengtecalculator",
+      "references": "Referenties van de fabrikant"
+    }
+  },
+  "references": {
+    "title": "Fabrikantreferenties en montagelimieten",
+    "source1": {
+      "title": "Schwalbe: bandenafmetingen en ETRTO",
+      "description": "Geeft uitleg over de markeringen op de bandbreedte en de hiel-zitdiameter, plus de compatibiliteit van de banden- en velgafmetingen."
+    },
+    "source2": {
+      "title": "Tubolito: Veelgestelde vragen over TPU-buizen",
+      "description": "Geeft productspecifieke installatie-, reparatie- en opblaasinstructies. Tubolito laat CO2 toe, maar constateert sneller gasverlies; controleer de instructies voor uw specifieke tube."
+    },
+    "scope": "Deze bronnen ondersteunen de maatverklaring en productspecifieke TPU-richtlijnen. De calculator gebruikt een referentiemodel, geen gemeten certificering van een velg, ventiel of afdichting. Bevestig de werkelijke afmetingen, de warmtelimieten van de velgremmen, het ontwerp van de ventielkern en de CO2-compatibiliteit met de relevante fabrikant."
+  },
+  "calculatorInstructions": {
+    "title": "Hoe gebruikt u de kleplengtecalculator?",
+    "steps": {
+      "measureRim": {
+        "name": "Meet de velgdiepte",
+        "text": "Voer de velgdiepte in millimeters in op basis van de specificatie van de velgfabrikant of uw maat. Controleer de ventieldoorgang en de ventielbasis: de nominale velgdiepte alleen beschrijft niet elk velgprofiel."
+      },
+      "measurePumpGrip": {
+        "name": "Controleer de greep van uw pompkop",
+        "text": "Voer de rechte, toegankelijke kleplengte in die uw pompkop moet vastgrijpen en afdichten. Gebruik de vereiste voor uw eigen pompkop in plaats van aan te nemen dat alle pompen dezelfde blootstelling nodig hebben."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Houd rekening met meetonzekerheid",
+        "text": "Stel de onzekerheid van de velgdiepte in om uw meettolerantie weer te geven. Bekijk de belichting en marge over het resulterende bereik."
+      },
+      "chooseSelectionMode": {
+        "name": "Vergelijk automatische en handmatige selectie",
+        "text": "Gebruik de automatische modus voor een referentieadvies. Schakel over naar de handmatige modus om een ​​bepaalde combinatie van basisklep en extender te testen."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Beoordeel de blootstelling en de referentiematrix",
+        "text": "Vergelijk de blootgestelde lengte en montagemarge met de matrix. Geef de voorkeur aan een combinatie met voldoende pompgrip binnen uw onzekerheidsbereik."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Controleer of de klep en het verlengstuk daadwerkelijk passen",
+        "text": "Controleer of de ventielkern verwijderbaar is en welk verlengstuk de buis ondersteunt. Controleer de schroefdraad, afdichtingen en installatie-instructies bij de fabrikant voordat u deze koopt of oppompt."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Geleidingssecties voor binnenbuis",
+    "introduction": "Introductie",
+    "introductionDescription": "Bekijk de basisprincipes van maat, klep, materiaal en model voordat u de rekenmachine opent.",
+    "calculator": "Rekenmachine",
+    "calculatorDescription": "Voer de parameters voor de velgdiepte en de pompkop in om de ventiellengte, verlengstukken en effectieve belichting te bekijken."
+  },
+  "steps": {
+    "size": {
+      "title": "Kies uw maat",
+      "description": "Alle benodigde maatinformatie, zoals ETRTO of inch maat, vindt u op de zijwand van uw band.",
+      "etrtoExample": "Voorbeeld: 28-622 betekent een nominale bandbreedte van 28 mm en een hiel-zitdiameter van 622 mm. Kies een buis die is gespecificeerd voor dezelfde diameter van 622 mm en een breedtebereik dat 28 mm omvat.",
+      "widthRangeExample": "Een binnenband gemarkeerd met 25–32-622 bevat een band 28-622 binnen het aangegeven breedtebereik. Een 35–47-622 buis niet; het delen van de diameter van 622 mm is niet voldoende.",
+      "markingCaution": "700C- en inch-labels alleen bepalen niet het juiste breedtebereik. Controleer de ETRTO-markering en de compatibiliteitslijst van de buizenfabrikant en controleer vervolgens de compatibiliteit van de kleppen en het remsysteem.",
+      "markingsLink": "Leer hoe u ETRTO-, inch- en 700C-bandmarkeringen leest"
+    },
+    "valve": {
+      "title": "Selecteer Ventieltype"
+    },
+    "model": {
+      "title": "Kies materiaal en model"
+    }
+  },
+  "actions": {
+    "findTube": "Vind mijn tube"
+  },
+  "valves": {
+    "introduction": "Identificeer eerst de vorm van het ventiel en bevestig vervolgens de compatibiliteit aan de hand van de minimale effectieve diameter van het velggat. Het ventieltype, de gatgrootte en de tubeless afdichting moeten allemaal overeenkomen; bandenmaat alleen is niet voldoende.",
+    "imageOverviewAlt": "Schwalbe binnenbandventieltypes en lengtes: Schrader, Dunlop en Presta",
+    "av": {
+      "type": "Auto / Schrader",
+      "description": "Gebruikt meestal een gat van ongeveer 8.5 mm. Gevonden op sommige mountainbikes en woon-werkfietsen uitgerust met binnenbanden; gebruik een Schrader-compatibele pompkop.",
+      "fit": "Pasvormcontrole: bevestig dat de velg expliciet een Schrader/AV-gat ondersteunt; maak het gat niet groter en forceer geen groot ventiel in een Presta-velg."
+    },
+    "dv": {
+      "type": "Dunlop/Woods",
+      "description": "Een traditioneel ventiel dat te vinden is op stadsfietsen en sommige Europese fietsen. De gatgrootte en het bevestigingsmateriaal kunnen variëren per velg- en ventielversie, dus uiterlijk alleen is niet voldoende.",
+      "fit": "Pasvormcontrole: meet het velggat en bevestig de ventielspecificatie; pas de AV- of SV-meting niet blindelings toe."
+    },
+    "sv": {
+      "type": "Presta / Frans",
+      "description": "Gebruikt meestal een gat van ongeveer 6 mm. Vaak voorkomend op racefietsen, grindfietsen en veel diepe carbonvelgen; inheemse lengtes omvatten 40, 50, 60, 80 en 100 mm.",
+      "fit": "Pasvormcontrole: tubeless wielsets voor racefietsen, grindfietsen en reguliere mountainbikes maken doorgaans gebruik van Presta. Zorg ervoor dat u bij het kiezen van een binnenband rekening houdt met de originele ventielspecificaties van de velg, en controleer de gatdiameter en ventiellengte."
+    },
+    "measure": {
+      "title": "Hoe bevestig ik welk ventiel op de velg past?",
+      "stepOne": "Controleer het velglabel, de handleiding of de fabrikantspecificatie voor Presta/SV, Schrader/AV of Dunlop/DV. Controleer bij een tubeless velg ook de ventielbasis en het afdichtingsprofiel.",
+      "stepTwo": "Verwijder de band en binnenband en meet vervolgens het smalste deel van het velggat met een schuifmaat. Meet niet de buitenste verzinkboor, afschuining, sluitring of de buitenkant van de klepbasis.",
+      "stepThree": "Vergelijk het gemeten gat met de onderstaande referentiebereiken en bevestig vervolgens de klepwortelvorm van de binnenband en de instructies van de velgmaker. Als de maat niet zeker is, houd dan de originele ventielspecificatie van de velg aan.",
+      "warning": "Een te klein gat kan de klep afknijpen of de doorgang ervan verhinderen; een te groot gat zorgt ervoor dat de klep beweegt en de buiswortel verslijt. Boor zelf niet een grotere carbonvelg. Gebruik alleen een verloopstuk, sluitring of doorvoertule als de fabrikant dit ondersteunt."
+    },
+    "holeReference": {
+      "title": "Referentie diameter velgventielgat",
+      "headers": {
+        "valve": "Ventiel",
+        "diameter": "Typisch minimaal effectief gat"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Ongeveer 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Ongeveer 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Vaak dichtbij 8.5 mm; Bevestig de exacte specificatie"
+        }
+      },
+      "note": "Dit zijn gemeenschappelijke referentiewaarden, geen universele standaard. Afschuiningen, ringen en de klepbasis kunnen de daadwerkelijke pasvorm veranderen."
+    },
+    "tubeless": {
+      "title": "Welk ventiel moet een binnenband gebruiken in een tubeless velg?",
+      "description": "Race-, grind- en mainstream tubeless wielsets voor mountainbikes maken doorgaans gebruik van Presta. Wanneer u een binnenband monteert, moet u rekening houden met de originele ventielspecificatie van de velg en een ventiel kiezen dat lang genoeg is voor de velgdiepte en pompkop. Controleer ook of de band en velg de installatie met een binnenband ondersteunen."
+    }
+  },
+  "materials": {
+    "title": "Kies eerst de materiaalroute",
+    "description": "Materiaal verandert luchtretentie, gewicht, installatiegevoel en onderhoud. Nadat u een materiaal heeft gekozen, bevestigt u de maat, de ventiellengte en de velgcompatibiliteit.",
+    "butyl": {
+      "title": "Butyl",
+      "description": "Stabiele luchtretentie, duurzame constructie en eenvoudige kosten en onderhoud maken hem geschikt voor woon-werkverkeer, training en de meeste dagelijkse wielen.",
+      "fit": "Kies ervoor wanneer betrouwbaarheid en eenvoudig onderhoud voorop staan."
+    },
+    "latex": {
+      "title": "Latex",
+      "description": "Het kan een aantrekkelijk rolgevoel en gewicht bieden, maar moet meestal vaker worden opgeblazen en zorgvuldig worden geïnstalleerd om beknelling of draaien te voorkomen.",
+      "fit": "Kies ervoor als u vertrouwd bent met frequentere controles en onderhoud."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Lichtgewicht en compacte opbergpakrijders gericht op een laag gewicht en een kleine reserve. Volg de merkinstructies voor reparatie, klepwortels en borgmoeren.",
+      "fit": "Kies het nadat u de exacte vereisten voor installatie, reparatie en klepaccessoires van het model hebt bevestigd."
+    }
+  },
+  "advanced": {
+    "title": "Foutbestendige kennis op technicusniveau",
+    "description": "Twee gemakkelijk te missen montagecontroles die rechtstreeks van invloed zijn op de levensduur van de klepwortel en het betrouwbaar oppompen van diepe velgen.",
+    "carbonValveHole": {
+      "title": "Koolstofvelgfrezen kunnen een TPU-klephals doorsnijden",
+      "description": "Veel ultralichte TPU-buizen hebben wanden van ongeveer 0.3 mm, maar de exacte dikte is afhankelijk van het model. Een onafgewerkt ventielgat in de koolstofvelg, een braam of een losse metalen steel kunnen tijdens het opblazen en rijden een snee in de klepwortel veroorzaken.",
+      "rule": "Inspecteer het gat op zicht en tast voordat u het monteert. Gebruik een ventielgatring of doorvoertule die overeenkomt met de specificaties van de velgfabrikant; Forceer een buis nooit door een braam."
+    },
+    "co2Seal": {
+      "title": "CO₂-inflatie kan een slechte afdichting van de extender doen krimpen",
+      "description": "Snelle CO₂-expansie kan de klep afkoelen en scherp afdichten. Een gewone O-ring of O-ring van slechte kwaliteit, of een geïmproviseerde afdichting met draadtape, kan tijdens snel opblazen uitharden, krimpen of lekken.",
+      "rule": "Gebruik voor een RVC-verlenger een OEM-afdichting die expliciet geschikt is voor CO₂ en lage temperaturen. Als de specificatie FKM (fluorelastomeer) toestaat, volgt u de compatibiliteitsinstructies voor afdichting en verlengstuk; een FKM-label alleen is geen universele garantie."
+    }
+  },
+  "fitment": {
+    "title": "Velgdiepte, ventiellengte en verlengstukmontage",
+    "description": "Schat de doorlaatdiepte van het ventiel op basis van de nominale velgdiepte en controleer vervolgens de effectieve ventielblootstelling van de binnenband en het verlengstuk. De 6.5 mm offset en configureerbare pompkopgreepdrempels zijn referentiemodelparameters; bevestig de exacte velg-, buis- en pompspecificaties vóór installatie.",
+    "loading": "Laden van klepmontageresultaten vanaf de backend…",
+    "error": "De klepmontageservice is tijdelijk niet beschikbaar. Probeer het binnenkort opnieuw.",
+    "visuals": {
+      "title": "Diagram van klepdoorgang en blootstelling",
+      "description": "De grijze rand, het donkere native ventiel en de blauwe extender worden bijgewerkt met de randdiepte en selectiemodus.",
+      "ariaLabel": "Diagram van velgdiepte, binnenbandventiel, verlengstuk en effectieve blootgestelde lengte",
+      "rimBase": "BSD-basisreferentie",
+      "outerLip": "Offset buitenlip",
+      "passageLabel": "Doorgangsdiepte bij {rimDepth} mm",
+      "tubeRoot": "Buiswortel",
+      "tubeBody": "Binnenbuislichaam",
+      "valveStem": "Native klep {valve} mm",
+      "extender": "+{extender} mm verlengstuk",
+      "exposed": "Blootgesteld {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Selectiemodus",
+      "automaticMode": "Slimme aanbeveling",
+      "manualMode": "Handmatige pasvormcontrole",
+      "rimDepth": "Nominale velgdiepte",
+      "rimDepthRange": "Voer een geheel getal in van {min}–{max} mm; de schuifregelaar wordt aangepast in stappen van 1 mm.",
+      "measurementNoteTitle": "Bevestig de meetbasis",
+      "measurementNote": "Voer de nominale velgdiepte van de velgfabrikant in, niet de buitendiameter van de band. De geselecteerde ±{tolerance} mm wordt gecontroleerd op beide intervalgrenzen; bevestig de exacte velgsectie wanneer de status binnen het bereik verandert.",
+      "pumpHeadGripDepth": "Grijpdiepte van de pompkop",
+      "pumpHeadGripDepthRange": "Hoeveel klepsteel de pompkop betrouwbaar moet vasthouden: {min}–{max} mm.",
+      "rimDepthUncertainty": "Meetonzekerheid van de randdiepte",
+      "rimDepthUncertaintyRange": "Bekijk dezelfde opstelling op nominale diepte ± de geselecteerde waarde (0–{max} mm).",
+      "baseValveLength": "Oorspronkelijke buisventiellengte",
+      "extenderLength": "Lengte verlengstuk",
+      "noExtender": "Geen verlenger"
+    },
+    "status": {
+      "optimal": {
+        "title": "Comfortabele belichting",
+        "description": "De huidige totale lengte is {totalLength}, waarbij {clearance} mm kleplengte buiten de rand zichtbaar is. Bij {preferredExposure} mm of meer heeft de pompkop doorgaans een stabielere grip."
+      },
+      "marginal": {
+        "title": "De blootstelling is marginaal",
+        "description": "De huidige totale lengte is {totalLength}, waarbij {clearance} mm kleplengte buiten de rand zichtbaar is. Het bereikt de pompkopgreepreferentie van {gripDepth} mm, maar laat weinig marge over. Een verzonken klepgat of een andere pompkop heeft mogelijk meer lengte nodig."
+      },
+      "unsafe": {
+        "title": "Blootstelling is te kort",
+        "description": "De huidige totale lengte is {totalLength}, waarbij slechts {clearance} mm kleplengte buiten de rand zichtbaar is. Onder {gripDepth} mm mag u de pompkop niet met kracht op de klep drukken. Gebruik een langere binnenband of een compatibele verlenger."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Geschatte doorgangsdiepte",
+      "passageFormula": "Velgdiepte {rimDepth} mm − offset buitenlip {offset} mm",
+      "totalValveLength": "Totale gemonteerde lengte",
+      "totalValveWithExtender": "Native {valve} mm + verlengstuk {extender} mm",
+      "totalValveWithoutExtender": "Alleen native tube-klep",
+      "minimumRequiredLength": "Minimaal vereist totaal",
+      "preferredMinimumLength": "Voorkeurstotaal",
+      "lengthMargins": "Minimummarge {minimumMargin}; marge met voorkeurslengte {preferredMargin}",
+      "pumpHeadGripDepth": "Grijpdiepte van de pompkop",
+      "preferredExposure": "Voorkeur voor zichtbare lengte",
+      "exposedLength": "Effectieve blootgestelde lengte",
+      "exposedFormula": "Totale gemonteerde lengte − doorgangsdiepte",
+      "recommendation": "Huidige aanbeveling",
+      "automaticRecommendation": "De referentiecombinatie wordt geselecteerd uit het velgdieptebereik.",
+      "manualSelection": "Handmatige combinaties zijn bedoeld voor het controleren van de speling en vervangen niet de specificaties van de fabrikant."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "De backend heeft de kortste native klep geselecteerd die het minimaal vereiste totaal van {minimumLength} mm bereikt.",
+      "shortestExtenderAssemblyReachesMinimum": "De oorspronkelijke klep alleen bereikt niet het minimaal vereiste totaal van {minimumLength} mm, dus heeft de backend de kortste ondersteunde constructie geselecteerd die dat wel doet.",
+      "manualCombination": "Dit is een handmatige combinatie; de backend berekent de marges, maar beschouwt deze niet als een automatische aanbeveling."
+    },
+    "uncertainty": {
+      "title": "Beoordeling van meetfoutintervallen",
+      "description": "De huidige montage wordt opnieuw gecontroleerd van {lower} tot {upper} mm velgdiepte (nominaal ±{uncertainty} mm).",
+      "lowerBound": "Ondergrens · {rimDepth} mm",
+      "upperBound": "Bovengrens · {rimDepth} mm",
+      "exposedLength": "Effectieve blootstelling",
+      "minimumMargin": "Minimale marge",
+      "stable": "De status blijft {status} gedurende het geselecteerde meetinterval.",
+      "unstable": "De status verandert binnen het geselecteerde interval; gebruik het slechtste geval ({status}) en meet opnieuw vóór installatie."
+    },
+    "share": {
+      "title": "Deel deze berekening",
+      "description": "De link slaat de huidige berekeningsinvoer op in de URL; er worden geen producten of inventaris opgeslagen.",
+      "copy": "Kopieer resultaatlink",
+      "copied": "Link gekopieerd",
+      "error": "De link kon niet worden gekopieerd. Kopieer in plaats daarvan de pagina-URL uit de adresbalk."
+    },
+    "alternatives": {
+      "title": "Vergelijk bruikbare samenstellingen",
+      "description": "Dit zijn door de backend berekende referentieassemblages voor de huidige velgdiepte, geen specifieke producten. Klik op één om deze in de handmatige fitcontrole te laden.",
+      "referenceBadge": "Alleen lengte",
+      "automaticBadge": "Backendkeuze",
+      "assemblySuffix": "montage",
+      "total": "Totaal {total} mm",
+      "margin": "Minimummarge {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm korte ventielbuis",
+      "standardValve": "{valve} mm ventielbuis",
+      "mediumValve": "{valve} mm ventielbuis",
+      "highRimValve": "{valve} mm ventielbuis met diepe rand",
+      "mediumValveWithExtender": "{valve} mm buis + {extender} mm RVC-verlengstuk",
+      "highRimValveWithExtender": "{valve} mm buis + {extender} mm RVC-verlengstuk"
+    },
+    "matrix": {
+      "title": "Referentie voor velgdiepte en ventielblootstelling",
+      "description": "Klik op een rij om de velgdiepte in de pasvormcontrole hierboven te laden. Elke cel toont de geschatte effectieve blootstelling voor die oorspronkelijke kleplengte.",
+      "referenceBadge": "Referentiemodel",
+      "rimDepth": "Velgdiepte",
+      "passageDepth": "Doorgangsdiepte",
+      "minimumRequiredLength": "Minimaal vereist totaal",
+      "recommendation": "Aanbevolen configuratie"
+    },
+    "structure": {
+      "title": "Bevestig eerst de klepkernstructuur",
+      "options": {
+        "removableCore": {
+          "label": "Verwijderbare kern",
+          "title": "Verwijderbare ventielkern (RVC)",
+          "description": "De kern kan worden verwijderd met het juiste gereedschap, waardoor de originele kern naar het uiteinde van een verlengstuk kan worden verplaatst voor normaal oppompen en drukcontroles.",
+          "rule": "Voor een diepe velg die mogelijk een verlengstuk nodig heeft, geeft u prioriteit aan een binnenband die expliciet is gemarkeerd als verwijderbare ventielkern."
+        },
+        "fixedCore": {
+          "label": "Vaste kern",
+          "title": "Vaste ventielkern",
+          "description": "De kern is geklonken of uit één stuk gevormd met de klepsteel en kan niet worden overgedragen met behulp van een RVC-opstelling.",
+          "rule": "Behandel een generieke hoesverlenger niet als een RVC-verlenger; bevestig eerst de instructies voor de slang en het verlengstuk."
+        },
+        "rvcExtender": {
+          "label": "RVC-verlenger",
+          "title": "RVC-verlengermontage",
+          "description": "Verwijder de originele kern, installeer deze bovenaan het verlengstuk en voltooi de stappen voor afdichting en aandraaien die door het product worden gespecificeerd.",
+          "rule": "Bereken de extender samen met de velgdiepte en de pompkopspeling in plaats van alleen de totale lengte te controleren."
+        },
+        "rootProtection": {
+          "label": "Wortelbescherming",
+          "title": "Bescherming van klepwortel en velggaten",
+          "description": "De buiswortel moet natuurlijk zitten en het velggat moet glad zijn. Gebruik bij carbonvelgen alleen een beschermend of anti-rammelonderdeel als de velgenfabrikant dit aanbeveelt.",
+          "rule": "Draai de buitenste moer voorzichtig met de hand vast; gebruik geen tang en trek de buiswortel niet strak."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Valkuilen bij de montage",
+      "items": {
+        "shortValve": {
+          "title": "Klepblootstelling is te kort",
+          "description": "Wanneer er te weinig steel zichtbaar is, passeert de pompkop mogelijk niet betrouwbaar de kernhals en kan de kleppen tijdens het opblazen wegglijden of buigen.",
+          "rule": "Doel minimaal 15 mm; voor diepe velgen, ga naar een langer eigen ventiel of gebruik een compatibele RVC-extender."
+        },
+        "overTightenedLocknut": {
+          "title": "Te vast aangedraaide borgmoer",
+          "description": "Overmatig aandraaien zet kleine bewegingen tussen het velggat en de binnenband om in spanning bij de buiswortel, waardoor het risico op langzaam lekken en scheuren toeneemt.",
+          "rule": "Draai de moer met twee vingers op zijn plaats en volg de instructies van de buizenmaker."
+        },
+        "fixedCoreExtender": {
+          "title": "Met behulp van een extender op een vaste kern",
+          "description": "Een buis met een vaste kern kan zijn oorspronkelijke kern doorgaans niet naar de bovenkant van een RVC-extender verplaatsen, wat drukafleesfouten of een lekkende verbinding kan veroorzaken.",
+          "rule": "Controleer voordat u een diepe velg koopt, of de verwijderbare kern en de verlenger compatibel zijn."
+        },
+        "carbonHole": {
+          "title": "Ruw velgventielgat",
+          "description": "Bramen of een losse metalen steel in een carbon velggat kunnen rammelen veroorzaken en de klepwortel geleidelijk verslijten.",
+          "rule": "Inspecteer de pasvorm van het gat en de stuurpen en volg vervolgens de richtlijnen van de velgfabrikant voor beschermende of anti-rammelende onderdelen."
+        }
+      }
+    },
+    "disclaimer": "Dit is een referentieselectiemodel gebaseerd op de formule op deze pagina, geen certificering voor een specifiek velg-, binnenband- of pompmodel. Controleer vóór de montage de bandenmaat, de diameter van het ventielgat in de velg, de structuur van de ventielkern, de maximale druk en de instructies van de fabrikant."
+  },
+  "models": {
+    "standard": {
+      "title": "Standaard",
+      "description": "Betrouwbare luchtretentie, zeer zuiver rubber en uniforme wanddikte."
+    },
+    "airPlus": {
+      "title": "Lucht Plus",
+      "description": "Dikkere wanden houden de lucht langer vast en bieden betere bescherming tegen lekrijden."
+    },
+    "extralight": {
+      "title": "Extralicht / XXLight",
+      "description": "Verlaagd gewicht voor racen. Verkrijgbaar in geselecteerde maten."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Groot volume met laag gewicht."
+    },
+    "downhill": {
+      "title": "Bergafwaarts",
+      "description": "Extreem robuust, met een versterkte basis en klepschuifbeveiliging."
+    }
+  }
+}

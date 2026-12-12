@@ -1,0 +1,99 @@
+{
+  "title": "Schnellsuche für Freilaufkörper",
+  "description": "Wählen Sie die Marke Ihres Antriebsstrangs und Ihrer Gruppe aus, um zu sehen, welcher Freilaufkörpertyp normalerweise benötigt wird. Überprüfen Sie immer die offiziellen Kompatibilitätstabellen der Antriebsstrang- und Nabenhersteller.",
+  "drivetrainBrand": "Antriebsmarke",
+  "selectBrand": "Marke auswählen",
+  "groupset": "Gruppenset",
+  "selectGroupset": "Gruppe auswählen",
+  "chooseBrandFirst": "Wählen Sie zuerst die Marke",
+  "loading": "Kompatibilitätsregeln werden geladen...",
+  "loadError": "Kompatibilitätsregeln sind vorübergehend nicht verfügbar. Bitte versuchen Sie es später noch einmal.",
+  "empty": "Wählen Sie eine Marke und eine Gruppe aus, um einen empfohlenen Freilaufkörpertyp anzuzeigen.",
+  "recommended": "Empfohlener Freilaufkörper:",
+  "recommendedShort": "empfohlen",
+  "resultHeading": "Ergebnis der Freilaufmontage",
+  "directInstall": "Direkt installieren; Es ist kein Abstandshalter oder Adapter erforderlich.",
+  "spacerRequired": "Installieren Sie einen Abstandshalter mit einer Dicke von {thickness} gemäß der Anleitung.",
+  "facts": {
+    "heading": "Fakten zur Kompatibilität",
+    "pagination": "Faktennavigation zur Kompatibilität",
+    "showFact": "Kompatibilitätsfakt {fact} anzeigen",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD und XDR sind unterschiedliche Freilauflängen",
+      "callout": "Verwenden Sie einen 1.85-mm-Abstandshalter, wenn eine XD-Kassette auf einem XDR-Freilaufkörper montiert wird.",
+      "body": "Eine XD-Kassette wird direkt auf einem XD-Gehäuse installiert. XDR ist 1.85 mm länger, daher gehört der Abstandshalter an die innere Basis hinter der Kassette."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12-Gang-Straßenkassetten passen auf HG-11",
+      "callout": "Shimano-Straßenkassetten mit 11 Zähnen benötigen keinen Abstandshalter an einem kompatiblen HG-11-Gehäuse.",
+      "body": "Shimano 12-Gang-Straßenkassetten verwenden ein kleinstes 11-Gang-Zahnrad und sind so konzipiert, dass sie auf die standardmäßige 11-Gang-Straßen-HG-Schnittstelle passen."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12-Gang-MTB)",
+      "freehub": "MS (Micro Spline 12-fach)",
+      "notes": "Typisch für Shimano 12-fach MTB-Gruppen wie Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12-Gang-MTB)",
+      "freehub": "MS (Micro Spline 12-fach)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12-Gang-MTB)",
+      "freehub": "MS (Micro Spline 12-fach)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12-Gang-MTB)",
+      "freehub": "MS (Micro Spline 12-fach)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11-Gang-Straße)",
+      "freehub": "HG 9-11 Geschwindigkeitsstraße"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11-Gang-Straße)",
+      "freehub": "HG 9-11 Geschwindigkeitsstraße"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11-Gang-Straße)",
+      "freehub": "HG 9-11 Geschwindigkeitsstraße"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12-Gang-Straße)",
+      "freehub": "Nur HG L2 mit 12 Gängen für die Straße",
+      "notes": "Straßenspezifisches Shimano 12-Gang-Gehäuse; Nicht kompatibel mit älteren 11-Gang-Freiläufen."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12-Gang-MTB)",
+      "freehub": "XD",
+      "notes": "Verwenden Sie XD für Eagle 12-Gang; Die NX Eagle-Kassette verwendet einen HG MTB-Freilauf."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12-Gang-MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12-Gang-MTB)",
+      "freehub": "HG 8-11-Gang-MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12-Gang-Straße)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12-Gang-Straße)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13-Gang",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11-Gang-Straße",
+      "freehub": "CP (Campagnolo-Klassiker)"
+    }
+  }
+}

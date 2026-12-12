@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "Hiilikuituvanteet ja kiekkosetit huolella valmistettuna",
+    "description": "Talon sisäinen hiilirakenne ja laadunvalvonta – suunniteltu nopeutta, jäykkyyttä ja luotettavuutta varten."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "Huolella valmistettu",
+    "subtitle": "Talon sisäinen hiilirakenne ja laadunvalvonta – suunniteltu nopeutta, jäykkyyttä ja luotettavuutta varten.",
+    "stackAriaLabel": "Sankarikuvakortit",
+    "dotAriaLabel": "Siirry kortille {index}",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "Tehdaskohtaiset hiilikuituvanteet ja pyöräkerrat"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "Hiilen esimuottiasennustyöpaja"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "Lopputarkastus ja pakkaus"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "Kauppa",
+      "about": "Noin",
+      "pictureWarehouse": "Galleria",
+      "findWheelset": "Etsi pyöräni",
+      "shopBestSellers": "Shoppaile parhaita myyjiä"
     },
-    "welcome": "WELCOME!"
+    "welcome": "TERVETULOA!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "Osta luottavaisin mielin"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "Maksusuojaus",
+    "subtitle": "Maksa tunnistamiesi palveluntarjoajien kautta. Valitse tarvittaessa suoramaksu tai yrityslaskutus laskutuella.",
+    "paymentMethodsLabel": "Tuetut maksutavat",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "Maksupalveluntarjoaja käsittelee maksutiedot turvallisesti.",
+      "1": "Emme tallenna koko korttisi numeroa, CVV-koodia tai PIN-koodia."
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "Turvallinen maksu",
+        "description": "Valitse kassalla luotettava kortti- tai lompakkotoimittaja.",
+        "action": "Katso maksuturvallisuus"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "Maksutavat ja laskutus",
+        "description": "Suoramaksu, yrityslaskutus ja laskutuki ovat saatavilla tälle kassalle.",
+        "action": "Katso maksu ja laskutus"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "Tilaus- ja toimitustuki",
+        "description": "Säilytä tilausnumero tai toimittajan viite. Tiimimme voi auttaa tarkistamaan maksu- ja toimituskysymykset kanssasi.",
+        "action": "Katso toimitustiedot"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "Takuu ja huoltoapu",
+        "description": "Käytä erityistä tukireittiä kuljetusvaurioiden, takuukysymysten tai palautuspyyntöjen yhteydessä.",
+        "action": "Katso takuu ja tuki"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "Miksi valita meidät",
+    "subtitle": "Tehdasvalmisteiset hiilivanteet ja käsin rakennetut pyöräsarjat, joissa on dokumentoidut prosessit, tasainen laatu ja OEM-valmis tuki.",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "OEM-valmis valmistus",
+        "description": "Suunniteltu brändeille ja rakentajille, jotka tarvitsevat vakaata tulosta, selkeää viestintää ja toistettavia tuloksia.",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "OEM/ODM-tuki vanteille ja pyöräsarjoille",
+          "1": "Spec-lähtöinen tuotannon ja versioiden ohjaus",
+          "2": "Tasainen viimeistely erissä"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "Dokumentoitu QC-työnkulku",
+        "description": "Laatu on prosessi. Suoritamme tarkistuspisteitä, jotka auttavat havaitsemaan ongelmat ajoissa ja pitämään johdonmukaisuuden korkeana.",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "Saapuvan materiaalin tarkastukset ja prosessinaikainen tarkastus",
+          "1": "Lopputarkastus ennen pakkaamista ja lähetystä",
+          "2": "Kirjaaminen ja jäljitettävyys keskeisille vaiheille"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "Mukautettu asettelu ja viimeistelyt",
+        "description": "Valitse jäykkyyskohteet, ajotuntuma ja tuotemerkki – luotettavuudesta tinkimättä.",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "Layup-viritys tie-, sora- ja MTB-käyttötapauksiin",
+          "1": "Viimeistelyvaihtoehdot: tarra, maali ja pintakäsittelyt",
+          "2": "Selkeä spesifikaatiovahvistus ennen tuotantoa"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "Testatut standardit ja toimitusajat",
+        "description": "Vahvistamme suorituskyvyn ja tarjoamme läpimenoaikavälit etukäteen, jotta voit suunnitella koonnoksia ja julkaisuja.",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "Testauslaitteet ja sisäiset standardit",
+          "1": "Selkeä tarjous näytteenotto- ja tuotantoaikatauluista",
+          "2": "Pakkaus- ja lähetyskäytännöt on rakennettu kuljetusturvallisuuden vuoksi"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "Tarkka kiekkojen kokoaminen",
+        "description": "Kokeneiden rakentajien valmistamat hiilipyöräkerrat keskittyvät tasapainoon, kestävyyteen ja puhtaaseen lopputulokseen.",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "Puhuttiin jännitystä tasapainottavat ja stressinpoistovaiheet",
+          "1": "Tuki suosituille navoille ja useille nauhoituskuvioille",
+          "2": "Rakenna johdonmukaisuutta, joka on suunniteltu todellisiin ajo-olosuhteisiin"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "Työkalut, standardit ja benchmarking",
+        "description": "Käytämme nykyaikaisia ​​laitteita ja käytännön osaamista huippuluokan napojen ja pyöräkertojen purkamisesta.",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "Kalibroidut säätö- ja jännitysmittaustyökalut",
+          "1": "Rakenna standardeja premium-komponenttien purkamiskokemuksen perusteella",
+          "2": "Prosessin kurinalaisuus, joka parantaa toistettavuutta mittakaavassa"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "Suorituskyky, sisäänrakennettu",
+    "subtitle": "Hiilivannetehtaan ajattelutapa – keskittyy laatuun, johdonmukaisuuteen ja todelliseen suorituskykyyn.",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "Johdonmukainen laadunvalvonta, luotettavat tulokset",
+        "description": "Talon sisäinen laadunvalvonta toistettavia rakennelmia, tiukkoja toleransseja ja luotettavaa toimitusta varten."
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "Tie / sora / MTB vaihtoehdot",
+        "description": "Valitse oikeat tekniset tiedot ratsastusasi varten – suunniteltu vastaamaan todellisia reittejä ja olosuhteita."
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM ja mukautettu kokoonpano",
+        "description": "Tuki mukautetuille projekteille – layup virittämisestä tuotemerkkivalmiisiin valmistustyönkulkuihin."
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "Kevyt ilman kompromisseja",
+        "description": "Tasapainoinen paino, jäykkyys ja kestävyys – suunniteltu toimimaan ilman kompromisseja."
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "Tehtaan tarinat",
+    "subtitle": "Kulissien taakse katsaus prosessiimme, materiaaleihin, testaukseen ja työpajalta lähteviin rakenteisiin.",
+    "readMore": "Lue lisää",
+    "viewAll": "Näytä kaikki",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "Carbon Layup toiminnassa",
+        "description": "Kuinka säädämme layup-aikatauluja vahvuuden, jäykkyyden ja johdonmukaisuuden saavuttamiseksi."
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "Laadunvalvonnan tarkistuslista",
+        "description": "Käytännön katsaus QC-vaiheisiin, jotka suoritamme ennen jokaista lähetystä."
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "Muotista maaliin",
+        "description": "Kierros prosessiimme – muovauksesta viimeistelyyn yksityiskohtiin."
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "Rakennettu oikeaa ratsastusta varten",
+        "description": "Mitä asetamme etusijalle rakentaessamme tie-, sora- ja MTB-olosuhteita."
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "Innovaatiot & T&K",
+    "subtitle": "Katso, mitä rakennamme seuraavaksi – napakonsepteja, suojattua suunnittelutyötä ja seuraavan sukupolven hiilipyöräalustoja.",
+    "readMore": "Lue lisää",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "Suojattu suunnittelutyö",
+        "description": "Kehitämme alkuperäisiä ratkaisuja useiden ohjelmien kesken. Yksityiskohdat eivät ole julkisia, mutta työmme on IP-tietoista ja dokumentaatiolähtöistä.",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "Alkuperäisiä konsepteja kehitetty pitkän aikavälin tuotetiekartoilla",
+          "1": "Suunnittelun iteraatioita seurataan selkeillä versioilla ja vahvistusmerkinnöillä",
+          "2": "Valikoiva jakaminen – julkinen kopio pysyy tarkana ja ei-arkaluonteisena"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "Hiljainen Near-Zero Engagement Hub",
+        "description": "Napasuunta, joka keskittyy hiljaiseen, lähes välittömään kytkeytymiseen – tasapainossa kevyen painon ja pitkän aikavälin kestävyyden kanssa.",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "Sitoutumiskonsepti viritetty reagoimaan ilman rajua ääntä",
+          "1": "Tasapainotavoitteet: paino, kestävyys ja huollettavuus",
+          "2": "Ensiluokkaisten napojen ja pyöräkertojen purkutyöstä saatu vertailuanalyysi"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "Seuraavan sukupolven Carbon Wheel Platforms",
+        "description": "6–12 kuukauden painopisteemme: kevyempien vanteiden työntäminen eteenpäin ja vakaamman integroidun hiilipyöräkerran alustan kehittäminen.",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "Kevyempi vanteen kehitys ja tiukat vakaus- ja johdonmukaisuustavoitteet",
+          "1": "Integroitu hiilikuitupyöräkerran suunta parantaa rakenteellista vakautta",
+          "2": "Prototyypit validoitu rakentamisen palautteen ja sisäisten testityönkulujen avulla"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "Oletko valmis rakentamaan seuraavan sarjasi?",
+    "subtitle": "Selaa tuotteitamme nyt tai tutustu galleriaan nähdäksesi lisää rakennelmia ja yksityiskohtia.",
+    "primary": "Kauppa",
+    "secondary": "Galleria",
+    "availableForWork": "Käytettävissä töihin"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "Pyöräsarjan standardit",
+    "title": "Tiedä, mitä tarkastetaan ennen lähettämistä",
+    "ariaLabel": "Pyöräsarjan standardit",
+    "previous": "Näytä edellinen pyöräsarjan standardi",
+    "next": "Näytä seuraava pyöräsarjan standardi",
+    "progress": "Pyöräsarjan standardit edistyvät",
+    "showStep": "Näytä pyöräsarjan standardi {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01 / Rihtaus",
+        "title": "Tarkkuus tarkistetaan",
+        "description": "Säteittäinen ja sivusuuntainen juoksu tarkastetaan tukijalustalla ennen lopputarkastusta.",
+        "visualLabel": "Heitto",
+        "visualValue": "VALITSE TARKISTUS"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / Jännitys",
+        "title": "Pinojen jännitys on tasapainossa",
+        "description": "Jännitystä nostetaan asteittain ja pyörän poikki tarkastetaan tasaisen kuormituksen varalta.",
+        "visualLabel": "Jännitys",
+        "visualValue": "JOPA LOAD"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / Stressin lievitys",
+        "title": "Stressinpoisto sisältyy hintaan",
+        "description": "Pyörä on vapautettu jännityksestä ennen viimeistä jännitystä ja todellista tarkistusta, mikä auttaa rakennetta asettumaan.",
+        "visualLabel": "Korostaa",
+        "visualValue": "HELPOTTUNUT"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / Tasaus",
+        "title": "Lautas ja kohdistus on tarkistettu",
+        "description": "Navan asento, vanteen keskikohta ja lautanen tarkistetaan valittua runko- ja voimansiirtoasetusta vasten.",
+        "visualLabel": "Tasaus",
+        "visualValue": "VAHVISTETTU"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / Asennus",
+        "title": "Valittua asetusta kunnioitetaan",
+        "description": "Vannenauha, venttiili, vapaanapa ja muut rakenteen yksityiskohdat noudattavat valitsemaasi pyöräsarjakokoonpanoa.",
+        "visualLabel": "Rakentaa",
+        "visualValue": "SPEC:lle"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / Kirjautuminen",
+        "title": "Viimeinen laaduntarkastus",
+        "description": "Valmis pyöräsarja saa lopullisen tarkistuksen ennen pakkaamista ja kokoonpano sovitetaan tilaukseen.",
+        "visualLabel": "Laatu",
+        "visualValue": "POIS KIRJETTU"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "Galleria",
+    "title": "Merkkivalokuva",
+    "ariaLabel": "Merkkivalokuvakaruselli",
+    "previous": "Näytä edellinen brändikuva",
+    "next": "Näytä seuraava tuotemerkkikuva",
+    "progress": "Brändikuvan edistyminen",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "Katso lisää",
+    "lightboxClose": "Sulje galleria",
+    "lightboxPreviousImage": "Edellinen kuva",
+    "lightboxNextImage": "Seuraava kuva",
+    "lightboxImageThumbnails": "Galleriakuvien pikkukuvat",
+    "lightboxLoadingDetails": "Ladataan gallerian tietoja...",
+    "lightboxNoImage": "Kuvaa ei ole saatavilla",
+    "lightboxRelatedProducts": "Liittyvät tuotteet",
+    "lightboxNoRelatedProducts": "Asiaan liittyviä tuotteita ei ole määritetty."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "Tarvitsetko täsmällistä sovitusta?",
+      "description": "Katso alta, kuinka valita.",
+      "action": "Katso kuinka valita"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "Joukkotilaus vai kumppanuus?",
+      "description": "Katso räätälöity tilaus ja täydellinen tuotannon työnkulku.",
+      "action": "Näytä mukautettu työnkulku"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "Haluatko selata tuotegalleriaan ensin?",
+      "description": "Tutustu tuotevalikoimaamme ennen päätöksentekoa.",
+      "action": "Katso tuotegalleria"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "Maksu ja myynnin jälkeinen turvallisuus",
+      "description": "Tarkista maksut ja myynnin jälkeinen suoja Shop luottavaisin mielin.",
+      "action": "Katso turvallisuustiedot"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "Haluatko rakentaa pyöräkerran omilla komponenteillasi?",
+      "description": "Avaa QuickBuy-vaihevalitsin valitaksesi omat komponentit ja rakennuspolun.",
+      "action": "Avaa QuickBuy"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "Kaupan valinnat",
+    "heading": "Suositellut poiminnat myymälästämme",
+    "shopAll": "Osta kaikki",
     "cardAction": "Katso lisää",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "Käytä oletuskaupan valintoja",
+    "localeFallbackDescription": "Paikallinen myymälävalikoima ei ole vielä saatavilla.",
+    "loadingTitle": "Ladataan myymälän valintoja",
+    "loadingDescription": "Valmistellaan nykyistä esiteltyä valintaa.",
+    "errorTitle": "Myymälävalinnat eivät ole saatavilla",
+    "errorDescription": "Voit silti selata kaikkia tuotteita.",
+    "emptyConfiguredTitle": "Myymälävalintoja valmistellaan",
+    "emptyConfiguredDescription": "Selaa kaikkia tuotteita, kun esittelyvalikoimaa päivitetään.",
+    "emptyUnconfiguredTitle": "Myymälävalintoja ei ole vielä asetettu",
+    "emptyUnconfiguredDescription": "Voit selata kaikkia tuotteita toistaiseksi."
+  },
+  "purchasePath": {
+    "eyebrow": "Osto-opas",
+    "title": "Etkö ole varma, mikä kiekkosetti sopii pyörääsi?",
+    "cards": {
+      "fitGuide": {
+        "title": "Tarvitsetko apua yhteensopivuuden tarkistamiseen?",
+        "description": "Etsi osto-oppaasta sopiva vaihtoehto ennen tilaamista.",
+        "action": "Avaa osto-opas"
+      },
+      "contactSupport": {
+        "title": "Ota yhteyttä tukeen",
+        "description": "Avaa QuickBuyn tukivaihtoehdot ja lähetä meille sähköpostia tai jatka kiekkosetin kokoonpanoa koskevaa tukikeskustelua.",
+        "action": "Lähetä viesti tai keskustele tuen kanssa"
+      },
+      "quickBuy": {
+        "title": "Valitse QuickBuy-tapasi",
+        "description": "Tiedätkö jo tarvitsemasi tekniset tiedot vai tarvitsetko apua niiden selvittämiseen? Valitse tilanteeseesi sopiva tapa.",
+        "actions": {
+          "directSelect": "Tiedän tekniset tiedot",
+          "findBikeSpecs": "Etsi pyöräni tekniset tiedot"
+        }
+      }
+    }
   }
 }

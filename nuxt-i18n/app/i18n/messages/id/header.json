@@ -27,16 +27,24 @@
     "optionsLabel": "Pilih bahasa"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "Navigasi pencarian konten",
+    "optionsLabel": "Pilih tujuan",
+    "trigger": "Buka opsi pencarian",
+    "triggerBody": "Pilih Produk, Tanya Jawab, Halaman, atau Blog.",
+    "afterSalesTitle": "Dukungan purnajual",
+    "afterSalesDescription": "Baca informasi tentang pengembalian, garansi, dan layanan purnajual.",
+    "afterSalesAction": "Lihat detail",
+    "contactSupportPrompt": "Ada pertanyaan tentang pembelian? Hubungi kami.",
+    "contactSupportAction": "Hubungi dukungan",
     "options": {
-      "pages": "Pages",
+      "products": "Produk",
+      "faq": "Tanya Jawab",
+      "pages": "Halaman",
+      "blog": "Blog",
       "productsDescription": "Cari produk berdasarkan nama atau kata kunci.",
-      "faqDescription": "Cari pertanyaan dan jawaban di FAQ kami.",
+      "faqDescription": "Temukan jawaban atas pertanyaan umum.",
       "pagesDescription": "Cari halaman berdasarkan judul, kata kunci, atau URL.",
-      "blogDescription": "Jelajahi artikel dan topik di blog kami."
+      "blogDescription": "Jelajahi artikel dan topik blog."
     }
   }
 }

@@ -27,16 +27,24 @@
     "optionsLabel": "Bir dil seçin"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "İçerik arama menüsü",
+    "optionsLabel": "Bir hedef seçin",
+    "trigger": "Arama seçeneklerini aç",
+    "triggerBody": "Ürünler, sık sorulan sorular, sayfalar veya blog arasından seçim yapın.",
+    "afterSalesTitle": "Satış sonrası destek",
+    "afterSalesDescription": "İade, garanti ve satış sonrası hizmetler hakkında bilgi alın.",
+    "afterSalesAction": "Ayrıntıları görüntüle",
+    "contactSupportPrompt": "Satın alma hakkında sorunuz mu var? Bize ulaşın.",
+    "contactSupportAction": "Destek ekibiyle iletişime geçin",
     "options": {
-      "pages": "Pages",
+      "products": "Ürünler",
+      "faq": "Sık sorulan sorular",
+      "pages": "Sayfalar",
+      "blog": "Blog",
       "productsDescription": "Ürünleri ada veya anahtar kelimeye göre bulun.",
-      "faqDescription": "Sık sorulan soruları ve yanıtlarını arayın.",
-      "pagesDescription": "Sayfaları başlığa, anahtar kelimeye veya URL'ye göre bulun.",
-      "blogDescription": "Blog yazılarını ve konularını keşfedin."
+      "faqDescription": "Sık sorulan soruların yanıtlarını bulun.",
+      "pagesDescription": "Sayfaları başlığa, anahtar kelimeye veya URL’ye göre bulun.",
+      "blogDescription": "Blog yazılarına ve konularına göz atın."
     }
   }
 }

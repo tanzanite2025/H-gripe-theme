@@ -67,6 +67,25 @@ describe('customer-service inbox lifetime, list failures and selection races', (
     expect(inbox.messageReadReceiptError.value).toBeNull()
   })
 
+  it('refreshes the unread badge after marking an open conversation read', async () => {
+    let serverUnreadCount = 1
+    vi.mocked(customerServiceApi.listConversations).mockImplementation(async () => ({
+      conversations: [{ ...customerConversationFixtures[0], unread_count: serverUnreadCount }],
+      pagination: { total: 1 },
+    }))
+    vi.mocked(customerServiceApi.markMessagesRead).mockImplementation(async () => {
+      serverUnreadCount = 0
+      return {}
+    })
+
+    const { inbox } = createCustomerServiceInboxWithDisposableScope()
+    inbox.selectedConversation.value = customerConversationFixtures[0]
+    await inbox.refreshInbox()
+
+    expect(serverUnreadCount).toBe(0)
+    expect(inbox.conversations.value[0].unread_count).toBe(0)
+  })
+
   it('distinguishes unavailable message history from successfully loaded empty history', async () => {
     const { inbox } = createCustomerServiceInboxWithDisposableScope()
     inbox.selectedConversation.value = customerConversationFixtures[0]

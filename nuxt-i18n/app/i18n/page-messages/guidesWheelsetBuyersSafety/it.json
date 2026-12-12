@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Avviso importante sulla sicurezza",
+    "body": "L'installazione, l'uso o la manutenzione impropri possono causare gravi danni alle ruote e rappresentare un pericolo per il ciclista. Per garantire un'esperienza di guida affidabile, leggere e seguire le istruzioni riportate di seguito.",
+    "experienceNote": "Anche se hai anni di esperienza nel ciclismo o nell'assemblaggio di ruote, queste istruzioni si applicano comunque a questi prodotti in fibra di carbonio."
+  },
+  "installation": {
+    "title": "Installazione e ispezione",
+    "professional": {
+      "title": "Installazione professionale",
+      "body": "Far installare la sala da un meccanico qualificato. L'incompatibilità con i freni o la trasmissione può danneggiare le ruote o il telaio."
+    },
+    "tire": {
+      "title": "Installazione pneumatici",
+      "body": "Utilizzare solo le leve per pneumatici in plastica fornite. Le leve metalliche danneggeranno permanentemente il cerchio. Per le configurazioni tubeless, verificare anche il sistema del cerchio e l'approvazione del pneumatico, il limite di pressione, la larghezza del nastro, la lunghezza della valvola e il sigillante prima dell'installazione; confermare nel preventivo se con l'ordine sono forniti nastro e valvole.",
+      "button": "Apri Pneumatici Tubeless e Guida all'installazione"
+    },
+    "torque": {
+      "title": "Specifiche della coppia",
+      "body": "Seguire la coppia consigliata dal produttore per tutti i bulloni e gli assi."
+    },
+    "brakePads": {
+      "title": "Pastiglie dei freni",
+      "body": "Utilizzare solo pattini specifici per cerchi in carbonio per evitare di danneggiare il cerchio."
+    }
+  },
+  "riding": {
+    "title": "Utilizzo e guida",
+    "weight": {
+      "title": "Limiti di peso",
+      "body": "Seguire rigorosamente i limiti massimi di peso/carico del ciclista. Il sovraccarico provoca la rottura del cerchione e il rischio di lesioni."
+    },
+    "road": {
+      "title": "Condizioni stradali",
+      "body": "Evitare buche gravi e ghiaia. I danni da impatto potrebbero non essere immediatamente visibili.",
+      "note": "Dopo l'urto: pulire il cerchione, smontare il pneumatico e ispezionare attentamente."
+    },
+    "braking": {
+      "title": "Tecnica di frenata",
+      "body": "Evitate di frenare continuamente nelle discese lunghe. Frenate a intervalli per evitare il surriscaldamento dei cerchi in carbonio."
+    }
+  },
+  "maintenance": {
+    "title": "Manutenzione regolare",
+    "inspection": {
+      "title": "Ispezione prima della partenza",
+      "items": [
+        "Controllare i cerchi per eventuali crepe, rigonfiamenti o delaminazione.",
+        "Ispezionare le pastiglie dei freni e rimuovere trucioli metallici o pietre."
+      ]
+    },
+    "tension": {
+      "title": "Tensione dei raggi",
+      "body": "Controllate regolarmente che la tensione dei raggi sia distribuita in modo uniforme.",
+      "button": "Apri le impostazioni della tensione dei raggi"
+    },
+    "cleaning": {
+      "title": "Pulizia",
+      "body": "Utilizzare solo detersivo neutro e un panno morbido. Non utilizzare acidi forti, alcali o acqua ad alta pressione."
+    }
+  },
+  "emergency": {
+    "title": "Vietato e emergenza",
+    "prohibited": {
+      "title": "Severamente proibito",
+      "items": [
+        "Nessuna modifica a parti non originali.",
+        "Nessuna levigatura o molatura con strumenti metallici.",
+        "Nessuno stoccaggio a temperature estreme come forni o ambienti gelidi."
+      ]
+    },
+    "protocol": {
+      "title": "Protocollo di emergenza",
+      "bodyBefore": "In caso di crepe o rumori anomali:",
+      "stop": "Smettete immediatamente di pedalare.",
+      "bodyAfter": "Dopo qualsiasi caduta, fate controllare accuratamente le ruote anche se non sono visibili danni.",
+      "button": "Apri la politica di garanzia avanzata"
+    }
+  }
+}

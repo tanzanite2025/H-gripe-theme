@@ -24,7 +24,7 @@
           {{ t('mp4ToWebm.chooseAnother') }}
         </Button>
         <Button
-          v-if="outputPreviewUrl"
+          v-if="isFinalized"
           size="sm"
           :disabled="converting"
           @click="downloadWebm"
@@ -35,7 +35,7 @@
       </template>
     </AdminPageHeader>
 
-    <div class="grid min-h-0 gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
+    <div class="grid min-h-0 gap-4">
       <Card class="min-h-0">
         <CardHeader class="border-b">
           <div class="flex min-w-0 items-start justify-between gap-3">
@@ -149,9 +149,10 @@
                 </div>
                 <span
                   v-if="outputPreviewUrl"
-                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[14px] font-black text-emerald-700"
+                  class="shrink-0 rounded-full px-2 py-1 font-mono text-[14px] font-black"
+                  :class="hasCurrentPreview ? 'bg-emerald-500/10 text-emerald-700' : 'bg-amber-500/10 text-amber-700'"
                 >
-                  {{ t('mp4ToWebm.ready') }}
+                  {{ isFinalized ? t('mp4ToWebm.ready') : hasCurrentPreview ? t('mp4ToWebm.previewReady') : t('mp4ToWebm.previewOutdated') }}
                 </span>
               </div>
 
@@ -229,8 +230,8 @@
         </CardHeader>
 
         <CardContent class="p-4">
-          <form class="space-y-5" @submit.prevent="convertCurrent">
-      <div class="grid gap-1.5">
+          <form class="grid gap-5 sm:grid-cols-2 xl:grid-cols-3" @submit.prevent="previewCurrent">
+            <div class="grid gap-1.5">
               <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('mp4ToWebm.outputSize') }}</span>
                 <output class="font-mono text-primary">
@@ -328,11 +329,17 @@
 
             <p class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('mp4ToWebm.engineNote') }}</p>
 
-            <Button class="w-full" size="lg" type="submit" :disabled="!sourceFile || converting">
-              <LoaderCircle v-if="converting" class="size-4 animate-spin" />
-              <FileVideo v-else class="size-4" />
-              {{ converting ? processingLabel : t('mp4ToWebm.convert') }}
-            </Button>
+            <div class="grid grid-cols-2 gap-2 sm:col-span-2 xl:col-span-3">
+              <Button class="w-full" variant="outline" size="lg" type="submit" :disabled="!sourceFile || converting">
+                <LoaderCircle v-if="converting" class="size-4 animate-spin" />
+                <FileVideo v-else class="size-4" />
+                {{ converting ? processingLabel : t('mp4ToWebm.preview') }}
+              </Button>
+              <Button class="w-full" size="lg" type="button" :disabled="!hasCurrentPreview || converting" @click="finalizeConversion">
+                <FileVideo class="size-4" />
+                {{ t('mp4ToWebm.convert') }}
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>
@@ -405,6 +412,20 @@ const settings = reactive<VideoSettings>({
   keepAudio: true,
 })
 
+const previewSettingsSignature = ref('')
+const finalizedSettingsSignature = ref('')
+const getCurrentSettingsSignature = (): string => JSON.stringify([
+  settings.targetWidth,
+  settings.targetHeight,
+  settings.resizeMode,
+  settings.qualityPercent,
+  settings.keepAudio,
+])
+const hasCurrentPreview = computed(() => Boolean(previewSettingsSignature.value)
+  && previewSettingsSignature.value === getCurrentSettingsSignature())
+const isFinalized = computed(() => hasCurrentPreview.value
+  && finalizedSettingsSignature.value === previewSettingsSignature.value)
+
 let ffmpeg: FFmpeg | null = null
 let ffmpegLoadPromise: Promise<FFmpeg> | null = null
 let ffmpegLogTail: string[] = []
@@ -446,6 +467,8 @@ const releaseOutput = (): void => {
   outputWidth.value = 0
   outputHeight.value = 0
   outputDuration.value = 0
+  previewSettingsSignature.value = ''
+  finalizedSettingsSignature.value = ''
 }
 
 const releaseSourcePreview = (): void => {
@@ -654,7 +677,7 @@ const handleOutputMetadata = (event: Event): void => {
   if (Number.isFinite(video.duration)) outputDuration.value = video.duration
 }
 
-const convertCurrent = async (): Promise<void> => {
+const previewCurrent = async (): Promise<void> => {
   if (!sourceFile.value) {
     errorMessage.value = t('mp4ToWebm.noFile')
     return
@@ -727,6 +750,8 @@ const convertCurrent = async (): Promise<void> => {
     outputHeight.value = normalized.targetHeight
     outputDuration.value = sourceDuration.value
     outputPreviewUrl.value = URL.createObjectURL(blob)
+    previewSettingsSignature.value = getCurrentSettingsSignature()
+    finalizedSettingsSignature.value = ''
     progressPercent.value = 100
     await nextTick()
   } catch (error) {
@@ -742,6 +767,12 @@ const convertCurrent = async (): Promise<void> => {
       conversionStage.value = 'idle'
     }
   }
+}
+
+const finalizeConversion = (): void => {
+  if (!hasCurrentPreview.value || !outputPreviewUrl.value) return
+  finalizedSettingsSignature.value = previewSettingsSignature.value
+  downloadWebm()
 }
 
 const cancelConversion = (): void => {

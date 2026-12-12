@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Por qué recomendamos logotipos grabados con láser",
+    "body": "Para la mayoría de los pedidos estándar, el grabado con láser es nuestra principal recomendación. Es ecológico, permanente y significativamente más rápido de producir, lo que acorta los plazos de entrega entre 5 y 7 días en comparación con la pintura personalizada o las calcomanías al agua.",
+    "button": "Explore las opciones de tejido y acabado"
+  },
+  "decals": {
+    "title": "Calcomanías personalizadas",
+    "body": "Nuestro equipo de diseño puede ayudarte a crear gráficos personalizados con estas opciones:",
+    "items": [
+      "Calcomanías al agua (para diseños con colores complejos)",
+      "Calcomanías de vinilo removibles",
+      "Fuentes y ubicaciones personalizadas"
+    ],
+    "note": "Ideales para diseños llamativos y colores específicos de un equipo."
+  },
+  "laser": {
+    "title": "Grabado láser",
+    "badge": "Ecológico",
+    "body": "Nuestra elección de sostenibilidad. Grabado de precisión en un elegante tono gris claro.",
+    "items": [
+      "Preserva la integridad estructural",
+      "Sin residuos de plástico/vinilo",
+      "El tiempo de producción más rápido"
+    ],
+    "note": "Sutil, premium y permanente."
+  },
+  "gallery": {
+    "title": "Galería de grabado láser",
+    "detailAlt": "Llanta de carbono con detalle de logotipo personalizado grabado con láser",
+    "detailCaption": "Vista detallada",
+    "processAlt": "Primer plano del proceso de grabado láser de llanta de carbono",
+    "processCaption": "Primer plano del proceso",
+    "finishedAlt": "Diferentes ejemplos de gráficos grabados con láser de llanta de carbono",
+    "finishedCaption": "Efecto acabado"
+  },
+  "advanced": {
+    "title": "Opciones avanzadas: trama de carbono y acabado",
+    "badge": "Para OEM/equipos",
+    "body": "¿Estás planificando un proyecto a largo plazo o las ruedas para todo un equipo? Ve más allá de los logotipos estándar con tramas de fibra de carbono y acabados de superficie personalizados.",
+    "matteAlt": "Detalle del acabado de la superficie de la llanta de carbono 1",
+    "matteCaption": "Acabado mate",
+    "glossyAlt": "Detalle del acabado de la superficie de la llanta de carbono 2",
+    "glossyCaption": "Acabado brillante"
+  }
+}

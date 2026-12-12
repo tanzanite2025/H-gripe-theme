@@ -1,0 +1,79 @@
+{
+  "title": "Lastik ölçü işaretleri nasıl okunur?",
+  "actions": {
+    "title": "Bir lastik kılavuzuyla devam edin",
+    "schwalbeSelector": "Schwalbe lastik seçici",
+    "chooseTire": "Lastik nasıl seçilir?",
+    "chooseInnerTube": "İç lastik nasıl seçilir?"
+  },
+  "calculator": {
+    "title": "Lastik ölçü işareti dönüştürücüsü",
+    "description": "Herhangi bir işareti seçin, diğer ikisi otomatik olarak güncellenir. Aynı adlı seçeneklerde ETRTO değeri de gösterilir.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "İnç / emperyal",
+      "french": "Fransız"
+    },
+    "resultLabel": "Geçerli eşleşme",
+    "note": "Yalnızca üç işaretin de bulunduğu yaygın kombinasyonlar gösterilir. Ölçüyü belirlemek için kullanın, montajdan önce jantı, kadro boşluğunu ve üreticinin uyumluluk yönergelerini kontrol edin."
+  },
+  "images": {
+    "overviewAlt": "Bisiklet lastiklerinde ETRTO, inç ve Fransız ölçü işaretleri tablosu"
+  },
+  "standards": {
+    "title": "Yaygın üç işaretle başlayın",
+    "description": "Aynı lastikte üç işaret de bulunabilir. Hepsi aynı ölçüyü belirtir, ancak hassasiyetleri ve kullanım amaçları farklıdır: önce ETRTO ile jantı kontrol edin, ardından ambalajı veya lastiğin yanağındaki bilgileri okumak için inç ve Fransız işaretlerine bakın.",
+    "etrto": {
+      "name": "ETRTO / ISO işareti",
+      "example": "ör. 37-622",
+      "description": "Biçim, genişlik–damak oturma çapını (BSD) gösterir ve ikisi de milimetredir. 37-622 değerinde 37 nominal genişlik, 622 ise BSD değeridir. Jant eşleştirmesinde önce ikinci sayıyı kontrol edin."
+    },
+    "inch": {
+      "name": "İnç / emperyal işaret",
+      "example": "ör. 28 x 1.40",
+      "description": "Dış çap × genişlik için kullanılan geleneksel biçimdir ve değerler genellikle yaklaşıktır. Aynı inç adı farklı BSD değerlerini gösterebilir. Eski bir lastiği veya ambalajı incelerken ETRTO değerini kontrol edin."
+    },
+    "french": {
+      "name": "Fransız işareti",
+      "example": "ör. 700 x 35C",
+      "description": "Dış çap × genişlik bilgisinin ardından 700 × 35C gibi bir harf kodu gelir. C, jant çapı kategorisini belirtir. Yol ve gravel lastiklerinde yaygındır, ancak ETRTO/BSD bilgisinin yerini tutmaz."
+    }
+  },
+  "availability": {
+    "title": "Yaygın ölçü işaretleri başvuru tablosu",
+    "description": "Kayıtlar yaygın jant ölçüsü adlarına göre gruplandırılmıştır. Aynı ölçü için kullanılan adları görmek üzere bir grubu açın.",
+    "sizeCount": "{count} ölçü işareti kombinasyonu",
+    "sizeCountSingular": "{count} ölçü işareti kombinasyonu",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "İnç ölçüsü",
+      "french": "Fransız / diğer"
+    },
+    "groups": {
+      "12-inch": "12 inç",
+      "14-inch": "14 inç",
+      "16-inch": "16 inç",
+      "17-inch": "17 inç",
+      "18-inch": "18 inç",
+      "20-inch": "20 inç",
+      "22-inch": "22 inç",
+      "24-inch": "24 inç",
+      "25-inch": "25 inç",
+      "26-inch": "26 inç",
+      "27-inch": "27 inç",
+      "27-5-inch": "27.5 inç / 650B",
+      "28-inch": "28 inç / 700C",
+      "29-inch": "29 inç"
+    }
+  },
+  "mystery": {
+    "title": "28 inç ve 29 inç ölçüleri neden ikisi de 622 olabilir?",
+    "same": "Aynı",
+    "innerDiameter": "Damak oturma çapı (BSD)",
+    "sameDescription": "Hem 28 inç tur veya yol lastikleri hem de 29 inç MTB lastikleri 622 mm BSD kullanabilir. Uyum yine genişliğe, kadro boşluğuna ve lastiğin tam yapısına bağlıdır.",
+    "contextTitle": "Tarihçe ve bağlam",
+    "contextBody": "28 inç, Avrupa tur bisikletlerinde geleneksel ölçüdür. 29 inç ise takıldığında yaklaşık 29 inç dış çapa ulaşan hacimli MTB lastikleri için ABD’de ortaya çıkan bir pazarlama adıdır.",
+    "realityTitle": "Gerçekte",
+    "realityBody": "Her iki adlandırma da kesin değildir. Dar bir 28 inç yol lastiğinin dış çapı yaklaşık 26 inç olabilirken, 60 mm veya daha geniş bir MTB lastiği 30 inçe yaklaşabilir."
+  }
+}

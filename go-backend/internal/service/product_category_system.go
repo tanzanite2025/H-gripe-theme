@@ -38,11 +38,15 @@ func isSystemProductCategorySlug(slug string) bool {
 }
 
 func (s *ProductService) validateEnabledSystemProductCategoryPath(category product.ProductCategory) error {
+	return s.validateSystemProductCategoryPath(category, true)
+}
+
+func (s *ProductService) validateSystemProductCategoryPath(category product.ProductCategory, requireEnabled bool) error {
 	if s == nil || s.productCategoryRepo == nil {
 		return fmt.Errorf("%w: category repository is not configured", ErrProductCategoryInvalid)
 	}
 
-	return validateEnabledSystemProductCategoryPathWithLookup(category, func(id uint) (product.ProductCategory, bool, error) {
+	return validateSystemProductCategoryPathWithLookup(category, func(id uint) (product.ProductCategory, bool, error) {
 		parent, err := s.productCategoryRepo.FindByID(id)
 		if errors.Is(err, gorm.ErrRecordNotFound) {
 			return product.ProductCategory{}, false, nil
@@ -51,14 +55,22 @@ func (s *ProductService) validateEnabledSystemProductCategoryPath(category produ
 			return product.ProductCategory{}, false, err
 		}
 		return *parent, true, nil
-	})
+	}, requireEnabled)
 }
 
 func validateEnabledSystemProductCategoryPathWithLookup(
 	category product.ProductCategory,
 	lookup productCategoryPathLookup,
 ) error {
-	_, reason, err := resolveProductCategoryAncestorPath(category, lookup, true)
+	return validateSystemProductCategoryPathWithLookup(category, lookup, true)
+}
+
+func validateSystemProductCategoryPathWithLookup(
+	category product.ProductCategory,
+	lookup productCategoryPathLookup,
+	requireEnabled bool,
+) error {
+	_, reason, err := resolveProductCategoryAncestorPath(category, lookup, requireEnabled)
 	if err != nil {
 		return err
 	}

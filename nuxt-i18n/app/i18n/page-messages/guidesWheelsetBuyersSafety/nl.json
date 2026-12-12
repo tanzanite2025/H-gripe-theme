@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Belangrijke veiligheidsmededeling",
+    "body": "Onjuiste installatie, gebruik of onderhoud kan ernstige schade aan de wielen veroorzaken en een gevaar vormen voor de berijder. Lees en volg de onderstaande instructies om een ​​betrouwbare rijervaring te garanderen.",
+    "experienceNote": "Zelfs als u jarenlange ervaring heeft met fietsen of wielstellen, zijn deze instructies nog steeds van toepassing op deze koolstofvezelproducten."
+  },
+  "installation": {
+    "title": "Installatie & Inspectie",
+    "professional": {
+      "title": "Professionele installatie",
+      "body": "Laat de wielset door een gekwalificeerde monteur monteren. Incompatibiliteit met remmen of aandrijflijn kan de wielen of het frame beschadigen."
+    },
+    "tire": {
+      "title": "Banden installatie",
+      "body": "Gebruik alleen de meegeleverde plastic bandenlichters. Metalen hendels beschadigen de velg permanent. Controleer bij tubeless-opstellingen ook het velgsysteem en de goedkeuring van de band, de druklimiet, de tapebreedte, de ventiellengte en het afdichtmiddel vóór installatie; bevestig in de offerte of er tape en ventielen bij de bestelling worden meegeleverd.",
+      "button": "Open Tubeless banden en installatiegids"
+    },
+    "torque": {
+      "title": "Koppel specificaties",
+      "body": "Volg het door de fabrikant aanbevolen aanhaalmoment voor alle bouten en assen."
+    },
+    "brakePads": {
+      "title": "Remblokken",
+      "body": "Gebruik uitsluitend remblokken voor carbon velgen om schade aan de velg te voorkomen."
+    }
+  },
+  "riding": {
+    "title": "Gebruik en rijden",
+    "weight": {
+      "title": "Gewichtslimieten",
+      "body": "Houd u strikt aan de limieten voor het maximale gewicht/belasting van de berijder. Overbelasting veroorzaakt scheuren in de velg en risico op letsel."
+    },
+    "road": {
+      "title": "Verkeersomstandigheden",
+      "body": "Vermijd ernstige kuilen en grind. Impactschade is mogelijk niet onmiddellijk zichtbaar.",
+      "note": "Na een botsing: reinig de velg, verwijder de band en inspecteer zorgvuldig."
+    },
+    "braking": {
+      "title": "Remtechniek",
+      "body": "Rem niet voortdurend tijdens lange afdalingen. Rem met tussenpozen om oververhitting van carbon velgen te voorkomen."
+    }
+  },
+  "maintenance": {
+    "title": "Regelmatig onderhoud",
+    "inspection": {
+      "title": "Inspectie vóór de rit",
+      "items": [
+        "Controleer de velgen op scheuren, uitstulpingen of delaminatie.",
+        "Inspecteer de remblokken en verwijder metaalspaanders of stenen."
+      ]
+    },
+    "tension": {
+      "title": "Spaakspanning",
+      "body": "Controleer regelmatig of de spaakspanning gelijkmatig verdeeld is.",
+      "button": "Open Spaakspanninginstellingen"
+    },
+    "cleaning": {
+      "title": "Reiniging",
+      "body": "Gebruik alleen een neutraal schoonmaakmiddel en een zachte doek. Gebruik geen sterke zuren, logen of water onder hoge druk."
+    }
+  },
+  "emergency": {
+    "title": "Verboden en noodgeval",
+    "prohibited": {
+      "title": "Strikt verboden",
+      "items": [
+        "Geen wijziging van niet-originele onderdelen.",
+        "Geen schuren of slijpen met metalen gereedschappen.",
+        "Geen opslag bij extreme temperaturen, zoals ovens of vriesomgevingen."
+      ]
+    },
+    "protocol": {
+      "title": "Noodprotocol",
+      "bodyBefore": "Bij scheuren of ongebruikelijke geluiden:",
+      "stop": "Stop onmiddellijk met fietsen.",
+      "bodyAfter": "Laat de wielen na een val grondig inspecteren, ook als er geen zichtbare schade is.",
+      "button": "Open Geavanceerd garantiebeleid"
+    }
+  }
+}

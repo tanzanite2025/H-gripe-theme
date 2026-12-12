@@ -31,6 +31,23 @@ describe('independent hub sales variant configuration', () => {
     expect(payload.variants[2].hub_variant_specification).toHaveProperty('front_hub.material', 'Aluminum')
   })
 
+  it('allows saving an inactive product when every sales SKU is disabled', () => {
+    const activeProductPayload = createValidHubMixedSalesVariantPayloadForTest()
+    const inactiveProductPayload = {
+      ...activeProductPayload,
+      status: 'inactive',
+      variants: activeProductPayload.variants.map(row => ({ ...row, is_active: false })),
+    }
+
+    expect(validateHubDedicatedProductSubmission(inactiveProductPayload)).toEqual({})
+
+    const activeProductWithDisabledVariants = {
+      ...inactiveProductPayload,
+      status: 'active',
+    }
+    expect(validateHubDedicatedProductSubmission(activeProductWithDisabledVariants).variants).toContain('默认 SKU 必须启用')
+  })
+
   it('requires an explicit choice for every new SKU and keeps row state independent', () => {
     const first = createEmptyHubVariantSpecificationForm()
     const second = createEmptyHubVariantSpecificationForm()

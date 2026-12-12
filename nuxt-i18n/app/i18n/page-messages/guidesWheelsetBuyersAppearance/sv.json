@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Varför vi rekommenderar lasergraverade logotyper",
+    "body": "För de flesta standardbeställningar är lasergravering vår bästa rekommendation. Det är miljövänligt, permanent och betydligt snabbare att producera - vilket förkortar ledtiderna med 5-7 dagar jämfört med anpassade färg- eller vattendekaler.",
+    "button": "Utforska väv- och finishalternativ"
+  },
+  "decals": {
+    "title": "Anpassade dekaler",
+    "body": "Vårt designteam hjälper dig att skapa anpassad grafik med följande alternativ:",
+    "items": [
+      "Vattendekaler (för motiv med komplexa färger)",
+      "Avtagbara vinylklistermärken",
+      "Anpassade teckensnitt och platser"
+    ],
+    "note": "Passar uttrycksfull grafik och lagets egna färger."
+  },
+  "laser": {
+    "title": "Lasergravyr",
+    "badge": "Miljövänlig",
+    "body": "Vårt hållbarhetsval. Precisionsetsning i en elegant ljusgrå ton.",
+    "items": [
+      "Bevarar strukturell integritet",
+      "Inget plast/vinylavfall",
+      "Snabbaste produktionstiden"
+    ],
+    "note": "Subtil, premium och permanent."
+  },
+  "gallery": {
+    "title": "Galleri för lasergravyr",
+    "detailAlt": "Kolfälgar med skräddarsydd lasergraverad logotyp",
+    "detailCaption": "Detaljvy",
+    "processAlt": "Närbild av kolfälglasergraveringsprocess",
+    "processCaption": "Process närbild",
+    "finishedAlt": "Olika exempel på kolfälgar lasergraverad grafik",
+    "finishedCaption": "Färdig effekt"
+  },
+  "advanced": {
+    "title": "Avancerade alternativ: kolfiberstruktur och ytfinish",
+    "badge": "För OEM/team",
+    "body": "Planerar du ett långsiktigt projekt eller hjul till ett helt lag? Gå utöver standardlogotyper med anpassade kolfiberstrukturer och ytbehandlingar.",
+    "matteAlt": "Carbon fälg ytfinishdetalj 1",
+    "matteCaption": "Matt finish",
+    "glossyAlt": "Carbon fälg ytfinish detalj 2",
+    "glossyCaption": "Glänsande finish"
+  }
+}

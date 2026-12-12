@@ -16,11 +16,22 @@ import (
 )
 
 type RoutesHandler struct {
-	catalog *service.StorefrontRouteCatalogService
+	catalog    *service.StorefrontRouteCatalogService
+	mcpHandler http.Handler
 }
 
 func NewRoutesHandler(catalog *service.StorefrontRouteCatalogService) *RoutesHandler {
-	return &RoutesHandler{catalog: catalog}
+	return &RoutesHandler{
+		catalog:    catalog,
+		mcpHandler: NewStorefrontRouteCatalogMCPHTTPHandler(catalog),
+	}
+}
+
+func (h *RoutesHandler) StorefrontRouteCatalogMCPHTTPHandler() http.Handler {
+	if h == nil || h.mcpHandler == nil {
+		return http.NotFoundHandler()
+	}
+	return h.mcpHandler
 }
 
 func (h *RoutesHandler) Stats(c *gin.Context) {
@@ -140,45 +151,6 @@ func (h *RoutesHandler) SyncSitemap(c *gin.Context) {
 			"sitemap": overview,
 		},
 	})
-}
-
-func (h *RoutesHandler) CheckOne(c *gin.Context) {
-	id, err := parseRouteEntryID(c.Param("id"))
-	if err != nil {
-		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
-		return
-	}
-	if c.DefaultQuery("sync_latest", "true") == "true" {
-		if _, err := h.catalog.Sync(contextOrBackground(c)); err != nil {
-			c.JSON(routeCatalogOperationErrorStatus(err, http.StatusBadGateway), gin.H{"error": err.Error()})
-			return
-		}
-	}
-	entry, err := h.catalog.Get(id)
-	if err != nil {
-		status := http.StatusInternalServerError
-		if errors.Is(err, gorm.ErrRecordNotFound) {
-			status = http.StatusNotFound
-		}
-		c.JSON(status, gin.H{"error": err.Error()})
-		return
-	}
-	if entry.EntryStatus == seodomain.RouteEntryStatusStale {
-		c.JSON(http.StatusConflict, gin.H{"error": "该路径已不在最新路由清单中，只能在失效路径/问题队列中处理"})
-		return
-	}
-	result, err := h.catalog.CheckEntry(contextOrBackground(c), id)
-	if err != nil {
-		status := http.StatusBadGateway
-		if errors.Is(err, service.ErrStorefrontRouteCatalogOperationInProgress) {
-			status = http.StatusConflict
-		} else if errors.Is(err, gorm.ErrRecordNotFound) {
-			status = http.StatusNotFound
-		}
-		c.JSON(status, gin.H{"error": err.Error()})
-		return
-	}
-	c.JSON(http.StatusOK, gin.H{"data": result})
 }
 
 func (h *RoutesHandler) Check(c *gin.Context) {

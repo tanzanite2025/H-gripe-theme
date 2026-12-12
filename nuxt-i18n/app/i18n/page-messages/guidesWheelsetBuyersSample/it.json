@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Area coperta dal servizio: solo Cina continentale (esclusi Hong Kong, Macao e Taiwan)",
+    "body": "La costruzione professionale di ruote è attualmente disponibile solo per indirizzi nella Cina continentale. I componenti devono essere inviati da un indirizzo della Cina continentale all'indirizzo confermato dell'officina e le ruote finite possono essere restituite solo a un indirizzo della Cina continentale. Le spedizioni all'estero, a Hong Kong, Macao, Taiwan e altre spedizioni transfrontaliere non sono supportate. Conferma l'indirizzo, le parti accettate e il costo di spedizione in chat prima di inviare qualsiasi cosa."
+  },
+  "professional": {
+    "title": "Servizio professionale di costruzione di ruote",
+    "body": "Forniamo costruzione di ruote professionale per i clienti che necessitano di mozzi, cerchi e raggi compatibili costruiti in officina. I nostri tecnici controllano le parti in entrata, quindi completano la costruzione, la centratura e l'ispezione di base.",
+    "feeTitle": "Spese di montaggio",
+    "feeBody": "USD 30 per set per la costruzione di ruote standard; la spedizione di restituzione, le parti di ricambio, i lavori speciali e le rilavorazioni non standard non sono incluse. Il preventivo confermato è definitivo.",
+    "bestForTitle": "Ideale per i clienti",
+    "bestForBody": "che possono fornire specifiche complete e un elenco di imballaggio durante l'invio di mozzi, cerchi, raggi e parti correlate compatibili per una costruzione professionale.",
+    "button": "Ottieni un preventivo per la costruzione delle ruote tramite chat"
+  },
+  "process": {
+    "title": "Processo di assistenza",
+    "shipping": {
+      "title": "Spedizione",
+      "body": "Conferma l'area di servizio, gli indirizzi, la compatibilità e i costi di spedizione, quindi invia le parti all'indirizzo confermato con una lista di imballaggio."
+    },
+    "confirmation": {
+      "title": "Conferma",
+      "body": "Controlliamo il modello, la quantità, le condizioni e i danni. Se qualcosa manca o è incompatibile, ti contatteremo prima di iniziare la costruzione."
+    },
+    "assembly": {
+      "title": "Assemblaggio e test",
+      "body": "Assembliamo e centriamo le ruote secondo la lunghezza dei raggi e la raggiatura confermate, quindi controlliamo la tensione dei raggi e i requisiti di sicurezza di base. Le richieste speciali devono essere confermate in anticipo."
+    },
+    "delivery": {
+      "title": "Consegna",
+      "body": "Le ruote finite vengono restituite solo all'indirizzo confermato nella Cina continentale o preparate per un ritiro concordato. La spedizione di ritorno e l'assicurazione seguono il preventivo confermato."
+    }
+  },
+  "scope": {
+    "title": "Ambito e note",
+    "acceptedTitle": "Articoli accettati",
+    "acceptedBody": "Cerchi, mozzi, raggi, nippli e relative piccole parti compatibili. Confermare il numero di fori, lo standard dell'asse, il supporto del freno, lo standard della ruota libera e il sistema del cerchio prima di organizzare la spedizione.",
+    "spareSpokesTitle": "Raggi di ricambio",
+    "spareSpokesBody": "Se è difficile reperire il raggio corrispondente durante il viaggio o la corsa, aggiungi i raggi di ricambio al preventivo. Conferma la quantità per ruota anteriore/posteriore, lato motore/non motore e lunghezza; il modello esatto, lo stock e il prezzo seguono la quotazione corrente.",
+    "importantTitle": "Importante",
+    "items": [
+      "I componenti devono essere nuovi o in buone condizioni. Le parti con crepe, deformazioni, danni da impatto o grave usura potrebbero essere rifiutate.",
+      "Prima della spedizione, fornire il modello, il numero di fori, le dimensioni, l'interfaccia ruota libera/freno e una lista di imballaggio dettagliata.",
+      "Il tempo di consegna tipico è di 3-7 giorni lavorativi dopo l'arrivo di ogni parte e la conferma della compatibilità; parti mancanti, rilavorazioni o richieste speciali possono estenderlo.",
+      "Il cliente copre la spedizione di andata e ritorno, l'imballaggio, l'assicurazione e tutte le spese applicabili; questo servizio è limitato alla Cina continentale."
+    ]
+  },
+  "ownBuild": {
+    "title": "Costruisci le tue ruote?",
+    "body": "Se preferisci assemblare te stesso utilizzando queste parti, ti supportiamo. Accedi alle nostre guide tecniche e alle opzioni di personalizzazione di seguito.",
+    "holeButton": "Opzioni modello fori per cerchioni aperti"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Coppia di ruote Mullet (diametri misti)",
+      "body": "Una configurazione pratica per le moderne biciclette MTB: anteriore da 29 pollici + posteriore da 27.5 pollici oppure anteriore da 27.5 pollici + posteriore da 26 pollici. Usala quando la capacità di superare gli ostacoli, l’aderenza e l’agilità del retrotreno contano più di un diametro delle ruote uguale.",
+      "frontTitle": "Ruota anteriore",
+      "frontBody": "Dà priorità alla capacità di ribaltamento, alla presa dello sterzo e alla stabilità alle alte velocità.",
+      "rearTitle": "Ruota posteriore",
+      "rearBody": "Migliora l'accelerazione, la manovrabilità della bici e lo spazio libero sul telaio posteriore.",
+      "button": "QUICKBUY per una coppia di ruote Mullet"
+    },
+    "singleWheel": {
+      "title": "Personalizzazione ruota singola",
+      "body": "Utilizza questo percorso quando hai solo bisogno di una sostituzione anteriore o posteriore, vuoi riutilizzare un mozzo compatibile o hai bisogno di una ruota abbinata a una build esistente.",
+      "beforeTitle": "Prima di ordinare",
+      "beforeBody": "Confermare lo standard dell'asse, il supporto del freno, il numero dei raggi, il corpo della ruota libera, la profondità del cerchio e la distanza del pneumatico in modo che la ruota sostitutiva funzioni con la bici attuale.",
+      "button": "Chat su una ruota"
+    },
+    "mixedRim": {
+      "title": "Profili di cerchi misti",
+      "body": "Esempi di scenari di guida in cui profili di cerchi misti, con specifiche anteriori e posteriori diverse, forniscono un vantaggio tattico. Questo approccio bilancia aerodinamica, maneggevolezza e durata.",
+      "builderButton": "Apri rapidamente il costruttore di ruote personalizzate",
+      "expertButton": "Consulta un esperto di ruote",
+      "differentModels": {
+        "title": "Modelli diversi",
+        "body": "L'utilizzo di modelli di cerchioni completamente diversi, come un anteriore leggero e un posteriore per carichi pesanti, è comune nelle costruzioni personalizzate per bilanciare esigenze prestazionali specifiche."
+      },
+      "differentHeights": {
+        "title": "Altezze diverse",
+        "body": "Ad esempio, un anteriore da 50 mm per la manovrabilità più un posteriore da 60 mm per aerodinamica e rigidità. Questa è una configurazione mista comune per stabilità e velocità con vento laterale."
+      },
+      "cheatsheet": "Schede di configurazione",
+      "climbing": {
+        "title": "Arrampicata",
+        "sizes": "Anteriore: 30-40 mm. Posteriore: 40-50 mm.",
+        "body": "Anteriore per maneggevolezza e peso, posteriore per rigidità."
+      },
+      "aero": {
+        "title": "Aerodinamica",
+        "sizes": "Anteriore: 50-60 mm. Posteriore: 60-80 mm.",
+        "body": "La parte anteriore bilancia i venti trasversali, la parte posteriore massimizza la velocità."
+      },
+      "training": {
+        "title": "Allenamento/Durabilità",
+        "sizes": "Anteriore: lega media/carbonio. Posteriore: profilo alto/largo.",
+        "body": "La parte posteriore sostiene il carico, la parte anteriore preserva il comfort."
+      },
+      "versatile": {
+        "title": "Misto/Versatile",
+        "sizes": "Anteriore: 40-50 mm. Posteriore: 55-65 mm.",
+        "body": "Una scelta equilibrata per le gare e l'allenamento."
+      }
+    }
+  }
+}

@@ -138,7 +138,7 @@
       >
         <NuxtLink
           v-if="currentPage > 1"
-          class="wheelset-spoke-lookup__page-link"
+          class="wheelset-spoke-lookup__page-link wheelset-spoke-lookup__page-link--directional"
           :to="pageQuery(currentPage - 1)"
           rel="prev"
           :aria-current="undefined"
@@ -148,7 +148,7 @@
         </NuxtLink>
         <span
           v-else
-          class="wheelset-spoke-lookup__page-link is-disabled"
+          class="wheelset-spoke-lookup__page-link wheelset-spoke-lookup__page-link--directional is-disabled"
           aria-disabled="true"
           :aria-label="t('brandWheelsetSpokeSpecs.pagination.previous')"
         >‹</span>
@@ -169,7 +169,7 @@
 
         <NuxtLink
           v-if="currentPage < totalPages"
-          class="wheelset-spoke-lookup__page-link"
+          class="wheelset-spoke-lookup__page-link wheelset-spoke-lookup__page-link--directional"
           :to="pageQuery(currentPage + 1)"
           rel="next"
           :aria-current="undefined"
@@ -179,7 +179,7 @@
         </NuxtLink>
         <span
           v-else
-          class="wheelset-spoke-lookup__page-link is-disabled"
+          class="wheelset-spoke-lookup__page-link wheelset-spoke-lookup__page-link--directional is-disabled"
           aria-disabled="true"
           :aria-label="t('brandWheelsetSpokeSpecs.pagination.next')"
         >›</span>
@@ -735,6 +735,13 @@ useHead(() => ({
 .wheelset-spoke-lookup__page-link.is-disabled {
   color: #cbd5e1;
   cursor: default;
+}
+
+@media (max-width: 767px) {
+  .wheelset-spoke-lookup__page-link--directional {
+    min-width: var(--tz-mobile-directional-arrow-button-size);
+    min-height: var(--tz-mobile-directional-arrow-button-size);
+  }
 }
 
 .wheelset-spoke-lookup__page-link:focus-visible {

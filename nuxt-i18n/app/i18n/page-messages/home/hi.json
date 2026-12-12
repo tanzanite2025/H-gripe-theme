@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "कौशल से निर्मित कार्बन रिम और व्हीलसेट",
+    "description": "कार्बन की परतें बिछाने की आंतरिक प्रक्रिया और गुणवत्ता नियंत्रण—गति, मज़बूती और भरोसेमंद प्रदर्शन के लिए तैयार।"
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "कौशल से निर्मित",
+    "subtitle": "कार्बन की परतें बिछाने की आंतरिक प्रक्रिया और गुणवत्ता नियंत्रण—गति, मज़बूती और भरोसेमंद प्रदर्शन के लिए तैयार।",
+    "stackAriaLabel": "हीरो छवि कार्ड",
+    "dotAriaLabel": "कार्ड {index} पर जाएँ",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "फ़ैक्टरी-प्रत्यक्ष कार्बन रिम्स और व्हीलसेट"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "कार्बन प्री-मोल्ड लेअप कार्यशाला"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "अंतिम निरीक्षण और पैकिंग"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "दुकान",
+      "about": "के बारे में",
+      "pictureWarehouse": "गैलरी",
+      "findWheelset": "मेरा व्हीलसेट ढूंढो",
+      "shopBestSellers": "सर्वश्रेष्ठ विक्रेता दुकान"
     },
-    "welcome": "WELCOME!"
+    "welcome": "स्वागत!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "विश्वास के साथ ख़रीदारी करें"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "भुगतान सुरक्षा",
+    "subtitle": "उन प्रदाताओं के माध्यम से भुगतान करें जिन्हें आप पहचानते हैं। आवश्यकता पड़ने पर चालान समर्थन के साथ सीधे भुगतान या व्यावसायिक बिलिंग चुनें।",
+    "paymentMethodsLabel": "समर्थित भुगतान विधियाँ",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "भुगतान विवरण भुगतान प्रदाता द्वारा सुरक्षित रूप से प्रबंधित किया जाता है।",
+      "1": "हम आपका पूरा कार्ड नंबर, सीवीवी या पिन संग्रहीत नहीं करते हैं।"
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "भुगतान सुरक्षित",
+        "description": "चेकआउट के समय एक विश्वसनीय कार्ड या वॉलेट प्रदाता चुनें।",
+        "action": "भुगतान सुरक्षा देखें"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "भुगतान के तरीके और चालान",
+        "description": "इस चेकआउट के लिए प्रत्यक्ष भुगतान, व्यवसाय बिलिंग और चालान समर्थन उपलब्ध हैं।",
+        "action": "भुगतान और चालान देखें"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "ऑर्डर और डिलीवरी सहायता",
+        "description": "अपना ऑर्डर नंबर या प्रदाता संदर्भ रखें। हमारी टीम आपके साथ भुगतान और डिलीवरी संबंधी प्रश्नों की जांच करने में मदद कर सकती है।",
+        "action": "शिपिंग जानकारी देखें"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "वारंटी और बिक्री के बाद सहायता",
+        "description": "पारगमन क्षति, वारंटी प्रश्नों या वापसी अनुरोधों के लिए, समर्पित सहायता मार्ग का उपयोग करें।",
+        "action": "वारंटी और समर्थन देखें"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "हमें क्यों चुनें",
+    "subtitle": "प्रलेखित प्रक्रियाओं, सुसंगत गुणवत्ता और ओईएम-तैयार समर्थन के साथ फैक्ट्री-निर्मित कार्बन रिम्स और हाथ से निर्मित व्हीलसेट।",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "OEM-तैयार विनिर्माण",
+        "description": "उन ब्रांडों और बिल्डरों के लिए बनाया गया है जिन्हें स्थिर आउटपुट, स्पष्ट संचार और दोहराए जाने योग्य परिणामों की आवश्यकता होती है।",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "रिम्स और व्हीलसेट के लिए OEM/ODM समर्थन",
+          "1": "विशिष्ट-संचालित उत्पादन और पुनरीक्षण नियंत्रण",
+          "2": "बैचों में लगातार समापन"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "प्रलेखित क्यूसी वर्कफ़्लो",
+        "description": "गुणवत्ता एक प्रक्रिया है. हम चेकपॉइंट चलाते हैं जो मुद्दों को जल्दी पकड़ने और निरंतरता बनाए रखने में मदद करते हैं।",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "आने वाली सामग्री की जाँच और प्रक्रियाधीन निरीक्षण",
+          "1": "पैकिंग और शिपमेंट से पहले अंतिम निरीक्षण",
+          "2": "प्रमुख चरणों के लिए रिकॉर्ड और पता लगाने की क्षमता"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "कस्टम लेअप और फ़िनिश",
+        "description": "विश्वसनीयता से समझौता किए बिना कठोरता लक्ष्य, सवारी अनुभव और ब्रांड लुक चुनें।",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "सड़क, बजरी और एमटीबी उपयोग के मामलों के लिए लेअप ट्यूनिंग",
+          "1": "फ़िनिश विकल्प: डिकल, पेंट और सतह उपचार",
+          "2": "उत्पादन से पहले स्पष्ट विशिष्ट पुष्टि"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "परीक्षित मानक एवं लीड समय",
+        "description": "हम प्रदर्शन को सत्यापित करते हैं और अग्रिम समय सीमा प्रदान करते हैं ताकि आप निर्माण और लॉन्च की योजना बना सकें।",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "परीक्षण उपकरण और आंतरिक मानक",
+          "1": "नमूनाकरण और उत्पादन कार्यक्रम के लिए स्पष्ट उद्धरण",
+          "2": "पारगमन सुरक्षा के लिए बनाई गई पैकेजिंग और शिपिंग प्रथाएं"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "परिशुद्धता पहिया निर्माण",
+        "description": "अनुभवी बिल्डरों द्वारा निर्मित कार्बन व्हीलसेट - संतुलन, स्थायित्व और साफ अंतिम फिनिश पर केंद्रित हैं।",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "तनाव संतुलन और तनाव-राहत के कदमों के बारे में बताया",
+          "1": "लोकप्रिय हब और एकाधिक लेसिंग पैटर्न के लिए समर्थन",
+          "2": "वास्तविक सवारी स्थितियों के लिए डिज़ाइन की गई स्थिरता बनाएं"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "उपकरण, मानक और बेंचमार्किंग",
+        "description": "हम आधुनिक उपकरणों और शीर्ष स्तरीय हब और व्हीलसेट टियरडाउन से प्राप्त व्यावहारिक जानकारी का उपयोग करते हैं।",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "कैलिब्रेटेड ट्रूइंग और तनाव माप उपकरण",
+          "1": "प्रीमियम घटक टियरडाउन अनुभव द्वारा सूचित मानकों का निर्माण करें",
+          "2": "प्रक्रिया अनुशासन जो बड़े पैमाने पर दोहराव में सुधार करता है"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "प्रदर्शन, घर में निर्मित",
+    "subtitle": "कार्बन रिम फ़ैक्टरी मानसिकता - गुणवत्ता, स्थिरता और वास्तविक दुनिया के प्रदर्शन पर केंद्रित है।",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "लगातार क्यूसी, विश्वसनीय परिणाम",
+        "description": "दोहराए जाने योग्य निर्माण, सख्त सहनशीलता और भरोसेमंद डिलीवरी के लिए इन-हाउस गुणवत्ता नियंत्रण।"
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "सड़क/बजरी/एमटीबी विकल्प",
+        "description": "अपनी सवारी के लिए सही विशिष्टताएँ चुनें—वास्तविक मार्गों और वास्तविक परिस्थितियों से मेल खाने के लिए निर्मित।"
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM और कस्टम लेअप",
+        "description": "कस्टम परियोजनाओं के लिए समर्थन - लेअप ट्यूनिंग से लेकर ब्रांड-तैयार विनिर्माण वर्कफ़्लोज़ तक।"
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "बिना किसी समझौते के हल्का",
+        "description": "संतुलित वजन, कठोरता और स्थायित्व - बिना किसी बदलाव के प्रदर्शन करने के लिए इंजीनियर किया गया।"
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "फ़ैक्टरी कहानियाँ",
+    "subtitle": "पर्दे के पीछे हमारी प्रक्रिया, सामग्री, परीक्षण और हमारी कार्यशाला से निकलने वाले निर्माणों पर एक नज़र डालें।",
+    "readMore": "और पढ़ें",
+    "viewAll": "सभी को देखें",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "कार्रवाई में कार्बन लेअप",
+        "description": "हम ताकत, कठोरता और स्थिरता के लिए लेअप शेड्यूल को कैसे ट्यून करते हैं।"
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "गुणवत्ता नियंत्रण चेकलिस्ट",
+        "description": "प्रत्येक शिपमेंट से पहले हमारे द्वारा चलाए जाने वाले QC चरणों पर एक व्यावहारिक नज़र।"
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "सांचे से अंत तक",
+        "description": "हमारी प्रक्रिया का दौरा-मोल्डिंग से लेकर फिनिशिंग विवरण तक।"
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "रियल राइडिंग के लिए बनाया गया",
+        "description": "सड़क, बजरी और एमटीबी स्थितियों के लिए निर्माण करते समय हम क्या प्राथमिकता देते हैं।"
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "नवाचार एवं अनुसंधान एवं विकास",
+    "subtitle": "हम आगे क्या बना रहे हैं, उस पर एक नजर- हब अवधारणाएं, संरक्षित डिजाइन कार्य और हमारी अगली पीढ़ी के कार्बन व्हील प्लेटफॉर्म।",
+    "readMore": "और पढ़ें",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "संरक्षित डिज़ाइन कार्य",
+        "description": "हम कई कार्यक्रमों में मूल समाधान विकसित करते हैं। विवरण सार्वजनिक नहीं हैं, लेकिन हमारा काम आईपी-जागरूक और दस्तावेज़ीकरण-संचालित है।",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "दीर्घकालिक उत्पाद रोडमैप के साथ मूल अवधारणाएँ विकसित हुईं",
+          "1": "डिज़ाइन पुनरावृत्तियों को स्पष्ट संशोधनों और सत्यापन नोट्स के साथ ट्रैक किया गया",
+          "2": "चयनात्मक साझाकरण—सार्वजनिक प्रतिलिपि सटीक और गैर-संवेदनशील रहती है"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "साइलेंट नियर-जीरो एंगेजमेंट हब",
+        "description": "एक हब दिशा शांत, लगभग-तत्काल जुड़ाव पर केंद्रित है - कम वजन और दीर्घकालिक स्थायित्व के साथ संतुलित।",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "सगाई की अवधारणा को कठोर ध्वनि के बिना प्रतिक्रिया के लिए तैयार किया गया है",
+          "1": "संतुलन लक्ष्य: वजन, स्थायित्व और सेवाक्षमता",
+          "2": "प्रीमियम हब और व्हीलसेट पर टियरडाउन कार्य द्वारा बेंचमार्किंग की जानकारी दी गई"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "अगली पीढ़ी के कार्बन व्हील प्लेटफार्म",
+        "description": "हमारा 6-12 महीने का फोकस: हल्के रिम्स को आगे बढ़ाना, और अधिक स्थिर एकीकृत कार्बन व्हीलसेट प्लेटफॉर्म विकसित करना।",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "सख्त स्थिरता और निरंतरता लक्ष्यों के साथ हल्का रिम विकास",
+          "1": "बेहतर संरचनात्मक स्थिरता के लिए एकीकृत कार्बन व्हीलसेट दिशा",
+          "2": "बिल्ड फीडबैक और इन-हाउस परीक्षण वर्कफ़्लो के माध्यम से प्रोटोटाइप को मान्य किया गया"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "क्या आप अपना अगला सेट बनाने के लिए तैयार हैं?",
+    "subtitle": "अभी हमारे उत्पाद ब्राउज़ करें, या अधिक बिल्ड और विवरण देखने के लिए गैलरी देखें।",
+    "primary": "दुकान",
+    "secondary": "गैलरी",
+    "availableForWork": "काम के लिए उपलब्ध"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "व्हीलसेट मानक",
+    "title": "जानें कि शिपिंग से पहले क्या जांचा जाता है",
+    "ariaLabel": "व्हीलसेट मानक",
+    "previous": "पिछला व्हीलसेट मानक दिखाएँ",
+    "next": "अगला व्हीलसेट मानक दिखाएँ",
+    "progress": "व्हीलसेट मानक प्रगति कर रहे हैं",
+    "showStep": "व्हीलसेट मानक {step} दिखाएं",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01/ट्रूइंग",
+        "title": "परिशुद्धता की जाँच की जाती है",
+        "description": "अंतिम निरीक्षण से पहले ट्रूइंग स्टैंड पर रेडियल और लेटरल रनआउट की जाँच की जाती है।",
+        "visualLabel": "रन आउट",
+        "visualValue": "डायल जांचें"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02/तनाव",
+        "title": "स्पोक तनाव संतुलित है",
+        "description": "तनाव को उत्तरोत्तर बढ़ाया जाता है और एक समान भार पथ के लिए पूरे पहिये की जाँच की जाती है।",
+        "visualLabel": "तनाव",
+        "visualValue": "यहां तक ​​कि लोड भी"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03/तनाव मुक्ति",
+        "title": "तनाव से राहत शामिल है",
+        "description": "अंतिम तनाव और सच्ची जांच से पहले पहिया को तनाव से राहत मिलती है, जिससे निर्माण को व्यवस्थित करने में मदद मिलती है।",
+        "visualLabel": "तनाव",
+        "visualValue": "चिंतामुक्त"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04/संरेखण",
+        "title": "डिश और संरेखण सत्यापित हैं",
+        "description": "चयनित फ़्रेम और ड्राइवट्रेन सेटअप के विरुद्ध हब स्थिति, रिम केंद्र और डिश की जाँच की जाती है।",
+        "visualLabel": "संरेखण",
+        "visualValue": "सत्यापित"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05/सेटअप",
+        "title": "चयनित सेटअप का सम्मान किया जाता है",
+        "description": "रिम टेप, वाल्व, फ्रीहब और अन्य निर्माण विवरण आपके द्वारा चुने गए व्हीलसेट कॉन्फ़िगरेशन का पालन करते हैं।",
+        "visualLabel": "निर्माण",
+        "visualValue": "विशिष्टता के लिए"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / साइन-ऑफ़",
+        "title": "अंतिम गुणवत्ता जांच",
+        "description": "पैकिंग से पहले तैयार व्हीलसेट की अंतिम समीक्षा की जाती है, जिसमें निर्माण ऑर्डर से मेल खाता है।",
+        "visualLabel": "गुणवत्ता",
+        "visualValue": "समाप्त किया"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "गैलरी",
+    "title": "ब्रांड फोटो",
+    "ariaLabel": "ब्रांड फोटो हिंडोला",
+    "previous": "पिछला ब्रांड फ़ोटो दिखाएँ",
+    "next": "अगला ब्रांड फ़ोटो दिखाएँ",
+    "progress": "ब्रांड फोटो प्रगति",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "और देखें",
+    "lightboxClose": "गैलरी बंद करें",
+    "lightboxPreviousImage": "पिछली छवि",
+    "lightboxNextImage": "अगली छवि",
+    "lightboxImageThumbnails": "गैलरी छवि थंबनेल",
+    "lightboxLoadingDetails": "गैलरी विवरण लोड हो रहा है...",
+    "lightboxNoImage": "कोई छवि उपलब्ध नहीं है",
+    "lightboxRelatedProducts": "संबंधित उत्पाद",
+    "lightboxNoRelatedProducts": "कोई संबंधित उत्पाद कॉन्फ़िगर नहीं किया गया."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "सटीक मिलान की आवश्यकता है?",
+      "description": "कैसे चुनें नीचे देखें.",
+      "action": "देखें कैसे चुनें"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "थोक कस्टम या साझेदारी?",
+      "description": "हमारा कस्टम ऑर्डर और पूर्ण उत्पादन वर्कफ़्लो देखें।",
+      "action": "कस्टम वर्कफ़्लो देखें"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "क्या आप पहले उत्पाद गैलरी ब्राउज़ करना चाहते हैं?",
+      "description": "निर्णय लेने से पहले हमारी उत्पाद गैलरी देखें।",
+      "action": "उत्पाद गैलरी देखें"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "भुगतान और बिक्री के बाद की सुरक्षा",
+      "description": "विश्वास के साथ दुकान में भुगतान और बिक्री के बाद की सुरक्षा की समीक्षा करें।",
+      "action": "सुरक्षा विवरण देखें"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "क्या आप अपने स्वयं के घटकों के साथ एक व्हीलसेट बनाना चाहते हैं?",
+      "description": "अपने स्वयं के घटकों को चुनने और पथ बनाने के लिए QuickBuy चरण चयनकर्ता खोलें।",
+      "action": "क्विकबाय खोलें"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "स्टोर चयन",
+    "heading": "हमारी दुकान से विशेष चयन",
+    "shopAll": "सभी खरीदारी करें",
     "cardAction": "और देखें",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "डिफ़ॉल्ट स्टोर चयन का उपयोग करना",
+    "localeFallbackDescription": "स्थानीयकृत स्टोर-चयन चयन अभी तक उपलब्ध नहीं है।",
+    "loadingTitle": "स्टोर चयन लोड हो रहा है",
+    "loadingDescription": "वर्तमान विशेष चयन तैयार किया जा रहा है.",
+    "errorTitle": "स्टोर चयन अनुपलब्ध हैं",
+    "errorDescription": "आप अभी भी सभी उत्पाद ब्राउज़ कर सकते हैं.",
+    "emptyConfiguredTitle": "स्टोर पिक्स तैयार किए जा रहे हैं",
+    "emptyConfiguredDescription": "जब विशेष चयन अद्यतन किया जा रहा हो तो सभी उत्पाद ब्राउज़ करें।",
+    "emptyUnconfiguredTitle": "स्टोर का चयन अभी तक सेट नहीं किया गया है",
+    "emptyUnconfiguredDescription": "आप अभी सभी उत्पाद ब्राउज़ कर सकते हैं."
+  },
+  "purchasePath": {
+    "eyebrow": "खरीदने का तरीका",
+    "title": "निश्चित नहीं कि कौन-सा व्हीलसेट आपके लिए सही है?",
+    "cards": {
+      "fitGuide": {
+        "title": "अनुकूलता जाँचने में मदद चाहिए?",
+        "description": "खरीदने से पहले सही विकल्प चुनने के लिए खरीदार गाइड देखें।",
+        "action": "गाइड खोलें"
+      },
+      "contactSupport": {
+        "title": "सहायता से संपर्क करें",
+        "description": "QuickBuy सहायता विकल्प खोलकर हमें ईमेल करें या अपने व्हीलसेट कॉन्फ़िगरेशन के बारे में सेवा चैट जारी रखें।",
+        "action": "सहायता को ईमेल करें या चैट करें"
+      },
+      "quickBuy": {
+        "title": "QuickBuy का तरीका चुनें",
+        "description": "क्या आप अपनी ज़रूरत के स्पेसिफ़िकेशन जानते हैं, या उन्हें ढूँढ़ने में मदद चाहिए? अपने लिए सही विकल्प चुनें।",
+        "actions": {
+          "directSelect": "मुझे अपने स्पेसिफ़िकेशन पता हैं",
+          "findBikeSpecs": "मेरी बाइक के स्पेसिफ़िकेशन ढूँढ़ें"
+        }
+      }
+    }
   }
 }

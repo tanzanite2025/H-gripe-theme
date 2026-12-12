@@ -96,6 +96,10 @@ func (s *ProductService) buildSpecValues(productSpecificationTemplateID *uint, v
 }
 
 func (s *ProductService) buildVariants(productSpecificationTemplateID *uint, inputs []ProductVariantInput, productCurrency string, optionDisplayValues []product.ProductVariantOptionValue) ([]product.ProductVariant, error) {
+	return s.buildVariantsWithZeroPrice(productSpecificationTemplateID, inputs, productCurrency, optionDisplayValues, false, false)
+}
+
+func (s *ProductService) buildVariantsWithZeroPrice(productSpecificationTemplateID *uint, inputs []ProductVariantInput, productCurrency string, optionDisplayValues []product.ProductVariantOptionValue, allowZeroPrice bool, allowNoActiveVariants bool) ([]product.ProductVariant, error) {
 	if len(inputs) == 0 {
 		return nil, fmt.Errorf("%w: at least one variant is required", ErrProductVariantInvalid)
 	}
@@ -135,7 +139,7 @@ func (s *ProductService) buildVariants(productSpecificationTemplateID *uint, inp
 		if input.SKU == "" {
 			return nil, fmt.Errorf("%w: sku is required", ErrProductVariantInvalid)
 		}
-		if input.PriceMinor <= 0 {
+		if input.PriceMinor < 0 || (!allowZeroPrice && input.PriceMinor == 0) {
 			return nil, fmt.Errorf("%w: price must be greater than zero for %s", ErrProductVariantInvalid, input.SKU)
 		}
 		if input.Stock < 0 {
@@ -211,10 +215,15 @@ func (s *ProductService) buildVariants(productSpecificationTemplateID *uint, inp
 			break
 		}
 	}
-	if activeIndex == -1 {
+	if activeIndex == -1 && !allowNoActiveVariants {
 		return nil, fmt.Errorf("%w: at least one sku variant must be enabled", ErrProductVariantInvalid)
 	}
-	if defaultIndex == -1 || !variants[defaultIndex].IsActive {
+	if defaultIndex == -1 {
+		defaultIndex = activeIndex
+		if defaultIndex == -1 && allowNoActiveVariants && len(variants) > 0 {
+			defaultIndex = 0
+		}
+	} else if !variants[defaultIndex].IsActive && activeIndex >= 0 {
 		defaultIndex = activeIndex
 	}
 	for i := range variants {

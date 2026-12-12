@@ -1,496 +1,496 @@
 {
   "seo": {
-    "title": "Schwalbe tire selector | Tanzanite",
-    "description": "Search the sourced Schwalbe tire candidate catalog by model, Article No., ETRTO, or inch designation."
+    "title": "Schwalbe टायर चयनकर्ता | Tanzanite",
+    "description": "स्रोतित Schwalbe टायर उम्मीदवार कैटलॉग को मॉडल, आर्टिकल नंबर, ETRTO, या इंच पदनाम के आधार पर खोजें।"
   },
-  "kicker": "Official catalog lookup",
-  "title": "Schwalbe tire selector",
+  "kicker": "आधिकारिक कैटलॉग लुकअप",
+  "title": "Schwalbe टायर चयनकर्ता",
   "sectionTabs": {
-    "label": "Page sections",
-    "intro": "Introduction",
-    "search": "Search"
+    "label": "पृष्ठ अनुभाग",
+    "intro": "परिचय",
+    "search": "खोजें"
   },
-  "wheelSizeTabsLabel": "Wheel size navigation",
-  "allWheelSizes": "All wheel sizes",
-  "multipleWheelSizes": "Multiple wheel sizes selected",
-  "wheelSizeDialogTitle": "Select wheel size",
-  "wheelSizeDialogClose": "Close wheel size selector",
-  "wheelSizeTabOption": "{diameter}\" · BSD {bsd} mm",
-  "wheelSizeCard": "{diameter}\" · BSD {bsd} mm · ETRTO {etrto}",
+  "wheelSizeTabsLabel": "व्हील साइज नेविगेशन",
+  "allWheelSizes": "सभी पहिया आकार",
+  "multipleWheelSizes": "एकाधिक पहिया आकार चयनित",
+  "wheelSizeDialogTitle": "पहिये का आकार चुनें",
+  "wheelSizeDialogClose": "पहिया आकार चयनकर्ता बंद करें",
+  "wheelSizeTabOption": "{diameter}\" · BSD {bsd} मिमी",
+  "wheelSizeCard": "{diameter}\" · BSD {bsd} मिमी · ETRTO {etrto}",
   "search": {
-    "label": "Search the catalog",
-    "placeholder": "Model, Article No., ETRTO, or inch size",
-    "submit": "Search",
-    "clear": "Clear search",
-    "active": "Search: {term}"
+    "label": "कैटलॉग खोजें",
+    "placeholder": "मॉडल, आलेख संख्या, ETRTO, या इंच आकार",
+    "submit": "खोजें",
+    "clear": "स्पष्ट खोज",
+    "active": "खोजें: {term}"
   },
   "filters": {
     "tireWidthMin": "न्यूनतम",
     "tireWidthMax": "अधिकतम",
-    "model": "Model",
-    "allModels": "All models",
-    "catalogFilters": "Filter catalog",
-    "tireWidth": "Tire width",
-    "clearTireWidth": "Clear tire width",
-    "wheelSize": "Wheel size (BSD)",
-    "wheelSizeOption": "{diameter}\" (BSD {bsd} mm)",
-    "beadSeatDiameter": "Wheel rim diameter (BSD)",
+    "model": "मॉडल",
+    "allModels": "सभी मॉडल",
+    "catalogFilters": "फ़िल्टर कैटलॉग",
+    "tireWidth": "टायर की चौड़ाई",
+    "clearTireWidth": "साफ़ टायर की चौड़ाई",
+    "wheelSize": "पहिये का आकार (BSD)",
+    "wheelSizeOption": "{diameter}\" (BSD {bsd} मिमी)",
+    "beadSeatDiameter": "व्हील रिम व्यास (BSD)",
     "minimumLoad": "न्यूनतम टायर भार क्षमता",
-    "minimumLoadHint": "इस मान की तुलना एक टायर की आधिकारिक भार क्षमता से होती है। यह सवार के वजन की सीमा नहीं है; सवार, साइकिल और सामान का भार आगे और पीछे के टायरों में बँटता है।",
-    "casingConstruction": "Casing construction",
-    "radialGroup": "Casing orientation",
-    "radialAll": "ALL",
-    "radial": "Radial",
-    "bead": "Bead",
-    "beadAll": "ALL",
-    "seal": "Seal",
-    "sealAll": "ALL",
-    "eBikeRating": "E-Bike marking",
-    "eBikeRatingAll": "ALL",
-    "eBikeUnrated": "No E-Bike marking listed",
-    "color": "Color",
-    "compound": "Compound",
-    "clearFilters": "Clear filters",
-    "sortWeightAscendingAria": "Sort by weight, light to heavy",
-    "sortWeightDescendingAria": "Sort by weight, heavy to light",
+    "minimumLoadHint": "एक टायर के लिए आधिकारिक भार की तुलना में।यह सवार के वजन की सीमा नहीं है; सवार, बाइक और गियर का भार आगे और पीछे के टायरों द्वारा साझा किया जाता है।",
+    "casingConstruction": "आवरण निर्माण",
+    "radialGroup": "आवरण अभिविन्यास",
+    "radialAll": "सभी",
+    "radial": "रेडियल",
+    "bead": "मनका",
+    "beadAll": "सभी",
+    "seal": "सील",
+    "sealAll": "सभी",
+    "eBikeRating": "ई-बाइक मार्किंग",
+    "eBikeRatingAll": "सभी",
+    "eBikeUnrated": "कोई ई-बाइक अंकन सूचीबद्ध नहीं है",
+    "color": "रंग",
+    "compound": "यौगिक",
+    "clearFilters": "फ़िल्टर साफ़ करें",
+    "sortWeightAscendingAria": "वज़न के अनुसार क्रमबद्ध करें, हल्के से भारी",
+    "sortWeightDescendingAria": "वज़न के अनुसार क्रमबद्ध करें, भारी से हल्के तक",
     "openFilters": "फ़िल्टर",
-    "dialogTitle": "कैटलॉग फ़िल्टर करें",
+    "dialogTitle": "फ़िल्टर कैटलॉग",
     "closeFilters": "फ़िल्टर बंद करें",
-    "showResults": "परिणाम देखें",
+    "showResults": "परिणाम दिखाएँ",
     "activeCount": "{count} सक्रिय",
     "groupDimensions": "आकार",
-    "groupCapacity": "भार और उपयोग",
-    "groupConstruction": "बनावट",
-    "groupAppearance": "रंग और कंपाउंड",
-    "selectedCount": "{count} चुने गए"
+    "groupCapacity": "लोड करें और उपयोग करें",
+    "groupConstruction": "निर्माण",
+    "groupAppearance": "रंग और यौगिक",
+    "selectedCount": "{count} चयनित"
   },
   "rimWidth": {
-    "recommendationLabel": "Engineering best-fit rim inner-width options",
-    "referenceLabel": "Engineering reference rim inner width",
-    "hooked": "Hooked rim",
-    "hookless": "Hookless rim",
-    "noRecommendation": "No exact recommendation for this tire width",
-    "sourceNote": "These inner-width options come from the shared engineering model. The Hookless row appears only when Schwalbe explicitly supports the model. Check the exact rim maker's tire, pressure, and Hookless requirements before fitting."
+    "recommendationLabel": "इंजीनियरिंग सर्वोत्तम-फिट रिम भीतरी-चौड़ाई विकल्प",
+    "referenceLabel": "इंजीनियरिंग संदर्भ रिम भीतरी चौड़ाई",
+    "hooked": "झुका हुआ रिम",
+    "hookless": "हुकलेस रिम",
+    "noRecommendation": "इस टायर की चौड़ाई के लिए कोई सटीक अनुशंसा नहीं",
+    "sourceNote": "ये आंतरिक-चौड़ाई विकल्प साझा इंजीनियरिंग मॉडल से आते हैं। हुकलेस पंक्ति केवल तभी दिखाई देती है जब Schwalbe स्पष्ट रूप से मॉडल का समर्थन करता है। फिटिंग से पहले सटीक रिम निर्माता के टायर, दबाव और हुकलेस आवश्यकताओं की जांच करें।"
   },
-  "summary": "{count} candidate records · page {page} of {totalPages}",
+  "summary": "{count} उम्मीदवार रिकॉर्ड · {totalPages} का पृष्ठ {page}",
   "pagination": {
-    "label": "Catalog pages",
-    "previous": "Previous catalog page",
-    "next": "Next catalog page"
+    "label": "कैटलॉग पेज",
+    "previous": "पिछला कैटलॉग पृष्ठ",
+    "next": "अगला कैटलॉग पृष्ठ"
   },
   "states": {
-    "loading": "Loading the official catalog snapshot…",
-    "error": "The catalog could not be loaded right now.",
-    "retry": "Try again",
-    "empty": "No catalog candidates are available.",
-    "noResults": "No candidates match this single search term.",
-    "noFilterResults": "No candidates match these filters.",
-    "clearDrawerFilters": "Clear drawer filters"
+    "loading": "आधिकारिक कैटलॉग स्नैपशॉट लोड हो रहा है...",
+    "error": "कैटलॉग अभी लोड नहीं किया जा सका.",
+    "retry": "पुनः प्रयास करें",
+    "empty": "कोई कैटलॉग उम्मीदवार उपलब्ध नहीं हैं.",
+    "noResults": "कोई भी उम्मीदवार इस एकल खोज शब्द से मेल नहीं खाता।",
+    "noFilterResults": "कोई भी उम्मीदवार इन फ़िल्टर से मेल नहीं खाता।",
+    "clearDrawerFilters": "साफ़ दराज फ़िल्टर"
   },
   "status": {
-    "listed": "Store product exists",
-    "candidate": "Catalog candidate"
+    "listed": "स्टोर उत्पाद मौजूद है",
+    "candidate": "कैटलॉग उम्मीदवार"
   },
   "fields": {
-    "weight": "Weight",
-    "pressure": "Pressure",
-    "load": "Load",
+    "weight": "वजन",
+    "pressure": "दबाव",
+    "load": "लोड करें",
     "epi": "EPI",
-    "version": "Version",
-    "compound": "Compound",
-    "bead": "Bead",
-    "eBike": "E-Bike",
-    "color": "Color",
-    "seal": "Seal",
-    "tread": "Tread",
+    "version": "संस्करण",
+    "compound": "यौगिक",
+    "bead": "मनका",
+    "eBike": "ई-बाइक",
+    "color": "रंग",
+    "seal": "सील",
+    "tread": "चलना",
     "ean": "EAN"
   },
   "common": {
-    "notProvided": "Not provided"
+    "notProvided": "प्रदान नहीं किया गया"
   },
   "source": {
-    "checked": "Source checked {date}"
+    "checked": "स्रोत की जाँच की गई {date}"
   },
   "telemetry": {
-    "kicker": "Data boundary",
-    "title": "How to read these results",
-    "body": "The catalog is an official-source candidate snapshot. A catalog match is not a promise that the item is in stock or compatible with a particular rim.",
+    "kicker": "डेटा सीमा",
+    "title": "इन परिणामों को कैसे पढ़ें",
+    "body": "कैटलॉग एक आधिकारिक-स्रोत उम्मीदवार स्नैपशॉट है।कैटलॉग मिलान यह वादा नहीं है कि आइटम स्टॉक में है या किसी विशेष रिम के साथ संगत है।",
     "points": {
-      "catalog": "Candidate facts come from the stored Schwalbe product-page snapshot.",
-      "sales": "The status chip only reports whether a matching store Product exists; prices and stock are not invented for candidates.",
-      "compatibility": "ETRTO, pressure, and construction values are shown as source facts and do not produce a Hookless or rim-compatibility verdict."
+      "catalog": "उम्मीदवार के तथ्य संग्रहीत Schwalbe उत्पाद-पेज स्नैपशॉट से आते हैं।",
+      "sales": "स्टेटस चिप केवल यह रिपोर्ट करती है कि कोई मेल खाता स्टोर उत्पाद मौजूद है या नहीं; उम्मीदवारों के लिए कीमतों और स्टॉक का आविष्कार नहीं किया गया है।",
+      "compatibility": "ETRTO, दबाव और निर्माण मूल्यों को स्रोत तथ्यों के रूप में दिखाया गया है और हुकलेस या रिम-संगतता निर्णय नहीं देते हैं।"
     }
   },
   "telemetryGuide": {
-    "kicker": "SCHWALBE TELEMETRY GUIDE",
-    "title": "2025/2026 technology guide",
-    "subtitle": "Radial casing · protection constructions · ADDIX compounds · Green Marathon materials — explained from official source notes.",
-    "badge": "Official technology notes",
-    "tabListLabel": "Technology topics",
-    "mobileGroupListLabel": "Technology topic groups",
-    "mobileGroupLabel": "Show technology topic group {group}",
-    "collapse": "Collapse guide ▲",
-    "expand": "Expand guide ▼",
-    "disclaimer": "Technical names and descriptions follow the cited official source notes. Model-specific specifications should be verified on the relevant official product page; a technology name alone is not a universal safety or purchase recommendation.",
+    "kicker": "श्वाल्बे टेलीमेट्री गाइड",
+    "title": "2025/2026 प्रौद्योगिकी गाइड",
+    "subtitle": "रेडियल आवरण · सुरक्षा निर्माण · ADDIX यौगिक · Green Marathon सामग्री - आधिकारिक स्रोत नोट्स से समझाया गया।",
+    "badge": "आधिकारिक प्रौद्योगिकी नोट",
+    "tabListLabel": "प्रौद्योगिकी विषय",
+    "mobileGroupListLabel": "प्रौद्योगिकी विषय समूह",
+    "mobileGroupLabel": "प्रौद्योगिकी विषय समूह दिखाएँ {group}",
+    "collapse": "संक्षिप्त गाइड ▲",
+    "expand": "गाइड का विस्तार करें ▼",
+    "disclaimer": "तकनीकी नाम और विवरण उद्धृत आधिकारिक स्रोत नोट्स का अनुसरण करते हैं।मॉडल-विशिष्ट विशिष्टताओं को संबंधित आधिकारिक उत्पाद पृष्ठ पर सत्यापित किया जाना चाहिए; केवल एक प्रौद्योगिकी नाम ही सार्वभौमिक सुरक्षा या खरीद अनुशंसा नहीं है।",
     "tabs": {
-      "radial": "Radial casing",
-      "casing": "Casing construction",
+      "radial": "रेडियल आवरण",
+      "casing": "आवरण निर्माण",
       "green": "Green Marathon",
-      "protection": "Protection Level 1–7",
-      "addix": "ADDIX / Compound",
-      "color": "Color",
-      "compound": "Compound"
+      "protection": "सुरक्षा स्तर 1-7",
+      "addix": "ADDIX / यौगिक",
+      "color": "रंग",
+      "compound": "यौगिक"
     },
     "radial": {
-      "label": "Radial casing · official structure",
-      "title": "What changes in a Radial casing",
-      "note": "Schwalbe describes a blunter, near-90° thread angle instead of the roughly 45° cross-ply layout. The casing can deform more selectively and maintain ground contact; at the same air pressure, the contact area is approximately 30% larger. The larger contact area can slightly increase rolling resistance, so the result depends on the model, tread, and setup.",
+      "label": "रेडियल आवरण · आधिकारिक संरचना",
+      "title": "रेडियल आवरण में क्या परिवर्तन होता है",
+      "note": "Schwalbe लगभग 45° क्रॉस-प्लाई लेआउट के बजाय एक कुंद, लगभग 90° थ्रेड कोण का वर्णन करता है। आवरण अधिक चयनात्मक रूप से विकृत हो सकता है और जमीनी संपर्क बनाए रख सकता है; समान वायुदाब पर, संपर्क क्षेत्र लगभग 30% बड़ा होता है। बड़ा संपर्क क्षेत्र रोलिंग प्रतिरोध को थोड़ा बढ़ा सकता है, इसलिए परिणाम मॉडल, ट्रेड और सेटअप पर निर्भर करता है।",
       "items": {
         "casing": {
-          "title": "Thread angle",
-          "body": "Traditional bicycle cross-ply casings use an angle of roughly 45°. Radial casing uses a blunter angle approaching 90° while retaining the casing layers and material thickness."
+          "title": "धागा कोण",
+          "body": "पारंपरिक साइकिल क्रॉस-प्लाई केसिंग लगभग 45° के कोण का उपयोग करते हैं।रेडियल आवरण, आवरण परतों और सामग्री की मोटाई को बनाए रखते हुए 90° तक पहुंचने वाले एक कुंद कोण का उपयोग करता है।"
         },
         "contact": {
-          "title": "Selective deformation",
-          "body": "The casing can deform more selectively under the tread and keep more rubber in contact with the ground. Schwalbe reports approximately 30% more contact area at the same air pressure."
+          "title": "चयनात्मक विकृति",
+          "body": "आवरण चलने के नीचे अधिक चयनात्मक रूप से विकृत हो सकता है और अधिक रबर को जमीन के संपर्क में रख सकता है। Schwalbe समान वायु दबाव पर लगभग 30% अधिक संपर्क क्षेत्र की रिपोर्ट करता है।"
         },
         "tradeoff": {
-          "title": "Practical trade-off",
-          "body": "The larger contact area can slightly increase rolling resistance. Actual grip, comfort, and control depend on the model, tread, pressure, and riding setup."
+          "title": "व्यावहारिक व्यापार-बंद",
+          "body": "बड़ा संपर्क क्षेत्र रोलिंग प्रतिरोध को थोड़ा बढ़ा सकता है।वास्तविक पकड़, आराम और नियंत्रण मॉडल, ट्रेड, दबाव और राइडिंग सेटअप पर निर्भर करता है।"
         }
       }
     },
     "casing": {
-      "label": "Casing construction · catalog glossary",
-      "title": "What the Schwalbe casing construction values mean",
-      "note": "These eight values are the reviewed casing-construction tokens extracted from the catalog version label. They describe the construction or intended-use direction; they are not a universal quality ranking. Radial, V-Guard, RaceGuard, and other protection tokens are separate constructions and remain explained in their own topics.",
+      "label": "आवरण निर्माण · कैटलॉग शब्दावली",
+      "title": "Schwalbe आवरण निर्माण मूल्यों का क्या मतलब है",
+      "note": "ये आठ मान कैटलॉग संस्करण लेबल से निकाले गए समीक्षा किए गए आवरण-निर्माण टोकन हैं। वे निर्माण या इच्छित उपयोग की दिशा का वर्णन करते हैं; वे सार्वभौमिक गुणवत्ता रैंकिंग नहीं हैं। रेडियल, V-Guard, RaceGuard, और अन्य सुरक्षा टोकन अलग-अलग निर्माण हैं और अपने स्वयं के विषयों में समझाए जाते हैं।",
       "items": {
         "superRace": {
-          "title": "Race-oriented casing",
-          "body": "A light and supple casing direction for racing-focused models. The exact puncture layer, compound, pressure range, and intended use still come from the complete model specification."
+          "title": "रेस-ओरिएंटेड आवरण",
+          "body": "रेसिंग-केंद्रित मॉडलों के लिए एक हल्की और कोमल आवरण दिशा।सटीक पंचर परत, यौगिक, दबाव सीमा और इच्छित उपयोग अभी भी संपूर्ण मॉडल विनिर्देश से आते हैं।"
         },
         "superGround": {
-          "title": "Balanced cross-country casing",
-          "body": "A balanced construction direction for cross-country and all-round off-road riding, combining low weight with support and everyday durability."
+          "title": "संतुलित क्रॉस-कंट्री आवरण",
+          "body": "क्रॉस-कंट्री और ऑल-राउंड ऑफ-रोड राइडिंग के लिए एक संतुलित निर्माण दिशा, समर्थन और रोजमर्रा की स्थायित्व के साथ कम वजन का संयोजन।"
         },
         "superTrail": {
-          "title": "Trail-support casing",
-          "body": "A trail-oriented construction direction with more emphasis on casing support and durability for technical off-road riding."
+          "title": "ट्रेल-समर्थन आवरण",
+          "body": "तकनीकी ऑफ-रोड सवारी के लिए आवरण समर्थन और स्थायित्व पर अधिक जोर देने के साथ एक ट्रेल-उन्मुख निर्माण दिशा।"
         },
         "superDownhill": {
-          "title": "Downhill and gravity casing",
-          "body": "A reinforced gravity/downhill construction direction for demanding impacts and aggressive downhill use."
+          "title": "डाउनहिल और गुरुत्वाकर्षण आवरण",
+          "body": "कठिन प्रभावों और आक्रामक डाउनहिल उपयोग के लिए एक प्रबलित गुरुत्वाकर्षण/डाउनहिल निर्माण दिशा।"
         },
         "trail": {
-          "title": "TRAIL family label",
-          "body": "The catalog label for a Schwalbe Trail-family construction. It identifies the product family direction; it is not a cross-family performance grade."
+          "title": "TRAIL परिवार लेबल",
+          "body": "Schwalbe ट्रेल-फ़ैमिली निर्माण के लिए कैटलॉग लेबल। यह उत्पाद परिवार की दिशा की पहचान करता है; यह क्रॉस-फ़ैमिली प्रदर्शन ग्रेड नहीं है।"
         },
         "trailPro": {
-          "title": "TRAIL PRO family label",
-          "body": "The catalog label for a Trail Pro construction. PRO belongs to this family name and must not be read as a universal ranking across all Schwalbe casings."
+          "title": "ट्रेल प्रो परिवार लेबल",
+          "body": "ट्रेल प्रो निर्माण के लिए कैटलॉग लेबल। PRO इस पारिवारिक नाम से संबंधित है और इसे सभी Schwalbe केसिंग में सार्वभौमिक रैंकिंग के रूप में नहीं पढ़ा जाना चाहिए।"
         },
         "gravity": {
-          "title": "GRAVITY family label",
-          "body": "The catalog label for a gravity-oriented construction family. It points to demanding gravity and enduro use, while the exact construction remains model-specific."
+          "title": "गुरुत्वाकर्षण परिवार लेबल",
+          "body": "गुरुत्वाकर्षण-उन्मुख निर्माण परिवार के लिए कैटलॉग लेबल।यह गुरुत्वाकर्षण और एंड्यूरो उपयोग की मांग की ओर इशारा करता है, जबकि सटीक निर्माण मॉडल-विशिष्ट रहता है।"
         },
         "gravityPro": {
-          "title": "GRAVITY PRO family label",
-          "body": "The catalog label for a Gravity Pro construction. PRO is part of the family name, not a universal grade; check the exact model, size, compound, pressure, and protection details."
+          "title": "ग्रेविटी प्रो परिवार लेबल",
+          "body": "ग्रेविटी प्रो निर्माण के लिए कैटलॉग लेबल।PRO परिवार के नाम का हिस्सा है, सार्वभौमिक ग्रेड नहीं; सटीक मॉडल, आकार, यौगिक, दबाव और सुरक्षा विवरण की जाँच करें।"
         }
       }
     },
     "green": {
-      "label": "Green Marathon · materials and protection",
-      "title": "What the Green Marathon construction uses",
-      "note": "These cards summarize the official Green Marathon product-page notes. This guide is independent of product records and can be reused wherever the technology needs an explanation.",
+      "label": "Green Marathon · सामग्री और सुरक्षा",
+      "title": "Green Marathon निर्माण में क्या उपयोग होता है",
+      "note": "ये कार्ड आधिकारिक Green Marathon उत्पाद-पृष्ठ नोट्स का सारांश प्रस्तुत करते हैं। यह मार्गदर्शिका उत्पाद रिकॉर्ड से स्वतंत्र है और जहां भी प्रौद्योगिकी को स्पष्टीकरण की आवश्यकता हो, वहां इसका पुन: उपयोग किया जा सकता है।",
       "items": {
         "compound": {
           "title": "ADDIX Eco",
-          "body": "The compound notes include recycled industrial carbon black (rCB) and 100% natural rubber."
+          "body": "मिश्रित नोटों में पुनर्नवीनीकरण औद्योगिक कार्बन ब्लैक (आरसीबी) और 100% प्राकृतिक रबर शामिल हैं।"
         },
         "naturalRubber": {
-          "title": "Natural rubber",
-          "body": "The product page identifies Fair Rubber and describes the use of certified natural-rubber materials."
+          "title": "प्राकृतिक रबर",
+          "body": "उत्पाद पृष्ठ फेयर रबर की पहचान करता है और प्रमाणित प्राकृतिक-रबड़ सामग्री के उपयोग का वर्णन करता है।"
         },
         "greenGuard": {
-          "title": "GreenGuard · 3 mm",
-          "body": "A flexible 3 mm Indian-rubber puncture layer; the page notes that part of the material comes from recycled sources."
+          "title": "GreenGuard · 3 मिमी",
+          "body": "एक लचीली 3 मिमी भारतीय-रबर पंचर परत; पृष्ठ नोट करता है कि सामग्री का कुछ भाग पुनर्चक्रित स्रोतों से आता है।"
         },
         "circularMaterials": {
-          "title": "Recycled or renewable materials",
-          "body": "The official page states that 80% of the materials come from recycled or renewable sources."
+          "title": "पुनर्चक्रित या नवीकरणीय सामग्री",
+          "body": "आधिकारिक पेज बताता है कि 80% सामग्रियाँ पुनर्नवीनीकरण या नवीकरणीय स्रोतों से आती हैं।"
         }
       }
     },
     "protection": {
-      "label": "Puncture protection · official levels",
-      "title": "Schwalbe Protection Level 1–7",
-      "note": "Schwalbe's official guide presents Protection Levels 1–7, with Super Defense shown as 6+. These are named constructions and reference levels, not a laboratory-wide puncture score; verify the exact construction on the model's official product page.",
+      "label": "पंचर सुरक्षा · आधिकारिक स्तर",
+      "title": "Schwalbe सुरक्षा स्तर 1-7",
+      "note": "Schwalbe की आधिकारिक मार्गदर्शिका सुरक्षा स्तर 1-7 प्रस्तुत करती है, जिसमें Super Defense को 6+ के रूप में दिखाया गया है। इन्हें निर्माण और संदर्भ स्तर नाम दिया गया है, प्रयोगशाला-व्यापी पंचर स्कोर नहीं; मॉडल के आधिकारिक उत्पाद पृष्ठ पर सटीक निर्माण की पुष्टि करें।",
       "items": {
         "level7": {
-          "title": "Level 7 · SmartGuard / Smart DualGuard",
-          "body": "SmartGuard uses an approximately 5 mm insert made from highly elastic special rubber. Smart DualGuard combines a 4 mm special-rubber insert with two layers of RaceGuard nylon fabric. Schwalbe uses the Flat-less designation for these technologies, while noting that a puncture can never be ruled out completely."
+          "title": "स्तर 7 · SmartGuard / Smart DualGuard",
+          "body": "SmartGuard अत्यधिक लोचदार विशेष रबर से बने लगभग 5 मिमी इंसर्ट का उपयोग करता है। Smart DualGuard एक 4 मिमी विशेष-रबर इंसर्ट को RaceGuard नायलॉन कपड़े की दो परतों के साथ जोड़ता है। Schwalbe इन प्रौद्योगिकियों के लिए Flat-less पदनाम का उपयोग करता है, जबकि ध्यान दें कि एक पंचर को कभी भी पूरी तरह से खारिज नहीं किया जा सकता है।"
         },
         "level6Plus": {
-          "title": "Level 6+ · Super Defense",
-          "body": "A reinforced construction with a 6-ply, 67 EPI double carcass, described for reliable puncture protection under high loads and for cargo bikes."
+          "title": "स्तर 6+ · Super Defense",
+          "body": "6-प्लाई, 67 EPI डबल कारकास के साथ एक प्रबलित निर्माण, उच्च भार के तहत और कार्गो बाइक के लिए विश्वसनीय पंचर सुरक्षा के लिए वर्णित है।"
         },
         "level6": {
-          "title": "Level 6 · Double Defense",
-          "body": "Combined protection under the tread and on the sidewalls. Official variants include DD V-Guard, DD GreenGuard, and DD RaceGuard with Snake-Skin sidewall fabric."
+          "title": "स्तर 6 · Double Defense",
+          "body": "चलने के नीचे और फुटपाथ पर संयुक्त सुरक्षा। आधिकारिक वेरिएंट में DD V-Guard, DD GreenGuard, और DD RaceGuard के साथ Snake-Skin साइडवॉल फैब्रिक शामिल हैं।"
         },
         "level5": {
-          "title": "Level 5 · V-Guard / GreenGuard / RaceGuard",
-          "body": "V-Guard is a lightweight, cut-resistant high-tech fiber belt. GreenGuard is a 3 mm natural-rubber insert with recycled material. RaceGuard is listed in this official level section; its detailed construction is the two-layer nylon belt described at Level 4."
+          "title": "स्तर 5 · V-Guard / GreenGuard / RaceGuard",
+          "body": "V-Guard एक हल्का, कट-प्रतिरोधी उच्च तकनीक फाइबर बेल्ट है। GreenGuard पुनर्नवीनीकरण सामग्री के साथ एक 3 मिमी प्राकृतिक-रबड़ सम्मिलित है। RaceGuard इस आधिकारिक स्तर अनुभाग में सूचीबद्ध है; इसका विस्तृत निर्माण स्तर 4 में वर्णित दो-परत नायलॉन बेल्ट है।"
         },
         "level4": {
-          "title": "Level 4 · RaceGuard",
-          "body": "A puncture-protection belt made from two layers of double-layered nylon fabric for fast and light tires."
+          "title": "स्तर 4 · RaceGuard",
+          "body": "तेज़ और हल्के टायरों के लिए डबल-लेयर नायलॉन कपड़े की दो परतों से बना एक पंचर-सुरक्षा बेल्ट।"
         },
         "level3": {
-          "title": "Level 3 · K-Guard",
-          "body": "A puncture-protection insert made from fiber-reinforced natural rubber."
+          "title": "स्तर 3 · K-Guard",
+          "body": "फाइबर-प्रबलित प्राकृतिक रबर से बना एक पंचर-सुरक्षा इंसर्ट।"
         },
         "level2": {
-          "title": "Level 2 · 67 EPI carcass",
-          "body": "The official guide lists a 67 EPI carcass as this reference level. EPI describes the casing's thread density; it is not a universal puncture guarantee."
+          "title": "स्तर 2 · 67 EPI शव",
+          "body": "आधिकारिक गाइड इस संदर्भ स्तर के रूप में 67 EPI शव को सूचीबद्ध करता है। EPI आवरण के धागे के घनत्व का वर्णन करता है; यह सार्वभौमिक पंचर गारंटी नहीं है।"
         },
         "level1": {
-          "title": "Level 1 · 50 EPI carcass",
-          "body": "The official guide lists a 50 EPI carcass as its base reference level. EPI describes casing construction and should not be read as a standalone safety rating."
+          "title": "स्तर 1 · 50 EPI शव",
+          "body": "आधिकारिक गाइड अपने आधार संदर्भ स्तर के रूप में 50 EPI शव को सूचीबद्ध करता है। EPI आवरण निर्माण का वर्णन करता है और इसे स्टैंडअलोन सुरक्षा रेटिंग के रूप में नहीं पढ़ा जाना चाहिए।"
         }
       },
       "extra": {
-        "title": "PunctureGuard · separately named construction",
-        "body": "Schwalbe describes PunctureGuard as a 3 mm puncture-protection insert for the entry-level segment. The page presents it separately; this guide does not force it into a numbered level."
+        "title": "PunctureGuard · अलग से नामित निर्माण",
+        "body": "Schwalbe प्रवेश-स्तर खंड के लिए 3 मिमी पंचर-सुरक्षा इंसर्ट के रूप में PunctureGuard का वर्णन करता है। पृष्ठ इसे अलग से प्रस्तुत करता है; यह मार्गदर्शिका इसे क्रमांकित स्तर पर बाध्य नहीं करती है।"
       }
     },
     "addix": {
-      "label": "ADDIX compounds · official descriptions",
-      "title": "ADDIX compound families and visual line guide",
-      "note": "These seven cards preserve the named ADDIX and endurance lines used across Schwalbe's official product material. The colors are visual markers for this guide, not a separate certification or a universal performance scale. A product may use another compound name; verify the exact model page.",
+      "label": "ADDIX यौगिक · आधिकारिक विवरण",
+      "title": "ADDIX यौगिक परिवार और विज़ुअल लाइन गाइड",
+      "note": "ये सात कार्ड Schwalbe की आधिकारिक उत्पाद सामग्री में उपयोग की जाने वाली नामित ADDIX और सहनशक्ति रेखाओं को संरक्षित करते हैं। रंग इस गाइड के लिए दृश्य मार्कर हैं, न कि कोई अलग प्रमाणीकरण या सार्वभौमिक प्रदर्शन पैमाना। एक उत्पाद किसी अन्य यौगिक नाम का उपयोग कर सकता है; सटीक मॉडल पृष्ठ सत्यापित करें.",
       "items": {
         "race": {
           "title": "ADDIX Race",
-          "body": "A named compound used on selected race-oriented product pages. The model page remains the source for its exact casing, tread, size, and intended use."
+          "body": "चयनित नस्ल-उन्मुख उत्पाद पृष्ठों पर उपयोग किया जाने वाला एक नामित यौगिक।मॉडल पृष्ठ इसके सटीक आवरण, ट्रेड, आकार और इच्छित उपयोग का स्रोत बना हुआ है।"
         },
         "fourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named compound used on selected all-season road and touring products. The name alone is not a universal temperature or wet-grip rating."
+          "body": "चयनित ऑल-सीजन रोड और टूरिंग उत्पादों पर एक नामित यौगिक का उपयोग किया जाता है।केवल नाम ही सार्वभौमिक तापमान या वेट-ग्रिप रेटिंग नहीं है।"
         },
         "speed": {
           "title": "ADDIX Speed",
-          "body": "Designed for efficient, fast off-road riding, with low rolling resistance and high durability while retaining damping and grip."
+          "body": "कुशल, तेज़ ऑफ-रोड सवारी के लिए डिज़ाइन किया गया है, जिसमें कम रोलिंग प्रतिरोध और नमी और पकड़ बनाए रखते हुए उच्च स्थायित्व है।"
         },
         "speedGrip": {
-          "title": "ADDIX Mid (formerly SpeedGrip)",
-          "body": "Official material now calls this balanced compound Mid (formerly SpeedGrip): low rolling resistance with high damping, good grip, and maximum durability."
+          "title": "ADDIX Mid (पूर्व में स्पीडग्रिप)",
+          "body": "आधिकारिक सामग्री अब इस संतुलित यौगिक को मिड (पूर्व में स्पीडग्रिप) कहती है: उच्च डंपिंग, अच्छी पकड़ और अधिकतम स्थायित्व के साथ कम रोलिंग प्रतिरोध।"
         },
         "soft": {
           "title": "ADDIX Soft",
-          "body": "Offers noticeably more cushioning and grip, with moderate rolling resistance and good durability."
+          "body": "मध्यम रोलिंग प्रतिरोध और अच्छे स्थायित्व के साथ, अधिक कुशनिंग और पकड़ प्रदान करता है।"
         },
         "ultraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "Has the highest rolling resistance, with the best damping and maximum grip, even in wet conditions; intended for extreme trails requiring maximum traction and control."
+          "body": "सबसे अधिक रोलिंग प्रतिरोध है, सबसे अच्छी नमी और अधिकतम पकड़ के साथ, यहां तक कि गीली स्थितियों में भी; अधिकतम कर्षण और नियंत्रण की आवश्यकता वाले चरम मार्गों के लिए अभिप्रेत है।"
         },
         "endurance": {
           "title": "Endurance Compound",
-          "body": "A named endurance compound found on selected touring and everyday products. It is a compound label, not a mileage promise; actual durability depends on the complete model construction and use."
+          "body": "चयनित टूरिंग और रोजमर्रा के उत्पादों पर एक नामांकित सहनशक्ति यौगिक पाया जाता है।यह एक मिश्रित लेबल है, माइलेज का वादा नहीं; वास्तविक स्थायित्व पूर्ण मॉडल निर्माण और उपयोग पर निर्भर करता है।"
         }
       }
     },
     "color": {
-      "label": "Color field · catalog glossary",
-      "title": "Every color value in this catalog",
-      "note": "This tab explains all 21 distinct color values currently present in the seeded catalog. The code-styled text is the original database value; combined labels are single values and describe appearance only.",
-      "valuesTitle": "Color values · 21 entries",
-      "valuesNote": "Color values describe base color, stripes, sidewall, whitewall/gumwall, or reflective elements. They do not change the tire compound, casing, protection, or fit.",
+      "label": "रंग क्षेत्र · कैटलॉग शब्दावली",
+      "title": "इस सूची में प्रत्येक रंग का मूल्य",
+      "note": "यह टैब वर्तमान में सीडेड कैटलॉग में मौजूद सभी 21 विशिष्ट रंग मूल्यों की व्याख्या करता है।कोड-शैली वाला पाठ मूल डेटाबेस मान है; संयुक्त लेबल एकल मान हैं और केवल उपस्थिति का वर्णन करते हैं।",
+      "valuesTitle": "रंग मान · 21 प्रविष्टियाँ",
+      "valuesNote": "रंग मान आधार रंग, धारियों, साइडवॉल, व्हाइटवॉल/गमवॉल, या परावर्तक तत्वों का वर्णन करते हैं।वे टायर कंपाउंड, आवरण, सुरक्षा या फिट को नहीं बदलते हैं।",
       "items": {
         "black": {
-          "title": "Black colorway",
-          "body": "A black appearance variant. It describes the visible finish only; it does not identify the compound, casing, or puncture protection."
+          "title": "काला रंगमार्ग",
+          "body": "एक काला दिखने वाला संस्करण. यह केवल दृश्यमान समाप्ति का वर्णन करता है; यह यौगिक, आवरण, या पंचर सुरक्षा की पहचान नहीं करता है।"
         },
         "blackCoffeeReflex": {
-          "title": "Black / coffee + Reflex",
-          "body": "A composite appearance label: black and coffee colors plus a reflective element. Read the full value as one catalog variant; the slash and plus signs are part of the source wording."
+          "title": "ब्लैक / कॉफ़ी + रिफ्लेक्स",
+          "body": "एक समग्र उपस्थिति लेबल: काले और कॉफ़ी रंग और एक परावर्तक तत्व।संपूर्ण मान को एक कैटलॉग संस्करण के रूप में पढ़ें; स्लैश और प्लस चिह्न स्रोत शब्दों का हिस्सा हैं।"
         },
         "blackBlackReflex": {
-          "title": "Black + BlackReflex",
-          "body": "A black colorway with the discreet black-reflex element. Reflex describes visibility/appearance, not a different rubber compound or protection layer."
+          "title": "ब्लैक + ब्लैकरिफ्लेक्स",
+          "body": "विचारशील ब्लैक-रिफ्लेक्स तत्व के साथ एक काला रंगमार्ग।रिफ्लेक्स दृश्यता/उपस्थिति का वर्णन करता है, न कि किसी भिन्न रबर यौगिक या सुरक्षा परत का।"
         },
         "blackReflex": {
-          "title": "Black + Reflex",
-          "body": "A black colorway with a reflective element. It does not imply a different compound, tread, or puncture construction."
+          "title": "ब्लैक + रिफ्लेक्स",
+          "body": "परावर्तक तत्व के साथ एक काला रंगमार्ग।इसका मतलब अलग-अलग कंपाउंड, ट्रेड या पंचर निर्माण नहीं है।"
         },
         "blueStripes": {
-          "title": "Blue stripes",
-          "body": "A colorway with blue stripe accents. The stripes are an appearance detail and do not describe the rubber or casing."
+          "title": "नीली धारियाँ",
+          "body": "नीली धारी वाले लहजे वाला एक रंगमार्ग।धारियाँ एक उपस्थिति विवरण हैं और रबर या आवरण का वर्णन नहीं करती हैं।"
         },
         "bronze": {
-          "title": "Bronze colorway",
-          "body": "A bronze appearance variant. The color field carries no independent grip, rolling-resistance, or protection rating."
+          "title": "कांस्य रंगमार्ग",
+          "body": "एक कांस्य उपस्थिति संस्करण. रंग फ़ील्ड में कोई स्वतंत्र पकड़, रोलिंग-प्रतिरोध या सुरक्षा रेटिंग नहीं होती है।"
         },
         "bronzeSidewall": {
-          "title": "Bronze sidewall",
-          "body": "The sidewall is shown in bronze. This value does not specify the tread color or change the tire structure."
+          "title": "कांस्य फुटपाथ",
+          "body": "साइडवॉल को कांस्य में दिखाया गया है।यह मान ट्रेड रंग को निर्दिष्ट नहीं करता है या टायर संरचना को नहीं बदलता है।"
         },
         "bronzeReflex": {
-          "title": "Bronze + Reflex",
-          "body": "A bronze colorway with a reflective element. Keep both parts because this is one complete catalog value."
+          "title": "कांस्य + प्रतिवर्त",
+          "body": "परावर्तक तत्व के साथ कांस्य रंगमार्ग।दोनों भागों को रखें क्योंकि यह एक संपूर्ण कैटलॉग मान है।"
         },
         "brownWhitewallReflex": {
-          "title": "Brown / Whitewall + Reflex",
-          "body": "A composite variant with a brown color scheme, whitewall, and reflective element. It is an appearance configuration, not a compound description."
+          "title": "ब्राउन / व्हाइटवॉल + रिफ्लेक्स",
+          "body": "भूरे रंग की योजना, सफ़ेद दीवार और परावर्तक तत्व के साथ एक मिश्रित संस्करण।यह एक उपस्थिति विन्यास है, कोई यौगिक विवरण नहीं।"
         },
         "brownReflex": {
-          "title": "Brown + Reflex",
-          "body": "A brown colorway with a reflective element. The value does not specify the rubber formula or protection."
+          "title": "ब्राउन + रिफ्लेक्स",
+          "body": "परावर्तक तत्व के साथ भूरे रंग का मार्ग।मान रबर फ़ॉर्मूला या सुरक्षा निर्दिष्ट नहीं करता है."
         },
         "classic": {
-          "title": "Classic",
-          "body": "A classic colorway label. The source field does not define a universal hue or sidewall layout, so use the model photo/page for the exact appearance."
+          "title": "क्लासिक",
+          "body": "एक क्लासिक कलरवे लेबल।स्रोत फ़ील्ड एक सार्वभौमिक रंग या साइडवॉल लेआउट को परिभाषित नहीं करता है, इसलिए सटीक उपस्थिति के लिए मॉडल फोटो/पेज का उपयोग करें।"
         },
         "cremeReflex": {
-          "title": "Creme + Reflex",
-          "body": "A creme colorway with a reflective element. The original spelling “Creme” is preserved from the catalog."
+          "title": "क्रीम + रिफ्लेक्स",
+          "body": "परावर्तक तत्व के साथ एक क्रीम रंगमार्ग।मूल वर्तनी \"क्रीम\" कैटलॉग से संरक्षित है।"
         },
         "greyStripes": {
-          "title": "Grey stripes",
-          "body": "A colorway with grey stripe accents. It is an appearance label only."
+          "title": "ग्रे धारियाँ",
+          "body": "ग्रे धारी लहजे के साथ एक रंगमार्ग।यह केवल दिखावे का लेबल है।"
         },
         "greyBlack": {
-          "title": "Grey / Black",
-          "body": "A grey-and-black color combination. It does not describe a two-part rubber compound."
+          "title": "ग्रे/काला",
+          "body": "भूरे और काले रंग का संयोजन. यह दो-भाग वाले रबर यौगिक का वर्णन नहीं करता है।"
         },
         "gumwall": {
-          "title": "Gumwall",
-          "body": "A gumwall-style natural-rubber/tan sidewall appearance. The field does not change the casing, bead, or puncture construction."
+          "title": "गमवॉल",
+          "body": "एक गमवॉल-शैली प्राकृतिक-रबर/टैन साइडवॉल उपस्थिति।फ़ील्ड आवरण, मनका या पंचर निर्माण को नहीं बदलता है।"
         },
         "redStripes": {
-          "title": "Red stripes",
-          "body": "A colorway with red stripe accents. The stripes do not identify the compound."
+          "title": "लाल धारियाँ",
+          "body": "लाल धारी वाले लहजे वाला एक रंगमार्ग।धारियाँ यौगिक की पहचान नहीं करतीं।"
         },
         "transparentSidewall": {
-          "title": "Transparent sidewall",
-          "body": "A transparent or translucent sidewall appearance. The tread color and the rubber compound are separate fields."
+          "title": "पारदर्शी फुटपाथ",
+          "body": "एक पारदर्शी या पारभासी साइडवॉल उपस्थिति।ट्रेड का रंग और रबर कंपाउंड अलग-अलग क्षेत्र हैं।"
         },
         "whiteStripes": {
-          "title": "White stripes",
-          "body": "A colorway with white stripe accents. It is not a grip or protection rating."
+          "title": "सफ़ेद धारियाँ",
+          "body": "सफ़ेद धारी वाले लहजे वाला एक रंगमार्ग।यह कोई पकड़ या सुरक्षा रेटिंग नहीं है."
         },
         "whiteBordeaux": {
-          "title": "White / Bordeaux",
-          "body": "A white-and-Bordeaux color combination. Read it as an appearance variant, not as two compounds."
+          "title": "सफ़ेद / बोर्डो",
+          "body": "सफ़ेद और बोर्डो रंग संयोजन।इसे एक उपस्थिति संस्करण के रूप में पढ़ें, दो यौगिकों के रूप में नहीं।"
         },
         "whitewall": {
-          "title": "Whitewall",
-          "body": "A white sidewall appearance. The tread color, compound, and protection remain separate specifications."
+          "title": "व्हाइटवॉल",
+          "body": "एक सफ़ेद साइडवॉल उपस्थिति. चलने का रंग, संयोजन और सुरक्षा अलग-अलग विशिष्टताएँ हैं।"
         },
         "whitewallReflex": {
-          "title": "Whitewall + Reflex",
-          "body": "A white sidewall with a reflective element. Both details belong to the same complete color value."
+          "title": "व्हाइटवॉल + रिफ्लेक्स",
+          "body": "परावर्तक तत्व के साथ एक सफेद साइडवॉल।दोनों विवरण समान पूर्ण रंग मान से संबंधित हैं।"
         }
       }
     },
     "compound": {
-      "label": "Compound field · catalog glossary",
-      "title": "Every compound value in this catalog",
-      "note": "This tab explains all 23 distinct compound values currently present in the seeded catalog. The original database value is preserved; similar spellings are kept separate instead of being silently merged.",
-      "valuesTitle": "Compound values · 23 entries",
-      "valuesNote": "These values include branded ADDIX names, use-specific codes, and older/raw labels. Use the exact value to identify a model variant, then check the complete model specification.",
+      "label": "यौगिक क्षेत्र · कैटलॉग शब्दावली",
+      "title": "इस सूची में प्रत्येक यौगिक मान",
+      "note": "यह टैब वर्तमान में सीडेड कैटलॉग में मौजूद सभी 23 विशिष्ट यौगिक मूल्यों की व्याख्या करता है।मूल डेटाबेस मान संरक्षित है; समान वर्तनी को चुपचाप विलय करने के बजाय अलग रखा जाता है।",
+      "valuesTitle": "यौगिक मान · 23 प्रविष्टियाँ",
+      "valuesNote": "इन मानों में ब्रांडेड ADDIX नाम, उपयोग-विशिष्ट कोड और पुराने/कच्चे लेबल शामिल हैं।किसी मॉडल वैरिएंट की पहचान करने के लिए सटीक मान का उपयोग करें, फिर संपूर्ण मॉडल विनिर्देश की जांच करें।",
       "items": {
         "addix": {
           "title": "ADDIX",
-          "body": "The base ADDIX family label in the source catalog. It does not say whether the model uses Speed, Soft, Race, E, or another specific ADDIX variant; check the complete model record."
+          "body": "स्रोत कैटलॉग में आधार ADDIX परिवार लेबल।यह नहीं बताता कि मॉडल स्पीड, सॉफ्ट, रेस, ई, या किसी अन्य विशिष्ट ADDIX संस्करण का उपयोग करता है या नहीं; संपूर्ण मॉडल रिकॉर्ड की जाँच करें."
         },
         "addix365": {
           "title": "ADDIX 365",
-          "body": "A compound label used by 365-series models. “365” identifies the product family; it is not a standalone winter-temperature or wet-grip rating."
+          "body": "365-श्रृंखला मॉडल द्वारा उपयोग किया जाने वाला एक यौगिक लेबल।\"365\" उत्पाद परिवार की पहचान करता है; यह कोई स्टैंडअलोन शीतकालीन-तापमान या गीली-पकड़ रेटिंग नहीं है।"
         },
         "addixFourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named four-season compound used by selected road and training tires. Read it as a model family label, not a universal temperature or weather guarantee."
+          "body": "चयनित सड़क और प्रशिक्षण टायरों द्वारा उपयोग किया जाने वाला नामित चार-सीज़न कंपाउंड।इसे एक मॉडल पारिवारिक लेबल के रूप में पढ़ें, सार्वभौमिक तापमान या मौसम की गारंटी के रूप में नहीं।"
         },
         "addixE": {
           "title": "ADDIX E",
-          "body": "An e-bike-oriented ADDIX compound. Official product notes describe it as optimized for durability, low rolling resistance, and grip at higher speed; E-25/E-50 ratings are separate fields."
+          "body": "एक ई-बाइक-उन्मुख ADDIX यौगिक।आधिकारिक उत्पाद नोट इसे स्थायित्व, कम रोलिंग प्रतिरोध और उच्च गति पर पकड़ के लिए अनुकूलित बताते हैं; E-25/E-50 रेटिंग अलग फ़ील्ड हैं।"
         },
         "addixEco": {
           "title": "ADDIX Eco",
-          "body": "The compound label used by Green Marathon. Official notes associate this product with recycled industrial carbon black and natural rubber; it is not interchangeable with ADDIX Green or Green Compound."
+          "body": "Green Marathon द्वारा प्रयुक्त यौगिक लेबल। आधिकारिक नोट इस उत्पाद को पुनर्नवीनीकृत औद्योगिक कार्बन ब्लैक और प्राकृतिक रबर से जोड़ते हैं; यह ADDIX Green या Green Compound के साथ विनिमेय नहीं है।"
         },
         "addixGreen": {
           "title": "ADDIX Green",
-          "body": "A named compound value used by models such as Marathon Racer. The catalog does not define it as the same value as ADDIX Eco or Green Compound, so preserve the original label."
+          "body": "Marathon Racer जैसे मॉडलों द्वारा उपयोग किया जाने वाला एक नामित यौगिक मान। कैटलॉग इसे ADDIX Eco या Green Compound के समान मान के रूप में परिभाषित नहीं करता है, इसलिए मूल लेबल को सुरक्षित रखें।"
         },
         "addixRace": {
           "title": "ADDIX Race",
-          "body": "A race-oriented compound used by PRO One and other performance models. The exact casing, tread, and tubeless construction still come from the model record."
+          "body": "PRO One और अन्य प्रदर्शन मॉडल द्वारा उपयोग किया जाने वाला एक दौड़-उन्मुख यौगिक। सटीक आवरण, ट्रेड और ट्यूबलेस निर्माण अभी भी मॉडल रिकॉर्ड से आते हैं।"
         },
         "addixSoft": {
           "title": "ADDIX Soft",
-          "body": "A softer ADDIX option. Official family notes describe more damping and grip, with more rolling resistance than speed-focused options; it is not a standalone safety rating."
+          "body": "एक नरम ADDIX विकल्प. आधिकारिक पारिवारिक नोट्स में गति-केंद्रित विकल्पों की तुलना में अधिक रोलिंग प्रतिरोध के साथ अधिक नमी और पकड़ का वर्णन किया गया है; यह कोई स्टैंडअलोन सुरक्षा रेटिंग नहीं है."
         },
         "addixSpeed": {
           "title": "ADDIX Speed",
-          "body": "A speed-focused ADDIX option. Official family notes describe low rolling resistance and high durability while retaining grip and damping; exact behavior depends on the model."
+          "body": "एक गति-केंद्रित ADDIX विकल्प।आधिकारिक पारिवारिक नोट पकड़ और नमी बनाए रखते हुए कम रोलिंग प्रतिरोध और उच्च स्थायित्व का वर्णन करते हैं; सटीक व्यवहार मॉडल पर निर्भर करता है।"
         },
         "addixSpeedGrip": {
           "title": "ADDIX SpeedGrip",
-          "body": "The original catalog value. Current Schwalbe material may describe the related balanced family as Mid (formerly SpeedGrip); keep this exact database value when identifying a variant."
+          "body": "मूल कैटलॉग मूल्य. वर्तमान Schwalbe सामग्री संबंधित संतुलित परिवार को मिड (पूर्व में स्पीडग्रिप) के रूप में वर्णित कर सकती है; किसी वैरिएंट की पहचान करते समय यह सटीक डेटाबेस मान रखें।"
         },
         "addixUltraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "A very soft ADDIX option. Official family notes describe maximum damping and grip, including in wet conditions, with the highest rolling resistance; intended use depends on the model."
+          "body": "एक बहुत ही नरम ADDIX विकल्प. आधिकारिक पारिवारिक नोट्स में अधिकतम नमी और पकड़ का वर्णन किया गया है, जिसमें गीली स्थितियों में उच्चतम रोलिंग प्रतिरोध भी शामिल है; इच्छित उपयोग मॉडल पर निर्भर करता है।"
         },
         "blackNRoll": {
           "title": "Black'n'Roll",
-          "body": "An urban/wheelchair compound label. Official product notes describe a durable, non-marking tread that does not leave black abrasion marks on indoor floors."
+          "body": "एक शहरी/व्हीलचेयर कंपाउंड लेबल।आधिकारिक उत्पाद नोट्स एक टिकाऊ, गैर-चिह्नित ट्रेड का वर्णन करते हैं जो इनडोर फर्श पर काले घर्षण के निशान नहीं छोड़ता है।"
         },
         "endurance": {
-          "title": "Endurance",
-          "body": "An endurance-oriented compound label used by selected touring and everyday models. It suggests a durability priority but is not a mileage promise."
+          "title": "सहनशक्ति",
+          "body": "चयनित टूरिंग और रोजमर्रा के मॉडलों द्वारा उपयोग किया जाने वाला एक धीरज-उन्मुख यौगिक लेबल।यह स्थायित्व प्राथमिकता का सुझाव देता है लेकिन माइलेज का वादा नहीं है।"
         },
         "grc": {
           "title": "GRC",
-          "body": "An unexpanded catalog code found on wheelchair-oriented models such as Marathon Plus Wheelchair and DownTown. The source data gives no universal expansion, so use it as a model-specific compound code."
+          "body": "Marathon Plus Wheelchair और DownTown जैसे व्हीलचेयर-उन्मुख मॉडलों पर एक गैर-विस्तारित कैटलॉग कोड पाया गया। स्रोत डेटा कोई सार्वभौमिक विस्तार नहीं देता है, इसलिए इसे मॉडल-विशिष्ट यौगिक कोड के रूप में उपयोग करें।"
         },
         "greenCompound": {
           "title": "Green Compound",
-          "body": "An official sustainable compound label. Schwalbe describes polymers made from renewable and recycled raw materials and says it is used on a black tread; do not merge it with ADDIX Green or ADDIX Eco."
+          "body": "एक आधिकारिक टिकाऊ यौगिक लेबल। Schwalbe नवीकरणीय और पुनर्नवीनीकृत कच्चे माल से बने पॉलिमर का वर्णन करता है और कहता है कि इसका उपयोग काले धागे पर किया जाता है; इसे ADDIX Green या ADDIX Eco के साथ मर्ज न करें।"
         },
         "mid": {
-          "title": "MID",
-          "body": "A raw uppercase catalog label for a mid or balanced compound. It is not automatically the same database value as ADDIX SpeedGrip or ADDIX Mid; follow the exact model page."
+          "title": "मध्य",
+          "body": "मध्य या संतुलित यौगिक के लिए एक कच्चा अपरकेस कैटलॉग लेबल। यह स्वचालित रूप से ADDIX SpeedGrip या ADDIX Mid के समान डेटाबेस मान नहीं है; सटीक मॉडल पृष्ठ का अनुसरण करें."
         },
         "sbc": {
           "title": "SBC",
-          "body": "A raw catalog compound used by selected city and comfort models such as Big Ben and Fat Frank. The supplied catalog publishes no universal expansion or performance scale, so treat SBC as an exact model label."
+          "body": "चयनित शहर और आराम मॉडल जैसे Big Ben और Fat Frank द्वारा उपयोग किया जाने वाला एक कच्चा कैटलॉग यौगिक। आपूर्ति किया गया कैटलॉग कोई सार्वभौमिक विस्तार या प्रदर्शन पैमाना प्रकाशित नहीं करता है, इसलिए SBC को एक सटीक मॉडल लेबल के रूप में मानें।"
         },
         "silica": {
-          "title": "Silica",
-          "body": "A silica compound label used by products such as Lugano II. Official product copy presents it as an improved compound for road performance; it is not a cross-model grip score."
+          "title": "सिलिका",
+          "body": "Lugano II जैसे उत्पादों द्वारा उपयोग किया जाने वाला एक सिलिका यौगिक लेबल। आधिकारिक उत्पाद प्रति इसे सड़क प्रदर्शन के लिए एक बेहतर यौगिक के रूप में प्रस्तुत करती है; यह क्रॉस-मॉडल ग्रिप स्कोर नहीं है।"
         },
         "soft": {
-          "title": "SOFT",
-          "body": "A raw uppercase soft-compound label. It generally points to a softer grip and damping direction, but the catalog provides no common scale; do not silently merge it with ADDIX Soft."
+          "title": "नरम",
+          "body": "एक कच्चा अपरकेस सॉफ्ट-कंपाउंड लेबल।यह आम तौर पर नरम पकड़ और भिगोने की दिशा की ओर इशारा करता है, लेकिन कैटलॉग कोई सामान्य पैमाना प्रदान नहीं करता है; इसे चुपचाप ADDIX Soft के साथ मर्ज न करें।"
         },
         "speed": {
-          "title": "SPEED",
-          "body": "A raw uppercase speed-compound label. It generally points to a rolling-resistance and speed direction, but the catalog provides no common scale; do not silently merge it with ADDIX Speed."
+          "title": "गति",
+          "body": "एक कच्चा अपरकेस स्पीड-कंपाउंड लेबल। यह आम तौर पर रोलिंग-प्रतिरोध और गति दिशा को इंगित करता है, लेकिन कैटलॉग कोई सामान्य पैमाना प्रदान नहीं करता है; इसे चुपचाप ADDIX Speed के साथ विलय न करें।"
         },
         "ultraSoft": {
-          "title": "ULTRA SOFT",
-          "body": "A raw uppercase very-soft compound label. It generally points to maximum softness and grip, but the catalog provides no common scale; do not silently merge it with ADDIX Ultra Soft."
+          "title": "अल्ट्रा सॉफ्ट",
+          "body": "एक कच्चा अपरकेस बहुत नरम यौगिक लेबल।यह आम तौर पर अधिकतम कोमलता और पकड़ की ओर इशारा करता है, लेकिन कैटलॉग कोई सामान्य पैमाना प्रदान नहीं करता है; इसे चुपचाप ADDIX Ultra Soft के साथ मर्ज न करें।"
         },
         "wheelStar": {
-          "title": "WheelStar",
-          "body": "A wheelchair-specific compound label used by One Wheelchair and Dunk King. The source catalog publishes no expansion or general bicycle performance ranking."
+          "title": "व्हीलस्टार",
+          "body": "One Wheelchair और Dunk King द्वारा उपयोग किया जाने वाला व्हीलचेयर-विशिष्ट यौगिक लेबल। स्रोत कैटलॉग कोई विस्तार या सामान्य साइकिल प्रदर्शन रैंकिंग प्रकाशित नहीं करता है।"
         },
         "winter": {
-          "title": "Winter",
-          "body": "A seasonal compound label used by selected winter products. It identifies the catalog variant; check the model tread, studs, temperature guidance, and other construction separately."
+          "title": "सर्दी",
+          "body": "चयनित शीतकालीन उत्पादों द्वारा उपयोग किया जाने वाला एक मौसमी यौगिक लेबल।यह कैटलॉग संस्करण की पहचान करता है; मॉडल ट्रेड, स्टड, तापमान मार्गदर्शन और अन्य निर्माण की अलग से जाँच करें।"
         }
       }
     }

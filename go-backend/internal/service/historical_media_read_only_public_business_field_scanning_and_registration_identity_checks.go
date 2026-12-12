@@ -1,6 +1,7 @@
 package service
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/url"
 	"strings"
@@ -25,6 +26,7 @@ func historicalMediaRecognizedPublicBusinessFieldSourcesForReadOnlyInventory() [
 		{Table: "product_media", Field: "url", AssetIDField: "media_asset_id"},
 		{Table: "product_media", Field: "thumbnail_url", ExpectedType: "image"},
 		{Table: "product_media", Field: "poster_url", ExpectedType: "image"},
+		{Table: "products", Field: "carbon_rim_specification", Markup: "carbon_rim_option_images"},
 		{Table: "products", Field: "description", Markup: "product"},
 		{Table: "products", Field: "short_description", Markup: "product"},
 		{Table: "product_information_templates", Field: "content", Markup: "product"},
@@ -166,6 +168,28 @@ func (s *HistoricalMediaReadOnlyInventoryService) scanHistoricalMediaBusinessFie
 							s.inspectHistoricalMediaBusinessReferenceIdentity(index, report, source, fieldIssue, field.URL, field.ExpectedMediaType, "")
 						}
 					}
+				case "carbon_rim_option_images":
+					var specification struct {
+						FinishOptions []struct {
+							ImageMediaAssetID *uint  `json:"image_media_asset_id"`
+							ImageURL          string `json:"image_url"`
+						} `json:"finish_options"`
+						DecalOptions []struct {
+							ImageMediaAssetID *uint  `json:"image_media_asset_id"`
+							ImageURL          string `json:"image_url"`
+						} `json:"decal_options"`
+					}
+					if err := json.Unmarshal([]byte(row.Reference), &specification); err != nil {
+						issue.Code = "business_structured_media_could_not_be_parsed"
+						report.recordHistoricalMediaInventoryIssue(issue, "")
+						continue
+					}
+					for optionIndex, option := range specification.FinishOptions {
+						s.appendCarbonRimOptionImageInventoryReference(index, optionIndex, option.ImageMediaAssetID, option.ImageURL, "finish_options", source, issue, report)
+					}
+					for optionIndex, option := range specification.DecalOptions {
+						s.appendCarbonRimOptionImageInventoryReference(index, optionIndex, option.ImageMediaAssetID, option.ImageURL, "decal_options", source, issue, report)
+					}
 				default:
 					markup := row.Reference
 					var err error
@@ -208,6 +232,26 @@ func (s *HistoricalMediaReadOnlyInventoryService) scanHistoricalMediaBusinessFie
 		report.Sources = append(report.Sources, coverage)
 	}
 	return nil
+}
+
+func (s *HistoricalMediaReadOnlyInventoryService) appendCarbonRimOptionImageInventoryReference(
+	registrationIndex *historicalMediaReadOnlyRegistrationIndex,
+	optionIndex int,
+	assetID *uint,
+	imageURL string,
+	optionField string,
+	source historicalMediaReadOnlyBusinessFieldSource,
+	issue HistoricalMediaReadOnlyInventoryIssue,
+	report *HistoricalMediaReadOnlyInventoryReport,
+) {
+	if strings.TrimSpace(imageURL) == "" && assetID == nil {
+		return
+	}
+	issue.Field += fmt.Sprintf(".%s[%d].image_url", optionField, optionIndex)
+	if assetID != nil {
+		issue.AssetID = *assetID
+	}
+	s.inspectHistoricalMediaBusinessReferenceIdentity(registrationIndex, report, source, issue, imageURL, "image", "")
 }
 
 func (s *HistoricalMediaReadOnlyInventoryService) inspectHistoricalMediaBusinessReferenceIdentity(index *historicalMediaReadOnlyRegistrationIndex, report *HistoricalMediaReadOnlyInventoryReport, source historicalMediaReadOnlyBusinessFieldSource, issue HistoricalMediaReadOnlyInventoryIssue, reference, expectedType, storedOwnerKey string) {

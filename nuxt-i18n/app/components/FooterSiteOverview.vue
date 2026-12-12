@@ -1,9 +1,8 @@
 <template>
-  <section class="footer-site-overview" aria-labelledby="footer-site-overview-title">
-    <h2 id="footer-site-overview-title" class="footer-site-overview__title">
-      <span>{{ t('footer.menus.siteOverview', 'Site Overview') }}</span>
-    </h2>
-
+  <section
+    class="footer-site-overview"
+    :aria-label="t('footer.menus.siteOverview', 'Site Overview')"
+  >
     <div v-if="canRenderSiteSettings" class="footer-site-overview__content">
       <p v-if="siteName" class="footer-site-overview__name">
         {{ siteName }}
@@ -92,19 +91,6 @@ onMounted(() => {
 .footer-site-overview {
   min-width: 0;
   text-align: start;
-}
-
-.footer-site-overview__title {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1.125rem;
-  font-size: 0.95rem;
-  font-weight: 900;
-  letter-spacing: 0.025em;
-  line-height: 1.4;
-  text-transform: uppercase;
-  color: var(--tz-text-accent, #059669);
 }
 
 .footer-site-overview__content {

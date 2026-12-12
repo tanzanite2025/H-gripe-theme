@@ -9,6 +9,7 @@ export async function useFaqCatalog() {
     pending,
     error,
     refresh: refreshFaqCatalog,
+    hasFreshSuccessfulResponse,
   } = await useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse(
     () => `faq-catalog-${locale.value}`,
     () => fetchAllFaqData(),
@@ -21,5 +22,6 @@ export async function useFaqCatalog() {
     pending,
     error,
     refreshFaqCatalog,
+    hasFreshSuccessfulResponse,
   }
 }

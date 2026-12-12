@@ -1,0 +1,26 @@
+{
+  "title": "Minhas informações de associação",
+  "intro": "Veja seu perfil, nível de associação, saldo de pontos, cupons e ferramentas de garantia.",
+  "seoTitle": "Minhas informações de associação - Pontos e benefícios",
+  "seoDescription": "Veja seu perfil de membro, nível de fidelidade, saldo de pontos, cupons e ferramentas de garantia.",
+  "feedbackTitle": "Compartilhe seus comentários sobre suas informações de associação",
+  "feedbackSubtitle": "Diga-nos se os detalhes da conta, benefícios, cupons ou ferramentas de garantia estão claros.",
+  "benefits": {
+    "title": "Meus benefícios",
+    "level": "Nível",
+    "levelDesc": "Seu nível de associação reflete a atividade acumulada e desbloqueia as regras de benefícios conectadas a esse nível.",
+    "discountRate": "Taxa de desconto",
+    "discountRateDesc": "O desconto no preço do membro configurado no back-end.",
+    "coupons": "Cupons"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Comum",
+      "bronze": "Bronze",
+      "silver": "Prata",
+      "gold": "Ouro",
+      "platinum": "Platina",
+      "diamond": "Diamante"
+    }
+  }
+}

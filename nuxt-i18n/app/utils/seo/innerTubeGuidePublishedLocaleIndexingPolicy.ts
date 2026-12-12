@@ -39,7 +39,8 @@ export function isInnerTubeGuidePublishedLocale(localeCode: string): boolean {
 }
 
 export function getInnerTubeGuideActualContentLanguageTag(localeCode: string): string {
-  return innerTubeGuidePublishedLocaleSeoRoutes.find(entry => entry.code === localeCode)?.hreflang || 'en-US'
+  // Translation availability and search indexing are separate policies.
+  return storefrontLocales.find(locale => locale.code === localeCode)?.iso || 'en-US'
 }
 
 export function isInnerTubeGuideSitemapRouteAllowed(routePathOrUrl: string): boolean {

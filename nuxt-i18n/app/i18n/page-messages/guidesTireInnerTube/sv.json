@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Hur man väljer en innerslang för cykel",
+    "summary": "Matcha ditt däcks ETRTO-diameter och breddområde, kontrollera Presta, Schrader eller Dunlop fälghålskompatibilitet och välj mellan butyl, latex och TPU. Använd fälgdjupskalkylatorn för att jämföra ventillängder, pumphuvudgrepp och förlängare innan du köper.",
+    "publisher": "Publicerad av {brand}",
+    "breadcrumbLabel": "Brödsmula",
+    "home": "Hem",
+    "tools": "Verktyg",
+    "tireGuides": "Däckguider",
+    "contentsLabel": "På den här sidan",
+    "contents": {
+      "size": "Storlek och ETRTO",
+      "valves": "Ventiltyper",
+      "materials": "Material och modeller",
+      "installation": "Installationsdetaljer",
+      "calculator": "Ventillängdskalkylator",
+      "references": "Tillverkarens referenser"
+    }
+  },
+  "references": {
+    "title": "Tillverkarens referenser och monteringsgränser",
+    "source1": {
+      "title": "Schwalbe: däckdimensioner och ETRTO",
+      "description": "Förklarar markeringar för däckbredd och vulstsätesdiameter, plus däck- och fälgdimensionskompatibilitet."
+    },
+    "source2": {
+      "title": "Tubolito: Vanliga frågor om TPU-rör",
+      "description": "Ger produktspecifika instruktioner för installation, reparation och uppblåsning. Tubolito tillåter CO2, men noterar snabbare gasförlust; kontrollera instruktionerna för just din tub."
+    },
+    "scope": "Dessa källor stödjer storleksförklaringen och produktspecifik TPU-vägledning. Kalkylatorn använder en referensmodell, inte uppmätt certifiering av en fälg, ventil eller tätning. Bekräfta faktiska dimensioner, fälg-bromsvärmegränser, ventilkärnas design och CO2-kompatibilitet med den relevanta tillverkaren."
+  },
+  "calculatorInstructions": {
+    "title": "Hur man använder ventillängdskalkylatorn",
+    "steps": {
+      "measureRim": {
+        "name": "Mät fälgdjupet",
+        "text": "Ange fälgdjupet i millimeter från fälgtillverkarens specifikation eller ditt mått. Kontrollera ventilpassagen och ventilbasen: endast nominellt fälgdjup beskriver inte varje fälgprofil."
+      },
+      "measurePumpGrip": {
+        "name": "Kontrollera ditt pumphuvuds grepp",
+        "text": "Ange den raka, åtkomliga ventillängden som ditt pumphuvud behöver för att greppa och täta. Använd kravet på ditt eget pumphuvud istället för att anta att alla pumpar behöver samma exponering."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Tillåt mätosäkerhet",
+        "text": "Ställ in fälgdjupsosäkerheten för att representera din mättolerans. Granska exponeringen och marginalen över det resulterande intervallet."
+      },
+      "chooseSelectionMode": {
+        "name": "Jämför automatiskt och manuellt val",
+        "text": "Använd automatiskt läge för en referensrekommendation. Växla till manuellt läge för att testa en speciell kombination av basventil och förlängare."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Granska exponeringen och referensmatrisen",
+        "text": "Jämför den exponerade längden och monteringsmarginalen med matrisen. Föredrar en kombination med tillräckligt pumpgrepp över ditt osäkerhetsområde."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Bekräfta den faktiska ventilen och förlängarens passform",
+        "text": "Kontrollera om ventilkärnan är löstagbar och vilken förlängningskonstruktion röret stödjer. Bekräfta gängning, tätningar och installationsanvisningar med tillverkaren innan du köper eller blåser upp."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Innerrörsstyrsektioner",
+    "introduction": "Introduktion",
+    "introductionDescription": "Granska grunderna i storlek, ventil, material och modell innan du öppnar räknaren.",
+    "calculator": "Kalkylator",
+    "calculatorDescription": "Ange parametrar för fälgdjup och pumphuvud för att granska ventillängd, förlängare och effektiv exponering."
+  },
+  "steps": {
+    "size": {
+      "title": "Välj din storlek",
+      "description": "All nödvändig storleksinformation, såsom ETRTO eller tumstorlek, finns på din däcksida.",
+      "etrtoExample": "Exempel: 28-622 betyder en nominell däckbredd på 28 mm och en vulstsätesdiameter på 622 mm. Välj ett rör specificerat för samma 622 mm diameter och ett breddområde som inkluderar 28 mm.",
+      "widthRangeExample": "En slang märkt 25–32-622 inkluderar ett 28-622-däck inom sitt angivna breddområde. Ett 35–47-622-rör gör det inte; att dela diametern 622 mm är inte tillräckligt.",
+      "markingCaution": "700C och tumetiketter enbart fastställer inte det korrekta breddintervallet. Bekräfta ETRTO-märkningen och slangtillverkarens kompatibilitetslista, kontrollera sedan ventilens och bromssystemets kompatibilitet.",
+      "markingsLink": "Lär dig hur du läser ETRTO-, tum- och 700C-däckmarkeringar"
+    },
+    "valve": {
+      "title": "Välj ventiltyp"
+    },
+    "model": {
+      "title": "Välj material och modell"
+    }
+  },
+  "actions": {
+    "findTube": "Hitta min tub"
+  },
+  "valves": {
+    "introduction": "Identifiera ventilens form först och bekräfta sedan kompatibiliteten från fälghålets minsta effektiva diameter. Ventiltypen, hålstorleken och den slanglösa tätningen måste alla matcha; enbart däckstorlek räcker inte.",
+    "imageOverviewAlt": "Schwalbe innerrörsventiltyper och längder: Schrader, Dunlop och Presta",
+    "av": {
+      "type": "Auto / Schrader",
+      "description": "Använder vanligtvis ett ungefär 8.5 mm hål. Finns på några bergs- och pendlarcyklar utrustade med innerslangar; använd ett Schrader-kompatibelt pumphuvud.",
+      "fit": "Passningskontroll: bekräfta att fälgen uttryckligen stöder ett Schrader/AV-hål; förstora inte ett hål eller tvinga in en stor ventil i en Presta-fälg."
+    },
+    "dv": {
+      "type": "Dunlop / Woods",
+      "description": "En traditionell ventil som finns på stadscyklar och vissa europeiska cyklar. Hålstorlek och hållarbeslag kan variera beroende på fälg och ventilversion, så enbart utseende räcker inte.",
+      "fit": "Passningskontroll: mät fälghålet och bekräfta ventilspecifikationen; applicera inte AV- eller SV-mätningen blint."
+    },
+    "sv": {
+      "type": "Presta / franska",
+      "description": "Använder vanligtvis ett ungefär 6 mm hål. Vanligt på landsvägscyklar, gruscyklar och många djupa kolfälgar; Inhemska längder inkluderar 40, 50, 60, 80 och 100 mm.",
+      "fit": "Passformskontroll: väg-, grus- och vanliga mountainbike-slanglösa hjulsatser använder vanligtvis Presta. Matcha fälgens originalventilspecifikation vid val av innerslang och kontrollera håldiameter och ventillängd."
+    },
+    "measure": {
+      "title": "Hur bekräftar jag vilken ventil som passar till fälgen?",
+      "stepOne": "Kontrollera fälgetiketten, manualen eller tillverkarens specifikation för Presta/SV, Schrader/AV eller Dunlop/DV. För en slanglös fälg, bekräfta även ventilbasen och tätningsprofilen.",
+      "stepTwo": "Ta bort däcket och slangen och mät sedan den smalaste delen av fälghålet med ett bromsok. Mät inte den yttre försänkningen, fasningen, brickan eller utsidan av ventilbasen.",
+      "stepThree": "Jämför det uppmätta hålet med referensintervallen nedan, bekräfta sedan rörets ventilrotsform och fälgtillverkarens instruktioner. När storleken är osäker, behåll fälgens originalventilspecifikation.",
+      "warning": "Ett för litet hål kan klämma ventilen eller stoppa den att passera igenom; ett för stort hål låter ventilen röra sig och sliter på tubroten. Borra inte en större kolfälgar själv. Använd endast en reducering, bricka eller genomföring när tillverkaren stöder det."
+    },
+    "holeReference": {
+      "title": "Referens för diameter på fälgventilhål",
+      "headers": {
+        "valve": "Ventil",
+        "diameter": "Typiskt minsta effektiva hål"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Cirka 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Cirka 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Ofta nära 8.5 mm; bekräfta den exakta specifikationen"
+        }
+      },
+      "note": "Dessa är vanliga referensvärden, inte en universell standard. Fasar, brickor och ventilbasen kan ändra den faktiska passformen."
+    },
+    "tubeless": {
+      "title": "Vilken ventil ska ett innerslang använda i en slanglös fälg?",
+      "description": "Slanglösa hjulsatser för väg, grus och mainstream mountainbike använder vanligtvis Presta. När du monterar ett innerslang, matcha fälgens originalventilspecifikation och välj en ventil som är tillräckligt lång för fälgdjup och pumphuvud. Kontrollera också att däcket och fälgarna stöder installationen med ett innerslang."
+    }
+  },
+  "materials": {
+    "title": "Välj materialväg först",
+    "description": "Material förändrar lufthållning, vikt, installationskänsla och underhåll. Efter att ha valt ett material, bekräfta storlek, ventillängd och fälgkompatibilitet.",
+    "butyl": {
+      "title": "Butyl",
+      "description": "Stabil lufthållning, hållbar konstruktion och enkel kostnad och underhåll gör den lämplig för pendling, träning och de flesta vardagshjul.",
+      "fit": "Välj det när tillförlitlighet och enkelt underhåll kommer först."
+    },
+    "latex": {
+      "title": "Latex",
+      "description": "Den kan erbjuda attraktiv rullkänsla och vikt, men behöver vanligtvis tätare uppblåsning och noggrann installation för att undvika klämning eller vridning.",
+      "fit": "Välj det när du är bekväm med tätare kontroller och underhåll."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Ryttare av låg vikt och kompakt förvaringsdräkt fokuserade på låg vikt och en liten reservdel. Följ märkesinstruktionerna för reparation, ventilrötter och låsmuttrar.",
+      "fit": "Välj det efter att ha bekräftat den exakta modellens installation, reparation och krav på ventiltillbehör."
+    }
+  },
+  "advanced": {
+    "title": "Felsäker kunskap på teknikernivå",
+    "description": "Två lätta att missa monteringskontroller som direkt påverkar ventilrotens livslängd och pålitlig uppblåsning på djupa fälgar.",
+    "carbonValveHole": {
+      "title": "Kolfälgar kan skära av en TPU-ventilhals",
+      "description": "Många ultralätta TPU-rör har väggar runt 0.3 mm, men den exakta tjockleken beror på modellen. Ett oavslutat ventilhål i kolkant, en grad eller en lös metallstam kan skapa ett skär i ventilroten under uppblåsning och ridning.",
+      "rule": "Inspektera hålet genom syn och beröring innan montering. Använd en ventilhålsbricka eller genomföring som matchar fälgtillverkarens specifikation; tvinga aldrig ett rör genom en grader."
+    },
+    "co2Seal": {
+      "title": "CO₂-uppblåsning kan krympa en dålig förlängningsförsegling",
+      "description": "Snabb CO₂-expansion kan kyla ventilen och täta kraftigt. En vanlig eller dålig O-ring, eller en improviserad gängtejpförsegling, kan hårdna, krympa eller läcka under en snabb uppblåsning.",
+      "rule": "För en RVC-förlängare, använd en OEM-tätning som uttryckligen är klassad för CO₂ och låg temperatur. Om specifikationen tillåter FKM (fluorelastomer), följ instruktionerna för försegling och förlängningskompatibilitet; enbart en FKM-märkning är ingen universell garanti."
+    }
+  },
+  "fitment": {
+    "title": "Fälgdjup, ventillängd och förlängningsmontering",
+    "description": "Uppskatta ventilens passagedjup från det nominella fälgdjupet, kontrollera sedan den effektiva ventilexponeringen från röret och förlängaren. 6.5 mm offset och konfigurerbara grepptrösklar för pumphuvudet är referensmodellparametrar; bekräfta de exakta specifikationerna för fälgen, röret och pumpen före installation.",
+    "loading": "Laddningsventilens montering resulterar från backend...",
+    "error": "Ventilmonteringstjänsten är tillfälligt otillgänglig. Försök snart igen.",
+    "visuals": {
+      "title": "Ventilpassage och exponeringsdiagram",
+      "description": "Den grå fälgen, den mörka inbyggda ventilen och den blå förlängaren uppdateras med fälgdjupet och valläget.",
+      "ariaLabel": "Diagram över fälgdjup, innerrörsventil, förlängare och effektiv exponerad längd",
+      "rimBase": "BSD basreferens",
+      "outerLip": "Yttre läppförskjutning",
+      "passageLabel": "Passagedjup vid {rimDepth} mm",
+      "tubeRoot": "Rörrot",
+      "tubeBody": "Innerrörskropp",
+      "valveStem": "Inbyggd ventil {valve} mm",
+      "extender": "+{extender} mm förlängare",
+      "exposed": "Exponerad {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Valläge",
+      "automaticMode": "Smart rekommendation",
+      "manualMode": "Manuell passningskontroll",
+      "rimDepth": "Nominellt fälgdjup",
+      "rimDepthRange": "Ange valfritt heltal från {min}–{max} mm; reglaget justeras i steg om 1 mm.",
+      "measurementNoteTitle": "Bekräfta mätgrunden",
+      "measurementNote": "Ange fälgtillverkarens nominella fälgdjup, inte däckets ytterdiameter. Den valda ±{tolerance} mm kontrolleras vid båda intervallgränserna; bekräfta den exakta fälgsektionen när statusen ändras över hela intervallet.",
+      "pumpHeadGripDepth": "Pumphuvudets greppdjup",
+      "pumpHeadGripDepthRange": "Hur mycket ventilskaft pumphuvudet behöver hålla tillförlitligt: {min}–{max} mm.",
+      "rimDepthUncertainty": "Mätosäkerhet för fälgdjup",
+      "rimDepthUncertaintyRange": "Granska samma inställning på nominellt djup ± det valda värdet (0–{max} mm).",
+      "baseValveLength": "Inbyggd rörventillängd",
+      "extenderLength": "Förlängningslängd",
+      "noExtender": "Ingen förlängare"
+    },
+    "status": {
+      "optimal": {
+        "title": "Bekväm exponering",
+        "description": "Den nuvarande totala längden är {totalLength}, med {clearance} mm av ventillängden exponerad bortom fälgen. Vid {preferredExposure} mm eller mer har pumphuvudet vanligtvis ett stabilare grepp."
+      },
+      "marginal": {
+        "title": "Exponeringen är marginell",
+        "description": "Den nuvarande totala längden är {totalLength}, med {clearance} mm av ventillängden exponerad bortom fälgen. Den når {gripDepth} mm pumphuvudets greppreferens men lämnar liten marginal. Ett försänkt ventilhål eller ett annat pumphuvud kan behöva mer längd."
+      },
+      "unsafe": {
+        "title": "Exponeringen är för kort",
+        "description": "Den nuvarande totala längden är {totalLength}, med endast {clearance} mm av ventillängden exponerad utanför fälgen. Tvinga inte pumphuvudet på ventilen under {gripDepth} mm. Använd ett längre innerslang eller en kompatibel förlängare."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Uppskattat passagedjup",
+      "passageFormula": "Fälgdjup {rimDepth} mm − yttre läppförskjutning {offset} mm",
+      "totalValveLength": "Total monterad längd",
+      "totalValveWithExtender": "Native {valve} mm + förlängare {extender} mm",
+      "totalValveWithoutExtender": "Endast inbyggd rörventil",
+      "minimumRequiredLength": "Minsta krävs totalt",
+      "preferredMinimumLength": "Föredraget totalt",
+      "lengthMargins": "Minsta marginal {minimumMargin}; marginal med föredragen längd {preferredMargin}",
+      "pumpHeadGripDepth": "Pumphuvudets greppdjup",
+      "preferredExposure": "Önskad exponerad längd",
+      "exposedLength": "Effektiv exponerad längd",
+      "exposedFormula": "Total monterad längd − passagedjup",
+      "recommendation": "Aktuell rekommendation",
+      "automaticRecommendation": "Referenskombinationen väljs från fälgdjupsområdet.",
+      "manualSelection": "Manuella kombinationer är till för att kontrollera spelet och ersätter inte tillverkarens specifikationer."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Backenden valde den kortaste inbyggda ventilen som når minsta {minimumLength} mm erforderliga totalsumma.",
+      "shortestExtenderAssemblyReachesMinimum": "Den inbyggda ventilen ensam når inte den {minimumLength} mm minsta erforderliga summan, så backend valde den kortaste stödda enheten som gör det.",
+      "manualCombination": "Detta är en manuell kombination; backend beräknar sina marginaler men behandlar det inte som en automatisk rekommendation."
+    },
+    "uncertainty": {
+      "title": "Mät-fel intervall granskning",
+      "description": "Den aktuella monteringen kontrolleras igen från {lower} till {upper} mm fälgdjup (nominellt ±{uncertainty} mm).",
+      "lowerBound": "Nedre gräns · {rimDepth} mm",
+      "upperBound": "Övre gräns · {rimDepth} mm",
+      "exposedLength": "Effektiv exponering",
+      "minimumMargin": "Minsta marginal",
+      "stable": "Statusen förblir {status} över det valda mätintervallet.",
+      "unstable": "Statusen ändras inom det valda intervallet; använd värsta fall ({status}) och mät om innan installation."
+    },
+    "share": {
+      "title": "Dela denna beräkning",
+      "description": "Länken lagrar de aktuella beräkningsingångarna i URL:en; den lagrar inte produkter eller inventarier.",
+      "copy": "Kopiera resultatlänk",
+      "copied": "Länk kopierad",
+      "error": "Länken kunde inte kopieras. Kopiera sidans URL från adressfältet istället."
+    },
+    "alternatives": {
+      "title": "Jämför användbara sammansättningar",
+      "description": "Dessa är backend-beräknade referensenheter för det aktuella fälgdjupet, inte specifika produkter. Klicka på en för att ladda den till manuell passningskontroll.",
+      "referenceBadge": "Endast längd",
+      "automaticBadge": "Backend-val",
+      "assemblySuffix": "montering",
+      "total": "Totalt {total} mm",
+      "margin": "Minsta marginal {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm kortventilsrör",
+      "standardValve": "{valve} mm ventilrör",
+      "mediumValve": "{valve} mm ventilrör",
+      "highRimValve": "{valve} mm djupkantsventilrör",
+      "mediumValveWithExtender": "{valve} mm rör + {extender} mm RVC-förlängare",
+      "highRimValveWithExtender": "{valve} mm rör + {extender} mm RVC-förlängare"
+    },
+    "matrix": {
+      "title": "Fälgdjup och referens för ventilexponering",
+      "description": "Klicka på en rad för att ladda dess fälgdjup i passningskontrollen ovan. Varje cell visar den uppskattade effektiva exponeringen för den ursprungliga ventillängden.",
+      "referenceBadge": "Referensmodell",
+      "rimDepth": "Fälgdjup",
+      "passageDepth": "Passagedjup",
+      "minimumRequiredLength": "Minimikrav totalt",
+      "recommendation": "Rekommenderad inställning"
+    },
+    "structure": {
+      "title": "Bekräfta först ventilkärnan",
+      "options": {
+        "removableCore": {
+          "label": "Avtagbar kärna",
+          "title": "Avtagbar ventilkärna (RVC)",
+          "description": "Kärnan kan tas bort med rätt verktyg, vilket gör att den ursprungliga kärnan kan flyttas till den yttre änden av en förlängare för normal uppblåsning och tryckkontroll.",
+          "rule": "För en djup fälg som kan behöva en förlängare, prioritera ett rör som uttryckligen är markerat med en avtagbar ventilkärna."
+        },
+        "fixedCore": {
+          "label": "Fast kärna",
+          "title": "Fast ventilkärna",
+          "description": "Kärnan är nitad eller formad i ett stycke med ventilskaftet och kan inte överföras med en RVC-uppsättning.",
+          "rule": "Behandla inte en generisk ärmförlängare som en RVC-förlängare; bekräfta slang- och förlängningsinstruktionerna först."
+        },
+        "rvcExtender": {
+          "label": "RVC-förlängare",
+          "title": "RVC-förlängningsenhet",
+          "description": "Ta bort originalkärnan, installera den på toppen av förlängaren och slutför tätnings- och åtdragningsstegen som specificeras av produkten.",
+          "rule": "Beräkna förlängaren tillsammans med fälgdjup och pumphuvudsspel istället för att bara kontrollera totallängden."
+        },
+        "rootProtection": {
+          "label": "Rotskydd",
+          "title": "Ventilrot och fälghålsskydd",
+          "description": "Rörroten ska sitta naturligt och fälghålet ska vara slätt. På kolfälgar, använd endast en skyddande del eller anti-skrammeldel när fälgtillverkaren rekommenderar det.",
+          "rule": "Dra åt den yttre muttern försiktigt för hand; använd inte en tång eller dra åt rörroten."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Monteringsfällor",
+      "items": {
+        "shortValve": {
+          "title": "Ventilexponeringen är för kort",
+          "description": "När för lite skaft är exponerat kan det hända att pumphuvudet inte passerar kärnans hals på ett tillförlitligt sätt och kan glida eller böja ventilstiftet under uppblåsning.",
+          "rule": "Mål minst 15 mm; för djupa fälgar, flytta till en längre inbyggd ventil eller använd en kompatibel RVC-förlängare."
+        },
+        "overTightenedLocknut": {
+          "title": "Överdragen låsmutter",
+          "description": "Överdriven åtdragning förvandlar små rörelser mellan fälghålet och röret till spänningar vid tubroten, vilket ökar risken för långsam läcka och rivning.",
+          "rule": "Vrid muttern på plats med två fingrar och följ tubtillverkarens instruktioner."
+        },
+        "fixedCoreExtender": {
+          "title": "Använda en förlängare på en fast kärna",
+          "description": "Ett rör med fast kärna kan vanligtvis inte flytta sin ursprungliga kärna till toppen av en RVC-förlängare, vilket kan orsaka tryckavläsningsfel eller en läckande skarv.",
+          "rule": "Innan du köper för en djup fälg, bekräfta kompatibiliteten med avtagbar kärna och förlängare."
+        },
+        "carbonHole": {
+          "title": "Grovt fälgventilhål",
+          "description": "Grader eller en lös metallstam i ett kolfälghål kan skapa skramlande och gradvis slita på ventilroten.",
+          "rule": "Inspektera hålet och skaftets passform och följ sedan fälgtillverkarens anvisningar för skyddande eller skramlande delar."
+        }
+      }
+    },
+    "disclaimer": "Detta är en referensvalsmodell baserad på formeln på den här sidan, inte certifiering för en specifik fälg, innerslang eller pumpmodell. Bekräfta däckstorlek, fälgventilhålsdiameter, ventilkärnans struktur, maximalt tryck och tillverkarens instruktioner före installation."
+  },
+  "models": {
+    "standard": {
+      "title": "Standard",
+      "description": "Pålitlig luftretention, högrent gummi och jämn väggtjocklek."
+    },
+    "airPlus": {
+      "title": "Air Plus",
+      "description": "Tjockare väggar håller luften längre och ger bättre punkteringsskydd."
+    },
+    "extralight": {
+      "title": "Extralight / XXLight",
+      "description": "Reducerad vikt för racing. Finns i utvalda storlekar."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Stor volym med låg vikt."
+    },
+    "downhill": {
+      "title": "Downhill",
+      "description": "Extremt robust, med en förstärkt bas och ventilskjuvskydd."
+    }
+  }
+}

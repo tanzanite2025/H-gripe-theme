@@ -1,0 +1,106 @@
+{
+  "title": "Norme de tension des rayons de roue",
+  "intro": {
+    "before": "La tension est l'âme d'une roue. Nous personnalisons la tension en fonction de",
+    "riderWeight": "Poids du cycliste",
+    "betweenRiderAndUsage": ",",
+    "usage": "Utilisation",
+    "betweenUsageAndRim": ", et",
+    "rimMaterial": "Matériau de la jante",
+    "after": "pour équilibrer la rigidité, la durabilité et le confort."
+  },
+  "image": {
+    "alt": "Répartition de la tension des rayons de roue",
+    "caption": "Atelier : Référence de distribution de tension"
+  },
+  "assemblyLink": "Consultez le guide de montage des essieux",
+  "weight": {
+    "title": "Effet du poids du cycliste",
+    "items": [
+      {
+        "label": "Charge statique :",
+        "body": "Lorsqu'un cycliste pesant 75 kg roule sur la roue, la tension dans les rayons supérieurs augmente d'environ 15%, tandis que la tension dans les rayons inférieurs diminue pendant le cycle de détente."
+      },
+      {
+        "label": "Cyclistes plus lourds :",
+        "body": "Les cyclistes plus lourds ont besoin d'une tension de base plus élevée et de rayons plus épais (14G) pour éviter que les rayons ne se détendent, ce qui peut provoquer une rupture par fatigue."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Norme par utilisation",
+    "items": [
+      {
+        "label": "Course sur route",
+        "body": "Focus haute rigidité. 120-130kgf (côté entraînement)."
+      },
+      {
+        "label": "VTT / Gravel",
+        "body": "Accent sur la durabilité. Tension légèrement inférieure pour la conformité et l'absorption des chocs."
+      },
+      {
+        "label": "Tourisme/déplacement",
+        "body": "Focus sur la fiabilité. Tension modérée, rayons plus épais."
+      }
+    ]
+  },
+  "table": {
+    "title": "Tension recommandée côté entraînement (kgf)",
+    "unit": "Unité : kgf",
+    "headers": {
+      "riderWeight": "Poids du cycliste",
+      "road": "Course sur route",
+      "mtb": "VTT",
+      "touring": "Tournée"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Remarque :",
+    "note": "Ce sont des valeurs de base pour les rayons Drive-Side. La tension du côté non-entraînement est généralement 60-70% du côté entraînement, déterminée par la géométrie du moyeu. La tension maximale pour les jantes en carbone est généralement ~135kgf ; Jantes en alliage ~125kgf."
+  },
+  "process": {
+    "title": "Notre processus de construction d'atelier",
+    "steps": [
+      {
+        "title": "1. Calcul de base",
+        "body": "Déterminez la plage de tension de base en fonction de la classification du poids du cycliste."
+      },
+      {
+        "title": "2. Ajustement de l'utilisation",
+        "body": "Ajustez en fonction de la rigidité (route) ou de la souplesse (VTT)."
+      },
+      {
+        "title": "3. Vérification de la limite de tension maximale des rayons",
+        "body": "Assurez-vous que la cible ne dépasse pas les limites de la jante (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Soulagement du stress et équilibrage",
+        "body": "Cycles de détente répétés pour garantir que la tension ne chute pas après la première sortie."
+      }
+    ]
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "title": "Snabbsökning för frihjulskropp",
+  "description": "Välj ditt drivlinamärke och gruppuppsättning för att se vilken frinavskroppstyp som vanligtvis krävs. Korskolla alltid med de officiella kompatibilitetstabellerna från tillverkare av drivlina och nav.",
+  "drivetrainBrand": "Drivlinsmärke",
+  "selectBrand": "Välj märke",
+  "groupset": "Gruppuppsättning",
+  "selectGroupset": "Välj gruppuppsättning",
+  "chooseBrandFirst": "Välj märke först",
+  "loading": "Loading-kompatibilitetsregler...",
+  "loadError": "Kompatibilitetsregler är tillfälligt otillgängliga. Försök igen senare.",
+  "empty": "Välj ett märke och en gruppuppsättning för att se en föreslagen frinavkroppstyp.",
+  "recommended": "Rekommenderad frinavkropp:",
+  "recommendedShort": "rekommenderas",
+  "resultHeading": "Resultat av frinavmontering",
+  "directInstall": "Installera direkt; ingen distans eller adapter krävs.",
+  "spacerRequired": "Installera en distans med {thickness} mm enligt anvisningarna.",
+  "facts": {
+    "heading": "Kompatibilitetsfakta",
+    "pagination": "Kompatibilitetsfakta navigering",
+    "showFact": "Visa kompatibilitetsfakta {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD och XDR är olika frinavslängder",
+      "callout": "Använd en 1.85 mm distans när en XD-kassett monteras på ett XDR-nav.",
+      "body": "En XD-kassett installeras direkt på en XD-kropp. XDR är 1.85 mm längre, så distansen hör hemma på den inre basen bakom kassetten."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12-växlade vägkassetter passar HG-11",
+      "callout": "11T-start Shimano-vägkassetter kräver ingen distans på en kompatibel HG-11-kropp.",
+      "body": "Shimano 12-växlade vägkassetter använder en 11T minsta kugg och är designade för att passa standardgränssnittet för 11-växlad väg HG."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12-växlad MTB)",
+      "freehub": "MS (Micro Spline 12-växlad)",
+      "notes": "Typiskt för Shimano 12-växlade MTB-grupper som Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12-växlad MTB)",
+      "freehub": "MS (Micro Spline 12-växlad)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12-växlad MTB)",
+      "freehub": "MS (Micro Spline 12-växlad)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12-växlad MTB)",
+      "freehub": "MS (Micro Spline 12-växlad)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11-växlad väg)",
+      "freehub": "HG 9-11 hastighetsväg"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11-växlad väg)",
+      "freehub": "HG 9-11 hastighetsväg"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11-växlad väg)",
+      "freehub": "HG 9-11 hastighetsväg"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12-växlad väg)",
+      "freehub": "Endast HG L2 12-växlad väg",
+      "notes": "Shimano 12-växlad vägspecifik kaross; inte kompatibel med äldre 11-växlade freehubs."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12-växlad MTB)",
+      "freehub": "XD",
+      "notes": "Använd XD för Eagle 12-växlad; NX Eagle-kassetten använder HG MTB freehub."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12-växlad MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12-växlad MTB)",
+      "freehub": "HG 8-11 hastighet MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12-växlad väg)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12-växlad väg)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13-växlad",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11-växlad väg",
+      "freehub": "CP (Campagnolo classic)"
+    }
+  }
+}

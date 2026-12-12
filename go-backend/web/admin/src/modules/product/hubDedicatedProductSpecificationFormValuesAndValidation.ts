@@ -226,7 +226,7 @@ const validateHubVariantPositionConfiguration = (configuration: any, label: stri
     return
   }
   validateHubVariantPositionFacts(configuration, label, errors)
-  if (!isValidSalesVariantAxleInterfaceStandardCodes(configuration.axle_interface_standard_codes)) errors.push(`${label}请选择不重复的轴接口标准`)
+  if (!isValidSalesVariantAxleInterfaceStandardCodes(configuration.axle_interface_standard_codes)) errors.push(`${label}${rear ? '后花鼓' : '前花鼓'}请选择不重复的开档规格`)
   if (!hubBrakeInterfaceFormChoices.some(choice => choice.value === configuration.brake_interface)) errors.push(`${label}请选择刹车接口`)
   const holeCount = Number(configuration.spoke_hole_count)
   if (!Number.isInteger(holeCount) || holeCount < 1 || holeCount > 128) errors.push(`${label}辐条孔数必须是 1–128 的整数`)
@@ -258,6 +258,7 @@ export const validateHubDedicatedProductSubmission = (payload: Record<string, an
   if (!String(specification.series_name || '').trim() || byteLength(String(specification.series_name || '').trim()) > 160) errors.push('系列 / 共用型号必填且不能超过 160 个字节')
 
   const variants = Array.isArray(payload.variants) ? payload.variants : []
+  const productIsInactive = payload.status === 'inactive'
   if (variants.length === 0) errors.push('花鼓至少需要一个实际销售 SKU')
   let activeCount = 0
   let defaultCount = 0
@@ -268,7 +269,7 @@ export const validateHubDedicatedProductSubmission = (payload: Record<string, an
     if (active) activeCount += 1
     if (variant.is_default) {
       defaultCount += 1
-      if (!active) errors.push(`${label}默认 SKU 必须启用`)
+      if (!active && !productIsInactive) errors.push(`${label}默认 SKU 必须启用`)
     }
     const configuration = variant.hub_variant_specification
     const unit = configuration?.sales_unit
@@ -292,6 +293,6 @@ export const validateHubDedicatedProductSubmission = (payload: Record<string, an
     seenConfigurations.add(identity)
   }
   if (variants.length > 0 && defaultCount !== 1) errors.push('必须且只能设置一个默认花鼓 SKU')
-  if (variants.length > 0 && activeCount === 0) errors.push('至少启用一个花鼓 SKU')
+  if (!productIsInactive && variants.length > 0 && activeCount === 0) errors.push('至少启用一个花鼓 SKU')
   return errors.length ? { hub_specification: errors[0], ...(variants.length ? { variants: errors.find(error => error.startsWith('SKU ')) || errors[0] } : {}) } : {}
 }

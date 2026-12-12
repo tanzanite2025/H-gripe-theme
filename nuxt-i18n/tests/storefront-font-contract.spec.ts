@@ -7,7 +7,8 @@ const storefrontUrl = process.env.STOREFRONT_URL || `http://127.0.0.1:${localDev
 const latinFontPath = '/fonts/MapleUI-Latin.00af3fec5b34.woff2'
 const cjkFontPaths = storefrontCjkCharacterShardManifest.shards.map(shard => `/fonts/${shard.filename}`)
 const originalFontReferenceTestRoute = '/__font-contract-original-reference.woff2'
-const latinAccentFontPath = '/fonts/MapleUI-Coverage-NotoSans-Latin-Accents.e645edc952b6.woff2'
+const latinAccentFontPath = '/fonts/MapleUI-Coverage-NotoSans-Latin-Accents.a455b7e7ac55.woff2'
+const cyrillicFontPath = '/fonts/MapleUI-Coverage-NotoSans-Cyrillic.34a50340ba97.woff2'
 const arabicFontPath = '/fonts/MapleUI-Coverage-NotoSans-Arabic.ce85091f0209.woff2'
 const devanagariFontPath = '/fonts/MapleUI-Coverage-NotoSans-Devanagari.3b3cae4d2600.woff2'
 const thaiFontPath = '/fonts/MapleUI-Coverage-NotoSans-Thai.1f5a173641bb.woff2'
@@ -19,12 +20,14 @@ const approvedStorefrontFontPaths = [
   latinFontPath,
   ...cjkFontPaths,
   latinAccentFontPath,
+  cyrillicFontPath,
   arabicFontPath,
   devanagariFontPath,
   thaiFontPath,
 ]
 const nonDefaultEnglishHomepageFontPaths = [
   ...cjkFontPaths,
+  cyrillicFontPath,
   arabicFontPath,
   devanagariFontPath,
   thaiFontPath,
@@ -41,7 +44,8 @@ const optionalHomepageFontRangeSpecs = [
     label: 'CJK',
     ranges: completeMapleUiCjkUnicodeRanges,
   },
-  { label: 'LatinAccents', ranges: [[0x00c0, 0x00c1], [0x00c4, 0x00c5], [0x00c8, 0x00c9], [0x00cb, 0x00cb], [0x00cc, 0x00cd], [0x00cf, 0x00cf], [0x00d2, 0x00d3], [0x00d6, 0x00d6], [0x00d9, 0x00da], [0x00dc, 0x00dc], [0x0116, 0x0116], [0x0130, 0x0130], [0x016e, 0x016e], [0x01d7, 0x01d7], [0x01db, 0x01db], [0x01fa, 0x01fa], [0x0226, 0x0226], [0x022e, 0x022e], [0x0300, 0x0301], [0x0307, 0x0308], [0x030a, 0x030a], [0x1e2e, 0x1e2e], [0xfe00, 0xfe00]] },
+  { label: 'LatinAccents', ranges: [[0x00c0, 0x00c5], [0x00c8, 0x00c9], [0x00cb, 0x00cd], [0x00cf, 0x00cf], [0x00d2, 0x00d3], [0x00d6, 0x00d6], [0x00d9, 0x00da], [0x00dc, 0x00xdc], [0x0116, 0x0116], [0x011e, 0x011e], [0x0130, 0x0130], [0x016e, 0x016e], [0x01d7, 0x01d7], [0x01db, 0x01db], [0x01fa, 0x01fa], [0x0226, 0x0226], [0x022e, 0x022e], [0x0300, 0x0301], [0x0307, 0x0308], [0x030a, 0x030a], [0x1e2e, 0x1e2e], [0xfe00, 0xfe00]] },
+  { label: 'Cyrillic', ranges: [[0x0401, 0x0401], [0x0419, 0x0419]] },
   { label: 'Arabic', ranges: [[0x0600, 0x06ff], [0x0750, 0x077f], [0x0870, 0x08ff], [0xfb50, 0xfdff], [0xfe70, 0xfefc], [0x102e0, 0x102fb], [0x10e60, 0x10e7e], [0x10ec2, 0x10eff], [0x1ee00, 0x1eef1]] },
   { label: 'Devanagari', ranges: [[0x0900, 0x097f], [0x1cd0, 0x1cf9], [0x20a8, 0x20a8], [0x20b9, 0x20b9], [0xa830, 0xa839], [0xa8e0, 0xa8ff], [0x11b00, 0x11b09]] },
   { label: 'Thai', ranges: [[0x02d7, 0x02d7], [0x0303, 0x0303], [0x0331, 0x0331], [0x0e01, 0x0e5b], [0x200c, 0x200d], [0x25cc, 0x25cc]] },
@@ -51,6 +55,7 @@ const expectedFontDisplayByFamily = {
   MapleUICJK: 'block',
   MapleUICoverageNotoSansDevanagari: 'block',
   MapleUICoverageNotoSansLatinAccents: 'block',
+  MapleUICoverageNotoSansCyrillic: 'block',
   MapleUICoverageNotoSansArabic: 'block',
   MapleUICoverageNotoSansThai: 'block',
 } as const

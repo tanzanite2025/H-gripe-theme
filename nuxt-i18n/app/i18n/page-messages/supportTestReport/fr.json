@@ -1,0 +1,30 @@
+{
+  "title": "Rapport d'essai",
+  "sections": "Sections du rapport d'essai",
+  "tabs": {
+    "rim": {
+      "label": "Test de jante",
+      "description": "Documents de test des jantes et références de conformité."
+    },
+    "wheelset": {
+      "label": "Test des essieux montés",
+      "description": "Rapports d'essais d'essieux montés et données de validation."
+    },
+    "tension": {
+      "label": "Tension",
+      "description": "Cibles de tension des rayons, plages et contrôles de construction."
+    },
+    "assembly": {
+      "label": "Construction de roues et contrôles de qualité",
+      "authorByline": "Par {author}",
+      "description": "Suivez chaque étape de construction de la roue, depuis le laçage et la tension jusqu'au dressage, au soulagement des contraintes et à l'inspection finale. Voyez comment la tension des rayons, le faux-rond et la parabole sont vérifiés.",
+      "searchTitle": "Construction des roues, tension des rayons et contrôles de qualité",
+      "searchImageAlt": "Vérification de la tension des rayons pendant la construction et le réglage des roues",
+      "breadcrumbHome": "Accueil",
+      "structuredDataAssemblyName": "Instructions d'assemblage des essieux",
+      "structuredDataAssemblyDescription": "Couvre la préparation des composants, le laçage des rayons et l'installation des écrous, la tension progressive, le réglage, le soulagement des contraintes et l'inspection finale du faux-rond et du plat de roue.",
+      "structuredDataTensionName": "Norme de tension des rayons de roue",
+      "structuredDataTensionDescription": "Explique les plages de référence de tension côté transmission en fonction du poids du cycliste et de son utilisation, la différence typique entre les côtés et comment l'atelier vérifie les limites de tension et la stabilité."
+    }
+  }
+}

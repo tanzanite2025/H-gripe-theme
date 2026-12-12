@@ -1,0 +1,309 @@
+{
+  "title": "Kuinka valita oikea rengas",
+  "tabs": {
+    "ariaLabel": "Rengas- ja vanteenohjainosat",
+    "calculation": "Laskenta",
+    "simulation": "Simulaatio",
+    "reference": "DT Sveitsin viite",
+    "schwalbeReference": "Schwalbe-viite"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe-renkaan ja sisävanteen leveyden viite",
+    "source": "Julkaisija Schwalbe · ETRTO 2024 · Toukokuu 2024",
+    "description": "Tässä taulukossa on vertailua varten lueteltu mahdolliset rengasleveydet ja sisävanteen leveydet. Listatut koot ovat mahdollisia leveyspareja, eivät yhtä sopivia vaihtoehtoja. Katso laskentavälilehdeltä paras koko.",
+    "hooklessTitle": "Rengasvaatimukset koukuttomille / suorille sivuvanteille",
+    "hooklessRestriction": "Koukuttomat tai suorat sivuvanteet voidaan yhdistää vain TLE/TLR-renkaisiin (Tubeless Easy / Tubeless Ready), riippumatta siitä, käytetäänkö niitä sisärenkaita vai renkaita. Tämä koskee MTB-, sora-/cross-, kaupunki-/matka- ja maantiepyöriä.",
+    "tableCaption": "Schwalbe / ETRTO 2024 mahdolliset leveysyhdistelmät",
+    "tireWidthHeader": "Renkaan leveys (mm)",
+    "rimWidthHeader": "Mahdollinen sisävanteen leveys (mm)",
+    "manufacturerNote": "Alkuperäinen huomautus: Ota aina huomioon vanteen valmistajan suurimmat ilmanpaineet ja rengastyypin (Tubeless / Tube Type) tiedot.",
+    "originalPageTitle": "Alkuperäinen PDF-kaavio",
+    "originalPageAlt": "Schwalben ETRTO 2024 mahdolliset rengas- ja sisävanteen leveysyhdistelmät: 13 renkaan leveysriviä, 19 vanteen leveyssaraketta, koukuttomien renkaiden vaatimukset ja julkaisupäivä 05/2024",
+    "originalPageCaption": "Alkuperäinen Schwalbe-kaavio · ETRTO Standard 2024 · 05/2024",
+    "datasetName": "Schwalbe julkaisi ETRTO 2024 mahdolliset rengas- ja sisävanteen leveysyhdistelmät",
+    "datasetDescription": "Kolmetoista mahdollista yhdistelmäriviä Schwalben toukokuun 2024 PDF:stä, jotka kattavat 20–132 mm rengasleveydet ja 15–100 mm sisävanteen leveydet. Tämä viittaus säilyttää alkuperäisen koukkuttoman TLE / TLR -vaatimuksen ja valmistajan huomautuksen."
+  },
+  "engineering": {
+    "eyebrow": "Pariliitoksen esikatselu",
+    "title": "Renkaiden ja vanteen sovitussimulaatio",
+    "description": "Valitse vannejärjestelmä, sisäleveys ja renkaan leveys nähdäksesi parin mittasuhteet ja istuvuuden. Sovitussäännöt sovitetaan automaattisesti, ja kaavio säilyttää valitsemasi mitat.",
+    "sourceBadge": "Poikkileikkaus ja istuvuus",
+    "board": {
+      "statusSource": "Leveyspariliitos: ISO 5775-1:2023 · Kaavio näyttää valitsemasi yhdistelmän",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Mallilohko · referenssialueen ulkopuolella",
+          "recommended": "[OK] OPTIMAALINEN SWEET SPOT",
+          "reference": "[ALERT] ALERT · TOLERANSSIALUJA"
+        },
+        "criticalBelow": "MALLILOHKO: {tireWidth} mm rengas on mallin {tireWidth} mm lähtöviivan alapuolella {tireWidth} mm vanteelle, joten tätä tulosta ei tule käyttää asennushyväksynnänä. Koukkuton järjestelmä vaatii myös tarkan vanteen ja rengasvalmistajan TLE/koukkuttoman yhteensopivuuden tarkistuksen.",
+        "criticalAbove": "MALLILOHKO: {tireWidth} mm rengas ylittää mallin {tireWidth} mm rajan {tireWidth} mm vanteelle, joten tätä tulosta ei tule käyttää asennushyväksynnänä. Tarkista tarkat vanteen, renkaan ja rungon rajat niiden valmistajilta.",
+        "recommended": "{rimWidth} mm:n vanne ja {rimWidth}C-rengas istuvat mallin suositellussa ikkunassa ({rimWidth}–{rimWidth} mm), mikä antaa jalkalle tasaisen kuormituksen ja vakaamman poikkileikkauksen siirtymän.",
+        "reference": "{rimWidth} mm:n vanne ja {rimWidth}C-rengas sijaitsevat teknisen viitealueen ({rimWidth}–{rimWidth} mm) sisällä, suositellun makean alueen ulkopuolella. Noudata {rimWidth} baarin painerajaa ja tarkista tarkka mallin dokumentaatio.",
+        "empty": "Syötä kelvollinen kokonaisluku renkaan leveys nähdäksesi turvallisuustilan."
+      },
+      "metrics": {
+        "pressureLabel": "Paineviite",
+        "pressureNote": "Vain malliviite · ei vanteen tai rengasvalmistajan rajoitus.",
+        "tubeLabel": "Suositeltu sisäputki",
+        "certificationLabel": "Renkaiden yhteensopivuusvaatimus",
+        "certification": {
+          "hookless": "Tarkista TLE / koukkuton yhteensopivuus",
+          "hooked": "Tarkista TC / clincher yhteensopivuus"
+        },
+        "certificationNote": {
+          "hookless": "Noudata tarkkaa vanteen ja rengasvalmistajan dokumentaatiota.",
+          "hooked": "Noudata tarkkaa vanteen ja rengasvalmistajan dokumentaatiota"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (tai Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (tai Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (tai Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Lumi-/fat-bike-putki täsmälleen sopivaan rengaskokoon"
+        }
+      },
+      "aero": {
+        "title": "Aeron läpimurto: 105 % huuhtelusääntö ja renkaan leveyslaskenta",
+        "source": "JOSH POERTNER / SILCA tuulitunnelin periaate",
+        "intro": "ISO 5775 ja ETRTO muodostavat perustan normaalikokoiselle sovitukselle. Aero target auttaa valitsemaan yhden parhaan leveyden. 105 %:n suhde pätee vain 30 C asti ja syötettyä millimetriarvoa käytetään suoraan renkaan leveyteen.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Polttimorenkaan lentovika",
+            "formula": "Rengas leveämpi kuin vanteen suurin ulkoleveys",
+            "body": "Olkapää vierii ulospäin, virtaus erottuu aikaisin, ja vanne menettää suuren osan aeroeduistaan. Sivutuulen vaste voi myös muuttua epävakaammaksi."
+          },
+          "ruleOf105": {
+            "title": "② 105 % aero-huuhtelusääntö",
+            "formula": "Renkaan leveys ≈ suurin vanteen ulkoleveys × 1,05",
+            "body": "Kun rengas on noin 5 % leveämpi kuin vanteen suurin ulkoleveys, sivuseinämän siirtymä on lähempänä tasoa ja virtaus voi jäädä kiinni täydellisempään pisaraosaan."
+          },
+          "modernSweetSpot": {
+            "title": "③ Moderni koukkuton maantiepaikka",
+            "formula": "23–25 mm sisäleveys 28–32 mm:n renkaalla",
+            "body": "Nykyaikaiset leveämmät vanteet kaventavat teknistä ikkunaa, jossa vanteen tuki, vierintävastus ja aerotransitio toimivat yhdessä. Laaja kaavio ei voi korvata mallikohtaista rajaa."
+          }
+        },
+        "formulaLabel": "Renkaan leveyden ja vanteen ulkoleveyden suhde:",
+        "currentPairing": "Nykyinen vanne: {rimWidth} mm sisäleveys + noin {rimWidth} mm per sivu = noin {rimWidth} mm ulkoleveys; 105 % aero-kohderenkaan leveys = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Toistuvat vikatilat ja työpajatunnit",
+        "source": "Korjaamo ja myynnin jälkeinen vikahistoria",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · SUUREN RISKIN TILA",
+            "title": "Tavallisen letkullisen klincherin asettaminen koukuttomalle vanteelle → äkillinen istuimen irtoaminen",
+            "body": "Putken lisääminen ei anna tavalliselle klinkerille sitä puuttuvaa vanteen vetolujuutta. Suorassa koukuttomassa seinässä ei vieläkään ole mekaanista koukkua, joka kestäisi painetta ja sivukuormitusta.",
+            "rule": "Sääntö: koukkuton vanne vaatii renkaan, jolla on TLE / koukkuton hyväksyntä."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAP 02 · RUINED TUBE",
+            "title": "TPU-putken täyttäminen ilmassa → pysyvät pullistumat",
+            "body": "Kuormittamattomaan TPU-putkeen voi muodostua peruuttamattomia ohuita pisteitä ja pullistumia, kun se täytetään liikaa. Asennuksen jälkeen epätasainen seinä voi rikkoutua ensimmäisellä ajokerralla.",
+            "rule": "Sääntö: pysy alle 0,3 baarin (4,3 PSI) ennen kuin putki on renkaan sisällä; Älä koskaan testaa sitä tyhjällä CO₂-suihkulla."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · HIDAS VUOTO",
+            "title": "Kuivuneen tiivisteen jättäminen hätä-TPU-muunnoksissa → hankauskuluminen",
+            "body": "Kuivattu lateksi ja hiekka toimivat kuin hiekkapaperi ohutta TPU-seinää vasten, kun rengas rullaa ja taipuu, jolloin syntyy usein vuoto lyhyen matkan aikana.",
+            "rule": "Sääntö: pyyhi kaikki kuivunut tiivisteaine ja hiekka kotelosta ennen putken asettamista."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · KYLMÄMURTUMA",
+            "title": "CO₂-patruunan aggressiivinen käyttö → hauras TPU-venttiili",
+            "body": "Nopea CO₂-laajeneminen aiheuttaa voimakkaan lämpötilan laskun. Muovinen venttiilijalka on alttiimpi hauraalle murtumiselle kylmän kaasupulssin vaikutuksesta.",
+            "rule": "Rule: use a hand pump when possible; use CO₂ with a regulator and a slow release."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · RUUNIUNUT HIILEVANNE",
+            "title": "Tiukan renkaan pakottaminen metallivivulla → vaurioitunut koukuton seinä",
+            "body": "Suorassa koukuttomassa huulessa ei ole koukussa käyrää pistekuorman levittämiseksi. Metallivipu voi murskata tai irrottaa hiilireunan.",
+            "rule": "Rule: never use a metal lever; push both beads into the center well to release circumference."
+          },
+          "beadPinch": {
+            "number": "TRAP 06 · HOISTA JA NIPISTE",
+            "title": "Helmen istukan puristaminen → rengas ei voi lukkiutua turvaporttiin",
+            "body": "Loukkuun jäänyt putki estää rengasta asettumasta tasaisesti paikalleen. Se voi heilua paineen alaisena ja kehittää hitaan vuodon.",
+            "rule": "Sääntö: Pysähdy noin 1,0 baariin ja tarkasta sitten vanteen linja kokonaan ympäri ennen lopullista täyttöä."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Vannejärjestelmä",
+    "rimSystems": {
+      "hookless": "Koukuton TSS",
+      "hooked": "Hooked TC"
+    },
+    "rimInnerWidthLabel": "Vanteen sisäleveys",
+    "rimWidthPickerDescription": "Valitse todellinen vanteen sisäleveys esikatsellaksesi sen poikkileikkausta ja sopivuutta valittuun renkaaseen.",
+    "tireWidthPresetsLabel": "Renkaan leveys",
+    "verdicts": {
+      "recommended": {
+        "badge": "Suositellun ikkunan sisällä",
+        "title": "Tämä pariliitos on suositellun ikkunan sisällä"
+      },
+      "reference": {
+        "badge": "Normaali viitealue",
+        "title": "Tämä pariliitos on normaalin viitealueen sisällä"
+      },
+      "critical": {
+        "badge": "Viitealueen ulkopuolella",
+        "title": "Tämä pariliitos on normaalin viitealueen ulkopuolella"
+      }
+    },
+    "reasons": {
+      "below_minimum": "ISO-leveystaulukko alkaa {allowedMin} mm:n renkaan leveydestä {allowedMin} mm:n vanteelle. Valittu {allowedMin} mm on tämän rajan alapuolella.",
+      "above_maximum": "ISO-leveystaulukko päättyy {allowedMax} mm:n renkaan leveyteen {allowedMax} mm:n vanteelle. Valittu {allowedMax} mm ylittää tämän rajan.",
+      "recommended_window": "Tämä pariliitos on {recommendedMin}–{recommendedMin} mm:n suositusikkunan ja ISO-normaalialueen {recommendedMin}–{recommendedMin} mm sisällä.",
+      "reference_window": "Tämä pariliitos on ISO-normaalin alueen sisällä {allowedMin}–{allowedMin} mm; suositusikkuna on {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Tämä pariliitos on ISO-normaalin alueen {allowedMin}–{allowedMin} mm sisällä. Suositeltua rengasleveyttä ei ole saatavilla tähän käyttöön.",
+      "transitional_rim": "Tämä pariliitos on ISO-normaalin alueen {allowedMin}–{allowedMin} mm sisällä. Nykyiset suositussäännöt käsittelevät 19 mm:n TSS:ää siirtymäkokona, eivätkä ne tarjoa parasta pariliitosta."
+    },
+    "metrics": {
+      "allowedRange": "Normaali sovitusalue (ISO)",
+      "recommendedRange": "Suositeltu ikkuna",
+      "tireWidth": "Renkaan leveys (syöttö)",
+      "rimOuterWidthEstimate": "Vanteen arvioitu ulkoleveys (noin {wallThickness} mm per sivu)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105 % aero target vanteen ulkoleveys (renkaan leveys ÷ 1,05)",
+      "aeroTargetTireWidth": "105 % aero target renkaan leveys (vanteen ulkoleveys × 1,05)"
+    },
+    "resultNote": "Vanteen ulkoleveys on arvioitu lisäämällä sisäleveyteen noin 3 mm sivua kohden; todelliset profiilit ja leveimmät kohdat vaihtelevat, joten käytä vanteen valmistajan ilmoittamaa leveyttä. Tämä tulos tulee teknisestä vertailumallista. Tarkista mallin rajat, painerajat ja asennusvaatimukset tarkasta vanteen, renkaan, pyöräsarjan ja rungon dokumentaatiosta.",
+    "emptyTitle": "Valitse pariliitos esikatsellaksesi",
+    "emptyDescription": "Valitse vannejärjestelmä, sisäleveys ja renkaan leveys nähdäksesi valitun parin istuvuuden.",
+    "loadingTitle": "Tämän yhdistelmän laskeminen",
+    "loadingDescription": "Tulos ja osakaavio päivittyvät, kun suunnittelulaskenta on valmis.",
+    "diagramTitle": "Vanteen ja renkaan poikkileikkauskaavio",
+    "diagramAlt": "Vanteen ja renkaan poikkileikkauskaavio nykyisen sisäleveyden ja renkaan leveyden perusteella",
+    "diagramNote": "Piirustus selittää sisäleveyden ja renkaan rungon suhteen. Se ei ole mitattu poikkileikkaus tai valmistajan piirustuksen korvike.",
+    "diagram": {
+      "badges": {
+        "aero": "105 % lentokohde · projektimalli",
+        "critical": "Syötetty pariliitos viitealueen ulkopuolelle",
+        "recommended": "Pariliitos on muodostettu suositellussa ikkunassa",
+        "reference": "Syötetty pariliitos viitealueen sisällä"
+      },
+      "stress": {
+        "outward": "Irrotusvoima"
+      },
+      "lip": {
+        "tssTitle": "TSS suora sivuseinä (ei helmikoukkua)",
+        "tssDescription": "Pysyminen riippuu helmen istukan mitoista ja vanteen sovituksesta.",
+        "tcTitle": "TC mekaaninen helmikoukku",
+        "tcDescription": "Koukku tukee vannetta · vahvista malli ja painerajat"
+      },
+      "beadCore": {
+        "title": "Helmen ydin",
+        "description": "Säilyttää helmien mitat ja tukee helmien istukan sovitusta"
+      },
+      "tireLabels": {
+        "critical": "Rengas: {tireWidth} mm (normaalin asennusalueen ulkopuolella)",
+        "recommended": "Rengas: {tireWidth} mm (tämän käytön suositellun ikkunan sisällä)",
+        "reference": "Rengas: {tireWidth} mm (normaali vertailualue)"
+      },
+      "footer": {
+        "critical": "Valittu ZZQXPHIFTSSYGQXZ mm:n rengas on {tireWidth} mm:n vanteen ISO-normaalin alueen ({tireWidth}–ZZQXPHIFTSSYGQXZ mm) ulkopuolella.",
+        "recommended": "Syötetty pariliitos: {rimWidth} mm vanteen sisäleveys ja {rimWidth} mm rengas ovat suositellun ikkunan sisällä ({rimWidth}–{rimWidth} mm).",
+        "reference": "[VAROITUS] Yhteensopivuushuomautus: {tireWidth} mm on {tireWidth} mm:n viitealueen sisällä ({tireWidth}–{tireWidth} mm), ensisijaisen ikkunan ulkopuolella.",
+        "reverseRecommended": "Tämän renkaan parhaiten sopivat sisäleveydet: {options}. Kaaviossa näkyy vaihtoehto {options} mm.",
+        "reverseReference": "Suositeltua ikkunaa ei löytynyt. Referenssisisäleveydet: {options}. Kaaviossa näkyy vaihtoehto {options} mm.",
+        "empty": "Anna kelvollinen leveys nähdäksesi tilan."
+      }
+    },
+    "examples": {
+      "title": "Esimerkkejä kiinteästä yhdistelmästä",
+      "description": "Nämä kiinteät yhdistelmät selittävät tilamerkinnät; yllä oleva tulos päivittyy nykyisellä valinnallasi.",
+      "critical": {
+        "title": "Koukkuton · 25 mm sisäleveys × 28 mm rengas",
+        "description": "ISO-taulukko yhdistää 25 mm:n vanteen 29–71 mm:n renkaisiin; 28 mm on tämän rajan alapuolella."
+      },
+      "reference": {
+        "title": "Koukkuton · 21 mm sisäleveys × 31 mm rengas",
+        "description": "ISO-pöytä yhdistää 21 mm:n vanteen 25–65 mm:n renkaisiin. 31 mm rengas on normaalilla alueella, nykyisen 28–30 mm suositusikkunan ulkopuolella."
+      },
+      "recommended": {
+        "title": "Koukkuton · 25 mm sisäleveys × 32 mm rengas",
+        "description": "32 mm rengas on sekä ISO-normaalialueen 29–71 mm että nykyisen suositusikkunan 30–32 mm sisällä."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Erillinen TSS TC:n ensimmäisestä",
+        "body": "Molemmat tulot käyttävät samaa nimellisleveystaulukkoa. TSS- ja TC-helmipesä- ja rengastyyppivaatimukset on silti tarkistettava erikseen; leveyspari ei anna tarkkaa tuotteen asennuslupaa."
+      },
+      "nominalWidth": {
+        "title": "Valittua leveyttä käytetään suoraan",
+        "body": "Valittua millimetriarvoa käytetään suoraan renkaan leveyteen. sitä ei levennetä uudelleen vanteen sisäleveydelle. Vahvista todelliset mitat ja tuotteen tekniset tiedot asennusta varten."
+      },
+      "aeroProjection": {
+        "title": "105 % selittää vain lentokohteen",
+        "body": "Tässä suhteessa renkaan leveys on noin 105 % vanteen ulkoleveydestä; johdettu vanteen ulkoleveys on aero-muodon näyttöviite, ei mallikohtainen tulos, paineraja tai vanteen pysymisen turvallisuusraja."
+      }
+    },
+    "checklist": {
+      "title": "Tee nämä tarkistukset ennen asennusta.",
+      "items": {
+        "exactSpecifications": "Tarkista vanteen malli, rengasmalli, ETRTO, BSD ja valmistajan yhteensopivuustiedot.",
+        "pressureLimits": "Käytä vanteen, renkaan, pyöräsarjan ja polkupyörän tiukimpia rajoituksia. tämä malli ei tuota painerajaa.",
+        "installationCheck": "Tarkista täyttämisen jälkeen vanteen linjan tasainen istuvuus, huojunta ja vahvista rungon ja haarukan välys."
+      }
+    }
+  },
+  "seo": {
+    "title": "Renkaan ja vanteen leveyslaskin: ETRTO 2024 -yhteensopivuustaulukko",
+    "description": "Löydä paras renkaan tai vanteen sisäleveys, tarkista ISO 5775 -alueet ja simuloi koukutonta istuvuutta. Vertaa DT Swissin ja Schwalben ETRTO 2024 -kaaviota.",
+    "articleSection": "Renkaan ja vanteen koon viite",
+    "articleBody": "Normaalit alueet etsitään ISO 5775-1:2023 lähteen leveysmatriisista, kun taas projektialgoritmi valitsee yhden parhaan koon erikseen. Käyttäjät voivat simuloida valitsemansa pariliitoksen. Toukokuussa 2024 julkaistussa DT Sveitsin TSS- ja TC-taulukoissa sekä Schwalben ETRTO 2024 mahdollisten yhdistelmien taulukossa on erilliset viitevälilehdet vertailua ja lähteiden määrittämistä varten ilman laskentaroolia tai tarkkaa tuotesertifikaattia.",
+    "datasetName": "Rengas- ja vannetekniikan vertailumalli DT Swiss -vertailumatriisilla",
+    "datasetDescription": "Normaalit leveydet etsitään ISO 5775-1:2023 -lähdematriisista. Projektialgoritmi valitsee parhaan koon erikseen. DT Swiss -taulukot ovat staattisia julkaistuja viitetietoja, joita käytetään vertailuun ja lähteiden määrittämiseen.",
+    "measurementTechnique": "Normaalit alueet käyttävät suoraan nimellisleveyden ja vanteen leveyden matriisia ilman interpolointia. Parhaat koot käyttävät erillisiä projektisääntöjä. DT Swiss -rivit näytetään julkaistuna ilman sovituslaskentaa tai interpolointia kyseisessä viiteosassa.",
+    "tireWidthVariable": "Renkaan leveys",
+    "rimWidthVariable": "Vanteen sisäleveys",
+    "sourceProperty": "Lähde",
+    "sourceDateProperty": "Lähteen tarkistuspäivämäärä"
+  },
+  "methodology": {
+    "title": "DT Sveitsin vertailuhuomautus",
+    "unavailable": "Taustavertailumatriisi ei ole tilapäisesti käytettävissä. Sivu pitää menetelmän ja turvallisuusrajat näkyvillä eikä korvaa esimerkkilaskenta-arvoja.",
+    "source": "Lähde: {source}; tarkastettu {source}.",
+    "provenance": "Julkaisuperuste: {provenance}",
+    "body": "DT Swiss -taulukko näyttää laajoja yhdistelmiä julkaistusta materiaalista. Mahdolliset rivit ja interpoloidut arvot ovat vain vertailuviitteitä; ne eivät määritä yllä olevaa suunnittelumallia, eivätkä ne ole tietyn vanteen, renkaan tai pyöräkerran sertifiointi. Noudata tarkkoja mallirajoja asennuksen aikana.",
+    "version": "Malliversio: {modelVersion}. Alla olevat rajoitukset ovat peräisin samasta taustasopimuksesta.",
+    "limitations": {
+      "modelSpecificCertification": "Tämä on DT Sveitsin vertailukaavion tulos, ei tietyn renkaan, vannemallin tai pyöräkerran sertifiointi.",
+      "possibleReferenceStatus": "Mahdollisiksi merkityt rivit ovat vain referenssiankkureita; niitä ei koskaan merkitä uudelleen suosituksen mukaisesti.",
+      "interpolationProjection": "Interpoloidut leveydet ovat matemaattisia projektioita kaavion rivien välillä, ja ne on tarkistettava tarkan valmistajan ohjeiden mukaan.",
+      "displayOnlyMetrics": "Syöttörenkaan leveys ja 105 %:sta johdettu tavoitevanteen ulkoleveysarvo ovat näyttöviitteitä, eivät mitattuja mittoja tai turvallisuusrajoja."
+    }
+  },
+  "standards": {
+    "title": "Valmistajan standardit",
+    "description": "Seuraavissa taulukoissa on vertailuviitteenä DT Swiss -renkaiden ja -vanteen sisäleveysyhdistelmät koukkuttomille (TSS) ja koukullisille (TC) järjestelmille. Niiden valikoimat ovat suuntaa antavia eivätkä korvaa tietyn vanteen ja rengasmallin asennustietoja. noudata soveltuvia valmistajien rajoituksia asennuksessa.",
+    "recommended": "Suositeltu yhdistelmä",
+    "possible": "Mahdollinen yhdistelmä (viite)",
+    "legendDescription": "Suositellut yhdistelmät ovat DT Swissin suositeltuja pareja. Mahdolliset yhdistelmät pysyvät kaavioviittauksina; niitä ei saa merkitä uudelleen suosituksiksi tai käsitellä mallikohtaisena sertifikaattina.",
+    "hooklessTitle": "Koukuton / Tubeless Straight Side (TSS)",
+    "hookedTitle": "Koukku/putkiton virkkaus (TC)",
+    "captionHookless": "DT Sveitsin koukuttoman TSS:n suositeltu ja mahdolliset renkaan leveyden ja vanteen sisäleveyden yhdistelmät",
+    "captionHooked": "DT Sveitsin koukku TC:n suositus ja mahdolliset renkaan leveys ja vanteen sisäleveysyhdistelmät",
+    "headers": {
+      "tireWidthMm": "Renkaan leveys (mm)",
+      "tireWidthInch": "Renkaan leveys (tuumaa)",
+      "recommendedRim": "Suositeltu vanteen sisäleveys (mm)",
+      "possibleRim": "Mahdollinen vertailuvanteen sisäleveys (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Lähdekaaviokuvat",
+    "hooklessAlt": "DT Sveitsin koukkuton TSS-vanteen sisäleveyssuositustaulukko",
+    "hookedAlt": "DT Sveitsiläinen koukku TC vanteen sisäleveyssuositustaulukko",
+    "hooklessCaption": "KOUKUTTA (TSS)",
+    "hookedCaption": "KOUKKUUS (TC)"
+  },
+  "helper": {
+    "noneShown": "Ei mitään"
+  }
+}

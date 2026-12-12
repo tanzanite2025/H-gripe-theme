@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Aviso importante de segurança",
+    "body": "A instalação, uso ou manutenção inadequada pode causar sérios danos às rodas e representar um perigo para o condutor. Para garantir uma experiência de pilotagem confiável, leia e siga as instruções abaixo.",
+    "experienceNote": "Mesmo que você tenha anos de experiência em ciclismo ou montagem de rodados, estas instruções ainda se aplicam a esses produtos de fibra de carbono."
+  },
+  "installation": {
+    "title": "Instalação e inspeção",
+    "professional": {
+      "title": "Instalação profissional",
+      "body": "Mande instalar o rodado por um mecânico qualificado. A incompatibilidade com freios ou transmissão pode danificar as rodas ou o quadro."
+    },
+    "tire": {
+      "title": "Instalação de pneus",
+      "body": "Use apenas as alavancas de pneus de plástico fornecidas. Alavancas de metal danificarão permanentemente o aro. Para configurações tubeless, confirme também o sistema de aro e a aprovação do pneu, o limite de pressão, a largura da fita, o comprimento da válvula e o selante antes da instalação; confirme no orçamento se fitas e válvulas são fornecidas com o pedido.",
+      "button": "Guia de instalação e pneus sem câmara abertos"
+    },
+    "torque": {
+      "title": "Especificações de torque",
+      "body": "Siga o torque recomendado pelo fabricante para todos os parafusos e eixos."
+    },
+    "brakePads": {
+      "title": "Pastilhas de freio",
+      "body": "Use apenas pastilhas de freio específicas para aros de carbono para evitar danos ao aro."
+    }
+  },
+  "riding": {
+    "title": "Uso e condução",
+    "weight": {
+      "title": "Limites de peso",
+      "body": "Siga rigorosamente os limites máximos de peso/carga do piloto. A sobrecarga causa rachaduras no aro e risco de ferimentos."
+    },
+    "road": {
+      "title": "Condições da estrada",
+      "body": "Evite buracos graves e cascalho. Os danos por impacto podem não ser imediatamente visíveis.",
+      "note": "Após o impacto: limpe o aro, retire o pneu e inspecione cuidadosamente."
+    },
+    "braking": {
+      "title": "Técnica de frenagem",
+      "body": "Evite frear continuamente em descidas longas. Freie de forma intermitente para evitar o superaquecimento dos aros de carbono."
+    }
+  },
+  "maintenance": {
+    "title": "Manutenção regular",
+    "inspection": {
+      "title": "Inspeção pré-viagem",
+      "items": [
+        "Verifique os aros quanto a rachaduras, protuberâncias ou delaminação.",
+        "Inspecione as pastilhas de freio e remova lascas de metal ou pedras."
+      ]
+    },
+    "tension": {
+      "title": "Tensão dos raios",
+      "body": "Verifique regularmente se a tensão dos raios está distribuída uniformemente.",
+      "button": "Abra as configurações de tensão do raio"
+    },
+    "cleaning": {
+      "title": "Limpeza",
+      "body": "Use apenas detergente neutro e pano macio. Não use ácidos fortes, álcalis ou água em alta pressão."
+    }
+  },
+  "emergency": {
+    "title": "Proibido e Emergencial",
+    "prohibited": {
+      "title": "Estritamente proibido",
+      "items": [
+        "Nenhuma modificação de peças não originais.",
+        "Não é permitido lixar ou esmerilhar com ferramentas metálicas.",
+        "Nenhum armazenamento em temperaturas extremas, como fornos ou ambientes congelados."
+      ]
+    },
+    "protocol": {
+      "title": "Protocolo de emergência",
+      "bodyBefore": "Se surgirem fissuras ou ruídos anormais:",
+      "stop": "Pare de pedalar imediatamente.",
+      "bodyAfter": "Após qualquer queda, inspecione cuidadosamente as rodas, mesmo que não haja danos visíveis.",
+      "button": "Abra a Política de Garantia Avançada"
+    }
+  }
+}

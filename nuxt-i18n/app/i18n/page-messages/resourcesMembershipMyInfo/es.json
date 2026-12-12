@@ -1,0 +1,26 @@
+{
+  "title": "Mi información de membresía",
+  "intro": "Vea su perfil, nivel de membresía, saldo de puntos, cupones y herramientas de garantía.",
+  "seoTitle": "Mi información de membresía - Puntos y beneficios",
+  "seoDescription": "Vea su perfil de miembro, nivel de fidelidad, saldo de puntos, cupones y herramientas de garantía.",
+  "feedbackTitle": "Comparta sus comentarios sobre la información de su membresía",
+  "feedbackSubtitle": "Díganos si los detalles de la cuenta, los beneficios, los cupones o las herramientas de garantía son claros.",
+  "benefits": {
+    "title": "Mis beneficios",
+    "level": "Nivel",
+    "levelDesc": "Su nivel de membresía refleja la actividad acumulada y desbloquea las reglas de beneficios conectadas a ese nivel.",
+    "discountRate": "Tasa de descuento",
+    "discountRateDesc": "El descuento de precio a nivel de miembro configurado en el backend.",
+    "coupons": "Cupones"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Ordinario",
+      "bronze": "Bronce",
+      "silver": "Plata",
+      "gold": "Oro",
+      "platinum": "Platino",
+      "diamond": "Diamante"
+    }
+  }
+}

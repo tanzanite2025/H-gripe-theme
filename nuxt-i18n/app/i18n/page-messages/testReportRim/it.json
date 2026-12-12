@@ -1,0 +1,167 @@
+{
+  "title": "Prova del cerchione",
+  "intro": "Questa sezione riassume il modo in cui i nostri cerchi in carbonio vengono convalidati nel nostro laboratorio interno, inclusi resistenza, impatto, pressione di gonfiaggio, carico radiale, tensione dei fori dei raggi, ispezione dei pezzi taglienti e controlli di planarità ai raggi X.",
+  "navigation": {
+    "previousTests": "Scorri fino ai test precedenti",
+    "nextTests": "Scorri fino ai test successivi"
+  },
+  "labels": {
+    "purpose": "Scopo:",
+    "testMethod": "Metodo di prova:",
+    "criteriaForEvaluation": "Criteri di valutazione:",
+    "evaluationCriteria": "Criteri di valutazione:"
+  },
+  "media": {
+    "videoTitle": "{test} video",
+    "videoPending": "Video da aggiungere",
+    "photoTitle": "{test} foto",
+    "photoPending": "Foto {number} da aggiungere",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Passa dal video {test} alle foto"
+  },
+  "tests": {
+    "strength": {
+      "title": "Prova di resistenza",
+      "media": {
+        "videoCaption": "Fissaggio del cerchione, carico statico e sequenza di carico ciclico.",
+        "photoCaption": "Caricamento dell'attrezzatura, posizioni di prova e cerchione dopo il test."
+      },
+      "purpose": "Verificare la capacità del cerchio di resistere a carichi statici e dinamici, assicurandosi che non si verifichino cedimenti strutturali durante la guida.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fissare il cerchio o la sala montata completa nell'attrezzatura di prova.",
+        "Applicare un carico statico verticale al cerchio, in genere nell'intervallo 600-1000 N (circa 60-100 kgf) e mantenerlo per una durata specificata (ad esempio, 1 minute).",
+        "Effettuare un carico ciclico dinamico, ad esempio applicando forze alternate di 300-400 N su 100,000 cycles per simulare condizioni di guida a lungo termine."
+      ],
+      "criteria": [
+        "Il cerchio non deve presentare crepe, fratture o cedimenti strutturali permanenti.",
+        "La deformazione ammissibile deve rimanere entro i limiti specificati (ad esempio, deviazione radiale ≤ 1.0 mm, deviazione laterale ≤ 1.5 mm).",
+        "Dopo il test, il cerchio deve mantenere la piena integrità funzionale."
+      ]
+    },
+    "impact": {
+      "title": "Prova d'urto",
+      "media": {
+        "videoCaption": "Configurazione del test, sequenza di caduta e cerchio sotto impatto.",
+        "photoCaption": "Posizione dell'impatto e condizioni del cerchio dopo il test."
+      },
+      "purpose": "Simula gli impatti esterni (ad esempio, colpi di roccia o atterraggi) per valutare la resistenza del cerchio e l'integrità strutturale.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fissare il cerchio o la sala montata completa nell'attrezzatura di prova.",
+        "Lascia cadere un corpo d'impatto standardizzato (ad esempio, una massa di acciaio 22.5 kg) da un'altezza di 300 mm sul cerchio.",
+        "Posiziona il punto di impatto tra i fori dei raggi o in una sezione debole rappresentativa del cerchio per replicare gli impatti della guida nel mondo reale."
+      ],
+      "criteria": [
+        "Il cerchio non deve presentare crepe, fratture o gravi deformazioni.",
+        "Ammaccature o graffi locali devono rimanere entro i limiti specificati (ad esempio, profondità dell'ammaccatura ≤ 2.0 mm).",
+        "Dopo l'impatto, il cerchio deve mantenere la piena funzionalità, garantendo il montaggio e la guida del pneumatico in sicurezza."
+      ]
+    },
+    "inflation": {
+      "title": "Prova della pressione di gonfiaggio",
+      "media": {
+        "videoCaption": "Montaggio pneumatici, gonfiaggio graduale, letture della pressione e osservazioni sul mantenimento della pressione.",
+        "photoCaption": "Sede del tallone, pareti laterali del cerchio, letture della pressione e condizioni dopo il test."
+      },
+      "purpose": "Valutare le condizioni del cerchio, la ritenzione del tallone dello pneumatico e la stabilità della pressione durante il gonfiaggio e il mantenimento della pressione con uno pneumatico compatibile.",
+      "method": [
+        "Verificare le dimensioni di cerchioni e pneumatici, il design del tallone e i limiti di pressione applicabili. Registrare il modello campione, le dimensioni del pneumatico e il tipo di assieme.",
+        "Montare uno pneumatico, un nastro per cerchioni e una valvola compatibili secondo il protocollo di laboratorio. Registrare la configurazione di tenuta per gli assemblaggi tubeless.",
+        "Aumentare la pressione gradualmente in un dispositivo di prova di laboratorio protetto. Registrare la pressione, le condizioni del cerchio e la sede del tallone in ogni fase.",
+        "Mantenere la pressione come specificato dal protocollo di test confermato e registrare le variazioni di pressione. Depressurizzare e ispezionare le pareti laterali, le sedi dei talloni e l'area della valvola."
+      ],
+      "criteria": [
+        "Alla pressione e al tempo di tenuta specificati, le pareti laterali e le sedi dei talloni non dovrebbero mostrare crepe, delaminazioni o deformazioni permanenti oltre i limiti del protocollo.",
+        "I talloni del pneumatico devono rimanere correttamente posizionati senza sollevamenti, scivolamenti o separazioni anomali dalle sedi dei talloni.",
+        "Valutare le variazioni di pressione in relazione alla temperatura, alle caratteristiche del pneumatico e al sistema di tenuta. Esaminare la perdita di pressione anomala prima di ripetere il test.",
+        "La pressione target, il tempo di mantenimento e i limiti numerici di accettazione sono definiti dal protocollo confermato e dai record di test per il modello di cerchio."
+      ]
+    },
+    "radial": {
+      "title": "Prova di carico radiale",
+      "media": {
+        "videoCaption": "Carichi radiali, cicli di carico ripetuti e controlli di deformazione.",
+        "photoCaption": "Impostazione del carico radiale, applicazione della forza e controlli della deformazione del cerchio."
+      },
+      "purpose": "Testa la deformazione del cerchio e la capacità di carico sotto forze verticali per garantire sicurezza e durata.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fissare il cerchio o la sala montata completa nell'attrezzatura di prova.",
+        "Applicare un carico statico verticale, tipicamente 1000-1200 N (approssimativamente 100-120 kgf), e mantenerlo per una durata specificata (ad esempio, 1 minute).",
+        "Condurre un carico ciclico dinamico, ad esempio applicando forze alternate di 600-800 N su 100,000 cycles per simulare sollecitazioni verticali a lungo termine durante la guida."
+      ],
+      "criteria": [
+        "Il cerchio non deve presentare crepe, fratture o cedimenti strutturali permanenti.",
+        "La deformazione radiale deve rimanere entro i limiti specificati (ad esempio, deviazione radiale ≤ 1.0 mm).",
+        "Dopo il test, il cerchio deve mantenere la piena funzionalità, garantendo un montaggio sicuro del pneumatico e prestazioni di guida."
+      ]
+    },
+    "holeTension": {
+      "title": "Prova di tensione del foro",
+      "media": {
+        "videoCaption": "Posizione di carico dei fori dei raggi e sequenza della prova di trazione.",
+        "photoCaption": "Fissaggio dei fori dei raggi e condizioni dell'area caricata."
+      },
+      "purpose": "Valuta la capacità del cerchio di resistere alla tensione dei fori dei raggi sotto carichi statici e dinamici, garantendo durata e sicurezza delle interfacce dei raggi.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fissare il cerchio nell'attrezzatura di prova e applicare bulloni standardizzati o dispositivi di trazione nelle posizioni dei fori dei raggi.",
+        "Applicare un carico di trazione statico a ciascun foro del raggio, in genere 1000-1200 N (approssimativamente 100-120 kgf), e mantenerlo per una durata specificata (ad esempio, 1 minute).",
+        "Effettuare un carico di trazione ciclico dinamico, ad esempio applicando forze alternate di 600-800 N su 100,000 cycles per simulare variazioni a lungo termine nella tensione dei raggi durante la guida."
+      ],
+      "criteria": [
+        "Non devono verificarsi crepe, fratture o cedimenti strutturali permanenti attorno ai fori dei raggi.",
+        "La deformazione locale deve rimanere entro i limiti specificati (ad esempio, variazione del diametro del foro ≤ 0.2 mm).",
+        "Dopo il test, il cerchio deve mantenere la piena funzionalità, garantendo un'installazione e un utilizzo dei raggi sicuri."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Prova dei pezzi tagliati del bordo",
+      "media": {
+        "videoCaption": "Campionamento, ispezione e misurazione di sezioni del cerchione.",
+        "photoCaption": "Sezioni trasversali del bordo, disposizione interna e dettagli sullo spessore delle pareti."
+      },
+      "purpose": "Analizzare le sezioni trasversali del cerchio tagliandone una porzione per valutare sia le caratteristiche interne che quelle esterne, garantendo il rispetto degli standard dimensionali e qualitativi.",
+      "method": [
+        "Tagliare sezioni rappresentative del cerchio nei punti critici (ad esempio, zona dei fori dei raggi, sezione del giunto, superficie frenante).",
+        "Esaminare le sezioni trasversali sotto ingrandimento o con strumenti di misurazione di precisione.",
+        "Identificare eventuali bave, spigoli vivi, irregolarità o deviazioni nello spessore della parete, nella distribuzione del materiale o nelle specifiche dimensionali.",
+        "Confrontare le misurazioni con le tolleranze di progettazione (ad esempio, spessore della parete ±0.1 mm, diametro del foro ±0.05 mm)."
+      ],
+      "criteria": [
+        "Assenza di bave o spigoli vivi che possano compromettere la sicurezza dei raggi o del pneumatico.",
+        "Le deviazioni dimensionali devono rimanere entro le tolleranze specificate.",
+        "Le superfici interne ed esterne devono essere lisce e consistenti, senza vuoti, crepe o inclusioni.",
+        "Le sezioni del cerchio devono dimostrare uniformità e conformità agli standard di qualità prima dell'approvazione per la produzione in serie."
+      ]
+    },
+    "xray": {
+      "title": "Ispezione della planarità ai raggi X",
+      "media": {
+        "videoCaption": "Posizionamento a raggi X, imaging e ispezione della struttura interna.",
+        "photoCaption": "Immagini radiografiche per il controllo della struttura interna e della planarità."
+      },
+      "purpose": "Valutare la planarità interna e l'uniformità strutturale del cerchio utilizzando l'imaging a raggi X ad alta risoluzione. Questo test non distruttivo garantisce che i difetti nascosti non compromettano le prestazioni o la sicurezza.",
+      "method": [
+        "Posizionare il cerchio in un sistema di ispezione a raggi X ad alta risoluzione.",
+        "Acquisisci immagini in sezione trasversale e del profilo completo del cerchio per valutare la geometria interna.",
+        "Analizza le immagini per individuare incongruenze quali deformazioni, vuoti, inclusioni o distribuzione non uniforme del materiale.",
+        "Confrontare i risultati con le specifiche di progettazione (ad esempio, tolleranza di planarità ≤ 0.2 mm, spessore della parete uniforme entro ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Non sono presenti vuoti interni, crepe o inclusioni che possano indebolire la struttura del cerchio.",
+        "Le deviazioni di planarità devono rimanere entro le tolleranze specificate.",
+        "La distribuzione del materiale deve essere uniforme, garantendo resistenza e durata costanti.",
+        "Il cerchio deve superare l'ispezione senza richiedere campionamenti distruttivi, confermando la qualità della produzione."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Dichiarazione di non responsabilità",
+    "body": {
+      "0": "Selezioniamo solo un campione per ogni rapporto di prova e i risultati probabilmente varieranno al variare del diametro del cerchio. Si prega di notare che le differenze tra i modelli nei risultati dei test sono progettate appositamente dai nostri ingegneri per gli usi previsti.",
+      "1": "Tutti i risultati dei test di questa sezione si basano sui criteri del nostro laboratorio e vengono implementati presso le nostre strutture di test consolidate. Il nostro team è responsabile solo dei risultati dei test stessi che non possono essere confrontati con altri marchi o simili."
+    }
+  }
+}

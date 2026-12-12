@@ -21,11 +21,11 @@
       </template>
     </AdminPageHeader>
 
-    <div class="grid gap-3 md:grid-cols-5">
-      <Card v-for="item in statCards" :key="item.label">
-        <CardHeader class="space-y-1 pb-3">
-          <CardDescription>{{ item.label }}</CardDescription>
-          <CardTitle class="text-2xl">{{ item.value }}</CardTitle>
+    <div class="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <Card v-for="item in statCards" :key="item.label" size="sm">
+        <CardHeader class="flex flex-row items-center justify-between gap-3 px-3 py-1">
+          <CardDescription class="mt-0 min-w-0 truncate whitespace-nowrap text-xs font-semibold tracking-normal">{{ item.label }}</CardDescription>
+          <CardTitle class="shrink-0 whitespace-nowrap text-xl font-semibold tracking-normal normal-case">{{ item.value }}</CardTitle>
         </CardHeader>
       </Card>
     </div>

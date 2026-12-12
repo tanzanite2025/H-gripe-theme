@@ -4,7 +4,7 @@
       <div
         v-if="modelValue"
         ref="modalRef"
-        :class="props.embedded ? 'wa-drawer-mask' : 'fixed inset-0 z-[13000] flex items-center justify-center p-0 md:p-4 tz-mobile-safe-modal-mask tz-mobile-dialog-mask'"
+        :class="props.embedded ? 'wa-drawer-mask auth-modal-drawer-mask' : 'fixed inset-0 z-[13000] flex items-center justify-center p-0 md:p-4 tz-mobile-safe-modal-mask tz-mobile-dialog-mask'"
         aria-modal="true"
         role="dialog"
         @keydown.esc.prevent="close"
@@ -496,6 +496,10 @@ const handleCompletionCta = async () => {
 
 <style scoped>
 /* Standard styles for non-embedded mode */
+.auth-modal-drawer-mask.wa-drawer-mask {
+  z-index: 10060;
+}
+
 .auth-modal-shell {
   height: min(90vh, var(--tz-mobile-safe-viewport-height, 90vh));
   max-height: min(80vh, var(--tz-mobile-safe-viewport-height, 80vh));

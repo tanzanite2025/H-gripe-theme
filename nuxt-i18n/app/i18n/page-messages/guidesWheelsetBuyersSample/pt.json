@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Área de serviço: apenas na China continental (excluindo Hong Kong, Macau e Taiwan)",
+    "body": "A construção profissional de rodas está atualmente disponível apenas para endereços na China continental. Os componentes devem ser enviados de um endereço da China continental para o endereço confirmado da oficina, e as rodas acabadas só podem ser devolvidas para um endereço da China continental. No exterior, Hong Kong, Macau, Taiwan e outras remessas transfronteiriças não são suportadas. Confirme o endereço, peças aceitas e valor do frete no chat antes de enviar qualquer coisa."
+  },
+  "professional": {
+    "title": "Serviço profissional de construção de rodas",
+    "body": "Fornecemos construção profissional de rodas para clientes que precisam de cubos, aros e raios compatíveis construídos na oficina. Nossos técnicos verificam as peças recebidas e, em seguida, concluem a construção, a verificação e a inspeção básica.",
+    "feeTitle": "Taxa de montagem",
+    "feeBody": "USD 30 por conjunto para construção de roda padrão; frete de devolução, peças de reposição, trabalho especial e retrabalho fora do padrão não estão incluídos. A cotação confirmada é definitiva.",
+    "bestForTitle": "Melhor para clientes",
+    "bestForBody": "que podem fornecer especificações completas e uma lista de embalagem enquanto enviam cubos, aros, raios e peças relacionadas compatíveis para uma construção profissional.",
+    "button": "Obter orçamento de construção de roda via chat"
+  },
+  "process": {
+    "title": "Processo de serviço",
+    "shipping": {
+      "title": "Envio",
+      "body": "Confirme a área de serviço, endereços, compatibilidade e custo de envio e, em seguida, envie as peças para o endereço confirmado com uma lista de embalagem."
+    },
+    "confirmation": {
+      "title": "Confirmação",
+      "body": "Verificamos o modelo, quantidade, condição e danos. Se algo estiver faltando ou for incompatível, entraremos em contato antes de iniciar a construção."
+    },
+    "assembly": {
+      "title": "Montagem e teste",
+      "body": "Construímos e ajustamos as rodas de acordo com o comprimento dos raios e padrão de laço confirmados e, em seguida, realizamos a tensão dos raios e verificações básicas de segurança. Os pedidos especiais devem ser confirmados com antecedência."
+    },
+    "delivery": {
+      "title": "Entrega",
+      "body": "As rodas acabadas são devolvidas apenas para o endereço confirmado na China continental ou preparadas para uma coleta combinada. Frete de devolução e seguro seguem a cotação confirmada."
+    }
+  },
+  "scope": {
+    "title": "Escopo e notas",
+    "acceptedTitle": "Itens aceitos",
+    "acceptedBody": "Aros, cubos, raios, niples e peças pequenas relacionadas compatíveis. Confirme a contagem de furos, o padrão do eixo, a montagem do freio, o padrão do freehub e o sistema de aro antes de organizar o envio.",
+    "spareSpokesTitle": "Raios sobressalentes",
+    "spareSpokesBody": "Se for difícil encontrar o raio correspondente durante viagens ou corridas, adicione raios sobressalentes à cotação. Confirme a quantidade por roda dianteira/traseira, lado motriz/não motriz e comprimento; o modelo exato, o estoque e o preço seguem a cotação atual.",
+    "importantTitle": "Importante",
+    "items": [
+      "Os componentes devem ser novos ou estar em boas condições. Peças com rachaduras, deformações, danos por impacto ou desgaste severo podem ser recusadas.",
+      "Antes de enviar, forneça o modelo, contagem de furos, dimensões, interface de cubo livre/freio e uma lista de embalagem detalhada.",
+      "O prazo de entrega típico é de 3 a 7 dias úteis após a chegada de cada peça e a compatibilidade ser confirmada; peças faltantes, retrabalho ou solicitações especiais podem estendê-lo.",
+      "O cliente cobre frete de ida e volta, embalagem, seguro e quaisquer encargos aplicáveis; este serviço está limitado à China continental."
+    ]
+  },
+  "ownBuild": {
+    "title": "Construindo suas próprias rodas?",
+    "body": "Se você preferir montar você mesmo usando essas peças, nós o apoiamos. Acesse nossos guias técnicos e opções de personalização abaixo.",
+    "holeButton": "Opções de padrão de furo de aro aberto"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Par de rodas Mullet (diâmetros mistos)",
+      "body": "Uma configuração prática para bicicletas MTB modernas: dianteira de 29 polegadas + traseira de 27.5 polegadas ou dianteira de 27.5 polegadas + traseira de 26 polegadas. Use-a quando a capacidade de superar obstáculos, a aderência e a agilidade traseira forem mais importantes do que um diâmetro de roda igual.",
+      "frontTitle": "Roda dianteira",
+      "frontBody": "Prioriza a capacidade de capotamento, aderência da direção e estabilidade em alta velocidade.",
+      "rearTitle": "Roda traseira",
+      "rearBody": "Melhora a aceleração, o comportamento da bicicleta e a folga do quadro traseiro.",
+      "button": "QUICKBUY para par de rodas Mullet"
+    },
+    "singleWheel": {
+      "title": "Personalização de roda única",
+      "body": "Use esse caminho quando precisar apenas de uma substituição dianteira ou traseira, quiser reutilizar um cubo compatível ou precisar de uma roda compatível com uma construção existente.",
+      "beforeTitle": "Antes de fazer o pedido",
+      "beforeBody": "Confirme o padrão do eixo, montagem do freio, contagem de raios, corpo do cubo livre, profundidade do aro e folga do pneu para que a roda de substituição funcione com a bicicleta atual.",
+      "button": "Converse sobre uma roda"
+    },
+    "mixedRim": {
+      "title": "Perfis de aro mistos",
+      "body": "Exemplos de cenários de pilotagem onde perfis de aro mistos, com diferentes especificações dianteiras e traseiras, fornecem uma vantagem tática. Essa abordagem equilibra aerodinâmica, manuseio e durabilidade.",
+      "builderButton": "Abra Quick Custom Wheelset Builder",
+      "expertButton": "Consulte um especialista em rodados",
+      "differentModels": {
+        "title": "Modelos diferentes",
+        "body": "Usar modelos de aro completamente diferentes, como dianteiro leve e traseiro resistente, é comum em construções personalizadas para equilibrar necessidades específicas de desempenho."
+      },
+      "differentHeights": {
+        "title": "Diferentes alturas",
+        "body": "Por exemplo, uma frente de 50 mm para manuseio e uma traseira de 60 mm para aerodinâmica e rigidez. Esta é uma configuração mista comum para estabilidade e velocidade do vento cruzado."
+      },
+      "cheatsheet": "Folha de dicas de configuração",
+      "climbing": {
+        "title": "Escalada",
+        "sizes": "Frente: 30-40 mm. Traseira: 40-50mm.",
+        "body": "Frente para manuseio e peso, traseira para rigidez."
+      },
+      "aero": {
+        "title": "Aerodinâmica",
+        "sizes": "Frente: 50-60mm. Traseira: 60-80mm.",
+        "body": "A dianteira equilibra os ventos laterais, a traseira maximiza a velocidade."
+      },
+      "training": {
+        "title": "Treinamento / Durabilidade",
+        "sizes": "Frente: liga média/carbono. Traseira: perfil alto/largo.",
+        "body": "A traseira suporta carga, a dianteira preserva o conforto."
+      },
+      "versatile": {
+        "title": "Misto / Versátil",
+        "sizes": "Frente: 40-50mm. Traseira: 55-65mm.",
+        "body": "Uma escolha equilibrada para corrida e treinamento."
+      }
+    }
+  }
+}

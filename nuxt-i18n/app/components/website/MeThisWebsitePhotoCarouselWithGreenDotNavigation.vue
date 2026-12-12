@@ -14,6 +14,10 @@
       :style="{ '--website-photo-columns': websitePhotosPerPage }"
       aria-live="polite"
       aria-atomic="true"
+      @touchstart.passive="websitePhotoSwipe.handleTouchStart"
+      @touchend.passive="websitePhotoSwipe.handleTouchEnd"
+      @touchcancel="websitePhotoSwipe.handleTouchCancel"
+      @click.capture="websitePhotoSwipe.suppressClickAfterSwipe"
     >
       <figure
         v-for="(photo, photoIndex) in websitePhotos"
@@ -58,6 +62,7 @@ import { computed, ref, useId, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useI18n } from '#imports'
 import StorefrontImage from '~/components/StorefrontImage.vue'
+import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHorizontalSwipeForMobilePaginatedCards'
 import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 
 // Vite discovers these files during development/build and publishes their URLs.
@@ -86,6 +91,9 @@ const websitePhotos = computed(() => Object.entries(websitePhotoAssetUrls)
   })))
 
 const websitePhotoPageCount = computed(() => Math.ceil(websitePhotos.value.length / websitePhotosPerPage.value))
+const websitePhotoSwipe = useHorizontalSwipeForMobilePaginatedCards((direction) => {
+  selectWebsitePhotoPage(activeWebsitePhotoPageIndex.value + (direction === 'next' ? 1 : -1))
+})
 
 function selectWebsitePhotoPage(pageIndex: number): void {
   const pageCount = websitePhotoPageCount.value
@@ -115,6 +123,7 @@ watch(websitePhotoPageCount, (pageCount) => {
   grid-template-columns: repeat(var(--website-photo-columns), minmax(0, 1fr));
   align-items: start;
   gap: 0.5rem;
+  touch-action: pan-y;
 }
 
 .website-photo-carousel__frame {

@@ -1,0 +1,79 @@
+{
+  "title": "Zo lees je de maatmarkeringen op een band",
+  "actions": {
+    "title": "Verder naar een bandengids",
+    "schwalbeSelector": "Schwalbe-bandenkiezer",
+    "chooseTire": "Zo kies je een band",
+    "chooseInnerTube": "Zo kies je een binnenband"
+  },
+  "calculator": {
+    "title": "Omrekentool voor bandenmaatmarkeringen",
+    "description": "Kies een willekeurige markering. De andere twee worden automatisch bijgewerkt. Bij dubbele namen staat ook de ETRTO-waarde.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Inch / imperiaal",
+      "french": "Frans"
+    },
+    "resultLabel": "Huidige overeenkomst",
+    "note": "Alleen gangbare combinaties met alle drie de markeringen worden getoond. Gebruik dit overzicht om de maat te herkennen en controleer vóór montage de velg, de ruimte in het frame en de montageadviezen van de fabrikant."
+  },
+  "images": {
+    "overviewAlt": "Overzicht van ETRTO-, inch- en Franse maatmarkeringen voor fietsbanden"
+  },
+  "standards": {
+    "title": "Begin met de drie gangbare markeringen",
+    "description": "Eén band kan alle drie de markeringen hebben. Ze beschrijven dezelfde maat, maar verschillen in nauwkeurigheid en gebruik: controleer de velg eerst met ETRTO en gebruik daarna de inch- en Franse markeringen om informatie op de verpakking of zijwand te lezen.",
+    "etrto": {
+      "name": "ETRTO- / ISO-markering",
+      "example": "bijv. 37-622",
+      "description": "De notatie is breedte–diameter van de hielzitting (BSD), beide in millimeters. Bij 37-622 is 37 de nominale breedte en 622 de BSD. Controleer bij het kiezen van een velg eerst het tweede getal."
+    },
+    "inch": {
+      "name": "Inchmarkering / imperiaal",
+      "example": "bijv. 28 x 1.40",
+      "description": "Een traditionele notatie voor buitendiameter × breedte, waarbij de waarden meestal bij benadering zijn. Dezelfde inchnaam kan naar verschillende BSD-maten verwijzen. Controleer daarom ETRTO bij een oudere band of verpakking."
+    },
+    "french": {
+      "name": "Franse markering",
+      "example": "bijv. 700 x 35C",
+      "description": "Een notatie voor buitendiameter × breedte, gevolgd door een lettercode, zoals 700 × 35C. C geeft een categorie voor de velgdiameter aan. Dit komt vaak voor bij racefiets- en gravelbanden, maar vervangt ETRTO/BSD niet."
+    }
+  },
+  "availability": {
+    "title": "Overzicht van gangbare markeringen",
+    "description": "De vermeldingen zijn gegroepeerd op gangbare velgmaten. Klap een groep open om de namen voor dezelfde maat te vinden.",
+    "sizeCount": "{count} maatcombinaties",
+    "sizeCountSingular": "{count} maatcombinatie",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Inchmaat",
+      "french": "Frans / overig"
+    },
+    "groups": {
+      "12-inch": "12 inch",
+      "14-inch": "14 inch",
+      "16-inch": "16 inch",
+      "17-inch": "17 inch",
+      "18-inch": "18 inch",
+      "20-inch": "20 inch",
+      "22-inch": "22 inch",
+      "24-inch": "24 inch",
+      "25-inch": "25 inch",
+      "26-inch": "26 inch",
+      "27-inch": "27 inch",
+      "27-5-inch": "27.5 inch / 650B",
+      "28-inch": "28 inch / 700C",
+      "29-inch": "29 inch"
+    }
+  },
+  "mystery": {
+    "title": "Waarom 28 inch en 29 inch allebei 622 kunnen zijn",
+    "same": "Hetzelfde",
+    "innerDiameter": "Diameter van de hielzitting (BSD)",
+    "sameDescription": "Zowel 28-inch toer- of racefietsbanden als 29-inch MTB-banden kunnen een BSD van 622 mm hebben. De pasvorm hangt ook af van de breedte, de ruimte in het frame en de specifieke constructie van de band.",
+    "contextTitle": "Geschiedenis en achtergrond",
+    "contextBody": "28 inch is de traditionele Europese maat voor toerfietsen. 29 inch is een marketingterm die in de VS werd geïntroduceerd voor volumineuze MTB-banden met na montage een buitendiameter van ongeveer 29 inch.",
+    "realityTitle": "In de praktijk",
+    "realityBody": "Beide aanduidingen zijn onnauwkeurig. Een smalle 28-inch racefietsband kan een buitendiameter van ongeveer 26 inch hebben, terwijl een brede MTB-band van 60 mm of meer bijna 30 inch kan meten."
+  }
+}

@@ -24,6 +24,7 @@ type mediaAssetDeleter interface {
 
 type ProductService struct {
 	productRepo                    *repository.ProductRepository
+	productRidingUseRepo           *repository.ProductRidingUseRepository
 	productBrandRepo               *repository.ProductBrandRepository
 	productCategoryRepo            *repository.ProductCategoryRepository
 	informationTemplateRepo        *repository.ProductInformationTemplateRepository
@@ -42,6 +43,33 @@ type ProductService struct {
 	displayPriceLeaseRepo          *repository.ExchangeRateRepository
 	viewCountBuffer                *ProductViewCountBuffer
 	readOnlyRecoveryVerification   bool
+}
+
+func (s *ProductService) ConfigureProductRidingUseCatalogRepository(repo *repository.ProductRidingUseRepository) {
+	if s == nil {
+		return
+	}
+	s.productRidingUseRepo = repo
+}
+
+func (s *ProductService) ProductRidingUseLabelMap(locale string) (map[string]string, error) {
+	if s == nil || s.productRidingUseRepo == nil {
+		return nil, errors.New("product riding-use catalog repository is not configured")
+	}
+	items, err := s.productRidingUseRepo.List(true)
+	if err != nil {
+		return nil, err
+	}
+	labels := make(map[string]string, len(items))
+	useChineseLabels := strings.EqualFold(locale, "zh_cn") || strings.EqualFold(locale, "zh-CN")
+	for _, item := range items {
+		if useChineseLabels {
+			labels[item.Code] = item.NameZh
+		} else {
+			labels[item.Code] = item.NameEn
+		}
+	}
+	return labels, nil
 }
 
 func NewProductService(productRepo *repository.ProductRepository, cache *cache.RedisCache, cacheTTL int) *ProductService {

@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Waarom wij lasergegraveerde logo's aanbevelen",
+    "body": "Voor de meeste standaardbestellingen is lasergraveren onze topaanbeveling. Het is milieuvriendelijk, permanent en aanzienlijk sneller te produceren - waardoor de levertijden met 5-7 dagen worden verkort in vergelijking met op maat gemaakte verf- of waterstickers.",
+    "button": "Ontdek weef- en afwerkingsopties"
+  },
+  "decals": {
+    "title": "Aangepaste stickers",
+    "body": "Ons ontwerpteam helpt u met deze opties graag bij het maken van aangepaste graphics:",
+    "items": [
+      "Watertransfers (voor ontwerpen met complexe kleuren)",
+      "Verwijderbare vinylstickers",
+      "Aangepaste lettertypen en locaties"
+    ],
+    "note": "Geschikt voor opvallende ontwerpen en specifieke teamkleuren."
+  },
+  "laser": {
+    "title": "Lasergraveren",
+    "badge": "Milieuvriendelijk",
+    "body": "Onze keuze voor duurzaamheid. Precisie-ets in een strakke lichtgrijze tint.",
+    "items": [
+      "Behoudt structurele integriteit",
+      "Geen plastic/vinylafval",
+      "Snelste productietijd"
+    ],
+    "note": "Subtiel, premium en permanent."
+  },
+  "gallery": {
+    "title": "Galerij met lasergravure",
+    "detailAlt": "Carbon velg met aangepast lasergegraveerd logodetail",
+    "detailCaption": "Detailweergave",
+    "processAlt": "Close-up van lasergraveerproces van carbon velg",
+    "processCaption": "Procesclose-up",
+    "finishedAlt": "Verschillende voorbeelden van carbon velg lasergegraveerde afbeeldingen",
+    "finishedCaption": "Afgewerkt effect"
+  },
+  "advanced": {
+    "title": "Geavanceerde opties: carbonstructuur en oppervlakteafwerking",
+    "badge": "Voor OEM / Teams",
+    "body": "Plant u een langlopend project of wielen voor een heel team? Ga verder dan standaardlogo’s met aangepaste carbonstructuren en oppervlakteafwerkingen.",
+    "matteAlt": "Detail afwerking carbon velg 1",
+    "matteCaption": "Matte afwerking",
+    "glossyAlt": "Detail afwerking carbon velg 2",
+    "glossyCaption": "Glanzende afwerking"
+  }
+}

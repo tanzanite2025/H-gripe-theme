@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "Carbonfælge og hjulsæt, fremstillet med omhu",
+    "description": "Intern opbygning af carbonfiberlag og kvalitetskontrol – udviklet til hastighed, stivhed og pålidelighed."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "Fremstillet med omhu",
+    "subtitle": "Intern opbygning af carbonfiberlag og kvalitetskontrol – udviklet til hastighed, stivhed og pålidelighed.",
+    "stackAriaLabel": "Hero billedkort",
+    "dotAriaLabel": "Gå til kort {index}",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "Fabriksrettede carbonfælge og hjulsæt"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "Værksted til præformning af carbonfiberlag"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "Sluteftersyn og pakning"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "Butik",
+      "about": "Om",
+      "pictureWarehouse": "Galleri",
+      "findWheelset": "Find mit hjulsæt",
+      "shopBestSellers": "Shop bestsellere"
     },
-    "welcome": "WELCOME!"
+    "welcome": "VELKOMST!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "Shop med tillid"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "Betalingsbeskyttelse",
+    "subtitle": "Betal gennem udbydere, du genkender. Vælg direkte betaling eller virksomhedsfakturering med fakturasupport, når det er nødvendigt.",
+    "paymentMethodsLabel": "Understøttede betalingsmetoder",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "Betalingsoplysninger håndteres sikkert af betalingsudbyderen.",
+      "1": "Vi gemmer ikke dit fulde kortnummer, CVV eller PIN-kode."
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "Sikker betaling",
+        "description": "Vælg en betroet kort- eller tegnebogsudbyder ved kassen.",
+        "action": "Se betalingssikkerhed"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "Betalingsmetoder og fakturering",
+        "description": "Direkte betaling, virksomhedsfakturering og fakturasupport er tilgængelige for denne kassen.",
+        "action": "Se betaling og fakturering"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "Ordre- og leveringssupport",
+        "description": "Behold dit ordrenummer eller udbyderreference. Vores team kan hjælpe dig med at tjekke spørgsmål om betaling og levering.",
+        "action": "Se forsendelsesoplysninger"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "Garanti og eftersalgshjælp",
+        "description": "For transportskader, garantispørgsmål eller returneringsanmodninger skal du bruge den dedikerede supportrute.",
+        "action": "Se garanti og support"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "Hvorfor vælge os",
+    "subtitle": "Fabriksbyggede carbonfælge og håndbyggede hjulsæt med dokumenterede processer, ensartet kvalitet og OEM-klar support.",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "OEM-klar fremstilling",
+        "description": "Bygget til brands og bygherrer, der har brug for stabilt output, klar kommunikation og gentagelige resultater.",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "OEM/ODM støtte til fælge og hjulsæt",
+          "1": "Spec-drevet produktions- og revisionskontrol",
+          "2": "Ensartede finish på tværs af batcher"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "Dokumenteret QC arbejdsgang",
+        "description": "Kvalitet er en proces. Vi kører kontrolpunkter, der hjælper med at fange problemer tidligt og holde konsistensen høj.",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "Indgående materialetjek og igangværende inspektion",
+          "1": "Slutinspektion før pakning og forsendelse",
+          "2": "Registreringer og sporbarhed for vigtige trin"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "Brugerdefineret layout og finish",
+        "description": "Vælg stivhedsmål, kørefølelse og mærkeudseende – uden at gå på kompromis med pålideligheden.",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "Layup-tuning til vej-, grus- og MTB-brug",
+          "1": "Finish muligheder: mærkat, maling og overfladebehandlinger",
+          "2": "Klar spec-bekræftelse før produktion"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "Testede standarder og leveringstider",
+        "description": "Vi validerer ydeevne og leverer leveringstidsintervaller på forhånd, så du kan planlægge builds og lanceringer.",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "Testudstyr og interne standarder",
+          "1": "Tydelige tilbud på prøveudtagning og produktionsplaner",
+          "2": "Emballage og forsendelsespraksis bygget til transitsikkerhed"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "Præcisionshjulbygning",
+        "description": "Carbon hjulsæt bygget af erfarne byggere – fokuseret på balance, holdbarhed og en ren endelig finish.",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "Talte spændingsbalancerende og afstressende trin",
+          "1": "Understøttelse af populære nav og flere snøremønstre",
+          "2": "Byg ensartethed designet til rigtige køreforhold"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "Værktøjer, standarder og benchmarking",
+        "description": "Vi bruger moderne udstyr og hands-on know-how fra top-tier nav og hjulsæt deardowns.",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "Kalibrerede truing- og spændingsmålingsværktøjer",
+          "1": "Byg standarder baseret på førsteklasses komponentnedtagningsoplevelse",
+          "2": "Procesdisciplin, der forbedrer repeterbarheden i skala"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "Ydeevne, indbygget i huset",
+    "subtitle": "En kulfælgefabrikstankegang – fokuseret på kvalitet, konsistens og ydeevne i den virkelige verden.",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "Konsekvent QC, pålidelige resultater",
+        "description": "Intern kvalitetskontrol for gentagelige opbygninger, snævre tolerancer og pålidelig levering."
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "Vej / grus / MTB muligheder",
+        "description": "Vælg de rigtige specifikationer til din kørsel – bygget til at matche rigtige ruter og virkelige forhold."
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM og tilpasset carbonfiberopbygning",
+        "description": "Support til brugerdefinerede projekter – fra lay-up tuning til brand-klare produktionsworkflows."
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "Let uden kompromis",
+        "description": "Afbalanceret vægt, stivhed og holdbarhed – konstrueret til at fungere uden afvejninger."
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "Fabrikshistorier",
+    "subtitle": "Et kig bag kulisserne på vores proces, materialer, test og de konstruktioner, der forlader vores værksted.",
+    "readMore": "Læs mere",
+    "viewAll": "Se alle",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "Carbon Layup i aktion",
+        "description": "Hvordan vi tuner layup tidsplaner for styrke, stivhed og konsistens."
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "Kvalitetskontrol tjekliste",
+        "description": "Et praktisk kig på de QC-trin, vi kører før hver forsendelse."
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "Fra skimmel til finish",
+        "description": "En rundvisning i vores proces - fra støbning til færdiggørelsesdetaljer."
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "Bygget til rigtig kørsel",
+        "description": "Hvad vi prioriterer, når vi bygger til vej-, grus- og MTB-forhold."
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "Innovation og forskning og udvikling",
+    "subtitle": "Et kig på, hvad vi bygger næste gang – navkoncepter, beskyttet designarbejde og vores næste generation af carbonhjulplatforme.",
+    "readMore": "Læs mere",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "Beskyttet designarbejde",
+        "description": "Vi udvikler originale løsninger på tværs af flere programmer. Detaljer er ikke offentlige, men vores arbejde er IP-bevidst og dokumentationsdrevet.",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "Originale koncepter udviklet med langsigtede produktkøreplaner",
+          "1": "Designgentagelser spores med klare revisioner og valideringsnotater",
+          "2": "Selektiv deling – offentlig kopi forbliver nøjagtig og ikke-følsom"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "Silent Near-Zero Engagement Hub",
+        "description": "En hub-retning fokuseret på stille, næsten øjeblikkeligt engagement – ​​afbalanceret med lav vægt og langvarig holdbarhed.",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "Engagementkoncept tunet til lydhørhed uden hård lyd",
+          "1": "Balancemål: vægt, holdbarhed og brugbarhed",
+          "2": "Benchmarking baseret på nedrivningsarbejde på førsteklasses nav og hjulsæt"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "Næste generation af carbonhjulsplatforme",
+        "description": "Vores 6-12 måneders fokus: at skubbe lettere fælge yderligere og udvikle en mere stabil integreret carbon hjulsæt platform.",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "Lettere fælgudvikling med strenge stabilitets- og konsistensmål",
+          "1": "Integreret carbon hjulsæt retning for forbedret strukturel stabilitet",
+          "2": "Prototyper valideret gennem build-feedback og interne test-workflows"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "Klar til at bygge dit næste sæt?",
+    "subtitle": "Gennemse vores produkter nu, eller udforsk galleriet for at se flere builds og detaljer.",
+    "primary": "Butik",
+    "secondary": "Galleri",
+    "availableForWork": "Tilgængelig til arbejde"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "Hjulsæt standarder",
+    "title": "Ved, hvad der er kontrolleret, før det sendes",
+    "ariaLabel": "Hjulsæt standarder",
+    "previous": "Vis tidligere hjulsæt standard",
+    "next": "Vis næste hjulsæt standard",
+    "progress": "Hjulsæt standarder fremskridt",
+    "showStep": "Vis hjulsæt standard {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01 / Opretning",
+        "title": "Præcision kontrolleres",
+        "description": "Radial og lateral udløb kontrolleres på et stativ før den endelige inspektion.",
+        "visualLabel": "Sidekast",
+        "visualValue": "KONTROL MED MÅLEUR"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / Spænding",
+        "title": "Egerspændingen er afbalanceret",
+        "description": "Spændingen øges gradvist og kontrolleres på tværs af hjulet for en jævn belastningsbane.",
+        "visualLabel": "Spænding",
+        "visualValue": "SELV LÆS"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / Stresslindring",
+        "title": "Stresslindring er inkluderet",
+        "description": "Hjulet er stressaflastet før sidste spænding og ægte kontrol, hvilket hjælper bygningen med at sætte sig.",
+        "visualLabel": "Egespænding",
+        "visualValue": "LASTET"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / Opretning",
+        "title": "Fad og justering er verificeret",
+        "description": "Navposition, fælgcenter og parabol kontrolleres i forhold til den valgte ramme og drivlinjeopsætning.",
+        "visualLabel": "Justering",
+        "visualValue": "VERIFICERET"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / Opsætning",
+        "title": "Den valgte opsætning respekteres",
+        "description": "Fælgtape, ventil, freehub og andre byggedetaljer følger den hjulsætkonfiguration, du vælger.",
+        "visualLabel": "Byg",
+        "visualValue": "TIL SPEC"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / Afmelding",
+        "title": "Endelig kvalitetskontrol",
+        "description": "Det færdige hjulsæt får en sidste gennemgang inden pakning, med konstruktionen afstemt efter ordren.",
+        "visualLabel": "Kvalitet",
+        "visualValue": "MELDET AF"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "Galleri",
+    "title": "Brand Foto",
+    "ariaLabel": "Mærke fotokarrusel",
+    "previous": "Vis tidligere mærkefoto",
+    "next": "Vis næste mærkefoto",
+    "progress": "Fremskridt med mærkefoto",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "Se mere",
+    "lightboxClose": "Luk galleriet",
+    "lightboxPreviousImage": "Forrige billede",
+    "lightboxNextImage": "Næste billede",
+    "lightboxImageThumbnails": "Miniaturer af galleribilleder",
+    "lightboxLoadingDetails": "Indlæser galleridetaljer...",
+    "lightboxNoImage": "Intet billede tilgængeligt",
+    "lightboxRelatedProducts": "Relaterede produkter",
+    "lightboxNoRelatedProducts": "Ingen relaterede produkter er konfigureret."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "Har du brug for præcisionsmatchning?",
+      "description": "Se nedenfor hvordan du vælger.",
+      "action": "Se, hvordan du vælger"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "Bulk custom eller partnerskab?",
+      "description": "Se vores tilpassede ordre og fulde produktionsworkflow.",
+      "action": "Se tilpasset arbejdsgang"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "Vil du først gennemse produktgalleriet?",
+      "description": "Se vores produktgalleri, før du beslutter dig.",
+      "action": "Se produktgalleri"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "Betaling og eftersalgssikkerhed",
+      "description": "Gennemgå betaling og eftersalgsbeskyttelse i Shop with Confidence.",
+      "action": "Se sikkerhedsdetaljer"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "Vil du bygge et hjulsæt med dine egne komponenter?",
+      "description": "Åbn QuickBuy-trinvælgeren for at vælge dine egne komponenter og byggesti.",
+      "action": "Åbn QuickBuy"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "Butiksvalg",
+    "heading": "Udvalgte valg fra vores butik",
+    "shopAll": "Shop alt",
     "cardAction": "Se mere",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "Brug af standard butiksvalg",
+    "localeFallbackDescription": "Et lokaliseret butiksvalg er ikke tilgængeligt endnu.",
+    "loadingTitle": "Indlæser butiksvalg",
+    "loadingDescription": "Forbereder det aktuelle udvalgte udvalg.",
+    "errorTitle": "Butiksvalg er ikke tilgængelige",
+    "errorDescription": "Du kan stadig gennemse alle produkter.",
+    "emptyConfiguredTitle": "Butiksvalg er ved at blive forberedt",
+    "emptyConfiguredDescription": "Gennemse alle produkter, mens det udvalgte udvalg bliver opdateret.",
+    "emptyUnconfiguredTitle": "Butiksvalg er ikke fastsat endnu",
+    "emptyUnconfiguredDescription": "Du kan gennemse alle produkter indtil videre."
+  },
+  "purchasePath": {
+    "eyebrow": "Sådan vælger du",
+    "title": "Er du i tvivl om, hvilket hjulsæt der passer?",
+    "cards": {
+      "fitGuide": {
+        "title": "Vil du kontrollere, om det passer?",
+        "description": "Brug køberguiden, når du vil finde et bedre match, før du køber.",
+        "action": "Åbn guiden"
+      },
+      "contactSupport": {
+        "title": "Kontakt support",
+        "description": "Åbn QuickBuy-supportmulighederne for at sende os en e-mail eller fortsætte i en supportsamtale om konfigurationen af dit hjulsæt.",
+        "action": "Skriv eller chat med support"
+      },
+      "quickBuy": {
+        "title": "Vælg din QuickBuy-vej",
+        "description": "Kender du allerede specifikationerne, eller har du brug for hjælp til at finde dem? Vælg den løsning, der passer til dig.",
+        "actions": {
+          "directSelect": "Jeg kender specifikationerne",
+          "findBikeSpecs": "Find min cykels specifikationer"
+        }
+      }
+    }
   }
 }

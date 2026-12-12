@@ -19,7 +19,13 @@
         :disabled="saving || !isEditing"
         @click="emit('pick-image', row)"
       >
-        <img v-if="row.image_url" :src="row.image_url" alt="" loading="lazy" />
+        <img
+          v-if="row.image_url && !categoryImagePreviewUnavailable"
+          :src="categoryImagePreviewURL"
+          alt=""
+          loading="lazy"
+          @error="categoryImagePreviewUnavailable = true"
+        />
         <ImagePlus v-else class="size-4 text-muted-foreground" />
       </button>
       <Button
@@ -79,7 +85,7 @@
         :model-value="row.is_enabled"
         size="sm"
         :aria-label="row.is_enabled ? '停用分类' : '启用分类'"
-        :disabled="saving || !isEditing || systemCategoryProtected"
+        :disabled="saving || !isEditing"
         @update:model-value="updateField('is_enabled', Boolean($event))"
       />
     </div>
@@ -126,6 +132,7 @@ import { computed, ref, watch } from 'vue'
 import { isProtectedSystemProductCategory } from '@/modules/product/productSystemCategoryIdentityProtection'
 import type { DraftCategoryRow, ProductCategoryParentOption } from '@/modules/product/productCategoryTypes'
 import { rootProductCategoryParentValue } from '@/composables/product/useProductCategoryTreeEditor'
+import { adminMediaAssetFileURL } from '@/lib/mediaPresentation'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -145,6 +152,12 @@ const props = defineProps<{
 
 const isEditing = ref(props.row.is_new)
 const systemCategoryProtected = computed(() => !props.row.is_new && isProtectedSystemProductCategory(props.row.slug))
+const categoryImagePreviewUnavailable = ref(false)
+const categoryImagePreviewURL = computed(() => (
+  props.row.image_media_asset_id
+    ? adminMediaAssetFileURL({ id: props.row.image_media_asset_id })
+    : props.row.image_url
+))
 
 const emit = defineEmits<{
   'add-sibling': [row: DraftCategoryRow]
@@ -164,6 +177,10 @@ watch(() => props.row.is_new, (isNew) => {
 
 watch(() => props.row.dirty, (dirty) => {
   if (!props.row.is_new && !dirty) isEditing.value = false
+})
+
+watch(() => [props.row.image_media_asset_id, props.row.image_url], () => {
+  categoryImagePreviewUnavailable.value = false
 })
 
 const updateField = <K extends keyof DraftCategoryRow>(field: K, value: DraftCategoryRow[K]) => {

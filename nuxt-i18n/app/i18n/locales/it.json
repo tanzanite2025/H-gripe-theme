@@ -789,7 +789,8 @@
     "increase": "Increase",
     "remove": "Remove",
     "done": "Done",
-    "shop": "Shop"
+    "shop": "Shop",
+    "socialLinks": "Link ai social"
   },
   "company": {
     "nav": {
@@ -1189,16 +1190,24 @@
       "optionsLabel": "Scegli una lingua"
     },
     "globalNavigationTransition": {
-      "ariaLabel": "Global content navigation",
-      "optionsLabel": "Choose a destination",
-      "trigger": "Open content navigation",
-      "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+      "ariaLabel": "Navigazione della ricerca nei contenuti",
+      "optionsLabel": "Scegli una destinazione",
+      "trigger": "Apri le opzioni di ricerca",
+      "triggerBody": "Scegli Prodotti, Domande frequenti, Pagine o Blog.",
+      "afterSalesTitle": "Assistenza post-vendita",
+      "afterSalesDescription": "Scopri le informazioni su resi, garanzia e assistenza post-vendita.",
+      "afterSalesAction": "Vedi i dettagli",
+      "contactSupportPrompt": "Hai domande sull’acquisto? Contattaci.",
+      "contactSupportAction": "Contatta l’assistenza",
       "options": {
-        "pages": "Pages",
-        "productsDescription": "Trova prodotti per nome o parola chiave.",
-        "faqDescription": "Cerca tra le domande frequenti e le relative risposte.",
-        "pagesDescription": "Trova pagine per titolo, parola chiave o URL.",
-        "blogDescription": "Esplora gli articoli e gli argomenti del blog."
+        "products": "Prodotti",
+        "faq": "Domande frequenti",
+        "pages": "Pagine",
+        "blog": "Blog",
+        "productsDescription": "Cerca prodotti per nome o parola chiave.",
+        "faqDescription": "Trova risposte alle domande più frequenti.",
+        "pagesDescription": "Cerca pagine per titolo, parola chiave o URL.",
+        "blogDescription": "Sfoglia gli articoli e gli argomenti del blog."
       }
     }
   },
@@ -1554,20 +1563,7 @@
     }
   },
   "storefrontDataNotice": {
-    "featuredProducts": {
-      "loading": {
-        "title": "Loading featured wheelsets",
-        "description": "Preparing the current selection."
-      },
-      "error": {
-        "title": "Featured wheelsets are unavailable",
-        "description": "Please retry or browse the complete wheelset collection."
-      },
-      "empty": {
-        "title": "No featured wheelsets yet",
-        "description": "Browse the complete wheelset collection while new recommendations are being prepared."
-      }
-    },
+
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",

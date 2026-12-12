@@ -6,6 +6,15 @@
     >
       <template #actions>
         <Button
+          variant="ghost"
+          size="icon"
+          aria-label="前台展示说明"
+          title="前台展示说明"
+          @click="displayHelpDialogOpen = true"
+        >
+          <HelpCircle class="size-4" />
+        </Button>
+        <Button
           variant="outline"
           size="sm"
           :disabled="loading || savingIndex !== null"
@@ -18,28 +27,25 @@
       </template>
     </AdminPageHeader>
 
-    <div class="grid gap-4 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] md:items-stretch">
-      <AdminStorefrontLanguageDisplayCard
-        :model-value="locale"
-        :language-options="languageOptions"
-        :disabled="loading || savingIndex !== null"
-        :loading="loading || savingIndex !== null"
-        aria-label="首页主力产品内容语言"
-        @update:model-value="locale = $event"
-      />
-      <Card>
-        <CardContent class="flex h-full items-center">
-          <div class="rounded-xl border border-dashed border-emerald-500/30 bg-emerald-500/5 px-3 py-2.5">
-            <p class="text-[14px] font-black uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
-              前台展示
-            </p>
-            <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">
-              每个入口分别保存并发布，配置完成一张即可先展示，不需要等待其他入口。
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-    </div>
+    <AdminStorefrontLanguageDisplayCard
+      :model-value="locale"
+      :language-options="languageOptions"
+      :disabled="loading || savingIndex !== null"
+      :loading="loading || savingIndex !== null"
+      aria-label="首页主力产品内容语言"
+      @update:model-value="locale = $event"
+    />
+
+    <Dialog v-model:open="displayHelpDialogOpen">
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>前台展示</DialogTitle>
+          <DialogDescription class="text-sm font-medium normal-case tracking-normal leading-relaxed">
+            每个入口分别保存并发布，配置完成一张即可先展示，不需要等待其他入口。
+          </DialogDescription>
+        </DialogHeader>
+      </DialogContent>
+    </Dialog>
 
     <Card class="overflow-hidden">
       <CardHeader class="border-b">
@@ -73,7 +79,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { toast } from 'vue-sonner'
-import { LoaderCircle, RefreshCw } from '@lucide/vue'
+import { HelpCircle, LoaderCircle, RefreshCw } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStorefrontLanguageDisplayCard from '@/components/admin/AdminStorefrontLanguageDisplayCard.vue'
 import HomeMainProductCategoryEditorRow from '@/components/admin/visual-showcase/HomeMainProductCategoryEditorRow.vue'
@@ -92,6 +98,7 @@ import type {
 } from '@/modules/visual-showcase/visualShowcaseTypes'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { useAuthStore } from '@/stores/auth'
 import { buildLanguageOptions, STOREFRONT_SUPPORTED_LANGUAGES } from '@/lib/languages'
 import visualShowcaseApi from '@/api/visualShowcase'
@@ -107,6 +114,7 @@ const items = ref<VisualShowcaseAdministrationItemFormState[]>(
 )
 const loading = ref(false)
 const savingIndex = ref<number | null>(null)
+const displayHelpDialogOpen = ref(false)
 
 const canEdit = computed(() => authStore.hasPermission('content:edit'))
 

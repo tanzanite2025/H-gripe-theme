@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Cómo elegir una cámara de aire para bicicleta",
+    "summary": "Haga coincidir el rango de diámetro y ancho ETRTO de su neumático, verifique la compatibilidad con orificios de llanta Presta, Schrader o Dunlop y elija entre butilo, látex y TPU. Utilice la calculadora de profundidad de llanta para comparar las longitudes de las válvulas, el agarre del cabezal de la bomba y los extensores antes de comprar.",
+    "publisher": "Publicado por {brand}",
+    "breadcrumbLabel": "Ruta de navegación",
+    "home": "Inicio",
+    "tools": "Herramientas",
+    "tireGuides": "Guías de neumáticos",
+    "contentsLabel": "En esta página",
+    "contents": {
+      "size": "Tamaño y ETRTO",
+      "valves": "Tipos de válvulas",
+      "materials": "Materiales y modelos",
+      "installation": "Detalles de instalación",
+      "calculator": "Calculadora de longitud de válvula",
+      "references": "Referencias del fabricante"
+    }
+  },
+  "references": {
+    "title": "Referencias del fabricante y límites de instalación",
+    "source1": {
+      "title": "Schwalbe: dimensiones de neumáticos y ETRTO",
+      "description": "Explica las marcas del ancho del neumático y del diámetro del asiento del talón, además de la compatibilidad de las dimensiones del neumático y la llanta."
+    },
+    "source2": {
+      "title": "Tubolito: Preguntas frecuentes sobre tubos de TPU",
+      "description": "Proporciona instrucciones de instalación, reparación e inflado específicas del producto. Tubolito permite el CO2, pero observa una pérdida de gas más rápida; Consulte las instrucciones de su tubo en particular."
+    },
+    "scope": "Estas fuentes respaldan la explicación del tamaño y la orientación de TPU específica del producto. La calculadora utiliza un modelo de referencia, no una certificación medida de una llanta, válvula o sello. Confirme las dimensiones reales, los límites de calor de los frenos de llanta, el diseño del núcleo de la válvula y la compatibilidad con CO2 con el fabricante correspondiente."
+  },
+  "calculatorInstructions": {
+    "title": "Cómo utilizar la calculadora de longitud de válvula",
+    "steps": {
+      "measureRim": {
+        "name": "Mida la profundidad de la llanta",
+        "text": "Ingrese la profundidad de la llanta en milímetros según las especificaciones del fabricante de la llanta o su medida. Compruebe el paso y la base de la válvula: la profundidad nominal de la llanta por sí sola no describe todos los perfiles de la llanta."
+      },
+      "measurePumpGrip": {
+        "name": "Compruebe el agarre del cabezal de la bomba",
+        "text": "Ingrese la longitud de válvula recta y accesible que el cabezal de su bomba necesita para agarrar y sellar. Utilice el requisito para el cabezal de su propia bomba en lugar de asumir que todas las bombas necesitan la misma exposición."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Permitir la incertidumbre de medición",
+        "text": "Configure la incertidumbre de la profundidad de la llanta para representar su tolerancia de medición. Revise la exposición y el margen en todo el rango resultante."
+      },
+      "chooseSelectionMode": {
+        "name": "Comparar selección automática y manual",
+        "text": "Utilice el modo automático para una recomendación de referencia. Cambie al modo manual para probar una combinación particular de válvula base y extensor."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Revisar la exposición y la matriz de referencia",
+        "text": "Compare la longitud expuesta y el margen de ajuste con la matriz. Prefiera una combinación con suficiente agarre de la bomba en todo su rango de incertidumbre."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Confirme el ajuste real de la válvula y el extensor",
+        "text": "Compruebe si el núcleo de la válvula es extraíble y qué diseño de extensor soporta el tubo. Confirme las instrucciones de roscado, sellos e instalación con el fabricante antes de comprar o inflar."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Secciones de guía del tubo interior",
+    "introduction": "Introducción",
+    "introductionDescription": "Revise los conceptos básicos de tamaño, válvula, material y modelo antes de abrir la calculadora.",
+    "calculator": "Calculadora",
+    "calculatorDescription": "Ingrese la profundidad del borde y los parámetros del cabezal de la bomba para revisar la longitud de la válvula, los extensores y la exposición efectiva."
+  },
+  "steps": {
+    "size": {
+      "title": "Elige tu talla",
+      "description": "Toda la información de tamaño necesaria, como ETRTO o tamaño en pulgadas, se puede encontrar en el flanco de su neumático.",
+      "etrtoExample": "Ejemplo: 28-622 significa un ancho nominal de neumático de 28 mm y un diámetro de asiento de talón de 622 mm. Elija un tubo especificado para el mismo diámetro de 622 mm y un rango de ancho que incluya 28 mm.",
+      "widthRangeExample": "Una cámara marcada 25–32-622 incluye un neumático 28-622 dentro de su rango de ancho indicado. Un tubo 35–47-622 no; compartir el diámetro de 622 mm no es suficiente.",
+      "markingCaution": "700C y las etiquetas en pulgadas por sí solas no establecen el rango de ancho correcto. Confirme la marca ETRTO y la lista de compatibilidad del fabricante del tubo, luego verifique la compatibilidad de la válvula y el sistema de frenos.",
+      "markingsLink": "Aprenda a leer las marcas de neumáticos ETRTO, pulgadas y 700C"
+    },
+    "valve": {
+      "title": "Seleccionar tipo de válvula"
+    },
+    "model": {
+      "title": "Elige Material y Modelo"
+    }
+  },
+  "actions": {
+    "findTube": "Encuentra mi tubo"
+  },
+  "valves": {
+    "introduction": "Primero identifique la forma de la válvula y luego confirme la compatibilidad a partir del diámetro mínimo efectivo del orificio del borde. El tipo de válvula, el tamaño del orificio y el sello sin cámara deben coincidir; El tamaño de los neumáticos por sí solo no es suficiente.",
+    "imageOverviewAlt": "Tipos y longitudes de válvulas de cámara de aire Schwalbe: Schrader, Dunlop y Presta",
+    "av": {
+      "type": "Automático / Schrader",
+      "description": "Suele utilizar un orificio de 8.5 mm aproximadamente. Se encuentra en algunas bicicletas de montaña y de cercanías equipadas con cámaras de aire; Utilice un cabezal de bomba compatible con Schrader.",
+      "fit": "Comprobación de ajuste: confirme que la llanta admita explícitamente un orificio Schrader/AV; no agrande un orificio ni fuerce una válvula grande en una llanta Presta."
+    },
+    "dv": {
+      "type": "Dunlop / Maderas",
+      "description": "Una válvula tradicional que se encuentra en bicicletas urbanas y algunas bicicletas europeas. El tamaño del orificio y los elementos de retención pueden variar según la versión de llanta y válvula, por lo que la apariencia por sí sola no es suficiente.",
+      "fit": "Verificación de ajuste: mida el orificio de la llanta y confirme las especificaciones de la válvula; No aplique la medición AV o SV a ciegas."
+    },
+    "sv": {
+      "type": "Presta / Francés",
+      "description": "Suele utilizar un orificio de 6 mm aproximadamente. Común en bicicletas de carretera, bicicletas de grava y muchas llantas de carbono profundas; las longitudes nativas incluyen 40, 50, 60, 80 y 100 mm.",
+      "fit": "Comprobación de ajuste: los juegos de ruedas sin cámara de carretera, grava y bicicletas de montaña convencionales suelen utilizar Presta. Haga coincidir las especificaciones de la válvula original de la llanta al elegir una cámara de aire y verifique el diámetro del orificio y la longitud de la válvula."
+    },
+    "measure": {
+      "title": "¿Cómo confirmo qué válvula se adapta a la llanta?",
+      "stepOne": "Consulte la etiqueta de la llanta, el manual o las especificaciones del fabricante para Presta/SV, Schrader/AV o Dunlop/DV. Para una llanta sin cámara, confirme también la base de la válvula y el perfil de sellado.",
+      "stepTwo": "Retire el neumático y la cámara, luego mida la parte más estrecha del orificio de la llanta con un calibre. No mida el avellanado exterior, el chaflán, la arandela ni el exterior de la base de la válvula.",
+      "stepThree": "Compare el orificio medido con los rangos de referencia a continuación, luego confirme la forma de la raíz de la válvula de la cámara y las instrucciones del fabricante de la llanta. Cuando el tamaño sea incierto, conserve las especificaciones originales de la válvula de la llanta.",
+      "warning": "Un orificio demasiado pequeño puede pellizcar la válvula o impedir su paso; un orificio demasiado grande permite que la válvula se mueva y desgaste la raíz del tubo. No taladre usted mismo una llanta de carbono más grande. Utilice un reductor, arandela o arandela solo cuando el fabricante lo admita."
+    },
+    "holeReference": {
+      "title": "Referencia diámetro orificio válvula llanta",
+      "headers": {
+        "valve": "Válvula",
+        "diameter": "Agujero efectivo mínimo típico"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta/SV",
+          "diameter": "Aproximadamente 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Aproximadamente 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "A menudo cerca de 8.5 mm; confirmar la especificación exacta"
+        }
+      },
+      "note": "Estos son valores de referencia comunes, no un estándar universal. Los chaflanes, las arandelas y la base de la válvula pueden cambiar el ajuste real."
+    },
+    "tubeless": {
+      "title": "¿Qué válvula debe utilizar una cámara de aire en una llanta sin cámara?",
+      "description": "Los juegos de ruedas sin cámara de carretera, grava y bicicletas de montaña convencionales suelen utilizar Presta. Al instalar una cámara de aire, coincida con las especificaciones de la válvula original de la llanta y elija una válvula lo suficientemente larga para la profundidad de la llanta y la altura de la bomba. También confirme que la llanta y la llanta soporten la instalación con una cámara de aire."
+    }
+  },
+  "materials": {
+    "title": "Elige primero la ruta del material",
+    "description": "El material cambia la retención de aire, el peso, la sensación de instalación y el mantenimiento. Después de elegir un material, confirme el tamaño, la longitud de la válvula y la compatibilidad de la llanta.",
+    "butyl": {
+      "title": "Butilo",
+      "description": "La retención de aire estable, la construcción duradera y el costo y mantenimiento sencillos lo hacen adecuado para desplazamientos, entrenamiento y la mayoría de las ruedas de todos los días.",
+      "fit": "Elíjalo cuando la confiabilidad y el fácil mantenimiento sean lo primero."
+    },
+    "latex": {
+      "title": "Látex",
+      "description": "Puede ofrecer una sensación de rodadura y un peso atractivos, pero normalmente necesita un inflado más frecuente y una instalación cuidadosa para evitar pellizcos o torceduras.",
+      "fit": "Elíjalo cuando se sienta cómodo con controles y mantenimiento más frecuentes."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Los pasajeros con traje de almacenamiento compacto y liviano se concentran en un peso reducido y un repuesto pequeño. Siga las instrucciones de la marca para reparación, raíces de válvulas y contratuercas.",
+      "fit": "Elíjalo después de confirmar los requisitos de instalación, reparación y accesorios de válvula del modelo exacto."
+    }
+  },
+  "advanced": {
+    "title": "Conocimiento a prueba de fallos a nivel técnico",
+    "description": "Dos comprobaciones de montaje fáciles de pasar por alto que afectan directamente la vida útil de la raíz de la válvula y el inflado confiable en llantas profundas.",
+    "carbonValveHole": {
+      "title": "Las fresas de llanta de carbono pueden cortar el cuello de una válvula de TPU",
+      "description": "Muchos tubos de TPU ultraligeros tienen paredes de alrededor de 0.3 mm, pero el grosor exacto depende del modelo. Un orificio de válvula de llanta de carbono sin terminar, una rebaba o un vástago de metal suelto pueden crear un corte en la raíz de la válvula durante el inflado y la conducción.",
+      "rule": "Inspeccionar el agujero visual y táctilmente antes de montarlo. Utilice una arandela o arandela para orificios de válvula que coincida con las especificaciones del fabricante de la llanta; Nunca fuerce un tubo a través de una rebaba."
+    },
+    "co2Seal": {
+      "title": "La inflación de CO₂ puede encoger un sello extensor deficiente",
+      "description": "La rápida expansión de CO₂ puede enfriar la válvula y sellar bruscamente. Una junta tórica común o de mala calidad, o un sello de cinta de rosca improvisado, pueden endurecerse, encogerse o tener fugas durante un inflado rápido.",
+      "rule": "Para un extensor RVC, utilice un sello OEM clasificado explícitamente para CO₂ y baja temperatura. Si la especificación permite FKM (fluoroelastómero), siga las instrucciones de compatibilidad del sello y el extensor; una etiqueta FKM por sí sola no es una garantía universal."
+    }
+  },
+  "fitment": {
+    "title": "Profundidad de llanta, longitud de válvula y ajuste del extensor",
+    "description": "Calcule la profundidad del paso de la válvula a partir de la profundidad nominal de la llanta, luego verifique la exposición efectiva de la válvula desde el tubo y el extensor. El desplazamiento de 6.5 mm y los umbrales de agarre configurables del cabezal de la bomba son parámetros del modelo de referencia; Confirme las especificaciones exactas de la llanta, la cámara y la bomba antes de la instalación.",
+    "loading": "El montaje de la válvula de carga resulta del backend...",
+    "error": "El servicio de montaje de válvulas no está disponible temporalmente. Vuelve a intentarlo en breve.",
+    "visuals": {
+      "title": "Diagrama de paso y exposición de válvulas",
+      "description": "El borde gris, la válvula nativa oscura y el extensor azul se actualizan con la profundidad del borde y el modo de selección.",
+      "ariaLabel": "Diagrama de profundidad de llanta, válvula de cámara de aire interior, extensor y longitud expuesta efectiva",
+      "rimBase": "Referencia base BSD",
+      "outerLip": "Desplazamiento del labio exterior",
+      "passageLabel": "Profundidad de paso a {rimDepth} mm",
+      "tubeRoot": "Raíz del tubo",
+      "tubeBody": "Cuerpo de cámara interior",
+      "valveStem": "Válvula nativa {valve} mm",
+      "extender": "+{extender} mm extensor",
+      "exposed": "Expuesto {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Modo de selección",
+      "automaticMode": "Recomendación inteligente",
+      "manualMode": "Comprobación de ajuste manual",
+      "rimDepth": "Profundidad nominal de la llanta",
+      "rimDepthRange": "Ingrese cualquier número entero desde {min}–{max} mm; el control deslizante se ajusta en pasos de 1 mm.",
+      "measurementNoteTitle": "Confirmar la base de medición",
+      "measurementNote": "Ingrese la profundidad nominal de la llanta del fabricante de la llanta, no el diámetro exterior del neumático. El ±{tolerance} mm seleccionado se comprueba en ambos límites de intervalo; confirme la sección exacta de la llanta cuando el estado cambie en todo el rango.",
+      "pumpHeadGripDepth": "Profundidad de agarre del cabezal de la bomba",
+      "pumpHeadGripDepthRange": "Cuánto vástago de válvula debe sostener de manera confiable el cabezal de la bomba: {min}–{max} mm.",
+      "rimDepthUncertainty": "Incertidumbre en la medición de la profundidad del borde",
+      "rimDepthUncertaintyRange": "Revisar la misma configuración a la profundidad nominal ± el valor seleccionado (0–{max} mm).",
+      "baseValveLength": "Longitud de la válvula del tubo nativo",
+      "extenderLength": "Longitud del extensor",
+      "noExtender": "Sin extensor"
+    },
+    "status": {
+      "optimal": {
+        "title": "Exposición cómoda",
+        "description": "La longitud total actual es {totalLength}, con {clearance} mm de longitud de válvula expuesta más allá del borde. A {preferredExposure} mm o más, el cabezal de la bomba suele tener un agarre más estable."
+      },
+      "marginal": {
+        "title": "La exposición es marginal",
+        "description": "La longitud total actual es {totalLength}, con {clearance} mm de longitud de válvula expuesta más allá del borde. Se alcanza la referencia de agarre del cabezal de bomba de {gripDepth} mm pero deja poco margen. Es posible que un orificio de válvula empotrado o un cabezal de bomba diferente necesiten más longitud."
+      },
+      "unsafe": {
+        "title": "La exposición es demasiado corta",
+        "description": "La longitud total actual es {totalLength}, con solo {clearance} mm de longitud de válvula expuesta más allá del borde. Por debajo de {gripDepth} mm, no fuerce el cabezal de la bomba sobre la válvula. Utilice una cámara de aire más larga o un extensor compatible."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Profundidad de paso estimada",
+      "passageFormula": "Profundidad de la llanta {rimDepth} mm − desplazamiento del labio exterior {offset} mm",
+      "totalValveLength": "Longitud total ensamblada",
+      "totalValveWithExtender": "Nativo {valve} mm + extensor {extender} mm",
+      "totalValveWithoutExtender": "Solo válvula de tubo nativo",
+      "minimumRequiredLength": "Total mínimo requerido",
+      "preferredMinimumLength": "Total preferido",
+      "lengthMargins": "Margen mínimo {minimumMargin}; margen de longitud preferida {preferredMargin}",
+      "pumpHeadGripDepth": "Profundidad de agarre del cabezal de la bomba",
+      "preferredExposure": "Longitud expuesta preferida",
+      "exposedLength": "Longitud expuesta efectiva",
+      "exposedFormula": "Longitud total ensamblada − profundidad de paso",
+      "recommendation": "Recomendación actual",
+      "automaticRecommendation": "La combinación de referencia se selecciona del rango de profundidad de llanta.",
+      "manualSelection": "Las combinaciones manuales son para verificar la holgura y no reemplazan las especificaciones del fabricante."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "El backend seleccionó la válvula nativa más corta que alcanza el total mínimo requerido de {minimumLength} mm.",
+      "shortestExtenderAssemblyReachesMinimum": "La válvula nativa por sí sola no alcanza el total mínimo requerido de {minimumLength} mm, por lo que el backend seleccionó el conjunto soportado más corto que lo alcanza.",
+      "manualCombination": "Esta es una combinación manual; el backend calcula sus márgenes pero no lo trata como una recomendación automática."
+    },
+    "uncertainty": {
+      "title": "Revisión del intervalo de error de medición",
+      "description": "Se vuelve a comprobar el conjunto actual desde {lower} a {upper} mm de profundidad de llanta (±{uncertainty} mm nominal).",
+      "lowerBound": "Límite inferior · {rimDepth} mm",
+      "upperBound": "Límite superior · {rimDepth} mm",
+      "exposedLength": "Exposición efectiva",
+      "minimumMargin": "Margen mínimo",
+      "stable": "El estado permanece {status} durante todo el intervalo de medición seleccionado.",
+      "unstable": "El estado cambia dentro del intervalo seleccionado; utilice el peor de los casos ({status}) y vuelva a medir antes de la instalación."
+    },
+    "share": {
+      "title": "Comparte este cálculo",
+      "description": "El enlace almacena las entradas de cálculo actuales en la URL; no almacena productos ni inventario.",
+      "copy": "Copiar enlace de resultado",
+      "copied": "Enlace copiado",
+      "error": "No se pudo copiar el enlace. En su lugar, copie la URL de la página de la barra de direcciones."
+    },
+    "alternatives": {
+      "title": "Comparar conjuntos utilizables",
+      "description": "Estos son conjuntos de referencia calculados por el backend para la profundidad de llanta actual, no productos específicos. Haga clic en uno para cargarlo en la verificación de ajuste manual.",
+      "referenceBadge": "Solo longitud",
+      "automaticBadge": "Selección de backend",
+      "assemblySuffix": "montaje",
+      "total": "Total {total} mm",
+      "margin": "Margen mínimo {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm tubo de válvula corta",
+      "standardValve": "{valve} mm tubo de válvula",
+      "mediumValve": "{valve} mm tubo de válvula",
+      "highRimValve": "{valve} mm tubo de válvula de borde profundo",
+      "mediumValveWithExtender": "Tubo de {valve} mm + extensor RVC de {extender} mm",
+      "highRimValveWithExtender": "Tubo de {valve} mm + extensor RVC de {extender} mm"
+    },
+    "matrix": {
+      "title": "Referencia de profundidad de llanta y exposición de válvulas",
+      "description": "Haga clic en una fila para cargar la profundidad de la llanta en la verificación de ajuste anterior. Cada celda muestra la exposición efectiva estimada para esa longitud de válvula nativa.",
+      "referenceBadge": "Modelo de referencia",
+      "rimDepth": "Profundidad de llanta",
+      "passageDepth": "Profundidad de paso",
+      "minimumRequiredLength": "Total mínimo requerido",
+      "recommendation": "Configuración recomendada"
+    },
+    "structure": {
+      "title": "Confirme primero la estructura del núcleo de la válvula",
+      "options": {
+        "removableCore": {
+          "label": "Núcleo extraíble",
+          "title": "Núcleo de válvula extraíble (RVC)",
+          "description": "El núcleo se puede quitar con la herramienta correcta, lo que permite mover el núcleo original al extremo exterior de un extensor para controles normales de inflación y presión.",
+          "rule": "Para una llanta profunda que pueda necesitar un extensor, dé prioridad a una cámara marcada explícitamente con un núcleo de válvula extraíble."
+        },
+        "fixedCore": {
+          "label": "Núcleo fijo",
+          "title": "Núcleo de válvula fijo",
+          "description": "El núcleo está remachado o formado como una sola pieza con el vástago de la válvula y no se puede transferir utilizando una configuración RVC.",
+          "rule": "No trate un extensor de manga genérico como un extensor RVC; Confirme primero las instrucciones del tubo y del extensor."
+        },
+        "rvcExtender": {
+          "label": "Extensor RVC",
+          "title": "Conjunto extensor RVC",
+          "description": "Retire el núcleo original, instálelo en la parte superior del extensor y complete los pasos de sellado y apriete especificados por el producto.",
+          "rule": "Calcule el extensor junto con la profundidad de la llanta y el espacio libre del cabezal de la bomba en lugar de verificar solo la longitud total."
+        },
+        "rootProtection": {
+          "label": "Protección de raíces",
+          "title": "Protección de raíz de válvula y orificio de llanta",
+          "description": "La raíz del tubo debe asentarse de forma natural y el orificio del borde debe ser liso. En llantas de carbono, utilice una pieza protectora o antivibración sólo cuando el fabricante de la llanta lo recomiende.",
+          "rule": "Apriete la tuerca exterior suavemente con la mano; no utilice alicates ni apriete la raíz del tubo."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Errores de montaje",
+      "items": {
+        "shortValve": {
+          "title": "La exposición de la válvula es demasiado corta",
+          "description": "Cuando se expone muy poco vástago, es posible que el cabezal de la bomba no pase el cuello central de manera confiable y puede deslizarse o doblar el pasador de la válvula mientras se infla.",
+          "rule": "Objetivo al menos 15 mm; para llantas profundas, cambie a una válvula nativa más larga o use un extensor RVC compatible."
+        },
+        "overTightenedLocknut": {
+          "title": "Contratuerca demasiado apretada",
+          "description": "Un ajuste excesivo convierte un pequeño movimiento entre el orificio de la llanta y el tubo en tensión en la raíz del tubo, lo que aumenta el riesgo de fugas lentas y desgarros.",
+          "rule": "Gire la tuerca en su lugar con dos dedos y siga las instrucciones del fabricante del tubo."
+        },
+        "fixedCoreExtender": {
+          "title": "Uso de un extensor en un núcleo fijo",
+          "description": "Un tubo de núcleo fijo generalmente no puede mover su núcleo original a la parte superior de un extensor RVC, lo que puede causar errores en la lectura de presión o una junta con fugas.",
+          "rule": "Antes de comprar para un borde profundo, confirme la compatibilidad del núcleo extraíble y del extensor."
+        },
+        "carbonHole": {
+          "title": "Orificio de válvula de llanta rugosa",
+          "description": "Las rebabas o un vástago de metal suelto en el orificio de una llanta de carbono pueden generar ruidos y desgastar gradualmente la raíz de la válvula.",
+          "rule": "Inspeccione el orificio y el ajuste del vástago, luego siga las instrucciones del fabricante de la llanta para obtener piezas protectoras o anti-traqueteo."
+        }
+      }
+    },
+    "disclaimer": "Este es un modelo de selección de referencia basado en la fórmula proporcionada en esta página, no una certificación para un modelo de llanta, cámara de aire o bomba específico. Confirme el tamaño del neumático, el diámetro del orificio de la válvula de la llanta, la estructura del núcleo de la válvula, la presión máxima y las instrucciones del fabricante antes de la instalación."
+  },
+  "models": {
+    "standard": {
+      "title": "Estándar",
+      "description": "Retención de aire confiable, caucho de alta pureza y espesor de pared uniforme."
+    },
+    "airPlus": {
+      "title": "Aire Plus",
+      "description": "Las paredes más gruesas retienen el aire por más tiempo y brindan una mejor protección contra pinchazos."
+    },
+    "extralight": {
+      "title": "Extraligero / XXLight",
+      "description": "Peso reducido para carreras. Disponible en tamaños selectos."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Gran volumen con poco peso."
+    },
+    "downhill": {
+      "title": "Cuesta abajo",
+      "description": "Extremadamente robusto, con base reforzada y protección contra corte de válvula."
+    }
+  }
+}

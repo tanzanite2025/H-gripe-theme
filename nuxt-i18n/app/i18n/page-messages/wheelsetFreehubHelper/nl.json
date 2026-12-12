@@ -1,0 +1,99 @@
+{
+  "title": "Snelzoeker voor freehub bodies",
+  "description": "Selecteer uw merk aandrijflijn en groepset om te zien welk lichaamstype met vrijloopnaaf doorgaans vereist is. Controleer altijd de officiële compatibiliteitstabellen van de fabrikanten van aandrijflijnen en naven.",
+  "drivetrainBrand": "Merk aandrijflijn",
+  "selectBrand": "Selecteer merk",
+  "groupset": "Groepset",
+  "selectGroupset": "Selecteer groepset",
+  "chooseBrandFirst": "Kies eerst merk",
+  "loading": "Compatibiliteitsregels laden...",
+  "loadError": "Compatibiliteitsregels zijn tijdelijk niet beschikbaar. Probeer het later opnieuw.",
+  "empty": "Kies een merk en groepset om een ​​voorgesteld freewheel-bodytype te zien.",
+  "recommended": "Aanbevolen freehub body:",
+  "recommendedShort": "aanbevolen",
+  "resultHeading": "Freehub montageresultaat",
+  "directInstall": "Direct installeren; er is geen afstandsstuk of adapter nodig.",
+  "spacerRequired": "Installeer een afstandsstuk van {thickness} mm volgens de instructies.",
+  "facts": {
+    "heading": "Compatibiliteitsfeiten",
+    "pagination": "Compatibiliteitsfeitnavigatie",
+    "showFact": "Toon compatibiliteitsfeit {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD en XDR zijn verschillende freehub-lengtes",
+      "callout": "Gebruik een afstandsring van 1.85 mm wanneer een XD-cassette op een XDR-body wordt gemonteerd.",
+      "body": "Een XD-cassette wordt rechtstreeks op een XD-body geïnstalleerd. XDR is 1.85 mm langer, dus het afstandsstuk hoort op de binnenbasis achter de cassette."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "Wegcassettes met 12 versnellingen zijn geschikt voor HG-11",
+      "callout": "11T-start Shimano wegcassettes hebben geen afstandsstuk nodig op een compatibele HG-11 body.",
+      "body": "Shimano 12-speed wegcassettes gebruiken een 11T kleinste tandwiel en zijn ontworpen om te passen op de standaard 11-speed HG-weginterface."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12-speed MTB)",
+      "freehub": "MS (Micro Spline 12-speed)",
+      "notes": "Typisch voor Shimano 12-speed MTB-groepen zoals Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12-speed MTB)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12-speed MTB)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12-speed MTB)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11-speed weg)",
+      "freehub": "HG 9-11-speed racefiets"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11-speed weg)",
+      "freehub": "HG 9-11-speed racefiets"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11-speed weg)",
+      "freehub": "HG 9-11-speed racefiets"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12 versnellingen weg)",
+      "freehub": "HG L2 Alleen 12-speed racefiets",
+      "notes": "Shimano 12-speed racespecifieke body; niet compatibel met oudere freehubs met alleen 11 versnellingen."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12-speed MTB)",
+      "freehub": "XD",
+      "notes": "Gebruik XD voor Eagle 12-speed; NX Eagle-cassette maakt gebruik van HG MTB-vrijloop."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12-speed MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12-speed MTB)",
+      "freehub": "HG 8-11-speed MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12 versnellingen weg)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12 versnellingen weg)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 versnellingen",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11-speed weg",
+      "freehub": "CP (Campagnolo klassieker)"
+    }
+  }
+}

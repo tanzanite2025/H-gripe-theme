@@ -1,0 +1,99 @@
+{
+  "title": "Busca rápida de corpo de freehub",
+  "description": "Selecione a marca do sistema de transmissão e o conjunto de grupos para ver qual tipo de corpo freehub normalmente é necessário. Sempre verifique com as tabelas de compatibilidade oficiais dos fabricantes de transmissão e cubo.",
+  "drivetrainBrand": "Marca da transmissão",
+  "selectBrand": "Selecione a marca",
+  "groupset": "Conjunto de grupos",
+  "selectGroupset": "Selecione o conjunto de grupos",
+  "chooseBrandFirst": "Escolha a marca primeiro",
+  "loading": "Carregando regras de compatibilidade...",
+  "loadError": "As regras de compatibilidade estão temporariamente indisponíveis. Por favor, tente novamente mais tarde.",
+  "empty": "Escolha uma marca e um conjunto de grupos para ver uma sugestão de tipo de corpo freehub.",
+  "recommended": "Corpo do freehub recomendado:",
+  "recommendedShort": "recomendado",
+  "resultHeading": "Resultado da instalação do freehub",
+  "directInstall": "Instalar diretamente; nenhum espaçador ou adaptador é necessário.",
+  "spacerRequired": "Instale um espaçador de {thickness} mm conforme as instruções.",
+  "facts": {
+    "heading": "Fatos de compatibilidade",
+    "pagination": "Navegação de fatos de compatibilidade",
+    "showFact": "Mostrar fato de compatibilidade {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD e XDR têm comprimentos de freehub diferentes",
+      "callout": "Use um espaçador de 1.85 mm ao instalar um cassete XD em um corpo XDR.",
+      "body": "Um cassete XD é instalado diretamente em um corpo XD. O XDR é 1.85 mm mais longo, portanto o espaçador fica na base interna, atrás do cassete."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "Os cassetes de estrada de 12 velocidades podem caber no HG-11",
+      "callout": "Os cassetes de estrada Shimano com início de 11T não requerem um espaçador em um corpo HG-11 compatível.",
+      "body": "Os cassetes de estrada Shimano de 12 velocidades usam uma roda dentada menor de 11T e são projetados para se ajustarem à interface HG de estrada padrão de 11 velocidades."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (MTB de 12 velocidades)",
+      "freehub": "MS (Micro Spline 12 velocidades)",
+      "notes": "Típico para grupos de MTB Shimano de 12 velocidades como Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (MTB de 12 velocidades)",
+      "freehub": "MS (Micro Spline 12 velocidades)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (MTB de 12 velocidades)",
+      "freehub": "MS (Micro Spline 12 velocidades)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (MTB de 12 velocidades)",
+      "freehub": "MS (Micro Spline 12 velocidades)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (Estrada de 11 velocidades)",
+      "freehub": "HG estrada de 9-11 velocidades"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (Estrada de 11 velocidades)",
+      "freehub": "HG estrada de 9-11 velocidades"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (Estrada de 11 velocidades)",
+      "freehub": "HG estrada de 9-11 velocidades"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (Estrada de 12 velocidades)",
+      "freehub": "HG L2 apenas estrada de 12 velocidades",
+      "notes": "Carroceria específica para estrada Shimano de 12 velocidades; não é compatível com freehubs mais antigos de 11 velocidades."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (MTB de 12 velocidades)",
+      "freehub": "XD",
+      "notes": "Use XD para Eagle de 12 velocidades; O cassete NX Eagle usa freehub HG MTB."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (MTB de 12 velocidades)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (MTB de 12 velocidades)",
+      "freehub": "HG MTB de 8-11 velocidades"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (Estrada de 12 velocidades)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (Estrada de 12 velocidades)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 velocidades",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record Estrada de 11 velocidades",
+      "freehub": "CP (Campagnolo classic)"
+    }
+  }
+}

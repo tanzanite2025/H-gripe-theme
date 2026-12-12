@@ -25,22 +25,21 @@
               {{ t('home.hero.subtitle') }}
             </p>
 
-            <div class="mt-5 flex w-full flex-row items-center justify-center gap-2 sm:w-auto sm:gap-3 lg:justify-start">
+            <div class="home-hero__actions mt-5 flex w-full flex-row items-center justify-center gap-2 sm:w-auto sm:gap-3 lg:justify-start">
               <NuxtLink
                 :to="`${localePath('/guides/wheelset-buyers')}#wheelset-guide-navigation`"
                 class="premium-button premium-button--active home-hero__cta inline-flex min-w-0 flex-1 items-center justify-center sm:w-auto sm:flex-none"
                 @click.capture="scrollToHomepageSectionFromHeroLink($event, 'home-buying-path')"
               >
                 <Icon name="lucide:route" class="mr-2 h-4 w-4" aria-hidden="true" />
-                Find my wheelset
+                {{ t('home.hero.cta.findWheelset') }}
               </NuxtLink>
               <NuxtLink
                 :to="`${localePath('/shop/flagship-products/carbon-wheelset')}#shop-category-products`"
                 class="premium-button home-hero__cta inline-flex min-w-0 flex-1 items-center justify-center sm:w-auto sm:flex-none"
-                @click.capture="scrollToHomepageSectionFromHeroLink($event, 'featured-products')"
               >
                 <Icon name="lucide:shopping-bag" class="mr-2 h-4 w-4" aria-hidden="true" />
-                Shop best sellers
+                {{ t('home.hero.cta.shopBestSellers') }}
               </NuxtLink>
             </div>
           </div>
@@ -192,6 +191,32 @@ const retryHomeHeroVisualShowcase = () => {
     width: 0.9rem;
     height: 0.9rem;
     margin-right: 0.35rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .home-hero__actions {
+    min-height: 3.25rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--tz-text-primary) 4%, transparent);
+  }
+
+  .home-hero__cta {
+    min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  .home-hero__content,
+  .home-hero__media {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .home-hero__media {
+    overflow-x: clip;
+    overflow-y: visible;
   }
 }
 

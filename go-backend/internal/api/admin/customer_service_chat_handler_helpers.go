@@ -210,6 +210,7 @@ func adminCustomerServiceConversationResponse(item ticket.Ticket, summary *servi
 	lastMessage := ""
 	lastMessageTime := item.UpdatedAt
 	unreadCount := max(item.CustomerServiceUnreadCount, 0)
+	unrepliedCount := max(item.CustomerServiceUnrepliedCount, 0)
 	for _, message := range item.Messages {
 		if message.Content != "" {
 			lastMessage = message.Content
@@ -246,6 +247,7 @@ func adminCustomerServiceConversationResponse(item ticket.Ticket, summary *servi
 		"status_version":    item.StatusVersion,
 		"display_status":    adminCustomerServiceDisplayStatus(item.Status),
 		"unread_count":      unreadCount,
+		"unreplied_count":   unrepliedCount,
 		"inbox_archived":    item.CustomerServiceInboxArchivedAt != nil,
 		"archived_at":       item.CustomerServiceInboxArchivedAt,
 		"last_message":      lastMessage,

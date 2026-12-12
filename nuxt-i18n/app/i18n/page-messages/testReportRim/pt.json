@@ -1,0 +1,167 @@
+{
+  "title": "Teste de aro",
+  "intro": "Esta seção resume como nossos aros de carbono são validados em nosso laboratório interno, incluindo resistência, impacto, pressão de inflação, carga radial, tensão do orifício do raio, inspeção de peças de corte e verificações de planicidade por raios X.",
+  "navigation": {
+    "previousTests": "Role para testes anteriores",
+    "nextTests": "Role para testes posteriores"
+  },
+  "labels": {
+    "purpose": "Objetivo:",
+    "testMethod": "Método de teste:",
+    "criteriaForEvaluation": "Critérios para Avaliação:",
+    "evaluationCriteria": "Critérios de avaliação:"
+  },
+  "media": {
+    "videoTitle": "{test} vídeo",
+    "videoPending": "Vídeo a ser adicionado",
+    "photoTitle": "{test} fotos",
+    "photoPending": "Foto {number} a ser adicionada",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Alternar entre vídeo e fotos {test}"
+  },
+  "tests": {
+    "strength": {
+      "title": "Teste de força",
+      "media": {
+        "videoCaption": "Fixação do aro, carregamento estático e sequência de carregamento cíclico.",
+        "photoCaption": "Equipamento de carregamento, posições de teste e aro após o teste."
+      },
+      "purpose": "Verifique a capacidade do aro de suportar cargas estáticas e dinâmicas, garantindo que não ocorra nenhuma falha estrutural durante a condução.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixe o aro ou rodado completo no dispositivo de teste.",
+        "Aplique uma carga estática vertical ao aro, normalmente na faixa de 600-1000 N (aproximadamente 60-100 kgf) e mantenha por um período especificado (por exemplo, 1 minute).",
+        "Conduza carregamento cíclico dinâmico, por exemplo, aplicando forças alternadas de 300-400 N sobre 100,000 cycles para simular condições de pilotagem de longo prazo."
+      ],
+      "criteria": [
+        "O aro não deve apresentar rachaduras, fraturas ou falhas estruturais permanentes.",
+        "A deformação permitida deve permanecer dentro dos limites especificados (por exemplo, desvio radial ≤ 1.0 mm, desvio lateral ≤ 1.5 mm).",
+        "Após o teste, o aro deve manter total integridade funcional."
+      ]
+    },
+    "impact": {
+      "title": "Teste de impacto",
+      "media": {
+        "videoCaption": "Teste a configuração, a sequência de queda e o aro sob impacto.",
+        "photoCaption": "Localização do impacto e condição do aro após teste."
+      },
+      "purpose": "Simula impactos externos (por exemplo, choques com rochas ou aterrissagens) para avaliar a resistência do aro e a integridade estrutural.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixe o aro ou o rodado completo no dispositivo de teste.",
+        "Solte um corpo de impacto padronizado (por exemplo, uma massa de aço 22.5 kg) de uma altura de 300 mm no aro.",
+        "Posicione o ponto de impacto entre os orifícios dos raios ou em uma seção fraca representativa do aro para replicar os impactos de pilotagem no mundo real."
+      ],
+      "criteria": [
+        "O aro não deve apresentar rachaduras, fraturas ou deformações severas.",
+        "Amassados ou arranhões locais devem permanecer dentro dos limites especificados (por exemplo, profundidade do amassado ≤ 2.0 mm).",
+        "Após o impacto, o aro deve manter total funcionalidade, garantindo montagem e pilotagem seguras do pneu."
+      ]
+    },
+    "inflation": {
+      "title": "Teste de pressão de inflação",
+      "media": {
+        "videoCaption": "Montagem de pneus, inflação escalonada, leituras de pressão e observações de retenção de pressão.",
+        "photoCaption": "Assento do talão, paredes laterais do aro, leituras de pressão e condição após o teste."
+      },
+      "purpose": "Avalie a condição do aro, a retenção do talão do pneu e a estabilidade da pressão durante a inflação e manutenção da pressão com um pneu compatível.",
+      "method": [
+        "Verifique os tamanhos do aro e do pneu, o design do talão e os limites de pressão aplicáveis. Registre o modelo de amostra, o tamanho do pneu e o tipo de montagem.",
+        "Instale um pneu, fita de aro e válvula compatíveis de acordo com o protocolo do laboratório. Registre a configuração de vedação para montagens tubeless.",
+        "Aumente a pressão em etapas em um dispositivo de teste de laboratório protegido. Registre a pressão, a condição do aro e o assentamento do talão em cada estágio.",
+        "Mantenha a pressão conforme especificado pelo protocolo de teste confirmado e registre as alterações de pressão. Despressurize e inspecione as paredes laterais, sedes dos talões e área da válvula."
+      ],
+      "criteria": [
+        "Na pressão e no tempo de retenção especificados, as paredes laterais e os assentos do cordão não devem apresentar rachaduras, delaminação ou deformação permanente além dos limites do protocolo.",
+        "Os talões do pneu devem permanecer corretamente assentados sem elevação anormal, deslizamento ou separação dos assentos dos talões.",
+        "Avalie as mudanças de pressão em relação à temperatura, às características do pneu e ao sistema de vedação. Investigue a perda de pressão anormal antes de repetir o teste.",
+        "A pressão alvo, o tempo de espera e os limites numéricos de aceitação são definidos pelo protocolo confirmado e pelos registros de teste para o modelo de aro."
+      ]
+    },
+    "radial": {
+      "title": "Teste de carga radial",
+      "media": {
+        "videoCaption": "Carregamento radial, ciclos de carga repetidos e verificações de deformação.",
+        "photoCaption": "Configuração de carga radial, aplicação de força e verificações de deformação do aro."
+      },
+      "purpose": "Testa a deformação do aro e a capacidade de carga sob forças verticais para garantir segurança e durabilidade.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixe o aro ou o rodado completo no dispositivo de teste.",
+        "Aplique uma carga estática vertical, normalmente 1000-1200 N (aproximadamente 100-120 kgf) e mantenha por um período especificado (por exemplo, 1 minute).",
+        "Conduza carregamento cíclico dinâmico, por exemplo, aplicando forças alternadas de 600-800 N sobre 100,000 cycles para simular tensões verticais de longo prazo durante a condução."
+      ],
+      "criteria": [
+        "O aro não deve apresentar rachaduras, fraturas ou falhas estruturais permanentes.",
+        "A deformação radial deve permanecer dentro dos limites especificados (por exemplo, desvio radial ≤ 1.0 mm).",
+        "Após o teste, o aro deve manter total funcionalidade, garantindo montagem segura do pneu e desempenho de pilotagem."
+      ]
+    },
+    "holeTension": {
+      "title": "Teste de tensão do furo",
+      "media": {
+        "videoCaption": "Posição de carregamento do furo do raio e sequência de teste de tração.",
+        "photoCaption": "Fixação do orifício do raio e a condição da área carregada."
+      },
+      "purpose": "Avalia a capacidade do aro de suportar a tensão do raio sob cargas estáticas e dinâmicas, garantindo durabilidade e segurança das interfaces dos raios.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Prenda o aro no dispositivo de teste e aplique parafusos padronizados ou dispositivos de tração nas posições dos furos dos raios.",
+        "Aplique uma carga de tração estática a cada furo do raio, normalmente 1000-1200 N (aproximadamente 100-120 kgf) e mantenha por um período especificado (por exemplo, 1 minute).",
+        "Conduza carga de tração cíclica dinâmica, por exemplo, aplicando forças alternadas de 600-800 N sobre 100,000 cycles para simular variações de longo prazo na tensão do raio durante a condução."
+      ],
+      "criteria": [
+        "Nenhuma rachadura, fratura ou falha estrutural permanente deve ocorrer ao redor dos furos dos raios.",
+        "A deformação local deve permanecer dentro dos limites especificados (por exemplo, alteração do diâmetro do furo ≤ 0.2 mm).",
+        "Após o teste, o aro deve manter total funcionalidade, garantindo instalação e uso seguros dos raios."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Teste de peças de corte de aro",
+      "media": {
+        "videoCaption": "Amostragem, inspeção e medição da seção do aro.",
+        "photoCaption": "Seções transversais do aro, disposição interna e detalhes de espessura da parede."
+      },
+      "purpose": "Analise as seções transversais do aro cortando uma porção para avaliar características internas e externas, garantindo o cumprimento dos padrões dimensionais e de qualidade.",
+      "method": [
+        "Corte seções representativas do aro em pontos críticos (por exemplo, área do furo do raio, seção da junta, superfície de frenagem).",
+        "Examine as seções transversais ampliadas ou com ferramentas de medição de precisão.",
+        "Identifique quaisquer rebarbas, arestas vivas, irregularidades ou desvios na espessura da parede, distribuição do material ou especificações dimensionais.",
+        "Compare as medições com as tolerâncias do projeto (por exemplo, espessura da parede ±0.1 mm, diâmetro do furo ±0.05 mm)."
+      ],
+      "criteria": [
+        "Sem rebarbas ou arestas vivas que possam comprometer a segurança dos raios ou dos pneus.",
+        "Os desvios dimensionais devem permanecer dentro das tolerâncias especificadas.",
+        "As superfícies internas e externas devem ser lisas e consistentes, sem vazios, rachaduras ou inclusões.",
+        "As seções do aro devem demonstrar uniformidade e conformidade com os padrões de qualidade antes da aprovação para produção em massa."
+      ]
+    },
+    "xray": {
+      "title": "Inspeção de planicidade por raios X",
+      "media": {
+        "videoCaption": "Posicionamento de raios X, geração de imagens e inspeção de estrutura interna.",
+        "photoCaption": "Imagens de raios X para verificação de estrutura interna e planicidade."
+      },
+      "purpose": "Avalie o nivelamento interno e a uniformidade estrutural da borda usando imagens de raios X de alta resolução. Este teste não destrutivo garante que defeitos ocultos não comprometam o desempenho ou a segurança.",
+      "method": [
+        "Coloque o aro em um sistema de inspeção por raios X de alta resolução.",
+        "Capture imagens de seção transversal e de perfil completo do aro para avaliar a geometria interna.",
+        "Analise imagens em busca de inconsistências, como deformações, vazios, inclusões ou distribuição irregular de material.",
+        "Compare os resultados com as especificações do projeto (por exemplo, tolerância de planicidade ≤ 0.2 mm, espessura de parede uniforme dentro de ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Sem vazios internos, rachaduras ou inclusões que possam enfraquecer a estrutura do aro.",
+        "Os desvios de planicidade devem permanecer dentro das tolerâncias especificadas.",
+        "A distribuição do material deve ser uniforme, garantindo resistência e durabilidade consistentes.",
+        "O aro deve passar pela inspeção sem exigir amostragem destrutiva, confirmando a qualidade da produção."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Isenção de responsabilidade",
+    "body": {
+      "0": "Escolhemos apenas uma amostra para cada relatório de teste e os resultados provavelmente variarão conforme os diâmetros do aro mudam. Observe que as diferenças entre os modelos nos resultados dos testes são especialmente projetadas por nossos engenheiros para os usos pretendidos.",
+      "1": "Todos os resultados dos testes desta seção são baseados em nossos critérios de laboratório e são implementados em nossas instalações de testes bem estabelecidas. Nossa equipe é responsável apenas pelos próprios resultados dos testes, que não podem ser comparados com outras marcas ou similares."
+    }
+  }
+}

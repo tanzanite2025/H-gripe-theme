@@ -1,0 +1,78 @@
+{
+  "title": "Visão geral da compra de rodados",
+  "readyTitle": "Pronto para comprar após as verificações?",
+  "readyBody": "QUICKBUY permite que você comece a selecionar produtos relacionados a rodas neste guia e, em seguida, revise os itens selecionados antes de adicioná-los ao carrinho ou efetuar o pagamento. Você também pode verificar as categorias de componentes, ajuste do freehub, instalação tubeless, opções de aparência e logotipo, serviço de construção de rodas e notas de segurança antes de fazer o pedido.",
+  "startQuickBuy": "Iniciar QUICKBUY",
+  "step1": {
+    "title": "Comece com o uso de equitação",
+    "body": "Uma escolha útil de rodado começa com a bicicleta e o estilo de pilotagem, não com uma única especificação. Decida se a construção é principalmente para velocidade em estrada, escalada, conforto em cascalho, controle de trilha, carga e-bike ou uma roda de reposição que deve corresponder a uma configuração existente.",
+    "road": {
+      "title": "Estrada / escalada",
+      "body": "Priorize peso menor, manuseio previsível e uma profundidade de aro adequada ao vento e ao terreno locais."
+    },
+    "gravel": {
+      "title": "Cascalho / todo-o-terreno",
+      "body": "Priorize o volume do pneu, a durabilidade do aro e uma configuração que permaneça confortável em superfícies mistas."
+    },
+    "mtb": {
+      "title": "MTB / trilha",
+      "body": "Priorize a resistência ao impacto, a contagem de raios, o padrão do cubo e as peças de reposição que podem ser reparadas."
+    },
+    "replacement": {
+      "title": "Roda de substituição",
+      "body": "Combine primeiro o eixo existente, a montagem do freio, o cubo livre, a profundidade do aro, a contagem de raios e a folga do pneu."
+    }
+  },
+  "step2": {
+    "title": "Verifique as especificações que podem bloquear a compatibilidade",
+    "body": "Use essas ferramentas rápidas para estimar as principais opções de compatibilidade antes de fazer o pedido. As páginas detalhadas abrem em uma nova aba, para que você possa manter esse caminho de compra aberto enquanto verifica a explicação completa.",
+    "tireWidth": {
+      "title": "Largura do pneu e ajuste do aro",
+      "body": "Confirme se o tamanho do pneu desejado pode funcionar com a largura interna do aro e a folga do quadro. Use a alternância do sistema de aro para visualizar a recomendação de largura interna TSS ou TC do modelo de engenharia de back-end.",
+      "helperTitle": "Verificação rápida da largura do pneu e do aro",
+      "helperDescription": "Insira a largura do pneu que você planeja usar e escolha o sistema de aro. Esta é uma verificação rápida de largura, não uma calculadora separada entre tubo e sem câmara.",
+      "button": "Tabela de largura dos pneus"
+    },
+    "tireSystem": {
+      "title": "Verificação de tubo, tubeless e tubular",
+      "body": "Depois de verificar a linha de largura, confirme o sistema real de pneu/jante. Um clincher de freio de aro, aro TC pronto para tubeless, aro TSS sem gancho e aro tubular podem usar diferentes designs de leito de aro; tubeless e hookless precisam de aprovação de pneus e limites de pressão, enquanto tubular é um sistema de pneus colados separado.",
+      "button": "Sistemas de pneus"
+    },
+    "freehub": {
+      "title": "Corpo do freehub",
+      "body": "Combine o corpo do freehub com o padrão do cassete antes de escolher os cubos ou um rodado completo.",
+      "helperTitle": "Localizador rápido Freehub",
+      "helperDescription": "Selecione a marca do sistema de transmissão e o conjunto de grupos para estimar o corpo do freehub que você pode precisar antes de abrir a seção de compatibilidade completa.",
+      "button": "Guia freehub"
+    }
+  },
+  "step3": {
+    "title": "Então escolha como configurar e comprar",
+    "body": "Assim que as principais verificações de compatibilidade forem concluídas, passe para o caminho do pedido real. Use QUICKBUY para um fluxo rápido de seleção de produtos ou abra as seções de rodados abaixo quando precisar confirmar peças, sistemas de pneus, aparência, construção de rodas e serviços personalizados ou verificações de segurança antes da instalação.",
+    "quickBuy": {
+      "title": "Configure e compre com QUICKBUY",
+      "body": "Abra o construtor QUICKBUY para selecionar produtos disponíveis relacionados ao rodado, revise os itens selecionados e adicione-os ao carrinho ou vá diretamente para o pagamento.",
+      "button": "Iniciar QUICKBUY"
+    },
+    "custom": {
+      "title": "Precisa de trabalho personalizado",
+      "body": "Para configurações de tainha, substituições de rodas dianteiras ou traseiras simples ou perfis de aro mistos que precisam de confirmação antes da compra, construção de rodas abertas e serviços personalizados.",
+      "button": "Construção e serviços personalizados"
+    },
+    "safety": {
+      "title": "Segurança antes de andar",
+      "body": "Antes da instalação ou da primeira viagem, revise as verificações de segurança específicas do rodado: alavancas plásticas dos pneus, verificações de torque e pastilhas de freio, inspeção de impacto, tensão dos raios e sinais de alerta de parada.",
+      "button": "Verificações de segurança"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Abre o menu inferior QUICKBUY; a opção de seleção direta abre o construtor de seleção de produtos de rodados existente.",
+    "tireWidthGuideNewTab": "Abre a tabela de largura do pneu em uma nova guia para detalhes do aro TC com gancho e TSS sem gancho.",
+    "tireSystemGuideNewTab": "Abre o guia do sistema de pneus em uma nova guia para orientação com câmara, sem câmara, sem gancho e tubular.",
+    "freehubGuideNewTab": "Abre a guia Escolher freehub em uma nova guia para orientação de compatibilidade de freehub.",
+    "safetyInstructionsTab": "Muda para a guia Instruções de segurança para instalação do rodado e verificações de segurança antes da viagem.",
+    "mulletQuickBuyEntry": "Abre o popover de entrada QUICKBUY da seção Mullet Wheelsets para um caminho de pedido de rodados de tamanho misto.",
+    "singleWheelChat": "Abre o widget de bate-papo para uma única consulta de substituição ou personalização de roda dianteira ou traseira.",
+    "sampleAssemblyTab": "Muda para a guia Construção de rodas e construções personalizadas para conjuntos de rodas tainhas, personalização de roda única e perfis de aro mistos."
+  }
+}

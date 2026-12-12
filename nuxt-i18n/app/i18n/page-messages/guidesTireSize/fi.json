@@ -1,0 +1,79 @@
+{
+  "title": "Näin luet renkaan kokomerkintöjä",
+  "actions": {
+    "title": "Jatka rengasoppaaseen",
+    "schwalbeSelector": "Schwalbe-rengashaku",
+    "chooseTire": "Näin valitset renkaan",
+    "chooseInnerTube": "Näin valitset sisärenkaan"
+  },
+  "calculator": {
+    "title": "Rengaskokojen muunnin",
+    "description": "Valitse mikä tahansa merkintä, niin kaksi muuta päivittyvät automaattisesti. Samannimisissä vaihtoehdoissa näytetään myös ETRTO-arvo.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Tuuma / brittiläinen",
+      "french": "Ranskalainen"
+    },
+    "resultLabel": "Nykyinen vastaavuus",
+    "note": "Tässä näytetään vain yleisiä yhdistelmiä, joissa kaikki kolme merkintää ovat käytössä. Tunnista koko taulukon avulla ja tarkista ennen asennusta vanne, rungon välys ja valmistajan yhteensopivuusohjeet."
+  },
+  "images": {
+    "overviewAlt": "Kaavio polkupyörän renkaan ETRTO-, tuuma- ja ranskalaisista kokomerkinnöistä"
+  },
+  "standards": {
+    "title": "Aloita kolmesta yleisestä merkinnästä",
+    "description": "Yhdessä renkaassa voi olla kaikki kolme merkintää. Ne kuvaavat samaa kokoa, mutta niiden tarkkuus ja käyttötarkoitus vaihtelevat: tarkista vanne ensin ETRTO-merkinnällä ja käytä tuuma- ja ranskalaisia merkintöjä pakkauksen tai renkaan kyljen tietojen tulkitsemiseen.",
+    "etrto": {
+      "name": "ETRTO / ISO -merkintä",
+      "example": "esim. 37-622",
+      "description": "Merkintä tarkoittaa leveyttä ja renkaan bead seat -halkaisijaa (BSD), molemmat millimetreinä. Koossa 37-622 luku 37 on nimellisleveys ja 622 BSD. Tarkista vanteen sopivuutta arvioidessasi ensin toinen luku."
+    },
+    "inch": {
+      "name": "Tuumamerkintä / brittiläinen merkintä",
+      "example": "esim. 28 x 1.40",
+      "description": "Perinteinen ulkohalkaisijan × leveyden merkintä, jonka arvot ovat yleensä likimääräisiä. Sama tuumanimi voi tarkoittaa eri BSD-arvoja, joten tarkista ETRTO vanhaa rengasta tai pakkausta lukiessasi."
+    },
+    "french": {
+      "name": "Ranskalainen merkintä",
+      "example": "esim. 700 x 35C",
+      "description": "Ulkohalkaisija × leveys -merkintä, jota seuraa kirjainkoodi, kuten 700 × 35C. C ilmaisee vanteen halkaisijaluokan. Merkintä on yleinen maantie- ja gravel-renkaissa, mutta se ei korvaa ETRTO/BSD-merkintää."
+    }
+  },
+  "availability": {
+    "title": "Yleisten kokomerkintöjen hakemisto",
+    "description": "Merkinnät on ryhmitelty yleisten vannekokojen mukaan. Avaa ryhmä nähdäksesi samaan kokoon käytetyt nimet.",
+    "sizeCount": "{count} kokomerkintöjen yhdistelmää",
+    "sizeCountSingular": "{count} kokomerkintöjen yhdistelmä",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Tuumakoko",
+      "french": "Ranskalainen / muu"
+    },
+    "groups": {
+      "12-inch": "12 tuumaa",
+      "14-inch": "14 tuumaa",
+      "16-inch": "16 tuumaa",
+      "17-inch": "17 tuumaa",
+      "18-inch": "18 tuumaa",
+      "20-inch": "20 tuumaa",
+      "22-inch": "22 tuumaa",
+      "24-inch": "24 tuumaa",
+      "25-inch": "25 tuumaa",
+      "26-inch": "26 tuumaa",
+      "27-inch": "27 tuumaa",
+      "27-5-inch": "27.5 tuumaa / 650B",
+      "28-inch": "28 tuumaa / 700C",
+      "29-inch": "29 tuumaa"
+    }
+  },
+  "mystery": {
+    "title": "Miksi sekä 28 että 29 tuumaa voivat tarkoittaa 622:ta",
+    "same": "Sama",
+    "innerDiameter": "Renkaan bead seat -halkaisija (BSD)",
+    "sameDescription": "Sekä 28-tuumaisissa retki- tai maantierenkaissa että 29-tuumaisissa MTB-renkaissa voi olla 622 mm:n BSD. Sopivuuteen vaikuttavat edelleen leveys, rungon välys ja renkaan tarkka rakenne.",
+    "contextTitle": "Historia ja tausta",
+    "contextBody": "28 tuumaa on perinteinen eurooppalainen retkipyörän koko. 29 tuumaa on Yhdysvalloissa käyttöön otettu markkinointinimi suurikokoisille MTB-renkaille, joiden ulkohalkaisija on asennettuina noin 29 tuumaa.",
+    "realityTitle": "Todellisuus",
+    "realityBody": "Molemmat nimitykset ovat epätarkkoja. Kapean 28-tuumaisen maantierenkaan ulkohalkaisija voi olla noin 26 tuumaa, kun taas vähintään 60 mm leveä MTB-rengas voi olla lähes 30 tuumaa."
+  }
+}

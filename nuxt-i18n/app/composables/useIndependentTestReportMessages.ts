@@ -2,9 +2,6 @@ import { computed, onServerPrefetch, toValue, watch, type MaybeRefOrGetter } fro
 import { useI18n, useNuxtApp, useState } from '#imports'
 import type { NuxtApp } from '#app'
 import { usePageMessages } from '~/composables/usePageMessages'
-import englishTestReportDialogMessages from '~/i18n/page-messages/testReportDialog/en.json'
-import simplifiedChineseTestReportDialogMessages from '~/i18n/page-messages/testReportDialog/zh_cn.json'
-import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 
 // 每个 Nuxt 应用（SSR 时每个请求）独立缓存，多个测试实例共用同一次翻译加载。
 const testReportMessageLoadersByNuxtApplication = new WeakMap<NuxtApp, Map<string, ReturnType<typeof usePageMessages>>>()
@@ -40,15 +37,6 @@ export function useIndependentTestReportMessages(messageNamespace: MaybeRefOrGet
     const hydratedMessages = hydratedTestReportMessages.value[messageCacheKey]
     if (hydratedMessages) {
       nuxtApp.$i18n.mergeLocaleMessage(requestedLocale, { [namespace]: hydratedMessages })
-      return
-    }
-    // 弹窗外壳的短文案随组件加载，内容或翻译请求失败时仍可关闭和重试。
-    if (namespace === 'testReportDialog') {
-      const interfaceMessages = isSimplifiedChineseStorefrontLocale(requestedLocale)
-        ? simplifiedChineseTestReportDialogMessages
-        : englishTestReportDialogMessages
-      nuxtApp.$i18n.mergeLocaleMessage(requestedLocale, { [namespace]: interfaceMessages })
-      hydratedTestReportMessages.value[messageCacheKey] = interfaceMessages
       return
     }
     await currentTestReportMessageLoader.value.loadPageMessages(requestedLocale)

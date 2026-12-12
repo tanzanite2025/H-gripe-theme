@@ -1,0 +1,185 @@
+{
+  "title": "montage-instructies voor wielsets",
+  "homePreview": {
+    "viewGuide": "Bekijk de volledige wielbouwgids",
+    "opensInNewTab": "(opent in een nieuw tabblad)",
+    "preparationAndLacing": {
+      "step": "01 / Vetersluiting",
+      "title": "Controleer de onderdelen en veter het wiel",
+      "description": "Controleer de velg, naaf, spaken en nippels en rijg vervolgens het gespecificeerde patroon.",
+      "visualLabel": "Onderdelen",
+      "visualValue": "SPAKENPATROON"
+    },
+    "spokeTension": {
+      "step": "02 / Spanning",
+      "title": "Balanceer de spanning aan elke kant",
+      "description": "Verhoog de spanning stapsgewijs en vergelijk spaken aan dezelfde kant met een meter.",
+      "visualLabel": "Spaakspanning",
+      "visualValue": "DEZELFDE KANT"
+    },
+    "truingAndDish": {
+      "step": "03 / Richten",
+      "title": "Controleer de slingering en centrering van de velg",
+      "description": "Meet de laterale en radiale slingering en controleer vervolgens de velgcentrering bij de naaf.",
+      "visualLabel": "Uitlijning",
+      "visualValue": "SLAG EN CENTRERING"
+    },
+    "stressRelief": {
+      "step": "04 / Stressverlichting",
+      "title": "Controleer opnieuw na spanningsontlasting",
+      "description": "Herhaal de spanningsontlasting en metingen totdat de spaakspanning en wielrichting stabiel zijn.",
+      "visualLabel": "Spanningsontlasting",
+      "visualValue": "OPNIEUW GECONTROLEERD"
+    },
+    "finalInspection": {
+      "step": "05 / Inspectie",
+      "title": "Inspecteer het voltooide wiel",
+      "description": "Controleer de uiteindelijke spanning en schotel en draai vervolgens aan het wiel om een soepele rotatie te controleren.",
+      "visualLabel": "Kwaliteitscontrole",
+      "visualValue": "EINDCONTROLE"
+    },
+    "packing": {
+      "step": "06 / Verpakking",
+      "title": "Match de bestelling en het pakket",
+      "description": "Monteer het velglint en de banden zoals gespecificeerd en controleer vervolgens de constructie aan de hand van de bestelling voordat u het inpakt.",
+      "visualLabel": "Bestelconfiguratie",
+      "visualValue": "VOLGENS SPECIFICATIE"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Voorbereiding",
+      "items": [
+        "Inspecteer alle componenten om er zeker van te zijn dat ze intact zijn (velg, naaf, spaken, nippels).",
+        "We gebruiken onze zelfontwikkelde semi-automatische wielrichtstandaard, waarmee centreringsaanpassingen mogelijk zijn zonder dat er een schotelgereedschap nodig is, samen met de Xieda-spaakspanningsmeter en verschillende andere gereedschappen die we zelf hebben ontworpen."
+      ],
+      "images": [
+        {
+          "alt": "Zelfontwikkelde wielrichtstandaard",
+          "caption": "Richtstandaard"
+        },
+        {
+          "alt": "Gereedschap voor het bouwen van wielen",
+          "caption": "Bouwgereedschap"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Het wiel vastmaken",
+      "items": [
+        "Steek de spaken in de naafflens volgens het geselecteerde veterpatroon (bijv. 3-cross). Gebruik een speciale vetermal om krassen te voorkomen.",
+        "Steek de spaken achtereenvolgens door de velggaten, afwisselend binnen- en buitenspaken om het evenwicht te behouden."
+      ],
+      "images": [
+        {
+          "alt": "Spaakveterproces"
+        },
+        {
+          "alt": "Spaakveterdetail"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Nippels installeren",
+      "items": [
+        "Schroef de nippels op de uiteinden van de spaken en draai ze eerst lichtjes aan.",
+        "Zorg ervoor dat alle spaken correct in zowel de naaf als de velg zitten, met het veterpatroon goed uitgelijnd."
+      ],
+      "note": {
+        "jBendLabel": "J-bocht spaken:",
+        "jBendBody": "volg de standaardoriëntatie van SHIMANO voor plaatsing aan de binnen-/buitenzijde.",
+        "straightPullLabel": "Straight-pull-spaken:",
+        "straightPullBody": "ligt het spaakpatroon vast en wordt het uitsluitend door het naafontwerp bepaald."
+      },
+      "images": [
+        {
+          "alt": "Nippels installeren"
+        },
+        {
+          "alt": "Voltooide nippelinstallatie"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "De spaken spannen",
+      "items": [
+        "Draai de nippels geleidelijk en gelijkmatig vast, waarbij u in meerdere passen rond de velg werkt.",
+        "Gebruik een spanningsmeter om de spaakspanning te controleren, waarbij u langzaam de spanningsverschillen aan dezelfde kant verkleint."
+      ],
+      "images": [
+        {
+          "alt": "Spannippels"
+        },
+        {
+          "alt": "Spaakspanning meten"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Richt het wiel",
+      "items": [
+        "Plaats het wielstel in de richtstandaard (ons eigen richtstation zorgt voor nauwkeurige centrering).",
+        "Pas de spaakspanning aan om laterale afwijkingen (zijwaarts) en radiale afwijkingen (op en neer) te corrigeren.",
+        "Controleer of de velg goed ten opzichte van de naaf is gecentreerd."
+      ],
+      "images": [
+        {
+          "alt": "Zelf ontwikkelde wielbouwapparatuur"
+        },
+        {
+          "alt": "Uitlijnen en controleren van de spanning"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Spanningsontlasting",
+      "items": [
+        "Voer de spanningsontlasting uit met geschikte apparatuur, doorgaans 3–5 keer, totdat de spaakspanning en wielrichting stabiel blijven zonder merkbare veranderingen.",
+        "Als de spaakspanning of wielrichting na de spanningsontlasting verandert, blijf dan afstellen en herhaal het proces totdat beide stabiel zijn."
+      ]
+    },
+    "finalInspection": {
+      "title": "Laatste inspectie",
+      "items": [
+        "Bevestig een uniforme spaakspanning en breng een draadborgmiddel met lage sterkte aan om langdurige stabiliteit van de wielset te garanderen.",
+        "Draai het wiel om te controleren of het soepel draait en goed gecentreerd is.",
+        "Installeer velglint en monteer, indien nodig, de band."
+      ],
+      "complete": "-proces voltooid",
+      "images": [
+        {
+          "alt": "Installatie van tubeless velglint"
+        },
+        {
+          "alt": "Eindverpakking"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Klik om te spelen"
+  },
+  "notes": {
+    "title": "Belangrijke technische opmerkingen",
+    "spokeTension": {
+      "title": "Spaakspanning",
+      "bodyBefore": "Spanningswaarden variëren afhankelijk van specifieke configuraties. Typische bereiken zijn",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Spanningsverschillen aan dezelfde kant moeten over het algemeen binnen zijn",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Controleer het spanningsbereik van verschillende wielstellen",
+    "tolerances": {
+      "title": "Toleranties",
+      "lateralRadial": "Laterale/radiale slingering:",
+      "dishOffset": "Schotelcompensatie:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Meetstandaarden",
+      "body": "Alle metingen moeten worden gekwantificeerd met behulp van standaardhulpmiddelen. Subjectieve feedback zoals \"visuele indruk\" wordt als technisch onbetrouwbaar beschouwd en het bedrijf behoudt zich het recht voor om in dergelijke gevallen de after-sales service te weigeren."
+    }
+  }
+}

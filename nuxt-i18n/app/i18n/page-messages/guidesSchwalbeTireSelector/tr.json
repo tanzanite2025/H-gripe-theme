@@ -1,58 +1,58 @@
 {
   "seo": {
-    "title": "Schwalbe tire selector | Tanzanite",
-    "description": "Search the sourced Schwalbe tire candidate catalog by model, Article No., ETRTO, or inch designation."
+    "title": "Schwalbe lastik seçici | Tanzanite",
+    "description": "Kaynaklı Schwalbe lastik aday kataloğunu modele, Ürün Numarasına, ETRTO'ya veya inç tanımına göre arayın."
   },
-  "kicker": "Official catalog lookup",
-  "title": "Schwalbe tire selector",
+  "kicker": "Resmi katalog araması",
+  "title": "Schwalbe lastik seçici",
   "sectionTabs": {
-    "label": "Page sections",
-    "intro": "Introduction",
-    "search": "Search"
+    "label": "Sayfa bölümleri",
+    "intro": "Giriş",
+    "search": "Arama"
   },
-  "wheelSizeTabsLabel": "Wheel size navigation",
-  "allWheelSizes": "All wheel sizes",
-  "multipleWheelSizes": "Multiple wheel sizes selected",
-  "wheelSizeDialogTitle": "Select wheel size",
-  "wheelSizeDialogClose": "Close wheel size selector",
+  "wheelSizeTabsLabel": "Tekerlek boyutu navigasyonu",
+  "allWheelSizes": "Tüm tekerlek boyutları",
+  "multipleWheelSizes": "Birden fazla tekerlek boyutu seçildi",
+  "wheelSizeDialogTitle": "Tekerlek boyutunu seçin",
+  "wheelSizeDialogClose": "Tekerlek boyutu seçiciyi kapat",
   "wheelSizeTabOption": "{diameter}\" · BSD {bsd} mm",
   "wheelSizeCard": "{diameter}\" · BSD {bsd} mm · ETRTO {etrto}",
   "search": {
-    "label": "Search the catalog",
-    "placeholder": "Model, Article No., ETRTO, or inch size",
-    "submit": "Search",
-    "clear": "Clear search",
-    "active": "Search: {term}"
+    "label": "Katalogda arama yapın",
+    "placeholder": "Model, Ürün No., ETRTO veya inç boyutu",
+    "submit": "Arama",
+    "clear": "Aramayı temizle",
+    "active": "Arama: {term}"
   },
   "filters": {
     "tireWidthMin": "Min.",
     "tireWidthMax": "Maks.",
     "model": "Model",
-    "allModels": "All models",
-    "catalogFilters": "Filter catalog",
-    "tireWidth": "Tire width",
-    "clearTireWidth": "Clear tire width",
-    "wheelSize": "Wheel size (BSD)",
+    "allModels": "Tüm modeller",
+    "catalogFilters": "Filtre kataloğu",
+    "tireWidth": "Lastik genişliği",
+    "clearTireWidth": "Temiz lastik genişliği",
+    "wheelSize": "Tekerlek boyutu (BSD)",
     "wheelSizeOption": "{diameter}\" (BSD {bsd} mm)",
-    "beadSeatDiameter": "Wheel rim diameter (BSD)",
+    "beadSeatDiameter": "Jant çapı (BSD)",
     "minimumLoad": "Lastik başına minimum taşıma kapasitesi",
     "minimumLoadHint": "Tek bir lastiğin üretici tarafından belirtilen yük değeriyle karşılaştırılır. Bu, sürücü için bir ağırlık sınırı değildir; sürücü, bisiklet ve ekipman yükü ön ve arka lastiklere dağıtılır.",
-    "casingConstruction": "Casing construction",
-    "radialGroup": "Casing orientation",
-    "radialAll": "ALL",
-    "radial": "Radial",
-    "bead": "Bead",
-    "beadAll": "ALL",
-    "seal": "Seal",
-    "sealAll": "ALL",
-    "eBikeRating": "E-Bike marking",
-    "eBikeRatingAll": "ALL",
-    "eBikeUnrated": "No E-Bike marking listed",
-    "color": "Color",
-    "compound": "Compound",
-    "clearFilters": "Clear filters",
-    "sortWeightAscendingAria": "Sort by weight, light to heavy",
-    "sortWeightDescendingAria": "Sort by weight, heavy to light",
+    "casingConstruction": "Gövde yapısı",
+    "radialGroup": "Muhafaza yönü",
+    "radialAll": "TÜMÜ",
+    "radial": "Radyal",
+    "bead": "Boncuk",
+    "beadAll": "TÜMÜ",
+    "seal": "Mühür",
+    "sealAll": "TÜMÜ",
+    "eBikeRating": "E-Bisiklet işaretleme",
+    "eBikeRatingAll": "TÜMÜ",
+    "eBikeUnrated": "Listelenen E-Bisiklet işareti yok",
+    "color": "Renk",
+    "compound": "Bileşik",
+    "clearFilters": "Filtreleri temizle",
+    "sortWeightAscendingAria": "Ağırlığa göre sıralayın, hafiften ağıra",
+    "sortWeightDescendingAria": "Ağırlığa göre, ağırdan hafife doğru sıralayın",
     "openFilters": "Filtreler",
     "dialogTitle": "Kataloğu filtrele",
     "closeFilters": "Filtreleri kapat",
@@ -65,432 +65,432 @@
     "selectedCount": "{count} seçildi"
   },
   "rimWidth": {
-    "recommendationLabel": "Engineering best-fit rim inner-width options",
-    "referenceLabel": "Engineering reference rim inner width",
-    "hooked": "Hooked rim",
-    "hookless": "Hookless rim",
-    "noRecommendation": "No exact recommendation for this tire width",
-    "sourceNote": "These inner-width options come from the shared engineering model. The Hookless row appears only when Schwalbe explicitly supports the model. Check the exact rim maker's tire, pressure, and Hookless requirements before fitting."
+    "recommendationLabel": "En uygun jant iç genişlik seçeneklerinin mühendisliği",
+    "referenceLabel": "Mühendislik referansı jant iç genişliği",
+    "hooked": "Kancalı jant",
+    "hookless": "Kancasız jant",
+    "noRecommendation": "Bu lastik genişliği için kesin bir öneri yok",
+    "sourceNote": "Bu iç genişlik seçenekleri, paylaşılan mühendislik modelinden gelir. Kancasız satır yalnızca Schwalbe modeli açıkça desteklediğinde görünür. Takmadan önce jant üreticisinin lastiğini, basıncını ve Kancasız gereksinimlerini tam olarak kontrol edin."
   },
-  "summary": "{count} candidate records · page {page} of {totalPages}",
+  "summary": "{count} aday kayıtları · {totalPages}  sayfasının {page} sayfası",
   "pagination": {
-    "label": "Catalog pages",
-    "previous": "Previous catalog page",
-    "next": "Next catalog page"
+    "label": "Katalog sayfaları",
+    "previous": "Önceki katalog sayfası",
+    "next": "Sonraki katalog sayfası"
   },
   "states": {
-    "loading": "Loading the official catalog snapshot…",
-    "error": "The catalog could not be loaded right now.",
-    "retry": "Try again",
-    "empty": "No catalog candidates are available.",
-    "noResults": "No candidates match this single search term.",
-    "noFilterResults": "No candidates match these filters.",
-    "clearDrawerFilters": "Clear drawer filters"
+    "loading": "Resmi kataloğun anlık görüntüsü yükleniyor…",
+    "error": "Katalog şu anda yüklenemiyor.",
+    "retry": "Tekrar deneyin",
+    "empty": "Katalog adayı mevcut değil.",
+    "noResults": "Bu tek arama terimiyle eşleşen aday yok.",
+    "noFilterResults": "Bu filtrelerle eşleşen aday yok.",
+    "clearDrawerFilters": "Çekmece filtrelerini temizle"
   },
   "status": {
-    "listed": "Store product exists",
-    "candidate": "Catalog candidate"
+    "listed": "Mağaza ürünü mevcut",
+    "candidate": "Katalog adayı"
   },
   "fields": {
-    "weight": "Weight",
-    "pressure": "Pressure",
-    "load": "Load",
+    "weight": "Ağırlık",
+    "pressure": "Basınç",
+    "load": "'yu yükle",
     "epi": "EPI",
-    "version": "Version",
-    "compound": "Compound",
-    "bead": "Bead",
-    "eBike": "E-Bike",
-    "color": "Color",
-    "seal": "Seal",
-    "tread": "Tread",
+    "version": "Sürüm",
+    "compound": "Bileşik",
+    "bead": "Boncuk",
+    "eBike": "E-Bisiklet",
+    "color": "Renk",
+    "seal": "Mühür",
+    "tread": "Basamak",
     "ean": "EAN"
   },
   "common": {
-    "notProvided": "Not provided"
+    "notProvided": "Sağlanmadı"
   },
   "source": {
-    "checked": "Source checked {date}"
+    "checked": "Kaynak kontrol edildi {date}"
   },
   "telemetry": {
-    "kicker": "Data boundary",
-    "title": "How to read these results",
-    "body": "The catalog is an official-source candidate snapshot. A catalog match is not a promise that the item is in stock or compatible with a particular rim.",
+    "kicker": "Veri sınırı",
+    "title": "Bu sonuçlar nasıl okunur?",
+    "body": "Katalog resmi kaynak aday anlık görüntüsüdür. Katalog eşleşmesi, ürünün stokta olduğuna veya belirli bir jantla uyumlu olduğuna dair bir taahhüt değildir.",
     "points": {
-      "catalog": "Candidate facts come from the stored Schwalbe product-page snapshot.",
-      "sales": "The status chip only reports whether a matching store Product exists; prices and stock are not invented for candidates.",
-      "compatibility": "ETRTO, pressure, and construction values are shown as source facts and do not produce a Hookless or rim-compatibility verdict."
+      "catalog": "Aday bilgileri, saklanan Schwalbe ürün sayfası anlık görüntüsünden gelir.",
+      "sales": "Durum çipi yalnızca eşleşen bir mağaza Ürününün mevcut olup olmadığını bildirir; Fiyatlar ve stoklar adaylara göre icat edilmiyor.",
+      "compatibility": "ETRTO, basınç ve yapı değerleri kaynak gerçekleri olarak gösterilir ve Kancasız veya jant uyumluluğu kararı vermez."
     }
   },
   "telemetryGuide": {
-    "kicker": "SCHWALBE TELEMETRY GUIDE",
-    "title": "2025/2026 technology guide",
-    "subtitle": "Radial casing · protection constructions · ADDIX compounds · Green Marathon materials — explained from official source notes.",
-    "badge": "Official technology notes",
-    "tabListLabel": "Technology topics",
-    "mobileGroupListLabel": "Technology topic groups",
-    "mobileGroupLabel": "Show technology topic group {group}",
-    "collapse": "Collapse guide ▲",
-    "expand": "Expand guide ▼",
-    "disclaimer": "Technical names and descriptions follow the cited official source notes. Model-specific specifications should be verified on the relevant official product page; a technology name alone is not a universal safety or purchase recommendation.",
+    "kicker": "SCHWALBE TELEMETRİ KILAVUZU",
+    "title": "2025/2026 teknoloji kılavuzu",
+    "subtitle": "Radyal kasa · koruma yapıları · ADDIX bileşikleri · Green Marathon malzemeleri — resmi kaynak notlarından açıklanmıştır.",
+    "badge": "Resmi teknoloji notları",
+    "tabListLabel": "Teknoloji konuları",
+    "mobileGroupListLabel": "Teknoloji konu grupları",
+    "mobileGroupLabel": "Teknoloji konu grubunu göster {group}",
+    "collapse": "Kılavuzu daralt ▲",
+    "expand": "Kılavuzu genişlet ▼",
+    "disclaimer": "Teknik isimler ve açıklamalar alıntı yapılan resmi kaynak notlarını takip etmektedir. Modele özgü özellikler ilgili resmi ürün sayfasında doğrulanmalıdır; Bir teknoloji adı tek başına evrensel bir güvenlik veya satın alma önerisi değildir.",
     "tabs": {
-      "radial": "Radial casing",
-      "casing": "Casing construction",
+      "radial": "Radyal kasa",
+      "casing": "Gövde yapısı",
       "green": "Green Marathon",
-      "protection": "Protection Level 1–7",
-      "addix": "ADDIX / Compound",
-      "color": "Color",
-      "compound": "Compound"
+      "protection": "Koruma Seviyesi 1–7",
+      "addix": "ADDIX / Bileşik",
+      "color": "Renk",
+      "compound": "Bileşik"
     },
     "radial": {
-      "label": "Radial casing · official structure",
-      "title": "What changes in a Radial casing",
-      "note": "Schwalbe describes a blunter, near-90° thread angle instead of the roughly 45° cross-ply layout. The casing can deform more selectively and maintain ground contact; at the same air pressure, the contact area is approximately 30% larger. The larger contact area can slightly increase rolling resistance, so the result depends on the model, tread, and setup.",
+      "label": "Radyal kasa · resmi yapı",
+      "title": "Radyal kasa 'da neler değişir?",
+      "note": "Schwalbe, kabaca 45°'lik çapraz kat düzeni yerine, 90°'ye yakın, daha küt bir diş açısını tanımlıyor. Muhafaza daha seçici bir şekilde deforme olabilir ve yerle teması koruyabilir; aynı hava basıncında temas alanı yaklaşık %30 daha büyüktür. Daha geniş temas alanı yuvarlanma direncini bir miktar artırabilir, dolayısıyla sonuç modele, lastik sırtına ve ayarlara bağlıdır.",
       "items": {
         "casing": {
-          "title": "Thread angle",
-          "body": "Traditional bicycle cross-ply casings use an angle of roughly 45°. Radial casing uses a blunter angle approaching 90° while retaining the casing layers and material thickness."
+          "title": "Diş açısı",
+          "body": "Geleneksel bisiklet çapraz katlı kasaları yaklaşık 45°'lik bir açı kullanır. Radyal kasa, kasa katmanlarını ve malzeme kalınlığını korurken 90°'ye yaklaşan küt bir açı kullanır."
         },
         "contact": {
-          "title": "Selective deformation",
-          "body": "The casing can deform more selectively under the tread and keep more rubber in contact with the ground. Schwalbe reports approximately 30% more contact area at the same air pressure."
+          "title": "Seçici deformasyon",
+          "body": "Karkas, lastik sırtının altında daha seçici bir şekilde deforme olabilir ve kauçuğun zeminle daha fazla temas halinde kalmasını sağlayabilir. Schwalbe, aynı hava basıncında yaklaşık %30 daha fazla temas alanı olduğunu bildiriyor."
         },
         "tradeoff": {
-          "title": "Practical trade-off",
-          "body": "The larger contact area can slightly increase rolling resistance. Actual grip, comfort, and control depend on the model, tread, pressure, and riding setup."
+          "title": "Pratik takas",
+          "body": "Daha büyük temas alanı yuvarlanma direncini biraz artırabilir. Gerçek kavrama, konfor ve kontrol modele, lastik sırtına, basınca ve sürüş düzenine bağlıdır."
         }
       }
     },
     "casing": {
-      "label": "Casing construction · catalog glossary",
-      "title": "What the Schwalbe casing construction values mean",
-      "note": "These eight values are the reviewed casing-construction tokens extracted from the catalog version label. They describe the construction or intended-use direction; they are not a universal quality ranking. Radial, V-Guard, RaceGuard, and other protection tokens are separate constructions and remain explained in their own topics.",
+      "label": "Gövde yapısı · katalog sözlüğü",
+      "title": "Schwalbe kasa yapısı değerleri ne anlama gelir?",
+      "note": "Bu sekiz değer, katalog versiyonu etiketinden alınan, gözden geçirilmiş kasa yapımı belirteçleridir. Yapım veya amaçlanan kullanım yönünü açıklarlar; bunlar evrensel bir kalite sıralaması değildir. Radial, V-Guard, RaceGuard ve diğer koruma tokenleri ayrı yapılardır ve kendi konu başlıklarında açıklanmaya devam ederler.",
       "items": {
         "superRace": {
-          "title": "Race-oriented casing",
-          "body": "A light and supple casing direction for racing-focused models. The exact puncture layer, compound, pressure range, and intended use still come from the complete model specification."
+          "title": "Yarış odaklı kasa",
+          "body": "Yarış odaklı modeller için hafif ve esnek bir gövde yönü. Kesin delme katmanı, bileşim, basınç aralığı ve kullanım amacı yine de model spesifikasyonunun tamamından gelir."
         },
         "superGround": {
-          "title": "Balanced cross-country casing",
-          "body": "A balanced construction direction for cross-country and all-round off-road riding, combining low weight with support and everyday durability."
+          "title": "Dengeli arazi tipi kasa",
+          "body": "Arazi sürüşü ve çok yönlü arazi sürüşü için düşük ağırlığı destek ve günlük dayanıklılıkla birleştiren dengeli bir yapı yönü."
         },
         "superTrail": {
-          "title": "Trail-support casing",
-          "body": "A trail-oriented construction direction with more emphasis on casing support and durability for technical off-road riding."
+          "title": "İz destek kasası",
+          "body": "Teknik arazi sürüşü için gövde desteğine ve dayanıklılığa daha fazla önem veren patika odaklı bir inşaat yönü."
         },
         "superDownhill": {
-          "title": "Downhill and gravity casing",
-          "body": "A reinforced gravity/downhill construction direction for demanding impacts and aggressive downhill use."
+          "title": "Yokuş aşağı ve yer çekimi muhafazası",
+          "body": "Zorlu darbeler ve agresif yokuş aşağı kullanım için güçlendirilmiş yerçekimi/yokuş aşağı inşaat yönü."
         },
         "trail": {
-          "title": "TRAIL family label",
-          "body": "The catalog label for a Schwalbe Trail-family construction. It identifies the product family direction; it is not a cross-family performance grade."
+          "title": "TRAIL ailesi etiketi",
+          "body": "Schwalbe Trail ailesi inşaatına ait katalog etiketi. Ürün ailesinin yönünü tanımlar; aileler arası bir performans notu değildir."
         },
         "trailPro": {
-          "title": "TRAIL PRO family label",
-          "body": "The catalog label for a Trail Pro construction. PRO belongs to this family name and must not be read as a universal ranking across all Schwalbe casings."
+          "title": "TRAIL PRO aile etiketi",
+          "body": "Trail Pro yapısı için katalog etiketi. PRO bu aile adına aittir ve tüm Schwalbe kasaları arasında evrensel bir sıralama olarak okunmamalıdır."
         },
         "gravity": {
-          "title": "GRAVITY family label",
-          "body": "The catalog label for a gravity-oriented construction family. It points to demanding gravity and enduro use, while the exact construction remains model-specific."
+          "title": "GRAVITY ailesi etiketi",
+          "body": "Yerçekimi odaklı inşaat ailesi için katalog etiketi. Kesin yapı modele özgü kalırken, zorlu yerçekimi ve enduro kullanımına işaret ediyor."
         },
         "gravityPro": {
-          "title": "GRAVITY PRO family label",
-          "body": "The catalog label for a Gravity Pro construction. PRO is part of the family name, not a universal grade; check the exact model, size, compound, pressure, and protection details."
+          "title": "GRAVITY PRO aile etiketi",
+          "body": "Gravity Pro yapısı için katalog etiketi. PRO evrensel bir kalite değil, aile adının bir parçasıdır; tam modeli, boyutu, bileşiği, basıncı ve koruma ayrıntılarını kontrol edin."
         }
       }
     },
     "green": {
-      "label": "Green Marathon · materials and protection",
-      "title": "What the Green Marathon construction uses",
-      "note": "These cards summarize the official Green Marathon product-page notes. This guide is independent of product records and can be reused wherever the technology needs an explanation.",
+      "label": "Green Marathon · malzemeler ve koruma",
+      "title": "Green Marathon yapısında ne kullanılır?",
+      "note": "Bu kartlar resmi Green Marathon ürün sayfası notlarını özetlemektedir. Bu kılavuz ürün kayıtlarından bağımsızdır ve teknolojinin açıklamaya ihtiyaç duyduğu her yerde yeniden kullanılabilir.",
       "items": {
         "compound": {
           "title": "ADDIX Eco",
-          "body": "The compound notes include recycled industrial carbon black (rCB) and 100% natural rubber."
+          "body": "Bileşik notalar geri dönüştürülmüş endüstriyel karbon siyahı (rCB) ve %100 doğal kauçuk içerir."
         },
         "naturalRubber": {
-          "title": "Natural rubber",
-          "body": "The product page identifies Fair Rubber and describes the use of certified natural-rubber materials."
+          "title": "Doğal kauçuk",
+          "body": "Ürün sayfası Fair Rubber'ı tanımlar ve sertifikalı doğal kauçuk malzemelerin kullanımını açıklar."
         },
         "greenGuard": {
           "title": "GreenGuard · 3 mm",
-          "body": "A flexible 3 mm Indian-rubber puncture layer; the page notes that part of the material comes from recycled sources."
+          "body": "Esnek 3 mm'lik Hint kauçuk delme katmanı; sayfada malzemenin bir kısmının geri dönüştürülmüş kaynaklardan geldiği belirtiliyor."
         },
         "circularMaterials": {
-          "title": "Recycled or renewable materials",
-          "body": "The official page states that 80% of the materials come from recycled or renewable sources."
+          "title": "Geri dönüştürülmüş veya yenilenebilir malzemeler",
+          "body": "Resmi sayfada malzemelerin %80'inin geri dönüştürülmüş veya yenilenebilir kaynaklardan geldiği belirtiliyor."
         }
       }
     },
     "protection": {
-      "label": "Puncture protection · official levels",
-      "title": "Schwalbe Protection Level 1–7",
-      "note": "Schwalbe's official guide presents Protection Levels 1–7, with Super Defense shown as 6+. These are named constructions and reference levels, not a laboratory-wide puncture score; verify the exact construction on the model's official product page.",
+      "label": "Delinmeye karşı koruma · resmi seviyeler",
+      "title": "Schwalbe Koruma Seviyesi 1–7",
+      "note": "Schwalbe'nin resmi kılavuzu Koruma Düzeyleri 1-7'yi sunar; Super Defense 6+ olarak gösterilir. Bunlar, laboratuvar çapında bir delme puanı değil, adlandırılmış yapılar ve referans seviyeleridir; modelin resmi ürün sayfasında tam yapıyı doğrulayın.",
       "items": {
         "level7": {
-          "title": "Level 7 · SmartGuard / Smart DualGuard",
-          "body": "SmartGuard uses an approximately 5 mm insert made from highly elastic special rubber. Smart DualGuard combines a 4 mm special-rubber insert with two layers of RaceGuard nylon fabric. Schwalbe uses the Flat-less designation for these technologies, while noting that a puncture can never be ruled out completely."
+          "title": "Seviye 7 · SmartGuard / Smart DualGuard",
+          "body": "SmartGuard, oldukça elastik özel kauçuktan yapılmış yaklaşık 5 mm'lik bir parça kullanır. Smart DualGuard, 4 mm'lik özel kauçuk parçayı iki kat RaceGuard naylon kumaşla birleştirir. Schwalbe bu teknolojiler için Flat-less tanımını kullanıyor ve bir delinmenin asla tamamen göz ardı edilemeyeceğini belirtiyor."
         },
         "level6Plus": {
-          "title": "Level 6+ · Super Defense",
-          "body": "A reinforced construction with a 6-ply, 67 EPI double carcass, described for reliable puncture protection under high loads and for cargo bikes."
+          "title": "Seviye 6+ · Super Defense",
+          "body": "Yüksek yükler altında güvenilir delinme koruması ve kargo bisikletleri için tanımlanan 6 katlı, 67 EPI çift karkaslı güçlendirilmiş yapı."
         },
         "level6": {
-          "title": "Level 6 · Double Defense",
-          "body": "Combined protection under the tread and on the sidewalls. Official variants include DD V-Guard, DD GreenGuard, and DD RaceGuard with Snake-Skin sidewall fabric."
+          "title": "Seviye 6 · Double Defense",
+          "body": "Sırtın altında ve yanaklarda birleşik koruma. Resmi varyantlar arasında DD V-Guard, DD GreenGuard ve Snake-Skin yan duvar kumaşına sahip DD RaceGuard yer alır."
         },
         "level5": {
-          "title": "Level 5 · V-Guard / GreenGuard / RaceGuard",
-          "body": "V-Guard is a lightweight, cut-resistant high-tech fiber belt. GreenGuard is a 3 mm natural-rubber insert with recycled material. RaceGuard is listed in this official level section; its detailed construction is the two-layer nylon belt described at Level 4."
+          "title": "Seviye 5 · V-Guard / GreenGuard / RaceGuard",
+          "body": "V-Guard hafif, kesilmeye karşı dayanıklı, yüksek teknoloji ürünü bir fiber kayıştır. GreenGuard, geri dönüştürülmüş malzemeden yapılmış 3 mm'lik doğal kauçuk bir parçadır. RaceGuard bu resmi seviye bölümünde listelenmiştir; ayrıntılı yapısı Seviye 4'te açıklanan iki katmanlı naylon kayıştır."
         },
         "level4": {
-          "title": "Level 4 · RaceGuard",
-          "body": "A puncture-protection belt made from two layers of double-layered nylon fabric for fast and light tires."
+          "title": "Seviye 4 · RaceGuard",
+          "body": "Hızlı ve hafif lastikler için iki kat çift katmanlı naylon kumaştan yapılmış patlamaya karşı koruma kemeri."
         },
         "level3": {
-          "title": "Level 3 · K-Guard",
-          "body": "A puncture-protection insert made from fiber-reinforced natural rubber."
+          "title": "Seviye 3 · K-Guard",
+          "body": "Elyafla güçlendirilmiş doğal kauçuktan yapılmış delinmeye karşı koruma parçası."
         },
         "level2": {
-          "title": "Level 2 · 67 EPI carcass",
-          "body": "The official guide lists a 67 EPI carcass as this reference level. EPI describes the casing's thread density; it is not a universal puncture guarantee."
+          "title": "Seviye 2 · 67 EPI karkas",
+          "body": "Resmi kılavuzda bu referans seviyesi olarak 67 EPI karkas listeleniyor. EPI, kasanın iplik yoğunluğunu açıklar; evrensel bir patlama garantisi değildir."
         },
         "level1": {
-          "title": "Level 1 · 50 EPI carcass",
-          "body": "The official guide lists a 50 EPI carcass as its base reference level. EPI describes casing construction and should not be read as a standalone safety rating."
+          "title": "Seviye 1 · 50 EPI karkas",
+          "body": "Resmi kılavuz, temel referans seviyesi olarak 50 EPI karkasını listeliyor. EPI kasa yapısını açıklar ve bağımsız bir güvenlik derecelendirmesi olarak okunmamalıdır."
         }
       },
       "extra": {
-        "title": "PunctureGuard · separately named construction",
-        "body": "Schwalbe describes PunctureGuard as a 3 mm puncture-protection insert for the entry-level segment. The page presents it separately; this guide does not force it into a numbered level."
+        "title": "PunctureGuard · ayrı olarak adlandırılan yapı",
+        "body": "Schwalbe, PunctureGuard'ı giriş seviyesi segmenti için 3 mm'lik delinmeye karşı koruma eki olarak tanımlıyor. Sayfa bunu ayrı olarak sunuyor; bu kılavuz onu numaralandırılmış bir seviyeye zorlamaz."
       }
     },
     "addix": {
-      "label": "ADDIX compounds · official descriptions",
-      "title": "ADDIX compound families and visual line guide",
-      "note": "These seven cards preserve the named ADDIX and endurance lines used across Schwalbe's official product material. The colors are visual markers for this guide, not a separate certification or a universal performance scale. A product may use another compound name; verify the exact model page.",
+      "label": "ADDIX bileşikleri · resmi açıklamalar",
+      "title": "ADDIX bileşik aileleri ve görsel çizgi kılavuzu",
+      "note": "Bu yedi kart, Schwalbe'nin resmi ürün materyalinde kullanılan adlandırılmış ADDIX ve dayanıklılık çizgilerini korur. Renkler, ayrı bir sertifikasyon veya evrensel bir performans ölçeği değil, bu kılavuzun görsel işaretçileridir. Bir ürün başka bir bileşik adını kullanabilir; tam model sayfasını doğrulayın.",
       "items": {
         "race": {
           "title": "ADDIX Race",
-          "body": "A named compound used on selected race-oriented product pages. The model page remains the source for its exact casing, tread, size, and intended use."
+          "body": "Seçilen ırk odaklı ürün sayfalarında kullanılan adlandırılmış bir bileşik. Model sayfası, tam karkası, lastik sırtı, boyutu ve kullanım amacı için kaynak olmaya devam etmektedir."
         },
         "fourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named compound used on selected all-season road and touring products. The name alone is not a universal temperature or wet-grip rating."
+          "body": "Seçilen dört mevsim yol ve gezi ürünlerinde kullanılan adlandırılmış bir bileşik. Adı tek başına evrensel bir sıcaklık veya ıslak kavrama derecesi değildir."
         },
         "speed": {
           "title": "ADDIX Speed",
-          "body": "Designed for efficient, fast off-road riding, with low rolling resistance and high durability while retaining damping and grip."
+          "body": "Düşük yuvarlanma direnci ve yüksek dayanıklılığın yanı sıra sönümlemeyi ve kavramayı koruyarak verimli, hızlı arazi sürüşü için tasarlanmıştır."
         },
         "speedGrip": {
-          "title": "ADDIX Mid (formerly SpeedGrip)",
-          "body": "Official material now calls this balanced compound Mid (formerly SpeedGrip): low rolling resistance with high damping, good grip, and maximum durability."
+          "title": "ADDIX Mid (eski adıyla SpeedGrip)",
+          "body": "Resmi materyal artık bu dengeli bileşiği Mid (eski adıyla SpeedGrip) olarak adlandırıyor: yüksek sönümleme, iyi kavrama ve maksimum dayanıklılık ile düşük yuvarlanma direnci."
         },
         "soft": {
           "title": "ADDIX Soft",
-          "body": "Offers noticeably more cushioning and grip, with moderate rolling resistance and good durability."
+          "body": "Orta derecede yuvarlanma direnci ve iyi dayanıklılıkla birlikte fark edilir derecede daha fazla yastıklama ve kavrama sunar."
         },
         "ultraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "Has the highest rolling resistance, with the best damping and maximum grip, even in wet conditions; intended for extreme trails requiring maximum traction and control."
+          "body": "Islak koşullarda bile en iyi sönümleme ve maksimum kavrama ile en yüksek yuvarlanma direncine sahiptir; Maksimum çekiş ve kontrol gerektiren ekstrem parkurlar için tasarlanmıştır."
         },
         "endurance": {
           "title": "Endurance Compound",
-          "body": "A named endurance compound found on selected touring and everyday products. It is a compound label, not a mileage promise; actual durability depends on the complete model construction and use."
+          "body": "Seçilen turne ve günlük ürünlerde bulunan, adlandırılmış bir dayanıklılık bileşiği. Bu bir kilometre vaadi değil, bileşik bir etikettir; Gerçek dayanıklılık, modelin komple yapısına ve kullanımına bağlıdır."
         }
       }
     },
     "color": {
-      "label": "Color field · catalog glossary",
-      "title": "Every color value in this catalog",
-      "note": "This tab explains all 21 distinct color values currently present in the seeded catalog. The code-styled text is the original database value; combined labels are single values and describe appearance only.",
-      "valuesTitle": "Color values · 21 entries",
-      "valuesNote": "Color values describe base color, stripes, sidewall, whitewall/gumwall, or reflective elements. They do not change the tire compound, casing, protection, or fit.",
+      "label": "Renk alanı · katalog sözlüğü",
+      "title": "Bu katalogdaki her renk değeri",
+      "note": "Bu sekme, seribaşı katalogda mevcut olan 21 farklı renk değerinin tümünü açıklar. Kod stilindeki metin orijinal veritabanı değeridir; birleştirilmiş etiketler tek değerlerdir ve yalnızca görünümü açıklar.",
+      "valuesTitle": "Renk değerleri · 21 giriş",
+      "valuesNote": "Renk değerleri temel rengi, şeritleri, yan duvarı, beyaz duvarı/sakız duvarını veya yansıtıcı öğeleri tanımlar. Lastik bileşiğini, karkasını, korumasını veya uyumunu değiştirmezler.",
       "items": {
         "black": {
-          "title": "Black colorway",
-          "body": "A black appearance variant. It describes the visible finish only; it does not identify the compound, casing, or puncture protection."
+          "title": "Siyah renk grubu",
+          "body": "Siyah görünüm çeşidi. Yalnızca görünür bitişi açıklar; bileşiği, muhafazayı veya delinmeye karşı korumayı tanımlamaz."
         },
         "blackCoffeeReflex": {
-          "title": "Black / coffee + Reflex",
-          "body": "A composite appearance label: black and coffee colors plus a reflective element. Read the full value as one catalog variant; the slash and plus signs are part of the source wording."
+          "title": "Siyah / kahve + Refleks",
+          "body": "Kompozit görünüm etiketi: siyah ve kahve renkleri artı yansıtıcı bir öğe. Tam değeri tek bir katalog çeşidi olarak okuyun; eğik çizgi ve artı işaretleri kaynak ifadenin bir parçasıdır."
         },
         "blackBlackReflex": {
-          "title": "Black + BlackReflex",
-          "body": "A black colorway with the discreet black-reflex element. Reflex describes visibility/appearance, not a different rubber compound or protection layer."
+          "title": "Siyah + SiyahReflex",
+          "body": "Gizli siyah refleks unsuruna sahip siyah renk grubu. Reflex, farklı bir kauçuk bileşiği veya koruma katmanını değil, görünürlüğü/görünüşü tanımlar."
         },
         "blackReflex": {
-          "title": "Black + Reflex",
-          "body": "A black colorway with a reflective element. It does not imply a different compound, tread, or puncture construction."
+          "title": "Siyah + Refleks",
+          "body": "Yansıtıcı öğeye sahip siyah renk grubu. Farklı bir bileşim, lastik sırtı veya delik yapısı anlamına gelmez."
         },
         "blueStripes": {
-          "title": "Blue stripes",
-          "body": "A colorway with blue stripe accents. The stripes are an appearance detail and do not describe the rubber or casing."
+          "title": "Mavi çizgili",
+          "body": "Mavi şerit vurgularına sahip bir renk grubu. Şeritler bir görünüm detayıdır ve kauçuğu veya kaplamayı tanımlamaz."
         },
         "bronze": {
-          "title": "Bronze colorway",
-          "body": "A bronze appearance variant. The color field carries no independent grip, rolling-resistance, or protection rating."
+          "title": "Bronz renk grubu",
+          "body": "Bronz görünüm çeşidi. Renk alanı bağımsız bir kavrama, yuvarlanma direnci veya koruma derecesi taşımaz."
         },
         "bronzeSidewall": {
-          "title": "Bronze sidewall",
-          "body": "The sidewall is shown in bronze. This value does not specify the tread color or change the tire structure."
+          "title": "Bronz yanak",
+          "body": "Yan duvar bronz renkte gösterilmiştir. Bu değer sırt rengini belirtmez veya lastiğin yapısını değiştirmez."
         },
         "bronzeReflex": {
-          "title": "Bronze + Reflex",
-          "body": "A bronze colorway with a reflective element. Keep both parts because this is one complete catalog value."
+          "title": "Bronz + Refleks",
+          "body": "Yansıtıcı öğeye sahip bronz renk grubu. Her iki parçayı da saklayın çünkü bu tam bir katalog değeridir."
         },
         "brownWhitewallReflex": {
-          "title": "Brown / Whitewall + Reflex",
-          "body": "A composite variant with a brown color scheme, whitewall, and reflective element. It is an appearance configuration, not a compound description."
+          "title": "Kahverengi / Beyaz Duvar + Refleks",
+          "body": "Kahverengi renk şeması, beyaz duvar ve yansıtıcı öğeye sahip kompozit bir model. Bu bir görünüm konfigürasyonudur, bileşik bir açıklama değildir."
         },
         "brownReflex": {
-          "title": "Brown + Reflex",
-          "body": "A brown colorway with a reflective element. The value does not specify the rubber formula or protection."
+          "title": "Kahverengi + Refleks",
+          "body": "Yansıtıcı öğeye sahip kahverengi bir renk grubu. Değer kauçuk formülünü veya korumayı belirtmez."
         },
         "classic": {
-          "title": "Classic",
-          "body": "A classic colorway label. The source field does not define a universal hue or sidewall layout, so use the model photo/page for the exact appearance."
+          "title": "Klasik",
+          "body": "Klasik bir renk grubu etiketi. Kaynak alanı evrensel bir renk tonu veya yan duvar düzenini tanımlamadığından tam görünüm için model fotoğrafını/sayfasını kullanın."
         },
         "cremeReflex": {
-          "title": "Creme + Reflex",
-          "body": "A creme colorway with a reflective element. The original spelling “Creme” is preserved from the catalog."
+          "title": "Krem + Refleks",
+          "body": "Yansıtıcı öğeye sahip krem rengi bir grup. Orijinal yazımı “Creme” katalogda korunmuştur."
         },
         "greyStripes": {
-          "title": "Grey stripes",
-          "body": "A colorway with grey stripe accents. It is an appearance label only."
+          "title": "Gri şeritler",
+          "body": "Gri şerit vurgularına sahip bir renk grubu. Bu yalnızca bir görünüm etiketidir."
         },
         "greyBlack": {
-          "title": "Grey / Black",
-          "body": "A grey-and-black color combination. It does not describe a two-part rubber compound."
+          "title": "Gri / Siyah",
+          "body": "Gri ve siyah renk kombinasyonu. İki parçalı bir kauçuk bileşiğini tanımlamaz."
         },
         "gumwall": {
           "title": "Gumwall",
-          "body": "A gumwall-style natural-rubber/tan sidewall appearance. The field does not change the casing, bead, or puncture construction."
+          "body": "Sakız duvarı tarzı doğal kauçuk/ten rengi yanak görünümü. Alan, mahfazayı, kordonu veya delik yapısını değiştirmez."
         },
         "redStripes": {
-          "title": "Red stripes",
-          "body": "A colorway with red stripe accents. The stripes do not identify the compound."
+          "title": "Kırmızı şeritler",
+          "body": "Kırmızı şerit vurgulu bir renk grubu. Şeritler bileşiği tanımlamaz."
         },
         "transparentSidewall": {
-          "title": "Transparent sidewall",
-          "body": "A transparent or translucent sidewall appearance. The tread color and the rubber compound are separate fields."
+          "title": "Şeffaf yanak",
+          "body": "Şeffaf veya yarı saydam bir yan duvar görünümü. Sırt rengi ve kauçuk bileşimi ayrı alanlardır."
         },
         "whiteStripes": {
-          "title": "White stripes",
-          "body": "A colorway with white stripe accents. It is not a grip or protection rating."
+          "title": "Beyaz çizgili",
+          "body": "Beyaz şerit vurgulu bir renk grubu. Bu bir kavrama veya koruma derecesi değildir."
         },
         "whiteBordeaux": {
-          "title": "White / Bordeaux",
-          "body": "A white-and-Bordeaux color combination. Read it as an appearance variant, not as two compounds."
+          "title": "Beyaz / Bordo",
+          "body": "Beyaz ve Bordo renk kombinasyonu. Bunu iki bileşik olarak değil, bir görünüm değişkeni olarak okuyun."
         },
         "whitewall": {
-          "title": "Whitewall",
-          "body": "A white sidewall appearance. The tread color, compound, and protection remain separate specifications."
+          "title": "Beyaz Duvar",
+          "body": "Beyaz bir yan duvar görünümü. Sırt rengi, bileşimi ve koruması ayrı özellikler olarak kalır."
         },
         "whitewallReflex": {
-          "title": "Whitewall + Reflex",
-          "body": "A white sidewall with a reflective element. Both details belong to the same complete color value."
+          "title": "Beyaz Duvar + Refleks",
+          "body": "Yansıtıcı elemanlı beyaz bir yan duvar. Her iki detay da aynı tam renk değerine aittir."
         }
       }
     },
     "compound": {
-      "label": "Compound field · catalog glossary",
-      "title": "Every compound value in this catalog",
-      "note": "This tab explains all 23 distinct compound values currently present in the seeded catalog. The original database value is preserved; similar spellings are kept separate instead of being silently merged.",
-      "valuesTitle": "Compound values · 23 entries",
-      "valuesNote": "These values include branded ADDIX names, use-specific codes, and older/raw labels. Use the exact value to identify a model variant, then check the complete model specification.",
+      "label": "Bileşik alan · katalog sözlüğü",
+      "title": "Bu katalogdaki her bileşik değer",
+      "note": "Bu sekme, şu anda tohumlanmış katalogda mevcut olan 23 farklı bileşik değerinin tümünü açıklamaktadır. Orijinal veritabanı değeri korunur; benzer yazımlar sessizce birleştirilmek yerine ayrı tutulur.",
+      "valuesTitle": "Bileşik değerler · 23 giriş",
+      "valuesNote": "Bu değerler arasında markalı ADDIX adları, kullanıma özel kodlar ve daha eski/işlenmemiş etiketler yer alır. Bir model çeşidini tanımlamak için tam değeri kullanın, ardından model spesifikasyonunun tamamını kontrol edin.",
       "items": {
         "addix": {
           "title": "ADDIX",
-          "body": "The base ADDIX family label in the source catalog. It does not say whether the model uses Speed, Soft, Race, E, or another specific ADDIX variant; check the complete model record."
+          "body": "Kaynak kataloğundaki temel ADDIX ailesi etiketi. Modelin Speed, Soft, Race, E veya başka bir ADDIX varyantını kullanıp kullanmadığı belirtilmez; tam model kaydını kontrol edin."
         },
         "addix365": {
           "title": "ADDIX 365",
-          "body": "A compound label used by 365-series models. “365” identifies the product family; it is not a standalone winter-temperature or wet-grip rating."
+          "body": "365 serisi modellerin kullandığı bileşik etiket. “365” ürün ailesini tanımlar; bağımsız bir kış sıcaklığı veya ıslak kavrama derecesi değildir."
         },
         "addixFourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named four-season compound used by selected road and training tires. Read it as a model family label, not a universal temperature or weather guarantee."
+          "body": "Seçilen yol ve antrenman lastikleri tarafından kullanılan, dört mevsimlik bileşik. Bunu evrensel sıcaklık veya hava durumu garantisi olarak değil, model ailesi etiketi olarak okuyun."
         },
         "addixE": {
           "title": "ADDIX E",
-          "body": "An e-bike-oriented ADDIX compound. Official product notes describe it as optimized for durability, low rolling resistance, and grip at higher speed; E-25/E-50 ratings are separate fields."
+          "body": "E-bisiklet odaklı bir ADDIX bileşiği. Resmi ürün notlarında dayanıklılık, düşük yuvarlanma direnci ve yüksek hızda kavrama için optimize edilmiş bir ürün tanımlanmaktadır; E-25/E-50 derecelendirmeleri ayrı alanlardır."
         },
         "addixEco": {
           "title": "ADDIX Eco",
-          "body": "The compound label used by Green Marathon. Official notes associate this product with recycled industrial carbon black and natural rubber; it is not interchangeable with ADDIX Green or Green Compound."
+          "body": "Green Marathon tarafından kullanılan bileşik etiket. Resmi notlar bu ürünü geri dönüştürülmüş endüstriyel karbon siyahı ve doğal kauçukla ilişkilendirmektedir; ADDIX Green veya Green Compound ile değiştirilemez."
         },
         "addixGreen": {
           "title": "ADDIX Green",
-          "body": "A named compound value used by models such as Marathon Racer. The catalog does not define it as the same value as ADDIX Eco or Green Compound, so preserve the original label."
+          "body": "Marathon Racer gibi modeller tarafından kullanılan adlandırılmış bir bileşik değer. Katalogda ADDIX Eco veya Green Compound ile aynı değerde tanımlanmadığından orijinal etiketi koruyun."
         },
         "addixRace": {
           "title": "ADDIX Race",
-          "body": "A race-oriented compound used by PRO One and other performance models. The exact casing, tread, and tubeless construction still come from the model record."
+          "body": "PRO One ve diğer performans modelleri tarafından kullanılan yarış odaklı bir bileşik. Tam kasa, lastik sırtı ve iç lastiksiz yapı hâlâ model kayıtlarından gelmektedir."
         },
         "addixSoft": {
           "title": "ADDIX Soft",
-          "body": "A softer ADDIX option. Official family notes describe more damping and grip, with more rolling resistance than speed-focused options; it is not a standalone safety rating."
+          "body": "Daha yumuşak bir ADDIX seçeneği. Resmi aile notlarında, hız odaklı seçeneklere göre daha fazla sönümleme ve kavrama ile daha fazla yuvarlanma direnci açıklanıyor; bağımsız bir güvenlik derecelendirmesi değildir."
         },
         "addixSpeed": {
           "title": "ADDIX Speed",
-          "body": "A speed-focused ADDIX option. Official family notes describe low rolling resistance and high durability while retaining grip and damping; exact behavior depends on the model."
+          "body": "Hız odaklı bir ADDIX seçeneği. Resmi aile notlarında kavrama ve sönümlemeyi korurken düşük yuvarlanma direnci ve yüksek dayanıklılık anlatılıyor; kesin davranış modele bağlıdır."
         },
         "addixSpeedGrip": {
           "title": "ADDIX SpeedGrip",
-          "body": "The original catalog value. Current Schwalbe material may describe the related balanced family as Mid (formerly SpeedGrip); keep this exact database value when identifying a variant."
+          "body": "Orijinal katalog değeri. Mevcut Schwalbe materyali ilgili dengeli aileyi Mid (eski adıyla SpeedGrip) olarak tanımlayabilir; Bir varyantı tanımlarken bu tam veritabanı değerini koruyun."
         },
         "addixUltraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "A very soft ADDIX option. Official family notes describe maximum damping and grip, including in wet conditions, with the highest rolling resistance; intended use depends on the model."
+          "body": "Çok yumuşak bir ADDIX seçeneği. Resmi aile notları, ıslak koşullar da dahil olmak üzere en yüksek yuvarlanma direnciyle maksimum sönümleme ve kavramayı açıklar; kullanım amacı modele bağlıdır."
         },
         "blackNRoll": {
           "title": "Black'n'Roll",
-          "body": "An urban/wheelchair compound label. Official product notes describe a durable, non-marking tread that does not leave black abrasion marks on indoor floors."
+          "body": "Şehir/tekerlekli sandalye bileşik etiketi. Resmi ürün notlarında, iç mekan zeminlerinde siyah aşınma izleri bırakmayan, dayanıklı, iz bırakmayan bir lastik sırtı açıklanmaktadır."
         },
         "endurance": {
-          "title": "Endurance",
-          "body": "An endurance-oriented compound label used by selected touring and everyday models. It suggests a durability priority but is not a mileage promise."
+          "title": "Dayanıklılık",
+          "body": "Seçilen touring ve günlük modeller tarafından kullanılan, dayanıklılığa yönelik bileşik etiket. Dayanıklılık önceliği önerir ancak kilometre performansı vaadi değildir."
         },
         "grc": {
           "title": "GRC",
-          "body": "An unexpanded catalog code found on wheelchair-oriented models such as Marathon Plus Wheelchair and DownTown. The source data gives no universal expansion, so use it as a model-specific compound code."
+          "body": "Marathon Plus Wheelchair ve DownTown gibi tekerlekli sandalyeye yönelik modellerde bulunan genişletilmemiş bir katalog kodu. Kaynak veriler evrensel bir genişletme sağlamaz; bu nedenle onu modele özgü bir bileşik kod olarak kullanın."
         },
         "greenCompound": {
           "title": "Green Compound",
-          "body": "An official sustainable compound label. Schwalbe describes polymers made from renewable and recycled raw materials and says it is used on a black tread; do not merge it with ADDIX Green or ADDIX Eco."
+          "body": "Resmi bir sürdürülebilir bileşik etiketi. Schwalbe, yenilenebilir ve geri dönüştürülmüş ham maddelerden yapılan polimerleri anlatıyor ve bunların siyah bir lastik sırtı üzerinde kullanıldığını söylüyor; ADDIX Green veya ADDIX Eco ile birleştirmeyin."
         },
         "mid": {
           "title": "MID",
-          "body": "A raw uppercase catalog label for a mid or balanced compound. It is not automatically the same database value as ADDIX SpeedGrip or ADDIX Mid; follow the exact model page."
+          "body": "Orta veya dengeli bir bileşik için ham büyük harfli katalog etiketi. ADDIX SpeedGrip veya ADDIX Mid ile otomatik olarak aynı veritabanı değeri değildir; tam model sayfasını takip edin."
         },
         "sbc": {
           "title": "SBC",
-          "body": "A raw catalog compound used by selected city and comfort models such as Big Ben and Fat Frank. The supplied catalog publishes no universal expansion or performance scale, so treat SBC as an exact model label."
+          "body": "Big Ben ve Fat Frank gibi seçilmiş şehir ve konfor modelleri tarafından kullanılan ham katalog bileşiği. Sağlanan katalog evrensel bir genişleme veya performans ölçeği yayınlamamaktadır; bu nedenle SBC'yi tam bir model etiketi olarak değerlendirin."
         },
         "silica": {
-          "title": "Silica",
-          "body": "A silica compound label used by products such as Lugano II. Official product copy presents it as an improved compound for road performance; it is not a cross-model grip score."
+          "title": "Silika",
+          "body": "Lugano II gibi ürünlerde kullanılan silika bileşiği etiketi. Resmi ürün kopyası, onu yol performansı için geliştirilmiş bir bileşik olarak sunuyor; bu, modeller arası bir kavrama puanı değildir."
         },
         "soft": {
-          "title": "SOFT",
-          "body": "A raw uppercase soft-compound label. It generally points to a softer grip and damping direction, but the catalog provides no common scale; do not silently merge it with ADDIX Soft."
+          "title": "YUMUŞAK",
+          "body": "Ham büyük harfli yumuşak bileşik etiket. Genellikle daha yumuşak bir kavrama ve sönümleme yönüne işaret eder ancak katalogda ortak bir ölçek yoktur; ADDIX Soft ile sessizce birleştirmeyin."
         },
         "speed": {
-          "title": "SPEED",
-          "body": "A raw uppercase speed-compound label. It generally points to a rolling-resistance and speed direction, but the catalog provides no common scale; do not silently merge it with ADDIX Speed."
+          "title": "HIZ",
+          "body": "Ham bir büyük harf hız bileşiği etiketi. Genellikle yuvarlanma direncine ve hız yönüne işaret eder, ancak katalogda ortak bir ölçek yoktur; ADDIX Speed ​​ile sessizce birleştirmeyin."
         },
         "ultraSoft": {
-          "title": "ULTRA SOFT",
-          "body": "A raw uppercase very-soft compound label. It generally points to maximum softness and grip, but the catalog provides no common scale; do not silently merge it with ADDIX Ultra Soft."
+          "title": "ULTRA YUMUŞAK",
+          "body": "Ham, büyük harfli, çok yumuşak bileşik etiket. Genellikle maksimum yumuşaklık ve kavramaya işaret eder, ancak katalogda ortak bir ölçek yoktur; ADDIX Ultra Soft ile sessizce birleştirmeyin."
         },
         "wheelStar": {
           "title": "WheelStar",
-          "body": "A wheelchair-specific compound label used by One Wheelchair and Dunk King. The source catalog publishes no expansion or general bicycle performance ranking."
+          "body": "One Wheelchair ve Dunk King tarafından kullanılan tekerlekli sandalyeye özel bileşik etiket. Kaynak kataloğu herhangi bir genişleme veya genel bisiklet performans sıralaması yayınlamamaktadır."
         },
         "winter": {
-          "title": "Winter",
-          "body": "A seasonal compound label used by selected winter products. It identifies the catalog variant; check the model tread, studs, temperature guidance, and other construction separately."
+          "title": "Kış",
+          "body": "Seçilen kış ürünlerinde kullanılan mevsimlik bileşik etiket. Katalog varyantını tanımlar; modelin sırtını, saplamalarını, sıcaklık kılavuzunu ve diğer yapıyı ayrı ayrı kontrol edin."
         }
       }
     }

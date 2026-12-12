@@ -1,0 +1,106 @@
+{
+  "title": "Standar Ketegangan Jari-jari Roda",
+  "intro": {
+    "before": "Ketegangan adalah jiwa dari sebuah roda. Kami menyesuaikan ketegangan berdasarkan",
+    "riderWeight": "Berat Pengendara",
+    "betweenRiderAndUsage": ",",
+    "usage": "Penggunaan",
+    "betweenUsageAndRim": ", Dan",
+    "rimMaterial": "Bahan Pelek",
+    "after": "untuk menyeimbangkan kekakuan, daya tahan, dan kenyamanan."
+  },
+  "image": {
+    "alt": "Distribusi Ketegangan Jari-jari Roda",
+    "caption": "Lokakarya: Referensi Distribusi Ketegangan"
+  },
+  "assemblyLink": "Periksa panduan perakitan wheelset",
+  "weight": {
+    "title": "Pengaruh Berat Pengendara",
+    "items": [
+      {
+        "label": "Beban Statis:",
+        "body": "Saat pengendara sepeda berbobot 75 kg mengendarai roda, tegangan pada jari-jari atas meningkat sekitar 15%, sedangkan tegangan pada jari-jari bawah menurun selama siklus pelepasan tegangan."
+      },
+      {
+        "label": "Pengendara sepeda yang lebih berat:",
+        "body": "Pengendara sepeda yang lebih berat memerlukan tegangan dasar yang lebih tinggi dan jari-jari yang lebih tebal (14G) untuk mencegah jari-jari menjadi kendur, yang dapat menyebabkan kegagalan kelelahan."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Standar berdasarkan Penggunaan",
+    "items": [
+      {
+        "label": "Balapan Jalan Raya",
+        "body": "Fokus kekakuan tinggi. 120-130kgf (Sisi Drive)."
+      },
+      {
+        "label": "MTB / Kerikil",
+        "body": "Fokus pada daya tahan. Ketegangan sedikit lebih rendah untuk kepatuhan dan penyerapan dampak."
+      },
+      {
+        "label": "Tur / Komuter",
+        "body": "Fokus keandalan. Ketegangan sedang, jari-jari lebih tebal."
+      }
+    ]
+  },
+  "table": {
+    "title": "Ketegangan Sisi Penggerak yang Direkomendasikan (kgf)",
+    "unit": "Satuan: kgf",
+    "headers": {
+      "riderWeight": "Berat Pengendara",
+      "road": "Balapan Jalan Raya",
+      "mtb": "MTB",
+      "touring": "Tur"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Catatan:",
+    "note": "Ini adalah nilai dasar untuk jari-jari Sisi Drive. Ketegangan Sisi Non-Penggerak biasanya 60-70% dari Sisi Penggerak, ditentukan oleh geometri hub. Ketegangan maksimal untuk pelek Karbon biasanya ~135kgf; Pelek paduan ~125kgf."
+  },
+  "process": {
+    "title": "Proses Pembangunan Workshop Kami",
+    "steps": [
+      {
+        "title": "1. Perhitungan Dasar",
+        "body": "Tentukan rentang tegangan dasar berdasarkan klasifikasi Rider Weight."
+      },
+      {
+        "title": "2. Penyesuaian Penggunaan",
+        "body": "Sesuaikan kekakuan (Jalan) atau kepatuhan (MTB)."
+      },
+      {
+        "title": "3. Pemeriksaan batas ketegangan jari-jari maksimum",
+        "body": "Pastikan target tidak melebihi Batas Pelek (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Menghilangkan & Menyeimbangkan Stres",
+        "body": "Siklus penghilangan stres yang berulang untuk memastikan ketegangan tidak turun setelah pengendaraan pertama."
+      }
+    ]
+  }
+}

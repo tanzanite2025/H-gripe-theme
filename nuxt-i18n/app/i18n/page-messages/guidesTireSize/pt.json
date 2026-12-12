@@ -1,0 +1,79 @@
+{
+  "title": "Como ler as marcações do tamanho dos pneus",
+  "actions": {
+    "title": "Continuar para um guia de pneus",
+    "schwalbeSelector": "Seletor de pneus Schwalbe",
+    "chooseTire": "Como escolher um pneu",
+    "chooseInnerTube": "Como escolher uma câmara de ar"
+  },
+  "calculator": {
+    "title": "Conversor de marcações de tamanho de pneus",
+    "description": "Escolha qualquer marcação e as outras duas serão atualizadas automaticamente. As opções com nomes repetidos incluem o valor ETRTO.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Polegadas / imperial",
+      "french": "Francês"
+    },
+    "resultLabel": "Correspondência atual",
+    "note": "São apresentadas apenas combinações comuns com as três marcações. Utilize esta referência para identificar o tamanho e, antes da montagem, confirme o aro, a folga do quadro e as indicações de compatibilidade do fabricante."
+  },
+  "images": {
+    "overviewAlt": "Tabela de marcações ETRTO, em polegadas e francesas dos pneus de bicicleta"
+  },
+  "standards": {
+    "title": "Comece pelas três marcações mais comuns",
+    "description": "Um pneu pode apresentar as três marcações. Todas indicam o mesmo tamanho, mas diferem em precisão e utilização: confirme primeiro o aro através da ETRTO e utilize depois as marcações em polegadas e francesas para ler a embalagem ou o flanco do pneu.",
+    "etrto": {
+      "name": "Marcação ETRTO / ISO",
+      "example": "por exemplo, 37-622",
+      "description": "O formato indica largura–diâmetro do assento do talão (BSD), ambos em milímetros. Em 37-622, 37 é a largura nominal e 622 é o BSD. Ao escolher um aro, confirme primeiro o segundo número."
+    },
+    "inch": {
+      "name": "Marcação em polegadas / imperial",
+      "example": "por exemplo, 28 x 1.40",
+      "description": "Formato tradicional de diâmetro exterior × largura, cujos valores são geralmente aproximados. A mesma designação em polegadas pode corresponder a BSD diferentes. Consulte a ETRTO quando ler um pneu antigo ou a respetiva embalagem."
+    },
+    "french": {
+      "name": "Marcação francesa",
+      "example": "por exemplo, 700 x 35C",
+      "description": "Formato de diâmetro exterior × largura seguido de um código de letra, como 700 × 35C. C identifica uma categoria de diâmetro do aro. É comum em pneus de estrada e gravel, mas não substitui a ETRTO/BSD."
+    }
+  },
+  "availability": {
+    "title": "Referência das marcações comuns",
+    "description": "As entradas estão agrupadas por designações comuns do tamanho do aro. Expanda um grupo para encontrar os nomes usados para o mesmo tamanho.",
+    "sizeCount": "{count} combinações de marcações",
+    "sizeCountSingular": "{count} combinação de marcações",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Tamanho em polegadas",
+      "french": "Francês / outros"
+    },
+    "groups": {
+      "12-inch": "12 polegadas",
+      "14-inch": "14 polegadas",
+      "16-inch": "16 polegadas",
+      "17-inch": "17 polegadas",
+      "18-inch": "18 polegadas",
+      "20-inch": "20 polegadas",
+      "22-inch": "22 polegadas",
+      "24-inch": "24 polegadas",
+      "25-inch": "25 polegadas",
+      "26-inch": "26 polegadas",
+      "27-inch": "27 polegadas",
+      "27-5-inch": "27.5 polegadas / 650B",
+      "28-inch": "28 polegadas / 700C",
+      "29-inch": "29 polegadas"
+    }
+  },
+  "mystery": {
+    "title": "Porque é que 28 e 29 polegadas podem corresponder a 622",
+    "same": "Igual",
+    "innerDiameter": "Diâmetro do assento do talão (BSD)",
+    "sameDescription": "Tanto os pneus de turismo ou de estrada de 28 polegadas como os pneus de MTB de 29 polegadas podem ter um BSD de 622 mm. A compatibilidade continua a depender da largura, da folga do quadro e da construção específica do pneu.",
+    "contextTitle": "História e contexto",
+    "contextBody": "28 polegadas é a medida tradicional europeia para bicicletas de turismo. 29 polegadas é uma designação comercial introduzida nos EUA para pneus volumosos de MTB com um diâmetro exterior próximo de 29 polegadas depois de montados.",
+    "realityTitle": "Na prática",
+    "realityBody": "Ambas as designações são imprecisas. Um pneu de estrada estreito de 28 polegadas pode ter um diâmetro exterior de cerca de 26 polegadas, enquanto um pneu MTB largo, de 60 mm ou mais, pode aproximar-se das 30 polegadas."
+  }
+}

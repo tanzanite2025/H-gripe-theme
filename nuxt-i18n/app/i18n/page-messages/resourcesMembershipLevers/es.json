@@ -1,0 +1,44 @@
+{
+  "title": "Niveles de membresía y reglas de puntos",
+  "intro": "Revise los niveles de miembros, los niveles de descuento, las reglas de obtención, las tasas de canje, las recompensas por referencias y las reglas de registro.",
+  "seoTitle": "Niveles de membresía y reglas de puntos",
+  "seoDescription": "Revise los niveles de membresía, las reglas para obtener puntos, las tasas de canje, las recompensas por referencias y las recompensas por registro diario.",
+  "feedbackTitle": "Comparta sus comentarios sobre los niveles y puntos de membresía",
+  "feedbackSubtitle": "Díganos si las reglas de niveles, las reglas de ganancias, el canje, las recompensas por referencias o los detalles de registro son claros.",
+  "levels": {
+    "title": "Niveles de membresía",
+    "header": {
+      "level": "Nivel",
+      "pointsRequired": "Puntos requeridos",
+      "discountRate": "Tasa de descuento"
+    },
+    "rows": {
+      "ordinary": "Ordinario",
+      "bronze": "Bronce",
+      "silver": "Plata",
+      "gold": "Oro",
+      "platinum": "Platino",
+      "diamond": "Diamante"
+    }
+  },
+  "points": {
+    "title": "Reglas de puntos",
+    "pointValueSingular": "{points} Punto",
+    "pointsValue": "{points} Puntos",
+    "notConfigured": "No configurado",
+    "purchaseEarn": "Finalización del pedido",
+    "purchaseEarnRule": "{points} por 1 {currency} del monto del producto después de los descuentos, otorgado después de completar el pedido",
+    "purchaseEarnDisabled": "La ganancia por compra no está habilitada",
+    "invite": "Invitar a nuevos usuarios",
+    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisabled": "El canje de puntos no está habilitado",
+    "checkin": "Registro diario",
+    "checkinBaseRule": "{base} por check-in",
+    "checkinMaxRule": "hasta {max}",
+    "checkinStreakRule": "+{bonus} cada {interval} días consecutivos",
+    "checkinDisabled": "Los puntos de check-in diario no están habilitados",
+    "referralDisplayRule": "El invitador obtiene {referrer}; el invitado obtiene {referee}",
+    "referralDisabled": "Los puntos de referencia no están habilitados",
+    "redeem": "Tasa de reembolso"
+  }
+}

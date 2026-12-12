@@ -379,8 +379,16 @@ onMounted(() => {
   }
 
   .product-media-nav {
-    width: 2.25rem;
-    height: 2.25rem;
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
+  }
+
+  .product-media-nav--previous {
+    left: 1rem;
+  }
+
+  .product-media-nav--next {
+    right: 1rem;
   }
 }
 </style>

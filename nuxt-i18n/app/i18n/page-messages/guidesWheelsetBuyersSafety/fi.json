@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Tärkeä turvallisuushuomautus",
+    "body": "Virheellinen asennus, käyttö tai huolto voi aiheuttaa vakavia vaurioita pyörille ja vaarantaa ajajan. Varmistaaksesi luotettavan ajokokemuksen, lue ja noudata alla olevia ohjeita.",
+    "experienceNote": "Vaikka sinulla olisi vuosien kokemus pyöräilystä tai pyöräkertojen kokoamisesta, nämä ohjeet koskevat silti näitä hiilikuitutuotteita."
+  },
+  "installation": {
+    "title": "Asennus & Tarkastus",
+    "professional": {
+      "title": "Ammattimainen asennus",
+      "body": "Anna pätevän mekaanikon asentaa pyöräsarja. Yhteensopimattomuus jarrujen tai voimansiirron kanssa voi vahingoittaa pyöriä tai runkoa."
+    },
+    "tire": {
+      "title": "Renkaiden asennus",
+      "body": "Käytä vain mukana toimitettuja muovisia rengasvipuja. Metallivivut vahingoittavat vannetta pysyvästi. Putkettomissa asetuksissa myös vannejärjestelmän ja renkaiden hyväksyntä, paineraja, nauhan leveys, venttiilin pituus ja tiiviste ennen asennusta on tarkistettava; vahvista tarjouksessa, onko teippi ja venttiilit toimitettu tilauksen mukana.",
+      "button": "Avaa Tubeless Renkaat & asennusopas"
+    },
+    "torque": {
+      "title": "Vääntömomentin tiedot",
+      "body": "Noudata valmistajan suosittelemaa vääntömomenttia kaikille pulteille ja akseleille."
+    },
+    "brakePads": {
+      "title": "Jarrupalat",
+      "body": "Käytä vain hiilikuituvanteille tarkoitettuja jarrupaloja, jotta vanne ei vaurioidu."
+    }
+  },
+  "riding": {
+    "title": "Käyttö & Ratsastus",
+    "weight": {
+      "title": "Painorajoitukset",
+      "body": "Noudata tarkasti kuljettajan maksimipainon/kuormituksen rajoja. Ylikuormitus aiheuttaa vanteen halkeamia ja loukkaantumisvaaran."
+    },
+    "road": {
+      "title": "Tieolosuhteet",
+      "body": "Vältä vakavia kuoppia ja soraa. Iskuvauriot eivät välttämättä ole heti näkyvissä.",
+      "note": "Törmäyksen jälkeen: puhdista vanne, irrota rengas ja tarkasta huolellisesti."
+    },
+    "braking": {
+      "title": "Jarrutustekniikka",
+      "body": "Vältä jatkuvaa jarruttamista pitkillä alamäillä. Jarruta ajoittain, jotta hiilikuituvanteet eivät ylikuumene."
+    }
+  },
+  "maintenance": {
+    "title": "Säännöllinen huolto",
+    "inspection": {
+      "title": "Katsastus ennen ajoa",
+      "items": [
+        "Tarkista vanteissa halkeamia, pullistumia tai delaminaatiota.",
+        "Tarkasta jarrupalat ja poista metallilastut tai kivet."
+      ]
+    },
+    "tension": {
+      "title": "Pinnajännitys",
+      "body": "Tarkista säännöllisesti, että pinnojen jännitys jakautuu tasaisesti.",
+      "button": "Avaa Puhujen jännitysasetukset"
+    },
+    "cleaning": {
+      "title": "Puhdistus",
+      "body": "Käytä vain neutraalia pesuainetta ja pehmeää liinaa. Älä käytä vahvoja happoja, emäksiä tai korkeapaineista vettä."
+    }
+  },
+  "emergency": {
+    "title": "Kielletty & hätätilanne",
+    "prohibited": {
+      "title": "Ehdottomasti kielletty",
+      "items": [
+        "Ei muutoksia ei-alkuperäisiin osiin.",
+        "Ei hiontaa tai hiontaa metallityökaluilla.",
+        "Ei äärimmäisiä lämpötiloja, kuten uuneja tai pakkasympäristöjä."
+      ]
+    },
+    "protocol": {
+      "title": "Hätäprotokolla",
+      "bodyBefore": "Jos havaitset halkeamia tai epätavallisia ääniä:",
+      "stop": "Lopeta ajaminen välittömästi.",
+      "bodyAfter": "Tarkasta pyörät huolellisesti kaatumisen jälkeen, vaikka näkyviä vaurioita ei olisi.",
+      "button": "Avaa Lisätakuukäytäntö"
+    }
+  }
+}

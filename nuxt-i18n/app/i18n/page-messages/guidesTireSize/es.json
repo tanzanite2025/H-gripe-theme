@@ -1,0 +1,79 @@
+{
+  "title": "Cómo leer las medidas de los neumáticos",
+  "actions": {
+    "title": "Continuar con una guía de neumáticos",
+    "schwalbeSelector": "Selector de neumáticos Schwalbe",
+    "chooseTire": "Cómo elegir un neumático",
+    "chooseInnerTube": "Cómo elegir una cámara"
+  },
+  "calculator": {
+    "title": "Conversor de medidas de neumáticos",
+    "description": "Elige cualquier medida y las otras dos se actualizarán automáticamente. Las opciones con nombres duplicados incluyen el valor ETRTO.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Pulgadas / imperial",
+      "french": "Francés"
+    },
+    "resultLabel": "Correspondencia actual",
+    "note": "Aquí solo se muestran combinaciones habituales que incluyen las tres medidas. Úsalo para identificar el tamaño y, antes de instalar el neumático, comprueba la llanta, el espacio libre del cuadro y las indicaciones de compatibilidad del fabricante."
+  },
+  "images": {
+    "overviewAlt": "Gráfico de medidas ETRTO, en pulgadas y francesas para neumáticos de bicicleta"
+  },
+  "standards": {
+    "title": "Empieza por las tres medidas habituales",
+    "description": "Un mismo neumático puede mostrar las tres medidas. Todas indican el mismo tamaño, pero difieren en precisión y uso: comprueba primero la llanta con ETRTO y después utiliza las medidas en pulgadas y francesas para leer el embalaje o el flanco.",
+    "etrto": {
+      "name": "Medida ETRTO / ISO",
+      "example": "p. ej., 37-622",
+      "description": "El formato indica anchura y diámetro del asiento del talón (BSD), ambos en milímetros. En 37-622, 37 es la anchura nominal y 622 es el BSD. Comprueba primero el segundo número al buscar una llanta compatible."
+    },
+    "inch": {
+      "name": "Medida en pulgadas / imperial",
+      "example": "p. ej., 28 x 1.40",
+      "description": "Formato tradicional de diámetro exterior × anchura, cuyos valores suelen ser aproximados. Un mismo nombre en pulgadas puede corresponder a distintos BSD, así que consulta ETRTO al leer un neumático antiguo o su embalaje."
+    },
+    "french": {
+      "name": "Medida francesa",
+      "example": "p. ej., 700 x 35C",
+      "description": "Formato de diámetro exterior × anchura seguido de un código de letra, como 700 × 35C. C identifica una categoría de diámetro de llanta. Es habitual en neumáticos de carretera y gravel, pero no sustituye a ETRTO/BSD."
+    }
+  },
+  "availability": {
+    "title": "Consulta de medidas habituales",
+    "description": "Las medidas se agrupan por nombres de tamaños de llanta habituales. Abre un grupo para ver los nombres usados para una misma medida.",
+    "sizeCount": "{count} combinaciones de medidas",
+    "sizeCountSingular": "{count} combinación de medidas",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Medida en pulgadas",
+      "french": "Francés / otros"
+    },
+    "groups": {
+      "12-inch": "12 pulgadas",
+      "14-inch": "14 pulgadas",
+      "16-inch": "16 pulgadas",
+      "17-inch": "17 pulgadas",
+      "18-inch": "18 pulgadas",
+      "20-inch": "20 pulgadas",
+      "22-inch": "22 pulgadas",
+      "24-inch": "24 pulgadas",
+      "25-inch": "25 pulgadas",
+      "26-inch": "26 pulgadas",
+      "27-inch": "27 pulgadas",
+      "27-5-inch": "27.5 pulgadas / 650B",
+      "28-inch": "28 pulgadas / 700C",
+      "29-inch": "29 pulgadas"
+    }
+  },
+  "mystery": {
+    "title": "Por qué 28 y 29 pulgadas pueden ser ambos 622",
+    "same": "Igual",
+    "innerDiameter": "Diámetro del asiento del talón (BSD)",
+    "sameDescription": "Tanto los neumáticos de paseo o carretera de 28 pulgadas como los de MTB de 29 pulgadas pueden tener un BSD de 622 mm. La anchura, el espacio libre del cuadro y la construcción concreta del neumático siguen determinando la compatibilidad.",
+    "contextTitle": "Historia y contexto",
+    "contextBody": "28 pulgadas es la medida tradicional europea para bicicletas de paseo. 29 pulgadas es un término comercial introducido en Estados Unidos para neumáticos voluminosos de MTB cuyo diámetro exterior ronda las 29 pulgadas una vez montados.",
+    "realityTitle": "En realidad",
+    "realityBody": "Ambas denominaciones son imprecisas. Un neumático estrecho de carretera de 28 pulgadas puede medir unos 26 pulgadas de diámetro exterior, mientras que uno ancho de MTB de 60 mm o más puede acercarse a las 30 pulgadas."
+  }
+}

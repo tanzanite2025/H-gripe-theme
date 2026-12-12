@@ -1,0 +1,130 @@
+{
+  "title": "Essieux montés",
+  "intro": "Cette section résume la manière dont nos essieux montés sont validés dans notre laboratoire interne, en couvrant les tests de charge latérale, de rigidité en torsion, de durabilité environnementale, d’équilibrage dynamique, de fatigue et de performance de freinage.",
+  "assemblyNote": {
+    "prefix": "Pour en savoir plus sur l’expédition des essieux montés et les essais d’assemblage,",
+    "link": "voir Assemblage des essieux montés."
+  },
+  "navigation": {
+    "previousTests": "Faire défiler jusqu’aux tests précédents",
+    "nextTests": "Faire défiler jusqu’aux tests ultérieurs"
+  },
+  "labels": {
+    "purpose": "Objet :",
+    "testMethod": "Méthode de test :",
+    "evaluationCriteria": "Critères d'évaluation :"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Charge latérale",
+      "purpose": "Teste la stabilité et la rigidité de l’essieu monté sous l’effet de forces latérales afin de garantir la sécurité dans les virages et la résistance aux chocs latéraux.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixer l'essieu monté complet dans le dispositif d'essai.",
+        "Appliquez une charge statique latérale au niveau du point de contact de la jante ou du pneu, généralement de 600-800 N (environ 60-80 kgf), et maintenez-la pendant une durée spécifiée (par exemple, 1 minute).",
+        "Effectuez une charge latérale cyclique dynamique, par exemple en appliquant des forces alternées de 300-500 N sur 50,000-100,000 cycles pour simuler les contraintes en virage, les vents latéraux ou les chocs latéraux pendant la conduite."
+      ],
+      "criteria": [
+        "L'essieu monté ne doit pas présenter de fissures, de fractures ou de défaillance structurelle permanente.",
+        "La déformation latérale doit rester dans les limites spécifiées (par exemple, déviation latérale ≤ 1.5 mm).",
+        "Après les essais, le jeu de roues doit conserver toutes ses fonctionnalités, garantissant ainsi la stabilité et la sécurité lors d’une utilisation réelle."
+      ]
+    },
+    "torsional": {
+      "title": "Rigidité de torsion",
+      "purpose": "Évalue la rigidité et la réactivité du jeu de roues lors de la transmission du couple, garantissant un transfert de puissance efficace et une fiabilité lors de l’accélération, du freinage et des montées.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixez l'essieu monté complet dans le dispositif d'essai, en simulant les conditions d'entraînement du moyeu.",
+        "Appliquez une charge de couple du côté entraînement du moyeu, généralement de 40-80 Nm, et maintenez-la pendant une durée spécifiée (par exemple, 1 minute).",
+        "Effectuer des tests de couple cyclique dynamiques, par exemple en appliquant des couples alternés de 20-40 Nm sur 50,000-100,000 cycles pour simuler des forces d’accélération et de freinage répétées.",
+        "Mesurez la déformation angulaire de la jante et des rayons pour évaluer la rigidité et la réactivité."
+      ],
+      "criteria": [
+        "L'essieu monté ne doit pas présenter de fissures, de fractures ou de défaillance structurelle permanente.",
+        "La déformation angulaire en torsion doit rester dans les limites spécifiées (par exemple, ≤ 2.0°).",
+        "Après les tests, le jeu de roues doit conserver toutes ses fonctionnalités, garantissant un transfert de puissance efficace et des performances de conduite sûres."
+      ]
+    },
+    "environmental": {
+      "title": "Essai de durabilité environnementale",
+      "purpose": "Simule l’humidité, la température, le brouillard salin et d’autres conditions environnementales afin d’évaluer la durabilité des jantes et des essieux montés, garantissant ainsi une fiabilité à long terme dans des environnements difficiles.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Placer la jante ou l'essieu monté complet dans une chambre climatique.",
+        "Essai d’humidité : maintenir l’humidité relative à 95% pendant 48 hours pour observer l’absorption d’humidité ou la corrosion.",
+        "Essai de cycles thermiques : cycle entre -20°C et +60°C pendant 10-20 cycles, comprenant les phases de chauffage, de maintien et de refroidissement.",
+        "Essai au brouillard salin : Exposer à un brouillard salin de solution de 5% NaCl pendant 96 hours pour simuler des conditions côtières ou pluvieuses.",
+        "Les conditions supplémentaires peuvent inclure l’exposition aux UV, les projections de boue ou l’exposition à des agents chimiques."
+      ],
+      "criteria": [
+        "Aucune fissure, perforation par corrosion ou défaillance structurelle ne doit se produire.",
+        "Le revêtement de surface ou la couche anodisée doit rester intacte, sans décollement significatif.",
+        "Les variations dimensionnelles doivent rester dans les limites des tolérances spécifiées (par exemple, variation du diamètre ≤ 0.5 mm).",
+        "Après les essais, la jante et le jeu de roues doivent conserver leur pleine fonctionnalité, garantissant une utilisation sûre à long terme."
+      ]
+    },
+    "balance": {
+      "title": "équilibre dynamique",
+      "purpose": "Teste l’équilibrage et la stabilité du jeu de roues lors d’une rotation à grande vitesse afin de garantir des performances fluides et la sécurité du cycliste.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monter l'essieu monté complet sur un banc d'essai de rotation à grande vitesse.",
+        "Augmentez progressivement la vitesse de rotation jusqu’à un équivalent de 60-80 km/h, en maintenant une rotation stable.",
+        "Utilisez des capteurs pour surveiller les vibrations radiales et latérales, ainsi que les oscillations dues à un déséquilibre.",
+        "Simulez différentes conditions de fonctionnement telles que l'installation des pneus, les charges appliquées ou les forces de freinage."
+      ],
+      "criteria": [
+        "Absence de vibrations ou d'oscillations excessives susceptibles de compromettre la stabilité de conduite.",
+        "Le déséquilibre dynamique doit rester dans les limites spécifiées (par exemple, ≤ 10 g·mm).",
+        "L'essieu monté doit conserver son intégrité structurelle lors d'une rotation à grande vitesse, sans fissures ni défaillances.",
+        "Après les tests, le jeu de roues doit rester pleinement fonctionnel, garantissant une conduite à grande vitesse sûre et confortable."
+      ]
+    },
+    "fatigue": {
+      "title": " essai de fatigue",
+      "purpose": "Simule des charges répétées lors de trajets de longue durée afin de vérifier la durabilité de la jante et la fiabilité de sa structure.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monter l'essieu monté complet sur une machine d'essai de fatigue.",
+        "Appliquez des charges cycliques alternées au niveau du point de contact de la jante ou du pneu, généralement 300-600 N, afin de reproduire les contraintes continues exercées pendant la conduite.",
+        "Effectuer des tests à cycle élevé, par exemple 100,000-200,000 cycles, pour évaluer la durabilité à long terme.",
+        "Surveillez la déformation radiale et latérale de la jante ainsi que les variations de tension des rayons pendant l'essai."
+      ],
+      "criteria": [
+        "La jante ne doit pas présenter de fissures, de fractures ou de défaillance structurelle permanente.",
+        "La déformation doit rester dans les limites spécifiées (par exemple, déviation radiale ≤ 1.0 mm, déviation latérale ≤ 1.5 mm).",
+        "Après les tests, la jante doit conserver toutes ses fonctionnalités, garantissant des performances de conduite sûres et fiables sur le long terme."
+      ]
+    },
+    "braking": {
+      "title": "Performances de freinage",
+      "purpose": "Pour les jeux de roues équipés de freins V-brake et de freins à disque, il teste la stabilité et la résistance à la chaleur pendant le freinage afin de garantir des performances sûres et fiables.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monter l'essieu monté complet sur un banc d'essai de performance de freinage.",
+        "Pour les roues équipées de freins V-brake : appliquez une force de freinage sur la surface de la jante, généralement 300-500 N, et maintenez-la pendant une durée déterminée.",
+        "Pour les essieux montés équipés de freins à disque : appliquez un couple au rotor, généralement de 40-60 Nm, et effectuez des cycles de freinage prolongés.",
+        "Augmentez progressivement la vitesse de rotation jusqu’à un équivalent de 30-60 km/h, en effectuant plusieurs cycles de freinage.",
+        "Utilisez des thermocouples ou des capteurs infrarouges pour surveiller l'augmentation de la température au niveau de la surface de freinage ou du rotor."
+      ],
+      "criteria": [
+        "Aucune fissure, usure excessive ou défaillance structurelle ne doit se produire.",
+        "L'essieu monté doit rester stable pendant le freinage, sans vacillement ni vibration significatifs.",
+        "L’élévation de température doit rester dans les limites spécifiées (par exemple, jante ≤ 200°C, rotor ≤ 250°C).",
+        "Après les essais, l’essieu monté doit conserver toutes ses fonctionnalités, garantissant des performances de freinage sûres à long terme."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Lire la vidéo du test des essieux montés pour nos essieux montés",
+    "label": "Regarder la vidéo du test des essieux montés"
+  },
+  "disclaimer": {
+    "title": "Avertissement",
+    "body": {
+      "0": "Nous ne choisissons qu’un seul échantillon pour chaque rapport d’essai et les résultats varieront probablement en fonction des changements de diamètre des jantes. Veuillez noter que les différences entre les modèles dans les résultats des tests sont spécialement conçues par nos ingénieurs pour les utilisations prévues.",
+      "1": "Tous les résultats des tests de cette section sont basés sur nos critères de laboratoire et sont obtenus dans nos installations d’essais bien établies. Notre équipe n'est responsable que des résultats des tests eux-mêmes, qui ne sont pas destinés à être comparés à d'autres marques ou à des fins similaires."
+    }
+  }
+}

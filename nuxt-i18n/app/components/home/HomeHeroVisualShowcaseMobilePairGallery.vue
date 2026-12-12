@@ -1,23 +1,13 @@
 <template>
   <div class="home-hero-visual-showcase-mobile">
-    <div class="tz-carousel-pagination home-hero-visual-showcase-mobile__pagination" role="tablist" :aria-label="ariaLabel">
-      <button
-        v-for="pairNumber in mobilePairCount"
-        :key="pairNumber"
-        type="button"
-        class="tz-carousel-pagination__dot"
-        :class="{ 'is-active': pairNumber - 1 === activePairIndex }"
-        :aria-label="`${ariaLabel} ${pairNumber}`"
-        :aria-selected="pairNumber - 1 === activePairIndex"
-        role="tab"
-        @click="setActivePair(pairNumber - 1)"
-      ></button>
-    </div>
-
     <div
       class="home-hero-visual-showcase-mobile__grid"
       role="tabpanel"
       aria-live="polite"
+      @touchstart.passive="heroPairSwipe.handleTouchStart"
+      @touchend.passive="heroPairSwipe.handleTouchEnd"
+      @touchcancel="heroPairSwipe.handleTouchCancel"
+      @click.capture="heroPairSwipe.suppressClickAfterSwipe"
     >
       <button
         v-for="({ item, index }) in activePair"
@@ -48,10 +38,20 @@
       :aria-label="activeItem.title || ariaLabel"
     >
       <div class="home-hero-visual-showcase-mobile__detail-copy">
-        <p v-if="activeItem.title" class="home-hero-visual-showcase-mobile__detail-title">{{ activeItem.title }}</p>
-        <p v-if="activeItem.caption" class="home-hero-visual-showcase-mobile__detail-description">
-          {{ activeItem.caption }}
-        </p>
+        <template v-if="hasActiveItemContent">
+          <p v-if="activeItem.title" class="home-hero-visual-showcase-mobile__detail-title">{{ activeItem.title }}</p>
+          <p v-if="activeItem.caption" class="home-hero-visual-showcase-mobile__detail-description">
+            {{ activeItem.caption }}
+          </p>
+        </template>
+        <span v-else class="home-hero-visual-showcase-mobile__placeholder-dots" aria-hidden="true">
+          <span
+            v-for="dotIndex in 8"
+            :key="dotIndex"
+            class="home-hero-visual-showcase-mobile__placeholder-dot"
+            :style="{ '--dot-index': dotIndex - 1 }"
+          />
+        </span>
       </div>
     </div>
   </div>
@@ -60,8 +60,9 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import HomeHeroVisualShowcaseFigure from '~/components/home/HomeHeroVisualShowcaseFigure.vue'
+import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHorizontalSwipeForMobilePaginatedCards'
 import {
-  HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT,
+  HOME_HERO_VISUAL_SHOWCASE_MOBILE_ITEM_COUNT,
   type HomeHeroVisualShowcaseItem,
 } from '~/types/homeHeroVisualShowcase'
 
@@ -70,7 +71,7 @@ const props = defineProps<{
   ariaLabel: string
 }>()
 
-const mobileItems = computed(() => props.items.slice(0, HOME_HERO_VISUAL_SHOWCASE_MAXIMUM_ITEM_COUNT))
+const mobileItems = computed(() => props.items.slice(0, HOME_HERO_VISUAL_SHOWCASE_MOBILE_ITEM_COUNT))
 const activePairIndex = ref(0)
 const activeItemIndex = ref(0)
 const mobilePairCount = computed(() => Math.ceil(mobileItems.value.length / 2))
@@ -83,6 +84,12 @@ const activePair = computed(() => (
     }))
 ))
 const activeItem = computed(() => mobileItems.value[activeItemIndex.value] ?? null)
+const hasActiveItemContent = computed(() => Boolean(
+  activeItem.value?.title || activeItem.value?.caption,
+))
+const heroPairSwipe = useHorizontalSwipeForMobilePaginatedCards((direction) => {
+  setActivePair(activePairIndex.value + (direction === 'next' ? 1 : -1))
+})
 
 const closestConfiguredItemIndex = (preferredIndex: number): number => {
   const configuredIndices = mobileItems.value
@@ -130,21 +137,29 @@ const setActiveItem = (index: number) => {
 </script>
 
 <style scoped>
-.home-hero-visual-showcase-mobile__pagination {
-  position: static;
-  margin: 0 0 0.35rem;
-  padding: 0;
+.home-hero-visual-showcase-mobile {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.75rem;
+  overflow: visible;
 }
 
 .home-hero-visual-showcase-mobile__grid {
-  display: grid;
+  display: flex;
   width: 100%;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
   gap: clamp(0.45rem, 0.8vw, 0.75rem);
+  overflow: visible;
+  touch-action: pan-y;
 }
 
 .home-hero-visual-showcase-mobile__card {
   display: block;
+  flex: 0 0 min(82vw, 20rem);
   min-width: 0;
   padding: 0;
   border: 0;
@@ -168,26 +183,44 @@ const setActiveItem = (index: number) => {
 
 .home-hero-visual-showcase-mobile__detail {
   display: flex;
-  min-height: 4.8rem;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
+  justify-content: center;
+  min-height: 4.8rem;
   margin-top: 0.55rem;
-  padding: 0.75rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: 0.85rem;
-  background: rgba(255, 255, 255, 0.96);
-  color: #111318;
-  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.24);
+  padding: 0 0.1rem;
+  color: var(--tz-text-secondary);
   text-align: left;
 }
 
 .home-hero-visual-showcase-mobile__detail-copy {
+  width: 100%;
   min-width: 0;
+}
+
+.home-hero-visual-showcase-mobile__placeholder-dots {
+  position: relative;
+  display: block;
+  width: 3rem;
+  height: 3rem;
+  margin-inline: auto;
+}
+
+.home-hero-visual-showcase-mobile__placeholder-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin: -0.19rem;
+  border-radius: 999px;
+  background: var(--tz-site-accent, #059669);
+  opacity: calc(0.2 + (var(--dot-index) * 0.1));
+  transform: rotate(calc(-120deg + (var(--dot-index) * 30deg))) translateY(-1.05rem);
 }
 
 .home-hero-visual-showcase-mobile__detail-title {
   margin: 0;
+  color: var(--tz-text-primary);
   font-size: 14px;
   font-weight: 800;
   line-height: 1.2;
@@ -195,7 +228,6 @@ const setActiveItem = (index: number) => {
 
 .home-hero-visual-showcase-mobile__detail-description {
   margin: 0.3rem 0 0;
-  color: rgba(17, 19, 24, 0.7);
   font-size: 14px;
   line-height: 1.4;
 }

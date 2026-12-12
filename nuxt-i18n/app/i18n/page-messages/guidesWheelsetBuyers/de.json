@@ -1,0 +1,43 @@
+{
+  "title": "Kaufratgeber für Laufradsätze",
+  "seo": {
+    "description": "Wählen Sie Fahrradlaufräder für Straßen-, Schotter- oder MTB-Fahrten. Überprüfen Sie die Kompatibilität von Reifen und Freilaufnabe, die Radsicherheit, kundenspezifische Bauleistungen und Finishing-Optionen.",
+    "sections": {
+      "overview": {
+        "description": "Vergleichen Sie Straßen-, Schotter- und MTB-Laufradsätze nach Fahrbedürfnissen. Überprüfen Sie vor dem Kauf die Passform von Felge und Reifen, die Kompatibilität von Achse und Freilaufnabe sowie die Optionen für individuelle Anfertigungen."
+      },
+      "safety-instructions": {
+        "description": "Überprüfen Sie die Sicherheitsüberprüfungen von Fahrradlaufrädern hinsichtlich Installation, Reifendruck, Speichenspannung und Wartung, einschließlich der Frage, wann eine professionelle Inspektion erforderlich ist."
+      },
+      "sample-assembly": {
+        "description": "Entdecken Sie den Bau von Fahrradrädern und Sonderanfertigungen: Serviceabdeckung, Vokuhila-Setups, Ersatzräder, gemischte Felgen, mitgelieferte Teile und Montagegebühren."
+      },
+      "appearance-logo": {
+        "description": "Vergleichen Sie die Ausführungen, Aufkleber und lasergravierten Logos von Carbon-Laufrädern. Entdecken Sie Anpassungsoptionen und Beispiele für das Erscheinungsbild, bevor Sie sich für Ihren Radsatz entscheiden."
+      }
+    }
+  },
+  "feedbackTitle": "Teilen Sie uns Ihr Feedback mit oder hinterlassen Sie eine Nachricht zum Laufradsatz-Käuferratgeber",
+  "tabs": {
+    "overview": {
+      "description": "Beginnen Sie hier mit dem Radsatz-Kaufpfad und den Schlüsselüberprüfungen."
+    },
+    "safetyInstructions": {
+      "description": "Grundlegende Sicherheitsprüfungen vor Fahrtantritt und Wartung."
+    },
+    "sampleAssembly": {
+      "description": "Radbauservice, Mullet-Setups, Einzelradaustausch, gemischte Felgen und Gebühren."
+    },
+    "appearanceLogo": {
+      "description": "Hinweise zu Aufklebern, Finish und Logo-Anpassung."
+    },
+    "chooseFreehub": {
+      "label": "Wählen Sie Freilauf",
+      "description": "Auswahl an Freilaufnaben und Kompatibilität mit dem Antriebsstrang."
+    },
+    "spokeLacingTopology": {
+      "label": "Referenz zur Speichenschnürtopologie",
+      "description": "Überprüfen Sie die Felgenlochzuordnung, die G3- und uniform 2:1 topologien sowie die Flanschgeometriereferenzen."
+    }
+  }
+}

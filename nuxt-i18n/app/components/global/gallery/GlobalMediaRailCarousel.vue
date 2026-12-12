@@ -352,6 +352,13 @@ const updateActiveSlide = () => {
   color: var(--tz-text-accent);
 }
 
+@media (max-width: 767px) {
+  .global-media-rail-carousel__arrow {
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
+  }
+}
+
 .global-media-rail-carousel__rail {
   display: flex;
   gap: 0.875rem;

@@ -7,7 +7,7 @@
         <nav class="chat-tools-tab-navigation flex min-w-0 items-center gap-1" aria-label="Chat tools">
           <button
             type="button"
-            class="chat-tools-tab-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full border md:hidden"
+            class="chat-tools-tab-arrow ml-3 flex shrink-0 items-center justify-center rounded-full border md:hidden"
             :disabled="!canScrollTabsLeft"
             aria-label="Scroll chat tools left"
             @click="scrollChatTools('left')"
@@ -43,7 +43,7 @@
 
           <button
             type="button"
-            class="chat-tools-tab-arrow flex h-10 w-10 shrink-0 items-center justify-center rounded-full border md:hidden"
+            class="chat-tools-tab-arrow mr-3 flex shrink-0 items-center justify-center rounded-full border md:hidden"
             :disabled="!canScrollTabsRight"
             aria-label="Scroll chat tools right"
             @click="scrollChatTools('right')"
@@ -292,6 +292,11 @@ const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
     background: #e2e8f0;
     color: #0f172a;
     box-shadow: 0 3px 9px rgba(15, 23, 42, 0.14);
+  }
+
+  .chat-tools-tab-arrow {
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
   }
 
   .chat-tools-tab-button--active {

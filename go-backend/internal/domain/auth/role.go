@@ -117,6 +117,8 @@ const (
 	PermTicketClose  Permission = "ticket:close"
 	PermTicketDelete Permission = "ticket:delete"
 
+	PermPartnershipInquiryView Permission = "partnership_inquiry:view"
+
 	PermMarketingView   Permission = "marketing:view"
 	PermMarketingCreate Permission = "marketing:create"
 	PermMarketingEdit   Permission = "marketing:edit"
@@ -194,6 +196,7 @@ var RolePermissions = map[Role][]Permission{
 		PermMediaView, PermMediaCreate, PermMediaEdit, PermMediaDelete, PermMediaConfigure,
 		PermSubscriptionView, PermSubscriptionEdit, PermSubscriptionDelete, PermSubscriptionExport,
 		PermTicketView, PermTicketCreate, PermTicketEdit, PermTicketAssign, PermTicketClose, PermTicketDelete,
+		PermPartnershipInquiryView,
 		PermMarketingView, PermMarketingCreate, PermMarketingEdit, PermMarketingDelete,
 		PermMerchantView, PermMerchantEdit, PermMerchantSync,
 		PermShippingView, PermShippingCreate, PermShippingEdit, PermShippingDelete, PermShippingTracking,
@@ -225,6 +228,7 @@ var RolePermissions = map[Role][]Permission{
 		PermMediaView, PermMediaCreate, PermMediaEdit, PermMediaDelete, PermMediaConfigure,
 		PermSubscriptionView, PermSubscriptionEdit, PermSubscriptionExport,
 		PermTicketView, PermTicketCreate, PermTicketEdit, PermTicketAssign, PermTicketClose,
+		PermPartnershipInquiryView,
 		PermMarketingView, PermMarketingCreate, PermMarketingEdit, PermMarketingDelete,
 		PermMerchantView, PermMerchantEdit, PermMerchantSync,
 		PermShippingView, PermShippingCreate, PermShippingEdit, PermShippingTracking,

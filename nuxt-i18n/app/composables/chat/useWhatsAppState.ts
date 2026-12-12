@@ -6,6 +6,7 @@ import { useMembership } from '~/composables/useMembership'
 import { ApiRequestError } from '~/composables/useApiRequest'
 import { createOverlayInstanceId, useOverlayBackStack } from '~/composables/useOverlayBackStack'
 import { normalizeShopProduct } from '~/composables/useShopProducts'
+import { isProductCategoryVisibleInStorefront, useProductCategories } from '~/composables/useProductCategories'
 import { createStorefrontMediaContext } from '~/utils/storefrontMedia'
 import { loadChatAgentDirectory, normalizeChatAgentOnlineStatus } from '~/composables/chat/useChatAgentDirectory'
 import { useCustomerServiceChatSync } from '~/composables/chat/useCustomerServiceChatSync'
@@ -57,6 +58,10 @@ export const useWhatsAppState = (
   } = useMembership()
   const config = useRuntimeConfig()
   const mediaContext = createStorefrontMediaContext(config)
+  const {
+    categories: visibleProductCategories,
+    loadCategories,
+  } = useProductCategories()
   const apiBase = computed(() => apiBaseURL)
   
   // 客服选择面板状态。Nuxt 前台只承接客户侧聊天，不承接客服工作台。
@@ -810,8 +815,9 @@ export const useWhatsAppState = (
       
       // 转换数据格式以适配前端显示
       if (!response || !Array.isArray(response.items)) { throw new Error('[CRITICAL] Invalid response format for products API'); }
-      
-      searchResults.value = response.items.map((item: any) => {
+
+      await loadCategories()
+      const normalizedProducts = response.items.map((item: any) => {
         const normalized = normalizeShopProduct(item, 'USD', mediaContext)
         return {
           ...normalized,
@@ -821,6 +827,12 @@ export const useWhatsAppState = (
           price: normalized.priceLabel,
         }
       })
+
+      searchResults.value = normalizedProducts.filter(product => isProductCategoryVisibleInStorefront(
+        visibleProductCategories.value,
+        product.productCategoryId,
+        product.productCategorySlug,
+      ))
       
     } catch (error) {
       console.error('搜索失败:', error)

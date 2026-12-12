@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Servicegebied: alleen op het vasteland van China (exclusief Hong Kong, Macau en Taiwan)",
+    "body": "Professionele wielbouw is momenteel alleen beschikbaar voor adressen op het vasteland van China. Componenten moeten worden verzonden vanaf een adres op het Chinese vasteland naar het bevestigde werkplaatsadres, en afgewerkte wielen kunnen alleen worden geretourneerd naar een adres op het vasteland van China. Verzendingen naar het buitenland, Hong Kong, Macau, Taiwan en andere grensoverschrijdende verzendingen worden niet ondersteund. Bevestig het adres, de geaccepteerde onderdelen en de verzendkosten in de chat voordat u iets verzendt."
+  },
+  "professional": {
+    "title": "Professionele wielbouwservice",
+    "body": "Wij bieden professionele wielbouw voor klanten die compatibele naven, velgen en spaken nodig hebben die in de werkplaats zijn gebouwd. Onze technici controleren de binnenkomende onderdelen en voltooien vervolgens de opbouw, uitlijning en basisinspectie.",
+    "feeTitle": "Montagekosten",
+    "feeBody": "USD 30 per set voor standaard wielbouw; retourzending, vervangende onderdelen, speciaal werk en niet-standaard nabewerking zijn niet inbegrepen. De bevestigde offerte is definitief.",
+    "bestForTitle": "Beste voor",
+    "bestForBody": "-klanten die volledige specificaties en een paklijst kunnen verstrekken terwijl ze compatibele naven, velgen, spaken en gerelateerde onderdelen opsturen voor een professionele constructie.",
+    "button": "Ontvang een wielbouwofferte via chat"
+  },
+  "process": {
+    "title": "Serviceproces",
+    "shipping": {
+      "title": "Verzending",
+      "body": "Bevestig het servicegebied, de adressen, de compatibiliteit en de verzendkosten en stuur de onderdelen vervolgens naar het bevestigde adres met een paklijst."
+    },
+    "confirmation": {
+      "title": "Bevestiging",
+      "body": "We controleren het model, het aantal, de staat en de schade. Als er iets ontbreekt of incompatibel is, nemen we contact met u op voordat we met de bouw beginnen."
+    },
+    "assembly": {
+      "title": "Montage en testen",
+      "body": "We bouwen en richten de wielen volgens de bevestigde spaaklengte en het veterpatroon, en voeren vervolgens de spaakspanning en basisveiligheidscontroles uit. Speciale verzoeken moeten vooraf worden bevestigd."
+    },
+    "delivery": {
+      "title": "Levering",
+      "body": "Afgewerkte wielen worden alleen geretourneerd naar het bevestigde adres op het vasteland van China, of klaargemaakt voor een overeengekomen ophaalservice. Retourzending en verzekering volgen de bevestigde offerte."
+    }
+  },
+  "scope": {
+    "title": "Scope & Notes",
+    "acceptedTitle": "Geaccepteerde items",
+    "acceptedBody": "Compatibele velgen, naven, spaken, nippels en gerelateerde kleine onderdelen. Controleer het aantal gaten, de asstandaard, de rembevestiging, de freehub-standaard en het velgsysteem voordat u de verzending regelt.",
+    "spareSpokesTitle": "Reservespaken",
+    "spareSpokesBody": "Als de bijpassende spaak moeilijk te vinden is tijdens het reizen of racen, voeg dan reservespaken toe aan de offerte. Bevestig het aantal per voor-/achterwiel, aandrijf-/niet-aandrijfzijde en lengte; het exacte model, de voorraad en de prijs volgen de huidige offerte.",
+    "importantTitle": "Belangrijk",
+    "items": [
+      "Componenten moeten nieuw zijn of in goede staat verkeren. Onderdelen met scheuren, vervormingen, stootschade of ernstige slijtage kunnen worden geweigerd.",
+      "Geef vóór verzending het model, het aantal gaten, de afmetingen, de vrijloop-/reminterface en een gedetailleerde paklijst op.",
+      "De gemiddelde doorlooptijd bedraagt ​​3-7 werkdagen nadat elk onderdeel arriveert en de compatibiliteit is bevestigd; ontbrekende onderdelen, herbewerking of speciale verzoeken kunnen deze verlengen.",
+      "De klant is verantwoordelijk voor de retourzending, de verpakking, de verzekering en eventuele toepasselijke kosten; deze service is beperkt tot het vasteland van China."
+    ]
+  },
+  "ownBuild": {
+    "title": "Je eigen wielen bouwen?",
+    "body": "Als u liever zelf assembleert met behulp van deze onderdelen, ondersteunen wij u. Bekijk hieronder onze technische handleidingen en aanpassingsopties.",
+    "holeButton": "Open velggatpatroonopties"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Mullet-wielset (verschillende wielmaten)",
+      "body": "Een praktische opstelling voor moderne MTB-constructies: 29 inch voor + 27.5 inch achter of 27.5 inch voor + 26 inch achter. Gebruik dit wanneer obstakels overwinnen, grip en wendbaarheid aan de achterkant belangrijker zijn dan een gelijke wieldiameter.",
+      "frontTitle": "Voorwiel",
+      "frontBody": "Geeft prioriteit aan het kantelvermogen, stuurgrip en stabiliteit bij hoge snelheden.",
+      "rearTitle": "Achterwiel",
+      "rearBody": "Verbetert de acceleratie, het rijgedrag van de fiets en de ruimte tussen het achterframe.",
+      "button": "QUICKBUY voor een Mullet-wielset"
+    },
+    "singleWheel": {
+      "title": "Aanpassing van één wiel",
+      "body": "Gebruik dit pad als u alleen een voor- of achtervervanging nodig heeft, een compatibele naaf opnieuw wilt gebruiken of een wiel nodig heeft dat past bij een bestaande constructie.",
+      "beforeTitle": "Voordat u bestelt",
+      "beforeBody": "Controleer de asstandaard, rembevestiging, aantal spaken, freewheelbody, velgdiepte en bandenspeling, zodat het vervangende wiel met de huidige fiets werkt.",
+      "button": "Chat over één wiel"
+    },
+    "mixedRim": {
+      "title": "Gemengde velgprofielen",
+      "body": "Voorbeeld rijscenario's waarbij gemengde velgprofielen, met verschillende specificaties voor en achter, een tactisch voordeel bieden. Deze aanpak brengt aerodynamica, handling en duurzaamheid in evenwicht.",
+      "builderButton": "Open Quick Custom Wheelset Builder",
+      "expertButton": "Raadpleeg een wielsetexpert",
+      "differentModels": {
+        "title": "Verschillende modellen",
+        "body": "Het gebruik van volledig verschillende velgmodellen, zoals een lichtgewicht voorkant en een robuuste achterkant, is gebruikelijk bij custom builds om specifieke prestatiebehoeften in evenwicht te brengen."
+      },
+      "differentHeights": {
+        "title": "Verschillende hoogtes",
+        "body": "Bijvoorbeeld een voorkant van 50 mm voor rijgedrag plus een achterkant van 60 mm voor aerodynamica en stijfheid. Dit is een veel voorkomende gemengde opstelling voor zijwindstabiliteit en snelheid."
+      },
+      "cheatsheet": "Configuratie Cheatsheet",
+      "climbing": {
+        "title": "Klimmen",
+        "sizes": "Voorkant: 30-40 mm. Achter: 40-50 mm.",
+        "body": "Voorkant voor handling en gewicht, achterkant voor stijfheid."
+      },
+      "aero": {
+        "title": "Aerodynamica",
+        "sizes": "Voor: 50-60 mm. Achter: 60-80 mm.",
+        "body": "Voorkant balanceert zijwind, achterkant maximaliseert snelheid."
+      },
+      "training": {
+        "title": "Training / Duurzaamheid",
+        "sizes": "Voorkant: middenlegering/koolstof. Achterkant: hoog/breed profiel.",
+        "body": "De achterkant draagt ​​de belasting, de voorkant behoudt het comfort."
+      },
+      "versatile": {
+        "title": "Gemengd/veelzijdig",
+        "sizes": "Voorkant: 40-50 mm. Achter: 55-65 mm.",
+        "body": "Een uitgebalanceerde keuze voor racen en training."
+      }
+    }
+  }
+}

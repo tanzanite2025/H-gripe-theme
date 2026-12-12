@@ -45,7 +45,11 @@
 
         <div class="header-mega__content">
           <div v-if="section.id === 'products'" class="header-mega__products-grid">
-            <div v-if="!shopComponents" class="header-mega__shop-loading" :aria-busy="!shopComponentsLoadFailed">
+            <div
+              v-if="!shopComponents || shopTranslationsLoadedLocale !== currentLocale"
+              class="header-mega__shop-loading"
+              :aria-busy="!shopComponentsLoadFailed"
+            >
               <NuxtLink :to="localePath('/shop')" @click="scheduleNavigateClose">
                 {{ sectionLabel }}
               </NuxtLink>
@@ -59,21 +63,75 @@
               </button>
             </div>
             <template v-else>
-              <div class="header-mega__products-column header-mega__products-column--categories">
+              <div
+                v-if="isMobileViewport"
+                :id="mobileProductsTabIds.tabList"
+                class="header-mega__products-tabs"
+                role="tablist"
+                :aria-label="sectionLabel"
+              >
+                <button
+                  :id="mobileProductsTabIds.categories"
+                  type="button"
+                  role="tab"
+                  :aria-controls="mobileProductsTabIds.categoriesPanel"
+                  :aria-selected="activeMobileProductsTab === 'categories'"
+                  :tabindex="activeMobileProductsTab === 'categories' ? 0 : -1"
+                  data-products-tab="categories"
+                  @click="activeMobileProductsTab = 'categories'"
+                  @keydown="handleMobileProductsTabKeydown($event, 'categories')"
+                >
+                  {{ t('shopCategoryMenu.ariaLabel', 'Product categories') }}
+                </button>
+                <button
+                  :id="mobileProductsTabIds.storePicks"
+                  type="button"
+                  role="tab"
+                  :aria-controls="mobileProductsTabIds.storePicksPanel"
+                  :aria-selected="activeMobileProductsTab === 'storePicks'"
+                  :tabindex="activeMobileProductsTab === 'storePicks' ? 0 : -1"
+                  data-products-tab="storePicks"
+                  @click="activeMobileProductsTab = 'storePicks'"
+                  @keydown="handleMobileProductsTabKeydown($event, 'storePicks')"
+                >
+                  {{ t('home.mainProductCategories.eyebrow', 'Store picks') }}
+                </button>
+              </div>
+
+              <div
+                :id="mobileProductsTabIds.categoriesPanel"
+                class="header-mega__products-column header-mega__products-column--categories"
+                :hidden="isMobileViewport && activeMobileProductsTab !== 'categories'"
+                :role="isMobileViewport ? 'tabpanel' : undefined"
+                :aria-labelledby="isMobileViewport ? mobileProductsTabIds.categories : undefined"
+                :tabindex="isMobileViewport ? 0 : undefined"
+              >
                 <component
-                  :is="shopComponents.productCategoryNavigationCards"
-                  class="header-mega__products-category-navigation"
-                  density="compact"
-                  :product-category-display-limit="4"
+                  v-if="!isMobileViewport || activeMobileProductsTab === 'categories'"
+                  :is="shopComponents.homeRideCategoryStrip"
+                  class="header-mega__products-category-groups"
+                  section-anchor-id="header-mega-product-category-groups"
+                  :category-group-columns="1"
+                  category-group-id-prefix="header-mega-product-category"
+                  :all-categories-label="t('shopCategoryMenu.all', 'All categories')"
+                  show-category-data-states
                   @navigate="scheduleNavigateClose"
                 />
               </div>
 
-              <div class="header-mega__products-column header-mega__products-column--main-products">
-                <Suspense>
+              <div
+                :id="mobileProductsTabIds.storePicksPanel"
+                class="header-mega__products-column header-mega__products-column--main-products"
+                :hidden="isMobileViewport && activeMobileProductsTab !== 'storePicks'"
+                :role="isMobileViewport ? 'tabpanel' : undefined"
+                :aria-labelledby="isMobileViewport ? mobileProductsTabIds.storePicks : undefined"
+                :tabindex="isMobileViewport ? 0 : undefined"
+              >
+                <Suspense v-if="!isMobileViewport || activeMobileProductsTab === 'storePicks'">
                   <component
                     :is="shopComponents.homeMainProductCategories"
                     section-anchor-id="header-mega-main-product-categories"
+                    :show-heading="false"
                     class="header-mega__products-main-categories"
                   />
                   <template #fallback>
@@ -83,6 +141,7 @@
               </div>
 
               <div
+                v-if="!isMobileViewport"
                 class="header-mega__products-column header-mega__products-column--empty"
                 aria-hidden="true"
               >
@@ -186,6 +245,7 @@
 import { computed, shallowRef, ref, unref, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
+import { usePageMessages } from '~/composables/usePageMessages'
 import { preloadHeaderPrimaryNavigationShopComponents } from '~/utils/headerPrimaryNavigationShopComponentPreloading'
 import type {
   PrimaryMegaNavCard,
@@ -219,6 +279,8 @@ type MegaMenuColumn = {
   cards: MegaMenuCardItem[]
 }
 
+type MobileProductsTabId = 'categories' | 'storePicks'
+
 const separatedColumnSectionIds = new Set<PrimaryMegaNavSection['id']>([
   'technology',
   'resources',
@@ -228,23 +290,66 @@ const separatedColumnSectionIds = new Set<PrimaryMegaNavSection['id']>([
 ])
 
 const { t, te, locales } = useI18n() as any
+const { locale } = useI18n()
 const localePath = useLocalePath()
 const isMobileViewport = useMediaQuery('(max-width: 767px)')
 const shopComponents = shallowRef<Awaited<ReturnType<typeof preloadHeaderPrimaryNavigationShopComponents>> | null>(null)
 const shopComponentsLoadFailed = ref(false)
+const shopTranslationsLoadedLocale = ref('')
+const activeMobileProductsTab = ref<MobileProductsTabId>('categories')
+const { loadPageMessages: loadHomePageMessages } = usePageMessages('home')
+
+const currentLocale = computed(() => String(locale.value || 'en'))
+const mobileProductsTabIds = computed(() => ({
+  tabList: props.panelId + '-products-tabs',
+  categories: props.panelId + '-products-categories-tab',
+  storePicks: props.panelId + '-products-store-picks-tab',
+  categoriesPanel: props.panelId + '-products-categories-panel',
+  storePicksPanel: props.panelId + '-products-store-picks-panel',
+}))
 
 async function loadShopMenuComponents(): Promise<void> {
+  const requestedLocale = currentLocale.value
   shopComponentsLoadFailed.value = false
+  shopTranslationsLoadedLocale.value = ''
   try {
-    shopComponents.value = await preloadHeaderPrimaryNavigationShopComponents()
+    await loadHomePageMessages(requestedLocale)
+    if (currentLocale.value !== requestedLocale) return
+    shopTranslationsLoadedLocale.value = requestedLocale
+    if (!shopComponents.value) {
+      shopComponents.value = await preloadHeaderPrimaryNavigationShopComponents()
+    }
   } catch {
+    if (currentLocale.value !== requestedLocale) return
     shopComponentsLoadFailed.value = true
   }
 }
 
-watch(() => props.section?.id, sectionId => {
-  if (sectionId === 'products' && !shopComponents.value) void loadShopMenuComponents()
+watch([() => props.section?.id, currentLocale], ([sectionId]) => {
+  if (sectionId === 'products') void loadShopMenuComponents()
 }, { immediate: true })
+
+function handleMobileProductsTabKeydown(event: KeyboardEvent, currentTab: MobileProductsTabId): void {
+  const isRtl = getComputedStyle(event.currentTarget as HTMLElement).direction === 'rtl'
+  const nextTabKey = isRtl ? 'ArrowLeft' : 'ArrowRight'
+  const previousTabKey = isRtl ? 'ArrowRight' : 'ArrowLeft'
+  let nextTab: MobileProductsTabId
+
+  if (event.key === nextTabKey || event.key === previousTabKey) {
+    nextTab = currentTab === 'categories' ? 'storePicks' : 'categories'
+  } else if (event.key === 'Home') {
+    nextTab = 'categories'
+  } else if (event.key === 'End') {
+    nextTab = 'storePicks'
+  } else {
+    return
+  }
+
+  event.preventDefault()
+  activeMobileProductsTab.value = nextTab
+  const tabList = (event.currentTarget as HTMLElement).closest('[role="tablist"]')
+  tabList?.querySelector<HTMLButtonElement>('[data-products-tab="' + nextTab + '"]')?.focus()
+}
 
 const localeCodes = computed(() => {
   return (unref(locales) || [])
@@ -677,36 +782,21 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   overflow-wrap: normal;
 }
 
-.header-mega__products-category-navigation {
+.header-mega__products-category-groups {
   width: 100%;
   min-width: 0;
   flex: 1 1 auto;
   min-height: 0;
-  overflow: hidden;
-  padding: 0 var(--mega-card-padding) var(--mega-card-padding);
+  overflow: visible;
+  padding: 0;
 }
 
-.header-mega__products-category-navigation :deep(.product-category-navigation-cards__all-link) {
-  border-color: rgba(5, 150, 105, 0.62);
-  background: rgba(5, 150, 105, 0.14);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+.header-mega__products-category-groups :deep(.page-content-shell) {
+  padding: 0;
 }
 
-.header-mega__products-category-navigation :deep(.product-category-navigation-cards__item) {
-  border-color: rgba(5, 150, 105, 0);
-  background: var(--tz-card-surface);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.8),
-    0 12px 28px -24px rgba(20, 32, 43, 0.14);
-}
-
-.header-mega__products-category-navigation :deep(.product-category-navigation-cards__media) {
-  border-bottom-color: rgba(5, 150, 105, 0.08);
-  background: var(--tz-surface-subtle);
-}
-
-.header-mega__products-category-navigation :deep(.product-category-navigation-cards__footer) {
-  background: var(--tz-card-surface);
+.header-mega__products-category-groups :deep(.home-ride-category-strip__groups) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .header-mega-card {
@@ -1202,7 +1292,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     margin: 0 0 5px;
   }
 
-  .header-mega__products-category-navigation {
+  .header-mega__products-category-groups {
     padding: 0;
     overflow: visible;
   }
@@ -1334,6 +1424,48 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     overscroll-behavior-y: contain;
   }
 
+  .header-mega__products-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    margin-bottom: 14px;
+    padding: 4px;
+    border: 1px solid var(--tz-border-subtle);
+    border-radius: 14px;
+    background: var(--tz-surface-subtle);
+  }
+
+  .header-mega__products-tabs [role='tab'] {
+    min-width: 0;
+    min-height: 44px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    padding: 8px 10px;
+    color: var(--tz-text-secondary);
+    font-size: 0.875rem;
+    font-weight: 700;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    text-align: center;
+  }
+
+  .header-mega__products-tabs [role='tab'][aria-selected='true'] {
+    border-color: var(--tz-border-subtle);
+    background: var(--tz-card-surface);
+    color: var(--tz-text-primary);
+    box-shadow: 0 2px 8px -4px rgba(20, 32, 43, 0.28);
+  }
+
+  .header-mega__products-tabs [role='tab']:focus-visible {
+    outline: 2px solid var(--tz-form-control-focus-border);
+    outline-offset: 2px;
+  }
+
+  .header-mega__products-column--main-products {
+    margin-top: 0;
+  }
+
   .header-mega__collapse {
     display: none;
   }
@@ -1412,6 +1544,15 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     overflow-y: auto;
     overscroll-behavior-y: contain;
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+
+  .header-mega--tools-drawer .header-mega__grid--tools .header-mega-card {
+    margin-bottom: 1px;
+  }
+
+  .header-mega--tools-drawer .header-mega__grid--tools .header-mega-card__main {
+    min-height: 40px;
+    padding: 6px 8px;
   }
 }
 </style>

@@ -1,0 +1,167 @@
+{
+  "title": "Jant Testi",
+  "intro": "Bu bölüm, güç, darbe, şişirme basıncı, radyal yük, jant teli deliği gerilimi, kesici parça incelemesi ve X-ışını düzlük kontrolleri dahil olmak üzere karbon jantlarımızın şirket içi laboratuvarımızda nasıl doğrulandığını özetlemektedir.",
+  "navigation": {
+    "previousTests": "Daha önceki testlere ilerleyin",
+    "nextTests": "Daha sonraki testlere ilerleyin"
+  },
+  "labels": {
+    "purpose": "Amaç:",
+    "testMethod": "Test Yöntemi:",
+    "criteriaForEvaluation": "Değerlendirme Kriterleri:",
+    "evaluationCriteria": "Değerlendirme Kriterleri:"
+  },
+  "media": {
+    "videoTitle": "{test} videosu",
+    "videoPending": "Eklenecek video",
+    "photoTitle": "{test} fotoğrafları",
+    "photoPending": "Fotoğraf {number} eklenecek",
+    "photoAlt": "{test}, fotoğraf {number}",
+    "paginationLabel": "{test} video ve fotoğraflar arasında geçiş yapın"
+  },
+  "tests": {
+    "strength": {
+      "title": "Mukavemet Testi",
+      "media": {
+        "videoCaption": "Jant sabitlemesi, statik yükleme ve döngüsel yükleme sırası.",
+        "photoCaption": "Yükleme ekipmanı, test konumları ve test sonrasında jant."
+      },
+      "purpose": "Jantın statik ve dinamik yüklere dayanma yeteneğini doğrulayarak sürüş sırasında herhangi bir yapısal arıza oluşmamasını sağlayın.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Jantı veya tekerlek takımını test tertibatına sabitleyin.",
+        "Janta, tipik olarak 600-1000 N (yaklaşık 60-100 kgf) aralığında dikey bir statik yük uygulayın ve belirli bir süre boyunca bu yükü koruyun (örneğin, 1 minute).",
+        "Dinamik döngüsel yükleme gerçekleştirin, örneğin uzun vadeli sürüş koşullarını simüle etmek için 300-400 N'in alternatif kuvvetlerini 100,000 cycles'e uygulayın."
+      ],
+      "criteria": [
+        "Jant çatlak, kırılma veya kalıcı yapısal arıza göstermemelidir.",
+        "İzin verilen deformasyon belirtilen sınırlar dahilinde kalmalıdır (örn. radyal sapma ≤ 1.0 mm, yanal sapma ≤ 1.5 mm).",
+        "Testten sonra jantın tam işlevsel bütünlüğü koruması gerekir."
+      ]
+    },
+    "impact": {
+      "title": "Darbe Testi",
+      "media": {
+        "videoCaption": "Test kurulumu, düşme sırası ve darbe altındaki jant.",
+        "photoCaption": "Darbe konumu ve test sonrasında jantın durumu."
+      },
+      "purpose": "Jant direncini ve yapısal bütünlüğü değerlendirmek için dış etkileri (ör. kaya çarpmaları veya inişler) simüle eder.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Jantı veya tekerlek takımını test tertibatına sabitleyin.",
+        "Standartlaştırılmış bir darbe gövdesini (örneğin, bir 22.5 kg çelik kütlesi) 300 mm yükseklikten jantın üzerine bırakın.",
+        "Gerçek dünyadaki sürüş etkilerini kopyalamak için darbe noktasını jant teli delikleri arasına veya jantın temsili zayıf bir kısmına konumlandırın."
+      ],
+      "criteria": [
+        "Jant çatlak, kırık veya ciddi deformasyon sergilememelidir.",
+        "Yerel göçükler veya çizikler belirtilen sınırlar dahilinde kalmalıdır (ör. göçük derinliği ≤ 2.0 mm).",
+        "Çarpma sonrasında jantın tam işlevselliğini koruması ve güvenli lastik montajı ve sürüşü sağlaması gerekir."
+      ]
+    },
+    "inflation": {
+      "title": "Şişirme Basıncı Testi",
+      "media": {
+        "videoCaption": "Lastik takma, aşamalı şişirme, basınç okumaları ve basınç tutma gözlemleri.",
+        "photoCaption": "Damak oturma yeri, jant yan duvarları, basınç okumaları ve test sonrası durum."
+      },
+      "purpose": "Uyumlu bir lastikle şişirme ve basıncı tutma sırasında jantın durumunu, lastik damağı tutulmasını ve basınç stabilitesini değerlendirin.",
+      "method": [
+        "Jant ve lastik boyutlarını, damak tasarımını ve geçerli basınç sınırlarını doğrulayın. Örnek modeli, lastik boyutunu ve montaj tipini kaydedin.",
+        "Laboratuvar protokolüne göre uyumlu bir lastik, jant bandı ve supap takın. Borusuz düzenekler için sızdırmazlık konfigürasyonunu kaydedin.",
+        "Korumalı bir laboratuvar test tertibatında basıncı kademeli olarak artırın. Her aşamada basıncı, jant durumunu ve damak oturmasını kaydedin.",
+        "Basıncı onaylanmış test protokolünde belirtildiği şekilde tutun ve basınç değişikliklerini kaydedin. Yan duvarların, damak yuvalarının ve valf bölgesinin basıncını boşaltın ve inceleyin."
+      ],
+      "criteria": [
+        "Belirtilen basınç ve tutma süresinde, yan duvarlar ve damak yuvaları, protokolün sınırlarının ötesinde herhangi bir çatlak, katman ayrılması veya kalıcı deformasyon göstermemelidir.",
+        "Lastik damakları anormal bir kaldırma, kayma veya damak yuvalarından ayrılma olmadan doğru şekilde oturmuş kalmalıdır.",
+        "Basınç değişikliklerini sıcaklığa, lastik özelliklerine ve sızdırmazlık sistemine göre değerlendirin. Testi tekrarlamadan önce anormal basınç kaybını araştırın.",
+        "Hedef basınç, tutma süresi ve sayısal kabul sınırları, jant modeli için onaylanmış protokol ve test kayıtları tarafından tanımlanır."
+      ]
+    },
+    "radial": {
+      "title": "Radyal Yük Testi",
+      "media": {
+        "videoCaption": "Radyal yükleme, tekrarlanan yük döngüleri ve deformasyon kontrolleri.",
+        "photoCaption": "Radyal yük kurulumu, kuvvet uygulaması ve jant deformasyon kontrolleri."
+      },
+      "purpose": "Güvenliği ve dayanıklılığı sağlamak için jant deformasyonunu ve dikey kuvvetler altında yük kapasitesini test eder.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Jantı veya tekerlek takımını test tertibatına sabitleyin.",
+        "Dikey bir statik yük uygulayın, genellikle 1000-1200 N (yaklaşık 100-120 kgf) ve belirli bir süre boyunca bu yükü koruyun (ör. 1 minute).",
+        "Dinamik döngüsel yükleme gerçekleştirin, örneğin sürüş sırasında uzun vadeli dikey gerilimleri simüle etmek için 600-800 N'in alternatif kuvvetlerini 100,000 cycles'e uygulayın."
+      ],
+      "criteria": [
+        "Jant çatlak, kırılma veya kalıcı yapısal arıza göstermemelidir.",
+        "Radyal deformasyon belirtilen sınırlar içinde kalmalıdır (örn. radyal sapma ≤ 1.0 mm).",
+        "Testten sonra jantın tam işlevselliğini koruması ve güvenli lastik montajı ve sürüş performansı sağlaması gerekir."
+      ]
+    },
+    "holeTension": {
+      "title": "Delik Gerginlik Testi",
+      "media": {
+        "videoCaption": "İspit deliği yükleme konumu ve çekme testi dizisi.",
+        "photoCaption": "İspit deliği fikstürü ve yüklü alanın durumu."
+      },
+      "purpose": "Jantın statik ve dinamik yükler altında jant teli deliği gerilimine dayanma yeteneğini değerlendirerek jant teli arayüzlerinin dayanıklılığını ve güvenliğini sağlar.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Jantı test tertibatına sabitleyin ve jant teli deliği konumlarına standartlaştırılmış cıvatalar veya çekme cihazları uygulayın.",
+        "Her bir jant teli deliğine tipik olarak 1000-1200 N (yaklaşık 100-120 kgf) olmak üzere statik bir çekme yükü uygulayın ve belirli bir süre boyunca bu yükü koruyun (örn., 1 minute).",
+        "Dinamik döngüsel çekme yüklemesi gerçekleştirin, örneğin sürüş sırasında jant teli gerginliğindeki uzun vadeli değişiklikleri simüle etmek için 600-800 N'in alternatif kuvvetlerini 100,000 cycles'e uygulayın."
+      ],
+      "criteria": [
+        "Jant delikleri çevresinde hiçbir çatlak, kırılma veya kalıcı yapısal arıza meydana gelmemelidir.",
+        "Yerel deformasyon belirtilen sınırlar dahilinde kalmalıdır (örn. delik çapındaki değişiklik ≤ 0.2 mm).",
+        "Testten sonra jantın tam işlevselliğini koruması ve güvenli jant teli kurulumu ve kullanımını sağlaması gerekir."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Jant Kesme Parçaları Testi",
+      "media": {
+        "videoCaption": "Jant bölümü numunesi alma, inceleme ve ölçüm.",
+        "photoCaption": "Jant kesitleri, iç yerleşim ve duvar kalınlığı ayrıntıları."
+      },
+      "purpose": "Hem iç hem de dış özellikleri değerlendirmek için bir parça keserek jant kesitlerini analiz edin, boyut ve kalite standartlarına uygunluğu sağlayın.",
+      "method": [
+        "Jantın temsili kısımlarını kritik noktalardan kesin (örneğin jant teli deliği alanı, bağlantı kısmı, frenleme yüzeyi).",
+        "Kesitleri büyüterek veya hassas ölçüm aletleriyle inceleyin.",
+        "Çapakları, keskin kenarları, düzensizlikleri veya duvar kalınlığındaki, malzeme dağılımındaki veya boyut özelliklerindeki sapmaları tanımlayın.",
+        "Ölçümleri tasarım toleranslarıyla karşılaştırın (ör. duvar kalınlığı ±0.1 mm, delik çapı ±0.05 mm)."
+      ],
+      "criteria": [
+        "Jant teli veya lastik güvenliğini tehlikeye atabilecek çapak veya keskin kenarlar yoktur.",
+        "Boyutsal sapmalar belirtilen toleranslar dahilinde kalmalıdır.",
+        "İç ve dış yüzeyler pürüzsüz ve tutarlı olmalı, boşluk, çatlak veya kalıntı olmamalıdır.",
+        "Jant bölümleri, seri üretime onaylanmadan önce tekdüzelik ve kalite standartlarına uygunluk göstermelidir."
+      ]
+    },
+    "xray": {
+      "title": "X-ışını Düzlük Denetimi",
+      "media": {
+        "videoCaption": "X-ışını konumlandırma, görüntüleme ve iç yapı incelemesi.",
+        "photoCaption": "İç yapıyı ve düzlüğü kontrol etmek için X-ışını görüntüleri."
+      },
+      "purpose": "Yüksek çözünürlüklü X-ışını görüntülemeyi kullanarak jantın iç düzlüğünü ve yapısal tekdüzeliğini değerlendirin. Bu tahribatsız test, gizli kusurların performans veya güvenlikten ödün vermemesini sağlar.",
+      "method": [
+        "Jantı yüksek çözünürlüklü bir X-ışını inceleme sistemine yerleştirin.",
+        "İç geometriyi değerlendirmek için jantın kesit ve tam profil görüntülerini yakalayın.",
+        "Görüntüleri çarpıklık, boşluklar, kalıntılar veya eşit olmayan malzeme dağılımı gibi tutarsızlıklar açısından analiz edin.",
+        "Sonuçları tasarım spesifikasyonlarıyla karşılaştırın (örn. düzlük toleransı ≤ 0.2 mm, ± 0.1 mm dahilinde tekdüze duvar kalınlığı)."
+      ],
+      "criteria": [
+        "Jant yapısını zayıflatabilecek hiçbir iç boşluk, çatlak veya kalıntı yok.",
+        "Düzlük sapmaları belirtilen toleranslar dahilinde kalmalıdır.",
+        "Malzeme dağılımının tutarlı olması ve tutarlı güç ve dayanıklılık sağlaması gerekir.",
+        "Jant, üretim kalitesini teyit eden, tahribatlı numune alınmasına gerek kalmadan muayeneden geçmelidir."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Sorumluluk reddi beyanı",
+    "body": {
+      "0": "Her test raporu için yalnızca bir örnek seçiyoruz ve jant çapları değiştikçe sonuçlar muhtemelen değişecektir. Test sonuçlarında modeller arasındaki farklılıkların mühendislerimiz tarafından kullanım amacına göre özel olarak tasarlandığını lütfen unutmayın.",
+      "1": "Bu bölümün tüm test sonuçları laboratuvar kriterlerimize dayanmaktadır ve köklü test tesislerimizde uygulanmaktadır. Ekibimiz, başka markalarla karşılaştırma veya benzeri hususlara yönelik olmayan test sonuçlarından yalnızca kendisi sorumludur."
+    }
+  }
+}

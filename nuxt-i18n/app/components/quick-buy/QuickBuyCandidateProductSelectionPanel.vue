@@ -459,7 +459,10 @@ const handleSearchInput = (event: Event) => {
   .quickbuy-product-grid-shell {
     flex: 0 0 auto;
     height: auto;
-    grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem;
+    grid-template-columns:
+      var(--tz-mobile-directional-arrow-button-size)
+      minmax(0, 1fr)
+      var(--tz-mobile-directional-arrow-button-size);
     gap: 0.25rem;
     min-height: 20rem;
     overflow: hidden;
@@ -467,7 +470,7 @@ const handleSearchInput = (event: Event) => {
   }
 
   .quickbuy-product-grid-arrow {
-    --tz-directional-arrow-size: 1.75rem;
+    --tz-directional-arrow-size: var(--tz-mobile-directional-arrow-button-size);
     --tz-directional-arrow-icon-size: 0.875rem;
   }
 

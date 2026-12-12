@@ -1,0 +1,78 @@
+{
+  "title": "Ikhtisar pembelian wheelset",
+  "readyTitle": "Siap membeli setelah pemeriksaan?",
+  "readyBody": "QUICKBUY memungkinkan Anda mulai memilih produk terkait wheelset dari panduan ini, lalu meninjau item yang dipilih sebelum menambahkannya ke keranjang atau melakukan pembayaran. Anda juga dapat memeriksa kategori komponen, kecocokan freehub, pemasangan tubeless, pilihan tampilan dan logo, layanan pembuatan roda, dan catatan keselamatan sebelum Anda melakukan pemesanan.",
+  "startQuickBuy": "Mulai QUICKBUY",
+  "step1": {
+    "title": "Mulailah dengan penggunaan berkendara",
+    "body": "Pilihan wheelset yang berguna dimulai dari sepeda dan gaya berkendara, bukan dengan spesifikasi tunggal. Putuskan apakah pembangunan tersebut terutama untuk kecepatan jalan, pendakian, kenyamanan kerikil, kontrol jalur, beban e-bike, atau roda pengganti yang harus sesuai dengan pengaturan yang ada.",
+    "road": {
+      "title": "Jalan / pendakian",
+      "body": "Prioritaskan bobot yang lebih rendah, penanganan yang dapat diprediksi, dan kedalaman pelek yang sesuai dengan angin dan medan setempat."
+    },
+    "gravel": {
+      "title": "Kerikil / segala jalan",
+      "body": "Prioritaskan volume ban, ketahanan pelek, dan pengaturan yang tetap nyaman di permukaan campuran."
+    },
+    "mtb": {
+      "title": "MTB / jejak",
+      "body": "Prioritaskan ketahanan terhadap benturan, jumlah jari-jari, standar hub, dan suku cadang pengganti yang dapat diservis."
+    },
+    "replacement": {
+      "title": "Roda pengganti",
+      "body": "Cocokkan poros yang ada, dudukan rem, freehub, kedalaman pelek, jumlah jari-jari, dan jarak bebas ban terlebih dahulu."
+    }
+  },
+  "step2": {
+    "title": "Periksa spesifikasi yang dapat memblokir kompatibilitas",
+    "body": "Gunakan alat cepat ini untuk memperkirakan pilihan kompatibilitas utama sebelum memesan. Halaman detailnya terbuka di tab baru, sehingga Anda dapat tetap membuka jalur pembelian ini sambil memeriksa penjelasan lengkapnya.",
+    "tireWidth": {
+      "title": "Lebar ban dan pelek pas",
+      "body": "Pastikan ukuran ban yang Anda inginkan dapat disesuaikan dengan lebar bagian dalam pelek dan jarak bebas rangka Anda. Gunakan pengalih sistem pelek untuk melihat rekomendasi lebar dalam TSS atau TC model rekayasa backend.",
+      "helperTitle": "Pemeriksaan cepat lebar ban dan pelek",
+      "helperDescription": "Masukkan lebar ban yang ingin Anda gunakan dan pilih sistem pelek. Ini adalah pemeriksaan cepat lebar, bukan kalkulator tabung-vs-tubeless yang terpisah.",
+      "button": "Bagan lebar ban"
+    },
+    "tireSystem": {
+      "title": "Pemeriksaan tube, tubeless dan tubular",
+      "body": "Setelah memeriksa baris lebar, konfirmasikan sistem ban/velg yang sebenarnya. Penentu rim-rem, pelek TC siap pakai tubeless, pelek TSS tanpa kait, dan pelek berbentuk tabung dapat menggunakan desain alas pelek yang berbeda; tubeless dan hookless memerlukan persetujuan ban dan batas tekanan, sedangkan tubular adalah sistem ban yang direkatkan secara terpisah.",
+      "button": "Sistem ban"
+    },
+    "freehub": {
+      "title": "Bodi Freehub",
+      "body": "Cocokkan bodi freehub dengan standar kaset sebelum memilih hub atau set roda lengkap.",
+      "helperTitle": "Pencari cepat Freehub",
+      "helperDescription": "Pilih merek drivetrain dan kumpulan grup Anda untuk memperkirakan badan freehub yang mungkin Anda perlukan sebelum membuka bagian kompatibilitas penuh.",
+      "button": "Panduan Freehub"
+    }
+  },
+  "step3": {
+    "title": "Kemudian pilih cara mengkonfigurasi dan membeli",
+    "body": "Setelah pemeriksaan kompatibilitas inti jelas, lanjutkan ke jalur pesanan sebenarnya. Gunakan QUICKBUY untuk alur pemilihan produk yang cepat, atau buka bagian wheelset di bawah saat Anda perlu mengonfirmasi suku cadang, sistem ban, penampilan, pembuatan roda dan layanan kustom, atau pemeriksaan keselamatan sebelum pemasangan.",
+    "quickBuy": {
+      "title": "Konfigurasikan dan beli dengan QUICKBUY",
+      "body": "Buka pembuat QUICKBUY untuk memilih produk terkait wheelset yang tersedia, tinjau item yang dipilih, lalu tambahkan ke troli atau langsung ke pembayaran.",
+      "button": "Mulai QUICKBUY"
+    },
+    "custom": {
+      "title": "Butuh pekerjaan khusus",
+      "body": "Untuk pemasangan mullet, penggantian roda depan atau belakang tunggal, atau profil pelek campuran yang memerlukan konfirmasi sebelum pembelian, pembuatan roda terbuka, dan layanan kustom.",
+      "button": "Bangunan & layanan khusus"
+    },
+    "safety": {
+      "title": "Keamanan sebelum berkendara",
+      "body": "Sebelum pemasangan atau pengendaraan pertama, tinjau pemeriksaan keselamatan khusus wheelset: tuas ban plastik, pemeriksaan torsi dan bantalan rem, pemeriksaan benturan, tegangan jari-jari, dan tanda peringatan berhenti berkendara.",
+      "button": "Pemeriksaan keamanan"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Membuka menu QUICKBUY bagian bawah; opsi pilih langsung membuka pembuat pemilihan produk wheelset yang ada.",
+    "tireWidthGuideNewTab": "Membuka bagan lebar ban di tab baru untuk detail pelek TC berkait dan TSS tanpa pengait.",
+    "tireSystemGuideNewTab": "Membuka panduan sistem ban di tab baru untuk panduan tabung, tubeless, hookless, dan tubular.",
+    "freehubGuideNewTab": "Membuka tab Pilih freehub di tab baru untuk panduan kompatibilitas freehub.",
+    "safetyInstructionsTab": "Beralih ke tab Petunjuk keselamatan untuk pemasangan wheelset dan pemeriksaan keselamatan sebelum berkendara.",
+    "mulletQuickBuyEntry": "Membuka popover entri QUICKBUY dari bagian Mullet Wheelsets untuk jalur pemesanan wheelset ukuran campuran.",
+    "singleWheelChat": "Membuka widget obrolan untuk satu pertanyaan penggantian atau penyesuaian roda depan atau belakang.",
+    "sampleAssemblyTab": "Beralih ke tab Pembuatan roda & pembuatan khusus untuk rangkaian roda mullet, kustomisasi roda tunggal, dan profil pelek campuran."
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "자전거 이너 튜브 선택 방법",
+    "summary": "타이어의 ETRTO 직경과 폭 범위를 일치시키고 Presta, Schrader 또는 Dunlop 림홀 호환성을 확인하고 부틸, 라텍스 및 TPU 중에서 선택하세요. 구매하기 전에 림 깊이 계산기를 사용하여 밸브 길이, 펌프 헤드 그립 및 익스텐더를 비교하십시오.",
+    "publisher": "게시자: {brand}",
+    "breadcrumbLabel": "탐색경로",
+    "home": "홈",
+    "tools": "도구",
+    "tireGuides": "타이어 가이드",
+    "contentsLabel": "이 페이지에서",
+    "contents": {
+      "size": "크기 및 ETRTO",
+      "valves": "밸브 종류",
+      "materials": "재료 및 모델",
+      "installation": "설치 세부사항",
+      "calculator": "밸브 길이 계산기",
+      "references": "제조업체 참조"
+    }
+  },
+  "references": {
+    "title": "제조업체 참조 및 장착 제한",
+    "source1": {
+      "title": "Schwalbe: 타이어 치수 및 ETRTO",
+      "description": "타이어 폭 및 비드 시트 직경 표시와 타이어 및 림 치수 호환성을 설명합니다."
+    },
+    "source2": {
+      "title": "Tubolito: TPU 튜브 FAQ",
+      "description": "제품별 설치, 수리 및 팽창 지침을 제공합니다. Tubolito는 CO2를 허용하지만 더 빠른 가스 손실을 기록합니다. 특정 튜브에 대한 지침을 확인하십시오."
+    },
+    "scope": "이러한 소스는 크기 설명 및 제품별 TPU 지침을 지원합니다. 계산기는 림, 밸브 또는 씰의 측정된 인증이 아닌 참조 모델을 사용합니다. 관련 제조업체와 실제 치수, 림 브레이크 열 제한, 밸브 코어 설계 및 CO2 호환성을 확인하십시오."
+  },
+  "calculatorInstructions": {
+    "title": "밸브길이 계산기 사용법",
+    "steps": {
+      "measureRim": {
+        "name": "림 깊이 측정",
+        "text": "림 제조업체의 사양이나 측정값에 따라 림 깊이를 밀리미터 단위로 입력하세요. 밸브 통로와 밸브 베이스를 확인하십시오. 공칭 림 깊이만으로는 모든 림 프로파일을 설명할 수 없습니다."
+      },
+      "measurePumpGrip": {
+        "name": "펌프 헤드 그립을 확인하세요",
+        "text": "펌프 헤드가 잡고 밀봉하는 데 필요한 직선적이고 접근 가능한 밸브 길이를 입력하세요. 모든 펌프에 동일한 노출이 필요하다고 가정하기보다는 자신의 펌프 헤드에 대한 요구 사항을 사용하십시오."
+      },
+      "setMeasurementUncertainty": {
+        "name": "측정 불확실성 허용",
+        "text": "측정 공차를 나타내기 위해 림 깊이 불확도를 설정합니다. 결과 범위 전체에서 노출과 마진을 검토합니다."
+      },
+      "chooseSelectionMode": {
+        "name": "자동 선택과 수동 선택 비교",
+        "text": "참조 추천에는 자동 모드를 사용하세요. 특정 베이스 밸브와 익스텐더 조합을 테스트하려면 수동 모드로 전환하십시오."
+      },
+      "reviewReferenceMatrix": {
+        "name": "노출 및 참조 매트릭스 검토",
+        "text": "노출된 길이와 장착 마진을 매트릭스와 비교하세요. 불확실성 범위 전체에 걸쳐 펌프 그립이 충분한 조합을 선호합니다."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "실제 밸브 및 익스텐더 적합 확인",
+        "text": "밸브 코어가 분리 가능한지, 튜브가 어떤 익스텐더 디자인을 지원하는지 확인하세요. 구입하거나 팽창시키기 전에 제조업체에 나사산, 씰 및 설치 지침을 확인하십시오."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "내부 튜브 가이드 섹션",
+    "introduction": "소개",
+    "introductionDescription": "계산기를 열기 전에 크기, 밸브, 재질, 모델 기본 사항을 검토하세요.",
+    "calculator": "계산기",
+    "calculatorDescription": "림 깊이와 펌프 헤드 매개변수를 입력하여 밸브 길이, 익스텐더 및 유효 노출을 검토하세요."
+  },
+  "steps": {
+    "size": {
+      "title": "사이즈를 선택하세요",
+      "description": "ETRTO, 인치 사이즈 등 필요한 모든 사이즈 정보는 타이어 측벽에서 확인할 수 있습니다.",
+      "etrtoExample": "예: 28-622은 공칭 타이어 폭이 28mm이고 비드 시트 직경이 622mm임을 의미합니다. 동일한 622 mm 직경과 28 mm를 포함하는 폭 범위에 대해 지정된 튜브를 선택하십시오.",
+      "widthRangeExample": "25–32-622로 표시된 튜브에는 명시된 폭 범위 내의 28-622 타이어가 포함되어 있습니다. 35–47-622 튜브는 그렇지 않습니다. 622 mm 직경을 공유하는 것만으로는 충분하지 않습니다.",
+      "markingCaution": "700C 및 인치 라벨만으로는 올바른 너비 범위를 설정할 수 없습니다. ETRTO 표시와 튜브 제조업체의 호환성 목록을 확인한 다음 밸브 및 브레이크 시스템 호환성을 확인하십시오.",
+      "markingsLink": "ETRTO, 인치 및 700C 타이어 표시를 읽는 방법 알아보기"
+    },
+    "valve": {
+      "title": "밸브 유형 선택"
+    },
+    "model": {
+      "title": "재질 및 모델 선택"
+    }
+  },
+  "actions": {
+    "findTube": "내 튜브 찾기"
+  },
+  "valves": {
+    "introduction": "밸브 형상을 먼저 확인한 후 림 홀의 최소 유효 직경으로 적합성을 확인합니다. 밸브 유형, 구멍 크기 및 튜브리스 씰이 모두 일치해야 합니다. 타이어 크기만으로는 충분하지 않습니다.",
+    "imageOverviewAlt": "Schwalbe 내부 튜브 밸브 유형 및 길이: Schrader, Dunlop 및 Presta",
+    "av": {
+      "type": "자동/슈레이더",
+      "description": "일반적으로 약 8.5mm 구멍을 사용합니다. 내부 튜브가 장착된 일부 산악 및 통근용 자전거에서 발견됩니다. Schrader 호환 펌프 헤드를 사용하십시오.",
+      "fit": "맞춤 확인: 림이 명시적으로 Schrader/AV 구멍을 지원하는지 확인하세요. 구멍을 넓히거나 큰 밸브를 Presta 림에 강제로 삽입하지 마십시오."
+    },
+    "dv": {
+      "type": "던롭 / 우즈",
+      "description": "도시형 자전거와 일부 유럽 자전거에서 볼 수 있는 전통적인 밸브입니다. 구멍 크기와 고정 하드웨어는 림과 밸브 버전에 따라 다를 수 있으므로 외관만으로는 충분하지 않습니다.",
+      "fit": "적합 확인: 림 구멍을 측정하고 밸브 사양을 확인합니다. AV 또는 SV 측정을 맹목적으로 적용하지 마십시오."
+    },
+    "sv": {
+      "type": "프레스타 / 프랑스어",
+      "description": "일반적으로 약 6mm 구멍을 사용합니다. 로드 자전거, 그래블 자전거, 깊은 카본 림에 흔히 사용됩니다. 기본 길이에는 40, 50, 60, 80 및 100 mm가 포함됩니다.",
+      "fit": "핏 확인: 도로, 자갈 및 주류 산악 자전거용 튜브리스 휠셋은 일반적으로 Presta를 사용합니다. 내부 튜브를 선택할 때 림의 원래 밸브 사양을 맞추고 구멍 직경과 밸브 길이를 확인하십시오."
+    },
+    "measure": {
+      "title": "어떤 밸브가 림에 맞는지 어떻게 확인하나요?",
+      "stepOne": "Presta/SV, Schrader/AV 또는 Dunlop/DV의 림 라벨, 설명서 또는 제조업체 사양을 확인하세요. 튜브리스 림의 경우 밸브 베이스와 씰링 프로필도 확인하세요.",
+      "stepTwo": "타이어와 튜브를 제거한 후 림 구멍의 가장 좁은 부분을 캘리퍼로 측정합니다. 외부 카운터싱크, 모따기, 와셔 또는 밸브 베이스 외부는 측정하지 마십시오.",
+      "stepThree": "측정된 구멍을 아래 기준 범위와 비교한 후 튜브의 밸브 루트 모양과 림 제조사의 지침을 확인하십시오. 크기가 확실하지 않은 경우 림의 원래 밸브 사양을 유지하십시오.",
+      "warning": "구멍이 너무 작으면 밸브가 끼이거나 통과가 중단될 수 있습니다. 구멍이 너무 크면 밸브가 움직이고 튜브 루트가 마모됩니다. 더 큰 카본 림을 직접 뚫지 마십시오. 제조업체에서 지원하는 경우에만 리듀서, 와셔 또는 그로밋을 사용하십시오."
+    },
+    "holeReference": {
+      "title": "림 밸브 홀 직경 기준",
+      "headers": {
+        "valve": "밸브",
+        "diameter": "일반적인 최소 유효 구멍"
+      },
+      "rows": {
+        "sv": {
+          "valve": "프레스타 / SV",
+          "diameter": "약 6.0 mm"
+        },
+        "av": {
+          "valve": "슈레이더 / AV",
+          "diameter": "약 8.5 mm"
+        },
+        "dv": {
+          "valve": "던롭 / DV",
+          "diameter": "종종 8.5 mm에 가깝습니다. 정확한 사양을 확인하세요"
+        }
+      },
+      "note": "이는 보편적인 표준이 아닌 일반적인 참고값입니다. 모따기, 와셔 및 밸브 베이스에 따라 실제 맞춤이 변경될 수 있습니다."
+    },
+    "tubeless": {
+      "title": "튜브리스 림에서는 내부 튜브에 어떤 밸브를 사용해야 합니까?",
+      "description": "도로, 자갈 및 주류 산악 자전거용 튜브리스 휠셋은 일반적으로 Presta를 사용합니다. 내부 튜브를 장착할 때 림의 원래 밸브 사양과 일치하고 림 깊이와 펌프 헤드에 대해 충분히 긴 밸브를 선택하십시오. 또한 타이어와 림이 내부 튜브로 설치를 지지하는지 확인하십시오."
+    }
+  },
+  "materials": {
+    "title": "먼저 자재 경로를 선택하세요",
+    "description": "소재에 따라 공기보유량, 무게, 설치감, 유지관리가 달라집니다. 재질을 선택한 후 사이즈, 밸브 길이, 림 호환성을 확인하세요.",
+    "butyl": {
+      "title": "부틸",
+      "description": "안정적인 공기 유지, 내구성 있는 구조, 간단한 비용 및 유지 관리로 통근, 훈련 및 대부분의 일상용 휠에 적합합니다.",
+      "fit": "신뢰성과 손쉬운 유지관리가 최우선이라면 선택하세요."
+    },
+    "latex": {
+      "title": "라텍스",
+      "description": "매력적인 롤링 느낌과 무게를 제공할 수 있지만 일반적으로 끼이거나 비틀리지 않도록 더 자주 팽창시키고 주의 깊게 설치해야 합니다.",
+      "fit": "더 자주 점검하고 유지관리하는 것이 편할 때 선택하세요."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "가벼운 무게와 작은 스페어에 중점을 둔 가볍고 컴팩트한 수납 슈트 라이더입니다. 수리, 밸브 루트 및 잠금 너트에 대한 브랜드 지침을 따르십시오.",
+      "fit": "정확한 모델의 장착, 수리, 밸브부속품 요구사항을 확인 후 선택하세요."
+    }
+  },
+  "advanced": {
+    "title": "기술자 수준의 고장 방지 지식",
+    "description": "밸브 루트 수명과 깊은 림의 안정적인 팽창에 직접적인 영향을 미치는 두 가지 놓치기 쉬운 조립 점검입니다.",
+    "carbonValveHole": {
+      "title": "카본 림 버는 TPU 밸브 넥을 절단할 수 있습니다.",
+      "description": "많은 초경량 TPU 튜브의 벽은 0.3 mm 정도이지만 정확한 두께는 모델에 따라 다릅니다. 미완성 탄소 림 밸브 구멍, 버 또는 느슨한 금속 스템으로 인해 팽창 및 라이딩 중에 밸브 루트에 상처가 생길 수 있습니다.",
+      "rule": "구멍을 눈으로 확인하고 촉감으로 확인한 후 장착하세요. 림 제조업체의 사양과 일치하는 밸브 구멍 와셔나 그로밋을 사용하십시오. 튜브를 버(burr)에 강제로 통과시키지 마십시오."
+    },
+    "co2Seal": {
+      "title": "CO2 인플레이션으로 인해 확장 씰이 제대로 수축되지 않을 수 있습니다.",
+      "description": "빠른 CO2 팽창으로 밸브를 냉각시키고 밀봉할 수 있습니다. 일반적이거나 품질이 낮은 O-링 또는 급조된 나사산 테이프 씰은 급격한 팽창 중에 경화되거나 수축되거나 누출될 수 있습니다.",
+      "rule": "RVC 확장기의 경우 CO2 및 저온 등급이 명시적으로 지정된 OEM 씰을 사용하세요. 사양에서 FKM(불소탄성중합체)을 허용하는 경우 씰 및 익스텐더 호환성 지침을 따르십시오. FKM 라벨만으로는 보편적인 보증이 되지 않습니다."
+    }
+  },
+  "fitment": {
+    "title": "림 깊이, 밸브 길이 및 익스텐더 부속품",
+    "description": "공칭 림 깊이에서 밸브 통로 깊이를 추정한 다음 튜브와 익스텐더에서 효과적인 밸브 노출을 확인합니다. 6.5 mm 오프셋과 구성 가능한 펌프 헤드 그립 임계값은 참조 모델 매개변수입니다. 설치하기 전에 정확한 림, 튜브 및 펌프 사양을 확인하십시오.",
+    "loading": "백엔드에서 밸브 장착 결과 로드…",
+    "error": "밸브 장착 서비스를 일시적으로 이용할 수 없습니다. 잠시 후 다시 시도하세요.",
+    "visuals": {
+      "title": "밸브 통로 및 노출 다이어그램",
+      "description": "회색 림, 어두운 기본 밸브 및 파란색 익스텐더가 림 깊이 및 선택 모드로 업데이트됩니다.",
+      "ariaLabel": "림 깊이, 내부 튜브 밸브, 익스텐더 및 유효 노출 길이 다이어그램",
+      "rimBase": "BSD 기본 참조",
+      "outerLip": "외부 립 오프셋",
+      "passageLabel": "{rimDepth} mm에서의 통과 깊이",
+      "tubeRoot": "튜브 루트",
+      "tubeBody": "내부 튜브 몸체",
+      "valveStem": "네이티브 밸브 {valve} mm",
+      "extender": "+{extender} mm 확장기",
+      "exposed": "노출됨 {clearance}"
+    },
+    "controls": {
+      "modeLabel": "선택 모드",
+      "automaticMode": "스마트 추천",
+      "manualMode": "수동 적합 확인",
+      "rimDepth": "공칭 림 깊이",
+      "rimDepthRange": "{min}~{max} mm 범위의 정수를 입력하세요. 슬라이더는 1 mm 단위로 조정됩니다.",
+      "measurementNoteTitle": "측정 기준 확인",
+      "measurementNote": "타이어 외경이 아닌 림 제조사의 공칭 림 깊이를 입력하세요. 선택된 ±{tolerance} mm는 두 간격 경계에서 확인됩니다. 범위 전체에서 상태가 변경되면 정확한 림 섹션을 확인하십시오.",
+      "pumpHeadGripDepth": "펌프 헤드 그립 깊이",
+      "pumpHeadGripDepthRange": "펌프 헤드가 안정적으로 고정되기 위해 필요한 밸브 스템의 양: {min}–{max} mm.",
+      "rimDepthUncertainty": "림 깊이 측정 불확도",
+      "rimDepthUncertaintyRange": "공칭 깊이 ± 선택한 값(0–{max}mm)에서 동일한 설정을 검토합니다.",
+      "baseValveLength": "네이티브 튜브 밸브 길이",
+      "extenderLength": "연장 길이",
+      "noExtender": "익스텐더 없음"
+    },
+    "status": {
+      "optimal": {
+        "title": "편안한 노출",
+        "description": "현재 전체 길이는 {totalLength}이며, 뚜껑의 길이는 림 너머로 {clearance}mm 노출됩니다. {preferredExposure} mm 이상에서는 일반적으로 펌프 헤드의 그립이 더 안정적입니다."
+      },
+      "marginal": {
+        "title": "노출은 미미합니다",
+        "description": "현재 전체 길이는 {totalLength}이며, 뚜껑의 길이는 림 너머로 {clearance}mm 노출됩니다. {gripDepth}mm 펌프 헤드 그립 기준에 도달하지만 여유가 거의 없습니다. 오목한 밸브 구멍이나 다른 펌프 헤드에는 더 많은 길이가 필요할 수 있습니다."
+      },
+      "unsafe": {
+        "title": "노출이 너무 짧습니다.",
+        "description": "현재 전체 길이는 {totalLength}이며, 테두리 너머로 밸브 길이가 {clearance}mm만 노출됩니다. {gripDepth}mm 이하에서는 펌프 헤드를 밸브에 강제로 밀어 넣지 마십시오. 더 긴 내부 튜브나 호환되는 익스텐더를 사용하십시오."
+      }
+    },
+    "metrics": {
+      "passageDepth": "예상 통과 깊이",
+      "passageFormula": "림 깊이 {rimDepth} mm − 외부 립 오프셋 {offset} mm",
+      "totalValveLength": "총 조립 길이",
+      "totalValveWithExtender": "기본 {valve} mm + 익스텐더 {extender} mm",
+      "totalValveWithoutExtender": "네이티브 튜브 밸브만 해당",
+      "minimumRequiredLength": "최소 요구 총액",
+      "preferredMinimumLength": "선호 총액",
+      "lengthMargins": "최소 마진 {minimumMargin}; 선호 길이 여백 {preferredMargin}",
+      "pumpHeadGripDepth": "펌프 헤드 그립 깊이",
+      "preferredExposure": "선호하는 노출 길이",
+      "exposedLength": "유효 노출 길이",
+      "exposedFormula": "총 조립 길이 - 통과 깊이",
+      "recommendation": "현재 권장사항",
+      "automaticRecommendation": "기준 조합은 림 깊이 범위에서 선택됩니다.",
+      "manualSelection": "수동 조합은 클리어런스 확인을 위한 것이며 제조업체 사양을 대체하지 않습니다."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "백엔드는 최소 요구 총계 {minimumLength}mm에 도달하는 가장 짧은 기본 밸브를 선택했습니다.",
+      "shortestExtenderAssemblyReachesMinimum": "기본 밸브만으로는 {minimumLength}mm 최소 필수 총계에 도달하지 못하므로 백엔드는 지원되는 가장 짧은 어셈블리를 선택했습니다.",
+      "manualCombination": "수동 조합입니다. 백엔드는 마진을 계산하지만 이를 자동 추천으로 처리하지 않습니다."
+    },
+    "uncertainty": {
+      "title": "측정 오류 간격 검토",
+      "description": "현재 어셈블리는 림 깊이의 {lower}부터 {upper}mm(공칭 ±{uncertainty}mm)까지 다시 확인됩니다.",
+      "lowerBound": "하한 · {rimDepth} mm",
+      "upperBound": "상한 · {rimDepth} mm",
+      "exposedLength": "효과적인 노출",
+      "minimumMargin": "최소 마진",
+      "stable": "선택한 측정 간격 동안 상태가 {status}로 유지됩니다.",
+      "unstable": "선택한 간격 내에서 상태가 변경됩니다. 최악의 경우({status})를 이용하여 재측정 후 설치하시기 바랍니다."
+    },
+    "share": {
+      "title": "이 계산 공유",
+      "description": "링크는 현재 계산 입력을 URL에 저장합니다. 제품이나 재고를 저장하지 않습니다.",
+      "copy": "결과 링크 복사",
+      "copied": "링크 복사됨",
+      "error": "링크를 복사할 수 없습니다. 대신 주소 표시줄에서 페이지 URL을 복사하세요."
+    },
+    "alternatives": {
+      "title": "사용 가능한 어셈블리 비교",
+      "description": "이는 특정 제품이 아닌 현재 림 깊이에 대한 백엔드 계산 참조 어셈블리입니다. 하나를 클릭하면 수동 맞춤 검사로 로드됩니다.",
+      "referenceBadge": "길이만",
+      "automaticBadge": "백엔드 선택",
+      "assemblySuffix": "조립",
+      "total": "합계 {total} mm",
+      "margin": "최소 마진 {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm 짧은 밸브 튜브",
+      "standardValve": "{valve} mm 밸브 튜브",
+      "mediumValve": "{valve} mm 밸브 튜브",
+      "highRimValve": "{valve} mm 깊은 테두리 밸브 튜브",
+      "mediumValveWithExtender": "{valve} mm 튜브 + {extender} mm RVC 익스텐더",
+      "highRimValveWithExtender": "{valve} mm 튜브 + {extender} mm RVC 익스텐더"
+    },
+    "matrix": {
+      "title": "림 깊이 및 밸브 노출 기준",
+      "description": "위의 맞춤 검사에 림 깊이를 로드하려면 행을 클릭하세요. 각 셀은 해당 기본 판막 길이에 대한 추정 유효 노출을 보여줍니다.",
+      "referenceBadge": "참조 모델",
+      "rimDepth": "림 깊이",
+      "passageDepth": "통과 깊이",
+      "minimumRequiredLength": "최소 요구 총액",
+      "recommendation": "권장 설정"
+    },
+    "structure": {
+      "title": "밸브 코어 구조를 먼저 확인하세요",
+      "options": {
+        "removableCore": {
+          "label": "탈착식 코어",
+          "title": "탈착식 밸브 코어(RVC)",
+          "description": "올바른 도구를 사용하여 코어를 제거할 수 있으므로 정상적인 팽창 및 압력 점검을 위해 원래 코어를 익스텐더의 외부 끝으로 이동할 수 있습니다.",
+          "rule": "익스텐더가 필요할 수 있는 깊은 림의 경우 제거 가능한 밸브 코어가 있다고 명시적으로 표시된 튜브를 우선적으로 선택하세요."
+        },
+        "fixedCore": {
+          "label": "고정 코어",
+          "title": "고정 밸브 코어",
+          "description": "코어는 리벳으로 고정되거나 밸브 스템과 일체형으로 형성되며 RVC 설정을 사용하여 이동할 수 없습니다.",
+          "rule": "일반 슬리브 연장 장치를 RVC 연장 장치로 취급하지 마십시오. 먼저 튜브 및 익스텐더 지침을 확인하십시오."
+        },
+        "rvcExtender": {
+          "label": "RVC 확장기",
+          "title": "RVC 확장기 어셈블리",
+          "description": "원래 코어를 제거하고 익스텐더 상단에 설치한 후 제품에 지정된 밀봉 및 조임 단계를 완료합니다.",
+          "rule": "전체 길이만 확인하는 대신 림 깊이 및 펌프 헤드 간격과 함께 익스텐더를 계산합니다."
+        },
+        "rootProtection": {
+          "label": "루트 보호",
+          "title": "밸브 루트 및 림홀 보호",
+          "description": "튜브 뿌리가 자연스럽게 안착되어야 하고 림 구멍이 매끄러워야 합니다. 카본 림의 경우, 림 제조사가 권장하는 경우에만 보호 부품이나 흔들림 방지 부품을 사용하십시오.",
+          "rule": "외부 너트를 손으로 가볍게 조입니다. 펜치를 사용하거나 튜브 루트를 단단히 당기지 마십시오."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "조립의 함정",
+      "items": {
+        "shortValve": {
+          "title": "밸브 노출이 너무 짧습니다.",
+          "description": "스템이 너무 적게 노출되면 펌프 헤드가 코어 넥을 안정적으로 통과하지 못하고 팽창 중에 밸브 핀이 미끄러지거나 휘어질 수 있습니다.",
+          "rule": "목표 최소 15 mm; 깊은 림의 경우 더 긴 기본 밸브로 이동하거나 호환되는 RVC 익스텐더를 사용하십시오."
+        },
+        "overTightenedLocknut": {
+          "title": "너무 조여진 잠금너트",
+          "description": "과도하게 조이면 림 구멍과 튜브 사이의 작은 움직임이 튜브 루트의 장력으로 바뀌어 천천히 누출되고 찢어질 위험이 증가합니다.",
+          "rule": "두 손가락으로 너트를 제자리에 돌리고 튜브 제조업체의 지침을 따르세요."
+        },
+        "fixedCoreExtender": {
+          "title": "고정 코어에 익스텐더 사용",
+          "description": "고정 코어 튜브는 일반적으로 원래 코어를 RVC 연장기 상단으로 이동할 수 없으며 이로 인해 압력 판독 오류나 조인트 누출이 발생할 수 있습니다.",
+          "rule": "깊은 림을 구매하기 전에 탈착식 코어와 익스텐더 호환성을 확인하세요."
+        },
+        "carbonHole": {
+          "title": "거친 림 밸브 구멍",
+          "description": "카본 림 구멍의 버나 느슨한 금속 스템은 덜거덕거림을 일으키고 밸브 루트를 점차적으로 마모시킬 수 있습니다.",
+          "rule": "구멍과 스템이 잘 맞는지 검사한 다음 보호 또는 덜거덕거림 방지 부품에 대한 림 제조업체의 지침을 따르세요."
+        }
+      }
+    },
+    "disclaimer": "이는 특정 림, 내부 튜브 또는 펌프 모델에 대한 인증이 아닌 이 페이지에 제공된 공식을 기반으로 한 참조 선택 모델입니다. 설치하기 전에 타이어 크기, 림 밸브 구멍 직경, 밸브 코어 구조, 최대 압력 및 제조업체 지침을 확인하십시오."
+  },
+  "models": {
+    "standard": {
+      "title": "표준",
+      "description": "안정적인 공기 유지력, 고순도 고무, 균일한 벽 두께."
+    },
+    "airPlus": {
+      "title": "에어플러스",
+      "description": "벽이 두꺼울수록 공기를 더 오래 유지하고 펑크 방지 기능이 향상됩니다."
+    },
+    "extralight": {
+      "title": "엑스트라라이트 / XXLight",
+      "description": "경주용 무게 감소. 특정 크기로 제공됩니다."
+    },
+    "freeride": {
+      "title": "프리라이드",
+      "description": "가벼운 무게로 대용량."
+    },
+    "downhill": {
+      "title": "내리막",
+      "description": "강화된 베이스와 밸브 전단 보호 기능으로 매우 견고합니다."
+    }
+  }
+}

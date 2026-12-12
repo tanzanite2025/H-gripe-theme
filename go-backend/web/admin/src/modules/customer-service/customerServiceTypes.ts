@@ -44,6 +44,7 @@ export interface CustomerConversation {
   ticket_number?: string | number
   assigned_to?: string | number | null
   unread_count?: number
+  unreplied_count?: number
   last_message?: string
 }
 

@@ -1,0 +1,43 @@
+{
+  "title": "Tekerlek Seti Satın Alma Rehberi",
+  "seo": {
+    "description": "Yolda, çakılda veya MTB sürüş için bisiklet tekerlek setlerini seçin. Lastik ve göbek uyumluluğunu, tekerlek güvenliğini, özel yapım hizmetlerini ve kaplama seçeneklerini kontrol edin.",
+    "sections": {
+      "overview": {
+        "description": "Yol, çakıl ve MTB tekerlek setlerini sürüş ihtiyaçlarına göre karşılaştırın. Satın almadan önce jant ve lastik uyumunu, aks ve göbek uyumluluğunu ve özel yapım seçeneklerini kontrol edin."
+      },
+      "safety-instructions": {
+        "description": "Ne zaman profesyonel denetime başvurmanız gerektiği de dahil olmak üzere kurulum, lastik basıncı, jant teli gerginliği ve bakımı için bisiklet tekerlek takımı güvenlik kontrollerini gözden geçirin."
+      },
+      "sample-assembly": {
+        "description": "Bisiklet tekerleği yapımını ve özel yapımları keşfedin: servis kapsamı, kefal kurulumları, yedek tekerlekler, karma jantlar, tedarik edilen parçalar ve montaj ücretleri."
+      },
+      "appearance-logo": {
+        "description": "Karbon tekerlek seti kaplamalarını, çıkartmaları ve lazerle işlenmiş logoları karşılaştırın. Tekerlek takımınızı seçmeden önce özelleştirme seçeneklerini ve görünüm örneklerini keşfedin."
+      }
+    }
+  },
+  "feedbackTitle": "Geri bildiriminizi paylaşın veya Tekerlek Seti Satın Alma Rehberi hakkında bir mesaj bırakın",
+  "tabs": {
+    "overview": {
+      "description": "Tekerlek seti satın alma yolu ve anahtar kontrolleri için buradan başlayın."
+    },
+    "safetyInstructions": {
+      "description": "Sürüş ve bakım öncesinde temel güvenlik kontrolleri."
+    },
+    "sampleAssembly": {
+      "description": "Tekerlek oluşturma hizmeti, kefal kurulumları, tek tekerlek değiştirmeleri, karışık jantlar ve ücretler."
+    },
+    "appearanceLogo": {
+      "description": "Çıkartma, kaplama ve logo özelleştirme notları."
+    },
+    "chooseFreehub": {
+      "label": "Freehub'ı seçin",
+      "description": "Freehub seçenekleri ve aktarma organları uyumluluğu."
+    },
+    "spokeLacingTopology": {
+      "label": "Tel bağlama topolojisi referansı",
+      "description": "Jant deliği haritalamasını, G3 ve tek tip 2:1 topolojileri ve flanş geometrisi referanslarını inceleyin."
+    }
+  }
+}

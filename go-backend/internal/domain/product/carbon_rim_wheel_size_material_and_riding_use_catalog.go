@@ -46,5 +46,5 @@ func ValidateCarbonRimWheelSizeMaterialAndRidingUses(spec *CarbonRimSpecificatio
 	if len(spec.MaterialDetails) > 500 {
 		return fmt.Errorf("material_details exceeds 500 bytes")
 	}
-	return ValidateProductRidingUses(spec.RidingUses, false)
+	return ValidateProductRidingUseCodes(spec.RidingUses, false)
 }

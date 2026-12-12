@@ -120,26 +120,26 @@ import { useI18n, useLocalePath } from '#imports'
 const { t } = useI18n()
 const HolePatternLacingTopologyPreviewDialog = defineAsyncComponent(() => import('~/components/company/HolePatternLacingTopologyPreviewDialog.vue'))
 const localePath = useLocalePath()
-const holePatternAxialDrillingIllustrationImagePath = '/company/ourstory/holepatterns/left-right-offset-rim-holes-and-hub-flange-axial-drilling-projection.svg'
+const holePatternAxialDrillingIllustrationImagePath = '/media/company/ourstory/holepatterns/left-right-offset-rim-holes-and-hub-flange-axial-drilling-projection.svg'
 
 const holePatternStaticDrillingIllustrationExamples = [
   {
     key: 'radial',
     cross: 0,
-    wheelImagePath: '/company/ourstory/holepatterns/32-hole-radial-single-flange-lacing-with-counted-crossings.svg',
-    longitudinalImagePath: '/company/ourstory/holepatterns/radial-lacing-longitudinal-rim-hole-drilling-detail.svg',
+    wheelImagePath: '/media/company/ourstory/holepatterns/32-hole-radial-single-flange-lacing-with-counted-crossings.svg',
+    longitudinalImagePath: '/media/company/ourstory/holepatterns/radial-lacing-longitudinal-rim-hole-drilling-detail.svg',
   },
   {
     key: 'twoCross',
     cross: 2,
-    wheelImagePath: '/company/ourstory/holepatterns/32-hole-two-cross-single-flange-lacing-with-counted-crossings.svg',
-    longitudinalImagePath: '/company/ourstory/holepatterns/two-cross-lacing-longitudinal-rim-hole-drilling-detail.svg',
+    wheelImagePath: '/media/company/ourstory/holepatterns/32-hole-two-cross-single-flange-lacing-with-counted-crossings.svg',
+    longitudinalImagePath: '/media/company/ourstory/holepatterns/two-cross-lacing-longitudinal-rim-hole-drilling-detail.svg',
   },
   {
     key: 'threeCross',
     cross: 3,
-    wheelImagePath: '/company/ourstory/holepatterns/32-hole-three-cross-single-flange-lacing-with-counted-crossings.svg',
-    longitudinalImagePath: '/company/ourstory/holepatterns/three-cross-lacing-longitudinal-rim-hole-drilling-detail.svg',
+    wheelImagePath: '/media/company/ourstory/holepatterns/32-hole-three-cross-single-flange-lacing-with-counted-crossings.svg',
+    longitudinalImagePath: '/media/company/ourstory/holepatterns/three-cross-lacing-longitudinal-rim-hole-drilling-detail.svg',
   },
 ] as const
 

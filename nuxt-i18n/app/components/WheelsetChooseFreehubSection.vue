@@ -556,6 +556,12 @@ const spacerClass = (tone: SpacerTone) => (
   text-align: start;
 }
 
+@media (max-width: 639px) {
+  .freehub-fitment-overview__description {
+    display: none;
+  }
+}
+
 .freehub-fitment-overview__finder {
   border: 1px solid var(--tz-border-subtle);
   border-radius: 0.75rem;

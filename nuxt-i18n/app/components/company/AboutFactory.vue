@@ -76,7 +76,7 @@ useCompanyAboutSectionSearchSocialAndStructuredData({
   messageNamespace: 'companyAboutFactory',
   resolvedContentLocale: resolvedLocale,
   socialPreviewImage: {
-    path: '/company/ourstory/factory/factory-cncmachiningworkshop9.webp',
+    path: '/media/company/ourstory/factory/factory-cncmachiningworkshop9.webp',
     mimeType: 'image/webp', width: 800, height: 600,
   },
 })
@@ -92,25 +92,25 @@ const factoryIntro = computed(() => factoryIntroKeys.map((key) => ({
 })))
 
 const factoryStepSources = [
-  { step: '01', key: 'step01', img: '/company/ourstory/factory/factory-EpoxyResinWorkshop1.webp' },
-  { step: '02', key: 'step02', img: '/company/ourstory/factory/factory-carbonprepregsworkshop2.webp' },
-  { step: '03', key: 'step03', img: '/company/ourstory/factory/factory-carbonprepregsstoreroom3.webp' },
-  { step: '04', key: 'step04', img: '/company/ourstory/factory/factory-cuttingworkshop4.webp' },
-  { step: '05', key: 'step05', img: '/company/ourstory/factory/factory-laminationpreparationworkshop5.webp' },
-  { step: '06', key: 'step06', img: '/company/ourstory/factory/factory-premoldlayupworkshop6.webp' },
-  { step: '07', key: 'step07', img: '/company/ourstory/factory/factory-moldingworkshop7.webp' },
-  { step: '08', key: 'step08', img: '/company/ourstory/factory/factory-Appearance%20inspection8.webp' },
-  { step: '09', key: 'step09', img: '/company/ourstory/factory/factory-cncmachiningworkshop9.webp' },
-  { step: '10', key: 'step10', img: '/company/ourstory/factory/factory-Weightdetection10.webp' },
-  { step: '11', key: 'step11', img: '/company/ourstory/factory/factory-sandingworshop11.webp' },
-  { step: '12', key: 'step12', img: '/company/ourstory/factory/factory-grinding12.webp' },
-  { step: '13', key: 'step13', img: '/company/ourstory/factory/factory-detailstreatment13.webp' },
-  { step: '14', key: 'step14', img: '/company/ourstory/factory/factory-otherdetection14.webp' },
-  { step: '15', key: 'step15', img: '/company/ourstory/factory/factory-painting15.webp' },
-  { step: '16', key: 'step16', img: '/company/ourstory/factory/factory-logolidedecals16.webp' },
-  { step: '17', key: 'step17', img: '/company/ourstory/factory/factory-lasercarving17.webp' },
-  { step: '18', key: 'step18', img: '/company/ourstory/factory/factory-inspectionpacking18.webp' },
-  { step: '19', key: 'step19', img: '/company/ourstory/factory/factory-ourwarehouse19.webp' },
+  { step: '01', key: 'step01', img: '/media/company/ourstory/factory/factory-EpoxyResinWorkshop1.webp' },
+  { step: '02', key: 'step02', img: '/media/company/ourstory/factory/factory-carbonprepregsworkshop2.webp' },
+  { step: '03', key: 'step03', img: '/media/company/ourstory/factory/factory-carbonprepregsstoreroom3.webp' },
+  { step: '04', key: 'step04', img: '/media/company/ourstory/factory/factory-cuttingworkshop4.webp' },
+  { step: '05', key: 'step05', img: '/media/company/ourstory/factory/factory-laminationpreparationworkshop5.webp' },
+  { step: '06', key: 'step06', img: '/media/company/ourstory/factory/factory-premoldlayupworkshop6.webp' },
+  { step: '07', key: 'step07', img: '/media/company/ourstory/factory/factory-moldingworkshop7.webp' },
+  { step: '08', key: 'step08', img: '/media/company/ourstory/factory/factory-Appearance%20inspection8.webp' },
+  { step: '09', key: 'step09', img: '/media/company/ourstory/factory/factory-cncmachiningworkshop9.webp' },
+  { step: '10', key: 'step10', img: '/media/company/ourstory/factory/factory-Weightdetection10.webp' },
+  { step: '11', key: 'step11', img: '/media/company/ourstory/factory/factory-sandingworshop11.webp' },
+  { step: '12', key: 'step12', img: '/media/company/ourstory/factory/factory-grinding12.webp' },
+  { step: '13', key: 'step13', img: '/media/company/ourstory/factory/factory-detailstreatment13.webp' },
+  { step: '14', key: 'step14', img: '/media/company/ourstory/factory/factory-otherdetection14.webp' },
+  { step: '15', key: 'step15', img: '/media/company/ourstory/factory/factory-painting15.webp' },
+  { step: '16', key: 'step16', img: '/media/company/ourstory/factory/factory-logolidedecals16.webp' },
+  { step: '17', key: 'step17', img: '/media/company/ourstory/factory/factory-lasercarving17.webp' },
+  { step: '18', key: 'step18', img: '/media/company/ourstory/factory/factory-inspectionpacking18.webp' },
+  { step: '19', key: 'step19', img: '/media/company/ourstory/factory/factory-ourwarehouse19.webp' },
 ] as const
 
 const factorySteps = computed(() => factoryStepSources.map((step) => ({

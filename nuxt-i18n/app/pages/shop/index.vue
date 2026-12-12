@@ -702,6 +702,12 @@ const handleAddToWishlist = async (product: ShopProduct) => {
   height: 15px;
 }
 
+@media (max-width: 767px) {
+  .shop-pagination__button {
+    min-height: var(--tz-mobile-directional-arrow-button-size);
+  }
+}
+
 .shop-pagination__count {
   min-width: 4.5rem;
   text-align: center;

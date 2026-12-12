@@ -303,10 +303,21 @@ const validFontPreflightManifest = `{
       "role": "Latin accents",
       "script": "Latin accents",
       "source_face": "Noto Sans",
-      "filename": "MapleUI-Coverage-NotoSans-Latin-Accents.e645edc952b6.woff2",
+      "filename": "MapleUI-Coverage-NotoSans-Latin-Accents.a455b7e7ac55.woff2",
       "bytes": 100,
       "font_display": "block",
-      "unicode_range": "U+00C0-00C1",
+      "unicode_range": "U+00C0-00C5, U+00C8-00C9, U+00CB-00CD, U+00CF, U+00D2-00D3, U+00D6, U+00D9-00DA, U+00DC, U+0116, U+011E, U+0130, U+016E, U+01D7, U+01DB, U+01FA, U+0226, U+022E, U+0300-0301, U+0307-0308, U+030A, U+1E2E, U+FE00",
+      "self_hosted": true
+    },
+    {
+      "family": "MapleUICoverageNotoSansCyrillic",
+      "role": "Cyrillic",
+      "script": "Cyrillic",
+      "source_face": "Noto Sans",
+      "filename": "MapleUI-Coverage-NotoSans-Cyrillic.34a50340ba97.woff2",
+      "bytes": 100,
+      "font_display": "block",
+      "unicode_range": "U+0401, U+0419",
       "self_hosted": true
     },
     {

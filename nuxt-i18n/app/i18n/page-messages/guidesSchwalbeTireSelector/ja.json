@@ -1,496 +1,496 @@
 {
   "seo": {
-    "title": "Schwalbe tire selector | Tanzanite",
-    "description": "Search the sourced Schwalbe tire candidate catalog by model, Article No., ETRTO, or inch designation."
+    "title": "Schwalbe タイヤセレクター | Tanzanite",
+    "description": "ソースの Schwalbe タイヤ候補カタログをモデル、商品番号、ETRTO、またはインチ指定で検索します。"
   },
-  "kicker": "Official catalog lookup",
-  "title": "Schwalbe tire selector",
+  "kicker": "公式カタログ検索",
+  "title": "Schwalbe タイヤセレクター",
   "sectionTabs": {
-    "label": "Page sections",
-    "intro": "Introduction",
-    "search": "Search"
+    "label": "ページセクション",
+    "intro": "はじめに",
+    "search": ""
   },
-  "wheelSizeTabsLabel": "Wheel size navigation",
-  "allWheelSizes": "All wheel sizes",
-  "multipleWheelSizes": "Multiple wheel sizes selected",
-  "wheelSizeDialogTitle": "Select wheel size",
-  "wheelSizeDialogClose": "Close wheel size selector",
+  "wheelSizeTabsLabel": "を検索\nホイールサイズナビゲーション",
+  "allWheelSizes": "すべてのホイール サイズ",
+  "multipleWheelSizes": "複数のホイール サイズが選択されました",
+  "wheelSizeDialogTitle": "ホイールサイズを選択してください",
+  "wheelSizeDialogClose": "ホイールサイズセレクターを閉じる",
   "wheelSizeTabOption": "{diameter}\" · BSD {bsd} mm",
   "wheelSizeCard": "{diameter}\" · BSD {bsd} mm · ETRTO {etrto}",
   "search": {
-    "label": "Search the catalog",
-    "placeholder": "Model, Article No., ETRTO, or inch size",
-    "submit": "Search",
-    "clear": "Clear search",
-    "active": "Search: {term}"
+    "label": "カタログを検索",
+    "placeholder": "モデル、品番、ETRTO、またはインチサイズ",
+    "submit": "",
+    "clear": "検索をクリア",
+    "active": "検索: {term}"
   },
   "filters": {
-    "tireWidthMin": "最小",
+    "tireWidthMin": "最小値",
     "tireWidthMax": "最大",
-    "model": "Model",
-    "allModels": "All models",
-    "catalogFilters": "Filter catalog",
-    "tireWidth": "Tire width",
-    "clearTireWidth": "Clear tire width",
-    "wheelSize": "Wheel size (BSD)",
+    "model": "モデル",
+    "allModels": "全モデル",
+    "catalogFilters": "フィルターカタログ",
+    "tireWidth": "タイヤ幅",
+    "clearTireWidth": "タイヤ幅",
+    "wheelSize": "をクリアします\nホイールサイズ (BSD)",
     "wheelSizeOption": "{diameter}\" (BSD {bsd} mm)",
-    "beadSeatDiameter": "Wheel rim diameter (BSD)",
-    "minimumLoad": "タイヤ1本あたりの最低荷重",
-    "minimumLoadHint": "公式のタイヤ1本あたりの荷重値と比較します。これはライダーの体重上限ではありません。ライダー、自転車、装備の荷重は前後のタイヤに分散されます。",
-    "casingConstruction": "Casing construction",
-    "radialGroup": "Casing orientation",
-    "radialAll": "ALL",
-    "radial": "Radial",
-    "bead": "Bead",
-    "beadAll": "ALL",
-    "seal": "Seal",
-    "sealAll": "ALL",
-    "eBikeRating": "E-Bike marking",
-    "eBikeRatingAll": "ALL",
-    "eBikeUnrated": "No E-Bike marking listed",
-    "color": "Color",
-    "compound": "Compound",
-    "clearFilters": "Clear filters",
-    "sortWeightAscendingAria": "Sort by weight, light to heavy",
-    "sortWeightDescendingAria": "Sort by weight, heavy to light",
-    "openFilters": "絞り込み",
-    "dialogTitle": "カタログを絞り込む",
-    "closeFilters": "絞り込みを閉じる",
+    "beadSeatDiameter": "ホイールリム径 (BSD)",
+    "minimumLoad": "タイヤの最小耐荷重",
+    "minimumLoadHint": "タイヤ1本当たりの公称荷重との比較。これはライダーの体重制限ではありません。ライダー、バイク、ギアの荷重はフロントタイヤとリアタイヤで分担されます。",
+    "casingConstruction": "ケーシング構造",
+    "radialGroup": "ケーシングの向き",
+    "radialAll": "すべて",
+    "radial": "ラジアル",
+    "bead": "ビーズ",
+    "beadAll": "すべて",
+    "seal": "シール",
+    "sealAll": "すべて",
+    "eBikeRating": "E-Bike マーキング",
+    "eBikeRatingAll": "すべて",
+    "eBikeUnrated": "E-Bike マークは記載されていません",
+    "color": "色",
+    "compound": "化合物",
+    "clearFilters": "フィルターをクリア",
+    "sortWeightAscendingAria": "軽いものから重いものまで、重量で並べ替えます",
+    "sortWeightDescendingAria": "重量順に並べ替えます (重いものから軽いもの)",
+    "openFilters": "フィルター",
+    "dialogTitle": "フィルターカタログ",
+    "closeFilters": "フィルターを閉じる",
     "showResults": "結果を表示",
-    "activeCount": "有効 {count} 件",
+    "activeCount": "{count} アクティブ",
     "groupDimensions": "サイズ",
-    "groupCapacity": "荷重・用途",
-    "groupConstruction": "構造",
-    "groupAppearance": "カラー・コンパウンド",
-    "selectedCount": "{count} 件選択"
+    "groupCapacity": "",
+    "groupConstruction": "をロードして使用する\n建設",
+    "groupAppearance": "カラー＆コンパウンド",
+    "selectedCount": "{count} が選択されました"
   },
   "rimWidth": {
-    "recommendationLabel": "Engineering best-fit rim inner-width options",
-    "referenceLabel": "Engineering reference rim inner width",
-    "hooked": "Hooked rim",
-    "hookless": "Hookless rim",
-    "noRecommendation": "No exact recommendation for this tire width",
-    "sourceNote": "These inner-width options come from the shared engineering model. The Hookless row appears only when Schwalbe explicitly supports the model. Check the exact rim maker's tire, pressure, and Hookless requirements before fitting."
+    "recommendationLabel": "エンジニアリングによる最適なリム内幅オプション",
+    "referenceLabel": "技術基準リム内幅",
+    "hooked": "フックリム",
+    "hookless": "フックレスリム",
+    "noRecommendation": "このタイヤ幅",
+    "sourceNote": "に対する正確な推奨事項はありません\nこれらの内幅オプションは、共有エンジニアリング モデルから得られます。Hookless 行は、Schwalbe がモデルを明示的にサポートしている場合にのみ表示されます。取り付ける前に、リム メーカーのタイヤ、空気圧、フックレス要件を正確に確認してください。"
   },
-  "summary": "{count} candidate records · page {page} of {totalPages}",
+  "summary": "{count} 候補レコード · ページ {totalPages} の {page}",
   "pagination": {
-    "label": "Catalog pages",
-    "previous": "Previous catalog page",
-    "next": "Next catalog page"
+    "label": "カタログページ",
+    "previous": "前のカタログページ",
+    "next": "次のカタログページ"
   },
   "states": {
-    "loading": "Loading the official catalog snapshot…",
-    "error": "The catalog could not be loaded right now.",
-    "retry": "Try again",
-    "empty": "No catalog candidates are available.",
-    "noResults": "No candidates match this single search term.",
-    "noFilterResults": "No candidates match these filters.",
-    "clearDrawerFilters": "Clear drawer filters"
+    "loading": "公式カタログのスナップショットをロード中…",
+    "error": "現在カタログをロードできませんでした。",
+    "retry": "もう一度試してください",
+    "empty": "カタログ候補はありません。",
+    "noResults": "この単一の検索語に一致する候補はありません。",
+    "noFilterResults": "これらのフィルターに一致する候補はありません。",
+    "clearDrawerFilters": "引き出しフィルターをクリア"
   },
   "status": {
-    "listed": "Store product exists",
-    "candidate": "Catalog candidate"
+    "listed": "ストア製品が存在します",
+    "candidate": "カタログ候補"
   },
   "fields": {
-    "weight": "Weight",
-    "pressure": "Pressure",
-    "load": "Load",
+    "weight": "重量",
+    "pressure": "圧力",
+    "load": "負荷",
     "epi": "EPI",
-    "version": "Version",
-    "compound": "Compound",
-    "bead": "Bead",
-    "eBike": "E-Bike",
-    "color": "Color",
-    "seal": "Seal",
-    "tread": "Tread",
+    "version": "バージョン",
+    "compound": "化合物",
+    "bead": "ビーズ",
+    "eBike": "電動自転車",
+    "color": "色",
+    "seal": "シール",
+    "tread": "トレッド",
     "ean": "EAN"
   },
   "common": {
-    "notProvided": "Not provided"
+    "notProvided": "提供されません"
   },
   "source": {
-    "checked": "Source checked {date}"
+    "checked": "ソースをチェックしました {date}"
   },
   "telemetry": {
-    "kicker": "Data boundary",
-    "title": "How to read these results",
-    "body": "The catalog is an official-source candidate snapshot. A catalog match is not a promise that the item is in stock or compatible with a particular rim.",
+    "kicker": "データ境界",
+    "title": "この結果の見方",
+    "body": "このカタログは、公式ソースの候補スナップショットです。カタログの一致は、商品の在庫があること、または特定のリムと互換性があることを保証するものではありません。",
     "points": {
-      "catalog": "Candidate facts come from the stored Schwalbe product-page snapshot.",
-      "sales": "The status chip only reports whether a matching store Product exists; prices and stock are not invented for candidates.",
-      "compatibility": "ETRTO, pressure, and construction values are shown as source facts and do not produce a Hookless or rim-compatibility verdict."
+      "catalog": "候補となる事実は、保存されている Schwalbe 製品ページのスナップショットから得られます。",
+      "sales": "ステータス チップは、一致するストア製品が存在するかどうかのみを報告します。価格や株価は候補者のために発明されたものではありません。",
+      "compatibility": "ETRTO、圧力、および構造の値は情報源として示されており、フックレスまたはリムの互換性の判定を行うものではありません。"
     }
   },
   "telemetryGuide": {
-    "kicker": "SCHWALBE TELEMETRY GUIDE",
-    "title": "2025/2026 technology guide",
-    "subtitle": "Radial casing · protection constructions · ADDIX compounds · Green Marathon materials — explained from official source notes.",
-    "badge": "Official technology notes",
-    "tabListLabel": "Technology topics",
-    "mobileGroupListLabel": "Technology topic groups",
-    "mobileGroupLabel": "Show technology topic group {group}",
-    "collapse": "Collapse guide ▲",
-    "expand": "Expand guide ▼",
-    "disclaimer": "Technical names and descriptions follow the cited official source notes. Model-specific specifications should be verified on the relevant official product page; a technology name alone is not a universal safety or purchase recommendation.",
+    "kicker": "Schwalbe テレメトリ ガイド",
+    "title": "2025/2026 テクノロジーガイド",
+    "subtitle": "ラジアルケーシング · 保護構造 · ADDIX コンパウンド · Green Marathon 材料 — 公式ソースノートから説明。",
+    "badge": "公式テクノロジーノート",
+    "tabListLabel": "技術トピックス",
+    "mobileGroupListLabel": "テクノロジートピックグループ",
+    "mobileGroupLabel": "テクノロジートピックグループを表示 {group}",
+    "collapse": "ガイドを折りたたむ▲",
+    "expand": "ガイドを展開する ▼",
+    "disclaimer": "技術名と説明は、引用された公式ソースノートに従います。モデル固有の仕様は、関連する公式製品ページで確認する必要があります。テクノロジー名だけでは、普遍的な安全性や購入を推奨するものではありません。",
     "tabs": {
-      "radial": "Radial casing",
-      "casing": "Casing construction",
+      "radial": "ラジアルケーシング",
+      "casing": "ケーシング構造",
       "green": "Green Marathon",
-      "protection": "Protection Level 1–7",
-      "addix": "ADDIX / Compound",
-      "color": "Color",
-      "compound": "Compound"
+      "protection": "保護レベル 1 ～ 7",
+      "addix": "ADDIX / コンパウンド",
+      "color": "色",
+      "compound": "化合物"
     },
     "radial": {
-      "label": "Radial casing · official structure",
-      "title": "What changes in a Radial casing",
-      "note": "Schwalbe describes a blunter, near-90° thread angle instead of the roughly 45° cross-ply layout. The casing can deform more selectively and maintain ground contact; at the same air pressure, the contact area is approximately 30% larger. The larger contact area can slightly increase rolling resistance, so the result depends on the model, tread, and setup.",
+      "label": "ラジアルケーシング・正式構造",
+      "title": "ラジアルケーシングの変化",
+      "note": "Schwalbe 氏は、約 45 度のクロスプライ レイアウトの代わりに、鈍角でほぼ 90 度のねじ山角度を採用していると説明しています。ケーシングはより選択的に変形し、地面との接触を維持できます。同じ空気圧では、接触面積は約 30% 大きくなります。接触面積が大きくなると転がり抵抗が若干増加する可能性があるため、結果はモデル、トレッド、セットアップによって異なります。",
       "items": {
         "casing": {
-          "title": "Thread angle",
-          "body": "Traditional bicycle cross-ply casings use an angle of roughly 45°. Radial casing uses a blunter angle approaching 90° while retaining the casing layers and material thickness."
+          "title": "ねじ角度",
+          "body": "従来の自転車のクロスプライ ケーシングは、約 45° の角度を使用します。ラジアルケーシングは、ケーシング層と材料の厚さを維持しながら、90°に近い鈍角を使用します。"
         },
         "contact": {
-          "title": "Selective deformation",
-          "body": "The casing can deform more selectively under the tread and keep more rubber in contact with the ground. Schwalbe reports approximately 30% more contact area at the same air pressure."
+          "title": "選択的変形",
+          "body": "ケーシングはトレッドの下でより選択的に変形し、より多くのゴ​​ムを地面と接触させ続けることができます。Schwalbe は、同じ空気圧で接触面積が約 30% 増加すると報告しています。"
         },
         "tradeoff": {
-          "title": "Practical trade-off",
-          "body": "The larger contact area can slightly increase rolling resistance. Actual grip, comfort, and control depend on the model, tread, pressure, and riding setup."
+          "title": "実際的なトレードオフ",
+          "body": "接触面積が大きくなると、転がり抵抗がわずかに増加する可能性があります。実際のグリップ、快適さ、コントロールは、モデル、トレッド、圧力、ライディング設定によって異なります。"
         }
       }
     },
     "casing": {
-      "label": "Casing construction · catalog glossary",
-      "title": "What the Schwalbe casing construction values mean",
-      "note": "These eight values are the reviewed casing-construction tokens extracted from the catalog version label. They describe the construction or intended-use direction; they are not a universal quality ranking. Radial, V-Guard, RaceGuard, and other protection tokens are separate constructions and remain explained in their own topics.",
+      "label": "ケーシング構造・カタログ用語集",
+      "title": "Schwalbe のケーシング構造値の意味",
+      "note": "これら 8 つの値は、カタログ バージョン ラベルから抽出されたレビュー済みの筐体構造トークンです。これらは、構造または使用目的の方向を説明します。これらは普遍的な品質ランキングではありません。Radial、V-Guard、RaceGuard、およびその他の保護トークンは別個の構造であり、それぞれのトピックで説明されます。",
       "items": {
         "superRace": {
-          "title": "Race-oriented casing",
-          "body": "A light and supple casing direction for racing-focused models. The exact puncture layer, compound, pressure range, and intended use still come from the complete model specification."
+          "title": "レース向けケーシング",
+          "body": "軽くてしなやかなケーシングをレース重視モデルに向けたディレクション。正確な穿刺層、化合物、圧力範囲、および使用目的は、依然として完全なモデル仕様から得られます。"
         },
         "superGround": {
-          "title": "Balanced cross-country casing",
-          "body": "A balanced construction direction for cross-country and all-round off-road riding, combining low weight with support and everyday durability."
+          "title": "バランスの取れたクロスカントリーケーシング",
+          "body": "クロスカントリーやオールラウンドなオフロードライディングに適したバランスの取れた構造で、軽量さとサポート性、日常の耐久性を組み合わせています。"
         },
         "superTrail": {
-          "title": "Trail-support casing",
-          "body": "A trail-oriented construction direction with more emphasis on casing support and durability for technical off-road riding."
+          "title": "トレイルサポートケーシング",
+          "body": "テクニカルなオフロードライディングのためのケーシングサポートと耐久性をより重視したトレイル指向の構造方向。"
         },
         "superDownhill": {
-          "title": "Downhill and gravity casing",
-          "body": "A reinforced gravity/downhill construction direction for demanding impacts and aggressive downhill use."
+          "title": "ダウンヒルおよび重力ケーシング",
+          "body": "厳しい衝撃やアグレッシブな下り坂での使用に対応する、強化された重力/下り坂構造の方向性。"
         },
         "trail": {
-          "title": "TRAIL family label",
-          "body": "The catalog label for a Schwalbe Trail-family construction. It identifies the product family direction; it is not a cross-family performance grade."
+          "title": "TRAIL ファミリーラベル",
+          "body": "Schwalbe Trail ファミリー構造のカタログ ラベル。製品ファミリーの方向性を特定します。ファミリー間のパフォーマンスグレードではありません。"
         },
         "trailPro": {
-          "title": "TRAIL PRO family label",
-          "body": "The catalog label for a Trail Pro construction. PRO belongs to this family name and must not be read as a universal ranking across all Schwalbe casings."
+          "title": "TRAIL PRO ファミリーラベル",
+          "body": "Trail Pro 構造のカタログ ラベル。PRO はこのファミリー名に属しており、すべての Schwalbe ケーシングにわたる普遍的なランキングとして解釈してはなりません。"
         },
         "gravity": {
-          "title": "GRAVITY family label",
-          "body": "The catalog label for a gravity-oriented construction family. It points to demanding gravity and enduro use, while the exact construction remains model-specific."
+          "title": "GRAVITY ファミリー ラベル",
+          "body": "重力指向の建築ファミリのカタログ ラベル。厳密な構造はモデル固有のままですが、厳しい重力とエンデューロでの使用を示しています。"
         },
         "gravityPro": {
-          "title": "GRAVITY PRO family label",
-          "body": "The catalog label for a Gravity Pro construction. PRO is part of the family name, not a universal grade; check the exact model, size, compound, pressure, and protection details."
+          "title": "GRAVITY PRO ファミリー ラベル",
+          "body": "Gravity Pro 構造のカタログ ラベル。PRO はファミリー名の一部であり、ユニバーサルグレードではありません。正確なモデル、サイズ、配合物、圧力、保護の詳細を確認してください。"
         }
       }
     },
     "green": {
-      "label": "Green Marathon · materials and protection",
-      "title": "What the Green Marathon construction uses",
-      "note": "These cards summarize the official Green Marathon product-page notes. This guide is independent of product records and can be reused wherever the technology needs an explanation.",
+      "label": "Green Marathon · 素材と保護",
+      "title": "Green Marathon 構造で使用されるもの",
+      "note": "これらのカードは、公式 Green Marathon 製品ページの注意事項を要約したものです。 このガイドは製品記録から独立しており、テクノロジーの説明が必要な場合はどこでも再利用できます。",
       "items": {
         "compound": {
           "title": "ADDIX Eco",
-          "body": "The compound notes include recycled industrial carbon black (rCB) and 100% natural rubber."
+          "body": "コンパウンドノートには、リサイクルされた工業用カーボンブラック (rCB) と 100% 天然ゴムが含まれています。"
         },
         "naturalRubber": {
-          "title": "Natural rubber",
-          "body": "The product page identifies Fair Rubber and describes the use of certified natural-rubber materials."
+          "title": "天然ゴム",
+          "body": "製品ページではフェアラバーを識別し、認定された天然ゴム素材の使用について説明しています。"
         },
         "greenGuard": {
           "title": "GreenGuard · 3 mm",
-          "body": "A flexible 3 mm Indian-rubber puncture layer; the page notes that part of the material comes from recycled sources."
+          "body": "柔軟な 3 mm のインド製ゴム穿刺層。このページには、材料の一部がリサイクル資源から来ていることが記載されています。"
         },
         "circularMaterials": {
-          "title": "Recycled or renewable materials",
-          "body": "The official page states that 80% of the materials come from recycled or renewable sources."
+          "title": "リサイクルまたは再生可能な材料",
+          "body": "公式ページには、材料の80％がリサイクルまたは再生可能な資源から来ていると記載されています。"
         }
       }
     },
     "protection": {
-      "label": "Puncture protection · official levels",
-      "title": "Schwalbe Protection Level 1–7",
-      "note": "Schwalbe's official guide presents Protection Levels 1–7, with Super Defense shown as 6+. These are named constructions and reference levels, not a laboratory-wide puncture score; verify the exact construction on the model's official product page.",
+      "label": "パンク防止性能・公式レベル",
+      "title": "Schwalbe 保護レベル 1 ～ 7",
+      "note": "Schwalbe の公式ガイドでは保護レベル 1 ～ 7 が示されており、Super Defense は 6+ として表示されます。 これらは名前付きの構造および参照レベルであり、研究室全体のパンクチャ スコアではありません。 モデルの公式製品ページで正確な構造を確認してください。",
       "items": {
         "level7": {
-          "title": "Level 7 · SmartGuard / Smart DualGuard",
-          "body": "SmartGuard uses an approximately 5 mm insert made from highly elastic special rubber. Smart DualGuard combines a 4 mm special-rubber insert with two layers of RaceGuard nylon fabric. Schwalbe uses the Flat-less designation for these technologies, while noting that a puncture can never be ruled out completely."
+          "title": "レベル 7 · SmartGuard / Smart DualGuard",
+          "body": "SmartGuardは、高弾性の特殊ゴムで作られた約5mmのインサートを採用しています。 Smart DualGuard は、4 mm の特殊ゴムインサートと 2 層の RaceGuard ナイロン生地を組み合わせています。 Schwalbe では、これらのテクノロジーに対して Flat-less の指定を使用しますが、パンクを完全に排除することはできないことに注意してください。"
         },
         "level6Plus": {
-          "title": "Level 6+ · Super Defense",
-          "body": "A reinforced construction with a 6-ply, 67 EPI double carcass, described for reliable puncture protection under high loads and for cargo bikes."
+          "title": "レベル6+ · Super Defense",
+          "body": "6 層 67 EPI ダブル カーカスを使用した強化構造で、高荷重下やカーゴ バイク向けに信頼性の高いパンク保護を実現します。"
         },
         "level6": {
-          "title": "Level 6 · Double Defense",
-          "body": "Combined protection under the tread and on the sidewalls. Official variants include DD V-Guard, DD GreenGuard, and DD RaceGuard with Snake-Skin sidewall fabric."
+          "title": "レベル 6 · Double Defense",
+          "body": "トレッドの下とサイドウォールを組み合わせた保護。公式バリエーションには、Snake-Skin サイドウォール生地を使用した DD V-Guard、DD GreenGuard、および DD RaceGuard が含まれます。"
         },
         "level5": {
-          "title": "Level 5 · V-Guard / GreenGuard / RaceGuard",
-          "body": "V-Guard is a lightweight, cut-resistant high-tech fiber belt. GreenGuard is a 3 mm natural-rubber insert with recycled material. RaceGuard is listed in this official level section; its detailed construction is the two-layer nylon belt described at Level 4."
+          "title": "レベル 5 · V-Guard / GreenGuard / RaceGuard",
+          "body": "V-Guardは軽量で耐切創性に優れたハイテクファイバーベルトです。 GreenGuard は、リサイクル素材を使用した 3 mm の天然ゴムインサートです。 RaceGuard はこの公式レベルのセクションに記載されています。 詳しい構造はレベル4で説明した2層ナイロンベルトです。"
         },
         "level4": {
-          "title": "Level 4 · RaceGuard",
-          "body": "A puncture-protection belt made from two layers of double-layered nylon fabric for fast and light tires."
+          "title": "レベル 4 · RaceGuard",
+          "body": "高速性と軽さを重視したタイヤ向けの、2層ナイロン生地による耐パンクベルトです。"
         },
         "level3": {
-          "title": "Level 3 · K-Guard",
-          "body": "A puncture-protection insert made from fiber-reinforced natural rubber."
+          "title": "レベル 3 · K-Guard",
+          "body": "繊維強化天然ゴム製の耐パンクインサートです。"
         },
         "level2": {
-          "title": "Level 2 · 67 EPI carcass",
-          "body": "The official guide lists a 67 EPI carcass as this reference level. EPI describes the casing's thread density; it is not a universal puncture guarantee."
+          "title": "レベル 2 · 67 EPI 枝肉",
+          "body": "公式ガイドには、この参照レベルとして 67 EPI の枝肉が記載されています。EPI はケーシングの糸密度を表します。普遍的なパンク保証ではありません。"
         },
         "level1": {
-          "title": "Level 1 · 50 EPI carcass",
-          "body": "The official guide lists a 50 EPI carcass as its base reference level. EPI describes casing construction and should not be read as a standalone safety rating."
+          "title": "レベル 1 · 50 EPI 枝肉",
+          "body": "公式ガイドには、50 EPI 枝肉が基本基準レベルとして記載されています。EPI はケーシングの構造について説明したものであり、独立した安全性評価として解釈すべきではありません。"
         }
       },
       "extra": {
-        "title": "PunctureGuard · separately named construction",
-        "body": "Schwalbe describes PunctureGuard as a 3 mm puncture-protection insert for the entry-level segment. The page presents it separately; this guide does not force it into a numbered level."
+        "title": "PunctureGuard · 別途指定された建設",
+        "body": "Schwalbe は、PunctureGuard をエントリーレベルのセグメント用の 3 mm パンク保護インサートであると説明しています。このページでは個別に説明します。このガイドでは、番号付きレベルを強制するものではありません。"
       }
     },
     "addix": {
-      "label": "ADDIX compounds · official descriptions",
-      "title": "ADDIX compound families and visual line guide",
-      "note": "These seven cards preserve the named ADDIX and endurance lines used across Schwalbe's official product material. The colors are visual markers for this guide, not a separate certification or a universal performance scale. A product may use another compound name; verify the exact model page.",
+      "label": "ADDIX 化合物 · 公式説明",
+      "title": "ADDIX 化合物ファミリーと視線ガイド",
+      "note": "これら 7 枚のカードには、Schwalbe の公式製品資料全体で使用されている名前付き ADDIX と耐久性ラインが保存されています。色はこのガイドの視覚的なマーカーであり、個別の認定や普遍的なパフォーマンス スケールではありません。製品には別の化合物名が使用される場合があります。正確なモデルのページを確認してください。",
       "items": {
         "race": {
           "title": "ADDIX Race",
-          "body": "A named compound used on selected race-oriented product pages. The model page remains the source for its exact casing, tread, size, and intended use."
+          "body": "選択された人種指向の製品ページで使用される名前付き化合物。モデル ページは、正確なケーシング、トレッド、サイズ、使用目的の情報源となります。"
         },
         "fourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named compound used on selected all-season road and touring products. The name alone is not a universal temperature or wet-grip rating."
+          "body": "厳選されたオールシーズンロードおよびツーリング製品に使用される名前付きコンパウンド。名前だけでは、一般的な温度やウェットグリップの評価を示すものではありません。"
         },
         "speed": {
           "title": "ADDIX Speed",
-          "body": "Designed for efficient, fast off-road riding, with low rolling resistance and high durability while retaining damping and grip."
+          "body": "ダンピングとグリップを維持しながら、低い転がり抵抗と高い耐久性を備えた、効率的で高速なオフロードライディング向けに設計されています。"
         },
         "speedGrip": {
-          "title": "ADDIX Mid (formerly SpeedGrip)",
-          "body": "Official material now calls this balanced compound Mid (formerly SpeedGrip): low rolling resistance with high damping, good grip, and maximum durability."
+          "title": "ADDIX Mid (旧スピードグリップ)",
+          "body": "公式マテリアルは現在、このバランスの取れたコンパウンドを Mid (以前の SpeedGrip) と呼んでいます。高いダンピングを備えた低い転がり抵抗、良好なグリップ、そして最大の耐久性です。"
         },
         "soft": {
           "title": "ADDIX Soft",
-          "body": "Offers noticeably more cushioning and grip, with moderate rolling resistance and good durability."
+          "body": "クッション性とグリップ力が大幅に向上し、適度な転がり抵抗と優れた耐久性を備えています。"
         },
         "ultraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "Has the highest rolling resistance, with the best damping and maximum grip, even in wet conditions; intended for extreme trails requiring maximum traction and control."
+          "body": "濡れた状態でも最高の転がり抵抗、最高のダンピングと最高のグリップを備えています。最大限のトラクションとコントロールを必要とするエクストリームトレイル向けです。"
         },
         "endurance": {
           "title": "Endurance Compound",
-          "body": "A named endurance compound found on selected touring and everyday products. It is a compound label, not a mileage promise; actual durability depends on the complete model construction and use."
+          "body": "厳選されたツーリング製品や日常製品に使用されている名前付きの耐久性コンパウンド。これは複合ラベルであり、走行距離を約束するものではありません。実際の耐久性は、モデル全体の構造と使用状況によって異なります。"
         }
       }
     },
     "color": {
-      "label": "Color field · catalog glossary",
-      "title": "Every color value in this catalog",
-      "note": "This tab explains all 21 distinct color values currently present in the seeded catalog. The code-styled text is the original database value; combined labels are single values and describe appearance only.",
-      "valuesTitle": "Color values · 21 entries",
-      "valuesNote": "Color values describe base color, stripes, sidewall, whitewall/gumwall, or reflective elements. They do not change the tire compound, casing, protection, or fit.",
+      "label": "カラー分野・カタログ用語集",
+      "title": "このカタログのすべての色の値",
+      "note": "このタブでは、シードされたカタログに現在存在する 21 個の個別の色の値すべてについて説明します。コードスタイルのテキストは元のデータベース値です。結合されたラベルは単一の値であり、外観のみを説明します。",
+      "valuesTitle": "カラー値 · 21 エントリ",
+      "valuesNote": "カラー値は、ベースカラー、ストライプ、サイドウォール、ホワイトウォール/ガムウォール、または反射要素を表します。タイヤのコンパウンド、ケーシング、保護、フィット感は変わりません。",
       "items": {
         "black": {
-          "title": "Black colorway",
-          "body": "A black appearance variant. It describes the visible finish only; it does not identify the compound, casing, or puncture protection."
+          "title": "ブラックカラー",
+          "body": "黒い外観のバリエーション。目に見える仕上げのみを説明します。コンパウンド、ケーシング、または耐パンク性を識別するものではありません。"
         },
         "blackCoffeeReflex": {
-          "title": "Black / coffee + Reflex",
-          "body": "A composite appearance label: black and coffee colors plus a reflective element. Read the full value as one catalog variant; the slash and plus signs are part of the source wording."
+          "title": "ブラック / コーヒー + リフレックス",
+          "body": "複合外観ラベル: 黒とコーヒー色に反射要素を加えたもの。完全な値を 1 つのカタログ バリアントとして読み取ります。スラッシュとプラス記号はソースの文言の一部です。"
         },
         "blackBlackReflex": {
-          "title": "Black + BlackReflex",
-          "body": "A black colorway with the discreet black-reflex element. Reflex describes visibility/appearance, not a different rubber compound or protection layer."
+          "title": "ブラック + ブラックリフレックス",
+          "body": "控えめなブラック反射要素を備えたブラックのカラーウェイ。反射とは、異なるゴム配合物や保護層ではなく、視認性や外観を表します。"
         },
         "blackReflex": {
-          "title": "Black + Reflex",
-          "body": "A black colorway with a reflective element. It does not imply a different compound, tread, or puncture construction."
+          "title": "ブラック + リフレックス",
+          "body": "反射要素を備えたブラックのカラーウェイ。これは、異なるコンパウンド、トレッド、またはパンク構造を意味するものではありません。"
         },
         "blueStripes": {
-          "title": "Blue stripes",
-          "body": "A colorway with blue stripe accents. The stripes are an appearance detail and do not describe the rubber or casing."
+          "title": "ブルーストライプ",
+          "body": "ブルーのストライプがアクセントになったカラーリング。ストライプは外観の詳細であり、ゴムやケーシングを説明するものではありません。"
         },
         "bronze": {
-          "title": "Bronze colorway",
-          "body": "A bronze appearance variant. The color field carries no independent grip, rolling-resistance, or protection rating."
+          "title": "ブロンズカラー",
+          "body": "ブロンズの外観のバリエーション。カラーフィールドには、独立したグリップ、転がり抵抗、または保護評価は含まれません。"
         },
         "bronzeSidewall": {
-          "title": "Bronze sidewall",
-          "body": "The sidewall is shown in bronze. This value does not specify the tread color or change the tire structure."
+          "title": "ブロンズサイドウォール",
+          "body": "サイドウォールはブロンズで示されています。この値はトレッドの色を指定したり、タイヤの構造を変更したりするものではありません。"
         },
         "bronzeReflex": {
-          "title": "Bronze + Reflex",
-          "body": "A bronze colorway with a reflective element. Keep both parts because this is one complete catalog value."
+          "title": "ブロンズ + リフレックス",
+          "body": "反射要素を備えたブロンズカラー。これは 1 つの完全なカタログ値であるため、両方の部分を保持してください。"
         },
         "brownWhitewallReflex": {
-          "title": "Brown / Whitewall + Reflex",
-          "body": "A composite variant with a brown color scheme, whitewall, and reflective element. It is an appearance configuration, not a compound description."
+          "title": "ブラウン/ホワイトウォール + リフレックス",
+          "body": "茶色の配色、白壁、反射要素を備えた複合バリアント。これは外観の構成であり、複合的な説明ではありません。"
         },
         "brownReflex": {
-          "title": "Brown + Reflex",
-          "body": "A brown colorway with a reflective element. The value does not specify the rubber formula or protection."
+          "title": "ブラウン + リフレックス",
+          "body": "反射要素を備えたブラウンのカラーウェイ。この値はゴムの配合や保護を指定するものではありません。"
         },
         "classic": {
-          "title": "Classic",
-          "body": "A classic colorway label. The source field does not define a universal hue or sidewall layout, so use the model photo/page for the exact appearance."
+          "title": "クラシック",
+          "body": "クラシックなカラーウェイのラベル。ソース フィールドでは普遍的な色合いやサイドウォール レイアウトが定義されていないため、正確な外観を得るにはモデルの写真/ページを使用してください。"
         },
         "cremeReflex": {
-          "title": "Creme + Reflex",
-          "body": "A creme colorway with a reflective element. The original spelling “Creme” is preserved from the catalog."
+          "title": "クリーム + リフレックス",
+          "body": "反射要素を備えたクリームカラー。元のスペル「Creme」はカタログからそのまま残されています。"
         },
         "greyStripes": {
-          "title": "Grey stripes",
-          "body": "A colorway with grey stripe accents. It is an appearance label only."
+          "title": "グレーのストライプ",
+          "body": "グレーのストライプがアクセントになったカラーリングです。外観のみのラベルです。"
         },
         "greyBlack": {
-          "title": "Grey / Black",
-          "body": "A grey-and-black color combination. It does not describe a two-part rubber compound."
+          "title": "グレー/ブラック",
+          "body": "グレーと黒の色の組み合わせ。二液性ゴムコンパウンドについては記載されていません。"
         },
         "gumwall": {
-          "title": "Gumwall",
-          "body": "A gumwall-style natural-rubber/tan sidewall appearance. The field does not change the casing, bead, or puncture construction."
+          "title": "ガムウォール",
+          "body": "ガムウォールスタイルの天然ゴム/タンのサイドウォールの外観。現場では、ケーシング、ビード、またはパンクチャの構造が変更されません。"
         },
         "redStripes": {
-          "title": "Red stripes",
-          "body": "A colorway with red stripe accents. The stripes do not identify the compound."
+          "title": "赤い縞模様",
+          "body": "レッドストライプがアクセントになったカラーリング。縞模様は化合物を識別しません。"
         },
         "transparentSidewall": {
-          "title": "Transparent sidewall",
-          "body": "A transparent or translucent sidewall appearance. The tread color and the rubber compound are separate fields."
+          "title": "透明なサイドウォール",
+          "body": "透明または半透明のサイドウォールの外観。トレッドカラーとゴムコンパウンドは別のフィールドです。"
         },
         "whiteStripes": {
-          "title": "White stripes",
-          "body": "A colorway with white stripe accents. It is not a grip or protection rating."
+          "title": "白い縞模様",
+          "body": "ホワイトのストライプがアクセントになったカラーリングです。グリップ力や保護力の評価ではありません。"
         },
         "whiteBordeaux": {
-          "title": "White / Bordeaux",
-          "body": "A white-and-Bordeaux color combination. Read it as an appearance variant, not as two compounds."
+          "title": "ホワイト/ボルドー",
+          "body": "ホワイトとボルドーの配色です。2 つの複合物としてではなく、外観のバリエーションとして読んでください。"
         },
         "whitewall": {
-          "title": "Whitewall",
-          "body": "A white sidewall appearance. The tread color, compound, and protection remain separate specifications."
+          "title": "ホワイトウォール",
+          "body": "白いサイドウォールの外観。トレッドカラー、コンパウンド、プロテクションは個別の仕様のままです。"
         },
         "whitewallReflex": {
-          "title": "Whitewall + Reflex",
-          "body": "A white sidewall with a reflective element. Both details belong to the same complete color value."
+          "title": "ホワイトウォール + リフレックス",
+          "body": "反射要素を備えた白いサイドウォール。両方の詳細は同じ完全なカラー値に属します。"
         }
       }
     },
     "compound": {
-      "label": "Compound field · catalog glossary",
-      "title": "Every compound value in this catalog",
-      "note": "This tab explains all 23 distinct compound values currently present in the seeded catalog. The original database value is preserved; similar spellings are kept separate instead of being silently merged.",
-      "valuesTitle": "Compound values · 23 entries",
-      "valuesNote": "These values include branded ADDIX names, use-specific codes, and older/raw labels. Use the exact value to identify a model variant, then check the complete model specification.",
+      "label": "複合フィールド・カタログ用語集",
+      "title": "このカタログのすべての複合値",
+      "note": "このタブでは、シードされたカタログに現在存在する23個の異なる複合値すべてについて説明します。元のデータベース値は保持されます。類似したスペルは、黙ってマージされるのではなく、別々に保持されます。",
+      "valuesTitle": "複合値 · 23 エントリ",
+      "valuesNote": "これらの値には、ブランドの ADDIX 名、用途固有のコード、古い/未加工のラベルが含まれます。正確な値を使用してモデル バリアントを特定し、完全なモデル仕様を確認してください。",
       "items": {
         "addix": {
           "title": "ADDIX",
-          "body": "The base ADDIX family label in the source catalog. It does not say whether the model uses Speed, Soft, Race, E, or another specific ADDIX variant; check the complete model record."
+          "body": "ソース カタログ内の基本 ADDIX ファミリ ラベル。モデルが Speed、Soft、Race、E、または別の特定の ADDIX バリアントを使用しているかどうかは示されていません。完全なモデル記録を確認してください。"
         },
         "addix365": {
           "title": "ADDIX 365",
-          "body": "A compound label used by 365-series models. “365” identifies the product family; it is not a standalone winter-temperature or wet-grip rating."
+          "body": "365シリーズモデルで使用される複合ラベル。「365」は製品ファミリーを識別します。これは独立した冬の気温やウェットグリップの評価ではありません。"
         },
         "addixFourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named four-season compound used by selected road and training tires. Read it as a model family label, not a universal temperature or weather guarantee."
+          "body": "選ばれたロードタイヤとトレーニングタイヤで使用される名前付きのフォーシーズンコンパウンド。普遍的な温度や天候を保証するものではなく、モデルファミリーのラベルとして読んでください。"
         },
         "addixE": {
           "title": "ADDIX E",
-          "body": "An e-bike-oriented ADDIX compound. Official product notes describe it as optimized for durability, low rolling resistance, and grip at higher speed; E-25/E-50 ratings are separate fields."
+          "body": "電動自転車向けのADDIXコンパウンド。公式製品ノートには、耐久性、低い転がり抵抗、高速でのグリップが最適化されていると記載されています。E-25/E-50 評価は別のフィールドです。"
         },
         "addixEco": {
           "title": "ADDIX Eco",
-          "body": "The compound label used by Green Marathon. Official notes associate this product with recycled industrial carbon black and natural rubber; it is not interchangeable with ADDIX Green or Green Compound."
+          "body": "Green Marathon で使用される複合ラベル。 公式メモでは、この製品はリサイクルされた工業用カーボンブラックと天然ゴムと関連付けられています。 ADDIX Green または Green Compound と互換性はありません。"
         },
         "addixGreen": {
           "title": "ADDIX Green",
-          "body": "A named compound value used by models such as Marathon Racer. The catalog does not define it as the same value as ADDIX Eco or Green Compound, so preserve the original label."
+          "body": "Marathon Racer などのモデルで使用される名前付き複合値。 カタログでは ADDIX Eco または Green Compound と同じ値として定義されていないため、元のラベルを保存してください。"
         },
         "addixRace": {
           "title": "ADDIX Race",
-          "body": "A race-oriented compound used by PRO One and other performance models. The exact casing, tread, and tubeless construction still come from the model record."
+          "body": "PRO One やその他のパフォーマンスモデルで使用されているレース向けコンパウンド。正確なケーシング、トレッド、チューブレス構造は依然としてモデルの記録から得られます。"
         },
         "addixSoft": {
           "title": "ADDIX Soft",
-          "body": "A softer ADDIX option. Official family notes describe more damping and grip, with more rolling resistance than speed-focused options; it is not a standalone safety rating."
+          "body": "よりソフトな ADDIX オプション。公式ファミリーノートでは、速度重視のオプションよりもダンピングとグリップが高く、転がり抵抗が大きいと説明されています。これは独立した安全性評価ではありません。"
         },
         "addixSpeed": {
           "title": "ADDIX Speed",
-          "body": "A speed-focused ADDIX option. Official family notes describe low rolling resistance and high durability while retaining grip and damping; exact behavior depends on the model."
+          "body": "速度を重視した ADDIX オプション。公式ファミリーノートには、グリップとダンピングを維持しながら、低い転がり抵抗と高い耐久性が記載されています。正確な動作はモデルによって異なります。"
         },
         "addixSpeedGrip": {
           "title": "ADDIX SpeedGrip",
-          "body": "The original catalog value. Current Schwalbe material may describe the related balanced family as Mid (formerly SpeedGrip); keep this exact database value when identifying a variant."
+          "body": "本来のカタログ値です。現在の Schwalbe 資料では、関連するバランスの取れたファミリーを Mid (以前の SpeedGrip) として説明している場合があります。バリアントを識別するときは、この正確なデータベース値を保持してください。"
         },
         "addixUltraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "A very soft ADDIX option. Official family notes describe maximum damping and grip, including in wet conditions, with the highest rolling resistance; intended use depends on the model."
+          "body": "非常にソフトな ADDIX オプション。公式ファミリーノートには、最高の転がり抵抗による、濡れた状態を含む最大のダンピングとグリップが記載されています。使用目的はモデルによって異なります。"
         },
         "blackNRoll": {
           "title": "Black'n'Roll",
-          "body": "An urban/wheelchair compound label. Official product notes describe a durable, non-marking tread that does not leave black abrasion marks on indoor floors."
+          "body": "都市と車椅子の複合レーベル。公式製品ノートには、屋内の床に黒い摩耗跡を残さない、耐久性のあるノンマーキングトレッドについて記載されています。"
         },
         "endurance": {
-          "title": "Endurance",
-          "body": "An endurance-oriented compound label used by selected touring and everyday models. It suggests a durability priority but is not a mileage promise."
+          "title": "持久力",
+          "body": "厳選されたツーリングモデルや日常モデルに使用される耐久性重視の複合ラベル。これは耐久性を優先することを示唆していますが、走行距離を約束するものではありません。"
         },
         "grc": {
           "title": "GRC",
-          "body": "An unexpanded catalog code found on wheelchair-oriented models such as Marathon Plus Wheelchair and DownTown. The source data gives no universal expansion, so use it as a model-specific compound code."
+          "body": "Marathon Plus WheelchairやDownTownなどの車椅子向けモデルにある非拡張カタログコード。 ソースデータは汎用的な拡張を行っていないため、機種固有の複合コードとして使用してください。"
         },
         "greenCompound": {
           "title": "Green Compound",
-          "body": "An official sustainable compound label. Schwalbe describes polymers made from renewable and recycled raw materials and says it is used on a black tread; do not merge it with ADDIX Green or ADDIX Eco."
+          "body": "サステナブルな化合物の公式ラベル。 Schwalbe は、再生可能でリサイクルされた原材料から作られたポリマーについて説明し、黒色のトレッドに使用されていると述べています。 ADDIX Green または ADDIX Eco と組み合わせないでください。"
         },
         "mid": {
-          "title": "MID",
-          "body": "A raw uppercase catalog label for a mid or balanced compound. It is not automatically the same database value as ADDIX SpeedGrip or ADDIX Mid; follow the exact model page."
+          "title": "ミッド",
+          "body": "中間またはバランスのとれたコンパウンドの未加工の大文字カタログ ラベル。これは、自動的に ADDIX SpeedGrip または ADDIX Mid と同じデータベース値にはなりません。正確なモデルページに従ってください。"
         },
         "sbc": {
           "title": "SBC",
-          "body": "A raw catalog compound used by selected city and comfort models such as Big Ben and Fat Frank. The supplied catalog publishes no universal expansion or performance scale, so treat SBC as an exact model label."
+          "body": "Big Ben や Fat Frank などの選択されたシティ モデルおよびコンフォート モデルで使用される生のカタログ コンパウンド。 付属のカタログには普遍的な拡張性やパフォーマンスのスケールが掲載されていないため、SBC を正確なモデル ラベルとして扱ってください。"
         },
         "silica": {
-          "title": "Silica",
-          "body": "A silica compound label used by products such as Lugano II. Official product copy presents it as an improved compound for road performance; it is not a cross-model grip score."
+          "title": "シリカ",
+          "body": "Lugano IIなどの製品に使用されているシリカ配合ラベルです。 公式製品コピーでは、ロードパフォーマンスを向上させるために改良されたコンパウンドとして紹介されています。 モデル間のグリップスコアではありません。"
         },
         "soft": {
-          "title": "SOFT",
-          "body": "A raw uppercase soft-compound label. It generally points to a softer grip and damping direction, but the catalog provides no common scale; do not silently merge it with ADDIX Soft."
+          "title": "ソフト",
+          "body": "生の大文字のソフトコンパウンドラベル。一般に、よりソフトなグリップと減衰の方向を指しますが、カタログには共通の尺度が示されていません。黙って ADDIX Soft とマージしないでください。"
         },
         "speed": {
-          "title": "SPEED",
-          "body": "A raw uppercase speed-compound label. It generally points to a rolling-resistance and speed direction, but the catalog provides no common scale; do not silently merge it with ADDIX Speed."
+          "title": "速度",
+          "body": "生の大文字の速度複合ラベル。通常、転がり抵抗と速度の方向を指しますが、カタログには共通のスケールが記載されていません。黙って ADDIX Speed とマージしないでください。"
         },
         "ultraSoft": {
-          "title": "ULTRA SOFT",
-          "body": "A raw uppercase very-soft compound label. It generally points to maximum softness and grip, but the catalog provides no common scale; do not silently merge it with ADDIX Ultra Soft."
+          "title": "ウルトラソフト",
+          "body": "生の大文字の非常にソフトな複合ラベル。通常、これは最大の柔らかさとグリップを指しますが、カタログには共通の尺度がありません。黙って ADDIX Ultra Soft とマージしないでください。"
         },
         "wheelStar": {
-          "title": "WheelStar",
-          "body": "A wheelchair-specific compound label used by One Wheelchair and Dunk King. The source catalog publishes no expansion or general bicycle performance ranking."
+          "title": "ホイールスター",
+          "body": "One WheelchairとDunk Kingが使用する車椅子専用の複合ラベル。ソースカタログには、拡張や一般的な自転車の性能ランキングは掲載されていません。"
         },
         "winter": {
-          "title": "Winter",
-          "body": "A seasonal compound label used by selected winter products. It identifies the catalog variant; check the model tread, studs, temperature guidance, and other construction separately."
+          "title": "冬",
+          "body": "厳選された冬物商品に使用される季節複合ラベル。カタログのバリアントを識別します。モデルのトレッド、スタッド、温度ガイド、その他の構造を個別に確認してください。"
         }
       }
     }

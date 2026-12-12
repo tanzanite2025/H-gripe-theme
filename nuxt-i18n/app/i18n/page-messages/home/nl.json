@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "Carbonvelgen en wielsets, gemaakt met vakmanschap",
+    "description": "Eigen carbonlaminering en kwaliteitscontrole, ontworpen voor snelheid, stijfheid en betrouwbaarheid."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "Gemaakt met vakmanschap",
+    "subtitle": "Eigen carbonlaminering en kwaliteitscontrole, ontworpen voor snelheid, stijfheid en betrouwbaarheid.",
+    "stackAriaLabel": "Kaarten met heldenafbeeldingen",
+    "dotAriaLabel": "Ga naar kaart {index}",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "Fabrieksgerichte carbon velgen en wielstellen"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "Workshop voor het leggen van koolstofpremolds"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "Eindinspectie en verpakking"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "Winkel",
+      "about": "Over",
+      "pictureWarehouse": "Galerij",
+      "findWheelset": "Vind mijn wielset",
+      "shopBestSellers": "Koop bestsellers"
     },
-    "welcome": "WELCOME!"
+    "welcome": "WELKOM!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "Winkel met vertrouwen"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "Betalingsbescherming",
+    "subtitle": "Betaal via aanbieders die u herkent. Kies voor directe betaling of zakelijke facturering met factuurondersteuning wanneer dat nodig is.",
+    "paymentMethodsLabel": "Ondersteunde betaalmethoden",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "Betaalgegevens worden veilig behandeld door de betalingsprovider.",
+      "1": "Wij slaan uw volledige kaartnummer, CVV of pincode niet op."
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "Veilige betaling",
+        "description": "Kies bij het afrekenen een vertrouwde kaart- of portefeuilleaanbieder.",
+        "action": "Bekijk betalingsbeveiliging"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "Betaalmethoden en facturering",
+        "description": "Directe betaling, zakelijke facturering en factuurondersteuning zijn beschikbaar voor deze checkout.",
+        "action": "Bekijk betaling en facturatie"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "Ondersteuning bij bestelling en levering",
+        "description": "Bewaar uw bestelnummer of providerreferentie. Ons team kan u helpen bij het controleren van betalings- en leveringsvragen.",
+        "action": "Bekijk verzendinformatie"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "Garantie en after-sales hulp",
+        "description": "Voor transportschade, garantievragen of retouraanvragen kunt u gebruik maken van het speciale ondersteuningstraject.",
+        "action": "Bekijk garantie en ondersteuning"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "Waarom voor ons kiezen",
+    "subtitle": "In de fabriek gebouwde carbon velgen en handgemaakte wielstellen met gedocumenteerde processen, consistente kwaliteit en OEM-ready ondersteuning.",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "OEM-ready productie",
+        "description": "Gebouwd voor merken en bouwers die stabiele output, duidelijke communicatie en herhaalbare resultaten nodig hebben.",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "OEM/ODM-ondersteuning voor velgen en wielstellen",
+          "1": "Spec-gedreven productie- en revisiecontrole",
+          "2": "Consistente afwerkingen over batches heen"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "Gedocumenteerde QC-workflow",
+        "description": "Kwaliteit is een proces. We voeren controlepunten uit die helpen problemen vroegtijdig op te sporen en de consistentie hoog te houden.",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "Inkomende materiaalcontroles en procesinspectie",
+          "1": "Laatste inspectie vóór verpakking en verzending",
+          "2": "Registratie en traceerbaarheid van belangrijke stappen"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "Aangepaste lay-out en afwerkingen",
+        "description": "Kies stijfheidsdoelen, rijgevoel en merkuitstraling, zonder dat dit ten koste gaat van de betrouwbaarheid.",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "Layup-tuning voor gebruik op de weg, grind en MTB",
+          "1": "Afwerkingsopties: sticker, verf en oppervlaktebehandelingen",
+          "2": "Duidelijke specificatiebevestiging vóór productie"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "Geteste normen en doorlooptijden",
+        "description": "We valideren de prestaties en bieden vooraf een doorlooptijd, zodat u builds en lanceringen kunt plannen.",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "Testapparatuur en interne normen",
+          "1": "Duidelijke offertes voor bemonsterings- en productieschema's",
+          "2": "Verpakkings- en verzendmethoden gebouwd voor transportveiligheid"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "Precisiewielbouw",
+        "description": "Carbon wielstellen gebouwd door ervaren bouwers, gericht op balans, duurzaamheid en een strakke eindafwerking.",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "Spaakspanningsbalancering en stappen voor stressverlichting",
+          "1": "Ondersteuning voor populaire hubs en meerdere veterpatronen",
+          "2": "Bouw consistentie ontworpen voor echte rijomstandigheden"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "Tools, standaarden en benchmarking",
+        "description": "We maken gebruik van moderne apparatuur en praktische kennis van hoogwaardige naaf- en wielsetdemontages.",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "Gekalibreerde instrumenten voor uitlijning en spanningsmeting",
+          "1": "Bouwstandaarden op basis van hoogwaardige ervaring met het demonteren van componenten",
+          "2": "Procesdiscipline die de herhaalbaarheid op schaal verbetert"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "Prestaties, intern gebouwd",
+    "subtitle": "Een fabrieksmentaliteit voor carbonvelgen, gericht op kwaliteit, consistentie en prestaties in de echte wereld.",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "Consistente kwaliteitscontrole, betrouwbare resultaten",
+        "description": "Interne kwaliteitscontrole voor herhaalbare builds, nauwe toleranties en betrouwbare levering."
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "Weg-/grind-/MTB-opties",
+        "description": "Kies de juiste specificaties voor jouw rit, gebouwd om te passen bij echte routes en echte omstandigheden."
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM en aangepaste lay-out",
+        "description": "Ondersteuning voor projecten op maat, van het afstemmen van de lay-out tot merkklare productieworkflows."
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "Lichtgewicht zonder compromissen",
+        "description": "Evenwichtig gewicht, stijfheid en duurzaamheid: ontworpen om te presteren zonder compromissen."
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "Fabrieksverhalen",
+    "subtitle": "Een kijkje achter de schermen van ons proces, de materialen, het testen en de builds die onze werkplaats verlaten.",
+    "readMore": "Lees meer",
+    "viewAll": "Bekijk alles",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "Koolstoflay-up in actie",
+        "description": "Hoe we lay-upschema's afstemmen op sterkte, stijfheid en consistentie."
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "Controlelijst voor kwaliteitscontrole",
+        "description": "Een praktische blik op de QC-stappen die we vóór elke verzending uitvoeren."
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "Van vorm tot afwerking",
+        "description": "Een rondleiding door ons proces, van het vormen tot de afwerkingsdetails."
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "Gebouwd voor echt rijden",
+        "description": "Waar we prioriteit aan geven bij het bouwen voor weg-, grind- en MTB-omstandigheden."
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "Innovatie & R&D",
+    "subtitle": "Een blik op wat we nu gaan bouwen: naafconcepten, beschermd ontwerpwerk en onze volgende generatie koolstofwielplatforms.",
+    "readMore": "Lees meer",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "Beschermd ontwerpwerk",
+        "description": "We ontwikkelen originele oplossingen voor meerdere programma's. Details zijn niet openbaar, maar ons werk is IP-bewust en documentatiegestuurd.",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "Originele concepten ontwikkeld met productroadmaps voor de lange termijn",
+          "1": "Ontwerpiteraties bijgehouden met duidelijke revisies en validatienotities",
+          "2": "Selectief delen: openbare teksten blijven accuraat en niet-gevoelig"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "Stille bijna-nul betrokkenheidshub",
+        "description": "Een hubrichting gericht op stille, vrijwel onmiddellijke betrokkenheid, uitgebalanceerd met een laag gewicht en duurzaamheid op de lange termijn.",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "Engagement-concept afgestemd op reactievermogen zonder hard geluid",
+          "1": "Balansdoelen: gewicht, duurzaamheid en onderhoudsgemak",
+          "2": "Benchmarking op basis van demontagewerkzaamheden aan premium naven en wielstellen"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "Volgende generatie carbon wielplatforms",
+        "description": "Onze focus voor de periode van 6 tot 12 maanden: het verder brengen van lichtere velgen en het ontwikkelen van een stabieler geïntegreerd carbon wielsetplatform.",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "Lichtere velgontwikkeling met strikte stabiliteits- en consistentiedoelen",
+          "1": "Geïntegreerde carbon wielstelrichting voor verbeterde structurele stabiliteit",
+          "2": "Prototypes gevalideerd via build-feedback en interne testworkflows"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "Klaar om je volgende set te bouwen?",
+    "subtitle": "Blader nu door onze producten of verken de galerij om meer uitvoeringen en details te zien.",
+    "primary": "Winkel",
+    "secondary": "Galerij",
+    "availableForWork": "Beschikbaar voor werk"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "Normen voor wielsets",
+    "title": "Weet wat er wordt gecontroleerd voordat het wordt verzonden",
+    "ariaLabel": "Normen voor wielsets",
+    "previous": "Toon vorige wielset standaard",
+    "next": "Toon volgende wielset standaard",
+    "progress": "De normen voor wielsets gaan vooruit",
+    "showStep": "Toon wielset standaard {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01 / Uitlijnen",
+        "title": "Precisie wordt gecontroleerd",
+        "description": "De radiale en laterale slingering worden vóór de eindinspectie gecontroleerd op een richtstandaard.",
+        "visualLabel": "Uitloop",
+        "visualValue": "BEL CONTROLEER"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / Spanning",
+        "title": "De spaakspanning is in balans",
+        "description": "De spanning wordt geleidelijk verhoogd en over het hele wiel gecontroleerd voor een gelijkmatig lastpad.",
+        "visualLabel": "Spanning",
+        "visualValue": "ZELFS LADEN"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / Stressvermindering",
+        "title": "Stressverlichting is inbegrepen",
+        "description": "Het wiel wordt vóór de laatste spanning en echte controle spanningsvrij gemaakt, waardoor de constructie tot rust komt.",
+        "visualLabel": "Spanning",
+        "visualValue": "OPGELUCHT"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / Uitlijning",
+        "title": "Schotel en uitlijning zijn geverifieerd",
+        "description": "De naafpositie, het midden van de velg en de schotel worden gecontroleerd aan de hand van het geselecteerde frame en de aandrijflijnopstelling.",
+        "visualLabel": "Uitlijning",
+        "visualValue": "GEVERIFIEERD"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / Opstelling",
+        "title": "De gekozen opstelling wordt gerespecteerd",
+        "description": "Velglint, ventiel, freehub en andere constructiedetails volgen de wielsetconfiguratie die je kiest.",
+        "visualLabel": "Bouwen",
+        "visualValue": "NAAR SPEC"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / Afmelden",
+        "title": "Laatste kwaliteitscontrole",
+        "description": "De voltooide wielset krijgt een laatste beoordeling voordat deze wordt verpakt, waarbij de constructie wordt afgestemd op de bestelling.",
+        "visualLabel": "Kwaliteit",
+        "visualValue": "AANGETEKEND"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "Galerij",
+    "title": "Merk foto",
+    "ariaLabel": "Merk fotocarrousel",
+    "previous": "Toon vorige merkfoto",
+    "next": "Toon volgende merkfoto",
+    "progress": "Merkfoto vooruitgang",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "Bekijk meer",
+    "lightboxClose": "Galerij sluiten",
+    "lightboxPreviousImage": "Vorige afbeelding",
+    "lightboxNextImage": "Volgende afbeelding",
+    "lightboxImageThumbnails": "Miniaturen van galerijafbeeldingen",
+    "lightboxLoadingDetails": "Galerijdetails laden...",
+    "lightboxNoImage": "Geen afbeelding beschikbaar",
+    "lightboxRelatedProducts": "Gerelateerde producten",
+    "lightboxNoRelatedProducts": "Geen gerelateerde producten geconfigureerd."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "Precisiematching nodig?",
+      "description": "Bekijk hieronder hoe u kunt kiezen.",
+      "action": "Bekijk hoe u kunt kiezen"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "Bulkmaatwerk of partnerschap?",
+      "description": "Bekijk onze aangepaste bestelling en volledige productieworkflow.",
+      "action": "Bekijk aangepaste workflow"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "Wilt u eerst door de productgalerij bladeren?",
+      "description": "Bekijk onze productgalerij voordat u beslist.",
+      "action": "Bekijk productgalerij"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "Betaling en veiligheid na verkoop",
+      "description": "Bekijk de betaling en after-sales bescherming in Shop with Confidence.",
+      "action": "Bekijk veiligheidsdetails"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "Wil je een wielset bouwen met je eigen componenten?",
+      "description": "Open de QuickBuy-stappenkiezer om uw eigen componenten en bouwpad te kiezen.",
+      "action": "Open SnelKoop"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "Winkelkeuzes",
+    "heading": "Uitgelichte keuzes uit onze winkel",
+    "shopAll": "Winkel alles",
     "cardAction": "Bekijk meer",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "De standaard winkelkeuzes gebruiken",
+    "localeFallbackDescription": "Een gelokaliseerde winkelselectie is nog niet beschikbaar.",
+    "loadingTitle": "Winkelkeuzes laden",
+    "loadingDescription": "De huidige uitgelichte selectie voorbereiden.",
+    "errorTitle": "Winkelkeuzes zijn niet beschikbaar",
+    "errorDescription": "U kunt nog steeds door alle producten bladeren.",
+    "emptyConfiguredTitle": "Er worden winkelkeuzes voorbereid",
+    "emptyConfiguredDescription": "Blader door alle producten terwijl de aanbevolen selectie wordt bijgewerkt.",
+    "emptyUnconfiguredTitle": "Winkelkeuzes zijn nog niet ingesteld",
+    "emptyUnconfiguredDescription": "U kunt voorlopig door alle producten bladeren."
+  },
+  "purchasePath": {
+    "eyebrow": "Koopgids",
+    "title": "Weet u niet zeker welke wielset bij uw fiets past?",
+    "cards": {
+      "fitGuide": {
+        "title": "Hulp nodig bij het controleren van de compatibiliteit?",
+        "description": "Bekijk de koopgids om vóór uw bestelling een wielset te vinden die bij uw fiets past.",
+        "action": "Open de koopgids"
+      },
+      "contactSupport": {
+        "title": "Neem contact op met support",
+        "description": "Open de QuickBuy-supportopties om ons te e-mailen of verder te praten met ons supportteam over de configuratie van uw wielset.",
+        "action": "E-mail of chat met support"
+      },
+      "quickBuy": {
+        "title": "Kies uw QuickBuy-route",
+        "description": "Weet u al welke specificaties u nodig hebt, of wilt u hulp bij het vinden ervan? Kies wat bij uw situatie past.",
+        "actions": {
+          "directSelect": "Ik weet welke specificaties ik nodig heb",
+          "findBikeSpecs": "Zoek de specificaties van mijn fiets"
+        }
+      }
+    }
   }
 }

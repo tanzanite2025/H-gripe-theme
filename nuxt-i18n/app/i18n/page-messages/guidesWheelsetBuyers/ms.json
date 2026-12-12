@@ -1,0 +1,43 @@
+{
+  "title": "Panduan Pembeli Wheelset",
+  "seo": {
+    "description": "Pilih set roda basikal untuk menunggang jalan, batu kelikir atau MTB. Semak keserasian tayar dan freehub, keselamatan roda, perkhidmatan bangunan tersuai dan pilihan kemasan.",
+    "sections": {
+      "overview": {
+        "description": "Bandingkan set roda jalan, batu kelikir dan MTB mengikut keperluan menunggang. Periksa kesesuaian rim dan tayar, kesesuaian gandar dan freehub serta pilihan binaan tersuai sebelum membeli."
+      },
+      "safety-instructions": {
+        "description": "Semak pemeriksaan keselamatan set roda basikal untuk pemasangan, tekanan tayar, ketegangan jejari dan penyelenggaraan, termasuk masa untuk mendapatkan pemeriksaan profesional."
+      },
+      "sample-assembly": {
+        "description": "Terokai pembinaan roda basikal dan binaan tersuai: liputan perkhidmatan, persediaan mullet, roda gantian, rim bercampur, alat ganti yang dibekalkan dan bayaran pemasangan."
+      },
+      "appearance-logo": {
+        "description": "Bandingkan kemasan roda karbon, pelekat dan logo ukiran laser. Terokai pilihan penyesuaian dan contoh penampilan sebelum memilih set roda anda."
+      }
+    }
+  },
+  "feedbackTitle": "Kongsi maklum balas anda atau tinggalkan mesej tentang Panduan Pembeli Wheelset",
+  "tabs": {
+    "overview": {
+      "description": "Mulakan di sini untuk laluan membeli set roda dan semakan kunci."
+    },
+    "safetyInstructions": {
+      "description": "Pemeriksaan keselamatan teras sebelum menunggang dan menservis."
+    },
+    "sampleAssembly": {
+      "description": "Perkhidmatan pembinaan roda, persediaan mullet, penggantian roda tunggal, rim bercampur dan bayaran."
+    },
+    "appearanceLogo": {
+      "description": "Decal, kemasan dan nota penyesuaian logo."
+    },
+    "chooseFreehub": {
+      "label": "Pilih freehub",
+      "description": "Pilihan Freehub dan keserasian drivetrain."
+    },
+    "spokeLacingTopology": {
+      "label": "Rujukan topologi lacing bertutur",
+      "description": "Periksa pemetaan lubang rim, G3 dan seragam 2:1 topologies, dan rujukan geometri bebibir."
+    }
+  }
+}

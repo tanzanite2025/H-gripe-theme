@@ -1,6 +1,6 @@
 <template>
-  <Card :class="['shrink-0', props.class]">
-    <CardContent class="p-3 sm:p-4">
+  <Card :class="['shrink-0 py-0', props.class]">
+    <CardContent class="px-3 py-2 sm:px-4">
       <div class="flex min-w-0 items-center gap-2" :aria-label="ariaLabel">
         <div
           ref="languageScrollArea"
@@ -21,7 +21,7 @@
                 :ref="(element) => setStorefrontLanguageTabTriggerElement(language.value, element)"
                 :value="language.value"
                 :disabled="disabled || loading"
-                class="h-8 flex-none gap-1.5 px-3.5 text-[14px] font-bold normal-case tracking-normal"
+                class="h-8 flex-none gap-1.5 px-3.5 text-[14px] font-bold normal-case tracking-normal data-active:border-neutral-500 data-active:bg-black data-active:text-white"
               >
                 <span class="font-mono text-[14px] opacity-60">{{ formatStorefrontLanguageTabNumber(index) }}</span>
                 <span>{{ language.label }}</span>

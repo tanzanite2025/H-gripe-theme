@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "Freehub Gövdenizi Seçin",
+    "body": "Freehub'ınızı aktarma organları kasetlerinizle (Shimano, SRAM, Campagnolo) eşleştirmek için kapsamlı bir kılavuz. Freehub, bir çekirdek tekerlek uyumluluk seçeneğidir ve sipariş vermeden veya oluşturmadan önce onaylanmalıdır; yedek gövde ancak göbek arayüzü ve kaset standardı öğrenildikten sonra yardımcı olur."
+  },
+  "guideIntro": {
+    "title": "Doğru serbest hub nasıl seçilir",
+    "body": "Bir tekerlek seti serbest hub'ını seçmeden önce bu adımları izleyin. Kaset standardı ve en küçük dişli, arka vites değiştirici markasından daha önemlidir.",
+    "step1": {
+      "title": "Aktarma organları markasını tanımlayın",
+      "body": "Kaset veya grup seti üzerinde basılı olan Shimano, SRAM, Campagnolo, L-TWOO, SENSAH, microSHIFT, SUNSHINE, ZTTO veya Wheeltop gibi markayı seçin."
+    },
+    "step2": {
+      "title": "Kaset spesifikasyonunu seçin",
+      "body": "Hızı ve diş aralığını, özellikle de en küçük dişliyi eşleştirin: 10T, 11T veya 9T. En küçük dişli, hangi serbest merkez standartlarının fiziksel olarak uyabileceğini belirler."
+    },
+    "step3": {
+      "title": "Sonucu okuyun",
+      "body": "Bir tekerlek takımı konfigürasyonu seçmeden önce önerilen serbest hazne, ara parça veya adaptör gereksinimini ve mekanik notu kontrol edin."
+    },
+    "identifyTitle": "Kaset bilgileri nerede bulunur?",
+    "identifyBody": "Kasetin veya kilitleme halkasının arkasına damgalanmış veya kaset ambalajının üzerine basılmış marka, model, hız ve diş aralığını arayın. Gravür küçük olabilir ve okunması zor olabilir.",
+    "photoTitle": "İşaretin okunması zorsa",
+    "photoBody": "Kilit halkası ve en büyük dişli de dahil olmak üzere kasetin yan ve arkadan net bir fotoğrafını çekin. Destek, ücretsiz bir merkez seçmeden önce özelliklerin belirlenmesine yardımcı olabilir.",
+    "chatButton": "Kasetimle ilgili destek isteyin"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "Shimano Ekosistemi",
+      "cards": {
+        "microSpline": {
+          "caption": "MTB 12 vitesli için",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "Yol 11/12-Speed ​​için",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "MTB 8-11 Hız için",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "Uyumluluk Kopya Kağıdı",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): Shimano 12 vitesli MTB kasetleri için gereklidir (10T başlangıç). Geriye uyumlu değil.",
+        "hyperglide": "HG (HyperGlide): Onlarca yıldır altın standart. 8-11sp MTB ve 8-12sp Yol kasetlerine uyar. Not: Yol 11sp HG serbest göbekleri daha uzundur; MTB kasetleri için 1.85 mm ara parçası gerekir."
+      }
+    },
+    "sram": {
+      "title": "SRAM Ekosistemi",
+      "cards": {
+        "xd": {
+          "caption": "MTB 11/12-Speed ​​için",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "Yol İçin 12 Vitesli",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "Uyumluluk Kopya Kağıdı",
+      "cheatsheet": {
+        "xd": "XD: 10T küçük dişliye sahip MTB kasetleri için kompakt tasarım.",
+        "xdr": "XDR: XD'nin yol versiyonu, 1.85 mm daha uzun. 1.85 mm ara parçasıyla XD kasetlerini çalıştırabilir. 12 vitesli AXS yol grupları için tasarlanmıştır."
+      }
+    },
+    "campagnolo": {
+      "title": "Campagnolo Ekosistemi",
+      "cards": {
+        "n3w": {
+          "caption": "13 Vitesli / Gravel için",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Klasik Yol",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "Uyumluluk Kopya Kağıdı",
+      "cheatsheet": {
+        "n3w": "N3W: Geleceğin standardı. Ekar 13sp'nin yerlisi. Bir adaptörle eski 10-12sp kasetlere uyar.",
+        "classic": "Classic: Super Record, Record ve Chorus (11/12 vites) için geleneksel spline standardı."
+      }
+    }
+  },
+  "seo": {
+    "title": "Bisiklet Freehub Gövde Uyumluluk Kılavuzu: HG-11, Micro Spline, XD, XDR ve N3W",
+    "description": "Bir tekerlek seti serbest göbek gövdesi seçmeden önce Shimano, SRAM, Campagnolo ve üçüncü taraf kaset uyumluluğunu, 1.85 mm ara parça gereksinimlerini ve mekanik montaj kurallarını kontrol edin.",
+    "howToName": "Bisiklet kasetinin ve serbest göbek gövdesinin oturduğu nasıl doğrulanır?",
+    "howToStep1Name": "Kaseti tanımlayın",
+    "howToStep1Text": "Kaset etiketinden veya üretici spesifikasyonundan kaset markasını, hızını, en küçük dişliyi ve en büyük dişliyi doğrulayın.",
+    "howToStep2Name": "Freehub standardını eşleştirin",
+    "howToStep2Text": "HG-11, HG, Micro Spline, XD, XDR, N3W veya Campagnolo Classic'i kasetle eşleştirmek için uyumluluk matrisini kullanın.",
+    "howToStep3Name": "Gerekli ara parçayı veya adaptörü takın",
+    "howToStep3Text": "Belirtilen ara parçayı serbest hazne iç tabanına takın veya kural gerektirdiğinde AC21-N3W adaptör manşonunu ve uzatılmış kilitleme halkasını kullanın.",
+    "datasetDescription": "{count} bisiklet kaseti, serbest göbek gövdesi ve ara parça uyumluluk kurallarından oluşan sürümlendirilmiş bir veri kümesi."
+  },
+  "reference": {
+    "standardsTitle": "Teknik Referans: Freehub Standartları ve Grup Setleri",
+    "standardsHeaders": {
+      "type": "Tip",
+      "groupsets": "Örnek Grup Kümeleri",
+      "features": "Özellikler"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "MTB 12 vitese özel; 10T dişliyi destekler."
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "Giriş seviyesi Yol/MTB (11-32T)."
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "En yaygın standart. Güçlü çapraz uyumluluk."
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s, 10T dişliyi destekler, hafiftir."
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "Road 12s'ye özel, XD'den 1.85 mm daha uzun."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "Yerli 13'ler. Adaptörle birlikte 10-12'lere uygundur."
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "Yalnızca geleneksel 11'ler Yolu. 12/13 desteği yok."
+      }
+    ],
+    "matrixTitle": "Teknik Referans: Uyumluluk ve Ara Parça Matrisi",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "Freehub Gövdesi",
+      "cassette": "Kaset",
+      "spacer": "Ara Parça Gerekli mi?",
+      "mechanicalFact": "Mekanik donanım notu",
+      "source": "Kaynak"
+    },
+    "sourceLabel": "Üretici referansı",
+    "knowledgeAsOf": "Uyumluluk kuralları {date} tarihine kadar doğrulandı. Bu, canlı bir üretici araması değil, sürümlendirilmiş bir bilgi tabanıdır.",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "HAYIR",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1 mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85 mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "HAYIR",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "HAYIR",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "HAYIR",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "HAYIR",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "HAYIR",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85 mm",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "HAYIR",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "AC21-N3W Adaptör",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75 mm Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

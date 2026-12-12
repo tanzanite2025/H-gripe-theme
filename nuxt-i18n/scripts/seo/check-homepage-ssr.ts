@@ -83,7 +83,6 @@ const requiredIds = [
   'home-main-product-categories',
   'home-store-picks-guide',
   'home-buying-path',
-  'featured-products',
   'home-shop-with-confidence',
   'home-why-choose-us',
 ]
@@ -167,7 +166,7 @@ const deferredAssetNames = [
   'HomeMainProductCategories',
   'HomeStorePicksGuide',
   'HomePurchasePath',
-  'HomeFeaturedProducts',
+  'HomeWheelsetStandardsAndBrandPhotos',
   'HomeShopWithConfidence',
   'HomeFeaturesTabs',
   'HomeFaqPreview',

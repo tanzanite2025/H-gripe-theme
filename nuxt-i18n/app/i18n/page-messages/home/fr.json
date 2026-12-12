@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "Jantes et roues en carbone, fabriquées avec savoir-faire",
+    "description": "Stratification du carbone et contrôle qualité réalisés en interne, conçus pour la vitesse, la rigidité et la fiabilité."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "Fabriqué avec savoir-faire",
+    "subtitle": "Stratification du carbone et contrôle qualité réalisés en interne, conçus pour la vitesse, la rigidité et la fiabilité.",
+    "stackAriaLabel": "Cartes d'images de héros",
+    "dotAriaLabel": "Aller à la carte {index}",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "Jantes et essieux en carbone directement en usine"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "Atelier de pré-moulage carbone"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "Inspection finale et emballage"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "Boutique",
+      "about": "À propos",
+      "pictureWarehouse": "Galerie",
+      "findWheelset": "Trouver ma paire de roues",
+      "shopBestSellers": "Achetez les meilleures ventes"
     },
-    "welcome": "WELCOME!"
+    "welcome": "ACCUEILLIR!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "Achetez en toute confiance"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "Protection des paiements",
+    "subtitle": "Payez via des fournisseurs que vous reconnaissez. Choisissez le paiement direct ou la facturation professionnelle avec prise en charge de la facturation si nécessaire.",
+    "paymentMethodsLabel": "Méthodes de paiement prises en charge",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "Les détails du paiement sont traités de manière sécurisée par le prestataire de paiement.",
+      "1": "Nous ne stockons pas votre numéro de carte complet, votre CVV ou votre code PIN."
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "Paiement sécurisé",
+        "description": "Choisissez un fournisseur de carte ou de portefeuille de confiance lors du paiement.",
+        "action": "Voir la sécurité des paiements"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "Modes de paiement et facturation",
+        "description": "Le paiement direct, la facturation professionnelle et la prise en charge des factures sont disponibles pour ce paiement.",
+        "action": "Consulter le paiement et la facturation"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "Assistance à la commande et à la livraison",
+        "description": "Conservez votre numéro de commande ou la référence de votre fournisseur. Notre équipe peut vous aider à vérifier les questions de paiement et de livraison avec vous.",
+        "action": "Afficher les informations d'expédition"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "Garantie et aide après-vente",
+        "description": "Pour les dommages dus au transport, les questions de garantie ou les demandes de retour, utilisez l'itinéraire d'assistance dédié.",
+        "action": "Voir la garantie et l'assistance"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "Pourquoi nous choisir",
+    "subtitle": "Jantes en carbone fabriquées en usine et essieux fabriqués à la main avec des processus documentés, une qualité constante et une assistance prête pour les OEM.",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "Fabrication prête pour les OEM",
+        "description": "Conçu pour les marques et les constructeurs qui ont besoin d'un résultat stable, d'une communication claire et de résultats reproductibles.",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "Prise en charge OEM/ODM pour les jantes et les essieux",
+          "1": "Contrôle de la production et des révisions basé sur les spécifications",
+          "2": "Finitions cohérentes d’un lot à l’autre"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "Flux de travail CQ documenté",
+        "description": "La qualité est un processus. Nous exécutons des points de contrôle qui permettent de détecter les problèmes rapidement et de maintenir une cohérence élevée.",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "Contrôles des matières entrantes et inspection en cours de fabrication",
+          "1": "Inspection finale avant emballage et expédition",
+          "2": "Enregistrements et traçabilité des étapes clés"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "Implantation et finitions personnalisées",
+        "description": "Choisissez des objectifs de rigidité, des sensations de conduite et l'apparence de la marque, sans compromettre la fiabilité.",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "Optimisation du layup pour les cas d'utilisation sur route, gravier et VTT",
+          "1": "Options de finition : décalcomanie, peinture et traitements de surface",
+          "2": "Confirmation claire des spécifications avant la production"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "Normes testées et délais de livraison",
+        "description": "Nous validons les performances et fournissons des plages de délais à l'avance afin que vous puissiez planifier les builds et les lancements.",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "Équipements de test et normes internes",
+          "1": "Devis clair pour les calendriers d’échantillonnage et de production",
+          "2": "Pratiques d'emballage et d'expédition conçues pour la sécurité du transit"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "Construction de roues de précision",
+        "description": "Paires de roues en carbone construites par des constructeurs expérimentés, axées sur l'équilibre, la durabilité et une finition finale soignée.",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "Étapes d'équilibrage de la tension des rayons et de soulagement du stress",
+          "1": "Prise en charge des moyeux populaires et de plusieurs modèles de laçage",
+          "2": "Créez une cohérence conçue pour les conditions de conduite réelles"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "Outils, normes et analyses comparatives",
+        "description": "Nous utilisons des équipements modernes et un savoir-faire pratique issu du démontage de moyeux et d'essieux de haut niveau.",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "Outils de dressage et de mesure de tension calibrés",
+          "1": "Élaborez des normes éclairées par une expérience de démontage de composants haut de gamme",
+          "2": "Une discipline de processus qui améliore la répétabilité à grande échelle"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "Performance, construite en interne",
+    "subtitle": "Un état d'esprit d'usine de jantes en carbone, axé sur la qualité, la cohérence et les performances réelles.",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "CQ cohérent, résultats fiables",
+        "description": "Contrôle qualité en interne pour des fabrications reproductibles, des tolérances serrées et une livraison fiable."
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "Options route / gravier / VTT",
+        "description": "Choisissez les bonnes spécifications pour votre conduite, conçues pour correspondre aux itinéraires et aux conditions réelles."
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM et mise en page personnalisée",
+        "description": "Prise en charge de projets personnalisés, du réglage de la superposition aux flux de fabrication prêts à l'emploi pour la marque."
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "Léger sans compromis",
+        "description": "Poids, rigidité et durabilité équilibrés, conçus pour fonctionner sans compromis."
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "Histoires d'usine",
+    "subtitle": "Un aperçu des coulisses de notre processus, de nos matériaux, de nos tests et des constructions qui quittent notre atelier.",
+    "readMore": "En savoir plus",
+    "viewAll": "Voir tout",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "Le dépôt de carbone en action",
+        "description": "Comment nous ajustons les programmes de drapage en fonction de la résistance, de la rigidité et de la cohérence."
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "Liste de contrôle du contrôle qualité",
+        "description": "Un aperçu pratique des étapes de contrôle qualité que nous effectuons avant chaque expédition."
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "Du moule à la finition",
+        "description": "Une visite guidée de notre processus, du moulage aux détails de finition."
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "Conçu pour une vraie conduite",
+        "description": "Ce que nous priorisons lors de la construction pour les conditions de route, de gravier et de VTT."
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "Innovation et R&D",
+    "subtitle": "Un aperçu de ce que nous construisons ensuite : des concepts de moyeux, des travaux de conception protégés et nos plates-formes de roues en carbone de nouvelle génération.",
+    "readMore": "En savoir plus",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "Travail de conception protégé",
+        "description": "Nous développons des solutions originales à travers plusieurs programmes. Les détails ne sont pas publics, mais notre travail est respectueux de la propriété intellectuelle et axé sur la documentation.",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "Des concepts originaux développés avec des feuilles de route produits à long terme",
+          "1": "Itérations de conception suivies avec des révisions claires et des notes de validation",
+          "2": "Partage sélectif : la copie publique reste précise et non sensible"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "Hub d’engagement silencieux proche de zéro",
+        "description": "Une direction de moyeu axée sur un engagement silencieux et quasi instantané, équilibrée par un faible poids et une durabilité à long terme.",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "Concept d'engagement optimisé pour une réactivité sans son dur",
+          "1": "Objectifs d’équilibre : poids, durabilité et facilité d’entretien",
+          "2": "Analyse comparative éclairée par les travaux de démontage des moyeux et essieux haut de gamme"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "Plateformes de roues en carbone de nouvelle génération",
+        "description": "Notre objectif sur 6 à 12 mois : pousser plus loin les jantes plus légères et développer une plate-forme de roues en carbone intégrée plus stable.",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "Développement de jantes plus légères avec des objectifs stricts de stabilité et de cohérence",
+          "1": "Direction des roues en carbone intégrée pour une stabilité structurelle améliorée",
+          "2": "Prototypes validés grâce aux commentaires de construction et aux flux de travail de test internes"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "Prêt à construire votre prochain ensemble ?",
+    "subtitle": "Parcourez nos produits maintenant ou explorez la galerie pour voir plus de versions et de détails.",
+    "primary": "Boutique",
+    "secondary": "Galerie",
+    "availableForWork": "Disponible pour travailler"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "Normes sur les essieux montés",
+    "title": "Sachez ce qui est vérifié avant l'expédition",
+    "ariaLabel": "Normes sur les essieux montés",
+    "previous": "Afficher la norme de paire de roues précédente",
+    "next": "Afficher la prochaine norme de paire de roues",
+    "progress": "Progrès des normes sur les essieux montés",
+    "showStep": "Afficher la norme de paire de roues {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01 / Vérification",
+        "title": "La précision est vérifiée",
+        "description": "Les faux-ronds radiaux et latéraux sont vérifiés sur un banc de dressage avant l'inspection finale.",
+        "visualLabel": "S'épuiser",
+        "visualValue": "VÉRIFICATION DU CADRAN"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / Tensions",
+        "title": "La tension des rayons est équilibrée",
+        "description": "La tension est augmentée progressivement et vérifiée sur toute la roue pour assurer une trajectoire de charge uniforme.",
+        "visualLabel": "Tension des rayons",
+        "visualValue": "CHARGE ÉGALE"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / Soulagement du stress",
+        "title": "Le soulagement du stress est inclus",
+        "description": "La roue est soulagée avant la dernière tension et le véritable contrôle, aidant ainsi la construction à se stabiliser.",
+        "visualLabel": "Stresser",
+        "visualValue": "SOULAGÉ"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / Alignement",
+        "title": "La parabole et l'alignement sont vérifiés",
+        "description": "La position du moyeu, le centre de la jante et la parabole sont vérifiés par rapport à la configuration du cadre et de la transmission sélectionnés.",
+        "visualLabel": "Alignement",
+        "visualValue": "VÉRIFIÉ"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / Mise en place",
+        "title": "La configuration sélectionnée est respectée",
+        "description": "Le fond de jante, la valve, la roue libre et d'autres détails de construction suivent la configuration de la paire de roues que vous choisissez.",
+        "visualLabel": "Construire",
+        "visualValue": "À SPEC"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / Signature",
+        "title": "Contrôle de qualité final",
+        "description": "La paire de roues finie fait l'objet d'un examen final avant l'emballage, la construction correspondant à la commande.",
+        "visualLabel": "Qualité",
+        "visualValue": "SIGNÉ"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "Galerie",
+    "title": "Photo de marque",
+    "ariaLabel": "Carrousel de photos de marque",
+    "previous": "Afficher la photo de marque précédente",
+    "next": "Afficher la prochaine photo de la marque",
+    "progress": "Progrès de la photo de marque",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "Voir plus",
+    "lightboxClose": "Fermer la galerie",
+    "lightboxPreviousImage": "Image précédente",
+    "lightboxNextImage": "Image suivante",
+    "lightboxImageThumbnails": "Miniatures des images de la galerie",
+    "lightboxLoadingDetails": "Chargement des détails de la galerie...",
+    "lightboxNoImage": "Aucune image disponible",
+    "lightboxRelatedProducts": "Produits associés",
+    "lightboxNoRelatedProducts": "Aucun produit associé configuré."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "Besoin d'une correspondance précise ?",
+      "description": "Voyez ci-dessous comment choisir.",
+      "action": "Voir comment choisir"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "Personnalisation en masse ou partenariat ?",
+      "description": "Consultez notre commande personnalisée et notre flux de production complet.",
+      "action": "Afficher le flux de travail personnalisé"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "Vous souhaitez d’abord parcourir la galerie de produits ?",
+      "description": "Consultez notre galerie de produits avant de vous décider.",
+      "action": "Voir la galerie de produits"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "Sécurité du paiement et du service après-vente",
+      "description": "Vérifiez le paiement et la protection après-vente dans Achetez en toute confiance.",
+      "action": "Afficher les détails de sécurité"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "Vous souhaitez construire une paire de roues avec vos propres composants ?",
+      "description": "Ouvrez le sélecteur d'étape QuickBuy pour choisir vos propres composants et chemin de construction.",
+      "action": "Ouvrir QuickBuy"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "Choix du magasin",
+    "heading": "Sélections en vedette de notre boutique",
+    "shopAll": "Tout magasiner",
     "cardAction": "Voir plus",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "Utilisation des choix de magasin par défaut",
+    "localeFallbackDescription": "Une sélection localisée en magasin n’est pas encore disponible.",
+    "loadingTitle": "Chargement des sélections du magasin",
+    "loadingDescription": "Préparation de la sélection actuelle.",
+    "errorTitle": "Les choix en magasin ne sont pas disponibles",
+    "errorDescription": "Vous pouvez toujours parcourir tous les produits.",
+    "emptyConfiguredTitle": "Les choix des magasins sont en préparation",
+    "emptyConfiguredDescription": "Parcourez tous les produits pendant que la sélection en vedette est mise à jour.",
+    "emptyUnconfiguredTitle": "Les choix des magasins ne sont pas encore définis",
+    "emptyUnconfiguredDescription": "Vous pouvez parcourir tous les produits pour le moment."
+  },
+  "purchasePath": {
+    "eyebrow": "Guide d’achat",
+    "title": "Vous ne savez pas quelle paire de roues vous convient ?",
+    "cards": {
+      "fitGuide": {
+        "title": "Besoin d’aide pour vérifier la compatibilité ?",
+        "description": "Consultez le guide d’achat pour trouver une paire adaptée à votre vélo avant de commander.",
+        "action": "Ouvrir le guide"
+      },
+      "contactSupport": {
+        "title": "Contacter l’assistance",
+        "description": "Ouvrez les options d’assistance QuickBuy pour nous écrire par e-mail ou poursuivre la discussion avec notre équipe au sujet de la configuration de votre paire de roues.",
+        "action": "Écrire ou discuter avec l’assistance"
+      },
+      "quickBuy": {
+        "title": "Choisissez votre parcours QuickBuy",
+        "description": "Vous connaissez déjà vos spécifications ou avez besoin d’aide pour les trouver ? Choisissez l’option qui vous convient.",
+        "actions": {
+          "directSelect": "Je connais mes spécifications",
+          "findBikeSpecs": "Trouver les spécifications de mon vélo"
+        }
+      }
+    }
   }
 }

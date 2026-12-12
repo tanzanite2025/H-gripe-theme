@@ -1,0 +1,8 @@
+{
+  "title": "Testin tiedot",
+  "open": "Katso erikseen",
+  "openTest": "Katso erikseen: {test} tiedot",
+  "loading": "Ladataan testin tietoja…",
+  "loadError": "Testin tietoja ei voi ladata. Yritä uudelleen.",
+  "retry": "Yritä uudelleen"
+}

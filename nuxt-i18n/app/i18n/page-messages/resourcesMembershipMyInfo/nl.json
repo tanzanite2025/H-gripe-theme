@@ -1,0 +1,26 @@
+{
+  "title": "Mijn lidmaatschapsinformatie",
+  "intro": "Bekijk uw profiel, lidmaatschapsniveau, puntensaldo, kortingsbonnen en garantietools.",
+  "seoTitle": "Mijn lidmaatschapsinformatie - Punten en voordelen",
+  "seoDescription": "Bekijk uw ledenprofiel, loyaliteitsniveau, puntensaldo, kortingsbonnen en garantietools.",
+  "feedbackTitle": "Deel uw feedback over uw lidmaatschapsinformatie",
+  "feedbackSubtitle": "Vertel ons of accountgegevens, voordelen, kortingsbonnen of garantietools duidelijk zijn.",
+  "benefits": {
+    "title": "Mijn voordelen",
+    "level": "Niveau",
+    "levelDesc": "Je lidmaatschapsniveau weerspiegelt de verzamelde activiteit en ontgrendelt de voordeelregels die aan dat niveau zijn gekoppeld.",
+    "discountRate": "Kortingspercentage",
+    "discountRateDesc": "De prijskorting op ledenniveau geconfigureerd in de backend.",
+    "coupons": "Coupons"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Gewoon",
+      "bronze": "Brons",
+      "silver": "Zilver",
+      "gold": "Goud",
+      "platinum": "Platinum",
+      "diamond": "Diamant"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Area layanan: Khusus Tiongkok daratan (tidak termasuk Hong Kong, Makau, dan Taiwan)",
+    "body": "Pembuatan roda profesional saat ini hanya tersedia untuk alamat di Tiongkok daratan. Komponen harus dikirim dari alamat Tiongkok daratan ke alamat bengkel yang telah dikonfirmasi, dan roda yang sudah jadi hanya dapat dikembalikan ke alamat Tiongkok daratan. Pengiriman luar negeri, Hong Kong, Makau, Taiwan, dan lintas batas lainnya tidak didukung. Konfirmasikan alamat, suku cadang yang diterima, dan biaya pengiriman dalam obrolan sebelum mengirim apa pun."
+  },
+  "professional": {
+    "title": "Layanan Pembuatan Roda Profesional",
+    "body": "Kami menyediakan pembuatan roda profesional bagi pelanggan yang membutuhkan hub, pelek, dan jari-jari kompatibel yang dibuat di bengkel. Teknisi kami memeriksa suku cadang yang masuk, kemudian menyelesaikan pembuatan, pemeriksaan, dan pemeriksaan dasar.",
+    "feeTitle": "Biaya perakitan",
+    "feeBody": "USD 30 per set untuk pembuatan roda standar; pengiriman kembali, suku cadang pengganti, pekerjaan khusus, dan pengerjaan ulang non-standar tidak termasuk. Kutipan yang dikonfirmasi adalah final.",
+    "bestForTitle": "Terbaik untuk",
+    "bestForBody": "Pelanggan yang dapat memberikan spesifikasi lengkap dan daftar pengepakan saat mengirim hub, pelek, jari-jari, dan suku cadang terkait yang kompatibel untuk pembuatan profesional.",
+    "button": "Dapatkan Penawaran Pembuatan Roda melalui Obrolan"
+  },
+  "process": {
+    "title": "Proses Layanan",
+    "shipping": {
+      "title": "Pengiriman",
+      "body": "Konfirmasikan area layanan, alamat, kompatibilitas, dan biaya pengiriman, lalu kirim suku cadang ke alamat yang dikonfirmasi dengan daftar pengepakan."
+    },
+    "confirmation": {
+      "title": "Konfirmasi",
+      "body": "Kami memeriksa model, jumlah, kondisi, dan kerusakan. Jika ada yang hilang atau tidak kompatibel, kami menghubungi Anda sebelum memulai pembuatan."
+    },
+    "assembly": {
+      "title": "Perakitan & pengujian",
+      "body": "Kami merakit dan menyetel kelurusan roda sesuai panjang jari-jari dan pola anyaman yang telah dikonfirmasi, lalu memeriksa ketegangan jari-jari dan keselamatan dasar. Permintaan khusus harus dikonfirmasi terlebih dahulu."
+    },
+    "delivery": {
+      "title": "Pengiriman",
+      "body": "Roda yang sudah jadi dikembalikan hanya ke alamat daratan Tiongkok yang telah dikonfirmasi, atau disiapkan untuk pengambilan yang disepakati. Pengiriman kembali dan asuransi mengikuti penawaran yang dikonfirmasi."
+    }
+  },
+  "scope": {
+    "title": "Cakupan & Catatan",
+    "acceptedTitle": "Item yang diterima",
+    "acceptedBody": "Pelek, hub, jari-jari, nipel, dan komponen kecil terkait yang kompatibel. Konfirmasikan jumlah lubang, standar gandar, dudukan rem, standar freehub, dan sistem pelek sebelum mengatur pengiriman.",
+    "spareSpokesTitle": "Jari-jari cadangan",
+    "spareSpokesBody": "Jika jari-jari yang cocok sulit diperoleh selama perjalanan atau balapan, tambahkan jari-jari cadangan ke dalam kutipan. Konfirmasikan kuantitas berdasarkan roda depan/belakang, sisi penggerak/non-penggerak, dan panjangnya; model, stok, dan harga pastinya mengikuti penawaran saat ini.",
+    "importantTitle": "Penting",
+    "items": [
+      "Komponen harus baru atau dalam kondisi baik. Suku cadang yang retak, berubah bentuk, rusak akibat benturan, atau keausan parah dapat ditolak.",
+      "Sebelum pengiriman, berikan model, jumlah lubang, dimensi, antarmuka freehub/rem, dan daftar pengepakan terperinci.",
+      "Penyelesaian umum adalah 3-7 hari kerja setelah setiap komponen tiba dan kompatibilitas dikonfirmasi; bagian yang hilang, pengerjaan ulang, atau permintaan khusus dapat memperpanjangnya.",
+      "Pelanggan menanggung biaya pengiriman pulang pergi, pengepakan, asuransi, dan segala biaya yang berlaku; layanan ini terbatas pada daratan Tiongkok."
+    ]
+  },
+  "ownBuild": {
+    "title": "Membuat Roda Anda Sendiri?",
+    "body": "Jika Anda lebih suka merakit sendiri menggunakan komponen ini, kami mendukung Anda. Akses panduan teknis dan opsi penyesuaian kami di bawah.",
+    "holeButton": "Opsi Pola Lubang Pelek Terbuka"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Wheelset Mullet (ukuran roda campuran)",
+      "body": "Pengaturan praktis untuk rakitan MTB modern: depan 29 inci + belakang 27.5 inci atau depan 27.5 inci + belakang 26 inci. Gunakan ini saat kemampuan melintasi rintangan, cengkeraman, dan kelincahan bagian belakang lebih penting daripada diameter roda yang sama.",
+      "frontTitle": "Roda depan",
+      "frontBody": "Mengutamakan kemampuan rollover, grip kemudi, dan kestabilan kecepatan tinggi.",
+      "rearTitle": "Roda belakang",
+      "rearBody": "Meningkatkan akselerasi, pengendalian sepeda, dan jarak bebas rangka belakang.",
+      "button": "QUICKBUY untuk wheelset Mullet"
+    },
+    "singleWheel": {
+      "title": "Kustomisasi Roda Tunggal",
+      "body": "Gunakan jalur ini ketika Anda hanya memerlukan penggantian bagian depan atau belakang, ingin menggunakan kembali hub yang kompatibel, atau memerlukan satu roda yang disesuaikan dengan rakitan yang sudah ada.",
+      "beforeTitle": "Sebelum memesan",
+      "beforeBody": "Pastikan standar poros, dudukan rem, jumlah jari-jari, bodi freehub, kedalaman pelek, dan jarak bebas ban sehingga roda pengganti berfungsi dengan sepeda saat ini.",
+      "button": "Obrolan tentang satu roda"
+    },
+    "mixedRim": {
+      "title": "Profil Pelek Campuran",
+      "body": "Contoh skenario berkendara di mana profil pelek campuran, dengan spesifikasi depan dan belakang yang berbeda, memberikan keuntungan taktis. Pendekatan ini menyeimbangkan aerodinamis, handling, dan daya tahan.",
+      "builderButton": "Buka Cepat Pembuat Komponen Roda Khusus",
+      "expertButton": "Konsultasikan dengan Pakar Komponen Roda",
+      "differentModels": {
+        "title": "Model yang berbeda",
+        "body": "Menggunakan model pelek yang benar-benar berbeda, seperti bagian depan yang ringan dan bagian belakang tugas berat, adalah hal yang umum dalam pembuatan khusus untuk menyeimbangkan kebutuhan kinerja tertentu."
+      },
+      "differentHeights": {
+        "title": "Ketinggian berbeda",
+        "body": "Misalnya, bagian depan 50mm untuk handling ditambah bagian belakang 60mm untuk aerodinamis dan kekakuan. Ini adalah pengaturan campuran yang umum untuk stabilitas dan kecepatan crosswind."
+      },
+      "cheatsheet": "Configuration Cheatsheet",
+      "climbing": {
+        "title": "Climbing",
+        "sizes": "Depan: 30-40mm. Belakang: 40-50mm.",
+        "body": "Depan untuk penanganan dan bobot, belakang untuk kekakuan."
+      },
+      "aero": {
+        "title": "Aerodinamika",
+        "sizes": "Depan: 50-60mm. Belakang: 60-80mm.",
+        "body": "Depan menyeimbangkan angin silang, belakang memaksimalkan kecepatan."
+      },
+      "training": {
+        "title": "Pelatihan / Daya Tahan",
+        "sizes": "Depan: paduan tengah/karbon. Belakang: profil tinggi/lebar.",
+        "body": "Bagian belakang menanggung beban, bagian depan menjaga kenyamanan."
+      },
+      "versatile": {
+        "title": "Campur / Serbaguna",
+        "sizes": "Depan : 40-50mm. Belakang: 55-65mm.",
+        "body": "Pilihan seimbang untuk balapan dan latihan."
+      }
+    }
+  }
+}

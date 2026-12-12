@@ -27,16 +27,24 @@
     "optionsLabel": "Vælg et sprog"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "Navigation til indholdssøgning",
+    "optionsLabel": "Vælg en destination",
+    "trigger": "Åbn søgevalg",
+    "triggerBody": "Vælg produkter, ofte stillede spørgsmål, sider eller blog.",
+    "afterSalesTitle": "Eftersalgsservice",
+    "afterSalesDescription": "Læs om returnering, garanti og service efter købet.",
+    "afterSalesAction": "Se oplysninger",
+    "contactSupportPrompt": "Spørgsmål om køb? Kontakt os.",
+    "contactSupportAction": "Kontakt support",
     "options": {
-      "pages": "Pages",
+      "products": "Produkter",
+      "faq": "Ofte stillede spørgsmål",
+      "pages": "Sider",
+      "blog": "Blog",
       "productsDescription": "Find produkter efter navn eller søgeord.",
-      "faqDescription": "Søg i spørgsmål og svar i vores FAQ.",
+      "faqDescription": "Find svar på ofte stillede spørgsmål.",
       "pagesDescription": "Find sider efter titel, søgeord eller URL.",
-      "blogDescription": "Gennemse artikler og emner på bloggen."
+      "blogDescription": "Gennemse blogindlæg og emner."
     }
   }
 }

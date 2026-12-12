@@ -69,12 +69,14 @@ const props = withDefaults(defineProps<{
   disabled?: boolean
   ariaLabel?: string
   keepMenuWithinViewport?: boolean
+  mobileMenuFullWidth?: boolean
   density?: 'default' | 'compact'
 }>(), {
   placeholder: 'Select',
   disabled: false,
   ariaLabel: undefined,
   keepMenuWithinViewport: false,
+  mobileMenuFullWidth: false,
   density: 'default',
 })
 
@@ -102,11 +104,16 @@ const updateMenuPosition = () => {
   const openBelow = spaceBelow > spaceAbove + 32
   const availableHeight = Math.max(0, openBelow ? spaceBelow : spaceAbove)
   const menuTop = openBelow ? buttonRect.bottom + menuGap : buttonRect.top - menuGap
+  const useFullWidthMobileMenu = props.mobileMenuFullWidth
+    && window.matchMedia('(max-width: 639px)').matches
+  const mobileMenuViewportInset = 2
 
   menuStyle.value = {
     top: `${menuTop}px`,
-    left: `${buttonRect.left}px`,
-    width: `${buttonRect.width}px`,
+    left: useFullWidthMobileMenu ? `${mobileMenuViewportInset}px` : `${buttonRect.left}px`,
+    width: useFullWidthMobileMenu
+      ? `${Math.max(0, document.documentElement.clientWidth - mobileMenuViewportInset * 2)}px`
+      : `${buttonRect.width}px`,
     maxHeight: `${Math.min(preferredMenuHeight, availableHeight)}px`,
     transform: openBelow ? 'none' : 'translateY(-100%)',
   }

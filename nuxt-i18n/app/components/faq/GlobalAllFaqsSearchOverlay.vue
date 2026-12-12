@@ -72,6 +72,7 @@ const {
   pending,
   error,
   refreshAllFaqData,
+  hasFreshSuccessfulFaqCatalog,
   featuredItems,
   searchQuery,
   searchResults,
@@ -86,10 +87,10 @@ const {
 watch(
   () => props.open,
   (open, previousOpen) => {
-    if (open && previousOpen === false) {
-      resetSearchOverlayState()
-    }
-    if (!open || previousOpen !== false || pending.value || featuredItems.value.length > 0) return
+    if (!open || previousOpen !== false) return
+
+    resetSearchOverlayState()
+    if (pending.value || error.value || hasFreshSuccessfulFaqCatalog()) return
     void refreshAllFaqData()
   },
   { flush: 'post' },

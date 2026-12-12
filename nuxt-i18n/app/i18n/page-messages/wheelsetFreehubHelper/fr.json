@@ -1,0 +1,99 @@
+{
+  "title": "Recherche rapide du corps de roue libre",
+  "description": "Sélectionnez la marque de votre transmission et votre groupe pour voir quel type de corps de roue libre est généralement requis. Vérifiez toujours avec les tableaux de compatibilité officiels des fabricants de transmission et de moyeux.",
+  "drivetrainBrand": "Marque de transmission",
+  "selectBrand": "Sélectionnez la marque",
+  "groupset": "Groupe",
+  "selectGroupset": "Sélectionnez le groupe",
+  "chooseBrandFirst": "Choisissez d'abord la marque",
+  "loading": "Chargement des règles de compatibilité...",
+  "loadError": "Les règles de compatibilité sont temporairement indisponible. Veuillez réessayer plus tard.",
+  "empty": "Choisissez une marque et un groupe pour voir un type de corps de roue libre suggéré.",
+  "recommended": "Corps de roue libre recommandé :",
+  "recommendedShort": "recommandé",
+  "resultHeading": "Résultat du montage de la roue libre",
+  "directInstall": "Installer directement ; aucune entretoise ou adaptateur n'est requis.",
+  "spacerRequired": "Installez une entretoise de {thickness} mm comme indiqué.",
+  "facts": {
+    "heading": "Faits de compatibilité",
+    "pagination": "Navigation des faits de compatibilité",
+    "showFact": "Afficher les faits de compatibilité {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD et XDR sont des longueurs de roue libre différentes",
+      "callout": "Utilisez une entretoise de 1.85 mm lorsqu’une cassette XD est installée sur un corps XDR.",
+      "body": "Une cassette XD s'installe directement sur un corps XD. Le XDR est 1.85 mm plus long, l'entretoise se situe donc à la base intérieure derrière la cassette."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "Les cassettes de route à 12 vitesses peuvent s'adapter au HG-11",
+      "callout": "Les cassettes de route Shimano à démarrage 11T ne nécessitent pas d'entretoise sur un corps HG-11 compatible.",
+      "body": "Les cassettes de route Shimano à 12 vitesses utilisent un plus petit pignon de 11 dents et sont conçues pour s'adapter à l'interface HG de route standard à 11 vitesses."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (VTT 12 vitesses)",
+      "freehub": "MS (Micro Spline 12 vitesses)",
+      "notes": "Typique des groupes VTT Shimano 12 vitesses comme Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (VTT 12 vitesses)",
+      "freehub": "MS (Micro Spline 12 vitesses)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (VTT 12 vitesses)",
+      "freehub": "MS (Micro Spline 12 vitesses)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (VTT 12 vitesses)",
+      "freehub": "MS (Micro Spline 12 vitesses)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (route 11 vitesses)",
+      "freehub": "HG route 9-11 vitesses"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (route 11 vitesses)",
+      "freehub": "HG route 9-11 vitesses"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (route 11 vitesses)",
+      "freehub": "HG route 9-11 vitesses"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (route 12 vitesses)",
+      "freehub": "HG L2 route 12 vitesses uniquement",
+      "notes": "Corps spécifique route Shimano 12 vitesses ; non compatible avec les anciens moyeux libres à 11 vitesses uniquement."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (VTT 12 vitesses)",
+      "freehub": "XD",
+      "notes": "Utilisez XD pour Eagle 12 vitesses ; La cassette NX Eagle utilise le moyeu libre HG MTB."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (VTT 12 vitesses)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (VTT 12 vitesses)",
+      "freehub": "HG VTT 8-11 vitesses"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (route 12 vitesses)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (route 12 vitesses)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 vitesses",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record route 11 vitesses",
+      "freehub": "CP (Campagnolo classic)"
+    }
+  }
+}

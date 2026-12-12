@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Mengapa kami merekomendasikan logo yang diukir dengan laser",
+    "body": "Untuk sebagian besar pesanan standar, pengukiran laser adalah rekomendasi utama kami. Ini ramah lingkungan, permanen, dan jauh lebih cepat untuk diproduksi - memperpendek waktu pengerjaan hingga 5-7 hari dibandingkan dengan cat khusus atau stiker air.",
+    "button": "Jelajahi Opsi Tenun & Selesai"
+  },
+  "decals": {
+    "title": "Stiker Khusus",
+    "body": "Tim desain kami dapat membantu membuat grafis khusus dengan pilihan berikut:",
+    "items": [
+      "Decal transfer air (untuk desain dengan warna kompleks)",
+      "Stiker Vinyl Dapat Dilepas",
+      "Font & Lokasi Khusus"
+    ],
+    "note": "Cocok untuk desain yang menonjol dan warna khusus tim."
+  },
+  "laser": {
+    "title": "Pengukiran Laser",
+    "badge": "Ramah Lingkungan",
+    "body": "Pilihan keberlanjutan kami. Pengetsaan presisi dengan warna abu-abu muda yang ramping.",
+    "items": [
+      "Menjaga integritas struktural",
+      "Tidak ada limbah plastik/vinil",
+      "Waktu produksi tercepat"
+    ],
+    "note": "Halus, premium, dan permanen."
+  },
+  "gallery": {
+    "title": "Galeri Pengukiran Laser",
+    "detailAlt": "Pelek karbon dengan detail logo ukiran laser khusus",
+    "detailCaption": "Tampilan Detail",
+    "processAlt": "Tampilan jarak dekat dari proses pengukiran laser pelek karbon",
+    "processCaption": "Proses Close-up",
+    "finishedAlt": "Berbagai contoh grafis terukir laser pelek karbon",
+    "finishedCaption": "Efek Selesai"
+  },
+  "advanced": {
+    "title": "Pilihan lanjutan: pola anyaman serat karbon dan finishing permukaan",
+    "badge": "Untuk OEM / Tim",
+    "body": "Merencanakan proyek jangka panjang atau roda untuk seluruh tim? Pilih pola anyaman serat karbon dan finishing permukaan khusus untuk melampaui logo standar.",
+    "matteAlt": "Detail permukaan pelek karbon 1",
+    "matteCaption": "Hasil akhir matte",
+    "glossyAlt": "Detail permukaan pelek karbon 2",
+    "glossyCaption": "Hasil akhir mengilap"
+  }
+}

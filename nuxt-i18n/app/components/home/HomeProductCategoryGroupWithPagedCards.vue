@@ -2,7 +2,11 @@
   <div class="home-ride-category-strip__group">
     <header class="home-ride-category-strip__group-header">
       <h2 v-if="parentCategory" :id="categoryHeadingId" class="home-ride-category-strip__heading">
-        <NuxtLink :to="resolveHomeCategoryRoute(parentCategory)" class="home-ride-category-strip__parent-link">
+        <NuxtLink
+          :to="resolveHomeCategoryRoute(parentCategory)"
+          class="home-ride-category-strip__parent-link"
+          @click="emit('navigate')"
+        >
           {{ parentCategory.name }}
         </NuxtLink>
       </h2>
@@ -64,9 +68,13 @@
         :key="childCategory.id"
         class="home-ride-category-strip__item"
       >
-        <NuxtLink :to="resolveHomeCategoryRoute(childCategory)" class="home-ride-category-strip__card">
+        <NuxtLink
+          :to="resolveHomeCategoryRoute(childCategory)"
+          class="home-ride-category-strip__card"
+          @click="emit('navigate')"
+        >
           <span
-            v-if="childCategory.imageUrl"
+            v-if="resolveCategoryImageSource(childCategory) && !failedCategoryImageIds.has(childCategory.id)"
             ref="categoryImageFrames"
             :data-category-image-id="childCategory.id"
             class="home-ride-category-strip__media"
@@ -74,12 +82,13 @@
           >
             <StorefrontImage
               v-if="visibleCategoryImageIds.has(childCategory.id) || useNativeCategoryImageLoading"
-              :src="childCategory.imageUrl"
+              :src="resolveCategoryImageSource(childCategory)"
               preset="thumbnail"
               sizes="xs:100vw sm:100vw 767px:100vw md:16vw xl:16vw 2xl:16vw"
               :loading="useNativeCategoryImageLoading ? 'lazy' : 'eager'"
               fetchpriority="low"
               class="home-ride-category-strip__image"
+              @error="handleCategoryImageError(childCategory)"
             />
           </span>
           <span class="home-ride-category-strip__name">{{ childCategory.name }}</span>
@@ -103,18 +112,25 @@ import { useIntersectionObserver } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import StorefrontImage from '~/components/StorefrontImage.vue'
 import type { ProductCategory } from '~/composables/useProductCategories'
+import { getDefaultStorefrontProductCategoryImageUrl } from '~/utils/defaultStorefrontProductCategoryImages'
 
 const props = withDefaults(defineProps<{
   parentCategory?: ProductCategory
   childCategories?: ProductCategory[]
+  categoryGroupIdPrefix?: string
 }>(), {
   childCategories: () => [],
+  categoryGroupIdPrefix: 'home-ride-category',
 })
+
+const emit = defineEmits<{
+  navigate: []
+}>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
-const categoryHeadingId = computed(() => props.parentCategory && `home-ride-category-heading-${props.parentCategory.id}`)
-const categoryCardRowId = computed(() => props.parentCategory && `home-ride-category-cards-${props.parentCategory.id}`)
+const categoryHeadingId = computed(() => props.parentCategory && `${props.categoryGroupIdPrefix}-heading-${props.parentCategory.id}`)
+const categoryCardRowId = computed(() => props.parentCategory && `${props.categoryGroupIdPrefix}-cards-${props.parentCategory.id}`)
 const categoryCardRow = ref<HTMLUListElement | null>(null)
 const activeCategoryPage = ref(1)
 const canGoToPreviousCategoryPage = ref(false)
@@ -124,6 +140,8 @@ const categoryImageFrames = useTemplateRef<HTMLSpanElement[]>('categoryImageFram
 const categoryImageObserverTargets = computed(() => categoryImageFrames.value ?? [])
 const visibleCategoryImageIds = reactive(new Set<number>())
 const useNativeCategoryImageLoading = ref(false)
+const fallbackCategoryImageSources = reactive(new Map<number, string>())
+const failedCategoryImageIds = reactive(new Set<number>())
 
 // The viewport and the row's overflow clip both apply to each card.
 const { isSupported: supportsCategoryImageIntersectionObserver } = useIntersectionObserver(
@@ -146,6 +164,22 @@ onMounted(() => {
 const resolveHomeCategoryRoute = (category: ProductCategory): string => (
   category.routePath || localePath({ path: '/shop', query: { product_category: category.slug } })
 )
+
+const resolveCategoryImageSource = (category: ProductCategory): string => (
+  fallbackCategoryImageSources.get(category.id) || category.imageUrl
+)
+
+const handleCategoryImageError = (category: ProductCategory): void => {
+  const currentSource = resolveCategoryImageSource(category)
+  const fallbackSource = getDefaultStorefrontProductCategoryImageUrl(category.slug)
+
+  if (fallbackSource && currentSource !== fallbackSource) {
+    fallbackCategoryImageSources.set(category.id, fallbackSource)
+    return
+  }
+
+  failedCategoryImageIds.add(category.id)
+}
 
 const updateCategoryPageAvailability = () => {
   const row = categoryCardRow.value

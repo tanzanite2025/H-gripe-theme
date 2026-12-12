@@ -34,6 +34,8 @@ func (b *dependencyServicesBuilder) build() error {
 	postService := service.NewPostService(b.repos.Post, b.redisCache, b.cfg.Cache.PostTTL, b.repos.BlogCategory)
 	blogCategoryService := service.NewBlogCategoryService(b.repos.BlogCategory)
 	productService := service.NewProductServiceWithCacheOptions(b.repos.Product, b.redisCache, b.cfg.Cache.ProductTTL, b.cfg.Cache.ProductLockTTL)
+	productRidingUseService := service.NewProductRidingUseCatalogService(b.repos.ProductRidingUse)
+	productService.ConfigureProductRidingUseCatalogRepository(b.repos.ProductRidingUse)
 	if b.cfg.Worker.ProductViewCountFlushEnabled && b.redisCache != nil {
 		productService.ConfigureProductViewCountBuffer(b.redisCache.Client(), b.cfg.Worker.ProductViewCountFlushBatchLimit)
 	}
@@ -345,6 +347,7 @@ func (b *dependencyServicesBuilder) build() error {
 		Post:                              postService,
 		BlogCategory:                      blogCategoryService,
 		Product:                           productService,
+		ProductRidingUse:                  productRidingUseService,
 		ProductSupplierCostRecord:         productSupplierCostRecordService,
 		FrameFitmentEntry:                 frameFitmentEntryService,
 		ForkFitmentEntry:                  forkFitmentEntryService,
@@ -413,6 +416,7 @@ func (b *dependencyServicesBuilder) build() error {
 		Review:                       service.NewReviewService(b.repos.Review),
 		ReviewModeration:             service.NewReviewModerationService(b.repos.Review),
 		Ticket:                       service.NewTicketService(b.repos.Ticket, b.repos.User, b.repos.FAQ),
+		GlobalPartnershipInquiry:     service.NewGlobalPartnershipInquiryService(b.repos.GlobalPartnershipInquiry),
 		CustomerServiceRetention:     service.NewCustomerServiceRetentionService(b.repos.Ticket, b.repos.Order, b.repos.AfterSales, b.repos.Payment, b.repos.OrderEvidence, service.NewAuditService(b.repos.Audit)),
 		CustomerServiceEvents:        service.NewCustomerServiceEventHub(),
 		Subscription:                 service.NewSubscriptionService(emailChallengeTxManager, b.repos.Subscription),

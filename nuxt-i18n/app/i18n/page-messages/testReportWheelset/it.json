@@ -1,0 +1,130 @@
+{
+  "title": "Prova delle sale montate",
+  "intro": "Questa sezione riassume il modo in cui le nostre ruote vengono convalidate nel nostro laboratorio interno, coprendo test di carico laterale, rigidità torsionale, durabilità ambientale, equilibrio dinamico, fatica e prestazioni di frenata.",
+  "assemblyNote": {
+    "prefix": "Per ulteriori informazioni sulla spedizione e sui test di assemblaggio delle ruote,",
+    "link": "vedi Montaggio delle sale."
+  },
+  "navigation": {
+    "previousTests": "Scorri fino ai test precedenti",
+    "nextTests": "Scorri fino ai test successivi"
+  },
+  "labels": {
+    "purpose": "Scopo:",
+    "testMethod": "Metodo di prova:",
+    "evaluationCriteria": "Criteri di valutazione:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Test di carico laterale",
+      "purpose": "Testa la stabilità e la rigidità delle ruote sotto le forze laterali per garantire la sicurezza in curva e la resistenza agli impatti laterali.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fissare la sala montata completa nell'attrezzatura di prova.",
+        "Applicare un carico statico laterale al punto di contatto del cerchio o del pneumatico, in genere 600-800 N (circa 60-80 kgf), e mantenerlo per una durata specificata (ad esempio, 1 minute).",
+        "Eseguire un carico laterale ciclico dinamico, ad esempio applicando forze alternate di 300-500 N su 50,000-100,000 cycles per simulare sollecitazioni in curva, vento laterale o impatti laterali durante la guida."
+      ],
+      "criteria": [
+        "La sala non deve presentare crepe, fratture o cedimenti strutturali permanenti.",
+        "La deformazione laterale deve rimanere entro i limiti specificati (ad es. deviazione laterale ≤ 1.5 mm).",
+        "Dopo il test, la sala montata deve mantenere la piena funzionalità, garantendo stabilità e sicurezza nell'uso reale."
+      ]
+    },
+    "torsional": {
+      "title": "Test di rigidità torsionale",
+      "purpose": "Valuta la rigidità e la risposta della ruota durante la trasmissione della coppia, garantendo un trasferimento di potenza efficiente e affidabilità durante l'accelerazione, la frenata e la salita.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fissare la sala montata completa nell'attrezzatura di prova, simulando le condizioni di trasmissione del mozzo.",
+        "Applicare un carico di coppia sul lato trasmissione del mozzo, in genere 40-80 Nm, e mantenerlo per una durata specificata (ad esempio, 1 minute).",
+        "Condurre test dinamici di coppia ciclica, ad esempio applicando coppie alternate di 20-40 Nm su 50,000-100,000 cycles per simulare ripetute forze di accelerazione e frenatura.",
+        "Misura la deformazione angolare del cerchio e dei raggi per valutare rigidità e reattività."
+      ],
+      "criteria": [
+        "La sala non deve presentare crepe, fratture o cedimenti strutturali permanenti.",
+        "La deformazione torsionale angolare deve rimanere entro i limiti specificati (ad es. ≤ 2,0°).",
+        "Dopo il test, la sala deve mantenere la piena funzionalità, garantendo un trasferimento di potenza efficiente e prestazioni di guida sicure."
+      ]
+    },
+    "environmental": {
+      "title": "Test di durabilità ambientale",
+      "purpose": "Simula umidità, temperatura, nebbia salina e altre condizioni ambientali per valutare la durata di cerchi e sale montate, garantendo affidabilità a lungo termine in ambienti difficili.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Posizionare il cerchio o la ruota completa in una camera climatica.",
+        "Test dell'umidità: mantenere l'umidità relativa a 95% per 48 hours per osservare l'assorbimento di umidità o la corrosione.",
+        "Test ciclico della temperatura: ciclo tra -20°C e +60°C per 10-20 cycles, comprese le fasi di riscaldamento, mantenimento e raffreddamento.",
+        "Test in nebbia salina: esporre a una soluzione 5% NaCl in nebbia salina per 96 hours per simulare condizioni costiere o piovose.",
+        "Condizioni aggiuntive possono includere l'esposizione ai raggi UV, spruzzi di fango o esposizione ad agenti chimici."
+      ],
+      "criteria": [
+        "Non dovrebbero verificarsi crepe, perforazioni dovute a corrosione o cedimenti strutturali.",
+        "Il rivestimento superficiale o lo strato anodizzato deve rimanere intatto senza staccarsi in modo significativo.",
+        "Le modifiche dimensionali devono rimanere entro le tolleranze specificate (ad esempio, variazione del diametro ≤ 0.5 mm).",
+        "Dopo il test, il cerchio e la ruota devono mantenere la piena funzionalità, garantendo un utilizzo sicuro a lungo termine."
+      ]
+    },
+    "balance": {
+      "title": "Test di equilibrio dinamico",
+      "purpose": "Verifica l'equilibrio e la stabilità delle ruote durante la rotazione ad alta velocità per garantire prestazioni fluide e sicurezza del ciclista.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montare la sala montata completa su un banco di prova di rotazione ad alta velocità.",
+        "Aumenta gradualmente la velocità di rotazione fino a un equivalente di 60-80 km/h, mantenendo una rotazione stabile.",
+        "Utilizza i sensori per monitorare le vibrazioni radiali e laterali, nonché le oscillazioni indotte dallo squilibrio.",
+        "Simula diverse condizioni operative come l'installazione degli pneumatici, i carichi applicati o le forze frenanti."
+      ],
+      "criteria": [
+        "Nessuna vibrazione o oscillazione eccessiva che possa compromettere la stabilità di guida.",
+        "Lo squilibrio dinamico deve rimanere entro i limiti specificati (ad es. ≤ 10 g·mm).",
+        "La sala montata deve mantenere l'integrità strutturale durante la rotazione ad alta velocità, senza crepe o guasti.",
+        "Dopo il test, la ruota deve rimanere perfettamente funzionante, garantendo una guida sicura e confortevole ad alta velocità."
+      ]
+    },
+    "fatigue": {
+      "title": "Prova di fatica",
+      "purpose": "Simula carichi ripetuti durante la guida a lungo termine per verificare la durata del cerchio e l'affidabilità strutturale.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montare la sala completa su una macchina per prove di fatica.",
+        "Applica carichi ciclici alternati al punto di contatto del cerchio o del pneumatico, in genere 300-600 N, per replicare le sollecitazioni continue durante la guida.",
+        "Condurre test a ciclo elevato, ad esempio 100,000-200,000 cycles, per valutare la durata a lungo termine.",
+        "Monitora la deformazione radiale e laterale del cerchio e le variazioni di tensione dei raggi durante il test."
+      ],
+      "criteria": [
+        "Il cerchio non deve presentare crepe, fratture o cedimenti strutturali permanenti.",
+        "La deformazione deve rimanere entro i limiti specificati (ad esempio, deviazione radiale ≤ 1.0 mm, deviazione laterale ≤ 1.5 mm).",
+        "Dopo il test, il cerchio deve mantenere la piena funzionalità, garantendo prestazioni di guida sicure e affidabili a lungo termine."
+      ]
+    },
+    "braking": {
+      "title": "Test delle prestazioni di frenata",
+      "purpose": "Per le ruote con freno a V e a disco, testa la stabilità e la resistenza al calore durante la frenata per garantire prestazioni sicure e affidabili.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montare la ruota completa su un banco di prova delle prestazioni di frenata.",
+        "Per sale montate con freno a V: applicare la forza frenante sulla superficie del cerchio, in genere 300-500 N, e mantenerla per una durata specificata.",
+        "Per sale montate con freno a disco: applicare un carico di coppia al rotore, in genere 40-60 Nm, ed eseguire cicli di frenata prolungati.",
+        "Aumenta gradualmente la velocità di rotazione fino a un equivalente di 30-60 km/h, eseguendo più cicli di frenata.",
+        "Utilizza termocoppie o sensori a infrarossi per monitorare l'aumento di temperatura sulla superficie frenante o sul rotore."
+      ],
+      "criteria": [
+        "Non dovrebbero verificarsi crepe, usura eccessiva o cedimenti strutturali.",
+        "La sala deve rimanere stabile durante la frenata, senza oscillazioni o vibrazioni significative.",
+        "L'aumento di temperatura deve rimanere entro i limiti specificati (ad es. cerchio ≤ 200°C, rotore ≤ 250°C).",
+        "Dopo il test, la sala montata deve mantenere la piena funzionalità, garantendo prestazioni di frenata sicure a lungo termine."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Riproduci il video di prova delle nostre sale montate",
+    "label": "Guarda il video del test delle ruote"
+  },
+  "disclaimer": {
+    "title": "Dichiarazione di non responsabilità",
+    "body": {
+      "0": "Selezioniamo solo un campione per ogni rapporto di prova e i risultati probabilmente varieranno al variare del diametro del cerchio. Si prega di notare che le differenze tra i modelli nei risultati dei test sono progettate appositamente dai nostri ingegneri per gli usi previsti.",
+      "1": "Tutti i risultati dei test di questa sezione si basano sui criteri del nostro laboratorio e vengono implementati presso le nostre strutture di test consolidate. Il nostro team è responsabile solo dei risultati dei test stessi che non possono essere confrontati con altri marchi o simili."
+    }
+  }
+}

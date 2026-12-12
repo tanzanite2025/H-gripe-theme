@@ -1,0 +1,78 @@
+{
+  "title": "Pyöräsarjan ostokatsaus",
+  "readyTitle": "Oletko valmis ostamaan tarkastusten jälkeen?",
+  "readyBody": "QUICKBUY antaa sinun aloittaa pyöräsarjoihin liittyvien tuotteiden valinnan tästä oppaasta ja tarkistaa sitten valitut tuotteet ennen kuin lisäät ne ostoskoriin tai maksat. Voit myös tarkistaa komponenttiluokat, freehub-sovituksen, tubeless-asennuksen, ulkoasun ja logovalinnat, pyöränrakennuspalvelun ja turvallisuusohjeet ennen tilauksen tekemistä.",
+  "startQuickBuy": "Käynnistä QUICKBUY",
+  "step1": {
+    "title": "Aloita ratsastuksen käytöstä",
+    "body": "Hyödyllinen pyöräsarjan valinta alkaa pyörästä ja ajotyylistä, ei yksittäisestä spesifikaatiosta. Päätä, onko rakennus tarkoitettu pääasiassa tienopeudelle, kiipeilylle, soramukavuudelle, polun hallintaan, e-bike-kuormitukseen vai vaihtopyörälle, jonka on vastattava olemassa olevaa asetusta.",
+    "road": {
+      "title": "Tie / kiipeily",
+      "body": "Aseta etusijalle pienempi paino, ennakoitava ajettavuus ja vanteen syvyys, joka sopii paikalliseen tuuleen ja maastoon."
+    },
+    "gravel": {
+      "title": "Sora / all-road",
+      "body": "Aseta etusijalle renkaiden tilavuus, vanteen kestävyys ja kokoonpano, joka pysyy mukavana sekalaisilla pinnoilla."
+    },
+    "mtb": {
+      "title": "MTB / polku",
+      "body": "Priorisoi iskunkestävyys, pinojen lukumäärä, navan standardi ja huollettavat varaosat."
+    },
+    "replacement": {
+      "title": "Vaihtopyörä",
+      "body": "Yhdistä ensin olemassa oleva akseli, jarrukiinnike, vapaanapa, vanteen syvyys, pintojen lukumäärä ja rengasvälys."
+    }
+  },
+  "step2": {
+    "title": "Tarkista tekniset tiedot, jotka voivat estää yhteensopivuuden",
+    "body": "Käytä näitä nopeita työkaluja arvioidaksesi tärkeimmät yhteensopivuusvaihtoehdot ennen tilaamista. Yksityiskohtaiset sivut avautuvat uudelle välilehdelle, joten voit pitää tämän ostopolun auki tarkastaessasi koko selityksen.",
+    "tireWidth": {
+      "title": "Renkaan leveys ja vanteen sovitus",
+      "body": "Varmista, että haluamasi rengaskoko toimii vanteen sisäleveyden ja runkovälyksen kanssa. Käytä vannejärjestelmän vaihtokytkintä nähdäksesi taustasuunnittelumallin TSS tai TC sisäleveyssuosituksen.",
+      "helperTitle": "Renkaiden ja vanteen leveyden pikatarkistus",
+      "helperDescription": "Syötä renkaan leveys, jota aiot käyttää, ja valitse vannejärjestelmä. Tämä on leveyden pikatarkistus, ei erillinen putki vs-putkiton laskin.",
+      "button": "Renkaiden leveystaulukko"
+    },
+    "tireSystem": {
+      "title": "Putki, putkiton ja putkimainen tarkistus",
+      "body": "Kun olet tarkistanut leveysrivin, varmista todellinen rengas/vannejärjestelmä. Vannejarrukiinnitys, tubeless-valmius TC-vanne, koukkuton TSS-vanne ja putkimainen vanne voivat käyttää erilaisia ​​vannepohjamalleja; tubeless ja hookless tarvitsevat rengashyväksynnän ja painerajat, kun taas putkimainen on erillinen liimattu rengasjärjestelmä.",
+      "button": "Rengasjärjestelmät"
+    },
+    "freehub": {
+      "title": "Freehub runko",
+      "body": "Yhdistä vapaanaparunko kasettistandardin kanssa ennen kuin valitset navat tai täydellisen pyöräsarjan.",
+      "helperTitle": "Freehub pikahaku",
+      "helperDescription": "Valitse voimansiirron merkki ja ryhmäsarja arvioidaksesi mahdollisesti tarvitsemasi freehub-runko ennen täyden yhteensopivuusosion avaamista.",
+      "button": "Freehub opas"
+    }
+  },
+  "step3": {
+    "title": "Valitse sitten konfigurointi- ja ostotapa",
+    "body": "Kun ydinyhteensopivuustarkistukset ovat selvät, siirry varsinaiseen tilauspolkuun. Käytä QUICKBUY: tä nopeaan tuotevalikoimaan tai avaa alla olevat pyöräkertojen osiot, kun sinun on vahvistettava osat, rengasjärjestelmät, ulkonäkö, vanteiden rakentaminen ja mukautetut palvelut tai turvallisuustarkastukset ennen asennusta.",
+    "quickBuy": {
+      "title": "Määritä ja osta QUICKBUY: lla",
+      "body": "Avaa QUICKBUY-rakennustyökalu valitaksesi saatavilla olevat pyöräsarjoihin liittyvät tuotteet, tarkista valitut tuotteet ja lisää ne sitten ostoskoriin tai siirry suoraan maksuun.",
+      "button": "Käynnistä QUICKBUY"
+    },
+    "custom": {
+      "title": "Tarvitaan tilaustyötä",
+      "body": "Kelta-asennuksiin, yksittäisten etu- tai takarenkaiden vaihtoihin tai sekoitettuihin vanneprofiileihin, jotka tarvitsevat vahvistuksen ennen ostoa, avopyörän rakentamista ja mukautettuja palveluita.",
+      "button": "Rakennus- ja tilauspalvelut"
+    },
+    "safety": {
+      "title": "Turvallisuus ennen ajoa",
+      "body": "Tarkista ennen asennusta tai ensimmäistä ajoa pyöräsarjakohtaiset turvatarkastukset: muovirenkaiden vivut, vääntömomentin ja jarrupalojen tarkastukset, törmäystarkastus, pinnojen kireys ja pysähtymisen varoitusmerkit.",
+      "button": "Turvatarkastukset"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Avaa alimman QUICKBUY-valikon; suoravalintavaihtoehto avaa olemassa olevan pyöräsarjojen tuotevalikoiman rakentajan.",
+    "tireWidthGuideNewTab": "Avaa renkaan leveystaulukon uudella välilehdellä koukkujen TC ja koukuttomien TSS vanteen yksityiskohtien osalta.",
+    "tireSystemGuideNewTab": "Avaa rengasjärjestelmän ohjaimen uuteen välilehteen putki-, sisärenkaattomille, koukkuttomille ja putkimaisille ohjauksille.",
+    "freehubGuideNewTab": "Avaa Valitse freehub -välilehden uudella välilehdellä saadaksesi ohjeita freehub-yhteensopivuuden suhteen.",
+    "safetyInstructionsTab": "Vaihtaa Turvaohjeet-välilehdelle pyöräkertojen asennusta ja ajoa edeltäviä turvallisuustarkastuksia varten.",
+    "mulletQuickBuyEntry": "Avaa QUICKBUY-merkinnän ponnahdusikkunan Mullet-pyöräsarjat-osiosta erikokoisille pyöräsarjoille.",
+    "singleWheelChat": "Avaa chat-widgetin yksittäistä etu- tai takapyörän vaihtoa tai mukauttamista varten.",
+    "sampleAssemblyTab": "Vaihtaa Wheel building & custom builds -välilehdelle kelttipyöräkerroille, yhden pyörän mukauttamiseen ja sekoitettuihin vanneprofiileihin."
+  }
+}

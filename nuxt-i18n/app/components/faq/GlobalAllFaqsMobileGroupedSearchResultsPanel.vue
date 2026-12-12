@@ -113,7 +113,7 @@ const emit = defineEmits<{
 
 .global-all-faqs-mobile-grouped-search-results-panel__group {
   margin-bottom: 2rem;
-  padding: 1rem;
+  padding: 6px;
   border-radius: 1.25rem;
   background: var(--tz-card-surface);
   box-shadow: 0 8px 30px rgba(20, 32, 43, 0.1);

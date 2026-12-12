@@ -1,0 +1,309 @@
+{
+  "title": "So wählen Sie den richtigen Reifen aus",
+  "tabs": {
+    "ariaLabel": "Reifen- und Felgenführungsabschnitte",
+    "calculation": "Berechnung",
+    "simulation": "Simulation",
+    "reference": "DT Schweizer Referenz",
+    "schwalbeReference": "Schwalbe-Referenz"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe-Reifen und Innenfelgenbreitenreferenz",
+    "source": "Veröffentlicht von Schwalbe · ETRTO 2024 · Mai 2024",
+    "description": "In dieser Tabelle sind zum Vergleich mögliche Kombinationen von Reifenbreiten und Felgeninnenbreiten aufgeführt. Bei den aufgeführten Größen handelt es sich um mögliche Breitenpaarungen und nicht um gleichermaßen geeignete Optionen. Die beste Größe finden Sie auf der Registerkarte „Berechnung“.",
+    "hooklessTitle": "Reifenanforderungen für hakenlose / gerade Seitenfelgen",
+    "hooklessRestriction": "Hookless- oder Straight-Side-Felgen dürfen ausschließlich mit TLE-/TLR-Reifen (Tubeless Easy/Tubeless Ready) kombiniert werden, unabhängig davon, ob diese schlauchlos oder mit Schlauch verwendet werden. Dies gilt für MTB, Gravel-/Cross-, City-/Touren- und Rennräder.",
+    "tableCaption": "Schwalbe / ETRTO 2024 mögliche Breitenkombinationen",
+    "tireWidthHeader": "Reifenbreite (mm)",
+    "rimWidthHeader": "Mögliche Felgeninnenbreite (mm)",
+    "manufacturerNote": "Originalhinweis: Beachten Sie immer den maximalen Luftdruck und die Angaben zum Reifentyp (Tubeless / Tube Type) des Felgenherstellers.",
+    "originalPageTitle": "Original-PDF-Diagramm",
+    "originalPageAlt": "Schwalbes ETRTO 2024 mögliche Reifen- und Felgeninnenbreitenkombinationen: 13 Reifenbreitenzeilen, 19 Felgenbreitenspalten, Hookless-Reifenanforderungen und das Veröffentlichungsdatum 05/2024",
+    "originalPageCaption": "Original Schwalbe-Karte · ETRTO Standard 2024 · 05/2024",
+    "datasetName": "Schwalbe hat im ETRTO 2024 mögliche Reifen- und Felgeninnenbreitenkombinationen veröffentlicht",
+    "datasetDescription": "Dreizehn mögliche Kombinationsreihen, transkribiert aus Schwalbes PDF vom Mai 2024, die Reifenbreiten von 20–132 mm und Felgeninnenbreiten von 15–100 mm abdecken. Diese Referenz behält die ursprüngliche Hookless-TLE/TLR-Anforderung und den Herstellerhinweis bei."
+  },
+  "engineering": {
+    "eyebrow": "Kopplungsvorschau",
+    "title": "Simulation der Reifen- und Felgenanpassung",
+    "description": "Wählen Sie ein Felgensystem, eine Innenbreite und eine Reifenbreite, um die Proportionen und den Passformstatus dieser Paarung anzuzeigen. Die Anpassungsregeln werden automatisch angepasst und das Diagramm behält Ihre ausgewählten Abmessungen bei.",
+    "sourceBadge": "Querschnitt und Passungsstatus",
+    "board": {
+      "statusSource": "Breitenpaarung: ISO 5775-1:2023 · Diagramm zeigt Ihre ausgewählte Kombination",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Modellblock · außerhalb des Referenzbereichs",
+          "recommended": "[OK] OPTIMALER SWEET SPOT",
+          "reference": "[ALERT] ALERT · TOLERANZBEREICH"
+        },
+        "criticalBelow": "MODELLBLOCK: Der {tireWidth} mm-Reifen liegt unterhalb der {tireWidth} mm-Startlinie des Modells für eine {tireWidth} mm-Felge, daher sollte dieses Ergebnis nicht als Installationsgenehmigung verwendet werden. Ein Hookless-System erfordert außerdem eine genaue TLE-/Hookless-Kompatibilitätsprüfung des Felgen- und Reifenherstellers.",
+        "criticalAbove": "MODELLBLOCK: Der {tireWidth} mm-Reifen überschreitet die {tireWidth} mm-Grenze des Modells für eine {tireWidth} mm-Felge, daher sollte dieses Ergebnis nicht als Installationsgenehmigung verwendet werden. Informieren Sie sich über die genauen Felgen-, Reifen- und Rahmengrenzwerte der jeweiligen Hersteller.",
+        "recommended": "Die {rimWidth} mm-Felge und der {rimWidth}C-Reifen liegen innerhalb des empfohlenen Fensters des Modells ({rimWidth}–{rimWidth} mm) und verleihen dem Wulst eine gleichmäßige Belastung und einen stabileren Abschnittsübergang.",
+        "reference": "Die {rimWidth} mm-Felge und der {rimWidth}C-Reifen liegen innerhalb des technischen Referenzbereichs ({rimWidth}–{rimWidth} mm) und außerhalb des bevorzugten Sweet Spots. Beachten Sie die Druckgrenze von {rimWidth} bar und überprüfen Sie die genaue Modelldokumentation.",
+        "empty": "Geben Sie eine gültige ganzzahlige Reifenbreite ein, um den Sicherheitsstatus anzuzeigen."
+      },
+      "metrics": {
+        "pressureLabel": "Druckreferenz",
+        "pressureNote": "Nur Modellreferenz · keine Grenze des Felgen- oder Reifenherstellers",
+        "tubeLabel": "Empfohlener Schlauch",
+        "certificationLabel": "Anforderung an die Reifenkompatibilität",
+        "certification": {
+          "hookless": "TLE-/Hookless-Kompatibilität prüfen",
+          "hooked": "Überprüfen Sie die Kompatibilität zwischen TC und Drahtreifen"
+        },
+        "certificationNote": {
+          "hookless": "Befolgen Sie die genaue Dokumentation des Felgen- und Reifenherstellers",
+          "hooked": "Befolgen Sie die genaue Dokumentation des Felgen- und Reifenherstellers"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (oder Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (oder Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (oder Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Snow-/Fat-Bike-Schlauch abgestimmt auf die exakte Reifengröße"
+        }
+      },
+      "aero": {
+        "title": "Aero-Durchbruch: die 105 %-Flush-Regel und Reifenbreitenberechnung",
+        "source": "JOSH POERTNER / SILCA Windkanalprinzip",
+        "intro": "ISO 5775 und ETRTO bilden die Grundlage für eine normale Maßanpassung. Das Aero-Target hilft bei der Auswahl der besten Breite. Die 105 %-Beziehung gilt nur bis 30 °C und der eingegebene Millimeterwert wird direkt als Reifenbreite verwendet.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Der Aero-Fehler des Glühbirnenreifens",
+            "formula": "Reifen breiter als die maximale Außenbreite der Felge",
+            "body": "Die Schulter rollt nach außen, die Strömung trennt sich früh und die Felge verliert viel von ihrem Aero-Vorteil. Auch die Seitenwindreaktion kann instabiler werden."
+          },
+          "ruleOf105": {
+            "title": "② Die 105 % Aero-Flush-Regel",
+            "formula": "Reifenbreite ≈ maximale Felgenaußenbreite × 1,05",
+            "body": "Wenn der Reifen etwa 5 % breiter als die maximale Außenbreite der Felge ist, ist der Seitenwandübergang näher an der Bündigkeit und der Fluss kann an einem vollständigeren Tropfenabschnitt haften bleiben."
+          },
+          "modernSweetSpot": {
+            "title": "③ Der moderne Hookless Road Sweet Spot",
+            "formula": "23–25 mm Innenbreite mit einem 28–32 mm Reifen",
+            "body": "Moderne, breitere Felgen verengen das technische Fenster, in dem Wulstunterstützung, Rollwiderstand und Aero-Übergang zusammenwirken. Ein breites Diagramm kann einen modellspezifischen Grenzwert nicht ersetzen."
+          }
+        },
+        "formulaLabel": "Beziehung zwischen Reifenbreite und Felgenaußenbreite:",
+        "currentPairing": "Aktuelle Felge: {rimWidth} mm Innenbreite + ca. {rimWidth} mm pro Seite = ca. {rimWidth} mm Außenbreite; 105 % Aero-Zielreifenbreite = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Häufige Fehlermodi und Workshop-Lektionen",
+        "source": "Werkstatt- und After-Sales-Fehlerhistorie",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · HOHER RISIKOZUSTAND",
+            "title": "Einen gewöhnlichen Drahtreifen mit Schlauch auf eine hakenlose Felge setzen → plötzliches Lösen",
+            "body": "Das Hinzufügen eines Schlauchs verleiht einem gewöhnlichen Drahtreifen nicht die Wulstzugfestigkeit, die ihm fehlt. Eine gerade hakenlose Wand verfügt immer noch über keinen mechanischen Haken, der Druck und seitlicher Belastung standhält.",
+            "rule": "Regel: Eine Hookless-Felge erfordert einen Reifen mit TLE-/Hookless-Zulassung."
+          },
+          "emptyTpuInflation": {
+            "number": "FALLE 02 · ZERSTÖRTES ROHR",
+            "title": "Aufblasen eines TPU-Schlauchs in der Luft → dauerhafte Ausbeulungen",
+            "body": "Ein unbelasteter TPU-Schlauch kann bei übermäßigem Aufpumpen irreversible dünne Stellen und Ausbeulungen entwickeln. Nach der Installation kann die unebene Wand bereits bei der ersten Fahrt versagen.",
+            "rule": "Regel: Bleiben Sie unter 0,3 bar (4,3 PSI), bevor sich der Schlauch im Reifen befindet; Testen Sie es niemals mit einem leeren CO₂-Strahler."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · LANGSAMES LECK",
+            "title": "Ausgetrocknetes Dichtmittel im Notfall zurücklassen TPU-Umwandlung → Abriebverschleiß",
+            "body": "Getrockneter Latex und Splitt wirken beim Rollen und Biegen des Reifens wie Sandpapier auf einer dünnen TPU-Wand und erzeugen oft schon nach kurzer Fahrt ein Leck.",
+            "rule": "Regel: Wischen Sie das gesamte getrocknete Dichtmittel und den Sand vom Gehäuse ab, bevor Sie das Rohr einsetzen."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · KÄLTE FRAKTUR",
+            "title": "Aggressiver Einsatz einer CO₂-Patrone → sprödes TPU-Ventil",
+            "body": "Eine schnelle CO₂-Ausdehnung führt zu einem starken Temperaturabfall. Der Ventilsockel aus Kunststoff ist unter dem Kaltgasimpuls anfälliger für Sprödbruch.",
+            "rule": "Regel: Verwenden Sie nach Möglichkeit eine Handpumpe; Verwenden Sie CO₂ mit einem Regler und einer langsamen Freisetzung."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · RUINED CARBON FELGE",
+            "title": "Einen strammen Reifen mit einem Metallhebel erzwingen → beschädigte hakenlose Wand",
+            "body": "Eine gerade, hakenlose Lippe hat keine hakenförmige Kurve, um eine Punktlast zu verteilen. Ein Metallhebel kann die Carbonkante zerdrücken oder ablösen.",
+            "rule": "Regel: Verwenden Sie niemals einen Metallhebel; Schieben Sie beide Perlen in die mittlere Vertiefung, um den Umfang freizugeben."
+          },
+          "beadPinch": {
+            "number": "TRAP 06 · WAckeln und kneifen",
+            "title": "Einklemmen des Wulstsitzes → Reifen kann nicht in der Sicherheitsstufe einrasten",
+            "body": "Ein eingeklemmter Schlauch verhindert, dass der Reifen gleichmäßig sitzt. Unter Druck kann es wackeln und ein langsames Leck entstehen.",
+            "rule": "Regel: Stoppen Sie bei etwa 1,0 bar und prüfen Sie dann vor dem endgültigen Aufpumpen die gesamte Felgenlinie."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Felgensystem",
+    "rimSystems": {
+      "hookless": "Hookless TSS",
+      "hooked": "Hooked TC"
+    },
+    "rimInnerWidthLabel": "Felgeninnenbreite",
+    "rimWidthPickerDescription": "Wählen Sie die tatsächliche Innenbreite der Felge, um eine Vorschau des Querschnitts und des Passungsstatus mit dem ausgewählten Reifen anzuzeigen.",
+    "tireWidthPresetsLabel": "Reifenbreite",
+    "verdicts": {
+      "recommended": {
+        "badge": "Im empfohlenen Fenster",
+        "title": "Diese Paarung liegt innerhalb des empfohlenen Fensters"
+      },
+      "reference": {
+        "badge": "Normaler Referenzbereich",
+        "title": "Diese Paarung liegt innerhalb des normalen Referenzbereichs"
+      },
+      "critical": {
+        "badge": "Außerhalb des Referenzbereichs",
+        "title": "Diese Paarung liegt außerhalb des normalen Referenzbereichs"
+      }
+    },
+    "reasons": {
+      "below_minimum": "Die ISO-Breitentabelle beginnt bei {allowedMin} mm Reifenbreite für eine {allowedMin} mm Felge. Der ausgewählte {allowedMin} mm liegt unter diesem Grenzwert.",
+      "above_maximum": "Die ISO-Breitentabelle endet bei {allowedMax} mm Reifenbreite für eine {allowedMax} mm Felge. Der ausgewählte {allowedMax} mm überschreitet diesen Grenzwert.",
+      "recommended_window": "Diese Paarung liegt innerhalb des {recommendedMin}–{recommendedMin} mm-Empfehlungsfensters und des ISO-Normalbereichs von {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Diese Paarung liegt innerhalb des ISO-Normalbereichs von {allowedMin}–{allowedMin} mm; Das Empfehlungsfenster beträgt {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Diese Paarung liegt innerhalb des ISO-Normalbereichs von {allowedMin}–{allowedMin} mm. Für diesen Einsatzzweck ist keine empfohlene Reifenbreite verfügbar.",
+      "transitional_rim": "Diese Paarung liegt innerhalb des ISO-Normalbereichs von {allowedMin}–{allowedMin} mm. Bestehende Empfehlungsregeln behandeln 19 mm TSS als Übergangsgröße und bieten keine beste Paarung."
+    },
+    "metrics": {
+      "allowedRange": "Normaler Anpassungsbereich (ISO)",
+      "recommendedRange": "Empfohlenes Fenster",
+      "tireWidth": "Reifenbreite (Eingabe)",
+      "rimOuterWidthEstimate": "Geschätzte äußere Felgenbreite (ca. {wallThickness} mm pro Seite)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105 % Aero-Zielfelgenaußenbreite (Reifenbreite ÷ 1,05)",
+      "aeroTargetTireWidth": "105 % Aero-Zielreifenbreite (Felgenaußenbreite × 1,05)"
+    },
+    "resultNote": "Die Außenbreite der Felge wird geschätzt, indem etwa 3 mm pro Seite zur Innenbreite addiert werden. Die tatsächlichen Profile und breitesten Stellen variieren. Verwenden Sie daher die vom Felgenhersteller angegebene Breite. Dieses Ergebnis stammt aus dem technischen Referenzmodell. Überprüfen Sie die genaue Felgen-, Reifen-, Laufradsatz- und Rahmendokumentation auf Modellgrenzen, Druckgrenzen und Installationsanforderungen.",
+    "emptyTitle": "Wählen Sie eine Paarung zur Vorschau aus",
+    "emptyDescription": "Wählen Sie ein Felgensystem, eine Innenbreite und eine Reifenbreite, um den Passformstatus der ausgewählten Paarung anzuzeigen.",
+    "loadingTitle": "Berechnung dieser Kombination",
+    "loadingDescription": "Das Ergebnis- und Schnittdiagramm wird aktualisiert, wenn die technische Berechnung abgeschlossen ist.",
+    "diagramTitle": "Felgen- und Reifenquerschnittsschema",
+    "diagramAlt": "Felgen- und Reifenquerschnittsschema basierend auf der aktuellen Innenbreite und Reifenbreite",
+    "diagramNote": "Die Zeichnung erläutert das Verhältnis von Innenbreite zu Reifenkörper. Es ist kein gemessener Querschnitt und kein Ersatz für eine Herstellerzeichnung.",
+    "diagram": {
+      "badges": {
+        "aero": "105 % Aero-Ziel · Projektmodell",
+        "critical": "Eingegebene Paarung außerhalb des Referenzbereichs",
+        "recommended": "Paarung im empfohlenen Fenster",
+        "reference": "Eingegebene Paarung innerhalb des Referenzbereichs"
+      },
+      "stress": {
+        "outward": "Lösende Kraft"
+      },
+      "lip": {
+        "tssTitle": "TSS gerade Seitenwand (kein Wulsthaken)",
+        "tssDescription": "Die Retention hängt von den Abmessungen des Wulstsitzes und der Wulstpassung ab",
+        "tcTitle": "TC mechanischer Perlenhaken",
+        "tcDescription": "Haken stützt den Wulst · Modell und Druckgrenzen bestätigen"
+      },
+      "beadCore": {
+        "title": "Perlenkern",
+        "description": "Behält die Wulstabmessungen bei und unterstützt die Wulstsitzpassung"
+      },
+      "tireLabels": {
+        "critical": "Reifen: {tireWidth} mm (außerhalb des normalen Montagebereichs)",
+        "recommended": "Reifen: {tireWidth} mm (innerhalb des für diese Verwendung empfohlenen Fensters)",
+        "reference": "Reifen: {tireWidth} mm (normaler Referenzbereich)"
+      },
+      "footer": {
+        "critical": "Der ausgewählte {tireWidth} mm-Reifen liegt außerhalb des ISO-Normbereichs ({tireWidth}–{tireWidth} mm) für eine {tireWidth} mm-Felge.",
+        "recommended": "Eingegebene Paarung: {rimWidth} mm Felgeninnenbreite und {rimWidth} mm Reifen liegen innerhalb des empfohlenen Fensters ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERT] Kompatibilitätshinweis: {tireWidth} mm liegt innerhalb des {tireWidth} mm-Referenzbereichs ({tireWidth}–{tireWidth} mm) und außerhalb des bevorzugten Fensters.",
+        "reverseRecommended": "Die am besten geeigneten Innenbreiten für diesen Reifen: {options}. Das Diagramm zeigt die Option {options} mm.",
+        "reverseReference": "Es wurde kein empfohlenes Fenster gefunden. Referenz-Innenweiten: {options}. Das Diagramm zeigt die Option {options} mm.",
+        "empty": "Geben Sie eine gültige Breite ein, um den Status anzuzeigen."
+      }
+    },
+    "examples": {
+      "title": "Beispiele für feste Kombinationen",
+      "description": "Diese festen Kombinationen erklären die Statusbezeichnungen; Das obige Ergebnis wird mit Ihrer aktuellen Auswahl aktualisiert.",
+      "critical": {
+        "title": "Hookless · 25 mm Innenbreite × 28 mm Reifen",
+        "description": "Die ISO-Tabelle kombiniert eine 25-mm-Felge mit 29–71-mm-Reifen; 28 mm liegen unter dieser Grenze."
+      },
+      "reference": {
+        "title": "Hookless · 21 mm Innenbreite × 31 mm Reifen",
+        "description": "Die ISO-Tabelle kombiniert eine 21-mm-Felge mit 25–65-mm-Reifen. Ein 31-mm-Reifen liegt in diesem normalen Bereich, außerhalb des bestehenden 28–30-mm-Empfehlungsfensters."
+      },
+      "recommended": {
+        "title": "Hookless · 25 mm Innenbreite × 32 mm Reifen",
+        "description": "Ein 32-mm-Reifen liegt sowohl im ISO-Normbereich von 29–71 mm als auch im bestehenden Empfehlungsbereich von 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Trennen Sie zuerst TSS von TC.",
+        "body": "Beide Eingaben verwenden hier die gleiche Nominalbreitentabelle. Die Anforderungen an den Wulstsitz und den Reifentyp von TSS und TC müssen weiterhin separat geprüft werden; Eine Breitenpaarung gewährt keine genaue Produktinstallationsgenehmigung."
+      },
+      "nominalWidth": {
+        "title": "Ausgewählte Breite wird direkt verwendet",
+        "body": "Der ausgewählte Millimeterwert wird direkt als Reifenbreite verwendet; es wird nicht nochmals um die Felgeninnenweite verbreitert. Bestätigen Sie die tatsächlichen Maße und Produktspezifikationen für die Installation."
+      },
+      "aeroProjection": {
+        "title": "105 % erklärt nur ein Aero-Ziel",
+        "body": "Das Verhältnis beträgt hier die Reifenbreite bei etwa 105 % der Felgenaußenbreite; Die abgeleitete äußere Felgenbreite ist eine Anzeigereferenz für die Aeroform und kein modellspezifisches Ergebnis, eine Druckgrenze oder eine Sicherheitsgrenze für die Wulstrückhaltung."
+      }
+    },
+    "checklist": {
+      "title": "Führen Sie diese Prüfungen vor der Installation durch",
+      "items": {
+        "exactSpecifications": "Überprüfen Sie das Felgenmodell, das Reifenmodell, ETRTO, BSD und die Kompatibilitätshinweise des Herstellers.",
+        "pressureLimits": "Verwenden Sie die strengsten Grenzwerte für Felge, Reifen, Laufradsatz und Fahrrad. Dieses Modell generiert keine Druckbegrenzung.",
+        "installationCheck": "Überprüfen Sie nach dem Aufpumpen, ob die Wulstlinie gleichmäßig sitzt, prüfen Sie, ob es wackelt, und bestätigen Sie den Abstand zwischen Rahmen und Gabel."
+      }
+    }
+  },
+  "seo": {
+    "title": "Reifen- und Felgenbreitenrechner: ETRTO 2024-Kompatibilitätstabelle",
+    "description": "Finden Sie die beste Reifen- oder Felgeninnenbreite, überprüfen Sie die ISO 5775-Bereiche und simulieren Sie die hakenlose Passform. Vergleichen Sie das ETRTO 2024-Diagramm von DT Swiss und Schwalbe.",
+    "articleSection": "Reifen- und Felgengrößenreferenz",
+    "articleBody": "Normale Bereiche werden in der Quellbreitenmatrix nach ISO 5775-1:2023 nachgeschlagen, während der Projektalgorithmus separat eine beste Größe auswählt. Benutzer können ihre ausgewählte Paarung simulieren. Die TSS- und TC-Tabellen von DT Swiss und die im Mai 2024 veröffentlichte ETRTO 2024-Tabelle mit möglichen Kombinationen von Schwalbe verfügen über separate Referenzregister zum Vergleich und zur Quellenangabe, ohne dass eine Berechnungsfunktion oder eine genaue Produktzertifizierung erforderlich ist.",
+    "datasetName": "Referenzmodell für Reifen- und Felgentechnik mit DT Swiss-Vergleichsmatrix",
+    "datasetDescription": "Normale Breiten werden in der ISO 5775-1:2023-Quellmatrix nachgeschlagen. Der Projektalgorithmus wählt separat eine beste Größe aus. DT Swiss-Tabellen sind statische veröffentlichte Referenzdaten, die zum Vergleich und zur Quellenangabe verwendet werden.",
+    "measurementTechnique": "Normale Bereiche verwenden direkt die nominale Reifenbreiten- und Felgenbreitenmatrix ohne Interpolation. Für die besten Größen gelten separate Projektregeln. DT Swiss-Zeilen werden in diesem Referenzabschnitt wie veröffentlicht ohne Anpassungsberechnung oder Interpolation angezeigt.",
+    "tireWidthVariable": "Reifenbreite",
+    "rimWidthVariable": "Innenbreite der Felge",
+    "sourceProperty": "Quelle",
+    "sourceDateProperty": "Datum der Quellenprüfung"
+  },
+  "methodology": {
+    "title": "DT Swiss Vergleichsnote",
+    "unavailable": "Die Backend-Referenzmatrix ist vorübergehend nicht verfügbar. Die Seite hält die Methode und Sicherheitsgrenzen sichtbar und ersetzt keine Beispielberechnungswerte.",
+    "source": "Quelle: {source}; überprüft auf {source}.",
+    "provenance": "Veröffentlichte Basis: {provenance}",
+    "body": "Die DT Swiss-Tabelle zeigt breite Kombinationen aus dem veröffentlichten Material. Mögliche Zeilen und interpolierte Werte dienen lediglich als Vergleichsreferenzen; Sie entscheiden nicht über das oben genannte technische Modell und sind nicht für eine bestimmte Felge, einen bestimmten Reifen oder einen bestimmten Radsatz zertifiziert. Beachten Sie bei der Installation die genauen Modellgrenzen.",
+    "version": "Modellversion: {modelVersion}. Die folgenden Einschränkungen ergeben sich aus demselben Backend-Vertrag.",
+    "limitations": {
+      "modelSpecificCertification": "Dies ist ein DT Swiss-Referenztabellenergebnis, keine Zertifizierung für einen bestimmten Reifen, ein bestimmtes Felgenmodell oder einen bestimmten Radsatz.",
+      "possibleReferenceStatus": "Zeilen, die als möglich markiert sind, sind nur Referenzanker; Sie werden nie wie empfohlen umbenannt.",
+      "interpolationProjection": "Interpolierte Breiten sind mathematische Projektionen zwischen Diagrammzeilen und müssen anhand der genauen Herstellerangaben überprüft werden.",
+      "displayOnlyMetrics": "Die eingegebene Reifenbreite und der zu 105 % abgeleitete Zielwert für die Außenbreite der Felge sind Anzeigereferenzen, keine gemessenen Abmessungen oder Sicherheitsgrenzen."
+    }
+  },
+  "standards": {
+    "title": "Herstellerstandards",
+    "description": "Die folgenden Tabellen zeigen DT Swiss-Reifen- und Felgeninnenbreitenkombinationen für Hookless- (TSS) und Hooked-Systeme (TC) als Vergleichsreferenz. Ihre Sortimente dienen als allgemeine Orientierungshilfe und ersetzen keine Montageinformationen für ein bestimmtes Felgen- und Reifenmodell; Beachten Sie bei der Installation die geltenden Grenzwerte des Herstellers.",
+    "recommended": "Empfohlene Kombination",
+    "possible": "Mögliche Kombination (Referenz)",
+    "legendDescription": "Empfohlene Kombinationen sind von DT Swiss bevorzugte Paarungen. Mögliche Kombinationen bleiben Diagrammreferenzen; Sie dürfen nicht als Empfehlungen umgekennzeichnet oder als modellspezifische Zertifizierung behandelt werden.",
+    "hooklessTitle": "Hookless / Tubeless Straight Side (TSS)",
+    "hookedTitle": "Hooked / Tubeless Crotchet (TC)",
+    "captionHookless": "DT Swiss Hookless TSS empfohlen und mögliche Kombinationen von Reifenbreite und Felgeninnenbreite",
+    "captionHooked": "DT Swiss Hooked TC empfohlen und mögliche Kombinationen von Reifenbreite und Felgeninnenbreite",
+    "headers": {
+      "tireWidthMm": "Reifenbreite (mm)",
+      "tireWidthInch": "Reifenbreite (Zoll)",
+      "recommendedRim": "Empfohlene Felgeninnenbreite (mm)",
+      "possibleRim": "Mögliche Referenz-Felgeninnenbreite (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Quelldiagrammbilder",
+    "hooklessAlt": "Empfehlungstabelle für die Innenbreite der DT Swiss Hookless TSS-Felge",
+    "hookedAlt": "Empfehlungstabelle für die Innenbreite der DT Swiss Hooked TC-Felge",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "HOOKED (TC)"
+  },
+  "helper": {
+    "noneShown": "Keine"
+  }
+}

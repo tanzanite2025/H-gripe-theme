@@ -1,0 +1,30 @@
+{
+  "title": "Testiraportti",
+  "sections": "Testiraporttiosat",
+  "tabs": {
+    "rim": {
+      "label": "vannetesti",
+      "description": "Vanteen testausasiakirjat ja vaatimustenmukaisuusviitteet."
+    },
+    "wheelset": {
+      "label": "Pyöräsarjatesti",
+      "description": "Pyöräsarjan testausraportit ja validointitiedot."
+    },
+    "tension": {
+      "label": "jännitys",
+      "description": "Puhui kireystavoitteet, -alueet ja rakennetarkistukset."
+    },
+    "assembly": {
+      "label": "Pyöränrakennus ja laatutarkastukset",
+      "authorByline": "Tekijä: {author}",
+      "description": "Noudata jokaista pyörän rakennusvaihetta nauhoituksesta ja kiristämisestä kiristämiseen, jännityksenpoistoon ja lopputarkastukseen. Katso, kuinka pinnojen kireys, loppuminen ja lautanen tarkistetaan.",
+      "searchTitle": "Pyörän rakentaminen, pinnan kireys ja laatutarkastukset",
+      "searchImageAlt": "Pinnojen kireyden tarkistus pyörän rakentamisen ja säätöjen aikana",
+      "breadcrumbHome": "Etusivu",
+      "structuredDataAssemblyName": "Pyöräsarjan asennusohjeet",
+      "structuredDataAssemblyDescription": "Kattaa komponenttien valmistelun, pinnojen nauhoituksen ja nippojen asennuksen, progressiivisen kiristyksen, kiristyksen, jännityksenpoiston sekä lopputarkastuksen ja pyörän lautasen.",
+      "structuredDataTensionName": "Pyörän pinnan kireysstandardi",
+      "structuredDataTensionDescription": "Selittää vetopuolen kireyden vertailualueet ajajan painon ja käytön mukaan, tyypilliset sivujen väliset erot ja kuinka korjaamo tarkistaa jännitysrajat ja vakauden."
+    }
+  }
+}

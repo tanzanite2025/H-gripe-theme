@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Come scegliere una camera d'aria per bicicletta",
+    "summary": "Abbina la gamma di diametro e larghezza ETRTO del tuo pneumatico, verifica la compatibilità dei fori del cerchio Presta, Schrader o Dunlop e scegli tra butile, lattice e TPU. Utilizza il calcolatore della profondità del cerchio per confrontare le lunghezze delle valvole, l'impugnatura della testa della pompa e gli estensori prima dell'acquisto.",
+    "publisher": "Pubblicato da {brand}",
+    "breadcrumbLabel": "Pangrattato",
+    "home": "Casa",
+    "tools": "Strumenti",
+    "tireGuides": "Guide per pneumatici",
+    "contentsLabel": "In questa pagina",
+    "contents": {
+      "size": "Taglia ed ETRTO",
+      "valves": "Tipi di valvole",
+      "materials": "Materiali e modelli",
+      "installation": "Dettagli di installazione",
+      "calculator": "Calcolatore della lunghezza della valvola",
+      "references": "Riferimenti del produttore"
+    }
+  },
+  "references": {
+    "title": "Riferimenti del produttore e limiti di montaggio",
+    "source1": {
+      "title": "Schwalbe: dimensioni pneumatici ed ETRTO",
+      "description": "Spiega le marcature della larghezza del pneumatico e del diametro della sede del tallone, oltre alla compatibilità delle dimensioni del pneumatico e del cerchio."
+    },
+    "source2": {
+      "title": "Tubolito: Domande frequenti sul tubo in TPU",
+      "description": "Fornisce istruzioni di installazione, riparazione e gonfiaggio specifiche del prodotto. Tubolito ammette la CO2, ma rileva una perdita di gas più rapida; controlla le istruzioni per il tuo tubo particolare."
+    },
+    "scope": "Queste fonti supportano la spiegazione delle taglie e le indicazioni sul TPU specifiche del prodotto. Il calcolatore utilizza un modello di riferimento, non una certificazione misurata di un cerchione, di una valvola o di una guarnizione. Confermare le dimensioni effettive, i limiti di calore dei freni a cerchione, il design del nucleo della valvola e la compatibilità con la CO2 con il relativo produttore."
+  },
+  "calculatorInstructions": {
+    "title": "Come utilizzare il calcolatore della lunghezza della valvola",
+    "steps": {
+      "measureRim": {
+        "name": "Misurare la profondità del cerchio",
+        "text": "Inserisci la profondità del cerchio in millimetri secondo le specifiche del produttore del cerchio o la tua misura. Controllare il passaggio della valvola e la base della valvola: la profondità nominale del cerchio da sola non descrive ogni profilo del cerchio."
+      },
+      "measurePumpGrip": {
+        "name": "Controlla la presa della testa della pompa",
+        "text": "Inserisci la lunghezza diritta e accessibile della valvola che la testa della pompa deve afferrare e sigillare. Utilizzare i requisiti per la testa della propria pompa anziché dare per scontato che tutte le pompe necessitino della stessa esposizione."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Consentire l'incertezza della misurazione",
+        "text": "Imposta l'incertezza della profondità del bordo per rappresentare la tolleranza di misurazione. Rivedi l'esposizione e il margine nell'intervallo risultante."
+      },
+      "chooseSelectionMode": {
+        "name": "Confronta la selezione automatica e manuale",
+        "text": "Utilizza la modalità automatica per una raccomandazione di riferimento. Passare alla modalità manuale per testare una particolare combinazione di valvola base ed estensore."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Rivedere l'esposizione e la matrice di riferimento",
+        "text": "Confrontare la lunghezza esposta e il margine di adattamento con la matrice. Preferire una combinazione con una presa della pompa sufficiente in tutto l'intervallo di incertezza."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Confermare l'effettiva vestibilità della valvola e dell'estensore",
+        "text": "Controllare se il nucleo della valvola è rimovibile e quale prolunga progetta i supporti del tubo. Confermare la filettatura, le guarnizioni e le istruzioni di installazione con il produttore prima di acquistare o gonfiare."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Sezioni guida camera d'aria",
+    "introduction": "Introduzione",
+    "introductionDescription": "Rivedere le informazioni di base su dimensioni, valvola, materiale e modello prima di aprire la calcolatrice.",
+    "calculator": "Calcolatrice",
+    "calculatorDescription": "Immettere la profondità del bordo e i parametri della testa della pompa per rivedere la lunghezza della valvola, gli estensori e l'esposizione effettiva."
+  },
+  "steps": {
+    "size": {
+      "title": "Scegli la tua taglia",
+      "description": "Tutte le informazioni necessarie sulle dimensioni, come ETRTO o pollici, possono essere trovate sul fianco del pneumatico.",
+      "etrtoExample": "Esempio: 28-622 indica una larghezza nominale del pneumatico di 28 mm e un diametro della sede del tallone di 622 mm. Scegli un tubo specificato per lo stesso diametro 622 mm e una gamma di larghezze che include 28 mm.",
+      "widthRangeExample": "Una camera d'aria contrassegnata con 25–32-622 include un pneumatico 28-622 entro l'intervallo di larghezza indicato. Un tubo 35–47-622 no; condividere il diametro di 622 mm non è sufficiente.",
+      "markingCaution": "700C e le etichette in pollici da sole non stabiliscono l'intervallo di larghezza corretto. Confermare la marcatura ETRTO e l'elenco di compatibilità del produttore del tubo, quindi verificare la compatibilità della valvola e del sistema frenante.",
+      "markingsLink": "Impara a leggere le marcature dei pneumatici ETRTO, pollici e 700C"
+    },
+    "valve": {
+      "title": "Seleziona il tipo di valvola"
+    },
+    "model": {
+      "title": "Scegli Materiale e Modello"
+    }
+  },
+  "actions": {
+    "findTube": "Trova il mio tubo"
+  },
+  "valves": {
+    "introduction": "Identificare prima la forma della valvola, quindi verificare la compatibilità dal diametro minimo effettivo del foro del cerchio. Il tipo di valvola, la dimensione del foro e la guarnizione tubeless devono corrispondere; La dimensione degli pneumatici da sola non è sufficiente.",
+    "imageOverviewAlt": "Tipi e lunghezze delle valvole della camera d'aria Schwalbe: Schrader, Dunlop e Presta",
+    "av": {
+      "type": "Auto/Schrader",
+      "description": "Solitamente utilizza un foro di circa 8.5 mm. Trovato su alcune mountain bike e biciclette da pendolare dotate di camere d'aria; utilizzare una testa della pompa compatibile con Schrader.",
+      "fit": "Controllo adattamento: conferma che il cerchio supporti esplicitamente un foro Schrader/AV; non allargare un foro né forzare una valvola grande in un cerchio Presta."
+    },
+    "dv": {
+      "type": "Dunlop / Boschi",
+      "description": "Una valvola tradizionale presente sulle bici da città e su alcune biciclette europee. Le dimensioni del foro e la bulloneria di fissaggio possono variare in base alla versione del cerchio e della valvola, quindi l'aspetto da solo non è sufficiente.",
+      "fit": "Controllo adattamento: misurare il foro del cerchio e confermare le specifiche della valvola; non applicare la misurazione AV o SV alla cieca."
+    },
+    "sv": {
+      "type": "Presta / francese",
+      "description": "Solitamente utilizza un foro di circa 6 mm. Comune su bici da strada, bici da ghiaia e molti cerchi in carbonio profondo; le lunghezze native includono 40, 50, 60, 80 e 100 mm.",
+      "fit": "Controllo della vestibilità: le ruote tubeless da strada, da ghiaia e da mountain bike tradizionali utilizzano in genere Presta. Rispettare le specifiche della valvola originale del cerchio quando si sceglie una camera d'aria e controllare il diametro del foro e la lunghezza della valvola."
+    },
+    "measure": {
+      "title": "Come posso verificare quale valvola è adatta al cerchio?",
+      "stepOne": "Controllare l'etichetta del cerchio, il manuale o le specifiche del produttore per Presta/SV, Schrader/AV o Dunlop/DV. Per un cerchio tubeless, verificare anche la base della valvola e il profilo di tenuta.",
+      "stepTwo": "Rimuovere il pneumatico e la camera d'aria, quindi misurare con un calibro la parte più stretta del foro del cerchio. Non misurare la svasatura esterna, lo smusso, la rondella o l'esterno della base della valvola.",
+      "stepThree": "Confrontare il foro misurato con gli intervalli di riferimento riportati di seguito, quindi verificare la forma della radice della valvola del tubo e le istruzioni del produttore del cerchio. Quando la dimensione non è certa, mantenere le specifiche della valvola originale del cerchio.",
+      "warning": "Un foro troppo piccolo può pizzicare la valvola o impedirne il passaggio; un foro troppo grande fa sì che la valvola si muova e logori la radice del tubo. Non forare da soli un cerchio in carbonio più grande. Utilizzare un riduttore, una rondella o un anello di tenuta solo quando supportato dal produttore."
+    },
+    "holeReference": {
+      "title": "Riferimento diametro foro valvola cerchio",
+      "headers": {
+        "valve": "Valvola",
+        "diameter": "Tipico foro effettivo minimo"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta/SV",
+          "diameter": "Circa 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Circa 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Spesso vicino a 8.5 mm; confermare la specifica esatta"
+        }
+      },
+      "note": "Questi sono valori di riferimento comuni, non uno standard universale. Smussi, rondelle e base della valvola possono modificare l'adattamento effettivo."
+    },
+    "tubeless": {
+      "title": "Quale valvola dovrebbe utilizzare una camera d'aria in un cerchio tubeless?",
+      "description": "Le ruote tubeless da strada, gravel e mountain bike tradizionali utilizzano in genere Presta. Quando si monta una camera d'aria, rispettare le specifiche della valvola originale del cerchio e scegliere una valvola sufficientemente lunga per la profondità del cerchio e la testa della pompa. Verificare inoltre che il pneumatico e il cerchio supportino l'installazione con una camera d'aria."
+    }
+  },
+  "materials": {
+    "title": "Scegli prima il percorso del materiale",
+    "description": "Il materiale modifica la ritenzione dell'aria, il peso, la sensazione di installazione e la manutenzione. Dopo aver scelto un materiale, verificare la dimensione, la lunghezza della valvola e la compatibilità del cerchio.",
+    "butyl": {
+      "title": "Butile",
+      "description": "La ritenzione d'aria stabile, la struttura durevole, i costi e la manutenzione semplici lo rendono adatto per il pendolarismo, l'allenamento e la maggior parte delle ruote di tutti i giorni.",
+      "fit": "Sceglilo quando l'affidabilità e la facilità di manutenzione vengono prima di tutto."
+    },
+    "latex": {
+      "title": "Lattice",
+      "description": "Può offrire una sensazione di rotolamento e un peso attraenti, ma di solito richiede un gonfiaggio più frequente e un'installazione attenta per evitare pizzicature o torsioni.",
+      "fit": "Sceglilo quando ti senti a tuo agio con controlli e manutenzioni più frequenti."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "I ciclisti con tute leggere e compatte si sono concentrati sul peso ridotto e su un piccolo ricambio. Seguire le istruzioni del marchio per la riparazione, le radici delle valvole e i controdadi.",
+      "fit": "Sceglilo dopo aver confermato i requisiti di installazione, riparazione e accessori della valvola del modello esatto."
+    }
+  },
+  "advanced": {
+    "title": "Conoscenza a prova di fallimento a livello tecnico",
+    "description": "Due controlli di assemblaggio facili da perdere che influiscono direttamente sulla durata della radice della valvola e sul gonfiaggio affidabile sui cerchioni profondi.",
+    "carbonValveHole": {
+      "title": "Le frese con bordo in carbonio possono tagliare il collo di una valvola in TPU",
+      "description": "Molti tubi in TPU ultraleggeri hanno pareti intorno a 0.3 mm, ma lo spessore esatto dipende dal modello. Un foro della valvola del cerchio in carbonio non finito, una bavatura o uno stelo metallico allentato possono creare un taglio alla radice della valvola durante il gonfiaggio e la guida.",
+      "rule": "Ispezionare il foro visivamente e al tatto prima del montaggio. Utilizzare una rondella o un anello di tenuta per il foro della valvola che corrisponda alle specifiche del produttore del cerchio; non forzare mai un tubo attraverso una bava."
+    },
+    "co2Seal": {
+      "title": "L'inflazione di CO₂ può ridurre la scarsa tenuta dell'estensore",
+      "description": "La rapida espansione della CO₂ può raffreddare la valvola e sigillarla bruscamente. Un O-ring ordinario o di scarsa qualità, o un nastro di tenuta filettato improvvisato, possono indurirsi, restringersi o presentare perdite durante un gonfiaggio rapido.",
+      "rule": "Per un estensore RVC, utilizzare un sigillo OEM esplicitamente classificato per CO₂ e basse temperature. Se le specifiche consentono FKM (fluoroelastomero), seguire le istruzioni sulla compatibilità di guarnizioni ed estensori; un'etichetta FKM da sola non è una garanzia universale."
+    }
+  },
+  "fitment": {
+    "title": "Profondità del cerchio, lunghezza della valvola e montaggio dell'estensione",
+    "description": "Stimare la profondità di passaggio della valvola dalla profondità nominale del bordo, quindi controllare l'effettiva esposizione della valvola dal tubo e dall'estensore. L'offset 6.5 mm e le soglie di presa della testata configurabili sono parametri del modello di riferimento; confermare le specifiche esatte del cerchio, della camera d'aria e della pompa prima dell'installazione.",
+    "loading": "Caricamento dei risultati del montaggio della valvola dal backend...",
+    "error": "Il servizio di montaggio valvole è temporaneamente non disponibile. Riprova a breve.",
+    "visuals": {
+      "title": "Passaggio valvola e diagramma di esposizione",
+      "description": "Il bordo grigio, la valvola nativa scura e l'estensore blu si aggiornano con la profondità del bordo e la modalità di selezione.",
+      "ariaLabel": "Diagramma della profondità del cerchio, della valvola della camera d'aria, dell'estensore e della lunghezza effettiva esposta",
+      "rimBase": "Riferimento base BSD",
+      "outerLip": "Offset del labbro esterno",
+      "passageLabel": "Profondità di passaggio a {rimDepth} mm",
+      "tubeRoot": "Radice tubolare",
+      "tubeBody": "Corpo della camera d'aria",
+      "valveStem": "Valvola nativa {valve} mm",
+      "extender": "+{extender} prolunga da mm",
+      "exposed": "Esposto {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Modalità di selezione",
+      "automaticMode": "Raccomandazione intelligente",
+      "manualMode": "Controllo manuale della vestibilità",
+      "rimDepth": "Profondità nominale del bordo",
+      "rimDepthRange": "Inserisci un numero intero compreso tra {min}–{max} mm; il cursore si regola in incrementi di 1 mm.",
+      "measurementNoteTitle": "Conferma la base di misurazione",
+      "measurementNote": "Inserisci la profondità nominale del cerchio del produttore del cerchio, non il diametro esterno del pneumatico. Il ±{tolerance} mm selezionato viene controllato su entrambi i limiti dell'intervallo; confermare l'esatta sezione del cerchio quando lo stato cambia nell'intervallo.",
+      "pumpHeadGripDepth": "Profondità di presa testa pompa",
+      "pumpHeadGripDepthRange": "Quantità di stelo della valvola che la testa della pompa deve sostenere in modo affidabile: {min}–{max} mm.",
+      "rimDepthUncertainty": "Incertezza della misura della profondità del bordo",
+      "rimDepthUncertaintyRange": "Rivedere la stessa impostazione alla profondità nominale ± il valore selezionato (0–{max} mm).",
+      "baseValveLength": "Lunghezza valvola tubo nativa",
+      "extenderLength": "Lunghezza prolunga",
+      "noExtender": "Nessun estensore"
+    },
+    "status": {
+      "optimal": {
+        "title": "Esposizione comoda",
+        "description": "La lunghezza totale attuale è {totalLength}, con {clearance} mm di lunghezza della valvola esposta oltre il bordo. A {preferredExposure} mm o più, la testa della pompa solitamente ha una presa più stabile."
+      },
+      "marginal": {
+        "title": "L'esposizione è marginale",
+        "description": "La lunghezza totale attuale è {totalLength}, con {clearance} mm di lunghezza della valvola esposta oltre il bordo. Raggiunge il riferimento presa testa pompa {gripDepth} mm ma lascia poco margine. Un foro della valvola incassata o una testa della pompa diversa potrebbero richiedere una lunghezza maggiore."
+      },
+      "unsafe": {
+        "title": "L'esposizione è troppo breve",
+        "description": "La lunghezza totale attuale è {totalLength}, con solo {clearance} mm di lunghezza della valvola esposti oltre il bordo. Al di sotto di {gripDepth} mm, non forzare la testa della pompa sulla valvola. Utilizzare una camera d'aria più lunga o una prolunga compatibile."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Profondità di passaggio stimata",
+      "passageFormula": "Profondità del bordo {rimDepth} mm − offset bordo esterno {offset} mm",
+      "totalValveLength": "Lunghezza totale assemblata",
+      "totalValveWithExtender": "Nativo {valve} mm + prolunga {extender} mm",
+      "totalValveWithoutExtender": "Solo valvola a tubo nativo",
+      "minimumRequiredLength": "Totale minimo richiesto",
+      "preferredMinimumLength": "Totale preferito",
+      "lengthMargins": "Margine minimo {minimumMargin}; margine di lunghezza preferita {preferredMargin}",
+      "pumpHeadGripDepth": "Profondità di presa testa pompa",
+      "preferredExposure": "Lunghezza esposta preferita",
+      "exposedLength": "Lunghezza effettiva esposta",
+      "exposedFormula": "Lunghezza totale assemblato − profondità di passaggio",
+      "recommendation": "Raccomandazione attuale",
+      "automaticRecommendation": "La combinazione di riferimento viene selezionata dall'intervallo di profondità del bordo.",
+      "manualSelection": "Le combinazioni manuali servono per verificare il gioco e non sostituiscono le specifiche del produttore."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Il backend ha selezionato la valvola nativa più corta che raggiunge il totale minimo richiesto di {minimumLength} mm.",
+      "shortestExtenderAssemblyReachesMinimum": "La valvola nativa da sola non raggiunge il totale minimo richiesto di {minimumLength} mm, quindi il backend ha selezionato l'assieme supportato più corto che lo fa.",
+      "manualCombination": "Questa è una combinazione manuale; il backend calcola i suoi margini ma non lo tratta come una raccomandazione automatica."
+    },
+    "uncertainty": {
+      "title": "Revisione dell'intervallo degli errori di misurazione",
+      "description": "L'assemblaggio attuale viene ricontrollato da {lower} a {upper} mm di profondità del cerchio (nominale ±{uncertainty} mm).",
+      "lowerBound": "Limite inferiore · {rimDepth} mm",
+      "upperBound": "Limite superiore · {rimDepth} mm",
+      "exposedLength": "Esposizione efficace",
+      "minimumMargin": "Margine minimo",
+      "stable": "Lo stato rimane {status} per tutto l'intervallo di misurazione selezionato.",
+      "unstable": "Lo stato cambia entro l'intervallo selezionato; utilizzare il caso peggiore ({status}) e rimisurare prima dell'installazione."
+    },
+    "share": {
+      "title": "Condividi questo calcolo",
+      "description": "Il collegamento memorizza gli input di calcolo correnti nell'URL; non memorizza prodotti o inventario.",
+      "copy": "Copia il collegamento dei risultati",
+      "copied": "Link copiato",
+      "error": "Impossibile copiare il collegamento. Copia invece l'URL della pagina dalla barra degli indirizzi."
+    },
+    "alternatives": {
+      "title": "Confronta gli assiemi utilizzabili",
+      "description": "Si tratta di gruppi di riferimento calcolati dal backend per la profondità del cerchio corrente, non di prodotti specifici. Fare clic su uno per caricarlo nel controllo di adattamento manuale.",
+      "referenceBadge": "Solo lunghezza",
+      "automaticBadge": "Scelta del backend",
+      "assemblySuffix": "assemblaggio",
+      "total": "Totale {total} mm",
+      "margin": "Margine minimo {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} tubo a valvola corta da mm",
+      "standardValve": "Tubo valvola {valve} mm",
+      "mediumValve": "Tubo valvola {valve} mm",
+      "highRimValve": "{valve} tubo valvola a bordo profondo mm",
+      "mediumValveWithExtender": "Tubo {valve} mm + Prolunga RVC {extender} mm",
+      "highRimValveWithExtender": "Tubo {valve} mm + prolunga RVC {extender} mm"
+    },
+    "matrix": {
+      "title": "Riferimento per la profondità del bordo e l'esposizione della valvola",
+      "description": "Fare clic su una riga per caricare la profondità del bordo nel controllo di adattamento sopra. Ciascuna cella mostra l'esposizione effettiva stimata per quella lunghezza della valvola nativa.",
+      "referenceBadge": "Modello di riferimento",
+      "rimDepth": "Profondità del bordo",
+      "passageDepth": "Profondità di passaggio",
+      "minimumRequiredLength": "Totale minimo richiesto",
+      "recommendation": "Configurazione consigliata"
+    },
+    "structure": {
+      "title": "Confermare prima la struttura del nucleo della valvola",
+      "options": {
+        "removableCore": {
+          "label": "Nucleo rimovibile",
+          "title": "Nucleo valvola rimovibile (RVC)",
+          "description": "Il nucleo può essere rimosso con lo strumento corretto, consentendo di spostare il nucleo originale all'estremità esterna di un estensore per i normali controlli di gonfiaggio e pressione.",
+          "rule": "Per un cerchio profondo che potrebbe necessitare di un estensore, dare la priorità a una camera d'aria esplicitamente contrassegnata come avente un nucleo della valvola rimovibile."
+        },
+        "fixedCore": {
+          "label": "Nucleo fisso",
+          "title": "Nucleo valvola fisso",
+          "description": "Il nucleo è rivettato o formato come un unico pezzo con lo stelo della valvola e non può essere trasferito utilizzando una configurazione RVC.",
+          "rule": "Non trattare un estensore generico come un estensore RVC; confermare prima le istruzioni del tubo e dell'estensione."
+        },
+        "rvcExtender": {
+          "label": "Prolunga RVC",
+          "title": "Gruppo prolunga RVC",
+          "description": "Rimuovere il nucleo originale, installarlo nella parte superiore dell'estensore e completare le fasi di tenuta e serraggio specificate dal prodotto.",
+          "rule": "Calcolare l'estensore insieme alla profondità del cerchio e al gioco della testa della pompa invece di controllare solo la lunghezza totale."
+        },
+        "rootProtection": {
+          "label": "Protezione dalle radici",
+          "title": "Protezione radice valvola e foro cerchio",
+          "description": "La radice del tubo dovrebbe essere posizionata in modo naturale e il foro del bordo dovrebbe essere liscio. Sui cerchi in carbonio, utilizzare un elemento protettivo o anti-sonaglio solo quando il produttore del cerchio lo consiglia.",
+          "rule": "Stringere delicatamente a mano il dado esterno; non utilizzare pinze né tirare con forza la radice del tubo."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Insidie dell'assemblaggio",
+      "items": {
+        "shortValve": {
+          "title": "L'esposizione della valvola è troppo breve",
+          "description": "Quando lo stelo esposto è troppo piccolo, la testa della pompa potrebbe non superare il collo del nucleo in modo affidabile e potrebbe scivolare o piegare lo spillo della valvola durante il gonfiaggio.",
+          "rule": "Obiettivo almeno 15 mm; per cerchi profondi, passare a una valvola nativa più lunga o utilizzare un estensore RVC compatibile."
+        },
+        "overTightenedLocknut": {
+          "title": "Controdado troppo stretto",
+          "description": "Un serraggio eccessivo trasforma piccoli movimenti tra il foro del cerchio e il tubo in tensione alla radice del tubo, aumentando il rischio di perdite lente e strappi.",
+          "rule": "Ruota il dado in posizione con due dita e segui le istruzioni del produttore del tubo."
+        },
+        "fixedCoreExtender": {
+          "title": "Utilizzo di un extender su un nucleo fisso",
+          "description": "Un tubo con nucleo fisso solitamente non è in grado di spostare il nucleo originale sulla parte superiore di un estensore RVC, il che può causare errori di lettura della pressione o perdite del giunto.",
+          "rule": "Prima di acquistare un bordo profondo, verificare la compatibilità del nucleo rimovibile e dell'estensore."
+        },
+        "carbonHole": {
+          "title": "Foro valvola bordo grezzo",
+          "description": "Le sbavature o uno stelo metallico allentato nel foro di un cerchio in carbonio possono creare rumore e usurare gradualmente la radice della valvola.",
+          "rule": "Ispezionare il foro e l'adattamento dello stelo, quindi seguire le indicazioni del produttore del cerchio per le parti protettive o anti-vibrazione."
+        }
+      }
+    },
+    "disclaimer": "Si tratta di un modello di selezione di riferimento basato sulla formula fornita in questa pagina, non di una certificazione per un modello specifico di cerchio, camera d'aria o pompa. Verificare le dimensioni del pneumatico, il diametro del foro della valvola del cerchione, la struttura del nucleo della valvola, la pressione massima e le istruzioni del produttore prima dell'installazione."
+  },
+  "models": {
+    "standard": {
+      "title": "Standard",
+      "description": "Ritenzione dell'aria affidabile, gomma ad elevata purezza e spessore della parete uniforme."
+    },
+    "airPlus": {
+      "title": "Air Plus",
+      "description": "Le pareti più spesse trattengono l'aria più a lungo e forniscono una migliore protezione dalle forature."
+    },
+    "extralight": {
+      "title": "Extraleggero / XXLight",
+      "description": "Peso ridotto per le gare. Disponibile in taglie selezionate."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Grande volume con peso ridotto."
+    },
+    "downhill": {
+      "title": "Discesa",
+      "description": "Estremamente robusto, con base rinforzata e protezione antitaglio della valvola."
+    }
+  }
+}

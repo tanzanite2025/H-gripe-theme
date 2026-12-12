@@ -8,6 +8,12 @@ import (
 	"github.com/gin-gonic/gin"
 )
 
+const (
+	// A catalog edit can upload several finish and logo swatches in one session.
+	catalogMediaUploadRequestsPerMinute = 12
+	catalogMediaUploadBurst             = 8
+)
+
 func registerProductRoutes(
 	authenticated *gin.RouterGroup,
 	productHandler *ProductHandler,
@@ -107,6 +113,8 @@ func registerProductRoutes(
 	productsGroup := authenticated.Group("/products")
 	productsGroup.Use(middleware.RequirePermission(auth.PermProductView))
 	{
+		productsGroup.GET("/carbon-rim-sales-variant-template", productHandler.DownloadCarbonRimSalesVariantExcelTemplate)
+		productsGroup.POST("/carbon-rim-sales-variant-template/preview", middleware.RequirePermission(auth.PermProductEdit), productHandler.PreviewCarbonRimSalesVariantExcelImport)
 		productsGroup.GET("", productHandler.ListProducts)
 		productsGroup.GET("/stats", productHandler.GetProductStats)
 		productsGroup.GET("/customs-summary", productHandler.GetCustomsSummary)
@@ -282,15 +290,15 @@ func registerMediaAndPreflightRoutes(
 		mediaGroup.GET("/assets", mediaHandler.ListAssets)
 		mediaGroup.GET("/assets/library-partition-counts", mediaHandler.CountMediaAssetsByLibraryPartition)
 		operationalUploads := mediaGroup.Group("/uploads")
-		operationalUploads.Use(middleware.RequirePermission(auth.PermMediaCreate), middleware.RateLimitByUserPerMinute(3, 2))
-		operationalUploads.POST("/business-drafts/catalog", middleware.RequireAnyPermission(auth.PermProductCreate, auth.PermProductEdit), mediaHandler.UploadBusinessDraftMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorCatalog))
-		operationalUploads.POST("/business-drafts/content", middleware.RequireAnyPermission(auth.PermContentCreate, auth.PermContentEdit), mediaHandler.UploadBusinessDraftMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorContent))
-		operationalUploads.POST("/business-drafts/website-profile", middleware.RequirePermission(auth.PermSettingsEdit), mediaHandler.UploadBusinessDraftMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorWebsiteProfile))
-		operationalUploads.POST("/catalog", middleware.RequireAnyPermission(auth.PermProductCreate, auth.PermProductEdit), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorCatalog))
-		operationalUploads.POST("/content", middleware.RequireAnyPermission(auth.PermContentCreate, auth.PermContentEdit), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorContent))
-		operationalUploads.POST("/website-profile", middleware.RequirePermission(auth.PermSettingsEdit), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorWebsiteProfile))
-		operationalUploads.POST("/shared", mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorShared))
-		operationalUploads.POST("/customer-service-reusable", middleware.RequirePermission(auth.PermTicketEdit), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorReusableCustomerService))
+		operationalUploads.Use(middleware.RequirePermission(auth.PermMediaCreate))
+		operationalUploads.POST("/business-drafts/catalog", middleware.RequireAnyPermission(auth.PermProductCreate, auth.PermProductEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadBusinessDraftMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorCatalog))
+		operationalUploads.POST("/business-drafts/content", middleware.RequireAnyPermission(auth.PermContentCreate, auth.PermContentEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadBusinessDraftMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorContent))
+		operationalUploads.POST("/business-drafts/website-profile", middleware.RequirePermission(auth.PermSettingsEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadBusinessDraftMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorWebsiteProfile))
+		operationalUploads.POST("/catalog", middleware.RequireAnyPermission(auth.PermProductCreate, auth.PermProductEdit), middleware.RateLimitByUserPerMinute(catalogMediaUploadRequestsPerMinute, catalogMediaUploadBurst), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorCatalog))
+		operationalUploads.POST("/content", middleware.RequireAnyPermission(auth.PermContentCreate, auth.PermContentEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorContent))
+		operationalUploads.POST("/website-profile", middleware.RequirePermission(auth.PermSettingsEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorWebsiteProfile))
+		operationalUploads.POST("/shared", middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorShared))
+		operationalUploads.POST("/customer-service-reusable", middleware.RequirePermission(auth.PermTicketEdit), middleware.RateLimitByUserPerMinute(3, 2), mediaHandler.UploadOperationalMediaAssetForAuthorizedOrigin(media.MediaUploadOriginAdministratorReusableCustomerService))
 		mediaGroup.GET("/assets/:id/file", mediaHandler.ServeAssetFile)
 		mediaGroup.GET("/assets/:id/copyright-evidence", middleware.RequirePermission(auth.PermMediaEdit), mediaHandler.ExportCopyrightEvidence)
 		mediaGroup.GET("/assets/:id/references", mediaHandler.GetAssetReferences)

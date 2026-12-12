@@ -1,7 +1,8 @@
 <template>
   <section v-if="positions.length" class="hub-selected-sku-facts" data-hub-selected-sku-facts>
     <p v-if="specification?.model">{{ specification.model }}</p>
-    <p v-if="specification?.riding_uses?.length">{{ specification.riding_uses.map(key => getProductRidingUseDisplayLabel(key, locale)).join(' / ') }}</p>
+    <p v-if="ridingUseLabels?.length">{{ ridingUseLabels.join(' / ') }}</p>
+    <p v-else-if="specification?.riding_uses?.length">{{ specification.riding_uses.map(key => getProductRidingUseDisplayLabel(key, locale)).join(' / ') }}</p>
     <div v-if="manufacturerProductIdentifier || standardProductIdentifier" class="hub-selected-sku-facts__position">
       <h3>{{ isChinese ? '本 SKU 识别码' : 'SKU identifiers' }}</h3>
       <dl>
@@ -27,7 +28,7 @@ import { getProductRidingUseDisplayLabel } from '~/utils/productDetail/productRi
 import { useI18n } from '#imports'
 import type { BicycleAxleInterfaceStandardReference, HubVariantPositionConfiguration, HubVariantSpecification } from '~/types/productDetail'
 
-const props = defineProps<{ specification?: HubVariantSpecification | null; axleInterfaceStandards?: BicycleAxleInterfaceStandardReference[]; manufacturerProductIdentifier?: string; standardProductIdentifier?: string }>()
+const props = defineProps<{ specification?: HubVariantSpecification | null; ridingUseLabels?: string[]; axleInterfaceStandards?: BicycleAxleInterfaceStandardReference[]; manufacturerProductIdentifier?: string; standardProductIdentifier?: string }>()
 const { locale } = useI18n()
 const isChinese = computed(() => locale.value === 'zh_cn')
 

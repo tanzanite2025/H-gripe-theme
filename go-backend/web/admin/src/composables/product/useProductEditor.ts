@@ -1,7 +1,7 @@
 import { createWheelsetSalesVariantAxleInterfaceForm, normalizeWheelsetSalesVariantAxleInterfaceForSubmission } from '@/modules/product/salesVariantSharedAxleInterfaceCatalogFormValuesAndValidation'
 import { validateProductDeclarationIdentifiers } from '@/modules/product/productRequiredMerchantManufacturerAndOptionalStandardIdentifierValidation'
 import { computed, reactive, ref } from 'vue'
-import { createEmptyCarbonRimSpecificationForm, createEmptyCarbonRimVariantSpecificationForm, normalizeCarbonRimSpecificationForSubmission, normalizeCarbonRimVariantSpecificationForSubmission, validateCarbonRimDedicatedProductSubmission } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
+import { createCarbonRimSpecificationFormFromProduct, createCarbonRimVariantSpecificationFormFromProduct, createEmptyCarbonRimSpecificationForm, createEmptyCarbonRimVariantSpecificationForm, includeExistingCarbonRimVariantValuesInOptionCatalog, normalizeCarbonRimSpecificationForSubmission, normalizeCarbonRimVariantSpecificationForSubmission, validateCarbonRimDedicatedProductSubmission } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
 import { createBicycleTireProductFormValuesFromSchwalbeCatalogItem, createEmptyBicycleTireSpecificationForm, normalizeBicycleTireSpecificationForSubmission, validateBicycleTireDedicatedProductSubmission } from '@/modules/product/bicycleTireDedicatedSpecificationFormValuesAndValidation'
 import { createEmptyWheelsetSpecificationForm, createWheelsetSpecificationFormFromProduct, normalizeWheelsetSpecificationForSubmission, validateWheelsetDedicatedProductSubmission } from '@/modules/product/wheelsetDedicatedProductSpecificationFormValuesAndValidation'
 import { createEmptyHubSpecificationForm, createEmptyHubVariantSpecificationForm, createHubSpecificationFormFromProduct, createHubVariantSpecificationFormFromProduct, normalizeHubSpecificationForSubmission, normalizeHubVariantSpecificationForSubmission, validateHubDedicatedProductSubmission } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
@@ -12,18 +12,11 @@ import {
   normalizeCarbonSpokeSpecificationForSubmission,
   validateCarbonSpokeSpecificationForSubmission,
 } from '@/modules/product/carbonSpokeDedicatedProductSpecificationFormValuesAndValidation'
-import { resolveCarbonSpokesRequiredSystemCategory } from '@/modules/product/carbonSpokesRequiredSystemCategorySelection'
 import { toast } from 'vue-sonner'
 import productApi from '@/api/products'
-import productCategoryApi from '@/api/productCategories'
-import { requireCarbonRimSystemCategory, buildCarbonRimRequiredSystemCategoryDisplayPath } from '@/modules/product/carbonRimRequiredSystemCategorySelection'
-import { requireBicycleTireSystemCategory, buildBicycleTireSystemCategoryDisplayPath } from '@/modules/product/bicycleTireRequiredSystemCategorySelection'
-import { requireWheelsetSystemCategory, buildWheelsetSystemCategoryDisplayPath } from '@/modules/product/wheelsetRequiredSystemCategorySelection'
-import { requireSpokesSystemCategory, buildSpokesSystemCategoryDisplayPath } from '@/modules/product/spokesRequiredSystemCategorySelection'
-import { requireSpokeNipplesSystemCategory, buildSpokeNipplesSystemCategoryDisplayPath } from '@/modules/product/spokeNipplesRequiredSystemCategorySelection'
-import { requireHubSystemCategory, buildHubSystemCategoryDisplayPath } from '@/modules/product/hubRequiredSystemCategorySelection'
 import schwalbeTireCatalogApi, { type SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import { useProductMediaManager } from '@/composables/product/useProductMediaManager'
+import { useProductEditorRequiredSystemCategories } from '@/composables/product/useProductEditorRequiredSystemCategories'
 import { buildProductMediaFormValues } from '@/lib/productMedia'
 import axios from '@/utils/axios'
 import type { ProductFormRecord } from '@/modules/product/productEditorTypes'
@@ -95,55 +88,22 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     return /^[A-Z]{3}$/.test(code) ? code : defaultPrimaryCurrency
   }
 
-  const carbonRimSystemCategoryDisplayPath = ref('')
-  const carbonSpokeSystemCategoryDisplayPath = ref('')
-  const bicycleTireSystemCategoryDisplayPath = ref('')
-  const wheelsetSystemCategoryDisplayPath = ref('')
-  const spokesSystemCategoryDisplayPath = ref('')
-  const spokeNipplesSystemCategoryDisplayPath = ref('')
-  const hubSystemCategoryDisplayPath = ref('')
-  const loadRequiredCarbonSpokeSystemCategory = async () => {
-    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
-    const { category, displayPath } = resolveCarbonSpokesRequiredSystemCategory(categories)
-    carbonSpokeSystemCategoryDisplayPath.value = displayPath
-    return category
-  }
-  const loadRequiredCarbonRimSystemCategory = async () => {
-    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
-    const category = requireCarbonRimSystemCategory(categories)
-    carbonRimSystemCategoryDisplayPath.value = buildCarbonRimRequiredSystemCategoryDisplayPath(categories)
-    return category
-  }
-  const loadRequiredBicycleTireSystemCategory = async () => {
-    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
-    const category = requireBicycleTireSystemCategory(categories)
-    bicycleTireSystemCategoryDisplayPath.value = buildBicycleTireSystemCategoryDisplayPath(categories)
-    return category
-  }
-  const loadRequiredWheelsetSystemCategory = async () => {
-    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
-    const category = requireWheelsetSystemCategory(categories)
-    wheelsetSystemCategoryDisplayPath.value = buildWheelsetSystemCategoryDisplayPath(categories)
-    return category
-  }
-  const loadRequiredSpokesSystemCategory = async () => {
-    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
-    const category = requireSpokesSystemCategory(categories)
-    spokesSystemCategoryDisplayPath.value = buildSpokesSystemCategoryDisplayPath(categories)
-    return category
-  }
-  const loadRequiredSpokeNipplesSystemCategory = async () => {
-    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
-    const category = requireSpokeNipplesSystemCategory(categories)
-    spokeNipplesSystemCategoryDisplayPath.value = buildSpokeNipplesSystemCategoryDisplayPath(categories)
-    return category
-  }
-  const loadRequiredHubSystemCategory = async () => {
-    const categories = (await productCategoryApi.list({ include_disabled: true })).flat
-    const category = requireHubSystemCategory(categories)
-    hubSystemCategoryDisplayPath.value = buildHubSystemCategoryDisplayPath(categories)
-    return category
-  }
+  const {
+    carbonRimSystemCategoryDisplayPath,
+    carbonSpokeSystemCategoryDisplayPath,
+    bicycleTireSystemCategoryDisplayPath,
+    wheelsetSystemCategoryDisplayPath,
+    spokesSystemCategoryDisplayPath,
+    spokeNipplesSystemCategoryDisplayPath,
+    hubSystemCategoryDisplayPath,
+    loadRequiredCarbonSpokeSystemCategory,
+    loadRequiredCarbonRimSystemCategory,
+    loadRequiredBicycleTireSystemCategory,
+    loadRequiredWheelsetSystemCategory,
+    loadRequiredSpokesSystemCategory,
+    loadRequiredSpokeNipplesSystemCategory,
+    loadRequiredHubSystemCategory,
+  } = useProductEditorRequiredSystemCategories()
   const schwalbeTireCatalogItems = ref<SchwalbeTireCatalogItem[]>([])
   const schwalbeTireCatalogLoading = ref(false)
   const schwalbeTireCatalogError = ref('')
@@ -152,6 +112,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
   const dialogVisible = ref(false)
   const dialogMode = ref<'create' | 'edit'>('create')
   const submitting = ref(false)
+  const productEditorSuccessfulSaveRevision = ref(0)
   const formErrors = reactive<Record<string, string>>({})
 
   const productForm = reactive<ProductFormRecord>({
@@ -287,7 +248,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
 
   const buildVariantFormValues = (product: any) => {
     const variants = (product.variants || []).map((variant: any, index: number) => createEmptyVariant({
-      carbon_rim_specification: variant.carbon_rim_specification ? { ...createEmptyCarbonRimVariantSpecificationForm(), ...variant.carbon_rim_specification } : undefined,
+      carbon_rim_specification: product.product_type === 'carbon_rim' ? createCarbonRimVariantSpecificationFormFromProduct(variant.carbon_rim_specification) : undefined,
       hub_variant_specification: product.product_type === 'hub'
         ? createHubVariantSpecificationFormFromProduct(variant.hub_variant_specification)
         : undefined,
@@ -336,6 +297,8 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
 
   const ensureDefaultVariantIsEnabled = () => {
     if (!productForm.variants.length) return
+    const currentDefaultIndex = productForm.variants.findIndex((variant: any) => variant.is_default)
+    if (productForm.status === 'inactive' && currentDefaultIndex >= 0) return
     const activeDefaultIndex = productForm.variants.findIndex((variant: any) => variant.is_default && variant.is_active !== false)
     if (activeDefaultIndex >= 0) return
     const firstActiveIndex = productForm.variants.findIndex((variant: any) => variant.is_active !== false)
@@ -377,7 +340,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       }))
   }
 
-  const buildProductPayload = () => ({
+  const buildProductTypeSpecificationsPayload = () => ({
     product_type: productForm.product_type || undefined,
     carbon_rim_specification: productForm.product_type === 'carbon_rim' ? normalizeCarbonRimSpecificationForSubmission(productForm.carbon_rim_specification) : undefined,
     bicycle_tire_specification: productForm.product_type === 'bicycle_tire' ? normalizeBicycleTireSpecificationForSubmission(productForm.bicycle_tire_specification) : undefined,
@@ -389,11 +352,21 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       ? normalizeCarbonSpokeSpecificationForSubmission(productForm.carbon_spoke_specification)
       : undefined,
     generic_product_schema: productForm.product_type === '' ? normalizeGenericProductSchemaForSubmission(productForm.generic_product_schema) : undefined,
+  })
+
+  const buildProductBaseInformationPayload = () => ({
     id: productForm.id,
     product_category_id: productForm.product_category_id,
     brand_id: productForm.brand_id,
-    after_sales_template_id: productForm.after_sales_template_id,
-    packaging_template_id: productForm.packaging_template_id,
+    name: productForm.name.trim(),
+    slug: productForm.slug.trim(),
+    description: productForm.description,
+    short_description: productForm.short_description,
+    currency: validCurrencyCodeOrDefault(productForm.currency),
+    locale: productForm.locale,
+  })
+
+  const buildProductCustomsInformationPayload = () => ({
     customs_classification_profile_id: productForm.customs_classification_profile_id || null,
     hs_code: String(productForm.hs_code || '').trim(),
     cn_code: String(productForm.cn_code || '').trim(),
@@ -402,16 +375,39 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     merchant_product_identifier: String(productForm.merchant_product_identifier || '').trim(),
     manufacturer_product_identifier: String(productForm.manufacturer_product_identifier || '').trim(),
     standard_product_identifier: String(productForm.standard_product_identifier || '').trim(),
-    name: productForm.name.trim(),
-    slug: productForm.slug.trim(),
-    description: productForm.description,
-    short_description: productForm.short_description,
-    currency: validCurrencyCodeOrDefault(productForm.currency),
+  })
+
+  const buildProductPublishingConfigurationPayload = () => ({
+    after_sales_template_id: productForm.after_sales_template_id,
+    packaging_template_id: productForm.packaging_template_id,
     status: productForm.status,
-    locale: productForm.locale,
     featured: productForm.featured,
-    variants: normalizeFormVariants(),
-    media: normalizeFormMedia()
+  })
+
+  const buildProductSalesVariantsPayload = () => {
+    const variants = normalizeFormVariants()
+    const savedVariants = productForm.product_type === 'carbon_rim' && productForm.status === 'inactive'
+      ? variants.filter((variant: any) => variant.sku)
+      : variants
+    return {
+      ...(productForm.product_type === 'carbon_rim'
+        ? { carbon_rim_specification: normalizeCarbonRimSpecificationForSubmission(productForm.carbon_rim_specification) }
+        : {}),
+      variants: savedVariants,
+    }
+  }
+
+  const buildProductMediaPayload = () => ({
+    media: normalizeFormMedia(),
+  })
+
+  const buildProductPayload = () => ({
+    ...buildProductTypeSpecificationsPayload(),
+    ...buildProductBaseInformationPayload(),
+    ...buildProductCustomsInformationPayload(),
+    ...buildProductSalesVariantsPayload(),
+    ...buildProductMediaPayload(),
+    ...buildProductPublishingConfigurationPayload(),
   })
 
   const validateForm = (payload: any) => {
@@ -435,12 +431,13 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     if (payload.cn_code && !/^\d{8}$/.test(payload.cn_code)) formErrors.cn_code = 'CN Code 必须是 8 位数字'
     if (payload.country_of_origin && !/^[A-Z]{2}$/.test(payload.country_of_origin)) formErrors.country_of_origin = '请输入 2 位国家代码，例如 CN'
     if (payload.customs_description.length > 255) formErrors.customs_description = '英文报关品名不能超过 255 个字符'
-    if (!payload.variants.length && !(['spoke', 'spoke_nipple'].includes(payload.product_type) && payload.status === 'inactive')) formErrors.variants = '请至少添加一个 SKU 变体'
+    const allowIncompleteCarbonRimDraft = payload.product_type === 'carbon_rim' && payload.status === 'inactive'
+    if (!payload.variants.length && !allowIncompleteCarbonRimDraft && !(['spoke', 'spoke_nipple'].includes(payload.product_type) && payload.status === 'inactive')) formErrors.variants = '请至少添加一个 SKU 变体'
     else if (payload.variants.some((variant: any) => !variant.sku)) formErrors.variants = '每个变体都必须填写 SKU'
     else if (new Set(payload.variants.map((variant: any) => variant.sku.toLowerCase())).size !== payload.variants.length) formErrors.variants = '变体 SKU 不能重复'
-    else if (payload.variants.some((variant: any) => Number(variant.price) <= 0)) formErrors.variants = '每个变体价格必须大于 0'
+    else if (!allowIncompleteCarbonRimDraft && payload.variants.some((variant: any) => Number(variant.price) <= 0)) formErrors.variants = '每个变体价格必须大于 0'
     else if (payload.variants.some((variant: any) => Number(variant.stock) < 0)) formErrors.variants = '变体库存不能为负数'
-    else if (payload.variants.length > 0 && !payload.variants.some((variant: any) => variant.is_active !== false)) formErrors.variants = '请至少启用一个 SKU 变体'
+    else if (payload.status !== 'inactive' && payload.variants.length > 0 && !payload.variants.some((variant: any) => variant.is_active !== false)) formErrors.variants = '请至少启用一个 SKU 变体'
     if (productForm.media.some((item: any) => !String(item.url || '').trim())) formErrors.media = '媒体条目必须填写 URL，空条目请删除'
     else if (payload.media.filter((item: any) => item.media_type === 'image' && item.is_primary).length > 1) formErrors.media = '商品主图只能设置一张'
     if (Object.keys(formErrors).length > 0) {
@@ -611,6 +608,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     if (productType === 'carbon_rim') {
       productForm.product_type = productType
       productForm.product_category_id = carbonRimCategoryID
+      productForm.status = 'inactive'
       productForm.carbon_rim_specification = createEmptyCarbonRimSpecificationForm()
       productForm.variants = [createEmptyVariant({ is_default: true })]
     }
@@ -689,9 +687,17 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       toast.error(error instanceof Error ? error.message : '获取商品详情失败，请重试后再编辑')
       return
     }
+    const variants = buildVariantFormValues(detail)
+    const carbonRimSpecification = detail.product_type === 'carbon_rim'
+      ? includeExistingCarbonRimVariantValuesInOptionCatalog(
+        createCarbonRimSpecificationFormFromProduct(detail.carbon_rim_specification),
+        variants,
+      )
+      : null
+
     Object.assign(productForm, {
       product_type: detail.product_type || '',
-      carbon_rim_specification: detail.carbon_rim_specification ? { ...createEmptyCarbonRimSpecificationForm(), ...detail.carbon_rim_specification } : null,
+      carbon_rim_specification: carbonRimSpecification,
       bicycle_tire_specification: detail.bicycle_tire_specification ? { ...createEmptyBicycleTireSpecificationForm(), ...detail.bicycle_tire_specification } : (detail.product_type === 'bicycle_tire' ? createEmptyBicycleTireSpecificationForm() : null),
       wheelset_specification: detail.product_type === 'wheelset' ? createWheelsetSpecificationFormFromProduct(detail.wheelset_specification) : null,
       hub_specification: detail.product_type === 'hub' ? createHubSpecificationFormFromProduct(detail.hub_specification) : null,
@@ -723,7 +729,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
       status: detail.status || 'active',
       locale: detail.locale || resolveDefaultLocale(),
       featured: Boolean(detail.featured),
-      variants: buildVariantFormValues(detail),
+      variants,
       media: buildProductMediaFormValues(detail)
     })
 	if (detail.product_type === 'bicycle_tire') {
@@ -812,6 +818,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
         const saved = savedProduct.variants?.find((item: any) => item.sku === variant.sku)
         if (saved) variant.id = saved.id
       })
+      productEditorSuccessfulSaveRevision.value += 1
       const afterSaveResult = await notifyProductSaved(savedProduct, savedMode)
       if (!afterSaveResult.keepDialogOpen) dialogVisible.value = false
       await refreshProducts()
@@ -843,6 +850,7 @@ export const useProductEditor = (options: Record<string, any> = {}) => {
     dialogVisible,
     dialogMode,
     submitting,
+    productEditorSuccessfulSaveRevision,
     formErrors,
     productForm,
     uploadingMedia,

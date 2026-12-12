@@ -23,16 +23,18 @@
     <Table class="min-w-[1420px]">
       <TableHeader>
         <TableRow>
-          <TableHead class="sticky left-0 z-30 w-11 bg-card">
-            <Checkbox
-              :model-value="selectionState"
-              aria-label="选择当前页商品"
-              @update:model-value="emit('toggle-all-products', $event)"
-            />
+          <TableHead class="sticky left-0 z-30 w-11 min-w-11 max-w-11 px-0 first:pl-0 text-center bg-card">
+            <div class="flex justify-center">
+              <Checkbox
+                :model-value="selectionState"
+                aria-label="选择当前页商品"
+                @update:model-value="emit('toggle-all-products', $event)"
+              />
+            </div>
           </TableHead>
           <TableHead class="sticky left-11 z-20 w-24 border-r border-border/60 bg-card">操作</TableHead>
           <TableHead class="w-16">ID</TableHead>
-          <TableHead class="w-36">SKU</TableHead>
+          <TableHead class="w-[9rem] min-w-[9rem] max-w-[9rem]">SKU</TableHead>
           <TableHead class="w-20">图片</TableHead>
           <TableHead>商品名称</TableHead>
           <TableHead class="w-32">品牌</TableHead>
@@ -54,12 +56,14 @@
         </TableEmpty>
 
         <TableRow v-for="product in products" :key="product.id" class="group">
-          <TableCell class="sticky left-0 z-20 bg-card group-hover:bg-muted/50">
-            <Checkbox
-              :model-value="isProductSelected(product.id)"
-              :aria-label="`选择商品 ${product.name}`"
-              @update:model-value="emit('toggle-product', product, $event)"
-            />
+          <TableCell class="sticky left-0 z-20 w-11 min-w-11 max-w-11 px-0 first:pl-0 text-center bg-card group-hover:bg-muted/50">
+            <div class="flex justify-center">
+              <Checkbox
+                :model-value="isProductSelected(product.id)"
+                :aria-label="`选择商品 ${product.name}`"
+                @update:model-value="emit('toggle-product', product, $event)"
+              />
+            </div>
           </TableCell>
           <TableCell class="sticky left-11 z-10 w-24 border-r border-border/60 bg-card group-hover:bg-muted/50">
             <div class="flex items-center gap-1">
@@ -100,23 +104,20 @@
             </div>
           </TableCell>
           <TableCell class="font-mono text-[14px] font-bold text-muted-foreground">{{ product.id }}</TableCell>
-          <TableCell class="max-w-36">
-            <div v-if="skuEntries(product).length" class="flex max-w-36 flex-wrap gap-1" :title="skuTitle(product)">
+          <TableCell class="w-[9rem] min-w-[9rem] max-w-[9rem]">
+            <div v-if="skuEntries(product).length" class="min-w-0 max-w-full" :title="skuTitle(product)">
               <span
-                v-for="entry in skuEntries(product)"
-                :key="entry.sku"
+                v-if="primarySkuEntry(product)"
                 :class="[
-                  'max-w-full break-all rounded-md border px-1.5 py-0.5 font-mono text-[14px] font-bold leading-tight',
-                  entry.isDefault
+                  'block max-w-full truncate rounded-md border px-1.5 py-0.5 font-mono text-[14px] font-bold leading-tight',
+                  primarySkuEntry(product)?.isDefault
                     ? 'border-admin-selected-border bg-admin-selected-soft text-admin-selected'
-                    : entry.isInactive
+                    : primarySkuEntry(product)?.isInactive
                       ? 'border-border/50 bg-muted/30 text-muted-foreground/60'
                       : 'border-border bg-muted/40 text-muted-foreground',
                 ]"
               >
-                {{ entry.sku }}
-                <span v-if="entry.isDefault" class="ml-1 text-[14px] font-black">默认</span>
-                <span v-else-if="entry.isInactive" class="ml-1 text-[14px] font-black">停用</span>
+                {{ primarySkuEntry(product)?.sku }}
               </span>
             </div>
             <span v-else class="font-mono text-[14px] font-bold text-muted-foreground/80">-</span>
@@ -265,6 +266,10 @@ const skuTitle = (product: ProductRecord): string => {
   return skuEntries(product)
     .map((entry) => `${entry.sku}${entry.isDefault ? ' (默认)' : entry.isInactive ? ' (停用)' : ''}`)
     .join('\n')
+}
+const primarySkuEntry = (product: ProductRecord): ProductSkuEntry | undefined => {
+  const entries = skuEntries(product)
+  return entries.find((entry) => entry.isDefault) || entries[0]
 }
 const formatDate = (dateString: unknown): string => dateString ? new Date(dateString as string | number | Date).toLocaleString('zh-CN') : '-'
 const formatMoney = (amount: unknown, currency = 'USD'): string => {

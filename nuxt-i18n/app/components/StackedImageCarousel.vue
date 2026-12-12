@@ -5,6 +5,10 @@
       tabindex="0"
       @keydown.left.prevent="prev"
       @keydown.right.prevent="next"
+      @touchstart.passive="stackedImageSwipe.handleTouchStart"
+      @touchend.passive="stackedImageSwipe.handleTouchEnd"
+      @touchcancel="stackedImageSwipe.handleTouchCancel"
+      @click.capture="stackedImageSwipe.suppressClickAfterSwipe"
     >
       <!-- Navigation Dots -->
       <div class="tz-carousel-pagination absolute inset-x-0 top-2 z-40 px-4 sm:top-[14px]">
@@ -61,6 +65,7 @@
 
 <script setup lang="ts">
 import { ref, watch } from 'vue'
+import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHorizontalSwipeForMobilePaginatedCards'
 
 export interface CarouselItem {
   src?: string
@@ -83,6 +88,10 @@ const emit = defineEmits<{
 }>()
 
 const activeIndex = ref(props.modelValue ?? 0)
+const stackedImageSwipe = useHorizontalSwipeForMobilePaginatedCards((direction) => {
+  if (direction === 'next') next()
+  else prev()
+})
 
 watch(() => props.modelValue, (val) => {
   if (val !== undefined) activeIndex.value = val
@@ -145,3 +154,9 @@ defineExpose({
   goTo
 })
 </script>
+
+<style scoped>
+.tz-image-carousel {
+  touch-action: pan-y;
+}
+</style>

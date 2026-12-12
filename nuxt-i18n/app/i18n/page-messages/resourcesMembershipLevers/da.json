@@ -1,0 +1,44 @@
+{
+  "title": "Medlemsniveauer og pointregler",
+  "intro": "Gennemgå medlemsniveauer, rabatniveauer, optjeningsregler, indløsningssatser, henvisningsbelønninger og indtjekningsregler.",
+  "seoTitle": "Medlemsniveauer og pointregler",
+  "seoDescription": "Gennemgå medlemsniveauer, pointoptjeningsregler, indløsningssatser, henvisningsbelønninger og daglige check-in belønninger.",
+  "feedbackTitle": "Del din feedback om medlemsniveauer og point",
+  "feedbackSubtitle": "Fortæl os, om niveauregler, optjeningsregler, indløsning, henvisningsbelønninger eller indtjekningsdetaljer er klare.",
+  "levels": {
+    "title": "Medlemsniveauer",
+    "header": {
+      "level": "Niveau",
+      "pointsRequired": "Påkrævede point",
+      "discountRate": "Rabatsats"
+    },
+    "rows": {
+      "ordinary": "Almindelig",
+      "bronze": "Bronze",
+      "silver": "Sølv",
+      "gold": "Guld",
+      "platinum": "Platin",
+      "diamond": "Diamant"
+    }
+  },
+  "points": {
+    "title": "Punktregler",
+    "pointValueSingular": "{points} Punkt",
+    "pointsValue": "{points} Point",
+    "notConfigured": "Ikke konfigureret",
+    "purchaseEarn": "Ordregennemførelse",
+    "purchaseEarnRule": "{points} pr. 1 {currency} produktbeløb efter rabatter, tildelt efter ordreafslutning",
+    "purchaseEarnDisabled": "Indtjening ved køb er ikke aktiveret",
+    "invite": "Inviter nye brugere",
+    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisabled": "Pointindløsning er ikke aktiveret",
+    "checkin": "Daglig check-in",
+    "checkinBaseRule": "{base} pr. check-in",
+    "checkinMaxRule": "op til {max}",
+    "checkinStreakRule": "+{bonus} hver {interval} sammenhængende dag",
+    "checkinDisabled": "Daglige check-in-punkter er ikke aktiveret",
+    "referralDisplayRule": "Inviter får {referrer}; inviterede får {referee}",
+    "referralDisabled": "Henvisningspunkter er ikke aktiveret",
+    "redeem": "Indløsningsrate"
+  }
+}

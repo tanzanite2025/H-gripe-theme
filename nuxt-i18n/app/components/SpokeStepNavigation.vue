@@ -136,18 +136,24 @@ const { t } = useI18n()
 
 @media (max-width: 767px) {
   .spoke-step-navigation {
-    grid-template-columns: 2rem minmax(0, 1fr) 2rem;
+    grid-template-columns:
+      var(--tz-mobile-directional-arrow-button-size)
+      minmax(0, 1fr)
+      var(--tz-mobile-directional-arrow-button-size);
     gap: 0.3rem;
   }
 
   .spoke-step-navigation--has-trailing-slot {
-    grid-template-columns: 2rem minmax(0, 1fr) minmax(0, auto);
+    grid-template-columns:
+      var(--tz-mobile-directional-arrow-button-size)
+      minmax(0, 1fr)
+      minmax(0, auto);
   }
 
   .spoke-step-navigation__button {
-    width: 2rem;
-    height: 2rem;
-    min-height: 2rem;
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
+    min-height: var(--tz-mobile-directional-arrow-button-size);
     justify-content: center;
     padding: 0;
     font-size: 1rem;

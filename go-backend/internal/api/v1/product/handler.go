@@ -123,7 +123,13 @@ func (h *Handler) ListProducts(c *gin.Context) {
 	}
 
 	hasMore := hasMorePublicProductPage(total, params.Page, params.PageSize)
-	publicProductResponses := PublicProductsFromDomainWithLocaleAndDisplayCurrency(products, publicContext.DisplayCurrency, locale, h.mediaService)
+	publicProductResponses := PublicProductsFromDomainWithLocaleAndDisplayCurrencyAndRidingUseLabels(
+		products,
+		publicContext.DisplayCurrency,
+		locale,
+		h.productRidingUseLabelMap(locale),
+		h.mediaService,
+	)
 	h.attachReviewSummaries(publicProductResponses)
 	c.JSON(200, gin.H{
 		"code":      0,
@@ -183,7 +189,14 @@ func (h *Handler) GetProduct(c *gin.Context) {
 		return
 	}
 
-	publicProduct := PublicProductFromDomainWithLocaleAndRoutes(*product, publicContext.DisplayCurrency, publicContext.Locale, translationRoutes, h.mediaService)
+	publicProduct := PublicProductFromDomainWithLocaleAndRoutesAndRidingUseLabels(
+		*product,
+		publicContext.DisplayCurrency,
+		publicContext.Locale,
+		translationRoutes,
+		h.productRidingUseLabelMap(publicContext.Locale),
+		h.mediaService,
+	)
 	if h.productCategoryService != nil {
 		if breadcrumb, breadcrumbErr := h.productCategoryService.BuildProductBreadcrumb(*product, publicContext.Locale); breadcrumbErr == nil {
 			publicProduct.Breadcrumb = breadcrumb
@@ -201,6 +214,17 @@ func (h *Handler) GetProduct(c *gin.Context) {
 		"data":    publicProduct,
 		"context": publicContext.Response,
 	})
+}
+
+func (h *Handler) productRidingUseLabelMap(locale string) map[string]string {
+	if h == nil || h.productService == nil {
+		return nil
+	}
+	labels, err := h.productService.ProductRidingUseLabelMap(locale)
+	if err != nil {
+		return nil
+	}
+	return labels
 }
 
 func (h *Handler) resolvePublicShippingDetails(item productdomain.Product, publicContext publicProductContext) *PublicProductShippingDetails {

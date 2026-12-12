@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Aviso de seguridad importante",
+    "body": "Una instalación, uso o mantenimiento inadecuados pueden causar daños graves a las ruedas y representar un peligro para el ciclista. Para garantizar una experiencia de conducción confiable, lea y siga las instrucciones a continuación.",
+    "experienceNote": "Incluso si tiene años de experiencia en ciclismo o montaje de juegos de ruedas, estas instrucciones siguen siendo válidas para estos productos de fibra de carbono."
+  },
+  "installation": {
+    "title": "Instalación e inspección",
+    "professional": {
+      "title": "Instalación profesional",
+      "body": "Haga que un mecánico calificado instale el juego de ruedas. La incompatibilidad con los frenos o la transmisión puede dañar las ruedas o el cuadro."
+    },
+    "tire": {
+      "title": "Instalación de neumáticos",
+      "body": "Utilice únicamente los desmontables de plástico para neumáticos proporcionados. Las palancas de metal dañarán permanentemente la llanta. Para configuraciones sin cámara, confirme también el sistema de llanta y la aprobación del neumático, el límite de presión, el ancho de la cinta, la longitud de la válvula y el sellador antes de la instalación; Confirme en la cotización si la cinta y las válvulas se suministran con el pedido.",
+      "button": "Guía de instalación y neumáticos sin cámara abiertos"
+    },
+    "torque": {
+      "title": "Especificaciones de par",
+      "body": "Siga el torque recomendado por el fabricante para todos los pernos y ejes."
+    },
+    "brakePads": {
+      "title": "Pastillas de freno",
+      "body": "Use únicamente pastillas de freno específicas para llantas de carbono para evitar daños en la llanta."
+    }
+  },
+  "riding": {
+    "title": "Uso y conducción",
+    "weight": {
+      "title": "Límites de peso",
+      "body": "Siga estrictamente los límites máximos de peso/carga del ciclista. La sobrecarga provoca grietas en la llanta y riesgo de lesiones."
+    },
+    "road": {
+      "title": "Condiciones de la carretera",
+      "body": "Evite baches severos y grava. Es posible que los daños por impacto no sean visibles de inmediato.",
+      "note": "Después del impacto: limpie la llanta, retire el neumático e inspeccione cuidadosamente."
+    },
+    "braking": {
+      "title": "Técnica de frenado",
+      "body": "Evite frenar continuamente en descensos largos. Frene de forma intermitente para evitar que las llantas de carbono se sobrecalienten."
+    }
+  },
+  "maintenance": {
+    "title": "Mantenimiento regular",
+    "inspection": {
+      "title": "Inspección previa al viaje",
+      "items": [
+        "Revise las llantas en busca de grietas, protuberancias o delaminación.",
+        "Inspeccionar las pastillas de freno y retirar virutas de metal o piedras."
+      ]
+    },
+    "tension": {
+      "title": "Tensión de los radios",
+      "body": "Compruebe periódicamente que la tensión de los radios esté distribuida de forma uniforme.",
+      "button": "Abrir configuración de tensión de radios"
+    },
+    "cleaning": {
+      "title": "limpieza",
+      "body": "Utilice únicamente detergente neutro y un paño suave. No utilice ácidos fuertes, álcalis ni agua a alta presión."
+    }
+  },
+  "emergency": {
+    "title": "Prohibido y Emergencia",
+    "prohibited": {
+      "title": "Estrictamente prohibido",
+      "items": [
+        "Sin modificación de piezas no originales.",
+        "No lijar ni esmerilar con herramientas metálicas.",
+        "No se permite el almacenamiento a temperaturas extremas, como hornos o ambientes helados."
+      ]
+    },
+    "protocol": {
+      "title": "Protocolo de emergencia",
+      "bodyBefore": "Si aparecen grietas o se oyen ruidos anormales:",
+      "stop": "Deje de montar inmediatamente.",
+      "bodyAfter": "Después de cualquier caída, haga revisar las ruedas a fondo, aunque no se aprecien daños.",
+      "button": "Abrir política de garantía avanzada"
+    }
+  }
+}

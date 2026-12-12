@@ -789,7 +789,8 @@
     "increase": "Increase",
     "remove": "Remove",
     "done": "Done",
-    "shop": "Shop"
+    "shop": "Shop",
+    "socialLinks": "Liens vers les réseaux sociaux"
   },
   "company": {
     "nav": {
@@ -1189,15 +1190,23 @@
       "optionsLabel": "Choisir une langue"
     },
     "globalNavigationTransition": {
-      "ariaLabel": "Global content navigation",
-      "optionsLabel": "Choose a destination",
-      "trigger": "Open content navigation",
-      "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+      "ariaLabel": "Navigation de recherche de contenu",
+      "optionsLabel": "Choisissez une destination",
+      "trigger": "Ouvrir les options de recherche",
+      "triggerBody": "Choisissez Produits, FAQ, Pages ou Blog.",
+      "afterSalesTitle": "Service après-vente",
+      "afterSalesDescription": "Consultez les informations sur les retours, la garantie et le service après-vente.",
+      "afterSalesAction": "Voir les détails",
+      "contactSupportPrompt": "Des questions sur un achat ? Contactez-nous.",
+      "contactSupportAction": "Contacter l’assistance",
       "options": {
+        "products": "Produits",
+        "faq": "FAQ",
         "pages": "Pages",
-        "productsDescription": "Trouvez des produits par nom ou mot-clé.",
-        "faqDescription": "Recherchez dans les questions fréquentes et leurs réponses.",
-        "pagesDescription": "Trouvez des pages par titre, mot-clé ou URL.",
+        "blog": "Blog",
+        "productsDescription": "Recherchez des produits par nom ou mot-clé.",
+        "faqDescription": "Trouvez des réponses aux questions fréquentes.",
+        "pagesDescription": "Recherchez des pages par titre, mot-clé ou URL.",
         "blogDescription": "Parcourez les articles et les thèmes du blog."
       }
     }
@@ -1554,20 +1563,7 @@
     }
   },
   "storefrontDataNotice": {
-    "featuredProducts": {
-      "loading": {
-        "title": "Loading featured wheelsets",
-        "description": "Preparing the current selection."
-      },
-      "error": {
-        "title": "Featured wheelsets are unavailable",
-        "description": "Please retry or browse the complete wheelset collection."
-      },
-      "empty": {
-        "title": "No featured wheelsets yet",
-        "description": "Browse the complete wheelset collection while new recommendations are being prepared."
-      }
-    },
+
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",

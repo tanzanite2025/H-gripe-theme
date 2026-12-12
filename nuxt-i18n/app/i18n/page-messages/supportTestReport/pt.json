@@ -1,0 +1,30 @@
+{
+  "title": "Relatório de teste",
+  "sections": "Seções do relatório de teste",
+  "tabs": {
+    "rim": {
+      "label": "Teste de aro",
+      "description": "Documentos de teste de aro e referências de conformidade."
+    },
+    "wheelset": {
+      "label": "Teste de rodado",
+      "description": "Relatórios de testes de rodados e dados de validação."
+    },
+    "tension": {
+      "label": "Tensão",
+      "description": "Falou alvos de tensão, alcances e verificações de construção."
+    },
+    "assembly": {
+      "label": "Construção de rodas e verificações de qualidade",
+      "authorByline": "Por {author}",
+      "description": "Siga cada etapa de construção da roda, desde a amarração e tensionamento até a retificação, alívio de tensão e inspeção final. Veja como a tensão dos raios, o desvio e o prato são verificados.",
+      "searchTitle": "Construção de rodas, tensão dos raios e verificações de qualidade",
+      "searchImageAlt": "Verificação da tensão dos raios durante a construção e retificação da roda",
+      "breadcrumbHome": "Página inicial",
+      "structuredDataAssemblyName": "Instruções de montagem do rodado",
+      "structuredDataAssemblyDescription": "Abrange a preparação de componentes, amarração de raios e instalação de niple, tensionamento progressivo, retificação, alívio de tensão e inspeção final de excentricidade e prato de roda.",
+      "structuredDataTensionName": "Padrão de tensão do raio da roda",
+      "structuredDataTensionDescription": "Explica as faixas de referência de tensão do lado da transmissão por peso e uso do ciclista, a diferença típica entre os lados e como a oficina verifica os limites de tensão e a estabilidade."
+    }
+  }
+}

@@ -15,6 +15,10 @@
       :style="{ '--photo-wall-visible-columns': photoWallImagesPerPage }"
       aria-live="polite"
       aria-atomic="true"
+      @touchstart.passive="photoWallSwipe.handleTouchStart"
+      @touchend.passive="photoWallSwipe.handleTouchEnd"
+      @touchcancel="photoWallSwipe.handleTouchCancel"
+      @click.capture="photoWallSwipe.suppressClickAfterSwipe"
     >
       <figure
         v-for="(image, imageIndex) in configuredPhotoWallImages"
@@ -79,6 +83,7 @@
 import { computed, ref, useId, watch } from 'vue'
 import { useMediaQuery } from '@vueuse/core'
 import StorefrontImage from '~/components/StorefrontImage.vue'
+import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHorizontalSwipeForMobilePaginatedCards'
 
 export interface PhotoWallImage {
   id: string
@@ -112,6 +117,9 @@ const activePhotoWallPageIndex = ref(0)
 const configuredPhotoWallImages = computed(() => props.images.filter(image => image.src.trim()))
 const photoWallImagesPerPage = computed(() => isCompactPhotoWall.value ? 1 : Math.max(1, Math.floor(props.imagesPerPage)))
 const photoWallPageCount = computed(() => Math.ceil(configuredPhotoWallImages.value.length / photoWallImagesPerPage.value))
+const photoWallSwipe = useHorizontalSwipeForMobilePaginatedCards((direction) => {
+  selectPhotoWallPage(activePhotoWallPageIndex.value + (direction === 'next' ? 1 : -1))
+})
 // Render every photograph on the server so later groups retain crawlable images
 // and captions; inactive groups stay hidden until their pagination dot is selected.
 function isPhotoWallImageOnActivePage(imageIndex: number): boolean {
@@ -163,6 +171,7 @@ watch(photoWallPageCount, (pageCount) => {
   gap: 0.75rem;
   min-width: 0;
   min-height: 0;
+  touch-action: pan-y;
 }
 
 .reusable-photo-wall__image-frame,

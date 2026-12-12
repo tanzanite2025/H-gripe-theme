@@ -1,0 +1,309 @@
+{
+  "title": "Cara Memilih Tayar Yang Betul",
+  "tabs": {
+    "ariaLabel": "Bahagian panduan tayar dan rim",
+    "calculation": "Calculation",
+    "simulation": "Simulation",
+    "reference": "DT Rujukan Switzerland",
+    "schwalbeReference": "Rujukan Schwalbe"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe tayar dan rujukan lebar rim dalam",
+    "source": "Diterbitkan oleh Schwalbe · ETRTO 2024 · Mei 2024",
+    "description": "Jadual ini menyenaraikan kemungkinan gabungan lebar tayar dan lebar rim dalam untuk perbandingan. Saiz yang disenaraikan adalah gandingan lebar yang mungkin, bukannya pilihan yang sama sesuai. Lihat tab pengiraan untuk saiz terbaik.",
+    "hooklessTitle": "Keperluan tayar untuk rim sisi tanpa cangkuk / lurus",
+    "hooklessRestriction": "Rim sisi tanpa cangkuk atau lurus hanya boleh digabungkan dengan tayar TLE / TLR (Tubeless Easy / Tubeless Ready), tidak kira sama ada ia digunakan tanpa tiub atau dengan tiub. Ini terpakai kepada MTB, kerikil / salib, bandar / pelancongan dan basikal jalan raya.",
+    "tableCaption": "Schwalbe / ETRTO 2024 kemungkinan kombinasi lebar",
+    "tireWidthHeader": "Lebar tayar (mm)",
+    "rimWidthHeader": "Kemungkinan lebar rim dalam (mm)",
+    "manufacturerNote": "Nota asal: Sentiasa pertimbangkan spesifikasi tekanan udara maksimum dan jenis tayar (Tiubless / Jenis Tiub) pengeluar rim.",
+    "originalPageTitle": "Carta PDF asal",
+    "originalPageAlt": "Schwalbe's ETRTO 2024 kemungkinan kombinasi lebar rim dan lebar rim dalam: 13 baris lebar tayar, 19 lajur lebar rim, keperluan tayar tanpa cangkuk dan tarikh penerbitan 05/2024",
+    "originalPageCaption": "Carta Schwalbe asal · ETRTO Standard 2024 · 05/2024",
+    "datasetName": "Schwalbe menerbitkan ETRTO 2024 kemungkinan tayar dan kombinasi lebar rim dalam",
+    "datasetDescription": "Tiga belas baris kemungkinan gabungan yang ditranskripsikan daripada PDF Mei 2024 Schwalbe, meliputi lebar tayar 20–132 mm dan lebar rim dalam 15–100 mm. Rujukan ini mengekalkan keperluan TLE / TLR tanpa cangkuk asal dan nota pengilang."
+  },
+  "engineering": {
+    "eyebrow": "Pratonton berpasangan",
+    "title": "Simulasi muat tayar dan rim",
+    "description": "Pilih sistem rim, lebar dalam dan lebar tayar untuk melihat perkadaran dan status muat pasangan itu. Peraturan pemasangan dipadankan secara automatik dan rajah menyimpan dimensi pilihan anda.",
+    "sourceBadge": "Status keratan rentas dan muat",
+    "board": {
+      "statusSource": "Gandingan lebar: ISO 5775-1:2023 · Gambar rajah menunjukkan kombinasi pilihan anda",
+      "status": {
+        "badges": {
+          "critical": "[AMARAN] Blok model · luar julat rujukan",
+          "recommended": "[OK] BINTIK MANIS YANG OPTIMAL",
+          "reference": "[ALAT] ALERT · Julat TOLERANSI"
+        },
+        "criticalBelow": ": tayar {tireWidth} mm berada di bawah garisan permulaan {tireWidth} mm model untuk rim {tireWidth} mm, jadi keputusan ini tidak boleh digunakan sebagai kelulusan pemasangan. Sistem tanpa cangkuk juga memerlukan pemeriksaan keserasian TLE / tanpa cangkuk pembuat rim dan tayar yang tepat.",
+        "criticalAbove": ": tayar {tireWidth} mm melebihi had {tireWidth} mm model untuk rim {tireWidth} mm, jadi keputusan ini tidak boleh digunakan sebagai kelulusan pemasangan. Semak had rim, tayar dan bingkai yang tepat daripada pengeluar mereka.",
+        "recommended": "Rim {rimWidth} mm dan tayar {rimWidth}C terletak di dalam tingkap yang disyorkan model ({rimWidth}–{rimWidth} mm), memberikan beban sekata dan peralihan bahagian yang lebih stabil.",
+        "reference": "Rim {rimWidth} mm dan tayar {rimWidth}C terletak di dalam julat rujukan kejuruteraan ({rimWidth}–{rimWidth} mm), di luar titik manis pilihan. Hormati had tekanan bar {rimWidth} dan semak dokumentasi model yang tepat.",
+        "empty": "Masukkan lebar tayar integer yang sah untuk melihat keadaan keselamatan."
+      },
+      "metrics": {
+        "pressureLabel": "Rujukan tekanan",
+        "pressureNote": "Rujukan model sahaja · bukan had pembuat rim atau tayar",
+        "tubeLabel": "Tiub dalam yang disyorkan",
+        "certificationLabel": "Keperluan keserasian tayar",
+        "certification": {
+          "hookless": "Semak keserasian TLE / tanpa cangkuk",
+          "hooked": "Semak keserasian TC / clincher"
+        },
+        "certificationNote": {
+          "hookless": "Ikuti dokumentasi pembuat rim dan tayar yang tepat",
+          "hooked": "Ikuti dokumentasi pembuat rim dan tayar yang tepat"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (atau Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (atau Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (atau Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Tiub salji/basikal lemak dipadankan dengan saiz tayar yang tepat"
+        }
+      },
+      "aero": {
+        "title": "Aero penembusan: peraturan siram 105% dan pengiraan lebar tayar",
+        "source": "JOSH POERTNER / prinsip terowong angin SILCA",
+        "intro": "ISO 5775 dan ETRTO menyediakan asas untuk kesesuaian dimensi biasa. Sasaran aero membantu memilih satu lebar terbaik. Hubungan 105% hanya terpakai sehingga 30C, dan nilai milimeter yang dimasukkan digunakan terus sebagai lebar tayar.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Kegagalan aero tayar mentol",
+            "formula": "Tayar lebih lebar daripada lebar luar maksimum rim",
+            "body": "Bahu bergolek ke luar, mengalir berpisah awal, dan rim kehilangan banyak manfaat aeronya. Tindak balas angin lintang juga boleh menjadi kurang stabil."
+          },
+          "ruleOf105": {
+            "title": "② Peraturan 105% aero flush",
+            "formula": "Lebar tayar ≈ lebar luar rim maksimum × 1.05",
+            "body": "Apabila tayar adalah kira-kira 5% lebih lebar daripada lebar luar maksimum rim, peralihan dinding sisi lebih hampir kepada siram dan aliran boleh kekal melekat pada bahagian titisan air mata yang lebih lengkap."
+          },
+          "modernSweetSpot": {
+            "title": "③ Jalan raya tanpa cangkuk moden",
+            "formula": "23–25 mm lebar dalam dengan tayar 28–32 mm",
+            "body": "Rim moden yang lebih lebar menyempitkan tingkap kejuruteraan di mana sokongan manik, rintangan bergolek dan peralihan aero berfungsi bersama. Carta luas tidak boleh menggantikan had khusus model."
+          }
+        },
+        "formulaLabel": "Hubungan lebar tayar dan rim lebar luar:",
+        "currentPairing": "Rim semasa: {rimWidth} mm lebar dalam + kira-kira {rimWidth} mm setiap sisi = kira-kira {rimWidth} mm lebar luar; 105% lebar tayar sasaran aero = {rimWidth} × 1.05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Mod kegagalan yang kerap dan pelajaran bengkel",
+        "source": "Bengkel dan sejarah kegagalan selepas jualan",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · KEADAAN BERISIKO TINGGI",
+            "title": "Meletakkan clincher biasa dengan tiub pada rim tanpa cangkuk → tercabut secara tiba-tiba",
+            "body": "Menambah tiub tidak memberikan pemancing biasa kekuatan tegangan manik yang tidak dimilikinya. Dinding tanpa cangkuk lurus masih tidak mempunyai cangkuk mekanikal untuk menahan tekanan dan beban sisi.",
+            "rule": ": rim tanpa cangkuk memerlukan tayar dengan kelulusan TLE / tanpa cangkuk."
+          },
+          "emptyTpuInflation": {
+            "number": "PERANGKAP 02 · TIUB ROSAK",
+            "title": "Mengembungkan tiub TPU di udara → bonjolan kekal",
+            "body": "Tiub TPU yang tidak dimuatkan boleh menghasilkan bintik-bintik nipis dan bonjolan yang tidak dapat dipulihkan apabila terlalu mengembang. Setelah dipasang, dinding yang tidak rata boleh gagal pada tunggangan pertama.",
+            "rule": ": kekal di bawah 0.3 bar (4.3 PSI) sebelum tiub berada di dalam tayar; jangan sekali-kali mengujinya dengan letupan CO₂ kosong."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · KEBOCORAN PERLAHAN",
+            "title": "Meninggalkan pengedap kering dalam penukaran TPU kecemasan → haus lelasan",
+            "body": "Lateks kering dan pasir bertindak seperti kertas pasir pada dinding TPU nipis apabila tayar bergolek dan melentur, selalunya menghasilkan kebocoran dalam perjalanan yang singkat.",
+            "rule": ": lap semua pengedap kering dan pasir dari selongsong sebelum memasukkan tiub."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · PATAH SEJUK",
+            "title": "Menggunakan kartrij CO₂ secara agresif → injap TPU rapuh",
+            "body": "Pengembangan CO₂ pantas menghasilkan penurunan suhu yang teruk. Pangkalan injap plastik lebih terdedah kepada patah rapuh di bawah nadi gas sejuk.",
+            "rule": ": gunakan pam tangan apabila boleh; gunakan CO₂ dengan pengawal selia dan pelepasan perlahan."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · RIM KARBON ROSAK",
+            "title": "Memaksa tayar ketat dengan tuil logam → dinding tanpa cangkuk rosak",
+            "body": "A straight hookless lip has no hooked curve to spread a point load. A metal lever can crush or delaminate the carbon edge.",
+            "rule": ": jangan sekali-kali menggunakan tuas logam; tolak kedua-dua manik ke tengah dengan baik untuk melepaskan lilitan."
+          },
+          "beadPinch": {
+            "number": "PERANGKAP 06 · BERGOYANG DAN MENCIT",
+            "title": "Mencubit tempat duduk manik → tayar tidak boleh dikunci ke dalam langkah keselamatan",
+            "body": "A trapped tube prevents the tire from seating evenly. It can wobble under pressure and develop a slow leak.",
+            "rule": ": berhenti sekitar 1.0 bar, kemudian periksa garisan rim sepanjang jalan sebelum inflasi akhir."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Sistem rim",
+    "rimSystems": {
+      "hookless": "TSS Tanpa cangkuk",
+      "hooked": "Terkait TC"
+    },
+    "rimInnerWidthLabel": "Rim lebar dalam",
+    "rimWidthPickerDescription": "Pilih lebar dalam rim sebenar untuk pratonton keratan rentas dan status muat dengan tayar yang dipilih.",
+    "tireWidthPresetsLabel": "Lebar tayar",
+    "verdicts": {
+      "recommended": {
+        "badge": "Di dalam tetingkap disyorkan",
+        "title": "Gandingan ini berada di dalam tetingkap yang disyorkan"
+      },
+      "reference": {
+        "badge": "Julat rujukan biasa",
+        "title": "Gandingan ini berada dalam julat rujukan biasa"
+      },
+      "critical": {
+        "badge": "Di luar julat rujukan",
+        "title": "Gandingan ini berada di luar julat rujukan biasa"
+      }
+    },
+    "reasons": {
+      "below_minimum": "Jadual lebar ISO bermula pada lebar tayar {allowedMin} mm untuk rim {allowedMin} mm. {allowedMin} mm yang dipilih adalah di bawah had tersebut.",
+      "above_maximum": "The ISO width table ends at {allowedMax} mm tire width for a {rimWidth} mm rim. The selected {tireWidth} mm exceeds that limit.",
+      "recommended_window": "Gandingan ini berada di dalam tetingkap cadangan {recommendedMin}–{recommendedMin} mm dan julat biasa ISO {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Gandingan ini berada dalam julat biasa ISO {allowedMin}–{allowedMin} mm; tetingkap pengesyoran ialah {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Gandingan ini berada dalam julat biasa ISO {allowedMin}–{allowedMin} mm. Tiada lebar tayar yang disyorkan tersedia untuk kegunaan ini.",
+      "transitional_rim": "Gandingan ini berada dalam julat biasa ISO {allowedMin}–{allowedMin} mm. Peraturan pengesyoran sedia ada menganggap TSS 19 mm sebagai saiz peralihan dan tidak memberikan gandingan terbaik."
+    },
+    "metrics": {
+      "allowedRange": "Julat kelengkapan biasa (ISO)",
+      "recommendedRange": "Tetingkap disyorkan",
+      "tireWidth": "Lebar tayar (input)",
+      "rimOuterWidthEstimate": "Anggaran lebar luar rim (kira-kira {wallThickness} mm setiap sisi)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105% lebar luar rim sasaran aero (lebar tayar ÷ 1.05)",
+      "aeroTargetTireWidth": "105% lebar tayar sasaran aero (lebar luar rim × 1.05)"
+    },
+    "resultNote": "Lebar luar rim dianggarkan dengan menambah kira-kira 3 mm setiap sisi kepada lebar dalam; profil sebenar dan titik terluas berbeza-beza, jadi gunakan lebar yang dinyatakan oleh pembuat rim. Keputusan ini datang daripada model rujukan kejuruteraan. Semak dokumentasi rim, tayar, roda dan rangka yang tepat untuk mengetahui had model, had tekanan dan keperluan pemasangan.",
+    "emptyTitle": "Pilih pasangan untuk pratonton",
+    "emptyDescription": "Pilih sistem rim, lebar dalam dan lebar tayar untuk melihat status muat pasangan yang dipilih.",
+    "loadingTitle": "Mengira gabungan ini",
+    "loadingDescription": "Gambarajah keputusan dan bahagian akan dikemas kini apabila pengiraan kejuruteraan selesai.",
+    "diagramTitle": "Skema keratan rentas rim dan tayar",
+    "diagramAlt": "Rim dan skema keratan rentas tayar berdasarkan lebar dalam semasa dan lebar tayar",
+    "diagramNote": "Lukisan menerangkan bahagian dalam-lebar kepada bahagian badan tayar. Ia bukan keratan rentas yang diukur atau pengganti lukisan pengeluar.",
+    "diagram": {
+      "badges": {
+        "aero": "105% sasaran aero · model projek",
+        "critical": "Memasuki gandingan di luar julat rujukan",
+        "recommended": "Memasuki gandingan di dalam tetingkap disyorkan",
+        "reference": "Memasuki gandingan dalam julat rujukan"
+      },
+      "stress": {
+        "outward": "Daya pembongkaran tempat duduk"
+      },
+      "lip": {
+        "tssTitle": "TSS dinding sisi lurus (tiada cangkuk manik)",
+        "tssDescription": "Pengekalan bergantung pada dimensi tempat duduk manik dan muat manik",
+        "tcTitle": "TC cangkuk manik mekanikal",
+        "tcDescription": "Cangkuk menyokong manik · sahkan model dan had tekanan"
+      },
+      "beadCore": {
+        "title": "Teras manik",
+        "description": "Mengekalkan dimensi manik dan menyokong kesesuaian tempat duduk manik"
+      },
+      "tireLabels": {
+        "critical": "Tayar: {tireWidth} mm (di luar julat pemasangan biasa)",
+        "recommended": "Tayar: {tireWidth} mm (di dalam tetingkap disyorkan penggunaan ini)",
+        "reference": "Tayar: {tireWidth} mm (julat rujukan biasa)"
+      },
+      "footer": {
+        "critical": "Tayar {tireWidth} mm yang dipilih berada di luar julat biasa ISO ({tireWidth}–{tireWidth} mm) untuk rim {tireWidth} mm.",
+        "recommended": "Memasuki pasangan: {rimWidth} mm lebar dalam rim dan {rimWidth} mm tayar berada di dalam tingkap yang disyorkan ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERT] Nota keserasian: {tireWidth} mm berada dalam julat rujukan {tireWidth} mm ({tireWidth}–{tireWidth} mm), di luar tetingkap pilihan.",
+        "reverseRecommended": "Lebar dalam yang paling sesuai untuk tayar ini: {options}. Rajah menunjukkan pilihan {options} mm.",
+        "reverseReference": "Tiada tetingkap disyorkan ditemui. Rujukan lebar dalam: {options}. Rajah menunjukkan pilihan {options} mm.",
+        "empty": "Masukkan lebar yang sah untuk melihat status."
+      }
+    },
+    "examples": {
+      "title": "Contoh gabungan tetap",
+      "description": "Gabungan tetap ini menerangkan label status; keputusan di atas dikemas kini dengan pilihan semasa anda.",
+      "critical": {
+        "title": "Tanpa cangkuk · 25 mm lebar dalam × 28 mm tayar",
+        "description": "Jadual ISO memasangkan rim 25 mm dengan tayar 29–71 mm; 28 mm adalah di bawah had itu."
+      },
+      "reference": {
+        "title": "Tanpa cangkuk · 21 mm lebar dalam × 31 mm tayar",
+        "description": "Jadual ISO memasangkan rim 21 mm dengan tayar 25–65 mm. Tayar 31 mm berada dalam julat normal itu, di luar tetingkap cadangan 28–30 mm sedia ada."
+      },
+      "recommended": {
+        "title": "Tanpa cangkuk · 25 mm lebar dalam × 32 mm tayar",
+        "description": "Tayar 32 mm berada di dalam julat normal ISO 29–71 mm dan tetingkap cadangan sedia ada 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Asingkan TSS daripada TC dahulu",
+        "body": "Kedua-dua input menggunakan jadual lebar nominal yang sama di sini. Keperluan tempat duduk manik TSS dan TC dan jenis tayar mesti masih diperiksa secara berasingan; gandingan lebar tidak memberikan kelulusan pemasangan produk yang tepat."
+      },
+      "nominalWidth": {
+        "title": "Lebar yang dipilih digunakan terus",
+        "body": "Nilai milimeter yang dipilih digunakan terus sebagai lebar tayar; ia tidak dilebarkan lagi untuk lebar dalam rim. Sahkan ukuran sebenar dan spesifikasi produk untuk pemasangan."
+      },
+      "aeroProjection": {
+        "title": "105% menerangkan sasaran aero sahaja",
+        "body": "Hubungan di sini ialah lebar tayar pada kira-kira 105% daripada lebar luar rim; lebar luar rim terbitan ialah rujukan paparan untuk bentuk aero, bukan hasil khusus model, had tekanan atau sempadan keselamatan pengekalan manik."
+      }
+    },
+    "checklist": {
+      "title": "Lengkapkan semakan ini sebelum pemasangan",
+      "items": {
+        "exactSpecifications": "Sahkan model rim, model tayar, ETRTO, BSD dan nota keserasian pengeluar.",
+        "pressureLimits": "Gunakan had paling ketat dari rim, tayar, set roda dan basikal; model ini tidak menghasilkan had tekanan.",
+        "installationCheck": "Selepas inflasi, periksa garisan manik untuk tempat duduk yang sekata, periksa untuk goyangan, dan sahkan kelegaan bingkai dan garpu."
+      }
+    }
+  },
+  "seo": {
+    "title": "Tire & Rim Width Calculator: ETRTO 2024 Compatibility Chart",
+    "description": "Cari tayar atau rim lebar dalam yang terbaik, semak julat ISO 5775 dan simulasi muat tanpa cangkuk. Bandingkan DT Swiss dan carta ETRTO 2024 Schwalbe.",
+    "articleSection": "Rujukan saiz tayar dan rim",
+    "articleBody": "Julat biasa dicari dalam matriks lebar sumber ISO 5775-1:2023, manakala algoritma projek memilih satu saiz terbaik secara berasingan. Pengguna boleh mensimulasikan gandingan pilihan mereka. Jadual TSS dan TC Swiss DT dan carta kemungkinan gabungan ETRTO 2024 Schwalbe, yang diterbitkan pada Mei 2024, mempunyai tab rujukan berasingan untuk perbandingan dan atribusi sumber, tanpa peranan pengiraan atau pensijilan produk yang tepat.",
+    "datasetName": "Model rujukan kejuruteraan tayar dan rim dengan matriks perbandingan DT Switzerland",
+    "datasetDescription": "Lebar biasa dicari dalam matriks sumber ISO 5775-1:2023. Algoritma projek memilih saiz terbaik secara berasingan. Jadual DT Swiss ialah data rujukan statik diterbitkan yang digunakan untuk perbandingan dan atribusi sumber.",
+    "measurementTechnique": "Julat biasa secara langsung menggunakan matriks lebar tayar dan lebar rim nominal tanpa interpolasi. Saiz terbaik menggunakan peraturan projek yang berasingan. Baris DT Swiss dipaparkan sebagai diterbitkan tanpa pengiraan kesesuaian atau interpolasi dalam bahagian rujukan itu.",
+    "tireWidthVariable": "Lebar tayar",
+    "rimWidthVariable": "Lebar dalaman rim",
+    "sourceProperty": "Sumber",
+    "sourceDateProperty": "Tarikh semak sumber"
+  },
+  "methodology": {
+    "title": "DT Nota perbandingan Switzerland",
+    "unavailable": "Matriks rujukan hujung belakang tidak tersedia buat sementara waktu. Halaman memastikan kaedah dan had keselamatan kelihatan dan tidak menggantikan nilai pengiraan contoh.",
+    "source": "Sumber: {source}; disemak pada {source}.",
+    "provenance": "Asas diterbitkan: {provenance}",
+    "body": "Jadual DT Swiss menunjukkan gabungan luas daripada bahan yang diterbitkan. Baris yang mungkin dan nilai interpolasi adalah rujukan perbandingan sahaja; mereka tidak menentukan model kejuruteraan di atas dan bukan pensijilan untuk rim, tayar atau set roda tertentu. Ikut had model yang tepat semasa pemasangan.",
+    "version": "Versi model: {modelVersion}. Had di bawah datang daripada kontrak bahagian belakang yang sama.",
+    "limitations": {
+      "modelSpecificCertification": "Ini ialah hasil carta rujukan DT Swiss, bukan pensijilan untuk tayar, model rim atau set roda tertentu.",
+      "possibleReferenceStatus": "Baris yang ditandakan mungkin adalah sauh rujukan sahaja; mereka tidak pernah dilabel semula seperti yang disyorkan.",
+      "interpolationProjection": "Lebar berinterpolasi ialah unjuran matematik antara baris carta dan mesti disemak mengikut spesifikasi pengeluar yang tepat.",
+      "displayOnlyMetrics": "Lebar tayar input dan nilai lebar luar rim sasaran yang diperolehi 105% ialah rujukan paparan, bukan dimensi yang diukur atau had keselamatan."
+    }
+  },
+  "standards": {
+    "title": "Piawaian Pengeluar",
+    "description": "Jadual berikut menunjukkan kombinasi lebar dalam DT Swiss tayar dan rim untuk sistem tanpa cangkuk (TSS) dan cangkuk (TC) sebagai rujukan perbandingan. Julat mereka adalah panduan yang luas dan tidak menggantikan maklumat kesesuaian untuk model rim dan tayar tertentu; ikut had pengilang yang berkenaan semasa memasang.",
+    "recommended": "Gabungan disyorkan",
+    "possible": "Kemungkinan gabungan (rujukan)",
+    "legendDescription": "Recommended combinations are DT Swiss preferred pairings. Possible combinations remain chart references; they must not be relabeled as recommendations or treated as model-specific certification.",
+    "hooklessTitle": "Sisi Lurus Tanpa Cangkuk / Tanpa Tiub (TSS)",
+    "hookedTitle": "Kait Kait / Tanpa Tiub (TC)",
+    "captionHookless": "DT Swiss tanpa cangkuk TSS disyorkan dan kemungkinan lebar tayar untuk rim gabungan lebar dalam",
+    "captionHooked": "DT Swiss cangkuk TC disyorkan dan kemungkinan lebar tayar untuk rim gabungan lebar dalam",
+    "headers": {
+      "tireWidthMm": "Lebar tayar (mm)",
+      "tireWidthInch": "Lebar tayar (inci)",
+      "recommendedRim": "Lebar dalaman rim yang disyorkan (mm)",
+      "possibleRim": "Lebar dalaman rim rujukan yang mungkin (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Imej carta sumber",
+    "hooklessAlt": "DT Switzerland carta pengesyoran lebar dalam rim TSS tanpa cangkuk",
+    "hookedAlt": "DT Swiss cangkuk TC rim carta pengesyoran lebar dalam",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "KECIL (TC)"
+  },
+  "helper": {
+    "noneShown": "Tiada"
+  }
+}

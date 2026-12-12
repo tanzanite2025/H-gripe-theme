@@ -27,16 +27,24 @@
     "optionsLabel": "Escolha um idioma"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "Navegação de pesquisa de conteúdo",
+    "optionsLabel": "Escolha um destino",
+    "trigger": "Abrir opções de pesquisa",
+    "triggerBody": "Escolha Produtos, Perguntas frequentes, Páginas ou Blogue.",
+    "afterSalesTitle": "Apoio pós-venda",
+    "afterSalesDescription": "Consulte informações sobre devoluções, garantia e apoio pós-venda.",
+    "afterSalesAction": "Ver detalhes",
+    "contactSupportPrompt": "Tem dúvidas sobre uma compra? Contacte-nos.",
+    "contactSupportAction": "Contactar o suporte",
     "options": {
-      "pages": "Pages",
+      "products": "Produtos",
+      "faq": "Perguntas frequentes",
+      "pages": "Páginas",
+      "blog": "Blogue",
       "productsDescription": "Encontre produtos pelo nome ou palavra-chave.",
-      "faqDescription": "Pesquise perguntas e respostas frequentes.",
+      "faqDescription": "Encontre respostas para perguntas frequentes.",
       "pagesDescription": "Encontre páginas pelo título, palavra-chave ou URL.",
-      "blogDescription": "Explore artigos e temas do nosso blog."
+      "blogDescription": "Explore artigos e temas do blogue."
     }
   }
 }

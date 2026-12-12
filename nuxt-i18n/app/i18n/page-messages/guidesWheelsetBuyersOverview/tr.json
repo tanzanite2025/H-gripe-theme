@@ -1,0 +1,78 @@
+{
+  "title": "Tekerlek seti satın almaya genel bakış",
+  "readyTitle": "Kontrollerden sonra satın almaya hazır mısınız?",
+  "readyBody": "QUICKBUY, bu kılavuzdan tekerlek seti ile ilgili ürünleri seçmeye başlamanızı, ardından seçilen ürünleri sepete eklemeden veya ödemeye gitmeden önce incelemenizi sağlar. Siparişi vermeden önce bileşen kategorilerini, serbest göbek uyumunu, iç lastiksiz kurulumu, görünüm ve logo seçimlerini, tekerlek yapım hizmetini ve güvenlik notlarını da kontrol edebilirsiniz.",
+  "startQuickBuy": "QUICKBUY'yi başlatın",
+  "step1": {
+    "title": "Sürüş kullanımına başlayın",
+    "body": "Kullanışlı bir tekerlek seti seçimi tek bir özellik ile değil, bisiklet ve sürüş stili ile başlar. Yapının esas olarak yol hızı, tırmanma, çakıl konforu, iz kontrolü, e-bike yükü veya mevcut kurulumla eşleşmesi gereken yedek tekerlek için mi olduğuna karar verin.",
+    "road": {
+      "title": "Yol / tırmanma",
+      "body": "Daha düşük ağırlığa, öngörülebilir yol tutuşuna ve yerel rüzgara ve araziye uygun bir jant derinliğine öncelik verin."
+    },
+    "gravel": {
+      "title": "Çakıl / tüm yol",
+      "body": "Lastik hacmine, jant dayanıklılığına ve karışık yüzeylerde rahat kalan bir kuruluma öncelik verin."
+    },
+    "mtb": {
+      "title": "MTB / iz",
+      "body": "Darbe direncine, jant teli sayısına, göbek standardına ve bakımı yapılabilir yedek parçalara öncelik verin."
+    },
+    "replacement": {
+      "title": "Yedek tekerlek",
+      "body": "Önce mevcut aksı, fren bağlantısını, serbest göbeği, jant derinliğini, jant teli sayısını ve lastik açıklığını eşleştirin."
+    }
+  },
+  "step2": {
+    "title": "Uyumluluğu engelleyebilecek özellikleri kontrol edin",
+    "body": "Sipariş vermeden önce ana uyumluluk seçeneklerini tahmin etmek için bu hızlı araçları kullanın. Ayrıntılı sayfalar yeni bir sekmede açılır, böylece tüm açıklamayı kontrol ederken bu satın alma yolunu açık tutabilirsiniz.",
+    "tireWidth": {
+      "title": "Lastik genişliği ve jant uyumu",
+      "body": "İstediğiniz lastik boyutunun jant iç genişliği ve kadro açıklığıyla uyumlu olup olmadığını onaylayın. Arka uç mühendislik modelinin TSS veya TC iç genişlik önerisini görüntülemek için jant sistemi düğmesini kullanın.",
+      "helperTitle": "Lastik ve jant genişliği hızlı kontrolü",
+      "helperDescription": "Kullanmayı planladığınız lastik genişliğini girin ve jant sistemini seçin. Bu, ayrı bir tüp ve tüpsüz hesap makinesi değil, hızlı bir genişlik kontrolüdür.",
+      "button": "Lastik genişliği tablosu"
+    },
+    "tireSystem": {
+      "title": "Tüplü, tüpsüz ve tüplü kontrol",
+      "body": "Genişlik sırasını kontrol ettikten sonra gerçek lastik/jant sistemini doğrulayın. Jant freni perçinleyici, iç lastiksiz kullanıma hazır TC jant, kancasız TSS jant ve boru şeklindeki jant, farklı jant yatağı tasarımlarını kullanabilir; Tubeless ve hookless lastik onayına ve basınç sınırlarına ihtiyaç duyarken, tubular ayrı bir yapıştırılmış lastik sistemidir.",
+      "button": "Lastik sistemleri"
+    },
+    "freehub": {
+      "title": "Serbest göbek gövdesi",
+      "body": "Göbekleri veya komple tekerlek takımını seçmeden önce serbest hazne gövdesini kaset standardıyla eşleştirin.",
+      "helperTitle": "Freehub hızlı bulucu",
+      "helperDescription": "Tam uyumluluk bölümünü açmadan önce ihtiyaç duyabileceğiniz serbest göbek gövdesini tahmin etmek için aktarma organı markanızı ve grup setinizi seçin.",
+      "button": "Freehub kılavuzu"
+    }
+  },
+  "step3": {
+    "title": "Daha sonra nasıl yapılandırılacağını ve satın alınacağını seçin",
+    "body": "Temel uyumluluk kontrolleri tamamlandıktan sonra gerçek sipariş yoluna geçin. Hızlı bir ürün seçimi akışı için QUICKBUY kullanın veya parçaları, lastik sistemlerini, görünümü, jant yapımını ve özel hizmetleri veya kurulumdan önce güvenlik kontrollerini onaylamanız gerektiğinde aşağıdaki tekerlek takımı bölümlerini açın.",
+    "quickBuy": {
+      "title": "QUICKBUY ile yapılandırın ve satın alın",
+      "body": "Tekerlek seti ile ilgili mevcut ürünleri seçmek, seçilen öğeleri incelemek ve ardından bunları sepete eklemek veya doğrudan ödemeye gitmek için QUICKBUY oluşturucuyu açın.",
+      "button": "QUICKBUY'yi başlatın"
+    },
+    "custom": {
+      "title": "Özel çalışmaya ihtiyaç var",
+      "body": "Kefal kurulumları, tekli ön veya arka tekerlek değişimleri veya satın almadan önce onaylanması gereken karışık jant profilleri, açık tekerlek yapımı ve özel hizmetler için.",
+      "button": "İnşaat ve özel hizmetler"
+    },
+    "safety": {
+      "title": "Sürüş öncesi güvenlik",
+      "body": "Kurulumdan veya ilk sürüşten önce, tekerlek takımına özel güvenlik kontrollerini gözden geçirin: plastik lastik kolları, tork ve fren balatası kontrolleri, darbe denetimi, jant teli gerginliği ve sürüşü durdurma uyarı işaretleri.",
+      "button": "Güvenlik kontrolleri"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Alttaki QUICKBUY menüsünü açar; doğrudan seçim seçeneği mevcut tekerlek takımı ürün seçim oluşturucusunu açar.",
+    "tireWidthGuideNewTab": "Kancalı TC ve kancasız TSS jant ayrıntıları için lastik genişliği tablosunu yeni bir sekmede açar.",
+    "tireSystemGuideNewTab": "Lastik sistemi kılavuzunu iç lastikli, iç lastiksiz, kancasız ve boru şeklinde kılavuz için yeni bir sekmede açar.",
+    "freehubGuideNewTab": "Freehub uyumluluğu kılavuzu için Freehub seç sekmesini yeni bir sekmede açar.",
+    "safetyInstructionsTab": "Tekerlek takımı kurulumu ve sürüş öncesi güvenlik kontrolleri için Güvenlik talimatları sekmesine geçiş yapar.",
+    "mulletQuickBuyEntry": "Karışık boyutlu bir tekerlek takımı sipariş yolu için Kefal Tekerlek Takımları bölümünden QUICKBUY giriş penceresini açar.",
+    "singleWheelChat": "Tek bir ön veya arka tekerlek değişimi veya özelleştirme sorgusu için sohbet widget'ını açar.",
+    "sampleAssemblyTab": "Kefal tekerlek takımları, tek tekerlek özelleştirmesi ve karışık jant profilleri için Tekerlek oluşturma ve özel yapılar sekmesine geçiş yapar."
+  }
+}

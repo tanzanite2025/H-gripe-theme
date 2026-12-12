@@ -1,0 +1,26 @@
+{
+  "title": "Üyelik Bilgilerim",
+  "intro": "Profilinizi, üyelik seviyenizi, puan bakiyenizi, kuponlarınızı ve garanti araçlarınızı görüntüleyin.",
+  "seoTitle": "Üyelik Bilgilerim - Puanlar ve Avantajlar",
+  "seoDescription": "Üye profilinizi, sadakat seviyenizi, puan bakiyenizi, kuponlarınızı ve garanti araçlarınızı görüntüleyin.",
+  "feedbackTitle": "Üyelik bilgilerinizle ilgili geri bildirimlerinizi paylaşın",
+  "feedbackSubtitle": "Hesap ayrıntılarının, avantajların, kuponların veya garanti araçlarının açık olup olmadığını bize bildirin.",
+  "benefits": {
+    "title": "Avantajlarım",
+    "level": "Seviye",
+    "levelDesc": "Üyelik seviyeniz birikmiş etkinliği yansıtır ve o seviyeye bağlı avantaj kurallarının kilidini açar.",
+    "discountRate": "İndirim Oranı",
+    "discountRateDesc": "Arka uçta yapılandırılan üye düzeyinde fiyat indirimi.",
+    "coupons": "Kuponlar"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Sıradan",
+      "bronze": "Bronz",
+      "silver": "Gümüş",
+      "gold": "Altın",
+      "platinum": "Platin",
+      "diamond": "Elmas"
+    }
+  }
+}

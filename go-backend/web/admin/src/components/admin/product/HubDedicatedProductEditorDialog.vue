@@ -7,13 +7,29 @@
       class="admin-product-editor-dialog flex h-[94dvh] max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 data-[size=full]:w-[95dvw]"
       @open-auto-focus="handleHubEditorOpenAutoFocus"
     >
-      <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
+      <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="handleHubProductEditorFormSubmit">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
           <DialogTitle>{{ mode === 'create' ? '新建花鼓商品' : '编辑花鼓商品' }}</DialogTitle>
-          <DialogDescription>商品填写系列资料；每个 SKU 独立选择前花鼓、后花鼓或套装，并填写对应规格。</DialogDescription>
         </DialogHeader>
 
-        <ProductEditorSectionNavigation :sections="hubEditorSections" :scroll-container="scrollContainer" />
+        <div class="grid shrink-0 grid-cols-1 gap-3 border-b px-5 py-3 md:grid-cols-3">
+          <AdminFormField label="商品分类" inline required :error="errors.product_category_id">
+            <Input :model-value="hubSystemCategoryDisplayPath" class="truncate" disabled />
+          </AdminFormField>
+          <AdminFormField label="语言" inline required :error="errors.locale">
+            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
+          </AdminFormField>
+          <AdminFormField label="主基准币种" inline required :error="errors.currency">
+            <Input v-model="form.currency" class="font-mono uppercase" disabled />
+          </AdminFormField>
+        </div>
+
+        <ProductEditorStepNavigation
+          :steps="hubEditorSteps"
+          :active-step-id="activeStepId"
+          :disabled="submitting"
+          @select-step="selectProductEditorStep"
+        />
 
         <div
           ref="scrollContainer"
@@ -25,8 +41,8 @@
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
 
-          <AdminFormSection id="hub-basic-information" tabindex="-1" title="商品资料" description="填写花鼓商品信息和销售分类。">
-            <div class="grid gap-4 md:grid-cols-3">
+          <AdminFormSection v-if="activeStepId === 'product-details'" id="hub-basic-information" tabindex="-1" title="商品资料">
+            <div class="grid gap-4 lg:grid-cols-4">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
               </AdminFormField>
@@ -41,28 +57,23 @@
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="商品分类" required description="花鼓商品固定归入此系统分类。">
-                <Input :model-value="hubSystemCategoryDisplayPath" disabled />
+              <AdminFormField label="型号 / 系列" required :error="errors.hub_specification">
+                <Input v-model="productModel" maxlength="160" :disabled="Boolean(form.parent_id)" placeholder="填写制造商系列或共用型号" @input="emit('clear-error', 'hub_specification')" />
               </AdminFormField>
               <AdminFormField label="Slug" required :error="errors.slug">
                 <Input v-model="form.slug" placeholder="例如 dt-swiss-240-front-hub" @input="emit('clear-error', 'slug')" />
               </AdminFormField>
-              <AdminFormField label="语言" required :error="errors.locale" :description="mode === 'edit' ? '商品语言已锁定；其他语言请从翻译管理创建。' : ''">
-                <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
-              </AdminFormField>
-              <AdminFormField label="主基准币种" required>
-                <Input v-model="form.currency" class="font-mono uppercase" disabled />
-              </AdminFormField>
-              <AdminFormField label="简短描述" class="md:col-span-3">
+              <AdminFormField label="简短描述" class="lg:col-span-4">
                 <Textarea v-model="form.short_description" class="min-h-20" placeholder="用于列表和摘要展示" />
               </AdminFormField>
-              <AdminFormField label="详细描述" class="md:col-span-3" :error="errors.description">
+              <AdminFormField label="详细描述" class="lg:col-span-4" :error="errors.description">
                 <ProductDescriptionEditor v-model="form.description" @update:model-value="emit('clear-error', 'description')" />
               </AdminFormField>
             </div>
           </AdminFormSection>
 
           <ProductCustomsSection
+            v-if="activeStepId === 'customs-information'"
             id="hub-customs-information"
             tabindex="-1"
             :form="form"
@@ -80,14 +91,7 @@
             @clear-error="emit('clear-error', $event)"
           />
 
-          <HubDedicatedProductSpecificationFields
-            tabindex="-1"
-            :specification="form.hub_specification!"
-            :locked="Boolean(form.parent_id)"
-            :error="errors.hub_specification"
-          />
-
-          <AdminFormSection id="hub-sales-variants" tabindex="-1" title="销售 SKU" description="每行对应真实库存、价格和机械接口一致的可售配置。">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="hub-sales-variants" tabindex="-1" title="销售 SKU" description="每行对应真实库存、价格及花鼓配置一致的可售 SKU。">
             <div class="min-w-0 overflow-x-auto rounded-md border">
               <ProductVariantEditor
                 :variants="form.variants"
@@ -95,31 +99,28 @@
                 :shipping-templates="shippingTemplates"
                 :dedicated-hub="true"
                 :engineering-facts-locked="Boolean(form.parent_id)"
+                :supplier-cost-visible="supplierCostVisible"
+                :supplier-cost-can-edit="supplierCostCanEdit"
+                :supplier-cost-loading="supplierCostLoading"
+                :supplier-cost-saving="supplierCostSaving"
+                :supplier-cost-pending="supplierCostPending"
+                :supplier-cost-error="supplierCostError"
+                :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+                :supplier-cost-drafts="supplierCostDrafts"
+                :currency="form.currency"
                 class="min-w-0 p-3"
                 @add="emit('add-variant')"
                 @remove="emit('remove-variant', $event)"
                 @set-default="emit('set-default-variant', $event)"
                 @set-active="(...args) => emit('set-variant-active', ...args)"
+                @retry-supplier-cost="emit('retry-supplier-cost')"
               />
             </div>
             <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
-          <ProductProfitabilitySection
-            v-if="supplierCostVisible"
-            :variants="form.variants"
-            :drafts="supplierCostDrafts"
-            :currency="form.currency"
-            :can-edit="supplierCostCanEdit"
-            :loading="supplierCostLoading"
-            :saving="supplierCostSaving"
-            :pending="supplierCostPending"
-            :error="supplierCostError"
-            :last-saved-at="supplierCostLastSavedAt"
-            @retry="emit('retry-supplier-cost')"
-          />
-
           <ProductMediaSection
+            v-if="activeStepId === 'media'"
             id="hub-media-section"
             tabindex="-1"
             :media-items="form.media"
@@ -135,6 +136,7 @@
           />
 
           <ProductPublishingSection
+            v-if="activeStepId === 'publishing'"
             id-prefix="hub"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
@@ -146,6 +148,8 @@
 
         <DialogFooter class="mx-0 mb-0 shrink-0 border-t px-5 py-4">
           <Button type="button" variant="outline" @click="requestHubProductEditorOpenChange(false)">取消</Button>
+          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">上一步</Button>
+          <Button v-if="activeStepIndex < hubEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">下一步</Button>
           <Button type="submit" :disabled="submitting || supplierCostPending || uploadingMedia">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
             {{ supplierCostPending ? '请先处理成本资料' : submitting ? '保存中' : mode === 'create' ? '创建花鼓商品' : '保存花鼓商品' }}
@@ -157,27 +161,26 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, toRef, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
-import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
+import ProductEditorStepNavigation from '@/components/admin/product/ProductEditorStepNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
-import HubDedicatedProductSpecificationFields from '@/components/admin/product/HubDedicatedProductSpecificationFields.vue'
 import ProductCustomsSection from '@/components/admin/product/ProductCustomsSection.vue'
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
-import ProductProfitabilitySection from '@/components/admin/product/ProductProfitabilitySection.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
 import ProductVariantEditor from '@/components/admin/product/ProductVariantEditor.vue'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import type { ProductMediaType, ProductFormRecord, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
 
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
+import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
 
 interface ProductBrandRecord {
   id: number | string
@@ -209,17 +212,18 @@ interface LanguageOption {
   label: string
 }
 
-const hubEditorSections = [
-  { id: 'hub-basic-information', label: '商品资料' },
-  { id: 'hub-customs-information', label: '清关与编号' },
-  { id: 'hub-product-specification', label: '花鼓规格' },
-  { id: 'hub-sales-variants', label: '销售 SKU' },
-  { id: 'hub-media-section', label: '媒体与发布' },
+const hubEditorSteps = [
+  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description', 'hub_specification'] },
+  { id: 'customs-information', label: '清关与编号', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
+  { id: 'sales-variants', label: '销售 SKU', errorKeys: ['variants'] },
+  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
+  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
 ]
 
 const props = withDefaults(defineProps<{
   open?: boolean
   mode?: 'create' | 'edit'
+  saveRevision?: number
   submitting?: boolean
   form: ProductFormRecord
   errors?: Record<string, string>
@@ -284,18 +288,45 @@ const emit = defineEmits<{
   (event: 'retry-supplier-cost'): void
 }>()
 
+const productModel = computed({
+  get: () => props.form.hub_specification?.series_name || '',
+  set: (value: string) => {
+    if (props.form.hub_specification) props.form.hub_specification.series_name = value
+  },
+})
+
 const scrollContainer = ref<HTMLElement | null>(null)
 const initialFormSnapshot = ref('')
-
+const {
+  activeStepId,
+  activeStepIndex,
+  selectProductEditorStep,
+  moveToPreviousProductEditorStep,
+  moveToNextProductEditorStep,
+} = useProductEditorStepNavigation({
+  steps: hubEditorSteps,
+  open: toRef(props, 'open'),
+  errors: toRef(props, 'errors'),
+  scrollContainer,
+})
 watch(() => props.open, async (open) => {
   if (!open) return
   await nextTick()
   initialFormSnapshot.value = JSON.stringify(props.form)
 })
+watch(() => props.saveRevision, async (saveRevision) => {
+  if (!props.open || !saveRevision) return
+  await nextTick()
+  initialFormSnapshot.value = JSON.stringify(props.form)
+}, { flush: 'post' })
 
 const handleHubEditorOpenAutoFocus = (event: Event): void => {
   event.preventDefault()
   void nextTick(() => requestAnimationFrame(() => scrollContainer.value?.scrollTo({ top: 0, behavior: 'auto' })))
+}
+
+const handleHubProductEditorFormSubmit = (): void => {
+  emit('submit')
 }
 
 const requestHubProductEditorOpenChange = (open: boolean): void => {

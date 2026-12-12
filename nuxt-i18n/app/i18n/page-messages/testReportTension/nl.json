@@ -1,0 +1,106 @@
+{
+  "title": "Wielspaakspanning standaard",
+  "intro": {
+    "before": "Spanning is de ziel van een wiel. We passen de spanning aan op basis van",
+    "riderWeight": "Gewicht rijder",
+    "betweenRiderAndUsage": ",",
+    "usage": "Gebruik",
+    "betweenUsageAndRim": ", En",
+    "rimMaterial": "Velg materiaal",
+    "after": "om stijfheid, duurzaamheid en comfort in evenwicht te brengen."
+  },
+  "image": {
+    "alt": "Spaakspanningsverdeling",
+    "caption": "Workshop: Referentie spanningsverdeling"
+  },
+  "assemblyLink": "Raadpleeg de montagehandleiding van de wielset",
+  "weight": {
+    "title": "Effect van het gewicht van de berijder",
+    "items": [
+      {
+        "label": "Statische belasting:",
+        "body": "Wanneer een fietser met een gewicht 75 kg op het wiel rijdt, neemt de spanning in de bovenste spaken toe met ongeveer 15%, terwijl de spanning in de onderste spaken afneemt tijdens de ontspanningscyclus."
+      },
+      {
+        "label": "Zwaardere fietsers:",
+        "body": "Zwaardere fietsers hebben een hogere basislijnspanning en dikkere spaken nodig (14G) om te voorkomen dat de spaken slap gaan hangen, wat vermoeidheidsproblemen kan veroorzaken."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Standaard per gebruik",
+    "items": [
+      {
+        "label": "Wegracen",
+        "body": "Focus op hoge stijfheid. 120-130kgf (aandrijfzijde)."
+      },
+      {
+        "label": "MTB / grind",
+        "body": "Duurzaamheidsfocus. Iets lagere spanning voor flexibiliteit en schokabsorptie."
+      },
+      {
+        "label": "Toeren / woon-werkverkeer",
+        "body": "Betrouwbaarheidsfocus. Matige spanning, dikkere spaken."
+      }
+    ]
+  },
+  "table": {
+    "title": "Aanbevolen spanning aan aandrijfzijde (kgf)",
+    "unit": "Eenheid: kgf",
+    "headers": {
+      "riderWeight": "Gewicht rijder",
+      "road": "Wegracen",
+      "mtb": "MTB",
+      "touring": "Toeren"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Opmerking:",
+    "note": "Dit zijn basiswaarden voor Drive-Side-spaken. De spanning aan de niet-aangedreven zijde is doorgaans 60-70% van de aandrijfzijde, bepaald door de naafgeometrie. De maximale spanning voor carbonvelgen is meestal ~135kgf; Lichtmetalen velgen ~125kgf."
+  },
+  "process": {
+    "title": "Ons werkplaatsbouwproces",
+    "steps": [
+      {
+        "title": "1. Basislijnberekening",
+        "body": "Bepaal het bereik van de basisspanning op basis van de gewichtsclassificatie van de berijder."
+      },
+      {
+        "title": "2. Gebruiksaanpassing",
+        "body": "Aanpassen voor stijfheid (weg) of flexibiliteit (MTB)."
+      },
+      {
+        "title": "3. Controle maximale spaakspanningslimiet",
+        "body": "Zorg ervoor dat het doel de randlimieten (Carbon 135kgf / Alloy 125kgf) niet overschrijdt."
+      },
+      {
+        "title": "4. Stressverlichting en balans",
+        "body": "Herhaalde ontstressingscycli om ervoor te zorgen dat de spanning na de eerste rit niet daalt."
+      }
+    ]
+  }
+}

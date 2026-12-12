@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Servicegebiet: Nur Festlandchina (außer Hongkong, Macau und Taiwan)",
+    "body": "Professioneller Radbau ist derzeit nur für Adressen auf dem chinesischen Festland verfügbar. Komponenten müssen von einer Adresse auf dem chinesischen Festland an die bestätigte Werkstattadresse gesendet werden, und fertige Räder können nur an eine Adresse auf dem chinesischen Festland zurückgesandt werden. Übersee-, Hongkong-, Macao-, Taiwan- und andere grenzüberschreitende Sendungen werden nicht unterstützt. Bestätigen Sie die Adresse, die akzeptierten Teile und die Versandkosten im Chat, bevor Sie etwas senden."
+  },
+  "professional": {
+    "title": "Professioneller Radbau-Service",
+    "body": "Wir bieten professionellen Radbau für Kunden, die kompatible Naben, Felgen und Speichen benötigen, die in der Werkstatt hergestellt werden. Unsere Techniker prüfen die eingehenden Teile und schließen dann den Aufbau, das Ausrichten und die Grundinspektion ab.",
+    "feeTitle": "Montagegebühr",
+    "feeBody": "USD 30 pro Satz für den Standard-Laufradbau; Rückversand, Ersatzteile, Sonderarbeiten und nicht standardmäßige Nacharbeiten sind nicht inbegriffen. Das bestätigte Angebot ist endgültig.",
+    "bestForTitle": "Am besten geeignet für",
+    "bestForBody": "Kunden, die vollständige Spezifikationen und eine Packliste bereitstellen und gleichzeitig kompatible Naben, Felgen, Speichen und zugehörige Teile für einen professionellen Aufbau einsenden können.",
+    "button": "Angebot für den Radbau per Chat einholen"
+  },
+  "process": {
+    "title": "Serviceprozess",
+    "shipping": {
+      "title": "Versand",
+      "body": "Bestätigen Sie den Servicebereich, die Adressen, die Kompatibilität und die Versandkosten und senden Sie die Teile dann mit einer Packliste an die bestätigte Adresse."
+    },
+    "confirmation": {
+      "title": "Bestätigung",
+      "body": "Wir prüfen Modell, Menge, Zustand und Beschädigung. Sollte etwas fehlen oder nicht kompatibel sein, kontaktieren wir Sie, bevor wir mit dem Build beginnen."
+    },
+    "assembly": {
+      "title": "Montage und Prüfung",
+      "body": "Wir bauen und richten die Räder auf die bestätigte Speichenlänge und das Speichenmuster aus und führen dann Speichenspannung und grundlegende Sicherheitsprüfungen durch. Sonderwünsche müssen vorab bestätigt werden."
+    },
+    "delivery": {
+      "title": "Lieferung",
+      "body": "Fertige Räder werden nur an die bestätigte Adresse auf dem chinesischen Festland zurückgesandt oder für eine vereinbarte Abholung vorbereitet. Rückversand und Versicherung richten sich nach dem bestätigten Angebot."
+    }
+  },
+  "scope": {
+    "title": "Geltungsbereich und Hinweise",
+    "acceptedTitle": "Akzeptierte Artikel",
+    "acceptedBody": "Kompatible Felgen, Naben, Speichen, Nippel und zugehörige Kleinteile. Bestätigen Sie die Lochzahl, den Achsstandard, die Bremshalterung, den Freilaufstandard und das Felgensystem, bevor Sie den Versand veranlassen.",
+    "spareSpokesTitle": "Ersatzspeichen",
+    "spareSpokesBody": "Wenn die passende Speiche während der Reise oder im Rennen schwer zu finden ist, fügen Sie dem Angebot Ersatzspeichen hinzu. Bestätigen Sie die Menge nach Vorder-/Hinterrad, Antriebs-/Nichtantriebsseite und Länge; Das genaue Modell, der Lagerbestand und der Preis richten sich nach dem aktuellen Angebot.",
+    "importantTitle": "Wichtige",
+    "items": [
+      "Komponenten müssen neu oder in gutem Zustand sein. Teile mit Rissen, Verformungen, Stoßschäden oder starkem Verschleiß können abgelehnt werden.",
+      "Geben Sie vor dem Versand das Modell, die Lochanzahl, die Abmessungen, die Freilauf-/Bremsschnittstelle und eine detaillierte Packliste an.",
+      "Die typische Bearbeitungszeit beträgt 3–7 Werktage, nachdem jedes Teil eingetroffen ist und die Kompatibilität bestätigt wurde. Fehlende Teile, Nacharbeiten oder Sonderwünsche können zu einer Verlängerung führen.",
+      "Der Kunde trägt die Kosten für Hin- und Rückversand, Verpackung, Versicherung und alle anfallenden Gebühren; Dieser Service ist auf das chinesische Festland beschränkt."
+    ]
+  },
+  "ownBuild": {
+    "title": "Eigene Räder bauen?",
+    "body": "Wenn Sie lieber selbst aus diesen Teilen zusammenbauen möchten, unterstützen wir Sie. Greifen Sie unten auf unsere technischen Leitfäden und Anpassungsoptionen zu.",
+    "holeButton": "Optionen für offene Felgenlochmuster"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Mullet-Laufradsatz (gemischte Laufradgrößen)",
+      "body": "Ein praktisches Setup für moderne MTB-Builds: 29 Zoll vorne + 27.5 Zoll hinten oder 27.5 Zoll vorne + 26 Zoll hinten. Verwenden Sie dies, wenn Überrollfähigkeit, Grip und Agilität am Heck wichtiger sind als ein passender Raddurchmesser.",
+      "frontTitle": "Vorderrad",
+      "frontBody": "Priorisiert Überschlagfähigkeit, Lenkhaftung und Stabilität bei hoher Geschwindigkeit.",
+      "rearTitle": "Hinterrad",
+      "rearBody": "Verbessert die Beschleunigung, das Fahrverhalten des Fahrrads und den Abstand zum Hinterrahmen.",
+      "button": "QUICKBUY für Mullet-Laufradsatz"
+    },
+    "singleWheel": {
+      "title": "Einzelrad-Anpassung",
+      "body": "Verwenden Sie diesen Weg, wenn Sie nur einen Vorder- oder Hinterradersatz benötigen, eine kompatible Nabe wiederverwenden möchten oder ein Laufrad benötigen, das an einen vorhandenen Aufbau angepasst ist.",
+      "beforeTitle": "Vor der Bestellung",
+      "beforeBody": "Überprüfen Sie Achsstandard, Bremsmontage, Speichenanzahl, Freilaufkörper, Felgentiefe und Reifenfreiheit, damit das Ersatzrad mit dem aktuellen Fahrrad funktioniert.",
+      "button": "Chat über ein Rad"
+    },
+    "mixedRim": {
+      "title": "Gemischte Felgenprofile",
+      "body": "Beispielhafte Fahrszenarien, in denen gemischte Felgenprofile mit unterschiedlichen Spezifikationen vorne und hinten einen taktischen Vorteil bieten. Dieser Ansatz bringt Aerodynamik, Handling und Haltbarkeit in Einklang.",
+      "builderButton": "Öffnen Sie Quick Custom Wheelset Builder.",
+      "expertButton": "Wenden Sie sich an einen Radsatzexperten.",
+      "differentModels": {
+        "title": "Verschiedene Modelle",
+        "body": "Die Verwendung völlig unterschiedlicher Felgenmodelle, wie z. B. eine leichte Vorderrad- und eine Hochleistungs-Hinterradsatzkonstruktion, ist bei Sonderanfertigungen üblich, um bestimmte Leistungsanforderungen in Einklang zu bringen."
+      },
+      "differentHeights": {
+        "title": "Verschiedene Höhen",
+        "body": "Zum Beispiel eine 50-mm-Front für das Handling und eine 60-mm-Hinterachse für Aerodynamik und Steifigkeit. Dies ist ein übliches gemischtes Setup für Seitenwindstabilität und Geschwindigkeit."
+      },
+      "cheatsheet": "Konfigurations-Spickzettel",
+      "climbing": {
+        "title": "Klettern",
+        "sizes": "Vorderseite: 30–40 mm. Hinten: 40–50 mm.",
+        "body": "Vorne für Handling und Gewicht, hinten für Steifigkeit."
+      },
+      "aero": {
+        "title": "Aerodynamik",
+        "sizes": "Vorne: 50–60 mm. Hinten: 60–80 mm.",
+        "body": "Vorne gleicht Seitenwind aus, hinten maximiert die Geschwindigkeit."
+      },
+      "training": {
+        "title": "Training / Haltbarkeit",
+        "sizes": "Vorderseite: Mittellegierung/Carbon. Hinten: hohes/breites Profil.",
+        "body": "Hinten trägt die Last, vorne sorgt für Komfort."
+      },
+      "versatile": {
+        "title": "Gemischt / Vielseitig",
+        "sizes": "Vorne: 40–50 mm. Hinten: 55-65 mm.",
+        "body": "Eine ausgewogene Wahl für Rennen und Training."
+      }
+    }
+  }
+}

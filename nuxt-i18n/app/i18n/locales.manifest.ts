@@ -1,5 +1,5 @@
 export type LocaleDirection = 'ltr' | 'rtl'
-export type LocaleFontFamily = 'latin' | 'latin-accent' | 'maple-ui' | 'arabic' | 'devanagari' | 'thai'
+export type LocaleFontFamily = 'latin' | 'latin-accent' | 'maple-ui' | 'cyrillic' | 'arabic' | 'devanagari' | 'thai'
 
 export interface LocaleManifestEntry {
   code: string
@@ -22,7 +22,7 @@ export const locales: LocaleManifestEntry[] = [
   { code: 'ko', iso: 'ko-KR', name: '한국어', file: 'ko.json', fontFamily: 'maple-ui' },
   { code: 'it', iso: 'it-IT', name: 'Italiano', file: 'it.json', fontFamily: 'latin-accent' },
   { code: 'pt', iso: 'pt-PT', name: 'Português', file: 'pt.json', fontFamily: 'latin-accent' },
-  { code: 'ru', iso: 'ru-RU', name: 'Русский', file: 'ru.json', fontFamily: 'maple-ui' },
+  { code: 'ru', iso: 'ru-RU', name: 'Русский', file: 'ru.json', fontFamily: 'cyrillic' },
   { code: 'ar', iso: 'ar-SA', name: 'العربية', file: 'ar.json', dir: 'rtl', fontFamily: 'arabic' },
   { code: 'nl', iso: 'nl-NL', name: 'Nederlands', file: 'nl.json', fontFamily: 'latin-accent' },
   { code: 'tr', iso: 'tr-TR', name: 'Türkçe', file: 'tr.json', fontFamily: 'latin-accent' },

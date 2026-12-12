@@ -1,0 +1,167 @@
+{
+  "title": "Ujian Rim",
+  "intro": "Bahagian ini meringkaskan cara rim karbon kami disahkan dalam makmal dalaman kami, termasuk kekuatan, impak, tekanan inflasi, beban jejari, ketegangan lubang jejari, pemeriksaan keratan pemotongan dan pemeriksaan kerataan sinar-X.",
+  "navigation": {
+    "previousTests": "Tatal ke ujian terdahulu",
+    "nextTests": "Tatal ke ujian kemudian"
+  },
+  "labels": {
+    "purpose": "Tujuan:",
+    "testMethod": "Kaedah Ujian:",
+    "criteriaForEvaluation": "Kriteria untuk Penilaian:",
+    "evaluationCriteria": "Kriteria Penilaian:"
+  },
+  "media": {
+    "videoTitle": "video {test}",
+    "videoPending": "Video untuk ditambahkan",
+    "photoTitle": "{test} foto",
+    "photoPending": "{number} akan ditambah",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Tukar antara {test} video dan foto"
+  },
+  "tests": {
+    "strength": {
+      "title": "Ujian Kekuatan",
+      "media": {
+        "videoCaption": "Lekapan rim, beban statik dan jujukan pemuatan kitaran.",
+        "photoCaption": "Memuatkan peralatan, kedudukan ujian dan rim selepas ujian."
+      },
+      "purpose": "Sahkan keupayaan rim untuk menahan beban statik dan dinamik, memastikan tiada kegagalan struktur berlaku semasa menunggang.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Betulkan rim atau set roda lengkap dalam lekapan ujian.",
+        "Sapukan beban statik menegak pada rim, biasanya dalam julat 600-1000 N (kira-kira 60-100 kgf), dan kekalkan untuk tempoh tertentu (cth., 1 minit).",
+        "Menjalankan pemuatan kitaran dinamik, contohnya menggunakan daya berselang-seli 300-400 N ke atas kitaran 100,000 untuk mensimulasikan keadaan tunggangan jangka panjang."
+      ],
+      "criteria": [
+        "Rim tidak boleh menunjukkan keretakan, keretakan atau kegagalan struktur kekal.",
+        "Ubah bentuk yang dibenarkan mesti kekal dalam had yang ditentukan (cth. sisihan jejari ≤ 1.0 mm, sisihan sisi ≤ 1.5 mm).",
+        "Selepas ujian, rim mesti mengekalkan integriti berfungsi penuh."
+      ]
+    },
+    "impact": {
+      "title": "Ujian Impak",
+      "media": {
+        "videoCaption": "Ujian persediaan, jujukan jatuh dan rim terkena hentakan.",
+        "photoCaption": "Lokasi impak dan keadaan rim selepas ujian."
+      },
+      "purpose": "Mensimulasikan kesan luaran (cth., hentakan batu atau pendaratan) untuk menilai rintangan rim dan integriti struktur.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Selamatkan rim atau set roda lengkap dalam lekapan ujian.",
+        "Jatuhkan badan impak piawai (cth., jisim keluli 22.5 kg) dari ketinggian 300 mm ke rim.",
+        "Letakkan titik hentaman di antara lubang jejari atau pada bahagian rim yang lemah untuk meniru impak tunggangan dunia sebenar."
+      ],
+      "criteria": [
+        "Rim tidak boleh menunjukkan keretakan, keretakan atau ubah bentuk yang teruk.",
+        "Penyok atau calar setempat mesti kekal dalam had yang ditentukan (cth., kedalaman lekuk ≤ 2.0 mm).",
+        "Selepas hentaman, rim mesti mengekalkan kefungsian penuh, memastikan pemasangan dan penunggangan tayar selamat."
+      ]
+    },
+    "inflation": {
+      "title": "Ujian Tekanan Inflasi",
+      "media": {
+        "videoCaption": "Pemasangan tayar, inflasi berperingkat, bacaan tekanan dan pemerhatian pengekalan tekanan.",
+        "photoCaption": "Tempat duduk manik, dinding sisi rim, bacaan tekanan dan keadaan selepas ujian."
+      },
+      "purpose": "Menilai keadaan rim, pengekalan manik tayar dan kestabilan tekanan semasa inflasi dan penahanan tekanan dengan tayar yang serasi.",
+      "method": [
+        "Sahkan saiz rim dan tayar, reka bentuk manik dan had tekanan yang berkenaan. Catat model sampel, saiz tayar dan jenis pemasangan.",
+        "Pasangkan tayar, pita rim dan injap yang serasi mengikut protokol makmal. Catat konfigurasi pengedap untuk pemasangan tanpa tiub.",
+        "Tingkatkan tekanan secara berperingkat dalam lekapan ujian makmal yang dilindungi. Rekod tekanan, keadaan rim, dan tempat duduk manik pada setiap peringkat.",
+        "Tahan tekanan seperti yang ditentukan oleh protokol ujian yang disahkan dan rekod perubahan tekanan. Kurangkan tekanan dan periksa dinding sisi, tempat duduk manik, dan kawasan injap."
+      ],
+      "criteria": [
+        "Pada tekanan dan masa penahanan yang ditentukan, dinding sisi dan tempat duduk manik tidak boleh menunjukkan keretakan, penepian atau ubah bentuk kekal melebihi had protokol.",
+        "Manik tayar hendaklah kekal terduduk dengan betul tanpa pengangkatan, tergelincir atau pemisahan yang tidak normal dari tempat duduk manik.",
+        "Menilai perubahan tekanan berhubung dengan suhu, ciri tayar dan sistem pengedap. Menyiasat kehilangan tekanan yang tidak normal sebelum mengulangi ujian.",
+        "Tekanan sasaran, masa tahan dan had penerimaan berangka ditakrifkan oleh protokol yang disahkan dan rekod ujian untuk model rim."
+      ]
+    },
+    "radial": {
+      "title": "Ujian Beban Jejari",
+      "media": {
+        "videoCaption": "Pemuatan jejari, kitaran beban berulang dan pemeriksaan ubah bentuk.",
+        "photoCaption": "Persediaan beban jejari, aplikasi daya dan pemeriksaan ubah bentuk rim."
+      },
+      "purpose": "Menguji ubah bentuk rim dan kapasiti beban di bawah daya menegak untuk memastikan keselamatan dan ketahanan.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Selamatkan rim atau set roda lengkap dalam lekapan ujian.",
+        "Gunakan beban statik menegak, biasanya 1000-1200 N (kira-kira 100-120 kgf), dan kekalkan untuk tempoh tertentu (mis., 1 minit).",
+        "Menjalankan pemuatan kitaran dinamik, contohnya menggunakan daya berselang-seli 600-800 N ke atas kitaran 100,000 untuk mensimulasikan tegasan menegak jangka panjang semasa menunggang."
+      ],
+      "criteria": [
+        "Rim tidak boleh menunjukkan keretakan, keretakan atau kegagalan struktur kekal.",
+        "Ubah bentuk jejari mesti kekal dalam had yang ditentukan (cth. sisihan jejarian ≤ 1.0 mm).",
+        "Selepas ujian, rim mesti mengekalkan kefungsian penuh, memastikan pemasangan tayar dan prestasi tunggangan yang selamat."
+      ]
+    },
+    "holeTension": {
+      "title": "Ujian Ketegangan Lubang",
+      "media": {
+        "videoCaption": "Kedudukan pemuatan lubang jejari dan jujukan ujian tegangan.",
+        "photoCaption": "Lekapan lubang jejari dan keadaan kawasan yang dimuatkan."
+      },
+      "purpose": "Menilai keupayaan rim untuk menahan ketegangan lubang jejari di bawah beban statik dan dinamik, memastikan ketahanan dan keselamatan antara muka jejari.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Selamatkan rim dalam lekapan ujian dan gunakan bolt atau peranti tegangan piawai pada kedudukan lubang jejari.",
+        "Gunakan beban tegangan statik pada setiap lubang jejari, biasanya 1000-1200 N (kira-kira 100-120 kgf), dan kekalkan untuk tempoh tertentu (cth., 1 minit).",
+        "Menjalankan pemuatan tegangan kitaran dinamik, contohnya menggunakan daya berselang-seli 600-800 N ke atas kitaran 100,000 untuk mensimulasikan variasi jangka panjang dalam ketegangan jejari semasa menunggang."
+      ],
+      "criteria": [
+        "Tiada keretakan, keretakan atau kegagalan struktur kekal harus berlaku di sekitar lubang jejari.",
+        "Ubah bentuk setempat mesti kekal dalam had yang ditentukan (cth., perubahan diameter lubang ≤ 0.2 mm).",
+        "Selepas ujian, rim mesti mengekalkan kefungsian penuh, memastikan pemasangan dan penggunaan jejari selamat."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Ujian Potongan Rim",
+      "media": {
+        "videoCaption": "Persampelan bahagian rim, pemeriksaan dan pengukuran.",
+        "photoCaption": "Keratan rentas rim, susun atur dalaman dan butiran ketebalan dinding."
+      },
+      "purpose": "Analisis keratan rentas rim dengan memotong bahagian untuk menilai kedua-dua ciri dalaman dan luaran, memastikan pematuhan dengan piawaian dimensi dan kualiti.",
+      "method": [
+        "Potong bahagian wakil rim pada titik kritikal (cth., kawasan lubang jejari, bahagian sambungan, permukaan brek).",
+        "Periksa keratan rentas di bawah pembesaran atau dengan alat pengukur ketepatan.",
+        "Kenal pasti sebarang burr, tepi tajam, penyelewengan atau sisihan dalam ketebalan dinding, pengedaran bahan atau spesifikasi dimensi.",
+        "Bandingkan ukuran dengan toleransi reka bentuk (cth., ketebalan dinding ±0.1 mm, diameter lubang ±0.05 mm)."
+      ],
+      "criteria": [
+        "Tiada burr atau tepi tajam yang boleh menjejaskan keselamatan bercakap atau tayar.",
+        "Sisihan dimensi mesti kekal dalam toleransi yang ditetapkan.",
+        "Permukaan dalaman dan luaran mestilah licin dan konsisten, tanpa lompang, retak atau kemasukan.",
+        "Bahagian rim mesti menunjukkan keseragaman dan pematuhan dengan standard kualiti sebelum kelulusan untuk pengeluaran besar-besaran."
+      ]
+    },
+    "xray": {
+      "title": "Pemeriksaan Kerataan X-ray",
+      "media": {
+        "videoCaption": "Kedudukan sinar-X, pengimejan dan pemeriksaan struktur dalaman.",
+        "photoCaption": "untuk memeriksa struktur dalaman dan kerataan."
+      },
+      "purpose": "Menilai kerataan dalaman dan keseragaman struktur rim menggunakan pengimejan sinar-X resolusi tinggi. Ujian tidak merosakkan ini memastikan kecacatan tersembunyi tidak menjejaskan prestasi atau keselamatan.",
+      "method": [
+        "Letakkan rim dalam sistem pemeriksaan sinar-X resolusi tinggi.",
+        "Tangkap imej keratan rentas dan profil penuh rim untuk menilai geometri dalaman.",
+        "Analisis imej untuk ketidakkonsistenan seperti meledingkan, lompang, kemasukan atau pengedaran bahan tidak sekata.",
+        "Bandingkan hasil dengan spesifikasi reka bentuk (cth., toleransi kerataan ≤ 0.2 mm, ketebalan dinding seragam dalam ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Tiada lompang dalaman, retakan atau kemasukan yang boleh melemahkan struktur rim.",
+        "Sisihan kerataan mesti kekal dalam toleransi yang ditetapkan.",
+        "Pengedaran bahan mestilah seragam, memastikan kekuatan dan ketahanan yang konsisten.",
+        "Rim mesti lulus pemeriksaan tanpa memerlukan pensampelan yang merosakkan, mengesahkan kualiti pengeluaran."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Penafian",
+    "body": {
+      "0": "Kami memilih hanya satu sampel untuk setiap laporan ujian dan keputusan mungkin berbeza-beza apabila diameter rim berubah. Sila ambil perhatian bahawa perbezaan antara model dalam keputusan ujian direka khas oleh jurutera kami untuk kegunaan yang dimaksudkan.",
+      "1": "Semua keputusan ujian bahagian ini adalah berdasarkan kriteria makmal kami dan dilaksanakan di kemudahan ujian kami yang mantap. Pasukan kami hanya bertanggungjawab untuk keputusan ujian itu sendiri yang tidak ditetapkan untuk sebarang perbandingan dengan jenama lain atau hal-hal seumpamanya."
+    }
+  }
+}

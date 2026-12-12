@@ -95,3 +95,15 @@ func TestReviewModerationPermissionsAreSeparated(t *testing.T) {
 		t.Fatal("viewer should only have review view permission")
 	}
 }
+
+func TestPartnershipInquiryPermissionIsSeparateFromCustomerServicePermission(t *testing.T) {
+	if PermPartnershipInquiryView == PermTicketView {
+		t.Fatal("partnership inquiry access must not reuse customer-service permission")
+	}
+	if !RoleAdmin.HasPermission(PermPartnershipInquiryView) || !RoleManager.HasPermission(PermPartnershipInquiryView) {
+		t.Fatal("admin and manager roles should have partnership inquiry access")
+	}
+	if RoleSupport.HasPermission(PermPartnershipInquiryView) || RoleEditor.HasPermission(PermPartnershipInquiryView) || RoleViewer.HasPermission(PermPartnershipInquiryView) {
+		t.Fatal("partnership inquiry access should remain separate from support, editor, and viewer roles")
+	}
+}

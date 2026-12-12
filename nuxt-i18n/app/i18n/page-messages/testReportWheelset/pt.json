@@ -1,0 +1,130 @@
+{
+  "title": "Teste de rodado",
+  "intro": "Esta seção resume como nossos rodados são validados em nosso laboratório interno, abrangendo testes de carga lateral, rigidez torcional, durabilidade ambiental, equilíbrio dinâmico, fadiga e desempenho de frenagem.",
+  "assemblyNote": {
+    "prefix": "Para saber mais sobre envio de rodados e testes de montagem,",
+    "link": "consulte Montagem do rodado."
+  },
+  "navigation": {
+    "previousTests": "Role para testes anteriores",
+    "nextTests": "Role para testes posteriores"
+  },
+  "labels": {
+    "purpose": "Finalidade:",
+    "testMethod": "Método de teste:",
+    "evaluationCriteria": "Critérios de avaliação:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Teste de carga lateral",
+      "purpose": "Testa a estabilidade e rigidez do rodado sob forças laterais para garantir curvas seguras e resistência a impactos laterais.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Prenda o rodado completo no dispositivo de teste.",
+        "Aplique uma carga estática lateral no aro ou ponto de contato do pneu, normalmente 600-800 N (aproximadamente 60-80 kgf), e mantenha por um período especificado (por exemplo, 1 minute).",
+        "Conduza carga lateral cíclica dinâmica, por exemplo, aplicando forças alternadas de 300-500 N sobre 50,000-100,000 cycles para simular tensões em curvas, ventos cruzados ou impactos laterais durante a condução."
+      ],
+      "criteria": [
+        "O rodado não deve apresentar rachaduras, fraturas ou falhas estruturais permanentes.",
+        "A deformação lateral deve permanecer dentro dos limites especificados (por exemplo, desvio lateral ≤ 1.5 mm).",
+        "Após o teste, o rodado deve manter total funcionalidade, garantindo estabilidade e segurança no uso no mundo real."
+      ]
+    },
+    "torsional": {
+      "title": "Teste de rigidez torcional",
+      "purpose": "Avalia a rigidez e a resposta do rodado ao transmitir torque, garantindo transferência de potência eficiente e confiabilidade durante aceleração, frenagem e subida.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Prenda o rodado completo no dispositivo de teste, simulando as condições de acionamento do cubo.",
+        "Aplique uma carga de torque no lado de acionamento do cubo, normalmente 40-80 Nm, e mantenha por um período especificado (por exemplo, 1 minute).",
+        "Realize testes de torque cíclicos dinâmicos, por exemplo, aplicando torques alternados de 20-40 Nm sobre 50,000-100,000 cycles para simular forças repetidas de aceleração e frenagem.",
+        "Meça a deformação angular do aro e dos raios para avaliar a rigidez e a capacidade de resposta."
+      ],
+      "criteria": [
+        "O rodado não deve apresentar rachaduras, fraturas ou falhas estruturais permanentes.",
+        "A deformação angular torcional deve permanecer dentro dos limites especificados (por exemplo, ≤ 2,0°).",
+        "Após o teste, o rodado deve manter total funcionalidade, garantindo transferência de potência eficiente e desempenho de condução seguro."
+      ]
+    },
+    "environmental": {
+      "title": "Teste de durabilidade ambiental",
+      "purpose": "Simula umidade, temperatura, névoa salina e outras condições ambientais para avaliar a durabilidade do aro e do rodado, garantindo confiabilidade a longo prazo em ambientes agressivos.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Coloque o aro ou rodado completo em uma câmara ambiental.",
+        "Teste de umidade: Mantenha a umidade relativa em 95% para 48 hours para observar a absorção de umidade ou corrosão.",
+        "Teste de ciclo de temperatura: Ciclo entre -20°C e +60°C para 10-20 cycles, incluindo fases de aquecimento, retenção e resfriamento.",
+        "Teste de névoa salina: exponha a uma solução de névoa salina 5% NaCl para 96 hours para simular condições costeiras ou chuvosas.",
+        "Condições adicionais podem incluir exposição a raios UV, spray de lama ou exposição a agentes químicos."
+      ],
+      "criteria": [
+        "Não devem ocorrer rachaduras, perfuração por corrosão ou falha estrutural.",
+        "O revestimento de superfície ou camada anodizada deve permanecer intacto sem descascamento significativo.",
+        "As alterações dimensionais devem permanecer dentro das tolerâncias especificadas (por exemplo, variação de diâmetro ≤ 0.5 mm).",
+        "Após o teste, o aro e o rodado devem manter total funcionalidade, garantindo um uso seguro a longo prazo."
+      ]
+    },
+    "balance": {
+      "title": "Teste de equilíbrio dinâmico",
+      "purpose": "Testa o equilíbrio e a estabilidade do rodado durante a rotação em alta velocidade para garantir um desempenho suave e segurança do piloto.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monte o rodado completo em uma plataforma de teste de rotação de alta velocidade.",
+        "Aumente gradualmente a velocidade de rotação até um equivalente a 60-80 km/h, mantendo a rotação estável.",
+        "Use sensores para monitorar vibrações radiais e laterais, bem como oscilações induzidas por desequilíbrio.",
+        "Simule diferentes condições operacionais, como instalação de pneus, cargas aplicadas ou forças de frenagem."
+      ],
+      "criteria": [
+        "Nenhuma vibração ou oscilação excessiva que possa comprometer a estabilidade de condução.",
+        "O desequilíbrio dinâmico deve permanecer dentro dos limites especificados (por exemplo, ≤ 10 g·mm).",
+        "O rodado deve manter a integridade estrutural sob rotação em alta velocidade, sem rachaduras ou falhas.",
+        "Após o teste, o rodado deve permanecer totalmente funcional, garantindo uma condução segura e confortável em alta velocidade."
+      ]
+    },
+    "fatigue": {
+      "title": "Teste de fadiga",
+      "purpose": "Simula cargas repetidas durante passeios de longo prazo para verificar a durabilidade do aro e a confiabilidade estrutural.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monte o rodado completo em uma máquina de teste de fadiga.",
+        "Aplique cargas cíclicas alternadas no aro ou no ponto de contato do pneu, normalmente 300-600 N, para replicar tensões contínuas durante a condução.",
+        "Realize testes de alto ciclo, por exemplo 100,000-200,000 cycles, para avaliar a durabilidade a longo prazo.",
+        "Monitore a deformação radial e lateral do aro, bem como as variações de tensão dos raios durante o teste."
+      ],
+      "criteria": [
+        "O aro não deve apresentar rachaduras, fraturas ou falhas estruturais permanentes.",
+        "A deformação deve permanecer dentro dos limites especificados (por exemplo, desvio radial ≤ 1.0 mm, desvio lateral ≤ 1.5 mm).",
+        "Após o teste, o aro deve manter total funcionalidade, garantindo um desempenho de pilotagem seguro e confiável a longo prazo."
+      ]
+    },
+    "braking": {
+      "title": "Teste de desempenho de frenagem",
+      "purpose": "Para rodados com freio V e freio a disco, testa a estabilidade e a resistência ao calor durante a frenagem para garantir um desempenho seguro e confiável.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monte o rodado completo em um equipamento de teste de desempenho de frenagem.",
+        "Para rodados com freio V: Aplique força de frenagem na superfície do aro, normalmente 300-500 N, e mantenha por um período especificado.",
+        "Para rodados com freio a disco: Aplique carga de torque no rotor, normalmente 40-60 Nm, e conduza ciclos de frenagem sustentados.",
+        "Aumente gradualmente a velocidade de rotação até um equivalente a 30-60 km/h, realizando vários ciclos de frenagem.",
+        "Use termopares ou sensores infravermelhos para monitorar o aumento de temperatura na superfície de frenagem ou no rotor."
+      ],
+      "criteria": [
+        "Não devem ocorrer rachaduras, desgaste excessivo ou falha estrutural.",
+        "O rodado deve permanecer estável durante a frenagem, sem oscilações ou vibrações significativas.",
+        "O aumento de temperatura deve permanecer dentro dos limites especificados (por exemplo, aro ≤ 200°C, rotor ≤ 250°C).",
+        "Após o teste, o rodado deve manter total funcionalidade, garantindo um desempenho de frenagem seguro a longo prazo."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Reproduza o vídeo de teste do rodado para nossos rodados",
+    "label": "Assista ao vídeo de teste do rodado"
+  },
+  "disclaimer": {
+    "title": "Isenção de responsabilidade",
+    "body": {
+      "0": "Escolhemos apenas uma amostra para cada relatório de teste e os resultados provavelmente variarão conforme os diâmetros do aro mudam. Observe que as diferenças entre os modelos nos resultados dos testes são especialmente projetadas por nossos engenheiros para os usos pretendidos.",
+      "1": "Todos os resultados dos testes desta seção são baseados em nossos critérios de laboratório e são implementados em nossas instalações de testes bem estabelecidas. Nossa equipe é responsável apenas pelos próprios resultados dos testes, que não podem ser comparados com outras marcas ou similares."
+    }
+  }
+}

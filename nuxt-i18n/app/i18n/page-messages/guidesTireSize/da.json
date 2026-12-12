@@ -1,0 +1,79 @@
+{
+  "title": "Sådan læser du dækstørrelser",
+  "actions": {
+    "title": "Fortsæt til en dækguide",
+    "schwalbeSelector": "Schwalbe dækvælger",
+    "chooseTire": "Sådan vælger du et dæk",
+    "chooseInnerTube": "Sådan vælger du en slange"
+  },
+  "calculator": {
+    "title": "Beregner til sammenligning af størrelsesangivelser",
+    "description": "Vælg en vilkårlig angivelse, så opdateres de to andre automatisk. Dublerede navne viser ETRTO-værdien.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Tommer / imperial",
+      "french": "Fransk"
+    },
+    "resultLabel": "Aktuel sammenligning",
+    "note": "Her vises kun almindelige kombinationer, hvor alle tre angivelser findes. Brug oversigten til at identificere størrelsen, og kontrollér derefter fælg, frigang i stellet og producentens monteringsvejledning."
+  },
+  "images": {
+    "overviewAlt": "Bicycle tire ETRTO-, tomme- og franske størrelsesangivelser"
+  },
+  "standards": {
+    "title": "Start med de tre almindelige angivelser",
+    "description": "Et dæk kan have alle tre angivelser. De beskriver samme størrelse, men præcision og anvendelse varierer: Kontrollér først fælgen med ETRTO, og brug derefter tomme- og franske angivelser til at læse oplysninger på emballagen eller dæksiden.",
+    "etrto": {
+      "name": "ETRTO / ISO-angivelse",
+      "example": "f.eks. 37-622",
+      "description": "Formatet er bredde–diameter ved dækkets vulstsæde (BSD), begge i millimeter. I 37-622 er 37 den nominelle bredde, og 622 er BSD. Kontrollér først det andet tal, når du skal finde en passende fælg."
+    },
+    "inch": {
+      "name": "Tommeangivelse / imperial",
+      "example": "f.eks. 28 x 1.40",
+      "description": "Et traditionelt format for udvendig diameter × bredde, hvor værdierne som regel er omtrentlige. Det samme tommenavn kan dække forskellige BSD-mål, så brug ETRTO ved læsning af et ældre dæk eller en emballage."
+    },
+    "french": {
+      "name": "Fransk angivelse",
+      "example": "f.eks. 700 x 35C",
+      "description": "Et format for udvendig diameter × bredde efterfulgt af en bogstavkode, f.eks. 700 × 35C. C angiver en kategori for fælgdiameter. Det bruges ofte til landevejs- og gravel-dæk, men erstatter ikke ETRTO/BSD."
+    }
+  },
+  "availability": {
+    "title": "Reference over almindelige angivelser",
+    "description": "Oversigten er grupperet efter almindelige fælgestørrelser. Åbn en gruppe for at finde navnene på samme størrelse.",
+    "sizeCount": "{count} størrelseskombinationer",
+    "sizeCountSingular": "{count} størrelseskombination",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Tommestørrelse",
+      "french": "Fransk / andet"
+    },
+    "groups": {
+      "12-inch": "12 tommer",
+      "14-inch": "14 tommer",
+      "16-inch": "16 tommer",
+      "17-inch": "17 tommer",
+      "18-inch": "18 tommer",
+      "20-inch": "20 tommer",
+      "22-inch": "22 tommer",
+      "24-inch": "24 tommer",
+      "25-inch": "25 tommer",
+      "26-inch": "26 tommer",
+      "27-inch": "27 tommer",
+      "27-5-inch": "27.5 tommer / 650B",
+      "28-inch": "28 tommer / 700C",
+      "29-inch": "29 tommer"
+    }
+  },
+  "mystery": {
+    "title": "Hvorfor både 28 og 29 tommer kan være 622",
+    "same": "Samme",
+    "innerDiameter": "Diameter ved dækkets vulstsæde (BSD)",
+    "sameDescription": "Både 28-tommers touring- eller landevejsdæk og 29-tommers MTB-dæk kan have en BSD på 622 mm. Bredde, frigang i stellet og dækkets præcise konstruktion afgør stadig, om det passer.",
+    "contextTitle": "Historie og baggrund",
+    "contextBody": "28 tommer er den traditionelle europæiske størrelse til touringcykler. 29 tommer er en markedsføringsbetegnelse fra USA for store MTB-dæk, der har en udvendig diameter på cirka 29 tommer efter montering.",
+    "realityTitle": "Realitetscheck",
+    "realityBody": "Begge betegnelser er upræcise. Et smalt 28-tommers landevejsdæk kan have en udvendig diameter på cirka 26 tommer, mens et bredt MTB-dæk på 60 mm eller mere kan nærme sig 30 tommer."
+  }
+}

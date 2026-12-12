@@ -72,6 +72,8 @@ export interface ProductSpecValue {
 }
 
 export interface CarbonRimProductSpecification {
+	finish_options?: CarbonRimSelectableOption[]
+	decal_options?: CarbonRimSelectableOption[]
   wheel_size?: string
   material?: 'carbon_fiber'
   material_details?: string
@@ -90,28 +92,36 @@ export interface CarbonRimProductSpecification {
   technical_notes?: string
 }
 
+export interface CarbonRimSelectableOption {
+	value: string
+	label?: string
+	image_url?: string
+}
+
 export interface CarbonRimVariantSpecification {
   spoke_hole_count: number
   drilling_pattern: string
   finish_code: string
+  decal_name?: string
   erd_mm?: number | null
   erd_measurement_notes?: string
-  net_weight_grams: number
 }
 
 export interface WheelsetWheelProductSpecification {
   wheel_size: string
-  spoke_hole_counts: number[]
-  lacing_patterns: string[]
+  spoke_hole_count: number
+  left_side_lacing_pattern: string
+  right_side_lacing_pattern: string
   bead_seat_diameter_mm?: number | null
-  material?: string
+  rim_material?: string
+  hub_material?: string
+  spoke_material?: string
   brake_interface?: string
   rim_profile?: string
   tire_system?: string
   rim_depth_mm?: number | null
   rim_internal_width_mm?: number | null
   rim_external_width_mm?: number | null
-  hub_interface?: string
   freehub_body?: string
   spoke_type?: string
   weight_g?: number | null
@@ -119,7 +129,7 @@ export interface WheelsetWheelProductSpecification {
 }
 
 export interface WheelsetProductSpecification {
-  schema_version: 1
+  schema_version: 4
   riding_uses: string[]
   front_wheel: WheelsetWheelProductSpecification
   rear_wheel: WheelsetWheelProductSpecification
@@ -280,6 +290,7 @@ export interface ProductVariant {
   axle_interface_standards?: BicycleAxleInterfaceStandardReference[]
   carbon_rim_specification?: CarbonRimVariantSpecification
   hub_variant_specification?: HubVariantSpecification
+  hub_riding_use_labels?: string[]
   id: number
   sku?: string
   title?: string
@@ -484,6 +495,8 @@ export interface ProductGalleryItem {
   alt: string
   isPrimary: boolean
   sourceIndex: number
+  isVariantSpecific?: boolean
+  variantId?: number
 }
 
 export interface ProductVariantOptionGroup {

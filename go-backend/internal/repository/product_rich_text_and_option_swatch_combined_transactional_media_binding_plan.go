@@ -1,6 +1,8 @@
 package repository
 
 import (
+	"strings"
+
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 
@@ -26,6 +28,32 @@ func buildProductOptionSwatchMediaBindings(values, previous []product.ProductVar
 		old, retained := existing[value.ID]
 		retained = retained && old.SpecDefinitionID == value.SpecDefinitionID
 		bindings = append(bindings, publicBusinessMediaReferenceBinding{URL: &value.SwatchURL, AssetID: &value.SwatchMediaAssetID, ExpectedMediaType: "image", PreviousURL: old.SwatchURL, PreviousAssetID: old.SwatchMediaAssetID, RetainsExistingPlacement: retained})
+	}
+	return bindings
+}
+
+func buildCarbonRimSelectableOptionImageBindings(
+	options, previous []product.CarbonRimSelectableOption,
+) []publicBusinessMediaReferenceBinding {
+	existingByValue := make(map[string]product.CarbonRimSelectableOption, len(previous))
+	for _, option := range previous {
+		existingByValue[option.Value] = option
+	}
+	bindings := make([]publicBusinessMediaReferenceBinding, 0, len(options))
+	for index := range options {
+		option := &options[index]
+		if strings.TrimSpace(option.ImageURL) == "" && option.ImageMediaAssetID == nil {
+			continue
+		}
+		previousOption, retained := existingByValue[option.Value]
+		bindings = append(bindings, publicBusinessMediaReferenceBinding{
+			URL:                      &option.ImageURL,
+			AssetID:                  &option.ImageMediaAssetID,
+			ExpectedMediaType:        "image",
+			PreviousURL:              previousOption.ImageURL,
+			PreviousAssetID:          previousOption.ImageMediaAssetID,
+			RetainsExistingPlacement: retained,
+		})
 	}
 	return bindings
 }
@@ -63,6 +91,21 @@ func (r *ProductRepository) validateAndCanonicalizeCombinedProductMediaBindings(
 			}
 		}
 		bindings = append(bindings, buildProductOptionSwatchMediaBindings(optionValues, existing)...)
+	}
+	if item.CarbonRimSpecification != nil {
+		var previousFinishOptions, previousDecalOptions []product.CarbonRimSelectableOption
+		if previous != nil {
+			if previous.CarbonRimSpecification != nil {
+				previousFinishOptions = previous.CarbonRimSpecification.FinishOptions
+				previousDecalOptions = previous.CarbonRimSpecification.DecalOptions
+			}
+		}
+		bindings = append(bindings,
+			buildCarbonRimSelectableOptionImageBindings(item.CarbonRimSpecification.FinishOptions, previousFinishOptions)...,
+		)
+		bindings = append(bindings,
+			buildCarbonRimSelectableOptionImageBindings(item.CarbonRimSpecification.DecalOptions, previousDecalOptions)...,
+		)
 	}
 	var existingMedia []product.ProductMedia
 	if replaceMedia && previous.ID != 0 {

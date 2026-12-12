@@ -1,0 +1,309 @@
+{
+  "title": "Cómo elegir el neumático adecuado",
+  "tabs": {
+    "ariaLabel": "Secciones de guía de neumáticos y llantas",
+    "calculation": "Cálculo",
+    "simulation": "Simulación",
+    "reference": "DT Referencia suiza",
+    "schwalbeReference": "Referencia de Schwalbe"
+  },
+  "schwalbeReference": {
+    "title": "Referencia del ancho interior y neumático Schwalbe",
+    "source": "Publicado por Schwalbe · ETRTO 2024 · Mayo 2024",
+    "description": "Esta tabla enumera posibles combinaciones de anchos de neumáticos y anchos de llanta interior para comparar. Los tamaños enumerados son posibles combinaciones de anchos, en lugar de opciones igualmente adecuadas. Consulte la pestaña de cálculo para conocer el mejor tamaño.",
+    "hooklessTitle": "Requisitos de neumáticos para llantas laterales rectas/sin gancho",
+    "hooklessRestriction": "Las llantas laterales rectas o sin gancho sólo se pueden combinar con neumáticos TLE / TLR (Tubeless Easy / Tubeless Ready), independientemente de si se utilizan sin cámara o con cámara. Esto se aplica a bicicletas MTB, gravel/cross, city/touring y de carretera.",
+    "tableCaption": "Schwalbe / ETRTO 2024 posibles combinaciones de ancho",
+    "tireWidthHeader": "Ancho del neumático (mm)",
+    "rimWidthHeader": "Ancho de llanta interior posible (mm)",
+    "manufacturerNote": "Nota original: Considere siempre las especificaciones de presión de aire máxima y tipo de neumático (sin cámara/tipo cámara) del fabricante de la llanta.",
+    "originalPageTitle": "Gráfico original en PDF",
+    "originalPageAlt": "Posibles combinaciones de ancho de llanta interior y neumático ETRTO 2024 de Schwalbe: 13 filas de ancho de neumático, 19 columnas de ancho de llanta, requisitos de neumáticos sin gancho y fecha de publicación 05/2024",
+    "originalPageCaption": "Carta Schwalbe original · Estándar ETRTO 2024 · 05/2024",
+    "datasetName": "Schwalbe publicó ETRTO 2024 posibles combinaciones de neumáticos y ancho de llanta interior",
+    "datasetDescription": "Trece filas de posibles combinaciones transcritas del PDF de Schwalbe de mayo de 2024, que cubren anchos de neumáticos de 20 a 132 mm y anchos de llanta interior de 15 a 100 mm. Esta referencia conserva el requisito original de TLE/TLR sin gancho y la nota del fabricante."
+  },
+  "engineering": {
+    "eyebrow": "Vista previa de emparejamiento",
+    "title": "Simulación de ajuste de neumáticos y llantas",
+    "description": "Choose a rim system, inner width and tire width to see the proportions and fit status of that pairing. Fitment rules are matched automatically, and the diagram keeps your selected dimensions.",
+    "sourceBadge": "Sección transversal y estado de ajuste",
+    "board": {
+      "statusSource": "Emparejamiento de ancho: ISO 5775-1:2023 · El diagrama muestra la combinación seleccionada",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Bloque modelo · fuera del rango de referencia",
+          "recommended": "[OK] PUNTO DULCE ÓPTIMO",
+          "reference": "[ALERTA] ALERTA · RANGO DE TOLERANCIA"
+        },
+        "criticalBelow": ": el neumático {tireWidth} mm está por debajo de la línea de inicio {tireWidth} mm del modelo para una llanta {tireWidth} mm, por lo que este resultado no debe usarse como aprobación de instalación. Un sistema sin gancho también requiere la verificación exacta de compatibilidad TLE/sin gancho del fabricante de llantas y neumáticos.",
+        "criticalAbove": ": el neumático {tireWidth} mm excede el límite de mm {tireWidth} del modelo para una llanta {tireWidth} mm, por lo que este resultado no debe usarse como aprobación de instalación. Verifique los límites exactos de llantas, neumáticos y cuadros de sus fabricantes.",
+        "recommended": "La llanta {rimWidth} mm y el neumático {rimWidth}C se asientan dentro de la ventana recomendada del modelo ({rimWidth}–{rimWidth} mm), lo que le da al talón una carga uniforme y una transición de sección más estable.",
+        "reference": "La llanta {rimWidth} mm y el neumático {rimWidth}C se encuentran dentro del rango de referencia de ingeniería ({rimWidth}–{rimWidth} mm), fuera del punto óptimo preferido. Respete el límite de presión de bar {rimWidth} y consulte la documentación exacta del modelo.",
+        "empty": "Ingrese un ancho de neumático entero válido para ver el estado de seguridad."
+      },
+      "metrics": {
+        "pressureLabel": "Referencia de presión",
+        "pressureNote": "Solo referencia del modelo · no es un límite del fabricante de llantas o neumáticos",
+        "tubeLabel": "Cámara de aire recomendada",
+        "certificationLabel": "Requisito de compatibilidad de neumáticos",
+        "certification": {
+          "hookless": "Comprobar compatibilidad TLE/hookless",
+          "hooked": "Comprobar compatibilidad TC/clincher"
+        },
+        "certificationNote": {
+          "hookless": "Siga exactamente la documentación del fabricante de llantas y neumáticos",
+          "hooked": "Siga exactamente la documentación del fabricante de llantas y neumáticos"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (o Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (o Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (o Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Cámara de nieve/fat-bike adaptada al tamaño exacto del neumático"
+        }
+      },
+      "aero": {
+        "title": "Avance aero: la regla del 105% de descarga y cálculo del ancho de los neumáticos",
+        "source": "JOSH POERTNER / SILCA Principio del túnel de viento",
+        "intro": "ISO 5775 y ETRTO proporcionan la base para el ajuste dimensional normal. El objetivo aerodinámico ayuda a seleccionar el mejor ancho. La relación del 105 % se aplica sólo hasta 30 °C y el valor milimétrico ingresado se utiliza directamente como ancho del neumático.",
+        "cards": {
+          "bulbTire": {
+            "title": "① La falla aerodinámica del neumático con bulbo",
+            "formula": "Neumático más ancho que el ancho exterior máximo de la llanta",
+            "body": "El hombro rueda hacia afuera, el flujo se separa temprano y el aro pierde gran parte de su beneficio aerodinámico. La respuesta al viento cruzado también puede volverse menos estable."
+          },
+          "ruleOf105": {
+            "title": "② La regla del 105% de descarga aerodinámica",
+            "formula": "Ancho del neumático ≈ ancho exterior máximo de la llanta × 1,05",
+            "body": "Cuando el neumático es aproximadamente un 5% más ancho que el ancho exterior máximo de la llanta, la transición de la pared lateral está más cerca del nivel y el flujo puede permanecer unido a una sección de lágrima más completa."
+          },
+          "modernSweetSpot": {
+            "title": "③ El moderno punto ideal para carreteras sin ganchos",
+            "formula": "Ancho interior de 23 a 25 mm con neumático de 28 a 32 mm",
+            "body": "Modern wider rims narrow the engineering window where bead support, rolling resistance, and aero transition work together. A broad chart cannot replace a model-specific limit."
+          }
+        },
+        "formulaLabel": "Ancho del neumático y relación entre el ancho exterior de la llanta:",
+        "currentPairing": "Llanta actual: {rimWidth} mm de ancho interior + aproximadamente {rimWidth} mm por lado = aproximadamente {rimWidth} mm de ancho exterior; Ancho objetivo del neumático 105 % aerodinámico = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Modos de falla frecuentes y lecciones de taller",
+        "source": "Historial de fallos de taller y posventa",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAMPA 01 · CONDICIÓN DE ALTO RIESGO",
+            "title": "Colocar una cubierta normal con cámara en una llanta sin gancho → desmontaje repentino",
+            "body": "Agregar un tubo no le da a una cubierta común la resistencia a la tracción del talón de la que carece. Una pared recta sin ganchos todavía no tiene gancho mecánico para resistir la presión y la carga lateral.",
+            "rule": "Regla: una llanta sin gancho requiere un neumático con aprobación TLE / sin gancho."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAMPA 02 · TUBO ARRUINADO",
+            "title": "Inflar un tubo de TPU en el aire → protuberancias permanentes",
+            "body": "An unloaded TPU tube can develop irreversible thin spots and bulges when overinflated. Once installed, the uneven wall can fail on the first ride.",
+            "rule": "Regla: manténgase por debajo de 0,3 bar (4,3 PSI) antes de que la cámara esté dentro del neumático; nunca lo pruebes con una explosión de CO₂ vacía."
+          },
+          "oldSealantResidue": {
+            "number": "TRAMPA 03 · FUGA LENTA",
+            "title": "Dejar sellador seco en caso de emergencia Conversión de TPU → desgaste por abrasión",
+            "body": "El látex seco y la arena actúan como papel de lija contra una delgada pared de TPU a medida que el neumático rueda y se flexiona, lo que a menudo produce una fuga en un recorrido corto.",
+            "rule": "Regla: limpie todo el sellador seco y la arena de la carcasa antes de insertar el tubo."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAMPA 04 · FRACTURA POR FRÍO",
+            "title": "Uso agresivo de un cartucho de CO₂ → válvula de TPU quebradiza",
+            "body": "La rápida expansión del CO₂ crea una fuerte caída de temperatura. La base de la válvula de plástico es más vulnerable a la fractura frágil bajo el pulso de gas frío.",
+            "rule": "Rule: use a hand pump when possible; use CO₂ with a regulator and a slow release."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · LLANTA DE CARBONO ARRUINADA",
+            "title": "Forzar un neumático apretado con una palanca de metal → pared sin ganchos dañada",
+            "body": "Un labio recto sin gancho no tiene curva en forma de gancho para distribuir una carga puntual. Una palanca de metal puede aplastar o deslaminar el borde de carbono.",
+            "rule": "Regla: nunca utilice una palanca de metal; Empuje ambas cuentas hacia el centro para liberar la circunferencia."
+          },
+          "beadPinch": {
+            "number": "TRAMPA 06 · BALANCEO Y PELLIZCO",
+            "title": "Pellizcar el asiento del talón → el neumático no puede bloquearse en el escalón de seguridad",
+            "body": "Una cámara atrapada evita que el neumático se asiente uniformemente. Puede tambalearse bajo presión y desarrollar una fuga lenta.",
+            "rule": "Regla: deténgase alrededor de 1,0 bar, luego inspeccione la línea de la llanta en su totalidad antes del inflado final."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Sistema de llanta",
+    "rimSystems": {
+      "hookless": "TSS sin gancho",
+      "hooked": "TC enganchado"
+    },
+    "rimInnerWidthLabel": "Ancho interior de la llanta",
+    "rimWidthPickerDescription": "Elija el ancho interior real de la llanta para obtener una vista previa de su sección transversal y su estado de ajuste con el neumático seleccionado.",
+    "tireWidthPresetsLabel": "Ancho del neumático",
+    "verdicts": {
+      "recommended": {
+        "badge": "Dentro de la ventana recomendada",
+        "title": "Este emparejamiento está dentro de la ventana recomendada"
+      },
+      "reference": {
+        "badge": "Rango de referencia normal",
+        "title": "Este emparejamiento está dentro del rango de referencia normal"
+      },
+      "critical": {
+        "badge": "Fuera del rango de referencia",
+        "title": "Este emparejamiento está fuera del rango de referencia normal"
+      }
+    },
+    "reasons": {
+      "below_minimum": "La tabla de anchos ISO comienza en {allowedMin} mm de ancho de neumático para una llanta de {allowedMin} mm. El {allowedMin} mm seleccionado está por debajo de ese límite.",
+      "above_maximum": "La tabla de anchos ISO termina en {allowedMax} mm de ancho de neumático para una llanta de {allowedMax} mm. El {allowedMax} mm seleccionado supera ese límite.",
+      "recommended_window": "Este emparejamiento se encuentra dentro de la ventana de recomendación {recommendedMin}–{recommendedMin} mm y el rango normal ISO de {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Este emparejamiento está dentro del rango normal ISO de {allowedMin}–{allowedMin} mm; la ventana de recomendación es {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Este emparejamiento está dentro del rango normal ISO de {allowedMin}–{allowedMin} mm. No hay ningún ancho de neumático recomendado disponible para este uso.",
+      "transitional_rim": "Este emparejamiento está dentro del rango normal ISO de {allowedMin}–{allowedMin} mm. Las reglas de recomendación existentes tratan el TSS de 19 mm como un tamaño de transición y no proporcionan la mejor combinación."
+    },
+    "metrics": {
+      "allowedRange": "Rango de ajuste normal (ISO)",
+      "recommendedRange": "Ventana recomendada",
+      "tireWidth": "Ancho del neumático (entrada)",
+      "rimOuterWidthEstimate": "Ancho exterior estimado de la llanta (aproximadamente {wallThickness} mm por lado)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "Ancho exterior de la llanta objetivo 105 % aerodinámico (ancho del neumático ÷ 1,05)",
+      "aeroTargetTireWidth": "Ancho objetivo del neumático 105 % aerodinámico (ancho exterior de la llanta × 1,05)"
+    },
+    "resultNote": "El ancho exterior del rin se estima añadiendo aproximadamente 3 mm por lado al ancho interior; Los perfiles reales y los puntos más anchos varían, así que use el ancho indicado por el fabricante de llantas. Este resultado proviene del modelo de referencia de ingeniería. Consulte la documentación exacta de llantas, neumáticos, juegos de ruedas y cuadros para conocer los límites del modelo, los límites de presión y los requisitos de instalación.",
+    "emptyTitle": "Elija un emparejamiento para obtener una vista previa",
+    "emptyDescription": "Elija un sistema de llanta, ancho interior y ancho de neumático para ver el estado de ajuste del par seleccionado.",
+    "loadingTitle": "Calculando esta combinación",
+    "loadingDescription": "El resultado y el diagrama de sección se actualizarán cuando se complete el cálculo de ingeniería.",
+    "diagramTitle": "Esquema de sección transversal de llantas y neumáticos",
+    "diagramAlt": "Esquema de la sección transversal de llantas y neumáticos basado en el ancho interior y el ancho del neumático actuales",
+    "diagramNote": "El dibujo explica la proporción entre el ancho interior y la carrocería del neumático. No es una sección transversal medida ni un sustituto de un dibujo del fabricante.",
+    "diagram": {
+      "badges": {
+        "aero": "Objetivo aerodinámico 105% · modelo de proyecto",
+        "critical": "Emparejamiento ingresado fuera del rango de referencia",
+        "recommended": "Emparejamiento ingresado dentro de la ventana recomendada",
+        "reference": "Emparejamiento ingresado dentro del rango de referencia"
+      },
+      "stress": {
+        "outward": "Fuerza de desenganche"
+      },
+      "lip": {
+        "tssTitle": "Pared lateral recta TSS (sin gancho para cuentas)",
+        "tssDescription": "La retención depende de las dimensiones del asiento del talón y del ajuste del talón",
+        "tcTitle": "Gancho mecánico para cuentas TC",
+        "tcDescription": "El gancho soporta el cordón · confirmar modelo y límites de presión"
+      },
+      "beadCore": {
+        "title": "Núcleo de cuentas",
+        "description": "Mantiene las dimensiones del talón y apoya el ajuste del asiento del talón"
+      },
+      "tireLabels": {
+        "critical": "Neumático: {tireWidth} mm (fuera del rango de montaje normal)",
+        "recommended": "Neumático: {tireWidth} mm (dentro de la ventana recomendada para este uso)",
+        "reference": "Neumático: {tireWidth} mm (rango de referencia normal)"
+      },
+      "footer": {
+        "critical": "El neumático {tireWidth} mm seleccionado está fuera del rango normal ISO ({tireWidth}–{tireWidth} mm) para una llanta {tireWidth} mm.",
+        "recommended": "El emparejamiento ingresado: {rimWidth} mm de ancho interior de llanta y {rimWidth} mm de neumático están dentro de la ventana recomendada ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERTA] Nota de compatibilidad: {tireWidth} mm está dentro del rango de referencia de {tireWidth} mm ({tireWidth}–{tireWidth} mm), fuera de la ventana preferida.",
+        "reverseRecommended": "Anchos interiores que mejor se adaptan a este neumático: {options}. El diagrama muestra la opción {options} mm.",
+        "reverseReference": "No se encontró ninguna ventana recomendada. Anchos interiores de referencia: {options}. El diagrama muestra la opción {options} mm.",
+        "empty": "Ingrese un ancho válido para ver el estado."
+      }
+    },
+    "examples": {
+      "title": "Ejemplos de combinación fija",
+      "description": "Estas combinaciones fijas explican las etiquetas de estado; el resultado anterior se actualiza con su selección actual.",
+      "critical": {
+        "title": "Sin gancho · Ancho interior de 25 mm × neumático de 28 mm",
+        "description": "La mesa ISO combina una llanta de 25 mm con neumáticos de 29 a 71 mm; 28 mm está por debajo de ese límite."
+      },
+      "reference": {
+        "title": "Sin gancho · Ancho interior de 21 mm × neumático de 31 mm",
+        "description": "La mesa ISO combina una llanta de 21 mm con neumáticos de 25 a 65 mm. Un neumático de 31 mm está en ese rango normal, fuera de la ventana de recomendación existente de 28 a 30 mm."
+      },
+      "recommended": {
+        "title": "Sin gancho · Ancho interior de 25 mm × neumático de 32 mm",
+        "description": "Un neumático de 32 mm se encuentra dentro del rango normal ISO de 29 a 71 mm y de la ventana de recomendación existente de 30 a 32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Separar TSS de TC primero",
+        "body": "Both inputs use the same nominal-width table here. TSS and TC bead-seat and tire-type requirements must still be checked separately; a width pairing does not grant exact product installation approval."
+      },
+      "nominalWidth": {
+        "title": "El ancho seleccionado se utiliza directamente",
+        "body": "El valor milimétrico seleccionado se utiliza directamente como ancho del neumático; no se vuelve a ensanchar para el ancho interior de la llanta. Confirme las medidas reales y las especificaciones del producto para la instalación."
+      },
+      "aeroProjection": {
+        "title": "105% explica solo un objetivo aerodinámico",
+        "body": "La relación aquí es el ancho del neumático en aproximadamente el 105% del ancho exterior de la llanta; El ancho exterior de la llanta derivado es una referencia de visualización de la forma aerodinámica, no un resultado específico del modelo, un límite de presión o un límite de seguridad de retención del talón."
+      }
+    },
+    "checklist": {
+      "title": "Complete estas comprobaciones antes de la instalación",
+      "items": {
+        "exactSpecifications": "Verify the rim model, tire model, ETRTO, BSD, and the manufacturer's compatibility notes.",
+        "pressureLimits": "Use the strictest limit from the rim, tire, wheelset, and bicycle; this model does not generate a pressure limit.",
+        "installationCheck": "After inflation, check the bead line for even seating, inspect for wobble, and confirm frame and fork clearance."
+      }
+    }
+  },
+  "seo": {
+    "title": "Tire & Rim Width Calculator: ETRTO 2024 Compatibility Chart",
+    "description": "Encuentre el mejor ancho interior de llanta o llanta, verifique los rangos ISO 5775 y simule un ajuste sin gancho. Compare el gráfico ETRTO 2024 de DT Swiss y Schwalbe.",
+    "articleSection": "Referencia de medidas de neumáticos y llantas",
+    "articleBody": "Los rangos normales se buscan en la matriz de ancho de fuente ISO 5775-1:2023, mientras que el algoritmo del proyecto selecciona el mejor tamaño por separado. Los usuarios pueden simular el emparejamiento seleccionado. Las tablas DT Swiss TSS y TC y el cuadro de posibles combinaciones ETRTO 2024 de Schwalbe, publicado en mayo de 2024, tienen pestañas de referencia separadas para comparación y atribución de fuentes, sin una función de cálculo ni certificación exacta del producto.",
+    "datasetName": "Modelo de referencia de ingeniería de neumáticos y llantas con matriz de comparación DT Swiss",
+    "datasetDescription": "Los anchos normales se buscan en la matriz fuente ISO 5775-1:2023. El algoritmo del proyecto selecciona el mejor tamaño por separado. Las tablas de DT Swiss son datos de referencia estáticos publicados que se utilizan para comparación y atribución de fuentes.",
+    "measurementTechnique": "Los rangos normales utilizan directamente la matriz de ancho nominal de neumático y ancho de llanta sin interpolación. Los mejores tamaños utilizan reglas de proyecto independientes. Las filas de DT Swiss se muestran como publicadas sin cálculo de ajuste ni interpolación en esa sección de referencia.",
+    "tireWidthVariable": "Ancho del neumático",
+    "rimWidthVariable": "Ancho interno de la llanta",
+    "sourceProperty": "Fuente",
+    "sourceDateProperty": "Source checked date"
+  },
+  "methodology": {
+    "title": "DT Nota comparativa suiza",
+    "unavailable": "La matriz de referencia del backend no está disponible temporalmente. La página mantiene visibles el método y los límites de seguridad y no sustituye valores de cálculo de ejemplo.",
+    "source": "Fuente: {source}; Comprobado en {source}.",
+    "provenance": "Base publicada: {provenance}",
+    "body": "The DT Swiss table shows broad combinations from the published material. Possible rows and interpolated values are comparison references only; they do not decide the engineering model above and are not certification for a specific rim, tire, or wheelset. Follow the exact model limits during installation.",
+    "version": "Versión del modelo: {modelVersion}. Las limitaciones siguientes provienen del mismo contrato de backend.",
+    "limitations": {
+      "modelSpecificCertification": "Este es el resultado de una tabla de referencia de DT Swiss, no una certificación para un neumático, modelo de llanta o juego de ruedas específico.",
+      "possibleReferenceStatus": "Las filas marcadas como posibles son anclajes de referencia únicamente; nunca se vuelven a etiquetar como se recomienda.",
+      "interpolationProjection": "Los anchos interpolados son proyecciones matemáticas entre filas del gráfico y deben compararse con las especificaciones exactas del fabricante.",
+      "displayOnlyMetrics": "El ancho de entrada del neumático y el valor del ancho exterior de la llanta objetivo derivado al 105 % son referencias de visualización, no dimensiones medidas ni límites de seguridad."
+    }
+  },
+  "standards": {
+    "title": "Estándares del fabricante",
+    "description": "Las siguientes tablas muestran combinaciones de ancho interior de llanta y neumático DT Swiss para sistemas sin gancho (TSS) y con gancho (TC) como referencia comparativa. Sus rangos son una guía amplia y no reemplazan la información de montaje para un modelo de llanta y neumático específico; Siga los límites aplicables de los fabricantes al realizar la instalación.",
+    "recommended": "Combinación recomendada",
+    "possible": "Posible combinación (referencia)",
+    "legendDescription": "Recommended combinations are DT Swiss preferred pairings. Possible combinations remain chart references; they must not be relabeled as recommendations or treated as model-specific certification.",
+    "hooklessTitle": "Lado recto sin gancho/sin cámara (TSS)",
+    "hookedTitle": "Entrepierna con gancho/sin cámara (TC)",
+    "captionHookless": "DT Swiss Hookless TSS recomendado y posibles combinaciones de ancho de neumático a ancho interior de llanta",
+    "captionHooked": "DT Swiss Hooked TC recomendado y posibles combinaciones de ancho de neumático a ancho interior de llanta",
+    "headers": {
+      "tireWidthMm": "Ancho del neumático (mm)",
+      "tireWidthInch": "Ancho del neumático (pulgadas)",
+      "recommendedRim": "Ancho interior de llanta recomendado (mm)",
+      "possibleRim": "Posible ancho interior de llanta de referencia (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Imágenes del gráfico fuente",
+    "hooklessAlt": "Tabla de recomendaciones de ancho interior de llanta TSS sin gancho DT Swiss",
+    "hookedAlt": "Tabla de recomendaciones de ancho interior de llanta TC con gancho suizo DT",
+    "hooklessCaption": "SIN GANCHO (TSS)",
+    "hookedCaption": "ENGANCHADO (TC)"
+  },
+  "helper": {
+    "noneShown": "Ninguno"
+  }
+}

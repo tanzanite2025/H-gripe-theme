@@ -70,6 +70,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	productCategoryHandler := NewProductCategoryHandler(services.ProductCategory)
 	productBrandHandler := NewProductBrandHandler(services.ProductBrand)
 	productInformationTemplateHandler := NewProductInformationTemplateHandler(services.ProductInformationTemplate)
+	productRidingUseCatalogHandler := NewProductRidingUseCatalogHandler(services.ProductRidingUse)
 	customsClassificationHandler := NewCustomsClassificationHandler(services.CustomsClassification)
 	spokeCatalogHandler := NewSpokeCatalogHandler(services.Spoke)
 	quickBuyHandler := NewQuickBuyHandler(services.QuickBuy)
@@ -228,6 +229,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	pageFeedbackHandler.ConfigureAuditService(services.Audit)
 	pageFeedbackHandler.ConfigureRedisClient(deps.RedisClient)
 	workbenchFeedHandler := workbenchfeedapi.NewHandler(services.WorkbenchFeed)
+	globalPartnershipInquiryAdminHandler := NewGlobalPartnershipInquiryAdminHandler(services.GlobalPartnershipInquiry)
 
 	// 管理后台 API 路由组
 	admin := r.Group("/api/admin")
@@ -274,8 +276,10 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		selectionConfigurationKeyHandler,
 		wheelsetFitQuestionnaireHandler,
 	)
+	registerProductRidingUseCatalogRoutes(authenticated, productRidingUseCatalogHandler)
 	registerBicycleAxleInterfaceStandardRoutes(authenticated, bicycleAxleInterfaceStandardHandler)
 	registerWorkbenchFeedRoutes(authenticated, workbenchFeedHandler)
+	registerGlobalPartnershipInquiryRoutes(authenticated, globalPartnershipInquiryAdminHandler)
 	registerIntegrationRoutes(authenticated, googleMerchantHandler, socialOAuthHandler)
 	registerMediaAndPreflightRoutes(
 		authenticated,

@@ -16,7 +16,7 @@
           {{ t('imageVectorizer.chooseAnother') }}
         </Button>
         <Button
-          v-if="svgText"
+          v-if="isFinalized"
           size="sm"
           :disabled="converting"
           @click="downloadSvg"
@@ -27,7 +27,7 @@
       </template>
     </AdminPageHeader>
 
-    <div class="grid min-h-0 gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
+    <div class="grid min-h-0 gap-4">
       <Card class="min-h-0">
         <CardHeader class="border-b">
           <div class="flex min-w-0 items-start justify-between gap-3">
@@ -116,9 +116,10 @@
                 </div>
                 <span
                   v-if="svgText"
-                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[14px] font-black text-emerald-700"
+                  class="shrink-0 rounded-full px-2 py-1 font-mono text-[14px] font-black"
+                  :class="hasCurrentPreview ? 'bg-emerald-500/10 text-emerald-700' : 'bg-amber-500/10 text-amber-700'"
                 >
-                  {{ t('imageVectorizer.ready') }}
+                  {{ isFinalized ? t('imageVectorizer.ready') : hasCurrentPreview ? t('imageVectorizer.previewReady') : t('imageVectorizer.previewOutdated') }}
                 </span>
               </div>
 
@@ -170,10 +171,10 @@
         </CardHeader>
 
         <CardContent class="p-4">
-          <form class="space-y-5" @submit.prevent="convertCurrent">
+          <form class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4" @submit.prevent="previewCurrent">
             <div class="grid gap-1.5">
               <span class="text-[14px] font-black uppercase tracking-wider">{{ t('imageVectorizer.traceMode') }}</span>
-              <RadioGroup v-model="traceMode" class="grid grid-cols-3 gap-2">
+              <RadioGroup v-model="traceMode" :disabled="converting" class="grid grid-cols-3 gap-2">
                 <label class="flex h-9 cursor-pointer items-center justify-center rounded-md border border-border/80 px-3 text-[14px] font-black uppercase tracking-wider text-muted-foreground transition-colors has-data-[state=checked]:border-primary has-data-[state=checked]:bg-accent has-data-[state=checked]:text-foreground">
                   <RadioGroupItem class="sr-only" value="professional" />
                   {{ t('imageVectorizer.traceModeProfessional') }}
@@ -201,9 +202,10 @@
                   min="2"
                   max="64"
                   step="1"
+                  :disabled="converting"
                   class="h-2 w-full cursor-pointer accent-primary"
                 />
-                <Input v-model.number="settings.numberofcolors" type="number" min="2" max="64" step="1" class="text-right" />
+                <Input v-model.number="settings.numberofcolors" type="number" min="2" max="64" step="1" :disabled="converting" class="text-right" />
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.colorsHelp') }}</span>
             </label>
@@ -220,9 +222,10 @@
                   min="0.1"
                   max="10"
                   step="0.05"
+                  :disabled="converting"
                   class="h-2 w-full cursor-pointer accent-primary"
                 />
-                <Input v-model.number="settings.ltres" type="number" min="0.1" max="10" step="0.05" class="text-right" />
+                <Input v-model.number="settings.ltres" type="number" min="0.1" max="10" step="0.05" :disabled="converting" class="text-right" />
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.linePrecisionHelp') }}</span>
             </label>
@@ -239,9 +242,10 @@
                   min="0.1"
                   max="10"
                   step="0.05"
+                  :disabled="converting"
                   class="h-2 w-full cursor-pointer accent-primary"
                 />
-                <Input v-model.number="settings.qtres" type="number" min="0.1" max="10" step="0.05" class="text-right" />
+                <Input v-model.number="settings.qtres" type="number" min="0.1" max="10" step="0.05" :disabled="converting" class="text-right" />
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.curvePrecisionHelp') }}</span>
             </label>
@@ -258,9 +262,10 @@
                   min="0"
                   max="32"
                   step="1"
+                  :disabled="converting"
                   class="h-2 w-full cursor-pointer accent-primary"
                 />
-                <Input v-model.number="settings.pathomit" type="number" min="0" max="32" step="1" class="text-right" />
+                <Input v-model.number="settings.pathomit" type="number" min="0" max="32" step="1" :disabled="converting" class="text-right" />
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.noiseFilterHelp') }}</span>
             </label>
@@ -277,9 +282,10 @@
                   min="0"
                   max="5"
                   step="1"
+                  :disabled="converting"
                   class="h-2 w-full cursor-pointer accent-primary"
                 />
-                <Input v-model.number="settings.blurradius" type="number" min="0" max="5" step="1" class="text-right" />
+                <Input v-model.number="settings.blurradius" type="number" min="0" max="5" step="1" :disabled="converting" class="text-right" />
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.blurRadiusHelp') }}</span>
             </label>
@@ -296,9 +302,10 @@
                   min="256"
                   max="4096"
                   step="64"
+                  :disabled="converting"
                   class="h-2 w-full cursor-pointer accent-primary"
                 />
-                <Input v-model.number="settings.maxDimension" type="number" min="256" max="4096" step="64" class="text-right" />
+                <Input v-model.number="settings.maxDimension" type="number" min="256" max="4096" step="64" :disabled="converting" class="text-right" />
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.maxDimensionHelp') }}</span>
             </label>
@@ -311,26 +318,32 @@
               <div class="grid grid-cols-2 gap-2">
                 <label class="grid gap-1">
                   <span class="text-[14px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputWidth') }}</span>
-                  <Input v-model.number="settings.outputWidth" type="number" min="1" max="8192" step="1" class="text-right" />
+                  <Input v-model.number="settings.outputWidth" type="number" min="1" max="8192" step="1" :disabled="converting" class="text-right" />
                 </label>
                 <label class="grid gap-1">
                   <span class="text-[14px] font-bold text-muted-foreground">{{ t('imageVectorizer.outputHeight') }}</span>
-                  <Input v-model.number="settings.outputHeight" type="number" min="1" max="8192" step="1" class="text-right" />
+                  <Input v-model.number="settings.outputHeight" type="number" min="1" max="8192" step="1" :disabled="converting" class="text-right" />
                 </label>
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageVectorizer.outputSizeHelp') }}</span>
             </div>
 
-            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[14px] font-bold leading-4 text-emerald-800">
+            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[14px] font-bold leading-4 text-emerald-800 xl:col-span-2">
               <ShieldCheck class="mt-0.5 size-4 shrink-0" />
               <span>{{ t('imageVectorizer.localOnly') }}</span>
             </div>
 
-            <Button class="w-full" size="lg" type="submit" :disabled="!sourceFile || converting">
-              <LoaderCircle v-if="converting" class="size-4 animate-spin" />
-              <WandSparkles v-else class="size-4" />
-              {{ converting ? t('imageVectorizer.processing') : t('imageVectorizer.convert') }}
-            </Button>
+            <div class="grid grid-cols-2 gap-2 sm:col-span-2 xl:col-span-2">
+              <Button class="w-full" variant="outline" size="lg" type="submit" :disabled="!sourceFile || converting">
+                <LoaderCircle v-if="converting" class="size-4 animate-spin" />
+                <WandSparkles v-else class="size-4" />
+                {{ converting ? t('imageVectorizer.processing') : t('imageVectorizer.preview') }}
+              </Button>
+              <Button class="w-full" size="lg" type="button" :disabled="!hasCurrentPreview || converting" @click="finalizeConversion">
+                <WandSparkles class="size-4" />
+                {{ t('imageVectorizer.convert') }}
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>
@@ -485,6 +498,23 @@ const settings = reactive<VectorizerSettings>({
   outputHeight: 44,
 })
 
+const previewSettingsSignature = ref('')
+const finalizedSettingsSignature = ref('')
+const getCurrentSettingsSignature = (): string => JSON.stringify([
+  traceMode.value,
+  settings.numberofcolors,
+  settings.ltres,
+  settings.qtres,
+  settings.pathomit,
+  settings.blurradius,
+  settings.maxDimension,
+  settings.outputWidth,
+  settings.outputHeight,
+])
+const hasCurrentPreview = computed(() => Boolean(previewSettingsSignature.value)
+  && previewSettingsSignature.value === getCurrentSettingsSignature())
+const isFinalized = computed(() => hasCurrentPreview.value
+  && finalizedSettingsSignature.value === previewSettingsSignature.value)
 const outputBytes = computed(() => svgText.value ? new Blob([svgText.value]).size : 0)
 const svgPreviewStyle = computed<Record<string, string>>(() => {
   if (!outputWidth.value || !outputHeight.value) return {}
@@ -496,19 +526,8 @@ const svgPreviewStyle = computed<Record<string, string>>(() => {
   }
 })
 
-let scheduledConversionTimer: number | null = null
-let syncingSettings = false
-
-const clearScheduledConversion = (): void => {
-  if (scheduledConversionTimer === null) return
-  window.clearTimeout(scheduledConversionTimer)
-  scheduledConversionTimer = null
-}
-
 const syncSettings = (updates: Partial<VectorizerSettings>): void => {
-  syncingSettings = true
   Object.assign(settings, updates)
-  syncingSettings = false
 }
 
 const revokeObjectURL = (url: string): void => {
@@ -518,6 +537,8 @@ const revokeObjectURL = (url: string): void => {
 const releaseSvgPreview = (): void => {
   revokeObjectURL(svgPreviewUrl.value)
   svgPreviewUrl.value = ''
+  previewSettingsSignature.value = ''
+  finalizedSettingsSignature.value = ''
 }
 
 const replaceSvgPreview = (svg: string, width: number, height: number): void => {
@@ -527,6 +548,8 @@ const replaceSvgPreview = (svg: string, width: number, height: number): void => 
   outputWidth.value = width
   outputHeight.value = height
   svgPreviewUrl.value = nextUrl
+  previewSettingsSignature.value = getCurrentSettingsSignature()
+  finalizedSettingsSignature.value = ''
   if (previousUrl) {
     void nextTick(() => revokeObjectURL(previousUrl))
   }
@@ -910,7 +933,7 @@ const chooseFile = async (file: File | null): Promise<void> => {
     if (runID !== conversionRunID.value) return
     sourceWidth.value = image.naturalWidth || image.width
     sourceHeight.value = image.naturalHeight || image.height
-    await traceImage(image, runID)
+    // File selection loads source dimensions only. Preview generation is explicit.
   } catch {
     if (runID === conversionRunID.value) {
       errorMessage.value = t('imageVectorizer.convertFailed')
@@ -920,7 +943,7 @@ const chooseFile = async (file: File | null): Promise<void> => {
   }
 }
 
-const convertCurrent = async (): Promise<void> => {
+const previewCurrent = async (): Promise<void> => {
   if (!sourceFile.value || !sourcePreviewUrl.value) {
     errorMessage.value = t('imageVectorizer.noFile')
     return
@@ -930,6 +953,8 @@ const convertCurrent = async (): Promise<void> => {
   const runID = ++conversionRunID.value
   converting.value = true
   errorMessage.value = ''
+  previewSettingsSignature.value = ''
+  finalizedSettingsSignature.value = ''
 
   try {
     const image = await loadImage(sourcePreviewUrl.value)
@@ -946,17 +971,10 @@ const convertCurrent = async (): Promise<void> => {
   }
 }
 
-const scheduleConvertCurrent = (): void => {
-  clearScheduledConversion()
-  scheduledConversionTimer = window.setTimeout(() => {
-    scheduledConversionTimer = null
-    if (!sourceFile.value || !sourcePreviewUrl.value) return
-    if (converting.value) {
-      scheduleConvertCurrent()
-      return
-    }
-    void convertCurrent()
-  }, 320)
+const finalizeConversion = (): void => {
+  if (!hasCurrentPreview.value || !svgPreviewUrl.value) return
+  finalizedSettingsSignature.value = previewSettingsSignature.value
+  downloadSvg()
 }
 
 const triggerFilePicker = (): void => {
@@ -995,7 +1013,6 @@ const downloadSvg = (): void => {
 
 const resetTool = (): void => {
   ++conversionRunID.value
-  clearScheduledConversion()
   converting.value = false
   sourceFile.value = null
   releaseSourcePreview()
@@ -1010,28 +1027,8 @@ const resetTool = (): void => {
   if (fileInput.value) fileInput.value.value = ''
 }
 
-watch(
-  () => [
-    traceMode.value,
-    settings.numberofcolors,
-    settings.ltres,
-    settings.qtres,
-    settings.pathomit,
-    settings.blurradius,
-    settings.maxDimension,
-    settings.outputWidth,
-    settings.outputHeight,
-  ],
-  () => {
-    if (syncingSettings || !sourceFile.value || !sourcePreviewUrl.value) return
-    scheduleConvertCurrent()
-  },
-  { flush: 'sync' },
-)
-
 onBeforeUnmount(() => {
   ++conversionRunID.value
-  clearScheduledConversion()
   releaseSourcePreview()
   releaseSvgPreview()
 })

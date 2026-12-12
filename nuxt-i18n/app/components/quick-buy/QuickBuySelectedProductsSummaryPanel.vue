@@ -917,7 +917,10 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
 
   .quickbuy-selected-list-shell {
     display: grid;
-    grid-template-columns: 1.75rem minmax(0, 1fr) 1.75rem;
+    grid-template-columns:
+      var(--tz-mobile-directional-arrow-button-size)
+      minmax(0, 1fr)
+      var(--tz-mobile-directional-arrow-button-size);
     align-items: center;
     gap: 0.25rem;
     flex: 0 1 auto;

@@ -138,7 +138,7 @@ th, [data-slot="table-head"] {
   letter-spacing: 0.15em !important;
   text-transform: uppercase !important;
   color: var(--muted-foreground) !important;
-  opacity: 0.75 !important;
+  opacity: 1 !important;
 }
 
 /* 全局表单提示文字保持移动端可读字号 */
@@ -157,7 +157,7 @@ textarea::placeholder,
   font-weight: 400 !important;
   letter-spacing: 0.02em !important;
   color: var(--muted-foreground) !important;
-  opacity: 0.55 !important;
+  opacity: 1 !important;
   -webkit-text-fill-color: var(--muted-foreground) !important;
 }
 
@@ -210,16 +210,29 @@ select,
 [data-slot='input'],
 [data-slot='textarea'],
 [data-slot='select-trigger'] {
-  background-color: #f8fafc;
-  color: #0f172a;
-  border-color: #cbd5e1;
+  background-color: var(--card);
+  color: var(--foreground);
+  border-color: var(--input);
+}
+
+input:not([type='checkbox']):not([type='radio']):not([type='range']):disabled,
+textarea:disabled,
+select:disabled,
+[data-slot='input']:disabled,
+[data-slot='textarea']:disabled,
+[data-slot='select-trigger']:disabled {
+  background-color: var(--muted);
+  color: var(--muted-foreground);
+  opacity: 1;
+  -webkit-text-fill-color: var(--muted-foreground);
+  cursor: not-allowed;
 }
 
 input:not([type='checkbox']):not([type='radio']):not([type='range'])::placeholder,
 textarea::placeholder,
 [data-slot='input']::placeholder,
 [data-slot='textarea']::placeholder {
-  color: #94a3b8;
+  color: var(--muted-foreground);
 }
 
 @layer utilities {

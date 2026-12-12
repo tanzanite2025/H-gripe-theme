@@ -84,15 +84,15 @@ var uploadSpecDefinitions = map[SpecCode]uploadSpecDefinition{
 		1600,
 		"Use an image with a 1600 px or larger long edge so zoomed desktop content stays clear.",
 	),
-	SpecProductVariantSwatch: makeImageSpec(
+	SpecProductVariantSwatch: makeAspectImageSpec(
 		SpecProductVariantSwatch,
 		"Variant swatch image",
 		"Small color or finish image used as a SKU option swatch.",
 		ProductVariantSwatchRule,
 		512,
 		512,
-		0,
-		"Use a square 512x512 px image with the subject centered.",
+		1,
+		1,
 	),
 	SpecMediaLibraryImage: makeImageSpec(
 		SpecMediaLibraryImage,

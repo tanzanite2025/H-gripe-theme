@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Önemli Güvenlik Uyarısı",
+    "body": "Yanlış kurulum, kullanım veya bakım, tekerleklerde ciddi hasara neden olabilir ve sürücü için tehlike oluşturabilir. Güvenilir bir sürüş deneyimi sağlamak için lütfen aşağıdaki talimatları okuyun ve uygulayın.",
+    "experienceNote": "Yıllar süren bisiklet veya tekerlek takımı montajı deneyiminiz olsa bile, bu talimatlar bu karbon fiber ürünler için hâlâ geçerlidir."
+  },
+  "installation": {
+    "title": "Kurulum ve Muayene",
+    "professional": {
+      "title": "Profesyonel kurulum",
+      "body": "Tekerlek takımını kalifiye bir tamirciye taktırın. Frenler veya aktarma organları ile uyumsuzluk tekerleklere veya çerçeveye zarar verebilir."
+    },
+    "tire": {
+      "title": "Lastik kurulumu",
+      "body": "Yalnızca sağlanan plastik lastik kollarını kullanın. Metal kollar janta kalıcı olarak zarar verecektir. İç lastiksiz kurulumlar için kurulumdan önce jant sistemini ve lastik onayını, basınç sınırını, bant genişliğini, valf uzunluğunu ve sızdırmazlık malzemesini de onaylayın; Siparişle birlikte bant ve vanaların sağlanıp sağlanmadığını teklifte teyit edin.",
+      "button": "Açık Tubeless Lastikler ve Kurulum Kılavuzu"
+    },
+    "torque": {
+      "title": "Tork özellikleri",
+      "body": "Tüm cıvatalar ve akslar için üreticinin tavsiye ettiği torka uyun."
+    },
+    "brakePads": {
+      "title": "Fren balataları",
+      "body": "Jantın zarar görmesini önlemek için yalnızca karbon jantlara özel fren balataları kullanın."
+    }
+  },
+  "riding": {
+    "title": "Kullanım ve Sürüş",
+    "weight": {
+      "title": "Ağırlık sınırları",
+      "body": "Maksimum sürücü ağırlığı/yük sınırlarına kesinlikle uyun. Aşırı yükleme jantın çatlamasına ve yaralanma riskine neden olur."
+    },
+    "road": {
+      "title": "Yol koşulları",
+      "body": "Ciddi çukurlardan ve çakıllardan kaçının. Darbe hasarı hemen görülmeyebilir.",
+      "note": "Çarpma sonrasında: Jantı temizleyin, lastiği çıkarın ve dikkatlice inceleyin."
+    },
+    "braking": {
+      "title": "Frenleme tekniği",
+      "body": "Uzun inişlerde sürekli fren yapmaktan kaçının. Karbon jantların aşırı ısınmasını önlemek için aralıklı fren yapın."
+    }
+  },
+  "maintenance": {
+    "title": "Düzenli Bakım",
+    "inspection": {
+      "title": "Sürüş öncesi inceleme",
+      "items": [
+        "Jantlarda çatlak, çıkıntı veya delaminasyon olup olmadığını kontrol edin.",
+        "Fren balatalarını inceleyin ve metal talaşlarını veya taşları çıkarın."
+      ]
+    },
+    "tension": {
+      "title": "Jant teli gerginliği",
+      "body": "Jant teli gerginliğinin eşit dağılıp dağılmadığını düzenli olarak kontrol edin.",
+      "button": "Tel Gerilimi Ayarlarını Aç"
+    },
+    "cleaning": {
+      "title": "Temizlik",
+      "body": "Yalnızca nötr deterjan ve yumuşak bez kullanın. Güçlü asitler, alkaliler veya yüksek basınçlı su kullanmayın."
+    }
+  },
+  "emergency": {
+    "title": "Yasak ve Acil Durum",
+    "prohibited": {
+      "title": "Kesinlikle yasaktır",
+      "items": [
+        "Orijinal olmayan parça değişikliği yapılmaz.",
+        "Metal aletlerle zımparalama veya taşlama yapılmaz.",
+        "Fırınlar veya dondurucu ortamlar gibi aşırı sıcaklıkta depolama yoktur."
+      ]
+    },
+    "protocol": {
+      "title": "Acil durum protokolü",
+      "bodyBefore": "Çatlak fark ederseniz veya olağandışı sesler duyarsanız:",
+      "stop": "Sürüşü derhal bırakın.",
+      "bodyAfter": "Herhangi bir düşüşten sonra, görünür bir hasar olmasa bile tekerlekleri ayrıntılı olarak kontrol edin.",
+      "button": "Gelişmiş Garanti Politikasını Aç"
+    }
+  }
+}

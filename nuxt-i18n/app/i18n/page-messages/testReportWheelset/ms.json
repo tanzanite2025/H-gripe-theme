@@ -1,0 +1,130 @@
+{
+  "title": "Ujian Wheelset",
+  "intro": "Bahagian ini meringkaskan cara set roda kami disahkan dalam makmal dalaman kami, meliputi beban sisi, kekakuan kilasan, ketahanan alam sekitar, keseimbangan dinamik, keletihan dan ujian prestasi brek.",
+  "assemblyNote": {
+    "prefix": "Untuk mengetahui lebih lanjut tentang ujian penghantaran dan pemasangan set roda,",
+    "link": "lihat Pemasangan Wheelset."
+  },
+  "navigation": {
+    "previousTests": "Tatal ke ujian terdahulu",
+    "nextTests": "Tatal ke ujian kemudian"
+  },
+  "labels": {
+    "purpose": "Tujuan:",
+    "testMethod": "Kaedah Ujian:",
+    "evaluationCriteria": "Kriteria Penilaian:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Ujian Beban Sisi",
+      "purpose": "Menguji kestabilan dan kekakuan set roda di bawah daya sisi untuk memastikan selekoh yang selamat dan tahan terhadap hentaman sisi.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Selamatkan set roda lengkap dalam lekapan ujian.",
+        "Gunakan beban statik sisi pada rim atau titik sentuhan tayar, biasanya 600-800 N (kira-kira 60-80 kgf), dan kekalkan untuk tempoh tertentu (cth., 1 minute).",
+        "Menjalankan pemuatan sisi kitaran dinamik, contohnya menggunakan daya berselang-seli 300-500 N ke atas 50,000-100,000 cycles untuk mensimulasikan tegasan selekoh, angin lintang atau hentaman sisi semasa menunggang."
+      ],
+      "criteria": [
+        "Wheelset tidak boleh menunjukkan keretakan, keretakan atau kegagalan struktur kekal.",
+        "Ubah bentuk sisi mesti kekal dalam had yang ditentukan (cth. sisihan sisi ≤ 1.5 mm).",
+        "Selepas ujian, wheelset mesti mengekalkan kefungsian penuh, memastikan kestabilan dan keselamatan dalam penggunaan dunia sebenar."
+      ]
+    },
+    "torsional": {
+      "title": "Ujian Kekakuan Kilasan",
+      "purpose": "Menilai kekakuan dan tindak balas set roda semasa menghantar tork, memastikan pemindahan kuasa yang cekap dan kebolehpercayaan semasa pecutan, brek dan pendakian.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Selamatkan set roda lengkap dalam lekapan ujian, mensimulasikan keadaan pemacu hab.",
+        "Gunakan beban tork pada bahagian pemacu hab, biasanya 40-80 Nm, dan kekalkan untuk tempoh tertentu (cth., 1 minute).",
+        "Jalankan ujian tork kitaran dinamik, contohnya menggunakan tork berselang-seli 20-40 Nm ke atas 50,000-100,000 cycles untuk mensimulasikan daya pecutan dan brek berulang.",
+        "Ukur ubah bentuk sudut rim dan jejari untuk menilai kekakuan dan tindak balas."
+      ],
+      "criteria": [
+        "Wheelset tidak boleh menunjukkan keretakan, keretakan atau kegagalan struktur kekal.",
+        "Ubah bentuk kilasan sudut mesti kekal dalam had yang ditentukan (cth., ≤ 2.0°).",
+        "Selepas ujian, set roda mesti mengekalkan kefungsian penuh, memastikan pemindahan kuasa yang cekap dan prestasi tunggangan yang selamat."
+      ]
+    },
+    "environmental": {
+      "title": "Ujian Ketahanan Alam Sekitar",
+      "purpose": "Mensimulasikan kelembapan, suhu, semburan garam dan keadaan persekitaran lain untuk menilai ketahanan rim dan roda, memastikan kebolehpercayaan jangka panjang dalam persekitaran yang keras.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Letakkan rim atau set roda lengkap di dalam ruang persekitaran.",
+        "Ujian Kelembapan: Kekalkan kelembapan relatif pada 95% untuk 48 hours untuk memerhatikan penyerapan lembapan atau kakisan.",
+        "Ujian Berbasikal Suhu: Kitaran antara -20°C dan +60°C untuk 10-20 cycles, termasuk fasa pemanasan, pegangan dan penyejukan.",
+        "Ujian Semburan Garam: Dedahkan kepada semburan garam larutan 5% NaCl untuk 96 hours untuk mensimulasikan keadaan pantai atau hujan.",
+        "Keadaan tambahan mungkin termasuk pendedahan UV, semburan lumpur atau pendedahan agen kimia."
+      ],
+      "criteria": [
+        "Tiada keretakan, penembusan kakisan atau kegagalan struktur seharusnya berlaku.",
+        "Salutan permukaan atau lapisan anod mesti kekal utuh tanpa pengelupasan yang ketara.",
+        "Perubahan dimensi mesti kekal dalam had terima yang ditentukan (cth., variasi diameter ≤ 0.5 mm).",
+        "Selepas ujian, rim dan set roda mesti mengekalkan kefungsian penuh, memastikan penggunaan jangka panjang yang selamat."
+      ]
+    },
+    "balance": {
+      "title": "Ujian Imbangan Dinamik",
+      "purpose": "Menguji keseimbangan dan kestabilan wheelset semasa putaran berkelajuan tinggi untuk memastikan prestasi lancar dan keselamatan penunggang.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Pasang set roda lengkap pada pelantar ujian putaran berkelajuan tinggi.",
+        "Tingkatkan kelajuan putaran secara beransur-ansur kepada setara dengan 60-80 km/h, mengekalkan putaran yang stabil.",
+        "Gunakan penderia untuk memantau getaran jejari dan sisi, serta goyangan akibat ketidakseimbangan.",
+        "Simulasikan keadaan operasi yang berbeza seperti pemasangan tayar, beban yang dikenakan atau daya brek."
+      ],
+      "criteria": [
+        "Tiada getaran atau goyangan berlebihan yang boleh menjejaskan kestabilan tunggangan.",
+        "Ketidakseimbangan dinamik mesti kekal dalam had yang ditentukan (cth., ≤ 10 g·mm).",
+        "Wheelset mesti mengekalkan integriti struktur di bawah putaran berkelajuan tinggi, tanpa keretakan atau kegagalan.",
+        "Selepas ujian, wheelset mesti kekal berfungsi sepenuhnya, memastikan pemanduan berkelajuan tinggi yang selamat dan selesa."
+      ]
+    },
+    "fatigue": {
+      "title": "Ujian Keletihan",
+      "purpose": "Mensimulasikan beban berulang dalam perjalanan jangka panjang untuk mengesahkan ketahanan rim dan kebolehpercayaan struktur.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Pasang set roda lengkap pada mesin ujian keletihan.",
+        "Gunakan beban kitaran berselang-seli pada rim atau titik sentuhan tayar, biasanya 300-600 N, untuk meniru tegasan berterusan semasa menunggang.",
+        "Jalankan ujian kitaran tinggi, contohnya 100,000-200,000 cycles, untuk menilai ketahanan jangka panjang.",
+        "Pantau ubah bentuk jejari dan sisi rim serta variasi ketegangan jejari semasa ujian."
+      ],
+      "criteria": [
+        "Rim tidak boleh menunjukkan keretakan, keretakan atau kegagalan struktur kekal.",
+        "Ubah bentuk mesti kekal dalam had yang ditentukan (cth. sisihan jejari ≤ 1.0 mm, sisihan sisi ≤ 1.5 mm).",
+        "Selepas ujian, rim mesti mengekalkan kefungsian penuh, memastikan prestasi tunggangan jangka panjang yang selamat dan boleh dipercayai."
+      ]
+    },
+    "braking": {
+      "title": "Ujian Prestasi Brek",
+      "purpose": "Untuk brek V dan set roda brek cakera, menguji kestabilan dan rintangan haba semasa brek untuk memastikan prestasi yang selamat dan boleh dipercayai.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Pasang set roda lengkap pada rig ujian prestasi brek.",
+        "Untuk set roda brek V: Guna daya brek pada permukaan rim, biasanya 300-500 N, dan kekalkan untuk tempoh tertentu.",
+        "Untuk set roda brek cakera: Letakkan beban tork pada pemutar, biasanya 40-60 Nm, dan lakukan kitaran brek yang berterusan.",
+        "Tingkatkan kelajuan putaran secara beransur-ansur kepada setara dengan 30-60 km/h, melakukan beberapa kitaran brek.",
+        "Gunakan termokopel atau penderia inframerah untuk memantau kenaikan suhu pada permukaan brek atau rotor."
+      ],
+      "criteria": [
+        "Tiada keretakan, haus berlebihan atau kegagalan struktur seharusnya berlaku.",
+        "Set roda mesti kekal stabil semasa brek, tanpa goyangan atau getaran yang ketara.",
+        "Kenaikan suhu mesti kekal dalam had yang ditentukan (cth., rim ≤ 200°C, rotor ≤ 250°C).",
+        "Selepas ujian, set roda mesti mengekalkan kefungsian penuh, memastikan prestasi brek jangka panjang yang selamat."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Mainkan video ujian set roda untuk set roda kami",
+    "label": "Tonton video ujian wheelset"
+  },
+  "disclaimer": {
+    "title": "Penafian",
+    "body": {
+      "0": "Kami memilih hanya satu sampel untuk setiap laporan ujian dan keputusan mungkin berbeza-beza apabila diameter rim berubah. Sila ambil perhatian bahawa perbezaan antara model dalam keputusan ujian direka khas oleh jurutera kami untuk kegunaan yang dimaksudkan.",
+      "1": "Semua keputusan ujian bahagian ini adalah berdasarkan kriteria makmal kami dan dilaksanakan di kemudahan ujian kami yang mantap. Pasukan kami hanya bertanggungjawab untuk keputusan ujian itu sendiri yang tidak ditetapkan untuk sebarang perbandingan dengan jenama lain atau hal-hal seumpamanya."
+    }
+  }
+}

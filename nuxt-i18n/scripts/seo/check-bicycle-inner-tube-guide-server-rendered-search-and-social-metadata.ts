@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { parse, type DefaultTreeAdapterMap } from 'parse5'
 import sharp from 'sharp'
+import { locales as storefrontLocales } from '../../app/i18n/locales.manifest.ts'
 
 type SearchMetadataHtmlNode = DefaultTreeAdapterMap['node']
 type SearchMetadataHtmlElement = DefaultTreeAdapterMap['element']
@@ -41,8 +43,13 @@ function readUniqueSearchMetadataContent(elements: SearchMetadataHtmlElement[], 
 async function fetchServerRenderedGuideMetadata(routePath: string) {
   const response = await fetch(new URL(routePath, storefrontBaseUrl), { signal: AbortSignal.timeout(60000) })
   assert.equal(response.status, 200, `${routePath} must return HTTP 200`)
-  const elements = collectSearchMetadataHtmlElements(parse(await response.text()))
-  const titleElements = elements.filter(element => element.tagName === 'title')
+  const document = parse(await response.text())
+  const elements = collectSearchMetadataHtmlElements(document)
+  const head = elements.find(element => element.tagName === 'head')
+  assert.ok(head, `${routePath} must have a document head`)
+  const titleElements = head.childNodes.filter((child): child is SearchMetadataHtmlElement => (
+    'tagName' in child && child.tagName === 'title'
+  ))
   assert.equal(titleElements.length, 1, `${routePath} must have one title`)
   const canonicalElements = elements.filter(element => element.tagName === 'link'
     && readSearchMetadataElementAttribute(element, 'rel') === 'canonical')
@@ -57,15 +64,59 @@ async function fetchServerRenderedGuideMetadata(routePath: string) {
   return { elements, title: readSearchMetadataElementText(titleElements[0]!), canonicalUrl }
 }
 
-const innerTubeGuideRouteChecks = [
-  { routePath: '/tools/valve-length-fitment-calculator', title: 'Bicycle Inner Tube Sizes & Valve Calculator', locale: 'en_US' },
-  { routePath: '/zh_cn/tools/valve-length-fitment-calculator', title: '自行车内胎选择指南：尺寸、气嘴与框高计算器', locale: 'zh_CN' },
-  { routePath: '/tools/valve-length-fitment-calculator?rim_depth=60&fitment_mode=automatic', title: 'Bicycle Inner Tube Sizes & Valve Calculator', locale: 'en_US' },
-  { routePath: '/zh_cn/tools/valve-length-fitment-calculator?rim_depth=80&fitment_mode=manual&valve_length=80', title: '自行车内胎选择指南：尺寸、气嘴与框高计算器', locale: 'zh_CN' },
-  { routePath: '/tools/valve-length-fitment-calculator?tab=calculator', title: 'Bicycle Inner Tube Valve Length & Extender Calculator', locale: 'en_US' },
-  { routePath: '/zh_cn/tools/valve-length-fitment-calculator?tab=calculator&rim_depth=80&utm_source=forum', title: '自行车内胎气嘴长度与延长嘴计算器', locale: 'zh_CN' },
-  { routePath: '/tools/valve-length-fitment-calculator?tab=introduction&rim_depth=80', title: 'Bicycle Inner Tube Sizes & Valve Calculator', locale: 'en_US' },
-]
+const innerTubeGuideRouteChecks = storefrontLocales.flatMap((locale) => {
+  const messages = JSON.parse(readFileSync(
+    new URL(`../../app/i18n/page-messages/guidesTireguides/${locale.code}.json`, import.meta.url),
+    'utf8',
+  ))
+  const prefix = locale.code === 'en' ? '' : `/${locale.code}`
+  const routePath = `${prefix}/tools/valve-length-fitment-calculator`
+  const isIndexable = locale.code === 'en' || locale.code === 'zh_cn'
+  return [
+    {
+      routePath,
+      title: messages.seo.innerTube.title,
+      description: messages.seo.innerTube.description,
+      imageAlt: messages.seo.innerTube.imageAlt,
+      locale: messages.seo.innerTube.openGraphLocale,
+      isIndexable,
+    },
+    {
+      routePath: `${routePath}?tab=calculator`,
+      title: messages.seo.innerTubeCalculator.title,
+      description: messages.seo.innerTubeCalculator.description,
+      imageAlt: messages.seo.innerTube.imageAlt,
+      locale: messages.seo.innerTube.openGraphLocale,
+      isIndexable,
+    },
+  ]
+})
+
+for (const localeCode of ['en', 'zh_cn'] as const) {
+  const locale = storefrontLocales.find(entry => entry.code === localeCode)!
+  const messages = JSON.parse(readFileSync(
+    new URL(`../../app/i18n/page-messages/guidesTireguides/${locale.code}.json`, import.meta.url),
+    'utf8',
+  ))
+  const prefix = locale.code === 'en' ? '' : `/${locale.code}`
+  innerTubeGuideRouteChecks.push({
+    routePath: `${prefix}/tools/valve-length-fitment-calculator?rim_depth=80&fitment_mode=manual&valve_length=80`,
+    title: messages.seo.innerTube.title,
+    description: messages.seo.innerTube.description,
+    imageAlt: messages.seo.innerTube.imageAlt,
+    locale: messages.seo.innerTube.openGraphLocale,
+    isIndexable: true,
+  })
+}
+
+innerTubeGuideRouteChecks.push({
+  routePath: '/tools/valve-length-fitment-calculator?tab=introduction&rim_depth=80',
+  title: 'Bicycle Inner Tube Sizes & Valve Calculator',
+  description: 'Compare Presta, Schrader and Dunlop valves, choose TPU, latex or butyl, and estimate valve length for deep rims. Includes ETRTO sizing guidance.',
+  imageAlt: 'Bicycle inner tube guide: Presta, Schrader and Dunlop valves, tube materials, and a rim-depth and exposed-valve diagram.',
+  locale: 'en_US',
+  isIndexable: true,
+})
 
 const checkedSocialPreviewImageUrls = new Set<string>()
 for (const guideCheck of innerTubeGuideRouteChecks) {
@@ -74,12 +125,10 @@ for (const guideCheck of innerTubeGuideRouteChecks) {
   assert.equal(readUniqueSearchMetadataContent(elements, 'og:title'), title)
   assert.equal(readUniqueSearchMetadataContent(elements, 'twitter:title'), title)
   const description = readUniqueSearchMetadataContent(elements, 'description')
+  assert.equal(description, guideCheck.description)
   assert.equal(readUniqueSearchMetadataContent(elements, 'og:description'), description)
   assert.equal(readUniqueSearchMetadataContent(elements, 'twitter:description'), description)
-  if (!canonicalUrl.search) {
-    for (const valveType of ['Presta', 'Schrader', 'Dunlop']) assert.ok(description.includes(valveType))
-  } else {
-    assert.match(description, /rim depth|轮圈框高/)
+  if (canonicalUrl.search) {
     const alternates = elements.filter(element => element.tagName === 'link'
       && readSearchMetadataElementAttribute(element, 'rel') === 'alternate')
     assert.equal(alternates.length, 3)
@@ -92,6 +141,12 @@ for (const guideCheck of innerTubeGuideRouteChecks) {
   'The calculator URL must be discoverable through a server-rendered link')
   assert.equal(readUniqueSearchMetadataContent(elements, 'og:type'), 'article')
   assert.equal(readUniqueSearchMetadataContent(elements, 'og:locale'), guideCheck.locale)
+  const robotsContent = elements.filter(element => element.tagName === 'meta'
+    && readSearchMetadataElementAttribute(element, 'name') === 'robots')
+    .map(element => readSearchMetadataElementAttribute(element, 'content').toLowerCase())
+    .join(',')
+  if (guideCheck.isIndexable) assert.doesNotMatch(robotsContent, /noindex|none/)
+  else assert.equal(robotsContent, 'noindex,follow')
   assert.equal(readUniqueSearchMetadataContent(elements, 'og:url'), canonicalUrl.toString())
   assert.equal(readUniqueSearchMetadataContent(elements, 'twitter:card'), 'summary_large_image')
   const imageUrl = new URL(readUniqueSearchMetadataContent(elements, 'og:image'))
@@ -102,8 +157,8 @@ for (const guideCheck of innerTubeGuideRouteChecks) {
   assert.equal(readUniqueSearchMetadataContent(elements, 'og:image:width'), '1200')
   assert.equal(readUniqueSearchMetadataContent(elements, 'og:image:height'), '630')
   const imageAlt = readUniqueSearchMetadataContent(elements, 'og:image:alt')
+  assert.equal(imageAlt, guideCheck.imageAlt)
   assert.equal(readUniqueSearchMetadataContent(elements, 'twitter:image:alt'), imageAlt)
-  if (guideCheck.locale === 'zh_CN') assert.match(description + imageAlt, /[\u4e00-\u9fff]/)
   assert.doesNotMatch(title + description + imageAlt, /guidesTireguides\./, 'Translation keys must not leak into HTML')
   checkedSocialPreviewImageUrls.add(imageUrl.toString())
   console.log(`Inner-tube guide SSR metadata passed: ${guideCheck.routePath}`)

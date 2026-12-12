@@ -27,16 +27,24 @@
     "optionsLabel": "Kies een taal"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "Navigatie voor inhoud zoeken",
+    "optionsLabel": "Kies een bestemming",
+    "trigger": "Zoekopties openen",
+    "triggerBody": "Kies Producten, Veelgestelde vragen, Pagina’s of Blog.",
+    "afterSalesTitle": "After-salesondersteuning",
+    "afterSalesDescription": "Lees meer over retouren, garantie en after-saleservice.",
+    "afterSalesAction": "Bekijk details",
+    "contactSupportPrompt": "Vragen over een aankoop? Neem contact met ons op.",
+    "contactSupportAction": "Contact opnemen",
     "options": {
-      "pages": "Pages",
-      "productsDescription": "Vind producten op naam of trefwoord.",
-      "faqDescription": "Zoek in veelgestelde vragen en antwoorden.",
-      "pagesDescription": "Vind pagina's op titel, trefwoord of URL.",
-      "blogDescription": "Bekijk artikelen en onderwerpen op onze blog."
+      "products": "Producten",
+      "faq": "Veelgestelde vragen",
+      "pages": "Pagina’s",
+      "blog": "Blog",
+      "productsDescription": "Zoek producten op naam of trefwoord.",
+      "faqDescription": "Vind antwoorden op veelgestelde vragen.",
+      "pagesDescription": "Zoek pagina’s op titel, trefwoord of URL.",
+      "blogDescription": "Bekijk blogartikelen en onderwerpen."
     }
   }
 }

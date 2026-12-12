@@ -289,12 +289,21 @@ export const useCustomerServiceInbox = () => {
     const currentListSequence = conversationRequestSequence
     const [listAvailable] = await Promise.all([conversationListRequest, fetchAgents()])
     if (!listAvailable || customerServiceInboxScopeDisposed || currentListSequence !== conversationRequestSequence) return false
+
     if (currentSelectionSequence === conversationSelectionSequence && selectedConversation.value) {
+      const selectedConversationID = selectedConversation.value.id
       await Promise.all([
-        fetchMessages(selectedConversation.value.id),
-        fetchContext(selectedConversation.value.id),
+        fetchMessages(selectedConversationID),
+        fetchContext(selectedConversationID),
       ])
+      if (customerServiceInboxScopeDisposed || currentSelectionSequence !== conversationSelectionSequence) return false
+
+      const refreshedConversationListRequest = fetchConversations({ showLoadingIndicator: false })
+      const refreshedListSequence = conversationRequestSequence
+      const refreshedListAvailable = await refreshedConversationListRequest
+      return refreshedListAvailable && !customerServiceInboxScopeDisposed && refreshedListSequence === conversationRequestSequence
     }
+
     return !customerServiceInboxScopeDisposed && currentListSequence === conversationRequestSequence
   }
 

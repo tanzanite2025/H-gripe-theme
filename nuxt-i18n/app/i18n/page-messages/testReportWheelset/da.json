@@ -1,0 +1,130 @@
+{
+  "title": "Hjulsættest",
+  "intro": "Dette afsnit opsummerer, hvordan vores hjulsæt er valideret i vores interne laboratorium, og dækker lateral belastning, vridningsstivhed, miljømæssig holdbarhed, dynamisk balance, trætheds- og bremseevnetest.",
+  "assemblyNote": {
+    "prefix": "For at lære mere om forsendelse af hjulsæt og monteringstest,",
+    "link": "se Hjulsætsamling."
+  },
+  "navigation": {
+    "previousTests": "Rul til tidligere tests",
+    "nextTests": "Rul til senere tests"
+  },
+  "labels": {
+    "purpose": "Formål:",
+    "testMethod": "Testmetode:",
+    "evaluationCriteria": "Evalueringskriterier:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Lateral belastningstest",
+      "purpose": "Tester hjulsættets stabilitet og stivhed under sidekræfter for at sikre sikker kurvekørsel og modstand mod sidekollision.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fastgør det komplette hjulsæt i testholderen.",
+        "Påfør en lateral statisk belastning ved fælgen eller dækkets kontaktpunkt, typisk 600-800 N (ca. 60-80 kgf), og vedligehold i en specificeret varighed (f.eks. 1 minute).",
+        "Udfør dynamisk cyklisk lateral belastning, for eksempel ved at anvende vekslende kræfter fra 300-500 N over 50,000-100,000 cycles for at simulere svingspændinger, sidevind eller sidekollision under kørsel."
+      ],
+      "criteria": [
+        "Hjulsættet må ikke udvise revner, brud eller permanent strukturelt svigt.",
+        "Lateral deformation skal forblive inden for specificerede grænser (f.eks. lateral afvigelse ≤ 1.5 mm).",
+        "Efter test skal hjulsættet bevare fuld funktionalitet, hvilket sikrer stabilitet og sikkerhed ved brug i den virkelige verden."
+      ]
+    },
+    "torsional": {
+      "title": "Test af vridningsstivhed",
+      "purpose": "Evaluerer hjulsættets stivhed og respons ved overførsel af drejningsmoment, hvilket sikrer effektiv kraftoverførsel og pålidelighed under acceleration, bremsning og stigning.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fastgør hele hjulsættet i testarmaturen, og simuler navdriftsforholdene.",
+        "Påfør en drejningsmomentbelastning på navdrevssiden, typisk 40-80 Nm, og vedligehold i en specificeret varighed (f.eks. 1 minute).",
+        "Udfør dynamisk cyklisk drejningsmomenttestning, for eksempel ved at anvende vekslende drejningsmomenter på 20-40 Nm over 50,000-100,000 cycles for at simulere gentagne accelerations- og bremsekræfter.",
+        "Mål vinkeldeformation af fælgen og egerne for at evaluere stivhed og reaktionsevne."
+      ],
+      "criteria": [
+        "Hjulsættet må ikke udvise revner, brud eller permanent strukturelt svigt.",
+        "Vinkeltorsionsdeformation skal forblive inden for specificerede grænser (f.eks. ≤ 2,0°).",
+        "Efter test skal hjulsættet bevare fuld funktionalitet, hvilket sikrer effektiv kraftoverførsel og sikker kørepræstation."
+      ]
+    },
+    "environmental": {
+      "title": "Miljømæssig holdbarhedstest",
+      "purpose": "Simulerer fugtighed, temperatur, saltspray og andre miljøforhold for at vurdere fælg- og hjulsæts holdbarhed, hvilket sikrer langsigtet pålidelighed i barske miljøer.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Anbring fælgen eller det komplette hjulsæt i et miljøkammer.",
+        "Fugtighedstest: Oprethold den relative fugtighed ved 95% for 48 hours for at observere fugtabsorption eller korrosion.",
+        "Temperaturcyklustest: Skift mellem -20°C og +60°C for 10-20 cycles, inklusive opvarmnings-, holde- og afkølingsfaser.",
+        "Saltspraytest: Udsæt for en 5% NaCl opløsning saltspray til 96 hours for at simulere kystnære eller regnfulde forhold.",
+        "Yderligere forhold kan omfatte UV-eksponering, mudderspray eller eksponering for kemiske stoffer."
+      ],
+      "criteria": [
+        "Der må ikke forekomme revner, korrosionsperforering eller strukturelt svigt.",
+        "Overfladebelægning eller anodiseret lag skal forblive intakt uden væsentlig afskalning.",
+        "Dimensionsændringer skal forblive inden for specificerede tolerancer (f.eks. diametervariation ≤ 0.5 mm).",
+        "Efter test skal fælgen og hjulsættet bevare fuld funktionalitet, hvilket sikrer sikker langtidsbrug."
+      ]
+    },
+    "balance": {
+      "title": "Dynamisk balancetest",
+      "purpose": "Tester hjulsættets balance og stabilitet under højhastighedsrotation for at sikre jævn præstation og ryttersikkerhed.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monter det komplette hjulsæt på en højhastigheds rotationstestplatform.",
+        "Øg gradvist omdrejningshastigheden til en ækvivalent med 60-80 km/h, for at bevare en stabil rotation.",
+        "Brug sensorer til at overvåge radiale og laterale vibrationer, såvel som ubalance-induceret slingre.",
+        "Simuler forskellige driftsforhold såsom dækmontering, påførte belastninger eller bremsekræfter."
+      ],
+      "criteria": [
+        "Ingen overdreven vibration eller vaklen, der kan kompromittere kørestabiliteten.",
+        "Dynamisk ubalance skal forblive inden for specificerede grænser (f.eks. ≤ 10 g·mm).",
+        "Hjulsættet skal bevare den strukturelle integritet under højhastighedsrotation uden revner eller fejl.",
+        "Efter test skal hjulsættet forblive fuldt funktionelt, hvilket sikrer sikker og komfortabel kørsel i høj hastighed."
+      ]
+    },
+    "fatigue": {
+      "title": "Træthedstest",
+      "purpose": "Simulerer gentagne belastninger under langvarig kørsel for at verificere fælgens holdbarhed og strukturelle pålidelighed.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monter det komplette hjulsæt på en træthedstestmaskine.",
+        "Påfør vekslende cykliske belastninger på fælgen eller dækkets kontaktpunkt, typisk 300-600 N, for at gentage kontinuerlige belastninger under kørsel.",
+        "Udfør højcyklustest, for eksempel 100,000-200,000 cycles, for at evaluere langsigtet holdbarhed.",
+        "Overvåg radial og lateral deformation af fælgen samt egerspændingsvariationer under testen."
+      ],
+      "criteria": [
+        "Fælgen må ikke udvise revner, brud eller permanent strukturelt svigt.",
+        "Deformation skal forblive inden for specificerede grænser (f.eks. radial afvigelse ≤ 1.0 mm, lateral afvigelse ≤ 1.5 mm).",
+        "Efter test skal fælgen bevare fuld funktionalitet, hvilket sikrer sikker og pålidelig langtidskørsel."
+      ]
+    },
+    "braking": {
+      "title": "Bremseydelsestest",
+      "purpose": "Til V-bremse- og skivebremsehjulsæt tester stabilitet og varmemodstand under bremsning for at sikre sikker og pålidelig ydeevne.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monter det komplette hjulsæt på et testudstyr til bremseevne.",
+        "For V-bremsehjulsæt: Anvend bremsekraft på fælgoverfladen, typisk 300-500 N, og vedligehold i en specificeret varighed.",
+        "For skivebremsehjulsæt: Påfør momentbelastning på rotoren, typisk 40-60 Nm, og udfør vedvarende bremsecyklusser.",
+        "Øg gradvist omdrejningshastigheden til det, der svarer til 30-60 km/h, ved at udføre flere bremsecyklusser.",
+        "Brug termoelementer eller infrarøde sensorer til at overvåge temperaturstigningen ved bremsefladen eller rotoren."
+      ],
+      "criteria": [
+        "Der må ikke forekomme revner, overdreven slitage eller strukturelle fejl.",
+        "Hjulsættet skal forblive stabilt under bremsning uden væsentlige slingre eller vibrationer.",
+        "Temperaturstigning skal forblive inden for specificerede grænser (f.eks. fælg ≤ 200°C, rotor ≤ 250°C).",
+        "Efter test skal hjulsættet bibeholde fuld funktionalitet, hvilket sikrer sikker langsigtet bremseevne."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Afspil testvideo af hjulsæt til vores hjulsæt",
+    "label": "Se testvideo for hjulsæt"
+  },
+  "disclaimer": {
+    "title": "Ansvarsfraskrivelse",
+    "body": {
+      "0": "Vi udtager kun én prøve for hver testrapport, og resultaterne vil sandsynligvis variere, efterhånden som fælgdiametrene ændres. Bemærk venligst, at forskellene mellem modellerne i testresultater er specielt designet af vores ingeniører til den påtænkte anvendelse.",
+      "1": "Alle testresultaterne i dette afsnit er baseret på vores laboratoriekriterier og er implementeret på vores veletablerede testfaciliteter. Vores team er kun ansvarlig for selve testresultaterne, som ikke er indstillet til nogen sammenligning med andre mærker eller sådanne forhold."
+    }
+  }
+}

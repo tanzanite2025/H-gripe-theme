@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "Pilih Badan Freehub Anda",
+    "body": "Panduan komprehensif untuk memadankan freehub anda dengan kaset pacuan anda (Shimano, SRAM, Campagnolo). Freehub ialah pilihan keserasian roda teras dan harus disahkan sebelum memesan atau membina; badan ganti hanya membantu selepas antara muka hab dan piawaian kaset diketahui."
+  },
+  "guideIntro": {
+    "title": "Bagaimana untuk memilih freehub yang betul",
+    "body": "Ikuti langkah ini sebelum memilih freehub set roda. Standard kaset dan cog terkecil adalah lebih penting daripada jenama pemindah gigi belakang.",
+    "step1": {
+      "title": "Kenal pasti jenama pemacu",
+      "body": "Pilih jenama yang dicetak pada kaset atau set kumpulan, seperti Shimano, SRAM, Campagnolo, L-TWOO, SENSAH, microSHIFT, SUNSHINE, ZTTO atau Wheeltop."
+    },
+    "step2": {
+      "title": "Pilih spesifikasi kaset",
+      "body": "Padankan kelajuan dan julat gigi, terutamanya cog terkecil: 10T, 11T atau 9T. Roda gigi terkecil menentukan piawaian freehub yang boleh muat secara fizikal."
+    },
+    "step3": {
+      "title": "Baca hasilnya",
+      "body": "Semak keperluan freehub, spacer atau penyesuai yang disyorkan dan nota mekanikal sebelum memilih konfigurasi set roda."
+    },
+    "identifyTitle": "Di mana untuk mencari maklumat kaset",
+    "identifyBody": "Cari jenama, model, kelajuan dan julat gigi yang dicop pada bahagian belakang kaset atau gelang kunci, atau dicetak pada pembungkusan kaset. Ukiran mungkin kecil dan sukar dibaca.",
+    "photoTitle": "Sekiranya pemarkahan sukar dibaca",
+    "photoBody": "Ambil gambar kaset yang jelas dari sisi dan belakang, termasuk cincin pengunci dan roda gigi terbesar. Sokongan boleh membantu mengenal pasti spesifikasi sebelum anda memilih freehub.",
+    "chatButton": "Minta sokongan tentang kaset saya"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "Ekosistem Shimano",
+      "cards": {
+        "microSpline": {
+          "caption": "Untuk MTB 12-Speed",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "Untuk Jalan 11/12-Kelajuan",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "Untuk MTB 8-11 Speed",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "Lembaran Curang Keserasian",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): Diperlukan untuk kaset MTB 12-kelajuan Shimano (permulaan 10T). Tidak serasi ke belakang.",
+        "hyperglide": "HG (HyperGlide): Piawaian emas selama beberapa dekad. Muatkan kaset MTB 8-11sp dan 8-12sp Road. Nota: Road 11sp HG freehub lebih panjang; memerlukan spacer 1.85mm untuk kaset MTB."
+      }
+    },
+    "sram": {
+      "title": "Ekosistem SRAM",
+      "cards": {
+        "xd": {
+          "caption": "Untuk MTB 11/12-Speed",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "Untuk Jalan 12-Kelajuan",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "Lembaran Curang Keserasian",
+      "cheatsheet": {
+        "xd": "XD: Reka bentuk padat untuk kaset MTB dengan cog kecil 10T.",
+        "xdr": "XDR: Versi jalan XD, 1.85mm lebih panjang. Boleh menjalankan kaset XD dengan spacer 1.85mm. Direka untuk kumpulan jalan raya AXS 12-kelajuan."
+      }
+    },
+    "campagnolo": {
+      "title": "Ekosistem Campagnolo",
+      "cards": {
+        "n3w": {
+          "caption": "Untuk 13-Kelajuan / Kerikil",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Classic Road",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "Lembaran Curang Keserasian",
+      "cheatsheet": {
+        "n3w": "N3W: Standard masa hadapan. Asli untuk Ekar 13sp. Muatkan kaset 10-12sp lama dengan penyesuai.",
+        "classic": "Classic: Spline tradisional untuk Super Record, Record, Chorus (11/12sp)."
+      }
+    }
+  },
+  "seo": {
+    "title": "Panduan Keserasian Badan Freehub Basikal: HG-11, Micro Spline, XD, XDR dan N3W",
+    "description": "Semak Shimano, SRAM, Campagnolo dan keserasian kaset pihak ketiga, keperluan spacer 1.85 mm. dan peraturan bebas pemasangan roda sebelum memilih hubung elektrik.",
+    "howToName": "Cara mengesahkan kaset basikal dan badan freehub muat",
+    "howToStep1Name": "Kenal pasti kaset",
+    "howToStep1Text": "Sahkan jenama kaset, kelajuan, cog terkecil dan cog terbesar dari label kaset atau spesifikasi pengeluar.",
+    "howToStep2Name": "Padankan freehub standard",
+    "howToStep2Text": "Gunakan matriks keserasian untuk memadankan HG-11, HG, Micro Spline, XD, XDR, N3W atau Campagnolo Classic pada kaset.",
+    "howToStep3Name": "Pasang pengatur jarak atau penyesuai yang diperlukan",
+    "howToStep3Text": "Pasang pengatur jarak yang ditentukan di pangkalan dalam freehub, atau gunakan lengan penyesuai AC21-N3W dan pengunci lanjutan apabila peraturan memerlukannya.",
+    "datasetDescription": "Set data versi {count} kaset basikal, badan freehub dan peraturan keserasian spacer."
+  },
+  "reference": {
+    "standardsTitle": "Rujukan Teknikal: Piawaian & Kumpulan Kumpulan Freehub",
+    "standardsHeaders": {
+      "type": "taip",
+      "groupsets": "Contoh Kumpulan",
+      "features": "Ciri-ciri"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "MTB 12-kelajuan khusus; menyokong cog 10T."
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "Jalan/MTB peringkat masuk (11-32T)."
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "Piawaian yang paling biasa. Keserasian silang yang kuat."
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s, menyokong cog 10T, ringan."
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "Khusus jalan 12s, 1.85mm lebih panjang daripada XD."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "Asli 13s. Muat 10-12s dengan penyesuai."
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "Jalan Tradisional 11s sahaja. Tiada sokongan 12/13s."
+      }
+    ],
+    "matrixTitle": "Rujukan Teknikal: Matriks Keserasian & Spacer",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "Badan Freehub",
+      "cassette": "Kaset",
+      "spacer": "Spacer Diperlukan?",
+      "mechanicalFact": "Nota kelengkapan mekanikal",
+      "source": "Sumber"
+    },
+    "sourceLabel": "Rujukan pengilang",
+    "knowledgeAsOf": "Peraturan keserasian disahkan melalui {date}. Ini ialah pangkalan pengetahuan versi, bukan carian pengeluar langsung.",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "Tidak",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "Tidak",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "Tidak",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "Tidak",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "Tidak",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "Tidak",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85mm",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "Tidak",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "Penyesuai AC21-N3W",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75mm Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

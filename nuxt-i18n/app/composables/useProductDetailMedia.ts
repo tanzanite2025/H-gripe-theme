@@ -57,15 +57,19 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
       optionValueIds.has(Number(item.variant_option_value_id || 0))
     ))
     const productMedia = visibleMedia.filter((item) => !item.variant_id && !item.variant_option_value_id)
-    const scopedMedia = exactVariantMedia.length
-      ? exactVariantMedia
-      : optionMedia.length
-        ? optionMedia
-        : productMedia.length
-          ? productMedia
-          : visibleMedia
-    const shouldIncludeProductThumbnail = exactVariantMedia.length === 0 && optionMedia.length === 0
-    const mediaItems = scopedMedia
+    const isCarbonRimProduct = currentProduct.product_type === 'carbon_rim'
+    const scopedMedia = isCarbonRimProduct
+      ? [...exactVariantMedia, ...productMedia]
+      : exactVariantMedia.length
+        ? exactVariantMedia
+        : optionMedia.length
+          ? optionMedia
+          : productMedia.length
+            ? productMedia
+            : visibleMedia
+    const shouldIncludeProductThumbnail = isCarbonRimProduct
+      || (exactVariantMedia.length === 0 && optionMedia.length === 0)
+    const mappedMediaItems = scopedMedia
       .map((item, index): ProductGalleryItem | null => {
         const kind = String(item.media_type || '').toLowerCase() === 'video' ? 'video' : 'image'
         const sourceUrl = String(item.url || '').trim()
@@ -93,10 +97,20 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
           alt: item.alt || item.title || currentProduct.name,
           isPrimary: Boolean(item.is_primary || item.role === 'primary' || matchesProductThumbnail),
           sourceIndex: index,
+          isVariantSpecific: Boolean(item.variant_id),
+          ...(item.variant_id ? { variantId: Number(item.variant_id) } : {}),
         }
       })
       .filter((item): item is ProductGalleryItem => Boolean(item))
+    const mediaItems = (isCarbonRimProduct
+      ? mappedMediaItems.filter((item, index, items) => (
+        items.findIndex(candidate => candidate.id === item.id || candidate.url === item.url) === index
+      ))
+      : mappedMediaItems)
       .sort((left, right) => {
+        if (isCarbonRimProduct && left.isVariantSpecific !== right.isVariantSpecific) {
+          return left.isVariantSpecific ? -1 : 1
+        }
         if (left.kind !== right.kind) return left.kind === 'image' ? -1 : 1
         if (left.isPrimary !== right.isPrimary) return left.isPrimary ? -1 : 1
         return left.sourceIndex - right.sourceIndex
@@ -113,17 +127,23 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
       return mediaItems
     }
 
+    const productThumbnailItem: ProductGalleryItem = {
+      id: `product-thumbnail-${currentProduct.id}`,
+      kind: 'image',
+      url: productThumbnail,
+      thumbnailUrl: productThumbnail,
+      alt: currentProduct.name,
+      isPrimary: true,
+      sourceIndex: -1,
+    }
+    if (!isCarbonRimProduct) return [productThumbnailItem, ...mediaItems]
+
+    const firstProductMediaIndex = mediaItems.findIndex(item => !item.isVariantSpecific)
+    const insertionIndex = firstProductMediaIndex >= 0 ? firstProductMediaIndex : mediaItems.length
     return [
-      {
-        id: `product-thumbnail-${currentProduct.id}`,
-        kind: 'image',
-        url: productThumbnail,
-        thumbnailUrl: productThumbnail,
-        alt: currentProduct.name,
-        isPrimary: true,
-        sourceIndex: -1,
-      },
-      ...mediaItems,
+      ...mediaItems.slice(0, insertionIndex),
+      productThumbnailItem,
+      ...mediaItems.slice(insertionIndex),
     ]
   })
 
@@ -143,9 +163,15 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
   ))
 
   const primaryGalleryItem = computed(() => (
-    productGalleryItems.value.find((item) => item.isPrimary)
-    || productGalleryItems.value[0]
-    || null
+    product.value?.product_type === 'carbon_rim'
+      ? productGalleryItems.value.find(item => item.isVariantSpecific && item.isPrimary)
+        || productGalleryItems.value.find(item => item.isVariantSpecific)
+        || productGalleryItems.value.find((item) => item.isPrimary)
+        || productGalleryItems.value[0]
+        || null
+      : productGalleryItems.value.find((item) => item.isPrimary)
+        || productGalleryItems.value[0]
+        || null
   ))
 
   const selectedMediaIndex = computed(() => {
@@ -190,9 +216,19 @@ export function useProductDetailMedia(options: ProductDetailMediaOptions) {
       return
     }
 
-    const nextItem = items.find((item) => item.isPrimary) || items[0]
+    const nextItem = primaryGalleryItem.value || items[0]
     if (nextItem) selectedMediaId.value = nextItem.id
   }, { immediate: true })
+
+  watch([product, selectedVariantId], ([currentProduct, variantId]) => {
+    if (currentProduct?.product_type !== 'carbon_rim') return
+    const selectedVariantMedia = productGalleryItems.value.find(item => (
+      item.isVariantSpecific
+      && item.variantId === variantId
+    ))
+    const nextMedia = selectedVariantMedia || primaryGalleryItem.value
+    if (nextMedia) selectedMediaId.value = nextMedia.id
+  })
 
   const previewMedia = computed<ProductPreviewMedia | null>(() => {
     const media = selectedMedia.value || primaryGalleryItem.value

@@ -14,7 +14,7 @@ func normalizeAndValidateRequiredProductIdentifiers(record *product.Product) err
 	if record.ProductType == product.ProductTypeHub && (strings.TrimSpace(record.ManufacturerProductIdentifier) != "" || strings.TrimSpace(record.StandardProductIdentifier) != "") {
 		return fmt.Errorf("%w: hub manufacturer and standard identifiers belong to individual SKUs", ErrProductCustomsInfoInvalid)
 	}
-	identifiersRequired := (record.ProductType != product.ProductTypeSpoke && record.ProductType != product.ProductTypeSpokeNipple) || strings.TrimSpace(record.Status) != "inactive" || strings.TrimSpace(record.SKU) != ""
+	identifiersRequired := strings.TrimSpace(record.Status) != "inactive" || (record.ProductType != product.ProductTypeSpoke && record.ProductType != product.ProductTypeSpokeNipple && record.ProductType != product.ProductTypeCarbonRim)
 	fields := []struct {
 		value    *string
 		label    string

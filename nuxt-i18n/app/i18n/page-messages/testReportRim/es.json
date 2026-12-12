@@ -1,0 +1,167 @@
+{
+  "title": "Prueba de llanta",
+  "intro": "Esta sección resume cómo se validan nuestras llantas de carbono en nuestro laboratorio interno, incluida la resistencia, el impacto, la presión de inflado, la carga radial, la tensión de los orificios de los radios, la inspección de las piezas de corte y las comprobaciones de planitud por rayos X.",
+  "navigation": {
+    "previousTests": "Desplazarse a pruebas anteriores",
+    "nextTests": "Desplácese a pruebas posteriores"
+  },
+  "labels": {
+    "purpose": "Propósito:",
+    "testMethod": "Método de prueba:",
+    "criteriaForEvaluation": "Criterios de Evaluación:",
+    "evaluationCriteria": "Criterios de evaluación:"
+  },
+  "media": {
+    "videoTitle": "{test} vídeo",
+    "videoPending": "Vídeo a añadir",
+    "photoTitle": "{test} fotos",
+    "photoPending": "Foto {number} para agregar",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Cambiar entre vídeo y fotos {test}"
+  },
+  "tests": {
+    "strength": {
+      "title": "Prueba de fuerza",
+      "media": {
+        "videoCaption": "Fijación de llanta, carga estática y secuencia de carga cíclica.",
+        "photoCaption": "Carga del equipo, posiciones de prueba y llanta después de la prueba."
+      },
+      "purpose": "Verifique la capacidad de la llanta para soportar cargas estáticas y dinámicas, asegurando que no se produzcan fallas estructurales durante la conducción.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fijar la llanta o el juego de ruedas completo en el útil de prueba.",
+        "Aplique una carga estática vertical a la llanta, generalmente en el rango de 600-1000 N (aproximadamente 60-100 kgf), y manténgala durante un período específico (por ejemplo, 1 minute).",
+        "Realice cargas cíclicas dinámicas, por ejemplo, aplicando fuerzas alternas de 300-400 N sobre 100,000 cycles para simular condiciones de conducción a largo plazo."
+      ],
+      "criteria": [
+        "La llanta no debe presentar grietas, fracturas o fallas estructurales permanentes.",
+        "La deformación permitida debe permanecer dentro de los límites especificados (por ejemplo, desviación radial ≤ 1.0 mm, desviación lateral ≤ 1.5 mm).",
+        "Después de la prueba, la llanta debe conservar su integridad funcional total."
+      ]
+    },
+    "impact": {
+      "title": "Prueba de impacto",
+      "media": {
+        "videoCaption": "Configuración de prueba, secuencia de caída y llanta bajo impacto.",
+        "photoCaption": "Ubicación del impacto y estado de la llanta después de la prueba."
+      },
+      "purpose": "Simula impactos externos (por ejemplo, golpes de roca o aterrizajes) para evaluar la resistencia de la llanta y la integridad estructural.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asegure la llanta o el juego de ruedas completo en el dispositivo de prueba.",
+        "Deje caer un cuerpo de impacto estandarizado (por ejemplo, una masa de acero 22.5 kg) desde una altura de 300 mm sobre la llanta.",
+        "Coloque el punto de impacto entre los orificios de los radios o en una sección débil representativa de la llanta para replicar los impactos de conducción en el mundo real."
+      ],
+      "criteria": [
+        "La llanta no debe presentar grietas, fracturas o deformaciones severas.",
+        "Las abolladuras o rayones locales deben permanecer dentro de los límites especificados (por ejemplo, profundidad de la abolladura ≤ 2.0 mm).",
+        "Después del impacto, la llanta debe conservar su funcionalidad completa, garantizando un montaje y conducción seguros del neumático."
+      ]
+    },
+    "inflation": {
+      "title": "Prueba de presión de inflado",
+      "media": {
+        "videoCaption": "Montaje de neumáticos, inflado por etapas, lecturas de presión y observaciones de retención de presión.",
+        "photoCaption": "Asiento del talón, paredes laterales de la llanta, lecturas de presión y condición después de la prueba."
+      },
+      "purpose": "Evalúe el estado de la llanta, la retención del talón del neumático y la estabilidad de la presión durante el inflado y el mantenimiento de la presión con un neumático compatible.",
+      "method": [
+        "Verifique los tamaños de llantas y neumáticos, el diseño del talón y los límites de presión aplicables. Registre el modelo de muestra, el tamaño de la llanta y el tipo de ensamblaje.",
+        "Monte un neumático, fondo de llanta y válvula compatibles según el protocolo del laboratorio. Registre la configuración de sellado para conjuntos sin cámara.",
+        "Aumente la presión en etapas en un dispositivo de prueba de laboratorio protegido. Registre la presión, el estado de la llanta y el asiento del talón en cada etapa.",
+        "Mantenga la presión según lo especificado en el protocolo de prueba confirmado y registre los cambios de presión. Despresurice e inspeccione las paredes laterales, los asientos del talón y el área de la válvula."
+      ],
+      "criteria": [
+        "A la presión y el tiempo de retención especificados, las paredes laterales y los asientos de las cuentas no deben mostrar grietas, delaminación ni deformaciones permanentes más allá de los límites del protocolo.",
+        "Los talones del neumático deben permanecer correctamente asentados sin que se levanten, resbalen o se separen anormalmente de los asientos de los talones.",
+        "Evaluar los cambios de presión en relación con la temperatura, las características del neumático y el sistema de sellado. Investigue la pérdida anormal de presión antes de repetir la prueba.",
+        "La presión objetivo, el tiempo de retención y los límites de aceptación numérica se definen mediante el protocolo confirmado y los registros de prueba para el modelo de llanta."
+      ]
+    },
+    "radial": {
+      "title": "Prueba de carga radial",
+      "media": {
+        "videoCaption": "Carga radial, ciclos de carga repetidos y controles de deformación.",
+        "photoCaption": "Verificaciones de configuración de carga radial, aplicación de fuerza y deformación de la llanta."
+      },
+      "purpose": "Prueba la deformación de la llanta y la capacidad de carga bajo fuerzas verticales para garantizar la seguridad y durabilidad.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asegure la llanta o el juego de ruedas completo en el dispositivo de prueba.",
+        "Aplique una carga estática vertical, generalmente 1000-1200 N (aproximadamente 100-120 kgf) y manténgala durante un período específico (por ejemplo, 1 minute).",
+        "Realice cargas cíclicas dinámicas, por ejemplo, aplicando fuerzas alternas de 600-800 N sobre 100,000 cycles para simular tensiones verticales a largo plazo durante la conducción."
+      ],
+      "criteria": [
+        "La llanta no debe presentar grietas, fracturas o fallas estructurales permanentes.",
+        "La deformación radial debe permanecer dentro de los límites especificados (por ejemplo, desviación radial ≤ 1.0 mm).",
+        "Después de la prueba, la llanta debe conservar su funcionalidad completa, garantizando un montaje seguro del neumático y un rendimiento de conducción."
+      ]
+    },
+    "holeTension": {
+      "title": "Prueba de tensión del orificio",
+      "media": {
+        "videoCaption": "Posición de carga del orificio del radio y secuencia de prueba de tracción.",
+        "photoCaption": "Accesorio del orificio del radio y condición del área cargada."
+      },
+      "purpose": "Evalúa la capacidad de la llanta para soportar la tensión de los orificios de los radios bajo cargas estáticas y dinámicas, garantizando la durabilidad y seguridad de las interfaces de los radios.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asegure la llanta en el dispositivo de prueba y aplique pernos estandarizados o dispositivos de tracción en las posiciones de los orificios de los radios.",
+        "Aplique una carga de tracción estática a cada orificio de radio, generalmente 1000-1200 N (aproximadamente 100-120 kgf), y manténgala durante un período específico (por ejemplo, 1 minute).",
+        "Realice cargas de tracción cíclicas dinámicas, por ejemplo, aplicando fuerzas alternas de 600-800 N sobre 100,000 cycles para simular variaciones a largo plazo en la tensión de los radios durante la conducción."
+      ],
+      "criteria": [
+        "No deben ocurrir grietas, fracturas o fallas estructurales permanentes alrededor de los orificios de los radios.",
+        "La deformación local debe permanecer dentro de los límites especificados (por ejemplo, cambio en el diámetro del orificio ≤ 0.2 mm).",
+        "Después de la prueba, la llanta debe conservar su funcionalidad completa, garantizando una instalación y uso seguros de los radios."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Prueba de piezas de corte de llantas",
+      "media": {
+        "videoCaption": "Muestreo, inspección y medición de secciones de llanta.",
+        "photoCaption": "Secciones transversales del borde, disposición interna y detalles del espesor de la pared."
+      },
+      "purpose": "Analice las secciones transversales de la llanta cortando una porción para evaluar las características internas y externas, garantizando el cumplimiento de los estándares dimensionales y de calidad.",
+      "method": [
+        "Corte secciones representativas de la llanta en puntos críticos (por ejemplo, área del orificio de los radios, sección de unión, superficie de frenado).",
+        "Examine las secciones transversales con aumento o con herramientas de medición de precisión.",
+        "Identifique rebabas, bordes afilados, irregularidades o desviaciones en el espesor de la pared, distribución del material o especificaciones dimensionales.",
+        "Compare las mediciones con las tolerancias de diseño (por ejemplo, espesor de pared ±0.1 mm, diámetro del orificio ±0.05 mm)."
+      ],
+      "criteria": [
+        "Sin rebabas ni bordes afilados que puedan comprometer la seguridad de los radios o neumáticos.",
+        "Las desviaciones dimensionales deben permanecer dentro de las tolerancias especificadas.",
+        "Las superficies internas y externas deben ser lisas y consistentes, sin huecos, grietas ni inclusiones.",
+        "Las secciones de llanta deben demostrar uniformidad y cumplimiento de los estándares de calidad antes de la aprobación para la producción en masa."
+      ]
+    },
+    "xray": {
+      "title": "Inspección de planitud por rayos X",
+      "media": {
+        "videoCaption": "Posicionamiento por rayos X, obtención de imágenes e inspección de la estructura interna.",
+        "photoCaption": "Imágenes de rayos X para comprobar la estructura interna y la planitud."
+      },
+      "purpose": "Evalúe la planitud interna y la uniformidad estructural de la llanta utilizando imágenes de rayos X de alta resolución. Esta prueba no destructiva garantiza que los defectos ocultos no comprometan el rendimiento o la seguridad.",
+      "method": [
+        "Coloque la llanta en un sistema de inspección por rayos X de alta resolución.",
+        "Capture imágenes transversales y de perfil completo de la llanta para evaluar la geometría interna.",
+        "Analice imágenes en busca de inconsistencias como deformaciones, huecos, inclusiones o distribución desigual del material.",
+        "Compare los resultados con las especificaciones de diseño (p. ej., tolerancia de planitud ≤ 0.2 mm, espesor de pared uniforme dentro de ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Sin huecos internos, grietas o inclusiones que puedan debilitar la estructura de la llanta.",
+        "Las desviaciones de planitud deben permanecer dentro de las tolerancias especificadas.",
+        "La distribución del material debe ser uniforme, asegurando resistencia y durabilidad consistentes.",
+        "La llanta debe pasar la inspección sin requerir muestreo destructivo, confirmando la calidad de la producción."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Descargo de responsabilidad",
+    "body": {
+      "0": "Seleccionamos solo una muestra para cada informe de prueba y los resultados probablemente variarán a medida que cambien los diámetros de las llantas. Tenga en cuenta que las diferencias entre los modelos en los resultados de las pruebas están diseñadas especialmente por nuestros ingenieros para los usos previstos.",
+      "1": "Todos los resultados de las pruebas de esta sección se basan en nuestros criterios de laboratorio y se implementan en nuestras instalaciones de pruebas bien establecidas. Nuestro equipo solo es responsable de los resultados de las pruebas en sí, que no están configurados para ninguna comparación con otras marcas ni aspectos similares."
+    }
+  }
+}

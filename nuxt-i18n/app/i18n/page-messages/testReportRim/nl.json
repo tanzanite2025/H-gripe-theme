@@ -1,0 +1,167 @@
+{
+  "title": "Velgentest",
+  "intro": "In dit gedeelte wordt samengevat hoe onze carbonvelgen worden gevalideerd in ons interne laboratorium, inclusief sterkte, impact, bandenspanning, radiale belasting, spaakgatspanning, inspectie van het snijstuk en controles van de vlakheid met röntgenstralen.",
+  "navigation": {
+    "previousTests": "Scroll naar eerdere tests",
+    "nextTests": "Scroll naar latere tests"
+  },
+  "labels": {
+    "purpose": "Doel:",
+    "testMethod": "Testmethode:",
+    "criteriaForEvaluation": "Criteria voor evaluatie:",
+    "evaluationCriteria": "Evaluatiecriteria:"
+  },
+  "media": {
+    "videoTitle": "{test}-video",
+    "videoPending": "Video die moet worden toegevoegd",
+    "photoTitle": "{test} foto's",
+    "photoPending": "Foto {number} wordt toegevoegd",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Schakelen tussen {test} video en foto's"
+  },
+  "tests": {
+    "strength": {
+      "title": "Sterktetest",
+      "media": {
+        "videoCaption": "Velgbevestiging, statische belasting en cyclische belastingsvolgorde.",
+        "photoCaption": "Laden van apparatuur, testposities en de velg na het testen."
+      },
+      "purpose": "Controleer het vermogen van de velg om statische en dynamische belastingen te weerstaan, zodat er tijdens het rijden geen structureel falen optreedt.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Bevestig de velg of het complete wielstel in de proefopstelling.",
+        "Oefen een verticale statische belasting uit op de velg, doorgaans in het bereik van 600-1000 N (ongeveer 60-100 kgf), en houd dit gedurende een bepaalde tijd aan (bijvoorbeeld 1 minute).",
+        "Voer dynamische cyclische belasting uit, bijvoorbeeld door afwisselende krachten van 300-400 N toe te passen op 100,000 cycles om rijomstandigheden op lange termijn te simuleren."
+      ],
+      "criteria": [
+        "De velg mag geen scheuren, breuken of permanent structureel falen vertonen.",
+        "Toegestane vervorming moet binnen de opgegeven grenzen blijven (bijv. radiale afwijking ≤ 1.0 mm, zijdelingse afwijking ≤ 1.5 mm).",
+        "Na het testen moet de velg de volledige functionele integriteit behouden."
+      ]
+    },
+    "impact": {
+      "title": "Impacttest",
+      "media": {
+        "videoCaption": "Testopstelling, druppelvolgorde en de velg onder impact.",
+        "photoCaption": "Impactlocatie en de staat van de velg na testen."
+      },
+      "purpose": "Simuleert externe impacts (bijvoorbeeld steeninslagen of landingen) om de weerstand van de rand en de structurele integriteit te beoordelen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Zet de velg of het complete wielstel vast in de proefopstelling.",
+        "Laat een gestandaardiseerd impactlichaam (bijvoorbeeld een 22.5 kg stalen massa) vanaf een hoogte van 300 mm op de velg vallen.",
+        "Plaats het impactpunt tussen de spaakgaten of op een representatief zwak gedeelte van de velg om de impact tijdens het rijden in de echte wereld na te bootsen."
+      ],
+      "criteria": [
+        "De velg mag geen scheuren, breuken of ernstige vervormingen vertonen.",
+        "Lokale deuken of krassen moeten binnen de gespecificeerde grenzen blijven (bijvoorbeeld deukdiepte ≤ 2.0 mm).",
+        "Na een botsing moet de velg de volledige functionaliteit behouden, zodat de band veilig kan worden gemonteerd en gereden."
+      ]
+    },
+    "inflation": {
+      "title": "Opblaasdruktest",
+      "media": {
+        "videoCaption": "Banden passen, gefaseerd oppompen, drukmetingen en observaties van drukbehoud.",
+        "photoCaption": "Hielzitting, velgzijwanden, drukmetingen en de toestand na het testen."
+      },
+      "purpose": "Beoordeel de toestand van de velg, het vasthouden van de hiel van de band en de drukstabiliteit tijdens het oppompen en het vasthouden van de druk met een compatibele band.",
+      "method": [
+        "Controleer de velg- en bandmaten, het hielontwerp en de toepasselijke druklimieten. Noteer het voorbeeldmodel, de bandenmaat en het montagetype.",
+        "Monteer een compatibele band, velglint en ventiel volgens het laboratoriumprotocol. Noteer de afdichtingsconfiguratie voor tubeless assemblages.",
+        "Verhoog de druk stapsgewijs in een beschermde laboratoriumtestopstelling. Registreer de druk, de staat van de velg en de plaatsing van de hiel in elke fase.",
+        "Houd de druk vast zoals gespecificeerd door het bevestigde testprotocol en registreer drukveranderingen. Maak de zijwanden, de hielzittingen en het klepgebied drukloos en inspecteer deze."
+      ],
+      "criteria": [
+        "Bij de gespecificeerde druk en houdtijd mogen de zijwanden en hielzittingen geen scheuren, delaminatie of permanente vervorming vertonen buiten de grenzen van het protocol.",
+        "De bandhielen moeten correct op hun plaats blijven zonder dat ze abnormaal omhoog komen, wegglijden of loskomen van de hielzittingen.",
+        "Beoordeel drukveranderingen in relatie tot temperatuur, bandeigenschappen en het afdichtingssysteem. Onderzoek abnormaal drukverlies voordat u de test herhaalt.",
+        "Doeldruk, houdtijd en numerieke acceptatielimieten worden gedefinieerd door het bevestigde protocol en de testrecords voor het velgmodel."
+      ]
+    },
+    "radial": {
+      "title": "Radiale belastingstest",
+      "media": {
+        "videoCaption": "Radiale belasting, herhaalde belastingscycli en vervormingscontroles.",
+        "photoCaption": "Controles van radiale belasting, krachttoepassing en velgvervorming."
+      },
+      "purpose": "Test de velgvervorming en het draagvermogen onder verticale krachten om de veiligheid en duurzaamheid te garanderen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Zet de velg of het complete wielstel vast in de proefopstelling.",
+        "Pas een verticale statische belasting toe, doorgaans 1000-1200 N (ongeveer 100-120 kgf), en handhaaf deze gedurende een bepaalde duur (bijvoorbeeld 1 minute).",
+        "Voer dynamische cyclische belasting uit, bijvoorbeeld door afwisselende krachten van 600-800 N over 100,000 cycles toe te passen om langdurige verticale spanningen tijdens het rijden te simuleren."
+      ],
+      "criteria": [
+        "De velg mag geen scheuren, breuken of permanent structureel falen vertonen.",
+        "Radiale vervorming moet binnen de gespecificeerde grenzen blijven (bijvoorbeeld radiale afwijking ≤ 1.0 mm).",
+        "Na het testen moet de velg de volledige functionaliteit behouden, waardoor een veilige bandmontage en rijprestaties worden gegarandeerd."
+      ]
+    },
+    "holeTension": {
+      "title": "Gatspanningstest",
+      "media": {
+        "videoCaption": "Laadpositie van spaakgaten en trekproefsequentie.",
+        "photoCaption": "Spaakgatbevestiging en de toestand van de belaste oppervlakte."
+      },
+      "purpose": "Evalueert het vermogen van de velg om spanning in het spaakgat te weerstaan onder statische en dynamische belastingen, waardoor de duurzaamheid en veiligheid van spaakinterfaces wordt gegarandeerd.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Zet de velg vast in de testopstelling en breng gestandaardiseerde bouten of spaninrichtingen aan op de spaakgatposities.",
+        "Breng een statische trekbelasting aan op elk spaakgat, doorgaans 1000-1200 N (ongeveer 100-120 kgf), en houd deze gedurende een bepaalde tijd aan (bijvoorbeeld 1 minute).",
+        "Voer dynamische cyclische trekbelasting uit, bijvoorbeeld door afwisselende krachten van 600-800 N over 100,000 cycles toe te passen om langdurige variaties in de spaakspanning tijdens het rijden te simuleren."
+      ],
+      "criteria": [
+        "Er mogen geen scheuren, breuken of permanente structurele gebreken optreden rond spaakgaten.",
+        "Lokale vervorming moet binnen de gespecificeerde grenzen blijven (bijvoorbeeld verandering van de gatdiameter ≤ 0.2 mm).",
+        "Na het testen moet de velg de volledige functionaliteit behouden, waardoor een veilige installatie en gebruik van de spaken wordt gegarandeerd."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Test velgsnijstukken",
+      "media": {
+        "videoCaption": "Bemonstering, inspectie en meting van velgsecties.",
+        "photoCaption": "Velgdoorsneden, interne lay-out en details over de wanddikte."
+      },
+      "purpose": "Analyseer de velgdoorsneden door een gedeelte af te snijden om zowel interne als externe kenmerken te evalueren, en zorg ervoor dat wordt voldaan aan de maat- en kwaliteitsnormen.",
+      "method": [
+        "Snij representatieve gedeelten van de velg op kritieke punten (bijvoorbeeld het gebied van de spaakgaten, het verbindingsgedeelte, het remoppervlak).",
+        "Bekijk de doorsneden onder vergroting of met precisiemeetinstrumenten.",
+        "Identificeer eventuele bramen, scherpe randen, onregelmatigheden of afwijkingen in wanddikte, materiaalverdeling of maatspecificaties.",
+        "Vergelijk metingen met ontwerptoleranties (bijv. wanddikte ±0.1 mm, gatdiameter ±0.05 mm)."
+      ],
+      "criteria": [
+        "Geen bramen of scherpe randen die de spaak- of bandveiligheid in gevaar kunnen brengen.",
+        "Maatafwijkingen moeten binnen de gespecificeerde toleranties blijven.",
+        "Interne en externe oppervlakken moeten glad en consistent zijn, zonder holtes, scheuren of insluitsels.",
+        "Velgsecties moeten uniformiteit aantonen en voldoen aan kwaliteitsnormen voordat ze worden goedgekeurd voor massaproductie."
+      ]
+    },
+    "xray": {
+      "title": "Inspectie van röntgenvlakheid",
+      "media": {
+        "videoCaption": "Röntgenpositionering, beeldvorming en inspectie van de interne structuur.",
+        "photoCaption": "Röntgenbeelden voor het controleren van de interne structuur en vlakheid."
+      },
+      "purpose": "Beoordeel de interne vlakheid en structurele uniformiteit van de velg met behulp van röntgenbeelden met hoge resolutie. Deze niet-destructieve test zorgt ervoor dat verborgen gebreken de prestaties of veiligheid niet in gevaar brengen.",
+      "method": [
+        "Plaats de velg in een röntgeninspectiesysteem met hoge resolutie.",
+        "Maak dwarsdoorsnede- en volledige profielbeelden van de velg om de interne geometrie te evalueren.",
+        "Analyseer afbeeldingen op inconsistenties zoals kromtrekken, holtes, insluitsels of ongelijkmatige materiaalverdeling.",
+        "Vergelijk de resultaten met ontwerpspecificaties (bijv. vlakheidstolerantie ≤ 0.2 mm, uniforme wanddikte binnen ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Geen interne holtes, scheuren of insluitsels die de velgstructuur kunnen verzwakken.",
+        "Vlakheidsafwijkingen moeten binnen gespecificeerde toleranties blijven.",
+        "De materiaalverdeling moet uniform zijn, waardoor een consistente sterkte en duurzaamheid wordt gegarandeerd.",
+        "Rim moet de inspectie doorstaan zonder destructieve bemonstering te vereisen, wat de productiekwaliteit bevestigt."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Disclaimer",
+    "body": {
+      "0": "We kiezen slechts één exemplaar voor elk testrapport en de resultaten zullen waarschijnlijk variëren naarmate de velgdiameters veranderen. Houd er rekening mee dat de verschillen tussen de modellen in de testresultaten speciaal door onze ingenieurs zijn ontworpen voor het beoogde gebruik.",
+      "1": "Alle testresultaten in deze sectie zijn gebaseerd op onze laboratoriumcriteria en worden geïmplementeerd in onze gerenommeerde testfaciliteiten. Ons team is alleen verantwoordelijk voor de testresultaten zelf, die niet geschikt zijn voor vergelijking met andere merken of dergelijke."
+    }
+  }
+}

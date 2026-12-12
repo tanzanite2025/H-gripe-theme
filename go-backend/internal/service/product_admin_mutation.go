@@ -85,6 +85,13 @@ func (s *ProductService) updateProductStatusByID(id uint, status string, shouldI
 			return err
 		}
 	}
+	if existingProduct.ProductType == product.ProductTypeCarbonRim && existingProduct.Status != "active" && status == "active" {
+		candidate := *existingProduct
+		candidate.Status = status
+		if err := s.validateCarbonRimActivation(&candidate); err != nil {
+			return err
+		}
+	}
 
 	if s.txManager != nil {
 		err := s.txManager.WithinTx(func(tx repository.TxRepositories) error {

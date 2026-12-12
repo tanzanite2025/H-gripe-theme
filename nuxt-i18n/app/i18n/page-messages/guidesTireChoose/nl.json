@@ -1,0 +1,309 @@
+{
+  "title": "Hoe u de juiste band kiest",
+  "tabs": {
+    "ariaLabel": "Banden- en velggeleidersecties",
+    "calculation": "Berekening",
+    "simulation": "Simulatie",
+    "reference": "DT Zwitserse referentie",
+    "schwalbeReference": "Schwalbe-referentie"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe band- en binnenvelgbreedtereferentie",
+    "source": "Gepubliceerd door Schwalbe · ETRTO 2024 · mei 2024",
+    "description": "In deze tabel staan mogelijke combinaties van bandbreedtes en binnenvelgbreedtes ter vergelijking vermeld. De vermelde maten zijn mogelijke breedtecombinaties, in plaats van even geschikte keuzes. Zie het tabblad Berekening voor de beste maat.",
+    "hooklessTitle": "Bandenvereisten voor haakloze/rechte velgen",
+    "hooklessRestriction": "Hookless of rechte zijvelgen mogen uitsluitend worden gecombineerd met TLE/TLR-banden (Tubeless Easy/Tubeless Ready), ongeacht of deze tubeless of met binnenband worden gebruikt. Dit geldt voor MTB-, grind-/cross-, stads-/tour- en racefietsen.",
+    "tableCaption": "Schwalbe / ETRTO 2024 mogelijke breedtecombinaties",
+    "tireWidthHeader": "Bandbreedte (mm)",
+    "rimWidthHeader": "Mogelijke binnenvelgbreedte (mm)",
+    "manufacturerNote": "Originele opmerking: Houd altijd rekening met de specificaties voor maximale luchtdruk en bandtype (Tubeless / Tube Type) van de velgfabrikant.",
+    "originalPageTitle": "Origineel PDF-diagram",
+    "originalPageAlt": "Schwalbe's ETRTO 2024 mogelijke band- en binnenvelgbreedtecombinaties: 13 bandbreedterijen, 19 velgbreedtekolommen, vereisten voor haakloze banden en de publicatiedatum 05/2024",
+    "originalPageCaption": "Originele Schwalbe-kaart · ETRTO Standaard 2024 · 05/2024",
+    "datasetName": "Schwalbe gepubliceerd ETRTO 2024 mogelijke combinaties van band- en binnenvelgbreedte",
+    "datasetDescription": "Dertien rijen met mogelijke combinaties, overgenomen uit Schwalbe's PDF van mei 2024, met bandbreedtes van 20–132 mm en binnenvelgbreedtes van 15–100 mm. Deze referentie behoudt de originele hookless TLE / TLR-vereiste en de opmerking van de fabrikant."
+  },
+  "engineering": {
+    "eyebrow": "Koppelvoorbeeld",
+    "title": "Simulatie van pasvorm van banden en velgen",
+    "description": "Kies een velgsysteem, binnenbreedte en bandbreedte om de verhoudingen en pasvormstatus van die combinatie te zien. De montageregels worden automatisch op elkaar afgestemd en het diagram behoudt de door u geselecteerde afmetingen.",
+    "sourceBadge": "Doorsnede en pasvormstatus",
+    "board": {
+      "statusSource": "Breedtecombinatie: ISO 5775-1:2023 · Diagram toont uw geselecteerde combinatie",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Modelblok · buiten referentiebereik",
+          "recommended": "[OK] OPTIMALE ZOETE SPOT",
+          "reference": "[ALERT] ALERT · TOLERANTIEBEREIK"
+        },
+        "criticalBelow": "MODELBLOK: de {tireWidth} mm-band ligt onder de {tireWidth} mm-startlijn van het model voor een {tireWidth} mm-velg, dus dit resultaat mag niet worden gebruikt als montagegoedkeuring. Een haakloos systeem vereist ook de exacte TLE-/haakloze compatibiliteitscontrole van de fabrikant van velgen en banden.",
+        "criticalAbove": "MODELBLOK: de {tireWidth} mm-band overschrijdt de {tireWidth} mm-limiet van het model voor een {tireWidth} mm-velg, dus dit resultaat mag niet worden gebruikt als goedkeuring voor installatie. Controleer de exacte velg-, band- en framelimieten van hun fabrikanten.",
+        "recommended": "De {rimWidth} mm velg en {rimWidth}C band zitten binnen het aanbevolen venster van het model ({rimWidth}–{rimWidth} mm), waardoor de hiel een gelijkmatige belasting krijgt en een stabielere sectieovergang.",
+        "reference": "De {rimWidth} mm velg en de {rimWidth}C band vallen binnen het technische referentiebereik ({rimWidth}–{rimWidth} mm), buiten de gewenste sweet spot. Respecteer de {rimWidth} bardruklimiet en controleer de exacte modeldocumentatie.",
+        "empty": "Voer een geldige gehele bandbreedte in om de veiligheidsstatus te zien."
+      },
+      "metrics": {
+        "pressureLabel": "Drukreferentie",
+        "pressureNote": "Alleen modelreferentie · geen limiet voor velgen- of bandenfabrikanten",
+        "tubeLabel": "Aanbevolen binnenband",
+        "certificationLabel": "Compatibiliteitsvereiste voor banden",
+        "certification": {
+          "hookless": "Controleer compatibiliteit met TLE/hookless",
+          "hooked": "Controleer TC / clincher-compatibiliteit"
+        },
+        "certificationNote": {
+          "hookless": "Volg de exacte documentatie van de velgen- en bandenfabrikant",
+          "hooked": "Volg de exacte documentatie van de velgen- en bandenfabrikant"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (of extra lichte SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (of Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (of Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Sneeuw-/fatbike-binnenband afgestemd op de exacte bandenmaat"
+        }
+      },
+      "aero": {
+        "title": "Aero-doorbraak: de 105% flush-regel en berekening van de bandbreedte",
+        "source": "JOSH POERTNER / SILCA windtunnelprincipe",
+        "intro": "ISO 5775 en ETRTO vormen de basis voor normale maatvoering. Het aerodoel helpt bij het selecteren van de beste breedte. De 105%-relatie geldt alleen tot 30C en de ingevoerde millimeterwaarde wordt direct gebruikt als bandbreedte.",
+        "cards": {
+          "bulbTire": {
+            "title": "① De aerodynamische fout van de gloeilampband",
+            "formula": "Band breder dan de maximale buitenbreedte van de velg",
+            "body": "De schouder rolt naar buiten, de stroom scheidt zich vroeg af en de velg verliest veel van zijn aerodynamische voordelen. Zijwindreactie kan ook minder stabiel worden."
+          },
+          "ruleOf105": {
+            "title": "② De 105% aero flush-regel",
+            "formula": "Bandbreedte ≈ maximale buitenbreedte velg × 1,05",
+            "body": "Wanneer de band ongeveer 5% breder is dan de maximale buitenbreedte van de velg, ligt de overgang van de zijwand dichter bij het vlak en kan de vloei verbonden blijven met een completer traangedeelte."
+          },
+          "modernSweetSpot": {
+            "title": "③ De moderne hookless road sweet spot",
+            "formula": "23–25 mm binnenbreedte met een band van 28–32 mm",
+            "body": "Moderne bredere velgen verkleinen het technische venster waar hielondersteuning, rolweerstand en aero-overgang samenwerken. Een breed diagram kan een modelspecifieke limiet niet vervangen."
+          }
+        },
+        "formulaLabel": "Bandbreedte en velgbuitenbreedteverhouding:",
+        "currentPairing": "Huidige velg: {rimWidth} mm binnenbreedte + ongeveer {rimWidth} mm per zijde = ongeveer {rimWidth} mm buitenbreedte; 105% aero-doelbandbreedte = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Frequente faalwijzen en workshoplessen",
+        "source": "Storingsgeschiedenis werkplaats en after-sales",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · HOOGRISICO-TOESTAND",
+            "title": "Een gewone draadband met binnenband op een haakloze velg plaatsen → plotseling loskomen",
+            "body": "Het toevoegen van een buis geeft een gewone draadband niet de treksterkte die hij mist. Een rechte haakloze muur heeft nog steeds geen mechanische haak die druk en zijbelasting kan weerstaan.",
+            "rule": "Regel: voor een haakloze velg is een band met TLE/haakloze goedkeuring vereist."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAP 02 · GERUÏNEERDE BUIS",
+            "title": "Een TPU-buis in de lucht opblazen → permanente uitstulpingen",
+            "body": "Een onbelaste TPU-buis kan onomkeerbare dunne plekken en uitstulpingen ontwikkelen als deze te hard wordt opgeblazen. Eenmaal geïnstalleerd, kan de oneffen muur tijdens de eerste rit bezwijken.",
+            "rule": "Regel: blijf onder de 0,3 bar (4,3 PSI) voordat de binnenband in de band zit; test het nooit met een lege CO₂-explosie."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · LANGZAAM LEK",
+            "title": "Opgedroogde kit achterlaten bij een noodgeval TPU-conversie → slijtage door slijtage",
+            "body": "Gedroogde latex en gruis werken als schuurpapier tegen een dunne TPU-wand terwijl de band rolt en buigt, waardoor vaak al na een korte rit lekkage ontstaat.",
+            "rule": "Regel: veeg alle opgedroogde kit en gruis uit de behuizing voordat u de buis erin steekt."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · KOUDE BREUK",
+            "title": "Agressief gebruik van een CO₂-patroon → bros TPU-ventiel",
+            "body": "Snelle CO₂-expansie veroorzaakt een ernstige temperatuurdaling. De kunststof klepbasis is kwetsbaarder voor brosse breuken onder de koude gaspuls.",
+            "rule": "Regel: gebruik indien mogelijk een handpomp; gebruik CO₂ met een regelaar en een langzame afgifte."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · GERUÏNEERDE CARBON VELG",
+            "title": "Een strakke band forceren met een metalen hendel → beschadigde haakloze muur",
+            "body": "Een rechte haakloze lip heeft geen gehaakte curve om een puntlast te spreiden. Een metalen hendel kan de koolstofrand verpletteren of delamineren.",
+            "rule": "Regel: gebruik nooit een metalen hendel; Duw beide kralen goed in het midden om de omtrek vrij te maken."
+          },
+          "beadPinch": {
+            "number": "TRAP 06 · Wiebelen en knijpen",
+            "title": "Knijpen van de hielzitting → band kan niet in de veiligheidstrede vergrendelen",
+            "body": "Een opgesloten binnenband voorkomt dat de band gelijkmatig zit. Het kan wiebelen onder druk en langzaam gaan lekken.",
+            "rule": "Regel: stop rond 1,0 bar en inspecteer vervolgens de velglijn helemaal rondom voordat u deze definitief opblaast."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Velgsysteem",
+    "rimSystems": {
+      "hookless": "Hookless TSS",
+      "hooked": "Verslaafd TC"
+    },
+    "rimInnerWidthLabel": "Binnenbreedte velg",
+    "rimWidthPickerDescription": "Kies de werkelijke binnenbreedte van de velg om een voorbeeld van de dwarsdoorsnede te bekijken en de pasvormstatus bij de geselecteerde band te bekijken.",
+    "tireWidthPresetsLabel": "Bandbreedte",
+    "verdicts": {
+      "recommended": {
+        "badge": "Binnen aanbevolen venster",
+        "title": "Deze koppeling bevindt zich in het aanbevolen venster"
+      },
+      "reference": {
+        "badge": "Normaal referentiebereik",
+        "title": "Deze koppeling valt binnen het normale referentiebereik"
+      },
+      "critical": {
+        "badge": "Buiten referentiebereik",
+        "title": "Deze koppeling valt buiten het normale referentiebereik"
+      }
+    },
+    "reasons": {
+      "below_minimum": "De ISO-breedtetabel begint bij {allowedMin} mm bandbreedte voor een {allowedMin} mm velg. De geselecteerde {allowedMin} mm ligt onder die limiet.",
+      "above_maximum": "De ISO-breedtetabel eindigt bij {allowedMax} mm bandbreedte voor een {allowedMax} mm velg. De geselecteerde {allowedMax} mm overschrijdt deze limiet.",
+      "recommended_window": "Deze koppeling valt binnen het {recommendedMin}–{recommendedMin} mm-aanbevelingsvenster en het normale ISO-bereik van {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Deze koppeling ligt binnen het normale ISO-bereik van {allowedMin}–{allowedMin} mm; het aanbevolen venster is {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Deze koppeling ligt binnen het normale ISO-bereik van {allowedMin}–{allowedMin} mm. Voor dit gebruik is geen aanbevolen bandbreedte beschikbaar.",
+      "transitional_rim": "Deze koppeling ligt binnen het normale ISO-bereik van {allowedMin}–{allowedMin} mm. Bestaande aanbevelingsregels behandelen 19 mm TSS als overgangsmaat en bieden geen beste combinatie."
+    },
+    "metrics": {
+      "allowedRange": "Normaal montagebereik (ISO)",
+      "recommendedRange": "Aanbevolen venster",
+      "tireWidth": "Bandbreedte (invoer)",
+      "rimOuterWidthEstimate": "Geschatte buitenbreedte van de velg (ongeveer {wallThickness} mm per zijde)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105% aero target velg buitenbreedte (bandbreedte ÷ 1,05)",
+      "aeroTargetTireWidth": "105% aero target-bandbreedte (buitenbreedte velg × 1,05)"
+    },
+    "resultNote": "De buitenbreedte van de velg wordt geschat door ongeveer 3 mm per zijde op te tellen bij de binnenbreedte; werkelijke profielen en breedste punten variëren, dus gebruik de door de velgenfabrikant opgegeven breedte. Dit resultaat komt uit het technische referentiemodel. Controleer de exacte velg-, band-, wielset- en framedocumentatie voor modellimieten, druklimieten en installatievereisten.",
+    "emptyTitle": "Kies een koppeling om een voorbeeld te bekijken",
+    "emptyDescription": "Kies een velgsysteem, binnenbreedte en bandbreedte om de pasvormstatus van het geselecteerde paar te zien.",
+    "loadingTitle": "Deze combinatie berekenen",
+    "loadingDescription": "Het resultaat- en sectiediagram worden bijgewerkt wanneer de technische berekening is voltooid.",
+    "diagramTitle": "Schema van dwarsdoorsnede velg en band",
+    "diagramAlt": "Schema van de dwarsdoorsnede van velgen en banden op basis van de huidige binnenbreedte en bandbreedte",
+    "diagramNote": "De tekening verklaart de verhouding tussen binnenbreedte en bandlichaam. Het is geen gemeten doorsnede of vervanging van een fabriekstekening.",
+    "diagram": {
+      "badges": {
+        "aero": "105% aerodoel · projectmodel",
+        "critical": "Ingevoerde koppeling buiten referentiebereik",
+        "recommended": "Koppeling ingevoerd binnen aanbevolen venster",
+        "reference": "Ingevoerde koppeling binnen referentiebereik"
+      },
+      "stress": {
+        "outward": "Ontgrendelingskracht"
+      },
+      "lip": {
+        "tssTitle": "TSS rechte zijwand (geen kralenhaak)",
+        "tssDescription": "De retentie is afhankelijk van de afmetingen van de hielzitting en de pasvorm van de hiel",
+        "tcTitle": "TC mechanische kralenhaak",
+        "tcDescription": "Haak ondersteunt de hiel · bevestig model- en druklimieten"
+      },
+      "beadCore": {
+        "title": "Kraalkern",
+        "description": "Behoudt de afmetingen van de hiel en ondersteunt de pasvorm van de hiel"
+      },
+      "tireLabels": {
+        "critical": "Band: {tireWidth} mm (buiten normaal montagebereik)",
+        "recommended": "Band: {tireWidth} mm (binnen het aanbevolen venster voor dit gebruik)",
+        "reference": "Tire: {tireWidth} mm (normal reference range)"
+      },
+      "footer": {
+        "critical": "De geselecteerde {tireWidth} mm-band ligt buiten het normale ISO-bereik ({tireWidth}–{tireWidth} mm) voor een {tireWidth} mm-velg.",
+        "recommended": "Ingevoerde combinatie: {rimWidth} mm binnenbreedte velg en {rimWidth} mm band bevinden zich binnen het aanbevolen venster ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERT] Compatibiliteitsopmerking: ZZQXPHIFTFYQXZ mm ligt binnen het referentiebereik {tireWidth} mm ({tireWidth}–{tireWidth} mm), buiten het voorkeursvenster.",
+        "reverseRecommended": "De best passende binnenbreedte voor deze band: {options}. Het diagram toont de optie {options} mm.",
+        "reverseReference": "Er is geen aanbevolen venster gevonden. Referentie binnenbreedtes: {options}. Het diagram toont de optie ZZQXPHIFTTTNQQXZ mm.",
+        "empty": "Voer een geldige breedte in om de status te zien."
+      }
+    },
+    "examples": {
+      "title": "Voorbeelden van vaste combinaties",
+      "description": "Deze vaste combinaties verklaren de statuslabels; het bovenstaande resultaat wordt bijgewerkt met uw huidige selectie.",
+      "critical": {
+        "title": "Haakloos · 25 mm binnenbreedte × 28 mm band",
+        "description": "De ISO-tafel combineert een velg van 25 mm met banden van 29–71 mm; 28 mm ligt onder die limiet."
+      },
+      "reference": {
+        "title": "Haakloos · 21 mm binnenbreedte × 31 mm band",
+        "description": "De ISO-tabel combineert een velg van 21 mm met banden van 25–65 mm. Een band van 31 mm valt binnen dat normale bereik, buiten het bestaande aanbevelingsvenster van 28-30 mm."
+      },
+      "recommended": {
+        "title": "Haakloos · 25 mm binnenbreedte × 32 mm band",
+        "description": "Een band van 32 mm valt zowel binnen het normale ISO-bereik van 29–71 mm als binnen het bestaande aanbevolen bereik van 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Afzonderlijke TSS van TC eerst",
+        "body": "Beide ingangen gebruiken hier dezelfde tabel met nominale breedte. TSS- en TC-vereisten voor hielzitting en bandtype moeten nog steeds afzonderlijk worden gecontroleerd; een breedtekoppeling geeft geen exacte goedkeuring voor productinstallatie."
+      },
+      "nominalWidth": {
+        "title": "Geselecteerde breedte wordt direct gebruikt",
+        "body": "De geselecteerde millimeterwaarde wordt direct gebruikt als bandbreedte; het wordt niet opnieuw verbreed voor de binnenbreedte van de velg. Bevestig de werkelijke metingen en productspecificaties voor installatie."
+      },
+      "aeroProjection": {
+        "title": "105% verklaart alleen een aerodoel",
+        "body": "De relatie hier is de bandbreedte op ongeveer 105% van de buitenbreedte van de velg; de afgeleide buitenbreedte van de velg is een weergavereferentie voor de aerovorm, en geen modelspecifiek resultaat, druklimiet of veiligheidsgrens voor het vasthouden van de hiel."
+      }
+    },
+    "checklist": {
+      "title": "Voer deze controles uit voordat u",
+      "items": {
+        "exactSpecifications": "Verify the rim model, tire model, ETRTO, BSD, and the manufacturer's compatibility notes.",
+        "pressureLimits": "Gebruik de strengste limieten voor velgen, banden, wielsets en fietsen; dit model genereert geen druklimiet.",
+        "installationCheck": "After inflation, check the bead line for even seating, inspect for wobble, and confirm frame and fork clearance."
+      }
+    }
+  },
+  "seo": {
+    "title": "Banden- en velgbreedtecalculator: ETRTO 2024-compatibiliteitstabel",
+    "description": "Vind de beste binnenbreedte van een band of velg, controleer het ISO 5775-bereik en simuleer een hookless fit. Vergelijk de ETRTO 2024-grafiek van DT Swiss en Schwalbe.",
+    "articleSection": "Band- en velgmaatreferentie",
+    "articleBody": "Normale bereiken worden opgezocht in de ISO 5775-1:2023 bronbreedtematrix, terwijl het projectalgoritme afzonderlijk één beste maat selecteert. Gebruikers kunnen hun geselecteerde koppeling simuleren. DT Swiss TSS- en TC-tabellen en Schwalbe's ETRTO 2024-tabel met mogelijke combinaties, gepubliceerd in mei 2024, hebben afzonderlijke referentietabbladen voor vergelijking en bronvermelding, zonder een berekeningsrol of exacte productcertificering.",
+    "datasetName": "Referentiemodel voor banden- en velgentechniek met DT Swiss-vergelijkingsmatrix",
+    "datasetDescription": "Normale breedten worden opgezocht in de ISO 5775-1:2023 bronmatrix. Het projectalgoritme selecteert afzonderlijk een beste grootte. DT Swiss-tabellen zijn statisch gepubliceerde referentiegegevens die worden gebruikt voor vergelijking en bronvermelding.",
+    "measurementTechnique": "Normale bereiken maken rechtstreeks gebruik van de nominale bandbreedte- en velgbreedtematrix zonder interpolatie. Voor de beste formaten gelden aparte projectregels. DT Swiss-rijen worden weergegeven zoals gepubliceerd zonder montageberekening of interpolatie in dat referentiegedeelte.",
+    "tireWidthVariable": "Bandbreedte",
+    "rimWidthVariable": "Rim internal width",
+    "sourceProperty": "Bron",
+    "sourceDateProperty": "Brongecontroleerde datum"
+  },
+  "methodology": {
+    "title": "DT Zwitserse vergelijkingsnotitie",
+    "unavailable": "The backend reference matrix is temporarily unavailable. The page keeps the method and safety limits visible and does not substitute example calculation values.",
+    "source": "Bron: {source}; gecontroleerd op {source}.",
+    "provenance": "Gepubliceerde basis: {provenance}",
+    "body": "De DT Swiss-tabel toont brede combinaties uit het gepubliceerde materiaal. Mogelijke rijen en geïnterpoleerde waarden zijn uitsluitend vergelijkingsreferenties; ze bepalen niet het bovenstaande technische model en vormen geen certificering voor een specifieke velg, band of wielset. Volg tijdens de installatie de exacte modellimieten.",
+    "version": "Modelversie: {modelVersion}. De onderstaande beperkingen komen uit hetzelfde backend-contract.",
+    "limitations": {
+      "modelSpecificCertification": "Dit is een resultaat van een DT Swiss-referentiekaart, geen certificering voor een specifiek band-, velgmodel of wielset.",
+      "possibleReferenceStatus": "Mogelijk gemarkeerde rijen zijn uitsluitend referentieankers; ze worden nooit opnieuw geëtiketteerd zoals aanbevolen.",
+      "interpolationProjection": "Geïnterpoleerde breedten zijn wiskundige projecties tussen kaartrijen en moeten worden gecontroleerd aan de hand van de exacte specificaties van de fabrikant.",
+      "displayOnlyMetrics": "The input tire width and the 105%-derived target rim outer-width value are display references, not measured dimensions or safety limits."
+    }
+  },
+  "standards": {
+    "title": "Fabrikantnormen",
+    "description": "De volgende tabellen tonen DT Swiss band- en velgbinnenbreedtecombinaties voor hookless (TSS) en hooked (TC) systemen als vergelijkingsreferentie. Hun assortimenten zijn een brede richtlijn en vervangen geen montage-informatie voor een specifiek velg- en bandmodel; volg bij de installatie de toepasselijke limieten van de fabrikant.",
+    "recommended": "Aanbevolen combinatie",
+    "possible": "Mogelijke combinatie (referentie)",
+    "legendDescription": "Aanbevolen combinaties zijn de voorkeurscombinaties van DT Swiss. Mogelijke combinaties blijven kaartreferenties; ze mogen niet opnieuw worden gelabeld als aanbevelingen of worden behandeld als modelspecifieke certificering.",
+    "hooklessTitle": "Hookless/tubeless rechte zijde (TSS)",
+    "hookedTitle": "Gehaakt / Tubeless haakpatroon (TC)",
+    "captionHookless": "DT Swiss hookless TSS aanbevolen en mogelijke combinaties van bandbreedte en binnenbreedte velg",
+    "captionHooked": "DT Swiss hooked TC aanbevolen en mogelijke combinaties van bandbreedte en binnenbreedte velg",
+    "headers": {
+      "tireWidthMm": "Bandbreedte (mm)",
+      "tireWidthInch": "Bandbreedte (inch)",
+      "recommendedRim": "Aanbevolen binnenbreedte velg (mm)",
+      "possibleRim": "Mogelijke referentie velgbinnenbreedte (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Bron kaartafbeeldingen",
+    "hooklessAlt": "DT Swiss hookless TSS velg aanbevolen binnenbreedte aanbevelingstabel",
+    "hookedAlt": "DT Swiss gehaakte TC velg aanbevelingstabel binnenbreedte",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "HAAKTE (TC)"
+  },
+  "helper": {
+    "noneShown": "Geen"
+  }
+}

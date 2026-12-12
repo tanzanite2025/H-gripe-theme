@@ -69,6 +69,7 @@
     <ProductEditorDialog
       v-model:open="dialogVisible"
       :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
@@ -242,6 +243,7 @@ const {
   showEditDialog,
   carbonRimSystemCategoryDisplayPath,
   bicycleTireSystemCategoryDisplayPath,
+  productEditorSuccessfulSaveRevision,
   submitForm,
 } = useProductEditor({
   refreshProducts: refreshWorkbench,

@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Näin valitset polkupyörän sisärenkaan",
+    "summary": "Yhdistä renkaasi ETRTO-halkaisija- ja -leveysalue, tarkista Presta-, Schrader- tai Dunlop-vanteenreikien yhteensopivuus ja valitse butyyli, lateksi tai TPU. Käytä vanteen syvyyslaskuria vertaillaksesi venttiilien pituuksia, pumppupään pitoa ja jatkeita ennen ostamista.",
+    "publisher": "Julkaisija {brand}",
+    "breadcrumbLabel": "Muru",
+    "home": "Etusivu",
+    "tools": "Työkalut",
+    "tireGuides": "Rengasohjaimet",
+    "contentsLabel": "Tällä sivulla",
+    "contents": {
+      "size": "Koko ja ETRTO",
+      "valves": "Venttiilityypit",
+      "materials": "Materiaalit ja mallit",
+      "installation": "Asennustiedot",
+      "calculator": "Venttiilin pituuslaskin",
+      "references": "Valmistajaviitteet"
+    }
+  },
+  "references": {
+    "title": "Valmistajan viittaukset ja asennusrajat",
+    "source1": {
+      "title": "Schwalbe: renkaiden mitat ja ETRTO",
+      "description": "Selvittää renkaan leveyden ja vanteen halkaisijamerkinnät sekä renkaan ja vanteen mittojen yhteensopivuuden."
+    },
+    "source2": {
+      "title": "Tubolito: TPU-putken UKK",
+      "description": "Gives product-specific installation, repair and inflation instructions. Tubolito permits CO2, but notes faster gas loss; check the instructions for your particular tube."
+    },
+    "scope": "Nämä lähteet tukevat mitoitusselvitystä ja tuotekohtaisia ​​TPU-ohjeita. Laskin käyttää vertailumallia, ei vanteen, venttiilin tai tiivisteen mitattua sertifiointia. Tarkista todelliset mitat, vanteen ja jarrun lämpörajat, venttiilin sydämen rakenne ja CO2-yhteensopivuus asianomaiselta valmistajalta."
+  },
+  "calculatorInstructions": {
+    "title": "Kuinka käyttää venttiilin pituuslaskuria",
+    "steps": {
+      "measureRim": {
+        "name": "Mittaa vanteen syvyys",
+        "text": "Syötä vanteen syvyys millimetreinä vanteenvalmistajan tiedoista tai mittastasi. Tarkista venttiilin läpikulku ja venttiilin kanta: nimellinen vanteen syvyys ei yksinään kuvaa jokaista vanneprofiilia."
+      },
+      "measurePumpGrip": {
+        "name": "Tarkista pumppupään kahva",
+        "text": "Syötä suora, helppopääsyinen venttiilin pituus, jonka pumpun pään täytyy tarttua ja tiivistää. Käytä oman pumpun pään vaatimusta sen sijaan, että olettaisit, että kaikki pumput tarvitsevat saman valotuksen."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Ota huomioon mittausepävarmuus",
+        "text": "Aseta vanteen syvyyden epävarmuus kuvaamaan mittaustoleranssiasi. Tarkista valotus ja marginaali tuloksena olevalla alueella."
+      },
+      "chooseSelectionMode": {
+        "name": "Vertaa automaattista ja manuaalista valintaa",
+        "text": "Käytä automaattista tilaa vertailusuosituksena. Vaihda manuaaliseen tilaan testataksesi tiettyä perusventtiilin ja jatkeen yhdistelmää."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Tarkista altistuminen ja vertailumatriisi",
+        "text": "Vertaa esillä olevaa pituutta ja sovitusmarginaalia matriisiin. Suosi yhdistelmää, jossa on riittävä pumpun pito koko epävarmuusalueellasi."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Tarkista todellinen venttiilin ja jatkeen sovitus",
+        "text": "Tarkista, onko venttiilin ydin irrotettava ja mitä jatkorakennetta putki tukee. Tarkista kierteet, tiivisteet ja asennusohjeet valmistajalta ennen ostamista tai täyttöä."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Sisäputken ohjausosat",
+    "introduction": "Johdanto",
+    "introductionDescription": "Tarkista koon, venttiilin, materiaalin ja mallin perustiedot ennen laskimen avaamista.",
+    "calculator": "Laskin",
+    "calculatorDescription": "Anna vanteen syvyys ja pumppupään parametrit tarkistaaksesi venttiilin pituuden, jatkeet ja tehokkaan altistuksen."
+  },
+  "steps": {
+    "size": {
+      "title": "Valitse kokosi",
+      "description": "Kaikki tarvittavat kokotiedot, kuten ETRTO tai tuumakoko, löytyvät renkaan kyljestä.",
+      "etrtoExample": "Esimerkki: 28-622 tarkoittaa renkaan nimellisleveyttä 28 mm ja jalkaosan halkaisijaa 622 mm. Valitse putki, joka on määritetty samalle halkaisijalle 622 mm ja leveysalueelle, joka sisältää 28 mm.",
+      "widthRangeExample": "Putki, jossa on merkintä 25–32-622, sisältää 28-622 renkaan ilmoitetulla leveysalueella. 35–47-622 putki ei; halkaisijan 622 mm jakaminen ei riitä.",
+      "markingCaution": "700C ja tuuman tarrat eivät yksin määritä oikeaa leveysaluetta. Tarkista ETRTO-merkintä ja putkenvalmistajan yhteensopivuusluettelo ja tarkista sitten venttiilin ja jarrujärjestelmän yhteensopivuus.",
+      "markingsLink": "Opi lukemaan ETRTO-, tuuma- ja 700C-renkaiden merkinnät"
+    },
+    "valve": {
+      "title": "Valitse venttiilityyppi"
+    },
+    "model": {
+      "title": "Valitse materiaali ja malli"
+    }
+  },
+  "actions": {
+    "findTube": "Find My Tube"
+  },
+  "valves": {
+    "introduction": "Tunnista ensin venttiilin muoto ja varmista sitten yhteensopivuus vanteen reiän pienimmän tehollisen halkaisijan perusteella. Venttiilin tyypin, reiän koon ja putkettoman tiivisteen on oltava samat; Pelkkä rengaskoko ei riitä.",
+    "imageOverviewAlt": "Schwalbe sisäputkiventtiilien tyypit ja pituudet: Schrader, Dunlop ja Presta",
+    "av": {
+      "type": "Auto / Schrader",
+      "description": "Käyttää yleensä noin 8.5 mm:n reikää. Löytyy joistakin sisärenkailla varustetuista maasto- ja työmatkapyöristä; käytä Schrader-yhteensopivaa pumppupäätä.",
+      "fit": "Sopivuuden tarkistus: varmista, että vanne tukee nimenomaisesti Schrader/AV-reikää; Älä suurenna reikää tai pakota suurta venttiiliä Presta-vanteeseen."
+    },
+    "dv": {
+      "type": "Dunlop / Woods",
+      "description": "Perinteinen venttiili kaupunkipyöristä ja joistakin eurooppalaisista pyöristä. Reiän koko ja kiinnityslaitteistot voivat vaihdella vanteen ja venttiiliversion mukaan, joten pelkkä ulkonäkö ei riitä.",
+      "fit": "Asennustarkistus: mittaa vanteen reikä ja vahvista venttiilin tiedot; Älä käytä AV- tai SV-mittausta sokeasti."
+    },
+    "sv": {
+      "type": "Presta / ranska",
+      "description": "Käyttää yleensä noin 6 mm:n reikää. Yleinen maantiepyörissä, sorapyörissä ja monissa syvissa hiilivanteissa; alkuperäisiä pituuksia ovat 40, 50, 60, 80 ja 100 mm.",
+      "fit": "Sopivuustarkistus: maantie-, sora- ja maastopyörien tubeless-pyöräsarjoissa käytetään yleensä Prestaa. Yhdistä vanteen alkuperäiset venttiilispesifikaatiot valitessasi sisäputkea ja tarkista reiän halkaisija ja venttiilin pituus."
+    },
+    "measure": {
+      "title": "Kuinka varmistan, mikä venttiili sopii vanteeseen?",
+      "stepOne": "Tarkista Presta/SV:n, Schrader/AV:n tai Dunlop/DV:n vanteen tarra, ohjekirja tai valmistajan tiedot. Putkettomassa vanteessa tarkista myös venttiilipohja ja tiivisteprofiili.",
+      "stepTwo": "Irrota rengas ja putki ja mittaa sitten vanteen reiän kapein kohta jarrusatulalla. Älä mittaa ulompaa uppoa, viistettä, aluslevyä tai venttiilin alustan ulkopuolta.",
+      "stepThree": "Vertaa mitattua reikää alla oleviin vertailualueisiin ja varmista sitten putken venttiilin juuren muoto ja vanteen valmistajan ohjeet. Jos koko on epävarma, säilytä vanteen alkuperäinen venttiilispesifikaatio.",
+      "warning": "Liian pieni reikä voi puristaa venttiilin tai estää sen kulkemisen läpi; liian suuri reikä antaa venttiilin liikkua ja kuluttaa putken juuria. Älä poraa itse isompaa hiilivannetta. Käytä supistusrengasta, aluslevyä tai läpivientiä vain, jos valmistaja tukee niitä."
+    },
+    "holeReference": {
+      "title": "Vanteen venttiilin reiän halkaisijan viite",
+      "headers": {
+        "valve": "Venttiili",
+        "diameter": "Tyypillinen pienin tehokas reikä"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Noin 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Noin 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Usein lähellä 8.5 mm; vahvista tarkat tiedot"
+        }
+      },
+      "note": "Nämä ovat yleisiä viitearvoja, eivät yleismaailmallisia standardeja. Viisteet, aluslevyt ja venttiilin pohja voivat muuttaa todellista sovitusta."
+    },
+    "tubeless": {
+      "title": "Mitä venttiiliä sisäputkessa tulisi käyttää putkittomassa vanteessa?",
+      "description": "Maantie-, sora- ja maastopyörien tubeless-pyöräsarjoissa käytetään yleensä Prestaa. Kun asennat sisäputkea, sovita vanteen alkuperäinen venttiilispesifikaatio ja valitse riittävän pitkä venttiili vanteen syvyyden ja pumpun korkeuden mukaan. Varmista myös, että rengas ja vanne tukevat asennusta sisärenkaalla."
+    }
+  },
+  "materials": {
+    "title": "Valitse ensin materiaalin reitti",
+    "description": "Materiaali muuttaa ilmanpidätystä, painoa, asennustuntumaa ja huoltoa. Kun olet valinnut materiaalin, varmista koko, venttiilin pituus ja vanteen yhteensopivuus.",
+    "butyl": {
+      "title": "Butyyli",
+      "description": "Vakaa ilmanpidätys, kestävä rakenne sekä selkeät kustannukset ja huolto tekevät siitä sopivan työmatkaan, harjoitteluun ja useimpiin jokapäiväisiin pyöriin.",
+      "fit": "Valitse se, kun luotettavuus ja helppo huolto ovat etusijalla."
+    },
+    "latex": {
+      "title": "Lateksi",
+      "description": "Se voi tarjota houkuttelevan vierintätuntuman ja painon, mutta vaatii yleensä useammin täyttöä ja huolellisen asennuksen välttääkseen puristumisen tai vääntymisen.",
+      "fit": "Valitse se, kun olet tyytyväinen tiheämpiin tarkastuksiin ja huolloihin."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Kevyt ja kompakti säilytyspuku ratsastaja, joka keskittyy kevyeen painoon ja pieneen varaosaan. Noudata merkkiohjeita korjauksessa, venttiilin juurissa ja lukkomuttereissa.",
+      "fit": "Valitse se, kun olet varmistanut tarkat mallin asennus-, korjaus- ja venttiilitarvikevaatimukset."
+    }
+  },
+  "advanced": {
+    "title": "Teknikkotason viankestävä tieto",
+    "description": "Kaksi helposti ohitettavaa kokoonpanotarkastusta, jotka vaikuttavat suoraan venttiilin juuren käyttöikään ja luotettavaan täyttöön syvillä vanteilla.",
+    "carbonValveHole": {
+      "title": "Hiilivanteen purseet voivat leikata TPU-venttiilin kaulan",
+      "description": "Monien ultrakevyiden TPU-putkien seinämät ovat noin 0.3 mm, mutta tarkka paksuus riippuu mallista. Keskeneräinen hiilivanteen venttiilin reikä, purse tai löysä metallivarsi voivat aiheuttaa venttiilin juureen viiltoa täyttöä ja ajon aikana.",
+      "rule": "Tarkista reikä katselemalla ja koskettamalla ennen asennusta. Käytä vanteenvalmistajan ohjeiden mukaista venttiilinreiän aluslevyä tai läpivientiä; älä koskaan pakota putkea purseen läpi."
+    },
+    "co2Seal": {
+      "title": "CO₂-täyttö voi kutistaa huonon jatkotiivisteen",
+      "description": "Nopea CO₂-laajeneminen voi jäähdyttää venttiiliä ja tiivistystä jyrkästi. Tavallinen tai huonolaatuinen O-rengas tai improvisoitu kierrenauhatiiviste voi kovettua, kutistua tai vuotaa nopean täytön aikana.",
+      "rule": "Käytä RVC-pidentimessä OEM-tiivistettä, joka on nimenomaisesti mitoitettu CO₂-päästöille ja alhaiselle lämpötilalle. Jos tekniset tiedot sallivat FKM:n (fluoroelastomeeri), noudata tiivisteen ja jatkeen yhteensopivuusohjeita; FKM-merkki ei yksinään ole yleinen takuu."
+    }
+  },
+  "fitment": {
+    "title": "Vanteen syvyys, venttiilin pituus ja jatkeen asennus",
+    "description": "Arvioi venttiilin läpikulkusyvyys nimellisvanteen syvyydestä ja tarkista sitten tehollinen venttiilin altistuminen putkesta ja jatkeesta. 6.5 mm:n siirtymä ja konfiguroitavat pumppupään pitokynnykset ovat mallin vertailuparametreja; tarkista vanteen, putken ja pumpun tarkat tiedot ennen asennusta.",
+    "loading": "Ladataan venttiiliasennusta taustaosasta…",
+    "error": "Venttiiliasennuspalvelu on tilapäisesti poissa käytöstä. Yritä hetken kuluttua uudelleen.",
+    "visuals": {
+      "title": "Venttiilin läpikulku- ja valotuskaavio",
+      "description": "Harmaa vanne, tumma natiiviventtiili ja sininen laajennusosa päivitetään vanteen syvyyden ja valintatilan kanssa.",
+      "ariaLabel": "Kaavio vanteen syvyydestä, sisäputken venttiilistä, jatkeesta ja tehokkaasta valotuspituudesta",
+      "rimBase": "BSD-perusviite",
+      "outerLip": "Ulkohuuli offset",
+      "passageLabel": "Kulkusyvyys kohdassa {rimDepth} mm",
+      "tubeRoot": "Putken juuri",
+      "tubeBody": "Sisäputkirunko",
+      "valveStem": "Natiiviventtiili {valve} mm",
+      "extender": "+{extender} mm jatke",
+      "exposed": "Paljastettu {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Valintatila",
+      "automaticMode": "Älykäs suositus",
+      "manualMode": "Manuaalinen sopivuuden tarkistus",
+      "rimDepth": "Vanteen nimellissyvyys",
+      "rimDepthRange": "Syötä mikä tahansa kokonaisluku väliltä {min}–{max} mm; liukusäädin säätyy 1 mm askelin.",
+      "measurementNoteTitle": "Vahvista mittausperuste",
+      "measurementNote": "Anna vanteen valmistajan nimellinen vanteen syvyys, älä renkaan ulkohalkaisijaa. Valittu ±{tolerance} mm tarkistetaan molemmilla välirajoilla; vahvista tarkka vanteen osa, kun tila muuttuu koko alueella.",
+      "pumpHeadGripDepth": "Pumppupään pitosyvyys",
+      "pumpHeadGripDepthRange": "Kuinka paljon venttiilivartta pumpun kannan tulee pitää luotettavasti: {min}–{max} mm.",
+      "rimDepthUncertainty": "Renkaan syvyyden mittausepävarmuus",
+      "rimDepthUncertaintyRange": "Tarkista sama asetus nimellissyvyydellä ± valitulla arvolla (0–{max} mm).",
+      "baseValveLength": "Natiiviputkiventtiilin pituus",
+      "extenderLength": "Jatkeen pituus",
+      "noExtender": "Ei laajenninta"
+    },
+    "status": {
+      "optimal": {
+        "title": "Miellyttävä altistuminen",
+        "description": "Nykyinen kokonaispituus on {totalLength}, ja {clearance} mm venttiilin pituus on esillä vanteen ulkopuolella. Kun {preferredExposure} mm tai enemmän, pumppupäässä on yleensä vakaampi ote."
+      },
+      "marginal": {
+        "title": "Valotus on marginaalinen",
+        "description": "Nykyinen kokonaispituus on {totalLength}, ja {clearance} mm venttiilin pituus on esillä vanteen ulkopuolella. Se saavuttaa {gripDepth} mm:n pumppupään pitoreferenssin, mutta jättää vähän marginaalia. Upotettu venttiilinreikä tai erilainen pumpun pää saattaa tarvita enemmän pituutta."
+      },
+      "unsafe": {
+        "title": "Valotus on liian lyhyt",
+        "description": "Nykyinen kokonaispituus on {totalLength}, ja vain {clearance} mm venttiilin pituus on esillä vanteen ulkopuolella. Alle {gripDepth} mm, älä pakota pumpun päätä venttiiliin. Käytä pidempää sisäputkea tai yhteensopivaa jatkoainetta."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Arvioitu kulkusyvyys",
+      "passageFormula": "Vanteen syvyys {rimDepth} mm − ulkohuulen siirtymä {offset} mm",
+      "totalValveLength": "Kokonaispituus koottuna",
+      "totalValveWithExtender": "Alkuperäinen {valve} mm + jatke {extender} mm",
+      "totalValveWithoutExtender": "Vain alkuperäinen putkiventtiili",
+      "minimumRequiredLength": "Vaadittu vähimmäissumma",
+      "preferredMinimumLength": "Ensisijainen kokonaissumma",
+      "lengthMargins": "Minimimarginaali {minimumMargin}; halutun pituuden marginaali {preferredMargin}",
+      "pumpHeadGripDepth": "Pumppupään pitosyvyys",
+      "preferredExposure": "Suositeltu valotuspituus",
+      "exposedLength": "Tehokas valotuspituus",
+      "exposedFormula": "Kokonaispituus – läpikulkusyvyys",
+      "recommendation": "Nykyinen suositus",
+      "automaticRecommendation": "Referenssiyhdistelmä valitaan vanteen syvyysalueelta.",
+      "manualSelection": "Manuaaliset yhdistelmät on tarkoitettu välyksen tarkistamiseen eivätkä korvaa valmistajan määrityksiä."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Taustaosa valitsi lyhimmän alkuperäisen venttiilin, joka saavuttaa vaaditun vähimmäismäärän {minimumLength} mm.",
+      "shortestExtenderAssemblyReachesMinimum": "Natiiviventtiili ei yksin saavuta vaadittua vähimmäismäärää {minimumLength} mm, joten taustaosa valitsi lyhimmän tuetun kokoonpanon.",
+      "manualCombination": "Tämä on manuaalinen yhdistelmä; taustaohjelma laskee marginaalinsa, mutta ei käsittele sitä automaattisena suosituksena."
+    },
+    "uncertainty": {
+      "title": "Mittausvirhevälin tarkistus",
+      "description": "Nykyinen kokoonpano tarkistetaan uudelleen {lower} - {upper} mm vanteen syvyydestä (nimellisarvo ±{uncertainty} mm).",
+      "lowerBound": "Alaraja · {rimDepth} mm",
+      "upperBound": "Yläraja · {rimDepth} mm",
+      "exposedLength": "Tehokas altistuminen",
+      "minimumMargin": "Minimimarginaali",
+      "stable": "Tila pysyy {status} koko valitun mittausvälin ajan.",
+      "unstable": "Tila muuttuu valitun aikavälin sisällä; käytä pahinta tapausta ({status}) ja mittaa uudelleen ennen asennusta."
+    },
+    "share": {
+      "title": "Jaa tämä laskelma",
+      "description": "Linkki tallentaa nykyiset laskentasyötteet URL-osoitteeseen; se ei varastoi tuotteita tai varastoa.",
+      "copy": "Kopioi tuloslinkki",
+      "copied": "Linkki kopioitu",
+      "error": "Linkkiä ei voitu kopioida. Kopioi sen sijaan sivun URL-osoite osoitepalkista."
+    },
+    "alternatives": {
+      "title": "Vertaa käyttökelpoisia kokoonpanoja",
+      "description": "Nämä ovat taustalla laskettuja vertailukokoonpanoja nykyiselle vanteen syvyydelle, eivät tietyille tuotteille. Napsauta yhtä ladataksesi sen manuaaliseen sovituksen tarkistukseen.",
+      "referenceBadge": "Vain pituus",
+      "automaticBadge": "Taustavalinta",
+      "assemblySuffix": "kokoonpano",
+      "total": "Yhteensä {total} mm",
+      "margin": "Minimimarginaali {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm lyhytventtiiliputki",
+      "standardValve": "{valve} mm venttiiliputki",
+      "mediumValve": "{valve} mm venttiiliputki",
+      "highRimValve": "{valve} mm syväreunainen venttiiliputki",
+      "mediumValveWithExtender": "{valve} mm putki + {extender} mm RVC-jatke",
+      "highRimValveWithExtender": "{valve} mm putki + {extender} mm RVC-jatke"
+    },
+    "matrix": {
+      "title": "Vanteen syvyys ja venttiilin altistuminen",
+      "description": "Napsauta riviä ladataksesi sen vanteen syvyyden yllä olevaan sovitustarkistukseen. Jokainen solu näyttää arvioidun tehokkaan altistuksen kyseiselle alkuperäisen venttiilin pituudelle.",
+      "referenceBadge": "Viitemalli",
+      "rimDepth": "Vanteen syvyys",
+      "passageDepth": "Kulkusyvyys",
+      "minimumRequiredLength": "Vaadittu vähimmäissumma",
+      "recommendation": "Suositeltu asennus"
+    },
+    "structure": {
+      "title": "Vahvista ensin venttiilisydänrakenne",
+      "options": {
+        "removableCore": {
+          "label": "Irrotettava ydin",
+          "title": "Irrotettava venttiilisydän (RVC)",
+          "description": "Sydän voidaan poistaa oikealla työkalulla, jolloin alkuperäinen ydin voidaan siirtää jatkeen ulkopäähän normaalia täyttöä ja paineentarkistusta varten.",
+          "rule": "Jos kyseessä on syvä reunus, joka saattaa tarvita jatkeen, aseta etusijalle putki, jossa on selvästi merkitty irrotettava venttiilisydän."
+        },
+        "fixedCore": {
+          "label": "Kiinteä ydin",
+          "title": "Kiinteä venttiilisydän",
+          "description": "Ydin on niitattu tai muodostettu yhtenä kappaleena venttiilin varren kanssa, eikä sitä voida siirtää RVC-asetuksella.",
+          "rule": "Älä käsittele yleistä hihanpidennystä RVC-jatkeena; vahvista ensin putken ja jatkeen ohjeet."
+        },
+        "rvcExtender": {
+          "label": "RVC Extender",
+          "title": "RVC-jatkekokoonpano",
+          "description": "Irrota alkuperäinen ydin, asenna se jatkeen yläosaan ja suorita tuotteen määrittämät tiiviste- ja kiristysvaiheet.",
+          "rule": "Laske jatke yhdessä vanteen syvyyden ja pumppupään välyksen kanssa pelkän kokonaispituuden tarkistamisen sijaan."
+        },
+        "rootProtection": {
+          "label": "Juurensuojaus",
+          "title": "Venttiilin juuren ja vanteen reiän suoja",
+          "description": "Putken juuren tulee istua luonnollisesti ja vanteen reiän tulee olla sileä. Käytä hiilivanteissa suojaavaa tai kolisevaa osaa vain vanteen valmistajan suosittelemana.",
+          "rule": "Kiristä ulompi mutteri varovasti käsin; älä käytä pihtejä tai vedä putken juurta tiukasti."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Asennusongelmat",
+      "items": {
+        "shortValve": {
+          "title": "Venttiilin altistus on liian lyhyt",
+          "description": "Kun liian vähän vartta on esillä, pumpun pää ei välttämättä kulje ytimen kaulan läpi luotettavasti ja voi luistaa tai taivuttaa venttiilin tappia täytön aikana.",
+          "rule": "Tavoite vähintään 15 mm; vaihda syvillä vanteilla pidempään alkuperäiseen venttiiliin tai käytä yhteensopivaa RVC-pidennystä."
+        },
+        "overTightenedLocknut": {
+          "title": "Ylikiristetty lukkomutteri",
+          "description": "Liiallinen kiristys muuttaa pienen liikkeen vanteen reiän ja putken välillä jännitykseksi putken juuressa, mikä lisää hitaan vuodon ja repeytymisriskiä.",
+          "rule": "Käännä mutteri paikoilleen kahdella sormella ja seuraa putkenvalmistajan ohjeita."
+        },
+        "fixedCoreExtender": {
+          "title": "Jatkeen käyttäminen kiinteässä ytimessä",
+          "description": "Kiinteäytiminen putki ei yleensä voi siirtää alkuperäistä sydäntään RVC-jatkeen päälle, mikä voi aiheuttaa paineenlukuvirheitä tai vuotavan liitoksen.",
+          "rule": "Ennen kuin ostat syvän vanteen, varmista irrotettavan ytimen ja jatkeen yhteensopivuus."
+        },
+        "carbonHole": {
+          "title": "Karkea vanteen venttiilin reikä",
+          "description": "Hiilivanteen reiässä olevat purseet tai löysä metallivarsi voivat aiheuttaa kolinaa ja asteittain kuluttaa venttiilin juuria.",
+          "rule": "Tarkista reiän ja varren sovitus ja noudata sitten vanteen valmistajan ohjeita suojaavien tai heliseviä osia varten."
+        }
+      }
+    },
+    "disclaimer": "Tämä on vertailumalli, joka perustuu tällä sivulla olevaan kaavaan, ei tietyn vanteen, sisärenkaan tai pumppumallin sertifiointia. Tarkista renkaan koko, vanteen venttiilin reiän halkaisija, venttiiliytimen rakenne, enimmäispaine ja valmistajan ohjeet ennen asennusta."
+  },
+  "models": {
+    "standard": {
+      "title": "Vakio",
+      "description": "Luotettava ilmanpidätys, erittäin puhdas kumi ja tasainen seinämän paksuus."
+    },
+    "airPlus": {
+      "title": "Air Plus",
+      "description": "Paksummat seinät pitävät ilmaa pidempään ja tarjoavat paremman pistosuojan."
+    },
+    "extralight": {
+      "title": "Extralight / XXLight",
+      "description": "Alennettu paino kilpa-ajoon. Saatavana valikoiduissa kooissa."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Suuri tilavuus ja pieni paino."
+    },
+    "downhill": {
+      "title": "Alamäkeen",
+      "description": "Erittäin kestävä, vahvistettu pohja ja venttiilin leikkaussuoja."
+    }
+  }
+}

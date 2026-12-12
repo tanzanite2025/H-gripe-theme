@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "Karbon jantlar ve tekerlek setleri, ustalıkla üretildi",
+    "description": "Şirket içinde karbon katmanlama ve kalite kontrol; hız, rijitlik ve güvenilirlik için tasarlandı."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "Ustalıkla üretildi",
+    "subtitle": "Şirket içinde karbon katmanlama ve kalite kontrol; hız, rijitlik ve güvenilirlik için tasarlandı.",
+    "stackAriaLabel": "Kahraman resim kartları",
+    "dotAriaLabel": "{index} kartına git",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "Fabrikadan doğrudan karbon jantlar ve tekerlek setleri"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "Karbon ön kalıplama atölyesi"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "Son muayene ve paketleme"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "Mağaza",
+      "about": "Hakkında",
+      "pictureWarehouse": "Galeri",
+      "findWheelset": "Tekerlek takımımı bul",
+      "shopBestSellers": "En çok satanları satın alın"
     },
-    "welcome": "WELCOME!"
+    "welcome": "HOŞ GELDİN!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "Güvenle Alışveriş Yapın"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "Ödeme koruması",
+    "subtitle": "Tanıdığınız sağlayıcılar aracılığıyla ödeme yapın. Gerektiğinde doğrudan ödemeyi veya fatura desteğiyle işletme faturalandırmasını seçin.",
+    "paymentMethodsLabel": "Desteklenen ödeme yöntemleri",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "Ödeme ayrıntıları ödeme sağlayıcısı tarafından güvenli bir şekilde işlenir.",
+      "1": "Tam kart numaranızı, CVV'nizi veya PIN'inizi saklamayız."
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "Güvenli ödeme",
+        "description": "Ödeme sırasında güvenilir bir kart veya cüzdan sağlayıcısı seçin.",
+        "action": "Ödeme güvenliğini görüntüle"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "Ödeme yöntemleri ve faturalandırma",
+        "description": "Bu ödeme için doğrudan ödeme, işletme faturalandırması ve fatura desteği mevcuttur.",
+        "action": "Ödeme ve faturalandırmayı görüntüleyin"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "Sipariş ve teslimat desteği",
+        "description": "Sipariş numaranızı veya sağlayıcı referansınızı saklayın. Ekibimiz sizinle birlikte ödeme ve teslimatla ilgili soruların kontrol edilmesine yardımcı olabilir.",
+        "action": "Gönderim bilgilerini görüntüle"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "Garanti ve satış sonrası yardım",
+        "description": "Nakliye hasarları, garanti soruları veya iade talepleri için özel destek yolunu kullanın.",
+        "action": "Garanti ve desteği görüntüleyin"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "Neden Bizi Seçmelisiniz?",
+    "subtitle": "Fabrikada üretilmiş karbon jantlar ve belgelenmiş süreçlere, tutarlı kaliteye ve OEM'e hazır desteğe sahip el yapımı tekerlek setleri.",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "OEM'e Hazır Üretim",
+        "description": "İstikrarlı çıktı, net iletişim ve tekrarlanabilir sonuçlara ihtiyaç duyan markalar ve inşaatçılar için tasarlandı.",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "Jantlar ve tekerlek takımları için OEM/ODM desteği",
+          "1": "Spesifikasyona dayalı üretim ve revizyon kontrolü",
+          "2": "Partiler arasında tutarlı sonlandırmalar"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "Belgelenmiş Kalite Kontrol İş Akışı",
+        "description": "Kalite bir süreçtir. Sorunları erken tespit etmeye ve tutarlılığı yüksek tutmaya yardımcı olan kontrol noktaları çalıştırıyoruz.",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "Gelen malzeme kontrolleri ve süreç içi denetim",
+          "1": "Paketleme ve sevkiyat öncesi son kontrol",
+          "2": "Önemli adımlar için kayıtlar ve izlenebilirlik"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "Özel Düzenleme ve Kaplamalar",
+        "description": "Güvenilirlikten ödün vermeden sertlik hedeflerini, sürüş hissini ve marka görünümünü seçin.",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "Yol, çakıl ve MTB kullanım durumları için düzenleme ayarı",
+          "1": "Kaplama seçenekleri: çıkartma, boya ve yüzey işlemleri",
+          "2": "Üretimden önce spesifikasyon onayını temizleyin"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "Test Edilmiş Standartlar ve Teslimat Süreleri",
+        "description": "Yapımları ve lansmanları planlayabilmeniz için performansı doğruluyor ve teslim süresi aralıklarını önceden sağlıyoruz.",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "Test ekipmanı ve iç standartlar",
+          "1": "Numune alma ve üretim programları için net fiyat teklifi",
+          "2": "Transit güvenliği için geliştirilmiş paketleme ve nakliye uygulamaları"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "Hassas Tekerlek Yapımı",
+        "description": "Deneyimli inşaatçılar tarafından denge, dayanıklılık ve temiz bir son kaplamaya odaklanan karbon tekerlek setleri.",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "Gerginliği dengeleme ve stres giderme adımlarını anlattı",
+          "1": "Popüler göbekler ve çoklu bağlama desenleri desteği",
+          "2": "Gerçek sürüş koşulları için tasarlanmış tutarlılık oluşturun"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "Araçlar, Standartlar ve Karşılaştırma",
+        "description": "Üst düzey göbek ve tekerlek takımı sökme işlemlerinden modern ekipman ve uygulamalı bilgi birikimi kullanıyoruz.",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "Kalibre edilmiş düzeltme ve gerginlik ölçüm araçları",
+          "1": "Birinci sınıf bileşen sökme deneyiminden yararlanarak standartlar oluşturun",
+          "2": "Büyük ölçekte tekrarlanabilirliği artıran süreç disiplini"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "Performans, Şirket İçinde Yerleşik",
+    "subtitle": "Kaliteye, tutarlılığa ve gerçek dünya performansına odaklanan karbon jant fabrikası zihniyeti.",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "Tutarlı Kalite Kontrol, Güvenilir Sonuçlar",
+        "description": "Tekrarlanabilir yapılar, sıkı toleranslar ve güvenilir teslimat için şirket içi kalite kontrolü."
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "Yol / Çakıl / MTB Seçenekleri",
+        "description": "Sürüşünüz için gerçek rotalara ve gerçek koşullara uyacak şekilde tasarlanmış doğru özellikleri seçin."
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM ve Özel Düzenleme",
+        "description": "Düzenleme ayarlarından markaya hazır üretim iş akışlarına kadar özel projeler için destek."
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "Ödün Vermeyen Hafiflik",
+        "description": "Dengeli ağırlık, sertlik ve dayanıklılık; ödün vermeden performans gösterecek şekilde tasarlanmıştır."
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "Fabrika Hikayeleri",
+    "subtitle": "Sürecimize, malzemelerimize, testlerimize ve atölyemizden çıkan yapılara perde arkası bir bakış.",
+    "readMore": "Devamını oku",
+    "viewAll": "Tümünü görüntüle",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "Karbon Düzenlemesi İş Başında",
+        "description": "Güç, sertlik ve tutarlılık için yerleştirme programlarını nasıl ayarlıyoruz?"
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "Kalite Kontrol Kontrol Listesi",
+        "description": "Her sevkiyattan önce yürüttüğümüz kalite kontrol adımlarına pratik bir bakış."
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "Kalıptan Bitişe",
+        "description": "Kalıplamadan bitirme detaylarına kadar sürecimize dair bir tur."
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "Gerçek Sürüş için Tasarlandı",
+        "description": "Yol, çakıl ve MTB koşulları için inşaat yaparken öncelik verdiğimiz şeyler."
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "İnovasyon ve Ar-Ge",
+    "subtitle": "Bundan sonra neleri inşa ettiğimize bir bakış: göbek konseptleri, korumalı tasarım çalışmaları ve yeni nesil karbon tekerlek platformlarımız.",
+    "readMore": "Devamını oku",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "Korumalı Tasarım Çalışması",
+        "description": "Birden fazla programda özgün çözümler geliştiriyoruz. Ayrıntılar kamuya açık değildir ancak çalışmalarımız IP uyumlu ve dokümantasyona dayalıdır.",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "Uzun vadeli ürün yol haritalarıyla geliştirilen özgün konseptler",
+          "1": "Açık revizyonlar ve doğrulama notlarıyla takip edilen tasarım yinelemeleri",
+          "2": "Seçici paylaşım—genel kopya doğru kalır ve hassas değildir"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "Sıfıra Yakın Sessiz Etkileşim Merkezi",
+        "description": "Düşük ağırlık ve uzun vadeli dayanıklılıkla dengelenmiş, sessiz, neredeyse anında etkileşime odaklanan bir merkez yönü.",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "Etkileşim konsepti, sert ses olmadan hızlı yanıt verecek şekilde ayarlandı",
+          "1": "Denge hedefleri: ağırlık, dayanıklılık ve servis kolaylığı",
+          "2": "Birinci sınıf göbekler ve tekerlek takımları üzerindeki sökme çalışmalarından bilgi alan kıyaslama"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "Yeni Nesil Karbon Tekerlekli Platformlar",
+        "description": "6-12 aylık odak noktamız: Daha hafif jantları daha da ileriye taşımak ve daha stabil bir entegre karbon tekerlek takımı platformu geliştirmek.",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "Sıkı stabilite ve tutarlılık hedefleriyle daha hafif jant geliştirme",
+          "1": "Geliştirilmiş yapısal stabilite için entegre karbon tekerlek takımı yönü",
+          "2": "Yapı geri bildirimi ve şirket içi test iş akışları yoluyla doğrulanan prototipler"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "Bir Sonraki Setinizi Oluşturmaya Hazır mısınız?",
+    "subtitle": "Şimdi ürünlerimize göz atın veya daha fazla yapı ve ayrıntı görmek için galeriyi keşfedin.",
+    "primary": "Mağaza",
+    "secondary": "Galeri",
+    "availableForWork": "Çalışmak için kullanılabilir"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "Tekerlek seti standartları",
+    "title": "Gönderilmeden önce nelerin kontrol edildiğini öğrenin",
+    "ariaLabel": "Tekerlek seti standartları",
+    "previous": "Önceki tekerlek seti standardını göster",
+    "next": "Sonraki tekerlek seti standardını göster",
+    "progress": "Tekerlek seti standartlarında ilerleme",
+    "showStep": "Tekerlek seti standardını göster {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01 / Düzeltme",
+        "title": "Hassasiyet kontrol edilir",
+        "description": "Radyal ve yanal salgı, son kontrolden önce düzeltme standında kontrol edilir.",
+        "visualLabel": "Salgı",
+        "visualValue": "ARAMA KONTROLÜ"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / Gerginlik",
+        "title": "Tel gerginliği dengelidir",
+        "description": "Eşit bir yük yolu için gerginlik kademeli olarak artırılır ve tekerlek boyunca kontrol edilir.",
+        "visualLabel": "Tansiyon",
+        "visualValue": "EŞİT YÜK"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / Stres giderme",
+        "title": "Stres giderme dahildir",
+        "description": "Son gerilim ve gerçek kontrolden önce tekerleğin gerilimi giderilir ve yapının yerleşmesine yardımcı olur.",
+        "visualLabel": "Stres",
+        "visualValue": "RAHATLAMAK"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / Hizalama",
+        "title": "Çanak ve hizalama doğrulandı",
+        "description": "Göbek konumu, jant merkezi ve çanak, seçilen çerçeve ve aktarma organları kurulumuna göre kontrol edilir.",
+        "visualLabel": "Hizalama",
+        "visualValue": "DOĞRULANDI"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / Kurulum",
+        "title": "Seçilen kuruluma uyulur",
+        "description": "Jant bandı, valf, göbek ve diğer yapı ayrıntıları, seçtiğiniz tekerlek takımı konfigürasyonunu takip eder.",
+        "visualLabel": "İnşa etmek",
+        "visualValue": "ÖZELLİKLERE"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / Oturumu Kapatma",
+        "title": "Son kalite kontrolü",
+        "description": "Bitmiş tekerlek seti, siparişe uygun yapıyla birlikte paketlemeden önce son bir incelemeye tabi tutulur.",
+        "visualLabel": "Kalite",
+        "visualValue": "İMZA KAPATILDI"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "Galeri",
+    "title": "Marka Fotoğrafı",
+    "ariaLabel": "Marka fotoğrafı atlıkarıncası",
+    "previous": "Önceki marka fotoğrafını göster",
+    "next": "Sonraki marka fotoğrafını göster",
+    "progress": "Marka fotoğrafı ilerlemesi",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "Daha fazlasını görüntüle",
+    "lightboxClose": "Galeriyi kapat",
+    "lightboxPreviousImage": "Önceki resim",
+    "lightboxNextImage": "Sonraki resim",
+    "lightboxImageThumbnails": "Galeri görselinin küçük resimleri",
+    "lightboxLoadingDetails": "Galeri ayrıntıları yükleniyor...",
+    "lightboxNoImage": "Resim mevcut değil",
+    "lightboxRelatedProducts": "İlgili ürünler",
+    "lightboxNoRelatedProducts": "İlgili ürün yapılandırılmadı."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "Hassas eşleştirmeye mi ihtiyacınız var?",
+      "description": "Nasıl seçileceğini aşağıya bakın.",
+      "action": "Nasıl seçileceğini görün"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "Toplu özel mi yoksa ortaklık mı?",
+      "description": "Özel siparişimizi ve tam üretim iş akışımızı görüntüleyin.",
+      "action": "Özel iş akışını görüntüle"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "Önce ürün galerisine göz atmak ister misiniz?",
+      "description": "Karar vermeden önce ürün galerimizi inceleyin.",
+      "action": "Ürün galerisini görüntüle"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "Ödeme ve satış sonrası güvenlik",
+      "description": "Güvenle Alışveriş'te ödeme ve satış sonrası korumayı inceleyin.",
+      "action": "Güvenlik ayrıntılarını görüntüle"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "Kendi bileşenlerinizle bir tekerlek seti mi oluşturmak istiyorsunuz?",
+      "description": "Kendi bileşenlerinizi ve yol oluşturmanızı seçmek için QuickBuy adım seçicisini açın.",
+      "action": "QuickBuy'u açın"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "Mağaza seçtikleri",
+    "heading": "Mağazamızdan öne çıkan seçimler",
+    "shopAll": "Tümünü satın al",
     "cardAction": "Daha fazlasını gör",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "Varsayılan mağaza seçimlerini kullanma",
+    "localeFallbackDescription": "Yerelleştirilmiş mağazadan seçim seçeneği henüz mevcut değil.",
+    "loadingTitle": "Mağaza seçimleri yükleniyor",
+    "loadingDescription": "Mevcut öne çıkan seçim hazırlanıyor.",
+    "errorTitle": "Mağaza seçimleri kullanılamıyor",
+    "errorDescription": "Yine de tüm ürünlere göz atabilirsiniz.",
+    "emptyConfiguredTitle": "Mağaza seçimleri hazırlanıyor",
+    "emptyConfiguredDescription": "Öne çıkan seçim güncellenirken tüm ürünlere göz atın.",
+    "emptyUnconfiguredTitle": "Mağaza seçimleri henüz belirlenmedi",
+    "emptyUnconfiguredDescription": "Şimdilik tüm ürünlere göz atabilirsiniz."
+  },
+  "purchasePath": {
+    "eyebrow": "Satın alma rehberi",
+    "title": "Hangi tekerlek setinin bisikletinize uygun olduğundan emin değil misiniz?",
+    "cards": {
+      "fitGuide": {
+        "title": "Uyumluluğu kontrol etmek için yardıma mı ihtiyacınız var?",
+        "description": "Sipariş vermeden önce bisikletinize uygun bir seçenek bulmak için satın alma rehberine göz atın.",
+        "action": "Rehberi aç"
+      },
+      "contactSupport": {
+        "title": "Destek ekibiyle iletişime geçin",
+        "description": "Bize e-posta göndermek veya tekerlek seti yapılandırmanız hakkında destek ekibiyle sohbet etmek için QuickBuy destek seçeneklerini açın.",
+        "action": "Destek ekibine e-posta gönderin veya sohbet edin"
+      },
+      "quickBuy": {
+        "title": "QuickBuy kullanım yolunuzu seçin",
+        "description": "Gerekli teknik özellikleri biliyor musunuz, yoksa bunları bulmak için yardıma mı ihtiyacınız var? Size uygun seçeneği belirleyin.",
+        "actions": {
+          "directSelect": "Gerekli özellikleri biliyorum",
+          "findBikeSpecs": "Bisikletimin özelliklerini bul"
+        }
+      }
+    }
   }
 }

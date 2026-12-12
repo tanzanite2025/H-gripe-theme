@@ -1,0 +1,99 @@
+{
+  "title": "Carian pantas badan freehub",
+  "description": "Pilih jenama drivetrain dan set kumpulan anda untuk melihat jenis badan freehub yang biasanya diperlukan. Sentiasa semak silang dengan carta keserasian rasmi daripada pengeluar kereta api dan hab.",
+  "drivetrainBrand": "Jenama Drivetrain",
+  "selectBrand": "Pilih jenama",
+  "groupset": "Kumpulan kumpulan",
+  "selectGroupset": "Pilih kumpulan kumpulan",
+  "chooseBrandFirst": "Pilih jenama dahulu",
+  "loading": "Memuatkan peraturan keserasian...",
+  "loadError": "Peraturan keserasian tidak tersedia buat sementara waktu. Sila cuba lagi kemudian.",
+  "empty": "Pilih jenama dan set kumpulan untuk melihat jenis badan freehub yang dicadangkan.",
+  "recommended": "Badan freehub yang disyorkan:",
+  "recommendedShort": "disyorkan",
+  "resultHeading": "Hasil pemasangan Freehub",
+  "directInstall": "Pasang terus; tiada spacer atau penyesuai diperlukan.",
+  "spacerRequired": "Pasang pengatur jarak {thickness} mm seperti yang diarahkan.",
+  "facts": {
+    "heading": "Fakta keserasian",
+    "pagination": "Navigasi fakta keserasian",
+    "showFact": "Tunjukkan fakta keserasian {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD dan XDR adalah panjang freehub yang berbeza",
+      "callout": "Gunakan spacer 1.85 mm apabila kaset XD dipasang pada badan XDR.",
+      "body": "Kaset XD dipasang terus pada badan XD. XDR adalah 1.85 mm lebih panjang, jadi pengatur jarak berada di dasar dalam di belakang kaset."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "Kaset jalan 12-kelajuan boleh memuatkan HG-11",
+      "callout": "Kaset jalan Shimano 11T-start tidak memerlukan spacer pada badan HG-11 yang serasi.",
+      "body": "Kaset jalan 12-kelajuan Shimano menggunakan cog terkecil 11T dan direka bentuk agar sesuai dengan antara muka HG jalan 11-kelajuan standard."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (MTB 12-kelajuan)",
+      "freehub": "MS (Micro Spline 12-kelajuan)",
+      "notes": "Lazim untuk kumpulan kumpulan MTB 12-kelajuan Shimano seperti Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (MTB 12-kelajuan)",
+      "freehub": "MS (Micro Spline 12-kelajuan)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (MTB 12-kelajuan)",
+      "freehub": "MS (Micro Spline 12-kelajuan)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (MTB 12-kelajuan)",
+      "freehub": "MS (Micro Spline 12-kelajuan)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (jalan 11 kelajuan)",
+      "freehub": "Jalan laju HG 9-11"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (jalan 11 kelajuan)",
+      "freehub": "Jalan laju HG 9-11"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (jalan 11 kelajuan)",
+      "freehub": "Jalan laju HG 9-11"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (jalan 12-kelajuan)",
+      "freehub": "Jalan HG L2 12-kelajuan sahaja",
+      "notes": "Badan khusus jalan 12-kelajuan Shimano; tidak serasi dengan freehub 11 kelajuan sahaja yang lebih lama."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (MTB 12-kelajuan)",
+      "freehub": "XD",
+      "notes": "Gunakan XD untuk Eagle 12-kelajuan; Kaset NX Eagle menggunakan freehub HG MTB."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (MTB 12-kelajuan)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (MTB 12-kelajuan)",
+      "freehub": "HG 8-11 kelajuan MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (jalan 12-kelajuan)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (jalan 12-kelajuan)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13-kelajuan",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record jalan 11 kelajuan",
+      "freehub": "CP (Campagnolo klasik)"
+    }
+  }
+}

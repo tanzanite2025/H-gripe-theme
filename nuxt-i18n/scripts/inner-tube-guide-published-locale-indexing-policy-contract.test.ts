@@ -21,8 +21,8 @@ for (const messageNamespace of ['guidesTireInnerTube', 'guidesTireguides']) {
   const translatedLocaleCodes = readdirSync(new URL(`../app/i18n/page-messages/${messageNamespace}/`, import.meta.url))
     .filter(filename => filename.endsWith('.json'))
     .map(filename => filename.slice(0, -5))
-  assert.deepEqual(translatedLocaleCodes.sort(), [...innerTubeGuidePublishedLocaleCodes].sort(),
-    'Update indexing policy and route manifest together when publishing a complete translation')
+  assert.deepEqual(translatedLocaleCodes.sort(), storefrontLocales.map(locale => locale.code).sort(),
+    'The page and shared guide namespaces must contain the complete storefront translation set')
 }
 
 assert.deepEqual(innerTubeGuidePublishedLocaleSeoRoutes, [
@@ -32,14 +32,14 @@ assert.deepEqual(innerTubeGuidePublishedLocaleSeoRoutes, [
 
 for (const locale of storefrontLocales) {
   const localizedGuidePath = `${locale.code === 'en' ? '' : `/${locale.code}`}${innerTubeGuideCanonicalRoutePath}`
-  const hasPublishedTranslation = locale.code === 'en' || locale.code === 'zh_cn'
-  assert.equal(isInnerTubeGuidePublishedLocale(locale.code), hasPublishedTranslation)
-  assert.equal(getInnerTubeGuideActualContentLanguageTag(locale.code), locale.code === 'zh_cn' ? 'zh-CN' : 'en-US')
+  const isIndexableLocale = locale.code === 'en' || locale.code === 'zh_cn'
+  assert.equal(isInnerTubeGuidePublishedLocale(locale.code), isIndexableLocale)
+  assert.equal(getInnerTubeGuideActualContentLanguageTag(locale.code), locale.iso)
   for (const routePathOrUrl of [localizedGuidePath, `${localizedGuidePath}/`, `${localizedGuidePath}?rim_depth=60#calculator`, `https://store.example${localizedGuidePath}`]) {
     assert.equal(readInnerTubeGuideRouteLocaleCode(routePathOrUrl), locale.code)
-    assert.equal(isInnerTubeGuideSitemapRouteAllowed(routePathOrUrl), hasPublishedTranslation)
+    assert.equal(isInnerTubeGuideSitemapRouteAllowed(routePathOrUrl), isIndexableLocale)
   }
-  assert.equal(innerTubeGuideUnpublishedLocaleSitemapExcludes.includes(localizedGuidePath), !hasPublishedTranslation)
+  assert.equal(innerTubeGuideUnpublishedLocaleSitemapExcludes.includes(localizedGuidePath), !isIndexableLocale)
 }
 
 assert.equal(innerTubeGuideUnpublishedLocaleSitemapExcludes.length, storefrontLocales.length - 2)

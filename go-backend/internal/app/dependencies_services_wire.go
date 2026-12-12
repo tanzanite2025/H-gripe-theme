@@ -5,6 +5,7 @@ import (
 	"time"
 
 	"commerce-platform/internal/domain/outbox"
+	"commerce-platform/internal/domain/partnership"
 	"commerce-platform/internal/service"
 )
 
@@ -68,6 +69,7 @@ func (b *dependencyServicesBuilder) wire() error {
 	services.Product.ConfigureProductBrandRepository(repos.ProductBrand)
 	services.Product.ConfigureCustomsClassificationRepository(repos.CustomsClassification)
 	services.Product.ConfigureProductCategoryRepository(repos.ProductCategory)
+	services.ProductRidingUse.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
 	services.ProductCategory.ConfigureProductCacheInvalidator(services.Product)
 	services.ProductCategory.SetStorefrontHTMLCacheInvalidator(support.StorefrontHTMLCacheInvalidator)
 	services.Product.ConfigureMerchantEventPublisher(b.merchantOutboxPublisher)
@@ -225,6 +227,12 @@ func (b *dependencyServicesBuilder) wire() error {
 	services.Outbox.RegisterHandler(outbox.EventTypeOrderDisputeContactEmail, orderDisputeContactEmailHandler.Handle)
 	emailChallengeDeliveryHandler := service.NewEmailChallengeDeliveryOutboxHandler(support.EmailSvc, support.AntiBotService, cfg.JWT.Secret)
 	services.Outbox.RegisterHandler(outbox.EventTypeEmailChallengeDelivery, emailChallengeDeliveryHandler.Handle)
+	globalPartnershipInquiryEmailHandler := service.NewGlobalPartnershipInquiryEmailOutboxHandler(
+		repos.GlobalPartnershipInquiry,
+		support.EmailSvc,
+		service.GlobalPartnershipInquiryEmailRecipientsFromEnvironment(),
+	)
+	services.Outbox.RegisterHandler(partnership.EventTypeGlobalPartnershipInquiryEmailDeliveryRequested, globalPartnershipInquiryEmailHandler.Handle)
 	trackingRegistrationHandler := service.NewTrackingShipmentRegistrationOutboxHandler(support.ShippingService)
 	services.Outbox.RegisterHandler(outbox.EventTypeTrackingShipmentRegistration, trackingRegistrationHandler.Handle)
 	verifiedConversionWebhookHandler := service.NewVerifiedConversionOutboxWebhookHandlerFromEnvWithResilience(

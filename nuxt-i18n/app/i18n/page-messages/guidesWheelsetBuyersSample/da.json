@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Serviceområde: Kun fastlandskina (undtagen Hong Kong, Macao og Taiwan)",
+    "body": "Professionel hjulbygning er i øjeblikket kun tilgængelig for adresser inden for det kinesiske fastland. Komponenter skal sendes fra en adresse på det kinesiske fastland til den bekræftede værkstedsadresse, og færdige hjul kan kun returneres til en adresse på det kinesiske fastland. Oversøiske forsendelser, Hongkong, Macao, Taiwan og andre grænseoverskridende forsendelser understøttes ikke. Bekræft adressen, accepterede dele og forsendelsesomkostninger i chat, før du sender noget."
+  },
+  "professional": {
+    "title": "Professionel hjulbygningsservice",
+    "body": "Vi leverer professionel hjulbygning til kunder, der har brug for kompatible nav, fælge og eger bygget på værkstedet. Vores teknikere tjekker de indgående dele og fuldfører derefter konstruktionen, justeringen og den grundlæggende inspektion.",
+    "feeTitle": "Monteringsgebyr",
+    "feeBody": "USD 30 pr. sæt for standard hjulbygning; returfragt, reservedele, specialarbejde og ikke-standard efterarbejde er ikke inkluderet. Det bekræftede tilbud er endeligt.",
+    "bestForTitle": "Bedst til",
+    "bestForBody": "-kunder, der kan levere komplette specifikationer og en pakkeliste, mens de sender kompatible nav, fælge, eger og relaterede dele til en professionel konstruktion.",
+    "button": "Få tilbud på hjulbygning via chat"
+  },
+  "process": {
+    "title": "Serviceproces",
+    "shipping": {
+      "title": "Forsendelse",
+      "body": "Bekræft serviceområdet, adresser, kompatibilitet og forsendelsesomkostninger, og send derefter delene til den bekræftede adresse med en pakning."
+    },
+    "confirmation": {
+      "title": "Bekræftelse",
+      "body": "Vi kontrollerer model, mængde, stand og skade. Hvis noget mangler eller er inkompatibelt, kontakter vi dig, før du starter opbygningen."
+    },
+    "assembly": {
+      "title": "Montering og test",
+      "body": "Vi bygger og tilpasser hjulene til den bekræftede egerlængde og snøremønster, og udfører derefter egerspænding og grundlæggende sikkerhedstjek. Særlige ønsker skal bekræftes på forhånd."
+    },
+    "delivery": {
+      "title": "Levering",
+      "body": "Færdige hjul returneres kun til den bekræftede fastlands-kinesiske adresse eller klargjort til en aftalt afhentning. Returforsendelse og forsikring følger det bekræftede tilbud."
+    }
+  },
+  "scope": {
+    "title": "Omfang og noter",
+    "acceptedTitle": "Accepterede varer",
+    "acceptedBody": "Kompatible fælge, nav, eger, nipler og relaterede små dele. Bekræft hulantal, akselstandard, bremsemontering, freehub-standard og fælgsystem, før du arrangerer forsendelse.",
+    "spareSpokesTitle": "Reserve eger",
+    "spareSpokesBody": "Hvis den matchende eger er svær at finde under rejsen eller væddeløb, skal du tilføje ekstra eger til tilbuddet. Bekræft mængde ved for-/baghjul, drev/ikke-drevet side og længde; den nøjagtige model, lager og pris følger det aktuelle tilbud.",
+    "importantTitle": "Vigtig",
+    "items": [
+      "Komponenter skal være nye eller i god stand. Dele med revner, deformation, stødskader eller alvorligt slid kan afvises.",
+      "Inden forsendelse skal du angive model, hulantal, dimensioner, frinav/bremsegrænseflade og en detaljeret pakkeliste.",
+      "Typisk behandling er 3-7 hverdage efter hver del ankommer, og kompatibilitet er bekræftet; manglende dele, efterbearbejdning eller særlige ønsker kan forlænge den.",
+      "Kunden dækker returfragt, pakning, forsikring og eventuelle gældende gebyrer; denne service er begrænset til det kinesiske fastland."
+    ]
+  },
+  "ownBuild": {
+    "title": "Bygger du dine egne hjul?",
+    "body": "Hvis du foretrækker at samle selv ved hjælp af disse dele, støtter vi dig. Få adgang til vores tekniske vejledninger og tilpasningsmuligheder nedenfor.",
+    "holeButton": "Åbne fælghulsmønsterindstillinger"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Mullet-hjulsæt (blandede hjulstørrelser)",
+      "body": "En praktisk opsætning til moderne MTB-bygninger: 29 tommer foran + 27.5 tommer bag eller 27.5 tommer foran + 26 tommer bag. Brug dette, når væltning, greb og bagendes smidighed betyder mere end en matchet hjuldiameter.",
+      "frontTitle": "Forhjul",
+      "frontBody": "Prioriterer vælteevne, styregreb og højhastighedsstabilitet.",
+      "rearTitle": "Baghjul",
+      "rearBody": "Forbedrer acceleration, cykelhåndtering og frigang til bagstellet.",
+      "button": "QUICKBUY til hjulsæt med blandede størrelser"
+    },
+    "singleWheel": {
+      "title": "Enkelthjulstilpasning",
+      "body": "Brug denne vej, når du kun har brug for en for- eller bagudskiftning, ønsker at genbruge et kompatibelt nav eller har brug for et hjul, der matcher en eksisterende konstruktion.",
+      "beforeTitle": "Før du bestiller",
+      "beforeBody": "Bekræft akselstandard, bremsebeslag, egerantal, frinavslegeme, fælgdybde og dækafstand, så udskiftningshjulet fungerer med den aktuelle cykel.",
+      "button": "Chat om ét hjul"
+    },
+    "mixedRim": {
+      "title": "Blandede fælgprofiler",
+      "body": "Eksempler på kørescenarier, hvor blandede fælgprofiler, med forskellige for- og bagspecifikationer, giver en taktisk fordel. Denne tilgang balancerer aerodynamik, håndtering og holdbarhed.",
+      "builderButton": "Åben Quick Custom Wheelset Builder",
+      "expertButton": "Rådfør dig med en Hjulsætekspert",
+      "differentModels": {
+        "title": "Forskellige modeller",
+        "body": "Brug af helt forskellige fælgmodeller, såsom en letvægts forreste til at balancere efter specifik ydeevne, er udbredt i specifik ydeevne foran og tunge behov."
+      },
+      "differentHeights": {
+        "title": "Forskellige højder",
+        "body": "For eksempel en 50 mm front til håndtering plus en 60 mm bagside for aerodynamik og stivhed. Dette er en almindelig blandet opsætning for sidevindsstabilitet og hastighed."
+      },
+      "cheatsheet": "Konfiguration Cheatsheet",
+      "climbing": {
+        "title": "Klatring",
+        "sizes": "Foran: 30-40mm. Bag: 40-50 mm.",
+        "body": "Foran til håndtering og vægt, bagtil for stivhed."
+      },
+      "aero": {
+        "title": "Aerodynamik",
+        "sizes": "Forside: 50-60mm. Bag: 60-80 mm.",
+        "body": "Front afbalancerer sidevind, bagtil maksimerer hastigheden."
+      },
+      "training": {
+        "title": "Træning / Holdbarhed",
+        "sizes": "Forside: mellemlegering/kulstof. Bag: høj/bred profil.",
+        "body": "Bagpå bærer belastningen, fronten bevarer komforten."
+      },
+      "versatile": {
+        "title": "Blandet / Alsidig",
+        "sizes": "Forside: 40-50mm. Bag: 55-65 mm.",
+        "body": "Et afbalanceret valg til væddeløb og træning."
+      }
+    }
+  }
+}

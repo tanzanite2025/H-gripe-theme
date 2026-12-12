@@ -1,0 +1,43 @@
+{
+  "title": "Pyöräsarjan ostajan opas",
+  "seo": {
+    "description": "Valitse polkupyörän pyöräsarjat maantie-, sora- tai MTB-ajoon. Tarkista renkaiden ja vapaanapojen yhteensopivuus, pyörän turvallisuus, mukautetut rakennuspalvelut ja viimeistelyvaihtoehdot.",
+    "sections": {
+      "overview": {
+        "description": "Vertaa maantie-, sora- ja MTB-pyöräsarjoja ajotarpeiden mukaan. Tarkista vanteen ja renkaan sovitus, akselin ja vapaanapan yhteensopivuus sekä mukautetut rakennusvaihtoehdot ennen ostamista."
+      },
+      "safety-instructions": {
+        "description": "Tarkista polkupyörän pyöräkertojen turvatarkistukset asennuksen, rengaspaineen, pinnojen kireyden ja huollon osalta, mukaan lukien milloin sinun on hakeuduttava ammattitarkastukseen."
+      },
+      "sample-assembly": {
+        "description": "Tutustu polkupyörän renkaiden rakentamiseen ja räätälöityihin rakenteisiin: huoltokattavuus, kelttiasennukset, vaihtopyörät, sekavanteet, toimitetut osat ja kokoonpanomaksut."
+      },
+      "appearance-logo": {
+        "description": "Vertaa hiilikuituisia pyöräkertojen viimeistelyjä, tarroja ja laserkaiverrettuja logoja. Tutustu räätälöintivaihtoehtoihin ja ulkoasuesimerkkeihin ennen kuin valitset pyöräkerran."
+      }
+    }
+  },
+  "feedbackTitle": "Jaa palautetta tai jätä viesti Wheset Buyers Guide -oppaasta",
+  "tabs": {
+    "overview": {
+      "description": "Aloita tästä nähdäksesi pyöräkerran ostopolun ja avainten tarkistukset."
+    },
+    "safetyInstructions": {
+      "description": "Perusturvallisuustarkastukset ennen ajoa ja huoltoa."
+    },
+    "sampleAssembly": {
+      "description": "Pyöränrakennuspalvelu, kelttiasennukset, yhden pyörän vaihdot, sekavanteet ja maksut."
+    },
+    "appearanceLogo": {
+      "description": "Tarra, viimeistely ja logon mukauttaminen."
+    },
+    "chooseFreehub": {
+      "label": "Valitse freehub",
+      "description": "Freehub-valinnat ja voimansiirron yhteensopivuus."
+    },
+    "spokeLacingTopology": {
+      "label": "Pinanauhan topologian viite",
+      "description": "Tarkista reuna-reikäkartoitus, G3 ja yhtenäiset 2:1 topologiat ja laipan geometrian viittaukset."
+    }
+  }
+}

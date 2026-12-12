@@ -1,0 +1,26 @@
+{
+  "title": "Info Keanggotaan Saya",
+  "intro": "Lihat profil Anda, tingkat keanggotaan, saldo poin, kupon, dan alat garansi.",
+  "seoTitle": "Info Keanggotaan Saya - Poin dan Keuntungan",
+  "seoDescription": "Lihat profil anggota Anda, tingkat loyalitas, saldo poin, kupon, dan alat garansi.",
+  "feedbackTitle": "Bagikan tanggapan Anda tentang info keanggotaan Anda",
+  "feedbackSubtitle": "Beri tahu kami apakah detail akun, manfaat, kupon, atau alat garansi sudah jelas.",
+  "benefits": {
+    "title": "Manfaat Saya",
+    "level": "Tingkat",
+    "levelDesc": "Tingkat keanggotaan Anda mencerminkan akumulasi aktivitas dan membuka aturan manfaat yang terkait dengan tingkat tersebut.",
+    "discountRate": "Tingkat Diskon",
+    "discountRateDesc": "Diskon harga tingkat anggota yang dikonfigurasi di backend.",
+    "coupons": "Kupon"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Biasa",
+      "bronze": "Perunggu",
+      "silver": "Perak",
+      "gold": "Emas",
+      "platinum": "Platinum",
+      "diamond": "Berlian"
+    }
+  }
+}

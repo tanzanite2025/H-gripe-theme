@@ -1,0 +1,30 @@
+{
+  "title": "Laporan Ujian",
+  "sections": "Bahagian laporan ujian",
+  "tabs": {
+    "rim": {
+      "label": "Ujian Rim",
+      "description": "Dokumen ujian rim dan rujukan pematuhan."
+    },
+    "wheelset": {
+      "label": "Ujian Set Roda",
+      "description": "Laporan ujian dan data pengesahan Wheelset."
+    },
+    "tension": {
+      "label": "Ketegangan",
+      "description": "Menyatakan sasaran ketegangan, julat dan semakan binaan."
+    },
+    "assembly": {
+      "label": "Pemeriksaan Bangunan & Kualiti Roda",
+      "authorByline": "Oleh {author}",
+      "description": "Ikuti setiap langkah membina roda daripada mengikat tali dan menegangkan hingga menegang, melegakan tekanan dan pemeriksaan akhir. Lihat cara ketegangan bercakap, kehabisan dan hidangan diperiksa.",
+      "searchTitle": "Pembinaan Roda, Pemeriksaan Ketegangan & Kualiti Jejari",
+      "searchImageAlt": "Menyemak ketegangan bercakap semasa pembinaan roda dan menguji",
+      "breadcrumbHome": "Laman Utama",
+      "structuredDataAssemblyName": "Arahan Pemasangan Set Roda",
+      "structuredDataAssemblyDescription": "Meliputi penyediaan komponen, pemasangan tali jejari dan puting, penegangan progresif, truing, pelepasan tekanan, dan pemeriksaan akhir kehabisan dan pinggan roda.",
+      "structuredDataTensionName": "Ketegangan Jejari Roda Standard",
+      "structuredDataTensionDescription": "Menjelaskan julat rujukan ketegangan sisi pemacu mengikut berat dan penggunaan penunggang, perbezaan tipikal antara sisi dan cara bengkel menyemak had ketegangan dan kestabilan."
+    }
+  }
+}

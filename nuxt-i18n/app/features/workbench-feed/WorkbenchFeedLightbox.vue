@@ -49,4 +49,16 @@ useVisibleOverlayBackRegistration('workbench-feed-lightbox', () => props.open, (
 .workbench-feed-lightbox__nav--prev { left: .75rem; }
 .workbench-feed-lightbox__nav--next { right: .75rem; }
 .workbench-feed-lightbox__caption { margin: .75rem 0 0; color: #fff; font-size: max(14px, .8rem); text-align: center; }
+@media (max-width: 767px) {
+  .workbench-feed-lightbox__nav {
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
+  }
+  .workbench-feed-lightbox__nav--prev {
+    left: 1rem;
+  }
+  .workbench-feed-lightbox__nav--next {
+    right: 1rem;
+  }
+}
 </style>

@@ -7,13 +7,29 @@
       class="admin-product-editor-dialog flex h-[94dvh] max-h-[calc(100dvh-1rem)] flex-col gap-0 overflow-hidden p-0 data-[size=full]:w-[95dvw]"
       @open-auto-focus="handleBicycleTireEditorOpenAutoFocus"
     >
-      <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
+      <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="handleBicycleTireProductEditorFormSubmit">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
           <DialogTitle>{{ mode === 'create' ? '新建自行车外胎' : '编辑自行车外胎' }}</DialogTitle>
-          <DialogDescription>商品技术规格保存在独立的外胎产品级数据中；制造商未提供的字段可以留空。</DialogDescription>
         </DialogHeader>
 
-        <ProductEditorSectionNavigation :sections="bicycleTireEditorSections" :scroll-container="scrollContainer" />
+        <div class="grid shrink-0 grid-cols-1 gap-3 border-b px-5 py-3 md:grid-cols-3">
+          <AdminFormField label="商品分类" inline required :error="errors.product_category_id">
+            <Input :model-value="bicycleTireSystemCategoryDisplayPath" class="truncate" disabled />
+          </AdminFormField>
+          <AdminFormField label="语言" inline required :error="errors.locale">
+            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
+          </AdminFormField>
+          <AdminFormField label="主基准币种" inline required :error="errors.currency">
+            <Input v-model="form.currency" class="font-mono uppercase" disabled />
+          </AdminFormField>
+        </div>
+
+        <ProductEditorStepNavigation
+          :steps="bicycleTireEditorSteps"
+          :active-step-id="activeStepId"
+          :disabled="submitting"
+          @select-step="selectProductEditorStep"
+        />
 
         <div
           ref="scrollContainer"
@@ -25,12 +41,12 @@
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
 
-          <AdminFormSection id="bicycle-tire-basic-information" tabindex="-1" title="商品资料" description="填写商品名称、品牌和销售文案；分类固定为自行车外胎。">
-            <div class="grid gap-4 md:grid-cols-3">
+          <AdminFormSection v-if="activeStepId === 'product-details'" id="bicycle-tire-basic-information" tabindex="-1" title="商品资料">
+            <div class="grid gap-4 lg:grid-cols-4">
               <AdminFormField label="商品名称" required :error="errors.name">
                 <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
               </AdminFormField>
-              <AdminFormField label="商品品牌" description="选择商品的实际品牌。">
+              <AdminFormField label="商品品牌">
                 <Select :model-value="brandSelectValue" @update:model-value="emit('product-brand-select', $event)">
                   <SelectTrigger class="w-full"><SelectValue placeholder="未设置品牌" /></SelectTrigger>
                   <SelectContent>
@@ -46,39 +62,23 @@
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="商品分类" required :error="errors.product_category_id" description="外胎商品固定归入此分类。">
-                <Input :model-value="bicycleTireSystemCategoryDisplayPath" disabled />
+              <AdminFormField label="型号" :error="bicycleTireModelValidationError">
+                <Input v-model="productModel" maxlength="180" :disabled="Boolean(form.parent_id)" @input="emit('clear-error', 'bicycle_tire_specification')" />
               </AdminFormField>
               <AdminFormField label="Slug" required :error="errors.slug">
                 <Input v-model="form.slug" placeholder="例如 schwalbe-marathon-40-622" @input="emit('clear-error', 'slug')" />
               </AdminFormField>
-              <AdminFormField
-                label="语言"
-                required
-                :error="errors.locale"
-                :description="mode === 'edit' ? '编辑商品时语言已锁定；如需其他语言，请新建对应语种商品。' : ''"
-              >
-                <StorefrontLocaleSelect
-                  v-model="form.locale"
-                  :language-options="languageOptions"
-                  :disabled="mode === 'edit'"
-                  :locked="mode === 'edit'"
-                  locked-title="商品语言已锁定"
-                />
-              </AdminFormField>
-              <AdminFormField label="主基准币种" required :error="errors.currency" description="商品和销售 SKU 使用这个基准币种。">
-                <Input v-model="form.currency" class="font-mono uppercase" disabled />
-              </AdminFormField>
-              <AdminFormField label="简短描述" class="md:col-span-3">
+              <AdminFormField label="简短描述" class="lg:col-span-4">
                 <Textarea v-model="form.short_description" class="min-h-20" placeholder="用于列表和摘要展示" />
               </AdminFormField>
-              <AdminFormField label="详细描述" class="md:col-span-3" :error="errors.description">
+              <AdminFormField label="详细描述" class="lg:col-span-4" :error="errors.description">
                 <ProductDescriptionEditor v-model="form.description" @update:model-value="emit('clear-error', 'description')" />
               </AdminFormField>
             </div>
           </AdminFormSection>
 
           <ProductCustomsSection
+            v-if="activeStepId === 'customs-information'"
             id="bicycle-tire-customs-information"
             tabindex="-1"
             :form="form"
@@ -94,6 +94,7 @@
           />
 
           <BicycleTireDedicatedProductSpecificationFields
+            v-if="activeStepId === 'product-specification'"
             tabindex="-1"
             :specification="form.bicycle_tire_specification"
             :locked="Boolean(form.parent_id)"
@@ -106,37 +107,34 @@
             @retry-catalog="emit('retry-schwalbe-tire-catalog')"
           />
 
-          <AdminFormSection id="bicycle-tire-sales-skus" tabindex="-1" title="销售 SKU 与库存" description="外胎技术规格属于商品；SKU 只维护实际销售编码、价格、履约重量、物流模板和库存。">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="bicycle-tire-sales-skus" tabindex="-1" title="销售 SKU 与库存" description="外胎技术规格属于商品；SKU 只维护实际销售编码、价格、履约重量、物流模板和库存。">
             <div class="min-w-0 rounded-lg border">
               <ProductVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
                 :shipping-templates="shippingTemplates"
+                :supplier-cost-visible="supplierCostVisible"
+                :supplier-cost-can-edit="supplierCostCanEdit"
+                :supplier-cost-loading="supplierCostLoading"
+                :supplier-cost-saving="supplierCostSaving"
+                :supplier-cost-pending="supplierCostPending"
+                :supplier-cost-error="supplierCostError"
+                :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+                :supplier-cost-drafts="supplierCostDrafts"
+                :currency="form.currency"
                 class="min-w-0 p-3"
                 @add="emit('add-variant')"
                 @remove="emit('remove-variant', $event)"
                 @set-default="emit('set-default-variant', $event)"
                 @set-active="(...args) => emit('set-variant-active', ...args)"
+                @retry-supplier-cost="emit('retry-supplier-cost')"
               />
             </div>
             <p v-if="errors.variants" class="mt-2 text-[14px] font-medium text-destructive">{{ errors.variants }}</p>
           </AdminFormSection>
 
-          <ProductProfitabilitySection
-            v-if="supplierCostVisible"
-            :variants="form.variants"
-            :drafts="supplierCostDrafts"
-            :currency="form.currency"
-            :can-edit="supplierCostCanEdit"
-            :loading="supplierCostLoading"
-            :saving="supplierCostSaving"
-            :pending="supplierCostPending"
-            :error="supplierCostError"
-            :last-saved-at="supplierCostLastSavedAt"
-            @retry="emit('retry-supplier-cost')"
-          />
-
           <ProductMediaSection
+            v-if="activeStepId === 'media'"
             id="bicycle-tire-media-section"
             tabindex="-1"
             :media-items="form.media"
@@ -152,6 +150,7 @@
           />
 
           <ProductPublishingSection
+            v-if="activeStepId === 'publishing'"
             id-prefix="bicycle-tire"
             :form="form"
             :after-sales-templates="afterSalesTemplates"
@@ -164,6 +163,8 @@
 
         <DialogFooter class="mx-0 mb-0 shrink-0 rounded-b-[32px] border-t bg-background/95 px-5 py-4 backdrop-blur">
           <Button type="button" variant="outline" @click="requestBicycleTireProductEditorOpenChange(false)">取消</Button>
+          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">上一步</Button>
+          <Button v-if="activeStepIndex < bicycleTireEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">下一步</Button>
           <Button type="submit" :disabled="submitting || supplierCostPending || uploadingMedia">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
             {{ supplierCostPending ? '请先处理成本资料' : submitting ? '保存中' : mode === 'create' ? '创建外胎商品' : '保存外胎商品' }}
@@ -175,23 +176,23 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, watch } from 'vue'
+import { computed, nextTick, ref, toRef, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import type { SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
-import ProductEditorSectionNavigation from '@/components/admin/product/ProductEditorSectionNavigation.vue'
+import ProductEditorStepNavigation from '@/components/admin/product/ProductEditorStepNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import BicycleTireDedicatedProductSpecificationFields from '@/components/admin/product/BicycleTireDedicatedProductSpecificationFields.vue'
 import ProductCustomsSection from '@/components/admin/product/ProductCustomsSection.vue'
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
-import ProductProfitabilitySection from '@/components/admin/product/ProductProfitabilitySection.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
 import ProductVariantEditor from '@/components/admin/product/ProductVariantEditor.vue'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
+import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
@@ -227,17 +228,24 @@ interface LanguageOption {
   label: string
 }
 
-const bicycleTireEditorSections = [
-  { id: 'bicycle-tire-basic-information', label: '商品资料' },
-  { id: 'bicycle-tire-customs-information', label: '清关与编号' },
-  { id: 'bicycle-tire-specifications', label: '外胎规格' },
-  { id: 'bicycle-tire-sales-skus', label: '销售 SKU' },
-  { id: 'bicycle-tire-media-section', label: '媒体与发布' },
+const bicycleTireEditorSteps = [
+  {
+    id: 'product-details',
+    label: '商品资料',
+    errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'],
+    matchesError: (currentErrors) => Boolean(currentErrors.bicycle_tire_specification && /model_name/.test(currentErrors.bicycle_tire_specification)),
+  },
+  { id: 'customs-information', label: '清关与编号', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
+  { id: 'product-specification', label: '外胎规格', errorKeys: ['bicycle_tire_specification'] },
+  { id: 'sales-variants', label: '销售 SKU', errorKeys: ['variants'] },
+  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
+  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
 ]
 
 const props = withDefaults(defineProps<{
   open?: boolean
   mode?: 'create' | 'edit'
+  saveRevision?: number
   submitting?: boolean
   form: ProductFormRecord
   errors?: Record<string, string>
@@ -312,20 +320,52 @@ const emit = defineEmits<{
   (event: 'retry-supplier-cost'): void
 }>()
 
+const productModel = computed({
+  get: () => props.form.bicycle_tire_specification?.model_name || '',
+  set: (value: string) => {
+    if (props.form.bicycle_tire_specification) props.form.bicycle_tire_specification.model_name = value
+  },
+})
+const bicycleTireModelValidationError = computed(() => {
+  const specificationError = props.errors.bicycle_tire_specification || ''
+  return /model_name/.test(specificationError) ? specificationError : ''
+})
+
 const scrollContainer = ref<HTMLElement | null>(null)
 const initialFormSnapshot = ref('')
+const {
+  activeStepId,
+  activeStepIndex,
+  selectProductEditorStep,
+  moveToPreviousProductEditorStep,
+  moveToNextProductEditorStep,
+} = useProductEditorStepNavigation({
+  steps: bicycleTireEditorSteps,
+  open: toRef(props, 'open'),
+  errors: toRef(props, 'errors'),
+  scrollContainer,
+})
 
 watch(() => props.open, async (open) => {
   if (!open) return
   await nextTick()
   initialFormSnapshot.value = JSON.stringify(props.form)
 })
+watch(() => props.saveRevision, async (saveRevision) => {
+  if (!props.open || !saveRevision) return
+  await nextTick()
+  initialFormSnapshot.value = JSON.stringify(props.form)
+}, { flush: 'post' })
 
 const handleBicycleTireEditorOpenAutoFocus = (event: Event): void => {
   event.preventDefault()
   void nextTick(() => {
     requestAnimationFrame(() => scrollContainer.value?.scrollTo({ top: 0, behavior: 'auto' }))
   })
+}
+
+const handleBicycleTireProductEditorFormSubmit = (): void => {
+  emit('submit')
 }
 
 const requestBicycleTireProductEditorOpenChange = (open: boolean): void => {

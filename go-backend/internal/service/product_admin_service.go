@@ -234,6 +234,9 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 			return nil, fmt.Errorf("%w: product media cannot reference retired template option values", ErrProductSpecificationTemplateInvalid)
 		}
 	}
+	if err := s.validateProductRidingUseCodes(productRidingUseCodesFromCreateInput(input), nil); err != nil {
+		return nil, err
+	}
 	if err := validateDedicatedProductTypeCreation(input); err != nil {
 		return nil, err
 	}
@@ -328,7 +331,7 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 	if err != nil {
 		return nil, err
 	}
-	variants, err := s.buildProductVariantsForDedicatedType(dedicatedProductTypeValue(input.ProductType), input.ProductSpecificationTemplateID, input.Variants, priceCurrency, optionValues, input.HubSpecification)
+	variants, err := s.buildProductVariantsForDedicatedType(dedicatedProductTypeValue(input.ProductType), input.ProductSpecificationTemplateID, input.Variants, priceCurrency, optionValues, input.HubSpecification, input.Status == "inactive")
 	if err != nil {
 		return nil, err
 	}
@@ -470,6 +473,12 @@ func (s *ProductService) CreateAdminProduct(input ProductCreateInput) (*product.
 func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (*product.Product, error) {
 	existingProduct, err := s.findProduct(id)
 	if err != nil {
+		return nil, err
+	}
+	if err := s.validateProductRidingUseCodes(
+		productRidingUseCodesFromUpdateInput(input),
+		productRidingUseCodesFromProduct(existingProduct),
+	); err != nil {
 		return nil, err
 	}
 	if err := s.validateSpokeRepairKitProductUpdateType(existingProduct, input); err != nil {
@@ -767,7 +776,7 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 
 	var variants []product.ProductVariant
 	if input.UpdateVariants {
-		variants, err = s.buildProductVariantsForDedicatedType(existingProduct.ProductType, existingProduct.ProductSpecificationTemplateID, input.Variants, priceCurrency, effectiveOptionValues, existingProduct.HubSpecification)
+		variants, err = s.buildProductVariantsForDedicatedType(existingProduct.ProductType, existingProduct.ProductSpecificationTemplateID, input.Variants, priceCurrency, effectiveOptionValues, existingProduct.HubSpecification, existingProduct.Status == "inactive")
 		if err != nil {
 			return nil, err
 		}
@@ -817,6 +826,15 @@ func (s *ProductService) UpdateAdminProduct(id uint, input ProductUpdateInput) (
 	}
 	if err := normalizeAndValidateRequiredProductIdentifiers(existingProduct); err != nil {
 		return nil, err
+	}
+	if existingProduct.ProductType == product.ProductTypeCarbonRim && previousProduct.Status != "active" && existingProduct.Status == "active" {
+		activationCandidate := *existingProduct
+		if input.UpdateVariants {
+			activationCandidate.Variants = variants
+		}
+		if err := s.validateCarbonRimActivation(&activationCandidate); err != nil {
+			return nil, err
+		}
 	}
 
 	if s.txManager != nil {

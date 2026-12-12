@@ -274,6 +274,19 @@ const currentTags = computed(() =>
   .brand-gallery-lightbox__image-frame {
     padding-inline: 2.75rem;
   }
+
+  .brand-gallery-lightbox__arrow {
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
+  }
+
+  .brand-gallery-lightbox__arrow--left {
+    left: 1rem;
+  }
+
+  .brand-gallery-lightbox__arrow--right {
+    right: 1rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

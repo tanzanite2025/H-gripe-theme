@@ -1,0 +1,309 @@
+{
+  "title": "適切なタイヤの選び方",
+  "tabs": {
+    "ariaLabel": "タイヤおよびリム ガイド セクション",
+    "calculation": "計算",
+    "simulation": "シミュレーション",
+    "reference": "DT スイス参照",
+    "schwalbeReference": "シュワルベ参照"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe タイヤと内側リム幅の参考値",
+    "source": "Schwalbe 発行 · ETRTO 2024 · 2024 年 5 月",
+    "description": "この表には、比較のためにタイヤ幅と内側リム幅の可能な組み合わせがリストされています。リストされているサイズは、同じように適切な選択肢ではなく、可能な幅の組み合わせです。最適なサイズについては、計算タブを参照してください。",
+    "hooklessTitle": "フックレス/ストレートサイド リムのタイヤ要件",
+    "hooklessRestriction": "フックレスまたはストレート サイド リムは、チューブレスで使用されるかチューブ付きで使用されるかに関係なく、TLE / TLR タイヤ (チューブレス イージー / チューブレス レディ) とのみ組み合わせることができます。これはMTB、グラベル/クロス、シティ/ツーリング、ロードバイクに当てはまります。",
+    "tableCaption": "Schwalbe / ETRTO 2024 で可能な幅の組み合わせ",
+    "tireWidthHeader": "タイヤ幅 (mm)",
+    "rimWidthHeader": "可能なリム内幅 (mm)",
+    "manufacturerNote": "原文注: リム メーカーの最大空気圧とタイヤのタイプ (チューブレス / チューブ タイプ) の仕様を常に考慮してください。",
+    "originalPageTitle": "オリジナル PDF チャート",
+    "originalPageAlt": "Schwalbe の ETRTO 2024 で可能なタイヤと内側リム幅の組み合わせ: タイヤ幅 13 行、リム幅 19 列、フックレス タイヤ要件および 2024 年 5 月の発行日",
+    "originalPageCaption": "オリジナルの Schwalbe チャート · ETRTO 標準 2024 · 05/2024",
+    "datasetName": "Schwalbe が ETRTO 2024 で可能なタイヤと内側リム幅の組み合わせを公開",
+    "datasetDescription": "Schwalbe の 2024 年 5 月 PDF から転記された 13 の可能な組み合わせ行。タイヤ幅 20 ～ 132 mm とリム内側幅 15 ～ 100 mm をカバーします。このリファレンスには、元のフックレス TLE / TLR 要件とメーカーの注記が残っています。"
+  },
+  "engineering": {
+    "eyebrow": "ペアリングのプレビュー",
+    "title": "タイヤとリムのフィット シミュレーション",
+    "description": "リム システム、内幅、タイヤ幅を選択すると、その組み合わせの比率と適合状態が表示されます。適合ルールは自動的に照合され、図では選択した寸法が維持されます。",
+    "sourceBadge": "断面とはめあいステータス",
+    "board": {
+      "statusSource": "幅ペアリング: ISO 5775-1:2023 · 図は選択した組み合わせを示しています",
+      "status": {
+        "badges": {
+          "critical": "[警告] モデル ブロック · 参照範囲外",
+          "recommended": "[OK] 最適なスイート スポット",
+          "reference": "[アラート] アラート · 許容範囲"
+        },
+        "criticalBelow": "モデル ブロック: {tireWidth} mm タイヤは、モデルの {tireWidth} mm リムの開始ライン {tireWidth} mm を下回っているため、この結果は取り付け承認として使用しないでください。フックレス システムでは、リムとタイヤのメーカーによる正確な TLE / フックレス互換性チェックも必要です。",
+        "criticalAbove": "モデル ブロック: {tireWidth} mm タイヤは、{tireWidth} mm リムに対するモデルの制限 {tireWidth} mm を超えているため、この結果は取り付け承認として使用しないでください。メーカーが提供する正確なリム、タイヤ、フレームの制限を確認してください。",
+        "recommended": "ZZQXPHHIFTDKKQXZ mm リムと ZZQXPHHIFTDKKQXZC タイヤは、モデルの推奨ウィンドウ (ZZQXPHHIFTDKKQXZ ～ {rimWidth} mm) 内に収まっており、ビードに均一な荷重とより安定したセクション遷移を与えます。",
+        "reference": "The {rimWidth} mm rim and {tireWidth}C tire sit inside the engineering reference range ({allowedMin}–{allowedMax} mm), outside the preferred sweet spot. Respect the {maxBar} bar pressure limit and check the exact model documentation.",
+        "empty": "安全状態を確認するには、有効な整数のタイヤ幅を入力します。"
+      },
+      "metrics": {
+        "pressureLabel": "圧力基準",
+        "pressureNote": "モデル参照のみ – リムやタイヤメーカーの制限ではありません",
+        "tubeLabel": "推奨インナーチューブ",
+        "certificationLabel": "Tire compatibility requirement",
+        "certification": {
+          "hookless": "TLE / フックレス互換性の確認",
+          "hooked": "TC / クリンチャーの互換性を確認する"
+        },
+        "certificationNote": {
+          "hookless": "リムとタイヤのメーカーの正確なマニュアルに従ってください。",
+          "hooked": "リムとタイヤのメーカーのマニュアルに従ってください。"
+        },
+        "tubes": {
+          "roadModel": "アエロサン SV20E (またはエクストラ ライト SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (or Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "アエロサン SV17E / SV19E (またはエア プラス SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "正確なタイヤ サイズにマッチしたスノー/ファット バイク チューブ"
+        }
+      },
+      "aero": {
+        "title": "エアロのブレークスルー: 105% フラッシュ ルールとタイヤ幅の計算",
+        "source": "JOSH POERTNER / SILCA 風洞原理",
+        "intro": "ISO 5775 および ETRTO は、通常の寸法適合の基礎を提供します。エアロ ターゲットは、最適な幅を選択するのに役立ちます。 105% の関係は 30C までにのみ適用され、入力されたミリメートル値がタイヤ幅として直接使用されます。",
+        "cards": {
+          "bulbTire": {
+            "title": "① バルブ・タイヤエアロの故障",
+            "formula": "リムの最大外幅よりも広いタイヤ",
+            "body": "ショルダーは外側に回転し、流れが早期に分離し、リムは空力効果の多くを失います。横風応答も不安定になる可能性があります。"
+          },
+          "ruleOf105": {
+            "title": "② 105% エアロフラッシュルール",
+            "formula": "タイヤ幅 ≒ 最大リム外幅 × 1.05",
+            "body": "タイヤの幅がリムの最大外幅よりも約 5% 大きい場合、サイドウォールの移行部は面一に近くなり、流れはより完全なティアドロップ セクションに付着したままになります。"
+          },
+          "modernSweetSpot": {
+            "title": "③ 現代のフックレスロードのスイートスポット",
+            "formula": "内幅 23 ～ 25 mm、タイヤ 28 ～ 32 mm",
+            "body": "最新の幅広リムは、ビードサポート、転がり抵抗、エアロトランジションが連携して機能するエンジニアリングウィンドウを狭めます。広範なチャートはモデル固有の制限を置き換えることはできません。"
+          }
+        },
+        "formulaLabel": "タイヤ幅とリム外幅の関係:",
+        "currentPairing": "現在のリム: {rimWidth} mm 内幅 + 片側約 {rimWidth} mm = 約 {rimWidth} mm 外幅。 105% エアロターゲットタイヤ幅 = {rimWidth} × 1.05 ≈ {rimWidth} mm。"
+      },
+      "traps": {
+        "title": "よくある故障モードとワークショップのレッスン",
+        "source": "ワークショップとアフターセールスの失敗履歴",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "トラップ 01 · 高リスク状態",
+            "title": "フックレスリムにチューブ付きの普通のクリンチャーを装着 → 突然外れてしまう",
+            "body": "チューブを追加しても、通常のクリンチャーに欠けているビード引張強度は得られません。フックのない真っ直ぐな壁には、圧力や側面荷重に耐えるための機械的なフックがありません。",
+            "rule": "Rule: a hookless rim requires a tire with TLE / hookless approval."
+          },
+          "emptyTpuInflation": {
+            "number": "トラップ 02 · 廃墟のチューブ",
+            "title": "TPU チューブを空中で膨張させる → 永久的な膨らみ",
+            "body": "空気が入っていない TPU チューブは、膨張しすぎると不可逆的な薄い斑点や膨らみが発生する可能性があります。一度設置すると、凹凸のある壁は最初の乗車時に失敗する可能性があります。",
+            "rule": "ルール: チューブがタイヤ内に入る前は 0.3 バール (4.3 PSI) 未満に保ってください。空の CO₂ ブラストでテストしないでください。"
+          },
+          "oldSealantResidue": {
+            "number": "トラップ 03 · スローリーク",
+            "title": "緊急時の TPU 変換でシーラントが乾燥したまま放置 → 磨耗",
+            "body": "乾燥したラテックスと砂は、タイヤが転がったり曲がったりするときに、薄い TPU の壁に対してサンドペーパーのように作用し、短時間の走行で漏れが発生することがよくあります。",
+            "rule": "ルール: チューブを挿入する前に、ケーシングから乾燥したシーラントと砂をすべて拭き取ってください。"
+          },
+          "co2ColdBrittle": {
+            "number": "トラップ 04 · 低温破壊",
+            "title": "CO₂ カートリッジを積極的に使用する → TPU バルブが脆くなる",
+            "body": "CO₂ の急速な膨張により、深刻な温度低下が発生します。プラスチック製のバルブ ベースは、低温ガス パルス下で脆性破壊を起こしやすくなります。",
+            "rule": "ルール: 可能な場合はハンドポンプを使用してください。 CO₂ をレギュレーターと徐放機能を備えて使用します。"
+          },
+          "metalLever": {
+            "number": "トラップ 05 · 台無しにされたカーボン リム",
+            "title": "金属レバーできついタイヤを無理に押し込む → フックレスウォールの損傷",
+            "body": "ストレートなフックレスリップには、点荷重を分散するためのフックカーブがありません。金属レバーはカーボンエッジを押しつぶしたり剥離したりする可能性があります。",
+            "rule": "ルール: 金属レバーは決して使用しないでください。両方のビーズを中央のウェルに押し込み、周囲を解放します。"
+          },
+          "beadPinch": {
+            "number": "トラップ 06 · ぐらつきとピンチ",
+            "title": "ビードシートを挟む → タイヤがセーフティステップにロックできない",
+            "body": "A trapped tube prevents the tire from seating evenly. It can wobble under pressure and develop a slow leak.",
+            "rule": "ルール: 1.0 bar 付近で停止し、最終的に空気を入れる前にリム ラインを全周検査します。"
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "リム システム",
+    "rimSystems": {
+      "hookless": "フックレス TSS",
+      "hooked": "フックされた TC"
+    },
+    "rimInnerWidthLabel": "リム内幅",
+    "rimWidthPickerDescription": "実際のリム内幅を選択して、その断面と選択したタイヤとの適合状態をプレビューします。",
+    "tireWidthPresetsLabel": "タイヤ幅",
+    "verdicts": {
+      "recommended": {
+        "badge": "推奨ウィンドウ内",
+        "title": "このペアリングは推奨ウィンドウ内にあります"
+      },
+      "reference": {
+        "badge": "通常の基準範囲",
+        "title": "このペアリングは通常の基準範囲内にあります"
+      },
+      "critical": {
+        "badge": "基準範囲外",
+        "title": "このペアリングは通常の基準範囲外です"
+      }
+    },
+    "reasons": {
+      "below_minimum": "ISO 幅テーブルは、{allowedMin} mm リムのタイヤ幅 {allowedMin} mm から始まります。選択した {allowedMin} mm はその制限を下回っています。",
+      "above_maximum": "ISO 幅表は、{allowedMax} mm リムのタイヤ幅 {allowedMax} mm で終わります。選択した {allowedMax} mm がその制限を超えています。",
+      "recommended_window": "This pairing is inside the {recommendedMin}–{recommendedMax} mm recommendation window and the ISO normal range of {allowedMin}–{allowedMax} mm.",
+      "reference_window": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm; the recommendation window is {recommendedMin}–{recommendedMax} mm.",
+      "no_recommended_window": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm. No recommended tire width is available for this use.",
+      "transitional_rim": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm. Existing recommendation rules treat 19 mm TSS as a transition size and provide no best pairing."
+    },
+    "metrics": {
+      "allowedRange": "通常の取り付け範囲 (ISO)",
+      "recommendedRange": "Recommended window",
+      "tireWidth": "タイヤ幅 (入力)",
+      "rimOuterWidthEstimate": "推定リム外幅 (片側約 {wallThickness} mm)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105% エアロ ターゲット リム外幅 (タイヤ幅 ÷ 1.05)",
+      "aeroTargetTireWidth": "エアロターゲットタイヤ幅 105% (リム外幅×1.05)"
+    },
+    "resultNote": "リムの外幅は、内幅に片側あたり約 3 mm を加えて見積もられます。実際のプロファイルと最大幅のポイントは異なるため、リム メーカーが指定した幅を使用してください。この結果はエンジニアリング参照モデルから得られます。モデルの制限、圧力の制限、および取り付け要件については、正確なリム、タイヤ、ホイールセット、フレームのマニュアルを確認してください。",
+    "emptyTitle": "プレビューするペアリングを選択してください",
+    "emptyDescription": "リム システム、内幅、タイヤ幅を選択すると、選択したペアリングの適合ステータスが表示されます。",
+    "loadingTitle": "この組み合わせを計算しています",
+    "loadingDescription": "工学計算が完了すると、結果と断面図が更新されます。",
+    "diagramTitle": "リムとタイヤの断面図",
+    "diagramAlt": "現在の内幅とタイヤ幅に基づくリムとタイヤの断面図",
+    "diagramNote": "この図は、内幅とタイヤ本体の比率を説明しています。これは測定された断面図でも、メーカーの図面の代替品でもありません。",
+    "diagram": {
+      "badges": {
+        "aero": "105% エアロターゲット・プロジェクトモデル",
+        "critical": "基準範囲外のペアリングが入力されました",
+        "recommended": "推奨ウィンドウ内にペアリングを入力しました",
+        "reference": "参照範囲内にペアリングが入力されました"
+      },
+      "stress": {
+        "outward": "脱着力"
+      },
+      "lip": {
+        "tssTitle": "TSS ストレート サイドウォール (ビード フックなし)",
+        "tssDescription": "保持力はビードシートの寸法とビードのフィット感に依存します",
+        "tcTitle": "TC メカニカル ビード フック",
+        "tcDescription": "フックはビードをサポートします · モデルと圧力制限を確認します"
+      },
+      "beadCore": {
+        "title": "ビードコア",
+        "description": "ビード寸法を維持し、ビードシートのフィットをサポート"
+      },
+      "tireLabels": {
+        "critical": "タイヤ: {tireWidth} mm (通常の装着範囲外)",
+        "recommended": "タイヤ: {tireWidth} mm (この用途の推奨ウィンドウ内)",
+        "reference": "タイヤ：{tireWidth} mm (通常参考範囲)"
+      },
+      "footer": {
+        "critical": "The selected {tireWidth} mm tire is outside the ISO normal range ({allowedMin}–{allowedMax} mm) for a {rimWidth} mm rim.",
+        "recommended": "入力されたペアリング: リム内幅 {rimWidth} mm とタイヤ {rimWidth} mm が推奨ウィンドウ内にあります ({rimWidth} ～ {rimWidth} mm)。",
+        "reference": "[警告] 互換性に関する注意: {tireWidth} mm は、{tireWidth} mm 参照範囲 ({tireWidth} ～ {tireWidth} mm) 内で、優先ウィンドウの外側にあります。",
+        "reverseRecommended": "このタイヤに最適な内幅: {options}。この図は、{options} mm オプションを示しています。",
+        "reverseReference": "推奨されるウィンドウが見つかりませんでした。参考内幅：{options}。この図は、{options} mm オプションを示しています。",
+        "empty": "ステータスを表示するには有効な幅を入力してください。"
+      }
+    },
+    "examples": {
+      "title": "固定組み合わせ例",
+      "description": "これらの固定の組み合わせは、ステータス ラベルを説明します。上記の結果は、現在の選択内容で更新されます。",
+      "critical": {
+        "title": "フックレス・内幅25mm×28mmタイヤ",
+        "description": "ISO 表では、25 mm のリムと 29 ～ 71 mm のタイヤが組み合わされています。 28 mm はその制限を下回ります。"
+      },
+      "reference": {
+        "title": "フックレス・内幅21mm×タイヤ31mm",
+        "description": "ISO 表では、21 mm のリムと 25 ～ 65 mm のタイヤが組み合わされています。 31 mm タイヤは通常の範囲内にあり、既存の 28 ～ 30 mm の推奨範囲の外側にあります。"
+      },
+      "recommended": {
+        "title": "フックレス・内幅25mm×タイヤ32mm",
+        "description": "32 mm タイヤは、ISO の標準範囲である 29 ～ 71 mm と既存の推奨範囲である 30 ～ 32 mm の両方に収まります。"
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "最初に TSS を TC から分離します",
+        "body": "Both inputs use the same nominal-width table here. TSS and TC bead-seat and tire-type requirements must still be checked separately; a width pairing does not grant exact product installation approval."
+      },
+      "nominalWidth": {
+        "title": "選択した幅が直接使用されます",
+        "body": "The selected millimetre value is used directly as tire width; it is not widened again for rim inner width. Confirm actual measurements and product specifications for installation."
+      },
+      "aeroProjection": {
+        "title": "105% はエアロ ターゲットのみを説明します",
+        "body": "The relationship here is tire width at about 105% of rim outer width; the derived rim outer width is a display reference for aero shape, not a model-specific result, pressure limit, or bead-retention safety boundary."
+      }
+    },
+    "checklist": {
+      "title": "インストール前に次の確認を完了してください",
+      "items": {
+        "exactSpecifications": "リム モデル、タイヤ モデル、ETRTO、BSD、およびメーカーの互換性メモを確認してください。",
+        "pressureLimits": "Use the strictest limit from the rim, tire, wheelset, and bicycle; this model does not generate a pressure limit.",
+        "installationCheck": "空気を入れた後、ビードラインが均一に装着されているかどうかを確認し、ぐらつきがないか検査し、フレームとフォークのクリアランスを確認します。"
+      }
+    }
+  },
+  "seo": {
+    "title": "Tire & Rim Width Calculator: ETRTO 2024 Compatibility Chart",
+    "description": "最適なタイヤまたはリムの内幅を見つけ、ISO 5775 の範囲を確認し、フックレス フィットをシミュレートします。 DT Swiss と Schwalbe の ETRTO 2024 チャートを比較してください。",
+    "articleSection": "タイヤとリムの参考サイズ",
+    "articleBody": "通常の範囲は ISO 5775-1:2023 ソース幅マトリックスで検索され、プロジェクト アルゴリズムによって最適なサイズが 1 つ個別に選択されます。ユーザーは選択したペアリングをシミュレートできます。 DT Swiss の TSS および TC の表と、2024 年 5 月に発行された Schwalbe の ETRTO 2024 の可能な組み合わせ表には、計算の役割や正確な製品認証がなく、比較と出典の帰属のための個別の参照タブがあります。",
+    "datasetName": "DT Swiss 比較マトリックスを使用したタイヤとリムのエンジニアリング参照モデル",
+    "datasetDescription": "通常の幅は ISO 5775-1:2023 ソース マトリックスで検索されます。プロジェクト アルゴリズムによって最適なサイズが個別に選択されます。 DT Swiss テーブルは、比較とソースの帰属に使用される静的な公開参照データです。",
+    "measurementTechnique": "通常の範囲では、公称タイヤ幅とリム幅のマトリックスが補間なしで直接使用されます。最適なサイズでは、別のプロジェクト ルールを使用します。 DT Swiss の行は、その参照セクションでフィッティング計算や補間を行わずに公開されたものとして表示されます。",
+    "tireWidthVariable": "Tire width",
+    "rimWidthVariable": "リム内幅",
+    "sourceProperty": "ソース",
+    "sourceDateProperty": "ソースチェック日"
+  },
+  "methodology": {
+    "title": "DT スイスの比較メモ",
+    "unavailable": "The backend reference matrix is temporarily unavailable. The page keeps the method and safety limits visible and does not substitute example calculation values.",
+    "source": "出典: {source}; {source} でチェックしました。",
+    "provenance": "公開基準: {provenance}",
+    "body": "The DT Swiss table shows broad combinations from the published material. Possible rows and interpolated values are comparison references only; they do not decide the engineering model above and are not certification for a specific rim, tire, or wheelset. Follow the exact model limits during installation.",
+    "version": "モデル バージョン: {modelVersion}。以下の制限は、同じバックエンド契約から生じます。",
+    "limitations": {
+      "modelSpecificCertification": "これは DT Swiss の参考チャートの結果であり、特定のタイヤ、リム モデル、またはホイールセットの認定ではありません。",
+      "possibleReferenceStatus": "可能とマークされた行は参照アンカーのみです。推奨として再ラベル付けされることはありません。",
+      "interpolationProjection": "補間された幅はチャートの行間の数学的投影であり、正確なメーカーの仕様に照らして確認する必要があります。",
+      "displayOnlyMetrics": "入力されたタイヤ幅と 105% から導出されたターゲット リム外幅値は表示基準であり、測定された寸法や安全限界ではありません。"
+    }
+  },
+  "standards": {
+    "title": "メーカー規格",
+    "description": "The following tables show DT Swiss tire and rim inner-width combinations for hookless (TSS) and hooked (TC) systems as a comparison reference. Their ranges are broad guidance and do not replace fitment information for a specific rim and tire model; follow the applicable manufacturers’ limits when installing.",
+    "recommended": "おすすめの組み合わせ",
+    "possible": "可能な組み合わせ（参考）",
+    "legendDescription": "推奨される組み合わせは、DT Swiss が推奨する組み合わせです。可能な組み合わせはチャート参照のままです。これらを推奨として再ラベル付けしたり、モデル固有の認定として扱ったりしてはなりません。",
+    "hooklessTitle": "フックレス/チューブレス ストレートサイド (TSS)",
+    "hookedTitle": "フック付き/チューブレス クロッチェット (TC)",
+    "captionHookless": "DT Swiss フックレス TSS の推奨および可能なタイヤ幅とリム内幅の組み合わせ",
+    "captionHooked": "DT スイス フック TC の推奨および可能なタイヤ幅とリム内幅の組み合わせ",
+    "headers": {
+      "tireWidthMm": "タイヤ幅(mm)",
+      "tireWidthInch": "タイヤ幅 (インチ)",
+      "recommendedRim": "推奨リム内幅(mm)",
+      "possibleRim": "参考可能リム内幅 (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "ソース チャート イメージ",
+    "hooklessAlt": "DT スイス フックレス TSS リム内幅推奨表",
+    "hookedAlt": "DT スイスフック TC リム内幅推奨表",
+    "hooklessCaption": "フックレス (TSS)",
+    "hookedCaption": "フックされました (TC)"
+  },
+  "helper": {
+    "noneShown": "なし"
+  }
+}

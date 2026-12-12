@@ -3,6 +3,11 @@ import { useI18n, useRoute, useRouter } from '#imports'
 import { majorToMinor, minorToMajor } from '~/utils/money'
 import { buildHubSalesVariantDisplayLabel } from '~/utils/productDetail/hubSalesVariantDisplayLabel'
 import {
+  buildCarbonRimSalesVariantOptionGroups,
+  buildCarbonRimSalesVariantDisplayName,
+  selectCarbonRimSalesVariantForOption,
+} from '~/utils/productDetail/carbonRimSalesVariantOptionGroups'
+import {
   PRODUCT_DETAIL_HIDDEN_SPEC_SLUGS,
   displayPriceSnapshotForCurrency,
   humanizeProductSpecSlug,
@@ -308,6 +313,14 @@ export function useProductDetailVariants(
   }
 
   const variantOptionGroups = computed<ProductVariantOptionGroup[]>(() => {
+    if (product.value?.product_type === 'carbon_rim') {
+      return buildCarbonRimSalesVariantOptionGroups(
+        activeVariants.value,
+        selectedVariantId.value,
+        locale.value,
+        product.value.carbon_rim_specification,
+      )
+    }
     if (product.value?.product_type === 'hub' || product.value?.product_type === 'wheelset') return []
     return variantOptionSlugs.value
       .map((slug) => {
@@ -352,6 +365,18 @@ export function useProductDetailVariants(
   })
 
   const selectVariantOption = (slug: string, value: string) => {
+    if (product.value?.product_type === 'carbon_rim') {
+      const nextVariant = selectCarbonRimSalesVariantForOption(
+        activeVariants.value,
+        selectedVariantId.value,
+        slug,
+        value,
+        locale.value,
+      )
+      if (nextVariant) selectedVariantId.value = nextVariant.id
+      return
+    }
+
     const requestedOptions = {
       ...currentVariantOptions.value,
       [slug]: value,
@@ -379,6 +404,10 @@ export function useProductDetailVariants(
   }
 
   const variantLabel = (variant: ProductVariant) => {
+    if (product.value?.product_type === 'carbon_rim') {
+      const weightLabel = variant.weight_grams ? ` · ${variant.weight_grams}g` : ''
+      return `${buildCarbonRimSalesVariantDisplayName(variant)}${weightLabel}`
+    }
     if (product.value?.product_type === 'wheelset') {
       const standards = (variant.axle_interface_standards || []).map(standard => standard.display_name)
       return [variant.title || variant.sku, ...standards].filter(Boolean).join(' · ')
@@ -428,6 +457,9 @@ export function useProductDetailVariants(
 
     if (product.value?.product_type === 'hub') {
       return appendSelectedWheelsetModel(`${productName} - ${variantLabel(variant)}`)
+    }
+    if (product.value?.product_type === 'carbon_rim') {
+      return appendSelectedWheelsetModel(`${productName} - ${buildCarbonRimSalesVariantDisplayName(variant)}`)
     }
 
     const optionText = Object.values(parseProductVariantOptions(variant)).filter(Boolean).join(' / ')

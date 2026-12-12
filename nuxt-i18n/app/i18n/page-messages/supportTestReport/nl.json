@@ -1,0 +1,30 @@
+{
+  "title": "Testrapport",
+  "sections": "Testrapportsecties",
+  "tabs": {
+    "rim": {
+      "label": "Velgentest",
+      "description": "Velgtestdocumenten en conformiteitsreferenties."
+    },
+    "wheelset": {
+      "label": "Wielsettest",
+      "description": "Testrapporten en validatiegegevens van wielsets."
+    },
+    "tension": {
+      "label": "Spanning",
+      "description": "Spaakspanningsdoelen, afstanden en bouwcontroles."
+    },
+    "assembly": {
+      "label": "Wielbouw en kwaliteitscontroles",
+      "authorByline": "Door {author}",
+      "description": "Volg elke stap bij het bouwen van het wiel, van het veteren en spannen tot het uitlijnen, het ontlasten en de eindinspectie. Bekijk hoe de spaakspanning, slingering en schotel worden gecontroleerd.",
+      "searchTitle": "Wielbouw, spaakspanning en kwaliteitscontroles",
+      "searchImageAlt": "Spaakspanning controleren tijdens het bouwen en richten van wielen",
+      "breadcrumbHome": "Thuis",
+      "structuredDataAssemblyName": "Montage-instructies wielset",
+      "structuredDataAssemblyDescription": "Omvat de voorbereiding van componenten, het plaatsen van spaken en nippels, progressieve spanning, richten, spanningsverlichting en eindinspectie van de slingering en wielschotel.",
+      "structuredDataTensionName": "Spaakspanning standaard",
+      "structuredDataTensionDescription": "Legt de referentiebereiken van de spanning aan de aandrijfzijde uit op basis van het gewicht en gebruik van de berijder, het typische verschil tussen de zijkanten en hoe de werkplaats de spanningslimieten en stabiliteit controleert."
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "title": "프리허브 바디 빠른 검색",
+  "description": "구동계 브랜드와 그룹세트를 선택하여 일반적으로 어떤 프리허브 바디 유형이 필요한지 확인하세요. 구동계 및 허브 제조업체의 공식 호환성 차트를 항상 대조 확인하십시오.",
+  "drivetrainBrand": "드라이브트레인 브랜드",
+  "selectBrand": "브랜드 선택",
+  "groupset": "그룹 세트",
+  "selectGroupset": "그룹 세트 선택",
+  "chooseBrandFirst": "브랜드 우선 선택",
+  "loading": "호환성 규칙 로드 중...",
+  "loadError": "호환성 규칙을 일시적으로 사용할 수 없습니다. 나중에 다시 시도해 주세요.",
+  "empty": "추천 프리허브 바디 유형을 보려면 브랜드와 그룹세트를 선택하세요.",
+  "recommended": "권장 프리허브 본체:",
+  "recommendedShort": "권장",
+  "resultHeading": "프리허브 장착 결과",
+  "directInstall": "직접 설치; 스페이서나 어댑터가 필요하지 않습니다.",
+  "spacerRequired": "지침에 따라 {thickness} mm 스페이서를 설치하십시오.",
+  "facts": {
+    "heading": "호환성 사실",
+    "pagination": "호환성 사실 탐색",
+    "showFact": "호환성 사실 보기 {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD와 XDR은 프리허브 길이가 다릅니다.",
+      "callout": "XD 카세트가 XDR 본체에 설치된 경우 1.85mm 스페이서를 사용하십시오.",
+      "body": "XD 카세트는 XD 본체에 직접 설치됩니다. XDR은 1.85mm 더 길기 때문에 스페이서는 카세트 뒤의 내부 베이스에 속합니다."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12단 로드 카세트는 HG-11",
+      "callout": "11T-start에 적합합니다. Shimano 로드 카세트는 호환되는 HG-11 바디에 스페이서가 필요하지 않습니다.",
+      "body": "Shimano 12단 로드 카세트는 11T 가장 작은 톱니바퀴를 사용하며 표준 11단 로드 HG 인터페이스에 맞도록 설계되었습니다."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12단 MTB)",
+      "freehub": "MS(Micro Spline 12단)",
+      "notes": "Deore, SLX, XT, XTR과 같은 Shimano 12단 MTB 그룹셋에 일반적입니다."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12단 MTB)",
+      "freehub": "MS(Micro Spline 12단)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12단 MTB)",
+      "freehub": "MS(Micro Spline 12단)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12단 MTB)",
+      "freehub": "MS(Micro Spline 12단)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11단 로드)",
+      "freehub": "HG 9-11단 도로"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11단 로드)",
+      "freehub": "HG 9-11단 도로"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11단 로드)",
+      "freehub": "HG 9-11단 도로"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12단 도로)",
+      "freehub": "HG L2 12단 도로 전용",
+      "notes": "Shimano 12단 도로 전용 바디; 구형 11단 프리허브와 호환되지 않습니다."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12단 MTB)",
+      "freehub": "XD",
+      "notes": "Eagle 12단에는 XD를 사용하세요. NX Eagle 카세트는 HG MTB 프리허브를 사용합니다."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12단 MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12단 MTB)",
+      "freehub": "HG 8-11단 MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12단 도로)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12단 도로)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13단",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11단 로드",
+      "freehub": "CP(Campagnolo classic)"
+    }
+  }
+}

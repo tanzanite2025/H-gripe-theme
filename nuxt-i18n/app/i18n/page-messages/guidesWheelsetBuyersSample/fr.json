@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Zone de service : Chine continentale uniquement (à l'exclusion de Hong Kong, Macao et Taiwan)",
+    "body": "La construction professionnelle de roues est actuellement disponible uniquement pour les adresses en Chine continentale. Les composants doivent être envoyés depuis une adresse de Chine continentale à l'adresse confirmée de l'atelier, et les roues finies ne peuvent être retournées qu'à une adresse de Chine continentale. Les expéditions à l'étranger, à Hong Kong, à Macao, à Taiwan et autres expéditions transfrontalières ne sont pas prises en charge. Confirmez l'adresse, les pièces acceptées et les frais d'expédition dans le chat avant d'envoyer quoi que ce soit."
+  },
+  "professional": {
+    "title": "Service professionnel de construction de roues",
+    "body": "Nous fournissons une construction de roues professionnelle aux clients qui ont besoin de moyeux, jantes et rayons compatibles construits en atelier. Nos techniciens vérifient les pièces entrantes, puis effectuent la construction, le réglage et l'inspection de base.",
+    "feeTitle": "Frais de montage",
+    "feeBody": "USD 30 par jeu pour la construction de roues standard ; les frais de retour, les pièces de rechange, les travaux spéciaux et les retouches non standard ne sont pas inclus. Le devis confirmé est définitif.",
+    "bestForTitle": "Idéal pour les clients",
+    "bestForBody": "qui peuvent fournir des spécifications complètes et une liste de colisage tout en envoyant des moyeux, jantes, rayons et pièces connexes compatibles pour une construction professionnelle.",
+    "button": "Obtenez un devis de construction de roues via Chat"
+  },
+  "process": {
+    "title": "Processus de service",
+    "shipping": {
+      "title": "Expédition",
+      "body": "Confirmez la zone de service, les adresses, la compatibilité et les frais d'expédition, puis envoyez les pièces à l'adresse confirmée avec une liste de colisage."
+    },
+    "confirmation": {
+      "title": "Confirmation",
+      "body": "Nous vérifions le modèle, la quantité, l'état et les dommages. Si quelque chose manque ou est incompatible, nous vous contactons avant de commencer la construction."
+    },
+    "assembly": {
+      "title": "Assemblage et tests",
+      "body": "Nous construisons et réalisons les roues selon la longueur de rayon et le modèle de laçage confirmés, puis effectuons la tension des rayons et des contrôles de sécurité de base. Les demandes spéciales doivent être confirmées à l'avance."
+    },
+    "delivery": {
+      "title": "Livraison",
+      "body": "Les roues finies sont retournées uniquement à l'adresse confirmée de la Chine continentale ou préparées pour un ramassage convenu. Les frais de retour et d'assurance suivent le devis confirmé."
+    }
+  },
+  "scope": {
+    "title": "Portée et notes",
+    "acceptedTitle": "Articles acceptés",
+    "acceptedBody": "Jantes, moyeux, rayons, écrous et petites pièces associées compatibles. Confirmez le nombre de trous, la norme d'essieu, le support de frein, la norme de roue libre et le système de jante avant d'organiser l'expédition.",
+    "spareSpokesTitle": "Rayons de rechange",
+    "spareSpokesBody": "S'il est difficile de trouver le rayon correspondant pendant un voyage ou une course, ajoutez des rayons de rechange au devis. Confirmez la quantité par roue avant/arrière, côté entraînement/non entraînement et longueur ; le modèle exact, le stock et le prix suivent le devis actuel.",
+    "importantTitle": "Important",
+    "items": [
+      "Les composants doivent être neufs ou en bon état. Les pièces présentant des fissures, des déformations, des dommages dus à des chocs ou une usure importante pourront être refusées.",
+      "Avant l'expédition, fournissez le modèle, le nombre de trous, les dimensions, l'interface roue libre/frein et une liste de colisage détaillée.",
+      "Le délai d'exécution typique est de 3 à 7 jours ouvrables après l'arrivée de chaque pièce et la confirmation de la compatibilité ; les pièces manquantes, les retouches ou les demandes spéciales peuvent le prolonger.",
+      "Le client couvre les frais d'expédition aller-retour, d'emballage, d'assurance et tous les frais applicables ; ce service est limité à la Chine continentale."
+    ]
+  },
+  "ownBuild": {
+    "title": "Construire vos propres roues ?",
+    "body": "Si vous préférez assembler vous-même à l'aide de ces pièces, nous vous accompagnons. Accédez à nos guides techniques et options de personnalisation ci-dessous.",
+    "holeButton": "Options de motif de trou de jante ouverte"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Paire de roues Mullet (diamètres mixtes)",
+      "body": "Une configuration pratique pour les constructions VTT modernes : 29 pouces à l’avant + 27.5 pouces à l’arrière ou 27.5 pouces à l’avant + 26 pouces à l’arrière. Utilisez-la lorsque la capacité à franchir les obstacles, l’adhérence et l’agilité de l’arrière comptent plus qu’un diamètre de roue identique.",
+      "frontTitle": "Roue avant",
+      "frontBody": "Donne la priorité à la capacité de retournement, à l'adhérence de la direction et à la stabilité à grande vitesse.",
+      "rearTitle": "Roue arrière",
+      "rearBody": "Améliore l'accélération, la maniabilité du vélo et le dégagement du cadre arrière.",
+      "button": "QUICKBUY pour une paire de roues Mullet"
+    },
+    "singleWheel": {
+      "title": "Personnalisation d'une seule roue",
+      "body": "Utilisez ce chemin lorsque vous avez uniquement besoin d'un remplacement avant ou arrière, que vous souhaitez réutiliser un moyeu compatible ou que vous avez besoin d'une roue adaptée à une version existante.",
+      "beforeTitle": "Avant de commander",
+      "beforeBody": "Confirmez la norme de l'essieu, le support de frein, le nombre de rayons, le corps de roue libre, la profondeur de la jante et le dégagement des pneus afin que la roue de remplacement fonctionne avec le vélo actuel.",
+      "button": "Discutez d'une roue"
+    },
+    "mixedRim": {
+      "title": "Profils de jantes mixtes",
+      "body": "Exemples de scénarios de conduite dans lesquels des profils de jantes mixtes, avec des spécifications avant et arrière différentes, offrent un avantage tactique. Cette approche équilibre l'aérodynamisme, la maniabilité et la durabilité.",
+      "builderButton": "Ouvrir rapidement le constructeur de paires de roues personnalisées",
+      "expertButton": "Consulter un expert en paires de roues",
+      "differentModels": {
+        "title": "Différents modèles",
+        "body": "L'utilisation de modèles de jantes complètement différents, tels qu'un avant léger et un arrière robuste, est courant dans les constructions personnalisées pour équilibrer les besoins de performances spécifiques."
+      },
+      "differentHeights": {
+        "title": "Différentes hauteurs",
+        "body": "Par exemple, un avant de 50 mm pour la maniabilité plus un arrière de 60 mm pour l'aérodynamisme et la rigidité. Il s’agit d’une configuration mixte courante pour la stabilité et la vitesse par vent traversier."
+      },
+      "cheatsheet": "Configuration Cheatsheet",
+      "climbing": {
+        "title": "Escalade",
+        "sizes": "Avant : 30-40 mm. Arrière : 40-50 mm.",
+        "body": "Avant pour la maniabilité et le poids, arrière pour la rigidité."
+      },
+      "aero": {
+        "title": "Aérodynamique",
+        "sizes": "Avant : 50-60 mm. Arrière : 60-80 mm.",
+        "body": "L'avant équilibre les vents latéraux, l'arrière maximise la vitesse."
+      },
+      "training": {
+        "title": "Entraînement / Durabilité",
+        "sizes": "Avant : alliage intermédiaire/carbone. Arrière : profil haut/large.",
+        "body": "L'arrière supporte la charge, l'avant préserve le confort."
+      },
+      "versatile": {
+        "title": "Mixte / Polyvalent",
+        "sizes": "Avant : 40-50 mm. Arrière : 55-65 mm.",
+        "body": "Un choix équilibré pour la course et l'entraînement."
+      }
+    }
+  }
+}

@@ -45,10 +45,20 @@
           <div class="quickbuy-contact-service-modal__body min-h-0 flex-1 overflow-y-auto p-3 md:p-4">
             <ContactServiceEntry
               chat-source="quick-buy/contact-service"
+              show-partnership-inquiry
+              show-social-links
               @email-open="handleClose"
               @open-chat="handleClose"
+              @open-partnership-inquiry="openPartnershipInquiry"
             />
           </div>
+
+          <GlobalPartnerCollaborationInquiryModal
+            v-if="isPartnershipInquiryOpen"
+            :model-value="isPartnershipInquiryOpen"
+            :partnership-channel-id="selectedPartnershipChannelId"
+            @close="isPartnershipInquiryOpen = false"
+          />
         </section>
       </div>
     </Transition>
@@ -59,10 +69,13 @@
 import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from '#imports'
 import ContactServiceEntry from '~/components/company/ContactServiceEntry.vue'
+import GlobalPartnerCollaborationInquiryModal from '~/components/company/GlobalPartnerCollaborationInquiryModal.vue'
 import { createDialogStackId, useDialogStack } from '~/composables/useDialogStack'
 
 const emit = defineEmits<{ close: [] }>()
 const { t } = useI18n()
+const isPartnershipInquiryOpen = ref(false)
+const selectedPartnershipChannelId = ref('teams-ambassadors')
 const dialogStack = useDialogStack()
 const dialogStackId = createDialogStackId('quickbuy-contact-service-modal')
 const modalElement = ref<HTMLElement | null>(null)
@@ -71,6 +84,11 @@ let unregisterDialogStack: (() => void) | null = null
 
 const handleClose = () => {
   emit('close')
+}
+
+const openPartnershipInquiry = (partnershipChannelId: string) => {
+  selectedPartnershipChannelId.value = partnershipChannelId
+  isPartnershipInquiryOpen.value = true
 }
 
 onMounted(() => {
@@ -145,11 +163,15 @@ onBeforeUnmount(() => {
 
 @media (max-width: 767px) {
   .quickbuy-contact-service-modal-shell {
-    max-height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
+    height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
   }
 
   .quickbuy-contact-service-modal__body :deep(.contact-service-entry) {
     min-height: 0;
+  }
+
+  .quickbuy-contact-service-modal__body :deep(.contact-service-entry__description) {
+    display: none;
   }
 }
 </style>

@@ -1,0 +1,130 @@
+{
+  "title": "Tekerlek Takımı Testi",
+  "intro": "Bu bölüm, yanal yük, burulma sertliği, çevresel dayanıklılık, dinamik denge, yorgunluk ve fren performansı testlerini kapsayan tekerlek takımlarımızın şirket içi laboratuvarımızda nasıl doğrulandığını özetlemektedir.",
+  "assemblyNote": {
+    "prefix": "Tekerlek takımının nakliyesi ve montaj testleri hakkında daha fazla bilgi edinmek için,",
+    "link": "bkz. Tekerlek Takımı Grubu."
+  },
+  "navigation": {
+    "previousTests": "Önceki testlere ilerleyin",
+    "nextTests": "Daha sonraki testlere ilerleyin"
+  },
+  "labels": {
+    "purpose": "Amaç:",
+    "testMethod": "Test Yöntemi:",
+    "evaluationCriteria": "Değerlendirme Kriterleri:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Yan Yük Testi",
+      "purpose": "Güvenli viraj almayı ve yan darbelere karşı direnci sağlamak için tekerlek takımı stabilitesini ve yanal kuvvetler altında sertliğini test eder.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Tekerlek setinin tamamını test tertibatına sabitleyin.",
+        "Jant veya lastik temas noktasına genellikle 600-800 N (yaklaşık 60-80 kgf) yanal statik yük uygulayın ve belirli bir süre boyunca bu yükü koruyun (örn. 1 minute).",
+        "Dinamik döngüsel yanal yükleme gerçekleştirin; örneğin sürüş sırasında viraj alma gerilimlerini, yan rüzgarları veya yan darbeleri simüle etmek için 300-500 N'nin 50,000-100,000 cycles üzerine alternatif kuvvetlerini uygulayın."
+      ],
+      "criteria": [
+        "Tekerlek takımında çatlak, kırık veya kalıcı yapısal bozukluk olmamalıdır.",
+        "Yanal deformasyon belirtilen sınırlar içinde kalmalıdır (örn. yanal sapma ≤ 1.5 mm).",
+        "Testten sonra tekerlek takımının tam işlevselliğini koruması ve gerçek dünya kullanımında stabilite ve güvenliği sağlaması gerekir."
+      ]
+    },
+    "torsional": {
+      "title": "Burulma Sağlamlığı Testi",
+      "purpose": "Tork iletirken tekerlek takımının sertliğini ve tepkisini değerlendirerek hızlanma, frenleme ve tırmanma sırasında verimli güç aktarımı ve güvenilirlik sağlar.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Göbek tahrik koşullarını simüle ederek tüm tekerlek takımını test tertibatına sabitleyin.",
+        "Göbek tahrik tarafına bir tork yükü uygulayın, genellikle 40-80 Nm ve belirli bir süre boyunca bu yükü koruyun (örn. 1 minute).",
+        "Dinamik döngüsel tork testi yapın; örneğin tekrarlanan hızlanma ve frenleme kuvvetlerini simüle etmek için 20-40 Nm'nin 50,000-100,000 cycles üzerinden alternatif torklarını uygulayın.",
+        "Sertliği ve duyarlılığı değerlendirmek için jantın ve jant tellerinin açısal deformasyonunu ölçün."
+      ],
+      "criteria": [
+        "Tekerlek takımında çatlak, kırık veya kalıcı yapısal bozukluk olmamalıdır.",
+        "Açısal burulma deformasyonu belirtilen sınırlar dahilinde kalmalıdır (örn. ≤ 2,0°).",
+        "Testten sonra tekerlek takımı tam işlevselliğini korumalı, verimli güç aktarımı ve güvenli sürüş performansı sağlamalıdır."
+      ]
+    },
+    "environmental": {
+      "title": "Çevresel Dayanıklılık Testi",
+      "purpose": "Jant ve tekerlek takımı dayanıklılığını değerlendirmek için nem, sıcaklık, tuz serpintisi ve diğer çevresel koşulları simüle ederek zorlu ortamlarda uzun vadeli güvenilirlik sağlar.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Jantı veya tekerlek setinin tamamını çevre bölmesine yerleştirin.",
+        "Nem Testi: Nem emilimini veya korozyonu gözlemlemek için 48 hours için bağıl nemi 95% değerinde tutun.",
+        "Sıcaklık Döngüsü Testi: Isıtma, tutma ve soğutma aşamaları dahil olmak üzere 10-20 cycles için -20°C ve +60°C arasında döngü yapın.",
+        "Tuz Püskürtme Testi: Kıyı veya yağmur koşullarını simüle etmek için 96 hours için 5% NaCl solüsyon tuz spreyine maruz bırakın.",
+        "Ek koşullar arasında UV ışınlarına maruz kalma, çamur spreyi veya kimyasal maddelere maruz kalma yer alabilir."
+      ],
+      "criteria": [
+        "Hiçbir çatlak, korozyon delinmesi veya yapısal arıza meydana gelmemelidir.",
+        "Yüzey kaplaması veya anodize katman, belirgin bir soyulma olmaksızın sağlam kalmalıdır.",
+        "Boyut değişiklikleri belirtilen toleranslar dahilinde kalmalıdır (örn. çap değişimi ≤ 0.5 mm).",
+        "Testten sonra jant ve tekerlek takımı, uzun süreli güvenli kullanımı sağlayacak şekilde tam işlevselliğini korumalıdır."
+      ]
+    },
+    "balance": {
+      "title": "Dinamik Denge Testi",
+      "purpose": "Sorunsuz performans ve sürücü güvenliği sağlamak için yüksek hızlı dönüş sırasında tekerlek takımı dengesini ve stabilitesini test eder.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Tekerlek setinin tamamını yüksek hızlı dönüş test donanımına monte edin.",
+        "Dönüş hızını kademeli olarak 60-80 km/h eşdeğerine yükseltin ve dönüş hızını sabit tutun.",
+        "Radyal ve yanal titreşimlerin yanı sıra dengesizlikten kaynaklanan yalpalamayı izlemek için sensörleri kullanın.",
+        "Lastik montajı, uygulanan yükler veya frenleme kuvvetleri gibi farklı çalışma koşullarını simüle edin."
+      ],
+      "criteria": [
+        "Sürüş stabilitesini tehlikeye atabilecek aşırı titreşim veya yalpalama yok.",
+        "Dinamik dengesizlik belirtilen sınırlar içinde kalmalıdır (örn. ≤ 10 g·mm).",
+        "Tekerlek takımı, yüksek hızda dönüş sırasında herhangi bir çatlak veya arıza olmaksızın yapısal bütünlüğünü korumalıdır.",
+        "Testten sonra tekerlek takımı tamamen işlevsel kalmalı, yüksek hızda güvenli ve konforlu sürüş sağlanmalıdır."
+      ]
+    },
+    "fatigue": {
+      "title": "Yorulma Testi",
+      "purpose": "Jant dayanıklılığını ve yapısal güvenilirliği doğrulamak için uzun süreli sürüş sırasında tekrarlanan yükleri simüle eder.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Tekerlek setinin tamamını bir yorulma test makinesine monte edin.",
+        "Sürüş sırasında sürekli gerilimleri çoğaltmak için jant veya lastik temas noktasına, genellikle 300-600 N olmak üzere alternatif döngüsel yükler uygulayın.",
+        "Uzun vadeli dayanıklılığı değerlendirmek için yüksek döngü testleri yapın, örneğin 100,000-200,000 cycles.",
+        "Test sırasında jantın radyal ve yanal deformasyonunun yanı sıra jant teli gerginlik değişimlerini izleyin."
+      ],
+      "criteria": [
+        "Jantta çatlak, kırık veya kalıcı yapısal bozukluk olmamalıdır.",
+        "Deformasyon belirtilen sınırlar içinde kalmalıdır (örn. radyal sapma ≤ 1.0 mm, yanal sapma ≤ 1.5 mm).",
+        "Testten sonra jantın tam işlevselliğini koruması ve uzun süreli güvenli ve güvenilir sürüş performansı sağlaması gerekir."
+      ]
+    },
+    "braking": {
+      "title": "Fren Performansı Testi",
+      "purpose": "V-fren ve disk fren tekerlek takımları için, güvenli ve güvenilir performans sağlamak üzere frenleme sırasında stabiliteyi ve ısı direncini test eder.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Tekerlek takımının tamamını bir fren performansı test donanımına monte edin.",
+        "V-fren tekerlek takımları için: Jant yüzeyine frenleme kuvveti uygulayın, genellikle 300-500 N ve belirli bir süre boyunca bu kuvveti koruyun.",
+        "Disk frenli tekerlek takımları için: Rotora genellikle 40-60 Nm tork yükü uygulayın ve sürekli frenleme döngüleri gerçekleştirin.",
+        "Birden fazla frenleme döngüsü gerçekleştirerek dönüş hızını kademeli olarak 30-60 km/h eşdeğerine yükseltin.",
+        "Fren yüzeyindeki veya rotordaki sıcaklık artışını izlemek için termokupllar veya kızılötesi sensörler kullanın."
+      ],
+      "criteria": [
+        "Çatlak, aşırı aşınma veya yapısal arıza meydana gelmemelidir.",
+        "Tekerlek takımı frenleme sırasında önemli bir sallanma veya titreşim olmadan sabit kalmalıdır.",
+        "Sıcaklık artışı belirtilen sınırlar içinde kalmalıdır (örneğin, jant ≤ 200°C, rotor ≤ 250°C).",
+        "Testten sonra tekerlek takımı tam işlevselliğini korumalı ve uzun süreli güvenli frenleme performansı sağlamalıdır."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Tekerlek setlerimiz için tekerlek seti test videosunu oynatın",
+    "label": "Tekerlek seti test videosunu izleyin"
+  },
+  "disclaimer": {
+    "title": "Sorumluluk reddi beyanı",
+    "body": {
+      "0": "Her test raporu için yalnızca bir örnek seçiyoruz ve jant çapları değiştikçe sonuçlar da muhtemelen değişecektir. Test sonuçlarında modeller arasındaki farklılıkların mühendislerimiz tarafından kullanım amacına göre özel olarak tasarlandığını lütfen unutmayın.",
+      "1": "Bu bölümün tüm test sonuçları laboratuvar kriterlerimize dayanmaktadır ve köklü test tesislerimizde uygulanmaktadır. Ekibimiz, başka markalarla karşılaştırma veya benzeri hususlara yönelik olmayan test sonuçlarından yalnızca kendisi sorumludur."
+    }
+  }
+}

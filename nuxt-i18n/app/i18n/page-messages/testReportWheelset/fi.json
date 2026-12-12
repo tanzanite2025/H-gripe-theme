@@ -1,0 +1,130 @@
+{
+  "title": "Pyöräsarjatesti",
+  "intro": "Tässä osiossa esitetään yhteenveto pyöräkertojen validoinnista omassa laboratoriossamme, ja se kattaa sivuttaiskuormituksen, vääntöjäykkyyden, ympäristökestävyyden, dynaamisen tasapainon, väsymisen ja jarrutustehotestit.",
+  "assemblyNote": {
+    "prefix": "Saadaksesi lisätietoja pyöräkertojen toimituksista ja kokoonpanotesteistä,",
+    "link": "katso Pyöräsarjan kokoonpano."
+  },
+  "navigation": {
+    "previousTests": "Selaa aikaisempiin testeihin",
+    "nextTests": "Vieritä myöhempiin testeihin"
+  },
+  "labels": {
+    "purpose": "Tarkoitus:",
+    "testMethod": "Testimenetelmä:",
+    "evaluationCriteria": "Arviointikriteerit:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Sivukuormitustesti",
+      "purpose": "Testaa pyöräkerran vakautta ja jäykkyyttä sivuttaisvoimien vaikutuksesta varmistaakseen turvallisen kaarreajon ja sivutörmäyskestävyyden.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kiinnitä koko pyöräsarja testaustelineeseen.",
+        "Käytä sivuttaista staattista kuormitusta vanteen tai renkaan kosketuskohtaan, tyypillisesti 600-800 N (noin 60-80 kgf), ja säilytä tietyn ajan (esim. 1 minute).",
+        "Suorita dynaamista syklistä sivuttaista kuormitusta, esimerkiksi kohdistamalla 300-500 N vaihtelevia voimia 50,000-100,000 cycles:n yli simuloidaksesi kaarrerasituksia, sivutuulia tai sivutörmäyksiä ajon aikana."
+      ],
+      "criteria": [
+        "Pyöräkerrassa ei saa olla halkeamia, murtumia tai pysyviä rakenteellisia vaurioita.",
+        "Sivusuuntaisen muodonmuutoksen on pysyttävä määritetyissä rajoissa (esim. sivuttaispoikkeama ≤ 1.5 mm).",
+        "Testauksen jälkeen pyöräkerran on säilytettävä täysi toiminnallisuus, mikä varmistaa vakauden ja turvallisuuden todellisessa käytössä."
+      ]
+    },
+    "torsional": {
+      "title": "Vääntöjäykkyystesti",
+      "purpose": "Arvioi pyöräkerran jäykkyyden ja vasteen vääntömomenttia siirrettäessä, mikä varmistaa tehokkaan voimansiirron ja luotettavuuden kiihdytyksen, jarrutuksen ja nousun aikana.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kiinnitä koko pyöräsarja testauslaitteeseen simuloimalla navan käyttöolosuhteita.",
+        "Käytä vääntömomenttikuormitusta navan käyttöpuolelle, tyypillisesti 40-80 Nm, ja ​​säilytä tietyn ajan (esim. 1 minute).",
+        "Suorita dynaaminen syklinen vääntömomenttitestaus, esimerkiksi käyttämällä 20-40 Nm:n vääntömomentteja 50,000-100,000 cycles:n yli toistuvien kiihdytys- ja jarrutusvoimien simuloimiseksi.",
+        "Mittaa vanteen ja pinnojen kulmamuodonmuutos arvioidaksesi jäykkyyttä ja herkkyyttä."
+      ],
+      "criteria": [
+        "Pyöräkerrassa ei saa olla halkeamia, murtumia tai pysyviä rakenteellisia vaurioita.",
+        "Kulman vääntömuodonmuutoksen on pysyttävä määritetyissä rajoissa (esim. ≤ 2,0°).",
+        "Testauksen jälkeen pyöräkerran on säilytettävä täysi toiminnallisuus, mikä varmistaa tehokkaan voimansiirron ja turvallisen ajokyvyn."
+      ]
+    },
+    "environmental": {
+      "title": "Ympäristön kestävyystesti",
+      "purpose": "Simuloi kosteutta, lämpötilaa, suolasuihkua ja muita ympäristöolosuhteita arvioidakseen vanteen ja pyöräkerran kestävyyttä ja varmistaakseen pitkän aikavälin luotettavuuden ankarissa olosuhteissa.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Aseta vanne tai koko pyöräsarja ympäristökammioon.",
+        "Kosteustesti: Säilytä suhteellinen kosteus 95%:ssa 48 hours kosteuden imeytymisen tai korroosion havaitsemiseksi.",
+        "Lämpötilan kiertotesti: Kierrä -20°C ja +60°C välillä 10-20 cycles, mukaan lukien lämmitys-, pito- ja jäähdytysvaiheet.",
+        "Suolasuihkutesti: altista 5% NaCl -liuossuolasuihkeelle laitteelle 96 hours rannikko- tai sadeolosuhteiden simuloimiseksi.",
+        "Muita ehtoja voivat olla UV-altistus, mutasuihke tai altistuminen kemikaaleille."
+      ],
+      "criteria": [
+        "Halkeamia, korroosiota tai rakenteellisia vikoja ei saa esiintyä.",
+        "Pintapinnoitteen tai anodisoidun kerroksen tulee pysyä ehjänä ilman merkittävää kuoriutumista.",
+        "Mittamuutosten on pysyttävä määritettyjen toleranssien sisällä (esim. halkaisijan vaihtelu ≤ 0.5 mm).",
+        "Testauksen jälkeen vanteen ja pyöräkerran on säilytettävä täysi toiminnallisuus, mikä varmistaa turvallisen pitkäaikaisen käytön."
+      ]
+    },
+    "balance": {
+      "title": "Dynaaminen tasapainotesti",
+      "purpose": "Testaa pyöräkertojen tasapainoa ja vakautta nopean pyörimisen aikana varmistaakseen tasaisen suorituskyvyn ja ajajan turvallisuuden.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asenna koko pyöräsarja nopeaan pyörimisen testauslaitteeseen.",
+        "Nosta asteittain pyörimisnopeutta 60-80 km/h:n vastaavaksi, säilyttäen vakaan pyörimisen.",
+        "Käytä antureita säteittäisen ja lateraalisen tärinän sekä epätasapainon aiheuttaman huojunnan tarkkailuun.",
+        "Simuloi erilaisia ​​käyttöolosuhteita, kuten renkaiden asennusta, kuormitusta tai jarrutusvoimia."
+      ],
+      "criteria": [
+        "Ei liiallista tärinää tai huojuntaa, joka voisi vaarantaa ajovakauden.",
+        "Dynaamisen epätasapainon on pysyttävä määritetyissä rajoissa (esim. ≤ 10 g·mm).",
+        "Pyöräkerran on säilytettävä rakenteellinen eheys suuren nopeuden pyöriessä ilman halkeamia tai vikoja.",
+        "Testauksen jälkeen pyöräkerran on pysyttävä täysin toimintakuntoisena, mikä varmistaa turvallisen ja mukavan nopean ajon."
+      ]
+    },
+    "fatigue": {
+      "title": "Väsymistesti",
+      "purpose": "Simuloi toistuvia kuormituksia pitkän ajon aikana varmistaakseen vanteen kestävyyden ja rakenteen luotettavuuden.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asenna koko pyöräsarja väsymistestikoneeseen.",
+        "Käytä vuorotellen syklistä kuormitusta vanteen tai renkaan kosketuspisteeseen, yleensä 300-600 N, toistaaksesi jatkuvat rasitukset ajon aikana.",
+        "Suorita korkean syklin testaus, esimerkiksi 100,000-200,000 cycles, arvioidaksesi pitkän aikavälin kestävyyttä.",
+        "Tarkkaile vanteen säteittäistä ja lateraalista muodonmuutosta sekä pinnojen jännityksen vaihteluita testin aikana."
+      ],
+      "criteria": [
+        "Vanteessa ei saa olla halkeamia, murtumia tai pysyviä rakenteellisia vaurioita.",
+        "Muodon on pysyttävä määritetyissä rajoissa (esim. säteittäinen poikkeama ≤ 1.0 mm, sivusuuntainen poikkeama ≤ 1.5 mm).",
+        "Testauksen jälkeen vanteen on säilytettävä täysi toiminnallisuus, mikä varmistaa turvallisen ja luotettavan pitkän aikavälin ajotuloksen."
+      ]
+    },
+    "braking": {
+      "title": "Jarrutehotesti",
+      "purpose": "V-jarru- ja levyjarrupyöräkerroille testaa vakauden ja lämmönkestävyyden jarrutuksen aikana varmistaakseen turvallisen ja luotettavan toiminnan.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asenna koko pyöräsarja jarrutustehon testauslaitteeseen.",
+        "V-jarruiset pyöräkerrat: Käytä jarrutusvoimaa vanteen pintaan, tyypillisesti 300-500 N, ja ​​pidä sitä voimassa tietyn ajan.",
+        "Levyjarrupyöräkerrat: Käytä roottoriin vääntömomenttikuormitusta, yleensä 40-60 Nm, ja ​​suorita jatkuvat jarrutusjaksot.",
+        "Nosta pyörimisnopeutta asteittain 30-60 km/h:n vastaavaksi suorittamalla useita jarrutusjaksoja.",
+        "Käytä lämpöpareja tai infrapunaantureita lämpötilan nousun seuraamiseen jarrutuspinnalla tai roottorilla."
+      ],
+      "criteria": [
+        "Halkeamia, liiallista kulumista tai rakenteellisia vikoja ei saa esiintyä.",
+        "Pyöräkerran on pysyttävä vakaana jarrutuksen aikana ilman merkittävää tärinää tai tärinää.",
+        "Lämpötilan nousun on pysyttävä määritetyissä rajoissa (esim. vanne ≤ 200°C, roottori ≤ 250°C).",
+        "Testauksen jälkeen pyöräkerran on säilytettävä täysi toiminnallisuus, mikä varmistaa turvallisen pitkän aikavälin jarrutustehon."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Toista pyöräkertojen testivideo pyöräkerroillemme",
+    "label": "Katso pyöräkertojen testivideo"
+  },
+  "disclaimer": {
+    "title": "Vastuuvapauslauseke",
+    "body": {
+      "0": "Valitsemme vain yhden näytteen jokaista testiraporttia kohden, ja tulokset todennäköisesti vaihtelevat vanteen halkaisijoiden muuttuessa. Huomaa, että mallien väliset erot testituloksissa ovat suunnittelijamme erityisesti suunnitelleet käyttötarkoituksia varten.",
+      "1": "Kaikki tämän osan testitulokset perustuvat laboratoriokriteereihimme, ja ne toteutetaan vakiintuneissa testauslaitoksissamme. Tiimimme on vastuussa vain itse testituloksista, joita ei ole asetettu vertailuun muihin merkkeihin tai vastaaviin seikkoihin."
+    }
+  }
+}

@@ -27,14 +27,22 @@
     "optionsLabel": "언어 선택"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "콘텐츠 검색 메뉴",
+    "optionsLabel": "검색 항목 선택",
+    "trigger": "검색 옵션 열기",
+    "triggerBody": "상품, 자주 묻는 질문, 페이지 또는 블로그를 선택하세요.",
+    "afterSalesTitle": "애프터서비스",
+    "afterSalesDescription": "반품, 보증 및 애프터서비스 안내를 확인하세요.",
+    "afterSalesAction": "자세히 보기",
+    "contactSupportPrompt": "구매 관련 궁금한 점이 있나요? 문의해 주세요.",
+    "contactSupportAction": "고객센터 문의",
     "options": {
-      "pages": "Pages",
-      "productsDescription": "상품명 또는 키워드로 상품을 찾아보세요.",
-      "faqDescription": "자주 묻는 질문과 답변을 검색하세요.",
+      "products": "상품",
+      "faq": "자주 묻는 질문",
+      "pages": "페이지",
+      "blog": "블로그",
+      "productsDescription": "상품명이나 키워드로 상품을 찾아보세요.",
+      "faqDescription": "자주 묻는 질문과 답변을 찾아보세요.",
       "pagesDescription": "제목, 키워드 또는 URL로 페이지를 찾아보세요.",
       "blogDescription": "블로그 글과 주제를 둘러보세요."
     }

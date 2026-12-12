@@ -1,0 +1,167 @@
+{
+  "title": "Test de jante",
+  "intro": "Cette section résume la façon dont nos jantes en carbone sont validées dans notre laboratoire interne, y compris la résistance, l'impact, la pression de gonflage, la charge radiale, la tension des trous de rayon, l'inspection des pièces découpées et les contrôles de planéité aux rayons X.",
+  "navigation": {
+    "previousTests": "Faire défiler vers les tests précédents",
+    "nextTests": "Faire défiler vers les tests ultérieurs"
+  },
+  "labels": {
+    "purpose": "Objectif :",
+    "testMethod": "Méthode d'essai :",
+    "criteriaForEvaluation": "Critères d'évaluation :",
+    "evaluationCriteria": "Critères d'évaluation :"
+  },
+  "media": {
+    "videoTitle": "{test} vidéo",
+    "videoPending": "Vidéo à ajouter",
+    "photoTitle": "{test} photos",
+    "photoPending": "Photo {number} à ajouter",
+    "photoAlt": "{test}, photo {number}",
+    "paginationLabel": "Basculer entre la vidéo {test} et les photos"
+  },
+  "tests": {
+    "strength": {
+      "title": "Test de résistance",
+      "media": {
+        "videoCaption": "Fixation de jante, chargement statique et séquence de chargement cyclique.",
+        "photoCaption": "Matériel de chargement, positions de test et jante après test."
+      },
+      "purpose": "Vérifiez la capacité de la jante à résister aux charges statiques et dynamiques, en vous assurant qu'aucune défaillance structurelle ne se produit pendant la conduite.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixer la jante ou l'essieu complet dans le support de test.",
+        "Appliquez une charge statique verticale à la jante, généralement de l'ordre de 600-1000 N (environ 60-100 kgf), et maintenez-la pendant une durée spécifiée (par exemple, 1 minute).",
+        "Effectuer une charge cyclique dynamique, par exemple en appliquant des forces alternées de 300-400 N sur 100,000 cycles pour simuler des conditions de conduite à long terme."
+      ],
+      "criteria": [
+        "La jante ne doit pas présenter de fissures, de fractures ou de défaillance structurelle permanente.",
+        "La déformation admissible doit rester dans les limites spécifiées (par exemple, écart radial ≤ 1.0 mm, écart latéral ≤ 1.5 mm).",
+        "Après les tests, la jante doit conserver sa pleine intégrité fonctionnelle."
+      ]
+    },
+    "impact": {
+      "title": "Essai d'impact",
+      "media": {
+        "videoCaption": "Configuration de test, séquence de chute et jante sous impact.",
+        "photoCaption": "Localisation de l'impact et état de la jante après essai."
+      },
+      "purpose": "Simule les impacts externes (par exemple, chocs rocheux ou atterrissages) pour évaluer la résistance de la jante et l'intégrité structurelle.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixez la jante ou l'essieu complet dans le support de test.",
+        "Déposez un corps d'impact standardisé (par exemple, une masse en acier 22.5 kg) d'une hauteur de 300 mm sur la jante.",
+        "Positionnez le point d'impact entre les trous de rayon ou sur une section faible représentative de la jante pour reproduire les impacts de conduite réels."
+      ],
+      "criteria": [
+        "La jante ne doit pas présenter de fissures, de fractures ou de déformations importantes.",
+        "Les bosses ou rayures locales doivent rester dans les limites spécifiées (par exemple, profondeur de bosse ≤ 2.0 mm).",
+        "Après l'impact, la jante doit conserver toutes ses fonctionnalités, garantissant un montage et une conduite des pneus en toute sécurité."
+      ]
+    },
+    "inflation": {
+      "title": "Inflation Pressure Test",
+      "media": {
+        "videoCaption": "Montage de pneus, gonflage par étapes, relevés de pression et observations de rétention de pression.",
+        "photoCaption": "Siège des talons, flancs de jante, relevés de pression et état après les tests."
+      },
+      "purpose": "Évaluez l'état de la jante, la rétention des talons du pneu et la stabilité de la pression pendant le gonflage et le maintien de la pression avec un pneu compatible.",
+      "method": [
+        "Vérifiez les dimensions des jantes et des pneus, la conception des talons et les limites de pression applicables. Enregistrez le modèle d’échantillon, la taille du pneu et le type d’assemblage.",
+        "Montez un pneu, un fond de jante et une valve compatibles selon le protocole du laboratoire. Enregistrez la configuration d’étanchéité pour les assemblages tubeless.",
+        "Augmenter la pression par étapes dans un montage de test de laboratoire protégé. Enregistrez la pression, l’état de la jante et la mise en place des talons à chaque étape.",
+        "Maintenir la pression comme spécifié par le protocole de test confirmé et enregistrer les changements de pression. Dépressurisez et inspectez les parois latérales, les sièges de talon et la zone des valves."
+      ],
+      "criteria": [
+        "À la pression et au temps de maintien spécifiés, les parois latérales et les sièges de talon ne doivent présenter aucune fissure, délaminage ou déformation permanente au-delà des limites du protocole.",
+        "Les talons du pneu doivent rester correctement en place sans soulèvement, glissement ou séparation anormal des sièges des talons.",
+        "Évaluer les changements de pression en fonction de la température, des caractéristiques des pneus et du système d'étanchéité. Recherchez une perte de pression anormale avant de répéter le test.",
+        "La pression cible, le temps de maintien et les limites numériques d'acceptation sont définis par le protocole confirmé et les enregistrements de test pour le modèle de jante."
+      ]
+    },
+    "radial": {
+      "title": "Radial Load Test",
+      "media": {
+        "videoCaption": "Chargement radial, cycles de chargement répétés et contrôles de déformation.",
+        "photoCaption": "Configuration de la charge radiale, application de la force et contrôle de la déformation de la jante."
+      },
+      "purpose": "Teste la déformation de la jante et la capacité de charge sous des forces verticales pour garantir la sécurité et la durabilité.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixez la jante ou l'essieu complet dans le support de test.",
+        "Appliquez une charge statique verticale, généralement 1000-1200 N (environ 100-120 kgf), et maintenez-la pendant une durée spécifiée (par exemple, 1 minute).",
+        "Effectuez une charge cyclique dynamique, par exemple en appliquant des forces alternées de 600-800 N sur 100,000 cycles pour simuler des contraintes verticales à long terme pendant la conduite."
+      ],
+      "criteria": [
+        "La jante ne doit pas présenter de fissures, de fractures ou de défaillance structurelle permanente.",
+        "La déformation radiale doit rester dans les limites spécifiées (par exemple, déviation radiale ≤ 1.0 mm).",
+        "Après les tests, la jante doit conserver toutes ses fonctionnalités, garantissant un montage sûr des pneus et des performances de conduite."
+      ]
+    },
+    "holeTension": {
+      "title": "Hole Tension Test",
+      "media": {
+        "videoCaption": "Position de chargement des rayons et séquence d'essai de traction.",
+        "photoCaption": "Fixation des rayons et état de la zone chargée."
+      },
+      "purpose": "Évalue la capacité de la jante à résister à la tension des trous de rayons sous des charges statiques et dynamiques, garantissant ainsi la durabilité et la sécurité des interfaces de rayons.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fixez la jante dans le dispositif de test et appliquez des boulons standardisés ou des dispositifs de traction aux emplacements des trous de rayons.",
+        "Appliquez une charge de traction statique à chaque trou de rayon, généralement 1000-1200 N (environ 100-120 kgf), et maintenez-la pendant une durée spécifiée (par exemple, 1 minute).",
+        "Effectuer une charge de traction cyclique dynamique, par exemple en appliquant des forces alternées de 600-800 N sur 100,000 cycles pour simuler des variations à long terme de la tension des rayons pendant la conduite."
+      ],
+      "criteria": [
+        "Aucune fissure, fracture ou défaillance structurelle permanente ne doit se produire autour des trous de rayons.",
+        "La déformation locale doit rester dans les limites spécifiées (par exemple, changement de diamètre de trou ≤ 0.2 mm).",
+        "Après les tests, la jante doit conserver toutes ses fonctionnalités, garantissant une installation et une utilisation sûres des rayons."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Test des pièces de coupe de jante",
+      "media": {
+        "videoCaption": "Échantillonnage, inspection et mesure de sections de jante.",
+        "photoCaption": "Coupes transversales de jante, stratification interne et détails de l'épaisseur de paroi."
+      },
+      "purpose": "Analysez les sections transversales de la jante en coupant une partie pour évaluer les caractéristiques internes et externes, en garantissant le respect des normes dimensionnelles et de qualité.",
+      "method": [
+        "Coupez des sections représentatives de la jante aux points critiques (par exemple, zone de trou de rayon, section de joint, surface de freinage).",
+        "Examiner les coupes transversales sous grossissement ou avec des outils de mesure de précision.",
+        "Identifiez les bavures, les arêtes vives, les irrégularités ou les écarts dans l'épaisseur de la paroi, la répartition des matériaux ou les spécifications dimensionnelles.",
+        "Comparez les mesures avec les tolérances de conception (par exemple, épaisseur de paroi ± 0.1 mm, diamètre du trou ± 0.05 mm)."
+      ],
+      "criteria": [
+        "Pas de bavures ni d'arêtes vives qui pourraient compromettre la sécurité des rayons ou des pneus.",
+        "Les écarts dimensionnels doivent rester dans les tolérances spécifiées.",
+        "Les surfaces internes et externes doivent être lisses et cohérentes, sans vides, fissures ou inclusions.",
+        "Les sections de jante doivent démontrer leur uniformité et leur conformité aux normes de qualité avant d'être approuvées pour la production en série."
+      ]
+    },
+    "xray": {
+      "title": "Contrôle de planéité aux rayons X",
+      "media": {
+        "videoCaption": "Positionnement aux rayons X, imagerie et inspection de la structure interne.",
+        "photoCaption": "Images radiographiques pour vérifier la structure interne et la planéité."
+      },
+      "purpose": "Évaluez la planéité interne et l'uniformité structurelle de la jante à l'aide d'une imagerie aux rayons X haute résolution. Ce test non destructif garantit que les vices cachés ne compromettent pas les performances ou la sécurité.",
+      "method": [
+        "Placer la jante dans un système d'inspection à rayons X à haute résolution.",
+        "Capturez des images en coupe transversale et de profil complet de la jante pour évaluer la géométrie interne.",
+        "Analysez les images pour détecter des incohérences telles que des déformations, des vides, des inclusions ou une répartition inégale des matériaux.",
+        "Comparez les résultats avec les spécifications de conception (par exemple, tolérance de planéité ≤ 0.2 mm, épaisseur de paroi uniforme dans ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Aucun vide interne, fissure ou inclusion qui pourrait affaiblir la structure de la jante.",
+        "Les écarts de planéité doivent rester dans les tolérances spécifiées.",
+        "La répartition des matériaux doit être uniforme, garantissant une résistance et une durabilité constantes.",
+        "La jante doit passer l'inspection sans nécessiter d'échantillonnage destructif, confirmant ainsi la qualité de la production."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Avis de non-responsabilité",
+    "body": {
+      "0": "Nous sélectionnons un seul échantillon pour chaque rapport de test et les résultats varieront probablement en fonction du changement des diamètres de jante. Veuillez noter que les différences entre les modèles dans les résultats des tests sont spécialement conçues par nos ingénieurs pour les utilisations prévues.",
+      "1": "Tous les résultats des tests de cette section sont basés sur nos critères de laboratoire et sont mis en œuvre dans nos installations de test bien établies. Notre équipe est uniquement responsable des résultats des tests eux-mêmes, qui ne sont pas destinés à une comparaison avec d'autres marques ou à d'autres égards."
+    }
+  }
+}

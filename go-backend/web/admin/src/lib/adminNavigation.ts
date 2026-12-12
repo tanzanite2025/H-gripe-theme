@@ -95,6 +95,7 @@ export const adminNavigationItems: AdminNavigationItem[] = [
       { id: 'catalog-brands', path: '/catalog/brands', routeName: 'CatalogProductBrands', label: '商品品牌' },
       { id: 'catalog-categories', path: '/catalog/categories', routeName: 'CatalogProductCategories', label: '商品分类' },
       { id: 'catalog-information-templates', path: '/catalog/information-templates', routeName: 'CatalogProductInformationTemplates', label: '产品信息模板' },
+      { id: 'catalog-product-riding-uses', path: '/catalog/product-riding-uses', routeName: 'CatalogProductRidingUses', label: '适用骑行场景' },
       { id: 'catalog-fulfillment-requirements', path: '/catalog/fulfillment-requirements', routeName: 'CatalogProductFulfillmentRequirements', label: '产品履约要求', icon: ShieldCheck },
       { id: 'catalog-customs-classifications', path: '/catalog/customs-classifications', routeName: 'CatalogCustomsClassifications', label: '清关资料中心', icon: FileSearch },
       { id: 'catalog-home-main-products', path: '/catalog/home-main-products', routeName: 'CatalogHomeMainProducts', label: '首页主力产品', icon: Package, permission: 'content:view' },
@@ -413,6 +414,16 @@ export const adminNavigationItems: AdminNavigationItem[] = [
       { id: 'social-x', path: '/social/x', routeName: 'SocialX', label: 'X' },
       { id: 'social-reddit', path: '/social/reddit', routeName: 'SocialReddit', label: 'Reddit' },
       { id: 'social-publications', path: '/social/publications', routeName: 'SocialPublications', label: '发布记录' },
+    ],
+  },
+  {
+    id: 'partnership-inquiries',
+    code: 'PARTNERSHIPS',
+    label: '合作咨询',
+    icon: Globe2,
+    permission: 'partnership_inquiry:view',
+    children: [
+      { id: 'partnership-inquiries-inbox', path: '/partnership/inquiries', routeName: 'GlobalPartnershipInquiries', label: '合作申请' },
     ],
   },
   {

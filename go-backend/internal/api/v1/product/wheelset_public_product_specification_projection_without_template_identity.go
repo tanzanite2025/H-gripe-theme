@@ -8,6 +8,14 @@ import (
 )
 
 func publicWheelsetSpecificationValues(specification *productdomain.WheelsetSpecification, locale string) []PublicProductSpecValue {
+	return publicWheelsetSpecificationValuesWithRidingUseLabels(specification, locale, nil)
+}
+
+func publicWheelsetSpecificationValuesWithRidingUseLabels(
+	specification *productdomain.WheelsetSpecification,
+	locale string,
+	ridingUseLabels map[string]string,
+) []PublicProductSpecValue {
 	if specification == nil {
 		return nil
 	}
@@ -39,26 +47,21 @@ func publicWheelsetSpecificationValues(specification *productdomain.WheelsetSpec
 
 	appendWheelRows := func(position, englishPrefix, chinesePrefix string, wheel productdomain.WheelsetProductWheelSpecification, includeFreehub bool) {
 		appendRow(position+"-wheel-size", englishPrefix+" wheel size", chinesePrefix+"轮轮径", wheel.WheelSize, "")
-		if len(wheel.SpokeHoleCounts) > 0 {
-			counts := make([]string, 0, len(wheel.SpokeHoleCounts))
-			for _, count := range wheel.SpokeHoleCounts {
-				if count > 0 {
-					counts = append(counts, strconv.Itoa(count))
-				}
-			}
-			appendRow(position+"-spoke-hole-count", englishPrefix+" spoke hole counts", chinesePrefix+"轮支持孔数", strings.Join(counts, ", "), "holes")
+		if wheel.SpokeHoleCount > 0 {
+			appendRow(position+"-spoke-hole-count", englishPrefix+" spoke hole count", chinesePrefix+"轮辐条孔数", strconv.Itoa(wheel.SpokeHoleCount), "holes")
 		}
-		appendRow(position+"-lacing-pattern", englishPrefix+" lacing patterns", chinesePrefix+"轮支持编法", strings.Join(wheel.LacingPatterns, ", "), "")
+		appendRow(position+"-left-side-lacing-pattern", englishPrefix+" left-side lacing pattern", chinesePrefix+"轮左侧辐条编法", wheel.LeftSideLacingPattern, "")
+		appendRow(position+"-right-side-lacing-pattern", englishPrefix+" right-side lacing pattern", chinesePrefix+"轮右侧辐条编法", wheel.RightSideLacingPattern, "")
 		appendMeasurement(position+"-bead-seat-diameter", englishPrefix+" bead seat diameter (BSD)", chinesePrefix+"轮 BSD", wheel.BeadSeatDiameterMM, "mm")
-		appendRow(position+"-material", englishPrefix+" material", chinesePrefix+"轮材质", wheel.Material, "")
+		appendRow(position+"-rim-material", englishPrefix+" rim material", chinesePrefix+"轮车圈材质", wheel.RimMaterial, "")
+		appendRow(position+"-hub-material", englishPrefix+" hub material", chinesePrefix+"轮花鼓材质", wheel.HubMaterial, "")
+		appendRow(position+"-spoke-material", englishPrefix+" spoke material", chinesePrefix+"轮辐条材质", wheel.SpokeMaterial, "")
 		appendRow(position+"-brake-interface", englishPrefix+" brake interface", chinesePrefix+"轮制动接口", wheel.BrakeInterface, "")
 		appendRow(position+"-rim-profile", englishPrefix+" rim profile", chinesePrefix+"轮胎圈结构", wheel.RimProfile, "")
 		appendRow(position+"-tire-system", englishPrefix+" tire system", chinesePrefix+"轮轮胎系统", wheel.TireSystem, "")
 		appendMeasurement(position+"-rim-depth", englishPrefix+" rim depth", chinesePrefix+"轮框高", wheel.RimDepthMM, "mm")
 		appendMeasurement(position+"-rim-internal-width", englishPrefix+" rim internal width", chinesePrefix+"轮内宽", wheel.RimInternalWidthMM, "mm")
 		appendMeasurement(position+"-rim-external-width", englishPrefix+" rim external width", chinesePrefix+"轮外宽", wheel.RimExternalWidthMM, "mm")
-		appendRow(position+"-hub-interface", englishPrefix+" hub interface", chinesePrefix+"轮花鼓接口", wheel.HubInterface, "")
-
 		if includeFreehub {
 			appendRow("rear-freehub-body", "Rear freehub body", "后轮塔基", wheel.FreehubBody, "")
 		}
@@ -69,7 +72,7 @@ func publicWheelsetSpecificationValues(specification *productdomain.WheelsetSpec
 
 	appendWheelRows("front", "Front", "前", specification.FrontWheel, false)
 	appendWheelRows("rear", "Rear", "后", specification.RearWheel, true)
-	if labels := productdomain.ProductRidingUseDisplayLabels(specification.RidingUses, locale); len(labels) > 0 {
+	if labels := productRidingUseDisplayLabels(specification.RidingUses, locale, ridingUseLabels); len(labels) > 0 {
 		appendRow("riding-uses", "Intended riding uses", "适用骑行场景", strings.Join(labels, " / "), "")
 	}
 	appendMeasurement("net-weight", "Wheelset net weight", "整组净重", specification.NetWeightG, "g")

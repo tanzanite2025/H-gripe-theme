@@ -1,0 +1,106 @@
+{
+  "title": "Standard di tensione dei raggi delle ruote",
+  "intro": {
+    "before": "La tensione è l'anima di una ruota. Personalizziamo la tensione in base a",
+    "riderWeight": "Peso del ciclista",
+    "betweenRiderAndUsage": ",",
+    "usage": "Utilizzo",
+    "betweenUsageAndRim": ", e",
+    "rimMaterial": "Materiale del cerchio",
+    "after": "per bilanciare rigidità, durata e comfort."
+  },
+  "image": {
+    "alt": "Distribuzione della tensione dei raggi delle ruote",
+    "caption": "Workshop: Riferimento alla distribuzione della tensione"
+  },
+  "assemblyLink": "Controlla la guida all'assemblaggio delle ruote",
+  "weight": {
+    "title": "Effetto del peso del ciclista",
+    "items": [
+      {
+        "label": "Carico statico:",
+        "body": "Quando un ciclista di peso 75 kg guida la ruota, la tensione nei raggi superiori aumenta di circa 15%, mentre la tensione nei raggi inferiori diminuisce durante il ciclo di detensionamento."
+      },
+      {
+        "label": "Ciclisti più pesanti:",
+        "body": "I ciclisti più pesanti necessitano di una tensione di base più elevata e di raggi più spessi (14G) per evitare che i raggi si allentino, causando cedimenti per fatica."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Standard per utilizzo",
+    "items": [
+      {
+        "label": "Corse su strada",
+        "body": "Focus ad elevata rigidità. 120-130kgf (lato guida)."
+      },
+      {
+        "label": "MTB/terra",
+        "body": "Focus sulla durabilità. Tensione leggermente inferiore per la conformità e l'assorbimento degli urti."
+      },
+      {
+        "label": "Touring/Pendolarismo",
+        "body": "Focus sull'affidabilità. Tensione moderata, raggi più spessi."
+      }
+    ]
+  },
+  "table": {
+    "title": "Tensione consigliata lato trasmissione (kgf)",
+    "unit": "Unità: kgf",
+    "headers": {
+      "riderWeight": "Peso del ciclista",
+      "road": "Corse su strada",
+      "mtb": "MTB",
+      "touring": "Touring"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Nota:",
+    "note": "Questi sono valori di base per i raggi Drive-Side. La tensione del lato opposto alla trasmissione è in genere 60-70% del lato trasmissione, determinata dalla geometria del mozzo. La tensione massima per i cerchi in carbonio è solitamente ~135kgf; Cerchi in lega ~125kgf."
+  },
+  "process": {
+    "title": "Il nostro processo di costruzione del workshop",
+    "steps": [
+      {
+        "title": "1. Calcolo della linea di base",
+        "body": "Determinare l'intervallo di tensione di base in base alla classificazione del peso del ciclista."
+      },
+      {
+        "title": "2. Regolazione dell'utilizzo",
+        "body": "Regolare la rigidità (Strada) o la conformità (MTB)."
+      },
+      {
+        "title": "3. Controllo del limite massimo di tensione dei raggi",
+        "body": "Assicurarsi che il target non superi i limiti del cerchio (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Sollievo dallo stress e bilanciamento",
+        "body": "Cicli di destressamento ripetuti per garantire che la tensione non cali dopo la prima corsa."
+      }
+    ]
+  }
+}

@@ -32,6 +32,16 @@
       <!-- FAQ page filters -->
       <aside class="faqs-sidebar" :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')">
         <div class="faqs-sidebar__label">{{ t('supportFaqs.ui.pagesLabel', 'FAQ pages') }}</div>
+        <select
+          v-model="activePageId"
+          class="faqs-mobile-page-select"
+          :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')"
+        >
+          <option value="all">{{ t('supportFaqs.ui.all') }}</option>
+          <option v-for="page in allPages" :key="page.pageId" :value="page.pageId">
+            {{ page.title || page.pageId }}
+          </option>
+        </select>
         <div class="faqs-tabs">
           <button
             type="button"
@@ -176,7 +186,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   width: 100%;
   max-width: none;
   margin: 0 auto;
-  padding-inline: 1rem;
+  padding-inline: 6px;
   box-sizing: border-box;
 }
 
@@ -184,6 +194,10 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 .faqs-sidebar__label,
 .faqs-tabs__index,
 .faqs-tabs__dot {
+  display: none;
+}
+
+.faqs-mobile-page-select {
   display: none;
 }
 
@@ -478,6 +492,29 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
     grid-column: 2;
     background: var(--tz-card-surface);
     border-color: rgba(20, 32, 43, 0.14);
+  }
+}
+
+@media (max-width: 767px) {
+  .faqs-sidebar {
+    margin-bottom: 1.25rem;
+  }
+
+  .faqs-mobile-page-select {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid rgba(148, 163, 184, 0.35);
+    border-radius: 9999px;
+    background: var(--tz-card-surface);
+    color: var(--tz-text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  .faqs-tabs {
+    display: none;
   }
 }
 

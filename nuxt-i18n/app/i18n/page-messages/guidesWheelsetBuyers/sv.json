@@ -1,0 +1,43 @@
+{
+  "title": "Köpguide för hjulset",
+  "seo": {
+    "description": "Välj cykelhjulset för väg-, grus- eller MTB-åkning. Kontrollera däck- och frinavskompatibilitet, hjulsäkerhet, anpassade byggnadstjänster och finishalternativ.",
+    "sections": {
+      "overview": {
+        "description": "Jämför väg-, grus- och MTB hjuluppsättningar efter körbehov. Kontrollera fälg- och däckpassform, axel- och frinavskompatibilitet och specialbyggda alternativ innan du köper."
+      },
+      "safety-instructions": {
+        "description": "Granska säkerhetskontroller för cykelhjulset för installation, däcktryck, ekerspänning och underhåll, inklusive när du ska söka professionell inspektion."
+      },
+      "sample-assembly": {
+        "description": "Utforska cykelhjulsbyggen och specialbyggen: servicetäckning, mulletuppsättningar, ersättningshjul, blandade fälgar, medföljande delar och monteringsavgifter."
+      },
+      "appearance-logo": {
+        "description": "Jämför kolfiberhjuluppsättningar, dekaler och lasergraverade logotyper. Utforska anpassningsalternativ och exempel på utseende innan du väljer ditt hjulset."
+      }
+    }
+  },
+  "feedbackTitle": "Dela din feedback eller lämna ett meddelande om Wheelset Buyers Guide",
+  "tabs": {
+    "overview": {
+      "description": "Börja här för att köpa hjulset och nyckelkontroller."
+    },
+    "safetyInstructions": {
+      "description": "Grundläggande säkerhetskontroller före körning och service."
+    },
+    "sampleAssembly": {
+      "description": "Hjulbyggnadsservice, mulletuppsättningar, enkelhjulsbyten, blandade fälgar och avgifter."
+    },
+    "appearanceLogo": {
+      "description": "Anteckningar om dekal, finish och logotypanpassning."
+    },
+    "chooseFreehub": {
+      "label": "Välj freehub",
+      "description": "Val av frinav och kompatibilitet med drivlinor."
+    },
+    "spokeLacingTopology": {
+      "label": "Eker snörning topologi referens",
+      "description": "Inspektera mappning av fälghål, G3 och uniform 2:1 topologier och referenser för flänsgeometri."
+    }
+  }
+}

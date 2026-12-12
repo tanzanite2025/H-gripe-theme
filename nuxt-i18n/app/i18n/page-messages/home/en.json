@@ -1,10 +1,10 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
+    "title": "Carbon Rims & Wheelsets, Crafted with Care",
     "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
+    "title": "Crafted with Care",
     "welcome": "WELCOME!",
     "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
     "stackAriaLabel": "Hero image cards",
@@ -23,7 +23,33 @@
     "cta": {
       "shop": "Shop",
       "about": "About",
-      "pictureWarehouse": "Gallery"
+      "pictureWarehouse": "Gallery",
+      "findWheelset": "Find my wheelset",
+      "shopBestSellers": "Shop best sellers"
+    }
+  },
+  "purchasePath": {
+    "eyebrow": "Buying path",
+    "title": "Not sure which wheelset fits?",
+    "cards": {
+      "fitGuide": {
+        "title": "Need a fit check?",
+        "description": "Use the buyers guide when you want a clearer match before spending.",
+        "action": "Open guide"
+      },
+      "contactSupport": {
+        "title": "Contact support",
+        "description": "Open QuickBuy support options to email us or continue in a service chat about your wheelset configuration.",
+        "action": "Email or chat with support"
+      },
+      "quickBuy": {
+        "title": "Choose your QuickBuy path",
+        "description": "Know your specs already, or need help finding them? Choose the route that matches your situation.",
+        "actions": {
+          "directSelect": "I know my specs",
+          "findBikeSpecs": "Find my bike specs"
+        }
+      }
     }
   },
   "trust": {
@@ -209,41 +235,7 @@
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "eyebrow": "Featured wheelsets",
-    "heading": "Featured wheelsets",
-    "description": "See our featured wheelsets, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    }
-  },
+
   "wheelsetStandards": {
     "eyebrow": "Wheelset standards",
     "title": "Know what is checked before it ships",
@@ -353,6 +345,7 @@
     "title": "Ready to Build Your Next Set?",
     "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
     "primary": "Shop",
-    "secondary": "Gallery"
+    "secondary": "Gallery",
+    "availableForWork": "Available for work"
   }
 }

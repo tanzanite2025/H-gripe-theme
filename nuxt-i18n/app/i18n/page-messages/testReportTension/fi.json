@@ -1,0 +1,106 @@
+{
+  "title": "Pyörän pinnan kireys standardi",
+  "intro": {
+    "before": "Jännitys on pyörän sielu. Räätälöimme jännityksen sen perusteella",
+    "riderWeight": "Ratsastajan paino",
+    "betweenRiderAndUsage": ",",
+    "usage": "Käyttö",
+    "betweenUsageAndRim": ", ja",
+    "rimMaterial": "Vanteen materiaali",
+    "after": "jäykkyyden, kestävyyden ja mukavuuden tasapainottamiseksi."
+  },
+  "image": {
+    "alt": "Pyörän pinnan jännityksen jakautuminen",
+    "caption": "Työpaja: Jännitteen jakautumisen viite"
+  },
+  "assemblyLink": "Tarkista pyöräkerran asennusopas",
+  "weight": {
+    "title": "Ratsastajan painon vaikutus",
+    "items": [
+      {
+        "label": "Staattinen kuormitus:",
+        "body": "Kun 75 kg painava pyöräilijä ajaa pyörää, yläpinnojen jännitys kasvaa noin 15%, kun taas alempien pinnojen jännitys vähenee jännityksenpoistojakson aikana."
+      },
+      {
+        "label": "Raskaammat pyöräilijät:",
+        "body": "Raskaammat pyöräilijät tarvitsevat suuremman perusjännityksen ja paksummat pinnat (14G), jotta pinnat eivät löysty, mikä voi aiheuttaa väsymisvaurioita."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Vakiokäytön mukaan",
+    "items": [
+      {
+        "label": "Road Racing",
+        "body": "Korkean jäykkyyden tarkennus. 120-130kgf (Drive Side)."
+      },
+      {
+        "label": "MTB / sora",
+        "body": "Kestävyyden painopiste. Hieman pienempi jännitys mukavuuden ja iskunvaimennusta varten."
+      },
+      {
+        "label": "Retkeily / työmatkat",
+        "body": "Luotettavuus painopiste. Kohtalainen jännitys, paksummat pinnat."
+      }
+    ]
+  },
+  "table": {
+    "title": "Suositeltu vetopuolen kireys (kgf)",
+    "unit": "Yksikkö: kgf",
+    "headers": {
+      "riderWeight": "Ratsastajan paino",
+      "road": "Road Racing",
+      "mtb": "MTB",
+      "touring": "Touring"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Huomautus:",
+    "note": "Nämä ovat Drive-Side pinnojen perusarvoja. Ei-vetopuolen jännitys on tyypillisesti 60-70% vetopuolesta, määräytyy navan geometrian mukaan. Hiilivanteiden enimmäiskiristys on yleensä ~135kgf; Kevytmetallivanteet ~125kgf."
+  },
+  "process": {
+    "title": "Työpajamme rakennusprosessi",
+    "steps": [
+      {
+        "title": "1. Perustason laskenta",
+        "body": "Määritä perusjännitysalue ajajan painoluokituksen perusteella."
+      },
+      {
+        "title": "2. Käytön säätö",
+        "body": "Säädä jäykkyys (tie) tai mukavuus (MTB)."
+      },
+      {
+        "title": "3. Pinnojen enimmäisjännitysrajan tarkistus",
+        "body": "Varmista, että tavoite ei ylitä vanteen rajoja (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Stressin lievitys ja tasapainotus",
+        "body": "Toistuvat stressinpoistosyklit varmistaakseen, että jännitys ei laske ensimmäisen ajon jälkeen."
+      }
+    ]
+  }
+}

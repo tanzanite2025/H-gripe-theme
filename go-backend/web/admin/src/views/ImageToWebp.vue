@@ -16,7 +16,7 @@
           {{ t('imageToWebp.chooseAnother') }}
         </Button>
         <Button
-          v-if="outputPreviewUrl"
+          v-if="isFinalized"
           size="sm"
           :disabled="converting"
           @click="downloadWebp"
@@ -27,7 +27,7 @@
       </template>
     </AdminPageHeader>
 
-    <div class="grid min-h-0 gap-4 xl:grid-cols-[minmax(0,1fr)_20rem]">
+    <div class="grid min-h-0 gap-4">
       <Card class="min-h-0">
         <CardHeader class="border-b">
           <div class="flex min-w-0 items-start justify-between gap-3">
@@ -118,9 +118,10 @@
                 </div>
                 <span
                   v-if="outputPreviewUrl"
-                  class="shrink-0 rounded-full bg-emerald-500/10 px-2 py-1 font-mono text-[14px] font-black text-emerald-700"
+                  class="shrink-0 rounded-full px-2 py-1 font-mono text-[14px] font-black"
+                  :class="hasCurrentPreview ? 'bg-emerald-500/10 text-emerald-700' : 'bg-amber-500/10 text-amber-700'"
                 >
-                  {{ t('imageToWebp.ready') }}
+                  {{ isFinalized ? t('imageToWebp.ready') : hasCurrentPreview ? t('imageToWebp.previewReady') : t('imageToWebp.previewOutdated') }}
                 </span>
               </div>
 
@@ -172,7 +173,7 @@
         </CardHeader>
 
         <CardContent class="p-4">
-          <form class="space-y-5" @submit.prevent="convertCurrent">
+          <form class="grid gap-5 sm:grid-cols-2 xl:grid-cols-4" @submit.prevent="previewCurrent">
             <label class="grid gap-1.5">
               <span class="flex items-center justify-between gap-3 text-[14px] font-black uppercase tracking-wider">
                 <span>{{ t('imageToWebp.quality') }}</span>
@@ -185,9 +186,10 @@
                   min="10"
                   max="100"
                   step="1"
+                  :disabled="!sourceFile || converting"
                   class="h-2 w-full cursor-pointer accent-primary"
                 />
-                <Input v-model.number="settings.quality" type="number" min="10" max="100" step="1" class="text-right" />
+                <Input v-model.number="settings.quality" type="number" min="10" max="100" step="1" :disabled="!sourceFile || converting" class="text-right" />
               </div>
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageToWebp.qualityHelp') }}</span>
             </label>
@@ -230,16 +232,22 @@
               <span class="text-[14px] font-bold leading-4 text-muted-foreground">{{ t('imageToWebp.outputSizeHelp') }}</span>
             </div>
 
-            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[14px] font-bold leading-4 text-emerald-800">
+            <div class="flex items-start gap-2 border border-emerald-500/20 bg-emerald-500/5 px-3 py-2.5 text-[14px] font-bold leading-4 text-emerald-800 xl:col-span-2">
               <ShieldCheck class="mt-0.5 size-4 shrink-0" />
               <span>{{ t('imageToWebp.localOnly') }}</span>
             </div>
 
-            <Button class="w-full" size="lg" type="submit" :disabled="!sourceFile || converting">
-              <LoaderCircle v-if="converting" class="size-4 animate-spin" />
-              <ImageDown v-else class="size-4" />
-              {{ converting ? t('imageToWebp.processing') : t('imageToWebp.convert') }}
-            </Button>
+            <div class="grid grid-cols-2 gap-2 sm:col-span-2 xl:col-span-4">
+              <Button class="w-full" variant="outline" size="lg" type="submit" :disabled="!sourceFile || converting">
+                <LoaderCircle v-if="converting" class="size-4 animate-spin" />
+                <ImageDown v-else class="size-4" />
+                {{ converting ? t('imageToWebp.processing') : t('imageToWebp.preview') }}
+              </Button>
+              <Button class="w-full" size="lg" type="button" :disabled="!hasCurrentPreview || converting" @click="finalizeConversion">
+                <ImageDown class="size-4" />
+                {{ t('imageToWebp.convert') }}
+              </Button>
+            </div>
           </form>
         </CardContent>
       </Card>
@@ -248,7 +256,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, reactive, ref } from 'vue'
 import { Download, ImageDown, ImagePlus, LoaderCircle, RotateCcw, ShieldCheck, TriangleAlert } from '@lucide/vue'
 import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import { Button } from '@/components/ui/button'
@@ -283,6 +291,17 @@ const settings = reactive<WebpSettings>({
   targetHeight: null,
 })
 
+const previewSettingsSignature = ref('')
+const finalizedSettingsSignature = ref('')
+const getCurrentSettingsSignature = (): string => JSON.stringify([
+  settings.quality,
+  settings.targetWidth,
+  settings.targetHeight,
+])
+const hasCurrentPreview = computed(() => Boolean(previewSettingsSignature.value)
+  && previewSettingsSignature.value === getCurrentSettingsSignature())
+const isFinalized = computed(() => hasCurrentPreview.value
+  && finalizedSettingsSignature.value === previewSettingsSignature.value)
 const outputBytes = computed(() => outputBlob.value?.size || 0)
 const outputPreviewStyle = computed<Record<string, string>>(() => {
   if (!outputWidth.value || !outputHeight.value) return {}
@@ -294,19 +313,8 @@ const outputPreviewStyle = computed<Record<string, string>>(() => {
   }
 })
 
-let scheduledConversionTimer: number | null = null
-let syncingSettings = false
-
-const clearScheduledConversion = (): void => {
-  if (scheduledConversionTimer === null) return
-  window.clearTimeout(scheduledConversionTimer)
-  scheduledConversionTimer = null
-}
-
 const syncSettings = (updates: Partial<WebpSettings>): void => {
-  syncingSettings = true
   Object.assign(settings, updates)
-  syncingSettings = false
 }
 
 const revokeObjectURL = (url: string): void => {
@@ -317,6 +325,8 @@ const releaseOutput = (): void => {
   revokeObjectURL(outputPreviewUrl.value)
   outputPreviewUrl.value = ''
   outputBlob.value = null
+  previewSettingsSignature.value = ''
+  finalizedSettingsSignature.value = ''
 }
 
 const replaceOutput = (blob: Blob, width: number, height: number): void => {
@@ -326,6 +336,8 @@ const replaceOutput = (blob: Blob, width: number, height: number): void => {
   outputWidth.value = width
   outputHeight.value = height
   outputPreviewUrl.value = nextUrl
+  previewSettingsSignature.value = getCurrentSettingsSignature()
+  finalizedSettingsSignature.value = ''
   if (previousUrl) {
     void nextTick(() => revokeObjectURL(previousUrl))
   }
@@ -457,7 +469,7 @@ const chooseFile = async (file: File | null): Promise<void> => {
       targetWidth: normalizeDimension(null, sourceWidth.value),
       targetHeight: normalizeDimension(null, sourceHeight.value),
     })
-    await convertImage(image, runID)
+    // File selection loads source dimensions only. Preview generation is explicit.
   } catch (error) {
     if (runID === conversionRunID.value) {
       errorMessage.value = error instanceof Error && error.message === 'webp-unsupported'
@@ -469,7 +481,7 @@ const chooseFile = async (file: File | null): Promise<void> => {
   }
 }
 
-const convertCurrent = async (): Promise<void> => {
+const previewCurrent = async (): Promise<void> => {
   if (!sourceFile.value || !sourcePreviewUrl.value) {
     errorMessage.value = t('imageToWebp.noFile')
     return
@@ -479,6 +491,8 @@ const convertCurrent = async (): Promise<void> => {
   const runID = ++conversionRunID.value
   converting.value = true
   errorMessage.value = ''
+  previewSettingsSignature.value = ''
+  finalizedSettingsSignature.value = ''
 
   try {
     const image = await loadImage(sourcePreviewUrl.value)
@@ -497,17 +511,10 @@ const convertCurrent = async (): Promise<void> => {
   }
 }
 
-const scheduleConvertCurrent = (): void => {
-  clearScheduledConversion()
-  scheduledConversionTimer = window.setTimeout(() => {
-    scheduledConversionTimer = null
-    if (!sourceFile.value || !sourcePreviewUrl.value) return
-    if (converting.value) {
-      scheduleConvertCurrent()
-      return
-    }
-    void convertCurrent()
-  }, 260)
+const finalizeConversion = (): void => {
+  if (!hasCurrentPreview.value || !outputPreviewUrl.value) return
+  finalizedSettingsSignature.value = previewSettingsSignature.value
+  downloadWebp()
 }
 
 const triggerFilePicker = (): void => {
@@ -546,7 +553,6 @@ const downloadWebp = (): void => {
 
 const resetTool = (): void => {
   ++conversionRunID.value
-  clearScheduledConversion()
   converting.value = false
   sourceFile.value = null
   releaseSourcePreview()
@@ -564,18 +570,8 @@ const resetTool = (): void => {
   if (fileInput.value) fileInput.value.value = ''
 }
 
-watch(
-  () => [settings.quality, settings.targetWidth, settings.targetHeight],
-  () => {
-    if (syncingSettings || !sourceFile.value || !sourcePreviewUrl.value) return
-    scheduleConvertCurrent()
-  },
-  { flush: 'sync' },
-)
-
 onBeforeUnmount(() => {
   ++conversionRunID.value
-  clearScheduledConversion()
   releaseSourcePreview()
   releaseOutput()
 })

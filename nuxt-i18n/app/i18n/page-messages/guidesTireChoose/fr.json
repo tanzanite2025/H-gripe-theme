@@ -1,0 +1,309 @@
+{
+  "title": "Comment choisir le bon pneu",
+  "tabs": {
+    "ariaLabel": "Sections de guidage pour pneus et jantes",
+    "calculation": "Calcul",
+    "simulation": "Simulation",
+    "reference": "DT Référence suisse",
+    "schwalbeReference": "Référence Schwalbe"
+  },
+  "schwalbeReference": {
+    "title": "Pneu Schwalbe et largeur de jante intérieure référence",
+    "source": "Publié par Schwalbe · ETRTO 2024 · mai 2024",
+    "description": "Ce tableau répertorie les combinaisons possibles de largeurs de pneus et de largeurs intérieures de jante à des fins de comparaison. Les tailles répertoriées sont des combinaisons de largeurs possibles, plutôt que des choix également adaptés. Voir l'onglet calcul pour connaître la meilleure taille.",
+    "hooklessTitle": "Exigences en matière de pneus pour les jantes latérales droites/sans crochet",
+    "hooklessRestriction": "Les jantes latérales sans crochet ou droites ne peuvent être combinées qu'avec des pneus TLE / TLR (Tubeless Easy / Tubeless Ready), qu'ils soient utilisés sans chambre à air ou avec chambre à air. Cela s'applique aux vélos VTT, Gravel/Cross, City/Touring et Route.",
+    "tableCaption": "Schwalbe / ETRTO 2024 combinaisons de largeurs possibles",
+    "tireWidthHeader": "Largeur du pneu (mm)",
+    "rimWidthHeader": "Largeur intérieure de jante possible (mm)",
+    "manufacturerNote": "Remarque d'origine : tenez toujours compte des spécifications de pression d'air maximale et de type de pneu (Tubeless / Type de chambre à air) du fabricant de jantes.",
+    "originalPageTitle": "Graphique PDF original",
+    "originalPageAlt": "Combinaisons possibles de pneus et de largeurs de jante intérieures ETRTO 2024 de Schwalbe : 13 rangées de largeur de pneu, 19 colonnes de largeur de jante, exigences relatives aux pneus sans crochets et date de publication de 05/2024",
+    "originalPageCaption": "Tableau Schwalbe original · Norme ETRTO 2024 · 05/2024",
+    "datasetName": "Schwalbe a publié l'ETRTO 2024, combinaisons possibles de largeurs de pneus et de jantes intérieures",
+    "datasetDescription": "Treize rangées de combinaisons possibles transcrites du PDF de Schwalbe de mai 2024, couvrant des largeurs de pneus de 20 à 132 mm et des largeurs de jante intérieures de 15 à 100 mm. Cette référence conserve l'exigence originale du TLE/TLR sans crochet et la note du fabricant."
+  },
+  "engineering": {
+    "eyebrow": "Aperçu du couplage",
+    "title": "Simulation d'ajustement de pneus et de jantes",
+    "description": "Choisissez un système de jante, une largeur intérieure et une largeur de pneu pour voir les proportions et l'état d'ajustement de cette paire. Les règles d'ajustement sont automatiquement mises en correspondance et le diagramme conserve les dimensions sélectionnées.",
+    "sourceBadge": "Section transversale et état d'ajustement",
+    "board": {
+      "statusSource": "Appariement des largeurs : ISO 5775-1:2023 · Le diagramme montre la combinaison sélectionnée",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Bloc modèle · hors plage de référence",
+          "recommended": "[OK] POINT DOUX OPTIMAL",
+          "reference": "[ALERTE] ALERTE · PLAGE DE TOLÉRANCE"
+        },
+        "criticalBelow": ": le pneu {tireWidth} mm est en dessous de la ligne de départ {tireWidth} mm du modèle pour une jante {tireWidth} mm, ce résultat ne doit donc pas être utilisé comme approbation d'installation. Un système sans crochet nécessite également une vérification exacte de la compatibilité TLE/sans crochet du fabricant de jantes et de pneus.",
+        "criticalAbove": ": le pneu {tireWidth} mm dépasse la limite {tireWidth} mm du modèle pour une jante {tireWidth} mm, ce résultat ne doit donc pas être utilisé comme approbation d'installation. Vérifiez les limites exactes des jantes, des pneus et du cadre auprès de leurs fabricants.",
+        "recommended": "La jante {rimWidth} mm et le pneu {rimWidth}C se trouvent à l'intérieur de la fenêtre recommandée du modèle ({rimWidth} – {rimWidth} mm), donnant au talon une charge uniforme et une transition de section plus stable.",
+        "reference": "The {rimWidth} mm rim and {tireWidth}C tire sit inside the engineering reference range ({allowedMin}–{allowedMax} mm), outside the preferred sweet spot. Respect the {maxBar} bar pressure limit and check the exact model documentation.",
+        "empty": "Entrez une largeur de pneu entière valide pour voir l'état de sécurité."
+      },
+      "metrics": {
+        "pressureLabel": "Référence de pression",
+        "pressureNote": "Référence du modèle uniquement · Il ne s'agit pas d'une limite du fabricant de jantes ou de pneus",
+        "tubeLabel": "Chambre à air recommandée",
+        "certificationLabel": "Exigence de compatibilité des pneus",
+        "certification": {
+          "hookless": "Vérifier la compatibilité TLE / hookless",
+          "hooked": "Vérifier la compatibilité TC / pneu"
+        },
+        "certificationNote": {
+          "hookless": "Suivez la documentation exacte du fabricant de jantes et de pneus",
+          "hooked": "Suivez la documentation exacte du fabricant de jantes et de pneus"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (ou Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (ou Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (ou Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Chambre à air pour snow/fat bike adaptée à la taille exacte du pneu"
+        }
+      },
+      "aero": {
+        "title": "Percée aéro : la règle du rinçage à 105 % et le calcul de la largeur des pneus",
+        "source": "JOSH POERTNER / Principe de soufflerie SILCA",
+        "intro": "ISO 5775 et ETRTO constituent la base d'un ajustement dimensionnel normal. La cible aérodynamique permet de sélectionner la meilleure largeur. La relation de 105 % ne s'applique que jusqu'à 30 °C et la valeur millimétrique saisie est utilisée directement comme largeur du pneu.",
+        "cards": {
+          "bulbTire": {
+            "title": "① La panne aérodynamique du pneu-ampoule",
+            "formula": "Pneu plus large que la largeur extérieure maximale de la jante",
+            "body": "L'épaule roule vers l'extérieur, le flux se sépare tôt et la jante perd une grande partie de son avantage aérodynamique. La réponse au vent traversier peut également devenir moins stable."
+          },
+          "ruleOf105": {
+            "title": "② La règle du rinçage aérodynamique à 105 %",
+            "formula": "Largeur du pneu ≈ largeur extérieure maximale de la jante × 1,05",
+            "body": "When the tire is about 5% wider than the rim's maximum outer width, the sidewall transition is closer to flush and flow can stay attached to a more complete teardrop section."
+          },
+          "modernSweetSpot": {
+            "title": "③ Le point idéal de la route sans crochet moderne",
+            "formula": "Largeur intérieure de 23 à 25 mm avec un pneu de 28 à 32 mm",
+            "body": "Les jantes modernes plus larges réduisent la fenêtre d'ingénierie où le support de talon, la résistance au roulement et la transition aérodynamique travaillent ensemble. Un tableau général ne peut pas remplacer une limite spécifique à un modèle."
+          }
+        },
+        "formulaLabel": "Rapport entre la largeur du pneu et la largeur extérieure de la jante :",
+        "currentPairing": "Jante actuelle : {rimWidth} mm de largeur intérieure + environ {rimWidth} mm par côté = environ {rimWidth} mm de largeur extérieure ; Largeur de pneu cible aérodynamique à 105 % = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Modes de défaillance fréquents et leçons d'atelier",
+        "source": "Historique des pannes d'atelier et après-vente",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "PIÈGE 01 · CONDITION À HAUT RISQUE",
+            "title": "Pose d'un pneu ordinaire avec chambre à air sur une jante sans crochet → délogement soudain",
+            "body": "L'ajout d'un tube ne donne pas à un pneu ordinaire la résistance à la traction qui lui manque. Un mur droit sans crochet n’a toujours pas de crochet mécanique pour résister à la pression et à la charge latérale.",
+            "rule": "Règle : une jante sans crochet nécessite un pneu avec agrément TLE/sans crochet."
+          },
+          "emptyTpuInflation": {
+            "number": "PIÈGE 02 · TUBE EN RUINE",
+            "title": "Gonfler un tube TPU dans l'air → renflements permanents",
+            "body": "Un tube en TPU déchargé peut développer des taches fines et des renflements irréversibles en cas de surgonflage. Une fois installé, le mur inégal peut échouer dès le premier trajet.",
+            "rule": "Règle : rester en dessous de 0,3 bar (4,3 PSI) avant que la chambre à air ne soit à l'intérieur du pneu ; ne le testez jamais avec une bombe CO₂ vide."
+          },
+          "oldSealantResidue": {
+            "number": "PIÈGE 03 · FUITE LENTE",
+            "title": "Laisser le mastic séché en cas d'urgence Conversion du TPU → usure par abrasion",
+            "body": "Le latex séché et les grains agissent comme du papier de verre contre une fine paroi en TPU lorsque le pneu roule et fléchit, produisant souvent une fuite en un court trajet.",
+            "rule": "Règle : essuyez tout le mastic séché et les débris du boîtier avant d'insérer le tube."
+          },
+          "co2ColdBrittle": {
+            "number": "PIÈGE 04 · FRACTURE À FROID",
+            "title": "Utilisation agressive d'une cartouche CO₂ → valve TPU fragile",
+            "body": "L'expansion rapide du CO₂ crée une chute de température importante. La base de la vanne en plastique est plus vulnérable à la rupture fragile sous l'impulsion de gaz froid.",
+            "rule": "Règle : utilisez une pompe à main lorsque cela est possible ; utilisez du CO₂ avec un régulateur et une libération lente."
+          },
+          "metalLever": {
+            "number": "PIÈGE 05 · JANTE EN CARBONE EN RUINE",
+            "title": "Forcer un pneu serré avec un levier métallique → paroi sans crochet endommagée",
+            "body": "Une lèvre droite sans crochet n'a pas de courbe en crochet pour répartir une charge ponctuelle. Un levier métallique peut écraser ou décoller la tranche en carbone.",
+            "rule": "Règle : ne jamais utiliser de levier métallique ; poussez les deux perles dans le puits central pour libérer la circonférence."
+          },
+          "beadPinch": {
+            "number": "PIÈGE 06 · WOBBLE ET PINCEMENT",
+            "title": "Pincement du siège du talon → le pneu ne peut pas se verrouiller dans la marche de sécurité",
+            "body": "Une chambre à air coincée empêche le pneu de s'asseoir uniformément. Il peut vaciller sous la pression et développer une fuite lente.",
+            "rule": "Règle : arrêter autour de 1,0 bar, puis inspecter le contour de la jante sur tout son pourtour avant le gonflage final."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Système de jante",
+    "rimSystems": {
+      "hookless": "TSS sans crochet",
+      "hooked": "TC accroché"
+    },
+    "rimInnerWidthLabel": "Largeur intérieure de la jante",
+    "rimWidthPickerDescription": "Choisissez la largeur intérieure réelle de la jante pour prévisualiser sa section transversale et son état d'ajustement avec le pneu sélectionné.",
+    "tireWidthPresetsLabel": "Largeur des pneus",
+    "verdicts": {
+      "recommended": {
+        "badge": "À l'intérieur de la fenêtre recommandée",
+        "title": "Ce couplage se trouve dans la fenêtre recommandée"
+      },
+      "reference": {
+        "badge": "Plage de référence normale",
+        "title": "Ce couplage se situe dans la plage de référence normale"
+      },
+      "critical": {
+        "badge": "Hors plage de référence",
+        "title": "Ce couplage est en dehors de la plage de référence normale"
+      }
+    },
+    "reasons": {
+      "below_minimum": "Le tableau des largeurs ISO commence à {allowedMin} mm de largeur de pneu pour une jante {allowedMin} mm. Le mm {allowedMin} sélectionné est inférieur à cette limite.",
+      "above_maximum": "Le tableau des largeurs ISO se termine à {allowedMax} mm de largeur de pneu pour une jante {allowedMax} mm. Le mm {allowedMax} sélectionné dépasse cette limite.",
+      "recommended_window": "Ce couplage se situe à l'intérieur de la fenêtre de recommandation {recommendedMin}–{recommendedMin} mm et de la plage normale ISO de {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Cet appariement se situe dans la plage normale ISO de {allowedMin} – {allowedMin} mm ; la fenêtre de recommandation est {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Ce couplage se situe dans la plage normale ISO de {allowedMin} – {allowedMin} mm. Aucune largeur de pneu recommandée n'est disponible pour cette utilisation.",
+      "transitional_rim": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm. Existing recommendation rules treat 19 mm TSS as a transition size and provide no best pairing."
+    },
+    "metrics": {
+      "allowedRange": "Plage de compatibilité normale (ISO)",
+      "recommendedRange": "Fenêtre recommandée",
+      "tireWidth": "Largeur du pneu (entrée)",
+      "rimOuterWidthEstimate": "Largeur extérieure estimée de la jante (environ {wallThickness} mm par côté)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "Largeur extérieure de la jante cible 105 % aérodynamique (largeur du pneu ÷ 1,05)",
+      "aeroTargetTireWidth": "Largeur de pneu cible aérodynamique 105 % (largeur extérieure de la jante × 1,05)"
+    },
+    "resultNote": "La largeur extérieure de la jante est estimée en ajoutant environ 3 mm de chaque côté à la largeur intérieure ; Les profils réels et les points les plus larges varient, utilisez donc la largeur indiquée par le fabricant de jantes. Ce résultat est issu du modèle de référence d’ingénierie. Consultez la documentation exacte sur les jantes, les pneus, les essieux et le cadre pour connaître les limites du modèle, les limites de pression et les exigences d'installation.",
+    "emptyTitle": "Choisissez une association pour prévisualiser",
+    "emptyDescription": "Choose a rim system, inner width and tire width to see the selected pairing’s fit status.",
+    "loadingTitle": "Calcul de cette combinaison",
+    "loadingDescription": "Le résultat et le diagramme de section seront mis à jour une fois le calcul technique terminé.",
+    "diagramTitle": "Schéma de coupe transversale des jantes et des pneus",
+    "diagramAlt": "Schéma de coupe transversale de jante et de pneu basé sur la largeur intérieure actuelle et la largeur du pneu",
+    "diagramNote": "Le dessin explique la proportion entre la largeur intérieure et le corps du pneu. Il ne s'agit pas d'une section transversale mesurée ni d'un substitut à un dessin du fabricant.",
+    "diagram": {
+      "badges": {
+        "aero": "Cible 105 % aéro · modèle de projet",
+        "critical": "Couplage saisi en dehors de la plage de référence",
+        "recommended": "Couplage saisi dans la fenêtre recommandée",
+        "reference": "Couplage saisi dans la plage de référence"
+      },
+      "stress": {
+        "outward": "Force de désencastrement"
+      },
+      "lip": {
+        "tssTitle": "Paroi latérale droite TSS (sans crochet de talon)",
+        "tssDescription": "La rétention dépend des dimensions du siège du talon et de l'ajustement du talon",
+        "tcTitle": "Crochet à billes mécanique TC",
+        "tcDescription": "Le crochet soutient le talon · confirmer le modèle et les limites de pression"
+      },
+      "beadCore": {
+        "title": "Noyau de perle",
+        "description": "Maintient les dimensions du cordon et prend en charge l'ajustement du siège du talon"
+      },
+      "tireLabels": {
+        "critical": "Pneu : {tireWidth} mm (en dehors de la plage de montage normale)",
+        "recommended": "Pneu : {tireWidth} mm (à l'intérieur de la fenêtre recommandée pour cette utilisation)",
+        "reference": "Pneu : {tireWidth} mm (plage de référence normale)"
+      },
+      "footer": {
+        "critical": "Le pneu {tireWidth} mm sélectionné se situe en dehors de la plage normale ISO ({tireWidth} – {tireWidth} mm) pour une jante {tireWidth} mm.",
+        "recommended": "Appariement saisi : {rimWidth} mm de largeur intérieure de jante et {rimWidth} mm de pneu se trouvent à l'intérieur de la fenêtre recommandée ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERTE] Note de compatibilité : {tireWidth} mm se trouve à l'intérieur de la plage de référence {tireWidth} mm ({tireWidth}–{tireWidth} mm), en dehors de la fenêtre préférée.",
+        "reverseRecommended": "Largeurs intérieures les mieux adaptées à ce pneu : {options}. Le schéma montre l'option {options} mm.",
+        "reverseReference": "Aucune fenêtre recommandée n'a été trouvée. Largeurs intérieures de référence : {options}. Le schéma montre l'option {options} mm.",
+        "empty": "Entrez une largeur valide pour voir l'état."
+      }
+    },
+    "examples": {
+      "title": "Exemples de combinaisons fixes",
+      "description": "Ces combinaisons fixes expliquent les étiquettes d'état ; le résultat ci-dessus est mis à jour avec votre sélection actuelle.",
+      "critical": {
+        "title": "Sans crochets · Largeur intérieure de 25 mm × pneu de 28 mm",
+        "description": "La table ISO associe une jante de 25 mm à des pneus de 29 à 71 mm ; 28 mm est en dessous de cette limite."
+      },
+      "reference": {
+        "title": "Sans crochets · Largeur intérieure de 21 mm × pneu de 31 mm",
+        "description": "La table ISO associe une jante de 21 mm à des pneus de 25 à 65 mm. Un pneu de 31 mm se situe dans cette plage normale, en dehors de la fenêtre de recommandation existante de 28 à 30 mm."
+      },
+      "recommended": {
+        "title": "Sans crochets · Largeur intérieure de 25 mm × pneu de 32 mm",
+        "description": "Un pneu de 32 mm se situe à la fois dans la plage normale ISO de 29 à 71 mm et dans la fenêtre de recommandation existante de 30 à 32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Séparez d'abord le TSS du TC",
+        "body": "Les deux entrées utilisent ici le même tableau de largeur nominale. Les exigences TSS et TC en matière de siège de talon et de type de pneu doivent toujours être vérifiées séparément ; une association de largeurs n'accorde pas une approbation exacte de l'installation du produit."
+      },
+      "nominalWidth": {
+        "title": "La largeur sélectionnée est utilisée directement",
+        "body": "La valeur millimétrique sélectionnée est utilisée directement comme largeur du pneu ; il n'est pas élargi à nouveau pour la largeur intérieure de la jante. Confirmez les mesures réelles et les spécifications du produit pour l'installation."
+      },
+      "aeroProjection": {
+        "title": "105 % explique une cible aérodynamique uniquement",
+        "body": "The relationship here is tire width at about 105% of rim outer width; the derived rim outer width is a display reference for aero shape, not a model-specific result, pressure limit, or bead-retention safety boundary."
+      }
+    },
+    "checklist": {
+      "title": "Effectuez ces vérifications avant l'installation",
+      "items": {
+        "exactSpecifications": "Verify the rim model, tire model, ETRTO, BSD, and the manufacturer's compatibility notes.",
+        "pressureLimits": "Utilisez la limite la plus stricte en ce qui concerne la jante, le pneu, l'essieu et le vélo ; ce modèle ne génère pas de limite de pression.",
+        "installationCheck": "After inflation, check the bead line for even seating, inspect for wobble, and confirm frame and fork clearance."
+      }
+    }
+  },
+  "seo": {
+    "title": "Calculateur de largeur de pneu et de jante : Tableau de compatibilité ETRTO 2024",
+    "description": "Trouvez la meilleure largeur intérieure de pneu ou de jante, vérifiez les plages ISO 5775 et simulez un ajustement sans crochet. Comparez le graphique ETRTO 2024 de DT Swiss et Schwalbe.",
+    "articleSection": "Référence taille pneu et jante",
+    "articleBody": "Les plages normales sont recherchées dans la matrice de largeur de source ISO 5775-1:2023, tandis que l'algorithme du projet sélectionne séparément la meilleure taille. Les utilisateurs peuvent simuler le couplage sélectionné. Les tableaux DT Swiss TSS et TC et le tableau des combinaisons possibles ETRTO 2024 de Schwalbe, publiés en mai 2024, comportent des onglets de référence distincts pour la comparaison et l'attribution de la source, sans rôle de calcul ni certification exacte du produit.",
+    "datasetName": "Modèle de référence pour l'ingénierie des pneus et des jantes avec matrice de comparaison DT Swiss",
+    "datasetDescription": "Les largeurs normales sont recherchées dans la matrice source ISO 5775-1:2023. L'algorithme du projet sélectionne séparément la meilleure taille. Les tableaux DT Swiss sont des données de référence statiques publiées utilisées à des fins de comparaison et d'attribution de sources.",
+    "measurementTechnique": "Les plages normales utilisent directement la matrice de largeur nominale des pneus et de la largeur des jantes sans interpolation. Les meilleures tailles utilisent des règles de projet distinctes. Les lignes DT Swiss sont affichées telles que publiées sans calcul d'ajustement ni interpolation dans cette section de référence.",
+    "tireWidthVariable": "Largeur des pneus",
+    "rimWidthVariable": "Rim internal width",
+    "sourceProperty": "Source",
+    "sourceDateProperty": "Date de vérification de la source"
+  },
+  "methodology": {
+    "title": "DT Note de comparaison suisse",
+    "unavailable": "The backend reference matrix is temporarily unavailable. The page keeps the method and safety limits visible and does not substitute example calculation values.",
+    "source": "Source : {source} ; vérifié sur {source}.",
+    "provenance": "Base publiée : {provenance}",
+    "body": "Le tableau DT Swiss présente de larges combinaisons tirées du matériel publié. Les lignes possibles et les valeurs interpolées sont uniquement des références de comparaison ; ils ne décident pas du modèle d'ingénierie ci-dessus et ne constituent pas une certification pour une jante, un pneu ou un essieu de roues spécifique. Suivez les limites exactes du modèle lors de l’installation.",
+    "version": "Model version: {modelVersion}. The limitations below come from the same backend contract.",
+    "limitations": {
+      "modelSpecificCertification": "Il s'agit d'un résultat du tableau de référence DT Swiss, et non d'une certification pour un pneu, un modèle de jante ou une paire de roues spécifique.",
+      "possibleReferenceStatus": "Les lignes marquées comme possibles sont uniquement des ancres de référence ; ils ne sont jamais réétiquetés comme recommandé.",
+      "interpolationProjection": "Les largeurs interpolées sont des projections mathématiques entre les lignes du graphique et doivent être vérifiées par rapport aux spécifications exactes du fabricant.",
+      "displayOnlyMetrics": "La largeur du pneu saisie et la valeur de largeur extérieure de jante cible dérivée à 105 % sont des références d'affichage, et non des dimensions mesurées ou des limites de sécurité."
+    }
+  },
+  "standards": {
+    "title": "Normes du fabricant",
+    "description": "Les tableaux suivants présentent les combinaisons de largeur intérieure de pneus et de jantes DT Swiss pour les systèmes sans crochet (TSS) et avec crochet (TC) à titre de référence de comparaison. Leurs gammes sont fournies à titre indicatif et ne remplacent pas les informations de montage pour un modèle de jante et de pneu spécifique ; suivez les limites applicables du fabricant lors de l’installation.",
+    "recommended": "Combinaison recommandée",
+    "possible": "Combinaison possible (référence)",
+    "legendDescription": "Recommended combinations are DT Swiss preferred pairings. Possible combinations remain chart references; they must not be relabeled as recommendations or treated as model-specific certification.",
+    "hooklessTitle": "Côté droit sans crochet/tubeless (TSS)",
+    "hookedTitle": "Crochet à crochet / tubeless (TC)",
+    "captionHookless": "DT Swiss sans crochet TSS recommandé et combinaisons possibles entre la largeur du pneu et la largeur intérieure de la jante",
+    "captionHooked": "DT Swiss hooked TC combinaisons de largeur de pneu recommandées et possibles avec largeur intérieure de jante",
+    "headers": {
+      "tireWidthMm": "Largeur du pneu (mm)",
+      "tireWidthInch": "Largeur des pneus (pouces)",
+      "recommendedRim": "Largeur intérieure de jante recommandée (mm)",
+      "possibleRim": "Référence possible largeur intérieure de jante (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Images du graphique source",
+    "hooklessAlt": "Tableau de recommandation de largeur intérieure de jante TSS sans crochet DT Swiss",
+    "hookedAlt": "Tableau de recommandation de largeur intérieure de jante TC à crochet DT Swiss",
+    "hooklessCaption": "SANS CROCHET (TSS)",
+    "hookedCaption": "CROCHET (TC)"
+  },
+  "helper": {
+    "noneShown": "Aucun"
+  }
+}

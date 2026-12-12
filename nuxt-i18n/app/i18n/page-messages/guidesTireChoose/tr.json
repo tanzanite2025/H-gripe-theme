@@ -1,0 +1,309 @@
+{
+  "title": "Doğru Lastik Nasıl Seçilir",
+  "tabs": {
+    "ariaLabel": "Lastik ve jant kılavuzu bölümleri",
+    "calculation": "Hesaplama",
+    "simulation": "Simülasyon",
+    "reference": "DT İsviçre referansı",
+    "schwalbeReference": "Schwalbe referansı"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe lastiği ve iç jant genişliği referansı",
+    "source": "Yayınlayan: Schwalbe · ETRTO 2024 · Mayıs 2024",
+    "description": "Bu tablo, karşılaştırma amacıyla lastik genişlikleri ve iç jant genişliklerinin olası kombinasyonlarını listelemektedir. Listelenen boyutlar, eşit derecede uygun seçeneklerden ziyade olası genişlik eşleştirmeleridir. En iyi boyut için hesaplama sekmesine bakın.",
+    "hooklessTitle": "Kancasız/düz yan jantlar için lastik gereksinimleri",
+    "hooklessRestriction": "Kancasız veya düz yan jantlar, iç lastiksiz veya iç lastikli olarak kullanılmalarına bakılmaksızın yalnızca TLE / TLR lastiklerle (Tubeless Easy / Tubeless Ready) birleştirilebilir. Bu, MTB, çakıl/kros, şehir/tur ve yol bisikletleri için geçerlidir.",
+    "tableCaption": "Schwalbe / ETRTO 2024 olası genişlik kombinasyonları",
+    "tireWidthHeader": "Lastik genişliği (mm)",
+    "rimWidthHeader": "Olası iç jant genişliği (mm)",
+    "manufacturerNote": "Orijinal not: Her zaman jant üreticisinin maksimum hava basıncını ve lastik tipi (Tubeless / Tube Type) özelliklerini dikkate alın.",
+    "originalPageTitle": "Orijinal PDF tablosu",
+    "originalPageAlt": "Schwalbe'nin ETRTO 2024 olası lastik ve iç jant genişliği kombinasyonları: 13 lastik genişliği sırası, 19 jant genişliği sütunu, kancasız lastik gereksinimleri ve 05/2024 yayın tarihi",
+    "originalPageCaption": "Orijinal Schwalbe şeması · ETRTO Standardı 2024 · 05/2024",
+    "datasetName": "Schwalbe, ETRTO 2024 olası lastik ve iç jant genişliği kombinasyonlarını yayınladı",
+    "datasetDescription": "Schwalbe'nin Mayıs 2024 PDF dosyasından kopyalanan on üç olası kombinasyon sırası, 20–132 mm lastik genişliklerini ve 15–100 mm iç jant genişliklerini kapsar. Bu referans, orijinal kancasız TLE / TLR gereksinimini ve üretici notunu korur."
+  },
+  "engineering": {
+    "eyebrow": "Eşleştirme önizlemesi",
+    "title": "Lastik ve jant takma simülasyonu",
+    "description": "Bu eşleştirmenin oranlarını ve uyum durumunu görmek için bir jant sistemi, iç genişlik ve lastik genişliği seçin. Montaj kuralları otomatik olarak eşleştirilir ve diyagram, seçtiğiniz boyutları korur.",
+    "sourceBadge": "Kesit ve uyum durumu",
+    "board": {
+      "statusSource": "Genişlik eşleştirme: ISO 5775-1:2023 · Diyagram, seçtiğiniz kombinasyonu gösterir",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Model bloğu · referans aralığının dışında",
+          "recommended": "[Tamam] OPTİMAL TATLI NOKTA",
+          "reference": "[UYARI] UYARI · TOLERANS ARALIĞI"
+        },
+        "criticalBelow": "MODEL BLOĞU: {tireWidth} mm lastik, {tireWidth} mm jant için modelin {tireWidth} mm başlangıç çizgisinin altındadır; bu nedenle bu sonuç, kurulum onayı olarak kullanılmamalıdır. Kancasız bir sistem aynı zamanda jant ve lastik üreticisinin TLE/kancasız uyumluluk kontrolünü de gerektirir.",
+        "criticalAbove": "MODEL BLOĞU: {tireWidth} mm lastik, modelin {tireWidth} mm jant için {tireWidth} mm sınırını aşıyor; bu nedenle bu sonuç, kurulum onayı olarak kullanılmamalıdır. Üreticilerinden tam jant, lastik ve kadro sınırlarını kontrol edin.",
+        "recommended": "{rimWidth} mm jant ve {rimWidth}C lastik, modelin önerilen aralığının ({rimWidth}–{rimWidth} mm) içinde yer alır ve damağa eşit bir yük ve daha dengeli bir kesit geçişi sağlar.",
+        "reference": "{rimWidth} mm jant ve {rimWidth}C lastik, tercih edilen tatlı noktanın dışında, mühendislik referans aralığının ({rimWidth}–{rimWidth} mm) içinde yer alır. {rimWidth} bar basıncı sınırına uyun ve tam model belgelerini kontrol edin.",
+        "empty": "Güvenlik durumunu görmek için geçerli bir lastik genişliği tamsayısını girin."
+      },
+      "metrics": {
+        "pressureLabel": "Basınç referansı",
+        "pressureNote": "Yalnızca model referansı · jant veya lastik üreticisinin limiti değil",
+        "tubeLabel": "Önerilen iç lastik",
+        "certificationLabel": "Lastik uyumluluk gereksinimi",
+        "certification": {
+          "hookless": "TLE / kancasız uyumluluğunu kontrol edin",
+          "hooked": "TC / katlayıcı uyumluluğunu kontrol edin"
+        },
+        "certificationNote": {
+          "hookless": "Jant ve lastik üreticisi belgelerini tam olarak takip edin",
+          "hooked": "Jant ve lastik üreticisi belgelerini tam olarak takip edin"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (veya Ekstra Hafif SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (veya Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (veya Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Tam lastik boyutuyla eşleşen kar/yağ bisiklet lastiği"
+        }
+      },
+      "aero": {
+        "title": "Aero'da devrim: %105 hizalama kuralı ve lastik genişliği hesaplaması",
+        "source": "JOSH POERTNER / SILCA rüzgar tüneli prensibi",
+        "intro": "ISO 5775 ve ETRTO normal boyut uyumu için temel oluşturur. Aero hedefi en iyi genişliğin seçilmesine yardımcı olur. %105 ilişkisi yalnızca 30C'ye kadar geçerlidir ve girilen milimetre değeri doğrudan lastik genişliği olarak kullanılır.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Ampul-lastik aero arızası",
+            "formula": "Lastik, jantın maksimum dış genişliğinden daha geniş",
+            "body": "Omuz dışarı doğru yuvarlanır, akış erken ayrılır ve jant aero avantajının çoğunu kaybeder. Yan rüzgar tepkisi de daha az stabil hale gelebilir."
+          },
+          "ruleOf105": {
+            "title": "② %105 aero floş kuralı",
+            "formula": "Lastik genişliği ≈ maksimum jant dış genişliği × 1,05",
+            "body": "Lastik, jantın maksimum dış genişliğinden yaklaşık %5 daha geniş olduğunda, yanak geçişi aynı hizaya daha yakın olur ve akış, daha eksiksiz bir gözyaşı bölümüne bağlı kalabilir."
+          },
+          "modernSweetSpot": {
+            "title": "③ Modern kancasız yol tatlı noktası",
+            "formula": "28–32 mm lastikle 23–25 mm iç genişlik",
+            "body": "Modern daha geniş jantlar damak desteği, yuvarlanma direnci ve aero geçişin birlikte çalıştığı mühendislik penceresini daraltır. Geniş bir grafik, modele özgü bir sınırın yerini alamaz."
+          }
+        },
+        "formulaLabel": "Lastik genişliği ve jant dış genişliği ilişkisi:",
+        "currentPairing": "Mevcut jant: {rimWidth} mm iç genişlik + yan başına yaklaşık {rimWidth} mm = yaklaşık {rimWidth} mm dış genişlik; %105 aero hedef lastik genişliği = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Sık karşılaşılan arıza modları ve atölye dersleri",
+        "source": "Atölye ve satış sonrası arıza geçmişi",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · YÜKSEK RİSK DURUMU",
+            "title": "Sıradan bir borulu perçinleyicinin kancasız bir kenara takılması → aniden yerinden çıkması",
+            "body": "Bir tüp eklemek, sıradan bir perçinleyiciye, eksik olduğu boncuk çekme mukavemetini vermez. Düz kancasız bir duvarda hala basınca ve yan yüke direnecek mekanik kanca yoktur.",
+            "rule": "Kuralı: Kancasız jant, TLE / kancasız onayına sahip bir lastik gerektirir."
+          },
+          "emptyTpuInflation": {
+            "number": "TUZAK 02 · HARİF TÜP",
+            "title": "Bir TPU tüpünü havada şişirmek → kalıcı çıkıntılar",
+            "body": "Yüksüz bir TPU tüpü aşırı şişirildiğinde geri dönüşü olmayan ince noktalar ve çıkıntılar oluşturabilir. Düzensiz duvar bir kez monte edildikten sonra ilk sürüşte arızalanabilir.",
+            "rule": "Kuralı: iç lastik lastiğin içine girmeden önce 0,3 bar'ın (4,3 PSI) altında kalın; asla boş bir CO₂ patlamasıyla test etmeyin."
+          },
+          "oldSealantResidue": {
+            "number": "TUZAK 03 · YAVAŞ SIZIN",
+            "title": "Acil bir durumda kurumuş dolgu macununu bırakmak TPU dönüşümü → aşınma aşınması",
+            "body": "Kurutulmuş lateks ve kum, lastik yuvarlanıp esnedikçe ince bir TPU duvarına karşı zımpara kağıdı gibi davranır ve genellikle kısa bir sürüşte sızıntıya neden olur.",
+            "rule": "Kural: tüpü yerleştirmeden önce muhafazadaki tüm kurumuş sızdırmazlık malzemesini ve kumları silin."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · SOĞUK KIRILMA",
+            "title": "CO₂ kartuşunu agresif bir şekilde kullanmak → kırılgan TPU valfi",
+            "body": "Hızlı CO₂ genleşmesi ciddi bir sıcaklık düşüşüne neden olur. Plastik valf tabanı, soğuk gaz darbesi altında gevrek kırılmaya karşı daha hassastır.",
+            "rule": "Kural: Mümkün olduğunda el pompası kullanın; CO₂'yi regülatörlü ve yavaş salınımlı olarak kullanın."
+          },
+          "metalLever": {
+            "number": "TUZAK 05 · HARİKA KARBON JANT",
+            "title": "Sıkı bir lastiği metal bir kolla zorlamak → hasarlı kancasız duvar",
+            "body": "Düz kancasız dudağın noktasal yükü dağıtacak kancalı eğrisi yoktur. Metal bir kol karbon kenarı ezebilir veya katmanlarına ayırabilir.",
+            "rule": "Kural: asla metal bir kaldıraç kullanmayın; Çevreyi serbest bırakmak için her iki boncuğu da merkeze doğru itin."
+          },
+          "beadPinch": {
+            "number": "TUZAK 06 · yalpalama ve sıkışma",
+            "title": "Damak yuvasının sıkıştırılması → lastik güvenlik basamağına kilitlenemiyor",
+            "body": "Sıkışan iç lastik, lastiğin eşit şekilde oturmasını engeller. Basınç altında sallanabilir ve yavaş bir sızıntı meydana gelebilir.",
+            "rule": "Kural: 1,0 bar civarında durun, ardından son şişirmeden önce kenar çizgisini baştan sona inceleyin."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Jant sistemi",
+    "rimSystems": {
+      "hookless": "Kancasız TSS",
+      "hooked": "Kancalı TC"
+    },
+    "rimInnerWidthLabel": "Jant iç genişliği",
+    "rimWidthPickerDescription": "Seçilen lastikle kesitini ve uyum durumunu önizlemek için gerçek jant iç genişliğini seçin.",
+    "tireWidthPresetsLabel": "Lastik genişliği",
+    "verdicts": {
+      "recommended": {
+        "badge": "Önerilen pencerenin içinde",
+        "title": "Bu eşleştirme önerilen"
+      },
+      "reference": {
+        "badge": "Normal referans aralığı",
+        "title": "Bu eşleştirme normal referans aralığının içindedir"
+      },
+      "critical": {
+        "badge": "Referans aralığının dışında",
+        "title": "Bu eşleştirme normal referans aralığının dışında"
+      }
+    },
+    "reasons": {
+      "below_minimum": "ISO genişlik tablosu, {allowedMin} mm jant için {allowedMin} mm lastik genişliğinden başlar. Seçilen {allowedMin} mm bu sınırın altında.",
+      "above_maximum": "ISO genişlik tablosu, {allowedMax} mm jant için {allowedMax} mm lastik genişliğinde biter. Seçilen {allowedMax} mm bu sınırı aşıyor.",
+      "recommended_window": "Bu eşleştirme, {recommendedMin}–{recommendedMin} mm öneri penceresinin ve {recommendedMin}–{recommendedMin} mm'lik ISO normal aralığının içindedir.",
+      "reference_window": "Bu eşleştirme, {allowedMin}–{allowedMin} mm'lik ISO normal aralığının içindedir; öneri penceresi {allowedMin}–{allowedMin} mm'dir.",
+      "no_recommended_window": "Bu eşleştirme, {allowedMin}–{allowedMin} mm'lik ISO normal aralığının içindedir. Bu kullanım için önerilen lastik genişliği mevcut değildir.",
+      "transitional_rim": "Bu eşleştirme, {allowedMin}–{allowedMin} mm'lik ISO normal aralığının içindedir. Mevcut öneri kuralları, 19 mm TSS'yi geçiş boyutu olarak ele alır ve en iyi eşleşmeyi sağlamaz."
+    },
+    "metrics": {
+      "allowedRange": "Normal montaj aralığı (ISO)",
+      "recommendedRange": "Önerilen pencere",
+      "tireWidth": "Lastik genişliği (giriş)",
+      "rimOuterWidthEstimate": "Tahmini jant dış genişliği (yan başına yaklaşık {wallThickness} mm)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "%105 aero hedef jant dış genişliği (lastik genişliği ÷ 1,05)",
+      "aeroTargetTireWidth": "%105 aero hedef lastik genişliği (jant dış genişliği × 1,05)"
+    },
+    "resultNote": "Jantın dış genişliği, iç genişliğe kenar başına yaklaşık 3 mm eklenerek tahmin edilir; gerçek profiller ve en geniş noktalar farklılık gösterebilir, bu nedenle jant üreticisinin belirttiği genişliği kullanın. Bu sonuç mühendislik referans modelinden gelmektedir. Model sınırları, basınç sınırları ve kurulum gereksinimleri için tam jant, lastik, tekerlek takımı ve kadro belgelerini kontrol edin.",
+    "emptyTitle": "Önizlemek için bir eşleştirme seçin",
+    "emptyDescription": "Seçilen eşleştirmenin uyum durumunu görmek için bir jant sistemi, iç genişlik ve lastik genişliği seçin.",
+    "loadingTitle": "Bu kombinasyonun hesaplanması",
+    "loadingDescription": "Sonuç ve bölüm diyagramı mühendislik hesaplaması tamamlandığında güncellenecektir.",
+    "diagramTitle": "Jant ve lastik kesit şeması",
+    "diagramAlt": "Geçerli iç genişliğe ve lastik genişliğine dayalı jant ve lastik kesit şeması",
+    "diagramNote": "Çizimde iç genişlik-lastik gövde oranı açıklanmaktadır. Ölçülen bir kesit değildir veya üretici çiziminin yerine geçmez.",
+    "diagram": {
+      "badges": {
+        "aero": "%105 aero hedefi · proje modeli",
+        "critical": "Eşleştirme referans aralığının dışında girildi",
+        "recommended": "Önerilen pencerenin içine eşleştirme girildi",
+        "reference": "Eşleştirme referans aralığı içinde girildi"
+      },
+      "stress": {
+        "outward": "Yerinden etme kuvveti"
+      },
+      "lip": {
+        "tssTitle": "TSS düz yan duvar (boncuk kancası yok)",
+        "tssDescription": "Tutma, damak yuvası boyutlarına ve damak uyumuna bağlıdır",
+        "tcTitle": "TC mekanik boncuk kancası",
+        "tcDescription": "Kanca kordonu destekler · modeli ve basınç sınırlarını onaylayın"
+      },
+      "beadCore": {
+        "title": "Boncuk çekirdeği",
+        "description": "Boncuk boyutlarını korur ve boncuk yuvasına uyumunu destekler"
+      },
+      "tireLabels": {
+        "critical": "Lastik: {tireWidth} mm (normal donanım aralığının dışında)",
+        "recommended": "Lastik: {tireWidth} mm (bu kullanımın önerilen penceresinin içinde)",
+        "reference": "Lastik: {tireWidth} mm (normal referans aralığı)"
+      },
+      "footer": {
+        "critical": "Seçilen {tireWidth} mm lastik, {tireWidth} mm jant için ISO normal aralığının ({tireWidth}–{tireWidth} mm) dışındadır.",
+        "recommended": "Girilen eşleştirme: {rimWidth} mm jant iç genişliği ve {rimWidth} mm lastikler önerilen aralık içindedir ({rimWidth}–{rimWidth} mm).",
+        "reference": "[UYARI] Uyumluluk notu: {tireWidth} mm, {tireWidth} mm referans aralığının ({tireWidth}–{tireWidth} mm) içindedir ve tercih edilen pencerenin dışındadır.",
+        "reverseRecommended": "Bu lastik için en uygun iç genişlikler: {options}. Diyagram {options} mm seçeneğini göstermektedir.",
+        "reverseReference": "Önerilen pencere bulunamadı. Referans iç genişlikler: {options}. Diyagram {options} mm seçeneğini göstermektedir.",
+        "empty": "Durumu görmek için geçerli bir genişlik girin."
+      }
+    },
+    "examples": {
+      "title": "Sabit kombinasyon örnekleri",
+      "description": "Bu sabit kombinasyonlar durum etiketlerini açıklar; yukarıdaki sonuç mevcut seçiminizle güncellenir.",
+      "critical": {
+        "title": "Kancasız · 25 mm iç genişlik × 28 mm lastik",
+        "description": "ISO tablosu 25 mm'lik bir jantı 29-71 mm'lik lastiklerle eşleştirir; 28 mm bu sınırın altındadır."
+      },
+      "reference": {
+        "title": "Kancasız · 21 mm iç genişlik × 31 mm lastik",
+        "description": "ISO tablosu 21 mm'lik bir jantı 25-65 mm'lik lastiklerle eşleştirir. 31 mm'lik bir lastik bu normal aralıkta olup mevcut 28-30 mm'lik öneri aralığının dışındadır."
+      },
+      "recommended": {
+        "title": "Kancasız · 25 mm iç genişlik × 32 mm lastik",
+        "description": "32 mm'lik bir lastik, hem 29-71 mm'lik ISO normal aralığının hem de 30-32 mm'lik mevcut öneri aralığının içindedir."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "İlk önce TSS'yi TC'den ayırın",
+        "body": "Burada her iki giriş de aynı nominal genişlik tablosunu kullanır. TSS ve TC damak yuvası ve lastik tipi gereksinimleri yine de ayrı ayrı kontrol edilmelidir; genişlik eşleştirmesi tam ürün kurulum onayını vermez."
+      },
+      "nominalWidth": {
+        "title": "Seçilen genişlik doğrudan kullanılır",
+        "body": "Seçilen milimetre değeri doğrudan lastik genişliği olarak kullanılır; ağız iç genişliği için tekrar genişletilmez. Kurulum için gerçek ölçümleri ve ürün özelliklerini onaylayın."
+      },
+      "aeroProjection": {
+        "title": "%105 yalnızca aero hedefi açıklıyor",
+        "body": "Buradaki ilişki jant dış genişliğinin yaklaşık %105'indeki lastik genişliğidir; türetilmiş jant dış genişliği, modele özgü bir sonuç, basınç sınırı veya damak tutma güvenlik sınırı değil, aero şekil için bir ekran referansıdır."
+      }
+    },
+    "checklist": {
+      "title": "Kurulumdan önce bu kontrolleri tamamlayın",
+      "items": {
+        "exactSpecifications": "Jant modelini, lastik modelini, ETRTO'yu, BSD'yi ve üreticinin uyumluluk notlarını doğrulayın.",
+        "pressureLimits": "Jant, lastik, tekerlek takımı ve bisiklet için en katı sınırı kullanın; bu model bir basınç limiti oluşturmaz.",
+        "installationCheck": "Şişirdikten sonra damak hattının düzgün oturup oturmadığını kontrol edin, yalpalama olup olmadığını kontrol edin ve çerçeve ile çatal açıklığını onaylayın."
+      }
+    }
+  },
+  "seo": {
+    "title": "Lastik ve Jant Genişliği Hesaplayıcı: ETRTO 2024 Uyumluluk Tablosu",
+    "description": "En iyi lastik veya jant iç genişliğini bulun, ISO 5775 aralıklarını kontrol edin ve kancasız uyumu simüle edin. DT Swiss ve Schwalbe'nin ETRTO 2024 tablosunu karşılaştırın.",
+    "articleSection": "Lastik ve jant boyutu referansı",
+    "articleBody": "Normal aralıklar ISO 5775-1:2023 kaynak genişlik matrisinde aranırken, proje algoritması ayrı olarak en iyi boyutu seçer. Kullanıcılar seçtikleri eşleştirmeyi simüle edebilir. Mayıs 2024'te yayınlanan DT İsviçre TSS ve TC tabloları ile Schwalbe'nin ETRTO 2024 olası kombinasyonlar tablosunda, hesaplama rolü veya tam ürün sertifikası olmaksızın karşılaştırma ve kaynak ilişkilendirme için ayrı referans sekmeleri bulunur.",
+    "datasetName": "DT İsviçre karşılaştırma matrisi ile lastik ve jant mühendisliği referans modeli",
+    "datasetDescription": "Normal genişlikler ISO 5775-1:2023 kaynak matrisinde aranır. Proje algoritması en iyi boyutu ayrı ayrı seçer. DT İsviçre tabloları, karşılaştırma ve kaynak ilişkilendirme için kullanılan statik yayınlanmış referans verileridir.",
+    "measurementTechnique": "Normal aralıklar, enterpolasyon olmadan doğrudan nominal lastik genişliği ve jant genişliği matrisini kullanır. En iyi boyutlar ayrı proje kuralları kullanır. DT İsviçre satırları, bu referans bölümünde teçhizat hesaplaması veya enterpolasyon olmadan yayınlandığı gibi görüntülenir.",
+    "tireWidthVariable": "Lastik genişliği",
+    "rimWidthVariable": "Jant iç genişliği",
+    "sourceProperty": "Kaynak",
+    "sourceDateProperty": "Kaynak kontrol tarihi"
+  },
+  "methodology": {
+    "title": "DT İsviçre karşılaştırma notu",
+    "unavailable": "Arka uç referans matrisi geçici olarak kullanılamıyor. Sayfa, yöntemi ve güvenlik sınırlarını görünür tutar ve örnek hesaplama değerlerinin yerine geçmez.",
+    "source": "Kaynak: {source}; {source}'de kontrol edildi.",
+    "provenance": "Yayınlanma esası: {provenance}",
+    "body": "DT İsviçre tablosu, yayınlanan materyalden geniş kombinasyonları göstermektedir. Olası satırlar ve enterpolasyonlu değerler yalnızca karşılaştırma referanslarıdır; yukarıdaki mühendislik modeline karar vermezler ve belirli bir jant, lastik veya tekerlek takımı için sertifikasyon değildirler. Kurulum sırasında tam model sınırlarına uyun.",
+    "version": "Model sürümü: {modelVersion}. Aşağıdaki sınırlamalar aynı arka uç sözleşmesinden kaynaklanmaktadır.",
+    "limitations": {
+      "modelSpecificCertification": "Bu bir DT İsviçre referans tablosu sonucudur; belirli bir lastik, jant modeli veya tekerlek takımına ilişkin sertifikasyon değildir.",
+      "possibleReferenceStatus": "Mümkün olarak işaretlenen satırlar yalnızca referans bağlantılardır; asla tavsiye edildiği gibi yeniden etiketlenmezler.",
+      "interpolationProjection": "Enterpolasyonlu genişlikler, grafik satırları arasındaki matematiksel projeksiyonlardır ve tam üretici spesifikasyonlarına göre kontrol edilmelidir.",
+      "displayOnlyMetrics": "Girilen lastik genişliği ve %105'ten türetilen hedef jant dış genişliği değeri, ölçülen boyutlar veya güvenlik sınırları değil, ekran referanslarıdır."
+    }
+  },
+  "standards": {
+    "title": "Üretici Standartları",
+    "description": "Aşağıdaki tablolar, karşılaştırma referansı olarak kancasız (TSS) ve kancalı (TC) sistemler için DT İsviçre lastik ve jant iç genişliği kombinasyonlarını göstermektedir. Bunların aralıkları geniş bir kılavuz niteliğindedir ve belirli bir jant ve lastik modeli için donanım bilgilerinin yerine geçmez; Kurulum sırasında geçerli üreticinin sınırlamalarına uyun.",
+    "recommended": "Önerilen kombinasyon",
+    "possible": "Olası kombinasyon (referans)",
+    "legendDescription": "Önerilen kombinasyonlar DT İsviçre'nin tercih ettiği eşleştirmelerdir. Olası kombinasyonlar grafik referansları olarak kalır; tavsiye olarak yeniden etiketlenmemeli veya modele özel sertifikasyon olarak ele alınmamalıdır.",
+    "hooklessTitle": "Kancasız / Borusuz Düz Taraf (TSS)",
+    "hookedTitle": "Kancalı / İçsiz Kroşe (TC)",
+    "captionHookless": "DT İsviçre kancasız TSS önerilir ve olası lastik genişliğinden jant iç genişliğine kadar kombinasyonlar",
+    "captionHooked": "DT İsviçre kancalı TC tavsiye edilir ve olası lastik genişliğinden jant iç genişliğine kadar kombinasyonlar",
+    "headers": {
+      "tireWidthMm": "Lastik genişliği (mm)",
+      "tireWidthInch": "Lastik genişliği (inç)",
+      "recommendedRim": "Önerilen jant iç genişliği (mm)",
+      "possibleRim": "Olası referans jant iç genişliği (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Kaynak grafik görüntüleri",
+    "hooklessAlt": "DT İsviçre kancasız TSS jant iç genişliği öneri tablosu",
+    "hookedAlt": "DT İsviçre kancalı TC jant iç genişliği öneri tablosu",
+    "hooklessCaption": "KANCASIZ (TSS)",
+    "hookedCaption": "BAĞLANTILI (TC)"
+  },
+  "helper": {
+    "noneShown": "Hiçbiri"
+  }
+}

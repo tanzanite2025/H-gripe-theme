@@ -1,0 +1,8 @@
+{
+  "title": "Testdetails",
+  "open": "Separat ansehen",
+  "openTest": "Separat anzeigen: {test} Details",
+  "loading": "Testdetails werden geladen…",
+  "loadError": "Testdetails können nicht geladen werden. Bitte versuchen Sie es erneut.",
+  "retry": "Versuchen Sie es erneut"
+}

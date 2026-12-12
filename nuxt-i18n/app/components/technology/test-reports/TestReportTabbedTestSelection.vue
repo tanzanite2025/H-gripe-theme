@@ -263,6 +263,13 @@ onMounted(() => {
   transform: scaleX(-1);
 }
 
+@media (max-width: 767px) {
+  .test-report-tabs__arrow {
+    width: var(--tz-mobile-directional-arrow-button-size);
+    min-height: var(--tz-mobile-directional-arrow-button-size);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .test-report-tabs__rail {
     scroll-behavior: auto;

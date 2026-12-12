@@ -1,0 +1,167 @@
+{
+  "title": "Fælgtest",
+  "intro": "Dette afsnit opsummerer, hvordan vores carbonfælge valideres i vores interne laboratorium, herunder styrke, slag, oppustningstryk, radial belastning, egerhulsspænding, inspektion af skærestykker og kontrol af røntgenplanhed.",
+  "navigation": {
+    "previousTests": "Rul til tidligere tests",
+    "nextTests": "Rul til senere tests"
+  },
+  "labels": {
+    "purpose": "Formål:",
+    "testMethod": "Testmetode:",
+    "criteriaForEvaluation": "Kriterier for evaluering:",
+    "evaluationCriteria": "Evalueringskriterier:"
+  },
+  "media": {
+    "videoTitle": "{test} video",
+    "videoPending": "Video skal tilføjes",
+    "photoTitle": "{test} billeder",
+    "photoPending": "Foto {number} skal tilføjes",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Skift mellem {test} video og billeder"
+  },
+  "tests": {
+    "strength": {
+      "title": "Styrketest",
+      "media": {
+        "videoCaption": "Fælgbeslag, statisk belastning og cyklisk belastningssekvens.",
+        "photoCaption": "Læsseudstyr, testpositioner og fælgen efter test."
+      },
+      "purpose": "Bekræft fælgens evne til at modstå statiske og dynamiske belastninger, og sørg for, at der ikke opstår strukturelle fejl under kørsel.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fastgør fælgen eller det komplette hjulsæt i testarmaturen.",
+        "Påfør en lodret statisk belastning på fælgen, typisk i området 600-1000 N (ca. 60-100 kgf), og vedligehold i en specificeret varighed (f.eks. 1 minute).",
+        "Udfør dynamisk cyklisk belastning, for eksempel ved at anvende vekslende kræfter fra 300-400 N over 100,000-cykler for at simulere langsigtede køreforhold."
+      ],
+      "criteria": [
+        "Fælgen må ikke udvise revner, brud eller permanent strukturelt svigt.",
+        "Tilladt deformation skal forblive inden for de angivne grænser (f.eks. radial afvigelse ≤ 1.0 mm, lateral afvigelse ≤ 1.5 mm).",
+        "Efter test skal fælgen bevare fuld funktionel integritet."
+      ]
+    },
+    "impact": {
+      "title": "Slagprøve",
+      "media": {
+        "videoCaption": "Testopsætning, faldsekvens og fælgen under stød.",
+        "photoCaption": "Anslagssted og fælgens tilstand efter test."
+      },
+      "purpose": "Simulerer eksterne påvirkninger (f.eks. stenslag eller landinger) for at vurdere fælgmodstand og strukturel integritet.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fastgør fælgen eller det komplette hjulsæt i testarmaturen.",
+        "Slip et standardiseret slaglegeme (f.eks. en 22.5 kg stålmasse) fra en højde på 300 mm på fælgen.",
+        "Placer anslagspunktet mellem egerhuller eller ved en repræsentativ svag del af fælgen for at gentage kørepåvirkninger fra den virkelige verden."
+      ],
+      "criteria": [
+        "Fælgen må ikke udvise revner, brud eller alvorlig deformation.",
+        "Lokale buler eller ridser skal forblive inden for specificerede grænser (f.eks. buledybde ≤ 2.0 mm).",
+        "Efter sammenstødet skal fælgen bevare fuld funktionalitet, hvilket sikrer sikker dækmontering og kørsel."
+      ]
+    },
+    "inflation": {
+      "title": "Inflationstryktest",
+      "media": {
+        "videoCaption": "Dækmontering, trinvis oppumpning, trykaflæsninger og trykfastholdelsesobservationer.",
+        "photoCaption": "Perlesæde, fælgsidevægge, trykaflæsninger og tilstanden efter test."
+      },
+      "purpose": "Vurder fælgtilstand, dækvulstfastholdelse og trykstabilitet under oppustning og trykhold med et kompatibelt dæk.",
+      "method": [
+        "Bekræft fælg- og dækstørrelser, vulstdesign og gældende trykgrænser. Registrer prøvemodellen, dækstørrelsen og samlingstypen.",
+        "Monter et kompatibelt dæk, fælgtape og ventil i henhold til laboratorieprotokollen. Registrer tætningskonfigurationen for slangeløse samlinger.",
+        "Forøg trykket i trin i en beskyttet laboratorietestarmatur. Registrer tryk, fælgtilstand og perlesæde på hvert trin.",
+        "Hold trykket som specificeret af den bekræftede testprotokol, og optag trykændringer. Tag trykket af og inspicér sidevæggene, vulstsæderne og ventilområdet."
+      ],
+      "criteria": [
+        "Ved den specificerede tryk- og holdetid bør sidevæggene og vulstsæderne ikke vise revner, delaminering eller permanent deformation ud over protokollens grænser.",
+        "Dækvulsterne skal forblive korrekt siddende uden unormale løft, glidning eller adskillelse fra vulstsæderne.",
+        "Vurder trykændringer i forhold til temperatur, dækkarakteristika og tætningssystemet. Undersøg unormalt tryktab, før testen gentages.",
+        "Måltryk, holdetid og numeriske acceptgrænser er defineret af den bekræftede protokol og testregistreringer for fælgmodellen."
+      ]
+    },
+    "radial": {
+      "title": "Radial belastningstest",
+      "media": {
+        "videoCaption": "Radial belastning, gentagne belastningscyklusser og deformationskontrol.",
+        "photoCaption": "Radial belastningsopsætning, kraftpåføring og kontrol af fælgdeformation."
+      },
+      "purpose": "Tester fælgdeformation og belastningskapacitet under lodrette kræfter for at sikre sikkerhed og holdbarhed.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fastgør fælgen eller det komplette hjulsæt i testholderen.",
+        "Påfør en lodret statisk belastning, typisk 1000-1200 N (ca. 100-120 kgf), og vedligehold i en specificeret varighed (f.eks. 1 minute).",
+        "Udfør dynamisk cyklisk belastning, for eksempel ved at anvende vekslende kræfter fra 600-800 N over 100,000-cykler for at simulere langsigtede vertikale belastninger under kørsel."
+      ],
+      "criteria": [
+        "Fælgen må ikke udvise revner, brud eller permanent strukturelt svigt.",
+        "Radial deformation skal forblive inden for specificerede grænser (f.eks. radial afvigelse ≤ 1.0 mm).",
+        "Efter test skal fælgen bevare fuld funktionalitet, hvilket sikrer sikker dækmontering og køreegenskaber."
+      ]
+    },
+    "holeTension": {
+      "title": "Hulspændingstest",
+      "media": {
+        "videoCaption": "Ladeposition for egerhul og træktestsekvens.",
+        "photoCaption": "Egerhulsarmatur og tilstanden af det belastede område."
+      },
+      "purpose": "Evaluerer fælgens evne til at modstå egerhulsspænding under statiske og dynamiske belastninger, hvilket sikrer holdbarhed og sikkerhed af egergrænseflader.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fastgør fælgen i testfiksturen, og anvend standardiserede bolte eller trækanordninger ved eger-huller.",
+        "Påfør en statisk trækbelastning på hvert egerhul, typisk 1000-1200 N (ca. 100-120 kgf), og vedligehold i en specificeret varighed (f.eks. 1 minute).",
+        "Udfør dynamisk cyklisk trækbelastning, for eksempel ved at anvende vekslende kræfter fra 600-800 N over 100,000-cyklusser for at simulere langsigtede variationer i egerspændingen under kørsel."
+      ],
+      "criteria": [
+        "Der må ikke forekomme revner, brud eller permanente strukturelle fejl omkring egerhuller.",
+        "Lokal deformation skal forblive inden for specificerede grænser (f.eks. ændring af huldiameter ≤ 0.2 mm).",
+        "Efter test skal fælgen bevare fuld funktionalitet, hvilket sikrer sikker egerinstallation og brug."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Test af fælgskærestykker",
+      "media": {
+        "videoCaption": "Prøvetagning, inspektion og måling af fælgsektioner.",
+        "photoCaption": "Fælgtværsnit, indvendig layup og vægtykkelsesdetaljer."
+      },
+      "purpose": "Analyser fælgtværsnit ved at skære en del af for at evaluere både interne og eksterne funktioner, hvilket sikrer overholdelse af dimensions- og kvalitetsstandarder.",
+      "method": [
+        "Skær repræsentative sektioner af fælgen på kritiske punkter (f.eks. egerhulsareal, ledsektion, bremseflade).",
+        "Undersøg tværsnittene under forstørrelse eller med præcisionsmåleværktøjer.",
+        "Identificer alle grater, skarpe kanter, uregelmæssigheder eller afvigelser i vægtykkelse, materialefordeling eller dimensionsspecifikationer.",
+        "Sammenlign målinger med designtolerancer (f.eks. vægtykkelse ±0.1 mm, huldiameter ±0.05 mm)."
+      ],
+      "criteria": [
+        "Ingen grater eller skarpe kanter, der kan kompromittere eger- eller dæksikkerheden.",
+        "Dimensionsafvigelser skal holde sig inden for specificerede tolerancer.",
+        "Indvendige og udvendige overflader skal være glatte og konsistente uden hulrum, revner eller indeslutninger.",
+        "Fælgsektioner skal demonstrere ensartethed og overensstemmelse med kvalitetsstandarder før godkendelse til masseproduktion."
+      ]
+    },
+    "xray": {
+      "title": "Røntgenplanhedsinspektion",
+      "media": {
+        "videoCaption": "Røntgenpositionering, billeddannelse og intern strukturinspektion.",
+        "photoCaption": "Røntgenbilleder til kontrol af indre struktur og fladhed."
+      },
+      "purpose": "Vurder den indre fladhed og strukturelle ensartethed af fælgen ved hjælp af røntgenbilleder med høj opløsning. Denne ikke-destruktive test sikrer, at skjulte defekter ikke kompromitterer ydeevne eller sikkerhed.",
+      "method": [
+        "Placer fælgen i et røntgeninspektionssystem med høj opløsning.",
+        "Tag billeder i tværsnit og fuld profil af fælgen for at evaluere intern geometri.",
+        "Analyser billeder for uoverensstemmelser såsom vridning, hulrum, indeslutninger eller ujævn materialefordeling.",
+        "Sammenlign resultater med designspecifikationer (f.eks. planhedstolerance ≤ 0.2 mm, ensartet vægtykkelse inden for ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Ingen indre hulrum, revner eller indeslutninger, der kan svække fælgstrukturen.",
+        "Fladhedsafvigelser skal holde sig inden for specificerede tolerancer.",
+        "Materialefordelingen skal være ensartet, hvilket sikrer ensartet styrke og holdbarhed.",
+        "Fælgen skal bestå inspektion uden at kræve destruktiv prøvetagning, hvilket bekræfter produktionskvaliteten."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Ansvarsfraskrivelse",
+    "body": {
+      "0": "Vi udtager kun én prøve for hver testrapport, og resultaterne vil sandsynligvis variere, efterhånden som fælgdiametrene ændres. Bemærk venligst, at forskellene mellem modellerne i testresultater er specielt designet af vores ingeniører til den påtænkte anvendelse.",
+      "1": "Alle testresultaterne i dette afsnit er baseret på vores laboratoriekriterier og er implementeret på vores veletablerede testfaciliteter. Vores team er kun ansvarlig for selve testresultaterne, som ikke er indstillet til nogen sammenligning med andre mærker eller sådanne forhold."
+    }
+  }
+}

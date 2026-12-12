@@ -3,12 +3,14 @@
     <div class="site-header-layout-spacer" aria-hidden="true"></div>
     <HomeHero />
 
-    <HomeDeferredSection
-      min-height="8rem"
-      module-id="components/home/HomeRideCategoryStrip.vue"
-      :loader="loadHomeRideCategoryStrip"
-      :root-margin="sectionMountRootMargin"
-    />
+    <div class="lg:mt-4">
+      <HomeDeferredSection
+        min-height="8rem"
+        module-id="components/home/HomeRideCategoryStrip.vue"
+        :loader="loadHomeRideCategoryStrip"
+        :root-margin="sectionMountRootMargin"
+      />
+    </div>
 
     <HomeDeferredSection
       min-height="38rem"
@@ -35,12 +37,15 @@
     />
 
     <HomeDeferredSection
-      min-height="54rem"
-      module-id="components/home/HomeFeaturedProducts.vue"
-      section-anchor-id="featured-products"
-      :loader="loadHomeFeaturedProducts"
+      min-height="46rem"
+      module-id="components/home/HomeWheelsetStandardsAndBrandPhotos.vue"
+      :loader="loadHomeWheelsetStandardsAndBrandPhotos"
       :root-margin="sectionMountRootMargin"
-    />
+    >
+      <template #placeholder>
+        <HomeWheelsetStandardsAndBrandPhotosSkeleton />
+      </template>
+    </HomeDeferredSection>
 
     <HomeDeferredSection
       min-height="36rem"
@@ -89,6 +94,7 @@
 import { onMounted, type Component } from 'vue'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import HomeDeferredSection from '~/components/home/HomeDeferredSection.vue'
+import HomeWheelsetStandardsAndBrandPhotosSkeleton from '~/components/home/HomeWheelsetStandardsAndBrandPhotosSkeleton.vue'
 import HomeHero from '~/components/home/HomeHero.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { STOREFRONT_NEAR_FOLD_HYDRATION_OPTIONS } from '~/utils/storefrontLoadingPolicy'
@@ -100,13 +106,13 @@ const loadHomeRideCategoryStrip: DeferredHomeSectionLoader = () => import('~/com
 const loadHomeMainProductCategories: DeferredHomeSectionLoader = () => import('~/components/home/HomeMainProductCategories.vue')
 const loadHomeStorePicksGuide: DeferredHomeSectionLoader = () => import('~/components/home/HomeStorePicksGuide.vue')
 const loadHomePurchasePath: DeferredHomeSectionLoader = () => import('~/components/home/HomePurchasePath.vue')
-const loadHomeFeaturedProducts: DeferredHomeSectionLoader = () => import('~/components/home/HomeFeaturedProducts.vue')
+const loadHomeWheelsetStandardsAndBrandPhotos: DeferredHomeSectionLoader = () => import('~/components/home/HomeWheelsetStandardsAndBrandPhotos.vue')
 const loadHomeShopWithConfidence: DeferredHomeSectionLoader = () => import('~/components/home/HomeShopWithConfidence.vue')
 const loadHomeFeaturesTabs: DeferredHomeSectionLoader = () => import('~/components/home/HomeFeaturesTabs.vue')
 const loadHomeFaqPreview: DeferredHomeSectionLoader = () => import('~/components/HomeFaqPreview.vue')
 const loadHomeFinalCta: DeferredHomeSectionLoader = () => import('~/components/home/HomeFinalCta.vue')
 
-const homepageLegacySectionHashes = new Set(['#home-buying-path', '#featured-products'])
+const homepageLegacySectionHashes = new Set(['#home-buying-path'])
 
 onMounted(() => {
   if (!homepageLegacySectionHashes.has(window.location.hash)) return

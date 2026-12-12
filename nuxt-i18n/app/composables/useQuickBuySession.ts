@@ -2,6 +2,7 @@ import { computed, ref } from 'vue'
 import { useRuntimeConfig } from '#imports'
 import { useI18n } from 'vue-i18n'
 import { normalizeShopProduct, type ShopProductsResult } from '~/composables/useShopProducts'
+import { isProductCategoryVisibleInStorefront, useProductCategories } from '~/composables/useProductCategories'
 import {
   asQuickBuyArray,
   asQuickBuyBoolean,
@@ -157,6 +158,10 @@ export function useQuickBuySession(surface = 'dock') {
   const { request } = useApiRequest()
   const { locale } = useI18n()
   const { countryCode, displayCurrency, baseCurrency } = useStorefrontContext()
+  const {
+    categories: visibleProductCategories,
+    loadCategories,
+  } = useProductCategories()
   const session = ref<QuickBuySession | null>(null)
   const pendingRequestCount = ref(0)
   const pending = computed(() => pendingRequestCount.value > 0)
@@ -329,10 +334,18 @@ export function useQuickBuySession(surface = 'dock') {
       const payloadRecord = asQuickBuyRecord(payload)
       const pagination = payloadRecord || responseRecord
       const stepRecord = asQuickBuyRecord(responseRecord?.step ?? payloadRecord?.step)
+      const normalizedProducts = extractQuickBuyCandidateProducts(response).map((item) => (
+        normalizeShopProduct(item, baseCurrency.value, mediaContext)
+      ))
+      await loadCategories()
+      const visibleProducts = normalizedProducts.filter(product => isProductCategoryVisibleInStorefront(
+        visibleProductCategories.value,
+        product.productCategoryId,
+        product.productCategorySlug,
+      ))
+
       return {
-        items: extractQuickBuyCandidateProducts(response).map((item) => (
-          normalizeShopProduct(item, baseCurrency.value, mediaContext)
-        )),
+        items: visibleProducts,
         raw: response,
         page: asQuickBuyNumber(pagination?.page, params.page || 1),
         pageSize: asQuickBuyNumber(pagination?.page_size, params.pageSize || 12),

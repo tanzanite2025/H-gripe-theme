@@ -1,0 +1,43 @@
+{
+  "title": "Guia para compradores de rodados",
+  "seo": {
+    "description": "Escolha rodados de bicicleta para andar em estrada, cascalho ou MTB. Verifique a compatibilidade dos pneus e do freehub, a segurança das rodas, os serviços de construção personalizados e as opções de acabamento.",
+    "sections": {
+      "overview": {
+        "description": "Compare os rodados de estrada, cascalho e MTB de acordo com as necessidades de pilotagem. Verifique o ajuste do aro e do pneu, a compatibilidade do eixo e do cubo livre e as opções de construção personalizada antes de comprar."
+      },
+      "safety-instructions": {
+        "description": "Revise as verificações de segurança dos rodados de bicicleta quanto à instalação, pressão dos pneus, tensão dos raios e manutenção, incluindo quando procurar inspeção profissional."
+      },
+      "sample-assembly": {
+        "description": "Explore a construção e personalização de rodas de bicicleta: cobertura de serviço, configurações de mullet, rodas de reposição, aros mistos, peças fornecidas e taxas de montagem."
+      },
+      "appearance-logo": {
+        "description": "Compare acabamentos de rodas de carbono, decalques e logotipos gravados a laser. Explore opções de personalização e exemplos de aparência antes de escolher seu rodado."
+      }
+    }
+  },
+  "feedbackTitle": "Compartilhe seu feedback ou deixe uma mensagem sobre o Guia do comprador de rodados",
+  "tabs": {
+    "overview": {
+      "description": "Comece aqui para conhecer o caminho de compra do rodado e as principais verificações."
+    },
+    "safetyInstructions": {
+      "description": "Verificações básicas de segurança antes da condução e manutenção."
+    },
+    "sampleAssembly": {
+      "description": "Serviço de construção de rodas, configurações de tainha, substituições de roda única, aros mistos e taxas."
+    },
+    "appearanceLogo": {
+      "description": "Notas de personalização de decalque, acabamento e logotipo."
+    },
+    "chooseFreehub": {
+      "label": "Escolha freehub",
+      "description": "Opções de freehub e compatibilidade de transmissão."
+    },
+    "spokeLacingTopology": {
+      "label": "Referência de topologia de laço de raio",
+      "description": "Inspecione o mapeamento do furo do aro, G3 e uniform 2:1 topologias e referências de geometria de flange."
+    }
+  }
+}

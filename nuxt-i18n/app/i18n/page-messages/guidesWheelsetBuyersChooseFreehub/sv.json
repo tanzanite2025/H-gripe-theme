@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "Välj frihjulskropp",
+    "body": "En omfattande guide för att matcha ditt frinav med dina drivlina kassetter (Shimano, SRAM, Campagnolo). Frinavet är ett val av kompatibilitet med kärnhjul och bör bekräftas innan du beställer eller bygger; en reservdel hjälper bara efter att navgränssnittet och kassettstandarden är kända."
+  },
+  "guideIntro": {
+    "title": "Hur man väljer rätt freehub",
+    "body": "Följ dessa steg innan du väljer ett frinav för hjulset. Kassettstandarden och minsta kugghjulet är viktigare än bakväxelns märke.",
+    "step1": {
+      "title": "Identifiera drivlinans varumärke",
+      "body": "Välj märke som är tryckt på kassetten eller gruppen, som Shimano, SRAM, Campagnolo, L-TWOO, SENSAH, microSHIFT, SUNSHINE, ZTTO eller Wheeltop."
+    },
+    "step2": {
+      "title": "Välj kassettspecifikation",
+      "body": "Matcha hastigheten och tandområdet, speciellt den minsta kugghjulet: 10T, 11T eller 9T. Den minsta kuggen avgör vilka freehub-standarder som fysiskt kan passa."
+    },
+    "step3": {
+      "title": "Läs resultatet",
+      "body": "Kontrollera det rekommenderade kravet på fritt nav, distans eller adapter och den mekaniska noteringen innan du väljer en hjulsatskonfiguration."
+    },
+    "identifyTitle": "Var du hittar kassettinformationen",
+    "identifyBody": "Leta efter märket, modellen, hastigheten och tandintervallet stämplat på baksidan av kassetten eller låsringen, eller tryckt på kassettförpackningen. Gravyren kan vara liten och svår att läsa.",
+    "photoTitle": "Om markeringen är svår att läsa",
+    "photoBody": "Ta ett tydligt foto av kassetten från sidan och baksidan, inklusive låsringen och största kugghjulet. Support kan hjälpa till att identifiera specifikationen innan du väljer en freehub.",
+    "chatButton": "Fråga support om min kassett"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "Shimano Ecosystem",
+      "cards": {
+        "microSpline": {
+          "caption": "För MTB 12-Speed",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "För Road 11/12-Speed",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "För MTB med 8–11 växlar",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "Kompatibilitet Cheatsheet",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): Nödvändigt för Shimano 12-växlade MTB-kassetter (10T start). Inte bakåtkompatibel.",
+        "hyperglide": "HG (HyperGlide): Guldstandarden i decennier. Passar 8-11sp MTB och 8-12sp Road kassetter. Obs: Road 11sp HG frinav är längre; kräver en 1.85 mm distans för MTB-kassetter."
+      }
+    },
+    "sram": {
+      "title": "SRAM Ecosystem",
+      "cards": {
+        "xd": {
+          "caption": "För MTB 11/12-Speed ​​",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "För Road 12-Speed ​​",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "Kompatibilitet Cheatsheet",
+      "cheatsheet": {
+        "xd": "XD: Kompakt design för MTB10-kassetter med en cog.",
+        "xdr": "XDR: Road version av XD, 1.85 mm längre. Kan köra XD-kassetter med 1.85 mm distans. Designad för 12-växlade AXS-väggrupper."
+      }
+    },
+    "campagnolo": {
+      "title": "Campagnolo ekosystem",
+      "cards": {
+        "n3w": {
+          "caption": "För 13-växlad/grus",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Classic Road",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "Kompatibilitet Cheatsheet",
+      "cheatsheet": {
+        "n3w": "N3W: Den framtida standarden. Infödd för Ekar 13sp. Passar äldre 10-12sp kassetter med adapter.",
+        "classic": "Classic: Den traditionella spline för Super Record, Record, Chorus (11/12sp)."
+      }
+    }
+  },
+  "seo": {
+    "title": "Cykel Freehub Body Kompatibilitetsguide: HG-11, Micro Spline, XD, XDR och N3W",
+    "description": "Kontrollera Shimano, SRAM, Campagnolo och tredjeparts kassettkompatibilitet, krav på 1.85 mm distanser och regler för fritt navmontering av hjul.",
+    "howToName": "Så här verifierar du att en cykelkassett och frinavskropp passar",
+    "howToStep1Name": "Identifiera kassetten",
+    "howToStep1Text": "Bekräfta kassettmärket, hastigheten, minsta kugghjulet och största kugghjulet från kassettetiketten eller tillverkarens specifikation.",
+    "howToStep2Name": "Matcha freehub-standarden",
+    "howToStep2Text": "Använd kompatibilitetsmatrisen för att matcha HG-11, HG, Micro Spline, XD, XDR, N3W eller Campagnolo Classic till kassetten.",
+    "howToStep3Name": "Installera den nödvändiga distansen eller adaptern",
+    "howToStep3Text": "Installera den specificerade distansen vid frinavets inre bas, eller använd AC21-N3W adapterhylsan och den förlängda låsringen när regeln kräver det.",
+    "datasetDescription": "En versionsuppsättning av {count} cykelkassett, frinavskropp och distanskompatibilitetsregler."
+  },
+  "reference": {
+    "standardsTitle": "Teknisk referens: Freehub Standards & Groupsets",
+    "standardsHeaders": {
+      "type": "Typ",
+      "groupsets": "Exempel på gruppuppsättningar",
+      "features": "Drag"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "MTB 12-hastighetsspecifik; stöder 10T kugg."
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "Instegsväg/MTB (11-32T)."
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "Most common standard. Stark korskompatibilitet."
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s, stöder 10T kugg, lätt."
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "Road 12s specifik, 1.85 mm längre än XD."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "Infödda 13:or. Passar 10-12s med adapter."
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "Endast traditionell 11s Road. Inget 12/13s stöd."
+      }
+    ],
+    "matrixTitle": "Teknisk referens: Kompatibilitet & Spacer Matrix",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "Freehub Body",
+      "cassette": "Kassett",
+      "spacer": "Behövs spacer?",
+      "mechanicalFact": "Mekanisk monteringsanmärkning",
+      "source": "Källa"
+    },
+    "sourceLabel": "Tillverkarens referens",
+    "knowledgeAsOf": "Kompatibilitetsregler verifierade till och med {date}. Detta är en versionsbaserad kunskapsbas, inte en live-tillverkaresuppslagning.",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "Inga",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1 mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85 mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "Inga",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "Inga",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "Inga",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "Inga",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "Inga",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85 mm",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "Inga",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "AC21-N3W Adapter",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75 mm Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

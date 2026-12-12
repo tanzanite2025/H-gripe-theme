@@ -4,9 +4,6 @@
       <div>
         <div class="flex flex-wrap items-center gap-2">
           <h2 class="text-sm font-bold text-foreground">商品成本与利润预估</h2>
-          <span class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-[14px] font-semibold text-emerald-700 dark:text-emerald-300">
-            独立附加域
-          </span>
           <span v-if="!canEdit" class="rounded-full bg-muted px-2 py-0.5 text-[14px] font-semibold text-muted-foreground">
             只读
           </span>
@@ -36,7 +33,7 @@
         @click="emit('retry')"
       >
         <RefreshCw class="size-3.5" :class="{ 'animate-spin': saving }" />
-        独立重试
+        重试保存
       </Button>
     </div>
 
@@ -45,7 +42,7 @@
     </div>
 
     <template v-else>
-      <div role="tablist" aria-label="SKU 成本与利润资料" class="flex gap-2 overflow-x-auto pb-1">
+      <div v-if="!hideVariantTabs" role="tablist" aria-label="SKU 成本与利润资料" class="flex gap-2 overflow-x-auto pb-1">
         <button
           v-for="(variant, index) in variants"
           :key="variantTabKey(variant, index)"
@@ -74,7 +71,7 @@
         :id="`product-profitability-panel-${index}`"
         :key="`profit-variant-panel-${variantTabKey(variant, index)}`"
         role="tabpanel"
-        :aria-labelledby="`product-profitability-tab-${index}`"
+        :aria-labelledby="hideVariantTabs ? undefined : `product-profitability-tab-${index}`"
         :aria-label="`${variant.sku || `SKU ${index + 1}`} 成本与利润资料`"
         class="space-y-3 rounded-xl border bg-background/80 p-3"
       >
@@ -239,6 +236,7 @@ const props = withDefaults(defineProps<{
   pending?: boolean
   error?: string
   lastSavedAt?: string
+  hideVariantTabs?: boolean
 }>(), {
   currency: 'USD',
   canEdit: false,
@@ -247,6 +245,7 @@ const props = withDefaults(defineProps<{
   pending: false,
   error: '',
   lastSavedAt: '',
+  hideVariantTabs: false,
 })
 
 const emit = defineEmits<{
@@ -376,9 +375,9 @@ const minorToMajor = (value: unknown, currency: string): number => {
 }
 
 const listPriceMinor = (variant: ProductVariantForm, currency: string): number => {
- const explicitMinor = finiteNumber(variant.price_minor)
- if (variant.price_minor != null && explicitMinor != null) return Math.trunc(explicitMinor)
- return majorToMinor(variant.price, currency)
+  if (variant.price != null) return majorToMinor(variant.price, currency)
+  const explicitMinor = finiteNumber(variant.price_minor)
+  return explicitMinor == null ? 0 : Math.trunc(explicitMinor)
 }
 const effectiveSellingPriceMinor = listPriceMinor
 

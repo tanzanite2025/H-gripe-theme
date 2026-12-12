@@ -53,6 +53,58 @@ func TestCustomerServiceDedicatedPathStillHandlesConversationMessages(t *testing
 	assert.True(t, messages[1].IsStaff)
 }
 
+func TestCustomerServiceAgentReplyClearsTheRecipientUnreadCount(t *testing.T) {
+	db, ticketService := newTestTicketBoundaryService(t)
+	agent := createTicketBoundaryUser(t, db, "reply-clears-unread@example.test", "reply-clears-unread", "support")
+	owner := CustomerServiceOwner{VisitorSessionHash: "reply-clears-unread-visitor"}
+	conversation, err := ticketService.GetOrCreatePublicCustomerServiceConversation(owner, agent.ID)
+	require.NoError(t, err)
+	_, _, err = ticketService.AddPublicCustomerServiceMessage(ticketConversationID(conversation), owner, "Please reply", agent.ID, "text", "", "")
+	require.NoError(t, err)
+	require.NoError(t, ticketService.AddCustomerServiceAgentMessage(&ticket.TicketMessage{
+		TicketID: conversation.ID,
+		Content:  "I replied",
+	}, agent.ID, false))
+
+	conversations, _, err := ticketService.ListCustomerServiceConversationsForAgent(1, 20, agent.ID, false, CustomerServiceConversationListInput{})
+	require.NoError(t, err)
+	require.Len(t, conversations, 1)
+	assert.Zero(t, conversations[0].CustomerServiceUnreadCount)
+}
+
+func TestCustomerServiceInboxBadgeTracksUnreadReadUnrepliedAndRepliedStates(t *testing.T) {
+	db, ticketService := newTestTicketBoundaryService(t)
+	agent := createTicketBoundaryUser(t, db, "unreplied-state-agent@example.test", "unreplied-state-agent", "support")
+	owner := CustomerServiceOwner{VisitorSessionHash: "unreplied-state-visitor"}
+	conversation, err := ticketService.GetOrCreatePublicCustomerServiceConversation(owner, agent.ID)
+	require.NoError(t, err)
+	_, _, err = ticketService.AddPublicCustomerServiceMessage(ticketConversationID(conversation), owner, "Question from my phone", agent.ID, "text", "", "")
+	require.NoError(t, err)
+
+	conversations, _, err := ticketService.ListCustomerServiceConversationsForAgent(1, 20, agent.ID, false, CustomerServiceConversationListInput{})
+	require.NoError(t, err)
+	require.Len(t, conversations, 1)
+	assert.Equal(t, 1, conversations[0].CustomerServiceUnreadCount)
+	assert.Zero(t, conversations[0].CustomerServiceUnrepliedCount)
+
+	require.NoError(t, ticketService.MarkCustomerServiceMessagesReadForAgent(conversation.ID, agent.ID, false))
+	conversations, _, err = ticketService.ListCustomerServiceConversationsForAgent(1, 20, agent.ID, false, CustomerServiceConversationListInput{})
+	require.NoError(t, err)
+	require.Len(t, conversations, 1)
+	assert.Zero(t, conversations[0].CustomerServiceUnreadCount)
+	assert.Equal(t, 1, conversations[0].CustomerServiceUnrepliedCount)
+
+	require.NoError(t, ticketService.AddCustomerServiceAgentMessage(&ticket.TicketMessage{
+		TicketID: conversation.ID,
+		Content:  "Reply from support",
+	}, agent.ID, false))
+	conversations, _, err = ticketService.ListCustomerServiceConversationsForAgent(1, 20, agent.ID, false, CustomerServiceConversationListInput{})
+	require.NoError(t, err)
+	require.Len(t, conversations, 1)
+	assert.Zero(t, conversations[0].CustomerServiceUnreadCount)
+	assert.Zero(t, conversations[0].CustomerServiceUnrepliedCount)
+}
+
 func TestPublicCustomerServiceMessageRetryReusesPersistedMessageAndRejectsChangedPayload(t *testing.T) {
 	db, ticketService := newTestTicketBoundaryService(t)
 	agent := createTicketBoundaryUser(t, db, "idempotent-agent@example.test", "idempotent-agent", "support")

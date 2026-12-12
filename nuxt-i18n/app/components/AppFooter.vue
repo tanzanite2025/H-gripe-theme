@@ -65,40 +65,22 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onServerPrefetch } from 'vue'
-import { useI18n, useRouter } from '#imports'
+import { useI18n } from '#imports'
 import SocialIcons from '~/components/SocialIcons.vue'
 import FooterSiteOverview from '~/components/FooterSiteOverview.vue'
 import FooterMenus from '~/components/FooterMenus.vue'
 import SubscriptionOptIn from '~/components/SubscriptionOptIn.vue'
-import type { FooterLink, FooterSection } from '~/utils/footerMenus'
-import {
-  createFooterMenusFromRoutes,
-  createFooterShopLinksFromProductCategories,
-  isFooterLink,
-} from '~/utils/footerMenus'
-import { useProductCategories } from '~/composables/useProductCategories'
+import { useStorefrontFooterNavigationSections } from '~/composables/useStorefrontFooterNavigationSections'
 
 const currentYear = computed(() => new Date().getFullYear())
 const { t } = useI18n()
-const router = useRouter()
 // SHOP is data-driven; the remaining footer columns are discovered from the
 // static router below.
-const { tree: productCategoryTree, loadCategories: loadProductCategories } = useProductCategories()
-const shopCategoryLinks = computed(() => (
-  createFooterShopLinksFromProductCategories(productCategoryTree.value)
-))
-const footerSections = computed<FooterSection[]>(() => (
-  createFooterMenusFromRoutes(router.getRoutes(), {
-    shopLinks: shopCategoryLinks.value,
-  })
-))
-const siteOverviewLinks = computed<FooterLink[]>(() => {
-  const links = footerSections.value.find(section => section.id === 'siteOverview')?.links || []
-  return links.filter(isFooterLink)
-})
-const routeMenuSections = computed<FooterSection[]>(() => (
-  footerSections.value.filter(section => section.id !== 'siteOverview')
-))
+const {
+  siteOverviewLinks,
+  routeMenuSections,
+  loadProductCategories,
+} = useStorefrontFooterNavigationSections()
 
 // The footer is part of the server-rendered navigation. Load the public
 // category tree before SSR completes so the initial HTML contains the same

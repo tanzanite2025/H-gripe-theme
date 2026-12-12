@@ -40,16 +40,59 @@
 
         <button
           type="button"
-          class="contact-service-entry__action contact-service-entry__action--chat"
+          class="contact-service-entry__action contact-service-entry__mobile-chat-button"
           @click="openSupportChat"
         >
           <Icon name="lucide:messages-square" class="h-5 w-5 shrink-0" aria-hidden="true" />
           <span class="min-w-0 text-left">
-            <span class="contact-service-entry__action-label">{{ t('companyContact.serviceEntry.actions.chat.label') }}</span>
-            <span class="contact-service-entry__action-value">{{ t('companyContact.serviceEntry.actions.chat.value') }}</span>
+            <span class="contact-service-entry__action-label">
+              {{ t('companyContact.serviceEntry.actions.chat.label') }}
+            </span>
+            <span class="contact-service-entry__action-value">
+              {{ t('companyContact.serviceEntry.actions.chat.value') }}
+            </span>
           </span>
           <Icon name="lucide:arrow-up-right" class="h-4 w-4 shrink-0" aria-hidden="true" />
         </button>
+      </div>
+
+      <div v-if="showPartnershipInquiry" class="contact-service-entry__partnership-choices">
+        <h3 class="contact-service-entry__partnership-title">
+          {{ t('companyGlobalPartners.partnershipChannels.title') }}
+        </h3>
+        <div
+          class="contact-service-entry__partnership-buttons"
+          role="group"
+          :aria-label="t('companyGlobalPartners.partnershipChannels.title')"
+        >
+          <button
+            v-for="channel in globalPartnerCollaborationChannelDefinitions"
+            :key="channel.id"
+            type="button"
+            class="contact-service-entry__partnership-button"
+            @click="emit('open-partnership-inquiry', channel.id)"
+          >
+            <Icon :name="channel.icon" class="h-5 w-5 shrink-0" aria-hidden="true" />
+            <span class="contact-service-entry__partnership-button-copy">
+              <span class="contact-service-entry__partnership-button-title">
+                {{ t(channel.titleKey) }}
+              </span>
+              <span class="contact-service-entry__partnership-button-description">
+                {{ t(channel.ctaKey) }}
+              </span>
+            </span>
+            <Icon name="lucide:arrow-up-right" class="h-4 w-4 shrink-0" aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <div
+        v-if="showSocialLinks"
+        class="contact-service-entry__social-links"
+        role="group"
+        :aria-label="t('common.socialLinks', 'Social links')"
+      >
+        <SocialIcons />
       </div>
     </div>
 
@@ -78,6 +121,7 @@ import { useChatWidget } from '~/composables/useChatWidget'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useSiteSettings } from '~/composables/usePublicSettings'
 import { globalPartnerCollaborationChannelDefinitions } from '~/data/company/globalPartnerCollaborationChannelDefinitions'
+import SocialIcons from '~/components/SocialIcons.vue'
 
 const { openChat } = useChatWidget()
 const { siteSettings } = useSiteSettings()
@@ -89,13 +133,18 @@ const { loadPageMessages: loadPartnershipInquiryPageMessages } = usePageMessages
 const props = withDefaults(defineProps<{
   chatSource?: string
   partnershipChannelId?: string
+  showPartnershipInquiry?: boolean
+  showSocialLinks?: boolean
 }>(), {
   chatSource: 'company-contact',
   partnershipChannelId: '',
+  showPartnershipInquiry: false,
+  showSocialLinks: false,
 })
 const emit = defineEmits<{
   'email-open': []
   'open-chat': []
+  'open-partnership-inquiry': [partnershipChannelId: string]
 }>()
 
 const selectedPartnershipChannel = computed(() => (
@@ -103,16 +152,18 @@ const selectedPartnershipChannel = computed(() => (
 ))
 
 async function loadContactAndSelectedPartnershipTranslationMessages(requestedLocale: string): Promise<void> {
+  const shouldLoadPartnershipMessages = Boolean(selectedPartnershipChannel.value || props.showPartnershipInquiry)
+
   await Promise.all([
     loadPageMessages(requestedLocale),
-    selectedPartnershipChannel.value ? loadPartnershipPageMessages(requestedLocale) : Promise.resolve(),
-    selectedPartnershipChannel.value ? loadPartnershipInquiryPageMessages(requestedLocale) : Promise.resolve(),
+    shouldLoadPartnershipMessages ? loadPartnershipPageMessages(requestedLocale) : Promise.resolve(),
+    shouldLoadPartnershipMessages ? loadPartnershipInquiryPageMessages(requestedLocale) : Promise.resolve(),
   ])
 }
 
 await loadContactAndSelectedPartnershipTranslationMessages(locale.value)
 
-watch([locale, selectedPartnershipChannel], ([nextLocale]) => {
+watch([locale, selectedPartnershipChannel, () => props.showPartnershipInquiry], ([nextLocale]) => {
   void loadContactAndSelectedPartnershipTranslationMessages(nextLocale)
 })
 
@@ -194,6 +245,82 @@ const openSupportChat = () => {
   margin-top: 1.5rem;
 }
 
+.contact-service-entry__social-links {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 1.25rem;
+}
+
+.contact-service-entry__partnership-choices {
+  width: 100%;
+  max-width: 43rem;
+  margin-top: 1.25rem;
+}
+
+.contact-service-entry__partnership-title {
+  margin: 0 0 0.65rem;
+  color: var(--tz-text-primary);
+  font-size: var(--tz-type-caption);
+  font-weight: 700;
+}
+
+.contact-service-entry__partnership-buttons {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+
+.contact-service-entry__partnership-button {
+  display: grid;
+  min-width: 0;
+  min-height: 5.25rem;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 0.75rem;
+  background: var(--tz-surface-subtle);
+  color: var(--tz-text-primary);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
+}
+
+.contact-service-entry__partnership-button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(5, 150, 105, 0.72);
+  background: var(--tz-surface-muted);
+}
+
+.contact-service-entry__partnership-button:focus-visible {
+  outline: 2px solid var(--tz-site-accent);
+  outline-offset: 2px;
+}
+
+.contact-service-entry__partnership-button-copy {
+  display: grid;
+  min-width: 0;
+  gap: 0.25rem;
+}
+
+.contact-service-entry__partnership-button-title,
+.contact-service-entry__partnership-button-description {
+  overflow-wrap: anywhere;
+}
+
+.contact-service-entry__partnership-button-title {
+  font-size: var(--tz-type-caption);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.contact-service-entry__partnership-button-description {
+  color: var(--tz-text-secondary);
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+
 .contact-service-entry__action {
   display: grid;
   width: 100%;
@@ -210,16 +337,17 @@ const openSupportChat = () => {
   transition: border-color 0.18s ease, background-color 0.18s ease, transform 0.18s ease;
 }
 
+.contact-service-entry__mobile-chat-button {
+  display: none;
+  cursor: pointer;
+  font: inherit;
+  text-align: inherit;
+}
+
 .contact-service-entry__action:hover {
   border-color: rgba(5, 150, 105, 0.72);
   background: var(--tz-surface-muted);
   transform: translateY(-1px);
-}
-
-.contact-service-entry__action--chat {
-  cursor: pointer;
-  font: inherit;
-  text-align: inherit;
 }
 
 .contact-service-entry__action--unavailable {
@@ -285,7 +413,7 @@ const openSupportChat = () => {
   display: grid;
   width: 3.5rem;
   height: 3.5rem;
-  margin-top: auto;
+  margin-top: 1.5rem;
   place-items: center;
   border: 1px solid rgba(5, 150, 105, 0.28);
   border-radius: 999px;
@@ -342,6 +470,10 @@ const openSupportChat = () => {
   .contact-service-entry__panel {
     padding: 1.5rem;
   }
+
+  .contact-service-entry__panel-icon {
+    margin-top: auto;
+  }
 }
 
 @media (max-width: 639px) {
@@ -355,6 +487,20 @@ const openSupportChat = () => {
 
   .contact-service-entry__title--partnership {
     max-width: none;
+  }
+
+  .contact-service-entry__partnership-buttons {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-service-entry__panel {
+    display: none;
+  }
+
+  .contact-service-entry__mobile-chat-button {
+    display: grid;
   }
 }
 </style>

@@ -153,6 +153,24 @@ func (r *FAQRepository) ListForPage(locale, pageID, status string) ([]faq.FAQ, e
 	return faqs, err
 }
 
+func (r *FAQRepository) ListPublishedFAQsForPublicCatalog(locale string) ([]faq.FAQ, error) {
+	var faqs []faq.FAQ
+	err := r.db.Model(&faq.FAQ{}).
+		Select("faqs.*").
+		Joins(`JOIN faq_pages AS public_faq_page
+			ON public_faq_page.page_id = faqs.page_id
+			AND public_faq_page.locale = faqs.locale
+			AND public_faq_page.deleted_at IS NULL`).
+		Where("faqs.locale = ? AND faqs.status = ?", locale, "published").
+		Where("public_faq_page.status = ?", "active").
+		Where("(public_faq_page.route_status IS NULL OR public_faq_page.route_status NOT IN ?)", []string{"stale", "missing"}).
+		Order("faqs.page_id ASC").
+		Order(clause.OrderByColumn{Column: clause.Column{Table: "faqs", Name: "order"}}).
+		Order("faqs.created_at DESC").
+		Find(&faqs).Error
+	return faqs, err
+}
+
 // Search 搜索FAQ
 func (r *FAQRepository) Search(keyword, locale string, offset, limit int) ([]faq.FAQ, int64, error) {
 	var faqs []faq.FAQ

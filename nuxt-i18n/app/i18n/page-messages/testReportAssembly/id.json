@@ -1,0 +1,185 @@
+{
+  "title": "Petunjuk Perakitan Roda",
+  "homePreview": {
+    "viewGuide": "Lihat panduan pembuatan roda lengkap",
+    "opensInNewTab": "(terbuka di tab baru)",
+    "preparationAndLacing": {
+      "step": "01 / Mengikat Tali",
+      "title": "Periksa bagian-bagian dan ikat rodanya",
+      "description": "Periksa pelek, hub, jari-jari dan nipel, lalu ikat pola yang ditentukan.",
+      "visualLabel": "Komponen",
+      "visualValue": "PERAKITAN JARI-JARI"
+    },
+    "spokeTension": {
+      "step": "02 / Ketegangan",
+      "title": "Seimbangkan ketegangan di setiap sisi",
+      "description": "Naikkan tegangan secara bertahap dan bandingkan jari-jari pada sisi yang sama dengan satu meter.",
+      "visualLabel": "Ketegangan jari-jari",
+      "visualValue": "SISI YANG SAMA"
+    },
+    "truingAndDish": {
+      "step": "03 / Benar",
+      "title": "Periksa oleng dan pemusatan pelek",
+      "description": "Ukur runout lateral dan radial, lalu periksa pemusatan pelek pada hub.",
+      "visualLabel": "Penyelarasan",
+      "visualValue": "OLENGAN DAN PEMUSATAN"
+    },
+    "stressRelief": {
+      "step": "04 / Menghilangkan stres",
+      "title": "Periksa kembali setelah pelepasan tegangan",
+      "description": "Ulangi pelepasan tegangan dan pengukuran hingga ketegangan jari-jari dan kelurusan roda stabil.",
+      "visualLabel": "Pelepasan tegangan",
+      "visualValue": "DIPERIKSA ULANG"
+    },
+    "finalInspection": {
+      "step": "05 / Inspeksi",
+      "title": "Periksa roda yang sudah jadi",
+      "description": "Verifikasi ketegangan akhir dan piringan, lalu putar roda untuk memeriksa kelancaran putaran.",
+      "visualLabel": "Pemeriksaan kualitas",
+      "visualValue": "PEMERIKSAAN AKHIR"
+    },
+    "packing": {
+      "step": "06 / Pengepakan",
+      "title": "Sesuaikan pesanan dan packingnya",
+      "description": "Pasang pita pelek dan ban sesuai spesifikasi, lalu periksa pembuatannya sesuai pesanan sebelum pengepakan.",
+      "visualLabel": "Konfigurasi pesanan",
+      "visualValue": "SESUAI SPESIFIKASI"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Persiapan",
+      "items": [
+        "Periksa semua komponen untuk memastikan semuanya utuh (pelek, hub, jari-jari, nipel).",
+        "Kami menggunakan dudukan truing roda semi-otomatis yang kami kembangkan sendiri, yang memungkinkan penyesuaian pemusatan tanpa memerlukan alat pencuci piring, bersama dengan pengukur tegangan jari-jari Xieda dan beberapa alat lain yang telah kami rancang sendiri."
+      ],
+      "images": [
+        {
+          "alt": "Dudukan pemasangan roda yang dikembangkan sendiri",
+          "caption": "Dudukan Truing"
+        },
+        {
+          "alt": "Alat pembuat roda",
+          "caption": "Alat Bangunan"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Mengikat Roda",
+      "items": [
+        "Masukkan jari-jari ke dalam flensa hub sesuai dengan pola pengikatan yang dipilih (misalnya, 3-cross). Untuk menghindari goresan, gunakan jig pengikat tali khusus.",
+        "Masukkan jari-jari melalui lubang pelek secara berurutan, bergantian jari-jari dalam dan luar untuk menjaga keseimbangan."
+      ],
+      "images": [
+        {
+          "alt": "Proses pengikatan jari-jari"
+        },
+        {
+          "alt": "Detail tali jari-jari"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Memasang Puting",
+      "items": [
+        "Kencangkan puting ke ujung jari-jari, kencangkan terlebih dahulu.",
+        "Pastikan semua jari-jari terpasang dengan benar di hub dan pelek, dengan pola tali pengikat disejajarkan dengan benar."
+      ],
+      "note": {
+        "jBendLabel": "Jari-jari tikungan J :",
+        "jBendBody": "ikuti orientasi standar SHIMANO untuk penempatan sisi dalam/luar.",
+        "straightPullLabel": "Jari-jari tarik lurus:",
+        "straightPullBody": "polanya tetap dan ditentukan hanya oleh desain hub."
+      },
+      "images": [
+        {
+          "alt": "Memasang puting"
+        },
+        {
+          "alt": "Pemasangan puting selesai"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Mengencangkan Jari-jari",
+      "items": [
+        "Kencangkan puting secara bertahap dan merata, kerjakan di sekeliling pelek dalam beberapa gerakan.",
+        "Gunakan pengukur tegangan untuk memeriksa tegangan jari-jari, dan secara perlahan mempersempit perbedaan tegangan pada sisi yang sama."
+      ],
+      "images": [
+        {
+          "alt": "Mengencangkan puting"
+        },
+        {
+          "alt": "Mengukur ketegangan jari-jari"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Setel kelurusan roda",
+      "items": [
+        "Tempatkan wheelset pada dudukan truing (stasiun truing milik kami memastikan pemusatan yang presisi).",
+        "Menyesuaikan ketegangan jari-jari untuk mengoreksi deviasi lateral (sisi ke sisi) dan deviasi radial (atas dan bawah).",
+        "Periksa pemusatan pelek terhadap hub untuk memastikan roda sejajar dengan benar."
+      ],
+      "images": [
+        {
+          "alt": "Peralatan pembuat roda yang dikembangkan sendiri"
+        },
+        {
+          "alt": "Benar dan memeriksa ketegangan"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Pelepasan tegangan",
+      "items": [
+        "Lakukan pelepasan tegangan dengan peralatan yang sesuai, biasanya 3–5 kali, hingga ketegangan jari-jari dan kelurusan roda stabil tanpa perubahan berarti.",
+        "Jika ketegangan jari-jari atau kelurusan roda berubah setelah pelepasan tegangan, lanjutkan penyetelan dan ulangi proses hingga keduanya stabil."
+      ]
+    },
+    "finalInspection": {
+      "title": "Inspeksi Akhir",
+      "items": [
+        "Pastikan ketegangan jari-jari yang seragam dan terapkan pengunci ulir berkekuatan rendah untuk memastikan stabilitas jangka panjang pada rangkaian roda.",
+        "Putar roda untuk memeriksa putaran yang mulus dan pemusatan yang tepat.",
+        "Pasang pita pelek dan, jika diperlukan, pasang ban."
+      ],
+      "complete": "Proses  Selesai",
+      "images": [
+        {
+          "alt": "Pemasangan pita pelek tubeless"
+        },
+        {
+          "alt": "Kemasan akhir"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Klik untuk Memutar"
+  },
+  "notes": {
+    "title": "Catatan Teknis Penting",
+    "spokeTension": {
+      "title": "Berbicara Ketegangan",
+      "bodyBefore": "Nilai tegangan bervariasi menurut konfigurasi tertentu. Rentang yang umum adalah",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Perbedaan tegangan pada sisi yang sama umumnya harus berada dalam batasnya",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Periksa rentang tegangan set roda yang berbeda",
+    "tolerances": {
+      "title": "Toleransi",
+      "lateralRadial": "Kehabisan lateral/radial:",
+      "dishOffset": "Piringan offset:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Standar Pengukuran",
+      "body": "Semua pengukuran harus diukur menggunakan alat standar. Umpan balik subyektif seperti \"kesan visual\" akan dianggap secara teknis tidak dapat diandalkan, dan perusahaan berhak menolak layanan purna jual dalam kasus tersebut."
+    }
+  }
+}

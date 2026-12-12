@@ -1,0 +1,8 @@
+{
+  "title": "Testdetails",
+  "open": "Afzonderlijk bekijken",
+  "openTest": "Afzonderlijk bekijken: {test} details",
+  "loading": "Testdetails laden…",
+  "loadError": "Kan testdetails niet laden. Probeer het opnieuw.",
+  "retry": "Probeer het opnieuw"
+}

@@ -53,9 +53,9 @@ const majorToMinor = (value: unknown, currency: unknown): number => {
 }
 
 const variantPriceMinor = (variant: ProductVariantForm, currency: string): number => {
- const explicitMinor = Number(variant.price_minor)
- if (variant.price_minor != null && Number.isFinite(explicitMinor)) return Math.trunc(explicitMinor)
- return majorToMinor(variant.price, currency)
+  if (variant.price != null) return majorToMinor(variant.price, currency)
+  const explicitMinor = Number(variant.price_minor)
+  return variant.price_minor != null && Number.isFinite(explicitMinor) ? Math.trunc(explicitMinor) : 0
 }
 
 const createEmptyDraft = (

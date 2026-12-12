@@ -10,6 +10,14 @@ import (
 // Project the dedicated facts into the existing read-only specification rows;
 // these labels have no database definition IDs or template ownership.
 func publicCarbonRimSpecificationValues(spec *productdomain.CarbonRimSpecification, locale string) []PublicProductSpecValue {
+	return publicCarbonRimSpecificationValuesWithRidingUseLabels(spec, locale, nil)
+}
+
+func publicCarbonRimSpecificationValuesWithRidingUseLabels(
+	spec *productdomain.CarbonRimSpecification,
+	locale string,
+	ridingUseLabels map[string]string,
+) []PublicProductSpecValue {
 	if spec == nil {
 		return nil
 	}
@@ -34,7 +42,7 @@ func publicCarbonRimSpecificationValues(spec *productdomain.CarbonRimSpecificati
 	if label := productdomain.CarbonRimWheelSizeDisplayLabel(spec.WheelSize); label != "" {
 		appendCarbonRimSpecificationRow("wheel_size", "Wheel size", "标称轮径", label, "")
 	}
-	if labels := productdomain.ProductRidingUseDisplayLabels(spec.RidingUses, locale); len(labels) > 0 {
+	if labels := productRidingUseDisplayLabels(spec.RidingUses, locale, ridingUseLabels); len(labels) > 0 {
 		appendCarbonRimSpecificationRow("riding_uses", "Intended riding disciplines", "适用骑行场景", strings.Join(labels, " / "), "")
 	}
 	appendCarbonRimSpecificationRow("sales_unit", "Sales unit", "销售单位", "1 rim", "")
@@ -47,15 +55,24 @@ func publicCarbonRimSpecificationValues(spec *productdomain.CarbonRimSpecificati
 	if spec.TubelessReady != nil {
 		appendCarbonRimSpecificationRow("tubeless_ready", "Tubeless ready", "支持真空胎", strconv.FormatBool(*spec.TubelessReady), "")
 	}
+	if spec.MaxTirePressurePSI != nil {
+		appendCarbonRimSpecificationRow("max_tire_pressure_psi", "Maximum tire pressure", "最大胎压", formatCarbonRimMeasurement(*spec.MaxTirePressurePSI), "psi")
+	}
 	if spec.RimTapeRequired != nil {
 		appendCarbonRimSpecificationRow("rim_tape_required", "Rim tape required", "需要胎垫", strconv.FormatBool(*spec.RimTapeRequired), "")
 	}
 	if spec.ValveHoleDiameterMM != nil {
 		appendCarbonRimSpecificationRow("valve_hole_diameter_mm", "Valve hole diameter", "气嘴孔直径", formatCarbonRimMeasurement(*spec.ValveHoleDiameterMM), "mm")
 	}
-	appendCarbonRimSpecificationRow("asymmetric_offset_mm", "Asymmetric offset magnitude", "偏心量绝对值", formatCarbonRimMeasurement(spec.AsymmetricOffsetMM), "mm")
+	if spec.AsymmetricOffsetMM != nil {
+		appendCarbonRimSpecificationRow("asymmetric_offset_mm", "Asymmetric offset magnitude", "偏心量绝对值", formatCarbonRimMeasurement(*spec.AsymmetricOffsetMM), "mm")
+	}
 	if spec.TechnicalNotes != "" {
 		appendCarbonRimSpecificationRow("technical_notes", "Manufacturer technical notes", "制造商技术说明", spec.TechnicalNotes, "")
 	}
 	return rows
+}
+
+func formatCarbonRimMeasurement(value float64) string {
+	return strconv.FormatFloat(value, 'f', -1, 64)
 }

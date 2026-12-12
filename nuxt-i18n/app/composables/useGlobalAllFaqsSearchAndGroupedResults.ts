@@ -38,6 +38,7 @@ export async function useGlobalAllFaqsSearchAndGroupedResults(
     pending: faqPending,
     error,
     refreshFaqCatalog,
+    hasFreshSuccessfulResponse,
   } = await faqCatalogPromise
   const activePageId = ref('all')
   const {
@@ -124,6 +125,7 @@ export async function useGlobalAllFaqsSearchAndGroupedResults(
     pending,
     error,
     refreshAllFaqData: refreshFaqCatalog,
+    hasFreshSuccessfulFaqCatalog: hasFreshSuccessfulResponse,
     featuredItems,
     searchQuery,
     activePageId,

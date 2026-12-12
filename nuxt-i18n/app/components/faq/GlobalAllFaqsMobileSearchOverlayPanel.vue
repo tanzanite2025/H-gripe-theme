@@ -228,7 +228,7 @@ const handleSearchInput = (event: Event) => {
   flex: 1 1 auto;
   min-height: 0;
   overflow: hidden;
-  padding: 0 0.65rem 0.75rem;
+  padding: 0 6px 0.75rem;
 }
 
 .global-all-faqs-mobile-search-overlay-panel__search-results,

@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Perché consigliamo i loghi incisi al laser",
+    "body": "Per la maggior parte degli ordini standard, l'incisione al laser è la nostra principale raccomandazione. È ecologico, permanente e significativamente più veloce da produrre, riducendo i tempi di consegna di 5-7 giorni rispetto alla vernice personalizzata o alle decalcomanie ad acqua.",
+    "button": "Esplora le opzioni di trama e finitura"
+  },
+  "decals": {
+    "title": "Decalcomanie personalizzate",
+    "body": "Il nostro team di design può aiutarti a creare grafiche personalizzate con queste opzioni:",
+    "items": [
+      "Decal ad acqua (per grafiche con colori complessi)",
+      "Adesivi in vinile rimovibili",
+      "Caratteri e posizioni personalizzati"
+    ],
+    "note": "Ideale per grafiche distintive e colori specifici della squadra."
+  },
+  "laser": {
+    "title": "Incisione laser",
+    "badge": "Ecologico",
+    "body": "La nostra scelta di sostenibilità. Incisione di precisione in un elegante tono grigio chiaro.",
+    "items": [
+      "Preserva l'integrità strutturale",
+      "Nessuno spreco di plastica/vinile",
+      "Tempi di produzione più rapidi"
+    ],
+    "note": "Sottile, premium e permanente."
+  },
+  "gallery": {
+    "title": "Galleria incisione laser",
+    "detailAlt": "Cerchio in carbonio con dettaglio logo personalizzato inciso al laser",
+    "detailCaption": "Visualizzazione dettagliata",
+    "processAlt": "Primo piano del processo di incisione laser del cerchio in carbonio",
+    "processCaption": "Primo piano del processo",
+    "finishedAlt": "Diversi esempi di cerchio in carbonio grafica incisa al laser",
+    "finishedCaption": "Effetto finito"
+  },
+  "advanced": {
+    "title": "Opzioni avanzate: trama in fibra di carbonio e finitura",
+    "badge": "Per OEM/team",
+    "body": "Stai pianificando un progetto a lungo termine o ruote per tutta la squadra? Vai oltre i loghi standard con trame in fibra di carbonio e finiture superficiali personalizzate.",
+    "matteAlt": "Dettaglio finitura superficiale del cerchio in carbonio 1",
+    "matteCaption": "Finitura opaca",
+    "glossyAlt": "Dettaglio finitura superficiale del cerchio in carbonio 2",
+    "glossyCaption": "Finitura lucida"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "title": "会員レベルとポイントルール",
+  "intro": "会員レベル、割引レベル、獲得ルール、引き換え率、紹介報酬、チェックインルールを確認します。",
+  "seoTitle": "会員レベルとポイントルール",
+  "seoDescription": "メンバーシップレベル、ポイント獲得ルール、引き換え率、紹介報酬、毎日のチェックイン報酬を確認します。",
+  "feedbackTitle": "メンバーシップレベルとポイントに関するフィードバックを共有してください",
+  "feedbackSubtitle": "ティアルール、獲得ルール、引き換え、紹介報酬、チェックインの詳細が明確かどうか教えてください。",
+  "levels": {
+    "title": "会員レベル",
+    "header": {
+      "level": "レベル",
+      "pointsRequired": "必要ポイント",
+      "discountRate": "割引率"
+    },
+    "rows": {
+      "ordinary": "普通",
+      "bronze": "ブロンズ",
+      "silver": "シルバー",
+      "gold": "ゴールド",
+      "platinum": "プラチナ",
+      "diamond": "ダイヤモンド"
+    }
+  },
+  "points": {
+    "title": "ポイントルール",
+    "pointValueSingular": "{points} ポイント",
+    "pointsValue": "{points} ポイント",
+    "notConfigured": "未設定",
+    "purchaseEarn": "注文完了",
+    "purchaseEarnRule": "{points}ポイントは、割引後の商品金額1{currency}ごとに、注文完了後に付与されます",
+    "purchaseEarnDisabled": "購入による収益が有効になっていません",
+    "invite": "新しいユーザーを招待する",
+    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisabled": "ポイント引き換えが有効になっていません",
+    "checkin": "毎日のチェックイン",
+    "checkinBaseRule": "チェックイン1回につき{base}",
+    "checkinMaxRule": "最大{max}",
+    "checkinStreakRule": "+{bonus} {interval} 連続日ごと",
+    "checkinDisabled": "デイリーチェックインポイントが有効になっていません",
+    "referralDisplayRule": "招待者は{referrer}、招待された人は{referee}を獲得します",
+    "referralDisabled": "紹介ポイントが有効になっていません",
+    "redeem": "還元率"
+  }
+}

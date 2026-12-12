@@ -1,0 +1,167 @@
+{
+  "title": "Fälgtest",
+  "intro": "Det här avsnittet sammanfattar hur våra kolfälgar valideras i vårt interna labb, inklusive styrka, slag, uppblåsningstryck, radiell belastning, ekerhålsspänning, inspektion av skärstycke och röntgenplanhetskontroller.",
+  "navigation": {
+    "previousTests": "Bläddra till tidigare tester",
+    "nextTests": "Bläddra till senare tester"
+  },
+  "labels": {
+    "purpose": "Syfte:",
+    "testMethod": "Testmetod:",
+    "criteriaForEvaluation": "Kriterier för utvärdering:",
+    "evaluationCriteria": "Utvärderingskriterier:"
+  },
+  "media": {
+    "videoTitle": "{test} video",
+    "videoPending": "Video som ska läggas till",
+    "photoTitle": "{test} foton",
+    "photoPending": "Foto {number} ska läggas till",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Växla mellan {test} video och foton"
+  },
+  "tests": {
+    "strength": {
+      "title": "Styrketest",
+      "media": {
+        "videoCaption": "Fälgfixtur, statisk belastning och cyklisk belastningssekvens.",
+        "photoCaption": "Lastutrustning, testlägen och fälgen efter testning."
+      },
+      "purpose": "Verifiera fälgens förmåga att motstå statiska och dynamiska belastningar, se till att inga strukturella fel inträffar under körning.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fäst fälgen eller hela hjulsetet i testfixturen.",
+        "Applicera en vertikal statisk belastning på fälgen, vanligtvis i intervallet 600-1000 N (ungefär 60-100 kgf), och underhåll under en specificerad varaktighet (t.ex. 1 minute).",
+        "Utför dynamisk cyklisk belastning, till exempel applicera växelkrafter från 300-400 N över 100,000-cykler för att simulera långvariga körförhållanden."
+      ],
+      "criteria": [
+        "Fälgen får inte uppvisa sprickor, sprickor eller permanenta strukturella fel.",
+        "Tillåten deformation måste hållas inom de angivna gränserna (t.ex. radiell avvikelse ≤ 1.0 mm, lateral avvikelse ≤ 1.5 mm).",
+        "Efter testning måste fälgen bibehålla full funktionell integritet."
+      ]
+    },
+    "impact": {
+      "title": "Slagtest",
+      "media": {
+        "videoCaption": "Testuppställning, fallsekvens och fälgen under stöt.",
+        "photoCaption": "Islagsplats och fälgens skick efter testning."
+      },
+      "purpose": "Simulerar yttre påverkan (t.ex. stenslag eller landningar) för att bedöma fälgmotstånd och strukturell integritet.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fäst fälgen eller hela hjulsetet i testfixturen.",
+        "Släpp en standardiserad slagkropp (t.ex. en 22.5 kg stålmassa) från en höjd av 300 mm på fälgen.",
+        "Placera islagspunkten mellan ekerhålen eller vid en representativ svag del av fälgen för att replikera verkliga åkslag."
+      ],
+      "criteria": [
+        "Fälgen får inte uppvisa sprickor, sprickor eller kraftig deformation.",
+        "Lokala bucklor eller repor måste hålla sig inom specificerade gränser (t.ex. buckladjup ≤ 2.0 mm).",
+        "Efter kollisionen måste fälgen bibehålla full funktionalitet, vilket säkerställer säker montering och körning av däck."
+      ]
+    },
+    "inflation": {
+      "title": "Uppblåsningstrycktest",
+      "media": {
+        "videoCaption": "Däckmontering, stegvis uppblåsning, tryckavläsningar och tryckhållningsobservationer.",
+        "photoCaption": "Pärlsäten, fälgsidoväggar, tryckavläsningar och tillståndet efter testning."
+      },
+      "purpose": "Bedöm fälgskick, däcksvulsthållning och tryckstabilitet under uppblåsning och tryckhållning med ett kompatibelt däck.",
+      "method": [
+        "Verifiera fälg- och däckstorlekar, vulstdesign och tillämpliga tryckgränser. Anteckna exempelmodell, däckstorlek och monteringstyp.",
+        "Montera ett kompatibelt däck, fälgband och ventil enligt laboratorieprotokollet. Registrera tätningskonfigurationen för slanglösa enheter.",
+        "Öka trycket stegvis i en skyddad laboratorietestfixtur. Registrera tryck, fälgskick och pärlsäten i varje steg.",
+        "Håll trycket enligt det bekräftade testprotokollet och registrera tryckförändringar. Släpp trycket och inspektera sidoväggarna, vulstsätena och ventilområdet."
+      ],
+      "criteria": [
+        "Vid den specificerade tryck- och hålltiden ska sidoväggarna och vulstsätena inte visa några sprickor, delaminering eller permanent deformation utanför protokollets gränser.",
+        "Däckvulsterna ska förbli korrekt sittande utan onormala lyft, glidning eller separation från vulstsätena.",
+        "Bedöm tryckförändringar i förhållande till temperatur, däckegenskaper och tätningssystemet. Undersök onormal tryckförlust innan du upprepar testet.",
+        "Måltryck, hålltid och numeriska acceptansgränser definieras av det bekräftade protokollet och testposterna för fälgmodellen."
+      ]
+    },
+    "radial": {
+      "title": "Radiell belastningstest",
+      "media": {
+        "videoCaption": "Radiell belastning, upprepade belastningscykler och deformationskontroller.",
+        "photoCaption": "Inställning av radiell belastning, kraftapplicering och kontroller av fälgdeformation."
+      },
+      "purpose": "Testar fälgdeformation och lastkapacitet under vertikala krafter för att säkerställa säkerhet och hållbarhet.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fäst fälgen eller hela hjulsetet i testfixturen.",
+        "Applicera en vertikal statisk belastning, vanligtvis 1000-1200 N (ungefär 100-120 kgf), och underhåll under en angiven varaktighet (t.ex. 1 minute).",
+        "Utför dynamisk cyklisk belastning, till exempel applicera alternerande krafter av 600-800 N över 100,000-cykler för att simulera långvariga vertikala spänningar under körning."
+      ],
+      "criteria": [
+        "Fälgen får inte uppvisa sprickor, sprickor eller permanenta strukturella fel.",
+        "Radiell deformation måste hållas inom specificerade gränser (t.ex. radiell avvikelse ≤ 1.0 mm).",
+        "Efter testning måste fälgen behålla full funktionalitet, vilket garanterar säker däckmontering och körprestanda."
+      ]
+    },
+    "holeTension": {
+      "title": "Hålspänningstest",
+      "media": {
+        "videoCaption": "Lastningsposition för ekerhål och dragprovsekvens.",
+        "photoCaption": "Ekerhålsfixtur och tillståndet för det belastade området."
+      },
+      "purpose": "Utvärderar fälgens förmåga att motstå ekerhålsspänning under statiska och dynamiska belastningar, vilket säkerställer hållbarhet och säkerhet för ekergränssnitten.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fäst fälgen i testfixturen och applicera standardiserade bultar eller draganordningar vid ekerhålspositioner.",
+        "Applicera en statisk dragbelastning på varje ekerhål, typiskt 1000-1200 N (ungefär 100-120 kgf), och underhåll under en specificerad varaktighet (t.ex. 1 minute).",
+        "Utför dynamisk cyklisk dragbelastning, till exempel applicera alternerande krafter från 600-800 N över 100,000-cykler för att simulera långvariga variationer i ekerspänningen under körning."
+      ],
+      "criteria": [
+        "Inga sprickor, sprickor eller permanenta strukturella fel får uppstå runt ekerhålen.",
+        "Lokal deformation måste hållas inom specificerade gränser (t.ex. förändring av håldiameter ≤ 0.2 mm).",
+        "Efter testning måste fälgen behålla full funktionalitet, vilket säkerställer säker ekerinstallation och användning."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Test av skärande fälg",
+      "media": {
+        "videoCaption": "Provtagning, inspektion och mätning av fälgsektion.",
+        "photoCaption": "Fälgtvärsnitt, invändig layout och väggtjockleksdetaljer."
+      },
+      "purpose": "Analysera fälgtvärsnitt genom att skära en del för att utvärdera både interna och externa egenskaper, vilket säkerställer överensstämmelse med dimensions- och kvalitetsstandarder.",
+      "method": [
+        "Skär representativa sektioner av fälgen vid kritiska punkter (t.ex. ekerhålsområdet, ledsektionen, bromsytan).",
+        "Undersök tvärsnitten under förstoring eller med precisionsmätverktyg.",
+        "Identifiera eventuella grader, vassa kanter, oregelbundenheter eller avvikelser i väggtjocklek, materialfördelning eller dimensionsspecifikationer.",
+        "Jämför mätningar mot designtoleranser (t.ex. väggtjocklek ±0.1 mm, håldiameter ±0.05 mm)."
+      ],
+      "criteria": [
+        "Inga grader eller vassa kanter som kan äventyra eker- eller däcksäkerheten.",
+        "Dimensionsavvikelser måste hållas inom specificerade toleranser.",
+        "Invändiga och externa ytor måste vara jämna och konsekventa, utan hålrum, sprickor eller inneslutningar.",
+        "Fälgsektioner måste visa enhetlighet och överensstämmelse med kvalitetsstandarder innan godkännande för massproduktion."
+      ]
+    },
+    "xray": {
+      "title": "röntgenplanhetsinspektion",
+      "media": {
+        "videoCaption": "Röntgenpositionering, avbildning och inspektion av inre struktur.",
+        "photoCaption": "Röntgenbilder för kontroll av inre struktur och planhet."
+      },
+      "purpose": "Bedöm fälgens inre planhet och strukturella enhetlighet med hjälp av högupplöst röntgenbild. Detta oförstörande test säkerställer att dolda defekter inte äventyrar prestanda eller säkerhet.",
+      "method": [
+        "Placera fälgen i ett högupplöst röntgeninspektionssystem.",
+        "Fånga tvärsnitts- och fullprofilbilder av fälgen för att utvärdera intern geometri.",
+        "Analysera bilder för inkonsekvenser såsom skevhet, tomrum, inneslutningar eller ojämn materialfördelning.",
+        "Jämför resultat mot designspecifikationer (t.ex. planhetstolerans ≤ 0.2 mm, enhetlig väggtjocklek inom ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Inga inre hålrum, sprickor eller inneslutningar som kan försvaga fälgstrukturen.",
+        "Planhetsavvikelser måste hållas inom specificerade toleranser.",
+        "Materialfördelningen måste vara enhetlig, vilket säkerställer konsekvent styrka och hållbarhet.",
+        "Fälgen måste klara inspektionen utan att kräva destruktiv provtagning, vilket bekräftar produktionskvaliteten."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Ansvarsfriskrivning",
+    "body": {
+      "0": "Vi tar bara ett prov för varje testrapport och resultaten kommer sannolikt att variera när fälgdiametrarna ändras. Observera att skillnaderna mellan modellerna i testresultat är speciellt designade av våra ingenjörer för avsedd användning.",
+      "1": "Alla testresultat i detta avsnitt är baserade på våra labbkriterier och är implementerade på våra väletablerade testanläggningar. Vårt team ansvarar endast för själva testresultaten som inte är inställda för någon jämförelse med andra märken eller liknande."
+    }
+  }
+}

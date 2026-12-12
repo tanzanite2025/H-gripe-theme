@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Wichtiger Sicherheitshinweis",
+    "body": "Eine unsachgemäße Installation, Verwendung oder Wartung kann zu schweren Schäden an den Rädern führen und eine Gefahr für den Fahrer darstellen. Um ein zuverlässiges Fahrerlebnis zu gewährleisten, lesen und befolgen Sie bitte die folgenden Anweisungen.",
+    "experienceNote": "Auch wenn Sie über jahrelange Erfahrung im Radsport oder in der Montage von Laufradsätzen verfügen, gelten diese Anweisungen dennoch für diese Carbonfaserprodukte."
+  },
+  "installation": {
+    "title": "Installation und Inspektion",
+    "professional": {
+      "title": "Professionelle Installation",
+      "body": "Lassen Sie den Radsatz von einem qualifizierten Mechaniker einbauen. Eine Inkompatibilität mit Bremsen oder Antriebsstrang kann zu Schäden an Rädern oder Rahmen führen."
+    },
+    "tire": {
+      "title": "Reifenmontage",
+      "body": "Verwenden Sie ausschließlich die mitgelieferten Reifenheber aus Kunststoff. Metallhebel beschädigen die Felge dauerhaft. Bestätigen Sie bei Tubeless-Setups vor dem Einbau auch die Felgensystem- und Reifenfreigabe, die Druckgrenze, die Bandbreite, die Ventillänge und das Dichtmittel. Bestätigen Sie im Angebot, ob Band und Ventile im Lieferumfang enthalten sind.",
+      "button": "Öffnen Sie die Tubeless-Reifen- und Installationsanleitung"
+    },
+    "torque": {
+      "title": "Drehmomentangaben",
+      "body": "Befolgen Sie die vom Hersteller empfohlenen Drehmomente für alle Schrauben und Achsen."
+    },
+    "brakePads": {
+      "title": "Bremsbeläge",
+      "body": "Verwenden Sie ausschließlich Bremsbeläge für Carbonfelgen, um Schäden an der Felge zu vermeiden."
+    }
+  },
+  "riding": {
+    "title": "Nutzung und Reiten",
+    "weight": {
+      "title": "Gewichtsgrenzen",
+      "body": "Halten Sie sich strikt an die maximalen Gewichts-/Beladungsgrenzen des Fahrers. Überlastung führt zu Felgenrissen und Verletzungsgefahr."
+    },
+    "road": {
+      "title": "Straßenverhältnisse",
+      "body": "Vermeiden Sie starke Schlaglöcher und Schotter. Aufprallschäden sind möglicherweise nicht sofort sichtbar.",
+      "note": "Nach dem Aufprall: Felge reinigen, Reifen abnehmen und sorgfältig prüfen."
+    },
+    "braking": {
+      "title": "Bremstechnik",
+      "body": "Vermeiden Sie dauerhaftes Bremsen bei langen Abfahrten. Bremsen Sie in Intervallen, damit die Carbonfelgen nicht überhitzen."
+    }
+  },
+  "maintenance": {
+    "title": "Regelmäßige Wartung",
+    "inspection": {
+      "title": "Inspektion vor der Fahrt",
+      "items": [
+        "Überprüfen Sie die Felgen auf Risse, Beulen oder Ablösungen.",
+        "Überprüfen Sie die Bremsbeläge und entfernen Sie Metallspäne oder Steine."
+      ]
+    },
+    "tension": {
+      "title": "Speichenspannung",
+      "body": "Prüfen Sie regelmäßig, ob die Speichenspannung gleichmäßig verteilt ist.",
+      "button": "Öffnen Sie die Speichenspannungseinstellungen"
+    },
+    "cleaning": {
+      "title": "Reinigung",
+      "body": "Verwenden Sie nur neutrale Reinigungsmittel und ein weiches Tuch. Verwenden Sie keine starken Säuren, Laugen oder Hochdruckwasser."
+    }
+  },
+  "emergency": {
+    "title": "Verboten und Notfall",
+    "prohibited": {
+      "title": "Streng verboten",
+      "items": [
+        "Keine Modifikation von nicht originalen Teilen.",
+        "Kein Schleifen oder Schleifen mit Metallwerkzeugen.",
+        "Keine Lagerung bei extremen Temperaturen wie Öfen oder Gefrierumgebungen."
+      ]
+    },
+    "protocol": {
+      "title": "Notfallprotokoll",
+      "bodyBefore": "Bei Rissen oder ungewöhnlichen Geräuschen:",
+      "stop": "Stellen Sie die Fahrt sofort ein.",
+      "bodyAfter": "Lassen Sie die Räder nach jedem Sturz gründlich prüfen, auch wenn keine sichtbaren Schäden vorliegen.",
+      "button": "Öffnen Sie die erweiterte Garantierichtlinie"
+    }
+  }
+}

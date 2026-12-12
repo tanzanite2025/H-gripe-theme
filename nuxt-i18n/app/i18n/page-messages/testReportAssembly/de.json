@@ -1,0 +1,185 @@
+{
+  "title": "-Laufradsatz-Montageanleitung",
+  "homePreview": {
+    "viewGuide": "Sehen Sie sich die vollständige Anleitung zum Laufradbau an",
+    "opensInNewTab": "(öffnet sich in einem neuen Tab)",
+    "preparationAndLacing": {
+      "step": "01 / Schnürung",
+      "title": "Teile prüfen und Rad einspeichen",
+      "description": "Überprüfen Sie Felge, Nabe, Speichen und Nippel und fädeln Sie dann das vorgegebene Muster ein.",
+      "visualLabel": "Komponenten",
+      "visualValue": "EINSPEICHEN"
+    },
+    "spokeTension": {
+      "step": "02 / Spannung",
+      "title": "Gleichen Sie die Spannung auf jeder Seite aus",
+      "description": "Erhöhen Sie die Spannung schrittweise und vergleichen Sie die Speichen auf derselben Seite mit einem Messgerät.",
+      "visualLabel": "Speichenspannung",
+      "visualValue": "GLEICHE SEITE"
+    },
+    "truingAndDish": {
+      "step": "03 / Zentrieren",
+      "title": "Rundlauf und Felgenzentrierung prüfen",
+      "description": "Messen Sie den Seiten- und Radialschlag und prüfen Sie dann die Felgenzentrierung an der Nabe.",
+      "visualLabel": "Ausrichtung",
+      "visualValue": "SEITEN-/HÖHENSCHLAG & MITTENZENTRIERUNG"
+    },
+    "stressRelief": {
+      "step": "04 / Stressabbau",
+      "title": "Nach dem Spannungsabbau erneut prüfen",
+      "description": "Wiederholen Sie den Spannungsabbau und messen Sie erneut, bis Speichenspannung und Rundlauf stabil sind.",
+      "visualLabel": "Spannungsabbau",
+      "visualValue": "NACHPRÜFUNG"
+    },
+    "finalInspection": {
+      "step": "05 / Inspektion",
+      "title": "Überprüfen Sie das fertige Rad",
+      "description": "Überprüfen Sie die endgültige Spannung und Ausrichtung und drehen Sie dann das Rad, um eine gleichmäßige Drehung zu überprüfen.",
+      "visualLabel": "Qualitätskontrolle",
+      "visualValue": "ENDKONTROLLE"
+    },
+    "packing": {
+      "step": "06 / Verpackung",
+      "title": "Ordnen Sie Bestellung und Verpackung zu",
+      "description": "Montieren Sie Felgenband und Reifen wie angegeben und prüfen Sie dann vor dem Verpacken den Aufbau anhand der Bestellung.",
+      "visualLabel": "Auftragskonfiguration",
+      "visualValue": "NACH VORGABE"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Vorbereitung",
+      "items": [
+        "Überprüfen Sie alle Komponenten, um sicherzustellen, dass sie intakt sind (Felge, Nabe, Speichen, Nippel).",
+        "Wir verwenden unseren selbst entwickelten halbautomatischen Radzentrierständer, der Zentrierungseinstellungen ohne die Notwendigkeit eines Tellerwerkzeugs ermöglicht, zusammen mit dem Xieda-Speichenspannungsmesser und mehreren anderen Werkzeugen, die wir selbst entwickelt haben."
+      ],
+      "images": [
+        {
+          "alt": "Selbst entwickelter Radzentrierständer",
+          "caption": "Zentrierständer"
+        },
+        {
+          "alt": "Radbauwerkzeuge",
+          "caption": "Bauwerkzeuge"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Einspeichung des Rades",
+      "items": [
+        "Setzen Sie die Speichen gemäß dem ausgewählten Schnürmuster (z. B. 3-cross) in den Nabenflansch ein. Um Kratzer zu vermeiden, verwenden Sie eine spezielle Schnürvorrichtung.",
+        "Führen Sie die Speichen der Reihe nach durch die Felgenlöcher und wechseln Sie dabei die Innen- und Außenspeichen ab, um das Gleichgewicht zu wahren."
+      ],
+      "images": [
+        {
+          "alt": "Speichenschnürprozess"
+        },
+        {
+          "alt": "Speichenschnürungsdetail"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Nippel installieren",
+      "items": [
+        "Schrauben Sie die Nippel auf die Enden der Speichen und ziehen Sie sie zunächst leicht an.",
+        "Stellen Sie sicher, dass alle Speichen sowohl in der Nabe als auch in der Felge richtig sitzen und das Speichenmuster richtig ausgerichtet ist."
+      ],
+      "note": {
+        "jBendLabel": "J-Bend-Speichen:",
+        "jBendBody": "folgen Sie bei der Innen-/Außenposition der Standardausrichtung von SHIMANO.",
+        "straightPullLabel": "Straight-Pull-Speichen:",
+        "straightPullBody": "ist das Speichenmuster fest vorgegeben und wird ausschließlich durch das Nabendesign bestimmt."
+      },
+      "images": [
+        {
+          "alt": "Nippel installieren"
+        },
+        {
+          "alt": "Nippelinstallation abgeschlossen"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Spannen der Speichen",
+      "items": [
+        "Ziehen Sie die Nippel schrittweise und gleichmäßig an und arbeiten Sie dabei in mehreren Durchgängen um die Felge herum.",
+        "Überprüfen Sie die Speichenspannung mit einem Spannungsmesser und verringern Sie dabei langsam die Spannungsunterschiede auf derselben Seite."
+      ],
+      "images": [
+        {
+          "alt": "Spannnippel"
+        },
+        {
+          "alt": "Messung der Speichenspannung"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Laufrad zentrieren",
+      "items": [
+        "Platzieren Sie den Radsatz im Zentrierständer (unsere proprietäre Zentrierstation sorgt für eine präzise Zentrierung).",
+        "Passen Sie die Speichenspannung an, um seitliche Abweichungen (von einer Seite zur anderen) und radiale Abweichungen (von oben nach unten) zu korrigieren.",
+        "Prüfen Sie die Zentrierung der Felge zur Nabe (den sogenannten Dish), um die korrekte Ausrichtung sicherzustellen."
+      ],
+      "images": [
+        {
+          "alt": "Eigenentwickelte Radbauausrüstung"
+        },
+        {
+          "alt": "Richten und Prüfen der Spannung"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Spannungsabbau",
+      "items": [
+        "Bauen Sie die Spannung mit geeigneter Ausrüstung typischerweise 3- bis 5-mal ab, bis Speichenspannung und Rundlauf ohne merkliche Veränderungen stabil bleiben.",
+        "Wenn sich Speichenspannung oder Rundlauf nach dem Spannungsabbau ändern, justieren Sie nach und wiederholen Sie den Vorgang, bis beides stabil ist."
+      ]
+    },
+    "finalInspection": {
+      "title": "Endkontrolle",
+      "items": [
+        "Bestätigen Sie die gleichmäßige Speichenspannung und tragen Sie Schraubensicherungsmittel geringer Stärke auf, um eine langfristige Stabilität des Laufradsatzes sicherzustellen.",
+        "Drehen Sie das Rad, um die gleichmäßige Drehung und ordnungsgemäße Zentrierung zu überprüfen.",
+        "Felgenband anbringen und bei Bedarf den Reifen montieren."
+      ],
+      "complete": "Prozess abgeschlossen",
+      "images": [
+        {
+          "alt": "Tubeless-Felgenbandmontage"
+        },
+        {
+          "alt": "Endverpackung"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Zum Abspielen klicken"
+  },
+  "notes": {
+    "title": "Wichtige technische Hinweise",
+    "spokeTension": {
+      "title": "Speichenspannung",
+      "bodyBefore": "Spannungswerte variieren je nach Konfiguration. Typische Bereiche sind",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Spannungsunterschiede auf der gleichen Seite sollten im Allgemeinen innerhalb liegen",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Überprüfen Sie den Spannungsbereich verschiedener Radsätze",
+    "tolerances": {
+      "title": "Toleranzen",
+      "lateralRadial": "Seiten-/Radialschlag:",
+      "dishOffset": "Schüsselversatz:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Messstandards",
+      "body": "Alle Messungen müssen mit Standardwerkzeugen quantifiziert werden. Subjektive Rückmeldungen wie „visueller Eindruck“ gelten als technisch unzuverlässig und das Unternehmen behält sich das Recht vor, in solchen Fällen den Kundendienst zu verweigern."
+    }
+  }
+}

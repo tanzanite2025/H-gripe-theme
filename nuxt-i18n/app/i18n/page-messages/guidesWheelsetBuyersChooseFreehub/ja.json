@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "フリーハブ ボディの選択",
+    "body": "フリーハブをドライブトレイン カセット (Shimano、SRAM、Campagnolo) と組み合わせるための包括的なガイド。フリーハブはコアホイールの互換性を選択するものであり、注文または構築する前に確認する必要があります。スペアボディは、ハブインターフェイスとカセット規格が判明した後にのみ役に立ちます。"
+  },
+  "guideIntro": {
+    "title": "適切なフリーハブの選択方法",
+    "body": "ホイールセット フリーハブを選択する前に、次の手順に従ってください。カセットの規格と最小の歯車は、リアディレイラーのブランドよりも重要です。",
+    "step1": {
+      "title": "ドライブトレインのブランドを特定します",
+      "body": "カセットまたはグループセットに印刷されているブランド (Shimano、SRAM、Campagnolo、L-TWOO、SENSAH、microSHIFT、SUNSHINE、ZTTO、Wheeltop など) を選択します。"
+    },
+    "step2": {
+      "title": "カセットの仕様を選択してください",
+      "body": "速度と歯の範囲、特に最小歯車を一致させます: 10T、11T、または 9T。最小の歯によって、どのフリーハブ規格が物理的に適合するかが決まります。"
+    },
+    "step3": {
+      "title": "結果を読む",
+      "body": "ホイールセット構成を選択する前に、推奨されるフリーハブ、スペーサー、またはアダプターの要件、および機械的注意事項を確認してください。"
+    },
+    "identifyTitle": "カセット情報の場所",
+    "identifyBody": "カセットまたはロックリングの背面に刻印されているか、カセットのパッケージに印刷されているブランド、モデル、速度、歯数の範囲を探してください。刻印が小さくて読みにくい場合があります。",
+    "photoTitle": "刻印が読みにくい場合",
+    "photoBody": "ロックリングと最大の歯車を含む、カセットの側面と背面から鮮明な写真を撮ります。サポートは、フリーハブを選択する前に仕様を特定するのに役立ちます。",
+    "chatButton": "カセットについてサポートに問い合わせる"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "Shimanoのエコシステム",
+      "cards": {
+        "microSpline": {
+          "caption": "MTB 12スピード用",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "ロード11/12スピード用",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "MTB 8-11スピード用",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "互換性チートシート",
+      "cheatsheet": {
+        "microSpline": "MS（Micro Spline）：Shimano12速MTBカセット（10Tスタート）に必要です。下位互換性はありません。",
+        "hyperglide": "HG（HyperGlide）：長年使われている標準規格です。8〜11速のMTB用および8〜12速のロード用カセットに対応します。ロード用11速HGフリーハブは全長が長いため、MTB用カセットには1.85 mmのスペーサーが必要です。"
+      }
+    },
+    "sram": {
+      "title": "SRAM エコシステム",
+      "cards": {
+        "xd": {
+          "caption": "MTB 11/12スピード用",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "ロード12スピード用",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "互換性チートシート",
+      "cheatsheet": {
+        "xd": "XD: 10T 小型コグを備えた MTB カセット用のコンパクトなデザイン。",
+        "xdr": "XDR：XDのロードバージョン、1.85mm長い。 1.85mm スペーサーを使用して XD カセットを実行できます。 12 スピード AXS ロード グループ向けに設計されています。"
+      }
+    },
+    "campagnolo": {
+      "title": "Campagnolo エコシステム",
+      "cards": {
+        "n3w": {
+          "caption": "13速/グラベル用",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "クラシックロード",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "互換性チートシート",
+      "cheatsheet": {
+        "n3w": "N3W：これからのスタンダード。 Ekar 13sp のネイティブ。アダプターを使用すると古い 10-12sp カセットに適合します。",
+        "classic": "Classic: Super Record、Record、Chorus（11/12速）向けの従来型スプライン規格です。"
+      }
+    }
+  },
+  "seo": {
+    "title": "自転車フリーハブ ボディ互換性ガイド: HG-11、Micro Spline、XD、XDR、N3W",
+    "description": "ホイールセット フリーハブ ボディを選択する前に、Shimano、SRAM、Campagnolo、およびサードパーティ製カセットの互換性、1.85 mm スペーサー要件、および機械的取り付けルールを確認してください。",
+    "howToName": "自転車カセットとフリーハブ本体の適合性を確認する方法",
+    "howToStep1Name": "カセットを特定する",
+    "howToStep1Text": "カセットのラベルまたはメーカーの仕様書から、カセットのブランド、速度、最小歯車と最大歯車を確認します。",
+    "howToStep2Name": "フリーハブ標準に一致します",
+    "howToStep2Text": "互換性マトリックスを使用して、HG-11、HG、Micro Spline、XD、XDR、N3W または Campagnolo Classic をカセットに一致させます。",
+    "howToStep3Name": "必要なスペーサーまたはアダプターを取り付けます",
+    "howToStep3Text": "指定されたスペーサーをフリーハブの内側ベースに取り付けるか、ルールで必要な場合は AC21-N3W アダプター スリーブと拡張ロックリングを使用します。",
+    "datasetDescription": "{count} 個の自転車カセット、フリーハブ本体、およびスペーサーの互換性ルールのバージョン管理されたデータセット。"
+  },
+  "reference": {
+    "standardsTitle": "技術リファレンス: フリーハブの規格とグループセット",
+    "standardsHeaders": {
+      "type": "タイプ",
+      "groupsets": "グループセットの例",
+      "features": "機能"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "MTB 12 スピード専用。 10T コグをサポートします。"
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "エントリーレベルのロード/MTB (11-32T)。"
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "最も一般的な標準。強力な相互互換性。"
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s、10T コグをサポート、軽量。"
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "Road 12s 専用、XD より 1.85mm 長い。"
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "ネイティブ 13 です。アダプターを使用すると 10 ～ 12 に適合します。"
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "Traditional 11s Road のみ。 12/13 はサポートされていません。"
+      }
+    ],
+    "matrixTitle": "テクニカル リファレンス: 互換性とスペーサー マトリックス",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "フリーハブ ボディ",
+      "cassette": "カセット",
+      "spacer": "スペーサーは必要ですか?",
+      "mechanicalFact": "機械的取り付けメモ",
+      "source": "出典"
+    },
+    "sourceLabel": "メーカー リファレンス",
+    "knowledgeAsOf": "互換性ルールは {date} を通じて確認されました。これはバージョン管理されたナレッジ ベースであり、実際の製造元の検索ではありません。",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "なし",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "なし",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "なし",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "なし",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "なし",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "なし",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85mm",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "なし",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "AC21-N3W アダプター",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75mm Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

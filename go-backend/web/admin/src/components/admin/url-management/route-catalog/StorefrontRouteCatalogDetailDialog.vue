@@ -47,10 +47,6 @@
                 迁移重定向
               </RouterLink>
             </Button>
-            <Button v-if="selectedEntry.entry_status !== 'stale'" size="sm" :disabled="operationBusy || !canEdit || !selectedEntry.is_checkable" @click="emit('checkSelected')">
-              <CircleCheck :class="['size-3.5', checkingSelected ? 'animate-spin': '']" />
-              {{ checkingSelected ? '检查中' : '检查此 URL' }}
-            </Button>
           </div>
           <p v-if="selectedEntry.entry_status === 'stale'" class="mt-2 text-[14px] text-amber-700">
             这是历史失效路径，已不在最新路由清单中，不参与当前路由检查；请在问题队列中选择恢复、建立跳转或正式退役。
@@ -165,7 +161,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { CircleCheck, ExternalLink, GitBranch } from '@lucide/vue'
+import { ExternalLink, GitBranch } from '@lucide/vue'
 import AdminPagination from '@/components/admin/AdminPagination.vue'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
 import { Button } from '@/components/ui/button'
@@ -191,14 +187,11 @@ const props = defineProps<{
   latestHistoryItem?: StorefrontRouteCheckResult | null
   detailLoading?: boolean
   historyLoading?: boolean
-  checkingSelected?: boolean
-  operationBusy?: boolean
   canEdit?: boolean
 }>()
 
 const emit = defineEmits<{
   (event: 'update:open', value: boolean): void
-  (event: 'checkSelected'): void
   (event: 'updateHistoryPage', page: number): void
   (event: 'updateHistoryPageSize', pageSize: number): void
 }>()

@@ -1,0 +1,99 @@
+{
+  "title": "Hurtig søgning efter friløbskrop",
+  "description": "Vælg dit drivlinjemærke og -gruppesæt for at se, hvilken frihub-karrosseritype der typisk kræves. Krydstjek altid med de officielle kompatibilitetstabeller fra producenterne af drivaggregatet og nav.",
+  "drivetrainBrand": "Drivlinje mærke",
+  "selectBrand": "Vælg mærke",
+  "groupset": "Gruppesæt",
+  "selectGroupset": "Vælg gruppesæt",
+  "chooseBrandFirst": "Vælg mærke først",
+  "loading": "Indlæser kompatibilitetsregler...",
+  "loadError": "Kompatibilitetsregler er midlertidigt utilgængelige. Prøv venligst igen senere.",
+  "empty": "Vælg et mærke og et gruppesæt for at se en foreslået frihub kropstype.",
+  "recommended": "Anbefalet freehub krop:",
+  "recommendedShort": "anbefales",
+  "resultHeading": "Resultat af freehub montering",
+  "directInstall": "Installer direkte; ingen spacer eller adapter er påkrævet.",
+  "spacerRequired": "Installer et afstandsstykke med {thickness} mm som anvist.",
+  "facts": {
+    "heading": "Kompatibilitetsfakta",
+    "pagination": "Navigation med kompatibilitet",
+    "showFact": "Vis kompatibilitetsfakta {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD og XDR er forskellige freehub-længder",
+      "callout": "Brug en 1.85 mm afstandsholder, når en XD-kassette er installeret på et XDR-hus.",
+      "body": "En XD-kassette installeres direkte på et XD-hus. XDR er 1.85 mm længere, så spaceren hører til ved den indvendige base bag kassetten."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12-gears vejkassetter kan passe til HG-11",
+      "callout": "11T-start Shimano landevejskassetter kræver ikke et afstandsstykke på en kompatibel HG-11 krop.",
+      "body": "Shimano 12-gears landevejskassetter bruger et 11T mindste tandhjul og er designet til at passe til standard 11-gears vej HG-interface."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12-trins MTB)",
+      "freehub": "MS (Micro Spline 12-speed)",
+      "notes": "Typisk for Shimano 12-speed MTB-grupper som Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12-trins MTB)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12-trins MTB)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12-trins MTB)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11-speed vej)",
+      "freehub": "HG 9-11 speed vej"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11-speed vej)",
+      "freehub": "HG 9-11 speed vej"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11-speed vej)",
+      "freehub": "HG 9-11 speed vej"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12-speed vej)",
+      "freehub": "Kun HG L2 12-speed vej",
+      "notes": "Shimano 12-speed vejspecifik krop; ikke kompatibel med ældre 11-speed-only freehubs."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12-trins MTB)",
+      "freehub": "XD",
+      "notes": "Brug XD til Eagle 12-speed; NX Eagle kassette bruger HG MTB freehub."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12-trins MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12-trins MTB)",
+      "freehub": "HG 8-11 speed MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12-speed vej)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12-speed vej)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 gear",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11-speed vej",
+      "freehub": "CP (Campagnolo classic)"
+    }
+  }
+}

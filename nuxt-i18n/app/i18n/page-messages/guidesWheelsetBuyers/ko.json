@@ -1,0 +1,43 @@
+{
+  "title": "휠셋 구매자 가이드",
+  "seo": {
+    "description": "로드, 그래블 또는 MTB 라이딩을 위한 자전거 휠셋을 선택하세요. 타이어 및 프리허브 호환성, 휠 안전, 맞춤형 제작 서비스 및 마감 옵션을 확인하세요.",
+    "sections": {
+      "overview": {
+        "description": "라이딩 요구 사항에 따라 도로, 자갈 및 MTB 휠셋을 비교하십시오. 구매하기 전에 림과 타이어 핏, 차축 및 프리허브 호환성, 맞춤형 제작 옵션을 확인하세요."
+      },
+      "safety-instructions": {
+        "description": "전문 검사를 받아야 하는 시기를 포함하여 설치, 타이어 공기압, 스포크 장력 및 유지 관리에 대한 자전거 바퀴 안전 점검을 검토합니다."
+      },
+      "sample-assembly": {
+        "description": "자전거 바퀴 제작 및 맞춤형 제작에 대해 알아보세요: 서비스 적용 범위, 숭어 설정, 교체 바퀴, 혼합 림, 공급 부품 및 조립 비용."
+      },
+      "appearance-logo": {
+        "description": "카본 휠셋 마감, 데칼, 레이저 각인 로고를 비교해 보세요. 휠셋을 선택하기 전에 사용자 정의 옵션과 외관 예시를 살펴보세요."
+      }
+    }
+  },
+  "feedbackTitle": "피드백을 공유하거나 Wheelset 구매자 가이드에 대한 메시지를 남겨주세요",
+  "tabs": {
+    "overview": {
+      "description": "휠셋 구매 경로 및 주요 점검 사항은 여기에서 시작하세요."
+    },
+    "safetyInstructions": {
+      "description": "라이딩 및 정비 전 핵심 안전 점검."
+    },
+    "sampleAssembly": {
+      "description": "휠 빌딩 서비스, 숭어 설정, 단일 휠 교체, 혼합 림 및 수수료."
+    },
+    "appearanceLogo": {
+      "description": "데칼, 마감 및 로고 사용자 정의 참고 사항."
+    },
+    "chooseFreehub": {
+      "label": "프리허브 선택",
+      "description": "프리허브 선택 및 구동계 호환성."
+    },
+    "spokeLacingTopology": {
+      "label": "스포크 레이싱 토폴로지 참조",
+      "description": "림-홀 매핑, G3 및 균일 2:1 topologies 및 플랜지 형상 참조를 검사합니다."
+    }
+  }
+}

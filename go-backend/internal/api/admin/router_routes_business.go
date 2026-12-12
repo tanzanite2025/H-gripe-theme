@@ -106,6 +106,7 @@ func registerBusinessRoutes(
 	{
 		urlGroup.GET("/stats", urlRoutesHandler.Stats)
 		urlGroup.GET("/check/:task_id", urlRoutesHandler.CheckStatus)
+		urlGroup.POST("/mcp", middleware.RequirePermission(auth.PermURLEdit), gin.WrapH(urlRoutesHandler.StorefrontRouteCatalogMCPHTTPHandler()))
 		urlGroup.GET("/routes", urlRoutesHandler.List)
 		urlGroup.GET("/routes/:id", urlRoutesHandler.Get)
 		urlGroup.GET("/routes/:id/history", urlRoutesHandler.History)
@@ -134,7 +135,6 @@ func registerBusinessRoutes(
 		urlGroup.POST("/sync", middleware.RequirePermission(auth.PermURLEdit), urlRoutesHandler.Sync)
 		urlGroup.POST("/sitemap/sync", middleware.RequirePermission(auth.PermURLEdit), urlRoutesHandler.SyncSitemap)
 		urlGroup.POST("/check", middleware.RequirePermission(auth.PermURLEdit), urlRoutesHandler.Check)
-		urlGroup.POST("/routes/:id/check", middleware.RequirePermission(auth.PermURLEdit), urlRoutesHandler.CheckOne)
 	}
 
 	analyticsGroup := authenticated.Group("/analytics")

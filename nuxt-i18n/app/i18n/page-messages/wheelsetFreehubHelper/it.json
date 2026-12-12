@@ -1,0 +1,99 @@
+{
+  "title": "Ricerca rapida del corpo ruota libera",
+  "description": "Seleziona il marchio della trasmissione e il gruppo per vedere quale tipo di corpo ruota libera è generalmente richiesto. Effettua sempre un controllo incrociato con le tabelle di compatibilità ufficiali dei produttori di trasmissioni e mozzi.",
+  "drivetrainBrand": "Marca trasmissione",
+  "selectBrand": "Seleziona marca",
+  "groupset": "Gruppo",
+  "selectGroupset": "Seleziona gruppo",
+  "chooseBrandFirst": "Scegli prima la marca",
+  "loading": "Caricamento regole di compatibilità...",
+  "loadError": "Le regole di compatibilità sono temporaneamente non disponibili. Per favore riprova più tardi.",
+  "empty": "Scegli un marchio e un gruppo per visualizzare un tipo di corpo ruota libera suggerito.",
+  "recommended": "Corpo ruota libera consigliato:",
+  "recommendedShort": "consigliato",
+  "resultHeading": "Risultato montaggio ruota libera",
+  "directInstall": "Installare direttamente; non è richiesto alcun distanziatore o adattatore.",
+  "spacerRequired": "Installare un distanziatore di {thickness} mm come indicato.",
+  "facts": {
+    "heading": "Informazioni sulla compatibilità",
+    "pagination": "Navigazione tra le informazioni sulla compatibilità",
+    "showFact": "Mostra la compatibilità {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD e XDR hanno una ruota libera di lunghezza diversa",
+      "callout": "Usa un distanziale da 1.85 mm quando installi una cassetta XD su un corpo XDR.",
+      "body": "Una cassetta XD si installa direttamente su un corpo XD. XDR è più lungo di 1.85 mm, quindi il distanziale si trova nella base interna dietro la cassetta."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "Le cassette da strada a 12 velocità possono adattarsi a HG-11",
+      "callout": "Le cassette da strada Shimano 11T-start non richiedono un distanziale su un corpo HG-11 compatibile.",
+      "body": "Le cassette da strada Shimano a 12 velocità utilizzano un ingranaggio più piccolo da 11 denti e sono progettate per adattarsi all'interfaccia HG da strada standard a 11 velocità."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (MTB 12 velocità)",
+      "freehub": "MS (Micro Spline 12 velocità)",
+      "notes": "Tipico dei gruppi MTB Shimano a 12 velocità come Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (MTB 12 velocità)",
+      "freehub": "MS (Micro Spline 12 velocità)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (MTB 12 velocità)",
+      "freehub": "MS (Micro Spline 12 velocità)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (MTB 12 velocità)",
+      "freehub": "MS (Micro Spline 12 velocità)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (Strada 11 velocità)",
+      "freehub": "HG 9-11 velocità da strada"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (Strada 11 velocità)",
+      "freehub": "HG 9-11 velocità da strada"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (Strada 11 velocità)",
+      "freehub": "HG 9-11 velocità da strada"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (Strada a 12 velocità)",
+      "freehub": "HG L2 solo da strada a 12 velocità",
+      "notes": "Carrozzeria Shimano 12 velocità da strada; non compatibile con i vecchi freehub solo a 11 velocità."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (MTB 12 velocità)",
+      "freehub": "XD",
+      "notes": "Utilizzare XD per Eagle a 12 velocità; La cassetta NX Eagle utilizza la ruota libera HG MTB."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (MTB 12 velocità)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (MTB 12 velocità)",
+      "freehub": "HG MTB 8-11 velocità"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (Strada a 12 velocità)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (Strada a 12 velocità)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 velocità",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record Strada 11 velocità",
+      "freehub": "CP (Campagnolo classico)"
+    }
+  }
+}

@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-const websiteProfileDefaultFactoryImageURL = "/company/ourstory/factory/factory-premoldlayupworkshop6.webp"
+const websiteProfileDefaultFactoryImageURL = "/media/company/ourstory/factory/factory-premoldlayupworkshop6.webp"
 
 type WebsiteProfileService struct {
 	settings *SettingService

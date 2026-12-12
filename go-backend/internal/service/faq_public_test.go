@@ -124,6 +124,40 @@ func TestFAQServicePublicEndpointsHideStaleFAQPages(t *testing.T) {
 	assert.Empty(t, items)
 }
 
+func TestFAQServiceListPublicPageDataBatchesPublishedFAQsForCurrentPages(t *testing.T) {
+	db, faqService := newTestFAQService(t)
+
+	pages := []faqdomain.FAQPage{
+		{PageID: "first-page", RoutePath: "/first", RouteStatus: FAQRouteStatusCurrent, Locale: "en", Title: "First", SortOrder: 1, Status: "active"},
+		{PageID: "second-page", RoutePath: "/second", RouteStatus: FAQRouteStatusCurrent, Locale: "en", Title: "Second", SortOrder: 2, Status: "active"},
+		{PageID: "empty-page", RoutePath: "/empty", RouteStatus: FAQRouteStatusCurrent, Locale: "en", Title: "Empty", SortOrder: 3, Status: "active"},
+		{PageID: "hidden-page", RoutePath: "/hidden", RouteStatus: FAQRouteStatusCurrent, Locale: "en", Title: "Hidden", SortOrder: 4, Status: "hidden"},
+		{PageID: "stale-page", RoutePath: "/stale", RouteStatus: FAQRouteStatusStale, Locale: "en", Title: "Stale", SortOrder: 5, Status: "active"},
+	}
+	require.NoError(t, db.Create(&pages).Error)
+
+	faqs := []faqdomain.FAQ{
+		{PageID: "first-page", Locale: "en", Question: "Second question", Answer: "Second answer", Status: "published", Order: 2},
+		{PageID: "first-page", Locale: "en", Question: "First question", Answer: "First answer", Status: "published", Order: 1},
+		{PageID: "second-page", Locale: "en", Question: "Second page question", Answer: "Second page answer", Status: "published", Order: 1},
+		{PageID: "hidden-page", Locale: "en", Question: "Hidden question", Answer: "Hidden answer", Status: "published", Order: 1},
+		{PageID: "stale-page", Locale: "en", Question: "Stale question", Answer: "Stale answer", Status: "published", Order: 1},
+		{PageID: "first-page", Locale: "en", Question: "Draft question", Answer: "Draft answer", Status: "draft", Order: 0},
+		{PageID: "missing-page", Locale: "en", Question: "Unassigned question", Answer: "Unassigned answer", Status: "published", Order: 0},
+		{PageID: "first-page", Locale: "de", Question: "German question", Answer: "German answer", Status: "published", Order: 0},
+	}
+	require.NoError(t, db.Create(&faqs).Error)
+
+	result, err := faqService.ListPublicPageData("en")
+	require.NoError(t, err)
+	require.Len(t, result, 2)
+
+	assert.Equal(t, "first-page", result[0].PageID)
+	assert.Equal(t, []string{"First question", "Second question"}, []string{result[0].Items[0].Question, result[0].Items[1].Question})
+	assert.Equal(t, "second-page", result[1].PageID)
+	assert.Equal(t, "Second page question", result[1].Items[0].Question)
+}
+
 func newTestFAQService(t *testing.T) (*gorm.DB, *FAQService) {
 	t.Helper()
 

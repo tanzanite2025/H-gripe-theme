@@ -1,0 +1,78 @@
+{
+  "title": "Gambaran keseluruhan pembelian set roda",
+  "readyTitle": "Bersedia untuk membeli selepas cek?",
+  "readyBody": "QUICKBUY membolehkan anda mula memilih produk berkaitan set roda daripada panduan ini, kemudian semak item yang dipilih sebelum menambahkannya ke troli atau pergi ke pembayaran. Anda juga boleh menyemak kategori komponen, kesesuaian freehub, pemasangan tanpa tiub, penampilan dan pilihan logo, perkhidmatan pembinaan roda dan nota keselamatan sebelum anda membuat pesanan.",
+  "startQuickBuy": "Mulakan QUICKBUY",
+  "step1": {
+    "title": "Mulakan dengan penggunaan menunggang",
+    "body": "Pilihan set roda yang berguna bermula dengan basikal dan gaya tunggangan, bukan dengan satu spesifikasi. Tentukan sama ada binaan adalah terutamanya untuk kelajuan jalan, mendaki, keselesaan batu, kawalan denai, beban e-bike atau roda gantian yang mesti sepadan dengan persediaan sedia ada.",
+    "road": {
+      "title": "Jalan / mendaki",
+      "body": "Utamakan berat yang lebih rendah, pengendalian yang boleh diramal dan kedalaman rim yang sesuai dengan angin dan rupa bumi tempatan."
+    },
+    "gravel": {
+      "title": "Batu kelikir / sepanjang jalan",
+      "body": "Utamakan isipadu tayar, ketahanan rim dan persediaan yang kekal selesa pada permukaan bercampur."
+    },
+    "mtb": {
+      "title": "MTB / jejak",
+      "body": "Utamakan rintangan hentaman, kiraan jejari, standard hab dan alat ganti yang boleh diservis."
+    },
+    "replacement": {
+      "title": "Roda gantian",
+      "body": "Padankan gandar sedia ada, pelekap brek, freehub, kedalaman rim, kiraan jejari dan pelepasan tayar dahulu."
+    }
+  },
+  "step2": {
+    "title": "Semak spesifikasi yang boleh menghalang keserasian",
+    "body": "Gunakan alat pantas ini untuk menganggarkan pilihan keserasian utama sebelum membuat pesanan. Halaman terperinci dibuka dalam tab baharu, jadi anda boleh memastikan laluan pembelian ini terbuka sambil menyemak penjelasan penuh.",
+    "tireWidth": {
+      "title": "Lebar tayar dan muat rim",
+      "body": "Sahkan saiz tayar yang anda inginkan boleh berfungsi dengan lebar dalam rim dan kelegaan bingkai anda. Gunakan togol sistem rim untuk melihat pengesyoran lebar dalam model kejuruteraan bahagian belakang TSS atau TC.",
+      "helperTitle": "Semakan cepat lebar tayar dan rim",
+      "helperDescription": "Masukkan lebar tayar yang anda rancang untuk digunakan dan pilih sistem rim. Ini ialah semakan pantas lebar, bukan kalkulator tiub-vs-tanpa tiub yang berasingan.",
+      "button": "Carta lebar tayar"
+    },
+    "tireSystem": {
+      "title": "Pemeriksaan tiub, tanpa tiub dan tiub",
+      "body": "Selepas memeriksa baris lebar, sahkan sistem tayar/rim sebenar. Klincher brek rim, rim TC tanpa tiub, rim TSS tanpa cangkuk, dan rim tiub boleh menggunakan reka bentuk katil rim yang berbeza; tanpa tiub dan tanpa cangkuk memerlukan kelulusan tayar dan had tekanan, manakala tiub adalah sistem tayar terpaku yang berasingan.",
+      "button": "Sistem tayar"
+    },
+    "freehub": {
+      "title": "Badan Freehub",
+      "body": "Padankan badan freehub dengan piawaian kaset sebelum memilih hab atau set roda yang lengkap.",
+      "helperTitle": "Pencari pantas Freehub",
+      "helperDescription": "Pilih jenama drivetrain dan set kumpulan anda untuk menganggarkan badan freehub yang mungkin anda perlukan sebelum membuka bahagian keserasian penuh.",
+      "button": "Panduan Freehub"
+    }
+  },
+  "step3": {
+    "title": "Kemudian pilih cara mengkonfigurasi dan membeli",
+    "body": "Setelah semakan keserasian teras jelas, beralih ke laluan pesanan sebenar. Gunakan QUICKBUY untuk aliran pemilihan produk yang pantas, atau buka bahagian set roda di bawah apabila anda perlu mengesahkan bahagian, sistem tayar, penampilan, pembinaan roda dan perkhidmatan tersuai, atau semakan keselamatan sebelum pemasangan.",
+    "quickBuy": {
+      "title": "Konfigurasikan dan beli dengan QUICKBUY",
+      "body": "Buka pembina QUICKBUY untuk memilih produk berkaitan set roda yang tersedia, semak item yang dipilih, kemudian tambahkannya ke troli atau pergi terus ke pembayaran.",
+      "button": "Mulakan QUICKBUY"
+    },
+    "custom": {
+      "title": "Perlu kerja tersuai",
+      "body": "Untuk persediaan mullet, penggantian roda depan atau belakang tunggal, atau profil rim bercampur yang memerlukan pengesahan sebelum pembelian, pembinaan roda terbuka dan perkhidmatan tersuai.",
+      "button": "Perkhidmatan bangunan & tersuai"
+    },
+    "safety": {
+      "title": "Keselamatan sebelum menunggang",
+      "body": "Sebelum pemasangan atau tunggangan pertama, semak pemeriksaan keselamatan khusus set roda: tuil tayar plastik, pemeriksaan tork dan pad brek, pemeriksaan hentaman, ketegangan jejari dan tanda amaran berhenti menunggang.",
+      "button": "Pemeriksaan keselamatan"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Membuka menu QUICKBUY bahagian bawah; pilihan pilih terus membuka pembina pemilihan produk set roda sedia ada.",
+    "tireWidthGuideNewTab": "Membuka carta lebar tayar dalam tab baharu untuk butiran rim TC dan tanpa cangkuk TSS.",
+    "tireSystemGuideNewTab": "Membuka panduan sistem tayar dalam tab baharu untuk panduan tiub, tanpa tiub, tanpa cangkuk dan tiub.",
+    "freehubGuideNewTab": "Membuka tab Pilih freehub dalam tab baharu untuk panduan keserasian freehub.",
+    "safetyInstructionsTab": "Beralih kepada tab Arahan keselamatan untuk pemasangan set roda dan semakan keselamatan pratunggangan.",
+    "mulletQuickBuyEntry": "Membuka popover masukan QUICKBUY daripada bahagian Set Roda Mullet untuk laluan pesanan set roda saiz campuran.",
+    "singleWheelChat": "Membuka widget sembang untuk satu penggantian roda depan atau belakang atau pertanyaan penyesuaian.",
+    "sampleAssemblyTab": "Beralih kepada tab binaan Roda & binaan tersuai untuk set roda mullet, penyesuaian roda tunggal dan profil rim bercampur."
+  }
+}

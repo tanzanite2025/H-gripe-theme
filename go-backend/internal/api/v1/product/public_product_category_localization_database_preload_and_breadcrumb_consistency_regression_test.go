@@ -49,7 +49,7 @@ func TestPublicCarbonRimCategoryLoadsTranslationsForProductDetailListsAndBreadcr
 			Name: "R45", Slug: "r45-" + locale, Locale: locale, Status: "active", Currency: "USD",
 			ProductType: productdomain.ProductTypeCarbonRim, ProductCategoryID: &category.ID,
 			CarbonRimSpecification: &productdomain.CarbonRimSpecification{SchemaVersion: 1, Model: "R45", WheelSize: "700c", Material: "carbon_fiber", RidingUses: []string{"road"}, BeadSeatDiameterMM: 622, DepthMM: 45, InternalWidthMM: 25, ExternalWidthMM: 32, BeadStructure: "hooked", TubelessReady: &tubelessReady},
-			Variants:               []productdomain.ProductVariant{{SKU: "R45-" + locale, PriceMinor: 10000, Currency: "USD", IsActive: true, IsDefault: true, Stock: 1, Weight: 450, CarbonRimSpecification: &productdomain.CarbonRimVariantSpecification{SpokeHoleCount: 24, DrillingPattern: "uniform", FinishCode: "matte-black", NetWeightGrams: 430}}},
+			Variants:               []productdomain.ProductVariant{{SKU: "R45-" + locale, PriceMinor: 10000, Currency: "USD", IsActive: true, IsDefault: true, Stock: 1, Weight: 450, CarbonRimSpecification: &productdomain.CarbonRimVariantSpecification{SpokeHoleCount: 24, DrillingPattern: "uniform", FinishCode: "matte-black"}}},
 		}
 		require.NoError(t, db.Create(&item).Error)
 	}

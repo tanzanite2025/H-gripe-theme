@@ -27,16 +27,24 @@
     "optionsLabel": "Valitse kieli"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "Sisältöhaun kohteet",
+    "optionsLabel": "Valitse kohde",
+    "trigger": "Avaa hakuvaihtoehdot",
+    "triggerBody": "Valitse tuotteet, usein kysytyt kysymykset, sivut tai blogi.",
+    "afterSalesTitle": "Tuki oston jälkeen",
+    "afterSalesDescription": "Lue palautuksista, takuusta ja oston jälkeisestä tuesta.",
+    "afterSalesAction": "Katso lisätiedot",
+    "contactSupportPrompt": "Kysyttävää ostamisesta? Ota yhteyttä.",
+    "contactSupportAction": "Ota yhteyttä tukeen",
     "options": {
-      "pages": "Pages",
-      "productsDescription": "Löydä tuotteita nimen tai hakusanan avulla.",
-      "faqDescription": "Etsi usein kysyttyjä kysymyksiä ja vastauksia.",
-      "pagesDescription": "Löydä sivuja otsikon, hakusanan tai URL-osoitteen avulla.",
-      "blogDescription": "Selaa blogin artikkeleita ja aiheita."
+      "products": "Tuotteet",
+      "faq": "Usein kysytyt kysymykset",
+      "pages": "Sivut",
+      "blog": "Blogi",
+      "productsDescription": "Etsi tuotteita nimen tai hakusanan avulla.",
+      "faqDescription": "Etsi vastauksia usein kysyttyihin kysymyksiin.",
+      "pagesDescription": "Etsi sivuja otsikon, hakusanan tai URL-osoitteen perusteella.",
+      "blogDescription": "Selaa blogiartikkeleita ja aiheita."
     }
   }
 }

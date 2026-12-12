@@ -1,0 +1,30 @@
+{
+  "title": "Testbericht",
+  "sections": "Testberichtabschnitte",
+  "tabs": {
+    "rim": {
+      "label": "Felgentest",
+      "description": "Felgentestdokumente und Compliance-Referenzen."
+    },
+    "wheelset": {
+      "label": "Radsatztest",
+      "description": "Radsatztestberichte und Validierungsdaten."
+    },
+    "tension": {
+      "label": "Spannung",
+      "description": "Speichenspannungsziele, Reichweiten und Aufbauprüfungen."
+    },
+    "assembly": {
+      "label": "Laufradbau und Qualitätskontrollen",
+      "authorByline": "Von {author}",
+      "description": "Befolgen Sie jeden Laufradbauschritt vom Schnüren und Spannen bis zum Zentrieren, Spannungsabbau und Endkontrolle. Sehen Sie, wie Speichenspannung, Rundlauf und Speichenteller überprüft werden.",
+      "searchTitle": "Laufradbau, Speichenspannung und Qualitätsprüfungen",
+      "searchImageAlt": "Überprüfung der Speichenspannung beim Laufradbau und Zentrieren",
+      "breadcrumbHome": "Startseite",
+      "structuredDataAssemblyName": "Montageanleitung für Radsätze",
+      "structuredDataAssemblyDescription": "Umfasst die Komponentenvorbereitung, Speichenschnürung und Nippelinstallation, progressives Spannen, Zentrieren, Spannungsabbau und Endkontrolle von Rundlauf und Radschüssel.",
+      "structuredDataTensionName": "Radspeichenspannungsstandard",
+      "structuredDataTensionDescription": "Erklärt die Spannungsreferenzbereiche der Antriebsseite nach Fahrergewicht und Nutzung, den typischen Unterschied zwischen den Seiten und wie die Werkstatt Spannungsgrenzen und Stabilität prüft."
+    }
+  }
+}

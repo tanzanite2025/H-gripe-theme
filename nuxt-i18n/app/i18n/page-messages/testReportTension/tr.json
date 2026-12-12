@@ -1,0 +1,106 @@
+{
+  "title": "Tekerlek Tel Gerginlik Standardı",
+  "intro": {
+    "before": "Gerilim bir tekerleğin ruhudur. Gerginliği temel alarak özelleştiriyoruz",
+    "riderWeight": "Sürücü Ağırlığı",
+    "betweenRiderAndUsage": ",",
+    "usage": "Kullanım",
+    "betweenUsageAndRim": ", Ve",
+    "rimMaterial": "Jant Malzemesi",
+    "after": "sertliği, dayanıklılığı ve konforu dengelemek için."
+  },
+  "image": {
+    "alt": "Tekerlek Tel Gerilim Dağılımı",
+    "caption": "Çalıştay: Gerilim Dağıtımı Referansı"
+  },
+  "assemblyLink": "Tekerlek takımı montaj kılavuzunu kontrol edin",
+  "weight": {
+    "title": "Sürücü Ağırlığının Etkisi",
+    "items": [
+      {
+        "label": "Statik Yük:",
+        "body": " 75 kg ağırlığındaki bir bisikletçi tekerleğe bindiğinde, üst jant tellerindeki gerilim yaklaşık 15% artarken, gerilim azaltma döngüsü sırasında alt jant tellerindeki gerilim azalır."
+      },
+      {
+        "label": "Ağır bisikletçiler:",
+        "body": "Daha ağır bisikletçiler, jant tellerinin gevşemesini önlemek için daha yüksek taban gerilimine ve daha kalın jant tellerine (14G) ihtiyaç duyar, bu da yorulma sorununa neden olabilir."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Kullanıma Göre Standart",
+    "items": [
+      {
+        "label": "Yol Yarışı",
+        "body": "Yüksek sertlik odağı. 120-130kgf (Sürücü Tarafı)."
+      },
+      {
+        "label": "MTB / Çakıl",
+        "body": "Dayanıklılık odaklı. Uyumluluk ve darbe emilimi için biraz daha düşük gerilim."
+      },
+      {
+        "label": "Gezi / İşe Gidiş",
+        "body": "Güvenilirlik odağı. Orta gerilim, daha kalın jant telleri."
+      }
+    ]
+  },
+  "table": {
+    "title": "Önerilen Sürücü Tarafı Gerginliği (kgf)",
+    "unit": "Birim: kgf",
+    "headers": {
+      "riderWeight": "Sürücü Ağırlığı",
+      "road": "Yol Yarışı",
+      "mtb": "dağ bisikleti",
+      "touring": "Gezi"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Not:",
+    "note": "Bunlar, Sürücü Tarafı jant telleri için temel değerlerdir. Tahrik Tarafı Dışı gerilimi tipik olarak Tahrik Tarafının 60-70%'sidir ve göbek geometrisi tarafından belirlenir. Karbon jantlar için maksimum gerilim genellikle ~135kgf'dir; Alaşım jantlar ~125kgf."
+  },
+  "process": {
+    "title": "Atölye Oluşturma Sürecimiz",
+    "steps": [
+      {
+        "title": "1. Temel Hesaplama",
+        "body": "Sürücü Ağırlığı sınıflandırmasına göre temel gerilim aralığını belirleyin."
+      },
+      {
+        "title": "2. Kullanım Ayarı",
+        "body": "Sertliğe (Yol) veya uyumluluğa (MTB) göre ayarlayın."
+      },
+      {
+        "title": "3. Maksimum jant teli gerginlik sınırı kontrolü",
+        "body": "Hedefin Jant Sınırlarını (Carbon 135kgf / Alloy 125kgf) aşmadığından emin olun."
+      },
+      {
+        "title": "4. Stres Giderme ve Dengeleme",
+        "body": "İlk sürüşten sonra gerilimin düşmemesini sağlamak için tekrarlanan stres giderme döngüleri."
+      }
+    ]
+  }
+}

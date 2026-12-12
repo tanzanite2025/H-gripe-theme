@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import type { ShopCategory } from '~/composables/useShopCategories'
 import { useShopCategories } from '~/composables/useShopCategories'
 import { useShopProducts, type ShopProductReviewSummary } from '~/composables/useShopProducts'
+import { isProductCategoryVisibleInStorefront, useProductCategories } from '~/composables/useProductCategories'
 import { useApiRequest } from '~/composables/useApiRequest'
 import { useBehaviorEvents } from '~/composables/useBehaviorEvents'
 import { buildProductPath } from '~/utils/seo/urls'
@@ -106,6 +107,8 @@ const createRecommendationFallbackCard = (
   }
 
   const priceLabel = String(item?.price_label || '').trim()
+  const productCategoryId = toPositiveInteger(item?.product_category_id)
+  const productCategorySlug = String(item?.product_category_slug || '').trim().toLowerCase()
   return {
     id: productId,
     productId,
@@ -127,6 +130,8 @@ const createRecommendationFallbackCard = (
     },
     fulfillmentMode: 'stock',
     availability: 'in_stock',
+    ...(productCategoryId ? { productCategoryId } : {}),
+    ...(productCategorySlug ? { productCategorySlug } : {}),
     reviewSummary: normalizeRecommendationReviewSummary(item.review_summary, productId),
     variants: [],
     slot: item?.slot || undefined,
@@ -155,6 +160,10 @@ export const useSmartRecommendations = () => {
   const { locale } = useI18n()
   const { anonymousId, sessionId, ensureIdentity } = useBehaviorEvents()
   const { fetchPublicShopProducts } = useShopProducts()
+  const {
+    categories: visibleProductCategories,
+    loadCategories: loadProductCategories,
+  } = useProductCategories()
   let activeRecommendationLoadId = 0
   const {
     categories,
@@ -176,6 +185,18 @@ export const useSmartRecommendations = () => {
       .filter((category) => category && category.slug && category.name)
       .slice(0, 6)
   })
+
+  const filterRecommendationProductsByVisibleCategories = async (
+    products: RecommendationProductCard[],
+  ): Promise<RecommendationProductCard[]> => {
+    await loadProductCategories()
+
+    return products.filter(product => isProductCategoryVisibleInStorefront(
+      visibleProductCategories.value,
+      product.productCategoryId,
+      product.productCategorySlug,
+    ))
+  }
 
   const fillRecommendationSlots = async (
     existingCards: RecommendationProductCard[],
@@ -295,7 +316,9 @@ export const useSmartRecommendations = () => {
       const items = Array.isArray(payload?.items) ? payload.items : []
       if (loadId !== activeRecommendationLoadId) return
 
-      const algorithmCards = resolveRecommendationCards(items)
+      const algorithmCards = await filterRecommendationProductsByVisibleCategories(
+        resolveRecommendationCards(items),
+      )
       if (loadId !== activeRecommendationLoadId) return
 
       recommendedProducts.value = algorithmCards

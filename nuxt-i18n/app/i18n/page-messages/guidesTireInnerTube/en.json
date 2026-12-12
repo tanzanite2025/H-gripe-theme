@@ -188,15 +188,15 @@
     "status": {
       "optimal": {
         "title": "Comfortable exposure",
-        "description": "The current total is {totalLength} with {clearance} of effective exposure. At {preferredExposure} mm or more, the pump head usually has a more stable grip."
+        "description": "The current total length is {totalLength}, with {clearance} mm of valve length exposed beyond the rim. At {preferredExposure} mm or more, the pump head usually has a more stable grip."
       },
       "marginal": {
         "title": "Exposure is marginal",
-        "description": "The current total is {totalLength} with {clearance} of effective exposure. It reaches the {gripDepth} mm grip-depth reference but leaves little margin; deep holes or another pump head may need more length."
+        "description": "The current total length is {totalLength}, with {clearance} mm of valve length exposed beyond the rim. It reaches the {gripDepth} mm pump-head grip reference but leaves little margin. A recessed valve hole or a different pump head may need more length."
       },
       "unsafe": {
         "title": "Exposure is too short",
-        "description": "The current total is {totalLength} with only {clearance} of effective exposure. Below {gripDepth} mm, do not force the pump head onto it; use a longer tube or a compatible extender."
+        "description": "The current total length is {totalLength}, with only {clearance} mm of valve length exposed beyond the rim. Below {gripDepth} mm, do not force the pump head onto the valve. Use a longer inner tube or a compatible extender."
       }
     },
     "metrics": {
@@ -318,7 +318,7 @@
         }
       }
     },
-    "disclaimer": "This is a reference selection model based on the supplied board formula, not certification for a specific rim, tube, or pump model. Confirm tire size, rim-hole diameter, valve-core structure, maximum pressure, and manufacturer instructions before installation."
+    "disclaimer": "This is a reference selection model based on the formula provided on this page, not certification for a specific rim, inner tube, or pump model. Confirm tire size, rim valve-hole diameter, valve-core structure, maximum pressure, and manufacturer instructions before installation."
   },
   "models": {
     "standard": {

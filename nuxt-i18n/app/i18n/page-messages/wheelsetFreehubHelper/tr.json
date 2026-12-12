@@ -1,0 +1,99 @@
+{
+  "title": "Freehub gövdesi hızlı arama",
+  "description": "Genellikle hangi serbest göbek tipinin gerekli olduğunu görmek için aktarma organı markanızı ve grup setinizi seçin. Daima aktarma organları ve göbek üreticilerinin resmi uyumluluk çizelgelerini karşılaştırın.",
+  "drivetrainBrand": "Aktarma organı markası",
+  "selectBrand": "Marka seçin",
+  "groupset": "Grup kümesi",
+  "selectGroupset": "Grup kümesini seçin",
+  "chooseBrandFirst": "Önce markayı seçin",
+  "loading": "Uyumluluk kuralları yükleniyor...",
+  "loadError": "Uyumluluk kuralları geçici olarak kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
+  "empty": "Önerilen bir serbest göbek tipini görmek için bir marka ve grup seti seçin.",
+  "recommended": "Önerilen serbest göbek gövdesi:",
+  "recommendedShort": "tavsiye edilen",
+  "resultHeading": "Freehub teçhizat sonucu",
+  "directInstall": "Doğrudan yükleyin; ara parça veya adaptöre gerek yoktur.",
+  "spacerRequired": "Talimatlarda belirtildiği gibi bir {thickness} mm ara parçası takın.",
+  "facts": {
+    "heading": "Uyumluluk gerçekleri",
+    "pagination": "Uyumluluk gerçeğinde gezinme",
+    "showFact": "Uyumluluk olgusunu göster {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD ve XDR farklı serbest göbek uzunluklarıdır",
+      "callout": "XD kaseti XDR gövdesine takarken 1.85 mm ara parçası kullanın.",
+      "body": "Bir XD kaseti doğrudan bir XD gövdesine takılır. XDR 1.85 mm daha uzun olduğundan ara parçası kasetin arkasındaki iç tabanda yer alır."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12 vitesli yol kasetleri HG-11'e sığabilir",
+      "callout": "11T-start Shimano yol kasetleri, uyumlu bir HG-11 gövdesinde ara parça gerektirmez.",
+      "body": "Shimano 12 vitesli yol kasetleri, 11T en küçük dişliyi kullanır ve standart 11 vitesli yol HG arayüzüne uyacak şekilde tasarlanmıştır."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12 vitesli MTB)",
+      "freehub": "MS (Mikro Spline 12 vitesli)",
+      "notes": "Deore, SLX, XT, XTR gibi Shimano 12 vitesli MTB grup setleri için tipiktir."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12 vitesli MTB)",
+      "freehub": "MS (Mikro Spline 12 vitesli)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12 vitesli MTB)",
+      "freehub": "MS (Mikro Spline 12 vitesli)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12 vitesli MTB)",
+      "freehub": "MS (Mikro Spline 12 vitesli)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11 vitesli yol)",
+      "freehub": "HG 9-11 hızlı yol"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11 vitesli yol)",
+      "freehub": "HG 9-11 hızlı yol"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11 vitesli yol)",
+      "freehub": "HG 9-11 hızlı yol"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12 vitesli yol)",
+      "freehub": "HG L2 yalnızca 12 vitesli yol",
+      "notes": "Shimano 12 vitesli yola özel gövde; yalnızca 11 vitesli eski freehub'larla uyumlu değildir."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12 vitesli MTB)",
+      "freehub": "XD",
+      "notes": "Eagle 12 vitesli için XD'yi kullanın; NX Eagle kaseti HG MTB freehub'ı kullanır."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12 vitesli MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12 vitesli MTB)",
+      "freehub": "HG 8-11 hızlı MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12 vitesli yol)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12 vitesli yol)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 vitesli",
+      "freehub": "K3B"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11 vitesli yol",
+      "freehub": "CP (Campagnolo klasiği)"
+    }
+  }
+}

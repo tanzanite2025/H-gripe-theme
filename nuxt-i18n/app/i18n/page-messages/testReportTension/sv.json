@@ -1,0 +1,106 @@
+{
+  "title": "Hjul ekerspänning standard",
+  "intro": {
+    "before": "Spänningen är själen i ett hjul. Vi skräddarsyr spänning utifrån",
+    "riderWeight": "Ryttare Vikt",
+    "betweenRiderAndUsage": ",",
+    "usage": "Användande",
+    "betweenUsageAndRim": ", och",
+    "rimMaterial": "Fälgmaterial",
+    "after": "för att balansera styvhet, hållbarhet och komfort."
+  },
+  "image": {
+    "alt": "Spänningsfördelning för hjulekrar",
+    "caption": "Workshop: Spänningsfördelningsreferens"
+  },
+  "assemblyLink": "Kontrollera hjulsatsens monteringsguide",
+  "weight": {
+    "title": "Effekt av ryttarevikt",
+    "items": [
+      {
+        "label": "Statisk belastning:",
+        "body": "När en cyklist som väger 75 kg cyklar på hjulet ökar spänningen i de övre ekrarna med ca 15%, medan spänningen i de nedre ekrarna minskar under avspänningscykeln."
+      },
+      {
+        "label": "Tyngre cyklister:",
+        "body": "Tyngre cyklister behöver högre baslinjespänning och tjockare ekrar (14G) för att förhindra att ekrarna blir slappa, vilket kan orsaka utmattningsfel."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Standard efter användning",
+    "items": [
+      {
+        "label": "Road Racing",
+        "body": "Hög styvhet fokus. 120-130kgf (Drive Side)."
+      },
+      {
+        "label": "MTB/grus",
+        "body": "Hållbarhetsfokus. Något lägre spänning för följsamhet och stötdämpning."
+      },
+      {
+        "label": "Turer/pendling",
+        "body": "Tillförlitlighetsfokus. Måttlig spänning, tjockare ekrar."
+      }
+    ]
+  },
+  "table": {
+    "title": "Rekommenderad drivsidaspänning (kgf)",
+    "unit": "Enhet: kgf",
+    "headers": {
+      "riderWeight": "Ryttare Vikt",
+      "road": "Road Racing",
+      "mtb": "MTB",
+      "touring": "Touring"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Notera:",
+    "note": "Dessa är baslinjevärden för ekrar på Drive-Side. Icke-driven sidospänning är vanligtvis 60-70% för drivsidan, bestäms av navgeometrin. Max spänning för kolfälgar är vanligtvis ~135kgf; Aluminiumfälgar ~125kgf."
+  },
+  "process": {
+    "title": "Vår verkstadsbyggnadsprocess",
+    "steps": [
+      {
+        "title": "1. Baslinjeberäkning",
+        "body": "Bestäm basspänningsintervallet baserat på ryttarens viktklassificering."
+      },
+      {
+        "title": "2. Användningsjustering",
+        "body": "Justera för styvhet (Väg) eller följsamhet (MTB)."
+      },
+      {
+        "title": "3. Kontroll av maximal ekerspänningsgräns",
+        "body": "Se till att målet inte överskrider fälggränserna (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Stresslindring & balansering",
+        "body": "Upprepade avstressningscykler för att säkerställa att spänningen inte sjunker efter första åkturen."
+      }
+    ]
+  }
+}

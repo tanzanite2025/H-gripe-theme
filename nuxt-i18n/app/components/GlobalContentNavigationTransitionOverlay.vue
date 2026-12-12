@@ -53,6 +53,45 @@
               </span>
             </button>
           </div>
+
+          <div class="global-content-navigation-transition-overlay__after-sales">
+            <span class="global-content-navigation-transition-overlay__icon" aria-hidden="true">
+              <Icon name="lucide:shield-check" />
+            </span>
+            <span class="global-content-navigation-transition-overlay__copy">
+              <span class="global-content-navigation-transition-overlay__label">
+                {{ $t('header.globalNavigationTransition.afterSalesTitle', 'After-sales support') }}
+              </span>
+              <span class="global-content-navigation-transition-overlay__description">
+                {{ $t('header.globalNavigationTransition.afterSalesDescription', 'Read about returns, warranty, and after-sales service.') }}
+              </span>
+            </span>
+            <NuxtLink
+              :to="localePath('/support/after-sales')"
+              class="global-content-navigation-transition-overlay__after-sales-link"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ $t('header.globalNavigationTransition.afterSalesAction', 'View details') }}
+              <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+            </NuxtLink>
+          </div>
+
+          <div class="global-content-navigation-transition-overlay__contact-help">
+            <span class="global-content-navigation-transition-overlay__contact-prompt">
+              <Icon name="lucide:messages-square" aria-hidden="true" />
+              {{ $t('header.globalNavigationTransition.contactSupportPrompt', 'Questions about buying? Contact us.') }}
+            </span>
+            <button
+              type="button"
+              class="global-content-navigation-transition-overlay__contact-button"
+              aria-haspopup="dialog"
+              @click="emit('contact-service')"
+            >
+              {{ $t('header.globalNavigationTransition.contactSupportAction', 'Contact support') }}
+              <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+            </button>
+          </div>
         </div>
       </section>
     </Transition>
@@ -61,6 +100,7 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useLocalePath } from '#imports'
 
 type GlobalContentNavigationOptionId = 'products' | 'faq' | 'pages' | 'blog'
 
@@ -82,9 +122,11 @@ const props = defineProps<{
 const emit = defineEmits<{
   (event: 'close'): void
   (event: 'select', option: GlobalContentNavigationOptionId): void
+  (event: 'contact-service'): void
 }>()
 
 const panelRef = ref<HTMLElement | null>(null)
+const localePath = useLocalePath()
 const panelStyle = ref<Record<string, string>>({
   left: 'auto',
   top: 'calc(var(--site-header-overlay-offset, 0px) + 0.75rem)',
@@ -315,6 +357,103 @@ onBeforeUnmount(() => {
   gap: 0.5rem;
 }
 
+.global-content-navigation-transition-overlay__after-sales {
+  display: flex;
+  min-height: 4.5rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+  padding: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--global-navigation-panel-surface-raised);
+  box-shadow: 0 8px 20px rgba(20, 32, 43, 0.08);
+}
+
+.global-content-navigation-transition-overlay__after-sales-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 2.25rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 999px;
+  background: var(--tz-site-accent, #059669);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.global-content-navigation-transition-overlay__after-sales-link :deep(svg) {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.global-content-navigation-transition-overlay__after-sales-link:hover,
+.global-content-navigation-transition-overlay__after-sales-link:focus-visible {
+  background: var(--tz-site-accent-strong, #047857);
+}
+
+.global-content-navigation-transition-overlay__contact-help {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.55rem;
+  padding: 0.45rem 0.15rem 0;
+  border-top: 1px solid var(--tz-border-subtle);
+}
+
+.global-content-navigation-transition-overlay__contact-prompt {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--tz-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.global-content-navigation-transition-overlay__contact-prompt :deep(svg) {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+  color: var(--tz-site-accent, #059669);
+}
+
+.global-content-navigation-transition-overlay__contact-button {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 2.1rem;
+  padding: 0.4rem 0.6rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--tz-text-primary);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.global-content-navigation-transition-overlay__contact-button :deep(svg) {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.global-content-navigation-transition-overlay__contact-button:hover,
+.global-content-navigation-transition-overlay__contact-button:focus-visible {
+  background: var(--tz-site-accent-strong, #047857);
+}
+
 .global-content-navigation-transition-overlay__backdrop {
   position: fixed;
   inset: 0;
@@ -398,6 +537,9 @@ onBeforeUnmount(() => {
 
   .global-content-navigation-transition-overlay__inner {
     width: calc(100% - 2px);
+    max-height: calc(100dvh - 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: 0.65rem;
   }
 
@@ -426,6 +568,35 @@ onBeforeUnmount(() => {
 
   .global-content-navigation-transition-overlay__description {
     font-size: 11px;
+  }
+
+  .global-content-navigation-transition-overlay__after-sales {
+    min-height: 4.15rem;
+    gap: 0.4rem;
+    margin-top: 0.55rem;
+    padding: 0.55rem;
+  }
+
+  .global-content-navigation-transition-overlay__after-sales-link {
+    min-height: 2rem;
+    padding: 0.4rem 0.45rem;
+    font-size: 11px;
+  }
+
+  .global-content-navigation-transition-overlay__contact-help {
+    min-height: 2.5rem;
+    gap: 0.35rem;
+    margin-top: 0.45rem;
+  }
+
+  .global-content-navigation-transition-overlay__contact-prompt,
+  .global-content-navigation-transition-overlay__contact-button {
+    font-size: 11px;
+  }
+
+  .global-content-navigation-transition-overlay__contact-button {
+    min-height: 1.9rem;
+    padding: 0.35rem 0.45rem;
   }
 }
 </style>

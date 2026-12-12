@@ -789,7 +789,8 @@
     "increase": "Increase",
     "remove": "Remove",
     "done": "Done",
-    "shop": "Shop"
+    "shop": "Shop",
+    "socialLinks": "社交链接"
   },
   "company": {
     "nav": {
@@ -1189,12 +1190,20 @@
       "optionsLabel": "选择语言"
     },
     "globalNavigationTransition": {
-      "ariaLabel": "Global content navigation",
-      "optionsLabel": "Choose a destination",
-      "trigger": "Open content navigation",
-      "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+      "ariaLabel": "搜索内容导航",
+      "optionsLabel": "选择搜索类型",
+      "trigger": "打开搜索选项",
+      "triggerBody": "选择商品、常见问题、页面或博客。",
+      "afterSalesTitle": "售后服务",
+      "afterSalesDescription": "查看退货、保修及售后处理说明。",
+      "afterSalesAction": "查看说明",
+      "contactSupportPrompt": "购买方面有疑问？可以直接联系我们。",
+      "contactSupportAction": "联系客服",
       "options": {
-        "pages": "Pages",
+        "products": "商品",
+        "faq": "常见问题",
+        "pages": "页面",
+        "blog": "博客",
         "productsDescription": "按商品名称或关键词查找商品。",
         "faqDescription": "搜索常见问题及其解答。",
         "pagesDescription": "按标题、关键词或网址查找页面。",
@@ -1554,20 +1563,7 @@
     }
   },
   "storefrontDataNotice": {
-    "featuredProducts": {
-      "loading": {
-        "title": "正在加载精选轮组",
-        "description": "正在准备当前精选。"
-      },
-      "error": {
-        "title": "精选轮组暂时无法显示",
-        "description": "请重试，或直接查看完整轮组列表。"
-      },
-      "empty": {
-        "title": "暂时没有精选轮组",
-        "description": "精选内容准备期间，你可以先查看完整轮组列表。"
-      }
-    },
+
     "hero": {
       "loading": {
         "title": "正在加载视觉展示",

@@ -789,7 +789,8 @@
     "increase": "Increase",
     "remove": "Remove",
     "done": "Done",
-    "shop": "Shop"
+    "shop": "Shop",
+    "socialLinks": "ลิงก์โซเชียลมีเดีย"
   },
   "company": {
     "nav": {
@@ -1189,16 +1190,24 @@
       "optionsLabel": "เลือกภาษา"
     },
     "globalNavigationTransition": {
-      "ariaLabel": "Global content navigation",
-      "optionsLabel": "Choose a destination",
-      "trigger": "Open content navigation",
-      "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+      "ariaLabel": "เมนูค้นหาเนื้อหา",
+      "optionsLabel": "เลือกปลายทาง",
+      "trigger": "เปิดตัวเลือกการค้นหา",
+      "triggerBody": "เลือกสินค้า คำถามที่พบบ่อย หน้า หรือบล็อก",
+      "afterSalesTitle": "บริการหลังการขาย",
+      "afterSalesDescription": "อ่านข้อมูลเกี่ยวกับการคืนสินค้า การรับประกัน และบริการหลังการขาย",
+      "afterSalesAction": "ดูรายละเอียด",
+      "contactSupportPrompt": "มีข้อสงสัยเกี่ยวกับการซื้อหรือไม่ ติดต่อเราได้เลย",
+      "contactSupportAction": "ติดต่อฝ่ายสนับสนุน",
       "options": {
-        "pages": "Pages",
+        "products": "สินค้า",
+        "faq": "คำถามที่พบบ่อย",
+        "pages": "หน้า",
+        "blog": "บล็อก",
         "productsDescription": "ค้นหาสินค้าด้วยชื่อหรือคำค้น",
-        "faqDescription": "ค้นหาคำถามที่พบบ่อยและคำตอบ",
+        "faqDescription": "ค้นหาคำตอบสำหรับคำถามที่พบบ่อย",
         "pagesDescription": "ค้นหาหน้าด้วยชื่อ คำค้น หรือ URL",
-        "blogDescription": "เลือกดูบทความและหัวข้อในบล็อก"
+        "blogDescription": "เลือกชมบทความและหัวข้อต่าง ๆ ในบล็อก"
       }
     }
   },
@@ -1554,20 +1563,7 @@
     }
   },
   "storefrontDataNotice": {
-    "featuredProducts": {
-      "loading": {
-        "title": "Loading featured wheelsets",
-        "description": "Preparing the current selection."
-      },
-      "error": {
-        "title": "Featured wheelsets are unavailable",
-        "description": "Please retry or browse the complete wheelset collection."
-      },
-      "empty": {
-        "title": "No featured wheelsets yet",
-        "description": "Browse the complete wheelset collection while new recommendations are being prepared."
-      }
-    },
+
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",

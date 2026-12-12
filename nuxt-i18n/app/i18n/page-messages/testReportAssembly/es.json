@@ -1,0 +1,185 @@
+{
+  "title": "Instrucciones de montaje del juego de ruedas",
+  "homePreview": {
+    "viewGuide": "Ver la guía completa de construcción de ruedas",
+    "opensInNewTab": "(se abre en una nueva pestaña)",
+    "preparationAndLacing": {
+      "step": "01 / Cordones",
+      "title": "Comprobar piezas y atar la rueda.",
+      "description": "Compruebe la llanta, el cubo, los radios y las cabecillas y luego encaje el patrón especificado.",
+      "visualLabel": "Componentes",
+      "visualValue": "RADIADO"
+    },
+    "spokeTension": {
+      "step": "02 / Tensión",
+      "title": "Equilibra la tensión en cada lado",
+      "description": "Aumente la tensión por etapas y compare los radios del mismo lado con un metro.",
+      "visualLabel": "Tensión de los radios",
+      "visualValue": "MISMO LADO"
+    },
+    "truingAndDish": {
+      "step": "03 / Realización",
+      "title": "Comprobar el descentramiento y el centrado de la llanta",
+      "description": "Mida el descentramiento lateral y radial, luego verifique el centrado de la llanta en el cubo.",
+      "visualLabel": "Alineación",
+      "visualValue": "DESCENTRAMIENTO Y CENTRADO"
+    },
+    "stressRelief": {
+      "step": "04 / Alivio del estrés",
+      "title": "Revisar de nuevo tras el alivio de tensiones",
+      "description": "Repita el alivio de tensiones y vuelva a medir hasta que la tensión de los radios y el centrado de la rueda se mantengan estables.",
+      "visualLabel": "Alivio de tensiones",
+      "visualValue": "REVISADO"
+    },
+    "finalInspection": {
+      "step": "05 / Inspección",
+      "title": "Inspeccionar la rueda terminada.",
+      "description": "Verifique la tensión final y el plato, luego gire la rueda para verificar la rotación suave.",
+      "visualLabel": "Control de calidad",
+      "visualValue": "REVISIÓN FINAL"
+    },
+    "packing": {
+      "step": "06 / Embalaje",
+      "title": "Haga coincidir el pedido y el paquete",
+      "description": "Coloque el fondo de llanta y los neumáticos según lo especificado, luego verifique la construcción con el pedido antes de empacar.",
+      "visualLabel": "Configuración del pedido",
+      "visualValue": "SEGÚN ESPECIFICACIÓN"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Preparación",
+      "items": [
+        "Inspeccione todos los componentes para asegurarse de que estén intactos (llanta, maza, radios, cabecillas).",
+        "Utilizamos nuestro soporte de nivelado de ruedas semiautomático de desarrollo propio, que permite realizar ajustes de centrado sin necesidad de una herramienta de ajuste, junto con el medidor de tensión de radios Xieda y varias otras herramientas que hemos diseñado nosotros mismos."
+      ],
+      "images": [
+        {
+          "alt": "Soporte de alineación de ruedas de desarrollo propio",
+          "caption": "Soporte de alineación"
+        },
+        {
+          "alt": "Herramientas de construcción de ruedas",
+          "caption": "Herramientas de construcción"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Atando la rueda",
+      "items": [
+        "Inserte los radios en la brida del buje según el patrón de entrelazado seleccionado (por ejemplo, 3-cross). Para evitar rayones, utilice una plantilla para cordones específica.",
+        "Pase los radios a través de los orificios de la llanta en secuencia, alternando los radios interiores y exteriores para mantener el equilibrio."
+      ],
+      "images": [
+        {
+          "alt": "Proceso de cordones de radios"
+        },
+        {
+          "alt": "Detalle de cordones de radios"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Instalación de boquillas",
+      "items": [
+        "Enrosque las cabecillas en los extremos de los radios, apretándolas ligeramente al principio.",
+        "Asegúrese de que todos los radios estén correctamente asentados tanto en el buje como en la llanta, con el patrón de entrelazado correctamente alineado."
+      ],
+      "note": {
+        "jBendLabel": "Radios con curvatura en J :",
+        "jBendBody": "siga la orientación estándar de SHIMANO para la colocación interior/exterior.",
+        "straightPullLabel": "Radios de tiro recto :",
+        "straightPullBody": "el patrón de radiado es fijo y depende únicamente del diseño del buje."
+      },
+      "images": [
+        {
+          "alt": "Instalación de niples"
+        },
+        {
+          "alt": "Instalación de boquilla terminada"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Tensando los radios",
+      "items": [
+        "Apriete las cabecillas de forma gradual y uniforme, trabajando alrededor del borde en varias pasadas.",
+        "Utilice un tensiómetro para comprobar la tensión de los radios, reduciendo lentamente las diferencias de tensión en el mismo lado."
+      ],
+      "images": [
+        {
+          "alt": "Boquillas de apriete"
+        },
+        {
+          "alt": "Medición de la tensión de los radios"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Alinear la rueda",
+      "items": [
+        "Coloque el juego de ruedas en el soporte de alineación (nuestra estación de alineación patentada garantiza un centrado preciso).",
+        "Ajuste la tensión de los radios para corregir las desviaciones laterales (de lado a lado) y las desviaciones radiales (arriba y abajo).",
+        "Compruebe el aparaguado de la rueda (centrado de la llanta respecto al buje) para asegurar una alineación correcta."
+      ],
+      "images": [
+        {
+          "alt": "Equipo de construcción de ruedas de desarrollo propio"
+        },
+        {
+          "alt": "Ajuste y control de tensión"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Alivio de tensiones",
+      "items": [
+        "Realice el alivio de tensiones con el equipo adecuado, normalmente 3-5 veces, hasta que la tensión de los radios y el centrado de la rueda se mantengan estables sin cambios apreciables.",
+        "Si cambia la tensión de los radios o el centrado de la rueda después del alivio de tensiones, siga ajustando y repita el proceso hasta que ambos se estabilicen."
+      ]
+    },
+    "finalInspection": {
+      "title": "Inspección final",
+      "items": [
+        "Confirme la tensión uniforme de los radios y aplique fijador de roscas de baja resistencia para garantizar la estabilidad a largo plazo del juego de ruedas.",
+        "Gire la rueda para comprobar que la rotación sea suave y el centrado adecuado.",
+        "Instale el fondo de llanta y, si es necesario, monte el neumático."
+      ],
+      "complete": "Proceso  completo",
+      "images": [
+        {
+          "alt": "Instalación de fondo de llanta sin cámara"
+        },
+        {
+          "alt": "Embalaje final"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Haga clic para reproducir"
+  },
+  "notes": {
+    "title": "Notas técnicas importantes",
+    "spokeTension": {
+      "title": "Tensión del radio",
+      "bodyBefore": "Los valores de tensión varían según las configuraciones específicas. Los rangos típicos son",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Las diferencias de tensión en el mismo lado generalmente deben estar dentro",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Verifique el rango de tensión de diferentes juegos de ruedas",
+    "tolerances": {
+      "title": "Tolerancias",
+      "lateralRadial": "Desviación lateral/radial :",
+      "dishOffset": "Desplazamiento del plato :",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Estándares de medición",
+      "body": "Todas las mediciones deben cuantificarse utilizando herramientas estándar. Los comentarios subjetivos como la \"impresión visual\" se considerarán técnicamente poco fiables y la empresa se reserva el derecho de negar el servicio posventa en tales casos."
+    }
+  }
+}

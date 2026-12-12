@@ -7,6 +7,7 @@
       v-if="item.to && !item.external"
       class="footer-menu-navigation-item__link"
       :to="localePath(item.to)"
+      @click="emit('navigate')"
     >
       {{ footerNavigationItemDisplayLabel }}
     </NuxtLink>
@@ -16,6 +17,7 @@
       :href="item.to"
       target="_blank"
       rel="noopener noreferrer"
+      @click="emit('navigate')"
     >
       {{ footerNavigationItemDisplayLabel }}
     </a>
@@ -34,6 +36,7 @@
         v-for="(child, childIndex) in item.children"
         :key="getFooterMenuNavigationItemKey(child, childIndex)"
         :item="child"
+        @navigate="emit('navigate')"
       />
     </ul>
   </li>
@@ -48,6 +51,9 @@ defineOptions({ name: 'FooterMenuNavigationItem' })
 
 const props = defineProps<{
   item: FooterNavigationItem
+}>()
+const emit = defineEmits<{
+  navigate: []
 }>()
 
 const localePath = useLocalePath()
@@ -119,6 +125,16 @@ const getFooterMenuNavigationItemKey = (
     min-height: 2.25rem;
     padding-block: 0.2rem;
     line-height: 1.45;
+  }
+
+  .footer-menu-navigation-item__link {
+    box-sizing: border-box;
+    display: flex;
+    width: calc(100% + 2.375rem);
+    min-height: 2.75rem;
+    margin-inline-start: -2.375rem;
+    padding-block: 0;
+    padding-inline-start: 2.375rem;
   }
 
   .footer-menu-navigation-item__children {

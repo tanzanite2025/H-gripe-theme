@@ -1,0 +1,130 @@
+{
+  "title": "Radsatzprüfung",
+  "intro": "In diesem Abschnitt wird zusammengefasst, wie unsere Radsätze in unserem hauseigenen Labor validiert werden, wobei Tests zu Seitenlast, Torsionssteifigkeit, Umweltbeständigkeit, dynamischer Auswuchtung, Ermüdung und Bremsleistung behandelt werden.",
+  "assemblyNote": {
+    "prefix": "Um mehr über den Versand von Radsätzen und Montageprüfungen zu erfahren,",
+    "link": "siehe Radsatzbaugruppe."
+  },
+  "navigation": {
+    "previousTests": "Zu früheren Tests scrollen",
+    "nextTests": "Zu späteren Tests scrollen"
+  },
+  "labels": {
+    "purpose": "Zweck:",
+    "testMethod": "Prüfverfahren:",
+    "evaluationCriteria": "Bewertungskriterien"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Seitliche Belastungsprüfung",
+      "purpose": "Prüft die Stabilität und Steifigkeit des Radsatzes unter Einwirkung von Seitenkräften, um ein sicheres Kurvenverhalten und eine gute Widerstandsfähigkeit gegen Seitenaufprälle zu gewährleisten.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Den kompletten Radsatz in der Prüfvorrichtung sichern.",
+        "Wenden Sie eine seitliche statische Last am Kontaktpunkt der Felge oder des Reifens an, typischerweise 600-800 N (ungefähr 60-80 kgf), und halten Sie sie für eine festgelegte Dauer aufrecht (z. B. 1 minute).",
+        "Führen Sie eine dynamische zyklische Seitenbelastung durch, indem Sie beispielsweise abwechselnd Kräfte von 300-500 N über 50,000-100,000 cycles aufbringen, um Belastungen beim Kurvenfahren, Seitenwind oder Seitenaufprall während der Fahrt zu simulieren."
+      ],
+      "criteria": [
+        "Der Radsatz darf keine Risse, Brüche oder dauerhaften strukturellen Schäden aufweisen.",
+        "Die seitliche Verformung muss innerhalb der festgelegten Grenzwerte bleiben (z. B. seitliche Abweichung ≤ 1.5 mm).",
+        "Nach der Prüfung muss der Radsatz voll funktionsfähig bleiben, um Stabilität und Sicherheit im praktischen Einsatz zu gewährleisten."
+      ]
+    },
+    "torsional": {
+      "title": "Verwindungssteifigkeit",
+      "purpose": "Bewertet die Steifigkeit und das Ansprechverhalten des Radsatzes bei der Übertragung des Drehmoments und gewährleistet so eine effiziente Kraftübertragung und Zuverlässigkeit beim Beschleunigen, Bremsen und Bergauffahren.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Den kompletten Radsatz in der Prüfvorrichtung befestigen und die Bedingungen eines Nabenantriebs simulieren.",
+        "Wenden Sie eine Drehmomentbelastung auf der Antriebsseite der Nabe an, in der Regel 40-80 Nm, und halten Sie sie für eine festgelegte Dauer aufrecht (z. B. 1 minute).",
+        "Führen Sie dynamische zyklische Drehmomentprüfungen durch, indem Sie beispielsweise abwechselnd Drehmomente von 20-40 Nm über 50,000-100,000 cycles anwenden, um wiederholte Beschleunigungs- und Bremskräfte zu simulieren.",
+        "Messen Sie die Winkelverformung der Felge und der Speichen, um die Steifigkeit und das Ansprechverhalten zu bewerten."
+      ],
+      "criteria": [
+        "Der Radsatz darf keine Risse, Brüche oder dauerhaften strukturellen Schäden aufweisen.",
+        "Die winklige Torsionsverformung muss innerhalb der festgelegten Grenzwerte bleiben (z. B. ≤ 2.0°).",
+        "Nach der Prüfung muss der Radsatz voll funktionsfähig bleiben, um eine effiziente Kraftübertragung und sichere Fahrleistung zu gewährleisten."
+      ]
+    },
+    "environmental": {
+      "title": "Umweltbeständigkeitstest",
+      "purpose": "Simuliert Feuchtigkeit, Temperatur, Salznebel und andere Umgebungsbedingungen, um die Haltbarkeit von Felgen und Radsätzen zu prüfen und so die langfristige Zuverlässigkeit unter rauen Bedingungen sicherzustellen.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Legen Sie die Felge oder den kompletten Radsatz in eine Klimakammer.",
+        "Feuchtigkeitstest: Halten Sie die relative Luftfeuchtigkeit 48 hours lang bei 95%, um die Feuchtigkeitsaufnahme oder Korrosion zu beobachten.",
+        "Temperaturwechseltest: Wechsel zwischen -20°C und +60°C für 10-20 cycles, einschließlich der Phasen Erwärmung, Halten und Abkühlung.",
+        "Salzsprühtest: Aussetzen eines Salzsprühnebels aus einer 5% NaCl-Lösung für 96 hours, um Küsten- oder Regenbedingungen zu simulieren.",
+        "Zu den zusätzlichen Bedingungen können UV-Belastung, Schlammspritzer oder Belastung durch chemische Substanzen gehören."
+      ],
+      "criteria": [
+        "Es dürfen keine Risse, Korrosionsdurchbrüche oder strukturellen Schäden auftreten.",
+        "Die Oberflächenbeschichtung oder die eloxierte Schicht muss intakt bleiben, ohne dass sie sich wesentlich ablöst.",
+        "Maßänderungen müssen innerhalb der festgelegten Toleranzen bleiben (z. B. Durchmesserabweichung ≤ 0.5 mm).",
+        "Nach der Prüfung müssen Felge und Radsatz ihre volle Funktionsfähigkeit behalten, um eine sichere, langfristige Nutzung zu gewährleisten."
+      ]
+    },
+    "balance": {
+      "title": "dynamisches Gleichgewicht",
+      "purpose": "Testet die Auswuchtung und Stabilität des Radsatzes bei hoher Drehzahl, um einen reibungslosen Betrieb und die Sicherheit des Fahrers zu gewährleisten.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montieren Sie den kompletten Radsatz auf einen Hochgeschwindigkeits-Rotationsprüfstand.",
+        "Erhöhen Sie die Drehzahl schrittweise auf einen Wert, der 60-80 km/h entspricht, und achten Sie dabei auf eine stabile Rotation.",
+        "Verwenden Sie Sensoren, um radiale und laterale Schwingungen sowie durch Unwucht verursachte Taumelbewegungen zu überwachen.",
+        "Simulation verschiedener Betriebsbedingungen wie Reifenmontage, aufgebrachte Lasten oder Bremskräfte."
+      ],
+      "criteria": [
+        "Keine übermäßigen Vibrationen oder Wackeln, die die Fahrstabilität beeinträchtigen könnten.",
+        "Die dynamische Unwucht muss innerhalb der festgelegten Grenzwerte bleiben (z. B. ≤ 10 g·mm).",
+        "Der Radsatz muss bei hoher Drehzahl seine strukturelle Integrität behalten, ohne Risse oder Ausfälle.",
+        "Nach der Prüfung muss der Radsatz voll funktionsfähig bleiben, um ein sicheres und komfortables Fahren mit hoher Geschwindigkeit zu gewährleisten."
+      ]
+    },
+    "fatigue": {
+      "title": "Ermüdungsprüfung",
+      "purpose": "Simuliert wiederholte Belastungen bei Langzeitfahrten, um die Haltbarkeit der Felge und die strukturelle Zuverlässigkeit zu überprüfen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montieren Sie den kompletten Radsatz auf einer Ermüdungsprüfmaschine.",
+        "Wenden Sie am Kontaktpunkt der Felge oder des Reifens, in der Regel 300-600 N, abwechselnde zyklische Belastungen an, um kontinuierliche Belastungen während der Fahrt zu simulieren.",
+        "Führen Sie Hochzyklusprüfungen durch, z. B. 100,000-200,000 cycles, um die Langzeithaltbarkeit zu bewerten.",
+        "Überwachen Sie während der Prüfung die radiale und laterale Verformung der Felge sowie die Schwankungen der Speichenspannung."
+      ],
+      "criteria": [
+        "Die Felge darf keine Risse, Brüche oder dauerhaften strukturellen Schäden aufweisen.",
+        "Die Verformung muss innerhalb der festgelegten Grenzen bleiben (z. B. radiale Abweichung ≤ 1.0 mm, laterale Abweichung ≤ 1.5 mm).",
+        "Nach der Prüfung muss die Felge ihre volle Funktionsfähigkeit beibehalten, um eine sichere und zuverlässige Langzeit-Fahrleistung zu gewährleisten."
+      ]
+    },
+    "braking": {
+      "title": "BREMSLEISTUNG",
+      "purpose": "Bei Radsätzen mit V-Brake und Scheibenbremse werden die Stabilität und die Hitzebeständigkeit während des Bremsens geprüft, um eine sichere und zuverlässige Leistung zu gewährleisten.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montieren Sie den kompletten Radsatz auf einen Prüfstand für die Bremsleistung.",
+        "Bei Laufradsätzen mit V-Brake: Üben Sie die Bremskraft auf die Felgenoberfläche aus, in der Regel 300-500 N, und halten Sie sie für eine festgelegte Dauer aufrecht.",
+        "Bei Radsätzen mit Scheibenbremsen: Drehmomentbelastung am Rotor anlegen, in der Regel 40-60 Nm, und anhaltende Bremszyklen durchführen.",
+        "Erhöhen Sie die Drehzahl schrittweise auf einen Wert, der 30-60 km/h entspricht, und führen Sie dabei mehrere Bremszyklen durch.",
+        "Verwenden Sie Thermoelemente oder Infrarotsensoren, um den Temperaturanstieg an der Bremsfläche oder am Rotor zu überwachen."
+      ],
+      "criteria": [
+        "Es dürfen keine Risse, übermäßiger Verschleiß oder strukturelle Schäden auftreten.",
+        "Der Radsatz muss während des Bremsens stabil bleiben, ohne nennenswertes Wackeln oder Vibrieren.",
+        "Der Temperaturanstieg muss innerhalb der festgelegten Grenzwerte bleiben (z. B. Felge ≤ 200°C, Rotor ≤ 250°C).",
+        "Nach der Prüfung muss der Radsatz seine volle Funktionsfähigkeit behalten, um eine sichere Bremsleistung über einen langen Zeitraum zu gewährleisten."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Testvideo zu unseren Radsätzen abspielen",
+    "label": "Video zum Radsatztest ansehen"
+  },
+  "disclaimer": {
+    "title": "Haftungsausschluss",
+    "body": {
+      "0": "Wir wählen für jeden Prüfbericht nur ein Muster aus, und die Ergebnisse werden wahrscheinlich variieren, wenn sich die Felgendurchmesser ändern. Bitte beachten Sie, dass die Unterschiede zwischen den Modellen in den Testergebnissen von unseren Ingenieuren speziell für die vorgesehenen Verwendungszwecke konzipiert wurden.",
+      "1": "Alle Testergebnisse in diesem Abschnitt basieren auf unseren Laborkriterien und werden in unseren etablierten Prüfeinrichtungen durchgeführt. Unser Team ist nur für die Testergebnisse selbst verantwortlich, die nicht für einen Vergleich mit anderen Marken oder dergleichen bestimmt sind."
+    }
+  }
+}

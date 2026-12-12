@@ -1,0 +1,185 @@
+{
+  "title": "Hjulsæt monteringsvejledning",
+  "homePreview": {
+    "viewGuide": "Se hele hjulbygningsvejledningen",
+    "opensInNewTab": "(åbner i en ny fane)",
+    "preparationAndLacing": {
+      "step": "01 / Snøring",
+      "title": "Tjek dele og snør hjulet",
+      "description": "Kontroller fælgen, navet, egerne og niplerne, og snør derefter det angivne mønster.",
+      "visualLabel": "Komponenter",
+      "visualValue": "OPSNØRING"
+    },
+    "spokeTension": {
+      "step": "02 / Spænding",
+      "title": "Balancer spænding på hver side",
+      "description": "Hæv spændingen i etaper og sammenlign eger på samme side med en meter.",
+      "visualLabel": "Egerspænding",
+      "visualValue": "SAMME SIDE"
+    },
+    "truingAndDish": {
+      "step": "03 / Truing",
+      "title": "Kontrollér fælgens kast og centrering",
+      "description": "Mål lateral og radial udløb, og kontroller derefter fælgens centrering ved navet.",
+      "visualLabel": "Justering",
+      "visualValue": "SLAG OG CENTRERING"
+    },
+    "stressRelief": {
+      "step": "04 / Afspænding",
+      "title": "Kontrollér igen efter spændingsaflastning",
+      "description": "Gentag spændingsaflastningen og målingerne, indtil egerspænding og hjulrethed er stabile.",
+      "visualLabel": "Spændingsaflastning",
+      "visualValue": "KONTROLLERET IGEN"
+    },
+    "finalInspection": {
+      "step": "05 / Eftersyn",
+      "title": "Efterse det færdige hjul",
+      "description": "Bekræft den endelige spænding og skål, og drej derefter hjulet for at kontrollere jævn rotation.",
+      "visualLabel": "Kvalitetskontrol",
+      "visualValue": "SLUTKONTROL"
+    },
+    "packing": {
+      "step": "06 / Pakning",
+      "title": "Match ordren og pakningen",
+      "description": "Monter fælgtape og dæk som specificeret, og kontroller derefter bygningen i forhold til ordren før pakning.",
+      "visualLabel": "Ordrekonfiguration",
+      "visualValue": "EFTER SPECIFIKATION"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Forberedelse",
+      "items": [
+        "Efterse alle komponenter for at sikre, at de er intakte (fælg, nav, eger, nipler).",
+        "Vi bruger vores egenudviklede semi-automatiske hjulstativ, som tillader centreringsjusteringer uden behov for et opvaskeværktøj, sammen med Xieda egerspændingsmåleren og flere andre værktøjer, vi selv har designet."
+      ],
+      "images": [
+        {
+          "alt": "Selvudviklet hjulstativ",
+          "caption": "Truing Stand"
+        },
+        {
+          "alt": "Hjulbygningsværktøj",
+          "caption": "byggeværktøjer"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Snøring af hjulet",
+      "items": [
+        "Indsæt egerne i navflangen i overensstemmelse med det valgte snøremønster (f.eks. 3-cross). For at undgå ridser, brug en dedikeret snørejig.",
+        "Før egerne gennem fælghullerne i rækkefølge, skiftevis indvendige og udvendige egerne for at opretholde balancen."
+      ],
+      "images": [
+        {
+          "alt": "eger-snøringsproces"
+        },
+        {
+          "alt": "eger-snøringsdetalje"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Installation af nipler",
+      "items": [
+        "Skru niplerne på enderne af egerne, og spænd dem let i starten.",
+        "Sørg for, at alle eger sidder korrekt i både navet og fælgen, med snøremønsteret korrekt justeret."
+      ],
+      "note": {
+        "jBendLabel": "J-bend eger:",
+        "jBendBody": "følg SHIMANOs standardorientering for indvendig/udvendig placering.",
+        "straightPullLabel": "Straight-pull eger:",
+        "straightPullBody": "er snøringsmønstret fastlagt af navets design."
+      },
+      "images": [
+        {
+          "alt": "Montering af nipler"
+        },
+        {
+          "alt": "Færdig montering af nippel"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Spænding af egerne",
+      "items": [
+        "Stram gradvist og jævnt niplerne, og arbejd rundt om fælgen i flere omgange.",
+        "Brug en spændingsmåler til at kontrollere egerspændingen, idet du langsomt mindsker spændingsforskellene på samme side."
+      ],
+      "images": [
+        {
+          "alt": "Stramnipler"
+        },
+        {
+          "alt": "Måler egerspænding"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Ret hjulet op",
+      "items": [
+        "Placer hjulsættet i stativet (vores proprietære truing-station sikrer præcis centrering).",
+        "Juster egerspændingen for at korrigere laterale afvigelser (side-til-side) og radiale afvigelser (op-og-ned).",
+        "Kontrollér fælgens centrering i forhold til navet for at sikre korrekt justering."
+      ],
+      "images": [
+        {
+          "alt": "Selvudviklet hjulbyggeudstyr"
+        },
+        {
+          "alt": "True og kontrollere spænding"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Spændingsaflastning",
+      "items": [
+        "Udfør spændingsaflastning med egnet udstyr, typisk 3-5 gange, indtil egerspænding og hjulrethed er stabile uden mærkbare ændringer.",
+        "Hvis egerspændingen eller hjulrethed ændrer sig efter spændingsaflastning, skal du justere igen og gentage processen, indtil begge dele er stabile."
+      ]
+    },
+    "finalInspection": {
+      "title": "afsluttende inspektion",
+      "items": [
+        "Bekræft ensartet egerspænding og anvend gevindlås med lav styrke for at sikre langtidsstabilitet af hjulsættet.",
+        "Drej hjulet for at kontrollere jævn rotation og korrekt centrering.",
+        "Monter fælgtape og monter dækket om nødvendigt."
+      ],
+      "complete": "Process Complete",
+      "images": [
+        {
+          "alt": "Tubeless fælgtape installation"
+        },
+        {
+          "alt": "Endelig emballage"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Klik for at spille"
+  },
+  "notes": {
+    "title": "Vigtige tekniske bemærkninger",
+    "spokeTension": {
+      "title": "egerspænding",
+      "bodyBefore": "Spændingsværdier varierer afhængigt af specifikke konfigurationer. Typiske intervaller er",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Spændingsforskelle på samme side bør generelt være inden for",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Kontroller spændingsområdet for forskellige hjulsæt",
+    "tolerances": {
+      "title": "Tolerancer",
+      "lateralRadial": "Lateral/Radial runout:",
+      "dishOffset": "skål offset:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "målestandarder",
+      "body": "Alle mål skal kvantificeres ved hjælp af standardværktøjer. Subjektiv feedback såsom \"visuelt indtryk\" vil blive betragtet som teknisk upålidelig, og virksomheden forbeholder sig retten til at nægte eftersalgsservice i sådanne tilfælde."
+    }
+  }
+}

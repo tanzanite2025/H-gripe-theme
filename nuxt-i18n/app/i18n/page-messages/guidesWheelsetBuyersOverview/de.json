@@ -1,0 +1,78 @@
+{
+  "title": "Kaufübersicht für Laufräder",
+  "readyTitle": "Bereit zum Kauf nach den Schecks?",
+  "readyBody": "Mit QUICKBUY können Sie in diesem Leitfaden mit der Auswahl laufradsatzbezogener Produkte beginnen und die ausgewählten Artikel dann überprüfen, bevor Sie sie in den Warenkorb legen oder mit der Zahlung fortfahren. Sie können vor der Bestellung auch die Komponentenkategorien, die Passform des Freilaufs, die Tubeless-Installation, die Auswahl an Aussehen und Logo, den Laufradbauservice und die Sicherheitshinweise überprüfen.",
+  "startQuickBuy": "Starten Sie QUICKBUY",
+  "step1": {
+    "title": "Beginnen Sie mit dem Reiteinsatz",
+    "body": "Die Wahl eines sinnvollen Laufradsatzes beginnt mit dem Fahrrad und dem Fahrstil, nicht mit einer einzelnen Spezifikation. Entscheiden Sie, ob der Aufbau hauptsächlich auf Straßengeschwindigkeit, Steigung, Schotterkomfort, Trail-Kontrolle, e-bike Belastung oder ein Ersatzrad ausgerichtet ist, das zu einem vorhandenen Setup passen muss.",
+    "road": {
+      "title": "Straße / Klettern",
+      "body": "Legen Sie Wert auf geringeres Gewicht, berechenbares Handling und eine Felgentiefe, die zum örtlichen Wind und Gelände passt."
+    },
+    "gravel": {
+      "title": "Schotter / Allroad",
+      "body": "Priorisieren Sie das Reifenvolumen, die Haltbarkeit der Felge und ein Setup, das auf gemischten Oberflächen komfortabel bleibt."
+    },
+    "mtb": {
+      "title": "MTB / Spur",
+      "body": "Priorisieren Sie Schlagfestigkeit, Speichenanzahl, Nabenstandard und wartungsfähige Ersatzteile."
+    },
+    "replacement": {
+      "title": "Ersatzrad",
+      "body": "Passen Sie zuerst die vorhandene Achse, Bremshalterung, Freilaufnabe, Felgentiefe, Speichenanzahl und Reifenfreiheit an."
+    }
+  },
+  "step2": {
+    "title": "Überprüfen Sie die Spezifikationen, die die Kompatibilität blockieren können",
+    "body": "Nutzen Sie diese schnellen Tools, um vor der Bestellung die wichtigsten Kompatibilitätsoptionen abzuschätzen. Die Detailseiten werden in einem neuen Tab geöffnet, sodass Sie diesen Kaufpfad geöffnet lassen können, während Sie die vollständige Erklärung lesen.",
+    "tireWidth": {
+      "title": "Reifenbreite und Felgenpassform",
+      "body": "Bestätigen Sie, dass die gewünschte Reifengröße mit der Felgeninnenbreite und Ihrem Rahmenabstand kompatibel ist. Verwenden Sie den Randsystem-Schalter, um die Innenbreitenempfehlung TSS oder TC des Back-End-Engineering-Modells anzuzeigen.",
+      "helperTitle": "Schnellcheck der Reifen- und Felgenbreite",
+      "helperDescription": "Geben Sie die Reifenbreite ein, die Sie verwenden möchten, und wählen Sie das Felgensystem. Hierbei handelt es sich um eine Schnellprüfung der Breite, nicht um einen separaten Schlauch- vs. Schlauchlos-Rechner.",
+      "button": "Reifenbreitentabelle"
+    },
+    "tireSystem": {
+      "title": "Tube-, Tubeless- und Tubular-Check",
+      "body": "Bestätigen Sie nach der Überprüfung der Breitenreihe das tatsächliche Reifen-/Felgensystem. Für Felgenbremsen-Drahtreifen, Tubeless-Ready-Felgen TC, Hookless-Felgen TSS und Schlauchreifen können unterschiedliche Felgenbettdesigns verwendet werden; Tubeless und Hookless erfordern eine Reifenzulassung und Druckgrenzen, während Tubular ein separates geklebtes Reifensystem ist.",
+      "button": "Reifensysteme"
+    },
+    "freehub": {
+      "title": "Freilaufkörper",
+      "body": "Passen Sie den Freilaufkörper an den Kassettenstandard an, bevor Sie sich für Naben oder einen kompletten Laufradsatz entscheiden.",
+      "helperTitle": "Freilauf-Schnellfinder",
+      "helperDescription": "Wählen Sie die Marke Ihres Antriebsstrangs und Ihrer Gruppe aus, um abzuschätzen, welchen Freilaufkörper Sie möglicherweise benötigen, bevor Sie den Abschnitt zur vollständigen Kompatibilität öffnen.",
+      "button": "Freilauf-Anleitung"
+    }
+  },
+  "step3": {
+    "title": "Wählen Sie dann die Konfiguration und den Kauf aus",
+    "body": "Sobald die Kernkompatibilitätsprüfungen abgeschlossen sind, wechseln Sie zum eigentlichen Bestellpfad. Verwenden Sie QUICKBUY für eine schnelle Produktauswahl oder öffnen Sie die Radsatzabschnitte unten, wenn Sie Teile, Reifensysteme, Aussehen, Radbau und kundenspezifische Dienstleistungen oder Sicherheitsprüfungen vor dem Einbau bestätigen müssen.",
+    "quickBuy": {
+      "title": "Konfigurieren und kaufen Sie mit QUICKBUY",
+      "body": "Öffnen Sie den QUICKBUY Builder, um verfügbare Radsatzprodukte auszuwählen, die ausgewählten Artikel zu überprüfen und sie dann in den Warenkorb zu legen oder direkt zur Zahlung zu gehen.",
+      "button": "Starten Sie QUICKBUY"
+    },
+    "custom": {
+      "title": "Benötigen Sie maßgeschneiderte Arbeit",
+      "body": "Für Mullet-Setups, den Austausch einzelner Vorder- oder Hinterräder oder gemischter Felgenprofile, die vor dem Kauf bestätigt werden müssen, bieten wir Ihnen den Laufradbau und die kundenspezifischen Dienstleistungen an.",
+      "button": "Bau- und kundenspezifische Dienstleistungen"
+    },
+    "safety": {
+      "title": "Sicherheit vor dem Fahren",
+      "body": "Überprüfen Sie vor dem Einbau oder der ersten Fahrt die radsatzspezifischen Sicherheitsprüfungen: Kunststoff-Reifenheber, Drehmoment- und Bremsbelagprüfungen, Schlagprüfung, Speichenspannung und Warnschilder beim Anhalten.",
+      "button": "Sicherheitskontrollen"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Öffnet das untere QUICKBUY-Menü; Die Direktauswahl-Option öffnet den vorhandenen Radsatz-Produktauswahl-Builder.",
+    "tireWidthGuideNewTab": "Öffnet die Reifenbreitentabelle in einer neuen Registerkarte für Details zu hakenförmigen TC- und hakenlosen TSS-Felgen.",
+    "tireSystemGuideNewTab": "Öffnet die Reifensystem-Anleitung in einer neuen Registerkarte für Schlauch-, Tubeless-, Hookless- und Schlauchführung.",
+    "freehubGuideNewTab": "Öffnet die Registerkarte „Freilaufnabe auswählen“ in einem neuen Tab mit Anleitungen zur Freilaufkompatibilität.",
+    "safetyInstructionsTab": "Wechselt zur Registerkarte „Sicherheitshinweise“ für den Radsatzeinbau und Sicherheitsüberprüfungen vor der Fahrt.",
+    "mulletQuickBuyEntry": "Öffnet das QUICKBUY-Eingabe-Popover aus dem Abschnitt „Mulet-Radsätze“ für einen Bestellpfad für Radsätze mit gemischten Größen.",
+    "singleWheelChat": "Öffnet das Chat-Widget für eine einzelne Anfrage zum Austausch oder zur Anpassung eines Vorder- oder Hinterrads.",
+    "sampleAssemblyTab": "Wechselt zur Registerkarte „Radbau & Sonderanfertigungen“ für Mullet-Radsätze, Einzelrad-Anpassungen und gemischte Felgenprofile."
+  }
+}

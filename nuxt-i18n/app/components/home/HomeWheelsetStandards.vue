@@ -381,8 +381,8 @@ const updateActiveStep = () => {
   }
 
   .wheelset-standards__arrow {
-    width: 2.75rem;
-    height: 2.75rem;
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
     border-color: #748399;
     background: var(--tz-surface-muted);
     color: var(--tz-text-secondary);

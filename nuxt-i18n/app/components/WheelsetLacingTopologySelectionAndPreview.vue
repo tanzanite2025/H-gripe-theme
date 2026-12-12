@@ -40,7 +40,7 @@
       </div>
 
       <!-- 1. 轮组总孔数选择 (Hole Count) -->
-      <div>
+      <div class="hole-count-control-group">
         <div class="selector-group-label">
           <span>{{ t('wheelsetLacingTopology.controls.holeLabel') }}</span>
           <span id="current-hole-label" style="font-family: var(--tz-font-ui); color: var(--accent-primary);">{{ selectedTopologySelectionLabel }}</span>
@@ -106,7 +106,6 @@
             @click="setCrossCount(topologySummary.cross)"
           >
             <span>{{ topologySummary.cross }}X</span>
-            <span class="sub-text">{{ t(`wheelsetLacingTopology.cross.${topologySummary.cross}`) }}</span>
           </button>
         </div>
       </div>
@@ -168,45 +167,6 @@
         <p class="flange-geometry-help">{{ t('wheelsetLacingTopology.controls.g3GroupSpacingHelp') }}</p>
         <p id="g3-derived-flange-size" class="flange-geometry-help" aria-live="polite"></p>
         <p id="g3-spacing-validation-message" class="flange-geometry-help g3-spacing-warning" role="status" aria-live="polite" hidden></p>
-      </div>
-
-      <!-- 4. 轮侧视图模式切换 (View Mode) -->
-      <div class="view-mode-control-group">
-        <div class="selector-group-label">
-          <span>{{ t('wheelsetLacingTopology.controls.viewLabel') }}</span>
-        </div>
-        <div class="view-mode-grid">
-          <button type="button" class="view-pill-btn" id="btn-view-drive" aria-pressed="false" @click="setViewMode('drive')">
-            {{ t('wheelsetLacingTopology.controls.driveView') }}
-          </button>
-          <button type="button" class="view-pill-btn active" id="btn-view-both" aria-pressed="true" @click="setViewMode('both')">
-            {{ t('wheelsetLacingTopology.controls.bothView') }}
-          </button>
-          <button type="button" class="view-pill-btn" id="btn-view-nondrive" aria-pressed="false" @click="setViewMode('nondrive')">
-            {{ t('wheelsetLacingTopology.controls.nonDriveView') }}
-          </button>
-        </div>
-      </div>
-
-      <!-- 5. 图层显示开关 -->
-      <div class="layer-toggle-group">
-        <span class="selector-group-label" style="margin-bottom: 4px;">{{ t('wheelsetLacingTopology.controls.layersLabel') }}</span>
-
-        <label class="layer-item">
-          <span><span class="layer-indicator" style="background: var(--accent-primary);"></span>{{ t('wheelsetLacingTopology.controls.leading') }}</span>
-          <input type="checkbox" id="toggle-leading" checked @change="updateCanvasLayers">
-        </label>
-
-        <label class="layer-item">
-          <span><span class="layer-indicator" style="background: var(--accent-amber);"></span>{{ t('wheelsetLacingTopology.controls.trailing') }}</span>
-          <input type="checkbox" id="toggle-trailing" checked @change="updateCanvasLayers">
-        </label>
-
-        <label class="layer-item">
-          <span><span class="layer-indicator" style="background: var(--accent-sky);"></span>{{ t('wheelsetLacingTopology.controls.nonDrive') }}</span>
-          <input type="checkbox" id="toggle-nondrive" checked @change="updateCanvasLayers">
-        </label>
-
       </div>
 
     </section>
@@ -287,6 +247,44 @@
 
     </section>
 
+  </div>
+
+  <div class="uds-card display-controls-bottom">
+    <div class="view-mode-control-group">
+      <div class="selector-group-label">
+        <span>{{ t('wheelsetLacingTopology.controls.viewLabel') }}</span>
+      </div>
+      <div class="view-mode-grid">
+        <button type="button" class="view-pill-btn" id="btn-view-drive" aria-pressed="false" @click="setViewMode('drive')">
+          {{ t('wheelsetLacingTopology.controls.driveView') }}
+        </button>
+        <button type="button" class="view-pill-btn active" id="btn-view-both" aria-pressed="true" @click="setViewMode('both')">
+          {{ t('wheelsetLacingTopology.controls.bothView') }}
+        </button>
+        <button type="button" class="view-pill-btn" id="btn-view-nondrive" aria-pressed="false" @click="setViewMode('nondrive')">
+          {{ t('wheelsetLacingTopology.controls.nonDriveView') }}
+        </button>
+      </div>
+    </div>
+
+    <div class="layer-toggle-group">
+      <span class="selector-group-label" style="margin-bottom: 4px;">{{ t('wheelsetLacingTopology.controls.layersLabel') }}</span>
+
+      <label class="layer-item">
+        <span><span class="layer-indicator" style="background: var(--accent-primary);"></span>{{ t('wheelsetLacingTopology.controls.leading') }}</span>
+        <input type="checkbox" id="toggle-leading" checked @change="updateCanvasLayers">
+      </label>
+
+      <label class="layer-item">
+        <span><span class="layer-indicator" style="background: var(--accent-amber);"></span>{{ t('wheelsetLacingTopology.controls.trailing') }}</span>
+        <input type="checkbox" id="toggle-trailing" checked @change="updateCanvasLayers">
+      </label>
+
+      <label class="layer-item">
+        <span><span class="layer-indicator" style="background: var(--accent-sky);"></span>{{ t('wheelsetLacingTopology.controls.nonDrive') }}</span>
+        <input type="checkbox" id="toggle-nondrive" checked @change="updateCanvasLayers">
+      </label>
+    </div>
   </div>
 
   <!-- ================= 核心计算与完整拓扑动态 SVG 渲染引擎 ================= -->
@@ -1398,6 +1396,12 @@ onBeforeUnmount(() => {
       grid-area: status;
     }
 
+    .uds-card.display-controls-bottom {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
     @media (max-width: 960px) {
       .blueprint-grid {
         grid-template-columns: 1fr;
@@ -1405,6 +1409,44 @@ onBeforeUnmount(() => {
           "controls"
           "canvas"
           "status";
+      }
+    }
+
+    @media (max-width: 760px) {
+      .uds-card.display-controls-bottom {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .display-controls-bottom > * {
+        min-width: 0;
+      }
+
+      .view-mode-grid {
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .view-mode-grid > .view-pill-btn {
+        min-width: 0;
+        height: auto;
+        min-height: 40px;
+        padding: 6px 4px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .layer-item {
+        gap: 8px;
+      }
+
+      .layer-item > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .layer-item input[type="checkbox"] {
+        flex: 0 0 auto;
       }
     }
 
@@ -1462,6 +1504,24 @@ onBeforeUnmount(() => {
       justify-content: space-between;
     }
 
+    .hole-count-control-group > .selector-group-label {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 4px 12px;
+    }
+
+    .hole-count-control-group > .selector-group-label > span,
+    .hole-count-control-group #current-hole-label {
+      min-width: 0;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .hole-count-control-group #current-hole-label {
+      text-align: right;
+    }
+
     .hole-pill-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1489,7 +1549,7 @@ onBeforeUnmount(() => {
 
     .view-mode-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       background: var(--bg-inset);
       padding: 4px;
@@ -1498,11 +1558,29 @@ onBeforeUnmount(() => {
 
     @media (max-width: 640px) {
       .hole-pill-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .cross-pill-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cross-pill-grid > .uds-pill-btn {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 58px;
+        padding: 8px 6px;
+        line-height: 1.35;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .cross-pill-grid > .uds-pill-btn > span {
+        min-width: 0;
+        max-width: 100%;
+        text-align: center;
+        overflow-wrap: anywhere;
       }
     }
 
@@ -1522,6 +1600,24 @@ onBeforeUnmount(() => {
       justify-content: center;
       gap: 2px;
       transition: all 0.18s ease;
+    }
+
+    .hole-pill-grid > .uds-pill-btn {
+      width: 100%;
+      min-width: 0;
+      height: auto;
+      min-height: 58px;
+      padding: 8px 6px;
+      line-height: 1.35;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .hole-pill-grid > .uds-pill-btn > span {
+      min-width: 0;
+      max-width: 100%;
+      text-align: center;
+      overflow-wrap: anywhere;
     }
 
     .uds-pill-btn:hover:not(:disabled) {
@@ -1724,6 +1820,49 @@ onBeforeUnmount(() => {
       flex-wrap: wrap;
     }
 
+    @media (max-width: 640px) {
+      .canvas-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px 16px;
+      }
+
+      .canvas-toolbar > .card-title {
+        width: 100%;
+        min-width: 0;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        line-height: 1.35;
+      }
+
+      .canvas-toolbar > .card-title > span:first-child {
+        min-width: 0;
+        flex: 1 1 100%;
+        overflow-wrap: anywhere;
+      }
+
+      .canvas-toolbar > .card-title > .card-tag {
+        max-width: 100%;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+
+      .canvas-legend-inline {
+        display: grid;
+        width: 100%;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: start;
+        gap: 8px;
+        font-size: 12px;
+      }
+
+      .canvas-legend-inline > span {
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+    }
+
     .svg-viewport {
       width: 100%;
       height: 620px;
@@ -1852,6 +1991,7 @@ onBeforeUnmount(() => {
 .spoke-lacing-page--preview .controls-column .card-header,
 .spoke-lacing-page--preview .flange-geometry-control-group,
 .spoke-lacing-page--preview .g3-geometry-control-group,
+.spoke-lacing-page--preview .display-controls-bottom,
 .spoke-lacing-page--preview .view-mode-control-group,
 .spoke-lacing-page--preview .layer-toggle-group,
 .spoke-lacing-page--preview .flange-profile-viewport,
@@ -1897,6 +2037,7 @@ onBeforeUnmount(() => {
 }
 
 .spoke-lacing-page--diagram .controls-column,
+.spoke-lacing-page--diagram .display-controls-bottom,
 .spoke-lacing-page--diagram .topology-preview-column,
 .spoke-lacing-page--diagram .canvas-toolbar,
 .spoke-lacing-page--diagram .flange-profile-viewport {

@@ -1,0 +1,26 @@
+{
+  "title": "Maklumat Keahlian Saya",
+  "intro": "Lihat profil anda, tahap keahlian, baki mata, kupon dan alatan jaminan.",
+  "seoTitle": "Maklumat Keahlian Saya - Mata dan Faedah",
+  "seoDescription": "Lihat profil ahli anda, tahap kesetiaan, baki mata, kupon dan alatan jaminan.",
+  "feedbackTitle": "Kongsi maklum balas anda tentang maklumat keahlian anda",
+  "feedbackSubtitle": "Beritahu kami sama ada butiran akaun, faedah, kupon atau alatan jaminan adalah jelas.",
+  "benefits": {
+    "title": "Faedah Saya",
+    "level": "Tingkat",
+    "levelDesc": "Tingkat keahlian anda menggambarkan aktiviti terkumpul dan membuka kunci peraturan faedah yang disambungkan ke peringkat itu.",
+    "discountRate": "Kadar Diskaun",
+    "discountRateDesc": "Diskaun harga peringkat ahli dikonfigurasikan di bahagian belakang.",
+    "coupons": "Kupon"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Biasa",
+      "bronze": "Gangsa",
+      "silver": "Perak",
+      "gold": "Emas",
+      "platinum": "Platinum",
+      "diamond": "Berlian"
+    }
+  }
+}

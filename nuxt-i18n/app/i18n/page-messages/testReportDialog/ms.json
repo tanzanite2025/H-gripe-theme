@@ -1,0 +1,8 @@
+{
+  "title": "Butiran ujian",
+  "open": "Lihat secara berasingan",
+  "openTest": "Lihat secara berasingan: {test} butiran",
+  "loading": "Memuatkan butiran ujian…",
+  "loadError": "Tidak dapat memuatkan butiran ujian. Sila cuba lagi.",
+  "retry": "Cuba lagi"
+}

@@ -71,8 +71,8 @@ function collectInnerTubeGuideFitmentJsonLdGraph(elements: InnerTubeIndexingHtml
 
 for (const locale of storefrontLocales) {
   const localizedPath = `${locale.code === 'en' ? '' : `/${locale.code}`}${guidePath}`
-  const hasPublishedTranslation = locale.code === 'en' || locale.code === 'zh_cn'
-  const actualContentLanguage = locale.code === 'zh_cn' ? 'zh-CN' : 'en-US'
+  const isIndexableLocale = locale.code === 'en' || locale.code === 'zh_cn'
+  const actualContentLanguage = locale.iso
   for (const suffix of ['', '?rim_depth=80&fitment_mode=manual&valve_length=80&extender_length=30&pump_head_grip_depth=22&rim_depth_uncertainty=4&utm_source=forum']) {
     const response = await fetchInnerTubeIndexingVerificationResponse(localizedPath + suffix)
     const elements = collectInnerTubeIndexingHtmlElements(parse(await response.text()))
@@ -89,7 +89,7 @@ for (const locale of storefrontLocales) {
     assert.ok(robots.length <= 1, 'No duplicate robots tags')
     const robotsContent = robots.map(element => readInnerTubeIndexingHtmlAttribute(element, 'content')).join(',').toLowerCase()
     const headerRobots = (response.headers.get('x-robots-tag') || '').toLowerCase()
-    if (hasPublishedTranslation) {
+    if (isIndexableLocale) {
       assert.doesNotMatch(robotsContent + headerRobots, /noindex|none/)
     } else {
       assert.equal(robotsContent, 'noindex,follow')
@@ -103,13 +103,13 @@ for (const locale of storefrontLocales) {
     assert.equal(fitmentGraph.length, 4, 'The whole-guide Article and three fitment entities must use the actual content language')
     for (const entity of fitmentGraph) assert.equal(entity.inLanguage, actualContentLanguage)
   }
-  console.log(`Inner-tube guide indexing passed: ${locale.code}, ${hasPublishedTranslation ? 'indexable' : 'noindex,follow'}, plain and shared URLs`)
+  console.log(`Inner-tube guide indexing passed: ${locale.code}, ${isIndexableLocale ? 'indexable' : 'noindex,follow'}, plain and shared URLs`)
 }
 
 const dynamicEntries: { loc: string }[] = await (await fetchInnerTubeIndexingVerificationResponse('/__sitemap__/dynamic-urls.json')).json()
 const dynamicGuidePaths = dynamicEntries.filter(entry => new URL(entry.loc, storefrontBaseUrl).pathname.endsWith(guidePath))
   .map(entry => new URL(entry.loc, storefrontBaseUrl).pathname)
-assert.deepEqual(dynamicGuidePaths.sort(), [guidePath, `/zh_cn${guidePath}`].sort(), 'Old catalog or FAQ records must not reintroduce fallback locales')
+assert.deepEqual(dynamicGuidePaths.sort(), [guidePath, `/zh_cn${guidePath}`].sort(), 'Old catalog or FAQ records must not reintroduce noindex locale paths')
 
 const sitemapIndexElements = collectInnerTubeIndexingHtmlElements(parse(await (await fetchInnerTubeIndexingVerificationResponse('/sitemap.xml')).text()))
 const shardUrls = sitemapIndexElements.filter(element => element.tagName === 'loc').map(readInnerTubeIndexingHtmlText)
@@ -127,7 +127,7 @@ for (const shardUrl of shardUrls) {
     const loc = readInnerTubeIndexingHtmlText(locElements[0]!).trim()
     if (!new URL(loc).pathname.endsWith(guidePath)) continue
     const path = new URL(loc).pathname
-    assert.ok(path === guidePath || path === `/zh_cn${guidePath}`, `Fallback locale must not enter the sitemap: ${loc}`)
+    assert.ok(path === guidePath || path === `/zh_cn${guidePath}`, `A noindex locale must not enter the sitemap: ${loc}`)
     const expectedShardLanguage = path === guidePath ? 'en-US' : 'zh-CN'
     assert.equal(new URL(shardUrl).pathname, `/__sitemap__/${expectedShardLanguage}.xml`, 'Published URLs must belong to their own locale shard')
     assertInnerTubeIndexingUrlMatchesPublishedPath(loc, path)

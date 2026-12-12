@@ -1,0 +1,99 @@
+{
+  "title": "Vapaarattaan rungon pikahaku",
+  "description": "Valitse voimansiirron merkki ja ryhmäsarja nähdäksesi, mitä freehub-korityyppiä yleensä tarvitaan. Tarkista aina voimansiirron ja napojen valmistajien viralliset yhteensopivuustaulukot.",
+  "drivetrainBrand": "Voimansiirron merkki",
+  "selectBrand": "Valitse merkki",
+  "groupset": "Ryhmäjoukko",
+  "selectGroupset": "Valitse ryhmät",
+  "chooseBrandFirst": "Valitse ensin merkki",
+  "loading": "Ladataan yhteensopivuussääntöjä...",
+  "loadError": "Yhteensopivuussäännöt ovat väliaikaisesti poissa käytöstä. Yritä myöhemmin uudelleen.",
+  "empty": "Valitse tuotemerkki ja ryhmät nähdäksesi ehdotetun freehub-runkotyypin.",
+  "recommended": "Suositeltu freehub-runko:",
+  "recommendedShort": "suositellaan",
+  "resultHeading": "Freehub-asennustulos",
+  "directInstall": "Asenna suoraan; välikappaletta tai sovitinta ei tarvita.",
+  "spacerRequired": "Asenna {thickness} mm välilevy ohjeiden mukaan.",
+  "facts": {
+    "heading": "Yhteensopivuus tosiasiat",
+    "pagination": "Yhteensopivuustietonavigointi",
+    "showFact": "Näytä yhteensopivuustieto {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD ja XDR ovat eri freehub-pituuksia",
+      "callout": "Käytä 1.85 mm:n välikappaletta, kun XD-kasetti on asennettu XDR-runkoon.",
+      "body": "XD-kasetti asennetaan suoraan XD-runkoon. XDR on 1.85 mm pidempi, joten välikappale kuuluu sisäpohjaan kasetin taakse."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12-nopeuksiset tiekasetit sopivat HG-11",
+      "callout": "11T-start Shimanon tiekasetit eivät vaadi välikappaletta yhteensopivaan HG-11-runkoon.",
+      "body": "Shimanon 12-nopeuksiset tiekasetit käyttävät 11 T:n pienintä hammasratasta, ja ne on suunniteltu sopimaan tavalliseen 11-nopeuksiseen maantie HG-liitäntään."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12-vaihteinen MTB)",
+      "freehub": "MS (Micro Spline 12-nopeuksinen)",
+      "notes": "Tyypillinen Shimanon 12-nopeuksisille MTB-ryhmille, kuten Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (M12TB-spe)",
+      "freehub": "MS (Micro Spline 12-nopeuksinen)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (M12TB-spe)",
+      "freehub": "MS (Micro Spline 12-nopeuksinen)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (M12TB-spe)",
+      "freehub": "MS (Micro Spline 12-nopeuksinen)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11-nopeuksinen tie)",
+      "freehub": "HG 9-11 nopeus maantie"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11-nopeuksinen tie)",
+      "freehub": "HG 9-11 nopeus maantie"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11-nopeuksinen tie)",
+      "freehub": "HG 9-11 nopeus maantie"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12-nopeuksinen maantie)",
+      "freehub": "HG L2 12-nopeuksinen maantie vain",
+      "notes": "Shimano 12-nopeuksinen tiekohtainen kori; ei ole yhteensopiva vanhempien 11-nopeuksisten freehubien kanssa."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (M12TB-spe)",
+      "freehub": "XD",
+      "notes": "Käytä XD:tä Eagle 12-nopeuksille; NX Eagle -kasetti käyttää HG MTB freehubia."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (M12TB-spe)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (M12TB-spe)",
+      "freehub": "HG 8-11 nopeus MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12-nopeuksinen maantie)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12-nopeuksinen maantie)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13-nopeuksinen",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11-nopeuksinen tie",
+      "freehub": "CP (Campagnolo classic)"
+    }
+  }
+}

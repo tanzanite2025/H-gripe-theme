@@ -1,0 +1,79 @@
+{
+  "title": "Reifen-Größenangaben richtig lesen",
+  "actions": {
+    "title": "Weiter zu einem Reifenratgeber",
+    "schwalbeSelector": "Schwalbe-Reifenfinder",
+    "chooseTire": "So wählen Sie einen Reifen aus",
+    "chooseInnerTube": "So wählen Sie einen Schlauch aus"
+  },
+  "calculator": {
+    "title": "Umrechner für Reifengrößen",
+    "description": "Wählen Sie eine beliebige Größenangabe aus. Die beiden anderen werden automatisch aktualisiert. Bei doppelt vorkommenden Namen wird der ETRTO-Wert ergänzt.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Zoll / englisches Maß",
+      "french": "Französisch"
+    },
+    "resultLabel": "Aktuelle Zuordnung",
+    "note": "Angezeigt werden nur gängige Kombinationen, für die alle drei Angaben vorliegen. Nutzen Sie die Tabelle zur Größenbestimmung und prüfen Sie vor der Montage Felge, Rahmenfreiheit und die Montagehinweise des Herstellers."
+  },
+  "images": {
+    "overviewAlt": "Übersicht der ETRTO-, Zoll- und französischen Größenangaben für Fahrradreifen"
+  },
+  "standards": {
+    "title": "Mit den drei gängigen Größenangaben beginnen",
+    "description": "Ein Reifen kann alle drei Angaben tragen. Sie bezeichnen dieselbe Größe, unterscheiden sich jedoch in Genauigkeit und Verwendung: Prüfen Sie die Felge zuerst anhand der ETRTO-Angabe. Zoll- und französische Angaben helfen anschließend beim Lesen von Verpackungs- oder Seitenwandangaben.",
+    "etrto": {
+      "name": "ETRTO- / ISO-Angabe",
+      "example": "z. B. 37-622",
+      "description": "Das Format lautet Breite–Durchmesser des Reifenwulstsitzes (BSD), beide Angaben in Millimetern. Bei 37-622 steht 37 für die Nennbreite und 622 für den BSD. Beim Abgleich mit einer Felge zuerst die zweite Zahl prüfen."
+    },
+    "inch": {
+      "name": "Zollangabe / englisches Maß",
+      "example": "z. B. 28 x 1.40",
+      "description": "Ein traditionelles Format für Außendurchmesser × Breite, dessen Werte meist Näherungswerte sind. Dieselbe Zollbezeichnung kann für unterschiedliche BSDs stehen. Prüfen Sie daher bei älteren Reifen oder Verpackungen zusätzlich die ETRTO-Angabe."
+    },
+    "french": {
+      "name": "Französische Größenangabe",
+      "example": "z. B. 700 x 35C",
+      "description": "Ein Format für Außendurchmesser × Breite mit anschließendem Buchstabencode, zum Beispiel 700 × 35C. C bezeichnet eine Kategorie des Felgendurchmessers. Die Angabe ist bei Rennrad- und Gravelreifen üblich, ersetzt ETRTO/BSD aber nicht."
+    }
+  },
+  "availability": {
+    "title": "Übersicht gängiger Größenangaben",
+    "description": "Die Einträge sind nach gängigen Felgengrößen gruppiert. Öffnen Sie eine Gruppe, um die verschiedenen Namen für dieselbe Größe zu finden.",
+    "sizeCount": "{count} Größenkombinationen",
+    "sizeCountSingular": "{count} Größenkombination",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Zollgröße",
+      "french": "Französisch / andere"
+    },
+    "groups": {
+      "12-inch": "12 Zoll",
+      "14-inch": "14 Zoll",
+      "16-inch": "16 Zoll",
+      "17-inch": "17 Zoll",
+      "18-inch": "18 Zoll",
+      "20-inch": "20 Zoll",
+      "22-inch": "22 Zoll",
+      "24-inch": "24 Zoll",
+      "25-inch": "25 Zoll",
+      "26-inch": "26 Zoll",
+      "27-inch": "27 Zoll",
+      "27-5-inch": "27.5 Zoll / 650B",
+      "28-inch": "28 Zoll / 700C",
+      "29-inch": "29 Zoll"
+    }
+  },
+  "mystery": {
+    "title": "Warum 28 Zoll und 29 Zoll beide 622 sein können",
+    "same": "Gleich",
+    "innerDiameter": "Durchmesser des Reifenwulstsitzes (BSD)",
+    "sameDescription": "Sowohl 28-Zoll-Touring- oder Rennradreifen als auch 29-Zoll-MTB-Reifen können einen BSD von 622 mm haben. Für die Passform sind weiterhin Reifenbreite, Rahmenfreiheit und die genaue Reifenkonstruktion entscheidend.",
+    "contextTitle": "Geschichte und Hintergrund",
+    "contextBody": "28 Zoll ist die traditionelle europäische Größenangabe für Tourenräder. 29 Zoll ist eine in den USA eingeführte Marketingbezeichnung für voluminöse MTB-Reifen, deren Außendurchmesser im montierten Zustand ungefähr 29 Zoll beträgt.",
+    "realityTitle": "Einordnung",
+    "realityBody": "Beide Bezeichnungen sind ungenau. Ein schmaler 28-Zoll-Rennradreifen kann außen etwa 26 Zoll messen, während ein breiter MTB-Reifen mit 60 mm oder mehr Außendurchmesser fast 30 Zoll erreichen kann."
+  }
+}

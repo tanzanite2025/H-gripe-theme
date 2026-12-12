@@ -1,0 +1,130 @@
+{
+  "title": "Prueba de juego de ruedas",
+  "intro": "Esta sección resume cómo se validan nuestros juegos de ruedas en nuestro laboratorio interno, cubriendo pruebas de carga lateral, rigidez torsional, durabilidad ambiental, equilibrio dinámico, fatiga y rendimiento de frenado.",
+  "assemblyNote": {
+    "prefix": "Para obtener más información sobre las pruebas de envío y ensamblaje de juegos de ruedas,",
+    "link": "consulte Conjunto de juego de ruedas."
+  },
+  "navigation": {
+    "previousTests": "Desplazarse a pruebas anteriores",
+    "nextTests": "Desplácese a pruebas posteriores"
+  },
+  "labels": {
+    "purpose": "Propósito:",
+    "testMethod": "Método de prueba:",
+    "evaluationCriteria": "Criterios de evaluación:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Prueba de carga lateral",
+      "purpose": "Prueba la estabilidad y rigidez del juego de ruedas bajo fuerzas laterales para garantizar la seguridad en las curvas y la resistencia a los impactos laterales.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asegure el juego de ruedas completo en el dispositivo de prueba.",
+        "Aplique una carga estática lateral en el punto de contacto de la llanta o del neumático, generalmente 600-800 N (aproximadamente 60-80 kgf), y manténgala durante un período específico (por ejemplo, 1 minute).",
+        "Realice cargas laterales cíclicas dinámicas, por ejemplo, aplicando fuerzas alternas de 300-500 N sobre 50,000-100,000 cycles para simular tensiones en las curvas, vientos cruzados o impactos laterales durante la conducción."
+      ],
+      "criteria": [
+        "El juego de ruedas no debe presentar grietas, fracturas ni fallas estructurales permanentes.",
+        "La deformación lateral debe permanecer dentro de los límites especificados (por ejemplo, desviación lateral ≤ 1.5 mm).",
+        "Después de la prueba, el juego de ruedas debe conservar su funcionalidad completa, garantizando estabilidad y seguridad en el uso en el mundo real."
+      ]
+    },
+    "torsional": {
+      "title": "Prueba de rigidez torsional",
+      "purpose": "Evalúa la rigidez y la respuesta del juego de ruedas al transmitir el par, lo que garantiza una transferencia de potencia eficiente y confiabilidad durante la aceleración, el frenado y el ascenso.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Asegure el juego de ruedas completo en el dispositivo de prueba, simulando las condiciones de transmisión del cubo.",
+        "Aplique una carga de torsión en el lado de transmisión del cubo, generalmente 40-80 Nm, y manténgala durante un período específico (por ejemplo, 1 minute).",
+        "Realice pruebas de par cíclico dinámico, por ejemplo, aplicando pares alternos de 20-40 Nm sobre 50,000-100,000 cycles para simular fuerzas repetidas de aceleración y frenado.",
+        "Mida la deformación angular de la llanta y los radios para evaluar la rigidez y la capacidad de respuesta."
+      ],
+      "criteria": [
+        "El juego de ruedas no debe presentar grietas, fracturas ni fallas estructurales permanentes.",
+        "La deformación de torsión angular debe permanecer dentro de los límites especificados (por ejemplo, ≤ 2,0°).",
+        "Después de la prueba, el juego de ruedas debe conservar su funcionalidad completa, garantizando una transferencia de potencia eficiente y un rendimiento de conducción seguro."
+      ]
+    },
+    "environmental": {
+      "title": "Prueba de durabilidad ambiental",
+      "purpose": "Simula la humedad, la temperatura, la niebla salina y otras condiciones ambientales para evaluar la durabilidad de las llantas y los juegos de ruedas, garantizando confiabilidad a largo plazo en ambientes hostiles.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Coloque la llanta o el juego de ruedas completo en una cámara ambiental.",
+        "Prueba de humedad: Mantenga la humedad relativa en 95% para 48 hours para observar la absorción de humedad o la corrosión.",
+        "Prueba de ciclo de temperatura: realice un ciclo entre -20°C y +60°C para 10-20 cycles, incluidas las fases de calentamiento, mantenimiento y enfriamiento.",
+        "Prueba de niebla salina: Exponga a una solución 5% NaCl de niebla salina para 96 hours para simular condiciones costeras o lluviosas.",
+        "Las condiciones adicionales pueden incluir exposición a los rayos UV, pulverización de barro o exposición a agentes químicos."
+      ],
+      "criteria": [
+        "No deben ocurrir grietas, perforaciones por corrosión o fallas estructurales.",
+        "El revestimiento de la superficie o la capa anodizada deben permanecer intactos sin despegarse significativamente.",
+        "Los cambios dimensionales deben permanecer dentro de las tolerancias especificadas (por ejemplo, variación del diámetro ≤ 0.5 mm).",
+        "Después de las pruebas, la llanta y el juego de ruedas deben conservar su funcionalidad completa, lo que garantiza un uso seguro a largo plazo."
+      ]
+    },
+    "balance": {
+      "title": "Prueba de equilibrio dinámico",
+      "purpose": "Prueba el equilibrio y la estabilidad del juego de ruedas durante la rotación a alta velocidad para garantizar un rendimiento suave y la seguridad del ciclista.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monte el juego de ruedas completo en un banco de pruebas de rotación de alta velocidad.",
+        "Aumente gradualmente la velocidad de rotación hasta un equivalente de 60-80 km/h, manteniendo una rotación estable.",
+        "Utilice sensores para monitorear las vibraciones radiales y laterales, así como la oscilación inducida por desequilibrio.",
+        "Simule diferentes condiciones operativas, como la instalación de neumáticos, cargas aplicadas o fuerzas de frenado."
+      ],
+      "criteria": [
+        "Sin vibraciones ni oscilaciones excesivas que puedan comprometer la estabilidad de conducción.",
+        "El desequilibrio dinámico debe permanecer dentro de los límites especificados (por ejemplo, ≤ 10 g·mm).",
+        "El juego de ruedas debe conservar la integridad estructural bajo rotación a alta velocidad, sin grietas ni fallas.",
+        "Después de la prueba, el juego de ruedas debe permanecer completamente funcional, garantizando una conducción segura y cómoda a alta velocidad."
+      ]
+    },
+    "fatigue": {
+      "title": "Prueba de fatiga",
+      "purpose": "Simula cargas repetidas durante viajes prolongados para verificar la durabilidad de la llanta y la confiabilidad estructural.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monte el juego de ruedas completo en una máquina de prueba de fatiga.",
+        "Aplique cargas cíclicas alternas en el punto de contacto de la llanta o del neumático, generalmente 300-600 N, para replicar las tensiones continuas durante la conducción.",
+        "Realice pruebas de ciclo alto, por ejemplo 100,000-200,000 cycles, para evaluar la durabilidad a largo plazo.",
+        "Monitoree la deformación radial y lateral de la llanta, así como las variaciones de tensión de los radios durante la prueba."
+      ],
+      "criteria": [
+        "La llanta no debe presentar grietas, fracturas ni fallas estructurales permanentes.",
+        "La deformación debe permanecer dentro de los límites especificados (p. ej., desviación radial ≤ 1.0 mm, desviación lateral ≤ 1.5 mm).",
+        "Después de la prueba, la llanta debe conservar su funcionalidad completa, garantizando un rendimiento de conducción seguro y confiable a largo plazo."
+      ]
+    },
+    "braking": {
+      "title": "Prueba de rendimiento de frenado",
+      "purpose": "Para juegos de ruedas con frenos en V y frenos de disco, prueba la estabilidad y la resistencia al calor durante el frenado para garantizar un rendimiento seguro y confiable.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monte el juego de ruedas completo en un banco de pruebas de rendimiento de frenado.",
+        "Para juegos de ruedas con frenos V: aplique fuerza de frenado en la superficie de la llanta, generalmente 300-500 N, y manténgala durante un período específico.",
+        "Para juegos de ruedas con frenos de disco: aplique una carga de torsión en el rotor, generalmente 40-60 Nm, y realice ciclos de frenado sostenidos.",
+        "Aumente gradualmente la velocidad de rotación hasta un equivalente de 30-60 km/h, realizando múltiples ciclos de frenado.",
+        "Utilice termopares o sensores infrarrojos para controlar el aumento de temperatura en la superficie de frenado o el rotor."
+      ],
+      "criteria": [
+        "No deben ocurrir grietas, desgaste excesivo ni fallas estructurales.",
+        "El juego de ruedas debe permanecer estable durante el frenado, sin oscilaciones ni vibraciones significativas.",
+        "El aumento de temperatura debe permanecer dentro de los límites especificados (por ejemplo, llanta ≤ 200°C, rotor ≤ 250°C).",
+        "Después de la prueba, el juego de ruedas debe conservar su funcionalidad completa, garantizando un rendimiento de frenado seguro a largo plazo."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Reproduzca el video de prueba de nuestros juegos de ruedas",
+    "label": "Ver vídeo de prueba del juego de ruedas"
+  },
+  "disclaimer": {
+    "title": "Descargo de responsabilidad",
+    "body": {
+      "0": "Seleccionamos solo una muestra para cada informe de prueba y los resultados probablemente variarán a medida que cambien los diámetros de las llantas. Tenga en cuenta que las diferencias entre los modelos en los resultados de las pruebas están diseñadas especialmente por nuestros ingenieros para los usos previstos.",
+      "1": "Todos los resultados de las pruebas de esta sección se basan en nuestros criterios de laboratorio y se implementan en nuestras instalaciones de pruebas bien establecidas. Nuestro equipo solo es responsable de los resultados de las pruebas en sí, que no están configurados para ninguna comparación con otras marcas ni aspectos similares."
+    }
+  }
+}

@@ -79,6 +79,7 @@
       v-if="activeProductEditorKind === 'generic'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
@@ -126,6 +127,7 @@
       v-if="activeProductEditorKind === 'bicycle-tire'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
@@ -175,6 +177,7 @@
       v-if="activeProductEditorKind === 'wheelset'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
@@ -218,6 +221,7 @@
       v-if="activeProductEditorKind === 'hub'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
@@ -261,6 +265,7 @@
       v-if="activeProductEditorKind === 'spoke'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
@@ -304,6 +309,7 @@
       v-if="activeProductEditorKind === 'spoke-nipple'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
       :form="productForm"
       :errors="formErrors"
@@ -539,7 +545,8 @@ const {
   fetchSchwalbeTireCatalog,
   showCreateDialog: showGenericCreateDialog,
   showEditDialog: showGenericEditDialog,
-  submitForm
+  submitForm,
+  productEditorSuccessfulSaveRevision
 } = useProductEditor({
   refreshProducts,
   defaultLocale: supportedLanguages.defaultLocale,

@@ -1,0 +1,43 @@
+{
+  "title": "Hjulsæt købervejledning",
+  "seo": {
+    "description": "Vælg cykelhjulsæt til vej-, grus- eller MTB-kørsel. Tjek kompatibilitet med dæk og frinav, hjulsikkerhed, tilpassede bygningstjenester og finishmuligheder.",
+    "sections": {
+      "overview": {
+        "description": "Sammenlign vej-, grus- og MTB-hjulsæt efter kørebehov. Tjek fælg- og dækpasform, kompatibilitet med aksel og frinav, og tilpassede byggemuligheder, før du køber."
+      },
+      "safety-instructions": {
+        "description": "Gennemgå sikkerhedstjek af cykelhjulsæt for installation, dæktryk, egerspænding og vedligeholdelse, herunder hvornår du skal søge professionel inspektion."
+      },
+      "sample-assembly": {
+        "description": "Udforsk bygning af cykelhjul og specialbyggeri: servicedækning, multeopsætninger, udskiftningshjul, blandede fælge, medfølgende dele og monteringsgebyrer."
+      },
+      "appearance-logo": {
+        "description": "Sammenlign carbon hjulsæt finish, mærkater og lasergraverede logoer. Udforsk tilpasningsmuligheder og udseendeeksempler, før du vælger dit hjulsæt."
+      }
+    }
+  },
+  "feedbackTitle": "Del din feedback eller læg en besked om Wheelset Buyers Guide",
+  "tabs": {
+    "overview": {
+      "description": "Start her for hjulsæts købsvej og nøgletjek."
+    },
+    "safetyInstructions": {
+      "description": "Grundlæggende sikkerhedstjek før kørsel og service."
+    },
+    "sampleAssembly": {
+      "description": "Hjulbygningsservice, multeopsætninger, enkelthjulsudskiftninger, blandede fælge og gebyrer."
+    },
+    "appearanceLogo": {
+      "description": "Noter til mærkat, finish og logotilpasning."
+    },
+    "chooseFreehub": {
+      "label": "Vælg freehub",
+      "description": "Valg af frit nav og drevkompatibilitet."
+    },
+    "spokeLacingTopology": {
+      "label": "Topologi-reference for eger",
+      "description": "Inspicer fælghulskortlægning, G3 og uniform 2:1 topologier og referencer for flangegeometri."
+    }
+  }
+}

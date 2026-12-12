@@ -1,0 +1,99 @@
+{
+  "title": "フリーハブボディ簡易検索",
+  "description": "ドライブトレインのブランドとグループセットを選択して、通常どのフリーハブ ボディ タイプが必要かを確認してください。ドライブトレインおよびハブのメーカーが提供する公式の互換性表と常に照合してください。",
+  "drivetrainBrand": "ドライブトレイン ブランド",
+  "selectBrand": "ブランドを選択",
+  "groupset": "グループセット",
+  "selectGroupset": "グループセットを選択",
+  "chooseBrandFirst": "最初にブランドを選択",
+  "loading": "互換性ルールを読み込み中...",
+  "loadError": "互換性ルールは一時的に使用できません。後でもう一度試してください。",
+  "empty": "ブランドとグループセットを選択すると、推奨されるフリーハブ ボディ タイプが表示されます。",
+  "recommended": "推奨フリーハブ本体:",
+  "recommendedShort": "推奨",
+  "resultHeading": "フリーハブの適合結果",
+  "directInstall": "直接取り付けます。スペーサーやアダプターは必要ありません。",
+  "spacerRequired": "指示に従って、{thickness} mm のスペーサーを取り付けます。",
+  "facts": {
+    "heading": "互換性の事実",
+    "pagination": "互換性の事実ナビゲーション",
+    "showFact": "互換性の事実 {fact} を表示",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD と XDR はフリーハブの長さが異なります",
+      "callout": "XDRボディにXDカセットを取り付ける場合は、1.85 mmのスペーサーを使用します。",
+      "body": "XD カセットは XD 本体に直接取り付けます。 XDR は 1.85 mm 長いため、スペーサーはカセットの後ろの内側のベースにあります。"
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12 スピード ロード カセットは HG-11",
+      "callout": "11T スタートに適合します。Shimano ロード カセットは、互換性のある HG-11 ボディにスペーサーを必要としません。",
+      "body": "Shimano 12 スピード ロード カセットは、11T 最小コグを使用し、標準の 11 スピード ロード HG インターフェイスに適合するように設計されています。"
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12 スピード MTB)",
+      "freehub": "MS (Micro Spline 12 スピード)",
+      "notes": "Deore、SLX、XT、XTR などのShimano 12 スピード MTB グループセットに一般的です。"
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12 スピード MTB)",
+      "freehub": "MS (Micro Spline 12 スピード)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12 スピード MTB)",
+      "freehub": "MS (Micro Spline 12 スピード)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12 スピード MTB)",
+      "freehub": "MS (Micro Spline 12 スピード)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11 スピード ロード)",
+      "freehub": "HG 9-11 スピード ロード"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11 スピード ロード)",
+      "freehub": "HG 9-11 スピード ロード"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11 スピード ロード)",
+      "freehub": "HG 9-11 スピード ロード"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12 スピード ロード)",
+      "freehub": "HG L2 12 スピード ロード専用",
+      "notes": "Shimano 12 スピード ロード専用ボディ。古い 11 スピードのみのフリーハブとは互換性がありません。"
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12 スピード MTB)",
+      "freehub": "XD",
+      "notes": "Eagle 12 スピードには XD を使用します。 NX EagleカセットはHG MTBフリーハブを使用しています。"
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12 スピード MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12 スピード MTB)",
+      "freehub": "HG 8-11 スピード MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12 スピード ロード)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12 スピード ロード)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 スピード",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11 スピード ロード",
+      "freehub": "CP (Campagnolo クラシック)"
+    }
+  }
+}

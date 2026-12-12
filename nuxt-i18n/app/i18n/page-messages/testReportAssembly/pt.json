@@ -1,0 +1,185 @@
+{
+  "title": "Instruções de montagem do rodado",
+  "homePreview": {
+    "viewGuide": "Veja o guia completo de construção de rodas",
+    "opensInNewTab": "(abre em uma nova guia)",
+    "preparationAndLacing": {
+      "step": "01 / Laço",
+      "title": "Verifique as peças e amarre a roda",
+      "description": "Verifique o aro, o cubo, os raios e os niples e, em seguida, amarre o padrão especificado.",
+      "visualLabel": "Componentes",
+      "visualValue": "ENRAIAMENTO"
+    },
+    "spokeTension": {
+      "step": "02 / Tensão",
+      "title": "Equilibre a tensão em cada lado",
+      "description": "Aumente a tensão em etapas e compare os raios do mesmo lado com um medidor.",
+      "visualLabel": "Tensão dos raios",
+      "visualValue": "MESMO LADO"
+    },
+    "truingAndDish": {
+      "step": "03 / Correção",
+      "title": "Verifique o empeno e o centramento do aro",
+      "description": "Meça o desvio lateral e radial e, em seguida, verifique a centralização do aro no cubo.",
+      "visualLabel": "Alinhamento",
+      "visualValue": "EMPENO E CENTRALIZAÇÃO"
+    },
+    "stressRelief": {
+      "step": "04 / Alívio de estresse",
+      "title": "Verifique novamente após o alívio de tensões",
+      "description": "Repita o alívio de tensões e faça novas medições até que a tensão dos raios e o alinhamento da roda se estabilizem.",
+      "visualLabel": "Alívio de tensões",
+      "visualValue": "REVISADO"
+    },
+    "finalInspection": {
+      "step": "05 / Inspeção",
+      "title": "Inspecione a roda acabada",
+      "description": "Verifique a tensão final e o prato e, em seguida, gire a roda para verificar a rotação suave.",
+      "visualLabel": "Controle de qualidade",
+      "visualValue": "VERIFICAÇÃO FINAL"
+    },
+    "packing": {
+      "step": "06 / Embalagem",
+      "title": "Combine o pedido e embale",
+      "description": "Coloque a fita do aro e os pneus conforme especificado e, em seguida, verifique a construção em relação ao pedido antes de embalar.",
+      "visualLabel": "Configuração do pedido",
+      "visualValue": "CONFORME ESPECIFICAÇÃO"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Preparação",
+      "items": [
+        "Inspecione todos os componentes para garantir que estejam intactos (aro, cubo, raios, niples).",
+        "Usamos nosso suporte de retificação de rodas semiautomático desenvolvido por nós mesmos, que permite ajustes de centralização sem a necessidade de uma ferramenta de corte, juntamente com o medidor de tensão de raios Xieda e várias outras ferramentas que nós mesmos projetamos."
+      ],
+      "images": [
+        {
+          "alt": "Suporte de alinhamento de roda autodesenvolvido",
+          "caption": "Suporte de alinhamento"
+        },
+        {
+          "alt": "Ferramentas de construção de rodas",
+          "caption": "Ferramentas de construção"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Amarrando a roda",
+      "items": [
+        "Insira os raios no flange do cubo de acordo com o padrão de amarração selecionado (por exemplo, 3-cross). Para evitar arranhões, use um gabarito de amarração dedicado.",
+        "Passe os raios pelos orifícios do aro em sequência, alternando os raios internos e externos para manter o equilíbrio."
+      ],
+      "images": [
+        {
+          "alt": "Processo de laço de raio"
+        },
+        {
+          "alt": "Detalhe do laço do raio"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Instalando Mamilos",
+      "items": [
+        "Aparafuse os niples nas extremidades dos raios, apertando-os levemente no início.",
+        "Certifique-se de que todos os raios estejam corretamente assentados no cubo e no aro, com o padrão de amarração devidamente alinhado."
+      ],
+      "note": {
+        "jBendLabel": "Raios de curvatura J :",
+        "jBendBody": "siga a orientação padrão da SHIMANO para o posicionamento interno/externo.",
+        "straightPullLabel": "Raios de tração direta :",
+        "straightPullBody": "o padrão de montagem é fixo e depende exclusivamente do projeto do cubo."
+      },
+      "images": [
+        {
+          "alt": "Instalação de niples"
+        },
+        {
+          "alt": "Instalação de niple finalizada"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Tensionando os raios",
+      "items": [
+        "Aperte os bicos de forma gradual e uniforme, trabalhando ao redor da borda em várias passagens.",
+        "Use um medidor de tensão para verificar a tensão dos raios, diminuindo lentamente as diferenças de tensão no mesmo lado."
+      ],
+      "images": [
+        {
+          "alt": "Niples de aperto"
+        },
+        {
+          "alt": "Medição da tensão dos raios"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Alinhar a roda",
+      "items": [
+        "Coloque o rodado no suporte de retificação (nossa estação de retificação proprietária garante uma centralização precisa).",
+        "Ajuste a tensão do raio para corrigir desvios laterais (lado a lado) e desvios radiais (para cima e para baixo).",
+        "Verifique o guarda-chuva da roda (centramento do aro em relação ao cubo) para garantir o alinhamento correto."
+      ],
+      "images": [
+        {
+          "alt": "Equipamento de construção de rodas autodesenvolvido"
+        },
+        {
+          "alt": "Ajustando e verificando a tensão"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Alívio de tensões",
+      "items": [
+        "Faça o alívio de tensões com equipamento adequado, normalmente 3–5 vezes, até que a tensão dos raios e o alinhamento da roda permaneçam estáveis sem alterações perceptíveis.",
+        "Se a tensão dos raios ou o alinhamento da roda mudar após o alívio de tensões, continue ajustando e repita o processo até ambos se estabilizarem."
+      ]
+    },
+    "finalInspection": {
+      "title": "Inspeção Final",
+      "items": [
+        "Confirme a tensão uniforme do raio e aplique trava-rosca de baixa resistência para garantir a estabilidade do rodado a longo prazo.",
+        "Gire a roda para verificar a rotação suave e a centralização adequada.",
+        "Instale a fita do aro e, se necessário, monte o pneu."
+      ],
+      "complete": "Processo  concluído",
+      "images": [
+        {
+          "alt": "Instalação de fita de aro Tubeless"
+        },
+        {
+          "alt": "Embalagem final"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Clique para jogar"
+  },
+  "notes": {
+    "title": "Notas técnicas importantes",
+    "spokeTension": {
+      "title": "Tensão do raio",
+      "bodyBefore": "A tensão dos raios varia conforme a configuração. O intervalo típico é",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". As diferenças de tensão no mesmo lado devem geralmente estar dentro",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Verifique a faixa de tensão de diferentes conjuntos de rodas",
+    "tolerances": {
+      "title": "Tolerâncias",
+      "lateralRadial": "Excentricidade lateral/radial :",
+      "dishOffset": "Deslocamento do prato :",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Padrões de medição",
+      "body": "Todas as medições devem ser quantificadas usando ferramentas padrão. Feedback subjetivo como “impressão visual” será considerado tecnicamente não confiável e a empresa reserva-se o direito de negar o serviço pós-venda em tais casos."
+    }
+  }
+}

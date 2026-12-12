@@ -1,0 +1,26 @@
+{
+  "title": "Mine medlemsoplysninger",
+  "intro": "Se din profil, medlemsniveau, pointsaldo, kuponer og garantiværktøjer.",
+  "seoTitle": "Mine medlemsoplysninger - Points og fordele",
+  "seoDescription": "Se din medlemsprofil, loyalitetsniveau, pointsaldo, kuponer og garantiværktøjer.",
+  "feedbackTitle": "Del din feedback om dine medlemsoplysninger",
+  "feedbackSubtitle": "Fortæl os, om kontooplysninger, fordele, kuponer eller garantiværktøjer er tydelige.",
+  "benefits": {
+    "title": "Mine fordele",
+    "level": "Niveau",
+    "levelDesc": "Dit medlemsniveau afspejler akkumuleret aktivitet og låser op for fordelsreglerne, der er forbundet med det pågældende niveau.",
+    "discountRate": "Rabatsats",
+    "discountRateDesc": "Prisrabatten på medlemsniveau konfigureret i backend.",
+    "coupons": "Kuponer"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Almindelig",
+      "bronze": "Bronze",
+      "silver": "Sølv",
+      "gold": "Guld",
+      "platinum": "Platin",
+      "diamond": "Diamant"
+    }
+  }
+}

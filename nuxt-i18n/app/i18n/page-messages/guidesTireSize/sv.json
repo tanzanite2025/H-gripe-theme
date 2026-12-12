@@ -1,0 +1,79 @@
+{
+  "title": "Så läser du däckens storleksmärkning",
+  "actions": {
+    "title": "Fortsätt till en däckguide",
+    "schwalbeSelector": "Schwalbe däckväljare",
+    "chooseTire": "Så väljer du ett däck",
+    "chooseInnerTube": "Så väljer du en innerslang"
+  },
+  "calculator": {
+    "title": "Omvandlare för däckstorlekar",
+    "description": "Välj valfri märkning så uppdateras de två andra automatiskt. Dubbletter kompletteras med ETRTO-värdet.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Tum / imperial",
+      "french": "Fransk"
+    },
+    "resultLabel": "Aktuell motsvarighet",
+    "note": "Här visas bara vanliga kombinationer som har alla tre märkningarna. Använd dem för att identifiera storleken och kontrollera sedan fälg, ramfrigång och tillverkarens monteringsanvisningar före montering."
+  },
+  "images": {
+    "overviewAlt": "Översikt över ETRTO-, tum- och franska storleksmärkningar för cykeldäck"
+  },
+  "standards": {
+    "title": "Börja med de tre vanliga märkningarna",
+    "description": "Ett däck kan ha alla tre märkningarna. De beskriver samma storlek, men precision och användning skiljer sig åt: kontrollera först fälgen med ETRTO och använd sedan tum- och franska märkningar för att läsa information på förpackningen eller däcksidan.",
+    "etrto": {
+      "name": "ETRTO- / ISO-märkning",
+      "example": "t.ex. 37-622",
+      "description": "Formatet anger bredd–vulstsätesdiameter (BSD), båda i millimeter. I 37-622 är 37 den nominella bredden och 622 BSD. Kontrollera det andra talet först när du ska hitta en fälg som passar."
+    },
+    "inch": {
+      "name": "Tummärkning / imperial",
+      "example": "t.ex. 28 x 1.40",
+      "description": "Ett traditionellt format för ytterdiameter × bredd där värdena oftast är ungefärliga. Samma tumbenämning kan avse olika BSD, så använd ETRTO när du läser äldre däck eller förpackningar."
+    },
+    "french": {
+      "name": "Fransk märkning",
+      "example": "t.ex. 700 x 35C",
+      "description": "Format för ytterdiameter × bredd följt av en bokstavskod, till exempel 700 × 35C. C anger en kategori för fälgdiametern. Märkningen är vanlig på landsvägs- och gravel-däck, men ersätter inte ETRTO/BSD."
+    }
+  },
+  "availability": {
+    "title": "Referens för vanliga märkningar",
+    "description": "Posterna är grupperade efter vanliga namn på fälgstorlekar. Öppna en grupp för att hitta namnen som används för samma storlek.",
+    "sizeCount": "{count} kombinationer av storleksmärkningar",
+    "sizeCountSingular": "{count} kombination av storleksmärkning",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Tumstorlek",
+      "french": "Fransk / annan"
+    },
+    "groups": {
+      "12-inch": "12 tum",
+      "14-inch": "14 tum",
+      "16-inch": "16 tum",
+      "17-inch": "17 tum",
+      "18-inch": "18 tum",
+      "20-inch": "20 tum",
+      "22-inch": "22 tum",
+      "24-inch": "24 tum",
+      "25-inch": "25 tum",
+      "26-inch": "26 tum",
+      "27-inch": "27 tum",
+      "27-5-inch": "27.5 tum / 650B",
+      "28-inch": "28 tum / 700C",
+      "29-inch": "29 tum"
+    }
+  },
+  "mystery": {
+    "title": "Varför både 28 och 29 tum kan vara 622",
+    "same": "Samma",
+    "innerDiameter": "Vulstsätesdiameter (BSD)",
+    "sameDescription": "Både 28-tums touring- eller landsvägsdäck och 29-tums MTB-däck kan ha en BSD på 622 mm. Passformen beror även på bredd, ramfrigång och däckets exakta konstruktion.",
+    "contextTitle": "Historia och bakgrund",
+    "contextBody": "28 tum är den traditionella europeiska storleken för touringcyklar. 29 tum är en marknadsföringsterm från USA för voluminösa MTB-däck med en ytterdiameter på ungefär 29 tum när de är monterade.",
+    "realityTitle": "I verkligheten",
+    "realityBody": "Båda beteckningarna är ungefärliga. Ett smalt 28-tums landsvägsdäck kan ha en ytterdiameter på cirka 26 tum, medan ett brett MTB-däck på 60 mm eller mer kan närma sig 30 tum."
+  }
+}

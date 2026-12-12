@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Vigtig sikkerhedsmeddelelse",
+    "body": "Forkert installation, brug eller vedligeholdelse kan forårsage alvorlig skade på hjulene og udgøre en fare for føreren. For at sikre en pålidelig køreoplevelse skal du læse og følge instruktionerne nedenfor.",
+    "experienceNote": "Selvom du har mange års erfaring med cykel- eller hjulsætmontering, gælder disse instruktioner stadig for disse kulfiberprodukter."
+  },
+  "installation": {
+    "title": "Installation & inspektion",
+    "professional": {
+      "title": "Professionel installation",
+      "body": "Få hjulsættet installeret af en kvalificeret mekaniker. Inkompatibilitet med bremser eller drivlinje kan beskadige hjul eller ramme."
+    },
+    "tire": {
+      "title": "Montering af dæk",
+      "body": "Brug kun de medfølgende dækhåndtag af plastik. Metalhåndtag vil permanent beskadige fælgen. For slangeløse opsætninger skal du også bekræfte fælgsystemet og dækkets godkendelse, trykgrænse, tapebredde, ventillængde og tætningsmiddel før installation; bekræft i tilbuddet om tape og ventiler følger med bestillingen.",
+      "button": "Åbn Tubeless dæk & installationsvejledning"
+    },
+    "torque": {
+      "title": "Moment specifikationer",
+      "body": "Følg producentens anbefalede moment for alle bolte og aksler."
+    },
+    "brakePads": {
+      "title": "Bremseklodser",
+      "body": "Brug kun bremseklodser, der er beregnet til carbonfælge, for at undgå skader på fælgen."
+    }
+  },
+  "riding": {
+    "title": "Brug & Ridning",
+    "weight": {
+      "title": "Vægtgrænser",
+      "body": "Følg strengt max ryttervægt/belastningsgrænser. Overbelastning forårsager fælg revner og risiko for skader."
+    },
+    "road": {
+      "title": "Vejforhold",
+      "body": "Undgå alvorlige huller og grus. Slagskader er muligvis ikke umiddelbart synlige.",
+      "note": "Efter stød: rengør fælgen, fjern dækket, og inspicér omhyggeligt."
+    },
+    "braking": {
+      "title": "Bremseteknik",
+      "body": "Undgå at bremse konstant på lange nedkørsler. Brems med mellemrum for at forhindre, at carbonfælgene overopheder."
+    }
+  },
+  "maintenance": {
+    "title": "Regelmæssig vedligeholdelse",
+    "inspection": {
+      "title": "Inspektion før kørsel",
+      "items": [
+        "Tjek fælge for revner, buler eller delaminering.",
+        "Efterse bremseklodser og fjern metalspåner eller sten."
+      ]
+    },
+    "tension": {
+      "title": "Egerspænding",
+      "body": "Kontrollér regelmæssigt, at egerspændingen er jævnt fordelt.",
+      "button": "Åbn Spoke Tension Settings"
+    },
+    "cleaning": {
+      "title": "Rengøring",
+      "body": "Brug kun et neutralt rengøringsmiddel og en blød klud. Brug ikke stærke syrer, alkalier eller højtryksvand."
+    }
+  },
+  "emergency": {
+    "title": "Forbudt og nødsituation",
+    "prohibited": {
+      "title": "Strengt forbudt",
+      "items": [
+        "Ingen modifikation af uoriginale dele.",
+        "Ingen slibning eller slibning med metalværktøj.",
+        "Ingen opbevaring ved ekstreme temperaturer såsom ovne eller frysende miljøer."
+      ]
+    },
+    "protocol": {
+      "title": "Nødprotokol",
+      "bodyBefore": "Hvis du opdager revner eller hører unormale lyde:",
+      "stop": "Stop straks med at cykle.",
+      "bodyAfter": "Få hjulene grundigt efterset efter et styrt, også selvom der ikke er synlige skader.",
+      "button": "Åbn Avanceret garantipolitik"
+    }
+  }
+}

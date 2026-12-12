@@ -1,0 +1,44 @@
+{
+  "title": "ระดับสมาชิกและกฎคะแนน",
+  "intro": "ตรวจสอบระดับสมาชิก ระดับส่วนลด กฎการรับ อัตราการแลกรางวัล รางวัลการแนะนำ และกฎการเช็คอิน",
+  "seoTitle": "ระดับสมาชิกและกฎคะแนน",
+  "seoDescription": "ตรวจสอบระดับสมาชิก กฎการรับคะแนน อัตราการแลก รางวัลการแนะนำ และรางวัลเช็คอินรายวัน",
+  "feedbackTitle": "แบ่งปันความคิดเห็นของคุณเกี่ยวกับระดับสมาชิกและคะแนน",
+  "feedbackSubtitle": "บอกเราว่ากฎระดับ กฎการรับ การแลก รางวัลการแนะนำ หรือรายละเอียดการเช็คอินมีความชัดเจนหรือไม่",
+  "levels": {
+    "title": "ระดับสมาชิก",
+    "header": {
+      "level": "ระดับ",
+      "pointsRequired": "คะแนนที่ต้องการ",
+      "discountRate": "อัตราส่วนลด"
+    },
+    "rows": {
+      "ordinary": "ธรรมดา",
+      "bronze": "บรอนซ์",
+      "silver": "เงิน",
+      "gold": "ทอง",
+      "platinum": "แพลตตินัม",
+      "diamond": "เพชร"
+    }
+  },
+  "points": {
+    "title": "กฎแต้ม",
+    "pointValueSingular": "{points} จุด",
+    "pointsValue": "{points} คะแนน",
+    "notConfigured": "ไม่ได้กำหนดค่า",
+    "purchaseEarn": "เสร็จสิ้นการสั่งซื้อ",
+    "purchaseEarnRule": "{points} ต่อ 1 {currency} ของจำนวนผลิตภัณฑ์หลังหักส่วนลด ซึ่งจะได้รับหลังจากคำสั่งซื้อเสร็จสิ้น",
+    "purchaseEarnDisabled": "ไม่ได้เปิดใช้งานรายได้จากการซื้อ",
+    "invite": "เชิญผู้ใช้ใหม่",
+    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisabled": "ไม่ได้เปิดใช้งานการแลกคะแนน",
+    "checkin": "เช็คอินรายวัน",
+    "checkinBaseRule": "{base} ต่อการเช็คอิน",
+    "checkinMaxRule": "สูงถึง {max}",
+    "checkinStreakRule": "+{bonus} ทุก {interval} วันติดต่อกัน",
+    "checkinDisabled": "ไม่ได้เปิดใช้งานจุดเช็คอินรายวัน",
+    "referralDisplayRule": "ผู้เชิญได้รับ {referrer}; ผู้ได้รับเชิญได้รับ {referee}",
+    "referralDisabled": "ไม่ได้เปิดใช้งานคะแนนอ้างอิง",
+    "redeem": "อัตราการไถ่ถอน"
+  }
+}

@@ -54,7 +54,7 @@ func (s *ProductService) validateAdminProductCategoryBinding(productType string,
 		return fmt.Errorf("%w: the %s system category is reserved for %s products", ErrProductCategoryInvalid, category.Slug, owner)
 	}
 	if requiredSlug != "" {
-		return s.validateEnabledSystemProductCategoryPath(*category)
+		return s.validateSystemProductCategoryPath(*category, !retainsCategory)
 	}
 	if !category.IsEnabled && !retainsCategory {
 		return fmt.Errorf("%w: category is disabled", ErrProductCategoryInvalid)

@@ -130,6 +130,9 @@
                 <span v-if="conversation.unread_count > 0" class="rounded-full bg-rose-500/10 px-2 py-0.5 text-rose-600">
                   {{ conversation.unread_count }} 未读
                 </span>
+                <span v-else-if="conversation.unreplied_count > 0" class="rounded-full bg-amber-500/10 px-2 py-0.5 text-amber-700">
+                  {{ conversation.unreplied_count }} 已读未回
+                </span>
                 <span v-if="customerTypingByConversation[conversation.id]?.active" class="rounded-full bg-emerald-500/10 px-2 py-0.5 text-emerald-600">
                   正在输入
                 </span>

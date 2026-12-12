@@ -1,0 +1,44 @@
+{
+  "title": "مستويات العضوية وقواعد النقاط",
+  "intro": "مراجعة مستويات الأعضاء ومستويات الخصم وقواعد الربح ومعدلات الاسترداد ومكافآت الإحالة وقواعد تسجيل الوصول.",
+  "seoTitle": "مستويات العضوية وقواعد النقاط",
+  "seoDescription": "مراجعة مستويات العضوية وقواعد كسب النقاط ومعدلات الاسترداد ومكافآت الإحالة ومكافآت تسجيل الوصول اليومية.",
+  "feedbackTitle": "شارك ملاحظاتك حول مستويات العضوية والنقاط",
+  "feedbackSubtitle": "أخبرنا ما إذا كانت قواعد المستوى أو قواعد الربح أو الاسترداد أو مكافآت الإحالة أو تفاصيل تسجيل الوصول واضحة.",
+  "levels": {
+    "title": "مستويات العضوية",
+    "header": {
+      "level": "المستوى",
+      "pointsRequired": "النقاط المطلوبة",
+      "discountRate": "معدل الخصم"
+    },
+    "rows": {
+      "ordinary": "عادي",
+      "bronze": "البرونزية",
+      "silver": "فضة",
+      "gold": "الذهب",
+      "platinum": "بلاتيني",
+      "diamond": "الألماس"
+    }
+  },
+  "points": {
+    "title": "قواعد النقاط",
+    "pointValueSingular": "{points} النقطة",
+    "pointsValue": "{points} النقاط",
+    "notConfigured": "غير مهيأ",
+    "purchaseEarn": "إكمال الطلب",
+    "purchaseEarnRule": "{points} لكل 1 {currency} من كمية المنتج بعد التخفيضات، تُمنح بعد إتمام الطلب",
+    "purchaseEarnDisabled": "لم يتم تمكين ربح الشراء",
+    "invite": "دعوة مستخدمين جدد",
+    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisabled": "استبدال النقاط غير ممكن",
+    "checkin": "تسجيل الوصول اليومي",
+    "checkinBaseRule": "{base} لكل تسجيل وصول",
+    "checkinMaxRule": "حتى {max}",
+    "checkinStreakRule": "+{bonus} كل {interval} أيام متتالية",
+    "checkinDisabled": "نقاط تسجيل الدخول اليومية غير مفعلة",
+    "referralDisplayRule": "يحصل الداعي على {referrer}؛ المدعو يحصل على {referee}",
+    "referralDisabled": "نقاط الإحالة غير ممكّنة",
+    "redeem": "نسبة الاسترداد"
+  }
+}

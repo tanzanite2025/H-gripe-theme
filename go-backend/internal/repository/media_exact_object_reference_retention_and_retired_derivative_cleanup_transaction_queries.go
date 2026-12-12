@@ -40,7 +40,7 @@ func (r *MediaRepository) HasPublishedBusinessConsumerForExactMediaObject(key, r
 	query := mediaAssetReferenceQuery{ObjectKeys: []string{key}, URLs: []string{reference, "/uploads/" + key, "uploads/" + key}, IncludeRetainedDeletedPlacements: true}
 	for _, scan := range []mediaAssetReferenceScanner{
 		r.productCategoryImageReferences, r.productBrandLogoReferences, r.productMediaReferences,
-		r.productRichTextMediaAttributeReferences, r.productAndTemplateOptionSwatchReferences,
+		r.productRichTextMediaAttributeReferences, r.carbonRimSelectableOptionImageReferences, r.productAndTemplateOptionSwatchReferences,
 		r.galleryReferences, r.faqReferences, r.postReferences, r.websiteProfileSettingMediaReferences, r.workbenchFeedImageReferences,
 	} {
 		items, err := scan(query)

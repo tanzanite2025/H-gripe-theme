@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, reactive, ref, watch } from 'vue'
+import { computed, reactive, ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { storefrontRouteCatalogApi } from '@/modules/url-management/routeCatalog'
 import type { SEOResourcePagination } from '@/modules/seo/types'
@@ -9,8 +9,6 @@ import type {
   StorefrontRouteCheckResult,
 } from '@/modules/url-management/routeCatalogTypes'
 import { defaultStorefrontRouteCatalogStats } from '@/modules/url-management/routeCatalogStatsDefaults'
-import { checkLabel } from '@/modules/url-management/routeCatalogPresentation'
-import { useURLOperationStore } from '@/stores/urlOperation'
 
 export type RouteCatalogMode = 'catalog' | 'canonical'
 
@@ -32,35 +30,14 @@ const defaultPagination = (pageSize: number): SEOResourcePagination => ({
   total_pages: 0,
 })
 
-const errorMessage = (error: unknown): string => {
-  if (error && typeof error === 'object') {
-    const responseData = (error as { response?: { data?: unknown } }).response?.data
-    if (responseData && typeof responseData === 'object') {
-      const record = responseData as Record<string, unknown>
-      for (const key of ['error', 'message']) {
-        if (typeof record[key] === 'string' && record[key].trim()) {
-          return record[key].trim()
-        }
-      }
-    }
-  }
-
-  return error instanceof Error ? error.message : ''
-}
-
 export function useStorefrontRouteCatalog(canEdit: boolean) {
-  const urlOperationStore = useURLOperationStore()
   const stats = ref<StorefrontRouteCatalogStats>(defaultStorefrontRouteCatalogStats())
   const items = ref<StorefrontRouteCatalogEntry[]>([])
   const loading = ref(false)
   const statsLoading = ref(false)
   const syncing = ref(false)
-  const checking = computed(() => urlOperationStore.running)
-  const checkingLocale = computed(() => urlOperationStore.locale)
-  const checkProgress = computed(() => urlOperationStore.progress)
   const detailLoading = ref(false)
   const historyLoading = ref(false)
-  const checkingSelected = ref(false)
   const detailOpen = ref(false)
   const selectedEntry = ref<StorefrontRouteCatalogEntry | null>(null)
   const historyItems = ref<StorefrontRouteCheckResult[]>([])
@@ -84,8 +61,6 @@ export function useStorefrontRouteCatalog(canEdit: boolean) {
   const latestHistoryItem = computed(() => historyItems.value[0] || null)
   let loadRequestSequence = 0
   let statsRequestSequence = 0
-  let liveRefreshTimer: number | null = null
-  let liveRefreshInFlight = false
 
   const listParams = (): StorefrontRouteCatalogListParams => ({
     page: pagination.page,
@@ -147,46 +122,9 @@ export function useStorefrontRouteCatalog(canEdit: boolean) {
     await Promise.all([loadStats(), load()])
   }
 
-  const refreshCatalogData = async (silent = false): Promise<void> => {
-    await Promise.all([loadStats(silent), load(silent)])
-  }
-
   const refreshCatalogList = async (): Promise<void> => {
     await load()
   }
-
-  const stopLiveCatalogRefresh = (): void => {
-    if (liveRefreshTimer !== null) {
-      window.clearInterval(liveRefreshTimer)
-      liveRefreshTimer = null
-    }
-  }
-
-  const refreshCatalogWhileCheckRuns = async (): Promise<void> => {
-    if (!checking.value || liveRefreshInFlight) return
-    liveRefreshInFlight = true
-    try {
-      // Each completed URL is persisted before the task progress advances.
-      // Re-reading the list and stats makes the table reflect that durable
-      // state while the long-running task is still in progress.
-      await refreshCatalogData(true)
-    } finally {
-      liveRefreshInFlight = false
-    }
-  }
-
-  const startLiveCatalogRefresh = (): void => {
-    stopLiveCatalogRefresh()
-    liveRefreshTimer = window.setInterval(() => {
-      void refreshCatalogWhileCheckRuns()
-    }, 1000)
-  }
-
-  watch(checking, (isChecking) => {
-    if (isChecking) startLiveCatalogRefresh()
-    else stopLiveCatalogRefresh()
-  }, { immediate: true })
-  onBeforeUnmount(stopLiveCatalogRefresh)
 
   const applyFilters = (): void => {
     pagination.page = 1
@@ -233,39 +171,20 @@ export function useStorefrontRouteCatalog(canEdit: boolean) {
   }
 
   const syncCatalog = async (): Promise<void> => {
-    if (!canEdit || syncing.value || checking.value || checkingSelected.value) return
-    if (!filters.locale || filters.locale === 'all') {
-      toast.error('请先选择检查语言')
-      return
-    }
+    if (!canEdit || syncing.value) return
+
     syncing.value = true
     try {
-      // The check endpoint synchronizes the manifest before starting its task.
-      // Check every current URL in this language, including aliases, regardless
-      // of display filters so previously failing URLs are checked again.
-      await urlOperationStore.run({ locale: filters.locale, include_aliases: true, batch_size: 200 }, filters.locale)
+      const summary = await storefrontRouteCatalogApi.sync()
       pagination.page = 1
       await refreshAll()
+      toast.success(`URL 台账已同步：${summary.entries || 0} 条，重复 ${summary.duplicates || 0} 条`)
+    } catch (error) {
+      console.error('Failed to sync storefront route catalog:', error)
+      toast.error('URL 台账同步失败，请检查站点清单')
     } finally {
       syncing.value = false
     }
-  }
-
-  const checkCatalog = async (): Promise<void> => {
-    if (!canEdit || checking.value || syncing.value || checkingSelected.value) return
-    if (filters.entry_status === 'stale') {
-      toast.error('历史失效路径不属于当前路由检查范围，请先切回当前路由')
-      return
-    }
-    if (!filters.locale || filters.locale === 'all') {
-      toast.error('请先选择检查语言')
-      return
-    }
-    await urlOperationStore.run(
-      { ...listParams(), batch_size: 200 },
-      filters.locale,
-    )
-    await refreshAll()
   }
 
   const loadDetail = async (id: number): Promise<void> => {
@@ -298,26 +217,6 @@ export function useStorefrontRouteCatalog(canEdit: boolean) {
     await loadDetail(item.id)
   }
 
-  const checkSelected = async (): Promise<void> => {
-    if (!selectedEntry.value || !canEdit || checkingSelected.value || syncing.value || checking.value) return
-    const selectedEntryID = selectedEntry.value.id
-    checkingSelected.value = true
-    try {
-      const result = await storefrontRouteCatalogApi.checkOne(selectedEntryID)
-      toast.success(`检查完成：${checkLabel(result.status, result.http_status)}`)
-      await refreshAll()
-      await loadDetail(selectedEntryID)
-    } catch (error) {
-      console.error('Failed to check storefront route:', error)
-      await refreshCatalogData(true)
-      await loadDetail(selectedEntryID)
-      const detail = errorMessage(error)
-      toast.error(detail ? `URL 检查失败：${detail}` : 'URL 检查失败')
-    } finally {
-      checkingSelected.value = false
-    }
-  }
-
   const updateHistoryPage = (page: number): void => {
     if (!selectedEntry.value) return
     historyPagination.page = page
@@ -338,12 +237,8 @@ export function useStorefrontRouteCatalog(canEdit: boolean) {
     loading,
     statsLoading,
     syncing,
-    checking,
-    checkingLocale,
-    checkProgress,
     detailLoading,
     historyLoading,
-    checkingSelected,
     detailOpen,
     selectedEntry,
     historyItems,
@@ -353,16 +248,13 @@ export function useStorefrontRouteCatalog(canEdit: boolean) {
     latestHistoryItem,
     applyPreset,
     refreshAll,
-    refreshCatalogData,
     refreshCatalogList,
     applyFilters,
     resetFilters,
     updatePage,
     updatePageSize,
     syncCatalog,
-    checkCatalog,
     openDetail,
-    checkSelected,
     updateHistoryPage,
     updateHistoryPageSize,
   }

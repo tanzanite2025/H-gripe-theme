@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Derfor anbefaler vi lasergraverede logoer",
+    "body": "For de fleste standardordrer er lasergravering vores bedste anbefaling. Det er miljøvenligt, permanent og betydeligt hurtigere at producere - hvilket forkorter leveringstiderne med 5-7 dage sammenlignet med specialfremstillede malings- eller vandmærkater.",
+    "button": "Udforsk mulighederne for vævning og finish"
+  },
+  "decals": {
+    "title": "Tilpassede mærkater",
+    "body": "Vores designteam kan hjælpe med at skabe grafik efter dine ønsker med disse muligheder:",
+    "items": [
+      "Vandtransfermærker (til komplekse farver)",
+      "Aftagelige vinylklistermærker",
+      "Brugerdefinerede skrifttyper og placeringer"
+    ],
+    "note": "Et godt valg til markante designs og holdfarver."
+  },
+  "laser": {
+    "title": "Lasergravering",
+    "badge": "Miljøvenlig",
+    "body": "Vores bæredygtighedsvalg. Præcisionsætsning i en slank lysegrå tone.",
+    "items": [
+      "Bevarer strukturel integritet",
+      "Intet plastik/vinylaffald",
+      "Hurtigste produktionstid"
+    ],
+    "note": "Subtil, premium og permanent."
+  },
+  "gallery": {
+    "title": "Lasergraveringsgalleri",
+    "detailAlt": "Carbon fælg med tilpasset lasergraveret logodetalje",
+    "detailCaption": "Detaljevisning",
+    "processAlt": "Nærbillede af carbon rim lasergraveringsproces",
+    "processCaption": "Proces nærbillede",
+    "finishedAlt": "Forskellige eksempler på carbon fælg lasergraveret grafik",
+    "finishedCaption": "Færdig effekt"
+  },
+  "advanced": {
+    "title": "Avancerede muligheder: kulfiberstruktur og overfladefinish",
+    "badge": "Til OEM / Teams",
+    "body": "Planlægger du et langsigtet projekt eller hjulsæt til et helt hold? Gå videre end standardlogoer med specialtilpassede kulfiberstrukturer og overfladebehandlinger.",
+    "matteAlt": "Carbon fælg overfladefinish detalje 1",
+    "matteCaption": "mat finish",
+    "glossyAlt": "Carbon fælg overflade finish detalje 2",
+    "glossyCaption": "blank finish"
+  }
+}

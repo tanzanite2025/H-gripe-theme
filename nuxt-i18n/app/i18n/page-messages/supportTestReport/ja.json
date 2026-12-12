@@ -1,0 +1,30 @@
+{
+  "title": "テストレポート",
+  "sections": "テスト レポートのセクション",
+  "tabs": {
+    "rim": {
+      "label": "リムテスト",
+      "description": "リムのテスト文書とコンプライアンスの参考資料。"
+    },
+    "wheelset": {
+      "label": "ホイールセット テスト",
+      "description": "ホイールセットのテストレポートと検証データ。"
+    },
+    "tension": {
+      "label": "テンション",
+      "description": "スポーク張力の目標、範囲、ビルド チェック。"
+    },
+    "assembly": {
+      "label": "ホイールの製造と品質チェック",
+      "authorByline": "作成者: {author}",
+      "description": "組み方から張力調整、ツルーイング、応力除去、最終検査まで、ホイール製造の各ステップに従います。スポークの張力、振れ、ディッシュがどのようにチェックされるかをご覧ください。",
+      "searchTitle": "ホイール構築、スポーク張力、品質チェック",
+      "searchImageAlt": "ホイール組立ておよびツルーイング中のスポーク張力のチェック",
+      "breadcrumbHome": "ホーム",
+      "structuredDataAssemblyName": "ホイールセット組立説明書",
+      "structuredDataAssemblyDescription": "コンポーネントの準備、スポークの組み付けとニップルの取り付け、段階的な張力調整、ツルーイング、応力除去、振れとホイール ディッシュの最終検査をカバーします。",
+      "structuredDataTensionName": "ホイールスポークテンション標準",
+      "structuredDataTensionDescription": "ライダーの体重と用途別のドライブ側の張力の基準範囲、両側の一般的な違い、およびワークショップが張力の制限と安定性をチェックする方法について説明します。"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "title": "Kopersgids voor wielsets",
+  "seo": {
+    "description": "Kies fietswielsets voor rijden op de weg, grind of MTB. Controleer de compatibiliteit van banden en vrijloopnaven, wielveiligheid, aangepaste bouwservices en afwerkingsopties.",
+    "sections": {
+      "overview": {
+        "description": "Vergelijk weg-, grind- en MTB-wielsets op basis van rijbehoeften. Controleer de pasvorm van de velgen en banden, de compatibiliteit van de assen en de vrijloopnaaf en de op maat gemaakte opties voordat u koopt."
+      },
+      "safety-instructions": {
+        "description": "Bekijk de veiligheidscontroles van fietswielsets op installatie, bandenspanning, spaakspanning en onderhoud, inclusief wanneer u een professionele inspectie moet aanvragen."
+      },
+      "sample-assembly": {
+        "description": "Ontdek het bouwen en op maat maken van fietswielen: servicedekking, harderopstellingen, vervangende wielen, gemengde velgen, meegeleverde onderdelen en montagekosten."
+      },
+      "appearance-logo": {
+        "description": "Vergelijk carbon wielsetafwerkingen, emblemen en lasergegraveerde logo's. Ontdek aanpassingsopties en uiterlijkvoorbeelden voordat u uw wielset kiest."
+      }
+    }
+  },
+  "feedbackTitle": "Deel uw feedback of laat een bericht achter over de Wielsetkopersgids",
+  "tabs": {
+    "overview": {
+      "description": "Begin hier voor het aankooptraject voor wielsets en sleutelcontroles."
+    },
+    "safetyInstructions": {
+      "description": "Belangrijke veiligheidscontroles voordat u gaat rijden en onderhoud uitvoert."
+    },
+    "sampleAssembly": {
+      "description": "Wielbouwservice, harderopstellingen, vervanging van één wiel, gemengde velgen en kosten."
+    },
+    "appearanceLogo": {
+      "description": "Opmerkingen over het aanpassen van stickers, afwerkingen en logo's."
+    },
+    "chooseFreehub": {
+      "label": "Kies vrijhub",
+      "description": "Freehub-keuzes en compatibiliteit van de aandrijflijn."
+    },
+    "spokeLacingTopology": {
+      "label": "Spaakveters topologiereferentie",
+      "description": "Inspecteer de mapping van de velggaten, G3 en uniform 2:1 topologieën en flensgeometriereferenties."
+    }
+  }
+}

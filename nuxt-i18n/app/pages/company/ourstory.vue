@@ -16,7 +16,7 @@
               <div class="ourstory-image__scrim absolute inset-0 z-10"></div>
               <img
                 class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                src="/company/ourstory/ourstory/ourstory.webp"
+                src="/media/company/ourstory/ourstory/ourstory.webp"
                 :alt="t('companyOurStory.hero.imageAlt')"
                 loading="lazy"
               />

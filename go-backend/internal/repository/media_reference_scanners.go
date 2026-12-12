@@ -12,6 +12,7 @@ func (r *MediaRepository) assetReferenceScanners() []mediaAssetReferenceScanner 
 		r.productCategoryImageReferences,
 		r.productBrandLogoReferences,
 		r.productMediaReferences,
+		r.carbonRimSelectableOptionImageReferences,
 		r.productRichTextMediaAttributeReferences,
 		r.productAndTemplateOptionSwatchReferences,
 		r.galleryReferences,

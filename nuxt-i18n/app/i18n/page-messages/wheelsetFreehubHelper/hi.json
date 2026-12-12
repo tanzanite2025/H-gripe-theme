@@ -1,0 +1,99 @@
+{
+  "title": "फ्रीहब बॉडी की त्वरित खोज",
+  "description": "यह देखने के लिए कि आमतौर पर किस फ्रीहब बॉडी प्रकार की आवश्यकता है, अपने ड्राइवट्रेन ब्रांड और ग्रुपसेट का चयन करें। हमेशा ड्राइवट्रेन और हब निर्माताओं के आधिकारिक संगतता चार्ट को क्रॉस-चेक करें।",
+  "drivetrainBrand": "ड्राइवट्रेन ब्रांड",
+  "selectBrand": "ब्रांड चुनें",
+  "groupset": "ग्रुपसेट",
+  "selectGroupset": "ग्रुपसेट चुनें",
+  "chooseBrandFirst": "पहले ब्रांड चुनें",
+  "loading": "संगतता नियम लोड हो रहे हैं...",
+  "loadError": "संगतता नियम अस्थायी रूप से अनुपलब्ध हैं. कृपया बाद में पुन: प्रयास करें।",
+  "empty": "सुझाए गए फ्रीहब बॉडी प्रकार को देखने के लिए एक ब्रांड और ग्रुपसेट चुनें।",
+  "recommended": "अनुशंसित फ्रीहब बॉडी:",
+  "recommendedShort": "अनुशंसित",
+  "resultHeading": "फ्रीहब फिटमेंट परिणाम",
+  "directInstall": "सीधे स्थापित करें; किसी स्पेसर या एडाप्टर की आवश्यकता नहीं है.",
+  "spacerRequired": "निर्देशानुसार एक {thickness} मिमी स्पेसर स्थापित करें।",
+  "facts": {
+    "heading": "अनुकूलता तथ्य",
+    "pagination": "संगतता तथ्य नेविगेशन",
+    "showFact": "अनुकूलता तथ्य दिखाएँ {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD और XDR अलग-अलग फ्रीहब लंबाई हैं",
+      "callout": "XDR बॉडी पर XD कैसेट स्थापित करते समय 1.85 मिमी स्पेसर का उपयोग करें।",
+      "body": "एक XD कैसेट सीधे XD बॉडी पर स्थापित होता है। XDR 1.85 मिमी लंबा है, इसलिए स्पेसर कैसेट के पीछे आंतरिक आधार पर होता है।"
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "12-स्पीड रोड कैसेट HG-11 में फिट हो सकते हैं",
+      "callout": "11टी-स्टार्ट Shimano रोड कैसेट को संगत HG-11 बॉडी पर स्पेसर की आवश्यकता नहीं होती है।",
+      "body": "Shimano 12-स्पीड रोड कैसेट 11T सबसे छोटे कॉग का उपयोग करते हैं और मानक 11-स्पीड रोड HG इंटरफ़ेस में फिट होने के लिए डिज़ाइन किए गए हैं।"
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (12-स्पीड MTB)",
+      "freehub": "MS (Micro Spline 12-स्पीड)",
+      "notes": "डेओर, SLX, XT, XTR जैसे Shimano 12-स्पीड MTB ग्रुपसेट के लिए विशिष्ट।"
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (12-स्पीड MTB)",
+      "freehub": "MS (Micro Spline 12-स्पीड)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (12-स्पीड MTB)",
+      "freehub": "MS (Micro Spline 12-स्पीड)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (12-स्पीड MTB)",
+      "freehub": "MS (Micro Spline 12-स्पीड)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11-स्पीड रोड)",
+      "freehub": "HG 9-11 स्पीड रोड"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11-स्पीड रोड)",
+      "freehub": "HG 9-11 स्पीड रोड"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11-स्पीड रोड)",
+      "freehub": "HG 9-11 स्पीड रोड"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (12-स्पीड रोड)",
+      "freehub": "केवल HG एल2 12-स्पीड रोड",
+      "notes": "Shimano 12-स्पीड रोड विशिष्ट बॉडी; पुराने 11-स्पीड-ओनली फ्रीहब के साथ संगत नहीं है।"
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (12-स्पीड MTB)",
+      "freehub": "XD",
+      "notes": "Eagle 12-स्पीड के लिए XD का उपयोग करें; NX Eagle कैसेट HG MTB फ्रीहब का उपयोग करता है।"
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (12-स्पीड MTB)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (12-स्पीड MTB)",
+      "freehub": "HG 8-11 स्पीड MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (12-स्पीड रोड)",
+      "freehub": "XDआर"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (12-स्पीड रोड)",
+      "freehub": "XDआर"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13-स्पीड",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11-स्पीड रोड",
+      "freehub": "सीपी (Campagnolo क्लासिक)"
+    }
+  }
+}

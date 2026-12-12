@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Warum wir lasergravierte Logos empfehlen",
+    "body": "Für die meisten Standardbestellungen ist die Lasergravur unsere Top-Empfehlung. Es ist umweltfreundlich, dauerhaft und deutlich schneller herzustellen – die Vorlaufzeiten werden im Vergleich zu kundenspezifischen Farb- oder Wasseraufklebern um 5–7 Tage verkürzt.",
+    "button": "Entdecken Sie Web- und Finish-Optionen"
+  },
+  "decals": {
+    "title": "Kundenspezifische Aufkleber",
+    "body": "Unser Designteam hilft Ihnen mit diesen Optionen bei der Umsetzung individueller Grafiken:",
+    "items": [
+      "Wasserschiebebilder (für komplexe Farben)",
+      "Abnehmbare Vinylaufkleber",
+      "Benutzerdefinierte Schriftarten und Standorte"
+    ],
+    "note": "Ideal für markante Designs und individuelle Teamfarben."
+  },
+  "laser": {
+    "title": "Lasergravur",
+    "badge": "Umweltfreundlich",
+    "body": "Unsere Wahl für Nachhaltigkeit. Präzisionsätzung in einem eleganten hellgrauen Farbton.",
+    "items": [
+      "Bewahrt die strukturelle Integrität",
+      "Kein Kunststoff-/Vinylabfall",
+      "Schnellste Produktionszeit"
+    ],
+    "note": "Dezent, hochwertig und dauerhaft."
+  },
+  "gallery": {
+    "title": "Lasergravur-Galerie",
+    "detailAlt": "Carbonfelge mit individuellem lasergraviertem Logo-Detail",
+    "detailCaption": "Detailansicht",
+    "processAlt": "Nahaufnahme des Lasergravurprozesses für Carbonfelgen",
+    "processCaption": "Prozessnahaufnahme",
+    "finishedAlt": "Verschiedene Beispiele für lasergravierte Grafiken auf Carbonfelgen",
+    "finishedCaption": "Fertiger Effekt"
+  },
+  "advanced": {
+    "title": "Erweiterte Optionen: Carbonfaserstruktur und Oberflächenfinish",
+    "badge": "Für OEM/Teams",
+    "body": "Planen Sie ein langfristiges Projekt oder Laufräder für ein ganzes Team? Ergänzen Sie Standardlogos durch individuelle Carbonfaserstrukturen und Oberflächenbehandlungen.",
+    "matteAlt": "Carbonfelgen-Oberflächenfinish, Detail 1",
+    "matteCaption": "Mattes Finish",
+    "glossyAlt": "Carbonfelgen-Oberflächenfinish, Detail 2",
+    "glossyCaption": "Glänzendes Finish"
+  }
+}

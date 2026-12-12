@@ -24,9 +24,11 @@ export function isValidGS1GlobalTradeItemNumber(value: string): boolean {
 export function validateProductDeclarationIdentifiers(fields: ProductDeclarationIdentifierFields): Record<string, string> {
   const errors: Record<string, string> = {}
   const allowUnidentifiedSpokeDraft = ['spoke', 'spoke_nipple'].includes(fields.product_type || '') && fields.status === 'inactive' && (fields.variants || []).length === 0
+  const allowUnidentifiedCarbonRimDraft = fields.product_type === 'carbon_rim' && fields.status === 'inactive'
+  const allowUnidentifiedDraft = allowUnidentifiedSpokeDraft || allowUnidentifiedCarbonRimDraft
   const definitions = [
-    { key: 'merchant_product_identifier', label: '商家产品识别码（MPID）', required: !allowUnidentifiedSpokeDraft },
-    { key: 'manufacturer_product_identifier', label: '制造商产品识别码（NSPID）', required: !allowUnidentifiedSpokeDraft && fields.product_type !== 'hub' },
+    { key: 'merchant_product_identifier', label: '商家产品识别码（MPID）', required: !allowUnidentifiedDraft },
+    { key: 'manufacturer_product_identifier', label: '制造商产品识别码（NSPID）', required: !allowUnidentifiedDraft && fields.product_type !== 'hub' },
     { key: 'standard_product_identifier', label: '国际标准商品编码（SPID）', required: false },
   ] as const
   for (const definition of definitions) {

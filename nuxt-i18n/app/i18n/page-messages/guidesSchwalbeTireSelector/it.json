@@ -1,496 +1,496 @@
 {
   "seo": {
-    "title": "Schwalbe tire selector | Tanzanite",
-    "description": "Search the sourced Schwalbe tire candidate catalog by model, Article No., ETRTO, or inch designation."
+    "title": "Selettore di pneumatici Schwalbe |Tanzanite",
+    "description": "Cerca nel catalogo dei pneumatici Schwalbe candidati per modello, codice articolo, ETRTO o designazione in pollici."
   },
-  "kicker": "Official catalog lookup",
-  "title": "Schwalbe tire selector",
+  "kicker": "Ricerca catalogo ufficiale",
+  "title": "Selettore pneumatici Schwalbe",
   "sectionTabs": {
-    "label": "Page sections",
-    "intro": "Introduction",
-    "search": "Search"
+    "label": "Sezioni di pagina",
+    "intro": "Introduzione",
+    "search": "Cerca"
   },
-  "wheelSizeTabsLabel": "Wheel size navigation",
-  "allWheelSizes": "All wheel sizes",
-  "multipleWheelSizes": "Multiple wheel sizes selected",
-  "wheelSizeDialogTitle": "Select wheel size",
-  "wheelSizeDialogClose": "Close wheel size selector",
+  "wheelSizeTabsLabel": "Navigazione dimensioni ruota",
+  "allWheelSizes": "Tutte le dimensioni delle ruote",
+  "multipleWheelSizes": "Sono state selezionate più dimensioni di ruote",
+  "wheelSizeDialogTitle": "Seleziona la misura della ruota",
+  "wheelSizeDialogClose": "Chiudi il selettore della dimensione della ruota",
   "wheelSizeTabOption": "{diameter}\" · BSD {bsd} mm",
   "wheelSizeCard": "{diameter}\" · BSD {bsd} mm · ETRTO {etrto}",
   "search": {
-    "label": "Search the catalog",
-    "placeholder": "Model, Article No., ETRTO, or inch size",
-    "submit": "Search",
-    "clear": "Clear search",
-    "active": "Search: {term}"
+    "label": "Cerca nel catalogo",
+    "placeholder": "Modello, codice articolo, ETRTO o dimensioni in pollici",
+    "submit": "Cerca",
+    "clear": "Cancella ricerca",
+    "active": "Cerca: {term}"
   },
   "filters": {
-    "tireWidthMin": "Min",
-    "tireWidthMax": "Max",
-    "model": "Model",
-    "allModels": "All models",
-    "catalogFilters": "Filter catalog",
-    "tireWidth": "Tire width",
-    "clearTireWidth": "Clear tire width",
-    "wheelSize": "Wheel size (BSD)",
+    "tireWidthMin": "Minimo",
+    "tireWidthMax": "Massimo",
+    "model": "Modello",
+    "allModels": "Tutti i modelli",
+    "catalogFilters": "Catalogo filtri",
+    "tireWidth": "Larghezza pneumatico",
+    "clearTireWidth": "Larghezza libera del pneumatico",
+    "wheelSize": "Dimensioni ruota (BSD)",
     "wheelSizeOption": "{diameter}\" (BSD {bsd} mm)",
-    "beadSeatDiameter": "Wheel rim diameter (BSD)",
-    "minimumLoad": "Carico minimo per pneumatico",
-    "minimumLoadHint": "Il valore viene confrontato con il carico ufficiale di un singolo pneumatico. Non è un limite di peso del ciclista: il carico di ciclista, bici e attrezzatura si distribuisce tra pneumatico anteriore e posteriore.",
-    "casingConstruction": "Casing construction",
-    "radialGroup": "Casing orientation",
-    "radialAll": "ALL",
-    "radial": "Radial",
-    "bead": "Bead",
-    "beadAll": "ALL",
-    "seal": "Seal",
-    "sealAll": "ALL",
-    "eBikeRating": "E-Bike marking",
-    "eBikeRatingAll": "ALL",
-    "eBikeUnrated": "No E-Bike marking listed",
-    "color": "Color",
-    "compound": "Compound",
-    "clearFilters": "Clear filters",
-    "sortWeightAscendingAria": "Sort by weight, light to heavy",
-    "sortWeightDescendingAria": "Sort by weight, heavy to light",
+    "beadSeatDiameter": "Diametro del cerchione (BSD)",
+    "minimumLoad": "Capacità di carico minima del pneumatico",
+    "minimumLoadHint": "Rispetto al carico ufficiale per uno pneumatico. Questo non è un limite di peso del ciclista; i carichi del ciclista, della bici e dell'attrezzatura sono condivisi dai pneumatici anteriori e posteriori.",
+    "casingConstruction": "Costruzione della cassa",
+    "radialGroup": "Orientamento della cassa",
+    "radialAll": "TUTTI",
+    "radial": "Radiale",
+    "bead": "Perlina",
+    "beadAll": "TUTTI",
+    "seal": "Sigillo",
+    "sealAll": "TUTTI",
+    "eBikeRating": "Marcatura bici elettrica",
+    "eBikeRatingAll": "TUTTI",
+    "eBikeUnrated": "Nessun contrassegno E-Bike elencato",
+    "color": "Colore",
+    "compound": "Composto",
+    "clearFilters": "Cancella filtri",
+    "sortWeightAscendingAria": "Ordina per peso, da leggero a pesante",
+    "sortWeightDescendingAria": "Ordina per peso, da pesante a leggero",
     "openFilters": "Filtri",
-    "dialogTitle": "Filtra il catalogo",
+    "dialogTitle": "Catalogo filtri",
     "closeFilters": "Chiudi filtri",
     "showResults": "Mostra risultati",
-    "activeCount": "{count} attivi",
-    "groupDimensions": "Dimensioni",
-    "groupCapacity": "Carico e uso",
-    "groupConstruction": "Struttura",
-    "groupAppearance": "Colore e mescola",
-    "selectedCount": "{count} selezionati"
+    "activeCount": "{count} attivo",
+    "groupDimensions": "Taglia",
+    "groupCapacity": "Carica e utilizza",
+    "groupConstruction": "Costruzione",
+    "groupAppearance": "Colore e composto",
+    "selectedCount": "{count} selezionato"
   },
   "rimWidth": {
-    "recommendationLabel": "Engineering best-fit rim inner-width options",
-    "referenceLabel": "Engineering reference rim inner width",
-    "hooked": "Hooked rim",
-    "hookless": "Hookless rim",
-    "noRecommendation": "No exact recommendation for this tire width",
-    "sourceNote": "These inner-width options come from the shared engineering model. The Hookless row appears only when Schwalbe explicitly supports the model. Check the exact rim maker's tire, pressure, and Hookless requirements before fitting."
+    "recommendationLabel": "Opzioni di larghezza interna del cerchio più adatte all'ingegneria",
+    "referenceLabel": "Larghezza interna del cerchio di riferimento tecnico",
+    "hooked": "Cerchio uncinato",
+    "hookless": "Cerchio senza gancio",
+    "noRecommendation": "Nessuna raccomandazione esatta per questa larghezza di pneumatico",
+    "sourceNote": "Queste opzioni di larghezza interna provengono dal modello di progettazione condivisa. La riga Hookless viene visualizzata solo quando Schwalbe supporta esplicitamente il modello. Controllare i requisiti esatti di pneumatici, pressione e Hookless del produttore del cerchio prima del montaggio."
   },
-  "summary": "{count} candidate records · page {page} of {totalPages}",
+  "summary": "{count} record dei candidati · pagina {page} di {totalPages}",
   "pagination": {
-    "label": "Catalog pages",
-    "previous": "Previous catalog page",
-    "next": "Next catalog page"
+    "label": "Pagine del catalogo",
+    "previous": "Pagina precedente del catalogo",
+    "next": "Pagina successiva del catalogo"
   },
   "states": {
-    "loading": "Loading the official catalog snapshot…",
-    "error": "The catalog could not be loaded right now.",
-    "retry": "Try again",
-    "empty": "No catalog candidates are available.",
-    "noResults": "No candidates match this single search term.",
-    "noFilterResults": "No candidates match these filters.",
-    "clearDrawerFilters": "Clear drawer filters"
+    "loading": "Caricamento dell'istantanea del catalogo ufficiale…",
+    "error": "Impossibile caricare il catalogo in questo momento.",
+    "retry": "Riprova",
+    "empty": "Non sono disponibili candidati al catalogo.",
+    "noResults": "Nessun candidato corrisponde a questo singolo termine di ricerca.",
+    "noFilterResults": "Nessun candidato corrisponde a questi filtri.",
+    "clearDrawerFilters": "Cancella filtri cassetto"
   },
   "status": {
-    "listed": "Store product exists",
-    "candidate": "Catalog candidate"
+    "listed": "Il prodotto del negozio esiste",
+    "candidate": "Candidato al catalogo"
   },
   "fields": {
-    "weight": "Weight",
-    "pressure": "Pressure",
-    "load": "Load",
+    "weight": "Peso",
+    "pressure": "Pressione",
+    "load": "Carica",
     "epi": "EPI",
-    "version": "Version",
-    "compound": "Compound",
-    "bead": "Bead",
-    "eBike": "E-Bike",
-    "color": "Color",
-    "seal": "Seal",
-    "tread": "Tread",
+    "version": "Versione",
+    "compound": "Composto",
+    "bead": "Perlina",
+    "eBike": "Bicicletta elettrica",
+    "color": "Colore",
+    "seal": "Sigillo",
+    "tread": "Battistrada",
     "ean": "EAN"
   },
   "common": {
-    "notProvided": "Not provided"
+    "notProvided": "Non fornito"
   },
   "source": {
-    "checked": "Source checked {date}"
+    "checked": "Sorgente controllata {date}"
   },
   "telemetry": {
-    "kicker": "Data boundary",
-    "title": "How to read these results",
-    "body": "The catalog is an official-source candidate snapshot. A catalog match is not a promise that the item is in stock or compatible with a particular rim.",
+    "kicker": "Limite dei dati",
+    "title": "Come leggere questi risultati",
+    "body": "Il catalogo è un'istantanea del candidato di origine ufficiale. Una corrispondenza nel catalogo non garantisce che l'articolo sia disponibile o compatibile con un particolare cerchio.",
     "points": {
-      "catalog": "Candidate facts come from the stored Schwalbe product-page snapshot.",
-      "sales": "The status chip only reports whether a matching store Product exists; prices and stock are not invented for candidates.",
-      "compatibility": "ETRTO, pressure, and construction values are shown as source facts and do not produce a Hookless or rim-compatibility verdict."
+      "catalog": "I dati sui candidati provengono dall'istantanea memorizzata della pagina del prodotto Schwalbe.",
+      "sales": "Il chip di stato segnala solo se esiste un prodotto del negozio corrispondente; i prezzi e le azioni non sono inventati per i candidati.",
+      "compatibility": "I valori ETRTO, pressione e costruzione sono indicati come dati di partenza e non producono un verdetto sulla compatibilità del cerchio o del sistema Hookless."
     }
   },
   "telemetryGuide": {
-    "kicker": "SCHWALBE TELEMETRY GUIDE",
-    "title": "2025/2026 technology guide",
-    "subtitle": "Radial casing · protection constructions · ADDIX compounds · Green Marathon materials — explained from official source notes.",
-    "badge": "Official technology notes",
-    "tabListLabel": "Technology topics",
-    "mobileGroupListLabel": "Technology topic groups",
-    "mobileGroupLabel": "Show technology topic group {group}",
-    "collapse": "Collapse guide ▲",
-    "expand": "Expand guide ▼",
-    "disclaimer": "Technical names and descriptions follow the cited official source notes. Model-specific specifications should be verified on the relevant official product page; a technology name alone is not a universal safety or purchase recommendation.",
+    "kicker": "GUIDA ALLA TELEMETRIA SCHWALBE",
+    "title": "Guida tecnologica 2025/2026",
+    "subtitle": "Carcassa radiale · costruzioni di protezione · mescole ADDIX · materiali Green Marathon - spiegato dalle note della fonte ufficiale.",
+    "badge": "Note tecnologiche ufficiali",
+    "tabListLabel": "Argomenti tecnologici",
+    "mobileGroupListLabel": "Gruppi di argomenti tecnologici",
+    "mobileGroupLabel": "Mostra gruppo di argomenti tecnologici {group}",
+    "collapse": "Guida alla compressione ▲",
+    "expand": "Espandi guida ▼",
+    "disclaimer": "I nomi tecnici e le descrizioni seguono le note della fonte ufficiale citata. Le specifiche specifiche del modello devono essere verificate sulla pagina ufficiale del prodotto pertinente; il solo nome della tecnologia non costituisce una raccomandazione universale per la sicurezza o l'acquisto.",
     "tabs": {
-      "radial": "Radial casing",
-      "casing": "Casing construction",
+      "radial": "Carter radiale",
+      "casing": "Costruzione della cassa",
       "green": "Green Marathon",
-      "protection": "Protection Level 1–7",
-      "addix": "ADDIX / Compound",
-      "color": "Color",
-      "compound": "Compound"
+      "protection": "Livello di protezione 1–7",
+      "addix": "ADDIX / Composto",
+      "color": "Colore",
+      "compound": "Composto"
     },
     "radial": {
-      "label": "Radial casing · official structure",
-      "title": "What changes in a Radial casing",
-      "note": "Schwalbe describes a blunter, near-90° thread angle instead of the roughly 45° cross-ply layout. The casing can deform more selectively and maintain ground contact; at the same air pressure, the contact area is approximately 30% larger. The larger contact area can slightly increase rolling resistance, so the result depends on the model, tread, and setup.",
+      "label": "Carter radiale · struttura ufficiale",
+      "title": "Cosa cambia in una carcassa Radial",
+      "note": "Schwalbe descrive un angolo di filettatura più smussato, vicino a 90° invece del layout a strati incrociati di circa 45°. L'involucro può deformarsi in modo più selettivo e mantenere il contatto con il suolo; a parità di pressione dell'aria l'area di contatto è maggiore di circa il 30%. L'area di contatto più ampia può aumentare leggermente la resistenza al rotolamento, quindi il risultato dipende dal modello, dal battistrada e dalla configurazione.",
       "items": {
         "casing": {
-          "title": "Thread angle",
-          "body": "Traditional bicycle cross-ply casings use an angle of roughly 45°. Radial casing uses a blunter angle approaching 90° while retaining the casing layers and material thickness."
+          "title": "Angolo della filettatura",
+          "body": "Le tradizionali carcasse a tele incrociate delle biciclette utilizzano un angolo di circa 45°. L'involucro radiale utilizza un angolo più smussato che si avvicina a 90° pur mantenendo gli strati dell'involucro e lo spessore del materiale."
         },
         "contact": {
-          "title": "Selective deformation",
-          "body": "The casing can deform more selectively under the tread and keep more rubber in contact with the ground. Schwalbe reports approximately 30% more contact area at the same air pressure."
+          "title": "Deformazione selettiva",
+          "body": "La carcassa può deformarsi in modo più selettivo sotto il battistrada e mantenere più gomma a contatto con il terreno. Schwalbe riporta circa il 30% in più di area di contatto alla stessa pressione dell'aria."
         },
         "tradeoff": {
-          "title": "Practical trade-off",
-          "body": "The larger contact area can slightly increase rolling resistance. Actual grip, comfort, and control depend on the model, tread, pressure, and riding setup."
+          "title": "Compromesso pratico",
+          "body": "L'area di contatto più ampia può aumentare leggermente la resistenza al rotolamento. L'aderenza, il comfort e il controllo effettivi dipendono dal modello, dal battistrada, dalla pressione e dalla configurazione di guida."
         }
       }
     },
     "casing": {
-      "label": "Casing construction · catalog glossary",
-      "title": "What the Schwalbe casing construction values mean",
-      "note": "These eight values are the reviewed casing-construction tokens extracted from the catalog version label. They describe the construction or intended-use direction; they are not a universal quality ranking. Radial, V-Guard, RaceGuard, and other protection tokens are separate constructions and remain explained in their own topics.",
+      "label": "Costruzione dell'involucro · Glossario del catalogo",
+      "title": "Cosa significano i valori di costruzione della carcassa Schwalbe",
+      "note": "Questi otto valori sono i token di costruzione dell'involucro revisionati estratti dall'etichetta della versione del catalogo. Descrivono la direzione di costruzione o di destinazione d'uso; non sono una classifica di qualità universale. Radial, V-Guard, RaceGuard e altri token di protezione sono costruzioni separate e rimangono spiegati nei rispettivi argomenti.",
       "items": {
         "superRace": {
-          "title": "Race-oriented casing",
-          "body": "A light and supple casing direction for racing-focused models. The exact puncture layer, compound, pressure range, and intended use still come from the complete model specification."
+          "title": "Carcassa orientata alle gare",
+          "body": "Una direzione della carcassa leggera ed elastica per modelli focalizzati sulle corse. L'esatto strato di foratura, la mescola, l'intervallo di pressione e l'uso previsto provengono ancora dalle specifiche complete del modello."
         },
         "superGround": {
-          "title": "Balanced cross-country casing",
-          "body": "A balanced construction direction for cross-country and all-round off-road riding, combining low weight with support and everyday durability."
+          "title": "Carcassa da fondo bilanciata",
+          "body": "Una direzione costruttiva equilibrata per la guida cross-country e fuoristrada a tutto tondo, che combina peso ridotto con supporto e durata quotidiana."
         },
         "superTrail": {
-          "title": "Trail-support casing",
-          "body": "A trail-oriented construction direction with more emphasis on casing support and durability for technical off-road riding."
+          "title": "Carter porta-sentiero",
+          "body": "Una direzione costruttiva orientata al trail con maggiore enfasi sul supporto della carcassa e sulla durata per la guida fuoristrada tecnica."
         },
         "superDownhill": {
-          "title": "Downhill and gravity casing",
-          "body": "A reinforced gravity/downhill construction direction for demanding impacts and aggressive downhill use."
+          "title": "Custodia da discesa e gravità",
+          "body": "Una direzione di costruzione rinforzata per gravità/discesa per impatti impegnativi e uso aggressivo in discesa."
         },
         "trail": {
-          "title": "TRAIL family label",
-          "body": "The catalog label for a Schwalbe Trail-family construction. It identifies the product family direction; it is not a cross-family performance grade."
+          "title": "Marchio della famiglia TRAIL",
+          "body": "L'etichetta del catalogo per una costruzione della famiglia Schwalbe Trail. Identifica la direzione della famiglia di prodotto; non è un grado di prestazione trasversale alla famiglia."
         },
         "trailPro": {
-          "title": "TRAIL PRO family label",
-          "body": "The catalog label for a Trail Pro construction. PRO belongs to this family name and must not be read as a universal ranking across all Schwalbe casings."
+          "title": "Etichetta della famiglia TRAIL PRO",
+          "body": "L'etichetta del catalogo per una costruzione Trail Pro. PRO appartiene a questo nome di famiglia e non deve essere letta come una classifica universale per tutte le carcasse Schwalbe."
         },
         "gravity": {
-          "title": "GRAVITY family label",
-          "body": "The catalog label for a gravity-oriented construction family. It points to demanding gravity and enduro use, while the exact construction remains model-specific."
+          "title": "Etichetta della famiglia GRAVITY",
+          "body": "L'etichetta di catalogo per una famiglia di costruzioni orientate alla gravità. Punta alla gravità impegnativa e all'uso enduro, mentre la costruzione esatta rimane specifica del modello."
         },
         "gravityPro": {
-          "title": "GRAVITY PRO family label",
-          "body": "The catalog label for a Gravity Pro construction. PRO is part of the family name, not a universal grade; check the exact model, size, compound, pressure, and protection details."
+          "title": "Etichetta della famiglia GRAVITY PRO",
+          "body": "L'etichetta del catalogo per una costruzione Gravity Pro. PRO fa parte del nome della famiglia, non è un grado universale; controlla l'esatto modello, dimensione, mescola, pressione e dettagli di protezione."
         }
       }
     },
     "green": {
-      "label": "Green Marathon · materials and protection",
-      "title": "What the Green Marathon construction uses",
-      "note": "These cards summarize the official Green Marathon product-page notes. This guide is independent of product records and can be reused wherever the technology needs an explanation.",
+      "label": "Green Marathon · materiali e protezioni",
+      "title": "Cosa utilizza la costruzione Green Marathon",
+      "note": "Queste schede riassumono le note ufficiali della pagina prodotto della Green Marathon. Questa guida è indipendente dalle registrazioni del prodotto e può essere riutilizzata ovunque la tecnologia necessiti di una spiegazione.",
       "items": {
         "compound": {
           "title": "ADDIX Eco",
-          "body": "The compound notes include recycled industrial carbon black (rCB) and 100% natural rubber."
+          "body": "Le note della mescola includono nerofumo industriale riciclato (rCB) e gomma naturale al 100%."
         },
         "naturalRubber": {
-          "title": "Natural rubber",
-          "body": "The product page identifies Fair Rubber and describes the use of certified natural-rubber materials."
+          "title": "Gomma naturale",
+          "body": "La pagina del prodotto identifica Fair Rubber e descrive l'uso di materiali in gomma naturale certificati."
         },
         "greenGuard": {
           "title": "GreenGuard · 3 mm",
-          "body": "A flexible 3 mm Indian-rubber puncture layer; the page notes that part of the material comes from recycled sources."
+          "body": "Uno strato di foratura flessibile in gomma indiana da 3 mm; la pagina rileva che parte del materiale proviene da fonti riciclate."
         },
         "circularMaterials": {
-          "title": "Recycled or renewable materials",
-          "body": "The official page states that 80% of the materials come from recycled or renewable sources."
+          "title": "Materiali riciclati o rinnovabili",
+          "body": "La pagina ufficiale afferma che l'80% dei materiali proviene da fonti riciclate o rinnovabili."
         }
       }
     },
     "protection": {
-      "label": "Puncture protection · official levels",
-      "title": "Schwalbe Protection Level 1–7",
-      "note": "Schwalbe's official guide presents Protection Levels 1–7, with Super Defense shown as 6+. These are named constructions and reference levels, not a laboratory-wide puncture score; verify the exact construction on the model's official product page.",
+      "label": "Protezione contro le forature · livelli ufficiali",
+      "title": "Livello di protezione Schwalbe 1–7",
+      "note": "La guida ufficiale di Schwalbe presenta i livelli di protezione 1–7, con Super Defense indicato come 6+. Questi sono costruzioni denominate e livelli di riferimento, non un punteggio di puntura a livello di laboratorio; verificare l'esatta costruzione sulla pagina prodotto ufficiale del modello.",
       "items": {
         "level7": {
-          "title": "Level 7 · SmartGuard / Smart DualGuard",
-          "body": "SmartGuard uses an approximately 5 mm insert made from highly elastic special rubber. Smart DualGuard combines a 4 mm special-rubber insert with two layers of RaceGuard nylon fabric. Schwalbe uses the Flat-less designation for these technologies, while noting that a puncture can never be ruled out completely."
+          "title": "Livello 7 · SmartGuard / Smart DualGuard",
+          "body": "SmartGuard utilizza un inserto di circa 5 mm realizzato in gomma speciale altamente elastica. Smart DualGuard combina un inserto in gomma speciale da 4 mm con due strati di tessuto in nylon RaceGuard. Schwalbe utilizza la designazione Flat-less per queste tecnologie, pur sottolineando che una foratura non può mai essere esclusa completamente."
         },
         "level6Plus": {
-          "title": "Level 6+ · Super Defense",
-          "body": "A reinforced construction with a 6-ply, 67 EPI double carcass, described for reliable puncture protection under high loads and for cargo bikes."
+          "title": "Livello 6+ · Super Defense",
+          "body": "Una costruzione rinforzata con una doppia carcassa a 6 strati, 67 EPI, descritta per una protezione affidabile dalle forature sotto carichi elevati e per le bici da carico."
         },
         "level6": {
-          "title": "Level 6 · Double Defense",
-          "body": "Combined protection under the tread and on the sidewalls. Official variants include DD V-Guard, DD GreenGuard, and DD RaceGuard with Snake-Skin sidewall fabric."
+          "title": "Livello 6 · Double Defense",
+          "body": "Protezione combinata sotto il battistrada e sui fianchi. Le varianti ufficiali includono DD V-Guard, DD GreenGuard e DD RaceGuard con tessuto Snake-Skin sui fianchi."
         },
         "level5": {
-          "title": "Level 5 · V-Guard / GreenGuard / RaceGuard",
-          "body": "V-Guard is a lightweight, cut-resistant high-tech fiber belt. GreenGuard is a 3 mm natural-rubber insert with recycled material. RaceGuard is listed in this official level section; its detailed construction is the two-layer nylon belt described at Level 4."
+          "title": "Livello 5 · V-Guard / GreenGuard / RaceGuard",
+          "body": "V-Guard è una cintura in fibra high-tech leggera e resistente al taglio. GreenGuard è un inserto in gomma naturale da 3 mm con materiale riciclato. RaceGuard è elencato in questa sezione del livello ufficiale; la sua costruzione dettagliata è la cintura in nylon a due strati descritta al Livello 4."
         },
         "level4": {
-          "title": "Level 4 · RaceGuard",
-          "body": "A puncture-protection belt made from two layers of double-layered nylon fabric for fast and light tires."
+          "title": "Livello 4 · RaceGuard",
+          "body": "Una cintura antiforatura composta da due strati di tessuto di nylon a doppio strato per pneumatici veloci e leggeri."
         },
         "level3": {
-          "title": "Level 3 · K-Guard",
-          "body": "A puncture-protection insert made from fiber-reinforced natural rubber."
+          "title": "Livello 3 · K-Guard",
+          "body": "Un inserto antiforatura realizzato in gomma naturale rinforzata con fibre."
         },
         "level2": {
-          "title": "Level 2 · 67 EPI carcass",
-          "body": "The official guide lists a 67 EPI carcass as this reference level. EPI describes the casing's thread density; it is not a universal puncture guarantee."
+          "title": "Livello 2 · Carcassa 67 EPI",
+          "body": "La guida ufficiale elenca una carcassa da 67 EPI come livello di riferimento. L'EPI descrive la densità del filo dell'involucro; non è una garanzia di foratura universale."
         },
         "level1": {
-          "title": "Level 1 · 50 EPI carcass",
-          "body": "The official guide lists a 50 EPI carcass as its base reference level. EPI describes casing construction and should not be read as a standalone safety rating."
+          "title": "Livello 1 · Carcassa 50 EPI",
+          "body": "La guida ufficiale elenca una carcassa da 50 EPI come livello di riferimento di base. L'EPI descrive la struttura dell'involucro e non deve essere letta come una valutazione di sicurezza a sé stante."
         }
       },
       "extra": {
-        "title": "PunctureGuard · separately named construction",
-        "body": "Schwalbe describes PunctureGuard as a 3 mm puncture-protection insert for the entry-level segment. The page presents it separately; this guide does not force it into a numbered level."
+        "title": "PunctureGuard · struttura denominata separatamente",
+        "body": "Schwalbe descrive PunctureGuard come un inserto di protezione contro le forature da 3 mm per il segmento entry-level. La pagina lo presenta separatamente; questa guida non lo forza in un livello numerato."
       }
     },
     "addix": {
-      "label": "ADDIX compounds · official descriptions",
-      "title": "ADDIX compound families and visual line guide",
-      "note": "These seven cards preserve the named ADDIX and endurance lines used across Schwalbe's official product material. The colors are visual markers for this guide, not a separate certification or a universal performance scale. A product may use another compound name; verify the exact model page.",
+      "label": "Mescole ADDIX · descrizioni ufficiali",
+      "title": "Famiglie di composti ADDIX e guida visiva alle linee",
+      "note": "Queste sette carte preservano il nome ADDIX e le linee di resistenza utilizzate nel materiale ufficiale del prodotto Schwalbe. I colori sono indicatori visivi per questa guida, non una certificazione separata o una scala di prestazione universale. Un prodotto può utilizzare un altro nome composto; verificare la pagina del modello esatto.",
       "items": {
         "race": {
           "title": "ADDIX Race",
-          "body": "A named compound used on selected race-oriented product pages. The model page remains the source for its exact casing, tread, size, and intended use."
+          "body": "Un composto con nome utilizzato su pagine di prodotti selezionati orientati alle razze. La pagina del modello rimane la fonte per l'esatta carcassa, battistrada, dimensioni e uso previsto."
         },
         "fourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named compound used on selected all-season road and touring products. The name alone is not a universal temperature or wet-grip rating."
+          "body": "Un composto con nome utilizzato su prodotti stradali e da turismo selezionati per tutte le stagioni. Il nome da solo non è una valutazione universale della temperatura o dell'aderenza sul bagnato."
         },
         "speed": {
           "title": "ADDIX Speed",
-          "body": "Designed for efficient, fast off-road riding, with low rolling resistance and high durability while retaining damping and grip."
+          "body": "Progettato per una guida fuoristrada efficiente e veloce, con bassa resistenza al rotolamento ed elevata durata pur mantenendo smorzamento e aderenza."
         },
         "speedGrip": {
-          "title": "ADDIX Mid (formerly SpeedGrip)",
-          "body": "Official material now calls this balanced compound Mid (formerly SpeedGrip): low rolling resistance with high damping, good grip, and maximum durability."
+          "title": "ADDIX Mid (precedentemente SpeedGrip)",
+          "body": "Il materiale ufficiale ora chiama questa mescola bilanciata Mid (precedentemente SpeedGrip): bassa resistenza al rotolamento con elevato smorzamento, buona presa e massima durata."
         },
         "soft": {
           "title": "ADDIX Soft",
-          "body": "Offers noticeably more cushioning and grip, with moderate rolling resistance and good durability."
+          "body": "Offre ammortizzazione e grip notevolmente maggiori, con una moderata resistenza al rotolamento e una buona durata."
         },
         "ultraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "Has the highest rolling resistance, with the best damping and maximum grip, even in wet conditions; intended for extreme trails requiring maximum traction and control."
+          "body": "Ha la più alta resistenza al rotolamento, con il miglior smorzamento e la massima aderenza, anche in condizioni di bagnato; destinato a percorsi estremi che richiedono la massima trazione e controllo."
         },
         "endurance": {
           "title": "Endurance Compound",
-          "body": "A named endurance compound found on selected touring and everyday products. It is a compound label, not a mileage promise; actual durability depends on the complete model construction and use."
+          "body": "Un composto di resistenza con nome trovato su prodotti da turismo e di uso quotidiano selezionati. È un'etichetta composta, non una promessa di chilometraggio; la durata effettiva dipende dalla costruzione e dall'utilizzo del modello completo."
         }
       }
     },
     "color": {
-      "label": "Color field · catalog glossary",
-      "title": "Every color value in this catalog",
-      "note": "This tab explains all 21 distinct color values currently present in the seeded catalog. The code-styled text is the original database value; combined labels are single values and describe appearance only.",
-      "valuesTitle": "Color values · 21 entries",
-      "valuesNote": "Color values describe base color, stripes, sidewall, whitewall/gumwall, or reflective elements. They do not change the tire compound, casing, protection, or fit.",
+      "label": "Campo colore · glossario catalogo",
+      "title": "Tutti i valori di colore in questo catalogo",
+      "note": "Questa scheda spiega tutti i 21 valori di colore distinti attualmente presenti nel catalogo seed. Il testo in stile codice è il valore del database originale; le etichette combinate sono valori singoli e descrivono solo l'aspetto.",
+      "valuesTitle": "Valori di colore · 21 voci",
+      "valuesNote": "I valori del colore descrivono il colore di base, le strisce, la parete laterale, la parete bianca/la gomma o gli elementi riflettenti. Non modificano la mescola, la carcassa, la protezione o l'adattamento del pneumatico.",
       "items": {
         "black": {
-          "title": "Black colorway",
-          "body": "A black appearance variant. It describes the visible finish only; it does not identify the compound, casing, or puncture protection."
+          "title": "Colorazione nera",
+          "body": "Una variante dell'aspetto nero. Descrive solo la finitura a vista; non identifica la mescola, la carcassa o la protezione contro le forature."
         },
         "blackCoffeeReflex": {
-          "title": "Black / coffee + Reflex",
-          "body": "A composite appearance label: black and coffee colors plus a reflective element. Read the full value as one catalog variant; the slash and plus signs are part of the source wording."
+          "title": "Nero/caffè + Reflex",
+          "body": "Un'etichetta dall'aspetto composito: i colori nero e caffè più un elemento riflettente. Leggi il valore completo come una variante del catalogo; la barra e i segni più fanno parte della formulazione della fonte."
         },
         "blackBlackReflex": {
-          "title": "Black + BlackReflex",
-          "body": "A black colorway with the discreet black-reflex element. Reflex describes visibility/appearance, not a different rubber compound or protection layer."
+          "title": "Nero + NeroReflex",
+          "body": "Una colorazione nera con il discreto elemento reflex nero. Reflex descrive visibilità/aspetto, non una mescola di gomma o uno strato di protezione diversi."
         },
         "blackReflex": {
-          "title": "Black + Reflex",
-          "body": "A black colorway with a reflective element. It does not imply a different compound, tread, or puncture construction."
+          "title": "Nero + Riflesso",
+          "body": "Una colorazione nera con un elemento riflettente. Ciò non implica una diversa mescola, battistrada o struttura delle forature."
         },
         "blueStripes": {
-          "title": "Blue stripes",
-          "body": "A colorway with blue stripe accents. The stripes are an appearance detail and do not describe the rubber or casing."
+          "title": "Strisce blu",
+          "body": "Una colorazione con accenti di strisce blu. Le strisce sono un dettaglio estetico e non descrivono la gomma o l'involucro."
         },
         "bronze": {
-          "title": "Bronze colorway",
-          "body": "A bronze appearance variant. The color field carries no independent grip, rolling-resistance, or protection rating."
+          "title": "Colorazione bronzo",
+          "body": "Una variante dell'aspetto bronzo. Il campo colorato non ha alcun grado di aderenza, resistenza al rotolamento o protezione indipendente."
         },
         "bronzeSidewall": {
-          "title": "Bronze sidewall",
-          "body": "The sidewall is shown in bronze. This value does not specify the tread color or change the tire structure."
+          "title": "Fianco in bronzo",
+          "body": "La parete laterale è mostrata in bronzo. Questo valore non specifica il colore del battistrada né modifica la struttura del pneumatico."
         },
         "bronzeReflex": {
-          "title": "Bronze + Reflex",
-          "body": "A bronze colorway with a reflective element. Keep both parts because this is one complete catalog value."
+          "title": "Bronzo + Riflesso",
+          "body": "Una colorazione bronzo con un elemento riflettente. Conservare entrambe le parti poiché si tratta di un valore di catalogo completo."
         },
         "brownWhitewallReflex": {
-          "title": "Brown / Whitewall + Reflex",
-          "body": "A composite variant with a brown color scheme, whitewall, and reflective element. It is an appearance configuration, not a compound description."
+          "title": "Marrone / Parete bianca + Reflex",
+          "body": "Una variante composita con combinazione di colori marrone, parete bianca ed elemento riflettente. È una configurazione dell'apparenza, non una descrizione composta."
         },
         "brownReflex": {
-          "title": "Brown + Reflex",
-          "body": "A brown colorway with a reflective element. The value does not specify the rubber formula or protection."
+          "title": "Marrone + Riflesso",
+          "body": "Una colorazione marrone con un elemento riflettente. Il valore non specifica la formula o la protezione della gomma."
         },
         "classic": {
-          "title": "Classic",
-          "body": "A classic colorway label. The source field does not define a universal hue or sidewall layout, so use the model photo/page for the exact appearance."
+          "title": "Classico",
+          "body": "Un'etichetta classica in colorazione. Il campo di origine non definisce una tonalità universale o un layout delle pareti laterali, quindi utilizza la foto/pagina del modello per l'aspetto esatto."
         },
         "cremeReflex": {
-          "title": "Creme + Reflex",
-          "body": "A creme colorway with a reflective element. The original spelling “Creme” is preserved from the catalog."
+          "title": "Crema + Riflesso",
+          "body": "Una colorazione crema con un elemento riflettente. L'ortografia originale \"Creme\" è conservata dal catalogo."
         },
         "greyStripes": {
-          "title": "Grey stripes",
-          "body": "A colorway with grey stripe accents. It is an appearance label only."
+          "title": "Strisce grigie",
+          "body": "Una colorazione con accenti di strisce grigie. È solo un'etichetta di aspetto."
         },
         "greyBlack": {
-          "title": "Grey / Black",
-          "body": "A grey-and-black color combination. It does not describe a two-part rubber compound."
+          "title": "Grigio / Nero",
+          "body": "Una combinazione di colori grigio e nero. Non descrive una mescola di gomma in due parti."
         },
         "gumwall": {
-          "title": "Gumwall",
-          "body": "A gumwall-style natural-rubber/tan sidewall appearance. The field does not change the casing, bead, or puncture construction."
+          "title": "Muro di gomma",
+          "body": "Aspetto in gomma naturale/marrone chiaro in stile gumwall. Il campo non modifica la struttura della carcassa, del tallone o della foratura."
         },
         "redStripes": {
-          "title": "Red stripes",
-          "body": "A colorway with red stripe accents. The stripes do not identify the compound."
+          "title": "Strisce rosse",
+          "body": "Una colorazione con accenti di strisce rosse. Le strisce non identificano il composto."
         },
         "transparentSidewall": {
-          "title": "Transparent sidewall",
-          "body": "A transparent or translucent sidewall appearance. The tread color and the rubber compound are separate fields."
+          "title": "Fianco trasparente",
+          "body": "Un aspetto del fianco trasparente o traslucido. Il colore del battistrada e la mescola della gomma sono campi separati."
         },
         "whiteStripes": {
-          "title": "White stripes",
-          "body": "A colorway with white stripe accents. It is not a grip or protection rating."
+          "title": "Strisce bianche",
+          "body": "Una colorazione con accenti di strisce bianche. Non è un indice di presa o di protezione."
         },
         "whiteBordeaux": {
-          "title": "White / Bordeaux",
-          "body": "A white-and-Bordeaux color combination. Read it as an appearance variant, not as two compounds."
+          "title": "Bianco / Bordeaux",
+          "body": "Una combinazione di colori bianco e bordeaux. Leggilo come una variante estetica, non come due composti."
         },
         "whitewall": {
-          "title": "Whitewall",
-          "body": "A white sidewall appearance. The tread color, compound, and protection remain separate specifications."
+          "title": "Parete bianca",
+          "body": "Un aspetto del fianco bianco. Il colore del battistrada, la mescola e la protezione rimangono specifiche separate."
         },
         "whitewallReflex": {
-          "title": "Whitewall + Reflex",
-          "body": "A white sidewall with a reflective element. Both details belong to the same complete color value."
+          "title": "Parete bianca + riflesso",
+          "body": "Un fianco bianco con un elemento riflettente. Entrambi i dettagli appartengono allo stesso valore di colore completo."
         }
       }
     },
     "compound": {
-      "label": "Compound field · catalog glossary",
-      "title": "Every compound value in this catalog",
-      "note": "This tab explains all 23 distinct compound values currently present in the seeded catalog. The original database value is preserved; similar spellings are kept separate instead of being silently merged.",
-      "valuesTitle": "Compound values · 23 entries",
-      "valuesNote": "These values include branded ADDIX names, use-specific codes, and older/raw labels. Use the exact value to identify a model variant, then check the complete model specification.",
+      "label": "Campo composto · glossario del catalogo",
+      "title": "Ogni valore composto in questo catalogo",
+      "note": "Questa scheda spiega tutti i 23 valori composti distinti attualmente presenti nel catalogo seed. Il valore del database originale viene conservato; ortografie simili vengono mantenute separate invece di essere unite silenziosamente.",
+      "valuesTitle": "Valori composti · 23 voci",
+      "valuesNote": "Questi valori includono nomi ADDIX con marchio, codici specifici per l'uso ed etichette più vecchie/non elaborate. Utilizza il valore esatto per identificare una variante del modello, quindi controlla le specifiche complete del modello.",
       "items": {
         "addix": {
           "title": "ADDIX",
-          "body": "The base ADDIX family label in the source catalog. It does not say whether the model uses Speed, Soft, Race, E, or another specific ADDIX variant; check the complete model record."
+          "body": "L'etichetta della famiglia ADDIX di base nel catalogo di origine. Non dice se il modello utilizza Speed, Soft, Race, E o un'altra variante ADDIX specifica; controllare il record completo del modello."
         },
         "addix365": {
           "title": "ADDIX 365",
-          "body": "A compound label used by 365-series models. “365” identifies the product family; it is not a standalone winter-temperature or wet-grip rating."
+          "body": "Un'etichetta composta utilizzata dai modelli della serie 365.“365” identifica la famiglia di prodotto; non è una valutazione autonoma della temperatura invernale o dell'aderenza sul bagnato."
         },
         "addixFourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named four-season compound used by selected road and training tires. Read it as a model family label, not a universal temperature or weather guarantee."
+          "body": "Una mescola denominata quattro stagioni utilizzata da pneumatici da strada e da allenamento selezionati. Leggilo come un'etichetta di famiglia di modelli, non come una garanzia universale sulla temperatura o sul tempo."
         },
         "addixE": {
           "title": "ADDIX E",
-          "body": "An e-bike-oriented ADDIX compound. Official product notes describe it as optimized for durability, low rolling resistance, and grip at higher speed; E-25/E-50 ratings are separate fields."
+          "body": "Una mescola ADDIX orientata alle e-bike. Le note ufficiali del prodotto lo descrivono come ottimizzato per durata, bassa resistenza al rotolamento e aderenza a velocità più elevate; Le classificazioni E-25/E-50 sono campi separati."
         },
         "addixEco": {
           "title": "ADDIX Eco",
-          "body": "The compound label used by Green Marathon. Official notes associate this product with recycled industrial carbon black and natural rubber; it is not interchangeable with ADDIX Green or Green Compound."
+          "body": "L'etichetta composita utilizzata da Green Marathon. Le note ufficiali associano questo prodotto al nerofumo industriale riciclato e alla gomma naturale; non è intercambiabile con ADDIX Green o Green Compound."
         },
         "addixGreen": {
           "title": "ADDIX Green",
-          "body": "A named compound value used by models such as Marathon Racer. The catalog does not define it as the same value as ADDIX Eco or Green Compound, so preserve the original label."
+          "body": "Un valore composto denominato utilizzato da modelli come Marathon Racer. Il catalogo non lo definisce con lo stesso valore di ADDIX Eco o Green Compound, quindi conservare l'etichetta originale."
         },
         "addixRace": {
           "title": "ADDIX Race",
-          "body": "A race-oriented compound used by PRO One and other performance models. The exact casing, tread, and tubeless construction still come from the model record."
+          "body": "Una mescola orientata alla gara utilizzata da PRO One e altri modelli ad alte prestazioni. L'esatta struttura della carcassa, del battistrada e della costruzione tubeless provengono ancora dal record del modello."
         },
         "addixSoft": {
           "title": "ADDIX Soft",
-          "body": "A softer ADDIX option. Official family notes describe more damping and grip, with more rolling resistance than speed-focused options; it is not a standalone safety rating."
+          "body": "Un'opzione ADDIX più morbida. Le note ufficiali della famiglia descrivono più smorzamento e aderenza, con maggiore resistenza al rotolamento rispetto alle opzioni focalizzate sulla velocità; non è una valutazione di sicurezza autonoma."
         },
         "addixSpeed": {
           "title": "ADDIX Speed",
-          "body": "A speed-focused ADDIX option. Official family notes describe low rolling resistance and high durability while retaining grip and damping; exact behavior depends on the model."
+          "body": "Un'opzione ADDIX incentrata sulla velocità. Le note ufficiali della famiglia descrivono una bassa resistenza al rotolamento e un'elevata durata pur mantenendo aderenza e smorzamento; il comportamento esatto dipende dal modello."
         },
         "addixSpeedGrip": {
           "title": "ADDIX SpeedGrip",
-          "body": "The original catalog value. Current Schwalbe material may describe the related balanced family as Mid (formerly SpeedGrip); keep this exact database value when identifying a variant."
+          "body": "Il valore di catalogo originale. L'attuale materiale Schwalbe può descrivere la relativa famiglia bilanciata come Mid (precedentemente SpeedGrip); mantenere questo esatto valore del database quando si identifica una variante."
         },
         "addixUltraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "A very soft ADDIX option. Official family notes describe maximum damping and grip, including in wet conditions, with the highest rolling resistance; intended use depends on the model."
+          "body": "Un'opzione ADDIX molto morbida. Le note ufficiali della famiglia descrivono il massimo smorzamento e aderenza, anche in condizioni di bagnato, con la massima resistenza al rotolamento; l'uso previsto dipende dal modello."
         },
         "blackNRoll": {
           "title": "Black'n'Roll",
-          "body": "An urban/wheelchair compound label. Official product notes describe a durable, non-marking tread that does not leave black abrasion marks on indoor floors."
+          "body": "Un'etichetta composta da urbano/sedie a rotelle. Le note ufficiali del prodotto descrivono un battistrada durevole e antitraccia che non lascia segni neri di abrasione sui pavimenti interni."
         },
         "endurance": {
-          "title": "Endurance",
-          "body": "An endurance-oriented compound label used by selected touring and everyday models. It suggests a durability priority but is not a mileage promise."
+          "title": "Resistenza",
+          "body": "Un'etichetta composta orientata alla resistenza utilizzata da modelli touring selezionati e per tutti i giorni. Suggerisce una priorità di durabilità ma non è una promessa di chilometraggio."
         },
         "grc": {
           "title": "GRC",
-          "body": "An unexpanded catalog code found on wheelchair-oriented models such as Marathon Plus Wheelchair and DownTown. The source data gives no universal expansion, so use it as a model-specific compound code."
+          "body": "Un codice di catalogo non espanso trovato su modelli orientati alla sedia a rotelle come Marathon Plus Wheelchair e DownTown. I dati di origine non forniscono un'espansione universale, quindi utilizzali come codice composto specifico del modello."
         },
         "greenCompound": {
           "title": "Green Compound",
-          "body": "An official sustainable compound label. Schwalbe describes polymers made from renewable and recycled raw materials and says it is used on a black tread; do not merge it with ADDIX Green or ADDIX Eco."
+          "body": "Un'etichetta ufficiale per composti sostenibili. Schwalbe descrive i polimeri realizzati con materie prime rinnovabili e riciclate e afferma che vengono utilizzati su un battistrada nero; non unirlo con ADDIX Green o ADDIX Eco."
         },
         "mid": {
-          "title": "MID",
-          "body": "A raw uppercase catalog label for a mid or balanced compound. It is not automatically the same database value as ADDIX SpeedGrip or ADDIX Mid; follow the exact model page."
+          "title": "MEDIA",
+          "body": "Un'etichetta di catalogo maiuscola grezza per un composto medio o bilanciato. Non è automaticamente lo stesso valore del database di ADDIX SpeedGrip o ADDIX Mid; seguire la pagina del modello esatto."
         },
         "sbc": {
           "title": "SBC",
-          "body": "A raw catalog compound used by selected city and comfort models such as Big Ben and Fat Frank. The supplied catalog publishes no universal expansion or performance scale, so treat SBC as an exact model label."
+          "body": "Un composto da catalogo grezzo utilizzato da modelli urbani e di comfort selezionati come Big Ben e Fat Frank. Il catalogo fornito non pubblica alcuna espansione universale o scala di prestazioni, quindi tratta SBC come un'etichetta di modello esatta."
         },
         "silica": {
-          "title": "Silica",
-          "body": "A silica compound label used by products such as Lugano II. Official product copy presents it as an improved compound for road performance; it is not a cross-model grip score."
+          "title": "Silice",
+          "body": "Un'etichetta composta di silice utilizzata da prodotti come Lugano II. La copia ufficiale del prodotto lo presenta come una mescola migliorata per le prestazioni su strada; non è un punteggio di presa tra modelli diversi."
         },
         "soft": {
-          "title": "SOFT",
-          "body": "A raw uppercase soft-compound label. It generally points to a softer grip and damping direction, but the catalog provides no common scale; do not silently merge it with ADDIX Soft."
+          "title": "MORBIDO",
+          "body": "Un'etichetta grezza in materiale morbido maiuscolo. Generalmente indica una presa più morbida e una direzione di smorzamento, ma il catalogo non fornisce una scala comune; non unirlo silenziosamente con ADDIX Soft."
         },
         "speed": {
-          "title": "SPEED",
-          "body": "A raw uppercase speed-compound label. It generally points to a rolling-resistance and speed direction, but the catalog provides no common scale; do not silently merge it with ADDIX Speed."
+          "title": "VELOCITÀ",
+          "body": "Un'etichetta composta da velocità maiuscola grezza. Generalmente indica una direzione di resistenza al rotolamento e velocità, ma il catalogo non fornisce una scala comune; non unirlo silenziosamente con ADDIX Speed."
         },
         "ultraSoft": {
-          "title": "ULTRA SOFT",
-          "body": "A raw uppercase very-soft compound label. It generally points to maximum softness and grip, but the catalog provides no common scale; do not silently merge it with ADDIX Ultra Soft."
+          "title": "ULTRA MORBIDO",
+          "body": "Un'etichetta composta molto morbida in maiuscolo grezzo. Generalmente punta alla massima morbidezza e presa, ma il catalogo non fornisce una scala comune; non unirlo silenziosamente con ADDIX Ultra Soft."
         },
         "wheelStar": {
           "title": "WheelStar",
-          "body": "A wheelchair-specific compound label used by One Wheelchair and Dunk King. The source catalog publishes no expansion or general bicycle performance ranking."
+          "body": "Un'etichetta composta specifica per sedia a rotelle utilizzata da One Wheelchair e Dunk King. Il catalogo di origine non pubblica alcuna espansione o classifica generale delle prestazioni della bicicletta."
         },
         "winter": {
-          "title": "Winter",
-          "body": "A seasonal compound label used by selected winter products. It identifies the catalog variant; check the model tread, studs, temperature guidance, and other construction separately."
+          "title": "Inverno",
+          "body": "Un'etichetta composta stagionale utilizzata da prodotti invernali selezionati. Identifica la variante a catalogo; controllare separatamente il battistrada del modello, i tacchetti, la guida della temperatura e altre costruzioni."
         }
       }
     }

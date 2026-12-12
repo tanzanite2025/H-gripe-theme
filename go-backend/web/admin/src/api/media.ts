@@ -21,6 +21,7 @@ export interface MediaAsset {
   alt?: string | null
   url?: string | null
   access_url?: string | null
+  mime_type?: string | null
   business_draft_upload_expires_at?: string | null
   media_type?: string | null
   status?: string | null

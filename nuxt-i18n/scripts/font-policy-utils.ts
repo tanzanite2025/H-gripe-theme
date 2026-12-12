@@ -8,7 +8,7 @@ const fontFamilyDeclarationPattern = /(?:\bfont-family\s*:|\bfontFamily\s*:|\[fo
 const fontShorthandDeclarationPattern = /(?:\bfont\s*:|\[font:)/i
 const storefrontFontVariableDeclarationPattern = /--tz-font-[\w-]+\s*:/i
 const legacyFontPattern = /(?:\b(?:aerialfaster|storefrontsystem|storefront-system|nuxt-fonts(?:-global)?)\b|@nuxt\/fonts)/i
-const localeFontSelectorPattern = /\bfontFamily\s*:\s*['"](?:latin|latin-accent|maple-ui|arabic|devanagari|thai)['"]/i
+const localeFontSelectorPattern = /\bfontFamily\s*:\s*['"](?:latin|latin-accent|maple-ui|cyrillic|arabic|devanagari|thai)['"]/i
 const localFontSourcePattern = /\blocal\s*\(/i
 const externalFontSourcePattern = /(?:@import\s+(?:url\(\s*)?['"]?(?:https?:)?\/\/[^'")\s]+|url\(\s*['"]?(?:(?:https?:)?\/\/|data:font\/)[^'")\s]+|fonts\.(?:googleapis|gstatic)\.com|use\.typekit\.net)/i
 const fontFamilyAttributePattern = /(?<![\w-])font-family\s*=\s*(['"])(.*?)\1/gi
@@ -23,6 +23,7 @@ const approvedStorefrontFontVariables = new Set([
   '--tz-font-latin',
   '--tz-font-maple-ui',
   '--tz-font-latin-accents',
+  '--tz-font-cyrillic',
   '--tz-font-arabic',
   '--tz-font-devanagari',
   '--tz-font-thai',
@@ -33,6 +34,7 @@ const approvedStorefrontFontFamilies = new Set([
   'MapleUICoverageNotoSansArabic',
   'MapleUICoverageNotoSansDevanagari',
   'MapleUICoverageNotoSansLatinAccents',
+  'MapleUICoverageNotoSansCyrillic',
   'MapleUICoverageNotoSansThai',
 ])
 

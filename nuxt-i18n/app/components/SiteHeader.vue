@@ -187,7 +187,22 @@
 
 				<!-- 第一行：左侧用户中心，居中 Logo，右侧搜索与语言；Tools 由移动端底栏提供。 -->
 				<div ref="mobileTopbarRef" class="site-header-mobile-topbar grid grid-cols-3 items-center px-1">
-					<div class="site-header-mobile-account-slot flex items-center justify-start">
+					<div class="site-header-mobile-account-slot flex items-center justify-start gap-1">
+						<button
+							ref="mobileSiteNavigationTriggerRef"
+							type="button"
+							class="site-header-action-button site-header-mobile-site-navigation-trigger tz-text-secondary transition-colors"
+							:aria-label="mobileSiteNavigationLabel"
+							:title="mobileSiteNavigationLabel"
+							:aria-controls="mobileSiteNavigationDialogId"
+							:aria-expanded="mobileSiteNavigationOpen"
+							aria-haspopup="dialog"
+							@pointerenter="preloadMobileStorefrontSiteNavigationDialog"
+							@focus="preloadMobileStorefrontSiteNavigationDialog"
+							@click.prevent.stop="toggleMobileSiteNavigation"
+						>
+							<Icon name="lucide:menu" class="site-header-mobile-site-navigation-trigger__icon" aria-hidden="true" />
+						</button>
 						<button
 							type="button"
 							class="site-header-action-button site-header-mobile-account-trigger tz-text-secondary transition-colors"
@@ -260,61 +275,7 @@
 
 				</div>
 
-				<!-- 第二行：分类胶囊随本地化文案加宽，支持横向滚动。 -->
-				<div class="site-header-mobile-nav-row -mx-4 px-0">
-					<nav class="site-header-mobile-nav" :aria-label="t('header.mobilePrimaryNavigation.ariaLabel')">
-						<button
-							type="button"
-							class="site-header-mobile-nav__arrow site-header-mobile-nav__arrow--previous"
-							:disabled="!mobilePrimaryNavigationCanScrollPrevious"
-							:aria-label="t('header.mobilePrimaryNavigation.previousCategories')"
-							@click.stop="scrollMobilePrimaryNavigation('previous')"
-						>
-							<Icon name="lucide:chevron-left" aria-hidden="true" />
-						</button>
-
-						<div
-							ref="mobileSecondaryNavScrollRef"
-							class="site-header-mobile-nav__scroll"
-							@scroll.passive="updateMobilePrimaryNavigationScrollState"
-						>
-							<div ref="mobileSecondaryNavListRef" class="site-header-mobile-nav__list">
-								<button
-								v-for="section in mobileNavigationSections"
-									:key="section.id"
-									type="button"
-									class="site-header-mobile-nav__button"
-									:class="{ 'site-header-mobile-nav__button--active': currentMegaNavId === section.id }"
-									:aria-controls="megaPanelId"
-									:aria-expanded="activeMegaNavId === section.id"
-									aria-haspopup="dialog"
-									@pointerenter="warmPrimaryNavigationSectionOnIntent(section.id)"
-									@focus="warmPrimaryNavigationSectionOnIntent(section.id)"
-									@click.stop="toggleMegaNav(section.id)"
-								>
-									<span>{{ t(`header.mobilePrimaryNavigation.sections.${section.id}`) }}</span>
-									<Icon
-										name="lucide:chevron-down"
-										aria-hidden="true"
-										:class="{ 'rotate-180 text-[#6ee7b7]': activeMegaNavId === section.id }"
-									/>
-								</button>
-							</div>
-						</div>
-
-						<button
-							type="button"
-							class="site-header-mobile-nav__arrow site-header-mobile-nav__arrow--next"
-							:disabled="!mobilePrimaryNavigationCanScrollNext"
-							:aria-label="t('header.mobilePrimaryNavigation.nextCategories')"
-							@click.stop="scrollMobilePrimaryNavigation('next')"
-						>
-							<Icon name="lucide:chevron-right" aria-hidden="true" />
-						</button>
-					</nav>
-				</div>
-
-				<!-- 第三行：面包屑 -->
+				<!-- 第二行：面包屑 -->
 				<nav
 					v-if="breadcrumbs.length && !isStorefrontProductDetailBreadcrumbRoute"
 					aria-label="Breadcrumb"
@@ -397,6 +358,14 @@
 			/>
 		</teleport>
 
+		<LazyMobileStorefrontSiteNavigationDialog
+			v-if="mobileSiteNavigationEverOpened"
+			:open="mobileSiteNavigationOpen"
+			:dialog-id="mobileSiteNavigationDialogId"
+			@close="closeMobileSiteNavigation"
+			@navigate="handleMobileSiteNavigationNavigate"
+		/>
+
 		<!-- One shared language picker serves both header layouts. -->
 		<teleport to="body">
 			<div
@@ -461,12 +430,25 @@
 				</div>
 		</teleport>
 
+		<teleport to="body">
+			<div
+				v-if="isMobileViewport && activeBreadcrumbSubNavId"
+				class="breadcrumb-subnav-backdrop"
+				aria-hidden="true"
+			/>
+		</teleport>
+
 		<GlobalContentNavigationTransitionOverlay
 			:open="contentNavigationTransitionOpen"
 			:desktop-anchor="desktopContentNavigationTriggerRef"
 			:mobile-anchor="mobileContentNavigationTriggerRef"
 			@close="closeContentNavigationTransition"
 			@select="handleContentNavigationOption"
+			@contact-service="openPurchaseInquiryContactService"
+		/>
+		<LazyQuickBuyContactServiceModal
+			v-if="purchaseInquiryContactServiceOpen"
+			@close="purchaseInquiryContactServiceOpen = false"
 		/>
 		<LazyHeaderProductQuickSearchDialog
 			v-if="globalProductQuickSearchMounted"
@@ -520,7 +502,7 @@
 <script setup lang="ts">
 import { ref, computed, onBeforeUnmount, onServerPrefetch, nextTick, unref, watch, type ComponentPublicInstance } from 'vue'
 import { useThrottleFn } from '@vueuse/core'
-import { useI18n, useLocalePath, useRequestHeaders, useRoute, useRouter, useState } from '#imports'
+import { useHead, useI18n, useLocalePath, useRequestHeaders, useRoute, useRouter, useState } from '#imports'
 import { useSiteSettings } from '~/composables/usePublicSettings'
 import { useOverlayBackStack, type OverlayCloseReason } from '~/composables/useOverlayBackStack'
 import { useSidePanelState } from '~/composables/useSidePanelState'
@@ -581,8 +563,7 @@ watch(siteLogo, () => {
 
 const headerRootRef = ref<HTMLElement | null>(null)
 const mobileTopbarRef = ref<HTMLElement | null>(null)
-const mobileSecondaryNavScrollRef = ref<HTMLElement | null>(null)
-const mobileSecondaryNavListRef = ref<HTMLElement | null>(null)
+const mobileSiteNavigationTriggerRef = ref<HTMLButtonElement | null>(null)
 const desktopContentNavigationTriggerRef = ref<HTMLElement | null>(null)
 const mobileContentNavigationTriggerRef = ref<HTMLElement | null>(null)
 const desktopLanguageTriggerRef = ref<HTMLElement | null>(null)
@@ -599,6 +580,11 @@ const isMobileViewport = useState(
 const isMobileDevice = isMobileViewport.value
 const isDesktopLanguageLayout = computed(() => !isMobileViewport.value)
 const isCompactViewport = ref(isMobileViewport.value)
+useHead({
+  htmlAttrs: {
+    class: computed(() => isMobileViewport.value ? 'site-header-mobile-device-layout' : undefined),
+  },
+})
 let headerResizeObserver: ResizeObserver | null = null
 let headerMetricsFrame: number | null = null
 const appliedHeaderMetrics = new Map<string, string>()
@@ -609,16 +595,16 @@ let primaryNavigationResourcesDisposed = false
 let headerClientNavigationInitialized = false
 
 const megaPanelId = 'header-primary-mega-menu'
+const mobileSiteNavigationDialogId = 'mobile-storefront-site-navigation-dialog'
 const { activePrimaryMegaNavSectionId: activeMegaNavId } = usePrimaryMegaNavState()
 const { submit: submitProductSearchToResultsPage } = useShopSearchNavigation()
 const { openLeft: openAccountSidebar } = useSidePanelState()
-const mobileNavigationSections = primaryMegaNavSections.filter(section => section.id !== 'tools')
-const mobilePrimaryNavigationCanScrollPrevious = ref(false)
-const mobilePrimaryNavigationCanScrollNext = ref(true)
-const mobilePrimaryNavigationScrollTolerance = 1
+const mobileSiteNavigationOpen = ref(false)
+const mobileSiteNavigationEverOpened = ref(false)
 const activeBreadcrumbSubNavId = ref<string | null>(null)
 const breadcrumbSubNavMobileTop = ref('8.5rem')
 const contentNavigationTransitionOpen = ref(false)
+const purchaseInquiryContactServiceOpen = ref(false)
 const globalProductQuickSearchMounted = ref(false)
 const globalProductQuickSearchOpen = ref(false)
 const globalFaqSearchMounted = ref(false)
@@ -649,6 +635,58 @@ const activeMegaNavSection = computed<PrimaryMegaNavSection | null>(() => {
 })
 
 const mobileUserCenterLabel = computed(() => t('dockMenu.userCenter', 'User center') as string)
+const mobileSiteNavigationLabel = computed(() => (
+  t('header.mobilePrimaryNavigation.ariaLabel', 'Open site navigation') as string
+))
+
+let mobileSiteNavigationDialogModule: Promise<unknown> | null = null
+
+const preloadMobileStorefrontSiteNavigationDialog = () => {
+  if (mobileSiteNavigationDialogModule) return mobileSiteNavigationDialogModule
+
+  mobileSiteNavigationDialogModule = import('~/components/MobileStorefrontSiteNavigationDialog.vue')
+    .catch(() => {
+      mobileSiteNavigationDialogModule = null
+    })
+
+  return mobileSiteNavigationDialogModule
+}
+
+const closeMobileSiteNavigationState = (reason?: OverlayCloseReason) => {
+  mobileSiteNavigationOpen.value = false
+  if (reason === 'navigate') return
+  void nextTick(() => mobileSiteNavigationTriggerRef.value?.focus())
+}
+
+const closeMobileSiteNavigation = (reason: OverlayCloseReason = 'user') => {
+  void overlayBackStack.close('mobile-storefront-site-navigation', reason)
+  closeMobileSiteNavigationState(reason)
+}
+
+const openMobileSiteNavigation = () => {
+  isOpen.value = false
+  closeMegaNav()
+  mobileSiteNavigationEverOpened.value = true
+  mobileSiteNavigationOpen.value = true
+  void preloadMobileStorefrontSiteNavigationDialog()
+  overlayBackStack.open(
+    'mobile-storefront-site-navigation',
+    closeMobileSiteNavigationState,
+  )
+}
+
+const toggleMobileSiteNavigation = () => {
+  if (mobileSiteNavigationOpen.value) {
+    closeMobileSiteNavigation()
+    return
+  }
+
+  openMobileSiteNavigation()
+}
+
+const handleMobileSiteNavigationNavigate = () => {
+  closeMobileSiteNavigation('navigate')
+}
 
 const openAccountSidebarFromMobileHeader = () => {
   openAccountSidebar()
@@ -670,52 +708,6 @@ const toggleMegaNav = (id: PrimaryMegaNavId) => {
   }
 
   openMegaNav(id)
-}
-
-const updateMobilePrimaryNavigationScrollState = () => {
-  const scrollElement = mobileSecondaryNavScrollRef.value
-  const navigationList = mobileSecondaryNavListRef.value
-  if (!scrollElement || !navigationList) return
-
-  const viewportBounds = scrollElement.getBoundingClientRect()
-  const listBounds = navigationList.getBoundingClientRect()
-  const canScrollLeft = listBounds.left < viewportBounds.left - mobilePrimaryNavigationScrollTolerance
-  const canScrollRight = listBounds.right > viewportBounds.right + mobilePrimaryNavigationScrollTolerance
-  const isRightToLeft = mobilePrimaryNavigationInlineDirection.value < 0
-  mobilePrimaryNavigationCanScrollPrevious.value = isRightToLeft ? canScrollRight : canScrollLeft
-  mobilePrimaryNavigationCanScrollNext.value = isRightToLeft ? canScrollLeft : canScrollRight
-}
-
-const scrollMobilePrimaryNavigation = (direction: 'previous' | 'next') => {
-  const scrollElement = mobileSecondaryNavScrollRef.value
-  const navigationList = mobileSecondaryNavListRef.value
-  if (!scrollElement || !navigationList) return
-
-  const scrollDirection = (direction === 'next' ? 1 : -1) * mobilePrimaryNavigationInlineDirection.value
-  const scrollsRight = scrollDirection > 0
-  const viewportBounds = scrollElement.getBoundingClientRect()
-  const categoryButtons = Array.from(navigationList.children)
-  if (direction === 'previous') categoryButtons.reverse()
-
-  const clippedCategoryBounds = categoryButtons
-    .map(button => button.getBoundingClientRect())
-    .find(bounds => scrollsRight
-      ? bounds.right > viewportBounds.right + mobilePrimaryNavigationScrollTolerance
-      : bounds.left < viewportBounds.left - mobilePrimaryNavigationScrollTolerance)
-  if (!clippedCategoryBounds) return
-
-  // Align the first clipped category so the scroll step never skips over it.
-  const categoryAlignmentOffset = scrollsRight
-    ? clippedCategoryBounds.left - viewportBounds.left
-    : clippedCategoryBounds.right - viewportBounds.right
-  const scrollOffset = categoryAlignmentOffset * scrollDirection > mobilePrimaryNavigationScrollTolerance
-    ? categoryAlignmentOffset
-    : scrollDirection * viewportBounds.width * 0.75
-
-  scrollElement.scrollBy({
-    left: scrollOffset,
-    behavior: 'smooth',
-  })
 }
 
 const getSiteHeaderMegaNavigationSectionIdFromEvent = (event: Event): PrimaryMegaNavId | null => {
@@ -817,6 +809,11 @@ const openContentNavigationTransition = () => {
 	)
 }
 
+const openPurchaseInquiryContactService = () => {
+	closeContentNavigationTransition('replace')
+	purchaseInquiryContactServiceOpen.value = true
+}
+
 const toggleContentNavigationTransition = () => {
 	if (contentNavigationTransitionOpen.value) {
 		closeContentNavigationTransition()
@@ -876,9 +873,6 @@ const handleHeaderProductQuickSearchSubmit = async (query: string) => {
 
 // Language Switcher
 const { locale, locales, setLocale, t, te } = useI18n() as any
-const mobilePrimaryNavigationInlineDirection = computed(() => (
-  localeManifest.find(entry => entry.code === locale.value)?.dir === 'rtl' ? -1 : 1
-))
 const localePath = useLocalePath()
 const router = useRouter()
 const route = useRoute()
@@ -1008,6 +1002,8 @@ function warmPrimaryNavigationSectionOnIntent(sectionId: PrimaryMegaNavId): void
 }
 
 async function warmPrimaryNavigationResourcesInBackground(): Promise<void> {
+  if (isMobileViewport.value) return
+
   primaryNavigationBackgroundWarmupStarted = true
   const warmupGeneration = ++primaryNavigationBackgroundWarmupGeneration
   // A stalled download must not hold every later menu's translations hostage.
@@ -1023,7 +1019,7 @@ async function warmPrimaryNavigationResourcesInBackground(): Promise<void> {
 const loadCurrentPageNavigationMessages = async () => {
   const entry = getPageSubNavigationForPath(route.path || '/', getAllLocaleCodes())
   const section = findPrimaryMegaNavSectionByPath(route.path || '/', primaryMegaNavSections, getAllLocaleCodes())
-  const cardMessageNamespaces = (section?.cards || [])
+  const cardMessageNamespaces = (isMobileViewport.value ? [] : section?.cards || [])
     .map(card => card.labelKey.split('.')[0] || '')
     .filter(namespace => pageNavigationMessageHandles.has(namespace))
   await loadPageNavigationMessages(Array.from(new Set([
@@ -1049,7 +1045,6 @@ watch(
 )
 
 watch(locale, () => {
-  nextTick(updateMobilePrimaryNavigationScrollState)
   if (primaryNavigationBackgroundWarmupStarted) void warmPrimaryNavigationResourcesInBackground()
 })
 
@@ -2192,6 +2187,7 @@ const handleHeaderKeydown = (event: KeyboardEvent) => {
 	closeHeaderProductQuickSearchDialog()
 	closeGlobalFaqSearch()
 	closeMegaNav()
+	closeMobileSiteNavigation()
 	closeBreadcrumbSubNav()
 }
 
@@ -2202,13 +2198,13 @@ const syncHeaderViewportMode = () => {
 		isMobileDevice || window.matchMedia('(max-width: 1279px)').matches
 	isMobileViewport.value = nextIsMobileViewport
 	isCompactViewport.value = nextIsMobileViewport
-	nextTick(updateMobilePrimaryNavigationScrollState)
 }
 
 watch(
   () => route.fullPath,
   () => {
     closeMegaNav()
+    closeMobileSiteNavigation('navigate')
     closeBreadcrumbSubNav()
     closeHeaderProductQuickSearchDialog('navigate')
     nextTick(scheduleHeaderOffsetUpdate)
@@ -2236,7 +2232,6 @@ function initializeHydratedHeaderClientNavigation(): void {
   window.addEventListener(SITE_HEADER_TOGGLE_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationToggleEvent)
   syncHeaderViewportMode()
   window.addEventListener('resize', syncHeaderViewportMode)
-  window.addEventListener('resize', updateMobilePrimaryNavigationScrollState)
   window.addEventListener('resize', handleLanguageDropdownViewportChange)
   window.addEventListener('scroll', handleLanguageDropdownViewportChange, true)
 
@@ -2247,20 +2242,11 @@ function initializeHydratedHeaderClientNavigation(): void {
     if ('ResizeObserver' in window) {
       headerResizeObserver = new ResizeObserver(() => {
         throttledUpdateHeaderOffset()
-        updateMobilePrimaryNavigationScrollState()
       })
       if (headerRootRef.value) {
         headerResizeObserver.observe(headerRootRef.value)
       }
-      if (mobileSecondaryNavScrollRef.value) {
-        headerResizeObserver.observe(mobileSecondaryNavScrollRef.value)
-      }
-      if (mobileSecondaryNavListRef.value) {
-        headerResizeObserver.observe(mobileSecondaryNavListRef.value)
-      }
     }
-    updateMobilePrimaryNavigationScrollState()
-    window.requestAnimationFrame(updateMobilePrimaryNavigationScrollState)
   })
 
 }
@@ -2275,7 +2261,6 @@ onBeforeUnmount(() => {
 
   if (typeof window !== 'undefined') {
     window.removeEventListener('resize', syncHeaderViewportMode)
-    window.removeEventListener('resize', updateMobilePrimaryNavigationScrollState)
     window.removeEventListener('resize', handleLanguageDropdownViewportChange)
     window.removeEventListener('scroll', handleLanguageDropdownViewportChange, true)
     window.removeEventListener('resize', throttledUpdateHeaderOffset)
@@ -2924,6 +2909,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	min-width: 0;
 }
 
+.site-header-mobile-site-navigation-trigger,
 .site-header-mobile-account-trigger {
 	display: inline-flex;
 	width: var(--site-header-action-height, 2.25rem) !important;
@@ -2934,151 +2920,31 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	padding: 0;
 }
 
+.site-header-mobile-site-navigation-trigger,
+.site-header-mobile-account-trigger,
+.site-header-search-trigger--mobile {
+	min-width: 2.75rem !important;
+	width: 2.75rem !important;
+	height: 2.75rem !important;
+}
+
+.site-header-mobile-site-navigation-trigger__icon,
 .site-header-mobile-account-trigger__icon {
 	width: var(--site-header-action-icon-size, 1.5rem);
 	height: var(--site-header-action-icon-size, 1.5rem);
 	flex: 0 0 var(--site-header-action-icon-size, 1.5rem);
+	stroke-width: 2.35;
 }
 
+.site-header-search-trigger--mobile .site-header-search-trigger__icon {
+	stroke-width: 2.35;
+}
+
+.site-header-mobile-site-navigation-trigger:hover,
+.site-header-mobile-site-navigation-trigger:focus-visible,
 .site-header-mobile-account-trigger:hover,
 .site-header-mobile-account-trigger:focus-visible {
 	color: var(--tz-text-primary);
-}
-
-.site-header-mobile-nav-row {
-	display: flex;
-	overflow: hidden;
-	min-height: var(--tz-site-header-mobile-nav-height);
-	align-items: stretch;
-	background: var(--tz-mobile-bottom-chrome-surface);
-	border-bottom: 1px solid var(--tz-mobile-chrome-edge-border);
-}
-
-.site-header-mobile-nav {
-	display: grid;
-	width: 100%;
-	min-width: 0;
-	height: 100%;
-	grid-template-columns: auto minmax(0, 1fr) auto;
-	align-items: center;
-	gap: 0.5rem;
-	padding-inline: max(0.65rem, env(safe-area-inset-left)) max(0.65rem, env(safe-area-inset-right));
-}
-
-.site-header-mobile-nav__scroll {
-	min-width: 0;
-	height: 100%;
-	display: flex;
-	align-items: center;
-	overflow-x: auto;
-	overflow-y: hidden;
-	overscroll-behavior-x: contain;
-	scrollbar-width: none;
-	-webkit-overflow-scrolling: touch;
-}
-
-.site-header-mobile-nav__scroll::-webkit-scrollbar {
-	display: none;
-}
-
-.site-header-mobile-nav__list {
-	display: flex;
-	width: max-content;
-	flex: 0 0 auto;
-	min-width: 100%;
-	align-items: center;
-	justify-content: flex-start;
-	gap: 0.5rem;
-}
-
-.site-header-mobile-nav__arrow,
-.site-header-mobile-nav__button {
-	display: inline-flex;
-	min-height: 2.125rem;
-	align-items: center;
-	justify-content: center;
-	border: 1px solid rgb(255 255 255 / 0.08);
-	background: #111827;
-	color: #f8fafc;
-	box-shadow: 0 2px 5px rgb(15 23 42 / 0.18);
-	transition:
-		background-color 0.18s ease,
-		border-color 0.18s ease,
-		box-shadow 0.18s ease,
-		color 0.18s ease,
-		transform 0.18s ease;
-}
-
-.site-header-mobile-nav__arrow {
-	width: 2.125rem;
-	flex: 0 0 2.125rem;
-	border-radius: 9999px;
-	cursor: pointer;
-}
-
-.site-header-mobile-nav__arrow :deep(svg) {
-	width: 1rem;
-	height: 1rem;
-}
-
-.site-header-mobile-nav__arrow:dir(rtl) :deep(svg) {
-	transform: scaleX(-1);
-}
-
-.site-header-mobile-nav__arrow:disabled {
-	border-color: transparent;
-	background: transparent;
-	color: #94a3b8;
-	box-shadow: none;
-	cursor: default;
-}
-
-.site-header-mobile-nav__button {
-	flex: none;
-	inline-size: max-content;
-	min-inline-size: 6.25rem;
-	gap: 0.4rem;
-	padding: 0.4rem 0.8rem;
-	border-radius: 9999px;
-	font-size: 0.875rem;
-	font-weight: 650;
-	line-height: 1.25;
-	min-height: 2rem;
-	white-space: nowrap;
-	cursor: pointer;
-}
-
-.site-header-mobile-nav__button > :deep(svg) {
-	width: 0.875rem;
-	height: 0.875rem;
-	flex: 0 0 0.875rem;
-}
-
-.site-header-mobile-nav__arrow:not(:disabled):hover,
-.site-header-mobile-nav__button:hover,
-.site-header-mobile-nav__button[aria-expanded='true'] {
-	border-color: rgb(110 231 183 / 0.42);
-	background: #1f2937;
-	box-shadow: 0 3px 9px rgb(15 23 42 / 0.24);
-}
-
-.site-header-mobile-nav__button:focus-visible,
-.site-header-mobile-nav__arrow:focus-visible {
-	outline: 2px solid #34d399;
-	outline-offset: 2px;
-}
-
-.site-header-mobile-nav__button--active {
-	border-color: rgb(52 211 153 / 0.55);
-	background: #172c28;
-	color: #6ee7b7;
-}
-
-@media (prefers-reduced-motion: reduce) {
-	.site-header-mobile-nav__arrow,
-	.site-header-mobile-nav__button {
-		transition: none;
-	}
 }
 
 .language-dropdown-layer {
@@ -3350,14 +3216,15 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	left: 50%;
 	z-index: 180;
 	display: grid;
-	width: min(88vw, 22rem);
+	width: min(90vw, 26rem);
 	min-width: min(78vw, 16rem);
 	max-width: calc(100vw - 2rem);
 	max-height: min(58vh, 390px);
 	transform: translateX(-50%);
 	gap: 0.25rem;
-	overflow: auto;
-	border: 1px solid var(--tz-border-subtle);
+	overflow-x: hidden;
+	overflow-y: auto;
+	border: 1px solid rgba(5, 150, 105, 0.42);
 	border-radius: 0.95rem;
 	background: var(--tz-card-surface, #111116);
 	background-image: none;
@@ -3368,9 +3235,8 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 .breadcrumb-subnav-link {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
+	display: block;
+	min-width: 0;
 	border-radius: 0.72rem;
 	padding: 0.58rem 0.72rem;
 	color: var(--tz-text-secondary);
@@ -3378,6 +3244,7 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	font-weight: 700;
 	line-height: 1.15;
 	text-decoration: none;
+	white-space: normal;
 	overflow-wrap: anywhere;
 	transition:
 		background-color 0.18s ease,
@@ -3424,13 +3291,21 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 .breadcrumb-subnav-menu--mobile {
 	position: fixed;
 	top: var(--breadcrumb-subnav-mobile-top, 8.5rem);
-	right: max(0.75rem, env(safe-area-inset-right));
-	left: max(0.75rem, env(safe-area-inset-left));
+	right: max(2px, env(safe-area-inset-right));
+	left: max(2px, env(safe-area-inset-left));
 	width: auto;
 	min-width: 0;
 	max-width: none;
 	max-height: min(50vh, 360px);
 	transform: none;
+}
+
+.breadcrumb-subnav-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 899;
+	background: rgba(15, 23, 42, 0.38);
+	backdrop-filter: blur(2px);
 }
 
 @media (max-width: 1279px) {
@@ -3475,10 +3350,6 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 		margin-left: 0;
 	}
 
-	.site-header-mobile-nav {
-		padding-inline: 0.5rem;
-	}
-
 	.site-header-mobile-surface {
 		width: 100%;
 		margin: 0;
@@ -3496,14 +3367,24 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	.site-header-mobile-topbar {
 		--site-header-action-height: 2.75rem;
 		--site-header-action-icon-size: 1.5rem;
+		grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
 		height: var(--tz-site-header-mobile-topbar-height);
 		min-height: var(--tz-site-header-mobile-topbar-height);
 		box-sizing: border-box;
-		padding-right: 0;
-		padding-left: 0;
+		padding-right: max(0.75rem, env(safe-area-inset-right));
+		padding-left: max(0.75rem, env(safe-area-inset-left));
 		padding-top: 0;
 		padding-bottom: 0;
 		border-bottom: 0;
+	}
+
+	.site-header-mobile-account-slot {
+		gap: 0.5rem;
+	}
+
+	.site-header-actions--mobile {
+		gap: clamp(0.875rem, 4.5vw, 1rem) !important;
+		padding-inline-end: 0;
 	}
 
 	.site-header-brand--mobile {
@@ -3536,20 +3417,6 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	.site-header-actions--mobile .site-header-search-trigger:hover,
 	.site-header-actions--mobile .site-header-search-trigger:focus-visible {
 		color: var(--tz-text-primary) !important;
-	}
-
-	.site-header-mobile-nav-row {
-		--site-header-mobile-nav-inline-padding: 0px;
-		width: 100%;
-		margin: 0;
-		padding-right: var(--site-header-mobile-nav-inline-padding);
-		padding-left: var(--site-header-mobile-nav-inline-padding);
-		height: var(--tz-site-header-mobile-nav-height);
-		min-height: var(--tz-site-header-mobile-nav-height);
-		box-sizing: border-box;
-		background: var(--tz-mobile-bottom-chrome-surface);
-		border-top: 0;
-		border-bottom: 1px solid var(--tz-mobile-chrome-edge-border);
 	}
 
 	.site-header-breadcrumb-row--mobile {
@@ -3706,27 +3573,6 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	color: var(--tz-text-primary);
 }
 
-:global(.tz-light-theme) .site-header-mobile-nav-row {
-    background: var(--tz-mobile-bottom-chrome-surface);
-	border-bottom-color: var(--tz-mobile-chrome-edge-border);
-}
-
-:global(.tz-light-theme) .site-header-mobile-nav__button {
-	color: #f8fafc;
-}
-
-:global(.tz-light-theme) .site-header-mobile-nav__button:hover,
-:global(.tz-light-theme) .site-header-mobile-nav__button:focus-visible,
-:global(.tz-light-theme) .site-header-mobile-nav__button[aria-expanded='true'] {
-	color: #f8fafc;
-}
-
-:global(.tz-light-theme) .site-header-mobile-nav__button--active {
-	border-color: rgb(52 211 153 / 0.55);
-	background: #172c28;
-	color: #6ee7b7;
-}
-
 :global(.tz-light-theme) .site-header-breadcrumb-row,
 :global(.tz-light-theme) .site-header-breadcrumb-row--mobile {
 	background: #f7f9fa;
@@ -3736,8 +3582,15 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 :global(.tz-light-theme) .language-dropdown-surface,
 :global(.tz-light-theme) .breadcrumb-subnav-menu {
 	background: #ffffff !important;
-	border-color: rgba(20, 32, 43, 0.12);
 	box-shadow: 0 18px 42px rgba(20, 32, 43, 0.16);
+}
+
+:global(.tz-light-theme) .language-dropdown-surface {
+	border-color: rgba(20, 32, 43, 0.12);
+}
+
+:global(.tz-light-theme) .breadcrumb-subnav-menu {
+	border-color: rgba(5, 150, 105, 0.42);
 }
 
 :global(.tz-light-theme) .breadcrumb-subnav-link {

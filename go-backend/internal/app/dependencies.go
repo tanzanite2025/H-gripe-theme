@@ -52,6 +52,7 @@ type Repositories struct {
 	SiteQualityFindings                  *repository.SiteQualityFindingRepository
 	HotDataArchive                       *repository.HotDataArchiveRepository
 	Product                              *repository.ProductRepository
+	ProductRidingUse                     *repository.ProductRidingUseRepository
 	ProductSupplierCostRecord            *repository.ProductSupplierCostRecordRepository
 	FrameFitmentEntry                    *repository.FrameFitmentEntryRepository
 	ForkFitmentEntry                     *repository.ForkFitmentEntryRepository
@@ -106,6 +107,7 @@ type Repositories struct {
 	ReferralProgram                      *repository.ReferralProgramRepository
 	Review                               *repository.ReviewRepository
 	Ticket                               *repository.TicketRepository
+	GlobalPartnershipInquiry             *repository.GlobalPartnershipInquiryRepository
 	CustomerServiceRetentionPolicy       *repository.CustomerServiceRetentionPolicyRepository
 	Gallery                              *repository.GalleryRepository
 	Media                                *repository.MediaRepository
@@ -156,6 +158,7 @@ type Services struct {
 	Post                               *service.PostService
 	BlogCategory                       *service.BlogCategoryService
 	Product                            *service.ProductService
+	ProductRidingUse                   *service.ProductRidingUseCatalogService
 	ProductSupplierCostRecord          *service.ProductSupplierCostRecordService
 	FrameFitmentEntry                  *service.FrameFitmentEntryService
 	ForkFitmentEntry                   *service.ForkFitmentEntryService
@@ -202,6 +205,7 @@ type Services struct {
 	Review                             *service.ReviewService
 	ReviewModeration                   *service.ReviewModerationService
 	Ticket                             *service.TicketService
+	GlobalPartnershipInquiry           *service.GlobalPartnershipInquiryService
 	CustomerServiceContext             *service.CustomerServiceContextService
 	CustomerServiceRetention           *service.CustomerServiceRetentionService
 	CustomerServiceAnalytics           *service.CustomerServiceAnalyticsService

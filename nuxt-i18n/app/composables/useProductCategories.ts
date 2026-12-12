@@ -5,6 +5,7 @@ import {
   createStorefrontMediaContext,
   normalizeStorefrontMediaUrl,
 } from '~/utils/storefrontMedia'
+import { getDefaultStorefrontProductCategoryImageUrl } from '~/utils/defaultStorefrontProductCategoryImages'
 
 export interface ProductCategory {
   id: number
@@ -26,6 +27,22 @@ export interface ProductCategoryList {
   tree: ProductCategory[]
   flat: ProductCategory[]
   maxDepth: number
+}
+
+export const isProductCategoryVisibleInStorefront = (
+  categories: readonly ProductCategory[],
+  categoryId: unknown,
+  categorySlug: unknown,
+): boolean => {
+  const normalizedCategoryId = Number(categoryId)
+  if (Number.isFinite(normalizedCategoryId) && normalizedCategoryId > 0) {
+    return categories.some(category => category.id === normalizedCategoryId)
+  }
+
+  const normalizedCategorySlug = String(categorySlug || '').trim().toLowerCase()
+  if (!normalizedCategorySlug) return true
+
+  return categories.some(category => category.slug.toLowerCase() === normalizedCategorySlug)
 }
 
 export interface ProductCategoryLoadOptions {
@@ -85,6 +102,7 @@ const normalizeCategory = (
   ].find((candidate): candidate is string => {
     return typeof candidate === 'string' && candidate.trim().length > 0
   })
+  const resolvedImageSource = imageSource || getDefaultStorefrontProductCategoryImageUrl(slug)
 
   return {
     id,
@@ -98,7 +116,7 @@ const normalizeCategory = (
     metaDescription: String(value?.meta_description || value?.metaDescription || '').trim(),
     intro: String(value?.intro || value?.seo_intro || '').trim(),
     routePath: String(value?.route_path || value?.routePath || '').trim(),
-    imageUrl: normalizeStorefrontMediaUrl(imageSource, mediaContext),
+    imageUrl: normalizeStorefrontMediaUrl(resolvedImageSource, mediaContext),
     depth: Math.max(1, Number(value?.depth) || 1),
     sortOrder: Number(value?.sort_order) || 0,
     children,
@@ -117,6 +135,61 @@ const flattenCategories = (tree: ProductCategory[]): ProductCategory[] => {
   return result
 }
 
+const keepProductCategoriesWithPublicAncestorPaths = (
+  categories: ProductCategory[],
+): ProductCategory[] => {
+  const categoriesByID = new Map<number, ProductCategory>()
+  for (const category of categories) {
+    categoriesByID.set(category.id, category)
+  }
+  const visibleCategoryIDs = new Set<number>()
+  const hiddenCategoryIDs = new Set<number>()
+
+  const hasPublicAncestorPath = (category: ProductCategory, visitedIDs: Set<number>): boolean => {
+    if (visibleCategoryIDs.has(category.id)) return true
+    if (hiddenCategoryIDs.has(category.id) || visitedIDs.has(category.id)) return false
+    if (category.parentId === null) {
+      visibleCategoryIDs.add(category.id)
+      return true
+    }
+
+    visitedIDs.add(category.id)
+    const parent = categoriesByID.get(category.parentId)
+    const isPathVisible = Boolean(parent && hasPublicAncestorPath(parent, visitedIDs))
+    visitedIDs.delete(category.id)
+
+    if (isPathVisible) visibleCategoryIDs.add(category.id)
+    else hiddenCategoryIDs.add(category.id)
+    return isPathVisible
+  }
+
+  return categories.filter(category => hasPublicAncestorPath(category, new Set<number>()))
+}
+
+const buildProductCategoryTreeFromFlatCategories = (
+  categories: ProductCategory[],
+): ProductCategory[] => {
+  const categoriesByID = new Map<number, ProductCategory>()
+  for (const category of categories) {
+    categoriesByID.set(category.id, { ...category, children: [] })
+  }
+
+  const roots: ProductCategory[] = []
+  for (const category of categories) {
+    const treeCategory = categoriesByID.get(category.id)
+    if (!treeCategory) continue
+
+    if (category.parentId === null) {
+      roots.push(treeCategory)
+      continue
+    }
+
+    categoriesByID.get(category.parentId)?.children.push(treeCategory)
+  }
+
+  return roots
+}
+
 const extractProductCategoryList = (
   payload: unknown,
   mediaContext: ReturnType<typeof createStorefrontMediaContext>,
@@ -130,15 +203,16 @@ const extractProductCategoryList = (
           .map((item: any) => normalizeCategory(item, mediaContext))
           .filter((item: ProductCategory | null): item is ProductCategory => Boolean(item))
         : []
-      const flat = Array.isArray(current.flat)
+      const normalizedFlat = Array.isArray(current.flat)
         ? current.flat
           .map((item: any) => normalizeCategory(item, mediaContext))
           .filter((item: ProductCategory | null): item is ProductCategory => Boolean(item))
         : flattenCategories(tree)
+      const flat = keepProductCategoriesWithPublicAncestorPaths(normalizedFlat.length ? normalizedFlat : flattenCategories(tree))
 
       return {
-        tree,
-        flat: flat.length ? flat : flattenCategories(tree),
+        tree: buildProductCategoryTreeFromFlatCategories(flat),
+        flat,
         maxDepth: Math.max(1, Number(current.max_depth) || 5),
       }
     }

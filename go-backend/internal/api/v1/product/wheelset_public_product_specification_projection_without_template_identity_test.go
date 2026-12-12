@@ -13,15 +13,15 @@ func TestWheelsetPublicResponseUsesIndependentProductFactsWithoutTemplateValues(
 	item := productdomain.Product{
 		ProductType: productdomain.ProductTypeWheelset,
 		WheelsetSpecification: &productdomain.WheelsetSpecification{
-			SchemaVersion: 1,
+			SchemaVersion: 4,
 			RidingUses:    []string{"gravel", "touring-bikepacking"},
 			FrontWheel: productdomain.WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{24, 28}, LacingPatterns: []string{"2x", "3x"},
-				RimDepthMM: &rimDepth, Material: "Carbon fiber",
+				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "3x",
+				RimDepthMM: &rimDepth, RimMaterial: "Carbon fiber", HubMaterial: "Aluminum", SpokeMaterial: "Stainless steel",
 			},
 			RearWheel: productdomain.WheelsetProductWheelSpecification{
-				WheelSize: "650B", SpokeHoleCounts: []int{28, 32}, LacingPatterns: []string{"3x"},
-				Material: "Carbon fiber", FreehubBody: "XDR",
+				WheelSize: "650B", SpokeHoleCount: 28, LeftSideLacingPattern: "3x", RightSideLacingPattern: "3x",
+				RimMaterial: "Carbon fiber", HubMaterial: "Aluminum", SpokeMaterial: "Stainless steel", FreehubBody: "XDR",
 			},
 		},
 		SpecValues: []productdomain.ProductSpecValue{{
@@ -50,15 +50,20 @@ func TestWheelsetPublicResponseUsesIndependentProductFactsWithoutTemplateValues(
 		values[value.Definition.Slug] = value.Value
 	}
 	for slug, expected := range map[string]string{
-		"riding-uses":            "Gravel 碎石骑行 / 旅行 / Bikepacking",
-		"front-wheel-size":       "700C",
-		"rear-wheel-size":        "650B",
-		"front-spoke-hole-count": "24, 28",
-		"rear-spoke-hole-count":  "28, 32",
-		"front-lacing-pattern":   "2x, 3x",
-		"rear-lacing-pattern":    "3x",
-		"front-rim-depth":        "45",
-		"rear-freehub-body":      "XDR",
+		"riding-uses":                     "Gravel 碎石骑行 / 旅行 / Bikepacking",
+		"front-wheel-size":                "700C",
+		"rear-wheel-size":                 "650B",
+		"front-spoke-hole-count":          "24",
+		"rear-spoke-hole-count":           "28",
+		"front-rim-material":              "Carbon fiber",
+		"front-hub-material":              "Aluminum",
+		"front-spoke-material":            "Stainless steel",
+		"front-left-side-lacing-pattern":  "2x",
+		"front-right-side-lacing-pattern": "3x",
+		"rear-left-side-lacing-pattern":   "3x",
+		"rear-right-side-lacing-pattern":  "3x",
+		"front-rim-depth":                 "45",
+		"rear-freehub-body":               "XDR",
 	} {
 		if values[slug] != expected {
 			t.Fatalf("public specification %q = %q, want %q", slug, values[slug], expected)

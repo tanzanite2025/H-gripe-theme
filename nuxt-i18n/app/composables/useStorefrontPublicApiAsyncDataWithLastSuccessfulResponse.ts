@@ -36,6 +36,8 @@ export async function useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse<
     return response
   }
 
+  const hasFreshSuccessfulResponse = () => Boolean(findFreshSuccessfulResponse(toValue(requestKey)))
+
   const { data: response, status, error, refresh } = await useAsyncData(
     requestKey,
     async () => {
@@ -81,5 +83,6 @@ export async function useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse<
       || (status.value === 'idle' && !error.value && data.value === undefined)),
     error,
     refresh,
+    hasFreshSuccessfulResponse,
   }
 }

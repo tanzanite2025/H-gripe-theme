@@ -1,0 +1,30 @@
+{
+  "title": "Laporan Pengujian",
+  "sections": "Bagian laporan pengujian",
+  "tabs": {
+    "rim": {
+      "label": "Uji Pelek",
+      "description": "Dokumen pengujian pelek dan referensi kepatuhan."
+    },
+    "wheelset": {
+      "label": "Tes Roda",
+      "description": "Laporan pengujian wheelset dan data validasi."
+    },
+    "tension": {
+      "label": "Ketegangan",
+      "description": "Menyatakan target tegangan, jarak, dan pemeriksaan pembangunan."
+    },
+    "assembly": {
+      "label": "Pembuatan Roda & Pemeriksaan Kualitas",
+      "authorByline": "Oleh {author}",
+      "description": "Ikuti setiap langkah pembuatan roda mulai dari pengikatan tali dan pengencangan hingga pemasangan, penghilangan tegangan, dan pemeriksaan akhir. Lihat bagaimana ketegangan jari-jari, runout, dan piringan diperiksa.",
+      "searchTitle": "Pembuatan Roda, Ketegangan Jari-jari & Pemeriksaan Kualitas",
+      "searchImageAlt": "Memeriksa ketegangan jari-jari selama pembuatan dan pemasangan roda",
+      "breadcrumbHome": "Beranda",
+      "structuredDataAssemblyName": "Petunjuk Perakitan Roda",
+      "structuredDataAssemblyDescription": "Meliputi persiapan komponen, pemasangan pengikat jari-jari dan nipel, pengencangan progresif, truing, penghilangan tegangan, dan pemeriksaan akhir runout dan piringan roda.",
+      "structuredDataTensionName": "Standar Ketegangan Jari-jari Roda",
+      "structuredDataTensionDescription": "Menjelaskan rentang referensi tegangan sisi penggerak berdasarkan berat dan penggunaan pengendara, perbedaan umum antar sisi, dan cara bengkel memeriksa batas tegangan dan stabilitas."
+    }
+  }
+}

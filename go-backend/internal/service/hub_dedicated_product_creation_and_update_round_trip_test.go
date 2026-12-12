@@ -112,6 +112,40 @@ func TestDedicatedHubProductAndSKUSpecificationsCreateUpdateAndReadBack(t *testi
 	require.Equal(t, "center_lock", persisted.Variants[0].HubVariantSpecification.FrontHub.BrakeInterface)
 }
 
+func TestDedicatedHubAllowsSavingInactiveProductWithAllSalesVariantsDisabled(t *testing.T) {
+	db, productService := newTestProductService(t)
+	createdProduct, err := productService.CreateAdminProduct(createHubDedicatedProductServiceTestInput(t, db))
+	require.NoError(t, err)
+	require.Len(t, createdProduct.Variants, 1)
+
+	inactiveStatus := "inactive"
+	disabled := false
+	variant := createdProduct.Variants[0]
+	updatedProduct, err := productService.UpdateAdminProduct(createdProduct.ID, ProductUpdateInput{
+		Status: &inactiveStatus,
+		Variants: []ProductVariantInput{{
+			ID:                            &variant.ID,
+			SKU:                           variant.SKU,
+			PriceMinor:                    variant.PriceMinor,
+			Stock:                         variant.Stock,
+			Weight:                        variant.Weight,
+			IsDefault:                     true,
+			IsActive:                      &disabled,
+			ManufacturerProductIdentifier: variant.ManufacturerProductIdentifier,
+			StandardProductIdentifier:     variant.StandardProductIdentifier,
+			HubVariantSpecification:       variant.HubVariantSpecification,
+		}},
+		UpdateVariants: true,
+	})
+
+	require.NoError(t, err)
+	require.NotNil(t, updatedProduct)
+	require.Equal(t, "inactive", updatedProduct.Status)
+	require.Len(t, updatedProduct.Variants, 1)
+	require.False(t, updatedProduct.Variants[0].IsActive)
+	require.True(t, updatedProduct.Variants[0].IsDefault)
+}
+
 func TestDedicatedHubProductCreationRejectsInvalidProductAndSKUBoundaries(t *testing.T) {
 	for _, test := range []struct {
 		name   string

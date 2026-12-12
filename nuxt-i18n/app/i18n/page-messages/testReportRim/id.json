@@ -1,0 +1,167 @@
+{
+  "title": "Uji Pelek",
+  "intro": "Bagian ini merangkum bagaimana pelek karbon kami divalidasi di laboratorium internal kami, termasuk kekuatan, benturan, tekanan inflasi, beban radial, tegangan lubang jari-jari, pemeriksaan potongan potongan, dan pemeriksaan kerataan sinar-X.",
+  "navigation": {
+    "previousTests": "Gulir ke tes sebelumnya",
+    "nextTests": "Gulir ke pengujian selanjutnya"
+  },
+  "labels": {
+    "purpose": "Tujuan:",
+    "testMethod": "Metode Pengujian:",
+    "criteriaForEvaluation": "Kriteria Evaluasi:",
+    "evaluationCriteria": "Kriteria Evaluasi:"
+  },
+  "media": {
+    "videoTitle": "{test} video",
+    "videoPending": "Video akan ditambahkan",
+    "photoTitle": "{test} foto",
+    "photoPending": "Foto {number} akan ditambahkan",
+    "photoAlt": "{test}, foto {number}",
+    "paginationLabel": "Beralih antara video dan foto {test}"
+  },
+  "tests": {
+    "strength": {
+      "title": "Uji Kekuatan",
+      "media": {
+        "videoCaption": "Perlengkapan pelek, pembebanan statis, dan urutan pembebanan siklik.",
+        "photoCaption": "Peralatan pemuatan, posisi pengujian, dan pelek setelah pengujian."
+      },
+      "purpose": "Verifikasi kemampuan pelek dalam menahan beban statis dan dinamis, pastikan tidak terjadi kegagalan struktural selama berkendara.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Pasang pelek atau rangkaian roda lengkap pada perlengkapan pengujian.",
+        "Terapkan beban statis vertikal ke pelek, biasanya dalam kisaran 600-1000 N (kira-kira 60-100 kgf), dan pertahankan selama durasi tertentu (misalnya, 1 minute).",
+        "Melakukan pembebanan siklik dinamis, misalnya menerapkan gaya bolak-balik 300-400 N pada 100,000 cycles untuk menyimulasikan kondisi berkendara jangka panjang."
+      ],
+      "criteria": [
+        "Pelek tidak boleh menunjukkan retakan, patah, atau kegagalan struktur permanen.",
+        "Deformasi yang diizinkan harus tetap dalam batas yang ditentukan (misalnya deviasi radial ≤ 1.0 mm, deviasi lateral ≤ 1.5 mm).",
+        "Setelah pengujian, pelek harus mempertahankan integritas fungsional penuh."
+      ]
+    },
+    "impact": {
+      "title": "Uji Dampak",
+      "media": {
+        "videoCaption": "Pengaturan pengujian, urutan jatuhkan, dan pelek yang terkena benturan.",
+        "photoCaption": "Lokasi benturan dan kondisi pelek setelah pengujian."
+      },
+      "purpose": "Mensimulasikan dampak eksternal (misalnya, benturan batu atau pendaratan) untuk menilai ketahanan pelek dan integritas struktural.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kencangkan pelek atau rangkaian roda lengkap pada perlengkapan pengujian.",
+        "Jatuhkan badan tumbukan standar (misalnya massa baja 22.5 kg) dari ketinggian 300 mm ke pelek.",
+        "Posisikan titik benturan di antara lubang jari-jari atau pada bagian pelek yang lemah untuk meniru benturan berkendara di dunia nyata."
+      ],
+      "criteria": [
+        "Pelek tidak boleh retak, patah, atau berubah bentuk parah.",
+        "Penyok atau goresan lokal harus tetap dalam batas yang ditentukan (misalnya, kedalaman penyok ≤ 2.0 mm).",
+        "Setelah benturan, pelek harus tetap berfungsi penuh, memastikan pemasangan dan pengendaraan ban yang aman."
+      ]
+    },
+    "inflation": {
+      "title": "Uji Tekanan Inflasi",
+      "media": {
+        "videoCaption": "Pemasangan ban, inflasi bertahap, pembacaan tekanan, dan pengamatan retensi tekanan.",
+        "photoCaption": "Tempat duduk manik, dinding samping pelek, pembacaan tekanan, dan kondisi setelah pengujian."
+      },
+      "purpose": "Kaji kondisi pelek, retensi butiran ban, dan stabilitas tekanan selama pemompaan dan penahan tekanan dengan ban yang kompatibel.",
+      "method": [
+        "Verifikasi ukuran pelek dan ban, desain bead, dan batas tekanan yang berlaku. Catat model sampel, ukuran ban, dan jenis perakitan.",
+        "Pasang ban, pita pelek, dan katup yang kompatibel sesuai dengan protokol laboratorium. Catat konfigurasi penyegelan untuk rakitan tubeless.",
+        "Tingkatkan tekanan secara bertahap dalam perlengkapan uji laboratorium yang dilindungi. Catat tekanan, kondisi pelek, dan tempat duduk manik pada setiap tahap.",
+        "Tahan tekanan seperti yang ditentukan oleh protokol pengujian yang dikonfirmasi dan catat perubahan tekanan. Kurangi tekanan dan periksa dinding samping, dudukan manik, dan area katup."
+      ],
+      "criteria": [
+        "Pada tekanan dan waktu tahan yang ditentukan, dinding samping dan dudukan manik tidak boleh menunjukkan retakan, delaminasi, atau deformasi permanen di luar batas protokol.",
+        "Manik-manik ban harus tetap terpasang dengan benar tanpa terangkat, tergelincir, atau terlepas secara tidak wajar dari dudukan manik.",
+        "Kaji perubahan tekanan sehubungan dengan suhu, karakteristik ban, dan sistem penyegelan. Selidiki kehilangan tekanan yang tidak normal sebelum mengulangi pengujian.",
+        "Tekanan target, waktu tahan, dan batas penerimaan numerik ditentukan oleh protokol yang dikonfirmasi dan catatan pengujian untuk model pelek."
+      ]
+    },
+    "radial": {
+      "title": "Uji Beban Radial",
+      "media": {
+        "videoCaption": "Pembebanan radial, siklus beban berulang, dan pemeriksaan deformasi.",
+        "photoCaption": "Pengaturan beban radial, penerapan gaya, dan pemeriksaan deformasi pelek."
+      },
+      "purpose": "Menguji deformasi pelek dan kapasitas beban di bawah gaya vertikal untuk memastikan keamanan dan daya tahan.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kencangkan pelek atau rangkaian roda lengkap pada perlengkapan pengujian.",
+        "Terapkan beban statis vertikal, biasanya 1000-1200 N (kira-kira 100-120 kgf), dan pertahankan selama durasi tertentu (mis., 1 minute).",
+        "Melakukan pembebanan siklik dinamis, misalnya menerapkan gaya bolak-balik 600-800 N di atas 100,000 cycles untuk mensimulasikan tekanan vertikal jangka panjang selama berkendara."
+      ],
+      "criteria": [
+        "Pelek tidak boleh menunjukkan retakan, patah, atau kegagalan struktur permanen.",
+        "Deformasi radial harus tetap dalam batas yang ditentukan (misalnya deviasi radial ≤ 1.0 mm).",
+        "Setelah pengujian, pelek harus tetap berfungsi penuh, memastikan pemasangan ban yang aman dan performa berkendara."
+      ]
+    },
+    "holeTension": {
+      "title": "Uji Ketegangan Lubang",
+      "media": {
+        "videoCaption": "Posisi pemuatan lubang jari-jari dan urutan uji tarik.",
+        "photoCaption": "Perlengkapan lubang jari-jari dan kondisi area yang dimuat."
+      },
+      "purpose": "Mengevaluasi kemampuan pelek untuk menahan ketegangan lubang jari-jari di bawah beban statis dan dinamis, memastikan ketahanan dan keamanan antarmuka jari-jari.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kencangkan pelek pada perlengkapan pengujian dan gunakan baut standar atau perangkat tarik pada posisi lubang jari-jari.",
+        "Terapkan beban tarik statis ke setiap lubang jari-jari, biasanya 1000-1200 N (kira-kira 100-120 kgf), dan pertahankan selama durasi tertentu (misalnya, 1 minute).",
+        "Melakukan pembebanan tarik siklik dinamis, misalnya menerapkan gaya bolak-balik 600-800 N pada 100,000 cycles untuk menyimulasikan variasi jangka panjang pada ketegangan jari-jari selama berkendara."
+      ],
+      "criteria": [
+        "Tidak boleh terjadi retakan, patahan, atau kegagalan struktur permanen di sekitar lubang jari-jari.",
+        "Deformasi lokal harus tetap dalam batas yang ditentukan (misalnya perubahan diameter lubang ≤ 0.2 mm).",
+        "Setelah pengujian, pelek harus mempertahankan fungsionalitas penuh, memastikan pemasangan dan penggunaan jari-jari yang aman."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Uji Potongan Pemotongan Pelek",
+      "media": {
+        "videoCaption": "Pengambilan sampel, inspeksi, dan pengukuran bagian pelek.",
+        "photoCaption": "Penampang pelek, tata letak internal, dan detail ketebalan dinding."
+      },
+      "purpose": "Analisis penampang pelek dengan memotong sebagian untuk mengevaluasi fitur internal dan eksternal, memastikan kepatuhan terhadap standar dimensi dan kualitas.",
+      "method": [
+        "Potong bagian pelek yang representatif pada titik-titik kritis (misalnya, area lubang jari-jari, bagian sambungan, permukaan pengereman).",
+        "Periksa penampang melintang dengan pembesaran atau dengan alat ukur presisi.",
+        "Identifikasi gerinda, tepi tajam, ketidakteraturan, atau penyimpangan pada ketebalan dinding, distribusi material, atau spesifikasi dimensi.",
+        "Bandingkan pengukuran dengan toleransi desain (misalnya, ketebalan dinding ±0.1 mm, diameter lubang ±0.05 mm)."
+      ],
+      "criteria": [
+        "Tidak ada gerinda atau tepi tajam yang dapat mengganggu keselamatan jari-jari atau ban.",
+        "Penyimpangan dimensi harus tetap berada dalam toleransi yang ditentukan.",
+        "Permukaan internal dan eksternal harus halus dan konsisten, tanpa rongga, retakan, atau inklusi.",
+        "Bagian pelek harus menunjukkan keseragaman dan kepatuhan terhadap standar kualitas sebelum disetujui untuk produksi massal."
+      ]
+    },
+    "xray": {
+      "title": "Pemeriksaan Kerataan Sinar-X",
+      "media": {
+        "videoCaption": "Penempatan sinar-X, pencitraan, dan pemeriksaan struktur internal.",
+        "photoCaption": "Gambar sinar-X untuk memeriksa struktur internal dan kerataan."
+      },
+      "purpose": "Menilai kerataan internal dan keseragaman struktural pelek menggunakan pencitraan sinar-X resolusi tinggi. Pengujian non-destruktif ini memastikan bahwa cacat tersembunyi tidak mengganggu kinerja atau keselamatan.",
+      "method": [
+        "Tempatkan pelek dalam sistem pemeriksaan sinar-X resolusi tinggi.",
+        "Ambil gambar pelek penampang dan profil penuh untuk mengevaluasi geometri internal.",
+        "Analisis gambar untuk mengetahui ketidakkonsistenan seperti lengkungan, rongga, inklusi, atau distribusi material yang tidak merata.",
+        "Bandingkan hasil dengan spesifikasi desain (misalnya, toleransi kerataan ≤ 0.2 mm, ketebalan dinding seragam dalam ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Tidak ada rongga internal, retakan, atau inklusi yang dapat melemahkan struktur pelek.",
+        "Penyimpangan kerataan harus tetap berada dalam toleransi yang ditentukan.",
+        "Distribusi material harus seragam, memastikan kekuatan dan daya tahan yang konsisten.",
+        "Pelek harus lulus inspeksi tanpa memerlukan pengambilan sampel yang merusak, untuk memastikan kualitas produksi."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Penafian",
+    "body": {
+      "0": "Kami hanya memilih satu sampel untuk setiap laporan pengujian dan hasilnya kemungkinan besar akan bervariasi seiring perubahan diameter pelek. Harap dicatat bahwa perbedaan antara model dalam hasil pengujian dirancang khusus oleh teknisi kami untuk tujuan penggunaan.",
+      "1": "Semua hasil pengujian pada bagian ini didasarkan pada kriteria lab kami dan diterapkan di fasilitas pengujian kami yang sudah mapan. Tim kami hanya bertanggung jawab atas hasil tes itu sendiri yang tidak dimaksudkan untuk dibandingkan dengan merek lain atau sejenisnya."
+    }
+  }
+}

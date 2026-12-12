@@ -24,6 +24,8 @@ export interface RecommendationRequest {
 
 export interface RecommendationAPIItem {
   product_id: number
+  product_category_id?: number
+  product_category_slug?: string
   title: string
   url: string
   thumbnail?: string

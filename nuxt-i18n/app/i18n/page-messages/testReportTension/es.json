@@ -1,0 +1,106 @@
+{
+  "title": "Estándar de tensión de los radios de las ruedas",
+  "intro": {
+    "before": "La tensión es el alma de una rueda. Personalizamos la tensión en función de",
+    "riderWeight": "Peso del ciclista",
+    "betweenRiderAndUsage": ",",
+    "usage": "Uso",
+    "betweenUsageAndRim": ", y",
+    "rimMaterial": "Material de la llanta",
+    "after": "para equilibrar rigidez, durabilidad y comodidad."
+  },
+  "image": {
+    "alt": "Distribución de tensión de los radios de las ruedas",
+    "caption": "Taller: Referencia de distribución de tensión"
+  },
+  "assemblyLink": "Consulta la guía de montaje del juego de ruedas.",
+  "weight": {
+    "title": "Efecto del peso del ciclista",
+    "items": [
+      {
+        "label": "Carga estática:",
+        "body": "Cuando un ciclista que pesa 75 kg monta la rueda, la tensión en los radios superiores aumenta aproximadamente 15%, mientras que la tensión en los radios inferiores disminuye durante el ciclo de destensión."
+      },
+      {
+        "label": "Ciclistas más pesados:",
+        "body": "Los ciclistas más pesados ​​necesitan una tensión base más alta y radios más gruesos (14G) para evitar que los radios se aflojen, lo que puede provocar fallas por fatiga."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Estándar por uso",
+    "items": [
+      {
+        "label": "carreras de carretera",
+        "body": "Enfoque de alta rigidez. 120-130kgf (lado del conductor)."
+      },
+      {
+        "label": "BTT/Gravilla",
+        "body": "Enfoque en durabilidad. Tensión ligeramente más baja para cumplimiento y absorción de impactos."
+      },
+      {
+        "label": "Turismo/desplazamientos",
+        "body": "Enfoque en confiabilidad. Tensión moderada, radios más gruesos."
+      }
+    ]
+  },
+  "table": {
+    "title": "Tensión recomendada del lado motriz (kgf)",
+    "unit": "Unidad: kgf",
+    "headers": {
+      "riderWeight": "Peso del ciclista",
+      "road": "carreras de carretera",
+      "mtb": "BTT",
+      "touring": "De gira"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Nota:",
+    "note": "Estos son valores de referencia para los radios del lado de la transmisión. La tensión del lado no motriz suele ser 60-70% del lado motriz, determinada por la geometría del cubo. La tensión máxima para llantas de carbono suele ser ~135kgf; Llantas de aleación ~125kgf."
+  },
+  "process": {
+    "title": "Nuestro proceso de construcción de talleres",
+    "steps": [
+      {
+        "title": "1. Cálculo de referencia",
+        "body": "Determine el rango de tensión base según la clasificación del peso del ciclista."
+      },
+      {
+        "title": "2. Ajuste de uso",
+        "body": "Ajuste por rigidez (carretera) o cumplimiento (MTB)."
+      },
+      {
+        "title": "3. Comprobación del límite máximo de tensión de los radios",
+        "body": "Asegúrese de que el objetivo no exceda los límites de la llanta (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Alivio y equilibrio del estrés",
+        "body": "Ciclos de desestresado repetidos para garantizar que la tensión no disminuya después del primer viaje."
+      }
+    ]
+  }
+}

@@ -1,0 +1,130 @@
+{
+  "title": "Wielsettest",
+  "intro": "In dit gedeelte wordt samengevat hoe onze wielstellen worden gevalideerd in ons interne laboratorium, waarbij de zijdelingse belasting, torsiestijfheid, milieuduurzaamheid, dynamische balans, vermoeidheid en remprestatietests worden behandeld.",
+  "assemblyNote": {
+    "prefix": "Voor meer informatie over verzending en montagetests van wielsets,",
+    "link": "zie Wielsetmontage."
+  },
+  "navigation": {
+    "previousTests": "Scroll naar eerdere tests",
+    "nextTests": "Scroll naar latere tests"
+  },
+  "labels": {
+    "purpose": "Doel:",
+    "testMethod": "Testmethode:",
+    "evaluationCriteria": "Evaluatiecriteria:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Laterale belastingstest",
+      "purpose": "Test de stabiliteit en stijfheid van de wielset onder zijdelingse krachten om veilig bochtenwerk en weerstand tegen zijdelingse botsingen te garanderen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Zet de complete wielset vast in de testopstelling.",
+        "Oefen een zijdelingse statische belasting uit op het contactpunt van de velg of de band, doorgaans 600-800 N (ongeveer 60-80 kgf), en houd dit gedurende een bepaalde tijd aan (bijvoorbeeld 1 minute).",
+        "Voer dynamische cyclische zijdelingse belasting uit, bijvoorbeeld door afwisselende krachten van 300-500 N over 50,000-100,000 cycles toe te passen om spanningen in bochten, zijwind of zijdelingse botsingen tijdens het rijden te simuleren."
+      ],
+      "criteria": [
+        "De wielset mag geen scheuren, breuken of permanent structureel falen vertonen.",
+        "Laterale vervorming moet binnen de gespecificeerde grenzen blijven (bijv. laterale afwijking ≤ 1.5 mm).",
+        "Na het testen moet de wielset de volledige functionaliteit behouden, waardoor stabiliteit en veiligheid bij gebruik in de echte wereld worden gegarandeerd."
+      ]
+    },
+    "torsional": {
+      "title": "Torsiestijfheidstest",
+      "purpose": "Evalueert de stijfheid en respons van de wielset bij het overbrengen van koppel, waardoor een efficiënte krachtoverdracht en betrouwbaarheid wordt gegarandeerd tijdens het accelereren, remmen en klimmen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Zet de volledige wielset vast in de testopstelling, waarbij de omstandigheden van de naafaandrijving worden gesimuleerd.",
+        "Oefen een koppelbelasting uit op de aandrijfzijde van de naaf, doorgaans 40-80 Nm, en houd dit gedurende een bepaalde tijd aan (bijv. 1 minute).",
+        "Voer dynamische cyclische koppeltests uit, bijvoorbeeld door afwisselende koppels van 20-40 Nm over 50,000-100,000 cycles toe te passen om herhaalde acceleratie- en remkrachten te simuleren.",
+        "Meet de hoekvervorming van de velg en spaken om de stijfheid en het reactievermogen te evalueren."
+      ],
+      "criteria": [
+        "De wielset mag geen scheuren, breuken of permanent structureel falen vertonen.",
+        "Hoekige torsievervorming moet binnen de gespecificeerde grenzen blijven (bijvoorbeeld ≤ 2,0°).",
+        "Na het testen moet de wielset de volledige functionaliteit behouden, waardoor een efficiënte krachtoverdracht en veilige rijprestaties worden gegarandeerd."
+      ]
+    },
+    "environmental": {
+      "title": "Milieuduurzaamheidstest",
+      "purpose": "Simuleert vochtigheid, temperatuur, zoutnevel en andere omgevingsomstandigheden om de duurzaamheid van velgen en wielsets te beoordelen, waardoor langdurige betrouwbaarheid in zware omstandigheden wordt gegarandeerd.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Plaats de velg of de complete wielset in een klimaatkamer.",
+        "Vochtigheidstest: Houd de relatieve vochtigheid op 95% voor 48 hours om vochtabsorptie of corrosie te observeren.",
+        "Temperatuurcyclustest: cyclus tussen -20°C en +60°C voor 10-20 cycles, inclusief verwarmings-, warmhoud- en koelfasen.",
+        "Zoutsproeitest: stel bloot aan een 5% NaCl zoutsproeioplossing voor 96 hours om kust- of regenachtige omstandigheden te simuleren.",
+        "Bijkomende omstandigheden kunnen blootstelling aan UV, modderspray of blootstelling aan chemische agentia omvatten."
+      ],
+      "criteria": [
+        "Er mogen geen scheuren, corrosieperforatie of structurele fouten optreden.",
+        "Oppervlaktecoating of geanodiseerde laag moet intact blijven zonder significante afbladdering.",
+        "Maatveranderingen moeten binnen de gespecificeerde toleranties blijven (bijvoorbeeld diametervariatie ≤ 0.5 mm).",
+        "Na het testen moeten de velg en de wielset de volledige functionaliteit behouden, waardoor veilig langdurig gebruik gegarandeerd is."
+      ]
+    },
+    "balance": {
+      "title": "Dynamische balanstest",
+      "purpose": "Test de balans en stabiliteit van de wielset tijdens rotatie op hoge snelheid om soepele prestaties en veiligheid van de rijder te garanderen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monteer de complete wielset op een testbank met hoge snelheid.",
+        "Verhoog geleidelijk de rotatiesnelheid tot een equivalent van 60-80 km/h, waarbij een stabiele rotatie behouden blijft.",
+        "Gebruik sensoren om radiale en laterale trillingen te monitoren, evenals door onbalans veroorzaakte wiebelen.",
+        "Simuleer verschillende bedrijfsomstandigheden, zoals de installatie van banden, toegepaste belastingen of remkrachten."
+      ],
+      "criteria": [
+        "Geen overmatige trillingen of wiebelen die de rijstabiliteit in gevaar kunnen brengen.",
+        "Dynamische onbalans moet binnen gespecificeerde limieten blijven (bijv. ≤ 10 g·mm).",
+        "Het wielstel moet bij rotatie op hoge snelheid de structurele integriteit behouden, zonder scheuren of defecten.",
+        "Na het testen moet de wielset volledig functioneel blijven, zodat veilig en comfortabel rijden op hoge snelheid mogelijk is."
+      ]
+    },
+    "fatigue": {
+      "title": "Vermoeidheidstest",
+      "purpose": "Simuleert herhaalde belastingen tijdens langdurig rijden om de duurzaamheid van de velg en de structurele betrouwbaarheid te verifiëren.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monteer de complete wielset op een vermoeidheidstester.",
+        "Pas afwisselende cyclische belastingen toe op het contactpunt van de velg of de band, meestal 300-600 N, om voortdurende spanningen tijdens het rijden na te bootsen.",
+        "Voer hoge-cyclische tests uit, bijvoorbeeld 100,000-200,000 cycles, om de duurzaamheid op lange termijn te evalueren.",
+        "Controleer tijdens de test de radiale en laterale vervorming van de velg, evenals variaties in de spaakspanning."
+      ],
+      "criteria": [
+        "De velg mag geen scheuren, breuken of permanent structureel falen vertonen.",
+        "De vervorming moet binnen de gespecificeerde grenzen blijven (bijv. radiale afwijking ≤ 1.0 mm, laterale afwijking ≤ 1.5 mm).",
+        "Na het testen moet de velg de volledige functionaliteit behouden, waardoor veilige en betrouwbare rijprestaties op de lange termijn worden gegarandeerd."
+      ]
+    },
+    "braking": {
+      "title": "Remprestatietest",
+      "purpose": "Voor V-rem- en schijfremwielstellen: test de stabiliteit en hittebestendigheid tijdens het remmen om veilige en betrouwbare prestaties te garanderen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Monteer de complete wielset op een testbank voor remprestaties.",
+        "Voor V-brake wielstellen: oefen remkracht uit op het velgoppervlak, meestal 300-500 N, en houd deze kracht gedurende een bepaalde tijd vast.",
+        "Voor schijfremwielstellen: oefen koppelbelasting uit op de rotor, meestal 40-60 Nm, en voer langdurige remcycli uit.",
+        "Verhoog geleidelijk de rotatiesnelheid tot een equivalent van 30-60 km/h, waarbij meerdere remcycli worden uitgevoerd.",
+        "Gebruik thermokoppels of infraroodsensoren om de temperatuurstijging op het remoppervlak of de rotor te monitoren."
+      ],
+      "criteria": [
+        "Er mogen geen scheuren, overmatige slijtage of structurele defecten optreden.",
+        "De wielset moet tijdens het remmen stabiel blijven, zonder noemenswaardige wiebelen of trillingen.",
+        "De temperatuurstijging moet binnen de gespecificeerde grenzen blijven (bijvoorbeeld velg ≤ 200°C, rotor ≤ 250°C).",
+        "Na het testen moet de wielset de volledige functionaliteit behouden, waardoor veilige remprestaties op de lange termijn worden gegarandeerd."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Speel de wielsettestvideo af voor onze wielstellen",
+    "label": "Bekijk de testvideo van de wielsets"
+  },
+  "disclaimer": {
+    "title": "Disclaimer",
+    "body": {
+      "0": "We kiezen slechts één exemplaar voor elk testrapport en de resultaten zullen waarschijnlijk variëren naarmate de velgdiameters veranderen. Houd er rekening mee dat de verschillen tussen de modellen in de testresultaten speciaal door onze ingenieurs zijn ontworpen voor het beoogde gebruik.",
+      "1": "Alle testresultaten in deze sectie zijn gebaseerd op onze laboratoriumcriteria en worden geïmplementeerd in onze gerenommeerde testfaciliteiten. Ons team is alleen verantwoordelijk voor de testresultaten zelf, die niet geschikt zijn voor vergelijking met andere merken of dergelijke."
+    }
+  }
+}

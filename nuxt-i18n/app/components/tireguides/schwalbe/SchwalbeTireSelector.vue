@@ -232,14 +232,14 @@
     >
       <NuxtLink
         v-if="currentPage > 1"
-        class="schwalbe-selector__page-link"
+        class="schwalbe-selector__page-link schwalbe-selector__page-link--directional"
         :to="pageQuery(currentPage - 1)"
         rel="prev"
         :aria-label="tx('pagination.previous')"
       >
         ‹
       </NuxtLink>
-      <span v-else class="schwalbe-selector__page-link schwalbe-selector__page-link--disabled" aria-disabled="true">‹</span>
+      <span v-else class="schwalbe-selector__page-link schwalbe-selector__page-link--directional schwalbe-selector__page-link--disabled" aria-disabled="true">‹</span>
 
       <template v-for="(pageToken, tokenIndex) in paginationPages" :key="`page-${tokenIndex}-${pageToken}`">
         <span v-if="pageToken === 'ellipsis'" class="schwalbe-selector__page-ellipsis" aria-hidden="true">…</span>
@@ -256,14 +256,14 @@
 
       <NuxtLink
         v-if="currentPage < totalPages"
-        class="schwalbe-selector__page-link"
+        class="schwalbe-selector__page-link schwalbe-selector__page-link--directional"
         :to="pageQuery(currentPage + 1)"
         rel="next"
         :aria-label="tx('pagination.next')"
       >
         ›
       </NuxtLink>
-      <span v-else class="schwalbe-selector__page-link schwalbe-selector__page-link--disabled" aria-disabled="true">›</span>
+      <span v-else class="schwalbe-selector__page-link schwalbe-selector__page-link--directional schwalbe-selector__page-link--disabled" aria-disabled="true">›</span>
     </nav>
     </section>
   </section>
@@ -762,6 +762,13 @@ const activeFilterCount = computed(() => [
   cursor: not-allowed;
 }
 
+@media (max-width: 767px) {
+  .schwalbe-selector__page-link--directional {
+    min-width: var(--tz-mobile-directional-arrow-button-size);
+    min-height: var(--tz-mobile-directional-arrow-button-size);
+  }
+}
+
 .schwalbe-selector__page-ellipsis {
   min-width: 1.25rem;
   color: var(--tz-text-muted);
@@ -782,12 +789,12 @@ const activeFilterCount = computed(() => [
   }
 
   .schwalbe-selector__search {
-    display: none;
+    display: grid;
   }
 
   .schwalbe-selector__search-row {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .schwalbe-selector__search-row > .schwalbe-selector__sort-toggle,
@@ -796,19 +803,19 @@ const activeFilterCount = computed(() => [
   }
 
   .schwalbe-selector__search-row > input {
-    width: 100%;
-    flex: 1 0 100%;
+    width: auto;
+    flex: 1 1 0;
   }
 
   .schwalbe-selector__selects {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
     gap: 0.65rem;
   }
 
-  .schwalbe-selector__selects .schwalbe-selector__model-filter {
-    display: none;
+  .schwalbe-selector__selects select {
+    width: 100%;
   }
 
   .schwalbe-selector__grid {

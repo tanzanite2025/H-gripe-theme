@@ -1,0 +1,79 @@
+{
+  "title": "Comment lire les dimensions des pneus",
+  "actions": {
+    "title": "Consulter un guide sur les pneus",
+    "schwalbeSelector": "Sélecteur de pneus Schwalbe",
+    "chooseTire": "Comment choisir un pneu",
+    "chooseInnerTube": "Comment choisir une chambre à air"
+  },
+  "calculator": {
+    "title": "Convertisseur de dimensions de pneus",
+    "description": "Choisissez un marquage et les deux autres se mettent à jour automatiquement. Les noms en double affichent la valeur ETRTO.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Pouces / impérial",
+      "french": "Français"
+    },
+    "resultLabel": "Correspondance actuelle",
+    "note": "Seules les combinaisons courantes comportant les trois marquages sont affichées. Utilisez cet outil pour identifier la dimension, puis vérifiez la jante, le dégagement du cadre et les recommandations de compatibilité du fabricant avant le montage."
+  },
+  "images": {
+    "overviewAlt": "Illustration des marquages ETRTO, en pouces et français des pneus de vélo"
+  },
+  "standards": {
+    "title": "Commencez par les trois marquages courants",
+    "description": "Un même pneu peut porter les trois marquages. Ils désignent la même dimension, mais leur précision et leur usage diffèrent : vérifiez d’abord la jante avec l’ETRTO, puis utilisez les marquages en pouces et français pour lire l’emballage ou le flanc du pneu.",
+    "etrto": {
+      "name": "Marquage ETRTO / ISO",
+      "example": "par ex. 37-622",
+      "description": "Le format indique la largeur puis le diamètre du siège de tringle (BSD), tous deux en millimètres. Dans 37-622, 37 correspond à la largeur nominale et 622 au BSD. Pour choisir une jante, vérifiez d’abord le second nombre."
+    },
+    "inch": {
+      "name": "Marquage en pouces / impérial",
+      "example": "par ex. 28 x 1.40",
+      "description": "Format traditionnel diamètre extérieur × largeur, dont les valeurs sont généralement approximatives. Une même désignation en pouces peut correspondre à différents BSD. Consultez donc l’ETRTO pour un ancien pneu ou son emballage."
+    },
+    "french": {
+      "name": "Marquage français",
+      "example": "par ex. 700 x 35C",
+      "description": "Format diamètre extérieur × largeur suivi d’un code alphabétique, par exemple 700 × 35C. C désigne une catégorie de diamètre de jante. Ce marquage est courant sur les pneus de route et de gravel, mais ne remplace pas l’ETRTO/BSD."
+    }
+  },
+  "availability": {
+    "title": "Référence des marquages courants",
+    "description": "Les entrées sont regroupées par noms courants de dimensions de jante. Développez un groupe pour trouver les noms employés pour une même dimension.",
+    "sizeCount": "{count} combinaisons de marquages",
+    "sizeCountSingular": "{count} combinaison de marquage",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Dimension en pouces",
+      "french": "Français / autre"
+    },
+    "groups": {
+      "12-inch": "12 pouces",
+      "14-inch": "14 pouces",
+      "16-inch": "16 pouces",
+      "17-inch": "17 pouces",
+      "18-inch": "18 pouces",
+      "20-inch": "20 pouces",
+      "22-inch": "22 pouces",
+      "24-inch": "24 pouces",
+      "25-inch": "25 pouces",
+      "26-inch": "26 pouces",
+      "27-inch": "27 pouces",
+      "27-5-inch": "27.5 pouces / 650B",
+      "28-inch": "28 pouces / 700C",
+      "29-inch": "29 pouces"
+    }
+  },
+  "mystery": {
+    "title": "Pourquoi 28 et 29 pouces peuvent tous deux correspondre à 622",
+    "same": "Identique",
+    "innerDiameter": "Diamètre du siège de tringle (BSD)",
+    "sameDescription": "Les pneus de randonnée ou de route de 28 pouces comme les pneus de VTT de 29 pouces peuvent avoir un BSD de 622 mm. La largeur, le dégagement du cadre et la construction exacte du pneu restent déterminants pour la compatibilité.",
+    "contextTitle": "Historique et contexte",
+    "contextBody": "28 pouces est la dimension européenne traditionnelle des vélos de randonnée. 29 pouces est une appellation commerciale apparue aux États-Unis pour les pneus de VTT volumineux dont le diamètre extérieur approche 29 pouces une fois montés.",
+    "realityTitle": "En pratique",
+    "realityBody": "Ces deux appellations manquent de précision. Un pneu de route étroit de 28 pouces peut avoir un diamètre extérieur d’environ 26 pouces, tandis qu’un pneu de VTT large de 60 mm ou plus peut approcher 30 pouces."
+  }
+}

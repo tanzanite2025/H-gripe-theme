@@ -1,0 +1,30 @@
+{
+  "title": "Testrapport",
+  "sections": "Testrapportsektioner",
+  "tabs": {
+    "rim": {
+      "label": "Fälgtest",
+      "description": "Dokument för fälgtestning och överensstämmelsereferenser."
+    },
+    "wheelset": {
+      "label": "Hjulsatstest",
+      "description": "Hjulsatstestrapporter och valideringsdata."
+    },
+    "tension": {
+      "label": "Spänning",
+      "description": "Talade spänningsmål, avstånd och byggkontroller."
+    },
+    "assembly": {
+      "label": "Hjulbyggnad och kvalitetskontroller",
+      "authorByline": "Av {author}",
+      "description": "Följ varje hjulbyggande steg från snörning och spänning till trimning, avspänning och slutinspektion. Se hur ekerspänning, utlopp och tallrik kontrolleras.",
+      "searchTitle": "Hjulbyggnad, ekerspänning och kvalitetskontroller",
+      "searchImageAlt": "Kontrollera ekerspänningen under hjulbyggande och justering",
+      "breadcrumbHome": "Hem",
+      "structuredDataAssemblyName": "Monteringsanvisningar för hjulset",
+      "structuredDataAssemblyDescription": "Täcker komponentförberedelse, ekersnörning och montering av nippel, progressiv spänning, trimning, avspänningsavlastning och slutinspektion av utlopp och hjulskål.",
+      "structuredDataTensionName": "Hjulekrarnas spänning standard",
+      "structuredDataTensionDescription": "Förklarar spänningsreferensintervall på drivsidan efter förarens vikt och användning, den typiska skillnaden mellan sidorna och hur verkstaden kontrollerar spänningsgränser och stabilitet."
+    }
+  }
+}

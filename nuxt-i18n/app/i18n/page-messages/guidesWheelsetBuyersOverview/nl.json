@@ -1,0 +1,78 @@
+{
+  "title": "Koopoverzicht wielsets",
+  "readyTitle": "Klaar om te kopen na de controles?",
+  "readyBody": "Met QUICKBUY kunt u beginnen met het selecteren van wielsetgerelateerde producten uit deze handleiding en vervolgens de geselecteerde items bekijken voordat u ze aan uw winkelwagentje toevoegt of naar de betaling gaat. U kunt ook de componentcategorieën, de pasvorm van de vrijloopnaaf, de tubeless-installatie, de uiterlijk- en logokeuzes, de wielbouwservice en veiligheidsopmerkingen controleren voordat u de bestelling plaatst.",
+  "startQuickBuy": "Start QUICKBUY",
+  "step1": {
+    "title": "Begin met het rijgebruik",
+    "body": "Een nuttige wielsetkeuze begint bij de fiets en de rijstijl, niet bij een enkele specificatie. Bepaal of de constructie voornamelijk bedoeld is voor snelheid op de weg, klimmen, grindcomfort, trailcontrole, e-bike-belasting of een vervangend wiel dat moet passen bij een bestaande opstelling.",
+    "road": {
+      "title": "Weg / klimmen",
+      "body": "Geef prioriteit aan een lager gewicht, voorspelbaar rijgedrag en een velgdiepte die past bij de lokale wind en het terrein."
+    },
+    "gravel": {
+      "title": "Grind / all-road",
+      "body": "Geef prioriteit aan het bandenvolume, de duurzaamheid van de velgen en een opstelling die comfortabel blijft op gemengde oppervlakken."
+    },
+    "mtb": {
+      "title": "MTB / parcours",
+      "body": "Geef prioriteit aan slagvastheid, aantal spaken, naafstandaard en bruikbare vervangende onderdelen."
+    },
+    "replacement": {
+      "title": "Vervangend wiel",
+      "body": "Pas eerst de bestaande as, rembevestiging, freehub, velgdiepte, aantal spaken en bandenspeling aan."
+    }
+  },
+  "step2": {
+    "title": "Controleer de specificaties die de compatibiliteit kunnen blokkeren",
+    "body": "Gebruik deze snelle hulpmiddelen om de belangrijkste compatibiliteitskeuzes in te schatten voordat u bestelt. De gedetailleerde pagina's worden geopend in een nieuw tabblad, zodat u dit kooppad open kunt houden terwijl u de volledige uitleg bekijkt.",
+    "tireWidth": {
+      "title": "Bandbreedte en velgpasvorm",
+      "body": "Controleer of de gewenste bandenmaat geschikt is voor de binnenbreedte van de velg en de ruimte tussen uw frame. Gebruik de velgsysteemschakelaar om de aanbeveling voor de binnenbreedte van het backend-techniekmodel TSS of TC te bekijken.",
+      "helperTitle": "Snelle controle van de band- en velgbreedte",
+      "helperDescription": "Voer de bandbreedte in die u wilt gebruiken en kies het velgsysteem. Dit is een snelle controle van de breedte, geen aparte buis-vs-tubeless-calculator.",
+      "button": "Bandbreedte grafiek"
+    },
+    "tireSystem": {
+      "title": "Buis-, tubeless- en buiscontrole",
+      "body": "Nadat u de breedterij heeft gecontroleerd, bevestigt u het daadwerkelijke band-/velgsysteem. Een velgrem-clincher, tubeless-ready TC-velg, hookless TSS-velg en buisvelg kunnen verschillende velgbedontwerpen gebruiken; tubeless en hookless hebben bandengoedkeuring en druklimieten nodig, terwijl tubular een afzonderlijk gelijmd bandensysteem is.",
+      "button": "Bandensystemen"
+    },
+    "freehub": {
+      "title": "Vrijlooplichaam",
+      "body": "Zorg ervoor dat het freewheelbody overeenkomt met de cassettestandaard voordat u naven of een complete wielset kiest.",
+      "helperTitle": "Freehub snelzoeker",
+      "helperDescription": "Selecteer uw merk aandrijflijn en groepset om een ​​schatting te maken van de freewheelbody die u mogelijk nodig heeft voordat u het volledige compatibiliteitsgedeelte opent.",
+      "button": "Freehub-gids"
+    }
+  },
+  "step3": {
+    "title": "Kies vervolgens hoe u wilt configureren en kopen",
+    "body": "Zodra de kerncompatibiliteitscontroles duidelijk zijn, gaat u naar het daadwerkelijke bestelpad. Gebruik QUICKBUY voor een snelle productselectie, of open de onderstaande wielsetsecties als u onderdelen, bandsystemen, uiterlijk, wielconstructie en aangepaste services of veiligheidscontroles vóór installatie wilt bevestigen.",
+    "quickBuy": {
+      "title": "Configureer en koop met QUICKBUY",
+      "body": "Open de QUICKBUY-builder om beschikbare wielsetgerelateerde producten te selecteren, bekijk de geselecteerde items en voeg ze vervolgens toe aan de winkelwagen of ga direct naar de betaling.",
+      "button": "Start QUICKBUY"
+    },
+    "custom": {
+      "title": "Maatwerk nodig",
+      "body": "Voor mullet-opstellingen, vervanging van enkele voor- of achterwielen, of gemengde velgprofielen die vóór aankoop moeten worden bevestigd, open wielbouw en aangepaste services.",
+      "button": "Bouw- en maatwerkdiensten"
+    },
+    "safety": {
+      "title": "Veiligheid voordat u gaat rijden",
+      "body": "Controleer vóór de installatie of de eerste rit de wielsetspecifieke veiligheidscontroles: plastic bandenlichters, controles van aanhaalmomenten en remblokken, impactinspectie, spaakspanning en waarschuwingssignalen voor stoppen met rijden.",
+      "button": "Veiligheidscontroles"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Opent het onderste QUICKBUY-menu; de direct-select-optie opent de bestaande productselectiebouwer voor wielsets.",
+    "tireWidthGuideNewTab": "Opent de bandbreedtegrafiek in een nieuw tabblad voor gehaakte TC en haakloze TSS velgdetails.",
+    "tireSystemGuideNewTab": "Opent de bandensysteemgids op een nieuw tabblad voor binnenband-, tubeless-, hookless- en tubulaire geleiding.",
+    "freehubGuideNewTab": "Opent het tabblad Choose freehub in een nieuw tabblad voor richtlijnen voor freehub-compatibiliteit.",
+    "safetyInstructionsTab": "Schakelt over naar het tabblad Veiligheidsinstructies voor wielsetinstallatie en veiligheidscontroles vóór het rijden.",
+    "mulletQuickBuyEntry": "Opent de QUICKBUY-invoerpopover vanuit de sectie Mullet Wheelsets voor een orderpad voor wielsets van verschillende afmetingen.",
+    "singleWheelChat": "Opent de chatwidget voor een aanvraag voor vervanging of aanpassing van een enkel voor- of achterwiel.",
+    "sampleAssemblyTab": "Schakelt over naar het tabblad Wiel bouwen en aangepaste builds voor hardere wielstellen, aanpassing van één wiel en gemengde velgprofielen."
+  }
+}

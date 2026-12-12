@@ -1,0 +1,167 @@
+{
+  "title": "Felgentest",
+  "intro": "In diesem Abschnitt wird zusammengefasst, wie unsere Carbonfelgen in unserem hauseigenen Labor validiert werden, einschließlich Festigkeit, Schlagfestigkeit, Luftdruck, Radiallast, Speichenlochspannung, Schnittstückprüfung und Röntgen-Ebenheitsprüfungen.",
+  "navigation": {
+    "previousTests": "Blättern Sie zu früheren Tests",
+    "nextTests": "Scrollen Sie zu späteren Tests"
+  },
+  "labels": {
+    "purpose": "Zweck:",
+    "testMethod": "Testmethode:",
+    "criteriaForEvaluation": "Bewertungskriterien:",
+    "evaluationCriteria": "Bewertungskriterien:"
+  },
+  "media": {
+    "videoTitle": "{test} Video",
+    "videoPending": "Video, das hinzugefügt werden soll",
+    "photoTitle": "{test} Fotos",
+    "photoPending": "Foto {number} soll hinzugefügt werden",
+    "photoAlt": "{test}, Foto {number}",
+    "paginationLabel": "Zwischen {test} Video und Fotos wechseln"
+  },
+  "tests": {
+    "strength": {
+      "title": "Krafttest",
+      "media": {
+        "videoCaption": "Felgenbefestigung, statische Belastung und zyklische Belastungssequenz.",
+        "photoCaption": "Beladungsausrüstung, Testpositionen und die Felge nach dem Test."
+      },
+      "purpose": "Überprüfen Sie die Fähigkeit der Felge, statischen und dynamischen Belastungen standzuhalten, und stellen Sie sicher, dass während der Fahrt kein Strukturversagen auftritt.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Befestigen Sie die Felge oder den kompletten Radsatz in der Prüfvorrichtung.",
+        "Wenden Sie eine vertikale statische Last auf die Felge an, typischerweise im Bereich von 600-1000 N (ungefähr 60-100 kgf), und halten Sie sie für eine bestimmte Dauer aufrecht (z. B. 1 minute).",
+        "Führen Sie eine dynamische zyklische Belastung durch, indem Sie beispielsweise Wechselkräfte von 300-400 N über 100,000 cycles anwenden, um langfristige Fahrbedingungen zu simulieren."
+      ],
+      "criteria": [
+        "Die Felge darf keine Risse, Brüche oder dauerhafte strukturelle Mängel aufweisen.",
+        "Die zulässige Verformung muss innerhalb der vorgegebenen Grenzen bleiben (z. B. radiale Abweichung ≤ 1.0 mm, seitliche Abweichung ≤ 1.5 mm).",
+        "Nach der Prüfung muss die Felge ihre volle Funktionsfähigkeit behalten."
+      ]
+    },
+    "impact": {
+      "title": "Schlagtest",
+      "media": {
+        "videoCaption": "Testaufbau, Fallsequenz und die Felge unter Aufprall.",
+        "photoCaption": "Aufprallort und Zustand der Felge nach der Prüfung."
+      },
+      "purpose": "Simuliert äußere Einwirkungen (z. B. Steinschläge oder Landungen), um den Felgenwiderstand und die strukturelle Integrität zu beurteilen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Befestigen Sie die Felge oder den kompletten Radsatz in der Prüfvorrichtung.",
+        "Lassen Sie einen standardisierten Schlagkörper (z. B. eine 22.5 kg Stahlmasse) aus einer Höhe von 300 mm auf die Felge fallen.",
+        "Positionieren Sie den Aufprallpunkt zwischen den Speichenlöchern oder an einer repräsentativen Schwachstelle der Felge, um reale Stöße beim Fahren nachzubilden."
+      ],
+      "criteria": [
+        "Die Felge darf keine Risse, Brüche oder starke Verformungen aufweisen.",
+        "Lokale Dellen oder Kratzer müssen innerhalb vorgegebener Grenzen bleiben (z. B. Dellentiefe ≤ 2.0 mm).",
+        "Nach dem Aufprall muss die Felge ihre volle Funktionalität behalten, um eine sichere Reifenmontage und Fahrt zu gewährleisten."
+      ]
+    },
+    "inflation": {
+      "title": "Inflationsdrucktest",
+      "media": {
+        "videoCaption": "Reifenmontage, stufenweises Aufpumpen, Druckmessungen und Druckhaltebeobachtungen.",
+        "photoCaption": "Wulstsitz, Felgenseitenwände, Druckwerte und der Zustand nach dem Test."
+      },
+      "purpose": "Bewerten Sie den Felgenzustand, den Reifenwulsthalt und die Druckstabilität beim Aufpumpen und Halten des Drucks mit einem kompatiblen Reifen.",
+      "method": [
+        "Überprüfen Sie die Felgen- und Reifengrößen, das Wulstdesign und die geltenden Druckgrenzen. Notieren Sie das Beispielmodell, die Reifengröße und den Montagetyp.",
+        "Montieren Sie einen kompatiblen Reifen, Felgenband und Ventil gemäß dem Laborprotokoll. Notieren Sie die Dichtungskonfiguration für Tubeless-Baugruppen.",
+        "Druck in einer geschützten Laborprüfvorrichtung stufenweise erhöhen. Notieren Sie in jeder Phase den Druck, den Felgenzustand und den Wulstsitz.",
+        "Halten Sie den Druck wie im bestätigten Testprotokoll angegeben aufrecht und zeichnen Sie Druckänderungen auf. Lassen Sie den Druck ab und prüfen Sie die Seitenwände, Wulstsitze und den Ventilbereich."
+      ],
+      "criteria": [
+        "Bei dem angegebenen Druck und der angegebenen Haltezeit sollten die Seitenwände und Wulstsitze keine Risse, Delaminationen oder dauerhafte Verformungen über die Protokollgrenzen hinaus aufweisen.",
+        "Die Reifenwülste sollten korrekt sitzen bleiben, ohne dass sie sich abnormal anheben, verrutschen oder sich von den Wulstsitzen lösen.",
+        "Bewerten Sie Druckänderungen in Bezug auf Temperatur, Reifeneigenschaften und das Dichtungssystem. Untersuchen Sie den abnormalen Druckverlust, bevor Sie den Test wiederholen.",
+        "Zieldruck, Haltezeit und numerische Akzeptanzgrenzen werden durch das bestätigte Protokoll und die Testaufzeichnungen für das Felgenmodell definiert."
+      ]
+    },
+    "radial": {
+      "title": "Radiallasttest",
+      "media": {
+        "videoCaption": "Radiale Belastung, wiederholte Lastzyklen und Verformungsprüfungen.",
+        "photoCaption": "Radiallastaufbau, Kraftanwendung und Felgenverformungsprüfungen."
+      },
+      "purpose": "Testet Felgenverformung und Belastbarkeit unter vertikalen Kräften, um Sicherheit und Haltbarkeit zu gewährleisten.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Befestigen Sie die Felge oder den kompletten Radsatz in der Prüfvorrichtung.",
+        "Wenden Sie eine vertikale statische Last an, normalerweise 1000-1200 N (ungefähr 100-120 kgf), und halten Sie sie für eine bestimmte Dauer aufrecht (z. B. 1 minute).",
+        "Führen Sie eine dynamische zyklische Belastung durch, indem Sie beispielsweise abwechselnde Kräfte von 600-800 N über 100,000 cycles anwenden, um langfristige vertikale Belastungen während der Fahrt zu simulieren."
+      ],
+      "criteria": [
+        "Die Felge darf keine Risse, Brüche oder dauerhafte strukturelle Mängel aufweisen.",
+        "Die radiale Verformung muss innerhalb vorgegebener Grenzen bleiben (z. B. radiale Abweichung ≤ 1.0 mm).",
+        "Nach dem Test muss die Felge ihre volle Funktionalität behalten, um eine sichere Reifenmontage und Fahrleistung zu gewährleisten."
+      ]
+    },
+    "holeTension": {
+      "title": "Lochspannungstest",
+      "media": {
+        "videoCaption": "Speichenloch-Belastungsposition und Zugtestsequenz.",
+        "photoCaption": "Speichenlochbefestigung und der Zustand der belasteten Fläche."
+      },
+      "purpose": "Bewertet die Fähigkeit der Felge, der Speichenlochspannung unter statischen und dynamischen Belastungen standzuhalten, und gewährleistet so Haltbarkeit und Sicherheit der Speichenschnittstellen.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Befestigen Sie die Felge in der Prüfvorrichtung und bringen Sie standardisierte Schrauben oder Zugvorrichtungen an den Speichenlochpositionen an.",
+        "Wenden Sie eine statische Zuglast auf jedes Speichenloch an, normalerweise 1000-1200 N (ungefähr 100-120 kgf), und halten Sie diese für eine bestimmte Dauer aufrecht (z. B. 1 minute).",
+        "Führen Sie eine dynamische zyklische Zugbelastung durch, indem Sie beispielsweise abwechselnde Kräfte von 600-800 N über 100,000 cycles anwenden, um langfristige Schwankungen der Speichenspannung während der Fahrt zu simulieren."
+      ],
+      "criteria": [
+        "Um die Speichenlöcher herum dürfen keine Risse, Brüche oder dauerhafte Strukturversagen auftreten.",
+        "Die lokale Verformung muss innerhalb vorgegebener Grenzen bleiben (z. B. Änderung des Lochdurchmessers ≤ 0.2 mm).",
+        "Nach dem Test muss die Felge ihre volle Funktionalität behalten, um eine sichere Speichenmontage und Verwendung zu gewährleisten."
+      ]
+    },
+    "cuttingPieces": {
+      "title": "Felgenschneidstücktest",
+      "media": {
+        "videoCaption": "Probenahme, Inspektion und Messung von Felgenabschnitten.",
+        "photoCaption": "Felgenquerschnitte, Innenaufbau und Wandstärkendetails."
+      },
+      "purpose": "Analysieren Sie Felgenquerschnitte durch Schneiden eines Teils, um sowohl interne als auch externe Merkmale zu bewerten und die Einhaltung von Maß- und Qualitätsstandards sicherzustellen.",
+      "method": [
+        "Schneiden Sie repräsentative Abschnitte der Felge an kritischen Stellen ab (z. B. Speichenlochbereich, Verbindungsabschnitt, Bremsfläche).",
+        "Untersuchen Sie die Querschnitte unter Vergrößerung oder mit Präzisionsmessgeräten.",
+        "Identifizieren Sie alle Grate, scharfen Kanten, Unregelmäßigkeiten oder Abweichungen in der Wandstärke, Materialverteilung oder Maßangaben.",
+        "Vergleichen Sie Messungen mit Designtoleranzen (z. B. Wandstärke ±0.1 mm, Lochdurchmesser ±0.05 mm)."
+      ],
+      "criteria": [
+        "Keine Grate oder scharfen Kanten, die die Speichen- oder Reifensicherheit beeinträchtigen könnten.",
+        "Maßabweichungen müssen innerhalb vorgegebener Toleranzen bleiben.",
+        "Innen- und Außenflächen müssen glatt und gleichmäßig sein, ohne Hohlräume, Risse oder Einschlüsse.",
+        "Felgenabschnitte müssen vor der Zulassung zur Massenproduktion die Gleichmäßigkeit und die Einhaltung von Qualitätsstandards nachweisen."
+      ]
+    },
+    "xray": {
+      "title": "Röntgen-Ebenheitsprüfung",
+      "media": {
+        "videoCaption": "Röntgenpositionierung, Bildgebung und Inspektion der inneren Struktur.",
+        "photoCaption": "Röntgenbilder zur Überprüfung der inneren Struktur und Ebenheit."
+      },
+      "purpose": "Bewerten Sie die innere Ebenheit und strukturelle Gleichmäßigkeit der Felge mithilfe hochauflösender Röntgenbildgebung. Dieser zerstörungsfreie Test stellt sicher, dass versteckte Mängel die Leistung oder Sicherheit nicht beeinträchtigen.",
+      "method": [
+        "Legen Sie die Felge in ein hochauflösendes Röntgenprüfsystem.",
+        "Erfassen Sie Querschnitts- und Vollprofilbilder der Felge, um die innere Geometrie zu bewerten.",
+        "Analysieren Sie Bilder auf Inkonsistenzen wie Verwerfungen, Hohlräume, Einschlüsse oder ungleichmäßige Materialverteilung.",
+        "Vergleichen Sie die Ergebnisse mit den Designspezifikationen (z. B. Ebenheitstoleranz ≤ 0.2 mm, gleichmäßige Wandstärke innerhalb von ± 0.1 mm)."
+      ],
+      "criteria": [
+        "Keine inneren Hohlräume, Risse oder Einschlüsse, die die Felgenstruktur schwächen könnten.",
+        "Ebenheitsabweichungen müssen innerhalb vorgegebener Toleranzen bleiben.",
+        "Die Materialverteilung muss gleichmäßig sein, um eine gleichbleibende Festigkeit und Haltbarkeit zu gewährleisten.",
+        "Die Felge muss die Inspektion bestehen, ohne dass eine zerstörende Probenahme erforderlich ist, was die Produktionsqualität bestätigt."
+      ]
+    }
+  },
+  "disclaimer": {
+    "title": "Haftungsausschluss",
+    "body": {
+      "0": "Wir wählen für jeden Testbericht nur eine Probe aus und die Ergebnisse werden wahrscheinlich variieren, wenn sich der Felgendurchmesser ändert. Bitte beachten Sie, dass die Unterschiede zwischen den Modellen in den Testergebnissen von unseren Ingenieuren speziell für die vorgesehenen Verwendungszwecke entwickelt wurden.",
+      "1": "Alle Testergebnisse dieses Abschnitts basieren auf unseren Laborkriterien und werden in unseren etablierten Testeinrichtungen umgesetzt. Unser Team ist nur für die Testergebnisse selbst verantwortlich, die nicht für einen Vergleich mit anderen Marken o.ä. bestimmt sind."
+    }
+  }
+}

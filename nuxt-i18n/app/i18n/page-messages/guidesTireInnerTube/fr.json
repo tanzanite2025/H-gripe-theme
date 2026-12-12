@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Comment choisir une chambre à air de vélo",
+    "summary": "Faites correspondre le diamètre et la largeur ETRTO de votre pneu, vérifiez la compatibilité des trous de jante Presta, Schrader ou Dunlop et choisissez entre le butyle, le latex et le TPU. Utilisez le calculateur de profondeur de jante pour comparer les longueurs de valve, la poignée de la tête de pompe et les rallonges avant d'acheter.",
+    "publisher": "Publié par {brand}",
+    "breadcrumbLabel": "Fil d'Ariane",
+    "home": "Accueil",
+    "tools": "Outils",
+    "tireGuides": "Guides des pneus",
+    "contentsLabel": "Sur cette page",
+    "contents": {
+      "size": "Taille et ETRTO",
+      "valves": "Types de vannes",
+      "materials": "Matériaux et modèles",
+      "installation": "Détails d'installation",
+      "calculator": "Calculateur de longueur de valve",
+      "references": "Références constructeur"
+    }
+  },
+  "references": {
+    "title": "Références constructeur et limites de montage",
+    "source1": {
+      "title": "Schwalbe : dimensions des pneus et ETRTO",
+      "description": "Explique les marquages ​​de largeur des pneus et de diamètre de siège de talon, ainsi que la compatibilité des dimensions des pneus et des jantes."
+    },
+    "source2": {
+      "title": "Tubolito : FAQ sur les tubes TPU",
+      "description": "Donne des instructions d'installation, de réparation et de gonflage spécifiques au produit. Tubolito autorise le CO2, mais note une perte de gaz plus rapide ; vérifiez les instructions de votre tube particulier."
+    },
+    "scope": "Ces sources prennent en charge l'explication du dimensionnement et les conseils en TPU spécifiques au produit. Le calculateur utilise un modèle de référence, et non une certification mesurée d'une jante, d'une valve ou d'un joint. Confirmez les dimensions réelles, les limites thermiques des freins sur jante, la conception du noyau de valve et la compatibilité CO2 avec le fabricant concerné."
+  },
+  "calculatorInstructions": {
+    "title": "Comment utiliser le calculateur de longueur de valve",
+    "steps": {
+      "measureRim": {
+        "name": "Mesurer la profondeur de la jante",
+        "text": "Entrez la profondeur de la jante en millimètres à partir des spécifications du fabricant de jantes ou de votre mesure. Vérifiez le passage de valve et la base de valve : la profondeur nominale de jante à elle seule ne décrit pas tous les profils de jante."
+      },
+      "measurePumpGrip": {
+        "name": "Vérifiez la poignée de votre tête de pompe",
+        "text": "Entrez la longueur de valve droite et accessible dont votre tête de pompe a besoin pour saisir et sceller. Utilisez l'exigence de votre propre tête de pompe plutôt que de supposer que toutes les pompes nécessitent la même exposition."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Autoriser l'incertitude de mesure",
+        "text": "Définissez l'incertitude de profondeur de jante pour représenter votre tolérance de mesure. Examinez l’exposition et la marge sur la plage résultante."
+      },
+      "chooseSelectionMode": {
+        "name": "Comparez la sélection automatique et manuelle",
+        "text": "Utilisez le mode automatique pour une recommandation de référence. Passez en mode manuel pour tester une combinaison particulière de valve de base et d'extension."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Revoir l'exposition et la matrice de référence",
+        "text": "Comparez la longueur exposée et la marge de montage avec la matrice. Préférez une combinaison avec une adhérence de pompe suffisante dans votre plage d’incertitude."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Confirmez l'ajustement réel de la valve et de la rallonge.",
+        "text": "Vérifiez si le noyau de la valve est amovible et quelle rallonge prend en charge le tube. Confirmez le filetage, les joints et les instructions d'installation auprès du fabricant avant d'acheter ou de gonfler."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Sections de guidage de chambre à air",
+    "introduction": "Introduction",
+    "introductionDescription": "Vérifiez les bases de la taille, de la vanne, du matériau et du modèle avant d'ouvrir la calculatrice.",
+    "calculator": "Calculatrice",
+    "calculatorDescription": "Entrez les paramètres de profondeur de jante et de tête de pompe pour examiner la longueur de la valve, les rallonges et l'exposition efficace."
+  },
+  "steps": {
+    "size": {
+      "title": "Choisissez votre taille",
+      "description": "Toutes les informations de taille nécessaires, telles que l'ETRTO ou la taille en pouces, se trouvent sur le flanc de votre pneu.",
+      "etrtoExample": "Exemple : 28-622 signifie une largeur nominale de pneu de 28 mm et un diamètre de siège de talon de 622 mm. Choisissez un tube spécifié pour le même diamètre 622 mm et une plage de largeur qui inclut 28 mm.",
+      "widthRangeExample": "Une chambre à air marquée 25–32-622 comprend un pneu 28-622 dans sa plage de largeur indiquée. Un tube 35–47-622 ne le fait pas ; partager le diamètre 622 mm ne suffit pas.",
+      "markingCaution": "700Les étiquettes C et en pouces ne permettent pas à elles seules d'établir la plage de largeur correcte. Confirmez le marquage ETRTO et la liste de compatibilité du fabricant de tubes, puis vérifiez la compatibilité des valves et du système de freinage.",
+      "markingsLink": "Apprenez à lire les marquages des pneus ETRTO, pouces et 700C"
+    },
+    "valve": {
+      "title": "Sélectionnez le type de vanne"
+    },
+    "model": {
+      "title": "Choisissez le matériau et le modèle"
+    }
+  },
+  "actions": {
+    "findTube": "Trouver mon tube"
+  },
+  "valves": {
+    "introduction": "Identifiez d'abord la forme de la valve, puis confirmez la compatibilité à partir du diamètre effectif minimum du trou de jante. Le type de valve, la taille du trou et le joint tubeless doivent tous correspondre ; la taille des pneus à elle seule ne suffit pas.",
+    "imageOverviewAlt": "Types et longueurs de valves de chambre à air Schwalbe : Schrader, Dunlop et Presta",
+    "av": {
+      "type": "Auto / Schrader",
+      "description": "Utilise généralement un trou d'environ 8.5 mm. Trouvé sur certains vélos de montagne et de banlieue équipés de chambres à air ; utilisez une tête de pompe compatible Schrader.",
+      "fit": "Vérification de l'ajustement : confirmez que la jante prend explicitement en charge un trou Schrader/AV ; n'agrandissez pas un trou et n'enfoncez pas une grosse valve dans une jante Presta."
+    },
+    "dv": {
+      "type": "Dunlop / Bois",
+      "description": "Une valve traditionnelle que l'on retrouve sur les vélos de ville et certains vélos européens. La taille des trous et le matériel de retenue peuvent varier selon la version de la jante et de la valve, donc l'apparence seule ne suffit pas.",
+      "fit": "Contrôle d'ajustement : mesurez le trou de la jante et confirmez les spécifications de la valve ; n’appliquez pas aveuglément la mesure AV ou SV."
+    },
+    "sv": {
+      "type": "Presta / Français",
+      "description": "Utilise généralement un trou d'environ 6 mm. Commun sur les vélos de route, les vélos de gravier et de nombreuses jantes profondes en carbone ; les longueurs natives incluent 40, 50, 60, 80 et 100 mm.",
+      "fit": "Contrôle d'ajustement : les roues tubeless de route, de gravier et de VTT grand public utilisent généralement Presta. Faites correspondre les spécifications de valve d'origine de la jante lors du choix d'une chambre à air et vérifiez le diamètre du trou et la longueur de la valve."
+    },
+    "measure": {
+      "title": "Comment puis-je confirmer quelle valve convient à la jante ?",
+      "stepOne": "Vérifiez l'étiquette de la jante, le manuel ou les spécifications du fabricant pour Presta/SV, Schrader/AV ou Dunlop/DV. Pour une jante tubeless, vérifiez également le fond de valve et le profil d'étanchéité.",
+      "stepTwo": "Retirez le pneu et la chambre à air, puis mesurez la partie la plus étroite du trou de jante avec un pied à coulisse. Ne mesurez pas le fraisage extérieur, le chanfrein, la rondelle ou l'extérieur de la base de la vanne.",
+      "stepThree": "Comparez le trou mesuré avec les plages de référence ci-dessous, puis confirmez la forme du fond de valve du tube et les instructions du fabricant de jantes. Lorsque la taille est incertaine, conservez les spécifications originales de la valve de la jante.",
+      "warning": "Un trou trop petit peut pincer la valve ou empêcher son passage ; un trou trop grand laisse bouger la valve et use le pied de tube. Ne percez pas vous-même une jante en carbone plus grande. Utilisez un réducteur, une rondelle ou un passe-fil uniquement lorsque le fabricant le prend en charge."
+    },
+    "holeReference": {
+      "title": "Référence du diamètre du trou de valve de jante",
+      "headers": {
+        "valve": "Vanne",
+        "diameter": "Trou efficace minimum typique"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta/SV",
+          "diameter": "À propos de 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "À propos de 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Souvent proche de 8.5 mm ; confirmer la spécification exacte"
+        }
+      },
+      "note": "Il s'agit de valeurs de référence communes et non d'une norme universelle. Les chanfreins, les rondelles et la base de valve peuvent modifier l'ajustement réel."
+    },
+    "tubeless": {
+      "title": "Quelle valve une chambre à air doit-elle utiliser dans une jante tubeless ?",
+      "description": "Les roues tubeless de route, de gravier et de VTT grand public utilisent généralement Presta. Lors du montage d'une chambre à air, respectez les spécifications de valve d'origine de la jante et choisissez une valve suffisamment longue pour la profondeur de la jante et la tête de pompe. Vérifiez également que le pneu et la jante supportent l'installation avec une chambre à air."
+    }
+  },
+  "materials": {
+    "title": "Choisissez d'abord l'itinéraire du matériau",
+    "description": "Le matériau modifie la rétention d'air, le poids, la sensation d'installation et l'entretien. Après avoir choisi un matériau, confirmez la taille, la longueur de la valve et la compatibilité des jantes.",
+    "butyl": {
+      "title": "Butyle",
+      "description": "Une rétention d'air stable, une construction durable et un coût et un entretien simples le rendent adapté aux déplacements domicile-travail, à l'entraînement et à la plupart des roues du quotidien.",
+      "fit": "Choisissez-le lorsque la fiabilité et la facilité d'entretien passent avant tout."
+    },
+    "latex": {
+      "title": "Latex",
+      "description": "Il peut offrir une sensation de roulement et un poids attrayants, mais nécessite généralement un gonflage plus fréquent et une installation soignée pour éviter les pincements ou les torsions.",
+      "fit": "Choisissez-le lorsque vous êtes à l'aise avec des contrôles et un entretien plus fréquents."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Combinaison légère et compacte pour les cyclistes axés sur un faible poids et une petite pièce de rechange. Suivez les instructions de la marque pour la réparation, les pieds de valve et les contre-écrous.",
+      "fit": "Choisissez-le après avoir confirmé les exigences exactes d'installation, de réparation et d'accessoires de valve du modèle."
+    }
+  },
+  "advanced": {
+    "title": "Connaissances infaillibles de niveau technicien",
+    "description": "Deux contrôles d'assemblage faciles à manquer qui affectent directement la durée de vie du fond de valve et un gonflage fiable sur les jantes profondes.",
+    "carbonValveHole": {
+      "title": "Les fraises à jante en carbone peuvent couper le col d'une valve en TPU",
+      "description": "De nombreux tubes TPU ultralégers ont des parois d'environ 0.3 mm, mais l'épaisseur exacte dépend du modèle. Un trou de valve non fini sur une jante en carbone, une bavure ou une tige métallique desserrée peut créer une coupure au niveau de la racine de la valve pendant le gonflage et la conduite.",
+      "rule": "Inspectez le trou à la vue et au toucher avant le montage. Utilisez une rondelle ou un passe-fil pour trou de valve qui correspond aux spécifications du fabricant de jantes ; ne forcez jamais un tube à travers une bavure."
+    },
+    "co2Seal": {
+      "title": "Le gonflage au CO₂ peut rétrécir un mauvais joint d'extension",
+      "description": "L'expansion rapide du CO₂ peut refroidir la vanne et la sceller brusquement. Un joint torique ordinaire ou de mauvaise qualité, ou un joint fileté improvisé, peut durcir, rétrécir ou fuir lors d'un gonflage rapide.",
+      "rule": "Pour un prolongateur RVC, utilisez un joint OEM explicitement conçu pour le CO₂ et les basses températures. Si la spécification autorise le FKM (fluoroélastomère), suivez les instructions de compatibilité du joint et du prolongateur ; un label FKM ne constitue pas à lui seul une garantie universelle."
+    }
+  },
+  "fitment": {
+    "title": "Profondeur de jante, longueur de valve et montage d'extension",
+    "description": "Estimez la profondeur de passage de la valve à partir de la profondeur nominale de la jante, puis vérifiez l'exposition effective de la valve depuis le tube et la rallonge. Le décalage 6.5 mm et les seuils de préhension configurables de la tête de pompe sont des paramètres du modèle de référence ; Confirmez les spécifications exactes de la jante, du tube et de la pompe avant l'installation.",
+    "loading": "Chargement des résultats de montage de la vanne depuis le backend…",
+    "error": "Le service de montage de valves est temporairement indisponible. Réessayez sous peu.",
+    "visuals": {
+      "title": "Schéma de passage et d'exposition de la vanne",
+      "description": "La jante grise, la valve native sombre et l'extension bleue sont mises à jour avec la profondeur de la jante et le mode de sélection.",
+      "ariaLabel": "Schéma de la profondeur de la jante, de la valve de la chambre à air, de la rallonge et de la longueur exposée effective",
+      "rimBase": "Référence de base BSD",
+      "outerLip": "Décalage de lèvre extérieure",
+      "passageLabel": "Profondeur de passage à {rimDepth} mm",
+      "tubeRoot": "Racine tubulaire",
+      "tubeBody": "Corps de chambre à air",
+      "valveStem": "Vanne native {valve} mm",
+      "extender": "+{extender} rallonge mm",
+      "exposed": "Exposé {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Mode de sélection",
+      "automaticMode": "Recommandation intelligente",
+      "manualMode": "Vérification manuelle de l'ajustement",
+      "rimDepth": "Profondeur nominale de la jante",
+      "rimDepthRange": "Entrez n'importe quel nombre entier compris entre {min}–{max} mm ; le curseur s'ajuste par pas de 1 mm.",
+      "measurementNoteTitle": "Confirmer la base de mesure",
+      "measurementNote": "Entrez la profondeur nominale de la jante du fabricant de jantes, et non le diamètre extérieur du pneu. Le ±{tolerance} mm sélectionné est vérifié aux deux limites d'intervalle ; confirmer la section exacte de la jante lorsque l'état change sur toute la plage.",
+      "pumpHeadGripDepth": "Profondeur de préhension de la tête de pompe",
+      "pumpHeadGripDepthRange": "Quelle quantité de tige de valve la tête de pompe doit maintenir de manière fiable : {min}–{max} mm.",
+      "rimDepthUncertainty": "Incertitude de mesure de profondeur de jante",
+      "rimDepthUncertaintyRange": "Revoir la même configuration à la profondeur nominale ± la valeur sélectionnée (0–{max} mm).",
+      "baseValveLength": "Longueur de valve de tube native",
+      "extenderLength": "Longueur de rallonge",
+      "noExtender": "Pas de prolongateur"
+    },
+    "status": {
+      "optimal": {
+        "title": "Exposition confortable",
+        "description": "La longueur totale actuelle est {totalLength}, avec {clearance} mm de longueur de valve exposée au-delà de la jante. À {preferredExposure} mm ou plus, la tête de pompe a généralement une prise plus stable."
+      },
+      "marginal": {
+        "title": "L'exposition est marginale",
+        "description": "La longueur totale actuelle est {totalLength}, avec {clearance} mm de longueur de valve exposée au-delà de la jante. Il atteint la référence de préhension tête de pompe {gripDepth} mm mais laisse peu de marge. Un trou de valve encastré ou une tête de pompe différente peuvent nécessiter plus de longueur."
+      },
+      "unsafe": {
+        "title": "L'exposition est trop courte",
+        "description": "La longueur totale actuelle est {totalLength}, avec seulement {clearance} mm de longueur de valve exposée au-delà de la jante. En dessous de {gripDepth} mm, ne forcez pas la tête de pompe sur la vanne. Utilisez une chambre à air plus longue ou une rallonge compatible."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Profondeur de passage estimée",
+      "passageFormula": "Profondeur de jante {rimDepth} mm − décalage de lèvre extérieure {offset} mm",
+      "totalValveLength": "Longueur totale assemblée",
+      "totalValveWithExtender": "Natif {valve} mm + extension {extender} mm",
+      "totalValveWithoutExtender": "Valve à tube natif uniquement",
+      "minimumRequiredLength": "Total minimum requis",
+      "preferredMinimumLength": "Total préféré",
+      "lengthMargins": "Marge minimale {minimumMargin} ; marge de longueur préférée {preferredMargin}",
+      "pumpHeadGripDepth": "Profondeur de préhension de la tête de pompe",
+      "preferredExposure": "Longueur exposée préférée",
+      "exposedLength": "Longueur effective exposée",
+      "exposedFormula": "Longueur totale assemblée − profondeur de passage",
+      "recommendation": "Recommandation actuelle",
+      "automaticRecommendation": "La combinaison de référence est sélectionnée dans la plage de profondeur de jante.",
+      "manualSelection": "Les combinaisons manuelles servent à vérifier le jeu et ne remplacent pas les spécifications du fabricant."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Le backend a sélectionné la valve native la plus courte qui atteint le total minimum requis de {minimumLength} mm.",
+      "shortestExtenderAssemblyReachesMinimum": "La valve native seule n'atteint pas le total minimum requis de {minimumLength} mm, le backend a donc sélectionné l'assemblage pris en charge le plus court qui l'atteint.",
+      "manualCombination": "Il s'agit d'une combinaison manuelle ; le backend calcule ses marges mais ne les traite pas comme une recommandation automatique."
+    },
+    "uncertainty": {
+      "title": "Examen de l'intervalle d'erreur de mesure",
+      "description": "L'assemblage actuel est revérifié de {lower} à {upper} mm de profondeur de jante (nominale ±{uncertainty} mm).",
+      "lowerBound": "Limite inférieure · {rimDepth} mm",
+      "upperBound": "Limite supérieure · {rimDepth} mm",
+      "exposedLength": "Exposition efficace",
+      "minimumMargin": "Marge minimale",
+      "stable": "L'état reste {status} pendant l'intervalle de mesure sélectionné.",
+      "unstable": "L'état change dans l'intervalle sélectionné ; utilisez le pire des cas ({status}) et mesurez à nouveau avant l'installation."
+    },
+    "share": {
+      "title": "Partager ce calcul",
+      "description": "Le lien stocke les entrées de calcul actuelles dans l'URL ; il ne stocke pas de produits ni d'inventaire.",
+      "copy": "Copier le lien du résultat",
+      "copied": "Lien copié",
+      "error": "Le lien n'a pas pu être copié. Copiez plutôt l'URL de la page à partir de la barre d'adresse."
+    },
+    "alternatives": {
+      "title": "Comparez les assemblages utilisables",
+      "description": "Il s'agit d'assemblages de référence calculés en arrière-plan pour la profondeur de jante actuelle, et non de produits spécifiques. Cliquez sur un pour le charger dans la vérification manuelle de l'ajustement.",
+      "referenceBadge": "Longueur uniquement",
+      "automaticBadge": "Choix du back-end",
+      "assemblySuffix": "assemblage",
+      "total": "Total {total} mm",
+      "margin": "Marge minimale {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} tube à valve courte mm",
+      "standardValve": "{valve} mm\nTube de valve",
+      "mediumValve": "{valve} mm",
+      "highRimValve": "{valve} tube de valve à jante profonde mm",
+      "mediumValveWithExtender": "Tube {valve} mm + rallonge RVC {extender} mm",
+      "highRimValveWithExtender": "Tube {valve} mm + rallonge RVC {extender} mm"
+    },
+    "matrix": {
+      "title": "Référence de profondeur de jante et d'exposition des valves",
+      "description": "Cliquez sur une ligne pour charger sa profondeur de jante dans la vérification d'ajustement ci-dessus. Chaque cellule indique l’exposition efficace estimée pour cette longueur de valve native.",
+      "referenceBadge": "Modèle de référence",
+      "rimDepth": "Profondeur de jante",
+      "passageDepth": "Profondeur de passage",
+      "minimumRequiredLength": "Total minimum requis",
+      "recommendation": "Configuration recommandée"
+    },
+    "structure": {
+      "title": "Confirmez d'abord la structure du noyau de valve",
+      "options": {
+        "removableCore": {
+          "label": "Noyau amovible",
+          "title": "Noyau de valve amovible (RVC)",
+          "description": "Le noyau peut être retiré avec l'outil approprié, permettant au noyau d'origine d'être déplacé vers l'extrémité extérieure d'une rallonge pour des contrôles normaux de gonflage et de pression.",
+          "rule": "Pour une jante profonde pouvant nécessiter une rallonge, privilégiez un tube explicitement marqué comme ayant un obus de valve amovible."
+        },
+        "fixedCore": {
+          "label": "Noyau fixe",
+          "title": "Noyau de valve fixe",
+          "description": "Le noyau est riveté ou formé d'une seule pièce avec la tige de valve et ne peut pas être transféré à l'aide d'une configuration RVC.",
+          "rule": "Ne traitez pas une rallonge de manchon générique comme une rallonge RVC ; Confirmez d'abord les instructions du tube et de la rallonge."
+        },
+        "rvcExtender": {
+          "label": "Rallonge RVC",
+          "title": "Ensemble d'extension RVC",
+          "description": "Retirez le noyau d'origine, installez-le en haut de l'extension et terminez les étapes d'étanchéité et de serrage spécifiées par le produit.",
+          "rule": "Calculez l'extension avec la profondeur de la jante et le jeu de la tête de pompe au lieu de vérifier uniquement la longueur totale."
+        },
+        "rootProtection": {
+          "label": "Protection des racines",
+          "title": "Protection du pied de valve et du trou de jante",
+          "description": "La racine du tube doit reposer naturellement et le trou de la jante doit être lisse. Sur les jantes en carbone, utilisez une pièce de protection ou anti-cliquetis uniquement lorsque le fabricant de jantes le recommande.",
+          "rule": "Serrez doucement l'écrou extérieur à la main ; n’utilisez pas de pinces et ne tirez pas fermement sur la racine du tube."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Pièges de l'assemblage",
+      "items": {
+        "shortValve": {
+          "title": "L'exposition de la valve est trop courte",
+          "description": "Lorsque trop peu de tige est exposée, la tête de pompe peut ne pas passer le col du noyau de manière fiable et peut glisser ou plier la goupille de valve pendant le gonflage.",
+          "rule": "Cible au moins 15 mm ; pour les jantes profondes, passez à une valve native plus longue ou utilisez une rallonge RVC compatible."
+        },
+        "overTightenedLocknut": {
+          "title": "Contre-écrou trop serré",
+          "description": "Un serrage excessif transforme un petit mouvement entre le trou de la jante et le tube en tension au niveau de la racine du tube, augmentant ainsi le risque de fuite lente et de déchirure.",
+          "rule": "Mettez l'écrou en place avec deux doigts et suivez les instructions du fabricant de tubes."
+        },
+        "fixedCoreExtender": {
+          "title": "Utilisation d'un prolongateur sur un noyau fixe",
+          "description": "Un tube à noyau fixe ne peut généralement pas déplacer son noyau d'origine vers le haut d'une rallonge RVC, ce qui peut provoquer des erreurs de lecture de pression ou une fuite de joint.",
+          "rule": "Avant d'acheter un rebord profond, confirmez la compatibilité du noyau amovible et de l'extension."
+        },
+        "carbonHole": {
+          "title": "Trou de valve à jante brute",
+          "description": "Des bavures ou une tige métallique desserrée dans un trou de jante en carbone peuvent créer des cliquetis et user progressivement le pied de valve.",
+          "rule": "Inspectez le trou et l'ajustement de la tige, puis suivez les conseils du fabricant de jantes pour les pièces de protection ou anti-hochet."
+        }
+      }
+    },
+    "disclaimer": "Il s'agit d'un modèle de sélection de référence basé sur la formule fournie sur cette page, et non d'une certification pour un modèle de jante, de chambre à air ou de pompe spécifique. Confirmez la taille du pneu, le diamètre du trou de valve de jante, la structure du noyau de valve, la pression maximale et les instructions du fabricant avant l'installation."
+  },
+  "models": {
+    "standard": {
+      "title": "Norme",
+      "description": "Rétention d'air fiable, caoutchouc de haute pureté et épaisseur de paroi uniforme."
+    },
+    "airPlus": {
+      "title": "Air Plus",
+      "description": "Les parois plus épaisses retiennent l'air plus longtemps et offrent une meilleure protection contre les crevaisons."
+    },
+    "extralight": {
+      "title": "Extralight / XXLight",
+      "description": "Poids réduit pour la course. Disponible dans certaines tailles."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Grand volume avec un faible poids."
+    },
+    "downhill": {
+      "title": "Descente",
+      "description": "Extrêmement robuste, avec une base renforcée et une protection contre le cisaillement des valves."
+    }
+  }
+}

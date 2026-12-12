@@ -1,0 +1,44 @@
+{
+  "title": "सदस्यता स्तर और बिंदु नियम",
+  "intro": "सदस्य स्तर, छूट स्तर, कमाई नियम, मोचन दर, रेफरल पुरस्कार और चेक-इन नियमों की समीक्षा करें।",
+  "seoTitle": "सदस्यता स्तर और बिंदु नियम",
+  "seoDescription": "सदस्यता स्तर, अंक अर्जित करने के नियम, मोचन दर, रेफरल पुरस्कार और दैनिक चेक-इन पुरस्कार की समीक्षा करें।",
+  "feedbackTitle": "सदस्यता स्तर और बिंदुओं के बारे में अपनी प्रतिक्रिया साझा करें",
+  "feedbackSubtitle": "हमें बताएं कि क्या टियर नियम, कमाई नियम, मोचन, रेफरल पुरस्कार, या चेक-इन विवरण स्पष्ट हैं।",
+  "levels": {
+    "title": "सदस्यता स्तर",
+    "header": {
+      "level": "स्तर",
+      "pointsRequired": "आवश्यक अंक",
+      "discountRate": "छूट दर"
+    },
+    "rows": {
+      "ordinary": "साधारण",
+      "bronze": "कांस्य",
+      "silver": "चांदी",
+      "gold": "सोना",
+      "platinum": "प्लैटिनम",
+      "diamond": "हीरा"
+    }
+  },
+  "points": {
+    "title": "प्वाइंट नियम",
+    "pointValueSingular": "{points}बिंदु",
+    "pointsValue": "{points}अंक",
+    "notConfigured": "कॉन्फ़िगर नहीं",
+    "purchaseEarn": "ऑर्डर पूरा होना",
+    "purchaseEarnRule": "{points} छूट के बाद उत्पाद राशि का प्रति 1 {currency}, ऑर्डर पूरा होने के बाद प्रदान किया गया",
+    "purchaseEarnDisabled": "खरीद कमाई सक्षम नहीं है",
+    "invite": "नए उपयोगकर्ताओं को आमंत्रित करें",
+    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisabled": "प्वाइंट रिडेम्प्शन सक्षम नहीं है",
+    "checkin": "दैनिक चेक-इन",
+    "checkinBaseRule": "{base} प्रति चेक-इन",
+    "checkinMaxRule": "तक {max}",
+    "checkinStreakRule": "+{bonus} हर {interval}लगातार दिन",
+    "checkinDisabled": "दैनिक चेक-इन पॉइंट सक्षम नहीं हैं",
+    "referralDisplayRule": "आमंत्रक को {referrer} मिलता है; आमंत्रित व्यक्ति को मिलता है {referee}",
+    "referralDisabled": "रेफ़रल पॉइंट सक्षम नहीं हैं",
+    "redeem": "मोचन दर"
+  }
+}

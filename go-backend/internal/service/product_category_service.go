@@ -485,8 +485,8 @@ func (s *ProductCategoryService) Update(id uint, input ProductCategoryInput) (*P
 		if category.Slug != existing.Slug {
 			return nil, fmt.Errorf("%w: slug %s is required", ErrProductCategorySystemProtected, existing.Slug)
 		}
-		if !category.IsEnabled {
-			return nil, fmt.Errorf("%w: %s must remain enabled", ErrProductCategorySystemProtected, existing.Slug)
+		if existing.Slug == SystemProductCategoryCarbonRimSlug && category.IsEnabled != existing.IsEnabled {
+			return nil, fmt.Errorf("%w: carbon-rim category enablement is fixed", ErrProductCategorySystemProtected)
 		}
 	}
 
@@ -547,7 +547,11 @@ func (s *ProductCategoryService) Update(id uint, input ProductCategoryInput) (*P
 	for descendantID := range descendantDepths {
 		item := byID[descendantID]
 		if isSystemProductCategorySlug(item.Slug) {
-			if err := validateEnabledSystemProductCategoryPathWithLookup(item, lookupUpdatedCategory); err != nil {
+			requireEnabledPath := category.IsEnabled && item.IsEnabled
+			if requireEnabledPath && uintPointerEqual(category.ParentID, existing.ParentID) {
+				requireEnabledPath = productCategoryAncestorPathIsEnabled(item, lookupUpdatedCategory)
+			}
+			if err := validateSystemProductCategoryPathWithLookup(item, lookupUpdatedCategory, requireEnabledPath); err != nil {
 				return nil, fmt.Errorf("%w: %s", err, item.Slug)
 			}
 		}

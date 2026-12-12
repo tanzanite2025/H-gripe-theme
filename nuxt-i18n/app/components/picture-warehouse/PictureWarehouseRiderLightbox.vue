@@ -32,7 +32,7 @@
           <div class="relative flex flex-1 items-center justify-center overflow-hidden bg-[var(--tz-image-loading-surface)] p-4">
             <button
               type="button"
-              class="tz-directional-arrow tz-directional-arrow--large absolute left-2 z-20 sm:left-4"
+              class="tz-directional-arrow tz-directional-arrow--large absolute left-3 z-20 sm:left-4"
               :aria-label="t('resourcesPictureWarehouseShared.lightbox.previousPhoto')"
               @click.stop="emit('previous')"
             >
@@ -86,7 +86,7 @@
 
             <button
               type="button"
-              class="tz-directional-arrow tz-directional-arrow--large absolute right-2 z-20 sm:right-4"
+              class="tz-directional-arrow tz-directional-arrow--large absolute right-3 z-20 sm:right-4"
               :aria-label="t('resourcesPictureWarehouseShared.lightbox.nextPhoto')"
               @click.stop="emit('next')"
             >

@@ -207,6 +207,13 @@ const {
   outline-offset: 2px;
 }
 
+@media (max-width: 767px) {
+  .fitment-catalog-lookup-panel__pagination button {
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
+  }
+}
+
 @keyframes fitment-frame-lookup-spin {
   to {
     transform: rotate(360deg);

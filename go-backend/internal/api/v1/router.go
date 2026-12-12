@@ -24,6 +24,7 @@ import (
 	innertubefitmentapi "commerce-platform/internal/api/v1/innertubefitment"
 	"commerce-platform/internal/api/v1/marketing"
 	"commerce-platform/internal/api/v1/order"
+	partnershipinquiryapi "commerce-platform/internal/api/v1/partnershipinquiry"
 	"commerce-platform/internal/api/v1/payment"
 	"commerce-platform/internal/api/v1/product"
 	quickbuyapi "commerce-platform/internal/api/v1/quickbuy"
@@ -159,18 +160,18 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 	referralHandler := referralapi.NewHandler(services.Referral, cookieOptions, services.Referral.StorefrontURL())
 	reviewHandler := review.NewHandler(reviewService)
 	ticketHandler := ticket.NewHandler(ticketService, ticket.Options{
-		MediaService:            services.Media,
-		AllowedOrigins:          cfg.CORS.AllowedOrigins,
-		VisitorSecret:           cfg.JWT.Secret,
-		VisitorProfileService:   services.VisitorProfile,
-		CustomerServiceEvents:   services.CustomerServiceEvents,
-		PartnershipInquiryEmail: deps.EmailService,
+		MediaService:          services.Media,
+		AllowedOrigins:        cfg.CORS.AllowedOrigins,
+		VisitorSecret:         cfg.JWT.Secret,
+		VisitorProfileService: services.VisitorProfile,
+		CustomerServiceEvents: services.CustomerServiceEvents,
 		CustomerServiceWebSocketLimiter: realtime.NewCustomerServiceWebSocketLimiter(
 			deps.RedisClient,
 			cfg.CustomerServiceRealtime.WebSocketMaxConnectionsPerIP,
 			time.Duration(cfg.CustomerServiceRealtime.WebSocketConnectionLeaseSeconds)*time.Second,
 		),
 	})
+	globalPartnershipInquiryHandler := partnershipinquiryapi.NewGlobalPartnershipInquiryHandler(services.GlobalPartnershipInquiry)
 	paymentHandler := payment.NewHandler(
 		paymentService,
 		orderService,
@@ -572,7 +573,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			customerServiceGroup.GET("/has-conversation", middleware.OptionalAuthMiddleware(authService), ticketHandler.HasPublicCustomerServiceConversation)
 			customerServiceGroup.POST("/attachments", middleware.OptionalAuthMiddleware(authService), middleware.RateLimitByUserPerMinute(6, 2), ticketHandler.UploadPublicCustomerServiceAttachment)
 			customerServiceGroup.POST("/messages", middleware.OptionalAuthMiddleware(authService), middleware.RateLimitByUser(5), ticketHandler.SendPublicCustomerServiceMessage)
-			customerServiceGroup.POST("/partnership-inquiries", middleware.OptionalAuthMiddleware(authService), middleware.RateLimitByUserPerMinute(3, 2), ticketHandler.SendPublicGlobalPartnershipInquiryToCustomerServiceChatAndAgentEmail)
 			customerServiceGroup.GET("/messages/:conversation_id", middleware.OptionalAuthMiddleware(authService), ticketHandler.GetPublicCustomerServiceMessages)
 			customerServiceGroup.GET("/conversations/:conversation_id/messages/:message_id/attachments/:attachment_index/file", middleware.OptionalAuthMiddleware(authService), ticketHandler.ServePublicCustomerServiceMessageAttachmentFile)
 			customerServiceGroup.GET("/conversations/:conversation_id/attachment-uploads/:upload_session_id/file", middleware.OptionalAuthMiddleware(authService), ticketHandler.ServePublicCustomerServicePendingAttachmentUploadPreview)
@@ -580,6 +580,9 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			customerServiceGroup.POST("/auto-reply/match", middleware.OptionalAuthMiddleware(authService), middleware.RateLimitByUser(5), ticketHandler.MatchKeywordMessage)
 			customerServiceGroup.GET("/ws", middleware.OptionalAuthMiddleware(authService), middleware.RateLimit(10), ticketHandler.StreamPublicCustomerServiceWebSocket)
 		}
+
+		partnershipInquiryGroup := v1.Group("/partnership-inquiries")
+		partnershipInquiryGroup.POST("", middleware.RateLimitByUserPerMinute(3, 2), globalPartnershipInquiryHandler.SubmitGlobalPartnershipInquiry)
 
 		// 用户浏览历史路由（需要认证）
 		userGroup := v1.Group("/user")

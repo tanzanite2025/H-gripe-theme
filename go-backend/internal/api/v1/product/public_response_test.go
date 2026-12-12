@@ -10,6 +10,27 @@ import (
 	"commerce-platform/internal/service"
 )
 
+func TestPublicProductVariantExposesCarbonRimDecalName(t *testing.T) {
+	publicVariant := PublicProductVariantFromDomain(productdomain.ProductVariant{
+		ID:  42,
+		SKU: "R45-24-NOBEL",
+		CarbonRimSpecification: &productdomain.CarbonRimVariantSpecification{
+			SpokeHoleCount:  24,
+			DrillingPattern: "uniform",
+			FinishCode:      "ud-matte",
+			DecalName:       "诺贝尔黑",
+		},
+	})
+
+	encoded, err := json.Marshal(publicVariant)
+	if err != nil {
+		t.Fatalf("marshal public carbon rim SKU: %v", err)
+	}
+	if !strings.Contains(string(encoded), `"decal_name":"诺贝尔黑"`) {
+		t.Fatalf("public carbon rim SKU response omits its decal choice: %s", encoded)
+	}
+}
+
 func TestPublicProductFromDomainExposesPurchasableSkuFactsWithoutExactInventory(t *testing.T) {
 	item := productdomain.Product{
 		ID:                             11,
@@ -117,13 +138,13 @@ func TestPublicProductFromDomainExposesValidatedMpnAndGtinOnlyForWheelsets(t *te
 		ManufacturerProductIdentifier: "FACTORY-OTHER-001",
 		StandardProductIdentifier:     "4006381333931",
 		WheelsetSpecification: &productdomain.WheelsetSpecification{
-			SchemaVersion: 1,
+			SchemaVersion: 4,
 			RidingUses:    []string{"road"},
 			FrontWheel: productdomain.WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
+				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x",
 			},
 			RearWheel: productdomain.WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
+				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x",
 			},
 		},
 	}

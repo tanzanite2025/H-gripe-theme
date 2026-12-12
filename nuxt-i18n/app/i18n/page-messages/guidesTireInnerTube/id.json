@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "Cara Memilih Ban Dalam Sepeda",
+    "summary": "Cocokkan diameter dan kisaran lebar ETRTO ban Anda, periksa kompatibilitas lubang pelek Presta, Schrader atau Dunlop, dan pilih antara butil, lateks, dan TPU. Gunakan kalkulator kedalaman pelek untuk membandingkan panjang katup, pegangan kepala pompa, dan pemanjang sebelum membeli.",
+    "publisher": "Diterbitkan oleh {brand}",
+    "breadcrumbLabel": "Remah roti",
+    "home": "Beranda",
+    "tools": "Alat",
+    "tireGuides": "Panduan Ban",
+    "contentsLabel": "Di halaman ini",
+    "contents": {
+      "size": "Ukuran dan ETRTO",
+      "valves": "Jenis katup",
+      "materials": "Bahan dan model",
+      "installation": "Detail instalasi",
+      "calculator": "Kalkulator panjang katup",
+      "references": "Referensi pabrikan"
+    }
+  },
+  "references": {
+    "title": "Referensi pabrikan dan batas pemasangan",
+    "source1": {
+      "title": "Schwalbe: dimensi ban dan ETRTO",
+      "description": "Menjelaskan penandaan lebar ban dan diameter dudukan manik, serta kompatibilitas dimensi ban dan pelek."
+    },
+    "source2": {
+      "title": "Tubolito: FAQ tabung TPU",
+      "description": "Memberikan petunjuk pemasangan, perbaikan, dan inflasi khusus produk. Tubolito mengizinkan CO2, tetapi mencatat hilangnya gas lebih cepat; periksa instruksi untuk tabung khusus Anda."
+    },
+    "scope": "Sumber-sumber ini mendukung penjelasan ukuran dan panduan TPU khusus produk. Kalkulator menggunakan model referensi, bukan sertifikasi terukur pada pelek, katup, atau segel. Konfirmasikan dimensi sebenarnya, batas panas rem pelek, desain inti katup, dan kompatibilitas CO2 dengan pabrikan terkait."
+  },
+  "calculatorInstructions": {
+    "title": "Cara menggunakan kalkulator panjang katup",
+    "steps": {
+      "measureRim": {
+        "name": "Ukur kedalaman pelek",
+        "text": "Masukkan kedalaman pelek dalam milimeter dari spesifikasi pembuat pelek atau ukuran Anda. Periksa saluran katup dan dasar katup: kedalaman pelek nominal saja tidak menggambarkan setiap profil pelek."
+      },
+      "measurePumpGrip": {
+        "name": "Periksa pegangan kepala pompa Anda",
+        "text": "Masukkan panjang katup yang lurus dan mudah dijangkau yang perlu digenggam dan disegel oleh kepala pompa Anda. Gunakan persyaratan untuk kepala pompa Anda sendiri daripada berasumsi semua pompa memerlukan paparan yang sama."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Memungkinkan ketidakpastian pengukuran",
+        "text": "Atur ketidakpastian kedalaman pelek untuk mewakili toleransi pengukuran Anda. Tinjau eksposur dan margin di seluruh rentang yang dihasilkan."
+      },
+      "chooseSelectionMode": {
+        "name": "Bandingkan pemilihan otomatis dan manual",
+        "text": "Gunakan mode otomatis untuk rekomendasi referensi. Beralih ke mode manual untuk menguji kombinasi katup dasar dan pemanjang tertentu."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Tinjau paparan dan matriks referensi",
+        "text": "Bandingkan panjang terbuka dan margin kecocokan dengan matriks. Pilih kombinasi dengan cengkeraman pompa yang memadai di seluruh rentang ketidakpastian Anda."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Konfirmasikan kesesuaian katup dan pemanjang yang sebenarnya",
+        "text": "Periksa apakah inti katup dapat dilepas dan desain pemanjang mana yang didukung tabung. Konfirmasikan pemasangan benang, segel, dan petunjuk pemasangan dengan produsen sebelum membeli atau menggembungkan."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Bagian pemandu ban dalam",
+    "introduction": "Pendahuluan",
+    "introductionDescription": "Tinjau ukuran, katup, bahan, dan dasar model sebelum membuka kalkulator.",
+    "calculator": "Kalkulator",
+    "calculatorDescription": "Masukkan parameter kedalaman pelek dan kepala pompa untuk meninjau panjang katup, pemanjang, dan paparan efektif."
+  },
+  "steps": {
+    "size": {
+      "title": "Pilih Ukuran Anda",
+      "description": "Semua informasi ukuran yang diperlukan, seperti ETRTO atau ukuran inci, dapat ditemukan di dinding samping ban Anda.",
+      "etrtoExample": "Contoh: 28-622 berarti lebar ban nominal 28 mm dan diameter bead-seat 622 mm. Pilih tabung yang ditentukan untuk diameter 622 mm yang sama dan rentang lebar yang mencakup 28 mm.",
+      "widthRangeExample": "Tabung bertanda 25–32-622 dilengkapi ban 28-622 dalam rentang lebar yang ditentukan. Tabung 35–47-622 tidak; berbagi diameter 622 mm tidaklah cukup.",
+      "markingCaution": "700C dan label inci saja tidak menentukan rentang lebar yang benar. Konfirmasikan tanda ETRTO dan daftar kompatibilitas pembuat tabung, lalu periksa kompatibilitas katup dan sistem rem.",
+      "markingsLink": "Pelajari cara membaca tanda ban ETRTO, inci, dan 700C"
+    },
+    "valve": {
+      "title": "Pilih Jenis Katup"
+    },
+    "model": {
+      "title": "Pilih Bahan dan Model"
+    }
+  },
+  "actions": {
+    "findTube": "Temukan Tabung Saya"
+  },
+  "valves": {
+    "introduction": "Identifikasi bentuk katup terlebih dahulu, lalu konfirmasi kompatibilitas dari diameter efektif minimum lubang pelek. Jenis katup, ukuran lubang, dan segel tubeless semuanya harus cocok; ukuran ban saja tidak cukup.",
+    "imageOverviewAlt": "Jenis dan panjang katup ban dalam Schwalbe: Schrader, Dunlop, dan Presta",
+    "av": {
+      "type": "Otomatis / Schrader",
+      "description": "Biasanya menggunakan lubang sekitar 8.5 mm. Ditemukan pada beberapa sepeda gunung dan sepeda komuter yang dilengkapi ban dalam; gunakan kepala pompa yang kompatibel dengan Schrader.",
+      "fit": "Pemeriksaan kesesuaian: memastikan bahwa pelek secara eksplisit mendukung lubang Schrader/AV; jangan memperbesar lubang atau memaksa katup besar masuk ke dalam pelek Presta."
+    },
+    "dv": {
+      "type": "Dunlop / Hutan",
+      "description": "Katup tradisional yang ditemukan pada sepeda kota dan beberapa sepeda Eropa. Ukuran lubang dan perangkat keras penahan dapat bervariasi berdasarkan versi pelek dan katup, sehingga tampilan saja tidak cukup.",
+      "fit": "Pemeriksaan kesesuaian: ukur lubang pelek dan konfirmasi spesifikasi katup; jangan menerapkan pengukuran AV atau SV secara membabi buta."
+    },
+    "sv": {
+      "type": "Presta / Perancis",
+      "description": "Biasanya menggunakan lubang sekitar 6 mm. Umum pada sepeda jalan raya, sepeda kerikil, dan banyak pelek karbon dalam; panjang aslinya meliputi 40, 50, 60, 80, dan 100 mm.",
+      "fit": "Pemeriksaan kesesuaian: rangkaian roda tubeless sepeda gunung jalan raya, berkerikil, dan mainstream biasanya menggunakan Presta. Cocokkan spesifikasi katup asli pelek saat memilih ban dalam, dan periksa diameter lubang dan panjang katup."
+    },
+    "measure": {
+      "title": "Bagaimana cara memastikan katup mana yang cocok dengan pelek?",
+      "stepOne": "Periksa label pelek, manual, atau spesifikasi pabrikan untuk Presta/SV, Schrader/AV, atau Dunlop/DV. Untuk pelek tubeless, konfirmasikan juga dasar katup dan profil penyegelan.",
+      "stepTwo": "Lepas ban dan ban dalam, lalu ukur bagian tersempit lubang pelek dengan jangka sorong. Jangan mengukur bagian luar countersink, chamfer, washer, atau bagian luar dasar katup.",
+      "stepThree": "Bandingkan lubang yang diukur dengan rentang referensi di bawah, lalu konfirmasikan bentuk akar katup tabung dan instruksi pembuat pelek. Apabila ukurannya tidak pasti, pertahankan spesifikasi katup asli pelek.",
+      "warning": "Lubang yang terlalu kecil dapat menjepit katup atau menghalanginya melewatinya; lubang yang terlalu besar menyebabkan katup bergerak dan akar tabung aus. Jangan mengebor sendiri pelek karbon yang lebih besar. Gunakan peredam, mesin cuci, atau grommet hanya jika pabrikan mendukungnya."
+    },
+    "holeReference": {
+      "title": "Referensi diameter lubang katup pelek",
+      "headers": {
+        "valve": "Katup",
+        "diameter": "Lubang efektif minimum tipikal"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Sekitar 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Sekitar 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Seringkali mendekati 8.5 mm; konfirmasi spesifikasi pastinya"
+        }
+      },
+      "note": "Ini adalah nilai referensi umum, bukan standar universal. Chamfer, ring, dan dasar katup dapat mengubah ukuran sebenarnya."
+    },
+    "tubeless": {
+      "title": "Katup mana yang sebaiknya digunakan pada ban dalam pada pelek tubeless?",
+      "description": "Roda tubeless sepeda gunung jalan raya, berkerikil, dan mainstream biasanya menggunakan Presta. Saat memasang ban dalam, sesuaikan dengan spesifikasi katup asli pelek dan pilih katup yang cukup panjang untuk kedalaman pelek dan kepala pompa. Pastikan juga pemasangan penyangga ban dan pelek dengan ban dalam."
+    }
+  },
+  "materials": {
+    "title": "Pilih rute material terlebih dahulu",
+    "description": "Material mengubah retensi udara, berat, nuansa pemasangan, dan pemeliharaan. Setelah memilih bahan, konfirmasikan ukuran, panjang katup, dan kompatibilitas pelek.",
+    "butyl": {
+      "title": "Butil",
+      "description": "Retensi udara yang stabil, konstruksi yang tahan lama, serta biaya dan perawatan yang mudah membuatnya cocok untuk bepergian, berlatih, dan sebagian besar kendaraan sehari-hari.",
+      "fit": "Pilihlah yang mengutamakan keandalan dan kemudahan perawatan."
+    },
+    "latex": {
+      "title": "Lateks",
+      "description": "Ini dapat memberikan rasa dan bobot bergulir yang menarik, tetapi biasanya memerlukan pemompaan yang lebih sering dan pemasangan yang hati-hati agar tidak terjepit atau terpuntir.",
+      "fit": "Pilihlah jika Anda merasa nyaman dengan pemeriksaan dan pemeliharaan yang lebih sering."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Pengendara setelan penyimpanan yang ringan dan ringkas berfokus pada bobot rendah dan cadangan kecil. Ikuti petunjuk merek untuk perbaikan, akar katup, dan mur pengunci.",
+      "fit": "Pilih setelah mengonfirmasi persyaratan pemasangan, perbaikan, dan aksesori katup model yang tepat."
+    }
+  },
+  "advanced": {
+    "title": "Pengetahuan anti kegagalan tingkat teknisi",
+    "description": "Dua pemeriksaan perakitan yang mudah terlewatkan yang secara langsung memengaruhi umur akar katup dan inflasi yang andal pada pelek dalam.",
+    "carbonValveHole": {
+      "title": "Gerinda pelek karbon dapat memotong leher katup TPU",
+      "description": "Banyak tabung TPU ultralight memiliki dinding sekitar 0.3 mm, namun ketebalan pastinya bergantung pada modelnya. Lubang katup pelek karbon yang belum selesai, duri, atau batang logam yang longgar dapat menyebabkan luka pada akar katup selama pemompaan dan pengendaraan.",
+      "rule": "Periksa lubang dengan penglihatan dan sentuhan sebelum pemasangan. Gunakan mesin cuci lubang katup atau grommet yang sesuai dengan spesifikasi pembuat pelek; jangan pernah memaksakan tabung melewati duri."
+    },
+    "co2Seal": {
+      "title": "Inflasi CO₂ dapat mengecilkan segel pemanjang yang buruk",
+      "description": "Ekspansi CO₂ yang cepat dapat mendinginkan katup dan menutup secara tajam. Cincin-O biasa atau berkualitas buruk, atau segel pita ulir yang dibuat sendiri, dapat mengeras, menyusut, atau bocor selama pemompaan yang cepat.",
+      "rule": "Untuk pemanjang RVC, gunakan segel OEM yang secara eksplisit diberi nilai CO₂ dan suhu rendah. Jika spesifikasi memungkinkan FKM (fluoroelastomer), ikuti petunjuk kompatibilitas segel dan ekstender; label FKM saja bukanlah jaminan universal."
+    }
+  },
+  "fitment": {
+    "title": "Kedalaman Pelek, Panjang Katup, dan Perlengkapan Ekstender",
+    "description": "Perkirakan kedalaman saluran katup dari kedalaman pelek nominal, lalu periksa paparan katup efektif dari tabung dan pemanjang. Offset 6.5 mm dan ambang pegangan kepala pompa yang dapat dikonfigurasi adalah parameter model referensi; konfirmasikan spesifikasi pelek, tabung, dan pompa yang tepat sebelum pemasangan.",
+    "loading": "Hasil pemasangan katup pemuatan dari backend…",
+    "error": "Layanan pemasangan katup untuk sementara tidak tersedia. Coba lagi sebentar lagi.",
+    "visuals": {
+      "title": "Jalur katup dan diagram pemaparan",
+      "description": "Pelek abu-abu, katup asli gelap, dan pemanjang biru diperbarui dengan kedalaman pelek dan mode pemilihan.",
+      "ariaLabel": "Diagram kedalaman pelek, katup ban dalam, pemanjang, dan panjang efektif terbuka",
+      "rimBase": "Referensi dasar BSD",
+      "outerLip": "Offset bibir luar",
+      "passageLabel": "Kedalaman lintasan pada {rimDepth} mm",
+      "tubeRoot": "Akar tabung",
+      "tubeBody": "Badan ban dalam",
+      "valveStem": "Katup asli {valve} mm",
+      "extender": "+{extender} mm pemanjang",
+      "exposed": "Terkena {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Mode pemilihan",
+      "automaticMode": "Rekomendasi cerdas",
+      "manualMode": "Pemeriksaan kesesuaian manual",
+      "rimDepth": "Kedalaman pelek nominal",
+      "rimDepthRange": "Masukkan bilangan bulat apa saja dari {min}–{max} mm; penggeser menyesuaikan dalam langkah 1 mm.",
+      "measurementNoteTitle": "Konfirmasikan dasar pengukuran",
+      "measurementNote": "Masukkan kedalaman pelek nominal pembuat pelek, bukan diameter luar ban. ±{tolerance} mm yang dipilih diperiksa pada kedua batas interval; konfirmasikan bagian pelek yang tepat ketika status berubah di seluruh rentang.",
+      "pumpHeadGripDepth": "Kedalaman genggaman kepala pompa",
+      "pumpHeadGripDepthRange": "Berapa banyak batang katup yang perlu dipegang oleh kepala pompa dengan andal: {min}–{max} mm.",
+      "rimDepthUncertainty": "Ketidakpastian pengukuran kedalaman pelek",
+      "rimDepthUncertaintyRange": "Tinjau pengaturan yang sama pada kedalaman nominal ± nilai yang dipilih (0–{max} mm).",
+      "baseValveLength": "Panjang katup tabung asli",
+      "extenderLength": "Panjang pemanjang",
+      "noExtender": "Tanpa pemanjang"
+    },
+    "status": {
+      "optimal": {
+        "title": "Eksposur yang nyaman",
+        "description": "Panjang total saat ini adalah {totalLength}, dengan panjang katup {clearance} mm terlihat di luar tepi. Pada {preferredExposure} mm atau lebih, kepala pompa biasanya memiliki cengkeraman yang lebih stabil."
+      },
+      "marginal": {
+        "title": "Eksposurnya kecil",
+        "description": "Panjang total saat ini adalah {totalLength}, dengan panjang katup {clearance} mm terlihat di luar tepi. Ini mencapai referensi pegangan kepala pompa {gripDepth} mm tetapi hanya menyisakan sedikit margin. Lubang katup yang tersembunyi atau kepala pompa yang berbeda mungkin memerlukan panjang lebih."
+      },
+      "unsafe": {
+        "title": "Eksposur terlalu pendek",
+        "description": "Panjang total saat ini adalah {totalLength}, dengan hanya {clearance} mm panjang katup yang terlihat di luar rim. Di bawah {gripDepth} mm, jangan memaksakan kepala pompa ke katup. Gunakan ban dalam yang lebih panjang atau pemanjang yang kompatibel."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Perkiraan kedalaman lintasan",
+      "passageFormula": "Kedalaman pelek {rimDepth} mm − offset bibir luar {offset} mm",
+      "totalValveLength": "Total panjang rakitan",
+      "totalValveWithExtender": "Asli {valve} mm + pemanjang {extender} mm",
+      "totalValveWithoutExtender": "Hanya katup tabung asli",
+      "minimumRequiredLength": "Jumlah minimum yang diperlukan",
+      "preferredMinimumLength": "Jumlah pilihan",
+      "lengthMargins": "Margin minimum {minimumMargin}; margin panjang pilihan {preferredMargin}",
+      "pumpHeadGripDepth": "Kedalaman genggaman kepala pompa",
+      "preferredExposure": "Panjang terbuka yang disukai",
+      "exposedLength": "Panjang paparan yang efektif",
+      "exposedFormula": "Total panjang rakitan − kedalaman lintasan",
+      "recommendation": "Rekomendasi terkini",
+      "automaticRecommendation": "Kombinasi referensi dipilih dari rentang kedalaman pelek.",
+      "manualSelection": "Kombinasi manual ditujukan untuk memeriksa jarak bebas dan tidak menggantikan spesifikasi pabrikan."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Bagian belakang memilih katup asli terpendek yang mencapai total persyaratan minimum {minimumLength} mm.",
+      "shortestExtenderAssemblyReachesMinimum": "Katup asli saja tidak mencapai total persyaratan minimum {minimumLength} mm, sehingga backend memilih rakitan terpendek yang didukung dan mampu mencapainya.",
+      "manualCombination": "Ini adalah kombinasi manual; backend menghitung marginnya tetapi tidak memperlakukannya sebagai rekomendasi otomatis."
+    },
+    "uncertainty": {
+      "title": "Tinjauan interval kesalahan pengukuran",
+      "description": "Rakitan saat ini diperiksa ulang dari kedalaman pelek {lower} hingga {upper} mm (nominal ±{uncertainty} mm).",
+      "lowerBound": "Batas bawah · {rimDepth} mm",
+      "upperBound": "Batas atas · {rimDepth} mm",
+      "exposedLength": "Paparan efektif",
+      "minimumMargin": "Margin minimum",
+      "stable": "Statusnya tetap {status} pada interval pengukuran yang dipilih.",
+      "unstable": "Status berubah dalam interval yang dipilih; gunakan kasus terburuk ({status}) dan ukur kembali sebelum pemasangan."
+    },
+    "share": {
+      "title": "Bagikan perhitungan ini",
+      "description": "Tautan menyimpan input perhitungan saat ini di URL; itu tidak menyimpan produk atau inventaris.",
+      "copy": "Salin tautan hasil",
+      "copied": "Tautan disalin",
+      "error": "Tautan tidak dapat disalin. Salin URL halaman dari bilah alamat."
+    },
+    "alternatives": {
+      "title": "Bandingkan rakitan yang dapat digunakan",
+      "description": "Ini adalah rakitan referensi yang dihitung secara backend untuk kedalaman pelek saat ini, bukan produk tertentu. Klik salah satu untuk memuatnya ke pemeriksaan kesesuaian manual.",
+      "referenceBadge": "Panjangnya saja",
+      "automaticBadge": "Pilihan bagian belakang",
+      "assemblySuffix": "perakitan",
+      "total": "Jumlah {total} mm",
+      "margin": "Margin minimum {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm tabung katup pendek",
+      "standardValve": "{valve} mm tabung katup",
+      "mediumValve": "{valve} mm tabung katup",
+      "highRimValve": "{valve} mm tabung katup pelek dalam",
+      "mediumValveWithExtender": "{valve} mm tabung + {extender} mm pemanjang RVC",
+      "highRimValveWithExtender": "{valve} mm tabung + {extender} mm pemanjang RVC"
+    },
+    "matrix": {
+      "title": "Referensi kedalaman pelek dan eksposur katup",
+      "description": "Klik salah satu baris untuk memuat kedalaman peleknya ke dalam pemeriksaan kecocokan di atas. Setiap sel menunjukkan perkiraan paparan efektif untuk panjang katup asli tersebut.",
+      "referenceBadge": "Model referensi",
+      "rimDepth": "Kedalaman pelek",
+      "passageDepth": "Kedalaman lintasan",
+      "minimumRequiredLength": "Jumlah minimum yang diperlukan",
+      "recommendation": "Pengaturan yang direkomendasikan"
+    },
+    "structure": {
+      "title": "Konfirmasikan struktur inti katup terlebih dahulu",
+      "options": {
+        "removableCore": {
+          "label": "Inti yang dapat dilepas",
+          "title": "Inti katup yang dapat dilepas (RVC)",
+          "description": "Inti dapat dilepas dengan alat yang tepat, sehingga inti asli dapat dipindahkan ke ujung luar pemanjang untuk inflasi normal dan pemeriksaan tekanan.",
+          "rule": "Untuk pelek dalam yang mungkin memerlukan pemanjang, prioritaskan tabung yang secara jelas ditandai memiliki inti katup yang dapat dilepas."
+        },
+        "fixedCore": {
+          "label": "Inti tetap",
+          "title": "Inti katup tetap",
+          "description": "Inti dipaku atau dibentuk menjadi satu bagian dengan batang katup dan tidak dapat dipindahkan menggunakan pengaturan RVC.",
+          "rule": "Jangan perlakukan pemanjang selongsong generik sebagai pemanjang RVC; konfirmasikan instruksi tabung dan ekstender terlebih dahulu."
+        },
+        "rvcExtender": {
+          "label": "Pemanjang RVC",
+          "title": "Rakitan pemanjang RVC",
+          "description": "Lepaskan inti asli, pasang di bagian atas pemanjang, dan selesaikan langkah penyegelan dan pengencangan yang ditentukan oleh produk.",
+          "rule": "Hitung pemanjang bersama dengan kedalaman pelek dan jarak bebas kepala pompa alih-alih hanya memeriksa panjang total."
+        },
+        "rootProtection": {
+          "label": "Perlindungan akar",
+          "title": "Perlindungan akar katup dan lubang pelek",
+          "description": "Akar tabung harus terpasang secara alami dan lubang tepinya harus mulus. Pada pelek karbon, gunakan bagian pelindung atau antirattle hanya jika pembuat pelek merekomendasikannya.",
+          "rule": "Kencangkan mur bagian luar secara perlahan dengan tangan; jangan menggunakan tang atau menarik akar tabung hingga kencang."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Kesalahan perakitan",
+      "items": {
+        "shortValve": {
+          "title": "Paparan katup terlalu pendek",
+          "description": "Jika terlalu sedikit batang yang terlihat, kepala pompa mungkin tidak dapat melewati leher inti dengan baik dan dapat tergelincir atau menekuk pin katup saat menggembungkan.",
+          "rule": "Target setidaknya 15 mm; untuk pelek yang dalam, pindah ke katup asli yang lebih panjang atau gunakan pemanjang RVC yang kompatibel."
+        },
+        "overTightenedLocknut": {
+          "title": "Mur pengunci terlalu kencang",
+          "description": "Pengencangan yang berlebihan mengubah gerakan kecil antara lubang pelek dan tabung menjadi tegangan pada akar tabung, sehingga meningkatkan risiko kebocoran dan robek secara perlahan.",
+          "rule": "Putar mur ke tempatnya dengan dua jari dan ikuti instruksi pembuat tabung."
+        },
+        "fixedCoreExtender": {
+          "title": "Menggunakan extender pada inti tetap",
+          "description": "Tabung inti tetap biasanya tidak dapat memindahkan inti aslinya ke bagian atas pemanjang RVC, yang dapat menyebabkan kesalahan pembacaan tekanan atau sambungan bocor.",
+          "rule": "Sebelum membeli pelek yang dalam, konfirmasikan kompatibilitas inti yang dapat dilepas dan ekstender."
+        },
+        "carbonHole": {
+          "title": "Lubang katup pelek kasar",
+          "description": "Gerinda atau batang logam yang lepas pada lubang pelek karbon dapat menimbulkan bunyi berderak dan lambat laun merusak akar katup.",
+          "rule": "Periksa kesesuaian lubang dan batang, lalu ikuti panduan pembuat pelek untuk bagian pelindung atau anti-gemerincing."
+        }
+      }
+    },
+    "disclaimer": "Ini adalah model pemilihan referensi berdasarkan formula yang diberikan di halaman ini, bukan sertifikasi untuk model pelek, ban dalam, atau pompa tertentu. Konfirmasikan ukuran ban, diameter lubang katup pelek, struktur inti katup, tekanan maksimum, dan instruksi pabrik sebelum pemasangan."
+  },
+  "models": {
+    "standard": {
+      "title": "Standar",
+      "description": "Retensi udara yang andal, karet dengan kemurnian tinggi, dan ketebalan dinding yang seragam."
+    },
+    "airPlus": {
+      "title": "Udara Plus",
+      "description": "Dinding yang lebih tebal menahan udara lebih lama dan memberikan perlindungan tusukan yang lebih baik."
+    },
+    "extralight": {
+      "title": "Ekstra Ringan / XX Ringan",
+      "description": "Mengurangi bobot untuk balapan. Tersedia dalam ukuran tertentu."
+    },
+    "freeride": {
+      "title": "Tumpangan bebas",
+      "description": "Volume besar dengan bobot rendah."
+    },
+    "downhill": {
+      "title": "Menurun",
+      "description": "Sangat kuat, dengan alas yang diperkuat dan pelindung geser katup."
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Lazerle kazınmış logoları neden öneriyoruz?",
+    "body": "Çoğu standart sipariş için lazer gravür en önemli önerimizdir. Çevre dostudur, kalıcıdır ve üretimi çok daha hızlıdır; özel boya veya su çıkartmalarına kıyasla teslimat sürelerini 5-7 gün kısaltır.",
+    "button": "Dokuma ve Bitirme Seçeneklerini Keşfedin"
+  },
+  "decals": {
+    "title": "Özelleştirilmiş Çıkartmalar",
+    "body": "Grafik ekibimiz aşağıdaki seçeneklerle size özel grafikler hazırlamanıza yardımcı olabilir:",
+    "items": [
+      "Sulu transfer çıkartmaları (karmaşık renkli tasarımlar için)",
+      "Çıkarılabilir Vinil Çıkartmalar",
+      "Özel Yazı Tipleri ve Konumlar"
+    ],
+    "note": "Dikkat çekici tasarımlar ve takıma özel renkler için uygundur."
+  },
+  "laser": {
+    "title": "Lazer Gravür",
+    "badge": "Çevre Dostu",
+    "body": "Sürdürülebilirlik tercihimiz. Şık açık gri tonda hassas gravür.",
+    "items": [
+      "Yapısal bütünlüğü korur",
+      "Plastik/vinil atık yok",
+      "En hızlı üretim süresi"
+    ],
+    "note": "Zarif, kaliteli ve kalıcı."
+  },
+  "gallery": {
+    "title": "Lazer Gravür Galerisi",
+    "detailAlt": "Özelleştirilmiş lazerle kazınmış logo detaylı karbon jant",
+    "detailCaption": "Detay Görünümü",
+    "processAlt": "Karbon jant lazer gravür işleminin yakından görünümü",
+    "processCaption": "Sürecin Yakın Çekimi",
+    "finishedAlt": "Karbon jant lazerle kazınmış grafiklerin farklı örnekleri",
+    "finishedCaption": "Bitmiş Etki"
+  },
+  "advanced": {
+    "title": "Gelişmiş seçenekler: karbon fiber dokuması ve yüzey işlemi",
+    "badge": "OEM / Ekipler için",
+    "body": "Uzun vadeli bir proje veya tüm takım için tekerlek seti mi planlıyorsunuz? Özel karbon fiber dokumalar ve yüzey işlemleriyle standart logoların ötesine geçin.",
+    "matteAlt": "Karbon jant yüzey kaplama detayı 1",
+    "matteCaption": "Mat Kaplama",
+    "glossyAlt": "Karbon jant yüzey kaplama detayı 2",
+    "glossyCaption": "Parlak Kaplama"
+  }
+}

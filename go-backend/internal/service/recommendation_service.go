@@ -44,15 +44,17 @@ type RecommendationRequest struct {
 }
 
 type RecommendationProduct struct {
-	ProductID     uint                         `json:"product_id"`
-	Title         string                       `json:"title"`
-	URL           string                       `json:"url"`
-	Thumbnail     string                       `json:"thumbnail,omitempty"`
-	PriceLabel    string                       `json:"price_label,omitempty"`
-	WeightGrams   int                          `json:"weight_grams,omitempty"`
-	ReviewSummary *RecommendationReviewSummary `json:"review_summary,omitempty"`
-	Slot          string                       `json:"slot"`
-	Reason        string                       `json:"reason"`
+	ProductID           uint                         `json:"product_id"`
+	ProductCategoryID   *uint                        `json:"product_category_id,omitempty"`
+	ProductCategorySlug string                       `json:"product_category_slug,omitempty"`
+	Title               string                       `json:"title"`
+	URL                 string                       `json:"url"`
+	Thumbnail           string                       `json:"thumbnail,omitempty"`
+	PriceLabel          string                       `json:"price_label,omitempty"`
+	WeightGrams         int                          `json:"weight_grams,omitempty"`
+	ReviewSummary       *RecommendationReviewSummary `json:"review_summary,omitempty"`
+	Slot                string                       `json:"slot"`
+	Reason              string                       `json:"reason"`
 }
 
 type RecommendationReviewSummary struct {
@@ -490,17 +492,23 @@ func (s *RecommendationService) makeRecommendationProduct(
 			Rating1Count:  reviewSummary.Rating1Count,
 		}
 	}
+	productCategorySlug := ""
+	if item.ProductCategory != nil {
+		productCategorySlug = strings.TrimSpace(item.ProductCategory.Slug)
+	}
 
 	return RecommendationProduct{
-		ProductID:     item.ID,
-		Title:         strings.TrimSpace(item.Name),
-		URL:           seodomain.BuildProductRoute(item.Locale, item.Slug).Path,
-		Thumbnail:     canonicalPublicMediaURL(s.mediaResolver, primaryRecommendationImage(item)),
-		PriceLabel:    price,
-		WeightGrams:   weightGrams,
-		ReviewSummary: summary,
-		Slot:          normalizeRecommendationLabel(slot, "trending_available"),
-		Reason:        normalizeRecommendationLabel(reason, "popular_available"),
+		ProductID:           item.ID,
+		ProductCategoryID:   item.ProductCategoryID,
+		ProductCategorySlug: productCategorySlug,
+		Title:               strings.TrimSpace(item.Name),
+		URL:                 seodomain.BuildProductRoute(item.Locale, item.Slug).Path,
+		Thumbnail:           canonicalPublicMediaURL(s.mediaResolver, primaryRecommendationImage(item)),
+		PriceLabel:          price,
+		WeightGrams:         weightGrams,
+		ReviewSummary:       summary,
+		Slot:                normalizeRecommendationLabel(slot, "trending_available"),
+		Reason:              normalizeRecommendationLabel(reason, "popular_available"),
 	}
 }
 

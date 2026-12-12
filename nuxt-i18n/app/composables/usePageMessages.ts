@@ -6,31 +6,32 @@ type PageMessageValue = Record<string, unknown>
 type PageMessageModule = { default?: unknown }
 type PageMessageLoader = () => Promise<PageMessageModule>
 
-const pageMessageModules = import.meta.glob('../i18n/page-messages/**/*.json') as Record<
-  string,
-  PageMessageLoader
->
+type PageMessageNamespaceLocaleLoaders = Record<string, PageMessageLoader>
+type PageMessageNamespaceLocaleLoaderModule = {
+  default?: PageMessageNamespaceLocaleLoaders
+}
+type PageMessageNamespaceLocaleLoaderImporter = () => Promise<PageMessageNamespaceLocaleLoaderModule>
+
+const pageMessageNamespaceLoaderModules = import.meta.glob(
+  '../i18n/page-message-namespace-locale-loaders/*.ts',
+) as Record<string, PageMessageNamespaceLocaleLoaderImporter>
 
 const normalizeLocale = (locale: string): string => (
   locale.trim().replace(/_/g, '-').toLowerCase()
 )
 
-const pageMessageLoaders = new Map<string, PageMessageLoader>()
+const pageMessageNamespaceLoaders = new Map<string, PageMessageNamespaceLocaleLoaderImporter>()
 
-for (const [modulePath, loader] of Object.entries(pageMessageModules)) {
-  const match = modulePath.match(/(?:^|\/)page-messages\/([^/]+)\/([^/]+)\.json$/)
+for (const [modulePath, importer] of Object.entries(pageMessageNamespaceLoaderModules)) {
+  const match = modulePath.match(/(?:^|\/)page-message-namespace-locale-loaders\/([^/]+)\.ts$/)
   if (!match) continue
 
   const namespace = match[1]
-  const localeFile = match[2]
-  if (!namespace || !localeFile) continue
-  const locale = localeFile.replace(/\.json$/, '')
-  pageMessageLoaders.set(`${namespace}:${normalizeLocale(locale)}`, loader)
+  if (!namespace) continue
+  pageMessageNamespaceLoaders.set(namespace, importer)
 }
 
-export const pageMessageNamespaces = Array.from(new Set(
-  [...pageMessageLoaders.keys()].map(key => key.split(':')[0]).filter((namespace): namespace is string => Boolean(namespace)),
-))
+export const pageMessageNamespaces = [...pageMessageNamespaceLoaders.keys()]
 
 const isPageMessageValue = (value: unknown): value is PageMessageValue => (
   value !== null && typeof value === 'object' && !Array.isArray(value)
@@ -54,7 +55,40 @@ const mergePageMessageValues = (
   return merged
 }
 
-const resolveLocaleLoader = (namespace: string, locale: string) => {
+const loadedPageMessageNamespaceLoaders = new Map<string, Promise<PageMessageNamespaceLocaleLoaders>>()
+
+const loadPageMessageNamespaceLoaders = async (
+  namespace: string,
+): Promise<PageMessageNamespaceLocaleLoaders> => {
+  const existingLoad = loadedPageMessageNamespaceLoaders.get(namespace)
+  if (existingLoad) return existingLoad
+
+  const importer = pageMessageNamespaceLoaders.get(namespace)
+  if (!importer) {
+    throw new Error(`Page message namespace not found: ${namespace}`)
+  }
+
+  const load = importer().then((module) => {
+    const localeLoaders = module.default
+    if (!localeLoaders || typeof localeLoaders !== 'object') {
+      throw new Error(`Page message locale loaders must be an object: ${namespace}`)
+    }
+    return localeLoaders
+  })
+
+  loadedPageMessageNamespaceLoaders.set(namespace, load)
+  try {
+    return await load
+  } catch (cause) {
+    loadedPageMessageNamespaceLoaders.delete(namespace)
+    throw cause
+  }
+}
+
+const resolveLocaleLoader = (
+  namespaceLoaders: PageMessageNamespaceLocaleLoaders,
+  locale: string,
+) => {
   const normalizedLocale = normalizeLocale(locale)
   const baseLocale = normalizedLocale.split('-')[0] || normalizedLocale
   const candidates = [
@@ -63,7 +97,7 @@ const resolveLocaleLoader = (namespace: string, locale: string) => {
   ]
 
   for (const candidate of candidates) {
-    const loader = pageMessageLoaders.get(`${namespace}:${candidate}`)
+    const loader = namespaceLoaders[candidate]
     if (loader) {
       return {
         loader,
@@ -97,12 +131,13 @@ export function usePageMessages(namespace: string) {
       error.value = null
 
       try {
-        const baseLoader = pageMessageLoaders.get(`${namespace}:en`)
+        const namespaceLoaders = await loadPageMessageNamespaceLoaders(namespace)
+        const baseLoader = namespaceLoaders.en
         if (!baseLoader) {
           throw new Error(`English page message resource not found: ${namespace}/en`)
         }
 
-        const resolvedOverride = resolveLocaleLoader(namespace, locale)
+        const resolvedOverride = resolveLocaleLoader(namespaceLoaders, locale)
         const useOnlyLocalizedMessages = resolvedOverride && fullyTranslatedStorefrontPageMessageNamespaces.has(namespace)
         const primaryLoader = useOnlyLocalizedMessages ? resolvedOverride.loader : baseLoader
         const overrideLoader = resolvedOverride?.loader

@@ -89,25 +89,55 @@ func (s *FAQService) GetPublicPageDataByRoutePath(routePath, locale string) (*FA
 }
 
 func (s *FAQService) ListPublicPageData(locale string) ([]FAQPublicPageData, error) {
-	pages, err := s.faqRepo.ListPages(normalizeLocale(locale), false)
+	normalizedLocale := normalizeLocale(locale)
+	pages, err := s.faqRepo.ListPages(normalizedLocale, false)
 	if err != nil {
 		return nil, err
 	}
 
-	result := make([]FAQPublicPageData, 0, len(pages))
+	currentPages := make([]faq.FAQPage, 0, len(pages))
 	for _, page := range pages {
 		if page.RouteStatus == FAQRouteStatusStale || page.RouteStatus == FAQRouteStatusMissing {
 			continue
 		}
-		pageData, err := s.GetPublicPageData(page.PageID, page.Locale)
-		if err != nil {
-			return nil, err
-		}
-		if len(pageData.Items) == 0 {
+		currentPages = append(currentPages, page)
+	}
+
+	faqs, err := s.faqRepo.ListPublishedFAQsForPublicCatalog(normalizedLocale)
+	if err != nil {
+		return nil, err
+	}
+	faqs = sanitizeFAQSliceForPublic(faqs, s.mediaURLResolver)
+
+	faqsByPageID := make(map[string][]FAQPublicItem)
+	for _, item := range faqs {
+		faqsByPageID[item.PageID] = append(faqsByPageID[item.PageID], FAQPublicItem{
+			ID:                fmt.Sprintf("%d", item.ID),
+			Question:          item.Question,
+			Answer:            item.Answer,
+			AnswerImageURL:    item.AnswerImageURL,
+			AnswerImageAlt:    item.AnswerImageAlt,
+			AnswerImageWidth:  item.AnswerImageWidth,
+			AnswerImageHeight: item.AnswerImageHeight,
+			Tags:              []string{},
+		})
+	}
+
+	result := make([]FAQPublicPageData, 0, len(currentPages))
+	for _, page := range currentPages {
+		items := faqsByPageID[page.PageID]
+		if len(items) == 0 {
 			continue
 		}
-		result = append(result, *pageData)
+		result = append(result, FAQPublicPageData{
+			PageID:    page.PageID,
+			RoutePath: page.RoutePath,
+			Title:     page.Title,
+			Subtitle:  page.Subtitle,
+			Items:     items,
+		})
 	}
+
 	return result, nil
 }
 

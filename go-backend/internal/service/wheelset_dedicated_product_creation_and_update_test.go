@@ -24,13 +24,13 @@ func wheelsetProductServiceTestInput(wheelsetCategory product.ProductCategory) P
 		ProductType:                   &productType,
 		ProductCategoryID:             &wheelsetCategory.ID,
 		WheelsetSpecification: &product.WheelsetSpecification{
-			SchemaVersion: 1,
+			SchemaVersion: 4,
 			RidingUses:    []string{"gravel"},
 			FrontWheel: product.WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{24, 28}, LacingPatterns: []string{"2x", "3x"},
+				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "3x",
 			},
 			RearWheel: product.WheelsetProductWheelSpecification{
-				WheelSize: "650B", SpokeHoleCounts: []int{28, 32}, LacingPatterns: []string{"3x"},
+				WheelSize: "650B", SpokeHoleCount: 28, LeftSideLacingPattern: "3x", RightSideLacingPattern: "3x",
 			},
 		},
 		Name:     "Mixed Diameter Wheelset",
@@ -50,8 +50,10 @@ func TestDedicatedWheelsetCreationAndSpecificationUpdateRoundTrip(t *testing.T) 
 	input.StandardProductIdentifier = " 00012345678905 "
 	input.WheelsetSpecification.RidingUses = []string{" gravel ", "touring-bikepacking "}
 	input.WheelsetSpecification.FrontWheel.WheelSize = " 700C "
-	input.WheelsetSpecification.FrontWheel.LacingPatterns[0] = " 2x "
-	input.WheelsetSpecification.RearWheel.Material = " Carbon fiber "
+	input.WheelsetSpecification.FrontWheel.LeftSideLacingPattern = " 2x "
+	input.WheelsetSpecification.RearWheel.RimMaterial = " Carbon fiber "
+	input.WheelsetSpecification.RearWheel.HubMaterial = " Aluminum "
+	input.WheelsetSpecification.RearWheel.SpokeMaterial = " Stainless steel "
 	input.WheelsetSpecification.Certifications = []string{" UCI approved "}
 
 	created, err := productService.CreateAdminProduct(input)
@@ -64,8 +66,11 @@ func TestDedicatedWheelsetCreationAndSpecificationUpdateRoundTrip(t *testing.T) 
 	require.Equal(t, input.WheelsetSpecification, created.WheelsetSpecification)
 	require.Equal(t, "700C", created.WheelsetSpecification.FrontWheel.WheelSize)
 	require.Equal(t, "650B", created.WheelsetSpecification.RearWheel.WheelSize)
-	require.Equal(t, []string{"2x", "3x"}, created.WheelsetSpecification.FrontWheel.LacingPatterns)
-	require.Equal(t, "Carbon fiber", created.WheelsetSpecification.RearWheel.Material)
+	require.Equal(t, "2x", created.WheelsetSpecification.FrontWheel.LeftSideLacingPattern)
+	require.Equal(t, "3x", created.WheelsetSpecification.FrontWheel.RightSideLacingPattern)
+	require.Equal(t, "Carbon fiber", created.WheelsetSpecification.RearWheel.RimMaterial)
+	require.Equal(t, "Aluminum", created.WheelsetSpecification.RearWheel.HubMaterial)
+	require.Equal(t, "Stainless steel", created.WheelsetSpecification.RearWheel.SpokeMaterial)
 	require.Equal(t, []string{"UCI approved"}, created.WheelsetSpecification.Certifications)
 
 	updatedSpecification := *created.WheelsetSpecification
@@ -80,6 +85,44 @@ func TestDedicatedWheelsetCreationAndSpecificationUpdateRoundTrip(t *testing.T) 
 	require.Equal(t, 120.0, *updated.WheelsetSpecification.MaxSystemWeightKG)
 	require.Equal(t, "700C", updated.WheelsetSpecification.FrontWheel.WheelSize)
 	require.Equal(t, "650B", updated.WheelsetSpecification.RearWheel.WheelSize)
+}
+
+func TestDedicatedWheelsetRequiresEnabledSalesVariantOnlyWhileProductIsActive(t *testing.T) {
+	db, productService := newTestProductService(t)
+	createdProduct, err := productService.CreateAdminProduct(createWheelsetProductServiceTestInput(t, db))
+	require.NoError(t, err)
+	require.Len(t, createdProduct.Variants, 1)
+
+	disabled := false
+	variant := createdProduct.Variants[0]
+	variantInput := ProductVariantInput{
+		ID:                           &variant.ID,
+		SKU:                          variant.SKU,
+		PriceMinor:                   variant.PriceMinor,
+		Stock:                        variant.Stock,
+		Weight:                       variant.Weight,
+		IsDefault:                    true,
+		IsActive:                     &disabled,
+		WheelsetVariantSpecification: variant.WheelsetVariantSpecification,
+	}
+	_, err = productService.UpdateAdminProduct(createdProduct.ID, ProductUpdateInput{
+		Variants:       []ProductVariantInput{variantInput},
+		UpdateVariants: true,
+	})
+	require.ErrorIs(t, err, ErrProductVariantInvalid)
+
+	inactiveStatus := "inactive"
+	updatedProduct, err := productService.UpdateAdminProduct(createdProduct.ID, ProductUpdateInput{
+		Status:         &inactiveStatus,
+		Variants:       []ProductVariantInput{variantInput},
+		UpdateVariants: true,
+	})
+	require.NoError(t, err)
+	require.NotNil(t, updatedProduct)
+	require.Equal(t, "inactive", updatedProduct.Status)
+	require.Len(t, updatedProduct.Variants, 1)
+	require.False(t, updatedProduct.Variants[0].IsActive)
+	require.True(t, updatedProduct.Variants[0].IsDefault)
 }
 
 func TestDedicatedWheelsetGTINRejectsInvalidCheckDigitWithoutPartialCreateOrUpdate(t *testing.T) {
@@ -127,10 +170,10 @@ func TestDedicatedWheelsetCreationRejectsMissingRequiredFactsAndCrossTypeFields(
 			input.WheelsetSpecification.RidingUses = []string{"unknown-use"}
 		}},
 		{"missing rear hole counts", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
-			input.WheelsetSpecification.RearWheel.SpokeHoleCounts = nil
+			input.WheelsetSpecification.RearWheel.SpokeHoleCount = 0
 		}},
-		{"missing front lacing patterns", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
-			input.WheelsetSpecification.FrontWheel.LacingPatterns = nil
+		{"missing front right-side lacing pattern", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
+			input.WheelsetSpecification.FrontWheel.RightSideLacingPattern = ""
 		}},
 		{"generic template", func(_ *testing.T, _ *gorm.DB, input *ProductCreateInput) {
 			templateID := uint(123)
@@ -180,7 +223,7 @@ func TestDedicatedWheelsetTypeAndSpecificationAreExclusive(t *testing.T) {
 	ordinaryProductType := ""
 	_, err := productService.CreateAdminProduct(ProductCreateInput{
 		ProductType:           &ordinaryProductType,
-		WheelsetSpecification: &product.WheelsetSpecification{SchemaVersion: 1},
+		WheelsetSpecification: &product.WheelsetSpecification{SchemaVersion: 4},
 	})
 	require.ErrorIs(t, err, ErrProductSpecInvalid)
 

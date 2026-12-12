@@ -1,0 +1,78 @@
+{
+  "title": "Resumen de compra de juegos de ruedas",
+  "readyTitle": "¿Listo para comprar después de los controles?",
+  "readyBody": "QUICKBUY le permite comenzar a seleccionar productos relacionados con juegos de ruedas de esta guía y luego revisar los artículos seleccionados antes de agregarlos al carrito o realizar el pago. También puede consultar las categorías de componentes, el ajuste de la rueda libre, la instalación sin cámara, las opciones de apariencia y logotipo, el servicio de construcción de ruedas y las notas de seguridad antes de realizar el pedido.",
+  "startQuickBuy": "Inicio QUICKBUY",
+  "step1": {
+    "title": "Comience con el uso de la conducción.",
+    "body": "Una elección útil de juego de ruedas comienza con la bicicleta y el estilo de conducción, no con una única especificación. Decide si la construcción es principalmente para velocidad en carretera, escalada, comodidad en grava, control de senderos, carga e-bike o una rueda de repuesto que debe coincidir con una configuración existente.",
+    "road": {
+      "title": "Carretera / escalada",
+      "body": "Priorice el menor peso, el manejo predecible y una profundidad de llanta que se adapte al viento y al terreno locales."
+    },
+    "gravel": {
+      "title": "Grava / todo terreno",
+      "body": "Priorice el volumen de los neumáticos, la durabilidad de las llantas y una configuración que se mantenga cómoda en superficies mixtas."
+    },
+    "mtb": {
+      "title": "MTB / sendero",
+      "body": "Priorice la resistencia al impacto, el número de radios, el estándar del buje y las piezas de repuesto reparables."
+    },
+    "replacement": {
+      "title": "Rueda de repuesto",
+      "body": "Primero haga coincidir el eje existente, el soporte del freno, la rueda libre, la profundidad de la llanta, el número de radios y el espacio libre para los neumáticos."
+    }
+  },
+  "step2": {
+    "title": "Verifique las especificaciones que pueden bloquear la compatibilidad",
+    "body": "Utilice estas herramientas rápidas para estimar las principales opciones de compatibilidad antes de realizar el pedido. Las páginas detalladas se abren en una nueva pestaña, por lo que puede mantener abierta esta ruta de compra mientras consulta la explicación completa.",
+    "tireWidth": {
+      "title": "Ancho del neumático y ajuste de la llanta",
+      "body": "Confirme que el tamaño de neumático que desea puede funcionar con el ancho interior de la llanta y el espacio libre del marco. Utilice el interruptor del sistema de llantas para ver la recomendación de ancho interno TSS o TC del modelo de ingeniería backend.",
+      "helperTitle": "Comprobación rápida del ancho de neumáticos y llantas",
+      "helperDescription": "Ingrese el ancho del neumático que planea usar y elija el sistema de llanta. Esta es una verificación rápida del ancho, no una calculadora separada de cámara y cámara.",
+      "button": "Tabla de ancho de neumáticos"
+    },
+    "tireSystem": {
+      "title": "Check tube, tubeless y tubular",
+      "body": "Después de verificar la fila de ancho, confirme el sistema real de neumático/llanta. Una llanta con freno de llanta para cubierta, una llanta TC sin cámara, una llanta TSS sin gancho y una llanta tubular pueden usar diferentes diseños de fondo de llanta; Los neumáticos sin cámara y sin gancho necesitan aprobación de neumáticos y límites de presión, mientras que los tubulares son un sistema de neumáticos pegados por separado.",
+      "button": "Sistemas de neumáticos"
+    },
+    "freehub": {
+      "title": "Cuerpo de rueda libre",
+      "body": "Haga coincidir el cuerpo del buje libre con el estándar del casete antes de elegir bujes o un juego de ruedas completo.",
+      "helperTitle": "Buscador rápido de Freehub",
+      "helperDescription": "Seleccione la marca de su transmisión y grupo para estimar el cuerpo de rueda libre que puede necesitar antes de abrir la sección de compatibilidad completa.",
+      "button": "Guía de rueda libre"
+    }
+  },
+  "step3": {
+    "title": "Luego elige cómo configurar y comprar.",
+    "body": "Una vez que las comprobaciones de compatibilidad principales estén claras, pase a la ruta de pedido real. Utilice QUICKBUY para un flujo rápido de selección de productos, o abra las secciones de juegos de ruedas a continuación cuando necesite confirmar piezas, sistemas de neumáticos, apariencia, construcción de ruedas y servicios personalizados, o comprobaciones de seguridad antes de la instalación.",
+    "quickBuy": {
+      "title": "Configura y compra con QUICKBUY",
+      "body": "Abra el constructor QUICKBUY para seleccionar productos relacionados con juegos de ruedas disponibles, revise los artículos seleccionados, luego agréguelos al carrito o vaya directamente al pago.",
+      "button": "Inicio QUICKBUY"
+    },
+    "custom": {
+      "title": "Necesita trabajo personalizado",
+      "body": "Para configuraciones mullet, reemplazos de ruedas delanteras o traseras individuales, o perfiles de llantas mixtas que necesitan confirmación antes de la compra, construcción de ruedas abiertas y servicios personalizados.",
+      "button": "Servicios de construcción y personalizados."
+    },
+    "safety": {
+      "title": "Seguridad antes de montar",
+      "body": "Antes de la instalación o del primer viaje, revise las comprobaciones de seguridad específicas del juego de ruedas: palancas de neumáticos de plástico, comprobaciones de par y pastillas de freno, inspección de impacto, tensión de los radios y señales de advertencia de dejar de conducir.",
+      "button": "Controles de seguridad"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Abre el menú inferior QUICKBUY; la opción de selección directa abre el generador de selección de productos de juegos de ruedas existente.",
+    "tireWidthGuideNewTab": "Abre la tabla de ancho de neumáticos en una nueva pestaña para detalles de llantas con gancho TC y sin gancho TSS.",
+    "tireSystemGuideNewTab": "Abre la guía del sistema de neumáticos en una nueva pestaña para guía con cámara, sin cámara, sin gancho y tubular.",
+    "freehubGuideNewTab": "Abre la pestaña Elegir freehub en una nueva pestaña para obtener orientación sobre la compatibilidad de freehub.",
+    "safetyInstructionsTab": "Cambia a la pestaña Instrucciones de seguridad para la instalación del juego de ruedas y las comprobaciones de seguridad previas a la conducción.",
+    "mulletQuickBuyEntry": "Abre la ventana emergente de entrada QUICKBUY de la sección Mullet Wheelsets para obtener una ruta de pedido de juegos de ruedas de tamaños mixtos.",
+    "singleWheelChat": "Abre el widget de chat para una consulta de personalización o reemplazo de una sola rueda delantera o trasera.",
+    "sampleAssemblyTab": "Cambia a la pestaña Construcción de ruedas y construcciones personalizadas para juegos de ruedas mullet, personalización de una sola rueda y perfiles de llantas mixtas."
+  }
+}

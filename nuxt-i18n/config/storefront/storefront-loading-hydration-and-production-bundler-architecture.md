@@ -2,9 +2,9 @@
 
 2026-11-19 字体资源更新：保留内置字体及 `font-display: block`，将原 6.4 MB CJK／扩展合并文件细分为按字符命中的 WOFF2；完整覆盖和字形一致性由构建检查约束。字体的生成、Stripe 同步、发布门禁及验收口径见 [CJK 字符分片契约](./storefront-cjk-font-character-sharding-generation-validation-and-loading-contract.md)。
 
-复审日期：2026-10-26。本文维护当前代码的加载边界、框架相关实现和升级验收要求；历史体积、浏览器记录及测量条件见[构建分析报告](../../../frontend-bundle-tree-shaking-analysis-and-safe-optimization-guide.md)。本次复审核对源码、锁文件和实际依赖解析，没有重新测量线上性能。
+复审日期：2026-12-11。本文维护当前代码的加载边界、框架相关实现和升级验收要求；历史体积、浏览器记录及测量条件见[构建分析报告](../../../frontend-bundle-tree-shaking-analysis-and-safe-optimization-guide.md)。本次复审核对源码、锁文件、移动导航链接输出和 Google Search Central 导航说明，没有重新测量线上性能。
 
-2026-11-17 更新主导航加载契约：七个顶部菜单统一为立即可显示的外壳和导航链接，菜单文案与商店专用组件在首屏稳定后预热。以下主导航规则替代此前“所有菜单资源等点击后加载”的约定；2026-10 的体积与性能数字仍是历史数据。
+2026-11-17 更新桌面主导航加载契约：桌面七个菜单统一为立即可显示的外壳和导航链接，菜单文案与商店专用组件在首屏稳定后预热。2026-12-11 起，移动端改用顶部单一站点导航入口及按需弹层，链接数据和渲染组件复用 SSR 页脚。2026-10 的体积与性能数字仍是历史数据。
 
 本文放在 `config/storefront/`，使加载契约与代码一起保存。仓库的 `docs/` 目录默认被 Git 忽略，本地架构索引和 `output/` 报告不能承担唯一的长期维护入口。
 
@@ -69,12 +69,14 @@ Nuxt 的顶层 `build` 还包含 `analyze` 等框架选项；不能把普通 Vit
 | SSR 资源清单、交互预取、vendor 拆分及分析器 | [`nuxt.config.ts`](../../nuxt.config.ts) |
 | 全局入口静态依赖约束 | [`public-client-entry-javascript-dependency-boundary-plugin.ts`](public-client-entry-javascript-dependency-boundary-plugin.ts) |
 | 加载分层与可见范围参数 | [`storefrontLoadingPolicy.ts`](../../app/utils/storefrontLoadingPolicy.ts) |
+| 页面字典命名空间与语言分块 | [`usePageMessages.ts`](../../app/composables/usePageMessages.ts)、[`page-message-namespace-locale-loaders`](../../app/i18n/page-message-namespace-locale-loaders) 与 [`generate-page-message-namespace-locale-loaders.ts`](../../scripts/i18n/generate-page-message-namespace-locale-loaders.ts) |
 | 首页 SSR 保留、下载延迟及 CSR 占位 | [`HomeDeferredSection.vue`](../../app/components/home/HomeDeferredSection.vue) 与 [`index.vue`](../../app/pages/index.vue) |
 | FAQ 数据、立即管理的 head 与延迟 UI | [`PageFaqSlot.vue`](../../app/components/PageFaqSlot.vue) 与 [`PageFaq.vue`](../../app/components/PageFaq.vue) |
 | 未激活页脚的语言切换 | [`StorefrontFooterWithLocaleSafeDeferredHydration.vue`](../../app/components/StorefrontFooterWithLocaleSafeDeferredHydration.vue)，供四种公共布局使用 |
 | 账户首次打开、页签首次加载与实例保留 | [`SidePanel.vue`](../../app/components/SidePanel.vue) 与 [`AccountSidebarPanel.vue`](../../app/components/account/AccountSidebarPanel.vue) |
-| 页头翻译、导航意图预热及路由计算复用 | [`SiteHeader.vue`](../../app/components/SiteHeader.vue) |
-| 七个菜单的立即响应外壳、链接与商店加载反馈 | [`HeaderMegaMenu.vue`](../../app/components/HeaderMegaMenu.vue) |
+| 页头翻译、桌面导航预热、移动端入口及页脚路由数据复用 | [`SiteHeader.vue`](../../app/components/SiteHeader.vue) 与 [`useStorefrontFooterNavigationSections.ts`](../../app/composables/useStorefrontFooterNavigationSections.ts) |
+| 桌面七个主导航菜单与商店加载反馈 | [`HeaderMegaMenu.vue`](../../app/components/HeaderMegaMenu.vue) |
+| 移动端完整站点导航弹层 | [`MobileStorefrontSiteNavigationDialog.vue`](../../app/components/MobileStorefrontSiteNavigationDialog.vue)、[`FooterMenus.vue`](../../app/components/FooterMenus.vue) 与 [`FooterMenuNavigationItem.vue`](../../app/components/FooterMenuNavigationItem.vue) |
 | 首屏稳定后的菜单资源预热与 10 秒启动兜底 | [`scheduleStorefrontPrimaryNavigationResourceWarmup.ts`](../../app/utils/scheduleStorefrontPrimaryNavigationResourceWarmup.ts) |
 | 单项翻译慢请求的等待上限与过期语言任务停止 | [`warmStorefrontPrimaryNavigationMessagesWithBoundedNamespaceWait.ts`](../../app/utils/warmStorefrontPrimaryNavigationMessagesWithBoundedNamespaceWait.ts) |
 | 商店菜单组件下载复用与失败重试 | [`headerPrimaryNavigationShopComponentPreloading.ts`](../../app/utils/headerPrimaryNavigationShopComponentPreloading.ts) |
@@ -83,7 +85,7 @@ Nuxt 的顶层 `build` 还包含 `analyze` 等框架选项；不能把普通 Vit
 
 ### 顶部主导航：立即响应、稳定后预热、页面按需下载
 
-商城、技术、资源、支持与服务、关于我们、工具、指南共用 `HeaderMegaMenu`，桌面和手机执行相同规则。它们独立于 `StorefrontClientOverlaysDeferred` 中的购物车、结账和搜索等全局弹层。改变全局容器的延迟不会预热顶部菜单，也不代表其内部弹层已下载。
+桌面端的商城、技术、资源、支持与服务、关于我们、工具、指南共用 `HeaderMegaMenu`。移动端使用顶部单一入口，弹层直接复用页脚的路由分组、商品分类树和递归链接组件。两个端的菜单都独立于 `StorefrontClientOverlaysDeferred` 中的购物车、结账和搜索等全局弹层。
 
 此前菜单仅由 `LazyHeaderMegaMenu v-if` 在点击后首次下载，既无空闲预热，也无下载期间的可见反馈。2026-11-17 本机访问线上中文首页，停留约 255 秒后点击技术，才发起菜单 JS/CSS 请求，本次资源响应等待约 8.9 秒；加载完成后再次打开约 53 毫秒且无新增资源请求。这是单次、本机网络条件下的排查证据，不能当作所有用户的耗时或 PageSpeed 分数。
 
@@ -91,14 +93,18 @@ Nuxt 的顶层 `build` 还包含 `analyze` 等框架选项；不能把普通 Vit
 
 | 阶段 | 行为与边界 |
 | --- | --- |
-| 页头首次加载 | `HeaderMegaMenu` 外壳、菜单样式及普通导航链接逻辑静态随页头就绪；点击后立即渲染，无需等待另一个菜单 chunk。页头内联关键 CSS 包含菜单基础布局，完整 entry CSS 延迟时仍可使用。关闭态不输出全部弹层 DOM；首屏顶部导航文案继续 SSR 输出。内页导航所需翻译由 `onServerPrefetch` 保证 SSR；只序列化导航词条供客户端接管重放，客户端完整 namespace 下载不阻塞页头 setup。 |
+| 页头首次加载 | 桌面主导航按钮随页头 SSR 输出，关闭态不渲染弹层链接。移动端只 SSR 输出一个可访问的站点导航按钮。移动端弹层和完整菜单在首次交互时加载。弹层复用页脚同一份路由与商品分类数据，并复用相同的递归链接组件，因此每个菜单目标使用与页脚一致的本地化 `href`。页脚路由链接仍在 SSR HTML 中输出，页脚 hydration 继续延迟；由服务端商品分类 API 提供的动态分类链接仅在该 API 成功返回后进入 HTML，失败时页眉导航和页脚都无法呈现这些分类链接。弹层打开时会主动请求共享商品分类数据，以补充尚未进入视口、仍未 hydration 的页脚状态。 |
 | 页头初始化时刻 | 页头 DOM 的函数 ref 确认其已接管后初始化关闭监听、尺寸测量和预热调度；不等待正文组件的异步 setup，也不依赖可能被 Nuxt 根 Suspense 延后的 mounted 回调。组件卸载前后都检查取消状态。 |
-| 首屏稳定后 | 从页头 DOM 接管后的初始化时刻起至少等待 2,500 ms，且最近一次观察到的 LCP 候选后安静 800 ms，再在 `requestIdleCallback` 中启动预热。不支持相关 API 时按相同最短延迟使用定时器。此规则近似判断渲染稳定，不承诺最终 LCP 已结束。 |
-| 启动兜底 | 从同一初始化时刻起 10,000 ms 独立启动预热，不等 `window.load`，也不再叠加 idle 超时。后台标签等待重新可见；浏览器节流、主线程阻塞仍可能推迟执行。10 秒约束启动调度，不保证资源已下载完成。 |
-| 明确导航意图 | 桌面、手机导航按钮的 pointerenter、键盘 focus 和点击立即请求对应菜单文案；商城同时请求商店专用组件，直接越过后台等待。失败不阻断外壳及已有回退链接。 |
-| 后台预热内容 | 仅下载商店组件定义及当前语言导航使用的翻译 namespace；翻译逐项请求，单项最多等待 1,500 ms 后继续下一项，避免一个挂起请求挡住所有后续菜单。原动态 import 无法中止，超时后仍可完成合并，不能把等待上限理解为网络取消或失败缓存。英文回退和当前语言由现有翻译加载器合并。namespace 资源仍包含其原有文本，尚未细拆为逐条菜单词条。切语言使用递增任务代次，A→B→A 也不会让旧任务恢复启动后续下载；卸载同样停止启动新项。 |
+| 首屏稳定后 | 桌面端从页头 DOM 接管后的初始化时刻起至少等待 2,500 ms，且最近一次观察到的 LCP 候选后安静 800 ms，再在 `requestIdleCallback` 中启动主导航预热。不支持相关 API 时按相同最短延迟使用定时器。移动端不下载桌面主导航菜单资源；Tools 仍在用户意图时预热。 |
+| 启动兜底 | 桌面端从同一初始化时刻起 10,000 ms 独立启动预热，不等 `window.load`，也不再叠加 idle 超时。后台标签等待重新可见；浏览器节流、主线程阻塞仍可能推迟执行。10 秒约束启动调度，不保证资源已下载完成。 |
+| 明确导航意图 | 桌面主导航按钮的 pointerenter、键盘 focus 和点击立即请求对应菜单文案；商城同时请求商店专用组件。移动端站点导航按钮的 pointerenter、键盘 focus 和点击预加载完整导航弹层。失败可在后续意图时重试。 |
+| 后台预热内容 | 桌面端仅下载商店组件定义及当前语言导航使用的翻译 namespace；翻译逐项请求，单项最多等待 1,500 ms 后继续下一项，避免一个挂起请求挡住所有后续菜单。原动态 import 无法中止，超时后仍可完成合并，不能把等待上限理解为网络取消或失败缓存。英文回退和当前语言由现有翻译加载器合并。namespace 资源仍包含其原有文本，尚未细拆为逐条菜单词条。移动端页脚导航翻译随站点导航弹层打开后加载。切语言使用递增任务代次，A→B→A 也不会让旧任务恢复启动后续下载；卸载同样停止启动新项。 |
 | 商城组件和数据 | 商城组件与普通菜单分离，不因点击技术等菜单而加载。预热只下载组件定义，不挂载、不提前请求组件数据或图片。商城点击后立即出现可关闭外壳及商城入口；组件未就绪时显示加载状态，下载失败可重试。主力产品异步 setup 有独立 Suspense 占位，不阻塞整个弹层。弹层主力产品使用独立锚点与紧凑布局，不能重复首页 `home-main-product-categories` ID 或覆盖首页自身间距。 |
 | 具体跳转页面 | 不在定时菜单预热中加载目标页面组件、路由 payload、页面图片或全语言资源。页面仍使用 NuxtLink 的悬停／聚焦预取和点击导航。 |
+
+移动端的站点导航按钮是 JavaScript 交互入口，Google 不需要、也不应被假定会点击它来发现链接。发现路径由 SSR 页脚的普通 `<a href>` 链接和 sitemap 提供；由于页脚本身采用可见时 hydration，页脚链接 HTML 会先于其客户端交互代码输出。商品分类来自 API，检查 SSR 时必须同时确认分类 API 成功，否则相同数据来源会让页脚和弹层都缺失该组链接。
+
+SEO 复核依据 Google Search Central 在 2026-12-11 可访问的[JavaScript SEO 基础](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)、[移动优先索引说明](https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing)和[可抓取链接指南](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)。Google 会渲染 JavaScript，但渲染与抓取是不同阶段，不能假定爬虫会点击、滑动或输入来加载关键链接。折叠导航适合节省手机空间，前提是同一组重要页面仍能从初始 SSR HTML 的普通链接到达。面包屑只表示当前页面的祖先层级，不代替站点导航；sitemap 用于补充发现，不应成为唯一的内部链接来源。
 
 参数唯一入口是 `STOREFRONT_PRIMARY_NAVIGATION_RESOURCE_WARMUP`。调度取消与页头生命周期绑定；商店组件下载 Promise 供预热和点击复用，失败清除缓存以允许重试。原有 7.5 秒商品分类数据预热、15 秒全局容器／其他后台任务属于不同责任，不作为菜单准备完成的信号。
 
@@ -106,7 +112,9 @@ PageSpeed / Lighthouse 与搜索引擎抓取没有统一的“10 秒结束”时
 
 2026-11-17 第二轮复查确认并修复了此前首页常规点击测试遗漏的边界：内页客户端 setup 仍等待完整导航 namespace；正文 async setup 会经 Nuxt 根 Suspense 延后 mounted 回调，连带延后关闭监听和预热计时；一个挂起 namespace 会阻塞全部后续预热；商城主力产品与首页重复 ID，且紧凑样式把同一个根节点误当成后代，导致桌面上下仍各有 56 px 留白。相应修复见上述初始化、导航词条快照、单项等待上限与独立锚点契约。
 
-最新本地生产预览共通过 12 个浏览器场景：桌面与 390 × 844 手机 UA／触摸仿真中，主动阻断商店组件与技术菜单翻译请求，七个菜单点击到可见约 40～117 ms；直接进入轮圈测试内页并持续挂起页面翻译时，桌面／手机约 54／50 ms，Esc 仍能关闭，中文面包屑在完整词条到达前后相同。商城下载失败重试、接口慢请求下的加载反馈／失败重试、关闭后不自动重开、快速连续切菜单后一次浏览器返回关闭、独立锚点／零紧凑内边距、完整 entry CSS 阻断下的外壳均通过。挂起第一个翻译请求时，后续 namespace 仍在约导航后 4.6 秒发起；中文→英文→中文后链接使用当前语言路由。
+2026-11-17 桌面主导航改版的本地生产预览记录包含 12 个浏览器场景：桌面及 390 × 844 手机 UA／触摸仿真中，主动阻断商店组件与技术菜单翻译请求，七个菜单点击到可见约 40～117 ms；直接进入轮圈测试内页并持续挂起页面翻译时，桌面／手机约 54／50 ms，Esc 仍能关闭，中文面包屑在完整词条到达前后相同。商城下载失败重试、接口慢请求下的加载反馈／失败重试、关闭后不自动重开、快速连续切菜单后一次浏览器返回关闭、独立锚点／零紧凑内边距、完整 entry CSS 阻断下的外壳均通过。挂起第一个翻译请求时，后续 namespace 仍在约导航后 4.6 秒发起；中文→英文→中文后链接使用当前语言路由。该手机七菜单场景属于 2026-12-11 移动端单入口改版前的历史验收。
+
+2026-12-11 移动端导航改为用户图标左侧的单一站点导航按钮。按钮和对话框关闭态不输出弹层链接；页脚导航链接仍由 SSR 输出，页脚 hydration 继续延迟。导航弹层复用页脚路由、分类树和递归链接组件。脚本 SSR 回归检查 17 个链接，实际中文首页的生产预览在打开弹层后检查了 55 个页脚／弹层 `href`，集合完全相同，含多层商品分类；关闭态 SSR HTML 中存在入口、不含弹层。弹层打开时主动加载共享商品分类，避免页脚尚未进入视口时缺少 API 分类数据。此导航不依赖爬虫点击入口；动态商品分类仍取决于分类 API 是否在 SSR 或客户端成功返回，站点地图继续覆盖公开路由。Google 搜索文档复核记录见[SEO 架构](../../../docs/design/seo/SEO_SYSTEM_ARCHITECTURE.md)。
 
 独立内容页无操作时约导航后 2.81 秒开始空闲预热，未请求主力商品展示数据；禁用所有 idle 回调并持续挂起 `window.load` 时，约导航后 10.29 秒开始预热。另一个场景持续挂起内页翻译以保持根 Suspense 未完成，并禁用 idle 回调，仍通过 10 秒预热启动与 Esc 关闭检查。时间均含页头接管前耗时，10 秒约束从页头自身初始化时刻计算。各场景没有未捕获浏览器异常或 hydration 不一致；本地媒体缺失通过只读图片夹具隔离。以上不是手机 CPU／网速仿真，也不是线上 PageSpeed 复测。
 
@@ -194,7 +202,7 @@ SSR 首次访问与 CSR 导航必须分别验收：
 
 首页和轮组购买指南的服务端 HTML 只内联 `<head>` 中本地字体 preload 对应的 `@font-face`。完整字符覆盖声明留在异步 entry CSS，浏览器在声明可用后按实际文本与 `unicode-range` 请求其余字形。无脚本时使用完整样式的 `noscript` 链接。构建预检核对字体文件名、CSS 声明和磁盘资源，生产检查对 20 种语言首页与英、简中指南核对字体集合、CSP 和 gzip 体积。首页关键 CSS 加页头的预算为 16 KiB，购买指南为 20 KiB。
 
-Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 `app/i18n/messages/<locale>/` 生成。首页单独从 `app/i18n/page-messages/home/<locale>.json` 读取 20 种语言的现有文案。首页在渲染正文前加载当前语言，生产构建检查每种语言文件和英文键的覆盖情况，因此已有当前语言时只请求它的首页字典。配送页和支付页也按此方式加载完整的当前语言字典。翻译尚未补齐的页面字典继续支持英文回退。
+Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 `app/i18n/messages/<locale>/` 生成。页面字典由 `scripts/i18n/generate-page-message-namespace-locale-loaders.ts` 按命名空间生成语言加载器，当前入口只登记 60 个命名空间加载器；选中命名空间后，浏览器和 SSR 再按当前语言读取其 JSON。页面仍在原来的 `await usePageMessages(namespace).loadPageMessages(locale)` 位置完成加载，因此 SEO head、标题、正文和 JSON-LD 会在 SSR 中读取完整译文后输出。生产检查会核对加载器与语言清单同步；完整翻译命名空间只请求当前语言，未完成的命名空间继续支持英文回退。新增或移动页面字典文件后运行 `npm run i18n:generate-page-message-namespace-loaders`，`npm run i18n:check` 会检查生成结果。
 
 页面翻译分批迁移，按以下顺序验收每一批。
 
@@ -207,7 +215,7 @@ Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 
 
 #### 页面翻译补齐顺序
 
-截至 2026-12-10，`app/i18n/page-messages/` 有 59 个命名空间，其中 26 个已补齐 20 种语言。已补齐的资源包括首页、Schwalbe 外胎选择器、隐私政策、配送页、支付页、售后政策、六个保修页面字典、商城入口 SEO、退款与取消页面字典、服务条款、Cookie 政策、品牌故事、认证页、工厂介绍页、外观页、孔型页和 OEM/ODM 页。其余 33 个尚未全部补齐；其中 `companyGlobalPartners` 已为 OEM 询价流程补充 18 种语言的部分表单文案。
+截至 2026-12-12，`app/i18n/page-messages/` 有 60 个命名空间，其中 58 个已补齐 20 种语言。已补齐的资源包括首页、Schwalbe 外胎选择器页面字典、隐私政策、配送页、支付页、售后政策、六个保修页面字典、商城入口 SEO、退款与取消页面字典、服务条款、Cookie 政策、公司介绍与合作页面、会员与积分三个页面、图片仓库主页面与两个图片分类页、品牌轮组辐条规格页、辐条长度计算器、编法拓扑模拟器、轮胎指南与相关工具，以及轮组测试报告和轮组购买指南入口、购买概览、安全说明、组装／定制服务、外观定制，以及塔基指南和共用选择器。其余 2 个尚未全部补齐。
 
 按页面目录安排顺序，在目录内按可以独立验收的功能交付。跨目录共用的命名空间跟随其功能组，只维护一份。以下顺序优先覆盖购买和售后路径，纯技术参考放在后面。
 
@@ -216,11 +224,15 @@ Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 
 | 1 | `/support`。配送、支付和售后政策已完成。FAQ 界面暂缓，后续与后台编辑和发布链路一起验收。保修入口、查询和四个专题标签页已完成。 | `supportShipping`、`supportPayment`、`supportFaqs`、`supportAfterSales`、`supportWarranty`、`supportWarrantyCheck`、`warrantyDamagedLost`、`warrantyPolicy`、`warrantyAccidentalDamage`、`warrantySubmitClaim` |
 | 2 | `/shop` 与 `/policies`。商城入口 SEO、退款与取消页面字典、服务条款和 Cookie 政策已完成。隐私政策用作已覆盖 20 语言的对照。 | `shopRootCollectionPageSeo`、`refundCancellation`、`terms`、`cookie` |
 | 3 | `/company`。联系方式、品牌故事、认证页、工厂介绍、外观、孔型和 OEM/ODM 页已完成；下一步处理全球合作伙伴页面。合作表单与其入口一起验收。 | `companyContact`、`companyOurStory`、`companyCertificates`、`companyAboutFactory`、`companyAboutAppearance`、`companyAboutHolePatterns`、`companyOemOdm`、`companyGlobalPartners` |
-| 4 | `/resources`。会员与积分的三个标签页为一批，图片库主页面和两个子页为一批。 | `resourcesMembershipMyInfo`、`resourcesMembershipLevers`、`resourcesMembershipReferral`、`resourcesPictureWarehouseShared`、`resourcesPictureWarehouseBrand`、`resourcesPictureWarehouseRiders` |
-| 5 | `/guides/wheelset-buyers` 与塔基工具。先入口和购买概览，再处理安全、组装、外观和塔基。塔基工具、购买指南和公用选择器的术语一起校对。 | `guidesWheelsetBuyers`、`guidesWheelsetBuyersOverview`、`guidesWheelsetBuyersSafety`、`guidesWheelsetBuyersSample`、`guidesWheelsetBuyersAppearance`、`guidesWheelsetBuyersChooseFreehub`、`wheelsetFreehubHelper` |
-| 6 | `/guides/tireguides` 与轮胎相关工具。先指南入口和现有子页，再按胎压、胎宽兼容、规格标识、内胎逐项验收。共用入口词条的 Schwalbe 外胎选择器也纳入回归。 | `guidesTireguides`、`guidesTireFrameClearance`、`guidesSchwalbeTireCircumference`、`guidesTireTubeless`、`guidesTireInstallation`、`guidesTirePressure`、`guidesTireChoose`、`guidesTireRimHelper`、`guidesTireSize`、`guidesTireInnerTube` |
+| 4 | `/resources`。会员与积分的三个标签页、图片仓库主页面和两个图片分类页已完成 20 种语言。 | `resourcesMembershipMyInfo`、`resourcesMembershipLevers`、`resourcesMembershipReferral`、`resourcesPictureWarehouseShared`、`resourcesPictureWarehouseBrand`、`resourcesPictureWarehouseRiders` |
+| 5 | `/guides/wheelset-buyers` 与塔基工具。入口、购买概览、安全说明、组装／定制服务、外观定制，以及塔基指南和共用选择器均已覆盖 20 种语言；塔基标准与购买指南共用统一术语。 | `guidesWheelsetBuyers`、`guidesWheelsetBuyersOverview`、`guidesWheelsetBuyersSafety`、`guidesWheelsetBuyersSample`、`guidesWheelsetBuyersAppearance`、`guidesWheelsetBuyersChooseFreehub`、`wheelsetFreehubHelper` |
+| 6 | `/guides/tireguides` 与轮胎相关工具。指南入口、现有子页、胎压计算器、胎宽兼容工具、规格标识转换器、内胎指南和 Schwalbe 外胎选择器完整页面字典均已覆盖 20 种语言。 | `guidesTireguides`、`guidesTireFrameClearance`、`guidesSchwalbeTireCircumference`、`guidesSchwalbeTireSelector`、`guidesTireTubeless`、`guidesTireInstallation`、`guidesTirePressure`、`guidesTireChoose`、`guidesTireRimHelper`、`guidesTireSize`、`guidesTireInnerTube` |
 | 7 | `/technology`。按轮圈、轮组、张力和组装报告验收，同时覆盖首页组装区和商品详情报告弹窗。弹窗的简中／英文专用加载分支需要随翻译改为读取当前语言。 | `supportTestReport`、`testReportRim`、`testReportWheelset`、`testReportTension`、`testReportAssembly`、`testReportDialog` |
-| 8 | `/tools` 的辐条规格、长度、编法和应力消除。按工具交付，校对单位、公式说明、数据来源和适用范围。 | `brandWheelsetSpokeSpecs`、`resourcesSpokeCalculator`、`wheelsetLacingTopology`、`guidesSpokeDislocationMechanics` |
+| 8 | `/tools` 的品牌轮组辐条规格页、辐条长度计算器和编法拓扑模拟器已完成 20 种语言；应力消除工具继续按工具交付，校对单位、公式说明、数据来源和适用范围。 | `brandWheelsetSpokeSpecs`、`resourcesSpokeCalculator`、`wheelsetLacingTopology`、`guidesSpokeDislocationMechanics` |
+编法拓扑模拟器的 `wheelsetLacingTopology` 字典包含 98 个界面、图示、状态和 SEO 文案键，现覆盖 20 种语言并加入完整翻译命名空间集合。已核对 16H–36H 孔数标签、18H／24H 均孔 2:1、21H G3 2:1、0X–4X 交叉、PCD 和 G3 七组直头辐条几何说明；插值变量及数字单位结构已核对。新增译文经机器翻译后修正了多种语言的辐条、编法术语和占位符。母语者最终审校仍待完成。
+
+
+Schwalbe 外胎选择器的 `guidesSchwalbeTireSelector` 字典包含 288 个文案字段，现覆盖 20 种语言并加入完整翻译命名空间集合。动态插值变量已核对，Schwalbe、ADDIX、SmartGuard、Green Marathon 等官方技术名称和型号均保留原文。机器译文仍待母语者复核胎体结构、胎压、载荷和防护等级术语。
 
 配送页试点通过标准生产构建。生产预览验证了 20 种语言的 SSR 标题和正文、法语支付页经页脚进入配送页后才请求法语配送字典、切换日语时只追加日语配送字典，以及移动端直达阿拉伯语时的 RTL 和字典请求。
 
@@ -312,7 +324,7 @@ npm run test:backend-configured-page-faq-ssr
 3. 检查 CSR 返回首页、主按钮锚点、占位高度，以及激活后的 FAQ 展开与键盘交互。
 4. 四种布局分别检查未激活页脚前切语言、已激活页脚填邮箱草稿后切语言；账户页签与侧栏开关后地址草稿保留。记录 hydration 警告、控制台错误与网络失败。
 5. 请求各语言首页，核对 `no-store` 与无 Nitro HTML cache 配置；构建哈希变化后验证 HTML 与资源版本一致。现有 `check:html-cache` 不能代替全部语言首页及浏览器缓存层的实测。
-6. 冷缓存、桌面和手机各自首次点击七个菜单，确保无需菜单资源请求就能出现外壳和普通链接；将商店组件请求延迟或阻断，验证加载占位、失败重试、Escape、关闭按钮、点击外部及快速换菜单。不允许下载完成后自动重开已关闭的菜单。阻断完整 entry CSS 时，内联关键 CSS 仍须提供可见、可关闭的菜单。
+6. 桌面端冷缓存首次点击七个菜单时，确保无需等待菜单资源即可出现外壳和普通链接；延迟或阻断商店组件时，验证加载占位、失败重试、Escape、关闭按钮、点击外部及快速换菜单。移动端验证单一站点导航入口、按需弹层、全量链接、本地化 `href` 与页脚 SSR 链接集合一致。弹层关闭态不应输出完整弹层 DOM。不允许下载完成后自动重开已关闭的菜单。阻断完整 entry CSS 时，内联关键 CSS 仍须提供可见、可关闭的菜单。
 7. 无操作时核对最早启动、LCP 候选变化、浏览器一直不空闲、`window.load` 未完成、后台标签恢复及组件卸载；普通可见页 10 秒兜底必须独立于 load 和 idle。预热不应请求目的页面、支付与账户模块；当前语言和英文回退之外的语言不应预取。切语言、CSR 导航后重复检查。
 
 ## 6. 如何解释性能证据

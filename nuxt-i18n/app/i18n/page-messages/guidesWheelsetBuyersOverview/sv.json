@@ -1,0 +1,78 @@
+{
+  "title": "Köp översikt över hjulset",
+  "readyTitle": "Redo att köpa efter kontrollerna?",
+  "readyBody": "QUICKBUY låter dig börja välja hjulset-relaterade produkter från den här guiden, sedan granska de valda föremålen innan du lägger dem i kundvagnen eller går till betalning. Du kan också kontrollera komponentkategorier, frinavpassning, slanglös installation, utseende och logotypval, hjulbyggnadsservice och säkerhetsanvisningar innan du gör beställningen.",
+  "startQuickBuy": "Starta QUICKBUY",
+  "step1": {
+    "title": "Börja med ridanvändningen",
+    "body": "Ett användbart val av hjulset börjar med cykeln och körstilen, inte med en enda spec. Bestäm om konstruktionen huvudsakligen är för väghastighet, klättring, gruskomfort, spårkontroll, e-bike-last eller ett utbyteshjul som måste matcha en befintlig installation.",
+    "road": {
+      "title": "Väg / klättring",
+      "body": "Prioritera lägre vikt, förutsägbar hantering och ett fälgdjup som passar lokal vind och terräng."
+    },
+    "gravel": {
+      "title": "Grus / all-road",
+      "body": "Prioritera däckvolymen, fälgens hållbarhet och en uppställning som förblir bekväm på blandade ytor."
+    },
+    "mtb": {
+      "title": "MTB / spår",
+      "body": "Prioritera slagtålighet, ekerantal, navstandard och servicebara reservdelar."
+    },
+    "replacement": {
+      "title": "Ersättningshjul",
+      "body": "Matcha den befintliga axeln, bromsfästet, frinav, fälgdjup, ekerantal och däckspel först."
+    }
+  },
+  "step2": {
+    "title": "Kontrollera specifikationerna som kan blockera kompatibilitet",
+    "body": "Använd dessa snabba verktyg för att uppskatta de viktigaste kompatibilitetsvalen innan du beställer. De detaljerade sidorna öppnas på en ny flik, så du kan hålla denna köpväg öppen medan du kontrollerar hela förklaringen.",
+    "tireWidth": {
+      "title": "Däckbredd och fälgpassform",
+      "body": "Bekräfta att den däckstorlek du vill ha kan fungera med fälgens inre bredd och ditt ramspel. Använd fälgsystemväxeln för att se backend-teknikmodellens TSS eller TC rekommendation för inre bredd.",
+      "helperTitle": "Snabbkontroll av däck och fälgbredd",
+      "helperDescription": "Ange den däckbredd du planerar att använda och välj fälgsystem. Detta är en snabbkontroll av bredd, inte en separat tub-vs-slanglös kalkylator.",
+      "button": "Diagram över däckbredd"
+    },
+    "tireSystem": {
+      "title": "Tube, tubeless och tubular check",
+      "body": "Efter att ha kontrollerat breddraden, bekräfta det faktiska däck/fälgsystemet. En fälgbromsfälg, slanglöst klar TC fälg, krokfri TSS fälg och rörformig fälg kan använda olika fälgbäddsdesigner; slanglösa och kroklösa behöver däckgodkännande och tryckgränser, medan tubular är ett separat limmat däcksystem.",
+      "button": "Däcksystem"
+    },
+    "freehub": {
+      "title": "Freehub kropp",
+      "body": "Matcha frinavskroppen till kassettstandarden innan du väljer nav eller ett komplett hjulset.",
+      "helperTitle": "Freehub snabbsökare",
+      "helperDescription": "Välj ditt drivlinamärke och gruppuppsättning för att uppskatta vilken frinavskropp du kan behöva innan du öppnar hela kompatibilitetssektionen.",
+      "button": "Freehub guide"
+    }
+  },
+  "step3": {
+    "title": "Välj sedan hur du konfigurerar och köper",
+    "body": "När kärnkompatibilitetskontrollerna är klara, gå vidare till den faktiska beställningsvägen. Använd QUICKBUY för ett snabbt produktvalsflöde, eller öppna hjulsetsektionerna nedan när du behöver bekräfta delar, däcksystem, utseende, hjulbyggnad och anpassade tjänster eller säkerhetskontroller före installation.",
+    "quickBuy": {
+      "title": "Konfigurera och köp med QUICKBUY",
+      "body": "Öppna QUICKBUY-byggaren för att välja tillgängliga hjulset-relaterade produkter, granska de valda artiklarna och lägg dem sedan i kundvagnen eller gå direkt till betalning.",
+      "button": "Starta QUICKBUY"
+    },
+    "custom": {
+      "title": "Behöver specialarbete",
+      "body": "För mulletuppsättningar, enkla fram- eller bakhjulsbyten, eller blandade fälgprofiler som behöver bekräftelse innan köp, öppna hjulbyggen och anpassade tjänster.",
+      "button": "Bygg & kundservice"
+    },
+    "safety": {
+      "title": "Säkerhet före ridning",
+      "body": "Före installationen eller den första åkturen, se över de hjuluppsättningsspecifika säkerhetskontrollerna: plastdäckspakar, vridmoment och bromsbeläggskontroller, kollisionsinspektion, ekerspänning och varningsskyltar för stopp.",
+      "button": "Säkerhetskontroller"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Öppnar den nedre menyn QUICKBUY; alternativet för direktval öppnar den befintliga produktvalsbyggaren för hjulset.",
+    "tireWidthGuideNewTab": "Öppnar däckbreddsdiagrammet i en ny flik för krokade TC och krokfria TSS fälgdetaljer.",
+    "tireSystemGuideNewTab": "Öppnar däcksystemguiden i en ny flik för slang-, slanglös-, kroklös- och slangstyrning.",
+    "freehubGuideNewTab": "Öppnar fliken Välj freehub i en ny flik för vägledning om freehub-kompatibilitet.",
+    "safetyInstructionsTab": "Växlar till fliken Säkerhetsinstruktioner för montering av hjulset och säkerhetskontroller före körning.",
+    "mulletQuickBuyEntry": "Öppnar QUICKBUY-posten popover från Mullet Wheelset-sektionen för en beställningsväg för hjulset av blandad storlek.",
+    "singleWheelChat": "Öppnar chattwidgeten för en enda fram- eller bakhjulsbyte eller anpassningsförfrågan.",
+    "sampleAssemblyTab": "Växlar till fliken Hjulbyggnad & anpassade konstruktioner för mullethjulset, enkelhjulsanpassning och blandade fälgprofiler."
+  }
+}

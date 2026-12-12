@@ -55,7 +55,7 @@ func TestHubIndependentSalesVariantRejectsInvalidVersionsPositionsAndRequiredFac
 		"oversized model":   func(spec *HubVariantSpecification) { spec.Model = strings.Repeat("中", 54) },
 		"missing uses":      func(spec *HubVariantSpecification) { spec.RidingUses = nil },
 		"duplicate uses":    func(spec *HubVariantSpecification) { spec.RidingUses = []string{"road", "road"} },
-		"unknown uses":      func(spec *HubVariantSpecification) { spec.RidingUses = []string{"unknown"} },
+		"invalid use code":  func(spec *HubVariantSpecification) { spec.RidingUses = []string{"invalid code"} },
 		"missing front":     func(spec *HubVariantSpecification) { spec.FrontHub = nil },
 		"unexpected rear": func(spec *HubVariantSpecification) {
 			spec.RearHub = validHubSalesVariantSpecificationForPositionTest(HubSalesUnitRearHub).RearHub

@@ -1,0 +1,99 @@
+{
+  "title": "أداة البحث السريع عن جسم العجلة الحرة",
+  "description": "حدد العلامة التجارية لمجموعة نقل الحركة ومجموعة المجموعات الخاصة بك لمعرفة نوع هيكل المحور الحر المطلوب عادةً. قم دائمًا بالتحقق من مخططات التوافق الرسمية من الشركات المصنعة لنظام نقل الحركة والمحور.",
+  "drivetrainBrand": "العلامة التجارية لمجموعة نقل الحركة",
+  "selectBrand": "اختر العلامة التجارية",
+  "groupset": "مجموعة المجموعة",
+  "selectGroupset": "حدد مجموعة المجموعة",
+  "chooseBrandFirst": "اختر العلامة التجارية أولاً",
+  "loading": "جارٍ تحميل قواعد التوافق...",
+  "loadError": "قواعد التوافق غير متاحة مؤقتًا. يرجى المحاولة مرة أخرى لاحقا.",
+  "empty": "اختر علامة تجارية ومجموعة مجموعات لرؤية نوع هيكل المحور الحر المقترح.",
+  "recommended": "هيكل freehub الموصى به:",
+  "recommendedShort": "موصى به",
+  "resultHeading": "نتيجة إعداد Freehub",
+  "directInstall": "التثبيت مباشرة؛ لا يلزم وجود فاصل أو محول.",
+  "spacerRequired": "قم بتركيب فاصل {thickness} مم وفقًا للتعليمات.",
+  "facts": {
+    "heading": "حقائق التوافق",
+    "pagination": "التنقل بين حقائق التوافق",
+    "showFact": "إظهار حقيقة التوافق {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD وXDR أطوال مختلفة للمحور الحر",
+      "callout": "استخدم فاصل 1.85 مم عندما يكون شريط XD مثبتة على جسم XDR.",
+      "body": "يتم تثبيت شريط XD مباشرة على هيكل XD. XDR أطول بمقدار 1.85 مم، لذا فإن المباعد ينتمي إلى القاعدة الداخلية خلف الكاسيت."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "يمكن أن تناسب أشرطة الطريق ذات 12 سرعة HG-11",
+      "callout": "لا تتطلب أشرطة الطريق Shimano 11T-start فاصلًا على هيكل HG-11 المتوافق.",
+      "body": "تستخدم أشرطة الطريق Shimano ذات 12 سرعة أصغر ترس 11T وهي مصممة لتناسب واجهة HG القياسية ذات 11 سرعة."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (ام تي بي 12 سرعة)",
+      "freehub": "MS (Micro Spline 12 سرعة)",
+      "notes": "نموذجي لمجموعات Shimano MTB ذات 12 سرعة مثل Deore وSLX وXT وXTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (ام تي بي 12 سرعة)",
+      "freehub": "MS (Micro Spline 12 سرعة)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (ام تي بي 12 سرعة)",
+      "freehub": "MS (Micro Spline 12 سرعة)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (ام تي بي 12 سرعة)",
+      "freehub": "MS (Micro Spline 12 سرعة)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (طريق 11 سرعة)",
+      "freehub": "طريق HG 9-11 السريع"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (طريق 11 سرعة)",
+      "freehub": "طريق HG 9-11 السريع"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (طريق 11 سرعة)",
+      "freehub": "طريق HG 9-11 السريع"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (طريق 12 سرعة)",
+      "freehub": "طريق HG L2 ذو 12 سرعة فقط",
+      "notes": "هيكل خاص للطريق من Shimano بـ 12 سرعة؛ غير متوافق مع المحاور الحرة الأقدم ذات 11 سرعة فقط."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (ام تي بي 12 سرعة)",
+      "freehub": "XD",
+      "notes": "استخدم XD لـ Eagle 12 سرعة؛ يستخدم كاسيت NX Eagle محورًا مجانيًا HG MTB."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (ام تي بي 12 سرعة)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (ام تي بي 12 سرعة)",
+      "freehub": "HG 8-11 سرعة MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (طريق 12 سرعة)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (طريق 12 سرعة)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 سرعة",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record طريق 11 سرعة",
+      "freehub": "CP (كامبانيولو كلاسيك)"
+    }
+  }
+}

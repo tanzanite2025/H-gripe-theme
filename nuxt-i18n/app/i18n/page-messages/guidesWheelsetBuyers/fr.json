@@ -1,0 +1,43 @@
+{
+  "title": "Guide d'achat de roues",
+  "seo": {
+    "description": "Choisissez des roues de vélo pour la route, le gravel ou le VTT (MTB). Vérifiez la compatibilité des pneus et du corps de roue libre, la sécurité des roues, les services de montage sur mesure et les options de finition.",
+    "sections": {
+      "overview": {
+        "description": "Comparez les roues de route, gravel et VTT (MTB) selon votre pratique. Vérifiez l'adaptation jante-pneu, la compatibilité de l'axe et du corps de roue libre ainsi que les options de montage sur mesure avant l'achat."
+      },
+      "safety-instructions": {
+        "description": "Consultez les vérifications de sécurité des roues de vélo concernant l'installation, la pression des pneus, la tension des rayons et l'entretien, et sachez quand demander une inspection professionnelle."
+      },
+      "sample-assembly": {
+        "description": "Explorez la construction de roues de vélo et les constructions personnalisées : couverture de service, configurations mulet, roues de remplacement, jantes mixtes, pièces fournies et frais d'assemblage."
+      },
+      "appearance-logo": {
+        "description": "Comparez les finitions des roues en carbone, les décalcomanies et les logos gravés au laser. Explorez les options de personnalisation et les exemples d'apparence avant de choisir votre paire de roues."
+      }
+    }
+  },
+  "feedbackTitle": "Partagez vos commentaires ou laissez un message sur le guide d'achat de roues.",
+  "tabs": {
+    "overview": {
+      "description": "Commencez ici pour suivre les étapes d'achat d'une paire de roues et effectuer les vérifications essentielles."
+    },
+    "safetyInstructions": {
+      "description": "Les vérifications essentielles à effectuer avant de rouler et lors de l'entretien des roues."
+    },
+    "sampleAssembly": {
+      "description": "Services de montage de roues, configurations mullet, remplacement d'une roue, jantes mixtes et tarifs."
+    },
+    "appearanceLogo": {
+      "description": "Notes de personnalisation des décalcomanies, des finitions et du logo."
+    },
+    "chooseFreehub": {
+      "label": "Choisir le corps de roue libre",
+      "description": "Choix du corps de roue libre et compatibilité avec la transmission."
+    },
+    "spokeLacingTopology": {
+      "label": "Référence de topologie de laçage de rayons",
+      "description": "Examinez la cartographie des trous de jante, les schémas G3 et 2:1 uniformes, ainsi que les références de géométrie des flasques."
+    }
+  }
+}

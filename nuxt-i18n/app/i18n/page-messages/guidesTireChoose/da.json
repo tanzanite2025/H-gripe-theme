@@ -1,0 +1,309 @@
+{
+  "title": "Sådan vælger du det rigtige dæk",
+  "tabs": {
+    "ariaLabel": "Dæk- og fælgguidesektioner",
+    "calculation": "Beregning",
+    "simulation": "Simulering",
+    "reference": "DT schweizisk reference",
+    "schwalbeReference": "Schwalbe reference"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe dæk og indvendig fælg bredde reference",
+    "source": "Udgivet af Schwalbe · ETRTO 2024 · Maj 2024",
+    "description": "Denne tabel viser mulige kombinationer af dækbredder og indvendige fælgbredder til sammenligning. De anførte størrelser er mulige breddeparringer, snarere end lige egnede valg. Se beregningsfanen for den bedste størrelse.",
+    "hooklessTitle": "Dækkrav til krogløse/lige sidefælge",
+    "hooklessRestriction": "Hookless eller lige sidefælge må kun kombineres med TLE / TLR dæk (Tubeless Easy / Tubeless Ready), uanset om de bruges slangeløse eller med slange. Det gælder MTB, grus/cross, city/touring og landevejscykler.",
+    "tableCaption": "Schwalbe / ETRTO 2024 mulige breddekombinationer",
+    "tireWidthHeader": "Dækbredde (mm)",
+    "rimWidthHeader": "Mulig indvendig fælgbredde (mm)",
+    "manufacturerNote": "Originalbemærkning: Overvej altid fælgproducentens maksimale lufttryk og dæktype (Tubeless / Tube Type).",
+    "originalPageTitle": "Original PDF-diagram",
+    "originalPageAlt": "Schwalbes ETRTO 2024 mulige dæk- og indvendige fælgbreddekombinationer: 13 dækbredderækker, 19 fælgbreddesøjler, krav til krogfri dæk og 05/2024 offentliggørelsesdatoen",
+    "originalPageCaption": "Original Schwalbe diagram · ETRTO Standard 2024 · 05/2024",
+    "datasetName": "Schwalbe publicerede ETRTO 2024 mulige kombinationer af dæk- og indvendig fælgbredde",
+    "datasetDescription": "Tretten mulige kombinationsrækker transskriberet fra Schwalbes PDF fra maj 2024, der dækker 20-132 mm dækbredder og 15-100 mm indvendige fælgbredder. Denne reference bevarer det originale krogløse TLE / TLR-krav og producentens note."
+  },
+  "engineering": {
+    "eyebrow": "Forhåndsvisning af parring",
+    "title": "Simulering af dæk og fælgpasning",
+    "description": "Vælg et fælgsystem, indvendig bredde og dækbredde for at se proportionerne og pasformen for den parring. Tilpasningsregler matches automatisk, og diagrammet beholder dine valgte dimensioner.",
+    "sourceBadge": "Tværsnit og pasformsstatus",
+    "board": {
+      "statusSource": "Breddeparring: ISO 5775-1:2023 · Diagram viser din valgte kombination",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Modelblok · uden for referenceområde",
+          "recommended": "[OK] OPTIMAL SWEET SPOT",
+          "reference": "[ALERT] ALERT · TOLERANCERANGE"
+        },
+        "criticalBelow": "MODELBLOK: {tireWidth} mm dækket er under modellens {tireWidth} mm startlinje for en {tireWidth} mm fælg, så dette resultat bør ikke bruges som installationsgodkendelse. Et krogløst system kræver også den nøjagtige fælg- og dækproducents TLE / krogfri kompatibilitetskontrol.",
+        "criticalAbove": "MODELBLOK: {tireWidth} mm dækket overskrider modellens {tireWidth} mm grænse for en {tireWidth} mm fælg, så dette resultat bør ikke bruges som installationsgodkendelse. Tjek de nøjagtige fælg-, dæk- og rammegrænser fra deres producenter.",
+        "recommended": "{rimWidth} mm fælgen og {rimWidth}C dæk sidder inden for modellens anbefalede vindue ({rimWidth}–{rimWidth} mm), hvilket giver vulsten en jævn belastning og en mere stabil sektionsovergang.",
+        "reference": "{rimWidth} mm fælgen og {rimWidth}C dækket sidder inden for det tekniske referenceområde ({rimWidth}–{rimWidth} mm), uden for det foretrukne sweet spot. Overhold {rimWidth} bar trykgrænse og kontroller den nøjagtige modeldokumentation.",
+        "empty": "Indtast en gyldig heltal dækbredde for at se sikkerhedstilstanden."
+      },
+      "metrics": {
+        "pressureLabel": "Trykreference",
+        "pressureNote": "Kun modelreference · ikke en fælg- eller dækproducents grænse",
+        "tubeLabel": "Anbefalet inderrør",
+        "certificationLabel": "Krav til dækkompatibilitet",
+        "certification": {
+          "hookless": "Tjek TLE / krogløs kompatibilitet",
+          "hooked": "Tjek TC / clincher-kompatibilitet"
+        },
+        "certificationNote": {
+          "hookless": "Følg den nøjagtige fælg- og dækproducentdokumentation",
+          "hooked": "Følg den nøjagtige fælg- og dækproducentdokumentation"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (eller Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (eller Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (eller Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Sne/fat-bike slange matchet til den nøjagtige dækstørrelse"
+        }
+      },
+      "aero": {
+        "title": "Aero-gennembrud: 105 % skyllereglen og dækbreddeberegning",
+        "source": "JOSH POERTNER / SILCA vindtunnelprincip",
+        "intro": "ISO 5775 og ETRTO danner grundlaget for normal dimensionel montering. Aero-målet hjælper med at vælge den bedste bredde. 105% forholdet gælder kun op til 30C, og den indtastede millimeterværdi bruges direkte som dækbredde.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Pære-dækets aero-fejl",
+            "formula": "Dæk bredere end fælgens maksimale ydre bredde",
+            "body": "Skulderen ruller udad, flowet adskilles tidligt, og fælgen mister meget af sin aero-fordel. Sidevindsrespons kan også blive mindre stabil."
+          },
+          "ruleOf105": {
+            "title": "② 105 % aero skyllereglen",
+            "formula": "Dækbredde ≈ maksimal ydre fælgbredde × 1,05",
+            "body": "Når dækket er omkring 5 % bredere end fælgens maksimale ydre bredde, er sidevægsovergangen tættere på flush, og flowet kan forblive fastgjort til en mere komplet dråbeafsnit."
+          },
+          "modernSweetSpot": {
+            "title": "③ Den moderne krogløse road sweet spot",
+            "formula": "23–25 mm indvendig bredde med et 28–32 mm dæk",
+            "body": "Moderne bredere fælge indsnævrer det tekniske vindue, hvor perlestøtte, rullemodstand og aero-overgang arbejder sammen. Et bredt diagram kan ikke erstatte en modelspecifik grænse."
+          }
+        },
+        "formulaLabel": "Dækbredde og fælg ydre breddeforhold:",
+        "currentPairing": "Nuværende fælg: {rimWidth} mm indvendig bredde + ca. {rimWidth} mm pr. side = ca. {rimWidth} mm ydre bredde; 105 % aero target dækbredde = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Hyppige fejltilstande og workshoplektioner",
+        "source": "Værksteds- og eftersalgsfejlhistorik",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · HØJ-RISIKO TILSTAND",
+            "title": "Anbringelse af en almindelig clincher med et rør på en krogløs fælg → pludselig afsejling",
+            "body": "Tilføjelse af et rør giver ikke en almindelig clincher den perletrækstyrke, den mangler. En lige krogløs væg har stadig ingen mekanisk krog til at modstå tryk og sidebelastning.",
+            "rule": "Regel: en krogløs fælg kræver et dæk med TLE / krogløs godkendelse."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAP 02 · ØDELIGT RØR",
+            "title": "Oppumpning af et TPU-rør i luften → permanente buler",
+            "body": "Et ubelastet TPU-rør kan udvikle irreversible tynde pletter og buler, når det er overoppustet. Når den er installeret, kan den ujævne væg fejle på den første tur.",
+            "rule": "Regel: hold dig under 0,3 bar (4,3 PSI), før slangen er inde i dækket; test det aldrig med en tom CO₂-blæsning."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · LANGSOMT LÆK",
+            "title": "Efterlader tørret fugemasse i en nødsituation TPU-konvertering → slidslid",
+            "body": "Tørret latex og korn virker som sandpapir mod en tynd TPU-væg, når dækket ruller og bøjer, hvilket ofte producerer en lækage inden for en kort tur.",
+            "rule": "Regel: Tør alt tørret tætningsmiddel og korn af huset, før røret indsættes."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · KOLDEBRUK",
+            "title": "Brug af en CO₂-patron aggressivt → skør TPU-ventil",
+            "body": "Hurtig CO₂-ekspansion skaber et alvorligt temperaturfald. Plastventilbasen er mere sårbar over for sprøde brud under den kolde gaspuls.",
+            "rule": "Regel: brug en håndpumpe, når det er muligt; brug CO₂ med en regulator og en langsom frigivelse."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · RUINED KULLFÆG",
+            "title": "Tvinge et stramt dæk med et metalhåndtag → beskadiget krogløs væg",
+            "body": "En lige krogløs læbe har ingen kroget kurve til at sprede en punktbelastning. Et metalhåndtag kan knuse eller delaminere carbonkanten.",
+            "rule": "Regel: brug aldrig et metalhåndtag; skub begge perler ind i midten for at frigøre omkredsen."
+          },
+          "beadPinch": {
+            "number": "FÆLDE 06 · VILLE OG KLIPPE",
+            "title": "Klemning af vulstsædet → dækket kan ikke låse fast i sikkerhedstrinnet",
+            "body": "Et fastklemt rør forhindrer dækket i at sidde jævnt. Det kan vakle under tryk og udvikle en langsom lækage.",
+            "rule": "Regel: stop omkring 1,0 bar, og inspicér derefter fælglinjen hele vejen rundt før den endelige oppustning."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Fælgsystem",
+    "rimSystems": {
+      "hookless": "Hookless TSS",
+      "hooked": "Hooked TC"
+    },
+    "rimInnerWidthLabel": "Fælg indvendig bredde",
+    "rimWidthPickerDescription": "Vælg den faktiske indvendige fælgbredde for at få vist dens tværsnit og pasform med det valgte dæk.",
+    "tireWidthPresetsLabel": "Dækbredde",
+    "verdicts": {
+      "recommended": {
+        "badge": "Indvendigt anbefalet vindue",
+        "title": "Denne parring er inde i det anbefalede vindue"
+      },
+      "reference": {
+        "badge": "Normalt referenceområde",
+        "title": "Denne parring er inden for det normale referenceområde"
+      },
+      "critical": {
+        "badge": "Uden for referenceområde",
+        "title": "Denne parring er uden for det normale referenceområde"
+      }
+    },
+    "reasons": {
+      "below_minimum": "ISO-breddetabellen starter ved {allowedMin} mm dækbredde for en {allowedMin} mm fælg. Den valgte {allowedMin} mm er under denne grænse.",
+      "above_maximum": "ISO-breddebordet ender ved {allowedMax} mm dækbredde for en {allowedMax} mm fælg. Den valgte {allowedMax} mm overskrider denne grænse.",
+      "recommended_window": "Denne parring er inden for {recommendedMin}–{recommendedMin} mm anbefalingsvinduet og ISO-normalområdet for {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Denne parring er inden for ISO-normalområdet {allowedMin}–{allowedMin} mm; anbefalingsvinduet er {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Denne parring er inden for ISO-normalområdet på {allowedMin}–{allowedMin} mm. Der er ingen anbefalet dækbredde tilgængelig til denne brug.",
+      "transitional_rim": "Denne parring er inden for ISO-normalområdet {allowedMin}–{allowedMin} mm. Eksisterende anbefalingsregler behandler 19 mm TSS som en overgangsstørrelse og giver ingen bedste parring."
+    },
+    "metrics": {
+      "allowedRange": "Normal monteringsområde (ISO)",
+      "recommendedRange": "Anbefalet vindue",
+      "tireWidth": "Dækbredde (input)",
+      "rimOuterWidthEstimate": "Anslået ydre fælgbredde (ca. {wallThickness} mm pr. side)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105 % aero-målfælg ydre bredde (dækbredde ÷ 1,05)",
+      "aeroTargetTireWidth": "105 % aero-måldækbredde (ydre fælgbredde × 1,05)"
+    },
+    "resultNote": "Fælgens ydre bredde er estimeret ved at tilføje ca. 3 mm pr. side til den indre bredde; faktiske profiler og bredeste punkter varierer, så brug fælgmagerens angivne bredde. Dette resultat kommer fra den tekniske referencemodel. Tjek den nøjagtige dokumentation for fælg, dæk, hjulsæt og ramme for modelgrænser, trykgrænser og installationskrav.",
+    "emptyTitle": "Vælg en parring for at forhåndsvise",
+    "emptyDescription": "Vælg et fælgsystem, indvendig bredde og dækbredde for at se den valgte parrings pasformsstatus.",
+    "loadingTitle": "Beregning af denne kombination",
+    "loadingDescription": "Resultat- og sektionsdiagrammet opdateres, når den tekniske beregning er fuldført.",
+    "diagramTitle": "Skematisk fælg og dæktværsnit",
+    "diagramAlt": "Skematisk fælg og dæktværsnit baseret på den aktuelle indvendige bredde og dækbredde",
+    "diagramNote": "Tegningen forklarer forholdet mellem inderbredde og dækkroppen. Det er ikke et målt tværsnit eller en erstatning for en producenttegning.",
+    "diagram": {
+      "badges": {
+        "aero": "105 % aero-mål · projektmodel",
+        "critical": "Indført parring uden for referenceområde",
+        "recommended": "Indført parring inde i anbefalet vindue",
+        "reference": "Indført parring inden for referenceområde"
+      },
+      "stress": {
+        "outward": "Frigørende kraft"
+      },
+      "lip": {
+        "tssTitle": "TSS lige sidevæg (ingen perlekrog)",
+        "tssDescription": "Retention afhænger af perlesædets dimensioner og perlepasning",
+        "tcTitle": "TC mekanisk perlekrog",
+        "tcDescription": "Krog understøtter vulsten · bekræft model og trykgrænser"
+      },
+      "beadCore": {
+        "title": "Perlekerne",
+        "description": "Bevarer perledimensioner og understøtter perlesædepasning"
+      },
+      "tireLabels": {
+        "critical": "Dæk: {tireWidth} mm (uden for normal monteringsområde)",
+        "recommended": "Dæk: {tireWidth} mm (inde i denne brugs anbefalede vindue)",
+        "reference": "Dæk: {tireWidth} mm (normalt referenceområde)"
+      },
+      "footer": {
+        "critical": "Det valgte {tireWidth} mm dæk er uden for ISO-normalområdet ({tireWidth}–{tireWidth} mm) for en {tireWidth} mm fælg.",
+        "recommended": "Angivet parring: {rimWidth} mm indvendig fælgbredde og {rimWidth} mm dæk er inden for det anbefalede vindue ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERT] Kompatibilitetsnote: {tireWidth} mm er inden for {tireWidth} mm referenceområdet ({tireWidth}–{tireWidth} mm), uden for det foretrukne vindue.",
+        "reverseRecommended": "Bedste indvendige bredder til dette dæk: {options}. Diagrammet viser muligheden {options} mm.",
+        "reverseReference": "Der blev ikke fundet noget anbefalet vindue. Reference indvendige bredder: {options}. Diagrammet viser muligheden {options} mm.",
+        "empty": "Indtast en gyldig bredde for at se status."
+      }
+    },
+    "examples": {
+      "title": "Eksempler på faste kombinationer",
+      "description": "Disse faste kombinationer forklarer statusetiketterne; resultatet ovenfor opdateres med dit nuværende valg.",
+      "critical": {
+        "title": "Krogfri · 25 mm indvendig bredde × 28 mm dæk",
+        "description": "ISO-bordet parrer en 25 mm fælg med 29–71 mm dæk; 28 mm er under denne grænse."
+      },
+      "reference": {
+        "title": "Krogfri · 21 mm indvendig bredde × 31 mm dæk",
+        "description": "ISO-bordet parrer en 21 mm fælg med 25–65 mm dæk. Et 31 mm dæk er inden for det normale område uden for det eksisterende 28–30 mm anbefalingsvindue."
+      },
+      "recommended": {
+        "title": "Krogfri · 25 mm indvendig bredde × 32 mm dæk",
+        "description": "Et 32 mm dæk er inden for både ISO-normalområdet på 29–71 mm og det eksisterende anbefalingsvindue på 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Adskil TSS fra TC først",
+        "body": "Begge indgange bruger den samme tabel for nominel bredde her. Krav til TSS og TC vulstsæde og dæktype skal stadig kontrolleres separat; en breddeparring giver ikke nøjagtig produktinstallationsgodkendelse."
+      },
+      "nominalWidth": {
+        "title": "Den valgte bredde bruges direkte",
+        "body": "Den valgte millimeterværdi bruges direkte som dækbredde; den udvides ikke igen for fælgens indvendige bredde. Bekræft faktiske mål og produktspecifikationer for installation."
+      },
+      "aeroProjection": {
+        "title": "105 % forklarer kun et aero-mål",
+        "body": "Forholdet her er dækbredde ved ca. 105 % af fælgens ydre bredde; den afledte ydre fælgbredde er en displayreference for aero-form, ikke et modelspecifikt resultat, trykgrænse eller sikkerhedsgrænse for perlefastholdelse."
+      }
+    },
+    "checklist": {
+      "title": "Gennemfør disse kontroller før installation",
+      "items": {
+        "exactSpecifications": "Bekræft fælgmodellen, dækmodellen, ETRTO, BSD og producentens kompatibilitetsnoter.",
+        "pressureLimits": "Brug den strengeste grænse fra fælg, dæk, hjulsæt og cykel; denne model genererer ikke en trykgrænse.",
+        "installationCheck": "Efter oppustning skal du kontrollere vulstlinjen for ensartet siddeplads, inspicere for slingring, og bekræft ramme- og gaffelfrigang."
+      }
+    }
+  },
+  "seo": {
+    "title": "Dæk- og fælgbreddeberegner: ETRTO 2024-kompatibilitetsdiagram",
+    "description": "Find den bedste indvendige dæk- eller fælgbredde, tjek ISO 5775-intervaller og simuler krogfri pasform. Sammenlign DT Swiss og Schwalbes ETRTO 2024 diagram.",
+    "articleSection": "Reference for dæk og fælgstørrelse",
+    "articleBody": "Normale områder slås op i ISO 5775-1:2023 kildebreddematricen, mens projektalgoritmen vælger den bedste størrelse separat. Brugere kan simulere deres valgte parring. DT Swiss TSS- og TC-tabeller og Schwalbes ETRTO 2024-diagram over mulige kombinationer, der blev offentliggjort i maj 2024, har separate referencefaner til sammenligning og kildetilskrivning uden en beregningsrolle eller nøjagtig produktcertificering.",
+    "datasetName": "Dæk- og fælgteknisk referencemodel med DT Swiss sammenligningsmatrix",
+    "datasetDescription": "Normale bredder slås op i ISO 5775-1:2023-kildematrixen. Projektalgoritmen vælger den bedste størrelse separat. DT Swiss-tabeller er statiske publicerede referencedata, der bruges til sammenligning og kildetilskrivning.",
+    "measurementTechnique": "Normale områder bruger direkte den nominelle dækbredde og fælgbredde matrix uden interpolation. De bedste størrelser bruger separate projektregler. DT Swiss-rækker vises som offentliggjort uden tilpasningsberegning eller interpolation i det referenceafsnit.",
+    "tireWidthVariable": "Dækbredde",
+    "rimWidthVariable": "Fælg indvendig bredde",
+    "sourceProperty": "Kilde",
+    "sourceDateProperty": "Kilde kontrolleret dato"
+  },
+  "methodology": {
+    "title": "DT Schweizisk sammenligningsnote",
+    "unavailable": "Backend-referencematrixen er midlertidigt utilgængelig. Siden holder metoden og sikkerhedsgrænserne synlige og erstatter ikke eksempler på beregningsværdier.",
+    "source": "Kilde: {source}; tjekket på {source}.",
+    "provenance": "Udgivet grundlag: {provenance}",
+    "body": "DT Swiss-tabellen viser brede kombinationer fra det offentliggjorte materiale. Mulige rækker og interpolerede værdier er kun sammenligningsreferencer; de bestemmer ikke den tekniske model ovenfor og er ikke certificering for en specifik fælg, dæk eller hjulsæt. Følg de nøjagtige modelgrænser under installationen.",
+    "version": "Model version: {modelVersion}. The limitations below come from the same backend contract.",
+    "limitations": {
+      "modelSpecificCertification": "Dette er et DT schweizisk referencediagramresultat, ikke certificering for et specifikt dæk, fælgmodel eller hjulsæt.",
+      "possibleReferenceStatus": "Rækker markeret som mulige er kun referenceankre; de er aldrig ommærket som anbefalet.",
+      "interpolationProjection": "Interpolerede bredder er matematiske projektioner mellem kortrækker og skal kontrolleres i forhold til producentens nøjagtige specifikationer.",
+      "displayOnlyMetrics": "Indgående dækbredde og den 105 % afledte målværdi for fælg ydre bredde er displayreferencer, ikke målte dimensioner eller sikkerhedsgrænser."
+    }
+  },
+  "standards": {
+    "title": "Producentstandarder",
+    "description": "Følgende tabeller viser DT Swiss dæk- og fælg indvendige breddekombinationer for krogløse (TSS) og krogede (TC) systemer som en sammenligningsreference. Deres sortiment er en bred vejledning og erstatter ikke monteringsoplysninger for en specifik fælg- og dækmodel; følg de gældende producents grænser ved installation.",
+    "recommended": "Anbefalet kombination",
+    "possible": "Mulig kombination (reference)",
+    "legendDescription": "Anbefalede kombinationer er DT Swiss foretrukne parringer. Mulige kombinationer forbliver diagramreferencer; de må ikke ommærkes som anbefalinger eller behandles som modelspecifik certificering.",
+    "hooklessTitle": "Hookless / Tubeless Straight Side (TSS)",
+    "hookedTitle": "Hooked / Tubeless Crotchet (TC)",
+    "captionHookless": "DT Swiss krogfri TSS anbefales og mulige kombinationer af dækbredde til fælg indvendig bredde",
+    "captionHooked": "DT Swiss hooked TC anbefales og mulige kombinationer af dækbredde til fælg indvendig bredde",
+    "headers": {
+      "tireWidthMm": "Dækbredde (mm)",
+      "tireWidthInch": "Dækbredde (tommer)",
+      "recommendedRim": "Anbefalet indvendig fælgbredde (mm)",
+      "possibleRim": "Mulig reference fælg indre bredde (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Kildekortbilleder",
+    "hooklessAlt": "DT Swiss krogfri TSS fælg indvendig breddeanbefalingsskema",
+    "hookedAlt": "DT Swiss hooked TC-fælg indvendige breddeanbefalingsskema",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "HOOKED (TC)"
+  },
+  "helper": {
+    "noneShown": "Ingen"
+  }
+}

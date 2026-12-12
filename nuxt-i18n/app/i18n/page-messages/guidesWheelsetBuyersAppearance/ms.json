@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Sebab kami mengesyorkan logo terukir laser",
+    "body": "Untuk kebanyakan pesanan standard, ukiran laser ialah cadangan utama kami. Ia mesra alam, kekal dan lebih cepat dihasilkan - memendekkan masa pendahuluan sebanyak 5-7 hari berbanding dengan cat tersuai atau pelekat air.",
+    "button": "Terokai Pilihan Anyaman & Selesai"
+  },
+  "decals": {
+    "title": "Pelekat Tersuai",
+    "body": "Pasukan reka bentuk kami boleh membantu menghasilkan grafik tersuai dengan pilihan berikut:",
+    "items": [
+      "Pelekat pindahan air (untuk reka bentuk berwarna kompleks)",
+      "Pelekat Vinyl Boleh Tanggal",
+      "Fon & Lokasi Tersuai"
+    ],
+    "note": "Sesuai untuk reka bentuk yang menonjol dan warna khusus pasukan."
+  },
+  "laser": {
+    "title": "Ukiran Laser",
+    "badge": "Mesra Alam",
+    "body": "Pilihan kemampanan kami. Goresan ketepatan dalam ton kelabu muda yang anggun.",
+    "items": [
+      "Memelihara integriti struktur",
+      "Tiada sisa plastik/vinil",
+      "Masa pengeluaran terpantas"
+    ],
+    "note": "Halus, premium dan kekal."
+  },
+  "gallery": {
+    "title": "Galeri Ukiran Laser",
+    "detailAlt": "Rim karbon dengan perincian logo ukiran laser tersuai",
+    "detailCaption": "Pandangan Terperinci",
+    "processAlt": "Gambar dekat proses ukiran laser rim karbon",
+    "processCaption": "Proses Dekat",
+    "finishedAlt": "Contoh berbeza grafik terukir laser rim karbon",
+    "finishedCaption": "Kesan Selesai"
+  },
+  "advanced": {
+    "title": "Pilihan lanjutan: corak anyaman gentian karbon dan kemasan permukaan",
+    "badge": "Untuk OEM / Pasukan",
+    "body": "Merancang projek jangka panjang atau roda untuk seluruh pasukan? Pilih corak anyaman gentian karbon dan kemasan permukaan tersuai untuk melangkaui logo standard.",
+    "matteAlt": "Butiran kemasan permukaan rim karbon 1",
+    "matteCaption": "Kemasan matte",
+    "glossyAlt": "Butiran kemasan permukaan rim karbon 2",
+    "glossyCaption": "Kemasan berkilat"
+  }
+}

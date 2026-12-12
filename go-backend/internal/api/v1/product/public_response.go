@@ -166,6 +166,7 @@ type PublicProductVariant struct {
 	CarbonRimSpecification        *productdomain.CarbonRimVariantSpecification               `json:"carbon_rim_specification,omitempty"`
 	WheelsetVariantSpecification  *productdomain.WheelsetVariantSpecification                `json:"wheelset_variant_specification,omitempty"`
 	HubVariantSpecification       *productdomain.HubVariantSpecification                     `json:"hub_variant_specification,omitempty"`
+	HubRidingUseLabels            []string                                                   `json:"hub_riding_use_labels,omitempty"`
 	ID                            uint                                                       `json:"id"`
 	SKU                           string                                                     `json:"sku,omitempty"`
 	Title                         string                                                     `json:"title"`
@@ -238,7 +239,19 @@ func PublicProductFromDomainWithLocale(item productdomain.Product, displayCurren
 }
 
 func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, displayCurrency, locale string, translationRoutes []productdomain.ProductTranslationRoute, resolvers ...publicmedia.Resolver) PublicProduct {
+	return PublicProductFromDomainWithLocaleAndRoutesAndRidingUseLabels(item, displayCurrency, locale, translationRoutes, nil, resolvers...)
+}
+
+func PublicProductFromDomainWithLocaleAndRoutesAndRidingUseLabels(
+	item productdomain.Product,
+	displayCurrency,
+	locale string,
+	translationRoutes []productdomain.ProductTranslationRoute,
+	ridingUseLabels map[string]string,
+	resolvers ...publicmedia.Resolver,
+) PublicProduct {
 	resolver := publicmediaResolver(resolvers)
+	carbonRimSpecification := publicCarbonRimSpecificationWithOptionImageURLs(item.CarbonRimSpecification, resolver)
 	price := item.DisplayPriceDecimal()
 	priceCurrency := item.DisplayPriceCurrency()
 	displayPriceData := item.DisplayPriceData
@@ -251,7 +264,11 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 	productAvailable := productStatusAllowsAvailability(item.Status)
 	fulfillmentMode := productdomain.NormalizeFulfillmentMode(item.FulfillmentMode)
 	for _, variant := range item.ActiveVariants() {
-		variants = append(variants, publicProductVariantFromDomainWithFulfillmentMode(variant, productAvailable, displayCurrency, fulfillmentMode))
+		publicVariant := publicProductVariantFromDomainWithFulfillmentMode(variant, productAvailable, displayCurrency, fulfillmentMode)
+		if variant.HubVariantSpecification != nil && ridingUseLabels != nil {
+			publicVariant.HubRidingUseLabels = productRidingUseDisplayLabels(variant.HubVariantSpecification.RidingUses, locale, ridingUseLabels)
+		}
+		variants = append(variants, publicVariant)
 	}
 
 	media := make([]PublicProductMedia, 0, len(item.Media))
@@ -277,7 +294,7 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 
 	var specValues []PublicProductSpecValue
 	if item.ProductType == productdomain.ProductTypeWheelset {
-		specValues = publicWheelsetSpecificationValues(item.WheelsetSpecification, locale)
+		specValues = publicWheelsetSpecificationValuesWithRidingUseLabels(item.WheelsetSpecification, locale, ridingUseLabels)
 	} else if item.ProductType == productdomain.ProductTypeHub {
 		specValues = publicHubSpecificationValues(item.HubSpecification, locale)
 	} else if item.ProductType == productdomain.ProductTypeSpoke {
@@ -287,7 +304,7 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 	} else if item.ProductType == productdomain.ProductTypeSpokeNipple {
 		specValues = publicSpokeNippleProductSpecificationValues(item.SpokeNippleSpecification, locale)
 	} else {
-		specValues = publicCarbonRimSpecificationValues(item.CarbonRimSpecification, locale)
+		specValues = publicCarbonRimSpecificationValuesWithRidingUseLabels(item.CarbonRimSpecification, locale, ridingUseLabels)
 	}
 
 	spokeRepairKitModels := make([]PublicSpokeRepairKitModel, 0, len(item.SpokeRepairKitModels))
@@ -331,7 +348,7 @@ func PublicProductFromDomainWithLocaleAndRoutes(item productdomain.Product, disp
 		ProductType:              item.ProductType,
 		MPN:                      mpn,
 		GTIN:                     gtin,
-		CarbonRimSpecification:   item.CarbonRimSpecification,
+		CarbonRimSpecification:   carbonRimSpecification,
 		BicycleTireSpecification: item.BicycleTireSpecification,
 		WheelsetSpecification:    wheelsetSpecification,
 		HubSpecification:         hubSpecification,
@@ -457,6 +474,38 @@ func publicProductImageVariantsFromDomain(
 	return result
 }
 
+func publicCarbonRimSpecificationWithOptionImageURLs(
+	specification *productdomain.CarbonRimSpecification,
+	resolver publicmedia.Resolver,
+) *productdomain.CarbonRimSpecification {
+	if specification == nil {
+		return nil
+	}
+
+	publicSpecification := *specification
+	publicSpecification.FinishOptions = publicCarbonRimSelectableOptionsWithImageURLs(specification.FinishOptions, resolver)
+	publicSpecification.DecalOptions = publicCarbonRimSelectableOptionsWithImageURLs(specification.DecalOptions, resolver)
+	return &publicSpecification
+}
+
+func publicCarbonRimSelectableOptionsWithImageURLs(
+	options []productdomain.CarbonRimSelectableOption,
+	resolver publicmedia.Resolver,
+) []productdomain.CarbonRimSelectableOption {
+	if len(options) == 0 {
+		return nil
+	}
+
+	publicOptions := append([]productdomain.CarbonRimSelectableOption(nil), options...)
+	for index := range publicOptions {
+		publicOptions[index].ImageMediaAssetID = nil
+		if publicOptions[index].ImageURL != "" {
+			publicOptions[index].ImageURL = publicmedia.URL(resolver, publicOptions[index].ImageURL)
+		}
+	}
+	return publicOptions
+}
+
 func publicProductInformationTemplateFromDomain(item *productdomain.ProductInformationTemplate) *PublicProductInformationTemplate {
 	if item == nil || strings.TrimSpace(item.Content) == "" {
 		return nil
@@ -483,9 +532,19 @@ func PublicProductsFromDomainWithLocale(items []productdomain.Product, locale st
 }
 
 func PublicProductsFromDomainWithLocaleAndDisplayCurrency(items []productdomain.Product, displayCurrency, locale string, resolvers ...publicmedia.Resolver) []PublicProduct {
+	return PublicProductsFromDomainWithLocaleAndDisplayCurrencyAndRidingUseLabels(items, displayCurrency, locale, nil, resolvers...)
+}
+
+func PublicProductsFromDomainWithLocaleAndDisplayCurrencyAndRidingUseLabels(
+	items []productdomain.Product,
+	displayCurrency,
+	locale string,
+	ridingUseLabels map[string]string,
+	resolvers ...publicmedia.Resolver,
+) []PublicProduct {
 	publicItems := make([]PublicProduct, 0, len(items))
 	for _, item := range items {
-		publicItems = append(publicItems, PublicProductFromDomainWithLocale(item, displayCurrency, locale, resolvers...))
+		publicItems = append(publicItems, PublicProductFromDomainWithLocaleAndRoutesAndRidingUseLabels(item, displayCurrency, locale, nil, ridingUseLabels, resolvers...))
 	}
 	return publicItems
 }

@@ -134,6 +134,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '产品信息模板', permission: 'product:view' }
       },
       {
+        path: 'catalog/product-riding-uses',
+        name: 'CatalogProductRidingUses',
+        component: () => import('@/views/ProductRidingUses.vue'),
+        meta: { title: '适用骑行场景', permission: 'product:view' }
+      },
+      {
         path: 'catalog/fulfillment-requirements',
         name: 'CatalogProductFulfillmentRequirements',
         component: () => import('@/views/ProductFulfillmentRequirements.vue'),
@@ -671,6 +677,12 @@ const routes: RouteRecordRaw[] = [
         name: 'ContentRefundCancellation',
         component: () => import('@/views/Settings.vue'),
         meta: { title: '退款取消政策', permission: 'content:view' }
+      },
+      {
+        path: 'partnership/inquiries',
+        name: 'GlobalPartnershipInquiries',
+        component: () => import('@/views/GlobalPartnershipInquiryInbox.vue'),
+        meta: { title: '合作咨询', permission: 'partnership_inquiry:view' }
       },
       {
         path: 'support/conversations',

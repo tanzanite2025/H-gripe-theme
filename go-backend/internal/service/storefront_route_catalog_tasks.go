@@ -27,6 +27,7 @@ func (s *StorefrontRouteCatalogService) StartCheck(
 	if batchSize < 1 || batchSize > 200 {
 		batchSize = 200
 	}
+	fullLocaleCatalog := storefrontRouteCatalogCheckFilterCoversFullLocale(filter)
 	filter.CheckableOnly = true
 	filter.Page = 1
 	filter.PageSize = 1
@@ -45,14 +46,15 @@ func (s *StorefrontRouteCatalogService) StartCheck(
 		totalBatches = (eligibleCount + batchSize - 1) / batchSize
 	}
 	task := &storefrontRouteCatalogCheckTask{data: StorefrontRouteCatalogCheckTask{
-		ID:        "url-check-" + uuid.NewString(),
-		Status:    StorefrontRouteCatalogCheckTaskQueued,
-		StartedAt: now,
-		UpdatedAt: now,
-		Locale:    filter.Locale,
-		Eligible:  eligibleCount,
-		Remaining: eligibleCount,
-		BatchSize: batchSize,
+		ID:                "url-check-" + uuid.NewString(),
+		Status:            StorefrontRouteCatalogCheckTaskQueued,
+		StartedAt:         now,
+		UpdatedAt:         now,
+		Locale:            filter.Locale,
+		FullLocaleCatalog: fullLocaleCatalog,
+		Eligible:          eligibleCount,
+		Remaining:         eligibleCount,
+		BatchSize:         batchSize,
 		Summary: StorefrontRouteCatalogCheckSummary{
 			Eligible:     eligibleCount,
 			Remaining:    eligibleCount,
@@ -156,6 +158,48 @@ func (s *StorefrontRouteCatalogService) GetCheckTask(taskID string) (StorefrontR
 		return StorefrontRouteCatalogCheckTask{}, errors.New("URL check task not found")
 	}
 	return task.snapshot(), nil
+}
+
+func (s *StorefrontRouteCatalogService) GetActiveFullLocaleStorefrontRouteCatalogCheckTask(
+	locale string,
+) (StorefrontRouteCatalogCheckTask, bool) {
+	if s == nil {
+		return StorefrontRouteCatalogCheckTask{}, false
+	}
+
+	s.tasksMu.RLock()
+	tasks := make([]*storefrontRouteCatalogCheckTask, 0, len(s.checkTasks))
+	for _, task := range s.checkTasks {
+		tasks = append(tasks, task)
+	}
+	s.tasksMu.RUnlock()
+
+	for _, task := range tasks {
+		snapshot := task.snapshot()
+		if snapshot.Locale == locale && snapshot.FullLocaleCatalog &&
+			(snapshot.Status == StorefrontRouteCatalogCheckTaskQueued || snapshot.Status == StorefrontRouteCatalogCheckTaskRunning) {
+			return snapshot, true
+		}
+	}
+
+	return StorefrontRouteCatalogCheckTask{}, false
+}
+
+func storefrontRouteCatalogCheckFilterCoversFullLocale(
+	filter repository.StorefrontRouteCatalogListFilter,
+) bool {
+	return filter.Locale != "" && filter.Locale != "all" &&
+		filter.SourceType == "" &&
+		filter.EntryStatus == "" &&
+		filter.CheckStatus == "" &&
+		filter.Search == "" &&
+		filter.Searchable == nil &&
+		filter.SearchProfileStatus == "" &&
+		filter.Indexable == nil &&
+		filter.NeedsAttention == nil &&
+		filter.ProblemScope == "" &&
+		!filter.ExcludeAlias &&
+		!filter.IncludeStaleWhenChecking
 }
 
 func (task *storefrontRouteCatalogCheckTask) update(update func(*StorefrontRouteCatalogCheckTask)) {

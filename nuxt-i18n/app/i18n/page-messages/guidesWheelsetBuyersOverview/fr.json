@@ -1,0 +1,78 @@
+{
+  "title": "Aperçu de l'achat de roues",
+  "readyTitle": "Prêt à acheter après les vérifications ?",
+  "readyBody": "QUICKBUY vous permet de sélectionner des produits liés aux roues depuis ce guide, puis de vérifier votre sélection avant de l'ajouter au panier ou de passer au paiement. Vous pouvez également vérifier les catégories de composants, la compatibilité du corps de roue libre, le montage tubeless, les options de finition et de logo, les services de montage de roues ainsi que les consignes de sécurité avant de commander.",
+  "startQuickBuy": "Démarrer QUICKBUY",
+  "step1": {
+    "title": "Commencez par votre pratique cycliste",
+    "body": "Un choix utile de paire de roues commence par le vélo et le style de conduite, et non par une seule spécification. Décidez si la construction est principalement destinée à la vitesse sur route, aux montées, au confort sur gravier, au contrôle des sentiers, à la charge e-bike ou à une roue de remplacement qui doit correspondre à une configuration existante.",
+    "road": {
+      "title": "Route / escalade",
+      "body": "Donnez la priorité à un poids réduit, à une maniabilité prévisible et à une profondeur de jante adaptée au vent et au terrain locaux."
+    },
+    "gravel": {
+      "title": "Gravel / tout-terrain",
+      "body": "Donnez la priorité au volume des pneus, à la durabilité des jantes et à une configuration qui reste confortable sur des surfaces mixtes."
+    },
+    "mtb": {
+      "title": "MTB / sentier",
+      "body": "Donnez la priorité à la résistance aux chocs, au nombre de rayons, à la norme du moyeu et aux pièces de rechange réparables."
+    },
+    "replacement": {
+      "title": "Roue de remplacement",
+      "body": "Vérifiez d'abord la compatibilité avec l'axe, le type de frein, le corps de roue libre, la hauteur de jante, le nombre de rayons et le dégagement du pneu existants."
+    }
+  },
+  "step2": {
+    "title": "Vérifiez les spécifications qui peuvent bloquer la compatibilité",
+    "body": "Utilisez ces outils rapides pour estimer les principaux choix de compatibilité avant de commander. Les pages détaillées s'ouvrent dans un nouvel onglet, vous pouvez donc garder ce parcours d'achat ouvert tout en vérifiant l'explication complète.",
+    "tireWidth": {
+      "title": "Largeur des pneus et ajustement des jantes",
+      "body": "Confirmez que la taille des pneus que vous souhaitez peut fonctionner avec la largeur intérieure de la jante et le dégagement de votre cadre. Utilisez le bouton du système de jante pour afficher la recommandation de largeur intérieure TSS ou TC du modèle d'ingénierie back-end.",
+      "helperTitle": "Contrôle rapide de la largeur des pneus et des jantes",
+      "helperDescription": "Entrez la largeur du pneu que vous prévoyez d'utiliser et choisissez le système de jante. Il s'agit d'une vérification rapide de la largeur, et non d'un calculateur tube-vs-tubeless séparé.",
+      "button": "Tableau des largeurs des pneus"
+    },
+    "tireSystem": {
+      "title": "Contrôle tube, tubeless et tubulaire",
+      "body": "Après avoir vérifié la plage de largeur, confirmez le système réel du pneu et de la jante. Une jante à crochets pour pneu à tringle avec frein sur jante, une jante TC compatible tubeless, une jante TSS sans crochets et une jante pour boyau ont des profils de fond de jante différents. Les systèmes tubeless et hookless nécessitent l'approbation du pneu et le respect de la pression maximale. Le boyau se monte par collage.",
+      "button": "Systèmes de pneus"
+    },
+    "freehub": {
+      "title": "Corps de roue libre",
+      "body": "Faites correspondre le corps de roue libre à la norme de cassette avant de choisir des moyeux ou une paire de roues complète.",
+      "helperTitle": "Recherche rapide Freehub",
+      "helperDescription": "Sélectionnez la marque de votre transmission et votre groupe pour estimer le corps de roue libre dont vous pourriez avoir besoin avant d'ouvrir la section complète de compatibilité.",
+      "button": "Guide de la roue libre"
+    }
+  },
+  "step3": {
+    "title": "Choisissez ensuite comment configurer et acheter",
+    "body": "Une fois que les contrôles de compatibilité de base sont clairs, passez au chemin de commande réel. Utilisez QUICKBUY pour un processus de sélection rapide de produits, ou ouvrez les sections sur les essieux ci-dessous lorsque vous devez confirmer les pièces, les systèmes de pneus, l'apparence, la construction des roues et les services personnalisés, ou les contrôles de sécurité avant l'installation.",
+    "quickBuy": {
+      "title": "Configurez et achetez avec QUICKBUY",
+      "body": "Ouvrez le générateur QUICKBUY pour sélectionner les produits disponibles liés aux essieux montés, examinez les articles sélectionnés, puis ajoutez-les au panier ou passez directement au paiement.",
+      "button": "Démarrer QUICKBUY"
+    },
+    "custom": {
+      "title": "Besoin d'un travail sur mesure",
+      "body": "Pour une configuration mullet, le remplacement de la roue avant ou arrière, ou des jantes de profils différents à confirmer avant achat, consultez les services de montage et de personnalisation.",
+      "button": "Services de construction et personnalisés"
+    },
+    "safety": {
+      "title": "Sécurité avant de rouler",
+      "body": "Avant l'installation ou le premier trajet, passez en revue les contrôles de sécurité spécifiques aux essieux : démonte-pneus en plastique, contrôles du couple et des plaquettes de frein, inspection des chocs, tension des rayons et panneaux d'avertissement d'arrêt de conduite.",
+      "button": "Contrôles de sécurité"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Ouvre le menu inférieur QUICKBUY ; l'option de sélection directe ouvre le générateur de sélection de produits d'essieux existants.",
+    "tireWidthGuideNewTab": "Ouvre le tableau des largeurs de pneus dans un nouvel onglet pour les détails des jantes TC avec crochet et TSS sans crochet.",
+    "tireSystemGuideNewTab": "Ouvre le guide du système de pneus dans un nouvel onglet pour le guidage avec chambre à air, tubeless, sans crochet et tubulaire.",
+    "freehubGuideNewTab": "Ouvre dans un nouvel onglet le guide de compatibilité des corps de roue libre.",
+    "safetyInstructionsTab": "Passe à l'onglet Consignes de sécurité pour l'installation des essieux et les contrôles de sécurité avant le départ.",
+    "mulletQuickBuyEntry": "Ouvre le popover d'entrée QUICKBUY de la section Mullet Wheelsets pour un chemin de commande d'essieux de tailles mixtes.",
+    "singleWheelChat": "Ouvre le widget de chat pour une seule demande de remplacement ou de personnalisation de roue avant ou arrière.",
+    "sampleAssemblyTab": "Affiche l'onglet Montage de roues et services sur mesure pour les configurations mullet, le remplacement d'une roue et les jantes de profils différents."
+  }
+}

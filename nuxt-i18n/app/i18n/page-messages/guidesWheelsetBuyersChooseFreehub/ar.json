@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "اختر جسم العجلة الحرة",
+    "body": "دليل شامل لمطابقة المحور الحر الخاص بك مع أشرطة نظام نقل الحركة (Shimano، SRAM، Campagnolo). يعد Freehub خيارًا أساسيًا لتوافق العجلات ويجب تأكيده قبل الطلب أو البناء؛ لا يساعد الجسم الاحتياطي إلا بعد معرفة واجهة المحور ومعيار الكاسيت."
+  },
+  "guideIntro": {
+    "title": "كيفية اختيار المحور الحر المناسب",
+    "body": "اتبع هذه الخطوات قبل اختيار المحور الحر ذو العجلات. يعد معيار الكاسيت وأصغر الترس أكثر أهمية من العلامة التجارية الخلفية للسكك الحديدية.",
+    "step1": {
+      "title": "حدد العلامة التجارية لمجموعة نقل الحركة",
+      "body": "اختر العلامة التجارية المطبوعة على الكاسيت أو مجموعة المجموعات، مثل Shimano أو SRAM أو Campagnolo أو L-TWOO أو SENSAH أو microSHIFT أو SUNSHINE أو ZTTO أو Wheeltop."
+    },
+    "step2": {
+      "title": "اختر مواصفات الكاسيت",
+      "body": "طابق عدد السرعات ونطاق الأسنان، وتأكد خصوصًا من أصغر ترس في الكاسيت: 10T أو 11T أو 9T. يحدد أصغر ترس معايير جسم العجلة الحرة التي يمكن تركيبها فعليًا."
+    },
+    "step3": {
+      "title": "اقرأ النتيجة",
+      "body": "تحقق من متطلبات المحور الحر أو المباعد أو المحول الموصى بها، والملاحظة الميكانيكية قبل تحديد تكوين مجموعة العجلات."
+    },
+    "identifyTitle": "أين يمكن العثور على معلومات الكاسيت",
+    "identifyBody": "ابحث عن العلامة التجارية والطراز والسرعة ونطاق الأسنان المختومة على الجزء الخلفي من الكاسيت أو حلقة القفل، أو المطبوعة على عبوة الكاسيت. قد يكون النقش صغيرًا ويصعب قراءته.",
+    "photoTitle": "إذا كان من الصعب قراءة العلامات",
+    "photoBody": "التقط صورة واضحة للعلبة من الجانب والخلف، بما في ذلك حلقة القفل والترس الأكبر. يمكن أن يساعد الدعم في تحديد المواصفات قبل اختيار محور مجاني.",
+    "chatButton": "اسأل الدعم عن الكاسيت الخاص بي"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "النظام البيئي Shimano",
+      "cards": {
+        "microSpline": {
+          "caption": "لMTB 12 سرعة",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "للطريق 11/12 السرعة",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "لسرعة MTB 8-11",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "ورقة الغش التوافق",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): ضروري لأشرطة Shimano MTB ذات 12 سرعة (بداية 10T). غير متوافق مع الإصدارات السابقة.",
+        "hyperglide": "HG (HyperGlide): المعيار الذهبي لعقود من الزمن. يناسب كاسيتات MTB ذات 8–11 سرعة وكاسيتات الطريق ذات 8–12 سرعة. ملحوظة: المحاور الحرة للطريق 11sp HG أطول؛ تتطلب فاصل 1.85 مم لأشرطة MTB."
+      }
+    },
+    "sram": {
+      "title": "النظام البيئي SRAM",
+      "cards": {
+        "xd": {
+          "caption": "لسرعة MTB 11/12",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "للطريق 12 سرعة",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "ورقة الغش التوافق",
+      "cheatsheet": {
+        "xd": "XD: تصميم مدمج لشرائط MTB ذات ترس صغير 10T.",
+        "xdr": "XDR: إصدار الطريق من XD، أطول بمقدار 1.85 ملم. يمكن تشغيل أشرطة XD بفاصل 1.85 مم. مصممة لمجموعات الطرق AXS ذات 12 سرعة."
+      }
+    },
+    "campagnolo": {
+      "title": "منظومة Campagnolo",
+      "cards": {
+        "n3w": {
+          "caption": "لـ 13 سرعة / حصى",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Classic Road",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "ورقة الغش التوافق",
+      "cheatsheet": {
+        "n3w": "N3W: المعيار المستقبلي. مواطن لـ Ekar 13sp. يناسب أشرطة 10-12sp الأقدم مع محول.",
+        "classic": "Classic: المعيار التقليدي ذو الأخاديد لطرازات Super Record وRecord وChorus (11/12 سرعة)."
+      }
+    }
+  },
+  "seo": {
+    "title": "دليل توافق الجسم مع Freehub للدراجات: HG-11 وMicro Spline وXD وXDR وN3W",
+    "description": "تحقق من توافق Shimano وSRAM وCampagnolo وكاسيت الطرف الثالث، ومتطلبات فاصل 1.85 مم، وقواعد الإعداد الميكانيكي قبل اختيار هيكل freehub لمجموعة العجلات.",
+    "howToName": "كيفية التحقق من ملاءمة كاسيت الدراجة وجسم المحور الحر",
+    "howToStep1Name": "تحديد الكاسيت",
+    "howToStep1Text": "تأكد من ماركة الكاسيت والسرعة وأصغر ترس وأكبر ترس من ملصق الكاسيت أو مواصفات الشركة المصنعة.",
+    "howToStep2Name": "مطابقة معيار freehub",
+    "howToStep2Text": "استخدم مصفوفة التوافق لمطابقة HG-11 أو HG أو Micro Spline أو XD أو XDR أو N3W أو Campagnolo Classic مع الكاسيت.",
+    "howToStep3Name": "قم بتثبيت المباعد أو المحول المطلوب",
+    "howToStep3Text": "قم بتثبيت المباعد المحدد في القاعدة الداخلية للمحور الحر، أو استخدم غلاف المحول AC21-N3W وحلقة القفل الموسعة عندما تتطلب القاعدة ذلك.",
+    "datasetDescription": "مجموعة بيانات تم إصدارها من كاسيت الدراجات {count} وقواعد توافق الهيكل الحر والفاصل."
+  },
+  "reference": {
+    "standardsTitle": "المرجع الفني: معايير Freehub ومجموعات",
+    "standardsHeaders": {
+      "type": "النوع",
+      "groupsets": "مثال على مجموعات",
+      "features": "الميزات"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "MTB 12 سرعة محددة؛ يدعم 10T ترس."
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "طريق للمبتدئين/MTB (11-32T)."
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "المعيار الأكثر شيوعًا. توافق متقاطع قوي."
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s، يدعم ترس 10T، خفيف الوزن."
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "Road 12s محدد، أطول بمقدار 1.85 مم من XD."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "13s الأصلية. يناسب 10-12 ثانية مع المحول."
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "طريق 11s التقليدي فقط. لا يوجد دعم 12/13 ثانية."
+      }
+    ],
+    "matrixTitle": "المرجع الفني: التوافق ومصفوفة المباعدة",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "جسم Freehub",
+      "cassette": "كاسيت",
+      "spacer": "هل تحتاج إلى فاصل؟",
+      "mechanicalFact": "ملاحظة الإعداد الميكانيكي",
+      "source": "المصدر"
+    },
+    "sourceLabel": "مرجع الشركة المصنعة",
+    "knowledgeAsOf": "تم التحقق من قواعد التوافق حتى {date}. هذه قاعدة معرفية تم إصدارها، وليست بحثًا مباشرًا عن الشركة المصنعة.",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "No",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1 مم",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85 مم",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "No",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "No",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "No",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "No",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "No",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85 مم",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "No",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "AC21-N3W محول",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75 مم Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

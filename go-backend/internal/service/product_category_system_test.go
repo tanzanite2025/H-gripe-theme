@@ -7,7 +7,6 @@ import (
 	"commerce-platform/internal/domain/product"
 	"commerce-platform/internal/repository"
 
-	"github.com/glebarez/sqlite"
 	"github.com/stretchr/testify/require"
 	"gorm.io/gorm"
 )
@@ -15,16 +14,7 @@ import (
 func newProductCategoryProtectionTestService(t *testing.T) (*ProductCategoryService, *gorm.DB) {
 	t.Helper()
 
-	db, err := gorm.Open(sqlite.Open(":memory:"), &gorm.Config{})
-	if err != nil {
-		t.Fatalf("open test db: %v", err)
-	}
-	if err := db.AutoMigrate(
-		&product.ProductCategory{},
-		&product.ProductCategoryTranslation{},
-	); err != nil {
-		t.Fatalf("migrate test db: %v", err)
-	}
+	db := newProductCategoryServiceTestDatabase(t)
 	return NewProductCategoryService(repository.NewProductCategoryRepository(db)), db
 }
 
@@ -46,7 +36,7 @@ func TestProductCategoryDeleteProtectsWheelsetSystemCategory(t *testing.T) {
 	}
 }
 
-func TestProductCategoryUpdateProtectsWheelsetIdentityAndKeepsTheTreeEditable(t *testing.T) {
+func TestProductCategoryUpdateAllowsDisablingWheelsetAndProtectsItsIdentity(t *testing.T) {
 	service, db := newProductCategoryProtectionTestService(t)
 	parent := product.ProductCategory{
 		Name:      "Wheels",
@@ -89,13 +79,13 @@ func TestProductCategoryUpdateProtectsWheelsetIdentityAndKeepsTheTreeEditable(t 
 		t.Fatalf("expected protected category error for slug change, got %v", err)
 	}
 
-	_, err = service.Update(category.ID, ProductCategoryInput{
+	updated, err = service.Update(category.ID, ProductCategoryInput{
 		Name:      "Wheelsets",
 		Slug:      SystemProductCategoryWheelsetSlug,
 		IsEnabled: false,
 	})
-	if !errors.Is(err, ErrProductCategorySystemProtected) {
-		t.Fatalf("expected protected category error for disabling, got %v", err)
+	if err != nil || updated.IsEnabled {
+		t.Fatalf("expected protected wheelset category to be disabled, result=%+v err=%v", updated, err)
 	}
 }
 
@@ -206,7 +196,7 @@ func TestProductCategoryUpdateRejectsSystemCategoryWithInvalidSelectedAncestorPa
 	}
 }
 
-func TestProductCategoryUpdateValidatesSystemCategoryPathsAfterAncestorChanges(t *testing.T) {
+func TestProductCategoryUpdateAllowsDisablingAncestorAndValidatesSystemPathsAfterReparenting(t *testing.T) {
 	service, db := newProductCategoryProtectionTestService(t)
 	flagship := product.ProductCategory{Name: "Flagship products", Slug: "flagship-products", Depth: 1, IsEnabled: true}
 	otherRoot := product.ProductCategory{Name: "Alternative root", Slug: "alternative-root", Depth: 1, IsEnabled: true}
@@ -221,9 +211,9 @@ func TestProductCategoryUpdateValidatesSystemCategoryPathsAfterAncestorChanges(t
 	require.NoError(t, db.Create(&carbonSpokes).Error)
 
 	change := ProductCategoryInput{Name: flagship.Name, Slug: flagship.Slug}
-	_, err := service.Update(flagship.ID, change)
-	require.ErrorIs(t, err, ErrProductCategoryInvalid)
-	require.ErrorContains(t, err, carbonSpokes.Slug)
+	updated, err := service.Update(flagship.ID, change)
+	require.NoError(t, err)
+	require.False(t, updated.IsEnabled)
 
 	change.IsEnabled = true
 	change.ParentID = &disabledRoot.ID
@@ -239,7 +229,7 @@ func TestProductCategoryUpdateValidatesSystemCategoryPathsAfterAncestorChanges(t
 	require.Equal(t, "/shop/alternative-root/flagship-products/carbon-spokes", savedSpokes.RoutePath)
 }
 
-func TestHubSystemCategoryAllowsReparentingAndProtectsIdentityAndEnablement(t *testing.T) {
+func TestHubSystemCategoryAllowsDisablingAndProtectsIdentity(t *testing.T) {
 	service, db := newProductCategoryProtectionTestService(t)
 	root := product.ProductCategory{
 		Name:      "Wheel Components",
@@ -274,14 +264,24 @@ func TestHubSystemCategoryAllowsReparentingAndProtectsIdentityAndEnablement(t *t
 		t.Fatalf("expected hub category to move under the selected root, result=%+v err=%v", updated, err)
 	}
 
-	for _, input := range []ProductCategoryInput{
-		{ParentID: &otherRoot.ID, Name: hubCategory.Name, Slug: "hubs-renamed", IsEnabled: true},
-		{ParentID: &otherRoot.ID, Name: hubCategory.Name, Slug: hubCategory.Slug, IsEnabled: false},
-	} {
-		_, err := service.Update(hubCategory.ID, input)
-		if !errors.Is(err, ErrProductCategorySystemProtected) {
-			t.Fatalf("hub category update error = %v, want system protection", err)
-		}
+	_, err = service.Update(hubCategory.ID, ProductCategoryInput{
+		ParentID:  &otherRoot.ID,
+		Name:      hubCategory.Name,
+		Slug:      "hubs-renamed",
+		IsEnabled: true,
+	})
+	if !errors.Is(err, ErrProductCategorySystemProtected) {
+		t.Fatalf("hub category rename error = %v, want system protection", err)
+	}
+
+	updated, err = service.Update(hubCategory.ID, ProductCategoryInput{
+		ParentID:  &otherRoot.ID,
+		Name:      hubCategory.Name,
+		Slug:      hubCategory.Slug,
+		IsEnabled: false,
+	})
+	if err != nil || updated.IsEnabled {
+		t.Fatalf("expected hub system category to be disabled, result=%+v err=%v", updated, err)
 	}
 	if err := service.Delete(hubCategory.ID); !errors.Is(err, ErrProductCategorySystemProtected) {
 		t.Fatalf("hub category delete error = %v, want system protection", err)

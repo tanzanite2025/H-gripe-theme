@@ -1,0 +1,185 @@
+{
+  "title": "Arahan Pemasangan Set Roda",
+  "homePreview": {
+    "viewGuide": "Lihat panduan pembinaan roda penuh",
+    "opensInNewTab": "(dibuka dalam tab baharu)",
+    "preparationAndLacing": {
+      "step": "01 / Ikatan",
+      "title": "Periksa bahagian dan ikat roda",
+      "description": "Periksa rim, hab, jejari dan puting, kemudian ikat corak yang ditentukan.",
+      "visualLabel": "Komponen",
+      "visualValue": "PEMASANGAN JEJARI"
+    },
+    "spokeTension": {
+      "step": "02 / Ketegangan",
+      "title": "Imbangkan ketegangan pada setiap sisi",
+      "description": "Naikkan ketegangan secara berperingkat dan bandingkan jejari pada sisi yang sama dengan meter.",
+      "visualLabel": "Ketegangan jejari",
+      "visualValue": "SEBELAH SAMA"
+    },
+    "truingAndDish": {
+      "step": "03 / Truing",
+      "title": "Periksa olengan dan pemusatan rim",
+      "description": "Ukur larian sisi dan jejari, kemudian periksa pemusatan rim di hab.",
+      "visualLabel": "Penjajaran",
+      "visualValue": "OLENG DAN PEMUSATAN"
+    },
+    "stressRelief": {
+      "step": "04 / Melegakan tekanan",
+      "title": "Periksa semula selepas pelepasan tegasan",
+      "description": "Ulangi pelepasan tegasan dan ukur semula sehingga ketegangan jejari dan jajaran roda stabil.",
+      "visualLabel": "Pelepasan tegasan",
+      "visualValue": "DISEMAK SEMULA"
+    },
+    "finalInspection": {
+      "step": "05 / Pemeriksaan",
+      "title": "Periksa roda yang telah siap",
+      "description": "Sahkan ketegangan dan hidangan akhir, kemudian putar roda untuk memeriksa putaran lancar.",
+      "visualLabel": "Pemeriksaan kualiti",
+      "visualValue": "PEMERIKSAAN AKHIR"
+    },
+    "packing": {
+      "step": "06 / Pembungkusan",
+      "title": "Padankan pesanan dan bungkus",
+      "description": "Pasang pita rim dan tayar seperti yang dinyatakan, kemudian periksa binaan mengikut pesanan sebelum pembungkusan.",
+      "visualLabel": "Konfigurasi pesanan",
+      "visualValue": "MENGIKUT SPESIFIKASI"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Persediaan",
+      "items": [
+        "Periksa semua komponen untuk memastikan ia utuh (rim, hab, jejari, puting).",
+        "Kami menggunakan dirian penyalur roda separa automatik kami yang dibangunkan sendiri, yang membolehkan pelarasan pemusatan tanpa memerlukan alat pinggan mangkuk, bersama dengan meter ketegangan jejari Xieda dan beberapa alatan lain yang kami reka sendiri."
+      ],
+      "images": [
+        {
+          "alt": "Pendirian roda yang dibangunkan sendiri",
+          "caption": "Truing Stand"
+        },
+        {
+          "alt": "Alat binaan roda",
+          "caption": "Alat Binaan"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Mengikat Roda",
+      "items": [
+        "Masukkan jejari ke dalam bebibir hab mengikut corak tali yang dipilih (cth., 3-cross). Untuk mengelakkan calar, gunakan jig lacing khusus.",
+        "Masukkan jejari melalui lubang rim mengikut urutan, berselang seli dalam dan luar jejari untuk mengekalkan keseimbangan."
+      ],
+      "images": [
+        {
+          "alt": "Proses pengikatan bertutur"
+        },
+        {
+          "alt": "Perincian lacing bercakap"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Memasang Puting",
+      "items": [
+        "Skrukan puting pada hujung jejari, ketatkan sedikit pada mulanya.",
+        "Pastikan semua jejari diletakkan dengan betul di kedua-dua hab dan rim, dengan corak lacing dijajarkan dengan betul."
+      ],
+      "note": {
+        "jBendLabel": "Jurucakap J-bengkok :",
+        "jBendBody": "ikut orientasi standard SHIMANO untuk kedudukan bahagian dalam/luar.",
+        "straightPullLabel": "jejari tarik lurus:",
+        "straightPullBody": "coraknya tetap dan ditentukan sepenuhnya oleh reka bentuk hab."
+      },
+      "images": [
+        {
+          "alt": "Memasang puting"
+        },
+        {
+          "alt": "Selesai pemasangan puting"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Menegangkan Jejari",
+      "items": [
+        "Tegangkan puting secara beransur-ansur dan sekata, bekerja di sekeliling rim dalam beberapa hantaran.",
+        "Gunakan meter ketegangan untuk memeriksa ketegangan jejari, perlahan-lahan mengecilkan perbezaan ketegangan pada bahagian yang sama."
+      ],
+      "images": [
+        {
+          "alt": "Mengetatkan puting"
+        },
+        {
+          "alt": "Mengukur ketegangan jejari"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Luruskan roda",
+      "items": [
+        "Letakkan set roda dalam dirian truing (stesen truing proprietari kami memastikan pemusatan yang tepat).",
+        "Laraskan ketegangan sebutan untuk membetulkan sisihan sisi (sisi ke sisi) dan sisihan jejari (atas-bawah).",
+        "Periksa pemusatan rim berbanding hab untuk memastikan jajaran yang betul."
+      ],
+      "images": [
+        {
+          "alt": "Peralatan binaan roda yang dibangunkan sendiri"
+        },
+        {
+          "alt": "Membetulkan dan menyemak ketegangan"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Pelepasan tegasan",
+      "items": [
+        "Lakukan pelepasan tegasan menggunakan peralatan yang sesuai, biasanya 3–5 kali, sehingga ketegangan jejari dan jajaran roda kekal stabil tanpa perubahan ketara.",
+        "Jika ketegangan jejari atau jajaran roda berubah selepas pelepasan tegasan, teruskan pelarasan dan ulangi proses sehingga kedua-duanya stabil."
+      ]
+    },
+    "finalInspection": {
+      "title": "Pemeriksaan Akhir",
+      "items": [
+        "Sahkan ketegangan jejari seragam dan gunakan pengunci benang berkekuatan rendah untuk memastikan kestabilan jangka panjang set roda.",
+        "Putar roda untuk memeriksa putaran lancar dan pemusatan yang betul.",
+        "Pasang pita rim dan, jika perlu, pasangkan tayar."
+      ],
+      "complete": "Proses  Selesai",
+      "images": [
+        {
+          "alt": "Pemasangan pita rim tanpa tiub"
+        },
+        {
+          "alt": "Pembungkusan akhir"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Klik untuk Main"
+  },
+  "notes": {
+    "title": "Nota Teknikal Penting",
+    "spokeTension": {
+      "title": "Ketegangan Bercakap",
+      "bodyBefore": "Nilai ketegangan berbeza mengikut konfigurasi tertentu. Julat biasa ialah",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Perbezaan ketegangan pada bahagian yang sama biasanya berada di dalam",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Periksa julat ketegangan set roda yang berbeza",
+    "tolerances": {
+      "title": "Toleransi",
+      "lateralRadial": "Lateral/Radial runout:",
+      "dishOffset": "dish offset:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Piawaian Pengukuran",
+      "body": "Semua ukuran mesti dikira menggunakan alat standard. Maklum balas subjektif seperti \"kesan visual\" akan dianggap tidak boleh dipercayai secara teknikal, dan syarikat berhak untuk menafikan perkhidmatan selepas jualan dalam kes sedemikian."
+    }
+  }
+}

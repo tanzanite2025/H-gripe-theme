@@ -86,9 +86,12 @@ export const UPLOAD_SPECS: Record<UploadSpecCode, UploadSpec> = {
     maxWidth: 2048,
     maxHeight: 2048,
     maxPixels: 4_194_304,
+    aspectRatioWidth: 1,
+    aspectRatioHeight: 1,
+    aspectRatioLabel: '1:1',
     recommendedWidth: 512,
     recommendedHeight: 512,
-    qualityNote: '建议使用主体居中的 512×512 px 正方形图片。',
+    qualityNote: '建议主体居中，便于前台清晰展示。',
   },
   media_library_image: {
     code: 'media_library_image',
@@ -333,8 +336,11 @@ export const uploadSpecHint = (code: UploadSpecCode): string => {
         ? `${dimensionLabel}建议长边 ≥${spec.recommendedLongEdge} px`
         : ''
   const ratio = spec.aspectRatioLabel ? ` · 比例 ${spec.aspectRatioLabel}` : ''
+  const maximumDimensions = spec.maxWidth && spec.maxHeight
+    ? ` · 最大 ${spec.maxWidth}×${spec.maxHeight} px`
+    : ''
   const files = spec.maxFiles ? ` · 最多 ${spec.maxFiles} 张` : ''
-  return `${dimensions}${ratio} · ${spec.acceptedExtensions.join(' / ').replace(/\./g, '').toUpperCase()} · 单张 ≤${formatBytes(spec.maxFileSizeBytes)}${files}`
+  return `${dimensions}${maximumDimensions}${ratio} · ${spec.acceptedExtensions.join(' / ').replace(/\./g, '').toUpperCase()} · 单张 ≤${formatBytes(spec.maxFileSizeBytes)}${files}`
 }
 
 export interface UploadValidationResult {

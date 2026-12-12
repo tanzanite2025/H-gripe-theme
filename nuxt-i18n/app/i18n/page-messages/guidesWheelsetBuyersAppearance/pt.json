@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Por que recomendamos logotipos gravados a laser",
+    "body": "Para a maioria dos pedidos padrão, a gravação a laser é nossa principal recomendação. É ecológico, permanente e significativamente mais rápido de produzir - reduzindo os prazos de entrega em 5 a 7 dias em comparação com tintas personalizadas ou decalques de água.",
+    "button": "Explore as opções de tecelagem e acabamento"
+  },
+  "decals": {
+    "title": "Decalques personalizados",
+    "body": "A nossa equipa de design pode ajudar a criar grafismos personalizados com estas opções:",
+    "items": [
+      "Decalques de transferência por água (para cores complexas)",
+      "Adesivos de vinil removíveis",
+      "Fontes personalizadas e Locais"
+    ],
+    "note": "Ideais para grafismos marcantes e cores específicas da equipa."
+  },
+  "laser": {
+    "title": "Gravação a laser",
+    "badge": "Ecológico",
+    "body": "Nossa escolha de sustentabilidade. Gravura de precisão em um elegante tom cinza claro.",
+    "items": [
+      "Preserva a integridade estrutural",
+      "Nenhum desperdício de plástico/vinil",
+      "Tempo de produção mais rápido"
+    ],
+    "note": "Sutil, premium e permanente."
+  },
+  "gallery": {
+    "title": "Galeria de gravação a laser",
+    "detailAlt": "Aro de carbono com detalhe de logotipo personalizado gravado a laser",
+    "detailCaption": "Visualização de detalhes",
+    "processAlt": "Close do processo de gravação a laser de aro de carbono",
+    "processCaption": "Processo Close-up",
+    "finishedAlt": "Diferentes exemplos de laser de aro de carbono gráficos gravados",
+    "finishedCaption": "Efeito finalizado"
+  },
+  "advanced": {
+    "title": "Opções avançadas: trama de fibra de carbono e acabamento",
+    "badge": "Para OEM/Equipes",
+    "body": "Está a planear um projeto a longo prazo ou rodas para toda a equipa? Vá além dos logótipos padrão com tramas de fibra de carbono e acabamentos de superfície personalizados.",
+    "matteAlt": "Detalhe do acabamento da superfície do aro de carbono 1",
+    "matteCaption": "Acabamento fosco",
+    "glossyAlt": "Detalhe do acabamento da superfície do aro de carbono 2",
+    "glossyCaption": "Acabamento brilhante"
+  }
+}

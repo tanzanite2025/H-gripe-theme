@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Pemberitahuan Keselamatan Penting",
+    "body": "Pemasangan, penggunaan, atau pemeliharaan yang tidak tepat dapat menyebabkan kerusakan serius pada roda dan membahayakan pengendara. Untuk memastikan pengalaman berkendara yang andal, harap baca dan ikuti petunjuk di bawah ini.",
+    "experienceNote": "Meskipun Anda memiliki pengalaman bersepeda atau perakitan roda selama bertahun-tahun, petunjuk ini tetap berlaku untuk produk serat karbon tersebut."
+  },
+  "installation": {
+    "title": "Instalasi & Inspeksi",
+    "professional": {
+      "title": "Instalasi profesional",
+      "body": "Pasang wheelset oleh mekanik yang berkualifikasi. Ketidakcocokan dengan rem atau drivetrain dapat merusak roda atau rangka."
+    },
+    "tire": {
+      "title": "Pemasangan ban",
+      "body": "Gunakan hanya tuas ban plastik yang disediakan. Tuas logam akan merusak pelek secara permanen. Untuk pemasangan tubeless, konfirmasikan juga sistem pelek dan persetujuan ban, batas tekanan, lebar pita, panjang katup, dan sealant sebelum pemasangan; konfirmasikan dalam penawaran apakah pita dan katup disertakan dengan pesanan.",
+      "button": "Buka Ban Tubeless & Panduan Pemasangan"
+    },
+    "torque": {
+      "title": "Spesifikasi torsi",
+      "body": "Ikuti torsi yang direkomendasikan pabrikan untuk semua baut dan gandar."
+    },
+    "brakePads": {
+      "title": "Bantalan rem",
+      "body": "Gunakan hanya kampas rem khusus pelek karbon untuk mencegah kerusakan pada pelek."
+    }
+  },
+  "riding": {
+    "title": "Penggunaan & Berkendara",
+    "weight": {
+      "title": "Batasan berat badan",
+      "body": "Ikuti dengan ketat batas berat/beban pengendara maksimal. Kelebihan beban menyebabkan pelek retak dan risiko cedera."
+    },
+    "road": {
+      "title": "Kondisi jalan",
+      "body": "Hindari lubang dan kerikil yang parah. Kerusakan akibat dampak mungkin tidak langsung terlihat.",
+      "note": "Setelah benturan: bersihkan pelek, lepas ban, dan periksa dengan cermat."
+    },
+    "braking": {
+      "title": "Teknik pengereman",
+      "body": "Hindari mengerem terus-menerus saat menuruni turunan panjang. Lakukan pengereman berkala agar pelek karbon tidak terlalu panas."
+    }
+  },
+  "maintenance": {
+    "title": "Perawatan Reguler",
+    "inspection": {
+      "title": "Inspeksi sebelum berkendara",
+      "items": [
+        "Periksa pelek apakah ada keretakan, tonjolan, atau delaminasi.",
+        "Periksa bantalan rem dan singkirkan serutan logam atau batu."
+      ]
+    },
+    "tension": {
+      "title": "Ketegangan jari-jari",
+      "body": "Periksa secara berkala apakah ketegangan jari-jari terdistribusi secara merata.",
+      "button": "Buka Pengaturan Ketegangan Jari-jari"
+    },
+    "cleaning": {
+      "title": "Pembersihan",
+      "body": "Gunakan deterjen netral dan kain lembut saja. Jangan gunakan asam kuat, basa, atau air bertekanan tinggi."
+    }
+  },
+  "emergency": {
+    "title": "Dilarang & Darurat",
+    "prohibited": {
+      "title": "Sangat dilarang",
+      "items": [
+        "Tidak ada modifikasi suku cadang non-asli.",
+        "Tidak ada pengamplasan atau penggilingan dengan alat logam.",
+        "Tidak ada penyimpanan bersuhu ekstrim seperti oven atau lingkungan beku."
+      ]
+    },
+    "protocol": {
+      "title": "Protokol darurat",
+      "bodyBefore": "Jika terlihat retak atau terdengar suara tidak normal:",
+      "stop": "Segera hentikan perjalanan.",
+      "bodyAfter": "Setelah terjatuh, periksa roda dengan saksama meskipun tidak terlihat kerusakan.",
+      "button": "Buka Kebijakan Garansi Lanjutan"
+    }
+  }
+}

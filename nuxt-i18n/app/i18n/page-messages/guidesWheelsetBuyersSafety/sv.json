@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Viktigt säkerhetsmeddelande",
+    "body": "Felaktig installation, användning eller underhåll kan orsaka allvarliga skador på hjulen och utgöra en fara för föraren. För att säkerställa en pålitlig körupplevelse, läs och följ instruktionerna nedan.",
+    "experienceNote": "Även om du har flera års erfarenhet av cykling eller montering av hjulset, gäller dessa instruktioner fortfarande för dessa kolfiberprodukter."
+  },
+  "installation": {
+    "title": "Installation & inspektion",
+    "professional": {
+      "title": "Professionell installation",
+      "body": "Låt en kvalificerad mekaniker installera hjulsetet. Inkompatibilitet med bromsar eller drivlina kan skada hjul eller ram."
+    },
+    "tire": {
+      "title": "Installation av däck",
+      "body": "Använd endast medföljande plastdäckspakar. Metallspakar skadar fälgen permanent. För slanglösa installationer, bekräfta även fälgsystemet och däckets godkännande, tryckgräns, tejpbredd, ventillängd och tätningsmedel före installation; bekräfta i offerten om tejp och ventiler medföljer beställningen.",
+      "button": "Öppna Tubeless däck & installationsguide"
+    },
+    "torque": {
+      "title": "Vridmoment specifikationer",
+      "body": "Följ tillverkarens rekommenderade vridmoment för alla bultar och axlar."
+    },
+    "brakePads": {
+      "title": "Bromsbelägg",
+      "body": "Använd endast bromsbelägg som är avsedda för kolfiberfälgar för att undvika skador på fälgen."
+    }
+  },
+  "riding": {
+    "title": "Användning & Ridning",
+    "weight": {
+      "title": "Viktgränser",
+      "body": "Följ strikt gränserna för max vikt/last för föraren. Överbelastning orsakar fälgsprickor och skaderisk."
+    },
+    "road": {
+      "title": "Vägförhållanden",
+      "body": "Undvik allvarliga gropar och grus. Slagskador kanske inte är omedelbart synliga.",
+      "note": "Efter kollisionen: rengör fälgen, ta bort däcket och inspektera noggrant."
+    },
+    "braking": {
+      "title": "Bromsteknik",
+      "body": "Undvik att bromsa kontinuerligt i långa nedförsbackar. Bromsa i intervaller för att förhindra att kolfiberfälgarna överhettas."
+    }
+  },
+  "maintenance": {
+    "title": "Regelbundet underhåll",
+    "inspection": {
+      "title": "Besiktning före körning",
+      "items": [
+        "Kontrollera fälgar för sprickor, utbuktningar eller delaminering.",
+        "Inspektera bromsbelägg och ta bort metallspån eller stenar."
+      ]
+    },
+    "tension": {
+      "title": "Ekerspänning",
+      "body": "Kontrollera regelbundet att ekerspänningen är jämnt fördelad.",
+      "button": "Öppna Ekerspänningsinställningar"
+    },
+    "cleaning": {
+      "title": "Städning",
+      "body": "Använd endast ett neutralt rengöringsmedel och en mjuk trasa. Använd inte starka syror, alkalier eller högtrycksvatten."
+    }
+  },
+  "emergency": {
+    "title": "Förbjudet & nödsituation",
+    "prohibited": {
+      "title": "Strängt förbjudet",
+      "items": [
+        "Ingen modifiering av icke-originaldelar.",
+        "Ingen slipning eller slipning med metallverktyg.",
+        "Ingen lagring vid extrema temperaturer som ugnar eller frysmiljöer."
+      ]
+    },
+    "protocol": {
+      "title": "Nödprotokoll",
+      "bodyBefore": "Om du upptäcker sprickor eller hör ovanliga ljud:",
+      "stop": "Sluta cykla omedelbart.",
+      "bodyAfter": "Kontrollera hjulet noggrant efter en krasch, även om inga skador syns.",
+      "button": "Öppna Avancerad garantipolicy"
+    }
+  }
+}

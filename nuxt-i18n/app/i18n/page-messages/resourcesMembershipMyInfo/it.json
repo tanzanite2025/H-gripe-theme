@@ -1,0 +1,26 @@
+{
+  "title": "La mia iscrizione",
+  "intro": "Visualizza il tuo profilo, il livello di iscrizione, il saldo punti, i coupon e gli strumenti di garanzia.",
+  "seoTitle": "La mia iscrizione - Punti e vantaggi",
+  "seoDescription": "Visualizza il profilo del tuo membro, il livello fedeltà, il saldo punti, i coupon e gli strumenti di garanzia.",
+  "feedbackTitle": "Condividi il tuo feedback sulle informazioni sulla tua iscrizione",
+  "feedbackSubtitle": "Dicci se i dettagli dell'account, i vantaggi, i coupon o gli strumenti di garanzia sono chiari.",
+  "benefits": {
+    "title": "I miei vantaggi",
+    "level": "Livello",
+    "levelDesc": "Il tuo livello di abbonamento riflette l'attività accumulata e sblocca le regole dei vantaggi collegati a quel livello.",
+    "discountRate": "Tasso di sconto",
+    "discountRateDesc": "Lo sconto sul prezzo a livello di membro configurato nel backend.",
+    "coupons": "Buoni"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Ordinario",
+      "bronze": "Bronzo",
+      "silver": "Argento",
+      "gold": "Oro",
+      "platinum": "Platino",
+      "diamond": "Diamante"
+    }
+  }
+}

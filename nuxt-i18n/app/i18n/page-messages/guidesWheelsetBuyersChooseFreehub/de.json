@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "Wählen Sie Ihren Freilaufkörper aus.",
+    "body": "Eine umfassende Anleitung zur Abstimmung Ihres Freilaufs mit Ihren Antriebsstrangkassetten (Shimano, SRAM, Campagnolo). Der Freilauf ist eine Wahl für die Kompatibilität mit dem Kernrad und sollte vor der Bestellung oder dem Bau bestätigt werden; Ein Ersatzkörper hilft erst, wenn Nabenschnittstelle und Kassettenstandard bekannt sind."
+  },
+  "guideIntro": {
+    "title": "So wählen Sie den richtigen Freilauf aus",
+    "body": "Befolgen Sie diese Schritte, bevor Sie einen Laufradsatz-Freilauf auswählen. Der Kassettenstandard und das kleinste Ritzel sind wichtiger als die Marke des Schaltwerks.",
+    "step1": {
+      "title": "Identifizieren Sie die Marke des Antriebsstrangs.",
+      "body": "Wählen Sie die auf der Kassette oder Gruppe aufgedruckte Marke aus, z. B. Shimano, SRAM, Campagnolo, L-TWOO, SENSAH, microSHIFT, SUNSHINE, ZTTO oder Wheeltop."
+    },
+    "step2": {
+      "title": "Wählen Sie die Kassettenspezifikation.",
+      "body": "Passen Sie die Geschwindigkeit und den Zahnbereich an, insbesondere das kleinste Zahnrad: 10T, 11T oder 9T. Das kleinste Zahnrad bestimmt, welche Freilaufstandards physikalisch passen."
+    },
+    "step3": {
+      "title": "Lesen Sie das Ergebnis.",
+      "body": "Überprüfen Sie die empfohlenen Freilauf-, Distanz- oder Adapteranforderungen sowie die mechanischen Hinweise, bevor Sie eine Radsatzkonfiguration auswählen."
+    },
+    "identifyTitle": "Wo finden Sie die Kassetteninformationen?",
+    "identifyBody": "Achten Sie auf die Marke, das Modell, die Geschwindigkeit und den Zahnbereich, die auf der Rückseite der Kassette oder dem Sicherungsring eingestanzt oder auf der Kassettenverpackung aufgedruckt sind. Die Gravur kann klein und schwer lesbar sein.",
+    "photoTitle": "Wenn die Markierung schwer zu lesen ist",
+    "photoBody": "Machen Sie ein klares Foto der Kassette von der Seite und von hinten, einschließlich des Sicherungsrings und des größten Zahnrads. Der Support kann Ihnen dabei helfen, die Spezifikation zu ermitteln, bevor Sie sich für einen Freilauf entscheiden.",
+    "chatButton": "Fragen Sie den Support nach meiner Kassette"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "Shimano-Ökosystem",
+      "cards": {
+        "microSpline": {
+          "caption": "Für MTB 12-Gang",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "Für Straße 11/12-Gang",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "Für MTB 8-11-Gang",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "Kompatibilitäts-Spickzettel",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): Notwendig für Shimano 12-fach MTB-Kassetten (10T Start). Nicht abwärtskompatibel.",
+        "hyperglide": "HG (HyperGlide): Der Goldstandard seit Jahrzehnten. Passend für 8-11-Gang-MTB- und 8-12-Gang-Straßenkassetten. Hinweis: Road 11sp HG-Freiläufe sind länger; erfordern einen 1.85-mm-Abstandshalter für MTB-Kassetten."
+      }
+    },
+    "sram": {
+      "title": "SRAM-Ökosystem",
+      "cards": {
+        "xd": {
+          "caption": "Für MTB 11/12-Gang",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "Für Straße 12-Gang",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "Kompatibilitäts-Spickzettel",
+      "cheatsheet": {
+        "xd": "XD: Kompaktes Design für MTB-Kassetten mit einem 10T kleinen Ritzel.",
+        "xdr": "XDR: Straßenversion des XD, 1.85 mm länger. Kann XD-Kassetten mit einem 1.85-mm-Abstandshalter verwenden. Entwickelt für 12-Gang-AXS-Straßengruppen."
+      }
+    },
+    "campagnolo": {
+      "title": "Campagnolo-Ökosystem",
+      "cards": {
+        "n3w": {
+          "caption": "Für 13-Gang / Gravel",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Klassische Straße",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "Kompatibilitäts-Spickzettel",
+      "cheatsheet": {
+        "n3w": "N3W: Der zukünftige Standard. Heimisch für Ekar 13sp. Passt mit einem Adapter auf ältere 10-12-fach-Kassetten.",
+        "classic": "Classic: Der traditionelle Spline für Super Record, Record, Chorus (11/12sp)."
+      }
+    }
+  },
+  "seo": {
+    "title": "Leitfaden zur Kompatibilität von Freilaufkörpern für Fahrräder: HG-11, Micro Spline, XD, XDR und N3W",
+    "description": "Überprüfen Sie die Kompatibilität von Shimano-, SRAM-, Campagnolo- und Drittanbieter-Kassetten, die Anforderungen an 1.85-mm-Abstandshalter und die Regeln für die mechanische Montage, bevor Sie sich für einen Laufradsatz-Freilaufkörper entscheiden.",
+    "howToName": "So überprüfen Sie die Passform einer Fahrradkassette und eines Freilaufkörpers",
+    "howToStep1Name": "Identifizieren Sie die Kassette",
+    "howToStep1Text": "Bestätigen Sie die Kassettenmarke, die Geschwindigkeit, das kleinste und das größte Zahnrad anhand des Kassettenetiketts oder der Herstellerspezifikation.",
+    "howToStep2Name": "Entspricht dem Freilaufstandard",
+    "howToStep2Text": "Verwenden Sie die Kompatibilitätsmatrix, um HG-11, HG, Micro Spline, XD, XDR, N3W oder Campagnolo Classic an die Kassette anzupassen.",
+    "howToStep3Name": "Installieren Sie den erforderlichen Abstandshalter oder Adapter",
+    "howToStep3Text": "Installieren Sie den angegebenen Abstandshalter an der Innenbasis des Freilaufs oder verwenden Sie die AC21-N3W-Adapterhülse und den verlängerten Sicherungsring, wenn die Regel dies erfordert.",
+    "datasetDescription": "Ein versionierter Datensatz mit Kompatibilitätsregeln für {count} Fahrradkassetten, Freilaufkörper und Abstandshalter."
+  },
+  "reference": {
+    "standardsTitle": "Technische Referenz: Freilaufstandards und Gruppensätze",
+    "standardsHeaders": {
+      "type": "Typ",
+      "groupsets": "Beispielgruppensätze",
+      "features": "Funktionen"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "MTB 12-Gang-spezifisch; unterstützt 10T-Zahnrad."
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "Rennrad/MTB der Einstiegsklasse (11–32 Zähne)."
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "Der gebräuchlichste Standard. Starke Kreuzkompatibilität."
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s, unterstützt 10T-Zahnrad, leicht."
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "Road 12s-spezifisch, 1.85 mm länger als XD."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "Native 13s. Passend für 10-12s mit Adapter."
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "Nur traditionelle 11er-Straße. Keine 12/13s-Unterstützung."
+      }
+    ],
+    "matrixTitle": "Technische Referenz: Kompatibilitäts- und Abstandshaltermatrix",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "Freilaufkörper",
+      "cassette": "Kassette",
+      "spacer": "Abstandshalter erforderlich?",
+      "mechanicalFact": "Hinweis zur mechanischen Ausstattung",
+      "source": "Quelle"
+    },
+    "sourceLabel": "Herstellerreferenz",
+    "knowledgeAsOf": "Kompatibilitätsregeln überprüft bis {date}. Hierbei handelt es sich um eine versionierte Wissensdatenbank, nicht um eine Live-Herstellersuche.",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "Nein",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1 mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85 mm",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "Nein",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "Nein",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "Nein",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "Nein",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "Nein",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85 mm",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "Nein",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "AC21-N3W-Adapter",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75 mm Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

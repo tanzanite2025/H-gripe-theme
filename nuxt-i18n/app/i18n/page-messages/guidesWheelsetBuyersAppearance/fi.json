@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Miksi suosittelemme laserkaiverrettuja logoja",
+    "body": "Useimmissa vakiotilauksissa laserkaiverrus on tärkein suosituksemme. Se on ympäristöystävällinen, pysyvä ja huomattavasti nopeampi valmistaa - lyhentää toimitusaikoja 5-7 päivällä verrattuna räätälöityihin maali- tai vesitarroihin.",
+    "button": "Tutustu kudonta- ja viimeistelyvaihtoehtoihin"
+  },
+  "decals": {
+    "title": "Räätälöidyt tarrat",
+    "body": "Suunnittelutiimimme auttaa luomaan yksilöllisiä grafiikoita näillä vaihtoehdoilla:",
+    "items": [
+      "Vesisiirtokuvat (monimutkaisiin värikuvioihin)",
+      "Irrotettavat vinyylitarrat",
+      "Mukautetut fontit ja sijainnit"
+    ],
+    "note": "Sopii näyttäviin grafiikoihin ja joukkueen omiin väreihin."
+  },
+  "laser": {
+    "title": "Laserkaiverrus",
+    "badge": "Ympäristöystävällinen",
+    "body": "Kestävän kehityksen valintamme. Tarkka etsaus tyylikkäässä vaaleanharmaassa sävyssä.",
+    "items": [
+      "Säilyttää rakenteellisen eheyden",
+      "Ei muovi-/vinyylijätettä",
+      "Nopein tuotantoaika"
+    ],
+    "note": "Hienovarainen, ensiluokkainen ja pysyvä."
+  },
+  "gallery": {
+    "title": "Laserkaiverrusgalleria",
+    "detailAlt": "Hiilireunus, jossa räätälöity laserkaiverrettu logoyksityiskohta",
+    "detailCaption": "Yksityiskohtainen näkymä",
+    "processAlt": "Lähikuva hiilivanteen laserkaiverrusprosessista",
+    "processCaption": "Prosessi lähikuva",
+    "finishedAlt": "Erilaisia ​​esimerkkejä hiilivanteen laserkaiverretusta grafiikasta",
+    "finishedCaption": "Valmis vaikutus"
+  },
+  "advanced": {
+    "title": "Edistyneet vaihtoehdot: hiilikuidun kudos ja pintakäsittely",
+    "badge": "OEM/tiimeille",
+    "body": "Suunnitteletko pitkäaikaista projektia tai kiekkoja koko joukkueelle? Erotu vakiologoista yksilöllisillä hiilikuitukudoksilla ja pintakäsittelyillä.",
+    "matteAlt": "Hiilivanteen pintakäsittelyyksityiskohta 1",
+    "matteCaption": "Mattapinta",
+    "glossyAlt": "Hiilivanteen pintakäsittelyyksityiskohta 2",
+    "glossyCaption": "Kiiltävä viimeistely"
+  }
+}

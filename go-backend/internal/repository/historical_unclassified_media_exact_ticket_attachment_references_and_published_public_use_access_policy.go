@@ -45,7 +45,7 @@ func (r *MediaRepository) HistoricalUnclassifiedMediaRequiresConversationAccess(
 	}
 	for _, scan := range []mediaAssetReferenceScanner{
 		r.productCategoryImageReferences, r.productBrandLogoReferences, r.productMediaReferences,
-		r.productRichTextMediaAttributeReferences, r.productAndTemplateOptionSwatchReferences,
+		r.productRichTextMediaAttributeReferences, r.carbonRimSelectableOptionImageReferences, r.productAndTemplateOptionSwatchReferences,
 		r.galleryReferences, r.faqReferences, r.postReferences, r.websiteProfileSettingMediaReferences, r.workbenchFeedImageReferences,
 	} {
 		references, err := scan(query)

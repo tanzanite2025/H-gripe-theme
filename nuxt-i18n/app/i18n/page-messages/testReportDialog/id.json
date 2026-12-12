@@ -1,0 +1,8 @@
+{
+  "title": "Detail pengujian",
+  "open": "Lihat secara terpisah",
+  "openTest": "Lihat secara terpisah: {test} detail",
+  "loading": "Memuat detail pengujian…",
+  "loadError": "Tidak dapat memuat detail pengujian. Silakan coba lagi.",
+  "retry": "Coba lagi"
+}

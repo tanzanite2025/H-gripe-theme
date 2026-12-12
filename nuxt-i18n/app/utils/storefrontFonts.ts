@@ -6,6 +6,7 @@ export const storefrontFontFamily = 'MapleUILatin, MapleUICJK'
 export const storefrontLatinFontFamily = storefrontFontFamily
 export const storefrontMapleUIFontFamily = storefrontFontFamily
 export const storefrontLatinAccentFontFamily = `MapleUICoverageNotoSansLatinAccents, ${storefrontFontFamily}`
+export const storefrontCyrillicFontFamily = `MapleUICoverageNotoSansCyrillic, ${storefrontFontFamily}`
 export const storefrontArabicFontFamily = `MapleUICoverageNotoSansArabic, ${storefrontFontFamily}`
 export const storefrontDevanagariFontFamily = `MapleUICoverageNotoSansDevanagari, ${storefrontFontFamily}`
 export const storefrontThaiFontFamily = `MapleUICoverageNotoSansThai, ${storefrontFontFamily}`
@@ -23,7 +24,8 @@ type StorefrontFontPreloadLink = {
 const storefrontLatinFontPreloadPath = '/fonts/MapleUI-Latin.00af3fec5b34.woff2'
 const storefrontFontPreloadPathByShard: Record<LocaleFontFamily, string> = {
   latin: storefrontLatinFontPreloadPath,
-  'latin-accent': '/fonts/MapleUI-Coverage-NotoSans-Latin-Accents.e645edc952b6.woff2',
+  'latin-accent': '/fonts/MapleUI-Coverage-NotoSans-Latin-Accents.a455b7e7ac55.woff2',
+  cyrillic: '/fonts/MapleUI-Coverage-NotoSans-Cyrillic.34a50340ba97.woff2',
   'maple-ui': storefrontLatinFontPreloadPath,
   arabic: '/fonts/MapleUI-Coverage-NotoSans-Arabic.ce85091f0209.woff2',
   devanagari: '/fonts/MapleUI-Coverage-NotoSans-Devanagari.3b3cae4d2600.woff2',
@@ -31,6 +33,7 @@ const storefrontFontPreloadPathByShard: Record<LocaleFontFamily, string> = {
 }
 const storefrontAdditionalFontPreloadPathByShard: Partial<Record<LocaleFontFamily, string>> = {
   'latin-accent': storefrontFontPreloadPathByShard['latin-accent'],
+  cyrillic: storefrontFontPreloadPathByShard.cyrillic,
   arabic: storefrontFontPreloadPathByShard.arabic,
   devanagari: storefrontFontPreloadPathByShard.devanagari,
   thai: storefrontFontPreloadPathByShard.thai,
@@ -40,6 +43,7 @@ const storefrontFirstViewportCjkFontPreloadPathsByLocale: Readonly<Partial<Recor
 export const storefrontFontFamilyByShard: Record<LocaleFontFamily, string> = {
   latin: storefrontLatinFontFamily,
   'latin-accent': storefrontLatinAccentFontFamily,
+  cyrillic: storefrontCyrillicFontFamily,
   'maple-ui': storefrontMapleUIFontFamily,
   arabic: storefrontArabicFontFamily,
   devanagari: storefrontDevanagariFontFamily,

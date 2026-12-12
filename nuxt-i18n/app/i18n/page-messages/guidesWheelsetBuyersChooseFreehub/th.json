@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "เลือกตัวฟรีฮับของคุณ",
+    "body": "คู่มือที่ครอบคลุมในการจับคู่ดุมล้อฟรีของคุณกับตลับระบบขับเคลื่อน (Shimano, SRAM, Campagnolo) ดุมล้อฟรีคือตัวเลือกความเข้ากันได้ของล้อหลัก และควรได้รับการยืนยันก่อนสั่งซื้อหรือสร้าง ตัวอะไหล่จะช่วยได้ก็ต่อเมื่อทราบอินเทอร์เฟซฮับและมาตรฐานคาสเซ็ตต์แล้วเท่านั้น"
+  },
+  "guideIntro": {
+    "title": "วิธีเลือกดุมล้อฟรีที่ถูกต้อง",
+    "body": "ทำตามขั้นตอนเหล่านี้ก่อนเลือกดุมล้อฟรี มาตรฐานของตลับเกียร์และฟันเฟืองที่เล็กที่สุดมีความสำคัญมากกว่ายี่ห้อตีนผี",
+    "step1": {
+      "title": "ระบุแบรนด์ระบบขับเคลื่อน",
+      "body": "เลือกแบรนด์ที่พิมพ์บนคาสเซ็ตต์หรือกรุ๊ปเซ็ต เช่น Shimano, SRAM, Campagnolo, L-TWOO, SENSAH, microSHIFT, SUNSHINE, ZTTO หรือท็อปล้อ"
+    },
+    "step2": {
+      "title": "เลือกข้อมูลจำเพาะของคาสเซ็ต",
+      "body": "จับคู่ความเร็วและช่วงฟัน โดยเฉพาะฟันเฟืองที่เล็กที่สุด: 10T, 11T หรือ 9T ฟันเฟืองที่เล็กที่สุดจะเป็นตัวกำหนดว่ามาตรฐานดุมล้อหลังใดที่สามารถรองรับได้"
+    },
+    "step3": {
+      "title": "อ่านผลลัพธ์",
+      "body": "ตรวจสอบข้อกำหนดดุมล้อ ตัวเว้นระยะ หรืออะแดปเตอร์ที่แนะนำ และหมายเหตุเกี่ยวกับกลไกก่อนเลือกการกำหนดค่าชุดล้อ"
+    },
+    "identifyTitle": "จะหาข้อมูลคาสเซ็ตได้จากที่ไหน",
+    "identifyBody": "มองหายี่ห้อ รุ่น ความเร็ว และช่วงฟันที่ประทับไว้ที่ด้านหลังของกลักกระดาษหรือแหวนล็อค หรือพิมพ์อยู่บนบรรจุภัณฑ์ของกลักกระดาษ การแกะสลักอาจมีขนาดเล็กและอ่านยาก",
+    "photoTitle": "หากเครื่องหมายอ่านยาก",
+    "photoBody": "ถ่ายภาพคาสเซ็ตให้ชัดเจนจากด้านข้างและด้านหลัง รวมถึงวงแหวนล็อคและฟันเฟืองที่ใหญ่ที่สุด ฝ่ายสนับสนุนสามารถช่วยระบุข้อมูลจำเพาะก่อนที่คุณจะเลือกฟรีฮับ",
+    "chatButton": "สอบถามการสนับสนุนเกี่ยวกับเทปของฉัน"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "ระบบนิเวศShimano่",
+      "cards": {
+        "microSpline": {
+          "caption": "สำหรับ MTB 12 สปีด",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "สำหรับถนน 11/12-Speed",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "สำหรับความเร็ว MTB 8-11",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "สูตรความเข้ากันได้",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): จำเป็นสำหรับเทป Shimano 12 สปีด MTB (สตาร์ท 10T) เข้ากันไม่ได้แบบย้อนหลัง",
+        "hyperglide": "HG (HyperGlide): มาตรฐานทองคำที่มีมานานหลายทศวรรษ เหมาะกับเทปคาสเซ็ต 8-11sp MTB และ 8-12sp Road หมายเหตุ: ฮับฟรีของ Road 11sp HG นั้นยาวกว่า ต้องใช้ตัวเว้นระยะ 1.85 มม. สำหรับเทป MTB"
+      }
+    },
+    "sram": {
+      "title": "ระบบนิเวศ SRAM",
+      "cards": {
+        "xd": {
+          "caption": "สำหรับ MTB 11/12-Speed",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "สำหรับถนน 12 สปีด",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "สูตรความเข้ากันได้",
+      "cheatsheet": {
+        "xd": "XD: การออกแบบกะทัดรัดสำหรับเทปคาสเซ็ต MTB ที่มีฟันเฟืองขนาดเล็ก 10T",
+        "xdr": "XDR: XD รุ่น Road ยาวกว่า 1.85 มม. สามารถใช้เทป XD ด้วยตัวเว้นระยะ 1.85 มม. ออกแบบมาสำหรับกลุ่มถนน AXS 12 สปีด"
+      }
+    },
+    "campagnolo": {
+      "title": "ระบบเกียร์ของ Campagnolo",
+      "cards": {
+        "n3w": {
+          "caption": "สำหรับ 13 สปีด / ถนนกรวด",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Classic Road",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "สูตรความเข้ากันได้",
+      "cheatsheet": {
+        "n3w": "N3W: มาตรฐานแห่งอนาคต พื้นเมืองสำหรับ Ekar 13sp. ใส่เทป 10-12sp รุ่นเก่าพร้อมอะแดปเตอร์ได้",
+        "classic": "Classic: เส้นสายแบบดั้งเดิมสำหรับ Super Record, Record, Chorus (11/12sp)"
+      }
+    }
+  },
+  "seo": {
+    "title": "คู่มือความเข้ากันได้กับตัวดุมล้อฟรีของจักรยาน: HG-11, Micro Spline, XD, XDR และ N3W",
+    "description": "ตรวจสอบความเข้ากันได้ของ Shimano, SRAM, Campagnolo และตลับเทปของบริษัทอื่น ข้อกำหนดของตัวเว้นระยะ 1.85 มม. และกฎการประกอบกลไกก่อนเลือกตัวดุมอิสระของชุดล้อ",
+    "howToName": "วิธีตรวจสอบคาสเซ็ตจักรยานและตัวดุมฟรีว่าใส่ได้พอดี",
+    "howToStep1Name": "ระบุคาสเซ็ต",
+    "howToStep1Text": "ยืนยันยี่ห้อของคาสเซ็ตต์ ความเร็ว ฟันเฟืองที่เล็กที่สุด และฟันเฟืองที่ใหญ่ที่สุดจากฉลากคาสเซ็ตต์หรือข้อมูลจำเพาะของผู้ผลิต",
+    "howToStep2Name": "จับคู่มาตรฐาน freehub",
+    "howToStep2Text": "ใช้เมทริกซ์ความเข้ากันได้เพื่อจับคู่ HG-11, HG, Micro Spline, XD, XDR, N3W หรือ Campagnolo Classic กับคาสเซ็ต",
+    "howToStep3Name": "ติดตั้งตัวเว้นระยะหรืออะแดปเตอร์ที่จำเป็น",
+    "howToStep3Text": "ติดตั้งตัวเว้นระยะที่ระบุที่ฐานด้านในของดุมล้ออิสระ หรือใช้ปลอกอะแดปเตอร์ AC21-N3W และแหวนล็อคแบบขยายเมื่อกฎต้องการ",
+    "datasetDescription": "ชุดข้อมูลเวอร์ชันของกฎความเข้ากันได้ของเทปจักรยาน {count} ตัวโครงดุมล้อฟรี และตัวเว้นระยะ"
+  },
+  "reference": {
+    "standardsTitle": "ข้อมูลอ้างอิงทางเทคนิค: Freehub Standards & Groupsets",
+    "standardsHeaders": {
+      "type": "พิมพ์",
+      "groupsets": "ตัวอย่าง Groupset",
+      "features": "คุณสมบัติ"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "เฉพาะ MTB 12 สปีด; รองรับฟันเฟือง 10T"
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "ถนนระดับเริ่มต้น/MTB (11-32T)"
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "มาตรฐานทั่วไปที่สุด ความเข้ากันได้ข้ามที่แข็งแกร่ง"
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s รองรับฟันเฟือง 10T น้ำหนักเบา"
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "เฉพาะถนน 12s ยาวกว่า XD 1.85 มม."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "พื้นเมือง 13s เหมาะกับเด็กอายุ 10-12 ปีพร้อมอะแดปเตอร์"
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "ถนน 11s ดั้งเดิมเท่านั้น ไม่รองรับ 12/13s"
+      }
+    ],
+    "matrixTitle": "ข้อมูลอ้างอิงทางเทคนิค: ความเข้ากันได้และเมทริกซ์ Spacer",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "ตัวฟรีฮับ",
+      "cassette": "เทปคาสเซ็ท",
+      "spacer": "จำเป็นต้องใช้ตัวเว้นวรรคหรือไม่?",
+      "mechanicalFact": "หมายเหตุเกี่ยวกับการประกอบเครื่องกล",
+      "source": "แหล่งที่มา"
+    },
+    "sourceLabel": "ข้อมูลอ้างอิงของผู้ผลิต",
+    "knowledgeAsOf": "กฎความเข้ากันได้ได้รับการตรวจสอบจนถึง {date} นี่เป็นฐานความรู้ตามเวอร์ชัน ไม่ใช่การค้นหาผู้ผลิตแบบเรียลไทม์",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "เลขที่",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1 มม",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85มม",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "เลขที่",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "เลขที่",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "เลขที่",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "เลขที่",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "เลขที่",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85มม",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "เลขที่",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "อะแดปเตอร์ AC21-N3W",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "Mavic 1.75 มม",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

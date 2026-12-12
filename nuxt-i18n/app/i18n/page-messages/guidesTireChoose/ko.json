@@ -1,0 +1,309 @@
+{
+  "title": "올바른 타이어를 선택하는 방법",
+  "tabs": {
+    "ariaLabel": "타이어 및 림 가이드 섹션",
+    "calculation": "계산",
+    "simulation": "시뮬레이션",
+    "reference": "DT 스위스 참조",
+    "schwalbeReference": "Schwalbe 참조"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe 타이어 및 내부 림 폭 참조",
+    "source": "Schwalbe 발행 · ETRTO 2024 · 2024년 5월",
+    "description": "이 표에는 비교를 위해 타이어 폭과 내부 림 폭의 가능한 조합이 나열되어 있습니다. 나열된 크기는 동일하게 적합한 선택이 아니라 가능한 너비 쌍입니다. 최적의 크기는 계산 탭을 참조하세요.",
+    "hooklessTitle": "후크리스/스트레이트 사이드 림에 대한 타이어 요구사항",
+    "hooklessRestriction": "후크리스 또는 스트레이트 사이드 림은 튜브리스 또는 튜브와 함께 사용되는지 여부에 관계없이 TLE/TLR 타이어(Tubeless Easy/Tubeless Ready)에만 결합할 수 있습니다. 이는 MTB, 그래블/크로스, 시티/투어링 및 로드바이크에 적용됩니다.",
+    "tableCaption": "Schwalbe / ETRTO 2024 가능한 너비 조합",
+    "tireWidthHeader": "타이어 폭(mm)",
+    "rimWidthHeader": "가능한 내부 림 폭(mm)",
+    "manufacturerNote": "원본 참고 사항: 항상 림 제조업체의 최대 공기압과 타이어 유형(튜브리스/튜브 유형) 사양을 고려하십시오.",
+    "originalPageTitle": "원본 PDF 차트",
+    "originalPageAlt": "Schwalbe의 ETRTO 2024 가능한 타이어 및 내부 림 너비 조합: 타이어 너비 행 13개, 림 너비 열 19개, 후크리스 타이어 요구 사항 및 2024년 5월 발행일",
+    "originalPageCaption": "원본 Schwalbe 차트 · ETRTO Standard 2024 · 2024년 5월",
+    "datasetName": "Schwalbe, ETRTO 2024 출시 가능한 타이어 및 내부 림 폭 조합",
+    "datasetDescription": "Schwalbe의 2024년 5월 PDF에서 복사된 13개의 가능한 조합 행, 20~132mm 타이어 폭 및 15~100mm 내부 림 폭을 포함합니다. 이 참조는 원래의 후크 없는 TLE/TLR 요구 사항 및 제조업체 참고 사항을 유지합니다."
+  },
+  "engineering": {
+    "eyebrow": "페어링 미리보기",
+    "title": "타이어 및 림 핏 시뮬레이션",
+    "description": "림 시스템, 내부 너비 및 타이어 너비를 선택하여 해당 페어링의 비율과 핏 상태를 확인하세요. 피팅 규칙은 자동으로 일치하며 다이어그램은 선택한 치수를 유지합니다.",
+    "sourceBadge": "단면 및 맞춤 상태",
+    "board": {
+      "statusSource": "너비 페어링: ISO 5775-1:2023 · 다이어그램은 선택한 조합",
+      "status": {
+        "badges": {
+          "critical": "[WARN] 모델 블록 · 참조 범위 외부",
+          "recommended": "[OK] 최적의 스위트 스팟",
+          "reference": "[경고] 경고 · 공차 범위"
+        },
+        "criticalBelow": "모델 블록: {tireWidth} mm 타이어는 {tireWidth} mm 림에 대한 모델의 {tireWidth} mm 출발선 아래에 있으므로 이 결과를 설치 승인으로 사용해서는 안 됩니다. 후크리스 시스템에는 정확한 림 및 타이어 제조업체의 TLE/후크리스 호환성 확인도 필요합니다.",
+        "criticalAbove": "모델 블록: {tireWidth} mm 타이어는 {tireWidth} mm 림에 대한 모델의 {tireWidth} mm 제한을 초과하므로 이 결과를 설치 승인으로 사용해서는 안 됩니다. 제조업체의 정확한 림, 타이어 및 프레임 제한을 확인하십시오.",
+        "recommended": "{rimWidth} mm 림과 {rimWidth}C 타이어는 모델의 권장 창({rimWidth}–{rimWidth} mm) 내부에 위치하여 비드에 균일한 하중과 보다 안정적인 섹션 전환을 제공합니다.",
+        "reference": "{rimWidth} mm 림과 {rimWidth}C 타이어는 엔지니어링 참조 범위({rimWidth}–{rimWidth} mm) 내부에 있고 선호하는 최적 지점 외부에 있습니다. {rimWidth} 바 압력 제한을 준수하고 정확한 모델 문서를 확인하십시오.",
+        "empty": "안전 상태를 보려면 유효한 정수 타이어 폭을 입력하세요."
+      },
+      "metrics": {
+        "pressureLabel": "압력 기준",
+        "pressureNote": "모델 참조 전용 · 림 또는 타이어 제조업체의 제한이 아님",
+        "tubeLabel": "권장 내부 튜브",
+        "certificationLabel": "타이어 호환성 요구 사항",
+        "certification": {
+          "hookless": "TLE/후크리스 호환성 확인",
+          "hooked": "TC/클린처 호환성 확인"
+        },
+        "certificationNote": {
+          "hookless": "정확한 림 및 타이어 제조업체 문서를 따르십시오.",
+          "hooked": "정확한 림 및 타이어 제조업체 문서를 따르십시오."
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (또는 Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (또는 Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (또는 Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "정확한 타이어 크기에 맞는 스노우/팻바이크 튜브"
+        }
+      },
+      "aero": {
+        "title": "에어로 혁신: 105% 플러시 규칙 및 타이어 폭 계산",
+        "source": "JOSH POERTNER / SILCA wind-tunnel principle",
+        "intro": "ISO 5775 및 ETRTO는 일반 치수 장착의 기초를 제공합니다. 에어로 타겟은 가장 좋은 너비를 선택하는 데 도움이 됩니다. 105% 관계는 30C까지만 적용되며 입력된 밀리미터 값은 타이어 폭으로 직접 사용됩니다.",
+        "cards": {
+          "bulbTire": {
+            "title": "① 벌브 타이어 에어로 고장",
+            "formula": "림의 최대 외부 너비보다 넓은 타이어",
+            "body": "숄더가 바깥쪽으로 굴러가고 흐름이 일찍 분리되며 림이 에어로 이점을 많이 잃습니다. 측풍 반응도 덜 안정적일 수 있습니다."
+          },
+          "ruleOf105": {
+            "title": "② 105% 에어로 플러시 규칙",
+            "formula": "타이어 폭 ≒ 최대 림 외부 폭 × 1.05",
+            "body": "타이어가 림의 최대 외부 폭보다 약 5% 더 넓으면 측벽 전환이 수평에 더 가까워지고 흐름이 보다 완전한 눈물방울 부분에 부착된 상태를 유지할 수 있습니다."
+          },
+          "modernSweetSpot": {
+            "title": "③ 현대적인 후크리스 로드 최적의 장소",
+            "formula": "내부 폭 23~25mm, 타이어 28~32mm",
+            "body": "현대식 더 넓은 림은 비드 지지력, 구름 저항 및 공기역학적 전환이 함께 작동하는 엔지니어링 창을 좁힙니다. 광범위한 차트는 모델별 제한을 대체할 수 없습니다."
+          }
+        },
+        "formulaLabel": "타이어 폭과 림 외부 폭 관계:",
+        "currentPairing": "현재 림: {rimWidth} mm 내부 너비 + 측면당 약 {rimWidth} mm = 약 {rimWidth} 외부 너비; 105% 에어로 타겟 타이어 폭 = {rimWidth} × 1.05 ≒ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "빈번한 실패 모드 및 워크샵 수업",
+        "source": "워크샵 및 판매 후 실패 내역",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "트랩 01 · 고위험 조건",
+            "title": "후크리스 림에 튜브가 달린 일반 클린처 장착 → 갑자기 풀림",
+            "body": "튜브를 추가한다고 해서 일반 클린처에 부족한 비드 인장 강도가 생기는 것은 아닙니다. 후크가 없는 직선형 벽에는 여전히 압력과 측면 하중을 견딜 수 있는 기계적 후크가 없습니다.",
+            "rule": "규칙: 후크리스 림에는 TLE/후크리스 승인을 받은 타이어가 필요합니다."
+          },
+          "emptyTpuInflation": {
+            "number": "트랩 02 · 망가진 튜브",
+            "title": "공중에서 TPU 튜브를 팽창 → 영구적인 돌출",
+            "body": "무부하 TPU 튜브는 과도하게 팽창되면 돌이킬 수 없는 얇은 반점과 돌출이 발생할 수 있습니다. 일단 설치되면 울퉁불퉁한 벽은 첫 번째 라이딩에서 실패할 수 있습니다.",
+            "rule": "규칙: 튜브가 타이어 내부에 들어가기 전에 0.3bar(4.3PSI) 미만을 유지하십시오. 빈 CO2 폭발로 테스트하지 마십시오."
+          },
+          "oldSealantResidue": {
+            "number": "트랩 03 · 느린 누출",
+            "title": "긴급시 건조된 실런트 방치 TPU 전환 → 마모 마모",
+            "body": "타이어가 굴러가고 휘어질 때 건조된 라텍스와 모래는 얇은 TPU 벽에 사포처럼 작용하여 짧은 주행 시간 내에 누출이 발생하는 경우가 많습니다.",
+            "rule": "규칙: 튜브를 삽입하기 전에 케이스에서 건조된 실란트와 모래를 모두 닦아냅니다."
+          },
+          "co2ColdBrittle": {
+            "number": "트랩 04 · 냉간 골절",
+            "title": "CO2 카트리지를 공격적으로 사용 → 취약한 TPU 밸브",
+            "body": "급격한 CO2 팽창으로 인해 온도가 크게 저하됩니다. 플라스틱 밸브 베이스는 차가운 가스 펄스로 인해 부서지기 쉬운 파손에 더 취약합니다.",
+            "rule": "규칙: 가능하면 핸드 펌프를 사용하십시오. 조절기와 느린 방출을 통해 CO2를 사용합니다."
+          },
+          "metalLever": {
+            "number": "트랩 05 · 망가진 카본 림",
+            "title": "금속 레버로 타이어를 꽉 조이는 행위 → 후크리스 벽 손상",
+            "body": "직선 후크리스 립에는 점하중을 분산시키는 후크 곡선이 없습니다. 금속 레버는 카본 엣지를 찌그러뜨리거나 박리할 수 있습니다.",
+            "rule": "규칙: 절대로 금속 레버를 사용하지 마십시오. 양쪽 구슬을 중앙으로 잘 밀어서 둘레를 풀어줍니다."
+          },
+          "beadPinch": {
+            "number": "트랩 06 · WOBBLE AND PINCH",
+            "title": "비드 시트 끼임 → 타이어가 안전 스텝에 고정되지 않음",
+            "body": "갇힌 튜브로 인해 타이어가 고르게 안착되지 않습니다. 압력이 가해지면 흔들리고 천천히 누출될 수 있습니다.",
+            "rule": "규칙: 약 1.0bar에서 멈춘 다음 최종 공기 주입 전에 림 라인을 전체적으로 검사합니다."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "림 시스템",
+    "rimSystems": {
+      "hookless": "후크리스 TSS",
+      "hooked": "Hooked TC"
+    },
+    "rimInnerWidthLabel": "림 내부 너비",
+    "rimWidthPickerDescription": "실제 림 내부 너비를 선택하여 단면을 미리 보고 선택한 타이어와의 맞춤 상태를 확인하세요.",
+    "tireWidthPresetsLabel": "타이어 폭",
+    "verdicts": {
+      "recommended": {
+        "badge": "추천창 내부",
+        "title": "이 페어링은 권장 창 내부에 있습니다."
+      },
+      "reference": {
+        "badge": "일반 참조 범위",
+        "title": "이 쌍은 일반 참조 범위 내에 있습니다."
+      },
+      "critical": {
+        "badge": "기준 범위 외부",
+        "title": "이 페어링은 일반 참조 범위를 벗어났습니다."
+      }
+    },
+    "reasons": {
+      "below_minimum": "ISO 폭 표는 {allowedMin} mm 림에 대한 {allowedMin} mm 타이어 폭에서 시작됩니다. 선택한 {allowedMin} mm가 해당 제한보다 낮습니다.",
+      "above_maximum": "ISO 폭 테이블은 {allowedMax} mm 림에 대한 {allowedMax} mm 타이어 폭으로 끝납니다. 선택한 {allowedMax} mm가 해당 제한을 초과합니다.",
+      "recommended_window": "이 쌍은 {recommendedMin}–{recommendedMin} mm 권장 창과 {recommendedMin}–{recommendedMin} mm의 ISO 일반 범위 내에 있습니다.",
+      "reference_window": "이 쌍은 {allowedMin}–{allowedMin} mm의 ISO 일반 범위 내에 있습니다. 권장 창은 {allowedMin}–{allowedMin}mm입니다.",
+      "no_recommended_window": "이 쌍은 {allowedMin}–{allowedMin}mm의 ISO 일반 범위 내에 있습니다. 이 용도에는 권장되는 타이어 폭이 없습니다.",
+      "transitional_rim": "이 쌍은 {allowedMin}–{allowedMin}mm의 ISO 일반 범위 내에 있습니다. 기존 권장 규칙은 19mm TSS를 전환 크기로 처리하고 최상의 페어링을 제공하지 않습니다."
+    },
+    "metrics": {
+      "allowedRange": "일반 장착 범위(ISO)",
+      "recommendedRange": "권장 창",
+      "tireWidth": "타이어 폭(입력)",
+      "rimOuterWidthEstimate": "예상 림 외부 너비(측면당 약 {wallThickness} mm)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≒ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105% 에어로 타겟 림 외부 폭(타이어 폭 ¼ 1.05)",
+      "aeroTargetTireWidth": "105% 에어로 타겟 타이어 폭(림 외부 폭 × 1.05)"
+    },
+    "resultNote": "림 외부 너비는 내부 너비에 측면당 약 3mm를 더하여 추정됩니다. 실제 프로파일과 가장 넓은 지점은 다양하므로 림 제조업체가 명시한 너비를 사용하십시오. 이 결과는 엔지니어링 참조 모델에서 나온 것입니다. 모델 제한, 압력 제한 및 설치 요구 사항에 대한 정확한 림, 타이어, 휠셋 및 프레임 문서를 확인하십시오.",
+    "emptyTitle": "미리 볼 페어링을 선택하세요",
+    "emptyDescription": "림 시스템, 내부 너비 및 타이어 너비를 선택하여 선택한 페어링의 핏 상태를 확인하세요.",
+    "loadingTitle": "이 조합을 계산하는 중",
+    "loadingDescription": "엔지니어링 계산이 완료되면 결과 및 단면 다이어그램이 업데이트됩니다.",
+    "diagramTitle": "림 및 타이어 단면 도식",
+    "diagramAlt": "현재 내부 폭과 타이어 폭을 기반으로 한 림과 타이어 단면 도식",
+    "diagramNote": "이 그림은 내부 폭과 타이어-바디 비율을 설명합니다. 이는 측정된 단면이 아니며 제조업체 도면을 대체하지 않습니다.",
+    "diagram": {
+      "badges": {
+        "aero": "105% 에어로 타겟 · 프로젝트 모델",
+        "critical": "기준 범위 밖에서 페어링을 입력했습니다.",
+        "recommended": "권장 창 안에 페어링을 입력했습니다",
+        "reference": "기준 범위 내에서 페어링을 입력했습니다."
+      },
+      "stress": {
+        "outward": "풀림 힘"
+      },
+      "lip": {
+        "tssTitle": "TSS 직선 측벽(비드 후크 없음)",
+        "tssDescription": "유지는 비드-시트 치수와 비드 맞춤에 따라 달라집니다.",
+        "tcTitle": "TC 기계식 비드 후크",
+        "tcDescription": "후크는 비드를 지원합니다. 모델 및 압력 제한을 확인합니다."
+      },
+      "beadCore": {
+        "title": "비드 코어",
+        "description": "비드 치수를 유지하고 비드-시트 맞춤을 지원합니다."
+      },
+      "tireLabels": {
+        "critical": "타이어: {tireWidth} mm(정상 장착 범위 밖)",
+        "recommended": "타이어 : {tireWidth} mm (이 사용의 권장 창 내부)",
+        "reference": "타이어: {tireWidth} mm(일반 기준 범위)"
+      },
+      "footer": {
+        "critical": "선택한 ZZQXPHHIFTSYGQXZ mm 타이어는 {tireWidth} mm 림의 ISO 정상 범위({tireWidth}–{tireWidth} mm)를 벗어났습니다.",
+        "recommended": "입력된 페어링: {rimWidth}mm 림 내부 너비 및 {rimWidth}mm 타이어가 권장 창({rimWidth}–{rimWidth}mm) 내에 있습니다.",
+        "reference": "[ALERT] 호환성 참고: {tireWidth}mm는 {tireWidth}mm 참조 범위({tireWidth}–{tireWidth}mm) 내부에 있고 기본 창 외부에 있습니다.",
+        "reverseRecommended": "이 타이어에 가장 잘 맞는 내부 너비: {options}. 다이어그램은 {options} mm 옵션을 보여줍니다.",
+        "reverseReference": "권장 창을 찾을 수 없습니다. 참조 내부 너비: {options}. 다이어그램은 {options} mm 옵션을 보여줍니다.",
+        "empty": "상태를 보려면 유효한 너비를 입력하세요."
+      }
+    },
+    "examples": {
+      "title": "고정 조합 예",
+      "description": "이러한 고정 조합은 상태 라벨을 설명합니다. 위의 결과는 현재 선택 사항으로 업데이트됩니다.",
+      "critical": {
+        "title": "후크리스 · 내부 폭 25mm × 타이어 28mm",
+        "description": "ISO 테이블은 25mm 림과 29-71mm 타이어를 결합합니다. 28mm는 그 한계보다 낮습니다."
+      },
+      "reference": {
+        "title": "후크리스 · 내부 폭 21mm × 타이어 31mm",
+        "description": "ISO 테이블은 21mm 림과 25-65mm 타이어를 결합합니다. 31mm 타이어는 기존 28~30mm 권장 범위를 벗어나는 정상 범위에 있습니다."
+      },
+      "recommended": {
+        "title": "후크리스 · 내부 폭 25mm × 타이어 32mm",
+        "description": "32mm 타이어는 ISO 정상 범위인 29~71mm와 기존 권장 범위인 30~32mm에 모두 포함됩니다."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "TC 우선에서 TSS를 분리합니다.",
+        "body": "여기서는 두 입력 모두 동일한 공칭 너비 테이블을 사용합니다. TSS와 TC 비드시트 및 타이어 유형 요구사항은 여전히 ​​별도로 확인해야 합니다. 너비 페어링은 정확한 제품 설치 승인을 부여하지 않습니다."
+      },
+      "nominalWidth": {
+        "title": "선택한 너비가 직접 사용됩니다.",
+        "body": "선택한 밀리미터 값은 타이어 폭으로 직접 사용됩니다. 림 내부 너비에 대해서는 다시 넓어지지 않습니다. 실제 치수와 제품 사양을 확인하여 설치하세요."
+      },
+      "aeroProjection": {
+        "title": "105%는 에어로 타겟만 설명합니다.",
+        "body": "여기서의 관계는 림 외부 폭의 약 105%인 타이어 폭입니다. 파생된 림 외부 너비는 모델별 결과, 압력 제한 또는 비드 유지 안전 경계가 아닌 에어로 형상에 대한 표시 참조입니다."
+      }
+    },
+    "checklist": {
+      "title": "설치하기 전에 다음 확인 사항을 완료하십시오",
+      "items": {
+        "exactSpecifications": "Verify the rim model, tire model, ETRTO, BSD, and the manufacturer's compatibility notes.",
+        "pressureLimits": "림, 타이어, 휠셋 및 자전거에서 가장 엄격한 제한을 사용하십시오. 이 모델은 압력 한계를 생성하지 않습니다.",
+        "installationCheck": "팽창 후, 비드 라인이 균일하게 안착되었는지 확인하고, 흔들림이 없는지 검사하고, 프레임과 포크 간격을 확인합니다."
+      }
+    }
+  },
+  "seo": {
+    "title": "타이어 및 림 폭 계산기: ETRTO 2024 호환성 차트",
+    "description": "Find the best tire or rim inner width, check ISO 5775 ranges and simulate hookless fit. Compare DT Swiss and Schwalbe's ETRTO 2024 chart.",
+    "articleSection": "타이어 및 림 크기 참조",
+    "articleBody": "일반 범위는 ISO 5775-1:2023 소스 폭 매트릭스에서 조회되는 반면, 프로젝트 알고리즘은 최적의 크기 하나를 별도로 선택합니다. 사용자는 선택한 페어링을 시뮬레이션할 수 있습니다. 2024년 5월에 게시된 DT Swiss TSS 및 TC 테이블과 Schwalbe의 ETRTO 2024 가능한 조합 차트에는 계산 역할이나 정확한 제품 인증 없이 비교 및 ​​소스 속성을 위한 별도의 참조 탭이 있습니다.",
+    "datasetName": "DT Swiss 비교 매트릭스를 사용한 타이어 및 림 엔지니어링 참조 모델",
+    "datasetDescription": "일반 너비는 ISO 5775-1:2023 소스 매트릭스에서 조회됩니다. 프로젝트 알고리즘은 최적의 크기를 별도로 선택합니다. DT Swiss 테이블은 비교 및 ​​소스 속성에 사용되는 정적 게시 참조 데이터입니다.",
+    "measurementTechnique": "일반 범위는 보간 없이 공칭 타이어 폭과 림 폭 매트릭스를 직접 사용합니다. 최적의 크기는 별도의 프로젝트 규칙을 사용합니다. DT Swiss 행은 해당 참조 섹션에 부속품 계산이나 보간 없이 게시된 대로 표시됩니다.",
+    "tireWidthVariable": "타이어 폭",
+    "rimWidthVariable": "림 내부 너비",
+    "sourceProperty": "소스",
+    "sourceDateProperty": "소스 확인 날짜"
+  },
+  "methodology": {
+    "title": "DT 스위스 비교 노트",
+    "unavailable": "백엔드 참조 매트릭스를 일시적으로 사용할 수 없습니다. 이 페이지에는 방법과 안전 한계가 표시되어 있으며 예제 계산 값을 대체하지 않습니다.",
+    "source": "출처: {source}; {source}에서 확인했습니다.",
+    "provenance": "게시 기준: {provenance}",
+    "body": "DT Swiss 테이블은 게시된 자료의 광범위한 조합을 보여줍니다. 가능한 행과 보간된 값은 비교 참조일 뿐입니다. 위의 엔지니어링 모델을 결정하지 않으며 특정 림, 타이어 또는 휠셋에 대한 인증이 아닙니다. 설치하는 동안 정확한 모델 제한을 따르십시오.",
+    "version": "모델 버전: {modelVersion}. 아래 제한 사항은 동일한 백엔드 계약에서 비롯됩니다.",
+    "limitations": {
+      "modelSpecificCertification": "이는 특정 타이어, 림 모델 또는 휠셋에 대한 인증이 아닌 DT Swiss 참조 차트 결과입니다.",
+      "possibleReferenceStatus": "가능으로 표시된 행은 참조 앵커일 뿐입니다. 권장 사항으로 레이블이 다시 지정되지 않습니다.",
+      "interpolationProjection": "보간된 너비는 차트 행 사이의 수학적 예측이므로 정확한 제조업체 사양과 비교하여 확인해야 합니다.",
+      "displayOnlyMetrics": "입력 타이어 폭과 105% 파생된 목표 림 외부 폭 값은 측정된 치수나 안전 한계가 아닌 표시 참조입니다."
+    }
+  },
+  "standards": {
+    "title": "제조업체 표준",
+    "description": "다음 표는 비교 참조로 후크리스(TSS) 및 후크(TC) 시스템에 대한 DT Swiss 타이어와 림 내부 폭 조합을 보여줍니다. 해당 범위는 광범위한 지침이며 특정 림 및 타이어 모델에 대한 부속품 정보를 대체하지 않습니다. 설치 시 해당 제조업체의 제한 사항을 따르십시오.",
+    "recommended": "권장 조합",
+    "possible": "가능한 조합(참조)",
+    "legendDescription": "권장 조합은 DT Swiss가 선호하는 페어링입니다. 가능한 조합은 차트 참조로 유지됩니다. 권장 사항으로 다시 표시되거나 모델별 인증으로 취급되어서는 안 됩니다.",
+    "hooklessTitle": "후크리스/튜브리스 스트레이트 사이드(TSS)",
+    "hookedTitle": "후크/튜브리스 크로셰(TC)",
+    "captionHookless": "DT 스위스 후크리스 TSS 권장 및 가능한 타이어 폭-림 내부 폭 조합",
+    "captionHooked": "DT Swiss 후크 TC 권장 및 가능한 타이어 폭-림 내부 폭 조합",
+    "headers": {
+      "tireWidthMm": "타이어 폭(mm)",
+      "tireWidthInch": "타이어 폭(인치)",
+      "recommendedRim": "권장 림 내부 폭(mm)",
+      "possibleRim": "가능한 기준 림 내부 너비(mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "소스 차트 이미지",
+    "hooklessAlt": "DT 스위스 후크리스 TSS 림 내부 너비 권장 차트",
+    "hookedAlt": "DT 스위스 후크형 TC 림 내부 너비 권장 차트",
+    "hooklessCaption": "후크리스(TSS)",
+    "hookedCaption": "후크형(TC)"
+  },
+  "helper": {
+    "noneShown": "없음"
+  }
+}

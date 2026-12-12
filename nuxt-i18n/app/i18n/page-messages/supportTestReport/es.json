@@ -1,0 +1,30 @@
+{
+  "title": "Informe de prueba",
+  "sections": "Secciones del informe de prueba",
+  "tabs": {
+    "rim": {
+      "label": "Prueba de llanta",
+      "description": "Documentos de prueba de llantas y referencias de cumplimiento."
+    },
+    "wheelset": {
+      "label": "Prueba de juego de ruedas",
+      "description": "Informes de pruebas de juegos de ruedas y datos de validación."
+    },
+    "tension": {
+      "label": "Tensión",
+      "description": "Objetivos de tensión radial, rangos y controles de construcción."
+    },
+    "assembly": {
+      "label": "Construcción de ruedas y controles de calidad",
+      "authorByline": "Por {author}",
+      "description": "Siga cada paso de construcción de ruedas, desde el entrelazado y el tensado hasta el nivelado, el alivio de tensión y la inspección final. Vea cómo se verifican la tensión, el descentramiento y el plato de los radios.",
+      "searchTitle": "Construcción de ruedas, tensión de radios y controles de calidad",
+      "searchImageAlt": "Comprobación de la tensión de los radios durante el armado y centrado de la rueda",
+      "breadcrumbHome": "Inicio",
+      "structuredDataAssemblyName": "Instrucciones de montaje del juego de ruedas",
+      "structuredDataAssemblyDescription": "Cubre la preparación de componentes, el entrelazado de radios y la instalación de niples, tensado progresivo, nivelado, alivio de tensión e inspección final del descentramiento y el plato de la rueda.",
+      "structuredDataTensionName": "Estándar de tensión de los radios de las ruedas",
+      "structuredDataTensionDescription": "Explica los rangos de referencia de tensión del lado de transmisión según el peso y el uso del ciclista, la diferencia típica entre lados y cómo el taller verifica los límites de tensión y la estabilidad."
+    }
+  }
+}

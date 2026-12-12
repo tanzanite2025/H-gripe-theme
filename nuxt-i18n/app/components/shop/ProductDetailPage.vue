@@ -78,6 +78,7 @@
         </p>
 
         <ProductDetailVariantSelector
+          :locale="locale"
           :variant-choices="variantChoices"
           :variant-option-groups="variantOptionGroups"
           :custom-option-groups="customOptionGroups"
@@ -89,11 +90,16 @@
           @select-custom-option="({ slug, value }) => selectCustomOption(slug, value)"
         />
 
-        <CarbonRimSelectedSalesVariantFacts :specification="selectedVariant?.carbon_rim_specification" />
+        <CarbonRimSelectedSalesVariantFacts
+          :specification="selectedVariant?.carbon_rim_specification"
+          :sku-name="selectedVariant && isCarbonRimSalesVariantSkuNameCustom(selectedVariant) ? selectedVariant.title : ''"
+          :selectable-option-slugs="variantOptionGroups.map(group => group.slug)"
+        />
         <SelectedSalesVariantAxleInterfaceCatalogFacts :variant="selectedVariant" />
  <HubSelectedSalesVariantFacts
           v-if="product.product_type === 'hub'"
           :specification="selectedVariant?.hub_variant_specification"
+          :riding-use-labels="selectedVariant?.hub_riding_use_labels"
           :manufacturer-product-identifier="selectedVariant?.manufacturer_product_identifier"
           :standard-product-identifier="selectedVariant?.standard_product_identifier"
  :axle-interface-standards="selectedVariant?.axle_interface_standards"
@@ -249,6 +255,7 @@ import ProductCarbonRimAppearanceGuideLink from '~/components/shop/product-detai
 import ProductRecommendations from '~/components/shop/ProductRecommendations.vue'
 import ProductReviewsSection from '~/components/shop/ProductReviewsSection.vue'
 import { isMadeToOrderFulfillment } from '~/utils/fulfillmentPresentation'
+import { isCarbonRimSalesVariantSkuNameCustom } from '~/utils/productDetail/carbonRimSalesVariantOptionGroups'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -261,6 +268,7 @@ const {
   productSummaryDescription,
   productImages,
   displayCurrency,
+  locale,
 } = await useProductDetailData()
 
 const {

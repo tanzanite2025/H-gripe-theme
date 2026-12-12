@@ -65,6 +65,12 @@ func TestUploadSpecRegistryContainsCriticalImageContracts(t *testing.T) {
 			aspectRatioLabel:  "1:1",
 		},
 		{
+			code:              SpecProductVariantSwatch,
+			recommendedWidth:  512,
+			recommendedHeight: 512,
+			aspectRatioLabel:  "1:1",
+		},
+		{
 			code:              SpecVisualShowcaseEditorial,
 			recommendedWidth:  1200,
 			recommendedHeight: 1600,
@@ -167,6 +173,19 @@ func TestValidateSpecFileEnforcesVisualAspectRatios(t *testing.T) {
 			code:    SpecVisualShowcaseHomeHero,
 			width:   600,
 			height:  599,
+			wantErr: true,
+		},
+		{
+			name:   "SKU option image accepts square",
+			code:   SpecProductVariantSwatch,
+			width:  512,
+			height: 512,
+		},
+		{
+			name:    "SKU option image rejects non square",
+			code:    SpecProductVariantSwatch,
+			width:   512,
+			height:  500,
 			wantErr: true,
 		},
 		{

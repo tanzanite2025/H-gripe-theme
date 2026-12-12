@@ -234,7 +234,13 @@ const {
   onTyping: handleCustomerTypingEvent,
   onConnected: refreshInbox,
   onRefresh: async (event) => {
-    await fetchConversations({ showLoadingIndicator: false })
+    const isSelectedConversationMessage = selectedConversation.value
+      && Number(event.ticket_id) === Number(selectedConversation.value.id)
+      && event.type === 'conversation.message.created'
+
+    if (!isSelectedConversationMessage) {
+      await fetchConversations({ showLoadingIndicator: false })
+    }
 
     if (!selectedConversation.value || Number(event.ticket_id) !== Number(selectedConversation.value.id)) {
       return
@@ -246,6 +252,7 @@ const {
         clearMessagesWhenRequestFails: false,
         markMessagesAsRead: event.actor?.kind !== 'agent',
       })
+      await fetchConversations({ showLoadingIndicator: false })
     }
     if (event.type === 'conversation.assigned') {
       await fetchContext(selectedConversation.value.id)

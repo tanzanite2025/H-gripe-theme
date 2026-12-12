@@ -105,7 +105,7 @@ func (s *ProductService) validateDedicatedHubUpdate(existing *product.Product, i
 	return s.validateSalesVariantAxleInterfaceCatalogReferences(product.ProductTypeHub, input.Variants, existing)
 }
 
-func (s *ProductService) buildDedicatedHubProductVariants(specification *product.HubSpecification, inputs []ProductVariantInput, currency string) ([]product.ProductVariant, error) {
+func (s *ProductService) buildDedicatedHubProductVariants(specification *product.HubSpecification, inputs []ProductVariantInput, currency string, allowInactiveProduct bool) ([]product.ProductVariant, error) {
 	if err := product.ValidateHubSpecification(specification); err != nil {
 		return nil, fmt.Errorf("%w: %v", ErrProductSpecInvalid, err)
 	}
@@ -136,7 +136,7 @@ func (s *ProductService) buildDedicatedHubProductVariants(specification *product
 		isActive := input.IsActive == nil || *input.IsActive
 		if input.IsDefault {
 			defaultCount++
-			if !isActive {
+			if !isActive && !allowInactiveProduct {
 				return nil, fmt.Errorf("%w: default hub SKU must be enabled", ErrProductVariantInvalid)
 			}
 		}
@@ -158,7 +158,7 @@ func (s *ProductService) buildDedicatedHubProductVariants(specification *product
 		variant.IsDefault, variant.IsActive = input.IsDefault, isActive
 		variants = append(variants, variant)
 	}
-	if defaultCount != 1 || activeCount == 0 {
+	if defaultCount != 1 || (!allowInactiveProduct && activeCount == 0) {
 		return nil, fmt.Errorf("%w: hub products require exactly one enabled default SKU", ErrProductVariantInvalid)
 	}
 	return variants, nil

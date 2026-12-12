@@ -5,7 +5,7 @@ import (
 	"testing"
 )
 
-func TestHomeHeroVisualShowcaseAllowsUpToEightItems(t *testing.T) {
+func TestHomeHeroVisualShowcaseAllowsUpToNineItems(t *testing.T) {
 	tests := []struct {
 		name      string
 		itemCount int
@@ -13,8 +13,8 @@ func TestHomeHeroVisualShowcaseAllowsUpToEightItems(t *testing.T) {
 	}{
 		{name: "no items clears the showcase", itemCount: 0},
 		{name: "six items", itemCount: 6},
-		{name: "exactly eight items", itemCount: HomeHeroVisualShowcaseMaximumItemCount},
-		{name: "more than eight items", itemCount: HomeHeroVisualShowcaseMaximumItemCount + 1, wantError: ErrHomeVisualTileItemCountInvalid},
+		{name: "exactly nine items", itemCount: HomeHeroVisualShowcaseMaximumItemCount},
+		{name: "more than nine items", itemCount: HomeHeroVisualShowcaseMaximumItemCount + 1, wantError: ErrHomeVisualTileItemCountInvalid},
 	}
 
 	for _, test := range tests {

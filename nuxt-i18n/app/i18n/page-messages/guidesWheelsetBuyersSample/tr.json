@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Hizmet alanı: yalnızca Çin ana karası (Hong Kong, Makao ve Tayvan hariç)",
+    "body": "Profesyonel tekerlek oluşturma özelliği şu anda yalnızca Çin ana karasındaki adresler için mevcuttur. Bileşenler Çin ana karasındaki bir adresten onaylanmış atölye adresine gönderilmelidir ve tamamlanmış jantlar yalnızca Çin anakarasındaki bir adrese iade edilebilir. Denizaşırı, Hong Kong, Makao, Tayvan ve diğer sınır ötesi gönderiler desteklenmemektedir. Herhangi bir şey göndermeden önce sohbette adresi, kabul edilen parçaları ve nakliye ücretini onaylayın."
+  },
+  "professional": {
+    "title": "Profesyonel Tekerlek Yapma Hizmeti",
+    "body": "Atölyede uyumlu göbekler, jantlar ve jant tellerine ihtiyaç duyan müşteriler için profesyonel jant yapımı sağlıyoruz. Teknisyenlerimiz gelen parçaları kontrol eder, ardından yapım, düzeltme ve temel incelemeyi tamamlar.",
+    "feeTitle": "Montaj ücreti",
+    "feeBody": "USD Standart tekerlek yapımı için set başına 30; iade nakliyesi, yedek parçalar, özel işler ve standart dışı yeniden işlemeler dahil değildir. Onaylanan teklif nihaidir.",
+    "bestForTitle": "Şunun için en iyisi:",
+    "bestForBody": "Profesyonel bir yapı için uyumlu göbekler, jantlar, jant telleri ve ilgili parçaları gönderirken tüm özellikleri ve paketleme listesini sunabilen müşteriler.",
+    "button": "Sohbet yoluyla Tekerlek Yapım Teklifi Alın"
+  },
+  "process": {
+    "title": "Hizmet Süreci",
+    "shipping": {
+      "title": "Nakliye",
+      "body": "Servis bölgesini, adresleri, uyumluluğu ve nakliye maliyetini onaylayın, ardından parçaları bir paketleme listesiyle birlikte onaylanmış adrese gönderin."
+    },
+    "confirmation": {
+      "title": "Onay",
+      "body": "Modelini, miktarını, durumunu ve hasarını kontrol ediyoruz. Eksik veya uyumsuz bir şey varsa yapıya başlamadan önce sizinle iletişime geçiyoruz."
+    },
+    "assembly": {
+      "title": "Montaj ve test",
+      "body": "Tekerlekleri onaylanan jant teli uzunluğuna ve örüm düzenine göre örüp akordunu yapıyoruz. Ardından tel gerginliğini ve temel güvenlik koşullarını kontrol ediyoruz. Özel istekler önceden onaylanmalıdır."
+    },
+    "delivery": {
+      "title": "Teslimat",
+      "body": "Bitmiş jantlar yalnızca Çin ana karasındaki teyit edilen adrese iade edilir veya kararlaştırılan bir teslim alma için hazırlanır. İade nakliyesi ve sigorta, onaylanmış teklife göre yapılır."
+    }
+  },
+  "scope": {
+    "title": "Kapsam ve Notlar",
+    "acceptedTitle": "Kabul edilen öğeler",
+    "acceptedBody": "Uyumlu jantlar, göbekler, jant telleri, nipeller ve ilgili küçük parçalar. Gönderiyi ayarlamadan önce delik sayısını, aks standardını, fren takozunu, serbest göbek standardını ve jant sistemini doğrulayın.",
+    "spareSpokesTitle": "Yedek jant telleri",
+    "spareSpokesBody": "Seyahat veya yarış sırasında aynı özelliklerde jant teli bulmak zorsa fiyat teklifine yedek teller ekleyin. Miktarı ön veya arka tekerleğe, tahrik tarafına veya karşı tarafa ve tel uzunluğuna göre belirleyin. Kesin model, stok durumu ve fiyat güncel teklife göre belirlenir.",
+    "importantTitle": "Önemli",
+    "items": [
+      "Bileşenler yeni veya iyi durumda olmalıdır. Çatlak, deformasyon, darbe hasarı veya ciddi aşınma bulunan parçalar reddedilebilir.",
+      "Sevkiyattan önce modeli, delik sayısını, boyutları, göbek/fren arayüzünü ve ayrıntılı bir paketleme listesini sağlayın.",
+      "Tipik geri dönüş süresi, her parçanın ulaşmasından ve uyumluluğun onaylanmasından sonraki 3-7 iş günüdür; eksik parçalar, yeniden işleme veya özel istekler süreyi uzatabilir.",
+      "Müşteri gidiş-dönüş nakliye, paketleme, sigorta ve geçerli tüm masrafları karşılar; bu hizmet Çin ana karasıyla sınırlıdır."
+    ]
+  },
+  "ownBuild": {
+    "title": "Kendi Tekerleklerinizi mi Yapıyorsunuz?",
+    "body": "Bu parçaları kullanarak montajı kendiniz yapmayı tercih ederseniz size destek oluyoruz. Aşağıdaki teknik kılavuzlarımıza ve özelleştirme seçeneklerimize erişin.",
+    "holeButton": "Açık Jant Deliği Desen Seçenekleri"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Mullet jant seti (farklı tekerlek çapları)",
+      "body": "Modern MTB kurulumları için pratik bir seçenek: önde 29 inç + arkada 27.5 inç veya önde 27.5 inç + arkada 26 inç. Bunu, engelleri aşma, kavrama ve arka tarafın çevikliğinin eşleşen tekerlek çapından daha önemli olduğu durumlarda kullanın.",
+      "frontTitle": "Ön tekerlek",
+      "frontBody": "Devrilme kabiliyetine, direksiyon tutuşuna ve yüksek hızda stabiliteye öncelik verir.",
+      "rearTitle": "Arka tekerlek",
+      "rearBody": "Hızlanmayı, bisiklet kullanımını ve arka çerçeve açıklığını artırır.",
+      "button": "Mullet jant seti için QUICKBUY"
+    },
+    "singleWheel": {
+      "title": "Tek Tekerlek Özelleştirme",
+      "body": "Yalnızca ön veya arka parçanın değiştirilmesine ihtiyacınız olduğunda, uyumlu bir poyrayı yeniden kullanmak istediğinizde veya mevcut yapıyla eşleşen bir tekerleğe ihtiyacınız olduğunda bu yolu kullanın.",
+      "beforeTitle": "Sipariş vermeden önce",
+      "beforeBody": "Yedek tekerleğin mevcut bisikletle çalışabilmesi için aks standardını, fren montajını, jant teli sayısını, serbest göbek gövdesini, jant derinliğini ve lastik açıklığını doğrulayın.",
+      "button": "Bir tekerlek hakkında sohbet edin"
+    },
+    "mixedRim": {
+      "title": "Karışık Jant Profilleri",
+      "body": "Farklı ön ve arka özelliklere sahip karışık jant profillerinin taktiksel avantaj sağladığı örnek sürüş senaryoları. Bu yaklaşım aerodinamiği, yol tutuşunu ve dayanıklılığı dengeler.",
+      "builderButton": "Hızlı Özel Tekerlek Seti Oluşturucuyu Aç",
+      "expertButton": "Bir Tekerlek Seti Uzmanına Danışın",
+      "differentModels": {
+        "title": "Farklı modeller",
+        "body": "Hafif ön ve ağır hizmet tipi arka gibi tamamen farklı jant modellerinin kullanılması, özel performans ihtiyaçlarını dengelemek için özel yapımlarda yaygındır."
+      },
+      "differentHeights": {
+        "title": "Farklı yükseklikler",
+        "body": "Örneğin, yol tutuşu için 50 mm'lik bir ön kısım ve aerodinamik ve sertlik için 60 mm'lik bir arka kısım. Bu, yan rüzgar stabilitesi ve hızı için yaygın olarak kullanılan bir karma kurulumdur."
+      },
+      "cheatsheet": "Yapılandırma Kopya Sayfası",
+      "climbing": {
+        "title": "Tırmanma",
+        "sizes": "Ön: 30-40mm. Arka: 40-50 mm.",
+        "body": "Taşıma ve ağırlık için ön, sertlik için arka."
+      },
+      "aero": {
+        "title": "Aerodinamik",
+        "sizes": "Ön: 50-60mm. Arka: 60-80 mm.",
+        "body": "Ön yan rüzgarları dengeler, arka ise hızı maksimuma çıkarır."
+      },
+      "training": {
+        "title": "Eğitim / Dayanıklılık",
+        "sizes": "Ön: orta alaşım/karbon. Arka: yüksek/geniş profil.",
+        "body": "Arka kısım yükü taşır, ön kısım ise konforu korur."
+      },
+      "versatile": {
+        "title": "Karışık / Çok Yönlü",
+        "sizes": "Ön: 40-50mm. Arka: 55-65 mm.",
+        "body": "Yarış ve antrenman için dengeli bir seçim."
+      }
+    }
+  }
+}

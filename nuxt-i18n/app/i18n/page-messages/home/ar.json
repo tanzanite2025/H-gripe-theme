@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "جنوط وعجلات كربونية بصناعة متقنة",
+    "description": "تشكيل طبقات ألياف الكربون داخليًا ومراقبة الجودة، مصممان لتحقيق السرعة والصلابة والموثوقية."
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "صناعة بإتقان",
+    "subtitle": "تشكيل طبقات ألياف الكربون داخليًا ومراقبة الجودة، مصممان لتحقيق السرعة والصلابة والموثوقية.",
+    "stackAriaLabel": "بطاقات صور البطل",
+    "dotAriaLabel": "انتقل إلى البطاقة {index}",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "جنوط وعجلات من الكربون مباشرة من المصنع"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "ورشة عمل صب الكربون قبل القالب"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "التفتيش النهائي والتعبئة"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "محل",
+      "about": "عن",
+      "pictureWarehouse": "معرض",
+      "findWheelset": "العثور على العجلات الخاصة بي",
+      "shopBestSellers": "تسوق أفضل البائعين"
     },
-    "welcome": "WELCOME!"
+    "welcome": "مرحباً!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "تسوق بثقة"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "حماية الدفع",
+    "subtitle": "الدفع من خلال مقدمي الخدمة الذين تعرفهم. اختر الدفع المباشر أو فواتير الأعمال مع دعم الفاتورة عند الحاجة.",
+    "paymentMethodsLabel": "طرق الدفع المدعومة",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "يتم التعامل مع تفاصيل الدفع بشكل آمن من قبل مزود الدفع.",
+      "1": "نحن لا نقوم بتخزين رقم بطاقتك بالكامل أو رمز CVV أو رقم التعريف الشخصي (PIN)."
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "الدفع الآمن",
+        "description": "اختر مزود بطاقة أو محفظة موثوقًا به عند الدفع.",
+        "action": "عرض أمان الدفع"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "طرق الدفع والفواتير",
+        "description": "يتوفر الدفع المباشر وفواتير الأعمال ودعم الفاتورة لعملية الدفع هذه.",
+        "action": "عرض الدفع والفواتير"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "دعم الطلب والتسليم",
+        "description": "احتفظ برقم طلبك أو مرجع المزود. يمكن لفريقنا المساعدة في التحقق من أسئلة الدفع والتسليم معك.",
+        "action": "عرض معلومات الشحن"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "الضمان ومساعدة ما بعد البيع",
+        "description": "بالنسبة للأضرار الناجمة عن النقل أو أسئلة الضمان أو طلبات الإرجاع، استخدم طريق الدعم المخصص.",
+        "action": "عرض الضمان والدعم"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "لماذا تختارنا؟",
+    "subtitle": "إطارات كربونية مصنعة في المصنع ومجموعات عجلات مصنوعة يدويًا مع عمليات موثقة وجودة متسقة ودعم جاهز من قبل صانعي القطع الأصلية.",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "تصنيع جاهز لتصنيع المعدات الأصلية",
+        "description": "مصمم للعلامات التجارية والبنائين الذين يحتاجون إلى مخرجات مستقرة واتصال واضح ونتائج قابلة للتكرار.",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "دعم OEM/ODM للحافات ومجموعات العجلات",
+          "1": "التحكم في الإنتاج والمراجعة بناءً على المواصفات",
+          "2": "تشطيبات متسقة عبر الدفعات"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "سير عمل مراقبة الجودة الموثق",
+        "description": "الجودة هي عملية. نقوم بتشغيل نقاط تفتيش تساعد في اكتشاف المشكلات مبكرًا والحفاظ على مستوى الاتساق العالي.",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "فحص المواد الواردة والتفتيش أثناء العملية",
+          "1": "التفتيش النهائي قبل التعبئة والشحن",
+          "2": "السجلات وإمكانية التتبع للخطوات الرئيسية"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "رمية الكرة المخصصة والتشطيبات",
+        "description": "اختر أهداف الصلابة، وشعور الركوب، ومظهر العلامة التجارية - دون المساس بالموثوقية.",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "ضبط رمية الكرة لحالات استخدام الطرق والحصى وMTB",
+          "1": "خيارات اللمسة النهائية: الملصقات والطلاء والمعالجات السطحية",
+          "2": "تأكيد واضح للمواصفات قبل الإنتاج"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "المعايير التي تم اختبارها والمهل الزمنية",
+        "description": "نحن نتحقق من صحة الأداء ونقدم نطاقات زمنية مقدمًا حتى تتمكن من التخطيط لعمليات الإنشاء والإطلاق.",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "معدات الاختبار والمعايير الداخلية",
+          "1": "اقتباس واضح لجداول أخذ العينات والإنتاج",
+          "2": "ممارسات التعبئة والتغليف والشحن المصممة لسلامة العبور"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "بناء عجلة الدقة",
+        "description": "مجموعات العجلات الكربونية التي صنعها بناة ذوو خبرة - تركز على التوازن والمتانة والتشطيب النهائي النظيف.",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "تكلم موازنة التوتر وخطوات تخفيف التوتر",
+          "1": "دعم المحاور الشائعة وأنماط الأربطة المتعددة",
+          "2": "بناء الاتساق المصمم لظروف الركوب الحقيقية"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "الأدوات والمعايير والقياس",
+        "description": "نحن نستخدم المعدات الحديثة والمعرفة العملية من المحور عالي المستوى وعمليات تفكيك العجلات.",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "معايرة أدوات قياس التوتر والتصحيح",
+          "1": "بناء معايير مستنيرة بتجربة تفكيك المكونات المتميزة",
+          "2": "انضباط العمليات الذي يعمل على تحسين التكرار على نطاق واسع"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "أداء داخلي",
+    "subtitle": "عقلية مصنع حافة الكربون - تركز على الجودة والاتساق والأداء الواقعي.",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "مراقبة الجودة المتسقة، ونتائج موثوقة",
+        "description": "مراقبة الجودة داخل الشركة للإنشاءات القابلة للتكرار، والتفاوتات الصارمة، والتسليم الذي يمكن الاعتماد عليه."
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "خيارات الطريق / الحصى / MTB",
+        "description": "اختر المواصفات المناسبة لركوبك، والتي تم تصميمها لتتناسب مع الطرق الحقيقية والظروف الحقيقية."
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM ورمية الكرة المخصصة",
+        "description": "دعم المشاريع المخصصة — بدءًا من ضبط رمية الكرة وحتى سير عمل التصنيع الجاهز للعلامة التجارية."
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "خفيفة الوزن دون أي تنازلات",
+        "description": "وزن متوازن، وصلابة، ومتانة - تم تصميمه ليقدم أداءً دون أي مقايضات."
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "قصص المصانع",
+    "subtitle": "نظرة من وراء الكواليس على العمليات والمواد والاختبارات والبنيات التي تخرج من ورشة العمل الخاصة بنا.",
+    "readMore": "اقرأ المزيد",
+    "viewAll": "عرض الكل",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "رمية الكربون في العمل",
+        "description": "كيف نقوم بضبط جداول رمية الكرة من أجل القوة والصلابة والاتساق."
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "قائمة فحص مراقبة الجودة",
+        "description": "نظرة عملية على خطوات مراقبة الجودة التي نقوم بها قبل كل شحنة."
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "من القالب إلى النهاية",
+        "description": "جولة في عمليتنا — بدءًا من التشكيل وحتى التفاصيل النهائية."
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "مصممة للركوب الحقيقي",
+        "description": "ما نعطيه الأولوية عند البناء لظروف الطرق والحصى وMTB."
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "الابتكار والبحث والتطوير",
+    "subtitle": "نظرة على ما نبنيه بعد ذلك - مفاهيم المحور، وأعمال التصميم المحمية، ومنصات عجلات الكربون من الجيل التالي.",
+    "readMore": "اقرأ المزيد",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "أعمال التصميم المحمية",
+        "description": "نحن نطور حلولاً أصلية عبر برامج متعددة. التفاصيل ليست علنية، ولكن عملنا مدرك للملكية الفكرية ويعتمد على التوثيق.",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "تم تطوير المفاهيم الأصلية باستخدام خرائط طريق المنتج طويلة المدى",
+          "1": "يتم تتبع تكرارات التصميم من خلال مراجعات واضحة وملاحظات التحقق من الصحة",
+          "2": "المشاركة الانتقائية - تظل النسخة العامة دقيقة وغير حساسة"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "مركز المشاركة الصامت القريب من الصفر",
+        "description": "يركز الاتجاه المحوري على المشاركة الهادئة وشبه الفورية - المتوازنة مع الوزن المنخفض والمتانة طويلة المدى.",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "تم ضبط مفهوم المشاركة من أجل الاستجابة بدون صوت قاسي",
+          "1": "أهداف التوازن: الوزن والمتانة وإمكانية الخدمة",
+          "2": "يتم تحديد المعايير من خلال أعمال التفكيك على المحاور ومجموعات العجلات المتميزة"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "منصات عجلات الكربون من الجيل التالي",
+        "description": "تركيزنا لمدة 6 إلى 12 شهرًا: دفع الحافات الأخف وزنًا إلى أبعد من ذلك، وتطوير منصة عجلات كربون متكاملة أكثر استقرارًا.",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "تطوير حافة أخف مع أهداف صارمة للثبات والاتساق",
+          "1": "اتجاه العجلات الكربونية المتكاملة لتحسين الاستقرار الهيكلي",
+          "2": "تم التحقق من صحة النماذج الأولية من خلال تعليقات البناء وسير عمل الاختبار الداخلي"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "هل أنت مستعد لبناء مجموعتك التالية؟",
+    "subtitle": "تصفح منتجاتنا الآن، أو استكشف المعرض لرؤية المزيد من التصميمات والتفاصيل.",
+    "primary": "محل",
+    "secondary": "معرض",
+    "availableForWork": "متاح للعمل"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "معايير العجلات",
+    "title": "تعرف على ما تم فحصه قبل شحنه",
+    "ariaLabel": "معايير العجلات",
+    "previous": "عرض معيار العجلات السابقة",
+    "next": "عرض معيار العجلات التالي",
+    "progress": "تقدم معايير العجلات",
+    "showStep": "عرض العجلات القياسية {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01/ التصديق",
+        "title": "يتم فحص الدقة",
+        "description": "يتم فحص الجريان الشعاعي والجانبي على حامل حقيقي قبل الفحص النهائي.",
+        "visualLabel": "نفد",
+        "visualValue": "التحقق من الاتصال الهاتفي"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02/ التوتر",
+        "title": "التوتر المتكلم متوازن",
+        "description": "يتم رفع التوتر تدريجيًا وفحصه عبر العجلة للحصول على مسار تحميل متساوٍ.",
+        "visualLabel": "توتر",
+        "visualValue": "حتى التحميل"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03/تخفيف التوتر",
+        "title": "يتم تضمين تخفيف التوتر",
+        "description": "يتم تخفيف الضغط على العجلة قبل التوتر الأخير والفحص الحقيقي، مما يساعد على استقرار البناء.",
+        "visualLabel": "ضغط",
+        "visualValue": "مرتاح"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04/المحاذاة",
+        "title": "يتم التحقق من الطبق والمحاذاة",
+        "description": "يتم فحص موضع المحور ومركز الحافة والطبق مقابل الإطار المحدد وإعداد مجموعة نقل الحركة.",
+        "visualLabel": "تنسيق",
+        "visualValue": "تم التحقق منه"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / الإعداد",
+        "title": "يتم احترام الإعداد المحدد",
+        "description": "يتبع شريط الحافة والصمام والمحور الحر وتفاصيل البناء الأخرى تكوين مجموعة العجلات التي تختارها.",
+        "visualLabel": "يبني",
+        "visualValue": "للمواصفات"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06/ تسجيل الخروج",
+        "title": "فحص الجودة النهائي",
+        "description": "تحصل مجموعة العجلات النهائية على مراجعة نهائية قبل التعبئة، مع مطابقة التصميم للطلب.",
+        "visualLabel": "جودة",
+        "visualValue": "تم تسجيل الخروج"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "معرض",
+    "title": "صورة العلامة التجارية",
+    "ariaLabel": "دائري صور العلامة التجارية",
+    "previous": "عرض صورة العلامة التجارية السابقة",
+    "next": "عرض صورة العلامة التجارية التالية",
+    "progress": "تقدم صورة العلامة التجارية",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "عرض المزيد",
+    "lightboxClose": "إغلاق المعرض",
+    "lightboxPreviousImage": "الصورة السابقة",
+    "lightboxNextImage": "الصورة التالية",
+    "lightboxImageThumbnails": "معرض الصور المصغرة",
+    "lightboxLoadingDetails": "جارٍ تحميل تفاصيل المعرض...",
+    "lightboxNoImage": "لا توجد صورة متاحة",
+    "lightboxRelatedProducts": "المنتجات ذات الصلة",
+    "lightboxNoRelatedProducts": "لم يتم تكوين أي منتجات ذات صلة."
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "هل تحتاج إلى مطابقة دقيقة؟",
+      "description": "انظر أدناه كيفية الاختيار.",
+      "action": "انظر كيف تختار"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "العرف السائبة أو الشراكة؟",
+      "description": "عرض طلبنا المخصص وسير عمل الإنتاج الكامل.",
+      "action": "عرض سير العمل المخصص"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "هل تريد تصفح معرض المنتجات أولا؟",
+      "description": "شاهد معرض منتجاتنا قبل اتخاذ القرار.",
+      "action": "عرض معرض المنتجات"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "الدفع وسلامة ما بعد البيع",
+      "description": "قم بمراجعة الدفع وحماية ما بعد البيع في التسوق بثقة.",
+      "action": "عرض تفاصيل السلامة"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "هل ترغب في بناء مجموعة عجلات بمكوناتك الخاصة؟",
+      "description": "افتح محدد خطوة QuickBuy لاختيار المكونات الخاصة بك وبناء المسار.",
+      "action": "افتح كويك باي"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "يختار المتجر",
+    "heading": "مختارات مميزة من متجرنا",
+    "shopAll": "تسوق الكل",
     "cardAction": "عرض المزيد",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "استخدام اختيارات المتجر الافتراضية",
+    "localeFallbackDescription": "لا يتوفر تحديد اختيار متجر محلي حتى الآن.",
+    "loadingTitle": "جارٍ تحميل اختيارات المتجر",
+    "loadingDescription": "تحضير الاختيار المميز الحالي.",
+    "errorTitle": "اختيارات المتجر غير متوفرة",
+    "errorDescription": "لا يزال بإمكانك تصفح جميع المنتجات.",
+    "emptyConfiguredTitle": "يجري إعداد اختيارات المتجر",
+    "emptyConfiguredDescription": "تصفح جميع المنتجات بينما يتم تحديث الاختيار المميز.",
+    "emptyUnconfiguredTitle": "لم يتم تعيين اختيارات المتجر بعد",
+    "emptyUnconfiguredDescription": "يمكنك تصفح جميع المنتجات في الوقت الراهن."
+  },
+  "purchasePath": {
+    "eyebrow": "مسار اختيار المنتج",
+    "title": "غير متأكد من مجموعة العجلات المناسبة لك؟",
+    "cards": {
+      "fitGuide": {
+        "title": "هل تحتاج إلى مساعدة في اختيار المقاس المناسب؟",
+        "description": "استخدم دليل شراء العجلات للعثور على الخيار الأنسب قبل الشراء.",
+        "action": "افتح الدليل"
+      },
+      "contactSupport": {
+        "title": "تواصل مع الدعم",
+        "description": "افتح خيارات دعم QuickBuy لمراسلتنا عبر البريد الإلكتروني أو لمتابعة محادثة مع فريق الدعم حول إعداد مجموعة العجلات.",
+        "action": "راسل الدعم أو تحدث معه"
+      },
+      "quickBuy": {
+        "title": "اختر طريقة الشراء عبر QuickBuy",
+        "description": "هل تعرف المواصفات التي تريدها، أم تحتاج إلى مساعدة في العثور عليها؟ اختر المسار المناسب لك.",
+        "actions": {
+          "directSelect": "أعرف المواصفات التي أريدها",
+          "findBikeSpecs": "اعثر على مواصفات دراجتي"
+        }
+      }
+    }
   }
 }

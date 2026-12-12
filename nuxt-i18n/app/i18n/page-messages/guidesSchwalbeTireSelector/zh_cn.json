@@ -224,11 +224,11 @@
     },
     "protection": {
       "label": "防刺技术 · 官方等级",
-      "title": "Schwalbe Protection Level 1–7",
+      "title": "Schwalbe 防护等级 1–7",
       "note": "Schwalbe 官方资料列出 Protection Level 1–7，其中 Super Defense 标为 6+。这些是官方命名的结构和参考等级，不是跨品牌实验室统一耐刺评分；具体外胎结构仍应以该型号官方产品页为准。",
       "items": {
         "level7": {
-          "title": "Level 7 · SmartGuard / Smart DualGuard",
+          "title": "等级 7 · SmartGuard / Smart DualGuard",
           "body": "SmartGuard 使用约 5 mm 厚的高弹性特殊橡胶层；Smart DualGuard 为 4 mm 特殊橡胶层加两层 RaceGuard 尼龙织物。Schwalbe 对这两类技术使用 Flat-less 称谓，同时明确不能完全排除爆胎。"
         },
         "level6Plus": {
@@ -240,7 +240,7 @@
           "body": "胎面与胎侧组合防护。官方变体包括 DD V-Guard、DD GreenGuard 和 DD RaceGuard，并配合 Snake-Skin 胎侧织物。"
         },
         "level5": {
-          "title": "Level 5 · V-Guard / GreenGuard / RaceGuard",
+          "title": "等级 5 · V-Guard / GreenGuard / RaceGuard",
           "body": "V-Guard 是轻量、耐切割的高科技纤维防刺带；GreenGuard 是含回收材料的天然橡胶 3 mm 防刺层。RaceGuard 在官方等级区块中列出，具体双层尼龙织物结构见 Level 4。"
         },
         "level4": {
@@ -402,7 +402,7 @@
       "items": {
         "addix": {
           "title": "ADDIX 通用系列",
-          "body": "源目录中的通用 ADDIX 系列值。它不能说明具体是 Speed、Soft、Race、E 等哪一种，需继续看完整型号。"
+          "body": "源目录中的基本 ADDIX 系列标签。 它没有说明该模型是否使用 Speed、Soft、Race、E 或其他特定的 ADDIX 变体； 检查完整的型号记录。"
         },
         "addix365": {
           "title": "ADDIX 365",
@@ -466,7 +466,7 @@
         },
         "sbc": {
           "title": "SBC",
-          "body": "Big Ben、Fat Frank 等城市/舒适型型号使用的原始胶料值。当前目录没有提供统一全称或性能等级，按精确型号标签核对。"
+          "body": "SBC 是目录中的原始配方标签，部分城市通勤和舒适型轮胎（如 Big Ben 和 Fat Frank）会使用。目录没有提供统一的名称释义或性能等级，应按具体型号原样识别。"
         },
         "silica": {
           "title": "Silica 含硅胶料",

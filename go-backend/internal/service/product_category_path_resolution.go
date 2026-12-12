@@ -72,3 +72,20 @@ func resolveProductCategoryAncestorPath(
 	}
 	return pathFromLeaf, "", nil
 }
+
+func productCategoryAncestorPathIsEnabled(
+	category product.ProductCategory,
+	lookup productCategoryPathLookup,
+) bool {
+	path, reason, err := resolveProductCategoryAncestorPath(category, lookup, false)
+	if err != nil || reason != "" {
+		return false
+	}
+
+	for _, pathCategory := range path {
+		if !pathCategory.IsEnabled {
+			return false
+		}
+	}
+	return true
+}

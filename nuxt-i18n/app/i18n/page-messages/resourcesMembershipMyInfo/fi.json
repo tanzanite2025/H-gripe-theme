@@ -1,0 +1,26 @@
+{
+  "title": "Jäsenyystietoni",
+  "intro": "Tarkastele profiiliasi, jäsentasosi, pistesaldoasi, kuponkejasi ja takuutyökalujasi.",
+  "seoTitle": "Jäsenyystietoni – Pisteet ja edut",
+  "seoDescription": "Tarkastele jäsenprofiiliasi, uskollisuustasoasi, pistesaldoa, kuponkeja ja takuutyökaluja.",
+  "feedbackTitle": "Anna palautetta jäsentiedoistasi",
+  "feedbackSubtitle": "Kerro meille, ovatko tilitiedot, edut, kupongit tai takuutyökalut selkeät.",
+  "benefits": {
+    "title": "Omat edut",
+    "level": "Taso",
+    "levelDesc": "Jäsentasosi heijastaa kertynyttä toimintaa ja avaa kyseiseen tasoon liittyvät etusäännöt.",
+    "discountRate": "Alennuskorko",
+    "discountRateDesc": "Taustajärjestelmään määritetty jäsentason hintaalennus.",
+    "coupons": "kupongit"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Tavallinen",
+      "bronze": "pronssi",
+      "silver": "hopeaa",
+      "gold": "kulta",
+      "platinum": "platina",
+      "diamond": "Timantti"
+    }
+  }
+}

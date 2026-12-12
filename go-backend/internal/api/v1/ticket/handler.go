@@ -2,7 +2,6 @@ package ticket
 
 import (
 	"commerce-platform/internal/api/realtime"
-	"commerce-platform/internal/pkg/email"
 	"commerce-platform/internal/service"
 )
 
@@ -13,7 +12,6 @@ type Handler struct {
 	conversationAttachmentAccess  *service.CustomerServiceConversationMessageAttachmentAccessService
 	visitorProfileService         *service.VisitorProfileService
 	customerServiceEvents         *service.CustomerServiceEventHub
-	partnershipInquiryEmail       email.EmailService
 	allowedOrigins                []string
 	visitorSecret                 []byte
 	webSocketLimiter              *realtime.CustomerServiceWebSocketLimiter
@@ -25,7 +23,6 @@ type Options struct {
 	VisitorSecret                   string
 	VisitorProfileService           *service.VisitorProfileService
 	CustomerServiceEvents           *service.CustomerServiceEventHub
-	PartnershipInquiryEmail         email.EmailService
 	CustomerServiceWebSocketLimiter *realtime.CustomerServiceWebSocketLimiter
 }
 
@@ -41,7 +38,6 @@ func NewHandler(ticketService *service.TicketService, opts ...Options) *Handler 
 		conversationAttachmentAccess:  service.NewCustomerServiceConversationMessageAttachmentAccessService(ticketService, options.MediaService),
 		visitorProfileService:         options.VisitorProfileService,
 		customerServiceEvents:         options.CustomerServiceEvents,
-		partnershipInquiryEmail:       options.PartnershipInquiryEmail,
 		allowedOrigins:                append([]string(nil), options.AllowedOrigins...),
 		visitorSecret:                 []byte(options.VisitorSecret),
 		webSocketLimiter:              options.CustomerServiceWebSocketLimiter,

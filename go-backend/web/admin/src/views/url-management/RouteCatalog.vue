@@ -5,17 +5,9 @@
       :description="pageMeta.description"
     >
       <template #actions>
-        <Button variant="outline" title="重新读取当前台账和最近检查结果" :disabled="loading || statsLoading || syncing || checking || checkingSelected" @click="refreshAll">
+        <Button variant="outline" title="重新读取当前台账和最近检查结果" :disabled="loading || statsLoading" @click="refreshAll">
  <RefreshCw :class="['size-4', loading || statsLoading ? 'animate-spin': '']" />
           刷新
-        </Button>
-        <Button variant="outline" :disabled="loading || syncing || checking || checkingSelected || !canEdit" @click="syncCatalog">
- <RefreshCw :class="['size-4', syncing ? 'animate-spin': '']" />
-          同步 URL 并检查
-        </Button>
-        <Button title="按当前语言和筛选条件重新检查 URL" :disabled="checking || syncing || checkingSelected || !canEdit || filters.entry_status === 'stale' || !filters.locale || filters.locale === 'all'" @click="checkCatalog">
-          <CircleCheck :class="['size-4', checking ? 'animate-spin': '']" />
-          检查筛选结果
         </Button>
       </template>
     </AdminPageHeader>
@@ -23,7 +15,7 @@
     <AdminStorefrontLanguageDisplayCard
       :model-value="filters.locale"
       :language-options="languageOptions"
-      :disabled="loading || statsLoading || syncing || checking || checkingSelected"
+      :disabled="loading || statsLoading"
       :loading="loading || statsLoading"
       aria-label="URL 路由台账语言"
       @update:model-value="selectLocale"
@@ -37,7 +29,7 @@
       :pagination-total="pagination.total"
       :locale-label="selectedLocaleLabel"
       :mode="mode"
-      :loading="loading || syncing || checking || checkingSelected"
+      :loading="loading"
  @apply="applyFilters"
       @reset="resetFilters"
     />
@@ -59,10 +51,7 @@
       :latest-history-item="latestHistoryItem"
       :detail-loading="detailLoading"
       :history-loading="historyLoading"
-      :checking-selected="checkingSelected"
-      :operation-busy="syncing || checking || checkingSelected"
       :can-edit="canEdit"
-      @check-selected="checkSelected"
       @update-history-page="updateHistoryPage"
       @update-history-page-size="updateHistoryPageSize"
     />
@@ -106,11 +95,8 @@ const {
   items,
   loading,
   statsLoading,
-  syncing,
-  checking,
   detailLoading,
   historyLoading,
-  checkingSelected,
   detailOpen,
   selectedEntry,
   historyItems,
@@ -124,10 +110,7 @@ const {
   resetFilters,
   updatePage,
   updatePageSize,
-  syncCatalog,
-  checkCatalog,
   openDetail,
-  checkSelected,
   updateHistoryPage,
   updateHistoryPageSize,
 } = useStorefrontRouteCatalog(canEdit)
@@ -135,7 +118,7 @@ const {
 const pageMeta = computed(() => ({
   catalog: {
     title: 'URL 管理 / 路由台账',
-    description: '同步当前路由并检查实时状态，每个 URL 只保留最近一次检查结果',
+    description: '查看 AI 工具最近一次写入的路由检查结果',
   },
   canonical: {
     title: 'URL 管理 / Canonical 与冲突',

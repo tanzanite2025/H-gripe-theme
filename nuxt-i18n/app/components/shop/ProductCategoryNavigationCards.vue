@@ -51,7 +51,7 @@
               :src="resolveProductCategoryImageSource(productCategory)"
               :alt="productCategory.name"
               preset="card"
-              @error="handleProductCategoryImageError(productCategory.id)"
+              @error="handleProductCategoryImageError(productCategory)"
             />
             <span v-else class="product-category-navigation-cards__placeholder">
               <Icon name="lucide:image" />
@@ -80,6 +80,7 @@
 import { computed, onMounted, ref } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import { useProductCategories } from '~/composables/useProductCategories'
+import { getDefaultStorefrontProductCategoryImageUrl } from '~/utils/defaultStorefrontProductCategoryImages'
 
 type ProductCategoryNavigationCardsDensity = 'compact' | 'comfortable'
 type ProductCategoryNavigationRouteLocation = string | {
@@ -138,6 +139,7 @@ const emit = defineEmits<{
 const { t } = useI18n()
 const localePath = useLocalePath()
 const brokenProductCategoryImageIds = ref<number[]>([])
+const fallbackProductCategoryImageSources = ref<Record<number, string>>({})
 const {
   tree: loadedProductCategories,
   loading: loadedProductCategoriesLoading,
@@ -225,6 +227,8 @@ const formatProductCategoryProductCount = (productCategory: ProductCategoryNavig
 
 const resolveProductCategoryImageSource = (productCategory: ProductCategoryNavigationCardCategory) => {
   if (brokenProductCategoryImageIds.value.includes(productCategory.id)) return ''
+  const fallbackSource = fallbackProductCategoryImageSources.value[productCategory.id]
+  if (fallbackSource) return fallbackSource
 
   const candidateSources = [
     productCategory.image,
@@ -244,12 +248,23 @@ const resolveProductCategoryImageSource = (productCategory: ProductCategoryNavig
     return typeof value === 'string' && value.trim().length > 0
   })
 
-  return source ? source.trim() : ''
+  return source?.trim() || getDefaultStorefrontProductCategoryImageUrl(productCategory.slug)
 }
 
-const handleProductCategoryImageError = (productCategoryId: number) => {
-  if (brokenProductCategoryImageIds.value.includes(productCategoryId)) return
-  brokenProductCategoryImageIds.value = [...brokenProductCategoryImageIds.value, productCategoryId]
+const handleProductCategoryImageError = (productCategory: ProductCategoryNavigationCardCategory) => {
+  if (brokenProductCategoryImageIds.value.includes(productCategory.id)) return
+
+  const currentSource = resolveProductCategoryImageSource(productCategory)
+  const fallbackSource = getDefaultStorefrontProductCategoryImageUrl(productCategory.slug)
+  if (fallbackSource && currentSource !== fallbackSource) {
+    fallbackProductCategoryImageSources.value = {
+      ...fallbackProductCategoryImageSources.value,
+      [productCategory.id]: fallbackSource,
+    }
+    return
+  }
+
+  brokenProductCategoryImageIds.value = [...brokenProductCategoryImageIds.value, productCategory.id]
 }
 
 const emitProductCategoryNavigation = (productCategory?: ProductCategoryNavigationCardCategory) => {

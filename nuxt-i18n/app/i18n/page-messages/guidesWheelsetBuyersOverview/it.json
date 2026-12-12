@@ -1,0 +1,78 @@
+{
+  "title": "Panoramica sull'acquisto di ruote",
+  "readyTitle": "Pronti ad acquistare dopo le verifiche?",
+  "readyBody": "QUICKBUY ti consente di iniziare a selezionare i prodotti relativi alle ruote da questa guida, quindi rivedere gli articoli selezionati prima di aggiungerli al carrello o procedere al pagamento. Puoi anche controllare le categorie dei componenti, l'idoneità della ruota libera, l'installazione tubeless, le scelte di aspetto e logo, il servizio di costruzione delle ruote e le note sulla sicurezza prima di effettuare l'ordine.",
+  "startQuickBuy": "Avvia QUICKBUY",
+  "step1": {
+    "title": "Inizia con l'uso in sella",
+    "body": "Una scelta utile di una ruota inizia dalla bici e dallo stile di guida, non da una singola specifica. Decidi se la costruzione è destinata principalmente alla velocità su strada, all'arrampicata, al comfort su ghiaia, al controllo del percorso, al carico e-bike o ad una ruota sostitutiva che deve corrispondere a una configurazione esistente.",
+    "road": {
+      "title": "Strada/arrampicata",
+      "body": "Dai la priorità a un peso inferiore, a una manovrabilità prevedibile e a una profondità del cerchio adatta al vento e al terreno locali."
+    },
+    "gravel": {
+      "title": "Gravel/all-road",
+      "body": "Dai priorità al volume dello pneumatico, alla durata del cerchio e a un assetto che rimanga confortevole su superfici miste."
+    },
+    "mtb": {
+      "title": "MTB / sentiero",
+      "body": "Dai priorità alla resistenza agli urti, al numero di raggi, allo standard del mozzo e alle parti di ricambio riparabili."
+    },
+    "replacement": {
+      "title": "Ruota di ricambio",
+      "body": "Abbina prima l'asse esistente, il supporto del freno, la ruota libera, la profondità del cerchio, il numero dei raggi e la distanza degli pneumatici."
+    }
+  },
+  "step2": {
+    "title": "Controlla le specifiche che possono bloccare la compatibilità",
+    "body": "Utilizza questi strumenti rapidi per valutare le principali scelte di compatibilità prima di ordinare. Le pagine dettagliate si aprono in una nuova scheda, così puoi mantenere aperto questo percorso di acquisto mentre controlli la spiegazione completa.",
+    "tireWidth": {
+      "title": "Larghezza del pneumatico e vestibilità del cerchio",
+      "body": "Conferma che la misura del pneumatico desiderata può funzionare con la larghezza interna del cerchio e la distanza del telaio. Utilizza l'interruttore del sistema rim per visualizzare il suggerimento relativo alla larghezza interna TSS o TC del modello tecnico backend.",
+      "helperTitle": "Controllo rapido della larghezza del pneumatico e del cerchione",
+      "helperDescription": "Inserisci la larghezza del pneumatico che intendi utilizzare e scegli il sistema del cerchio. Questo è un controllo rapido della larghezza, non un calcolatore separato tube-vs-tubeless.",
+      "button": "Tabella della larghezza dei pneumatici"
+    },
+    "tireSystem": {
+      "title": "Controllo tubi, tubeless e tubolari",
+      "body": "Dopo aver controllato la riga della larghezza, verificare l'effettivo sistema pneumatico/cerchio. Un copertoncino per freni a cerchione, un cerchio TC predisposto per tubeless, un cerchio TSS senza gancio e un cerchio tubolare possono utilizzare diversi design del letto del cerchio; tubeless e hookless necessitano dell'approvazione degli pneumatici e dei limiti di pressione, mentre il tubolare è un sistema di pneumatici incollati separato.",
+      "button": "Sistemi di pneumatici"
+    },
+    "freehub": {
+      "title": "Corpo ruota libera",
+      "body": "Abbina il corpo ruota libera allo standard della cassetta prima di scegliere i mozzi o un set di ruote completo.",
+      "helperTitle": "Ricerca rapida del mozzo libero",
+      "helperDescription": "Seleziona il marchio della trasmissione e il gruppo per stimare il corpo ruota libera di cui potresti aver bisogno prima di aprire la sezione di compatibilità completa.",
+      "button": "Guida al mozzo libero"
+    }
+  },
+  "step3": {
+    "title": "Scegli poi come configurare e acquistare",
+    "body": "Una volta chiariti i controlli di compatibilità principali, passa al percorso dell'ordine effettivo. Utilizza QUICKBUY per un flusso rapido di selezione del prodotto oppure apri le sezioni delle ruote di seguito quando hai bisogno di confermare parti, sistemi di pneumatici, aspetto, costruzione di ruote e servizi personalizzati o controlli di sicurezza prima dell'installazione.",
+    "quickBuy": {
+      "title": "Configura e acquista con QUICKBUY",
+      "body": "Apri il builder QUICKBUY per selezionare i prodotti disponibili relativi alle ruote, rivedi gli articoli selezionati, quindi aggiungili al carrello o vai direttamente al pagamento.",
+      "button": "Avvia QUICKBUY"
+    },
+    "custom": {
+      "title": "Hai bisogno di un lavoro personalizzato",
+      "body": "Per configurazioni mullet, sostituzioni di ruote singole anteriori o posteriori o profili di cerchi misti che necessitano di conferma prima dell'acquisto, costruzione di ruote aperte e servizi personalizzati.",
+      "button": "Servizi edili e personalizzati"
+    },
+    "safety": {
+      "title": "La sicurezza prima della guida",
+      "body": "Prima dell'installazione o del primo utilizzo, rivedere i controlli di sicurezza specifici delle ruote: leve per pneumatici in plastica, controlli della coppia e delle pastiglie dei freni, ispezione degli urti, tensione dei raggi e segnali di avviso di arresto della guida.",
+      "button": "Controlli di sicurezza"
+    }
+  },
+  "ctaNotes": {
+    "quickBuyEntry": "Apre il menu inferiore QUICKBUY; l'opzione di selezione diretta apre il generatore di selezione dei prodotti delle sale montate esistente.",
+    "tireWidthGuideNewTab": "Apre la tabella della larghezza del pneumatico in una nuova scheda per i dettagli del cerchio TC con gancio e TSS senza gancio.",
+    "tireSystemGuideNewTab": "Apre la guida del sistema di pneumatici in una nuova scheda per la guida con camera d'aria, tubeless, hookless e tubolare.",
+    "freehubGuideNewTab": "Apre la scheda Scegli freehub in una nuova scheda per indicazioni sulla compatibilità della freehub.",
+    "safetyInstructionsTab": "Passa alla scheda Istruzioni di sicurezza per l'installazione delle ruote e i controlli di sicurezza prima della partenza.",
+    "mulletQuickBuyEntry": "Apre il popover di ingresso QUICKBUY dalla sezione Mullet Wheelsets per un percorso di ordine di ruote di dimensioni miste.",
+    "singleWheelChat": "Apre il widget della chat per una richiesta di sostituzione o personalizzazione di una singola ruota anteriore o posteriore.",
+    "sampleAssemblyTab": "Passa alla scheda Costruzione ruote e costruzioni personalizzate per sale montate mullet, personalizzazione di ruote singole e profili di cerchi misti."
+  }
+}

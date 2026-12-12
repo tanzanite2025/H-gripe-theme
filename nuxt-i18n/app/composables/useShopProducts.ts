@@ -9,6 +9,7 @@ import {
 } from '~/utils/storefrontMedia'
 import { majorToMinor } from '~/utils/money'
 import { buildProductPath } from '~/utils/seo/urls'
+import { isProductCategoryVisibleInStorefront, useProductCategories } from '~/composables/useProductCategories'
 
 export type ShopProductFulfillmentMode = 'stock' | 'made_to_order'
 export type ShopProductAvailability = 'in_stock' | 'made_to_order' | 'out_of_stock'
@@ -48,6 +49,7 @@ export interface ShopProduct {
   }
   fulfillmentMode: ShopProductFulfillmentMode
   availability: ShopProductAvailability
+  productCategoryId?: number
   productCategorySlug?: string
   spokeRepairKitModelCount?: number
   brand?: ShopProductBrand | null
@@ -107,6 +109,7 @@ export interface ShopProductVariant {
   wheelset_variant_specification?: import('~/types/productDetail').WheelsetVariantSpecification
   axle_interface_standards?: import('~/types/productDetail').BicycleAxleInterfaceStandardReference[]
   hub_variant_specification?: import('~/types/productDetail').HubVariantSpecification
+  hub_riding_use_labels?: string[]
   id: number
   sku?: string
   title: string
@@ -457,6 +460,7 @@ const normalizeVariant = (
     ...(variant?.hub_variant_specification && typeof variant.hub_variant_specification === 'object'
       ? { hub_variant_specification: variant.hub_variant_specification }
       : {}),
+    ...(Array.isArray(variant?.hub_riding_use_labels) ? { hub_riding_use_labels: variant.hub_riding_use_labels } : {}),
     ...(variant?.wheelset_variant_specification ? { wheelset_variant_specification: variant.wheelset_variant_specification } : {}),
     ...(Array.isArray(variant?.axle_interface_standards) ? { axle_interface_standards: variant.axle_interface_standards } : {}),
     ...(sku ? { sku } : {}),
@@ -524,6 +528,7 @@ export const normalizeShopProduct = (
   const productPath = buildProductPath(slug)
   const url = ['hub', 'wheelset'].includes(String(item?.product_type)) && defaultVariant?.id ? `${productPath}?variant=${defaultVariant.id}` : productPath
   const fulfillmentMode = normalizeFulfillmentMode(item?.fulfillment_mode)
+  const productCategoryId = toOptionalPositiveNumber(item?.product_category_id ?? item?.product_category?.id)
   const productCategorySlug = String(
     item?.product_category?.slug || item?.category?.slug || item?.product_category_slug || '',
   ).trim().toLowerCase() || undefined
@@ -554,6 +559,7 @@ export const normalizeShopProduct = (
     },
     fulfillmentMode,
     availability: normalizeAvailability(item?.availability),
+    ...(productCategoryId ? { productCategoryId } : {}),
     ...(productCategorySlug ? { productCategorySlug } : {}),
     ...(spokeRepairKitModelCount > 0 ? { spokeRepairKitModelCount } : {}),
     brand: item?.brand?.name
@@ -599,6 +605,21 @@ export function useShopProducts() {
   const { locale } = useI18n()
   const { displayCurrency, countryCode, baseCurrency } = useStorefrontContext()
   const { baseURL, request } = useApiRequest()
+  const {
+    categories: visibleProductCategories,
+    loadCategories,
+  } = useProductCategories()
+
+  const filterProductsByVisibleCategories = async (products: ShopProduct[]): Promise<ShopProduct[]> => {
+    await loadCategories()
+
+    return products.filter(product => isProductCategoryVisibleInStorefront(
+      visibleProductCategories.value,
+      product.productCategoryId,
+      product.productCategorySlug,
+    ))
+  }
+
   const productRequestHeaders = () => {
     const currentLocale = String(locale.value || '').trim()
     const headers: Record<string, string> = {}
@@ -619,9 +640,10 @@ export function useShopProducts() {
       headers: productRequestHeaders(),
       signal: options.signal,
     }, 'Failed to load shop products')
-    const items = extractProductItems(response).map((item: any) => (
+    const normalizedItems = extractProductItems(response).map((item: any) => (
       normalizeShopProduct(item, baseCurrency.value, mediaContext)
     ))
+    const items = await filterProductsByVisibleCategories(normalizedItems)
 
     return {
       items,
@@ -646,25 +668,16 @@ export function useShopProducts() {
       headers: productRequestHeaders(),
       params: requestParams,
     }, 'Failed to load public shop products')
-    const items = extractProductItems(response).map((item: any) => (
+    const normalizedItems = extractProductItems(response).map((item: any) => (
       normalizeShopProduct(item, baseCurrency.value, mediaContext)
     ))
+    const items = await filterProductsByVisibleCategories(normalizedItems)
 
     return {
       items,
       raw: response,
       ...extractPagination(response, toFiniteNumber(params.page_size ?? params.per_page, 12)),
     }
-  }
-
-  const fetchFeaturedShopProducts = async (
-    params: ShopProductQueryParams = {}
-  ): Promise<ShopProductsResult> => {
-    return fetchPublicShopProducts({
-      featured: true,
-      page_size: 4,
-      ...params,
-    })
   }
 
   const toCartItem = (
@@ -712,7 +725,6 @@ export function useShopProducts() {
   return {
     baseURL,
     fetchPublicShopProducts,
-    fetchFeaturedShopProducts,
     fetchShopProducts,
     toCartItem,
   }

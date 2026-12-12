@@ -1,0 +1,43 @@
+{
+  "title": "Guida all'acquisto di ruote",
+  "seo": {
+    "description": "Scegli le ruote per bicicletta per la guida su strada, gravel o MTB. Controlla la compatibilità di pneumatici e ruota libera, la sicurezza delle ruote, i servizi di costruzione personalizzati e le opzioni di finitura.",
+    "sections": {
+      "overview": {
+        "description": "Confronta le ruote da strada, da ghiaia e MTB in base alle esigenze di guida. Controlla la vestibilità di cerchio e pneumatico, la compatibilità di asse e ruota libera e le opzioni di costruzione personalizzata prima dell'acquisto."
+      },
+      "safety-instructions": {
+        "description": "Esaminare i controlli di sicurezza delle ruote della bicicletta per installazione, pressione dei pneumatici, tensione dei raggi e manutenzione, compreso quando richiedere un'ispezione professionale."
+      },
+      "sample-assembly": {
+        "description": "Esplora la costruzione di ruote di bicicletta e le realizzazioni personalizzate: copertura del servizio, configurazioni mullet, ruote sostitutive, cerchi misti, parti fornite e costi di assemblaggio."
+      },
+      "appearance-logo": {
+        "description": "Confronta le finiture delle ruote in carbonio, le decalcomanie e i loghi incisi al laser. Esplora le opzioni di personalizzazione e gli esempi di aspetto prima di scegliere le tue ruote."
+      }
+    }
+  },
+  "feedbackTitle": "Condividi il tuo feedback o lascia un messaggio sulla Guida all'acquisto di ruote",
+  "tabs": {
+    "overview": {
+      "description": "Inizia qui per il percorso di acquisto delle ruote e i controlli chiave."
+    },
+    "safetyInstructions": {
+      "description": "Controlli di sicurezza fondamentali prima della guida e della manutenzione."
+    },
+    "sampleAssembly": {
+      "description": "Servizio di costruzione ruote, allestimento mullet, sostituzione ruota singola, cerchi misti e tariffe."
+    },
+    "appearanceLogo": {
+      "description": "Note sulla personalizzazione di decalcomanie, finiture e logo."
+    },
+    "chooseFreehub": {
+      "label": "Scegli la ruota libera",
+      "description": "Scelte della ruota libera e compatibilità della trasmissione."
+    },
+    "spokeLacingTopology": {
+      "label": "Riferimento alla topologia di allacciatura dei raggi",
+      "description": "Ispeziona la mappatura dei fori del bordo, le opzioni G3 e 2:1 t uniformi e i riferimenti alla geometria della flangia."
+    }
+  }
+}

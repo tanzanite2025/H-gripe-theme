@@ -1,0 +1,99 @@
+{
+  "title": "เครื่องมือค้นหาบอดี้ฟรีฮับอย่างรวดเร็ว",
+  "description": "เลือกแบรนด์ระบบขับเคลื่อนและชุดกลุ่มเพื่อดูว่าโดยทั่วไปแล้วต้องใช้ตัวถังแบบฟรีฮับประเภทใด ตรวจสอบกับแผนภูมิความเข้ากันได้อย่างเป็นทางการจากผู้ผลิตระบบขับเคลื่อนและดุมเสมอ",
+  "drivetrainBrand": "ระบบขับเคลื่อนยี่ห้อ",
+  "selectBrand": "เลือกแบรนด์",
+  "groupset": "Groupset",
+  "selectGroupset": "เลือก groupset",
+  "chooseBrandFirst": "เลือกยี่ห้อก่อน",
+  "loading": "กำลังโหลดกฎความเข้ากันได้...",
+  "loadError": "กฎความเข้ากันได้ไม่สามารถใช้งานได้ชั่วคราว โปรดลองอีกครั้งในภายหลัง",
+  "empty": "เลือกแบรนด์และกรุ๊ปเซ็ตเพื่อดูประเภทตัวถังฟรีฮับที่แนะนำ",
+  "recommended": "Freehub Body ที่แนะนำ:",
+  "recommendedShort": "แนะนำ",
+  "resultHeading": "Freehub ผลการประกอบ",
+  "directInstall": "ติดตั้งโดยตรง; ไม่จำเป็นต้องมีตัวเว้นวรรคหรืออะแดปเตอร์",
+  "spacerRequired": "ติดตั้งตัวเว้นระยะ {thickness} มม. ตามคำแนะนำ",
+  "facts": {
+    "heading": "ข้อเท็จจริงเกี่ยวกับความเข้ากันได้",
+    "pagination": "การนำทางข้อเท็จจริงเกี่ยวกับความเข้ากันได้",
+    "showFact": "แสดงข้อเท็จจริงเกี่ยวกับความเข้ากันได้ {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD และ XDR เป็นความยาว freehub ที่แตกต่างกัน",
+      "callout": "ใช้ตัวเว้นระยะ 1.85 มม. เมื่อติดตั้งเทป XD บนตัว XDR",
+      "body": "คาสเซ็ต XD ติดตั้งโดยตรงบนตัว XD XDR ยาวกว่า 1.85 มม. ดังนั้นตัวเว้นระยะจึงอยู่ที่ฐานด้านในด้านหลังกลักกระดาษ"
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "ตลับถนน 12 สปีดใส่กับ HG-11 ได้",
+      "callout": "คาสเซ็ตถนน Shimano 11T สตาร์ทไม่จำเป็นต้องใช้ตัวเว้นระยะบนตัว HG-11 ที่ใช้ร่วมกันได้",
+      "body": "ตลับเกียร์เสือหมอบ Shimano 12 สปีดใช้ฟันเฟือง 11T ที่เล็กที่สุด และได้รับการออกแบบมาให้พอดีกับอินเทอร์เฟซ HG ของเสือหมอบ 11 สปีดมาตรฐาน"
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (จักรยานเสือภูเขา 12 สปีด)",
+      "freehub": "MS (Micro Spline 12 สปีด)",
+      "notes": "โดยทั่วไปสำหรับกรุ๊ปเซ็ต MTB 12 สปีดของ Shimano เช่น Deore, SLX, XT, XTR"
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (จักรยานเสือภูเขา 12 สปีด)",
+      "freehub": "MS (Micro Spline 12 สปีด)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (จักรยานเสือภูเขา 12 สปีด)",
+      "freehub": "MS (Micro Spline 12 สปีด)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (จักรยานเสือภูเขา 12 สปีด)",
+      "freehub": "MS (Micro Spline 12 สปีด)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (ถนน 11 ​​สปีด)",
+      "freehub": "HG 9-11 สปีดโรด"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (ถนน 11 ​​สปีด)",
+      "freehub": "HG 9-11 สปีดโรด"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (ถนน 11 ​​สปีด)",
+      "freehub": "HG 9-11 สปีดโรด"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (ถนน 12 สปีด)",
+      "freehub": "HG L2 12 สปีดเท่านั้น",
+      "notes": "ตัวถังเฉพาะถนน Shimano 12 สปีด; ไม่รองรับ freehubs รุ่นเก่าเท่านั้น 11 สปีด"
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (จักรยานเสือภูเขา 12 สปีด)",
+      "freehub": "XD",
+      "notes": "ใช้ XD สำหรับ Eagle 12 สปีด; เทป NX Eagle ใช้ดุม HG MTB"
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (จักรยานเสือภูเขา 12 สปีด)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (จักรยานเสือภูเขา 12 สปีด)",
+      "freehub": "จักรยานเสือภูเขา HG 8-11 สปีด"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (ถนน 12 สปีด)",
+      "freehub": "เอ็กซ์ดีอาร์"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (ถนน 12 สปีด)",
+      "freehub": "เอ็กซ์ดีอาร์"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 สปีด",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record ถนน 11 ​​สปีด",
+      "freehub": "ซีพี (Campagnolo classic)"
+    }
+  }
+}

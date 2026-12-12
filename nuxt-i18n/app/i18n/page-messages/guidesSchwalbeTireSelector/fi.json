@@ -1,496 +1,496 @@
 {
   "seo": {
-    "title": "Schwalbe tire selector | Tanzanite",
-    "description": "Search the sourced Schwalbe tire candidate catalog by model, Article No., ETRTO, or inch designation."
+    "title": "Schwalbe rengasvalitsin | Tanzanite",
+    "description": "Hae hankitusta Schwalben rengasluettelosta mallin, tuotenumeron, ETRTO: n tai tuuman merkinnän mukaan."
   },
-  "kicker": "Official catalog lookup",
-  "title": "Schwalbe tire selector",
+  "kicker": "Virallinen luettelohaku",
+  "title": "Schwalbe rengasvalitsin",
   "sectionTabs": {
-    "label": "Page sections",
-    "intro": "Introduction",
-    "search": "Search"
+    "label": "Sivuosat",
+    "intro": "Johdanto",
+    "search": "Hae"
   },
-  "wheelSizeTabsLabel": "Wheel size navigation",
-  "allWheelSizes": "All wheel sizes",
-  "multipleWheelSizes": "Multiple wheel sizes selected",
-  "wheelSizeDialogTitle": "Select wheel size",
-  "wheelSizeDialogClose": "Close wheel size selector",
+  "wheelSizeTabsLabel": "Pyöräkoon navigointi",
+  "allWheelSizes": "Kaikki pyöräkoot",
+  "multipleWheelSizes": "Useita pyöräkokoja valittu",
+  "wheelSizeDialogTitle": "Valitse pyörän koko",
+  "wheelSizeDialogClose": "Sulje pyörän koon valitsin",
   "wheelSizeTabOption": "{diameter}\" · BSD {bsd} mm",
   "wheelSizeCard": "{diameter}\" · BSD {bsd} mm · ETRTO {etrto}",
   "search": {
-    "label": "Search the catalog",
-    "placeholder": "Model, Article No., ETRTO, or inch size",
-    "submit": "Search",
-    "clear": "Clear search",
-    "active": "Search: {term}"
+    "label": "Hae luettelosta",
+    "placeholder": "Malli, tuotenumero, ETRTO tai tuuman koko",
+    "submit": "Hae",
+    "clear": "Tyhjennä haku",
+    "active": "Haku: {term}"
   },
   "filters": {
-    "tireWidthMin": "Min",
-    "tireWidthMax": "Max",
-    "model": "Model",
-    "allModels": "All models",
-    "catalogFilters": "Filter catalog",
-    "tireWidth": "Tire width",
-    "clearTireWidth": "Clear tire width",
-    "wheelSize": "Wheel size (BSD)",
+    "tireWidthMin": "Vähintään",
+    "tireWidthMax": "Enintään",
+    "model": "Malli",
+    "allModels": "Kaikki mallit",
+    "catalogFilters": "Suodatinluettelo",
+    "tireWidth": "Renkaan leveys",
+    "clearTireWidth": "Vapaa renkaan leveys",
+    "wheelSize": "Pyörän koko (BSD)",
     "wheelSizeOption": "{diameter}\" (BSD {bsd} mm)",
-    "beadSeatDiameter": "Wheel rim diameter (BSD)",
-    "minimumLoad": "Renkaan vähimmäiskantavuus",
-    "minimumLoadHint": "Arvoa verrataan yhden renkaan viralliseen kantavuuteen. Se ei ole ajajan painoraja; ajajan, pyörän ja varusteiden kuorma jakautuu etu- ja takarenkaalle.",
-    "casingConstruction": "Casing construction",
-    "radialGroup": "Casing orientation",
-    "radialAll": "ALL",
-    "radial": "Radial",
-    "bead": "Bead",
-    "beadAll": "ALL",
-    "seal": "Seal",
-    "sealAll": "ALL",
-    "eBikeRating": "E-Bike marking",
-    "eBikeRatingAll": "ALL",
-    "eBikeUnrated": "No E-Bike marking listed",
-    "color": "Color",
-    "compound": "Compound",
-    "clearFilters": "Clear filters",
-    "sortWeightAscendingAria": "Sort by weight, light to heavy",
-    "sortWeightDescendingAria": "Sort by weight, heavy to light",
+    "beadSeatDiameter": "Vanteen halkaisija (BSD)",
+    "minimumLoad": "Renkaan vähimmäiskuormitus",
+    "minimumLoadHint": "Verrattuna yhden renkaan viralliseen kuormitukseen. Tämä ei ole ajajan painoraja; kuljettajan, pyörän ja vaihdekuormat jaetaan etu- ja takarenkaiden kesken.",
+    "casingConstruction": "Kotelon rakenne",
+    "radialGroup": "Kotelon suunta",
+    "radialAll": "KAIKKI",
+    "radial": "Säteittäinen",
+    "bead": "Helmi",
+    "beadAll": "KAIKKI",
+    "seal": "Sinetti",
+    "sealAll": "KAIKKI",
+    "eBikeRating": "Sähköpyörämerkintä",
+    "eBikeRatingAll": "KAIKKI",
+    "eBikeUnrated": "Sähköpyörämerkintää ei ole luettelossa",
+    "color": "Väri",
+    "compound": "Yhdiste",
+    "clearFilters": "Tyhjennä suodattimet",
+    "sortWeightAscendingAria": "Lajittele painon mukaan, kevyestä raskaaseen",
+    "sortWeightDescendingAria": "Lajittele painon mukaan, raskaasta kevyeen",
     "openFilters": "Suodattimet",
-    "dialogTitle": "Suodata luetteloa",
+    "dialogTitle": "Suodatinluettelo",
     "closeFilters": "Sulje suodattimet",
     "showResults": "Näytä tulokset",
-    "activeCount": "{count} aktiivista",
+    "activeCount": "{count} aktiivinen",
     "groupDimensions": "Koko",
-    "groupCapacity": "Kuormitus ja käyttö",
-    "groupConstruction": "Rakenne",
-    "groupAppearance": "Väri ja seos",
+    "groupCapacity": "Lataa ja käytä",
+    "groupConstruction": "Rakentaminen",
+    "groupAppearance": "Väri ja yhdiste",
     "selectedCount": "{count} valittu"
   },
   "rimWidth": {
-    "recommendationLabel": "Engineering best-fit rim inner-width options",
-    "referenceLabel": "Engineering reference rim inner width",
-    "hooked": "Hooked rim",
-    "hookless": "Hookless rim",
-    "noRecommendation": "No exact recommendation for this tire width",
-    "sourceNote": "These inner-width options come from the shared engineering model. The Hookless row appears only when Schwalbe explicitly supports the model. Check the exact rim maker's tire, pressure, and Hookless requirements before fitting."
+    "recommendationLabel": "Suunniteltu parhaiten sopivat vanteen sisäleveysvaihtoehdot",
+    "referenceLabel": "Tekninen referenssivanteen sisäleveys",
+    "hooked": "Koukussa vanne",
+    "hookless": "Koukkuton vanne",
+    "noRecommendation": "Ei tarkkaa suositusta tälle renkaan leveydelle",
+    "sourceNote": "Nämä sisäisen leveyden vaihtoehdot tulevat jaetusta suunnittelumallista. Koukkuton rivi näkyy vain, kun Schwalbe nimenomaisesti tukee mallia. Tarkista tarkat vanteenvalmistajan rengas-, paine- ja koukkuvaatimukset ennen asennusta."
   },
-  "summary": "{count} candidate records · page {page} of {totalPages}",
+  "summary": "{count} ehdokastietueet · sivu {page} / {totalPages}",
   "pagination": {
-    "label": "Catalog pages",
-    "previous": "Previous catalog page",
-    "next": "Next catalog page"
+    "label": "Luettelosivut",
+    "previous": "Edellinen luettelosivu",
+    "next": "Seuraava luettelosivu"
   },
   "states": {
-    "loading": "Loading the official catalog snapshot…",
-    "error": "The catalog could not be loaded right now.",
-    "retry": "Try again",
-    "empty": "No catalog candidates are available.",
-    "noResults": "No candidates match this single search term.",
-    "noFilterResults": "No candidates match these filters.",
-    "clearDrawerFilters": "Clear drawer filters"
+    "loading": "Ladataan virallisen luettelon tilannekuvaa…",
+    "error": "Luetteloa ei voitu ladata juuri nyt.",
+    "retry": "Yritä uudelleen",
+    "empty": "Katalogiehdokkaita ei ole saatavilla.",
+    "noResults": "Yksikään ehdokas ei vastaa tätä yhtä hakutermiä.",
+    "noFilterResults": "Yksikään ehdokas ei vastaa näitä suodattimia.",
+    "clearDrawerFilters": "Tyhjennä laatikon suodattimet"
   },
   "status": {
-    "listed": "Store product exists",
-    "candidate": "Catalog candidate"
+    "listed": "Kaupan tuote on olemassa",
+    "candidate": "Luetteloehdokas"
   },
   "fields": {
-    "weight": "Weight",
-    "pressure": "Pressure",
-    "load": "Load",
+    "weight": "Paino",
+    "pressure": "Paine",
+    "load": "Lataa",
     "epi": "EPI",
-    "version": "Version",
-    "compound": "Compound",
-    "bead": "Bead",
-    "eBike": "E-Bike",
-    "color": "Color",
-    "seal": "Seal",
-    "tread": "Tread",
+    "version": "Versio",
+    "compound": "Yhdiste",
+    "bead": "Helmi",
+    "eBike": "Sähköpyörä",
+    "color": "Väri",
+    "seal": "Sinetti",
+    "tread": "Kuljetus",
     "ean": "EAN"
   },
   "common": {
-    "notProvided": "Not provided"
+    "notProvided": "Ei toimitettu"
   },
   "source": {
-    "checked": "Source checked {date}"
+    "checked": "Lähde tarkistettu {date}"
   },
   "telemetry": {
-    "kicker": "Data boundary",
-    "title": "How to read these results",
-    "body": "The catalog is an official-source candidate snapshot. A catalog match is not a promise that the item is in stock or compatible with a particular rim.",
+    "kicker": "Tietoraja",
+    "title": "Kuinka lukea nämä tulokset",
+    "body": "Luettelo on virallisen lähteen ehdokaskuva. Luetteloosuma ei ole lupaus siitä, että tuote on varastossa tai yhteensopiva tietyn vanteen kanssa.",
     "points": {
-      "catalog": "Candidate facts come from the stored Schwalbe product-page snapshot.",
-      "sales": "The status chip only reports whether a matching store Product exists; prices and stock are not invented for candidates.",
-      "compatibility": "ETRTO, pressure, and construction values are shown as source facts and do not produce a Hookless or rim-compatibility verdict."
+      "catalog": "Ehdokkaat faktat ovat peräisin tallennetusta Schwalbe-tuotesivun tilannekuvasta.",
+      "sales": "Tilasiru ilmoittaa vain, onko vastaava kauppatuote olemassa; hintoja ja varastoa ei ole keksitty ehdokkaille.",
+      "compatibility": "ETRTO-, paine- ja rakennearvot esitetään lähdetietoina, eivätkä ne tuota koukkutonta tai vanteen yhteensopivuutta koskevaa tuomiota."
     }
   },
   "telemetryGuide": {
-    "kicker": "SCHWALBE TELEMETRY GUIDE",
-    "title": "2025/2026 technology guide",
-    "subtitle": "Radial casing · protection constructions · ADDIX compounds · Green Marathon materials — explained from official source notes.",
-    "badge": "Official technology notes",
-    "tabListLabel": "Technology topics",
-    "mobileGroupListLabel": "Technology topic groups",
-    "mobileGroupLabel": "Show technology topic group {group}",
-    "collapse": "Collapse guide ▲",
-    "expand": "Expand guide ▼",
-    "disclaimer": "Technical names and descriptions follow the cited official source notes. Model-specific specifications should be verified on the relevant official product page; a technology name alone is not a universal safety or purchase recommendation.",
+    "kicker": "SCHWALBE TELEMETRY OPAS",
+    "title": "2025/2026 teknologiaopas",
+    "subtitle": "Säteittäinen kotelo · suojarakenteet · ADDIX-yhdisteet · Green Marathon -materiaalit - selitetty virallisista lähteistä.",
+    "badge": "Viralliset teknologiahuomautukset",
+    "tabListLabel": "Tekniikkaaiheet",
+    "mobileGroupListLabel": "Teknologian aiheryhmät",
+    "mobileGroupLabel": "Näytä tekniikan aiheryhmä {group}",
+    "collapse": "Tiivistä opas ▲",
+    "expand": "Laajenna opas ▼",
+    "disclaimer": "Tekniset nimet ja kuvaukset noudattavat mainittuja virallisia lähteitä. Mallikohtaiset tekniset tiedot tulee tarkistaa asianomaiselta viralliselta tuotesivulta; Teknologian nimi ei yksinään ole yleinen turvallisuus- tai ostosuositus.",
     "tabs": {
-      "radial": "Radial casing",
-      "casing": "Casing construction",
+      "radial": "Säteittäinen kotelo",
+      "casing": "Kotelon rakenne",
       "green": "Green Marathon",
-      "protection": "Protection Level 1–7",
-      "addix": "ADDIX / Compound",
-      "color": "Color",
-      "compound": "Compound"
+      "protection": "Suojaustasot 1–7",
+      "addix": "ADDIX / Yhdiste",
+      "color": "Väri",
+      "compound": "Yhdiste"
     },
     "radial": {
-      "label": "Radial casing · official structure",
-      "title": "What changes in a Radial casing",
-      "note": "Schwalbe describes a blunter, near-90° thread angle instead of the roughly 45° cross-ply layout. The casing can deform more selectively and maintain ground contact; at the same air pressure, the contact area is approximately 30% larger. The larger contact area can slightly increase rolling resistance, so the result depends on the model, tread, and setup.",
+      "label": "Säteittäinen kotelo · virallinen rakenne",
+      "title": "Mikä muuttuu radiaalisessa kotelossa",
+      "note": "Schwalbe kuvaa tylsempää, lähes 90°: n kierrekulmaa noin 45°: n ristikkäisasettelun sijaan. Kotelo voi muuttaa muotoaan valikoivammin ja säilyttää maakosketuksen; samalla ilmanpaineella kosketuspinta-ala on noin 30 % suurempi. Suurempi kosketuspinta voi hieman lisätä vierintävastusta, joten tulos riippuu mallista, kulutuspinnasta ja asetelmista.",
       "items": {
         "casing": {
-          "title": "Thread angle",
-          "body": "Traditional bicycle cross-ply casings use an angle of roughly 45°. Radial casing uses a blunter angle approaching 90° while retaining the casing layers and material thickness."
+          "title": "Kierrekulma",
+          "body": "Perinteiset polkupyörän ristikkäiskotelot käyttävät noin 45°: n kulmaa. Säteittäinen kotelo käyttää tylsempää kulmaa, joka lähestyy 90°, mutta säilyttää kotelon kerrokset ja materiaalin paksuuden."
         },
         "contact": {
-          "title": "Selective deformation",
-          "body": "The casing can deform more selectively under the tread and keep more rubber in contact with the ground. Schwalbe reports approximately 30% more contact area at the same air pressure."
+          "title": "Valikoiva muodonmuutos",
+          "body": "Kotelo voi muuttaa muotoaan valikoivammin kulutuspinnan alla ja pitää enemmän kumia kosketuksessa maahan. Schwalbe raportoi noin 30 % suuremman kosketuspinnan samalla ilmanpaineella."
         },
         "tradeoff": {
-          "title": "Practical trade-off",
-          "body": "The larger contact area can slightly increase rolling resistance. Actual grip, comfort, and control depend on the model, tread, pressure, and riding setup."
+          "title": "Käytännön kompromissi",
+          "body": "Suurempi kosketuspinta-ala voi hieman lisätä vierintävastusta. Todellinen pito, mukavuus ja hallinta riippuvat mallista, kulutuspinnasta, paineesta ja ajoasenteista."
         }
       }
     },
     "casing": {
-      "label": "Casing construction · catalog glossary",
-      "title": "What the Schwalbe casing construction values mean",
-      "note": "These eight values are the reviewed casing-construction tokens extracted from the catalog version label. They describe the construction or intended-use direction; they are not a universal quality ranking. Radial, V-Guard, RaceGuard, and other protection tokens are separate constructions and remain explained in their own topics.",
+      "label": "Kotelon rakenne · luettelosanasto",
+      "title": "Mitä Schwalben kotelon rakennearvot tarkoittavat",
+      "note": "Nämä kahdeksan arvoa ovat tarkasteltuja kotelon rakennetunnuksia, jotka on poimittu luetteloversion tarrasta. Ne kuvaavat rakennetta tai käyttötarkoitusta; ne eivät ole yleinen laatuluokitus. Radial-, V-Guard-, RaceGuard- ja muut suojamerkit ovat erillisiä rakenteita ja ne selitetään omissa aiheissaan.",
       "items": {
         "superRace": {
-          "title": "Race-oriented casing",
-          "body": "A light and supple casing direction for racing-focused models. The exact puncture layer, compound, pressure range, and intended use still come from the complete model specification."
+          "title": "Kilpailuun suunnattu kotelo",
+          "body": "Kevyt ja joustava kotelon suunta kilpa-aiheisiin malleihin. Tarkka puhkaisukerros, seos, painealue ja käyttötarkoitus tulevat edelleen täydellisestä mallispesifikaatiosta."
         },
         "superGround": {
-          "title": "Balanced cross-country casing",
-          "body": "A balanced construction direction for cross-country and all-round off-road riding, combining low weight with support and everyday durability."
+          "title": "Tasapainoinen maastojuoksukotelo",
+          "body": "Tasapainoinen rakennussuunta maasto- ja monipuoliseen maastoajoon, jossa yhdistyy keveys, tuki ja jokapäiväinen kestävyys."
         },
         "superTrail": {
-          "title": "Trail-support casing",
-          "body": "A trail-oriented construction direction with more emphasis on casing support and durability for technical off-road riding."
+          "title": "Trail-tukikotelo",
+          "body": "Polkusuuntautunut rakennussuunta, jossa korostetaan enemmän kotelon tukea ja kestävyyttä tekniseen maastoajoon."
         },
         "superDownhill": {
-          "title": "Downhill and gravity casing",
-          "body": "A reinforced gravity/downhill construction direction for demanding impacts and aggressive downhill use."
+          "title": "Alamäkeen ja painovoimakotelo",
+          "body": "Vahvistettu painovoima/alamäkeen rakennesuunta vaativiin iskuihin ja aggressiiviseen alamäkeen."
         },
         "trail": {
-          "title": "TRAIL family label",
-          "body": "The catalog label for a Schwalbe Trail-family construction. It identifies the product family direction; it is not a cross-family performance grade."
+          "title": "TRAIL-perhemerkki",
+          "body": "Luettelomerkki Schwalbe Trail -perherakennukselle. Se tunnistaa tuoteperheen suunnan; se ei ole perheiden välinen suoritusarvosana."
         },
         "trailPro": {
-          "title": "TRAIL PRO family label",
-          "body": "The catalog label for a Trail Pro construction. PRO belongs to this family name and must not be read as a universal ranking across all Schwalbe casings."
+          "title": "TRAIL PRO -perhemerkki",
+          "body": "Katalogimerkki Trail Pro -rakennukselle. PRO kuuluu tähän sukunimeen, eikä sitä saa lukea yleiseksi luokitukseksi kaikissa Schwalbe-koteloissa."
         },
         "gravity": {
-          "title": "GRAVITY family label",
-          "body": "The catalog label for a gravity-oriented construction family. It points to demanding gravity and enduro use, while the exact construction remains model-specific."
+          "title": "GRAVITY-perhemerkki",
+          "body": "Katalogimerkki painovoimapainotteiselle rakennusperheelle. Se viittaa vaativaan painovoima- ja endurokäyttöön, kun taas tarkka rakenne pysyy mallikohtaisena."
         },
         "gravityPro": {
-          "title": "GRAVITY PRO family label",
-          "body": "The catalog label for a Gravity Pro construction. PRO is part of the family name, not a universal grade; check the exact model, size, compound, pressure, and protection details."
+          "title": "GRAVITY PRO -perhemerkki",
+          "body": "Gravity Pro -rakenteen luettelomerkki. PRO on osa sukunimeä, ei yleinen arvosana; tarkista tarkka malli, koko, seos, paine ja suojatiedot."
         }
       }
     },
     "green": {
-      "label": "Green Marathon · materials and protection",
-      "title": "What the Green Marathon construction uses",
-      "note": "These cards summarize the official Green Marathon product-page notes. This guide is independent of product records and can be reused wherever the technology needs an explanation.",
+      "label": "Green Marathon · materiaalit ja suoja",
+      "title": "Mitä Green Marathon -rakennuksessa käytetään",
+      "note": "Näissä korteissa on yhteenveto Green Marathonin viralliset tuotesivun huomautukset. Tämä opas on riippumaton tuotetietueista ja sitä voidaan käyttää uudelleen aina, kun tekniikka tarvitsee selitystä.",
       "items": {
         "compound": {
           "title": "ADDIX Eco",
-          "body": "The compound notes include recycled industrial carbon black (rCB) and 100% natural rubber."
+          "body": "Yhdistetyt setelit sisältävät kierrätettyä teollista hiilimustaa (rCB) ja 100 % luonnonkumia."
         },
         "naturalRubber": {
-          "title": "Natural rubber",
-          "body": "The product page identifies Fair Rubber and describes the use of certified natural-rubber materials."
+          "title": "Luonnonkumi",
+          "body": "Tuotesivulla tunnistetaan Fair Rubber ja kuvataan sertifioitujen luonnonkumimateriaalien käyttöä."
         },
         "greenGuard": {
           "title": "GreenGuard · 3 mm",
-          "body": "A flexible 3 mm Indian-rubber puncture layer; the page notes that part of the material comes from recycled sources."
+          "body": "Joustava 3 mm: n intiakumi-puhkaisukerros; sivulla huomautetaan, että osa materiaalista tulee kierrätetyistä lähteistä."
         },
         "circularMaterials": {
-          "title": "Recycled or renewable materials",
-          "body": "The official page states that 80% of the materials come from recycled or renewable sources."
+          "title": "Kierrätetyt tai uusiutuvat materiaalit",
+          "body": "Virallisella sivulla kerrotaan, että 80 % materiaaleista on peräisin kierrätetyistä tai uusiutuvista lähteistä."
         }
       }
     },
     "protection": {
-      "label": "Puncture protection · official levels",
-      "title": "Schwalbe Protection Level 1–7",
-      "note": "Schwalbe's official guide presents Protection Levels 1–7, with Super Defense shown as 6+. These are named constructions and reference levels, not a laboratory-wide puncture score; verify the exact construction on the model's official product page.",
+      "label": "Pistosuojaus · viralliset tasot",
+      "title": "Schwalben suojaustasot 1–7",
+      "note": "Schwalben virallinen opas esittelee suojaustasot 1–7, ja Super Defense näkyy 6+. Nämä ovat nimettyjä rakenteita ja vertailutasoja, eivät laboratorion laajuisia pistopisteitä; tarkista tarkka rakenne mallin viralliselta tuotesivulta.",
       "items": {
         "level7": {
-          "title": "Level 7 · SmartGuard / Smart DualGuard",
-          "body": "SmartGuard uses an approximately 5 mm insert made from highly elastic special rubber. Smart DualGuard combines a 4 mm special-rubber insert with two layers of RaceGuard nylon fabric. Schwalbe uses the Flat-less designation for these technologies, while noting that a puncture can never be ruled out completely."
+          "title": "Taso 7 · SmartGuard / Smart DualGuard",
+          "body": "SmartGuard käyttää noin 5 mm: n sisäkettä, joka on valmistettu erittäin joustavasta erikoiskumista. Smart DualGuard yhdistää 4 mm: n erikoiskumiosan ja kaksi kerrosta RaceGuard-nailonkangasta. Schwalbe käyttää näille teknologioille Flat-less -nimitystä, mutta huomauttaa, että puhkaisua ei voida koskaan sulkea pois kokonaan."
         },
         "level6Plus": {
-          "title": "Level 6+ · Super Defense",
-          "body": "A reinforced construction with a 6-ply, 67 EPI double carcass, described for reliable puncture protection under high loads and for cargo bikes."
+          "title": "Taso 6+ · Super Defense",
+          "body": "Vahvistettu rakenne, jossa on 6-kerroksinen, 67 EPI-kaksoisrunko, joka on kuvattu luotettavaksi pistosuojaksi suurilla kuormituksilla ja tavarapyörille."
         },
         "level6": {
-          "title": "Level 6 · Double Defense",
-          "body": "Combined protection under the tread and on the sidewalls. Official variants include DD V-Guard, DD GreenGuard, and DD RaceGuard with Snake-Skin sidewall fabric."
+          "title": "Taso 6 · Double Defense",
+          "body": "Yhdistetty suoja kulutuspinnan alla ja sivuseinillä. Virallisia versioita ovat DD V-Guard, DD GreenGuard ja DD RaceGuard Snake-Skin-sivuseinäkankaalla."
         },
         "level5": {
-          "title": "Level 5 · V-Guard / GreenGuard / RaceGuard",
-          "body": "V-Guard is a lightweight, cut-resistant high-tech fiber belt. GreenGuard is a 3 mm natural-rubber insert with recycled material. RaceGuard is listed in this official level section; its detailed construction is the two-layer nylon belt described at Level 4."
+          "title": "Taso 5 · V-Guard / GreenGuard / RaceGuard",
+          "body": "V-Guard on kevyt, viiltosuojattu korkean teknologian kuituhihna. GreenGuard on 3 mm: n luonnonkumiterä, jossa on kierrätysmateriaalia. RaceGuard on lueteltu tässä virallisen tason osiossa; sen yksityiskohtainen rakenne on kaksikerroksinen nylonvyö, joka on kuvattu tasolla 4."
         },
         "level4": {
-          "title": "Level 4 · RaceGuard",
-          "body": "A puncture-protection belt made from two layers of double-layered nylon fabric for fast and light tires."
+          "title": "Taso 4 · RaceGuard",
+          "body": "Kahdesta kaksikerroksisesta nylonkankaasta valmistettu pistosuojavyö nopeille ja kevyille renkaille."
         },
         "level3": {
-          "title": "Level 3 · K-Guard",
-          "body": "A puncture-protection insert made from fiber-reinforced natural rubber."
+          "title": "Taso 3 · K-Guard",
+          "body": "Kuituvahvistetusta luonnonkumista valmistettu pistosuoja."
         },
         "level2": {
-          "title": "Level 2 · 67 EPI carcass",
-          "body": "The official guide lists a 67 EPI carcass as this reference level. EPI describes the casing's thread density; it is not a universal puncture guarantee."
+          "title": "Taso 2 · 67 EPI-runko",
+          "body": "Virallinen opas listaa 67 EPI-ruhon vertailutasoksi. EPI kuvaa kotelon kierteiden tiheyttä; se ei ole yleinen pistotakuu."
         },
         "level1": {
-          "title": "Level 1 · 50 EPI carcass",
-          "body": "The official guide lists a 50 EPI carcass as its base reference level. EPI describes casing construction and should not be read as a standalone safety rating."
+          "title": "Taso 1 · 50 EPI-runko",
+          "body": "Virallinen opas listaa 50 EPI-ruhon perusvertailutasoksi. EPI kuvaa kotelon rakennetta, eikä sitä pidä lukea erillisenä turvallisuusluokitusna."
         }
       },
       "extra": {
-        "title": "PunctureGuard · separately named construction",
-        "body": "Schwalbe describes PunctureGuard as a 3 mm puncture-protection insert for the entry-level segment. The page presents it separately; this guide does not force it into a numbered level."
+        "title": "PunctureGuard · erikseen nimetty rakenne",
+        "body": "Schwalbe kuvailee PunctureGuardia 3 mm: n pistosuojaksi lähtötason segmentille. Sivulla se esitetään erikseen; tämä opas ei pakota sitä numeroitulle tasolle."
       }
     },
     "addix": {
-      "label": "ADDIX compounds · official descriptions",
-      "title": "ADDIX compound families and visual line guide",
-      "note": "These seven cards preserve the named ADDIX and endurance lines used across Schwalbe's official product material. The colors are visual markers for this guide, not a separate certification or a universal performance scale. A product may use another compound name; verify the exact model page.",
+      "label": "ADDIX-yhdisteet · viralliset kuvaukset",
+      "title": "ADDIX-yhdisteperheet ja visuaalinen viivaopas",
+      "note": "Nämä seitsemän korttia säilyttävät nimetyt ADDIX- ja kestävyyslinjat, joita käytetään Schwalben virallisessa tuotemateriaalissa. Värit ovat tämän oppaan visuaalisia merkkejä, eivät erillistä sertifikaattia tai yleistä suorituskykyasteikkoa. Tuote voi käyttää toista yhdistenimeä; tarkista tarkka mallisivu.",
       "items": {
         "race": {
           "title": "ADDIX Race",
-          "body": "A named compound used on selected race-oriented product pages. The model page remains the source for its exact casing, tread, size, and intended use."
+          "body": "Nimetty yhdiste, jota käytetään valituilla rotulähtöisillä tuotesivuilla. Mallisivu on edelleen sen tarkan kotelon, kulutuspinnan, koon ja käyttötarkoituksen lähteenä."
         },
         "fourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named compound used on selected all-season road and touring products. The name alone is not a universal temperature or wet-grip rating."
+          "body": "Nimetty yhdiste, jota käytetään valikoiduissa ympäri kauden maantie- ja matkailutuotteissa. Pelkästään nimi ei ole yleinen lämpötila- tai märkäpitoluokitus."
         },
         "speed": {
           "title": "ADDIX Speed",
-          "body": "Designed for efficient, fast off-road riding, with low rolling resistance and high durability while retaining damping and grip."
+          "body": "Suunniteltu tehokkaaseen, nopeaan maastoajoon, matala vierintävastus ja korkea kestävyys säilyttäen samalla vaimennusta ja pidon."
         },
         "speedGrip": {
-          "title": "ADDIX Mid (formerly SpeedGrip)",
-          "body": "Official material now calls this balanced compound Mid (formerly SpeedGrip): low rolling resistance with high damping, good grip, and maximum durability."
+          "title": "ADDIX Mid (aiemmin SpeedGrip)",
+          "body": "Virallinen materiaali kutsuu nyt tätä tasapainotettua yhdistettä Mid (entinen SpeedGrip): alhainen vierintävastus, korkea vaimennus, hyvä pito ja maksimaalinen kestävyys."
         },
         "soft": {
           "title": "ADDIX Soft",
-          "body": "Offers noticeably more cushioning and grip, with moderate rolling resistance and good durability."
+          "body": "Tarjoaa huomattavasti enemmän iskunvaimennusta ja pitoa, kohtuullinen vierintävastus ja hyvä kestävyys."
         },
         "ultraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "Has the highest rolling resistance, with the best damping and maximum grip, even in wet conditions; intended for extreme trails requiring maximum traction and control."
+          "body": "Sillä on suurin vierintävastus, paras vaimennus ja maksimaalinen pito myös märissä olosuhteissa; tarkoitettu äärimmäisille poluille, jotka vaativat maksimaalista pitoa ja hallintaa."
         },
         "endurance": {
           "title": "Endurance Compound",
-          "body": "A named endurance compound found on selected touring and everyday products. It is a compound label, not a mileage promise; actual durability depends on the complete model construction and use."
+          "body": "Nimetty kestävyysaine, joka löytyy valituista matkailu- ja arkituotteista. Se on yhdistelmämerkki, ei lupaus kilometrimäärästä; todellinen kestävyys riippuu koko mallin rakenteesta ja käytöstä."
         }
       }
     },
     "color": {
-      "label": "Color field · catalog glossary",
-      "title": "Every color value in this catalog",
-      "note": "This tab explains all 21 distinct color values currently present in the seeded catalog. The code-styled text is the original database value; combined labels are single values and describe appearance only.",
-      "valuesTitle": "Color values · 21 entries",
-      "valuesNote": "Color values describe base color, stripes, sidewall, whitewall/gumwall, or reflective elements. They do not change the tire compound, casing, protection, or fit.",
+      "label": "Värikenttä · luettelosanasto",
+      "title": "Jokainen väriarvo tässä luettelossa",
+      "note": "Tämä välilehti selittää kaikki siemenluettelossa tällä hetkellä olevat 21 erilaista väriarvoa. Koodityylinen teksti on alkuperäinen tietokannan arvo; yhdistetyt tarrat ovat yksittäisiä arvoja ja kuvaavat vain ulkoasua.",
+      "valuesTitle": "Väriarvot · 21 merkintää",
+      "valuesNote": "Väriarvot kuvaavat perusväriä, raitoja, sivuseinämiä, valkoseinämiä/kumiseinämiä tai heijastavia elementtejä. Ne eivät muuta renkaan seosta, koteloa, suojaa tai istuvuutta.",
       "items": {
         "black": {
-          "title": "Black colorway",
-          "body": "A black appearance variant. It describes the visible finish only; it does not identify the compound, casing, or puncture protection."
+          "title": "Musta värimaailma",
+          "body": "Ulkonäkö musta variantti. Se kuvaa vain näkyvää pintaa; se ei tunnista yhdistettä, koteloa tai pistosuojaa."
         },
         "blackCoffeeReflex": {
-          "title": "Black / coffee + Reflex",
-          "body": "A composite appearance label: black and coffee colors plus a reflective element. Read the full value as one catalog variant; the slash and plus signs are part of the source wording."
+          "title": "Musta / kahvi + Reflex",
+          "body": "Yhdistelmäulkoinen etiketti: musta ja kahvin värit sekä heijastava elementti. Lue koko arvo yhtenä luetteloversiona; vino- ja plusmerkit ovat osa lähdetekstiä."
         },
         "blackBlackReflex": {
-          "title": "Black + BlackReflex",
-          "body": "A black colorway with the discreet black-reflex element. Reflex describes visibility/appearance, not a different rubber compound or protection layer."
+          "title": "Musta + BlackReflex",
+          "body": "Musta värimaailma huomaamattomalla mustarefleksielementillä. Reflex kuvaa näkyvyyttä/ulkonäköä, ei erilaista kumisekoitusta tai suojakerrosta."
         },
         "blackReflex": {
-          "title": "Black + Reflex",
-          "body": "A black colorway with a reflective element. It does not imply a different compound, tread, or puncture construction."
+          "title": "Musta + Reflex",
+          "body": "Musta väritys, jossa heijastava elementti. Se ei tarkoita erilaista yhdistelmää, kulutuspinta- tai puhkeamisrakennetta."
         },
         "blueStripes": {
-          "title": "Blue stripes",
-          "body": "A colorway with blue stripe accents. The stripes are an appearance detail and do not describe the rubber or casing."
+          "title": "Siniset raidat",
+          "body": "Värikäs sinisillä raidoilla. Raidat ovat ulkonäköyksityiskohta eivätkä kuvaa kumia tai koteloa."
         },
         "bronze": {
-          "title": "Bronze colorway",
-          "body": "A bronze appearance variant. The color field carries no independent grip, rolling-resistance, or protection rating."
+          "title": "Pronssiväri",
+          "body": "Pronssinen ulkonäkömuunnos. Värikentässä ei ole itsenäistä pitoa, vierintävastusta tai suojausluokitusta."
         },
         "bronzeSidewall": {
-          "title": "Bronze sidewall",
-          "body": "The sidewall is shown in bronze. This value does not specify the tread color or change the tire structure."
+          "title": "Pronssinen sivuseinä",
+          "body": "Sivuseinä on esitetty pronssisena. Tämä arvo ei määritä kulutuspinnan väriä tai muuta renkaan rakennetta."
         },
         "bronzeReflex": {
-          "title": "Bronze + Reflex",
-          "body": "A bronze colorway with a reflective element. Keep both parts because this is one complete catalog value."
+          "title": "Pronssi + heijastus",
+          "body": "Pronssivärinen heijastava elementti. Säilytä molemmat osat, koska tämä on yksi täydellinen luetteloarvo."
         },
         "brownWhitewallReflex": {
-          "title": "Brown / Whitewall + Reflex",
-          "body": "A composite variant with a brown color scheme, whitewall, and reflective element. It is an appearance configuration, not a compound description."
+          "title": "Ruskea / Whitewall + Reflex",
+          "body": "Yhdistelmävariantti, jossa on ruskea värimaailma, valkoseinä ja heijastava elementti. Se on ulkonäkökonfiguraatio, ei yhdistelmäkuvaus."
         },
         "brownReflex": {
-          "title": "Brown + Reflex",
-          "body": "A brown colorway with a reflective element. The value does not specify the rubber formula or protection."
+          "title": "Ruskea + Reflex",
+          "body": "Ruskea värimaailma, jossa heijastava elementti. Arvo ei määritä kumin kaavaa tai suojausta."
         },
         "classic": {
-          "title": "Classic",
-          "body": "A classic colorway label. The source field does not define a universal hue or sidewall layout, so use the model photo/page for the exact appearance."
+          "title": "Klassinen",
+          "body": "Klassinen värillinen etiketti. Lähdekenttä ei määrittele yleistä sävyä tai sivuseinän asettelua, joten käytä mallikuvaa/sivua tarkan ulkoasun saamiseksi."
         },
         "cremeReflex": {
           "title": "Creme + Reflex",
-          "body": "A creme colorway with a reflective element. The original spelling “Creme” is preserved from the catalog."
+          "body": "Kermavärinen heijastava elementti. Alkuperäinen kirjoitusasu \"Creme\" on säilynyt luettelosta."
         },
         "greyStripes": {
-          "title": "Grey stripes",
-          "body": "A colorway with grey stripe accents. It is an appearance label only."
+          "title": "Harmaat raidat",
+          "body": "Väritys harmaalla raidalla. Se on vain ulkonäkömerkki."
         },
         "greyBlack": {
-          "title": "Grey / Black",
-          "body": "A grey-and-black color combination. It does not describe a two-part rubber compound."
+          "title": "Harmaa/musta",
+          "body": "Harmaa-musta väriyhdistelmä. Se ei kuvaa kaksiosaista kumisekoitusta."
         },
         "gumwall": {
           "title": "Gumwall",
-          "body": "A gumwall-style natural-rubber/tan sidewall appearance. The field does not change the casing, bead, or puncture construction."
+          "body": "Gumwall-tyylinen luonnollinen kuminen/ruskea sivuseinämä. Kenttä ei muuta koteloa, vannetta tai puhkaisurakennetta."
         },
         "redStripes": {
-          "title": "Red stripes",
-          "body": "A colorway with red stripe accents. The stripes do not identify the compound."
+          "title": "Punaiset raidat",
+          "body": "Väritys punaisilla raidoilla. Raidat eivät tunnista yhdistettä."
         },
         "transparentSidewall": {
-          "title": "Transparent sidewall",
-          "body": "A transparent or translucent sidewall appearance. The tread color and the rubber compound are separate fields."
+          "title": "Läpinäkyvä sivuseinä",
+          "body": "Läpinäkyvä tai läpikuultava sivuseinämä. Kulutuspinnan väri ja kumiseos ovat erilliset kentät."
         },
         "whiteStripes": {
-          "title": "White stripes",
-          "body": "A colorway with white stripe accents. It is not a grip or protection rating."
+          "title": "Valkoiset raidat",
+          "body": "Väritys valkoisilla raidoilla. Se ei ole pito- tai suojaluokitus."
         },
         "whiteBordeaux": {
-          "title": "White / Bordeaux",
-          "body": "A white-and-Bordeaux color combination. Read it as an appearance variant, not as two compounds."
+          "title": "Valkoinen / Bordeaux",
+          "body": "Valkoisen ja bordeauxin väriyhdistelmä. Lue se ulkonäkömuunnelmana, ei kahdena yhdisteenä."
         },
         "whitewall": {
           "title": "Whitewall",
-          "body": "A white sidewall appearance. The tread color, compound, and protection remain separate specifications."
+          "body": "Valkoinen sivuseinämä. Kulutuspinnan väri, seos ja suojaus ovat erilliset tiedot."
         },
         "whitewallReflex": {
           "title": "Whitewall + Reflex",
-          "body": "A white sidewall with a reflective element. Both details belong to the same complete color value."
+          "body": "Valkoinen sivuseinä, jossa heijastava elementti. Molemmat yksityiskohdat kuuluvat samaan täydelliseen väriarvoon."
         }
       }
     },
     "compound": {
-      "label": "Compound field · catalog glossary",
-      "title": "Every compound value in this catalog",
-      "note": "This tab explains all 23 distinct compound values currently present in the seeded catalog. The original database value is preserved; similar spellings are kept separate instead of being silently merged.",
-      "valuesTitle": "Compound values · 23 entries",
-      "valuesNote": "These values include branded ADDIX names, use-specific codes, and older/raw labels. Use the exact value to identify a model variant, then check the complete model specification.",
+      "label": "Yhdistelmäkenttä · luettelosanasto",
+      "title": "Jokainen tämän luettelon yhdistearvo",
+      "note": "Tämä välilehti selittää kaikki 23 erillistä yhdistearvoa, jotka ovat tällä hetkellä siemenluettelossa. Alkuperäinen tietokannan arvo säilyy; samanlaiset kirjoitusasut pidetään erillään sen sijaan, että ne yhdistettäisiin hiljaa.",
+      "valuesTitle": "Yhdistetyt arvot · 23 merkintää",
+      "valuesNote": "Näitä arvoja ovat tuotemerkityt ADDIX-nimet, käyttökohtaiset koodit ja vanhemmat/raaka-arvot. Käytä tarkkaa arvoa mallin muunnelman tunnistamiseen ja tarkista sitten täydelliset mallin tiedot.",
       "items": {
         "addix": {
           "title": "ADDIX",
-          "body": "The base ADDIX family label in the source catalog. It does not say whether the model uses Speed, Soft, Race, E, or another specific ADDIX variant; check the complete model record."
+          "body": "ADDIX-perheen perustunniste lähdeluettelossa. Se ei kerro, käyttääkö malli Speed-, Soft-, Race-, E- tai muuta tiettyä ADDIX-varianttia; tarkista täydellinen mallitietue."
         },
         "addix365": {
           "title": "ADDIX 365",
-          "body": "A compound label used by 365-series models. “365” identifies the product family; it is not a standalone winter-temperature or wet-grip rating."
+          "body": "Yhdistelmätarra, jota käytetään 365-sarjan malleissa.\"365\" ilmaisee tuoteperheen; se ei ole erillinen talvilämpötila- tai märkäpitoluokitus."
         },
         "addixFourSeason": {
           "title": "ADDIX 4-Season",
-          "body": "A named four-season compound used by selected road and training tires. Read it as a model family label, not a universal temperature or weather guarantee."
+          "body": "Nimetty neljän vuodenajan seos, jota käytetään valituissa maantie- ja harjoitusrenkaissa. Lue se malliperhemerkkinä, ei yleisenä lämpötila- tai säätakuuna."
         },
         "addixE": {
           "title": "ADDIX E",
-          "body": "An e-bike-oriented ADDIX compound. Official product notes describe it as optimized for durability, low rolling resistance, and grip at higher speed; E-25/E-50 ratings are separate fields."
+          "body": "Sähköpyörään suunnattu ADDIX-seos. Viralliset tuoteselosteet kuvailevat sitä optimoidun kestävyyden, alhaisen vierintävastuksen ja pidon suuremmalla nopeudella; E-25/E-50-luokitukset ovat erilliset kentät."
         },
         "addixEco": {
           "title": "ADDIX Eco",
-          "body": "The compound label used by Green Marathon. Official notes associate this product with recycled industrial carbon black and natural rubber; it is not interchangeable with ADDIX Green or Green Compound."
+          "body": "Green Marathonin käyttämä yhdistemerkki. Viralliset huomautukset yhdistävät tämän tuotteen kierrätettyyn teolliseen hiilimustaan ​​ja luonnonkumiin; se ei ole vaihdettavissa ADDIX Greenin tai Green Compoundin kanssa."
         },
         "addixGreen": {
           "title": "ADDIX Green",
-          "body": "A named compound value used by models such as Marathon Racer. The catalog does not define it as the same value as ADDIX Eco or Green Compound, so preserve the original label."
+          "body": "Nimetty yhdistearvo, jota käyttävät mallit, kuten Marathon Racer. Luettelo ei määrittele sitä samaksi arvoksi kuin ADDIX Eco tai Green Compound, joten säilytä alkuperäinen etiketti."
         },
         "addixRace": {
           "title": "ADDIX Race",
-          "body": "A race-oriented compound used by PRO One and other performance models. The exact casing, tread, and tubeless construction still come from the model record."
+          "body": "Kilpailuun suuntautunut seos, jota käyttää PRO One ja muut suorituskykymallit. Tarkka kotelo, kulutuspinta ja putkiton rakenne ovat edelleen mallientiedoista."
         },
         "addixSoft": {
           "title": "ADDIX Soft",
-          "body": "A softer ADDIX option. Official family notes describe more damping and grip, with more rolling resistance than speed-focused options; it is not a standalone safety rating."
+          "body": "Pehmeämpi ADDIX-vaihtoehto. Viralliset perhetiedot kuvaavat enemmän vaimennusta ja pitoa sekä enemmän vierintävastusta kuin nopeuteen keskittyvät vaihtoehdot; se ei ole erillinen turvallisuusluokitus."
         },
         "addixSpeed": {
           "title": "ADDIX Speed",
-          "body": "A speed-focused ADDIX option. Official family notes describe low rolling resistance and high durability while retaining grip and damping; exact behavior depends on the model."
+          "body": "Nopeuteen keskittyvä ADDIX-vaihtoehto. Viralliset perhemerkinnät kuvaavat alhaista vierintävastusta ja suurta kestävyyttä säilyttäen samalla pidon ja vaimennuksen; tarkka käyttäytyminen riippuu mallista."
         },
         "addixSpeedGrip": {
           "title": "ADDIX SpeedGrip",
-          "body": "The original catalog value. Current Schwalbe material may describe the related balanced family as Mid (formerly SpeedGrip); keep this exact database value when identifying a variant."
+          "body": "Alkuperäinen luettelon arvo. Nykyinen Schwalbe-materiaali voi kuvailla vastaavaa tasapainoista perhettä nimellä Mid (aiemmin SpeedGrip); säilytä tämä tarkka tietokanta-arvo, kun tunnistat muunnelman."
         },
         "addixUltraSoft": {
           "title": "ADDIX Ultra Soft",
-          "body": "A very soft ADDIX option. Official family notes describe maximum damping and grip, including in wet conditions, with the highest rolling resistance; intended use depends on the model."
+          "body": "Erittäin pehmeä ADDIX-vaihtoehto. Viralliset perhetiedot kuvaavat maksimaalista vaimennusta ja pitoa, myös märissä olosuhteissa, korkeimmalla vierintävastuksella; käyttötarkoitus riippuu mallista."
         },
         "blackNRoll": {
           "title": "Black'n'Roll",
-          "body": "An urban/wheelchair compound label. Official product notes describe a durable, non-marking tread that does not leave black abrasion marks on indoor floors."
+          "body": "Kaupunki/pyörätuoliyhdisteen etiketti. Viralliset tuotetiedot kertovat kestävästä, jälkiä jättämättömästä kulutuspinnasta, joka ei jätä mustia hankausjälkiä sisälattioihin."
         },
         "endurance": {
-          "title": "Endurance",
-          "body": "An endurance-oriented compound label used by selected touring and everyday models. It suggests a durability priority but is not a mileage promise."
+          "title": "Kestävyys",
+          "body": "Kestävyyteen tähtäävä yhdistemerkki, jota käyttävät valitut retkeily- ja arkimallit. Se ehdottaa kestävyyttä, mutta se ei ole lupaus kilometrimäärästä."
         },
         "grc": {
           "title": "GRC",
-          "body": "An unexpanded catalog code found on wheelchair-oriented models such as Marathon Plus Wheelchair and DownTown. The source data gives no universal expansion, so use it as a model-specific compound code."
+          "body": "Laajentamaton katalogikoodi löytyy pyörätuolimalleista, kuten Marathon Plus Wheelchair ja DownTown. Lähdetiedot eivät anna yleistä laajennusta, joten käytä sitä mallikohtaisena yhdistekoodina."
         },
         "greenCompound": {
           "title": "Green Compound",
-          "body": "An official sustainable compound label. Schwalbe describes polymers made from renewable and recycled raw materials and says it is used on a black tread; do not merge it with ADDIX Green or ADDIX Eco."
+          "body": "Virallinen kestävän kehityksen yhdistemerkki. Schwalbe kuvaa uusiutuvista ja kierrätetyistä raaka-aineista valmistettuja polymeerejä ja sanoo, että niitä käytetään mustalla kulutuspinnalla; älä yhdistä sitä ADDIX Greenin tai ADDIX Econ kanssa."
         },
         "mid": {
           "title": "MID",
-          "body": "A raw uppercase catalog label for a mid or balanced compound. It is not automatically the same database value as ADDIX SpeedGrip or ADDIX Mid; follow the exact model page."
+          "body": "Raaka isoilla kirjaimilla kirjoitettu luetteloetiketti keskikokoiselle tai tasapainoiselle yhdisteelle. Se ei ole automaattisesti sama tietokantaarvo kuin ADDIX SpeedGrip tai ADDIX Mid; seuraa tarkkaa mallisivua."
         },
         "sbc": {
           "title": "SBC",
-          "body": "A raw catalog compound used by selected city and comfort models such as Big Ben and Fat Frank. The supplied catalog publishes no universal expansion or performance scale, so treat SBC as an exact model label."
+          "body": "Raaka luetteloyhdiste, jota käytetään valituissa kaupunki- ja mukavuusmalleissa, kuten Big Ben ja Fat Frank. Mukana toimitetussa luettelossa ei julkaista yleistä laajennus- tai suorituskykyasteikkoa, joten pidä SBC: tä tarkkana mallimerkintänä."
         },
         "silica": {
-          "title": "Silica",
-          "body": "A silica compound label used by products such as Lugano II. Official product copy presents it as an improved compound for road performance; it is not a cross-model grip score."
+          "title": "Piidioksidi",
+          "body": "Piidioksidiyhdistemerkki, jota käytetään tuotteissa, kuten Lugano II. Virallinen tuotekopio esittelee sen parannellun yhdistelmänä tien suorituskykyyn; se ei ole mallien välinen pitopiste."
         },
         "soft": {
-          "title": "SOFT",
-          "body": "A raw uppercase soft-compound label. It generally points to a softer grip and damping direction, but the catalog provides no common scale; do not silently merge it with ADDIX Soft."
+          "title": "PEHMEÄ",
+          "body": "Raaka isoilla kirjaimilla pehmeän yhdistelmän etiketti. Se viittaa yleensä pehmeämpään pitoon ja vaimennussuuntaan, mutta luettelo ei tarjoa yhteistä asteikkoa; älä yhdistä sitä hiljaa ADDIX Softiin."
         },
         "speed": {
-          "title": "SPEED",
-          "body": "A raw uppercase speed-compound label. It generally points to a rolling-resistance and speed direction, but the catalog provides no common scale; do not silently merge it with ADDIX Speed."
+          "title": "NOPEUS",
+          "body": "Raaka isoilla kirjaimilla oleva nopeusyhdisteetiketti. Se osoittaa yleensä vierintävastuksen ja nopeuden suunnan, mutta luettelo ei tarjoa yhteistä asteikkoa; älä yhdistä sitä hiljaa ADDIX Speediin."
         },
         "ultraSoft": {
-          "title": "ULTRA SOFT",
-          "body": "A raw uppercase very-soft compound label. It generally points to maximum softness and grip, but the catalog provides no common scale; do not silently merge it with ADDIX Ultra Soft."
+          "title": "ERITTÄIN PEHMEÄ",
+          "body": "Raaka isoilla kirjaimilla erittäin pehmeä yhdisteetiketti. Se viittaa yleensä maksimaaliseen pehmeyteen ja pitoon, mutta luettelo ei tarjoa yhteistä mittakaavaa; älä yhdistä sitä hiljaa ADDIX Ultra Softiin."
         },
         "wheelStar": {
           "title": "WheelStar",
-          "body": "A wheelchair-specific compound label used by One Wheelchair and Dunk King. The source catalog publishes no expansion or general bicycle performance ranking."
+          "body": "Pyörätuolikohtainen yhdistelmämerkki, jota käyttävät One Wheelchair ja Dunk King. Lähdeluettelo ei julkaise laajennusta tai yleistä polkupyörän suorituskykyluokitusta."
         },
         "winter": {
-          "title": "Winter",
-          "body": "A seasonal compound label used by selected winter products. It identifies the catalog variant; check the model tread, studs, temperature guidance, and other construction separately."
+          "title": "Talvi",
+          "body": "Kausiluonteinen yhdistemerkki, jota käytetään valituissa talvituotteissa. Se tunnistaa luetteloversion; tarkista mallin kulutuspinta, nastat, lämpötilan ohjaus ja muu rakenne erikseen."
         }
       }
     }

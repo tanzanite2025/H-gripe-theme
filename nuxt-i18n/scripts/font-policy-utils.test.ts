@@ -30,6 +30,10 @@ assert.deepEqual(
   [],
 )
 assert.deepEqual(
+  fontPolicyLineViolations("fontFamily: 'cyrillic'"),
+  [],
+)
+assert.deepEqual(
   fontPolicyLineViolations("font-family: 'Inter';"),
   ['unapproved Maple UI font family "Inter"'],
 )

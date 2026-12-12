@@ -244,6 +244,12 @@ const paymentAssuranceKeys = [
   margin-top: auto;
 }
 
+@media (min-width: 1024px) {
+  .home-shop-with-confidence__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
   .home-shop-with-confidence__header {
     margin-bottom: 1rem;

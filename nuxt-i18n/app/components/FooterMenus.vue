@@ -9,7 +9,8 @@
           :class="{ 'is-open': isOpen(section.id) }"
         >
           <h3
-            :id="`footer-menu-section-title-${section.id}`"
+            v-if="!props.hideSectionTitles"
+            :id="sectionTitleId(section.id)"
             class="footer-menus__title"
             @click="toggleSection(section.id)"
           >
@@ -28,8 +29,8 @@
               v-if="section.links.length"
               type="button"
               class="footer-menus__toggle-icon footer-menus__toggle-button"
-              :aria-labelledby="`footer-menu-section-title-${section.id}`"
-              :aria-controls="`footer-menu-section-links-${section.id}`"
+              :aria-labelledby="sectionTitleId(section.id)"
+              :aria-controls="sectionLinksId(section.id)"
               :aria-expanded="isOpen(section.id)"
               @click.stop="toggleSection(section.id)"
             >
@@ -40,11 +41,12 @@
           </h3>
 
           <!-- Route groups, nested pages, and runtime SHOP links. -->
-          <ul :id="`footer-menu-section-links-${section.id}`" class="footer-menus__list mobile-accordion-content">
+          <ul :id="sectionLinksId(section.id)" class="footer-menus__list mobile-accordion-content">
             <FooterMenuNavigationItem
               v-for="(item, itemIndex) in section.links"
               :key="getFooterMenuNavigationItemKey(item, itemIndex)"
               :item="item"
+              @navigate="emit('navigate')"
             />
           </ul>
         </section>
@@ -63,7 +65,8 @@
         :class="{ 'is-open': isOpen(section.id) }"
       >
         <h3
-          :id="`footer-menu-section-title-${section.id}`"
+          v-if="!props.hideSectionTitles"
+          :id="sectionTitleId(section.id)"
           class="footer-menus__title"
           @click="toggleSection(section.id)"
         >
@@ -82,8 +85,8 @@
             v-if="section.links.length"
             type="button"
             class="footer-menus__toggle-icon footer-menus__toggle-button"
-            :aria-labelledby="`footer-menu-section-title-${section.id}`"
-            :aria-controls="`footer-menu-section-links-${section.id}`"
+            :aria-labelledby="sectionTitleId(section.id)"
+            :aria-controls="sectionLinksId(section.id)"
             :aria-expanded="isOpen(section.id)"
             @click.stop="toggleSection(section.id)"
           >
@@ -94,13 +97,14 @@
         </h3>
 
         <ul
-          :id="`footer-menu-section-links-${section.id}`"
+          :id="sectionLinksId(section.id)"
           class="footer-menus__list mobile-accordion-content"
         >
           <FooterMenuNavigationItem
             v-for="(item, itemIndex) in section.links"
             :key="getFooterMenuNavigationItemKey(item, itemIndex)"
             :item="item"
+            @navigate="emit('navigate')"
           />
         </ul>
       </section>
@@ -109,7 +113,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath, useRouter } from '#imports'
 import FooterMenuNavigationItem from '~/components/FooterMenuNavigationItem.vue'
 import { pageMessageNamespaces, usePageMessages } from '~/composables/usePageMessages'
@@ -118,6 +122,13 @@ import { createFooterMenusFromRoutes } from '~/utils/footerMenus'
 
 const props = defineProps<{
   menus?: FooterSection[]
+  initiallyOpen?: boolean
+  waitForTranslations?: boolean
+  idPrefix?: string
+  hideSectionTitles?: boolean
+}>()
+const emit = defineEmits<{
+  navigate: []
 }>()
 
 const router = useRouter()
@@ -162,7 +173,11 @@ async function loadFooterNavigationTranslationMessagesBeforeRendering(): Promise
 
 // The footer appears on every page and cannot depend on a sibling page or
 // header loading the translations used by its nested guide links.
-await loadFooterNavigationTranslationMessagesBeforeRendering()
+if (props.waitForTranslations !== false) {
+  await loadFooterNavigationTranslationMessagesBeforeRendering()
+} else {
+  onMounted(() => void loadFooterNavigationTranslationMessagesBeforeRendering())
+}
 watch([footerNavigationTranslationMessageNamespaces, locale], () => {
   void loadFooterNavigationTranslationMessagesBeforeRendering()
 })
@@ -177,13 +192,21 @@ const toggleSection = (id: string) => {
 }
 
 const isOpen = (id: string) => {
-  return !!openSections.value[id]
+  return openSections.value[id] ?? Boolean(props.initiallyOpen)
 }
 
 const getFooterMenuNavigationItemKey = (
   item: FooterNavigationItem,
   index: number,
 ) => `${item.to || item.labelKey || item.fallback || 'group'}-${index}`
+
+const sectionTitleId = (sectionId: string) => (
+  `${props.idPrefix || 'footer-menu'}-section-title-${sectionId}`
+)
+
+const sectionLinksId = (sectionId: string) => (
+  `${props.idPrefix || 'footer-menu'}-section-links-${sectionId}`
+)
 </script>
 
 <style scoped>

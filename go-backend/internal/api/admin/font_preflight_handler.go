@@ -34,6 +34,7 @@ var requiredFontPreflightFamilies = []string{
 	"MapleUICJK",
 	"MapleUICoverageNotoSansDevanagari",
 	"MapleUICoverageNotoSansLatinAccents",
+	"MapleUICoverageNotoSansCyrillic",
 	"MapleUICoverageNotoSansArabic",
 	"MapleUICoverageNotoSansThai",
 }

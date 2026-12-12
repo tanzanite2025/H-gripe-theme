@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "匠の技でつくるカーボンリムとホイールセット",
+    "description": "社内のカーボンレイアップと QC - スピード、剛性、信頼性を考慮して設計されています。"
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "匠の技でつくる",
+    "subtitle": "社内のカーボンレイアップと QC - スピード、剛性、信頼性を考慮して設計されています。",
+    "stackAriaLabel": "ヒーローイメージカード",
+    "dotAriaLabel": "カード {index} に移動します",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "工場直送のカーボンリムとホイールセット"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "カーボンプリモールドレイアップワークショップ"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "最終検査と梱包"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "店",
+      "about": "について",
+      "pictureWarehouse": "ギャラリー",
+      "findWheelset": "ホイールセットを探す",
+      "shopBestSellers": "ベストセラーを購入する"
     },
-    "welcome": "WELCOME!"
+    "welcome": "いらっしゃいませ！"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "自信を持って買い物をしましょう"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "支払い保護",
+    "subtitle": "知っているプロバイダーを通じて支払います。必要に応じて、直接支払いまたは請求書サポート付きのビジネス請求を選択してください。",
+    "paymentMethodsLabel": "サポートされている支払い方法",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "支払いの詳細は、支払いプロバイダーによって安全に処理されます。",
+      "1": "当社では、お客様の完全なカード番号、CVV、または PIN を保管しません。"
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "安全な支払い",
+        "description": "チェックアウト時に信頼できるカードまたはウォレットのプロバイダーを選択してください。",
+        "action": "支払いのセキュリティを表示する"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "支払い方法と請求書発行",
+        "description": "このチェックアウトでは、直接支払い、ビジネス請求書、請求書のサポートを利用できます。",
+        "action": "支払いと請求書の表示"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "注文と配送のサポート",
+        "description": "注文番号またはプロバイダーの参照を保管してください。私たちのチームが支払いや配送に関する質問を確認するお手伝いをいたします。",
+        "action": "配送情報を見る"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "保証とアフターサポート",
+        "description": "輸送中の損傷、保証に関する質問、返品リクエストについては、専用のサポート ルートをご利用ください。",
+        "action": "保証とサポートを見る"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "私たちを選ぶ理由",
+    "subtitle": "文書化されたプロセス、一貫した品質、OEM 対応サポートを備えた工場で製造されたカーボン リムと手作りのホイールセット。",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "OEM対応の製造",
+        "description": "安定した出力、明確なコミュニケーション、再現可能な結果を​​必要とするブランドやビルダー向けに構築されています。",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "リムとホイールセットの OEM/ODM サポート",
+          "1": "仕様に基づいたプロダクションとリビジョンの管理",
+          "2": "バッチ間で一貫した仕上がり"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "文書化された QC ワークフロー",
+        "description": "品質とはプロセスです。問題を早期に発見し、一貫性を高く保つためにチェックポイントを実行します。",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "材料の入荷チェックと工程内検査",
+          "1": "梱包および出荷前の最終検査",
+          "2": "主要なステップの記録とトレーサビリティ"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "カスタムレイアップと仕上げ",
+        "description": "信頼性を損なうことなく、目標の剛性、乗り心地、ブランドの外観を選択します。",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "ロード、グラベル、MTB のユースケースに合わせたレイアップのチューニング",
+          "1": "仕上げオプション: デカール、ペイント、表面処理",
+          "2": "生産前に明確な仕様確認"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "テスト済みの基準とリードタイム",
+        "description": "当社はパフォーマンスを検証し、事前にリードタイム範囲を提供するため、構築と立ち上げを計画できます。",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "試験装置と内部標準",
+          "1": "サンプリングと生産スケジュールの明確な見積もり",
+          "2": "輸送の安全性を考慮した梱包と出荷の実践"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "精密ホイール構築",
+        "description": "経験豊富なビルダーによって作られたカーボン ホイールセットは、バランス、耐久性、きれいな最終仕上げに重点を置いています。",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "スポークの張力バランスとストレス軽減の手順",
+          "1": "人気のハブと複数のレーシングパターンをサポート",
+          "2": "実際の走行状況に合わせて設計された一貫性のあるビルド"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "ツール、標準、ベンチマーク",
+        "description": "私たちは最新の設備と、一流のハブとホイールセットの分解から得た実践的なノウハウを使用しています。",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "校正済みのツルーイングおよび張力測定ツール",
+          "1": "プレミアムコンポーネントの分解経験に基づいたビルド標準",
+          "2": "大規模な再現性を向上させるプロセス規律"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "パフォーマンス、社内構築",
+    "subtitle": "カーボンリム工場の考え方 - 品質、一貫性、実際のパフォーマンスに焦点を当てています。",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "一貫した品質管理、信頼できる結果",
+        "description": "社内の品質管理により、再現可能なビルド、厳しい公差、信頼性の高い納品を実現します。"
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "ロード/グラベル/MTBオプション",
+        "description": "実際のルートや実際の状況に合わせて構築された、ライディングに適した仕様を選択してください。"
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM およびカスタム レイアップ",
+        "description": "レイアップ調整からブランド対応の製造ワークフローまで、カスタム プロジェクトのサポート。"
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "妥協のない軽量化",
+        "description": "重量、剛性、耐久性のバランスが取れており、トレードオフなくパフォーマンスを発揮できるように設計されています。"
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "工場の物語",
+    "subtitle": "当社のプロセス、材料、テスト、ワークショップから出てくる製品の舞台裏をご覧ください。",
+    "readMore": "続きを読む",
+    "viewAll": "すべて見る",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "カーボンレイアップの実施",
+        "description": "強度、剛性、一貫性のためにレイアップ スケジュールを調整する方法。"
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "品質管理チェックリスト",
+        "description": "すべての出荷前に実行される QC ステップを実際に見てみましょう。"
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "型から仕上げまで",
+        "description": "成形から仕上げまでのプロセスをご紹介します。"
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "実際のライディングのために作られています",
+        "description": "ロード、グラベル、MTB のコンディションに合わせて構築する際に私たちが優先していること。"
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "イノベーションと研究開発",
+    "subtitle": "ハブのコンセプト、保護された設計作業、次世代のカーボン ホイール プラットフォームなど、私たちが次に構築しているものを見てみましょう。",
+    "readMore": "続きを読む",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "保護されたデザイン作品",
+        "description": "複数のプログラムにわたるオリジナルのソリューションを開発します。詳細は公開されていませんが、私たちの仕事はIPを意識しており、文書化を重視しています。",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "長期的な製品ロードマップに基づいて開発された独自のコンセプト",
+          "1": "明確なリビジョンと検証メモで追跡される設計の反復",
+          "2": "選択的共有 - パブリック コピーは正確かつ非機密性を保ちます"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "サイレント ニアゼロ エンゲージメント ハブ",
+        "description": "ハブの方向性は、静かで瞬時に近い噛み合いを重視しており、軽量さと長期耐久性のバランスが取れています。",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "耳障りな音を出さずに反応性を高めるように調整されたエンゲージメントコンセプト",
+          "1": "バランスの目標: 重量、耐久性、保守性",
+          "2": "プレミアムハブとホイールセットの分解作業に基づいたベンチマーク"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "次世代カーボンホイールプラットフォーム",
+        "description": "私たちの 6 ～ 12 か月の焦点は、リムの軽量化をさらに推進し、より安定した統合カーボン ホイールセット プラットフォームを開発することです。",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "安定性と一貫性を厳密に目標とした軽量リムの開発",
+          "1": "統合されたカーボンホイールセットの方向により構造の安定性が向上",
+          "2": "ビルドフィードバックと社内テストワークフローを通じてプロトタイプを検証"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "次のセットを構築する準備はできていますか?",
+    "subtitle": "今すぐ製品を参照するか、ギャラリーを探索してさらに多くのビルドと詳細を確認してください。",
+    "primary": "店",
+    "secondary": "ギャラリー",
+    "availableForWork": "仕事に利用可能"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "ホイールセットの規格",
+    "title": "出荷前に何をチェックするかを知る",
+    "ariaLabel": "ホイールセットの規格",
+    "previous": "以前のホイールセット標準を表示",
+    "next": "次のホイールセット標準を表示",
+    "progress": "ホイールセット規格の進歩",
+    "showStep": "ホイールセット標準 {step} を表示",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01 / ツルーイング",
+        "title": "精度がチェックされています",
+        "description": "最終検査の前に、ツルーイングスタンドでラジアル振れと横振れがチェックされます。",
+        "visualLabel": "なくなる",
+        "visualValue": "ダイヤルチェック"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / テンション",
+        "title": "スポークのテンションのバランスが取れている",
+        "description": "張力は段階的に高められ、ホイール全体の荷重経路が均一であるかどうかをチェックします。",
+        "visualLabel": "張力",
+        "visualValue": "均等負荷"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / ストレス解消",
+        "title": "ストレス解消も含まれています",
+        "description": "ホイールは最後の張力と実際のチェックの前に応力が解放され、ビルドが安定するのを助けます。",
+        "visualLabel": "ストレス",
+        "visualValue": "安心した"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / アライメント",
+        "title": "皿とアライメントが確認される",
+        "description": "ハブの位置、リムセンター、ディッシュが、選択したフレームとドライブトレインのセットアップに対してチェックされます。",
+        "visualLabel": "位置合わせ",
+        "visualValue": "確認済み"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / セットアップ",
+        "title": "選択した設定が尊重されます",
+        "description": "リムテープ、バルブ、フリーハブ、その他のビルドの詳細は、選択したホイールセット構成に従います。",
+        "visualLabel": "建てる",
+        "visualValue": "仕様に合わせて"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / 承認",
+        "title": "最終品質チェック",
+        "description": "完成したホイールセットは梱包前に最終レビューを受け、注文に合わせて組み立てられます。",
+        "visualLabel": "品質",
+        "visualValue": "サインオフしました"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "ギャラリー",
+    "title": "ブランド写真",
+    "ariaLabel": "ブランドフォトカルーセル",
+    "previous": "以前のブランド写真を表示",
+    "next": "次のブランド写真を表示",
+    "progress": "ブランド写真の進捗状況",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "もっと見る",
+    "lightboxClose": "ギャラリーを閉じる",
+    "lightboxPreviousImage": "前の画像",
+    "lightboxNextImage": "次の画像",
+    "lightboxImageThumbnails": "ギャラリー画像のサムネイル",
+    "lightboxLoadingDetails": "ギャラリーの詳細を読み込んでいます...",
+    "lightboxNoImage": "画像がありません",
+    "lightboxRelatedProducts": "関連商品",
+    "lightboxNoRelatedProducts": "関連製品が設定されていません。"
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "精密なマッチングが必要ですか?",
+      "description": "選び方は以下をご覧ください。",
+      "action": "選び方を見る"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "一括カスタムまたはパートナーシップ?",
+      "description": "カスタムオーダーと完全な生産ワークフローをご覧ください。",
+      "action": "カスタム ワークフローを表示する"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "まずは製品ギャラリーを閲覧してみませんか?",
+      "description": "決定する前に製品ギャラリーをご覧ください。",
+      "action": "製品ギャラリーを見る"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "支払いと販売後の安全性",
+      "description": "「安心して買い物」で支払いと販売後の保護を確認してください。",
+      "action": "安全性の詳細を表示する"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "独自のコンポーネントを使用してホイールセットを構築したいですか?",
+      "description": "QuickBuy ステップ セレクターを開いて、独自のコンポーネントとビルド パスを選択します。",
+      "action": "クイックバイを開く"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "ストアのおすすめ",
+    "heading": "当店のおすすめ商品",
+    "shopAll": "すべて購入する",
     "cardAction": "もっと見る",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "デフォルトのストアピックの使用",
+    "localeFallbackDescription": "ローカライズされたストア選択セレクションはまだ利用できません。",
+    "loadingTitle": "ストアピックを読み込み中",
+    "loadingDescription": "現在の注目のセレクションを準備しています。",
+    "errorTitle": "ストアピックは利用できません",
+    "errorDescription": "引き続きすべての製品を閲覧できます。",
+    "emptyConfiguredTitle": "ストアピックは準備中です",
+    "emptyConfiguredDescription": "注目のセレクションが更新されている間、すべての製品を参照してください。",
+    "emptyUnconfiguredTitle": "ストアピックはまだ設定されていません",
+    "emptyUnconfiguredDescription": "現時点ではすべての製品を閲覧できます。"
+  },
+  "purchasePath": {
+    "eyebrow": "購入ガイド",
+    "title": "どのホイールセットが自分に合うかわかりませんか？",
+    "cards": {
+      "fitGuide": {
+        "title": "適合確認をお手伝いしましょうか？",
+        "description": "購入前に自転車に合うホイールセットを選ぶには、購入ガイドをご覧ください。",
+        "action": "ガイドを開く"
+      },
+      "contactSupport": {
+        "title": "サポートに問い合わせる",
+        "description": "QuickBuy のサポート窓口からメールを送るか、ホイールセットの構成についてサポートチャットでご相談ください。",
+        "action": "メールまたはチャットで相談する"
+      },
+      "quickBuy": {
+        "title": "QuickBuy の利用方法を選ぶ",
+        "description": "必要な仕様がわかっている場合も、調べ方を知りたい場合も、ご自身に合う方法を選べます。",
+        "actions": {
+          "directSelect": "必要な仕様はわかっています",
+          "findBikeSpecs": "自分の自転車の仕様を調べる"
+        }
+      }
+    }
   }
 }

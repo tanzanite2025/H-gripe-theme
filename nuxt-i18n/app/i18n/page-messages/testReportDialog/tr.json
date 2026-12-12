@@ -1,0 +1,8 @@
+{
+  "title": "Test ayrıntıları",
+  "open": "Ayrı olarak görüntüle",
+  "openTest": "Ayrı olarak görüntüleyin: {test} ayrıntıları",
+  "loading": "Test ayrıntıları yükleniyor…",
+  "loadError": "Test ayrıntıları yüklenemiyor. Lütfen tekrar deneyin.",
+  "retry": "Tekrar deneyin"
+}

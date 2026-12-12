@@ -1,0 +1,185 @@
+{
+  "title": "Istruzioni per il montaggio delle ruote",
+  "homePreview": {
+    "viewGuide": "Visualizza la guida completa alla costruzione della ruota",
+    "opensInNewTab": "(si apre in una nuova scheda)",
+    "preparationAndLacing": {
+      "step": "01 / Allacciatura",
+      "title": "Controllare le parti e allacciare la ruota",
+      "description": "Controllare il cerchio, il mozzo, i raggi e i nippli, quindi allacciare secondo lo schema specificato.",
+      "visualLabel": "Componenti",
+      "visualValue": "RAGGIATURA"
+    },
+    "spokeTension": {
+      "step": "02 / Tensione",
+      "title": "Bilanciare la tensione su ciascun lato",
+      "description": "Aumentare la tensione gradualmente e confrontare i raggi sullo stesso lato con un metro.",
+      "visualLabel": "Tensione dei raggi",
+      "visualValue": "STESSO LATO"
+    },
+    "truingAndDish": {
+      "step": "03 / Centratura",
+      "title": "Verificare il fuori centro e il centraggio del cerchio",
+      "description": "Misurare l'eccentricità laterale e radiale, quindi controllare il centraggio del cerchio sul mozzo.",
+      "visualLabel": "Allineamento",
+      "visualValue": "OSCILLAZIONE E CAMPANATURA"
+    },
+    "stressRelief": {
+      "step": "04 / Allevia lo stress",
+      "title": "Ricontrollare dopo lo scarico delle tensioni",
+      "description": "Ripetere lo scarico delle tensioni e misurare di nuovo finché la tensione dei raggi e il centraggio della ruota non sono stabili.",
+      "visualLabel": "Scarico delle tensioni",
+      "visualValue": "RICONTROLLATO"
+    },
+    "finalInspection": {
+      "step": "05 / Ispezione",
+      "title": "Ispezionare la ruota finita",
+      "description": "Verificare la tensione finale e la parabola, quindi girare la ruota per verificare che la rotazione sia regolare.",
+      "visualLabel": "Controllo qualità",
+      "visualValue": "CONTROLLO FINALE"
+    },
+    "packing": {
+      "step": "06 / Imballaggio",
+      "title": "Abbina l'ordine e imballalo",
+      "description": "Montare il nastro del cerchio e i pneumatici come specificato, quindi verificare la costruzione rispetto all'ordine prima dell'imballaggio.",
+      "visualLabel": "Configurazione dell’ordine",
+      "visualValue": "SECONDO SPECIFICA"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Preparazione",
+      "items": [
+        "Ispezionare tutti i componenti per assicurarsi che siano intatti (cerchio, mozzo, raggi, nippli).",
+        "Utilizziamo il nostro supporto per centraruota semiautomatico sviluppato internamente, che consente regolazioni di centratura senza la necessità di uno strumento per centratura, insieme al misuratore di tensione per raggi Xieda e a molti altri strumenti che abbiamo progettato noi stessi."
+      ],
+      "images": [
+        {
+          "alt": "Supporto per centraruota sviluppato autonomamente",
+          "caption": "Supporto per centratura"
+        },
+        {
+          "alt": "Strumenti per la costruzione di ruote",
+          "caption": "Strumenti di costruzione"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Allacciatura della ruota",
+      "items": [
+        "Inserire i raggi nella flangia del mozzo secondo lo schema di allacciatura selezionato (es. 3-cross). Per evitare graffi, utilizzare una maschera di allacciatura dedicata.",
+        "Infilare i raggi nei fori del cerchio in sequenza, alternando i raggi interni ed esterni per mantenere l'equilibrio."
+      ],
+      "images": [
+        {
+          "alt": "Processo di allacciatura dei raggi"
+        },
+        {
+          "alt": "Dettaglio allacciatura raggi"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Installazione dei nippli",
+      "items": [
+        "Avvitare i nippli alle estremità dei raggi, serrandoli prima leggermente.",
+        "Assicurarsi che tutti i raggi siano posizionati correttamente sia nel mozzo che nel cerchio, con lo schema di allacciatura correttamente allineato."
+      ],
+      "note": {
+        "jBendLabel": "Raggi  J-bend:",
+        "jBendBody": "seguite l’orientamento standard SHIMANO per il posizionamento interno/esterno.",
+        "straightPullLabel": "Raggi  dritti:",
+        "straightPullBody": "l’incrocio è fisso e dipende esclusivamente dal design del mozzo."
+      },
+      "images": [
+        {
+          "alt": "Installazione dei nippli"
+        },
+        {
+          "alt": "Installazione del nipplo finito"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Tensionamento dei raggi",
+      "items": [
+        "Stringere gradualmente e uniformemente i nippli, lavorando attorno al cerchio in più passaggi.",
+        "Utilizzare un tensiometro per controllare la tensione dei raggi, restringendo lentamente le differenze di tensione sullo stesso lato."
+      ],
+      "images": [
+        {
+          "alt": "Nippli di serraggio"
+        },
+        {
+          "alt": "Misurazione della tensione dei raggi"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Centrare la ruota",
+      "items": [
+        "Posiziona la sala montata nel supporto di centratura (la nostra stazione di centratura brevettata garantisce un centraggio preciso).",
+        "Regola la tensione dei raggi per correggere le deviazioni laterali (da lato a lato) e radiali (su e giù).",
+        "Verificare la campanatura della ruota (centraggio del cerchio rispetto al mozzo) per garantire il corretto allineamento."
+      ],
+      "images": [
+        {
+          "alt": "Attrezzatura per la costruzione di ruote autosviluppata"
+        },
+        {
+          "alt": "Centratura e controllo della tensione"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Scarico delle tensioni",
+      "items": [
+        "Eseguire lo scarico delle tensioni con attrezzatura adeguata, in genere 3-5 volte, finché la tensione dei raggi e il centraggio della ruota rimangono stabili senza variazioni evidenti.",
+        "Se dopo lo scarico delle tensioni cambiano la tensione dei raggi o il centraggio della ruota, continuare a regolare e ripetere il processo finché entrambi non sono stabili."
+      ]
+    },
+    "finalInspection": {
+      "title": "Ispezione finale",
+      "items": [
+        "Confermare la tensione uniforme dei raggi e applicare frenafiletti a bassa resistenza per garantire la stabilità a lungo termine della ruota.",
+        "Girare la ruota per verificare che la rotazione sia fluida e il corretto centraggio.",
+        "Installare il nastro per cerchioni e, se necessario, montare il pneumatico."
+      ],
+      "complete": "Processo  completato",
+      "images": [
+        {
+          "alt": "Installazione del nastro per cerchioni tubeless"
+        },
+        {
+          "alt": "Confezione finale"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Fai clic per riprodurre"
+  },
+  "notes": {
+    "title": "Note tecniche importanti",
+    "spokeTension": {
+      "title": "Tensione dei raggi",
+      "bodyBefore": "I valori di tensione variano in base alle configurazioni specifiche. Gli intervalli tipici sono",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Le differenze di tensione sullo stesso lato dovrebbero generalmente essere contenute",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Controllare la gamma di tensione di diversi set di ruote",
+    "tolerances": {
+      "title": "Tolleranze",
+      "lateralRadial": "Runout laterale/radiale:",
+      "dishOffset": "Offset parabola:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Standard di misurazione",
+      "body": "Tutte le misurazioni devono essere quantificate utilizzando strumenti standard. Un feedback soggettivo come \"impressione visiva\" sarà considerato tecnicamente inaffidabile e in questi casi la società si riserva il diritto di negare il servizio post-vendita."
+    }
+  }
+}

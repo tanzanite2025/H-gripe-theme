@@ -7,6 +7,7 @@ const fontStackByLocaleFamily: Record<LocaleFontFamily, string[]> = {
   latin: [...baseFontStack],
   'latin-accent': ['MapleUICoverageNotoSansLatinAccents', ...baseFontStack],
   'maple-ui': [...baseFontStack],
+  cyrillic: ['MapleUICoverageNotoSansCyrillic', ...baseFontStack],
   arabic: ['MapleUICoverageNotoSansArabic', ...baseFontStack],
   devanagari: ['MapleUICoverageNotoSansDevanagari', ...baseFontStack],
   thai: ['MapleUICoverageNotoSansThai', ...baseFontStack],

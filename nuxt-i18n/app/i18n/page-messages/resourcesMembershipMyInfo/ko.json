@@ -1,0 +1,26 @@
+{
+  "title": "내 회원정보",
+  "intro": "프로필, 멤버십 등급, 포인트 잔액, 쿠폰 및 보증 도구를 확인하세요.",
+  "seoTitle": "내 멤버십 정보 - 포인트 및 혜택",
+  "seoDescription": "회원 프로필, 충성도 수준, 포인트 잔액, 쿠폰 및 보증 도구를 확인하세요.",
+  "feedbackTitle": "멤버십 정보에 대한 피드백을 공유하세요",
+  "feedbackSubtitle": "계정 세부정보, 혜택, 쿠폰 또는 보증 도구가 명확한지 알려주세요.",
+  "benefits": {
+    "title": "나의 혜택",
+    "level": "레벨",
+    "levelDesc": "귀하의 멤버십 등급은 누적된 활동을 반영하고 해당 등급에 연결된 혜택 규칙을 잠금 해제합니다.",
+    "discountRate": "할인율",
+    "discountRateDesc": "백엔드에서 구성한 회원 가격 할인",
+    "coupons": "쿠폰"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "보통",
+      "bronze": "브론즈",
+      "silver": "실버",
+      "gold": "골드",
+      "platinum": "플래티넘",
+      "diamond": "다이아몬드"
+    }
+  }
+}

@@ -1,0 +1,363 @@
+{
+  "page": {
+    "title": "So wählen Sie einen Fahrradschlauch aus",
+    "summary": "Passen Sie den ETRTO-Durchmesser und -Breitenbereich Ihres Reifens an, prüfen Sie die Kompatibilität der Presta-, Schrader- oder Dunlop-Felgenlöcher und wählen Sie zwischen Butyl, Latex und TPU. Nutzen Sie den Felgentiefenrechner, um vor dem Kauf Ventillängen, Pumpenkopfgriff und Verlängerungen zu vergleichen.",
+    "publisher": "Veröffentlicht von {brand}",
+    "breadcrumbLabel": "Brotkrümel",
+    "home": "Startseite",
+    "tools": "Werkzeuge",
+    "tireGuides": "Reifenführer",
+    "contentsLabel": "Auf dieser Seite",
+    "contents": {
+      "size": "Größe und ETRTO",
+      "valves": "Ventiltypen",
+      "materials": "Materialien und Modelle",
+      "installation": "Installationsdetails",
+      "calculator": "Ventillängenrechner",
+      "references": "Herstellerreferenzen"
+    }
+  },
+  "references": {
+    "title": "Herstellerreferenzen und Einbaugrenzen",
+    "source1": {
+      "title": "Schwalbe: Reifendimensionen und ETRTO",
+      "description": "Erklärt die Markierungen für Reifenbreite und Wulstsitzdurchmesser sowie die Kompatibilität von Reifen- und Felgenabmessungen."
+    },
+    "source2": {
+      "title": "Tubolito: FAQ zu TPU-Schläuchen",
+      "description": "Gibt produktspezifische Installations-, Reparatur- und Aufblasanweisungen. Tubolito lässt CO2 zu, stellt aber einen schnelleren Gasverlust fest; Sehen Sie sich die Anweisungen für Ihre spezielle Röhre an."
+    },
+    "scope": "Diese Quellen unterstützen die Größenerklärung und produktspezifische TPU-Anleitung. Der Rechner verwendet ein Referenzmodell, keine gemessene Zertifizierung einer Felge, eines Ventils oder einer Dichtung. Bestätigen Sie die tatsächlichen Abmessungen, die Hitzegrenzen der Felgenbremse, das Design des Ventilkerns und die CO2-Kompatibilität mit dem jeweiligen Hersteller."
+  },
+  "calculatorInstructions": {
+    "title": "So verwenden Sie den Ventillängenrechner",
+    "steps": {
+      "measureRim": {
+        "name": "Messen Sie die Felgentiefe",
+        "text": "Geben Sie die Felgentiefe in Millimetern anhand der Angaben des Felgenherstellers oder Ihrer Messung ein. Überprüfen Sie den Ventildurchgang und den Ventilfuß: Die nominale Felgentiefe allein beschreibt nicht jedes Felgenprofil."
+      },
+      "measurePumpGrip": {
+        "name": "Überprüfen Sie den Griff Ihres Pumpenkopfes",
+        "text": "Geben Sie die gerade, zugängliche Ventillänge ein, die Ihr Pumpenkopf zum Halten und Abdichten benötigt. Nutzen Sie die Anforderungen für Ihren eigenen Pumpenkopf, anstatt davon auszugehen, dass alle Pumpen die gleiche Exposition benötigen."
+      },
+      "setMeasurementUncertainty": {
+        "name": "Berücksichtigen Sie die Messunsicherheit",
+        "text": "Stellen Sie die Felgentiefenunsicherheit so ein, dass sie Ihre Messtoleranz darstellt. Überprüfen Sie die Belichtung und Marge im gesamten resultierenden Bereich."
+      },
+      "chooseSelectionMode": {
+        "name": "Vergleichen Sie automatische und manuelle Auswahl",
+        "text": "Verwenden Sie den Automatikmodus für eine Referenzempfehlung. Wechseln Sie in den manuellen Modus, um eine bestimmte Kombination aus Basisventil und Extender zu testen."
+      },
+      "reviewReferenceMatrix": {
+        "name": "Überprüfen Sie die Belichtung und die Referenzmatrix",
+        "text": "Vergleichen Sie die freiliegende Länge und den Passungsrand mit der Matrix. Bevorzugen Sie eine Kombination mit ausreichendem Pumpengriff über Ihren Unsicherheitsbereich hinweg."
+      },
+      "confirmHardwareCompatibility": {
+        "name": "Bestätigen Sie den tatsächlichen Sitz von Ventil und Verlängerung",
+        "text": "Überprüfen Sie, ob der Ventilkern abnehmbar ist und welches Verlängerungsdesign das Rohr unterstützt. Überprüfen Sie vor dem Kauf oder Aufpumpen die Gewinde, Dichtungen und Installationsanweisungen beim Hersteller."
+      }
+    }
+  },
+  "tabs": {
+    "ariaLabel": "Innenrohr-Führungsabschnitte",
+    "introduction": "Einführung",
+    "introductionDescription": "Überprüfen Sie die Grundlagen zu Größe, Ventil, Material und Modell, bevor Sie den Rechner öffnen.",
+    "calculator": "Rechner",
+    "calculatorDescription": "Geben Sie Randtiefe und Pumpenkopfparameter ein, um Ventillänge, Verlängerungen und effektive Exposition zu überprüfen."
+  },
+  "steps": {
+    "size": {
+      "title": "Wählen Sie Ihre Größe",
+      "description": "Alle notwendigen Größeninformationen, wie ETRTO oder Zollgröße, finden Sie auf der Seitenwand Ihres Reifens.",
+      "etrtoExample": "Beispiel: 28-622 bedeutet eine Nennreifenbreite von 28 mm und einen Wulstsitzdurchmesser von 622 mm. Wählen Sie ein Rohr mit demselben Durchmesser von 622 mm und einem Breitenbereich, der 28 mm umfasst.",
+      "widthRangeExample": "Ein mit 25–32-622 gekennzeichneter Schlauch umfasst einen 28-622-Reifen innerhalb seines angegebenen Breitenbereichs. Bei einer 35–47-622-Röhre ist dies nicht der Fall; Die gemeinsame Nutzung des Durchmessers 622 mm reicht nicht aus.",
+      "markingCaution": "700C und Zoll-Etiketten allein ergeben nicht den richtigen Breitenbereich. Bestätigen Sie die ETRTO-Kennzeichnung und die Kompatibilitätsliste des Schlauchherstellers und prüfen Sie dann die Kompatibilität von Ventil und Bremssystem.",
+      "markingsLink": "Erfahren Sie, wie Sie die Reifenmarkierungen ETRTO, Zoll und 700C lesen"
+    },
+    "valve": {
+      "title": "Ventiltyp auswählen"
+    },
+    "model": {
+      "title": "Wählen Sie Material und Modell"
+    }
+  },
+  "actions": {
+    "findTube": "Finde meine Tube"
+  },
+  "valves": {
+    "introduction": "Identifizieren Sie zuerst die Ventilform und bestätigen Sie dann die Kompatibilität anhand des minimalen effektiven Durchmessers des Felgenlochs. Ventiltyp, Lochgröße und Tubeless-Dichtung müssen übereinstimmen; Die Reifengröße allein reicht nicht aus.",
+    "imageOverviewAlt": "Schwalbe-Schlauchventiltypen und -längen: Schrader, Dunlop und Presta",
+    "av": {
+      "type": "Auto / Schrader",
+      "description": "Verwendet normalerweise ein Loch von ungefähr 8.5 mm. Kommt bei einigen Mountainbikes und Pendlerfahrrädern vor, die mit Schläuchen ausgestattet sind; Verwenden Sie einen Schrader-kompatiblen Pumpenkopf.",
+      "fit": "Passformprüfung: Bestätigen Sie, dass die Felge ausdrücklich ein Schrader-/AV-Loch unterstützt; Vergrößern Sie kein Loch und drücken Sie kein großes Ventil in eine Presta-Felge."
+    },
+    "dv": {
+      "type": "Dunlop / Woods",
+      "description": "Ein traditionelles Ventil, das bei Stadtfahrrädern und einigen europäischen Fahrrädern zu finden ist. Lochgröße und Befestigungsmaterial können je nach Felgen- und Ventilversion variieren, sodass das Aussehen allein nicht ausreicht.",
+      "fit": "Passungsprüfung: Messen Sie das Felgenloch und bestätigen Sie die Ventilspezifikation; Wenden Sie die AV- oder SV-Messung nicht blind an."
+    },
+    "sv": {
+      "type": "Presta / Französisch",
+      "description": "Verwendet normalerweise ein Loch von ungefähr 6 mm. Häufig bei Rennrädern, Gravelbikes und vielen tiefen Carbonfelgen; Zu den nativen Längen gehören 40, 50, 60, 80 und 100 mm.",
+      "fit": "Passformprüfung: Tubeless-Laufräder für Straßen-, Schotter- und Mainstream-Mountainbikes verwenden normalerweise Presta. Achten Sie bei der Auswahl eines Schlauchs auf die Originalventilspezifikation der Felge und überprüfen Sie den Lochdurchmesser und die Ventillänge."
+    },
+    "measure": {
+      "title": "Wie bestätige ich, welches Ventil zur Felge passt?",
+      "stepOne": "Überprüfen Sie das Felgenetikett, das Handbuch oder die Herstellerspezifikation für Presta/SV, Schrader/AV oder Dunlop/DV. Überprüfen Sie bei einer schlauchlosen Felge auch den Ventilfuß und das Dichtungsprofil.",
+      "stepTwo": "Entfernen Sie den Reifen und den Schlauch und messen Sie dann die engste Stelle des Felgenlochs mit einem Messschieber. Messen Sie nicht die äußere Senkung, Fase, Unterlegscheibe oder die Außenseite des Ventilsockels.",
+      "stepThree": "Vergleichen Sie das gemessene Loch mit den unten stehenden Referenzbereichen und überprüfen Sie dann die Ventilwurzelform des Schlauchs und die Anweisungen des Felgenherstellers. Wenn die Größe unsicher ist, behalten Sie die Originalventilspezifikation der Felge bei.",
+      "warning": "Ein zu kleines Loch kann das Ventil einklemmen oder den Durchgang verhindern; Ein zu großes Loch führt dazu, dass sich das Ventil bewegt und die Rohrwurzel verschleißt. Bohren Sie eine Carbonfelge nicht selbst größer auf. Verwenden Sie ein Reduzierstück, eine Unterlegscheibe oder eine Tülle nur, wenn der Hersteller dies unterstützt."
+    },
+    "holeReference": {
+      "title": "Referenz des Felgenventillochdurchmessers",
+      "headers": {
+        "valve": "Ventil",
+        "diameter": "Typisches minimales effektives Loch"
+      },
+      "rows": {
+        "sv": {
+          "valve": "Presta / SV",
+          "diameter": "Ungefähr 6.0 mm"
+        },
+        "av": {
+          "valve": "Schrader / AV",
+          "diameter": "Ungefähr 8.5 mm"
+        },
+        "dv": {
+          "valve": "Dunlop / DV",
+          "diameter": "Oft nahe 8.5 mm; Bestätigen Sie die genaue Spezifikation"
+        }
+      },
+      "note": "Dies sind allgemeine Referenzwerte, kein universeller Standard. Fasen, Unterlegscheiben und der Ventilboden können die tatsächliche Passung verändern."
+    },
+    "tubeless": {
+      "title": "Welches Ventil sollte ein Schlauch in einer Tubeless-Felge verwenden?",
+      "description": "Tubeless-Laufradsätze für Straßen-, Schotter- und Mainstream-Mountainbikes verwenden normalerweise Presta. Achten Sie bei der Montage eines Schlauchs auf die Originalventilspezifikation der Felge und wählen Sie ein Ventil, das lang genug für die Felgentiefe und den Pumpenkopf ist. Stellen Sie außerdem sicher, dass der Reifen und die Felge die Installation mit einem Schlauch unterstützen."
+    }
+  },
+  "materials": {
+    "title": "Wählen Sie zuerst die Materialroute",
+    "description": "Das Material verändert die Luftretention, das Gewicht, das Installationsgefühl und die Wartung. Bestätigen Sie nach der Materialauswahl die Größe, Ventillänge und Felgenkompatibilität.",
+    "butyl": {
+      "title": "Butyl",
+      "description": "Stabile Luftspeicherung, langlebige Konstruktion sowie unkomplizierte Kosten und Wartung machen es zum Pendeln, fürs Training und für die meisten Alltagsräder geeignet.",
+      "fit": "Wählen Sie es, wenn Zuverlässigkeit und einfache Wartung an erster Stelle stehen."
+    },
+    "latex": {
+      "title": "Latex",
+      "description": "Es bietet ein attraktives Rollgefühl und Gewicht, erfordert jedoch in der Regel häufigeres Aufpumpen und eine sorgfältige Installation, um ein Einklemmen oder Verdrehen zu vermeiden.",
+      "fit": "Wählen Sie es, wenn Sie mit häufigeren Kontrollen und Wartungsarbeiten zufrieden sind."
+    },
+    "tpu": {
+      "title": "TPU",
+      "description": "Fahrer von leichten und kompakten Aufbewahrungsanzügen legen Wert auf geringes Gewicht und einen kleinen Ersatz. Befolgen Sie die Markenanweisungen für Reparatur, Ventilwurzeln und Sicherungsmuttern.",
+      "fit": "Wählen Sie es aus, nachdem Sie die genauen Installations-, Reparatur- und Ventilzubehöranforderungen des Modells bestätigt haben."
+    }
+  },
+  "advanced": {
+    "title": "Ausfallsicheres Wissen auf Technikerniveau",
+    "description": "Zwei leicht zu übersehende Montageprüfungen, die sich direkt auf die Lebensdauer des Ventilfußes und den zuverlässigen Druck auf tiefen Felgen auswirken.",
+    "carbonValveHole": {
+      "title": "Carbon-Felgengrate können einen TPU-Ventilhals zerschneiden",
+      "description": "Viele ultraleichte TPU-Röhren haben Wände um 0.3 mm, die genaue Dicke hängt jedoch vom Modell ab. Ein unbehandeltes Ventilloch in einer Carbonfelge, ein Grat oder ein lockerer Metallschaft können beim Aufpumpen und Fahren zu Schnitten an der Ventilwurzel führen.",
+      "rule": "Überprüfen Sie das Loch vor dem Einbau durch Sicht und Berührung. Verwenden Sie eine Ventillochscheibe oder -tülle, die den Spezifikationen des Felgenherstellers entspricht; Führen Sie niemals ein Rohr mit Gewalt durch einen Grat."
+    },
+    "co2Seal": {
+      "title": "CO₂-Inflation kann eine schlechte Extenderdichtung schrumpfen lassen",
+      "description": "Eine schnelle CO₂-Ausdehnung kann das Ventil abkühlen und stark abdichten. Ein gewöhnlicher oder minderwertiger O-Ring oder eine improvisierte Gewindebanddichtung kann bei schnellem Aufpumpen verhärten, schrumpfen oder undicht werden.",
+      "rule": "Verwenden Sie für eine RVC-Verlängerung eine OEM-Dichtung, die ausdrücklich für CO₂ und niedrige Temperaturen ausgelegt ist. Wenn die Spezifikation FKM (Fluorelastomer) zulässt, befolgen Sie die Kompatibilitätsanweisungen für Dichtung und Füllstoff. Ein FKM-Label allein ist keine universelle Garantie."
+    }
+  },
+  "fitment": {
+    "title": "Felgentiefe, Ventillänge und Verlängerungsbefestigung",
+    "description": "Schätzen Sie die Ventildurchgangstiefe anhand der nominalen Felgentiefe ab und überprüfen Sie dann die effektive Ventilfreilegung durch Schlauch und Verlängerung. Der 6.5 mm-Versatz und die konfigurierbaren Pumpenkopf-Griffschwellenwerte sind Referenzmodellparameter; Überprüfen Sie vor der Installation die genauen Felgen-, Schlauch- und Pumpenspezifikationen.",
+    "loading": "Ladeventil-Einbauergebnisse aus dem Backend…",
+    "error": "Der Ventileinbauservice ist vorübergehend nicht verfügbar. Versuchen Sie es in Kürze noch einmal.",
+    "visuals": {
+      "title": "Ventildurchgangs- und Belichtungsdiagramm",
+      "description": "Der graue Rand, das dunkle native Ventil und der blaue Extender werden mit der Randtiefe und dem Auswahlmodus aktualisiert.",
+      "ariaLabel": "Diagramm der Felgentiefe, des Schlauchinnenventils, der Verlängerung und der effektiven freiliegenden Länge",
+      "rimBase": "BSD-Basisreferenz",
+      "outerLip": "Außenlippenversatz",
+      "passageLabel": "Durchgangstiefe bei {rimDepth} mm",
+      "tubeRoot": "Rohrwurzel",
+      "tubeBody": "Schlauchkörper",
+      "valveStem": "Natives Ventil {valve} mm",
+      "extender": "+{extender} mm Verlängerung",
+      "exposed": "Freigelegt {clearance}"
+    },
+    "controls": {
+      "modeLabel": "Auswahlmodus",
+      "automaticMode": "Intelligente Empfehlung",
+      "manualMode": "Manuelle Passprüfung",
+      "rimDepth": "Nominelle Felgentiefe",
+      "rimDepthRange": "Geben Sie eine beliebige ganze Zahl von {min}–{max} mm ein; Der Schieberegler passt sich in Schritten von 1 mm an.",
+      "measurementNoteTitle": "Bestätigen Sie die Messbasis",
+      "measurementNote": "Geben Sie die nominale Felgentiefe des Felgenherstellers ein, nicht den Reifenaußendurchmesser. Der ausgewählte ±{tolerance} mm wird an beiden Intervallgrenzen überprüft; Bestätigen Sie den genauen Felgenabschnitt, wenn sich der Status im gesamten Bereich ändert.",
+      "pumpHeadGripDepth": "Grifftiefe des Pumpenkopfes",
+      "pumpHeadGripDepthRange": "So viel Ventilschaft muss der Pumpenkopf zuverlässig halten: {min}–{max} mm.",
+      "rimDepthUncertainty": "Unsicherheit der Randtiefenmessung",
+      "rimDepthUncertaintyRange": "Überprüfen Sie die gleiche Einstellung bei Nenntiefe ± dem ausgewählten Wert (0–{max} mm).",
+      "baseValveLength": "Native Rohrventillänge",
+      "extenderLength": "Extenderlänge",
+      "noExtender": "Kein Extender"
+    },
+    "status": {
+      "optimal": {
+        "title": "Angenehme Belichtung",
+        "description": "Die aktuelle Gesamtlänge beträgt {totalLength}, wobei {clearance} mm der Ventillänge über den Rand hinausragen. Bei {preferredExposure} mm oder mehr hat der Pumpenkopf normalerweise einen stabileren Halt."
+      },
+      "marginal": {
+        "title": "Die Belichtung ist marginal",
+        "description": "Die aktuelle Gesamtlänge beträgt {totalLength}, wobei {clearance} mm der Ventillänge über den Rand hinausragen. Es erreicht die {gripDepth} mm-Pumpenkopfgriffreferenz, lässt aber nur wenig Spielraum. Ein versenktes Ventilloch oder ein anderer Pumpenkopf erfordern möglicherweise mehr Länge."
+      },
+      "unsafe": {
+        "title": "Die Belichtung ist zu kurz",
+        "description": "Die aktuelle Gesamtlänge beträgt {totalLength}, wobei nur {clearance} mm der Ventillänge über den Rand hinausragen. Unterhalb von {gripDepth} mm den Pumpenkopf nicht mit Gewalt auf das Ventil drücken. Verwenden Sie einen längeren Schlauch oder eine kompatible Verlängerung."
+      }
+    },
+    "metrics": {
+      "passageDepth": "Geschätzte Durchgangstiefe",
+      "passageFormula": "Felgentiefe {rimDepth} mm − Außenlippenversatz {offset} mm",
+      "totalValveLength": "Gesamtlänge im zusammengebauten Zustand",
+      "totalValveWithExtender": "Native {valve} mm + Extender {extender} mm",
+      "totalValveWithoutExtender": "Nur natives Schlauchventil",
+      "minimumRequiredLength": "Erforderliche Mindestsumme",
+      "preferredMinimumLength": "Bevorzugte Summe",
+      "lengthMargins": "Mindestmarge {minimumMargin}; Vorzugslängenrand {preferredMargin}",
+      "pumpHeadGripDepth": "Grifftiefe des Pumpenkopfes",
+      "preferredExposure": "Bevorzugte freiliegende Länge",
+      "exposedLength": "Effektive freiliegende Länge",
+      "exposedFormula": "Zusammengebaute Gesamtlänge − Durchgangstiefe",
+      "recommendation": "Aktuelle Empfehlung",
+      "automaticRecommendation": "Die Referenzkombination wird aus dem Felgentiefenbereich ausgewählt.",
+      "manualSelection": "Manuelle Kombinationen dienen der Überprüfung des Spiels und ersetzen nicht die Herstellerangaben."
+    },
+    "recommendationReasons": {
+      "shortestNativeValveMeetsMinimum": "Das Backend hat das kürzeste native Ventil ausgewählt, das die erforderliche Mindestsumme von {minimumLength} mm erreicht.",
+      "shortestExtenderAssemblyReachesMinimum": "Das native Ventil allein erreicht nicht die erforderliche Mindestsumme von {minimumLength} mm, daher hat das Backend die kürzeste unterstützte Baugruppe ausgewählt, die dies erreicht.",
+      "manualCombination": "Dies ist eine manuelle Kombination; Das Backend berechnet seine Margen, behandelt sie jedoch nicht als automatische Empfehlung."
+    },
+    "uncertainty": {
+      "title": "Überprüfung des Messfehlerintervalls",
+      "description": "Die aktuelle Baugruppe wird von {lower} bis {upper} mm Felgentiefe erneut überprüft (nominal ±{uncertainty} mm).",
+      "lowerBound": "Untergrenze · {rimDepth} mm",
+      "upperBound": "Obergrenze · {rimDepth} mm",
+      "exposedLength": "Effektive Belichtung",
+      "minimumMargin": "Mindestmarge",
+      "stable": "Der Status bleibt {status} über das ausgewählte Messintervall.",
+      "unstable": "Der Status ändert sich innerhalb des ausgewählten Intervalls; Verwenden Sie den ungünstigsten Fall ({status}) und messen Sie vor der Installation erneut."
+    },
+    "share": {
+      "title": "Teilen Sie diese Berechnung",
+      "description": "Der Link speichert die aktuellen Berechnungseingaben in der URL; Es werden keine Produkte oder Bestände gelagert.",
+      "copy": "Ergebnislink kopieren",
+      "copied": "Link kopiert",
+      "error": "Der Link konnte nicht kopiert werden. Kopieren Sie stattdessen die Seiten-URL aus der Adressleiste."
+    },
+    "alternatives": {
+      "title": "Vergleichen Sie verwendbare Baugruppen",
+      "description": "Hierbei handelt es sich um Backend-berechnete Referenzbaugruppen für die aktuelle Felgentiefe, nicht um bestimmte Produkte. Klicken Sie auf eines, um es in die manuelle Passprüfung zu laden.",
+      "referenceBadge": "Nur Länge",
+      "automaticBadge": "Backend-Auswahl",
+      "assemblySuffix": "Montage",
+      "total": "Gesamt {total} mm",
+      "margin": "Mindestmarge {margin}"
+    },
+    "recommendations": {
+      "shortValve": "{valve} mm Kurzventilrohr",
+      "standardValve": "{valve} mm Ventilrohr",
+      "mediumValve": "{valve} mm Ventilrohr",
+      "highRimValve": "{valve} mm Tiefrandventilrohr",
+      "mediumValveWithExtender": "{valve} mm Rohr + {extender} mm RVC-Verlängerung",
+      "highRimValveWithExtender": "{valve} mm Rohr + {extender} mm RVC-Verlängerung"
+    },
+    "matrix": {
+      "title": "Referenz zur Felgentiefe und Ventilfreilegung",
+      "description": "Klicken Sie auf eine Zeile, um deren Felgentiefe in die Passungsprüfung oben zu laden. Jede Zelle zeigt die geschätzte effektive Exposition für diese natürliche Klappenlänge.",
+      "referenceBadge": "Referenzmodell",
+      "rimDepth": "Felgentiefe",
+      "passageDepth": "Durchgangstiefe",
+      "minimumRequiredLength": "Erforderliche Mindestsumme",
+      "recommendation": "Empfohlenes Setup"
+    },
+    "structure": {
+      "title": "Bestätigen Sie zuerst die Ventilkernstruktur",
+      "options": {
+        "removableCore": {
+          "label": "Abnehmbarer Kern",
+          "title": "Abnehmbarer Ventilkern (RVC)",
+          "description": "Der Kern kann mit dem richtigen Werkzeug entfernt werden, sodass der ursprüngliche Kern für normale Inflations- und Druckprüfungen an das äußere Ende eines Extenders bewegt werden kann.",
+          "rule": "Für eine tiefe Felge, die möglicherweise eine Verlängerung benötigt, bevorzugen Sie einen Schlauch, der ausdrücklich mit einem abnehmbaren Ventilkern gekennzeichnet ist."
+        },
+        "fixedCore": {
+          "label": "Fester Kern",
+          "title": "Fester Ventilkern",
+          "description": "Der Kern ist mit dem Ventilschaft vernietet oder einstückig geformt und kann nicht mit einem RVC-Aufbau übertragen werden.",
+          "rule": "Behandeln Sie eine generische Hülsenverlängerung nicht als RVC-Verlängerung; Bestätigen Sie zunächst die Anweisungen für Röhre und Extender."
+        },
+        "rvcExtender": {
+          "label": "RVC-Extender",
+          "title": "RVC-Extender-Baugruppe",
+          "description": "Entfernen Sie den Originalkern, installieren Sie ihn oben am Extender und führen Sie die vom Produkt angegebenen Schritte zur Abdichtung und Befestigung durch.",
+          "rule": "Berechnen Sie die Verlängerung zusammen mit der Felgentiefe und dem Pumpenkopfspiel, anstatt nur die Gesamtlänge zu überprüfen."
+        },
+        "rootProtection": {
+          "label": "Root-Schutz",
+          "title": "Ventilwurzel- und Felgenlochschutz",
+          "description": "Die Tubenwurzel sollte natürlich sitzen und das Felgenloch sollte glatt sein. Verwenden Sie bei Carbonfelgen nur dann ein Schutz- oder Antirasselteil, wenn der Felgenhersteller dies empfiehlt.",
+          "rule": "Ziehen Sie die äußere Mutter vorsichtig von Hand an; Verwenden Sie keine Zange und ziehen Sie die Rohrwurzel nicht fest."
+        }
+      }
+    },
+    "pitfalls": {
+      "title": "Montagefallen",
+      "items": {
+        "shortValve": {
+          "title": "Ventilfreigabe ist zu kurz",
+          "description": "Wenn zu wenig Schaft freiliegt, passiert der Pumpenkopf den Kernhals möglicherweise nicht zuverlässig und kann beim Aufpumpen verrutschen oder den Ventilstift verbiegen.",
+          "rule": "Ziel mindestens 15 mm; Wechseln Sie bei tiefen Felgen zu einem längeren nativen Ventil oder verwenden Sie einen kompatiblen RVC-Verlängerer."
+        },
+        "overTightenedLocknut": {
+          "title": "Kontermutter zu fest angezogen",
+          "description": "Übermäßiges Anziehen wandelt kleine Bewegungen zwischen Felgenloch und Schlauch in Spannung an der Schlauchwurzel um, wodurch sich das Risiko langsamer Undichtigkeiten und Risse erhöht.",
+          "rule": "Drehen Sie die Mutter mit zwei Fingern fest und befolgen Sie die Anweisungen des Rohrherstellers."
+        },
+        "fixedCoreExtender": {
+          "title": "Verwendung eines Extenders auf einem festen Kern",
+          "description": "Ein Rohr mit festem Kern kann seinen ursprünglichen Kern normalerweise nicht an die Spitze einer RVC-Verlängerung bewegen, was zu Druckmessfehlern oder einer undichten Verbindung führen kann.",
+          "rule": "Überprüfen Sie vor dem Kauf einer tiefen Felge die Kompatibilität des abnehmbaren Kerns und der Verlängerung."
+        },
+        "carbonHole": {
+          "title": "Raues Felgenventilloch",
+          "description": "Grate oder ein loser Metallschaft in einem Loch in einer Carbonfelge können zu Klappern führen und die Ventilwurzel allmählich abnutzen.",
+          "rule": "Überprüfen Sie das Loch und den Sitz des Vorbaus und befolgen Sie dann die Anweisungen des Felgenherstellers für Schutz- oder Antirasselteile."
+        }
+      }
+    },
+    "disclaimer": "Dies ist ein Referenzauswahlmodell, das auf der auf dieser Seite bereitgestellten Formel basiert, keine Zertifizierung für ein bestimmtes Felgen-, Schlauch- oder Pumpenmodell. Bestätigen Sie vor dem Einbau die Reifengröße, den Ventillochdurchmesser der Felge, die Struktur des Ventilkerns, den maximalen Druck und die Herstelleranweisungen."
+  },
+  "models": {
+    "standard": {
+      "title": "Standard",
+      "description": "Zuverlässige Luftretention, hochreines Gummi und gleichmäßige Wandstärke."
+    },
+    "airPlus": {
+      "title": "Air Plus",
+      "description": "Dickere Wände halten die Luft länger und bieten einen besseren Pannenschutz."
+    },
+    "extralight": {
+      "title": "Extralight / XXLight",
+      "description": "Reduziertes Gewicht für den Rennsport. Erhältlich in ausgewählten Größen."
+    },
+    "freeride": {
+      "title": "Freeride",
+      "description": "Großes Volumen bei geringem Gewicht."
+    },
+    "downhill": {
+      "title": "Bergab",
+      "description": "Extrem robust, mit verstärktem Boden und Ventilscherschutz."
+    }
+  }
+}

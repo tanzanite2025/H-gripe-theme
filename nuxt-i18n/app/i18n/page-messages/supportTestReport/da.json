@@ -1,0 +1,30 @@
+{
+  "title": "Testrapport",
+  "sections": "Testrapportsektioner",
+  "tabs": {
+    "rim": {
+      "label": "Fælgtest",
+      "description": "Fælgtestdokumenter og overensstemmelsesreferencer."
+    },
+    "wheelset": {
+      "label": "Hjulsættest",
+      "description": "Hjulsættestrapporter og valideringsdata."
+    },
+    "tension": {
+      "label": "Spænding",
+      "description": "Talte spændingsmål, afstande og byggekontrol."
+    },
+    "assembly": {
+      "label": "Hjulbygning og kvalitetstjek",
+      "authorByline": "Af {author}",
+      "description": "Følg hvert hjulbygningstrin fra snøring og spænding til trimning, afspænding og endelig inspektion. Se, hvordan egerspænding, udløb og parabol kontrolleres.",
+      "searchTitle": "Hjulbygning, egerspænding og kvalitetstjek",
+      "searchImageAlt": "Kontrol af egerspændingen under hjulopbygning og justering af",
+      "breadcrumbHome": "Hjem",
+      "structuredDataAssemblyName": "Hjulsæt monteringsvejledning",
+      "structuredDataAssemblyDescription": "Dækker komponentforberedelse, eger-snøring og montering af nippel, progressiv spænding, trimning, afspænding og endelig inspektion af udløb og hjulskål.",
+      "structuredDataTensionName": "Hjul-egerspænding standard",
+      "structuredDataTensionDescription": "Forklarer spændingsreferenceområder på drivsiden efter rytterens vægt og brug, den typiske forskel mellem siderne, og hvordan værkstedet kontrollerer spændingsgrænser og stabilitet."
+    }
+  }
+}

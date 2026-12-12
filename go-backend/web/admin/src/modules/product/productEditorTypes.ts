@@ -41,6 +41,14 @@ export interface ProductFormRecord {
   [key: string]: any
 }
 
+export type CarbonRimProductEditorStepId =
+  | 'product-details'
+  | 'rim-specification'
+  | 'customs-information'
+  | 'sales-variants'
+  | 'media'
+  | 'publishing'
+
 export type ProductMediaType = 'image' | 'video'
 
 export interface ProductMediaForm {
@@ -77,7 +85,9 @@ export interface ProductVariantForm {
   weight_grams?: number | string
   shipping_template_ids?: Array<number | string>
   stock?: number | string
+  is_default?: boolean
   is_active?: boolean
+  sort_order?: number | string
 }
 
 export interface ProductTemplateSyncDiffItem {

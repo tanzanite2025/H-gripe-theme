@@ -39,7 +39,7 @@ var (
 
 const (
 	HomeHeroVisualShowcaseTileSetKey       = "home-hero"
-	HomeHeroVisualShowcaseMaximumItemCount = 8
+	HomeHeroVisualShowcaseMaximumItemCount = 9
 	HomeHeroVisualShowcaseImageDimension   = 600
 	HomeMainProductCategoriesTileSetKey    = "home-main-product-categories"
 	maxHomeVisualTileItems                 = 100
@@ -136,10 +136,12 @@ func (s *HomeVisualTileService) GetPublishedResult(tileSetKey, locale string) (*
 	if err != nil {
 		return nil, err
 	}
+	items = normalizeHomeHeroVisualShowcaseItems(key, items)
 	configuredCount, err := s.repo.CountItems(key, normalizedLocale, false)
 	if err != nil {
 		return nil, err
 	}
+	configuredCount = normalizeHomeHeroVisualShowcaseConfiguredCount(key, configuredCount)
 	if shouldUseRequestedHomeVisualTileLocale(
 		key,
 		normalizedLocale,
@@ -159,10 +161,12 @@ func (s *HomeVisualTileService) GetPublishedResult(tileSetKey, locale string) (*
 	if err != nil {
 		return nil, err
 	}
+	fallbackItems = normalizeHomeHeroVisualShowcaseItems(key, fallbackItems)
 	fallbackConfiguredCount, err := s.repo.CountItems(key, "en", false)
 	if err != nil {
 		return nil, err
 	}
+	fallbackConfiguredCount = normalizeHomeHeroVisualShowcaseConfiguredCount(key, fallbackConfiguredCount)
 	return &HomeVisualTilePublishedResult{
 		Items:           fallbackItems,
 		Locale:          "en",
@@ -198,7 +202,25 @@ func (s *HomeVisualTileService) GetAdminItems(tileSetKey, locale string) ([]home
 	if normalizedLocale == "" {
 		return nil, ErrHomeVisualTileLocaleRequired
 	}
-	return s.repo.ListItems(key, normalizedLocale, false)
+	items, err := s.repo.ListItems(key, normalizedLocale, false)
+	if err != nil {
+		return nil, err
+	}
+	return normalizeHomeHeroVisualShowcaseItems(key, items), nil
+}
+
+func normalizeHomeHeroVisualShowcaseItems(tileSetKey string, items []homevisualtile.Tile) []homevisualtile.Tile {
+	if strings.TrimSpace(tileSetKey) != HomeHeroVisualShowcaseTileSetKey || len(items) <= HomeHeroVisualShowcaseMaximumItemCount {
+		return items
+	}
+	return items[:HomeHeroVisualShowcaseMaximumItemCount]
+}
+
+func normalizeHomeHeroVisualShowcaseConfiguredCount(tileSetKey string, count int64) int64 {
+	if strings.TrimSpace(tileSetKey) != HomeHeroVisualShowcaseTileSetKey || count <= HomeHeroVisualShowcaseMaximumItemCount {
+		return count
+	}
+	return HomeHeroVisualShowcaseMaximumItemCount
 }
 
 func (s *HomeVisualTileService) UploadAdminImage(
@@ -297,7 +319,11 @@ func (s *HomeVisualTileService) ReplaceAdminItems(
 	}); err != nil {
 		return nil, err
 	}
-	return s.repo.ListItems(key, normalizedLocale, false)
+	items, err := s.repo.ListItems(key, normalizedLocale, false)
+	if err != nil {
+		return nil, err
+	}
+	return normalizeHomeHeroVisualShowcaseItems(key, items), nil
 }
 
 // SaveSingleVisualShowcaseAdminItem persists one showcase slot while leaving every other slot untouched.
@@ -358,7 +384,11 @@ func (s *HomeVisualTileService) SaveSingleVisualShowcaseAdminItem(
 	if err != nil {
 		return nil, err
 	}
-	return s.repo.ListItems(key, normalizedLocale, false)
+	items, err := s.repo.ListItems(key, normalizedLocale, false)
+	if err != nil {
+		return nil, err
+	}
+	return normalizeHomeHeroVisualShowcaseItems(key, items), nil
 }
 
 func (s *HomeVisualTileService) buildHomeVisualTile(

@@ -1,0 +1,26 @@
+{
+  "title": "Meine Mitgliedschaftsinformationen",
+  "intro": "Sehen Sie sich Ihr Profil, Ihre Mitgliedschaftsstufe, Ihren Punktestand, Gutscheine und Garantietools an.",
+  "seoTitle": "Meine Mitgliedschaftsinformationen – Punkte und Vorteile",
+  "seoDescription": "Sehen Sie sich Ihr Mitgliedsprofil, Ihre Treuestufe, Ihren Punktestand, Gutscheine und Garantietools an.",
+  "feedbackTitle": "Teilen Sie Ihr Feedback zu Ihren Mitgliedschaftsinformationen",
+  "feedbackSubtitle": "Sagen Sie uns, ob Kontodetails, Vorteile, Gutscheine oder Garantietools klar sind.",
+  "benefits": {
+    "title": "Meine Vorteile",
+    "level": "Stufe",
+    "levelDesc": "Ihre Mitgliedschaftsstufe spiegelt die gesammelten Aktivitäten wider und schaltet die mit dieser Stufe verbundenen Vorteilsregeln frei.",
+    "discountRate": "Rabattsatz",
+    "discountRateDesc": "Der im Backend konfigurierte Preisnachlass auf Mitgliederebene.",
+    "coupons": "Gutscheine"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Gewöhnlich",
+      "bronze": "Bronze",
+      "silver": "Silber",
+      "gold": "Gold",
+      "platinum": "Platin",
+      "diamond": "Diamant"
+    }
+  }
+}

@@ -481,6 +481,12 @@ watch(() => props.active, (active) => {
 .orders-state { display: flex; align-items: center; gap: 0.5rem; color: var(--tz-text-secondary); font-size: 14px; }
 .orders-state--error { color: #b91c1c; }
 .orders-pagination { display: flex; align-items: center; justify-content: center; gap: 0.65rem; color: var(--tz-text-muted); font-size: 14px; }
+@media (max-width: 767px) {
+  .orders-pagination .orders-icon-button {
+    width: var(--tz-mobile-directional-arrow-button-size);
+    height: var(--tz-mobile-directional-arrow-button-size);
+  }
+}
 @keyframes orders-spin { to { transform: rotate(360deg); } }
 @media (max-width: 520px) { .order-detail-grid { grid-template-columns: 1fr; } .tracking-events li { grid-template-columns: 1fr; gap: 0.15rem; } }
 </style>

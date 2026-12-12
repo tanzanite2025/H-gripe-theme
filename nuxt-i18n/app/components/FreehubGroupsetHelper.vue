@@ -24,6 +24,7 @@
           :placeholder="t('wheelsetFreehubHelper.selectBrand')"
           :aria-label="t('wheelsetFreehubHelper.drivetrainBrand')"
           :keep-menu-within-viewport="true"
+          :mobile-menu-full-width="true"
           class="freehub-groupset-helper__select mt-1"
           @update:model-value="updateSelectedFreehubBrand"
         />
@@ -50,6 +51,7 @@
               : t('wheelsetFreehubHelper.chooseBrandFirst')"
           :aria-label="t('wheelsetFreehubHelper.groupset')"
           :keep-menu-within-viewport="true"
+          :mobile-menu-full-width="true"
           class="freehub-groupset-helper__select mt-1"
           @update:model-value="updateSelectedFreehubCassetteSpecification"
         />

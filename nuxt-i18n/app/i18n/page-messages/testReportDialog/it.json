@@ -1,0 +1,8 @@
+{
+  "title": "Dettagli prova",
+  "open": "Visualizza separatamente",
+  "openTest": "Visualizza separatamente: {test} dettagli",
+  "loading": "Caricamento dettagli test…",
+  "loadError": "Impossibile caricare i dettagli del test. Per favore riprova.",
+  "retry": "Riprova"
+}

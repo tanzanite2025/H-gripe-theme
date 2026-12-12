@@ -1,0 +1,106 @@
+{
+  "title": "Hjul-egerspænding Standard",
+  "intro": {
+    "before": "Spænding er sjælen i et hjul. Vi tilpasser spænding ud fra",
+    "riderWeight": "Rytterens vægt",
+    "betweenRiderAndUsage": ",",
+    "usage": "Brug",
+    "betweenUsageAndRim": ", og",
+    "rimMaterial": "Fælgemateriale",
+    "after": "at balancere stivhed, holdbarhed og komfort."
+  },
+  "image": {
+    "alt": "Spændingsfordeling for hjuleger",
+    "caption": "Workshop: Spændingsfordelingsreference"
+  },
+  "assemblyLink": "Tjek hjulsættets samlingsguide",
+  "weight": {
+    "title": "Effekt af ryttervægt",
+    "items": [
+      {
+        "label": "Statisk belastning:",
+        "body": "Når en cyklist, der vejer 75 kg, kører på hjulet, øges spændingen i de øverste eger med ca. 15%, mens spændingen i de nederste eger falder under opspændingscyklussen."
+      },
+      {
+        "label": "Tyngre cyklister:",
+        "body": "Tyngre cyklister har brug for højere basislinjespænding og tykkere eger (14G) for at forhindre, at egerne bliver slappe, hvilket kan forårsage træthedsfejl."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Standard efter brug",
+    "items": [
+      {
+        "label": "Road Racing",
+        "body": "Høj stivhed fokus. 120-130kgf (Drive Side)."
+      },
+      {
+        "label": "MTB / Grus",
+        "body": "Fokus på holdbarhed. Lidt lavere spænding for eftergivenhed og stødabsorbering."
+      },
+      {
+        "label": "Tur/pendling",
+        "body": "Fokus på pålidelighed. Moderat spænding, tykkere eger."
+      }
+    ]
+  },
+  "table": {
+    "title": "Anbefalet sidespænding (kgf)",
+    "unit": "Enhed: kgf",
+    "headers": {
+      "riderWeight": "Rytterens vægt",
+      "road": "Road Racing",
+      "mtb": "MTB",
+      "touring": "Touring"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Note:",
+    "note": "Disse er basisværdier for Drive-Side eger. Non-Drive Sidespænding er typisk 60-70% for Drive Side, bestemt af navgeometri. Max spænding for Carbon fælge er normalt ~135kgf; Alufælge ~125kgf."
+  },
+  "process": {
+    "title": "Vores værkstedsopbygningsproces",
+    "steps": [
+      {
+        "title": "1. Basislinjeberegning",
+        "body": "Bestem basisspændingsområde baseret på rytterens vægtklassificering."
+      },
+      {
+        "title": "2. Brugsjustering",
+        "body": "Juster for stivhed (Road) eller compliance (MTB)."
+      },
+      {
+        "title": "3. Kontrol af maksimal egerspændingsgrænse",
+        "body": "Sørg for, at målet ikke overskrider fælggrænserne (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Afspænding og balancering",
+        "body": "Gentagne afstressningscyklusser for at sikre, at spændingen ikke falder efter første tur."
+      }
+    ]
+  }
+}

@@ -174,11 +174,16 @@
                           :class="{
                             'global-product-detail-bottom-sheet-variant-option--selected': option.selected,
                             'global-product-detail-bottom-sheet-variant-option--unavailable': !option.available,
+                            'global-product-detail-bottom-sheet-variant-option--visual': group.presentation === 'image',
                           }"
                           :disabled="!option.available"
+                          :aria-label="`${group.name}: ${option.label}`"
                           :aria-pressed="option.selected"
                           @click="selectGlobalProductDetailBottomSheetVariantOption(group.slug, option.value)"
                         >
+                          <span v-if="group.presentation === 'image'" class="global-product-detail-bottom-sheet-variant-option__image" aria-hidden="true">
+                            <StorefrontImage v-if="option.swatchUrl" :src="option.swatchUrl" alt="" preset="swatch" />
+                          </span>
                           {{ option.label }}
                         </button>
                       </div>
@@ -198,7 +203,7 @@
                         :key="variant.id"
                         :value="variant.id"
                       >
-                        {{ variant.title || variant.id }}
+                        {{ globalProductDetailVariantLabel(variant) }}
                       </option>
                     </select>
                   </div>
@@ -206,6 +211,7 @@
                   <div class="global-product-detail-bottom-sheet-facts">
                     <span v-if="selectedVariantWeight" class="global-product-detail-bottom-sheet-fact">
                       <Icon name="lucide:scale" class="h-4 w-4" aria-hidden="true" />
+                      <span>{{ t('products.detail.fulfillmentWeight', 'Fulfillment weight') }}</span>
                       <span>{{ selectedVariantWeight }}g</span>
                     </span>
                     <span v-if="selectedVariant?.sku || rawProduct?.sku || product.sku" class="global-product-detail-bottom-sheet-fact">
@@ -221,11 +227,16 @@
                     </span>
                   </div>
 
-                  <CarbonRimSelectedSalesVariantFacts :specification="rawProduct?.variants?.find(variant => variant.id === selectedVariant?.id)?.carbon_rim_specification" />
+                  <CarbonRimSelectedSalesVariantFacts
+                    :specification="rawProduct?.variants?.find(variant => variant.id === selectedVariant?.id)?.carbon_rim_specification"
+                    :sku-name="rawProduct?.variants?.find(variant => variant.id === selectedVariant?.id && isCarbonRimSalesVariantSkuNameCustom(variant))?.title || ''"
+                    :selectable-option-slugs="variantOptionGroups.map(group => group.slug)"
+                  />
                   <SelectedSalesVariantAxleInterfaceCatalogFacts :variant="selectedVariant" />
  <HubSelectedSalesVariantFacts
                     v-if="rawProduct?.product_type === 'hub'"
                     :specification="selectedVariant?.hub_variant_specification"
+                    :riding-use-labels="selectedVariant?.hub_riding_use_labels"
           :manufacturer-product-identifier="selectedVariant?.manufacturer_product_identifier"
           :standard-product-identifier="selectedVariant?.standard_product_identifier"
  :axle-interface-standards="selectedVariant?.axle_interface_standards"
@@ -330,6 +341,12 @@ import { useCart } from '~/composables/useCart'
 import { useShopProducts, type ShopProduct, type ShopProductVariant } from '~/composables/useShopProducts'
 import { useStorefrontContext } from '~/composables/useStorefrontContext'
 import { majorToMinor } from '~/utils/money'
+import {
+  buildCarbonRimSalesVariantOptionGroups,
+  buildCarbonRimSalesVariantDisplayName,
+  isCarbonRimSalesVariantSkuNameCustom,
+  selectCarbonRimSalesVariantForOption,
+} from '~/utils/productDetail/carbonRimSalesVariantOptionGroups'
 import type { GoProduct } from '~/types/productDetail'
 
 interface ProductMediaItem {
@@ -341,6 +358,7 @@ interface ProductMediaItem {
   alt: string
   index: number
   isPrimary: boolean
+  variantId?: number
 }
 
 interface ProductSpecificationGroup {
@@ -355,9 +373,11 @@ interface ProductSpecificationGroup {
 interface VariantOptionGroup {
   slug: string
   name: string
+  presentation?: 'text' | 'color' | 'image'
   options: Array<{
     value: string
     label: string
+    swatchUrl?: string
     selected: boolean
     available: boolean
   }>
@@ -411,8 +431,9 @@ const loadGlobalProductDetailBottomSheetProduct = async () => {
     rawProduct.value = snapshot.rawProduct
     product.value = snapshot.shopProduct
     selectedQuantity.value = 1
-    selectedVariantId.value = resolveInitialGlobalProductDetailBottomSheetVariantId(product.value)
-    selectedMediaId.value = resolveInitialGlobalProductDetailBottomSheetMediaId(snapshot.rawProduct)
+    const initialVariantId = resolveInitialGlobalProductDetailBottomSheetVariantId(product.value)
+    selectedVariantId.value = initialVariantId
+    selectedMediaId.value = resolveInitialGlobalProductDetailBottomSheetMediaId(snapshot.rawProduct, initialVariantId)
   } catch (error) {
     if (requestSequence !== fetchRequestSequence) return
     rawProduct.value = null
@@ -438,10 +459,16 @@ const resolveInitialGlobalProductDetailBottomSheetVariantId = (shopProduct: Shop
   return defaultVariant?.id || null
 }
 
-const resolveInitialGlobalProductDetailBottomSheetMediaId = (detail: GoProduct) => {
+const resolveInitialGlobalProductDetailBottomSheetMediaId = (detail: GoProduct, variantId: number | null) => {
   const media = Array.isArray(detail.media) ? detail.media : []
   const visibleMedia = media.filter(item => item.url && item.is_visible !== false)
-  const primaryMedia = visibleMedia.find(item => item.is_primary) || visibleMedia[0]
+  const selectedVariantMedia = detail.product_type === 'carbon_rim' && variantId
+    ? visibleMedia.filter(item => Number(item.variant_id || 0) === variantId)
+    : []
+  const primaryMedia = selectedVariantMedia.find(item => item.is_primary)
+    || selectedVariantMedia[0]
+    || visibleMedia.find(item => item.is_primary)
+    || visibleMedia[0]
   return primaryMedia?.id !== undefined ? String(primaryMedia.id) : ''
 }
 
@@ -454,6 +481,14 @@ const selectedVariant = computed<ShopProductVariant | null>(() => {
   return product.value.variants.find(variant => variant.id === selectedVariantId.value) || null
 })
 
+const globalProductDetailVariantLabel = (variant: ShopProductVariant): string => {
+  const rawVariant = rawProduct.value?.variants?.find(item => item.id === variant.id)
+  if (rawProduct.value?.product_type === 'carbon_rim' && rawVariant) {
+    return buildCarbonRimSalesVariantDisplayName(rawVariant)
+  }
+  return variant.title || String(variant.id)
+}
+
 const selectedAvailability = computed(() =>
   selectedVariant.value?.availability || product.value?.availability || 'out_of_stock',
 )
@@ -464,7 +499,22 @@ const selectedVariantWeight = computed(() => {
 })
 
 const productMediaItems = computed<ProductMediaItem[]>(() => {
-  const media = Array.isArray(rawProduct.value?.media) ? rawProduct.value.media : []
+  const allMedia = Array.isArray(rawProduct.value?.media) ? rawProduct.value.media : []
+  let media = allMedia
+  if (rawProduct.value?.product_type === 'carbon_rim') {
+    const visibleMedia = allMedia.filter(item => item.url && item.is_visible !== false)
+    const variantMedia = visibleMedia.filter(item => (
+      Number(item.variant_id || 0) === Number(selectedVariantId.value || 0)
+    ))
+    const productMedia = visibleMedia.filter(item => !item.variant_id)
+    const variantMediaIds = new Set(variantMedia.map(item => String(item.id || '')).filter(Boolean))
+    const variantMediaUrls = new Set(variantMedia.map(item => String(item.url || '').trim()).filter(Boolean))
+    const additionalProductMedia = productMedia.filter(item => (
+      !variantMediaIds.has(String(item.id || ''))
+      && !variantMediaUrls.has(String(item.url || '').trim())
+    ))
+    media = [...variantMedia, ...additionalProductMedia]
+  }
   return media
     .filter(item => item.url && item.is_visible !== false)
     .map((item, index) => {
@@ -482,6 +532,7 @@ const productMediaItems = computed<ProductMediaItem[]>(() => {
         alt: String(item.alt || item.title || product.value?.title || ''),
         index,
         isPrimary: Boolean(item.is_primary),
+        ...(item.variant_id ? { variantId: Number(item.variant_id) } : {}),
       }
     })
 })
@@ -521,6 +572,14 @@ const parseGlobalProductDetailBottomSheetVariantOptions = (variant: ShopProductV
 const variantOptionGroups = computed<VariantOptionGroup[]>(() => {
   const currentProduct = product.value
   if (!currentProduct || activeProductVariants.value.length < 2) return []
+  if (rawProduct.value?.product_type === 'carbon_rim') {
+    return buildCarbonRimSalesVariantOptionGroups(
+      rawProduct.value.variants || [],
+      selectedVariantId.value,
+      locale.value,
+      rawProduct.value.carbon_rim_specification,
+    )
+  }
 
   const definitionMap = new Map(
     (currentProduct.productSpecificationTemplate?.specDefinitions || [])
@@ -557,6 +616,18 @@ const variantOptionGroups = computed<VariantOptionGroup[]>(() => {
 })
 
 const selectGlobalProductDetailBottomSheetVariantOption = (slug: string, value: string) => {
+  if (rawProduct.value?.product_type === 'carbon_rim') {
+    const nextVariant = selectCarbonRimSalesVariantForOption(
+      rawProduct.value.variants || [],
+      selectedVariantId.value,
+      slug,
+      value,
+      locale.value,
+    )
+    if (nextVariant) selectedVariantId.value = nextVariant.id
+    return
+  }
+
   const matchingVariant = activeProductVariants.value.find(variant =>
     String(variant.optionValues[slug] || '') === value
     && Object.entries(parseGlobalProductDetailBottomSheetVariantOptions(selectedVariant.value))
@@ -630,11 +701,14 @@ const createGlobalProductDetailBottomSheetCartItem = () => {
   if (!product.value) return null
   const variant = selectedVariant.value
   const sourcePrice = selectedProductSourcePrice.value
+  const cartTitle = rawProduct.value?.product_type === 'carbon_rim' && variant
+    ? `${product.value.title} - ${globalProductDetailVariantLabel(variant)}`
+    : product.value.title
   return toCartItem(product.value, {
     variantId: variant?.id || null,
     priceMinor: majorToMinor(sourcePrice.amount, sourcePrice.currency),
     currency: sourcePrice.currency,
-    title: product.value.title,
+    title: cartTitle,
     weightGrams: variant?.weightGrams || null,
   })
 }
@@ -701,6 +775,19 @@ watch(
 
 watch(selectedVariantId, () => {
   purchaseFeedbackMessage.value = ''
+  if (rawProduct.value?.product_type !== 'carbon_rim') return
+  const selectedVariantMedia = productMediaItems.value.find(media => (
+    media.variantId === selectedVariantId.value
+  ))
+  const productPrimaryMedia = productMediaItems.value.find(media => media.isPrimary)
+    || productMediaItems.value[0]
+  const nextMedia = selectedVariantMedia || productPrimaryMedia
+  if (nextMedia) selectedMediaId.value = nextMedia.id
+})
+
+watch(productMediaItems, (items) => {
+  if (items.some(item => item.id === selectedMediaId.value)) return
+  selectedMediaId.value = items.find(item => item.isPrimary)?.id || items[0]?.id || ''
 })
 </script>
 
@@ -1002,6 +1089,31 @@ watch(selectedVariantId, () => {
   background: var(--tz-surface-subtle);
 }
 
+.global-product-detail-bottom-sheet-variant-option--visual {
+  display: inline-flex;
+  min-height: 2.55rem;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.55rem;
+}
+
+.global-product-detail-bottom-sheet-variant-option__image {
+  display: inline-flex;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--tz-border-strong);
+  border-radius: 0.3rem;
+  background: var(--tz-surface-subtle);
+}
+
+.global-product-detail-bottom-sheet-variant-option__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .global-product-detail-bottom-sheet-variant-option--selected {
   border-color: #059669;
   color: #06111f;
@@ -1252,6 +1364,14 @@ watch(selectedVariantId, () => {
 
   .global-product-detail-bottom-sheet-media-stage {
     min-height: 14rem;
+  }
+
+  .global-product-detail-bottom-sheet-media-nav--previous {
+    left: 1rem;
+  }
+
+  .global-product-detail-bottom-sheet-media-nav--next {
+    right: 1rem;
   }
 
   .global-product-detail-bottom-sheet-product-title {

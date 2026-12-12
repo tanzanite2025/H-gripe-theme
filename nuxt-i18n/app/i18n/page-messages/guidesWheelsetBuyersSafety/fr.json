@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Avis de sécurité important",
+    "body": "Une installation, une utilisation ou un entretien inappropriés peuvent causer de graves dommages aux roues et présenter un danger pour le cycliste. Pour garantir une expérience de conduite fiable, veuillez lire et suivre les instructions ci-dessous.",
+    "experienceNote": "Même si vous avez des années d'expérience en cyclisme ou en assemblage de roues, ces instructions s'appliquent toujours à ces produits en fibre de carbone."
+  },
+  "installation": {
+    "title": "Installation et inspection",
+    "professional": {
+      "title": "Installation professionnelle",
+      "body": "Faites installer la paire de roues par un mécanicien qualifié. Une incompatibilité avec les freins ou la transmission peut endommager les roues ou le cadre."
+    },
+    "tire": {
+      "title": "Installation de pneus",
+      "body": "Utilisez uniquement les démonte-pneus en plastique fournis. Les leviers métalliques endommageront définitivement la jante. Pour les configurations tubeless, vérifiez également le système de jante et l'approbation des pneus, la limite de pression, la largeur du ruban, la longueur de la valve et le produit d'étanchéité avant l'installation ; confirmer dans le devis si le ruban adhésif et les valves sont fournis avec la commande.",
+      "button": "Pneus Tubeless ouverts et guide d'installation"
+    },
+    "torque": {
+      "title": "Spécifications de couple",
+      "body": "Suivez le couple recommandé par le fabricant pour tous les boulons et essieux."
+    },
+    "brakePads": {
+      "title": "Plaquettes de frein",
+      "body": "Utilisez uniquement des patins conçus pour les jantes en carbone afin d’éviter d’endommager la jante."
+    }
+  },
+  "riding": {
+    "title": "Utilisation et conduite",
+    "weight": {
+      "title": "Limites de poids",
+      "body": "Respectez strictement les limites de poids/charge maximales du cycliste. Une surcharge provoque des fissures dans la jante et des risques de blessures."
+    },
+    "road": {
+      "title": "État des routes",
+      "body": "Évitez les nids-de-poule et le gravier. Les dommages causés par l'impact peuvent ne pas être immédiatement visibles.",
+      "note": "Après impact : nettoyer la jante, retirer le pneu et inspecter soigneusement."
+    },
+    "braking": {
+      "title": "Technique de freinage",
+      "body": "Évitez de freiner en continu dans les longues descentes. Freinez par intermittence pour empêcher les jantes en carbone de surchauffer."
+    }
+  },
+  "maintenance": {
+    "title": "Entretien régulier",
+    "inspection": {
+      "title": "Inspection avant départ",
+      "items": [
+        "Vérifiez les jantes pour déceler des fissures, des renflements ou un délaminage.",
+        "Inspectez les plaquettes de frein et retirez les copeaux de métal ou les pierres."
+      ]
+    },
+    "tension": {
+      "title": "Tension des rayons",
+      "body": "Vérifiez régulièrement que la tension des rayons est répartie uniformément.",
+      "button": "Paramètres de tension des rayons ouverts"
+    },
+    "cleaning": {
+      "title": "Nettoyage",
+      "body": "Utilisez uniquement un détergent neutre et un chiffon doux. N'utilisez pas d'acides forts, d'alcalis ou d'eau à haute pression."
+    }
+  },
+  "emergency": {
+    "title": "Interdit et urgence",
+    "prohibited": {
+      "title": "Strictement interdit",
+      "items": [
+        "Aucune modification de pièces non originales.",
+        "Pas de ponçage ni de meulage avec des outils métalliques.",
+        "Pas de stockage à des températures extrêmes telles que des fours ou des environnements glacials."
+      ]
+    },
+    "protocol": {
+      "title": "Protocole d'urgence",
+      "bodyBefore": "En cas de fissures ou de bruits anormaux :",
+      "stop": "Cessez immédiatement de rouler.",
+      "bodyAfter": "Après toute chute, faites inspecter soigneusement les roues, même si aucun dommage n’est visible.",
+      "button": "Politique de garantie avancée ouverte"
+    }
+  }
+}

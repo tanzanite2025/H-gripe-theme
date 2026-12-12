@@ -25,45 +25,49 @@ export interface HomePurchasePathSection {
   cards: HomePurchasePathCard[]
 }
 
-export const homePurchasePathSection: HomePurchasePathSection = {
-  eyebrow: 'BUYING PATH',
-  title: 'Not sure which wheelset fits?',
-  cards: [
-    {
-      id: 'fit-guide',
-      title: 'Need a fit check?',
-      description: 'Use the buyers guide when you want a clearer match before spending.',
-      actionLabel: 'Open guide',
-      icon: 'lucide:route',
-      kind: 'route',
-      route: '/guides/wheelset-buyers',
-    },
-    {
-      id: 'talk-to-support',
-      title: 'Contact support',
-      description: 'Open QuickBuy support options to email us or continue in a service chat about your wheelset configuration.',
-      actionLabel: 'Email or chat with support',
-      icon: 'lucide:message-circle-more',
-      kind: 'contact-service',
-    },
-    {
-      id: 'quickbuy-options',
-      title: 'Choose your QuickBuy path',
-      description: 'Know your specs already, or need help finding them? Choose the route that matches your situation.',
-      quickBuyActions: [
-        {
-          id: 'direct-select',
-          label: 'I know my specs',
-          icon: 'lucide:sliders-horizontal',
-        },
-        {
-          id: 'wheelset-selection-assistant',
-          label: 'Find my bike specs',
-          icon: 'lucide:circle-help',
-        },
-      ],
-      icon: 'lucide:zap',
-      kind: 'quickbuy-options',
-    },
-  ],
+export function createHomePurchasePathSection(
+  translateHomePurchasePathMessage: (key: string) => string,
+): HomePurchasePathSection {
+  return {
+    eyebrow: translateHomePurchasePathMessage('home.purchasePath.eyebrow'),
+    title: translateHomePurchasePathMessage('home.purchasePath.title'),
+    cards: [
+      {
+        id: 'fit-guide',
+        title: translateHomePurchasePathMessage('home.purchasePath.cards.fitGuide.title'),
+        description: translateHomePurchasePathMessage('home.purchasePath.cards.fitGuide.description'),
+        actionLabel: translateHomePurchasePathMessage('home.purchasePath.cards.fitGuide.action'),
+        icon: 'lucide:route',
+        kind: 'route',
+        route: '/guides/wheelset-buyers',
+      },
+      {
+        id: 'talk-to-support',
+        title: translateHomePurchasePathMessage('home.purchasePath.cards.contactSupport.title'),
+        description: translateHomePurchasePathMessage('home.purchasePath.cards.contactSupport.description'),
+        actionLabel: translateHomePurchasePathMessage('home.purchasePath.cards.contactSupport.action'),
+        icon: 'lucide:message-circle-more',
+        kind: 'contact-service',
+      },
+      {
+        id: 'quickbuy-options',
+        title: translateHomePurchasePathMessage('home.purchasePath.cards.quickBuy.title'),
+        description: translateHomePurchasePathMessage('home.purchasePath.cards.quickBuy.description'),
+        quickBuyActions: [
+          {
+            id: 'direct-select',
+            label: translateHomePurchasePathMessage('home.purchasePath.cards.quickBuy.actions.directSelect'),
+            icon: 'lucide:sliders-horizontal',
+          },
+          {
+            id: 'wheelset-selection-assistant',
+            label: translateHomePurchasePathMessage('home.purchasePath.cards.quickBuy.actions.findBikeSpecs'),
+            icon: 'lucide:circle-help',
+          },
+        ],
+        icon: 'lucide:zap',
+        kind: 'quickbuy-options',
+      },
+    ],
+  }
 }

@@ -1,0 +1,79 @@
+{
+  "title": "Cara membaca tanda ukuran ban",
+  "actions": {
+    "title": "Lanjutkan ke panduan ban",
+    "schwalbeSelector": "Pemilih ban Schwalbe",
+    "chooseTire": "Cara memilih ban",
+    "chooseInnerTube": "Cara memilih ban dalam"
+  },
+  "calculator": {
+    "title": "Konverter tanda ukuran ban",
+    "description": "Pilih salah satu tanda ukuran dan dua lainnya akan diperbarui otomatis. Nama yang sama dilengkapi nilai ETRTO.",
+    "labels": {
+      "etrto": "ETRTO / ISO",
+      "inch": "Inci / imperial",
+      "french": "Prancis"
+    },
+    "resultLabel": "Pemetaan saat ini",
+    "note": "Hanya kombinasi umum yang memiliki ketiga tanda ukuran yang ditampilkan. Gunakan untuk mengenali ukuran, lalu periksa pelek, jarak bebas rangka, dan panduan kompatibilitas produsen sebelum memasang ban."
+  },
+  "images": {
+    "overviewAlt": "Bagan tanda ukuran ban sepeda ETRTO, inci, dan Prancis"
+  },
+  "standards": {
+    "title": "Mulai dengan tiga tanda ukuran umum",
+    "description": "Satu ban dapat menampilkan ketiga tanda ukuran. Ketiganya merujuk pada ukuran yang sama, tetapi tingkat ketelitian dan penggunaannya berbeda: periksa pelek dengan ETRTO terlebih dahulu, lalu gunakan tanda inci dan Prancis untuk membaca kemasan atau dinding samping ban.",
+    "etrto": {
+      "name": "Tanda ETRTO / ISO",
+      "example": "mis. 37-622",
+      "description": "Formatnya adalah lebar–diameter dudukan bead (BSD), keduanya dalam milimeter. Pada 37-622, 37 adalah lebar nominal dan 622 adalah BSD. Periksa angka kedua terlebih dahulu saat mencocokkan ban dengan pelek."
+    },
+    "inch": {
+      "name": "Tanda inci / imperial",
+      "example": "mis. 28 x 1.40",
+      "description": "Format tradisional diameter luar × lebar dengan nilai yang biasanya hanya perkiraan. Nama inci yang sama dapat merujuk pada BSD berbeda, jadi periksa ETRTO saat membaca ban atau kemasan lama."
+    },
+    "french": {
+      "name": "Tanda Prancis",
+      "example": "mis. 700 x 35C",
+      "description": "Format diameter luar × lebar yang diikuti kode huruf, seperti 700 × 35C. C menunjukkan kategori diameter pelek. Tanda ini umum pada ban road dan gravel, tetapi tidak menggantikan ETRTO/BSD."
+    }
+  },
+  "availability": {
+    "title": "Rujukan tanda ukuran umum",
+    "description": "Entri dikelompokkan berdasarkan nama ukuran pelek yang umum. Buka grup untuk menemukan nama yang digunakan bagi ukuran yang sama.",
+    "sizeCount": "{count} kombinasi tanda ukuran",
+    "sizeCountSingular": "{count} kombinasi tanda ukuran",
+    "headers": {
+      "etrto": "ETRTO",
+      "inch": "Ukuran inci",
+      "french": "Prancis / lainnya"
+    },
+    "groups": {
+      "12-inch": "12 inci",
+      "14-inch": "14 inci",
+      "16-inch": "16 inci",
+      "17-inch": "17 inci",
+      "18-inch": "18 inci",
+      "20-inch": "20 inci",
+      "22-inch": "22 inci",
+      "24-inch": "24 inci",
+      "25-inch": "25 inci",
+      "26-inch": "26 inci",
+      "27-inch": "27 inci",
+      "27-5-inch": "27.5 inci / 650B",
+      "28-inch": "28 inci / 700C",
+      "29-inch": "29 inci"
+    }
+  },
+  "mystery": {
+    "title": "Mengapa ukuran 28 inci dan 29 inci bisa sama-sama 622",
+    "same": "Sama",
+    "innerDiameter": "Diameter dudukan bead (BSD)",
+    "sameDescription": "Ban touring atau road 28 inci dan ban MTB 29 inci dapat menggunakan BSD 622 mm. Kecocokan tetap ditentukan oleh lebar, jarak bebas rangka, dan konstruksi ban yang tepat.",
+    "contextTitle": "Riwayat dan konteks",
+    "contextBody": "Ukuran 28 inci adalah ukuran tradisional Eropa untuk sepeda touring. Sebutan 29 inci diperkenalkan di AS sebagai istilah pemasaran untuk ban MTB bervolume besar dengan diameter luar sekitar 29 inci setelah dipasang.",
+    "realityTitle": "Fakta sebenarnya",
+    "realityBody": "Kedua sebutan ini tidak presisi. Diameter luar ban road 28 inci yang sempit dapat sekitar 26 inci, sedangkan ban MTB lebar 60 mm atau lebih dapat mendekati 30 inci."
+  }
+}

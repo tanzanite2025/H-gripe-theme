@@ -1,0 +1,185 @@
+{
+  "title": "Tekerlek Seti Montaj Talimatları",
+  "homePreview": {
+    "viewGuide": "Tam tekerlek oluşturma kılavuzunu görüntüleyin",
+    "opensInNewTab": "(yeni bir sekmede açılır)",
+    "preparationAndLacing": {
+      "step": "01 / Bağlama",
+      "title": "Parçaları kontrol edin ve tekerleği bağlayın",
+      "description": "Jantı, göbeği, jant tellerini ve meme uçlarını kontrol edin, ardından belirtilen deseni bağlayın.",
+      "visualLabel": "Bileşenler",
+      "visualValue": "TEL ÖRÜMÜ"
+    },
+    "spokeTension": {
+      "step": "02 / Gerginlik",
+      "title": "Her iki taraftaki gerilimi dengeleyin",
+      "description": "Gerginliği kademeli olarak artırın ve aynı taraftaki jant tellerini bir ölçüm aletiyle karşılaştırın.",
+      "visualLabel": "Tel gerginliği",
+      "visualValue": "AYNI TARAF"
+    },
+    "truingAndDish": {
+      "step": "03 / Düzeltme",
+      "title": "Jant salınımını ve merkezlemesini kontrol edin",
+      "description": "Yanal ve radyal salgıyı ölçün, ardından jantın göbekteki merkezlemesini kontrol edin.",
+      "visualLabel": "Hizalama",
+      "visualValue": "SALINIM VE JANT MERKEZLEME"
+    },
+    "stressRelief": {
+      "step": "04 / Gerilim giderme",
+      "title": "Gerilim giderme işleminden sonra yeniden kontrol edin",
+      "description": "Tel gerginliği ve tekerlek doğruluğu sabitlenene kadar gerilim giderme işlemini tekrarlayıp yeniden ölçün.",
+      "visualLabel": "Gerilim giderme",
+      "visualValue": "YENİDEN KONTROL EDİLDİ"
+    },
+    "finalInspection": {
+      "step": "05 / Muayene",
+      "title": "Bitmiş tekerleği inceleyin",
+      "description": "Son gerilimi ve tabağı doğrulayın, ardından düzgün dönüşü kontrol etmek için çarkı döndürün.",
+      "visualLabel": "Kalite kontrolü",
+      "visualValue": "SON KONTROL"
+    },
+    "packing": {
+      "step": "06 / Paketleme",
+      "title": "Siparişi eşleştirin ve paketleyin",
+      "description": "Jant bandını ve lastikleri belirtildiği gibi takın, ardından paketlemeden önce yapıyı siparişe göre kontrol edin.",
+      "visualLabel": "Sipariş yapılandırması",
+      "visualValue": "TEKNİK ÖZELLİKLERE UYGUN"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Hazırlık",
+      "items": [
+        "Sağlam olduklarından emin olmak için tüm bileşenleri inceleyin (jant, göbek, jant telleri, nipeller).",
+        "Xieda jant teli gerilim ölçer ve kendi tasarladığımız diğer birkaç aletle birlikte, bir bombeleme aletine ihtiyaç duymadan merkezleme ayarlamalarına olanak tanıyan, kendi geliştirdiğimiz yarı otomatik tekerlek düzeltme standımızı kullanıyoruz."
+      ],
+      "images": [
+        {
+          "alt": "Kendi geliştirdiği tekerlek düzeltme standı",
+          "caption": "Düzeltme Standı"
+        },
+        {
+          "alt": "Tekerlek oluşturma araçları",
+          "caption": "İnşaat Araçları"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Tekerleğin Bağlanması",
+      "items": [
+        "Seçilen bağlama desenine (örn. 3-cross) göre jant tellerini göbek flanşına takın. Çizilmeleri önlemek için özel bir bağlama aparatı kullanın.",
+        "Dengeyi korumak için jant tellerini iç ve dış jant tellerini değiştirerek sırayla jant deliklerinden geçirin."
+      ],
+      "images": [
+        {
+          "alt": "Tel bağlama işlemi"
+        },
+        {
+          "alt": "Telli bağcık detayı"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Nipellerin Takılması",
+      "items": [
+        "Meme uçlarını jant tellerinin uçlarına vidalayın ve ilk başta hafifçe sıkın.",
+        "Bağlama deseni düzgün şekilde hizalanarak tüm jant tellerinin hem merkeze hem de janta doğru şekilde oturduğundan emin olun."
+      ],
+      "note": {
+        "jBendLabel": "J-bükme konuşmacıları:",
+        "jBendBody": "iç/dış yerleşim için SHIMANO’nun standart yönünü izleyin.",
+        "straightPullLabel": "Düz çekmeli jant telleri:",
+        "straightPullBody": "dizilimi sabittir ve yalnızca göbek tasarımına bağlıdır."
+      },
+      "images": [
+        {
+          "alt": "Nipellerin takılması"
+        },
+        {
+          "alt": "Biten nipel montajı"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Jant Tellerini Gerdirme",
+      "items": [
+        "Jant etrafında birden fazla geçişle çalışarak meme uçlarını kademeli olarak ve eşit bir şekilde sıkın.",
+        "Jant teli gerginliğini kontrol etmek için bir gerilim ölçer kullanın ve aynı taraftaki gerilim farklılıklarını yavaşça daraltın."
+      ],
+      "images": [
+        {
+          "alt": "Sıkma nipelleri"
+        },
+        {
+          "alt": "Jant teli gerginliğinin ölçülmesi"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Tekerleği doğrultun",
+      "items": [
+        "Tekerlek takımını düzeltme standına yerleştirin (tescilli düzeltme istasyonumuz hassas merkezleme sağlar).",
+        "Yanal sapmaları (yan yana) ve radyal sapmaları (yukarı ve aşağı) düzeltmek için jant teli gerginliğini ayarlayın.",
+        "Doğru hizalamayı sağlamak için jantın göbeğe göre merkezlemesini kontrol edin."
+      ],
+      "images": [
+        {
+          "alt": "Kendi geliştirdiği tekerlek yapım ekipmanı"
+        },
+        {
+          "alt": "Gerginliği düzeltme ve kontrol etme"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Gerilim giderme",
+      "items": [
+        "Uygun ekipmanla genellikle 3-5 kez gerilim giderme işlemi uygulayın; tel gerginliği ve tekerlek doğruluğu belirgin değişiklikler olmadan sabit kalana kadar işlemi tekrarlayın.",
+        "Gerilim giderme işleminden sonra tel gerginliği veya tekerlek doğruluğu değişirse, ikisi de sabitlenene kadar ayarlamaya devam edip işlemi tekrarlayın."
+      ]
+    },
+    "finalInspection": {
+      "title": "Son Denetim",
+      "items": [
+        "Tekerlek takımının uzun süreli stabilitesini sağlamak için jant teli gerginliğinin eşit olduğunu doğrulayın ve düşük mukavemetli vida sabitleyici uygulayın.",
+        "Düzgün dönüş ve düzgün merkezleme olup olmadığını kontrol etmek için tekerleği döndürün.",
+        "Jant bandını takın ve gerekiyorsa lastiği monte edin."
+      ],
+      "complete": "İşlemi Tamamlandı",
+      "images": [
+        {
+          "alt": "Tubeless jant bandı kurulumu"
+        },
+        {
+          "alt": "Son paketleme"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Oynamak için Tıklayın"
+  },
+  "notes": {
+    "title": "Önemli Teknik Notlar",
+    "spokeTension": {
+      "title": "Gerginliği Konuştu",
+      "bodyBefore": "Gerilim değerleri belirli konfigürasyonlara göre değişir. Tipik aralıklar şunlardır:",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Aynı taraftaki gerilim farklılıkları genellikle şu aralıkta olmalıdır:",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Farklı tekerlek setlerinin gerginlik aralığını kontrol edin",
+    "tolerances": {
+      "title": "Toleranslar",
+      "lateralRadial": "Yanal/Radyal salgı:",
+      "dishOffset": "Çanak ofseti:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Ölçüm Standartları",
+      "body": "Tüm ölçümler standart araçlar kullanılarak ölçülmelidir. \"Görsel izlenim\" gibi sübjektif geri bildirimler teknik açıdan güvenilmez olarak kabul edilecektir ve bu gibi durumlarda şirket satış sonrası hizmeti reddetme hakkını saklı tutar."
+    }
+  }
+}

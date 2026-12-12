@@ -1,0 +1,130 @@
+{
+  "title": "Hjulsatstest",
+  "intro": "Det här avsnittet sammanfattar hur våra hjuluppsättningar valideras i vårt interna labb, och täcker sidobelastning, vridstyvhet, hållbarhet i miljön, dynamisk balans, utmattning och bromsprestandatester.",
+  "assemblyNote": {
+    "prefix": "För att lära dig mer om hjulsets frakt och monteringstester,",
+    "link": "se Hjulsatsmontering."
+  },
+  "navigation": {
+    "previousTests": "Bläddra till tidigare tester",
+    "nextTests": "Bläddra till senare tester"
+  },
+  "labels": {
+    "purpose": "Syfte:",
+    "testMethod": "Testmetod:",
+    "evaluationCriteria": "Utvärderingskriterier:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Lateral belastningstest",
+      "purpose": "Testar hjulsetets stabilitet och styvhet under sidokrafter för att säkerställa säker kurvtagning och motstånd mot sidokollisioner.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fäst hela hjulsetet i testfixturen.",
+        "Applicera en statisk belastning i sidled vid fälgens eller däckets kontaktpunkt, vanligtvis 600-800 N (ungefär 60-80 kgf), och underhåll under en specificerad tid (t.ex. 1 minute).",
+        "Utför dynamisk cyklisk sidobelastning, till exempel applicera alternerande krafter av 300-500 N över 50,000-100,000 cycles för att simulera kurvtagningspåkänningar, sidvindar eller sidokrockar under körning."
+      ],
+      "criteria": [
+        "Hjulsatsen får inte uppvisa sprickor, sprickor eller permanenta strukturella fel.",
+        "Sidodeformation måste hålla sig inom specificerade gränser (t.ex. sidoavvikelse ≤ 1.5 mm).",
+        "Efter testning måste hjuluppsättningen behålla full funktionalitet, vilket garanterar stabilitet och säkerhet i verklig användning."
+      ]
+    },
+    "torsional": {
+      "title": "Test av vridstyvhet",
+      "purpose": "Utvärderar hjuluppsättningens styvhet och respons vid överföring av vridmoment, vilket säkerställer effektiv kraftöverföring och tillförlitlighet under acceleration, inbromsning och klättring.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Fäst hela hjuluppsättningen i testfixturen, simulera navdriftförhållanden.",
+        "Applicera en vridmomentbelastning på navets drivsida, vanligtvis 40-80 Nm, och underhåll under en specificerad varaktighet (t.ex. 1 minute).",
+        "Genomför dynamisk cyklisk vridmomenttestning, till exempel applicera alternerande vridmoment av 20-40 Nm över 50,000-100,000 cycles för att simulera upprepade accelerations- och bromskrafter.",
+        "Mät vinkeldeformation av fälgen och ekrarna för att utvärdera styvhet och känslighet."
+      ],
+      "criteria": [
+        "Hjulsatsen får inte uppvisa sprickor, sprickor eller permanenta strukturella fel.",
+        "Vinkeltorsionsdeformation måste hållas inom specificerade gränser (t.ex. ≤ 2,0°).",
+        "Efter testning måste hjulsatsen behålla full funktionalitet, vilket säkerställer effektiv kraftöverföring och säker körprestanda."
+      ]
+    },
+    "environmental": {
+      "title": "Miljöhållbarhetstest",
+      "purpose": "Simulerar fuktighet, temperatur, saltstänk och andra miljöförhållanden för att bedöma fälg- och hjuluppsättningens hållbarhet, vilket säkerställer långsiktig tillförlitlighet i tuffa miljöer.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Placera fälgen eller hela hjulsetet i en miljökammare.",
+        "Fuktighetstest: Håll den relativa luftfuktigheten vid 95% för 48 hours för att observera fuktabsorption eller korrosion.",
+        "Temperaturcykeltest: Cykla mellan -20°C och +60°C för 10-20 cycles, inklusive uppvärmnings-, håll- och kylfaser.",
+        "Saltspraytest: Utsätt för en 5% NaCl lösning saltspray för 96 hours för att simulera kustnära eller regniga förhållanden.",
+        "Ytterligare tillstånd kan inkludera exponering för UV-strålning, lerspray eller exponering för kemikalier."
+      ],
+      "criteria": [
+        "Inga sprickor, korrosionsperforering eller strukturella fel får förekomma.",
+        "Ytbeläggning eller anodiserat skikt måste förbli intakt utan betydande flagning.",
+        "Dimensionsändringar måste hållas inom specificerade toleranser (t.ex. diametervariation ≤ 0.5 mm).",
+        "Efter testning måste fälgen och hjulsatsen behålla full funktionalitet, vilket säkerställer säker långtidsanvändning."
+      ]
+    },
+    "balance": {
+      "title": "Dynamiskt balanstest",
+      "purpose": "Testar hjuluppsättningens balans och stabilitet under höghastighetsrotation för att säkerställa jämn prestanda och förarens säkerhet.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montera hela hjulsetet på en höghastighetsrotationstestrigg.",
+        "Öka gradvis rotationshastigheten till motsvarande 60-80 km/h och bibehåll en stabil rotation.",
+        "Använd sensorer för att övervaka radiella och laterala vibrationer, såväl som obalans-inducerad wobbling.",
+        "Simulera olika driftsförhållanden såsom däckinstallation, applicerad belastning eller bromskrafter."
+      ],
+      "criteria": [
+        "Inga överdrivna vibrationer eller vinglar som kan äventyra körstabiliteten.",
+        "Dynamisk obalans måste hållas inom specificerade gränser (t.ex. ≤ 10 g·mm).",
+        "Hjulsatsen måste bibehålla strukturell integritet under höghastighetsrotation, utan sprickor eller fel.",
+        "Efter testning måste hjulsetet förbli fullt fungerande, vilket garanterar säker och bekväm körning i hög hastighet."
+      ]
+    },
+    "fatigue": {
+      "title": "Utmattningstest",
+      "purpose": "Simulerar upprepade belastningar under långvarig körning för att verifiera fälgens hållbarhet och strukturella tillförlitlighet.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montera hela hjulsetet på en utmattningstestmaskin.",
+        "Applicera alternerande cykliska belastningar på fälgen eller däckets kontaktpunkt, vanligtvis 300-600 N, för att replikera kontinuerliga påfrestningar under körning.",
+        "Genomför högcykeltestning, till exempel 100,000-200,000 cycles, för att utvärdera långtidshållbarhet.",
+        "Övervaka radiella och laterala deformationer av fälgen samt ekerspänningsvariationer under testet."
+      ],
+      "criteria": [
+        "Fälgen får inte uppvisa sprickor, sprickor eller permanenta strukturella fel.",
+        "Deformation måste hålla sig inom specificerade gränser (t.ex. radiell avvikelse ≤ 1.0 mm, lateral avvikelse ≤ 1.5 mm).",
+        "Efter testning måste fälgen bibehålla full funktionalitet, vilket säkerställer säker och pålitlig körprestanda under lång tid."
+      ]
+    },
+    "braking": {
+      "title": "Bromsprestandatest",
+      "purpose": "För V-bromsar och skivbromsar, testar stabilitet och värmebeständighet under bromsning för att säkerställa säker och pålitlig prestanda.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Montera hela hjulsetet på en testrigg för bromsprestanda.",
+        "För V-bromsar: Anbringa bromskraft på fälgytan, vanligtvis 300-500 N, och underhåll under en specificerad tid.",
+        "För skivbromsar: Applicera vridmomentbelastning på rotorn, vanligtvis 40-60 Nm, och utför ihållande bromscykler.",
+        "Öka gradvis rotationshastigheten till motsvarande 30-60 km/h, genom att utföra flera bromscykler.",
+        "Använd termoelement eller infraröda sensorer för att övervaka temperaturökningen vid bromsytan eller rotorn."
+      ],
+      "criteria": [
+        "Inga sprickor, överdrivet slitage eller strukturella fel får förekomma.",
+        "Hjulsatsen måste förbli stabil under inbromsning, utan betydande vinkling eller vibrationer.",
+        "Temperaturökningen måste hållas inom specificerade gränser (t.ex. fälg ≤ 200°C, rotor ≤ 250°C).",
+        "Efter testning måste hjulsatsen bibehålla full funktionalitet, vilket säkerställer en säker långtidsbromsprestanda."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Spela testvideo för hjulset för våra hjulset",
+    "label": "Titta på testvideo för hjulset"
+  },
+  "disclaimer": {
+    "title": "Ansvarsfriskrivning",
+    "body": {
+      "0": "Vi tar bara ett prov för varje testrapport och resultaten kommer sannolikt att variera när fälgdiametrarna ändras. Observera att skillnaderna mellan modellerna i testresultat är speciellt designade av våra ingenjörer för avsedd användning.",
+      "1": "Alla testresultat i det här avsnittet är baserade på våra labbkriterier och implementeras på våra väletablerade testanläggningar. Vårt team ansvarar endast för själva testresultaten som inte är inställda för någon jämförelse med andra märken eller liknande."
+    }
+  }
+}

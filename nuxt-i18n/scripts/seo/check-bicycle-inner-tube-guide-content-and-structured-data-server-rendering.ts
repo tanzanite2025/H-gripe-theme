@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { parse, type DefaultTreeAdapterMap } from 'parse5'
 import { bicycleInnerTubeGuideManufacturerReferenceUrls } from '../../app/utils/seo/createBicycleInnerTubeGuideArticleAndBreadcrumbStructuredData.ts'
+import { locales as storefrontLocales } from '../../app/i18n/locales.manifest.ts'
 
 type InnerTubeContentHtmlNode = DefaultTreeAdapterMap['node']
 type InnerTubeContentHtmlElement = DefaultTreeAdapterMap['element']
@@ -31,12 +32,15 @@ function readInnerTubeContentSchemaRecord(value: unknown): Record<string, unknow
   return value as Record<string, unknown>
 }
 
-for (const localeCode of ['en', 'zh_cn', 'fr']) {
-  const translationCode = localeCode === 'zh_cn' ? 'zh_cn' : 'en'
-  const messages = JSON.parse(readFileSync(new URL(`../../app/i18n/page-messages/guidesTireInnerTube/${translationCode}.json`, import.meta.url), 'utf8'))
-  const languageTag = localeCode === 'zh_cn' ? 'zh-CN' : 'en-US'
+for (const locale of storefrontLocales) {
+  const localeCode = locale.code
+  const messages = JSON.parse(readFileSync(new URL(`../../app/i18n/page-messages/guidesTireInnerTube/${localeCode}.json`, import.meta.url), 'utf8'))
+  const languageTag = locale.iso
   const routePath = `${localeCode === 'en' ? '' : `/${localeCode}`}/tools/valve-length-fitment-calculator`
-  for (const suffix of ['', '?rim_depth=80&fitment_mode=manual&valve_length=80&extender_length=30&pump_head_grip_depth=22&rim_depth_uncertainty=4&utm_source=forum', '?tab=calculator&rim_depth=80&utm_source=forum']) {
+  const routeSuffixes = localeCode === 'en' || localeCode === 'zh_cn'
+    ? ['', '?rim_depth=80&fitment_mode=manual&valve_length=80&extender_length=30&pump_head_grip_depth=22&rim_depth_uncertainty=4&utm_source=forum', '?tab=calculator&rim_depth=80&utm_source=forum']
+    : ['']
+  for (const suffix of routeSuffixes) {
     const response: Response = await fetch(new URL(routePath + suffix, storefrontBaseUrl), { signal: AbortSignal.timeout(60_000) })
     assert.equal(response.status, 200)
     const elements = collectInnerTubeContentHtmlElements(parse(await response.text()))
@@ -57,9 +61,9 @@ for (const localeCode of ['en', 'zh_cn', 'fr']) {
     assert.equal(guideElements.some(element => element.tagName === 'nav' && readInnerTubeContentHtmlAttribute(element, 'aria-label') === messages.page.breadcrumbLabel), false, 'Do not add a second breadcrumb inside the guide')
     assert.ok(elements.some(element => element.tagName === 'nav' && readInnerTubeContentHtmlAttribute(element, 'class').split(/\s+/).includes('site-header-breadcrumb-row')), 'Keep the existing site-header breadcrumb')
     const guideVisibleText = normalizeInnerTubeContentVisibleText(readInnerTubeContentHtmlText(guide[0]!))
-    assert.ok(guideVisibleText.includes(messages.page.summary))
-    assert.ok(guideVisibleText.includes(messages.steps.size.etrtoExample))
-    assert.ok(guideVisibleText.includes(messages.steps.size.widthRangeExample))
+    assert.ok(guideVisibleText.includes(normalizeInnerTubeContentVisibleText(messages.page.summary)))
+    assert.ok(guideVisibleText.includes(normalizeInnerTubeContentVisibleText(messages.steps.size.etrtoExample)))
+    assert.ok(guideVisibleText.includes(normalizeInnerTubeContentVisibleText(messages.steps.size.widthRangeExample)))
     let previousHeadingLevel = 0
     for (const heading of guideElements.filter(element => /^h[1-6]$/.test(element.tagName))) {
       const level = Number(heading.tagName.slice(1))

@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Kawasan perkhidmatan: tanah besar China sahaja (tidak termasuk Hong Kong, Macao dan Taiwan)",
+    "body": "Bangunan roda profesional pada masa ini hanya tersedia untuk alamat di tanah besar China. Komponen mesti dihantar dari alamat tanah besar China ke alamat bengkel yang disahkan, dan roda siap hanya boleh dikembalikan ke alamat tanah besar China. Penghantaran luar negara, Hong Kong, Macao, Taiwan dan penghantaran rentas sempadan lain tidak disokong. Sahkan alamat, alat ganti yang diterima dan kos penghantaran dalam sembang sebelum menghantar apa-apa."
+  },
+  "professional": {
+    "title": "Perkhidmatan Pembinaan Roda Profesional",
+    "body": "Kami menyediakan pembinaan roda profesional untuk pelanggan yang memerlukan hab, rim dan jejari yang serasi yang dibina di bengkel. Juruteknik kami memeriksa bahagian yang masuk, kemudian melengkapkan binaan, pemeriksaan dan pemeriksaan asas.",
+    "feeTitle": "Bayaran perhimpunan",
+    "feeBody": "USD 30 setiap set untuk pembinaan roda standard; penghantaran pemulangan, alat ganti, kerja khas dan kerja semula bukan standard tidak disertakan. Sebut harga yang disahkan adalah muktamad.",
+    "bestForTitle": "Terbaik untuk",
+    "bestForBody": "Pelanggan yang boleh memberikan spesifikasi lengkap dan senarai pembungkusan sambil menghantar hab, rim, jejari dan alat ganti yang serasi untuk binaan profesional.",
+    "button": "Dapatkan Sebut Harga Bangunan Roda melalui Sembang"
+  },
+  "process": {
+    "title": "Proses Perkhidmatan",
+    "shipping": {
+      "title": "Penghantaran",
+      "body": "Sahkan kawasan perkhidmatan, alamat, keserasian dan kos penghantaran, kemudian hantar bahagian ke alamat yang disahkan dengan senarai pembungkusan."
+    },
+    "confirmation": {
+      "title": "Pengesahan",
+      "body": "Kami menyemak model, kuantiti, keadaan dan kerosakan. Jika ada yang hilang atau tidak serasi, kami menghubungi anda sebelum memulakan binaan."
+    },
+    "assembly": {
+      "title": "Perhimpunan & ujian",
+      "body": "Kami memasang dan meluruskan roda mengikut panjang jejari dan corak anyaman jejari yang telah disahkan. Kemudian, kami memeriksa ketegangan jejari dan keselamatan asas. Permintaan khas mesti disahkan terlebih dahulu."
+    },
+    "delivery": {
+      "title": "Penghantaran",
+      "body": "Roda siap dikembalikan hanya ke alamat tanah besar China yang disahkan, atau disediakan untuk pengambilan yang dipersetujui. Penghantaran pemulangan dan insurans ikut sebut harga yang disahkan."
+    }
+  },
+  "scope": {
+    "title": "Skop & Nota",
+    "acceptedTitle": "Item yang diterima",
+    "acceptedBody": "Rim, hab, jejari, puting dan bahagian kecil yang serasi. Sahkan kiraan lubang, standard gandar, pemasangan brek, standard freehub dan sistem rim sebelum mengatur penghantaran.",
+    "spareSpokesTitle": "Jejari ganti",
+    "spareSpokesBody": "Jika sukar mendapatkan jejari yang sepadan semasa perjalanan atau perlumbaan, masukkan jejari ganti dalam sebut harga. Sahkan kuantiti mengikut roda hadapan atau belakang, bahagian pemacu atau bukan pemacu, serta panjang jejari. Model, stok dan harga yang tepat tertakluk pada sebut harga semasa.",
+    "importantTitle": "Penting",
+    "items": [
+      "Komponen mestilah baharu atau dalam keadaan baik. Bahagian yang retak, ubah bentuk, kerosakan hentaman atau haus teruk boleh ditolak.",
+      "Sebelum penghantaran, sediakan model, kiraan lubang, dimensi, antara muka freehub/brek dan senarai pembungkusan terperinci.",
+      "Pemulihan biasa ialah 3-7 hari perniagaan selepas setiap bahagian tiba dan keserasian disahkan; bahagian yang hilang, kerja semula atau permintaan khas boleh memanjangkannya.",
+      "Pelanggan melindungi penghantaran pergi balik, pembungkusan, insurans dan sebarang caj yang berkenaan; perkhidmatan ini terhad kepada tanah besar China."
+    ]
+  },
+  "ownBuild": {
+    "title": "Membina Roda Anda Sendiri?",
+    "body": "Jika anda lebih suka memasang sendiri menggunakan bahagian ini, kami menyokong anda. Akses panduan teknikal dan pilihan penyesuaian kami di bawah.",
+    "holeButton": "Pilihan Corak Lubang Rim Terbuka"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Set roda Mullet (saiz roda bercampur)",
+      "body": "Persediaan praktikal untuk binaan MTB moden: 29 inci di hadapan + 27.5 inci di belakang atau 27.5 inci di hadapan + 26 inci di belakang. Gunakan ini apabila keupayaan melepasi halangan, cengkaman dan ketangkasan bahagian belakang lebih penting daripada diameter roda yang sama.",
+      "frontTitle": "Roda hadapan",
+      "frontBody": "Mengutamakan keupayaan pusing ganti, cengkaman stereng dan kestabilan berkelajuan tinggi.",
+      "rearTitle": "Roda belakang",
+      "rearBody": "Meningkatkan pecutan, pengendalian basikal dan pelepasan bingkai belakang.",
+      "button": "QUICKBUY untuk set roda Mullet"
+    },
+    "singleWheel": {
+      "title": "Penyesuaian Roda Tunggal",
+      "body": "Gunakan laluan ini apabila anda hanya memerlukan penggantian hadapan atau belakang, ingin menggunakan semula hab yang serasi atau memerlukan satu roda yang dipadankan dengan binaan sedia ada.",
+      "beforeTitle": "Sebelum memesan",
+      "beforeBody": "Sahkan standard gandar, lekap brek, kiraan jejari, badan freehub, kedalaman rim dan kelegaan tayar supaya roda gantian berfungsi dengan basikal semasa.",
+      "button": "Sembang tentang satu roda"
+    },
+    "mixedRim": {
+      "title": "Profil Rim Campuran",
+      "body": "Contoh senario tunggangan di mana profil rim bercampur, dengan spesifikasi hadapan dan belakang yang berbeza, memberikan kelebihan taktikal. Pendekatan ini mengimbangi aerodinamik, pengendalian dan ketahanan.",
+      "builderButton": "Buka Pembina Set Roda Tersuai Pantas",
+      "expertButton": "Rujuk Pakar Set Roda",
+      "differentModels": {
+        "title": "Model yang berbeza",
+        "body": "Menggunakan model rim yang berbeza sama sekali, seperti keperluan bahagian hadapan yang ringan dan binaan tugas berat untuk mengimbangi prestasi khusus dalam prestasi tersuai."
+      },
+      "differentHeights": {
+        "title": "Ketinggian berbeza",
+        "body": "Contohnya, hadapan 50mm untuk pengendalian ditambah belakang 60mm untuk aerodinamik dan kekakuan. Ini ialah persediaan campuran biasa untuk kestabilan dan kelajuan angin lintang."
+      },
+      "cheatsheet": "Configuration Cheatsheet",
+      "climbing": {
+        "title": "Mendaki",
+        "sizes": "Depan: 30-40mm. Belakang: 40-50mm.",
+        "body": "Depan untuk pengendalian dan berat, belakang untuk kekakuan."
+      },
+      "aero": {
+        "title": "Aerodinamik",
+        "sizes": "Depan: 50-60mm. Belakang: 60-80mm.",
+        "body": "Depan mengimbangi angin lintang, belakang memaksimumkan kelajuan."
+      },
+      "training": {
+        "title": "Latihan / Ketahanan",
+        "sizes": "Depan: pertengahan aloi/karbon. Belakang: profil tinggi/lebar.",
+        "body": "Belakang menanggung beban, depan mengekalkan keselesaan."
+      },
+      "versatile": {
+        "title": "Campuran / Serbaguna",
+        "sizes": "Depan: 40-50mm. Belakang: 55-65mm.",
+        "body": "Pilihan yang seimbang untuk perlumbaan dan latihan."
+      }
+    }
+  }
+}

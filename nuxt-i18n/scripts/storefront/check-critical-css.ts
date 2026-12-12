@@ -180,7 +180,7 @@ const assertServerRenderedHeaderLayoutAndContentSecurityPolicy = (html: string, 
     '.site-header-mainbar',
     '.site-header-brand__image',
     '.site-header-mobile-topbar',
-    '.site-header-mobile-nav',
+    '.site-header-mobile-site-navigation-trigger',
     '.site-header-search-hint',
     '.site-header-layout-spacer',
   ]

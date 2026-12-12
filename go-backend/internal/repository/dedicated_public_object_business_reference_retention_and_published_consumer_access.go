@@ -26,7 +26,7 @@ func (r *MediaRepository) findDedicatedPublicObjectBusinessReferenceStateForRete
 	}
 	query := mediaAssetReferenceQuery{URLs: []string{"/uploads/" + key, "uploads/" + key}, ObjectKeys: []string{key}, IncludeRetainedDeletedPlacements: true}
 	scanners := []mediaAssetReferenceScanner{
-		r.productCategoryImageReferences, r.productBrandLogoReferences, r.productMediaReferences, r.productRichTextMediaAttributeReferences,
+		r.productCategoryImageReferences, r.productBrandLogoReferences, r.productMediaReferences, r.carbonRimSelectableOptionImageReferences, r.productRichTextMediaAttributeReferences,
 		r.productAndTemplateOptionSwatchReferences, r.galleryReferences, r.faqReferences,
 		r.postReferences, r.websiteProfileSettingMediaReferences, r.workbenchFeedImageReferences,
 	}
@@ -65,7 +65,7 @@ func (r *MediaRepository) findDedicatedPublicObjectBusinessReferenceStateForRete
 					continue
 				}
 				idQuery := mediaAssetReferenceQuery{AssetID: row.ID, IncludeRetainedDeletedPlacements: true}
-				idScanners := []mediaAssetReferenceScanner{r.productCategoryImageReferences, r.productMediaReferences, r.productAndTemplateOptionSwatchReferences, r.galleryReferences}
+				idScanners := []mediaAssetReferenceScanner{r.productCategoryImageReferences, r.productMediaReferences, r.carbonRimSelectableOptionImageReferences, r.productAndTemplateOptionSwatchReferences, r.galleryReferences}
 				if !publishedConsumersOnly {
 					idScanners = append(idScanners, r.customerServiceMessageMediaAssetBindingReferences, r.customerServicePendingUploadSessionAssetReferences)
 				}
@@ -145,6 +145,8 @@ func (r *MediaRepository) dedicatedPublicObjectReferenceHasPublishedConsumer(ref
 	switch reference.ResourceType {
 	case "product_rich_text":
 		query = query.Table("products").Where("id = ? AND deleted_at IS NULL AND status = ?", reference.ResourceID, "active")
+	case "carbon_rim_option_image":
+		query = query.Table("products").Where("id = ? AND product_type = ? AND deleted_at IS NULL AND status = ?", reference.ResourceID, "carbon_rim", "active")
 	case "product_media":
 		if !r.hasTable("products") {
 			return false, nil

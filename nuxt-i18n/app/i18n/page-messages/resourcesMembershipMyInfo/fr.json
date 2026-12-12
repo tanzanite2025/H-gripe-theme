@@ -1,0 +1,26 @@
+{
+  "title": "Mes informations d'adhésion",
+  "intro": "Affichez votre profil, votre niveau d'adhésion, votre solde de points, vos coupons et vos outils de garantie.",
+  "seoTitle": "Mes informations d'adhésion - Points et avantages",
+  "seoDescription": "Affichez votre profil de membre, votre niveau de fidélité, votre solde de points, vos coupons et vos outils de garantie.",
+  "feedbackTitle": "Partagez vos commentaires sur vos informations d'adhésion",
+  "feedbackSubtitle": "Dites-nous si les détails du compte, les avantages, les coupons ou les outils de garantie sont clairs.",
+  "benefits": {
+    "title": "Mes avantages",
+    "level": "Niveau",
+    "levelDesc": "Votre niveau d'adhésion reflète l'activité accumulée et débloque les règles d'avantages liées à ce niveau.",
+    "discountRate": "Taux de réduction",
+    "discountRateDesc": "La remise sur le prix au niveau du membre configurée dans le backend.",
+    "coupons": "Coupons"
+  },
+  "levels": {
+    "rows": {
+      "ordinary": "Ordinaire",
+      "bronze": "Bronze",
+      "silver": "Argent",
+      "gold": "Or",
+      "platinum": "Platine",
+      "diamond": "Diamant"
+    }
+  }
+}

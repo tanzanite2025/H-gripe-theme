@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useApiRequest } from '~/composables/useApiRequest'
 import { normalizeShopProduct, type ShopProduct } from '~/composables/useShopProducts'
 import { useStorefrontContext } from '~/composables/useStorefrontContext'
+import { isProductCategoryVisibleInStorefront, useProductCategories } from '~/composables/useProductCategories'
 import {
   createStorefrontMediaContext,
   normalizeStorefrontProductMedia,
@@ -43,6 +44,10 @@ export function useProductDetailLookup() {
   const { locale } = useI18n()
   const { displayCurrency, countryCode, baseCurrency } = useStorefrontContext()
   const { request } = useApiRequest()
+  const {
+    categories: visibleProductCategories,
+    loadCategories,
+  } = useProductCategories()
   const mediaContext = createStorefrontMediaContext(config)
   const currentLocale = computed(() => String(locale.value || '').trim())
 
@@ -71,9 +76,19 @@ export function useProductDetailLookup() {
     if (!data) return null
 
     const rawProduct = normalizeStorefrontProductMedia(data as GoProduct, mediaContext)
+    const shopProduct = normalizeShopProduct(rawProduct, baseCurrency.value, mediaContext)
+    await loadCategories()
+    if (!isProductCategoryVisibleInStorefront(
+      visibleProductCategories.value,
+      shopProduct.productCategoryId,
+      shopProduct.productCategorySlug,
+    )) {
+      return null
+    }
+
     return {
       rawProduct,
-      shopProduct: normalizeShopProduct(rawProduct, baseCurrency.value, mediaContext),
+      shopProduct,
     }
   }
 

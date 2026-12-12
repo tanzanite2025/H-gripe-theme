@@ -5,13 +5,10 @@
     description="同一商品下的 SKU 共用辐条长度和端部接口。规格资料缺失时，可选字段可以留空。"
   >
     <fieldset :disabled="locked" class="grid gap-4 md:grid-cols-3">
-      <AdminFormField label="辐条型号" required>
-        <Input v-model="specification.model" aria-label="辐条型号" maxlength="160" />
-      </AdminFormField>
       <AdminFormField label="条身材质">
         <Input model-value="碳纤维" aria-label="条身材质" readonly />
       </AdminFormField>
-      <AdminFormField label="辐条长度（mm）">
+      <AdminFormField label="辐条长度（mm）" description-on-demand description="按单根辐条总长填写；同一商品下的 SKU 共用该值。">
         <Input
           :model-value="specification.length_mm ?? ''"
           aria-label="辐条长度（mm）"
@@ -20,7 +17,7 @@
           @update:model-value="specification.length_mm = $event"
         />
       </AdminFormField>
-      <AdminFormField label="条身中段截面形状">
+      <AdminFormField label="条身中段截面形状" description-on-demand description="按制造商公布的截面形状选择；资料不明时保留未指定。">
         <Select
           :model-value="specification.midsection_profile || 'unspecified'"
           :disabled="locked"
@@ -35,7 +32,7 @@
           </SelectContent>
         </Select>
       </AdminFormField>
-      <AdminFormField v-for="field in carbonSpokeMidsectionMeasurementFields" :key="field.key" :label="field.label">
+      <AdminFormField v-for="field in carbonSpokeMidsectionMeasurementFields" :key="field.key" :label="field.label" description-on-demand description="只填写制造商公布的中段截面尺寸。">
         <Input
           :model-value="specification[field.key] ?? ''"
           :aria-label="field.label"
@@ -45,7 +42,7 @@
         />
       </AdminFormField>
       <template v-for="end in carbonSpokeEndFittingFields" :key="end.label">
-        <AdminFormField :label="end.label + '接口'">
+        <AdminFormField :label="end.label + '接口'" description-on-demand :description="end.interfacePlaceholder">
           <Input
             v-model="specification[end.interfaceKey]"
             :aria-label="end.label + '接口'"
@@ -53,7 +50,7 @@
             maxlength="160"
           />
         </AdminFormField>
-        <AdminFormField :label="end.label + '接头材质'">
+        <AdminFormField :label="end.label + '接头材质'" description-on-demand description="照制造商资料选择；无法确认时保留未指定。">
           <Select
             :model-value="specification[end.materialKey] || 'unspecified'"
             :disabled="locked"
@@ -68,7 +65,7 @@
             </SelectContent>
           </Select>
         </AdminFormField>
-        <AdminFormField :label="end.label + '接头材质说明'" :required="specification[end.materialKey] === 'other'">
+        <AdminFormField :label="end.label + '接头材质说明'" :required="specification[end.materialKey] === 'other'" description-on-demand description="选择其他材质时填写具体材料、牌号或构成。">
           <Input
             v-model="specification[end.materialDetailKey]"
             :aria-label="end.label + '接头材质说明'"
@@ -77,7 +74,7 @@
           />
         </AdminFormField>
       </template>
-      <AdminFormField label="花鼓适配要求">
+      <AdminFormField label="花鼓适配要求" description-on-demand description="只按制造商适配资料填写；资料不明时保留未指定。">
         <Select
           :model-value="specification.hub_compatibility || 'unspecified'"
           :disabled="locked"
@@ -92,7 +89,7 @@
           </SelectContent>
         </Select>
       </AdminFormField>
-      <AdminFormField label="花鼓适配说明" class="md:col-span-2">
+      <AdminFormField label="花鼓适配说明" class="md:col-span-2" description-on-demand description="补充兼容花鼓型号、接口规格或安装限制。">
         <Input
           v-model="specification.hub_compatibility_notes"
           aria-label="花鼓适配说明"
@@ -100,7 +97,7 @@
           maxlength="500"
         />
       </AdminFormField>
-      <AdminFormField label="单支净重（g）">
+      <AdminFormField label="单支净重（g）" description-on-demand description="填写单根辐条净重，不含包装。">
         <Input
           :model-value="specification.net_weight_grams ?? ''"
           aria-label="单支净重（g）"
@@ -109,7 +106,7 @@
           @update:model-value="specification.net_weight_grams = $event"
         />
       </AdminFormField>
-      <AdminFormField label="技术说明" class="md:col-span-2">
+      <AdminFormField label="技术说明" class="md:col-span-2" description-on-demand description="记录可核实的制造商技术说明。">
         <Textarea v-model="specification.technical_notes" aria-label="技术说明" maxlength="1000" />
       </AdminFormField>
     </fieldset>

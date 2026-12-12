@@ -789,7 +789,8 @@
     "increase": "Increase",
     "remove": "Remove",
     "done": "Done",
-    "shop": "Shop"
+    "shop": "Shop",
+    "socialLinks": "Social-Media-Links"
   },
   "company": {
     "nav": {
@@ -1189,14 +1190,22 @@
       "optionsLabel": "Sprache auswählen"
     },
     "globalNavigationTransition": {
-      "ariaLabel": "Global content navigation",
-      "optionsLabel": "Choose a destination",
-      "trigger": "Open content navigation",
-      "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+      "ariaLabel": "Navigation für die Inhaltssuche",
+      "optionsLabel": "Ziel auswählen",
+      "trigger": "Suchoptionen öffnen",
+      "triggerBody": "Wählen Sie Produkte, häufige Fragen, Seiten oder Blog aus.",
+      "afterSalesTitle": "Kundendienst nach dem Kauf",
+      "afterSalesDescription": "Informationen zu Rückgabe, Garantie und Kundendienst.",
+      "afterSalesAction": "Details ansehen",
+      "contactSupportPrompt": "Fragen zum Kauf? Kontaktieren Sie uns.",
+      "contactSupportAction": "Support kontaktieren",
       "options": {
-        "pages": "Pages",
+        "products": "Produkte",
+        "faq": "Häufige Fragen",
+        "pages": "Seiten",
+        "blog": "Blog",
         "productsDescription": "Produkte nach Name oder Stichwort finden.",
-        "faqDescription": "Fragen und Antworten in unseren FAQs durchsuchen.",
+        "faqDescription": "Antworten auf häufige Fragen finden.",
         "pagesDescription": "Seiten nach Titel, Stichwort oder URL finden.",
         "blogDescription": "Blogartikel und Themen entdecken."
       }
@@ -1554,20 +1563,7 @@
     }
   },
   "storefrontDataNotice": {
-    "featuredProducts": {
-      "loading": {
-        "title": "Loading featured wheelsets",
-        "description": "Preparing the current selection."
-      },
-      "error": {
-        "title": "Featured wheelsets are unavailable",
-        "description": "Please retry or browse the complete wheelset collection."
-      },
-      "empty": {
-        "title": "No featured wheelsets yet",
-        "description": "Browse the complete wheelset collection while new recommendations are being prepared."
-      }
-    },
+
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",

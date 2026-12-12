@@ -1,72 +1,75 @@
 import assert from 'node:assert/strict'
-import type { WheelsetProductSpecification } from '../app/types/productDetail'
+import type { ProductSpecValue } from '../app/types/productDetail'
 import { buildProductSeoDocument } from '../app/utils/seo/product'
 import { buildWheelsetProductLevelSeoProperties } from '../app/utils/seo/wheelsetProductLevelSeoProperties'
 
-const specification: WheelsetProductSpecification = {
-  schema_version: 1,
-  riding_uses: ['gravel', 'touring-bikepacking'],
-  front_wheel: {
-    wheel_size: '700C',
-    spoke_hole_counts: [24, 28],
-    lacing_patterns: ['2x', '3x'],
-    bead_seat_diameter_mm: 622,
-    material: 'Carbon fiber',
-    brake_interface: 'Center Lock',
-    rim_depth_mm: 45,
-    rim_internal_width_mm: 25,
-    rim_external_width_mm: 32,
-    weight_g: 730,
-    max_tire_pressure_bar: 5.5,
+const createWheelsetProductSpecificationSeoValue = (
+  slug: string,
+  name: string,
+  value: string,
+  unit = '',
+): ProductSpecValue => ({
+  value,
+  definition: {
+    slug,
+    name,
+    group: 'Wheelset specifications',
+    field_type: 'text',
+    unit,
+    is_visible: true,
   },
-  rear_wheel: {
-    wheel_size: '650B',
-    spoke_hole_counts: [28, 32],
-    lacing_patterns: ['3x'],
-    bead_seat_diameter_mm: 584,
-    material: 'Carbon fiber',
-    brake_interface: '6-bolt',
-    rim_depth_mm: 35,
-    rim_internal_width_mm: 27,
-    rim_external_width_mm: 34,
-    freehub_body: 'XDR',
-    weight_g: 860,
-    max_tire_pressure_bar: 4.2,
-  },
-  net_weight_g: 1590,
-  max_system_weight_kg: 120,
-  certifications: ['UCI approval'],
-}
+})
 
-const properties = buildWheelsetProductLevelSeoProperties(specification)
-assert.equal(properties.material, 'Carbon fiber')
+const wheelsetSpecificationValues: ProductSpecValue[] = [
+  createWheelsetProductSpecificationSeoValue('riding-uses', 'Intended riding uses', 'Gravel 碎石骑行 / 旅行 / Bikepacking'),
+  createWheelsetProductSpecificationSeoValue('front-wheel-size', 'Front wheel size', '700C'),
+  createWheelsetProductSpecificationSeoValue('front-spoke-hole-count', 'Front spoke hole count', '24', 'holes'),
+  createWheelsetProductSpecificationSeoValue('front-lacing-pattern', 'Front lacing pattern', '2x, 3x'),
+  createWheelsetProductSpecificationSeoValue('front-rim-material', 'Front rim material', 'Carbon fiber'),
+  createWheelsetProductSpecificationSeoValue('front-hub-material', 'Front hub material', 'Aluminum'),
+  createWheelsetProductSpecificationSeoValue('front-spoke-material', 'Front spoke material', 'Stainless steel'),
+  createWheelsetProductSpecificationSeoValue('front-rim-depth', 'Front rim depth', '45', 'mm'),
+  createWheelsetProductSpecificationSeoValue('rear-wheel-size', 'Rear wheel size', '650B'),
+  createWheelsetProductSpecificationSeoValue('rear-spoke-hole-count', 'Rear spoke hole count', '28', 'holes'),
+  createWheelsetProductSpecificationSeoValue('rear-freehub-body', 'Rear freehub body', 'XDR'),
+  createWheelsetProductSpecificationSeoValue('net-weight', 'Wheelset net weight', '1590', 'g'),
+  createWheelsetProductSpecificationSeoValue('maximum-system-weight', 'Maximum system weight', '120', 'kg'),
+  createWheelsetProductSpecificationSeoValue('certifications', 'Certifications', 'UCI approval'),
+]
+
+const properties = buildWheelsetProductLevelSeoProperties(wheelsetSpecificationValues)
 assert.equal(properties.weightGrams, 1590)
 assert.deepEqual(
-  properties.additionalProperties.filter((property) => property.propertyID.endsWith('-wheel-size')),
-  [
-    { '@type': 'PropertyValue', propertyID: 'front-wheel-size', name: 'Front wheel size', value: '700C' },
-    { '@type': 'PropertyValue', propertyID: 'rear-wheel-size', name: 'Rear wheel size', value: '650B' },
-  ],
+  properties.additionalProperties.find((property) => property.propertyID === 'front-spoke-hole-count'),
+  { '@type': 'PropertyValue', propertyID: 'front-spoke-hole-count', name: 'Front spoke hole count', value: '24', unitText: 'holes' },
 )
 assert.deepEqual(
-  properties.additionalProperties.find((property) => property.propertyID === 'front-rim-depth-mm')?.value,
-  { '@type': 'QuantitativeValue', value: 45, unitCode: 'MMT' },
+  properties.additionalProperties.find((property) => property.propertyID === 'front-rim-material'),
+  { '@type': 'PropertyValue', propertyID: 'front-rim-material', name: 'Front rim material', value: 'Carbon fiber' },
 )
 assert.deepEqual(
-  properties.additionalProperties.find((property) => property.propertyID === 'rear-wheel-weight-g')?.value,
-  { '@type': 'QuantitativeValue', value: 860, unitCode: 'GRM' },
+  properties.additionalProperties.find((property) => property.propertyID === 'front-hub-material'),
+  { '@type': 'PropertyValue', propertyID: 'front-hub-material', name: 'Front hub material', value: 'Aluminum' },
 )
 assert.deepEqual(
-  properties.additionalProperties.find((property) => property.propertyID === 'rear-freehub-body')?.value,
-  'XDR',
+  properties.additionalProperties.find((property) => property.propertyID === 'front-spoke-material'),
+  { '@type': 'PropertyValue', propertyID: 'front-spoke-material', name: 'Front spoke material', value: 'Stainless steel' },
 )
+assert.deepEqual(
+  properties.additionalProperties.find((property) => property.propertyID === 'front-rim-depth'),
+  { '@type': 'PropertyValue', propertyID: 'front-rim-depth', name: 'Front rim depth', value: '45', unitText: 'mm' },
+)
+assert.deepEqual(
+  properties.additionalProperties.find((property) => property.propertyID === 'rear-freehub-body'),
+  { '@type': 'PropertyValue', propertyID: 'rear-freehub-body', name: 'Rear freehub body', value: 'XDR' },
+)
+assert.ok(!properties.additionalProperties.some((property) => property.propertyID === 'net-weight'))
 
 const document = buildProductSeoDocument({
   name: 'Mixed diameter wheelset',
   mpn: 'FACTORY-WHEELSET-001',
   gtin: '00012345678905',
   imageUrls: ['/wheelset.webp'],
-  material: properties.material,
   weightGrams: properties.weightGrams,
   additionalProperties: properties.additionalProperties,
   offer: { price: '1299.00', currency: 'USD', availability: 'in_stock' },
@@ -78,6 +81,8 @@ assert.equal(document.schema.gtin, '00012345678905')
 assert.deepEqual(document.schema.weight, { '@type': 'QuantitativeValue', value: 1590, unitCode: 'GRM' })
 assert.equal(document.schema.additionalProperty?.find((property) => property.propertyID === 'front-wheel-size')?.value, '700C')
 assert.equal(document.schema.additionalProperty?.find((property) => property.propertyID === 'rear-wheel-size')?.value, '650B')
+assert.equal(document.schema.additionalProperty?.find((property) => property.propertyID === 'rear-spoke-hole-count')?.value, '28')
+assert.ok(!Object.hasOwn(document.schema, 'material'))
 
 const documentWithoutIdentifiers = buildProductSeoDocument({
   name: 'Wheelset without optional GTIN',
@@ -90,20 +95,8 @@ if (documentWithoutIdentifiers.schema?.['@type'] !== 'Product') throw new Error(
 assert.equal(documentWithoutIdentifiers.schema.mpn, 'FACTORY-WHEELSET-002')
 assert.ok(!Object.hasOwn(documentWithoutIdentifiers.schema, 'gtin'))
 
-const mixedMaterials = buildWheelsetProductLevelSeoProperties({
-  ...specification,
-  rear_wheel: { ...specification.rear_wheel, material: 'Aluminum' },
-})
-assert.equal(mixedMaterials.material, undefined)
-
-const emptyOptionalFacts = buildWheelsetProductLevelSeoProperties({
-  schema_version: 1,
-  riding_uses: ['road'],
-  front_wheel: { wheel_size: '700C', spoke_hole_counts: [24], lacing_patterns: ['2x'] },
-  rear_wheel: { wheel_size: '700C', spoke_hole_counts: [28], lacing_patterns: ['3x'] },
-})
+const emptyOptionalFacts = buildWheelsetProductLevelSeoProperties([])
 assert.equal(emptyOptionalFacts.weightGrams, undefined)
-assert.ok(!emptyOptionalFacts.additionalProperties.some((property) => property.propertyID.includes('rim-depth')))
-assert.ok(!emptyOptionalFacts.additionalProperties.some((property) => property.propertyID === 'certification'))
+assert.deepEqual(emptyOptionalFacts.additionalProperties, [])
 
-console.log('PASS WHEELSET JSON-LD keeps front/rear engineering facts independent and omits absent values')
+console.log('PASS wheelset JSON-LD uses the backend-projected schema values and omits absent facts')

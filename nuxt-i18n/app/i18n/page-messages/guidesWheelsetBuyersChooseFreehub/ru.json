@@ -1,0 +1,260 @@
+{
+  "intro": {
+    "title": "Выберите корпус втулки",
+    "body": "Подробное руководство по согласованию втулки с кассетами трансмиссии (Shimano, SRAM, Campagnolo). Фрихаб является основным выбором для совместимости с колесами, и его следует подтвердить перед заказом или сборкой; запасной корпус помогает только после того, как станет известен интерфейс концентратора и стандарт кассеты."
+  },
+  "guideIntro": {
+    "title": "Как правильно выбрать свободную втулку",
+    "body": "Выполните следующие действия, прежде чем выбирать свободную втулку для колесной пары. Стандарт кассеты и наименьшая шестерня более важны, чем марка заднего переключателя.",
+    "step1": {
+      "title": "Определите марку трансмиссии.",
+      "body": "Выберите марку, напечатанную на кассете или наборе групп, например Shimano, SRAM, Campagnolo, L-TWOO, SENSAH, microSHIFT, SUNSHINE, ZTTO или Wheeltop."
+    },
+    "step2": {
+      "title": "Выберите спецификацию кассеты.",
+      "body": "Сопоставьте число скоростей и диапазон зубьев, особенно проверьте наименьшую звёздочку: 10T, 11T или 9T. Размер наименьшей звёздочки определяет, какие стандарты корпуса втулки подходят физически."
+    },
+    "step3": {
+      "title": "Прочтите результат.",
+      "body": "Перед выбором конфигурации колесной пары проверьте рекомендованные требования к втулке, проставке или адаптеру, а также примечания по механике."
+    },
+    "identifyTitle": "Где найти информацию о кассете",
+    "identifyBody": "Ищите марку, модель, скорость и диапазон зубьев, указанные на задней стороне кассеты или стопорном кольце или напечатанные на упаковке кассеты. Гравировка может быть маленькой и трудной для чтения.",
+    "photoTitle": "Если маркировку трудно прочитать.",
+    "photoBody": "Сделайте четкую фотографию кассеты сбоку и сзади, включая стопорное кольцо и самую большую шестерню. Служба поддержки может помочь определить спецификацию, прежде чем вы выберете FreeHub.",
+    "chatButton": "Спросите поддержку по поводу моей кассеты"
+  },
+  "ecosystems": {
+    "shimano": {
+      "title": "Shimano Ecosystem",
+      "cards": {
+        "microSpline": {
+          "caption": "Для 12-скоростного MTB",
+          "name": "Micro Spline (MS)",
+          "body": "Deore M6100, XT M8100, XTR M9100"
+        },
+        "hgRoad": {
+          "caption": "Для шоссейного 11/12-скоростного",
+          "name": "HG Road (HG-11)",
+          "body": "105, Ultegra, Dura-Ace (8-12sp)"
+        },
+        "hgMountain": {
+          "caption": "Для 8-11-скоростного MTB",
+          "name": "HG Mountain",
+          "body": "Older MTB & Entry Road setups"
+        }
+      },
+      "cheatsheetTitle": "Памятка по совместимости",
+      "cheatsheet": {
+        "microSpline": "MS (Micro Spline): необходима для 12-скоростных кассет Shimano MTB (старт 10 зуб.). Не имеет обратной совместимости.",
+        "hyperglide": "HG (HyperGlide): золотой стандарт на протяжении десятилетий. Подходит для кассет MTB 8–11 скоростей и шоссейных кассет 8–12 скоростей. Примечание: свободные втулки HG Road 11sp длиннее; для кассет MTB требуется проставка 1.85 мм."
+      }
+    },
+    "sram": {
+      "title": "SRAM",
+      "cards": {
+        "xd": {
+          "caption": "для горных велосипедов, 11/12 скоростей.",
+          "name": "XD Driver",
+          "body": "GX Eagle, X01, XX1 (10T start)"
+        },
+        "xdr": {
+          "caption": "для дорог, 12 скоростей",
+          "name": "XDR Driver",
+          "body": "Rival, Force, Red eTap AXS"
+        }
+      },
+      "cheatsheetTitle": "Памятка по совместимости",
+      "cheatsheet": {
+        "xd": "XD: компактная конструкция для кассет MTB с небольшой шестерней 10 зуб.",
+        "xdr": "XDR: дорожная версия XD, длиннее на 1.85 мм. Можно использовать кассеты XD с проставкой 1.85 мм. Предназначен для 12-скоростных дорожных групп AXS."
+      }
+    },
+    "campagnolo": {
+      "title": "Экосистема Campagnolo",
+      "cards": {
+        "n3w": {
+          "caption": "Для 13-скоростной/гравийной коробки передач",
+          "name": "N3W",
+          "body": "Ekar 13sp (Backward compatible with adapter)"
+        },
+        "classic": {
+          "caption": "Classic Road",
+          "name": "Classic (ED/CP)",
+          "body": "9/10/11/12 Speed Road"
+        }
+      },
+      "cheatsheetTitle": "Памятка по совместимости",
+      "cheatsheet": {
+        "n3w": "N3W: стандарт будущего. Родной для Ekar 13сп. Подходит для старых кассет на 10-12 скоростей с адаптером.",
+        "classic": "Classic: Традиционный сплайн для Super Record, Record, Chorus (11/12sp)."
+      }
+    }
+  },
+  "seo": {
+    "title": "Руководство по совместимости корпусов велосипедной втулки: HG-11, Micro Spline, XD, XDR и N3W",
+    "description": "Перед выбором корпуса втулки для колесной пары проверьте совместимость кассет Shimano, SRAM, Campagnolo и сторонних производителей, требования к проставке 1.85 мм и правила механической установки.",
+    "howToName": "Как проверить соответствие велосипедной кассеты и корпуса втулки",
+    "howToStep1Name": "Определите кассету",
+    "howToStep1Text": "Проверьте марку кассеты, скорость, наименьшую и наибольшую шестерню по этикетке кассеты или спецификации производителя.",
+    "howToStep2Name": "Сопоставьте стандарт Freehub",
+    "howToStep2Text": "Используйте матрицу совместимости, чтобы сопоставить HG-11, HG, Micro Spline, XD, XDR, N3W или Campagnolo Classic с кассетой.",
+    "howToStep3Name": "Установите необходимую прокладку или адаптер",
+    "howToStep3Text": "Установите указанную проставку на внутреннее основание втулки или используйте закрепительную втулку AC21-N3W и удлиненное стопорное кольцо, если этого требуют правила.",
+    "datasetDescription": "Версионный набор данных {count} правил совместимости велосипедной кассеты, корпуса втулки и проставок."
+  },
+  "reference": {
+    "standardsTitle": "Технический справочник: Стандарты и наборы групп Freehub",
+    "standardsHeaders": {
+      "type": "Тип",
+      "groupsets": "Примеры групповых наборов",
+      "features": "Возможности"
+    },
+    "standardsRows": [
+      {
+        "type": "MS (Micro Spline 12s)",
+        "groupsets": "Shimano Deore M6100, SLX M7100, XT M8100, XTR M9100",
+        "features": "Специально для MTB с 12 скоростями; поддерживает шестерню 10T."
+      },
+      {
+        "type": "HG 8s",
+        "groupsets": "Claris R2000, Altus M310, Acera M360",
+        "features": "Шоссейный/горный велосипед начального уровня (11–32T)."
+      },
+      {
+        "type": "HG 9-11s",
+        "groupsets": "Sora, Tiagra, 105, Ultegra, Dura-Ace; MTB Deore/SLX/XT",
+        "features": "Самый распространенный стандарт. Сильная перекрестная совместимость."
+      },
+      {
+        "type": "XD",
+        "groupsets": "SRAM GX Eagle, X01 Eagle, XX1 Eagle",
+        "features": "MTB 11/12s, поддерживает зубчатое колесо 10T, легкий."
+      },
+      {
+        "type": "XDR",
+        "groupsets": "SRAM Force/Red eTap AXS",
+        "features": "специально для Road 12, на 1.85 мм длиннее, чем XD."
+      },
+      {
+        "type": "N3W",
+        "groupsets": "Campagnolo Ekar 13s",
+        "features": "Родной 13s. Подходит для 10-12 секунд с адаптером."
+      },
+      {
+        "type": "CP (Classic)",
+        "groupsets": "Super Record 11, Record 11, Chorus 11",
+        "features": "Только традиционная дорога 11s. Нет поддержки 12/13s."
+      }
+    ],
+    "matrixTitle": "Технический справочник: Совместимость и матрица прокладок",
+    "matrixHeaders": {
+      "brand": "Brand",
+      "freehub": "Корпус Freehub",
+      "cassette": "Кассета",
+      "spacer": "Нужна прокладка?",
+      "mechanicalFact": "Примечание по механической установке",
+      "source": "Источник"
+    },
+    "sourceLabel": "Ссылка производителя",
+    "knowledgeAsOf": "Правила совместимости проверены до {date}. Это версионная база знаний, а не постоянный поиск производителей.",
+    "matrixRows": [
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "8/9/11s MTB",
+        "spacer": "Нет",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 8-11s MTB",
+        "cassette": "10s Cassette",
+        "spacer": "1 мм",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "8/9/11s MTB",
+        "spacer": "1.85 мм",
+        "tone": "shimano",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "HG 11/12s Road",
+        "cassette": "11/12s Road",
+        "spacer": "Нет",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Shimano",
+        "freehub": "MS 12s MTB",
+        "cassette": "11/12s MS Cassette",
+        "spacer": "Нет",
+        "tone": "shimano",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "HG-Style 9/10s",
+        "cassette": "SRAM 9/10s / NX Eagle",
+        "spacer": "Нет",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XD 11/12s",
+        "cassette": "SRAM PhD/Eagle (GX+)",
+        "spacer": "Нет",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM AXS Road",
+        "spacer": "Нет",
+        "tone": "sram",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "SRAM",
+        "freehub": "XDR 12s Road",
+        "cassette": "SRAM XD Cassette",
+        "spacer": "1.85 мм",
+        "tone": "sram",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Ekar 13s (9/10t start)",
+        "spacer": "Нет",
+        "tone": "campagnolo",
+        "spacerTone": "ok"
+      },
+      {
+        "brand": "Campagnolo",
+        "freehub": "N3W 13s",
+        "cassette": "Classic 10-12s",
+        "spacer": "Адаптер AC21-N3W",
+        "tone": "campagnolo",
+        "spacerTone": "warning"
+      },
+      {
+        "brand": "Mavic",
+        "freehub": "HG-Style 8-11s",
+        "cassette": "Shimano/SRAM 9s",
+        "spacer": "1.75 мм Mavic",
+        "tone": "mavic",
+        "spacerTone": "warning"
+      }
+    ]
+  }
+}

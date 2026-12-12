@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Palvelualue: vain Manner-Kiina (pois lukien Hongkong, Macao ja Taiwan)",
+    "body": "Ammattimainen pyöränrakennus on tällä hetkellä saatavilla vain Manner-Kiinassa sijaitseville osoitteille. Komponentit tulee lähettää Manner-Kiinan osoitteesta vahvistettuun korjaamoosoitteeseen, ja valmiit pyörät voidaan palauttaa vain Manner-Kiinan osoitteeseen. Ulkomailla, Hongkongissa, Macaossa, Taiwanissa ja muita rajat ylittäviä lähetyksiä ei tueta. Vahvista osoite, hyväksytyt osat ja toimituskulut chatissa ennen kuin lähetät mitään."
+  },
+  "professional": {
+    "title": "Ammattimainen pyöränrakennuspalvelu",
+    "body": "Tarjoamme ammattimaista pyöränrakennusta asiakkaille, jotka tarvitsevat yhteensopivia napoja, vanteita ja pinnoja, jotka on valmistettu korjaamolla. Teknikkomme tarkistavat saapuvat osat ja suorittavat sitten kokoonpanon, asennuksen ja perustarkastuksen.",
+    "feeTitle": "Kokoonpanomaksu",
+    "feeBody": "USD 30 per sarja vakiopyörän rakentamiseen; palautuslähetys, varaosat, erikoistyöt ja epätyypilliset korjaukset eivät sisälly hintaan. Vahvistettu tarjous on lopullinen.",
+    "bestForTitle": "Paras",
+    "bestForBody": "Asiakkaille, jotka voivat toimittaa täydelliset tekniset tiedot ja pakkausluettelon ja lähettää samalla yhteensopivia napoja, vanteita, pinnoja ja niihin liittyviä osia ammattimaiseen rakentamiseen.",
+    "button": "Pyydä tarjous pyörän rakentamisesta chatin kautta."
+  },
+  "process": {
+    "title": "Huoltoprosessi",
+    "shipping": {
+      "title": "Toimitus",
+      "body": "Vahvista huoltoalue, osoitteet, yhteensopivuus ja toimituskulut ja lähetä sitten osat pakkausluetteloon."
+    },
+    "confirmation": {
+      "title": "Vahvistus",
+      "body": "Tarkistamme mallin, määrän, kunnon ja vauriot. Jos jotain puuttuu tai yhteensopimatonta, otamme sinuun yhteyttä ennen rakentamisen aloittamista."
+    },
+    "assembly": {
+      "title": "Kokoaminen ja testaus",
+      "body": "Kokoamme ja rihtaamme kiekot vahvistetun pinnan pituuden ja pinnauksen mukaan. Sen jälkeen tarkistamme pinnojen kireyden ja perusasiat turvallisuuden kannalta. Erityistoiveet on vahvistettava etukäteen."
+    },
+    "delivery": {
+      "title": "Toimitus",
+      "body": "Valmiit pyörät palautetaan vain vahvistettuun Manner-Kiinan osoitteeseen tai valmistetaan sovittua noutoa varten. Palautus ja vakuutus noudattavat vahvistettua tarjousta."
+    }
+  },
+  "scope": {
+    "title": "Laajuus ja huomautukset",
+    "acceptedTitle": "Hyväksytyt tuotteet",
+    "acceptedBody": "Yhteensopivat vanteet, navat, pinnat, nipat ja niihin liittyvät pienet osat. Tarkista reikien määrä, akselin standardi, jarrukiinnitys, vapaanapastandardi ja vannejärjestelmä ennen kuljetuksen järjestämistä.",
+    "spareSpokesTitle": "Varapinnat",
+    "spareSpokesBody": "Jos oikean pituista ja mallista pinnaa on vaikea saada matkan tai kilpailun aikana, lisää varapinnoja tarjoukseen. Vahvista määrä etu- tai takapyörän, vetopuolen tai vastapuolen sekä pinnan pituuden mukaan. Tarkka malli, saatavuus ja hinta määräytyvät nykyisen tarjouksen mukaan.",
+    "importantTitle": "Tärkeää",
+    "items": [
+      "Komponenttien on oltava uusia tai hyvässä kunnossa. Osat, joissa on halkeamia, muodonmuutoksia, iskuvaurioita tai kovaa kulumista, voidaan evätä.",
+      "Anna malli, reikien määrä, mitat, vapaanapa/jarruliitäntä ja yksityiskohtainen pakkausluettelo ennen toimitusta.",
+      "Tyypillinen toimitusaika on 3–7 arkipäivää jokaisen osan saapumisesta ja yhteensopivuuden vahvistamisesta. puuttuvat osat, korjaustyöt tai erikoispyynnöt voivat pidentää sitä.",
+      "Asiakas kattaa edestakaisen lähetyksen, pakkaamisen, vakuutuksen ja kaikki sovellettavat maksut; tämä palvelu on rajoitettu Manner-Kiinaan."
+    ]
+  },
+  "ownBuild": {
+    "title": "Omien pyörien rakentaminen?",
+    "body": "Jos haluat mieluummin koota itsesi käyttämällä näitä osia, tuemme sinua. Tutustu alla oleviin teknisiin oppaihimme ja mukautusvaihtoehtoihimme.",
+    "holeButton": "Avovanteen reikäkuviovaihtoehdot"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Mullet-kiekkosarja (erikokoiset kiekot)",
+      "body": "Käytännöllinen kokoonpano nykyaikaisille MTB-rakenteille: edessä 29 tuumaa + takana 27.5 tuumaa tai edessä 27.5 tuumaa + takana 26 tuumaa. Käytä tätä, kun esteiden ylitys, pito ja takaosan ketteryys ovat tärkeämpiä kuin saman halkaisijan pyörät.",
+      "frontTitle": "Etupyörä",
+      "frontBody": "priorisoi kaatumiskyvyn, ohjauspitoa ja vakautta suuressa nopeudessa.",
+      "rearTitle": "Takapyörä",
+      "rearBody": "Parantaa kiihtyvyyttä, pyörän käsittelyä ja takarungon välystä.",
+      "button": "QUICKBUY erikokoiselle kiekkosarjalle"
+    },
+    "singleWheel": {
+      "title": "yhden pyörän räätälöinti",
+      "body": "Käytä tätä polkua, kun tarvitset vain etu- tai takaosan vaihdon, haluat käyttää uudelleen yhteensopivaa napaa tai tarvitset yhden pyörän, joka on sovitettu olemassa olevaan kokoonpanoon.",
+      "beforeTitle": "Ennen tilaamista",
+      "beforeBody": "Varmista akselin standardi, jarrun kiinnitys, pintojen lukumäärä, vapaanaparunko, vanteen syvyys ja rengasvälys, jotta vaihtopyörä toimii nykyisen pyörän kanssa.",
+      "button": "Keskustele yhdestä pyörästä"
+    },
+    "mixedRim": {
+      "title": "Sekavanneprofiilit",
+      "body": "Esimerkkejä ajotapauksista, joissa yhdistetyt vanneprofiilit eri etu- ja takaominaisuuksilla tarjoavat taktisen edun. Tämä lähestymistapa tasapainottaa aerodynamiikkaa, käsiteltävyyttä ja kestävyyttä.",
+      "builderButton": "Avaa nopea räätälöity pyöräsarjojen rakentaja",
+      "expertButton": "Ota yhteyttä pyöräparin asiantuntijaan",
+      "differentModels": {
+        "title": "Eri mallit",
+        "body": "Täysin erilaisten vannemallien käyttäminen, kuten kevyiden ja raskaiden tarpeiden tasapainossa."
+      },
+      "differentHeights": {
+        "title": "Eri korkeudet",
+        "body": "Esimerkiksi 50 mm etuosa käsittelyä varten sekä 60 mm takaosa aerodynamiikkaa ja jäykkyyttä varten. Tämä on yleinen sekoitettu asetus sivutuulen vakaudelle ja nopeudelle."
+      },
+      "cheatsheet": "Konfigurointilehti",
+      "climbing": {
+        "title": "Kiipeily",
+        "sizes": "Etu: 30-40 mm. Taka: 40-50mm.",
+        "body": "Etu käsittelee ja paino, taka jäykkyys."
+      },
+      "aero": {
+        "title": "Aerodynamiikka",
+        "sizes": "Etu: 50-60 mm. Taka: 60-80mm.",
+        "body": "Edessä tasapainottaa sivutuulea, takana maksimoi nopeuden."
+      },
+      "training": {
+        "title": "Koulutus / Kestävyys",
+        "sizes": "Etuosa: keskiseos/hiili. Takaosa: korkea/leveä profiili.",
+        "body": "Taka kestää kuorman, etu säilyttää mukavuuden."
+      },
+      "versatile": {
+        "title": "Sekoitettu / monipuolinen",
+        "sizes": "Etu: 40-50 mm. Taka: 55-65mm.",
+        "body": "Tasapainoinen valinta kilpailuun ja harjoitteluun."
+      }
+    }
+  }
+}

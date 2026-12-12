@@ -334,13 +334,13 @@ func TestProductServiceListsOnlyWheelsetProductLevelDynamicFiltersForCategoryTre
 		ProductType:                   &wheelsetProductType,
 		ProductCategoryID:             &wheelsetCategory.ID,
 		WheelsetSpecification: &product.WheelsetSpecification{
-			SchemaVersion: 1,
+			SchemaVersion: 4,
 			RidingUses:    []string{"road"},
 			FrontWheel: product.WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"}, BrakeInterface: "Center Lock",
+				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x", BrakeInterface: "Center Lock",
 			},
 			RearWheel: product.WheelsetProductWheelSpecification{
-				WheelSize: "650B", SpokeHoleCounts: []int{28}, LacingPatterns: []string{"3x"}, BrakeInterface: "Center Lock", FreehubBody: "XDR",
+				WheelSize: "650B", SpokeHoleCount: 28, LeftSideLacingPattern: "3x", RightSideLacingPattern: "3x", BrakeInterface: "Center Lock", FreehubBody: "XDR",
 			},
 		},
 		Name:     "Dedicated Wheelset",
@@ -1073,6 +1073,95 @@ func TestProductServiceUpdateAdminProductAcceptsSameLocaleAlias(t *testing.T) {
 	require.NoError(t, err)
 	require.NotNil(t, updatedProduct)
 	assert.Equal(t, "en", updatedProduct.Locale)
+}
+
+func TestProductServiceAllowsEditingInactiveProductsWithAllVariantsDisabled(t *testing.T) {
+	_, productService := newTestProductService(t)
+	createdProduct, err := productService.CreateAdminProduct(ProductCreateInput{
+		MerchantProductIdentifier:     "INACTIVE-EDIT-MERCHANT",
+		ManufacturerProductIdentifier: "INACTIVE-EDIT-MANUFACTURER",
+		Name:                          "Inactive product before edit",
+		Slug:                          "inactive-product-before-edit",
+		Status:                        "active",
+		Locale:                        "en",
+		Variants: []ProductVariantInput{{
+			SKU:        "INACTIVE-EDIT-SKU",
+			PriceMinor: 1200,
+			Stock:      3,
+			Weight:     450,
+			IsDefault:  true,
+			IsActive:   boolPtr(true),
+		}},
+	})
+	require.NoError(t, err)
+	require.Len(t, createdProduct.Variants, 1)
+
+	inactiveStatus := "inactive"
+	updatedName := "Inactive product after edit"
+	disabled := false
+	variant := createdProduct.Variants[0]
+	updatedProduct, err := productService.UpdateAdminProduct(createdProduct.ID, ProductUpdateInput{
+		Name:   &updatedName,
+		Status: &inactiveStatus,
+		Variants: []ProductVariantInput{{
+			ID:         &variant.ID,
+			SKU:        variant.SKU,
+			PriceMinor: variant.PriceMinor,
+			Stock:      variant.Stock,
+			Weight:     variant.Weight,
+			IsDefault:  true,
+			IsActive:   &disabled,
+		}},
+		UpdateVariants: true,
+	})
+
+	require.NoError(t, err)
+	require.NotNil(t, updatedProduct)
+	assert.Equal(t, "inactive", updatedProduct.Status)
+	assert.Equal(t, updatedName, updatedProduct.Name)
+	require.Len(t, updatedProduct.Variants, 1)
+	assert.False(t, updatedProduct.Variants[0].IsActive)
+	assert.True(t, updatedProduct.Variants[0].IsDefault)
+}
+
+func TestProductServiceStillRequiresAnEnabledVariantForActiveProducts(t *testing.T) {
+	_, productService := newTestProductService(t)
+	createdProduct, err := productService.CreateAdminProduct(ProductCreateInput{
+		MerchantProductIdentifier:     "ACTIVE-EDIT-MERCHANT",
+		ManufacturerProductIdentifier: "ACTIVE-EDIT-MANUFACTURER",
+		Name:                          "Active product before edit",
+		Slug:                          "active-product-before-edit",
+		Status:                        "active",
+		Locale:                        "en",
+		Variants: []ProductVariantInput{{
+			SKU:        "ACTIVE-EDIT-SKU",
+			PriceMinor: 1200,
+			Stock:      3,
+			Weight:     450,
+			IsDefault:  true,
+			IsActive:   boolPtr(true),
+		}},
+	})
+	require.NoError(t, err)
+	require.Len(t, createdProduct.Variants, 1)
+
+	disabled := false
+	variant := createdProduct.Variants[0]
+	updatedProduct, err := productService.UpdateAdminProduct(createdProduct.ID, ProductUpdateInput{
+		Variants: []ProductVariantInput{{
+			ID:         &variant.ID,
+			SKU:        variant.SKU,
+			PriceMinor: variant.PriceMinor,
+			Stock:      variant.Stock,
+			Weight:     variant.Weight,
+			IsDefault:  true,
+			IsActive:   &disabled,
+		}},
+		UpdateVariants: true,
+	})
+
+	require.ErrorIs(t, err, ErrProductVariantInvalid)
+	assert.Nil(t, updatedProduct)
 }
 
 func TestProductServiceUpdateAdminProductPreservesInactiveVariantWhenAnotherVariantIsActive(t *testing.T) {

@@ -1,0 +1,43 @@
+{
+  "title": "Guía para compradores de juegos de ruedas",
+  "seo": {
+    "description": "Elija juegos de ruedas de bicicleta para carretera, grava o MTB. Verifique la compatibilidad de neumáticos y bujes, la seguridad de las ruedas, los servicios de construcción personalizados y las opciones de acabado.",
+    "sections": {
+      "overview": {
+        "description": "Compara juegos de ruedas de carretera, gravel y MTB según las necesidades de conducción. Verifique el ajuste de llantas y neumáticos, la compatibilidad de ejes y bujes, y las opciones de construcción personalizadas antes de comprar."
+      },
+      "safety-instructions": {
+        "description": "Revise los controles de seguridad de los juegos de ruedas de bicicleta para determinar la instalación, la presión de los neumáticos, la tensión de los radios y el mantenimiento, incluido cuándo solicitar una inspección profesional."
+      },
+      "sample-assembly": {
+        "description": "Explore la fabricación de ruedas de bicicleta y las versiones personalizadas: cobertura de servicio, configuraciones de salmonete, ruedas de repuesto, llantas mixtas, piezas suministradas y tarifas de montaje."
+      },
+      "appearance-logo": {
+        "description": "Compare acabados, calcomanías y logotipos grabados con láser de juegos de ruedas de carbono. Explore las opciones de personalización y ejemplos de apariencia antes de elegir su juego de ruedas."
+      }
+    }
+  },
+  "feedbackTitle": "Comparta sus comentarios o deje un mensaje sobre la Guía para compradores de juegos de ruedas",
+  "tabs": {
+    "overview": {
+      "description": "Comience aquí para conocer la ruta de compra de juegos de ruedas y las comprobaciones clave."
+    },
+    "safetyInstructions": {
+      "description": "Comprobaciones de seguridad básicas antes de conducir y realizar mantenimiento."
+    },
+    "sampleAssembly": {
+      "description": "Servicio de construcción de ruedas, montajes de salmonetes, reemplazos de ruedas individuales, llantas mixtas y tarifas."
+    },
+    "appearanceLogo": {
+      "description": "Notas de personalización de calcomanías, acabados y logotipos."
+    },
+    "chooseFreehub": {
+      "label": "Elija centro libre",
+      "description": "Opciones de rueda libre y compatibilidad con transmisiones."
+    },
+    "spokeLacingTopology": {
+      "label": "Referencia de topología de entrelazado de radios",
+      "description": "Inspeccione el mapeo de orificios de borde, G3 y uniform 2:1 topologías y referencias de geometría de brida."
+    }
+  }
+}

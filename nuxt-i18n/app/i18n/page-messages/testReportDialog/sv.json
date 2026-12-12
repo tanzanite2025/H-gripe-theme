@@ -1,0 +1,8 @@
+{
+  "title": "Testdetaljer",
+  "open": "Visa separat",
+  "openTest": "Se separat: {test} detaljer",
+  "loading": "Laddar testdetaljer...",
+  "loadError": "Det gick inte att ladda testdetaljer. Försök igen.",
+  "retry": "Försök igen"
+}

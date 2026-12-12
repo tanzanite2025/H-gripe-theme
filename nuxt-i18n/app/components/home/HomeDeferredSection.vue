@@ -7,6 +7,14 @@
     @focusin="mountSection"
     @pointerenter="mountSection"
   >
+    <div
+      v-if="$slots.placeholder && !preserveServerRenderedSectionBeforeHydration && !hasMountedSectionContent"
+      class="home-deferred-section__placeholder"
+      aria-busy="true"
+    >
+      <slot name="placeholder" />
+    </div>
+
     <component
       v-if="preserveServerRenderedSectionBeforeHydration || shouldMount"
       :is="deferredComponent"

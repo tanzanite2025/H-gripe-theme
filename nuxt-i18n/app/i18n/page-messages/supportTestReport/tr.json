@@ -1,0 +1,30 @@
+{
+  "title": "Test Raporu",
+  "sections": "Test raporu bölümleri",
+  "tabs": {
+    "rim": {
+      "label": "Jant Testi",
+      "description": "Jant testi belgeleri ve uyumluluk referansları."
+    },
+    "wheelset": {
+      "label": "Tekerlek Takımı Testi",
+      "description": "Tekerlek seti test raporları ve doğrulama verileri."
+    },
+    "tension": {
+      "label": "Gerilim",
+      "description": "Gerilim hedefleri, aralıkları ve yapı kontrolleri söylendi."
+    },
+    "assembly": {
+      "label": "Çark Yapımı ve Kalite Kontrolleri",
+      "authorByline": "{author} tarafından",
+      "description": "Bağlama ve gerdirmeden düzeltme, gerilim giderme ve son incelemeye kadar her tekerlek oluşturma adımını izleyin. Jant teli gerginliğinin, salgısının ve çanağının nasıl kontrol edildiğini görün.",
+      "searchTitle": "Jant Yapımı, Tel Gerginliği ve Kalite Kontrolleri",
+      "searchImageAlt": "Tekerlek oluşturma ve düzeltme sırasında jant teli gerginliğini kontrol etme",
+      "breadcrumbHome": "Ana Sayfa",
+      "structuredDataAssemblyName": "Tekerlek Seti Montaj Talimatları",
+      "structuredDataAssemblyDescription": "Bileşen hazırlığını, jant teli bağlamayı ve nipel montajını, aşamalı gerdirmeyi, düzeltmeyi, gerilim gidermeyi ve salgı ve tekerlek çanağının son muayenesini kapsar.",
+      "structuredDataTensionName": "Tekerlek Tel Gerginliği Standardı",
+      "structuredDataTensionDescription": "Sürücü tarafı gerilim referans aralıklarını sürücünün ağırlığına ve kullanımına göre, taraflar arasındaki tipik farkı ve atölyenin gerilim sınırlarını ve stabiliteyi nasıl kontrol ettiğini açıklar."
+    }
+  }
+}

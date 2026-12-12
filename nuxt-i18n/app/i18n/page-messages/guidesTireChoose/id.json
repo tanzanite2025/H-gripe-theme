@@ -1,0 +1,309 @@
+{
+  "title": "Cara Memilih Ban yang Tepat",
+  "tabs": {
+    "ariaLabel": "Bagian pemandu ban dan pelek",
+    "calculation": "Perhitungan",
+    "simulation": "Simulasi",
+    "reference": "DT Referensi Swiss",
+    "schwalbeReference": "Referensi Schwalbe"
+  },
+  "schwalbeReference": {
+    "title": "Ban Schwalbe dan referensi lebar pelek bagian dalam",
+    "source": "Diterbitkan oleh Schwalbe · ETRTO 2024 · Mei 2024",
+    "description": "Tabel ini mencantumkan kemungkinan kombinasi lebar ban dan lebar pelek bagian dalam untuk perbandingan. Ukuran yang tercantum adalah kemungkinan pasangan lebar, bukan pilihan yang sama-sama cocok. Lihat tab perhitungan untuk ukuran terbaik.",
+    "hooklessTitle": "Persyaratan ban untuk pelek samping tanpa kait / lurus",
+    "hooklessRestriction": "Pelek hookless atau straight side hanya boleh dipadukan dengan ban TLE / TLR (Tubeless Easy / Tubeless Ready), baik yang digunakan tubeless maupun dengan tube. Ini berlaku untuk sepeda MTB, kerikil/cross, kota/touring dan jalan raya.",
+    "tableCaption": "Schwalbe / ETRTO 2024 kemungkinan kombinasi lebar",
+    "tireWidthHeader": "Lebar ban (mm)",
+    "rimWidthHeader": "Kemungkinan lebar pelek bagian dalam (mm)",
+    "manufacturerNote": "Catatan asli: Selalu pertimbangkan spesifikasi tekanan udara maksimum dan jenis ban (Tubeless / Tube Type) dari produsen pelek.",
+    "originalPageTitle": "Bagan PDF asli",
+    "originalPageAlt": "Schwalbe's ETRTO 2024 kemungkinan kombinasi ban dan lebar pelek bagian dalam: 13 baris lebar ban, 19 kolom lebar pelek, persyaratan ban tanpa kait, dan tanggal publikasi 05/2024",
+    "originalPageCaption": "Bagan Schwalbe Asli · Standar ETRTO 2024 · 05/2024",
+    "datasetName": "Schwalbe menerbitkan ETRTO 2024 kemungkinan kombinasi lebar ban dan pelek bagian dalam",
+    "datasetDescription": "Tiga belas kemungkinan baris kombinasi yang ditranskripsi dari PDF Schwalbe Mei 2024, mencakup lebar ban 20–132 mm dan lebar pelek bagian dalam 15–100 mm. Referensi ini mempertahankan persyaratan TLE / TLR tanpa kait asli dan catatan pabrikan."
+  },
+  "engineering": {
+    "eyebrow": "Pratinjau penyandingan",
+    "title": "Simulasi pemasangan ban dan pelek",
+    "description": "Pilih sistem pelek, lebar bagian dalam, dan lebar ban untuk melihat proporsi dan status kesesuaian pasangan tersebut. Aturan perlengkapan dicocokkan secara otomatis, dan diagram mempertahankan dimensi yang Anda pilih.",
+    "sourceBadge": "Penampang dan status kesesuaian",
+    "board": {
+      "statusSource": "Pemasangan lebar: ISO 5775-1:2023 · Diagram menunjukkan kombinasi pilihan Anda",
+      "status": {
+        "badges": {
+          "critical": "[PERINGATAN] Blok model · di luar rentang referensi",
+          "recommended": "[OK] TEMPAT MANIS OPTIMAL",
+          "reference": "[ALERT] ALERT · RANGE TOLERANSI"
+        },
+        "criticalBelow": ": ban {tireWidth} mm berada di bawah garis start {tireWidth} mm model untuk pelek {tireWidth} mm, jadi hasil ini tidak boleh digunakan sebagai persetujuan pemasangan. Sistem tanpa kait juga memerlukan pemeriksaan kompatibilitas TLE / tanpa kait dari pelek dan pembuat ban yang tepat.",
+        "criticalAbove": ": ban {tireWidth} mm melebihi batas {tireWidth} mm model untuk pelek {tireWidth} mm, jadi hasil ini tidak boleh digunakan sebagai persetujuan pemasangan. Periksa batas pelek, ban, dan rangka yang tepat dari pabrikannya.",
+        "recommended": "Pelek {rimWidth} mm dan ban {rimWidth}C berada di dalam jendela yang direkomendasikan model ({rimWidth}–{rimWidth} mm), memberikan beban yang merata pada bead dan transisi bagian yang lebih stabil.",
+        "reference": "Pelek {rimWidth} mm dan ban {rimWidth}C berada di dalam rentang referensi teknis ({rimWidth}–{rimWidth} mm), di luar sweet spot pilihan. Hormati batas tekanan batang {rimWidth} dan periksa dokumentasi model yang tepat.",
+        "empty": "Masukkan lebar ban bilangan bulat yang valid untuk melihat status keselamatan."
+      },
+      "metrics": {
+        "pressureLabel": "Referensi tekanan",
+        "pressureNote": "Hanya referensi model · bukan batasan pembuat pelek atau ban",
+        "tubeLabel": "Ban dalam yang direkomendasikan",
+        "certificationLabel": "Persyaratan kompatibilitas ban",
+        "certification": {
+          "hookless": "Periksa kompatibilitas TLE / hookless",
+          "hooked": "Periksa kompatibilitas TC / penentu"
+        },
+        "certificationNote": {
+          "hookless": "Ikuti dokumentasi pembuat pelek dan ban yang tepat",
+          "hooked": "Ikuti dokumentasi pembuat pelek dan ban yang tepat"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (atau Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (atau Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (atau Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Tabung sepeda salju/gemuk disesuaikan dengan ukuran ban yang tepat"
+        }
+      },
+      "aero": {
+        "title": "Aero: aturan flush 105% dan perhitungan lebar ban",
+        "source": "JOSH POERTNER / Prinsip terowongan angin SILCA",
+        "intro": "ISO 5775 dan ETRTO memberikan dasar untuk penyesuaian dimensi normal. Target aero membantu memilih satu lebar terbaik. Hubungan 105% hanya berlaku hingga 30C, dan nilai milimeter yang dimasukkan langsung digunakan sebagai lebar ban.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Bohlam-ban aero rusak",
+            "formula": "Ban lebih lebar dari lebar luar maksimum pelek",
+            "body": "Bahunya menggelinding ke luar, aliran terpisah lebih awal, dan pelek kehilangan banyak manfaat aeronya. Respons crosswind juga bisa menjadi kurang stabil."
+          },
+          "ruleOf105": {
+            "title": "② Aturan aero flush 105%",
+            "formula": "Lebar ban ≈ lebar luar pelek maksimum × 1,05",
+            "body": "Ketika lebar ban sekitar 5% dari lebar luar maksimum pelek, transisi dinding samping lebih dekat ke rata dan aliran dapat tetap melekat pada bagian tetesan air mata yang lebih lengkap."
+          },
+          "modernSweetSpot": {
+            "title": "③ Sweet spot jalan modern tanpa kait",
+            "formula": "lebar bagian dalam 23–25 mm dengan ban 28–32 mm",
+            "body": "Pelek modern yang lebih lebar mempersempit jendela teknis tempat bead support, rolling resistance, dan transisi aero bekerja sama. Bagan yang luas tidak dapat menggantikan batas spesifik model."
+          }
+        },
+        "formulaLabel": "Hubungan lebar ban dan lebar luar pelek:",
+        "currentPairing": "Pelek saat ini: {rimWidth} mm lebar bagian dalam + sekitar {rimWidth} mm per sisi = sekitar {rimWidth} mm lebar luar; Lebar ban target aero 105% = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Mode kegagalan yang sering terjadi dan pelajaran lokakarya",
+        "source": "Lokakarya dan riwayat kegagalan purna jual",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · KONDISI RISIKO TINGGI",
+            "title": "Memasang penentu biasa dengan tabung pada pelek tanpa kait → melepas dudukan secara tiba-tiba",
+            "body": "Menambahkan tabung tidak memberikan kekuatan tarik manik yang kurang pada penentu biasa. Dinding lurus tanpa kait masih belum memiliki kait mekanis untuk menahan tekanan dan beban samping.",
+            "rule": ": pelek tanpa kait memerlukan ban dengan persetujuan TLE / tanpa kait."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAP 02 · TABUNG HANCUR",
+            "title": "Menggembungkan tabung TPU ke udara → tonjolan permanen",
+            "body": "Tabung TPU yang tidak diisi dapat menimbulkan bintik-bintik tipis dan tonjolan yang tidak dapat diubah jika dipompa secara berlebihan. Setelah dipasang, dinding yang tidak rata bisa rusak pada perjalanan pertama.",
+            "rule": "Aturan: tetap di bawah 0,3 bar (4,3 PSI) sebelum tabung berada di dalam ban; jangan pernah mengujinya dengan ledakan CO₂ kosong."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · SLOW LEAK",
+            "title": "Membiarkan sealant kering dalam konversi TPU darurat → keausan abrasi",
+            "body": "Lateks dan pasir kering berfungsi seperti amplas pada dinding TPU tipis saat ban menggelinding dan melentur, sering kali menyebabkan kebocoran dalam waktu singkat.",
+            "rule": "Aturan: bersihkan semua sealant dan pasir kering dari casing sebelum memasukkan tabung."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · FRAKTUR DINGIN",
+            "title": "Menggunakan kartrid CO₂ secara agresif → katup TPU rapuh",
+            "body": "Ekspansi CO₂ yang cepat menyebabkan penurunan suhu yang parah. Dasar katup plastik lebih rentan terhadap patah getas di bawah tekanan gas dingin.",
+            "rule": "Aturan: gunakan pompa tangan bila memungkinkan; menggunakan CO₂ dengan regulator dan slow release."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · RIM KARBON HANCUR",
+            "title": "Memaksa ban kencang dengan tuas logam → merusak dinding tanpa pengait",
+            "body": "Bibir lurus tanpa kait tidak mempunyai lengkungan bengkok untuk menyebarkan beban titik. Tuas logam dapat menghancurkan atau mengelupas tepi karbon.",
+            "rule": "Aturan: jangan pernah menggunakan tuas logam; dorong kedua manik ke tengah dengan baik untuk melepaskan lingkar."
+          },
+          "beadPinch": {
+            "number": "TRAP 06 · goyangan dan cubit",
+            "title": "Menjepit bead seat → ban tidak dapat mengunci langkah keselamatan",
+            "body": "Tabung yang terjebak mencegah ban duduk secara merata. Ini bisa goyah di bawah tekanan dan menyebabkan kebocoran perlahan.",
+            "rule": ": berhenti sekitar 1,0 bar, lalu periksa garis pelek seluruhnya sebelum inflasi akhir."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Sistem pelek",
+    "rimSystems": {
+      "hookless": "TSS Tanpa Kait",
+      "hooked": "Ketagihan TC"
+    },
+    "rimInnerWidthLabel": "Lebar bagian dalam pelek",
+    "rimWidthPickerDescription": "Pilih lebar bagian dalam pelek sebenarnya untuk melihat pratinjau penampang dan status kesesuaiannya dengan ban yang dipilih.",
+    "tireWidthPresetsLabel": "Lebar ban",
+    "verdicts": {
+      "recommended": {
+        "badge": "Di dalam jendela yang direkomendasikan",
+        "title": "Pemasangan ini ada di dalam jendela yang direkomendasikan"
+      },
+      "reference": {
+        "badge": "Rentang referensi normal",
+        "title": "Pasangan ini berada di dalam rentang referensi normal"
+      },
+      "critical": {
+        "badge": "Di luar rentang referensi",
+        "title": "Pemasangan ini berada di luar rentang referensi normal"
+      }
+    },
+    "reasons": {
+      "below_minimum": "Tabel lebar ISO dimulai dari lebar ban {allowedMin} mm untuk pelek {allowedMin} mm. {allowedMin} mm yang dipilih berada di bawah batas tersebut.",
+      "above_maximum": "Tabel lebar ISO berakhir pada lebar ban {allowedMax} mm untuk pelek {allowedMax} mm. {allowedMax} mm yang dipilih melebihi batas tersebut.",
+      "recommended_window": "Pemasangan ini berada di dalam jendela rekomendasi {recommendedMin}–{recommendedMin} mm dan rentang normal ISO {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Pasangan ini berada dalam kisaran normal ISO {allowedMin}–{allowedMin} mm; jendela rekomendasinya adalah {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Pemasangan ini berada dalam kisaran normal ISO {allowedMin}–{allowedMin} mm. Tidak ada lebar ban yang direkomendasikan untuk penggunaan ini.",
+      "transitional_rim": "Pemasangan ini berada dalam kisaran normal ISO {allowedMin}–{allowedMin} mm. Aturan rekomendasi yang ada memperlakukan TSS 19 mm sebagai ukuran transisi dan tidak memberikan pasangan terbaik."
+    },
+    "metrics": {
+      "allowedRange": "Kisaran kecocokan normal (ISO)",
+      "recommendedRange": "Jendela yang disarankan",
+      "tireWidth": "Lebar ban (input)",
+      "rimOuterWidthEstimate": "Perkiraan lebar luar pelek (sekitar {wallThickness} mm per sisi)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "lebar luar pelek target aero 105% (lebar ban 1,05)",
+      "aeroTargetTireWidth": "lebar ban target aero 105% (lebar luar pelek × 1,05)"
+    },
+    "resultNote": "Lebar luar pelek diperkirakan dengan menambahkan sekitar 3 mm per sisi ke lebar dalam; profil sebenarnya dan titik terlebar berbeda-beda, jadi gunakan lebar yang ditentukan pembuat pelek. Hasil ini berasal dari model referensi teknik. Periksa dokumentasi pelek, ban, wheelset, dan rangka yang tepat untuk mengetahui batas model, batas tekanan, dan persyaratan pemasangan.",
+    "emptyTitle": "Pilih pasangan untuk melihat pratinjau",
+    "emptyDescription": "Pilih sistem pelek, lebar bagian dalam, dan lebar ban untuk melihat status kesesuaian pasangan yang dipilih.",
+    "loadingTitle": "Menghitung kombinasi ini",
+    "loadingDescription": "Hasil dan diagram bagian akan diperbarui ketika perhitungan teknik selesai.",
+    "diagramTitle": "Skema penampang pelek dan ban",
+    "diagramAlt": "Skema penampang pelek dan ban berdasarkan lebar bagian dalam dan lebar ban saat ini",
+    "diagramNote": "Gambar tersebut menjelaskan proporsi lebar bagian dalam terhadap bodi ban. Ini bukan penampang melintang yang diukur atau pengganti gambar pabrikan.",
+    "diagram": {
+      "badges": {
+        "aero": "105% target aero · model proyek",
+        "critical": "Memasuki pemasangan di luar rentang referensi",
+        "recommended": "Memasukkan pemasangan di dalam jendela yang direkomendasikan",
+        "reference": "Memasuki pasangan dalam rentang referensi"
+      },
+      "stress": {
+        "outward": "Kekuatan menggeser"
+      },
+      "lip": {
+        "tssTitle": "TSS dinding samping lurus (tanpa pengait manik)",
+        "tssDescription": "Retensi bergantung pada dimensi dudukan manik dan kesesuaian manik",
+        "tcTitle": "Kait manik mekanis TC",
+        "tcDescription": "Kait menopang manik · konfirmasi model dan batas tekanan"
+      },
+      "beadCore": {
+        "title": "Inti manik",
+        "description": "Mempertahankan dimensi manik dan mendukung kesesuaian dudukan manik"
+      },
+      "tireLabels": {
+        "critical": "Ban: {tireWidth} mm (di luar rentang pemasangan normal)",
+        "recommended": "Ban: {tireWidth} mm (di dalam jendela yang disarankan untuk digunakan)",
+        "reference": "Ban: {tireWidth} mm (rentang referensi normal)"
+      },
+      "footer": {
+        "critical": "Ban {tireWidth} mm yang dipilih berada di luar kisaran normal ISO ({tireWidth}–{tireWidth} mm) untuk pelek {tireWidth} mm.",
+        "recommended": "Pasangan yang dimasukkan: {rimWidth} mm lebar dalam pelek dan ban {rimWidth} mm berada di dalam jendela yang direkomendasikan ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERT] Catatan kompatibilitas: {tireWidth} mm berada di dalam rentang referensi {tireWidth} mm ({tireWidth}–{tireWidth} mm), di luar jendela pilihan.",
+        "reverseRecommended": "Lebar bagian dalam yang paling sesuai untuk ban ini: {options}. Diagram menunjukkan opsi {options} mm.",
+        "reverseReference": "Tidak ditemukan jendela yang direkomendasikan. Referensi lebar bagian dalam: {options}. Diagram menunjukkan opsi {options} mm.",
+        "empty": "Masukkan lebar yang valid untuk melihat status."
+      }
+    },
+    "examples": {
+      "title": "Contoh kombinasi tetap",
+      "description": "Kombinasi tetap ini menjelaskan label status; hasil di atas diperbarui dengan pilihan Anda saat ini.",
+      "critical": {
+        "title": "Tanpa kait · lebar bagian dalam 25 mm × ban 28 mm",
+        "description": "Tabel ISO memasangkan pelek 25 mm dengan ban 29–71 mm; 28 mm berada di bawah batas tersebut."
+      },
+      "reference": {
+        "title": "Tanpa kait · lebar dalam 21 mm × ban 31 mm",
+        "description": "Tabel ISO memasangkan pelek 21 mm dengan ban 25–65 mm. Ban 31 mm berada dalam kisaran normal, di luar jendela rekomendasi 28–30 mm yang ada."
+      },
+      "recommended": {
+        "title": "Tanpa kait · lebar dalam 25 mm × ban 32 mm",
+        "description": "Ban 32 mm berada dalam rentang ISO normal 29–71 mm dan jendela rekomendasi yang ada yaitu 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Pisahkan TSS dari TC terlebih dahulu",
+        "body": "Kedua input menggunakan tabel lebar nominal yang sama di sini. Persyaratan TSS dan TC bead-seat dan jenis ban tetap harus diperiksa secara terpisah; pasangan lebar tidak memberikan persetujuan pemasangan produk secara pasti."
+      },
+      "nominalWidth": {
+        "title": "Lebar yang dipilih digunakan secara langsung",
+        "body": "Nilai milimeter yang dipilih digunakan langsung sebagai lebar ban; tidak diperlebar lagi untuk lebar bagian dalam pelek. Konfirmasikan pengukuran sebenarnya dan spesifikasi produk untuk pemasangan."
+      },
+      "aeroProjection": {
+        "title": "105% menjelaskan target aero saja",
+        "body": "Hubungannya di sini adalah lebar ban sekitar 105% dari lebar luar pelek; lebar luar pelek yang diperoleh adalah referensi tampilan untuk bentuk aero, bukan hasil khusus model, batas tekanan, atau batas keselamatan retensi manik."
+      }
+    },
+    "checklist": {
+      "title": "Selesaikan pemeriksaan ini sebelum instalasi",
+      "items": {
+        "exactSpecifications": "Verifikasi model pelek, model ban, ETRTO, BSD, dan catatan kompatibilitas pabrikan.",
+        "pressureLimits": "Gunakan batasan paling ketat mulai dari pelek, ban, wheelset, dan sepeda; model ini tidak menghasilkan batas tekanan.",
+        "installationCheck": "Setelah mengembang, periksa garis manik apakah tempat duduknya rata, periksa apakah ada goyangan, dan pastikan jarak bebas rangka dan garpu."
+      }
+    }
+  },
+  "seo": {
+    "title": "Kalkulator Lebar Ban & Pelek: Bagan Kompatibilitas ETRTO 2024",
+    "description": "Temukan lebar bagian dalam ban atau pelek terbaik, periksa rentang ISO 5775 dan simulasikan kesesuaian tanpa kait. Bandingkan grafik ETRTO DT Swiss dan Schwalbe 2024.",
+    "articleSection": "Referensi ukuran ban dan pelek",
+    "articleBody": "Rentang normal dicari dalam matriks lebar sumber ISO 5775-1:2023, sedangkan algoritme proyek memilih satu ukuran terbaik secara terpisah. Pengguna dapat mensimulasikan pasangan pilihan mereka. Tabel TSS dan TC DT Swiss dan bagan kemungkinan kombinasi ETRTO 2024 dari Schwalbe, yang diterbitkan pada Mei 2024, memiliki tab referensi terpisah untuk perbandingan dan atribusi sumber, tanpa peran perhitungan atau sertifikasi produk yang tepat.",
+    "datasetName": "Model referensi rekayasa ban dan pelek dengan matriks perbandingan DT Swiss",
+    "datasetDescription": "Lebar normal dicari dalam matriks sumber ISO 5775-1:2023. Algoritme proyek memilih ukuran terbaik secara terpisah. Tabel DT Swiss adalah data referensi statis yang diterbitkan yang digunakan untuk perbandingan dan atribusi sumber.",
+    "measurementTechnique": "Rentang normal langsung menggunakan matriks lebar ban nominal dan lebar pelek tanpa interpolasi. Ukuran terbaik menggunakan aturan proyek terpisah. Baris DT Swiss ditampilkan sebagai diterbitkan tanpa perhitungan fitment atau interpolasi di bagian referensi tersebut.",
+    "tireWidthVariable": "Lebar ban",
+    "rimWidthVariable": "Lebar internal pelek",
+    "sourceProperty": "Sumber",
+    "sourceDateProperty": "Sumber diperiksa tanggal"
+  },
+  "methodology": {
+    "title": "DT Catatan perbandingan Swiss",
+    "unavailable": "Matriks referensi backend untuk sementara tidak tersedia. Halaman ini membuat metode dan batas keamanan tetap terlihat dan tidak menggantikan nilai perhitungan contoh.",
+    "source": "Sumber: {source}; diperiksa pada {source}.",
+    "provenance": "Dasar penerbitan: {provenance}",
+    "body": "Tabel DT Swiss menunjukkan kombinasi luas dari materi yang dipublikasikan. Baris yang mungkin dan nilai yang diinterpolasi hanyalah referensi perbandingan; mereka tidak menentukan model teknik di atas dan bukan merupakan sertifikasi untuk pelek, ban, atau wheelset tertentu. Ikuti batasan model yang tepat selama instalasi.",
+    "version": "Versi model: {modelVersion}. Batasan di bawah ini berasal dari kontrak backend yang sama.",
+    "limitations": {
+      "modelSpecificCertification": "Ini adalah hasil bagan referensi DT Swiss, bukan sertifikasi untuk ban, model pelek, atau wheelset tertentu.",
+      "possibleReferenceStatus": "Baris yang ditandai mungkin hanya merupakan jangkar referensi; mereka tidak pernah diberi label ulang seperti yang direkomendasikan.",
+      "interpolationProjection": "Lebar yang diinterpolasi adalah proyeksi matematis antara baris bagan dan harus diperiksa berdasarkan spesifikasi pabrikan.",
+      "displayOnlyMetrics": "Lebar ban masukan dan nilai lebar luar pelek target yang diturunkan 105% adalah referensi tampilan, bukan dimensi terukur atau batas keselamatan."
+    }
+  },
+  "standards": {
+    "title": "Standar Produsen",
+    "description": "Tabel berikut menunjukkan kombinasi lebar dalam ban dan pelek DT Swiss untuk sistem hookless (TSS) dan hooked (TC) sebagai referensi perbandingan. Rentangnya merupakan panduan luas dan tidak menggantikan informasi pemasangan untuk model pelek dan ban tertentu; ikuti batasan pabrikan yang berlaku saat memasang.",
+    "recommended": "Kombinasi yang disarankan",
+    "possible": "Kemungkinan kombinasi (referensi)",
+    "legendDescription": "Kombinasi yang disarankan adalah pasangan pilihan DT Swiss. Kemungkinan kombinasi tetap menjadi referensi grafik; sertifikasi tersebut tidak boleh diberi label ulang sebagai rekomendasi atau diperlakukan sebagai sertifikasi khusus model.",
+    "hooklessTitle": "Sisi Lurus Tanpa Kait / Tubeless (TSS)",
+    "hookedTitle": "Kait / Crotchet Tubeless (TC)",
+    "captionHookless": "DT Swiss hookless TSS direkomendasikan dan kemungkinan kombinasi lebar ban ke lebar bagian dalam pelek",
+    "captionHooked": "DT Swiss hooked TC direkomendasikan dan kemungkinan kombinasi lebar ban ke lebar bagian dalam pelek",
+    "headers": {
+      "tireWidthMm": "Lebar ban (mm)",
+      "tireWidthInch": "Lebar ban (inci)",
+      "recommendedRim": "Lebar dalam pelek yang direkomendasikan (mm)",
+      "possibleRim": "Kemungkinan lebar bagian dalam pelek referensi (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Gambar bagan sumber",
+    "hooklessAlt": "DT Swiss hookless TSS rim bagan rekomendasi lebar bagian dalam",
+    "hookedAlt": "DT Swiss doyan TC rim bagan rekomendasi lebar bagian dalam",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "HOOKED (TC)"
+  },
+  "helper": {
+    "noneShown": "Tidak ada"
+  }
+}

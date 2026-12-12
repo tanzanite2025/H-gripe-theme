@@ -900,6 +900,11 @@ func (s *TicketService) persistCustomerServiceMessageWithReplay(
 
 		changedAt := time.Now().UTC()
 		additionalEvents := make([]CustomerServiceRealtimeEvent, 0, 2)
+		if actor.Kind == "agent" && actor.UserID != nil {
+			if _, _, err := ticketRepo.AdvanceCustomerServiceInboxRead(current.ID, *actor.UserID, changedAt); err != nil {
+				return err
+			}
+		}
 		if actor.Kind == "customer" && current.AssignedTo > 0 {
 			state, archiveCleared, err := ticketRepo.RecordCustomerServiceInboxCustomerMessageWithState(
 				current.ID,

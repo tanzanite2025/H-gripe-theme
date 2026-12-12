@@ -83,7 +83,7 @@
 
     <dl v-if="selectedVariantWeight" class="selected-sku-facts" aria-live="polite" aria-atomic="true">
       <div class="selected-sku-fact-pill">
-        <dt>Weight</dt>
+        <dt>{{ String(props.locale || '').toLowerCase().startsWith('zh') ? '履约重量' : 'Shipping weight' }}</dt>
         <dd>{{ selectedVariantWeight }}g</dd>
       </div>
     </dl>
@@ -105,9 +105,10 @@ const props = withDefaults(defineProps<{
   variantOptionGroups: ProductVariantOptionGroup[]
   customOptionGroups?: ProductCustomOptionGroup[]
   currency?: string
+  locale?: string
   selectedVariantId: number | null
   selectedVariantWeight: number | null
-}>(), { customOptionGroups: () => [], currency: 'USD' })
+}>(), { customOptionGroups: () => [], currency: 'USD', locale: 'en' })
 
 const emit = defineEmits<{
   (event: 'select-option', payload: { slug: string; value: string }): void
@@ -228,6 +229,9 @@ const formatPriceDelta = (minor: number) => {
 
 .variant-option-button--visual {
   min-width: 0;
+  height: auto;
+  min-height: 2.55rem;
+  padding: 0.25rem 0.5rem;
 }
 
 .variant-option-swatch {
@@ -244,6 +248,8 @@ const formatPriceDelta = (minor: number) => {
 }
 
 .variant-option-swatch--image {
+  width: 2rem;
+  height: 2rem;
   background: var(--tz-surface-subtle);
 }
 

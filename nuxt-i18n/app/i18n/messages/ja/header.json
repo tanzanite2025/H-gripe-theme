@@ -27,16 +27,24 @@
     "optionsLabel": "言語を選択"
   },
   "globalNavigationTransition": {
-    "ariaLabel": "Global content navigation",
-    "optionsLabel": "Choose a destination",
-    "trigger": "Open content navigation",
-    "triggerBody": "Choose Products, FAQ, Pages, or Blog.",
+    "ariaLabel": "コンテンツ検索メニュー",
+    "optionsLabel": "検索先を選択",
+    "trigger": "検索オプションを開く",
+    "triggerBody": "商品、よくある質問、ページ、ブログから選択できます。",
+    "afterSalesTitle": "アフターサービス",
+    "afterSalesDescription": "返品、保証、アフターサービスについてご確認ください。",
+    "afterSalesAction": "詳しく見る",
+    "contactSupportPrompt": "購入についてご不明な点がありますか？お気軽にお問い合わせください。",
+    "contactSupportAction": "サポートに問い合わせる",
     "options": {
-      "pages": "Pages",
-      "productsDescription": "商品名やキーワードから商品を探せます。",
-      "faqDescription": "よくある質問と回答を検索できます。",
-      "pagesDescription": "ページ名、キーワード、URLからページを探せます。",
-      "blogDescription": "ブログの記事やカテゴリを閲覧できます。"
+      "products": "商品",
+      "faq": "よくある質問",
+      "pages": "ページ",
+      "blog": "ブログ",
+      "productsDescription": "商品名やキーワードで商品を検索します。",
+      "faqDescription": "よくある質問と回答を検索します。",
+      "pagesDescription": "タイトル、キーワード、URLでページを検索します。",
+      "blogDescription": "ブログの記事やトピックを閲覧します。"
     }
   }
 }

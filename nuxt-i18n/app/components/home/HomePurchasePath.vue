@@ -104,15 +104,16 @@
 </template>
 
 <script setup lang="ts">
-import { ref, useLocalePath } from '#imports'
+import { computed, ref, useI18n, useLocalePath } from '#imports'
 import {
-  homePurchasePathSection,
+  createHomePurchasePathSection,
   type HomePurchasePathCard,
 } from '~/utils/homePurchasePath'
 
+const { t } = useI18n()
 const localePath = useLocalePath()
 const contactServiceOpen = ref(false)
-const section = homePurchasePathSection
+const section = computed(() => createHomePurchasePathSection(t))
 
 const handleCardAction = (card: HomePurchasePathCard) => {
   if (card.kind === 'contact-service') {

@@ -1,22 +1,19 @@
 <template>
   <AdminFormSection id="spokes-product-specification" title="辐条产品规格" description="只记录 SAPIM 对该型号公开的产品事实；没有可靠资料的字段留空。">
     <div class="grid gap-4 md:grid-cols-3">
-      <AdminFormField label="制造商型号" required>
-        <Input v-model="specification.model_name" :disabled="locked" placeholder="例如 CX-Ray" />
-      </AdminFormField>
-      <AdminFormField label="官方 MPN" description="仅填写 SAPIM 明确公布的零件编号。">
+      <AdminFormField label="官方 MPN" description-on-demand description="仅填写 SAPIM 明确公布的零件编号。">
         <Input v-model="specification.manufacturer_part_number" :disabled="locked" />
       </AdminFormField>
-      <AdminFormField label="制造商系列" description="例如 Aero spokes、Butted spokes 或 Basic spokes。">
+      <AdminFormField label="制造商系列" description-on-demand description="例如 Aero spokes、Butted spokes 或 Basic spokes。">
         <Input v-model="specification.manufacturer_family" :disabled="locked" />
       </AdminFormField>
       <AdminFormField label="材质">
         <Input v-model="specification.material" :disabled="locked" />
       </AdminFormField>
-      <AdminFormField label="Middle strength 最小值" description="单位 N/mm²，保留制造商原字段口径。">
+      <AdminFormField label="Middle strength 最小值" description-on-demand description="单位 N/mm²，保留制造商原字段口径。">
         <Input v-model="specification.middle_strength_minimum_n_per_mm2" :disabled="locked" type="number" min="0" step="any" inputmode="decimal" />
       </AdminFormField>
-      <AdminFormField label="Middle strength 最大值" description="单一值时最小值与最大值相同。">
+      <AdminFormField label="Middle strength 最大值" description-on-demand description="单一值时最小值与最大值相同。">
         <Input v-model="specification.middle_strength_maximum_n_per_mm2" :disabled="locked" type="number" min="0" step="any" inputmode="decimal" />
       </AdminFormField>
       <AdminFormField label="制造商说明" class="md:col-span-3">
@@ -60,7 +57,7 @@
     </div>
 
     <div class="mt-6 grid gap-4 md:grid-cols-2">
-      <AdminFormField label="颜色选项" description="逗号分隔；只录入该型号已核实的颜色。">
+      <AdminFormField label="颜色选项" description-on-demand description="逗号分隔；只录入该型号已核实的颜色。">
         <Input v-model="specification.color_options" :disabled="locked" />
       </AdminFormField>
       <AdminFormField label="制造商选项">
@@ -72,7 +69,7 @@
       <AdminFormField label="制造商宣称">
         <Input v-model="specification.manufacturer_claims" :disabled="locked" />
       </AdminFormField>
-      <AdminFormField label="官方来源 URL" class="md:col-span-2" description="每行或以逗号分隔；只记录可公开核验的官方页面。">
+      <AdminFormField label="官方来源 URL" class="md:col-span-2" description-on-demand description="每行或以逗号分隔；只记录可公开核验的官方页面。">
         <Textarea v-model="specification.source_urls" :disabled="locked" class="min-h-20" />
       </AdminFormField>
     </div>

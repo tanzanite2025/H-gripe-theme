@@ -1,0 +1,309 @@
+{
+  "title": "Hur man väljer rätt däck",
+  "tabs": {
+    "ariaLabel": "Däck- och fälgguidesektioner",
+    "calculation": "Beräkning",
+    "simulation": "Simulering",
+    "reference": "DT Schweizisk referens",
+    "schwalbeReference": "Schwalbe referens"
+  },
+  "schwalbeReference": {
+    "title": "Schwalbe däck och innerfälg bredd referens",
+    "source": "Publicerad av Schwalbe · ETRTO 2024 · maj 2024",
+    "description": "Denna tabell listar möjliga kombinationer av däckbredder och inre fälgbredder för jämförelse. De angivna storlekarna är möjliga breddpar, snarare än lika passande val. Se beräkningsfliken för bästa storlek.",
+    "hooklessTitle": "Däckkrav för krokfria / raka sidofälgar",
+    "hooklessRestriction": "Kroklösa eller raka sidofälgar får endast kombineras med TLE / TLR-däck (Tubeless Easy / Tubeless Ready), oavsett om de används slanglösa eller med slang. Det gäller MTB, grus/cross, city/touring och landsvägscyklar.",
+    "tableCaption": "Schwalbe / ETRTO 2024 möjliga breddkombinationer",
+    "tireWidthHeader": "Däckbredd (mm)",
+    "rimWidthHeader": "Möjlig inre fälgbredd (mm)",
+    "manufacturerNote": "Originalanmärkning: Tänk alltid på specifikationer för maximalt lufttryck och däcktyp (Tubeless / Tube Type) från fälgtillverkaren.",
+    "originalPageTitle": "Original PDF-diagram",
+    "originalPageAlt": "Schwalbes ETRTO 2024 möjliga kombinationer av däck- och innerfälgbredd: 13 däckbreddsrader, 19 fälgbreddskolumner, krav på krokfria däck och publiceringsdatumet 05/2024",
+    "originalPageCaption": "Original Schwalbe diagram · ETRTO Standard 2024 · 05/2024",
+    "datasetName": "Schwalbe publicerade ETRTO 2024 möjliga kombinationer av däck och innerfälgbredd",
+    "datasetDescription": "Tretton möjliga kombinationsrader transkriberade från Schwalbes PDF från maj 2024, som täcker 20–132 mm däckbredder och 15–100 mm inre fälgbredder. Denna referens behåller det ursprungliga kravet på kroklös TLE / TLR och tillverkarens anmärkning."
+  },
+  "engineering": {
+    "eyebrow": "Förhandsvisning av parning",
+    "title": "Simulering av däck och fälgpassning",
+    "description": "Välj ett fälgsystem, inre bredd och däckbredd för att se proportionerna och passformsstatusen för det paret. Monteringsregler matchas automatiskt och diagrammet behåller dina valda mått.",
+    "sourceBadge": "Tvärsnitt och passformsstatus",
+    "board": {
+      "statusSource": "Breddparning: ISO 5775-1:2023 · Diagram visar din valda kombination",
+      "status": {
+        "badges": {
+          "critical": "[VARNING] Modellblock · utanför referensintervall",
+          "recommended": "[OK] OPTIMAL SWEET SPOT",
+          "reference": "[VARNING] ALERT · TOLERANSOMRÅDE"
+        },
+        "criticalBelow": "MODELLBLOCK: {tireWidth} mm-däcket ligger under modellens {tireWidth} mm startlinje för en {tireWidth} mm fälg, så detta resultat bör inte användas som installationsgodkännande. Ett kroklöst system kräver också den exakta fälg- och däcktillverkarens TLE / kroklösa kompatibilitetskontroll.",
+        "criticalAbove": "MODELLBLOCK: {tireWidth} mm-däcket överskrider modellens {tireWidth} mm-gräns för en {tireWidth} mm fälg, så detta resultat bör inte användas som installationsgodkännande. Kontrollera de exakta gränserna för fälg, däck och ram från deras tillverkare.",
+        "recommended": "{rimWidth} mm fälgen och {rimWidth}C-däcket sitter innanför modellens rekommenderade fönster ({rimWidth}–{rimWidth} mm), vilket ger vulsten en jämn belastning och en stabilare sektionsövergång.",
+        "reference": "{rimWidth} mm fälgen och {rimWidth}C-däcket sitter inom det tekniska referensintervallet ({rimWidth}–{rimWidth} mm), utanför den föredragna sweet spot. Respektera {rimWidth} bartryckgränsen och kontrollera den exakta modelldokumentationen.",
+        "empty": "Ange en giltig heltalsdäckbredd för att se säkerhetstillståndet."
+      },
+      "metrics": {
+        "pressureLabel": "Tryckreferens",
+        "pressureNote": "Endast modellreferens · inte en fälg- eller däcktillverkares gräns",
+        "tubeLabel": "Rekommenderad innerslang",
+        "certificationLabel": "Krav på däckkompatibilitet",
+        "certification": {
+          "hookless": "Kontrollera TLE / kroklös kompatibilitet",
+          "hooked": "Kontrollera TC/clincher-kompatibilitet"
+        },
+        "certificationNote": {
+          "hookless": "Följ den exakta fälg- och däcktillverkarens dokumentation",
+          "hooked": "Följ den exakta fälg- och däcktillverkarens dokumentation"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (eller Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (eller Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (eller Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Snö-/fat-bike-slang anpassad till den exakta däckstorleken"
+        }
+      },
+      "aero": {
+        "title": "Aero-genombrott: 105 % spolregel och däckbreddsberäkning",
+        "source": "JOSH POERTNER / SILCA vindtunnelprincip",
+        "intro": "ISO 5775 och ETRTO utgör grunden för normal dimensionell montering. Aeromålet hjälper till att välja en bästa bredd. Förhållandet 105 % gäller endast upp till 30C, och det angivna millimetervärdet används direkt som däckbredd.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Glödlampsdäckets flygfel",
+            "formula": "Däck bredare än fälgens maximala yttre bredd",
+            "body": "Skuldran rullar utåt, flödet separeras tidigt och fälgen förlorar mycket av sin aerofördel. Sidvindsvaret kan också bli mindre stabilt."
+          },
+          "ruleOf105": {
+            "title": "② 105 % aero spolregeln",
+            "formula": "Däckbredd ≈ maximal yttre fälgbredd × 1,05",
+            "body": "När däcket är cirka 5 % bredare än fälgens maximala yttre bredd, är sidoväggsövergången närmare flush och flödet kan förbli fäst till en mer komplett droppsektion."
+          },
+          "modernSweetSpot": {
+            "title": "③ Den moderna kroklösa road sweet spot",
+            "formula": "23–25 mm innerbredd med ett 28–32 mm däck",
+            "body": "Moderna bredare fälgar smalnar av det tekniska fönstret där pärlstöd, rullmotstånd och aeroövergång samverkar. Ett brett diagram kan inte ersätta en modellspecifik gräns."
+          }
+        },
+        "formulaLabel": "Däckbredd och fälg yttre breddförhållande:",
+        "currentPairing": "Nuvarande fälg: {rimWidth} mm inre bredd + ca {rimWidth} mm per sida = ca {rimWidth} mm yttre bredd; 105 % aeromåldäckbredd = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Frekventa fellägen och workshoplektioner",
+        "source": "Verkstads- och eftermarknadsfelhistorik",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · HÖGRISKTILLSTÅND",
+            "title": "Att sätta en vanlig clincher med ett rör på en krokfri fälg → plötsligt lossande",
+            "body": "Att lägga till ett rör ger inte en vanlig clincher den pärldraghållfasthet den saknar. En rak kroklös vägg har fortfarande ingen mekanisk krok för att motstå tryck och sidobelastning.",
+            "rule": "Regel: en kroklös fälg kräver ett däck med TLE/kroklöst godkännande."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAP 02 · FÖRSTÅDET RÖR",
+            "title": "Blås upp ett TPU-rör i luften → permanenta utbuktningar",
+            "body": "Ett obelastat TPU-rör kan utveckla irreversibla tunna fläckar och utbuktningar när det är överuppblåst. När den väl har installerats kan den ojämna väggen gå sönder på första åkturen.",
+            "rule": "Regel: håll dig under 0,3 bar (4,3 PSI) innan slangen är inuti däcket; Testa den aldrig med en tom CO₂-bläst."
+          },
+          "oldSealantResidue": {
+            "number": "TRAP 03 · LÅNGSAM LÄCKA",
+            "title": "Lämnar torkat tätningsmedel i en nödsituation TPU-omvandling → slitage",
+            "body": "Torkad latex och grus fungerar som sandpapper mot en tunn TPU-vägg när däcket rullar och böjer sig, vilket ofta orsakar en läcka inom en kort resa.",
+            "rule": "Regel: torka av allt torkat tätningsmedel och sand från höljet innan du sätter in röret."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAP 04 · KALLFRAKTUR",
+            "title": "Använda en CO₂-patron aggressivt → spröd TPU-ventil",
+            "body": "Snabb CO₂-expansion skapar ett kraftigt temperaturfall. Plastventilbasen är mer känslig för spröda frakturer under den kalla gaspulsen.",
+            "rule": "Regel: använd en handpump när det är möjligt; använd CO₂ med en regulator och en långsam frisättning."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · FÖRSTÅD KOLFÄLG",
+            "title": "Tvinga ett tätt däck med en metallspak → skadad krokfri vägg",
+            "body": "En rak kroklös läpp har ingen krokkurva för att sprida en punktbelastning. En metallspak kan krossa eller delaminera kolkanten.",
+            "rule": "Regel: använd aldrig en metallspak; tryck in båda pärlorna i mitten för att frigöra omkretsen."
+          },
+          "beadPinch": {
+            "number": "TRAP 06 · VINGLA OCH NYPA",
+            "title": "Klämning av vulstsätet → däcket kan inte låsa sig i säkerhetssteget",
+            "body": "En instängd slang förhindrar att däcket sitter jämnt. Den kan vingla under tryck och utveckla en långsam läcka.",
+            "rule": "Regel: stanna runt 1,0 bar, inspektera sedan fälglinjen hela vägen runt innan den slutliga uppblåsningen."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Fälgsystem",
+    "rimSystems": {
+      "hookless": "Kroklös TSS",
+      "hooked": "Hooked TC"
+    },
+    "rimInnerWidthLabel": "Fälgens inre bredd",
+    "rimWidthPickerDescription": "Välj den faktiska inre fälgbredden för att förhandsgranska dess tvärsnitt och passform med det valda däcket.",
+    "tireWidthPresetsLabel": "Däckbredd",
+    "verdicts": {
+      "recommended": {
+        "badge": "Inuti rekommenderat fönster",
+        "title": "Denna sammankoppling är i det rekommenderade fönstret"
+      },
+      "reference": {
+        "badge": "Normalt referensintervall",
+        "title": "Denna parning ligger inom det normala referensintervallet"
+      },
+      "critical": {
+        "badge": "Utanför referensintervall",
+        "title": "Denna parning ligger utanför det normala referensintervallet"
+      }
+    },
+    "reasons": {
+      "below_minimum": "ISO-breddtabellen börjar vid {allowedMin} mm däckbredd för en {allowedMin} mm fälg. Den valda {allowedMin} mm ligger under den gränsen.",
+      "above_maximum": "ISO-breddstabellen slutar på {allowedMax} mm däckbredd för en {allowedMax} mm fälg. Den valda {allowedMax} mm överskrider den gränsen.",
+      "recommended_window": "Denna parning finns i rekommendationsfönstret {recommendedMin}–{recommendedMin} mm och ISO-normalområdet {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Denna parning ligger inom ISO-normalområdet {allowedMin}–{allowedMin} mm; rekommendationsfönstret är {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "Denna parning ligger inom ISO-normalområdet {allowedMin}–{allowedMin} mm. Ingen rekommenderad däckbredd finns tillgänglig för denna användning.",
+      "transitional_rim": "Denna parning ligger inom ISO-normalområdet {allowedMin}–{allowedMin} mm. Befintliga rekommendationsregler behandlar 19 mm TSS som en övergångsstorlek och ger ingen bästa parning."
+    },
+    "metrics": {
+      "allowedRange": "Normal passform (ISO)",
+      "recommendedRange": "Rekommenderat fönster",
+      "tireWidth": "Däckbredd (ingång)",
+      "rimOuterWidthEstimate": "Beräknad ytterbredd på fälgen (cirka {wallThickness} mm per sida)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "105 % aero-målfälgens yttre bredd (däckbredd ÷ 1,05)",
+      "aeroTargetTireWidth": "105 % aeromåldäckbredd (yttre fälgbredd × 1,05)"
+    },
+    "resultNote": "Fälgens yttre bredd uppskattas genom att lägga till cirka 3 mm per sida till inre bredd; faktiska profiler och bredaste punkter varierar, så använd fälgtillverkarens angivna bredd. Detta resultat kommer från den tekniska referensmodellen. Kontrollera den exakta dokumentationen för fälg, däck, hjuluppsättning och ram för modellgränser, tryckgränser och installationskrav.",
+    "emptyTitle": "Välj en parning för att förhandsgranska",
+    "emptyDescription": "Välj ett fälgsystem, inre bredd och däckbredd för att se den valda parningens passformsstatus.",
+    "loadingTitle": "Beräknar denna kombination",
+    "loadingDescription": "Resultatet och sektionsdiagrammet kommer att uppdateras när den tekniska beräkningen är klar.",
+    "diagramTitle": "Schematiskt tvärsnitt av fälg och däck",
+    "diagramAlt": "Schematisk fälg och däcktvärsnitt baserat på aktuell inre bredd och däckbredd",
+    "diagramNote": "Ritningen förklarar förhållandet mellan inre bredd och däckkropp. Det är inte ett uppmätt tvärsnitt eller en ersättning för en tillverkarritning.",
+    "diagram": {
+      "badges": {
+        "aero": "105 % aeromål · projektmodell",
+        "critical": "Angav parning utanför referensintervall",
+        "recommended": "Angav parning i rekommenderat fönster",
+        "reference": "Angav parning inom referensintervall"
+      },
+      "stress": {
+        "outward": "Frigörande kraft"
+      },
+      "lip": {
+        "tssTitle": "TSS rak sidovägg (ingen pärlkrok)",
+        "tssDescription": "Retention är beroende av pärlsätets dimensioner och pärlpassning",
+        "tcTitle": "TC mekanisk pärlkrok",
+        "tcDescription": "Krok stöder vulsten · bekräfta modell och tryckgränser"
+      },
+      "beadCore": {
+        "title": "Pärlkärna",
+        "description": "Bibehåller pärldimensioner och stödjer pärlsätepassform"
+      },
+      "tireLabels": {
+        "critical": "Däck: {tireWidth} mm (utanför normalt monteringsområde)",
+        "recommended": "Däck: {tireWidth} mm (inuti den här användningens rekommenderade fönster)",
+        "reference": "Däck: {tireWidth} mm (normalt referensintervall)"
+      },
+      "footer": {
+        "critical": "Det valda {tireWidth} mm-däcket ligger utanför ISO-normalområdet ({tireWidth}–{tireWidth} mm) för en {tireWidth} mm fälg.",
+        "recommended": "Angett parning: {rimWidth} mm fälg inre bredd och {rimWidth} mm däck är innanför det rekommenderade fönstret ({rimWidth}–{rimWidth} mm).",
+        "reference": "[VARNING] Kompatibilitetsnotering: {tireWidth} mm ligger inom {tireWidth} mm referensintervall ({tireWidth}–{tireWidth} mm), utanför det föredragna fönstret.",
+        "reverseRecommended": "Bäst passande inre bredder för detta däck: {options}. Diagrammet visar alternativet {options} mm.",
+        "reverseReference": "Inget rekommenderat fönster hittades. Referens inre bredder: {options}. Diagrammet visar alternativet {options} mm.",
+        "empty": "Ange en giltig bredd för att se status."
+      }
+    },
+    "examples": {
+      "title": "Exempel på fasta kombinationer",
+      "description": "Dessa fasta kombinationer förklarar statusetiketterna; resultatet ovan uppdateras med ditt nuvarande val.",
+      "critical": {
+        "title": "Krokfri · 25 mm inre bredd × 28 mm däck",
+        "description": "ISO-bordet parar en 25 mm fälg med 29–71 mm däck; 28 mm är under den gränsen."
+      },
+      "reference": {
+        "title": "Krokfri · 21 mm inre bredd × 31 mm däck",
+        "description": "ISO-bordet parar en 21 mm fälg med 25–65 mm däck. Ett 31 mm däck ligger inom det normala området, utanför det befintliga 28–30 mm rekommendationsfönstret."
+      },
+      "recommended": {
+        "title": "Krokfri · 25 mm inre bredd × 32 mm däck",
+        "description": "Ett 32 mm däck ligger inom både ISO-normalområdet 29–71 mm och det befintliga rekommendationsfönstret på 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Separera TSS från TC först",
+        "body": "Båda ingångarna använder samma nominella breddtabell här. Kraven på TSS och TC vulstsäte och däcktyp måste fortfarande kontrolleras separat; en breddparning ger inte exakt produktinstallationsgodkännande."
+      },
+      "nominalWidth": {
+        "title": "Vald bredd används direkt",
+        "body": "Det valda millimetervärdet används direkt som däckbredd; den breddas inte igen för fälgens inre bredd. Bekräfta faktiska mått och produktspecifikationer för installation."
+      },
+      "aeroProjection": {
+        "title": "105 % förklarar endast ett flygmål",
+        "body": "Förhållandet här är däckbredden på cirka 105 % av fälgens yttre bredd; den härledda ytterbredden på fälgen är en visningsreferens för aeroform, inte ett modellspecifikt resultat, tryckgräns eller säkerhetsgräns för pärlhållning."
+      }
+    },
+    "checklist": {
+      "title": "Slutför dessa kontroller före installationen",
+      "items": {
+        "exactSpecifications": "Verifiera fälgmodell, däckmodell, ETRTO, BSD och tillverkarens kompatibilitetsanmärkningar.",
+        "pressureLimits": "Använd den strängaste gränsen från fälg, däck, hjulset och cykel; denna modell genererar ingen tryckgräns.",
+        "installationCheck": "Efter uppblåsning, kontrollera att vulstlinjen sitter jämnt, inspektera för vingling och bekräfta spelet mellan ram och gaffel."
+      }
+    }
+  },
+  "seo": {
+    "title": "Däck- och fälgbreddskalkylator: ETRTO 2024-kompatibilitetstabell",
+    "description": "Hitta den bästa inre däcks- eller fälgbredden, kontrollera ISO 5775-intervallen och simulera krokfri passform. Jämför DT Swiss och Schwalbes ETRTO 2024-diagram.",
+    "articleSection": "Referens för däck och fälgstorlek",
+    "articleBody": "Normala intervall slås upp i ISO 5775-1:2023 källbreddsmatrisen, medan projektalgoritmen väljer en bästa storlek separat. Användare kan simulera sin valda parkoppling. DT Swiss TSS- och TC-tabeller och Schwalbes ETRTO 2024-diagram över möjliga kombinationer, publicerade i maj 2024, har separata referensflikar för jämförelse och källatillskrivning, utan en beräkningsroll eller exakt produktcertifiering.",
+    "datasetName": "Däck- och fälgteknisk referensmodell med DT Swiss jämförelsematris",
+    "datasetDescription": "Normala bredder slås upp i ISO 5775-1:2023 källmatrisen. Projektalgoritmen väljer en bästa storlek separat. DT Swiss-tabeller är statiska publicerade referensdata som används för jämförelse och källattribution.",
+    "measurementTechnique": "Normala intervall använder direkt matrisen för nominell däckbredd och fälgbredd utan interpolation. Bästa storlekar använder separata projektregler. DT Swiss-rader visas som publicerade utan anpassningsberäkning eller interpolation i det referensavsnittet.",
+    "tireWidthVariable": "Däckbredd",
+    "rimWidthVariable": "Fälgens inre bredd",
+    "sourceProperty": "Källa",
+    "sourceDateProperty": "Källa kontrollerad datum"
+  },
+  "methodology": {
+    "title": "DT schweizisk jämförelsenota",
+    "unavailable": "Backend-referensmatrisen är tillfälligt otillgänglig. Sidan håller metoden och säkerhetsgränserna synliga och ersätter inte exempel på beräkningsvärden.",
+    "source": "Källa: {source}; kollade på {source}.",
+    "provenance": "Publicerad grund: {provenance}",
+    "body": "DT Swiss-tabellen visar breda kombinationer från det publicerade materialet. Möjliga rader och interpolerade värden är endast jämförelsereferenser; de bestämmer inte vilken teknisk modell ovan och är inte certifierade för en specifik fälg, däck eller hjulset. Följ de exakta modellgränserna under installationen.",
+    "version": "Model version: {modelVersion}. The limitations below come from the same backend contract.",
+    "limitations": {
+      "modelSpecificCertification": "Detta är ett DT Swiss referensdiagramresultat, inte certifiering för ett specifikt däck, fälgmodell eller hjulset.",
+      "possibleReferenceStatus": "Rader markerade som möjliga är endast referensankare; de är aldrig ommärkta enligt rekommendationen.",
+      "interpolationProjection": "Interpolerade bredder är matematiska projektioner mellan kartrader och måste kontrolleras mot tillverkarens exakta specifikationer.",
+      "displayOnlyMetrics": "Den ingående däckbredden och det 105 % härledda målvärdet för fälgens yttre bredd är displayreferenser, inte uppmätta dimensioner eller säkerhetsgränser."
+    }
+  },
+  "standards": {
+    "title": "Tillverkarstandarder",
+    "description": "Följande tabeller visar kombinationer av DT Swiss däck och fälg inre bredd för kroklösa (TSS) och krokfria (TC) system som en jämförelsereferens. Deras sortiment är bred vägledning och ersätter inte monteringsinformation för en specifik fälg- och däckmodell; följ tillverkarens gränser vid installation.",
+    "recommended": "Rekommenderad kombination",
+    "possible": "Möjlig kombination (referens)",
+    "legendDescription": "Rekommenderade kombinationer är DT Swiss föredragna parningar. Möjliga kombinationer förblir diagramreferenser; de får inte märkas om som rekommendationer eller behandlas som modellspecifik certifiering.",
+    "hooklessTitle": "Hookless / Tubeless Straight Side (TSS)",
+    "hookedTitle": "Hooked / Tubeless Crotchet (TC)",
+    "captionHookless": "DT Swiss krokfri TSS rekommenderas och möjliga kombinationer av däckbredd till fälg inre bredd",
+    "captionHooked": "DT Swiss Hooked TC rekommenderas och möjliga kombinationer av däckbredd till fälg inre bredd",
+    "headers": {
+      "tireWidthMm": "Däckbredd (mm)",
+      "tireWidthInch": "Däckbredd (tum)",
+      "recommendedRim": "Rekommenderad inre fälgbredd (mm)",
+      "possibleRim": "Möjlig referensfälg inre bredd (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Källdiagrambilder",
+    "hooklessAlt": "DT Swiss krokfri TSS-fälg rekommendationstabell för inre bredd",
+    "hookedAlt": "DT Swiss hooked TC-fälg rekommendationstabell för inre bredd",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "HOOKED (TC)"
+  },
+  "helper": {
+    "noneShown": "Ingen"
+  }
+}

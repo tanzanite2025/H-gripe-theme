@@ -1,0 +1,106 @@
+{
+  "title": "Standard Ketegangan Jejari Roda",
+  "intro": {
+    "before": "Ketegangan adalah jiwa roda. Kami menyesuaikan ketegangan berdasarkan",
+    "riderWeight": "Berat Penunggang",
+    "betweenRiderAndUsage": ",",
+    "usage": "Penggunaan",
+    "betweenUsageAndRim": ", dan",
+    "rimMaterial": "Bahan Rim",
+    "after": "untuk mengimbangi kekakuan, ketahanan, dan keselesaan."
+  },
+  "image": {
+    "alt": "Taburan Ketegangan Jejari Roda",
+    "caption": "Bengkel: Rujukan Pengagihan Ketegangan"
+  },
+  "assemblyLink": "Semak panduan pemasangan set roda",
+  "weight": {
+    "title": "Kesan Berat Penunggang",
+    "items": [
+      {
+        "label": "Beban Statik:",
+        "body": "Apabila penunggang basikal dengan berat 75 kg menunggang roda, ketegangan pada jejari atas meningkat kira-kira 15%, manakala ketegangan pada jejari bawah berkurangan semasa kitaran nyah ketegangan."
+      },
+      {
+        "label": "Penunggang basikal lebih berat:",
+        "body": "Penunggang basikal yang lebih berat memerlukan ketegangan garis dasar yang lebih tinggi dan jejari yang lebih tebal (14G) untuk mengelakkan jejari daripada menjadi kendur, yang boleh menyebabkan kegagalan keletihan."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Standard mengikut Penggunaan",
+    "items": [
+      {
+        "label": "Lumba Jalan Raya",
+        "body": "Fokus kekakuan tinggi. 120-130kgf (Drive Side)."
+      },
+      {
+        "label": "MTB / Kelikir",
+        "body": "Fokus ketahanan. Ketegangan yang lebih rendah sedikit untuk pematuhan dan penyerapan impak."
+      },
+      {
+        "label": "Lawatan / Ulang-alik",
+        "body": "Fokus kebolehpercayaan. Ketegangan sederhana, jejari lebih tebal."
+      }
+    ]
+  },
+  "table": {
+    "title": "Disyorkan Ketegangan Sisi Pemacu (kgf)",
+    "unit": "Unit: kgf",
+    "headers": {
+      "riderWeight": "Berat Penunggang",
+      "road": "Lumba Jalan Raya",
+      "mtb": "MTB",
+      "touring": "Melancong"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Nota:",
+    "note": "Ini adalah nilai garis dasar untuk jejari Drive-Side. Ketegangan Bukan Bahagian Pemacu biasanya 60-70% dari Bahagian Pemacu, ditentukan oleh geometri hab. Ketegangan maksimum untuk rim Karbon biasanya ~135kgf; Rim aloi ~125kgf."
+  },
+  "process": {
+    "title": "Proses Pembinaan Bengkel Kami",
+    "steps": [
+      {
+        "title": "1. Pengiraan Garis Dasar",
+        "body": "Tentukan julat tegangan asas berdasarkan klasifikasi Berat Rider."
+      },
+      {
+        "title": "2. Pelarasan Penggunaan",
+        "body": "Laraskan untuk kekakuan (Jalan) atau pematuhan (MTB)."
+      },
+      {
+        "title": "3. Semakan had tegangan jejari maksimum",
+        "body": "Pastikan sasaran tidak melebihi Had Rim (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Melegakan Tekanan & Mengimbangi",
+        "body": "Kitaran penyahtegasan berulang untuk memastikan ketegangan tidak berkurangan selepas tunggangan pertama."
+      }
+    ]
+  }
+}

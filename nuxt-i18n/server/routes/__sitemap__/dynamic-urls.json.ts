@@ -6,6 +6,12 @@ type ProductSitemapRecord = {
   slug?: string
   locale?: string
   updated_at?: string
+  product_category_id?: number | string | null
+  product_category_slug?: string
+  product_category?: {
+    id?: number | string
+    slug?: string
+  } | null
 }
 
 type PostSitemapRecord = {
@@ -23,6 +29,9 @@ type FAQPageSitemapRecord = {
 }
 
 type ProductCategorySitemapRecord = {
+  id?: number | string
+  parent_id?: number | string | null
+  slug?: string
   route_path?: string
   locale?: string
   updated_at?: string
@@ -251,6 +260,68 @@ const flattenCategories = (tree: ProductCategorySitemapRecord[]) => {
   return categories
 }
 
+const publicProductCategoryVisibility = (categories: ProductCategorySitemapRecord[]) => {
+  const categoriesByID = new Map<number, ProductCategorySitemapRecord>()
+  for (const category of categories) {
+    const categoryID = Number(category.id)
+    if (Number.isInteger(categoryID) && categoryID > 0) {
+      categoriesByID.set(categoryID, category)
+    }
+  }
+
+  const visibleCategoryIDs = new Set<number>()
+  const hiddenCategoryIDs = new Set<number>()
+  const hasPublicAncestorPath = (categoryID: number, visitedIDs: Set<number>): boolean => {
+    if (visibleCategoryIDs.has(categoryID)) return true
+    if (hiddenCategoryIDs.has(categoryID) || visitedIDs.has(categoryID)) return false
+
+    const category = categoriesByID.get(categoryID)
+    if (!category) return false
+
+    const parentID = category.parent_id == null ? 0 : Number(category.parent_id)
+    if (!Number.isInteger(parentID) || parentID <= 0) {
+      visibleCategoryIDs.add(categoryID)
+      return true
+    }
+
+    visitedIDs.add(categoryID)
+    const isPathVisible = hasPublicAncestorPath(parentID, visitedIDs)
+    visitedIDs.delete(categoryID)
+    if (isPathVisible) visibleCategoryIDs.add(categoryID)
+    else hiddenCategoryIDs.add(categoryID)
+    return isPathVisible
+  }
+
+  for (const categoryID of categoriesByID.keys()) {
+    hasPublicAncestorPath(categoryID, new Set<number>())
+  }
+
+  const visibleCategorySlugs = new Set<string>()
+  for (const categoryID of visibleCategoryIDs) {
+    const slug = String(categoriesByID.get(categoryID)?.slug || '').trim().toLowerCase()
+    if (slug) visibleCategorySlugs.add(slug)
+  }
+
+  return { ids: visibleCategoryIDs, slugs: visibleCategorySlugs }
+}
+
+const isProductCategoryVisibleInSitemap = (
+  product: ProductSitemapRecord,
+  visibleCategories: ReturnType<typeof publicProductCategoryVisibility>,
+): boolean => {
+  const categoryID = Number(product.product_category_id ?? product.product_category?.id)
+  if (Number.isInteger(categoryID) && categoryID > 0) {
+    return visibleCategories.ids.has(categoryID)
+  }
+
+  const categorySlug = String(product.product_category?.slug || product.product_category_slug || '')
+    .trim()
+    .toLowerCase()
+  if (!categorySlug) return true
+
+  return visibleCategories.slugs.has(categorySlug)
+}
+
 const fetchAllCategories = async (apiOrigin: string, locale: string) => {
   const response = await $fetch<ProductCategoryListResponse>(`${apiOrigin}/api/v1/products/categories`, {
     headers: {
@@ -370,6 +441,7 @@ export default defineSitemapEventHandler(async () => {
   ])
 
   const categoryPaths = new Set<string>()
+  const visibleCategories = publicProductCategoryVisibility(categories)
   for (const category of categories) {
     const routePath = normalizePath(category.route_path)
     const locale = normalizeLocale(category.locale)
@@ -387,7 +459,7 @@ export default defineSitemapEventHandler(async () => {
   }
 
   const productPaths = new Set<string>()
-  for (const product of products) {
+  for (const product of products.filter((item) => isProductCategoryVisibleInSitemap(item, visibleCategories))) {
     const slug = String(product.slug || '').trim()
     const locale = normalizeLocale(product.locale)
     const routePath = slug && locale

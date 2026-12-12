@@ -1,0 +1,106 @@
+{
+  "serviceArea": {
+    "title": "Serviceområde: Endast fastlandet (exklusive Hongkong, Macao och Taiwan)",
+    "body": "Professionell hjulbyggnad är för närvarande endast tillgängligt för adresser inom fastlandet. Komponenter måste skickas från en adress i Kina till den bekräftade verkstadsadressen, och färdiga hjul kan endast returneras till en adress på det kinesiska fastlandet. Utomlands, Hongkong, Macao, Taiwan och andra gränsöverskridande försändelser stöds inte. Bekräfta adressen, godkända delar och fraktkostnad i chatten innan du skickar något."
+  },
+  "professional": {
+    "title": "Professionell hjulbyggnadsservice",
+    "body": "Vi tillhandahåller professionell hjulbyggnad för kunder som behöver kompatibla nav, fälgar och ekrar byggda på verkstaden. Våra tekniker kontrollerar de inkommande delarna och slutför sedan konstruktionen, justeringen och den grundläggande inspektionen.",
+    "feeTitle": "Monteringsavgift",
+    "feeBody": "USD 30 per set för standard hjulbyggnad; returfrakt, reservdelar, specialarbete och icke-standardiserad omarbetning ingår inte. Den bekräftade offerten är slutgiltig.",
+    "bestForTitle": "Bäst för",
+    "bestForBody": "-kunder som kan tillhandahålla fullständiga specifikationer och en packlista samtidigt som de skickar kompatibla nav, fälgar, ekrar och relaterade delar för en professionell konstruktion.",
+    "button": "Få offert för hjulbyggande via chatt"
+  },
+  "process": {
+    "title": "Serviceprocess",
+    "shipping": {
+      "title": "Frakt",
+      "body": "Bekräfta serviceområde, adresser, kompatibilitet och fraktkostnad och skicka sedan delarna till den bekräftade adressen med en förpackning."
+    },
+    "confirmation": {
+      "title": "Bekräftelse",
+      "body": "Vi kontrollerar modell, kvantitet, skick och skada. Om något saknas eller är inkompatibelt kontaktar vi dig innan bygget påbörjas."
+    },
+    "assembly": {
+      "title": "Montering och testning",
+      "body": "Vi bygger och anpassar hjulen till den bekräftade ekerlängden och snörningsmönstret, och utför sedan ekerspänningen och grundläggande säkerhetskontroller. Särskilda önskemål måste bekräftas i förväg."
+    },
+    "delivery": {
+      "title": "Leverans",
+      "body": "Färdiga hjul returneras endast till den bekräftade adressen till det kinesiska fastlandet, eller förbereds för en överenskommen hämtning. Returfrakt och försäkring följer bekräftad offert."
+    }
+  },
+  "scope": {
+    "title": "Omfattning och anmärkningar",
+    "acceptedTitle": "Godkända artiklar",
+    "acceptedBody": "Kompatibla fälgar, nav, ekrar, nipplar och relaterade smådelar. Bekräfta antalet hål, axelstandard, bromsfäste, frinavsstandard och fälgsystem innan du ordnar leverans.",
+    "spareSpokesTitle": "Reservekrar",
+    "spareSpokesBody": "Om den matchande ekern är svår att hitta under resa eller tävling, lägg till reservekrar i offerten. Bekräfta mängden med fram-/bakhjul, driv-/icke-driven sida och längd; exakt modell, lager och pris följer den aktuella offerten.",
+    "importantTitle": "Viktigt",
+    "items": [
+      "Komponenter måste vara nya eller i gott skick. Delar med sprickor, deformation, slagskador eller kraftigt slitage kan vägras.",
+      "Innan frakt, tillhandahåll modell, hålantal, dimensioner, frinav/bromsgränssnitt och en detaljerad packlista.",
+      "Typisk handläggning är 3-7 arbetsdagar efter att varje del anländer och kompatibilitet har bekräftats; saknade delar, omarbetning eller speciella önskemål kan förlänga den.",
+      "Kunden täcker frakt tur och retur, packning, försäkring och eventuella tillämpliga avgifter; denna tjänst är begränsad till Kina."
+    ]
+  },
+  "ownBuild": {
+    "title": "Bygga dina egna hjul?",
+    "body": "Om du föredrar att montera själv med dessa delar, stödjer vi dig. Få tillgång till våra tekniska guider och anpassningsalternativ nedan.",
+    "holeButton": "Öppet fälghålsmönsteralternativ"
+  },
+  "customBuilds": {
+    "mullet": {
+      "title": "Mullet-hjulset (blandade hjulstorlekar)",
+      "body": "En praktisk uppsättning för moderna MTB-byggen: 29 tum fram + 27.5 tum bak eller 27.5 tum fram + 26 tum bak. Använd den när framkomlighet, grepp och smidighet baktill är viktigare än samma hjuldiameter.",
+      "frontTitle": "Framhjul",
+      "frontBody": "Prioriterar vältförmåga, styrgrepp och höghastighetsstabilitet.",
+      "rearTitle": "Bakhjul",
+      "rearBody": "Förbättrar acceleration, cykelhantering och bakramsavstånd.",
+      "button": "QUICKBUY för Mullet-hjulset"
+    },
+    "singleWheel": {
+      "title": "Enkelhjulsanpassning",
+      "body": "Använd den här vägen när du bara behöver byta fram eller bak, vill återanvända ett kompatibelt nav eller behöver ett hjul som är anpassat till en befintlig konstruktion.",
+      "beforeTitle": "Innan du beställer",
+      "beforeBody": "Bekräfta axelstandard, bromsfäste, ekerantal, frinavskropp, fälgdjup och däckspel så att utbyteshjulet fungerar med den aktuella cykeln.",
+      "button": "Chatta om ett hjul"
+    },
+    "mixedRim": {
+      "title": "Blandade fälgprofiler",
+      "body": "Exempel på körscenarier där blandade fälgprofiler, med olika fram- och bakspecifikationer, ger en taktisk fördel. Detta tillvägagångssätt balanserar aerodynamik, hantering och hållbarhet.",
+      "builderButton": "Öppna Quick Custom Wheelset Builder",
+      "expertButton": "Konsultera en hjulsetsexpert",
+      "differentModels": {
+        "title": "Olika modeller",
+        "body": "Att använda helt olika fälgmodeller, såsom en lättviktsfront till specialbyggda, är vanligt med speciella prestandabehov och balanseringsbehov."
+      },
+      "differentHeights": {
+        "title": "Olika höjder",
+        "body": "Till exempel en 50 mm front för hantering plus en 60 mm bak för aerodynamik och styvhet. Detta är en vanlig blandad uppsättning för sidvindsstabilitet och hastighet."
+      },
+      "cheatsheet": "Konfiguration Cheatsheet",
+      "climbing": {
+        "title": "Klättring",
+        "sizes": "Fram: 30-40mm. Bak: 40-50mm.",
+        "body": "Fram för hantering och vikt, bak för styvhet."
+      },
+      "aero": {
+        "title": "Aerodynamik",
+        "sizes": "Fram: 50-60mm. Bak: 60-80mm.",
+        "body": "Front balanserar sidvind, bak maximerar hastighet."
+      },
+      "training": {
+        "title": "Träning / Hållbarhet",
+        "sizes": "Fram: mellanlegering/kol. Bak: hög/bred profil.",
+        "body": "Bak tål belastning, front bevarar komfort."
+      },
+      "versatile": {
+        "title": "Blandad / mångsidig",
+        "sizes": "Fram: 40-50mm. Bak: 55-65mm.",
+        "body": "Ett balanserat val för racing och träning."
+      }
+    }
+  }
+}

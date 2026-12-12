@@ -1,7 +1,7 @@
 <template>
-  <AdminFormSection title="税务与清关资料" :description="description">
+  <AdminFormSection title="税务与清关资料" :description="description" description-on-demand>
     <div class="mb-4 grid gap-3 rounded-lg border bg-muted/20 p-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-      <AdminFormField label="清关资料模板" description="与商品规格模板独立；选择后会填入 HS Code、CN Code、原产国代码和英文报关品名，仍可继续手动覆盖。">
+      <AdminFormField label="清关资料模板" description-on-demand description="与商品规格模板独立；选择后会填入 HS Code、CN Code、原产国代码和英文报关品名，仍可继续手动覆盖。">
         <Select :model-value="customsClassificationSelectValue" @update:model-value="emit('customs-classification-select', $event)">
           <SelectTrigger class="w-full"><SelectValue placeholder="请选择清关资料模板" /></SelectTrigger>
           <SelectContent>
@@ -46,13 +46,13 @@
       </div>
     </div>
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      <AdminFormField label="HS Code" description="6 位数字" :error="errors.hs_code">
+      <AdminFormField label="HS Code" description-on-demand description="6 位数字" :error="errors.hs_code">
         <Input v-model="form.hs_code" inputmode="numeric" maxlength="6" placeholder="例如 871499" @input="handleProductCustomsFieldManualEdit('hs_code')" />
       </AdminFormField>
-      <AdminFormField label="CN Code" description="欧盟 8 位编码，可选" :error="errors.cn_code">
+      <AdminFormField label="CN Code" description-on-demand description="欧盟 8 位编码，可选" :error="errors.cn_code">
         <Input v-model="form.cn_code" inputmode="numeric" maxlength="8" placeholder="例如 87149990" @input="handleProductCustomsFieldManualEdit('cn_code')" />
       </AdminFormField>
-      <AdminFormField label="原产国代码" description="2 位国家代码" :error="errors.country_of_origin">
+      <AdminFormField label="原产国代码" description-on-demand description="2 位国家代码" :error="errors.country_of_origin">
         <Input v-model="form.country_of_origin" class="font-mono uppercase" maxlength="2" placeholder="例如 CN" @input="handleProductCustomsFieldManualEdit('country_of_origin')" />
       </AdminFormField>
       <AdminFormField label="英文报关品名" :error="errors.customs_description">
@@ -61,17 +61,22 @@
     </div>
     <div class="space-y-3 rounded-xl border border-border p-4">
       <div>
-        <h4 class="text-sm font-bold">商品申报识别码</h4>
-        <p class="mt-1 text-[14px] leading-5 text-muted-foreground">用于各物流渠道申报。{{ identifiersBelongToSalesVariants ? '商家识别码在本区维护，制造商型号与 GTIN 在各销售 SKU 中填写。' : identifiersRequired ? '请按真实产品资料填写商家和制造商识别码。' : '无 SKU 的辐条草稿可暂不填写；录入销售 SKU 后再补齐真实识别码。' }}</p>
+        <div class="flex items-center gap-1">
+          <h4 class="text-sm font-bold">商品申报识别码</h4>
+          <AdminHelpPopover
+            label="商品申报识别码"
+            :description="`用于各物流渠道申报。${identifiersBelongToSalesVariants ? '商家识别码在本区维护，制造商型号与 GTIN 在各销售 SKU 中填写。' : identifiersRequired ? '请按真实产品资料填写商家和制造商识别码。' : '无 SKU 的辐条草稿可暂不填写；录入销售 SKU 后再补齐真实识别码。'}`"
+          />
+        </div>
       </div>
       <div class="grid gap-4 md:grid-cols-3">
-        <AdminFormField label="商家产品识别码（MPID）" for-id="product-merchant-identifier" :required="identifiersRequired" description="填写商家实际使用的产品识别码，最多 70 个字符" :error="errors.merchant_product_identifier">
+        <AdminFormField label="商家产品识别码（MPID）" for-id="product-merchant-identifier" :required="identifiersRequired" description-on-demand description="填写商家实际使用的产品识别码，最多 70 个字符" :error="errors.merchant_product_identifier">
           <Input id="product-merchant-identifier" v-model="form.merchant_product_identifier" :aria-required="identifiersRequired" :aria-invalid="Boolean(errors.merchant_product_identifier)" placeholder="填写商家产品识别码" @input="emit('clear-error', 'merchant_product_identifier')" />
         </AdminFormField>
-        <AdminFormField v-if="!identifiersBelongToSalesVariants" :label="manufacturerIdentifierLabel" for-id="product-manufacturer-identifier" :required="identifiersRequired" :description="manufacturerIdentifierDescription" :error="errors.manufacturer_product_identifier">
+        <AdminFormField v-if="!identifiersBelongToSalesVariants" :label="manufacturerIdentifierLabel" for-id="product-manufacturer-identifier" :required="identifiersRequired" description-on-demand :description="manufacturerIdentifierDescription" :error="errors.manufacturer_product_identifier">
           <Input id="product-manufacturer-identifier" v-model="form.manufacturer_product_identifier" :aria-required="identifiersRequired" :aria-invalid="Boolean(errors.manufacturer_product_identifier)" placeholder="填写制造商产品识别码" @input="emit('clear-error', 'manufacturer_product_identifier')" />
         </AdminFormField>
-        <AdminFormField v-if="!identifiersBelongToSalesVariants" :label="standardIdentifierLabel" for-id="product-standard-identifier" :description="standardIdentifierDescription" :error="errors.standard_product_identifier">
+        <AdminFormField v-if="!identifiersBelongToSalesVariants" :label="standardIdentifierLabel" for-id="product-standard-identifier" description-on-demand :description="standardIdentifierDescription" :error="errors.standard_product_identifier">
           <Input id="product-standard-identifier" v-model="form.standard_product_identifier" :aria-invalid="Boolean(errors.standard_product_identifier)" :placeholder="standardIdentifierPlaceholder" @input="emit('clear-error', 'standard_product_identifier')" />
         </AdminFormField>
       </div>
@@ -84,6 +89,7 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import { Tags } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
+import AdminHelpPopover from '@/components/admin/AdminHelpPopover.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'

@@ -1,0 +1,106 @@
+{
+  "title": "Padrão de tensão do raio da roda",
+  "intro": {
+    "before": "A tensão é a alma de uma roda. Personalizamos a tensão com base em",
+    "riderWeight": "Peso do piloto",
+    "betweenRiderAndUsage": ",",
+    "usage": "Uso",
+    "betweenUsageAndRim": ", e",
+    "rimMaterial": "Material do aro",
+    "after": "para equilibrar rigidez, durabilidade e conforto."
+  },
+  "image": {
+    "alt": "Distribuição de tensão dos raios da roda",
+    "caption": "Workshop: Referência de Distribuição de Tensão"
+  },
+  "assemblyLink": "Verifique o guia de montagem do rodado",
+  "weight": {
+    "title": "Efeito do peso do piloto",
+    "items": [
+      {
+        "label": "Carga Estática:",
+        "body": "Quando um ciclista pesando 75 kg anda na roda, a tensão nos raios superiores aumenta em cerca de 15%, enquanto a tensão nos raios inferiores diminui durante o ciclo de detensão."
+      },
+      {
+        "label": "Ciclistas mais pesados:",
+        "body": "Ciclistas mais pesados ​​precisam de maior tensão de base e raios mais grossos (14G) para evitar que os raios fiquem frouxos, o que pode causar falha por fadiga."
+      }
+    ]
+  },
+  "usage": {
+    "title": "Padrão por uso",
+    "items": [
+      {
+        "label": "Corrida de estrada",
+        "body": "Foco de alta rigidez. 120-130kgf (Drive Side)."
+      },
+      {
+        "label": "BTT / Cascalho",
+        "body": "Foco na durabilidade. Tensão ligeiramente mais baixa para conformidade e absorção de impacto."
+      },
+      {
+        "label": "Turismo / deslocamento",
+        "body": "Foco em confiabilidade. Tensão moderada, raios mais grossos."
+      }
+    ]
+  },
+  "table": {
+    "title": "Tensão recomendada no lado da transmissão (kgf)",
+    "unit": "Unidade: kgf",
+    "headers": {
+      "riderWeight": "Peso do piloto",
+      "road": "Corrida de estrada",
+      "mtb": "BTT",
+      "touring": "Passeio"
+    },
+    "rows": [
+      {
+        "weight": "≤ 60 kg",
+        "road": "115–120",
+        "mtb": "95–105",
+        "touring": "90–100"
+      },
+      {
+        "weight": "60–80 kg",
+        "road": "120–125",
+        "mtb": "100–115",
+        "touring": "95–105"
+      },
+      {
+        "weight": "80–100 kg",
+        "road": "125–130",
+        "mtb": "110–120",
+        "touring": "100–110"
+      },
+      {
+        "weight": "≥ 100 kg",
+        "road": "130–135",
+        "mtb": "115–125",
+        "touring": "105–115"
+      }
+    ],
+    "noteLabel": "Observação:",
+    "note": "Estes são valores básicos para raios Drive-Side. A tensão do lado não acionador é normalmente 60-70% do lado acionador, determinada pela geometria do cubo. A tensão máxima para aros de carbono é geralmente ~135kgf; Jantes de liga leve ~125kgf."
+  },
+  "process": {
+    "title": "Nosso processo de construção de oficina",
+    "steps": [
+      {
+        "title": "1. Cálculo da linha de base",
+        "body": "Determine a faixa de tensão base com base na classificação do Peso do Piloto."
+      },
+      {
+        "title": "2. Ajuste de uso",
+        "body": "Ajuste para rigidez (estrada) ou conformidade (MTB)."
+      },
+      {
+        "title": "3. Verificação do limite máximo de tensão do raio",
+        "body": "Certifique-se de que o alvo não exceda os limites do aro (Carbon 135kgf / Alloy 125kgf)."
+      },
+      {
+        "title": "4. Alívio e equilíbrio do estresse",
+        "body": "Ciclos repetidos de desestressamento para garantir que a tensão não caia após a primeira viagem."
+      }
+    ]
+  }
+}

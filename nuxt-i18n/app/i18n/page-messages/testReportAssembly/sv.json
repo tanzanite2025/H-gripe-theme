@@ -1,0 +1,185 @@
+{
+  "title": "Monteringsanvisningar för  hjulset",
+  "homePreview": {
+    "viewGuide": "Se hela hjulbyggarguiden",
+    "opensInNewTab": "(öppnas i en ny flik)",
+    "preparationAndLacing": {
+      "step": "01 / Snörning",
+      "title": "Kontrollera delar och snör åt hjulet",
+      "description": "Kontrollera fälgen, navet, ekrarna och nipplarna och snöra sedan det specificerade mönstret.",
+      "visualLabel": "Komponenter",
+      "visualValue": "EKRING"
+    },
+    "spokeTension": {
+      "step": "02 / Spänning",
+      "title": "Balansera spänningen på varje sida",
+      "description": "Höj spänningen stegvis och jämför ekrarna på samma sida med en meter.",
+      "visualLabel": "Ekerspänning",
+      "visualValue": "SAMMA SIDA"
+    },
+    "truingAndDish": {
+      "step": "03 / Truing",
+      "title": "Kontrollera fälgens kast och centrering",
+      "description": "Mät lateral och radiell utlopp, kontrollera sedan fälgcentrering vid navet.",
+      "visualLabel": "Inriktning",
+      "visualValue": "KAST OCH CENTRERING"
+    },
+    "stressRelief": {
+      "step": "04 / Stressavlastning",
+      "title": "Kontrollera igen efter spänningsavlastning",
+      "description": "Upprepa spänningsavlastningen och mät igen tills ekerspänningen och hjulets riktning är stabila.",
+      "visualLabel": "Spänningsavlastning",
+      "visualValue": "KONTROLLERAD IGEN"
+    },
+    "finalInspection": {
+      "step": "05 / Besiktning",
+      "title": "Inspektera det färdiga hjulet",
+      "description": "Verifiera den slutliga spänningen och skålen, snurra sedan hjulet för att kontrollera jämn rotation.",
+      "visualLabel": "Kvalitetskontroll",
+      "visualValue": "SLUTKONTROLL"
+    },
+    "packing": {
+      "step": "06 / Förpackning",
+      "title": "Matcha beställning och pack",
+      "description": "Montera fälgband och däck enligt specifikation, kontrollera sedan konstruktionen mot beställningen innan du packar.",
+      "visualLabel": "Orderkonfiguration",
+      "visualValue": "ENLIGT SPECIFIKATION"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Förberedelse",
+      "items": [
+        "Inspektera alla komponenter för att säkerställa att de är intakta (fälg, nav, ekrar, nipplar).",
+        "Vi använder vårt egenutvecklade halvautomatiska hjulstativ, som tillåter centreringsjusteringar utan behov av diskverktyg, tillsammans med Xieda ekerspänningsmätare och flera andra verktyg som vi har designat själva."
+      ],
+      "images": [
+        {
+          "alt": "Egenutvecklat hjulstativ",
+          "caption": "Truing Stand"
+        },
+        {
+          "alt": "Hjulbyggnadsverktyg",
+          "caption": "Byggverktyg"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Snörning av hjulet",
+      "items": [
+        "Sätt in ekrarna i navflänsen enligt det valda snörningsmönstret (t.ex. 3-cross). För att undvika repor, använd en dedikerad snörningsjigg.",
+        "Trä ekrarna genom fälghålen i sekvens, alternerande inre och yttre ekrar för att bibehålla balansen."
+      ],
+      "images": [
+        {
+          "alt": "Ekersnörningsprocess"
+        },
+        {
+          "alt": "Ekersnörningsdetalj"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Installation av nipplar",
+      "items": [
+        "Skruva fast nipplarna på ändarna av ekrarna, dra åt dem lätt först.",
+        "Se till att alla ekrar sitter korrekt i både navet och fälgen, med snörningsmönstret korrekt inriktat."
+      ],
+      "note": {
+        "jBendLabel": "J-bend ekrar:",
+        "jBendBody": "följ SHIMANOs standardorientering för in-/utvändig placering.",
+        "straightPullLabel": "raka ekrar:",
+        "straightPullBody": "är mönstret fast och bestäms enbart av navets konstruktion."
+      },
+      "images": [
+        {
+          "alt": "Installation av nipplar"
+        },
+        {
+          "alt": "Färdig installation av nippel"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Spänning av ekrarna",
+      "items": [
+        "Dra åt nipplarna gradvis och jämnt, arbeta runt fälgen i flera pass.",
+        "Använd en spänningsmätare för att kontrollera ekerspänningen, sakta minska spänningsskillnaderna på samma sida."
+      ],
+      "images": [
+        {
+          "alt": "Spännnipplar"
+        },
+        {
+          "alt": "Mätning av ekerspänning"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Rikta hjulet",
+      "items": [
+        "Placera hjulsetet i truing-stativet (vår egenutvecklade truing-station säkerställer exakt centrering).",
+        "Justera ekerspänningen för att korrigera laterala avvikelser (sida-till-sida) och radiella avvikelser (upp-och-ner).",
+        "Kontrollera fälgens centrering i förhållande till navet för att säkerställa korrekt inriktning."
+      ],
+      "images": [
+        {
+          "alt": "Egenutvecklad hjulbyggnadsutrustning"
+        },
+        {
+          "alt": "Trua och kontrollera spänningen"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Spänningsavlastning",
+      "items": [
+        "Utför spänningsavlastning med lämplig utrustning, vanligtvis 3–5 gånger, tills ekerspänningen och hjulets riktning är stabila utan märkbara förändringar.",
+        "Om ekerspänningen eller hjulets riktning ändras efter spänningsavlastningen, fortsätt justera och upprepa processen tills båda är stabila."
+      ]
+    },
+    "finalInspection": {
+      "title": "slutinspektion",
+      "items": [
+        "Bekräfta likformig ekerspänning och använd låghållfast gänglåsning för att säkerställa långtidsstabiliteten hos hjuluppsättningen.",
+        "Snurra på hjulet för att kontrollera om den roterar jämnt och korrekt centrering.",
+        "Montera fälgband och montera vid behov däcket."
+      ],
+      "complete": "Process komplett",
+      "images": [
+        {
+          "alt": "Slanglös montering av fälgband"
+        },
+        {
+          "alt": "Slutförpackning"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Klicka för att spela"
+  },
+  "notes": {
+    "title": "Viktiga tekniska anmärkningar",
+    "spokeTension": {
+      "title": "ekerspänning",
+      "bodyBefore": "Spänningsvärden varierar beroende på specifika konfigurationer. Typiska intervall är",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Spänningsskillnader på samma sida bör i allmänhet vara inom",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Kontrollera spänningsintervallet för olika hjulsatser",
+    "tolerances": {
+      "title": "Toleranser",
+      "lateralRadial": "Lateral/Radial runout:",
+      "dishOffset": "Dish offset:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Mätstandarder",
+      "body": "Alla mått måste kvantifieras med standardverktyg. Subjektiv feedback som \"visuellt intryck\" kommer att betraktas som tekniskt opålitlig, och företaget förbehåller sig rätten att neka eftermarknadsservice i sådana fall."
+    }
+  }
+}

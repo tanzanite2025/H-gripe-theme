@@ -1,0 +1,99 @@
+{
+  "title": "Pencarian cepat badan freehub",
+  "description": "Pilih merek drivetrain dan kumpulan grup Anda untuk melihat tipe bodi freehub mana yang biasanya diperlukan. Selalu periksa ulang tabel kompatibilitas resmi dari produsen drivetrain dan hub.",
+  "drivetrainBrand": "Merek drivetrain",
+  "selectBrand": "Pilih merek",
+  "groupset": "Kumpulan grup",
+  "selectGroupset": "Pilih kumpulan grup",
+  "chooseBrandFirst": "Pilih merek terlebih dahulu",
+  "loading": "Memuat aturan kompatibilitas...",
+  "loadError": "Aturan kompatibilitas untuk sementara tidak tersedia. Silakan coba lagi nanti.",
+  "empty": "Pilih merek dan kumpulan grup untuk melihat tipe bodi freehub yang disarankan.",
+  "recommended": "Badan freehub yang direkomendasikan:",
+  "recommendedShort": "direkomendasikan",
+  "resultHeading": "Hasil pemasangan freehub",
+  "directInstall": "Instal langsung; tidak diperlukan pengatur jarak atau adaptor.",
+  "spacerRequired": "Pasang spacer {thickness} mm seperti yang diinstruksikan.",
+  "facts": {
+    "heading": "Fakta kompatibilitas",
+    "pagination": "Navigasi fakta kompatibilitas",
+    "showFact": "Tampilkan fakta kompatibilitas {fact}",
+    "xdrXd": {
+      "label": "XD / XDR",
+      "title": "XD dan XDR memiliki panjang freehub yang berbeda",
+      "callout": "Gunakan spacer 1.85 mm saat kaset XD dipasang pada tubuh XDR.",
+      "body": "Kaset XD dipasang langsung pada badan XD. XDR lebih panjang 1.85 mm, sehingga spacer berada di dasar bagian dalam di belakang kaset."
+    },
+    "shimano12": {
+      "label": "Shimano 12-speed road",
+      "title": "Kaset jalan 12 kecepatan dapat memuat HG-11",
+      "callout": "Kaset jalan Shimano 11T-start tidak memerlukan spacer pada bodi HG-11 yang kompatibel.",
+      "body": "Kaset jalan 12 kecepatan Shimano menggunakan roda gigi terkecil 11T dan dirancang agar sesuai dengan antarmuka HG jalan 11 kecepatan standar."
+    }
+  },
+  "options": {
+    "shimanoDeoreM6100": {
+      "label": "Deore M6100 (MTB 12 kecepatan)",
+      "freehub": "MS (Micro Spline 12-speed)",
+      "notes": "Khas untuk groupset MTB 12-speed Shimano seperti Deore, SLX, XT, XTR."
+    },
+    "shimanoSlxM7100": {
+      "label": "SLX M7100 (MTB 12 kecepatan)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimanoXtM8100": {
+      "label": "XT M8100 (MTB 12 kecepatan)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimanoXtrM9100": {
+      "label": "XTR M9100 (MTB 12 kecepatan)",
+      "freehub": "MS (Micro Spline 12-speed)"
+    },
+    "shimano105R7000": {
+      "label": "105 R7000 (11 kecepatan jalan)",
+      "freehub": "HG 9-11 kecepatan jalan"
+    },
+    "shimanoUltegraR8000": {
+      "label": "Ultegra R8000 (11 kecepatan jalan)",
+      "freehub": "HG 9-11 kecepatan jalan"
+    },
+    "shimanoDuraAceR9100": {
+      "label": "Dura-Ace R9100 (11 kecepatan jalan)",
+      "freehub": "HG 9-11 kecepatan jalan"
+    },
+    "shimano105Di2R7100": {
+      "label": "105 Di2 R7100 (jalan 12 kecepatan)",
+      "freehub": "HG L2 jalan 12 kecepatan saja",
+      "notes": "Shimano badan khusus jalan 12 kecepatan; tidak kompatibel dengan freehub khusus 11 kecepatan yang lebih lama."
+    },
+    "sramGxEagle": {
+      "label": "GX Eagle (MTB 12 kecepatan)",
+      "freehub": "XD",
+      "notes": "Gunakan XD untuk Eagle 12 kecepatan; Kaset NX Eagle menggunakan freehub HG MTB."
+    },
+    "sramX01Eagle": {
+      "label": "X01 Eagle (MTB 12 kecepatan)",
+      "freehub": "XD"
+    },
+    "sramNxEagle": {
+      "label": "NX Eagle (MTB 12 kecepatan)",
+      "freehub": "HG 8-11 kecepatan MTB"
+    },
+    "sramForceEtapAxs": {
+      "label": "Force eTap AXS (jalan 12 kecepatan)",
+      "freehub": "XDR"
+    },
+    "sramRedEtapAxs": {
+      "label": "Red eTap AXS (jalan 12 kecepatan)",
+      "freehub": "XDR"
+    },
+    "campagnoloEkar13": {
+      "label": "Ekar 13 kecepatan",
+      "freehub": "N3W"
+    },
+    "campagnoloSuperRecord11": {
+      "label": "Super Record 11 kecepatan jalan",
+      "freehub": "CP (Campagnolo klasik)"
+    }
+  }
+}

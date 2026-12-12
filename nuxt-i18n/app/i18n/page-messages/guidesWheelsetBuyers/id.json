@@ -1,0 +1,43 @@
+{
+  "title": "Panduan Pembeli Wheelset",
+  "seo": {
+    "description": "Pilih rangkaian roda sepeda untuk berkendara di jalan raya, berkerikil, atau MTB. Periksa kompatibilitas ban dan freehub, keamanan roda, layanan pembuatan khusus, dan opsi penyelesaian.",
+    "sections": {
+      "overview": {
+        "description": "Bandingkan rangkaian roda jalan raya, kerikil, dan MTB berdasarkan kebutuhan berkendara. Periksa kesesuaian pelek dan ban, kompatibilitas gandar dan freehub, serta opsi pembuatan khusus sebelum membeli."
+      },
+      "safety-instructions": {
+        "description": "Tinjau pemeriksaan keselamatan komponen roda sepeda untuk pemasangan, tekanan ban, tegangan jari-jari dan perawatannya, termasuk kapan harus mencari pemeriksaan profesional."
+      },
+      "sample-assembly": {
+        "description": "Jelajahi pembuatan roda sepeda dan pembuatan khusus: cakupan layanan, pemasangan belanak, roda pengganti, pelek campuran, suku cadang yang disediakan, dan biaya perakitan."
+      },
+      "appearance-logo": {
+        "description": "Bandingkan penyelesaian akhir set roda karbon, stiker, dan logo yang diukir dengan laser. Jelajahi opsi penyesuaian dan contoh tampilan sebelum memilih wheelset Anda."
+      }
+    }
+  },
+  "feedbackTitle": "Bagikan masukan Anda atau tinggalkan pesan tentang Panduan Pembeli Wheelset",
+  "tabs": {
+    "overview": {
+      "description": "Mulai di sini untuk jalur pembelian wheelset dan pemeriksaan kunci."
+    },
+    "safetyInstructions": {
+      "description": "Pemeriksaan keamanan inti sebelum berkendara dan melakukan servis."
+    },
+    "sampleAssembly": {
+      "description": "Layanan pembuatan roda, pemasangan belanak, penggantian roda tunggal, pelek campuran, dan biaya."
+    },
+    "appearanceLogo": {
+      "description": "Catatan penyesuaian stiker, penyelesaian, dan logo."
+    },
+    "chooseFreehub": {
+      "label": "Pilih freehub",
+      "description": "Pilihan Freehub dan kompatibilitas drivetrain."
+    },
+    "spokeLacingTopology": {
+      "label": "Referensi topologi hantaman jari-jari",
+      "description": "Periksa pemetaan lubang pelek, G3 dan seragam 2:1 topologi, dan referensi geometri flensa."
+    }
+  }
+}

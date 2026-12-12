@@ -1,0 +1,80 @@
+{
+  "notice": {
+    "title": "Notis Keselamatan Penting",
+    "body": "Pemasangan, penggunaan atau penyelenggaraan yang tidak betul boleh menyebabkan kerosakan serius pada roda dan mendatangkan bahaya kepada penunggang. Untuk memastikan pengalaman menunggang yang boleh dipercayai, sila baca dan ikut arahan di bawah.",
+    "experienceNote": "Walaupun anda mempunyai pengalaman berbasikal atau pemasangan wheelset selama bertahun-tahun, arahan ini masih digunakan untuk produk gentian karbon ini."
+  },
+  "installation": {
+    "title": "Pemasangan & Pemeriksaan",
+    "professional": {
+      "title": "Pemasangan profesional",
+      "body": "Pasang set roda oleh mekanik yang bertauliah. Ketidakserasian dengan brek atau pacuan boleh merosakkan roda atau rangka."
+    },
+    "tire": {
+      "title": "Pemasangan tayar",
+      "body": "Gunakan tuil tayar plastik yang disediakan sahaja. Tuas logam akan merosakkan rim secara kekal. Untuk persediaan tanpa tiub, sahkan juga sistem rim dan kelulusan tayar, had tekanan, lebar pita, panjang injap dan pengedap sebelum pemasangan; sahkan dalam petikan sama ada pita dan injap dibekalkan bersama pesanan.",
+      "button": "Panduan Pemasangan & Tayar Tanpa Tubeless"
+    },
+    "torque": {
+      "title": "Spesifikasi tork",
+      "body": "Ikuti tork yang disyorkan pengeluar untuk semua bolt dan gandar."
+    },
+    "brakePads": {
+      "title": "Pad brek",
+      "body": "Gunakan hanya pad brek khusus untuk rim karbon bagi mengelakkan kerosakan pada rim."
+    }
+  },
+  "riding": {
+    "title": "Penggunaan & Menunggang",
+    "weight": {
+      "title": "Had berat",
+      "body": "Patuhi had berat/beban maksimum penunggang. Lebihan muatan menyebabkan rim keretakan dan risiko kecederaan."
+    },
+    "road": {
+      "title": "Keadaan jalan raya",
+      "body": "Elakkan jalan berlubang dan kerikil yang teruk. Kerosakan kesan mungkin tidak dapat dilihat dengan serta-merta.",
+      "note": "Selepas hentaman: bersihkan rim, keluarkan tayar, dan periksa dengan teliti."
+    },
+    "braking": {
+      "title": "Teknik brek",
+      "body": "Elakkan membrek secara berterusan di cerun panjang. Brek secara berkala untuk mengelakkan rim karbon daripada terlalu panas."
+    }
+  },
+  "maintenance": {
+    "title": "Penyelenggaraan Berkala",
+    "inspection": {
+      "title": "Pemeriksaan pra-perjalanan",
+      "items": [
+        "Periksa rim jika ada keretakan, bonjolan atau penyimpangan.",
+        "Periksa pad brek dan keluarkan serpihan logam atau batu."
+      ]
+    },
+    "tension": {
+      "title": "Ketegangan jejari",
+      "body": "Periksa secara berkala bahawa ketegangan jejari diagihkan secara sekata.",
+      "button": "Buka Tetapan Ketegangan Bercakap"
+    },
+    "cleaning": {
+      "title": "Pembersihan",
+      "body": "Gunakan detergen neutral dan kain lembut sahaja. Jangan gunakan asid kuat, alkali atau air bertekanan tinggi."
+    }
+  },
+  "emergency": {
+    "title": "Dilarang & Darurat",
+    "prohibited": {
+      "title": "Dilarang sama sekali",
+      "items": [
+        "Tiada pengubahsuaian bahagian bukan asal.",
+        "Tiada pengamplasan atau pengisaran dengan alat logam.",
+        "Tiada storan suhu ekstrem seperti ketuhar atau persekitaran beku."
+      ]
+    },
+    "protocol": {
+      "title": "Protokol kecemasan",
+      "bodyBefore": "Jika terdapat retakan atau bunyi yang tidak normal:",
+      "stop": "Hentikan kayuhan dengan segera.",
+      "bodyAfter": "Selepas terjatuh, periksa roda dengan teliti walaupun tiada kerosakan yang kelihatan.",
+      "button": "Buka Dasar Waranti Lanjutan"
+    }
+  }
+}

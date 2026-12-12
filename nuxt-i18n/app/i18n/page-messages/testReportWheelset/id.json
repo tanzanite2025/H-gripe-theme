@@ -1,0 +1,130 @@
+{
+  "title": "Tes Roda",
+  "intro": "Bagian ini merangkum bagaimana rangkaian roda kami divalidasi di laboratorium internal kami, yang mencakup uji beban lateral, kekakuan torsi, ketahanan lingkungan, keseimbangan dinamis, kelelahan, dan kinerja pengereman.",
+  "assemblyNote": {
+    "prefix": "Untuk mempelajari lebih lanjut tentang pengujian pengiriman dan perakitan wheelset,",
+    "link": "lihat Perakitan Roda."
+  },
+  "navigation": {
+    "previousTests": "Gulir ke pengujian sebelumnya",
+    "nextTests": "Gulir ke pengujian selanjutnya"
+  },
+  "labels": {
+    "purpose": "Tujuan:",
+    "testMethod": "Metode Tes:",
+    "evaluationCriteria": "Kriteria Evaluasi:"
+  },
+  "tests": {
+    "lateral": {
+      "title": "Uji Beban Lateral",
+      "purpose": "Menguji stabilitas dan kekakuan wheelset di bawah gaya lateral untuk memastikan tikungan yang aman dan ketahanan terhadap benturan samping.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kencangkan rangkaian roda lengkap pada perlengkapan pengujian.",
+        "Berikan beban statis lateral pada titik kontak pelek atau ban, biasanya 600-800 N (kira-kira 60-80 kgf), dan pertahankan selama durasi tertentu (misalnya, 1 minute).",
+        "Melakukan pembebanan lateral siklik dinamis, misalnya menerapkan gaya bolak-balik 300-500 N pada 50,000-100,000 cycles untuk menyimulasikan tegangan menikung, angin melintang, atau benturan samping selama berkendara."
+      ],
+      "criteria": [
+        "Wheelset tidak boleh menunjukkan retakan, patah, atau kerusakan struktur permanen.",
+        "Deformasi lateral harus tetap dalam batas yang ditentukan (misalnya deviasi lateral ≤ 1.5 mm).",
+        "Setelah pengujian, wheelset harus mempertahankan fungsionalitas penuh, memastikan stabilitas dan keamanan dalam penggunaan di dunia nyata."
+      ]
+    },
+    "torsional": {
+      "title": "Uji Kekakuan Torsi",
+      "purpose": "Mengevaluasi kekakuan dan respons wheelset saat mentransmisikan torsi, memastikan transfer daya yang efisien dan keandalan selama akselerasi, pengereman, dan pendakian.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Kencangkan rangkaian roda lengkap di perlengkapan pengujian, yang menyimulasikan kondisi penggerak hub.",
+        "Terapkan beban torsi pada sisi penggerak hub, biasanya 40-80 Nm, dan pertahankan selama durasi tertentu (misalnya, 1 minute).",
+        "Melakukan pengujian torsi siklik dinamis, misalnya menerapkan torsi bolak-balik 20-40 Nm pada 50,000-100,000 cycles untuk mensimulasikan gaya akselerasi dan pengereman berulang.",
+        "Ukur deformasi sudut pelek dan jari-jari untuk mengevaluasi kekakuan dan daya tanggap."
+      ],
+      "criteria": [
+        "Wheelset tidak boleh menunjukkan retakan, patah, atau kerusakan struktur permanen.",
+        "Deformasi torsi sudut harus tetap dalam batas yang ditentukan (misalnya, ≤ 2,0°).",
+        "Setelah pengujian, wheelset harus mempertahankan fungsionalitas penuh, memastikan transfer tenaga yang efisien dan performa berkendara yang aman."
+      ]
+    },
+    "environmental": {
+      "title": "Uji Ketahanan Lingkungan",
+      "purpose": "Mensimulasikan kelembapan, suhu, semprotan garam, dan kondisi lingkungan lainnya untuk menilai ketahanan pelek dan set roda, memastikan keandalan jangka panjang di lingkungan yang keras.",
+      "standard": "ISO 9227 & ISO 4210-7:2023",
+      "method": [
+        "Tempatkan pelek atau set roda lengkap di ruang lingkungan.",
+        "Uji Kelembapan: Pertahankan kelembapan relatif pada 95% untuk 48 hours untuk mengamati penyerapan kelembapan atau korosi.",
+        "Tes Siklus Suhu: Siklus antara -20°C dan +60°C untuk 10-20 cycles, termasuk fase pemanasan, penahan, dan pendinginan.",
+        "Uji Semprotan Garam: Paparkan semprotan garam larutan 5% NaCl untuk 96 hours untuk mensimulasikan kondisi pantai atau hujan.",
+        "Kondisi tambahan mungkin mencakup paparan sinar UV, semprotan lumpur, atau paparan bahan kimia."
+      ],
+      "criteria": [
+        "Tidak boleh terjadi retakan, perforasi korosi, atau kegagalan struktural.",
+        "Lapisan permukaan atau lapisan anodisasi harus tetap utuh tanpa terkelupas secara signifikan.",
+        "Perubahan dimensi harus tetap dalam toleransi yang ditentukan (misalnya variasi diameter ≤ 0.5 mm).",
+        "Setelah pengujian, pelek dan wheelset harus tetap berfungsi penuh, memastikan penggunaan jangka panjang yang aman."
+      ]
+    },
+    "balance": {
+      "title": "Tes Keseimbangan Dinamis",
+      "purpose": "Menguji keseimbangan dan stabilitas wheelset selama putaran kecepatan tinggi untuk memastikan kelancaran performa dan keselamatan pengendara.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Pasang rangkaian roda lengkap pada rig pengujian rotasi kecepatan tinggi.",
+        "Tingkatkan kecepatan putaran secara bertahap hingga setara dengan 60-80 km/h, pertahankan kestabilan putaran.",
+        "Gunakan sensor untuk memantau getaran radial dan lateral, serta goyangan yang disebabkan oleh ketidakseimbangan.",
+        "Mensimulasikan kondisi pengoperasian yang berbeda seperti pemasangan ban, beban yang diterapkan, atau gaya pengereman."
+      ],
+      "criteria": [
+        "Tidak ada getaran atau goyangan berlebihan yang dapat mengganggu stabilitas berkendara.",
+        "Ketidakseimbangan dinamis harus tetap dalam batas yang ditentukan (misalnya, ≤ 10 g·mm).",
+        "Wheelset harus mempertahankan integritas struktural pada putaran kecepatan tinggi, tanpa retak atau rusak.",
+        "Setelah pengujian, rangkaian roda harus tetap berfungsi penuh, memastikan berkendara dalam kecepatan tinggi yang aman dan nyaman."
+      ]
+    },
+    "fatigue": {
+      "title": "Tes Kelelahan",
+      "purpose": "Mensimulasikan beban berulang selama pengendaraan jangka panjang untuk memverifikasi ketahanan pelek dan keandalan struktural.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Pasang wheelset lengkap pada mesin uji kelelahan.",
+        "Terapkan beban siklik bergantian pada titik kontak pelek atau ban, biasanya 300-600 N, untuk meniru tekanan terus menerus selama berkendara.",
+        "Lakukan pengujian siklus tinggi, misalnya 100,000-200,000 cycles, untuk mengevaluasi ketahanan jangka panjang.",
+        "Pantau deformasi radial dan lateral pelek serta variasi tegangan jari-jari selama pengujian."
+      ],
+      "criteria": [
+        "Pelek tidak boleh retak, patah, atau kerusakan struktur permanen.",
+        "Deformasi harus tetap dalam batas yang ditentukan (misalnya deviasi radial ≤ 1.0 mm, deviasi lateral ≤ 1.5 mm).",
+        "Setelah pengujian, pelek harus mempertahankan fungsionalitas penuh, memastikan kinerja berkendara jangka panjang yang aman dan andal."
+      ]
+    },
+    "braking": {
+      "title": "Uji Performa Pengereman",
+      "purpose": "Untuk rangkaian roda rem V dan rem cakram, uji stabilitas dan ketahanan panas selama pengereman untuk memastikan kinerja yang aman dan andal.",
+      "standard": "ISO 4210-7:2023",
+      "method": [
+        "Pasang rangkaian roda lengkap pada rig pengujian kinerja pengereman.",
+        "Untuk rangkaian roda rem V: Terapkan gaya pengereman pada permukaan pelek, biasanya 300-500 N, dan pertahankan selama jangka waktu tertentu.",
+        "Untuk rangkaian roda rem cakram: Terapkan beban torsi pada rotor, biasanya 40-60 Nm, dan lakukan siklus pengereman berkelanjutan.",
+        "Tingkatkan kecepatan putaran secara bertahap hingga setara dengan 30-60 km/h, dengan melakukan beberapa siklus pengereman.",
+        "Gunakan termokopel atau sensor inframerah untuk memantau kenaikan suhu pada permukaan pengereman atau rotor."
+      ],
+      "criteria": [
+        "Tidak boleh terjadi retak, keausan berlebihan, atau kegagalan struktural.",
+        "Wheelset harus tetap stabil pada saat pengereman, tanpa goyangan atau getaran yang berarti.",
+        "Kenaikan suhu harus tetap dalam batas yang ditentukan (misalnya, rim ≤ 200°C, rotor ≤ 250°C).",
+        "Setelah pengujian, rangkaian roda harus tetap berfungsi penuh, memastikan kinerja pengereman jangka panjang yang aman."
+      ]
+    }
+  },
+  "video": {
+    "alt": "Putar video pengujian wheelset untuk wheelset kami",
+    "label": "Tonton video pengujian wheelset"
+  },
+  "disclaimer": {
+    "title": "Penafian",
+    "body": {
+      "0": "Kami hanya memilih satu sampel untuk setiap laporan pengujian dan hasilnya kemungkinan besar akan bervariasi seiring perubahan diameter pelek. Harap dicatat bahwa perbedaan antara model dalam hasil pengujian dirancang khusus oleh teknisi kami untuk tujuan penggunaan.",
+      "1": "Semua hasil pengujian pada bagian ini didasarkan pada kriteria lab kami dan diterapkan di fasilitas pengujian kami yang sudah mapan. Tim kami hanya bertanggung jawab atas hasil tes itu sendiri yang tidak dimaksudkan untuk dibandingkan dengan merek lain atau sejenisnya."
+    }
+  }
+}

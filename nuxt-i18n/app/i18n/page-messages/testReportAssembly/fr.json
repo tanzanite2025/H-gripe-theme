@@ -1,0 +1,185 @@
+{
+  "title": "Instructions d'assemblage de la paire de roues",
+  "homePreview": {
+    "viewGuide": "Voir le guide complet de construction de roues",
+    "opensInNewTab": "(s'ouvre dans un nouvel onglet)",
+    "preparationAndLacing": {
+      "step": "01 / Laçage",
+      "title": "Vérifier les pièces et lacer la roue",
+      "description": "Vérifiez la jante, le moyeu, les rayons et les écrous, puis dentellez le motif spécifié.",
+      "visualLabel": "Composants",
+      "visualValue": "Lacer la roue"
+    },
+    "spokeTension": {
+      "step": "02 / Tension",
+      "title": "Équilibre la tension de chaque côté",
+      "description": "Augmentez la tension par étapes et comparez les rayons du même côté avec un mètre.",
+      "visualLabel": "Tension des rayons",
+      "visualValue": "Même côté"
+    },
+    "truingAndDish": {
+      "step": "03 / Vérification",
+      "title": "Vérifier le voile et le centrage de la jante",
+      "description": "Mesurez le voile latéral et radial, puis vérifiez le centrage de la jante au niveau du moyeu.",
+      "visualLabel": "Alignement",
+      "visualValue": "Voile et déport"
+    },
+    "stressRelief": {
+      "step": "04 / Soulagement du stress",
+      "title": "Revérifier après le détensionnement",
+      "description": "Répétez le détensionnement et les mesures jusqu’à stabilisation de la tension des rayons et du voile de la roue.",
+      "visualLabel": "Détente des contraintes",
+      "visualValue": "Revérifié"
+    },
+    "finalInspection": {
+      "step": "05 / Inspection",
+      "title": "Inspecter la roue finie",
+      "description": "Vérifiez la tension finale et la parabole, puis faites tourner la roue pour vérifier une rotation fluide.",
+      "visualLabel": "Contrôle qualité",
+      "visualValue": "Contrôle final"
+    },
+    "packing": {
+      "step": "06 / Emballage",
+      "title": "Correspond à la commande et à l'emballage",
+      "description": "Montez le fond de jante et les pneus comme spécifié, puis vérifiez la construction par rapport à la commande avant l'emballage.",
+      "visualLabel": "Configuration de la commande",
+      "visualValue": "Conforme aux spécifications"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Préparation",
+      "items": [
+        "Inspectez tous les composants pour vous assurer qu'ils sont intacts (jante, moyeu, rayons, écrous).",
+        "Nous utilisons notre support de dressage de roues semi-automatique développé par nos soins, qui permet des réglages de centrage sans avoir besoin d'un outil de bombage, ainsi que le tensiomètre à rayons Xieda et plusieurs autres outils que nous avons conçus nous-mêmes."
+      ],
+      "images": [
+        {
+          "alt": "Support de dressage de roues auto-développé",
+          "caption": "Support de dressage"
+        },
+        {
+          "alt": "Outils de construction de roues",
+          "caption": "Outils de construction"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "laçage de la roue",
+      "items": [
+        "Insérez les rayons dans la bride du moyeu selon le modèle de laçage sélectionné (par exemple, 3-cross). Pour éviter les rayures, utilisez un gabarit de laçage dédié.",
+        "Enfilez les rayons dans les trous de la jante en séquence, en alternant les rayons intérieurs et extérieurs pour maintenir l'équilibre."
+      ],
+      "images": [
+        {
+          "alt": "Processus de laçage des rayons"
+        },
+        {
+          "alt": "Détail de laçage des rayons"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Installation des mamelons",
+      "items": [
+        "Vissez les écrous sur les extrémités des rayons en les serrant légèrement au début.",
+        "Assurez-vous que tous les rayons sont correctement placés dans le moyeu et la jante, avec le motif de laçage correctement aligné."
+      ],
+      "note": {
+        "jBendLabel": "Rayons courbés en J  :",
+        "jBendBody": "suivez l’orientation standard de SHIMANO pour la disposition côté intérieur ou extérieur.",
+        "straightPullLabel": "Rayons droits  :",
+        "straightPullBody": "le motif de laçage est fixe et dépend uniquement de la conception du moyeu."
+      },
+      "images": [
+        {
+          "alt": "Installation des mamelons"
+        },
+        {
+          "alt": "Installation du mamelon terminée"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Tension des rayons",
+      "items": [
+        "Serrez progressivement et uniformément les écrous, en travaillant autour de la jante en plusieurs passes.",
+        "Utilisez un tensiomètre pour vérifier la tension des rayons, en réduisant lentement les différences de tension du même côté."
+      ],
+      "images": [
+        {
+          "alt": "Embouts de serrage"
+        },
+        {
+          "alt": "Mesure de la tension des rayons"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Régler le voile de la roue",
+      "items": [
+        "Placez l'essieu monté dans le support de dressage (notre station de dressage exclusive assure un centrage précis).",
+        "Ajustez la tension des rayons pour corriger les écarts latéraux (d'un côté à l'autre) et les écarts radiaux (de haut en bas).",
+        "Vérifiez le centrage de la jante par rapport au moyeu (parapluie de la roue) pour assurer un alignement correct."
+      ],
+      "images": [
+        {
+          "alt": "Équipement de construction de roues auto-développé"
+        },
+        {
+          "alt": "Vérification et vérification de la tension"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Détensionnement",
+      "items": [
+        "Effectuez le détensionnement avec un équipement adapté, généralement 3 à 5 fois, jusqu’à ce que la tension des rayons et le voile de la roue restent stables sans changement notable.",
+        "Si la tension des rayons ou le voile de la roue évolue après le détensionnement, poursuivez le réglage et répétez l’opération jusqu’à stabilisation."
+      ]
+    },
+    "finalInspection": {
+      "title": "Inspection finale",
+      "items": [
+        "Confirmez la tension uniforme des rayons et appliquez un frein-filet à faible résistance pour garantir la stabilité à long terme de l'essieu.",
+        "Faites tourner la roue pour vérifier la rotation fluide et le centrage correct.",
+        "Installez le fond de jante et, si nécessaire, montez le pneu."
+      ],
+      "complete": "Processus  terminé",
+      "images": [
+        {
+          "alt": "Installation du fond de jante Tubeless"
+        },
+        {
+          "alt": "Emballage final"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Cliquez pour jouer"
+  },
+  "notes": {
+    "title": "Notes techniques importantes",
+    "spokeTension": {
+      "title": "Tension des rayons",
+      "bodyBefore": "La tension des rayons varie selon la configuration. La plage habituelle est",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Les différences de tension du même côté doivent généralement se situer dans les limites",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Vérifier la plage de tension des différents essieux",
+    "tolerances": {
+      "title": "Tolérances",
+      "lateralRadial": "Voile latéral/radial :",
+      "dishOffset": "Décalage de la parabole :",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "Étalons de mesure",
+      "body": "Toutes les mesures doivent être quantifiées à l'aide d'outils standards. Les retours subjectifs tels que « impression visuelle » seront considérés comme techniquement peu fiables et la société se réserve le droit de refuser le service après-vente dans de tels cas."
+    }
+  }
+}

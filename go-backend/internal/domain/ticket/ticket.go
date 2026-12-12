@@ -24,6 +24,7 @@ type Ticket struct {
 	Messages                       []TicketMessage `gorm:"foreignKey:TicketID" json:"messages"`
 	User                           *user.User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
 	CustomerServiceUnreadCount     int             `gorm:"column:customer_service_unread_count;->;-:migration" json:"-"`
+	CustomerServiceUnrepliedCount  int             `gorm:"column:customer_service_unreplied_count;->;-:migration" json:"-"`
 	CustomerServiceInboxArchivedAt *time.Time      `gorm:"column:customer_service_inbox_archived_at;->;-:migration" json:"-"`
 	Tags                           string          `json:"tags"` // 逗号分隔的标签
 	CreatedAt                      time.Time       `json:"created_at"`

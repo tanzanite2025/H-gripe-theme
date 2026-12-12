@@ -1,0 +1,30 @@
+{
+  "title": "Rapporto di prova",
+  "sections": "Sezioni del rapporto di prova",
+  "tabs": {
+    "rim": {
+      "label": "Prova del cerchione",
+      "description": "Documenti di prova dei cerchi e riferimenti di conformità."
+    },
+    "wheelset": {
+      "label": "Prova delle sale montate",
+      "description": "Rapporti di prova delle sale montate e dati di convalida."
+    },
+    "tension": {
+      "label": "Tensione",
+      "description": "Obiettivi di tensione dei raggi, gittate e controlli di costruzione."
+    },
+    "assembly": {
+      "label": "Costruzione di ruote e controlli di qualità",
+      "authorByline": "Di {author}",
+      "description": "Segui ogni fase di costruzione della ruota, dall'allacciatura e tensionamento alla centratura, alla distensione e all'ispezione finale. Guarda come vengono controllati la tensione, il runout e la parabola dei raggi.",
+      "searchTitle": "Costruzione ruote, tensione raggi e controlli qualità",
+      "searchImageAlt": "Controllo della tensione dei raggi durante la costruzione e la centratura della ruota",
+      "breadcrumbHome": "Casa",
+      "structuredDataAssemblyName": "Istruzioni di montaggio delle ruote",
+      "structuredDataAssemblyDescription": "Copre la preparazione dei componenti, l'allacciatura dei raggi e l'installazione dei nippli, il tensionamento progressivo, la centratura, la distensione e l'ispezione finale del runout e della coppa della ruota.",
+      "structuredDataTensionName": "Standard tensione raggi ruota",
+      "structuredDataTensionDescription": "Spiega gli intervalli di riferimento della tensione sul lato guida in base al peso e all'utilizzo del ciclista, la differenza tipica tra i lati e il modo in cui l'officina controlla i limiti di tensione e la stabilità."
+    }
+  }
+}

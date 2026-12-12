@@ -1,0 +1,30 @@
+{
+  "title": "테스트 보고서",
+  "sections": "테스트 보고서 섹션",
+  "tabs": {
+    "rim": {
+      "label": "림 테스트",
+      "description": "Rim 테스트 문서 및 규정 준수 참조."
+    },
+    "wheelset": {
+      "label": "휠셋 테스트",
+      "description": "휠셋 테스트 보고서 및 검증 데이터."
+    },
+    "tension": {
+      "label": "장력",
+      "description": "스포크 장력 목표, 범위 및 빌드 점검."
+    },
+    "assembly": {
+      "label": "휠 제작 및 품질 검사",
+      "authorByline": "By {author}",
+      "description": "레이싱과 인장부터 트루잉, 응력 완화, 최종 검사까지 휠 제작의 각 단계를 따르세요. 스포크 장력, 런아웃 및 접시가 어떻게 확인되는지 확인하십시오.",
+      "searchTitle": "휠 빌딩, 스포크 장력 및 품질 점검",
+      "searchImageAlt": "휠 제작 및 트루잉 중 스포크 장력 확인",
+      "breadcrumbHome": "홈",
+      "structuredDataAssemblyName": "휠셋 조립 지침",
+      "structuredDataAssemblyDescription": "구성품 준비, 스포크 레이싱 및 니플 설치, 점진적 인장, 트루잉, 응력 완화, 런아웃 및 휠 접시의 최종 검사를 다룹니다.",
+      "structuredDataTensionName": "휠 스포크 장력 표준",
+      "structuredDataTensionDescription": "라이더 체중 및 사용에 따른 드라이브측 장력 참조 범위, 측면 간의 일반적인 차이, 작업장에서 장력 한계 및 안정성을 확인하는 방법을 설명합니다."
+    }
+  }
+}

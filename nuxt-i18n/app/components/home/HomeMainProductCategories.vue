@@ -7,7 +7,12 @@
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
             {{ mainProductsCopy.eyebrow }}
           </span>
-          <h2 :id="featuredCardsHeadingId" class="mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl">
+          <h2
+            :id="featuredCardsHeadingId"
+            :class="showHeading
+              ? 'mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl'
+              : 'sr-only'"
+          >
             {{ mainProductsCopy.heading }}
           </h2>
         </div>
@@ -123,6 +128,10 @@
           :id="featuredCardsGridId"
           class="mt-5 grid"
           :class="paginateCards ? 'home-main-product-categories__paged-grid' : 'gap-4 md:grid-cols-2 xl:grid-cols-3'"
+          @touchstart.passive="paginateCards ? featuredCardSwipe.handleTouchStart : undefined"
+          @touchend.passive="paginateCards ? featuredCardSwipe.handleTouchEnd : undefined"
+          @touchcancel="paginateCards ? featuredCardSwipe.handleTouchCancel : undefined"
+          @click.capture="paginateCards ? featuredCardSwipe.suppressClickAfterSwipe : undefined"
         >
           <NuxtLink
             v-for="item in visibleFeaturedCards"
@@ -173,10 +182,18 @@ import { useI18n, useLocalePath } from '#imports'
 import StorefrontDataNotice from '~/components/StorefrontDataNotice.vue'
 import type { HomeMainProductCategoryItem } from '~/types/homeMainProductCategories'
 import { useHomeMainProductCategories } from '~/composables/useHomeMainProductCategories'
+import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHorizontalSwipeForMobilePaginatedCards'
 
-const props = withDefaults(defineProps<{ sectionAnchorId?: string; paginateCards?: boolean }>(), {
+const props = withDefaults(defineProps<{
+  sectionAnchorId?: string
+  paginateCards?: boolean
+  showHeading?: boolean
+}>(), {
   sectionAnchorId: 'home-main-product-categories',
+  showHeading: true,
 })
+
+const showHeading = computed(() => props.showHeading)
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -203,6 +220,13 @@ const {
 
 const activeFeaturedCardPage = ref(1)
 const featuredCardPageCount = computed(() => Math.ceil(items.value.length / featuredCardsPerPage.value))
+const featuredCardSwipe = useHorizontalSwipeForMobilePaginatedCards((direction) => {
+  const pageDirection = direction === 'next' ? 1 : -1
+  activeFeaturedCardPage.value = Math.max(
+    1,
+    Math.min(activeFeaturedCardPage.value + pageDirection, featuredCardPageCount.value),
+  )
+})
 const displayedFeaturedCardPageNumbers = computed(() => {
   const visiblePageCount = Math.min(5, featuredCardPageCount.value)
   const firstVisiblePage = Math.max(1, Math.min(
@@ -374,6 +398,7 @@ const retryHomeMainProductCategories = () => {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 0.75rem;
+  touch-action: pan-y;
 }
 
 .home-main-product-categories__paged-grid .home-main-product-categories__card {

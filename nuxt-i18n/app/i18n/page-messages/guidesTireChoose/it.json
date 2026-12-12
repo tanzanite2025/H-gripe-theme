@@ -1,0 +1,309 @@
+{
+  "title": "Come scegliere il pneumatico giusto",
+  "tabs": {
+    "ariaLabel": "Sezioni guida per pneumatici e cerchi",
+    "calculation": "Calcolo",
+    "simulation": "Simulazione",
+    "reference": "DT Riferimento svizzero",
+    "schwalbeReference": "Riferimento Schwalbe"
+  },
+  "schwalbeReference": {
+    "title": "Riferimento larghezza pneumatico Schwalbe e cerchio interno",
+    "source": "Pubblicato da Schwalbe · ETRTO 2024 · Maggio 2024",
+    "description": "Questa tabella elenca le possibili combinazioni di larghezze di pneumatici e larghezze interne del cerchio per il confronto. Le dimensioni elencate sono possibili abbinamenti di larghezza, piuttosto che scelte ugualmente adatte. Consulta la scheda di calcolo per la taglia migliore.",
+    "hooklessTitle": "Requisiti degli pneumatici per cerchi senza gancio/con bordi dritti",
+    "hooklessRestriction": "I cerchi Hookless o con bordi dritti possono essere abbinati solo a pneumatici TLE / TLR (Tubeless Easy / Tubeless Ready), indipendentemente dal fatto che vengano utilizzati tubeless o con camera d'aria. Questo vale per MTB, gravel/cross, city/touring e bici da strada.",
+    "tableCaption": "Schwalbe / ETRTO 2024 possibili combinazioni di larghezza",
+    "tireWidthHeader": "Larghezza pneumatico (mm)",
+    "rimWidthHeader": "Possibile larghezza interna del cerchio (mm)",
+    "manufacturerNote": "Nota originale: considerare sempre le specifiche relative alla pressione massima dell'aria e al tipo di pneumatico (Tubeless/Tube Type) del produttore del cerchio.",
+    "originalPageTitle": "Grafico PDF originale",
+    "originalPageAlt": "Possibili combinazioni ETRTO 2024 di Schwalbe per pneumatico e larghezza interna del cerchio: 13 righe di larghezza del pneumatico, 19 colonne di larghezza del cerchio, requisiti per pneumatici senza gancio e data di pubblicazione 05/2024",
+    "originalPageCaption": "Carta Schwalbe originale · ETRTO Standard 2024 · 05/2024",
+    "datasetName": "Schwalbe ha pubblicato ETRTO 2024 possibili combinazioni di larghezza pneumatico e cerchio interno",
+    "datasetDescription": "Tredici righe di possibili combinazioni trascritte dal PDF di Schwalbe del maggio 2024, che coprono larghezze di pneumatici di 20–132 mm e larghezze interne del cerchio di 15–100 mm. Questo riferimento mantiene i requisiti TLE/TLR hookless originali e la nota del produttore."
+  },
+  "engineering": {
+    "eyebrow": "Anteprima di associazione",
+    "title": "Simulazione di montaggio di pneumatici e cerchi",
+    "description": "Scegli un sistema di cerchio, una larghezza interna e una larghezza del pneumatico per vedere le proporzioni e lo stato di adattamento di tale abbinamento. Le regole di adattamento vengono abbinate automaticamente e il diagramma mantiene le dimensioni selezionate.",
+    "sourceBadge": "Sezione trasversale e stato di adattamento",
+    "board": {
+      "statusSource": "Accoppiamento larghezze: ISO 5775-1:2023 · Il diagramma mostra la combinazione selezionata",
+      "status": {
+        "badges": {
+          "critical": "[WARN] Blocco modello · intervallo di riferimento esterno",
+          "recommended": "[OK] PUNTO DOLCE OTTIMALE",
+          "reference": "[AVVISO] AVVISO · RANGE DI TOLLERANZA"
+        },
+        "criticalBelow": "MODEL BLOCK: il pneumatico {tireWidth} mm è al di sotto della linea di partenza {tireWidth} mm del modello per un cerchio {tireWidth} mm, quindi questo risultato non deve essere utilizzato come approvazione dell'installazione. Un sistema hookless richiede anche l'esatto controllo di compatibilità TLE / hookless del produttore di cerchi e pneumatici.",
+        "criticalAbove": "MODEL BLOCK: il pneumatico {tireWidth} mm supera il limite di {tireWidth} mm del modello per un cerchio {tireWidth} mm, quindi questo risultato non deve essere utilizzato come approvazione di installazione. Controlla i limiti esatti di cerchio, pneumatico e telaio dei rispettivi produttori.",
+        "recommended": "Il cerchio {rimWidth} mm e il pneumatico {rimWidth}C si trovano all'interno della finestra consigliata del modello ({rimWidth}–{rimWidth} mm), conferendo al tallone un carico uniforme e una transizione della sezione più stabile.",
+        "reference": "Il cerchio {rimWidth} mm e lo pneumatico {rimWidth}C si trovano all'interno dell'intervallo di riferimento tecnico ({rimWidth}–{rimWidth} mm), al di fuori dello sweet spot preferito. Rispettare il limite di pressione in bar {rimWidth} e verificare la documentazione esatta del modello.",
+        "empty": "Inserisci un valore intero valido per la larghezza del pneumatico per visualizzare lo stato di sicurezza."
+      },
+      "metrics": {
+        "pressureLabel": "Riferimento di pressione",
+        "pressureNote": "Solo riferimento al modello · non è un limite stabilito dal produttore di cerchi o pneumatici",
+        "tubeLabel": "Camera d'aria consigliata",
+        "certificationLabel": "Requisito di compatibilità degli pneumatici",
+        "certification": {
+          "hookless": "Verifica compatibilità TLE/hookless",
+          "hooked": "Verifica compatibilità TC/copertoncino"
+        },
+        "certificationNote": {
+          "hookless": "Seguire la documentazione esatta del produttore di cerchi e pneumatici",
+          "hooked": "Seguire la documentazione esatta del produttore di cerchi e pneumatici"
+        },
+        "tubes": {
+          "roadModel": "Aerothan SV20E (o Extra Light SV20)",
+          "roadRange": "700 × 23–28C",
+          "midModel": "Aerothan SV17E (o Air Plus SV17)",
+          "midRange": "700 × 28–40C",
+          "wideModel": "Aerothan SV17E / SV19E (o Air Plus SV19)",
+          "wideRange": "700 × 38–45C",
+          "fatModel": "Camera d'aria da neve/fat-bike abbinata alla misura esatta del pneumatico"
+        }
+      },
+      "aero": {
+        "title": "La svolta aerodinamica: la regola del flush del 105% e il calcolo della larghezza del pneumatico",
+        "source": "JOSH POERTNER / Principio della galleria del vento SILCA",
+        "intro": "ISO 5775 ed ETRTO forniscono la base per il normale adattamento dimensionale. Il target aerodinamico aiuta a selezionare la larghezza migliore. Il rapporto del 105% si applica solo fino a 30°C e il valore in millimetri immesso viene utilizzato direttamente come larghezza del pneumatico.",
+        "cards": {
+          "bulbTire": {
+            "title": "① Il guasto aerodinamico del pneumatico a bulbo",
+            "formula": "Pneumatico più largo della larghezza esterna massima del cerchio",
+            "body": "La spalla rotola verso l'esterno, il flusso si separa presto e il cerchio perde gran parte del suo vantaggio aerodinamico. Anche la risposta al vento laterale può diventare meno stabile."
+          },
+          "ruleOf105": {
+            "title": "② La regola del colore aerodinamico al 105%",
+            "formula": "Larghezza pneumatico ≈ larghezza esterna massima del cerchio × 1,05",
+            "body": "Quando lo pneumatico è più largo di circa il 5% rispetto alla larghezza esterna massima del cerchio, la transizione del fianco è più vicina al livello e il flusso può rimanere attaccato a una sezione a goccia più completa."
+          },
+          "modernSweetSpot": {
+            "title": "③ Il moderno punto debole della strada senza ganci",
+            "formula": "Larghezza interna 23–25 mm con pneumatico da 28–32 mm",
+            "body": "I moderni cerchi più larghi restringono la finestra ingegneristica in cui il supporto del tallone, la resistenza al rotolamento e la transizione aerodinamica lavorano insieme. Un grafico ampio non può sostituire un limite specifico del modello."
+          }
+        },
+        "formulaLabel": "Rapporto larghezza pneumatico e larghezza esterna cerchio:",
+        "currentPairing": "Cerchio attuale: {rimWidth} mm larghezza interna + circa {rimWidth} mm per lato = circa {rimWidth} mm larghezza esterna; Larghezza pneumatico target aerodinamico al 105% = {rimWidth} × 1,05 ≈ {rimWidth} mm."
+      },
+      "traps": {
+        "title": "Modalità di guasto frequente e lezioni di workshop",
+        "source": "Storico guasti officina e post-vendita",
+        "items": {
+          "nonTleOnHookless": {
+            "number": "TRAP 01 · CONDIZIONE AD ALTO RISCHIO",
+            "title": "Montaggio di un normale copertoncino con camera d'aria su un cerchio hookless → improvviso disarcionamento",
+            "body": "L'aggiunta di una camera d'aria non conferisce ad un normale copertoncino la resistenza alla trazione del tallone che gli manca. Una parete diritta senza ganci non ha ancora alcun gancio meccanico per resistere alla pressione e al carico laterale.",
+            "rule": "Regola: un cerchio hookless richiede uno pneumatico con omologazione TLE/hookless."
+          },
+          "emptyTpuInflation": {
+            "number": "TRAPPOLA 02 · TUBO ROVINATO",
+            "title": "Gonfiaggio di un tubo in TPU in aria → rigonfiamenti permanenti",
+            "body": "Un tubo in TPU scarico può sviluppare punti sottili e rigonfiamenti irreversibili se gonfiato eccessivamente. Una volta installato, il muro irregolare può cedere al primo giro.",
+            "rule": "Regola: restare al di sotto di 0,3 bar (4,3 PSI) prima che la camera d'aria sia all'interno del pneumatico; non testarlo mai con un getto di CO₂ vuoto."
+          },
+          "oldSealantResidue": {
+            "number": "TRAPPOLA 03 · PERDITA LENTA",
+            "title": "Lasciare il sigillante essiccato in caso di emergenza Conversione TPU → usura da abrasione",
+            "body": "Il lattice essiccato e la sabbia agiscono come carta vetrata contro una sottile parete in TPU mentre il pneumatico rotola e si flette, spesso producendo una perdita durante una breve corsa.",
+            "rule": "Regola: rimuovere tutto il sigillante essiccato e la sabbia dall'involucro prima di inserire il tubo."
+          },
+          "co2ColdBrittle": {
+            "number": "TRAPPOLA 04 · FRATTURA FREDDA",
+            "title": "Utilizzo aggressivo di una cartuccia di CO₂ → valvola in TPU fragile",
+            "body": "La rapida espansione della CO₂ crea un forte calo di temperatura. La base della valvola in plastica è più vulnerabile alla rottura fragile sotto l'impulso di gas freddo.",
+            "rule": "Regola: utilizzare una pompa a mano quando possibile; utilizzare CO₂ con regolatore e rilascio lento."
+          },
+          "metalLever": {
+            "number": "TRAP 05 · CERCHIO IN CARBONIO ROVINATO",
+            "title": "Forzare uno pneumatico stretto con una leva metallica → parete senza gancio danneggiata",
+            "body": "Un labbro dritto senza gancio non ha una curva a gancio per distribuire un carico puntuale. Una leva metallica può schiacciare o delaminare il bordo in carbonio.",
+            "rule": "Regola: non utilizzare mai una leva metallica; spingere entrambe le perle al centro per liberare la circonferenza."
+          },
+          "beadPinch": {
+            "number": "TRAPPOLA 06 · OSCILLA E PIZZICA",
+            "title": "Pizzicamento della sede del tallone → il pneumatico non può bloccarsi nel gradino di sicurezza",
+            "body": "Una camera d'aria intrappolata impedisce allo pneumatico di posizionarsi uniformemente. Può oscillare sotto pressione e sviluppare una perdita lenta.",
+            "rule": "Regola: fermarsi a circa 1,0 bar, quindi ispezionare tutta la linea del cerchio prima del gonfiaggio finale."
+          }
+        }
+      }
+    },
+    "rimSystemLabel": "Sistema di cerchi",
+    "rimSystems": {
+      "hookless": "TSS senza gancio",
+      "hooked": "Hooked TC"
+    },
+    "rimInnerWidthLabel": "Larghezza interna del cerchio",
+    "rimWidthPickerDescription": "Scegli la larghezza interna effettiva del cerchio per visualizzare in anteprima la sua sezione trasversale e lo stato di adattamento con il pneumatico selezionato.",
+    "tireWidthPresetsLabel": "Larghezza pneumatico",
+    "verdicts": {
+      "recommended": {
+        "badge": "Finestra consigliata all'interno",
+        "title": "Questo abbinamento è all'interno della finestra consigliata"
+      },
+      "reference": {
+        "badge": "Intervallo di riferimento normale",
+        "title": "Questo abbinamento rientra nell'intervallo di riferimento normale"
+      },
+      "critical": {
+        "badge": "Fuori intervallo di riferimento",
+        "title": "Questo abbinamento non rientra nel normale intervallo di riferimento"
+      }
+    },
+    "reasons": {
+      "below_minimum": "La tabella della larghezza ISO inizia con la larghezza del pneumatico di {allowedMin} mm per un cerchio di {allowedMin} mm. Il {allowedMin} mm selezionato è inferiore a tale limite.",
+      "above_maximum": "La tabella della larghezza ISO termina con una larghezza del pneumatico di {allowedMax} mm per un cerchio di {allowedMax} mm. Il {allowedMax} mm selezionato supera tale limite.",
+      "recommended_window": "Questo abbinamento rientra nella finestra consigliata {recommendedMin}–{recommendedMin} mm e nell'intervallo ISO normale di {recommendedMin}–{recommendedMin} mm.",
+      "reference_window": "Questo abbinamento rientra nell'intervallo normale ISO di {allowedMin}–{allowedMin} mm; la finestra consigliata è {allowedMin}–{allowedMin} mm.",
+      "no_recommended_window": "This pairing is inside the ISO normal range of {allowedMin}–{allowedMax} mm. No recommended tire width is available for this use.",
+      "transitional_rim": "Questo abbinamento rientra nell'intervallo normale ISO di {allowedMin}–{allowedMin} mm. Le regole di raccomandazione esistenti trattano il TSS da 19 mm come una dimensione di transizione e non forniscono il miglior abbinamento."
+    },
+    "metrics": {
+      "allowedRange": "Gamma di montaggio normale (ISO)",
+      "recommendedRange": "Finestra consigliata",
+      "tireWidth": "Larghezza pneumatico (input)",
+      "rimOuterWidthEstimate": "Larghezza esterna stimata del cerchio (circa {wallThickness} mm per lato)",
+      "rimOuterWidthFormula": "{innerWidth} mm + 2 × {innerWidth} mm ≈ {innerWidth} mm",
+      "aeroTargetOuterWidth": "Larghezza esterna del cerchio target aerodinamico 105% (larghezza del pneumatico ÷ 1,05)",
+      "aeroTargetTireWidth": "Larghezza pneumatico target aerodinamico al 105% (larghezza esterna del cerchio × 1,05)"
+    },
+    "resultNote": "La larghezza esterna del cerchio è stimata aggiungendo circa 3 mm per lato alla larghezza interna; i profili effettivi e i punti più larghi variano, quindi utilizzare la larghezza dichiarata dal produttore del cerchio. Questo risultato deriva dal modello di riferimento tecnico. Controlla la documentazione esatta di cerchi, pneumatici, ruote e telaio per i limiti del modello, i limiti di pressione e i requisiti di installazione.",
+    "emptyTitle": "Scegli un abbinamento per vedere in anteprima",
+    "emptyDescription": "Scegli un sistema di cerchio, una larghezza interna e una larghezza del pneumatico per vedere lo stato di adattamento dell'abbinamento selezionato.",
+    "loadingTitle": "Calcolo di questa combinazione",
+    "loadingDescription": "The result and section diagram will update when the engineering calculation completes.",
+    "diagramTitle": "Schema sezione trasversale cerchio e pneumatico",
+    "diagramAlt": "Schema della sezione trasversale del cerchio e del pneumatico basato sulla larghezza interna e sulla larghezza del pneumatico attuali",
+    "diagramNote": "Il disegno spiega la proporzione tra larghezza interna e corpo del pneumatico. Non si tratta di una sezione trasversale misurata né di un sostituto del disegno del produttore.",
+    "diagram": {
+      "badges": {
+        "aero": "Obiettivo aerodinamico al 105% · modello di progetto",
+        "critical": "Associazione inserita al di fuori dell'intervallo di riferimento",
+        "recommended": "Associazione inserita nella finestra consigliata",
+        "reference": "Associazione inserita all'interno dell'intervallo di riferimento"
+      },
+      "stress": {
+        "outward": "Forza di disarmo"
+      },
+      "lip": {
+        "tssTitle": "TSS fianco dritto (senza gancio tallone)",
+        "tssDescription": "La ritenzione si basa sulle dimensioni della sede del tallone e sull'adattamento del tallone",
+        "tcTitle": "Gancio per perline meccanico TC",
+        "tcDescription": "Il gancio sostiene il tallone · confermare modello e limiti di pressione"
+      },
+      "beadCore": {
+        "title": "Nucleo del tallone",
+        "description": "Mantiene le dimensioni del tallone e supporta l'adattamento alla sede del tallone"
+      },
+      "tireLabels": {
+        "critical": "Pneumatico: {tireWidth} mm (fuori dal normale intervallo di montaggio)",
+        "recommended": "Pneumatico: {tireWidth} mm (all'interno della finestra consigliata per questo utilizzo)",
+        "reference": "Pneumatico: {tireWidth} mm (intervallo di riferimento normale)"
+      },
+      "footer": {
+        "critical": "Il pneumatico {tireWidth} mm selezionato non rientra nell'intervallo normale ISO ({tireWidth}–{tireWidth} mm) per un cerchio {tireWidth} mm.",
+        "recommended": "Accoppiamento inserito: {rimWidth} mm di larghezza interna del cerchio e {rimWidth} mm di pneumatico rientrano nella finestra consigliata ({rimWidth}–{rimWidth} mm).",
+        "reference": "[ALERT] Nota sulla compatibilità: {tireWidth} mm è all'interno dell'intervallo di riferimento {tireWidth} mm ({tireWidth}–{tireWidth} mm), all'esterno della finestra preferita.",
+        "reverseRecommended": "Larghezze interne più adatte per questo pneumatico: {options}. Lo schema mostra l'opzione {options} mm.",
+        "reverseReference": "Nessuna finestra consigliata trovata. Larghezze interne di riferimento: {options}. Lo schema mostra l'opzione {options} mm.",
+        "empty": "Inserisci una larghezza valida per visualizzare lo stato."
+      }
+    },
+    "examples": {
+      "title": "Esempi di combinazioni fisse",
+      "description": "Queste combinazioni fisse spiegano le etichette di stato; il risultato sopra si aggiorna con la selezione corrente.",
+      "critical": {
+        "title": "Senza gancio · Larghezza interna 25 mm × pneumatico 28 mm",
+        "description": "La tabella ISO abbina un cerchio da 25 mm a pneumatici da 29–71 mm; 28 mm è al di sotto di tale limite."
+      },
+      "reference": {
+        "title": "Senza gancio · Larghezza interna 21 mm × pneumatico 31 mm",
+        "description": "La tabella ISO abbina un cerchio da 21 mm a pneumatici da 25–65 mm. Uno pneumatico da 31 mm rientra in questo intervallo normale, al di fuori della finestra di raccomandazione esistente di 28-30 mm."
+      },
+      "recommended": {
+        "title": "Senza gancio · Larghezza interna 25 mm × pneumatico 32 mm",
+        "description": "Uno pneumatico da 32 mm rientra sia nell'intervallo normale ISO di 29–71 mm sia nella finestra di raccomandazione esistente di 30–32 mm."
+      }
+    },
+    "explanations": {
+      "rimSystem": {
+        "title": "Separare prima TSS da TC",
+        "body": "Entrambi gli input utilizzano qui la stessa tabella della larghezza nominale. I requisiti della sede del tallone e del tipo di pneumatico TSS e TC devono comunque essere controllati separatamente; un abbinamento di larghezze non garantisce l'esatta approvazione dell'installazione del prodotto."
+      },
+      "nominalWidth": {
+        "title": "La larghezza selezionata viene utilizzata direttamente",
+        "body": "Il valore in millimetri selezionato viene utilizzato direttamente come larghezza del pneumatico; non viene nuovamente allargato per la larghezza interna del cerchio. Confermare le misurazioni effettive e le specifiche del prodotto per l'installazione."
+      },
+      "aeroProjection": {
+        "title": "Il 105% spiega solo un bersaglio aerodinamico",
+        "body": "La relazione qui è la larghezza del pneumatico a circa il 105% della larghezza esterna del cerchio; la larghezza esterna del cerchio derivata è un riferimento visualizzato per la forma aerodinamica, non un risultato specifico del modello, un limite di pressione o un limite di sicurezza di ritenzione del tallone."
+      }
+    },
+    "checklist": {
+      "title": "Completare questi controlli prima dell'installazione",
+      "items": {
+        "exactSpecifications": "Verify the rim model, tire model, ETRTO, BSD, and the manufacturer's compatibility notes.",
+        "pressureLimits": "Use the strictest limit from the rim, tire, wheelset, and bicycle; this model does not generate a pressure limit.",
+        "installationCheck": "After inflation, check the bead line for even seating, inspect for wobble, and confirm frame and fork clearance."
+      }
+    }
+  },
+  "seo": {
+    "title": "Tire & Rim Width Calculator: ETRTO 2024 Compatibility Chart",
+    "description": "Find the best tire or rim inner width, check ISO 5775 ranges and simulate hookless fit. Compare DT Swiss and Schwalbe's ETRTO 2024 chart.",
+    "articleSection": "Tire and rim size reference",
+    "articleBody": "Gli intervalli normali vengono cercati nella matrice della larghezza della sorgente ISO 5775-1:2023, mentre l'algoritmo del progetto seleziona separatamente la dimensione migliore. Gli utenti possono simulare l'abbinamento selezionato. Le tabelle TSS e TC di DT Swiss e la tabella delle possibili combinazioni ETRTO 2024 di Schwalbe, pubblicata a maggio 2024, hanno schede di riferimento separate per il confronto e l'attribuzione della fonte, senza un ruolo di calcolo o un'esatta certificazione del prodotto.",
+    "datasetName": "Modello di riferimento ingegneristico di pneumatici e cerchi con matrice di confronto DT Swiss",
+    "datasetDescription": "Le larghezze normali vengono ricercate nella matrice di origine ISO 5775-1:2023. L'algoritmo del progetto seleziona separatamente la dimensione migliore. Le tabelle DT Swiss sono dati di riferimento statici pubblicati utilizzati per il confronto e l'attribuzione della fonte.",
+    "measurementTechnique": "Gli intervalli normali utilizzano direttamente la matrice della larghezza nominale del pneumatico e della larghezza del cerchio senza interpolazione. Le dimensioni migliori utilizzano regole di progetto separate. Le righe DT Swiss vengono visualizzate come pubblicate senza calcolo o interpolazione dell'adattamento in quella sezione di riferimento.",
+    "tireWidthVariable": "Larghezza pneumatico",
+    "rimWidthVariable": "Larghezza interna del cerchio",
+    "sourceProperty": "Source",
+    "sourceDateProperty": "Data di verifica della fonte"
+  },
+  "methodology": {
+    "title": "DT Nota comparativa svizzera",
+    "unavailable": "La matrice di riferimento del backend è temporaneamente non disponibile. La pagina mantiene visibili il metodo e i limiti di sicurezza e non sostituisce i valori di calcolo di esempio.",
+    "source": "Fonte: {source}; controllato su {source}.",
+    "provenance": "Base pubblicata: {provenance}",
+    "body": "The DT Swiss table shows broad combinations from the published material. Possible rows and interpolated values are comparison references only; they do not decide the engineering model above and are not certification for a specific rim, tire, or wheelset. Follow the exact model limits during installation.",
+    "version": "Versione modello: {modelVersion}. Le limitazioni seguenti provengono dallo stesso contratto di backend.",
+    "limitations": {
+      "modelSpecificCertification": "Questo è un risultato della tabella di riferimento DT Swiss, non una certificazione per uno specifico pneumatico, modello di cerchio o set di ruote.",
+      "possibleReferenceStatus": "Le righe contrassegnate come possibili sono solo ancore di riferimento; non vengono mai rietichettati come consigliati.",
+      "interpolationProjection": "Le larghezze interpolate sono proiezioni matematiche tra le righe del grafico e devono essere verificate rispetto alle specifiche esatte del produttore.",
+      "displayOnlyMetrics": "La larghezza del pneumatico immessa e il valore della larghezza esterna del cerchio target derivato al 105% sono riferimenti visualizzati, non dimensioni misurate o limiti di sicurezza."
+    }
+  },
+  "standards": {
+    "title": "Standard del produttore",
+    "description": "Le tabelle seguenti mostrano le combinazioni di larghezza interna di pneumatico e cerchio DT Swiss per i sistemi hookless (TSS) e hookless (TC) come riferimento di confronto. Le loro gamme costituiscono indicazioni generali e non sostituiscono le informazioni sul montaggio per uno specifico modello di cerchio e pneumatico; seguire i limiti applicabili dei produttori durante l'installazione.",
+    "recommended": "Combinazione consigliata",
+    "possible": "Combinazione possibile (riferimento)",
+    "legendDescription": "Le combinazioni consigliate sono gli abbinamenti preferiti da DT Swiss. Le combinazioni possibili rimangono riferimenti grafici; non devono essere rietichettati come raccomandazioni o trattati come certificazioni specifiche del modello.",
+    "hooklessTitle": "Hookless/Tubeless con lato dritto (TSS)",
+    "hookedTitle": "Cavallotto con gancio/tubeless (TC)",
+    "captionHookless": "DT Swiss hookless TSS consigliate e possibili combinazioni tra larghezza del pneumatico e larghezza interna del cerchio",
+    "captionHooked": "Combinazioni consigliate e possibili tra larghezza del pneumatico e larghezza interna del cerchio DT Swiss hooked TC",
+    "headers": {
+      "tireWidthMm": "Larghezza pneumatico (mm)",
+      "tireWidthInch": "Larghezza pneumatico (pollici)",
+      "recommendedRim": "Larghezza interna del cerchio consigliata (mm)",
+      "possibleRim": "Possibile riferimento larghezza interna cerchio (mm)"
+    }
+  },
+  "images": {
+    "sourceTitle": "Immagini del grafico di origine",
+    "hooklessAlt": "Tabella consigliata sulla larghezza interna del cerchio DT Swiss hookless TSS",
+    "hookedAlt": "Tabella consigliata sulla larghezza interna del cerchio TC con gancio DT Swiss",
+    "hooklessCaption": "HOOKLESS (TSS)",
+    "hookedCaption": "HOOKED (TC)"
+  },
+  "helper": {
+    "noneShown": "Nessuno"
+  }
+}

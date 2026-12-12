@@ -1,0 +1,185 @@
+{
+  "title": "Pyöräsarjan asennusohjeet",
+  "homePreview": {
+    "viewGuide": "Katso koko pyöränrakennusopas",
+    "opensInNewTab": "(avautuu uuteen välilehteen)",
+    "preparationAndLacing": {
+      "step": "01 / Nauhat",
+      "title": "Tarkista osat ja kiinnitä pyörä",
+      "description": "Tarkista vanne, napa, pinnat ja nipat ja nauhoita sitten määritetty kuvio.",
+      "visualLabel": "Osat",
+      "visualValue": "PINNOJEN ASENNUS"
+    },
+    "spokeTension": {
+      "step": "02 / Kireys",
+      "title": "Tasapainottaa jännitystä molemmilla puolilla",
+      "description": "Nosta jännitystä vaiheittain ja vertaa pinnoja samalla puolella mittariin.",
+      "visualLabel": "Pinajännitys",
+      "visualValue": "SAMA PUOLI"
+    },
+    "truingAndDish": {
+      "step": "03 / Truing",
+      "title": "Tarkista vanteen heitto ja keskitys",
+      "description": "Mittaa sivuttais- ja säteittäinen juoksu ja tarkista sitten vanteen keskitys navassa.",
+      "visualLabel": "Linjaus",
+      "visualValue": "HEITTO JA KESKITYS"
+    },
+    "stressRelief": {
+      "step": "04 / Stressin lievitys",
+      "title": "Tarkista uudelleen jännityksenpoiston jälkeen",
+      "description": "Toista jännityksenpoisto ja mittaus, kunnes pinnojen kireys ja vanteen heitto ovat vakaat.",
+      "visualLabel": "Jännityksenpoisto",
+      "visualValue": "TARKISTETTU"
+    },
+    "finalInspection": {
+      "step": "05 / Tarkastus",
+      "title": "Tarkasta valmis pyörä",
+      "description": "Tarkista lopullinen kireys ja astia ja pyöritä sitten pyörää tasaisen pyörimisen tarkistamiseksi.",
+      "visualLabel": "Laaduntarkastus",
+      "visualValue": "LOPPUTARKASTUS"
+    },
+    "packing": {
+      "step": "06 / Pakkaus",
+      "title": "Yhdistä tilaus ja pakkaus",
+      "description": "Asenna vanteippi ja renkaat ohjeiden mukaan ja tarkista sitten rakenne tilauksen mukaan ennen pakkaamista.",
+      "visualLabel": "Tilauskokoonpano",
+      "visualValue": "MÄÄRITYSTEN MUKAAN"
+    }
+  },
+  "steps": {
+    "preparation": {
+      "title": "Valmistelu",
+      "items": [
+        "Tarkasta kaikki osat varmistaaksesi, että ne ovat ehjät (vanne, napa, pinnat, nännit).",
+        "Käytämme itse kehitettyä puoliautomaattista pyörän säätötelinettä, joka mahdollistaa keskityssäädöt ilman tiskityökalua, yhdessä Xieda-puolakireysmittarin ja useiden muiden itse suunnittelemiemme työkalujen kanssa."
+      ],
+      "images": [
+        {
+          "alt": "Itsekehitetty pyörän tukijalusta",
+          "caption": "Truing Stand"
+        },
+        {
+          "alt": "Pyöränrakennustyökalut",
+          "caption": "rakennustyökalut"
+        }
+      ]
+    },
+    "lacing": {
+      "title": "Pyörän kiinnitys",
+      "items": [
+        "Aseta pinnat navan laippaan valitun nauhoituskuvion mukaan (esim. 3-cross). Vältä naarmuja käyttämällä erityistä nyöritysjigiä.",
+        "Pujota pinnat vanteen reikien läpi järjestyksessä vuorotellen pinnojen sisä- ja ulkopuolelta tasapainon säilyttämiseksi."
+      ],
+      "images": [
+        {
+          "alt": "Pinnausprosessi"
+        },
+        {
+          "alt": "Pinnauorausyksityiskohta"
+        }
+      ]
+    },
+    "nipples": {
+      "title": "Nippojen asennus",
+      "items": [
+        "Ruuvaa nipat pinnojen päihin kiristäen niitä ensin kevyesti.",
+        "Varmista, että kaikki pinnat ovat oikein paikoillaan sekä navassa että vanteessa ja että nyörityskuvio on kohdistettu oikein."
+      ],
+      "note": {
+        "jBendLabel": "J-bend pinnat:",
+        "jBendBody": "noudata SHIMANOn vakiosuuntaa sisä- ja ulkopuolisessa sijoittelussa.",
+        "straightPullLabel": "Suoravetopinnat:",
+        "straightPullBody": "kuvio on kiinteä, ja sen määrää yksinomaan navan rakenne."
+      },
+      "images": [
+        {
+          "alt": "Nippojen asennus"
+        },
+        {
+          "alt": "Valmis nipan asennus"
+        }
+      ]
+    },
+    "tensioning": {
+      "title": "Pinnojen kiristys",
+      "items": [
+        "Kiristä nipat asteittain ja tasaisesti kiertämällä vanteen ympäri useita kertoja.",
+        "Tarkista pinnojen kireys kireysmittarilla ja kavenna hitaasti samalla puolella olevia jännityseroja."
+      ],
+      "images": [
+        {
+          "alt": "Kiristysnipat"
+        },
+        {
+          "alt": "Punojen kireyden mittaus"
+        }
+      ]
+    },
+    "truing": {
+      "title": "Oikaise pyörä",
+      "items": [
+        "Aseta pyöräkerra säätötelineeseen (omistettu tukiasemamme varmistaa tarkan keskittämisen).",
+        "Säädä pinnan kireys korjataksesi sivuttaispoikkeamat (sivulta toiselle) ja säteittäiset poikkeamat (ylös ja alas).",
+        "Tarkista vanteen keskitys napaan nähden, jotta pyörä on oikein linjassa."
+      ],
+      "images": [
+        {
+          "alt": "Itse kehitetyt pyöränrakennuslaitteet"
+        },
+        {
+          "alt": "Kireyden säätö ja tarkistus"
+        }
+      ]
+    },
+    "stressRelief": {
+      "title": "Jännityksenpoisto",
+      "items": [
+        "Tee jännityksenpoisto asianmukaisilla välineillä yleensä 3–5 kertaa, kunnes pinnojen kireys ja vanteen heitto pysyvät vakaina ilman huomattavia muutoksia.",
+        "Jos pinnojen kireys tai vanteen heitto muuttuu jännityksenpoiston jälkeen, jatka säätämistä ja toista käsittely, kunnes arvot pysyvät vakaina."
+      ]
+    },
+    "finalInspection": {
+      "title": "Lopputarkastus",
+      "items": [
+        "Vahvista pinnan tasainen kireys ja käytä heikkoa kierrelukkoa varmistaaksesi pyöräkerran pitkäaikaisen vakauden.",
+        "Pyöritä pyörää varmistaaksesi tasaisen pyörimisen ja oikean keskityksen.",
+        "Asenna vanteippi ja tarvittaessa asenna rengas."
+      ],
+      "complete": "prosessi valmis",
+      "images": [
+        {
+          "alt": "Tubeless vanteen asennus"
+        },
+        {
+          "alt": "Lopullinen pakkaus"
+        }
+      ]
+    }
+  },
+  "video": {
+    "clickToPlay": "Toista napsauttamalla"
+  },
+  "notes": {
+    "title": "Tärkeitä teknisiä huomautuksia",
+    "spokeTension": {
+      "title": "Puhujen jännitys",
+      "bodyBefore": "Jännitysarvot vaihtelevat tietyn kokoonpanon mukaan. Tyypilliset vaihteluvälit ovat",
+      "range": "100-135 KGF",
+      "bodyMiddle": ". Saman puolen jännityserojen tulisi yleensä olla sisällä",
+      "difference": "15 KGF",
+      "bodyAfter": "."
+    },
+    "tensionLink": "Tarkista eri pyöräsarjojen kireysalue",
+    "tolerances": {
+      "title": "Toleranssit",
+      "lateralRadial": "sivusuuntainen/säteittäinen juoksu:",
+      "dishOffset": "Astian poikkeama:",
+      "maximum02": "≤ 0.2 mm",
+      "maximum05": "≤ 0.5 mm"
+    },
+    "measurementStandards": {
+      "title": "-mittausstandardit",
+      "body": "Kaikki mittaukset on mitattava vakiotyökaluilla. Subjektiivista palautetta, kuten \"visuaalista vaikutelmaa\", pidetään teknisesti epäluotettavana, ja yritys pidättää oikeuden evätä huoltopalvelu tällaisissa tapauksissa."
+    }
+  }
+}

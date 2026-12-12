@@ -1,0 +1,46 @@
+{
+  "recommendation": {
+    "title": "Pourquoi nous recommandons les logos gravés au laser",
+    "body": "Pour la plupart des commandes standard, la gravure au laser est notre principale recommandation. Il est respectueux de l’environnement, permanent et nettement plus rapide à produire – réduisant les délais de livraison de 5 à 7 jours par rapport à la peinture personnalisée ou aux décalcomanies à l’eau.",
+    "button": "Explorez les options de tissage et de finition"
+  },
+  "decals": {
+    "title": "Décalcomanies personnalisées",
+    "body": "Notre équipe de design peut vous aider à créer des graphismes personnalisés grâce aux options suivantes :",
+    "items": [
+      "Décalcomanies à l’eau (pour les motifs aux couleurs complexes)",
+      "Autocollants en vinyle amovibles",
+      "Polices et emplacements personnalisés"
+    ],
+    "note": "Idéal pour des graphismes distinctifs et les couleurs propres à une équipe."
+  },
+  "laser": {
+    "title": "Gravure laser",
+    "badge": "Respectueux de l'environnement",
+    "body": "Notre choix en matière de durabilité. Gravure de précision dans un ton gris clair élégant.",
+    "items": [
+      "Préserve l'intégrité structurelle",
+      "Aucun déchet de plastique/vinyle",
+      "Temps de production le plus rapide"
+    ],
+    "note": "Subtil, haut de gamme et permanent."
+  },
+  "gallery": {
+    "title": "Galerie de gravure laser",
+    "detailAlt": "Jante en carbone avec logo gravé au laser personnalisé",
+    "detailCaption": "Vue détaillée",
+    "processAlt": "Gros plan sur le processus de gravure laser sur jante en carbone",
+    "processCaption": "Gros plan sur le processus",
+    "finishedAlt": "Différents exemples de graphiques gravés au laser sur jante en carbone",
+    "finishedCaption": "Effet fini"
+  },
+  "advanced": {
+    "title": "Options avancées : tissage du carbone et finition de surface",
+    "badge": "Pour OEM/équipes",
+    "body": "Vous préparez un projet à long terme ou des roues pour toute une équipe ? Allez au-delà des logos standard avec des tissages de fibre de carbone et des finitions de surface personnalisés.",
+    "matteAlt": "Finition de surface de jante en carbone détail 1",
+    "matteCaption": "Finition mate",
+    "glossyAlt": "Finition de surface de jante en carbone détail 2",
+    "glossyCaption": "Finition brillante"
+  }
+}

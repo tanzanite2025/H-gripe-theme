@@ -308,7 +308,20 @@ func customerServiceConversationInboxProjection() string {
 		WHERE customer_service_unread_messages.ticket_id = tickets.id
 			AND customer_service_unread_messages.is_staff = FALSE
 			AND customer_service_unread_messages.id > COALESCE(customer_service_inbox_state.last_read_message_id, 0)
-	), 0) AS customer_service_unread_count`
+	), 0) AS customer_service_unread_count, COALESCE((
+		SELECT COUNT(*)
+		FROM ticket_messages AS customer_service_unreplied_messages
+		WHERE customer_service_unreplied_messages.ticket_id = tickets.id
+			AND customer_service_unreplied_messages.is_staff = FALSE
+			AND customer_service_unreplied_messages.id > COALESCE((
+				SELECT MAX(customer_service_last_staff_reply.id)
+				FROM ticket_messages AS customer_service_last_staff_reply
+				WHERE customer_service_last_staff_reply.ticket_id = tickets.id
+					AND customer_service_last_staff_reply.is_staff = TRUE
+					AND customer_service_last_staff_reply.is_internal = FALSE
+			), 0)
+			AND customer_service_unreplied_messages.id <= COALESCE(customer_service_inbox_state.last_read_message_id, 0)
+	), 0) AS customer_service_unreplied_count`
 }
 
 func customerServiceUnreadMessageExistsCondition() string {

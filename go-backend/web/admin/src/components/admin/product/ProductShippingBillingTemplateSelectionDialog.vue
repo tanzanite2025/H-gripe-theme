@@ -4,7 +4,7 @@
       <Button
         type="button"
         variant="outline"
-        class="h-auto min-h-9 w-full min-w-0 justify-between gap-2 whitespace-normal px-3 py-2 text-left font-normal"
+        class="h-auto min-h-10 w-full min-w-0 justify-between gap-2 whitespace-normal px-3 py-2 text-left font-normal"
         :aria-label="`${selectionContext}：选择线路计费模板`"
       >
         <span class="min-w-0 break-words">{{ selectedTemplateSummary || '选择线路计费模板' }}</span>

@@ -1,358 +1,350 @@
 {
   "meta": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "description": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability."
+    "title": "ขอบล้อและชุดล้อคาร์บอน ผลิตอย่างประณีต",
+    "description": "การวางชั้นคาร์บอนภายในองค์กรและการควบคุมคุณภาพ ออกแบบมาเพื่อความเร็ว ความแข็งแกร่ง และความน่าเชื่อถือ"
   },
   "hero": {
-    "title": "Factory-Direct Carbon Rims & Wheelsets",
-    "subtitle": "In-house carbon layup and QC—engineered for speed, stiffness, and reliability.",
-    "stackAriaLabel": "Hero image cards",
-    "dotAriaLabel": "Go to card {index}",
+    "title": "ผลิตด้วยความประณีต",
+    "subtitle": "การวางชั้นคาร์บอนภายในองค์กรและการควบคุมคุณภาพ ออกแบบมาเพื่อความเร็ว ความแข็งแกร่ง และความน่าเชื่อถือ",
+    "stackAriaLabel": "การ์ดรูปภาพฮีโร่",
+    "dotAriaLabel": "ไปที่การ์ด {index}",
     "cards": {
       "0": {
-        "alt": "Factory-direct carbon rims and wheelsets"
+        "alt": "ขอบล้อและชุดล้อคาร์บอนจากโรงงานโดยตรง"
       },
       "1": {
-        "alt": "Carbon pre-mold layup workshop"
+        "alt": "เวิร์คช็อปการวางแม่พิมพ์พรีโมลด์คาร์บอน"
       },
       "2": {
-        "alt": "Final inspection and packing"
+        "alt": "การตรวจสอบขั้นสุดท้ายและการบรรจุ"
       }
     },
     "cta": {
-      "shop": "Shop",
-      "about": "About",
-      "pictureWarehouse": "Gallery"
+      "shop": "ร้านค้า",
+      "about": "เกี่ยวกับ",
+      "pictureWarehouse": "แกลเลอรี่",
+      "findWheelset": "ค้นหาชุดล้อของฉัน",
+      "shopBestSellers": "ช้อปสินค้าขายดี"
     },
-    "welcome": "WELCOME!"
+    "welcome": "ยินดีต้อนรับ!"
   },
   "trust": {
-    "title": "Shop with Confidence"
+    "title": "ช้อปอย่างมั่นใจ"
   },
   "shopWithConfidence": {
-    "eyebrow": "Payment protection",
-    "subtitle": "Pay through providers you recognize. Choose direct payment or business billing with invoice support when needed.",
-    "paymentMethodsLabel": "Supported payment methods",
+    "eyebrow": "การคุ้มครองการชำระเงิน",
+    "subtitle": "ชำระเงินผ่านผู้ให้บริการที่คุณรู้จัก เลือกการชำระเงินโดยตรงหรือการเรียกเก็บเงินทางธุรกิจพร้อมการสนับสนุนใบแจ้งหนี้เมื่อจำเป็น",
+    "paymentMethodsLabel": "วิธีการชำระเงินที่รองรับ",
     "paymentAssurances": {
-      "0": "Payment details are handled securely by the payment provider.",
-      "1": "We do not store your full card number, CVV, or PIN."
+      "0": "รายละเอียดการชำระเงินได้รับการจัดการอย่างปลอดภัยโดยผู้ให้บริการชำระเงิน",
+      "1": "เราไม่เก็บหมายเลขบัตร CVV หรือ PIN ของคุณทั้งหมด"
     },
     "cards": {
       "securePayment": {
-        "title": "Secure payment",
-        "description": "Choose a trusted card or wallet provider at checkout.",
-        "action": "View payment security"
+        "title": "การชำระเงินที่ปลอดภัย",
+        "description": "เลือกผู้ให้บริการบัตรหรือกระเป๋าเงินที่เชื่อถือได้เมื่อชำระเงิน",
+        "action": "ดูความปลอดภัยในการชำระเงิน"
       },
       "paymentVerification": {
-        "title": "Payment methods and invoicing",
-        "description": "Direct payment, business billing, and invoice support are available for this checkout.",
-        "action": "View payment and invoicing"
+        "title": "วิธีการชำระเงินและการออกใบแจ้งหนี้",
+        "description": "รองรับการชำระเงินโดยตรง การเรียกเก็บเงินทางธุรกิจ และใบแจ้งหนี้สำหรับการชำระเงินนี้",
+        "action": "ดูการชำระเงินและการออกใบแจ้งหนี้"
       },
       "deliverySupport": {
-        "title": "Order and delivery support",
-        "description": "Keep your order number or provider reference. Our team can help check payment and delivery questions with you.",
-        "action": "View shipping information"
+        "title": "การสนับสนุนการสั่งซื้อและการจัดส่ง",
+        "description": "เก็บหมายเลขคำสั่งซื้อหรือข้อมูลอ้างอิงของผู้ให้บริการไว้ ทีมงานของเราสามารถช่วยตรวจสอบคำถามการชำระเงินและการจัดส่งกับคุณได้",
+        "action": "ดูข้อมูลการจัดส่ง"
       },
       "afterSalesSupport": {
-        "title": "Warranty and after-sales help",
-        "description": "For transit damage, warranty questions, or return requests, use the dedicated support route.",
-        "action": "View warranty and support"
+        "title": "การรับประกันและความช่วยเหลือหลังการขาย",
+        "description": "สำหรับความเสียหายจากการขนส่ง คำถามเกี่ยวกับการรับประกัน หรือการขอคืนสินค้า ให้ใช้เส้นทางการสนับสนุนเฉพาะ",
+        "action": "ดูการรับประกันและการสนับสนุน"
       }
     }
   },
   "whyChooseUs": {
-    "title": "Why Choose Us",
-    "subtitle": "Factory-built carbon rims and hand-built wheelsets with documented processes, consistent quality, and OEM-ready support.",
+    "title": "ทำไมถึงเลือกพวกเรา",
+    "subtitle": "ขอบล้อคาร์บอนที่ผลิตจากโรงงานและชุดล้อที่ผลิตด้วยมือพร้อมกระบวนการที่ได้รับการบันทึกไว้ คุณภาพที่สม่ำเสมอ และการสนับสนุนที่พร้อมสำหรับ OEM",
     "items": {
       "0": {
-        "title": "OEM-Ready Manufacturing",
-        "description": "Built for brands and builders who need stable output, clear communication, and repeatable results.",
+        "title": "การผลิตที่พร้อมสำหรับ OEM",
+        "description": "สร้างขึ้นสำหรับแบรนด์และผู้สร้างที่ต้องการผลลัพธ์ที่มั่นคง การสื่อสารที่ชัดเจน และผลลัพธ์ที่ทำซ้ำได้",
         "bullets": {
-          "0": "OEM/ODM support for rims and wheelsets",
-          "1": "Spec-driven production and revision control",
-          "2": "Consistent finishes across batches"
+          "0": "รองรับ OEM/ODM สำหรับขอบล้อและชุดล้อ",
+          "1": "การควบคุมการผลิตและการแก้ไขตามข้อมูลจำเพาะ",
+          "2": "เสร็จสิ้นอย่างสม่ำเสมอในแต่ละชุด"
         }
       },
       "1": {
-        "title": "Documented QC Workflow",
-        "description": "Quality is a process. We run checkpoints that help catch issues early and keep consistency high.",
+        "title": "ขั้นตอนการทำงาน QC ที่จัดทำเป็นเอกสาร",
+        "description": "คุณภาพเป็นกระบวนการ เราดำเนินการจุดตรวจที่ช่วยตรวจจับปัญหาได้ตั้งแต่เนิ่นๆ และรักษาความสม่ำเสมอให้อยู่ในระดับสูง",
         "bullets": {
-          "0": "Incoming material checks and in-process inspection",
-          "1": "Final inspection before packing and shipment",
-          "2": "Records and traceability for key steps"
+          "0": "การตรวจสอบวัสดุขาเข้าและการตรวจสอบระหว่างกระบวนการ",
+          "1": "การตรวจสอบขั้นสุดท้ายก่อนบรรจุและจัดส่ง",
+          "2": "บันทึกและตรวจสอบย้อนกลับสำหรับขั้นตอนสำคัญ"
         }
       },
       "2": {
-        "title": "Custom Layup & Finishes",
-        "description": "Choose stiffness targets, ride feel, and brand look—without compromising reliability.",
+        "title": "เลย์อัพและการตกแต่งแบบกำหนดเอง",
+        "description": "เลือกเป้าหมายความแข็ง ความรู้สึกในการขับขี่ และรูปลักษณ์ของแบรนด์ โดยไม่กระทบต่อความน่าเชื่อถือ",
         "bullets": {
-          "0": "Layup tuning for road, gravel, and MTB use cases",
-          "1": "Finish options: decal, paint, and surface treatments",
-          "2": "Clear spec confirmation before production"
+          "0": "การปรับแต่งเลย์อัพสำหรับกรณีการใช้งานถนน ลูกรัง และ MTB",
+          "1": "ตัวเลือกการตกแต่ง: รูปลอก การทาสี และการรักษาพื้นผิว",
+          "2": "ยืนยันข้อมูลจำเพาะที่ชัดเจนก่อนการผลิต"
         }
       },
       "3": {
-        "title": "Tested Standards & Lead Times",
-        "description": "We validate performance and provide lead time ranges upfront so you can plan builds and launches.",
+        "title": "มาตรฐานที่ผ่านการทดสอบและระยะเวลารอคอย",
+        "description": "เราตรวจสอบประสิทธิภาพและระบุช่วงเวลารอคอยสินค้าล่วงหน้า เพื่อให้คุณสามารถวางแผนการสร้างและการเปิดตัวได้",
         "bullets": {
-          "0": "Testing equipment and internal standards",
-          "1": "Clear quoting for sampling and production schedules",
-          "2": "Packaging and shipping practices built for transit safety"
+          "0": "อุปกรณ์ทดสอบและมาตรฐานภายใน",
+          "1": "การเสนอราคาที่ชัดเจนสำหรับตารางการสุ่มตัวอย่างและการผลิต",
+          "2": "แนวปฏิบัติด้านการบรรจุและการจัดส่งที่สร้างขึ้นเพื่อความปลอดภัยในการขนส่ง"
         }
       },
       "4": {
-        "title": "Precision Wheel Building",
-        "description": "Carbon wheelsets built by experienced builders—focused on balance, durability, and a clean final finish.",
+        "title": "การสร้างล้อที่แม่นยำ",
+        "description": "ชุดล้อคาร์บอนที่สร้างโดยช่างประกอบที่มีประสบการณ์ เน้นที่ความสมดุล ความทนทาน และการตกแต่งขั้นสุดท้ายที่สะอาดตา",
         "bullets": {
-          "0": "Spoke tension balancing and stress-relief steps",
-          "1": "Support for popular hubs and multiple lacing patterns",
-          "2": "Build consistency designed for real riding conditions"
+          "0": "พูดการปรับสมดุลความตึงเครียดและขั้นตอนการบรรเทาความเครียด",
+          "1": "รองรับดุมยอดนิยมและรูปแบบการผูกเชือกหลายแบบ",
+          "2": "สร้างความสม่ำเสมอที่ออกแบบมาสำหรับสภาพการขับขี่จริง"
         }
       },
       "5": {
-        "title": "Tools, Standards & Benchmarking",
-        "description": "We use modern equipment and hands-on know-how from top-tier hub and wheelset teardowns.",
+        "title": "เครื่องมือ มาตรฐาน และการเปรียบเทียบ",
+        "description": "เราใช้อุปกรณ์ที่ทันสมัยและความรู้เชิงปฏิบัติจากการรื้อดุมและชุดล้อระดับชั้นนำ",
         "bullets": {
-          "0": "Calibrated truing and tension measurement tools",
-          "1": "Build standards informed by premium component teardown experience",
-          "2": "Process discipline that improves repeatability at scale"
+          "0": "เครื่องมือวัดค่าความตึงและความตึงที่ปรับเทียบแล้ว",
+          "1": "สร้างมาตรฐานโดยอาศัยประสบการณ์การรื้อถอนส่วนประกอบระดับพรีเมี่ยม",
+          "2": "ระเบียบวินัยของกระบวนการที่ปรับปรุงความสามารถในการทำซ้ำในวงกว้าง"
         }
       }
     }
   },
   "features": {
-    "title": "Performance, Built In-House",
-    "subtitle": "A carbon rim factory mindset—focused on quality, consistency, and real-world performance.",
+    "title": "ประสิทธิภาพ สร้างขึ้นภายในองค์กร",
+    "subtitle": "แนวคิดจากโรงงานขอบล้อคาร์บอน มุ่งเน้นไปที่คุณภาพ ความสม่ำเสมอ และประสิทธิภาพในโลกแห่งความเป็นจริง",
     "items": {
       "qc": {
-        "title": "Consistent QC, Reliable Results",
-        "description": "In-house quality control for repeatable builds, tight tolerances, and dependable delivery."
+        "title": "QC ที่สม่ำเสมอ ผลลัพธ์ที่เชื่อถือได้",
+        "description": "การควบคุมคุณภาพภายในองค์กรสำหรับการสร้างที่ทำซ้ำได้ ค่าเผื่อที่จำกัด และการส่งมอบที่เชื่อถือได้"
       },
       "options": {
-        "title": "Road / Gravel / MTB Options",
-        "description": "Choose the right specs for your riding—built to match real routes and real conditions."
+        "title": "ตัวเลือกถนน / กรวด / MTB",
+        "description": "เลือกข้อมูลจำเพาะที่เหมาะสมสำหรับการขี่ของคุณ—สร้างขึ้นเพื่อให้เข้ากับเส้นทางจริงและสภาพจริง"
       },
       "oem": {
-        "title": "OEM/ODM & Custom Layup",
-        "description": "Support for custom projects—from layup tuning to brand-ready manufacturing workflows."
+        "title": "OEM/ODM และเลย์อัพแบบกำหนดเอง",
+        "description": "รองรับโครงการที่กำหนดเอง ตั้งแต่การปรับแต่งเลย์อัพไปจนถึงขั้นตอนการผลิตที่พร้อมสำหรับแบรนด์"
       },
       "lightweight": {
-        "title": "Lightweight Without Compromise",
-        "description": "Balanced weight, stiffness, and durability—engineered to perform without trade-offs."
+        "title": "น้ำหนักเบาโดยไม่มีการประนีประนอม",
+        "description": "น้ำหนักที่สมดุล ความแข็ง และความทนทาน—ออกแบบมาให้ทำงานโดยไม่มีข้อเสียใดๆ"
       }
     }
   },
   "factoryStories": {
-    "title": "Factory Stories",
-    "subtitle": "A behind-the-scenes look at our process, materials, testing, and the builds that leave our workshop.",
-    "readMore": "Read more",
-    "viewAll": "View all",
+    "title": "เรื่องราวของโรงงาน",
+    "subtitle": "ภาพรวมเบื้องหลังกระบวนการ วัสดุ การทดสอบ และงานประกอบที่ออกจากเวิร์กช็อปของเรา",
+    "readMore": "อ่านเพิ่มเติม",
+    "viewAll": "ดูทั้งหมด",
     "items": {
       "0": {
-        "title": "Carbon Layup in Action",
-        "description": "How we tune layup schedules for strength, stiffness, and consistency."
+        "title": "การดำเนินการ Layup คาร์บอน",
+        "description": "วิธีที่เราปรับแต่งตารางเลย์อัพเพื่อความแข็งแกร่ง ความแข็งแกร่ง และความสม่ำเสมอ"
       },
       "1": {
-        "title": "Quality Control Checklist",
-        "description": "A practical look at the QC steps we run before every shipment."
+        "title": "รายการตรวจสอบการควบคุมคุณภาพ",
+        "description": "ข้อมูลเชิงปฏิบัติเกี่ยวกับขั้นตอนการควบคุมคุณภาพที่เราดำเนินการก่อนการจัดส่งทุกครั้ง"
       },
       "2": {
-        "title": "From Mold to Finish",
-        "description": "A tour of our process—from molding to finishing details."
+        "title": "จากแม่พิมพ์สู่ขั้นสุดท้าย",
+        "description": "ทัวร์ชมกระบวนการของเรา ตั้งแต่การขึ้นรูปไปจนถึงรายละเอียดการตกแต่งขั้นสุดท้าย"
       },
       "3": {
-        "title": "Built for Real Riding",
-        "description": "What we prioritize when building for road, gravel, and MTB conditions."
+        "title": "สร้างขึ้นเพื่อการขับขี่ที่แท้จริง",
+        "description": "สิ่งที่เราให้ความสำคัญในการสร้างถนน ลูกรัง และเสือภูเขา"
       }
     }
   },
-  "featuredProducts": {
-    "title": "Featured Products",
-    "subtitle": "Explore our carbon rims and wheelsets. More categories and components will be added over time.",
-    "viewAll": "Shop all",
-    "items": {
-      "0": {
-        "title": "Carbon Rim Set",
-        "description": "A lightweight rim option designed for consistent builds.",
-        "price": "From $—"
-      },
-      "1": {
-        "title": "Carbon Wheelset",
-        "description": "A complete wheelset built for speed and reliability.",
-        "price": "From $—"
-      },
-      "2": {
-        "title": "Gravel-Ready Build",
-        "description": "Specs tuned for mixed terrain and real-world durability.",
-        "price": "From $—"
-      },
-      "3": {
-        "title": "MTB Option",
-        "description": "Rugged configurations for trail and off-road use.",
-        "price": "From $—"
-      }
-    },
-    "eyebrow": "Best sellers",
-    "heading": "Start with a wheelset people already choose",
-    "description": "See the real products, current prices, ratings, and the fastest route to a product page.",
-    "shopAll": "Shop all wheelsets",
-    "mobilePagesLabel": "Featured wheelset pages",
-    "mobilePageLabel": "Show featured wheelsets page {page}",
-    "moreAvailable": "Browse all {count} wheelsets",
-    "moreAvailableUnknown": "Browse all wheelsets"
-  },
   "innovationRd": {
-    "title": "Innovation & R&D",
-    "subtitle": "A look at what we’re building next—hub concepts, protected design work, and our next-generation carbon wheel platforms.",
-    "readMore": "Read more",
+    "title": "นวัตกรรมและการวิจัยและพัฒนา",
+    "subtitle": "ดูว่าเรากำลังสร้างอะไรต่อไป - แนวคิดฮับ งานออกแบบที่ได้รับการคุ้มครอง และแพลตฟอร์มล้อคาร์บอนเจเนอเรชันถัดไปของเรา",
+    "readMore": "อ่านเพิ่มเติม",
     "items": {
       "0": {
-        "title": "Protected Design Work",
-        "description": "We develop original solutions across multiple programs. Details aren’t public, but our work is IP-aware and documentation-driven.",
+        "title": "งานออกแบบที่ได้รับการคุ้มครอง",
+        "description": "เราพัฒนาโซลูชันดั้งเดิมในหลาย ๆ โปรแกรม รายละเอียดไม่ได้เปิดเผยต่อสาธารณะ แต่งานของเราคำนึงถึง IP และขับเคลื่อนด้วยเอกสาร",
         "bullets": {
-          "0": "Original concepts developed with long-term product roadmaps",
-          "1": "Design iterations tracked with clear revisions and validation notes",
-          "2": "Selective sharing—public copy stays accurate and non-sensitive"
+          "0": "แนวคิดดั้งเดิมที่พัฒนาขึ้นพร้อมกับแผนงานผลิตภัณฑ์ในระยะยาว",
+          "1": "ติดตามการทำซ้ำการออกแบบด้วยการแก้ไขที่ชัดเจนและบันทึกการตรวจสอบ",
+          "2": "การแชร์แบบเลือก—สำเนาสาธารณะยังคงถูกต้องและไม่ละเอียดอ่อน"
         }
       },
       "1": {
-        "title": "Silent Near‑Zero Engagement Hub",
-        "description": "A hub direction focused on quiet, near-instant engagement—balanced with low weight and long-term durability.",
+        "title": "ศูนย์กลางการมีส่วนร่วมที่เงียบใกล้เป็นศูนย์",
+        "description": "ทิศทางของดุมที่เน้นไปที่ความเงียบและการหมั้นที่แทบจะทันที—สมดุลกับน้ำหนักที่ต่ำและความทนทานในระยะยาว",
         "bullets": {
-          "0": "Engagement concept tuned for responsiveness without harsh sound",
-          "1": "Balance targets: weight, durability, and serviceability",
-          "2": "Benchmarking informed by teardown work on premium hubs and wheelsets"
+          "0": "แนวคิดการมีส่วนร่วมที่ปรับแต่งมาเพื่อการตอบสนองโดยไม่มีเสียงที่ดังกระหึ่ม",
+          "1": "เป้าหมายสมดุล: น้ำหนัก ความทนทาน และความสามารถในการซ่อมบำรุง",
+          "2": "การเปรียบเทียบโดยอาศัยการรื้อดุมและชุดล้อระดับพรีเมียม"
         }
       },
       "2": {
-        "title": "Next‑Gen Carbon Wheel Platforms",
-        "description": "Our 6–12 month focus: pushing lighter rims further, and developing a more stable integrated carbon wheelset platform.",
+        "title": "แพลตฟอร์มล้อคาร์บอนเจเนอเรชั่นถัดไป",
+        "description": "เป้าหมายในช่วง 6-12 เดือนของเรา: ผลักดันขอบล้อให้เบาขึ้น และพัฒนาแพลตฟอร์มชุดล้อคาร์บอนแบบบูรณาการที่มีความเสถียรมากขึ้น",
         "bullets": {
-          "0": "Lighter rim development with strict stability and consistency goals",
-          "1": "Integrated carbon wheelset direction for improved structural stability",
-          "2": "Prototypes validated through build feedback and in-house test workflows"
+          "0": "การพัฒนาขอบล้อที่เบาขึ้นโดยมีเป้าหมายด้านความมั่นคงและความสม่ำเสมอที่เข้มงวด",
+          "1": "ทิศทางชุดล้อคาร์บอนในตัวเพื่อความเสถียรของโครงสร้างที่ดีขึ้น",
+          "2": "ต้นแบบได้รับการตรวจสอบผ่านข้อเสนอแนะในการสร้างและขั้นตอนการทดสอบภายในองค์กร"
         }
       }
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
-    "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
-    "primary": "Shop",
-    "secondary": "Gallery"
+    "title": "พร้อมที่จะสร้างชุดถัดไปของคุณแล้วหรือยัง?",
+    "subtitle": "เรียกดูผลิตภัณฑ์ของเราตอนนี้ หรือสำรวจแกลเลอรีเพื่อดูรุ่นและรายละเอียดเพิ่มเติม",
+    "primary": "ร้านค้า",
+    "secondary": "แกลเลอรี่",
+    "availableForWork": "สามารถเข้างานได้"
   },
   "wheelsetStandards": {
-    "eyebrow": "Wheelset standards",
-    "title": "Know what is checked before it ships",
-    "ariaLabel": "Wheelset standards",
-    "previous": "Show previous wheelset standard",
-    "next": "Show next wheelset standard",
-    "progress": "Wheelset standards progress",
-    "showStep": "Show wheelset standard {step}",
+    "eyebrow": "มาตรฐานชุดล้อ",
+    "title": "รู้ว่ามีการตรวจสอบอะไรบ้างก่อนจัดส่ง",
+    "ariaLabel": "มาตรฐานชุดล้อ",
+    "previous": "แสดงมาตรฐานชุดล้อก่อนหน้า",
+    "next": "แสดงมาตรฐานชุดล้อถัดไป",
+    "progress": "ความก้าวหน้ามาตรฐานชุดล้อ",
+    "showStep": "แสดงชุดล้อมาตรฐาน {step}",
     "steps": {
       "0": {
-        "step": "01 / Truing",
-        "title": "Precision is checked",
-        "description": "Radial and lateral runout are checked on a truing stand before final inspection.",
-        "visualLabel": "Runout",
-        "visualValue": "DIAL CHECK"
+        "step": "01/ทรู",
+        "title": "มีการตรวจสอบความแม่นยำ",
+        "description": "มีการตรวจสอบการเบี่ยงเบนหนีศูนย์ในแนวรัศมีและด้านข้างบนแท่นตั้งจริงก่อนการตรวจสอบขั้นสุดท้าย",
+        "visualLabel": "วิ่งหนี",
+        "visualValue": "ตรวจสอบการโทร"
       },
       "1": {
-        "step": "02 / Tension",
-        "title": "Spoke tension is balanced",
-        "description": "Tension is brought up progressively and checked across the wheel for an even load path.",
-        "visualLabel": "Tension",
-        "visualValue": "EVEN LOAD"
+        "step": "02 / ความตึงเครียด",
+        "title": "ความตึงของซี่ล้อมีความสมดุล",
+        "description": "ความตึงจะเพิ่มขึ้นเรื่อยๆ และตรวจสอบทั่วทั้งล้อเพื่อให้เส้นทางรับน้ำหนักเท่ากัน",
+        "visualLabel": "ความเครียด",
+        "visualValue": "โหลดได้สม่ำเสมอ"
       },
       "2": {
-        "step": "03 / Stress relief",
-        "title": "Stress relief is included",
-        "description": "The wheel is stress-relieved before the last tension and true check, helping the build settle.",
-        "visualLabel": "Stress",
-        "visualValue": "RELIEVED"
+        "step": "03 / บรรเทาความเครียด",
+        "title": "รวมการคลายเครียดด้วย",
+        "description": "ล้อจะคลายความเครียดก่อนเกิดความตึงครั้งสุดท้ายและการตรวจสอบตามจริง ช่วยให้งานประกอบสงบลง",
+        "visualLabel": "ความเครียด",
+        "visualValue": "โล่งใจ"
       },
       "3": {
-        "step": "04 / Alignment",
-        "title": "Dish and alignment are verified",
-        "description": "Hub position, rim center, and dish are checked against the selected frame and drivetrain setup.",
-        "visualLabel": "Alignment",
-        "visualValue": "VERIFIED"
+        "step": "04 / การจัดตำแหน่ง",
+        "title": "จานและการจัดตำแหน่งได้รับการตรวจสอบแล้ว",
+        "description": "ตำแหน่งดุม ศูนย์กลางขอบล้อ และจานได้รับการตรวจสอบกับเฟรมที่เลือกและการตั้งค่าระบบขับเคลื่อน",
+        "visualLabel": "การจัดตำแหน่ง",
+        "visualValue": "ยืนยันแล้ว"
       },
       "4": {
-        "step": "05 / Setup",
-        "title": "The selected setup is respected",
-        "description": "Rim tape, valve, freehub, and other build details follow the wheelset configuration you choose.",
-        "visualLabel": "Build",
-        "visualValue": "TO SPEC"
+        "step": "05 / ตั้งค่า",
+        "title": "การตั้งค่าที่เลือกจะเป็นไปตามนั้น",
+        "description": "เทปพันขอบล้อ วาล์ว ดุมล้อฟรี และรายละเอียดการประกอบอื่นๆ จะเป็นไปตามการกำหนดค่าชุดล้อที่คุณเลือก",
+        "visualLabel": "สร้าง",
+        "visualValue": "ตามข้อกำหนด"
       },
       "5": {
-        "step": "06 / Sign-off",
-        "title": "Final quality check",
-        "description": "The finished wheelset gets a final review before packing, with the build matched to the order.",
-        "visualLabel": "Quality",
-        "visualValue": "SIGNED OFF"
+        "step": "06 / ออกจากระบบ",
+        "title": "การตรวจสอบคุณภาพขั้นสุดท้าย",
+        "description": "ชุดล้อที่ทำเสร็จแล้วจะได้รับการตรวจสอบขั้นสุดท้ายก่อนบรรจุ โดยมีโครงสร้างที่ตรงกับคำสั่งซื้อ",
+        "visualLabel": "คุณภาพ",
+        "visualValue": "ลงนามแล้ว"
       }
     }
   },
   "brandPhotoCarousel": {
-    "eyebrow": "Gallery",
-    "title": "Brand Photo",
-    "ariaLabel": "Brand photo carousel",
-    "previous": "Show previous brand photo",
-    "next": "Show next brand photo",
-    "progress": "Brand photo progress",
+    "eyebrow": "แกลเลอรี่",
+    "title": "ภาพแบรนด์",
+    "ariaLabel": "ภาพหมุนของแบรนด์",
+    "previous": "แสดงรูปภาพแบรนด์ก่อนหน้า",
+    "next": "แสดงรูปภาพแบรนด์ถัดไป",
+    "progress": "ความคืบหน้าภาพถ่ายแบรนด์",
     "showSlide": "Show brand photo {slide}",
-    "viewMore": "View more",
-    "lightboxClose": "Close gallery",
-    "lightboxPreviousImage": "Previous image",
-    "lightboxNextImage": "Next image",
-    "lightboxImageThumbnails": "Gallery image thumbnails",
-    "lightboxLoadingDetails": "Loading gallery details...",
-    "lightboxNoImage": "No image available",
-    "lightboxRelatedProducts": "Related products",
-    "lightboxNoRelatedProducts": "No related products configured."
+    "viewMore": "ดูเพิ่มเติม",
+    "lightboxClose": "ปิดแกลเลอรี",
+    "lightboxPreviousImage": "รูปภาพก่อนหน้า",
+    "lightboxNextImage": "รูปภาพถัดไป",
+    "lightboxImageThumbnails": "แกลเลอรี่ภาพขนาดย่อ",
+    "lightboxLoadingDetails": "กำลังโหลดรายละเอียดแกลเลอรี...",
+    "lightboxNoImage": "ไม่มีภาพ",
+    "lightboxRelatedProducts": "สินค้าที่เกี่ยวข้อง",
+    "lightboxNoRelatedProducts": "ไม่มีการกำหนดค่าผลิตภัณฑ์ที่เกี่ยวข้อง"
   },
   "storePicksGuide": {
     "precisionMatching": {
-      "title": "Need precision matching?",
-      "description": "See below how to choose.",
-      "action": "See how to choose"
+      "title": "ต้องการการจับคู่ที่แม่นยำหรือไม่?",
+      "description": "ดูวิธีการเลือกด้านล่าง",
+      "action": "ดูวิธีการเลือก"
     },
     "customProduction": {
-      "title": "Bulk custom or partnership?",
-      "description": "View our custom order and full production workflow.",
-      "action": "View custom workflow"
+      "title": "กำหนดเองจำนวนมากหรือเป็นหุ้นส่วน?",
+      "description": "ดูคำสั่งซื้อที่กำหนดเองและขั้นตอนการผลิตทั้งหมดของเรา",
+      "action": "ดูเวิร์กโฟลว์ที่กำหนดเอง"
     },
     "productGallery": {
-      "title": "Want to browse the product gallery first?",
-      "description": "View our product gallery before deciding.",
-      "action": "View product gallery"
+      "title": "ต้องการเรียกดูแกลเลอรีผลิตภัณฑ์ก่อนหรือไม่",
+      "description": "ดูแกลเลอรีผลิตภัณฑ์ของเราก่อนตัดสินใจ",
+      "action": "ดูแกลเลอรีผลิตภัณฑ์"
     },
     "paymentSafety": {
-      "title": "Payment and after-sales safety",
-      "description": "Review payment and after-sales protection in Shop with Confidence.",
-      "action": "View safety details"
+      "title": "การชำระเงินและความปลอดภัยหลังการขาย",
+      "description": "ตรวจสอบการชำระเงินและการคุ้มครองหลังการขายใน Shop ด้วยความมั่นใจ",
+      "action": "ดูรายละเอียดด้านความปลอดภัย"
     },
     "quickbuyBuild": {
-      "title": "Want to build a wheelset with your own components?",
-      "description": "Open the QuickBuy step selector to choose your own components and build path.",
-      "action": "Open QuickBuy"
+      "title": "ต้องการสร้างชุดล้อที่มีส่วนประกอบของคุณเองหรือไม่?",
+      "description": "เปิดตัวเลือกขั้นตอน QuickBuy เพื่อเลือกส่วนประกอบของคุณเองและสร้างเส้นทาง",
+      "action": "เปิด QuickBuy"
     }
   },
   "mainProductCategories": {
-    "eyebrow": "Store picks",
-    "heading": "Featured picks from our shop",
-    "shopAll": "Shop all",
+    "eyebrow": "เลือกร้านค้า",
+    "heading": "สินค้าแนะนำจากร้านเรา",
+    "shopAll": "ช้อปครบ",
     "cardAction": "ดูเพิ่มเติม",
-    "localeFallbackTitle": "Using the default store picks",
-    "localeFallbackDescription": "A localized store-pick selection is not available yet.",
-    "loadingTitle": "Loading store picks",
-    "loadingDescription": "Preparing the current featured selection.",
-    "errorTitle": "Store picks are unavailable",
-    "errorDescription": "You can still browse all products.",
-    "emptyConfiguredTitle": "Store picks are being prepared",
-    "emptyConfiguredDescription": "Browse all products while the featured selection is being updated.",
-    "emptyUnconfiguredTitle": "Store picks are not set yet",
-    "emptyUnconfiguredDescription": "You can browse all products for now."
+    "localeFallbackTitle": "การใช้การเลือกร้านค้าเริ่มต้น",
+    "localeFallbackDescription": "การเลือกร้านค้าแบบแปลเป็นภาษาท้องถิ่นยังไม่มีให้บริการ",
+    "loadingTitle": "กำลังโหลดการเลือกร้านค้า",
+    "loadingDescription": "กำลังเตรียมตัวเลือกเด่นในปัจจุบัน",
+    "errorTitle": "การเลือกร้านค้าไม่พร้อมใช้งาน",
+    "errorDescription": "คุณยังสามารถเรียกดูผลิตภัณฑ์ทั้งหมดได้",
+    "emptyConfiguredTitle": "กำลังเตรียมการเลือกร้านค้า",
+    "emptyConfiguredDescription": "เรียกดูผลิตภัณฑ์ทั้งหมดในขณะที่รายการแนะนำกำลังได้รับการอัปเดต",
+    "emptyUnconfiguredTitle": "การเลือกร้านค้ายังไม่ได้กำหนด",
+    "emptyUnconfiguredDescription": "คุณสามารถเรียกดูผลิตภัณฑ์ทั้งหมดได้ในขณะนี้"
+  },
+  "purchasePath": {
+    "eyebrow": "คู่มือการซื้อ",
+    "title": "ยังไม่แน่ใจว่าชุดล้อแบบไหนเหมาะกับจักรยานของคุณ?",
+    "cards": {
+      "fitGuide": {
+        "title": "ต้องการความช่วยเหลือในการตรวจสอบความเข้ากันได้หรือไม่?",
+        "description": "ดูคู่มือการซื้อเพื่อเลือกชุดล้อที่เหมาะกับจักรยานก่อนสั่งซื้อ",
+        "action": "เปิดคู่มือ"
+      },
+      "contactSupport": {
+        "title": "ติดต่อฝ่ายสนับสนุน",
+        "description": "เปิดตัวเลือกการสนับสนุน QuickBuy เพื่อส่งอีเมลถึงเราหรือพูดคุยกับทีมสนับสนุนเกี่ยวกับการจัดชุดล้อของคุณ",
+        "action": "ส่งอีเมลหรือแชทกับฝ่ายสนับสนุน"
+      },
+      "quickBuy": {
+        "title": "เลือกวิธีใช้ QuickBuy",
+        "description": "ทราบสเปกที่ต้องการแล้ว หรือต้องการความช่วยเหลือในการค้นหา? เลือกวิธีที่เหมาะกับคุณ",
+        "actions": {
+          "directSelect": "ฉันทราบสเปกที่ต้องการแล้ว",
+          "findBikeSpecs": "ค้นหาสเปกจักรยานของฉัน"
+        }
+      }
+    }
   }
 }

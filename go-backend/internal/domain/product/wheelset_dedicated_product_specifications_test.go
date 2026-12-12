@@ -2,22 +2,25 @@ package product
 
 import (
 	"encoding/json"
+	"strings"
 	"testing"
 )
 
 func TestWheelsetSpecificationAllowsDifferentFrontAndRearSizesAndMissingOptionalFields(t *testing.T) {
 	specification := &WheelsetSpecification{
-		SchemaVersion: 1,
+		SchemaVersion: 4,
 		RidingUses:    []string{"gravel", "touring-bikepacking"},
 		FrontWheel: WheelsetProductWheelSpecification{
-			WheelSize:       "700C",
-			SpokeHoleCounts: []int{24, 28},
-			LacingPatterns:  []string{"2x", "3x"},
+			WheelSize:              "700C",
+			SpokeHoleCount:         24,
+			LeftSideLacingPattern:  "2x",
+			RightSideLacingPattern: "3x",
 		},
 		RearWheel: WheelsetProductWheelSpecification{
-			WheelSize:       "650B",
-			SpokeHoleCounts: []int{28, 32},
-			LacingPatterns:  []string{"3x"},
+			WheelSize:              "650B",
+			SpokeHoleCount:         28,
+			LeftSideLacingPattern:  "3x",
+			RightSideLacingPattern: "3x",
 		},
 	}
 
@@ -31,13 +34,13 @@ func TestWheelsetSpecificationAllowsDifferentFrontAndRearSizesAndMissingOptional
 
 func TestValidateWheelsetSpecificationRequiresFrontAndRearProductFacts(t *testing.T) {
 	valid := WheelsetSpecification{
-		SchemaVersion: 1,
+		SchemaVersion: 4,
 		RidingUses:    []string{"road"},
 		FrontWheel: WheelsetProductWheelSpecification{
-			WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
+			WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x",
 		},
 		RearWheel: WheelsetProductWheelSpecification{
-			WheelSize: "700C", SpokeHoleCounts: []int{28}, LacingPatterns: []string{"3x"},
+			WheelSize: "700C", SpokeHoleCount: 28, LeftSideLacingPattern: "3x", RightSideLacingPattern: "3x",
 		},
 	}
 	tests := []struct {
@@ -46,24 +49,20 @@ func TestValidateWheelsetSpecificationRequiresFrontAndRearProductFacts(t *testin
 	}{
 		{"front wheel size", func(spec *WheelsetSpecification) { spec.FrontWheel.WheelSize = " " }},
 		{"rear wheel size", func(spec *WheelsetSpecification) { spec.RearWheel.WheelSize = "" }},
-		{"front spoke hole counts", func(spec *WheelsetSpecification) { spec.FrontWheel.SpokeHoleCounts = nil }},
-		{"rear spoke hole counts", func(spec *WheelsetSpecification) { spec.RearWheel.SpokeHoleCounts = nil }},
-		{"front lacing patterns", func(spec *WheelsetSpecification) { spec.FrontWheel.LacingPatterns = nil }},
-		{"rear lacing patterns", func(spec *WheelsetSpecification) { spec.RearWheel.LacingPatterns = nil }},
+		{"front spoke hole count", func(spec *WheelsetSpecification) { spec.FrontWheel.SpokeHoleCount = 0 }},
+		{"rear spoke hole count", func(spec *WheelsetSpecification) { spec.RearWheel.SpokeHoleCount = 0 }},
+		{"front left lacing pattern", func(spec *WheelsetSpecification) { spec.FrontWheel.LeftSideLacingPattern = " " }},
+		{"rear right lacing pattern", func(spec *WheelsetSpecification) { spec.RearWheel.RightSideLacingPattern = " " }},
 		{"missing riding uses", func(spec *WheelsetSpecification) { spec.RidingUses = nil }},
-		{"unknown riding use", func(spec *WheelsetSpecification) { spec.RidingUses = []string{"unknown-use"} }},
+		{"invalid riding use code", func(spec *WheelsetSpecification) { spec.RidingUses = []string{"invalid code"} }},
 		{"duplicate riding use", func(spec *WheelsetSpecification) { spec.RidingUses = []string{"road", "road"} }},
-		{"unsupported schema version", func(spec *WheelsetSpecification) { spec.SchemaVersion = 2 }},
+		{"previous schema version", func(spec *WheelsetSpecification) { spec.SchemaVersion = 3 }},
 	}
 
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
 			specification := valid
 			specification.RidingUses = append([]string(nil), valid.RidingUses...)
-			specification.FrontWheel.SpokeHoleCounts = append([]int(nil), valid.FrontWheel.SpokeHoleCounts...)
-			specification.FrontWheel.LacingPatterns = append([]string(nil), valid.FrontWheel.LacingPatterns...)
-			specification.RearWheel.SpokeHoleCounts = append([]int(nil), valid.RearWheel.SpokeHoleCounts...)
-			specification.RearWheel.LacingPatterns = append([]string(nil), valid.RearWheel.LacingPatterns...)
 			test.mutate(&specification)
 			if err := ValidateWheelsetSpecification(&specification); err == nil {
 				t.Fatal("expected invalid wheelset specification")
@@ -78,13 +77,13 @@ func TestValidateWheelsetSpecificationRejectsInvalidOptionalValues(t *testing.T)
 	internalWidth := 25.0
 	valid := func() WheelsetSpecification {
 		return WheelsetSpecification{
-			SchemaVersion: 1,
+			SchemaVersion: 4,
 			RidingUses:    []string{"road"},
 			FrontWheel: WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{24}, LacingPatterns: []string{"2x"},
+				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x",
 			},
 			RearWheel: WheelsetProductWheelSpecification{
-				WheelSize: "700C", SpokeHoleCounts: []int{28}, LacingPatterns: []string{"3x"},
+				WheelSize: "700C", SpokeHoleCount: 28, LeftSideLacingPattern: "3x", RightSideLacingPattern: "3x",
 			},
 		}
 	}
@@ -98,8 +97,8 @@ func TestValidateWheelsetSpecificationRejectsInvalidOptionalValues(t *testing.T)
 			spec.FrontWheel.RimInternalWidthMM = &internalWidth
 			spec.FrontWheel.RimExternalWidthMM = &tooNarrowExternalWidth
 		}},
-		{"duplicate hole counts", func(spec *WheelsetSpecification) { spec.FrontWheel.SpokeHoleCounts = []int{24, 24} }},
-		{"blank lacing pattern", func(spec *WheelsetSpecification) { spec.RearWheel.LacingPatterns = []string{" "} }},
+		{"hole count outside supported range", func(spec *WheelsetSpecification) { spec.FrontWheel.SpokeHoleCount = 129 }},
+		{"lacing pattern longer than allowed", func(spec *WheelsetSpecification) { spec.RearWheel.RightSideLacingPattern = strings.Repeat("x", 65) }},
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
@@ -114,8 +113,10 @@ func TestValidateWheelsetSpecificationRejectsInvalidOptionalValues(t *testing.T)
 
 func TestWheelsetSpecificationRejectsUnknownFieldsAtEveryLevel(t *testing.T) {
 	for _, raw := range []string{
-		`{"schema_version":1,"unknown":true}`,
-		`{"schema_version":1,"front_wheel":{"unknown":true}}`,
+		`{"schema_version":4,"unknown":true}`,
+		`{"schema_version":4,"front_wheel":{"unknown":true}}`,
+		`{"schema_version":4,"front_wheel":{"lacing_patterns":["2x"]}}`,
+		`{"schema_version":1,"front_wheel":{"spoke_hole_counts":[24],"material":"aluminum"}}`,
 	} {
 		var specification WheelsetSpecification
 		if err := json.Unmarshal([]byte(raw), &specification); err == nil {
