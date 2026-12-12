@@ -83,7 +83,7 @@
 
     <dl v-if="selectedVariantWeight" class="selected-sku-facts" aria-live="polite" aria-atomic="true">
       <div class="selected-sku-fact-pill">
-        <dt>{{ String(props.locale || '').toLowerCase().startsWith('zh') ? '履约重量' : 'Shipping weight' }}</dt>
+        <dt>{{ isSimplifiedChineseStorefrontLocale(props.locale) ? '履约重量' : 'Shipping weight' }}</dt>
         <dd>{{ selectedVariantWeight }}g</dd>
       </div>
     </dl>
@@ -93,6 +93,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { formatMinorMoney } from '~/utils/money'
+import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 import type { ProductCustomOptionGroup, ProductVariantOptionGroup } from '~/types/productDetail'
 
 interface VariantChoice {

@@ -5,6 +5,7 @@ import type {
   ProductVariant,
   ProductVariantOptionGroup,
 } from '~/types/productDetail'
+import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
 
 export const CARBON_RIM_NO_DECAL_OPTION_VALUE = '__no_decal__'
 
@@ -57,7 +58,7 @@ const carbonRimOptionDimensions = (
   locale: string,
   productSpecification?: CarbonRimProductSpecification,
 ): CarbonRimSalesVariantOptionDimension[] => {
-  const isChinese = String(locale || '').toLowerCase().startsWith('zh')
+  const isChinese = isSimplifiedChineseStorefrontLocale(locale)
   const dimensions: CarbonRimSalesVariantOptionDimension[] = []
   const skuNames = new Set(variants.map(carbonRimSkuNameForSelection).filter(Boolean))
   const hasCustomerEnteredSkuName = variants.some(isCarbonRimSalesVariantSkuNameCustom)
@@ -162,7 +163,7 @@ const carbonRimOptionDefinitionsByValue = (
 
 export const buildCarbonRimFinishDisplayLabel = (value: string, locale: string): string => {
   const words = value.split('-').filter(Boolean)
-  if (String(locale || '').toLowerCase().startsWith('zh')) {
+  if (isSimplifiedChineseStorefrontLocale(locale)) {
     const chineseFinishWords: Record<string, string> = {
       ud: 'UD',
       matte: '哑光',

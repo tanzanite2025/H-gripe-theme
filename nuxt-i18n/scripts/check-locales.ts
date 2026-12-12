@@ -231,7 +231,7 @@ function listNuxtActiveSourceFiles(dir: string): string[] {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     const fullPath = path.join(dir, entry.name)
     if (entry.isDirectory()) {
-      if (['.nuxt', '.output', 'node_modules', 'locales', 'messages'].includes(entry.name)) continue
+      if (['.nuxt', '.output', 'node_modules', 'locales', 'messages', 'page-message-namespace-locale-loaders'].includes(entry.name)) continue
       files.push(...listNuxtActiveSourceFiles(fullPath))
       continue
     }
