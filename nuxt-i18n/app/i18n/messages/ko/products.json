@@ -30,6 +30,7 @@
     "option": "Option",
     "inStock": "In stock",
     "outOfStock": "Out of stock",
+    "fulfillmentWeight": "배송 중량",
     "specifications": "Specifications",
     "quantity": "Quantity",
     "decreaseQuantity": "Decrease quantity",
