@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Keskustelu"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Vapaaratasrunko",
+      "frontAxle": "Etunavan asennusleveys",
+      "rearAxle": "Takanavan asennusleveys",
+      "spokeHoleCount": "Pinnareikien määrä",
+      "drillingPattern": "Porauskuvio",
+      "finish": "Pintakäsittely"
+    },
+    "allStepsComplete": "Kaikki vaiheet on suoritettu.",
+    "editLastStep": "Tarkista viimeinen vaihe"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Hakutapa",
       "questionnaire": "Vaatimusten mukaan",
       "bikeModel": "Pyörämallin mukaan"
+    },
+    "optionHelp": {
+      "trigger": "Näytä kohteen {option} tiedot"
     }
   },
   "wishlistDrawer": {

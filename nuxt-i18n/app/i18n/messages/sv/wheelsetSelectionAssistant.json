@@ -41,5 +41,8 @@
     "label": "Sökmetod",
     "questionnaire": "Efter krav",
     "bikeModel": "Efter cykelmodell"
+  },
+  "optionHelp": {
+    "trigger": "Visa information om {option}"
   }
 }

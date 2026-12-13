@@ -41,5 +41,8 @@
     "label": "Kaedah padanan",
     "questionnaire": "Mengikut keperluan",
     "bikeModel": "Mengikut model basikal"
+  },
+  "optionHelp": {
+    "trigger": "Lihat butiran tentang {option}"
   }
 }

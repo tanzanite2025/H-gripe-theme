@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "채팅"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "프리허브 바디",
+      "frontAxle": "앞 허브 간격",
+      "rearAxle": "뒤 허브 간격",
+      "spokeHoleCount": "스포크 구멍 수",
+      "drillingPattern": "드릴링 패턴",
+      "finish": "마감"
+    },
+    "allStepsComplete": "모든 단계를 완료했습니다.",
+    "editLastStep": "마지막 단계 검토"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "검색 방식",
       "questionnaire": "조건으로 찾기",
       "bikeModel": "자전거 모델로 찾기"
+    },
+    "optionHelp": {
+      "trigger": "{option} 세부 정보 보기"
     }
   },
   "wishlistDrawer": {

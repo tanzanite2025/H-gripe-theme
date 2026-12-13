@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Obrolan"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Bodi freehub",
+      "frontAxle": "Jarak hub depan",
+      "rearAxle": "Jarak hub belakang",
+      "spokeHoleCount": "Jumlah lubang jari-jari",
+      "drillingPattern": "Pola pengeboran",
+      "finish": "Finishing"
+    },
+    "allStepsComplete": "Semua langkah telah selesai.",
+    "editLastStep": "Tinjau langkah terakhir"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Metode pencocokan",
       "questionnaire": "Berdasarkan kebutuhan",
       "bikeModel": "Berdasarkan model sepeda"
+    },
+    "optionHelp": {
+      "trigger": "Lihat detail tentang {option}"
     }
   },
   "wishlistDrawer": {

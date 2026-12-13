@@ -390,7 +390,7 @@
       "justNow": "刚刚"
     },
     "tabs": {
-    "chat": "聊天",
+      "chat": "聊天",
       "products": "商品",
       "orders": "订单",
       "test": "测试报告",
@@ -1491,6 +1491,11 @@
       "label": "Selected products",
       "editHint": "Review and adjust your selections"
     },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
     "configuration": {
       "freehubBody": "塔基",
       "frontAxle": "前花鼓开档",
@@ -1500,12 +1505,7 @@
       "finish": "表面处理"
     },
     "allStepsComplete": "所有步骤已完成。",
-    "editLastStep": "返回检查最后一步",
-    "defaultSteps": {
-      "step1": "Step 1",
-      "step2": "Step 2",
-      "step3": "Step 3"
-    }
+    "editLastStep": "返回检查最后一步"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1575,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "正在加载视觉展示",
@@ -1678,6 +1677,9 @@
     "eyebrow": "轮组选型指南",
     "question": {
       "back": "返回"
+    },
+    "optionHelp": {
+      "trigger": "查看{option}的详细信息"
     },
     "axleQuestion": {
       "unknown": "我不知道"

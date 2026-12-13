@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "دردشة"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "جسم العجلة الحرة",
+      "frontAxle": "عرض محور العجلة الأمامية",
+      "rearAxle": "عرض محور العجلة الخلفية",
+      "spokeHoleCount": "عدد ثقوب الأشعة",
+      "drillingPattern": "نمط حفر الثقوب",
+      "finish": "التشطيب"
+    },
+    "allStepsComplete": "اكتملت جميع الخطوات.",
+    "editLastStep": "راجع الخطوة الأخيرة"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "طريقة المطابقة",
       "questionnaire": "حسب المتطلبات",
       "bikeModel": "حسب طراز الدراجة"
+    },
+    "optionHelp": {
+      "trigger": "عرض تفاصيل {option}"
     }
   },
   "wishlistDrawer": {

@@ -66,5 +66,15 @@
     "step1": "Step 1",
     "step2": "Step 2",
     "step3": "Step 3"
-  }
+  },
+  "configuration": {
+    "freehubBody": "Freehub body",
+    "frontAxle": "Front hub spacing",
+    "rearAxle": "Rear hub spacing",
+    "spokeHoleCount": "Spoke hole count",
+    "drillingPattern": "Drilling pattern",
+    "finish": "Finish"
+  },
+  "allStepsComplete": "All steps are complete.",
+  "editLastStep": "Review the last step"
 }

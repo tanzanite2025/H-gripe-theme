@@ -41,5 +41,8 @@
     "label": "วิธีจับคู่",
     "questionnaire": "ตามข้อกำหนด",
     "bikeModel": "ตามรุ่นจักรยาน"
+  },
+  "optionHelp": {
+    "trigger": "ดูรายละเอียดเกี่ยวกับ {option}"
   }
 }

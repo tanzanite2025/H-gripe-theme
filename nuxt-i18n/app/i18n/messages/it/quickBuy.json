@@ -31,7 +31,7 @@
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
-      "eyebrow": "QUICKBUY",
+    "eyebrow": "QUICKBUY",
     "title": "Choose how to start",
     "wheelsetSelectionAssistant": {
       "title": "Find my bike specs",
@@ -66,5 +66,15 @@
     "step1": "Step 1",
     "step2": "Step 2",
     "step3": "Step 3"
-  }
+  },
+  "configuration": {
+    "freehubBody": "Corpo ruota libera",
+    "frontAxle": "Distanza del mozzo anteriore",
+    "rearAxle": "Distanza del mozzo posteriore",
+    "spokeHoleCount": "Numero di fori per raggi",
+    "drillingPattern": "Schema di foratura",
+    "finish": "Finitura"
+  },
+  "allStepsComplete": "Tutti i passaggi sono completati.",
+  "editLastStep": "Rivedi l'ultimo passaggio"
 }

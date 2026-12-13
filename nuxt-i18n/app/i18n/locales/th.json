@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "แชต"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "โม่",
+      "frontAxle": "ระยะดุมหน้า",
+      "rearAxle": "ระยะดุมหลัง",
+      "spokeHoleCount": "จำนวนรูซี่ลวด",
+      "drillingPattern": "รูปแบบการเจาะ",
+      "finish": "การตกแต่งผิว"
+    },
+    "allStepsComplete": "ทำครบทุกขั้นตอนแล้ว",
+    "editLastStep": "ตรวจสอบขั้นตอนสุดท้าย"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "วิธีจับคู่",
       "questionnaire": "ตามข้อกำหนด",
       "bikeModel": "ตามรุ่นจักรยาน"
+    },
+    "optionHelp": {
+      "trigger": "ดูรายละเอียดเกี่ยวกับ {option}"
     }
   },
   "wishlistDrawer": {

@@ -41,5 +41,8 @@
     "label": "Hakutapa",
     "questionnaire": "Vaatimusten mukaan",
     "bikeModel": "Pyörämallin mukaan"
+  },
+  "optionHelp": {
+    "trigger": "Näytä kohteen {option} tiedot"
   }
 }

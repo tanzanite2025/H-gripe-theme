@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Chat"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Núcleo de rueda libre",
+      "frontAxle": "Ancho del buje delantero",
+      "rearAxle": "Ancho del buje trasero",
+      "spokeHoleCount": "Número de orificios para radios",
+      "drillingPattern": "Patrón de perforación",
+      "finish": "Acabado"
+    },
+    "allStepsComplete": "Todos los pasos están completos.",
+    "editLastStep": "Revisar el último paso"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Método de búsqueda",
       "questionnaire": "Por requisitos",
       "bikeModel": "Por modelo de bicicleta"
+    },
+    "optionHelp": {
+      "trigger": "Ver detalles sobre {option}"
     }
   },
   "wishlistDrawer": {

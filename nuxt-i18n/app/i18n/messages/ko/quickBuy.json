@@ -31,7 +31,7 @@
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
-      "eyebrow": "QUICKBUY",
+    "eyebrow": "QUICKBUY",
     "title": "Choose how to start",
     "wheelsetSelectionAssistant": {
       "title": "Find my bike specs",
@@ -66,5 +66,15 @@
     "step1": "Step 1",
     "step2": "Step 2",
     "step3": "Step 3"
-  }
+  },
+  "configuration": {
+    "freehubBody": "프리허브 바디",
+    "frontAxle": "앞 허브 간격",
+    "rearAxle": "뒤 허브 간격",
+    "spokeHoleCount": "스포크 구멍 수",
+    "drillingPattern": "드릴링 패턴",
+    "finish": "마감"
+  },
+  "allStepsComplete": "모든 단계를 완료했습니다.",
+  "editLastStep": "마지막 단계 검토"
 }

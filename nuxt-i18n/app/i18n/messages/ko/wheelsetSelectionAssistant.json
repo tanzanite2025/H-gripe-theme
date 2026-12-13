@@ -41,5 +41,8 @@
     "label": "검색 방식",
     "questionnaire": "조건으로 찾기",
     "bikeModel": "자전거 모델로 찾기"
+  },
+  "optionHelp": {
+    "trigger": "{option} 세부 정보 보기"
   }
 }

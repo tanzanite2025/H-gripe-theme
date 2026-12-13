@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Chatt"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Frihjulskropp",
+      "frontAxle": "Inbyggnadsbredd för framnav",
+      "rearAxle": "Inbyggnadsbredd för baknav",
+      "spokeHoleCount": "Antal ekerhål",
+      "drillingPattern": "Borrmönster",
+      "finish": "Ytbehandling"
+    },
+    "allStepsComplete": "Alla steg är slutförda.",
+    "editLastStep": "Granska det sista steget"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Sökmetod",
       "questionnaire": "Efter krav",
       "bikeModel": "Efter cykelmodell"
+    },
+    "optionHelp": {
+      "trigger": "Visa information om {option}"
     }
   },
   "wishlistDrawer": {

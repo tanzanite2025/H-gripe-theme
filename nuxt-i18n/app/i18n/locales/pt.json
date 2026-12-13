@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Chat"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Corpo do freehub",
+      "frontAxle": "Espaçamento do cubo dianteiro",
+      "rearAxle": "Espaçamento do cubo traseiro",
+      "spokeHoleCount": "Número de furos para raios",
+      "drillingPattern": "Padrão de furação",
+      "finish": "Acabamento"
+    },
+    "allStepsComplete": "Todas as etapas foram concluídas.",
+    "editLastStep": "Rever a última etapa"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Método de pesquisa",
       "questionnaire": "Por requisitos",
       "bikeModel": "Por modelo de bicicleta"
+    },
+    "optionHelp": {
+      "trigger": "Ver detalhes sobre {option}"
     }
   },
   "wishlistDrawer": {

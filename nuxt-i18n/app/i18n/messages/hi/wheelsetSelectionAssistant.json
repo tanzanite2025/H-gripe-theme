@@ -41,5 +41,8 @@
     "label": "मिलान का तरीका",
     "questionnaire": "आवश्यकताओं के अनुसार",
     "bikeModel": "बाइक मॉडल के अनुसार"
+  },
+  "optionHelp": {
+    "trigger": "{option} का विवरण देखें"
   }
 }

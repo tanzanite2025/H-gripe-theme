@@ -390,7 +390,7 @@
       "justNow": "Just now"
     },
     "tabs": {
-    "chat": "Chat",
+      "chat": "Chat",
       "products": "Products",
       "orders": "Orders",
       "test": "Test",
@@ -1491,6 +1491,11 @@
       "label": "Selected products",
       "editHint": "Review and adjust your selections"
     },
+    "defaultSteps": {
+      "step1": "Step 1",
+      "step2": "Step 2",
+      "step3": "Step 3"
+    },
     "configuration": {
       "freehubBody": "Freehub body",
       "frontAxle": "Front hub spacing",
@@ -1500,12 +1505,7 @@
       "finish": "Finish"
     },
     "allStepsComplete": "All steps are complete.",
-    "editLastStep": "Review the last step",
-    "defaultSteps": {
-      "step1": "Step 1",
-      "step2": "Step 2",
-      "step3": "Step 3"
-    }
+    "editLastStep": "Review the last step"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1575,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1678,6 +1677,9 @@
     "eyebrow": "Wheelset guide",
     "question": {
       "back": "Back"
+    },
+    "optionHelp": {
+      "trigger": "View details about {option}"
     },
     "axleQuestion": {
       "unknown": "I don't know"

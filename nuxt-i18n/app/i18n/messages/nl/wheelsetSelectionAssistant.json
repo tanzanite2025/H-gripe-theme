@@ -41,5 +41,8 @@
     "label": "Zoekmethode",
     "questionnaire": "Op vereisten",
     "bikeModel": "Op fietsmodel"
+  },
+  "optionHelp": {
+    "trigger": "Details over {option} bekijken"
   }
 }

@@ -31,7 +31,7 @@
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
-      "eyebrow": "QUICKBUY",
+    "eyebrow": "QUICKBUY",
     "title": "Choose how to start",
     "wheelsetSelectionAssistant": {
       "title": "Find my bike specs",
@@ -66,5 +66,15 @@
     "step1": "Step 1",
     "step2": "Step 2",
     "step3": "Step 3"
-  }
+  },
+  "configuration": {
+    "freehubBody": "Корпус втулки свободного хода",
+    "frontAxle": "Монтажная ширина передней втулки",
+    "rearAxle": "Монтажная ширина задней втулки",
+    "spokeHoleCount": "Количество отверстий для спиц",
+    "drillingPattern": "Схема сверления",
+    "finish": "Отделка"
+  },
+  "allStepsComplete": "Все шаги выполнены.",
+  "editLastStep": "Проверить последний шаг"
 }

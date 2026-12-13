@@ -41,5 +41,8 @@
     "label": "Metode pencocokan",
     "questionnaire": "Berdasarkan kebutuhan",
     "bikeModel": "Berdasarkan model sepeda"
+  },
+  "optionHelp": {
+    "trigger": "Lihat detail tentang {option}"
   }
 }

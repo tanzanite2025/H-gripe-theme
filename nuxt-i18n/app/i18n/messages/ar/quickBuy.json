@@ -31,7 +31,7 @@
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
-      "eyebrow": "QUICKBUY",
+    "eyebrow": "QUICKBUY",
     "title": "Choose how to start",
     "wheelsetSelectionAssistant": {
       "title": "Find my bike specs",
@@ -66,5 +66,15 @@
     "step1": "Step 1",
     "step2": "Step 2",
     "step3": "Step 3"
-  }
+  },
+  "configuration": {
+    "freehubBody": "جسم العجلة الحرة",
+    "frontAxle": "عرض محور العجلة الأمامية",
+    "rearAxle": "عرض محور العجلة الخلفية",
+    "spokeHoleCount": "عدد ثقوب الأشعة",
+    "drillingPattern": "نمط حفر الثقوب",
+    "finish": "التشطيب"
+  },
+  "allStepsComplete": "اكتملت جميع الخطوات.",
+  "editLastStep": "راجع الخطوة الأخيرة"
 }

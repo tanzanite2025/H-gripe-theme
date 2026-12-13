@@ -31,7 +31,7 @@
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
-      "eyebrow": "QUICKBUY",
+    "eyebrow": "QUICKBUY",
     "title": "Choose how to start",
     "wheelsetSelectionAssistant": {
       "title": "Find my bike specs",
@@ -66,5 +66,15 @@
     "step1": "Step 1",
     "step2": "Step 2",
     "step3": "Step 3"
-  }
+  },
+  "configuration": {
+    "freehubBody": "Corpo do freehub",
+    "frontAxle": "Espaçamento do cubo dianteiro",
+    "rearAxle": "Espaçamento do cubo traseiro",
+    "spokeHoleCount": "Número de furos para raios",
+    "drillingPattern": "Padrão de furação",
+    "finish": "Acabamento"
+  },
+  "allStepsComplete": "Todas as etapas foram concluídas.",
+  "editLastStep": "Rever a última etapa"
 }

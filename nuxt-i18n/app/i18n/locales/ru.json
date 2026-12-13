@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Чат"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Корпус втулки свободного хода",
+      "frontAxle": "Монтажная ширина передней втулки",
+      "rearAxle": "Монтажная ширина задней втулки",
+      "spokeHoleCount": "Количество отверстий для спиц",
+      "drillingPattern": "Схема сверления",
+      "finish": "Отделка"
+    },
+    "allStepsComplete": "Все шаги выполнены.",
+    "editLastStep": "Проверить последний шаг"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Способ подбора",
       "questionnaire": "По требованиям",
       "bikeModel": "По модели велосипеда"
+    },
+    "optionHelp": {
+      "trigger": "Показать подробности о варианте «{option}»"
     }
   },
   "wishlistDrawer": {

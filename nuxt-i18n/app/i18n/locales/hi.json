@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "चैट"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "फ्रीहब बॉडी",
+      "frontAxle": "फ्रंट हब की दूरी",
+      "rearAxle": "रियर हब की दूरी",
+      "spokeHoleCount": "स्पोक छेदों की संख्या",
+      "drillingPattern": "ड्रिलिंग पैटर्न",
+      "finish": "फिनिश"
+    },
+    "allStepsComplete": "सभी चरण पूरे हो गए हैं।",
+    "editLastStep": "अंतिम चरण की समीक्षा करें"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "मिलान का तरीका",
       "questionnaire": "आवश्यकताओं के अनुसार",
       "bikeModel": "बाइक मॉडल के अनुसार"
+    },
+    "optionHelp": {
+      "trigger": "{option} का विवरण देखें"
     }
   },
   "wishlistDrawer": {

@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Chat"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Freehubbody",
+      "frontAxle": "Inbouwbreedte voornaaf",
+      "rearAxle": "Inbouwbreedte achternaaf",
+      "spokeHoleCount": "Aantal spaakgaten",
+      "drillingPattern": "Boorpatroon",
+      "finish": "Afwerking"
+    },
+    "allStepsComplete": "Alle stappen zijn voltooid.",
+    "editLastStep": "Laatste stap bekijken"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Zoekmethode",
       "questionnaire": "Op vereisten",
       "bikeModel": "Op fietsmodel"
+    },
+    "optionHelp": {
+      "trigger": "Details over {option} bekijken"
     }
   },
   "wishlistDrawer": {

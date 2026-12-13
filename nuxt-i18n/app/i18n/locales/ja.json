@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "チャット"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "フリーハブボディ",
+      "frontAxle": "フロントハブのエンド幅",
+      "rearAxle": "リアハブのエンド幅",
+      "spokeHoleCount": "スポーク穴数",
+      "drillingPattern": "穴あけパターン",
+      "finish": "仕上げ"
+    },
+    "allStepsComplete": "すべての手順が完了しました。",
+    "editLastStep": "最後の手順を確認"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "照合方法",
       "questionnaire": "条件から探す",
       "bikeModel": "自転車モデルから探す"
+    },
+    "optionHelp": {
+      "trigger": "{option}の詳細を表示"
     }
   },
   "wishlistDrawer": {

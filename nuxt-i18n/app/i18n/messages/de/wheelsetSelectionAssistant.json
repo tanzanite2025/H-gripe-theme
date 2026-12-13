@@ -41,5 +41,8 @@
     "label": "Abgleichmethode",
     "questionnaire": "Nach Anforderungen",
     "bikeModel": "Nach Fahrradmodell"
+  },
+  "optionHelp": {
+    "trigger": "Details zu {option} anzeigen"
   }
 }

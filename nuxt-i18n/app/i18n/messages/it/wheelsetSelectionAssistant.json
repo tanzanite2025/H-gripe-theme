@@ -41,5 +41,8 @@
     "label": "Metodo di ricerca",
     "questionnaire": "Per requisiti",
     "bikeModel": "Per modello bici"
+  },
+  "optionHelp": {
+    "trigger": "Visualizza i dettagli di {option}"
   }
 }

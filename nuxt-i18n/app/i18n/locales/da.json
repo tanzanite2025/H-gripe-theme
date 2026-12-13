@@ -371,7 +371,8 @@
       "faq": "FAQ",
       "warranty": "Warranty",
       "member": "Member",
-      "calculator": "Calculator"
+      "calculator": "Calculator",
+      "chat": "Chat"
     },
     "transfer": {
       "title": "Transfer conversation",
@@ -1494,7 +1495,17 @@
       "step1": "Step 1",
       "step2": "Step 2",
       "step3": "Step 3"
-    }
+    },
+    "configuration": {
+      "freehubBody": "Friløbsnav",
+      "frontAxle": "Afstand ved fornav",
+      "rearAxle": "Afstand ved baghjulsnav",
+      "spokeHoleCount": "Antal egerhuller",
+      "drillingPattern": "Boremønster",
+      "finish": "Finish"
+    },
+    "allStepsComplete": "Alle trin er gennemført.",
+    "editLastStep": "Gennemgå sidste trin"
   },
   "recommendations": {
     "previous": "Previous recommended products",
@@ -1564,7 +1575,6 @@
     }
   },
   "storefrontDataNotice": {
-
     "hero": {
       "loading": {
         "title": "Loading the visual showcase",
@@ -1705,6 +1715,9 @@
       "label": "Matchmetode",
       "questionnaire": "Efter behov",
       "bikeModel": "Efter cykelmodel"
+    },
+    "optionHelp": {
+      "trigger": "Se detaljer om {option}"
     }
   },
   "wishlistDrawer": {

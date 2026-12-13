@@ -66,5 +66,15 @@
     "step1": "Step 1",
     "step2": "Step 2",
     "step3": "Step 3"
-  }
+  },
+  "configuration": {
+    "freehubBody": "塔基",
+    "frontAxle": "前花鼓开档",
+    "rearAxle": "后花鼓开档",
+    "spokeHoleCount": "辐条孔数",
+    "drillingPattern": "编孔方式",
+    "finish": "表面处理"
+  },
+  "allStepsComplete": "所有步骤已完成。",
+  "editLastStep": "返回检查最后一步"
 }
