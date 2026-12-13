@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project": "tanzanite-theme storefront",
-  "generated_at": "2026-12-12T13:50:23.124Z",
+  "generated_at": "2026-12-13T17:59:21.234Z",
   "overall_status": "pass",
   "baseline": {
     "id": "storefront-built-in-font-shards-v1",
@@ -113,10 +113,10 @@
       "role": "Common-Storefront-Interface",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Common-Storefront-Interface-Character-Group-001.e314c918b8f7.woff2",
-      "bytes": 92736,
+      "filename": "MapleUI-CJK-Han-Ideographs-Common-Storefront-Interface-Character-Group-001.8635a4ed0317.woff2",
+      "bytes": 92820,
       "font_display": "block",
-      "unicode_range": "U+4E00, U+4E0A-4E0B, U+4E0D-4E0E, U+4E13, U+4E16, U+4E1A, U+4E25, U+4E2A, U+4E2D, U+4E3A-4E3B, U+4E45, U+4E48, U+4E4E, U+4E70, U+4E86, U+4E8B, U+4E8E, U+4EA4, U+4EA7, U+4EAB, U+4EC0, U+4ECB, U+4ECD-4ECE, U+4ED5-4ED6, U+4ED8, U+4EE3, U+4EE5, U+4EEC, U+4EF6, U+4F01, U+4F18, U+4F1A, U+4F1D, U+4F4D, U+4F55, U+4F5C, U+4F60, U+4F7F, U+4F9B, U+4FA7, U+4FBF, U+4FDD, U+4FE1, U+4FEE, U+5099, U+50A8, U+50CF, U+5148, U+5165, U+5168, U+516C, U+5171, U+5173, U+5176-5177, U+517C, U+5185, U+518D, U+5199, U+51B3, U+51C6, U+51E6, U+51FA, U+5206-5207, U+5212, U+521A-521B, U+5229, U+5230, U+5236, U+524D, U+525B, U+529B, U+52A0-52A1, U+52A8-52A9, U+52B9, U+52D5, U+5300, U+5305, U+5316, U+5320, U+5339, U+534F, U+5355, U+5357, U+535A, U+5361, U+5373, U+5382, U+539F, U+53A6, U+53B3, U+53C2, U+53CA, U+53CD, U+53D1, U+53D6-53D7, U+53E3, U+53EF-53F0, U+53F3, U+53F7, U+5408, U+540C-540E, U+5411, U+5417, U+542B, U+5458, U+5468, U+548C, U+54A8, U+54C1, U+54E1, U+552E, U+5546, U+554F, U+5668, U+56DE, U+56FE, U+5708, U+5728, U+5730, U+5740, U+5747, U+578B, U+57CE, U+57FA, U+5831, U+5834, U+58F2, U+5904, U+5907, U+590D, U+5916, U+591A, U+5931, U+5982, U+59A5, U+5B58, U+5B89, U+5B8C, U+5B9A, U+5B9E-5B9F, U+5BA2, U+5BA4, U+5BB9, U+5BC6, U+5BCC, U+5BF9, U+5BFC, U+5BFE, U+5C42, U+5C55, U+5C5E, U+5C71, U+5DE5-5DE6, U+5DEE, U+5DF2, U+5E2E, U+5E38, U+5E73, U+5E76, U+5E93-5E94, U+5E97, U+5EA6, U+5ECA, U+5EFA, U+5F00, U+5F0F, U+5F20, U+5F35, U+5F53, U+5F55, U+5F62, U+5F8B-5F8C, U+5FC3, U+5FC5, U+5FDC, U+5FEB, U+5FF5, U+6027, U+606F, U+60A8, U+60C5, U+610F, U+611F, U+616E, U+6210-6211, U+6216, U+6240, U+624B, U+6253, U+6255, U+6279, U+627E, U+6280, U+629E, U+62A4, U+62C6, U+62E9, U+6301, U+6307, U+6309, U+632F, U+6362, U+636E, U+63A2, U+63A5, U+63A7-63A8, U+63D0, U+640D, U+641C, U+652F, U+653E-653F, U+6545, U+6557, U+6570, U+6574, U+6587, U+6599, U+65B0, U+65B9, U+65D7, U+65E0, U+65E9, U+65F6, U+660E, U+662F, U+663E, U+6642, U+6670, U+6682, U+66F4, U+66F8, U+6700, U+6708-6709, U+670D, U+671F, U+672A, U+672C, U+672F, U+673A, U+6743, U+6750, U+6761, U+6765, U+6784, U+679C, U+67B6, U+67E5, U+67FB, U+6807, U+6821, U+6838-6839, U+683C, U+6848, U+68B1, U+68C0, U+691C, U+696D, U+6982, U+69CB, U+69D8, U+6A19, U+6A21, U+6A2A, U+6B21, U+6B3E, U+6B63-6B65, U+6B69, U+6BC2, U+6C17, U+6C42, U+6C7A, U+6CA1, U+6CC1, U+6CD5, U+6CE8, U+6D41, U+6D4B, U+6D4F, U+6D88, U+6E05, U+6E08, U+6E2F, U+6E90, U+6E96, U+6EAF, U+6EDA, U+70B9, U+7126, U+7167, U+7247, U+724C, U+7269, U+72B6, U+72EC, U+73B0, U+73FE, U+7406, U+751F, U+7523, U+7528, U+7531, U+753B, U+756A, U+767A-767B, U+7684, U+76EE, U+76F4, U+76F8, U+770B, U+771F, U+77E5, U+77F3, U+7814, U+786E, U+789F, U+78B3, U+78BA, U+793A, U+793E, U+7968, U+79C1, U+79EF, U+7A0B, U+7A0D, U+7A33, U+7A76, U+7ACB, U+7AD9, U+7AEF, U+7B49, U+7B54, U+7B97, U+7BA1, U+7BB1, U+7BC9, U+7C7B, U+7CBE, U+7CFB, U+7D22, U+7D30, U+7D42, U+7D4C, U+7D9A, U+7EA4, U+7EBF, U+7EC4, U+7EC6, U+7EC8, U+7ECF, U+7ED3, U+7EF4, U+7F16, U+7F6E, U+8003, U+800C, U+8010, U+8054, U+80CE, U+80FD, U+811A, U+81EA, U+81F4, U+822A, U+8282, U+82B1, U+8377, U+83DC, U+884C, U+8853, U+8861, U+8868, U+88C5, U+88FD, U+8981, U+898B, U+898F, U+89A7, U+89C1-89C2, U+89C4, U+89C6, U+89C8-89C9, U+89E3, U+8A00, U+8A08, U+8A2D, U+8A3C, U+8A66, U+8A73, U+8A8D, U+8A9E, U+8AAD, U+8ABF, U+8ACB, U+8B77, U+8BA1-8BA2, U+8BA4, U+8BBE, U+8BC1, U+8BC6, U+8BD5, U+8BE2, U+8BED, U+8BF4, U+8BF7, U+8C03, U+8CAB, U+8CC7, U+8CEA, U+8CFC, U+8D25, U+8D27-8D28, U+8D2D, U+8D44, U+8DDF, U+8DEF, U+8DF3, U+8DF5, U+8EFD, U+8F66, U+8F6E, U+8F7B, U+8F7D, U+8F90, U+8F93, U+8FBC, U+8FC7, U+8FD1, U+8FD9, U+8FDB, U+8FFD, U+9001-9002, U+9009, U+901A, U+901F-9020, U+9032, U+9053, U+9078, U+90AE, U+90E8, U+914D, U+91CA, U+91CD, U+91CF, U+9332, U+9488, U+94F6, U+94FA, U+94FE, U+952E, U+9577, U+957F, U+9589, U+958B, U+9593, U+95A2, U+95B2, U+95ED-95EE, U+95F4, U+9605, U+9645, U+969B-969C, U+96C6, U+9700, U+9759, U+9760, U+9762, U+97F3, U+983C, U+9875, U+9879, U+9898, U+9999, U+9A13, U+9A8C, U+9A91, U+9AA4, U+9AD8, U+9F13",
+      "unicode_range": "U+4E00, U+4E0A-4E0B, U+4E0D-4E0E, U+4E13, U+4E16, U+4E1A, U+4E25, U+4E2A, U+4E2D, U+4E3A-4E3B, U+4E45, U+4E48, U+4E4E, U+4E70, U+4E86, U+4E8B, U+4E8E, U+4EA4, U+4EA7, U+4EAB, U+4EC0, U+4ECB, U+4ECD-4ECE, U+4ED5-4ED6, U+4ED8, U+4EE3, U+4EE5, U+4EEC, U+4EF6, U+4F01, U+4F18, U+4F1A, U+4F1D, U+4F4D, U+4F55, U+4F5C, U+4F60, U+4F7F, U+4F9B, U+4FA7, U+4FBF, U+4FDD, U+4FE1, U+4FEE, U+5099, U+50A8, U+50CF, U+5148, U+5165, U+5168, U+516C, U+5171, U+5173, U+5176-5177, U+517C, U+5185, U+518D, U+5199, U+51B3, U+51C6, U+51E6, U+51FA, U+5206-5207, U+5212, U+521A-521B, U+5229, U+5230, U+5236, U+524D, U+525B, U+529B, U+52A0-52A1, U+52A8-52A9, U+52B9, U+52D5, U+5300, U+5305, U+5316, U+5320, U+5339, U+534F, U+5355, U+5357, U+535A, U+5361, U+5373, U+5382, U+539F, U+53A6, U+53B3, U+53C2, U+53CA, U+53CD, U+53D1, U+53D6-53D7, U+53E3, U+53EF-53F0, U+53F3, U+53F7, U+5408, U+540C-540E, U+5411, U+5417, U+542B, U+5458, U+5468, U+548C, U+54A8, U+54C1, U+54E1, U+552E, U+5546, U+554F, U+5668, U+56DE, U+56FE, U+5708, U+5728, U+5730, U+5740, U+5747, U+578B, U+57CE, U+57FA, U+5831, U+5834, U+58F2, U+5904, U+5907, U+590D, U+5916, U+591A, U+5931, U+5982, U+59A5, U+5B58, U+5B89, U+5B8C, U+5B9A, U+5B9E-5B9F, U+5BA2, U+5BA4, U+5BB9, U+5BC6, U+5BCC, U+5BF9, U+5BFC, U+5BFE, U+5C31, U+5C42, U+5C55, U+5C5E, U+5C71, U+5DE5-5DE6, U+5DEE, U+5DF2, U+5E2E, U+5E38, U+5E73, U+5E76, U+5E93-5E94, U+5E97, U+5EA6, U+5ECA, U+5EFA, U+5F00, U+5F0F, U+5F20, U+5F35, U+5F53, U+5F55, U+5F62, U+5F8B-5F8C, U+5FC3, U+5FC5, U+5FDC, U+5FEB, U+5FF5, U+6027, U+606F, U+60A8, U+60C5, U+610F, U+611F, U+616E, U+6210-6211, U+6216, U+6240, U+624B, U+6253, U+6255, U+6279, U+627E, U+6280, U+629E, U+62A4, U+62C6, U+62E9, U+6301, U+6307, U+6309, U+632F, U+6362, U+636E, U+63A2, U+63A5, U+63A7-63A8, U+63D0, U+640D, U+641C, U+652F, U+653E-653F, U+6545, U+6557, U+6570, U+6574, U+6587, U+6599, U+65B0, U+65B9, U+65D7, U+65E0, U+65E9, U+65F6, U+660E, U+662F, U+663E, U+6642, U+6670, U+6682, U+66F4, U+66F8, U+6700, U+6708-6709, U+670D, U+671F, U+672A, U+672C, U+672F, U+673A, U+6743, U+6750, U+6761, U+6765, U+6784, U+679C, U+67B6, U+67E5, U+67FB, U+6807, U+6821, U+6838-6839, U+683C, U+6848, U+68B1, U+68C0, U+691C, U+696D, U+6982, U+69CB, U+69D8, U+6A19, U+6A21, U+6A2A, U+6B21, U+6B3E, U+6B63-6B65, U+6B69, U+6BC2, U+6C17, U+6C42, U+6C7A, U+6CA1, U+6CC1, U+6CD5, U+6CE8, U+6D41, U+6D4B, U+6D4F, U+6D88, U+6E05, U+6E08, U+6E2F, U+6E90, U+6E96, U+6EAF, U+6EDA, U+70B9, U+7126, U+7167, U+7247, U+724C, U+7269, U+72B6, U+72EC, U+73B0, U+73FE, U+7406, U+751F, U+7523, U+7528, U+7531, U+753B, U+756A, U+767A-767B, U+7684, U+76EE, U+76F4, U+76F8, U+770B, U+771F, U+77E5, U+77F3, U+7814, U+786E, U+789F, U+78B3, U+78BA, U+793A, U+793E, U+7968, U+79C1, U+79EF, U+7A0B, U+7A0D, U+7A33, U+7A76, U+7ACB, U+7AD9, U+7B49, U+7B54, U+7B97, U+7BA1, U+7BB1, U+7BC9, U+7C7B, U+7CBE, U+7CFB, U+7D22, U+7D30, U+7D42, U+7D4C, U+7D9A, U+7EA4, U+7EBF, U+7EC4, U+7EC6, U+7EC8, U+7ECF, U+7ED3, U+7EF4, U+7F16, U+7F6E, U+8003, U+800C, U+8010, U+8054, U+80CE, U+80FD, U+811A, U+81EA, U+81F4, U+822A, U+8282, U+82B1, U+8377, U+83DC, U+884C, U+8853, U+8861, U+8868, U+88C5, U+88FD, U+8981, U+898B, U+898F, U+89A7, U+89C1-89C2, U+89C4, U+89C6, U+89C8-89C9, U+89E3, U+8A00, U+8A08, U+8A2D, U+8A3C, U+8A66, U+8A73, U+8A8D, U+8A9E, U+8AAD, U+8ABF, U+8ACB, U+8B77, U+8BA1-8BA2, U+8BA4, U+8BBE, U+8BC1, U+8BC6, U+8BD5, U+8BE2, U+8BED, U+8BF4, U+8BF7, U+8C03, U+8CAB, U+8CC7, U+8CEA, U+8CFC, U+8D25, U+8D27-8D28, U+8D2D, U+8D44, U+8DDF, U+8DEF, U+8DF3, U+8DF5, U+8EFD, U+8F66, U+8F6E, U+8F7B, U+8F7D, U+8F90, U+8F93, U+8FBC, U+8FC7, U+8FD1, U+8FD9, U+8FDB, U+8FFD, U+9001-9002, U+9009, U+901A, U+901F-9020, U+9032, U+9053, U+9078, U+90AE, U+90E8, U+914D, U+91CA, U+91CD, U+91CF, U+9332, U+9488, U+94F6, U+94FA, U+94FE, U+952E, U+9577, U+957F, U+9589, U+958B, U+9593, U+95A2, U+95B2, U+95ED-95EE, U+95F4, U+9605, U+9645, U+969B-969C, U+96C6, U+9700, U+9759, U+9760, U+9762, U+97F3, U+983C, U+9875, U+9879, U+9898, U+9999, U+9A13, U+9A8C, U+9A91, U+9AA4, U+9AD8, U+9F13",
       "self_hosted": true
     },
     {
@@ -124,10 +124,10 @@
       "role": "Common-Storefront-Interface",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Common-Storefront-Interface-Character-Group-002.e9124cbfd982.woff2",
-      "bytes": 50744,
+      "filename": "MapleUI-CJK-Han-Ideographs-Common-Storefront-Interface-Character-Group-002.0f125e727f62.woff2",
+      "bytes": 51064,
       "font_display": "block",
-      "unicode_range": "U+4E14, U+4E1C, U+4E30, U+4E50, U+4E57, U+4E5F, U+4E66, U+4E9B, U+4EBA, U+4ECA, U+4ED4, U+4EF7, U+4EFB, U+4F17, U+4F19, U+4F20, U+4F34, U+4F46, U+4F53, U+501F, U+50B7, U+512A, U+5143, U+5178, U+51ED, U+51FB, U+523A, U+526F, U+529F, U+52B1, U+5347, U+5354, U+53D8, U+53E0, U+53EA-53EB, U+5404, U+54CD, U+54EA, U+55B7, U+5634, U+565B, U+56E2, U+56F2, U+56F4, U+573A, U+574A, U+574F, U+57AB, U+5854, U+5883, U+58F0, U+5927, U+5929, U+5956-5957, U+597D, U+5B50, U+5B57, U+5B88, U+5BFB, U+5C02, U+5C0A, U+5C31, U+5E02, U+5E08, U+5E26, U+5E8F, U+5F15, U+5F37, U+5F39-5F3A, U+5F80, U+5F84, U+5F93, U+5F97, U+5FA9-5FAA, U+6001, U+601D, U+6089, U+60E0, U+60F3, U+613F, U+6237, U+623F, U+6267, U+627F, U+62A5, U+62DB, U+62E5, U+62EC, U+6357, U+635F, U+6392, U+63A1, U+63EE, U+64AD, U+6536, U+6548, U+654F, U+65BD, U+666F, U+6697, U+66FF, U+680F, U+6837, U+6863, U+697C, U+6A5F, U+6B22, U+6BB5, U+6BCF, U+6C14, U+6C9F, U+6D01, U+6D82, U+6DF1, U+6E1B, U+6E2C, U+6E7E, U+719F, U+7248, U+7279, U+73AF, U+73ED, U+7403, U+7545, U+754C, U+7559, U+7565, U+7591, U+767E, U+76BF, U+77AC, U+783E, U+788E, U+79BB, U+79CD, U+79F0, U+79FB, U+7A2E, U+7A4D, U+7A93, U+7A97, U+7AE0, U+7B2C, U+7B56, U+7B7E, U+7BC4, U+7D0D, U+7D20, U+7D2F, U+7D39, U+7D44, U+7D50, U+7D71, U+7EA7, U+7EAA, U+7ECD, U+7ED9, U+7EE7, U+7EEA, U+7EED, U+7F29, U+7F51, U+8005, U+8033, U+804A, U+8058, U+821E, U+8230, U+82F1, U+8303, U+85CF, U+8651, U+8865, U+88CF, U+8907, U+897F, U+8996, U+89B3, U+8A18, U+8AC7, U+8B58, U+8BB0, U+8BCD, U+8BE6, U+8BFB, U+8C4A, U+8C61, U+8CA0, U+8CA9, U+8CB7, U+8D26, U+8D34, U+8D70, U+8DE1, U+8DE8, U+8E2A, U+8EAB, U+8ECA, U+8EE2, U+8F38, U+8F6C, U+8FB9, U+8FCE, U+8FD0, U+8FD4, U+8FD8, U+8FDE, U+8FED, U+9000, U+900F-9010, U+9023, U+9047, U+9069, U+9075, U+91C7, U+9274, U+94B1, U+9500, U+9580, U+95E8, U+961F, U+9650, U+968E, U+9699, U+96C4, U+96F6, U+975E, U+9806, U+984C, U+987E, U+9884, U+98CE, U+9988, U+9996, U+9A71, U+9ED8",
+      "unicode_range": "U+4E07, U+4E14, U+4E1C, U+4E30, U+4E50, U+4E57, U+4E5F, U+4E66, U+4E9B, U+4EBA, U+4ECA, U+4ED4, U+4EEA, U+4EF7, U+4EFB, U+4F17, U+4F19, U+4F20, U+4F34, U+4F46, U+4F53, U+501F, U+50B7, U+512A, U+5143, U+5178, U+51ED, U+51FB, U+523A, U+526F, U+529F, U+52B1, U+5347, U+5354, U+53D8, U+53E0, U+53EA-53EB, U+5404, U+54CD, U+54EA, U+55B7, U+5634, U+565B, U+56E2, U+56F2, U+56F4, U+573A, U+574A, U+574F, U+57AB, U+5854, U+5883, U+58F0, U+5927, U+5929, U+5956-5957, U+597D, U+5B50, U+5B57, U+5B88, U+5BFB, U+5C02, U+5C0A, U+5E02, U+5E08, U+5E26, U+5E8F, U+5F15, U+5F37, U+5F39-5F3A, U+5F80, U+5F84, U+5F93, U+5F97, U+5FA9-5FAA, U+6001, U+601D, U+6089, U+60E0, U+60F3, U+613F, U+6237, U+623F, U+6267, U+627F, U+62A5, U+62DB, U+62E5, U+62EC, U+6311, U+6357, U+635F, U+6392, U+63A1, U+63EE, U+64AD, U+6536, U+6548, U+654F, U+65BD, U+666F, U+6697, U+66FF, U+680F, U+6837, U+6863, U+697C, U+6A5F, U+6B22, U+6BB5, U+6BCF, U+6C14, U+6C9F, U+6D01, U+6D82, U+6DF1, U+6E1B, U+6E2C, U+6E7E, U+719F, U+7248, U+7279, U+73AF, U+7403, U+7545, U+754C, U+7559, U+7565, U+7591, U+767E, U+76BF, U+77AC, U+783E, U+788E, U+79BB, U+79CD, U+79F0, U+79FB, U+7A2E, U+7A4D, U+7A93, U+7A97, U+7AE0, U+7AEF, U+7B2C, U+7B56, U+7B7E, U+7BC4, U+7D0D, U+7D20, U+7D2F, U+7D39, U+7D44, U+7D50, U+7D71, U+7EA7, U+7EAA, U+7ECD, U+7ED9, U+7EE7, U+7EEA, U+7EED, U+7F29, U+7F51, U+8005, U+8033, U+804A, U+8058, U+821E, U+8230, U+82F1, U+8303, U+85CF, U+8651, U+8865, U+88CF, U+8907, U+897F, U+8996, U+89B3, U+8A18, U+8AC7, U+8B58, U+8BB0, U+8BCD, U+8BE6, U+8BFB, U+8C4A, U+8C61, U+8CA0, U+8CA9, U+8CB7, U+8D26, U+8D34, U+8D70, U+8DE1, U+8DE8, U+8E2A, U+8EAB, U+8ECA, U+8EE2, U+8F38, U+8F6C, U+8FB9, U+8FCE, U+8FD0, U+8FD4, U+8FD8, U+8FDE, U+8FED, U+9000, U+900F-9010, U+9023, U+9047, U+9069, U+9075, U+91C7, U+9274, U+94B1, U+9500, U+9580, U+95E8, U+961F, U+9650, U+968E, U+9699, U+96C4, U+96F6, U+975E, U+9806, U+984C, U+987E, U+9884, U+98CE, U+9988, U+9996, U+9A71, U+9ED8",
       "self_hosted": true
     },
     {
@@ -333,10 +333,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-019.bf4f56aef0dc.woff2",
-      "bytes": 73112,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-019.1368d804f34f.woff2",
+      "bytes": 73164,
       "font_display": "block",
-      "unicode_range": "U+4D00-4DB5, U+4E01-4E09, U+4E0C, U+4E0F-4E12, U+4E15, U+4E17-4E19, U+4E1B, U+4E1D-4E24, U+4E26-4E29, U+4E2B-4E2C, U+4E2E-4E2F, U+4E31-4E39, U+4E3C-4E44, U+4E46-4E47, U+4E49-4E4D, U+4E4F, U+4E51-4E56, U+4E58-4E5E",
+      "unicode_range": "U+4D00-4DB5, U+4E01-4E06, U+4E08-4E09, U+4E0C, U+4E0F-4E12, U+4E15, U+4E17-4E19, U+4E1B, U+4E1D-4E24, U+4E26-4E29, U+4E2B-4E2C, U+4E2E-4E2F, U+4E31-4E39, U+4E3C-4E44, U+4E46-4E47, U+4E49-4E4D, U+4E4F, U+4E51-4E56, U+4E58-4E5E, U+4E60",
       "self_hosted": true
     },
     {
@@ -344,10 +344,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-020.aac30e0fbf8c.woff2",
-      "bytes": 85660,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-020.4ada7c070083.woff2",
+      "bytes": 85748,
       "font_display": "block",
-      "unicode_range": "U+4E60-4E65, U+4E67-4E6F, U+4E71-4E85, U+4E87-4E8A, U+4E8C-4E8D, U+4E8F-4E9A, U+4E9C-4EA3, U+4EA5-4EA6, U+4EA8-4EAA, U+4EAC-4EB9, U+4EBB-4EBF, U+4EC1-4EC9, U+4ECC, U+4ECF-4ED3, U+4ED7, U+4ED9-4EE2, U+4EE4, U+4EE6-4EEB, U+4EED-4EF5, U+4EF8-4EFA, U+4EFC-4F00, U+4F02-4F16, U+4F1B-4F1C, U+4F1E-4F1F, U+4F21-4F33, U+4F35-4F45, U+4F47-4F4C, U+4F4E-4F52, U+4F54, U+4F56-4F5B, U+4F5D-4F5F, U+4F61-4F7E, U+4F80-4F9A, U+4F9C-4FA6, U+4FA8-4FBE, U+4FC0-4FDC, U+4FDE-4FE0, U+4FE2-4FED, U+4FEF-501E, U+5020-508E",
+      "unicode_range": "U+4E61-4E65, U+4E67-4E6F, U+4E71-4E85, U+4E87-4E8A, U+4E8C-4E8D, U+4E8F-4E9A, U+4E9C-4EA3, U+4EA5-4EA6, U+4EA8-4EAA, U+4EAC-4EB9, U+4EBB-4EBF, U+4EC1-4EC9, U+4ECC, U+4ECF-4ED3, U+4ED7, U+4ED9-4EE2, U+4EE4, U+4EE6-4EE9, U+4EEB, U+4EED-4EF5, U+4EF8-4EFA, U+4EFC-4F00, U+4F02-4F16, U+4F1B-4F1C, U+4F1E-4F1F, U+4F21-4F33, U+4F35-4F45, U+4F47-4F4C, U+4F4E-4F52, U+4F54, U+4F56-4F5B, U+4F5D-4F5F, U+4F61-4F7E, U+4F80-4F9A, U+4F9C-4FA6, U+4FA8-4FBE, U+4FC0-4FDC, U+4FDE-4FE0, U+4FE2-4FED, U+4FEF-501E, U+5020-5090",
       "self_hosted": true
     },
     {
@@ -355,10 +355,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-021.ed3e7b50b20d.woff2",
-      "bytes": 107968,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-021.51f739bb1fc0.woff2",
+      "bytes": 107956,
       "font_display": "block",
-      "unicode_range": "U+508F-5098, U+509A-50A7, U+50A9-50B6, U+50B8-50CE, U+50D0-5129, U+512B-5142, U+5144-5147, U+5149-5164, U+5166-5167, U+5169-516B, U+516D-5170, U+5172, U+5174-5175, U+5179-517B, U+517D-5184, U+5186-518C, U+518E-5198, U+519A-51B2, U+51B4-51C5, U+51C7-51E5, U+51E7-51EC, U+51EE-51F9, U+51FC-5205, U+5208-5211, U+5213-5219, U+521C-5228, U+522A-522F, U+5231-5235, U+5237-5239, U+523B-524C, U+524E-525A, U+525C-526E, U+5270-529A, U+529C-529E, U+52A2-52A7, U+52AA-52B0, U+52B2-52B8, U+52BA-52BB",
+      "unicode_range": "U+5091-5098, U+509A-50A7, U+50A9-50B6, U+50B8-50CE, U+50D0-5129, U+512B-5142, U+5144-5147, U+5149-5164, U+5166-5167, U+5169-516B, U+516D-5170, U+5172, U+5174-5175, U+5179-517B, U+517D-5184, U+5186-518C, U+518E-5198, U+519A-51B2, U+51B4-51C5, U+51C7-51E5, U+51E7-51EC, U+51EE-51F9, U+51FC-5205, U+5208-5211, U+5213-5219, U+521C-5228, U+522A-522F, U+5231-5235, U+5237-5239, U+523B-524C, U+524E-525A, U+525C-526E, U+5270-529A, U+529C-529E, U+52A2-52A7, U+52AA-52B0, U+52B2-52B8, U+52BA-52BD",
       "self_hosted": true
     },
     {
@@ -366,10 +366,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-022.305a9a8f58df.woff2",
-      "bytes": 85652,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-022.aa57ffeb541c.woff2",
+      "bytes": 85756,
       "font_display": "block",
-      "unicode_range": "U+52BC-52D4, U+52D6-52FF, U+5301-5304, U+5306-5315, U+5317-531F, U+5321-5338, U+533A-5346, U+5348-534E, U+5350-5353, U+5356, U+5358-5359, U+535B-5360, U+5362-5372, U+5374-5381, U+5383-539E, U+53A0-53A5, U+53A7-53B2, U+53B4-53C1, U+53C3-53C9, U+53CB-53CC, U+53CE-53D0, U+53D2-53D5, U+53D9-53DF, U+53E1-53E2, U+53E4-53E9, U+53EC-53EE, U+53F1-53F2, U+53F4-53F6, U+53F8-5403, U+5405-5407, U+5409-540B, U+540F-5410, U+5412-5416, U+5418-542A, U+542C-5457, U+5459-5467, U+5469-548B, U+548D-54A7, U+54A9-54C0, U+54C2-54CC, U+54CE-54E0, U+54E2-54E9, U+54EB-54EC",
+      "unicode_range": "U+52BE-52D4, U+52D6-52FF, U+5301-5304, U+5306-5315, U+5317-531F, U+5321-5338, U+533A-5346, U+5348-534E, U+5350-5353, U+5356, U+5358-5359, U+535B-5360, U+5362-5372, U+5374-5381, U+5383-539E, U+53A0-53A5, U+53A7-53B2, U+53B4-53C1, U+53C3-53C9, U+53CB-53CC, U+53CE-53D0, U+53D2-53D5, U+53D9-53DF, U+53E1-53E2, U+53E4-53E9, U+53EC-53EE, U+53F1-53F2, U+53F4-53F6, U+53F8-5403, U+5405-5407, U+5409-540B, U+540F-5410, U+5412-5416, U+5418-542A, U+542C-5457, U+5459-5467, U+5469-548B, U+548D-54A7, U+54A9-54C0, U+54C2-54CC, U+54CE-54E0, U+54E2-54E9, U+54EB-54EE",
       "self_hosted": true
     },
     {
@@ -377,10 +377,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-023.a0b0e566feda.woff2",
-      "bytes": 111556,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-023.21be02ef86e9.woff2",
+      "bytes": 111480,
       "font_display": "block",
-      "unicode_range": "U+54ED-552D, U+552F-5545, U+5547-554E, U+5550-55B6, U+55B8-5633, U+5635-565A, U+565C-5667, U+5669-56DD, U+56DF-56E1, U+56E3-56F1, U+56F3, U+56F5-56F7",
+      "unicode_range": "U+54EF-552D, U+552F-5545, U+5547-554E, U+5550-55B6, U+55B8-5633, U+5635-565A, U+565C-5667, U+5669-56DD, U+56DF-56E1, U+56E3-56F1, U+56F3, U+56F5-56F9",
       "self_hosted": true
     },
     {
@@ -388,10 +388,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-024.9191865d8774.woff2",
-      "bytes": 99308,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-024.73baca8e04cc.woff2",
+      "bytes": 99496,
       "font_display": "block",
-      "unicode_range": "U+56F8-56FD, U+56FF-5707, U+5709-5727, U+5729-572F, U+5731-5739, U+573B-573F, U+5741-5746, U+5748-5749, U+574B-574E, U+5750-578A, U+578C-57AA, U+57AC-57CD, U+57CF-57F9, U+57FB-5830, U+5832-5833, U+5835-5853, U+5855-5882, U+5884-58EF, U+58F1, U+58F3-5903, U+5905-5906, U+5908-590C",
+      "unicode_range": "U+56FA-56FD, U+56FF-5707, U+5709-5727, U+5729-572F, U+5731-5739, U+573B-573F, U+5741-5746, U+5748-5749, U+574B-574E, U+5750-578A, U+578C-57AA, U+57AC-57CD, U+57CF-57F9, U+57FB-5830, U+5832-5833, U+5835-5853, U+5855-5882, U+5884-58EF, U+58F1, U+58F3-5903, U+5905-5906, U+5908-590C, U+590E-590F",
       "self_hosted": true
     },
     {
@@ -399,10 +399,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-025.3858712d5f28.woff2",
-      "bytes": 116876,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-025.76d4244e1acb.woff2",
+      "bytes": 117044,
       "font_display": "block",
-      "unicode_range": "U+590E-5915, U+5917-5919, U+591B-5926, U+5928, U+592A-5930, U+5932-5955, U+5958-597C, U+597E-5981, U+5983-59A4, U+59A6-5B17",
+      "unicode_range": "U+5910-5915, U+5917-5919, U+591B-5926, U+5928, U+592A-5930, U+5932-5955, U+5958-597C, U+597E-5981, U+5983-59A4, U+59A6-5B19",
       "self_hosted": true
     },
     {
@@ -410,10 +410,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-026.b70daa547c8f.woff2",
-      "bytes": 102516,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-026.7dde93a70336.woff2",
+      "bytes": 102196,
       "font_display": "block",
-      "unicode_range": "U+5B18-5B4F, U+5B51-5B56, U+5B59-5B87, U+5B8A-5B8B, U+5B8D-5B99, U+5B9B-5B9D, U+5BA0-5BA1, U+5BA3, U+5BA5-5BB8, U+5BBA-5BC5, U+5BC7-5BCB, U+5BCD-5BF8, U+5BFA, U+5BFD, U+5BFF-5C01, U+5C03-5C09, U+5C0B-5C30, U+5C32-5C41, U+5C43-5C54, U+5C56-5C5D, U+5C5F-5C70, U+5C72-5D30",
+      "unicode_range": "U+5B1A-5B4F, U+5B51-5B56, U+5B59-5B87, U+5B8A-5B8B, U+5B8D-5B99, U+5B9B-5B9D, U+5BA0-5BA1, U+5BA3, U+5BA5-5BB8, U+5BBA-5BC5, U+5BC7-5BCB, U+5BCD-5BF8, U+5BFA, U+5BFD, U+5BFF-5C01, U+5C03-5C09, U+5C0B-5C30, U+5C32-5C41, U+5C43-5C54, U+5C56-5C5D, U+5C5F-5C70, U+5C72-5D32",
       "self_hosted": true
     },
     {
@@ -421,10 +421,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-027.f459f88c73b7.woff2",
-      "bytes": 111524,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-027.55a556f4dc38.woff2",
+      "bytes": 111876,
       "font_display": "block",
-      "unicode_range": "U+5D31-5DE4, U+5DE7-5DED, U+5DEF-5DF1, U+5DF3-5E01, U+5E03-5E07, U+5E09-5E25, U+5E27-5E2D, U+5E2F-5E37, U+5E39-5E72, U+5E74-5E75, U+5E77-5E8E, U+5E90-5E92, U+5E95-5E96, U+5E98-5EA5, U+5EA7-5EC9, U+5ECB-5EF9, U+5EFB-5EFF, U+5F01-5F0E, U+5F10-5F14, U+5F16-5F1F, U+5F21-5F34, U+5F36, U+5F38, U+5F3B-5F4A",
+      "unicode_range": "U+5D33-5DE4, U+5DE7-5DED, U+5DEF-5DF1, U+5DF3-5E01, U+5E03-5E07, U+5E09-5E25, U+5E27-5E2D, U+5E2F-5E37, U+5E39-5E72, U+5E74-5E75, U+5E77-5E8E, U+5E90-5E92, U+5E95-5E96, U+5E98-5EA5, U+5EA7-5EC9, U+5ECB-5EF9, U+5EFB-5EFF, U+5F01-5F0E, U+5F10-5F14, U+5F16-5F1F, U+5F21-5F34, U+5F36, U+5F38, U+5F3B-5F4C",
       "self_hosted": true
     },
     {
@@ -432,10 +432,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-028.f4e12ac6ac14.woff2",
-      "bytes": 107404,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-028.70aff2a1c9e2.woff2",
+      "bytes": 107192,
       "font_display": "block",
-      "unicode_range": "U+5F4B-5F52, U+5F54, U+5F56-5F61, U+5F63-5F7F, U+5F81-5F83, U+5F85-5F8A, U+5F8D-5F92, U+5F94-5F96, U+5F98-5FA8, U+5FAB-5FC2, U+5FC4, U+5FC6-5FDB, U+5FDD-5FEA, U+5FEC-5FF4, U+5FF6-6000, U+6002-601C, U+601E-6026, U+6028-606E, U+6070-6088, U+608A-60A7, U+60A9-60C4, U+60C6-60DF, U+60E1-60F2, U+60F4-610E, U+6110-611E, U+6120-613E, U+6140-6166",
+      "unicode_range": "U+5F4D-5F52, U+5F54, U+5F56-5F61, U+5F63-5F7F, U+5F81-5F83, U+5F85-5F8A, U+5F8D-5F92, U+5F94-5F96, U+5F98-5FA8, U+5FAB-5FC2, U+5FC4, U+5FC6-5FDB, U+5FDD-5FEA, U+5FEC-5FF4, U+5FF6-6000, U+6002-601C, U+601E-6026, U+6028-606E, U+6070-6088, U+608A-60A7, U+60A9-60C4, U+60C6-60DF, U+60E1-60F2, U+60F4-610E, U+6110-611E, U+6120-613E, U+6140-6168",
       "self_hosted": true
     },
     {
@@ -443,10 +443,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-029.889315c687e5.woff2",
-      "bytes": 116180,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-029.cfc9a73959f9.woff2",
+      "bytes": 116280,
       "font_display": "block",
-      "unicode_range": "U+6167-616D, U+616F-620F, U+6212-6215, U+6217-6236, U+6238-623E, U+6241-624A, U+624C-6252, U+6254, U+6256-6266, U+6268-6278, U+627A-627D, U+6281-629D, U+629F-62A3, U+62A6-62C5, U+62C7-62DA, U+62DC-62E4, U+62E6-62E8, U+62EA-62EB, U+62ED-6300, U+6302-6306, U+6308, U+630A-632E, U+6330-6356, U+6358-635E, U+6360-6361, U+6363-636D, U+636F-6385",
+      "unicode_range": "U+6169-616D, U+616F-620F, U+6212-6215, U+6217-6236, U+6238-623E, U+6241-624A, U+624C-6252, U+6254, U+6256-6266, U+6268-6278, U+627A-627D, U+6281-629D, U+629F-62A3, U+62A6-62C5, U+62C7-62DA, U+62DC-62E4, U+62E6-62E8, U+62EA-62EB, U+62ED-6300, U+6302-6306, U+6308, U+630A-6310, U+6312-632E, U+6330-6356, U+6358-635E, U+6360-6361, U+6363-636D, U+636F-6388",
       "self_hosted": true
     },
     {
@@ -454,10 +454,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-030.e0792b4cf580.woff2",
-      "bytes": 65048,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-030.53fb67250f6a.woff2",
+      "bytes": 64988,
       "font_display": "block",
-      "unicode_range": "U+6386-6391, U+6393-63A0, U+63A3-63A4, U+63A6, U+63A9-63CF, U+63D1-63ED, U+63EF-640C, U+640E-641B, U+641D-648F",
+      "unicode_range": "U+6389-6391, U+6393-63A0, U+63A3-63A4, U+63A6, U+63A9-63CF, U+63D1-63ED, U+63EF-640C, U+640E-641B, U+641D-6492",
       "self_hosted": true
     },
     {
@@ -465,10 +465,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-031.49ffb1232c47.woff2",
-      "bytes": 74428,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-031.576289510e6f.woff2",
+      "bytes": 74248,
       "font_display": "block",
-      "unicode_range": "U+6490-64AC, U+64AE-652E, U+6530-6535, U+6537-653D, U+6540-6544, U+6546-6547, U+6549-654E, U+6550-6556, U+6558-656F, U+6571-6573, U+6575-6586, U+6588-6598, U+659A-659C",
+      "unicode_range": "U+6493-64AC, U+64AE-652E, U+6530-6535, U+6537-653D, U+6540-6544, U+6546-6547, U+6549-654E, U+6550-6556, U+6558-656F, U+6571-6573, U+6575-6586, U+6588-6598, U+659A-659F",
       "self_hosted": true
     },
     {
@@ -476,10 +476,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-032.7dc5ebd0147c.woff2",
-      "bytes": 97552,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-032.28d1235fedb5.woff2",
+      "bytes": 97460,
       "font_display": "block",
-      "unicode_range": "U+659D-65AF, U+65B1-65B8, U+65BA-65BC, U+65BE-65D6, U+65D8-65DF, U+65E1-65E8, U+65EA-65F5, U+65F7-660D, U+660F-662E, U+6630-663D, U+663F-6641, U+6643-666E, U+6671-6681, U+6683-6696, U+6698-66F3, U+66F5-66F7, U+66F9-66FE, U+6701-6707, U+670A-670C, U+670E-671E, U+6720-6729, U+672B, U+672D-672E, U+6730-6739, U+673B-6742, U+6744-674F, U+6751-6760, U+6762-6764, U+6766-6783, U+6785-679B, U+679D-67B5, U+67B7-67BE",
+      "unicode_range": "U+65A0-65AF, U+65B1-65B8, U+65BA-65BC, U+65BE-65D6, U+65D8-65DF, U+65E1-65E8, U+65EA-65F5, U+65F7-660D, U+660F-662E, U+6630-663D, U+663F-6641, U+6643-666E, U+6671-6681, U+6683-6696, U+6698-66F3, U+66F5-66F7, U+66F9-66FE, U+6701-6707, U+670A-670C, U+670E-671E, U+6720-6729, U+672B, U+672D-672E, U+6730-6739, U+673B-6742, U+6744-674F, U+6751-6760, U+6762-6764, U+6766-6783, U+6785-679B, U+679D-67B5, U+67B7-67C1",
       "self_hosted": true
     },
     {
@@ -487,10 +487,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-033.5c84d09bd04d.woff2",
-      "bytes": 104092,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-033.023e919c6671.woff2",
+      "bytes": 104240,
       "font_display": "block",
-      "unicode_range": "U+67BF-67E4, U+67E6-67FA, U+67FC-6806, U+6808-680E, U+6810-6820, U+6822-6836, U+683A-683B, U+683D-6847, U+6849-6862, U+6864-68B0, U+68B2-68BF, U+68C1-691B, U+691D-696C, U+696E-697B, U+697D-6981, U+6983-69CA, U+69CC-69D0",
+      "unicode_range": "U+67C2-67E4, U+67E6-67FA, U+67FC-6806, U+6808-680E, U+6810-6820, U+6822-6836, U+683A-683B, U+683D-6847, U+6849-6862, U+6864-68B0, U+68B2-68BF, U+68C1-691B, U+691D-696C, U+696E-697B, U+697D-6981, U+6983-69CA, U+69CC-69D3",
       "self_hosted": true
     },
     {
@@ -498,10 +498,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-034.5e80a755fae5.woff2",
-      "bytes": 70996,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-034.af6805cde4d2.woff2",
+      "bytes": 71364,
       "font_display": "block",
-      "unicode_range": "U+69D1-69D7, U+69D9-6A18, U+6A1A-6A20, U+6A22-6A29, U+6A2B-6A5E, U+6A60-6AD5",
+      "unicode_range": "U+69D4-69D7, U+69D9-6A18, U+6A1A-6A20, U+6A22-6A29, U+6A2B-6A5E, U+6A60-6AD8",
       "self_hosted": true
     },
     {
@@ -509,10 +509,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-035.af022ffb1ea8.woff2",
-      "bytes": 70380,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-035.4775050c0228.woff2",
+      "bytes": 70132,
       "font_display": "block",
-      "unicode_range": "U+6AD6-6B20, U+6B23-6B3D, U+6B3F-6B62, U+6B66-6B68, U+6B6A-6BB4, U+6BB6-6BC1, U+6BC3-6BCE, U+6BD0-6BDF",
+      "unicode_range": "U+6AD9-6B20, U+6B23-6B3D, U+6B3F-6B62, U+6B66-6B68, U+6B6A-6BB4, U+6BB6-6BC1, U+6BC3-6BCE, U+6BD0-6BE2",
       "self_hosted": true
     },
     {
@@ -520,10 +520,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-036.40dc1ec9ff34.woff2",
-      "bytes": 97916,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-036.9a9ca11ac2a5.woff2",
+      "bytes": 98068,
       "font_display": "block",
-      "unicode_range": "U+6BE0-6C13, U+6C15-6C16, U+6C18-6C41, U+6C43-6C79, U+6C7B-6C9E, U+6CA0, U+6CA2-6CC0, U+6CC2-6CD4, U+6CD6-6CE7, U+6CE9-6D00, U+6D02-6D40, U+6D42-6D4A, U+6D4C-6D4E, U+6D50-6D81, U+6D83-6D87, U+6D89-6DEE",
+      "unicode_range": "U+6BE3-6C13, U+6C15-6C16, U+6C18-6C41, U+6C43-6C79, U+6C7B-6C9E, U+6CA0, U+6CA2-6CC0, U+6CC2-6CD4, U+6CD6-6CE7, U+6CE9-6D00, U+6D02-6D40, U+6D42-6D4A, U+6D4C-6D4E, U+6D50-6D81, U+6D83-6D87, U+6D89-6DF0, U+6DF2",
       "self_hosted": true
     },
     {
@@ -531,10 +531,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-037.1b7d73815f1b.woff2",
-      "bytes": 128028,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-037.41c8f432a3b1.woff2",
+      "bytes": 128596,
       "font_display": "block",
-      "unicode_range": "U+6DEF-6DF0, U+6DF2-6E04, U+6E06-6E07, U+6E09-6E1A, U+6E1C-6E2B, U+6E2D-6E2E, U+6E30-6E7D, U+6E7F-6E8F, U+6E91-6E95, U+6E97-6EAE, U+6EB0-6ED9, U+6EDB-6FF9",
+      "unicode_range": "U+6DF3-6E04, U+6E06-6E07, U+6E09-6E1A, U+6E1C-6E2B, U+6E2D-6E2E, U+6E30-6E7D, U+6E7F-6E8F, U+6E91-6E95, U+6E97-6EAE, U+6EB0-6ED9, U+6EDB-6FFC",
       "self_hosted": true
     },
     {
@@ -542,10 +542,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-038.97ef23e937b9.woff2",
-      "bytes": 71244,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-038.ddd52933c83f.woff2",
+      "bytes": 70844,
       "font_display": "block",
-      "unicode_range": "U+6FFA-70B8, U+70BA-70FA",
+      "unicode_range": "U+6FFD-70B8, U+70BA-70FD",
       "self_hosted": true
     },
     {
@@ -553,10 +553,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-039.a9e11590ff9e.woff2",
-      "bytes": 70024,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-039.f8c9886f1b21.woff2",
+      "bytes": 70192,
       "font_display": "block",
-      "unicode_range": "U+70FB-7125, U+7127-7166, U+7168-719E, U+71A0-71FD",
+      "unicode_range": "U+70FE-7125, U+7127-7166, U+7168-719E, U+71A0-7200",
       "self_hosted": true
     },
     {
@@ -564,10 +564,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-040.91d5481ee4e7.woff2",
-      "bytes": 120784,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-040.12a69f682b69.woff2",
+      "bytes": 120312,
       "font_display": "block",
-      "unicode_range": "U+71FE-7246, U+7249-724B, U+724D-7268, U+726A-7278, U+727A-72B5, U+72B7-72EB, U+72ED-73AE, U+73B1-73EC, U+73EE-73FD, U+73FF-7402, U+7404-7405, U+7407-740A",
+      "unicode_range": "U+7201-7246, U+7249-724B, U+724D-7268, U+726A-7278, U+727A-72B5, U+72B7-72EB, U+72ED-73AE, U+73B1-73FD, U+73FF-7402, U+7404-7405, U+7407-740C",
       "self_hosted": true
     },
     {
@@ -575,10 +575,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-041.c8298fed4f18.woff2",
-      "bytes": 114664,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-041.130f733e772a.woff2",
+      "bytes": 114676,
       "font_display": "block",
-      "unicode_range": "U+740B-751E, U+7520-7522, U+7524-7527, U+7529-7530, U+7532-753A, U+753C-7544, U+7546-754B, U+754D-7558, U+755A-7564, U+7566-7569, U+756B-7590, U+7592-7615",
+      "unicode_range": "U+740D-751E, U+7520-7522, U+7524-7527, U+7529-7530, U+7532-753A, U+753C-7544, U+7546-754B, U+754D-7558, U+755A-7564, U+7566-7569, U+756B-7590, U+7592-7617",
       "self_hosted": true
     },
     {
@@ -586,10 +586,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-042.a3d5318207ef.woff2",
-      "bytes": 116428,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-042.804654cfb29f.woff2",
+      "bytes": 116444,
       "font_display": "block",
-      "unicode_range": "U+7616-7679, U+767C-767D, U+767F-7683, U+7685-76BE, U+76C0-76ED, U+76EF-76F3, U+76F5-76F7, U+76F9-770A, U+770C-771E, U+7720-77AB, U+77AD-77E4, U+77E6-77F2, U+77F4-7813, U+7815-7823",
+      "unicode_range": "U+7618-7679, U+767C-767D, U+767F-7683, U+7685-76BE, U+76C0-76ED, U+76EF-76F3, U+76F5-76F7, U+76F9-770A, U+770C-771E, U+7720-77AB, U+77AD-77E4, U+77E6-77F2, U+77F4-7813, U+7815-7825",
       "self_hosted": true
     },
     {
@@ -597,10 +597,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-043.e6fc35bc9705.woff2",
-      "bytes": 114084,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-043.8f4be89340ad.woff2",
+      "bytes": 114236,
       "font_display": "block",
-      "unicode_range": "U+7824-783D, U+783F-786D, U+786F-788D, U+788F-789E, U+78A0-78B2, U+78B4-78B9, U+78BB-7939, U+793B-793D, U+793F-7967, U+7969-79BA, U+79BC-79C0, U+79C2-79CC, U+79CE-79EE, U+79F1-79FA, U+79FC-7A0A, U+7A0C, U+7A0E-7A2D, U+7A2F-7A32, U+7A34-7A36",
+      "unicode_range": "U+7826-783D, U+783F-786D, U+786F-788D, U+788F-789E, U+78A0-78B2, U+78B4-78B9, U+78BB-7939, U+793B-793D, U+793F-7967, U+7969-79BA, U+79BC-79C0, U+79C2-79CC, U+79CE-79EE, U+79F1-79FA, U+79FC-7A0A, U+7A0C, U+7A0E-7A2D, U+7A2F-7A32, U+7A34-7A38",
       "self_hosted": true
     },
     {
@@ -608,10 +608,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-044.1b7721e1649f.woff2",
-      "bytes": 66032,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-044.8d9407611f17.woff2",
+      "bytes": 65832,
       "font_display": "block",
-      "unicode_range": "U+7A37-7A4C, U+7A4E-7A75, U+7A77-7A92, U+7A94-7A96, U+7A98-7ACA, U+7ACC-7AD8, U+7ADA-7ADF, U+7AE1-7AEE, U+7AF0-7B2B, U+7B2D-7B3F",
+      "unicode_range": "U+7A39-7A4C, U+7A4E-7A75, U+7A77-7A92, U+7A94-7A96, U+7A98-7ACA, U+7ACC-7AD8, U+7ADA-7ADF, U+7AE1-7AEE, U+7AF0-7B2B, U+7B2D-7B41",
       "self_hosted": true
     },
     {
@@ -619,10 +619,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-045.3aeeebdee8ed.woff2",
-      "bytes": 70964,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-045.b5745c052cd7.woff2",
+      "bytes": 71324,
       "font_display": "block",
-      "unicode_range": "U+7B40-7B48, U+7B4A-7B53, U+7B55, U+7B57-7B7D, U+7B7F-7B96, U+7B98-7BA0, U+7BA2-7BB0, U+7BB2-7BC3, U+7BC5-7BC8, U+7BCA-7C48",
+      "unicode_range": "U+7B42-7B48, U+7B4A-7B53, U+7B55, U+7B57-7B7D, U+7B7F-7B96, U+7B98-7BA0, U+7BA2-7BB0, U+7BB2-7BC3, U+7BC5-7BC8, U+7BCA-7C4A",
       "self_hosted": true
     },
     {
@@ -630,10 +630,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-046.c0f31eb40e6d.woff2",
-      "bytes": 71884,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-046.6b0357503566.woff2",
+      "bytes": 71672,
       "font_display": "block",
-      "unicode_range": "U+7C49-7C7A, U+7C7C-7CBD, U+7CBF-7CFA, U+7CFC-7D0C, U+7D0E-7D1F, U+7D21, U+7D23-7D2E, U+7D31-7D38, U+7D3A-7D41, U+7D43, U+7D45-7D4B, U+7D4D-7D4F, U+7D51-7D55",
+      "unicode_range": "U+7C4B-7C7A, U+7C7C-7CBD, U+7CBF-7CFA, U+7CFC-7D0C, U+7D0E-7D1F, U+7D21, U+7D23-7D2E, U+7D31-7D38, U+7D3A-7D41, U+7D43, U+7D45-7D4B, U+7D4D-7D4F, U+7D51-7D57",
       "self_hosted": true
     },
     {
@@ -641,10 +641,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-047.cc0f002ebae8.woff2",
-      "bytes": 82224,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-047.16dcef819c07.woff2",
+      "bytes": 82464,
       "font_display": "block",
-      "unicode_range": "U+7D56-7D70, U+7D72-7D99, U+7D9B-7E57",
+      "unicode_range": "U+7D58-7D70, U+7D72-7D99, U+7D9B-7E59",
       "self_hosted": true
     },
     {
@@ -652,10 +652,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-048.130c1a4c3924.woff2",
-      "bytes": 73832,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-048.88c6ee011f8f.woff2",
+      "bytes": 73252,
       "font_display": "block",
-      "unicode_range": "U+7E58-7EA3, U+7EA5-7EA6, U+7EA8-7EA9, U+7EAB-7EBE, U+7EC0-7EC3, U+7EC5, U+7EC7, U+7EC9-7ECC, U+7ECE, U+7ED0-7ED2, U+7ED4-7ED8, U+7EDA-7EE6, U+7EE8-7EE9, U+7EEB-7EEC, U+7EEE-7EF3, U+7EF5-7F15, U+7F17-7F28, U+7F2A-7F50, U+7F52-7F69",
+      "unicode_range": "U+7E5A-7EA3, U+7EA5-7EA6, U+7EA8-7EA9, U+7EAB-7EBE, U+7EC0-7EC3, U+7EC5, U+7EC7, U+7EC9-7ECC, U+7ECE, U+7ED0-7ED2, U+7ED4-7ED8, U+7EDA-7EE6, U+7EE8-7EE9, U+7EEB-7EEC, U+7EEE-7EF3, U+7EF5-7F15, U+7F17-7F28, U+7F2A-7F50, U+7F52-7F6B",
       "self_hosted": true
     },
     {
@@ -663,10 +663,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-049.e09cd9a0de3c.woff2",
-      "bytes": 63460,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-049.1cb133a545eb.woff2",
+      "bytes": 63704,
       "font_display": "block",
-      "unicode_range": "U+7F6A-7F6D, U+7F6F-8002, U+8004, U+8006-800B, U+800D-800F, U+8011-8032, U+8034-8049, U+804B-8053, U+8055-8057, U+8059-8072",
+      "unicode_range": "U+7F6C-7F6D, U+7F6F-8002, U+8004, U+8006-800B, U+800D-800F, U+8011-8032, U+8034-8049, U+804B-8053, U+8055-8057, U+8059-8074",
       "self_hosted": true
     },
     {
@@ -674,10 +674,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-050.4f629ce33a79.woff2",
-      "bytes": 117104,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-050.4dbf41afd76c.woff2",
+      "bytes": 116728,
       "font_display": "block",
-      "unicode_range": "U+8073-80CD, U+80CF-80FC, U+80FE-8119, U+811B-81E9, U+81EB-81F3, U+81F5-821D, U+821F-8229, U+822B-822F, U+8231-827A",
+      "unicode_range": "U+8075-80CD, U+80CF-80FC, U+80FE-8119, U+811B-81E9, U+81EB-81F3, U+81F5-821D, U+821F-8229, U+822B-822F, U+8231-827C",
       "self_hosted": true
     },
     {
@@ -685,10 +685,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-051.6be70e1d0765.woff2",
-      "bytes": 86472,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-051.1f64e08ee829.woff2",
+      "bytes": 86668,
       "font_display": "block",
-      "unicode_range": "U+827B-8281, U+8283-82B0, U+82B2-82F0, U+82F2-8302, U+8304-8376, U+8378-83DB, U+83DD-8480",
+      "unicode_range": "U+827D-8281, U+8283-82B0, U+82B2-82F0, U+82F2-8302, U+8304-8376, U+8378-83DB, U+83DD-8482",
       "self_hosted": true
     },
     {
@@ -696,10 +696,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-052.63941c8a35bd.woff2",
-      "bytes": 63148,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-052.6e803a00a1da.woff2",
+      "bytes": 63332,
       "font_display": "block",
-      "unicode_range": "U+8481-8580",
+      "unicode_range": "U+8483-8582",
       "self_hosted": true
     },
     {
@@ -707,10 +707,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-053.a1c07af4d7b1.woff2",
-      "bytes": 74832,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-053.956568c23e30.woff2",
+      "bytes": 74756,
       "font_display": "block",
-      "unicode_range": "U+8581-85CE, U+85D0-8650, U+8652-8682",
+      "unicode_range": "U+8583-85CE, U+85D0-8650, U+8652-8684",
       "self_hosted": true
     },
     {
@@ -718,10 +718,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-054.c318d3489f8c.woff2",
-      "bytes": 128488,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-054.3c8257a224a4.woff2",
+      "bytes": 128332,
       "font_display": "block",
-      "unicode_range": "U+8683-884B, U+884D-8852, U+8854-8860, U+8862-8864, U+8866-8867, U+8869-8887",
+      "unicode_range": "U+8685-884B, U+884D-8852, U+8854-8860, U+8862-8864, U+8866-8867, U+8869-8889",
       "self_hosted": true
     },
     {
@@ -729,10 +729,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-055.c1234664d962.woff2",
-      "bytes": 123132,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-055.03aa3ac5f2a4.woff2",
+      "bytes": 123028,
       "font_display": "block",
-      "unicode_range": "U+8888-88C4, U+88C6-88CE, U+88D0-88FC, U+88FE-8906, U+8908-897E, U+8980, U+8982-898A, U+898C-898E, U+8990-8995, U+8997-89A6, U+89A8-89B2, U+89B4-89C0, U+89C3, U+89C5, U+89C7, U+89CA-89E2, U+89E4-89FF, U+8A01-8A07, U+8A09-8A17, U+8A19-8A2C, U+8A2E-8A3B, U+8A3D-8A65, U+8A67-8A72, U+8A74-8A8C, U+8A8E-8A9D, U+8A9F-8AA2",
+      "unicode_range": "U+888A-88C4, U+88C6-88CE, U+88D0-88FC, U+88FE-8906, U+8908-897E, U+8980, U+8982-898A, U+898C-898E, U+8990-8995, U+8997-89A6, U+89A8-89B2, U+89B4-89C0, U+89C3, U+89C5, U+89C7, U+89CA-89E2, U+89E4-89FF, U+8A01-8A07, U+8A09-8A17, U+8A19-8A2C, U+8A2E-8A3B, U+8A3D-8A65, U+8A67-8A72, U+8A74-8A8C, U+8A8E-8A9D, U+8A9F-8AA4",
       "self_hosted": true
     },
     {
@@ -740,10 +740,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-056.2612f27cdd8d.woff2",
-      "bytes": 123744,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-056.1cdda6fc8818.woff2",
+      "bytes": 123800,
       "font_display": "block",
-      "unicode_range": "U+8AA3-8AAC, U+8AAE-8ABE, U+8AC0-8AC6, U+8AC8-8ACA, U+8ACC-8B57, U+8B59-8B76, U+8B78-8BA0, U+8BA3, U+8BA5-8BAF, U+8BB1-8BBD, U+8BBF-8BC0, U+8BC2-8BC5, U+8BC7-8BCC, U+8BCE-8BD4, U+8BD6-8BE1, U+8BE3-8BE5, U+8BE7-8BEC, U+8BEE-8BF3, U+8BF5-8BF6, U+8BF8-8BFA, U+8BFC-8C02, U+8C04-8C49, U+8C4B-8C60, U+8C62-8C9F, U+8CA1-8CA8, U+8CAA, U+8CAC-8CB6, U+8CB8-8CBE",
+      "unicode_range": "U+8AA5-8AAC, U+8AAE-8ABE, U+8AC0-8AC6, U+8AC8-8ACA, U+8ACC-8B57, U+8B59-8B76, U+8B78-8BA0, U+8BA3, U+8BA5-8BAF, U+8BB1-8BBD, U+8BBF-8BC0, U+8BC2-8BC5, U+8BC7-8BCC, U+8BCE-8BD4, U+8BD6-8BE1, U+8BE3-8BE5, U+8BE7-8BEC, U+8BEE-8BF3, U+8BF5-8BF6, U+8BF8-8BFA, U+8BFC-8C02, U+8C04-8C49, U+8C4B-8C60, U+8C62-8C9F, U+8CA1-8CA8, U+8CAA, U+8CAC-8CB6, U+8CB8-8CC0",
       "self_hosted": true
     },
     {
@@ -751,10 +751,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-057.2e82024bb274.woff2",
-      "bytes": 123180,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-057.3f35e194ea36.woff2",
+      "bytes": 123092,
       "font_display": "block",
-      "unicode_range": "U+8CBF-8CC6, U+8CC8-8CE9, U+8CEB-8CFB, U+8CFD-8D24, U+8D29-8D2C, U+8D2E-8D33, U+8D35-8D43, U+8D45-8D6F, U+8D71-8DDE, U+8DE0, U+8DE2-8DE7, U+8DE9-8DEE, U+8DF0-8DF2, U+8DF4, U+8DF6-8E29, U+8E2B-8EAA, U+8EAC-8EC9, U+8ECB-8ED2",
+      "unicode_range": "U+8CC1-8CC6, U+8CC8-8CE9, U+8CEB-8CFB, U+8CFD-8D24, U+8D29-8D2C, U+8D2E-8D33, U+8D35-8D43, U+8D45-8D6F, U+8D71-8DDE, U+8DE0, U+8DE2-8DE7, U+8DE9-8DEE, U+8DF0-8DF2, U+8DF4, U+8DF6-8E29, U+8E2B-8EAA, U+8EAC-8EC9, U+8ECB-8ED4",
       "self_hosted": true
     },
     {
@@ -762,10 +762,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-058.ef90bd2de932.woff2",
-      "bytes": 111540,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-058.1c15da6c524c.woff2",
+      "bytes": 111476,
       "font_display": "block",
-      "unicode_range": "U+8ED3-8EE1, U+8EE3-8EFC, U+8EFE-8F37, U+8F39-8F65, U+8F67-8F6B, U+8F6D, U+8F6F-8F7A, U+8F7C, U+8F7E-8F8F, U+8F91-8F92, U+8F94-8FB8, U+8FBA-8FBB, U+8FBD-8FC6, U+8FC8-8FCD, U+8FCF, U+8FD2-8FD3, U+8FD5-8FD7, U+8FDA, U+8FDC-8FDD, U+8FDF-8FEC, U+8FEE-8FFC, U+8FFE-8FFF, U+9003-9008, U+900A-900E, U+9011-9019, U+901B-901E, U+9021-9022, U+9024-9031, U+9033-9046, U+9048-9052, U+9054-9068, U+906A-9074, U+9076-9077, U+9079-90AD, U+90AF-90E7, U+90E9-90FB",
+      "unicode_range": "U+8ED5-8EE1, U+8EE3-8EFC, U+8EFE-8F37, U+8F39-8F65, U+8F67-8F6B, U+8F6D, U+8F6F-8F7A, U+8F7C, U+8F7E-8F8F, U+8F91-8F92, U+8F94-8FB8, U+8FBA-8FBB, U+8FBD-8FC6, U+8FC8-8FCD, U+8FCF, U+8FD2-8FD3, U+8FD5-8FD7, U+8FDA, U+8FDC-8FDD, U+8FDF-8FEC, U+8FEE-8FFC, U+8FFE-8FFF, U+9003-9008, U+900A-900E, U+9011-9019, U+901B-901E, U+9021-9022, U+9024-9031, U+9033-9046, U+9048-9052, U+9054-9068, U+906A-9074, U+9076-9077, U+9079-90AD, U+90AF-90E7, U+90E9-90FD",
       "self_hosted": true
     },
     {
@@ -773,10 +773,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-059.edd9ad29aed8.woff2",
-      "bytes": 124132,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-059.291274a2deeb.woff2",
+      "bytes": 124392,
       "font_display": "block",
-      "unicode_range": "U+90FC-914C, U+914E-91C6, U+91C8-91C9, U+91CB-91CC, U+91CE, U+91D0-9273, U+9275-9301",
+      "unicode_range": "U+90FE-914C, U+914E-91C6, U+91C8-91C9, U+91CB-91CC, U+91CE, U+91D0-9273, U+9275-9303",
       "self_hosted": true
     },
     {
@@ -784,10 +784,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-060.1de81b364b9c.woff2",
-      "bytes": 76872,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-060.cd7a0f278a15.woff2",
+      "bytes": 76684,
       "font_display": "block",
-      "unicode_range": "U+9302-9331, U+9333-9402",
+      "unicode_range": "U+9304-9331, U+9333-9404",
       "self_hosted": true
     },
     {
@@ -795,10 +795,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-061.0ac0a6b26461.woff2",
-      "bytes": 73048,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-061.7bced33058a9.woff2",
+      "bytes": 72936,
       "font_display": "block",
-      "unicode_range": "U+9403-9487, U+9489-94B0, U+94B2-94F5, U+94F7-94F9, U+94FB-94FD, U+94FF, U+9501-9508",
+      "unicode_range": "U+9405-9487, U+9489-94B0, U+94B2-94F5, U+94F7-94F9, U+94FB-94FD, U+94FF, U+9501-950A",
       "self_hosted": true
     },
     {
@@ -806,10 +806,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-062.17025ea4ca74.woff2",
-      "bytes": 114880,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-062.a406a6d7ecc3.woff2",
+      "bytes": 114952,
       "font_display": "block",
-      "unicode_range": "U+9509-952D, U+952F-9576, U+9578-957E, U+9581-9588, U+958A, U+958C-9592, U+9594-95A1, U+95A3-95B1, U+95B3-95E7, U+95E9-95EC, U+95EF-95F3, U+95F5-9604, U+9606-961E, U+9620-9644, U+9646-964F, U+9651-968D, U+968F-9698, U+969A, U+969D-96C3, U+96C5, U+96C7-96F5, U+96F7-96FF, U+9701-9721",
+      "unicode_range": "U+950B-952D, U+952F-9576, U+9578-957E, U+9581-9588, U+958A, U+958C-9592, U+9594-95A1, U+95A3-95B1, U+95B3-95E7, U+95E9-95EC, U+95EF-95F3, U+95F5-9604, U+9606-961E, U+9620-9644, U+9646-964F, U+9651-968D, U+968F-9698, U+969A, U+969D-96C3, U+96C5, U+96C7-96F5, U+96F7-96FF, U+9701-9723",
       "self_hosted": true
     },
     {
@@ -817,10 +817,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-063.86b3f2c511aa.woff2",
-      "bytes": 64480,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-063.0baadbe1d9a2.woff2",
+      "bytes": 64500,
       "font_display": "block",
-      "unicode_range": "U+9722-9758, U+975A-975D, U+975F, U+9761, U+9763-97F2, U+97F4-9805, U+9807-9827",
+      "unicode_range": "U+9724-9758, U+975A-975D, U+975F, U+9761, U+9763-97F2, U+97F4-9805, U+9807-9829",
       "self_hosted": true
     },
     {
@@ -828,10 +828,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-064.eb13eb697517.woff2",
-      "bytes": 73348,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-064.720e3e09669c.woff2",
+      "bytes": 73472,
       "font_display": "block",
-      "unicode_range": "U+9828-983B, U+983D-984B, U+984D-9874, U+9876-9878, U+987A-987D, U+987F-9883, U+9885-9897, U+9899-98CD, U+98CF-992F",
+      "unicode_range": "U+982A-983B, U+983D-984B, U+984D-9874, U+9876-9878, U+987A-987D, U+987F-9883, U+9885-9897, U+9899-98CD, U+98CF-9931",
       "self_hosted": true
     },
     {
@@ -839,10 +839,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-065.91e6866682d4.woff2",
-      "bytes": 73508,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-065.bdf55ce431bf.woff2",
+      "bytes": 73592,
       "font_display": "block",
-      "unicode_range": "U+9930-9987, U+9989-9995, U+9997-9998, U+999A-9A12, U+9A14-9A33",
+      "unicode_range": "U+9932-9987, U+9989-9995, U+9997-9998, U+999A-9A12, U+9A14-9A35",
       "self_hosted": true
     },
     {
@@ -850,10 +850,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-066.a70e194f4a05.woff2",
-      "bytes": 77912,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-066.3b6ba99b8f28.woff2",
+      "bytes": 77876,
       "font_display": "block",
-      "unicode_range": "U+9A34-9A70, U+9A72-9A8B, U+9A8D-9A90, U+9A92-9AA3, U+9AA5-9AD7, U+9AD9-9B38",
+      "unicode_range": "U+9A36-9A70, U+9A72-9A8B, U+9A8D-9A90, U+9A92-9AA3, U+9AA5-9AD7, U+9AD9-9B3A",
       "self_hosted": true
     },
     {
@@ -861,10 +861,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-067.eccbfbdf7c95.woff2",
-      "bytes": 79348,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-067.1fbb9266b25b.woff2",
+      "bytes": 79432,
       "font_display": "block",
-      "unicode_range": "U+9B39-9C38",
+      "unicode_range": "U+9B3B-9C3A",
       "self_hosted": true
     },
     {
@@ -872,10 +872,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-068.b8afb894f878.woff2",
-      "bytes": 77852,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-068.986f7bb6ac68.woff2",
+      "bytes": 77720,
       "font_display": "block",
-      "unicode_range": "U+9C39-9D38",
+      "unicode_range": "U+9C3B-9D3A",
       "self_hosted": true
     },
     {
@@ -883,10 +883,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-069.acf7832b2bef.woff2",
-      "bytes": 85460,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-069.caa66343a1e8.woff2",
+      "bytes": 85264,
       "font_display": "block",
-      "unicode_range": "U+9D39-9E38",
+      "unicode_range": "U+9D3B-9E3A",
       "self_hosted": true
     },
     {
@@ -894,10 +894,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-070.30b9a1ad05a9.woff2",
-      "bytes": 81944,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-070.1ba1edb0710f.woff2",
+      "bytes": 81908,
       "font_display": "block",
-      "unicode_range": "U+9E39-9ED7, U+9ED9-9F12, U+9F14-9F3A",
+      "unicode_range": "U+9E3B-9ED7, U+9ED9-9F12, U+9F14-9F3C",
       "self_hosted": true
     },
     {
@@ -905,10 +905,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-071.8b2ab8aad4df.woff2",
-      "bytes": 124432,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-071.efceff327ab4.woff2",
+      "bytes": 124348,
       "font_display": "block",
-      "unicode_range": "U+9F3B-9FA5, U+F900-FA4E, U+FA50-FA6B, U+FA6D, U+FA70-FA98",
+      "unicode_range": "U+9F3D-9FA5, U+F900-FA4E, U+FA50-FA6B, U+FA6D, U+FA70-FA9A",
       "self_hosted": true
     },
     {
@@ -916,10 +916,10 @@
       "role": "Remaining-Complete-Coverage",
       "script": "Han-Ideographs",
       "source_face": "Maple UI",
-      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-072.1adfa14e32d0.woff2",
-      "bytes": 16548,
+      "filename": "MapleUI-CJK-Han-Ideographs-Remaining-Complete-Coverage-Character-Group-072.c18ebf552670.woff2",
+      "bytes": 15956,
       "font_display": "block",
-      "unicode_range": "U+FA99-FABC, U+FABE-FACE, U+FAD2-FAD4, U+FAD8-FAD9",
+      "unicode_range": "U+FA9B-FABC, U+FABE-FACE, U+FAD2-FAD4, U+FAD8-FAD9",
       "self_hosted": true
     },
     {
@@ -1300,7 +1300,7 @@
   "coverage": {
     "locale_count": 20,
     "source_file_count": 2064,
-    "checked_characters": 6525,
+    "checked_characters": 6527,
     "missing_characters": 0,
     "locales": [
       {
@@ -1435,7 +1435,7 @@
       {
         "locale": "ja",
         "source_files": 103,
-        "checked_characters": 1256,
+        "checked_characters": 1257,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [
@@ -1549,7 +1549,7 @@
       {
         "locale": "zh-cn",
         "source_files": 105,
-        "checked_characters": 1467,
+        "checked_characters": 1468,
         "missing_characters": 0,
         "missing_sample": [],
         "font_stack": [
