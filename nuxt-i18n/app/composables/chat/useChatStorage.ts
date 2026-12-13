@@ -224,32 +224,6 @@ export const hasLocalChatHistory = (ownerStorageScope: string) => {
   return false
 }
 
-export const countUnreadCustomerServiceMessagesForOwner = (ownerStorageScope: string) => {
-  if (typeof window === 'undefined' || !ownerStorageScope) return 0
-
-  const ownerPrefix = `tz_chat_owner_${encodeURIComponent(ownerStorageScope)}_`
-  const storage = window.localStorage
-  let unreadCount = 0
-
-  for (let index = 0; index < storage.length; index += 1) {
-    const key = storage.key(index)
-    if (!key?.startsWith(ownerPrefix)) continue
-
-    try {
-      const stored = storage.getItem(key)
-      if (!stored) continue
-
-      const parsed = JSON.parse(stored)
-      if (!Array.isArray(parsed?.messages)) continue
-      unreadCount += parsed.messages.filter((message: any) => message?.is_agent && !message?.is_read).length
-    } catch {
-      continue
-    }
-  }
-
-  return unreadCount
-}
-
 export const loadChatRoomFromStorage = (storageKey: string, expiryDays = CHAT_STORAGE_EXPIRY_DAYS) => {
   if (typeof window === 'undefined') return null
 

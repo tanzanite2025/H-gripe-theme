@@ -208,6 +208,13 @@ func inspectCustomerServiceRealtimeEventIdentity(ctx context.Context, graph *mod
 	}
 	if messageColumn != "" {
 		messageID := moduleRecoveryDurableEventPayloadPositiveID(event, messageColumn)
+		readerKind := event.referenceColumnText("_payload_reader_kind")
+		if messageColumn == "_payload_last_read_message_id" && readerKind == "customer" {
+			var cursor string
+			if json.Unmarshal(event.Values[messageColumn], &cursor) == nil && canonicalModuleRecoveryDurableEventPositiveID(cursor) {
+				messageID = cursor
+			}
+		}
 		if messageColumn == "_payload_last_read_message_id" && string(event.Values[messageColumn]) == "0" {
 			return nil
 		}
@@ -228,6 +235,14 @@ func inspectCustomerServiceRealtimeEventIdentity(ctx context.Context, graph *mod
 				severity = "review"
 			}
 			recordModuleRecoveryDurableEventIssue(graph, event, "realtime_event_message_outside_conversation", severity, "实时消息事件指向缺失消息或其他会话，禁止自动重放。", false)
+			return nil
+		}
+		if messageColumn == "_payload_last_read_message_id" {
+			messageIsStaff := messages[0].referenceColumnText("is_staff") == "true"
+			messageIsInternal := messages[0].referenceColumnText("is_internal") == "true"
+			if (readerKind == "customer" && (!messageIsStaff || messageIsInternal)) || (readerKind == "agent" && messageIsStaff) {
+				recordModuleRecoveryDurableEventIssue(graph, event, "realtime_read_cursor_sender_conflict", "blocking", "阅读事件游标指向的消息发送方与阅读主体不匹配。", false)
+			}
 		}
 	}
 	return nil

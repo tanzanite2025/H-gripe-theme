@@ -10,6 +10,27 @@ import (
 
 const ProductTypeWheelset = "wheelset"
 
+type WheelsetRearHubDriveMechanism string
+
+const (
+	WheelsetRearHubDriveMechanismPawl        WheelsetRearHubDriveMechanism = "pawl"
+	WheelsetRearHubDriveMechanismRatchetRing WheelsetRearHubDriveMechanism = "ratchet_ring"
+	WheelsetRearHubDriveMechanismSpragClutch WheelsetRearHubDriveMechanism = "sprag_clutch"
+	WheelsetRearHubDriveMechanismOther       WheelsetRearHubDriveMechanism = "other"
+)
+
+func IsValidWheelsetRearHubDriveMechanism(value WheelsetRearHubDriveMechanism) bool {
+	switch WheelsetRearHubDriveMechanism(strings.TrimSpace(string(value))) {
+	case WheelsetRearHubDriveMechanismPawl,
+		WheelsetRearHubDriveMechanismRatchetRing,
+		WheelsetRearHubDriveMechanismSpragClutch,
+		WheelsetRearHubDriveMechanismOther:
+		return true
+	default:
+		return false
+	}
+}
+
 const (
 	WheelsetFilterKeyWheelSize      = "wheel_size"
 	WheelsetFilterKeyFrontWheelSize = "front_wheel_size"
@@ -88,13 +109,14 @@ func WheelsetProductLevelSpecificationFilterDefinitions() []WheelsetSpecificatio
 }
 
 type WheelsetSpecification struct {
-	SchemaVersion     int                               `json:"schema_version"`
-	RidingUses        []string                          `json:"riding_uses"`
-	FrontWheel        WheelsetProductWheelSpecification `json:"front_wheel"`
-	RearWheel         WheelsetProductWheelSpecification `json:"rear_wheel"`
-	NetWeightG        *float64                          `json:"net_weight_g,omitempty"`
-	MaxSystemWeightKG *float64                          `json:"max_system_weight_kg,omitempty"`
-	Certifications    []string                          `json:"certifications,omitempty"`
+	SchemaVersion              int                               `json:"schema_version"`
+	RidingUses                 []string                          `json:"riding_uses"`
+	FrontWheel                 WheelsetProductWheelSpecification `json:"front_wheel"`
+	RearWheel                  WheelsetProductWheelSpecification `json:"rear_wheel"`
+	RearHubDriveMechanism      WheelsetRearHubDriveMechanism     `json:"rear_hub_drive_mechanism,omitempty"`
+	NetWeightG                 *float64                          `json:"net_weight_g,omitempty"`
+	MaxSystemWeightKG          *float64                          `json:"max_system_weight_kg,omitempty"`
+	Certifications             []string                          `json:"certifications,omitempty"`
 }
 
 type WheelsetProductWheelSpecification struct {
@@ -142,6 +164,7 @@ func (spec *WheelsetSpecification) Normalize() {
 	for index := range spec.Certifications {
 		spec.Certifications[index] = strings.TrimSpace(spec.Certifications[index])
 	}
+	spec.RearHubDriveMechanism = WheelsetRearHubDriveMechanism(strings.TrimSpace(string(spec.RearHubDriveMechanism)))
 }
 
 func (spec *WheelsetProductWheelSpecification) normalize() {
@@ -159,8 +182,8 @@ func (spec *WheelsetProductWheelSpecification) normalize() {
 }
 
 func ValidateWheelsetSpecification(spec *WheelsetSpecification) error {
-	if spec == nil || spec.SchemaVersion != 4 {
-		return fmt.Errorf("wheelset_specification requires schema_version 4")
+	if spec == nil || spec.SchemaVersion != 5 {
+		return fmt.Errorf("wheelset_specification requires schema_version 5")
 	}
 	if err := ValidateProductRidingUseCodes(spec.RidingUses, true); err != nil {
 		return err
@@ -173,6 +196,9 @@ func ValidateWheelsetSpecification(spec *WheelsetSpecification) error {
 	}
 	if err := validateWheelsetProductWheelSpecification("rear_wheel", &spec.RearWheel); err != nil {
 		return err
+	}
+	if spec.RearHubDriveMechanism != "" && !IsValidWheelsetRearHubDriveMechanism(spec.RearHubDriveMechanism) {
+		return fmt.Errorf("rear_hub_drive_mechanism has an unsupported value %q", spec.RearHubDriveMechanism)
 	}
 	for _, field := range []struct {
 		name  string

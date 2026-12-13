@@ -19,7 +19,7 @@ describe('WHEELSET dedicated product specification form values', () => {
     form.rear_wheel.right_side_lacing_pattern = '3x'
 
     expect(normalizeWheelsetSpecificationForSubmission(form)).toEqual({
-      schema_version: 4,
+      schema_version: 5,
       riding_uses: [],
       front_wheel: {
         wheel_size: '700C',
@@ -40,7 +40,7 @@ describe('WHEELSET dedicated product specification form values', () => {
   it('hydrates component materials and preserves entered optional measurements', () => {
     const form = createWheelsetSpecificationFormFromProduct({
       riding_uses: ['gravel', 'touring-bikepacking'],
-      schema_version: 4,
+      schema_version: 5,
       front_wheel: { wheel_size: '700C', spoke_hole_count: 24, left_side_lacing_pattern: '2x', right_side_lacing_pattern: '3x', rim_depth_mm: 45, rim_material: 'carbon fiber', hub_material: 'aluminum', spoke_material: 'stainless steel' },
       rear_wheel: { wheel_size: '650B', spoke_hole_count: 28, left_side_lacing_pattern: '3x', right_side_lacing_pattern: '3x' },
       max_system_weight_kg: 120,

@@ -26,17 +26,19 @@
                 :key="tab.id"
                 type="button"
                 @click="handleTabClick(tab.id)"
-                class="chat-tools-tab-button relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border transition-all md:h-10 md:w-10"
+                class="chat-tools-tab-button relative flex h-11 min-w-[2.75rem] shrink-0 items-center justify-center gap-2 rounded-full border px-3 font-medium transition-all"
                 :class="[
                   activeTab === tab.id
-                    ? 'chat-tools-tab-button--active tz-border-strong bg-white text-slate-950 shadow-md'
+                    ? 'chat-tools-tab-button--active border-emerald-700 bg-emerald-700 text-white shadow-lg ring-2 ring-emerald-200 ring-offset-1'
                     : 'tz-border-subtle tz-surface-subtle tz-text-primary shadow-[0_3px_9px_rgba(20,32,43,0.1)] hover:border-[#059669]/60 hover:tz-surface-muted',
                   tab.id === 'chat' && activeTab !== 'chat' ? 'chat-return-attention' : ''
                 ]"
                 :title="t(tab.labelKey)"
                 :aria-label="t(tab.labelKey)"
+                :aria-pressed="activeTab === tab.id"
               >
-                <Icon :name="tab.icon" class="h-[18px] w-[18px] md:h-5 md:w-5" />
+                <Icon :name="tab.icon" class="h-[18px] w-[18px] shrink-0 md:h-5 md:w-5" aria-hidden="true" />
+                <span class="whitespace-nowrap text-sm">{{ t(tab.labelKey) }}</span>
               </button>
             </div>
           </div>
@@ -179,7 +181,7 @@ const emit = defineEmits<{
 }>()
 
 const tabs = computed(() => [
-  { id: 'chat', labelKey: 'chatModal.actions.switchToChat', icon: 'lucide:message-circle' },
+  { id: 'chat', labelKey: 'chatModal.tabs.chat', icon: 'lucide:message-circle' },
   { id: 'orders', labelKey: 'chatModal.tabs.orders', icon: 'lucide:receipt-text' },
   { id: 'warranty', labelKey: 'chatModal.tabs.warranty', icon: 'lucide:shield-check' },
   { id: 'member', labelKey: 'chatModal.tabs.member', icon: 'lucide:user-round' },
@@ -264,6 +266,8 @@ const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
 }
 
 .chat-tools-tab-scroll {
+  margin-block: -1rem;
+  padding-block: 1rem;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
 }
@@ -273,9 +277,8 @@ const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
 }
 
 @media (max-width: 767px) {
-  .chat-tools-tab-scroll {
-    margin-block: -0.25rem;
-    padding-block: 0.25rem;
+  .chat-tools-tab-button {
+    min-width: 7.5rem;
   }
 }
 
@@ -299,13 +302,6 @@ const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
     height: var(--tz-mobile-directional-arrow-button-size);
   }
 
-  .chat-tools-tab-button--active {
-    border-color: #64748b;
-    background: #fff;
-    color: #020617;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
-  }
-
   .chat-tools-tab-arrow:disabled {
     border-color: #e2e8f0;
     background: #f8fafc;
@@ -313,6 +309,18 @@ const handleUploadImage = (event: Event, source: 'library' | 'camera') => {
     box-shadow: none;
     opacity: 0.72;
   }
+}
+
+.chat-tools-tab-button--active {
+  border-color: #047857;
+  background: #047857;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(4, 120, 87, 0.3);
+}
+
+.chat-tools-tab-button:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: 3px;
 }
 
 .chat-return-attention::after {

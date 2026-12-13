@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Pronto a costruire il tuo prossimo set?",
+    "title": "Pronto a scegliere i tuoi prodotti preferiti?",
     "subtitle": "Sfoglia subito i nostri prodotti o esplora la galleria per vedere ulteriori build e dettagli.",
     "primary": "Negozio",
     "secondary": "Galleria",
-    "availableForWork": "Disponibile per lavoro"
+    "readyToRide": "Pronti a pedalare"
   },
   "wheelsetStandards": {
     "eyebrow": "Standard delle sale montate",

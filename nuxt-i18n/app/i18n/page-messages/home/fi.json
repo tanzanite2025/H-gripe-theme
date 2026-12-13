@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Oletko valmis rakentamaan seuraavan sarjasi?",
+    "title": "Valmiina valitsemaan suosikkituotteesi?",
     "subtitle": "Selaa tuotteitamme nyt tai tutustu galleriaan nähdäksesi lisää rakennelmia ja yksityiskohtia.",
     "primary": "Kauppa",
     "secondary": "Galleria",
-    "availableForWork": "Käytettävissä töihin"
+    "readyToRide": "Valmiina ajamaan"
   },
   "wheelsetStandards": {
     "eyebrow": "Pyöräsarjan standardit",

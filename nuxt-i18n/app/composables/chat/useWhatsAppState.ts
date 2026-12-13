@@ -11,6 +11,10 @@ import { createStorefrontMediaContext } from '~/utils/storefrontMedia'
 import { loadChatAgentDirectory, normalizeChatAgentOnlineStatus } from '~/composables/chat/useChatAgentDirectory'
 import { useCustomerServiceChatSync } from '~/composables/chat/useCustomerServiceChatSync'
 import { useChatMessageComposer } from '~/composables/chat/useChatMessageComposer'
+import {
+  useStorefrontChatUnreadCount,
+  useStorefrontChatUnreadCountRevision,
+} from '~/composables/useStorefrontChatUnreadCount'
 import { validateStorefrontUploadFiles } from '~/utils/uploadSpecs'
 import { majorToMinor } from '~/utils/money'
 import {
@@ -170,6 +174,8 @@ export const useWhatsAppState = (
   })
   
   const chatRooms = ref<Record<number, ChatRoomState>>({})
+  const storefrontChatUnreadCount = useStorefrontChatUnreadCount()
+  const storefrontChatUnreadCountRevision = useStorefrontChatUnreadCountRevision()
   let isRestoringChatRoomFromStorage = false
   
   const isSending = ref(false)
@@ -595,11 +601,22 @@ export const useWhatsAppState = (
     }
   }
 
+  const markVisibleCustomerServiceMessagesAsRead = () => {
+    if (showAgentSelectionPanel.value || !conversationId.value) return
+    void markCurrentCustomerServiceMessagesAsRead()
+  }
+
+  watch([messages, showAgentSelectionPanel], markVisibleCustomerServiceMessagesAsRead, {
+    deep: true,
+    flush: 'post',
+  })
+
   const {
     currentSenderEmail,
     ensureCustomerServiceConversation,
     loadMessagesFromAPI,
     loadOlderMessagesFromAPI,
+    markCurrentCustomerServiceMessagesAsRead,
     hasOlderMessages,
     isLoadingOlderMessages,
     sendMessageToAPI,
@@ -620,7 +637,11 @@ export const useWhatsAppState = (
     user,
     visitorEmail,
     authRequest,
-    saveMessagesToStorage
+    saveMessagesToStorage,
+    onUnreadCountChanged: unreadCount => {
+      storefrontChatUnreadCountRevision.value += 1
+      storefrontChatUnreadCount.value = unreadCount
+    },
   })
 
   const {
@@ -817,7 +838,7 @@ export const useWhatsAppState = (
       if (!response || !Array.isArray(response.items)) { throw new Error('[CRITICAL] Invalid response format for products API'); }
 
       await loadCategories()
-      const normalizedProducts = response.items.map((item: any) => {
+      const normalizedProducts = (response.items as any[]).map((item: any) => {
         const normalized = normalizeShopProduct(item, 'USD', mediaContext)
         return {
           ...normalized,

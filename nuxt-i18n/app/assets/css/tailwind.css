@@ -1268,7 +1268,7 @@
 
   @media (max-width: 767px) {
     :root {
-      --tz-mobile-directional-arrow-button-size: 32px;
+      --tz-mobile-directional-arrow-button-size: 40px;
     }
 
     .tz-directional-arrow {

@@ -278,7 +278,7 @@ func TestListProductsAppliesDedicatedWheelsetProductFilters(t *testing.T) {
 			ProductType:       productdomain.ProductTypeWheelset,
 			ProductCategoryID: &categoryID,
 			WheelsetSpecification: &productdomain.WheelsetSpecification{
-				SchemaVersion: 4,
+				SchemaVersion: 5,
 				RidingUses:    []string{"trail"},
 				FrontWheel: productdomain.WheelsetProductWheelSpecification{
 					WheelSize:             frontWheelSize,

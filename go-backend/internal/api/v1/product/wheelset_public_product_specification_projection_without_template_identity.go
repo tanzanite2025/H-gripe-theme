@@ -20,7 +20,7 @@ func publicWheelsetSpecificationValuesWithRidingUseLabels(
 		return nil
 	}
 
-	rows := make([]PublicProductSpecValue, 0, 36)
+	rows := make([]PublicProductSpecValue, 0, 37)
 	appendRow := func(slug, english, chinese, value, unit string) {
 		value = strings.TrimSpace(value)
 		if value == "" {
@@ -72,6 +72,13 @@ func publicWheelsetSpecificationValuesWithRidingUseLabels(
 
 	appendWheelRows("front", "Front", "前", specification.FrontWheel, false)
 	appendWheelRows("rear", "Rear", "后", specification.RearWheel, true)
+	appendRow(
+		"rear-hub-drive-mechanism",
+		"Rear hub drive mechanism",
+		"后花鼓驱动啮合结构",
+		localizedWheelsetRearHubDriveMechanismName(string(specification.RearHubDriveMechanism), locale),
+		"",
+	)
 	if labels := productRidingUseDisplayLabels(specification.RidingUses, locale, ridingUseLabels); len(labels) > 0 {
 		appendRow("riding-uses", "Intended riding uses", "适用骑行场景", strings.Join(labels, " / "), "")
 	}
@@ -81,4 +88,24 @@ func publicWheelsetSpecificationValuesWithRidingUseLabels(
 		appendRow("certifications", "Certifications", "认证", strings.Join(specification.Certifications, ", "), "")
 	}
 	return rows
+}
+
+func localizedWheelsetRearHubDriveMechanismName(value, locale string) string {
+	chineseNames := map[string]string{
+		string(productdomain.WheelsetRearHubDriveMechanismPawl):        "棘爪式",
+		string(productdomain.WheelsetRearHubDriveMechanismRatchetRing): "齿环棘轮式",
+		string(productdomain.WheelsetRearHubDriveMechanismSpragClutch): "Sprag 楔块离合式",
+		string(productdomain.WheelsetRearHubDriveMechanismOther):       "其他结构",
+	}
+	englishNames := map[string]string{
+		string(productdomain.WheelsetRearHubDriveMechanismPawl):        "Pawl",
+		string(productdomain.WheelsetRearHubDriveMechanismRatchetRing): "Ratchet ring",
+		string(productdomain.WheelsetRearHubDriveMechanismSpragClutch): "Sprag clutch",
+		string(productdomain.WheelsetRearHubDriveMechanismOther):       "Other",
+	}
+	names := englishNames
+	if locale == "zh_cn" {
+		names = chineseNames
+	}
+	return names[value]
 }

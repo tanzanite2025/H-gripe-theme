@@ -45,23 +45,36 @@
         <slot name="custom-input" />
       </div>
       <div v-else class="wheelset-selection-question-panel__options">
-        <button
+        <div
           v-for="option in question.options"
           :key="option.value"
-          type="button"
           class="wheelset-selection-question-panel__option"
           :class="{ 'wheelset-selection-question-panel__option--selected': option.value === selectedValue }"
-          :disabled="isSelecting"
-          @click="emit('select', option.value)"
+          @click="!isSelecting && emit('select', option.value)"
         >
-          <span class="wheelset-selection-question-panel__option-label">
-            <span class="wheelset-selection-question-panel__option-indicator" aria-hidden="true">
-              <span class="wheelset-selection-question-panel__option-indicator-dot" />
-            </span>
-            <span>{{ option.label }}</span>
-          </span>
-          <small v-if="option.description">{{ option.description }}</small>
-        </button>
+          <div class="wheelset-selection-question-panel__option-header">
+            <button
+              type="button"
+              class="wheelset-selection-question-panel__option-select"
+              :aria-pressed="option.value === selectedValue"
+              :disabled="isSelecting"
+              @click.stop="emit('select', option.value)"
+            >
+              <span class="wheelset-selection-question-panel__option-indicator" aria-hidden="true">
+                <span class="wheelset-selection-question-panel__option-indicator-dot" />
+              </span>
+              <span class="wheelset-selection-question-panel__option-title">{{ option.label }}</span>
+            </button>
+            <QuickBuyLocalizedHelpQuestionMarkDialog
+              v-if="option.description"
+              class="wheelset-selection-question-panel__option-help"
+              :title="option.label"
+              :content="option.description"
+              :trigger-aria-label="t('wheelsetSelectionAssistant.optionHelp.trigger', { option: option.label })"
+              :close-label="t('common.close', 'Close')"
+            />
+          </div>
+        </div>
       </div>
 
       <slot name="after-options" />
@@ -73,6 +86,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from '#imports'
 import { useWheelsetSelectionAccordion } from '~/composables/useWheelsetSelectionAccordion'
+import QuickBuyLocalizedHelpQuestionMarkDialog from '~/components/quick-buy/QuickBuyLocalizedHelpQuestionMarkDialog.vue'
 import type { WheelsetSelectionQuestion } from '~/types/wheelsetSelectionAssistant'
 
 withDefaults(defineProps<{
@@ -208,23 +222,49 @@ const emit = defineEmits<{
 }
 
 .wheelset-selection-question-panel__option {
-  display: grid;
-  gap: 0.2rem;
+  display: flex;
   min-height: 0;
   box-sizing: border-box;
   border: 1px solid var(--quickbuy-divider-strong, var(--tz-border-strong));
   border-radius: 0.75rem;
   background: var(--quickbuy-panel-surface-raised, var(--tz-surface-muted));
   padding: 5px 0.75rem;
-  text-align: left;
+  cursor: pointer;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
 
-.wheelset-selection-question-panel__option-label {
+.wheelset-selection-question-panel__option-header {
   display: flex;
+  width: 100%;
   min-width: 0;
   align-items: center;
+  gap: 0.35rem;
+}
+
+.wheelset-selection-question-panel__option-select {
+  display: flex;
+  min-width: 0;
+  min-height: 2rem;
+  flex: 0 1 auto;
+  align-items: center;
   gap: 0.65rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.wheelset-selection-question-panel__option-select:focus-visible {
+  border-radius: 0.375rem;
+  outline: 2px solid var(--tz-site-accent, #059669);
+  outline-offset: 2px;
+}
+
+.wheelset-selection-question-panel__option-select:disabled {
+  cursor: wait;
 }
 
 .wheelset-selection-question-panel__option-indicator {
@@ -249,6 +289,25 @@ const emit = defineEmits<{
   transition: opacity 160ms ease, transform 160ms ease;
 }
 
+.wheelset-selection-question-panel__option-help {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+.wheelset-selection-question-panel__option-help :deep(.quickbuy-localized-help-question-trigger) {
+  width: 1.25rem;
+  height: 1.25rem;
+  animation: none;
+  background: var(--quickbuy-control-surface-raised, var(--tz-surface-subtle));
+  font-size: 0.75rem;
+}
+
+.wheelset-selection-question-panel__option-help :deep(.quickbuy-localized-help-question-trigger:focus-visible) {
+  outline: 2px solid var(--tz-site-accent, #059669);
+  outline-offset: 2px;
+}
+
 .wheelset-selection-question-panel__option--selected
   .wheelset-selection-question-panel__option-indicator {
   border-color: var(--tz-site-accent, #059669);
@@ -270,21 +329,12 @@ const emit = defineEmits<{
   background: color-mix(in srgb, var(--quickbuy-panel-surface-raised, var(--tz-surface-muted)) 82%, var(--tz-site-accent, #059669));
 }
 
-.wheelset-selection-question-panel__option-label > span:last-child {
+.wheelset-selection-question-panel__option-title {
   min-width: 0;
   color: var(--tz-text-primary);
   font-size: 0.95rem;
   font-weight: 750;
   line-height: 1.3;
-  overflow-wrap: anywhere;
-  white-space: normal;
-}
-
-.wheelset-selection-question-panel__option small {
-  min-width: 0;
-  color: var(--tz-text-muted, #94a3b8);
-  font-size: 14px;
-  line-height: 1.35;
   overflow-wrap: anywhere;
   white-space: normal;
 }

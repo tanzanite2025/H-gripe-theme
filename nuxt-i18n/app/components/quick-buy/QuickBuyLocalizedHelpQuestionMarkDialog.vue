@@ -9,6 +9,7 @@
       type="button"
       :aria-label="triggerAriaLabel || dialogTitle"
       :title="triggerAriaLabel || dialogTitle"
+      aria-haspopup="dialog"
       :aria-expanded="isQuickBuyLocalizedHelpDialogOpen"
       :class="{ 'quickbuy-localized-help-question-trigger--with-label': hasLocalizedTriggerLabel }"
       @click.stop="toggleQuickBuyLocalizedHelpDialog"

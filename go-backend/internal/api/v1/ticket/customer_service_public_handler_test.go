@@ -66,6 +66,139 @@ func TestEnsurePublicCustomerServiceConversationTouchesVisitorTimezone(t *testin
 	assert.NotEmpty(t, profile.CustomerServiceVisitorHash)
 }
 
+func TestPublicCustomerServiceUnreadSummaryAndReadCursorUseTheSignedVisitorOwner(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	db, handler := newPublicCustomerServiceHandlerTestEnv(t)
+	require.NoError(t, db.AutoMigrate(&outbox.Event{}))
+	handler.ticketService.ConfigureCustomerServiceRealtimeOutbox(repository.NewOutboxRepository(db))
+	supportUser := seedPublicCustomerServiceSupportUser(t, db)
+
+	router := gin.New()
+	router.POST("/conversations", handler.EnsurePublicCustomerServiceConversation)
+	router.GET("/unread-summary", handler.GetPublicCustomerServiceUnreadSummary)
+	router.GET("/messages/:conversation_id", handler.GetPublicCustomerServiceMessages)
+	router.POST("/messages/:conversation_id/mark-read", handler.MarkPublicCustomerServiceMessagesRead)
+
+	createRecorder := httptest.NewRecorder()
+	createRequest := httptest.NewRequest(http.MethodPost, "/conversations", bytes.NewReader([]byte(`{"agent_id":"`+itoaUint(supportUser.ID)+`","locale":"en"}`)))
+	createRequest.Header.Set("Content-Type", "application/json")
+	router.ServeHTTP(createRecorder, createRequest)
+	require.Equal(t, http.StatusOK, createRecorder.Code, createRecorder.Body.String())
+	var conversationResponse struct {
+		ConversationID string `json:"conversation_id"`
+	}
+	require.NoError(t, json.Unmarshal(createRecorder.Body.Bytes(), &conversationResponse))
+	require.NotEmpty(t, conversationResponse.ConversationID)
+	cookies := createRecorder.Result().Cookies()
+	require.NotEmpty(t, cookies)
+
+	var conversation ticketdomain.Ticket
+	require.NoError(t, db.Where("conversation_id = ?", conversationResponse.ConversationID).First(&conversation).Error)
+	owner := service.CustomerServiceOwner{VisitorSessionHash: conversation.VisitorSessionHash}
+	_, customerMessage, err := handler.ticketService.AddPublicCustomerServiceMessage(
+		conversationResponse.ConversationID, owner, "Customer question", supportUser.ID, "text", "", "",
+	)
+	require.NoError(t, err)
+	agentMessage := &ticketdomain.TicketMessage{TicketID: conversation.ID, Content: "Support reply"}
+	require.NoError(t, handler.ticketService.AddCustomerServiceAgentMessage(agentMessage, supportUser.ID, false))
+
+	serve := func(method, path, body string, includeCookies bool) *httptest.ResponseRecorder {
+		recorder := httptest.NewRecorder()
+		request := httptest.NewRequest(method, path, bytes.NewBufferString(body))
+		if body != "" {
+			request.Header.Set("Content-Type", "application/json")
+		}
+		if includeCookies {
+			for _, cookie := range cookies {
+				request.AddCookie(cookie)
+			}
+		}
+		router.ServeHTTP(recorder, request)
+		return recorder
+	}
+
+	path := "/messages/" + conversationResponse.ConversationID
+	initialSummary := serve(http.MethodGet, "/unread-summary", "", true)
+	require.Equal(t, http.StatusOK, initialSummary.Code, initialSummary.Body.String())
+	var summaryResponse struct {
+		CustomerLastReadMessageID string `json:"customer_last_read_message_id"`
+		CustomerUnreadCount       int    `json:"customer_unread_count"`
+	}
+	require.NoError(t, json.Unmarshal(initialSummary.Body.Bytes(), &summaryResponse))
+	assert.Equal(t, "0", summaryResponse.CustomerLastReadMessageID)
+	assert.Equal(t, 1, summaryResponse.CustomerUnreadCount)
+
+	historyRecorder := serve(http.MethodGet, path, "", true)
+	require.Equal(t, http.StatusOK, historyRecorder.Code, historyRecorder.Body.String())
+	var historyResponse struct {
+		CustomerLastReadMessageID string `json:"customer_last_read_message_id"`
+		CustomerUnreadCount       int    `json:"customer_unread_count"`
+		Data                      []struct {
+			ID      uint `json:"id"`
+			IsAgent bool `json:"is_agent"`
+			IsRead  bool `json:"is_read"`
+		} `json:"data"`
+	}
+	require.NoError(t, json.Unmarshal(historyRecorder.Body.Bytes(), &historyResponse))
+	assert.Equal(t, 1, historyResponse.CustomerUnreadCount)
+	var historyAgentMessageFound bool
+	var historyAgentMessageIsAgent bool
+	var historyAgentMessageIsRead bool
+	for index := range historyResponse.Data {
+		if historyResponse.Data[index].ID == agentMessage.ID {
+			historyAgentMessageFound = true
+			historyAgentMessageIsAgent = historyResponse.Data[index].IsAgent
+			historyAgentMessageIsRead = historyResponse.Data[index].IsRead
+		}
+	}
+	assert.True(t, historyAgentMessageFound)
+	assert.True(t, historyAgentMessageIsAgent)
+	assert.False(t, historyAgentMessageIsRead)
+
+	invalidCursor := serve(http.MethodPost, path+"/mark-read", `{"last_read_message_id":"`+itoaUint(customerMessage.ID)+`"}`, true)
+	assert.Equal(t, http.StatusBadRequest, invalidCursor.Code, invalidCursor.Body.String())
+	foreignRead := serve(http.MethodPost, path+"/mark-read", `{"last_read_message_id":"`+itoaUint(agentMessage.ID)+`"}`, false)
+	assert.Equal(t, http.StatusForbidden, foreignRead.Code, foreignRead.Body.String())
+
+	markedRead := serve(http.MethodPost, path+"/mark-read", `{"last_read_message_id":"`+itoaUint(agentMessage.ID)+`"}`, true)
+	require.Equal(t, http.StatusOK, markedRead.Code, markedRead.Body.String())
+	var markedReadResponse struct {
+		CustomerLastReadMessageID string `json:"customer_last_read_message_id"`
+		CustomerUnreadCount       int    `json:"customer_unread_count"`
+	}
+	require.NoError(t, json.Unmarshal(markedRead.Body.Bytes(), &markedReadResponse))
+	assert.Equal(t, itoaUint(agentMessage.ID), markedReadResponse.CustomerLastReadMessageID)
+	assert.Zero(t, markedReadResponse.CustomerUnreadCount)
+
+	historyAfterRead := serve(http.MethodGet, path, "", true)
+	require.Equal(t, http.StatusOK, historyAfterRead.Code, historyAfterRead.Body.String())
+	historyResponse = struct {
+		CustomerLastReadMessageID string `json:"customer_last_read_message_id"`
+		CustomerUnreadCount       int    `json:"customer_unread_count"`
+		Data                      []struct {
+			ID      uint `json:"id"`
+			IsAgent bool `json:"is_agent"`
+			IsRead  bool `json:"is_read"`
+		} `json:"data"`
+	}{}
+	require.NoError(t, json.Unmarshal(historyAfterRead.Body.Bytes(), &historyResponse))
+	assert.Equal(t, itoaUint(agentMessage.ID), historyResponse.CustomerLastReadMessageID)
+	assert.Zero(t, historyResponse.CustomerUnreadCount)
+	for _, message := range historyResponse.Data {
+		if message.ID == agentMessage.ID {
+			assert.True(t, message.IsRead)
+		}
+	}
+
+	authorizedForOtherVisitor := serve(http.MethodGet, "/unread-summary", "", false)
+	require.Equal(t, http.StatusOK, authorizedForOtherVisitor.Code)
+	var otherVisitorSummary struct {
+		CustomerUnreadCount int `json:"customer_unread_count"`
+	}
+	require.NoError(t, json.Unmarshal(authorizedForOtherVisitor.Body.Bytes(), &otherVisitorSummary))
+	assert.Zero(t, otherVisitorSummary.CustomerUnreadCount)
+}
+
 func TestSendPublicCustomerServiceMessageRetryReturnsOriginalResponseWithoutRepeatingEffects(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	db, handler := newPublicCustomerServiceHandlerTestEnv(t)

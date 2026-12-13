@@ -123,7 +123,7 @@ function assertCompleteHomepageTranslations(): void {
   assert.match(heroSource, /home\.hero\.cta\.findWheelset/)
   assert.match(heroSource, /home\.hero\.cta\.shopBestSellers/)
   assert.doesNotMatch(heroSource, /Find my wheelset|Shop best sellers/)
-  assert.match(finalCtaSource, /home\.finalCta\.availableForWork/)
+  assert.match(finalCtaSource, /home\.finalCta\.readyToRide/)
   assert.doesNotMatch(finalCtaSource, /Available for work/)
 
   const purchasePathSource = fs.readFileSync(

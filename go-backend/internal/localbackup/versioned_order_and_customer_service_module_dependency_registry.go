@@ -150,6 +150,7 @@ func registeredNonForeignKeyModuleRecoveryReferences() []ModuleRecoveryDependenc
 	for _, entry := range [][4]string{
 		{"visitor_profiles", "user_id", "users", "id"},
 		{"tickets", "visitor_session_hash", "visitor_profiles", "customer_service_visitor_hash"},
+		{"tickets", "customer_last_read_message_id", "ticket_messages", "id"},
 		{"customer_service_inbox_states", "last_read_message_id", "ticket_messages", "id"},
 		{"media_upload_sessions", "upload_actor_account_id", "users", "id"},
 		{"media_upload_sessions", "upload_actor_visitor_session_hash", "visitor_profiles", "customer_service_visitor_hash"},

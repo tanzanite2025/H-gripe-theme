@@ -1,7 +1,6 @@
 import assert from 'node:assert/strict'
 import {
   clearStoredChatConversationId,
-  countUnreadCustomerServiceMessagesForOwner,
   createEmptyChatRoom,
   getChatDraftStorageKey,
   getChatOwnerStorageScope,
@@ -208,33 +207,22 @@ const testLocalHistoryIsLimitedToCurrentOwnerScope = () => {
   assert.equal(hasLocalChatHistory('member:84'), false)
 }
 
-const testUnreadChatCountIsLimitedToCurrentOwnerAndIgnoresNonRoomStorage = () => {
+const testServerReadStatusPersistsInTheOwnerScopedChatRoomCache = () => {
   storedValues.clear()
-  const guestScope = 'guest:visitor_unread-count'
-  const memberScope = 'member:42'
-  browserLocalStorage.setItem('tz_chat_anonymous_owner_id_v1', 'visitor_unread-count')
-  browserLocalStorage.setItem(getChatSessionStorageKey(guestScope), JSON.stringify({
-    version: 1,
-    conversationId: 'guest-conversation',
-  }))
-  browserLocalStorage.setItem(getChatStorageKey('guest-conversation', 7, guestScope), JSON.stringify({
-    messages: [
-      { is_agent: true, is_read: false },
-      { is_agent: true, is_read: true },
-      { is_agent: false, is_read: false },
-    ],
-  }))
-  browserLocalStorage.setItem(getChatStorageKey('member-conversation', 7, memberScope), JSON.stringify({
-    messages: [
-      { is_agent: true, is_read: false },
-      { is_agent: true, is_read: false },
-    ],
-  }))
-  browserLocalStorage.setItem(getChatStorageKey('malformed-room', 7, guestScope), 'visitor_unread-count')
+  const ownerStorageScope = 'guest:visitor_server-read-state'
+  const room = createEmptyChatRoom()
+  room.messages = [
+    { id: 10, is_agent: true, is_read: true, created_at: new Date().toISOString() },
+    { id: 11, is_agent: true, is_read: true, created_at: new Date().toISOString() },
+    { id: 12, is_agent: false, is_read: false, created_at: new Date().toISOString() },
+  ]
 
-  assert.equal(countUnreadCustomerServiceMessagesForOwner(guestScope), 1)
-  assert.equal(countUnreadCustomerServiceMessagesForOwner(memberScope), 2)
-  assert.equal(countUnreadCustomerServiceMessagesForOwner('member:84'), 0)
+  const storageKey = getChatStorageKey('server-read-state', 7, ownerStorageScope)
+  saveChatRoomToStorage(storageKey, room)
+
+  const restoredRoom = loadChatRoomFromStorage(storageKey)
+  assert.equal(restoredRoom?.room.messages[0]?.is_read, true)
+  assert.equal(restoredRoom?.room.messages[2]?.is_read, false)
 }
 
 try {
@@ -245,7 +233,7 @@ try {
   testPendingChatRoomMigrationMergesMessagesAndRetainsFailedLocalSend()
   testPendingDraftMigrationDoesNotReplaceNewerConversationDraft()
   testLocalHistoryIsLimitedToCurrentOwnerScope()
-  testUnreadChatCountIsLimitedToCurrentOwnerAndIgnoresNonRoomStorage()
+  testServerReadStatusPersistsInTheOwnerScopedChatRoomCache()
   console.log('Customer-service chat owner-scoped session and versioned draft storage checks passed.')
 } finally {
   restoreBrowserStorageGlobals()

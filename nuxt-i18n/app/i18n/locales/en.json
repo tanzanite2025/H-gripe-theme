@@ -390,6 +390,7 @@
       "justNow": "Just now"
     },
     "tabs": {
+    "chat": "Chat",
       "products": "Products",
       "orders": "Orders",
       "test": "Test",
@@ -1490,6 +1491,16 @@
       "label": "Selected products",
       "editHint": "Review and adjust your selections"
     },
+    "configuration": {
+      "freehubBody": "Freehub body",
+      "frontAxle": "Front hub spacing",
+      "rearAxle": "Rear hub spacing",
+      "spokeHoleCount": "Spoke hole count",
+      "drillingPattern": "Drilling pattern",
+      "finish": "Finish"
+    },
+    "allStepsComplete": "All steps are complete.",
+    "editLastStep": "Review the last step",
     "defaultSteps": {
       "step1": "Step 1",
       "step2": "Step 2",

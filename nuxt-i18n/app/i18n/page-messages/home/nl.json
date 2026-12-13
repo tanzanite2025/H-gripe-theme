@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Klaar om je volgende set te bouwen?",
+    "title": "Klaar om je favoriete producten te kiezen?",
     "subtitle": "Blader nu door onze producten of verken de galerij om meer uitvoeringen en details te zien.",
     "primary": "Winkel",
     "secondary": "Galerij",
-    "availableForWork": "Beschikbaar voor werk"
+    "readyToRide": "Klaar om te fietsen"
   },
   "wheelsetStandards": {
     "eyebrow": "Normen voor wielsets",

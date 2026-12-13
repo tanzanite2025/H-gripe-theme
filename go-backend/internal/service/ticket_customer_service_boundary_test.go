@@ -72,6 +72,80 @@ func TestCustomerServiceAgentReplyClearsTheRecipientUnreadCount(t *testing.T) {
 	assert.Zero(t, conversations[0].CustomerServiceUnreadCount)
 }
 
+func TestCustomerServiceCustomerReadCursorPersistsAndCountsAgentMessages(t *testing.T) {
+	db, ticketService := newTestTicketBoundaryService(t)
+	agent := createTicketBoundaryUser(t, db, "customer-read-cursor@example.test", "customer-read-cursor", "support")
+	owner := CustomerServiceOwner{VisitorSessionHash: "customer-read-cursor-visitor"}
+	conversation, err := ticketService.GetOrCreatePublicCustomerServiceConversation(owner, agent.ID)
+	require.NoError(t, err)
+
+	_, customerMessage, err := ticketService.AddPublicCustomerServiceMessage(
+		ticketConversationID(conversation), owner, "Customer question", agent.ID, "text", "", "",
+	)
+	require.NoError(t, err)
+	agentMessage := &ticket.TicketMessage{TicketID: conversation.ID, Content: "First support reply"}
+	require.NoError(t, ticketService.AddCustomerServiceAgentMessage(agentMessage, agent.ID, false))
+
+	summary, err := ticketService.GetPublicCustomerServiceUnreadSummaryForOwner(owner)
+	require.NoError(t, err)
+	assert.Equal(t, ticketConversationID(conversation), summary.ConversationID)
+	assert.Zero(t, summary.LastReadMessageID)
+	assert.Equal(t, 1, summary.UnreadCount)
+
+	_, _, err = ticketService.MarkPublicCustomerServiceMessagesRead(
+		ticketConversationID(conversation), owner, customerMessage.ID,
+	)
+	require.ErrorIs(t, err, ErrCustomerServiceInvalidReadCursor)
+
+	markedSummary, mutation, err := ticketService.MarkPublicCustomerServiceMessagesRead(
+		ticketConversationID(conversation), owner, agentMessage.ID,
+	)
+	require.NoError(t, err)
+	require.NotNil(t, mutation)
+	assert.Equal(t, CustomerServiceEventMessagesRead, mutation.Event.Type)
+	assert.Equal(t, CustomerServiceRealtimeAudiencePublic, mutation.Event.Audience)
+	assert.Equal(t, "customer", mutation.Event.Actor.Kind)
+	readPayload, ok := mutation.Event.Payload.(CustomerServiceMessagesReadPayload)
+	require.True(t, ok)
+	assert.Equal(t, strconv.FormatUint(uint64(agentMessage.ID), 10), readPayload.LastReadMessageID)
+	assert.Zero(t, readPayload.UnreadCount)
+	assert.Equal(t, agentMessage.ID, markedSummary.LastReadMessageID)
+	assert.Zero(t, markedSummary.UnreadCount)
+
+	var storedConversation ticket.Ticket
+	require.NoError(t, db.First(&storedConversation, conversation.ID).Error)
+	assert.Equal(t, agentMessage.ID, storedConversation.CustomerLastReadMessageID)
+
+	_, duplicateMutation, err := ticketService.MarkPublicCustomerServiceMessagesRead(
+		ticketConversationID(conversation), owner, agentMessage.ID,
+	)
+	require.NoError(t, err)
+	assert.Nil(t, duplicateMutation)
+
+	secondAgentMessage := &ticket.TicketMessage{TicketID: conversation.ID, Content: "Second support reply"}
+	require.NoError(t, ticketService.AddCustomerServiceAgentMessage(secondAgentMessage, agent.ID, false))
+	updatedSummary, err := ticketService.GetPublicCustomerServiceUnreadSummaryForOwner(owner)
+	require.NoError(t, err)
+	assert.Equal(t, agentMessage.ID, updatedSummary.LastReadMessageID)
+	assert.Equal(t, 1, updatedSummary.UnreadCount)
+
+	secondMarkedSummary, secondMutation, err := ticketService.MarkPublicCustomerServiceMessagesRead(
+		ticketConversationID(conversation), owner, secondAgentMessage.ID,
+	)
+	require.NoError(t, err)
+	require.NotNil(t, secondMutation)
+	assert.Equal(t, secondAgentMessage.ID, secondMarkedSummary.LastReadMessageID)
+	assert.Zero(t, secondMarkedSummary.UnreadCount)
+
+	olderCursorSummary, olderCursorMutation, err := ticketService.MarkPublicCustomerServiceMessagesRead(
+		ticketConversationID(conversation), owner, agentMessage.ID,
+	)
+	require.NoError(t, err)
+	assert.Nil(t, olderCursorMutation)
+	assert.Equal(t, secondAgentMessage.ID, olderCursorSummary.LastReadMessageID)
+	assert.Zero(t, olderCursorSummary.UnreadCount)
+}
+
 func TestCustomerServiceInboxBadgeTracksUnreadReadUnrepliedAndRepliedStates(t *testing.T) {
 	db, ticketService := newTestTicketBoundaryService(t)
 	agent := createTicketBoundaryUser(t, db, "unreplied-state-agent@example.test", "unreplied-state-agent", "support")

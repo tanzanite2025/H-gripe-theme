@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Redo att bygga ditt nästa set?",
+    "title": "Redo att välja dina favoritprodukter?",
     "subtitle": "Bläddra bland våra produkter nu eller utforska galleriet för att se fler konstruktioner och detaljer.",
     "primary": "Handla",
     "secondary": "Galleri",
-    "availableForWork": "Tillgänglig för arbete"
+    "readyToRide": "Redo för nästa tur"
   },
   "wheelsetStandards": {
     "eyebrow": "Hjulsats standarder",

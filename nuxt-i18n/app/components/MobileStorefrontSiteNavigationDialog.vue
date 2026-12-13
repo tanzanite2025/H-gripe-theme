@@ -26,11 +26,9 @@
         @keydown="handleDialogKeydown"
       >
         <div class="w-full h-full box-border m-0 relative overflow-y-auto pt-3 px-2 pb-0 md:pt-4 md:px-4 md:pb-4 rounded-none md:rounded-2xl">
-          <header class="mobile-storefront-site-navigation-dialog__header flex shrink-0 items-center justify-between gap-4 border-b tz-border-subtle px-2 pb-3 md:px-0">
-            <h2 :id="dialogTitleId" class="sr-only">
-              {{ navigationTitle }}
-            </h2>
-          </header>
+          <h2 :id="dialogTitleId" class="sr-only">
+            {{ navigationTitle }}
+          </h2>
 
           <div
             class="mobile-storefront-site-navigation-dialog__navigation-controls"
@@ -495,18 +493,12 @@ onMounted(() => {
   }
 }
 
-.mobile-storefront-site-navigation-dialog__header {
-  box-sizing: border-box;
-  min-height: 2rem;
-  background: var(--tz-card-surface);
-}
-
 .mobile-storefront-site-navigation-dialog__navigation-controls {
   display: grid;
-  grid-template-columns: var(--tz-mobile-directional-arrow-button-size, 2rem) minmax(0, 1fr) var(--tz-mobile-directional-arrow-button-size, 2rem);
-  align-items: stretch;
+  grid-template-columns: var(--tz-mobile-directional-arrow-button-size, 2.5rem) minmax(0, 1fr) var(--tz-mobile-directional-arrow-button-size, 2.5rem);
+  align-items: center;
   gap: 0.4rem;
-  margin: 0.65rem -0.5rem 0.75rem;
+  margin: 0 -0.5rem 0.75rem;
   padding: 0.25rem 0.5rem 0.35rem;
   border-block: 1px solid color-mix(in srgb, var(--tz-border-strong) 72%, var(--tz-site-accent, #059669) 28%);
   background: color-mix(in srgb, var(--tz-card-surface) 95%, var(--tz-site-accent, #059669) 5%);
@@ -569,20 +561,28 @@ onMounted(() => {
 }
 
 .mobile-storefront-site-navigation-dialog__shop-tabs {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
   gap: 0.15rem;
   margin: 0.15rem 0 0.75rem;
   padding: 0.15rem;
   border: 1px solid var(--tz-border-subtle);
   border-radius: 9999px;
   background: var(--tz-surface-subtle);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+
+.mobile-storefront-site-navigation-dialog__shop-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .mobile-storefront-site-navigation-dialog__shop-tab {
+  flex: 1 0 max-content;
   min-width: 0;
   min-height: 2.25rem;
-  padding: 0.25rem 0.65rem;
+  padding: 0.25rem 0.9rem;
   border: 1px solid transparent;
   border-radius: 9999px;
   background: transparent;
@@ -590,9 +590,9 @@ onMounted(() => {
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.25;
-  overflow-wrap: anywhere;
   text-align: center;
-  white-space: normal;
+  white-space: nowrap;
+  scroll-snap-align: start;
 }
 
 .mobile-storefront-site-navigation-dialog__shop-tab--active {

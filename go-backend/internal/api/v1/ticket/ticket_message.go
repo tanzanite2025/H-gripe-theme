@@ -52,10 +52,24 @@ func publicCustomerServiceMessageResponse(item ticket.TicketMessage, conversatio
 		"attachment_media": attachmentMedia,
 		"created_at":       item.CreatedAt,
 		"is_agent":         item.IsStaff,
+		"is_read":          false,
 	}
 	if item.ClientMessageID != nil {
 		response["client_message_id"] = *item.ClientMessageID
 	}
+	return response
+}
+
+func publicCustomerServiceMessageResponseWithReadCursor(
+	item ticket.TicketMessage,
+	conversationID,
+	senderName string,
+	customerLastReadMessageID uint,
+	resolver publicmedia.Resolver,
+	attachmentAccessServices ...*service.CustomerServiceConversationMessageAttachmentAccessService,
+) gin.H {
+	response := publicCustomerServiceMessageResponse(item, conversationID, senderName, resolver, attachmentAccessServices...)
+	response["is_read"] = item.IsStaff && !item.IsInternal && item.ID <= customerLastReadMessageID
 	return response
 }
 

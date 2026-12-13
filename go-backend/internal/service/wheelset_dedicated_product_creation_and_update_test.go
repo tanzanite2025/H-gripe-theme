@@ -24,7 +24,7 @@ func wheelsetProductServiceTestInput(wheelsetCategory product.ProductCategory) P
 		ProductType:                   &productType,
 		ProductCategoryID:             &wheelsetCategory.ID,
 		WheelsetSpecification: &product.WheelsetSpecification{
-			SchemaVersion: 4,
+			SchemaVersion: 5,
 			RidingUses:    []string{"gravel"},
 			FrontWheel: product.WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "3x",
@@ -223,7 +223,7 @@ func TestDedicatedWheelsetTypeAndSpecificationAreExclusive(t *testing.T) {
 	ordinaryProductType := ""
 	_, err := productService.CreateAdminProduct(ProductCreateInput{
 		ProductType:           &ordinaryProductType,
-		WheelsetSpecification: &product.WheelsetSpecification{SchemaVersion: 4},
+		WheelsetSpecification: &product.WheelsetSpecification{SchemaVersion: 5},
 	})
 	require.ErrorIs(t, err, ErrProductSpecInvalid)
 

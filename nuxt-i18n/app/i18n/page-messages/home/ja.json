@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "次のセットを構築する準備はできていますか?",
+    "title": "お気に入りの商品を選んでみませんか？",
     "subtitle": "今すぐ製品を参照するか、ギャラリーを探索してさらに多くのビルドと詳細を確認してください。",
     "primary": "店",
     "secondary": "ギャラリー",
-    "availableForWork": "仕事に利用可能"
+    "readyToRide": "走り出す準備は万全"
   },
   "wheelsetStandards": {
     "eyebrow": "ホイールセットの規格",

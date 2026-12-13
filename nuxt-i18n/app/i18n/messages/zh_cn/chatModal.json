@@ -80,6 +80,7 @@
     "justNow": "刚刚"
   },
   "tabs": {
+    "chat": "聊天",
     "products": "商品",
     "orders": "订单",
     "test": "测试报告",

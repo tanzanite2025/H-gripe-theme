@@ -97,6 +97,55 @@ func (r *TicketRepository) FindTicketByIDForUpdate(id uint) (*ticket.Ticket, err
 	return &t, nil
 }
 
+func (r *TicketRepository) CountUnreadCustomerServiceAgentMessages(ticketID, lastReadMessageID uint) (int, error) {
+	if ticketID == 0 {
+		return 0, gorm.ErrInvalidData
+	}
+
+	var unreadCount int64
+	err := r.db.Model(&ticket.TicketMessage{}).
+		Where("ticket_id = ? AND is_staff = ? AND is_internal = ? AND id > ?", ticketID, true, false, lastReadMessageID).
+		Count(&unreadCount).Error
+	if err != nil {
+		return 0, err
+	}
+	return int(unreadCount), nil
+}
+
+func (r *TicketRepository) AdvanceCustomerServiceCustomerReadCursor(
+	conversation *ticket.Ticket,
+	cursorMessageID uint,
+) (uint, bool, int, error) {
+	if conversation == nil || conversation.ID == 0 {
+		return 0, false, 0, gorm.ErrInvalidData
+	}
+	if cursorMessageID > 0 {
+		var cursorMessage ticket.TicketMessage
+		if err := r.db.
+			Select("id").
+			Where("ticket_id = ? AND is_staff = ? AND is_internal = ?", conversation.ID, true, false).
+			First(&cursorMessage, cursorMessageID).Error; err != nil {
+			return conversation.CustomerLastReadMessageID, false, 0, err
+		}
+	}
+
+	changed := cursorMessageID > conversation.CustomerLastReadMessageID
+	if changed {
+		if err := r.db.Model(&ticket.Ticket{}).
+			Where("id = ? AND customer_last_read_message_id < ?", conversation.ID, cursorMessageID).
+			UpdateColumn("customer_last_read_message_id", cursorMessageID).Error; err != nil {
+			return conversation.CustomerLastReadMessageID, false, 0, err
+		}
+		conversation.CustomerLastReadMessageID = cursorMessageID
+	}
+
+	unreadCount, err := r.CountUnreadCustomerServiceAgentMessages(conversation.ID, conversation.CustomerLastReadMessageID)
+	if err != nil {
+		return conversation.CustomerLastReadMessageID, false, 0, err
+	}
+	return conversation.CustomerLastReadMessageID, changed, unreadCount, nil
+}
+
 func (r *TicketRepository) FindCustomerServiceConversations(page, pageSize int, filters CustomerServiceConversationFilters) ([]ticket.Ticket, int64, error) {
 	var tickets []ticket.Ticket
 	var total int64

@@ -76,7 +76,7 @@ Nuxt 的顶层 `build` 还包含 `analyze` 等框架选项；不能把普通 Vit
 | 账户首次打开、页签首次加载与实例保留 | [`SidePanel.vue`](../../app/components/SidePanel.vue) 与 [`AccountSidebarPanel.vue`](../../app/components/account/AccountSidebarPanel.vue) |
 | 页头翻译、桌面导航预热、移动端入口及页脚路由数据复用 | [`SiteHeader.vue`](../../app/components/SiteHeader.vue) 与 [`useStorefrontFooterNavigationSections.ts`](../../app/composables/useStorefrontFooterNavigationSections.ts) |
 | 桌面七个主导航菜单与商店加载反馈 | [`HeaderMegaMenu.vue`](../../app/components/HeaderMegaMenu.vue) |
-| 移动端完整站点导航弹层 | [`MobileStorefrontSiteNavigationDialog.vue`](../../app/components/MobileStorefrontSiteNavigationDialog.vue)、[`FooterMenus.vue`](../../app/components/FooterMenus.vue) 与 [`FooterMenuNavigationItem.vue`](../../app/components/FooterMenuNavigationItem.vue) |
+| 移动端完整站点导航弹层 | [`MobileStorefrontSiteNavigationDialog.vue`](../../app/components/MobileStorefrontSiteNavigationDialog.vue)、[`FooterMenus.vue`](../../app/components/FooterMenus.vue)、[`FooterMenuNavigationItem.vue`](../../app/components/FooterMenuNavigationItem.vue) 与[移动端导航 Tab 和方向箭头尺寸契约](./storefront-mobile-navigation-tab-and-directional-arrow-size-contract.md) |
 | 首屏稳定后的菜单资源预热与 10 秒启动兜底 | [`scheduleStorefrontPrimaryNavigationResourceWarmup.ts`](../../app/utils/scheduleStorefrontPrimaryNavigationResourceWarmup.ts) |
 | 单项翻译慢请求的等待上限与过期语言任务停止 | [`warmStorefrontPrimaryNavigationMessagesWithBoundedNamespaceWait.ts`](../../app/utils/warmStorefrontPrimaryNavigationMessagesWithBoundedNamespaceWait.ts) |
 | 商店菜单组件下载复用与失败重试 | [`headerPrimaryNavigationShopComponentPreloading.ts`](../../app/utils/headerPrimaryNavigationShopComponentPreloading.ts) |
@@ -136,7 +136,7 @@ PageSpeed / Lighthouse 与搜索引擎抓取没有统一的“10 秒结束”时
 
 ### 底栏聊天与移动端 Tools
 
-聊天入口位于底栏，点击直接打开客服主弹窗。聊天 JS 和 CSS 由按钮交互按需加载，等待时显示可关闭的骨架。约 5 秒后动态加载本地聊天存储模块用于统计未读消息。[底栏聊天与移动端 Tools 加载约定](./storefront-dock-chat-and-mobile-tools-loading-contract.md)
+聊天入口位于底栏，点击直接打开客服主弹窗。聊天 JS 和 CSS 由按钮交互按需加载，等待时显示可关闭的骨架。约 5 秒后共享未读 composable 请求服务端聊天未读摘要，角标状态由服务端会话阅读游标计算。[底栏聊天与移动端 Tools 加载约定](./storefront-dock-chat-and-mobile-tools-loading-contract.md)
 
 移动端底栏 Tools 通过 `SiteHeader` 的共享 Mega Menu 状态和事件打开现有面板。桌面端使用顶部 Tools 主导航。Tools 的焦点、指针预热及点击切换继续使用公共导航加载逻辑。
 

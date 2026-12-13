@@ -10,6 +10,42 @@ export const compareCustomerServiceMessageIDs = (left: number | string, right: n
   return leftID.localeCompare(rightID)
 }
 
+export const latestPersistedCustomerServiceAgentMessageID = (messages: CustomerServiceChatMessageRecord[]) => {
+  let latestMessageID = ''
+
+  for (const message of messages) {
+    if (!message?.is_agent || message?.sync_state === 'failed' || message?.sync_state === 'sending') continue
+
+    const messageID = String(message.cursor_id ?? message.id ?? '').trim()
+    if (!/^\d+$/.test(messageID) || messageID === '0') continue
+    if (!latestMessageID || compareCustomerServiceMessageIDs(messageID, latestMessageID) > 0) {
+      latestMessageID = messageID
+    }
+  }
+
+  return latestMessageID
+}
+
+export const markCustomerServiceAgentMessagesReadThroughCursor = (
+  messages: CustomerServiceChatMessageRecord[],
+  lastReadMessageID: string,
+) => {
+  if (!/^\d+$/.test(lastReadMessageID)) return false
+
+  let hasChangedReadState = false
+  for (const message of messages) {
+    if (!message?.is_agent || message.is_read === true) continue
+
+    const messageID = String(message.cursor_id ?? message.id ?? '').trim()
+    if (!/^\d+$/.test(messageID) || compareCustomerServiceMessageIDs(messageID, lastReadMessageID) > 0) continue
+
+    message.is_read = true
+    hasChangedReadState = true
+  }
+
+  return hasChangedReadState
+}
+
 export const reconcileCustomerServiceMessagesByStableServerAndClientIds = (
   currentMessages: CustomerServiceChatMessageRecord[],
   serverMessages: CustomerServiceChatMessageRecord[],
@@ -36,6 +72,7 @@ export const reconcileCustomerServiceMessagesByStableServerAndClientIds = (
 
       return {
         ...normalized,
+        is_read: local.is_read === true || normalized.is_read === true,
         metadata: normalized.metadata || local.metadata || null,
         message_type: normalized.message_type || local.message_type || 'text',
         attachment_url: normalized.attachment_url || local.attachment_url || '',

@@ -317,11 +317,11 @@
     }
   },
   "finalCta": {
-    "title": "准备好构建您的下一组了吗？",
+    "title": "准备好挑选您心仪的产品了吗？",
     "subtitle": "立即浏览我们的产品，或浏览图库以查看更多构建和细节。",
     "primary": "店铺",
     "secondary": "画廊",
-    "availableForWork": "可以上班"
+    "readyToRide": "准备就绪"
   },
   "purchasePath": {
     "eyebrow": "购买指南",

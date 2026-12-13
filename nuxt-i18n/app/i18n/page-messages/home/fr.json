@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Prêt à construire votre prochain ensemble ?",
+    "title": "Prêt à choisir vos produits préférés ?",
     "subtitle": "Parcourez nos produits maintenant ou explorez la galerie pour voir plus de versions et de détails.",
     "primary": "Boutique",
     "secondary": "Galerie",
-    "availableForWork": "Disponible pour travailler"
+    "readyToRide": "Prêt à rouler"
   },
   "wheelsetStandards": {
     "eyebrow": "Normes sur les essieux montés",

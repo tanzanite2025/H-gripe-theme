@@ -129,10 +129,11 @@ export interface WheelsetWheelProductSpecification {
 }
 
 export interface WheelsetProductSpecification {
-  schema_version: 4
+  schema_version: 5
   riding_uses: string[]
   front_wheel: WheelsetWheelProductSpecification
   rear_wheel: WheelsetWheelProductSpecification
+  rear_hub_drive_mechanism?: 'pawl' | 'ratchet_ring' | 'sprag_clutch' | 'other'
   net_weight_g?: number | null
   max_system_weight_kg?: number | null
   certifications?: string[]

@@ -34,6 +34,9 @@ const props = withDefaults(defineProps<{
   isProductSelected?: (product: ShopProduct) => boolean
   hideTitle?: boolean
   showHelp?: boolean
+  showSearch?: boolean
+  showFilters?: boolean
+  showEmptyState?: boolean
 }>(), {
   errorMessage: '',
   loading: false,
@@ -48,6 +51,9 @@ const props = withDefaults(defineProps<{
   productPage: 1,
   hideTitle: false,
   showHelp: true,
+  showSearch: true,
+  showFilters: true,
+  showEmptyState: true,
 })
 
 const emit = defineEmits<{
@@ -76,6 +82,7 @@ const handleSearchInput = (event: Event) => {
           {{ title || fallbackTitle }}
         </h2>
         <input
+          v-if="showSearch"
           :value="query"
           type="text"
           :placeholder="searchPlaceholder"
@@ -93,7 +100,7 @@ const handleSearchInput = (event: Event) => {
       </div>
     </div>
 
-    <div v-if="filters.length" class="quickbuy-filter-bar">
+    <div v-if="showFilters && filters.length" class="quickbuy-filter-bar">
       <div class="quickbuy-filter-bar__header">
         <span class="quickbuy-filter-bar__title">{{ filtersLabel }}</span>
         <button
@@ -130,8 +137,12 @@ const handleSearchInput = (event: Event) => {
     </div>
 
     <div class="quickbuy-candidate-area">
-      <div class="quickbuy-product-grid-shell">
+      <div
+        class="quickbuy-product-grid-shell"
+        :class="{ 'quickbuy-product-grid-shell--no-arrows': !canGoToPreviousProductPage && !canGoToNextProductPage }"
+      >
         <button
+          v-if="canGoToPreviousProductPage"
           class="tz-directional-arrow tz-directional-arrow--compact quickbuy-product-grid-arrow quickbuy-product-grid-arrow--previous"
           type="button"
           :disabled="!canGoToPreviousProductPage || loading"
@@ -173,7 +184,7 @@ const handleSearchInput = (event: Event) => {
             {{ loadingLabel }}
           </div>
           <div
-            v-else-if="!products.length"
+            v-else-if="showEmptyState && !products.length"
             class="quickbuy-product-grid-empty"
           >
             {{ emptyLabel }}
@@ -181,6 +192,7 @@ const handleSearchInput = (event: Event) => {
         </div>
 
         <button
+          v-if="canGoToNextProductPage"
           class="tz-directional-arrow tz-directional-arrow--compact quickbuy-product-grid-arrow quickbuy-product-grid-arrow--next"
           type="button"
           :disabled="!canGoToNextProductPage || loading"
@@ -370,6 +382,10 @@ const handleSearchInput = (event: Event) => {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -18px 36px rgba(20, 32, 43, 0.04);
+}
+
+.quickbuy-product-grid-shell--no-arrows {
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .quickbuy-product-grid-stage {

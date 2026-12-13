@@ -24,6 +24,10 @@ SKU 选择器只在商品存在多条已启用 SKU 时出现。商品有单条 S
 
 每条轮组 SKU 都有独立的 SKU 编码、SKU 名称、售价、库存、默认状态和启用状态，并保存销售变体规格 `wheelset_variant_specification`。此规格版本为 2，分别记录前轮和后轮所支持的轴接口目录代码。管理端当前允许每个位置多选代码。代码列表描述该 SKU 支持的开档规格，库存仍属于整条 SKU，不按列表中的每个代码分别计数。后端向前台公开目录对应名称及尺寸资料。
 
+商品级 Schema 版本 5 另外记录后花鼓的驱动啮合结构。选项按厂商公开的啮合机构分类为棘爪式、齿环棘轮式、Sprag 楔块离合式和其他结构。该项描述后花鼓如何传递驱动扭矩及单向空转，不记录塔基制式、棘轮齿数、棘爪数量或啮合角度。资料未知时可以留空。前花鼓没有该项。
+
+上述分类按驱动啮合的主要活动部件确定。Industry Nine Hydra2 使用棘爪机构；Chris King RingDrive 使用主动环与从动环啮合；DT Swiss Ratchet 由相对的带齿棘轮环啮合传递驱动；Onyx 明确将其结构称为 Sprag Clutch，并说明它不同于带弹簧棘爪的传统机构。因此，具有驱动环齿和棘爪的系统归入棘爪式；两个带齿环直接啮合的系统归入齿环棘轮式。不同厂牌的零件数量、齿数和专用名称并不改变这个结构分类。([Industry Nine Hub Technology](https://industrynine.com/pages/choose-your-hub), [Chris King Technology](https://chrisking.com/pages/technology), [DT Swiss Ratchet Technology](https://www.dtswiss.com/en/wheels/wheels-technology/ratchet-technology), [Onyx Sprag Clutch Technology](https://onyxrp.com/tech/))
+
 因此，选择轮组时，用户选择的是该 SKU 上已经定义好的完整组合。前轮与后轮规格共同区分 SKU 的库存、价格和订单身份，不由下单时的临时自定义选项拼装。
 
 ## 3. 哪些数据不会变成轮组购买选项
@@ -77,6 +81,9 @@ Nuxt 当前会把 SKU 和其全部开档名称放在同一个 SKU 下拉选项�
 ## 7. 代码核对位置
 
 - 轮组产品级规格与轮径等查询筛选定义：[wheelset_dedicated_product_specifications.go](../../internal/domain/product/wheelset_dedicated_product_specifications.go)
+- 后花鼓驱动啮合结构的数据库校验与版本 5 迁移：[492_add_rear_hub_drive_mechanism_to_wheelset_specification.up.sql](../../migrations/492_add_rear_hub_drive_mechanism_to_wheelset_specification.up.sql)
+- 版本 5 迁移安全回退脚本：[492_add_rear_hub_drive_mechanism_to_wheelset_specification.down.sql](../../migrations/492_add_rear_hub_drive_mechanism_to_wheelset_specification.down.sql)
+- 官方结构分类参考：[DT Swiss Ratchet Technology](https://www.dtswiss.com/en/wheels/wheels-technology/ratchet-technology)、[Industry Nine Hub Technology](https://industrynine.com/pages/choose-your-hub)、[Chris King RingDrive](https://chrisking.com/pages/technology)、[Onyx Sprag Clutch](https://onyxrp.com/tech/)
 - SKU 级前后轴接口规格和版本校验：[sales_variant_axle_interface_standard_code_specifications.go](../../internal/domain/product/sales_variant_axle_interface_standard_code_specifications.go)
 - 管理端前后轮商品级字段：[WheelsetDedicatedProductSpecificationFields.vue](src/components/admin/product/WheelsetDedicatedProductSpecificationFields.vue)
 - 管理端 SKU 名称、价格、库存和前后轴接口目录选择：[ProductVariantEditor.vue](src/components/admin/product/ProductVariantEditor.vue)、[SalesVariantAxleInterfaceStandardCatalogSelection.vue](src/components/admin/product/SalesVariantAxleInterfaceStandardCatalogSelection.vue)

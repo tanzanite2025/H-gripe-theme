@@ -13,7 +13,7 @@ func TestWheelsetPublicResponseUsesIndependentProductFactsWithoutTemplateValues(
 	item := productdomain.Product{
 		ProductType: productdomain.ProductTypeWheelset,
 		WheelsetSpecification: &productdomain.WheelsetSpecification{
-			SchemaVersion: 4,
+			SchemaVersion: 5,
 			RidingUses:    []string{"gravel", "touring-bikepacking"},
 			FrontWheel: productdomain.WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "3x",

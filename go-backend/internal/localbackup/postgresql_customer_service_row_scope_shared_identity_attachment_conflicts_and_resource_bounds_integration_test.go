@@ -18,6 +18,9 @@ CREATE TABLE schema_migrations(version bigint,dirty boolean); INSERT INTO schema
 CREATE TABLE users(id bigint PRIMARY KEY,name text);
 CREATE TABLE tickets(id bigint PRIMARY KEY,category text,conversation_id text,user_id bigint REFERENCES users(id),customer_user_id bigint,visitor_session_hash text,assigned_to bigint,deleted_at timestamptz);
 CREATE TABLE ticket_messages(id bigint PRIMARY KEY,ticket_id bigint REFERENCES tickets(id),user_id bigint REFERENCES users(id),content text,attachments text,attachment_reference_format text,deleted_at timestamptz);
+ALTER TABLE tickets ADD COLUMN customer_last_read_message_id bigint NOT NULL DEFAULT 0;
+ALTER TABLE ticket_messages ADD COLUMN is_staff boolean NOT NULL DEFAULT false;
+ALTER TABLE ticket_messages ADD COLUMN is_internal boolean NOT NULL DEFAULT false;
 ALTER TABLE ticket_messages ADD COLUMN message_type text DEFAULT 'text';
 ALTER TABLE ticket_messages ADD COLUMN metadata text DEFAULT '';
 CREATE TABLE ticket_auto_replies(id bigint PRIMARY KEY,message_type text DEFAULT 'text',metadata text DEFAULT '',attachments text DEFAULT '[]',is_active boolean DEFAULT true);
@@ -58,7 +61,8 @@ INSERT INTO users VALUES(1,'private synthetic customer name'),(2,'unrelated cust
 INSERT INTO synthetic_composite_parents VALUES(10,'private composite dependency');
 INSERT INTO tickets(id,category,conversation_id,user_id,customer_user_id,visitor_session_hash,assigned_to,synthetic_first_key,synthetic_second_key) VALUES(1,'customer_service','synthetic-conversation-one',1,1,'',3,10,'private composite dependency'),(2,'order','synthetic-order-ticket',2,2,'',NULL,NULL,NULL),(3,'customer_service','synthetic-visitor-conversation',NULL,NULL,repeat('a',64),NULL,NULL,NULL);
 UPDATE tickets SET ticket_number='synthetic-ticket-'||id;
-INSERT INTO ticket_messages VALUES(1,1,1,'private retained synthetic message','[]','media_asset_bindings','2026-10-01'),(2,2,2,'unrelated order question','[]','legacy_urls',NULL),(3,3,NULL,'private visitor message','[]','legacy_urls',NULL),(4,1,1,'private legacy message','["/uploads/legacy-attachment.txt"]','legacy_urls',NULL);
+INSERT INTO ticket_messages(id,ticket_id,user_id,content,attachments,attachment_reference_format,deleted_at) VALUES(1,1,1,'private retained synthetic message','[]','media_asset_bindings','2026-10-01'),(2,2,2,'unrelated order question','[]','legacy_urls',NULL),(3,3,NULL,'private visitor message','[]','legacy_urls',NULL),(4,1,1,'private legacy message','["/uploads/legacy-attachment.txt"]','legacy_urls',NULL),(5,1,3,'synthetic public support reply','[]','legacy_urls',NULL);
+UPDATE ticket_messages SET is_staff=TRUE WHERE id=5;
 INSERT INTO customer_service_inbox_states VALUES(1,1,3,1),(2,3,3,0);
 INSERT INTO visitor_profiles VALUES(1,repeat('a',64),NULL,NULL);
 INSERT INTO media_assets VALUES(1,'customer-service/attachments/originals/synthetic.txt','/uploads-private/customer-service/attachments/originals/synthetic.txt','private',8,'','customer_service','conversation_attachment','recorded_upload_context','customer_service_conversation_upload',1,'',NULL),(2,'legacy-attachment.txt','/uploads/legacy-attachment.txt','public',8,'','customer_service','conversation_attachment','manual_reviewed','legacy_unknown',1,'',NULL);
@@ -151,6 +155,9 @@ func TestPostgreSQLCustomerServiceRowInspectionPreservesSharedDataAndDetectsSpec
 		{"missing_visitor_browser_context_is_review_only", 0, `DELETE FROM visitor_profiles`, "visitor_context_profile_missing"},
 		{"read_cursor_crosses_conversations", 0, `UPDATE customer_service_inbox_states SET last_read_message_id=2 WHERE id=1`, "inbox_read_cursor_outside_conversation"},
 		{"zero_read_cursor_is_allowed", 0, `UPDATE customer_service_inbox_states SET last_read_message_id=0 WHERE id=1`, ""},
+		{"customer_read_cursor_crosses_conversations", 0, `UPDATE tickets SET customer_last_read_message_id=2 WHERE id=1`, "customer_read_cursor_outside_conversation"},
+		{"customer_read_cursor_points_to_customer_message", 0, `UPDATE tickets SET customer_last_read_message_id=1 WHERE id=1`, "customer_read_cursor_outside_conversation"},
+		{"customer_read_cursor_points_to_support_reply", 0, `UPDATE tickets SET customer_last_read_message_id=5 WHERE id=1`, ""},
 		{"upload_receipt_crosses_conversations", 0, `UPDATE media_upload_sessions SET business_context_id=3 WHERE id='synthetic-upload-one'`, "attachment_binding_conversation_conflict"},
 		{"upload_actor_crosses_customers", 0, `UPDATE media_upload_sessions SET upload_actor_account_id=2 WHERE id='synthetic-upload-one'`, "upload_actor_conversation_identity_conflict"},
 		{"unfinished_upload", 1, `UPDATE media_upload_sessions SET status='ready' WHERE id='synthetic-upload-one'`, "unfinished_conversation_upload"},

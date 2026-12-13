@@ -14,8 +14,10 @@
 
       <div
         v-if="childCategories.length > 1"
-        class="home-ride-category-strip__page-controls"
-        :class="{ 'home-ride-category-strip__page-controls--mobile-only': childCategories.length <= 3 }"
+        class="home-ride-category-strip__page-controls home-ride-category-strip__page-controls--hide-on-mobile"
+        :class="{
+          'home-ride-category-strip__page-controls--mobile-only': childCategories.length <= 3,
+        }"
         role="group"
         :aria-labelledby="categoryHeadingId"
       >
@@ -55,46 +57,75 @@
       </div>
     </header>
 
-    <ul
-      v-if="parentCategory && childCategories.length"
-      :id="categoryCardRowId"
-      ref="categoryCardRow"
-      class="home-ride-category-strip__cards"
-      :aria-labelledby="categoryHeadingId"
-      @scroll.passive="updateCategoryPageAvailability"
-    >
-      <li
-        v-for="childCategory in childCategories"
-        :key="childCategory.id"
-        class="home-ride-category-strip__item"
+    <div v-if="parentCategory && childCategories.length" class="home-ride-category-strip__cards-viewport">
+      <ul
+        :id="categoryCardRowId"
+        ref="categoryCardRow"
+        class="home-ride-category-strip__cards"
+        :aria-labelledby="categoryHeadingId"
+        @scroll.passive="updateCategoryPageAvailability"
       >
-        <NuxtLink
-          :to="resolveHomeCategoryRoute(childCategory)"
-          class="home-ride-category-strip__card"
-          @click="emit('navigate')"
+        <li
+          v-for="childCategory in childCategories"
+          :key="childCategory.id"
+          class="home-ride-category-strip__item"
         >
-          <span
-            v-if="resolveCategoryImageSource(childCategory) && !failedCategoryImageIds.has(childCategory.id)"
-            ref="categoryImageFrames"
-            :data-category-image-id="childCategory.id"
-            class="home-ride-category-strip__media"
-            aria-hidden="true"
+          <NuxtLink
+            :to="resolveHomeCategoryRoute(childCategory)"
+            class="home-ride-category-strip__card"
+            @click="emit('navigate')"
           >
-            <StorefrontImage
-              v-if="visibleCategoryImageIds.has(childCategory.id) || useNativeCategoryImageLoading"
-              :src="resolveCategoryImageSource(childCategory)"
-              preset="thumbnail"
-              sizes="xs:100vw sm:100vw 767px:100vw md:16vw xl:16vw 2xl:16vw"
-              :loading="useNativeCategoryImageLoading ? 'lazy' : 'eager'"
-              fetchpriority="low"
-              class="home-ride-category-strip__image"
-              @error="handleCategoryImageError(childCategory)"
-            />
-          </span>
-          <span class="home-ride-category-strip__name">{{ childCategory.name }}</span>
-        </NuxtLink>
-      </li>
-    </ul>
+            <span
+              v-if="resolveCategoryImageSource(childCategory) && !failedCategoryImageIds.has(childCategory.id)"
+              ref="categoryImageFrames"
+              :data-category-image-id="childCategory.id"
+              class="home-ride-category-strip__media"
+              aria-hidden="true"
+            >
+              <StorefrontImage
+                v-if="visibleCategoryImageIds.has(childCategory.id) || useNativeCategoryImageLoading"
+                :src="resolveCategoryImageSource(childCategory)"
+                preset="thumbnail"
+                sizes="xs:100vw sm:100vw 767px:100vw md:16vw xl:16vw 2xl:16vw"
+                :loading="useNativeCategoryImageLoading ? 'lazy' : 'eager'"
+                fetchpriority="low"
+                class="home-ride-category-strip__image"
+                @error="handleCategoryImageError(childCategory)"
+              />
+            </span>
+            <span class="home-ride-category-strip__name">{{ childCategory.name }}</span>
+          </NuxtLink>
+        </li>
+      </ul>
+
+      <div
+        v-if="childCategories.length > 1"
+        class="home-ride-category-strip__page-controls home-ride-category-strip__page-controls--mobile-image-overlay"
+        role="group"
+        :aria-labelledby="categoryHeadingId"
+      >
+        <button
+          type="button"
+          class="tz-directional-arrow tz-directional-arrow--compact"
+          :aria-controls="categoryCardRowId"
+          :aria-label="t('header.mobilePrimaryNavigation.previousCategories')"
+          :disabled="!canGoToPreviousCategoryPage"
+          @click="goToAdjacentCategoryPage(-1)"
+        >
+          <Icon name="lucide:chevron-left" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          class="tz-directional-arrow tz-directional-arrow--compact"
+          :aria-controls="categoryCardRowId"
+          :aria-label="t('header.mobilePrimaryNavigation.nextCategories')"
+          :disabled="!canGoToNextCategoryPage"
+          @click="goToAdjacentCategoryPage(1)"
+        >
+          <Icon name="lucide:chevron-right" aria-hidden="true" />
+        </button>
+      </div>
+    </div>
 
     <div v-if="!parentCategory" class="home-ride-category-strip__cards home-ride-category-strip__cards--skeleton">
       <div v-for="card in 3" :key="card" class="home-ride-category-strip__item">
@@ -348,6 +379,15 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
   list-style: none;
 }
 
+.home-ride-category-strip__cards-viewport {
+  position: relative;
+  min-width: 0;
+}
+
+.home-ride-category-strip__page-controls--mobile-image-overlay {
+  display: none;
+}
+
 .home-ride-category-strip__cards::-webkit-scrollbar {
   display: none;
 }
@@ -439,6 +479,28 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
     min-width: 0;
     margin-inline-start: auto;
     gap: 0.5rem;
+  }
+
+  .home-ride-category-strip__page-controls--hide-on-mobile {
+    display: none;
+  }
+
+  .home-ride-category-strip__page-controls--mobile-image-overlay {
+    position: absolute;
+    z-index: 1;
+    inset-inline: 0.25rem;
+    top: calc(50% - 2.25rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    margin: 0;
+    pointer-events: none;
+  }
+
+  .home-ride-category-strip__page-controls--mobile-image-overlay .tz-directional-arrow {
+    --tz-directional-arrow-icon-size: 1.125rem;
+    pointer-events: auto;
   }
 
   .home-ride-category-strip__page-numbers {

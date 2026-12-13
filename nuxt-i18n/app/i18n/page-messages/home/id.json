@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Siap Membangun Set Anda Berikutnya?",
+    "title": "Siap Memilih Produk Favorit Anda?",
     "subtitle": "Jelajahi produk kami sekarang, atau jelajahi galeri untuk melihat lebih banyak bentuk dan detail.",
     "primary": "Toko",
     "secondary": "Galeri",
-    "availableForWork": "Tersedia untuk bekerja"
+    "readyToRide": "Siap untuk bersepeda"
   },
   "wheelsetStandards": {
     "eyebrow": "Standar pasangan roda",

@@ -244,7 +244,7 @@ func seedDedicatedWheelsetFilterProduct(t *testing.T, db *gorm.DB, name, slug, r
 		ProductType:       product.ProductTypeWheelset,
 		ProductCategoryID: categoryID,
 		WheelsetSpecification: &product.WheelsetSpecification{
-			SchemaVersion: 4,
+			SchemaVersion: 5,
 			RidingUses:    []string{"cross-country"},
 			FrontWheel: product.WheelsetProductWheelSpecification{
 				WheelSize:              "29",

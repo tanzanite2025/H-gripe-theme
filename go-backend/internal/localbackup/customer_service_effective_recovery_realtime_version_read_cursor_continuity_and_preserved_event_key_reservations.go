@@ -71,6 +71,15 @@ func inspectCustomerServiceEffectiveRealtimeVersionAndReadCursorContinuity(effec
 			if version < previousVersion {
 				effective.Report.recordIssue("realtime_version_counter_would_rewind", "blocking", effective.Side, contract.table, publicIdentity, "所选会话状态或收件箱分配版本低于当前值，会复用保留事件的幂等身份；须保留当前行或另行核对。")
 			}
+			if contract.table == "tickets" {
+				customerCursor, customerCursorValid := customerServiceRecoveryTicketCustomerReadCursor(row, effective.Observation)
+				previousCustomerCursor, previousCustomerCursorValid := customerServiceRecoveryTicketCustomerReadCursor(previous, current.Observation)
+				if !customerCursorValid || !previousCustomerCursorValid {
+					effective.markIncomplete("customer_read_cursor_identity_fields_invalid", contract.table, "客户阅读位置无法核对，不能确认客服会话阅读状态连续。")
+				} else if customerCursor < previousCustomerCursor {
+					effective.Report.recordIssue("customer_read_cursor_would_rewind", "blocking", effective.Side, contract.table, publicIdentity, "所选客服会话的客户阅读位置低于当前值，恢复会重新显示已经读过的客服消息；须保留当前会话行或另行核对。")
+				}
+			}
 			if contract.table != "customer_service_inbox_states" || version != previousVersion {
 				continue
 			}
@@ -85,6 +94,16 @@ func inspectCustomerServiceEffectiveRealtimeVersionAndReadCursorContinuity(effec
 			}
 		}
 	}
+}
+
+func customerServiceRecoveryTicketCustomerReadCursor(
+	row *moduleRecoveryDependencyRow,
+	observation *moduleRecoveryDatabaseObservation,
+) (int64, bool) {
+	if row == nil || observation == nil || !observation.Columns["tickets"]["customer_last_read_message_id"] {
+		return 0, true
+	}
+	return customerServiceRecoveryCanonicalNonnegativeInteger(row.Values["customer_last_read_message_id"], 9223372036854775807)
 }
 
 func inspectCustomerServicePreservedRealtimeEventVersionReservation(graph *moduleRecoveryRowDependencyGraph, index customerServiceEffectiveRealtimeVersionIdentityIndex, event *moduleRecoveryDependencyRow) bool {

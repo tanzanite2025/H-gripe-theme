@@ -108,6 +108,62 @@ func (h *Handler) HasPublicCustomerServiceConversation(c *gin.Context) {
 	})
 }
 
+func (h *Handler) GetPublicCustomerServiceUnreadSummary(c *gin.Context) {
+	summary, err := h.ticketService.GetPublicCustomerServiceUnreadSummaryForOwner(h.existingPublicCustomerOwner(c))
+	if err != nil {
+		writePublicCustomerServiceError(c, err)
+		return
+	}
+	writePublicCustomerServiceUnreadSummary(c, summary)
+}
+
+func (h *Handler) MarkPublicCustomerServiceMessagesRead(c *gin.Context) {
+	var request struct {
+		LastReadMessageID string `json:"last_read_message_id" binding:"required"`
+	}
+	c.Request.Body = http.MaxBytesReader(c.Writer, c.Request.Body, 2048)
+	if err := c.ShouldBindJSON(&request); err != nil {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "[CRITICAL] invalid customer-service read cursor"})
+		return
+	}
+	cursorText := strings.TrimSpace(request.LastReadMessageID)
+	cursorValue, parseErr := strconv.ParseUint(cursorText, 10, strconv.IntSize)
+	if cursorText == "" || cursorText != request.LastReadMessageID || parseErr != nil || strconv.FormatUint(cursorValue, 10) != cursorText {
+		c.JSON(http.StatusBadRequest, gin.H{"success": false, "message": "[CRITICAL] invalid customer-service read cursor"})
+		return
+	}
+
+	summary, mutation, err := h.ticketService.MarkPublicCustomerServiceMessagesRead(
+		c.Param("conversation_id"),
+		h.existingPublicCustomerOwner(c),
+		uint(cursorValue),
+	)
+	if err != nil {
+		writePublicCustomerServiceError(c, err)
+		return
+	}
+	h.publishPublicCustomerServiceRealtimeMutation(mutation)
+	writePublicCustomerServiceUnreadSummary(c, summary)
+}
+
+func writePublicCustomerServiceUnreadSummary(c *gin.Context, summary service.CustomerServiceUnreadSummary) {
+	c.JSON(http.StatusOK, gin.H{
+		"success":                       true,
+		"conversation_id":               summary.ConversationID,
+		"customer_last_read_message_id": strconv.FormatUint(uint64(summary.LastReadMessageID), 10),
+		"customer_unread_count":         summary.UnreadCount,
+	})
+}
+
+func (h *Handler) publishPublicCustomerServiceRealtimeMutation(mutation *service.CustomerServiceRealtimeMutation) {
+	if h.customerServiceEvents == nil || mutation == nil {
+		return
+	}
+	for _, event := range mutation.RealtimeEvents() {
+		h.customerServiceEvents.Publish(event)
+	}
+}
+
 func (h *Handler) SendPublicCustomerServiceMessage(c *gin.Context) {
 	restrictedmediaresponse.SetConversationAttachmentPrivateResponseHeaders(c)
 	var req struct {
@@ -543,6 +599,11 @@ func (h *Handler) GetPublicCustomerServiceMessages(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"success": false, "message": "[CRITICAL] GetPublicCustomerServiceMessages returned nil"})
 		return
 	}
+	readSummary, err := h.ticketService.GetPublicCustomerServiceUnreadSummaryForConversation(conversationID, owner)
+	if err != nil {
+		writePublicCustomerServiceError(c, err)
+		return
+	}
 	if h.refreshExistingCustomerServiceVisitorProfile(c, owner) {
 		if conversation, lookupErr := h.ticketService.GetPublicCustomerServiceConversation(conversationID, owner); lookupErr == nil {
 			h.publishPublicCustomerServiceEventToAudience(
@@ -557,19 +618,28 @@ func (h *Handler) GetPublicCustomerServiceMessages(c *gin.Context) {
 
 	items := make([]gin.H, 0, len(messages))
 	for _, item := range messages {
-		items = append(items, publicCustomerServiceMessageResponse(item, conversationID, "", h.mediaService, h.conversationAttachmentAccess))
+		items = append(items, publicCustomerServiceMessageResponseWithReadCursor(
+			item,
+			conversationID,
+			"",
+			readSummary.LastReadMessageID,
+			h.mediaService,
+			h.conversationAttachmentAccess,
+		))
 	}
 	oldestCursor, newestCursor := publicCustomerServiceMessageResponseCursors(messages)
 
 	c.JSON(http.StatusOK, gin.H{
-		"success":     true,
-		"data":        items,
-		"total":       total,
-		"has_more":    hasMore,
-		"has_older":   hasOlder,
-		"has_newer":   hasNewer,
-		"next_before": oldestCursor,
-		"next_after":  newestCursor,
+		"success":                       true,
+		"data":                          items,
+		"total":                         total,
+		"has_more":                      hasMore,
+		"has_older":                     hasOlder,
+		"has_newer":                     hasNewer,
+		"next_before":                   oldestCursor,
+		"next_after":                    newestCursor,
+		"customer_last_read_message_id": strconv.FormatUint(uint64(readSummary.LastReadMessageID), 10),
+		"customer_unread_count":         readSummary.UnreadCount,
 	})
 }
 

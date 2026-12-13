@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Klar til at bygge dit næste sæt?",
+    "title": "Klar til at vælge dine favoritprodukter?",
     "subtitle": "Gennemse vores produkter nu, eller udforsk galleriet for at se flere builds og detaljer.",
     "primary": "Butik",
     "secondary": "Galleri",
-    "availableForWork": "Tilgængelig til arbejde"
+    "readyToRide": "Klar til turen"
   },
   "wheelsetStandards": {
     "eyebrow": "Hjulsæt standarder",

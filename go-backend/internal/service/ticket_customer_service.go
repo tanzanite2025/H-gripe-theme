@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"sort"
+	"strconv"
 	"strings"
 	"time"
 
@@ -26,6 +27,7 @@ var (
 	ErrCustomerServiceInvalidStatusTransition    = errors.New("invalid customer-service conversation status transition")
 	ErrCustomerServiceStatusVersionRequired      = errors.New("expected status version is required")
 	ErrCustomerServiceMessageIdempotencyConflict = errors.New("customer-service client message ID was reused with different content")
+	ErrCustomerServiceInvalidReadCursor          = errors.New("customer-service read cursor is not a visible agent message in this conversation")
 	ErrCustomerServiceStatusReasonTooLong        = errors.New("customer-service status reason is too long")
 	ErrCustomerServiceBulkArchiveLimitExceeded   = errors.New("customer-service bulk archive is limited to 100 conversations")
 )
@@ -42,6 +44,12 @@ const (
 type CustomerServiceOwner struct {
 	UserID             *uint
 	VisitorSessionHash string
+}
+
+type CustomerServiceUnreadSummary struct {
+	ConversationID    string
+	LastReadMessageID uint
+	UnreadCount       int
 }
 
 type CustomerServiceConversationListInput struct {
@@ -249,6 +257,83 @@ func (s *TicketService) MarkCustomerServiceMessagesReadForAgentWithRealtimeEvent
 		return nil, err
 	}
 	return mutation, nil
+}
+
+func (s *TicketService) MarkPublicCustomerServiceMessagesRead(
+	conversationID string,
+	owner CustomerServiceOwner,
+	cursorMessageID uint,
+) (CustomerServiceUnreadSummary, *CustomerServiceRealtimeMutation, error) {
+	accessibleConversation, err := s.getAccessibleCustomerServiceConversation(conversationID, owner)
+	if err != nil {
+		return CustomerServiceUnreadSummary{}, nil, err
+	}
+
+	owner = normalizeCustomerServiceOwner(owner)
+	readAt := time.Now().UTC()
+	var summary CustomerServiceUnreadSummary
+	var mutation *CustomerServiceRealtimeMutation
+	err = s.ticketRepo.WithinTx(func(ticketRepo *repository.TicketRepository, tx *gorm.DB) error {
+		conversation, findErr := ticketRepo.FindTicketByIDForUpdate(accessibleConversation.ID)
+		if findErr != nil {
+			return findErr
+		}
+		if conversation.Category != customerServiceTicketCategory || !customerServiceOwnerMatches(conversation, owner) {
+			return ErrCustomerServiceConversationAccessDenied
+		}
+
+		lastReadMessageID, changed, unreadCount, advanceErr := ticketRepo.AdvanceCustomerServiceCustomerReadCursor(
+			conversation,
+			cursorMessageID,
+		)
+		if errors.Is(advanceErr, gorm.ErrRecordNotFound) {
+			return ErrCustomerServiceInvalidReadCursor
+		}
+		if advanceErr != nil {
+			return advanceErr
+		}
+		summary = CustomerServiceUnreadSummary{
+			ConversationID:    ticketConversationID(conversation),
+			LastReadMessageID: lastReadMessageID,
+			UnreadCount:       unreadCount,
+		}
+		if !changed {
+			return nil
+		}
+		if s.customerServiceRealtimeOutbox == nil {
+			return errors.New("customer-service realtime outbox is unavailable")
+		}
+
+		actor := CustomerServiceRealtimeActor{Kind: "customer", UserID: owner.UserID, Anonymous: owner.UserID == nil}
+		readEvent := NewCustomerServiceRealtimeEventWithIDAndAudience(
+			uuid.NewString(),
+			CustomerServiceEventMessagesRead,
+			conversation.ID,
+			ticketConversationID(conversation),
+			actor,
+			CustomerServiceRealtimeAudiencePublic,
+			CustomerServiceMessagesReadPayload{
+				ReaderKind:        "customer",
+				LastReadMessageID: strconv.FormatUint(uint64(lastReadMessageID), 10),
+				UnreadCount:       unreadCount,
+				ReadAt:            readAt,
+			},
+		)
+		readEvent.OccurredAt = readAt
+		if enqueueErr := enqueueCustomerServiceRealtimeOutboxEvent(
+			s.customerServiceRealtimeOutbox.WithTx(tx),
+			conversation,
+			readEvent,
+		); enqueueErr != nil {
+			return enqueueErr
+		}
+		mutation = &CustomerServiceRealtimeMutation{Event: readEvent}
+		return nil
+	})
+	if err != nil {
+		return CustomerServiceUnreadSummary{}, nil, err
+	}
+	return summary, mutation, nil
 }
 
 func (s *TicketService) TransferCustomerServiceConversationForAgent(ticketID uint, fromAgentUserID uint, canViewAll bool, toAgentUserID uint) error {
@@ -1087,6 +1172,55 @@ func (s *TicketService) GetPublicCustomerServiceMessagesByCursor(
 
 func (s *TicketService) GetPublicCustomerServiceConversation(conversationID string, owner CustomerServiceOwner) (*ticket.Ticket, error) {
 	return s.getAccessibleCustomerServiceConversation(conversationID, owner)
+}
+
+func (s *TicketService) GetPublicCustomerServiceUnreadSummaryForConversation(
+	conversationID string,
+	owner CustomerServiceOwner,
+) (CustomerServiceUnreadSummary, error) {
+	conversation, err := s.getAccessibleCustomerServiceConversation(conversationID, owner)
+	if err != nil {
+		return CustomerServiceUnreadSummary{}, err
+	}
+	return s.customerServiceUnreadSummary(conversation)
+}
+
+func (s *TicketService) GetPublicCustomerServiceUnreadSummaryForOwner(
+	owner CustomerServiceOwner,
+) (CustomerServiceUnreadSummary, error) {
+	owner = normalizeCustomerServiceOwner(owner)
+	if !owner.Valid() {
+		return CustomerServiceUnreadSummary{}, nil
+	}
+
+	conversation, err := s.findCustomerServiceConversationByOwner(owner)
+	if repository.IsRecordNotFound(err) {
+		return CustomerServiceUnreadSummary{}, nil
+	}
+	if err != nil {
+		return CustomerServiceUnreadSummary{}, err
+	}
+	return s.customerServiceUnreadSummary(conversation)
+}
+
+func (s *TicketService) customerServiceUnreadSummary(
+	conversation *ticket.Ticket,
+) (CustomerServiceUnreadSummary, error) {
+	if conversation == nil {
+		return CustomerServiceUnreadSummary{}, nil
+	}
+	unreadCount, err := s.ticketRepo.CountUnreadCustomerServiceAgentMessages(
+		conversation.ID,
+		conversation.CustomerLastReadMessageID,
+	)
+	if err != nil {
+		return CustomerServiceUnreadSummary{}, err
+	}
+	return CustomerServiceUnreadSummary{
+		ConversationID:    ticketConversationID(conversation),
+		LastReadMessageID: conversation.CustomerLastReadMessageID,
+		UnreadCount:       unreadCount,
+	}, nil
 }
 
 func (s *TicketService) CanAccessCustomerServiceConversation(conversationID string, owner CustomerServiceOwner) (bool, error) {

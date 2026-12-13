@@ -1,6 +1,6 @@
 import { computed, ref } from 'vue'
 import { useQuickBuySession } from '~/composables/useQuickBuySession'
-import type { ShopProduct } from '~/composables/useShopProducts'
+import type { ShopProduct, ShopProductVariant } from '~/composables/useShopProducts'
 import type { QuickBuyStep, QuickBuySessionItem } from '~/utils/quickBuy/types'
 import type {
   QuickBuySelectedProduct,
@@ -143,10 +143,14 @@ export function useQuickBuySelectionState(
     ),
   )
 
-  const createSelectedProduct = (product: ShopProduct, stepKey: string): QuickBuySelectedProduct => {
-    const selectedVariant = product.defaultVariantId
+  const createSelectedProduct = (
+    product: ShopProduct,
+    stepKey: string,
+    selectedVariantOverride?: ShopProductVariant,
+  ): QuickBuySelectedProduct => {
+    const selectedVariant = selectedVariantOverride || (product.defaultVariantId
       ? product.variants.find(variant => Number(variant.id) === Number(product.defaultVariantId)) || null
-      : product.variants.find(variant => variant.isDefault) || product.variants[0] || null
+      : product.variants.find(variant => variant.isDefault) || product.variants[0] || null)
     const selectedVariantId = selectedVariant?.id
       ? Number(selectedVariant.id)
       : Number(product.defaultVariantId) || null
@@ -176,8 +180,7 @@ export function useQuickBuySelectionState(
     && Number(left.variantId || 0) === Number(right.variantId || 0)
 
   const isProductSelectedForStep = (product: ShopProduct, stepKey: string) => {
-    const selectedProduct = createSelectedProduct(product, stepKey)
-    return getStepSelections(stepKey).some(item => isSameSelectedProduct(item, selectedProduct))
+    return getStepSelections(stepKey).some(item => item.productId === product.id)
   }
 
   const buildSessionSelectionInputs = (
@@ -240,14 +243,21 @@ export function useQuickBuySelectionState(
   ) => {
     const selectedProduct = createSelectedProduct(product, stepKey)
     const currentStepSelections = getStepSelections(stepKey)
-    const isSelected = currentStepSelections.some(item =>
-      isSameSelectedProduct(item, selectedProduct),
-    )
+    const isSelected = currentStepSelections.some(item => item.productId === product.id)
     const nextStepSelections = isSelected
-      ? currentStepSelections.filter(item => !isSameSelectedProduct(item, selectedProduct))
+      ? currentStepSelections.filter(item => item.productId !== product.id)
       : [selectedProduct]
 
     return saveStepSelections(stepKey, nextStepSelections)
+  }
+
+  const selectProductVariant = async (
+    product: ShopProduct,
+    stepKey: string,
+    variant: ShopProductVariant,
+  ) => {
+    const nextSelection = createSelectedProduct(product, stepKey, variant)
+    return saveStepSelections(stepKey, [nextSelection])
   }
 
   const removeSelectedProduct = async (selectedProduct: QuickBuySelectedProduct) => {
@@ -311,6 +321,7 @@ export function useQuickBuySelectionState(
     createSelectedProduct,
     isProductSelectedForStep,
     toggleProductSelection,
+    selectProductVariant,
     removeSelectedProduct,
     changeSelectedProductQuantity,
     updateSelectedProductQuantity,

@@ -8,7 +8,7 @@ import (
 
 func TestWheelsetSpecificationAllowsDifferentFrontAndRearSizesAndMissingOptionalFields(t *testing.T) {
 	specification := &WheelsetSpecification{
-		SchemaVersion: 4,
+		SchemaVersion: 5,
 		RidingUses:    []string{"gravel", "touring-bikepacking"},
 		FrontWheel: WheelsetProductWheelSpecification{
 			WheelSize:              "700C",
@@ -34,7 +34,7 @@ func TestWheelsetSpecificationAllowsDifferentFrontAndRearSizesAndMissingOptional
 
 func TestValidateWheelsetSpecificationRequiresFrontAndRearProductFacts(t *testing.T) {
 	valid := WheelsetSpecification{
-		SchemaVersion: 4,
+		SchemaVersion: 5,
 		RidingUses:    []string{"road"},
 		FrontWheel: WheelsetProductWheelSpecification{
 			WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x",
@@ -56,7 +56,7 @@ func TestValidateWheelsetSpecificationRequiresFrontAndRearProductFacts(t *testin
 		{"missing riding uses", func(spec *WheelsetSpecification) { spec.RidingUses = nil }},
 		{"invalid riding use code", func(spec *WheelsetSpecification) { spec.RidingUses = []string{"invalid code"} }},
 		{"duplicate riding use", func(spec *WheelsetSpecification) { spec.RidingUses = []string{"road", "road"} }},
-		{"previous schema version", func(spec *WheelsetSpecification) { spec.SchemaVersion = 3 }},
+		{"previous schema version", func(spec *WheelsetSpecification) { spec.SchemaVersion = 4 }},
 	}
 
 	for _, test := range tests {
@@ -77,7 +77,7 @@ func TestValidateWheelsetSpecificationRejectsInvalidOptionalValues(t *testing.T)
 	internalWidth := 25.0
 	valid := func() WheelsetSpecification {
 		return WheelsetSpecification{
-			SchemaVersion: 4,
+			SchemaVersion: 5,
 			RidingUses:    []string{"road"},
 			FrontWheel: WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x",
@@ -113,9 +113,9 @@ func TestValidateWheelsetSpecificationRejectsInvalidOptionalValues(t *testing.T)
 
 func TestWheelsetSpecificationRejectsUnknownFieldsAtEveryLevel(t *testing.T) {
 	for _, raw := range []string{
-		`{"schema_version":4,"unknown":true}`,
-		`{"schema_version":4,"front_wheel":{"unknown":true}}`,
-		`{"schema_version":4,"front_wheel":{"lacing_patterns":["2x"]}}`,
+		`{"schema_version":5,"unknown":true}`,
+		`{"schema_version":5,"front_wheel":{"unknown":true}}`,
+		`{"schema_version":5,"front_wheel":{"lacing_patterns":["2x"]}}`,
 		`{"schema_version":1,"front_wheel":{"spoke_hole_counts":[24],"material":"aluminum"}}`,
 	} {
 		var specification WheelsetSpecification

@@ -4,6 +4,9 @@
   "question": {
     "back": "返回"
   },
+  "optionHelp": {
+    "trigger": "查看{option}的说明"
+  },
   "axleQuestion": {
     "unknown": "我不知道"
   },

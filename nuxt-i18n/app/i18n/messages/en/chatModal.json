@@ -80,6 +80,7 @@
     "justNow": "Just now"
   },
   "tabs": {
+    "chat": "Chat",
     "products": "Products",
     "orders": "Orders",
     "test": "Test",

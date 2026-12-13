@@ -231,9 +231,9 @@ onMounted(() => {
 }
 
 .test-report-tabs__button[aria-selected='true'] {
-  border-color: var(--tz-text-accent);
-  background: var(--tz-site-accent-soft-surface);
-  color: var(--tz-text-accent);
+  border-color: #000;
+  background: #000;
+  color: #fff;
 }
 
 .test-report-tabs__button:focus-visible,
@@ -247,6 +247,12 @@ onMounted(() => {
   min-height: 2.2rem;
   flex: none;
   padding: 0;
+}
+
+.test-report-tabs__arrow:not(:disabled) {
+  border-color: #000;
+  background: #000;
+  color: #fff;
 }
 
 .test-report-tabs__arrow:disabled {

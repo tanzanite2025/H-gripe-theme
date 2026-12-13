@@ -334,7 +334,7 @@ func TestProductServiceListsOnlyWheelsetProductLevelDynamicFiltersForCategoryTre
 		ProductType:                   &wheelsetProductType,
 		ProductCategoryID:             &wheelsetCategory.ID,
 		WheelsetSpecification: &product.WheelsetSpecification{
-			SchemaVersion: 4,
+			SchemaVersion: 5,
 			RidingUses:    []string{"road"},
 			FrontWheel: product.WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x", BrakeInterface: "Center Lock",

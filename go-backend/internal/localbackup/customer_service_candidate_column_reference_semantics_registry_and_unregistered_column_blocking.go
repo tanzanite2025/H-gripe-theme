@@ -47,6 +47,7 @@ func registeredCustomerServiceCandidateColumnReferenceSemantics() map[string]map
 	}
 	registerCustomerServiceCandidateColumnSemanticsGroup("tickets", "row_and_conversation_identity", "id ticket_number conversation_id category")
 	registerCustomerServiceCandidateColumnSemanticsGroup("tickets", "registered_account_visitor_and_assignment_reference", "user_id customer_user_id visitor_session_hash assigned_to group_id")
+	registerCustomerServiceCandidateColumnSemanticsGroup("tickets", "registered_customer_read_cursor_reference", "customer_last_read_message_id")
 	registerCustomerServiceCandidateColumnSemanticsGroup("tickets", "plain_text_display_no_html_interpretation", "subject tags")
 	registerCustomerServiceCandidateColumnSemanticsGroup("tickets", "lifecycle_and_realtime_version", "priority status status_version created_at updated_at resolved_at closed_at deleted_at")
 	registerCustomerServiceCandidateColumnSemanticsGroup("ticket_messages", "row_identity", "id")

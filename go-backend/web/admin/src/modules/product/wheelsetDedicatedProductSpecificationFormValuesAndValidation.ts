@@ -22,10 +22,21 @@ export interface WheelsetProductWheelSpecificationForm {
   max_tire_pressure_bar: number | string | null
 }
 
+export const WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES = [
+  'pawl',
+  'ratchet_ring',
+  'sprag_clutch',
+  'other',
+] as const
+
+export type WheelsetRearHubDriveMechanism = typeof WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES[number]
+
 export interface WheelsetSpecificationForm {
+  schema_version: 5
   riding_uses: string[]
   front_wheel: WheelsetProductWheelSpecificationForm
   rear_wheel: WheelsetProductWheelSpecificationForm
+  rear_hub_drive_mechanism: WheelsetRearHubDriveMechanism | ''
   net_weight_g: number | string | null
   max_system_weight_kg: number | string | null
   certifications: string
@@ -53,9 +64,11 @@ const createEmptyWheelSpecificationForm = (): WheelsetProductWheelSpecificationF
 })
 
 export const createEmptyWheelsetSpecificationForm = (): WheelsetSpecificationForm => ({
+  schema_version: 5,
   riding_uses: [],
   front_wheel: createEmptyWheelSpecificationForm(),
   rear_wheel: createEmptyWheelSpecificationForm(),
+  rear_hub_drive_mechanism: '',
   net_weight_g: '',
   max_system_weight_kg: '',
   certifications: '',
@@ -100,10 +113,13 @@ const normalizeWheelsetWheelSpecificationForSubmission = (specification: Wheelse
 }
 
 export const normalizeWheelsetSpecificationForSubmission = (specification: WheelsetSpecificationForm) => ({
-  schema_version: 4,
+  schema_version: 5,
   riding_uses: [...specification.riding_uses],
   front_wheel: normalizeWheelsetWheelSpecificationForSubmission(specification.front_wheel),
   rear_wheel: normalizeWheelsetWheelSpecificationForSubmission(specification.rear_wheel),
+  ...(specification.rear_hub_drive_mechanism
+    ? { rear_hub_drive_mechanism: specification.rear_hub_drive_mechanism }
+    : {}),
   net_weight_g: optionalNumber(specification.net_weight_g),
   max_system_weight_kg: optionalNumber(specification.max_system_weight_kg),
   certifications: splitList(specification.certifications),
@@ -118,11 +134,16 @@ const wheelSpecificationFormFromProduct = (value: Record<string, any> | undefine
 })
 
 export const createWheelsetSpecificationFormFromProduct = (value: Record<string, any> | null | undefined): WheelsetSpecificationForm => {
-  if (value?.schema_version !== 4) throw new Error('轮组产品规格版本不匹配，请先完成数据库和服务升级')
+  if (value?.schema_version !== 5) throw new Error('轮组产品规格版本不匹配，请先完成数据库和服务升级')
+  const rearHubDriveMechanism = String(value.rear_hub_drive_mechanism || '')
   return {
+    schema_version: 5,
     riding_uses: Array.isArray(value.riding_uses) ? value.riding_uses.map(String) : [],
     front_wheel: wheelSpecificationFormFromProduct(value.front_wheel),
     rear_wheel: wheelSpecificationFormFromProduct(value.rear_wheel),
+    rear_hub_drive_mechanism: WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES.includes(rearHubDriveMechanism as WheelsetRearHubDriveMechanism)
+      ? rearHubDriveMechanism as WheelsetRearHubDriveMechanism
+      : '',
     net_weight_g: value.net_weight_g ?? '',
     max_system_weight_kg: value.max_system_weight_kg ?? '',
     certifications: formTextFromList(value.certifications),
@@ -201,6 +222,9 @@ export const validateWheelsetDedicatedProductSubmission = (payload: Record<strin
   if (!specification) return { wheelset_specification: '缺少 WHEELSET 产品级规格' }
 
   if (!isValidProductRidingUseSelection(specification.riding_uses)) errors.push('至少选择一种适用骑行场景，且不能重复')
+  if (specification.rear_hub_drive_mechanism && !WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES.includes(specification.rear_hub_drive_mechanism)) {
+    errors.push('后花鼓驱动啮合结构不是支持的选项')
+  }
   validateWheelsetWheel('front_wheel', specification.front_wheel || createEmptyWheelSpecificationForm(), errors)
   validateWheelsetWheel('rear_wheel', specification.rear_wheel || createEmptyWheelSpecificationForm(), errors)
   validateOptionalPositiveNumber(specification.net_weight_g, '整组净重', errors)

@@ -63,7 +63,6 @@ const emit = defineEmits<{
   updateQuantity: [product: QuickBuySelectedProduct, value: string]
   addToCart: []
   directPayment: []
-  selectStep: [stepIndex: number]
 }>()
 
 const selectedRailIndex = ref(0)
@@ -132,16 +131,6 @@ const handleEditorUpdateQuantity = (
   emit('updateQuantity', product, value)
 }
 
-const handleStepSlotClick = (stepIndex: number) => {
-  if (!mobileStepList.value) return
-  emit('selectStep', stepIndex)
-}
-
-const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
-  if (!mobileStepList.value || (event.key !== 'Enter' && event.key !== ' ')) return
-  event.preventDefault()
-  emit('selectStep', stepIndex)
-}
 </script>
 
 <template>
@@ -178,21 +167,13 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
             :key="slot.slotKey"
             class="quickbuy-mobile-step-group"
           >
-            <button
+            <div
               class="quickbuy-mobile-step-trigger"
-              type="button"
               :aria-label="`${slot.stepLabel}: ${slot.item?.title || title}`"
-              @click="handleStepSlotClick(slot.index)"
-              @keydown="handleStepSlotKeydown($event, slot.index)"
             >
               <span class="quickbuy-mobile-step-trigger__index">{{ slot.index }}</span>
               <span class="quickbuy-mobile-step-trigger__label">{{ slot.stepLabel }}</span>
-              <Icon
-                name="lucide:chevron-right"
-                class="quickbuy-mobile-step-chevron"
-                aria-hidden="true"
-              />
-            </button>
+            </div>
 
             <div
               v-if="slot.item"
@@ -234,16 +215,6 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
                 <span>{{ viewDetailsLabel }}</span>
               </button>
             </div>
-            <button
-              v-else
-              class="quickbuy-mobile-product-row quickbuy-mobile-product-row--empty"
-              type="button"
-              :aria-label="`${slot.stepLabel}: ${title}`"
-              :title="`${slot.stepLabel}: ${title}`"
-              @click="handleStepSlotClick(slot.index)"
-            >
-              <Icon name="lucide:plus" class="quickbuy-mobile-product-plus" aria-hidden="true" />
-            </button>
           </div>
         </template>
         <template v-else>
@@ -983,20 +954,8 @@ const handleStepSlotKeydown = (event: KeyboardEvent, stepIndex: number) => {
     box-shadow:
       inset 0 1px 0 rgba(255, 255, 255, 0.8),
       inset 0 -1px 0 var(--tz-border-subtle);
-    cursor: pointer;
+    cursor: default;
     text-align: left;
-    transition: background-color 160ms ease, color 160ms ease, transform 160ms ease;
-  }
-
-  .quickbuy-mobile-step-trigger:hover {
-    color: var(--tz-text-primary);
-    background: var(--tz-surface-muted);
-    transform: translateY(-1px);
-  }
-
-  .quickbuy-mobile-step-trigger:focus-visible {
-    outline: 2px solid rgba(5, 150, 105, 0.72);
-    outline-offset: 2px;
   }
 
   .quickbuy-mobile-step-trigger__index {

@@ -70,6 +70,13 @@ type CustomerServiceMessageCreatedPayload struct {
 	MessageID uint `json:"message_id"`
 }
 
+type CustomerServiceMessagesReadPayload struct {
+	ReaderKind        string    `json:"reader_kind"`
+	LastReadMessageID string    `json:"last_read_message_id"`
+	UnreadCount       int       `json:"unread_count"`
+	ReadAt            time.Time `json:"read_at"`
+}
+
 // CustomerServiceEventReplayer returns a bounded set of durable events after a
 // realtime cursor. Implementations must treat the cursor as untrusted input.
 type CustomerServiceEventReplayer interface {

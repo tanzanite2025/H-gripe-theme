@@ -342,10 +342,10 @@
     }
   },
   "finalCta": {
-    "title": "Ready to Build Your Next Set?",
+    "title": "Ready to choose your favorite products?",
     "subtitle": "Browse our products now, or explore the gallery to see more builds and details.",
     "primary": "Shop",
     "secondary": "Gallery",
-    "availableForWork": "Available for work"
+    "readyToRide": "Ready to ride"
   }
 }

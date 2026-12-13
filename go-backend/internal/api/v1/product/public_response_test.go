@@ -138,7 +138,7 @@ func TestPublicProductFromDomainExposesValidatedMpnAndGtinOnlyForWheelsets(t *te
 		ManufacturerProductIdentifier: "FACTORY-OTHER-001",
 		StandardProductIdentifier:     "4006381333931",
 		WheelsetSpecification: &productdomain.WheelsetSpecification{
-			SchemaVersion: 4,
+			SchemaVersion: 5,
 			RidingUses:    []string{"road"},
 			FrontWheel: productdomain.WheelsetProductWheelSpecification{
 				WheelSize: "700C", SpokeHoleCount: 24, LeftSideLacingPattern: "2x", RightSideLacingPattern: "2x",

@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Sind Sie bereit, Ihr nächstes Set zusammenzustellen?",
+    "title": "Bereit, Ihre Lieblingsprodukte auszuwählen?",
     "subtitle": "Stöbern Sie jetzt in unseren Produkten oder erkunden Sie die Galerie, um weitere Builds und Details zu sehen.",
     "primary": "Geschäft",
     "secondary": "Galerie",
-    "availableForWork": "Verfügbar für die Arbeit"
+    "readyToRide": "Bereit für die nächste Fahrt"
   },
   "wheelsetStandards": {
     "eyebrow": "Radsatzstandards",

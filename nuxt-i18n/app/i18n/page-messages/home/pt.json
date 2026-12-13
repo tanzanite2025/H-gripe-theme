@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Pronto para construir o seu próximo conjunto?",
+    "title": "Pronto para escolher os seus produtos favoritos?",
     "subtitle": "Navegue pelos nossos produtos agora ou explore a galeria para ver mais construções e detalhes.",
     "primary": "Loja",
     "secondary": "Galeria",
-    "availableForWork": "Disponível para trabalho"
+    "readyToRide": "Pronto para pedalar"
   },
   "wheelsetStandards": {
     "eyebrow": "Padrões de rodados",

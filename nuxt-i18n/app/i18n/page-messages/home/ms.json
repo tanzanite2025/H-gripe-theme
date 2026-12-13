@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Bersedia untuk Membina Set Seterusnya Anda?",
+    "title": "Bersedia untuk memilih produk kegemaran anda?",
     "subtitle": "Semak imbas produk kami sekarang atau teroka galeri untuk melihat lebih banyak binaan dan butiran.",
     "primary": "Kedai",
     "secondary": "Galeri",
-    "availableForWork": "Tersedia untuk bekerja"
+    "readyToRide": "Bersedia untuk berbasikal"
   },
   "wheelsetStandards": {
     "eyebrow": "Standard set roda",

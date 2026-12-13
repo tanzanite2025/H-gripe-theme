@@ -11,7 +11,7 @@ import (
 
 func createCustomerServiceCandidateColumnContractObservationForTest() *moduleRecoveryDatabaseObservation {
 	return &moduleRecoveryDatabaseObservation{Columns: map[string]map[string]bool{
-		"tickets":                          {"id": true, "subject": true, "customer_user_id": true},
+		"tickets":                          {"id": true, "subject": true, "customer_user_id": true, "customer_last_read_message_id": true},
 		"ticket_messages":                  {"id": true, "content": true, "metadata": true, "message_type": true},
 		"customer_service_inbox_states":    {"id": true, "last_read_message_id": true},
 		"ticket_message_media_attachments": {"id": true, "media_asset_id": true},
@@ -23,7 +23,7 @@ func TestCustomerServiceCandidateColumnContractsRejectUnknownColumnsBeforeFullRo
 	coverage, err := inspectCustomerServiceCandidateColumnReferenceContractCoverage(observation, "source")
 	require.NoError(t, err)
 	require.True(t, coverage.Complete)
-	require.Equal(t, 11, coverage.RegisteredColumns)
+	require.Equal(t, 12, coverage.RegisteredColumns)
 	for _, table := range []string{"tickets", "ticket_messages", "customer_service_inbox_states", "ticket_message_media_attachments"} {
 		t.Run(table, func(t *testing.T) {
 			observation := createCustomerServiceCandidateColumnContractObservationForTest()

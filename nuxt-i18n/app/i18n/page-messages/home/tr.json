@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "Bir Sonraki Setinizi Oluşturmaya Hazır mısınız?",
+    "title": "Beğendiğiniz ürünleri seçmeye hazır mısınız?",
     "subtitle": "Şimdi ürünlerimize göz atın veya daha fazla yapı ve ayrıntı görmek için galeriyi keşfedin.",
     "primary": "Mağaza",
     "secondary": "Galeri",
-    "availableForWork": "Çalışmak için kullanılabilir"
+    "readyToRide": "Sürüşe hazır"
   },
   "wheelsetStandards": {
     "eyebrow": "Tekerlek seti standartları",

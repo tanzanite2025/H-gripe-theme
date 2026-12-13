@@ -53,7 +53,7 @@ import {
 } from '~/utils/storefrontFonts'
 
 const auth = useAuth()
-scheduleStorefrontChatUnreadCountUpdates(() => auth.user.value?.id)
+scheduleStorefrontChatUnreadCountUpdates(() => auth.user.value?.id, auth.request)
 const runtimeConfig = useRuntimeConfig()
 const requestUrl = useRequestURL()
 const { siteSettings } = useSiteSettings()

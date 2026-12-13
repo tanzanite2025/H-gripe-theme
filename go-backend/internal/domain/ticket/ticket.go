@@ -21,6 +21,7 @@ type Ticket struct {
 	Status                         string          `gorm:"index;default:'open'" json:"status"`     // open, in_progress, resolved, closed
 	StatusVersion                  uint            `gorm:"not null;default:1" json:"-"`
 	AssignedTo                     uint            `gorm:"index" json:"assigned_to"` // 分配给的客服ID
+	CustomerLastReadMessageID      uint            `gorm:"not null;default:0" json:"-"`
 	Messages                       []TicketMessage `gorm:"foreignKey:TicketID" json:"messages"`
 	User                           *user.User      `gorm:"foreignKey:UserID" json:"user,omitempty"`
 	CustomerServiceUnreadCount     int             `gorm:"column:customer_service_unread_count;->;-:migration" json:"-"`

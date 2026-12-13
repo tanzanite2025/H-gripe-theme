@@ -2,6 +2,8 @@ import { ref } from 'vue'
 import type { ComputedRef, Ref, WritableComputedRef } from 'vue'
 import {
   compareCustomerServiceMessageIDs,
+  latestPersistedCustomerServiceAgentMessageID,
+  markCustomerServiceAgentMessagesReadThroughCursor,
   reconcileCustomerServiceMessagesByStableServerAndClientIds,
 } from '~/composables/chat/reconcileCustomerServiceMessagesByStableServerAndClientIds'
 import {
@@ -22,6 +24,7 @@ interface CustomerServiceChatSyncOptions {
   visitorEmail: Ref<string>
   authRequest: AuthRequest
   saveMessagesToStorage: () => void
+  onUnreadCountChanged: (unreadCount: number) => void
 }
 
 const customerServiceMessagePageSize = 100
@@ -35,7 +38,8 @@ export const useCustomerServiceChatSync = ({
   user,
   visitorEmail,
   authRequest,
-  saveMessagesToStorage
+  saveMessagesToStorage,
+  onUnreadCountChanged,
 }: CustomerServiceChatSyncOptions) => {
   const realtimeSocket = ref<WebSocket | null>(null)
   const realtimeConversationId = ref('')
@@ -56,6 +60,11 @@ export const useCustomerServiceChatSync = ({
   let initialMessagePageLoaded = false
   let initialMessageLoadConversationId = ''
   let initialMessageLoadPromise: Promise<void> | null = null
+  let customerReadCursorConversationId = ''
+  let customerReadMessageID = '0'
+  let customerReadRequestPromise: Promise<void> | null = null
+  let customerReadRequestConversationId = ''
+  let customerReadRequestAgain = false
   let newerMessageSyncConversationId = ''
   let newerMessageSyncPromise: Promise<void> | null = null
   let newerMessageSyncRequested = false
@@ -117,6 +126,9 @@ export const useCustomerServiceChatSync = ({
     isLoadingOlderMessages.value = false
     initialMessagePageLoaded = false
     newerMessageSyncRequested = false
+    customerReadCursorConversationId = currentConversationId
+    customerReadMessageID = '0'
+    customerReadRequestAgain = false
   }
 
   const ensureCustomerServiceMessageCursorConversation = (currentConversationId: string) => {
@@ -176,6 +188,7 @@ export const useCustomerServiceChatSync = ({
       ...message,
       id: message.cursor_id || message.id,
       conversation_id: message.conversation_id || conversationId.value,
+      is_read: message.is_read === true,
       sender_id: message.sender_id || 0,
       sender_name: message.sender_name || (message.is_agent ? 'Agent' : (user.value?.display_name || '访客')),
       sender_email: message.sender_email || '',
@@ -232,6 +245,91 @@ export const useCustomerServiceChatSync = ({
     if (Array.isArray(payload?.messages)) return payload.messages
     if (Array.isArray(payload?.data?.messages)) return payload.data.messages
     return []
+  }
+
+  const unreadSummaryPayload = (payload: any) => {
+    if (payload?.data && !Array.isArray(payload.data) && typeof payload.data === 'object') {
+      return payload.data
+    }
+    return payload
+  }
+
+  const updateCustomerServiceUnreadSummary = (payload: any, expectedConversationId: string) => {
+    const summary = unreadSummaryPayload(payload)
+    const responseConversationId = String(summary?.conversation_id || summary?.conversationId || '').trim()
+    if (responseConversationId && responseConversationId !== expectedConversationId) return
+
+    const reportedReadMessageID = String(
+      summary?.customer_last_read_message_id ?? summary?.last_read_message_id ?? '',
+    ).trim()
+    if (/^\d+$/.test(reportedReadMessageID)) {
+      customerReadCursorConversationId = expectedConversationId
+      customerReadMessageID = reportedReadMessageID
+      if (markCustomerServiceAgentMessagesReadThroughCursor(messages.value, customerReadMessageID)) {
+        saveMessagesToStorage()
+      }
+    }
+
+    const unreadCount = Number(summary?.customer_unread_count ?? summary?.unread_count)
+    if (Number.isSafeInteger(unreadCount) && unreadCount >= 0) {
+      onUnreadCountChanged(unreadCount)
+    }
+  }
+
+  const markCurrentCustomerServiceMessagesAsRead = async () => {
+    const currentConversationId = conversationId.value
+    if (!currentConversationId) return
+    if (customerReadRequestPromise && customerReadRequestConversationId === currentConversationId) {
+      customerReadRequestAgain = true
+      await customerReadRequestPromise
+      return
+    }
+
+    const latestAgentMessageID = latestPersistedCustomerServiceAgentMessageID(messages.value)
+    const currentReadMessageID = customerReadCursorConversationId === currentConversationId
+      ? customerReadMessageID
+      : '0'
+    if (!latestAgentMessageID || compareCustomerServiceMessageIDs(latestAgentMessageID, currentReadMessageID) <= 0) return
+
+    const request = (async () => {
+      try {
+        const response = await authRequest<any>(
+          `/customer-service/messages/${encodeURIComponent(currentConversationId)}/mark-read`,
+          {
+            method: 'POST',
+            headers: {
+              accept: 'application/json',
+              'Content-Type': 'application/json',
+              ...customerServiceTimezoneHeaders(),
+            },
+            body: JSON.stringify({ last_read_message_id: latestAgentMessageID }),
+          },
+          'Failed to mark customer-service messages as read',
+        )
+        if (conversationId.value !== currentConversationId) return
+        updateCustomerServiceUnreadSummary(response, currentConversationId)
+      } catch (error) {
+        if (conversationId.value === currentConversationId) {
+          console.warn('更新客服消息已读位置失败:', error)
+        }
+      }
+    })()
+    customerReadRequestPromise = request
+    customerReadRequestConversationId = currentConversationId
+
+    try {
+      await request
+    } finally {
+      if (customerReadRequestPromise === request) {
+        customerReadRequestPromise = null
+        customerReadRequestConversationId = ''
+      }
+    }
+
+    if (customerReadRequestAgain && conversationId.value === currentConversationId) {
+      customerReadRequestAgain = false
+      await markCurrentCustomerServiceMessagesAsRead()
+    }
   }
 
   const mergePersistedMessages = (serverMessages: any[]) => {
@@ -366,6 +464,7 @@ export const useCustomerServiceChatSync = ({
 
         const serverMessages = extractMessageItems(response)
         mergePersistedMessages(serverMessages)
+        updateCustomerServiceUnreadSummary(response, currentConversationId)
         updateCustomerServiceMessageCursorsFromLoadedHistory()
         hasOlderMessages.value = Boolean(response?.has_older ?? response?.has_more)
         initialMessagePageLoaded = true
@@ -403,6 +502,7 @@ export const useCustomerServiceChatSync = ({
 
       const serverMessages = extractMessageItems(response)
       mergePersistedMessages(serverMessages)
+      updateCustomerServiceUnreadSummary(response, currentConversationId)
       updateCustomerServiceMessageCursorsFromLoadedHistory()
       hasOlderMessages.value = Boolean(response?.has_older ?? response?.has_more)
     } catch (error) {
@@ -440,6 +540,7 @@ export const useCustomerServiceChatSync = ({
             if (conversationId.value !== currentConversationId) return
 
             const serverMessages = extractMessageItems(response)
+            updateCustomerServiceUnreadSummary(response, currentConversationId)
             if (serverMessages.length) {
               mergePersistedMessages(serverMessages)
               updateCustomerServiceMessageCursorsFromLoadedHistory()
@@ -651,6 +752,10 @@ export const useCustomerServiceChatSync = ({
         handleCustomerServiceTypingEvent(payload)
         return
       }
+      if (payload?.type === 'conversation.messages.read' && payload?.actor?.kind === 'customer') {
+        updateCustomerServiceUnreadSummary(payload.payload, conversationId.value)
+        return
+      }
       scheduleRealtimeMessageSync()
     } catch (error) {
       console.warn('解析客服实时事件失败:', error)
@@ -759,6 +864,7 @@ export const useCustomerServiceChatSync = ({
     loadMessagesFromAPI,
     loadOlderMessagesFromAPI,
     sendMessageToAPI,
+    markCurrentCustomerServiceMessagesAsRead,
     uploadCustomerServiceAttachment,
     sendTypingIndicator,
     replaceLocalMessageWithServerMessage,

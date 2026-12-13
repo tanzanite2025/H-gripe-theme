@@ -24,6 +24,7 @@ func customerServiceDurableEventPayloadProjectionEntries() []string {
 		"_payload_type":                  payload + `->'type'`,
 		"_payload_message_id":            payload + `->'payload'->'message_id'`,
 		"_payload_last_read_message_id":  payload + `->'payload'->'last_read_message_id'`,
+		"_payload_reader_kind":           payload + `->'payload'->'reader_kind'`,
 		"_payload_status_version":        payload + `->'payload'->'status_version'`,
 		"_payload_assignment_version":    payload + `->'payload'->'assignment_version'`,
 		"_payload_read_by_user_id":       payload + `->'payload'->'read_by_user_id'`,

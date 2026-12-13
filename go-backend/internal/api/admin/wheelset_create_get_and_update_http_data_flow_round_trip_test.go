@@ -30,7 +30,7 @@ func TestWheelsetCreateGetAndUpdateHTTPRequestsPreserveProductLevelSpecification
 		"product_type":                    product.ProductTypeWheelset,
 		"product_category_id":             wheelsetCategory.ID,
 		"wheelset_specification": map[string]any{
-			"schema_version": 4,
+			"schema_version": 5,
 			"riding_uses":    []string{"gravel", "touring-bikepacking"},
 			"front_wheel": map[string]any{
 				"wheel_size": "700C", "spoke_hole_count": 24, "left_side_lacing_pattern": "2x", "right_side_lacing_pattern": "3x", "rim_material": "carbon fiber", "hub_material": "aluminum", "spoke_material": "stainless steel",
@@ -74,7 +74,7 @@ func TestWheelsetCreateGetAndUpdateHTTPRequestsPreserveProductLevelSpecification
 		"manufacturer_product_identifier": "WHEELSET-MANUFACTURER-HTTP-002",
 		"standard_product_identifier":     " 036000291452 ",
 		"wheelset_specification": map[string]any{
-			"schema_version": 4,
+			"schema_version": 5,
 			"riding_uses":    []string{"gravel", "touring-bikepacking"},
 			"front_wheel": map[string]any{
 				"wheel_size": "700C", "spoke_hole_count": 24, "left_side_lacing_pattern": "2x", "right_side_lacing_pattern": "3x",
@@ -120,7 +120,7 @@ func TestWheelsetCreateGetAndUpdateHTTPRequestsPreserveProductLevelSpecification
 func TestWheelsetCreateHTTPRequestRejectsUnknownSpecificationFields(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 	router, _, wheelsetCategory := createWheelsetHTTPDataFlowTestRouter(t)
-	body := []byte(`{"merchant_product_identifier":"WHEELSET-MERCHANT-UNKNOWN-001","manufacturer_product_identifier":"WHEELSET-MANUFACTURER-UNKNOWN-001","product_type":"wheelset","product_category_id":` + strconv.FormatUint(uint64(wheelsetCategory.ID), 10) + `,"wheelset_specification":{"schema_version":4,"riding_uses":["gravel"],"front_wheel":{"wheel_size":"700C","spoke_hole_count":24,"left_side_lacing_pattern":"2x","right_side_lacing_pattern":"2x","unsupported_engineering_field":"value"},"rear_wheel":{"wheel_size":"700C","spoke_hole_count":28,"left_side_lacing_pattern":"3x","right_side_lacing_pattern":"3x"}},"name":"Unknown field wheelset","slug":"unknown-field-wheelset","currency":"USD","locale":"en","status":"active"}`)
+	body := []byte(`{"merchant_product_identifier":"WHEELSET-MERCHANT-UNKNOWN-001","manufacturer_product_identifier":"WHEELSET-MANUFACTURER-UNKNOWN-001","product_type":"wheelset","product_category_id":` + strconv.FormatUint(uint64(wheelsetCategory.ID), 10) + `,"wheelset_specification":{"schema_version":5,"riding_uses":["gravel"],"front_wheel":{"wheel_size":"700C","spoke_hole_count":24,"left_side_lacing_pattern":"2x","right_side_lacing_pattern":"2x","unsupported_engineering_field":"value"},"rear_wheel":{"wheel_size":"700C","spoke_hole_count":28,"left_side_lacing_pattern":"3x","right_side_lacing_pattern":"3x"}},"name":"Unknown field wheelset","slug":"unknown-field-wheelset","currency":"USD","locale":"en","status":"active"}`)
 	response := executeWheelsetHTTPDataFlowRequest(t, router, http.MethodPost, "/products", body)
 	require.Equal(t, http.StatusBadRequest, response.Code, response.Body.String())
 }

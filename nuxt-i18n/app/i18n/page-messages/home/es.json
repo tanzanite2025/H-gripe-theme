@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "¿Listo para construir su próximo set?",
+    "title": "¿Listo para elegir sus productos favoritos?",
     "subtitle": "Explore nuestros productos ahora o explore la galería para ver más versiones y detalles.",
     "primary": "Comercio",
     "secondary": "Galería",
-    "availableForWork": "Disponible para trabajar"
+    "readyToRide": "Listos para rodar"
   },
   "wheelsetStandards": {
     "eyebrow": "Estándares de juego de ruedas",

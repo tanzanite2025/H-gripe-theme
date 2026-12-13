@@ -1,5 +1,9 @@
 import assert from 'node:assert/strict'
-import { reconcileCustomerServiceMessagesByStableServerAndClientIds } from '../app/composables/chat/reconcileCustomerServiceMessagesByStableServerAndClientIds'
+import {
+  latestPersistedCustomerServiceAgentMessageID,
+  markCustomerServiceAgentMessagesReadThroughCursor,
+  reconcileCustomerServiceMessagesByStableServerAndClientIds,
+} from '../app/composables/chat/reconcileCustomerServiceMessagesByStableServerAndClientIds'
 
 const normalizeServerMessage = (message: Record<string, any>) => ({
   ...message,
@@ -51,5 +55,27 @@ const preservesUnrelatedLocalMessage = reconcileCustomerServiceMessagesByStableS
   normalizeServerMessage,
 )
 assert.deepEqual(preservesUnrelatedLocalMessage.map((message) => message.id), ['84', 'local-unrelated-message'])
+
+const previouslyReadAgentMessage = {
+  ...persistedServerMessage,
+  is_agent: true,
+  is_read: true,
+}
+const reconciledPreviouslyReadAgentMessage = reconcileCustomerServiceMessagesByStableServerAndClientIds(
+  [previouslyReadAgentMessage],
+  [{ ...persistedServerMessage, is_agent: true }],
+  normalizeServerMessage,
+)
+assert.equal(reconciledPreviouslyReadAgentMessage[0]?.is_read, true)
+
+const cursorReadMessages = [
+  { id: '9007199254740993', is_agent: true, is_read: false },
+  { id: '9007199254740994', is_agent: false, is_read: false },
+  { id: '9007199254740995', is_agent: true, is_read: false },
+  { id: 'local-failed-message', is_agent: true, is_read: false, sync_state: 'failed' },
+]
+assert.equal(latestPersistedCustomerServiceAgentMessageID(cursorReadMessages), '9007199254740995')
+assert.equal(markCustomerServiceAgentMessagesReadThroughCursor(cursorReadMessages, '9007199254740993'), true)
+assert.deepEqual(cursorReadMessages.map((message) => message.is_read), [true, false, false, false])
 
 console.log('Customer-service persisted-message reconciliation checks passed.')

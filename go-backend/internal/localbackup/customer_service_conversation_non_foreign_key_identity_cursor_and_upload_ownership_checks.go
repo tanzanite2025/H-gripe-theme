@@ -131,6 +131,36 @@ func (graph *moduleRecoveryRowDependencyGraph) inspectCustomerServiceInboxReadCu
 			}
 		}
 	}
+	var customerCursorKeys []map[string]json.RawMessage
+	var customerCursorTickets []*moduleRecoveryDependencyRow
+	for _, conversation := range graph.Rows["tickets"] {
+		if conversation.referenceColumnText("category") != "customer_service" || conversation.referenceColumnText("customer_last_read_message_id") == "" || conversation.referenceColumnText("customer_last_read_message_id") == "0" {
+			continue
+		}
+		customerCursorKeys = append(customerCursorKeys, map[string]json.RawMessage{"id": conversation.Values["customer_last_read_message_id"]})
+		customerCursorTickets = append(customerCursorTickets, conversation)
+	}
+	for start := 0; start < len(customerCursorKeys) && !graph.Exhausted; start += 200 {
+		end := min(start+200, len(customerCursorKeys))
+		messages, err := graph.readRowsMatchingReferenceKeys(ctx, "ticket_messages", []string{"id"}, customerCursorKeys[start:end], end-start)
+		if err != nil {
+			return err
+		}
+		if graph.Exhausted {
+			break
+		}
+		found := map[string]*moduleRecoveryDependencyRow{}
+		for _, message := range messages {
+			found[message.Identity] = message
+		}
+		for index := start; index < end; index++ {
+			conversation := customerCursorTickets[index]
+			message := found[moduleRecoveryDependencyRowKey(customerCursorKeys[index], []string{"id"})]
+			if message == nil || message.referenceColumnText("ticket_id") != conversation.referenceColumnText("id") || message.referenceColumnText("is_staff") != "true" || message.referenceColumnText("is_internal") == "true" {
+				graph.Report.recordIssue("customer_read_cursor_outside_conversation", "blocking", graph.Side, "tickets", moduleRecoveryDependencyRowPublicIdentity(conversation, graph.Observation.PrimaryKeys["tickets"]), "客户阅读位置指向缺失、内部或其他会话的客服消息，不能直接恢复该游标。")
+			}
+		}
+	}
 	return nil
 }
 

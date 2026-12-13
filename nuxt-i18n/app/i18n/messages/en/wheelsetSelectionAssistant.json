@@ -4,6 +4,9 @@
   "question": {
     "back": "Back"
   },
+  "optionHelp": {
+    "trigger": "View details about {option}"
+  },
   "axleQuestion": {
     "unknown": "I don't know"
   },

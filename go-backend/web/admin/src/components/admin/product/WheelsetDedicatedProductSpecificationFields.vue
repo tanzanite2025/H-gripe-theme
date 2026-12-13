@@ -61,6 +61,17 @@
           <AdminFormField label="BSD（mm）"><Input v-model="specification.rear_wheel.bead_seat_diameter_mm" type="number" min="0.01" step="any" /></AdminFormField>
           <AdminFormField label="车圈材质"><Input v-model="specification.rear_wheel.rim_material" maxlength="120" /></AdminFormField>
           <AdminFormField label="花鼓材质"><Input v-model="specification.rear_wheel.hub_material" maxlength="120" /></AdminFormField>
+          <AdminFormField label="后花鼓驱动啮合结构" description-on-demand description="按后花鼓内部实际的驱动啮合零件选择。棘轮齿数和塔基接口不是该结构分类。没有制造商资料时可留空。">
+            <Select :model-value="specification.rear_hub_drive_mechanism || '__unspecified__'" :disabled="locked" @update:model-value="updateRearHubDriveMechanism">
+              <SelectTrigger class="w-full"><SelectValue placeholder="未提供" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="__unspecified__">未提供</SelectItem>
+                <SelectItem v-for="option in rearHubDriveMechanismOptions" :key="option.value" :value="option.value">
+                  {{ option.label }}
+                </SelectItem>
+              </SelectContent>
+            </Select>
+          </AdminFormField>
           <AdminFormField label="辐条材质"><Input v-model="specification.rear_wheel.spoke_material" maxlength="120" /></AdminFormField>
           <AdminFormField label="制动接口"><Input v-model="specification.rear_wheel.brake_interface" maxlength="80" placeholder="Center Lock / 6-bolt / rim brake" /></AdminFormField>
           <AdminFormField label="胎圈结构"><Input v-model="specification.rear_wheel.rim_profile" maxlength="80" placeholder="Hooked / Hookless" /></AdminFormField>
@@ -94,17 +105,21 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted } from 'vue'
+import { onMounted, toRef } from 'vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import { Input } from '@/components/ui/input'
-import type { WheelsetSpecificationForm } from '@/modules/product/wheelsetDedicatedProductSpecificationFormValuesAndValidation'
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
+import {
+  WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES,
+  type WheelsetSpecificationForm,
+} from '@/modules/product/wheelsetDedicatedProductSpecificationFormValuesAndValidation'
 import { refreshProductRidingUseChoices, useProductRidingUseCatalog } from '@/modules/product/productRidingUseCatalog'
 
 const { choices: productRidingUseFormChoices } = useProductRidingUseCatalog()
 onMounted(() => { void refreshProductRidingUseChoices().catch(() => undefined) })
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   specification: WheelsetSpecificationForm
   locked?: boolean
   error?: string
@@ -112,4 +127,18 @@ withDefaults(defineProps<{
   locked: false,
   error: '',
 })
+const specification = toRef(props, 'specification')
+
+const rearHubDriveMechanismOptions = [
+  { value: WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES[0], label: '棘爪式' },
+  { value: WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES[1], label: '齿环棘轮式' },
+  { value: WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES[2], label: 'Sprag 楔块离合式' },
+  { value: WHEELSET_REAR_HUB_DRIVE_MECHANISM_VALUES[3], label: '其他结构' },
+]
+
+const updateRearHubDriveMechanism = (value: string) => {
+  specification.value.rear_hub_drive_mechanism = value === '__unspecified__'
+    ? ''
+    : value as WheelsetSpecificationForm['rear_hub_drive_mechanism']
+}
 </script>

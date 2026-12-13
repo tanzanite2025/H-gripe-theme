@@ -203,11 +203,11 @@
     }
   },
   "finalCta": {
-    "title": "다음 세트를 만들 준비가 되셨나요?",
+    "title": "마음에 드는 제품을 고를 준비가 되셨나요?",
     "subtitle": "지금 제품을 찾아보거나 갤러리를 탐색하여 더 많은 빌드와 세부 정보를 확인하세요.",
     "primary": "가게",
     "secondary": "갱도",
-    "availableForWork": "업무에 사용 가능"
+    "readyToRide": "라이딩 준비 완료"
   },
   "wheelsetStandards": {
     "eyebrow": "휠셋 표준",

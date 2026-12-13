@@ -28,6 +28,7 @@ export interface ShopProductReviewSummary {
 export interface ShopProduct {
   id: number
   productId: number
+  productType?: string
   defaultVariantId: number | null
   title: string
   description?: string
@@ -51,6 +52,7 @@ export interface ShopProduct {
   availability: ShopProductAvailability
   productCategoryId?: number
   productCategorySlug?: string
+  wheelsetSpecification?: import('~/types/productDetail').WheelsetProductSpecification
   spokeRepairKitModelCount?: number
   brand?: ShopProductBrand | null
   productSpecificationTemplate?: ShopProductSpecificationTemplate | null
@@ -106,6 +108,7 @@ export interface ShopProductSpecDefinition {
 export interface ShopProductVariant {
   manufacturer_product_identifier?: string
   standard_product_identifier?: string
+  carbon_rim_specification?: import('~/types/productDetail').CarbonRimVariantSpecification
   wheelset_variant_specification?: import('~/types/productDetail').WheelsetVariantSpecification
   axle_interface_standards?: import('~/types/productDetail').BicycleAxleInterfaceStandardReference[]
   hub_variant_specification?: import('~/types/productDetail').HubVariantSpecification
@@ -456,6 +459,9 @@ const normalizeVariant = (
   return {
     manufacturer_product_identifier: String(variant?.manufacturer_product_identifier || '').trim() || undefined,
     standard_product_identifier: String(variant?.standard_product_identifier || '').trim() || undefined,
+    ...(variant?.carbon_rim_specification && typeof variant.carbon_rim_specification === 'object'
+      ? { carbon_rim_specification: variant.carbon_rim_specification }
+      : {}),
     id,
     ...(variant?.hub_variant_specification && typeof variant.hub_variant_specification === 'object'
       ? { hub_variant_specification: variant.hub_variant_specification }
@@ -538,6 +544,7 @@ export const normalizeShopProduct = (
   return {
     id,
     productId: id,
+    productType: String(item?.product_type || '').trim().toLowerCase() || undefined,
     defaultVariantId: toOptionalPositiveNumber(item?.default_variant_id ?? defaultVariant?.id),
     title: String(item?.title || item?.name || ''),
     description: item?.excerpt || item?.short_description || item?.description || undefined,
@@ -561,6 +568,9 @@ export const normalizeShopProduct = (
     availability: normalizeAvailability(item?.availability),
     ...(productCategoryId ? { productCategoryId } : {}),
     ...(productCategorySlug ? { productCategorySlug } : {}),
+    ...(item?.wheelset_specification && typeof item.wheelset_specification === 'object'
+      ? { wheelsetSpecification: item.wheelset_specification }
+      : {}),
     ...(spokeRepairKitModelCount > 0 ? { spokeRepairKitModelCount } : {}),
     brand: item?.brand?.name
       ? {
