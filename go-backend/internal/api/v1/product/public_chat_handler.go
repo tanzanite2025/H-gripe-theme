@@ -24,6 +24,7 @@ func (h *Handler) ListPublicChatProducts(c *gin.Context) {
 	locale := publicContext.Locale
 	keyword := strings.TrimSpace(c.Query("keyword"))
 	categorySlug := strings.TrimSpace(c.Query("product_category"))
+	ridingUse := strings.TrimSpace(c.Query("riding_use"))
 	brandSlug := strings.TrimSpace(c.Query("brand"))
 	priceMin := parseOptionalMinorQuery(c, "price_min_minor")
 	priceMax := parseOptionalMinorQuery(c, "price_max_minor")
@@ -46,6 +47,7 @@ func (h *Handler) ListPublicChatProducts(c *gin.Context) {
 		Locale:        locale,
 		Keyword:       keyword,
 		CategorySlug:  categorySlug,
+		RidingUse:     ridingUse,
 		BrandSlug:     brandSlug,
 		PriceMin:      priceMin,
 		PriceMax:      priceMax,

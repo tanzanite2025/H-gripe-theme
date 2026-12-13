@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Lihat butiran",
       "contactSupportPrompt": "Ada soalan tentang pembelian? Hubungi kami.",
       "contactSupportAction": "Hubungi sokongan",
+      "quickLinks": {
+        "warrantyTitle": "Polisi waranti",
+        "companyTitle": "Tentang kami",
+        "wheelBuildingTitle": "Pemasangan roda dan pemeriksaan kualiti",
+        "spokeCalculatorTitle": "Kalkulator panjang jejari",
+        "viewAction": "Lihat",
+        "calculateAction": "Kira"
+      },
       "options": {
         "products": "Produk",
         "faq": "Soalan Lazim",

@@ -1200,6 +1200,14 @@
       "afterSalesAction": "عرض التفاصيل",
       "contactSupportPrompt": "هل لديك أسئلة حول الشراء؟ تواصل معنا.",
       "contactSupportAction": "تواصل مع الدعم",
+      "quickLinks": {
+        "warrantyTitle": "سياسة الضمان",
+        "companyTitle": "من نحن",
+        "wheelBuildingTitle": "تجميع العجلات وفحص الجودة",
+        "spokeCalculatorTitle": "حاسبة طول الأسلاك",
+        "viewAction": "عرض",
+        "calculateAction": "احسب"
+      },
       "options": {
         "products": "المنتجات",
         "faq": "الأسئلة الشائعة",

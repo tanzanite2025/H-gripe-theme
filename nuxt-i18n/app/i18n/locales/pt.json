@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Ver detalhes",
       "contactSupportPrompt": "Tem dúvidas sobre uma compra? Contacte-nos.",
       "contactSupportAction": "Contactar o suporte",
+      "quickLinks": {
+        "warrantyTitle": "Política de garantia",
+        "companyTitle": "Sobre nós",
+        "wheelBuildingTitle": "Montagem de rodas e controlo de qualidade",
+        "spokeCalculatorTitle": "Calculadora de comprimento de raios",
+        "viewAction": "Ver",
+        "calculateAction": "Calcular"
+      },
       "options": {
         "products": "Produtos",
         "faq": "Perguntas frequentes",

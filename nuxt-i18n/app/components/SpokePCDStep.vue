@@ -126,6 +126,21 @@
               :options="props.options"
               layout="inline"
             />
+
+            <button
+              v-if="activeWheelSide === 'front'"
+              type="button"
+              class="spoke-pcd-step__continue-to-rear-button"
+              aria-controls="spoke-pcd-rear-wheel-card"
+              @click="showRearWheelDataEntry"
+            >
+              <span>
+                {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepNext', '下一步') }}
+                ·
+                {{ t('resourcesSpokeCalculator.calculator.rearWheel', '后轮') }}
+              </span>
+              <span aria-hidden="true">→</span>
+            </button>
           </div>
         </fieldset>
 
@@ -238,7 +253,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, nextTick, ref } from 'vue'
 import { useI18n } from '#imports'
 import type { HubGeometry } from '~/data/spoke-calculator/database'
 import type {
@@ -304,6 +319,12 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
     ...(props.rearGeometry ?? emptyGeometry()),
     [field]: readNumber(event),
   })
+}
+
+const showRearWheelDataEntry = async () => {
+  activeWheelSide.value = 'rear'
+  await nextTick()
+  document.getElementById('spoke-pcd-rear-left')?.focus({ preventScroll: true })
 }
 </script>
 
@@ -472,6 +493,10 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   line-height: 1.25;
 }
 
+.spoke-pcd-step__continue-to-rear-button {
+  display: none;
+}
+
 .spoke-pcd-step__unit-field {
   display: flex;
   align-items: center;
@@ -586,6 +611,39 @@ const updateRearGeometry = (field: GeometryField, event: Event) => {
   .spoke-pcd-step__wheel-card--inactive-mobile {
     visibility: hidden;
     pointer-events: none;
+  }
+
+  .spoke-pcd-step__continue-to-rear-button {
+    display: flex;
+    grid-column: 1 / -1;
+    width: 100%;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 4px;
+    padding: 11px 16px;
+    border: 1px solid var(--pcd-step-accent);
+    border-radius: 9999px;
+    background: var(--pcd-step-accent);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+  }
+
+  .spoke-pcd-step__continue-to-rear-button:hover {
+    background: #047857;
+    box-shadow: 0 6px 14px rgba(5, 150, 105, 0.16);
+    transform: translateY(-1px);
+  }
+
+  .spoke-pcd-step__continue-to-rear-button:focus-visible {
+    outline: 2px solid var(--pcd-step-accent);
+    outline-offset: 3px;
   }
 }
 </style>

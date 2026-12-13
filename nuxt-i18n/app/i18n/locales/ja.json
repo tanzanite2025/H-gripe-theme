@@ -1200,6 +1200,14 @@
       "afterSalesAction": "詳しく見る",
       "contactSupportPrompt": "購入についてご不明な点がありますか？お気軽にお問い合わせください。",
       "contactSupportAction": "サポートに問い合わせる",
+      "quickLinks": {
+        "warrantyTitle": "保証ポリシー",
+        "companyTitle": "会社紹介",
+        "wheelBuildingTitle": "ホイール組み立てと品質検査",
+        "spokeCalculatorTitle": "スポーク長計算機",
+        "viewAction": "見る",
+        "calculateAction": "計算する"
+      },
       "options": {
         "products": "商品",
         "faq": "よくある質問",

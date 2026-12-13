@@ -1200,6 +1200,14 @@
       "afterSalesAction": "विवरण देखें",
       "contactSupportPrompt": "खरीदारी से जुड़ा कोई सवाल है? हमसे संपर्क करें।",
       "contactSupportAction": "सहायता से संपर्क करें",
+      "quickLinks": {
+        "warrantyTitle": "वारंटी नीति",
+        "companyTitle": "हमारे बारे में",
+        "wheelBuildingTitle": "व्हील निर्माण और गुणवत्ता जांच",
+        "spokeCalculatorTitle": "स्पोक लंबाई कैलकुलेटर",
+        "viewAction": "देखें",
+        "calculateAction": "गणना करें"
+      },
       "options": {
         "products": "उत्पाद",
         "faq": "अक्सर पूछे जाने वाले प्रश्न",

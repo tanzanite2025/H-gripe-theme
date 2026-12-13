@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Подробнее",
       "contactSupportPrompt": "Есть вопросы о покупке? Свяжитесь с нами.",
       "contactSupportAction": "Связаться с поддержкой",
+      "quickLinks": {
+        "warrantyTitle": "Гарантийная политика",
+        "companyTitle": "О компании",
+        "wheelBuildingTitle": "Сборка и контроль качества колёс",
+        "spokeCalculatorTitle": "Калькулятор длины спиц",
+        "viewAction": "Подробнее",
+        "calculateAction": "Рассчитать"
+      },
       "options": {
         "products": "Товары",
         "faq": "Частые вопросы",

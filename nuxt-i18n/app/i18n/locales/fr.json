@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Voir les détails",
       "contactSupportPrompt": "Des questions sur un achat ? Contactez-nous.",
       "contactSupportAction": "Contacter l’assistance",
+      "quickLinks": {
+        "warrantyTitle": "Politique de garantie",
+        "companyTitle": "À propos",
+        "wheelBuildingTitle": "Montage des roues et contrôle qualité",
+        "spokeCalculatorTitle": "Calculateur de longueur de rayons",
+        "viewAction": "Voir",
+        "calculateAction": "Calculer"
+      },
       "options": {
         "products": "Produits",
         "faq": "FAQ",

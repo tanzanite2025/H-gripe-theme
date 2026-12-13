@@ -25,72 +25,93 @@
           class="global-content-navigation-transition-overlay__inner"
           :style="panelStyle"
         >
-          <div
-            class="global-content-navigation-transition-overlay__options"
-            role="group"
-            :aria-label="$t(
-              'header.globalNavigationTransition.optionsLabel',
-              'Choose a destination',
-            )"
-          >
-            <button
-              v-for="option in options"
-              :key="option.id"
-              type="button"
-              class="global-content-navigation-transition-overlay__option"
-              @click="emit('select', option.id)"
+          <div class="global-content-navigation-transition-overlay__content">
+            <div
+              class="global-content-navigation-transition-overlay__options"
+              role="group"
+              :aria-label="$t(
+                'header.globalNavigationTransition.optionsLabel',
+                'Choose a destination',
+              )"
             >
+              <button
+                v-for="option in options"
+                :key="option.id"
+                type="button"
+                class="global-content-navigation-transition-overlay__option"
+                @click="emit('select', option.id)"
+              >
+                <span class="global-content-navigation-transition-overlay__icon" aria-hidden="true">
+                  <Icon :name="option.icon" />
+                </span>
+                <span class="global-content-navigation-transition-overlay__copy">
+                  <span class="global-content-navigation-transition-overlay__label">
+                    {{ $t(option.labelKey, option.fallback) }}
+                  </span>
+                  <span class="global-content-navigation-transition-overlay__description">
+                    {{ $t(option.descriptionKey, option.descriptionFallback) }}
+                  </span>
+                </span>
+              </button>
+            </div>
+
+            <div class="global-content-navigation-transition-overlay__after-sales">
               <span class="global-content-navigation-transition-overlay__icon" aria-hidden="true">
-                <Icon :name="option.icon" />
+                <Icon name="lucide:shield-check" />
               </span>
               <span class="global-content-navigation-transition-overlay__copy">
                 <span class="global-content-navigation-transition-overlay__label">
-                  {{ $t(option.labelKey, option.fallback) }}
-                </span>
-                <span class="global-content-navigation-transition-overlay__description">
-                  {{ $t(option.descriptionKey, option.descriptionFallback) }}
+                  {{ $t('header.globalNavigationTransition.afterSalesTitle', 'After-sales support') }}
                 </span>
               </span>
-            </button>
-          </div>
+              <NuxtLink
+                :to="localePath('/support/after-sales')"
+                class="global-content-navigation-transition-overlay__after-sales-link"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {{ $t('header.globalNavigationTransition.afterSalesAction', 'View details') }}
+                <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+              </NuxtLink>
+            </div>
 
-          <div class="global-content-navigation-transition-overlay__after-sales">
-            <span class="global-content-navigation-transition-overlay__icon" aria-hidden="true">
-              <Icon name="lucide:shield-check" />
-            </span>
-            <span class="global-content-navigation-transition-overlay__copy">
-              <span class="global-content-navigation-transition-overlay__label">
-                {{ $t('header.globalNavigationTransition.afterSalesTitle', 'After-sales support') }}
-              </span>
-              <span class="global-content-navigation-transition-overlay__description">
-                {{ $t('header.globalNavigationTransition.afterSalesDescription', 'Read about returns, warranty, and after-sales service.') }}
-              </span>
-            </span>
-            <NuxtLink
-              :to="localePath('/support/after-sales')"
-              class="global-content-navigation-transition-overlay__after-sales-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {{ $t('header.globalNavigationTransition.afterSalesAction', 'View details') }}
-              <Icon name="lucide:arrow-up-right" aria-hidden="true" />
-            </NuxtLink>
-          </div>
+            <div class="global-content-navigation-transition-overlay__quick-links">
+              <NuxtLink
+                v-for="link in quickLinks"
+                :key="link.id"
+                :to="localePath(link.to)"
+                class="global-content-navigation-transition-overlay__quick-link"
+              >
+                <span class="global-content-navigation-transition-overlay__icon" aria-hidden="true">
+                  <Icon :name="link.icon" />
+                </span>
+                <span class="global-content-navigation-transition-overlay__quick-link-copy">
+                  <span class="global-content-navigation-transition-overlay__label">
+                    {{ $t(link.labelKey, link.labelFallback) }}
+                  </span>
+                </span>
+                <span class="global-content-navigation-transition-overlay__quick-link-action">
+                  {{ $t(link.actionKey, link.actionFallback) }}
+                  <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+                </span>
+              </NuxtLink>
+            </div>
 
-          <div class="global-content-navigation-transition-overlay__contact-help">
-            <span class="global-content-navigation-transition-overlay__contact-prompt">
-              <Icon name="lucide:messages-square" aria-hidden="true" />
-              {{ $t('header.globalNavigationTransition.contactSupportPrompt', 'Questions about buying? Contact us.') }}
-            </span>
-            <button
-              type="button"
-              class="global-content-navigation-transition-overlay__contact-button"
-              aria-haspopup="dialog"
-              @click="emit('contact-service')"
-            >
-              {{ $t('header.globalNavigationTransition.contactSupportAction', 'Contact support') }}
-              <Icon name="lucide:arrow-up-right" aria-hidden="true" />
-            </button>
+            <div class="global-content-navigation-transition-overlay__contact-help">
+              <span class="global-content-navigation-transition-overlay__contact-prompt">
+                <Icon name="lucide:messages-square" aria-hidden="true" />
+                {{ $t('header.globalNavigationTransition.contactSupportPrompt', 'Questions about buying? Contact us.') }}
+              </span>
+              <button
+                type="button"
+                class="global-content-navigation-transition-overlay__contact-button"
+                aria-haspopup="dialog"
+                @click="emit('contact-service')"
+              >
+                {{ $t('header.globalNavigationTransition.contactSupportAction', 'Contact support') }}
+                <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+              </button>
+            </div>
           </div>
         </div>
       </section>
@@ -165,6 +186,45 @@ const options: GlobalContentNavigationOption[] = [
     fallback: 'Blog',
     descriptionKey: 'header.globalNavigationTransition.options.blogDescription',
     descriptionFallback: 'Browse articles and topics in our blog.',
+  },
+]
+
+const quickLinks = [
+  {
+    id: 'warranty',
+    icon: 'lucide:badge-check',
+    to: '/support/warranty',
+    labelKey: 'header.globalNavigationTransition.quickLinks.warrantyTitle',
+    labelFallback: 'Warranty policy',
+    actionKey: 'header.globalNavigationTransition.quickLinks.viewAction',
+    actionFallback: 'View',
+  },
+  {
+    id: 'company',
+    icon: 'lucide:building-2',
+    to: '/company/about',
+    labelKey: 'header.globalNavigationTransition.quickLinks.companyTitle',
+    labelFallback: 'About us',
+    actionKey: 'header.globalNavigationTransition.quickLinks.viewAction',
+    actionFallback: 'View',
+  },
+  {
+    id: 'wheel-building-quality',
+    icon: 'lucide:clipboard-check',
+    to: '/technology/wheel-building-quality-checks',
+    labelKey: 'header.globalNavigationTransition.quickLinks.wheelBuildingTitle',
+    labelFallback: 'Wheel building & QC',
+    actionKey: 'header.globalNavigationTransition.quickLinks.viewAction',
+    actionFallback: 'View',
+  },
+  {
+    id: 'spoke-length-calculator',
+    icon: 'lucide:calculator',
+    to: '/tools/spoke-length-calculator',
+    labelKey: 'header.globalNavigationTransition.quickLinks.spokeCalculatorTitle',
+    labelFallback: 'Spoke length calculator',
+    actionKey: 'header.globalNavigationTransition.quickLinks.calculateAction',
+    actionFallback: 'Calculate',
   },
 ]
 
@@ -325,6 +385,8 @@ onBeforeUnmount(() => {
     transparent
   );
   width: min(24rem, calc(100vw - 1.5rem));
+  max-height: calc(100dvh - 1.5rem);
+  overflow: visible;
   position: absolute;
   z-index: 1;
   padding: 0.75rem;
@@ -335,6 +397,12 @@ onBeforeUnmount(() => {
     0 20px 54px rgba(20, 32, 43, 0.16),
     0 0 0 4px rgba(5, 150, 105, 0.08);
   pointer-events: auto;
+}
+
+.global-content-navigation-transition-overlay__content {
+  max-height: calc(100dvh - 3rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .global-content-navigation-transition-overlay__inner::after {
@@ -359,11 +427,11 @@ onBeforeUnmount(() => {
 
 .global-content-navigation-transition-overlay__after-sales {
   display: flex;
-  min-height: 4.5rem;
+  min-height: 3.75rem;
   align-items: center;
   gap: 0.65rem;
-  margin-top: 0.65rem;
-  padding: 0.75rem;
+  margin-top: 0.5rem;
+  padding: 0.55rem 0.75rem;
   border-radius: 0.75rem;
   background: var(--global-navigation-panel-surface-raised);
   box-shadow: 0 8px 20px rgba(20, 32, 43, 0.08);
@@ -371,9 +439,12 @@ onBeforeUnmount(() => {
 
 .global-content-navigation-transition-overlay__after-sales-link {
   display: inline-flex;
-  flex: 0 0 auto;
+  width: 6.5rem;
+  box-sizing: border-box;
+  flex: 0 0 6.5rem;
   align-items: center;
   justify-content: center;
+  margin-left: auto;
   gap: 0.25rem;
   min-height: 2.25rem;
   padding: 0.45rem 0.6rem;
@@ -395,6 +466,72 @@ onBeforeUnmount(() => {
 .global-content-navigation-transition-overlay__after-sales-link:hover,
 .global-content-navigation-transition-overlay__after-sales-link:focus-visible {
   background: var(--tz-site-accent-strong, #047857);
+}
+
+.global-content-navigation-transition-overlay__after-sales .global-content-navigation-transition-overlay__label,
+.global-content-navigation-transition-overlay__quick-link .global-content-navigation-transition-overlay__label {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.global-content-navigation-transition-overlay__quick-links {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.4rem;
+  margin-top: 0.45rem;
+}
+
+.global-content-navigation-transition-overlay__quick-link {
+  display: flex;
+  min-width: 0;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 0;
+  background: var(--global-navigation-panel-surface-raised);
+  box-shadow: 0 8px 20px rgba(20, 32, 43, 0.08);
+  color: var(--tz-text-primary);
+  text-decoration: none;
+  transition:
+    background-color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.global-content-navigation-transition-overlay__quick-link:hover,
+.global-content-navigation-transition-overlay__quick-link:focus-visible {
+  background: var(--tz-surface-muted);
+  transform: translateY(-1px);
+}
+
+.global-content-navigation-transition-overlay__quick-link-copy {
+  min-width: 0;
+}
+
+.global-content-navigation-transition-overlay__quick-link-action {
+  display: inline-flex;
+  width: 6.5rem;
+  box-sizing: border-box;
+  flex: 0 0 6.5rem;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  margin-left: auto;
+  gap: 0.2rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 999px;
+  background: var(--tz-site-accent, #059669);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.global-content-navigation-transition-overlay__quick-link-action :deep(svg) {
+  width: 0.8rem;
+  height: 0.8rem;
 }
 
 .global-content-navigation-transition-overlay__contact-help {
@@ -472,11 +609,11 @@ onBeforeUnmount(() => {
   justify-content: flex-start;
   gap: 0.65rem;
   overflow: hidden;
-  border: 0;
+  border: 1px solid var(--tz-action-primary, #0f172a);
   border-radius: 0.75rem;
-  background: var(--global-navigation-panel-surface-raised);
+  background: var(--tz-action-primary, #0f172a);
   box-shadow: 0 8px 20px rgba(20, 32, 43, 0.08);
-  color: var(--tz-text-primary);
+  color: var(--tz-action-primary-foreground, #ffffff);
   padding: 0.75rem;
   font-size: 14px;
   font-weight: 800;
@@ -490,8 +627,13 @@ onBeforeUnmount(() => {
 
 .global-content-navigation-transition-overlay__option:hover,
 .global-content-navigation-transition-overlay__option:focus-visible {
-  background: var(--tz-surface-muted);
+  border-color: var(--tz-action-primary-hover, #1e293b);
+  background: var(--tz-action-primary-hover, #1e293b);
   transform: translateY(-1px);
+}
+
+.global-content-navigation-transition-overlay__option .global-content-navigation-transition-overlay__description {
+  color: rgba(255, 255, 255, 0.76);
 }
 
 .global-content-navigation-transition-overlay__icon {
@@ -538,8 +680,6 @@ onBeforeUnmount(() => {
   .global-content-navigation-transition-overlay__inner {
     width: calc(100% - 2px);
     max-height: calc(100dvh - 1.5rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
     padding: 0.65rem;
   }
 
@@ -571,13 +711,27 @@ onBeforeUnmount(() => {
   }
 
   .global-content-navigation-transition-overlay__after-sales {
-    min-height: 4.15rem;
+    min-height: 3.5rem;
     gap: 0.4rem;
-    margin-top: 0.55rem;
-    padding: 0.55rem;
+    margin-top: 0.45rem;
+    padding: 0.45rem 0.55rem;
   }
 
   .global-content-navigation-transition-overlay__after-sales-link {
+    width: 6.5rem;
+    min-height: 2rem;
+    padding: 0.4rem 0.45rem;
+    font-size: 11px;
+  }
+
+  .global-content-navigation-transition-overlay__quick-link {
+    min-height: 3.5rem;
+    gap: 0.4rem;
+    padding: 0.45rem 0.55rem;
+  }
+
+  .global-content-navigation-transition-overlay__quick-link-action {
+    width: 6.5rem;
     min-height: 2rem;
     padding: 0.4rem 0.45rem;
     font-size: 11px;

@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Visa information",
       "contactSupportPrompt": "Frågor om ett köp? Kontakta oss.",
       "contactSupportAction": "Kontakta supporten",
+      "quickLinks": {
+        "warrantyTitle": "Garantivillkor",
+        "companyTitle": "Om oss",
+        "wheelBuildingTitle": "Hjulbygge och kvalitetskontroll",
+        "spokeCalculatorTitle": "Ekerlängdskalkylator",
+        "viewAction": "Visa",
+        "calculateAction": "Beräkna"
+      },
       "options": {
         "products": "Produkter",
         "faq": "Vanliga frågor",

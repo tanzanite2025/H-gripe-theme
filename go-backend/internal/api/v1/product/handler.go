@@ -78,6 +78,7 @@ func (h *Handler) ListProducts(c *gin.Context) {
 	locale := publicContext.Locale
 	featured := c.Query("featured") == "true"
 	categorySlug := strings.TrimSpace(c.Query("product_category"))
+	ridingUse := strings.TrimSpace(c.Query("riding_use"))
 	rawProductID, productIDSpecified := c.GetQuery("product_id")
 	parsedProductID := parsePublicProductID(rawProductID)
 	specFilters := parseSpecFilterQuery(c)
@@ -93,7 +94,7 @@ func (h *Handler) ListProducts(c *gin.Context) {
 	var products []productdomain.Product
 	var total int64
 	var err error
-	if categorySlug == "" && !productIDSpecified && len(specFilters) == 0 {
+	if categorySlug == "" && !productIDSpecified && len(specFilters) == 0 && ridingUse == "" {
 		products, total, err = h.productService.ListPublic(
 			locale,
 			featured,
@@ -109,6 +110,7 @@ func (h *Handler) ListProducts(c *gin.Context) {
 			Locale:             locale,
 			Featured:           featuredFilter,
 			CategorySlug:       categorySlug,
+			RidingUse:          ridingUse,
 			ProductID:          parsedProductID,
 			ProductIDSpecified: productIDSpecified,
 			PriceCurrency:      publicContext.DisplayCurrency,

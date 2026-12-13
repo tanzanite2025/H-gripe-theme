@@ -17,9 +17,24 @@
         class="spoke-calculator__setting-field"
         :class="{ 'spoke-calculator__setting-field--inline': props.layout === 'inline' }"
       >
-        <label :for="fieldId('topology')" class="block text-[14px] font-medium tz-text-secondary">
-          {{ t('resourcesSpokeCalculator.calculator.buildSettings.topology') }}
-        </label>
+        <div class="spoke-calculator__topology-label-row">
+          <label :for="fieldId('topology')" class="block text-[14px] font-medium tz-text-secondary">
+            {{ t('resourcesSpokeCalculator.calculator.buildSettings.topology') }}
+          </label>
+          <button
+            v-if="shouldShowMobileTopologyDiagramButton"
+            ref="mobileTopologyDiagramButtonElement"
+            type="button"
+            class="spoke-calculator__topology-diagram-button"
+            :aria-label="t('resourcesSpokeCalculator.calculator.buildSettings.viewTopologyDiagram')"
+            :title="t('resourcesSpokeCalculator.calculator.buildSettings.viewTopologyDiagram')"
+            aria-haspopup="dialog"
+            :aria-expanded="isTopologyDiagramDialogOpen"
+            @click="openSpokeCalculatorTopologyDiagramDialog"
+          >
+            <Icon name="lucide:eye" aria-hidden="true" />
+          </button>
+        </div>
         <SpokeCalculatorSelect
           :id="fieldId('topology')"
           :model-value="config.topologyId"
@@ -28,18 +43,6 @@
           :aria-label="t('resourcesSpokeCalculator.calculator.buildSettings.topology')"
           @update:model-value="updateTopology"
         />
-        <button
-          v-if="shouldShowMobileTopologyDiagramButton"
-          ref="mobileTopologyDiagramButtonElement"
-          type="button"
-          class="spoke-calculator__topology-diagram-button"
-          aria-haspopup="dialog"
-          :aria-expanded="isTopologyDiagramDialogOpen"
-          @click="openSpokeCalculatorTopologyDiagramDialog"
-        >
-          {{ t('resourcesSpokeCalculator.calculator.buildSettings.viewTopologyDiagram') }}
-        </button>
-
         <Suspense v-if="selectedTopologyDiagramSelection && props.layout !== 'inline'">
           <WheelsetLacingTopologySelectionAndPreview
             :key="config.topologyId"
@@ -222,6 +225,12 @@ const updateTopology = (value: string | number | null) => {
   grid-column: 1;
 }
 
+.spoke-calculator__topology-label-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .spoke-calculator__setting-field label {
   color: var(--tz-text-secondary);
 }
@@ -240,15 +249,16 @@ const updateTopology = (value: string | number | null) => {
 
 .spoke-calculator__topology-diagram-button {
   display: inline-flex;
-  width: 100%;
-  min-height: 2.75rem;
+  flex: 0 0 auto;
+  width: auto;
+  min-height: 1.8rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--spoke-border-strong, rgba(5, 150, 105, 0.4));
-  border-radius: 0.75rem;
-  background: rgba(5, 150, 105, 0.08);
-  color: #047857;
-  font-size: 0.875rem;
+  border: 0;
+  border-radius: 999px;
+  background: #000000;
+  color: #ffffff;
+  padding: 0.35rem 0.7rem;
   font-weight: 800;
   cursor: pointer;
 }
@@ -256,6 +266,11 @@ const updateTopology = (value: string | number | null) => {
 .spoke-calculator__topology-diagram-button:focus-visible {
   outline: 2px solid var(--spoke-border-strong, #059669);
   outline-offset: 2px;
+}
+
+.spoke-calculator__topology-diagram-button :deep(svg) {
+  width: 1rem;
+  height: 1rem;
 }
 
 .spoke-calculator__control {

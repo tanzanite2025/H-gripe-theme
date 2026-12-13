@@ -36,6 +36,14 @@
     "afterSalesAction": "Katso lisätiedot",
     "contactSupportPrompt": "Kysyttävää ostamisesta? Ota yhteyttä.",
     "contactSupportAction": "Ota yhteyttä tukeen",
+    "quickLinks": {
+      "warrantyTitle": "Takuuehdot",
+      "companyTitle": "Tietoa meistä",
+      "wheelBuildingTitle": "Kiekon rakentaminen ja laadunvalvonta",
+      "spokeCalculatorTitle": "Pinnamittalaskuri",
+      "viewAction": "Katso",
+      "calculateAction": "Laske"
+    },
     "options": {
       "products": "Tuotteet",
       "faq": "Usein kysytyt kysymykset",

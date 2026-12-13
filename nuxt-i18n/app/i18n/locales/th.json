@@ -1200,6 +1200,14 @@
       "afterSalesAction": "ดูรายละเอียด",
       "contactSupportPrompt": "มีข้อสงสัยเกี่ยวกับการซื้อหรือไม่ ติดต่อเราได้เลย",
       "contactSupportAction": "ติดต่อฝ่ายสนับสนุน",
+      "quickLinks": {
+        "warrantyTitle": "นโยบายการรับประกัน",
+        "companyTitle": "เกี่ยวกับเรา",
+        "wheelBuildingTitle": "การประกอบล้อและตรวจสอบคุณภาพ",
+        "spokeCalculatorTitle": "เครื่องคำนวณความยาวซี่ลวด",
+        "viewAction": "ดู",
+        "calculateAction": "คำนวณ"
+      },
       "options": {
         "products": "สินค้า",
         "faq": "คำถามที่พบบ่อย",

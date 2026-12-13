@@ -36,6 +36,14 @@
     "afterSalesAction": "자세히 보기",
     "contactSupportPrompt": "구매 관련 궁금한 점이 있나요? 문의해 주세요.",
     "contactSupportAction": "고객센터 문의",
+    "quickLinks": {
+      "warrantyTitle": "보증 정책",
+      "companyTitle": "회사 소개",
+      "wheelBuildingTitle": "휠 빌딩 및 품질 검사",
+      "spokeCalculatorTitle": "스포크 길이 계산기",
+      "viewAction": "보기",
+      "calculateAction": "계산"
+    },
     "options": {
       "products": "상품",
       "faq": "자주 묻는 질문",

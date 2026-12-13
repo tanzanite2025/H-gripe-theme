@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Lihat detail",
       "contactSupportPrompt": "Ada pertanyaan tentang pembelian? Hubungi kami.",
       "contactSupportAction": "Hubungi dukungan",
+      "quickLinks": {
+        "warrantyTitle": "Kebijakan garansi",
+        "companyTitle": "Tentang kami",
+        "wheelBuildingTitle": "Perakitan roda dan pemeriksaan kualitas",
+        "spokeCalculatorTitle": "Kalkulator panjang jari-jari",
+        "viewAction": "Lihat",
+        "calculateAction": "Hitung"
+      },
       "options": {
         "products": "Produk",
         "faq": "Tanya Jawab",

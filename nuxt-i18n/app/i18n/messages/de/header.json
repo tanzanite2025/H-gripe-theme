@@ -36,6 +36,14 @@
     "afterSalesAction": "Details ansehen",
     "contactSupportPrompt": "Fragen zum Kauf? Kontaktieren Sie uns.",
     "contactSupportAction": "Support kontaktieren",
+    "quickLinks": {
+      "warrantyTitle": "Garantiebestimmungen",
+      "companyTitle": "Über uns",
+      "wheelBuildingTitle": "Laufradbau und Qualitätsprüfung",
+      "spokeCalculatorTitle": "Speichenlängenrechner",
+      "viewAction": "Ansehen",
+      "calculateAction": "Berechnen"
+    },
     "options": {
       "products": "Produkte",
       "faq": "Häufige Fragen",

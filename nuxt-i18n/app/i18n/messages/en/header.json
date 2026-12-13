@@ -36,6 +36,14 @@
     "afterSalesAction": "View details",
     "contactSupportPrompt": "Questions about buying? Contact us.",
     "contactSupportAction": "Contact support",
+    "quickLinks": {
+      "warrantyTitle": "Warranty policy",
+      "companyTitle": "About us",
+      "wheelBuildingTitle": "Wheel building & QC",
+      "spokeCalculatorTitle": "Spoke length calculator",
+      "viewAction": "View",
+      "calculateAction": "Calculate"
+    },
     "options": {
       "products": "Products",
       "faq": "FAQ",

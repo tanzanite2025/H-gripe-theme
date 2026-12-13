@@ -148,6 +148,11 @@
               </div>
             </template>
           </div>
+          <PrimaryToolNavigationCards
+            v-else-if="section.id === 'tools'"
+            :cards="section.cards"
+            @navigate="scheduleNavigateClose"
+          />
           <div
             v-else
             class="header-mega__grid"
@@ -247,6 +252,7 @@ import { useMediaQuery } from '@vueuse/core'
 import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { preloadHeaderPrimaryNavigationShopComponents } from '~/utils/headerPrimaryNavigationShopComponentPreloading'
+import PrimaryToolNavigationCards from '~/components/PrimaryToolNavigationCards.vue'
 import type {
   PrimaryMegaNavCard,
   PrimaryMegaNavCardSize,
@@ -494,7 +500,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 .header-mega {
   position: absolute;
   left: 50%;
-  top: calc(100% - 1px);
+  top: calc(var(--tz-site-header-desktop-mainbar-height, 64px) - 1px);
   width: 100vw;
   max-width: none;
   transform: translateX(-50%);
@@ -519,7 +525,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   position: relative;
   z-index: 1;
   --header-mega-edge: var(--tz-text-accent, #059669);
-  --header-mega-max-height: min(560px, calc(var(--tz-mobile-safe-viewport-height, 100vh) - var(--site-header-overlay-offset, 92px) - 18px));
+  --header-mega-max-height: min(560px, calc(var(--tz-mobile-safe-viewport-height, 100vh) - var(--tz-site-header-desktop-mainbar-height, 64px) - 18px));
 
   max-height: var(--header-mega-max-height);
   overflow: hidden;
@@ -565,15 +571,15 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   bottom: 10px;
   z-index: 4;
   display: inline-flex;
-  width: 34px;
+  width: 64px;
   height: 34px;
   align-items: center;
   justify-content: center;
   transform: translateX(50%);
-  border: 1px solid var(--tz-border-strong);
+  border: 1px solid var(--tz-action-primary);
   border-radius: 999px;
-  background: #ffffff;
-  color: var(--tz-text-primary);
+  background: var(--tz-action-primary);
+  color: var(--tz-action-primary-foreground, #ffffff);
   box-shadow: 0 14px 34px -24px rgba(20, 32, 43, 0.18);
   transition:
     border-color 0.18s ease,
@@ -582,7 +588,8 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 
 .header-mega__collapse:hover,
 .header-mega__collapse:focus-visible {
-  border-color: var(--tz-text-accent-hover);
+  border-color: var(--tz-action-primary-hover);
+  background: var(--tz-action-primary-hover);
   transform: translateX(50%) translateY(-1px);
 }
 
@@ -1546,13 +1553,5 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     padding-bottom: calc(12px + env(safe-area-inset-bottom));
   }
 
-  .header-mega--tools-drawer .header-mega__grid--tools .header-mega-card {
-    margin-bottom: 1px;
-  }
-
-  .header-mega--tools-drawer .header-mega__grid--tools .header-mega-card__main {
-    min-height: 40px;
-    padding: 6px 8px;
-  }
 }
 </style>

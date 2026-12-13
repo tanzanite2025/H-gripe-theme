@@ -437,6 +437,8 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
 
 .home-ride-category-strip__name {
   flex: none;
+  background: var(--tz-action-primary, #0f172a);
+  color: var(--tz-action-primary-foreground, #ffffff);
   padding: 0.4rem 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;

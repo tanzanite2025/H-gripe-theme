@@ -18,6 +18,7 @@ type ProductSearchQuery struct {
 	Featured           *bool
 	Keyword            string
 	CategorySlug       string
+	RidingUse          string
 	ProductID          uint
 	ProductIDSpecified bool
 	BrandSlug          string
@@ -912,8 +913,53 @@ func applyPublicProductSearchFilters(query *gorm.DB, input ProductSearchQuery, d
 			OR LOWER(products.description) LIKE ?
 		`, pattern, pattern, pattern, pattern)
 	}
+	query = applyProductRidingUseFilter(query, input.RidingUse, dialect)
 
 	return applyProductSpecFilters(query, input.SpecFilters, dialect)
+}
+
+func productRidingUseJSONArrayContainsExpression(jsonColumn string, dialect string) string {
+	if dialect == "postgres" {
+		return fmt.Sprintf(`EXISTS (
+			SELECT 1
+			FROM jsonb_array_elements_text(COALESCE(%s -> 'riding_uses', '[]'::jsonb)) AS product_riding_use_codes(value)
+			WHERE LOWER(TRIM(product_riding_use_codes.value)) = LOWER(?)
+		)`, jsonColumn)
+	}
+
+	return fmt.Sprintf(`EXISTS (
+		SELECT 1
+		FROM json_each(COALESCE(json_extract(%s, '$.riding_uses'), '[]')) AS product_riding_use_codes
+		WHERE LOWER(TRIM(CAST(product_riding_use_codes.value AS TEXT))) = LOWER(?)
+	)`, jsonColumn)
+}
+
+func applyProductRidingUseFilter(query *gorm.DB, rawRidingUse string, dialect string) *gorm.DB {
+	ridingUse := strings.TrimSpace(rawRidingUse)
+	if ridingUse == "" {
+		return query
+	}
+
+	carbonRimCondition := productRidingUseJSONArrayContainsExpression("products.carbon_rim_specification", dialect)
+	wheelsetCondition := productRidingUseJSONArrayContainsExpression("products.wheelset_specification", dialect)
+	hubVariantCondition := productRidingUseJSONArrayContainsExpression("product_riding_use_variant.hub_variant_specification", dialect)
+	return query.Where(`(
+		(products.product_type = ? AND products.carbon_rim_specification IS NOT NULL AND `+carbonRimCondition+`)
+		OR (products.product_type = ? AND products.wheelset_specification IS NOT NULL AND `+wheelsetCondition+`)
+		OR (products.product_type = ? AND EXISTS (
+			SELECT 1
+			FROM product_variants product_riding_use_variant
+			WHERE product_riding_use_variant.product_id = products.id
+			  AND product_riding_use_variant.deleted_at IS NULL
+			  AND product_riding_use_variant.is_active = TRUE
+			  AND product_riding_use_variant.hub_variant_specification IS NOT NULL
+			  AND `+hubVariantCondition+`
+		))
+	)`,
+		product.ProductTypeCarbonRim, ridingUse,
+		product.ProductTypeWheelset, ridingUse,
+		product.ProductTypeHub, ridingUse,
+	)
 }
 
 func (r *ProductRepository) FindAllWithFilters(page, pageSize int, status, locale, search, featured, customsStatus, categoryID string) ([]product.Product, int64, error) {

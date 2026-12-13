@@ -36,6 +36,14 @@
     "afterSalesAction": "Se oplysninger",
     "contactSupportPrompt": "Spørgsmål om køb? Kontakt os.",
     "contactSupportAction": "Kontakt support",
+    "quickLinks": {
+      "warrantyTitle": "Garantipolitik",
+      "companyTitle": "Om os",
+      "wheelBuildingTitle": "Hjulbygning og kvalitetskontrol",
+      "spokeCalculatorTitle": "Beregner til egerlængde",
+      "viewAction": "Se",
+      "calculateAction": "Beregn"
+    },
     "options": {
       "products": "Produkter",
       "faq": "Ofte stillede spørgsmål",

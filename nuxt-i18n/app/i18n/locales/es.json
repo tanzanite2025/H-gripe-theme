@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Ver detalles",
       "contactSupportPrompt": "¿Tienes dudas sobre una compra? Contáctanos.",
       "contactSupportAction": "Contactar con soporte",
+      "quickLinks": {
+        "warrantyTitle": "Política de garantía",
+        "companyTitle": "Sobre nosotros",
+        "wheelBuildingTitle": "Montaje de ruedas y control de calidad",
+        "spokeCalculatorTitle": "Calculadora de longitud de radios",
+        "viewAction": "Ver",
+        "calculateAction": "Calcular"
+      },
       "options": {
         "products": "Productos",
         "faq": "Preguntas frecuentes",

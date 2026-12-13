@@ -36,6 +36,14 @@
     "afterSalesAction": "查看说明",
     "contactSupportPrompt": "购买方面有疑问？可以直接联系我们。",
     "contactSupportAction": "联系客服",
+    "quickLinks": {
+      "warrantyTitle": "保修政策",
+      "companyTitle": "公司介绍",
+      "wheelBuildingTitle": "编轮与质检",
+      "spokeCalculatorTitle": "辐条长度计算",
+      "viewAction": "查看",
+      "calculateAction": "开始计算"
+    },
     "options": {
       "products": "商品",
       "faq": "常见问题",

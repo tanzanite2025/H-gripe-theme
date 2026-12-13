@@ -36,6 +36,14 @@
     "afterSalesAction": "Bekijk details",
     "contactSupportPrompt": "Vragen over een aankoop? Neem contact met ons op.",
     "contactSupportAction": "Contact opnemen",
+    "quickLinks": {
+      "warrantyTitle": "Garantiebeleid",
+      "companyTitle": "Over ons",
+      "wheelBuildingTitle": "Wielbouw en kwaliteitscontrole",
+      "spokeCalculatorTitle": "Spaaklengtecalculator",
+      "viewAction": "Bekijk",
+      "calculateAction": "Bereken"
+    },
     "options": {
       "products": "Producten",
       "faq": "Veelgestelde vragen",

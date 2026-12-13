@@ -71,7 +71,7 @@
                 @click="activateNavigationSection(section.id)"
                 @keydown="handleSectionTabKeydown($event, section.id)"
               >
-                {{ t(section.titleKey, section.fallback || section.id) }}
+                <span>{{ t(section.titleKey, section.fallback || section.id) }}</span>
               </button>
             </div>
 
@@ -204,14 +204,21 @@
             </template>
             <template v-else>
               <NuxtLink
-                v-if="section.titleLinkTo"
+                v-if="section.titleLinkTo && section.id !== 'tools'"
                 class="mobile-storefront-site-navigation-dialog__section-title-link"
                 :to="localePath(section.titleLinkTo)"
                 @click="emit('navigate')"
               >
                 {{ t(section.titleKey, section.fallback || section.id) }}
               </NuxtLink>
+              <PrimaryToolNavigationCards
+                v-if="section.id === 'tools'"
+                :cards="primaryToolsNavigationCards"
+                compact
+                @navigate="emit('navigate')"
+              />
               <FooterMenus
+                v-if="section.id !== 'tools'"
                 :menus="[section]"
                 initially-open
                 hide-section-titles
@@ -231,10 +238,12 @@
 import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import FooterMenus from '~/components/FooterMenus.vue'
+import PrimaryToolNavigationCards from '~/components/PrimaryToolNavigationCards.vue'
 import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHorizontalSwipeForMobilePaginatedCards'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useStorefrontFooterNavigationSections } from '~/composables/useStorefrontFooterNavigationSections'
 import { preloadHeaderPrimaryNavigationShopComponents } from '~/utils/headerPrimaryNavigationShopComponentPreloading'
+import { primaryMegaNavSections } from '~/utils/primaryMegaNav'
 
 const props = defineProps<{
   open: boolean
@@ -255,6 +264,7 @@ const {
   allFooterNavigationSections,
   loadProductCategories,
 } = useStorefrontFooterNavigationSections()
+const primaryToolsNavigationCards = primaryMegaNavSections.find(section => section.id === 'tools')?.cards || []
 const dialogElement = ref<HTMLElement | null>(null)
 const panelIsOpen = ref(false)
 const activeNavigationSectionId = ref('shop')
@@ -525,8 +535,11 @@ onMounted(() => {
 
 .mobile-storefront-site-navigation-dialog__tab {
   position: relative;
+  display: flex;
+  height: 3.25rem;
   min-width: 0;
-  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
   padding: 0.4rem 0.3rem;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -539,6 +552,14 @@ onMounted(() => {
   overflow-wrap: anywhere;
   text-align: center;
   white-space: normal;
+}
+
+.mobile-storefront-site-navigation-dialog__tab span {
+  display: -webkit-box;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .mobile-storefront-site-navigation-dialog__tab--active {

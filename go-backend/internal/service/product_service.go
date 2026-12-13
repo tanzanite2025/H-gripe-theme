@@ -318,6 +318,7 @@ type ProductSearchInput struct {
 	Featured           *bool
 	Keyword            string
 	CategorySlug       string
+	RidingUse          string
 	ProductID          uint
 	ProductIDSpecified bool
 	BrandSlug          string
@@ -712,6 +713,7 @@ func (s *ProductService) SearchPublic(input ProductSearchInput) ([]product.Produ
 		Featured:           input.Featured,
 		Keyword:            input.Keyword,
 		CategorySlug:       input.CategorySlug,
+		RidingUse:          input.RidingUse,
 		ProductID:          input.ProductID,
 		ProductIDSpecified: input.ProductIDSpecified,
 		BrandSlug:          input.BrandSlug,
@@ -738,6 +740,7 @@ func (s *ProductService) SearchPublicCompact(input ProductSearchInput) ([]produc
 		Featured:           input.Featured,
 		Keyword:            input.Keyword,
 		CategorySlug:       input.CategorySlug,
+		RidingUse:          input.RidingUse,
 		ProductID:          input.ProductID,
 		ProductIDSpecified: input.ProductIDSpecified,
 		BrandSlug:          input.BrandSlug,

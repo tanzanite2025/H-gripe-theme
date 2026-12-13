@@ -1200,6 +1200,14 @@
       "afterSalesAction": "Ayrıntıları görüntüle",
       "contactSupportPrompt": "Satın alma hakkında sorunuz mu var? Bize ulaşın.",
       "contactSupportAction": "Destek ekibiyle iletişime geçin",
+      "quickLinks": {
+        "warrantyTitle": "Garanti politikası",
+        "companyTitle": "Hakkımızda",
+        "wheelBuildingTitle": "Jant dizimi ve kalite kontrolü",
+        "spokeCalculatorTitle": "Jant teli uzunluğu hesaplayıcı",
+        "viewAction": "İncele",
+        "calculateAction": "Hesapla"
+      },
       "options": {
         "products": "Ürünler",
         "faq": "Sık sorulan sorular",
