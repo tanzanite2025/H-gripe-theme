@@ -21,7 +21,7 @@
                 {{ heroTitle.full }}
               </template>
             </h1>
-            <p class="mt-3 max-w-2xl text-sm leading-relaxed tz-text-secondary sm:text-lg">
+            <p class="home-hero__subtitle mt-3 max-w-2xl text-sm leading-relaxed tz-text-secondary sm:text-lg">
               {{ t('home.hero.subtitle') }}
             </p>
 
@@ -204,6 +204,29 @@ const retryHomeHeroVisualShowcase = () => {
 
   .home-hero__cta {
     min-height: 2.75rem;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-hero__actions {
+    width: 100%;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    border-radius: 1rem;
+  }
+
+  .home-hero__cta {
+    width: 100%;
+    min-width: 0;
+    flex: 0 0 auto;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .home-hero__subtitle {
+    display: none;
   }
 }
 

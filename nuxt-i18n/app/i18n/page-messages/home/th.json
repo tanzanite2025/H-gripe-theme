@@ -281,6 +281,7 @@
     "lightboxNoRelatedProducts": "ไม่มีการกำหนดค่าผลิตภัณฑ์ที่เกี่ยวข้อง"
   },
   "storePicksGuide": {
+    "heading": "คำแนะนำการเลือกซื้อและการช่วยเหลือ",
     "precisionMatching": {
       "title": "ต้องการการจับคู่ที่แม่นยำหรือไม่?",
       "description": "ดูวิธีการเลือกด้านล่าง",

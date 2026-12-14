@@ -1,8 +1,8 @@
 <template>
-  <section :id="sectionAnchorId" class="bg-transparent py-8 tz-text-primary sm:py-10 lg:py-14">
+  <section :id="sectionAnchorId" class="bg-transparent py-6 tz-text-primary lg:py-8">
     <div class="page-content-shell px-0 md:px-6">
-      <div class="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between">
-        <div class="max-w-3xl">
+      <div class="home-main-product-categories__header">
+        <div class="home-main-product-categories__heading">
           <span class="home-main-product-categories__eyebrow">
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
             {{ mainProductsCopy.eyebrow }}
@@ -19,7 +19,7 @@
 
         <NuxtLink
           :to="localePath('/shop')"
-          class="premium-button premium-button--active w-full justify-center sm:w-auto"
+          class="home-main-product-categories__shop-all premium-button premium-button--active w-full justify-center sm:w-auto"
         >
           <Icon name="lucide:shopping-bag" class="mr-2 h-4 w-4" aria-hidden="true" />
           {{ mainProductsCopy.shopAll }}
@@ -288,6 +288,25 @@ const retryHomeMainProductCategories = () => {
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
 }
 
+.home-main-product-categories__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.home-main-product-categories__heading {
+  width: 100%;
+  max-width: 48rem;
+  justify-self: center;
+  text-align: center;
+}
+
+.home-main-product-categories__shop-all {
+  width: 100%;
+  justify-self: center;
+}
+
 .home-main-product-categories__eyebrow {
   display: inline-flex;
   align-items: center;
@@ -302,6 +321,27 @@ const retryHomeMainProductCategories = () => {
   letter-spacing: 0.16em;
   line-height: 1.25;
   text-transform: uppercase;
+}
+
+@media (min-width: 640px) {
+  .home-main-product-categories__shop-all {
+    width: fit-content;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-main-product-categories__header {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .home-main-product-categories__heading {
+    grid-column: 2;
+  }
+
+  .home-main-product-categories__shop-all {
+    grid-column: 3;
+    justify-self: end;
+  }
 }
 
 .home-main-product-categories__card {

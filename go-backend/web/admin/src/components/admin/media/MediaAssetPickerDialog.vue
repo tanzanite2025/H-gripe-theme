@@ -6,12 +6,31 @@
         <DialogDescription>选择启用且可公开复用的{{ dialogMediaTypeLabel }}素材；会话附件请在对应会话中查看。</DialogDescription>
       </DialogHeader>
 
-      <div class="flex min-h-0 min-w-0 flex-col overflow-y-auto sm:min-h-[min(30rem,50dvh)] sm:max-h-[74dvh]">
+      <div
+        class="relative flex min-h-0 min-w-0 flex-col overflow-y-auto sm:min-h-[min(30rem,50dvh)] sm:max-h-[74dvh]"
+        @dragenter.prevent="handlePickerDragEnter"
+        @dragover.prevent
+        @dragleave.prevent="handlePickerDragLeave"
+        @drop.prevent="handlePickerDrop"
+      >
         <div class="flex shrink-0 flex-wrap items-center gap-3 border-b px-4 py-3">
           <div class="relative min-w-0 flex-[1_1_10rem]">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
             <Input v-model="filters.search" class="pl-8" placeholder="搜索文件名、ALT、说明或 URL" @keyup.enter="reload" />
           </div>
+          <Button v-if="canUpload" variant="outline" size="sm" :disabled="uploading" @click="triggerUpload">
+            <LoaderCircle v-if="uploading" class="size-3.5 animate-spin" />
+            <UploadCloud v-else class="size-3.5" />
+            {{ uploading ? '上传中' : '本地上传' }}
+          </Button>
+          <input
+            ref="fileInput"
+            class="hidden"
+            type="file"
+            :accept="uploadAccept"
+            :disabled="uploading"
+            @change="handleLocalUpload"
+          />
           <span class="text-[14px] text-muted-foreground">仅启用素材</span>
           <Button variant="outline" size="sm" :disabled="loading" @click="reload">
             <RefreshCw :class="['size-3.5', { 'animate-spin': loading }]" />
@@ -87,14 +106,20 @@
             @update:page-size="updatePageSize"
           />
         </div>
+        <div
+          v-if="canUpload && !uploading && isDropTargetActive"
+          class="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-xl border-2 border-dashed border-primary bg-background/95 px-6 text-center text-sm font-semibold text-primary shadow-lg"
+        >
+          松开文件，上传后自动选中
+        </div>
       </div>
     </DialogContent>
   </Dialog>
 </template>
 
 <script setup lang="ts">
-import { computed, reactive, toRef } from 'vue'
-import { ImageOff, Images, RefreshCw, Search, Video } from '@lucide/vue'
+import { computed, reactive, ref, toRef } from 'vue'
+import { ImageOff, Images, LoaderCircle, RefreshCw, Search, UploadCloud, Video } from '@lucide/vue'
 import AdminPagination from '@/components/admin/AdminPagination.vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog'
@@ -113,15 +138,22 @@ const props = withDefaults(defineProps<{
   open?: boolean
   selectedUrls?: string[]
   mediaType?: 'image' | 'video' | 'all'
+  canUpload?: boolean
+  uploading?: boolean
+  uploadAccept?: string
 }>(), {
   open: false,
   selectedUrls: () => [],
   mediaType: 'image',
+  canUpload: false,
+  uploading: false,
+  uploadAccept: '',
 })
 
 const emit = defineEmits<{
   (event: 'update:open', value: boolean): void
   (event: 'select', selection: MediaAssetSelection): void
+  (event: 'upload-file', file: File): void
 }>()
 
 const mediaType = toRef(props, 'mediaType')
@@ -138,6 +170,9 @@ const {
 } = useMediaAssetPicker(toRef(props, 'open'), mediaType)
 
 const loadedDimensions = reactive<Record<string, { width: number; height: number }>>({})
+const fileInput = ref<HTMLInputElement | null>(null)
+const isDropTargetActive = ref(false)
+let pickerDragDepth = 0
 
 const assetURL = (asset: MediaAsset): string => String(asset.url || asset.access_url || '').trim()
 const isAssetSelected = (asset: MediaAsset): boolean => {
@@ -177,6 +212,39 @@ const selectAsset = (asset: MediaAsset): void => {
   const url = assetURL(asset)
   if (!url) return
   emit('select', { url, image: asset, asset })
+}
+
+const triggerUpload = (): void => fileInput.value?.click()
+
+const handleLocalUpload = (event: Event): void => {
+  const input = event.target instanceof HTMLInputElement ? event.target : null
+  const file = input?.files?.[0] || null
+  if (input) input.value = ''
+  if (file && props.canUpload && !props.uploading) emit('upload-file', file)
+}
+
+const draggedFiles = (event: DragEvent): boolean => (
+  Array.from(event.dataTransfer?.types || []).includes('Files')
+)
+
+const handlePickerDragEnter = (event: DragEvent): void => {
+  if (!props.canUpload || props.uploading || !draggedFiles(event)) return
+  pickerDragDepth += 1
+  isDropTargetActive.value = true
+}
+
+const handlePickerDragLeave = (event: DragEvent): void => {
+  if (!props.canUpload || !draggedFiles(event)) return
+  pickerDragDepth = Math.max(pickerDragDepth - 1, 0)
+  if (pickerDragDepth === 0) isDropTargetActive.value = false
+}
+
+const handlePickerDrop = (event: DragEvent): void => {
+  pickerDragDepth = 0
+  isDropTargetActive.value = false
+  if (!props.canUpload || props.uploading) return
+  const file = event.dataTransfer?.files?.[0]
+  if (file) emit('upload-file', file)
 }
 
 </script>

@@ -400,20 +400,29 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
 }
 
 .home-ride-category-strip__card {
-  display: flex;
+  --home-ride-category-card-title-height: 1.9rem;
+  position: relative;
+  display: block;
   width: 100%;
-  flex-direction: column;
-  justify-content: flex-end;
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
-  border: 1px solid var(--tz-border-subtle);
-  border-radius: 0.625rem;
-  background: var(--tz-card-surface);
+  border: 0;
+  border-radius: 0.875rem;
+  background: transparent;
   color: inherit;
 }
 
-.home-ride-category-strip__card:hover {
-  border-color: var(--tz-site-accent);
+.home-ride-category-strip__card::before {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  height: 33.3333%;
+  border-radius: 0.875rem 0.875rem 0 0;
+  background: #f8fafc;
+  box-shadow:
+    0 -6px 18px -10px rgb(15 23 42 / 0.34),
+    0 8px 16px -12px rgb(15 23 42 / 0.38);
+  content: '';
 }
 
 .home-ride-category-strip__card:focus-visible {
@@ -422,23 +431,36 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
 }
 
 .home-ride-category-strip__media {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
   display: block;
-  min-height: 0;
-  flex: 1 1 0;
-  background: var(--tz-surface-inset);
+  overflow: visible;
+  background: transparent;
+  pointer-events: none;
 }
 
 .home-ride-category-strip__image {
-  --tz-image-loading-surface: var(--tz-card-surface);
+  --tz-image-loading-surface: transparent;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center center;
 }
 
 .home-ride-category-strip__name {
-  flex: none;
-  background: var(--tz-action-primary, #0f172a);
-  color: var(--tz-action-primary-foreground, #ffffff);
+  position: absolute;
+  z-index: 2;
+  inset: auto 0 0;
+  display: flex;
+  height: var(--home-ride-category-card-title-height);
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #080b12;
+  color: #ffffff;
   padding: 0.4rem 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;

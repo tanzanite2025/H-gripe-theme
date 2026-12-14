@@ -4,9 +4,15 @@
     aria-labelledby="wheelset-standards-title"
   >
     <div class="wheelset-standards__head">
-      <div>
-        <p class="wheelset-standards__eyebrow">{{ t('home.wheelsetStandards.eyebrow') }}</p>
-        <h3 id="wheelset-standards-title" class="wheelset-standards__title">
+      <div class="wheelset-standards__heading">
+        <p class="wheelset-standards__eyebrow">
+          <Icon name="lucide:badge-check" aria-hidden="true" />
+          {{ t('home.wheelsetStandards.eyebrow') }}
+        </p>
+        <h3
+          id="wheelset-standards-title"
+          class="wheelset-standards__title mt-3 max-w-3xl text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl"
+        >
           {{ t('home.wheelsetStandards.title') }}
         </h3>
       </div>
@@ -15,6 +21,7 @@
         <button
           type="button"
           class="wheelset-standards__arrow"
+          :disabled="!canScrollToPreviousStep"
           :aria-label="t('home.wheelsetStandards.previous')"
           @click="scrollSteps(-1)"
         >
@@ -23,6 +30,7 @@
         <button
           type="button"
           class="wheelset-standards__arrow"
+          :disabled="!canScrollToNextStep"
           :aria-label="t('home.wheelsetStandards.next')"
           @click="scrollSteps(1)"
         >
@@ -36,12 +44,11 @@
       class="wheelset-standards__rail"
       role="region"
       :aria-label="t('home.wheelsetStandards.ariaLabel')"
-      @scroll.passive="updateActiveStep"
+      @scroll.passive="updateStepScrollControls"
     >
       <article
-        v-for="(step, index) in steps"
+        v-for="step in steps"
         :key="step.messageKey"
-        :data-wheelset-standard-step="index"
         class="wheelset-standards__card"
       >
         <div class="wheelset-standards__visual" aria-hidden="true">
@@ -57,24 +64,6 @@
           <p>{{ t(`${step.messageKey}.description`) }}</p>
         </div>
       </article>
-    </div>
-
-    <div
-      class="tz-carousel-pagination wheelset-standards__pagination"
-      role="tablist"
-      :aria-label="t('home.wheelsetStandards.progress')"
-    >
-      <button
-        v-for="(step, index) in steps"
-        :key="step.messageKey"
-        type="button"
-        class="tz-carousel-pagination__dot"
-        :class="{ 'is-active': activeStep === index }"
-        :aria-label="t('home.wheelsetStandards.showStep', { step: index + 1 })"
-        :aria-selected="activeStep === index"
-        role="tab"
-        @click="scrollToStep(index)"
-      />
     </div>
 
     <div class="mt-3 text-center">
@@ -93,7 +82,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { isSimplifiedChineseStorefrontLocale } from '~/utils/storefrontLocales'
@@ -109,7 +98,9 @@ const wheelBuildingGuidePath = computed(() => localePath(
   isSimplifiedChineseStorefrontLocale(locale.value) ? 'zh_cn' : 'en',
 ))
 const rail = ref<HTMLElement | null>(null)
-const activeStep = ref(0)
+const canScrollToPreviousStep = ref(false)
+const canScrollToNextStep = ref(false)
+let stepRailResizeObserver: ResizeObserver | null = null
 
 const steps = [
   { messageKey: 'testReportAssembly.homePreview.preparationAndLacing', icon: 'lucide:sliders-horizontal' },
@@ -123,8 +114,10 @@ const steps = [
 const scrollSteps = (direction: -1 | 1) => {
   const currentRail = rail.value
   if (!currentRail) return
+  if (direction < 0 && !canScrollToPreviousStep.value) return
+  if (direction > 0 && !canScrollToNextStep.value) return
 
-  const firstCard = currentRail.querySelector<HTMLElement>('[data-wheelset-standard-step]')
+  const firstCard = currentRail.querySelector<HTMLElement>('.wheelset-standards__card')
   const cardWidth = firstCard?.getBoundingClientRect().width ?? currentRail.clientWidth * 0.8
   const gap = Number.parseFloat(
     getComputedStyle(currentRail).columnGap || getComputedStyle(currentRail).gap,
@@ -136,46 +129,31 @@ const scrollSteps = (direction: -1 | 1) => {
   })
 }
 
-const scrollToStep = (index: number) => {
-  const card = rail.value?.querySelector<HTMLElement>(
-    `[data-wheelset-standard-step="${index}"]`,
-  )
-  const currentRail = rail.value
-  if (!card || !currentRail) return
-
-  const railRect = currentRail.getBoundingClientRect()
-  const cardRect = card.getBoundingClientRect()
-  const maxScrollLeft = Math.max(0, currentRail.scrollWidth - currentRail.clientWidth)
-  const targetScrollLeft =
-    currentRail.scrollLeft +
-    (cardRect.left - railRect.left) -
-    (currentRail.clientWidth - cardRect.width) / 2
-
-  currentRail.scrollTo({
-    left: Math.min(maxScrollLeft, Math.max(0, targetScrollLeft)),
-    behavior: 'smooth',
-  })
-}
-
-const updateActiveStep = () => {
+const updateStepScrollControls = () => {
   const currentRail = rail.value
   if (!currentRail) return
 
-  const railCenter = currentRail.getBoundingClientRect().left + currentRail.clientWidth / 2
-  const cards = [...currentRail.querySelectorAll<HTMLElement>('[data-wheelset-standard-step]')]
-  if (!cards.length) return
-
-  activeStep.value = cards.reduce((closestIndex, card, index) => {
-    const current = cards[closestIndex]
-    if (!current) return index
-
-    const cardCenter = card.getBoundingClientRect().left + card.clientWidth / 2
-    const currentCenter = current.getBoundingClientRect().left + current.clientWidth / 2
-    return Math.abs(cardCenter - railCenter) < Math.abs(currentCenter - railCenter)
-      ? index
-      : closestIndex
-  }, 0)
+  const maximumScrollLeft = Math.max(0, currentRail.scrollWidth - currentRail.clientWidth)
+  canScrollToPreviousStep.value = currentRail.scrollLeft > 1
+  canScrollToNextStep.value = currentRail.scrollLeft < maximumScrollLeft - 1
 }
+
+onMounted(() => {
+  updateStepScrollControls()
+
+  if (typeof ResizeObserver !== 'undefined' && rail.value) {
+    stepRailResizeObserver = new ResizeObserver(updateStepScrollControls)
+    stepRailResizeObserver.observe(rail.value)
+  }
+
+  window.addEventListener('resize', updateStepScrollControls)
+})
+
+onBeforeUnmount(() => {
+  stepRailResizeObserver?.disconnect()
+  window.removeEventListener('resize', updateStepScrollControls)
+})
+
 </script>
 
 <style scoped>
@@ -185,37 +163,49 @@ const updateActiveStep = () => {
 }
 
 .wheelset-standards__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
   gap: 1rem;
   padding-bottom: 0.875rem;
   border-bottom: 1px solid rgba(5, 150, 105, 0.22);
 }
 
+.wheelset-standards__heading {
+  grid-column: 2;
+  max-width: 48rem;
+  justify-self: center;
+  text-align: center;
+}
+
 .wheelset-standards__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
-  color: #059669;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  background: rgba(5, 150, 105, 0.1);
+  color: var(--tz-site-accent);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.2;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
   text-transform: uppercase;
 }
 
-.wheelset-standards__title {
-  margin: 0.375rem 0 0;
-  color: var(--tz-text-primary);
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.2;
+.wheelset-standards__eyebrow :deep(svg) {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .wheelset-standards__controls {
   display: flex;
+  grid-column: 3;
   flex: none;
   gap: 0.5rem;
+  justify-self: end;
 }
 
 .wheelset-standards__arrow {
@@ -371,13 +361,56 @@ const updateActiveStep = () => {
   -webkit-line-clamp: 3;
 }
 
-.wheelset-standards__pagination {
-  margin-top: 0.125rem;
+@media (min-width: 768px) {
+  .wheelset-standards__arrow {
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: 0 0 2.5rem;
+    border-color: var(--tz-action-primary);
+    background: var(--tz-action-primary);
+    color: var(--tz-action-primary-foreground, #ffffff);
+    cursor: pointer;
+  }
+
+  .wheelset-standards__arrow:hover:not(:disabled),
+  .wheelset-standards__arrow:focus-visible {
+    border-color: var(--tz-action-primary-hover);
+    background: var(--tz-action-primary-hover);
+    color: var(--tz-action-primary-foreground, #ffffff);
+  }
+
+  .wheelset-standards__arrow:focus-visible {
+    outline: 2px solid color-mix(in srgb, var(--tz-site-accent) 72%, transparent);
+    outline-offset: 2px;
+  }
+
+  .wheelset-standards__arrow:disabled {
+    border-color: var(--tz-border-subtle);
+    background: var(--tz-card-surface);
+    color: var(--tz-text-muted);
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+
+  .wheelset-standards__arrow :deep(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
 }
 
 @media (max-width: 767px) {
+  .wheelset-standards__head {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .wheelset-standards__heading,
+  .wheelset-standards__controls {
+    grid-column: 1;
+  }
+
   .wheelset-standards__controls {
     gap: 1rem;
+    justify-self: end;
   }
 
   .wheelset-standards__arrow {

@@ -46,7 +46,13 @@
       @refresh="fetchAssets"
     />
 
-    <Card class="min-h-0 shrink-0 gap-0 overflow-hidden py-0 lg:flex-1 lg:shrink">
+    <Card
+      class="relative min-h-0 shrink-0 gap-0 overflow-hidden py-0 lg:flex-1 lg:shrink"
+      @dragenter.prevent="handleLibraryDragEnter"
+      @dragover.prevent
+      @dragleave.prevent="handleLibraryDragLeave"
+      @drop.prevent="handleLibraryDrop"
+    >
       <CardContent class="min-h-0 p-4 lg:flex-1 lg:overflow-y-auto">
         <div v-if="loading" class="flex min-h-64 items-center justify-center text-[14px] font-bold text-muted-foreground">
           正在加载媒体资源
@@ -85,6 +91,16 @@
           @update:page-size="updatePageSize"
         />
       </CardContent>
+      <div
+        v-if="canCreate && isDropTargetActive"
+        role="status"
+        class="pointer-events-none absolute inset-3 z-20 flex items-center justify-center rounded-xl border-2 border-dashed border-primary bg-background/95 px-6 text-center text-sm font-semibold text-primary shadow-lg"
+      >
+        <span class="flex flex-col items-center gap-2">
+          <UploadCloud class="size-8" />
+          松开文件，上传到当前媒体分区
+        </span>
+      </div>
     </Card>
   </div>
 
@@ -165,6 +181,8 @@ const router = useRouter()
 const referencedAsset = ref<MediaAsset | null>(null)
 const referencesOpen = ref(false)
 const fileInput = ref<HTMLInputElement | null>(null)
+const isDropTargetActive = ref(false)
+let libraryDragDepth = 0
 const preview = ref<MediaAsset | null>(null)
 const previewOpen = ref(false)
 const editorOpen = ref(false)
@@ -243,6 +261,30 @@ const handleUpload = async (event: Event): Promise<void> => {
   const targetContext = uploadContext.value
   if (!canCreate.value) return
   await uploadFile(file, targetContext)
+}
+
+const hasDraggedFiles = (event: DragEvent): boolean => (
+  Array.from(event.dataTransfer?.types || []).includes('Files')
+)
+
+const handleLibraryDragEnter = (event: DragEvent): void => {
+  if (!canCreate.value || !hasDraggedFiles(event)) return
+  libraryDragDepth += 1
+  isDropTargetActive.value = true
+}
+
+const handleLibraryDragLeave = (event: DragEvent): void => {
+  if (!canCreate.value || !hasDraggedFiles(event)) return
+  libraryDragDepth = Math.max(libraryDragDepth - 1, 0)
+  if (libraryDragDepth === 0) isDropTargetActive.value = false
+}
+
+const handleLibraryDrop = (event: DragEvent): void => {
+  libraryDragDepth = 0
+  isDropTargetActive.value = false
+  if (!canCreate.value) return
+  const file = event.dataTransfer?.files?.[0]
+  if (file) void uploadFile(file, uploadContext.value)
 }
 
 const previewAsset = (asset: MediaAsset): void => {

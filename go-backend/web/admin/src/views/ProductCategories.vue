@@ -111,7 +111,11 @@
     <MediaAssetPickerDialog
       v-model:open="mediaPickerVisible"
       :selected-urls="selectedMediaUrls"
+      :can-upload="hasPermission('media:create') && (hasPermission('product:create') || hasPermission('product:edit'))"
+      :uploading="categoryImageUploading"
+      :upload-accept="categoryImageUploadAccept"
       @select="selectCategoryImage"
+      @upload-file="uploadProductCategoryImage"
     />
   </div>
 </template>
@@ -132,19 +136,23 @@ import type {
 } from '@/modules/product/productCategoryTypes'
 import { useProductCategoryTreeEditor } from '@/composables/product/useProductCategoryTreeEditor'
 import productCategoryApi, { type ProductCategoryTranslationRecord } from '@/api/productCategories'
-import type { MediaAsset } from '@/api/media'
+import mediaApi, { type MediaAsset } from '@/api/media'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import { useAuthStore } from '@/stores/auth'
+import { assetAccessURL } from '@/lib/mediaPresentation'
+import { uploadSpecAccept, validateUploadFile } from '@/lib/uploadSpecs'
 
 const authStore = useAuthStore()
 const supportedLanguages = useSupportedLanguages()
 const languageOptions = supportedLanguages.languageOptions
 const search = ref('')
 const mediaPickerVisible = ref(false)
+const categoryImageUploading = ref(false)
 const mediaPickerTarget = ref<DraftCategoryRow | null>(null)
+const categoryImageUploadAccept = uploadSpecAccept('product_image')
 const confirmation = reactive<{ open: boolean; target: DraftCategoryRow | null }>({ open: false, target: null })
 const translationEditor = reactive<{
   open: boolean
@@ -214,6 +222,34 @@ const selectCategoryImage = (selection: { url: string; asset: MediaAsset }): voi
   row.image_url = selection.url
   markDirty(row)
   mediaPickerVisible.value = false
+}
+
+const uploadProductCategoryImage = async (file: File): Promise<void> => {
+  if (categoryImageUploading.value) return
+  categoryImageUploading.value = true
+  try {
+    const validation = await validateUploadFile(file, 'product_image')
+    if (!validation.ok) {
+      toast.error(validation.error || '商品分类图片不符合上传规范')
+      return
+    }
+    if (validation.warning) toast.warning(validation.warning)
+
+    const formData = new FormData()
+    formData.append('file', file)
+    formData.append('media_type', 'image')
+    formData.append('image_purpose', 'product_image')
+    const asset = await mediaApi.uploadBusinessDraftAsset(formData, 'catalog')
+    const url = assetAccessURL(asset).trim()
+    if (!url) throw new Error('Uploaded category image is missing a URL')
+    selectCategoryImage({ url, asset })
+    toast.success('分类图片已上传并选中')
+  } catch (error) {
+    console.error('Failed to upload product category image:', error)
+    toast.error('分类图片上传失败，请检查文件类型和大小')
+  } finally {
+    categoryImageUploading.value = false
+  }
 }
 
 const clearImage = (row: DraftCategoryRow): void => {

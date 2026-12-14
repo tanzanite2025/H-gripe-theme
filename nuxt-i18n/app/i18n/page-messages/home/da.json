@@ -281,6 +281,7 @@
     "lightboxNoRelatedProducts": "Ingen relaterede produkter er konfigureret."
   },
   "storePicksGuide": {
+    "heading": "Købsguide og support",
     "precisionMatching": {
       "title": "Har du brug for præcisionsmatchning?",
       "description": "Se nedenfor hvordan du vælger.",

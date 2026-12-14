@@ -48,6 +48,7 @@
     "emptyUnconfiguredDescription": "你可以先浏览全部商品。"
   },
   "storePicksGuide": {
+    "heading": "选购与服务支持",
     "precisionMatching": {
       "title": "需要精准匹配？",
       "description": "下方可查看如何选择。",

@@ -1,8 +1,8 @@
 <template>
-  <section id="home-buying-path" class="bg-transparent py-8 tz-text-primary sm:py-10 lg:py-12">
+  <section id="home-buying-path" class="bg-transparent py-6 tz-text-primary lg:py-8">
       <div class="page-content-shell px-0 md:px-6">
-        <div class="flex flex-col gap-4 sm:gap-5 lg:flex-row lg:items-end lg:justify-between">
-          <div class="max-w-3xl">
+        <div class="home-purchase-path__header">
+          <div class="home-purchase-path__heading">
             <span
               class="inline-flex items-center gap-2 rounded-full border border-[#059669]/30 bg-[#059669]/10 px-3 py-1 text-[14px] font-medium uppercase tracking-[0.16em] text-[#059669]"
             >
@@ -125,5 +125,11 @@ const handleCardAction = (card: HomePurchasePathCard) => {
 <style scoped>
 #home-buying-path {
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
+}
+
+.home-purchase-path__heading {
+  max-width: 48rem;
+  margin-inline: auto;
+  text-align: center;
 }
 </style>

@@ -1,5 +1,5 @@
 <template>
-  <section id="home-why-choose-us" class="home-features-tabs bg-transparent tz-text-primary pt-6 pb-2">
+  <section id="home-why-choose-us" class="home-features-tabs bg-transparent tz-text-primary py-6 lg:py-8">
     <div class="page-content-shell px-0 md:px-4">
       <section
         class="home-features-tabs__group"

@@ -1,6 +1,11 @@
 <template>
   <section id="home-store-picks-guide" class="home-store-picks-guide bg-transparent tz-text-primary">
     <div class="page-content-shell px-0 md:px-6">
+      <h2 class="home-store-picks-guide__heading">
+        <Icon name="lucide:route" aria-hidden="true" />
+        {{ tt('home.storePicksGuide.heading') }}
+      </h2>
+
       <div class="home-store-picks-guide__grid">
         <article
           v-for="card in cards"
@@ -177,8 +182,32 @@ const handleCardAction = (card: HomeStorePicksGuideCard) => {
 
 <style scoped>
 .home-store-picks-guide {
-  padding: 0.25rem 0 2rem;
+  padding-block: 1.5rem;
+  padding-inline: 0;
   scroll-margin-top: calc(var(--tz-site-header-spacer-height) + 1rem);
+}
+
+.home-store-picks-guide__heading {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 auto 1rem;
+  border: 1px solid rgb(5 150 105 / 0.3);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  background: rgb(5 150 105 / 0.1);
+  color: var(--tz-site-accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+
+.home-store-picks-guide__heading :deep(svg) {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .home-store-picks-guide__grid {
@@ -252,7 +281,7 @@ const handleCardAction = (card: HomeStorePicksGuideCard) => {
 
 @media (max-width: 760px) {
   .home-store-picks-guide {
-    padding-bottom: 1.5rem;
+    padding-block: 1.5rem;
   }
 
   .home-store-picks-guide__grid {
@@ -270,6 +299,12 @@ const handleCardAction = (card: HomeStorePicksGuideCard) => {
 
   .home-store-picks-guide__card p {
     font-size: 14px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-store-picks-guide {
+    padding-block: 2rem;
   }
 }
 

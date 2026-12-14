@@ -281,6 +281,7 @@
     "lightboxNoRelatedProducts": "لم يتم تكوين أي منتجات ذات صلة."
   },
   "storePicksGuide": {
+    "heading": "إرشادات الشراء والدعم",
     "precisionMatching": {
       "title": "هل تحتاج إلى مطابقة دقيقة؟",
       "description": "انظر أدناه كيفية الاختيار.",

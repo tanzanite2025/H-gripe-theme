@@ -281,6 +281,7 @@
     "lightboxNoRelatedProducts": "Aucun produit associé configuré."
   },
   "storePicksGuide": {
+    "heading": "Conseils d’achat et assistance",
     "precisionMatching": {
       "title": "Besoin d'une correspondance précise ?",
       "description": "Voyez ci-dessous comment choisir.",

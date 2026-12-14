@@ -281,6 +281,7 @@
     "lightboxNoRelatedProducts": "कोई संबंधित उत्पाद कॉन्फ़िगर नहीं किया गया."
   },
   "storePicksGuide": {
+    "heading": "खरीद मार्गदर्शन और सहायता",
     "precisionMatching": {
       "title": "सटीक मिलान की आवश्यकता है?",
       "description": "कैसे चुनें नीचे देखें.",

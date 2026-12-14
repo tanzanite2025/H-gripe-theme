@@ -275,12 +275,18 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 
 .home-faq--wide {
   max-width: 1200px;
-  padding: 1.25rem 0.5rem;
+  padding: 1.5rem 0.5rem;
 }
 
 @media (min-width: 640px) {
   .home-faq--wide {
     padding: 1.5rem 1rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .home-faq--wide {
+    padding-block: 2rem;
   }
 }
 
@@ -487,6 +493,10 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   .home-faq {
     max-width: min(100rem, calc(100vw - 5rem));
     padding: 2rem 0 2.25rem;
+  }
+
+  .home-faq--wide {
+    padding-block: 2rem;
   }
 
   .home-faq__surface {

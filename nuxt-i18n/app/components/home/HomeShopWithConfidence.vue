@@ -1,12 +1,11 @@
 <template>
-  <section id="home-shop-with-confidence" class="home-shop-with-confidence bg-transparent py-8 tz-text-primary sm:py-10 lg:py-12">
+  <section id="home-shop-with-confidence" class="home-shop-with-confidence bg-transparent py-6 tz-text-primary lg:py-8">
     <div class="page-content-shell px-0 md:px-4">
       <header class="home-shop-with-confidence__header">
         <span class="home-shop-with-confidence__eyebrow">
-          <Icon name="lucide:shield-check" class="h-4 w-4" aria-hidden="true" />
+          <Icon name="lucide:shield-check" aria-hidden="true" />
           {{ t('home.shopWithConfidence.eyebrow') }}
         </span>
-        <h2>{{ t('home.trust.title') }}</h2>
         <p>{{ t('home.shopWithConfidence.subtitle') }}</p>
       </header>
 
@@ -131,20 +130,21 @@ const paymentAssuranceKeys = [
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  background: rgba(5, 150, 105, 0.1);
   color: var(--tz-site-accent);
   font-size: 14px;
-  font-weight: 800;
-  letter-spacing: 0.14em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
   line-height: 1.25;
   text-transform: uppercase;
 }
 
-.home-shop-with-confidence__header h2 {
-  margin: 0.5rem 0 0;
-  color: var(--tz-text-primary);
-  font-size: clamp(1.5rem, 2vw, 2rem);
-  font-weight: 800;
-  line-height: 1.2;
+.home-shop-with-confidence__eyebrow :deep(svg) {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .home-shop-with-confidence__header p {

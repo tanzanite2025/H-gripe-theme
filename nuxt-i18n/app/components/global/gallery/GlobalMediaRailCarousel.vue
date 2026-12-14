@@ -5,11 +5,15 @@
     :aria-labelledby="titleId"
   >
     <div class="global-media-rail-carousel__head">
-      <div>
+      <div class="global-media-rail-carousel__heading">
         <p v-if="eyebrow" class="global-media-rail-carousel__eyebrow">
+          <Icon name="lucide:images" aria-hidden="true" />
           {{ eyebrow }}
         </p>
-        <h3 :id="titleId" class="global-media-rail-carousel__title">
+        <h3
+          :id="titleId"
+          class="global-media-rail-carousel__title mt-3 text-2xl font-semibold leading-tight tz-text-primary sm:text-3xl"
+        >
           {{ title }}
         </h3>
       </div>
@@ -269,38 +273,50 @@ const updateActiveSlide = () => {
 }
 
 .global-media-rail-carousel__head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
   gap: 1rem;
   padding-bottom: 0.875rem;
   border-bottom: 1px solid rgba(5, 150, 105, 0.22);
 }
 
+.global-media-rail-carousel__heading {
+  grid-column: 2;
+  max-width: 48rem;
+  justify-self: center;
+  text-align: center;
+}
+
 .global-media-rail-carousel__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   margin: 0;
-  color: #059669;
+  border: 1px solid rgba(5, 150, 105, 0.3);
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  background: rgba(5, 150, 105, 0.1);
+  color: var(--tz-site-accent);
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 0;
-  line-height: 1.2;
+  letter-spacing: 0.16em;
+  line-height: 1.25;
   text-transform: uppercase;
 }
 
-.global-media-rail-carousel__title {
-  margin: 0.375rem 0 0;
-  color: var(--tz-text-primary);
-  font-size: 1.125rem;
-  font-weight: 700;
-  letter-spacing: 0;
-  line-height: 1.2;
+.global-media-rail-carousel__eyebrow :deep(svg) {
+  width: 0.875rem;
+  height: 0.875rem;
 }
 
 .global-media-rail-carousel__actions {
   display: flex;
+  grid-column: 3;
   flex: none;
   align-items: center;
   gap: 0.625rem;
+  justify-self: end;
 }
 
 .global-media-rail-carousel__controls {
@@ -477,7 +493,20 @@ const updateActiveSlide = () => {
 
 @media (max-width: 767px) {
   .global-media-rail-carousel__head {
-    align-items: flex-start;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .global-media-rail-carousel__heading,
+  .global-media-rail-carousel__actions {
+    grid-column: 1;
+  }
+
+  .global-media-rail-carousel__head {
+    align-items: center;
+  }
+
+  .global-media-rail-carousel__actions {
+    justify-self: end;
   }
 
   .global-media-rail-carousel__actions {

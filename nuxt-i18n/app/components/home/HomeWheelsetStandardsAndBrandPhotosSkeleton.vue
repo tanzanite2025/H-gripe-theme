@@ -1,5 +1,5 @@
 <template>
-  <section class="bg-transparent py-8 tz-text-primary sm:py-12 lg:py-20" aria-hidden="true">
+  <section class="bg-transparent py-6 tz-text-primary lg:py-8" aria-hidden="true">
     <div class="page-content-shell px-0 md:px-6">
       <div class="border-b border-[#059669]/20 pb-3">
         <div class="flex items-end justify-between gap-4">

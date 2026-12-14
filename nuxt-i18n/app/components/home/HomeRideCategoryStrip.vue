@@ -1,7 +1,7 @@
 <template>
   <section
     :id="props.sectionAnchorId"
-    class="bg-transparent pb-3 tz-text-primary"
+    class="bg-transparent py-6 lg:py-8 tz-text-primary"
     :aria-busy="showCategoryLoadingSkeleton || undefined"
   >
     <div class="page-content-shell px-0">
@@ -144,9 +144,6 @@ onMounted(() => {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
-  outline: 1px solid var(--tz-border-strong);
-  outline-offset: 4px;
-  border-radius: 12px;
 }
 
 .home-ride-category-strip__all-categories {

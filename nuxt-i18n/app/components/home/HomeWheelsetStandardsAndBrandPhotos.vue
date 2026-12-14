@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-transparent py-8 tz-text-primary sm:py-12 lg:py-20">
+  <div class="bg-transparent py-6 tz-text-primary lg:py-8">
     <div class="page-content-shell px-0 md:px-6">
       <HomeWheelsetStandards />
       <HomeBrandPhotoCarousel class="mt-8 lg:mt-12" />

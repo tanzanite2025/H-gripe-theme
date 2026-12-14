@@ -13,12 +13,19 @@
     </div>
 
     <HomeDeferredSection
-      min-height="38rem"
+      min-height="26rem"
       module-id="components/home/HomeMainProductCategories.vue"
       section-anchor-id="home-main-product-categories"
       :loader="loadHomeMainProductCategories"
       :root-margin="sectionMountRootMargin"
       paginate-cards
+    />
+
+    <HomeDeferredSection
+      min-height="18rem"
+      module-id="components/home/HomeInteractiveToolsCarousel.vue"
+      :loader="loadHomeInteractiveToolsCarousel"
+      :root-margin="sectionMountRootMargin"
     />
 
     <HomeDeferredSection
@@ -29,7 +36,7 @@
     />
 
     <HomeDeferredSection
-      min-height="32rem"
+      min-height="26rem"
       module-id="components/home/HomePurchasePath.vue"
       section-anchor-id="home-buying-path"
       :loader="loadHomePurchasePath"
@@ -48,7 +55,7 @@
     </HomeDeferredSection>
 
     <HomeDeferredSection
-      min-height="36rem"
+      min-height="33rem"
       module-id="components/home/HomeShopWithConfidence.vue"
       :loader="loadHomeShopWithConfidence"
       :root-margin="sectionMountRootMargin"
@@ -61,15 +68,15 @@
       :root-margin="sectionMountRootMargin"
     />
 
-    <div class="page-content-shell my-8">
+    <div class="page-content-shell my-6 lg:my-8">
       <StorefrontPageShareToolbar />
     </div>
 
     <!-- FAQ Preview Section -->
-    <div class="pt-[21px] pb-0">
+    <div>
       <div class="page-content-shell">
         <HomeDeferredSection
-          min-height="36rem"
+          min-height="23rem"
           module-id="components/HomeFaqPreview.vue"
           :loader="loadHomeFaqPreview"
           :root-margin="sectionMountRootMargin"
@@ -82,7 +89,7 @@
     </div>
 
     <HomeDeferredSection
-      min-height="24rem"
+      min-height="23rem"
       module-id="components/home/HomeFinalCta.vue"
       :loader="loadHomeFinalCta"
       :root-margin="sectionMountRootMargin"
@@ -104,6 +111,7 @@ type DeferredHomeSectionLoader = () => Promise<{ default: Component }>
 const sectionMountRootMargin = STOREFRONT_NEAR_FOLD_HYDRATION_OPTIONS.rootMargin
 const loadHomeRideCategoryStrip: DeferredHomeSectionLoader = () => import('~/components/home/HomeRideCategoryStrip.vue')
 const loadHomeMainProductCategories: DeferredHomeSectionLoader = () => import('~/components/home/HomeMainProductCategories.vue')
+const loadHomeInteractiveToolsCarousel: DeferredHomeSectionLoader = () => import('~/components/home/HomeInteractiveToolsCarousel.vue')
 const loadHomeStorePicksGuide: DeferredHomeSectionLoader = () => import('~/components/home/HomeStorePicksGuide.vue')
 const loadHomePurchasePath: DeferredHomeSectionLoader = () => import('~/components/home/HomePurchasePath.vue')
 const loadHomeWheelsetStandardsAndBrandPhotos: DeferredHomeSectionLoader = () => import('~/components/home/HomeWheelsetStandardsAndBrandPhotos.vue')
