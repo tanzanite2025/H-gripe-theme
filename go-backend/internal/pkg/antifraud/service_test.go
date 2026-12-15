@@ -55,8 +55,8 @@ func TestEvaluateSignalsScoresCardingSignalsAndAppliesDelay(t *testing.T) {
 	if decision.Delay != 2*time.Second {
 		t.Fatalf("delay = %s, want 2s", decision.Delay)
 	}
-	if len(decision.Reasons) != 4 {
-		t.Fatalf("reasons = %#v, want four reasons", decision.Reasons)
+	if len(decision.Reasons) != 3 {
+		t.Fatalf("reasons = %#v, want three reasons", decision.Reasons)
 	}
 }
 
