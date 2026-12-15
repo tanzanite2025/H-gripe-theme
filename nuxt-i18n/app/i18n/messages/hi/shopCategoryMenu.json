@@ -3,5 +3,9 @@
   "children": "उपश्रेणियाँ",
   "loading": "श्रेणियाँ लोड हो रही हैं...",
   "all": "सभी",
-  "empty": "No shop categories are available yet."
+  "productFilter": "उत्पाद फ़िल्टर",
+  "empty": "No shop categories are available yet.",
+  "view": "देखें",
+  "item": "उपश्रेणी",
+  "items": "उपश्रेणियाँ"
 }

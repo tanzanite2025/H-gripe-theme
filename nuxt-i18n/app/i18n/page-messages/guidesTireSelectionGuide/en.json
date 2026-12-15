@@ -1,0 +1,74 @@
+{
+  "title": "How to choose a tire",
+  "summary": "Start by checking rim and tire size compatibility, not tread. Find a safe width range first, then choose the tire system and model.",
+  "results": {
+    "bestFitmentAeroNote": "An aerodynamic reference for narrower tires, not installation approval for a specific model.",
+    "bestFitmentGeneralNote": "A width suggestion based on the available size and use data. Confirm exact model compatibility with the manufacturer.",
+    "normalRangeNote": "The range does not mean every width suits every bike. Narrower tires can suit paved riding, while wider tires add air volume and comfort. Check tire-system limits and frame clearance."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "You know the rim width and bead type",
+      "widthGuidance": "Rim inner width affects the inflated tire profile and side support. A narrow tire can have a flatter profile and less support. An overly wide tire can deform more, feel vague, and rub the frame.",
+      "systemGuidance": "Hooked (TC) rims use a bead hook to retain the tire. Hookless (TSS) rims do not, so their fitment rules differ. Use a tire explicitly approved for hookless use and follow the exact width and pressure limits.",
+      "mismatchGuidance": "Use the result below to shortlist a width, then confirm the exact tire and rim models. The normal fitment range does not approve every bicycle combination.",
+      "calculatorTitle": "Find a tire width from rim inner width",
+      "calculatorDescription": "Choose the inner width and rim type to see a suggested tire width and normal range.",
+      "detailsAction": "View full calculation details"
+    },
+    "unsureRim": {
+      "title": "You are unsure of the rim width",
+      "description": "Ask support to confirm the rim model and inner width before choosing a tire.",
+      "action": "Contact support"
+    },
+    "haveTire": {
+      "title": "You already have a tire",
+      "description": "Read the ETRTO marking. In 32-622, 32 is nominal width and 622 is bead seat diameter. The size guide also explains inch and French labels.",
+      "action": "Read tire size"
+    },
+    "computer": {
+      "title": "You have a tire and need computer settings",
+      "description": "Check the circumference reference. For more accuracy, measure one loaded wheel roll-out.",
+      "action": "View circumference guide"
+    },
+    "tubelessInstallation": {
+      "title": "How do you install a tubeless tire?",
+      "description": "Follow the steps for tape, valve, sealant, and inflation.",
+      "action": "View installation steps"
+    }
+  },
+  "checklist": {
+    "title": "Four checks before choosing",
+    "description": "Confirm width and wheel diameter, then check tire system, frame space, and tread use.",
+    "steps": {
+      "size": {
+        "title": "Confirm the size",
+        "description": "Use rim inner width and bead type to shortlist tire width. Confirm wheel BSD too, such as 622 or 584 mm.",
+        "action": "Use the calculator above"
+      },
+      "system": {
+        "title": "Choose the tire system",
+        "description": "On hooked rims, choose tube-type or tubeless tires allowed by the manufacturer. Hookless rims require an explicitly compatible tire.",
+        "action": "Review tire systems",
+        "installationAction": "Tubeless installation steps"
+      },
+      "clearance": {
+        "title": "Measure frame clearance",
+        "description": "Check the chainstays, behind the bottom bracket, and fork. Use 4–6 mm per side as an initial reference, then confirm the exact frame and tire limits.",
+        "action": "View clearance guide"
+      },
+      "tread": {
+        "title": "Choose tread for the route",
+        "description": "Use slick or semi-slick tread for paved routes and more grip for gravel or trails. Set pressure for rider load and terrain within the tire and rim limits.",
+        "action": "Browse tire models",
+        "pressureAction": "Estimate pressure"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Other tire tools",
+    "clearance": "Check frame clearance",
+    "computer": "Set circumference"
+  },
+  "seoDescription": "Choose bicycle tire width using rim inner width, bead type, and sidewall markings, then check wheel size, tire system, frame clearance, tread, and pressure."
+}

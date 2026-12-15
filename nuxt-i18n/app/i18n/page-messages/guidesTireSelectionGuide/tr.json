@@ -1,0 +1,74 @@
+{
+  "title": "Bisiklet lastiği nasıl seçilir",
+  "summary": "Önce jant ve lastik ölçülerinin uyumunu kontrol edin. Güvenli genişlik aralığını belirleyin, ardından lastik türünü ve modelini seçin.",
+  "results": {
+    "bestFitmentAeroNote": "Daha dar lastikler için aerodinamik referanstır; belirli bir model için montaj onayı değildir.",
+    "bestFitmentGeneralNote": "Ölçü ve kullanım amacına göre genişlik önerisidir. Model uyumunu üreticiyle doğrulayın.",
+    "normalRangeNote": "Aralık, her genişliğin her bisiklete uyduğu anlamına gelmez. Dar lastikler asfalt için, geniş lastikler konfor için uygundur. Sistem sınırlarını ve kadro boşluğunu kontrol edin."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Jant iç genişliğini ve kanca türünü biliyorsunuz",
+      "widthGuidance": "İç genişlik, lastiğin şeklini ve yanal desteğini etkiler. Çok dar lastik daha az destek sağlar; çok geniş lastik dengesiz hissedebilir ve kadroya sürtebilir.",
+      "systemGuidance": "TC kancalı jantlarda kanca lastik damağını tutar. TSS kancasız jantlarda onaylı lastik ve belirli genişlik ile basınç sınırları gerekir.",
+      "mismatchGuidance": "Sonuçla başlangıç genişliğini seçin, ardından tam lastik ve jant modellerini doğrulayın. Aralık her bisiklet kombinasyonunu onaylamaz.",
+      "calculatorTitle": "Jant iç genişliğine göre lastik genişliği bul",
+      "calculatorDescription": "Önerilen genişliği ve normal aralığı görmek için iç genişliği ve jant türünü seçin.",
+      "detailsAction": "Tam hesaplamayı gör"
+    },
+    "unsureRim": {
+      "title": "Jant genişliğinden emin değilsiniz",
+      "description": "Lastik seçmeden önce jant modeli ve iç genişliğini doğrulamak için destek ekibine ulaşın.",
+      "action": "Destek ekibine ulaşın"
+    },
+    "haveTire": {
+      "title": "Elinizde zaten bir lastik var",
+      "description": "ETRTO işaretini okuyun. 32-622 ölçüsünde 32 nominal genişliği, 622 ise damak oturma çapını belirtir. Kılavuz inç ve Fransız ölçülerini de açıklar.",
+      "action": "Ölçü kılavuzunu aç"
+    },
+    "computer": {
+      "title": "Lastiğiniz var ve bisiklet bilgisayarını ayarlamanız gerekiyor",
+      "description": "Çevre değerine bakın. Daha doğru sonuç için sürücü yüküyle tekerleğin tam bir turunu ölçün.",
+      "action": "Çevre kılavuzunu aç"
+    },
+    "tubelessInstallation": {
+      "title": "Tubeless lastik nasıl takılır?",
+      "description": "Jant bandı, supap, sızdırmazlık sıvısı ve şişirme adımlarını izleyin.",
+      "action": "Montaj adımlarını gör"
+    }
+  },
+  "checklist": {
+    "title": "Lastik seçimi için dört kontrol",
+    "description": "Genişliği ve tekerlek çapını belirleyin, ardından lastik sistemini, kadro boşluğunu ve sırt desenini kontrol edin.",
+    "steps": {
+      "size": {
+        "title": "Ölçüyü doğrula",
+        "description": "Lastik genişliğini iç genişlik ve kanca türüne göre seçin. 622 veya 584 mm gibi tekerlek BSD değerini de kontrol edin.",
+        "action": "Yukarıdaki hesaplayıcıyı kullan"
+      },
+      "system": {
+        "title": "Lastik sistemini seç",
+        "description": "Kancalı jantlarda üreticiye göre iç lastikli veya tubeless lastik kullanın. Kancasız jantlar açıkça uyumlu bir lastik gerektirir.",
+        "action": "Lastik sistemlerini incele",
+        "installationAction": "Tubeless montaj adımları"
+      },
+      "clearance": {
+        "title": "Kadro boşluğunu ölç",
+        "description": "Zincir bacaklarını, orta göbeğin arkasını ve maşayı kontrol edin. Başlangıçta her iki yanda 4–6 mm bırakın ve üretici sınırlarını doğrulayın.",
+        "action": "Boşluk kılavuzunu aç"
+      },
+      "tread": {
+        "title": "Güzergâha göre sırt deseni seçin",
+        "description": "Asfaltta düz veya yarı düz, çakıl ve patikalarda daha fazla tutuş sağlayan desen kullanın. Basıncı yük ve zemine göre, lastik ve jant sınırları içinde ayarlayın.",
+        "action": "Lastik modellerini bul",
+        "pressureAction": "Basıncı hesapla"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Diğer lastik araçları",
+    "clearance": "Kadro boşluğunu kontrol et",
+    "computer": "Çevreyi ayarla"
+  },
+  "seoDescription": "Lastik genişliğini jant iç genişliği ve kanca türüne göre seçin. Ardından tekerlek ölçüsünü, sistemi, kadro boşluğunu, deseni ve basıncı kontrol edin."
+}

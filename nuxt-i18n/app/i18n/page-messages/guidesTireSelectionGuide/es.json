@@ -1,0 +1,74 @@
+{
+  "title": "Cómo elegir un neumático de bicicleta",
+  "summary": "Empieza por comprobar la compatibilidad entre llanta y neumático. Define un rango de anchura seguro y luego elige el tipo y el modelo.",
+  "results": {
+    "bestFitmentAeroNote": "Referencia aerodinámica para neumáticos estrechos, no una aprobación de montaje para un modelo concreto.",
+    "bestFitmentGeneralNote": "Recomendación de anchura según medida y uso. Confirma la compatibilidad del modelo con el fabricante.",
+    "normalRangeNote": "El rango no significa que todas las anchuras sirvan para todas las bicicletas. Las estrechas van bien en asfalto y las anchas aportan comodidad. Comprueba los límites y el espacio del cuadro."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Conoces el ancho interno y el tipo de llanta",
+      "widthGuidance": "El ancho interno influye en la forma y el apoyo lateral del neumático. Uno estrecho ofrece menos apoyo; uno demasiado ancho puede sentirse impreciso y rozar el cuadro.",
+      "systemGuidance": "El gancho de una llanta TC retiene el talón. Una llanta TSS sin gancho requiere un neumático aprobado y límites específicos de anchura y presión.",
+      "mismatchGuidance": "Usa el resultado para elegir una anchura inicial y confirma los modelos exactos de llanta y neumático. El rango no garantiza compatibilidad con cualquier bicicleta.",
+      "calculatorTitle": "Calcula el ancho según el ancho interno de la llanta",
+      "calculatorDescription": "Elige el ancho interno y el tipo de llanta para ver la anchura recomendada y el rango habitual.",
+      "detailsAction": "Ver el cálculo completo"
+    },
+    "unsureRim": {
+      "title": "No sabes el ancho de la llanta",
+      "description": "Contacta con soporte para confirmar el modelo y el ancho interno antes de elegir el neumático.",
+      "action": "Contactar con soporte"
+    },
+    "haveTire": {
+      "title": "Ya tienes un neumático",
+      "description": "Lee la marca ETRTO. En 32-622, 32 es el ancho nominal y 622 el diámetro del asiento del talón. La guía también explica las medidas en pulgadas y francesas.",
+      "action": "Consultar medidas"
+    },
+    "computer": {
+      "title": "Tienes un neumático y necesitas configurar el ciclocomputador",
+      "description": "Consulta la circunferencia de referencia. Para mayor precisión, mide una vuelta completa con el peso del ciclista.",
+      "action": "Ver la guía de circunferencia"
+    },
+    "tubelessInstallation": {
+      "title": "Cómo instalar un neumático tubeless",
+      "description": "Sigue los pasos para la cinta, la válvula, el sellante y el inflado.",
+      "action": "Ver los pasos de instalación"
+    }
+  },
+  "checklist": {
+    "title": "Cuatro pasos para elegir neumático",
+    "description": "Confirma la anchura y el diámetro de rueda; después revisa el sistema, el espacio del cuadro y el dibujo.",
+    "steps": {
+      "size": {
+        "title": "Confirmar la medida",
+        "description": "Usa el ancho interno y el tipo de llanta para elegir la anchura. Comprueba también el BSD, por ejemplo 622 o 584 mm.",
+        "action": "Usar la calculadora"
+      },
+      "system": {
+        "title": "Elegir el sistema del neumático",
+        "description": "En llantas con gancho, usa cámara o tubeless según el fabricante. Las llantas sin gancho requieren un neumático expresamente compatible.",
+        "action": "Consultar sistemas",
+        "installationAction": "Instalación tubeless"
+      },
+      "clearance": {
+        "title": "Medir el espacio del cuadro",
+        "description": "Revisa las vainas, detrás del pedalier y la horquilla. Deja inicialmente 4–6 mm por lado y confirma los límites del fabricante.",
+        "action": "Ver guía de espacio"
+      },
+      "tread": {
+        "title": "Elige el dibujo según la ruta",
+        "description": "Usa dibujo liso o semiliso en asfalto y más agarre en grava o senderos. Ajusta la presión al peso y al terreno respetando los límites del neumático y la llanta.",
+        "action": "Buscar neumáticos",
+        "pressureAction": "Estimar la presión"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Otras herramientas para neumáticos",
+    "clearance": "Comprobar espacio del cuadro",
+    "computer": "Configurar circunferencia"
+  },
+  "seoDescription": "Elige el ancho según el ancho interno y el tipo de llanta. Después revisa la medida de rueda, el sistema, el espacio del cuadro, el dibujo y la presión."
+}

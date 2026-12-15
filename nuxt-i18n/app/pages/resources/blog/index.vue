@@ -9,7 +9,11 @@
       </p>
     </header>
 
-    <nav v-if="categories.length" class="mt-6 flex flex-wrap gap-2" aria-label="Blog categories">
+    <nav
+      v-if="categories.length"
+      class="mt-6 flex flex-wrap gap-2"
+      :aria-label="t('blog.categoryAriaLabel')"
+    >
       <button
         type="button"
         class="rounded-full border px-3 py-1.5 text-sm transition"

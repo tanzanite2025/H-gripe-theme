@@ -73,6 +73,7 @@ const activeFeedbackTab = computed<PageSubNavigationTab | null>(() => {
     const activeTab: PageSubNavigationTab | undefined = tabId
       ? entry.tabs.find(tab => tab.id === tabId)
       : normalizeFaqRoutePath(entry.path) === normalizedPath
+        && entry.feedbackOnLandingPage !== false
         ? entry.tabs[0]
         : undefined
 

@@ -9,8 +9,9 @@ import (
 )
 
 const (
-	ProductTypeBicycleTire         = "bicycle_tire"
-	BicycleTireProductCategorySlug = "tire"
+	ProductTypeBicycleTire               = "bicycle_tire"
+	BicycleTireProductCategorySlug       = "tire"
+	BicycleTireTubelessSupportFilterSlug = "tire_tubeless_support"
 )
 
 type BicycleTireSpecification struct {
@@ -19,6 +20,7 @@ type BicycleTireSpecification struct {
 	ArticleNo       string   `json:"article_no,omitempty"`
 	ETRTO           string   `json:"etrto,omitempty"`
 	InchDesignation string   `json:"inch_designation,omitempty"`
+	RidingUses      []string `json:"riding_uses,omitempty"`
 	WeightG         *float64 `json:"weight_g,omitempty"`
 	VersionLabel    string   `json:"version_label,omitempty"`
 	Compound        string   `json:"compound,omitempty"`
@@ -50,6 +52,8 @@ func (spec *BicycleTireSpecification) Normalize() {
 	spec.ArticleNo = strings.TrimSpace(spec.ArticleNo)
 	spec.ETRTO = strings.TrimSpace(spec.ETRTO)
 	spec.InchDesignation = strings.TrimSpace(spec.InchDesignation)
+	spec.RidingUses = append([]string(nil), spec.RidingUses...)
+	normalizeProductRidingUses(spec.RidingUses)
 	spec.VersionLabel = strings.TrimSpace(spec.VersionLabel)
 	spec.Compound = strings.TrimSpace(spec.Compound)
 	spec.Color = strings.TrimSpace(spec.Color)
@@ -108,5 +112,5 @@ func ValidateBicycleTireSpecification(spec *BicycleTireSpecification) error {
 	if spec.MinPressurePSI != nil && spec.MaxPressurePSI != nil && *spec.MinPressurePSI > *spec.MaxPressurePSI {
 		return fmt.Errorf("min_pressure_psi cannot exceed max_pressure_psi")
 	}
-	return nil
+	return ValidateProductRidingUseCodes(spec.RidingUses, false)
 }

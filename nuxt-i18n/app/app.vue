@@ -34,7 +34,6 @@ import SidePanel from '~/components/SidePanel.vue'
 import { useAuth } from '~/composables/useAuth'
 import { useProductCategories } from '~/composables/useProductCategories'
 import { useSiteSettings } from '~/composables/usePublicSettings'
-import { useShopCategories } from '~/composables/useShopCategories'
 import { scheduleStorefrontChatUnreadCountUpdates } from '~/composables/useStorefrontChatUnreadCount'
 import localeManifest from '~/i18n/locales.manifest'
 import CookieConsentDeferred from '~/components/CookieConsentDeferred.vue'
@@ -57,7 +56,6 @@ scheduleStorefrontChatUnreadCountUpdates(() => auth.user.value?.id, auth.request
 const runtimeConfig = useRuntimeConfig()
 const requestUrl = useRequestURL()
 const { siteSettings } = useSiteSettings()
-const { loadCategories: prefetchShopCategories } = useShopCategories()
 const { loadCategories: prefetchProductCategories } = useProductCategories()
 const { locale } = useI18n()
 
@@ -149,10 +147,7 @@ onMounted(() => {
   }, STOREFRONT_SESSION_WARMUP)
 
   scheduleDeferredClientWork(() => {
-    void Promise.allSettled([
-      prefetchShopCategories(),
-      prefetchProductCategories(),
-    ])
+    void prefetchProductCategories()
   }, STOREFRONT_CATEGORY_PREFETCH_WARMUP)
 })
 </script>

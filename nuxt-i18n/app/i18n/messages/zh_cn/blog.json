@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "全部",
+    "news": "资讯",
+    "wheelsbuild": "轮组制作"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "博客",
+      "intro": "最新动态、公告与实用文章。",
+      "metaTitle": "博客"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "资讯",
+      "intro": "产品更新、公告与实用指南。",
+      "metaTitle": "博客 · 资讯"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "轮组制作",
+      "intro": "轮组编制流程、检查要点与实用技巧。",
+      "metaTitle": "博客 · 轮组制作"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "博客",
+      "metaDescription": "阅读最新文章。"
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "阅读更多",
+    "openArticle": "阅读文章"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "暂无文章。",
+  "notFound": "未找到文章。",
+  "availableInOtherLanguages": "其他语言版本",
+  "categoryAriaLabel": "博客分类"
 }

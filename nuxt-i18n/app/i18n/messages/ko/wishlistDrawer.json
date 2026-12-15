@@ -2,7 +2,7 @@
   "title": "위시리스트",
   "subtitle": "위시리스트에 추가한 상품이 여기에 표시됩니다.",
   "closeAriaLabel": "위시리스트 닫기",
-  "loading": "위시리스트 로딩 중...",
+  "loading": "위시리스트를 불러오는 중...",
   "productImageAlt": "상품 이미지",
   "productFallback": "상품",
   "empty": {

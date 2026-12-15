@@ -1,4 +1,5 @@
 import type { SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
+import { isValidProductRidingUseSelection } from './productRidingUseSelectionValidation'
 
 export interface BicycleTireSpecificationForm {
   schema_version: number
@@ -6,6 +7,7 @@ export interface BicycleTireSpecificationForm {
   article_no: string
   etrto: string
   inch_designation: string
+  riding_uses: string[]
   weight_g: number | string | null
   version_label: string
   compound: string
@@ -29,6 +31,7 @@ export const createBicycleTireProductFormValuesFromSchwalbeCatalogItem = (item: 
     article_no: item.article_no,
     etrto: item.etrto,
     inch_designation: item.inch_designation ?? '',
+    riding_uses: [],
     weight_g: item.weight_g ?? '',
     version_label: item.version_label ?? '',
     compound: item.compound ?? '',
@@ -53,6 +56,7 @@ export const createEmptyBicycleTireSpecificationForm = (): BicycleTireSpecificat
   article_no: '',
   etrto: '',
   inch_designation: '',
+  riding_uses: [],
   weight_g: '',
   version_label: '',
   compound: '',
@@ -87,6 +91,7 @@ export const normalizeBicycleTireSpecificationForSubmission = (spec: BicycleTire
   article_no: optionalText(spec.article_no),
   etrto: optionalText(spec.etrto),
   inch_designation: optionalText(spec.inch_designation),
+  riding_uses: spec.riding_uses?.length ? [...spec.riding_uses] : undefined,
   weight_g: optionalNumber(spec.weight_g),
   version_label: optionalText(spec.version_label),
   compound: optionalText(spec.compound),
@@ -109,6 +114,9 @@ export const validateBicycleTireDedicatedProductSubmission = (payload: any): Rec
   if (!spec || spec.schema_version !== 1) {
     errors.bicycle_tire_specification = '外胎规格版本无效'
     return errors
+  }
+  if (spec.riding_uses != null && !isValidProductRidingUseSelection(spec.riding_uses)) {
+    errors.bicycle_tire_specification = '请从用途目录选择适用骑行场景，每项只选一次'
   }
 
   const textLimits: Array<[string, number]> = [

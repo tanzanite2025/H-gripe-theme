@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Nous prenons votre vie privée au sérieux. Toutes les connexions sont cryptées et vos données restent les vôtres.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Bon retour ! Choisissez une méthode pour vous connecter :",
+    "register": "Créez un compte en quelques secondes :"
   },
   "divider": {
-    "email": "or with email"
+    "email": "ou par email"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Nom d'utilisateur",
+    "email": "Courriel",
+    "password": "Mot de passe",
+    "referralCode": "Code de référence (facultatif)",
+    "referralCodePlaceholder": "Entrez le code de parrainage d'un ami",
+    "referralCodeHint": "Le code est appliqué lorsque vous vous connectez après l'inscription.",
+    "rememberMe": "Souviens-toi de moi"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Fermer la boîte de dialogue de connexion",
+    "signIn": "Connectez-vous",
+    "signUp": "Inscrivez-vous",
+    "signingIn": "Connexion...",
+    "signingUp": "Inscription...",
+    "continueWithGoogle": "Continuer avec Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Vous n'avez pas de compte ?",
+    "hasAccount": "Vous avez déjà un compte ?",
+    "signUpHere": "Inscrivez-vous ici",
+    "signInHere": "Connectez-vous ici"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Connecté",
+    "loginMessage": "Les données de votre compte ont été synchronisées. Cliquez ci-dessous pour continuer.",
+    "googleLoginMessage": "Votre compte Google est connecté et vos données ont été synchronisées.",
+    "loginCta": "OK, reviens",
+    "registerTitle": "Compte créé",
+    "registerMessage": "Votre compte a été créé. Cliquez ci-dessous pour vous connecter et revenir.",
+    "registerCta": "Connectez-vous maintenant"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
+    "passwordMin": "Le mot de passe doit comporter au moins 8 caractères.",
+    "passwordUppercase": "Le mot de passe doit inclure au moins une lettre majuscule."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "La connexion a échoué. Veuillez réessayer.",
+    "registrationFailed": "L'enregistrement a échoué. Veuillez réessayer.",
+    "googleLoginFailed": "La connexion à Google a échoué. Veuillez réessayer.",
+    "googleInitFailed": "La connexion à Google n'a pas pu démarrer. Veuillez réessayer."
   }
 }

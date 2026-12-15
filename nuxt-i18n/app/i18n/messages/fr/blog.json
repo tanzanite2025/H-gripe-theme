@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Tous",
+    "news": "Actualités",
+    "wheelsbuild": "Montage de roues"
   },
   "pages": {
     "all": {
       "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
+      "intro": "Actualités, annonces et articles pratiques.",
       "metaTitle": "Blog"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Actualités",
+      "intro": "Nouveautés produits, annonces et guides pratiques.",
+      "metaTitle": "Blog · Actualités"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Montage de roues",
+      "intro": "Étapes de montage, vérifications et conseils pratiques.",
+      "metaTitle": "Blog · Montage de roues"
     },
     "detail": {
       "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaDescription": "Lisez notre dernier article."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Lire la suite",
+    "openArticle": "Lire l’article"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Aucun article pour le moment.",
+  "notFound": "Article introuvable.",
+  "availableInOtherLanguages": "Disponible dans d’autres langues",
+  "categoryAriaLabel": "Catégories du blog"
 }

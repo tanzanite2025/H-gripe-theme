@@ -81,18 +81,9 @@
           />
         </div>
       </div>
-
-      <button
-        type="button"
-        class="schwalbe-telemetry__toggle"
-        :aria-expanded="showTechGuide"
-        @click="showTechGuide = !showTechGuide"
-      >
-        {{ showTechGuide ? tx('telemetryGuide.collapse') : tx('telemetryGuide.expand') }}
-      </button>
     </div>
 
-    <div v-show="showTechGuide" class="schwalbe-telemetry__content">
+    <div class="schwalbe-telemetry__content">
       <section
         v-if="activeTechTab === 'radial'"
         class="schwalbe-telemetry__topic schwalbe-telemetry__topic--radial"
@@ -312,7 +303,6 @@ const tx = (key: string, params?: Record<string, unknown>) => translate(`guidesS
 const headingId = `schwalbe-telemetry-title-${useId()}`
 
 const activeTechTab = ref<TelemetryTab>('radial')
-const showTechGuide = ref(true)
 const tabs: Array<{ id: TelemetryTab; labelKey: string }> = [
   { id: 'radial', labelKey: 'telemetryGuide.tabs.radial' },
   { id: 'casing', labelKey: 'telemetryGuide.tabs.casing' },
@@ -618,8 +608,7 @@ const compoundCatalogGuides = [
   display: none;
 }
 
-.schwalbe-telemetry__tab,
-.schwalbe-telemetry__toggle {
+.schwalbe-telemetry__tab {
   min-height: 2rem;
   border: 1px solid transparent;
   border-radius: 0.55rem;
@@ -632,8 +621,7 @@ const compoundCatalogGuides = [
   cursor: pointer;
 }
 
-.schwalbe-telemetry__tab:hover,
-.schwalbe-telemetry__toggle:hover {
+.schwalbe-telemetry__tab:hover {
   color: var(--tz-text-primary);
 }
 
@@ -642,11 +630,6 @@ const compoundCatalogGuides = [
   background: var(--tz-card-surface);
   color: var(--tz-text-primary);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-}
-
-.schwalbe-telemetry__toggle {
-  border-color: var(--tz-border-strong);
-  white-space: nowrap;
 }
 
 .schwalbe-telemetry__content {

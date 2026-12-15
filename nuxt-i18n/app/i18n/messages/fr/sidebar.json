@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Filtrer les paires de roues, jantes et moyeux",
+    "description": "Choisissez une catégorie, un diamètre de roue ou une pratique pour trouver les produits correspondants.",
+    "loading": "Chargement des filtres…",
+    "loadFailed": "Impossible de charger les filtres.",
+    "retry": "Réessayer",
+    "reset": "Effacer les filtres",
+    "directSearch": "Rechercher directement",
+    "viewResults": "Rechercher les produits correspondants",
+    "wheelSize": "Diamètre de roue",
+    "wheelSizeHint": "Choisissez le même diamètre pour les deux roues ou réglez-les séparément.",
+    "sameFrontRear": "Même diamètre à l’avant et à l’arrière",
+    "frontWheelSize": "Roue avant",
+    "rearWheelSize": "Roue arrière",
+    "ridingUse": "Pratique",
+    "compatibility": "Compatibilité",
+    "tubelessSupport": "Compatibilité tubeless",
+    "tubelessSupported": "Compatible tubeless",
+    "selected": "Sélectionné",
+    "notSure": "Je ne sais pas",
+    "fields": {
+      "frontAxle": "Axe avant",
+      "rearAxle": "Axe arrière",
+      "brakeInterface": "Interface de freinage",
+      "freehubBody": "Corps de roue libre"
+    },
+    "empty": "Aucun filtre n’est disponible pour cette catégorie pour le moment.",
+    "ridingUseLabels": {
+      "allMountain": "VTT all-mountain",
+      "bmx": "BMX",
+      "crossCountry": "VTT cross-country",
+      "cyclocross": "Cyclo-cross",
+      "dirtJump": "Saut sur terre",
+      "downhill": "VTT de descente",
+      "enduro": "VTT enduro",
+      "fatBike": "Fatbike",
+      "foldingBike": "Vélo pliant",
+      "gravel": "Gravel",
+      "road": "Cyclisme sur route",
+      "snow": "Cyclisme sur neige",
+      "touringBikepacking": "Voyage / bikepacking",
+      "trail": "VTT trail",
+      "track": "Cyclisme sur piste",
+      "triathlonTimeTrial": "Triathlon / contre-la-montre",
+      "trials": "Trial",
+      "urbanCommuting": "Déplacements urbains"
+    },
+    "addWheelSize": "Ajouter la taille",
+    "wheelsetsCategory": "Paires de roues"
   }
 }

@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "Tilin sivupalkki",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "Toimitustiedot",
+    "title": "Osoite",
+    "boundary": "Tämä muokkaa nykyistä kassatoimitusosoitetta. Pysyvän tilin osoitekirjan pitäisi muodostaa yhteys yhteen taustalähteeseen myöhemmin.",
+    "saveToCheckout": "Käytä kassalle",
+    "saved": "Checkoutin toimitusosoite päivitetty",
+    "fields": {
+      "name": "Nimi",
+      "phone": "Puhelin",
+      "address": "Osoite",
+      "city": "Kaupunki",
+      "state": "Osavaltio / maakunta",
+      "zip": "Postinumero",
+      "country": "Maa",
+      "selectStateProvince": "Valitse osavaltio / maakunta",
+      "selectCountryFirst": "Valitse ensin maa",
+      "selectCountry": "Valitse maa"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "Valmiina maksamaan",
+    "title": "Kärry"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "Mene kauppaan",
+    "refresh": "Päivitä",
+    "retry": "Yritä uudelleen"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "Tilin ominaisuudet"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "Pisteet",
+      "desc": "Jäsentaso ja pisteiden saldo"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "Toivelista",
+      "desc": "Tallennetut tuotteet ja nopea lisäys ostoskoriin"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "Kärry",
+      "desc": "Tarkista tuotteet ja tee kassalla nopeammin"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "Osoitteet",
+      "desc": "Valmistele toimitustiedot kassalle"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "Nykyinen taso",
+    "progress": "Edistyminen",
+    "viewFull": "Täysi jäsenkeskus",
+    "unit": "pistettä",
+    "progressAriaLabel": "Jäsentason edistyminen",
+    "discountRate": "Alennusprosentti"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "Tilikeskus",
+  "guestTitle": "Kirjaudu sisään jatkaaksesi",
+  "memberSubtitle": "Pisteet, toivelista, ostoskori ja kassatiedot on ryhmitelty tähän.",
+  "guestSubtitle": "Tämä Dock-pikavalinta avaa henkilökohtaisen tilisi.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "Tilin yhteenveto",
+    "saved": "Tallennettu",
+    "cart": "Kärry"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "Tiliosiot",
+    "referral": "Suosittele ystävääsi"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "Minun tilini",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "Ladataan viittauskeskustasi...",
+    "kicker": "Suosittele ystävääsi",
+    "title": "Jaa suosituskoodisi",
+    "description": "Jaa ainutlaatuinen koodisi ystäviesi kanssa. Rekisteröintipisteet lisätään uuden tilin normaaliin pistesaldoon.",
+    "yourCode": "Suosituskoodisi",
+    "codeGeneratedNote": "Ainutlaatuinen viittauskoodisi luodaan automaattisesti tälle tilille. Rekisteröitymispisteet lisätään tavalliseen pistesaldosi, eikä niitä seurata erikseen.",
+    "copy": "Kopioi viittauslinkki",
+    "share": "Kutsu ystävä",
+    "invitationLink": "Kutsulinkkisi",
+    "copyFailed": "Valitse ja kopioi yllä oleva kutsulinkki lähettääksesi sen ystävälle.",
+    "copied": "Viittauslinkki kopioitu",
+    "invited": "Kutsuttu",
+    "successful": "Onnistunut",
+    "pendingPoints": "Odottaa suosittelijan palkintoa",
+    "settledPoints": "Ratkaistu viittaajan palkinto",
+    "registrationPointsRule": "{points}-pisteet hyvitetään uudelle tilille heti rekisteröitymisen yhteydessä ja pysyvät tavallisina pisteinä.",
+    "ruleSummary": "Saat {points} pistettä, kun tilaus on toimitettu ja {days} päivän harkinta-aika on päättynyt.",
+    "ruleFallback": "Palkinnot noudattavat tämänhetkisiä suositteluohjelman sääntöjä.",
+    "historyKicker": "Toiminta",
+    "historyTitle": "Viittaushistoria",
+    "empty": "Ensimmäinen viittauksesi näkyy täällä.",
+    "newCustomer": "Uusi asiakas",
+    "disabledTitle": "Viittauskeskus on keskeytetty",
+    "disabledDescription": "Tämä ohjelma ei ole saatavilla juuri nyt. Tilisi ja pisteesi pysyvät ennallaan.",
+    "signInTitle": "Kirjaudu sisään nähdäksesi viittauskoodisi",
+    "signInDescription": "Suosituskoodisi ja jakamislinkkisi ovat saatavilla sisäänkirjautumisen jälkeen.",
+    "signIn": "Kirjaudu sisään",
+    "loadFailed": "Viittaustietoja ei voitu ladata.",
+    "awaitingOrder": "Ensimmäistä tilausta odotellessa",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "Odottaa",
+      "ordered": "Tilaus maksettu",
+      "vesting": "Jäähtymässä",
+      "settled": "Rajattu",
+      "expired": "Vanhentunut",
+      "revoked": "Peruutettu",
+      "reversed": "Käänteinen"
+    },
+    "summaryLabel": "Suositteluyhteenveto"
+  },
+  "wishlist": {
+    "eyebrow": "Tallennetut tuotteet",
+    "title": "Toivelista",
+    "addAll": "Lisää kaikki",
+    "addToCart": "Lisää ostoskoriin",
+    "missingProduct": "Tämä tallennettu tuote tarvitsee tuotetiedot ennen ostoskoriin lisäämistä.",
+    "added": "Lisätty ostoskoriin",
+    "addedAll": "Toivelista tuotteet lisätty ostoskoriin"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "Ostoshistoria",
+    "title": "Minun tilaukseni",
+    "loading": "Ladataan tilauksia...",
+    "emptyTitle": "Ei vielä tilauksia",
+    "emptyDescription": "Valmiit ostokset näkyvät täällä toimitustietojen kera.",
+    "item": "kohde",
+    "items": "kohteita",
+    "loadingDetail": "Ladataan tilauksen tietoja...",
+    "shippingAddress": "Toimitusosoite",
+    "delivery": "Toimitus",
+    "product": "Tuote",
+    "tracking": "Seuranta",
+    "loadingTracking": "Ladataan...",
+    "viewTracking": "Näytä päivitykset",
+    "trackingUpdate": "Seurantapäivitys",
+    "afterSales": "Myynnin jälkeinen tuki",
+    "loadingAfterSales": "Ladataan...",
+    "refreshAfterSales": "Päivitä",
+    "resolution": "Resoluutio",
+    "returnTracking": "Palautuksen seuranta",
+    "afterSalesItem": "Tuote",
+    "quantity": "Määrä",
+    "reason": "Syy",
+    "description": "Kuvaus",
+    "submitting": "Lähetetään...",
+    "submitRequest": "Lähetä pyyntö",
+    "cancelling": "Perutaan...",
+    "cancel": "Peruuta tilaus",
+    "previous": "Edellinen sivu",
+    "next": "Seuraava sivu",
+    "loadFailed": "Tilauksia ei voitu ladata.",
+    "detailFailed": "Tilauksen tietoja ei voitu ladata.",
+    "afterSalesLoadFailed": "Myynnin jälkeisiä pyyntöjä ei voitu ladata.",
+    "afterSalesSubmitFailed": "Jälkimyyntipyyntöä ei voitu lähettää.",
+    "trackingFailed": "Seurantapäivitykset eivät ole vielä saatavilla.",
+    "cancelConfirm": "Perutaanko tämä tilaus?",
+    "cancelFailed": "Tätä tilausta ei voitu peruuttaa.",
     "status": {
-      "pending": "Pending"
+      "pending": "Odottaa"
     }
   }
 }

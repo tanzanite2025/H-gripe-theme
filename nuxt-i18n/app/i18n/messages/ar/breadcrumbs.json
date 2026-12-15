@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "الرئيسية",
   "guides": "الأدلة",
-  "blog": "Blog",
-  "pageSections": "Page sections"
+  "blog": "المدونة",
+  "pageSections": "أقسام الصفحة",
+  "label": "مسار التنقل",
+  "siteSections": "أقسام الموقع"
 }

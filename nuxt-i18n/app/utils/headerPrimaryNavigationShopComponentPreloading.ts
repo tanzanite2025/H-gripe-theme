@@ -3,6 +3,7 @@ import type { Component } from 'vue'
 type HeaderPrimaryNavigationShopComponents = {
   homeRideCategoryStrip: Component
   homeMainProductCategories: Component
+  productRecommendations: Component
 }
 
 let headerPrimaryNavigationShopComponentsRequest: Promise<HeaderPrimaryNavigationShopComponents> | null = null
@@ -13,9 +14,11 @@ export function preloadHeaderPrimaryNavigationShopComponents(): Promise<HeaderPr
   headerPrimaryNavigationShopComponentsRequest ??= Promise.all([
     import('../components/home/HomeRideCategoryStrip.vue'),
     import('../components/home/HomeMainProductCategories.vue'),
-  ]).then(([rideCategoryStripModule, mainProductCategoriesModule]) => ({
+    import('../components/shop/ProductRecommendations.vue'),
+  ]).then(([rideCategoryStripModule, mainProductCategoriesModule, productRecommendationsModule]) => ({
     homeRideCategoryStrip: rideCategoryStripModule.default,
     homeMainProductCategories: mainProductCategoriesModule.default,
+    productRecommendations: productRecommendationsModule.default,
   })).catch(error => {
     headerPrimaryNavigationShopComponentsRequest = null
     throw error

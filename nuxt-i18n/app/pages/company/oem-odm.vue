@@ -24,14 +24,6 @@
       />
     </div>
 
-    <!-- Feedback Section -->
-    <div class="w-full max-w-none px-0 mt-4">
-      <UserFeedbackThread
-        threadKey="company-oem-odm"
-        :title="t('companyOemOdm.feedbackTitle')"
-      />
-    </div>
-
     <GlobalPartnerCollaborationInquiryModal
       v-if="isOemOdmInquiryModalOpen"
       :model-value="isOemOdmInquiryModalOpen"
@@ -47,7 +39,6 @@ import { definePageMeta, useHead, useI18n, useLocalePath } from '#imports'
 import GlobalPartnerCollaborationInquiryModal from '~/components/company/GlobalPartnerCollaborationInquiryModal.vue'
 import OemOdmServices from '~/components/company/OemOdmServices.vue'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
-import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
 
@@ -73,6 +64,8 @@ watch(locale, (nextLocale) => {
 definePageMeta({
   layout: 'products',
   pageShareToolbarInContent: true,
+  feedbackThreadKey: 'company-oem-odm',
+  feedbackTitleKey: 'companyOemOdm.feedbackTitle',
   footerLabelKey: 'company.nav.oemOdm',
   footerLabelFallback: 'OEM & ODM',
 })

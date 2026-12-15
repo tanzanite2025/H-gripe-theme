@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "แถบด้านข้างบัญชี",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "รายละเอียดการจัดส่ง",
+    "title": "ที่อยู่",
+    "boundary": "การดำเนินการนี้จะแก้ไขที่อยู่สำหรับจัดส่งในการชำระเงินปัจจุบัน สมุดที่อยู่บัญชีถาวรควรเชื่อมต่อกับแหล่งแบ็กเอนด์แหล่งเดียวในภายหลัง",
+    "saveToCheckout": "ใช้สำหรับชำระเงิน",
+    "saved": "อัปเดตที่อยู่จัดส่งของการชำระเงินแล้ว",
+    "fields": {
+      "name": "ชื่อ",
+      "phone": "หมายเลขโทรศัพท์",
+      "address": "ที่อยู่",
+      "city": "เมือง",
+      "state": "รัฐ / จังหวัด",
+      "zip": "รหัสไปรษณีย์",
+      "country": "ประเทศ",
+      "selectStateProvince": "เลือกรัฐ / จังหวัด",
+      "selectCountryFirst": "โปรดเลือกประเทศก่อน",
+      "selectCountry": "เลือกประเทศ"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "พร้อมจ่ายเงิน",
+    "title": "รถเข็น"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "ไปที่ร้าน",
+    "refresh": "รีเฟรช",
+    "retry": "ลองอีกครั้ง"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "ฟีเจอร์บัญชี"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "คะแนน",
+      "desc": "ระดับสมาชิกและคะแนนคงเหลือ"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "สิ่งที่ปรารถนา",
+      "desc": "ผลิตภัณฑ์ที่บันทึกไว้และเพิ่มลงตะกร้าอย่างรวดเร็ว"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "รถเข็น",
+      "desc": "ตรวจสอบผลิตภัณฑ์และชำระเงินเร็วขึ้น"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "ที่อยู่",
+      "desc": "เตรียมรายละเอียดการจัดส่งเพื่อชำระเงิน"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "ระดับปัจจุบัน",
+    "progress": "ความคืบหน้า",
+    "viewFull": "ศูนย์สมาชิกเต็มรูปแบบ",
+    "unit": "คะแนน",
+    "progressAriaLabel": "ความคืบหน้าระดับสมาชิก",
+    "discountRate": "อัตราส่วนลด"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "ศูนย์บัญชี",
+  "guestTitle": "ลงชื่อเข้าใช้เพื่อดำเนินการต่อ",
+  "memberSubtitle": "คะแนน สิ่งที่อยากได้ ตะกร้าสินค้า และรายละเอียดการชำระเงินจะถูกจัดกลุ่มไว้ที่นี่",
+  "guestSubtitle": "ทางลัดนี้ใน Dock จะเปิดพื้นที่บัญชีส่วนตัวของคุณ",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "สรุปบัญชี",
+    "saved": "บันทึกแล้ว",
+    "cart": "รถเข็น"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "ส่วนบัญชี",
+    "referral": "แนะนำเพื่อน"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "บัญชีของฉัน",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "กำลังโหลดศูนย์อ้างอิงของคุณ...",
+    "kicker": "แนะนำเพื่อน",
+    "title": "แบ่งปันรหัสอ้างอิงของคุณ",
+    "description": "แบ่งปันรหัสเฉพาะของคุณกับเพื่อน ๆ คะแนนการลงทะเบียนจะถูกเพิ่มไปยังยอดคะแนนปกติของบัญชีใหม่",
+    "yourCode": "รหัสอ้างอิงของคุณ",
+    "codeGeneratedNote": "รหัสอ้างอิงเฉพาะของคุณถูกสร้างขึ้นโดยอัตโนมัติสำหรับบัญชีนี้ คะแนนการลงทะเบียนจะถูกเพิ่มเข้าไปในยอดคะแนนปกติของคุณและจะไม่ถูกติดตามแยกกัน",
+    "copy": "คัดลอกลิงก์อ้างอิง",
+    "share": "ชวนเพื่อน",
+    "invitationLink": "ลิงค์คำเชิญของคุณ",
+    "copyFailed": "เลือกและคัดลอกลิงก์คำเชิญด้านบนเพื่อส่งให้เพื่อน",
+    "copied": "คัดลอกลิงก์ผู้อ้างอิงแล้ว",
+    "invited": "เชิญ",
+    "successful": "ประสบความสำเร็จ",
+    "pendingPoints": "รางวัลผู้อ้างอิงที่รอดำเนินการ",
+    "settledPoints": "ตัดสินรางวัลผู้อ้างอิงแล้ว",
+    "registrationPointsRule": "คะแนน {points} จะถูกโอนเข้าบัญชีใหม่ทันทีที่ลงทะเบียน และยังคงเป็นคะแนนปกติ",
+    "ruleSummary": "รับ {points} คะแนนหลังจากจัดส่งคำสั่งซื้อและสิ้นสุดระยะเวลารอ {days} วัน",
+    "ruleFallback": "รางวัลเป็นไปตามกฎของโปรแกรมการอ้างอิงปัจจุบัน",
+    "historyKicker": "กิจกรรม",
+    "historyTitle": "ประวัติการอ้างอิง",
+    "empty": "ผู้อ้างอิงคนแรกของคุณจะปรากฏที่นี่",
+    "newCustomer": "ลูกค้าใหม่",
+    "disabledTitle": "ศูนย์อ้างอิงถูกหยุดชั่วคราว",
+    "disabledDescription": "โปรแกรมนี้ไม่สามารถใช้ได้ในขณะนี้ บัญชีและคะแนนของคุณยังคงไม่เปลี่ยนแปลง",
+    "signInTitle": "ลงชื่อเข้าใช้เพื่อดูรหัสอ้างอิงของคุณ",
+    "signInDescription": "รหัสอ้างอิงและลิงก์การแชร์ของคุณจะใช้งานได้หลังจากที่คุณลงชื่อเข้าใช้",
+    "signIn": "เข้าสู่ระบบ",
+    "loadFailed": "ไม่สามารถโหลดข้อมูลการอ้างอิงได้",
+    "awaitingOrder": "รอออเดอร์แรกอยู่ครับ",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "รอดำเนินการ",
+      "ordered": "สั่งจ่ายแล้ว",
+      "vesting": "ระบายความร้อนออก",
+      "settled": "ตัดสินแล้ว",
+      "expired": "หมดอายุแล้ว",
+      "revoked": "เพิกถอนแล้ว",
+      "reversed": "ย้อนกลับ"
+    },
+    "summaryLabel": "สรุปการแนะนำเพื่อน"
+  },
+  "wishlist": {
+    "eyebrow": "สินค้าที่บันทึกไว้",
+    "title": "สิ่งที่ปรารถนา",
+    "addAll": "เพิ่มทั้งหมด",
+    "addToCart": "เพิ่มลงในรถเข็น",
+    "missingProduct": "ผลิตภัณฑ์ที่บันทึกไว้นี้ต้องมีข้อมูลผลิตภัณฑ์ก่อนที่จะเพิ่มลงตะกร้า",
+    "added": "เพิ่มลงในรถเข็นแล้ว",
+    "addedAll": "สินค้า Wishlist เพิ่มลงตะกร้าแล้ว"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "ประวัติการซื้อ",
+    "title": "คำสั่งของฉัน",
+    "loading": "กำลังโหลดคำสั่งซื้อ...",
+    "emptyTitle": "ยังไม่มีคำสั่งซื้อ",
+    "emptyDescription": "การซื้อที่เสร็จสมบูรณ์จะปรากฏที่นี่พร้อมรายละเอียดการจัดส่ง",
+    "item": "รายการ",
+    "items": "รายการ",
+    "loadingDetail": "กำลังโหลดรายละเอียดคำสั่งซื้อ...",
+    "shippingAddress": "ที่อยู่จัดส่ง",
+    "delivery": "จัดส่ง",
+    "product": "สินค้า",
+    "tracking": "การติดตาม",
+    "loadingTracking": "กำลังโหลด...",
+    "viewTracking": "ดูการอัปเดต",
+    "trackingUpdate": "ติดตามการอัพเดต",
+    "afterSales": "การสนับสนุนหลังการขาย",
+    "loadingAfterSales": "กำลังโหลด...",
+    "refreshAfterSales": "รีเฟรช",
+    "resolution": "ความละเอียด",
+    "returnTracking": "การติดตามการกลับมา",
+    "afterSalesItem": "รายการ",
+    "quantity": "ปริมาณ",
+    "reason": "เหตุผล",
+    "description": "คำอธิบาย",
+    "submitting": "กำลังส่ง...",
+    "submitRequest": "ส่งคำขอ",
+    "cancelling": "กำลังยกเลิก...",
+    "cancel": "ยกเลิกคำสั่งซื้อ",
+    "previous": "หน้าก่อน",
+    "next": "หน้าถัดไป",
+    "loadFailed": "ไม่สามารถโหลดคำสั่งซื้อได้",
+    "detailFailed": "ไม่สามารถโหลดรายละเอียดการสั่งซื้อได้",
+    "afterSalesLoadFailed": "ไม่สามารถโหลดคำขอหลังการขายได้",
+    "afterSalesSubmitFailed": "ไม่สามารถส่งคำขอหลังการขายได้",
+    "trackingFailed": "การอัปเดตการติดตามยังไม่พร้อมใช้งาน",
+    "cancelConfirm": "ยกเลิกคำสั่งซื้อนี้ใช่ไหม",
+    "cancelFailed": "ไม่สามารถยกเลิกคำสั่งซื้อนี้ได้",
     "status": {
-      "pending": "Pending"
+      "pending": "รอดำเนินการ"
     }
   }
 }

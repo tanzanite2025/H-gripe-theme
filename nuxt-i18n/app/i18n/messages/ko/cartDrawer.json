@@ -9,7 +9,7 @@
     "addToWishlist": "위시리스트에 추가",
     "remove": "삭제",
     "continueShopping": "계속 쇼핑하기",
-    "checkout": "결제"
+    "checkout": "결제하기"
   },
   "empty": {
     "title": "장바구니가 비어 있습니다",
@@ -23,5 +23,5 @@
     "estimatedTotal": "예상 총액",
     "finalShippingNote": "최종 배송비는 목적지를 선택한 뒤 백엔드 견적으로 계산됩니다."
   },
-  "loading": "Loading cart..."
+  "loading": "장바구니를 불러오는 중..."
 }

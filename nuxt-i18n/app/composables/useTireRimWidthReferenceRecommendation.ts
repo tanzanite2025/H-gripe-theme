@@ -150,7 +150,7 @@ const mapTireRimWidthReferenceSuggestion = (
   }
 }
 
-const mapTireRimReverseSuggestion = (
+export const mapTireRimReverseSuggestion = (
   suggestion: TireRimReverseSuggestionResponse,
 ): TireRimReverseSuggestion => ({
   normalFitmentReference: suggestion.normal_fitment_reference,
@@ -293,14 +293,45 @@ export const useTireRimWidthReferenceRecommendation = (
   }
 }
 
+export const useTireRimReverseRecommendationRequest = () => {
+  const { request } = useApiRequest()
+
+  return async (
+    rimInnerWidthMm: number,
+    rimSystem: RimType,
+    applicationProfile: TireRimApplicationProfile,
+    signal: AbortSignal,
+  ): Promise<TireRimReverseSuggestion> => {
+    const response = await request<{ data?: TireRimReverseSuggestionResponse }>(
+      tireRimWidthReferenceSolveEndpoint,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        signal,
+        body: JSON.stringify({
+          rim_inner_width_mm: rimInnerWidthMm,
+          rim_system: rimSystem,
+          application_profile: applicationProfile,
+        }),
+      },
+      'Tire/rim reverse reference is temporarily unavailable',
+    )
+    if (!response.data) {
+      throw new Error('Tire/rim reverse reference response did not include data')
+    }
+    return mapTireRimReverseSuggestion(response.data)
+  }
+}
+
 export const useTireRimWidthReferenceRecommendationForKnownRimInnerWidth = (
   rimInnerWidthMM: Ref<number | null>,
   rimType: Ref<RimType>,
   enabled: Ref<boolean> = ref(true),
   applicationProfile: Ref<TireRimApplicationProfile> = ref('automatic_by_width'),
+  initialRecommendation: TireRimReverseSuggestion | null = null,
 ) => {
-  const { request } = useApiRequest()
-  const tireRimReverseSuggestion = ref<TireRimReverseSuggestion | null>(null)
+  const requestTireRimReverseRecommendation = useTireRimReverseRecommendationRequest()
+  const tireRimReverseSuggestion = ref<TireRimReverseSuggestion | null>(initialRecommendation)
   const recommendationPending = ref(false)
   const recommendationError = ref<unknown>(null)
   let requestSequence = 0
@@ -312,7 +343,6 @@ export const useTireRimWidthReferenceRecommendationForKnownRimInnerWidth = (
     const currentRequestSequence = ++requestSequence
     requestAbortController?.abort()
     requestAbortController = null
-    tireRimReverseSuggestion.value = null
     recommendationError.value = null
 
     if (!import.meta.client || !enabled.value || currentInnerWidth === null) {
@@ -323,22 +353,14 @@ export const useTireRimWidthReferenceRecommendationForKnownRimInnerWidth = (
     requestAbortController = new AbortController()
     recommendationPending.value = true
     try {
-      const response = await request<{ data?: TireRimReverseSuggestionResponse }>(
-        tireRimWidthReferenceSolveEndpoint,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          signal: requestAbortController.signal,
-          body: JSON.stringify({
-            rim_inner_width_mm: currentInnerWidth,
-            rim_system: currentRimType,
-            application_profile: applicationProfile.value,
-          }),
-        },
-        'Tire/rim reverse reference is temporarily unavailable',
+      const suggestion = await requestTireRimReverseRecommendation(
+        currentInnerWidth,
+        currentRimType,
+        applicationProfile.value,
+        requestAbortController.signal,
       )
-      if (currentRequestSequence !== requestSequence || response.data === undefined) return
-      tireRimReverseSuggestion.value = mapTireRimReverseSuggestion(response.data)
+      if (currentRequestSequence !== requestSequence) return
+      tireRimReverseSuggestion.value = suggestion
     } catch (error) {
       if (currentRequestSequence !== requestSequence || (error instanceof DOMException && error.name === 'AbortError')) return
       recommendationError.value = error
@@ -353,7 +375,11 @@ export const useTireRimWidthReferenceRecommendationForKnownRimInnerWidth = (
     void resolveCurrentTireRimReverseReference()
   })
 
-  onMounted(() => { void resolveCurrentTireRimReverseReference() })
+  onMounted(() => {
+    if (!initialRecommendation && requestSequence === 0) {
+      void resolveCurrentTireRimReverseReference()
+    }
+  })
 
   onScopeDispose(() => {
     requestSequence++

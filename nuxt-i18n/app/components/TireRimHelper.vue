@@ -1,13 +1,53 @@
 <template>
   <!-- Shared tire/rim width calculator. The small text link below the controls changes the lookup direction. -->
-  <div class="tire-rim-helper-card mt-5 rounded-2xl bg-[var(--tz-form-panel-surface)] p-3 text-center md:p-4">
+  <div
+    class="tire-rim-helper-card mt-5 rounded-2xl bg-[var(--tz-form-panel-surface)] p-3 text-center md:p-4"
+    :class="{ 'tire-rim-helper-card--split-layout': splitResultsLayout }"
+  >
     <h3 class="mb-2 text-sm font-semibold tz-text-primary">
       {{ title || t('guidesTireRimHelper.title') }}
     </h3>
     <p class="mb-3 text-[14px] tz-text-secondary">
       {{ description || t('guidesTireRimHelper.description') }}
     </p>
-    <div class="tire-rim-helper__controls mx-auto flex w-full max-w-xl flex-col gap-3 items-stretch sm:flex-row sm:items-end">
+    <div
+      class="tire-rim-helper__controls mx-auto flex w-full max-w-xl flex-col gap-3 items-stretch sm:flex-row sm:items-end"
+      :class="{ 'tire-rim-helper__controls--rim-mode': calculationMode === 'rim' }"
+    >
+      <div v-if="calculationMode === 'rim'" class="tire-rim-helper__rim-system-control w-full shrink-0">
+        <div class="tire-rim-helper__rim-system-label mb-1 text-[14px] font-medium tz-text-secondary">
+          <span>{{ t('guidesTireRimHelper.rimSystemLabel') }}</span>
+          <button
+            type="button"
+            class="tire-rim-helper__rim-system-help inline-flex items-center justify-center rounded-full"
+            :aria-label="t('guidesTireRimHelper.rimSystemHelpButton')"
+            :aria-expanded="tireRimSystemHelpOpen"
+            aria-haspopup="dialog"
+            @click="openTireRimSystemHelp"
+          >
+            <Icon name="lucide:circle-help" class="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+        <div class="tire-rim-helper__toggle-group inline-flex rounded-full bg-[var(--tz-form-control-surface)] p-0.5">
+          <button
+            type="button"
+            class="tire-rim-helper__toggle rounded-full px-3 py-1 tz-caption transition-colors"
+            :class="{ 'tire-rim-helper__toggle--active': rimType === 'hookless' }"
+            @click="rimType = 'hookless'"
+          >
+            {{ t('guidesTireRimHelper.hookless') }}
+          </button>
+          <button
+            type="button"
+            class="tire-rim-helper__toggle rounded-full px-3 py-1 tz-caption transition-colors"
+            :class="{ 'tire-rim-helper__toggle--active': rimType === 'hooked' }"
+            @click="rimType = 'hooked'"
+          >
+            {{ t('guidesTireRimHelper.hooked') }}
+          </button>
+        </div>
+      </div>
+
       <div v-if="calculationMode === 'tire'" class="w-full min-w-0 sm:flex-1">
         <label class="block text-left text-[14px] font-medium tz-text-secondary" for="tire-width-input">
             {{ t('guidesTireRimHelper.tireWidthLabel') }}
@@ -29,28 +69,35 @@
         </button>
       </div>
 
-      <div v-else class="w-full min-w-0 sm:flex-1">
-        <label class="block text-left text-[14px] font-medium tz-text-secondary" for="rim-inner-width-input">
-          {{ t('guidesTireRimHelper.rimInnerWidthLabel') }}
-        </label>
-        <button
+      <div v-if="calculationMode === 'rim'" class="w-full min-w-0 sm:flex-1">
+        <div class="flex items-center justify-between gap-3">
+          <label id="rim-inner-width-label" class="block text-left text-[14px] font-medium tz-text-secondary" for="rim-inner-width-input">
+            {{ t('guidesTireRimHelper.rimInnerWidthLabel') }}
+          </label>
+          <output id="rim-inner-width-output" class="min-w-[4.25rem] shrink-0 text-right text-[14px] font-semibold tz-text-primary" for="rim-inner-width-input">
+            {{ selectedRimInnerWidthSummary }}
+          </output>
+        </div>
+        <input
           id="rim-inner-width-input"
-          type="button"
-          class="tire-rim-helper__picker-trigger mt-1 flex w-full items-center justify-between gap-3 rounded-md px-3 py-0 text-left text-[14px] outline-none transition-colors focus-visible:ring-2"
-          aria-haspopup="dialog"
-          :aria-expanded="rimInnerWidthPickerOpen"
-          @click="openRimInnerWidthPicker"
+          v-model.number="rimInnerWidthSliderValue"
+          @change="commitSelectedRimInnerWidth"
+          class="tire-rim-helper__rim-width-slider mt-2 w-full"
+          type="range"
+          :min="TIRE_RIM_ENGINEERING_MIN_RIM_INNER_WIDTH_MM"
+          :max="TIRE_RIM_ENGINEERING_MAX_RIM_INNER_WIDTH_MM"
+          step="1"
+          aria-labelledby="rim-inner-width-label"
+          aria-describedby="rim-inner-width-output"
+          :aria-valuetext="selectedRimInnerWidthSummary"
         >
-          <span class="min-w-0 flex-1">
-            <span class="block truncate font-medium tz-text-primary">
-              {{ selectedRimInnerWidthSummary }}
-            </span>
-          </span>
-          <Icon name="lucide:chevron-down" class="h-4 w-4 shrink-0 tz-text-secondary" aria-hidden="true" />
-        </button>
+        <div class="mt-1 flex justify-between text-xs tz-text-muted" aria-hidden="true">
+          <span>{{ TIRE_RIM_ENGINEERING_MIN_RIM_INNER_WIDTH_MM }} mm</span>
+          <span>{{ TIRE_RIM_ENGINEERING_MAX_RIM_INNER_WIDTH_MM }} mm</span>
+        </div>
       </div>
 
-      <div class="w-full shrink-0 sm:w-52">
+      <div v-if="calculationMode === 'tire'" class="tire-rim-helper__rim-system-control w-full shrink-0 sm:w-52">
         <div class="tire-rim-helper__rim-system-label mb-1 text-[14px] font-medium tz-text-secondary">
           <span>{{ t('guidesTireRimHelper.rimSystemLabel') }}</span>
           <button
@@ -99,12 +146,53 @@
       </button>
     </div>
 
-    <div class="mt-3">
+    <div class="tire-rim-helper__results-panel mt-3" :aria-busy="activeRecommendationPending || undefined">
       <p v-if="calculationMode === 'tire' && tireWidthOutOfRange" class="text-[14px] tz-text-muted">{{ t('guidesTireRimHelper.outOfRange') }}</p>
-      <p v-else-if="activeRecommendationPending" class="text-[14px] tz-text-muted">{{ t('guidesTireRimHelper.loading') }}</p>
+      <div
+        v-else-if="activeSuggestion"
+        class="tire-rim-helper__results-with-status"
+        :class="{ 'tire-rim-helper__results-with-status--split': compactResults && splitResultsLayout }"
+      >
+        <p v-if="activeRecommendationError" role="alert" class="mb-2 text-[14px] tz-text-secondary">
+          {{ t('guidesTireRimHelper.requestError') }}
+        </p>
+        <TireRimLayeredFitmentResults
+          :suggestion="activeSuggestion"
+          :compact="compactResults"
+          :split-layout="splitResultsLayout"
+          :compact-best-fitment-aero-note="compactBestFitmentAeroNote"
+          :compact-best-fitment-general-note="compactBestFitmentGeneralNote"
+          :compact-normal-range-note="compactNormalRangeNote"
+        />
+        <div v-if="activeRecommendationPending" class="tire-rim-helper__updating-status" role="status">
+          <Icon name="lucide:loader-circle" class="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+          <span>{{ t('guidesTireRimHelper.loading') }}</span>
+        </div>
+      </div>
+      <div
+        v-else-if="activeRecommendationPending || (reverseLookupEnabled && !activeSuggestion && !activeRecommendationError)"
+        class="tire-rim-helper__results-skeleton"
+        :class="{ 'tire-rim-helper__results-skeleton--split': compactResults && splitResultsLayout }"
+        :role="activeRecommendationPending ? 'status' : undefined"
+      >
+        <span v-if="activeRecommendationPending" class="sr-only">{{ t('guidesTireRimHelper.loading') }}</span>
+        <div class="tire-rim-helper__skeleton-card tire-rim-helper__skeleton-card--best" aria-hidden="true">
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--heading" />
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--value" />
+          <span class="tire-rim-helper__skeleton-line" />
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--wide" />
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--medium" />
+        </div>
+        <div class="tire-rim-helper__skeleton-card tire-rim-helper__skeleton-card--normal" aria-hidden="true">
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--heading" />
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--medium" />
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--wide" />
+          <span class="tire-rim-helper__skeleton-line" />
+          <span class="tire-rim-helper__skeleton-line tire-rim-helper__skeleton-line--medium" />
+        </div>
+      </div>
       <p v-else-if="calculationMode === 'tire' && tireWidthHasNoPublishedBracket" class="text-[14px] tz-text-muted">{{ t('guidesTireRimHelper.noPublishedBracket') }}</p>
       <p v-else-if="activeRecommendationError" role="alert" class="text-[14px] tz-text-secondary">{{ t('guidesTireRimHelper.requestError') }}</p>
-      <TireRimLayeredFitmentResults v-else-if="activeSuggestion" :suggestion="activeSuggestion" />
       <p v-else class="text-[14px] tz-text-muted">{{ t(calculationMode === 'tire' ? 'guidesTireRimHelper.empty' : 'guidesTireRimHelper.reverseEmpty') }}</p>
     </div>
 
@@ -131,13 +219,6 @@
     @select-tire-width-preset="selectTireWidthPreset"
     @select-tire-width-millimeters="selectTireWidthMillimetersFromDialog"
   />
-  <TireRimWidthSelectionDialog
-    v-model="rimInnerWidthPickerOpen"
-    kind="rim"
-    :selected-rim-inner-width-mm="rimInnerWidthInput"
-    @select-rim-inner-width="selectRimInnerWidth"
-  />
-
   <Teleport to="body">
     <div
       v-if="tireRimSystemHelpOpen"
@@ -246,13 +327,18 @@
 
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { useI18n } from '#imports'
+import { useAsyncData, useI18n } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 import {
+  mapTireRimReverseSuggestion,
   useTireRimWidthReferenceRecommendation,
   useTireRimWidthReferenceRecommendationForKnownRimInnerWidth,
+  useTireRimReverseRecommendationRequest,
   type RimType,
+  type TireRimReverseSuggestion,
 } from '~/composables/useTireRimWidthReferenceRecommendation'
+import { tireSelectionGuideDefaultRimRecommendationInput } from '~/data/tireguides/tireSelectionGuideDefaultRimRecommendationInput'
+import type { TireRimReverseSuggestion as TireRimReverseSuggestionResponse } from '~/data/tireguides/tireRimWidthReferencePresentation'
 import {
   commonTireWidthInputPresets,
   stripTireWidthInputUnitSuffix,
@@ -263,6 +349,10 @@ import TireRimProductSearchSheet from '~/components/TireRimProductSearchSheet.vu
 import TireRimLayeredFitmentResults from '~/components/tireguides/TireRimLayeredFitmentResults.vue'
 import TireRimWidthSelectionDialog from '~/components/tireguides/TireRimWidthSelectionDialog.vue'
 import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
+import {
+  TIRE_RIM_ENGINEERING_MAX_RIM_INNER_WIDTH_MM,
+  TIRE_RIM_ENGINEERING_MIN_RIM_INNER_WIDTH_MM,
+} from '~/data/tireguides/tireRimEngineeringReferenceUiOptions'
 
 const { locale, t } = useI18n()
 const { loadPageMessages } = usePageMessages('guidesTireRimHelper')
@@ -275,12 +365,26 @@ watch(locale, (nextLocale) => {
 
 const props = withDefaults(defineProps<{
   hideSearchButton?: boolean
+  compactResults?: boolean
+  splitResultsLayout?: boolean
+  compactBestFitmentAeroNote?: string
+  compactBestFitmentGeneralNote?: string
+  compactNormalRangeNote?: string
   initialRimType?: RimType
+  initialCalculationMode?: 'tire' | 'rim'
+  serverRenderInitialRimRecommendation?: boolean
   title?: string
   description?: string
 }>(), {
   hideSearchButton: false,
-  initialRimType: 'hooked',
+  compactResults: false,
+  splitResultsLayout: false,
+  compactBestFitmentAeroNote: '',
+  compactBestFitmentGeneralNote: '',
+  compactNormalRangeNote: '',
+  initialRimType: tireSelectionGuideDefaultRimRecommendationInput.rim_system,
+  initialCalculationMode: 'tire',
+  serverRenderInitialRimRecommendation: false,
   title: '',
   description: '',
 })
@@ -288,12 +392,45 @@ const props = withDefaults(defineProps<{
 const tireWidthInput = ref<string>('')
 const tireWidthInputUnit = ref<TireWidthInputUnit>('mm')
 const tireWidthPickerOpen = ref(false)
-const rimInnerWidthPickerOpen = ref(false)
 const tireRimSystemHelpOpen = ref(false)
 const tireRimSearchSheetOpen = ref(false)
 const rimType = ref<RimType>(props.initialRimType)
-const calculationMode = ref<'tire' | 'rim'>('tire')
-const rimInnerWidthInput = ref<number>(25)
+const calculationMode = ref<'tire' | 'rim'>(props.initialCalculationMode)
+const initialRimInnerWidthMm = tireSelectionGuideDefaultRimRecommendationInput.rim_inner_width_mm
+const rimInnerWidthInput = ref(initialRimInnerWidthMm)
+const rimInnerWidthSliderValue = ref(initialRimInnerWidthMm)
+const reverseApplicationProfile = ref(tireSelectionGuideDefaultRimRecommendationInput.application_profile)
+
+let initialRimRecommendation: TireRimReverseSuggestion | null = null
+if (
+  props.serverRenderInitialRimRecommendation
+  && props.initialCalculationMode === 'rim'
+  && props.initialRimType === tireSelectionGuideDefaultRimRecommendationInput.rim_system
+) {
+  const requestTireRimReverseRecommendation = useTireRimReverseRecommendationRequest()
+  const { data } = await useAsyncData(
+    'tire-selection-guide-default-rim-recommendation',
+    async (_nuxtApp, { signal }) => {
+      if (import.meta.server) {
+        const recommendation = await $fetch<TireRimReverseSuggestionResponse>(
+          '/_internal/tire-selection-guide-default-rim-recommendation',
+          { signal },
+        )
+        return mapTireRimReverseSuggestion(recommendation)
+      }
+
+      return requestTireRimReverseRecommendation(
+        initialRimInnerWidthMm,
+        props.initialRimType,
+        reverseApplicationProfile.value,
+        signal,
+      )
+    },
+    { timeout: 2000 },
+  )
+  initialRimRecommendation = data.value ?? null
+}
+
 const forwardLookupEnabled = computed(() => calculationMode.value === 'tire')
 const reverseLookupEnabled = computed(() => calculationMode.value === 'rim')
 const {
@@ -318,6 +455,8 @@ const {
   rimInnerWidthInput,
   rimType,
   reverseLookupEnabled,
+  reverseApplicationProfile,
+  initialRimRecommendation,
 )
 
 const activeSuggestion = computed(() => calculationMode.value === 'tire' ? tireRimSuggestion.value : reverseTireRimSuggestion.value)
@@ -356,13 +495,16 @@ const selectedTireWidthSummary = computed(() => {
 })
 
 const selectedRimInnerWidthSummary = computed(() => (
-  `${rimInnerWidthInput.value} mm`
+  `${rimInnerWidthSliderValue.value} mm`
 ))
+
+const commitSelectedRimInnerWidth = (): void => {
+  rimInnerWidthInput.value = rimInnerWidthSliderValue.value
+}
 
 const toggleCalculationMode = (): void => {
   calculationMode.value = calculationMode.value === 'tire' ? 'rim' : 'tire'
   tireWidthPickerOpen.value = false
-  rimInnerWidthPickerOpen.value = false
 }
 
 const openTireWidthPicker = (): void => {
@@ -371,14 +513,6 @@ const openTireWidthPicker = (): void => {
 
 const closeTireWidthPicker = (): void => {
   tireWidthPickerOpen.value = false
-}
-
-const openRimInnerWidthPicker = (): void => {
-  rimInnerWidthPickerOpen.value = true
-}
-
-const closeRimInnerWidthPicker = (): void => {
-  rimInnerWidthPickerOpen.value = false
 }
 
 const openTireRimSystemHelp = (): void => {
@@ -403,10 +537,6 @@ const handleTireRimHelperEscapeKey = (event: KeyboardEvent): void => {
     closeTireWidthPicker()
     return
   }
-
-  if (rimInnerWidthPickerOpen.value) {
-    closeRimInnerWidthPicker()
-  }
 }
 
 onMounted(() => {
@@ -429,11 +559,6 @@ const selectTireWidthMillimetersFromDialog = (widthMm: number): void => {
   closeTireWidthPicker()
 }
 
-const selectRimInnerWidth = (rimInnerWidth: number): void => {
-  rimInnerWidthInput.value = rimInnerWidth
-  closeRimInnerWidthPicker()
-}
-
 </script>
 
 <style scoped>
@@ -442,6 +567,67 @@ const selectRimInnerWidth = (rimInnerWidth: number): void => {
   background-color: var(--tz-form-panel-surface) !important;
   background-image: none !important;
   box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+}
+
+.tire-rim-helper-card--split-layout {
+  display: grid;
+  grid-template-columns: minmax(15rem, 0.8fr) minmax(0, 1.2fr);
+  column-gap: 1.25rem;
+  row-gap: 0.5rem;
+  text-align: left;
+}
+
+.tire-rim-helper-card--split-layout > h3,
+.tire-rim-helper-card--split-layout > p {
+  grid-column: 1 / -1;
+}
+
+.tire-rim-helper-card--split-layout > .tire-rim-helper__controls,
+.tire-rim-helper-card--split-layout > .tire-rim-helper__direction-switch {
+  grid-column: 1;
+}
+
+.tire-rim-helper-card--split-layout > .tire-rim-helper__results-panel {
+  grid-column: 2;
+  grid-row: 3 / span 2;
+  margin-top: 0;
+}
+
+.tire-rim-helper__controls.tire-rim-helper__controls--rim-mode {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.tire-rim-helper__controls--rim-mode > div {
+  width: 100%;
+}
+
+.tire-rim-helper__controls--rim-mode > .tire-rim-helper__rim-system-control {
+  flex: 0 0 auto;
+}
+
+@media (max-width: 700px) {
+  .tire-rim-helper-card--split-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tire-rim-helper-card--split-layout > .tire-rim-helper__controls,
+  .tire-rim-helper-card--split-layout > .tire-rim-helper__direction-switch,
+  .tire-rim-helper-card--split-layout > .tire-rim-helper__results-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .tire-rim-helper__results-with-status--split,
+  .tire-rim-helper__results-skeleton--split {
+    min-height: 22rem;
+  }
+
+  .tire-rim-helper__results-skeleton--split {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .tire-rim-helper__input {
@@ -470,6 +656,107 @@ const selectRimInnerWidth = (rimInnerWidth: number): void => {
 .tire-rim-helper__picker-trigger:focus-visible {
   border-color: var(--tz-site-accent);
   outline: none;
+}
+
+.tire-rim-helper__rim-width-slider {
+  accent-color: var(--tz-site-accent);
+  cursor: pointer;
+}
+
+.tire-rim-helper__results-with-status {
+  position: relative;
+}
+
+.tire-rim-helper__results-with-status--split,
+.tire-rim-helper__results-skeleton--split {
+  min-height: 14rem;
+}
+
+.tire-rim-helper__updating-status {
+  position: absolute;
+  top: -0.5rem;
+  right: 0.5rem;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 9999px;
+  background: var(--tz-form-panel-surface);
+  padding: 0.2rem 0.55rem;
+  color: var(--tz-text-muted);
+  font-size: 0.75rem;
+}
+
+.tire-rim-helper__results-skeleton {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.tire-rim-helper__results-skeleton--split {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tire-rim-helper__results-skeleton:not(.tire-rim-helper__results-skeleton--split) > .tire-rim-helper__skeleton-card--best {
+  min-height: 14rem;
+}
+
+.tire-rim-helper__results-skeleton:not(.tire-rim-helper__results-skeleton--split) > .tire-rim-helper__skeleton-card--normal {
+  min-height: 17rem;
+}
+
+.tire-rim-helper__skeleton-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.8rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 0.85rem;
+  background: var(--tz-form-panel-surface);
+  padding: 1rem;
+}
+
+.tire-rim-helper__skeleton-card--best {
+  border-color: color-mix(in srgb, var(--tz-site-accent) 40%, transparent);
+  background: color-mix(in srgb, var(--tz-site-accent) 7%, var(--tz-form-panel-surface));
+}
+
+.tire-rim-helper__skeleton-line {
+  display: block;
+  width: 72%;
+  height: 0.8rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--tz-text-muted) 16%, transparent);
+  animation: tire-rim-helper-skeleton-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.tire-rim-helper__skeleton-line--heading {
+  width: 48%;
+  height: 1rem;
+}
+
+.tire-rim-helper__skeleton-line--value {
+  width: 28%;
+  height: 2.4rem;
+}
+
+.tire-rim-helper__skeleton-line--wide {
+  width: 92%;
+}
+
+.tire-rim-helper__skeleton-line--medium {
+  width: 60%;
+}
+
+@keyframes tire-rim-helper-skeleton-pulse {
+  from { opacity: 0.45; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tire-rim-helper__skeleton-line {
+    animation: none;
+  }
 }
 
 .tire-rim-helper__rim-system-label {

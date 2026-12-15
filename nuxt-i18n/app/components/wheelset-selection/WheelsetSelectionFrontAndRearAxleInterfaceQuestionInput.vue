@@ -38,9 +38,6 @@
             <span class="wheelset-axle-question-input__dimension">
               {{ axleTypeLabel(standard) }} · {{ formatAxleDimension(standard) }}
             </span>
-            <span v-if="standard.interface_variant" class="wheelset-axle-question-input__variant">
-              {{ formatInterfaceVariant(standard.interface_variant) }}
-            </span>
           </span>
         </label>
         <label
@@ -94,9 +91,6 @@
           <span class="wheelset-axle-question-input__choice-details">
             <span class="wheelset-axle-question-input__dimension">
               {{ axleTypeLabel(standard) }} · {{ formatAxleDimension(standard) }}
-            </span>
-            <span v-if="standard.interface_variant" class="wheelset-axle-question-input__variant">
-              {{ formatInterfaceVariant(standard.interface_variant) }}
             </span>
           </span>
         </label>
@@ -175,15 +169,6 @@ const loadAxleInterfaceStandards = async () => {
   }
 }
 
-const formatInterfaceVariant = (interfaceVariant: string) => (
-  interfaceVariant
-    .replace(/_(\d+)_(\d+)mm/g, ' $1.$2 mm')
-    .replace(/_(\d+)mm/g, ' $1 mm')
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, letter => letter.toUpperCase())
-    .replace(/\bMm\b/g, 'mm')
-)
-
 const axleTypeLabel = (standard: FitmentAxleInterfaceStandard) => {
   const translationKey = {
     quick_release: 'quickRelease',
@@ -199,21 +184,18 @@ const axleTypeLabel = (standard: FitmentAxleInterfaceStandard) => {
 const formatAxleDimension = (standard: FitmentAxleInterfaceStandard) => {
   const old = standard.hub_over_locknut_dimension_mm
   const interfaceDiameter = standard.dropout_interface_diameter_mm
-  const dimensionLabel = t('fitmentCatalog.axleInterface.millimetres')
 
   return interfaceDiameter == null
-    ? `${old} ${dimensionLabel} OLD`
-    : `${old} × ${interfaceDiameter} ${dimensionLabel}`
+    ? `${old} mm OLD`
+    : `${old} × ${interfaceDiameter} mm`
 }
 
 const formatStandardLabel = (standard: FitmentAxleInterfaceStandard) => {
   const positionLabel = t(`fitmentCatalog.axleInterface.positions.${standard.position}`)
   const axleTypeName = axleTypeLabel(standard)
-  const interfaceVariantLabel = formatInterfaceVariant(standard.interface_variant)
   const standardDetails = [
     positionLabel,
     `${axleTypeName} · ${formatAxleDimension(standard)}`,
-    interfaceVariantLabel,
   ].filter(Boolean)
 
   return standardDetails.join(' · ')
@@ -281,17 +263,19 @@ onMounted(loadAxleInterfaceStandards)
 .wheelset-axle-question-input__choice {
   position: relative;
   display: flex;
+  height: 40px;
+  min-height: 40px;
   min-width: 0;
-  min-height: 3.5rem;
-  align-items: flex-start;
+  box-sizing: border-box;
+  align-items: center;
   gap: 0.55rem;
   border: 1px solid var(--quickbuy-divider-strong, var(--tz-border-strong));
-  border-radius: 0.75rem;
+  border-radius: 9999px;
   background: var(--quickbuy-panel-surface-raised, var(--tz-surface-muted));
-  padding: 0.65rem;
+  padding: 0 0.65rem;
   color: var(--tz-text-primary);
   cursor: pointer;
-  transition: background 160ms ease, border-color 160ms ease;
+  transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
 .wheelset-axle-question-input__choice:hover {
@@ -299,8 +283,9 @@ onMounted(loadAxleInterfaceStandards)
 }
 
 .wheelset-axle-question-input__choice.is-selected {
-  border-color: var(--tz-site-accent, #059669);
-  background: color-mix(in srgb, var(--quickbuy-panel-surface-raised, var(--tz-surface-muted)) 84%, var(--tz-site-accent, #059669));
+  border-color: #000000;
+  background: #000000;
+  color: #ffffff;
 }
 
 .wheelset-axle-question-input__choice:focus-within {
@@ -342,10 +327,11 @@ onMounted(loadAxleInterfaceStandards)
 }
 
 .wheelset-axle-question-input__choice.is-selected .wheelset-axle-question-input__indicator {
-  border-color: var(--tz-site-accent, #059669);
+  border-color: #ffffff;
 }
 
 .wheelset-axle-question-input__choice.is-selected .wheelset-axle-question-input__indicator > span {
+  background: #ffffff;
   opacity: 1;
   transform: scale(1);
 }
@@ -360,14 +346,6 @@ onMounted(loadAxleInterfaceStandards)
   font-size: 1rem;
   font-weight: 850;
   line-height: 1.3;
-  overflow-wrap: anywhere;
-}
-
-.wheelset-axle-question-input__variant {
-  color: var(--tz-text-secondary, #cbd5e1);
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.35;
   overflow-wrap: anywhere;
 }
 

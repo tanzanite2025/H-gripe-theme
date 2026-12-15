@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Фильтр комплектов колёс, ободов и втулок",
+    "description": "Выберите категорию, размер колеса или стиль катания.",
+    "loading": "Загрузка фильтров…",
+    "loadFailed": "Не удалось загрузить фильтры.",
+    "retry": "Повторить",
+    "reset": "Сбросить фильтры",
+    "directSearch": "Искать напрямую",
+    "viewResults": "Искать подходящие товары",
+    "wheelSize": "Размер колеса",
+    "wheelSizeHint": "Выберите одинаковый размер для обоих колёс или задайте переднее и заднее отдельно.",
+    "sameFrontRear": "Одинаковый размер спереди и сзади",
+    "frontWheelSize": "Переднее колесо",
+    "rearWheelSize": "Заднее колесо",
+    "ridingUse": "Стиль катания",
+    "compatibility": "Совместимость",
+    "tubelessSupport": "Совместимость с бескамерной установкой",
+    "tubelessSupported": "Подходит для бескамерной установки",
+    "selected": "Выбрано",
+    "notSure": "Не знаю",
+    "fields": {
+      "frontAxle": "Передняя ось",
+      "rearAxle": "Задняя ось",
+      "brakeInterface": "Тип тормозного крепления",
+      "freehubBody": "Барабан"
+    },
+    "empty": "Для этой категории пока нет доступных фильтров.",
+    "ridingUseLabels": {
+      "allMountain": "Олл-маунтин MTB",
+      "bmx": "BMX",
+      "crossCountry": "Кросс-кантри MTB",
+      "cyclocross": "Велокросс",
+      "dirtJump": "Дёрт-джамп",
+      "downhill": "Даунхилл MTB",
+      "enduro": "Эндуро MTB",
+      "fatBike": "Фэтбайк",
+      "foldingBike": "Складной велосипед",
+      "gravel": "Гравийный велоспорт",
+      "road": "Шоссейный велоспорт",
+      "snow": "Велоспорт по снегу",
+      "touringBikepacking": "Туризм / байкпакинг",
+      "trail": "Трейл MTB",
+      "track": "Трековый велоспорт",
+      "triathlonTimeTrial": "Триатлон / гонка на время",
+      "trials": "Триал",
+      "urbanCommuting": "Городские поездки"
+    },
+    "addWheelSize": "Добавить размер",
+    "wheelsetsCategory": "Комплекты колёс"
   }
 }

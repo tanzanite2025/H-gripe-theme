@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "เราให้ความสำคัญกับความเป็นส่วนตัวของคุณอย่างจริงจัง การเชื่อมต่อทั้งหมดได้รับการเข้ารหัส และข้อมูลของคุณยังคงเป็นของคุณ",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "ยินดีต้อนรับกลับมา! เลือกวิธีการลงชื่อเข้าใช้:",
+    "register": "สร้างบัญชีในไม่กี่วินาที:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "หรือทางอีเมล์"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "ชื่อผู้ใช้",
+    "email": "อีเมล",
+    "password": "รหัสผ่าน",
+    "referralCode": "รหัสอ้างอิง (ไม่บังคับ)",
+    "referralCodePlaceholder": "ป้อนรหัสอ้างอิงของเพื่อน",
+    "referralCodeHint": "รหัสจะถูกใช้เมื่อคุณลงชื่อเข้าใช้หลังจากการลงทะเบียน",
+    "rememberMe": "จำฉันไว้"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "ปิดกล่องโต้ตอบการลงชื่อเข้าใช้",
+    "signIn": "เข้าสู่ระบบ",
+    "signUp": "ลงทะเบียน",
+    "signingIn": "กำลังลงชื่อเข้าใช้...",
+    "signingUp": "กำลังลงทะเบียน...",
+    "continueWithGoogle": "ดำเนินการต่อด้วย Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "ยังไม่มีบัญชี?",
+    "hasAccount": "มีบัญชีอยู่แล้ว?",
+    "signUpHere": "ลงทะเบียนที่นี่",
+    "signInHere": "เข้าสู่ระบบที่นี่"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "ลงชื่อเข้าใช้แล้ว",
+    "loginMessage": "ข้อมูลบัญชีของคุณได้รับการซิงค์แล้ว คลิกด้านล่างเพื่อดำเนินการต่อ",
+    "googleLoginMessage": "ลงชื่อเข้าใช้บัญชี Google ของคุณแล้ว และข้อมูลของคุณได้รับการซิงค์แล้ว",
+    "loginCta": "ตกลง กลับมา",
+    "registerTitle": "สร้างบัญชีแล้ว",
+    "registerMessage": "บัญชีของคุณถูกสร้างขึ้นแล้ว คลิกด้านล่างเพื่อลงชื่อเข้าใช้และกลับมา",
+    "registerCta": "เข้าสู่ระบบตอนนี้"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "กรุณากรอกที่อยู่อีเมลที่ถูกต้อง",
+    "passwordMin": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
+    "passwordUppercase": "รหัสผ่านต้องมีอักษรตัวพิมพ์ใหญ่อย่างน้อยหนึ่งตัว"
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "การเข้าสู่ระบบล้มเหลว โปรดลองอีกครั้ง",
+    "registrationFailed": "การลงทะเบียนล้มเหลว โปรดลองอีกครั้ง",
+    "googleLoginFailed": "การลงชื่อเข้าใช้ Google ล้มเหลว โปรดลองอีกครั้ง",
+    "googleInitFailed": "ไม่สามารถเริ่มการลงชื่อเข้าใช้ Google ได้ โปรดลองอีกครั้ง"
   }
 }

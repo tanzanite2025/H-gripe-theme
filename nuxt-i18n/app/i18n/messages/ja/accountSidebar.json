@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "アカウントのサイドバー",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "発送詳細",
+    "title": "住所",
+    "boundary": "これにより、現在のチェックアウト配送先住所が編集されます。永続的なアカウントのアドレス帳は、後で 1 つのバックエンド ソースに接続する必要があります。",
+    "saveToCheckout": "チェックアウトに使用する",
+    "saved": "チェックアウトの配送先住所が更新されました",
+    "fields": {
+      "name": "氏名",
+      "phone": "電話番号",
+      "address": "住所",
+      "city": "市区町村",
+      "state": "都道府県",
+      "zip": "郵便番号",
+      "country": "国・地域",
+      "selectStateProvince": "都道府県を選択",
+      "selectCountryFirst": "先に国・地域を選択してください",
+      "selectCountry": "国・地域を選択"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "支払いの準備ができました",
+    "title": "カート"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "ショップに行く",
+    "refresh": "リフレッシュ",
+    "retry": "再試行"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "アカウント機能"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "ポイント",
+      "desc": "会員レベルとポイント残高"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "ウィッシュリスト",
+      "desc": "保存した商品と簡単にカートに追加"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "カート",
+      "desc": "商品をレビューしてチェックアウトを迅速化する"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "住所",
+      "desc": "チェックアウトに向けて配送の詳細を準備する"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "現在のレベル",
+    "progress": "進捗状況",
+    "viewFull": "完全会員制センター",
+    "unit": "ポイント",
+    "progressAriaLabel": "会員ランクの進捗",
+    "discountRate": "割引率"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "アカウントハブ",
+  "guestTitle": "続行するにはサインインしてください",
+  "memberSubtitle": "ポイント、ウィッシュリスト、カート、チェックアウトの詳細がここにグループ化されています。",
+  "guestSubtitle": "このDockから個人アカウントにアクセスできます。",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "アカウントの概要",
+    "saved": "保存されました",
+    "cart": "カート"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "アカウントセクション",
+    "referral": "友達を紹介する"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "私のアカウント",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "紹介センターを読み込んでいます...",
+    "kicker": "友達を紹介する",
+    "title": "紹介コードを共有する",
+    "description": "独自のコードを友達と共有します。登録ポイントは新規アカウントの通常ポイント残高に加算されます。",
+    "yourCode": "あなたの紹介コード",
+    "codeGeneratedNote": "このアカウント用に独自の紹介コードが自動的に生成されます。登録ポイントは通常のポイント残高に追加され、個別に追跡されることはありません。",
+    "copy": "紹介リンクをコピーする",
+    "share": "友達を招待する",
+    "invitationLink": "招待リンク",
+    "copyFailed": "上の招待リンクを選択してコピーし、友人に送信します。",
+    "copied": "紹介リンクがコピーされました",
+    "invited": "招待されました",
+    "successful": "成功しました",
+    "pendingPoints": "保留中の紹介者報酬",
+    "settledPoints": "決済された紹介者報酬",
+    "registrationPointsRule": "{points} ポイントは、登録時にすぐに新しいアカウントにクレジットされ、通常のポイントのままになります。",
+    "ruleSummary": "注文の配達後、{days}日間のクーリングオフ期間が終了すると、{points}ポイントを獲得できます。",
+    "ruleFallback": "特典は現在の紹介プログラムのルールに従います。",
+    "historyKicker": "アクティビティ",
+    "historyTitle": "紹介履歴",
+    "empty": "最初の紹介がここに表示されます。",
+    "newCustomer": "新規のお客様",
+    "disabledTitle": "紹介センターは一時停止しています",
+    "disabledDescription": "このプログラムは現在利用できません。アカウントとポイントは変わりません。",
+    "signInTitle": "サインインして紹介コードを表示します",
+    "signInDescription": "紹介コードと共有リンクは、サインイン後に利用できるようになります。",
+    "signIn": "サインイン",
+    "loadFailed": "紹介データを読み込めませんでした。",
+    "awaitingOrder": "最初の注文を待っています",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "保留中",
+      "ordered": "注文が支払われた",
+      "vesting": "クーリングオフ",
+      "settled": "決済済み",
+      "expired": "期限切れ",
+      "revoked": "取り消されました",
+      "reversed": "逆向き"
+    },
+    "summaryLabel": "紹介の概要"
+  },
+  "wishlist": {
+    "eyebrow": "保存された製品",
+    "title": "ウィッシュリスト",
+    "addAll": "すべて追加",
+    "addToCart": "カートに追加",
+    "missingProduct": "この保存された製品には、カートに追加する前に製品データが必要です。",
+    "added": "カートに追加されました",
+    "addedAll": "ウィッシュリストの商品がカートに追加されました"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "購入履歴",
+    "title": "私の注文",
+    "loading": "注文を読み込んでいます...",
+    "emptyTitle": "まだ注文はありません",
+    "emptyDescription": "完了した購入は、配送の詳細とともにここに表示されます。",
+    "item": "アイテム",
+    "items": "アイテム",
+    "loadingDetail": "注文の詳細を読み込んでいます...",
+    "shippingAddress": "配送先住所",
+    "delivery": "配送",
+    "product": "製品",
+    "tracking": "追跡",
+    "loadingTracking": "読み込み中...",
+    "viewTracking": "更新情報を表示",
+    "trackingUpdate": "追跡更新",
+    "afterSales": "アフターサポート",
+    "loadingAfterSales": "読み込み中...",
+    "refreshAfterSales": "リフレッシュ",
+    "resolution": "解像度",
+    "returnTracking": "返品追跡",
+    "afterSalesItem": "アイテム",
+    "quantity": "数量",
+    "reason": "理由",
+    "description": "説明",
+    "submitting": "送信中...",
+    "submitRequest": "リクエストを送信する",
+    "cancelling": "キャンセル中...",
+    "cancel": "注文をキャンセルする",
+    "previous": "前のページへ",
+    "next": "次のページ",
+    "loadFailed": "注文を読み込めませんでした。",
+    "detailFailed": "注文の詳細を読み込めませんでした。",
+    "afterSalesLoadFailed": "アフターセールスリクエストをロードできませんでした。",
+    "afterSalesSubmitFailed": "アフターサービスリクエストを送信できませんでした。",
+    "trackingFailed": "追跡更新はまだ利用できません。",
+    "cancelConfirm": "この注文をキャンセルしますか?",
+    "cancelFailed": "この注文はキャンセルできませんでした。",
     "status": {
-      "pending": "Pending"
+      "pending": "保留中"
     }
   }
 }

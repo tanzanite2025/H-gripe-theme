@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "สินค้าแนะนำก่อนหน้า",
+  "next": "สินค้าแนะนำถัดไป",
+  "title": "สินค้าแนะนำ",
+  "empty": "ยังไม่มีสินค้าแนะนำ",
+  "shopTitle": "สินค้าแนะนำ",
+  "productDetailTitle": "คุณอาจชอบสินค้านี้ด้วย"
 }

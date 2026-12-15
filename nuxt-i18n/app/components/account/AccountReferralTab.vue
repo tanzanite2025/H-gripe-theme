@@ -70,7 +70,7 @@
         {{ t('accountSidebar.referral.codeGeneratedNote', 'Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.') }}
       </p>
 
-      <div class="referral-stats" aria-label="Referral summary">
+      <div class="referral-stats" :aria-label="t('accountSidebar.referral.summaryLabel', 'Referral summary')">
         <div>
           <span>{{ t('accountSidebar.referral.invited', 'Invited') }}</span>
           <strong>{{ dashboard.stats?.total_invited_count || 0 }}</strong>
@@ -120,7 +120,7 @@
             </div>
             <div class="referral-history__item-meta">
               <span class="referral-status" :class="`referral-status--${item.status}`">{{ statusLabel(item.status) }}</span>
-              <strong>{{ item.potential_reward_points || 0 }} {{ t('member.points.unit', 'pts') }}</strong>
+              <strong>{{ item.potential_reward_points || 0 }} {{ t('accountSidebar.points.unit', 'pts') }}</strong>
             </div>
           </li>
         </ul>

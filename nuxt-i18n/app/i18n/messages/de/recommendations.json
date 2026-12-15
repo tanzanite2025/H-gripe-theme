@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "Vorherige empfohlene Produkte",
+  "next": "Nächste empfohlene Produkte",
+  "title": "Empfohlene Produkte",
+  "empty": "Noch keine Empfehlungen",
+  "shopTitle": "Empfohlene Produkte",
+  "productDetailTitle": "Das könnte Ihnen auch gefallen"
 }

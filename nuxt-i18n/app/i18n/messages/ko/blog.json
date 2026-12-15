@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "전체",
+    "news": "소식",
+    "wheelsbuild": "휠 빌딩"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "블로그",
+      "intro": "새 소식, 공지사항과 유용한 글을 확인하세요.",
+      "metaTitle": "블로그"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "소식",
+      "intro": "제품 업데이트, 공지사항과 간단한 가이드를 확인하세요.",
+      "metaTitle": "블로그 · 소식"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "휠 빌딩",
+      "intro": "휠 빌딩 과정과 점검 사항, 실용적인 팁을 소개합니다.",
+      "metaTitle": "블로그 · 휠 빌딩"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "블로그",
+      "metaDescription": "최신 글을 읽어 보세요."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "더 읽기",
+    "openArticle": "글 읽기"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "아직 게시된 글이 없습니다.",
+  "notFound": "글을 찾을 수 없습니다.",
+  "availableInOtherLanguages": "다른 언어로 보기",
+  "categoryAriaLabel": "블로그 카테고리"
 }

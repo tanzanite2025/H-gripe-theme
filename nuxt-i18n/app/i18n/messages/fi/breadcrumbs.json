@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "Etusivu",
   "guides": "Oppaat",
-  "blog": "Blog",
-  "pageSections": "Page sections"
+  "blog": "Blogi",
+  "pageSections": "Sivun osiot",
+  "label": "Murupolku",
+  "siteSections": "Sivuston osiot"
 }

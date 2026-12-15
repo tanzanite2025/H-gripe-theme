@@ -1,0 +1,74 @@
+{
+  "title": "Så väljer du ett cykeldäck",
+  "summary": "Börja med att kontrollera att fälg och däck passar ihop. Hitta ett säkert breddintervall och välj sedan däcktyp och modell.",
+  "results": {
+    "bestFitmentAeroNote": "Aerodynamisk referens för smalare däck, inte ett monteringsgodkännande för en viss modell.",
+    "bestFitmentGeneralNote": "Ett breddförslag utifrån storlek och användning. Kontrollera modellens kompatibilitet med tillverkaren.",
+    "normalRangeNote": "Intervallet betyder inte att alla bredder passar alla cyklar. Smala däck passar asfalt, breda ger mer komfort. Kontrollera systemgränser och ramutrymme."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Du känner till fälgens innerbredd och kanttyp",
+      "widthGuidance": "Innerbredden påverkar däckets form och sidostöd. Ett smalt däck får mindre stöd, medan ett för brett däck kan kännas instabilt och ta i ramen.",
+      "systemGuidance": "Kroken på en TC-fälg håller fast däckkanten. En krokfri TSS-fälg kräver ett godkänt däck samt särskilda gränser för bredd och tryck.",
+      "mismatchGuidance": "Använd resultatet för att välja bredd och kontrollera sedan exakta däck- och fälgmodeller. Intervallet garanterar inte att varje cykel passar.",
+      "calculatorTitle": "Välj däckbredd utifrån fälgens innerbredd",
+      "calculatorDescription": "Välj innerbredd och fälgtyp för att se rekommenderad bredd och normalt intervall.",
+      "detailsAction": "Visa hela beräkningen"
+    },
+    "unsureRim": {
+      "title": "Du vet inte fälgens bredd",
+      "description": "Kontakta supporten för att bekräfta fälgmodell och innerbredd innan du väljer däck.",
+      "action": "Kontakta support"
+    },
+    "haveTire": {
+      "title": "Du har redan ett däck",
+      "description": "Läs ETRTO-märkningen. I 32-622 är 32 den nominella bredden och 622 diametern vid däckkanten. Guiden förklarar även tum- och franska mått.",
+      "action": "Visa storleksguiden"
+    },
+    "computer": {
+      "title": "Du har ett däck och ska ställa in cykeldatorn",
+      "description": "Kontrollera referensen för däckets omkrets. Mät ett helt hjulvarv med cyklisten på cykeln för bättre precision.",
+      "action": "Visa omkretsguiden"
+    },
+    "tubelessInstallation": {
+      "title": "Så monterar du ett slanglöst däck",
+      "description": "Följ stegen för fälgtejp, ventil, tätningsvätska och pumpning.",
+      "action": "Visa monteringsstegen"
+    }
+  },
+  "checklist": {
+    "title": "Fyra steg för att välja däck",
+    "description": "Bekräfta bredd och hjuldiameter och kontrollera sedan däcksystem, ramutrymme och mönster.",
+    "steps": {
+      "size": {
+        "title": "Bekräfta storleken",
+        "description": "Använd innerbredd och kanttyp för att välja däckbredd. Kontrollera även hjulets BSD, till exempel 622 eller 584 mm.",
+        "action": "Använd kalkylatorn ovan"
+      },
+      "system": {
+        "title": "Välj däcksystem",
+        "description": "På fälgar med krok väljer du slang- eller slanglöst däck enligt tillverkaren. Krokfria fälgar kräver ett uttryckligen kompatibelt däck.",
+        "action": "Visa däcksystem",
+        "installationAction": "Monteringssteg för slanglöst däck"
+      },
+      "clearance": {
+        "title": "Mät ramutrymmet",
+        "description": "Kontrollera kedjestag, bakom vevlagret och gaffeln. Använd först 4–6 mm per sida som riktvärde och kontrollera tillverkarens gränser.",
+        "action": "Visa guiden för ramutrymme"
+      },
+      "tread": {
+        "title": "Välj mönster efter rutten",
+        "description": "Välj slätt eller halvslätt mönster på asfalt och mer grepp på grus eller stigar. Anpassa trycket efter last och underlag inom däckets och fälgens gränser.",
+        "action": "Utforska däckmodeller",
+        "pressureAction": "Beräkna däcktryck"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Fler däckverktyg",
+    "clearance": "Kontrollera ramutrymme",
+    "computer": "Ange omkrets"
+  },
+  "seoDescription": "Välj bredd utifrån fälgens innerbredd och kanttyp. Kontrollera sedan hjulstorlek, däcksystem, ramutrymme, mönster och tryck."
+}

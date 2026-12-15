@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Otamme yksityisyytesi vakavasti. Kaikki yhteydet ovat salattuja ja tietosi pysyvät sinun.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Tervetuloa takaisin! Valitse sisäänkirjautumistapa:",
+    "register": "Luo tili sekunneissa:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "tai sähköpostilla"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Käyttäjätunnus",
+    "email": "Sähköposti",
+    "password": "Salasana",
+    "referralCode": "Viittauskoodi (valinnainen)",
+    "referralCodePlaceholder": "Syötä ystävän viittauskoodi",
+    "referralCodeHint": "Koodi otetaan käyttöön, kun kirjaudut sisään rekisteröitymisen jälkeen.",
+    "rememberMe": "Muista minut"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Sulje kirjautumisikkuna",
+    "signIn": "Kirjaudu sisään",
+    "signUp": "Rekisteröidy",
+    "signingIn": "Kirjaudutaan sisään...",
+    "signingUp": "Ilmoittautuminen...",
+    "continueWithGoogle": "Jatka Googlella"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Eikö sinulla ole tiliä?",
+    "hasAccount": "Onko sinulla jo tili?",
+    "signUpHere": "Rekisteröidy tästä",
+    "signInHere": "Kirjaudu sisään tästä"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Kirjautunut sisään",
+    "loginMessage": "Tilisi tiedot on synkronoitu. Napsauta alla jatkaaksesi.",
+    "googleLoginMessage": "Google-tilisi on kirjautunut sisään ja tietosi on synkronoitu.",
+    "loginCta": "OK, palaa",
+    "registerTitle": "Tili luotu",
+    "registerMessage": "Tilisi on luotu. Napsauta alla kirjautuaksesi sisään ja palataksesi takaisin.",
+    "registerCta": "Kirjaudu sisään nyt"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+    "passwordMin": "Salasanassa on oltava vähintään 8 merkkiä.",
+    "passwordUppercase": "Salasanassa on oltava vähintään yksi iso kirjain."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Kirjautuminen epäonnistui. Yritä uudelleen.",
+    "registrationFailed": "Rekisteröinti epäonnistui. Yritä uudelleen.",
+    "googleLoginFailed": "Google-sisäänkirjautuminen epäonnistui. Yritä uudelleen.",
+    "googleInitFailed": "Google-sisäänkirjautumista ei voitu aloittaa. Yritä uudelleen."
   }
 }

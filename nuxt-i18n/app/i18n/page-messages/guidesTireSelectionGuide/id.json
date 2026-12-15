@@ -1,0 +1,74 @@
+{
+  "title": "Cara memilih ban sepeda",
+  "summary": "Mulai dengan memeriksa kecocokan ukuran pelek dan ban. Tentukan rentang lebar yang aman, lalu pilih jenis dan model ban.",
+  "results": {
+    "bestFitmentAeroNote": "Acuan aerodinamika untuk ban yang lebih sempit, bukan persetujuan pemasangan untuk model tertentu.",
+    "bestFitmentGeneralNote": "Saran lebar berdasarkan ukuran dan penggunaan. Pastikan kecocokan model dengan produsennya.",
+    "normalRangeNote": "Rentang ini tidak berarti semua lebar cocok untuk setiap sepeda. Ban sempit cocok untuk jalan beraspal, ban lebar menambah kenyamanan. Periksa batas sistem dan ruang rangka."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Anda tahu lebar dalam pelek dan jenis bibirnya",
+      "widthGuidance": "Lebar dalam memengaruhi bentuk ban dan dukungan samping. Ban terlalu sempit kurang menopang; ban terlalu lebar bisa terasa limbung dan menyentuh rangka.",
+      "systemGuidance": "Kait pada pelek TC menahan bead ban. Pelek TSS tanpa kait memerlukan ban yang disetujui serta batas lebar dan tekanan tertentu.",
+      "mismatchGuidance": "Gunakan hasil untuk memilih lebar awal, lalu pastikan model ban dan pelek yang tepat. Rentang ini bukan jaminan untuk semua sepeda.",
+      "calculatorTitle": "Tentukan lebar ban dari lebar dalam pelek",
+      "calculatorDescription": "Pilih lebar dalam dan jenis pelek untuk melihat lebar saran dan rentang normal.",
+      "detailsAction": "Lihat perhitungan lengkap"
+    },
+    "unsureRim": {
+      "title": "Tidak yakin dengan lebar pelek",
+      "description": "Hubungi dukungan untuk memastikan model dan lebar dalam pelek sebelum memilih ban.",
+      "action": "Hubungi dukungan"
+    },
+    "haveTire": {
+      "title": "Anda sudah memiliki ban",
+      "description": "Baca tanda ETRTO. Pada 32-622, 32 adalah lebar nominal dan 622 adalah diameter bead seat. Panduan juga menjelaskan ukuran inci dan Prancis.",
+      "action": "Lihat panduan ukuran"
+    },
+    "computer": {
+      "title": "Anda punya ban dan perlu mengatur komputer sepeda",
+      "description": "Lihat acuan keliling ban. Untuk hasil lebih akurat, ukur satu putaran roda dengan beban pengendara.",
+      "action": "Lihat panduan keliling"
+    },
+    "tubelessInstallation": {
+      "title": "Cara memasang ban tubeless",
+      "description": "Ikuti langkah untuk pita pelek, katup, sealant, dan pemompaan.",
+      "action": "Lihat langkah pemasangan"
+    }
+  },
+  "checklist": {
+    "title": "Empat langkah memilih ban",
+    "description": "Pastikan lebar dan diameter roda, lalu periksa sistem ban, ruang rangka, dan pola tapak.",
+    "steps": {
+      "size": {
+        "title": "Pastikan ukuran",
+        "description": "Gunakan lebar dalam dan jenis bibir pelek untuk memilih lebar ban. Periksa juga BSD roda, misalnya 622 atau 584 mm.",
+        "action": "Gunakan kalkulator di atas"
+      },
+      "system": {
+        "title": "Pilih sistem ban",
+        "description": "Pada pelek berkait, gunakan ban dengan atau tanpa ban dalam sesuai petunjuk produsen. Pelek tanpa kait memerlukan ban yang kompatibel.",
+        "action": "Lihat sistem ban",
+        "installationAction": "Langkah pemasangan tubeless"
+      },
+      "clearance": {
+        "title": "Ukur ruang rangka",
+        "description": "Periksa chainstay, belakang bottom bracket, dan fork. Gunakan 4–6 mm per sisi sebagai acuan awal, lalu cek batas dari produsen.",
+        "action": "Lihat panduan ruang"
+      },
+      "tread": {
+        "title": "Pilih tapak sesuai rute",
+        "description": "Gunakan tapak licin atau semi-licin di jalan raya dan tapak lebih mencengkeram di kerikil atau jalur. Atur tekanan sesuai beban dan medan dalam batas ban dan pelek.",
+        "action": "Cari model ban",
+        "pressureAction": "Perkirakan tekanan"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Alat ban lainnya",
+    "clearance": "Periksa ruang rangka",
+    "computer": "Atur keliling ban"
+  },
+  "seoDescription": "Pilih lebar ban berdasarkan lebar dalam dan jenis bibir pelek. Lalu periksa ukuran roda, sistem ban, ruang rangka, tapak, dan tekanan."
+}

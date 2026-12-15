@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Kami menjaga privasi Anda dengan serius. Semua koneksi dienkripsi dan data Anda tetap menjadi milik Anda.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Selamat datang kembali! Pilih metode untuk masuk:",
+    "register": "Buat akun dalam hitungan detik:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "atau dengan email"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Nama pengguna",
+    "email": "Surel",
+    "password": "Kata sandi",
+    "referralCode": "Kode referensi (opsional)",
+    "referralCodePlaceholder": "Masukkan kode referral teman",
+    "referralCodeHint": "Kode diterapkan saat Anda masuk setelah pendaftaran.",
+    "rememberMe": "Ingat saya"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Tutup dialog masuk",
+    "signIn": "Masuk",
+    "signUp": "Daftar",
+    "signingIn": "Masuk...",
+    "signingUp": "Mendaftar...",
+    "continueWithGoogle": "Lanjutkan dengan Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Belum punya akun?",
+    "hasAccount": "Sudah punya akun?",
+    "signUpHere": "Daftar di sini",
+    "signInHere": "Masuk di sini"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Masuk",
+    "loginMessage": "Data akun Anda telah disinkronkan. Klik di bawah untuk melanjutkan.",
+    "googleLoginMessage": "Akun Google Anda sudah masuk dan data Anda telah disinkronkan.",
+    "loginCta": "Oke, kembali",
+    "registerTitle": "Akun dibuat",
+    "registerMessage": "Akun Anda telah dibuat. Klik di bawah untuk masuk dan kembali.",
+    "registerCta": "Masuk sekarang"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Silakan masukkan alamat email yang valid.",
+    "passwordMin": "Kata sandi minimal harus 8 karakter.",
+    "passwordUppercase": "Kata sandi harus menyertakan setidaknya satu huruf besar."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Gagal masuk. Silakan coba lagi.",
+    "registrationFailed": "Pendaftaran gagal. Silakan coba lagi.",
+    "googleLoginFailed": "Gagal masuk ke Google. Silakan coba lagi.",
+    "googleInitFailed": "Masuk dengan Google tidak dapat dimulai. Silakan coba lagi."
   }
 }

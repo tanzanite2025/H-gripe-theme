@@ -187,9 +187,11 @@ import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHori
 const props = withDefaults(defineProps<{
   sectionAnchorId?: string
   paginateCards?: boolean
+  desktopFeaturedCardsPerPage?: number
   showHeading?: boolean
 }>(), {
   sectionAnchorId: 'home-main-product-categories',
+  desktopFeaturedCardsPerPage: 6,
   showHeading: true,
 })
 
@@ -199,11 +201,10 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const featuredCardsHeadingId = computed(() => `${props.sectionAnchorId}-heading`)
 const featuredCardsGridId = computed(() => `${props.sectionAnchorId}-cards`)
-const desktopFeaturedCardsPerPage = 6
 const mobileFeaturedCardsPerPage = 2
 const hasDesktopFeaturedCardsLayout = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1024 })
 const featuredCardsPerPage = computed(() => (
-  hasDesktopFeaturedCardsLayout.value ? desktopFeaturedCardsPerPage : mobileFeaturedCardsPerPage
+  hasDesktopFeaturedCardsLayout.value ? props.desktopFeaturedCardsPerPage : mobileFeaturedCardsPerPage
 ))
 
 const {
@@ -563,7 +564,7 @@ const retryHomeMainProductCategories = () => {
 
 @media (min-width: 1024px) {
   .home-main-product-categories__paged-grid {
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(v-bind('props.desktopFeaturedCardsPerPage'), minmax(0, 1fr));
   }
 }
 

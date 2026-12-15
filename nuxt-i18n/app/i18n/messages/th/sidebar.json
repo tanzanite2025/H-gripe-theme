@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "กรองชุดล้อ ขอบล้อ และดุมล้อ",
+    "description": "เลือกหมวดหมู่ ขนาดล้อ หรือรูปแบบการปั่นเพื่อค้นหาสินค้าที่ตรงกัน",
+    "loading": "กำลังโหลดตัวกรองสินค้า…",
+    "loadFailed": "โหลดตัวกรองสินค้าไม่สำเร็จ",
+    "retry": "ลองอีกครั้ง",
+    "reset": "ล้างตัวกรอง",
+    "directSearch": "ค้นหาโดยตรง",
+    "viewResults": "ค้นหาสินค้าที่ตรงกัน",
+    "wheelSize": "ขนาดล้อ",
+    "wheelSizeHint": "เลือกขนาดเดียวกันทั้งสองล้อ หรือกำหนดล้อหน้าและล้อหลังแยกกัน",
+    "sameFrontRear": "ขนาดล้อหน้าและหลังเท่ากัน",
+    "frontWheelSize": "ล้อหน้า",
+    "rearWheelSize": "ล้อหลัง",
+    "ridingUse": "รูปแบบการปั่น",
+    "compatibility": "ความเข้ากันได้",
+    "tubelessSupport": "ความเข้ากันได้กับยางไร้ยางใน",
+    "tubelessSupported": "รองรับการใช้งานแบบไร้ยางใน",
+    "selected": "เลือกแล้ว",
+    "notSure": "ไม่แน่ใจ",
+    "fields": {
+      "frontAxle": "แกนล้อหน้า",
+      "rearAxle": "แกนล้อหลัง",
+      "brakeInterface": "มาตรฐานเบรก",
+      "freehubBody": "ตัวฟรีฮับ"
+    },
+    "empty": "ยังไม่มีตัวกรองสำหรับหมวดหมู่นี้",
+    "ridingUseLabels": {
+      "allMountain": "MTB ออลเมาน์เทน",
+      "bmx": "BMX",
+      "crossCountry": "MTB ครอสคันทรี",
+      "cyclocross": "ไซโคลครอส",
+      "dirtJump": "กระโดดดิน",
+      "downhill": "MTB ดาวน์ฮิลล์",
+      "enduro": "MTB เอนดูโร",
+      "fatBike": "แฟตไบก์",
+      "foldingBike": "จักรยานพับ",
+      "gravel": "ปั่นทางกรวด",
+      "road": "ปั่นถนน",
+      "snow": "ปั่นบนหิมะ",
+      "touringBikepacking": "ทัวร์ริ่ง / ไบก์แพ็กกิง",
+      "trail": "MTB เทรล",
+      "track": "ปั่นลู่",
+      "triathlonTimeTrial": "ไตรกีฬา / ไทม์ไทรอัล",
+      "trials": "ไทรอัล",
+      "urbanCommuting": "ปั่นในเมือง"
+    },
+    "addWheelSize": "เพิ่มขนาด",
+    "wheelsetsCategory": "ชุดล้อ"
   }
 }

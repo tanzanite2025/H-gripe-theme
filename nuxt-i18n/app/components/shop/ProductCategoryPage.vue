@@ -185,6 +185,9 @@ const cloneSearchFilters = (filters?: ShopSearchFiltersPayload): ShopSearchFilte
     : [...defaultSearchPriceRange.value] as [number, number],
   currency: filters?.currency,
   attributes: { ...(filters?.attributes || {}) },
+  ridingUse: Array.isArray(filters?.ridingUse)
+    ? filters.ridingUse.map(value => String(value || '').trim()).filter(Boolean)
+    : String(filters?.ridingUse || '').trim() || undefined,
 })
 
 const joinUniqueSearchParts = (parts: Array<string | null | undefined>) => {
@@ -211,6 +214,10 @@ const selectedProductIDQuery = computed(() => {
   const value = route.query.product_id
   return Array.isArray(value) ? String(value[0] || '') : String(value ?? '')
 })
+
+const firstRouteQueryValue = (value: unknown) => (
+  Array.isArray(value) ? String(value[0] || '') : String(value || '')
+)
 
 const buildProductQueryParams = (payload?: ShopSearchPayload) => {
   const params: Record<string, any> = {
@@ -240,6 +247,21 @@ const buildProductQueryParams = (payload?: ShopSearchPayload) => {
     if (attrs && typeof attrs === 'object') {
       params.attributes = JSON.stringify(attrs)
     }
+
+    const ridingUses = Array.isArray(payload.filters?.ridingUse)
+      ? payload.filters.ridingUse.map(value => String(value || '').trim()).filter(Boolean)
+      : [String(payload.filters?.ridingUse || '').trim()].filter(Boolean)
+    if (ridingUses.length) {
+      params.riding_use = ridingUses.join(',')
+    }
+  } else {
+    const routeKeyword = firstRouteQueryValue(route.query.keyword).trim()
+    const routeRidingUse = firstRouteQueryValue(route.query.riding_use).trim()
+    const routeAttributes = firstRouteQueryValue(route.query.attributes).trim()
+
+    if (routeKeyword) params.keyword = routeKeyword
+    if (routeRidingUse) params.riding_use = routeRidingUse
+    if (routeAttributes) params.attributes = routeAttributes
   }
 
   return params
@@ -309,7 +331,7 @@ const { data: productData, pending, error: asyncError, refresh } = await useAsyn
   productDataKey,
   () => fetchPublicShopProducts(buildProductQueryParams(currentSearch.value || undefined)),
   {
-    watch: [requestedRoutePath, categorySlug, selectedProductIDQuery],
+    watch: [requestedRoutePath, categorySlug, selectedProductIDQuery, () => route.query],
   },
 )
 
@@ -378,10 +400,7 @@ onMounted(() => {
   if (initialPending) {
     pendingSearch.value = null
     handleSearch(initialPending as unknown as ShopSearchPayload)
-    return
   }
-
-  loadProducts()
 })
 
 onBeforeUnmount(() => {

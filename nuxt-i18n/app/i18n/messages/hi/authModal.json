@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "हम आपकी गोपनीयता को गंभीरता से लेते हैं। सभी कनेक्शन एन्क्रिप्टेड हैं और आपका डेटा आपका ही रहता है।",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "पुनः स्वागत है! साइन इन करने के लिए एक विधि चुनें:",
+    "register": "कुछ ही सेकंड में खाता बनाएं:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "या ईमेल के साथ"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "उपयोगकर्ता नाम",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "referralCode": "रेफरल कोड (वैकल्पिक)",
+    "referralCodePlaceholder": "किसी मित्र का रेफ़रल कोड दर्ज करें",
+    "referralCodeHint": "जब आप पंजीकरण के बाद साइन इन करते हैं तो कोड लागू होता है।",
+    "rememberMe": "मुझे याद करो"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "साइन-इन संवाद बंद करें",
+    "signIn": "साइन इन करें",
+    "signUp": "साइन अप करें",
+    "signingIn": "साइन इन किया जा रहा है...",
+    "signingUp": "साइन अप किया जा रहा है...",
+    "continueWithGoogle": "Google के साथ जारी रखें"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "कोई खाता नहीं है?",
+    "hasAccount": "क्या आपके पास पहले से ही एक खाता है?",
+    "signUpHere": "यहां साइन अप करें",
+    "signInHere": "यहां साइन इन करें"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "साइन इन किया गया",
+    "loginMessage": "आपका खाता डेटा समन्वयित कर दिया गया है. जारी रखने के लिए नीचे क्लिक करें.",
+    "googleLoginMessage": "आपका Google खाता साइन इन है और आपका डेटा सिंक हो गया है।",
+    "loginCta": "ठीक है, वापस आ जाओ",
+    "registerTitle": "खाता बनाया गया",
+    "registerMessage": "आपका अकाउंट बन गया है. साइन इन करने और वापस लौटने के लिए नीचे क्लिक करें।",
+    "registerCta": "अभी साइन इन करें"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "कृपया एक वैध ईमेल पता दर्ज करें.",
+    "passwordMin": "पासवर्ड कम से कम 8 अक्षर का होना चाहिए.",
+    "passwordUppercase": "पासवर्ड में कम से कम एक बड़ा अक्षर शामिल होना चाहिए."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "लॉगिन विफल. कृपया पुन: प्रयास करें।",
+    "registrationFailed": "पंजीकरण विफल रहा. कृपया पुन: प्रयास करें।",
+    "googleLoginFailed": "Google साइन-इन विफल रहा. कृपया पुन: प्रयास करें।",
+    "googleInitFailed": "Google साइन-इन प्रारंभ नहीं किया जा सका. कृपया पुन: प्रयास करें।"
   }
 }

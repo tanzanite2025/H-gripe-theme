@@ -1,0 +1,74 @@
+{
+  "title": "Comment choisir un pneu de vélo",
+  "summary": "Commencez par vérifier la compatibilité entre la jante et le pneu. Définissez une plage de largeur sûre, puis choisissez le type et le modèle.",
+  "results": {
+    "bestFitmentAeroNote": "Référence aérodynamique pour les pneus plus étroits, sans homologation d’un modèle précis.",
+    "bestFitmentGeneralNote": "Largeur suggérée selon la taille et l’usage. Vérifiez la compatibilité exacte auprès du fabricant.",
+    "normalRangeNote": "La plage ne signifie pas que toutes les largeurs conviennent à tous les vélos. Un pneu étroit convient à la route, un pneu large améliore le confort. Vérifiez les limites et le dégagement du cadre."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Vous connaissez la largeur interne et le type de jante",
+      "widthGuidance": "La largeur interne influence la forme et le maintien latéral du pneu. Un pneu étroit est moins soutenu ; un pneu trop large peut manquer de précision et toucher le cadre.",
+      "systemGuidance": "Le crochet d’une jante TC retient le talon. Une jante TSS sans crochet exige un pneu homologué et des limites précises de largeur et de pression.",
+      "mismatchGuidance": "Utilisez le résultat pour présélectionner une largeur, puis vérifiez les modèles exacts. Cette plage ne garantit pas la compatibilité de chaque vélo.",
+      "calculatorTitle": "Trouver la largeur selon la largeur interne de la jante",
+      "calculatorDescription": "Choisissez la largeur interne et le type de jante pour voir la largeur suggérée et la plage habituelle.",
+      "detailsAction": "Voir le calcul détaillé"
+    },
+    "unsureRim": {
+      "title": "Vous ne connaissez pas la largeur de la jante",
+      "description": "Contactez l’assistance pour confirmer le modèle et la largeur interne avant de choisir un pneu.",
+      "action": "Contacter l’assistance"
+    },
+    "haveTire": {
+      "title": "Vous avez déjà un pneu",
+      "description": "Lisez le marquage ETRTO. Pour 32-622, 32 est la largeur nominale et 622 le diamètre d’assise du talon. Le guide explique aussi les tailles en pouces et françaises.",
+      "action": "Voir le guide des tailles"
+    },
+    "computer": {
+      "title": "Vous avez un pneu et devez régler le compteur",
+      "description": "Consultez la circonférence de référence. Pour plus de précision, mesurez un tour de roue avec le poids du cycliste.",
+      "action": "Voir le guide de circonférence"
+    },
+    "tubelessInstallation": {
+      "title": "Comment monter un pneu tubeless ?",
+      "description": "Consultez les étapes pour le fond de jante, la valve, le préventif et le gonflage.",
+      "action": "Voir les étapes de montage"
+    }
+  },
+  "checklist": {
+    "title": "Quatre étapes pour choisir un pneu",
+    "description": "Confirmez la largeur et le diamètre de la roue, puis vérifiez le système, le dégagement du cadre et la bande de roulement.",
+    "steps": {
+      "size": {
+        "title": "Confirmer la taille",
+        "description": "Utilisez la largeur interne et le type de jante pour choisir la largeur. Vérifiez aussi le BSD, par exemple 622 ou 584 mm.",
+        "action": "Utiliser le calculateur ci-dessus"
+      },
+      "system": {
+        "title": "Choisir le système du pneu",
+        "description": "Sur une jante à crochets, choisissez un pneu avec ou sans chambre selon le fabricant. Une jante sans crochet exige un pneu explicitement compatible.",
+        "action": "Voir les systèmes de pneus",
+        "installationAction": "Montage tubeless"
+      },
+      "clearance": {
+        "title": "Mesurer le dégagement du cadre",
+        "description": "Vérifiez les bases, derrière le boîtier de pédalier et la fourche. Gardez d’abord 4–6 mm de chaque côté, puis vérifiez les limites du fabricant.",
+        "action": "Voir le guide de dégagement"
+      },
+      "tread": {
+        "title": "Choisir la bande de roulement selon le parcours",
+        "description": "Choisissez une bande lisse ou semi-lisse sur route et davantage d’adhérence sur gravier ou sentier. Réglez la pression selon la charge et le terrain, dans les limites autorisées.",
+        "action": "Parcourir les modèles",
+        "pressureAction": "Estimer la pression"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Autres outils pour pneus",
+    "clearance": "Vérifier le dégagement du cadre",
+    "computer": "Régler la circonférence"
+  },
+  "seoDescription": "Choisissez la largeur selon la largeur interne et le type de jante. Vérifiez ensuite la taille de roue, le système, le dégagement du cadre, la bande et la pression."
+}

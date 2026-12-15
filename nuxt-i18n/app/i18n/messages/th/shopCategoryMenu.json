@@ -3,5 +3,9 @@
   "children": "หมวดหมู่ย่อย",
   "loading": "กำลังโหลดหมวดหมู่...",
   "all": "ทั้งหมด",
-  "empty": "No shop categories are available yet."
+  "productFilter": "ตัวกรองสินค้า",
+  "empty": "No shop categories are available yet.",
+  "view": "ดู",
+  "item": "หมวดหมู่ย่อย",
+  "items": "หมวดหมู่ย่อย"
 }

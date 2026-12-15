@@ -13,7 +13,7 @@
         :key="media.id"
         type="button"
         class="workbench-feed-entry__media-button"
-        :aria-label="`${media.caption || 'Workshop photo'} ${index + 1}`"
+        :aria-label="`${media.caption || t('workbenchFeed.entry.workshopPhoto')} ${index + 1}`"
         @click="$emit('open-media', { entry, index })"
       >
         <StorefrontImage
@@ -31,12 +31,16 @@
 
     <p class="workbench-feed-entry__content">{{ entry.content }}</p>
 
-    <div v-if="entry.tags.length" class="workbench-feed-entry__topics" aria-label="Entry topics">
+    <div
+      v-if="entry.tags.length"
+      class="workbench-feed-entry__topics"
+      :aria-label="t('workbenchFeed.accessibility.topics')"
+    >
       <span v-for="tag in entry.tags" :key="tag">{{ tag }}</span>
     </div>
 
     <footer v-if="entry.tagged_products.length" class="workbench-feed-entry__products">
-      <span class="workbench-feed-entry__products-label">Mentioned / used</span>
+      <span class="workbench-feed-entry__products-label">{{ t('workbenchFeed.entry.mentionedOrUsed') }}</span>
       <button
         v-for="product in entry.tagged_products"
         :key="product.id"
@@ -54,6 +58,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from '#imports'
 import type { WorkbenchFeedEntry, WorkbenchTaggedProduct } from './types'
 import { formatMinorMoney } from '~/utils/money'
 
@@ -65,6 +70,8 @@ defineEmits<{
 defineProps<{
   entry: WorkbenchFeedEntry
 }>()
+
+const { t } = useI18n()
 
 const formatDate = (value: string, locale: string) => {
   const date = new Date(value)

@@ -113,7 +113,7 @@
 				<!-- 面包屑：点击当前层级箭头弹出该层级的同级路由 -->
 				<nav
 					v-if="breadcrumbs.length && !isStorefrontProductDetailBreadcrumbRoute"
-					aria-label="Breadcrumb"
+					:aria-label="t('breadcrumbs.label', 'Breadcrumb')"
 					class="site-header-breadcrumb-row"
 				>
 					<ol class="site-header-breadcrumb-list flex items-center gap-1.5 text-sm tz-text-secondary leading-tight transition-colors">
@@ -278,7 +278,7 @@
 				<!-- 第二行：面包屑 -->
 				<nav
 					v-if="breadcrumbs.length && !isStorefrontProductDetailBreadcrumbRoute"
-					aria-label="Breadcrumb"
+					:aria-label="t('breadcrumbs.label', 'Breadcrumb')"
 					class="site-header-breadcrumb-row site-header-breadcrumb-row--mobile"
 				>
 					<ol class="site-header-breadcrumb-list flex items-center gap-1.5 text-sm tz-text-secondary leading-tight">
@@ -355,6 +355,7 @@
 				:panel-id="megaPanelId"
 				@close="closeMegaNav"
 				@navigate="handleMegaNavNavigate"
+				@open-wheelset-rim-and-hub-filter="openHeaderWheelsetRimAndHubFilterDialog"
 			/>
 		</teleport>
 
@@ -364,6 +365,7 @@
 			:dialog-id="mobileSiteNavigationDialogId"
 			@close="closeMobileSiteNavigation"
 			@navigate="handleMobileSiteNavigationNavigate"
+			@open-product-filter="openHeaderWheelsetRimAndHubFilterDialog"
 		/>
 
 		<!-- One shared language picker serves both header layouts. -->
@@ -372,6 +374,7 @@
 				v-if="isOpen"
 				class="language-dropdown-layer"
 				:style="isDesktopLanguageLayout ? languageDropdownStyle : undefined"
+				@click.self="closeLanguage('user')"
 			>
 					<section
 						ref="languageDropdownSurfaceRef"
@@ -450,11 +453,11 @@
 			v-if="purchaseInquiryContactServiceOpen"
 			@close="purchaseInquiryContactServiceOpen = false"
 		/>
-		<LazyHeaderProductQuickSearchDialog
-			v-if="globalProductQuickSearchMounted"
-			:open="globalProductQuickSearchOpen"
-			@close="closeHeaderProductQuickSearchDialog"
-			@submit="handleHeaderProductQuickSearchSubmit"
+		<HeaderWheelsetRimAndHubFilterDialog
+			v-if="headerWheelsetRimAndHubFilterMounted"
+			:open="headerWheelsetRimAndHubFilterOpen"
+			@close="closeHeaderWheelsetRimAndHubFilterDialog"
+			@submit="handleHeaderWheelsetRimAndHubFilterSubmit"
 		/>
 		<LazyFaqGlobalAllFaqsSearchOverlay
 			v-if="globalFaqSearchMounted"
@@ -500,7 +503,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onBeforeUnmount, onServerPrefetch, nextTick, unref, watch, type ComponentPublicInstance } from 'vue'
+import { ref, computed, defineAsyncComponent, onBeforeUnmount, onServerPrefetch, nextTick, unref, watch, type ComponentPublicInstance } from 'vue'
 import { useThrottleFn } from '@vueuse/core'
 import { useHead, useI18n, useLocalePath, useRequestHeaders, useRoute, useRouter, useState } from '#imports'
 import { useSiteSettings } from '~/composables/usePublicSettings'
@@ -508,6 +511,7 @@ import { useOverlayBackStack, type OverlayCloseReason } from '~/composables/useO
 import { useSidePanelState } from '~/composables/useSidePanelState'
 import { usePagesSearchOverlayState } from '~/composables/usePagesSearchOverlayState'
 import { useShopSearchNavigation } from '~/composables/useShopSearchNavigation'
+import type { ShopSearchPayload } from '~/composables/useShopSearchSheet'
 import { usePrimaryMegaNavState } from '~/composables/usePrimaryMegaNavState'
 import GlobalContentNavigationTransitionOverlay from '~/components/GlobalContentNavigationTransitionOverlay.vue'
 import HeaderMegaMenu from '~/components/HeaderMegaMenu.vue'
@@ -537,6 +541,7 @@ import {
   type PageSubNavigationTab,
 } from '~/utils/pageSubNavigation'
 import { pageMessageNamespaces, usePageMessages } from '~/composables/usePageMessages'
+import { useProductCategories } from '~/composables/useProductCategories'
 import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
 import localeManifest from '~/i18n/locales.manifest'
 import {
@@ -551,7 +556,6 @@ const { siteSettings } = useSiteSettings()
 const siteLogo = computed(() => (siteSettings.value.siteLogo || '').toString().trim())
 const siteLogoFailed = ref(false)
 const hasSiteLogo = computed(() => Boolean(siteLogo.value && !siteLogoFailed.value))
-const brandHomeLabel = computed(() => 'Home')
 
 const handleSiteLogoError = () => {
 	siteLogoFailed.value = true
@@ -605,8 +609,9 @@ const activeBreadcrumbSubNavId = ref<string | null>(null)
 const breadcrumbSubNavMobileTop = ref('8.5rem')
 const contentNavigationTransitionOpen = ref(false)
 const purchaseInquiryContactServiceOpen = ref(false)
-const globalProductQuickSearchMounted = ref(false)
-const globalProductQuickSearchOpen = ref(false)
+const HeaderWheelsetRimAndHubFilterDialog = defineAsyncComponent(() => import('~/components/HeaderWheelsetRimAndHubFilterDialog.vue'))
+const headerWheelsetRimAndHubFilterMounted = ref(false)
+const headerWheelsetRimAndHubFilterOpen = ref(false)
 const globalFaqSearchMounted = ref(false)
 const globalFaqSearchOpen = ref(false)
 const { openPagesSearch } = usePagesSearchOverlayState()
@@ -654,7 +659,7 @@ const preloadMobileStorefrontSiteNavigationDialog = () => {
 
 const closeMobileSiteNavigationState = (reason?: OverlayCloseReason) => {
   mobileSiteNavigationOpen.value = false
-  if (reason === 'navigate') return
+  if (reason === 'navigate' || reason === 'replace') return
   void nextTick(() => mobileSiteNavigationTriggerRef.value?.focus())
 }
 
@@ -843,39 +848,48 @@ const openGlobalFaqSearch = () => {
 	)
 }
 
-const closeHeaderProductQuickSearchState = () => {
-	globalProductQuickSearchOpen.value = false
+const closeHeaderWheelsetRimAndHubFilterState = () => {
+	headerWheelsetRimAndHubFilterOpen.value = false
 }
 
-const closeHeaderProductQuickSearchDialog = (
+const closeHeaderWheelsetRimAndHubFilterDialog = (
 	reason: 'user' | 'navigate' | 'replace' = 'user',
 ) => {
-	void overlayBackStack.close('header-product-quick-search', reason)
-	closeHeaderProductQuickSearchState()
+	void overlayBackStack.close('header-wheelset-rim-and-hub-filter', reason)
+	closeHeaderWheelsetRimAndHubFilterState()
 }
 
-const openHeaderProductQuickSearchDialog = () => {
-	globalProductQuickSearchMounted.value = true
-	globalProductQuickSearchOpen.value = true
+const openHeaderWheelsetRimAndHubFilterDialog = () => {
+	headerWheelsetRimAndHubFilterMounted.value = true
+	headerWheelsetRimAndHubFilterOpen.value = true
 	overlayBackStack.open(
-		'header-product-quick-search',
-		closeHeaderProductQuickSearchState,
+		'header-wheelset-rim-and-hub-filter',
+		closeHeaderWheelsetRimAndHubFilterState,
 	)
 }
 
-const handleHeaderProductQuickSearchSubmit = async (query: string) => {
-	closeHeaderProductQuickSearchDialog('navigate')
-	await submitProductSearchToResultsPage({
-		query,
-		filters: {},
-	})
+const handleHeaderWheelsetRimAndHubFilterSubmit = async (payload: ShopSearchPayload) => {
+	closeHeaderWheelsetRimAndHubFilterDialog('navigate')
+	await submitProductSearchToResultsPage(payload, { useRouteQueryForResults: true })
 }
 
 // Language Switcher
 const { locale, locales, setLocale, t, te } = useI18n() as any
+const brandHomeLabel = computed(() => t('breadcrumbs.home', 'Home') as string)
 const localePath = useLocalePath()
 const router = useRouter()
 const route = useRoute()
+const {
+  categories: breadcrumbProductCategories,
+  loadCategories: loadBreadcrumbProductCategories,
+} = useProductCategories()
+
+const loadProductCategoriesForCurrentBreadcrumbRoute = async (path: string) => {
+  const normalizedPath = normalizeBreadcrumbPath(path)
+  if (normalizedPath.startsWith('/shop/')) {
+    await loadBreadcrumbProductCategories()
+  }
+}
 
 const pageNavigationLabelKeys = Array.from(new Set(
   [
@@ -933,7 +947,7 @@ const handleContentNavigationOption = (option: ContentNavigationOptionId) => {
   if (option !== 'products') return
 
   closeContentNavigationTransition('navigate')
-  openHeaderProductQuickSearchDialog()
+  openHeaderWheelsetRimAndHubFilterDialog()
 }
 
 const getLocaleCodes = () => {
@@ -1029,6 +1043,7 @@ const loadCurrentPageNavigationMessages = async () => {
 }
 
 onServerPrefetch(async () => {
+  await loadProductCategoriesForCurrentBreadcrumbRoute(route.path || '/').catch(() => {})
   await loadCurrentPageNavigationMessages().catch(() => {})
   serverRenderedPageNavigationLabels.value = {
     locale: String(unref(locale) || 'en'),
@@ -1039,7 +1054,8 @@ onServerPrefetch(async () => {
 
 watch(
   [() => route.path, locale],
-  () => {
+  ([path]) => {
+    void loadProductCategoriesForCurrentBreadcrumbRoute(path).catch(() => {})
     void loadCurrentPageNavigationMessages().catch(() => {})
   },
 )
@@ -1447,6 +1463,15 @@ const getBreadcrumbKnownLabel = (path: string) => {
   return definition ? resolveBreadcrumbLabelDefinition(definition) : ''
 }
 
+const getBreadcrumbProductCategoryLabel = (path: string) => {
+  const normalizedPath = normalizeBreadcrumbPath(path)
+  if (!normalizedPath.startsWith('/shop/')) return ''
+
+  return breadcrumbProductCategories.value.find(category => (
+    normalizeBreadcrumbPath(category.routePath) === normalizedPath
+  ))?.name || ''
+}
+
 const getBreadcrumbRouteFamilyLabel = (segment: string) => {
   const path = `/${segment}`
   const routeCandidate = getStaticBreadcrumbRouteCandidateForPath(path)
@@ -1463,6 +1488,9 @@ const getBreadcrumbRouteFamilyLabel = (segment: string) => {
 
 const getBreadcrumbRouteLabel = (path: string, segment: string) => {
   const normalizedPath = normalizeBreadcrumbPath(path)
+  const productCategoryLabel = getBreadcrumbProductCategoryLabel(normalizedPath)
+  if (productCategoryLabel) return productCategoryLabel
+
   const matchingPageTab = getBreadcrumbPageSubNavigationTab(normalizedPath)
   if (matchingPageTab) return pageSubNavigationTabLabel(matchingPageTab.tab)
 
@@ -1599,7 +1627,7 @@ const getRouteFamilyBreadcrumbSubNavigation = (
   const families = getBreadcrumbRouteFamilies()
 
   return createBreadcrumbSubNavigation(
-    'Site sections',
+    t('breadcrumbs.siteSections', 'Site sections') as string,
     families.map(family => ({
       id: family.id,
       label: family.label,
@@ -1644,7 +1672,7 @@ const getBreadcrumbPageSubNavigationMenuForExactCurrentRoute = (
   })
 
   return createBreadcrumbSubNavigation(
-    `${getBreadcrumbRouteLabel(entry.path, entry.path.split('/').filter(Boolean).at(-1) || '')} pages`,
+    t('breadcrumbs.pageSections', 'Page sections') as string,
     tabs
   )
 }
@@ -1683,7 +1711,7 @@ const getBreadcrumbSiblingSubNavigation = (
     }))
 
     return createBreadcrumbSubNavigation(
-      `${getBreadcrumbRouteLabel(`/${parentSegments.join('/')}`, parentSegments[parentSegments.length - 1] || '')} pages`,
+      t('breadcrumbs.pageSections', 'Page sections') as string,
       tabs
     )
   }
@@ -1703,7 +1731,7 @@ const breadcrumbs = computed<BreadcrumbItem[]>(() => {
 
   const items: BreadcrumbItem[] = [{
     id: 'home',
-    label: 'Home',
+    label: t('breadcrumbs.home', 'Home') as string,
     to: localePath('/'),
   }]
 
@@ -2184,7 +2212,7 @@ const handleHeaderKeydown = (event: KeyboardEvent) => {
 	if (event.key !== 'Escape') return
 	closeLanguage('user')
 	closeContentNavigationTransition()
-	closeHeaderProductQuickSearchDialog()
+	closeHeaderWheelsetRimAndHubFilterDialog()
 	closeGlobalFaqSearch()
 	closeMegaNav()
 	closeMobileSiteNavigation()
@@ -2206,7 +2234,7 @@ watch(
     closeMegaNav()
     closeMobileSiteNavigation('navigate')
     closeBreadcrumbSubNav()
-    closeHeaderProductQuickSearchDialog('navigate')
+    closeHeaderWheelsetRimAndHubFilterDialog('navigate')
     nextTick(scheduleHeaderOffsetUpdate)
   },
 )
@@ -3037,25 +3065,29 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 
 @media (max-width: 1279px) {
 	.language-dropdown-layer {
-		top: calc(var(--site-header-mobile-topbar-bottom, var(--tz-site-header-mobile-topbar-height)) + 1px);
-		right: 1px;
-		bottom: max(1px, var(--tz-safe-area-bottom, 0px));
-		left: 1px;
-		width: auto;
-		background: transparent;
+		inset: 0;
+		box-sizing: border-box;
+		padding:
+			calc(var(--tz-safe-area-top, 0px) + 0.75rem)
+			calc(var(--tz-safe-area-right, 0px) + 0.75rem)
+			calc(var(--tz-safe-area-bottom, 0px) + 0.75rem)
+			calc(var(--tz-safe-area-left, 0px) + 0.75rem);
+		width: 100%;
+		background: rgba(15, 23, 42, 0.48);
 		display: flex;
-		align-items: stretch;
-		pointer-events: none;
+		align-items: center;
+		justify-content: center;
+		pointer-events: auto;
 	}
 
 	.language-dropdown-surface {
-		width: 100% !important;
-		height: 100% !important;
-		max-height: none !important;
+		width: min(24rem, 100%) !important;
+		height: auto !important;
+		max-height: min(100%, var(--tz-mobile-dialog-max-height, calc(100dvh - 1.5rem))) !important;
 		padding: 0.75rem !important;
 		border-radius: 1rem !important;
 		background: #ffffff !important;
-		box-shadow: 0 18px 42px rgba(20, 32, 43, 0.16);
+		box-shadow: 0 18px 42px rgba(20, 32, 43, 0.24);
 		pointer-events: auto;
 	}
 

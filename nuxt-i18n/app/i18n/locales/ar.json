@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "الشريط الجانبي للحساب",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "تفاصيل الشحن",
+      "title": "العنوان",
+      "boundary": "يؤدي هذا إلى تحرير عنوان شحن الخروج الحالي. يجب أن يتصل دفتر عناوين الحساب الدائم بمصدر خلفي واحد لاحقًا.",
+      "saveToCheckout": "استخدام للخروج",
+      "saved": "تم تحديث عنوان الشحن الخاص بالخروج",
+      "fields": {
+        "name": "الاسم",
+        "phone": "رقم الهاتف",
+        "address": "العنوان",
+        "city": "المدينة",
+        "state": "الولاية / المقاطعة",
+        "zip": "الرمز البريدي",
+        "country": "الدولة",
+        "selectStateProvince": "اختر الولاية / المقاطعة",
+        "selectCountryFirst": "اختر الدولة أولًا",
+        "selectCountry": "اختر الدولة"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "على استعداد للدفع",
+      "title": "عربة"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "اذهب إلى المتجر",
+      "refresh": "تحديث",
+      "retry": "أعد المحاولة"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "ميزات الحساب"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "النقاط",
+        "desc": "مستوى العضوية ورصيد النقاط"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "قائمة الرغبات",
+        "desc": "المنتجات المحفوظة والإضافة السريعة إلى سلة التسوق"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "عربة",
+        "desc": "مراجعة المنتجات والخروج بشكل أسرع"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "العناوين",
+        "desc": "قم بإعداد تفاصيل الشحن للخروج"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "المستوى الحالي",
+      "progress": "التقدم",
+      "viewFull": "مركز العضوية الكاملة",
+      "unit": "نقطة",
+      "progressAriaLabel": "التقدم في مستوى العضوية",
+      "discountRate": "نسبة الخصم"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "مركز الحساب",
+    "guestTitle": "تسجيل الدخول للمتابعة",
+    "memberSubtitle": "يتم تجميع النقاط وقائمة الرغبات وعربة التسوق وتفاصيل الخروج هنا.",
+    "guestSubtitle": "يتيح لك هذا الخيار في Dock الوصول إلى منطقة حسابك الشخصي.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "ملخص الحساب",
+      "saved": "تم الحفظ",
+      "cart": "عربة"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "أقسام الحساب",
+      "referral": "إحالة صديق"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "حسابي",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "جارٍ تحميل مركز الإحالة الخاص بك...",
+      "kicker": "إحالة صديق",
+      "title": "شارك رمز الإحالة الخاص بك",
+      "description": "شارك الرمز الفريد الخاص بك مع الأصدقاء. تتم إضافة نقاط التسجيل إلى رصيد النقاط العادية للحساب الجديد.",
+      "yourCode": "رمز الإحالة الخاص بك",
+      "codeGeneratedNote": "يتم إنشاء رمز الإحالة الفريد الخاص بك تلقائيًا لهذا الحساب. تتم إضافة نقاط التسجيل إلى رصيد نقاطك العادية ولا يتم تتبعها بشكل منفصل.",
+      "copy": "انسخ رابط الإحالة",
+      "share": "قم بدعوة صديق",
+      "invitationLink": "رابط دعوتك",
+      "copyFailed": "حدد وانسخ رابط الدعوة أعلاه لإرساله إلى صديق.",
+      "copied": "تم نسخ رابط الإحالة",
+      "invited": "مدعو",
+      "successful": "ناجح",
+      "pendingPoints": "في انتظار مكافأة المُحيل",
+      "settledPoints": "تسوية مكافأة الإحالة",
+      "registrationPointsRule": "يتم إضافة نقاط {points} إلى الحساب الجديد فورًا عند التسجيل وتظل نقاطًا عادية.",
+      "ruleSummary": "اكسب {points} نقطة بعد تسليم الطلب وانتهاء فترة الانتظار التي تبلغ {days} يومًا.",
+      "ruleFallback": "تتبع المكافآت قواعد برنامج الإحالة الحالية.",
+      "historyKicker": "النشاط",
+      "historyTitle": "تاريخ الإحالة",
+      "empty": "ستظهر إحالتك الأولى هنا.",
+      "newCustomer": "عميل جديد",
+      "disabledTitle": "مركز الإحالة متوقف مؤقتًا",
+      "disabledDescription": "هذا البرنامج غير متوفر حاليا. يبقى حسابك ونقاطك دون تغيير.",
+      "signInTitle": "قم بتسجيل الدخول لعرض رمز الإحالة الخاص بك",
+      "signInDescription": "يتوفر رمز الإحالة الخاص بك ورابط المشاركة بعد تسجيل الدخول.",
+      "signIn": "تسجيل الدخول",
+      "loadFailed": "لا يمكن تحميل بيانات الإحالة.",
+      "awaitingOrder": "في انتظار الطلب الأول",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "في انتظار",
+        "ordered": "النظام المدفوع",
+        "vesting": "التبريد",
+        "settled": "استقر",
+        "expired": "انتهت صلاحيتها",
+        "revoked": "تم إبطاله",
+        "reversed": "عكس"
+      },
+      "summaryLabel": "ملخص الإحالات"
+    },
+    "wishlist": {
+      "eyebrow": "المنتجات المحفوظة",
+      "title": "قائمة الرغبات",
+      "addAll": "أضف الكل",
+      "addToCart": "أضف إلى السلة",
+      "missingProduct": "يحتاج هذا المنتج المحفوظ إلى بيانات المنتج قبل إضافته إلى سلة التسوق.",
+      "added": "تمت إضافته إلى سلة التسوق",
+      "addedAll": "تمت إضافة منتجات قائمة الرغبات إلى سلة التسوق"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "تاريخ الشراء",
+      "title": "أوامري",
+      "loading": "جارٍ تحميل الطلبات...",
+      "emptyTitle": "لا توجد أوامر حتى الآن",
+      "emptyDescription": "ستظهر هنا عمليات الشراء المكتملة مع تفاصيل التسليم الخاصة بها.",
+      "item": "البند",
+      "items": "العناصر",
+      "loadingDetail": "جارٍ تحميل تفاصيل الطلب...",
+      "shippingAddress": "عنوان الشحن",
+      "delivery": "التسليم",
+      "product": "المنتج",
+      "tracking": "تتبع",
+      "loadingTracking": "جار التحميل...",
+      "viewTracking": "عرض التحديثات",
+      "trackingUpdate": "تحديث التتبع",
+      "afterSales": "دعم ما بعد البيع",
+      "loadingAfterSales": "جار التحميل...",
+      "refreshAfterSales": "تحديث",
+      "resolution": "القرار",
+      "returnTracking": "تتبع العودة",
+      "afterSalesItem": "البند",
+      "quantity": "الكمية",
+      "reason": "السبب",
+      "description": "الوصف",
+      "submitting": "جارٍ الإرسال...",
+      "submitRequest": "إرسال الطلب",
+      "cancelling": "جارٍ الإلغاء...",
+      "cancel": "إلغاء الطلب",
+      "previous": "الصفحة السابقة",
+      "next": "الصفحة التالية",
+      "loadFailed": "لا يمكن تحميل الطلبات.",
+      "detailFailed": "لا يمكن تحميل تفاصيل الطلب.",
+      "afterSalesLoadFailed": "لا يمكن تحميل طلبات ما بعد البيع.",
+      "afterSalesSubmitFailed": "لا يمكن تقديم طلب ما بعد البيع.",
+      "trackingFailed": "تحديثات التتبع غير متوفرة بعد.",
+      "cancelConfirm": "إلغاء هذا الطلب؟",
+      "cancelFailed": "لا يمكن إلغاء هذا الطلب.",
       "status": {
-        "pending": "Pending"
+        "pending": "في انتظار"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "نحن نأخذ خصوصيتك على محمل الجد. يتم تشفير جميع الاتصالات وتبقى بياناتك ملكًا لك.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "مرحبًا بعودتك! اختر طريقة لتسجيل الدخول:",
+      "register": "إنشاء حساب في ثواني:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "أو مع البريد الإلكتروني"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "اسم المستخدم",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "referralCode": "رمز الإحالة (اختياري)",
+      "referralCodePlaceholder": "أدخل رمز الإحالة الخاص بصديقك",
+      "referralCodeHint": "يتم تطبيق الرمز عند تسجيل الدخول بعد التسجيل.",
+      "rememberMe": "تذكرني"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "إغلاق مربع حوار تسجيل الدخول",
+      "signIn": "تسجيل الدخول",
+      "signUp": "قم بالتسجيل",
+      "signingIn": "تسجيل الدخول...",
+      "signingUp": "جارٍ التسجيل...",
+      "continueWithGoogle": "تواصل مع جوجل"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "ليس لديك حساب؟",
+      "hasAccount": "هل لديك حساب بالفعل؟",
+      "signUpHere": "قم بالتسجيل هنا",
+      "signInHere": "تسجيل الدخول هنا"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "تم تسجيل الدخول",
+      "loginMessage": "تمت مزامنة بيانات حسابك. انقر أدناه للمتابعة.",
+      "googleLoginMessage": "تم تسجيل الدخول إلى حسابك في Google وتمت مزامنة بياناتك.",
+      "loginCta": "حسنًا، ارجع",
+      "registerTitle": "تم إنشاء الحساب",
+      "registerMessage": "تم إنشاء حسابك. انقر أدناه لتسجيل الدخول والعودة.",
+      "registerCta": "قم بتسجيل الدخول الآن"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "الرجاء إدخال عنوان بريد إلكتروني صالح.",
+      "passwordMin": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+      "passwordUppercase": "يجب أن تتضمن كلمة المرور حرفًا كبيرًا واحدًا على الأقل."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+      "registrationFailed": "فشل التسجيل. يرجى المحاولة مرة أخرى.",
+      "googleLoginFailed": "فشل تسجيل الدخول إلى Google. يرجى المحاولة مرة أخرى.",
+      "googleInitFailed": "تعذر بدء تسجيل الدخول إلى Google. يرجى المحاولة مرة أخرى."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "الكل",
+      "news": "الأخبار",
+      "wheelsbuild": "تجميع العجلات"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "المدونة",
+        "intro": "آخر المستجدات والإعلانات والمقالات المفيدة.",
+        "metaTitle": "المدونة"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "الأخبار",
+        "intro": "تحديثات المنتجات والإعلانات والأدلة المختصرة.",
+        "metaTitle": "المدونة · الأخبار"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "تجميع العجلات",
+        "intro": "خطوات تجميع العجلات والفحوصات والنصائح العملية.",
+        "metaTitle": "المدونة · تجميع العجلات"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "المدونة",
+        "metaDescription": "اقرأ أحدث مقال."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "اقرأ المزيد",
+      "openArticle": "افتح المقال"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "لا توجد مقالات بعد.",
+    "notFound": "لم يتم العثور على المقال.",
+    "availableInOtherLanguages": "متاح بلغات أخرى",
+    "categoryAriaLabel": "فئات المدونة"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "الرئيسية",
     "guides": "الأدلة",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "المدونة",
+    "pageSections": "أقسام الصفحة",
+    "label": "مسار التنقل",
+    "siteSections": "أقسام الموقع"
   },
   "cart": {
     "summary": {
@@ -306,136 +325,136 @@
       "estimatedTotal": "الإجمالي التقديري",
       "finalShippingNote": "تستخدم تكلفة الشحن النهائية عرض backend بعد اختيار الوجهة."
     },
-    "loading": "Loading cart..."
+    "loading": "جارٍ تحميل سلة التسوق..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
-      "collapse": "تصغير لوحة الدردشة",
-      "expand": "توسيع لوحة الدردشة",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+      "close": "إغلاق الدردشة",
+      "collapse": "طي لوحة الدردشة",
+      "expand": "قم بتوسيع لوحة الدردشة",
+      "closeHistory": "إغلاق سجل التصفح",
+      "backToWelcome": "العودة للترحيب",
+      "switchToChat": "التبديل إلى الدردشة",
+      "contactViaWhatsApp": "التواصل عبر الواتس اب",
+      "whatsapp": "واتساب",
+      "email": "البريد الإلكتروني"
+    },
+    "attachments": {
+      "title": "أضف إلى الدردشة",
+      "open": "إضافة مرفق أو مرجع",
+      "photoLibrary": "إرسال صورة الهاتف",
+      "camera": "التقط صورة",
+      "order": "إرسال الطلب",
+      "product": "إرسال المنتج"
+    },
+    "productPicker": {
+      "title": "حدد منتجًا",
+      "description": "ابحث عن منتج وأضفه إلى رسالتك.",
+      "placeholder": "بحث عن المنتجات...",
+      "search": "بحث",
+      "searching": "جارٍ البحث...",
+      "clear": "مسح البحث",
+      "collapse": "إغلاق منتقي المنتج",
+      "empty": "أدخل اسم المنتج أو SKU أو الكلمة الرئيسية للبحث.",
+      "noResults": "لم يتم العثور على منتجات.",
+      "error": "فشل البحث عن المنتج. يرجى المحاولة مرة أخرى.",
+      "send": "إرسال المنتج",
+      "select": "حدد المنتج"
+    },
+    "productDraft": {
+      "selected": "المنتج المحدد",
+      "remove": "إزالة المنتج المحدد"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "موظف دعم",
+      "customer": "العميل",
+      "unknown": "غير معروف"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "تاريخ التصفح"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "دردشة دعم العملاء",
+      "title": "مرحبًا!",
+      "description": "قم بالدردشة مع فريقنا، أو تتبع طلباتك، أو ابحث عن الإجابات في الأسئلة الشائعة.",
+      "onlineTeam": "فريق الدعم عبر الإنترنت",
+      "onlineSummary": "{count} {agentLabel} عبر الإنترنت · يقوم فريقنا عادةً بالرد خلال بضع دقائق.",
+      "agentSingular": "موظف دعم",
+      "agentPlural": "موظفو دعم",
+      "startCta": "ابدأ - الدردشة والطلبات والأسئلة الشائعة",
+      "continueCta": "متابعة - الدردشة والطلبات والأسئلة الشائعة"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "على الانترنت",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "التوافق والمواصفات والإعداد واستكشاف الأخطاء وإصلاحها",
+        "afterSales": "تتبع الطلب والضمان والمرتجعات والمساعدة بعد الشراء",
+        "sales": "أسئلة ما قبل البيع والتسعير وعروض الأسعار",
+        "default": "الدردشة مع فريقنا للحصول على المساعدة والتوجيه"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "على الانترنت",
+        "busy": "مشغول",
+        "away": "غير متاح مؤقتًا",
+        "offline": "غير متصل"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "المحادثات",
+      "emptyConversations": "لا توجد محادثات حتى الآن",
+      "noMessages": "لا توجد رسائل",
+      "refreshConversations": "تحديث المحادثات",
+      "backToList": "العودة إلى قائمة المحادثات",
+      "messagePlaceholder": "اكتب رسالة...",
+      "justNow": "الآن فقط"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "دردشة"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "الدردشة",
+      "products": "المنتجات",
+      "orders": "أوامر",
+      "test": "تقرير الاختبار",
+      "tire": "صور",
+      "faq": "الأسئلة الشائعة",
+      "warranty": "الضمان",
+      "member": "عضو",
+      "calculator": "آلة حاسبة"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "صنع حسب الطلب",
+      "stock": "في المخزون",
+      "mixed": "الوفاء المختلط",
+      "production": "الإنتاج",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "لا ينطبق",
+        "notStarted": "في انتظار الإنتاج",
+        "started": "في الإنتاج",
+        "completed": "اكتمل الإنتاج",
+        "cancelled": "تم إلغاء الإنتاج"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "بدأ الإنتاج",
+      "productionCompletedAt": "اكتمل الإنتاج",
+      "signatureRequired": "التوقيع مطلوب عند التسليم",
+      "items": "العناصر",
+      "item": "البند",
+      "loading": "جارٍ تحميل الطلبات...",
+      "empty": "لا توجد أوامر حتى الآن",
+      "confirm": "تأكيد الطلب مع الدعم"
+    },
+    "transfer": {
+      "title": "نقل المحادثة",
+      "targetAgentLabel": "الوكيل المستهدف *",
+      "targetAgentPlaceholder": "حدد وكيلا",
+      "noteLabel": "مذكرة النقل (اختياري)",
+      "notePlaceholder": "على سبيل المثال: يحتاج العميل إلى الدعم الفني...",
+      "cancel": "إلغاء",
+      "transferring": "جارٍ النقل...",
+      "confirm": "تأكيد النقل",
+      "alertSelectAgent": "حدد وكيلًا لنقل هذه المحادثة إليه.",
+      "alertCurrentAgent": "لا يمكنك نقل المحادثة إلى الوكيل الحالي.",
+      "alertSuccess": "تم نقل المحادثة إلى {agent}.",
+      "alertFailed": "فشل النقل.",
+      "alertRetry": "فشل النقل. يرجى المحاولة مرة أخرى في وقت لاحق.",
+      "requestFailed": "فشل طلب النقل"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "مشاركة",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "جارٍ التحميل...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "الفئات",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "الأسئلة الشائعة",
         "pages": "الصفحات",
         "blog": "المدونة",
-        "productsDescription": "ابحث عن المنتجات بالاسم أو الكلمة المفتاحية.",
+        "productsDescription": "تصفّح الفئات أو صفِّ حسب المقاس ونمط القيادة والتوافق.",
         "faqDescription": "اعثر على إجابات للأسئلة الشائعة.",
         "pagesDescription": "ابحث عن الصفحات حسب العنوان أو الكلمة المفتاحية أو الرابط.",
         "blogDescription": "تصفّح مقالات المدونة وموضوعاتها."
@@ -1516,28 +1535,32 @@
     "editLastStep": "راجع الخطوة الأخيرة"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "المنتجات الموصى بها السابقة",
+    "next": "المنتجات الموصى بها التالية",
+    "title": "المنتجات الموصى بها",
+    "empty": "لا توجد توصيات بعد",
+    "shopTitle": "المنتجات الموصى بها",
+    "productDetailTitle": "قد يعجبك أيضًا"
   },
   "search": {
     "placeholder": "بحث...",
     "button": "بحث",
     "popularTitle": "عمليات البحث الشائعة",
     "popularAriaLabel": "عمليات البحث الشائعة",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "المنتجات الموصى بها",
+    "recommendedProductsTitle": "ابدأ بالاختيارات الشائعة",
+    "recommendedCategoriesTitle": "تصفح حسب النوع"
   },
   "shopCategoryMenu": {
     "ariaLabel": "فئات المتجر",
     "children": "الفئات الفرعية",
     "loading": "جارٍ تحميل الفئات...",
     "all": "الكل",
-    "empty": "No shop categories are available yet."
+    "productFilter": "تصفية المنتجات",
+    "empty": "No shop categories are available yet.",
+    "view": "عرض",
+    "item": "فئة فرعية",
+    "items": "فئات فرعية"
   },
   "shopPage": {
     "categoryRailLabel": "تنقل فئات المتجر",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "تصفية أطقم العجلات والجنوط والمحاور",
+      "description": "اختر فئة أو مقاس العجلة أو نمط القيادة للعثور على المنتجات المناسبة.",
+      "loading": "جارٍ تحميل الفلاتر…",
+      "loadFailed": "تعذّر تحميل الفلاتر.",
+      "retry": "إعادة المحاولة",
+      "reset": "مسح الفلاتر",
+      "directSearch": "ابحث مباشرة",
+      "viewResults": "ابحث عن المنتجات المطابقة",
+      "wheelSize": "مقاس العجلة",
+      "wheelSizeHint": "اختر المقاس نفسه للعجلتين أو حدّد الأمامية والخلفية كلًا على حدة.",
+      "sameFrontRear": "المقاس نفسه أمامًا وخلفًا",
+      "frontWheelSize": "العجلة الأمامية",
+      "rearWheelSize": "العجلة الخلفية",
+      "ridingUse": "نمط القيادة",
+      "compatibility": "التوافق",
+      "tubelessSupport": "التوافق مع الإطارات دون أنبوب",
+      "tubelessSupported": "يدعم الإطارات دون أنبوب",
+      "selected": "المحدد",
+      "notSure": "لست متأكدًا",
+      "fields": {
+        "frontAxle": "المحور الأمامي",
+        "rearAxle": "المحور الخلفي",
+        "brakeInterface": "واجهة المكابح",
+        "freehubBody": "جسم freehub"
+      },
+      "empty": "لا تتوفر فلاتر لهذه الفئة حاليًا.",
+      "ridingUseLabels": {
+        "allMountain": "دراجات جبلية لجميع التضاريس",
+        "bmx": "BMX",
+        "crossCountry": "دراجات جبلية عبر البلاد",
+        "cyclocross": "سيكلوكروس",
+        "dirtJump": "القفز الترابي",
+        "downhill": "دراجات جبلية للهبوط",
+        "enduro": "دراجات جبلية إندورو",
+        "fatBike": "دراجات الإطارات العريضة",
+        "foldingBike": "دراجة قابلة للطي",
+        "gravel": "ركوب الحصى",
+        "road": "ركوب الطرق",
+        "snow": "ركوب الثلج",
+        "touringBikepacking": "الرحلات / بايك باكينغ",
+        "trail": "دراجات جبلية للمسارات",
+        "track": "سباقات المضمار",
+        "triathlonTimeTrial": "الترياتلون / سباق ضد الزمن",
+        "trials": "ترايل",
+        "urbanCommuting": "التنقل داخل المدينة"
+      },
+      "addWheelSize": "إضافة المقاس",
+      "wheelsetsCategory": "أطقم العجلات"
     }
   },
   "spokeCalculator": {
@@ -1729,10 +1802,10 @@
     }
   },
   "wishlistDrawer": {
-    "title": "المفضلة",
+    "title": "قائمة الرغبات",
     "subtitle": "ستظهر هنا المنتجات التي تضيفها إلى المفضلة.",
     "closeAriaLabel": "إغلاق المفضلة",
-    "loading": "جارٍ تحميل المفضلة...",
+    "loading": "جارٍ تحميل قائمة الرغبات...",
     "productImageAlt": "صورة المنتج",
     "productFallback": "منتج",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "مشاركة في الدردشة",
       "remove": "إزالة"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "أخبار الورشة",
+      "title": "ملاحظات الورشة",
+      "description": "ملاحظات واقعية من أرض الورشة حول التجميع والإصلاح والقياسات والملاءمة.",
+      "metaTitle": "أخبار الورشة | ملاحظات الورشة",
+      "metaDescription": "ملاحظات واقعية من الورشة حول التجميع والإصلاح والقياسات والملاءمة."
+    },
+    "states": {
+      "unavailable": "ملاحظات الورشة غير متاحة مؤقتًا.",
+      "loading": "جارٍ تحميل ملاحظات الورشة...",
+      "empty": "لم تُنشر أي ملاحظات من الورشة بعد.",
+      "upToDate": "أنت على اطلاع بآخر المستجدات."
+    },
+    "actions": {
+      "retry": "إعادة المحاولة",
+      "loadMore": "تحميل المزيد من الملاحظات",
+      "loadingMore": "جارٍ التحميل..."
+    },
+    "accessibility": {
+      "feed": "ملاحظات الورشة",
+      "topics": "موضوعات المنشور"
+    },
+    "entry": {
+      "mentionedOrUsed": "مذكور / مستخدم",
+      "workshopPhoto": "صورة من الورشة"
+    },
+    "lightbox": {
+      "label": "صورة من الورشة",
+      "close": "إغلاق",
+      "previousPhoto": "الصورة السابقة",
+      "nextPhoto": "الصورة التالية"
     }
   }
 }

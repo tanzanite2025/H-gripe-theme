@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Semua",
+    "news": "Berita",
+    "wheelsbuild": "Perakitan roda"
   },
   "pages": {
     "all": {
       "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
+      "intro": "Pembaruan, pengumuman, dan artikel bermanfaat.",
       "metaTitle": "Blog"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Berita",
+      "intro": "Pembaruan produk, pengumuman, dan panduan singkat.",
+      "metaTitle": "Blog · Berita"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Perakitan roda",
+      "intro": "Proses perakitan roda, pemeriksaan, dan kiat praktis.",
+      "metaTitle": "Blog · Perakitan roda"
     },
     "detail": {
       "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaDescription": "Baca artikel terbaru."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Baca selengkapnya",
+    "openArticle": "Buka artikel"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Belum ada artikel.",
+  "notFound": "Artikel tidak ditemukan.",
+  "availableInOtherLanguages": "Tersedia dalam bahasa lain",
+  "categoryAriaLabel": "Kategori blog"
 }

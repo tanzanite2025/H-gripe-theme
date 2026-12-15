@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "前のおすすめ商品",
+  "next": "次のおすすめ商品",
+  "title": "おすすめ商品",
+  "empty": "おすすめ商品はまだありません",
+  "shopTitle": "おすすめ商品",
+  "productDetailTitle": "こちらもおすすめ"
 }

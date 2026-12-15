@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "แถบด้านข้างบัญชี",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "รายละเอียดการจัดส่ง",
+      "title": "ที่อยู่",
+      "boundary": "การดำเนินการนี้จะแก้ไขที่อยู่สำหรับจัดส่งในการชำระเงินปัจจุบัน สมุดที่อยู่บัญชีถาวรควรเชื่อมต่อกับแหล่งแบ็กเอนด์แหล่งเดียวในภายหลัง",
+      "saveToCheckout": "ใช้สำหรับชำระเงิน",
+      "saved": "อัปเดตที่อยู่จัดส่งของการชำระเงินแล้ว",
+      "fields": {
+        "name": "ชื่อ",
+        "phone": "หมายเลขโทรศัพท์",
+        "address": "ที่อยู่",
+        "city": "เมือง",
+        "state": "รัฐ / จังหวัด",
+        "zip": "รหัสไปรษณีย์",
+        "country": "ประเทศ",
+        "selectStateProvince": "เลือกรัฐ / จังหวัด",
+        "selectCountryFirst": "โปรดเลือกประเทศก่อน",
+        "selectCountry": "เลือกประเทศ"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "พร้อมจ่ายเงิน",
+      "title": "รถเข็น"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "ไปที่ร้าน",
+      "refresh": "รีเฟรช",
+      "retry": "ลองอีกครั้ง"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "ฟีเจอร์บัญชี"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "คะแนน",
+        "desc": "ระดับสมาชิกและคะแนนคงเหลือ"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "สิ่งที่ปรารถนา",
+        "desc": "ผลิตภัณฑ์ที่บันทึกไว้และเพิ่มลงตะกร้าอย่างรวดเร็ว"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "รถเข็น",
+        "desc": "ตรวจสอบผลิตภัณฑ์และชำระเงินเร็วขึ้น"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "ที่อยู่",
+        "desc": "เตรียมรายละเอียดการจัดส่งเพื่อชำระเงิน"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "ระดับปัจจุบัน",
+      "progress": "ความคืบหน้า",
+      "viewFull": "ศูนย์สมาชิกเต็มรูปแบบ",
+      "unit": "คะแนน",
+      "progressAriaLabel": "ความคืบหน้าระดับสมาชิก",
+      "discountRate": "อัตราส่วนลด"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "ศูนย์บัญชี",
+    "guestTitle": "ลงชื่อเข้าใช้เพื่อดำเนินการต่อ",
+    "memberSubtitle": "คะแนน สิ่งที่อยากได้ ตะกร้าสินค้า และรายละเอียดการชำระเงินจะถูกจัดกลุ่มไว้ที่นี่",
+    "guestSubtitle": "ทางลัดนี้ใน Dock จะเปิดพื้นที่บัญชีส่วนตัวของคุณ",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "สรุปบัญชี",
+      "saved": "บันทึกแล้ว",
+      "cart": "รถเข็น"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "ส่วนบัญชี",
+      "referral": "แนะนำเพื่อน"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "บัญชีของฉัน",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "กำลังโหลดศูนย์อ้างอิงของคุณ...",
+      "kicker": "แนะนำเพื่อน",
+      "title": "แบ่งปันรหัสอ้างอิงของคุณ",
+      "description": "แบ่งปันรหัสเฉพาะของคุณกับเพื่อน ๆ คะแนนการลงทะเบียนจะถูกเพิ่มไปยังยอดคะแนนปกติของบัญชีใหม่",
+      "yourCode": "รหัสอ้างอิงของคุณ",
+      "codeGeneratedNote": "รหัสอ้างอิงเฉพาะของคุณถูกสร้างขึ้นโดยอัตโนมัติสำหรับบัญชีนี้ คะแนนการลงทะเบียนจะถูกเพิ่มเข้าไปในยอดคะแนนปกติของคุณและจะไม่ถูกติดตามแยกกัน",
+      "copy": "คัดลอกลิงก์อ้างอิง",
+      "share": "ชวนเพื่อน",
+      "invitationLink": "ลิงค์คำเชิญของคุณ",
+      "copyFailed": "เลือกและคัดลอกลิงก์คำเชิญด้านบนเพื่อส่งให้เพื่อน",
+      "copied": "คัดลอกลิงก์ผู้อ้างอิงแล้ว",
+      "invited": "เชิญ",
+      "successful": "ประสบความสำเร็จ",
+      "pendingPoints": "รางวัลผู้อ้างอิงที่รอดำเนินการ",
+      "settledPoints": "ตัดสินรางวัลผู้อ้างอิงแล้ว",
+      "registrationPointsRule": "คะแนน {points} จะถูกโอนเข้าบัญชีใหม่ทันทีที่ลงทะเบียน และยังคงเป็นคะแนนปกติ",
+      "ruleSummary": "รับ {points} คะแนนหลังจากจัดส่งคำสั่งซื้อและสิ้นสุดระยะเวลารอ {days} วัน",
+      "ruleFallback": "รางวัลเป็นไปตามกฎของโปรแกรมการอ้างอิงปัจจุบัน",
+      "historyKicker": "กิจกรรม",
+      "historyTitle": "ประวัติการอ้างอิง",
+      "empty": "ผู้อ้างอิงคนแรกของคุณจะปรากฏที่นี่",
+      "newCustomer": "ลูกค้าใหม่",
+      "disabledTitle": "ศูนย์อ้างอิงถูกหยุดชั่วคราว",
+      "disabledDescription": "โปรแกรมนี้ไม่สามารถใช้ได้ในขณะนี้ บัญชีและคะแนนของคุณยังคงไม่เปลี่ยนแปลง",
+      "signInTitle": "ลงชื่อเข้าใช้เพื่อดูรหัสอ้างอิงของคุณ",
+      "signInDescription": "รหัสอ้างอิงและลิงก์การแชร์ของคุณจะใช้งานได้หลังจากที่คุณลงชื่อเข้าใช้",
+      "signIn": "เข้าสู่ระบบ",
+      "loadFailed": "ไม่สามารถโหลดข้อมูลการอ้างอิงได้",
+      "awaitingOrder": "รอออเดอร์แรกอยู่ครับ",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "รอดำเนินการ",
+        "ordered": "สั่งจ่ายแล้ว",
+        "vesting": "ระบายความร้อนออก",
+        "settled": "ตัดสินแล้ว",
+        "expired": "หมดอายุแล้ว",
+        "revoked": "เพิกถอนแล้ว",
+        "reversed": "ย้อนกลับ"
+      },
+      "summaryLabel": "สรุปการแนะนำเพื่อน"
+    },
+    "wishlist": {
+      "eyebrow": "สินค้าที่บันทึกไว้",
+      "title": "สิ่งที่ปรารถนา",
+      "addAll": "เพิ่มทั้งหมด",
+      "addToCart": "เพิ่มลงในรถเข็น",
+      "missingProduct": "ผลิตภัณฑ์ที่บันทึกไว้นี้ต้องมีข้อมูลผลิตภัณฑ์ก่อนที่จะเพิ่มลงตะกร้า",
+      "added": "เพิ่มลงในรถเข็นแล้ว",
+      "addedAll": "สินค้า Wishlist เพิ่มลงตะกร้าแล้ว"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "ประวัติการซื้อ",
+      "title": "คำสั่งของฉัน",
+      "loading": "กำลังโหลดคำสั่งซื้อ...",
+      "emptyTitle": "ยังไม่มีคำสั่งซื้อ",
+      "emptyDescription": "การซื้อที่เสร็จสมบูรณ์จะปรากฏที่นี่พร้อมรายละเอียดการจัดส่ง",
+      "item": "รายการ",
+      "items": "รายการ",
+      "loadingDetail": "กำลังโหลดรายละเอียดคำสั่งซื้อ...",
+      "shippingAddress": "ที่อยู่จัดส่ง",
+      "delivery": "จัดส่ง",
+      "product": "สินค้า",
+      "tracking": "การติดตาม",
+      "loadingTracking": "กำลังโหลด...",
+      "viewTracking": "ดูการอัปเดต",
+      "trackingUpdate": "ติดตามการอัพเดต",
+      "afterSales": "การสนับสนุนหลังการขาย",
+      "loadingAfterSales": "กำลังโหลด...",
+      "refreshAfterSales": "รีเฟรช",
+      "resolution": "ความละเอียด",
+      "returnTracking": "การติดตามการกลับมา",
+      "afterSalesItem": "รายการ",
+      "quantity": "ปริมาณ",
+      "reason": "เหตุผล",
+      "description": "คำอธิบาย",
+      "submitting": "กำลังส่ง...",
+      "submitRequest": "ส่งคำขอ",
+      "cancelling": "กำลังยกเลิก...",
+      "cancel": "ยกเลิกคำสั่งซื้อ",
+      "previous": "หน้าก่อน",
+      "next": "หน้าถัดไป",
+      "loadFailed": "ไม่สามารถโหลดคำสั่งซื้อได้",
+      "detailFailed": "ไม่สามารถโหลดรายละเอียดการสั่งซื้อได้",
+      "afterSalesLoadFailed": "ไม่สามารถโหลดคำขอหลังการขายได้",
+      "afterSalesSubmitFailed": "ไม่สามารถส่งคำขอหลังการขายได้",
+      "trackingFailed": "การอัปเดตการติดตามยังไม่พร้อมใช้งาน",
+      "cancelConfirm": "ยกเลิกคำสั่งซื้อนี้ใช่ไหม",
+      "cancelFailed": "ไม่สามารถยกเลิกคำสั่งซื้อนี้ได้",
       "status": {
-        "pending": "Pending"
+        "pending": "รอดำเนินการ"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "เราให้ความสำคัญกับความเป็นส่วนตัวของคุณอย่างจริงจัง การเชื่อมต่อทั้งหมดได้รับการเข้ารหัส และข้อมูลของคุณยังคงเป็นของคุณ",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "ยินดีต้อนรับกลับมา! เลือกวิธีการลงชื่อเข้าใช้:",
+      "register": "สร้างบัญชีในไม่กี่วินาที:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "หรือทางอีเมล์"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "ชื่อผู้ใช้",
+      "email": "อีเมล",
+      "password": "รหัสผ่าน",
+      "referralCode": "รหัสอ้างอิง (ไม่บังคับ)",
+      "referralCodePlaceholder": "ป้อนรหัสอ้างอิงของเพื่อน",
+      "referralCodeHint": "รหัสจะถูกใช้เมื่อคุณลงชื่อเข้าใช้หลังจากการลงทะเบียน",
+      "rememberMe": "จำฉันไว้"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "ปิดกล่องโต้ตอบการลงชื่อเข้าใช้",
+      "signIn": "เข้าสู่ระบบ",
+      "signUp": "ลงทะเบียน",
+      "signingIn": "กำลังลงชื่อเข้าใช้...",
+      "signingUp": "กำลังลงทะเบียน...",
+      "continueWithGoogle": "ดำเนินการต่อด้วย Google"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "ยังไม่มีบัญชี?",
+      "hasAccount": "มีบัญชีอยู่แล้ว?",
+      "signUpHere": "ลงทะเบียนที่นี่",
+      "signInHere": "เข้าสู่ระบบที่นี่"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "ลงชื่อเข้าใช้แล้ว",
+      "loginMessage": "ข้อมูลบัญชีของคุณได้รับการซิงค์แล้ว คลิกด้านล่างเพื่อดำเนินการต่อ",
+      "googleLoginMessage": "ลงชื่อเข้าใช้บัญชี Google ของคุณแล้ว และข้อมูลของคุณได้รับการซิงค์แล้ว",
+      "loginCta": "ตกลง กลับมา",
+      "registerTitle": "สร้างบัญชีแล้ว",
+      "registerMessage": "บัญชีของคุณถูกสร้างขึ้นแล้ว คลิกด้านล่างเพื่อลงชื่อเข้าใช้และกลับมา",
+      "registerCta": "เข้าสู่ระบบตอนนี้"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "กรุณากรอกที่อยู่อีเมลที่ถูกต้อง",
+      "passwordMin": "รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร",
+      "passwordUppercase": "รหัสผ่านต้องมีอักษรตัวพิมพ์ใหญ่อย่างน้อยหนึ่งตัว"
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "การเข้าสู่ระบบล้มเหลว โปรดลองอีกครั้ง",
+      "registrationFailed": "การลงทะเบียนล้มเหลว โปรดลองอีกครั้ง",
+      "googleLoginFailed": "การลงชื่อเข้าใช้ Google ล้มเหลว โปรดลองอีกครั้ง",
+      "googleInitFailed": "ไม่สามารถเริ่มการลงชื่อเข้าใช้ Google ได้ โปรดลองอีกครั้ง"
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "ทั้งหมด",
+      "news": "ข่าวสาร",
+      "wheelsbuild": "การประกอบล้อ"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "บล็อก",
+        "intro": "อัปเดต ประกาศ และบทความที่เป็นประโยชน์",
+        "metaTitle": "บล็อก"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "ข่าวสาร",
+        "intro": "อัปเดตผลิตภัณฑ์ ประกาศ และคู่มือฉบับย่อ",
+        "metaTitle": "บล็อก · ข่าวสาร"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "การประกอบล้อ",
+        "intro": "ขั้นตอนการประกอบล้อ การตรวจสอบ และเคล็ดลับที่นำไปใช้ได้จริง",
+        "metaTitle": "บล็อก · การประกอบล้อ"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "บล็อก",
+        "metaDescription": "อ่านบทความล่าสุด"
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "อ่านเพิ่มเติม",
+      "openArticle": "เปิดบทความ"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "ยังไม่มีบทความ",
+    "notFound": "ไม่พบบทความ",
+    "availableInOtherLanguages": "มีให้อ่านในภาษาอื่น",
+    "categoryAriaLabel": "หมวดหมู่บล็อก"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "หน้าแรก",
     "guides": "คู่มือ",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "บล็อก",
+    "pageSections": "ส่วนต่าง ๆ ของหน้า",
+    "label": "เส้นทางนำทาง",
+    "siteSections": "ส่วนต่าง ๆ ของเว็บไซต์"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "เพิ่มในรายการโปรด",
       "remove": "ลบ",
       "continueShopping": "เลือกซื้อสินค้าต่อ",
-      "checkout": "ชำระเงิน"
+      "checkout": "ดำเนินการชำระเงิน"
     },
     "empty": {
       "title": "ตะกร้าของคุณว่างอยู่",
@@ -306,136 +325,136 @@
       "estimatedTotal": "ยอดรวมโดยประมาณ",
       "finalShippingNote": "ค่าจัดส่งสุดท้ายจะใช้ใบเสนอราคาจาก backend หลังจากคุณเลือกปลายทาง"
     },
-    "loading": "Loading cart..."
+    "loading": "กำลังโหลดรถเข็น..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
-      "collapse": "ยุบแผงแชต",
-      "expand": "ขยายแผงแชต",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+      "close": "ปิดแชท",
+      "collapse": "ยุบแผงแชท",
+      "expand": "ขยายแผงแชท",
+      "closeHistory": "ปิดประวัติการเข้าชม",
+      "backToWelcome": "กลับมาต้อนรับ.",
+      "switchToChat": "สลับไปที่การแชท",
+      "contactViaWhatsApp": "ติดต่อผ่านทาง WhatsApp",
+      "whatsapp": "วอทส์แอพพ์",
+      "email": "อีเมล"
+    },
+    "attachments": {
+      "title": "เพิ่มในการแชท",
+      "open": "เพิ่มไฟล์แนบหรือการอ้างอิง",
+      "photoLibrary": "ส่งภาพโทรศัพท์",
+      "camera": "ถ่ายรูป",
+      "order": "ส่งออเดอร์",
+      "product": "ส่งสินค้า"
+    },
+    "productPicker": {
+      "title": "เลือกผลิตภัณฑ์",
+      "description": "ค้นหาผลิตภัณฑ์และเพิ่มลงในข้อความของคุณ",
+      "placeholder": "ค้นหาผลิตภัณฑ์...",
+      "search": "ค้นหา",
+      "searching": "กำลังค้นหา...",
+      "clear": "ล้างการค้นหา",
+      "collapse": "ปิดตัวเลือกผลิตภัณฑ์",
+      "empty": "ป้อนชื่อผลิตภัณฑ์ SKU หรือคำสำคัญเพื่อค้นหา",
+      "noResults": "ไม่พบสินค้า.",
+      "error": "ค้นหาผลิตภัณฑ์ล้มเหลว โปรดลองอีกครั้ง",
+      "send": "ส่งสินค้า",
+      "select": "เลือกผลิตภัณฑ์"
+    },
+    "productDraft": {
+      "selected": "สินค้าที่เลือก",
+      "remove": "ลบผลิตภัณฑ์ที่เลือก"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "ตัวแทน",
+      "customer": "ลูกค้า",
+      "unknown": "ไม่ทราบ"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "ประวัติการเรียกดู"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "แชทสนับสนุนลูกค้า",
+      "title": "สวัสดี!",
+      "description": "พูดคุยกับทีมงานของเรา ติดตามคำสั่งซื้อของคุณ หรือค้นหาคำตอบในคำถามที่พบบ่อยของเรา",
+      "onlineTeam": "ทีมสนับสนุนออนไลน์",
+      "onlineSummary": "{count} {agentLabel} ออนไลน์ · โดยทั่วไปทีมงานของเราจะตอบกลับภายในไม่กี่นาที",
+      "agentSingular": "ตัวแทน",
+      "agentPlural": "ตัวแทน",
+      "startCta": "เริ่ม — แชท คำสั่งซื้อ และคำถามที่พบบ่อย",
+      "continueCta": "ดำเนินการต่อ — แชท คำสั่งซื้อ และคำถามที่พบบ่อย"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "ออนไลน์",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "ความเข้ากันได้ ข้อมูลจำเพาะ การตั้งค่า และการแก้ไขปัญหา",
+        "afterSales": "การติดตามคำสั่งซื้อ การรับประกัน การคืนสินค้า และความช่วยเหลือหลังการซื้อ",
+        "sales": "คำถามก่อนการขาย ราคา และใบเสนอราคา",
+        "default": "พูดคุยกับทีมงานของเราเพื่อขอความช่วยเหลือและคำแนะนำ"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "ออนไลน์",
+        "busy": "ยุ่ง",
+        "away": "ไม่อยู่",
+        "offline": "ออฟไลน์"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "บทสนทนา",
+      "emptyConversations": "ยังไม่มีการสนทนา",
+      "noMessages": "ไม่มีข้อความ",
+      "refreshConversations": "รีเฟรชการสนทนา",
+      "backToList": "กลับไปที่รายการสนทนา",
+      "messagePlaceholder": "พิมพ์ข้อความ...",
+      "justNow": "แค่ตอนนี้"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "แชต"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "แชท",
+      "products": "สินค้า",
+      "orders": "คำสั่งซื้อ",
+      "test": "รายงานผลการทดสอบ",
+      "tire": "ยาง",
+      "faq": "คำถามที่พบบ่อย",
+      "warranty": "การรับประกัน",
+      "member": "สมาชิก",
+      "calculator": "เครื่องคิดเลข"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "สั่งทำ",
+      "stock": "ในสต็อก",
+      "mixed": "เติมเต็มแบบผสม",
+      "production": "การผลิต",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "ไม่สามารถใช้ได้",
+        "notStarted": "รอการผลิต",
+        "started": "ในการผลิต",
+        "completed": "การผลิตเสร็จสมบูรณ์",
+        "cancelled": "ยกเลิกการผลิตแล้ว"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "เริ่มการผลิตแล้ว",
+      "productionCompletedAt": "การผลิตเสร็จสมบูรณ์",
+      "signatureRequired": "ต้องลงนามในการจัดส่ง",
+      "items": "รายการ",
+      "item": "รายการ",
+      "loading": "กำลังโหลดคำสั่งซื้อ...",
+      "empty": "ยังไม่มีคำสั่งซื้อ",
+      "confirm": "ยืนยันคำสั่งซื้อด้วยการสนับสนุน"
+    },
+    "transfer": {
+      "title": "โอนการสนทนา",
+      "targetAgentLabel": "ตัวแทนเป้าหมาย *",
+      "targetAgentPlaceholder": "เลือกตัวแทน",
+      "noteLabel": "ใบโอน (ไม่บังคับ)",
+      "notePlaceholder": "ตัวอย่างเช่น: ลูกค้าต้องการความช่วยเหลือด้านเทคนิค...",
+      "cancel": "ยกเลิก",
+      "transferring": "กำลังโอน...",
+      "confirm": "ยืนยันการโอนเงิน",
+      "alertSelectAgent": "เลือกตัวแทนที่จะโอนการสนทนานี้ไปให้",
+      "alertCurrentAgent": "คุณไม่สามารถโอนการสนทนาไปยังตัวแทนปัจจุบันได้",
+      "alertSuccess": "การสนทนาถูกถ่ายโอนไปยัง {agent}",
+      "alertFailed": "การโอนล้มเหลว",
+      "alertRetry": "การโอนล้มเหลว โปรดลองอีกครั้งในภายหลัง",
+      "requestFailed": "คำขอโอนล้มเหลว"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "แชร์",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "กำลังโหลด...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "หมวดหมู่",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "คำถามที่พบบ่อย",
         "pages": "หน้า",
         "blog": "บล็อก",
-        "productsDescription": "ค้นหาสินค้าด้วยชื่อหรือคำค้น",
+        "productsDescription": "เลือกดูหมวดหมู่หรือกรองตามขนาดล้อ รูปแบบการปั่น และความเข้ากันได้",
         "faqDescription": "ค้นหาคำตอบสำหรับคำถามที่พบบ่อย",
         "pagesDescription": "ค้นหาหน้าด้วยชื่อ คำค้น หรือ URL",
         "blogDescription": "เลือกชมบทความและหัวข้อต่าง ๆ ในบล็อก"
@@ -1516,28 +1535,32 @@
     "editLastStep": "ตรวจสอบขั้นตอนสุดท้าย"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "สินค้าแนะนำก่อนหน้า",
+    "next": "สินค้าแนะนำถัดไป",
+    "title": "สินค้าแนะนำ",
+    "empty": "ยังไม่มีสินค้าแนะนำ",
+    "shopTitle": "สินค้าแนะนำ",
+    "productDetailTitle": "คุณอาจชอบสินค้านี้ด้วย"
   },
   "search": {
     "placeholder": "ค้นหา...",
     "button": "ค้นหา",
     "popularTitle": "การค้นหายอดนิยม",
     "popularAriaLabel": "การค้นหายอดนิยม",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "สินค้าแนะนำ",
+    "recommendedProductsTitle": "เริ่มจากสินค้ายอดนิยม",
+    "recommendedCategoriesTitle": "เลือกดูตามประเภท"
   },
   "shopCategoryMenu": {
     "ariaLabel": "หมวดหมู่ร้านค้า",
     "children": "หมวดหมู่ย่อย",
     "loading": "กำลังโหลดหมวดหมู่...",
     "all": "ทั้งหมด",
-    "empty": "No shop categories are available yet."
+    "productFilter": "ตัวกรองสินค้า",
+    "empty": "No shop categories are available yet.",
+    "view": "ดู",
+    "item": "หมวดหมู่ย่อย",
+    "items": "หมวดหมู่ย่อย"
   },
   "shopPage": {
     "categoryRailLabel": "การนำทางหมวดหมู่ร้านค้า",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "กรองชุดล้อ ขอบล้อ และดุมล้อ",
+      "description": "เลือกหมวดหมู่ ขนาดล้อ หรือรูปแบบการปั่นเพื่อค้นหาสินค้าที่ตรงกัน",
+      "loading": "กำลังโหลดตัวกรองสินค้า…",
+      "loadFailed": "โหลดตัวกรองสินค้าไม่สำเร็จ",
+      "retry": "ลองอีกครั้ง",
+      "reset": "ล้างตัวกรอง",
+      "directSearch": "ค้นหาโดยตรง",
+      "viewResults": "ค้นหาสินค้าที่ตรงกัน",
+      "wheelSize": "ขนาดล้อ",
+      "wheelSizeHint": "เลือกขนาดเดียวกันทั้งสองล้อ หรือกำหนดล้อหน้าและล้อหลังแยกกัน",
+      "sameFrontRear": "ขนาดล้อหน้าและหลังเท่ากัน",
+      "frontWheelSize": "ล้อหน้า",
+      "rearWheelSize": "ล้อหลัง",
+      "ridingUse": "รูปแบบการปั่น",
+      "compatibility": "ความเข้ากันได้",
+      "tubelessSupport": "ความเข้ากันได้กับยางไร้ยางใน",
+      "tubelessSupported": "รองรับการใช้งานแบบไร้ยางใน",
+      "selected": "เลือกแล้ว",
+      "notSure": "ไม่แน่ใจ",
+      "fields": {
+        "frontAxle": "แกนล้อหน้า",
+        "rearAxle": "แกนล้อหลัง",
+        "brakeInterface": "มาตรฐานเบรก",
+        "freehubBody": "ตัวฟรีฮับ"
+      },
+      "empty": "ยังไม่มีตัวกรองสำหรับหมวดหมู่นี้",
+      "ridingUseLabels": {
+        "allMountain": "MTB ออลเมาน์เทน",
+        "bmx": "BMX",
+        "crossCountry": "MTB ครอสคันทรี",
+        "cyclocross": "ไซโคลครอส",
+        "dirtJump": "กระโดดดิน",
+        "downhill": "MTB ดาวน์ฮิลล์",
+        "enduro": "MTB เอนดูโร",
+        "fatBike": "แฟตไบก์",
+        "foldingBike": "จักรยานพับ",
+        "gravel": "ปั่นทางกรวด",
+        "road": "ปั่นถนน",
+        "snow": "ปั่นบนหิมะ",
+        "touringBikepacking": "ทัวร์ริ่ง / ไบก์แพ็กกิง",
+        "trail": "MTB เทรล",
+        "track": "ปั่นลู่",
+        "triathlonTimeTrial": "ไตรกีฬา / ไทม์ไทรอัล",
+        "trials": "ไทรอัล",
+        "urbanCommuting": "ปั่นในเมือง"
+      },
+      "addWheelSize": "เพิ่มขนาด",
+      "wheelsetsCategory": "ชุดล้อ"
     }
   },
   "spokeCalculator": {
@@ -1729,10 +1802,10 @@
     }
   },
   "wishlistDrawer": {
-    "title": "รายการโปรด",
+    "title": "รายการที่อยากได้",
     "subtitle": "สินค้าที่คุณเพิ่มในรายการโปรดจะแสดงที่นี่",
     "closeAriaLabel": "ปิดรายการโปรด",
-    "loading": "กำลังโหลดรายการโปรด...",
+    "loading": "กำลังโหลดรายการที่อยากได้...",
     "productImageAlt": "รูปสินค้า",
     "productFallback": "สินค้า",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "แชร์ไปที่แชท",
       "remove": "ลบ"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "ข่าวสารจากเวิร์กช็อป",
+      "title": "บันทึกจากเวิร์กช็อป",
+      "description": "บันทึกการประกอบ การซ่อม การวัด และความเข้ากันได้จากหน้างานจริงในเวิร์กช็อป",
+      "metaTitle": "ข่าวสารจากเวิร์กช็อป | บันทึกจากเวิร์กช็อป",
+      "metaDescription": "บันทึกการประกอบ การซ่อม การวัด และความเข้ากันได้จากหน้างานจริงในเวิร์กช็อป"
+    },
+    "states": {
+      "unavailable": "ไม่สามารถเปิดบันทึกจากเวิร์กช็อปได้ชั่วคราว",
+      "loading": "กำลังโหลดบันทึกจากเวิร์กช็อป...",
+      "empty": "ยังไม่มีการเผยแพร่บันทึกจากเวิร์กช็อป",
+      "upToDate": "คุณได้รับข้อมูลล่าสุดแล้ว"
+    },
+    "actions": {
+      "retry": "ลองอีกครั้ง",
+      "loadMore": "โหลดบันทึกเพิ่มเติม",
+      "loadingMore": "กำลังโหลด..."
+    },
+    "accessibility": {
+      "feed": "บันทึกจากเวิร์กช็อป",
+      "topics": "หัวข้อของรายการ"
+    },
+    "entry": {
+      "mentionedOrUsed": "สินค้าที่กล่าวถึงหรือใช้งาน",
+      "workshopPhoto": "ภาพจากเวิร์กช็อป"
+    },
+    "lightbox": {
+      "label": "ภาพจากเวิร์กช็อป",
+      "close": "ปิด",
+      "previousPhoto": "ภาพก่อนหน้า",
+      "nextPhoto": "ภาพถัดไป"
     }
   }
 }

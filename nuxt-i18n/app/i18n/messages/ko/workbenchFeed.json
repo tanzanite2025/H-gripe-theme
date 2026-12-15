@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "작업실 소식",
+    "title": "작업실 노트",
+    "description": "작업 현장에서 기록한 실제 조립, 수리, 측정 및 호환성 정보를 확인하세요.",
+    "metaTitle": "작업실 소식 | 작업실 노트",
+    "metaDescription": "작업 현장에서 기록한 실제 조립, 수리, 측정 및 호환성 정보입니다."
+  },
+  "states": {
+    "unavailable": "작업실 노트를 일시적으로 불러올 수 없습니다.",
+    "loading": "작업실 노트를 불러오는 중...",
+    "empty": "아직 게시된 작업실 노트가 없습니다.",
+    "upToDate": "최신 내용을 확인했습니다."
+  },
+  "actions": {
+    "retry": "다시 시도",
+    "loadMore": "노트 더 보기",
+    "loadingMore": "불러오는 중..."
+  },
+  "accessibility": {
+    "feed": "작업실 노트",
+    "topics": "게시물 주제"
+  },
+  "entry": {
+    "mentionedOrUsed": "언급 또는 사용 제품",
+    "workshopPhoto": "작업실 사진"
+  },
+  "lightbox": {
+    "label": "작업실 사진",
+    "close": "닫기",
+    "previousPhoto": "이전 사진",
+    "nextPhoto": "다음 사진"
+  }
+}

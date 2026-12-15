@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Vi tar din integritet på allvar. Alla anslutningar är krypterade och din data förblir din.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Välkommen tillbaka! Välj en metod för att logga in:",
+    "register": "Skapa ett konto på några sekunder:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "eller med e-post"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Användarnamn",
+    "email": "E-post",
+    "password": "Lösenord",
+    "referralCode": "Referenskod (valfritt)",
+    "referralCodePlaceholder": "Ange en väns hänvisningskod",
+    "referralCodeHint": "Koden tillämpas när du loggar in efter registrering.",
+    "rememberMe": "Kom ihåg mig"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Stäng inloggningsdialogrutan",
+    "signIn": "Logga in",
+    "signUp": "Anmäl dig",
+    "signingIn": "Loggar in...",
+    "signingUp": "Registrerar dig...",
+    "continueWithGoogle": "Fortsätt med Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Har du inget konto?",
+    "hasAccount": "Har du redan ett konto?",
+    "signUpHere": "Anmäl dig här",
+    "signInHere": "Logga in här"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Inloggad",
+    "loginMessage": "Din kontodata har synkroniserats. Klicka nedan för att fortsätta.",
+    "googleLoginMessage": "Ditt Google-konto är inloggat och din data har synkroniserats.",
+    "loginCta": "OK, återvänd",
+    "registerTitle": "Konto skapat",
+    "registerMessage": "Ditt konto har skapats. Klicka nedan för att logga in och återvända.",
+    "registerCta": "Logga in nu"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Vänligen ange en giltig e-postadress.",
+    "passwordMin": "Lösenordet måste vara minst 8 tecken.",
+    "passwordUppercase": "Lösenordet måste innehålla minst en stor bokstav."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Inloggningen misslyckades. Försök igen.",
+    "registrationFailed": "Registreringen misslyckades. Försök igen.",
+    "googleLoginFailed": "Google-inloggning misslyckades. Försök igen.",
+    "googleInitFailed": "Google-inloggning kunde inte startas. Försök igen."
   }
 }

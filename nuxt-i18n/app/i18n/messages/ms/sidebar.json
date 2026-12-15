@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Tapis set roda, rim dan hab",
+    "description": "Pilih kategori, saiz roda atau gaya kayuhan untuk mencari produk yang sepadan.",
+    "loading": "Memuatkan penapis produk…",
+    "loadFailed": "Penapis produk tidak dapat dimuatkan.",
+    "retry": "Cuba lagi",
+    "reset": "Kosongkan penapis",
+    "directSearch": "Cari terus",
+    "viewResults": "Cari produk yang sepadan",
+    "wheelSize": "Saiz roda",
+    "wheelSizeHint": "Pilih saiz yang sama untuk kedua-dua roda atau tetapkan roda depan dan belakang secara berasingan.",
+    "sameFrontRear": "Saiz depan dan belakang sama",
+    "frontWheelSize": "Roda depan",
+    "rearWheelSize": "Roda belakang",
+    "ridingUse": "Gaya kayuhan",
+    "compatibility": "Keserasian",
+    "tubelessSupport": "Keserasian tanpa tiub",
+    "tubelessSupported": "Serasi tanpa tiub",
+    "selected": "Dipilih",
+    "notSure": "Saya tidak pasti",
+    "fields": {
+      "frontAxle": "Gandar depan",
+      "rearAxle": "Gandar belakang",
+      "brakeInterface": "Antara muka brek",
+      "freehubBody": "Badan freehub"
+    },
+    "empty": "Belum ada penapis untuk kategori ini.",
+    "ridingUseLabels": {
+      "allMountain": "MTB all-mountain",
+      "bmx": "BMX",
+      "crossCountry": "MTB cross-country",
+      "cyclocross": "Siklokros",
+      "dirtJump": "Lompatan tanah",
+      "downhill": "MTB downhill",
+      "enduro": "MTB enduro",
+      "fatBike": "Fat bike",
+      "foldingBike": "Basikal lipat",
+      "gravel": "Kayuhan gravel",
+      "road": "Kayuhan jalan raya",
+      "snow": "Kayuhan salji",
+      "touringBikepacking": "Jelajah / bikepacking",
+      "trail": "MTB trail",
+      "track": "Kayuhan trek",
+      "triathlonTimeTrial": "Triatlon / ujian masa",
+      "trials": "Trials",
+      "urbanCommuting": "Kayuhan bandar"
+    },
+    "addWheelSize": "Tambah saiz",
+    "wheelsetsCategory": "Set roda"
   }
 }

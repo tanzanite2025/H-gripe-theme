@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "मुखपृष्ठ",
   "guides": "मार्गदर्शिकाएँ",
-  "blog": "Blog",
-  "pageSections": "Page sections"
+  "blog": "ब्लॉग",
+  "pageSections": "पृष्ठ अनुभाग",
+  "label": "नेविगेशन पथ",
+  "siteSections": "साइट अनुभाग"
 }

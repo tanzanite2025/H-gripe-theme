@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "نحن نأخذ خصوصيتك على محمل الجد. يتم تشفير جميع الاتصالات وتبقى بياناتك ملكًا لك.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "مرحبًا بعودتك! اختر طريقة لتسجيل الدخول:",
+    "register": "إنشاء حساب في ثواني:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "أو مع البريد الإلكتروني"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "اسم المستخدم",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "referralCode": "رمز الإحالة (اختياري)",
+    "referralCodePlaceholder": "أدخل رمز الإحالة الخاص بصديقك",
+    "referralCodeHint": "يتم تطبيق الرمز عند تسجيل الدخول بعد التسجيل.",
+    "rememberMe": "تذكرني"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "إغلاق مربع حوار تسجيل الدخول",
+    "signIn": "تسجيل الدخول",
+    "signUp": "قم بالتسجيل",
+    "signingIn": "تسجيل الدخول...",
+    "signingUp": "جارٍ التسجيل...",
+    "continueWithGoogle": "تواصل مع جوجل"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "ليس لديك حساب؟",
+    "hasAccount": "هل لديك حساب بالفعل؟",
+    "signUpHere": "قم بالتسجيل هنا",
+    "signInHere": "تسجيل الدخول هنا"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "تم تسجيل الدخول",
+    "loginMessage": "تمت مزامنة بيانات حسابك. انقر أدناه للمتابعة.",
+    "googleLoginMessage": "تم تسجيل الدخول إلى حسابك في Google وتمت مزامنة بياناتك.",
+    "loginCta": "حسنًا، ارجع",
+    "registerTitle": "تم إنشاء الحساب",
+    "registerMessage": "تم إنشاء حسابك. انقر أدناه لتسجيل الدخول والعودة.",
+    "registerCta": "قم بتسجيل الدخول الآن"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "الرجاء إدخال عنوان بريد إلكتروني صالح.",
+    "passwordMin": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+    "passwordUppercase": "يجب أن تتضمن كلمة المرور حرفًا كبيرًا واحدًا على الأقل."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.",
+    "registrationFailed": "فشل التسجيل. يرجى المحاولة مرة أخرى.",
+    "googleLoginFailed": "فشل تسجيل الدخول إلى Google. يرجى المحاولة مرة أخرى.",
+    "googleInitFailed": "تعذر بدء تسجيل الدخول إلى Google. يرجى المحاولة مرة أخرى."
   }
 }

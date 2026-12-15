@@ -1,0 +1,74 @@
+{
+  "title": "Zo kies je een fietsband",
+  "summary": "Controleer eerst of band en velg qua maat bij elkaar passen. Bepaal een veilige breedte en kies daarna het bandtype en model.",
+  "results": {
+    "bestFitmentAeroNote": "Aerodynamische richtwaarde voor smallere banden, geen montagegoedkeuring voor een specifiek model.",
+    "bestFitmentGeneralNote": "Breedteadvies op basis van maat en gebruik. Controleer de compatibiliteit van het model bij de fabrikant.",
+    "normalRangeNote": "Het bereik betekent niet dat elke breedte op elke fiets past. Smalle banden zijn geschikt voor asfalt, brede banden bieden meer comfort. Controleer systeemlimieten en framruimte."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Je kent de binnenbreedte en het velgprofiel",
+      "widthGuidance": "De binnenbreedte beïnvloedt de bandvorm en zijdelingse steun. Een smalle band krijgt minder steun; een te brede band kan vaag sturen en het frame raken.",
+      "systemGuidance": "De haak van een TC-velg houdt de bandhiel vast. Een haakloze TSS-velg vereist een goedgekeurde band en specifieke breedte- en druklimieten.",
+      "mismatchGuidance": "Gebruik het resultaat om een breedte te kiezen en controleer daarna de exacte band- en velgmodellen. Het bereik garandeert niet dat elke fietscombinatie past.",
+      "calculatorTitle": "Bepaal de bandbreedte met de binnenbreedte van de velg",
+      "calculatorDescription": "Kies de binnenbreedte en het velgtype voor de aanbevolen breedte en het normale bereik.",
+      "detailsAction": "Bekijk de volledige berekening"
+    },
+    "unsureRim": {
+      "title": "Je weet de velgbreedte niet",
+      "description": "Vraag support om het velgmodel en de binnenbreedte te bevestigen voordat je een band kiest.",
+      "action": "Contact opnemen met support"
+    },
+    "haveTire": {
+      "title": "Je hebt al een band",
+      "description": "Lees de ETRTO-markering. Bij 32-622 is 32 de nominale breedte en 622 de diameter van de bandhielzitting. De gids legt ook inch- en Franse maten uit.",
+      "action": "Bekijk bandenmaten"
+    },
+    "computer": {
+      "title": "Je hebt een band en wilt je fietscomputer instellen",
+      "description": "Bekijk de omtrekreferentie. Meet voor meer nauwkeurigheid één volledige wielomwenteling met berijdersgewicht.",
+      "action": "Bekijk de omtrekgids"
+    },
+    "tubelessInstallation": {
+      "title": "Een tubeless band monteren",
+      "description": "Volg de stappen voor velglint, ventiel, afdichtmiddel en oppompen.",
+      "action": "Bekijk de montagestappen"
+    }
+  },
+  "checklist": {
+    "title": "Vier stappen bij het kiezen van een band",
+    "description": "Bepaal breedte en wieldiameter en controleer daarna bandsysteem, framruimte en profiel.",
+    "steps": {
+      "size": {
+        "title": "Maat bevestigen",
+        "description": "Gebruik binnenbreedte en velgprofiel om de bandbreedte te kiezen. Controleer ook de BSD van het wiel, zoals 622 of 584 mm.",
+        "action": "Gebruik de calculator hierboven"
+      },
+      "system": {
+        "title": "Kies het bandsysteem",
+        "description": "Gebruik op velgen met haak een binnenband- of tubeless band volgens de fabrikant. Haakloze velgen vereisen een expliciet compatibele band.",
+        "action": "Bekijk bandsystemen",
+        "installationAction": "Tubeless montage"
+      },
+      "clearance": {
+        "title": "Framruimte meten",
+        "description": "Controleer de liggende achtervork, achter de trapas en de voorvork. Houd eerst 4–6 mm per kant aan en controleer daarna de fabriekslimieten.",
+        "action": "Bekijk de ruimtegids"
+      },
+      "tread": {
+        "title": "Kies profiel voor de route",
+        "description": "Gebruik slicks of semi-slicks op asfalt en meer grip op grind of trails. Stel de druk af op belasting en ondergrond binnen de limieten van band en velg.",
+        "action": "Bekijk bandmodellen",
+        "pressureAction": "Bandenspanning schatten"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Andere bandentools",
+    "clearance": "Framruimte controleren",
+    "computer": "Omtrek instellen"
+  },
+  "seoDescription": "Kies de bandbreedte op basis van binnenbreedte en velgprofiel. Controleer daarna wielmaat, bandsysteem, framruimte, profiel en druk."
+}

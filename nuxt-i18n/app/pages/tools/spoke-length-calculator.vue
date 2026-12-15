@@ -5,100 +5,121 @@
         :title="t('resourcesSpokeCalculator.title')"
       />
 
-      <section>
-        <SpokeHeadTypeStep
-          v-if="activeWizardStep === 1"
-          class="spoke-page__head-step"
-          v-model="selectedSpokeHeadType"
-          :current-step="activeWizardStep"
-          @select-step="goToStep"
-          @next="nextStep"
-        />
-        <SpokeRimGeometryStep
-          v-else-if="activeWizardStep === 2"
-          v-model:front-erd="frontErdMm"
-          v-model:rear-erd="rearErdMm"
-          v-model:front-offset="frontAlternatingOffsetMm"
-          v-model:rear-offset="rearAlternatingOffsetMm"
-          v-model:front-rim-offset="frontRimOffsetMm"
-          v-model:rear-rim-offset="rearRimOffsetMm"
-          :current-step="activeWizardStep"
-          @select-step="goToStep"
-          @previous="previousStep"
-          @next="nextStep"
-        />
-        <SpokePCDStep
-          v-else-if="activeWizardStep === 3"
-          v-model:front-geometry="frontGeometry"
-          v-model:rear-geometry="rearGeometry"
-          :front-config="spokeWizardDraft.front"
-          :rear-config="spokeWizardDraft.rear"
-          :options="spokeCalculatorOptions"
-          :current-step="activeWizardStep"
-          @select-step="goToStep"
-          @previous="previousStep"
-          @next="nextStep"
-        />
-        <SpokePhysicalCorrectionsStep
-          v-else-if="activeWizardStep === 4"
-          v-model:front-hole-diameter="frontHoleDiameterMm"
-          v-model:rear-hole-diameter="rearHoleDiameterMm"
-          v-model:front-interlacing="frontInterlacing"
-          v-model:rear-interlacing="rearInterlacing"
-          v-model:front-compensation="frontInterlaceCompensationMm"
-          v-model:rear-compensation="rearInterlaceCompensationMm"
-          v-model:spoke-elongation-compensation="spokeElongationCompensationMm"
-          :front-crossing="spokeWizardDraft.front.crossing"
-          :rear-crossing="spokeWizardDraft.rear.crossing"
-          :current-step="activeWizardStep"
-          @select-step="goToStep"
-          @previous="previousStep"
-          @next="nextStep"
-        />
-        <SpokeNippleStep
-          v-else-if="activeWizardStep === 5"
-          v-model:front-nipple-type="frontNippleType"
-          v-model:rear-nipple-type="rearNippleType"
-          v-model:front-nipple-length="frontNippleLengthMm"
-          v-model:rear-nipple-length="rearNippleLengthMm"
-          :current-step="activeWizardStep"
-          @select-step="goToStep"
-          @previous="previousStep"
-          @next="nextStep"
+      <section class="spoke-page__workspace">
+        <ReusablePageSectionUnderlineTabs
+          :tabs="spokeCalculatorWorkspaceTabs"
+          :active-id="activeWorkspaceTab"
+          :tab-list-label="t('resourcesSpokeCalculator.title')"
+          @select="selectSpokeCalculatorWorkspaceTab"
         />
 
-        <div class="support-page__calculator-wrapper">
-          <div v-show="activeWizardStep === 6" class="spoke-result-step">
-            <SpokeCalculatorBlueprint
-              :front-config="spokeWizardDraft.front"
-              :rear-config="spokeWizardDraft.rear"
-              :topology-options="spokeCalculatorOptions.topologyOptions"
-              :topology-summaries="spokeCalculatorOptions.topologySummaries"
-              :current-step="activeWizardStep"
-              @select-step="goToStep"
-              @previous="previousStep"
-            >
-              <template #intro>
-                <header class="spoke-result-step__intro">
-                  <span class="spoke-result-step__number" aria-hidden="true">06</span>
-                  <div>
-                    <h2 class="spoke-result-step__title">
-                      {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepSixPrompt') }}
-                    </h2>
-                    <p class="spoke-result-step__subtitle">
-                      {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepSixSubtitle') }}
-                    </p>
-                  </div>
-                </header>
-              </template>
-            </SpokeCalculatorBlueprint>
+        <div
+          id="spoke-calculator-manual-panel"
+          v-show="activeWorkspaceTab === 'manual'"
+          role="tabpanel"
+          aria-labelledby="spoke-calculator-manual-tab"
+          tabindex="-1"
+        >
+          <SpokeHeadTypeStep
+            v-if="activeWizardStep === 1"
+            class="spoke-page__head-step"
+            v-model="selectedSpokeHeadType"
+            :current-step="activeWizardStep"
+            @select-step="goToStep"
+            @next="nextStep"
+          />
+          <SpokeRimGeometryStep
+            v-else-if="activeWizardStep === 2"
+            v-model:front-erd="frontErdMm"
+            v-model:rear-erd="rearErdMm"
+            v-model:front-offset="frontAlternatingOffsetMm"
+            v-model:rear-offset="rearAlternatingOffsetMm"
+            v-model:front-rim-offset="frontRimOffsetMm"
+            v-model:rear-rim-offset="rearRimOffsetMm"
+            :current-step="activeWizardStep"
+            @select-step="goToStep"
+            @previous="previousStep"
+            @next="nextStep"
+          />
+          <SpokePCDStep
+            v-else-if="activeWizardStep === 3"
+            v-model:front-geometry="frontGeometry"
+            v-model:rear-geometry="rearGeometry"
+            :front-config="spokeWizardDraft.front"
+            :rear-config="spokeWizardDraft.rear"
+            :options="spokeCalculatorOptions"
+            :current-step="activeWizardStep"
+            @select-step="goToStep"
+            @previous="previousStep"
+            @next="nextStep"
+          />
+          <SpokePhysicalCorrectionsStep
+            v-else-if="activeWizardStep === 4"
+            v-model:front-hole-diameter="frontHoleDiameterMm"
+            v-model:rear-hole-diameter="rearHoleDiameterMm"
+            v-model:front-interlacing="frontInterlacing"
+            v-model:rear-interlacing="rearInterlacing"
+            v-model:front-compensation="frontInterlaceCompensationMm"
+            v-model:rear-compensation="rearInterlaceCompensationMm"
+            v-model:spoke-elongation-compensation="spokeElongationCompensationMm"
+            :front-crossing="spokeWizardDraft.front.crossing"
+            :rear-crossing="spokeWizardDraft.rear.crossing"
+            :current-step="activeWizardStep"
+            @select-step="goToStep"
+            @previous="previousStep"
+            @next="nextStep"
+          />
+          <SpokeNippleStep
+            v-else-if="activeWizardStep === 5"
+            v-model:front-nipple-type="frontNippleType"
+            v-model:rear-nipple-type="rearNippleType"
+            v-model:front-nipple-length="frontNippleLengthMm"
+            v-model:rear-nipple-length="rearNippleLengthMm"
+            :current-step="activeWizardStep"
+            @select-step="goToStep"
+            @previous="previousStep"
+            @next="nextStep"
+          />
+
+          <div class="support-page__calculator-wrapper">
+            <div v-show="activeWizardStep === 6" class="spoke-result-step">
+              <SpokeCalculatorBlueprint
+                :front-config="spokeWizardDraft.front"
+                :rear-config="spokeWizardDraft.rear"
+                :topology-options="spokeCalculatorOptions.topologyOptions"
+                :topology-summaries="spokeCalculatorOptions.topologySummaries"
+                :current-step="activeWizardStep"
+                @select-step="goToStep"
+                @previous="previousStep"
+              >
+                <template #intro>
+                  <header class="spoke-result-step__intro">
+                    <span class="spoke-result-step__number" aria-hidden="true">06</span>
+                    <div>
+                      <h2 class="spoke-result-step__title">
+                        {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepSixPrompt') }}
+                      </h2>
+                      <p class="spoke-result-step__subtitle">
+                        {{ t('resourcesSpokeCalculator.calculator.physicalCorrections.stepSixSubtitle') }}
+                      </p>
+                    </div>
+                  </header>
+                </template>
+              </SpokeCalculatorBlueprint>
+            </div>
           </div>
-
-          <SpokeCalculatorCatalogPanel />
-
-
         </div>
 
+        <div
+          id="spoke-calculator-catalog-panel"
+          class="spoke-page__catalog-panel"
+          v-show="activeWorkspaceTab === 'catalog'"
+          role="tabpanel"
+          aria-labelledby="spoke-calculator-catalog-tab"
+          tabindex="-1"
+        >
+          <SpokeCalculatorCatalogPanel />
+        </div>
       </section>
 
 
@@ -115,6 +136,7 @@ import SpokeNippleStep from '~/components/SpokeNippleStep.vue'
 import SpokePCDStep from '~/components/SpokePCDStep.vue'
 import SpokePhysicalCorrectionsStep from '~/components/SpokePhysicalCorrectionsStep.vue'
 import SpokeRimGeometryStep from '~/components/SpokeRimGeometryStep.vue'
+import ReusablePageSectionUnderlineTabs from '~/components/ReusablePageSectionUnderlineTabs.vue'
 
 import { useStorefrontSeoRouteOverride } from '~/composables/seo/useStorefrontSeoLinks'
 import { usePageMessages } from '~/composables/usePageMessages'
@@ -127,7 +149,7 @@ import localeManifest from '~/i18n/locales.manifest'
 import type { SpokeHeadType, SpokeInterlacing, SpokeNippleType } from '~/types/spokeCalculator'
 import { createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 import { definePageMeta, useAsyncData, useHead, useI18n, useRoute, useSwitchLocalePath } from '#imports'
-import { computed, watch } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useApiRequest } from '~/composables/useApiRequest'
 
 interface SpokeCalculatorEngineeringMetadata {
@@ -140,6 +162,24 @@ interface SpokeCalculatorEngineeringMetadata {
 }
 
 const { locale, t } = useI18n()
+const activeWorkspaceTab = ref<'manual' | 'catalog'>('manual')
+const spokeCalculatorWorkspaceTabs = computed(() => [
+  {
+    id: 'manual' as const,
+    label: t('resourcesSpokeCalculator.calculator.physicalCorrections.stepProgressLabel'),
+    tabId: 'spoke-calculator-manual-tab',
+    panelId: 'spoke-calculator-manual-panel',
+  },
+  {
+    id: 'catalog' as const,
+    label: t('resourcesSpokeCalculator.catalog.eyebrow'),
+    tabId: 'spoke-calculator-catalog-tab',
+    panelId: 'spoke-calculator-catalog-panel',
+  },
+])
+const selectSpokeCalculatorWorkspaceTab = (tabId: 'manual' | 'catalog') => {
+  activeWorkspaceTab.value = tabId
+}
 const spokeCalculatorRoute = useRoute()
 const switchLocalePath = useSwitchLocalePath()
 const spokeCalculatorPublishedLocaleCodes = new Set(['en', 'zh_cn'])
@@ -426,8 +466,16 @@ useHead(() => ({
   margin-top: 0;
 }
 
+.spoke-page :deep(.reusable-page-section-underline-tabs__tab) {
+  font-size: 1rem;
+}
+
 .spoke-page__head-step {
   margin-bottom: 1.5rem;
+}
+
+.spoke-page__catalog-panel :deep(.spoke-catalog-system) {
+  margin-top: 0;
 }
 
 .spoke-result-step {

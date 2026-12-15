@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "ATÖLYEDEN HABERLER",
+    "title": "Atölye notları",
+    "description": "Atölyeden gerçek montaj, onarım, ölçüm ve uyumluluk notları.",
+    "metaTitle": "Atölye akışı | Atölye notları",
+    "metaDescription": "Atölyeden gerçek montaj, onarım, ölçüm ve uyumluluk notları."
+  },
+  "states": {
+    "unavailable": "Atölye notları şu anda kullanılamıyor.",
+    "loading": "Atölye notları yükleniyor...",
+    "empty": "Henüz atölye notu yayımlanmadı.",
+    "upToDate": "Güncel bilgileri görüntülüyorsunuz."
+  },
+  "actions": {
+    "retry": "Tekrar dene",
+    "loadMore": "Daha fazla not yükle",
+    "loadingMore": "Yükleniyor..."
+  },
+  "accessibility": {
+    "feed": "Atölye notları",
+    "topics": "Gönderi konuları"
+  },
+  "entry": {
+    "mentionedOrUsed": "Bahsedilen / kullanılan",
+    "workshopPhoto": "Atölye fotoğrafı"
+  },
+  "lightbox": {
+    "label": "Atölye fotoğrafı",
+    "close": "Kapat",
+    "previousPhoto": "Önceki fotoğraf",
+    "nextPhoto": "Sonraki fotoğraf"
+  }
+}

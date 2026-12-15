@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
+    "close": "Закрыть чат",
     "collapse": "Свернуть панель чата",
     "expand": "Развернуть панель чата",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
+    "closeHistory": "Закрыть историю просмотров",
+    "backToWelcome": "Вернуться к приветствию",
+    "switchToChat": "Переключиться в чат",
+    "contactViaWhatsApp": "Связаться через WhatsApp",
     "whatsapp": "WhatsApp",
-    "email": "Email"
+    "email": "электронная почта"
+  },
+  "attachments": {
+    "title": "Добавить в чат",
+    "open": "Добавить вложение или ссылку",
+    "photoLibrary": "Отправить изображение телефона",
+    "camera": "Сфотографироваться",
+    "order": "Отправить заказ",
+    "product": "Отправить товар"
+  },
+  "productPicker": {
+    "title": "Выберите продукт",
+    "description": "Найдите товар и добавьте его в сообщение.",
+    "placeholder": "Поиск продуктов...",
+    "search": "Поиск",
+    "searching": "Поиск...",
+    "clear": "Очистить поиск",
+    "collapse": "Закрыть выбор продуктов",
+    "empty": "Введите название продукта, артикул или ключевое слово для поиска.",
+    "noResults": "Товары не найдены.",
+    "error": "Поиск продукта не удался. Пожалуйста, попробуйте еще раз.",
+    "send": "Отправить товар",
+    "select": "Выберите продукт"
+  },
+  "productDraft": {
+    "selected": "Выбранный продукт",
+    "remove": "Удалить выбранный продукт"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "Специалист поддержки",
+    "customer": "Клиент",
+    "unknown": "Неизвестно"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "История просмотра"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "чат поддержки клиентов",
+    "title": "Привет!",
+    "description": "Общайтесь с нашей командой, отслеживайте свои заказы или находите ответы в нашем разделе часто задаваемых вопросов.",
+    "onlineTeam": "Служба онлайн-поддержки",
+    "onlineSummary": "{count} {agentLabel} онлайн · Наша команда обычно отвечает в течение нескольких минут.",
+    "agentSingular": "специалист поддержки",
+    "agentPlural": "специалисты поддержки",
+    "startCta": "Старт — Чат, Заказы и FAQ",
+    "continueCta": "Продолжить — Чат, Заказы и Часто задаваемые вопросы"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "Онлайн",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "Совместимость, характеристики, настройка и устранение неполадок",
+      "afterSales": "Отслеживание заказов, гарантия, возврат и помощь после покупки.",
+      "sales": "Предпродажные вопросы, цены и предложения",
+      "default": "Поговорите с нашей командой для получения помощи и рекомендаций"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "Онлайн",
+      "busy": "Занят",
+      "away": "Нет на месте",
+      "offline": "Не в сети"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "Разговоры",
+    "emptyConversations": "Пока нет разговоров",
+    "noMessages": "Нет сообщений",
+    "refreshConversations": "Обновить беседы",
+    "backToList": "Вернуться к списку разговоров",
+    "messagePlaceholder": "Введите сообщение...",
+    "justNow": "только что"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "Чат"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "Чат",
+    "products": "Продукты",
+    "orders": "Заказы",
+    "test": "Отчёт об испытании",
+    "tire": "Шина",
+    "faq": "Часто задаваемые вопросы",
+    "warranty": "Гарантия",
+    "member": "Член",
+    "calculator": "Калькулятор"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "Сделано на заказ",
+    "stock": "В наличии",
+    "mixed": "Смешанное исполнение",
+    "production": "Производство",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "Не применимо",
+      "notStarted": "Ожидание производства",
+      "started": "В производстве",
+      "completed": "Производство завершено",
+      "cancelled": "Производство отменено"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "Начало производства",
+    "productionCompletedAt": "Производство завершено",
+    "signatureRequired": "Подпись обязательна при доставке",
+    "items": "предметы",
+    "item": "предмет",
+    "loading": "Загрузка заказов...",
+    "empty": "Заказов пока нет",
+    "confirm": "Подтвердить заказ через службу поддержки"
+  },
+  "transfer": {
+    "title": "Перевести разговор",
+    "targetAgentLabel": "Целевой агент *",
+    "targetAgentPlaceholder": "Выберите агента",
+    "noteLabel": "Примечание о переводе (необязательно)",
+    "notePlaceholder": "Например: клиенту нужна техническая поддержка...",
+    "cancel": "Отмена",
+    "transferring": "Перенос...",
+    "confirm": "Подтвердить перевод",
+    "alertSelectAgent": "Выберите агента, которому нужно передать этот разговор.",
+    "alertCurrentAgent": "Вы не можете передать разговор текущему агенту.",
+    "alertSuccess": "Диалог передан сотруднику {agent}.",
+    "alertFailed": "Перенос не удался.",
+    "alertRetry": "Перенос не удался. Пожалуйста, повторите попытку позже.",
+    "requestFailed": "Запрос на перенос не выполнен"
   }
 }

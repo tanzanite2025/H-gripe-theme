@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "ACTUALITÉS DE L’ATELIER",
+    "title": "Notes de l’atelier",
+    "description": "Des notes concrètes sur le montage, les réparations, les mesures et la compatibilité, directement depuis l’atelier.",
+    "metaTitle": "Actualités de l’atelier | Notes de l’atelier",
+    "metaDescription": "Des notes concrètes sur le montage, les réparations, les mesures et la compatibilité, directement depuis l’atelier."
+  },
+  "states": {
+    "unavailable": "Les notes de l’atelier sont temporairement indisponibles.",
+    "loading": "Chargement des notes de l’atelier...",
+    "empty": "Aucune note de l’atelier n’a encore été publiée.",
+    "upToDate": "Vous êtes à jour."
+  },
+  "actions": {
+    "retry": "Réessayer",
+    "loadMore": "Afficher plus de notes",
+    "loadingMore": "Chargement..."
+  },
+  "accessibility": {
+    "feed": "Notes de l’atelier",
+    "topics": "Sujets de la note"
+  },
+  "entry": {
+    "mentionedOrUsed": "Mentionné / utilisé",
+    "workshopPhoto": "Photo de l’atelier"
+  },
+  "lightbox": {
+    "label": "Photo de l’atelier",
+    "close": "Fermer",
+    "previousPhoto": "Photo précédente",
+    "nextPhoto": "Photo suivante"
+  }
+}

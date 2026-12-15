@@ -9,19 +9,19 @@
     "addToWishlist": "Tambah ke wishlist",
     "remove": "Buang",
     "continueShopping": "Terus membeli-belah",
-    "checkout": "Checkout"
+    "checkout": "Teruskan ke pembayaran"
   },
   "empty": {
     "title": "Troli anda kosong",
     "description": "Tambah beberapa produk untuk bermula!"
   },
   "summary": {
-    "subtotal": "Subtotal",
+    "subtotal": "Subjumlah",
     "shipping": "Penghantaran",
     "calculatedAtCheckout": "Dikira semasa checkout",
     "tax": "Cukai",
     "estimatedTotal": "Jumlah anggaran",
     "finalShippingNote": "Penghantaran akhir menggunakan sebut harga backend selepas anda memilih destinasi."
   },
-  "loading": "Loading cart..."
+  "loading": "Sedang memuatkan troli..."
 }

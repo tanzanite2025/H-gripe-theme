@@ -10,13 +10,6 @@
       <StorefrontPageShareToolbar :title="t('companyCertificates.title')" />
     </div>
 
-    <!-- Feedback Section -->
-    <div class="w-full max-w-none px-0 mt-4">
-      <UserFeedbackThread
-        threadKey="company-certificates"
-        :title="t('companyCertificates.feedbackTitle')"
-      />
-    </div>
   </div>
 </template>
 
@@ -25,7 +18,6 @@ import { watch } from 'vue'
 import { definePageMeta, useHead, useI18n } from '#imports'
 import CertificatesGallery from '~/components/company/CertificatesGallery.vue'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
-import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 const { locale, t } = useI18n()
@@ -40,6 +32,8 @@ watch(locale, (nextLocale) => {
 definePageMeta({
   layout: 'products',
   pageShareToolbarInContent: true,
+  feedbackThreadKey: 'company-certificates',
+  feedbackTitleKey: 'companyCertificates.feedbackTitle',
   footerLabelKey: 'company.nav.certificates',
   footerLabelFallback: 'Certificates',
 })

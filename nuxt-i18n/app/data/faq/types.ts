@@ -1,8 +1,7 @@
 /**
  * FAQ System Type Definitions
  * 
- * This file defines the data structures for the page-embedded FAQ system.
- * The Go backend is the editable source for page metadata and FAQ content.
+ * Shared data structures for backend-provided and page-owned FAQ content.
  */
 
 /**
@@ -49,7 +48,7 @@ export interface PageFaqData {
 export interface PageFaqProps {
   /** Page identifier to load FAQ data */
   pageId: string
-  /** Optional resolved FAQ data, used by the automatic route slot */
+  /** Optional supplied FAQ data. When present, the page ID is not fetched. */
   data?: PageFaqData
   /** Optional custom title override */
   title?: string

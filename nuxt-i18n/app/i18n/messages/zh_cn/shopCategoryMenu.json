@@ -3,5 +3,9 @@
   "children": "子分类",
   "loading": "正在加载分类...",
   "empty": "暂时没有可用商品分类。",
-  "all": "全部"
+  "all": "全部",
+  "productFilter": "商品筛选器",
+  "view": "查看",
+  "item": "个子分类",
+  "items": "个子分类"
 }

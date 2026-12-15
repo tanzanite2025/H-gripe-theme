@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
-    "collapse": "Chatpaneel inklappen",
-    "expand": "Chatpaneel uitklappen",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
-    "whatsapp": "WhatsApp",
-    "email": "Email"
+    "close": "Chat sluiten",
+    "collapse": "Chatpaneel samenvouwen",
+    "expand": "Vouw het chatvenster uit",
+    "closeHistory": "Browsegeschiedenis sluiten",
+    "backToWelcome": "Terug naar welkom",
+    "switchToChat": "Schakel over naar chatten",
+    "contactViaWhatsApp": "Neem contact op via WhatsApp",
+    "whatsapp": "WhatsAppen",
+    "email": "E-mail"
+  },
+  "attachments": {
+    "title": "Voeg toe aan chat",
+    "open": "Voeg bijlage of referentie toe",
+    "photoLibrary": "Telefoonafbeelding verzenden",
+    "camera": "Maak een foto",
+    "order": "Bestelling verzenden",
+    "product": "Verzend product"
+  },
+  "productPicker": {
+    "title": "Selecteer een product",
+    "description": "Zoek een product en voeg het toe aan uw bericht.",
+    "placeholder": "Producten zoeken...",
+    "search": "Zoeken",
+    "searching": "Zoeken...",
+    "clear": "Duidelijke zoekopdracht",
+    "collapse": "Sluit de productkiezer",
+    "empty": "Voer een productnaam, SKU of trefwoord in om te zoeken.",
+    "noResults": "Geen producten gevonden.",
+    "error": "Zoeken naar producten is mislukt. Probeer het opnieuw.",
+    "send": "Verzend product",
+    "select": "Selecteer product"
+  },
+  "productDraft": {
+    "selected": "Geselecteerd product",
+    "remove": "Geselecteerd product verwijderen"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "Medewerker",
+    "customer": "Klant",
+    "unknown": "Onbekend"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "Geschiedenis doorbladeren"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "chat voor klantenondersteuning",
+    "title": "Hallo daar!",
+    "description": "Chat met ons team, volg uw bestellingen of vind antwoorden in onze FAQ.",
+    "onlineTeam": "Online ondersteuningsteam",
+    "onlineSummary": "{count} {agentLabel} online · Ons team antwoordt doorgaans binnen een paar minuten.",
+    "agentSingular": "medewerker",
+    "agentPlural": "medewerkers",
+    "startCta": "Start — Chat, bestellingen en veelgestelde vragen",
+    "continueCta": "Ga verder - Chat, bestellingen en veelgestelde vragen"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "Beschikbaar",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "Compatibiliteit, specificaties, installatie en probleemoplossing",
+      "afterSales": "Volgen van bestellingen, garantie, retourzendingen en hulp na aankoop",
+      "sales": "Pre-sales vragen, prijzen en offertes",
+      "default": "Chat met ons team voor hulp en begeleiding"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "Beschikbaar",
+      "busy": "Bezet",
+      "away": "Afwezig",
+      "offline": "Niet beschikbaar"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "Gesprekken",
+    "emptyConversations": "Nog geen gesprekken",
+    "noMessages": "Geen berichten",
+    "refreshConversations": "Vernieuw gesprekken",
+    "backToList": "Terug naar de gesprekslijst",
+    "messagePlaceholder": "Typ een bericht...",
+    "justNow": "Zojuist"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "Chat"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "Chat",
+    "products": "Producten",
+    "orders": "Bestellingen",
+    "test": "Testrapport",
+    "tire": "Band",
+    "faq": "Veelgestelde vragen",
+    "warranty": "Garantie",
+    "member": "Lid",
+    "calculator": "Rekenmachine"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "Op bestelling gemaakt",
+    "stock": "Op voorraad",
+    "mixed": "Gemengde vervulling",
+    "production": "Productie",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "Niet van toepassing",
+      "notStarted": "In afwachting van productie",
+      "started": "In productie",
+      "completed": "Productie voltooid",
+      "cancelled": "Productie geannuleerd"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "De productie is gestart",
+    "productionCompletedAt": "Productie voltooid",
+    "signatureRequired": "Handtekening vereist bij levering",
+    "items": "artikelen",
+    "item": "artikel",
+    "loading": "Bestellingen laden...",
+    "empty": "Nog geen bestellingen",
+    "confirm": "Bevestig bestelling met ondersteuning"
+  },
+  "transfer": {
+    "title": "Gesprek doorverbinden",
+    "targetAgentLabel": "Doelagent *",
+    "targetAgentPlaceholder": "Selecteer een agent",
+    "noteLabel": "Overboekingsnota (optioneel)",
+    "notePlaceholder": "Bijvoorbeeld: de klant heeft technische ondersteuning nodig...",
+    "cancel": "Annuleer",
+    "transferring": "Overdragen...",
+    "confirm": "Bevestig de overdracht",
+    "alertSelectAgent": "Selecteer een agent naar wie u dit gesprek wilt overbrengen.",
+    "alertCurrentAgent": "U kunt het gesprek niet overdragen aan de huidige agent.",
+    "alertSuccess": "Gesprek overgedragen naar {agent}.",
+    "alertFailed": "Overdracht mislukt.",
+    "alertRetry": "Overdracht mislukt. Probeer het later opnieuw.",
+    "requestFailed": "Overdrachtsverzoek is mislukt"
   }
 }

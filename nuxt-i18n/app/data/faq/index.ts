@@ -1,10 +1,9 @@
 /**
  * Public FAQ storefront data API.
  *
- * The Go backend owns editable page metadata and FAQ content for
- * storefront rendering. Legacy static FAQ source data intentionally stays out
- * of this public barrel so storefront code cannot accidentally bypass backend
- * multilingual content.
+ * The Go backend owns editable FAQ pages served through the public storefront
+ * API. Page-owned localized FAQ data is imported directly by its owning
+ * feature and stays out of this API barrel.
  */
 
 export {

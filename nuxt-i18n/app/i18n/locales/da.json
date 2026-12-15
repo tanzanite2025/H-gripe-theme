@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Konto sidebjælke",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "Forsendelsesdetaljer",
+      "title": "Adresse",
+      "boundary": "Dette redigerer den aktuelle leveringsadresse til kassen. En vedvarende kontoadressebog bør oprette forbindelse til én backend-kilde senere.",
+      "saveToCheckout": "Bruges til kassen",
+      "saved": "Forsendelsesadresse til kassen er opdateret",
+      "fields": {
+        "name": "Navn",
+        "phone": "Telefon",
+        "address": "Adresse",
+        "city": "By",
+        "state": "Region / provins",
+        "zip": "Postnummer",
+        "country": "Land",
+        "selectStateProvince": "Vælg region / provins",
+        "selectCountryFirst": "Vælg først et land",
+        "selectCountry": "Vælg land"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "Klar til at betale",
+      "title": "Vogn"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "Gå til shoppen",
+      "refresh": "Opdater",
+      "retry": "Prøv igen"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Kontofunktioner"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "Point",
+        "desc": "Medlemsniveau og pointbalance"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "Ønskeliste",
+        "desc": "Gemte produkter og hurtig tilføjelse til indkøbskurv"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "Vogn",
+        "desc": "Gennemgå produkter og køb hurtigere"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "adresser",
+        "desc": "Forbered forsendelsesoplysninger til kassen"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "Nuværende niveau",
+      "progress": "Fremskridt",
+      "viewFull": "Fuld medlemscenter",
+      "unit": "point",
+      "progressAriaLabel": "Fremskridt for medlemsniveau",
+      "discountRate": "Rabatprocent"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "Konto Hub",
+    "guestTitle": "Log ind for at fortsætte",
+    "memberSubtitle": "Point, ønskeliste, indkøbskurv og kassedetaljer er grupperet her.",
+    "guestSubtitle": "Denne Dock-genvej åbner dit personlige konto.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "Kontooversigt",
+      "saved": "Gemt",
+      "cart": "Vogn"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "Kontosektioner",
+      "referral": "Henvis en ven"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "Min konto",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "Indlæser dit henvisningscenter...",
+      "kicker": "Henvis en ven",
+      "title": "Del din henvisningskode",
+      "description": "Del din unikke kode med venner. Registreringspoint lægges til den nye kontos almindelige pointsaldo.",
+      "yourCode": "Din henvisningskode",
+      "codeGeneratedNote": "Din unikke henvisningskode genereres automatisk for denne konto. Registreringspoint føjes til din almindelige pointsaldo og spores ikke separat.",
+      "copy": "Kopiér henvisningslinket",
+      "share": "Inviter en ven",
+      "invitationLink": "Dit invitationslink",
+      "copyFailed": "Vælg og kopier invitationslinket ovenfor for at sende det til en ven.",
+      "copied": "Henvisningslinket er kopieret",
+      "invited": "Inviteret",
+      "successful": "Vellykket",
+      "pendingPoints": "Afventer henvisningsbelønning",
+      "settledPoints": "Afgjort referencebelønning",
+      "registrationPointsRule": "{points} point krediteres en ny konto umiddelbart ved registrering og forbliver almindelige point.",
+      "ruleSummary": "Få {points} point, når ordren er leveret, og fortrydelsesfristen på {days} dage er udløbet.",
+      "ruleFallback": "Belønninger følger de nuværende regler for henvisningsprogram.",
+      "historyKicker": "Aktivitet",
+      "historyTitle": "Henvisningshistorik",
+      "empty": "Din første henvisning vises her.",
+      "newCustomer": "Ny kunde",
+      "disabledTitle": "Henvisningscenteret er sat på pause",
+      "disabledDescription": "Dette program er ikke tilgængeligt lige nu. Din konto og dine point forbliver uændrede.",
+      "signInTitle": "Log ind for at se din henvisningskode",
+      "signInDescription": "Din henvisningskode og delelink er tilgængelige, når du logger ind.",
+      "signIn": "Log ind",
+      "loadFailed": "Henvisningsdata kunne ikke indlæses.",
+      "awaitingOrder": "Afventer første ordre",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "Afventer",
+        "ordered": "Ordre betalt",
+        "vesting": "Afkøling",
+        "settled": "Afgjort",
+        "expired": "Udløbet",
+        "revoked": "Tilbagekaldt",
+        "reversed": "Omvendt"
+      },
+      "summaryLabel": "Invitationsoversigt"
+    },
+    "wishlist": {
+      "eyebrow": "Gemte produkter",
+      "title": "Ønskeliste",
+      "addAll": "Tilføj alle",
+      "addToCart": "Tilføj til kurv",
+      "missingProduct": "Dette gemte produkt skal have produktdata, før det lægges i indkøbskurven.",
+      "added": "Tilføjet til kurv",
+      "addedAll": "Ønskelisteprodukter tilføjet til indkøbskurven"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "Købshistorik",
+      "title": "Mine ordrer",
+      "loading": "Indlæser ordrer...",
+      "emptyTitle": "Ingen ordre endnu",
+      "emptyDescription": "Gennemførte køb vises her med deres leveringsoplysninger.",
+      "item": "vare",
+      "items": "genstande",
+      "loadingDetail": "Indlæser ordreoplysninger...",
+      "shippingAddress": "Leveringsadresse",
+      "delivery": "Levering",
+      "product": "Produkt",
+      "tracking": "Sporing",
+      "loadingTracking": "Indlæser...",
+      "viewTracking": "Se opdateringer",
+      "trackingUpdate": "Sporingsopdatering",
+      "afterSales": "Support efter salg",
+      "loadingAfterSales": "Indlæser...",
+      "refreshAfterSales": "Opdater",
+      "resolution": "Opløsning",
+      "returnTracking": "Retursporing",
+      "afterSalesItem": "Vare",
+      "quantity": "Mængde",
+      "reason": "Årsag",
+      "description": "Beskrivelse",
+      "submitting": "Indsender...",
+      "submitRequest": "Indsend anmodning",
+      "cancelling": "Annullerer...",
+      "cancel": "Annuller ordre",
+      "previous": "Forrige side",
+      "next": "Næste side",
+      "loadFailed": "Ordrer kunne ikke indlæses.",
+      "detailFailed": "Ordreoplysninger kunne ikke indlæses.",
+      "afterSalesLoadFailed": "Eftersalgsanmodninger kunne ikke indlæses.",
+      "afterSalesSubmitFailed": "Eftersalgsanmodningen kunne ikke indsendes.",
+      "trackingFailed": "Sporingsopdateringer er ikke tilgængelige endnu.",
+      "cancelConfirm": "Vil du annullere denne ordre?",
+      "cancelFailed": "Denne ordre kunne ikke annulleres.",
       "status": {
-        "pending": "Pending"
+        "pending": "Afventer"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "Vi tager dit privatliv alvorligt. Alle forbindelser er krypteret, og dine data forbliver dine.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "Velkommen tilbage! Vælg en metode til at logge på:",
+      "register": "Opret en konto på få sekunder:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "eller med e-mail"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "Brugernavn",
+      "email": "E-mail",
+      "password": "Adgangskode",
+      "referralCode": "Henvisningskode (valgfrit)",
+      "referralCodePlaceholder": "Indtast en vens henvisningskode",
+      "referralCodeHint": "Koden anvendes, når du logger ind efter registrering.",
+      "rememberMe": "Husk mig"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "Luk login-dialogen",
+      "signIn": "Log ind",
+      "signUp": "Tilmeld dig",
+      "signingIn": "Logger ind...",
+      "signingUp": "Tilmelder dig...",
+      "continueWithGoogle": "Fortsæt med Google"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "Har du ikke en konto?",
+      "hasAccount": "Har du allerede en konto?",
+      "signUpHere": "Tilmeld dig her",
+      "signInHere": "Log ind her"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "Logget ind",
+      "loginMessage": "Dine kontodata er blevet synkroniseret. Klik nedenfor for at fortsætte.",
+      "googleLoginMessage": "Din Google-konto er logget ind, og dine data er blevet synkroniseret.",
+      "loginCta": "OK, vend tilbage",
+      "registerTitle": "Konto oprettet",
+      "registerMessage": "Din konto er blevet oprettet. Klik nedenfor for at logge ind og vende tilbage.",
+      "registerCta": "Log ind nu"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "Indtast venligst en gyldig e-mailadresse.",
+      "passwordMin": "Adgangskoden skal være på mindst 8 tegn.",
+      "passwordUppercase": "Adgangskoden skal indeholde mindst ét stort bogstav."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "Login mislykkedes. Prøv venligst igen.",
+      "registrationFailed": "Registreringen mislykkedes. Prøv venligst igen.",
+      "googleLoginFailed": "Google-login mislykkedes. Prøv venligst igen.",
+      "googleInitFailed": "Google-login kunne ikke startes. Prøv venligst igen."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "Alle",
+      "news": "Nyheder",
+      "wheelsbuild": "Hjulbygning"
     },
     "pages": {
       "all": {
         "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
+        "intro": "Opdateringer, meddelelser og nyttige artikler.",
         "metaTitle": "Blog"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "Nyheder",
+        "intro": "Produktnyheder, meddelelser og korte vejledninger.",
+        "metaTitle": "Blog · Nyheder"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "Hjulbygning",
+        "intro": "Arbejdsgange, kontrolpunkter og praktiske tips til hjulbygning.",
+        "metaTitle": "Blog · Hjulbygning"
       },
       "detail": {
         "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaDescription": "Læs den nyeste artikel."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "Læs mere",
+      "openArticle": "Åbn artiklen"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "Der er ingen artikler endnu.",
+    "notFound": "Artiklen blev ikke fundet.",
+    "availableInOtherLanguages": "Findes på andre sprog",
+    "categoryAriaLabel": "Blogkategorier"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "Hjem",
     "guides": "Vejledninger",
     "blog": "Blog",
-    "pageSections": "Page sections"
+    "pageSections": "Sidens sektioner",
+    "label": "Brødkrummenavigation",
+    "siteSections": "Webstedets sektioner"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "Tilføj til ønskeliste",
       "remove": "Fjern",
       "continueShopping": "Fortsæt med at handle",
-      "checkout": "Checkout"
+      "checkout": "Gå til kassen"
     },
     "empty": {
       "title": "Din kurv er tom",
@@ -306,136 +325,136 @@
       "estimatedTotal": "Estimeret total",
       "finalShippingNote": "Den endelige forsendelse bruger backend-tilbuddet, efter du vælger en destination."
     },
-    "loading": "Loading cart..."
+    "loading": "Indlæser indkøbskurv..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
+      "close": "Luk chat",
       "collapse": "Skjul chatpanelet",
-      "expand": "Vis chatpanelet",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
+      "expand": "Udvid chatpanelet",
+      "closeHistory": "Luk browserhistorik",
+      "backToWelcome": "Tilbage til velkomst",
+      "switchToChat": "Skift til chat",
+      "contactViaWhatsApp": "Kontakt via WhatsApp",
       "whatsapp": "WhatsApp",
-      "email": "Email"
+      "email": "E-mail"
+    },
+    "attachments": {
+      "title": "Føj til chat",
+      "open": "Tilføj vedhæftet fil eller reference",
+      "photoLibrary": "Send telefonbillede",
+      "camera": "Tag billede",
+      "order": "Send ordre",
+      "product": "Send produkt"
+    },
+    "productPicker": {
+      "title": "Vælg et produkt",
+      "description": "Søg efter et produkt, og føj det til din besked.",
+      "placeholder": "Søg efter produkter...",
+      "search": "Søg",
+      "searching": "Søger...",
+      "clear": "Ryd søgning",
+      "collapse": "Luk produktvælgeren",
+      "empty": "Indtast et produktnavn, SKU eller nøgleord for at søge.",
+      "noResults": "Ingen produkter fundet.",
+      "error": "Produktsøgning mislykkedes. Prøv venligst igen.",
+      "send": "Send produkt",
+      "select": "Vælg produkt"
+    },
+    "productDraft": {
+      "selected": "Udvalgt produkt",
+      "remove": "Fjern det valgte produkt"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "Medarbejder",
+      "customer": "Kunde",
+      "unknown": "Ukendt"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "Browserhistorik"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "kundesupport chat",
+      "title": "Hej!",
+      "description": "Chat med vores team, spor dine ordrer, eller find svar i vores ofte stillede spørgsmål.",
+      "onlineTeam": "Online supportteam",
+      "onlineSummary": "{count} {agentLabel} online · Vores team svarer typisk i løbet af få minutter.",
+      "agentSingular": "medarbejder",
+      "agentPlural": "medarbejdere",
+      "startCta": "Start — Chat, bestillinger og ofte stillede spørgsmål",
+      "continueCta": "Fortsæt - Chat, ordrer og ofte stillede spørgsmål"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "Tilgængelig",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "Kompatibilitet, specifikationer, opsætning og fejlfinding",
+        "afterSales": "Ordresporing, garanti, returnering og hjælp efter køb",
+        "sales": "Spørgsmål før salg, priser og tilbud",
+        "default": "Chat med vores team for hjælp og vejledning"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "Tilgængelig",
+        "busy": "Optaget",
+        "away": "Fraværende",
+        "offline": "Ikke tilgængelig"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "Samtaler",
+      "emptyConversations": "Ingen samtaler endnu",
+      "noMessages": "Ingen beskeder",
+      "refreshConversations": "Opdater samtaler",
+      "backToList": "Tilbage til samtalelisten",
+      "messagePlaceholder": "Skriv en besked...",
+      "justNow": "Lige nu"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "Chat"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "Samtale",
+      "products": "Produkter",
+      "orders": "Ordrer",
+      "test": "Testrapport",
+      "tire": "Dæk",
+      "faq": "Ofte stillede spørgsmål",
+      "warranty": "Garanti",
+      "member": "Medlem",
+      "calculator": "Lommeregner"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "Lavet på bestilling",
+      "stock": "På lager",
+      "mixed": "Blandet opfyldelse",
+      "production": "Produktion",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "Ikke relevant",
+        "notStarted": "Afventer produktion",
+        "started": "I produktion",
+        "completed": "Produktionen afsluttet",
+        "cancelled": "Produktion aflyst"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "Produktionen startede",
+      "productionCompletedAt": "Produktionen afsluttet",
+      "signatureRequired": "Underskrift påkrævet ved levering",
+      "items": "genstande",
+      "item": "vare",
+      "loading": "Indlæser ordrer...",
+      "empty": "Ingen ordre endnu",
+      "confirm": "Bekræft ordre med support"
+    },
+    "transfer": {
+      "title": "Overfør samtale",
+      "targetAgentLabel": "Målagent *",
+      "targetAgentPlaceholder": "Vælg en agent",
+      "noteLabel": "Overførselsnote (valgfrit)",
+      "notePlaceholder": "For eksempel: kunden har brug for teknisk support...",
+      "cancel": "Annuller",
+      "transferring": "Overfører...",
+      "confirm": "Bekræft overførsel",
+      "alertSelectAgent": "Vælg en agent at overføre denne samtale til.",
+      "alertCurrentAgent": "Du kan ikke overføre samtalen til den aktuelle agent.",
+      "alertSuccess": "Samtale overført til {agent}.",
+      "alertFailed": "Overførslen mislykkedes.",
+      "alertRetry": "Overførslen mislykkedes. Prøv venligst igen senere.",
+      "requestFailed": "Overførselsanmodningen mislykkedes"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "Del",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "Indlæser...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "Kategorier",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "Ofte stillede spørgsmål",
         "pages": "Sider",
         "blog": "Blog",
-        "productsDescription": "Find produkter efter navn eller søgeord.",
+        "productsDescription": "Gennemse kategorier eller filtrér efter størrelse, kørestil og kompatibilitet.",
         "faqDescription": "Find svar på ofte stillede spørgsmål.",
         "pagesDescription": "Find sider efter titel, søgeord eller URL.",
         "blogDescription": "Gennemse blogindlæg og emner."
@@ -1516,28 +1535,32 @@
     "editLastStep": "Gennemgå sidste trin"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "Tidligere anbefalede produkter",
+    "next": "Næste anbefalede produkter",
+    "title": "Anbefalede produkter",
+    "empty": "Ingen anbefalinger endnu",
+    "shopTitle": "Anbefalede produkter",
+    "productDetailTitle": "Du vil måske også kunne lide"
   },
   "search": {
     "placeholder": "Søg...",
     "button": "Søg",
     "popularTitle": "Populære søgninger",
     "popularAriaLabel": "Populære søgninger",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "Anbefalede produkter",
+    "recommendedProductsTitle": "Start med populære valg",
+    "recommendedCategoriesTitle": "Gennemse efter type"
   },
   "shopCategoryMenu": {
     "ariaLabel": "Butikskategorier",
     "children": "Underkategorier",
     "loading": "Indlæser kategorier...",
     "all": "Alle",
-    "empty": "No shop categories are available yet."
+    "productFilter": "Produktfilter",
+    "empty": "No shop categories are available yet.",
+    "view": "Vis",
+    "item": "underkategori",
+    "items": "underkategorier"
   },
   "shopPage": {
     "categoryRailLabel": "Navigation for butikskategorier",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Filtrér hjulsæt, fælge og nav",
+      "description": "Vælg en kategori, hjulstørrelse eller kørestil for at finde passende produkter.",
+      "loading": "Indlæser produktfiltre…",
+      "loadFailed": "Produktfiltrene kunne ikke indlæses.",
+      "retry": "Prøv igen",
+      "reset": "Ryd filtre",
+      "directSearch": "Søg direkte",
+      "viewResults": "Søg efter matchende produkter",
+      "wheelSize": "Hjulstørrelse",
+      "wheelSizeHint": "Vælg samme størrelse til begge hjul, eller indstil for- og baghjul hver for sig.",
+      "sameFrontRear": "Samme størrelse foran og bagpå",
+      "frontWheelSize": "Forhjul",
+      "rearWheelSize": "Baghjul",
+      "ridingUse": "Kørestil",
+      "compatibility": "Kompatibilitet",
+      "tubelessSupport": "Slangeløs kompatibilitet",
+      "tubelessSupported": "Egnet til slangeløs montering",
+      "selected": "Valgt",
+      "notSure": "Jeg er ikke sikker",
+      "fields": {
+        "frontAxle": "Foraksel",
+        "rearAxle": "Bagaksel",
+        "brakeInterface": "Bremsebeslag",
+        "freehubBody": "Friløbskrans"
+      },
+      "empty": "Der er endnu ingen filtre til denne kategori.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain MTB",
+        "bmx": "BMX",
+        "crossCountry": "Crosscountry MTB",
+        "cyclocross": "Crossløb",
+        "dirtJump": "Dirt jump",
+        "downhill": "Downhill MTB",
+        "enduro": "Enduro MTB",
+        "fatBike": "Fatbike",
+        "foldingBike": "Foldecykel",
+        "gravel": "Gravel",
+        "road": "Landevejscykling",
+        "snow": "Cykling på sne",
+        "touringBikepacking": "Touring / bikepacking",
+        "trail": "Trail MTB",
+        "track": "Banecykling",
+        "triathlonTimeTrial": "Triatlon / enkeltstart",
+        "trials": "Trial",
+        "urbanCommuting": "Bycykling"
+      },
+      "addWheelSize": "Tilføj størrelse",
+      "wheelsetsCategory": "Hjulsæt"
     }
   },
   "spokeCalculator": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Del i chat",
       "remove": "Fjern"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "NYT FRA VÆRKSTEDET",
+      "title": "Værkstedsnoter",
+      "description": "Praktiske noter om montering, reparation, målinger og pasform direkte fra værkstedet.",
+      "metaTitle": "Værkstedsfeed | Værkstedsnoter",
+      "metaDescription": "Praktiske noter om montering, reparation, målinger og pasform fra værkstedet."
+    },
+    "states": {
+      "unavailable": "Værkstedsnoterne er midlertidigt utilgængelige.",
+      "loading": "Indlæser værkstedsnoter...",
+      "empty": "Der er endnu ikke udgivet værkstedsnoter.",
+      "upToDate": "Du har set de seneste opdateringer."
+    },
+    "actions": {
+      "retry": "Prøv igen",
+      "loadMore": "Indlæs flere noter",
+      "loadingMore": "Indlæser..."
+    },
+    "accessibility": {
+      "feed": "Værkstedsnoter",
+      "topics": "Indlæggets emner"
+    },
+    "entry": {
+      "mentionedOrUsed": "Nævnt / brugt",
+      "workshopPhoto": "Foto fra værkstedet"
+    },
+    "lightbox": {
+      "label": "Foto fra værkstedet",
+      "close": "Luk",
+      "previousPhoto": "Forrige foto",
+      "nextPhoto": "Næste foto"
     }
   }
 }

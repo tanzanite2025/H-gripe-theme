@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Filtrera hjulpar, fälgar och nav",
+    "description": "Välj en kategori, hjulstorlek eller cykelstil för att hitta produkter som passar.",
+    "loading": "Laddar produktfilter…",
+    "loadFailed": "Det gick inte att läsa in produktfiltren.",
+    "retry": "Försök igen",
+    "reset": "Rensa filter",
+    "directSearch": "Sök direkt",
+    "viewResults": "Sök matchande produkter",
+    "wheelSize": "Hjulstorlek",
+    "wheelSizeHint": "Välj samma storlek fram och bak eller ställ in hjulen separat.",
+    "sameFrontRear": "Samma storlek fram och bak",
+    "frontWheelSize": "Framhjul",
+    "rearWheelSize": "Bakhjul",
+    "ridingUse": "Cykelstil",
+    "compatibility": "Kompatibilitet",
+    "tubelessSupport": "Slanglös kompatibilitet",
+    "tubelessSupported": "Passar för slanglös montering",
+    "selected": "Valt",
+    "notSure": "Jag är osäker",
+    "fields": {
+      "frontAxle": "Framaxel",
+      "rearAxle": "Bakaxel",
+      "brakeInterface": "Bromsinfästning",
+      "freehubBody": "Frihjulskropp"
+    },
+    "empty": "Det finns inga filter för den här kategorin ännu.",
+    "ridingUseLabels": {
+      "allMountain": "All-mountain-MTB",
+      "bmx": "BMX",
+      "crossCountry": "Crosscountry-MTB",
+      "cyclocross": "Cyclocross",
+      "dirtJump": "Dirtjump",
+      "downhill": "Downhill-MTB",
+      "enduro": "Enduro-MTB",
+      "fatBike": "Fatbike",
+      "foldingBike": "Hopfällbar cykel",
+      "gravel": "Gravel",
+      "road": "Landsvägscykling",
+      "snow": "Cykling på snö",
+      "touringBikepacking": "Turer / bikepacking",
+      "trail": "Trail-MTB",
+      "track": "Bancykling",
+      "triathlonTimeTrial": "Triathlon / tempolopp",
+      "trials": "Trial",
+      "urbanCommuting": "Stadscykling"
+    },
+    "addWheelSize": "Lägg till storlek",
+    "wheelsetsCategory": "Hjulset"
   }
 }

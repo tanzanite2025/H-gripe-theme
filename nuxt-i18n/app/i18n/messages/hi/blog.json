@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "सभी",
+    "news": "समाचार",
+    "wheelsbuild": "पहिया निर्माण"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "ब्लॉग",
+      "intro": "अपडेट, घोषणाएँ और उपयोगी लेख।",
+      "metaTitle": "ब्लॉग"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "समाचार",
+      "intro": "उत्पाद अपडेट, घोषणाएँ और संक्षिप्त मार्गदर्शिकाएँ।",
+      "metaTitle": "ब्लॉग · समाचार"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "पहिया निर्माण",
+      "intro": "पहिया बनाने की प्रक्रिया, जाँच और उपयोगी सुझाव।",
+      "metaTitle": "ब्लॉग · पहिया निर्माण"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "ब्लॉग",
+      "metaDescription": "नवीनतम लेख पढ़ें।"
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "और पढ़ें",
+    "openArticle": "लेख खोलें"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "अभी कोई लेख नहीं है।",
+  "notFound": "लेख नहीं मिला।",
+  "availableInOtherLanguages": "अन्य भाषाओं में उपलब्ध",
+  "categoryAriaLabel": "ब्लॉग श्रेणियाँ"
 }

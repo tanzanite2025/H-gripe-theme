@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
+    "close": "チャットを閉じる",
     "collapse": "チャットパネルを折りたたむ",
-    "expand": "チャットパネルを展開",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
-    "whatsapp": "WhatsApp",
-    "email": "Email"
+    "expand": "チャットパネルを展開する",
+    "closeHistory": "閲覧履歴を閉じる",
+    "backToWelcome": "ようこそに戻る",
+    "switchToChat": "チャットに切り替える",
+    "contactViaWhatsApp": "WhatsApp経由で連絡する",
+    "whatsapp": "ワッツアップ",
+    "email": "電子メール"
+  },
+  "attachments": {
+    "title": "チャットに追加",
+    "open": "添付ファイルまたは参照を追加する",
+    "photoLibrary": "電話の画像を送信する",
+    "camera": "写真を撮る",
+    "order": "注文を送信する",
+    "product": "商品を送る"
+  },
+  "productPicker": {
+    "title": "製品を選択してください",
+    "description": "商品を検索してメッセージに追加します。",
+    "placeholder": "製品を検索...",
+    "search": "検索",
+    "searching": "検索中...",
+    "clear": "検索をクリア",
+    "collapse": "製品ピッカーを閉じる",
+    "empty": "製品名、SKU、またはキーワードを入力して検索します。",
+    "noResults": "製品が見つかりませんでした。",
+    "error": "商品検索に失敗しました。もう一度試してください。",
+    "send": "商品を送る",
+    "select": "製品を選択してください"
+  },
+  "productDraft": {
+    "selected": "選択された製品",
+    "remove": "選択した製品を削除する"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "担当者",
+    "customer": "お客様",
+    "unknown": "不明"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "閲覧履歴"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "カスタマーサポートチャット",
+    "title": "こんにちは！",
+    "description": "私たちのチームとチャットしたり、注文を追跡したり、よくある質問で答えを見つけたりしてください。",
+    "onlineTeam": "オンラインサポートチーム",
+    "onlineSummary": "{count} {agentLabel} オンライン · 弊社チームは通常、数分以内に返信します。",
+    "agentSingular": "担当者",
+    "agentPlural": "担当者",
+    "startCta": "開始 — チャット、注文、よくある質問",
+    "continueCta": "続行 — チャット、注文、よくある質問"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "オンライン",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "互換性、仕様、セットアップ、トラブルシューティング",
+      "afterSales": "注文追跡、保証、返品、購入後のヘルプ",
+      "sales": "販売前の質問、価格、見積もり",
+      "default": "サポートとガイダンスについてはチームとチャットしてください"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "オンライン",
+      "busy": "忙しい",
+      "away": "離席中",
+      "offline": "オフライン"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "会話",
+    "emptyConversations": "まだ会話はありません",
+    "noMessages": "メッセージはありません",
+    "refreshConversations": "会話を更新する",
+    "backToList": "会話リストに戻る",
+    "messagePlaceholder": "メッセージを入力してください...",
+    "justNow": "たった今"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "チャット"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "チャット",
+    "products": "製品",
+    "orders": "注文",
+    "test": "試験レポート",
+    "tire": "タイヤ",
+    "faq": "よくある質問",
+    "warranty": "保証",
+    "member": "メンバー",
+    "calculator": "電卓"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "オーダーメイド",
+    "stock": "在庫あり",
+    "mixed": "混合フルフィルメント",
+    "production": "生産",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "該当なし",
+      "notStarted": "生産待ち",
+      "started": "生産中",
+      "completed": "生産完了",
+      "cancelled": "生産中止"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "生産開始",
+    "productionCompletedAt": "生産完了",
+    "signatureRequired": "配達時に署名が必要です",
+    "items": "アイテム",
+    "item": "アイテム",
+    "loading": "注文を読み込んでいます...",
+    "empty": "まだ注文はありません",
+    "confirm": "サポートに注文を確認する"
+  },
+  "transfer": {
+    "title": "会話を転送する",
+    "targetAgentLabel": "対象エージェント *",
+    "targetAgentPlaceholder": "エージェントを選択してください",
+    "noteLabel": "振込メモ（オプション）",
+    "notePlaceholder": "例: 顧客は技術サポートを必要としています...",
+    "cancel": "キャンセル",
+    "transferring": "転送中...",
+    "confirm": "転送の確認",
+    "alertSelectAgent": "この会話を転送するエージェントを選択してください。",
+    "alertCurrentAgent": "会話を現在のエージェントに転送することはできません。",
+    "alertSuccess": "会話は {agent} に転送されました。",
+    "alertFailed": "転送に失敗しました。",
+    "alertRetry": "転送に失敗しました。後でもう一度試してください。",
+    "requestFailed": "転送リクエストが失敗しました"
   }
 }

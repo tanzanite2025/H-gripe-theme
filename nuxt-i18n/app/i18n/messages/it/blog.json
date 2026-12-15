@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Tutti",
+    "news": "Novità",
+    "wheelsbuild": "Assemblaggio ruote"
   },
   "pages": {
     "all": {
       "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
+      "intro": "Aggiornamenti, annunci e articoli utili.",
       "metaTitle": "Blog"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Novità",
+      "intro": "Aggiornamenti sui prodotti, annunci e guide rapide.",
+      "metaTitle": "Blog · Novità"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Assemblaggio ruote",
+      "intro": "Procedure, controlli e consigli pratici per assemblare le ruote.",
+      "metaTitle": "Blog · Assemblaggio ruote"
     },
     "detail": {
       "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaDescription": "Leggi l’ultimo articolo."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Leggi altro",
+    "openArticle": "Leggi l’articolo"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Non ci sono ancora articoli.",
+  "notFound": "Articolo non trovato.",
+  "availableInOtherLanguages": "Disponibile in altre lingue",
+  "categoryAriaLabel": "Categorie del blog"
 }

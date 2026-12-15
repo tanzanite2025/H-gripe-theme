@@ -3,7 +3,7 @@
   "button": "検索",
   "popularTitle": "人気の検索",
   "popularAriaLabel": "人気の検索",
-  "recommendedProducts": "Recommended Products",
-  "recommendedProductsTitle": "Start with popular picks",
-  "recommendedCategoriesTitle": "Browse by type"
+  "recommendedProducts": "おすすめ商品",
+  "recommendedProductsTitle": "人気商品から探す",
+  "recommendedCategoriesTitle": "種類から探す"
 }

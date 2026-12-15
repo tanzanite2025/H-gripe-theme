@@ -1,25 +1,36 @@
 {
   "accountSidebar": {
+    "ariaLabel": "帐户侧边栏",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "运送详情",
+      "title": "地址",
+      "boundary": "这将编辑当前的结帐送货地址。持久帐户地址簿应稍后连接到一个后端源。",
+      "saveToCheckout": "用于结帐",
+      "saved": "结帐送货地址已更新",
+      "fields": {
+        "name": "姓名",
+        "phone": "电话",
+        "address": "详细地址",
+        "city": "城市",
+        "state": "省／州",
+        "zip": "邮政编码",
+        "country": "国家／地区",
+        "selectStateProvince": "选择省／州",
+        "selectCountryFirst": "请先选择国家／地区",
+        "selectCountry": "选择国家／地区"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "准备付款",
+      "title": "购物车"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "去商店",
+      "refresh": "刷新",
+      "retry": "重试"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "账户功能"
     },
     "features": {
       "points": {
@@ -40,23 +51,27 @@
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "当前级别",
+      "progress": "进展",
+      "viewFull": "全员会员中心",
+      "unit": "积分",
+      "progressAriaLabel": "会员等级进度",
+      "discountRate": "折扣率"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "账户中心",
+    "guestTitle": "登录以继续",
+    "memberSubtitle": "积分、心愿单、购物车和结账详细信息都集中在此处。",
+    "guestSubtitle": "此底部导航入口现用于访问您的个人账户。",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "账户摘要",
+      "saved": "已保存",
+      "cart": "购物车"
     },
     "tabs": {
       "ariaLabel": "账户分区",
       "referral": "推荐好友"
     },
-    "memberTitle": "My account",
+    "memberTitle": "我的帐户",
     "referral": {
       "loading": "正在加载推荐中心...",
       "kicker": "推荐好友",
@@ -95,57 +110,58 @@
         "expired": "已过期",
         "revoked": "已撤销",
         "reversed": "已冲正"
-      }
+      },
+      "summaryLabel": "推荐摘要"
     },
     "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
+      "eyebrow": "已保存的产品",
+      "title": "愿望清单",
+      "addAll": "添加全部",
+      "addToCart": "添加到购物车",
+      "missingProduct": "此保存的产品在添加到购物车之前需要产品数据。",
+      "added": "已添加到购物车",
+      "addedAll": "心愿单产品已添加到购物车"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "购买记录",
+      "title": "我的订单",
+      "loading": "正在加载订单...",
+      "emptyTitle": "还没有订单",
+      "emptyDescription": "已完成的购买及其交货详细信息将显示在此处。",
+      "item": "项目",
+      "items": "项目",
+      "loadingDetail": "正在加载订单详细信息...",
+      "shippingAddress": "送货地址",
+      "delivery": "发货",
+      "product": "产品展示",
+      "tracking": "追踪",
+      "loadingTracking": "正在加载...",
+      "viewTracking": "查看更新",
+      "trackingUpdate": "追踪更新",
+      "afterSales": "售后支持",
+      "loadingAfterSales": "正在加载...",
+      "refreshAfterSales": "刷新",
+      "resolution": "分辨率",
+      "returnTracking": "退货追踪",
+      "afterSalesItem": "项目",
+      "quantity": "数量",
+      "reason": "原因",
+      "description": "描述",
+      "submitting": "正在提交...",
+      "submitRequest": "提交请求",
+      "cancelling": "正在取消...",
+      "cancel": "取消订单",
+      "previous": "上一页",
+      "next": "下一页",
+      "loadFailed": "无法加载订单。",
+      "detailFailed": "无法加载订单详细信息。",
+      "afterSalesLoadFailed": "无法加载售后请求。",
+      "afterSalesSubmitFailed": "无法提交售后请求。",
+      "trackingFailed": "跟踪更新尚不可用。",
+      "cancelConfirm": "取消这个订单吗？",
+      "cancelFailed": "该订单无法取消。",
       "status": {
-        "pending": "Pending"
+        "pending": "待定"
       }
     }
   },
@@ -234,44 +250,47 @@
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "全部",
+      "news": "资讯",
+      "wheelsbuild": "轮组制作"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "博客",
+        "intro": "最新动态、公告与实用文章。",
+        "metaTitle": "博客"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "资讯",
+        "intro": "产品更新、公告与实用指南。",
+        "metaTitle": "博客 · 资讯"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "轮组制作",
+        "intro": "轮组编制流程、检查要点与实用技巧。",
+        "metaTitle": "博客 · 轮组制作"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "博客",
+        "metaDescription": "阅读最新文章。"
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "阅读更多",
+      "openArticle": "阅读文章"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "暂无文章。",
+    "notFound": "未找到文章。",
+    "availableInOtherLanguages": "其他语言版本",
+    "categoryAriaLabel": "博客分类"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "首页",
     "guides": "指南",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "博客",
+    "pageSections": "页面栏目",
+    "label": "面包屑导航",
+    "siteSections": "网站栏目"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "加入心愿单",
       "remove": "移除",
       "continueShopping": "继续购物",
-      "checkout": "结账"
+      "checkout": "去结账"
     },
     "empty": {
       "title": "购物车是空的",
@@ -306,7 +325,7 @@
       "estimatedTotal": "预估总计",
       "finalShippingNote": "最终运费会在你选择目的地后使用后台报价计算。"
     },
-    "loading": "Loading cart..."
+    "loading": "正在加载购物车..."
   },
   "chatModal": {
     "actions": {
@@ -355,9 +374,9 @@
       "title": "浏览记录"
     },
     "welcome": {
-      "logoAlt": "our 客服聊天",
+      "logoAlt": "在线客服聊天",
       "title": "你好！",
-      "description": "你可以与我们的团队聊天、查询订单，或在 FAQ 中查找答案。",
+      "description": "你可以与我们的团队聊天、查询订单，或在常见问题中查找答案。",
       "onlineTeam": "在线客服团队",
       "onlineSummary": "当前有 {count}{agentLabel}在线 · 我们通常会在几分钟内回复。",
       "agentSingular": "位客服",
@@ -395,7 +414,7 @@
       "orders": "订单",
       "test": "测试报告",
       "tire": "轮胎",
-      "faq": "FAQ",
+      "faq": "常见问题",
       "warranty": "保修",
       "member": "会员",
       "calculator": "计算器"
@@ -778,7 +797,7 @@
     "share": "分享",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "加载中...",
     "backToHome": "Back to Home",
     "viewAll": "查看全部",
     "explore": "探索",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "商品分类",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "常见问题",
         "pages": "页面",
         "blog": "博客",
-        "productsDescription": "按商品名称或关键词查找商品。",
+        "productsDescription": "按分类、轮径、骑行场景和兼容规格查找商品。",
         "faqDescription": "搜索常见问题及其解答。",
         "pagesDescription": "按标题、关键词或网址查找页面。",
         "blogDescription": "浏览博客文章与分类主题。"
@@ -1516,20 +1535,20 @@
     "editLastStep": "返回检查最后一步"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "上一组推荐商品",
+    "next": "下一组推荐商品",
+    "title": "推荐商品",
+    "empty": "暂无推荐商品",
+    "shopTitle": "推荐商品",
+    "productDetailTitle": "你可能也喜欢"
   },
   "search": {
     "placeholder": "搜索...",
     "button": "搜索",
     "popularTitle": "热门搜索",
     "popularAriaLabel": "热门搜索",
-    "recommendedProducts": "推荐产品",
-    "recommendedProductsTitle": "从热门选择开始",
+    "recommendedProducts": "推荐商品",
+    "recommendedProductsTitle": "从热门精选开始",
     "recommendedCategoriesTitle": "按类型浏览"
   },
   "shopCategoryMenu": {
@@ -1537,7 +1556,11 @@
     "children": "子分类",
     "loading": "正在加载分类...",
     "empty": "暂时没有可用商品分类。",
-    "all": "全部"
+    "all": "全部",
+    "productFilter": "商品筛选器",
+    "view": "查看",
+    "item": "个子分类",
+    "items": "个子分类"
   },
   "shopPage": {
     "categoryRailLabel": "商品分类导航",
@@ -1565,7 +1588,7 @@
     "categories": "商品分类",
     "categoriesPlaceholder": "商品分类树（待实现）",
     "quickSearch": "快速搜索",
-    "productSearch": "商品搜索",
+    "productSearch": "查找商品",
     "searchProductPlaceholder": "输入商品名称...",
     "searchProducts": "搜索商品",
     "search": "Search",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "轮组、轮圈与花鼓筛选",
+      "description": "按商品分类、轮径、骑行场景和兼容规格筛选。",
+      "loading": "正在加载筛选项…",
+      "loadFailed": "暂时无法加载筛选项。",
+      "retry": "重试",
+      "reset": "清除筛选",
+      "directSearch": "直接搜索",
+      "viewResults": "按匹配搜索",
+      "wheelSize": "轮径",
+      "wheelSizeHint": "可选择前后轮同一轮径，也可分别选择前轮和后轮。",
+      "sameFrontRear": "前后轮同尺寸",
+      "frontWheelSize": "前轮",
+      "rearWheelSize": "后轮",
+      "ridingUse": "骑行场景",
+      "compatibility": "兼容规格",
+      "tubelessSupport": "真空胎支持",
+      "tubelessSupported": "支持真空胎",
+      "selected": "已选",
+      "notSure": "我不清楚",
+      "fields": {
+        "frontAxle": "前轴接口",
+        "rearAxle": "后轴接口",
+        "brakeInterface": "刹车接口",
+        "freehubBody": "塔基"
+      },
+      "empty": "当前分类暂时没有可用的筛选项。",
+      "ridingUseLabels": {
+        "allMountain": "山地全能 AM",
+        "bmx": "BMX 小轮车",
+        "crossCountry": "山地越野 XC",
+        "cyclocross": "公路越野 CX",
+        "dirtJump": "土坡跳跃",
+        "downhill": "山地下坡 DH",
+        "enduro": "山地耐力 Enduro",
+        "fatBike": "胖胎骑行",
+        "foldingBike": "折叠车骑行",
+        "gravel": "Gravel 碎石骑行",
+        "road": "公路骑行",
+        "snow": "雪地骑行",
+        "touringBikepacking": "旅行 / Bikepacking",
+        "trail": "山地林道 Trail",
+        "track": "场地骑行",
+        "triathlonTimeTrial": "铁人三项 / 计时赛",
+        "trials": "攀爬骑行",
+        "urbanCommuting": "城市通勤"
+      },
+      "addWheelSize": "添加轮径",
+      "wheelsetsCategory": "轮组"
     }
   },
   "spokeCalculator": {
@@ -1734,7 +1807,7 @@
     "closeAriaLabel": "关闭心愿单",
     "loading": "正在加载心愿单...",
     "productImageAlt": "产品图片",
-    "productFallback": "产品",
+    "productFallback": "商品",
     "empty": {
       "title": "心愿单是空的",
       "description": "把喜欢的产品保存到心愿单，之后就能快速找到并分享。"
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "分享到聊天",
       "remove": "移除"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "工坊动态",
+      "title": "工坊记录",
+      "description": "来自工坊现场的真实装配、维修、测量与适配记录。",
+      "metaTitle": "工坊动态｜工坊记录",
+      "metaDescription": "来自工坊现场的真实装配、维修、测量与适配记录。"
+    },
+    "states": {
+      "unavailable": "工坊记录暂时无法加载。",
+      "loading": "正在加载工坊记录...",
+      "empty": "暂时还没有发布工坊记录。",
+      "upToDate": "已显示全部内容。"
+    },
+    "actions": {
+      "retry": "重试",
+      "loadMore": "加载更多记录",
+      "loadingMore": "正在加载..."
+    },
+    "accessibility": {
+      "feed": "工坊记录",
+      "topics": "记录主题"
+    },
+    "entry": {
+      "mentionedOrUsed": "提及／使用的产品",
+      "workshopPhoto": "工坊现场照片"
+    },
+    "lightbox": {
+      "label": "工坊照片",
+      "close": "关闭",
+      "previousPhoto": "上一张照片",
+      "nextPhoto": "下一张照片"
     }
   }
 }

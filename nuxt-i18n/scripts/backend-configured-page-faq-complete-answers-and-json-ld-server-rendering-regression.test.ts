@@ -41,7 +41,6 @@ for (const locale of ['en', 'zh_cn']) {
     '/company/about/hole-patterns',
     '/company/global-partners',
     '/tools/dynamic-tire-pressure-calculator',
-    '/tools/tire-rim-width-compatibility-engine',
     '/tools/schwalbe-tire-selector',
     '/technology/rim-test-report',
     '/technology/wheelset-test-report',

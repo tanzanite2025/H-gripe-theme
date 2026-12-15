@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "NYT FRA VÆRKSTEDET",
+    "title": "Værkstedsnoter",
+    "description": "Praktiske noter om montering, reparation, målinger og pasform direkte fra værkstedet.",
+    "metaTitle": "Værkstedsfeed | Værkstedsnoter",
+    "metaDescription": "Praktiske noter om montering, reparation, målinger og pasform fra værkstedet."
+  },
+  "states": {
+    "unavailable": "Værkstedsnoterne er midlertidigt utilgængelige.",
+    "loading": "Indlæser værkstedsnoter...",
+    "empty": "Der er endnu ikke udgivet værkstedsnoter.",
+    "upToDate": "Du har set de seneste opdateringer."
+  },
+  "actions": {
+    "retry": "Prøv igen",
+    "loadMore": "Indlæs flere noter",
+    "loadingMore": "Indlæser..."
+  },
+  "accessibility": {
+    "feed": "Værkstedsnoter",
+    "topics": "Indlæggets emner"
+  },
+  "entry": {
+    "mentionedOrUsed": "Nævnt / brugt",
+    "workshopPhoto": "Foto fra værkstedet"
+  },
+  "lightbox": {
+    "label": "Foto fra værkstedet",
+    "close": "Luk",
+    "previousPhoto": "Forrige foto",
+    "nextPhoto": "Næste foto"
+  }
+}

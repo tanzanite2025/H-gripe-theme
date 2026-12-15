@@ -16,7 +16,7 @@ import (
 	"gorm.io/gorm/logger"
 )
 
-func TestWheelsetSpokeLacingTopologyToolsRouteMigrationPreservesFAQContentAndPublishesOnlyTranslatedLocales(t *testing.T) {
+func TestWheelsetSpokeLacingTopologyToolsRouteMigrationPreservesFAQContentAcrossLocales(t *testing.T) {
 	manifestData, err := os.ReadFile("../../../nuxt-i18n/public/storefront-route-manifest.json")
 	require.NoError(t, err)
 	manifest, err := decodeRouteManifest(manifestData)
@@ -53,17 +53,13 @@ func TestWheelsetSpokeLacingTopologyToolsRouteMigrationPreservesFAQContentAndPub
 		require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedPage).Error)
 		assert.Equal(t, "Existing topology title", preservedPage.Title)
 		assert.Equal(t, "guides", preservedPage.Domain)
-		if locale == "en" || locale == "zh_cn" {
-			assert.Equal(t, newRoutePath, preservedPage.RoutePath)
-			assert.Equal(t, FAQRouteStatusCurrent, preservedPage.RouteStatus)
-			pageData, err := faqService.GetPublicPageDataByRoutePath(newRoutePath, locale)
-			require.NoError(t, err)
-			require.Len(t, pageData.Items, 1)
-			assert.Equal(t, preservedFAQ.Question, pageData.Items[0].Question)
-		} else {
-			assert.Equal(t, FAQRouteStatusStale, preservedPage.RouteStatus)
-		}
-		_, err := faqService.GetPublicPageDataByRoutePath(oldRoutePath, locale)
+		assert.Equal(t, newRoutePath, preservedPage.RoutePath)
+		assert.Equal(t, FAQRouteStatusCurrent, preservedPage.RouteStatus)
+		pageData, err := faqService.GetPublicPageDataByRoutePath(newRoutePath, locale)
+		require.NoError(t, err)
+		require.Len(t, pageData.Items, 1)
+		assert.Equal(t, preservedFAQ.Question, pageData.Items[0].Question)
+		_, err = faqService.GetPublicPageDataByRoutePath(oldRoutePath, locale)
 		assert.Error(t, err, "Retired public URLs must not resolve to FAQ pages")
 	}
 

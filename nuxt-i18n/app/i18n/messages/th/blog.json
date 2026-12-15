@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "ทั้งหมด",
+    "news": "ข่าวสาร",
+    "wheelsbuild": "การประกอบล้อ"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "บล็อก",
+      "intro": "อัปเดต ประกาศ และบทความที่เป็นประโยชน์",
+      "metaTitle": "บล็อก"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "ข่าวสาร",
+      "intro": "อัปเดตผลิตภัณฑ์ ประกาศ และคู่มือฉบับย่อ",
+      "metaTitle": "บล็อก · ข่าวสาร"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "การประกอบล้อ",
+      "intro": "ขั้นตอนการประกอบล้อ การตรวจสอบ และเคล็ดลับที่นำไปใช้ได้จริง",
+      "metaTitle": "บล็อก · การประกอบล้อ"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "บล็อก",
+      "metaDescription": "อ่านบทความล่าสุด"
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "อ่านเพิ่มเติม",
+    "openArticle": "เปิดบทความ"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "ยังไม่มีบทความ",
+  "notFound": "ไม่พบบทความ",
+  "availableInOtherLanguages": "มีให้อ่านในภาษาอื่น",
+  "categoryAriaLabel": "หมวดหมู่บล็อก"
 }

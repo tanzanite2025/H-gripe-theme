@@ -1,8 +1,21 @@
 {
+  "ariaLabel": "Account sidebar",
   "addresses": {
     "eyebrow": "Shipping details",
     "title": "Address",
     "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
+    "fields": {
+      "name": "Name",
+      "phone": "Phone",
+      "address": "Address",
+      "city": "City",
+      "state": "State / province",
+      "zip": "Postal code",
+      "country": "Country",
+      "selectStateProvince": "Select state / province",
+      "selectCountryFirst": "Select country first",
+      "selectCountry": "Select country"
+    },
     "saveToCheckout": "Use for checkout",
     "saved": "Checkout shipping address updated"
   },
@@ -16,9 +29,7 @@
     "retry": "Retry"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "Account features"
   },
   "features": {
     "points": {
@@ -39,8 +50,11 @@
     }
   },
   "points": {
+    "unit": "pts",
     "currentLevel": "Current level",
     "progress": "Progress",
+    "progressAriaLabel": "Membership progress",
+    "discountRate": "Discount rate",
     "viewFull": "Full membership center"
   },
   "kicker": "Account Hub",
@@ -48,6 +62,7 @@
   "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
   "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
   "summary": {
+    "ariaLabel": "Account summary",
     "saved": "Saved",
     "cart": "Cart"
   },
@@ -57,6 +72,7 @@
   },
   "memberTitle": "My account",
   "referral": {
+    "summaryLabel": "Referral summary",
     "loading": "Loading your referral center...",
     "kicker": "Refer a friend",
     "title": "Share your referral code",

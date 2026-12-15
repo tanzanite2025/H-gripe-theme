@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "WORKBENCH FEED",
+    "title": "Workshop notes",
+    "description": "Real assembly, repair, measurements, and fitment notes from the workshop floor.",
+    "metaTitle": "Workbench Feed | Workshop notes",
+    "metaDescription": "Real workshop assembly, repair, measurement, and fitment notes."
+  },
+  "states": {
+    "unavailable": "Workshop notes are temporarily unavailable.",
+    "loading": "Loading workshop notes...",
+    "empty": "No workshop notes have been published yet.",
+    "upToDate": "You are up to date."
+  },
+  "actions": {
+    "retry": "Retry",
+    "loadMore": "Load more notes",
+    "loadingMore": "Loading..."
+  },
+  "accessibility": {
+    "feed": "Workshop notes",
+    "topics": "Entry topics"
+  },
+  "entry": {
+    "mentionedOrUsed": "Mentioned / used",
+    "workshopPhoto": "Workshop photo"
+  },
+  "lightbox": {
+    "label": "Workshop photo",
+    "close": "Close",
+    "previousPhoto": "Previous photo",
+    "nextPhoto": "Next photo"
+  }
+}

@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "खाता साइडबार",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "शिपिंग विवरण",
+      "title": "पता",
+      "boundary": "यह वर्तमान चेकआउट शिपिंग पते को संपादित करता है। एक सतत खाता पता पुस्तिका को बाद में एक बैकएंड स्रोत से कनेक्ट करना चाहिए।",
+      "saveToCheckout": "चेकआउट के लिए उपयोग करें",
+      "saved": "चेकआउट शिपिंग पता अपडेट किया गया",
+      "fields": {
+        "name": "नाम",
+        "phone": "फ़ोन",
+        "address": "पता",
+        "city": "शहर",
+        "state": "राज्य / प्रांत",
+        "zip": "डाक कोड",
+        "country": "देश",
+        "selectStateProvince": "राज्य / प्रांत चुनें",
+        "selectCountryFirst": "पहले देश चुनें",
+        "selectCountry": "देश चुनें"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "भुगतान करने को तैयार",
+      "title": "गाड़ी"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "दुकान पर जाओ",
+      "refresh": "ताज़ा करें",
+      "retry": "पुनः प्रयास करें"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "खाता सुविधाएँ"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "अंक",
+        "desc": "सदस्यता स्तर और अंक संतुलन"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "इच्छा सूची",
+        "desc": "सहेजे गए उत्पाद और त्वरित ऐड-टू-कार्ट"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "गाड़ी",
+        "desc": "उत्पादों की समीक्षा करें और तेजी से चेकआउट करें"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "पते",
+        "desc": "चेकआउट के लिए शिपिंग विवरण तैयार करें"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "वर्तमान स्तर",
+      "progress": "प्रगति",
+      "viewFull": "पूर्ण सदस्यता केंद्र",
+      "unit": "अंक",
+      "progressAriaLabel": "सदस्यता स्तर की प्रगति",
+      "discountRate": "छूट दर"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "खाता हब",
+    "guestTitle": "जारी रखने के लिए साइन इन करें",
+    "memberSubtitle": "पॉइंट, इच्छा सूची, कार्ट और चेकआउट विवरण यहां समूहीकृत किए गए हैं।",
+    "guestSubtitle": "यह डॉक शॉर्टकट आपका निजी खाता क्षेत्र खोलता है।",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "खाता सारांश",
+      "saved": "सहेजा गया",
+      "cart": "गाड़ी"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "खाता अनुभाग",
+      "referral": "किसी मित्र का संदर्भ लें"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "मेरा खाता",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "आपका रेफरल केंद्र लोड हो रहा है...",
+      "kicker": "किसी मित्र का संदर्भ लें",
+      "title": "अपना रेफरल कोड साझा करें",
+      "description": "अपना अद्वितीय कोड मित्रों के साथ साझा करें. पंजीकरण अंक नए खाते के नियमित अंक शेष में जोड़े जाते हैं।",
+      "yourCode": "आपका रेफरल कोड",
+      "codeGeneratedNote": "इस खाते के लिए आपका अद्वितीय रेफरल कोड स्वचालित रूप से उत्पन्न होता है। पंजीकरण अंक आपके नियमित अंक शेष में जोड़े जाते हैं और अलग से ट्रैक नहीं किए जाते हैं।",
+      "copy": "रेफरल लिंक कॉपी करें",
+      "share": "किसी मित्र को आमंत्रित करें",
+      "invitationLink": "आपका आमंत्रण लिंक",
+      "copyFailed": "किसी मित्र को भेजने के लिए ऊपर दिए गए आमंत्रण लिंक को चुनें और कॉपी करें।",
+      "copied": "रेफ़रल लिंक कॉपी किया गया",
+      "invited": "आमंत्रित",
+      "successful": "सफल",
+      "pendingPoints": "लंबित सन्दर्भदाता पुरस्कार",
+      "settledPoints": "तय किया गया रेफरर इनाम",
+      "registrationPointsRule": "{points} अंक पंजीकरण के तुरंत बाद एक नए खाते में जमा कर दिए जाते हैं और नियमित अंक बने रहते हैं।",
+      "ruleSummary": "{days} दिनों की प्रतीक्षा अवधि समाप्त होने और ऑर्डर डिलीवर होने पर आपको {points} अंक मिलेंगे।",
+      "ruleFallback": "पुरस्कार वर्तमान रेफरल कार्यक्रम नियमों का पालन करते हैं।",
+      "historyKicker": "गतिविधि",
+      "historyTitle": "रेफरल इतिहास",
+      "empty": "आपका पहला रेफरल यहां दिखाई देगा.",
+      "newCustomer": "नया ग्राहक",
+      "disabledTitle": "रेफरल सेंटर रुका हुआ है",
+      "disabledDescription": "यह प्रोग्राम अभी उपलब्ध नहीं है. आपका खाता और अंक अपरिवर्तित रहेंगे।",
+      "signInTitle": "अपना रेफरल कोड देखने के लिए साइन इन करें",
+      "signInDescription": "साइन इन करने के बाद आपका रेफरल कोड और शेयरिंग लिंक उपलब्ध है।",
+      "signIn": "साइन इन करें",
+      "loadFailed": "रेफ़रल डेटा लोड नहीं किया जा सका.",
+      "awaitingOrder": "पहले ऑर्डर का इंतजार है",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "लंबित",
+        "ordered": "आदेश का भुगतान किया गया",
+        "vesting": "ठंडा होना",
+        "settled": "बसे",
+        "expired": "समाप्त हो गया",
+        "revoked": "निरस्त किया गया",
+        "reversed": "उलटा"
+      },
+      "summaryLabel": "रेफ़रल सारांश"
+    },
+    "wishlist": {
+      "eyebrow": "सहेजे गए उत्पाद",
+      "title": "इच्छा सूची",
+      "addAll": "सभी जोड़ें",
+      "addToCart": "कार्ट में जोड़ें",
+      "missingProduct": "इस सहेजे गए उत्पाद को कार्ट में जोड़ने से पहले उत्पाद डेटा की आवश्यकता होती है।",
+      "added": "कार्ट में जोड़ा गया",
+      "addedAll": "इच्छा सूची उत्पाद कार्ट में जोड़े गए"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "खरीद इतिहास",
+      "title": "मेरे आदेश",
+      "loading": "ऑर्डर लोड हो रहे हैं...",
+      "emptyTitle": "अभी तक कोई आदेश नहीं",
+      "emptyDescription": "पूरी की गई खरीदारी उनके डिलीवरी विवरण के साथ यहां दिखाई देगी।",
+      "item": "आइटम",
+      "items": "आइटम",
+      "loadingDetail": "ऑर्डर विवरण लोड हो रहा है...",
+      "shippingAddress": "शिपिंग पता",
+      "delivery": "डिलिवरी",
+      "product": "उत्पाद",
+      "tracking": "ट्रैकिंग",
+      "loadingTracking": "लोड हो रहा है...",
+      "viewTracking": "अपडेट देखें",
+      "trackingUpdate": "ट्रैकिंग अद्यतन",
+      "afterSales": "बिक्री के बाद समर्थन",
+      "loadingAfterSales": "लोड हो रहा है...",
+      "refreshAfterSales": "ताज़ा करें",
+      "resolution": "संकल्प",
+      "returnTracking": "वापसी ट्रैकिंग",
+      "afterSalesItem": "वस्तु",
+      "quantity": "मात्रा",
+      "reason": "कारण",
+      "description": "विवरण",
+      "submitting": "सबमिट किया जा रहा है...",
+      "submitRequest": "अनुरोध सबमिट करें",
+      "cancelling": "रद्द किया जा रहा है...",
+      "cancel": "ऑर्डर रद्द करें",
+      "previous": "पिछला पृष्ठ",
+      "next": "अगला पेज",
+      "loadFailed": "ऑर्डर लोड नहीं किये जा सके.",
+      "detailFailed": "ऑर्डर विवरण लोड नहीं किया जा सका.",
+      "afterSalesLoadFailed": "बिक्री के बाद के अनुरोध लोड नहीं किए जा सके.",
+      "afterSalesSubmitFailed": "बिक्री के बाद का अनुरोध सबमिट नहीं किया जा सका.",
+      "trackingFailed": "ट्रैकिंग अपडेट अभी उपलब्ध नहीं हैं.",
+      "cancelConfirm": "यह आदेश रद्द करें?",
+      "cancelFailed": "यह आदेश रद्द नहीं किया जा सका.",
       "status": {
-        "pending": "Pending"
+        "pending": "लंबित"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "हम आपकी गोपनीयता को गंभीरता से लेते हैं। सभी कनेक्शन एन्क्रिप्टेड हैं और आपका डेटा आपका ही रहता है।",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "पुनः स्वागत है! साइन इन करने के लिए एक विधि चुनें:",
+      "register": "कुछ ही सेकंड में खाता बनाएं:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "या ईमेल के साथ"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "उपयोगकर्ता नाम",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "referralCode": "रेफरल कोड (वैकल्पिक)",
+      "referralCodePlaceholder": "किसी मित्र का रेफ़रल कोड दर्ज करें",
+      "referralCodeHint": "जब आप पंजीकरण के बाद साइन इन करते हैं तो कोड लागू होता है।",
+      "rememberMe": "मुझे याद करो"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "साइन-इन संवाद बंद करें",
+      "signIn": "साइन इन करें",
+      "signUp": "साइन अप करें",
+      "signingIn": "साइन इन किया जा रहा है...",
+      "signingUp": "साइन अप किया जा रहा है...",
+      "continueWithGoogle": "Google के साथ जारी रखें"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "कोई खाता नहीं है?",
+      "hasAccount": "क्या आपके पास पहले से ही एक खाता है?",
+      "signUpHere": "यहां साइन अप करें",
+      "signInHere": "यहां साइन इन करें"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "साइन इन किया गया",
+      "loginMessage": "आपका खाता डेटा समन्वयित कर दिया गया है. जारी रखने के लिए नीचे क्लिक करें.",
+      "googleLoginMessage": "आपका Google खाता साइन इन है और आपका डेटा सिंक हो गया है।",
+      "loginCta": "ठीक है, वापस आ जाओ",
+      "registerTitle": "खाता बनाया गया",
+      "registerMessage": "आपका अकाउंट बन गया है. साइन इन करने और वापस लौटने के लिए नीचे क्लिक करें।",
+      "registerCta": "अभी साइन इन करें"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "कृपया एक वैध ईमेल पता दर्ज करें.",
+      "passwordMin": "पासवर्ड कम से कम 8 अक्षर का होना चाहिए.",
+      "passwordUppercase": "पासवर्ड में कम से कम एक बड़ा अक्षर शामिल होना चाहिए."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "लॉगिन विफल. कृपया पुन: प्रयास करें।",
+      "registrationFailed": "पंजीकरण विफल रहा. कृपया पुन: प्रयास करें।",
+      "googleLoginFailed": "Google साइन-इन विफल रहा. कृपया पुन: प्रयास करें।",
+      "googleInitFailed": "Google साइन-इन प्रारंभ नहीं किया जा सका. कृपया पुन: प्रयास करें।"
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "सभी",
+      "news": "समाचार",
+      "wheelsbuild": "पहिया निर्माण"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "ब्लॉग",
+        "intro": "अपडेट, घोषणाएँ और उपयोगी लेख।",
+        "metaTitle": "ब्लॉग"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "समाचार",
+        "intro": "उत्पाद अपडेट, घोषणाएँ और संक्षिप्त मार्गदर्शिकाएँ।",
+        "metaTitle": "ब्लॉग · समाचार"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "पहिया निर्माण",
+        "intro": "पहिया बनाने की प्रक्रिया, जाँच और उपयोगी सुझाव।",
+        "metaTitle": "ब्लॉग · पहिया निर्माण"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "ब्लॉग",
+        "metaDescription": "नवीनतम लेख पढ़ें।"
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "और पढ़ें",
+      "openArticle": "लेख खोलें"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "अभी कोई लेख नहीं है।",
+    "notFound": "लेख नहीं मिला।",
+    "availableInOtherLanguages": "अन्य भाषाओं में उपलब्ध",
+    "categoryAriaLabel": "ब्लॉग श्रेणियाँ"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "मुखपृष्ठ",
     "guides": "मार्गदर्शिकाएँ",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "ब्लॉग",
+    "pageSections": "पृष्ठ अनुभाग",
+    "label": "नेविगेशन पथ",
+    "siteSections": "साइट अनुभाग"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "विशलिस्ट में जोड़ें",
       "remove": "हटाएं",
       "continueShopping": "खरीदारी जारी रखें",
-      "checkout": "चेकआउट"
+      "checkout": "चेकआउट करें"
     },
     "empty": {
       "title": "आपका कार्ट खाली है",
@@ -306,136 +325,136 @@
       "estimatedTotal": "अनुमानित कुल",
       "finalShippingNote": "गंतव्य चुनने के बाद अंतिम शिपिंग backend quote से तय होगी।"
     },
-    "loading": "Loading cart..."
+    "loading": "कार्ट लोड हो रहा है..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
-      "collapse": "चैट पैनल छोटा करें",
-      "expand": "चैट पैनल विस्तृत करें",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+      "close": "चैट बंद करें",
+      "collapse": "चैट पैनल को संक्षिप्त करें",
+      "expand": "चैट पैनल का विस्तार करें",
+      "closeHistory": "ब्राउज़िंग इतिहास बंद करें",
+      "backToWelcome": "स्वागत के लिए वापस",
+      "switchToChat": "चैट पर स्विच करें",
+      "contactViaWhatsApp": "व्हाट्सएप के माध्यम से संपर्क करें",
+      "whatsapp": "व्हाट्सएप",
+      "email": "ईमेल"
+    },
+    "attachments": {
+      "title": "चैट में जोड़ें",
+      "open": "अनुलग्नक या संदर्भ जोड़ें",
+      "photoLibrary": "फ़ोन छवि भेजें",
+      "camera": "फ़ोटो लें",
+      "order": "आदेश भेजें",
+      "product": "उत्पाद भेजें"
+    },
+    "productPicker": {
+      "title": "एक उत्पाद चुनें",
+      "description": "कोई उत्पाद खोजें और उसे अपने संदेश में जोड़ें।",
+      "placeholder": "उत्पाद खोजें...",
+      "search": "खोजें",
+      "searching": "खोज रहे हैं...",
+      "clear": "स्पष्ट खोज",
+      "collapse": "उत्पाद चयनकर्ता बंद करें",
+      "empty": "खोजने के लिए उत्पाद का नाम, SKU या कीवर्ड दर्ज करें।",
+      "noResults": "कोई उत्पाद नहीं मिला.",
+      "error": "उत्पाद खोज विफल रही. कृपया पुन: प्रयास करें।",
+      "send": "उत्पाद भेजें",
+      "select": "उत्पाद चुनें"
+    },
+    "productDraft": {
+      "selected": "चयनित उत्पाद",
+      "remove": "चयनित उत्पाद हटाएँ"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "एजेंट",
+      "customer": "ग्राहक",
+      "unknown": "अज्ञात"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "ब्राउज़िंग इतिहास"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "ग्राहक सहायता चैट",
+      "title": "नमस्ते!",
+      "description": "हमारी टीम के साथ चैट करें, अपने ऑर्डर ट्रैक करें, या हमारे FAQ में उत्तर खोजें।",
+      "onlineTeam": "ऑनलाइन सहायता टीम",
+      "onlineSummary": "{count} {agentLabel} ऑनलाइन · हमारी टीम आमतौर पर कुछ ही मिनटों में जवाब देती है।",
+      "agentSingular": "एजेंट",
+      "agentPlural": "एजेंट",
+      "startCta": "प्रारंभ - चैट, ऑर्डर और अक्सर पूछे जाने वाले प्रश्न",
+      "continueCta": "जारी रखें - चैट, ऑर्डर और अक्सर पूछे जाने वाले प्रश्न"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "ऑनलाइन",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "संगतता, विशिष्टताएँ, सेटअप और समस्या निवारण",
+        "afterSales": "ऑर्डर ट्रैकिंग, वारंटी, रिटर्न और खरीदारी के बाद सहायता",
+        "sales": "बिक्री-पूर्व प्रश्न, मूल्य निर्धारण और उद्धरण",
+        "default": "सहायता और मार्गदर्शन के लिए हमारी टीम से चैट करें"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "ऑनलाइन",
+        "busy": "व्यस्त",
+        "away": "अनुपस्थित",
+        "offline": "ऑफ़लाइन"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "बातचीत",
+      "emptyConversations": "अभी तक कोई बातचीत नहीं",
+      "noMessages": "कोई संदेश नहीं",
+      "refreshConversations": "बातचीत ताज़ा करें",
+      "backToList": "वार्तालाप सूची पर वापस जाएँ",
+      "messagePlaceholder": "एक संदेश टाइप करें...",
+      "justNow": "अभी अभी"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "चैट"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "बातचीत",
+      "products": "उत्पाद",
+      "orders": "आदेश",
+      "test": "परीक्षण रिपोर्ट",
+      "tire": "टायर",
+      "faq": "अक्सर पूछे जाने वाले प्रश्न",
+      "warranty": "वारंटी",
+      "member": "सदस्य",
+      "calculator": "कैलकुलेटर"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "ऑर्डर पर बनाया गया",
+      "stock": "स्टॉक में",
+      "mixed": "मिश्रित पूर्ति",
+      "production": "उत्पादन",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "लागू नहीं",
+        "notStarted": "उत्पादन की प्रतीक्षा है",
+        "started": "उत्पादन में",
+        "completed": "उत्पादन पूरा हुआ",
+        "cancelled": "उत्पादन रद्द कर दिया गया"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "उत्पादन शुरू हुआ",
+      "productionCompletedAt": "उत्पादन पूरा हुआ",
+      "signatureRequired": "डिलीवरी के समय हस्ताक्षर आवश्यक है",
+      "items": "आइटम",
+      "item": "आइटम",
+      "loading": "ऑर्डर लोड हो रहे हैं...",
+      "empty": "अभी तक कोई आदेश नहीं",
+      "confirm": "समर्थन के साथ आदेश की पुष्टि करें"
+    },
+    "transfer": {
+      "title": "बातचीत स्थानांतरित करें",
+      "targetAgentLabel": "लक्ष्य एजेंट*",
+      "targetAgentPlaceholder": "एक एजेंट चुनें",
+      "noteLabel": "स्थानांतरण नोट (वैकल्पिक)",
+      "notePlaceholder": "उदाहरण के लिए: ग्राहक को तकनीकी सहायता की आवश्यकता है...",
+      "cancel": "रद्द करें",
+      "transferring": "स्थानांतरित किया जा रहा है...",
+      "confirm": "स्थानांतरण की पुष्टि करें",
+      "alertSelectAgent": "इस वार्तालाप को स्थानांतरित करने के लिए एक एजेंट का चयन करें।",
+      "alertCurrentAgent": "आप वार्तालाप को वर्तमान एजेंट को स्थानांतरित नहीं कर सकते.",
+      "alertSuccess": "बातचीत {agent} पर स्थानांतरित कर दी गई।",
+      "alertFailed": "स्थानांतरण विफल रहा.",
+      "alertRetry": "स्थानांतरण विफल रहा. कृपया बाद में पुन: प्रयास करें।",
+      "requestFailed": "स्थानांतरण अनुरोध विफल रहा"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "साझा करें",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "लोड हो रहा है...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "श्रेणियाँ",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "अक्सर पूछे जाने वाले प्रश्न",
         "pages": "पृष्ठ",
         "blog": "ब्लॉग",
-        "productsDescription": "नाम या कीवर्ड से उत्पाद खोजें।",
+        "productsDescription": "श्रेणियाँ देखें या आकार, राइडिंग शैली और अनुकूलता के अनुसार फ़िल्टर करें।",
         "faqDescription": "सामान्य प्रश्नों के उत्तर खोजें।",
         "pagesDescription": "शीर्षक, कीवर्ड या URL से पृष्ठ खोजें।",
         "blogDescription": "ब्लॉग लेख और विषय देखें।"
@@ -1516,28 +1535,32 @@
     "editLastStep": "अंतिम चरण की समीक्षा करें"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "पिछले सुझाए गए उत्पाद",
+    "next": "अगले सुझाए गए उत्पाद",
+    "title": "सुझाए गए उत्पाद",
+    "empty": "अभी तक कोई सुझाव नहीं",
+    "shopTitle": "सुझाए गए उत्पाद",
+    "productDetailTitle": "आपको यह भी पसंद आ सकता है"
   },
   "search": {
     "placeholder": "खोजें...",
     "button": "खोजें",
     "popularTitle": "लोकप्रिय खोजें",
     "popularAriaLabel": "लोकप्रिय खोजें",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "सुझाए गए उत्पाद",
+    "recommendedProductsTitle": "लोकप्रिय विकल्पों से शुरुआत करें",
+    "recommendedCategoriesTitle": "प्रकार के अनुसार देखें"
   },
   "shopCategoryMenu": {
     "ariaLabel": "दुकान श्रेणियाँ",
     "children": "उपश्रेणियाँ",
     "loading": "श्रेणियाँ लोड हो रही हैं...",
     "all": "सभी",
-    "empty": "No shop categories are available yet."
+    "productFilter": "उत्पाद फ़िल्टर",
+    "empty": "No shop categories are available yet.",
+    "view": "देखें",
+    "item": "उपश्रेणी",
+    "items": "उपश्रेणियाँ"
   },
   "shopPage": {
     "categoryRailLabel": "दुकान श्रेणी नेविगेशन",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "व्हीलसेट, रिम और हब फ़िल्टर करें",
+      "description": "मेल खाते उत्पाद खोजने के लिए श्रेणी, पहिए का आकार या राइडिंग शैली चुनें।",
+      "loading": "उत्पाद फ़िल्टर लोड हो रहे हैं…",
+      "loadFailed": "उत्पाद फ़िल्टर लोड नहीं हो सके।",
+      "retry": "फिर से कोशिश करें",
+      "reset": "फ़िल्टर साफ़ करें",
+      "directSearch": "सीधे खोजें",
+      "viewResults": "मेल खाने वाले उत्पाद खोजें",
+      "wheelSize": "पहिए का आकार",
+      "wheelSizeHint": "दोनों पहियों के लिए एक जैसा आकार चुनें या आगे और पीछे का आकार अलग-अलग तय करें।",
+      "sameFrontRear": "आगे और पीछे एक जैसा आकार",
+      "frontWheelSize": "आगे का पहिया",
+      "rearWheelSize": "पीछे का पहिया",
+      "ridingUse": "राइडिंग शैली",
+      "compatibility": "अनुकूलता",
+      "tubelessSupport": "ट्यूबलेस संगतता",
+      "tubelessSupported": "ट्यूबलेस के लिए उपयुक्त",
+      "selected": "चयनित",
+      "notSure": "मुझे पक्का नहीं पता",
+      "fields": {
+        "frontAxle": "आगे का एक्सल",
+        "rearAxle": "पीछे का एक्सल",
+        "brakeInterface": "ब्रेक इंटरफ़ेस",
+        "freehubBody": "फ्रीहब बॉडी"
+      },
+      "empty": "इस श्रेणी के लिए अभी कोई फ़िल्टर उपलब्ध नहीं है।",
+      "ridingUseLabels": {
+        "allMountain": "ऑल-माउंटेन MTB",
+        "bmx": "BMX",
+        "crossCountry": "क्रॉस-कंट्री MTB",
+        "cyclocross": "साइक्लोक्रॉस",
+        "dirtJump": "डर्ट जंप",
+        "downhill": "डाउनहिल MTB",
+        "enduro": "एंड्यूरो MTB",
+        "fatBike": "फैट बाइक",
+        "foldingBike": "फोल्डिंग बाइक",
+        "gravel": "ग्रेवल साइक्लिंग",
+        "road": "रोड साइक्लिंग",
+        "snow": "स्नो साइक्लिंग",
+        "touringBikepacking": "टूरिंग / बाइकपैकिंग",
+        "trail": "ट्रेल MTB",
+        "track": "ट्रैक साइक्लिंग",
+        "triathlonTimeTrial": "ट्रायथलॉन / टाइम ट्रायल",
+        "trials": "ट्रायल",
+        "urbanCommuting": "शहरी आवागमन"
+      },
+      "addWheelSize": "आकार जोड़ें",
+      "wheelsetsCategory": "व्हीलसेट"
     }
   },
   "spokeCalculator": {
@@ -1729,10 +1802,10 @@
     }
   },
   "wishlistDrawer": {
-    "title": "विशलिस्ट",
+    "title": "इच्छा सूची",
     "subtitle": "आप जो उत्पाद विशलिस्ट में जोड़ते हैं, वे यहाँ दिखाई देंगे।",
     "closeAriaLabel": "विशलिस्ट बंद करें",
-    "loading": "विशलिस्ट लोड हो रही है...",
+    "loading": "इच्छा सूची लोड हो रही है...",
     "productImageAlt": "उत्पाद छवि",
     "productFallback": "उत्पाद",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "चैट में साझा करें",
       "remove": "हटाएं"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "कार्यशाला की खबरें",
+      "title": "कार्यशाला नोट्स",
+      "description": "कार्यशाला से वास्तविक असेंबली, मरम्मत, माप और फिटमेंट से जुड़ी जानकारी।",
+      "metaTitle": "वर्कबेंच फ़ीड | कार्यशाला नोट्स",
+      "metaDescription": "कार्यशाला से असेंबली, मरम्मत, माप और फिटमेंट से जुड़ी वास्तविक जानकारी।"
+    },
+    "states": {
+      "unavailable": "कार्यशाला नोट्स अभी उपलब्ध नहीं हैं।",
+      "loading": "कार्यशाला नोट्स लोड हो रहे हैं...",
+      "empty": "अभी तक कोई कार्यशाला नोट प्रकाशित नहीं हुआ है।",
+      "upToDate": "आपने सभी नए अपडेट देख लिए हैं।"
+    },
+    "actions": {
+      "retry": "फिर से कोशिश करें",
+      "loadMore": "और नोट लोड करें",
+      "loadingMore": "लोड हो रहा है..."
+    },
+    "accessibility": {
+      "feed": "कार्यशाला नोट्स",
+      "topics": "प्रविष्टि के विषय"
+    },
+    "entry": {
+      "mentionedOrUsed": "उल्लेखित / उपयोग किया गया",
+      "workshopPhoto": "कार्यशाला की फ़ोटो"
+    },
+    "lightbox": {
+      "label": "कार्यशाला की फ़ोटो",
+      "close": "बंद करें",
+      "previousPhoto": "पिछली फ़ोटो",
+      "nextPhoto": "अगली फ़ोटो"
     }
   }
 }

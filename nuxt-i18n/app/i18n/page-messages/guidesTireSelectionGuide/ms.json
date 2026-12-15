@@ -1,0 +1,74 @@
+{
+  "title": "Cara memilih tayar basikal",
+  "summary": "Mula dengan menyemak keserasian saiz rim dan tayar. Tentukan julat lebar yang selamat, kemudian pilih jenis dan model tayar.",
+  "results": {
+    "bestFitmentAeroNote": "Rujukan aerodinamik untuk tayar lebih sempit, bukan kelulusan pemasangan bagi model tertentu.",
+    "bestFitmentGeneralNote": "Cadangan lebar berdasarkan saiz dan penggunaan. Sahkan keserasian model dengan pengeluar.",
+    "normalRangeNote": "Julat ini tidak bermaksud semua lebar sesuai untuk setiap basikal. Tayar sempit sesuai untuk jalan berturap, manakala tayar lebar menambah keselesaan. Semak had sistem dan ruang rangka."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Anda tahu lebar dalam rim dan jenis bibirnya",
+      "widthGuidance": "Lebar dalam mempengaruhi bentuk tayar dan sokongan sisi. Tayar terlalu sempit kurang disokong; tayar terlalu lebar boleh terasa tidak stabil dan bergesel pada rangka.",
+      "systemGuidance": "Bibir cangkuk pada rim TC menahan bead tayar. Rim TSS tanpa cangkuk memerlukan tayar yang diluluskan serta had lebar dan tekanan tertentu.",
+      "mismatchGuidance": "Gunakan hasil untuk memilih lebar awal, kemudian sahkan model tayar dan rim yang tepat. Julat ini tidak menjamin keserasian untuk semua basikal.",
+      "calculatorTitle": "Tentukan lebar tayar daripada lebar dalam rim",
+      "calculatorDescription": "Pilih lebar dalam dan jenis rim untuk melihat lebar cadangan serta julat biasa.",
+      "detailsAction": "Lihat pengiraan penuh"
+    },
+    "unsureRim": {
+      "title": "Tidak pasti lebar rim",
+      "description": "Hubungi sokongan untuk mengesahkan model rim dan lebar dalam sebelum memilih tayar.",
+      "action": "Hubungi sokongan"
+    },
+    "haveTire": {
+      "title": "Anda sudah mempunyai tayar",
+      "description": "Baca tanda ETRTO. Pada 32-622, 32 ialah lebar nominal dan 622 ialah diameter tempat duduk bead. Panduan ini turut menerangkan ukuran inci dan Perancis.",
+      "action": "Lihat panduan saiz"
+    },
+    "computer": {
+      "title": "Anda ada tayar dan perlu menetapkan komputer basikal",
+      "description": "Rujuk nilai lilitan tayar. Untuk ukuran lebih tepat, ukur satu pusingan roda dengan beban penunggang.",
+      "action": "Lihat panduan lilitan"
+    },
+    "tubelessInstallation": {
+      "title": "Cara memasang tayar tubeless",
+      "description": "Ikuti langkah untuk pita rim, injap, cecair pengedap dan mengepam tayar.",
+      "action": "Lihat langkah pemasangan"
+    }
+  },
+  "checklist": {
+    "title": "Empat langkah memilih tayar",
+    "description": "Tentukan lebar dan diameter roda, kemudian semak sistem tayar, ruang rangka dan corak bunga.",
+    "steps": {
+      "size": {
+        "title": "Sahkan saiz",
+        "description": "Gunakan lebar dalam dan jenis bibir rim untuk memilih lebar tayar. Semak juga BSD roda seperti 622 atau 584 mm.",
+        "action": "Gunakan kalkulator di atas"
+      },
+      "system": {
+        "title": "Pilih sistem tayar",
+        "description": "Pada rim bercangkuk, pilih tayar tiub atau tubeless mengikut arahan pengeluar. Rim tanpa cangkuk memerlukan tayar yang disahkan serasi.",
+        "action": "Lihat sistem tayar",
+        "installationAction": "Langkah pemasangan tubeless"
+      },
+      "clearance": {
+        "title": "Ukur ruang rangka",
+        "description": "Periksa chainstay, bahagian belakang bottom bracket dan fork. Gunakan 4–6 mm setiap sisi sebagai rujukan awal, kemudian semak had pengeluar.",
+        "action": "Lihat panduan ruang"
+      },
+      "tread": {
+        "title": "Pilih bunga tayar mengikut laluan",
+        "description": "Gunakan bunga licin atau separa licin di jalan raya dan cengkaman lebih kuat di laluan batu atau denai. Laraskan tekanan mengikut beban dan permukaan dalam had tayar dan rim.",
+        "action": "Cari model tayar",
+        "pressureAction": "Anggar tekanan"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Alat tayar lain",
+    "clearance": "Periksa ruang rangka",
+    "computer": "Tetapkan lilitan"
+  },
+  "seoDescription": "Pilih lebar tayar berdasarkan lebar dalam dan jenis bibir rim. Kemudian semak saiz roda, sistem tayar, ruang rangka, corak bunga dan tekanan."
+}

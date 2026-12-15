@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "계정 사이드바",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "배송 세부정보",
+    "title": "주소",
+    "boundary": "현재 결제 배송 주소가 편집됩니다. 영구 계정 주소록은 나중에 하나의 백엔드 소스에 연결되어야 합니다.",
+    "saveToCheckout": "결제에 사용",
+    "saved": "결제 배송 주소가 업데이트되었습니다.",
+    "fields": {
+      "name": "이름",
+      "phone": "전화번호",
+      "address": "주소",
+      "city": "도시",
+      "state": "주 / 도",
+      "zip": "우편번호",
+      "country": "국가",
+      "selectStateProvince": "주 / 도 선택",
+      "selectCountryFirst": "먼저 국가를 선택하세요",
+      "selectCountry": "국가 선택"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "결제 준비 완료",
+    "title": "장바구니"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "가게로 이동",
+    "refresh": "새로고침",
+    "retry": "재시도"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "계정 기능"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "포인트",
+      "desc": "멤버십 등급 및 포인트 잔액"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "위시리스트",
+      "desc": "저장된 제품 및 빠른 장바구니 추가"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "장바구니",
+      "desc": "제품 검토 및 결제 속도 향상"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "주소",
+      "desc": "결제를 위한 배송 세부정보 준비"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "현재 레벨",
+    "progress": "진행상황",
+    "viewFull": "풀멤버십센터",
+    "unit": "포인트",
+    "progressAriaLabel": "멤버십 등급 진행 상황",
+    "discountRate": "할인율"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "계정 허브",
+  "guestTitle": "계속하려면 로그인하세요.",
+  "memberSubtitle": "포인트, 위시리스트, 장바구니, 결제 세부정보가 여기에 그룹화되어 있습니다.",
+  "guestSubtitle": "이 Dock 메뉴에서 개인 계정 영역에 접근할 수 있습니다.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "계정 요약",
+    "saved": "저장됨",
+    "cart": "장바구니"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "계정 섹션",
+    "referral": "친구 추천"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "내 계정",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "추천 센터 로드 중...",
+    "kicker": "친구 추천",
+    "title": "추천 코드를 공유하세요",
+    "description": "당신의 고유 코드를 친구들과 공유해보세요. 등록 포인트는 새 계정의 일반 포인트 잔액에 추가됩니다.",
+    "yourCode": "귀하의 추천 코드",
+    "codeGeneratedNote": "귀하의 고유 추천 코드는 이 계정에 대해 자동으로 생성됩니다. 등록 포인트는 일반 포인트 잔액에 추가되며 별도로 추적되지 않습니다.",
+    "copy": "추천 링크 복사",
+    "share": "친구 초대",
+    "invitationLink": "귀하의 초대 링크",
+    "copyFailed": "위의 초대 링크를 선택하고 복사하여 친구에게 보내세요.",
+    "copied": "추천 링크 복사됨",
+    "invited": "초대됨",
+    "successful": "성공",
+    "pendingPoints": "대기 중인 추천인 보상",
+    "settledPoints": "확정 추천인 보상",
+    "registrationPointsRule": "{points} 포인트는 등록 즉시 새 계정에 적립되며 일반 포인트로 유지됩니다.",
+    "ruleSummary": "주문이 배송되고 {days}일의 숙려 기간이 끝나면 {points} 포인트를 받을 수 있습니다.",
+    "ruleFallback": "보상은 현재 추천 프로그램 규칙을 따릅니다.",
+    "historyKicker": "활동",
+    "historyTitle": "추천 내역",
+    "empty": "첫 번째 추천이 여기에 표시됩니다.",
+    "newCustomer": "신규 고객",
+    "disabledTitle": "추천 센터가 일시중지되었습니다.",
+    "disabledDescription": "이 프로그램은 현재 사용할 수 없습니다. 귀하의 계정과 포인트는 변경되지 않습니다.",
+    "signInTitle": "추천 코드를 보려면 로그인하세요.",
+    "signInDescription": "추천 코드와 공유 링크는 로그인한 후에 사용할 수 있습니다.",
+    "signIn": "로그인",
+    "loadFailed": "추천 데이터를 로드할 수 없습니다.",
+    "awaitingOrder": "첫 주문을 기다리고 있어요",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "보류 중",
+      "ordered": "주문 결제 완료",
+      "vesting": "냉각 중",
+      "settled": "정착됨",
+      "expired": "만료됨",
+      "revoked": "취소됨",
+      "reversed": "역방향"
+    },
+    "summaryLabel": "추천 요약"
+  },
+  "wishlist": {
+    "eyebrow": "저장된 제품",
+    "title": "위시리스트",
+    "addAll": "모두 추가",
+    "addToCart": "장바구니에 추가",
+    "missingProduct": "저장된 제품을 장바구니에 추가하려면 제품 데이터가 필요합니다.",
+    "added": "장바구니에 추가됨",
+    "addedAll": "장바구니에 추가된 위시리스트 제품"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "구매 내역",
+    "title": "내 주문",
+    "loading": "주문 로드 중...",
+    "emptyTitle": "아직 주문이 없습니다",
+    "emptyDescription": "완료된 구매가 배송 세부정보와 함께 여기에 표시됩니다.",
+    "item": "아이템",
+    "items": "아이템",
+    "loadingDetail": "주문 세부정보 로드 중...",
+    "shippingAddress": "배송 주소",
+    "delivery": "배송",
+    "product": "제품",
+    "tracking": "추적",
+    "loadingTracking": "로드 중...",
+    "viewTracking": "업데이트 보기",
+    "trackingUpdate": "업데이트 추적",
+    "afterSales": "판매 후 지원",
+    "loadingAfterSales": "로드 중...",
+    "refreshAfterSales": "새로고침",
+    "resolution": "해상도",
+    "returnTracking": "반품 추적",
+    "afterSalesItem": "품목",
+    "quantity": "수량",
+    "reason": "이유",
+    "description": "설명",
+    "submitting": "제출 중...",
+    "submitRequest": "요청 제출",
+    "cancelling": "취소 중...",
+    "cancel": "주문 취소",
+    "previous": "이전 페이지",
+    "next": "다음 페이지",
+    "loadFailed": "주문을 로드할 수 없습니다.",
+    "detailFailed": "주문 세부정보를 로드할 수 없습니다.",
+    "afterSalesLoadFailed": "판매 후 요청을 로드할 수 없습니다.",
+    "afterSalesSubmitFailed": "판매 후 요청을 제출할 수 없습니다.",
+    "trackingFailed": "아직 추적 업데이트를 사용할 수 없습니다.",
+    "cancelConfirm": "이 주문을 취소하시겠습니까?",
+    "cancelFailed": "이 주문은 취소할 수 없습니다.",
     "status": {
-      "pending": "Pending"
+      "pending": "보류 중"
     }
   }
 }

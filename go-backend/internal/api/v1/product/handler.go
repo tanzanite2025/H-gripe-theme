@@ -3,6 +3,7 @@ package product
 import (
 	"errors"
 	"math"
+	"sort"
 	"strconv"
 	"strings"
 
@@ -25,6 +26,11 @@ type Handler struct {
 	storefrontContext      *service.StorefrontContextService
 	reviewService          *service.ReviewService
 	shippingService        *service.ShippingService
+}
+
+type publicProductRidingUseFilterOption struct {
+	Code  string `json:"code"`
+	Label string `json:"label"`
 }
 
 const (
@@ -77,11 +83,15 @@ func (h *Handler) ListProducts(c *gin.Context) {
 	publicContext := h.resolvePublicContext(c)
 	locale := publicContext.Locale
 	featured := c.Query("featured") == "true"
-	categorySlug := strings.TrimSpace(c.Query("product_category"))
+	categorySlug := strings.ToLower(strings.TrimSpace(c.Query("product_category")))
 	ridingUse := strings.TrimSpace(c.Query("riding_use"))
 	rawProductID, productIDSpecified := c.GetQuery("product_id")
 	parsedProductID := parsePublicProductID(rawProductID)
-	specFilters := parseSpecFilterQuery(c)
+	specFilters, err := parseAndValidatePublicProductCategoryFilters(c)
+	if err != nil {
+		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
 	params := pagination.ParsePagination(c)
 
 	if c.Query("page_size") == "" {
@@ -93,7 +103,6 @@ func (h *Handler) ListProducts(c *gin.Context) {
 
 	var products []productdomain.Product
 	var total int64
-	var err error
 	if categorySlug == "" && !productIDSpecified && len(specFilters) == 0 && ridingUse == "" {
 		products, total, err = h.productService.ListPublic(
 			locale,
@@ -302,6 +311,52 @@ func (h *Handler) GetFilterableAttributes(c *gin.Context) {
 	c.JSON(200, gin.H{
 		"success": true,
 		"data":    PublicProductAttributesFromDomain(attrs),
+	})
+}
+
+func (h *Handler) GetSpecificationFilterOptions(c *gin.Context) {
+	categorySlug := strings.TrimSpace(c.Query("product_category"))
+
+	filterOptions, err := h.productService.ListPublicProductCategoryFilterOptions(categorySlug)
+	if err != nil {
+		apierror.RespondInternalError(c, err)
+		return
+	}
+
+	publicContext := h.resolvePublicContext(c)
+	ridingUseLabels, err := h.productService.ProductEnabledRidingUseFilterOptionLabelMap(publicContext.Locale)
+	if err != nil {
+		apierror.RespondInternalError(c, err)
+		return
+	}
+
+	ridingUseCodes := filterOptions.RidingUseCodes
+	ridingUses := make([]publicProductRidingUseFilterOption, 0, len(ridingUseCodes))
+	if categorySlug == "" || categorySlug == productdomain.ProductTypeWheelset ||
+		categorySlug == productdomain.CarbonRimProductCategorySlug || categorySlug == productdomain.BicycleTireProductCategorySlug {
+		ridingUseCodes = nil
+		for code := range ridingUseLabels {
+			ridingUseCodes = append(ridingUseCodes, code)
+		}
+		sort.Strings(ridingUseCodes)
+	}
+	for _, code := range ridingUseCodes {
+		code = strings.TrimSpace(code)
+		label := strings.TrimSpace(ridingUseLabels[code])
+		if code == "" || label == "" {
+			continue
+		}
+		ridingUses = append(ridingUses, publicProductRidingUseFilterOption{Code: code, Label: label})
+	}
+
+	c.JSON(200, gin.H{
+		"success": true,
+		"data": gin.H{
+			"product_category":   categorySlug,
+			"specifications":     filterOptions.Specifications,
+			"riding_uses":        ridingUses,
+			"wheel_size_options": filterOptions.WheelSizeOptions,
+		},
 	})
 }
 

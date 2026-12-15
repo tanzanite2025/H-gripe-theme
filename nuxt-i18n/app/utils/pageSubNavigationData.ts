@@ -28,6 +28,7 @@ export interface PageSubNavigationEntry {
    */
   path: string
   tabs: readonly PageSubNavigationTab[]
+  feedbackOnLandingPage?: boolean
 }
 
 export type PageSubNavigationChild = PageSubNavigationTab & {
@@ -43,11 +44,23 @@ export interface PageSubNavigationTabFromPathOptions {
 
 export const tireGuideTabs = [
   {
+    id: 'how-to-choose-tire',
+    labelKey: 'guidesTireSelectionGuide.title',
+    fallback: 'How to choose a tire',
+    descriptionKey: 'guidesTireSelectionGuide.title',
+    description: 'How to choose a tire',
+    to: '/guides/tireguides/how-to-choose-tire',
+    feedbackThreadKey: 'guides-tireguides',
+    feedbackTitleKey: 'guidesTireguides.feedbackTitle',
+  },
+  {
     id: 'tire-frame-clearance',
     labelKey: 'nav.guideTabs.tireFrameClearance',
     fallback: 'Tire and frame clearance',
     descriptionKey: 'guidesTireguides.tabs.tireFrameClearance.description',
     description: 'Check tire dimensions against frame, fork, and stay clearance.',
+    feedbackThreadKey: 'guides-tireguides',
+    feedbackTitleKey: 'guidesTireguides.feedbackTitle',
   },
   {
     id: 'schwalbe-tire-circumference',
@@ -55,6 +68,8 @@ export const tireGuideTabs = [
     fallback: 'Schwalbe tire circumference',
     descriptionKey: 'guidesTireguides.tabs.schwalbeCircumference.description',
     description: 'Reference circumference values for Schwalbe bicycle tire sizes.',
+    feedbackThreadKey: 'guides-tireguides',
+    feedbackTitleKey: 'guidesTireguides.feedbackTitle',
   },
   {
     id: 'tubeless',
@@ -62,6 +77,8 @@ export const tireGuideTabs = [
     fallback: 'Tubeless tires & installation',
     descriptionKey: 'guidesTireguides.tabs.tubeless.description',
     description: 'Tubeless compatibility, setup, and step-by-step installation in one guide.',
+    feedbackThreadKey: 'guides-tireguides',
+    feedbackTitleKey: 'guidesTireguides.feedbackTitle',
   },
 ] as const satisfies readonly PageSubNavigationTab[]
 
@@ -76,6 +93,8 @@ export const wheelsetBuyerTabs = [
     fallback: 'Buying overview',
     descriptionKey: 'guidesWheelsetBuyers.tabs.overview.description',
     description: 'Start here for the wheelset buying path and key checks.',
+    feedbackThreadKey: 'guides-wheelset-buyers',
+    feedbackTitleKey: 'guidesWheelsetBuyers.feedbackTitle',
   },
   {
     id: 'safety-instructions',
@@ -83,6 +102,8 @@ export const wheelsetBuyerTabs = [
     fallback: 'Safety instructions',
     descriptionKey: 'guidesWheelsetBuyers.tabs.safetyInstructions.description',
     description: 'Core safety checks before riding and servicing.',
+    feedbackThreadKey: 'guides-wheelset-buyers',
+    feedbackTitleKey: 'guidesWheelsetBuyers.feedbackTitle',
   },
   {
     id: 'sample-assembly',
@@ -90,6 +111,8 @@ export const wheelsetBuyerTabs = [
     fallback: 'Wheel building & custom builds',
     descriptionKey: 'guidesWheelsetBuyers.tabs.sampleAssembly.description',
     description: 'Wheel building service, custom builds, replacement wheels, parts, and fees.',
+    feedbackThreadKey: 'guides-wheelset-buyers',
+    feedbackTitleKey: 'guidesWheelsetBuyers.feedbackTitle',
   },
   {
     id: 'appearance-logo',
@@ -97,6 +120,8 @@ export const wheelsetBuyerTabs = [
     fallback: 'Appearance Logo',
     descriptionKey: 'guidesWheelsetBuyers.tabs.appearanceLogo.description',
     description: 'Decal, finish, and logo customization notes.',
+    feedbackThreadKey: 'guides-wheelset-buyers',
+    feedbackTitleKey: 'guidesWheelsetBuyers.feedbackTitle',
   },
 ] as const satisfies readonly PageSubNavigationTab[]
 
@@ -259,8 +284,8 @@ export type PictureWarehouseTabId = (typeof pictureWarehouseTabs)[number]['id']
  * Real child page directories are discovered separately by pageSubNavigation.ts.
  */
 export const virtualPageSubNavigationEntries = [
-  { path: '/guides/tireguides', tabs: tireGuideTabs },
-  { path: '/guides/wheelset-buyers', tabs: wheelsetBuyerTabs },
+  { path: '/guides/tireguides', tabs: tireGuideTabs, feedbackOnLandingPage: false },
+  { path: '/guides/wheelset-buyers', tabs: wheelsetBuyerTabs, feedbackOnLandingPage: false },
   { path: '/company/about', tabs: companyAboutTabs },
   { path: '/support/warranty', tabs: warrantyTabs },
   { path: '/resources/membershipandpoints', tabs: membershipAndPointsTabs },

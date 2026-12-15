@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "Kontots sidofält",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "Fraktdetaljer",
+    "title": "Adress",
+    "boundary": "Detta redigerar den aktuella leveransadressen till kassan. En beständig kontoadressbok bör anslutas till en backend-källa senare.",
+    "saveToCheckout": "Använd för kassan",
+    "saved": "Leveransadressen till kassan uppdaterad",
+    "fields": {
+      "name": "Namn",
+      "phone": "Telefon",
+      "address": "Adress",
+      "city": "Ort",
+      "state": "Län / region",
+      "zip": "Postnummer",
+      "country": "Land",
+      "selectStateProvince": "Välj län / region",
+      "selectCountryFirst": "Välj ett land först",
+      "selectCountry": "Välj land"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "Redo att betala",
+    "title": "Vagn"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "Gå till butiken",
+    "refresh": "Uppdatera",
+    "retry": "Försök igen"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "Kontofunktioner"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "Poäng",
+      "desc": "Medlemsnivå och poängsaldo"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "önskelista",
+      "desc": "Sparade produkter och snabba tillägg i varukorgen"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "Vagn",
+      "desc": "Granska produkterna och betala snabbare"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "Adresser",
+      "desc": "Förbered fraktdetaljer för kassan"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "Aktuell nivå",
+    "progress": "Framsteg",
+    "viewFull": "Fullständigt medlemscenter",
+    "unit": "poäng",
+    "progressAriaLabel": "Medlemsnivåns förlopp",
+    "discountRate": "Rabattnivå"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "Kontonav",
+  "guestTitle": "Logga in för att fortsätta",
+  "memberSubtitle": "Poäng, önskelista, varukorg och kassadetaljer är grupperade här.",
+  "guestSubtitle": "Den här Dock-genvägen öppnar ditt personliga konto.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "Kontosammanfattning",
+    "saved": "Sparad",
+    "cart": "Vagn"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "Kontosektioner",
+    "referral": "Hänvisa en vän"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "Mitt konto",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "Laddar ditt remisscenter...",
+    "kicker": "Hänvisa en vän",
+    "title": "Dela din hänvisningskod",
+    "description": "Dela din unika kod med vänner. Registreringspoäng läggs till det nya kontots ordinarie poängsaldo.",
+    "yourCode": "Din remisskod",
+    "codeGeneratedNote": "Din unika hänvisningskod genereras automatiskt för detta konto. Registreringspoäng läggs till ditt vanliga poängsaldo och spåras inte separat.",
+    "copy": "Kopiera remisslänk",
+    "share": "Bjud in en vän",
+    "invitationLink": "Din inbjudningslänk",
+    "copyFailed": "Välj och kopiera inbjudningslänken ovan för att skicka den till en vän.",
+    "copied": "Remisslänk kopierad",
+    "invited": "Inbjudna",
+    "successful": "Framgångsrik",
+    "pendingPoints": "Väntar på hänvisningsbelöning",
+    "settledPoints": "Fastställd hänvisningsbelöning",
+    "registrationPointsRule": "{points} poäng krediteras ett nytt konto direkt vid registreringen och förblir vanliga poäng.",
+    "ruleSummary": "Få {points} poäng när beställningen har levererats och ångerfristen på {days} dagar har löpt ut.",
+    "ruleFallback": "Belöningar följer gällande regler för remissprogram.",
+    "historyKicker": "Aktivitet",
+    "historyTitle": "Remisshistorik",
+    "empty": "Din första remiss kommer att visas här.",
+    "newCustomer": "Ny kund",
+    "disabledTitle": "Remisscentralen är pausad",
+    "disabledDescription": "Det här programmet är inte tillgängligt just nu. Ditt konto och poäng förblir oförändrade.",
+    "signInTitle": "Logga in för att se din hänvisningskod",
+    "signInDescription": "Din hänvisningskod och delningslänk är tillgängliga efter att du loggat in.",
+    "signIn": "Logga in",
+    "loadFailed": "Referensdata kunde inte laddas.",
+    "awaitingOrder": "Väntar på första beställningen",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "Väntar",
+      "ordered": "Beställning betald",
+      "vesting": "Avkylning",
+      "settled": "Avgjorde",
+      "expired": "Utgått",
+      "revoked": "Återkallad",
+      "reversed": "Omvänt"
+    },
+    "summaryLabel": "Inbjudningsöversikt"
+  },
+  "wishlist": {
+    "eyebrow": "Sparade produkter",
+    "title": "önskelista",
+    "addAll": "Lägg till alla",
+    "addToCart": "Lägg till i varukorgen",
+    "missingProduct": "Den här sparade produkten behöver produktdata innan den läggs till i kundvagnen.",
+    "added": "Lägg till i kundvagnen",
+    "addedAll": "önskelista produkter läggs i varukorgen"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "Köphistorik",
+    "title": "Mina beställningar",
+    "loading": "Laddar beställningar...",
+    "emptyTitle": "Inga beställningar än",
+    "emptyDescription": "Slutförda köp visas här med leveransinformation.",
+    "item": "objekt",
+    "items": "föremål",
+    "loadingDetail": "Laddar beställningsinformation...",
+    "shippingAddress": "Leveransadress",
+    "delivery": "Leverans",
+    "product": "Produkt",
+    "tracking": "Spårning",
+    "loadingTracking": "Laddar...",
+    "viewTracking": "Visa uppdateringar",
+    "trackingUpdate": "Spårningsuppdatering",
+    "afterSales": "Support efter försäljning",
+    "loadingAfterSales": "Laddar...",
+    "refreshAfterSales": "Uppdatera",
+    "resolution": "Upplösning",
+    "returnTracking": "Returspårning",
+    "afterSalesItem": "Objekt",
+    "quantity": "Kvantitet",
+    "reason": "Anledning",
+    "description": "Beskrivning",
+    "submitting": "Skickar...",
+    "submitRequest": "Skicka in begäran",
+    "cancelling": "Avbryter...",
+    "cancel": "Avbryt beställning",
+    "previous": "Föregående sida",
+    "next": "Nästa sida",
+    "loadFailed": "Beställningar kunde inte laddas.",
+    "detailFailed": "Beställningsinformation kunde inte laddas.",
+    "afterSalesLoadFailed": "Kundförfrågningar efter försäljning kunde inte laddas.",
+    "afterSalesSubmitFailed": "Begäran efter försäljning kunde inte skickas in.",
+    "trackingFailed": "Spårningsuppdateringar är inte tillgängliga ännu.",
+    "cancelConfirm": "Vill du avbryta den här beställningen?",
+    "cancelFailed": "Den här beställningen kunde inte avbrytas.",
     "status": {
-      "pending": "Pending"
+      "pending": "Väntar"
     }
   }
 }

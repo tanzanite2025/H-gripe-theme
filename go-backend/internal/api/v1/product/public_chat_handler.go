@@ -23,12 +23,16 @@ func (h *Handler) ListPublicChatProducts(c *gin.Context) {
 	publicContext := h.resolvePublicContext(c)
 	locale := publicContext.Locale
 	keyword := strings.TrimSpace(c.Query("keyword"))
-	categorySlug := strings.TrimSpace(c.Query("product_category"))
+	categorySlug := strings.ToLower(strings.TrimSpace(c.Query("product_category")))
 	ridingUse := strings.TrimSpace(c.Query("riding_use"))
 	brandSlug := strings.TrimSpace(c.Query("brand"))
 	priceMin := parseOptionalMinorQuery(c, "price_min_minor")
 	priceMax := parseOptionalMinorQuery(c, "price_max_minor")
-	specFilters := parseSpecFilterQuery(c)
+	specFilters, err := parseAndValidatePublicProductCategoryFilters(c)
+	if err != nil {
+		apierror.RespondBadRequest(c, err.Error())
+		return
+	}
 	page, _ := strconv.Atoi(c.DefaultQuery("page", "1"))
 	pageSize, _ := strconv.Atoi(c.DefaultQuery("per_page", c.DefaultQuery("page_size", "20")))
 	compact := c.Query("compact") == "true" || c.Query("compact") == "1"
@@ -59,7 +63,6 @@ func (h *Handler) ListPublicChatProducts(c *gin.Context) {
 	var products []productdomain.Product
 	var total int64
 	var hasMore bool
-	var err error
 	if compact {
 		searchInput.PageSize = pageSize + 1
 		searchInput.OffsetPageSize = pageSize

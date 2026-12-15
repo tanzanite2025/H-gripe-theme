@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "Konto sidebjælke",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "Forsendelsesdetaljer",
+    "title": "Adresse",
+    "boundary": "Dette redigerer den aktuelle leveringsadresse til kassen. En vedvarende kontoadressebog bør oprette forbindelse til én backend-kilde senere.",
+    "saveToCheckout": "Bruges til kassen",
+    "saved": "Forsendelsesadresse til kassen er opdateret",
+    "fields": {
+      "name": "Navn",
+      "phone": "Telefon",
+      "address": "Adresse",
+      "city": "By",
+      "state": "Region / provins",
+      "zip": "Postnummer",
+      "country": "Land",
+      "selectStateProvince": "Vælg region / provins",
+      "selectCountryFirst": "Vælg først et land",
+      "selectCountry": "Vælg land"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "Klar til at betale",
+    "title": "Vogn"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "Gå til shoppen",
+    "refresh": "Opdater",
+    "retry": "Prøv igen"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "Kontofunktioner"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "Point",
+      "desc": "Medlemsniveau og pointbalance"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "Ønskeliste",
+      "desc": "Gemte produkter og hurtig tilføjelse til indkøbskurv"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "Vogn",
+      "desc": "Gennemgå produkter og køb hurtigere"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "adresser",
+      "desc": "Forbered forsendelsesoplysninger til kassen"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "Nuværende niveau",
+    "progress": "Fremskridt",
+    "viewFull": "Fuld medlemscenter",
+    "unit": "point",
+    "progressAriaLabel": "Fremskridt for medlemsniveau",
+    "discountRate": "Rabatprocent"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "Konto Hub",
+  "guestTitle": "Log ind for at fortsætte",
+  "memberSubtitle": "Point, ønskeliste, indkøbskurv og kassedetaljer er grupperet her.",
+  "guestSubtitle": "Denne Dock-genvej åbner dit personlige konto.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "Kontooversigt",
+    "saved": "Gemt",
+    "cart": "Vogn"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "Kontosektioner",
+    "referral": "Henvis en ven"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "Min konto",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "Indlæser dit henvisningscenter...",
+    "kicker": "Henvis en ven",
+    "title": "Del din henvisningskode",
+    "description": "Del din unikke kode med venner. Registreringspoint lægges til den nye kontos almindelige pointsaldo.",
+    "yourCode": "Din henvisningskode",
+    "codeGeneratedNote": "Din unikke henvisningskode genereres automatisk for denne konto. Registreringspoint føjes til din almindelige pointsaldo og spores ikke separat.",
+    "copy": "Kopiér henvisningslinket",
+    "share": "Inviter en ven",
+    "invitationLink": "Dit invitationslink",
+    "copyFailed": "Vælg og kopier invitationslinket ovenfor for at sende det til en ven.",
+    "copied": "Henvisningslinket er kopieret",
+    "invited": "Inviteret",
+    "successful": "Vellykket",
+    "pendingPoints": "Afventer henvisningsbelønning",
+    "settledPoints": "Afgjort referencebelønning",
+    "registrationPointsRule": "{points} point krediteres en ny konto umiddelbart ved registrering og forbliver almindelige point.",
+    "ruleSummary": "Få {points} point, når ordren er leveret, og fortrydelsesfristen på {days} dage er udløbet.",
+    "ruleFallback": "Belønninger følger de nuværende regler for henvisningsprogram.",
+    "historyKicker": "Aktivitet",
+    "historyTitle": "Henvisningshistorik",
+    "empty": "Din første henvisning vises her.",
+    "newCustomer": "Ny kunde",
+    "disabledTitle": "Henvisningscenteret er sat på pause",
+    "disabledDescription": "Dette program er ikke tilgængeligt lige nu. Din konto og dine point forbliver uændrede.",
+    "signInTitle": "Log ind for at se din henvisningskode",
+    "signInDescription": "Din henvisningskode og delelink er tilgængelige, når du logger ind.",
+    "signIn": "Log ind",
+    "loadFailed": "Henvisningsdata kunne ikke indlæses.",
+    "awaitingOrder": "Afventer første ordre",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "Afventer",
+      "ordered": "Ordre betalt",
+      "vesting": "Afkøling",
+      "settled": "Afgjort",
+      "expired": "Udløbet",
+      "revoked": "Tilbagekaldt",
+      "reversed": "Omvendt"
+    },
+    "summaryLabel": "Invitationsoversigt"
+  },
+  "wishlist": {
+    "eyebrow": "Gemte produkter",
+    "title": "Ønskeliste",
+    "addAll": "Tilføj alle",
+    "addToCart": "Tilføj til kurv",
+    "missingProduct": "Dette gemte produkt skal have produktdata, før det lægges i indkøbskurven.",
+    "added": "Tilføjet til kurv",
+    "addedAll": "Ønskelisteprodukter tilføjet til indkøbskurven"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "Købshistorik",
+    "title": "Mine ordrer",
+    "loading": "Indlæser ordrer...",
+    "emptyTitle": "Ingen ordre endnu",
+    "emptyDescription": "Gennemførte køb vises her med deres leveringsoplysninger.",
+    "item": "vare",
+    "items": "genstande",
+    "loadingDetail": "Indlæser ordreoplysninger...",
+    "shippingAddress": "Leveringsadresse",
+    "delivery": "Levering",
+    "product": "Produkt",
+    "tracking": "Sporing",
+    "loadingTracking": "Indlæser...",
+    "viewTracking": "Se opdateringer",
+    "trackingUpdate": "Sporingsopdatering",
+    "afterSales": "Support efter salg",
+    "loadingAfterSales": "Indlæser...",
+    "refreshAfterSales": "Opdater",
+    "resolution": "Opløsning",
+    "returnTracking": "Retursporing",
+    "afterSalesItem": "Vare",
+    "quantity": "Mængde",
+    "reason": "Årsag",
+    "description": "Beskrivelse",
+    "submitting": "Indsender...",
+    "submitRequest": "Indsend anmodning",
+    "cancelling": "Annullerer...",
+    "cancel": "Annuller ordre",
+    "previous": "Forrige side",
+    "next": "Næste side",
+    "loadFailed": "Ordrer kunne ikke indlæses.",
+    "detailFailed": "Ordreoplysninger kunne ikke indlæses.",
+    "afterSalesLoadFailed": "Eftersalgsanmodninger kunne ikke indlæses.",
+    "afterSalesSubmitFailed": "Eftersalgsanmodningen kunne ikke indsendes.",
+    "trackingFailed": "Sporingsopdateringer er ikke tilgængelige endnu.",
+    "cancelConfirm": "Vil du annullere denne ordre?",
+    "cancelFailed": "Denne ordre kunne ikke annulleres.",
     "status": {
-      "pending": "Pending"
+      "pending": "Afventer"
     }
   }
 }

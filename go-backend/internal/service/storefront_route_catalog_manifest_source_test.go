@@ -40,6 +40,7 @@ func TestBuildManifestRouteCatalogEntriesHonoursSitemapLocales(t *testing.T) {
 				Label:          "Wheelset spoke lacing topology",
 				Description:    "Interactive wheelset lacing topology reference",
 				SitemapLocales: []string{"en", "zh_cn"},
+				FAQLocales:     []string{"en", "zh_cn", "fr"},
 				IsSearchable:   true,
 				IsCheckable:    true,
 				IsIndexable:    true,
@@ -60,7 +61,7 @@ func TestBuildManifestRouteCatalogEntriesHonoursSitemapLocales(t *testing.T) {
 	}
 }
 
-func TestFAQRoutePagesHonourManifestSitemapLocales(t *testing.T) {
+func TestFAQRoutePagesHonorManifestFAQLocales(t *testing.T) {
 	manifest := seodomain.StorefrontRouteManifest{
 		Version: "test",
 		Routes: []seodomain.StorefrontRouteManifestRoute{
@@ -70,6 +71,7 @@ func TestFAQRoutePagesHonourManifestSitemapLocales(t *testing.T) {
 				Label:          "Wheelset spoke lacing topology",
 				Description:    "Interactive wheelset lacing topology reference",
 				SitemapLocales: []string{"en", "zh_cn"},
+				FAQLocales:     []string{"en", "zh_cn", "fr", "de", "es", "ja", "ko", "it", "pt", "ru", "ar", "nl", "tr", "id", "th", "sv", "da", "fi", "hi", "ms"},
 			},
 		},
 	}
@@ -84,8 +86,8 @@ func TestFAQRoutePagesHonourManifestSitemapLocales(t *testing.T) {
 			}
 		}
 	}
-	if len(localesByRoute) != 2 {
-		t.Fatalf("expected FAQ route metadata only for en and zh_cn, got %v", localesByRoute)
+	if len(localesByRoute) != 20 {
+		t.Fatalf("expected FAQ route metadata for all supported locales, got %v", localesByRoute)
 	}
 	if _, ok := localesByRoute["en"]; !ok {
 		t.Fatal("expected English FAQ route metadata")

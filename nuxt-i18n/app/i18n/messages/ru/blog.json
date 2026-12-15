@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Все",
+    "news": "Новости",
+    "wheelsbuild": "Сборка колёс"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "Блог",
+      "intro": "Новости, объявления и полезные статьи.",
+      "metaTitle": "Блог"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Новости",
+      "intro": "Обновления товаров, объявления и краткие руководства.",
+      "metaTitle": "Блог · Новости"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Сборка колёс",
+      "intro": "Процесс сборки, проверки и практические советы.",
+      "metaTitle": "Блог · Сборка колёс"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "Блог",
+      "metaDescription": "Читайте последнюю статью."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Читать далее",
+    "openArticle": "Открыть статью"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Статей пока нет.",
+  "notFound": "Статья не найдена.",
+  "availableInOtherLanguages": "Доступно на других языках",
+  "categoryAriaLabel": "Категории блога"
 }

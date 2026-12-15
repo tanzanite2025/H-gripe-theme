@@ -253,13 +253,6 @@
         <StorefrontPageShareToolbar />
       </div>
 
-      <!-- Feedback / Leave a message -->
-      <section class="wheelset-feedback">
-        <UserFeedbackThread
-          threadKey="guides-wheelset-buyers"
-          :title="t('guidesWheelsetBuyers.feedbackTitle')"
-        />
-      </section>
     </div>
   </div>
 </template>
@@ -272,7 +265,6 @@ import WheelsetSafetyInstructionsSection from '~/components/WheelsetSafetyInstru
 import WheelsetSampleAssemblySection from '~/components/WheelsetSampleAssemblySection.vue'
 import WheelsetAppearanceLogoSection from '~/components/WheelsetAppearanceLogoSection.vue'
 import { useChatWidget } from '~/composables/useChatWidget'
-import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import TireRimHelper from '~/components/TireRimHelper.vue'
 import { usePageSubNavigationTab } from '~/composables/usePageSubNavigationTab'
 import { pageSubNavigationChildPath, wheelsetBuyerTabs } from '~/utils/pageSubNavigation'

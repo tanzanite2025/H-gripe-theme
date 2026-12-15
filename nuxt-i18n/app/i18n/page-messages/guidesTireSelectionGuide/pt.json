@@ -1,0 +1,74 @@
+{
+  "title": "Como escolher um pneu de bicicleta",
+  "summary": "Comece por verificar a compatibilidade entre aro e pneu. Defina uma faixa de largura segura e depois escolha o tipo e o modelo.",
+  "results": {
+    "bestFitmentAeroNote": "Referência aerodinâmica para pneus mais estreitos, não uma aprovação de montagem para um modelo específico.",
+    "bestFitmentGeneralNote": "Sugestão de largura com base no tamanho e no uso. Confirme a compatibilidade do modelo com o fabricante.",
+    "normalRangeNote": "A faixa não significa que todas as larguras sirvam em todas as bicicletas. Pneus estreitos são adequados ao asfalto; os largos aumentam o conforto. Verifique os limites e o espaço do quadro."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Sabe a largura interna e o tipo de aro",
+      "widthGuidance": "A largura interna influencia o formato e o apoio lateral do pneu. Um pneu estreito tem menos apoio; um muito largo pode ficar instável e tocar no quadro.",
+      "systemGuidance": "O gancho dos aros TC retém o talão. Aros TSS sem gancho exigem pneu aprovado e limites específicos de largura e pressão.",
+      "mismatchGuidance": "Use o resultado para selecionar uma largura e confirme os modelos exatos. A faixa não garante compatibilidade com todas as bicicletas.",
+      "calculatorTitle": "Encontre a largura do pneu pela largura interna do aro",
+      "calculatorDescription": "Escolha a largura interna e o tipo de aro para ver a largura sugerida e a faixa normal.",
+      "detailsAction": "Ver o cálculo completo"
+    },
+    "unsureRim": {
+      "title": "Não sabe a largura do aro",
+      "description": "Fale com o suporte para confirmar o modelo e a largura interna antes de escolher o pneu.",
+      "action": "Contactar o suporte"
+    },
+    "haveTire": {
+      "title": "Já tem um pneu",
+      "description": "Leia a marcação ETRTO. Em 32-622, 32 é a largura nominal e 622 é o diâmetro do assento do talão. O guia também explica as medidas em polegadas e francesas.",
+      "action": "Consultar tamanhos"
+    },
+    "computer": {
+      "title": "Já tem um pneu e precisa de configurar o ciclocomputador",
+      "description": "Consulte a circunferência de referência. Para maior precisão, meça uma volta completa da roda com o peso do ciclista.",
+      "action": "Ver o guia de circunferência"
+    },
+    "tubelessInstallation": {
+      "title": "Como instalar um pneu tubeless",
+      "description": "Siga os passos para a fita de aro, a válvula, o selante e a insuflação.",
+      "action": "Ver os passos de instalação"
+    }
+  },
+  "checklist": {
+    "title": "Quatro passos para escolher um pneu",
+    "description": "Confirme a largura e o diâmetro da roda; depois verifique o sistema, o espaço do quadro e o piso.",
+    "steps": {
+      "size": {
+        "title": "Confirmar o tamanho",
+        "description": "Use a largura interna e o tipo de aro para escolher a largura. Confirme também o BSD da roda, como 622 ou 584 mm.",
+        "action": "Usar a calculadora acima"
+      },
+      "system": {
+        "title": "Escolher o sistema do pneu",
+        "description": "Em aros com gancho, escolha pneu com câmara ou tubeless conforme o fabricante. Aros sem gancho exigem um pneu explicitamente compatível.",
+        "action": "Consultar sistemas de pneus",
+        "installationAction": "Instalação tubeless"
+      },
+      "clearance": {
+        "title": "Medir o espaço do quadro",
+        "description": "Verifique as escoras, atrás do movimento pedaleiro e a forqueta. Use inicialmente 4–6 mm de cada lado e confirme os limites do fabricante.",
+        "action": "Ver o guia de espaço"
+      },
+      "tread": {
+        "title": "Escolher o piso para o percurso",
+        "description": "Use piso liso ou semiliso no asfalto e mais aderência em gravilha ou trilhos. Ajuste a pressão ao peso e ao terreno dentro dos limites do pneu e do aro.",
+        "action": "Explorar pneus",
+        "pressureAction": "Estimar a pressão"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Outras ferramentas de pneus",
+    "clearance": "Verificar o espaço do quadro",
+    "computer": "Definir a circunferência"
+  },
+  "seoDescription": "Escolha a largura pela largura interna e pelo tipo de aro. Depois confirme o tamanho da roda, o sistema, o espaço do quadro, o piso e a pressão."
+}

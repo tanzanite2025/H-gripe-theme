@@ -7,11 +7,11 @@
       </div>
       <div class="points-hero__score">
         <strong>{{ pointsNumber }}</strong>
-        <span>{{ t('member.points.unit', 'pts') }}</span>
+        <span>{{ t('accountSidebar.points.unit', 'pts') }}</span>
       </div>
     </div>
 
-    <div class="points-progress" aria-label="Membership progress">
+    <div class="points-progress" :aria-label="t('accountSidebar.points.progressAriaLabel', 'Membership progress')">
       <div class="points-progress__bar">
         <span :style="{ width: progressPct + '%' }"></span>
       </div>
@@ -23,7 +23,7 @@
 
     <div class="points-grid">
       <div class="points-card">
-        <span>{{ t('member.brief.discountRate', 'Discount Rate') }}</span>
+        <span>{{ t('accountSidebar.points.discountRate', 'Discount rate') }}</span>
         <strong>{{ discountText }}</strong>
       </div>
     </div>

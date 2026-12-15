@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
-    "collapse": "चैट पैनल छोटा करें",
-    "expand": "चैट पैनल विस्तृत करें",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
-    "whatsapp": "WhatsApp",
-    "email": "Email"
+    "close": "चैट बंद करें",
+    "collapse": "चैट पैनल को संक्षिप्त करें",
+    "expand": "चैट पैनल का विस्तार करें",
+    "closeHistory": "ब्राउज़िंग इतिहास बंद करें",
+    "backToWelcome": "स्वागत के लिए वापस",
+    "switchToChat": "चैट पर स्विच करें",
+    "contactViaWhatsApp": "व्हाट्सएप के माध्यम से संपर्क करें",
+    "whatsapp": "व्हाट्सएप",
+    "email": "ईमेल"
+  },
+  "attachments": {
+    "title": "चैट में जोड़ें",
+    "open": "अनुलग्नक या संदर्भ जोड़ें",
+    "photoLibrary": "फ़ोन छवि भेजें",
+    "camera": "फ़ोटो लें",
+    "order": "आदेश भेजें",
+    "product": "उत्पाद भेजें"
+  },
+  "productPicker": {
+    "title": "एक उत्पाद चुनें",
+    "description": "कोई उत्पाद खोजें और उसे अपने संदेश में जोड़ें।",
+    "placeholder": "उत्पाद खोजें...",
+    "search": "खोजें",
+    "searching": "खोज रहे हैं...",
+    "clear": "स्पष्ट खोज",
+    "collapse": "उत्पाद चयनकर्ता बंद करें",
+    "empty": "खोजने के लिए उत्पाद का नाम, SKU या कीवर्ड दर्ज करें।",
+    "noResults": "कोई उत्पाद नहीं मिला.",
+    "error": "उत्पाद खोज विफल रही. कृपया पुन: प्रयास करें।",
+    "send": "उत्पाद भेजें",
+    "select": "उत्पाद चुनें"
+  },
+  "productDraft": {
+    "selected": "चयनित उत्पाद",
+    "remove": "चयनित उत्पाद हटाएँ"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "एजेंट",
+    "customer": "ग्राहक",
+    "unknown": "अज्ञात"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "ब्राउज़िंग इतिहास"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "ग्राहक सहायता चैट",
+    "title": "नमस्ते!",
+    "description": "हमारी टीम के साथ चैट करें, अपने ऑर्डर ट्रैक करें, या हमारे FAQ में उत्तर खोजें।",
+    "onlineTeam": "ऑनलाइन सहायता टीम",
+    "onlineSummary": "{count} {agentLabel} ऑनलाइन · हमारी टीम आमतौर पर कुछ ही मिनटों में जवाब देती है।",
+    "agentSingular": "एजेंट",
+    "agentPlural": "एजेंट",
+    "startCta": "प्रारंभ - चैट, ऑर्डर और अक्सर पूछे जाने वाले प्रश्न",
+    "continueCta": "जारी रखें - चैट, ऑर्डर और अक्सर पूछे जाने वाले प्रश्न"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "ऑनलाइन",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "संगतता, विशिष्टताएँ, सेटअप और समस्या निवारण",
+      "afterSales": "ऑर्डर ट्रैकिंग, वारंटी, रिटर्न और खरीदारी के बाद सहायता",
+      "sales": "बिक्री-पूर्व प्रश्न, मूल्य निर्धारण और उद्धरण",
+      "default": "सहायता और मार्गदर्शन के लिए हमारी टीम से चैट करें"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "ऑनलाइन",
+      "busy": "व्यस्त",
+      "away": "अनुपस्थित",
+      "offline": "ऑफ़लाइन"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "बातचीत",
+    "emptyConversations": "अभी तक कोई बातचीत नहीं",
+    "noMessages": "कोई संदेश नहीं",
+    "refreshConversations": "बातचीत ताज़ा करें",
+    "backToList": "वार्तालाप सूची पर वापस जाएँ",
+    "messagePlaceholder": "एक संदेश टाइप करें...",
+    "justNow": "अभी अभी"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "चैट"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "बातचीत",
+    "products": "उत्पाद",
+    "orders": "आदेश",
+    "test": "परीक्षण रिपोर्ट",
+    "tire": "टायर",
+    "faq": "अक्सर पूछे जाने वाले प्रश्न",
+    "warranty": "वारंटी",
+    "member": "सदस्य",
+    "calculator": "कैलकुलेटर"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "ऑर्डर पर बनाया गया",
+    "stock": "स्टॉक में",
+    "mixed": "मिश्रित पूर्ति",
+    "production": "उत्पादन",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "लागू नहीं",
+      "notStarted": "उत्पादन की प्रतीक्षा है",
+      "started": "उत्पादन में",
+      "completed": "उत्पादन पूरा हुआ",
+      "cancelled": "उत्पादन रद्द कर दिया गया"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "उत्पादन शुरू हुआ",
+    "productionCompletedAt": "उत्पादन पूरा हुआ",
+    "signatureRequired": "डिलीवरी के समय हस्ताक्षर आवश्यक है",
+    "items": "आइटम",
+    "item": "आइटम",
+    "loading": "ऑर्डर लोड हो रहे हैं...",
+    "empty": "अभी तक कोई आदेश नहीं",
+    "confirm": "समर्थन के साथ आदेश की पुष्टि करें"
+  },
+  "transfer": {
+    "title": "बातचीत स्थानांतरित करें",
+    "targetAgentLabel": "लक्ष्य एजेंट*",
+    "targetAgentPlaceholder": "एक एजेंट चुनें",
+    "noteLabel": "स्थानांतरण नोट (वैकल्पिक)",
+    "notePlaceholder": "उदाहरण के लिए: ग्राहक को तकनीकी सहायता की आवश्यकता है...",
+    "cancel": "रद्द करें",
+    "transferring": "स्थानांतरित किया जा रहा है...",
+    "confirm": "स्थानांतरण की पुष्टि करें",
+    "alertSelectAgent": "इस वार्तालाप को स्थानांतरित करने के लिए एक एजेंट का चयन करें।",
+    "alertCurrentAgent": "आप वार्तालाप को वर्तमान एजेंट को स्थानांतरित नहीं कर सकते.",
+    "alertSuccess": "बातचीत {agent} पर स्थानांतरित कर दी गई।",
+    "alertFailed": "स्थानांतरण विफल रहा.",
+    "alertRetry": "स्थानांतरण विफल रहा. कृपया बाद में पुन: प्रयास करें।",
+    "requestFailed": "स्थानांतरण अनुरोध विफल रहा"
   }
 }

@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "계정 사이드바",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "배송 세부정보",
+      "title": "주소",
+      "boundary": "현재 결제 배송 주소가 편집됩니다. 영구 계정 주소록은 나중에 하나의 백엔드 소스에 연결되어야 합니다.",
+      "saveToCheckout": "결제에 사용",
+      "saved": "결제 배송 주소가 업데이트되었습니다.",
+      "fields": {
+        "name": "이름",
+        "phone": "전화번호",
+        "address": "주소",
+        "city": "도시",
+        "state": "주 / 도",
+        "zip": "우편번호",
+        "country": "국가",
+        "selectStateProvince": "주 / 도 선택",
+        "selectCountryFirst": "먼저 국가를 선택하세요",
+        "selectCountry": "국가 선택"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "결제 준비 완료",
+      "title": "장바구니"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "가게로 이동",
+      "refresh": "새로고침",
+      "retry": "재시도"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "계정 기능"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "포인트",
+        "desc": "멤버십 등급 및 포인트 잔액"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "위시리스트",
+        "desc": "저장된 제품 및 빠른 장바구니 추가"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "장바구니",
+        "desc": "제품 검토 및 결제 속도 향상"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "주소",
+        "desc": "결제를 위한 배송 세부정보 준비"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "현재 레벨",
+      "progress": "진행상황",
+      "viewFull": "풀멤버십센터",
+      "unit": "포인트",
+      "progressAriaLabel": "멤버십 등급 진행 상황",
+      "discountRate": "할인율"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "계정 허브",
+    "guestTitle": "계속하려면 로그인하세요.",
+    "memberSubtitle": "포인트, 위시리스트, 장바구니, 결제 세부정보가 여기에 그룹화되어 있습니다.",
+    "guestSubtitle": "이 Dock 메뉴에서 개인 계정 영역에 접근할 수 있습니다.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "계정 요약",
+      "saved": "저장됨",
+      "cart": "장바구니"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "계정 섹션",
+      "referral": "친구 추천"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "내 계정",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "추천 센터 로드 중...",
+      "kicker": "친구 추천",
+      "title": "추천 코드를 공유하세요",
+      "description": "당신의 고유 코드를 친구들과 공유해보세요. 등록 포인트는 새 계정의 일반 포인트 잔액에 추가됩니다.",
+      "yourCode": "귀하의 추천 코드",
+      "codeGeneratedNote": "귀하의 고유 추천 코드는 이 계정에 대해 자동으로 생성됩니다. 등록 포인트는 일반 포인트 잔액에 추가되며 별도로 추적되지 않습니다.",
+      "copy": "추천 링크 복사",
+      "share": "친구 초대",
+      "invitationLink": "귀하의 초대 링크",
+      "copyFailed": "위의 초대 링크를 선택하고 복사하여 친구에게 보내세요.",
+      "copied": "추천 링크 복사됨",
+      "invited": "초대됨",
+      "successful": "성공",
+      "pendingPoints": "대기 중인 추천인 보상",
+      "settledPoints": "확정 추천인 보상",
+      "registrationPointsRule": "{points} 포인트는 등록 즉시 새 계정에 적립되며 일반 포인트로 유지됩니다.",
+      "ruleSummary": "주문이 배송되고 {days}일의 숙려 기간이 끝나면 {points} 포인트를 받을 수 있습니다.",
+      "ruleFallback": "보상은 현재 추천 프로그램 규칙을 따릅니다.",
+      "historyKicker": "활동",
+      "historyTitle": "추천 내역",
+      "empty": "첫 번째 추천이 여기에 표시됩니다.",
+      "newCustomer": "신규 고객",
+      "disabledTitle": "추천 센터가 일시중지되었습니다.",
+      "disabledDescription": "이 프로그램은 현재 사용할 수 없습니다. 귀하의 계정과 포인트는 변경되지 않습니다.",
+      "signInTitle": "추천 코드를 보려면 로그인하세요.",
+      "signInDescription": "추천 코드와 공유 링크는 로그인한 후에 사용할 수 있습니다.",
+      "signIn": "로그인",
+      "loadFailed": "추천 데이터를 로드할 수 없습니다.",
+      "awaitingOrder": "첫 주문을 기다리고 있어요",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "보류 중",
+        "ordered": "주문 결제 완료",
+        "vesting": "냉각 중",
+        "settled": "정착됨",
+        "expired": "만료됨",
+        "revoked": "취소됨",
+        "reversed": "역방향"
+      },
+      "summaryLabel": "추천 요약"
+    },
+    "wishlist": {
+      "eyebrow": "저장된 제품",
+      "title": "위시리스트",
+      "addAll": "모두 추가",
+      "addToCart": "장바구니에 추가",
+      "missingProduct": "저장된 제품을 장바구니에 추가하려면 제품 데이터가 필요합니다.",
+      "added": "장바구니에 추가됨",
+      "addedAll": "장바구니에 추가된 위시리스트 제품"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "구매 내역",
+      "title": "내 주문",
+      "loading": "주문 로드 중...",
+      "emptyTitle": "아직 주문이 없습니다",
+      "emptyDescription": "완료된 구매가 배송 세부정보와 함께 여기에 표시됩니다.",
+      "item": "아이템",
+      "items": "아이템",
+      "loadingDetail": "주문 세부정보 로드 중...",
+      "shippingAddress": "배송 주소",
+      "delivery": "배송",
+      "product": "제품",
+      "tracking": "추적",
+      "loadingTracking": "로드 중...",
+      "viewTracking": "업데이트 보기",
+      "trackingUpdate": "업데이트 추적",
+      "afterSales": "판매 후 지원",
+      "loadingAfterSales": "로드 중...",
+      "refreshAfterSales": "새로고침",
+      "resolution": "해상도",
+      "returnTracking": "반품 추적",
+      "afterSalesItem": "품목",
+      "quantity": "수량",
+      "reason": "이유",
+      "description": "설명",
+      "submitting": "제출 중...",
+      "submitRequest": "요청 제출",
+      "cancelling": "취소 중...",
+      "cancel": "주문 취소",
+      "previous": "이전 페이지",
+      "next": "다음 페이지",
+      "loadFailed": "주문을 로드할 수 없습니다.",
+      "detailFailed": "주문 세부정보를 로드할 수 없습니다.",
+      "afterSalesLoadFailed": "판매 후 요청을 로드할 수 없습니다.",
+      "afterSalesSubmitFailed": "판매 후 요청을 제출할 수 없습니다.",
+      "trackingFailed": "아직 추적 업데이트를 사용할 수 없습니다.",
+      "cancelConfirm": "이 주문을 취소하시겠습니까?",
+      "cancelFailed": "이 주문은 취소할 수 없습니다.",
       "status": {
-        "pending": "Pending"
+        "pending": "보류 중"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "우리는 귀하의 개인 정보를 중요하게 생각합니다. 모든 연결은 암호화되며 귀하의 데이터는 귀하의 소유로 유지됩니다.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "돌아온 것을 환영합니다! 로그인 방법을 선택하세요.",
+      "register": "몇 초 안에 계정을 만드세요:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "아니면 이메일로"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "사용자 이름",
+      "email": "이메일",
+      "password": "비밀번호",
+      "referralCode": "추천 코드(선택 사항)",
+      "referralCodePlaceholder": "친구의 추천 코드를 입력하세요",
+      "referralCodeHint": "해당 코드는 회원가입 후 로그인 시 적용됩니다.",
+      "rememberMe": "나를 기억해"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "로그인 대화상자 닫기",
+      "signIn": "로그인",
+      "signUp": "가입",
+      "signingIn": "로그인 중...",
+      "signingUp": "가입 중...",
+      "continueWithGoogle": "Google로 계속하기"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "계정이 없나요?",
+      "hasAccount": "이미 계정이 있나요?",
+      "signUpHere": "여기에서 가입하세요",
+      "signInHere": "여기서 로그인하세요"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "로그인됨",
+      "loginMessage": "귀하의 계정 데이터가 동기화되었습니다. 계속하려면 아래를 클릭하세요.",
+      "googleLoginMessage": "귀하의 Google 계정이 로그인되었으며 데이터가 동기화되었습니다.",
+      "loginCta": "알겠습니다. 돌아가세요",
+      "registerTitle": "계정이 생성되었습니다",
+      "registerMessage": "귀하의 계정이 생성되었습니다. 로그인하고 돌아가려면 아래를 클릭하세요.",
+      "registerCta": "지금 로그인하세요"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "유효한 이메일 주소를 입력하세요.",
+      "passwordMin": "비밀번호는 8자 이상이어야 합니다.",
+      "passwordUppercase": "비밀번호에는 대문자가 하나 이상 포함되어야 합니다."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "로그인에 실패했습니다. 다시 시도해 주세요.",
+      "registrationFailed": "등록에 실패했습니다. 다시 시도해 주세요.",
+      "googleLoginFailed": "구글 로그인에 실패했습니다. 다시 시도해 주세요.",
+      "googleInitFailed": "Google 로그인을 시작할 수 없습니다. 다시 시도해 주세요."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "전체",
+      "news": "소식",
+      "wheelsbuild": "휠 빌딩"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "블로그",
+        "intro": "새 소식, 공지사항과 유용한 글을 확인하세요.",
+        "metaTitle": "블로그"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "소식",
+        "intro": "제품 업데이트, 공지사항과 간단한 가이드를 확인하세요.",
+        "metaTitle": "블로그 · 소식"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "휠 빌딩",
+        "intro": "휠 빌딩 과정과 점검 사항, 실용적인 팁을 소개합니다.",
+        "metaTitle": "블로그 · 휠 빌딩"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "블로그",
+        "metaDescription": "최신 글을 읽어 보세요."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "더 읽기",
+      "openArticle": "글 읽기"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "아직 게시된 글이 없습니다.",
+    "notFound": "글을 찾을 수 없습니다.",
+    "availableInOtherLanguages": "다른 언어로 보기",
+    "categoryAriaLabel": "블로그 카테고리"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "홈",
     "guides": "가이드",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "블로그",
+    "pageSections": "페이지 섹션",
+    "label": "탐색 경로",
+    "siteSections": "사이트 섹션"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "위시리스트에 추가",
       "remove": "삭제",
       "continueShopping": "계속 쇼핑하기",
-      "checkout": "결제"
+      "checkout": "결제하기"
     },
     "empty": {
       "title": "장바구니가 비어 있습니다",
@@ -306,136 +325,136 @@
       "estimatedTotal": "예상 총액",
       "finalShippingNote": "최종 배송비는 목적지를 선택한 뒤 백엔드 견적으로 계산됩니다."
     },
-    "loading": "Loading cart..."
+    "loading": "장바구니를 불러오는 중..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
+      "close": "채팅 닫기",
       "collapse": "채팅 패널 접기",
-      "expand": "채팅 패널 펼치기",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+      "expand": "채팅 패널 확장",
+      "closeHistory": "검색 기록 닫기",
+      "backToWelcome": "환영으로 돌아가기",
+      "switchToChat": "채팅으로 전환",
+      "contactViaWhatsApp": "WhatsApp을 통해 연락하기",
+      "whatsapp": "왓츠앱",
+      "email": "이메일"
+    },
+    "attachments": {
+      "title": "채팅에 추가",
+      "open": "첨부 파일 또는 참조 추가",
+      "photoLibrary": "전화 이미지 보내기",
+      "camera": "사진 찍기",
+      "order": "주문 보내기",
+      "product": "제품 보내기"
+    },
+    "productPicker": {
+      "title": "제품을 선택하세요",
+      "description": "제품을 검색해 메시지에 추가하세요.",
+      "placeholder": "제품 검색...",
+      "search": "검색",
+      "searching": "검색 중...",
+      "clear": "검색 지우기",
+      "collapse": "제품 선택기 닫기",
+      "empty": "검색할 제품명, SKU, 키워드를 입력하세요.",
+      "noResults": "검색된 상품이 없습니다.",
+      "error": "상품 검색에 실패했습니다. 다시 시도해 주세요.",
+      "send": "제품 보내기",
+      "select": "제품 선택"
+    },
+    "productDraft": {
+      "selected": "선택된 제품",
+      "remove": "선택한 제품 삭제"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "상담원",
+      "customer": "고객",
+      "unknown": "알 수 없음"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "검색 기록"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "고객 지원 채팅",
+      "title": "안녕하세요!",
+      "description": "우리 팀과 채팅하고, 주문을 추적하고, FAQ에서 답변을 찾아보세요.",
+      "onlineTeam": "온라인 지원팀",
+      "onlineSummary": "{count} {agentLabel} 온라인 · 우리 팀은 일반적으로 몇 분 안에 응답합니다.",
+      "agentSingular": "상담원",
+      "agentPlural": "상담원",
+      "startCta": "시작 — 채팅, 주문 및 FAQ",
+      "continueCta": "계속하기 — 채팅, 주문 및 FAQ"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "온라인",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "호환성, 사양, 설정 및 문제 해결",
+        "afterSales": "주문 추적, 보증, 반품 및 구매 후 지원",
+        "sales": "사전 판매 질문, 가격 및 견적",
+        "default": "우리 팀과 채팅하여 도움과 안내를 받으세요"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "온라인",
+        "busy": "바쁨",
+        "away": "자리 비움",
+        "offline": "오프라인"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "대화",
+      "emptyConversations": "아직 대화가 없습니다.",
+      "noMessages": "메시지 없음",
+      "refreshConversations": "대화 새로 고침",
+      "backToList": "대화 목록으로 돌아가기",
+      "messagePlaceholder": "메시지를 입력하세요...",
+      "justNow": "지금 막"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "채팅"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "채팅",
+      "products": "제품",
+      "orders": "주문",
+      "test": "시험 보고서",
+      "tire": "타이어",
+      "faq": "자주 묻는 질문",
+      "warranty": "보증",
+      "member": "회원",
+      "calculator": "계산기"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "주문 제작",
+      "stock": "재고 있음",
+      "mixed": "혼합 이행",
+      "production": "생산",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "해당 없음",
+        "notStarted": "생산 대기 중",
+        "started": "생산 중",
+        "completed": "생산완료",
+        "cancelled": "생산 취소"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "생산 시작",
+      "productionCompletedAt": "생산완료",
+      "signatureRequired": "배송 시 서명이 필요합니다.",
+      "items": "아이템",
+      "item": "아이템",
+      "loading": "주문 로드 중...",
+      "empty": "아직 주문이 없습니다",
+      "confirm": "지원팀에 주문 확인"
+    },
+    "transfer": {
+      "title": "대화 전송",
+      "targetAgentLabel": "대상 에이전트 *",
+      "targetAgentPlaceholder": "에이전트를 선택하세요",
+      "noteLabel": "메모 전송(선택사항)",
+      "notePlaceholder": "예: 고객에게 기술 지원이 필요합니다...",
+      "cancel": "취소",
+      "transferring": "전송 중...",
+      "confirm": "이체 확인",
+      "alertSelectAgent": "이 대화를 전달할 상담원을 선택하세요.",
+      "alertCurrentAgent": "현재 상담원에게 대화를 전달할 수 없습니다.",
+      "alertSuccess": "대화가 {agent}로 전송되었습니다.",
+      "alertFailed": "전송에 실패했습니다.",
+      "alertRetry": "전송에 실패했습니다. 나중에 다시 시도해 주세요.",
+      "requestFailed": "대화 전달 요청에 실패했습니다."
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "공유",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "불러오는 중...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "카테고리",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "자주 묻는 질문",
         "pages": "페이지",
         "blog": "블로그",
-        "productsDescription": "상품명이나 키워드로 상품을 찾아보세요.",
+        "productsDescription": "카테고리를 둘러보거나 휠 크기, 라이딩 스타일, 호환 규격으로 필터링하세요.",
         "faqDescription": "자주 묻는 질문과 답변을 찾아보세요.",
         "pagesDescription": "제목, 키워드 또는 URL로 페이지를 찾아보세요.",
         "blogDescription": "블로그 글과 주제를 둘러보세요."
@@ -1516,28 +1535,32 @@
     "editLastStep": "마지막 단계 검토"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "이전 추천 상품",
+    "next": "다음 추천 상품",
+    "title": "추천 상품",
+    "empty": "아직 추천 상품이 없습니다",
+    "shopTitle": "추천 상품",
+    "productDetailTitle": "이런 상품도 좋아하실 수 있어요"
   },
   "search": {
     "placeholder": "검색...",
     "button": "검색",
     "popularTitle": "인기 검색",
     "popularAriaLabel": "인기 검색",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "추천 상품",
+    "recommendedProductsTitle": "인기 상품부터 살펴보세요",
+    "recommendedCategoriesTitle": "종류별로 둘러보기"
   },
   "shopCategoryMenu": {
     "ariaLabel": "쇼핑 카테고리",
     "children": "하위 카테고리",
     "loading": "카테고리를 불러오는 중...",
     "all": "전체",
-    "empty": "No shop categories are available yet."
+    "productFilter": "상품 필터",
+    "empty": "No shop categories are available yet.",
+    "view": "보기",
+    "item": "하위 항목",
+    "items": "하위 항목"
   },
   "shopPage": {
     "categoryRailLabel": "쇼핑 카테고리 내비게이션",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "휠셋·림·허브 필터",
+      "description": "카테고리, 휠 크기 또는 라이딩 스타일을 선택해 제품을 찾아보세요.",
+      "loading": "필터를 불러오는 중…",
+      "loadFailed": "필터를 불러오지 못했습니다.",
+      "retry": "다시 시도",
+      "reset": "필터 지우기",
+      "directSearch": "바로 검색",
+      "viewResults": "조건에 맞는 제품 검색",
+      "wheelSize": "휠 크기",
+      "wheelSizeHint": "앞뒤 휠을 같은 크기로 선택하거나 각각 설정하세요.",
+      "sameFrontRear": "앞뒤 같은 크기",
+      "frontWheelSize": "앞바퀴",
+      "rearWheelSize": "뒷바퀴",
+      "ridingUse": "라이딩 스타일",
+      "compatibility": "호환 규격",
+      "tubelessSupport": "튜블리스 호환 여부",
+      "tubelessSupported": "튜블리스 호환",
+      "selected": "선택됨",
+      "notSure": "잘 모르겠어요",
+      "fields": {
+        "frontAxle": "앞축 규격",
+        "rearAxle": "뒤축 규격",
+        "brakeInterface": "브레이크 규격",
+        "freehubBody": "프리허브 바디"
+      },
+      "empty": "이 카테고리에는 현재 사용할 수 있는 필터가 없습니다.",
+      "ridingUseLabels": {
+        "allMountain": "올마운틴 MTB",
+        "bmx": "BMX",
+        "crossCountry": "크로스컨트리 MTB",
+        "cyclocross": "사이클로크로스",
+        "dirtJump": "더트 점프",
+        "downhill": "다운힐 MTB",
+        "enduro": "엔듀로 MTB",
+        "fatBike": "팻바이크",
+        "foldingBike": "접이식 자전거",
+        "gravel": "그래블",
+        "road": "로드 사이클링",
+        "snow": "스노 사이클링",
+        "touringBikepacking": "투어링 / 바이크패킹",
+        "trail": "트레일 MTB",
+        "track": "트랙 사이클링",
+        "triathlonTimeTrial": "트라이애슬론 / 타임 트라이얼",
+        "trials": "트라이얼",
+        "urbanCommuting": "도심 통근"
+      },
+      "addWheelSize": "크기 추가",
+      "wheelsetsCategory": "휠셋"
     }
   },
   "spokeCalculator": {
@@ -1732,7 +1805,7 @@
     "title": "위시리스트",
     "subtitle": "위시리스트에 추가한 상품이 여기에 표시됩니다.",
     "closeAriaLabel": "위시리스트 닫기",
-    "loading": "위시리스트 로딩 중...",
+    "loading": "위시리스트를 불러오는 중...",
     "productImageAlt": "상품 이미지",
     "productFallback": "상품",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "채팅으로 공유",
       "remove": "삭제"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "작업실 소식",
+      "title": "작업실 노트",
+      "description": "작업 현장에서 기록한 실제 조립, 수리, 측정 및 호환성 정보를 확인하세요.",
+      "metaTitle": "작업실 소식 | 작업실 노트",
+      "metaDescription": "작업 현장에서 기록한 실제 조립, 수리, 측정 및 호환성 정보입니다."
+    },
+    "states": {
+      "unavailable": "작업실 노트를 일시적으로 불러올 수 없습니다.",
+      "loading": "작업실 노트를 불러오는 중...",
+      "empty": "아직 게시된 작업실 노트가 없습니다.",
+      "upToDate": "최신 내용을 확인했습니다."
+    },
+    "actions": {
+      "retry": "다시 시도",
+      "loadMore": "노트 더 보기",
+      "loadingMore": "불러오는 중..."
+    },
+    "accessibility": {
+      "feed": "작업실 노트",
+      "topics": "게시물 주제"
+    },
+    "entry": {
+      "mentionedOrUsed": "언급 또는 사용 제품",
+      "workshopPhoto": "작업실 사진"
+    },
+    "lightbox": {
+      "label": "작업실 사진",
+      "close": "닫기",
+      "previousPhoto": "이전 사진",
+      "nextPhoto": "다음 사진"
     }
   }
 }

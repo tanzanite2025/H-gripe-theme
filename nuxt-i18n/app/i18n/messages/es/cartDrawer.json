@@ -9,7 +9,7 @@
     "addToWishlist": "Añadir a favoritos",
     "remove": "Eliminar",
     "continueShopping": "Seguir comprando",
-    "checkout": "Pagar"
+    "checkout": "Finalizar compra"
   },
   "empty": {
     "title": "Tu carrito está vacío",
@@ -23,5 +23,5 @@
     "estimatedTotal": "Total estimado",
     "finalShippingNote": "El envío final usa la cotización del backend después de elegir un destino."
   },
-  "loading": "Loading cart..."
+  "loading": "Cargando el carrito..."
 }

@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Laufradsätze, Felgen und Naben filtern",
+    "description": "Wähle eine Kategorie, Laufradgröße oder einen Einsatzbereich.",
+    "loading": "Produktfilter werden geladen…",
+    "loadFailed": "Die Produktfilter konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "reset": "Filter zurücksetzen",
+    "directSearch": "Direkt suchen",
+    "viewResults": "Passende Produkte suchen",
+    "wheelSize": "Laufradgröße",
+    "wheelSizeHint": "Wähle für beide Räder dieselbe Größe oder stelle Vorder- und Hinterrad getrennt ein.",
+    "sameFrontRear": "Vorne und hinten gleiche Größe",
+    "frontWheelSize": "Vorderrad",
+    "rearWheelSize": "Hinterrad",
+    "ridingUse": "Einsatzbereich",
+    "compatibility": "Kompatibilität",
+    "tubelessSupport": "Tubeless-Kompatibilität",
+    "tubelessSupported": "Für Tubeless geeignet",
+    "selected": "Ausgewählt",
+    "notSure": "Ich bin mir nicht sicher",
+    "fields": {
+      "frontAxle": "Vorderachse",
+      "rearAxle": "Hinterachse",
+      "brakeInterface": "Bremsaufnahme",
+      "freehubBody": "Freilaufkörper"
+    },
+    "empty": "Für diese Kategorie sind derzeit keine Filter verfügbar.",
+    "ridingUseLabels": {
+      "allMountain": "All-Mountain-MTB",
+      "bmx": "BMX",
+      "crossCountry": "Cross-Country-MTB",
+      "cyclocross": "Cyclocross",
+      "dirtJump": "Dirtjump",
+      "downhill": "Downhill-MTB",
+      "enduro": "Enduro-MTB",
+      "fatBike": "Fatbike",
+      "foldingBike": "Faltfahrrad",
+      "gravel": "Gravel",
+      "road": "Straßenradsport",
+      "snow": "Schneeradsport",
+      "touringBikepacking": "Touren / Bikepacking",
+      "trail": "Trail-MTB",
+      "track": "Bahnrad",
+      "triathlonTimeTrial": "Triathlon / Zeitfahren",
+      "trials": "Trial",
+      "urbanCommuting": "Stadtverkehr"
+    },
+    "addWheelSize": "Größe hinzufügen",
+    "wheelsetsCategory": "Laufradsätze"
   }
 }

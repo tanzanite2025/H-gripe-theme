@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
+    "close": "Luk chat",
     "collapse": "Skjul chatpanelet",
-    "expand": "Vis chatpanelet",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
+    "expand": "Udvid chatpanelet",
+    "closeHistory": "Luk browserhistorik",
+    "backToWelcome": "Tilbage til velkomst",
+    "switchToChat": "Skift til chat",
+    "contactViaWhatsApp": "Kontakt via WhatsApp",
     "whatsapp": "WhatsApp",
-    "email": "Email"
+    "email": "E-mail"
+  },
+  "attachments": {
+    "title": "Føj til chat",
+    "open": "Tilføj vedhæftet fil eller reference",
+    "photoLibrary": "Send telefonbillede",
+    "camera": "Tag billede",
+    "order": "Send ordre",
+    "product": "Send produkt"
+  },
+  "productPicker": {
+    "title": "Vælg et produkt",
+    "description": "Søg efter et produkt, og føj det til din besked.",
+    "placeholder": "Søg efter produkter...",
+    "search": "Søg",
+    "searching": "Søger...",
+    "clear": "Ryd søgning",
+    "collapse": "Luk produktvælgeren",
+    "empty": "Indtast et produktnavn, SKU eller nøgleord for at søge.",
+    "noResults": "Ingen produkter fundet.",
+    "error": "Produktsøgning mislykkedes. Prøv venligst igen.",
+    "send": "Send produkt",
+    "select": "Vælg produkt"
+  },
+  "productDraft": {
+    "selected": "Udvalgt produkt",
+    "remove": "Fjern det valgte produkt"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "Medarbejder",
+    "customer": "Kunde",
+    "unknown": "Ukendt"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "Browserhistorik"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "kundesupport chat",
+    "title": "Hej!",
+    "description": "Chat med vores team, spor dine ordrer, eller find svar i vores ofte stillede spørgsmål.",
+    "onlineTeam": "Online supportteam",
+    "onlineSummary": "{count} {agentLabel} online · Vores team svarer typisk i løbet af få minutter.",
+    "agentSingular": "medarbejder",
+    "agentPlural": "medarbejdere",
+    "startCta": "Start — Chat, bestillinger og ofte stillede spørgsmål",
+    "continueCta": "Fortsæt - Chat, ordrer og ofte stillede spørgsmål"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "Tilgængelig",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "Kompatibilitet, specifikationer, opsætning og fejlfinding",
+      "afterSales": "Ordresporing, garanti, returnering og hjælp efter køb",
+      "sales": "Spørgsmål før salg, priser og tilbud",
+      "default": "Chat med vores team for hjælp og vejledning"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "Tilgængelig",
+      "busy": "Optaget",
+      "away": "Fraværende",
+      "offline": "Ikke tilgængelig"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "Samtaler",
+    "emptyConversations": "Ingen samtaler endnu",
+    "noMessages": "Ingen beskeder",
+    "refreshConversations": "Opdater samtaler",
+    "backToList": "Tilbage til samtalelisten",
+    "messagePlaceholder": "Skriv en besked...",
+    "justNow": "Lige nu"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "Chat"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "Samtale",
+    "products": "Produkter",
+    "orders": "Ordrer",
+    "test": "Testrapport",
+    "tire": "Dæk",
+    "faq": "Ofte stillede spørgsmål",
+    "warranty": "Garanti",
+    "member": "Medlem",
+    "calculator": "Lommeregner"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "Lavet på bestilling",
+    "stock": "På lager",
+    "mixed": "Blandet opfyldelse",
+    "production": "Produktion",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "Ikke relevant",
+      "notStarted": "Afventer produktion",
+      "started": "I produktion",
+      "completed": "Produktionen afsluttet",
+      "cancelled": "Produktion aflyst"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "Produktionen startede",
+    "productionCompletedAt": "Produktionen afsluttet",
+    "signatureRequired": "Underskrift påkrævet ved levering",
+    "items": "genstande",
+    "item": "vare",
+    "loading": "Indlæser ordrer...",
+    "empty": "Ingen ordre endnu",
+    "confirm": "Bekræft ordre med support"
+  },
+  "transfer": {
+    "title": "Overfør samtale",
+    "targetAgentLabel": "Målagent *",
+    "targetAgentPlaceholder": "Vælg en agent",
+    "noteLabel": "Overførselsnote (valgfrit)",
+    "notePlaceholder": "For eksempel: kunden har brug for teknisk support...",
+    "cancel": "Annuller",
+    "transferring": "Overfører...",
+    "confirm": "Bekræft overførsel",
+    "alertSelectAgent": "Vælg en agent at overføre denne samtale til.",
+    "alertCurrentAgent": "Du kan ikke overføre samtalen til den aktuelle agent.",
+    "alertSuccess": "Samtale overført til {agent}.",
+    "alertFailed": "Overførslen mislykkedes.",
+    "alertRetry": "Overførslen mislykkedes. Prøv venligst igen senere.",
+    "requestFailed": "Overførselsanmodningen mislykkedes"
   }
 }

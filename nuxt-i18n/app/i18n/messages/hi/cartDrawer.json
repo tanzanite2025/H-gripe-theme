@@ -9,7 +9,7 @@
     "addToWishlist": "विशलिस्ट में जोड़ें",
     "remove": "हटाएं",
     "continueShopping": "खरीदारी जारी रखें",
-    "checkout": "चेकआउट"
+    "checkout": "चेकआउट करें"
   },
   "empty": {
     "title": "आपका कार्ट खाली है",
@@ -23,5 +23,5 @@
     "estimatedTotal": "अनुमानित कुल",
     "finalShippingNote": "गंतव्य चुनने के बाद अंतिम शिपिंग backend quote से तय होगी।"
   },
-  "loading": "Loading cart..."
+  "loading": "कार्ट लोड हो रहा है..."
 }

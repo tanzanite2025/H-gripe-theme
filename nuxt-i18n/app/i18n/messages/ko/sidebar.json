@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "휠셋·림·허브 필터",
+    "description": "카테고리, 휠 크기 또는 라이딩 스타일을 선택해 제품을 찾아보세요.",
+    "loading": "필터를 불러오는 중…",
+    "loadFailed": "필터를 불러오지 못했습니다.",
+    "retry": "다시 시도",
+    "reset": "필터 지우기",
+    "directSearch": "바로 검색",
+    "viewResults": "조건에 맞는 제품 검색",
+    "wheelSize": "휠 크기",
+    "wheelSizeHint": "앞뒤 휠을 같은 크기로 선택하거나 각각 설정하세요.",
+    "sameFrontRear": "앞뒤 같은 크기",
+    "frontWheelSize": "앞바퀴",
+    "rearWheelSize": "뒷바퀴",
+    "ridingUse": "라이딩 스타일",
+    "compatibility": "호환 규격",
+    "tubelessSupport": "튜블리스 호환 여부",
+    "tubelessSupported": "튜블리스 호환",
+    "selected": "선택됨",
+    "notSure": "잘 모르겠어요",
+    "fields": {
+      "frontAxle": "앞축 규격",
+      "rearAxle": "뒤축 규격",
+      "brakeInterface": "브레이크 규격",
+      "freehubBody": "프리허브 바디"
+    },
+    "empty": "이 카테고리에는 현재 사용할 수 있는 필터가 없습니다.",
+    "ridingUseLabels": {
+      "allMountain": "올마운틴 MTB",
+      "bmx": "BMX",
+      "crossCountry": "크로스컨트리 MTB",
+      "cyclocross": "사이클로크로스",
+      "dirtJump": "더트 점프",
+      "downhill": "다운힐 MTB",
+      "enduro": "엔듀로 MTB",
+      "fatBike": "팻바이크",
+      "foldingBike": "접이식 자전거",
+      "gravel": "그래블",
+      "road": "로드 사이클링",
+      "snow": "스노 사이클링",
+      "touringBikepacking": "투어링 / 바이크패킹",
+      "trail": "트레일 MTB",
+      "track": "트랙 사이클링",
+      "triathlonTimeTrial": "트라이애슬론 / 타임 트라이얼",
+      "trials": "트라이얼",
+      "urbanCommuting": "도심 통근"
+    },
+    "addWheelSize": "크기 추가",
+    "wheelsetsCategory": "휠셋"
   }
 }

@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Filtrér hjulsæt, fælge og nav",
+    "description": "Vælg en kategori, hjulstørrelse eller kørestil for at finde passende produkter.",
+    "loading": "Indlæser produktfiltre…",
+    "loadFailed": "Produktfiltrene kunne ikke indlæses.",
+    "retry": "Prøv igen",
+    "reset": "Ryd filtre",
+    "directSearch": "Søg direkte",
+    "viewResults": "Søg efter matchende produkter",
+    "wheelSize": "Hjulstørrelse",
+    "wheelSizeHint": "Vælg samme størrelse til begge hjul, eller indstil for- og baghjul hver for sig.",
+    "sameFrontRear": "Samme størrelse foran og bagpå",
+    "frontWheelSize": "Forhjul",
+    "rearWheelSize": "Baghjul",
+    "ridingUse": "Kørestil",
+    "compatibility": "Kompatibilitet",
+    "tubelessSupport": "Slangeløs kompatibilitet",
+    "tubelessSupported": "Egnet til slangeløs montering",
+    "selected": "Valgt",
+    "notSure": "Jeg er ikke sikker",
+    "fields": {
+      "frontAxle": "Foraksel",
+      "rearAxle": "Bagaksel",
+      "brakeInterface": "Bremsebeslag",
+      "freehubBody": "Friløbskrans"
+    },
+    "empty": "Der er endnu ingen filtre til denne kategori.",
+    "ridingUseLabels": {
+      "allMountain": "All-mountain MTB",
+      "bmx": "BMX",
+      "crossCountry": "Crosscountry MTB",
+      "cyclocross": "Crossløb",
+      "dirtJump": "Dirt jump",
+      "downhill": "Downhill MTB",
+      "enduro": "Enduro MTB",
+      "fatBike": "Fatbike",
+      "foldingBike": "Foldecykel",
+      "gravel": "Gravel",
+      "road": "Landevejscykling",
+      "snow": "Cykling på sne",
+      "touringBikepacking": "Touring / bikepacking",
+      "trail": "Trail MTB",
+      "track": "Banecykling",
+      "triathlonTimeTrial": "Triatlon / enkeltstart",
+      "trials": "Trial",
+      "urbanCommuting": "Bycykling"
+    },
+    "addWheelSize": "Tilføj størrelse",
+    "wheelsetsCategory": "Hjulsæt"
   }
 }

@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Боковая панель аккаунта",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "Детали доставки",
+      "title": "Адрес",
+      "boundary": "Это изменяет текущий адрес доставки при оформлении заказа. Адресная книга постоянной учетной записи должна позже подключиться к одному серверному источнику.",
+      "saveToCheckout": "Используйте для оформления заказа",
+      "saved": "Адрес доставки при оформлении заказа обновлен.",
+      "fields": {
+        "name": "Имя",
+        "phone": "Телефон",
+        "address": "Адрес",
+        "city": "Город",
+        "state": "Штат / область",
+        "zip": "Почтовый индекс",
+        "country": "Страна",
+        "selectStateProvince": "Выберите штат / область",
+        "selectCountryFirst": "Сначала выберите страну",
+        "selectCountry": "Выберите страну"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "Готов заплатить",
+      "title": "Корзина"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "Перейти в магазин",
+      "refresh": "Обновить",
+      "retry": "Повторить попытку"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Функции аккаунта"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "Очки",
+        "desc": "Уровень членства и баланс баллов"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "Список желаний",
+        "desc": "Сохраненные товары и быстрое добавление в корзину"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "Корзина",
+        "desc": "Просматривайте продукты и оформляйте заказ быстрее"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "Адреса",
+        "desc": "Подготовьте детали доставки для оформления заказа"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "Текущий уровень",
+      "progress": "Прогресс",
+      "viewFull": "Полный членский центр",
+      "unit": "баллов",
+      "progressAriaLabel": "Прогресс уровня участника",
+      "discountRate": "Скидка"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "Центр учетных записей",
+    "guestTitle": "Войдите, чтобы продолжить",
+    "memberSubtitle": "Здесь сгруппированы баллы, список желаний, информация о корзине и оформлении заказа.",
+    "guestSubtitle": "Этот пункт Dock открывает ваш личный кабинет.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "Сводка по аккаунту",
+      "saved": "Сохранено",
+      "cart": "Корзина"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "Разделы аккаунта",
+      "referral": "Приведи друга"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "Мой аккаунт",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "Загрузка вашего справочного центра...",
+      "kicker": "Приведи друга",
+      "title": "Поделитесь своим реферальным кодом",
+      "description": "Поделитесь своим уникальным кодом с друзьями. Регистрационные баллы добавляются к обычному балансу баллов нового аккаунта.",
+      "yourCode": "Ваш реферальный код",
+      "codeGeneratedNote": "Ваш уникальный реферальный код генерируется автоматически для этой учетной записи. Регистрационные баллы добавляются к вашему обычному балансу баллов и отдельно не отслеживаются.",
+      "copy": "Скопировать реферальную ссылку",
+      "share": "Пригласить друга",
+      "invitationLink": "Ваша ссылка-приглашение",
+      "copyFailed": "Выберите и скопируйте ссылку-приглашение выше, чтобы отправить ее другу.",
+      "copied": "Реферальная ссылка скопирована.",
+      "invited": "Приглашенный",
+      "successful": "Успешный",
+      "pendingPoints": "Ожидаемое вознаграждение реферала",
+      "settledPoints": "Установленное вознаграждение реферала",
+      "registrationPointsRule": "Баллы {points} зачисляются на новый счет сразу при регистрации и остаются обычными баллами.",
+      "ruleSummary": "Получите {points} баллов после доставки заказа и окончания периода ожидания в {days} дней.",
+      "ruleFallback": "Награды соответствуют текущим правилам реферальной программы.",
+      "historyKicker": "Деятельность",
+      "historyTitle": "История рефералов",
+      "empty": "Здесь появится ваш первый реферал.",
+      "newCustomer": "Новый клиент",
+      "disabledTitle": "Справочный центр приостановлен",
+      "disabledDescription": "Эта программа сейчас недоступна. Ваш счет и баллы остаются неизменными.",
+      "signInTitle": "Войдите, чтобы просмотреть свой реферальный код",
+      "signInDescription": "Ваш реферальный код и ссылка для обмена будут доступны после входа в систему.",
+      "signIn": "Войти",
+      "loadFailed": "Не удалось загрузить реферальные данные.",
+      "awaitingOrder": "Жду первого заказа",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "Ожидается",
+        "ordered": "Заказ оплачен",
+        "vesting": "Охлаждение",
+        "settled": "Поселенный",
+        "expired": "Срок действия истек",
+        "revoked": "Отозван",
+        "reversed": "Перевернутый"
+      },
+      "summaryLabel": "Сводка по приглашениям"
+    },
+    "wishlist": {
+      "eyebrow": "Сохраненные продукты",
+      "title": "Список желаний",
+      "addAll": "Добавить все",
+      "addToCart": "В корзину",
+      "missingProduct": "Для этого сохраненного продукта необходимы данные о нем, прежде чем добавлять его в корзину.",
+      "added": "Добавлено в корзину",
+      "addedAll": "Товары из списка желаний добавлены в корзину"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "История покупок",
+      "title": "Мои заказы",
+      "loading": "Загрузка заказов...",
+      "emptyTitle": "Заказов пока нет",
+      "emptyDescription": "Завершенные покупки будут отображаться здесь с информацией о доставке.",
+      "item": "предмет",
+      "items": "предметы",
+      "loadingDetail": "Загрузка деталей заказа...",
+      "shippingAddress": "Адрес доставки",
+      "delivery": "Доставка",
+      "product": "Продукт",
+      "tracking": "Отслеживание",
+      "loadingTracking": "Загрузка...",
+      "viewTracking": "Просмотр обновлений",
+      "trackingUpdate": "Обновление отслеживания",
+      "afterSales": "Послепродажная поддержка",
+      "loadingAfterSales": "Загрузка...",
+      "refreshAfterSales": "Обновить",
+      "resolution": "Разрешение",
+      "returnTracking": "Отслеживание возврата",
+      "afterSalesItem": "Товар",
+      "quantity": "Количество",
+      "reason": "Причина",
+      "description": "Описание",
+      "submitting": "Отправка...",
+      "submitRequest": "Отправить запрос",
+      "cancelling": "Отмена...",
+      "cancel": "Отменить заказ",
+      "previous": "Предыдущая страница",
+      "next": "Следующая страница",
+      "loadFailed": "Не удалось загрузить заказы.",
+      "detailFailed": "Не удалось загрузить данные заказа.",
+      "afterSalesLoadFailed": "Не удалось загрузить запросы послепродажного обслуживания.",
+      "afterSalesSubmitFailed": "Не удалось отправить запрос на послепродажное обслуживание.",
+      "trackingFailed": "Обновления отслеживания пока недоступны.",
+      "cancelConfirm": "Отменить этот заказ?",
+      "cancelFailed": "Этот заказ не может быть отменен.",
       "status": {
-        "pending": "Pending"
+        "pending": "Ожидается"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "Мы серьезно относимся к вашей конфиденциальности. Все соединения зашифрованы, и ваши данные остаются вашими.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "Добро пожаловать обратно! Выберите способ входа:",
+      "register": "Создайте учетную запись за считанные секунды:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "или по электронной почте"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "Имя пользователя",
+      "email": "электронная почта",
+      "password": "Пароль",
+      "referralCode": "Реферальный код (необязательно)",
+      "referralCodePlaceholder": "Введите реферальный код друга",
+      "referralCodeHint": "Код применяется при входе в систему после регистрации.",
+      "rememberMe": "Запомни меня"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "Закрыть диалоговое окно входа",
+      "signIn": "Войти",
+      "signUp": "Зарегистрироваться",
+      "signingIn": "Вход в систему...",
+      "signingUp": "Регистрация...",
+      "continueWithGoogle": "Продолжить с Google"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "У вас нет учетной записи?",
+      "hasAccount": "У вас уже есть аккаунт?",
+      "signUpHere": "Зарегистрируйтесь здесь",
+      "signInHere": "Войдите здесь"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "Вошёл в систему",
+      "loginMessage": "Данные вашего аккаунта синхронизированы. Нажмите ниже, чтобы продолжить.",
+      "googleLoginMessage": "В вашу учетную запись Google выполнен вход, и ваши данные синхронизированы.",
+      "loginCta": "ОК, вернись",
+      "registerTitle": "Аккаунт создан",
+      "registerMessage": "Ваша учетная запись создана. Нажмите ниже, чтобы войти и вернуться.",
+      "registerCta": "Войдите сейчас"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "Пожалуйста, введите действительный адрес электронной почты.",
+      "passwordMin": "Пароль должен быть не менее 8 символов.",
+      "passwordUppercase": "Пароль должен содержать хотя бы одну заглавную букву."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "Не удалось войти в систему. Пожалуйста, попробуйте еще раз.",
+      "registrationFailed": "Регистрация не удалась. Пожалуйста, попробуйте еще раз.",
+      "googleLoginFailed": "Не удалось войти в Google. Пожалуйста, попробуйте еще раз.",
+      "googleInitFailed": "Не удалось начать вход в Google. Пожалуйста, попробуйте еще раз."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "Все",
+      "news": "Новости",
+      "wheelsbuild": "Сборка колёс"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "Блог",
+        "intro": "Новости, объявления и полезные статьи.",
+        "metaTitle": "Блог"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "Новости",
+        "intro": "Обновления товаров, объявления и краткие руководства.",
+        "metaTitle": "Блог · Новости"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "Сборка колёс",
+        "intro": "Процесс сборки, проверки и практические советы.",
+        "metaTitle": "Блог · Сборка колёс"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "Блог",
+        "metaDescription": "Читайте последнюю статью."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "Читать далее",
+      "openArticle": "Открыть статью"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "Статей пока нет.",
+    "notFound": "Статья не найдена.",
+    "availableInOtherLanguages": "Доступно на других языках",
+    "categoryAriaLabel": "Категории блога"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "Главная",
     "guides": "Руководства",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "Блог",
+    "pageSections": "Разделы страницы",
+    "label": "Навигационная цепочка",
+    "siteSections": "Разделы сайта"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "Добавить в избранное",
       "remove": "Удалить",
       "continueShopping": "Продолжить покупки",
-      "checkout": "Оформить"
+      "checkout": "Перейти к оформлению"
     },
     "empty": {
       "title": "Ваша корзина пуста",
@@ -306,136 +325,136 @@
       "estimatedTotal": "Ориентировочный итог",
       "finalShippingNote": "Окончательная стоимость доставки рассчитывается backend после выбора пункта назначения."
     },
-    "loading": "Loading cart..."
+    "loading": "Загрузка корзины..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
+      "close": "Закрыть чат",
       "collapse": "Свернуть панель чата",
       "expand": "Развернуть панель чата",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
+      "closeHistory": "Закрыть историю просмотров",
+      "backToWelcome": "Вернуться к приветствию",
+      "switchToChat": "Переключиться в чат",
+      "contactViaWhatsApp": "Связаться через WhatsApp",
       "whatsapp": "WhatsApp",
-      "email": "Email"
+      "email": "электронная почта"
+    },
+    "attachments": {
+      "title": "Добавить в чат",
+      "open": "Добавить вложение или ссылку",
+      "photoLibrary": "Отправить изображение телефона",
+      "camera": "Сфотографироваться",
+      "order": "Отправить заказ",
+      "product": "Отправить товар"
+    },
+    "productPicker": {
+      "title": "Выберите продукт",
+      "description": "Найдите товар и добавьте его в сообщение.",
+      "placeholder": "Поиск продуктов...",
+      "search": "Поиск",
+      "searching": "Поиск...",
+      "clear": "Очистить поиск",
+      "collapse": "Закрыть выбор продуктов",
+      "empty": "Введите название продукта, артикул или ключевое слово для поиска.",
+      "noResults": "Товары не найдены.",
+      "error": "Поиск продукта не удался. Пожалуйста, попробуйте еще раз.",
+      "send": "Отправить товар",
+      "select": "Выберите продукт"
+    },
+    "productDraft": {
+      "selected": "Выбранный продукт",
+      "remove": "Удалить выбранный продукт"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "Специалист поддержки",
+      "customer": "Клиент",
+      "unknown": "Неизвестно"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "История просмотра"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "чат поддержки клиентов",
+      "title": "Привет!",
+      "description": "Общайтесь с нашей командой, отслеживайте свои заказы или находите ответы в нашем разделе часто задаваемых вопросов.",
+      "onlineTeam": "Служба онлайн-поддержки",
+      "onlineSummary": "{count} {agentLabel} онлайн · Наша команда обычно отвечает в течение нескольких минут.",
+      "agentSingular": "специалист поддержки",
+      "agentPlural": "специалисты поддержки",
+      "startCta": "Старт — Чат, Заказы и FAQ",
+      "continueCta": "Продолжить — Чат, Заказы и Часто задаваемые вопросы"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "Онлайн",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "Совместимость, характеристики, настройка и устранение неполадок",
+        "afterSales": "Отслеживание заказов, гарантия, возврат и помощь после покупки.",
+        "sales": "Предпродажные вопросы, цены и предложения",
+        "default": "Поговорите с нашей командой для получения помощи и рекомендаций"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "Онлайн",
+        "busy": "Занят",
+        "away": "Нет на месте",
+        "offline": "Не в сети"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "Разговоры",
+      "emptyConversations": "Пока нет разговоров",
+      "noMessages": "Нет сообщений",
+      "refreshConversations": "Обновить беседы",
+      "backToList": "Вернуться к списку разговоров",
+      "messagePlaceholder": "Введите сообщение...",
+      "justNow": "только что"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "Чат"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "Чат",
+      "products": "Продукты",
+      "orders": "Заказы",
+      "test": "Отчёт об испытании",
+      "tire": "Шина",
+      "faq": "Часто задаваемые вопросы",
+      "warranty": "Гарантия",
+      "member": "Член",
+      "calculator": "Калькулятор"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "Сделано на заказ",
+      "stock": "В наличии",
+      "mixed": "Смешанное исполнение",
+      "production": "Производство",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "Не применимо",
+        "notStarted": "Ожидание производства",
+        "started": "В производстве",
+        "completed": "Производство завершено",
+        "cancelled": "Производство отменено"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "Начало производства",
+      "productionCompletedAt": "Производство завершено",
+      "signatureRequired": "Подпись обязательна при доставке",
+      "items": "предметы",
+      "item": "предмет",
+      "loading": "Загрузка заказов...",
+      "empty": "Заказов пока нет",
+      "confirm": "Подтвердить заказ через службу поддержки"
+    },
+    "transfer": {
+      "title": "Перевести разговор",
+      "targetAgentLabel": "Целевой агент *",
+      "targetAgentPlaceholder": "Выберите агента",
+      "noteLabel": "Примечание о переводе (необязательно)",
+      "notePlaceholder": "Например: клиенту нужна техническая поддержка...",
+      "cancel": "Отмена",
+      "transferring": "Перенос...",
+      "confirm": "Подтвердить перевод",
+      "alertSelectAgent": "Выберите агента, которому нужно передать этот разговор.",
+      "alertCurrentAgent": "Вы не можете передать разговор текущему агенту.",
+      "alertSuccess": "Диалог передан сотруднику {agent}.",
+      "alertFailed": "Перенос не удался.",
+      "alertRetry": "Перенос не удался. Пожалуйста, повторите попытку позже.",
+      "requestFailed": "Запрос на перенос не выполнен"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "Поделиться",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "Загрузка...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "Категории",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "Частые вопросы",
         "pages": "Страницы",
         "blog": "Блог",
-        "productsDescription": "Ищите товары по названию или ключевому слову.",
+        "productsDescription": "Просматривайте категории или фильтруйте по размеру, стилю катания и совместимости.",
         "faqDescription": "Найдите ответы на частые вопросы.",
         "pagesDescription": "Ищите страницы по заголовку, ключевому слову или URL.",
         "blogDescription": "Читайте статьи и изучайте темы блога."
@@ -1516,28 +1535,32 @@
     "editLastStep": "Проверить последний шаг"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "Предыдущие рекомендуемые товары",
+    "next": "Следующие рекомендуемые товары",
+    "title": "Рекомендуемые товары",
+    "empty": "Рекомендаций пока нет",
+    "shopTitle": "Рекомендуемые товары",
+    "productDetailTitle": "Вам также может понравиться"
   },
   "search": {
     "placeholder": "Поиск...",
     "button": "Поиск",
     "popularTitle": "Популярные запросы",
     "popularAriaLabel": "Популярные запросы",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "Рекомендуемые товары",
+    "recommendedProductsTitle": "Начните с популярных товаров",
+    "recommendedCategoriesTitle": "Выбрать по типу"
   },
   "shopCategoryMenu": {
     "ariaLabel": "Категории магазина",
     "children": "Подкатегории",
     "loading": "Загрузка категорий...",
     "all": "Все",
-    "empty": "No shop categories are available yet."
+    "productFilter": "Фильтр товаров",
+    "empty": "No shop categories are available yet.",
+    "view": "Смотреть",
+    "item": "подкатегория",
+    "items": "подкатегории"
   },
   "shopPage": {
     "categoryRailLabel": "Навигация по категориям магазина",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Фильтр комплектов колёс, ободов и втулок",
+      "description": "Выберите категорию, размер колеса или стиль катания.",
+      "loading": "Загрузка фильтров…",
+      "loadFailed": "Не удалось загрузить фильтры.",
+      "retry": "Повторить",
+      "reset": "Сбросить фильтры",
+      "directSearch": "Искать напрямую",
+      "viewResults": "Искать подходящие товары",
+      "wheelSize": "Размер колеса",
+      "wheelSizeHint": "Выберите одинаковый размер для обоих колёс или задайте переднее и заднее отдельно.",
+      "sameFrontRear": "Одинаковый размер спереди и сзади",
+      "frontWheelSize": "Переднее колесо",
+      "rearWheelSize": "Заднее колесо",
+      "ridingUse": "Стиль катания",
+      "compatibility": "Совместимость",
+      "tubelessSupport": "Совместимость с бескамерной установкой",
+      "tubelessSupported": "Подходит для бескамерной установки",
+      "selected": "Выбрано",
+      "notSure": "Не знаю",
+      "fields": {
+        "frontAxle": "Передняя ось",
+        "rearAxle": "Задняя ось",
+        "brakeInterface": "Тип тормозного крепления",
+        "freehubBody": "Барабан"
+      },
+      "empty": "Для этой категории пока нет доступных фильтров.",
+      "ridingUseLabels": {
+        "allMountain": "Олл-маунтин MTB",
+        "bmx": "BMX",
+        "crossCountry": "Кросс-кантри MTB",
+        "cyclocross": "Велокросс",
+        "dirtJump": "Дёрт-джамп",
+        "downhill": "Даунхилл MTB",
+        "enduro": "Эндуро MTB",
+        "fatBike": "Фэтбайк",
+        "foldingBike": "Складной велосипед",
+        "gravel": "Гравийный велоспорт",
+        "road": "Шоссейный велоспорт",
+        "snow": "Велоспорт по снегу",
+        "touringBikepacking": "Туризм / байкпакинг",
+        "trail": "Трейл MTB",
+        "track": "Трековый велоспорт",
+        "triathlonTimeTrial": "Триатлон / гонка на время",
+        "trials": "Триал",
+        "urbanCommuting": "Городские поездки"
+      },
+      "addWheelSize": "Добавить размер",
+      "wheelsetsCategory": "Комплекты колёс"
     }
   },
   "spokeCalculator": {
@@ -1729,10 +1802,10 @@
     }
   },
   "wishlistDrawer": {
-    "title": "Избранное",
+    "title": "Список желаний",
     "subtitle": "Товары, добавленные в избранное, появятся здесь.",
     "closeAriaLabel": "Закрыть избранное",
-    "loading": "Загрузка избранного...",
+    "loading": "Загрузка списка желаний...",
     "productImageAlt": "Изображение товара",
     "productFallback": "Товар",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Поделиться в чате",
       "remove": "Удалить"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "НОВОСТИ МАСТЕРСКОЙ",
+      "title": "Заметки из мастерской",
+      "description": "Практические заметки о сборке, ремонте, измерениях и совместимости прямо из мастерской.",
+      "metaTitle": "Лента мастерской | Заметки из мастерской",
+      "metaDescription": "Практические заметки о сборке, ремонте, измерениях и совместимости прямо из мастерской."
+    },
+    "states": {
+      "unavailable": "Заметки из мастерской временно недоступны.",
+      "loading": "Загрузка заметок из мастерской...",
+      "empty": "Заметок из мастерской пока нет.",
+      "upToDate": "Вы просмотрели все обновления."
+    },
+    "actions": {
+      "retry": "Повторить",
+      "loadMore": "Загрузить ещё заметки",
+      "loadingMore": "Загрузка..."
+    },
+    "accessibility": {
+      "feed": "Заметки из мастерской",
+      "topics": "Темы записи"
+    },
+    "entry": {
+      "mentionedOrUsed": "Упоминается / используется",
+      "workshopPhoto": "Фото из мастерской"
+    },
+    "lightbox": {
+      "label": "Фото из мастерской",
+      "close": "Закрыть",
+      "previousPhoto": "Предыдущее фото",
+      "nextPhoto": "Следующее фото"
     }
   }
 }

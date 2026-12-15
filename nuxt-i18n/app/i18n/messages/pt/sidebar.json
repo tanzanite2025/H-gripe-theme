@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Filtrar pares de rodas, aros e cubos",
+    "description": "Escolha uma categoria, o tamanho da roda ou o estilo de pedalada para encontrar produtos compatíveis.",
+    "loading": "A carregar filtros…",
+    "loadFailed": "Não foi possível carregar os filtros.",
+    "retry": "Tentar novamente",
+    "reset": "Limpar filtros",
+    "directSearch": "Pesquisar diretamente",
+    "viewResults": "Pesquisar produtos correspondentes",
+    "wheelSize": "Tamanho da roda",
+    "wheelSizeHint": "Escolha o mesmo tamanho para ambas as rodas ou defina a dianteira e a traseira separadamente.",
+    "sameFrontRear": "Mesmo tamanho à frente e atrás",
+    "frontWheelSize": "Roda dianteira",
+    "rearWheelSize": "Roda traseira",
+    "ridingUse": "Estilo de pedalada",
+    "compatibility": "Compatibilidade",
+    "tubelessSupport": "Compatibilidade tubeless",
+    "tubelessSupported": "Compatível com tubeless",
+    "selected": "Selecionado",
+    "notSure": "Não tenho certeza",
+    "fields": {
+      "frontAxle": "Eixo dianteiro",
+      "rearAxle": "Eixo traseiro",
+      "brakeInterface": "Interface do travão",
+      "freehubBody": "Corpo da roda livre"
+    },
+    "empty": "Ainda não há filtros disponíveis para esta categoria.",
+    "ridingUseLabels": {
+      "allMountain": "MTB all-mountain",
+      "bmx": "BMX",
+      "crossCountry": "MTB cross-country",
+      "cyclocross": "Ciclocross",
+      "dirtJump": "Saltos de terra",
+      "downhill": "MTB downhill",
+      "enduro": "MTB enduro",
+      "fatBike": "Fat bike",
+      "foldingBike": "Bicicleta dobrável",
+      "gravel": "Gravel",
+      "road": "Ciclismo de estrada",
+      "snow": "Ciclismo na neve",
+      "touringBikepacking": "Cicloturismo / bikepacking",
+      "trail": "MTB trail",
+      "track": "Ciclismo de pista",
+      "triathlonTimeTrial": "Triatlo / contrarrelógio",
+      "trials": "Trial",
+      "urbanCommuting": "Ciclismo urbano"
+    },
+    "addWheelSize": "Adicionar tamanho",
+    "wheelsetsCategory": "Conjuntos de rodas"
   }
 }

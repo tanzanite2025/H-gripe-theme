@@ -1,8 +1,8 @@
 {
-  "title": "Favoritos",
+  "title": "Lista de desejos",
   "subtitle": "Os produtos adicionados aos favoritos aparecerão aqui.",
   "closeAriaLabel": "Fechar favoritos",
-  "loading": "Carregando favoritos...",
+  "loading": "A carregar a lista de desejos...",
   "productImageAlt": "Imagem do produto",
   "productFallback": "Produto",
   "empty": {

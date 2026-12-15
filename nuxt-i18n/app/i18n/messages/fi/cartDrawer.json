@@ -9,7 +9,7 @@
     "addToWishlist": "Lisää suosikkeihin",
     "remove": "Poista",
     "continueShopping": "Jatka ostoksia",
-    "checkout": "Kassalle"
+    "checkout": "Siirry kassalle"
   },
   "empty": {
     "title": "Korisi on tyhjä",
@@ -23,5 +23,5 @@
     "estimatedTotal": "Arvioitu yhteensä",
     "finalShippingNote": "Lopullinen toimitus käyttää backend-tarjousta, kun olet valinnut määränpään."
   },
-  "loading": "Loading cart..."
+  "loading": "Ladataan ostoskoria..."
 }

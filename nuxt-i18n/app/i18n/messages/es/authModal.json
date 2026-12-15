@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Nos tomamos en serio su privacidad. Todas las conexiones están cifradas y sus datos siguen siendo suyos.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "¡Bienvenidos de nuevo! Elija un método para iniciar sesión:",
+    "register": "Crea una cuenta en segundos:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "o con correo electrónico"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Nombre de usuario",
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "referralCode": "Código de referencia (opcional)",
+    "referralCodePlaceholder": "Ingrese el código de referencia de un amigo",
+    "referralCodeHint": "El código se aplica cuando inicia sesión después del registro.",
+    "rememberMe": "Recuérdame"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Cerrar el cuadro de diálogo de inicio de sesión",
+    "signIn": "Iniciar sesión",
+    "signUp": "Regístrate",
+    "signingIn": "Iniciando sesión...",
+    "signingUp": "Registrarse...",
+    "continueWithGoogle": "Continuar con Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "¿No tienes una cuenta?",
+    "hasAccount": "¿Ya tienes una cuenta?",
+    "signUpHere": "Regístrate aquí",
+    "signInHere": "Regístrate aquí"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Iniciado sesión",
+    "loginMessage": "Los datos de su cuenta se han sincronizado. Haga clic a continuación para continuar.",
+    "googleLoginMessage": "Su cuenta de Google ha iniciado sesión y sus datos se han sincronizado.",
+    "loginCta": "Bien, regresa",
+    "registerTitle": "Cuenta creada",
+    "registerMessage": "Su cuenta ha sido creada. Haga clic a continuación para iniciar sesión y regresar.",
+    "registerCta": "Iniciar sesión ahora"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Por favor ingrese una dirección de correo electrónico válida.",
+    "passwordMin": "La contraseña debe tener al menos 8 caracteres.",
+    "passwordUppercase": "La contraseña debe incluir al menos una letra mayúscula."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Error al iniciar sesión. Por favor inténtalo de nuevo.",
+    "registrationFailed": "El registro falló. Por favor inténtalo de nuevo.",
+    "googleLoginFailed": "Error al iniciar sesión en Google. Por favor inténtalo de nuevo.",
+    "googleInitFailed": "No se pudo iniciar el inicio de sesión de Google. Por favor inténtalo de nuevo."
   }
 }

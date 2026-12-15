@@ -9,7 +9,7 @@
     "addToWishlist": "Lägg till i önskelista",
     "remove": "Ta bort",
     "continueShopping": "Fortsätt handla",
-    "checkout": "Kassa"
+    "checkout": "Till kassan"
   },
   "empty": {
     "title": "Din varukorg är tom",
@@ -23,5 +23,5 @@
     "estimatedTotal": "Beräknad totalsumma",
     "finalShippingNote": "Slutlig frakt använder backend-offerten efter att du valt destination."
   },
-  "loading": "Loading cart..."
+  "loading": "Laddar varukorgen..."
 }

@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Gizliliğinizi ciddiye alıyoruz. Tüm bağlantılar şifrelenir ve verileriniz size ait kalır.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Tekrar hoş geldiniz! Oturum açmak için bir yöntem seçin:",
+    "register": "Saniyeler içinde bir hesap oluşturun:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "veya e-postayla"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Kullanıcı adı",
+    "email": "E-posta",
+    "password": "Şifre",
+    "referralCode": "Yönlendirme kodu (isteğe bağlı)",
+    "referralCodePlaceholder": "Bir arkadaşınızın tavsiye kodunu girin",
+    "referralCodeHint": "Kayıt olduktan sonra giriş yaptığınızda kod uygulanır.",
+    "rememberMe": "Beni hatırla"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Oturum açma iletişim kutusunu kapat",
+    "signIn": "Oturum aç",
+    "signUp": "Kayıt ol",
+    "signingIn": "Oturum açılıyor...",
+    "signingUp": "Kayıt olunuyor...",
+    "continueWithGoogle": "Google ile devam et"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Hesabınız yok mu?",
+    "hasAccount": "Zaten bir hesabınız var mı?",
+    "signUpHere": "Buradan kaydolun",
+    "signInHere": "Burada oturum açın"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Oturum açıldı",
+    "loginMessage": "Hesap verileriniz senkronize edildi. Devam etmek için aşağıya tıklayın.",
+    "googleLoginMessage": "Google hesabınızda oturum açıldı ve verileriniz senkronize edildi.",
+    "loginCta": "Tamam, geri dön",
+    "registerTitle": "Hesap oluşturuldu",
+    "registerMessage": "Hesabınız oluşturuldu. Oturum açmak ve geri dönmek için aşağıya tıklayın.",
+    "registerCta": "Şimdi oturum açın"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+    "passwordMin": "Şifre en az 8 karakter olmalıdır.",
+    "passwordUppercase": "Şifre en az bir büyük harf içermelidir."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Giriş başarısız oldu. Lütfen tekrar deneyin.",
+    "registrationFailed": "Kayıt başarısız oldu. Lütfen tekrar deneyin.",
+    "googleLoginFailed": "Google'da oturum açma başarısız oldu. Lütfen tekrar deneyin.",
+    "googleInitFailed": "Google ile oturum açma başlatılamadı. Lütfen tekrar deneyin."
   }
 }

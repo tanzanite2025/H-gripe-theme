@@ -164,6 +164,15 @@
       "is_indexable": true
     },
     {
+      "key": "guides-tireguides-how-to-choose-tire",
+      "path": "/guides/tireguides/how-to-choose-tire",
+      "label": "How to choose a tire",
+      "description": "Choose a bicycle tire by rim compatibility, size, frame clearance, and riding surface",
+      "is_searchable": true,
+      "is_checkable": true,
+      "is_indexable": true
+    },
+    {
       "key": "guides-tireguides-tire-size-markings",
       "path": "/tools/tire-size-marking-converter",
       "label": "Tire size marking converter",
@@ -335,6 +344,7 @@
       "label": "Wheelset spoke lacing topology",
       "description": "Interactive rim-hole mapping and geometric reference for wheelset spoke lacing",
       "sitemap_locales": ["en", "zh_cn"],
+      "faq_locales": ["en", "zh_cn", "fr", "de", "es", "ja", "ko", "it", "pt", "ru", "ar", "nl", "tr", "id", "th", "sv", "da", "fi", "hi", "ms"],
       "is_searchable": true,
       "is_checkable": true,
       "is_indexable": true

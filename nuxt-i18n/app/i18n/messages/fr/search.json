@@ -3,7 +3,7 @@
   "button": "Rechercher",
   "popularTitle": "Recherches populaires",
   "popularAriaLabel": "Recherches populaires",
-  "recommendedProducts": "Recommended Products",
-  "recommendedProductsTitle": "Start with popular picks",
-  "recommendedCategoriesTitle": "Browse by type"
+  "recommendedProducts": "Produits recommandés",
+  "recommendedProductsTitle": "Commencez par les articles populaires",
+  "recommendedCategoriesTitle": "Parcourir par type"
 }

@@ -31,5 +31,6 @@
   },
   "empty": "No articles yet.",
   "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "availableInOtherLanguages": "Available In Other Languages",
+  "categoryAriaLabel": "Blog categories"
 }

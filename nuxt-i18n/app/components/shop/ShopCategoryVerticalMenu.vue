@@ -34,7 +34,7 @@
                 </span>
               </span>
             </span>
-            <span class="shop-category-menu__meta" aria-hidden="true">00 / View</span>
+            <span class="shop-category-menu__meta" aria-hidden="true">00 / {{ t('shopCategoryMenu.view') }}</span>
           </button>
         </li>
 

@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "上一组推荐商品",
+  "next": "下一组推荐商品",
+  "title": "推荐商品",
+  "empty": "暂无推荐商品",
+  "shopTitle": "推荐商品",
+  "productDetailTitle": "你可能也喜欢"
 }

@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Jant setlerini, jantları ve göbekleri filtrele",
+    "description": "Uygun ürünleri bulmak için kategori, tekerlek ölçüsü veya sürüş tarzı seçin.",
+    "loading": "Ürün filtreleri yükleniyor…",
+    "loadFailed": "Ürün filtreleri yüklenemedi.",
+    "retry": "Yeniden dene",
+    "reset": "Filtreleri temizle",
+    "directSearch": "Doğrudan ara",
+    "viewResults": "Eşleşen ürünleri ara",
+    "wheelSize": "Tekerlek ölçüsü",
+    "wheelSizeHint": "İki tekerlek için aynı ölçüyü seçin veya ön ve arkayı ayrı ayrı belirleyin.",
+    "sameFrontRear": "Ön ve arka aynı ölçü",
+    "frontWheelSize": "Ön tekerlek",
+    "rearWheelSize": "Arka tekerlek",
+    "ridingUse": "Sürüş tarzı",
+    "compatibility": "Uyumluluk",
+    "tubelessSupport": "İç lastiksiz kullanım uyumluluğu",
+    "tubelessSupported": "İç lastiksiz kullanıma uygun",
+    "selected": "Seçildi",
+    "notSure": "Emin değilim",
+    "fields": {
+      "frontAxle": "Ön aks",
+      "rearAxle": "Arka aks",
+      "brakeInterface": "Fren bağlantısı",
+      "freehubBody": "Ruble göbeği"
+    },
+    "empty": "Bu kategori için henüz filtre yok.",
+    "ridingUseLabels": {
+      "allMountain": "All-mountain MTB",
+      "bmx": "BMX",
+      "crossCountry": "Cross-country MTB",
+      "cyclocross": "Siklokros",
+      "dirtJump": "Dirt jump",
+      "downhill": "Downhill MTB",
+      "enduro": "Enduro MTB",
+      "fatBike": "Fat bike",
+      "foldingBike": "Katlanır bisiklet",
+      "gravel": "Gravel",
+      "road": "Yol bisikleti",
+      "snow": "Karda bisiklet",
+      "touringBikepacking": "Tur / bikepacking",
+      "trail": "Trail MTB",
+      "track": "Pist bisikleti",
+      "triathlonTimeTrial": "Triatlon / zamana karşı",
+      "trials": "Trial",
+      "urbanCommuting": "Şehir içi ulaşım"
+    },
+    "addWheelSize": "Ölçü ekle",
+    "wheelsetsCategory": "Jant setleri"
   }
 }

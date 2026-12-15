@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "NOVEDADES DEL TALLER",
+    "title": "Notas del taller",
+    "description": "Notas reales sobre montaje, reparaciones, mediciones y compatibilidad desde nuestro taller.",
+    "metaTitle": "Novedades del taller | Notas del taller",
+    "metaDescription": "Notas reales sobre montaje, reparaciones, mediciones y compatibilidad desde nuestro taller."
+  },
+  "states": {
+    "unavailable": "Las notas del taller no están disponibles temporalmente.",
+    "loading": "Cargando las notas del taller...",
+    "empty": "Todavía no se han publicado notas del taller.",
+    "upToDate": "Ya estás al día."
+  },
+  "actions": {
+    "retry": "Reintentar",
+    "loadMore": "Cargar más notas",
+    "loadingMore": "Cargando..."
+  },
+  "accessibility": {
+    "feed": "Notas del taller",
+    "topics": "Temas de la entrada"
+  },
+  "entry": {
+    "mentionedOrUsed": "Mencionado / utilizado",
+    "workshopPhoto": "Foto del taller"
+  },
+  "lightbox": {
+    "label": "Foto del taller",
+    "close": "Cerrar",
+    "previousPhoto": "Foto anterior",
+    "nextPhoto": "Foto siguiente"
+  }
+}

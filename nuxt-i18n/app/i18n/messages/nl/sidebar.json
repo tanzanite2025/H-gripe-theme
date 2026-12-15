@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Wielsets, velgen en naven filteren",
+    "description": "Kies een categorie, wielmaat of rijstijl om passende producten te vinden.",
+    "loading": "Productfilters laden…",
+    "loadFailed": "De productfilters konden niet worden geladen.",
+    "retry": "Opnieuw proberen",
+    "reset": "Filters wissen",
+    "directSearch": "Direct zoeken",
+    "viewResults": "Overeenkomende producten zoeken",
+    "wheelSize": "Wielmaat",
+    "wheelSizeHint": "Kies dezelfde maat voor beide wielen of stel voor en achter apart in.",
+    "sameFrontRear": "Voor en achter dezelfde maat",
+    "frontWheelSize": "Voorwiel",
+    "rearWheelSize": "Achterwiel",
+    "ridingUse": "Rijstijl",
+    "compatibility": "Compatibiliteit",
+    "tubelessSupport": "Tubeless-compatibiliteit",
+    "tubelessSupported": "Geschikt voor tubeless",
+    "selected": "Geselecteerd",
+    "notSure": "Ik weet het niet zeker",
+    "fields": {
+      "frontAxle": "Vooras",
+      "rearAxle": "Achteras",
+      "brakeInterface": "Rembevestiging",
+      "freehubBody": "Freehubbody"
+    },
+    "empty": "Er zijn nog geen filters beschikbaar voor deze categorie.",
+    "ridingUseLabels": {
+      "allMountain": "All-mountain MTB",
+      "bmx": "BMX",
+      "crossCountry": "Crosscountry-MTB",
+      "cyclocross": "Cyclocross",
+      "dirtJump": "Dirtjump",
+      "downhill": "Downhill-MTB",
+      "enduro": "Enduro-MTB",
+      "fatBike": "Fatbike",
+      "foldingBike": "Vouwfiets",
+      "gravel": "Gravel",
+      "road": "Wielrennen op de weg",
+      "snow": "Fietsen op sneeuw",
+      "touringBikepacking": "Toertochten / bikepacking",
+      "trail": "Trail-MTB",
+      "track": "Baanwielrennen",
+      "triathlonTimeTrial": "Triatlon / tijdrit",
+      "trials": "Trial",
+      "urbanCommuting": "Stadsverkeer"
+    },
+    "addWheelSize": "Maat toevoegen",
+    "wheelsetsCategory": "Wielsets"
   }
 }

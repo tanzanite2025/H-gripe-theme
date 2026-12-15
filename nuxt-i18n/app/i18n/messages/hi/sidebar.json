@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "व्हीलसेट, रिम और हब फ़िल्टर करें",
+    "description": "मेल खाते उत्पाद खोजने के लिए श्रेणी, पहिए का आकार या राइडिंग शैली चुनें।",
+    "loading": "उत्पाद फ़िल्टर लोड हो रहे हैं…",
+    "loadFailed": "उत्पाद फ़िल्टर लोड नहीं हो सके।",
+    "retry": "फिर से कोशिश करें",
+    "reset": "फ़िल्टर साफ़ करें",
+    "directSearch": "सीधे खोजें",
+    "viewResults": "मेल खाने वाले उत्पाद खोजें",
+    "wheelSize": "पहिए का आकार",
+    "wheelSizeHint": "दोनों पहियों के लिए एक जैसा आकार चुनें या आगे और पीछे का आकार अलग-अलग तय करें।",
+    "sameFrontRear": "आगे और पीछे एक जैसा आकार",
+    "frontWheelSize": "आगे का पहिया",
+    "rearWheelSize": "पीछे का पहिया",
+    "ridingUse": "राइडिंग शैली",
+    "compatibility": "अनुकूलता",
+    "tubelessSupport": "ट्यूबलेस संगतता",
+    "tubelessSupported": "ट्यूबलेस के लिए उपयुक्त",
+    "selected": "चयनित",
+    "notSure": "मुझे पक्का नहीं पता",
+    "fields": {
+      "frontAxle": "आगे का एक्सल",
+      "rearAxle": "पीछे का एक्सल",
+      "brakeInterface": "ब्रेक इंटरफ़ेस",
+      "freehubBody": "फ्रीहब बॉडी"
+    },
+    "empty": "इस श्रेणी के लिए अभी कोई फ़िल्टर उपलब्ध नहीं है।",
+    "ridingUseLabels": {
+      "allMountain": "ऑल-माउंटेन MTB",
+      "bmx": "BMX",
+      "crossCountry": "क्रॉस-कंट्री MTB",
+      "cyclocross": "साइक्लोक्रॉस",
+      "dirtJump": "डर्ट जंप",
+      "downhill": "डाउनहिल MTB",
+      "enduro": "एंड्यूरो MTB",
+      "fatBike": "फैट बाइक",
+      "foldingBike": "फोल्डिंग बाइक",
+      "gravel": "ग्रेवल साइक्लिंग",
+      "road": "रोड साइक्लिंग",
+      "snow": "स्नो साइक्लिंग",
+      "touringBikepacking": "टूरिंग / बाइकपैकिंग",
+      "trail": "ट्रेल MTB",
+      "track": "ट्रैक साइक्लिंग",
+      "triathlonTimeTrial": "ट्रायथलॉन / टाइम ट्रायल",
+      "trials": "ट्रायल",
+      "urbanCommuting": "शहरी आवागमन"
+    },
+    "addWheelSize": "आकार जोड़ें",
+    "wheelsetsCategory": "व्हीलसेट"
   }
 }

@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "Startpagina",
   "guides": "Gidsen",
   "blog": "Blog",
-  "pageSections": "Page sections"
+  "pageSections": "Paginaonderdelen",
+  "label": "Broodkruimelnavigatie",
+  "siteSections": "Websiteonderdelen"
 }

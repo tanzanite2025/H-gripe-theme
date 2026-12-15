@@ -16,30 +16,30 @@
 
     <form class="address-form" @submit.prevent="saveAddress">
       <label>
-        <span>{{ t('checkout.fields.name', 'Name') }}</span>
+        <span>{{ t('accountSidebar.addresses.fields.name', 'Name') }}</span>
         <input v-model.trim="form.name" autocomplete="name" />
       </label>
       <label>
-        <span>{{ t('checkout.fields.phone', 'Phone') }}</span>
+        <span>{{ t('accountSidebar.addresses.fields.phone', 'Phone') }}</span>
         <input v-model.trim="form.phone" autocomplete="tel" />
       </label>
       <label class="address-form__wide">
-        <span>{{ t('checkout.fields.address', 'Address') }}</span>
+        <span>{{ t('accountSidebar.addresses.fields.address', 'Address') }}</span>
         <input v-model.trim="form.address" autocomplete="street-address" />
       </label>
       <label>
-        <span>{{ t('checkout.fields.city', 'City') }}</span>
+        <span>{{ t('accountSidebar.addresses.fields.city', 'City') }}</span>
         <input v-model.trim="form.city" autocomplete="address-level2" />
       </label>
       <label>
-        <span>{{ t('checkout.fields.state', 'State') }}</span>
+        <span>{{ t('accountSidebar.addresses.fields.state', 'State / province') }}</span>
         <select
           v-if="selectedCheckoutStateProvinceOptions.length"
           v-model="form.state"
           autocomplete="address-level1"
           @change="normalizeSelectedCheckoutStateProvince"
         >
-          <option value="">{{ t('checkout.stepper.shipping.state.selectStateProvince', 'Select state / province') }}</option>
+          <option value="">{{ t('accountSidebar.addresses.fields.selectStateProvince', 'Select state / province') }}</option>
           <option v-for="region in selectedCheckoutStateProvinceOptions" :key="region.code" :value="region.code">
             {{ region.name }} ({{ region.code }})
           </option>
@@ -49,18 +49,18 @@
           autocomplete="address-level1"
           disabled
           :placeholder="form.country
-            ? t('checkout.stepper.shipping.state.selectStateProvince', 'Select state / province')
-            : t('checkout.stepper.shipping.selectCountry', 'Select country first')"
+            ? t('accountSidebar.addresses.fields.selectStateProvince', 'Select state / province')
+            : t('accountSidebar.addresses.fields.selectCountryFirst', 'Select country first')"
         />
       </label>
       <label>
-        <span>{{ t('checkout.fields.zip', 'ZIP') }}</span>
+        <span>{{ t('accountSidebar.addresses.fields.zip', 'Postal code') }}</span>
         <input v-model.trim="form.zip" autocomplete="postal-code" />
       </label>
       <label>
-        <span>{{ t('checkout.fields.country', 'Country') }}</span>
+        <span>{{ t('accountSidebar.addresses.fields.country', 'Country') }}</span>
         <select v-model="form.country" autocomplete="country-name" @change="clearCheckoutStateProvinceAfterCountryChange">
-          <option value="">{{ t('checkout.stepper.shipping.selectCountry', 'Select country') }}</option>
+          <option value="">{{ t('accountSidebar.addresses.fields.selectCountry', 'Select country') }}</option>
           <option v-for="country in COUNTRIES" :key="country.code" :value="country.code">
             {{ getCountryName(country.code, String(locale || 'en')) }} ({{ country.code }})
           </option>

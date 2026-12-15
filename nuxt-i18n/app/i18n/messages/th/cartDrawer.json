@@ -9,7 +9,7 @@
     "addToWishlist": "เพิ่มในรายการโปรด",
     "remove": "ลบ",
     "continueShopping": "เลือกซื้อสินค้าต่อ",
-    "checkout": "ชำระเงิน"
+    "checkout": "ดำเนินการชำระเงิน"
   },
   "empty": {
     "title": "ตะกร้าของคุณว่างอยู่",
@@ -23,5 +23,5 @@
     "estimatedTotal": "ยอดรวมโดยประมาณ",
     "finalShippingNote": "ค่าจัดส่งสุดท้ายจะใช้ใบเสนอราคาจาก backend หลังจากคุณเลือกปลายทาง"
   },
-  "loading": "Loading cart..."
+  "loading": "กำลังโหลดรถเข็น..."
 }

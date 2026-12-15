@@ -99,7 +99,7 @@ func buildFAQRoutePages(manifest seodomain.StorefrontRouteManifest) []faq.FAQPag
 		}
 		domain := faqRouteDomain(path)
 		sortOrder := 100 + index*10
-		for _, locale := range manifestRouteLocales(declaration) {
+		for _, locale := range faqRouteLocales(declaration) {
 			pages = append(pages, faq.FAQPage{
 				PageID:          pageID,
 				RoutePath:       path,

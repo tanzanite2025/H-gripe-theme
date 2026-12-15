@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Wij nemen uw privacy serieus. Alle verbindingen zijn gecodeerd en uw gegevens blijven van u.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Welkom terug! Kies een methode om in te loggen:",
+    "register": "Maak binnen enkele seconden een account aan:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "of met e-mail"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Gebruikersnaam",
+    "email": "E-mail",
+    "password": "Wachtwoord",
+    "referralCode": "Verwijzingscode (optioneel)",
+    "referralCodePlaceholder": "Voer de verwijzingscode van een vriend in",
+    "referralCodeHint": "De code wordt toegepast wanneer u zich na registratie aanmeldt.",
+    "rememberMe": "Onthoud mij"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Sluit het aanmeldingsdialoogvenster",
+    "signIn": "Log in",
+    "signUp": "Schrijf je in",
+    "signingIn": "Aanmelden...",
+    "signingUp": "Aanmelden...",
+    "continueWithGoogle": "Ga verder met Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Heeft u geen account?",
+    "hasAccount": "Heeft u al een account?",
+    "signUpHere": "Meld u hier aan",
+    "signInHere": "Meld u hier aan"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Ingelogd",
+    "loginMessage": "Uw accountgegevens zijn gesynchroniseerd. Klik hieronder om verder te gaan.",
+    "googleLoginMessage": "Uw Google-account is aangemeld en uw gegevens zijn gesynchroniseerd.",
+    "loginCta": "Oké, terug",
+    "registerTitle": "Account aangemaakt",
+    "registerMessage": "Uw account is aangemaakt. Klik hieronder om in te loggen en terug te keren.",
+    "registerCta": "Meld u nu aan"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Voer een geldig e-mailadres in.",
+    "passwordMin": "Wachtwoord moet minimaal 8 tekens lang zijn.",
+    "passwordUppercase": "Het wachtwoord moet minimaal één hoofdletter bevatten."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Inloggen mislukt. Probeer het opnieuw.",
+    "registrationFailed": "Registratie mislukt. Probeer het opnieuw.",
+    "googleLoginFailed": "Inloggen bij Google is mislukt. Probeer het opnieuw.",
+    "googleInitFailed": "Inloggen bij Google kan niet worden gestart. Probeer het opnieuw."
   }
 }

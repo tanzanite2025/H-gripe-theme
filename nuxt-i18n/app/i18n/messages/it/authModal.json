@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Prendiamo sul serio la tua privacy. Tutte le connessioni sono crittografate e i tuoi dati rimangono tuoi.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Bentornato! Scegli un metodo per accedere:",
+    "register": "Crea un account in pochi secondi:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "o con e-mail"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Nome utente",
+    "email": "E-mail",
+    "password": "Parola d'ordine",
+    "referralCode": "Codice di riferimento (facoltativo)",
+    "referralCodePlaceholder": "Inserisci il codice di riferimento di un amico",
+    "referralCodeHint": "Il codice viene applicato quando accedi dopo la registrazione.",
+    "rememberMe": "Ricordati di me"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Chiudi la finestra di dialogo di accesso",
+    "signIn": "Accedi",
+    "signUp": "Iscriviti",
+    "signingIn": "Accesso...",
+    "signingUp": "Iscrizione...",
+    "continueWithGoogle": "Continua con Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Non hai un account?",
+    "hasAccount": "Hai già un account?",
+    "signUpHere": "Iscriviti qui",
+    "signInHere": "Accedi qui"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Effettuato l'accesso",
+    "loginMessage": "I dati del tuo account sono stati sincronizzati. Clicca qui sotto per continuare.",
+    "googleLoginMessage": "Hai effettuato l'accesso al tuo Account Google e i tuoi dati sono stati sincronizzati.",
+    "loginCta": "Va bene, ritorna",
+    "registerTitle": "Conto creato",
+    "registerMessage": "Il tuo account è stato creato. Clicca qui sotto per accedere e ritornare.",
+    "registerCta": "Accedi ora"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Inserisci un indirizzo email valido.",
+    "passwordMin": "La password deve contenere almeno 8 caratteri.",
+    "passwordUppercase": "La password deve contenere almeno una lettera maiuscola."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Accesso non riuscito. Per favore riprova.",
+    "registrationFailed": "La registrazione non è riuscita. Per favore riprova.",
+    "googleLoginFailed": "Accesso a Google non riuscito. Per favore riprova.",
+    "googleInitFailed": "Impossibile avviare l'accesso a Google. Per favore riprova."
   }
 }

@@ -57,6 +57,26 @@ func TestProductServiceRejectsRetiredTemplateFieldsOnCreate(t *testing.T) {
 	assert.Zero(t, productCount)
 }
 
+func TestProductEnabledRidingUseFilterOptionLabelsExcludeDisabledCatalogEntries(t *testing.T) {
+	db, productService := newTestProductService(t)
+	require.NoError(t, db.AutoMigrate(&product.ProductRidingUse{}))
+	productService.ConfigureProductRidingUseCatalogRepository(repository.NewProductRidingUseRepository(db))
+	require.NoError(t, db.Create(&[]product.ProductRidingUse{
+		{Code: "road", NameZh: "公路骑行", NameEn: "Road cycling", IsEnabled: true},
+		{Code: "gravel", NameZh: "碎石骑行", NameEn: "Gravel cycling", IsEnabled: true},
+	}).Error)
+	require.NoError(t, db.Model(&product.ProductRidingUse{}).
+		Where("code = ?", "gravel").Update("is_enabled", false).Error)
+
+	filterLabels, err := productService.ProductEnabledRidingUseFilterOptionLabelMap("zh_cn")
+	require.NoError(t, err)
+	require.Equal(t, map[string]string{"road": "公路骑行"}, filterLabels)
+
+	displayLabels, err := productService.ProductRidingUseLabelMap("zh_cn")
+	require.NoError(t, err)
+	require.Equal(t, "碎石骑行", displayLabels["gravel"])
+}
+
 func TestProductServiceCreatesMultipleManualSKURowsWithoutSpecifications(t *testing.T) {
 	_, productService := newTestProductService(t)
 	createdProduct, err := productService.CreateAdminProduct(ProductCreateInput{

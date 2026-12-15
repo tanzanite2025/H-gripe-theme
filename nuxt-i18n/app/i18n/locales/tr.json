@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Hesap kenar çubuğu",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "Gönderim detayları",
+      "title": "Adres",
+      "boundary": "Bu, mevcut ödeme teslimat adresini düzenler. Kalıcı bir hesap adres defteri daha sonra bir arka uç kaynağına bağlanmalıdır.",
+      "saveToCheckout": "Ödeme için kullanın",
+      "saved": "Ödeme gönderim adresi güncellendi",
+      "fields": {
+        "name": "Ad",
+        "phone": "Telefon",
+        "address": "Adres",
+        "city": "Şehir",
+        "state": "Eyalet / il",
+        "zip": "Posta kodu",
+        "country": "Ülke",
+        "selectStateProvince": "Eyalet / il seçin",
+        "selectCountryFirst": "Önce bir ülke seçin",
+        "selectCountry": "Ülke seçin"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "Ödemeye hazır",
+      "title": "Sepet"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "Alışverişe git",
+      "refresh": "Yenile",
+      "retry": "Yeniden dene"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Hesap özellikleri"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "Puanlar",
+        "desc": "Üyelik seviyesi ve puan bakiyesi"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "İstek listesi",
+        "desc": "Kaydedilen ürünler ve hızlı sepete ekleme"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "Sepet",
+        "desc": "Ürünleri inceleyin ve daha hızlı ödeme yapın"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "Adresler",
+        "desc": "Ödeme için gönderim ayrıntılarını hazırlayın"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "Mevcut seviye",
+      "progress": "İlerleme",
+      "viewFull": "Tam üyelik merkezi",
+      "unit": "puan",
+      "progressAriaLabel": "Üyelik seviyesi ilerlemesi",
+      "discountRate": "İndirim oranı"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "Hesap Merkezi",
+    "guestTitle": "Devam etmek için oturum açın",
+    "memberSubtitle": "Puanlar, istek listesi, sepet ve ödeme ayrıntıları burada gruplandırılmıştır.",
+    "guestSubtitle": "Bu Dock kısayolu kişisel hesap alanınızı açar.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "Hesap özeti",
+      "saved": "Kaydedildi",
+      "cart": "Sepet"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "Hesap bölümleri",
+      "referral": "Bir arkadaşınıza tavsiye edin"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "Hesabım",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "Yönlendirme merkeziniz yükleniyor...",
+      "kicker": "Bir arkadaşınıza tavsiye edin",
+      "title": "Referans kodunuzu paylaşın",
+      "description": "Benzersiz kodunuzu arkadaşlarınızla paylaşın. Kayıt puanları yeni hesabın normal puan bakiyesine eklenir.",
+      "yourCode": "Referans kodunuz",
+      "codeGeneratedNote": "Bu hesap için benzersiz yönlendirme kodunuz otomatik olarak oluşturulur. Kayıt puanları normal puan bakiyenize eklenir ve ayrıca takip edilmez.",
+      "copy": "Yönlendirme bağlantısını kopyala",
+      "share": "Bir arkadaşınızı davet edin",
+      "invitationLink": "Davet bağlantınız",
+      "copyFailed": "Bir arkadaşınıza göndermek için yukarıdaki davet bağlantısını seçip kopyalayın.",
+      "copied": "Yönlendirme bağlantısı kopyalandı",
+      "invited": "Davet edildi",
+      "successful": "Başarılı",
+      "pendingPoints": "Yönlendiren ödülü bekleniyor",
+      "settledPoints": "Yerleşik yönlendiren ödülü",
+      "registrationPointsRule": "{points} puanları kayıt anında yeni bir hesaba aktarılır ve normal puan olarak kalır.",
+      "ruleSummary": "Sipariş teslim edildikten ve {days} günlük cayma süresi sona erdikten sonra {points} puan kazanın.",
+      "ruleFallback": "Ödüller mevcut yönlendirme programı kurallarına uygundur.",
+      "historyKicker": "Etkinlik",
+      "historyTitle": "Yönlendirme geçmişi",
+      "empty": "İlk yönlendirmeniz burada görünecek.",
+      "newCustomer": "Yeni müşteri",
+      "disabledTitle": "Yönlendirme merkezi duraklatıldı",
+      "disabledDescription": "Bu program şu anda kullanılamıyor. Hesabınız ve puanlarınız değişmeden kalır.",
+      "signInTitle": "Referans kodunuzu görüntülemek için oturum açın",
+      "signInDescription": "Yönlendirme kodunuz ve paylaşım bağlantınız oturum açtıktan sonra kullanılabilir.",
+      "signIn": "Oturum aç",
+      "loadFailed": "Yönlendirme verileri yüklenemedi.",
+      "awaitingOrder": "İlk sipariş bekleniyor",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "Beklemede",
+        "ordered": "Sipariş ödendi",
+        "vesting": "Soğuma",
+        "settled": "Yerleşik",
+        "expired": "Süresi dolmuş",
+        "revoked": "İptal edildi",
+        "reversed": "Ters çevrilmiş"
+      },
+      "summaryLabel": "Davet özeti"
+    },
+    "wishlist": {
+      "eyebrow": "Kayıtlı ürünler",
+      "title": "İstek listesi",
+      "addAll": "Tümünü ekle",
+      "addToCart": "Sepete ekle",
+      "missingProduct": "Kaydedilen bu ürünün sepete eklenmeden önce ürün verilerine ihtiyacı var.",
+      "added": "Sepete eklendi",
+      "addedAll": "İstek listesi ürünleri sepete eklendi"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "Satın alma geçmişi",
+      "title": "Siparişlerim",
+      "loading": "Siparişler yükleniyor...",
+      "emptyTitle": "Henüz sipariş yok",
+      "emptyDescription": "Tamamlanan satın alma işlemleri teslimat ayrıntılarıyla birlikte burada görünecektir.",
+      "item": "öğe",
+      "items": "öğeler",
+      "loadingDetail": "Sipariş ayrıntıları yükleniyor...",
+      "shippingAddress": "Teslimat adresi",
+      "delivery": "Teslimat",
+      "product": "Ürün",
+      "tracking": "Takip",
+      "loadingTracking": "Yükleniyor...",
+      "viewTracking": "Güncellemeleri görüntüle",
+      "trackingUpdate": "İzleme güncellemesi",
+      "afterSales": "Satış sonrası destek",
+      "loadingAfterSales": "Yükleniyor...",
+      "refreshAfterSales": "Yenile",
+      "resolution": "Çözünürlük",
+      "returnTracking": "İade takibi",
+      "afterSalesItem": "Öğe",
+      "quantity": "miktar",
+      "reason": "Sebep",
+      "description": "Açıklama",
+      "submitting": "Gönderiliyor...",
+      "submitRequest": "İsteği gönder",
+      "cancelling": "İptal ediliyor...",
+      "cancel": "Siparişi iptal et",
+      "previous": "Önceki sayfa",
+      "next": "Sonraki sayfa",
+      "loadFailed": "Siparişler yüklenemedi.",
+      "detailFailed": "Sipariş ayrıntıları yüklenemedi.",
+      "afterSalesLoadFailed": "Satış sonrası talepler yüklenemedi.",
+      "afterSalesSubmitFailed": "Satış sonrası talep gönderilemedi.",
+      "trackingFailed": "İzleme güncellemeleri henüz mevcut değil.",
+      "cancelConfirm": "Bu sipariş iptal edilsin mi?",
+      "cancelFailed": "Bu sipariş iptal edilemedi.",
       "status": {
-        "pending": "Pending"
+        "pending": "Beklemede"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "Gizliliğinizi ciddiye alıyoruz. Tüm bağlantılar şifrelenir ve verileriniz size ait kalır.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "Tekrar hoş geldiniz! Oturum açmak için bir yöntem seçin:",
+      "register": "Saniyeler içinde bir hesap oluşturun:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "veya e-postayla"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "Kullanıcı adı",
+      "email": "E-posta",
+      "password": "Şifre",
+      "referralCode": "Yönlendirme kodu (isteğe bağlı)",
+      "referralCodePlaceholder": "Bir arkadaşınızın tavsiye kodunu girin",
+      "referralCodeHint": "Kayıt olduktan sonra giriş yaptığınızda kod uygulanır.",
+      "rememberMe": "Beni hatırla"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "Oturum açma iletişim kutusunu kapat",
+      "signIn": "Oturum aç",
+      "signUp": "Kayıt ol",
+      "signingIn": "Oturum açılıyor...",
+      "signingUp": "Kayıt olunuyor...",
+      "continueWithGoogle": "Google ile devam et"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "Hesabınız yok mu?",
+      "hasAccount": "Zaten bir hesabınız var mı?",
+      "signUpHere": "Buradan kaydolun",
+      "signInHere": "Burada oturum açın"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "Oturum açıldı",
+      "loginMessage": "Hesap verileriniz senkronize edildi. Devam etmek için aşağıya tıklayın.",
+      "googleLoginMessage": "Google hesabınızda oturum açıldı ve verileriniz senkronize edildi.",
+      "loginCta": "Tamam, geri dön",
+      "registerTitle": "Hesap oluşturuldu",
+      "registerMessage": "Hesabınız oluşturuldu. Oturum açmak ve geri dönmek için aşağıya tıklayın.",
+      "registerCta": "Şimdi oturum açın"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
+      "passwordMin": "Şifre en az 8 karakter olmalıdır.",
+      "passwordUppercase": "Şifre en az bir büyük harf içermelidir."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "Giriş başarısız oldu. Lütfen tekrar deneyin.",
+      "registrationFailed": "Kayıt başarısız oldu. Lütfen tekrar deneyin.",
+      "googleLoginFailed": "Google'da oturum açma başarısız oldu. Lütfen tekrar deneyin.",
+      "googleInitFailed": "Google ile oturum açma başlatılamadı. Lütfen tekrar deneyin."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "Tümü",
+      "news": "Haberler",
+      "wheelsbuild": "Tekerlek dizimi"
     },
     "pages": {
       "all": {
         "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
+        "intro": "Güncellemeler, duyurular ve faydalı yazılar.",
         "metaTitle": "Blog"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "Haberler",
+        "intro": "Ürün güncellemeleri, duyurular ve kısa kılavuzlar.",
+        "metaTitle": "Blog · Haberler"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "Tekerlek dizimi",
+        "intro": "Tekerlek dizimi süreçleri, kontrolleri ve pratik ipuçları.",
+        "metaTitle": "Blog · Tekerlek dizimi"
       },
       "detail": {
         "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaDescription": "En yeni yazıyı okuyun."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "Devamını oku",
+      "openArticle": "Yazıyı aç"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "Henüz makale yok.",
+    "notFound": "Makale bulunamadı.",
+    "availableInOtherLanguages": "Diğer dillerde mevcut",
+    "categoryAriaLabel": "Blog kategorileri"
   },
   "breadcrumbs": {
-    "home": "Home",
-    "guides": "Rehberler",
+    "home": "Ana sayfa",
+    "guides": "Kılavuzlar",
     "blog": "Blog",
-    "pageSections": "Page sections"
+    "pageSections": "Sayfa bölümleri",
+    "label": "İçerik haritası",
+    "siteSections": "Site bölümleri"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "İstek listesine ekle",
       "remove": "Kaldır",
       "continueShopping": "Alışverişe devam et",
-      "checkout": "Ödeme"
+      "checkout": "Ödemeye geç"
     },
     "empty": {
       "title": "Sepetiniz boş",
@@ -306,136 +325,136 @@
       "estimatedTotal": "Tahmini toplam",
       "finalShippingNote": "Son kargo ücreti, hedef seçildikten sonra backend teklifiyle hesaplanır."
     },
-    "loading": "Loading cart..."
+    "loading": "Sepet yükleniyor..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
+      "close": "Sohbeti kapat",
       "collapse": "Sohbet panelini daralt",
       "expand": "Sohbet panelini genişlet",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
+      "closeHistory": "Göz atma geçmişini kapat",
+      "backToWelcome": "Karşılamaya geri dön",
+      "switchToChat": "Sohbete geç",
+      "contactViaWhatsApp": "WhatsApp aracılığıyla iletişim kurun",
       "whatsapp": "WhatsApp",
-      "email": "Email"
+      "email": "E-posta"
+    },
+    "attachments": {
+      "title": "Sohbete ekle",
+      "open": "Ek veya referans ekleyin",
+      "photoLibrary": "Telefon resmini gönder",
+      "camera": "Fotoğraf çek",
+      "order": "Siparişi gönder",
+      "product": "Ürünü gönder"
+    },
+    "productPicker": {
+      "title": "Bir ürün seçin",
+      "description": "Bir ürün arayın ve mesajınıza ekleyin.",
+      "placeholder": "Ürünleri arayın...",
+      "search": "Ara",
+      "searching": "Aranıyor...",
+      "clear": "Aramayı temizle",
+      "collapse": "Ürün seçiciyi kapat",
+      "empty": "Aramak için bir ürün adı, SKU veya anahtar kelime girin.",
+      "noResults": "Ürün bulunamadı.",
+      "error": "Ürün araması başarısız oldu. Lütfen tekrar deneyin.",
+      "send": "Ürünü gönder",
+      "select": "Ürün seçin"
+    },
+    "productDraft": {
+      "selected": "Seçilen ürün",
+      "remove": "Seçilen ürünü kaldır"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "Temsilci",
+      "customer": "Müşteri",
+      "unknown": "Bilinmiyor"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "Tarama geçmişi"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "müşteri destek sohbeti",
+      "title": "Merhaba!",
+      "description": "Ekibimizle sohbet edin, siparişlerinizi takip edin veya SSS bölümümüzde yanıtları bulun.",
+      "onlineTeam": "Çevrimiçi destek ekibi",
+      "onlineSummary": "{count} {agentLabel} çevrimiçi · Ekibimiz genellikle birkaç dakika içinde yanıt verir.",
+      "agentSingular": "ajan",
+      "agentPlural": "ajanlar",
+      "startCta": "Başlat — Sohbet, Siparişler ve SSS",
+      "continueCta": "Devam — Sohbet, Siparişler ve SSS"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "Çevrimiçi",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "Uyumluluk, teknik özellikler, kurulum ve sorun giderme",
+        "afterSales": "Sipariş takibi, garanti, iadeler ve satın alma sonrası yardım",
+        "sales": "Satış öncesi sorular, fiyatlandırma ve teklifler",
+        "default": "Yardım ve rehberlik için ekibimizle sohbet edin"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "Çevrimiçi",
+        "busy": "Meşgul",
+        "away": "uzakta",
+        "offline": "Çevrimdışı"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "Konuşmalar",
+      "emptyConversations": "Henüz görüşme yok",
+      "noMessages": "Mesaj yok",
+      "refreshConversations": "Konuşmaları yenile",
+      "backToList": "Konuşma listesine geri dön",
+      "messagePlaceholder": "Bir mesaj yazın...",
+      "justNow": "Az önce"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "Sohbet"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "Sohbet",
+      "products": "Ürünler",
+      "orders": "Siparişler",
+      "test": "Test raporu",
+      "tire": "Lastik",
+      "faq": "Sık sorulan sorular",
+      "warranty": "Garanti",
+      "member": "Üye",
+      "calculator": "Hesap Makinesi"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "Sipariş üzerine üretildi",
+      "stock": "Stokta var",
+      "mixed": "Karışık yerine getirme",
+      "production": "Üretim",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "Geçerli değil",
+        "notStarted": "Üretim bekleniyor",
+        "started": "Üretimde",
+        "completed": "Üretim tamamlandı",
+        "cancelled": "Üretim iptal edildi"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "Üretim başladı",
+      "productionCompletedAt": "Üretim tamamlandı",
+      "signatureRequired": "Teslimatta imza gereklidir",
+      "items": "öğeler",
+      "item": "öğe",
+      "loading": "Siparişler yükleniyor...",
+      "empty": "Henüz sipariş yok",
+      "confirm": "Siparişi destekle onaylayın"
+    },
+    "transfer": {
+      "title": "Konuşmayı aktar",
+      "targetAgentLabel": "Hedef temsilci *",
+      "targetAgentPlaceholder": "Bir temsilci seçin",
+      "noteLabel": "Transfer notu (isteğe bağlı)",
+      "notePlaceholder": "Örneğin: müşterinin teknik desteğe ihtiyacı var...",
+      "cancel": "İptal",
+      "transferring": "Aktarılıyor...",
+      "confirm": "Aktarımı onayla",
+      "alertSelectAgent": "Bu görüşmenin aktarılacağı temsilciyi seçin.",
+      "alertCurrentAgent": "Görüşmeyi mevcut temsilciye aktaramazsınız.",
+      "alertSuccess": "Görüşme {agent}'ye aktarıldı.",
+      "alertFailed": "Aktarım başarısız oldu.",
+      "alertRetry": "Aktarım başarısız oldu. Lütfen daha sonra tekrar deneyin.",
+      "requestFailed": "Aktarım isteği başarısız oldu"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "Paylaş",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "Yükleniyor...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "Kategoriler",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "Sık sorulan sorular",
         "pages": "Sayfalar",
         "blog": "Blog",
-        "productsDescription": "Ürünleri ada veya anahtar kelimeye göre bulun.",
+        "productsDescription": "Kategorilere göz atın veya ölçü, sürüş tarzı ve uyumluluğa göre filtreleyin.",
         "faqDescription": "Sık sorulan soruların yanıtlarını bulun.",
         "pagesDescription": "Sayfaları başlığa, anahtar kelimeye veya URL’ye göre bulun.",
         "blogDescription": "Blog yazılarına ve konularına göz atın."
@@ -1516,28 +1535,32 @@
     "editLastStep": "Son adımı gözden geçir"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "Önceki önerilen ürünler",
+    "next": "Sonraki önerilen ürünler",
+    "title": "Önerilen ürünler",
+    "empty": "Henüz öneri yok",
+    "shopTitle": "Önerilen ürünler",
+    "productDetailTitle": "Bunlar da ilginizi çekebilir"
   },
   "search": {
     "placeholder": "Ara...",
     "button": "Ara",
     "popularTitle": "Popüler aramalar",
     "popularAriaLabel": "Popüler aramalar",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "Önerilen ürünler",
+    "recommendedProductsTitle": "Popüler ürünlerle başlayın",
+    "recommendedCategoriesTitle": "Türe göre göz atın"
   },
   "shopCategoryMenu": {
     "ariaLabel": "Mağaza kategorileri",
     "children": "Alt kategoriler",
     "loading": "Kategoriler yükleniyor...",
     "all": "Tümü",
-    "empty": "No shop categories are available yet."
+    "productFilter": "Ürün filtresi",
+    "empty": "No shop categories are available yet.",
+    "view": "Görüntüle",
+    "item": "alt kategori",
+    "items": "alt kategori"
   },
   "shopPage": {
     "categoryRailLabel": "Mağaza kategori gezintisi",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Jant setlerini, jantları ve göbekleri filtrele",
+      "description": "Uygun ürünleri bulmak için kategori, tekerlek ölçüsü veya sürüş tarzı seçin.",
+      "loading": "Ürün filtreleri yükleniyor…",
+      "loadFailed": "Ürün filtreleri yüklenemedi.",
+      "retry": "Yeniden dene",
+      "reset": "Filtreleri temizle",
+      "directSearch": "Doğrudan ara",
+      "viewResults": "Eşleşen ürünleri ara",
+      "wheelSize": "Tekerlek ölçüsü",
+      "wheelSizeHint": "İki tekerlek için aynı ölçüyü seçin veya ön ve arkayı ayrı ayrı belirleyin.",
+      "sameFrontRear": "Ön ve arka aynı ölçü",
+      "frontWheelSize": "Ön tekerlek",
+      "rearWheelSize": "Arka tekerlek",
+      "ridingUse": "Sürüş tarzı",
+      "compatibility": "Uyumluluk",
+      "tubelessSupport": "İç lastiksiz kullanım uyumluluğu",
+      "tubelessSupported": "İç lastiksiz kullanıma uygun",
+      "selected": "Seçildi",
+      "notSure": "Emin değilim",
+      "fields": {
+        "frontAxle": "Ön aks",
+        "rearAxle": "Arka aks",
+        "brakeInterface": "Fren bağlantısı",
+        "freehubBody": "Ruble göbeği"
+      },
+      "empty": "Bu kategori için henüz filtre yok.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain MTB",
+        "bmx": "BMX",
+        "crossCountry": "Cross-country MTB",
+        "cyclocross": "Siklokros",
+        "dirtJump": "Dirt jump",
+        "downhill": "Downhill MTB",
+        "enduro": "Enduro MTB",
+        "fatBike": "Fat bike",
+        "foldingBike": "Katlanır bisiklet",
+        "gravel": "Gravel",
+        "road": "Yol bisikleti",
+        "snow": "Karda bisiklet",
+        "touringBikepacking": "Tur / bikepacking",
+        "trail": "Trail MTB",
+        "track": "Pist bisikleti",
+        "triathlonTimeTrial": "Triatlon / zamana karşı",
+        "trials": "Trial",
+        "urbanCommuting": "Şehir içi ulaşım"
+      },
+      "addWheelSize": "Ölçü ekle",
+      "wheelsetsCategory": "Jant setleri"
     }
   },
   "spokeCalculator": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Sohbette paylaş",
       "remove": "Kaldır"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "ATÖLYEDEN HABERLER",
+      "title": "Atölye notları",
+      "description": "Atölyeden gerçek montaj, onarım, ölçüm ve uyumluluk notları.",
+      "metaTitle": "Atölye akışı | Atölye notları",
+      "metaDescription": "Atölyeden gerçek montaj, onarım, ölçüm ve uyumluluk notları."
+    },
+    "states": {
+      "unavailable": "Atölye notları şu anda kullanılamıyor.",
+      "loading": "Atölye notları yükleniyor...",
+      "empty": "Henüz atölye notu yayımlanmadı.",
+      "upToDate": "Güncel bilgileri görüntülüyorsunuz."
+    },
+    "actions": {
+      "retry": "Tekrar dene",
+      "loadMore": "Daha fazla not yükle",
+      "loadingMore": "Yükleniyor..."
+    },
+    "accessibility": {
+      "feed": "Atölye notları",
+      "topics": "Gönderi konuları"
+    },
+    "entry": {
+      "mentionedOrUsed": "Bahsedilen / kullanılan",
+      "workshopPhoto": "Atölye fotoğrafı"
+    },
+    "lightbox": {
+      "label": "Atölye fotoğrafı",
+      "close": "Kapat",
+      "previousPhoto": "Önceki fotoğraf",
+      "nextPhoto": "Sonraki fotoğraf"
     }
   }
 }

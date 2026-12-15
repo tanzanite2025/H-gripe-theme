@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "Главная",
   "guides": "Руководства",
-  "blog": "Blog",
-  "pageSections": "Page sections"
+  "blog": "Блог",
+  "pageSections": "Разделы страницы",
+  "label": "Навигационная цепочка",
+  "siteSections": "Разделы сайта"
 }

@@ -179,6 +179,7 @@ onMounted(() => {
   min-width: 0;
   align-items: center;
   gap: 0.375rem;
+  margin-bottom: 0.8rem;
 }
 
 .test-report-tabs__rail {
@@ -195,48 +196,78 @@ onMounted(() => {
   display: flex;
   width: max-content;
   min-width: 100%;
-  justify-content: center;
-  gap: 0.5rem;
-  padding: 4px;
+  justify-content: flex-start;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--tz-border-subtle);
 }
 
-.test-report-tabs__button,
 .test-report-tabs__arrow {
   display: inline-flex;
   min-height: 2.75rem;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--tz-border-subtle);
-  border-radius: 999px;
-  background: var(--tz-card-surface);
-  color: var(--tz-text-primary);
   cursor: pointer;
 }
 
 .test-report-tabs__button {
+  position: relative;
+  display: inline-flex;
   max-inline-size: calc(100cqi - 8px);
   flex: none;
-  min-height: 2.2rem;
-  padding-block: 0.25rem;
-  padding-inline: clamp(0.75rem, 1.65vw, 1.25rem);
-  font-size: 0.9rem;
-  font-weight: 600;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 0.5rem 0.5rem 0 0;
+  background: transparent;
+  color: var(--tz-text-secondary);
+  cursor: pointer;
+  padding: 0.55rem 0.85rem 0.65rem;
+  font-size: 1rem;
+  font-weight: 800;
   line-height: 1.2;
   overflow-wrap: anywhere;
+  text-decoration: none;
+  white-space: normal;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.test-report-tabs__button::after {
+  position: absolute;
+  right: 0.55rem;
+  bottom: 0;
+  left: 0.55rem;
+  height: 2px;
+  border-radius: 999px;
+  background: transparent;
+  content: '';
 }
 
 .test-report-tabs__button:hover,
+.test-report-tabs__button:focus-visible {
+  background: var(--tz-surface-muted);
+  color: var(--tz-text-primary);
+  outline: none;
+}
+
+.test-report-tabs__button[aria-selected='true'] {
+  color: var(--tz-text-accent);
+}
+
+.test-report-tabs__button[aria-selected='true']::after {
+  background: var(--tz-site-accent);
+}
+
+.test-report-tabs__arrow {
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 999px;
+  background: var(--tz-card-surface);
+  color: var(--tz-text-primary);
+}
+
 .test-report-tabs__arrow:hover:not(:disabled) {
   border-color: var(--tz-text-accent);
 }
 
-.test-report-tabs__button[aria-selected='true'] {
-  border-color: #000;
-  background: #000;
-  color: #fff;
-}
-
-.test-report-tabs__button:focus-visible,
 .test-report-tabs__arrow:focus-visible {
   outline: 2px solid var(--tz-text-accent);
   outline-offset: 2px;
@@ -279,6 +310,10 @@ onMounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .test-report-tabs__rail {
     scroll-behavior: auto;
+  }
+
+  .test-report-tabs__button {
+    transition-duration: 0.01ms;
   }
 }
 </style>

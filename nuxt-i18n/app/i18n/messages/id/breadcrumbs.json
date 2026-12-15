@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "Beranda",
   "guides": "Panduan",
   "blog": "Blog",
-  "pageSections": "Page sections"
+  "pageSections": "Bagian halaman",
+  "label": "Navigasi breadcrumb",
+  "siteSections": "Bagian situs"
 }

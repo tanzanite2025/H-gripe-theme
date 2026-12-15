@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "NYTT FRÅN VERKSTADEN",
+    "title": "Verkstadsanteckningar",
+    "description": "Praktiska anteckningar om montering, reparation, mätning och passform direkt från verkstadsgolvet.",
+    "metaTitle": "Verkstadsflöde | Verkstadsanteckningar",
+    "metaDescription": "Praktiska anteckningar om montering, reparation, mätning och passform från verkstaden."
+  },
+  "states": {
+    "unavailable": "Verkstadsanteckningarna är tillfälligt otillgängliga.",
+    "loading": "Laddar verkstadsanteckningar...",
+    "empty": "Inga verkstadsanteckningar har publicerats ännu.",
+    "upToDate": "Du har sett de senaste uppdateringarna."
+  },
+  "actions": {
+    "retry": "Försök igen",
+    "loadMore": "Ladda fler anteckningar",
+    "loadingMore": "Laddar..."
+  },
+  "accessibility": {
+    "feed": "Verkstadsanteckningar",
+    "topics": "Inläggets ämnen"
+  },
+  "entry": {
+    "mentionedOrUsed": "Nämns / används",
+    "workshopPhoto": "Verkstadsfoto"
+  },
+  "lightbox": {
+    "label": "Verkstadsfoto",
+    "close": "Stäng",
+    "previousPhoto": "Föregående foto",
+    "nextPhoto": "Nästa foto"
+  }
+}

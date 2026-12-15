@@ -9,6 +9,7 @@
       :id="panelId"
       class="header-mega"
       :class="{
+        'header-mega--products': section.id === 'products',
         'tz-mobile-dialog-mask': section.id !== 'tools',
         'header-mega--tools-drawer': section.id === 'tools',
       }"
@@ -71,19 +72,6 @@
                 :aria-label="sectionLabel"
               >
                 <button
-                  :id="mobileProductsTabIds.categories"
-                  type="button"
-                  role="tab"
-                  :aria-controls="mobileProductsTabIds.categoriesPanel"
-                  :aria-selected="activeMobileProductsTab === 'categories'"
-                  :tabindex="activeMobileProductsTab === 'categories' ? 0 : -1"
-                  data-products-tab="categories"
-                  @click="activeMobileProductsTab = 'categories'"
-                  @keydown="handleMobileProductsTabKeydown($event, 'categories')"
-                >
-                  {{ t('shopCategoryMenu.ariaLabel', 'Product categories') }}
-                </button>
-                <button
                   :id="mobileProductsTabIds.storePicks"
                   type="button"
                   role="tab"
@@ -96,6 +84,42 @@
                 >
                   {{ t('home.mainProductCategories.eyebrow', 'Store picks') }}
                 </button>
+                <button
+                  :id="mobileProductsTabIds.categories"
+                  type="button"
+                  role="tab"
+                  :aria-controls="mobileProductsTabIds.categoriesPanel"
+                  :aria-selected="activeMobileProductsTab === 'categories'"
+                  :tabindex="activeMobileProductsTab === 'categories' ? 0 : -1"
+                  data-products-tab="categories"
+                  @click="activeMobileProductsTab = 'categories'"
+                  @keydown="handleMobileProductsTabKeydown($event, 'categories')"
+                >
+                  {{ t('shopCategoryMenu.ariaLabel', 'Product categories') }}
+                </button>
+              </div>
+
+              <div
+                :id="mobileProductsTabIds.storePicksPanel"
+                class="header-mega__products-column header-mega__products-column--main-products"
+                :hidden="isMobileViewport && activeMobileProductsTab !== 'storePicks'"
+                :role="isMobileViewport ? 'tabpanel' : undefined"
+                :aria-labelledby="isMobileViewport ? mobileProductsTabIds.storePicks : undefined"
+                :tabindex="isMobileViewport ? 0 : undefined"
+              >
+                <Suspense v-if="!isMobileViewport || activeMobileProductsTab === 'storePicks'">
+                  <component
+                    :is="shopComponents.homeMainProductCategories"
+                    section-anchor-id="header-mega-main-product-categories"
+                    :show-heading="false"
+                    :paginate-cards="!isMobileViewport"
+                    :desktop-featured-cards-per-page="3"
+                    class="header-mega__products-main-categories"
+                  />
+                  <template #fallback>
+                    <p role="status">{{ t('header.primaryNavigation.loading', 'Loading menu…') }}</p>
+                  </template>
+                </Suspense>
               </div>
 
               <div
@@ -116,36 +140,20 @@
                   :all-categories-label="t('shopCategoryMenu.all', 'All categories')"
                   show-category-data-states
                   @navigate="scheduleNavigateClose"
+                  @open-product-filter="emit('open-wheelset-rim-and-hub-filter')"
                 />
               </div>
 
-              <div
-                :id="mobileProductsTabIds.storePicksPanel"
-                class="header-mega__products-column header-mega__products-column--main-products"
-                :hidden="isMobileViewport && activeMobileProductsTab !== 'storePicks'"
-                :role="isMobileViewport ? 'tabpanel' : undefined"
-                :aria-labelledby="isMobileViewport ? mobileProductsTabIds.storePicks : undefined"
-                :tabindex="isMobileViewport ? 0 : undefined"
-              >
-                <Suspense v-if="!isMobileViewport || activeMobileProductsTab === 'storePicks'">
-                  <component
-                    :is="shopComponents.homeMainProductCategories"
-                    section-anchor-id="header-mega-main-product-categories"
-                    :show-heading="false"
-                    class="header-mega__products-main-categories"
-                  />
-                  <template #fallback>
-                    <p role="status">{{ t('header.primaryNavigation.loading', 'Loading menu…') }}</p>
-                  </template>
-                </Suspense>
-              </div>
+              <component
+                :is="shopComponents.productRecommendations"
+                v-show="!isMobileViewport || activeMobileProductsTab === 'storePicks'"
+                class="header-mega__products-recommendations"
+                surface="header_mega_products"
+                :title="t('recommendations.shopTitle', 'Recommended products')"
+                :limit="5"
+                density="compact"
+              />
 
-              <div
-                v-if="!isMobileViewport"
-                class="header-mega__products-column header-mega__products-column--empty"
-                aria-hidden="true"
-              >
-              </div>
             </template>
           </div>
           <PrimaryToolNavigationCards
@@ -271,6 +279,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: []
   navigate: []
+  'open-wheelset-rim-and-hub-filter': []
 }>()
 
 type MegaMenuCardItem = {
@@ -302,7 +311,7 @@ const isMobileViewport = useMediaQuery('(max-width: 767px)')
 const shopComponents = shallowRef<Awaited<ReturnType<typeof preloadHeaderPrimaryNavigationShopComponents>> | null>(null)
 const shopComponentsLoadFailed = ref(false)
 const shopTranslationsLoadedLocale = ref('')
-const activeMobileProductsTab = ref<MobileProductsTabId>('categories')
+const activeMobileProductsTab = ref<MobileProductsTabId>('storePicks')
 const { loadPageMessages: loadHomePageMessages } = usePageMessages('home')
 
 const currentLocale = computed(() => String(locale.value || 'en'))
@@ -344,9 +353,9 @@ function handleMobileProductsTabKeydown(event: KeyboardEvent, currentTab: Mobile
   if (event.key === nextTabKey || event.key === previousTabKey) {
     nextTab = currentTab === 'categories' ? 'storePicks' : 'categories'
   } else if (event.key === 'Home') {
-    nextTab = 'categories'
-  } else if (event.key === 'End') {
     nextTab = 'storePicks'
+  } else if (event.key === 'End') {
+    nextTab = 'categories'
   } else {
     return
   }
@@ -523,9 +532,12 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 
 .header-mega__shell {
   position: relative;
+  display: flex;
+  flex-direction: column;
   z-index: 1;
   --header-mega-edge: var(--tz-text-accent, #059669);
   --header-mega-max-height: min(560px, calc(var(--tz-mobile-safe-viewport-height, 100vh) - var(--tz-site-header-desktop-mainbar-height, 64px) - 18px));
+  --header-mega-collapse-reserved-height: 44px;
 
   max-height: var(--header-mega-max-height);
   overflow: hidden;
@@ -538,6 +550,11 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     0 0 0 1px color-mix(in srgb, var(--header-mega-edge) 18%, transparent),
     inset 0 1px 0 rgba(255, 255, 255, 0.8),
     inset 0 -1px 0 color-mix(in srgb, var(--header-mega-edge) 28%, transparent);
+}
+
+.header-mega--products .header-mega__shell {
+  height: var(--header-mega-max-height);
+  box-sizing: border-box;
 }
 
 .header-mega__shell::before {
@@ -554,43 +571,49 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 
 .header-mega__content {
   position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
   z-index: 1;
   box-sizing: border-box;
   height: auto;
-  max-height: var(--header-mega-max-height);
+  max-height: calc(var(--header-mega-max-height) - var(--header-mega-collapse-reserved-height) - 2px);
   overflow-x: hidden;
   overflow-y: auto;
-  padding: 18px clamp(16px, 3.4vw, 48px) 50px;
+  padding: 18px clamp(16px, 3.4vw, 48px);
   scrollbar-width: thin;
   scrollbar-color: rgba(100, 116, 139, 0.7) transparent;
 }
 
 .header-mega__collapse {
-  position: absolute;
-  right: 50%;
-  bottom: 10px;
+  position: relative;
+  inset: auto;
   z-index: 4;
-  display: inline-flex;
-  width: 64px;
-  height: 34px;
+  display: flex;
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--header-mega-collapse-reserved-height);
+  flex: 0 0 var(--header-mega-collapse-reserved-height);
+  align-self: stretch;
   align-items: center;
   justify-content: center;
-  transform: translateX(50%);
-  border: 1px solid var(--tz-action-primary);
-  border-radius: 999px;
-  background: var(--tz-action-primary);
-  color: var(--tz-action-primary-foreground, #ffffff);
-  box-shadow: 0 14px 34px -24px rgba(20, 32, 43, 0.18);
+  transform: none;
+  margin-bottom: -1px;
+  border: 0;
+  border-top: 1px solid var(--tz-border-subtle);
+  border-radius: 0;
+  background: var(--tz-surface-subtle);
+  color: var(--tz-text-secondary);
+  box-shadow: none;
+  cursor: pointer;
   transition:
-    border-color 0.18s ease,
-    transform 0.18s ease;
+    background-color 0.18s ease,
+    color 0.18s ease;
 }
 
 .header-mega__collapse:hover,
 .header-mega__collapse:focus-visible {
-  border-color: var(--tz-action-primary-hover);
-  background: var(--tz-action-primary-hover);
-  transform: translateX(50%) translateY(-1px);
+  background: color-mix(in srgb, var(--tz-site-accent) 8%, var(--tz-card-surface));
+  color: var(--tz-text-primary);
 }
 
 .header-mega__collapse:focus-visible {
@@ -630,7 +653,8 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   display: grid;
   height: auto;
   min-height: 0;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas: 'featured browsing' 'recommendations browsing';
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: start;
   align-content: start;
   column-count: initial;
@@ -640,6 +664,42 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 
 .header-mega__products-column {
   min-width: 0;
+}
+
+.header-mega__products-column--main-products {
+  grid-area: featured;
+}
+
+.header-mega__products-column--categories {
+  grid-area: browsing;
+}
+
+.header-mega__products-recommendations {
+  grid-area: recommendations;
+  min-width: 0;
+  margin-top: 2px;
+}
+
+.header-mega__products-recommendations :deep(.product-recommendations__grid) {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.header-mega__products-recommendations :deep(.product-recommendations__card) {
+  width: 100%;
+}
+
+.header-mega__products-recommendations :deep(.shop-product-display-card__add-to-cart-action),
+.header-mega__products-recommendations :deep(.shop-product-display-card__share-group) {
+  display: none;
+}
+
+.header-mega__products-recommendations :deep(.shop-product-display-card__content) {
+  padding: 8px;
+}
+
+.header-mega__products-recommendations :deep(.shop-product-display-card__title) {
+  font-size: 13px;
 }
 
 .header-mega__shop-loading {
@@ -657,16 +717,13 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   text-decoration: underline;
 }
 
-.header-mega__products-column--empty {
-  min-height: 1px;
-}
-
 .header-mega__products-main-categories {
   min-width: 0;
   padding: 0;
 }
 
 .header-mega__products-main-categories :deep(.page-content-shell) {
+  width: 100%;
   padding: 0;
 }
 
@@ -690,7 +747,6 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 }
 
 .header-mega__products-main-categories :deep(.grid) {
-  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
 }
 
@@ -1094,6 +1150,22 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 }
 
 @media (min-width: 1280px) {
+  .header-mega__products-category-groups :deep(.home-ride-category-strip__cards) {
+    --home-category-visible-cards: 5;
+  }
+
+  .header-mega__products-category-groups :deep(.home-ride-category-strip__item:nth-child(3n + 1)) {
+    scroll-snap-align: none;
+  }
+
+  .header-mega__products-category-groups :deep(.home-ride-category-strip__item:nth-child(4n + 1)) {
+    scroll-snap-align: none;
+  }
+
+  .header-mega__products-category-groups :deep(.home-ride-category-strip__item:nth-child(5n + 1)) {
+    scroll-snap-align: start;
+  }
+
   .header-mega__grid--flat-columns {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1228,11 +1300,10 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
 
   .header-mega__shell {
     --header-mega-max-height: calc(var(--tz-mobile-safe-viewport-height, 100vh) - var(--site-header-overlay-offset, 7rem) - 18px);
-    --header-mega-collapse-reserved-height: calc(54px + env(safe-area-inset-bottom));
+    --header-mega-collapse-reserved-height: 50px;
 
     max-height: var(--header-mega-max-height);
-    /* Keep the collapse button outside the menu's scrolling area. */
-    padding-bottom: var(--header-mega-collapse-reserved-height);
+    padding-bottom: 0;
     border: 1px solid var(--header-mega-edge);
     border-radius: 14px;
     box-sizing: border-box;
@@ -1242,13 +1313,15 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
   }
 
   .header-mega__content {
+    flex: 1 1 auto;
+    min-height: 0;
     height: auto;
-    max-height: calc(var(--header-mega-max-height) - var(--header-mega-collapse-reserved-height) - 2px);
+    max-height: none;
     padding: 10px;
   }
 
   .header-mega__collapse {
-    bottom: calc(10px + env(safe-area-inset-bottom));
+    border-radius: 0 0 13px 13px;
   }
 
   .header-mega__grid {
@@ -1260,8 +1333,12 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     display: block;
   }
 
-  .header-mega__products-column--empty {
-    display: none;
+  .header-mega__products-recommendations {
+    margin-top: 14px;
+  }
+
+  .header-mega__products-recommendations :deep(.product-recommendations__grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .header-mega__products-column + .header-mega__products-column {
@@ -1473,8 +1550,12 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     margin-top: 0;
   }
 
-  .header-mega__collapse {
-    display: none;
+  .header-mega__products-main-categories :deep(.grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .header-mega__products-column--categories {
+    margin-top: 0;
   }
 
   .header-mega--tools-drawer {
@@ -1533,6 +1614,10 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     will-change: transform;
   }
 
+  .header-mega--tools-drawer .header-mega__collapse {
+    border-radius: 0;
+  }
+
   .header-mega--tools-drawer.header-mega-enter-from .header-mega__shell,
   .header-mega--tools-drawer.header-mega-leave-to .header-mega__shell {
     transform: translateX(-100%);
@@ -1550,7 +1635,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior-y: contain;
-    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+    padding-bottom: 12px;
   }
 
 }

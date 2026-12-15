@@ -1,16 +1,23 @@
 <template>
   <Teleport to="body">
-    <div v-if="open" class="workbench-feed-lightbox" data-mobile-page-scroll-lock="true" role="dialog" aria-modal="true" aria-label="Workshop photo">
-      <button type="button" class="workbench-feed-lightbox__backdrop" aria-label="Close" @click="$emit('close')"></button>
+    <div
+      v-if="open"
+      class="workbench-feed-lightbox"
+      data-mobile-page-scroll-lock="true"
+      role="dialog"
+      aria-modal="true"
+      :aria-label="t('workbenchFeed.lightbox.label')"
+    >
+      <button type="button" class="workbench-feed-lightbox__backdrop" :aria-label="t('workbenchFeed.lightbox.close')" @click="$emit('close')"></button>
       <div class="workbench-feed-lightbox__panel">
-        <button type="button" class="tz-global-close-btn workbench-feed-lightbox__close" aria-label="Close" title="Close" @click="$emit('close')">
+        <button type="button" class="tz-global-close-btn workbench-feed-lightbox__close" :aria-label="t('workbenchFeed.lightbox.close')" :title="t('workbenchFeed.lightbox.close')" @click="$emit('close')">
           <Icon name="lucide:x" aria-hidden="true" />
         </button>
-        <button v-if="media.length > 1" type="button" class="workbench-feed-lightbox__nav workbench-feed-lightbox__nav--prev" aria-label="Previous photo" title="Previous photo" @click="$emit('previous')">
+        <button v-if="media.length > 1" type="button" class="workbench-feed-lightbox__nav workbench-feed-lightbox__nav--prev" :aria-label="t('workbenchFeed.lightbox.previousPhoto')" :title="t('workbenchFeed.lightbox.previousPhoto')" @click="$emit('previous')">
           <Icon name="lucide:chevron-left" aria-hidden="true" />
         </button>
-        <StorefrontImage v-if="activeMedia" :src="activeMedia.file_path" :alt="activeMedia.caption || 'Workshop photo'" preset="gallery" loading="eager" class="workbench-feed-lightbox__image" />
-        <button v-if="media.length > 1" type="button" class="workbench-feed-lightbox__nav workbench-feed-lightbox__nav--next" aria-label="Next photo" title="Next photo" @click="$emit('next')">
+        <StorefrontImage v-if="activeMedia" :src="activeMedia.file_path" :alt="activeMedia.caption || t('workbenchFeed.entry.workshopPhoto')" preset="gallery" loading="eager" class="workbench-feed-lightbox__image" />
+        <button v-if="media.length > 1" type="button" class="workbench-feed-lightbox__nav workbench-feed-lightbox__nav--next" :aria-label="t('workbenchFeed.lightbox.nextPhoto')" :title="t('workbenchFeed.lightbox.nextPhoto')" @click="$emit('next')">
           <Icon name="lucide:chevron-right" aria-hidden="true" />
         </button>
         <p v-if="activeMedia?.caption" class="workbench-feed-lightbox__caption">{{ activeMedia.caption }}</p>
@@ -20,6 +27,7 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from '#imports'
 import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import type { WorkbenchFeedMedia } from './types'
 
@@ -34,6 +42,8 @@ const emit = defineEmits<{
   (event: 'previous'): void
   (event: 'next'): void
 }>()
+
+const { t } = useI18n()
 
 useVisibleOverlayBackRegistration('workbench-feed-lightbox', () => props.open, () => emit('close'))
 </script>

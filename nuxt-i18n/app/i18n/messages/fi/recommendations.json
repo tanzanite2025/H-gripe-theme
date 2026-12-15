@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "Edelliset suositellut tuotteet",
+  "next": "Seuraavat suositellut tuotteet",
+  "title": "Suositellut tuotteet",
+  "empty": "Ei suosituksia vielä",
+  "shopTitle": "Suositellut tuotteet",
+  "productDetailTitle": "Saatat pitää myös näistä"
 }

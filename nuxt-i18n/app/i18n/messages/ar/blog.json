@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "الكل",
+    "news": "الأخبار",
+    "wheelsbuild": "تجميع العجلات"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "المدونة",
+      "intro": "آخر المستجدات والإعلانات والمقالات المفيدة.",
+      "metaTitle": "المدونة"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "الأخبار",
+      "intro": "تحديثات المنتجات والإعلانات والأدلة المختصرة.",
+      "metaTitle": "المدونة · الأخبار"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "تجميع العجلات",
+      "intro": "خطوات تجميع العجلات والفحوصات والنصائح العملية.",
+      "metaTitle": "المدونة · تجميع العجلات"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "المدونة",
+      "metaDescription": "اقرأ أحدث مقال."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "اقرأ المزيد",
+    "openArticle": "افتح المقال"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "لا توجد مقالات بعد.",
+  "notFound": "لم يتم العثور على المقال.",
+  "availableInOtherLanguages": "متاح بلغات أخرى",
+  "categoryAriaLabel": "فئات المدونة"
 }

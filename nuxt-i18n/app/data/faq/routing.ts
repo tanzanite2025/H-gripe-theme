@@ -4,6 +4,7 @@ const FAQ_AUTO_INSERT_DISABLED_PATHS = new Set([
   '/faq',
   '/support/faqs',
   '/policies/privacy',
+  '/tools/tire-rim-width-compatibility-engine',
 ])
 
 export function normalizeFaqRoutePath(routePath: string) {

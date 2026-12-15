@@ -45,9 +45,9 @@
     "title": "浏览记录"
   },
   "welcome": {
-    "logoAlt": "our 客服聊天",
+    "logoAlt": "在线客服聊天",
     "title": "你好！",
-    "description": "你可以与我们的团队聊天、查询订单，或在 FAQ 中查找答案。",
+    "description": "你可以与我们的团队聊天、查询订单，或在常见问题中查找答案。",
     "onlineTeam": "在线客服团队",
     "onlineSummary": "当前有 {count}{agentLabel}在线 · 我们通常会在几分钟内回复。",
     "agentSingular": "位客服",
@@ -85,7 +85,7 @@
     "orders": "订单",
     "test": "测试报告",
     "tire": "轮胎",
-    "faq": "FAQ",
+    "faq": "常见问题",
     "warranty": "保修",
     "member": "会员",
     "calculator": "计算器"

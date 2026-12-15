@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "पिछले सुझाए गए उत्पाद",
+  "next": "अगले सुझाए गए उत्पाद",
+  "title": "सुझाए गए उत्पाद",
+  "empty": "अभी तक कोई सुझाव नहीं",
+  "shopTitle": "सुझाए गए उत्पाद",
+  "productDetailTitle": "आपको यह भी पसंद आ सकता है"
 }

@@ -1,9 +1,22 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Account sidebar",
     "addresses": {
       "eyebrow": "Shipping details",
       "title": "Address",
       "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
+      "fields": {
+        "name": "Name",
+        "phone": "Phone",
+        "address": "Address",
+        "city": "City",
+        "state": "State / province",
+        "zip": "Postal code",
+        "country": "Country",
+        "selectStateProvince": "Select state / province",
+        "selectCountryFirst": "Select country first",
+        "selectCountry": "Select country"
+      },
       "saveToCheckout": "Use for checkout",
       "saved": "Checkout shipping address updated"
     },
@@ -17,9 +30,7 @@
       "retry": "Retry"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Account features"
     },
     "features": {
       "points": {
@@ -40,8 +51,11 @@
       }
     },
     "points": {
+      "unit": "pts",
       "currentLevel": "Current level",
       "progress": "Progress",
+      "progressAriaLabel": "Membership progress",
+      "discountRate": "Discount rate",
       "viewFull": "Full membership center"
     },
     "kicker": "Account Hub",
@@ -49,6 +63,7 @@
     "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
     "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
     "summary": {
+      "ariaLabel": "Account summary",
       "saved": "Saved",
       "cart": "Cart"
     },
@@ -58,6 +73,7 @@
     },
     "memberTitle": "My account",
     "referral": {
+      "summaryLabel": "Referral summary",
       "loading": "Loading your referral center...",
       "kicker": "Refer a friend",
       "title": "Share your referral code",
@@ -265,13 +281,16 @@
     },
     "empty": "No articles yet.",
     "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "availableInOtherLanguages": "Available In Other Languages",
+    "categoryAriaLabel": "Blog categories"
   },
   "breadcrumbs": {
     "home": "Home",
     "guides": "Guides",
     "blog": "Blog",
-    "pageSections": "Page sections"
+    "pageSections": "Page sections",
+    "label": "Breadcrumb",
+    "siteSections": "Site sections"
   },
   "cart": {
     "summary": {
@@ -1213,7 +1232,7 @@
         "faq": "FAQ",
         "pages": "Pages",
         "blog": "Blog",
-        "productsDescription": "Find products by name or keyword.",
+        "productsDescription": "Browse categories or filter by wheel size, riding style, and compatibility.",
         "faqDescription": "Find answers to common questions.",
         "pagesDescription": "Find pages by title, keyword, or URL.",
         "blogDescription": "Browse articles and topics in our blog."
@@ -1537,7 +1556,11 @@
     "children": "Subcategories",
     "loading": "Loading categories...",
     "empty": "No shop categories are available yet.",
-    "all": "All"
+    "all": "All",
+    "productFilter": "Product filter",
+    "view": "View",
+    "item": "item",
+    "items": "items"
   },
   "shopPage": {
     "categoryRailLabel": "Shop category navigation",
@@ -1565,7 +1588,7 @@
     "categories": "Product Categories",
     "categoriesPlaceholder": "Product Category Tree (To be implemented)",
     "quickSearch": "Quick Search",
-    "productSearch": "Product Search",
+    "productSearch": "Find products",
     "searchProductPlaceholder": "Enter product name...",
     "searchProducts": "Search Products",
     "search": "Search",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Filter wheelsets, rims and hubs",
+      "description": "Choose a category, wheel size, or riding style to find matching products.",
+      "loading": "Loading product filters…",
+      "loadFailed": "Product filters could not be loaded.",
+      "retry": "Try again",
+      "reset": "Clear filters",
+      "directSearch": "Search directly",
+      "viewResults": "Search matching products",
+      "wheelSize": "Wheel size",
+      "wheelSizeHint": "Choose the same size for both wheels or set the front and rear separately.",
+      "sameFrontRear": "Same size front and rear",
+      "frontWheelSize": "Front wheel",
+      "rearWheelSize": "Rear wheel",
+      "ridingUse": "Riding style",
+      "compatibility": "Compatibility",
+      "tubelessSupport": "Tubeless support",
+      "tubelessSupported": "Tubeless compatible",
+      "selected": "Selected",
+      "notSure": "I'm not sure",
+      "fields": {
+        "frontAxle": "Front axle",
+        "rearAxle": "Rear axle",
+        "brakeInterface": "Brake interface",
+        "freehubBody": "Freehub body"
+      },
+      "empty": "No filter options are available for this category yet.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain MTB",
+        "bmx": "BMX",
+        "crossCountry": "Cross-country MTB",
+        "cyclocross": "Cyclocross",
+        "dirtJump": "Dirt jumping",
+        "downhill": "Downhill MTB",
+        "enduro": "Enduro MTB",
+        "fatBike": "Fat biking",
+        "foldingBike": "Folding bike",
+        "gravel": "Gravel cycling",
+        "road": "Road cycling",
+        "snow": "Snow cycling",
+        "touringBikepacking": "Touring / bikepacking",
+        "trail": "Trail MTB",
+        "track": "Track cycling",
+        "triathlonTimeTrial": "Triathlon / time trial",
+        "trials": "Trials",
+        "urbanCommuting": "Urban commuting"
+      },
+      "addWheelSize": "Add size",
+      "wheelsetsCategory": "Wheelsets"
     }
   },
   "spokeCalculator": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Share to chat",
       "remove": "Remove"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "WORKBENCH FEED",
+      "title": "Workshop notes",
+      "description": "Real assembly, repair, measurements, and fitment notes from the workshop floor.",
+      "metaTitle": "Workbench Feed | Workshop notes",
+      "metaDescription": "Real workshop assembly, repair, measurement, and fitment notes."
+    },
+    "states": {
+      "unavailable": "Workshop notes are temporarily unavailable.",
+      "loading": "Loading workshop notes...",
+      "empty": "No workshop notes have been published yet.",
+      "upToDate": "You are up to date."
+    },
+    "actions": {
+      "retry": "Retry",
+      "loadMore": "Load more notes",
+      "loadingMore": "Loading..."
+    },
+    "accessibility": {
+      "feed": "Workshop notes",
+      "topics": "Entry topics"
+    },
+    "entry": {
+      "mentionedOrUsed": "Mentioned / used",
+      "workshopPhoto": "Workshop photo"
+    },
+    "lightbox": {
+      "label": "Workshop photo",
+      "close": "Close",
+      "previousPhoto": "Previous photo",
+      "nextPhoto": "Next photo"
     }
   }
 }

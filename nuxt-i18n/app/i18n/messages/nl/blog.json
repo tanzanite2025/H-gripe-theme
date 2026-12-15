@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Alle",
+    "news": "Nieuws",
+    "wheelsbuild": "Wielbouw"
   },
   "pages": {
     "all": {
       "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
+      "intro": "Updates, aankondigingen en handige artikelen.",
       "metaTitle": "Blog"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Nieuws",
+      "intro": "Productupdates, aankondigingen en korte handleidingen.",
+      "metaTitle": "Blog · Nieuws"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Wielbouw",
+      "intro": "Werkwijzen, controles en praktische tips voor wielbouw.",
+      "metaTitle": "Blog · Wielbouw"
     },
     "detail": {
       "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaDescription": "Lees het nieuwste artikel."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Lees meer",
+    "openArticle": "Artikel openen"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Er zijn nog geen artikelen.",
+  "notFound": "Artikel niet gevonden.",
+  "availableInOtherLanguages": "Beschikbaar in andere talen",
+  "categoryAriaLabel": "Blogcategorieën"
 }

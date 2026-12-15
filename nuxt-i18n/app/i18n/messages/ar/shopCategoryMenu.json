@@ -3,5 +3,9 @@
   "children": "الفئات الفرعية",
   "loading": "جارٍ تحميل الفئات...",
   "all": "الكل",
-  "empty": "No shop categories are available yet."
+  "productFilter": "تصفية المنتجات",
+  "empty": "No shop categories are available yet.",
+  "view": "عرض",
+  "item": "فئة فرعية",
+  "items": "فئات فرعية"
 }

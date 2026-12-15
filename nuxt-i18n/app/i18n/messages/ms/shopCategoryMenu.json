@@ -3,5 +3,9 @@
   "children": "Subkategori",
   "loading": "Memuatkan kategori...",
   "all": "Semua",
-  "empty": "No shop categories are available yet."
+  "productFilter": "Penapis produk",
+  "empty": "No shop categories are available yet.",
+  "view": "Lihat",
+  "item": "subkategori",
+  "items": "subkategori"
 }

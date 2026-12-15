@@ -3,5 +3,9 @@
   "children": "Подкатегории",
   "loading": "Загрузка категорий...",
   "all": "Все",
-  "empty": "No shop categories are available yet."
+  "productFilter": "Фильтр товаров",
+  "empty": "No shop categories are available yet.",
+  "view": "Смотреть",
+  "item": "подкатегория",
+  "items": "подкатегории"
 }

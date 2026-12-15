@@ -11,6 +11,7 @@
             <StorefrontPageShareToolbar />
           </div>
           <PageFaqSlot />
+          <PageFeedbackSlot />
         </div>
       </section>
     </main>
@@ -27,6 +28,7 @@ import { useHead, useRequestURL, useRoute, useRuntimeConfig } from '#imports'
 import BehaviorAttributionBootstrapDeferred from '~/components/BehaviorAttributionBootstrapDeferred.vue'
 import GradientDockMenuDeferred from '~/components/GradientDockMenuDeferred.vue'
 import PageFaqSlot from '~/components/PageFaqSlot.vue'
+import PageFeedbackSlot from '~/components/PageFeedbackSlot.vue'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
 import { useSiteSettings } from '~/composables/usePublicSettings'
 import { useSiteTitle } from '~/composables/useSiteTitle'

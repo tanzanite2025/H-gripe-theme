@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "BERITA BENGKEL",
+    "title": "Catatan bengkel",
+    "description": "Catatan sebenar tentang pemasangan, pembaikan, ukuran dan kesesuaian terus dari ruang kerja bengkel.",
+    "metaTitle": "Suapan bengkel | Catatan bengkel",
+    "metaDescription": "Catatan sebenar tentang pemasangan, pembaikan, ukuran dan kesesuaian dari bengkel."
+  },
+  "states": {
+    "unavailable": "Catatan bengkel tidak tersedia buat sementara waktu.",
+    "loading": "Sedang memuatkan catatan bengkel...",
+    "empty": "Belum ada catatan bengkel yang diterbitkan.",
+    "upToDate": "Anda telah melihat kemas kini terkini."
+  },
+  "actions": {
+    "retry": "Cuba lagi",
+    "loadMore": "Muatkan lebih banyak catatan",
+    "loadingMore": "Sedang memuatkan..."
+  },
+  "accessibility": {
+    "feed": "Catatan bengkel",
+    "topics": "Topik catatan"
+  },
+  "entry": {
+    "mentionedOrUsed": "Disebut / digunakan",
+    "workshopPhoto": "Foto bengkel"
+  },
+  "lightbox": {
+    "label": "Foto bengkel",
+    "close": "Tutup",
+    "previousPhoto": "Foto sebelumnya",
+    "nextPhoto": "Foto seterusnya"
+  }
+}

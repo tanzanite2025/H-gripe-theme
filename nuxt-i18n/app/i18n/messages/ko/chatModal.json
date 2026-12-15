@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
+    "close": "채팅 닫기",
     "collapse": "채팅 패널 접기",
-    "expand": "채팅 패널 펼치기",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
-    "whatsapp": "WhatsApp",
-    "email": "Email"
+    "expand": "채팅 패널 확장",
+    "closeHistory": "검색 기록 닫기",
+    "backToWelcome": "환영으로 돌아가기",
+    "switchToChat": "채팅으로 전환",
+    "contactViaWhatsApp": "WhatsApp을 통해 연락하기",
+    "whatsapp": "왓츠앱",
+    "email": "이메일"
+  },
+  "attachments": {
+    "title": "채팅에 추가",
+    "open": "첨부 파일 또는 참조 추가",
+    "photoLibrary": "전화 이미지 보내기",
+    "camera": "사진 찍기",
+    "order": "주문 보내기",
+    "product": "제품 보내기"
+  },
+  "productPicker": {
+    "title": "제품을 선택하세요",
+    "description": "제품을 검색해 메시지에 추가하세요.",
+    "placeholder": "제품 검색...",
+    "search": "검색",
+    "searching": "검색 중...",
+    "clear": "검색 지우기",
+    "collapse": "제품 선택기 닫기",
+    "empty": "검색할 제품명, SKU, 키워드를 입력하세요.",
+    "noResults": "검색된 상품이 없습니다.",
+    "error": "상품 검색에 실패했습니다. 다시 시도해 주세요.",
+    "send": "제품 보내기",
+    "select": "제품 선택"
+  },
+  "productDraft": {
+    "selected": "선택된 제품",
+    "remove": "선택한 제품 삭제"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "상담원",
+    "customer": "고객",
+    "unknown": "알 수 없음"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "검색 기록"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "고객 지원 채팅",
+    "title": "안녕하세요!",
+    "description": "우리 팀과 채팅하고, 주문을 추적하고, FAQ에서 답변을 찾아보세요.",
+    "onlineTeam": "온라인 지원팀",
+    "onlineSummary": "{count} {agentLabel} 온라인 · 우리 팀은 일반적으로 몇 분 안에 응답합니다.",
+    "agentSingular": "상담원",
+    "agentPlural": "상담원",
+    "startCta": "시작 — 채팅, 주문 및 FAQ",
+    "continueCta": "계속하기 — 채팅, 주문 및 FAQ"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "온라인",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "호환성, 사양, 설정 및 문제 해결",
+      "afterSales": "주문 추적, 보증, 반품 및 구매 후 지원",
+      "sales": "사전 판매 질문, 가격 및 견적",
+      "default": "우리 팀과 채팅하여 도움과 안내를 받으세요"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "온라인",
+      "busy": "바쁨",
+      "away": "자리 비움",
+      "offline": "오프라인"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "대화",
+    "emptyConversations": "아직 대화가 없습니다.",
+    "noMessages": "메시지 없음",
+    "refreshConversations": "대화 새로 고침",
+    "backToList": "대화 목록으로 돌아가기",
+    "messagePlaceholder": "메시지를 입력하세요...",
+    "justNow": "지금 막"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "채팅"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "채팅",
+    "products": "제품",
+    "orders": "주문",
+    "test": "시험 보고서",
+    "tire": "타이어",
+    "faq": "자주 묻는 질문",
+    "warranty": "보증",
+    "member": "회원",
+    "calculator": "계산기"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "주문 제작",
+    "stock": "재고 있음",
+    "mixed": "혼합 이행",
+    "production": "생산",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "해당 없음",
+      "notStarted": "생산 대기 중",
+      "started": "생산 중",
+      "completed": "생산완료",
+      "cancelled": "생산 취소"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "생산 시작",
+    "productionCompletedAt": "생산완료",
+    "signatureRequired": "배송 시 서명이 필요합니다.",
+    "items": "아이템",
+    "item": "아이템",
+    "loading": "주문 로드 중...",
+    "empty": "아직 주문이 없습니다",
+    "confirm": "지원팀에 주문 확인"
+  },
+  "transfer": {
+    "title": "대화 전송",
+    "targetAgentLabel": "대상 에이전트 *",
+    "targetAgentPlaceholder": "에이전트를 선택하세요",
+    "noteLabel": "메모 전송(선택사항)",
+    "notePlaceholder": "예: 고객에게 기술 지원이 필요합니다...",
+    "cancel": "취소",
+    "transferring": "전송 중...",
+    "confirm": "이체 확인",
+    "alertSelectAgent": "이 대화를 전달할 상담원을 선택하세요.",
+    "alertCurrentAgent": "현재 상담원에게 대화를 전달할 수 없습니다.",
+    "alertSuccess": "대화가 {agent}로 전송되었습니다.",
+    "alertFailed": "전송에 실패했습니다.",
+    "alertRetry": "전송에 실패했습니다. 나중에 다시 시도해 주세요.",
+    "requestFailed": "대화 전달 요청에 실패했습니다."
   }
 }

@@ -1,12 +1,8 @@
 <template>
   <div>
-    <h1 v-if="!isGuideCategoryLandingPage" class="products-page__title products-page__title--sr-only">
+    <h1 v-if="!isGuideCategoryLandingPage && activeTab !== 'how-to-choose-tire'" class="products-page__title products-page__title--sr-only">
       {{ activePageTitle }}
     </h1>
-    <p v-if="!isGuideCategoryLandingPage" class="products-page__intro products-page__intro--sr-only">
-      {{ t('guidesTireguides.intro') }}
-    </p>
-
     <template v-if="isGuideCategoryLandingPage">
       <GuideCategoryChildRouteNavigationCards
         eyebrow="Tire Guides"
@@ -28,6 +24,14 @@
         class="sizecharts-section"
       >
         <TireFrameClearanceGuide v-if="activeTab === 'tire-frame-clearance'" />
+      </section>
+
+      <section
+        v-if="activeTab === 'how-to-choose-tire'"
+        id="how-to-choose-tire"
+        class="sizecharts-section"
+      >
+        <TireSelectionGuide />
       </section>
 
       <!-- Schwalbe tire circumference -->
@@ -56,12 +60,6 @@
         <StorefrontPageShareToolbar />
       </div>
 
-      <div class="sizecharts-feedback">
-        <UserFeedbackThread
-          threadKey="guides-tireguides"
-          :title="t('guidesTireguides.feedbackTitle')"
-        />
-      </div>
     </div>
   </div>
 
@@ -71,8 +69,8 @@
 import { computed, watch } from 'vue'
 import { createError, useI18n, useLocalePath, useRoute } from '#imports'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
-import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import TireFrameClearanceGuide from '~/components/tireguides/TireFrameClearanceGuide.vue'
+import TireSelectionGuide from '~/components/tireguides/TireSelectionGuide.vue'
 import SchwalbeTireCircumferenceGuide from '~/components/tireguides/SchwalbeTireCircumferenceGuide.vue'
 import TubelessGuide from '~/components/tireguides/TubelessGuide.vue'
 import InstallationGuide from '~/components/tireguides/InstallationGuide.vue'
@@ -109,13 +107,18 @@ if (requestsRetiredGuideTab) {
 }
 
 const { loadPageMessages } = usePageMessages('guidesTireguides')
+const { loadPageMessages: loadTireSelectionGuideMessages } = usePageMessages('guidesTireSelectionGuide')
 
 const normalizeGuideCategoryLandingRoutePath = (path: string) => path.replace(/\/+$/, '') || '/'
 
-await loadPageMessages(locale.value)
+await Promise.all([
+  loadPageMessages(locale.value),
+  loadTireSelectionGuideMessages(locale.value),
+])
 
 watch(locale, (nextLocale) => {
   void loadPageMessages(nextLocale)
+  void loadTireSelectionGuideMessages(nextLocale)
 })
 
 const tabs = tireGuideTabs
@@ -149,6 +152,9 @@ const activePageTitle = computed(() => {
   }
   if (activeTab.value === 'tire-frame-clearance') {
     return t('nav.guideTabs.tireFrameClearance')
+  }
+  if (activeTab.value === 'how-to-choose-tire') {
+    return t('guidesTireSelectionGuide.title')
   }
   if (activeTab.value === 'schwalbe-tire-circumference') {
     return t('nav.guideTabs.schwalbeCircumference')
@@ -245,10 +251,6 @@ useTireGuidePageSearchAndSocialMetadata({
 .sizecharts-brand-button:hover {
   border-color: var(--tz-action-primary-hover);
   background: var(--tz-action-primary-hover);
-}
-
-.sizecharts-feedback {
-  margin-top: 2.5rem;
 }
 
 .sizecharts-installation-images {

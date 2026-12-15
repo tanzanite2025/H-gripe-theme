@@ -6,21 +6,6 @@
   >
     <div class="page-content-shell px-0">
       <div v-if="props.allCategoriesLabel" class="home-ride-category-strip__navigation">
-        <nav
-          class="home-ride-category-strip__riding-use-links"
-          :aria-label="t('sidebar.categories')"
-        >
-          <NuxtLink
-            v-for="ridingUse in ridingUseShortcuts"
-            :key="ridingUse.code"
-            class="home-ride-category-strip__riding-use-link"
-            :to="ridingUseSearchPath(ridingUse.code)"
-            @click="emit('navigate')"
-          >
-            {{ ridingUse.label }}
-          </NuxtLink>
-        </nav>
-
         <NuxtLink
           class="home-ride-category-strip__all-categories"
           :to="localePath('/shop')"
@@ -29,6 +14,15 @@
           {{ props.allCategoriesLabel }}
           <Icon name="lucide:arrow-up-right" aria-hidden="true" />
         </NuxtLink>
+        <button
+          type="button"
+          class="home-ride-category-strip__product-filter"
+          aria-haspopup="dialog"
+          @click="emit('open-product-filter')"
+        >
+          <Icon name="lucide:sliders-horizontal" aria-hidden="true" />
+          {{ t('shopCategoryMenu.productFilter', 'Product filter') }}
+        </button>
       </div>
 
       <nav
@@ -94,24 +88,15 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   navigate: []
+  'open-product-filter': []
 }>()
 
 const { t } = useI18n()
 const localePath = useLocalePath()
 const { tree, loading, loaded, error, loadCategories } = useProductCategories()
-const ridingUseShortcuts = [
-  { code: 'road', label: 'ROAD' },
-  { code: 'gravel', label: 'GRAVEL' },
-  { code: 'cross-country', label: 'XC' },
-  { code: 'enduro', label: 'ENDURO' },
-] as const
 const showCategoryLoadingSkeleton = computed(() => (
   !tree.value.length && (loading.value || (!loaded.value && !error.value))
 ))
-
-const ridingUseSearchPath = (ridingUseCode: string) => (
-  `${localePath('/shop')}?riding_use=${encodeURIComponent(ridingUseCode)}`
-)
 
 const sortDistinctCategories = (categories: ProductCategory[]): ProductCategory[] => {
   const seenIds = new Set<number>()
@@ -146,14 +131,15 @@ onMounted(() => {
   gap: 1rem;
 }
 
-.home-ride-category-strip__all-categories {
+.home-ride-category-strip__all-categories,
+.home-ride-category-strip__product-filter {
   display: flex;
-  width: fit-content;
+  min-width: 0;
   min-height: 2.25rem;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  flex: 0 0 auto;
+  flex: 1 1 0;
   border: 1px solid rgba(5, 150, 105, 0.48);
   border-radius: 999px;
   background: rgba(5, 150, 105, 0.14);
@@ -163,6 +149,7 @@ onMounted(() => {
   font-weight: 750;
   line-height: 1.15;
   text-decoration: none;
+  cursor: pointer;
 }
 
 .home-ride-category-strip__navigation {
@@ -179,44 +166,19 @@ onMounted(() => {
   border-radius: 14px;
 }
 
-.home-ride-category-strip__riding-use-links {
-  display: flex;
-  min-width: 0;
-  flex: 1 1 auto;
-  align-items: center;
-  justify-content: flex-start;
-  flex-wrap: nowrap;
-  gap: 0.25rem;
-}
-
-.home-ride-category-strip__riding-use-link {
-  display: inline-flex;
-  min-width: 0;
-  flex: 1 0 0;
-  min-height: 2.25rem;
-  align-items: center;
-  justify-content: center;
+.home-ride-category-strip__product-filter {
   border: 1px solid var(--tz-border-strong);
-  border-radius: 999px;
   background: var(--tz-card-surface);
-  padding: 0.375rem clamp(0.25rem, 0.4vw, 0.75rem);
-  color: var(--tz-text-primary);
-  font-size: clamp(0.6875rem, 0.75vw, 0.875rem);
-  font-weight: 800;
-  letter-spacing: 0.035em;
-  line-height: 1.15;
-  text-decoration: none;
-  white-space: nowrap;
 }
 
-.home-ride-category-strip__riding-use-link:hover,
-.home-ride-category-strip__riding-use-link:focus-visible {
+.home-ride-category-strip__product-filter:hover,
+.home-ride-category-strip__product-filter:focus-visible {
   border-color: var(--tz-action-primary);
   background: var(--tz-action-primary);
   color: var(--tz-action-primary-foreground, #ffffff);
 }
 
-.home-ride-category-strip__riding-use-link:focus-visible {
+.home-ride-category-strip__product-filter:focus-visible {
   outline: 2px solid var(--tz-form-control-focus-border);
   outline-offset: 2px;
 }
@@ -232,33 +194,11 @@ onMounted(() => {
   outline-offset: 2px;
 }
 
-.home-ride-category-strip__all-categories :deep(svg) {
+.home-ride-category-strip__all-categories :deep(svg),
+.home-ride-category-strip__product-filter :deep(svg) {
   width: 1rem;
   height: 1rem;
   flex: 0 0 auto;
-}
-
-@media (max-width: 767px) {
-  .home-ride-category-strip__riding-use-links {
-    justify-content: flex-start;
-    gap: 0.375rem;
-    overflow-x: auto;
-    padding-block: 2px;
-    margin-block: -2px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-inline: contain;
-  }
-
-  .home-ride-category-strip__riding-use-link {
-    flex: 0 0 6rem;
-    padding-inline: 1rem;
-    font-size: 0.75rem;
-  }
-
-  .home-ride-category-strip__riding-use-links::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 .home-ride-category-strip__groups--single-column {

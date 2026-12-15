@@ -9,7 +9,7 @@
     "addToWishlist": "Tilføj til ønskeliste",
     "remove": "Fjern",
     "continueShopping": "Fortsæt med at handle",
-    "checkout": "Checkout"
+    "checkout": "Gå til kassen"
   },
   "empty": {
     "title": "Din kurv er tom",
@@ -23,5 +23,5 @@
     "estimatedTotal": "Estimeret total",
     "finalShippingNote": "Den endelige forsendelse bruger backend-tilbuddet, efter du vælger en destination."
   },
-  "loading": "Loading cart..."
+  "loading": "Indlæser indkøbskurv..."
 }

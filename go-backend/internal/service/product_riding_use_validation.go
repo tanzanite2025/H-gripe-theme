@@ -37,6 +37,9 @@ func (s *ProductService) validateProductRidingUseCodes(codes, allowDisabledCodes
 
 func productRidingUseCodesFromCreateInput(input ProductCreateInput) []string {
 	codes := make([]string, 0)
+	if input.BicycleTireSpecification != nil {
+		codes = append(codes, input.BicycleTireSpecification.RidingUses...)
+	}
 	if input.CarbonRimSpecification != nil {
 		codes = append(codes, input.CarbonRimSpecification.RidingUses...)
 	}
@@ -53,6 +56,9 @@ func productRidingUseCodesFromCreateInput(input ProductCreateInput) []string {
 
 func productRidingUseCodesFromUpdateInput(input ProductUpdateInput) []string {
 	codes := make([]string, 0)
+	if input.UpdateBicycleTireSpecification && input.BicycleTireSpecification != nil {
+		codes = append(codes, input.BicycleTireSpecification.RidingUses...)
+	}
 	if input.UpdateCarbonRimSpecification && input.CarbonRimSpecification != nil {
 		codes = append(codes, input.CarbonRimSpecification.RidingUses...)
 	}
@@ -74,6 +80,9 @@ func productRidingUseCodesFromProduct(item *product.Product) []string {
 		return nil
 	}
 	codes := make([]string, 0)
+	if item.BicycleTireSpecification != nil {
+		codes = append(codes, item.BicycleTireSpecification.RidingUses...)
+	}
 	if item.CarbonRimSpecification != nil {
 		codes = append(codes, item.CarbonRimSpecification.RidingUses...)
 	}

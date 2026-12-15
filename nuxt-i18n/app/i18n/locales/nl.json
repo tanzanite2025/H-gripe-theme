@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Accountzijbalk",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "Verzendgegevens",
+      "title": "Adres",
+      "boundary": "Hiermee wordt het huidige afrekenadres bewerkt. Een persistent accountadresboek zou later verbinding moeten maken met één backend-bron.",
+      "saveToCheckout": "Gebruik voor het afrekenen",
+      "saved": "Verzendadres voor afrekenen bijgewerkt",
+      "fields": {
+        "name": "Naam",
+        "phone": "Telefoon",
+        "address": "Adres",
+        "city": "Plaats",
+        "state": "Provincie",
+        "zip": "Postcode",
+        "country": "Land",
+        "selectStateProvince": "Selecteer provincie",
+        "selectCountryFirst": "Selecteer eerst een land",
+        "selectCountry": "Selecteer een land"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "Klaar om te betalen",
+      "title": "Winkelwagen"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "Ga naar winkel",
+      "refresh": "Vernieuwen",
+      "retry": "Opnieuw proberen"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Accountfuncties"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "Punten",
+        "desc": "Lidmaatschapsniveau en puntensaldo"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "Verlanglijst",
+        "desc": "Opgeslagen producten en snel toevoegen aan winkelwagen"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "Winkelwagen",
+        "desc": "Beoordeel producten en reken sneller af"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "Adressen",
+        "desc": "Verzendgegevens voorbereiden voor het afrekenen"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "Huidig niveau",
+      "progress": "Vooruitgang",
+      "viewFull": "Volledig lidmaatschapscentrum",
+      "unit": "punten",
+      "progressAriaLabel": "Voortgang van lidmaatschapsniveau",
+      "discountRate": "Kortingspercentage"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "Accounthub",
+    "guestTitle": "Meld u aan om door te gaan",
+    "memberSubtitle": "Punten, verlanglijst, winkelwagen en afrekengegevens zijn hier gegroepeerd.",
+    "guestSubtitle": "Met deze Dock-knop opent u uw persoonlijke accountomgeving.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "Rekeningoverzicht",
+      "saved": "Opgeslagen",
+      "cart": "Winkelwagen"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "Accountsecties",
+      "referral": "Verwijs een vriend"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "Mijn rekening",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "Uw verwijzingscentrum laden...",
+      "kicker": "Verwijs een vriend",
+      "title": "Deel uw verwijzingscode",
+      "description": "Deel uw unieke code met vrienden. Registratiepunten worden toegevoegd aan het reguliere puntensaldo van het nieuwe account.",
+      "yourCode": "Uw verwijzingscode",
+      "codeGeneratedNote": "Uw unieke verwijzingscode wordt automatisch gegenereerd voor dit account. Registratiepunten worden toegevoegd aan uw reguliere puntensaldo en worden niet afzonderlijk bijgehouden.",
+      "copy": "Kopieer de verwijzingslink",
+      "share": "Nodig een vriend uit",
+      "invitationLink": "Uw uitnodigingslink",
+      "copyFailed": "Selecteer en kopieer de bovenstaande uitnodigingslink om deze naar een vriend te sturen.",
+      "copied": "Verwijzingslink gekopieerd",
+      "invited": "Uitgenodigd",
+      "successful": "Succesvol",
+      "pendingPoints": "In afwachting van verwijzerbeloning",
+      "settledPoints": "Verrekende verwijzerbeloning",
+      "registrationPointsRule": "{points}-punten worden onmiddellijk bij registratie op een nieuw account bijgeschreven en blijven reguliere punten.",
+      "ruleSummary": "Ontvang {points} punten nadat de bestelling is bezorgd en de bedenktijd van {days} dagen is afgelopen.",
+      "ruleFallback": "Beloningen volgen de huidige regels van het verwijzingsprogramma.",
+      "historyKicker": "Activiteit",
+      "historyTitle": "Verwijzingsgeschiedenis",
+      "empty": "Hier verschijnt uw eerste verwijzing.",
+      "newCustomer": "Nieuwe klant",
+      "disabledTitle": "Het verwijzingscentrum is onderbroken",
+      "disabledDescription": "Dit programma is momenteel niet beschikbaar. Uw account en punten blijven ongewijzigd.",
+      "signInTitle": "Meld u aan om uw verwijzingscode te bekijken",
+      "signInDescription": "Uw verwijzingscode en deellink zijn beschikbaar nadat u zich heeft aangemeld.",
+      "signIn": "Log in",
+      "loadFailed": "Verwijzingsgegevens konden niet worden geladen.",
+      "awaitingOrder": "In afwachting van de eerste bestelling",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "In behandeling",
+        "ordered": "Bestelling betaald",
+        "vesting": "Afkoelen",
+        "settled": "Gevestigd",
+        "expired": "Verlopen",
+        "revoked": "Ingetrokken",
+        "reversed": "Omgekeerd"
+      },
+      "summaryLabel": "Overzicht van uitnodigingen"
+    },
+    "wishlist": {
+      "eyebrow": "Opgeslagen producten",
+      "title": "Verlanglijst",
+      "addAll": "Voeg alles toe",
+      "addToCart": "Voeg toe aan winkelwagen",
+      "missingProduct": "Dit opgeslagen product heeft productgegevens nodig voordat het aan de winkelwagen wordt toegevoegd.",
+      "added": "Toegevoegd aan winkelwagen",
+      "addedAll": "Verlanglijstproducten toegevoegd aan winkelwagen"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
+      "eyebrow": "Aankoopgeschiedenis",
+      "title": "Mijn bestellingen",
+      "loading": "Bestellingen laden...",
+      "emptyTitle": "Nog geen bestellingen",
+      "emptyDescription": "Voltooide aankopen worden hier weergegeven met hun leveringsgegevens.",
+      "item": "artikel",
+      "items": "artikelen",
+      "loadingDetail": "Bestelgegevens laden...",
+      "shippingAddress": "Verzendadres",
+      "delivery": "Levering",
       "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "tracking": "Volgen",
+      "loadingTracking": "Laden...",
+      "viewTracking": "Bekijk updates",
+      "trackingUpdate": "Tracking-update",
+      "afterSales": "Ondersteuning na verkoop",
+      "loadingAfterSales": "Laden...",
+      "refreshAfterSales": "Vernieuwen",
+      "resolution": "Resolutie",
+      "returnTracking": "Traceren van retourzendingen",
+      "afterSalesItem": "Artikel",
+      "quantity": "Hoeveelheid",
+      "reason": "Reden",
+      "description": "Beschrijving",
+      "submitting": "Verzenden...",
+      "submitRequest": "Verzoek indienen",
+      "cancelling": "Annuleren...",
+      "cancel": "Bestelling annuleren",
+      "previous": "Vorige pagina",
+      "next": "Volgende pagina",
+      "loadFailed": "Bestellingen konden niet worden geladen.",
+      "detailFailed": "Bestelgegevens konden niet worden geladen.",
+      "afterSalesLoadFailed": "Aftersales-aanvragen konden niet worden geladen.",
+      "afterSalesSubmitFailed": "Het after-salesverzoek kon niet worden ingediend.",
+      "trackingFailed": "Er zijn nog geen trackingupdates beschikbaar.",
+      "cancelConfirm": "Deze bestelling annuleren?",
+      "cancelFailed": "Deze bestelling kon niet worden geannuleerd.",
       "status": {
-        "pending": "Pending"
+        "pending": "In behandeling"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "Wij nemen uw privacy serieus. Alle verbindingen zijn gecodeerd en uw gegevens blijven van u.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "Welkom terug! Kies een methode om in te loggen:",
+      "register": "Maak binnen enkele seconden een account aan:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "of met e-mail"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "Gebruikersnaam",
+      "email": "E-mail",
+      "password": "Wachtwoord",
+      "referralCode": "Verwijzingscode (optioneel)",
+      "referralCodePlaceholder": "Voer de verwijzingscode van een vriend in",
+      "referralCodeHint": "De code wordt toegepast wanneer u zich na registratie aanmeldt.",
+      "rememberMe": "Onthoud mij"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "Sluit het aanmeldingsdialoogvenster",
+      "signIn": "Log in",
+      "signUp": "Schrijf je in",
+      "signingIn": "Aanmelden...",
+      "signingUp": "Aanmelden...",
+      "continueWithGoogle": "Ga verder met Google"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "Heeft u geen account?",
+      "hasAccount": "Heeft u al een account?",
+      "signUpHere": "Meld u hier aan",
+      "signInHere": "Meld u hier aan"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "Ingelogd",
+      "loginMessage": "Uw accountgegevens zijn gesynchroniseerd. Klik hieronder om verder te gaan.",
+      "googleLoginMessage": "Uw Google-account is aangemeld en uw gegevens zijn gesynchroniseerd.",
+      "loginCta": "Oké, terug",
+      "registerTitle": "Account aangemaakt",
+      "registerMessage": "Uw account is aangemaakt. Klik hieronder om in te loggen en terug te keren.",
+      "registerCta": "Meld u nu aan"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "Voer een geldig e-mailadres in.",
+      "passwordMin": "Wachtwoord moet minimaal 8 tekens lang zijn.",
+      "passwordUppercase": "Het wachtwoord moet minimaal één hoofdletter bevatten."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "Inloggen mislukt. Probeer het opnieuw.",
+      "registrationFailed": "Registratie mislukt. Probeer het opnieuw.",
+      "googleLoginFailed": "Inloggen bij Google is mislukt. Probeer het opnieuw.",
+      "googleInitFailed": "Inloggen bij Google kan niet worden gestart. Probeer het opnieuw."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "Alle",
+      "news": "Nieuws",
+      "wheelsbuild": "Wielbouw"
     },
     "pages": {
       "all": {
         "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
+        "intro": "Updates, aankondigingen en handige artikelen.",
         "metaTitle": "Blog"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "Nieuws",
+        "intro": "Productupdates, aankondigingen en korte handleidingen.",
+        "metaTitle": "Blog · Nieuws"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "Wielbouw",
+        "intro": "Werkwijzen, controles en praktische tips voor wielbouw.",
+        "metaTitle": "Blog · Wielbouw"
       },
       "detail": {
         "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaDescription": "Lees het nieuwste artikel."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "Lees meer",
+      "openArticle": "Artikel openen"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "Er zijn nog geen artikelen.",
+    "notFound": "Artikel niet gevonden.",
+    "availableInOtherLanguages": "Beschikbaar in andere talen",
+    "categoryAriaLabel": "Blogcategorieën"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "Startpagina",
     "guides": "Gidsen",
     "blog": "Blog",
-    "pageSections": "Page sections"
+    "pageSections": "Paginaonderdelen",
+    "label": "Broodkruimelnavigatie",
+    "siteSections": "Websiteonderdelen"
   },
   "cart": {
     "summary": {
@@ -306,136 +325,136 @@
       "estimatedTotal": "Geschat totaal",
       "finalShippingNote": "De uiteindelijke verzending gebruikt de backend-offerte nadat je een bestemming kiest."
     },
-    "loading": "Loading cart..."
+    "loading": "Winkelwagen laden..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
-      "collapse": "Chatpaneel inklappen",
-      "expand": "Chatpaneel uitklappen",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+      "close": "Chat sluiten",
+      "collapse": "Chatpaneel samenvouwen",
+      "expand": "Vouw het chatvenster uit",
+      "closeHistory": "Browsegeschiedenis sluiten",
+      "backToWelcome": "Terug naar welkom",
+      "switchToChat": "Schakel over naar chatten",
+      "contactViaWhatsApp": "Neem contact op via WhatsApp",
+      "whatsapp": "WhatsAppen",
+      "email": "E-mail"
+    },
+    "attachments": {
+      "title": "Voeg toe aan chat",
+      "open": "Voeg bijlage of referentie toe",
+      "photoLibrary": "Telefoonafbeelding verzenden",
+      "camera": "Maak een foto",
+      "order": "Bestelling verzenden",
+      "product": "Verzend product"
+    },
+    "productPicker": {
+      "title": "Selecteer een product",
+      "description": "Zoek een product en voeg het toe aan uw bericht.",
+      "placeholder": "Producten zoeken...",
+      "search": "Zoeken",
+      "searching": "Zoeken...",
+      "clear": "Duidelijke zoekopdracht",
+      "collapse": "Sluit de productkiezer",
+      "empty": "Voer een productnaam, SKU of trefwoord in om te zoeken.",
+      "noResults": "Geen producten gevonden.",
+      "error": "Zoeken naar producten is mislukt. Probeer het opnieuw.",
+      "send": "Verzend product",
+      "select": "Selecteer product"
+    },
+    "productDraft": {
+      "selected": "Geselecteerd product",
+      "remove": "Geselecteerd product verwijderen"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "Medewerker",
+      "customer": "Klant",
+      "unknown": "Onbekend"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "Geschiedenis doorbladeren"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "chat voor klantenondersteuning",
+      "title": "Hallo daar!",
+      "description": "Chat met ons team, volg uw bestellingen of vind antwoorden in onze FAQ.",
+      "onlineTeam": "Online ondersteuningsteam",
+      "onlineSummary": "{count} {agentLabel} online · Ons team antwoordt doorgaans binnen een paar minuten.",
+      "agentSingular": "medewerker",
+      "agentPlural": "medewerkers",
+      "startCta": "Start — Chat, bestellingen en veelgestelde vragen",
+      "continueCta": "Ga verder - Chat, bestellingen en veelgestelde vragen"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "Beschikbaar",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "Compatibiliteit, specificaties, installatie en probleemoplossing",
+        "afterSales": "Volgen van bestellingen, garantie, retourzendingen en hulp na aankoop",
+        "sales": "Pre-sales vragen, prijzen en offertes",
+        "default": "Chat met ons team voor hulp en begeleiding"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "Beschikbaar",
+        "busy": "Bezet",
+        "away": "Afwezig",
+        "offline": "Niet beschikbaar"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "Gesprekken",
+      "emptyConversations": "Nog geen gesprekken",
+      "noMessages": "Geen berichten",
+      "refreshConversations": "Vernieuw gesprekken",
+      "backToList": "Terug naar de gesprekslijst",
+      "messagePlaceholder": "Typ een bericht...",
+      "justNow": "Zojuist"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "Chat"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "Chat",
+      "products": "Producten",
+      "orders": "Bestellingen",
+      "test": "Testrapport",
+      "tire": "Band",
+      "faq": "Veelgestelde vragen",
+      "warranty": "Garantie",
+      "member": "Lid",
+      "calculator": "Rekenmachine"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "Op bestelling gemaakt",
+      "stock": "Op voorraad",
+      "mixed": "Gemengde vervulling",
+      "production": "Productie",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "Niet van toepassing",
+        "notStarted": "In afwachting van productie",
+        "started": "In productie",
+        "completed": "Productie voltooid",
+        "cancelled": "Productie geannuleerd"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "De productie is gestart",
+      "productionCompletedAt": "Productie voltooid",
+      "signatureRequired": "Handtekening vereist bij levering",
+      "items": "artikelen",
+      "item": "artikel",
+      "loading": "Bestellingen laden...",
+      "empty": "Nog geen bestellingen",
+      "confirm": "Bevestig bestelling met ondersteuning"
+    },
+    "transfer": {
+      "title": "Gesprek doorverbinden",
+      "targetAgentLabel": "Doelagent *",
+      "targetAgentPlaceholder": "Selecteer een agent",
+      "noteLabel": "Overboekingsnota (optioneel)",
+      "notePlaceholder": "Bijvoorbeeld: de klant heeft technische ondersteuning nodig...",
+      "cancel": "Annuleer",
+      "transferring": "Overdragen...",
+      "confirm": "Bevestig de overdracht",
+      "alertSelectAgent": "Selecteer een agent naar wie u dit gesprek wilt overbrengen.",
+      "alertCurrentAgent": "U kunt het gesprek niet overdragen aan de huidige agent.",
+      "alertSuccess": "Gesprek overgedragen naar {agent}.",
+      "alertFailed": "Overdracht mislukt.",
+      "alertRetry": "Overdracht mislukt. Probeer het later opnieuw.",
+      "requestFailed": "Overdrachtsverzoek is mislukt"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "Delen",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "Laden...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "Categorieën",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "Veelgestelde vragen",
         "pages": "Pagina’s",
         "blog": "Blog",
-        "productsDescription": "Zoek producten op naam of trefwoord.",
+        "productsDescription": "Bekijk categorieën of filter op wielmaat, rijstijl en compatibiliteit.",
         "faqDescription": "Vind antwoorden op veelgestelde vragen.",
         "pagesDescription": "Zoek pagina’s op titel, trefwoord of URL.",
         "blogDescription": "Bekijk blogartikelen en onderwerpen."
@@ -1516,28 +1535,32 @@
     "editLastStep": "Laatste stap bekijken"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "Vorige aanbevolen producten",
+    "next": "Volgende aanbevolen producten",
+    "title": "Aanbevolen producten",
+    "empty": "Nog geen aanbevelingen",
+    "shopTitle": "Aanbevolen producten",
+    "productDetailTitle": "Misschien vindt u dit ook leuk"
   },
   "search": {
     "placeholder": "Zoeken...",
     "button": "Zoeken",
     "popularTitle": "Populaire zoekopdrachten",
     "popularAriaLabel": "Populaire zoekopdrachten",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "Aanbevolen producten",
+    "recommendedProductsTitle": "Begin met populaire keuzes",
+    "recommendedCategoriesTitle": "Bladeren op type"
   },
   "shopCategoryMenu": {
     "ariaLabel": "Winkelcategorieën",
     "children": "Subcategorieën",
     "loading": "Categorieën laden...",
     "all": "Alles",
-    "empty": "No shop categories are available yet."
+    "productFilter": "Productfilter",
+    "empty": "No shop categories are available yet.",
+    "view": "Bekijken",
+    "item": "subcategorie",
+    "items": "subcategorieën"
   },
   "shopPage": {
     "categoryRailLabel": "Navigatie voor winkelcategorieën",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Wielsets, velgen en naven filteren",
+      "description": "Kies een categorie, wielmaat of rijstijl om passende producten te vinden.",
+      "loading": "Productfilters laden…",
+      "loadFailed": "De productfilters konden niet worden geladen.",
+      "retry": "Opnieuw proberen",
+      "reset": "Filters wissen",
+      "directSearch": "Direct zoeken",
+      "viewResults": "Overeenkomende producten zoeken",
+      "wheelSize": "Wielmaat",
+      "wheelSizeHint": "Kies dezelfde maat voor beide wielen of stel voor en achter apart in.",
+      "sameFrontRear": "Voor en achter dezelfde maat",
+      "frontWheelSize": "Voorwiel",
+      "rearWheelSize": "Achterwiel",
+      "ridingUse": "Rijstijl",
+      "compatibility": "Compatibiliteit",
+      "tubelessSupport": "Tubeless-compatibiliteit",
+      "tubelessSupported": "Geschikt voor tubeless",
+      "selected": "Geselecteerd",
+      "notSure": "Ik weet het niet zeker",
+      "fields": {
+        "frontAxle": "Vooras",
+        "rearAxle": "Achteras",
+        "brakeInterface": "Rembevestiging",
+        "freehubBody": "Freehubbody"
+      },
+      "empty": "Er zijn nog geen filters beschikbaar voor deze categorie.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain MTB",
+        "bmx": "BMX",
+        "crossCountry": "Crosscountry-MTB",
+        "cyclocross": "Cyclocross",
+        "dirtJump": "Dirtjump",
+        "downhill": "Downhill-MTB",
+        "enduro": "Enduro-MTB",
+        "fatBike": "Fatbike",
+        "foldingBike": "Vouwfiets",
+        "gravel": "Gravel",
+        "road": "Wielrennen op de weg",
+        "snow": "Fietsen op sneeuw",
+        "touringBikepacking": "Toertochten / bikepacking",
+        "trail": "Trail-MTB",
+        "track": "Baanwielrennen",
+        "triathlonTimeTrial": "Triatlon / tijdrit",
+        "trials": "Trial",
+        "urbanCommuting": "Stadsverkeer"
+      },
+      "addWheelSize": "Maat toevoegen",
+      "wheelsetsCategory": "Wielsets"
     }
   },
   "spokeCalculator": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Delen in chat",
       "remove": "Verwijderen"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "NIEUWS UIT DE WERKPLAATS",
+      "title": "Werkplaatsnotities",
+      "description": "Praktische notities over montage, reparatie, metingen en passing, rechtstreeks uit de werkplaats.",
+      "metaTitle": "Werkplaatsfeed | Werkplaatsnotities",
+      "metaDescription": "Praktische notities over montage, reparatie, metingen en passing uit de werkplaats."
+    },
+    "states": {
+      "unavailable": "Werkplaatsnotities zijn tijdelijk niet beschikbaar.",
+      "loading": "Werkplaatsnotities laden...",
+      "empty": "Er zijn nog geen werkplaatsnotities gepubliceerd.",
+      "upToDate": "Je bent weer helemaal bij."
+    },
+    "actions": {
+      "retry": "Opnieuw proberen",
+      "loadMore": "Meer notities laden",
+      "loadingMore": "Laden..."
+    },
+    "accessibility": {
+      "feed": "Werkplaatsnotities",
+      "topics": "Onderwerpen van het bericht"
+    },
+    "entry": {
+      "mentionedOrUsed": "Vermeld / gebruikt",
+      "workshopPhoto": "Werkplaatsfoto"
+    },
+    "lightbox": {
+      "label": "Werkplaatsfoto",
+      "close": "Sluiten",
+      "previousPhoto": "Vorige foto",
+      "nextPhoto": "Volgende foto"
     }
   }
 }

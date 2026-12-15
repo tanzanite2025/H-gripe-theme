@@ -8,14 +8,19 @@ import (
 type CarbonRimWheelSizeDefinition struct {
 	BeadSeatDiameterMM float64
 	Label              string
+	FilterOptionKey    string
 }
 
 var carbonRimWheelSizeDefinitions = map[string]CarbonRimWheelSizeDefinition{
-	"700c": {622, "700C"}, "29-inch": {622, "29 inch"},
-	"650b": {584, "650B"}, "27.5-inch": {584, "27.5 inch"},
-	"650c": {571, "650C"}, "26-inch": {559, "26 inch"},
-	"24-inch": {507, "24 inch"}, "20-inch-406": {406, "20 inch (406 mm BSD)"},
-	"20-inch-451": {451, "20 inch (451 mm BSD)"},
+	"700c":        {BeadSeatDiameterMM: 622, Label: "700C", FilterOptionKey: "700c"},
+	"29-inch":     {BeadSeatDiameterMM: 622, Label: "29 inch", FilterOptionKey: "29"},
+	"650b":        {BeadSeatDiameterMM: 584, Label: "650B", FilterOptionKey: "27.5"},
+	"27.5-inch":   {BeadSeatDiameterMM: 584, Label: "27.5 inch", FilterOptionKey: "27.5"},
+	"650c":        {BeadSeatDiameterMM: 571, Label: "650C", FilterOptionKey: "650c"},
+	"26-inch":     {BeadSeatDiameterMM: 559, Label: "26 inch", FilterOptionKey: "26"},
+	"24-inch":     {BeadSeatDiameterMM: 507, Label: "24 inch", FilterOptionKey: "24"},
+	"20-inch-406": {BeadSeatDiameterMM: 406, Label: "20 inch (406 mm BSD)", FilterOptionKey: "20"},
+	"20-inch-451": {BeadSeatDiameterMM: 451, Label: "20 inch (451 mm BSD)", FilterOptionKey: "20"},
 }
 
 func CarbonRimWheelSizeDisplayLabel(wheelSize string) string {

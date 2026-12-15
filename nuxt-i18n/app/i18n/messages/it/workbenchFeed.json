@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "NOTIZIE DALL’OFFICINA",
+    "title": "Appunti dall’officina",
+    "description": "Note reali su assemblaggio, riparazioni, misurazioni e compatibilità direttamente dall’officina.",
+    "metaTitle": "Notizie dall’officina | Appunti dall’officina",
+    "metaDescription": "Note reali su assemblaggio, riparazioni, misurazioni e compatibilità direttamente dall’officina."
+  },
+  "states": {
+    "unavailable": "Gli appunti dell’officina non sono temporaneamente disponibili.",
+    "loading": "Caricamento degli appunti dell’officina...",
+    "empty": "Non è stato ancora pubblicato alcun appunto dall’officina.",
+    "upToDate": "Sei aggiornato."
+  },
+  "actions": {
+    "retry": "Riprova",
+    "loadMore": "Carica altri appunti",
+    "loadingMore": "Caricamento..."
+  },
+  "accessibility": {
+    "feed": "Appunti dell’officina",
+    "topics": "Argomenti del post"
+  },
+  "entry": {
+    "mentionedOrUsed": "Citato / utilizzato",
+    "workshopPhoto": "Foto dell’officina"
+  },
+  "lightbox": {
+    "label": "Foto dell’officina",
+    "close": "Chiudi",
+    "previousPhoto": "Foto precedente",
+    "nextPhoto": "Foto successiva"
+  }
+}

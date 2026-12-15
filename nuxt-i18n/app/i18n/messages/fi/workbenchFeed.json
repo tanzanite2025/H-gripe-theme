@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "UUTISIA VERSTAALTA",
+    "title": "Verstaan muistiinpanot",
+    "description": "Käytännön havaintoja kokoonpanosta, korjauksista, mittauksista ja yhteensopivuudesta suoraan verstaalta.",
+    "metaTitle": "Verstaan uutisvirta | Verstaan muistiinpanot",
+    "metaDescription": "Käytännön havaintoja kokoonpanosta, korjauksista, mittauksista ja yhteensopivuudesta verstaalta."
+  },
+  "states": {
+    "unavailable": "Verstaan muistiinpanot eivät ole tilapäisesti saatavilla.",
+    "loading": "Ladataan verstaan muistiinpanoja...",
+    "empty": "Verstaan muistiinpanoja ei ole vielä julkaistu.",
+    "upToDate": "Olet ajan tasalla."
+  },
+  "actions": {
+    "retry": "Yritä uudelleen",
+    "loadMore": "Lataa lisää muistiinpanoja",
+    "loadingMore": "Ladataan..."
+  },
+  "accessibility": {
+    "feed": "Verstaan muistiinpanot",
+    "topics": "Kirjoituksen aiheet"
+  },
+  "entry": {
+    "mentionedOrUsed": "Mainittu / käytetty",
+    "workshopPhoto": "Kuva verstaalta"
+  },
+  "lightbox": {
+    "label": "Kuva verstaalta",
+    "close": "Sulje",
+    "previousPhoto": "Edellinen kuva",
+    "nextPhoto": "Seuraava kuva"
+  }
+}

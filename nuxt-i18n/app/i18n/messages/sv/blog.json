@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Alla",
+    "news": "Nyheter",
+    "wheelsbuild": "Hjulbygge"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "Blogg",
+      "intro": "Uppdateringar, meddelanden och användbara artiklar.",
+      "metaTitle": "Blogg"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Nyheter",
+      "intro": "Produktuppdateringar, meddelanden och korta guider.",
+      "metaTitle": "Blogg · Nyheter"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Hjulbygge",
+      "intro": "Arbetsflöden, kontroller och praktiska tips för hjulbygge.",
+      "metaTitle": "Blogg · Hjulbygge"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "Blogg",
+      "metaDescription": "Läs den senaste artikeln."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Läs mer",
+    "openArticle": "Öppna artikeln"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Det finns inga artiklar ännu.",
+  "notFound": "Artikeln hittades inte.",
+  "availableInOtherLanguages": "Tillgänglig på andra språk",
+  "categoryAriaLabel": "Bloggkategorier"
 }

@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "Início",
   "guides": "Guias",
-  "blog": "Blog",
-  "pageSections": "Page sections"
+  "blog": "Blogue",
+  "pageSections": "Secções da página",
+  "label": "Navegação estrutural",
+  "siteSections": "Secções do site"
 }

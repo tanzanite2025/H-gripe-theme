@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "खाता साइडबार",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "शिपिंग विवरण",
+    "title": "पता",
+    "boundary": "यह वर्तमान चेकआउट शिपिंग पते को संपादित करता है। एक सतत खाता पता पुस्तिका को बाद में एक बैकएंड स्रोत से कनेक्ट करना चाहिए।",
+    "saveToCheckout": "चेकआउट के लिए उपयोग करें",
+    "saved": "चेकआउट शिपिंग पता अपडेट किया गया",
+    "fields": {
+      "name": "नाम",
+      "phone": "फ़ोन",
+      "address": "पता",
+      "city": "शहर",
+      "state": "राज्य / प्रांत",
+      "zip": "डाक कोड",
+      "country": "देश",
+      "selectStateProvince": "राज्य / प्रांत चुनें",
+      "selectCountryFirst": "पहले देश चुनें",
+      "selectCountry": "देश चुनें"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "भुगतान करने को तैयार",
+    "title": "गाड़ी"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "दुकान पर जाओ",
+    "refresh": "ताज़ा करें",
+    "retry": "पुनः प्रयास करें"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "खाता सुविधाएँ"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "अंक",
+      "desc": "सदस्यता स्तर और अंक संतुलन"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "इच्छा सूची",
+      "desc": "सहेजे गए उत्पाद और त्वरित ऐड-टू-कार्ट"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "गाड़ी",
+      "desc": "उत्पादों की समीक्षा करें और तेजी से चेकआउट करें"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "पते",
+      "desc": "चेकआउट के लिए शिपिंग विवरण तैयार करें"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "वर्तमान स्तर",
+    "progress": "प्रगति",
+    "viewFull": "पूर्ण सदस्यता केंद्र",
+    "unit": "अंक",
+    "progressAriaLabel": "सदस्यता स्तर की प्रगति",
+    "discountRate": "छूट दर"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "खाता हब",
+  "guestTitle": "जारी रखने के लिए साइन इन करें",
+  "memberSubtitle": "पॉइंट, इच्छा सूची, कार्ट और चेकआउट विवरण यहां समूहीकृत किए गए हैं।",
+  "guestSubtitle": "यह डॉक शॉर्टकट आपका निजी खाता क्षेत्र खोलता है।",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "खाता सारांश",
+    "saved": "सहेजा गया",
+    "cart": "गाड़ी"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "खाता अनुभाग",
+    "referral": "किसी मित्र का संदर्भ लें"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "मेरा खाता",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "आपका रेफरल केंद्र लोड हो रहा है...",
+    "kicker": "किसी मित्र का संदर्भ लें",
+    "title": "अपना रेफरल कोड साझा करें",
+    "description": "अपना अद्वितीय कोड मित्रों के साथ साझा करें. पंजीकरण अंक नए खाते के नियमित अंक शेष में जोड़े जाते हैं।",
+    "yourCode": "आपका रेफरल कोड",
+    "codeGeneratedNote": "इस खाते के लिए आपका अद्वितीय रेफरल कोड स्वचालित रूप से उत्पन्न होता है। पंजीकरण अंक आपके नियमित अंक शेष में जोड़े जाते हैं और अलग से ट्रैक नहीं किए जाते हैं।",
+    "copy": "रेफरल लिंक कॉपी करें",
+    "share": "किसी मित्र को आमंत्रित करें",
+    "invitationLink": "आपका आमंत्रण लिंक",
+    "copyFailed": "किसी मित्र को भेजने के लिए ऊपर दिए गए आमंत्रण लिंक को चुनें और कॉपी करें।",
+    "copied": "रेफ़रल लिंक कॉपी किया गया",
+    "invited": "आमंत्रित",
+    "successful": "सफल",
+    "pendingPoints": "लंबित सन्दर्भदाता पुरस्कार",
+    "settledPoints": "तय किया गया रेफरर इनाम",
+    "registrationPointsRule": "{points} अंक पंजीकरण के तुरंत बाद एक नए खाते में जमा कर दिए जाते हैं और नियमित अंक बने रहते हैं।",
+    "ruleSummary": "{days} दिनों की प्रतीक्षा अवधि समाप्त होने और ऑर्डर डिलीवर होने पर आपको {points} अंक मिलेंगे।",
+    "ruleFallback": "पुरस्कार वर्तमान रेफरल कार्यक्रम नियमों का पालन करते हैं।",
+    "historyKicker": "गतिविधि",
+    "historyTitle": "रेफरल इतिहास",
+    "empty": "आपका पहला रेफरल यहां दिखाई देगा.",
+    "newCustomer": "नया ग्राहक",
+    "disabledTitle": "रेफरल सेंटर रुका हुआ है",
+    "disabledDescription": "यह प्रोग्राम अभी उपलब्ध नहीं है. आपका खाता और अंक अपरिवर्तित रहेंगे।",
+    "signInTitle": "अपना रेफरल कोड देखने के लिए साइन इन करें",
+    "signInDescription": "साइन इन करने के बाद आपका रेफरल कोड और शेयरिंग लिंक उपलब्ध है।",
+    "signIn": "साइन इन करें",
+    "loadFailed": "रेफ़रल डेटा लोड नहीं किया जा सका.",
+    "awaitingOrder": "पहले ऑर्डर का इंतजार है",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "लंबित",
+      "ordered": "आदेश का भुगतान किया गया",
+      "vesting": "ठंडा होना",
+      "settled": "बसे",
+      "expired": "समाप्त हो गया",
+      "revoked": "निरस्त किया गया",
+      "reversed": "उलटा"
+    },
+    "summaryLabel": "रेफ़रल सारांश"
+  },
+  "wishlist": {
+    "eyebrow": "सहेजे गए उत्पाद",
+    "title": "इच्छा सूची",
+    "addAll": "सभी जोड़ें",
+    "addToCart": "कार्ट में जोड़ें",
+    "missingProduct": "इस सहेजे गए उत्पाद को कार्ट में जोड़ने से पहले उत्पाद डेटा की आवश्यकता होती है।",
+    "added": "कार्ट में जोड़ा गया",
+    "addedAll": "इच्छा सूची उत्पाद कार्ट में जोड़े गए"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "खरीद इतिहास",
+    "title": "मेरे आदेश",
+    "loading": "ऑर्डर लोड हो रहे हैं...",
+    "emptyTitle": "अभी तक कोई आदेश नहीं",
+    "emptyDescription": "पूरी की गई खरीदारी उनके डिलीवरी विवरण के साथ यहां दिखाई देगी।",
+    "item": "आइटम",
+    "items": "आइटम",
+    "loadingDetail": "ऑर्डर विवरण लोड हो रहा है...",
+    "shippingAddress": "शिपिंग पता",
+    "delivery": "डिलिवरी",
+    "product": "उत्पाद",
+    "tracking": "ट्रैकिंग",
+    "loadingTracking": "लोड हो रहा है...",
+    "viewTracking": "अपडेट देखें",
+    "trackingUpdate": "ट्रैकिंग अद्यतन",
+    "afterSales": "बिक्री के बाद समर्थन",
+    "loadingAfterSales": "लोड हो रहा है...",
+    "refreshAfterSales": "ताज़ा करें",
+    "resolution": "संकल्प",
+    "returnTracking": "वापसी ट्रैकिंग",
+    "afterSalesItem": "वस्तु",
+    "quantity": "मात्रा",
+    "reason": "कारण",
+    "description": "विवरण",
+    "submitting": "सबमिट किया जा रहा है...",
+    "submitRequest": "अनुरोध सबमिट करें",
+    "cancelling": "रद्द किया जा रहा है...",
+    "cancel": "ऑर्डर रद्द करें",
+    "previous": "पिछला पृष्ठ",
+    "next": "अगला पेज",
+    "loadFailed": "ऑर्डर लोड नहीं किये जा सके.",
+    "detailFailed": "ऑर्डर विवरण लोड नहीं किया जा सका.",
+    "afterSalesLoadFailed": "बिक्री के बाद के अनुरोध लोड नहीं किए जा सके.",
+    "afterSalesSubmitFailed": "बिक्री के बाद का अनुरोध सबमिट नहीं किया जा सका.",
+    "trackingFailed": "ट्रैकिंग अपडेट अभी उपलब्ध नहीं हैं.",
+    "cancelConfirm": "यह आदेश रद्द करें?",
+    "cancelFailed": "यह आदेश रद्द नहीं किया जा सका.",
     "status": {
-      "pending": "Pending"
+      "pending": "लंबित"
     }
   }
 }

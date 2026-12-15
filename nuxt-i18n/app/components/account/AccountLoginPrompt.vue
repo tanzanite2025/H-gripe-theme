@@ -1,20 +1,5 @@
 <template>
   <div class="account-login-prompt">
-    <div class="account-login-prompt__card">
-      <div class="account-login-prompt__icon">
-        <Icon name="lucide:user-round-check" />
-      </div>
-      <div class="account-login-prompt__copy">
-        <p class="account-login-prompt__eyebrow">
-          {{ t('accountSidebar.loginPrompt.eyebrow', 'Private account area') }}
-        </p>
-        <h3>{{ t('accountSidebar.loginPrompt.title', 'Sign in before managing personal data') }}</h3>
-        <p>
-          {{ t('accountSidebar.loginPrompt.description', 'Points, wishlist, cart checkout and shipping address tools live here after login.') }}
-        </p>
-      </div>
-    </div>
-
     <div class="account-login-prompt__actions">
       <button type="button" class="account-login-prompt__primary" @click="$emit('login')">
         {{ t('authModal.actions.signIn', 'Sign in') }}
@@ -24,7 +9,10 @@
       </button>
     </div>
 
-    <div class="account-login-prompt__preview" aria-label="Account features">
+    <div
+      class="account-login-prompt__preview"
+      :aria-label="t('accountSidebar.loginPrompt.featuresLabel', 'Account features')"
+    >
       <div v-for="feature in features" :key="feature.id" class="account-login-prompt__feature">
         <Icon :name="feature.icon" />
         <div>
@@ -89,63 +77,6 @@ const features = [
   flex: 1 1 auto;
   flex-direction: column;
   gap: 1rem;
-}
-
-.account-login-prompt__card {
-  display: flex;
-  gap: 0.9rem;
-  border-radius: 1.5rem;
-  background:
-    radial-gradient(circle at top left, rgba(5, 150, 105, 0.06), transparent 48%),
-    var(--tz-card-surface);
-  box-shadow: 0 18px 42px -24px rgba(15, 23, 42, 0.12);
-  padding: 1rem;
-}
-
-.account-login-prompt__icon {
-  display: inline-flex;
-  width: 3rem;
-  height: 3rem;
-  flex: 0 0 auto;
-  align-items: center;
-  justify-content: center;
-  border-radius: 1rem;
-  border: 1px solid var(--tz-border-strong);
-  background: #ffffff;
-  color: var(--tz-text-primary);
-}
-
-.account-login-prompt__icon :deep(svg) {
-  width: 1.45rem;
-  height: 1.45rem;
-}
-
-.account-login-prompt__copy {
-  min-width: 0;
-}
-
-.account-login-prompt__eyebrow {
-  margin: 0 0 0.3rem;
-  color: #059669;
-  font-size: var(--tz-type-micro-label);
-  font-weight: 800;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.account-login-prompt__copy h3 {
-  margin: 0;
-  color: var(--tz-text-primary);
-  font-size: clamp(1rem, 3.5vw, 1.35rem);
-  font-weight: 800;
-  line-height: 1.18;
-}
-
-.account-login-prompt__copy p:last-child {
-  margin: 0.45rem 0 0;
-  color: rgba(232, 232, 232, 0.82);
-  font-size: 14px;
-  line-height: 1.55;
 }
 
 .account-login-prompt__actions {

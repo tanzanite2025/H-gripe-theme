@@ -1,6 +1,14 @@
 <template>
+  <div v-if="staticFaqData" class="page-faq-slot">
+    <LazyPageFaq
+      :hydrate-on-visible="{ rootMargin: '0px 0px 300px 0px' }"
+      :page-id="staticFaqData.pageId"
+      :data="staticFaqData"
+      heading-tag="h3"
+    />
+  </div>
   <div
-    v-if="shouldLoadFaqSlot && (pending || error || resolvedFaqData)"
+    v-else-if="shouldLoadFaqSlot && (pending || error || resolvedFaqData)"
     class="page-faq-slot"
     :aria-busy="pending"
   >
@@ -17,6 +25,7 @@
       :data="resolvedFaqData"
       :render-faq-structured-data="false"
       :heading-tag="faqLookupRoutePath === innerTubeGuideCanonicalRoutePath
+        || faqLookupRoutePath === '/guides/tireguides/how-to-choose-tire'
         || faqLookupRoutePath === '/company/about/appearance'
         || faqLookupRoutePath === '/company/about/hole-patterns'
         || faqLookupRoutePath === '/company/global-partners'
@@ -29,7 +38,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { useHead, useNuxtApp, useRoute } from '#imports'
 import StorefrontFaqLoadingAndFailurePlaceholder from '~/components/faq/StorefrontFaqLoadingAndFailurePlaceholder.vue'
 import { useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse } from '~/composables/useStorefrontPublicApiAsyncDataWithLastSuccessfulResponse'
@@ -38,10 +47,12 @@ import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
 import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 import { createFaqPageJsonLd, createSeoJsonLdScript } from '~/utils/seo/jsonLd'
 import { fetchFaqData, fetchFaqDataByRoutePath, getPageFaqId, resolveFaqRouteLookupPath, shouldAutoInsertFaqForRoute } from '~/data/faq'
+import type { PageFaqData } from '~/data/faq/types'
 
 const route = useRoute()
 const { locale } = useI18n()
 const { canonicalUrl } = useStorefrontSeoLinks()
+const staticTireRimWidthCompatibilityFaqRoutePath = '/tools/tire-rim-width-compatibility-engine'
 
 if (import.meta.server) {
   useNuxtApp().hook('app:rendered', ({ ssrContext }) => {
@@ -62,11 +73,33 @@ if (import.meta.server) {
 
 const shouldLoadFaqSlot = computed(() => shouldAutoInsertFaqForRoute(route.path))
 const faqLookupRoutePath = computed(() => resolveFaqRouteLookupPath(route.path))
+const staticFaqData = ref<PageFaqData | null>(null)
+const loadStaticTireRimWidthCompatibilityFaqForRoute = async (routePath: string, localeCode: string): Promise<void> => {
+  if (routePath !== staticTireRimWidthCompatibilityFaqRoutePath) {
+    staticFaqData.value = null
+    return
+  }
+
+  staticFaqData.value = null
+  const faqContentModule = await import('~/data/tireguides/tireRimWidthCompatibilityFaqContentByLocale')
+  if (faqLookupRoutePath.value !== routePath || locale.value !== localeCode) return
+  staticFaqData.value = faqContentModule.tireRimWidthCompatibilityFaqContentByLocale[localeCode]
+    ?? faqContentModule.tireRimWidthCompatibilityFaqContentByLocale.en
+    ?? null
+}
+
+await loadStaticTireRimWidthCompatibilityFaqForRoute(faqLookupRoutePath.value, locale.value)
+watch([faqLookupRoutePath, locale], ([routePath, localeCode]) => {
+  void loadStaticTireRimWidthCompatibilityFaqForRoute(routePath, localeCode)
+})
+
 const configuredFaqContentPageId = computed(() => (
   typeof route.meta.faqPageId === 'string' ? route.meta.faqPageId.trim() : ''
 ))
 const faqParentWebPageId = computed(() => {
-  const fragment = route.meta.structuredDataPageIdFragment
+  const fragment = faqLookupRoutePath.value === '/guides/tireguides/how-to-choose-tire'
+    ? 'webpage'
+    : route.meta.structuredDataPageIdFragment
   const publishedLocales = route.meta.publishedSeoLocales
   if (typeof fragment !== 'string' || !fragment) return undefined
   if (Array.isArray(publishedLocales) && !publishedLocales.includes(locale.value)) return undefined

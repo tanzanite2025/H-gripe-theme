@@ -96,3 +96,43 @@ func (repository *ProductRepository) addSalesVariantAxleInterfaceCatalogFilterVa
 	}
 	return nil
 }
+
+func (repository *ProductRepository) addVerifiedAxleInterfaceCatalogFilterValues(valuesBySlug map[string]map[string]struct{}) error {
+	positions := make([]string, 0, 2)
+	for _, position := range []string{"front", "rear"} {
+		if valuesBySlug[position+"_axle"] != nil {
+			positions = append(positions, position)
+		}
+	}
+	if len(positions) == 0 {
+		return nil
+	}
+
+	var standards []axleinterfacecatalog.BicycleAxleInterfaceStandard
+	if err := repository.db.
+		Preload("Sources").
+		Where("position IN ?", positions).
+		Where("lifecycle_status IN ?", []string{"active", "retired"}).
+		Where("dropout_interface_diameter_mm IS NOT NULL").
+		Order("sort_order ASC").
+		Order("position ASC").
+		Order("standard_code ASC").
+		Find(&standards).Error; err != nil {
+		return err
+	}
+
+	for _, standard := range standards {
+		if standard.Validate() != nil {
+			continue
+		}
+		values := valuesBySlug[string(standard.Position)+"_axle"]
+		for _, source := range standard.Sources {
+			if source.ReviewStatus == axleinterfacecatalog.SourceReviewStatusVerified &&
+				source.Validate() == nil && source.CoversAllInterfaceFields() {
+				values[standard.StandardCode] = struct{}{}
+				break
+			}
+		}
+	}
+	return nil
+}

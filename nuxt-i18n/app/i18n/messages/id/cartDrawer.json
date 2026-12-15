@@ -9,7 +9,7 @@
     "addToWishlist": "Tambah ke wishlist",
     "remove": "Hapus",
     "continueShopping": "Lanjut belanja",
-    "checkout": "Checkout"
+    "checkout": "Lanjutkan ke pembayaran"
   },
   "empty": {
     "title": "Keranjang Anda kosong",
@@ -23,5 +23,5 @@
     "estimatedTotal": "Total perkiraan",
     "finalShippingNote": "Pengiriman akhir memakai kutipan backend setelah Anda memilih tujuan."
   },
-  "loading": "Loading cart..."
+  "loading": "Memuat keranjang..."
 }

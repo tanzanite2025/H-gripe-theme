@@ -1,0 +1,74 @@
+{
+  "title": "So wählst du einen Fahrradreifen",
+  "summary": "Prüfe zuerst, ob Felge und Reifenmaß zusammenpassen. Bestimme einen sicheren Breitenbereich und wähle danach Reifentyp und Modell.",
+  "results": {
+    "bestFitmentAeroNote": "Aerodynamischer Richtwert für schmalere Reifen, keine Montagefreigabe für ein bestimmtes Modell.",
+    "bestFitmentGeneralNote": "Breitenempfehlung anhand von Größe und Einsatz. Prüfe die genaue Modellfreigabe beim Hersteller.",
+    "normalRangeNote": "Der Bereich bedeutet nicht, dass jede Breite zu jedem Fahrrad passt. Schmalere Reifen eignen sich für Asphalt, breitere bieten mehr Komfort. Prüfe Systemgrenzen und Rahmenfreiheit."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Du kennst Innenweite und Felgenhorn",
+      "widthGuidance": "Die Innenweite beeinflusst Reifenform und Seitenhalt. Ein schmaler Reifen bietet weniger Halt, ein zu breiter kann schwammig fahren und am Rahmen schleifen.",
+      "systemGuidance": "Haken an TC-Felgen halten den Reifenwulst. Hakenlose TSS-Felgen brauchen einen ausdrücklich freigegebenen Reifen sowie passende Breiten- und Druckgrenzen.",
+      "mismatchGuidance": "Nutze das Ergebnis zur Vorauswahl und prüfe danach die genauen Reifen- und Felgenmodelle. Der Bereich garantiert keine Freigabe für jedes Fahrrad.",
+      "calculatorTitle": "Reifenbreite anhand der Felgeninnenweite finden",
+      "calculatorDescription": "Wähle Innenweite und Felgentyp für eine empfohlene Breite und den normalen Bereich.",
+      "detailsAction": "Berechnung im Detail ansehen"
+    },
+    "unsureRim": {
+      "title": "Innenweite der Felge unbekannt",
+      "description": "Bitte den Support, Felgenmodell und Innenweite zu bestätigen, bevor du einen Reifen auswählst.",
+      "action": "Support kontaktieren"
+    },
+    "haveTire": {
+      "title": "Du hast bereits einen Reifen",
+      "description": "Lies die ETRTO-Angabe. Bei 32-622 steht 32 für die Nennbreite und 622 für den Felgensitzdurchmesser. Der Größenratgeber erklärt auch Zoll- und französische Angaben.",
+      "action": "Reifengrößen ansehen"
+    },
+    "computer": {
+      "title": "Du hast einen Reifen und brauchst den Fahrradcomputerwert",
+      "description": "Nutze den Umfangsrichtwert. Für mehr Genauigkeit misst du eine vollständige Radumdrehung mit Fahrergewicht.",
+      "action": "Umfangsratgeber ansehen"
+    },
+    "tubelessInstallation": {
+      "title": "Wie montiert man einen Tubeless-Reifen?",
+      "description": "Hier findest du die Schritte zu Felgenband, Ventil, Dichtmittel und Aufpumpen.",
+      "action": "Montageschritte ansehen"
+    }
+  },
+  "checklist": {
+    "title": "Vier Schritte zur Reifenwahl",
+    "description": "Bestimme Breite und Raddurchmesser. Prüfe danach Reifensystem, Rahmenfreiheit und Profil.",
+    "steps": {
+      "size": {
+        "title": "Größe bestätigen",
+        "description": "Leite die Reifenbreite aus Innenweite und Felgenhorn ab. Prüfe auch den BSD des Rads, etwa 622 oder 584 mm.",
+        "action": "Rechner oben verwenden"
+      },
+      "system": {
+        "title": "Reifensystem wählen",
+        "description": "Bei Hakenfelgen sind Schlauch- und Tubeless-Reifen gemäß Hersteller möglich. Hakenlose Felgen brauchen einen ausdrücklich kompatiblen Reifen.",
+        "action": "Reifensysteme ansehen",
+        "installationAction": "Tubeless-Montage"
+      },
+      "clearance": {
+        "title": "Rahmenfreiheit messen",
+        "description": "Prüfe Kettenstreben, den Bereich hinter dem Tretlager und die Gabel. Nutze zunächst 4–6 mm pro Seite als Richtwert und prüfe die Herstellerangaben.",
+        "action": "Rahmenfreiheit ansehen"
+      },
+      "tread": {
+        "title": "Profil passend zur Strecke wählen",
+        "description": "Für Asphalt eignen sich Slicks oder Semi-Slicks, für Schotter und Trails Reifen mit mehr Grip. Stelle den Druck passend zu Last und Untergrund innerhalb der Reifen- und Felgengrenzen ein.",
+        "action": "Reifenmodelle ansehen",
+        "pressureAction": "Reifendruck berechnen"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Weitere Reifenwerkzeuge",
+    "clearance": "Rahmenfreiheit prüfen",
+    "computer": "Umfang einstellen"
+  },
+  "seoDescription": "Wähle die Reifenbreite anhand von Felgeninnenweite und Felgenhorn. Prüfe anschließend Radgröße, Reifensystem, Rahmenfreiheit, Profil und Druck."
+}

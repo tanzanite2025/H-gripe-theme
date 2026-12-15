@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "Barra laterale dell'account",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "Dettagli di spedizione",
+    "title": "Indirizzo",
+    "boundary": "Ciò modifica l'indirizzo di spedizione corrente del checkout. Una rubrica persistente dell'account dovrebbe connettersi a un'origine back-end in un secondo momento.",
+    "saveToCheckout": "Utilizzare per il pagamento",
+    "saved": "Indirizzo di spedizione del checkout aggiornato",
+    "fields": {
+      "name": "Nome",
+      "phone": "Telefono",
+      "address": "Indirizzo",
+      "city": "Città",
+      "state": "Stato / provincia",
+      "zip": "CAP",
+      "country": "Paese",
+      "selectStateProvince": "Seleziona stato / provincia",
+      "selectCountryFirst": "Seleziona prima un paese",
+      "selectCountry": "Seleziona un paese"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "Pronto a pagare",
+    "title": "Carrello"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "Vai al negozio",
+    "refresh": "Aggiorna",
+    "retry": "Riprova"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "Funzionalità dell’account"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "Punti",
+      "desc": "Livello di iscrizione e saldo punti"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "Lista dei desideri",
+      "desc": "Prodotti salvati e aggiunta rapida al carrello"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "Carrello",
+      "desc": "Controlla i prodotti ed effettua il checkout più velocemente"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "Indirizzi",
+      "desc": "Preparare i dettagli di spedizione per il checkout"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "Livello attuale",
+    "progress": "Progresso",
+    "viewFull": "Centro di appartenenza completo",
+    "unit": "punti",
+    "progressAriaLabel": "Avanzamento del livello di iscrizione",
+    "discountRate": "Tasso di sconto"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "Hub dei conti",
+  "guestTitle": "Accedi per continuare",
+  "memberSubtitle": "Punti, lista dei desideri, carrello e dettagli del checkout sono raggruppati qui.",
+  "guestSubtitle": "Questo collegamento nel Dock apre la tua area personale.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "Riepilogo del conto",
+    "saved": "Salvato",
+    "cart": "Carrello"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "Sezioni del conto",
+    "referral": "Invita un amico"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "Il mio conto",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "Caricamento del tuo centro di riferimento...",
+    "kicker": "Invita un amico",
+    "title": "Condividi il tuo codice di riferimento",
+    "description": "Condividi il tuo codice univoco con gli amici. I punti di registrazione vengono aggiunti al saldo punti regolare del nuovo account.",
+    "yourCode": "Il tuo codice di riferimento",
+    "codeGeneratedNote": "Il tuo codice di riferimento univoco viene generato automaticamente per questo account. I punti di registrazione vengono aggiunti al tuo saldo punti normale e non vengono tracciati separatamente.",
+    "copy": "Copia il link di riferimento",
+    "share": "Invita un amico",
+    "invitationLink": "Il tuo link di invito",
+    "copyFailed": "Seleziona e copia il link di invito qui sopra per inviarlo a un amico.",
+    "copied": "Link di riferimento copiato",
+    "invited": "Invitato",
+    "successful": "Di successo",
+    "pendingPoints": "Premio referrer in attesa",
+    "settledPoints": "Premio per il referrer stabilito",
+    "registrationPointsRule": "I punti {points} vengono accreditati su un nuovo account immediatamente al momento della registrazione e mantengono punti regolari.",
+    "ruleSummary": "Ottieni {points} punti dopo la consegna dell’ordine e al termine del periodo di ripensamento di {days} giorni.",
+    "ruleFallback": "I premi seguono le attuali regole del programma di riferimento.",
+    "historyKicker": "Attività",
+    "historyTitle": "Storia dei riferimenti",
+    "empty": "Il tuo primo referral apparirà qui.",
+    "newCustomer": "Nuovo cliente",
+    "disabledTitle": "Il centro di riferimento è in pausa",
+    "disabledDescription": "Questo programma non è disponibile al momento. Il tuo account e i tuoi punti rimangono invariati.",
+    "signInTitle": "Accedi per visualizzare il tuo codice di riferimento",
+    "signInDescription": "Il tuo codice di riferimento e il link di condivisione sono disponibili dopo l'accesso.",
+    "signIn": "Accedi",
+    "loadFailed": "Impossibile caricare i dati del referral.",
+    "awaitingOrder": "In attesa del primo ordine",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "In sospeso",
+      "ordered": "Ordine pagato",
+      "vesting": "Rinfrescarsi",
+      "settled": "Sistemato",
+      "expired": "Scaduto",
+      "revoked": "Revocato",
+      "reversed": "Invertito"
+    },
+    "summaryLabel": "Riepilogo degli inviti"
+  },
+  "wishlist": {
+    "eyebrow": "Prodotti salvati",
+    "title": "Lista dei desideri",
+    "addAll": "Aggiungi tutto",
+    "addToCart": "Aggiungi al carrello",
+    "missingProduct": "Questo prodotto salvato necessita dei dati del prodotto prima di essere aggiunto al carrello.",
+    "added": "Aggiunto al carrello",
+    "addedAll": "Prodotti della lista dei desideri aggiunti al carrello"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "Cronologia acquisti",
+    "title": "I miei ordini",
+    "loading": "Caricamento ordini...",
+    "emptyTitle": "Nessun ordine ancora",
+    "emptyDescription": "Gli acquisti completati verranno visualizzati qui con i dettagli di consegna.",
+    "item": "elemento",
+    "items": "elementi",
+    "loadingDetail": "Caricamento dettagli ordine...",
+    "shippingAddress": "Indirizzo di spedizione",
+    "delivery": "Consegna",
+    "product": "Prodotto",
+    "tracking": "Monitoraggio",
+    "loadingTracking": "Caricamento...",
+    "viewTracking": "Visualizza gli aggiornamenti",
+    "trackingUpdate": "Aggiornamento del monitoraggio",
+    "afterSales": "Supporto post-vendita",
+    "loadingAfterSales": "Caricamento...",
+    "refreshAfterSales": "Aggiorna",
+    "resolution": "Risoluzione",
+    "returnTracking": "Monitoraggio del reso",
+    "afterSalesItem": "Articolo",
+    "quantity": "Quantità",
+    "reason": "Motivo",
+    "description": "Descrizione",
+    "submitting": "Invio...",
+    "submitRequest": "Invia richiesta",
+    "cancelling": "Annullamento...",
+    "cancel": "Annulla l'ordine",
+    "previous": "Pagina precedente",
+    "next": "Pagina successiva",
+    "loadFailed": "Impossibile caricare gli ordini.",
+    "detailFailed": "Impossibile caricare i dettagli dell'ordine.",
+    "afterSalesLoadFailed": "Impossibile caricare le richieste post-vendita.",
+    "afterSalesSubmitFailed": "Non è stato possibile inviare la richiesta post-vendita.",
+    "trackingFailed": "Gli aggiornamenti di monitoraggio non sono ancora disponibili.",
+    "cancelConfirm": "Annullare questo ordine?",
+    "cancelFailed": "Impossibile annullare questo ordine.",
     "status": {
-      "pending": "Pending"
+      "pending": "In sospeso"
     }
   }
 }

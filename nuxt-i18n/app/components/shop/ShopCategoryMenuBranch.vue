@@ -44,6 +44,8 @@
 import { computed } from 'vue'
 import type { ProductCategory } from '~/composables/useProductCategories'
 
+const { t } = useI18n()
+
 const props = defineProps<{
   category: ProductCategory
   selected: ProductCategory | null
@@ -56,9 +58,12 @@ const emit = defineEmits<{
 const categoryMetaLabel = computed(() => {
   const level = String(Math.max(1, props.category.depth)).padStart(2, '0')
   if (props.category.children.length) {
-    return `${level} / ${props.category.children.length} ${props.category.children.length === 1 ? 'item' : 'items'}`
+    const itemLabel = props.category.children.length === 1
+      ? t('shopCategoryMenu.item')
+      : t('shopCategoryMenu.items')
+    return `${level} / ${props.category.children.length} ${itemLabel}`
   }
 
-  return `${level} / View`
+  return `${level} / ${t('shopCategoryMenu.view')}`
 })
 </script>

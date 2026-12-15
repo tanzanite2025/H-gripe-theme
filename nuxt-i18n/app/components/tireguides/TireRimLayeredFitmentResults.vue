@@ -1,6 +1,38 @@
 <template>
-  <div class="tire-rim-layered-results" aria-live="polite">
-    <section class="tire-rim-layered-results__best" :class="{ 'tire-rim-layered-results__best--empty': !suggestion.bestFitment }">
+  <div
+    class="tire-rim-layered-results"
+    :class="{
+      'tire-rim-layered-results--compact': compact,
+      'tire-rim-layered-results--split': compact && splitLayout,
+    }"
+    aria-live="polite"
+  >
+    <section
+      v-if="compact"
+      class="tire-rim-layered-results__best"
+      :class="{ 'tire-rim-layered-results__best--empty': !suggestion.bestFitment }"
+    >
+      <h4>{{ t(`guidesTireRimHelper.layered.${isKnownRim ? 'bestTireTitle' : 'bestRimTitle'}`) }}</h4>
+      <template v-if="suggestion.bestFitment">
+        <strong class="tire-rim-layered-results__value">
+          {{ isKnownRim ? suggestion.bestFitment.tireWidthMm : suggestion.bestFitment.rimInnerWidthMm }}<small>mm</small>
+          <span v-if="isKnownRim" class="tire-rim-layered-results__c-marking">
+            {{ formatTireWidthCMarkingEquivalent(suggestion.bestFitment.tireWidthMm) }}
+          </span>
+        </strong>
+        <p>{{ t('guidesTireRimHelper.layered.pairing', {
+          rimWidth: suggestion.bestFitment.rimInnerWidthMm,
+          tireWidth: suggestion.bestFitment.tireWidthMm,
+        }) }}</p>
+        <p v-if="suggestion.aeroRuleApplies && compactBestFitmentAeroNote" class="tire-rim-layered-results__note">{{ compactBestFitmentAeroNote }}</p>
+        <p v-else-if="!suggestion.aeroRuleApplies && compactBestFitmentGeneralNote" class="tire-rim-layered-results__note">{{ compactBestFitmentGeneralNote }}</p>
+      </template>
+      <template v-else>
+        <strong class="tire-rim-layered-results__empty-title">{{ t(`guidesTireRimHelper.layered.${resolvedProfile === 'fat_snow' ? 'noFatBestNote' : 'noBestNote'}`) }}</strong>
+      </template>
+    </section>
+
+    <section v-else class="tire-rim-layered-results__best" :class="{ 'tire-rim-layered-results__best--empty': !suggestion.bestFitment }">
       <div class="tire-rim-layered-results__heading">
         <h4>{{ t(`guidesTireRimHelper.layered.${isKnownRim ? 'bestTireTitle' : 'bestRimTitle'}`) }}</h4>
         <span>{{ t(`guidesTireRimHelper.applicationProfiles.${resolvedProfile}`) }}</span>
@@ -8,6 +40,9 @@
       <template v-if="suggestion.bestFitment">
         <strong class="tire-rim-layered-results__value">
           {{ isKnownRim ? suggestion.bestFitment.tireWidthMm : suggestion.bestFitment.rimInnerWidthMm }}<small>mm</small>
+          <span v-if="isKnownRim" class="tire-rim-layered-results__c-marking">
+            {{ formatTireWidthCMarkingEquivalent(suggestion.bestFitment.tireWidthMm) }}
+          </span>
         </strong>
         <p>{{ t('guidesTireRimHelper.layered.pairing', {
           rimWidth: suggestion.bestFitment.rimInnerWidthMm,
@@ -47,7 +82,18 @@
       </div>
     </section>
 
-    <section class="tire-rim-layered-results__normal">
+    <section v-if="compact" class="tire-rim-layered-results__normal">
+      <h4>{{ t('guidesTireRimHelper.layered.normalTitle') }}</h4>
+      <dl>
+        <div>
+          <dt>{{ t(`guidesTireRimHelper.layered.${isKnownRim ? 'normalTireLabel' : 'normalRimLabel'}`) }}</dt>
+          <dd>{{ normalRanges.length ? formatTireRimWidthReferenceRanges(normalRanges) + ' mm' : t('guidesTireRimHelper.layered.noNormalRange') }}</dd>
+        </div>
+      </dl>
+      <p v-if="compactNormalRangeNote" class="tire-rim-layered-results__note">{{ compactNormalRangeNote }}</p>
+    </section>
+
+    <section v-else class="tire-rim-layered-results__normal">
       <h4>{{ t('guidesTireRimHelper.layered.normalTitle') }}</h4>
       <dl>
         <div>
@@ -83,10 +129,24 @@ import { computed, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
 import type { TireRimSuggestion, TireRimReverseSuggestion } from '~/composables/useTireRimWidthReferenceRecommendation'
+import { commonTireWidthInputPresets } from '~/data/tireguides/tireRimWidthInputConversion'
 import { formatTireRimWidthReferenceRanges } from '~/data/tireguides/tireRimWidthReferencePresentation'
 import type { TireRimFitmentRuleReference } from '~/data/tireguides/tireRimWidthReferencePresentation'
 
-const props = defineProps<{ suggestion: TireRimSuggestion | TireRimReverseSuggestion }>()
+const props = withDefaults(defineProps<{
+  suggestion: TireRimSuggestion | TireRimReverseSuggestion
+  compact?: boolean
+  splitLayout?: boolean
+  compactBestFitmentAeroNote?: string
+  compactBestFitmentGeneralNote?: string
+  compactNormalRangeNote?: string
+}>(), {
+  compact: false,
+  splitLayout: false,
+  compactBestFitmentAeroNote: '',
+  compactBestFitmentGeneralNote: '',
+  compactNormalRangeNote: '',
+})
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
 const { loadPageMessages } = usePageMessages('guidesTireRimHelper')
@@ -134,10 +194,20 @@ const readManufacturerNamesFromFitmentRuleReference = (reference: TireRimFitment
 }).filter(Boolean))]
 const bestFitmentManufacturerNames = computed(() => readManufacturerNamesFromFitmentRuleReference(props.suggestion.bestFitment?.fitmentRuleReference))
 const normalFitmentManufacturerNames = computed(() => readManufacturerNamesFromFitmentRuleReference(normalFitmentRuleReference.value))
+const formatTireWidthCMarkingEquivalent = (widthInMillimeters: number): string => {
+  const matchingPreset = commonTireWidthInputPresets.find(preset => (
+    preset.category === 'c-marking' && preset.millimeters === widthInMillimeters
+  ))
+  if (matchingPreset) return matchingPreset.label
+
+  const nominalWidth = String(Number(widthInMillimeters.toFixed(1)))
+  return `≈ ${nominalWidth}C`
+}
 </script>
 
 <style scoped>
 .tire-rim-layered-results { display: grid; gap: 0.75rem; text-align: left; color: var(--tz-text-secondary); font-size: 14px; }
+.tire-rim-layered-results--split { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 .tire-rim-layered-results section { min-width: 0; padding: 1rem; border: 1px solid var(--tz-border-subtle); border-radius: 0.85rem; background: var(--tz-form-panel-surface); }
 .tire-rim-layered-results .tire-rim-layered-results__best { border-color: color-mix(in srgb, var(--tz-site-accent) 40%, transparent); background: color-mix(in srgb, var(--tz-site-accent) 7%, var(--tz-form-panel-surface)); }
 .tire-rim-layered-results .tire-rim-layered-results__best--empty { border-color: var(--tz-border-subtle); background: var(--tz-form-panel-surface); }
@@ -146,9 +216,12 @@ const normalFitmentManufacturerNames = computed(() => readManufacturerNamesFromF
 .tire-rim-layered-results__heading span { font-size: 14px; color: var(--tz-text-muted); }
 .tire-rim-layered-results__value { display: block; margin: 0.45rem 0; color: var(--tz-site-accent); font-size: 2rem; line-height: 1.1; }
 .tire-rim-layered-results__value small { margin-left: 0.35rem; font-size: 14px; font-weight: 500; }
+.tire-rim-layered-results__c-marking { margin-left: 0.5rem; color: var(--tz-text-secondary); font-size: 1rem; font-weight: 600; white-space: nowrap; }
 .tire-rim-layered-results__empty-title { display: block; margin-top: 0.5rem; color: var(--tz-text-primary); font-size: 0.95rem; }
 .tire-rim-layered-results p { margin: 0.4rem 0 0; line-height: 1.6; overflow-wrap: anywhere; text-align: left; }
 .tire-rim-layered-results .tire-rim-layered-results__note { color: var(--tz-text-muted); font-size: 14px; }
+.tire-rim-layered-results--compact .tire-rim-layered-results__note { color: var(--tz-text-primary); }
+.tire-rim-layered-results--compact dt { color: var(--tz-text-primary); }
 .tire-rim-layered-results dl { margin: 0.55rem 0 0; }
 .tire-rim-layered-results dt { font-size: 14px; color: var(--tz-text-muted); }
 .tire-rim-layered-results dd { margin: 0.2rem 0 0; color: var(--tz-text-primary); font-size: 0.9rem; font-weight: 600; }
@@ -161,4 +234,5 @@ const normalFitmentManufacturerNames = computed(() => readManufacturerNamesFromF
 .tire-rim-layered-results__entered { margin-top: 0.75rem; padding-top: 0.7rem; border-top: 1px solid var(--tz-border-subtle); }
 .tire-rim-layered-results__entered--critical { color: var(--tz-error, #dc2626); }
 @media (max-width: 767px) { .tire-rim-layered-results section { padding: 0.75rem; } }
+@media (max-width: 640px) { .tire-rim-layered-results--split { grid-template-columns: 1fr; } }
 </style>

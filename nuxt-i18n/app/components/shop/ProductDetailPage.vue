@@ -3,7 +3,7 @@
     <nav
       v-if="productBreadcrumbItems.length"
       class="product-breadcrumb"
-      aria-label="Breadcrumb"
+      :aria-label="t('breadcrumbs.label', 'Breadcrumb')"
     >
       <ol class="product-breadcrumb__list">
         <li

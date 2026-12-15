@@ -1,29 +1,33 @@
 <template>
   <div class="workbench-page">
     <header class="workbench-page__header">
-      <p class="workbench-page__eyebrow">WORKBENCH FEED</p>
-      <h1 class="workbench-page__title">Workshop notes</h1>
+      <p class="workbench-page__eyebrow">{{ t('workbenchFeed.page.kicker') }}</p>
+      <h1 class="workbench-page__title">{{ t('workbenchFeed.page.title') }}</h1>
       <p class="workbench-page__intro">
-        Real assembly, repair, measurements, and fitment notes from the workshop floor.
+        {{ t('workbenchFeed.page.description') }}
       </p>
     </header>
 
     <div v-if="initialError" class="workbench-page__state workbench-page__state--error" role="alert">
       <Icon name="lucide:triangle-alert" aria-hidden="true" />
-      <span>Workshop notes are temporarily unavailable.</span>
+      <span>{{ t('workbenchFeed.states.unavailable') }}</span>
       <button type="button" class="workbench-page__state-action" @click="reloadInitialEntries">
         <Icon name="lucide:refresh-cw" aria-hidden="true" />
-        Retry
+        {{ t('workbenchFeed.actions.retry') }}
       </button>
     </div>
 
     <div v-else-if="initialLoading" class="workbench-page__state">
       <Icon name="lucide:loader-circle" class="workbench-page__spinner" aria-hidden="true" />
-      <span>Loading workshop notes...</span>
+      <span>{{ t('workbenchFeed.states.loading') }}</span>
     </div>
 
     <template v-else>
-      <section v-if="entries.length" class="workbench-page__feed" aria-label="Workshop notes">
+      <section
+        v-if="entries.length"
+        class="workbench-page__feed"
+        :aria-label="t('workbenchFeed.accessibility.feed')"
+      >
         <WorkbenchFeedEntryCard
           v-for="entry in entries"
           :key="entry.id"
@@ -35,7 +39,7 @@
 
       <div v-else class="workbench-page__empty">
         <Icon name="lucide:clipboard-list" aria-hidden="true" />
-        <p>No workshop notes have been published yet.</p>
+        <p>{{ t('workbenchFeed.states.empty') }}</p>
       </div>
 
       <div ref="loadMoreSentinel" class="workbench-page__sentinel" aria-hidden="true"></div>
@@ -53,12 +57,12 @@
             class="workbench-page__spinner"
             aria-hidden="true"
           />
-          <span>{{ loadingMore ? 'Loading...' : 'Load more notes' }}</span>
+          <span>{{ loadingMore ? t('workbenchFeed.actions.loadingMore') : t('workbenchFeed.actions.loadMore') }}</span>
         </button>
       </div>
 
       <p v-else-if="entries.length" class="workbench-page__end">
-        You are up to date.
+        {{ t('workbenchFeed.states.upToDate') }}
       </p>
     </template>
 
@@ -92,7 +96,7 @@ definePageMeta({
   footerLabelFallback: 'Workbench Feed',
 })
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const feedApi = useWorkbenchFeedApi()
 const lang = computed(() => String(locale.value || 'en'))
 const pageSize = 10
@@ -209,11 +213,11 @@ onBeforeUnmount(() => {
 })
 
 useHead(() => ({
-  title: 'Workbench Feed | Workshop notes',
+  title: t('workbenchFeed.page.metaTitle'),
   meta: [
     {
       name: 'description',
-      content: 'Real workshop assembly, repair, measurement, and fitment notes.',
+      content: t('workbenchFeed.page.metaDescription'),
     },
   ],
 }))

@@ -9,7 +9,7 @@
     "addToWishlist": "加入心愿单",
     "remove": "移除",
     "continueShopping": "继续购物",
-    "checkout": "结账"
+    "checkout": "去结账"
   },
   "empty": {
     "title": "购物车是空的",
@@ -23,5 +23,5 @@
     "estimatedTotal": "预估总计",
     "finalShippingNote": "最终运费会在你选择目的地后使用后台报价计算。"
   },
-  "loading": "Loading cart..."
+  "loading": "正在加载购物车..."
 }

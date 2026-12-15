@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Bilah samping akun",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "Detail pengiriman",
+      "title": "Alamat",
+      "boundary": "Ini mengedit alamat pengiriman checkout saat ini. Buku alamat akun persisten nantinya akan terhubung ke satu sumber backend.",
+      "saveToCheckout": "Gunakan untuk pembayaran",
+      "saved": "Alamat pengiriman checkout diperbarui",
+      "fields": {
+        "name": "Nama",
+        "phone": "Telepon",
+        "address": "Alamat",
+        "city": "Kota",
+        "state": "Provinsi",
+        "zip": "Kode pos",
+        "country": "Negara",
+        "selectStateProvince": "Pilih provinsi",
+        "selectCountryFirst": "Pilih negara terlebih dahulu",
+        "selectCountry": "Pilih negara"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "Siap membayar",
+      "title": "Gerobak"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "Pergi berbelanja",
+      "refresh": "Segarkan",
+      "retry": "Coba lagi"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Fitur akun"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "Poin",
+        "desc": "Tingkat keanggotaan dan saldo poin"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "Daftar Keinginan",
+        "desc": "Produk tersimpan dan cepat ditambahkan ke troli"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "Gerobak",
+        "desc": "Tinjau produk dan checkout lebih cepat"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "Alamat",
+        "desc": "Siapkan detail pengiriman untuk checkout"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "Tingkat saat ini",
+      "progress": "Kemajuan",
+      "viewFull": "Pusat keanggotaan penuh",
+      "unit": "poin",
+      "progressAriaLabel": "Progres tingkat keanggotaan",
+      "discountRate": "Tingkat diskon"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "Pusat Akun",
+    "guestTitle": "Masuk untuk melanjutkan",
+    "memberSubtitle": "Detail poin, daftar keinginan, keranjang, dan pembayaran dikelompokkan di sini.",
+    "guestSubtitle": "Pintasan Dock ini membuka area akun pribadi Anda.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "Ringkasan akun",
+      "saved": "Disimpan",
+      "cart": "Gerobak"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "Bagian akun",
+      "referral": "Referensikan teman"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "akun saya",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "Memuat pusat rujukan Anda...",
+      "kicker": "Referensikan teman",
+      "title": "Bagikan kode referensi Anda",
+      "description": "Bagikan kode unik Anda dengan teman. Poin pendaftaran ditambahkan ke saldo poin reguler akun baru.",
+      "yourCode": "Kode referensi Anda",
+      "codeGeneratedNote": "Kode referral unik Anda dibuat secara otomatis untuk akun ini. Poin pendaftaran ditambahkan ke saldo poin reguler Anda dan tidak dilacak secara terpisah.",
+      "copy": "Salin tautan rujukan",
+      "share": "Undang teman",
+      "invitationLink": "Tautan undangan Anda",
+      "copyFailed": "Pilih dan salin tautan undangan di atas untuk mengirimkannya ke teman.",
+      "copied": "Tautan rujukan disalin",
+      "invited": "Diundang",
+      "successful": "Berhasil",
+      "pendingPoints": "Hadiah perujuk yang tertunda",
+      "settledPoints": "Hadiah perujuk yang diselesaikan",
+      "registrationPointsRule": "Poin {points} dikreditkan ke akun baru segera setelah pendaftaran dan tetap menjadi poin reguler.",
+      "ruleSummary": "Dapatkan {points} poin setelah pesanan diterima dan masa tunggu {days} hari berakhir.",
+      "ruleFallback": "Hadiah mengikuti aturan program rujukan saat ini.",
+      "historyKicker": "Aktivitas",
+      "historyTitle": "Riwayat rujukan",
+      "empty": "Referensi pertama Anda akan muncul di sini.",
+      "newCustomer": "Pelanggan baru",
+      "disabledTitle": "Pusat rujukan dijeda",
+      "disabledDescription": "Program ini tidak tersedia saat ini. Akun dan poin Anda tetap tidak berubah.",
+      "signInTitle": "Masuk untuk melihat kode referensi Anda",
+      "signInDescription": "Kode referensi dan tautan berbagi Anda tersedia setelah Anda masuk.",
+      "signIn": "Masuk",
+      "loadFailed": "Data rujukan tidak dapat dimuat.",
+      "awaitingOrder": "Menunggu pesanan pertama",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "Tertunda",
+        "ordered": "Pesanan dibayar",
+        "vesting": "Pendinginan",
+        "settled": "Menetap",
+        "expired": "Kedaluwarsa",
+        "revoked": "Dicabut",
+        "reversed": "Terbalik"
+      },
+      "summaryLabel": "Ringkasan referral"
+    },
+    "wishlist": {
+      "eyebrow": "Produk yang disimpan",
+      "title": "Daftar Keinginan",
+      "addAll": "Tambahkan semua",
+      "addToCart": "Tambahkan ke troli",
+      "missingProduct": "Produk yang disimpan ini memerlukan data produk sebelum ditambahkan ke keranjang.",
+      "added": "Ditambahkan ke troli",
+      "addedAll": "Produk Wishlist ditambahkan ke troli"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "Riwayat pembelian",
+      "title": "Pesanan saya",
+      "loading": "Memuat pesanan...",
+      "emptyTitle": "Belum ada pesanan",
+      "emptyDescription": "Pembelian yang telah selesai akan muncul di sini dengan rincian pengirimannya.",
+      "item": "barang",
+      "items": "item",
+      "loadingDetail": "Memuat detail pesanan...",
+      "shippingAddress": "Alamat pengiriman",
+      "delivery": "Pengiriman",
+      "product": "Produk",
+      "tracking": "Pelacakan",
+      "loadingTracking": "Memuat...",
+      "viewTracking": "Lihat pembaruan",
+      "trackingUpdate": "Pembaruan pelacakan",
+      "afterSales": "Dukungan purna jual",
+      "loadingAfterSales": "Memuat...",
+      "refreshAfterSales": "Segarkan",
+      "resolution": "Resolusi",
+      "returnTracking": "Pelacakan pengembalian",
+      "afterSalesItem": "Barang",
+      "quantity": "Kuantitas",
+      "reason": "Alasan",
+      "description": "Deskripsi",
+      "submitting": "Mengirimkan...",
+      "submitRequest": "Kirim permintaan",
+      "cancelling": "Membatalkan...",
+      "cancel": "Batalkan pesanan",
+      "previous": "Halaman sebelumnya",
+      "next": "Halaman berikutnya",
+      "loadFailed": "Pesanan tidak dapat dimuat.",
+      "detailFailed": "Detail pesanan tidak dapat dimuat.",
+      "afterSalesLoadFailed": "Permintaan purna jual tidak dapat dimuat.",
+      "afterSalesSubmitFailed": "Permintaan purna jual tidak dapat diajukan.",
+      "trackingFailed": "Pembaruan pelacakan belum tersedia.",
+      "cancelConfirm": "Batalkan pesanan ini?",
+      "cancelFailed": "Pesanan ini tidak dapat dibatalkan.",
       "status": {
-        "pending": "Pending"
+        "pending": "Tertunda"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "Kami menjaga privasi Anda dengan serius. Semua koneksi dienkripsi dan data Anda tetap menjadi milik Anda.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "Selamat datang kembali! Pilih metode untuk masuk:",
+      "register": "Buat akun dalam hitungan detik:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "atau dengan email"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "Nama pengguna",
+      "email": "Surel",
+      "password": "Kata sandi",
+      "referralCode": "Kode referensi (opsional)",
+      "referralCodePlaceholder": "Masukkan kode referral teman",
+      "referralCodeHint": "Kode diterapkan saat Anda masuk setelah pendaftaran.",
+      "rememberMe": "Ingat saya"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "Tutup dialog masuk",
+      "signIn": "Masuk",
+      "signUp": "Daftar",
+      "signingIn": "Masuk...",
+      "signingUp": "Mendaftar...",
+      "continueWithGoogle": "Lanjutkan dengan Google"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "Belum punya akun?",
+      "hasAccount": "Sudah punya akun?",
+      "signUpHere": "Daftar di sini",
+      "signInHere": "Masuk di sini"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "Masuk",
+      "loginMessage": "Data akun Anda telah disinkronkan. Klik di bawah untuk melanjutkan.",
+      "googleLoginMessage": "Akun Google Anda sudah masuk dan data Anda telah disinkronkan.",
+      "loginCta": "Oke, kembali",
+      "registerTitle": "Akun dibuat",
+      "registerMessage": "Akun Anda telah dibuat. Klik di bawah untuk masuk dan kembali.",
+      "registerCta": "Masuk sekarang"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "Silakan masukkan alamat email yang valid.",
+      "passwordMin": "Kata sandi minimal harus 8 karakter.",
+      "passwordUppercase": "Kata sandi harus menyertakan setidaknya satu huruf besar."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "Gagal masuk. Silakan coba lagi.",
+      "registrationFailed": "Pendaftaran gagal. Silakan coba lagi.",
+      "googleLoginFailed": "Gagal masuk ke Google. Silakan coba lagi.",
+      "googleInitFailed": "Masuk dengan Google tidak dapat dimulai. Silakan coba lagi."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "Semua",
+      "news": "Berita",
+      "wheelsbuild": "Perakitan roda"
     },
     "pages": {
       "all": {
         "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
+        "intro": "Pembaruan, pengumuman, dan artikel bermanfaat.",
         "metaTitle": "Blog"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "Berita",
+        "intro": "Pembaruan produk, pengumuman, dan panduan singkat.",
+        "metaTitle": "Blog · Berita"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "Perakitan roda",
+        "intro": "Proses perakitan roda, pemeriksaan, dan kiat praktis.",
+        "metaTitle": "Blog · Perakitan roda"
       },
       "detail": {
         "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaDescription": "Baca artikel terbaru."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "Baca selengkapnya",
+      "openArticle": "Buka artikel"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "Belum ada artikel.",
+    "notFound": "Artikel tidak ditemukan.",
+    "availableInOtherLanguages": "Tersedia dalam bahasa lain",
+    "categoryAriaLabel": "Kategori blog"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "Beranda",
     "guides": "Panduan",
     "blog": "Blog",
-    "pageSections": "Page sections"
+    "pageSections": "Bagian halaman",
+    "label": "Navigasi breadcrumb",
+    "siteSections": "Bagian situs"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "Tambah ke wishlist",
       "remove": "Hapus",
       "continueShopping": "Lanjut belanja",
-      "checkout": "Checkout"
+      "checkout": "Lanjutkan ke pembayaran"
     },
     "empty": {
       "title": "Keranjang Anda kosong",
@@ -306,136 +325,136 @@
       "estimatedTotal": "Total perkiraan",
       "finalShippingNote": "Pengiriman akhir memakai kutipan backend setelah Anda memilih tujuan."
     },
-    "loading": "Loading cart..."
+    "loading": "Memuat keranjang..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
-      "collapse": "Ciutkan panel chat",
-      "expand": "Perluas panel chat",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+      "close": "Tutup obrolan",
+      "collapse": "Ciutkan panel obrolan",
+      "expand": "Luaskan panel obrolan",
+      "closeHistory": "Tutup riwayat penelusuran",
+      "backToWelcome": "Kembali untuk menyambut",
+      "switchToChat": "Beralih ke obrolan",
+      "contactViaWhatsApp": "Hubungi melalui WhatsApp",
+      "whatsapp": "Ada apa",
+      "email": "Surel"
+    },
+    "attachments": {
+      "title": "Tambahkan ke obrolan",
+      "open": "Tambahkan lampiran atau referensi",
+      "photoLibrary": "Kirim gambar telepon",
+      "camera": "Ambil foto",
+      "order": "Kirim pesanan",
+      "product": "Kirim produk"
+    },
+    "productPicker": {
+      "title": "Pilih produk",
+      "description": "Cari produk dan tambahkan ke pesan Anda.",
+      "placeholder": "Cari produk...",
+      "search": "Cari",
+      "searching": "Mencari...",
+      "clear": "Hapus pencarian",
+      "collapse": "Tutup pemilih produk",
+      "empty": "Masukkan nama produk, SKU, atau kata kunci yang akan dicari.",
+      "noResults": "Tidak ada produk yang ditemukan.",
+      "error": "Pencarian produk gagal. Silakan coba lagi.",
+      "send": "Kirim produk",
+      "select": "Pilih produk"
+    },
+    "productDraft": {
+      "selected": "Produk yang dipilih",
+      "remove": "Hapus produk yang dipilih"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "Petugas layanan pelanggan",
+      "customer": "Pelanggan",
+      "unknown": "Tidak diketahui"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "Riwayat penelusuran"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "obrolan dukungan pelanggan",
+      "title": "Halo!",
+      "description": "Ngobrol dengan tim kami, lacak pesanan Anda, atau temukan jawabannya di FAQ kami.",
+      "onlineTeam": "Tim dukungan daring",
+      "onlineSummary": "{count} {agentLabel} online · Tim kami biasanya membalas dalam beberapa menit.",
+      "agentSingular": "petugas layanan pelanggan",
+      "agentPlural": "petugas layanan pelanggan",
+      "startCta": "Mulai — Obrolan, Pesanan & FAQ",
+      "continueCta": "Lanjutkan — Obrolan, Pesanan & FAQ"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "Daring",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "Kompatibilitas, spesifikasi, pengaturan, dan pemecahan masalah",
+        "afterSales": "Pelacakan pesanan, garansi, pengembalian, dan bantuan pasca pembelian",
+        "sales": "Pertanyaan pra-penjualan, harga, dan penawaran",
+        "default": "Ngobrol dengan tim kami untuk bantuan dan bimbingan"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "Daring",
+        "busy": "Sibuk",
+        "away": "Tidak di tempat",
+        "offline": "Luring"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "Percakapan",
+      "emptyConversations": "Belum ada percakapan",
+      "noMessages": "Tidak ada pesan",
+      "refreshConversations": "Segarkan percakapan",
+      "backToList": "Kembali ke daftar percakapan",
+      "messagePlaceholder": "Ketik pesan...",
+      "justNow": "Baru saja"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "Obrolan"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "Obrolan",
+      "products": "Produk",
+      "orders": "Pesanan",
+      "test": "Laporan pengujian",
+      "tire": "Ban",
+      "faq": "Pertanyaan umum",
+      "warranty": "Garansi",
+      "member": "Anggota",
+      "calculator": "Kalkulator"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "Dibuat sesuai pesanan",
+      "stock": "Tersedia",
+      "mixed": "Pemenuhan campuran",
+      "production": "Produksi",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "Tidak berlaku",
+        "notStarted": "Menunggu produksi",
+        "started": "Dalam produksi",
+        "completed": "Produksi selesai",
+        "cancelled": "Produksi dibatalkan"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "Produksi dimulai",
+      "productionCompletedAt": "Produksi selesai",
+      "signatureRequired": "Tanda tangan diperlukan pada saat pengiriman",
+      "items": "item",
+      "item": "barang",
+      "loading": "Memuat pesanan...",
+      "empty": "Belum ada pesanan",
+      "confirm": "Konfirmasikan pesanan dengan dukungan"
+    },
+    "transfer": {
+      "title": "Transfer percakapan",
+      "targetAgentLabel": "Agen sasaran *",
+      "targetAgentPlaceholder": "Pilih agen",
+      "noteLabel": "Catatan transfer (opsional)",
+      "notePlaceholder": "Misalnya: pelanggan membutuhkan dukungan teknis...",
+      "cancel": "Batalkan",
+      "transferring": "Mentransfer...",
+      "confirm": "Konfirmasikan transfer",
+      "alertSelectAgent": "Pilih agen untuk mentransfer percakapan ini.",
+      "alertCurrentAgent": "Anda tidak dapat mentransfer percakapan ke agen saat ini.",
+      "alertSuccess": "Percakapan ditransfer ke {agent}.",
+      "alertFailed": "Transfer gagal.",
+      "alertRetry": "Transfer gagal. Silakan coba lagi nanti.",
+      "requestFailed": "Permintaan transfer gagal"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "Bagikan",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "Memuat...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "Kategori",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "Tanya Jawab",
         "pages": "Halaman",
         "blog": "Blog",
-        "productsDescription": "Cari produk berdasarkan nama atau kata kunci.",
+        "productsDescription": "Jelajahi kategori atau filter berdasarkan ukuran roda, gaya bersepeda, dan kompatibilitas.",
         "faqDescription": "Temukan jawaban atas pertanyaan umum.",
         "pagesDescription": "Cari halaman berdasarkan judul, kata kunci, atau URL.",
         "blogDescription": "Jelajahi artikel dan topik blog."
@@ -1516,28 +1535,32 @@
     "editLastStep": "Tinjau langkah terakhir"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "Produk rekomendasi sebelumnya",
+    "next": "Produk rekomendasi berikutnya",
+    "title": "Produk rekomendasi",
+    "empty": "Belum ada rekomendasi",
+    "shopTitle": "Produk rekomendasi",
+    "productDetailTitle": "Anda mungkin juga suka"
   },
   "search": {
     "placeholder": "Cari...",
     "button": "Cari",
     "popularTitle": "Pencarian populer",
     "popularAriaLabel": "Pencarian populer",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "Produk rekomendasi",
+    "recommendedProductsTitle": "Mulai dari pilihan populer",
+    "recommendedCategoriesTitle": "Jelajahi berdasarkan jenis"
   },
   "shopCategoryMenu": {
     "ariaLabel": "Kategori toko",
     "children": "Subkategori",
     "loading": "Memuat kategori...",
     "all": "Semua",
-    "empty": "No shop categories are available yet."
+    "productFilter": "Filter produk",
+    "empty": "No shop categories are available yet.",
+    "view": "Lihat",
+    "item": "subkategori",
+    "items": "subkategori"
   },
   "shopPage": {
     "categoryRailLabel": "Navigasi kategori toko",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Filter wheelset, pelek, dan hub",
+      "description": "Pilih kategori, ukuran roda, atau gaya bersepeda untuk menemukan produk yang cocok.",
+      "loading": "Memuat filter produk…",
+      "loadFailed": "Filter produk tidak dapat dimuat.",
+      "retry": "Coba lagi",
+      "reset": "Hapus filter",
+      "directSearch": "Cari langsung",
+      "viewResults": "Cari produk yang cocok",
+      "wheelSize": "Ukuran roda",
+      "wheelSizeHint": "Pilih ukuran yang sama untuk kedua roda atau atur roda depan dan belakang secara terpisah.",
+      "sameFrontRear": "Ukuran depan dan belakang sama",
+      "frontWheelSize": "Roda depan",
+      "rearWheelSize": "Roda belakang",
+      "ridingUse": "Gaya bersepeda",
+      "compatibility": "Kompatibilitas",
+      "tubelessSupport": "Kompatibilitas tubeless",
+      "tubelessSupported": "Kompatibel dengan tubeless",
+      "selected": "Dipilih",
+      "notSure": "Saya tidak yakin",
+      "fields": {
+        "frontAxle": "As depan",
+        "rearAxle": "As belakang",
+        "brakeInterface": "Antarmuka rem",
+        "freehubBody": "Bodi freehub"
+      },
+      "empty": "Belum ada filter untuk kategori ini.",
+      "ridingUseLabels": {
+        "allMountain": "MTB all-mountain",
+        "bmx": "BMX",
+        "crossCountry": "MTB lintas alam",
+        "cyclocross": "Siklokros",
+        "dirtJump": "Lompatan tanah",
+        "downhill": "MTB downhill",
+        "enduro": "MTB enduro",
+        "fatBike": "Fat bike",
+        "foldingBike": "Sepeda lipat",
+        "gravel": "Gravel",
+        "road": "Bersepeda jalan raya",
+        "snow": "Bersepeda salju",
+        "touringBikepacking": "Tur / bikepacking",
+        "trail": "MTB trail",
+        "track": "Balap sepeda trek",
+        "triathlonTimeTrial": "Triathlon / balap waktu",
+        "trials": "Trials",
+        "urbanCommuting": "Bersepeda di perkotaan"
+      },
+      "addWheelSize": "Tambah ukuran",
+      "wheelsetsCategory": "Wheelset"
     }
   },
   "spokeCalculator": {
@@ -1729,10 +1802,10 @@
     }
   },
   "wishlistDrawer": {
-    "title": "Wishlist",
+    "title": "Daftar keinginan",
     "subtitle": "Produk yang Anda tambahkan ke wishlist akan muncul di sini.",
     "closeAriaLabel": "Tutup wishlist",
-    "loading": "Memuat wishlist...",
+    "loading": "Memuat daftar keinginan...",
     "productImageAlt": "Gambar produk",
     "productFallback": "Produk",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Bagikan ke chat",
       "remove": "Hapus"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "KABAR BENGKEL",
+      "title": "Catatan bengkel",
+      "description": "Catatan langsung dari bengkel tentang perakitan, perbaikan, pengukuran, dan kesesuaian.",
+      "metaTitle": "Feed bengkel | Catatan bengkel",
+      "metaDescription": "Catatan langsung dari bengkel tentang perakitan, perbaikan, pengukuran, dan kesesuaian."
+    },
+    "states": {
+      "unavailable": "Catatan bengkel sementara tidak tersedia.",
+      "loading": "Memuat catatan bengkel...",
+      "empty": "Belum ada catatan bengkel yang diterbitkan.",
+      "upToDate": "Anda sudah melihat pembaruan terbaru."
+    },
+    "actions": {
+      "retry": "Coba lagi",
+      "loadMore": "Muat catatan lainnya",
+      "loadingMore": "Memuat..."
+    },
+    "accessibility": {
+      "feed": "Catatan bengkel",
+      "topics": "Topik entri"
+    },
+    "entry": {
+      "mentionedOrUsed": "Disebutkan / digunakan",
+      "workshopPhoto": "Foto bengkel"
+    },
+    "lightbox": {
+      "label": "Foto bengkel",
+      "close": "Tutup",
+      "previousPhoto": "Foto sebelumnya",
+      "nextPhoto": "Foto berikutnya"
     }
   }
 }

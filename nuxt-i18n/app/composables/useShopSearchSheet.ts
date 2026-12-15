@@ -7,11 +7,14 @@ export type ShopSearchFiltersPayload = Record<string, any> & {
   priceRange?: [number, number]
   currency?: string
   attributes?: Record<string, string[]>
+  ridingUse?: string | string[]
 }
 
 export interface ShopSearchPayload {
   query: string
   filters: ShopSearchFiltersPayload
+  productCategorySlug?: string
+  productCategorySlugs?: string[]
   chipCategorySlug?: string
 }
 

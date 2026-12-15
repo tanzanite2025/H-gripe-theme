@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Tilin sivupalkki",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "Toimitustiedot",
+      "title": "Osoite",
+      "boundary": "Tämä muokkaa nykyistä kassatoimitusosoitetta. Pysyvän tilin osoitekirjan pitäisi muodostaa yhteys yhteen taustalähteeseen myöhemmin.",
+      "saveToCheckout": "Käytä kassalle",
+      "saved": "Checkoutin toimitusosoite päivitetty",
+      "fields": {
+        "name": "Nimi",
+        "phone": "Puhelin",
+        "address": "Osoite",
+        "city": "Kaupunki",
+        "state": "Osavaltio / maakunta",
+        "zip": "Postinumero",
+        "country": "Maa",
+        "selectStateProvince": "Valitse osavaltio / maakunta",
+        "selectCountryFirst": "Valitse ensin maa",
+        "selectCountry": "Valitse maa"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "Valmiina maksamaan",
+      "title": "Kärry"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "Mene kauppaan",
+      "refresh": "Päivitä",
+      "retry": "Yritä uudelleen"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Tilin ominaisuudet"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "Pisteet",
+        "desc": "Jäsentaso ja pisteiden saldo"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "Toivelista",
+        "desc": "Tallennetut tuotteet ja nopea lisäys ostoskoriin"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "Kärry",
+        "desc": "Tarkista tuotteet ja tee kassalla nopeammin"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "Osoitteet",
+        "desc": "Valmistele toimitustiedot kassalle"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "Nykyinen taso",
+      "progress": "Edistyminen",
+      "viewFull": "Täysi jäsenkeskus",
+      "unit": "pistettä",
+      "progressAriaLabel": "Jäsentason edistyminen",
+      "discountRate": "Alennusprosentti"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "Tilikeskus",
+    "guestTitle": "Kirjaudu sisään jatkaaksesi",
+    "memberSubtitle": "Pisteet, toivelista, ostoskori ja kassatiedot on ryhmitelty tähän.",
+    "guestSubtitle": "Tämä Dock-pikavalinta avaa henkilökohtaisen tilisi.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "Tilin yhteenveto",
+      "saved": "Tallennettu",
+      "cart": "Kärry"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "Tiliosiot",
+      "referral": "Suosittele ystävääsi"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "Minun tilini",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "Ladataan viittauskeskustasi...",
+      "kicker": "Suosittele ystävääsi",
+      "title": "Jaa suosituskoodisi",
+      "description": "Jaa ainutlaatuinen koodisi ystäviesi kanssa. Rekisteröintipisteet lisätään uuden tilin normaaliin pistesaldoon.",
+      "yourCode": "Suosituskoodisi",
+      "codeGeneratedNote": "Ainutlaatuinen viittauskoodisi luodaan automaattisesti tälle tilille. Rekisteröitymispisteet lisätään tavalliseen pistesaldosi, eikä niitä seurata erikseen.",
+      "copy": "Kopioi viittauslinkki",
+      "share": "Kutsu ystävä",
+      "invitationLink": "Kutsulinkkisi",
+      "copyFailed": "Valitse ja kopioi yllä oleva kutsulinkki lähettääksesi sen ystävälle.",
+      "copied": "Viittauslinkki kopioitu",
+      "invited": "Kutsuttu",
+      "successful": "Onnistunut",
+      "pendingPoints": "Odottaa suosittelijan palkintoa",
+      "settledPoints": "Ratkaistu viittaajan palkinto",
+      "registrationPointsRule": "{points}-pisteet hyvitetään uudelle tilille heti rekisteröitymisen yhteydessä ja pysyvät tavallisina pisteinä.",
+      "ruleSummary": "Saat {points} pistettä, kun tilaus on toimitettu ja {days} päivän harkinta-aika on päättynyt.",
+      "ruleFallback": "Palkinnot noudattavat tämänhetkisiä suositteluohjelman sääntöjä.",
+      "historyKicker": "Toiminta",
+      "historyTitle": "Viittaushistoria",
+      "empty": "Ensimmäinen viittauksesi näkyy täällä.",
+      "newCustomer": "Uusi asiakas",
+      "disabledTitle": "Viittauskeskus on keskeytetty",
+      "disabledDescription": "Tämä ohjelma ei ole saatavilla juuri nyt. Tilisi ja pisteesi pysyvät ennallaan.",
+      "signInTitle": "Kirjaudu sisään nähdäksesi viittauskoodisi",
+      "signInDescription": "Suosituskoodisi ja jakamislinkkisi ovat saatavilla sisäänkirjautumisen jälkeen.",
+      "signIn": "Kirjaudu sisään",
+      "loadFailed": "Viittaustietoja ei voitu ladata.",
+      "awaitingOrder": "Ensimmäistä tilausta odotellessa",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "Odottaa",
+        "ordered": "Tilaus maksettu",
+        "vesting": "Jäähtymässä",
+        "settled": "Rajattu",
+        "expired": "Vanhentunut",
+        "revoked": "Peruutettu",
+        "reversed": "Käänteinen"
+      },
+      "summaryLabel": "Suositteluyhteenveto"
+    },
+    "wishlist": {
+      "eyebrow": "Tallennetut tuotteet",
+      "title": "Toivelista",
+      "addAll": "Lisää kaikki",
+      "addToCart": "Lisää ostoskoriin",
+      "missingProduct": "Tämä tallennettu tuote tarvitsee tuotetiedot ennen ostoskoriin lisäämistä.",
+      "added": "Lisätty ostoskoriin",
+      "addedAll": "Toivelista tuotteet lisätty ostoskoriin"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "Ostoshistoria",
+      "title": "Minun tilaukseni",
+      "loading": "Ladataan tilauksia...",
+      "emptyTitle": "Ei vielä tilauksia",
+      "emptyDescription": "Valmiit ostokset näkyvät täällä toimitustietojen kera.",
+      "item": "kohde",
+      "items": "kohteita",
+      "loadingDetail": "Ladataan tilauksen tietoja...",
+      "shippingAddress": "Toimitusosoite",
+      "delivery": "Toimitus",
+      "product": "Tuote",
+      "tracking": "Seuranta",
+      "loadingTracking": "Ladataan...",
+      "viewTracking": "Näytä päivitykset",
+      "trackingUpdate": "Seurantapäivitys",
+      "afterSales": "Myynnin jälkeinen tuki",
+      "loadingAfterSales": "Ladataan...",
+      "refreshAfterSales": "Päivitä",
+      "resolution": "Resoluutio",
+      "returnTracking": "Palautuksen seuranta",
+      "afterSalesItem": "Tuote",
+      "quantity": "Määrä",
+      "reason": "Syy",
+      "description": "Kuvaus",
+      "submitting": "Lähetetään...",
+      "submitRequest": "Lähetä pyyntö",
+      "cancelling": "Perutaan...",
+      "cancel": "Peruuta tilaus",
+      "previous": "Edellinen sivu",
+      "next": "Seuraava sivu",
+      "loadFailed": "Tilauksia ei voitu ladata.",
+      "detailFailed": "Tilauksen tietoja ei voitu ladata.",
+      "afterSalesLoadFailed": "Myynnin jälkeisiä pyyntöjä ei voitu ladata.",
+      "afterSalesSubmitFailed": "Jälkimyyntipyyntöä ei voitu lähettää.",
+      "trackingFailed": "Seurantapäivitykset eivät ole vielä saatavilla.",
+      "cancelConfirm": "Perutaanko tämä tilaus?",
+      "cancelFailed": "Tätä tilausta ei voitu peruuttaa.",
       "status": {
-        "pending": "Pending"
+        "pending": "Odottaa"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "Otamme yksityisyytesi vakavasti. Kaikki yhteydet ovat salattuja ja tietosi pysyvät sinun.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "Tervetuloa takaisin! Valitse sisäänkirjautumistapa:",
+      "register": "Luo tili sekunneissa:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "tai sähköpostilla"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "Käyttäjätunnus",
+      "email": "Sähköposti",
+      "password": "Salasana",
+      "referralCode": "Viittauskoodi (valinnainen)",
+      "referralCodePlaceholder": "Syötä ystävän viittauskoodi",
+      "referralCodeHint": "Koodi otetaan käyttöön, kun kirjaudut sisään rekisteröitymisen jälkeen.",
+      "rememberMe": "Muista minut"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "Sulje kirjautumisikkuna",
+      "signIn": "Kirjaudu sisään",
+      "signUp": "Rekisteröidy",
+      "signingIn": "Kirjaudutaan sisään...",
+      "signingUp": "Ilmoittautuminen...",
+      "continueWithGoogle": "Jatka Googlella"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "Eikö sinulla ole tiliä?",
+      "hasAccount": "Onko sinulla jo tili?",
+      "signUpHere": "Rekisteröidy tästä",
+      "signInHere": "Kirjaudu sisään tästä"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "Kirjautunut sisään",
+      "loginMessage": "Tilisi tiedot on synkronoitu. Napsauta alla jatkaaksesi.",
+      "googleLoginMessage": "Google-tilisi on kirjautunut sisään ja tietosi on synkronoitu.",
+      "loginCta": "OK, palaa",
+      "registerTitle": "Tili luotu",
+      "registerMessage": "Tilisi on luotu. Napsauta alla kirjautuaksesi sisään ja palataksesi takaisin.",
+      "registerCta": "Kirjaudu sisään nyt"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
+      "passwordMin": "Salasanassa on oltava vähintään 8 merkkiä.",
+      "passwordUppercase": "Salasanassa on oltava vähintään yksi iso kirjain."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "Kirjautuminen epäonnistui. Yritä uudelleen.",
+      "registrationFailed": "Rekisteröinti epäonnistui. Yritä uudelleen.",
+      "googleLoginFailed": "Google-sisäänkirjautuminen epäonnistui. Yritä uudelleen.",
+      "googleInitFailed": "Google-sisäänkirjautumista ei voitu aloittaa. Yritä uudelleen."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "Kaikki",
+      "news": "Uutiset",
+      "wheelsbuild": "Kiekon rakentaminen"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "Blogi",
+        "intro": "Uutisia, ilmoituksia ja hyödyllisiä artikkeleita.",
+        "metaTitle": "Blogi"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "Uutiset",
+        "intro": "Tuotepäivityksiä, ilmoituksia ja lyhyitä oppaita.",
+        "metaTitle": "Blogi · Uutiset"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "Kiekon rakentaminen",
+        "intro": "Kiekon rakentamisen työvaiheet, tarkistukset ja käytännön vinkit.",
+        "metaTitle": "Blogi · Kiekon rakentaminen"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "Blogi",
+        "metaDescription": "Lue uusin artikkeli."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "Lue lisää",
+      "openArticle": "Avaa artikkeli"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "Artikkeleita ei vielä ole.",
+    "notFound": "Artikkelia ei löytynyt.",
+    "availableInOtherLanguages": "Saatavilla muilla kielillä",
+    "categoryAriaLabel": "Blogin kategoriat"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "Etusivu",
     "guides": "Oppaat",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "Blogi",
+    "pageSections": "Sivun osiot",
+    "label": "Murupolku",
+    "siteSections": "Sivuston osiot"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "Lisää suosikkeihin",
       "remove": "Poista",
       "continueShopping": "Jatka ostoksia",
-      "checkout": "Kassalle"
+      "checkout": "Siirry kassalle"
     },
     "empty": {
       "title": "Korisi on tyhjä",
@@ -306,136 +325,136 @@
       "estimatedTotal": "Arvioitu yhteensä",
       "finalShippingNote": "Lopullinen toimitus käyttää backend-tarjousta, kun olet valinnut määränpään."
     },
-    "loading": "Loading cart..."
+    "loading": "Ladataan ostoskoria..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
-      "collapse": "Pienennä chat-paneeli",
+      "close": "Sulje chat",
+      "collapse": "Tiivistä keskustelupaneeli",
       "expand": "Laajenna chat-paneeli",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
+      "closeHistory": "Sulje selaushistoria",
+      "backToWelcome": "Takaisin tervetuloa",
+      "switchToChat": "Vaihda chattiin",
+      "contactViaWhatsApp": "Ota yhteyttä WhatsAppin kautta",
       "whatsapp": "WhatsApp",
-      "email": "Email"
+      "email": "Sähköposti"
+    },
+    "attachments": {
+      "title": "Lisää keskusteluun",
+      "open": "Lisää liite tai viite",
+      "photoLibrary": "Lähetä puhelimen kuva",
+      "camera": "Ota valokuva",
+      "order": "Lähetä tilaus",
+      "product": "Lähetä tuote"
+    },
+    "productPicker": {
+      "title": "Valitse tuote",
+      "description": "Etsi tuote ja lisää se viestiisi.",
+      "placeholder": "Hae tuotteita...",
+      "search": "Etsi",
+      "searching": "Haetaan...",
+      "clear": "Tyhjennä haku",
+      "collapse": "Sulje tuotevalitsin",
+      "empty": "Kirjoita hakuun tuotteen nimi, SKU tai avainsana.",
+      "noResults": "Tuotteita ei löytynyt.",
+      "error": "Tuotehaku epäonnistui. Yritä uudelleen.",
+      "send": "Lähetä tuote",
+      "select": "Valitse tuote"
+    },
+    "productDraft": {
+      "selected": "Valittu tuote",
+      "remove": "Poista valittu tuote"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "Asiakaspalvelija",
+      "customer": "Asiakas",
+      "unknown": "Tuntematon"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "Selaushistoria"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "asiakastuen chat",
+      "title": "Hei!",
+      "description": "Keskustele tiimimme kanssa, seuraa tilauksiasi tai etsi vastauksia usein kysytyistä kysymyksistämme.",
+      "onlineTeam": "Verkkotukiryhmä",
+      "onlineSummary": "{count} {agentLabel} verkossa · Tiimimme vastaa yleensä muutamassa minuutissa.",
+      "agentSingular": "asiakaspalvelija",
+      "agentPlural": "asiakaspalvelijat",
+      "startCta": "Aloita – Chat, Tilaukset ja UKK",
+      "continueCta": "Jatka — Chat, tilaukset ja usein kysytyt kysymykset"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "verkossa",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "Yhteensopivuus, tekniset tiedot, asetukset ja vianetsintä",
+        "afterSales": "Tilausten seuranta, takuu, palautukset ja oston jälkeinen apu",
+        "sales": "Ennakkomyyntiä koskevat kysymykset, hinnat ja tarjoukset",
+        "default": "Keskustele tiimimme kanssa saadaksesi apua ja ohjeita"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "verkossa",
+        "busy": "Varattu",
+        "away": "Poissa",
+        "offline": "Offline-tilassa"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "Keskustelut",
+      "emptyConversations": "Ei vielä keskusteluja",
+      "noMessages": "Ei viestejä",
+      "refreshConversations": "Päivitä keskustelut",
+      "backToList": "Takaisin keskusteluluetteloon",
+      "messagePlaceholder": "Kirjoita viesti...",
+      "justNow": "Juuri nyt"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "Keskustelu"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "Keskustelu",
+      "products": "Tuotteet",
+      "orders": "Tilaukset",
+      "test": "Testiraportti",
+      "tire": "Rengas",
+      "faq": "Usein kysytyt kysymykset",
+      "warranty": "Takuu",
+      "member": "jäsen",
+      "calculator": "Laskin"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "Valmistettu tilauksesta",
+      "stock": "Varastossa",
+      "mixed": "Sekalainen toteutus",
+      "production": "Tuotanto",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "Ei sovellu",
+        "notStarted": "Tuotantoa odotellessa",
+        "started": "Tuotannossa",
+        "completed": "Tuotanto valmis",
+        "cancelled": "Tuotanto peruttu"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "Tuotanto aloitettu",
+      "productionCompletedAt": "Tuotanto valmis",
+      "signatureRequired": "Allekirjoitus vaaditaan toimituksen yhteydessä",
+      "items": "kohteita",
+      "item": "kohde",
+      "loading": "Ladataan tilauksia...",
+      "empty": "Ei vielä tilauksia",
+      "confirm": "Vahvista tilaus tuella"
+    },
+    "transfer": {
+      "title": "Siirrä keskustelu",
+      "targetAgentLabel": "Kohdeagentti*",
+      "targetAgentPlaceholder": "Valitse agentti",
+      "noteLabel": "Siirtomuistio (valinnainen)",
+      "notePlaceholder": "Esimerkiksi: Asiakas tarvitsee teknistä tukea...",
+      "cancel": "Peruuta",
+      "transferring": "Siirretään...",
+      "confirm": "Vahvista siirto",
+      "alertSelectAgent": "Valitse edustaja, jolle tämä keskustelu siirretään.",
+      "alertCurrentAgent": "Et voi siirtää keskustelua nykyiselle edustajalle.",
+      "alertSuccess": "Keskustelu siirrettiin asiakaspalvelijalle {agent}.",
+      "alertFailed": "Siirto epäonnistui.",
+      "alertRetry": "Siirto epäonnistui. Yritä myöhemmin uudelleen.",
+      "requestFailed": "Siirtopyyntö epäonnistui"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "Jaa",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "Ladataan...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "Kategoriat",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "Usein kysytyt kysymykset",
         "pages": "Sivut",
         "blog": "Blogi",
-        "productsDescription": "Etsi tuotteita nimen tai hakusanan avulla.",
+        "productsDescription": "Selaa kategorioita tai suodata koon, ajotyylin ja yhteensopivuuden mukaan.",
         "faqDescription": "Etsi vastauksia usein kysyttyihin kysymyksiin.",
         "pagesDescription": "Etsi sivuja otsikon, hakusanan tai URL-osoitteen perusteella.",
         "blogDescription": "Selaa blogiartikkeleita ja aiheita."
@@ -1516,28 +1535,32 @@
     "editLastStep": "Tarkista viimeinen vaihe"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "Edelliset suositellut tuotteet",
+    "next": "Seuraavat suositellut tuotteet",
+    "title": "Suositellut tuotteet",
+    "empty": "Ei suosituksia vielä",
+    "shopTitle": "Suositellut tuotteet",
+    "productDetailTitle": "Saatat pitää myös näistä"
   },
   "search": {
     "placeholder": "Hae...",
     "button": "Hae",
     "popularTitle": "Suositut haut",
     "popularAriaLabel": "Suositut haut",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "Suositellut tuotteet",
+    "recommendedProductsTitle": "Aloita suosituista valinnoista",
+    "recommendedCategoriesTitle": "Selaa tyypin mukaan"
   },
   "shopCategoryMenu": {
     "ariaLabel": "Kaupan kategoriat",
     "children": "Alaluokat",
     "loading": "Ladataan kategorioita...",
     "all": "Kaikki",
-    "empty": "No shop categories are available yet."
+    "productFilter": "Tuotesuodatin",
+    "empty": "No shop categories are available yet.",
+    "view": "Näytä",
+    "item": "alaluokka",
+    "items": "alaluokkaa"
   },
   "shopPage": {
     "categoryRailLabel": "Kaupan kategorianavigointi",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Suodata kiekkosettejä, vanteita ja napoja",
+      "description": "Valitse kategoria, kiekon koko tai ajotyyli löytääksesi sopivat tuotteet.",
+      "loading": "Ladataan tuotesuodattimia…",
+      "loadFailed": "Tuotesuodattimien lataaminen epäonnistui.",
+      "retry": "Yritä uudelleen",
+      "reset": "Tyhjennä suodattimet",
+      "directSearch": "Hae suoraan",
+      "viewResults": "Hae sopivia tuotteita",
+      "wheelSize": "Kiekon koko",
+      "wheelSizeHint": "Valitse sama koko molempiin kiekkoihin tai määritä etu- ja takakiekko erikseen.",
+      "sameFrontRear": "Edessä ja takana sama koko",
+      "frontWheelSize": "Etukiekko",
+      "rearWheelSize": "Takakiekko",
+      "ridingUse": "Ajotyyli",
+      "compatibility": "Yhteensopivuus",
+      "tubelessSupport": "Sisärenkaaton yhteensopivuus",
+      "tubelessSupported": "Sopii sisärenkaattomaan käyttöön",
+      "selected": "Valittu",
+      "notSure": "En ole varma",
+      "fields": {
+        "frontAxle": "Etuakseli",
+        "rearAxle": "Taka-akseli",
+        "brakeInterface": "Jarrukiinnitys",
+        "freehubBody": "Vapaaratasrunko"
+      },
+      "empty": "Tälle kategorialle ei ole vielä suodattimia.",
+      "ridingUseLabels": {
+        "allMountain": "All-mountain-maastopyöräily",
+        "bmx": "BMX",
+        "crossCountry": "Maastopyöräilyn XC",
+        "cyclocross": "Cyclocross",
+        "dirtJump": "Dirt jump",
+        "downhill": "Maastopyöräilyn DH",
+        "enduro": "Enduro-maastopyöräily",
+        "fatBike": "Läskipyöräily",
+        "foldingBike": "Taittopyörä",
+        "gravel": "Gravel-pyöräily",
+        "road": "Maantiepyöräily",
+        "snow": "Lumipyöräily",
+        "touringBikepacking": "Retkipyöräily / bikepacking",
+        "trail": "Trail-maastopyöräily",
+        "track": "Rata-ajo",
+        "triathlonTimeTrial": "Triathlon / aika-ajo",
+        "trials": "Trial",
+        "urbanCommuting": "Kaupunkipyöräily"
+      },
+      "addWheelSize": "Lisää koko",
+      "wheelsetsCategory": "Kiekkosetit"
     }
   },
   "spokeCalculator": {
@@ -1729,10 +1802,10 @@
     }
   },
   "wishlistDrawer": {
-    "title": "Suosikit",
+    "title": "Toivelista",
     "subtitle": "Suosikkeihin lisäämäsi tuotteet näkyvät täällä.",
     "closeAriaLabel": "Sulje suosikit",
-    "loading": "Ladataan suosikkeja...",
+    "loading": "Ladataan toivelistaa...",
     "productImageAlt": "Tuotekuva",
     "productFallback": "Tuote",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Jaa chatissa",
       "remove": "Poista"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "UUTISIA VERSTAALTA",
+      "title": "Verstaan muistiinpanot",
+      "description": "Käytännön havaintoja kokoonpanosta, korjauksista, mittauksista ja yhteensopivuudesta suoraan verstaalta.",
+      "metaTitle": "Verstaan uutisvirta | Verstaan muistiinpanot",
+      "metaDescription": "Käytännön havaintoja kokoonpanosta, korjauksista, mittauksista ja yhteensopivuudesta verstaalta."
+    },
+    "states": {
+      "unavailable": "Verstaan muistiinpanot eivät ole tilapäisesti saatavilla.",
+      "loading": "Ladataan verstaan muistiinpanoja...",
+      "empty": "Verstaan muistiinpanoja ei ole vielä julkaistu.",
+      "upToDate": "Olet ajan tasalla."
+    },
+    "actions": {
+      "retry": "Yritä uudelleen",
+      "loadMore": "Lataa lisää muistiinpanoja",
+      "loadingMore": "Ladataan..."
+    },
+    "accessibility": {
+      "feed": "Verstaan muistiinpanot",
+      "topics": "Kirjoituksen aiheet"
+    },
+    "entry": {
+      "mentionedOrUsed": "Mainittu / käytetty",
+      "workshopPhoto": "Kuva verstaalta"
+    },
+    "lightbox": {
+      "label": "Kuva verstaalta",
+      "close": "Sulje",
+      "previousPhoto": "Edellinen kuva",
+      "nextPhoto": "Seuraava kuva"
     }
   }
 }

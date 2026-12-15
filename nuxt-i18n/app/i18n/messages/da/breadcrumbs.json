@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "Hjem",
   "guides": "Vejledninger",
   "blog": "Blog",
-  "pageSections": "Page sections"
+  "pageSections": "Sidens sektioner",
+  "label": "Brødkrummenavigation",
+  "siteSections": "Webstedets sektioner"
 }

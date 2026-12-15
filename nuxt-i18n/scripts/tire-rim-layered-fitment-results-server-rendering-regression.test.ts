@@ -298,8 +298,8 @@ try {
   assert.doesNotMatch(readSingleRenderedSectionText(knownTire, 'tire-rim-layered-results__reference'), /WTB/)
 
   for (const [profile, expectedWidth, expectedRange, expectedSource] of [
-    ['mtb_xc_trail', '67mm', '58-83 mm', 'ENVE'],
-    ['mtb_plus', '71mm', '58-83 mm', 'Stan’s'],
+    ['mtb_xc_trail', '67mm ≈ 67C', '58-83 mm', 'ENVE'],
+    ['mtb_plus', '71mm ≈ 71C', '58-83 mm', 'Stan’s'],
   ] as const) {
     const knownRim = await renderLayeredFitmentWithRealChineseMessages(createKnownHooklessRimDisplayFixture(profile))
     assert.equal(readSingleRenderedSectionText(knownRim, 'tire-rim-layered-results__value'), expectedWidth)
@@ -329,7 +329,7 @@ try {
   assert.match(readSingleRenderedSectionText(independentSources, 'tire-rim-layered-results__normal'), /58-83 mm/)
 
   const exactPairing = await renderLayeredFitmentWithRealChineseMessages(createEnteredHooklessMountainPairingDisplayFixture())
-  assert.equal(readSingleRenderedSectionText(exactPairing, 'tire-rim-layered-results__value'), '67mm')
+  assert.equal(readSingleRenderedSectionText(exactPairing, 'tire-rim-layered-results__value'), '67mm ≈ 67C')
   assert.match(readSingleRenderedSectionText(exactPairing, 'tire-rim-layered-results__best'), /车圈内宽 35 mm · 胎宽 67 mm/)
   assert.match(readSingleRenderedSectionText(exactPairing, 'tire-rim-layered-results__normal'), /外胎宽度范围\s*58-83 mm/)
   assert.match(readSingleRenderedSectionText(exactPairing, 'tire-rim-layered-results__entered'), /车圈内宽 35 mm · 胎宽 84 mm/)
@@ -398,7 +398,7 @@ try {
   reviewedFatRim.recommendedFitmentTireWidthRange = { min: 97, max: 114 }
   reviewedFatRim.rimOuterWidthEstimate = { rimInnerWidthMm: 85, wallThicknessPerSideEstimateMm: 3, rimOuterWidthEstimateMm: 91 }
   const reviewedFatRecommendation = await renderLayeredFitmentWithRealChineseMessages(reviewedFatRim)
-  assert.equal(readSingleRenderedSectionText(reviewedFatRecommendation, 'tire-rim-layered-results__value'), '105mm')
+  assert.equal(readSingleRenderedSectionText(reviewedFatRecommendation, 'tire-rim-layered-results__value'), '105mm ≈ 105C')
   assert.match(readSingleRenderedSectionText(reviewedFatRecommendation, 'tire-rim-layered-results__normal'), /96-132 mm/)
   assert.doesNotMatch(readRenderedElementText(reviewedFatRecommendation), /105%/)
 

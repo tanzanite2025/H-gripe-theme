@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
+    "close": "Tutup sembang",
     "collapse": "Runtuhkan panel sembang",
     "expand": "Kembangkan panel sembang",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
+    "closeHistory": "Tutup sejarah penyemakan imbas",
+    "backToWelcome": "Kembali menyambut",
+    "switchToChat": "Tukar kepada sembang",
+    "contactViaWhatsApp": "Hubungi melalui WhatsApp",
     "whatsapp": "WhatsApp",
-    "email": "Email"
+    "email": "E-mel"
+  },
+  "attachments": {
+    "title": "Tambahkan pada sembang",
+    "open": "Tambah lampiran atau rujukan",
+    "photoLibrary": "Hantar imej telefon",
+    "camera": "Ambil gambar",
+    "order": "Hantar pesanan",
+    "product": "Hantar produk"
+  },
+  "productPicker": {
+    "title": "Pilih produk",
+    "description": "Cari produk dan tambahkannya pada mesej anda.",
+    "placeholder": "Cari produk...",
+    "search": "Cari",
+    "searching": "Mencari...",
+    "clear": "Kosongkan carian",
+    "collapse": "Tutup pemilih produk",
+    "empty": "Masukkan nama produk, SKU atau kata kunci untuk mencari.",
+    "noResults": "Tiada produk ditemui.",
+    "error": "Carian produk gagal. Sila cuba lagi.",
+    "send": "Hantar produk",
+    "select": "Pilih produk"
+  },
+  "productDraft": {
+    "selected": "Produk terpilih",
+    "remove": "Alih keluar produk yang dipilih"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "Petugas khidmat pelanggan",
+    "customer": "Pelanggan",
+    "unknown": "Tidak diketahui"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "Sejarah menyemak imbas"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "sembang sokongan pelanggan",
+    "title": "Hai!",
+    "description": "Sembang dengan pasukan kami, jejak pesanan anda atau cari jawapan dalam Soalan Lazim kami.",
+    "onlineTeam": "Pasukan sokongan dalam talian",
+    "onlineSummary": "{count} {agentLabel} dalam talian · Pasukan kami biasanya membalas dalam beberapa minit.",
+    "agentSingular": "petugas khidmat pelanggan",
+    "agentPlural": "petugas khidmat pelanggan",
+    "startCta": "Mula — Sembang, Pesanan & Soalan Lazim",
+    "continueCta": "Teruskan — Sembang, Pesanan & Soalan Lazim"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "dalam talian",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "Keserasian, spesifikasi, persediaan dan penyelesaian masalah",
+      "afterSales": "Penjejakan pesanan, jaminan, pemulangan dan bantuan selepas pembelian",
+      "sales": "Soalan pra-jualan, harga dan sebut harga",
+      "default": "Berbual dengan pasukan kami untuk mendapatkan bantuan dan bimbingan"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "dalam talian",
+      "busy": "Sibuk",
+      "away": "Tiada",
+      "offline": "Luar talian"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "Perbualan",
+    "emptyConversations": "Tiada perbualan lagi",
+    "noMessages": "Tiada mesej",
+    "refreshConversations": "Muat semula perbualan",
+    "backToList": "Kembali ke senarai perbualan",
+    "messagePlaceholder": "Taip mesej...",
+    "justNow": "tadi"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "Sembang"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "Sembang",
+    "products": "Produk",
+    "orders": "Pesanan",
+    "test": "Laporan ujian",
+    "tire": "tayar",
+    "faq": "Soalan lazim",
+    "warranty": "Waranti",
+    "member": "Ahli",
+    "calculator": "Kalkulator"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "Dibuat mengikut pesanan",
+    "stock": "Dalam stok",
+    "mixed": "Pemenuhan bercampur",
+    "production": "Pengeluaran",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "Tidak berkenaan",
+      "notStarted": "Menunggu pengeluaran",
+      "started": "Dalam pengeluaran",
+      "completed": "Pengeluaran selesai",
+      "cancelled": "Pengeluaran dibatalkan"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "Pengeluaran bermula",
+    "productionCompletedAt": "Pengeluaran selesai",
+    "signatureRequired": "Tandatangan diperlukan semasa penghantaran",
+    "items": "barang",
+    "item": "barang",
+    "loading": "Memuatkan pesanan...",
+    "empty": "Tiada pesanan lagi",
+    "confirm": "Sahkan pesanan dengan sokongan"
+  },
+  "transfer": {
+    "title": "Pindahkan perbualan",
+    "targetAgentLabel": "Ejen sasaran *",
+    "targetAgentPlaceholder": "Pilih ejen",
+    "noteLabel": "Nota pemindahan (pilihan)",
+    "notePlaceholder": "Contohnya: pelanggan memerlukan sokongan teknikal...",
+    "cancel": "Batal",
+    "transferring": "Memindahkan...",
+    "confirm": "Sahkan pemindahan",
+    "alertSelectAgent": "Pilih ejen untuk memindahkan perbualan ini.",
+    "alertCurrentAgent": "Anda tidak boleh memindahkan perbualan kepada ejen semasa.",
+    "alertSuccess": "Perbualan dipindahkan ke {agent}.",
+    "alertFailed": "Pemindahan gagal.",
+    "alertRetry": "Pemindahan gagal. Sila cuba lagi kemudian.",
+    "requestFailed": "Permintaan pemindahan gagal"
   }
 }

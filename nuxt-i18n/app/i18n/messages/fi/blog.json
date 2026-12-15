@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Kaikki",
+    "news": "Uutiset",
+    "wheelsbuild": "Kiekon rakentaminen"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "Blogi",
+      "intro": "Uutisia, ilmoituksia ja hyödyllisiä artikkeleita.",
+      "metaTitle": "Blogi"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Uutiset",
+      "intro": "Tuotepäivityksiä, ilmoituksia ja lyhyitä oppaita.",
+      "metaTitle": "Blogi · Uutiset"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Kiekon rakentaminen",
+      "intro": "Kiekon rakentamisen työvaiheet, tarkistukset ja käytännön vinkit.",
+      "metaTitle": "Blogi · Kiekon rakentaminen"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "Blogi",
+      "metaDescription": "Lue uusin artikkeli."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Lue lisää",
+    "openArticle": "Avaa artikkeli"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Artikkeleita ei vielä ole.",
+  "notFound": "Artikkelia ei löytynyt.",
+  "availableInOtherLanguages": "Saatavilla muilla kielillä",
+  "categoryAriaLabel": "Blogin kategoriat"
 }

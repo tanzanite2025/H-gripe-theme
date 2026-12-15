@@ -53,10 +53,18 @@ func (s *ProductService) ConfigureProductRidingUseCatalogRepository(repo *reposi
 }
 
 func (s *ProductService) ProductRidingUseLabelMap(locale string) (map[string]string, error) {
+	return s.productRidingUseLabelMap(locale, true)
+}
+
+func (s *ProductService) ProductEnabledRidingUseFilterOptionLabelMap(locale string) (map[string]string, error) {
+	return s.productRidingUseLabelMap(locale, false)
+}
+
+func (s *ProductService) productRidingUseLabelMap(locale string, includeDisabled bool) (map[string]string, error) {
 	if s == nil || s.productRidingUseRepo == nil {
 		return nil, errors.New("product riding-use catalog repository is not configured")
 	}
-	items, err := s.productRidingUseRepo.List(true)
+	items, err := s.productRidingUseRepo.List(includeDisabled)
 	if err != nil {
 		return nil, err
 	}

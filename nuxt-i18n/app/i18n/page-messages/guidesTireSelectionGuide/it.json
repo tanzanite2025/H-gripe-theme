@@ -1,0 +1,74 @@
+{
+  "title": "Come scegliere uno pneumatico da bici",
+  "summary": "Controlla prima la compatibilità tra cerchio e pneumatico. Definisci un intervallo di larghezza sicuro, poi scegli tipo e modello.",
+  "results": {
+    "bestFitmentAeroNote": "Riferimento aerodinamico per pneumatici più stretti, non un’approvazione di montaggio per un modello specifico.",
+    "bestFitmentGeneralNote": "Larghezza suggerita in base a misura e utilizzo. Verifica la compatibilità esatta con il produttore.",
+    "normalRangeNote": "L’intervallo non significa che ogni larghezza sia adatta a ogni bici. I pneumatici stretti sono adatti all’asfalto, quelli larghi migliorano il comfort. Controlla limiti e spazio del telaio."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Conosci larghezza interna e tipo di bordo del cerchio",
+      "widthGuidance": "La larghezza interna influenza forma e sostegno laterale. Uno pneumatico stretto offre meno sostegno; uno troppo largo può essere instabile e toccare il telaio.",
+      "systemGuidance": "Il gancio dei cerchi TC trattiene il tallone. I cerchi TSS senza gancio richiedono pneumatici approvati e limiti specifici di larghezza e pressione.",
+      "mismatchGuidance": "Usa il risultato per scegliere una larghezza iniziale, poi verifica i modelli esatti. L’intervallo non garantisce la compatibilità con ogni bici.",
+      "calculatorTitle": "Calcola la larghezza in base alla larghezza interna del cerchio",
+      "calculatorDescription": "Scegli larghezza interna e tipo di cerchio per vedere la misura consigliata e l’intervallo normale.",
+      "detailsAction": "Vedi il calcolo completo"
+    },
+    "unsureRim": {
+      "title": "Non conosci la larghezza del cerchio",
+      "description": "Contatta l’assistenza per confermare modello e larghezza interna prima di scegliere lo pneumatico.",
+      "action": "Contatta l’assistenza"
+    },
+    "haveTire": {
+      "title": "Hai già uno pneumatico",
+      "description": "Leggi la marcatura ETRTO. In 32-622, 32 indica la larghezza nominale e 622 il diametro della sede del tallone. La guida spiega anche le misure in pollici e francesi.",
+      "action": "Consulta le misure"
+    },
+    "computer": {
+      "title": "Hai uno pneumatico e devi impostare il ciclocomputer",
+      "description": "Consulta la circonferenza di riferimento. Per più precisione, misura un giro completo con il peso del ciclista.",
+      "action": "Vedi la guida alla circonferenza"
+    },
+    "tubelessInstallation": {
+      "title": "Come si monta uno pneumatico tubeless?",
+      "description": "Segui i passaggi per nastro, valvola, sigillante e gonfiaggio.",
+      "action": "Vedi i passaggi di montaggio"
+    }
+  },
+  "checklist": {
+    "title": "Quattro passaggi per scegliere",
+    "description": "Conferma larghezza e diametro della ruota, poi controlla sistema, spazio del telaio e battistrada.",
+    "steps": {
+      "size": {
+        "title": "Conferma la misura",
+        "description": "Usa larghezza interna e tipo di bordo per scegliere la misura. Controlla anche il BSD, ad esempio 622 o 584 mm.",
+        "action": "Usa il calcolatore sopra"
+      },
+      "system": {
+        "title": "Scegli il sistema dello pneumatico",
+        "description": "Sui cerchi con gancio, scegli camera o tubeless secondo il produttore. I cerchi senza gancio richiedono uno pneumatico compatibile.",
+        "action": "Consulta i sistemi",
+        "installationAction": "Montaggio tubeless"
+      },
+      "clearance": {
+        "title": "Misura lo spazio del telaio",
+        "description": "Controlla foderi, zona dietro al movimento centrale e forcella. Considera inizialmente 4–6 mm per lato e verifica i limiti del produttore.",
+        "action": "Vedi la guida allo spazio"
+      },
+      "tread": {
+        "title": "Scegli il battistrada in base al percorso",
+        "description": "Usa battistrada liscio o semi-liscio su asfalto e più grip su ghiaia e sentieri. Regola la pressione in base a carico e terreno, rispettando i limiti.",
+        "action": "Esplora i modelli",
+        "pressureAction": "Stima la pressione"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Altri strumenti per pneumatici",
+    "clearance": "Controlla lo spazio del telaio",
+    "computer": "Imposta la circonferenza"
+  },
+  "seoDescription": "Scegli la larghezza in base a larghezza interna e tipo di bordo del cerchio. Poi controlla misura ruota, sistema, spazio del telaio, battistrada e pressione."
+}

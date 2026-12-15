@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Alle",
+    "news": "Neuigkeiten",
+    "wheelsbuild": "Laufradbau"
   },
   "pages": {
     "all": {
       "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
+      "intro": "Neuigkeiten, Ankündigungen und hilfreiche Artikel.",
       "metaTitle": "Blog"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Neuigkeiten",
+      "intro": "Produktneuheiten, Ankündigungen und kurze Ratgeber.",
+      "metaTitle": "Blog · Neuigkeiten"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Laufradbau",
+      "intro": "Abläufe, Prüfungen und praktische Tipps zum Laufradbau.",
+      "metaTitle": "Blog · Laufradbau"
     },
     "detail": {
       "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaDescription": "Lesen Sie unseren neuesten Artikel."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Mehr lesen",
+    "openArticle": "Artikel lesen"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Noch keine Artikel vorhanden.",
+  "notFound": "Artikel nicht gefunden.",
+  "availableInOtherLanguages": "In weiteren Sprachen verfügbar",
+  "categoryAriaLabel": "Blogkategorien"
 }

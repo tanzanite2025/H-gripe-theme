@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "私たちはあなたのプライバシーを重視しています。すべての接続は暗号化され、データはあなたのもののままになります。",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "おかえりなさい！サインインする方法を選択します。",
+    "register": "数秒でアカウントを作成できます:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "またはメールで"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "ユーザー名",
+    "email": "電子メール",
+    "password": "パスワード",
+    "referralCode": "紹介コード（オプション）",
+    "referralCodePlaceholder": "友達の紹介コードを入力してください",
+    "referralCodeHint": "コードは登録後のサインイン時に適用されます。",
+    "rememberMe": "私を覚えていてください"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "サインインダイアログを閉じる",
+    "signIn": "サインイン",
+    "signUp": "サインアップ",
+    "signingIn": "サインイン中...",
+    "signingUp": "サインアップ中...",
+    "continueWithGoogle": "Google を続ける"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "アカウントをお持ちでない場合は、",
+    "hasAccount": "すでにアカウントをお持ちですか?",
+    "signUpHere": "ここから登録してください",
+    "signInHere": "ここにサインインしてください"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "サインインしました",
+    "loginMessage": "アカウントデータが同期されました。続行するには以下をクリックしてください。",
+    "googleLoginMessage": "Google アカウントはサインインしており、データは同期されています。",
+    "loginCta": "はい、戻ります",
+    "registerTitle": "アカウントが作成されました",
+    "registerMessage": "アカウントが作成されました。以下をクリックしてサインインして戻ります。",
+    "registerCta": "今すぐサインイン"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "有効な電子メール アドレスを入力してください。",
+    "passwordMin": "パスワードは 8 文字以上である必要があります。",
+    "passwordUppercase": "パスワードには少なくとも 1 つの大文字が含まれている必要があります。"
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "ログインに失敗しました。もう一度試してください。",
+    "registrationFailed": "登録に失敗しました。もう一度試してください。",
+    "googleLoginFailed": "Google サインインに失敗しました。もう一度試してください。",
+    "googleInitFailed": "Google サインインを開始できませんでした。もう一度試してください。"
   }
 }

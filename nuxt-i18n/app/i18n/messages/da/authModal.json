@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Vi tager dit privatliv alvorligt. Alle forbindelser er krypteret, og dine data forbliver dine.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Velkommen tilbage! Vælg en metode til at logge på:",
+    "register": "Opret en konto på få sekunder:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "eller med e-mail"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Brugernavn",
+    "email": "E-mail",
+    "password": "Adgangskode",
+    "referralCode": "Henvisningskode (valgfrit)",
+    "referralCodePlaceholder": "Indtast en vens henvisningskode",
+    "referralCodeHint": "Koden anvendes, når du logger ind efter registrering.",
+    "rememberMe": "Husk mig"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Luk login-dialogen",
+    "signIn": "Log ind",
+    "signUp": "Tilmeld dig",
+    "signingIn": "Logger ind...",
+    "signingUp": "Tilmelder dig...",
+    "continueWithGoogle": "Fortsæt med Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Har du ikke en konto?",
+    "hasAccount": "Har du allerede en konto?",
+    "signUpHere": "Tilmeld dig her",
+    "signInHere": "Log ind her"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Logget ind",
+    "loginMessage": "Dine kontodata er blevet synkroniseret. Klik nedenfor for at fortsætte.",
+    "googleLoginMessage": "Din Google-konto er logget ind, og dine data er blevet synkroniseret.",
+    "loginCta": "OK, vend tilbage",
+    "registerTitle": "Konto oprettet",
+    "registerMessage": "Din konto er blevet oprettet. Klik nedenfor for at logge ind og vende tilbage.",
+    "registerCta": "Log ind nu"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Indtast venligst en gyldig e-mailadresse.",
+    "passwordMin": "Adgangskoden skal være på mindst 8 tegn.",
+    "passwordUppercase": "Adgangskoden skal indeholde mindst ét stort bogstav."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Login mislykkedes. Prøv venligst igen.",
+    "registrationFailed": "Registreringen mislykkedes. Prøv venligst igen.",
+    "googleLoginFailed": "Google-login mislykkedes. Prøv venligst igen.",
+    "googleInitFailed": "Google-login kunne ikke startes. Prøv venligst igen."
   }
 }

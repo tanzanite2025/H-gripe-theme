@@ -119,8 +119,11 @@ type StorefrontRouteManifestRoute struct {
 	// route-catalog and sitemap discovery. An empty list keeps the historical
 	// behavior of generating every enabled locale.
 	SitemapLocales []string `json:"sitemap_locales,omitempty"`
-	IsAlias        bool     `json:"is_alias"`
-	IsSearchable   bool     `json:"is_searchable"`
-	IsCheckable    bool     `json:"is_checkable"`
-	IsIndexable    bool     `json:"is_indexable"`
+	// FAQLocales exposes translated FAQ records without adding those locales to
+	// public route-catalog and sitemap discovery.
+	FAQLocales   []string `json:"faq_locales,omitempty"`
+	IsAlias      bool     `json:"is_alias"`
+	IsSearchable bool     `json:"is_searchable"`
+	IsCheckable  bool     `json:"is_checkable"`
+	IsIndexable  bool     `json:"is_indexable"`
 }

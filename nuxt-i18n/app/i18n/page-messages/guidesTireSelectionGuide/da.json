@@ -1,0 +1,74 @@
+{
+  "title": "Sådan vælger du et cykeldæk",
+  "summary": "Start med at kontrollere, om fælg og dæk passer sammen. Find et sikkert dækbreddeområde, og vælg derefter dæktype og model.",
+  "results": {
+    "bestFitmentAeroNote": "Aerodynamisk reference for smallere dæk, ikke en godkendelse af en bestemt model.",
+    "bestFitmentGeneralNote": "Et breddeforslag ud fra størrelse og brug. Bekræft den præcise model hos producenten.",
+    "normalRangeNote": "Området betyder ikke, at alle bredder passer til alle cykler. Smalle dæk passer til asfalt, brede giver mere komfort. Kontrollér systemgrænser og stelafstand."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Kend fælgens indvendige bredde og kanttype",
+      "widthGuidance": "Fælgens indvendige bredde påvirker dækkets form og sidestøtte. Et smalt dæk giver mindre støtte, mens et for bredt dæk kan føles ustabilt og ramme stellet.",
+      "systemGuidance": "Kroge på TC-fælge fastholder dækket. TSS-fælge uden kroge kræver et godkendt dæk og særlige grænser for bredde og tryk.",
+      "mismatchGuidance": "Brug resultatet til at vælge en bredde, og kontrollér derefter de konkrete dæk- og fælgmodeller. Området garanterer ikke alle cykelkombinationer.",
+      "calculatorTitle": "Find dækbredde ud fra fælgens indvendige bredde",
+      "calculatorDescription": "Vælg indvendig bredde og fælgtype for at se anbefalet bredde og normalt område.",
+      "detailsAction": "Vis hele beregningen"
+    },
+    "unsureRim": {
+      "title": "Usikker på fælgens bredde",
+      "description": "Kontakt support for at få bekræftet fælgmodel og indvendig bredde, før du vælger dæk.",
+      "action": "Kontakt support"
+    },
+    "haveTire": {
+      "title": "Du har allerede et dæk",
+      "description": "Læs ETRTO-mærkningen. I 32-622 er 32 den nominelle bredde, og 622 er dækkets sædediameter. Guiden forklarer også tomme- og franske mål.",
+      "action": "Læs om dækstørrelser"
+    },
+    "computer": {
+      "title": "Du har et dæk og skal indstille cykelcomputeren",
+      "description": "Se dækkets omkredsreference. Mål en hel hjulomdrejning med rytterbelastning for et mere præcist resultat.",
+      "action": "Vis omkredsguiden"
+    },
+    "tubelessInstallation": {
+      "title": "Sådan monterer du et slangeløst dæk",
+      "description": "Følg trinnene for fælgbånd, ventil, tætningsvæske og oppumpning.",
+      "action": "Vis monteringstrin"
+    }
+  },
+  "checklist": {
+    "title": "Fire trin til valg af dæk",
+    "description": "Bekræft bredde og hjuldiameter, og kontrollér derefter dæktype, stelafstand og mønster.",
+    "steps": {
+      "size": {
+        "title": "Bekræft størrelsen",
+        "description": "Brug fælgens indvendige bredde og kanttype til at vælge dækbredde. Kontrollér også hjullets BSD, fx 622 eller 584 mm.",
+        "action": "Brug beregneren ovenfor"
+      },
+      "system": {
+        "title": "Vælg dæksystem",
+        "description": "På fælge med kroge vælges slange- eller slangeløst dæk efter producentens anvisninger. Krogfri fælge kræver et godkendt dæk.",
+        "action": "Læs om dæksystemer",
+        "installationAction": "Montering af slangeløst dæk"
+      },
+      "clearance": {
+        "title": "Mål stelafstanden",
+        "description": "Kontrollér kædestag, området bag krankboksen og forgaflen. Brug først 4–6 mm på hver side som reference, og kontrollér producentens grænser.",
+        "action": "Vis afstandsguiden"
+      },
+      "tread": {
+        "title": "Vælg mønster efter ruten",
+        "description": "Brug glat eller let mønster på asfalt og mere greb på grus og spor. Indstil trykket efter belastning og underlag inden for dækkets og fælgens grænser.",
+        "action": "Find dækmodeller",
+        "pressureAction": "Beregn dæktryk"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Andre dækværktøjer",
+    "clearance": "Kontrollér stelafstand",
+    "computer": "Indstil omkreds"
+  },
+  "seoDescription": "Vælg dækbredde ud fra fælgens indvendige bredde og kanttype. Kontrollér derefter hjulstørrelse, dæktype, stelafstand, mønster og tryk."
+}

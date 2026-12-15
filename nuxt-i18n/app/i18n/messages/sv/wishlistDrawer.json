@@ -2,7 +2,7 @@
   "title": "Önskelista",
   "subtitle": "Produkter du lägger till i önskelistan visas här.",
   "closeAriaLabel": "Stäng önskelista",
-  "loading": "Laddar önskelista...",
+  "loading": "Laddar önskelistan...",
   "productImageAlt": "Produktbild",
   "productFallback": "Produkt",
   "empty": {

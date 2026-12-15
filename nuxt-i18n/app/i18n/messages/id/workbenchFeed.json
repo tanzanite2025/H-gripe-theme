@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "KABAR BENGKEL",
+    "title": "Catatan bengkel",
+    "description": "Catatan langsung dari bengkel tentang perakitan, perbaikan, pengukuran, dan kesesuaian.",
+    "metaTitle": "Feed bengkel | Catatan bengkel",
+    "metaDescription": "Catatan langsung dari bengkel tentang perakitan, perbaikan, pengukuran, dan kesesuaian."
+  },
+  "states": {
+    "unavailable": "Catatan bengkel sementara tidak tersedia.",
+    "loading": "Memuat catatan bengkel...",
+    "empty": "Belum ada catatan bengkel yang diterbitkan.",
+    "upToDate": "Anda sudah melihat pembaruan terbaru."
+  },
+  "actions": {
+    "retry": "Coba lagi",
+    "loadMore": "Muat catatan lainnya",
+    "loadingMore": "Memuat..."
+  },
+  "accessibility": {
+    "feed": "Catatan bengkel",
+    "topics": "Topik entri"
+  },
+  "entry": {
+    "mentionedOrUsed": "Disebutkan / digunakan",
+    "workshopPhoto": "Foto bengkel"
+  },
+  "lightbox": {
+    "label": "Foto bengkel",
+    "close": "Tutup",
+    "previousPhoto": "Foto sebelumnya",
+    "nextPhoto": "Foto berikutnya"
+  }
+}

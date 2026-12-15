@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "Barra lateral de la cuenta",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "Detalles de envío",
+      "title": "Dirección",
+      "boundary": "Esto edita la dirección de envío de pago actual. Una libreta de direcciones de cuenta persistente debería conectarse a una fuente de backend más adelante.",
+      "saveToCheckout": "Usar para pagar",
+      "saved": "Dirección de envío de pago actualizada",
+      "fields": {
+        "name": "Nombre",
+        "phone": "Teléfono",
+        "address": "Dirección",
+        "city": "Ciudad",
+        "state": "Estado / provincia",
+        "zip": "Código postal",
+        "country": "País",
+        "selectStateProvince": "Seleccionar estado / provincia",
+        "selectCountryFirst": "Selecciona primero un país",
+        "selectCountry": "Seleccionar país"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "Listo para pagar",
+      "title": "Carrito"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "ir a comprar",
+      "refresh": "Actualizar",
+      "retry": "Reintentar"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "Funciones de la cuenta"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "Puntos",
+        "desc": "Nivel de membresía y saldo de puntos"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "Lista de deseos",
+        "desc": "Productos guardados y adición rápida al carrito"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "Carrito",
+        "desc": "Revisar productos y pagar más rápido"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "Direcciones",
+        "desc": "Prepare los detalles de envío para realizar el pago"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "Nivel actual",
+      "progress": "Progreso",
+      "viewFull": "Centro de membresía completo",
+      "unit": "puntos",
+      "progressAriaLabel": "Progreso del nivel de membresía",
+      "discountRate": "Porcentaje de descuento"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "Centro de cuentas",
+    "guestTitle": "Inicia sesión para continuar",
+    "memberSubtitle": "Aquí se agrupan los puntos, la lista de deseos, el carrito y los detalles de pago.",
+    "guestSubtitle": "Este acceso del Dock abre tu área de cuenta personal.",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "Resumen de cuenta",
+      "saved": "Guardado",
+      "cart": "Carrito"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "Secciones de cuenta",
+      "referral": "Recomendar a un amigo"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "mi cuenta",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "Cargando tu centro de referencias...",
+      "kicker": "Recomendar a un amigo",
+      "title": "Comparte tu código de referencia",
+      "description": "Comparte tu código único con amigos. Los puntos de registro se agregan al saldo de puntos regular de la nueva cuenta.",
+      "yourCode": "Tu código de referencia",
+      "codeGeneratedNote": "Su código de referencia único se genera automáticamente para esta cuenta. Los puntos de registro se agregan a su saldo de puntos habitual y no se rastrean por separado.",
+      "copy": "Copiar enlace de referencia",
+      "share": "invitar a un amigo",
+      "invitationLink": "Tu enlace de invitación",
+      "copyFailed": "Seleccione y copie el enlace de invitación de arriba para enviárselo a un amigo.",
+      "copied": "Enlace de referencia copiado",
+      "invited": "Invitado",
+      "successful": "Exitoso",
+      "pendingPoints": "Recompensa de referente pendiente",
+      "settledPoints": "Recompensa de referente liquidada",
+      "registrationPointsRule": "Los puntos {points} se acreditan en una nueva cuenta inmediatamente al registrarse y siguen siendo puntos regulares.",
+      "ruleSummary": "Obtén {points} puntos cuando el pedido se haya entregado y haya finalizado el período de reflexión de {days} días.",
+      "ruleFallback": "Las recompensas siguen las reglas actuales del programa de referencias.",
+      "historyKicker": "Actividad",
+      "historyTitle": "Historial de referencias",
+      "empty": "Su primera referencia aparecerá aquí.",
+      "newCustomer": "Nuevo cliente",
+      "disabledTitle": "El centro de referencia está en pausa",
+      "disabledDescription": "Este programa no está disponible en este momento. Su cuenta y sus puntos permanecen sin cambios.",
+      "signInTitle": "Inicia sesión para ver tu código de referencia",
+      "signInDescription": "Su código de referencia y enlace para compartir están disponibles después de iniciar sesión.",
+      "signIn": "Iniciar sesión",
+      "loadFailed": "No se pudieron cargar los datos de referencia.",
+      "awaitingOrder": "A la espera del primer pedido",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "Pendiente",
+        "ordered": "Orden pagada",
+        "vesting": "refrescarse",
+        "settled": "Resuelto",
+        "expired": "Caducado",
+        "revoked": "Revocado",
+        "reversed": "invertido"
+      },
+      "summaryLabel": "Resumen de referidos"
+    },
+    "wishlist": {
+      "eyebrow": "Productos guardados",
+      "title": "Lista de deseos",
+      "addAll": "Añadir todo",
+      "addToCart": "Añadir al carrito",
+      "missingProduct": "Este producto guardado necesita datos del producto antes de agregarlo al carrito.",
+      "added": "Agregado al carrito",
+      "addedAll": "Productos de la lista de deseos añadidos al carrito"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "Historial de compras",
+      "title": "mis pedidos",
+      "loading": "Cargando pedidos...",
+      "emptyTitle": "Aún no hay pedidos",
+      "emptyDescription": "Las compras completadas aparecerán aquí con sus datos de entrega.",
+      "item": "artículo",
+      "items": "artículos",
+      "loadingDetail": "Cargando detalles del pedido...",
+      "shippingAddress": "Dirección de envío",
+      "delivery": "Entrega",
+      "product": "Producto",
+      "tracking": "Seguimiento",
+      "loadingTracking": "Cargando...",
+      "viewTracking": "Ver actualizaciones",
+      "trackingUpdate": "Actualización de seguimiento",
+      "afterSales": "Soporte postventa",
+      "loadingAfterSales": "Cargando...",
+      "refreshAfterSales": "Actualizar",
+      "resolution": "Resolución",
+      "returnTracking": "Seguimiento de devolución",
+      "afterSalesItem": "Artículo",
+      "quantity": "Cantidad",
+      "reason": "Razón",
+      "description": "Descripción",
+      "submitting": "Enviando...",
+      "submitRequest": "Enviar solicitud",
+      "cancelling": "Cancelando...",
+      "cancel": "Cancelar pedido",
+      "previous": "Pagina anterior",
+      "next": "Página siguiente",
+      "loadFailed": "No se pudieron cargar los pedidos.",
+      "detailFailed": "No se pudieron cargar los detalles del pedido.",
+      "afterSalesLoadFailed": "No se pudieron cargar las solicitudes de posventa.",
+      "afterSalesSubmitFailed": "No se pudo enviar la solicitud de posventa.",
+      "trackingFailed": "Las actualizaciones de seguimiento aún no están disponibles.",
+      "cancelConfirm": "¿Cancelar este pedido?",
+      "cancelFailed": "Este pedido no se pudo cancelar.",
       "status": {
-        "pending": "Pending"
+        "pending": "Pendiente"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "Nos tomamos en serio su privacidad. Todas las conexiones están cifradas y sus datos siguen siendo suyos.",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "¡Bienvenidos de nuevo! Elija un método para iniciar sesión:",
+      "register": "Crea una cuenta en segundos:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "o con correo electrónico"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "Nombre de usuario",
+      "email": "Correo electrónico",
+      "password": "Contraseña",
+      "referralCode": "Código de referencia (opcional)",
+      "referralCodePlaceholder": "Ingrese el código de referencia de un amigo",
+      "referralCodeHint": "El código se aplica cuando inicia sesión después del registro.",
+      "rememberMe": "Recuérdame"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "Cerrar el cuadro de diálogo de inicio de sesión",
+      "signIn": "Iniciar sesión",
+      "signUp": "Regístrate",
+      "signingIn": "Iniciando sesión...",
+      "signingUp": "Registrarse...",
+      "continueWithGoogle": "Continuar con Google"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "¿No tienes una cuenta?",
+      "hasAccount": "¿Ya tienes una cuenta?",
+      "signUpHere": "Regístrate aquí",
+      "signInHere": "Regístrate aquí"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "Iniciado sesión",
+      "loginMessage": "Los datos de su cuenta se han sincronizado. Haga clic a continuación para continuar.",
+      "googleLoginMessage": "Su cuenta de Google ha iniciado sesión y sus datos se han sincronizado.",
+      "loginCta": "Bien, regresa",
+      "registerTitle": "Cuenta creada",
+      "registerMessage": "Su cuenta ha sido creada. Haga clic a continuación para iniciar sesión y regresar.",
+      "registerCta": "Iniciar sesión ahora"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "Por favor ingrese una dirección de correo electrónico válida.",
+      "passwordMin": "La contraseña debe tener al menos 8 caracteres.",
+      "passwordUppercase": "La contraseña debe incluir al menos una letra mayúscula."
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "Error al iniciar sesión. Por favor inténtalo de nuevo.",
+      "registrationFailed": "El registro falló. Por favor inténtalo de nuevo.",
+      "googleLoginFailed": "Error al iniciar sesión en Google. Por favor inténtalo de nuevo.",
+      "googleInitFailed": "No se pudo iniciar el inicio de sesión de Google. Por favor inténtalo de nuevo."
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "Todos",
+      "news": "Novedades",
+      "wheelsbuild": "Montaje de ruedas"
     },
     "pages": {
       "all": {
         "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
+        "intro": "Novedades, anuncios y artículos útiles.",
         "metaTitle": "Blog"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "Novedades",
+        "intro": "Actualizaciones de productos, anuncios y guías breves.",
+        "metaTitle": "Blog · Novedades"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "Montaje de ruedas",
+        "intro": "Procesos de montaje, comprobaciones y consejos prácticos.",
+        "metaTitle": "Blog · Montaje de ruedas"
       },
       "detail": {
         "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaDescription": "Lee el artículo más reciente."
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "Leer más",
+      "openArticle": "Leer artículo"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "Aún no hay artículos.",
+    "notFound": "No se encontró el artículo.",
+    "availableInOtherLanguages": "Disponible en otros idiomas",
+    "categoryAriaLabel": "Categorías del blog"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "Inicio",
     "guides": "Guías",
     "blog": "Blog",
-    "pageSections": "Page sections"
+    "pageSections": "Secciones de la página",
+    "label": "Ruta de navegación",
+    "siteSections": "Secciones del sitio"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "Añadir a favoritos",
       "remove": "Eliminar",
       "continueShopping": "Seguir comprando",
-      "checkout": "Pagar"
+      "checkout": "Finalizar compra"
     },
     "empty": {
       "title": "Tu carrito está vacío",
@@ -306,136 +325,136 @@
       "estimatedTotal": "Total estimado",
       "finalShippingNote": "El envío final usa la cotización del backend después de elegir un destino."
     },
-    "loading": "Loading cart..."
+    "loading": "Cargando el carrito..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
+      "close": "Cerrar chat",
       "collapse": "Contraer panel de chat",
-      "expand": "Expandir panel de chat",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
+      "expand": "Ampliar panel de chat",
+      "closeHistory": "Cerrar el historial de navegación",
+      "backToWelcome": "volver a dar la bienvenida",
+      "switchToChat": "Cambiar al chat",
+      "contactViaWhatsApp": "Contactar vía WhatsApp",
       "whatsapp": "WhatsApp",
-      "email": "Email"
+      "email": "Correo electrónico"
+    },
+    "attachments": {
+      "title": "Añadir al chat",
+      "open": "Agregar archivo adjunto o referencia",
+      "photoLibrary": "Enviar imagen del teléfono",
+      "camera": "tomar foto",
+      "order": "Enviar pedido",
+      "product": "Enviar producto"
+    },
+    "productPicker": {
+      "title": "Seleccione un producto",
+      "description": "Busque un producto y añádalo a su mensaje.",
+      "placeholder": "Buscar productos...",
+      "search": "Buscar",
+      "searching": "Buscando...",
+      "clear": "Borrar búsqueda",
+      "collapse": "Cerrar selector de productos",
+      "empty": "Ingrese el nombre de un producto, SKU o palabra clave para buscar.",
+      "noResults": "No se encontraron productos.",
+      "error": "La búsqueda del producto falló. Por favor inténtalo de nuevo.",
+      "send": "Enviar producto",
+      "select": "Seleccionar producto"
+    },
+    "productDraft": {
+      "selected": "Producto seleccionado",
+      "remove": "Eliminar producto seleccionado"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "Agente",
+      "customer": "Cliente",
+      "unknown": "Desconocido"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "Historial de navegación"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "chat de atención al cliente",
+      "title": "¡Hola!",
+      "description": "Chatea con nuestro equipo, realiza un seguimiento de tus pedidos o encuentra respuestas en nuestras preguntas frecuentes.",
+      "onlineTeam": "Equipo de soporte en línea",
+      "onlineSummary": "{count} {agentLabel} en línea · Nuestro equipo normalmente responde en unos minutos.",
+      "agentSingular": "agente",
+      "agentPlural": "agentes",
+      "startCta": "Inicio: chat, pedidos y preguntas frecuentes",
+      "continueCta": "Continuar: chat, pedidos y preguntas frecuentes"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "En línea",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "Compatibilidad, especificaciones, configuración y solución de problemas",
+        "afterSales": "Seguimiento de pedidos, garantía, devoluciones y ayuda posterior a la compra",
+        "sales": "Preguntas, precios y cotizaciones de preventa",
+        "default": "Chatea con nuestro equipo para obtener ayuda y orientación."
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "En línea",
+        "busy": "Ocupado",
+        "away": "Ausente",
+        "offline": "Sin conexión"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "Conversaciones",
+      "emptyConversations": "Aún no hay conversaciones",
+      "noMessages": "Sin mensajes",
+      "refreshConversations": "Actualizar conversaciones",
+      "backToList": "Volver a la lista de conversaciones",
+      "messagePlaceholder": "Escribe un mensaje...",
+      "justNow": "Justo ahora"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "Chat"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "Chat",
+      "products": "Productos",
+      "orders": "Órdenes",
+      "test": "Informe de prueba",
+      "tire": "Neumático",
+      "faq": "Preguntas frecuentes",
+      "warranty": "Garantía",
+      "member": "Miembro",
+      "calculator": "Calculadora"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "Hecho a pedido",
+      "stock": "En stock",
+      "mixed": "Cumplimiento mixto",
+      "production": "Producción",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "No aplicable",
+        "notStarted": "En espera de producción",
+        "started": "En producción",
+        "completed": "Producción completada",
+        "cancelled": "Producción cancelada"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "La producción comenzó",
+      "productionCompletedAt": "Producción completada",
+      "signatureRequired": "Firma requerida en la entrega",
+      "items": "artículos",
+      "item": "artículo",
+      "loading": "Cargando pedidos...",
+      "empty": "Aún no hay pedidos",
+      "confirm": "Confirmar pedido con soporte"
+    },
+    "transfer": {
+      "title": "Transferir conversación",
+      "targetAgentLabel": "Agente objetivo *",
+      "targetAgentPlaceholder": "Seleccione un agente",
+      "noteLabel": "Nota de transferencia (opcional)",
+      "notePlaceholder": "Por ejemplo: el cliente necesita soporte técnico...",
+      "cancel": "Cancelar",
+      "transferring": "Transferiendo...",
+      "confirm": "Confirmar transferencia",
+      "alertSelectAgent": "Seleccione un agente al que transferir esta conversación.",
+      "alertCurrentAgent": "No puede transferir la conversación al agente actual.",
+      "alertSuccess": "Conversación transferida a {agent}.",
+      "alertFailed": "La transferencia falló.",
+      "alertRetry": "La transferencia falló. Inténtelo de nuevo más tarde.",
+      "requestFailed": "La solicitud de transferencia falló"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "Compartir",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "Cargando...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "Categorías",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "Preguntas frecuentes",
         "pages": "Páginas",
         "blog": "Blog",
-        "productsDescription": "Encuentra productos por nombre o palabra clave.",
+        "productsDescription": "Explora las categorías o filtra por tamaño, modalidad y compatibilidad.",
         "faqDescription": "Encuentra respuestas a preguntas frecuentes.",
         "pagesDescription": "Encuentra páginas por título, palabra clave o URL.",
         "blogDescription": "Explora artículos y temas del blog."
@@ -1516,28 +1535,32 @@
     "editLastStep": "Revisar el último paso"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "Productos recomendados anteriores",
+    "next": "Productos recomendados siguientes",
+    "title": "Productos recomendados",
+    "empty": "Aún no hay recomendaciones",
+    "shopTitle": "Productos recomendados",
+    "productDetailTitle": "También te puede gustar"
   },
   "search": {
     "placeholder": "Buscar...",
     "button": "Buscar",
     "popularTitle": "Búsquedas populares",
     "popularAriaLabel": "Búsquedas populares",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "Productos recomendados",
+    "recommendedProductsTitle": "Empieza por los más populares",
+    "recommendedCategoriesTitle": "Explorar por tipo"
   },
   "shopCategoryMenu": {
     "ariaLabel": "Categorías de la tienda",
     "children": "Subcategorías",
     "loading": "Cargando categorías...",
     "all": "Todo",
-    "empty": "No shop categories are available yet."
+    "productFilter": "Filtro de productos",
+    "empty": "No shop categories are available yet.",
+    "view": "Ver",
+    "item": "subcategoría",
+    "items": "subcategorías"
   },
   "shopPage": {
     "categoryRailLabel": "Navegación de categorías de la tienda",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "Filtrar juegos de ruedas, llantas y bujes",
+      "description": "Elige una categoría, un tamaño de rueda o una modalidad para encontrar productos compatibles.",
+      "loading": "Cargando filtros…",
+      "loadFailed": "No se pudieron cargar los filtros.",
+      "retry": "Reintentar",
+      "reset": "Borrar filtros",
+      "directSearch": "Buscar directamente",
+      "viewResults": "Buscar productos coincidentes",
+      "wheelSize": "Tamaño de rueda",
+      "wheelSizeHint": "Elige el mismo tamaño para ambas ruedas o configúralas por separado.",
+      "sameFrontRear": "Mismo tamaño delante y detrás",
+      "frontWheelSize": "Rueda delantera",
+      "rearWheelSize": "Rueda trasera",
+      "ridingUse": "Modalidad",
+      "compatibility": "Compatibilidad",
+      "tubelessSupport": "Compatibilidad sin cámara",
+      "tubelessSupported": "Compatible sin cámara",
+      "selected": "Seleccionado",
+      "notSure": "No estoy seguro",
+      "fields": {
+        "frontAxle": "Eje delantero",
+        "rearAxle": "Eje trasero",
+        "brakeInterface": "Interfaz de freno",
+        "freehubBody": "Núcleo"
+      },
+      "empty": "Aún no hay filtros disponibles para esta categoría.",
+      "ridingUseLabels": {
+        "allMountain": "MTB all-mountain",
+        "bmx": "BMX",
+        "crossCountry": "MTB cross-country",
+        "cyclocross": "Ciclocross",
+        "dirtJump": "Saltos de tierra",
+        "downhill": "MTB descenso",
+        "enduro": "MTB enduro",
+        "fatBike": "Fat bike",
+        "foldingBike": "Bicicleta plegable",
+        "gravel": "Gravel",
+        "road": "Ciclismo de carretera",
+        "snow": "Ciclismo sobre nieve",
+        "touringBikepacking": "Cicloturismo / bikepacking",
+        "trail": "MTB trail",
+        "track": "Ciclismo en pista",
+        "triathlonTimeTrial": "Triatlón / contrarreloj",
+        "trials": "Trial",
+        "urbanCommuting": "Ciclismo urbano"
+      },
+      "addWheelSize": "Añadir tamaño",
+      "wheelsetsCategory": "Juegos de ruedas"
     }
   },
   "spokeCalculator": {
@@ -1729,10 +1802,10 @@
     }
   },
   "wishlistDrawer": {
-    "title": "Favoritos",
+    "title": "Lista de deseos",
     "subtitle": "Los productos que añadas a favoritos aparecerán aquí.",
     "closeAriaLabel": "Cerrar favoritos",
-    "loading": "Cargando favoritos...",
+    "loading": "Cargando la lista de deseos...",
     "productImageAlt": "Imagen del producto",
     "productFallback": "Producto",
     "empty": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "Compartir en chat",
       "remove": "Eliminar"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "NOVEDADES DEL TALLER",
+      "title": "Notas del taller",
+      "description": "Notas reales sobre montaje, reparaciones, mediciones y compatibilidad desde nuestro taller.",
+      "metaTitle": "Novedades del taller | Notas del taller",
+      "metaDescription": "Notas reales sobre montaje, reparaciones, mediciones y compatibilidad desde nuestro taller."
+    },
+    "states": {
+      "unavailable": "Las notas del taller no están disponibles temporalmente.",
+      "loading": "Cargando las notas del taller...",
+      "empty": "Todavía no se han publicado notas del taller.",
+      "upToDate": "Ya estás al día."
+    },
+    "actions": {
+      "retry": "Reintentar",
+      "loadMore": "Cargar más notas",
+      "loadingMore": "Cargando..."
+    },
+    "accessibility": {
+      "feed": "Notas del taller",
+      "topics": "Temas de la entrada"
+    },
+    "entry": {
+      "mentionedOrUsed": "Mencionado / utilizado",
+      "workshopPhoto": "Foto del taller"
+    },
+    "lightbox": {
+      "label": "Foto del taller",
+      "close": "Cerrar",
+      "previousPhoto": "Foto anterior",
+      "nextPhoto": "Foto siguiente"
     }
   }
 }

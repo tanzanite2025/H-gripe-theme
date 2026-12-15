@@ -48,7 +48,10 @@
                   <span class="global-content-navigation-transition-overlay__label">
                     {{ $t(option.labelKey, option.fallback) }}
                   </span>
-                  <span class="global-content-navigation-transition-overlay__description">
+                  <span
+                    v-if="option.descriptionKey && option.descriptionFallback"
+                    class="global-content-navigation-transition-overlay__description"
+                  >
                     {{ $t(option.descriptionKey, option.descriptionFallback) }}
                   </span>
                 </span>
@@ -130,8 +133,8 @@ interface GlobalContentNavigationOption {
   icon: string
   labelKey: string
   fallback: string
-  descriptionKey: string
-  descriptionFallback: string
+  descriptionKey?: string
+  descriptionFallback?: string
 }
 
 const props = defineProps<{
@@ -158,10 +161,8 @@ const options: GlobalContentNavigationOption[] = [
   {
     id: 'products',
     icon: 'lucide:package-search',
-    labelKey: 'header.globalNavigationTransition.options.products',
-    fallback: 'Products',
-    descriptionKey: 'header.globalNavigationTransition.options.productsDescription',
-    descriptionFallback: 'Find products by name or keyword.',
+    labelKey: 'sidebar.productSearch',
+    fallback: 'Find products',
   },
   {
     id: 'faq',

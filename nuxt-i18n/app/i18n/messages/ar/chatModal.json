@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
-    "collapse": "تصغير لوحة الدردشة",
-    "expand": "توسيع لوحة الدردشة",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
-    "whatsapp": "WhatsApp",
-    "email": "Email"
+    "close": "إغلاق الدردشة",
+    "collapse": "طي لوحة الدردشة",
+    "expand": "قم بتوسيع لوحة الدردشة",
+    "closeHistory": "إغلاق سجل التصفح",
+    "backToWelcome": "العودة للترحيب",
+    "switchToChat": "التبديل إلى الدردشة",
+    "contactViaWhatsApp": "التواصل عبر الواتس اب",
+    "whatsapp": "واتساب",
+    "email": "البريد الإلكتروني"
+  },
+  "attachments": {
+    "title": "أضف إلى الدردشة",
+    "open": "إضافة مرفق أو مرجع",
+    "photoLibrary": "إرسال صورة الهاتف",
+    "camera": "التقط صورة",
+    "order": "إرسال الطلب",
+    "product": "إرسال المنتج"
+  },
+  "productPicker": {
+    "title": "حدد منتجًا",
+    "description": "ابحث عن منتج وأضفه إلى رسالتك.",
+    "placeholder": "بحث عن المنتجات...",
+    "search": "بحث",
+    "searching": "جارٍ البحث...",
+    "clear": "مسح البحث",
+    "collapse": "إغلاق منتقي المنتج",
+    "empty": "أدخل اسم المنتج أو SKU أو الكلمة الرئيسية للبحث.",
+    "noResults": "لم يتم العثور على منتجات.",
+    "error": "فشل البحث عن المنتج. يرجى المحاولة مرة أخرى.",
+    "send": "إرسال المنتج",
+    "select": "حدد المنتج"
+  },
+  "productDraft": {
+    "selected": "المنتج المحدد",
+    "remove": "إزالة المنتج المحدد"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "موظف دعم",
+    "customer": "العميل",
+    "unknown": "غير معروف"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "تاريخ التصفح"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "دردشة دعم العملاء",
+    "title": "مرحبًا!",
+    "description": "قم بالدردشة مع فريقنا، أو تتبع طلباتك، أو ابحث عن الإجابات في الأسئلة الشائعة.",
+    "onlineTeam": "فريق الدعم عبر الإنترنت",
+    "onlineSummary": "{count} {agentLabel} عبر الإنترنت · يقوم فريقنا عادةً بالرد خلال بضع دقائق.",
+    "agentSingular": "موظف دعم",
+    "agentPlural": "موظفو دعم",
+    "startCta": "ابدأ - الدردشة والطلبات والأسئلة الشائعة",
+    "continueCta": "متابعة - الدردشة والطلبات والأسئلة الشائعة"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "على الانترنت",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "التوافق والمواصفات والإعداد واستكشاف الأخطاء وإصلاحها",
+      "afterSales": "تتبع الطلب والضمان والمرتجعات والمساعدة بعد الشراء",
+      "sales": "أسئلة ما قبل البيع والتسعير وعروض الأسعار",
+      "default": "الدردشة مع فريقنا للحصول على المساعدة والتوجيه"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "على الانترنت",
+      "busy": "مشغول",
+      "away": "غير متاح مؤقتًا",
+      "offline": "غير متصل"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "المحادثات",
+    "emptyConversations": "لا توجد محادثات حتى الآن",
+    "noMessages": "لا توجد رسائل",
+    "refreshConversations": "تحديث المحادثات",
+    "backToList": "العودة إلى قائمة المحادثات",
+    "messagePlaceholder": "اكتب رسالة...",
+    "justNow": "الآن فقط"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "دردشة"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "الدردشة",
+    "products": "المنتجات",
+    "orders": "أوامر",
+    "test": "تقرير الاختبار",
+    "tire": "صور",
+    "faq": "الأسئلة الشائعة",
+    "warranty": "الضمان",
+    "member": "عضو",
+    "calculator": "آلة حاسبة"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "صنع حسب الطلب",
+    "stock": "في المخزون",
+    "mixed": "الوفاء المختلط",
+    "production": "الإنتاج",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "لا ينطبق",
+      "notStarted": "في انتظار الإنتاج",
+      "started": "في الإنتاج",
+      "completed": "اكتمل الإنتاج",
+      "cancelled": "تم إلغاء الإنتاج"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "بدأ الإنتاج",
+    "productionCompletedAt": "اكتمل الإنتاج",
+    "signatureRequired": "التوقيع مطلوب عند التسليم",
+    "items": "العناصر",
+    "item": "البند",
+    "loading": "جارٍ تحميل الطلبات...",
+    "empty": "لا توجد أوامر حتى الآن",
+    "confirm": "تأكيد الطلب مع الدعم"
+  },
+  "transfer": {
+    "title": "نقل المحادثة",
+    "targetAgentLabel": "الوكيل المستهدف *",
+    "targetAgentPlaceholder": "حدد وكيلا",
+    "noteLabel": "مذكرة النقل (اختياري)",
+    "notePlaceholder": "على سبيل المثال: يحتاج العميل إلى الدعم الفني...",
+    "cancel": "إلغاء",
+    "transferring": "جارٍ النقل...",
+    "confirm": "تأكيد النقل",
+    "alertSelectAgent": "حدد وكيلًا لنقل هذه المحادثة إليه.",
+    "alertCurrentAgent": "لا يمكنك نقل المحادثة إلى الوكيل الحالي.",
+    "alertSuccess": "تم نقل المحادثة إلى {agent}.",
+    "alertFailed": "فشل النقل.",
+    "alertRetry": "فشل النقل. يرجى المحاولة مرة أخرى في وقت لاحق.",
+    "requestFailed": "فشل طلب النقل"
   }
 }

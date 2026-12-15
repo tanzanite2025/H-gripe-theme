@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "Боковая панель аккаунта",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "Детали доставки",
+    "title": "Адрес",
+    "boundary": "Это изменяет текущий адрес доставки при оформлении заказа. Адресная книга постоянной учетной записи должна позже подключиться к одному серверному источнику.",
+    "saveToCheckout": "Используйте для оформления заказа",
+    "saved": "Адрес доставки при оформлении заказа обновлен.",
+    "fields": {
+      "name": "Имя",
+      "phone": "Телефон",
+      "address": "Адрес",
+      "city": "Город",
+      "state": "Штат / область",
+      "zip": "Почтовый индекс",
+      "country": "Страна",
+      "selectStateProvince": "Выберите штат / область",
+      "selectCountryFirst": "Сначала выберите страну",
+      "selectCountry": "Выберите страну"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "Готов заплатить",
+    "title": "Корзина"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "Перейти в магазин",
+    "refresh": "Обновить",
+    "retry": "Повторить попытку"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "Функции аккаунта"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "Очки",
+      "desc": "Уровень членства и баланс баллов"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "Список желаний",
+      "desc": "Сохраненные товары и быстрое добавление в корзину"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "Корзина",
+      "desc": "Просматривайте продукты и оформляйте заказ быстрее"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "Адреса",
+      "desc": "Подготовьте детали доставки для оформления заказа"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "Текущий уровень",
+    "progress": "Прогресс",
+    "viewFull": "Полный членский центр",
+    "unit": "баллов",
+    "progressAriaLabel": "Прогресс уровня участника",
+    "discountRate": "Скидка"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "Центр учетных записей",
+  "guestTitle": "Войдите, чтобы продолжить",
+  "memberSubtitle": "Здесь сгруппированы баллы, список желаний, информация о корзине и оформлении заказа.",
+  "guestSubtitle": "Этот пункт Dock открывает ваш личный кабинет.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "Сводка по аккаунту",
+    "saved": "Сохранено",
+    "cart": "Корзина"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "Разделы аккаунта",
+    "referral": "Приведи друга"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "Мой аккаунт",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "Загрузка вашего справочного центра...",
+    "kicker": "Приведи друга",
+    "title": "Поделитесь своим реферальным кодом",
+    "description": "Поделитесь своим уникальным кодом с друзьями. Регистрационные баллы добавляются к обычному балансу баллов нового аккаунта.",
+    "yourCode": "Ваш реферальный код",
+    "codeGeneratedNote": "Ваш уникальный реферальный код генерируется автоматически для этой учетной записи. Регистрационные баллы добавляются к вашему обычному балансу баллов и отдельно не отслеживаются.",
+    "copy": "Скопировать реферальную ссылку",
+    "share": "Пригласить друга",
+    "invitationLink": "Ваша ссылка-приглашение",
+    "copyFailed": "Выберите и скопируйте ссылку-приглашение выше, чтобы отправить ее другу.",
+    "copied": "Реферальная ссылка скопирована.",
+    "invited": "Приглашенный",
+    "successful": "Успешный",
+    "pendingPoints": "Ожидаемое вознаграждение реферала",
+    "settledPoints": "Установленное вознаграждение реферала",
+    "registrationPointsRule": "Баллы {points} зачисляются на новый счет сразу при регистрации и остаются обычными баллами.",
+    "ruleSummary": "Получите {points} баллов после доставки заказа и окончания периода ожидания в {days} дней.",
+    "ruleFallback": "Награды соответствуют текущим правилам реферальной программы.",
+    "historyKicker": "Деятельность",
+    "historyTitle": "История рефералов",
+    "empty": "Здесь появится ваш первый реферал.",
+    "newCustomer": "Новый клиент",
+    "disabledTitle": "Справочный центр приостановлен",
+    "disabledDescription": "Эта программа сейчас недоступна. Ваш счет и баллы остаются неизменными.",
+    "signInTitle": "Войдите, чтобы просмотреть свой реферальный код",
+    "signInDescription": "Ваш реферальный код и ссылка для обмена будут доступны после входа в систему.",
+    "signIn": "Войти",
+    "loadFailed": "Не удалось загрузить реферальные данные.",
+    "awaitingOrder": "Жду первого заказа",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "Ожидается",
+      "ordered": "Заказ оплачен",
+      "vesting": "Охлаждение",
+      "settled": "Поселенный",
+      "expired": "Срок действия истек",
+      "revoked": "Отозван",
+      "reversed": "Перевернутый"
+    },
+    "summaryLabel": "Сводка по приглашениям"
+  },
+  "wishlist": {
+    "eyebrow": "Сохраненные продукты",
+    "title": "Список желаний",
+    "addAll": "Добавить все",
+    "addToCart": "В корзину",
+    "missingProduct": "Для этого сохраненного продукта необходимы данные о нем, прежде чем добавлять его в корзину.",
+    "added": "Добавлено в корзину",
+    "addedAll": "Товары из списка желаний добавлены в корзину"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "История покупок",
+    "title": "Мои заказы",
+    "loading": "Загрузка заказов...",
+    "emptyTitle": "Заказов пока нет",
+    "emptyDescription": "Завершенные покупки будут отображаться здесь с информацией о доставке.",
+    "item": "предмет",
+    "items": "предметы",
+    "loadingDetail": "Загрузка деталей заказа...",
+    "shippingAddress": "Адрес доставки",
+    "delivery": "Доставка",
+    "product": "Продукт",
+    "tracking": "Отслеживание",
+    "loadingTracking": "Загрузка...",
+    "viewTracking": "Просмотр обновлений",
+    "trackingUpdate": "Обновление отслеживания",
+    "afterSales": "Послепродажная поддержка",
+    "loadingAfterSales": "Загрузка...",
+    "refreshAfterSales": "Обновить",
+    "resolution": "Разрешение",
+    "returnTracking": "Отслеживание возврата",
+    "afterSalesItem": "Товар",
+    "quantity": "Количество",
+    "reason": "Причина",
+    "description": "Описание",
+    "submitting": "Отправка...",
+    "submitRequest": "Отправить запрос",
+    "cancelling": "Отмена...",
+    "cancel": "Отменить заказ",
+    "previous": "Предыдущая страница",
+    "next": "Следующая страница",
+    "loadFailed": "Не удалось загрузить заказы.",
+    "detailFailed": "Не удалось загрузить данные заказа.",
+    "afterSalesLoadFailed": "Не удалось загрузить запросы послепродажного обслуживания.",
+    "afterSalesSubmitFailed": "Не удалось отправить запрос на послепродажное обслуживание.",
+    "trackingFailed": "Обновления отслеживания пока недоступны.",
+    "cancelConfirm": "Отменить этот заказ?",
+    "cancelFailed": "Этот заказ не может быть отменен.",
     "status": {
-      "pending": "Pending"
+      "pending": "Ожидается"
     }
   }
 }

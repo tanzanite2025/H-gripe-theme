@@ -359,7 +359,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
-  padding: 0.8rem 1rem;
+  padding: 0.8rem 0.75rem;
   background: transparent;
   border: none;
   text-align: left;
@@ -387,19 +387,17 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 }
 
 .home-faq__mobile-list {
-  overflow: hidden;
-  border: 1px solid rgba(20, 32, 43, 0.12);
-  border-radius: 0.875rem;
-  background: var(--tz-card-surface);
-  box-shadow: 0 3px 12px rgba(20, 32, 43, 0.06);
+  display: grid;
+  gap: 0.5rem;
+  overflow: visible;
 }
 
 .home-faq__item {
-  border-bottom: 1px solid rgba(20, 32, 43, 0.1);
-}
-
-.home-faq__item:last-child {
-  border-bottom: 0;
+  overflow: hidden;
+  border: 1px solid rgba(20, 32, 43, 0.14);
+  border-radius: 0.875rem;
+  background: var(--tz-card-surface);
+  box-shadow: 0 3px 12px rgba(20, 32, 43, 0.06);
 }
 
 .home-faq__question:hover {
@@ -437,7 +435,7 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 }
 
 .home-faq__answer {
-  padding: 0 1.25rem 1.25rem 1.25rem;
+  padding: 0 1rem 1.25rem;
   background:
     linear-gradient(0deg, rgba(20, 32, 43, 0.025), rgba(20, 32, 43, 0.025)),
     var(--tz-card-surface);
@@ -674,6 +672,10 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 
   .home-faq__desktop-master-detail {
     min-height: 24rem;
+  }
+
+  .home-faq__desktop-master-detail :deep(.desktop-faq-master-detail__button) {
+    padding-inline: 0.75rem;
   }
 
   .home-faq__group {

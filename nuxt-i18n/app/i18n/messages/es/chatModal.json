@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
+    "close": "Cerrar chat",
     "collapse": "Contraer panel de chat",
-    "expand": "Expandir panel de chat",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
+    "expand": "Ampliar panel de chat",
+    "closeHistory": "Cerrar el historial de navegación",
+    "backToWelcome": "volver a dar la bienvenida",
+    "switchToChat": "Cambiar al chat",
+    "contactViaWhatsApp": "Contactar vía WhatsApp",
     "whatsapp": "WhatsApp",
-    "email": "Email"
+    "email": "Correo electrónico"
+  },
+  "attachments": {
+    "title": "Añadir al chat",
+    "open": "Agregar archivo adjunto o referencia",
+    "photoLibrary": "Enviar imagen del teléfono",
+    "camera": "tomar foto",
+    "order": "Enviar pedido",
+    "product": "Enviar producto"
+  },
+  "productPicker": {
+    "title": "Seleccione un producto",
+    "description": "Busque un producto y añádalo a su mensaje.",
+    "placeholder": "Buscar productos...",
+    "search": "Buscar",
+    "searching": "Buscando...",
+    "clear": "Borrar búsqueda",
+    "collapse": "Cerrar selector de productos",
+    "empty": "Ingrese el nombre de un producto, SKU o palabra clave para buscar.",
+    "noResults": "No se encontraron productos.",
+    "error": "La búsqueda del producto falló. Por favor inténtalo de nuevo.",
+    "send": "Enviar producto",
+    "select": "Seleccionar producto"
+  },
+  "productDraft": {
+    "selected": "Producto seleccionado",
+    "remove": "Eliminar producto seleccionado"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "Agente",
+    "customer": "Cliente",
+    "unknown": "Desconocido"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "Historial de navegación"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "chat de atención al cliente",
+    "title": "¡Hola!",
+    "description": "Chatea con nuestro equipo, realiza un seguimiento de tus pedidos o encuentra respuestas en nuestras preguntas frecuentes.",
+    "onlineTeam": "Equipo de soporte en línea",
+    "onlineSummary": "{count} {agentLabel} en línea · Nuestro equipo normalmente responde en unos minutos.",
+    "agentSingular": "agente",
+    "agentPlural": "agentes",
+    "startCta": "Inicio: chat, pedidos y preguntas frecuentes",
+    "continueCta": "Continuar: chat, pedidos y preguntas frecuentes"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "En línea",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "Compatibilidad, especificaciones, configuración y solución de problemas",
+      "afterSales": "Seguimiento de pedidos, garantía, devoluciones y ayuda posterior a la compra",
+      "sales": "Preguntas, precios y cotizaciones de preventa",
+      "default": "Chatea con nuestro equipo para obtener ayuda y orientación."
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "En línea",
+      "busy": "Ocupado",
+      "away": "Ausente",
+      "offline": "Sin conexión"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "Conversaciones",
+    "emptyConversations": "Aún no hay conversaciones",
+    "noMessages": "Sin mensajes",
+    "refreshConversations": "Actualizar conversaciones",
+    "backToList": "Volver a la lista de conversaciones",
+    "messagePlaceholder": "Escribe un mensaje...",
+    "justNow": "Justo ahora"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "Chat"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "Chat",
+    "products": "Productos",
+    "orders": "Órdenes",
+    "test": "Informe de prueba",
+    "tire": "Neumático",
+    "faq": "Preguntas frecuentes",
+    "warranty": "Garantía",
+    "member": "Miembro",
+    "calculator": "Calculadora"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "Hecho a pedido",
+    "stock": "En stock",
+    "mixed": "Cumplimiento mixto",
+    "production": "Producción",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "No aplicable",
+      "notStarted": "En espera de producción",
+      "started": "En producción",
+      "completed": "Producción completada",
+      "cancelled": "Producción cancelada"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "La producción comenzó",
+    "productionCompletedAt": "Producción completada",
+    "signatureRequired": "Firma requerida en la entrega",
+    "items": "artículos",
+    "item": "artículo",
+    "loading": "Cargando pedidos...",
+    "empty": "Aún no hay pedidos",
+    "confirm": "Confirmar pedido con soporte"
+  },
+  "transfer": {
+    "title": "Transferir conversación",
+    "targetAgentLabel": "Agente objetivo *",
+    "targetAgentPlaceholder": "Seleccione un agente",
+    "noteLabel": "Nota de transferencia (opcional)",
+    "notePlaceholder": "Por ejemplo: el cliente necesita soporte técnico...",
+    "cancel": "Cancelar",
+    "transferring": "Transferiendo...",
+    "confirm": "Confirmar transferencia",
+    "alertSelectAgent": "Seleccione un agente al que transferir esta conversación.",
+    "alertCurrentAgent": "No puede transferir la conversación al agente actual.",
+    "alertSuccess": "Conversación transferida a {agent}.",
+    "alertFailed": "La transferencia falló.",
+    "alertRetry": "La transferencia falló. Inténtelo de nuevo más tarde.",
+    "requestFailed": "La solicitud de transferencia falló"
   }
 }

@@ -222,13 +222,15 @@ const emit = defineEmits<{
 }
 
 .wheelset-selection-question-panel__option {
+  position: relative;
   display: flex;
-  min-height: 0;
+  height: 40px;
+  min-height: 40px;
   box-sizing: border-box;
   border: 1px solid var(--quickbuy-divider-strong, var(--tz-border-strong));
   border-radius: 0.75rem;
   background: var(--quickbuy-panel-surface-raised, var(--tz-surface-muted));
-  padding: 5px 0.75rem;
+  padding: 0 0.75rem;
   cursor: pointer;
   transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
 }
@@ -244,13 +246,15 @@ const emit = defineEmits<{
 .wheelset-selection-question-panel__option-select {
   display: flex;
   min-width: 0;
-  min-height: 2rem;
-  flex: 0 1 auto;
+  height: 40px;
+  min-height: 40px;
+  box-sizing: border-box;
+  flex: 1 1 auto;
   align-items: center;
   gap: 0.65rem;
   border: 0;
   background: transparent;
-  padding: 0;
+  padding: 0 2.75rem 0 0;
   color: inherit;
   font: inherit;
   text-align: left;
@@ -290,14 +294,21 @@ const emit = defineEmits<{
 }
 
 .wheelset-selection-question-panel__option-help {
-  display: inline-flex;
-  flex: 0 0 auto;
+  display: flex;
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex: 0 0 2.75rem;
   align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
 }
 
 .wheelset-selection-question-panel__option-help :deep(.quickbuy-localized-help-question-trigger) {
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 2.75rem;
+  height: 2.75rem;
   animation: none;
   background: var(--quickbuy-control-surface-raised, var(--tz-surface-subtle));
   font-size: 0.75rem;
@@ -331,12 +342,13 @@ const emit = defineEmits<{
 
 .wheelset-selection-question-panel__option-title {
   min-width: 0;
+  overflow: hidden;
   color: var(--tz-text-primary);
   font-size: 0.95rem;
   font-weight: 750;
   line-height: 1.3;
-  overflow-wrap: anywhere;
-  white-space: normal;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 @media (min-width: 768px) {

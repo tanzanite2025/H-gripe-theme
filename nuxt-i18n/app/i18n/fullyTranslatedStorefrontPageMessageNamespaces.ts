@@ -35,6 +35,7 @@ export const fullyTranslatedStorefrontPageMessageNamespaces: ReadonlySet<string>
   'brandWheelsetSpokeSpecs',
   'resourcesSpokeCalculator',
   'guidesTireguides',
+  'guidesTireSelectionGuide',
   'guidesWheelsetBuyers',
   'guidesWheelsetBuyersOverview',
   'guidesWheelsetBuyersSafety',

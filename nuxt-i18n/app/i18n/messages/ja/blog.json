@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "すべて",
+    "news": "お知らせ",
+    "wheelsbuild": "ホイール組み立て"
   },
   "pages": {
     "all": {
-      "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
-      "metaTitle": "Blog"
+      "title": "ブログ",
+      "intro": "最新情報、お知らせ、お役立ち記事をご紹介します。",
+      "metaTitle": "ブログ"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "お知らせ",
+      "intro": "製品の更新情報、お知らせ、簡単なガイドをご覧いただけます。",
+      "metaTitle": "ブログ · お知らせ"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "ホイール組み立て",
+      "intro": "ホイール組み立ての手順、確認事項、実用的なヒントをご紹介します。",
+      "metaTitle": "ブログ · ホイール組み立て"
     },
     "detail": {
-      "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaTitle": "ブログ",
+      "metaDescription": "最新の記事をお読みください。"
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "続きを読む",
+    "openArticle": "記事を読む"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "記事はまだありません。",
+  "notFound": "記事が見つかりません。",
+  "availableInOtherLanguages": "他の言語で読む",
+  "categoryAriaLabel": "ブログのカテゴリー"
 }

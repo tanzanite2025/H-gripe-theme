@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "Startseite",
   "guides": "Ratgeber",
   "blog": "Blog",
-  "pageSections": "Page sections"
+  "pageSections": "Seitenbereiche",
+  "label": "Brotkrümelnavigation",
+  "siteSections": "Website-Bereiche"
 }

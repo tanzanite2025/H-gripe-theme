@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "تصفية أطقم العجلات والجنوط والمحاور",
+    "description": "اختر فئة أو مقاس العجلة أو نمط القيادة للعثور على المنتجات المناسبة.",
+    "loading": "جارٍ تحميل الفلاتر…",
+    "loadFailed": "تعذّر تحميل الفلاتر.",
+    "retry": "إعادة المحاولة",
+    "reset": "مسح الفلاتر",
+    "directSearch": "ابحث مباشرة",
+    "viewResults": "ابحث عن المنتجات المطابقة",
+    "wheelSize": "مقاس العجلة",
+    "wheelSizeHint": "اختر المقاس نفسه للعجلتين أو حدّد الأمامية والخلفية كلًا على حدة.",
+    "sameFrontRear": "المقاس نفسه أمامًا وخلفًا",
+    "frontWheelSize": "العجلة الأمامية",
+    "rearWheelSize": "العجلة الخلفية",
+    "ridingUse": "نمط القيادة",
+    "compatibility": "التوافق",
+    "tubelessSupport": "التوافق مع الإطارات دون أنبوب",
+    "tubelessSupported": "يدعم الإطارات دون أنبوب",
+    "selected": "المحدد",
+    "notSure": "لست متأكدًا",
+    "fields": {
+      "frontAxle": "المحور الأمامي",
+      "rearAxle": "المحور الخلفي",
+      "brakeInterface": "واجهة المكابح",
+      "freehubBody": "جسم freehub"
+    },
+    "empty": "لا تتوفر فلاتر لهذه الفئة حاليًا.",
+    "ridingUseLabels": {
+      "allMountain": "دراجات جبلية لجميع التضاريس",
+      "bmx": "BMX",
+      "crossCountry": "دراجات جبلية عبر البلاد",
+      "cyclocross": "سيكلوكروس",
+      "dirtJump": "القفز الترابي",
+      "downhill": "دراجات جبلية للهبوط",
+      "enduro": "دراجات جبلية إندورو",
+      "fatBike": "دراجات الإطارات العريضة",
+      "foldingBike": "دراجة قابلة للطي",
+      "gravel": "ركوب الحصى",
+      "road": "ركوب الطرق",
+      "snow": "ركوب الثلج",
+      "touringBikepacking": "الرحلات / بايك باكينغ",
+      "trail": "دراجات جبلية للمسارات",
+      "track": "سباقات المضمار",
+      "triathlonTimeTrial": "الترياتلون / سباق ضد الزمن",
+      "trials": "ترايل",
+      "urbanCommuting": "التنقل داخل المدينة"
+    },
+    "addWheelSize": "إضافة المقاس",
+    "wheelsetsCategory": "أطقم العجلات"
   }
 }

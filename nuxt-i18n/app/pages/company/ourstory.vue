@@ -75,12 +75,6 @@
       />
     </div>
 
-    <div class="ourstory-feedback mt-4 mb-6 w-full max-w-none px-0">
-      <UserFeedbackThread
-        threadKey="company-ourstory"
-        :title="t('companyOurStory.feedbackTitle')"
-      />
-    </div>
   </div>
 </template>
 
@@ -88,7 +82,6 @@
 import { computed, watch } from 'vue'
 import { useHead, definePageMeta, useI18n, useLocalePath } from '#imports'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
-import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import { usePageMessages } from '~/composables/usePageMessages'
 
 const { locale, t } = useI18n()
@@ -117,6 +110,8 @@ const factoryTabTo = computed(() => {
 definePageMeta({
   layout: 'products',
   pageShareToolbarInContent: true,
+  feedbackThreadKey: 'company-ourstory',
+  feedbackTitleKey: 'companyOurStory.feedbackTitle',
   footerLabelKey: 'company.nav.ourStory',
   footerLabelFallback: 'Our Story',
 })

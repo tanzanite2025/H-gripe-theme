@@ -2,7 +2,6 @@ package repository
 
 import (
 	"context"
-	"encoding/json"
 	"fmt"
 	"sort"
 	"strings"
@@ -46,15 +45,6 @@ type ProductRecommendationQuery struct {
 	ExcludeProductIDs []uint
 	Offset            int
 	Limit             int
-}
-
-type ProductCategoryFilterableSpecification struct {
-	Slug      string   `json:"slug"`
-	Name      string   `json:"name"`
-	FieldType string   `json:"field_type"`
-	Unit      string   `json:"unit"`
-	Options   []string `json:"options"`
-	Values    []string `json:"values"`
 }
 
 type ProductCustomsSummary struct {
@@ -151,139 +141,6 @@ func normalizeSpecFilterValues(values []string) []string {
 		result = append(result, value)
 	}
 	return result
-}
-
-func wheelsetSpecificationJSONPathExpression(path []string, dialect string) string {
-	if dialect == "postgres" {
-		return fmt.Sprintf("products.wheelset_specification #>> '{%s}'", strings.Join(path, ","))
-	}
-	return fmt.Sprintf("json_extract(products.wheelset_specification, '$.%s')", strings.Join(path, "."))
-}
-
-func wheelsetSpecificationFilterUsesCaseInsensitiveWheelSizeComparison(slug string) bool {
-	switch slug {
-	case product.WheelsetFilterKeyWheelSize, product.WheelsetFilterKeyFrontWheelSize, product.WheelsetFilterKeyRearWheelSize:
-		return true
-	default:
-		return false
-	}
-}
-
-func wheelsetSpecificationFilterSQLCondition(definition product.WheelsetSpecificationFilterDefinition, values []string, dialect string) (string, []interface{}) {
-	valueConditions := make([]string, 0, len(values))
-	args := []interface{}{product.ProductTypeWheelset}
-	pathExpressions := make([]string, 0, len(definition.JSONPaths))
-	for _, path := range definition.JSONPaths {
-		pathExpressions = append(pathExpressions, wheelsetSpecificationJSONPathExpression(path, dialect))
-	}
-
-	for _, value := range values {
-		pathConditions := make([]string, 0, len(pathExpressions))
-		for _, pathExpression := range pathExpressions {
-			if wheelsetSpecificationFilterUsesCaseInsensitiveWheelSizeComparison(definition.Slug) {
-				pathConditions = append(pathConditions, "LOWER(TRIM("+pathExpression+")) = LOWER(?)")
-			} else {
-				pathConditions = append(pathConditions, pathExpression+" = ?")
-			}
-			args = append(args, value)
-		}
-		joinOperator := " OR "
-		if definition.RequiresSameValueInPaths {
-			joinOperator = " AND "
-		}
-		valueConditions = append(valueConditions, "("+strings.Join(pathConditions, joinOperator)+")")
-	}
-
-	return "(products.product_type = ? AND products.wheelset_specification IS NOT NULL AND (" + strings.Join(valueConditions, " OR ") + "))", args
-}
-
-func wheelsetSpecificationFilterValuesFromJSON(rawJSON []byte, definition product.WheelsetSpecificationFilterDefinition) []string {
-	var object map[string]interface{}
-	if err := json.Unmarshal(rawJSON, &object); err != nil {
-		return nil
-	}
-
-	valuesByPath := make([]string, 0, len(definition.JSONPaths))
-	for _, path := range definition.JSONPaths {
-		var current interface{} = object
-		for _, segment := range path {
-			properties, ok := current.(map[string]interface{})
-			if !ok {
-				current = nil
-				break
-			}
-			current = properties[segment]
-		}
-		value, ok := current.(string)
-		if !ok || strings.TrimSpace(value) == "" {
-			valuesByPath = append(valuesByPath, "")
-			continue
-		}
-		valuesByPath = append(valuesByPath, strings.TrimSpace(value))
-	}
-
-	if definition.RequiresSameValueInPaths {
-		if len(valuesByPath) == 0 || valuesByPath[0] == "" {
-			return nil
-		}
-		for _, value := range valuesByPath[1:] {
-			if wheelsetSpecificationFilterUsesCaseInsensitiveWheelSizeComparison(definition.Slug) {
-				if !strings.EqualFold(value, valuesByPath[0]) {
-					return nil
-				}
-				continue
-			}
-			if value != valuesByPath[0] {
-				return nil
-			}
-		}
-		return []string{valuesByPath[0]}
-	}
-
-	result := make([]string, 0, len(valuesByPath))
-	for _, value := range valuesByPath {
-		if value != "" {
-			result = append(result, value)
-		}
-	}
-	return normalizeSpecFilterValues(result)
-}
-
-func applyProductSpecFilters(query *gorm.DB, specFilters map[string][]string, dialect string) (*gorm.DB, error) {
-	slugs := make([]string, 0, len(specFilters))
-	valuesBySlug := make(map[string][]string, len(specFilters))
-	for rawSlug, rawValues := range specFilters {
-		slug := strings.TrimSpace(rawSlug)
-		values := normalizeSpecFilterValues(rawValues)
-		if slug == "" || len(values) == 0 {
-			continue
-		}
-		slugs = append(slugs, slug)
-		valuesBySlug[slug] = values
-	}
-	sort.Strings(slugs)
-
-	definitionsBySlug := make(map[string]product.WheelsetSpecificationFilterDefinition)
-	for _, definition := range product.WheelsetProductLevelSpecificationFilterDefinitions() {
-		definitionsBySlug[definition.Slug] = definition
-	}
-	if condition, arguments := salesVariantAxleInterfaceCatalogFilterSQL("sales_variant", specFilters, dialect); condition != "" {
-		query = query.Where("products.product_type IN ?", []string{product.ProductTypeHub, product.ProductTypeWheelset}).Where("EXISTS (SELECT 1 FROM product_variants sales_variant WHERE sales_variant.product_id=products.id AND sales_variant.deleted_at IS NULL AND sales_variant.is_active=TRUE AND "+condition+")", arguments...)
-	}
-	for _, slug := range slugs {
-		if slug == product.WheelsetFilterKeyFrontAxle || slug == product.WheelsetFilterKeyRearAxle {
-			continue
-		}
-		values := valuesBySlug[slug]
-		definition, known := definitionsBySlug[slug]
-		if !known {
-			query = query.Where("1 = 0")
-			continue
-		}
-		condition, args := wheelsetSpecificationFilterSQLCondition(definition, values, dialect)
-		query = query.Where(condition, args...)
-	}
-	return query, nil
 }
 
 func (r *ProductRepository) List(locale, status string, featured bool, offset, limit int) ([]product.Product, int64, error) {
@@ -594,121 +451,6 @@ func (r *ProductRepository) ListQuickBuyFilterValues(input ProductQuickBuyCandid
 	return result, nil
 }
 
-func (r *ProductRepository) ListFilterableSpecificationsWithDynamicValuesForCategory(categorySlug string) ([]ProductCategoryFilterableSpecification, error) {
-	categorySlug = strings.TrimSpace(categorySlug)
-	if categorySlug == "" {
-		return []ProductCategoryFilterableSpecification{}, nil
-	}
-	wheelsetCategory := strings.EqualFold(categorySlug, product.ProductTypeWheelset)
-	if !wheelsetCategory {
-		return []ProductCategoryFilterableSpecification{}, nil
-	}
-
-	var productIDs []uint
-	if err := r.db.Table("products").
-		Select("DISTINCT products.id").
-		Where("products.deleted_at IS NULL").
-		Where(`products.product_category_id IN (
-			WITH RECURSIVE category_tree(id) AS (
-				SELECT id FROM product_categories WHERE slug = ? AND is_enabled = TRUE
-
-				UNION ALL
-
-				SELECT child.id
-				FROM product_categories child
-				JOIN category_tree parent ON child.parent_id = parent.id
-				WHERE child.is_enabled = TRUE
-			)
-			SELECT id FROM category_tree
-		)`, categorySlug).
-		Pluck("products.id", &productIDs).Error; err != nil {
-		return nil, err
-	}
-	filterValueProductIDs := []uint{}
-	if len(productIDs) > 0 {
-		if err := r.db.Table("products").
-			Where("id IN ?", productIDs).
-			Where("product_type = ?", product.ProductTypeWheelset).
-			Pluck("id", &filterValueProductIDs).Error; err != nil {
-			return nil, err
-		}
-	}
-	definitions := product.WheelsetProductLevelSpecificationFilterDefinitions()
-	result := make([]ProductCategoryFilterableSpecification, 0, len(definitions))
-	valuesBySlug := make(map[string]map[string]struct{}, len(definitions))
-	filterSlugs := make([]string, 0, len(definitions))
-	for _, definition := range definitions {
-		filterSlugs = append(filterSlugs, definition.Slug)
-		valuesBySlug[definition.Slug] = make(map[string]struct{})
-		result = append(result, ProductCategoryFilterableSpecification{
-			Slug:      definition.Slug,
-			Name:      definition.Name,
-			FieldType: definition.FieldType,
-			Unit:      definition.Unit,
-			Options:   []string{},
-		})
-	}
-	if err := r.addWheelsetSpecificationFilterValues(filterValueProductIDs, filterSlugs, valuesBySlug); err != nil {
-		return nil, err
-	}
-
-	filtered := make([]ProductCategoryFilterableSpecification, 0, len(result))
-	for _, item := range result {
-		valuesSet := valuesBySlug[item.Slug]
-		values := make([]string, 0, len(valuesSet))
-		for value := range valuesSet {
-			values = append(values, value)
-		}
-		sort.Strings(values)
-		item.Values = values
-		filtered = append(filtered, item)
-	}
-	return filtered, nil
-}
-
-func (r *ProductRepository) addWheelsetSpecificationFilterValues(productIDs []uint, slugs []string, valuesBySlug map[string]map[string]struct{}) error {
-	if err := r.addSalesVariantAxleInterfaceCatalogFilterValues(productIDs, valuesBySlug); err != nil {
-		return err
-	}
-	if len(productIDs) == 0 || len(slugs) == 0 {
-		return nil
-	}
-	requestedSlugs := make(map[string]struct{}, len(slugs))
-	for _, slug := range slugs {
-		requestedSlugs[strings.TrimSpace(slug)] = struct{}{}
-	}
-	definitionsBySlug := make(map[string]product.WheelsetSpecificationFilterDefinition, len(slugs))
-	for _, item := range product.WheelsetProductLevelSpecificationFilterDefinitions() {
-		if _, requested := requestedSlugs[item.Slug]; requested {
-			definitionsBySlug[item.Slug] = item
-		}
-	}
-	if len(definitionsBySlug) == 0 {
-		return nil
-	}
-
-	var specifications [][]byte
-	if err := r.db.Table("products").
-		Where("id IN ?", productIDs).
-		Where("product_type = ?", product.ProductTypeWheelset).
-		Where("wheelset_specification IS NOT NULL").
-		Pluck("wheelset_specification", &specifications).Error; err != nil {
-		return err
-	}
-	for _, rawJSON := range specifications {
-		for slug, definition := range definitionsBySlug {
-			values := valuesBySlug[slug]
-			if values == nil {
-				continue
-			}
-			for _, value := range wheelsetSpecificationFilterValuesFromJSON(rawJSON, definition) {
-				values[value] = struct{}{}
-			}
-		}
-	}
-	return nil
-}
-
 func (r *ProductRepository) quickBuyCandidateProductIDs(input ProductQuickBuyCandidateQuery) ([]uint, error) {
 	query := applyQuickBuyCandidateScope(r.db.Model(&product.Product{}), input)
 	query = r.excludeSpokeRepairKitProductsFromQuickBuy(query)
@@ -856,14 +598,14 @@ func applyPublicProductSearchFilters(query *gorm.DB, input ProductSearchQuery, d
 	if input.Featured != nil {
 		query = query.Where("products.featured = ?", *input.Featured)
 	}
-	if input.CategorySlug != "" {
+	if categorySlugs := normalizeSpecFilterValues(strings.Split(input.CategorySlug, ",")); len(categorySlugs) > 0 {
 		query = query.Where(`products.product_category_id IN (
 			WITH RECURSIVE category_tree AS (
 				SELECT id
 				FROM product_categories
-				WHERE slug = ? AND is_enabled = TRUE
+				WHERE (slug IN ? OR public_route_slug IN ?) AND is_enabled = TRUE
 
-				UNION ALL
+				UNION
 
 				SELECT child.id
 				FROM product_categories child
@@ -871,7 +613,7 @@ func applyPublicProductSearchFilters(query *gorm.DB, input ProductSearchQuery, d
 				WHERE child.is_enabled = TRUE
 			)
 			SELECT id FROM category_tree
-		)`, input.CategorySlug)
+		)`, categorySlugs, categorySlugs)
 	}
 	if input.ProductIDSpecified {
 		query = query.Where("products.id = ?", input.ProductID)
@@ -916,50 +658,6 @@ func applyPublicProductSearchFilters(query *gorm.DB, input ProductSearchQuery, d
 	query = applyProductRidingUseFilter(query, input.RidingUse, dialect)
 
 	return applyProductSpecFilters(query, input.SpecFilters, dialect)
-}
-
-func productRidingUseJSONArrayContainsExpression(jsonColumn string, dialect string) string {
-	if dialect == "postgres" {
-		return fmt.Sprintf(`EXISTS (
-			SELECT 1
-			FROM jsonb_array_elements_text(COALESCE(%s -> 'riding_uses', '[]'::jsonb)) AS product_riding_use_codes(value)
-			WHERE LOWER(TRIM(product_riding_use_codes.value)) = LOWER(?)
-		)`, jsonColumn)
-	}
-
-	return fmt.Sprintf(`EXISTS (
-		SELECT 1
-		FROM json_each(COALESCE(json_extract(%s, '$.riding_uses'), '[]')) AS product_riding_use_codes
-		WHERE LOWER(TRIM(CAST(product_riding_use_codes.value AS TEXT))) = LOWER(?)
-	)`, jsonColumn)
-}
-
-func applyProductRidingUseFilter(query *gorm.DB, rawRidingUse string, dialect string) *gorm.DB {
-	ridingUse := strings.TrimSpace(rawRidingUse)
-	if ridingUse == "" {
-		return query
-	}
-
-	carbonRimCondition := productRidingUseJSONArrayContainsExpression("products.carbon_rim_specification", dialect)
-	wheelsetCondition := productRidingUseJSONArrayContainsExpression("products.wheelset_specification", dialect)
-	hubVariantCondition := productRidingUseJSONArrayContainsExpression("product_riding_use_variant.hub_variant_specification", dialect)
-	return query.Where(`(
-		(products.product_type = ? AND products.carbon_rim_specification IS NOT NULL AND `+carbonRimCondition+`)
-		OR (products.product_type = ? AND products.wheelset_specification IS NOT NULL AND `+wheelsetCondition+`)
-		OR (products.product_type = ? AND EXISTS (
-			SELECT 1
-			FROM product_variants product_riding_use_variant
-			WHERE product_riding_use_variant.product_id = products.id
-			  AND product_riding_use_variant.deleted_at IS NULL
-			  AND product_riding_use_variant.is_active = TRUE
-			  AND product_riding_use_variant.hub_variant_specification IS NOT NULL
-			  AND `+hubVariantCondition+`
-		))
-	)`,
-		product.ProductTypeCarbonRim, ridingUse,
-		product.ProductTypeWheelset, ridingUse,
-		product.ProductTypeHub, ridingUse,
-	)
 }
 
 func (r *ProductRepository) FindAllWithFilters(page, pageSize int, status, locale, search, featured, customsStatus, categoryID string) ([]product.Product, int64, error) {

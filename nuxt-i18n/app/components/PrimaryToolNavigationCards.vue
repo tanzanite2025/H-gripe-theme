@@ -76,6 +76,8 @@ const toolCardImageUrl = (card: PrimaryMegaNavCard) => {
   const routeFolder = card.to === '/tools'
     ? 'overview'
     : card.to.replace(/^\/tools\//, '').split('/')[0]
+  if (!routeFolder) return undefined
+
   return toolCardImageUrlsByRoute.get(routeFolder)
 }
 </script>

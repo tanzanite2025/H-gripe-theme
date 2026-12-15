@@ -1,151 +1,167 @@
 {
   "accountSidebar": {
+    "ariaLabel": "アカウントのサイドバー",
     "addresses": {
-      "eyebrow": "Shipping details",
-      "title": "Address",
-      "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-      "saveToCheckout": "Use for checkout",
-      "saved": "Checkout shipping address updated"
+      "eyebrow": "発送詳細",
+      "title": "住所",
+      "boundary": "これにより、現在のチェックアウト配送先住所が編集されます。永続的なアカウントのアドレス帳は、後で 1 つのバックエンド ソースに接続する必要があります。",
+      "saveToCheckout": "チェックアウトに使用する",
+      "saved": "チェックアウトの配送先住所が更新されました",
+      "fields": {
+        "name": "氏名",
+        "phone": "電話番号",
+        "address": "住所",
+        "city": "市区町村",
+        "state": "都道府県",
+        "zip": "郵便番号",
+        "country": "国・地域",
+        "selectStateProvince": "都道府県を選択",
+        "selectCountryFirst": "先に国・地域を選択してください",
+        "selectCountry": "国・地域を選択"
+      }
     },
     "cart": {
-      "eyebrow": "Ready to pay",
-      "title": "Cart"
+      "eyebrow": "支払いの準備ができました",
+      "title": "カート"
     },
     "actions": {
-      "goShop": "Go to shop",
-      "refresh": "Refresh",
-      "retry": "Retry"
+      "goShop": "ショップに行く",
+      "refresh": "リフレッシュ",
+      "retry": "再試行"
     },
     "loginPrompt": {
-      "eyebrow": "Private account area",
-      "title": "Sign in before managing personal data",
-      "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+      "featuresLabel": "アカウント機能"
     },
     "features": {
       "points": {
-        "title": "Points",
-        "desc": "Membership level and points balance"
+        "title": "ポイント",
+        "desc": "会員レベルとポイント残高"
       },
       "wishlist": {
-        "title": "Wishlist",
-        "desc": "Saved products and quick add-to-cart"
+        "title": "ウィッシュリスト",
+        "desc": "保存した商品と簡単にカートに追加"
       },
       "cart": {
-        "title": "Cart",
-        "desc": "Review products and checkout faster"
+        "title": "カート",
+        "desc": "商品をレビューしてチェックアウトを迅速化する"
       },
       "addresses": {
-        "title": "Addresses",
-        "desc": "Prepare shipping details for checkout"
+        "title": "住所",
+        "desc": "チェックアウトに向けて配送の詳細を準備する"
       }
     },
     "points": {
-      "currentLevel": "Current level",
-      "progress": "Progress",
-      "viewFull": "Full membership center"
+      "currentLevel": "現在のレベル",
+      "progress": "進捗状況",
+      "viewFull": "完全会員制センター",
+      "unit": "ポイント",
+      "progressAriaLabel": "会員ランクの進捗",
+      "discountRate": "割引率"
     },
-    "kicker": "Account Hub",
-    "guestTitle": "Sign in to continue",
-    "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-    "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+    "kicker": "アカウントハブ",
+    "guestTitle": "続行するにはサインインしてください",
+    "memberSubtitle": "ポイント、ウィッシュリスト、カート、チェックアウトの詳細がここにグループ化されています。",
+    "guestSubtitle": "このDockから個人アカウントにアクセスできます。",
     "summary": {
-      "saved": "Saved",
-      "cart": "Cart"
+      "ariaLabel": "アカウントの概要",
+      "saved": "保存されました",
+      "cart": "カート"
     },
     "tabs": {
-      "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "ariaLabel": "アカウントセクション",
+      "referral": "友達を紹介する"
     },
-    "memberTitle": "My account",
-    "wishlist": {
-      "eyebrow": "Saved products",
-      "title": "Wishlist",
-      "addAll": "Add all",
-      "addToCart": "Add to cart",
-      "missingProduct": "This saved product needs product data before adding to cart.",
-      "added": "Added to cart",
-      "addedAll": "Wishlist products added to cart"
-    },
+    "memberTitle": "私のアカウント",
     "referral": {
-      "loading": "Loading your referral center...",
-      "kicker": "Refer a friend",
-      "title": "Share your referral code",
-      "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-      "yourCode": "Your referral code",
-      "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-      "copy": "Copy referral link",
-      "share": "Invite a friend",
-      "invitationLink": "Your invitation link",
-      "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-      "copied": "Referral link copied",
-      "invited": "Invited",
-      "successful": "Successful",
-      "pendingPoints": "Pending referrer reward",
-      "settledPoints": "Settled referrer reward",
-      "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-      "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-      "ruleFallback": "Rewards follow the current referral program rules.",
-      "historyKicker": "Activity",
-      "historyTitle": "Referral history",
-      "empty": "Your first referral will appear here.",
-      "newCustomer": "New customer",
-      "disabledTitle": "Referral center is paused",
-      "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-      "signInTitle": "Sign in to view your referral code",
-      "signInDescription": "Your referral code and sharing link are available after you sign in.",
-      "signIn": "Sign in",
-      "loadFailed": "Referral data could not be loaded.",
-      "awaitingOrder": "Awaiting first order",
+      "loading": "紹介センターを読み込んでいます...",
+      "kicker": "友達を紹介する",
+      "title": "紹介コードを共有する",
+      "description": "独自のコードを友達と共有します。登録ポイントは新規アカウントの通常ポイント残高に加算されます。",
+      "yourCode": "あなたの紹介コード",
+      "codeGeneratedNote": "このアカウント用に独自の紹介コードが自動的に生成されます。登録ポイントは通常のポイント残高に追加され、個別に追跡されることはありません。",
+      "copy": "紹介リンクをコピーする",
+      "share": "友達を招待する",
+      "invitationLink": "招待リンク",
+      "copyFailed": "上の招待リンクを選択してコピーし、友人に送信します。",
+      "copied": "紹介リンクがコピーされました",
+      "invited": "招待されました",
+      "successful": "成功しました",
+      "pendingPoints": "保留中の紹介者報酬",
+      "settledPoints": "決済された紹介者報酬",
+      "registrationPointsRule": "{points} ポイントは、登録時にすぐに新しいアカウントにクレジットされ、通常のポイントのままになります。",
+      "ruleSummary": "注文の配達後、{days}日間のクーリングオフ期間が終了すると、{points}ポイントを獲得できます。",
+      "ruleFallback": "特典は現在の紹介プログラムのルールに従います。",
+      "historyKicker": "アクティビティ",
+      "historyTitle": "紹介履歴",
+      "empty": "最初の紹介がここに表示されます。",
+      "newCustomer": "新規のお客様",
+      "disabledTitle": "紹介センターは一時停止しています",
+      "disabledDescription": "このプログラムは現在利用できません。アカウントとポイントは変わりません。",
+      "signInTitle": "サインインして紹介コードを表示します",
+      "signInDescription": "紹介コードと共有リンクは、サインイン後に利用できるようになります。",
+      "signIn": "サインイン",
+      "loadFailed": "紹介データを読み込めませんでした。",
+      "awaitingOrder": "最初の注文を待っています",
       "status": {
-        "pending": "Pending",
-        "ordered": "Order paid",
-        "vesting": "Cooling off",
-        "settled": "Settled",
-        "expired": "Expired",
-        "revoked": "Revoked",
-        "reversed": "Reversed"
-      }
+        "pending": "保留中",
+        "ordered": "注文が支払われた",
+        "vesting": "クーリングオフ",
+        "settled": "決済済み",
+        "expired": "期限切れ",
+        "revoked": "取り消されました",
+        "reversed": "逆向き"
+      },
+      "summaryLabel": "紹介の概要"
+    },
+    "wishlist": {
+      "eyebrow": "保存された製品",
+      "title": "ウィッシュリスト",
+      "addAll": "すべて追加",
+      "addToCart": "カートに追加",
+      "missingProduct": "この保存された製品には、カートに追加する前に製品データが必要です。",
+      "added": "カートに追加されました",
+      "addedAll": "ウィッシュリストの商品がカートに追加されました"
     },
     "orders": {
-      "eyebrow": "Purchase history",
-      "title": "My orders",
-      "loading": "Loading orders...",
-      "emptyTitle": "No orders yet",
-      "emptyDescription": "Completed purchases will appear here with their delivery details.",
-      "item": "item",
-      "items": "items",
-      "loadingDetail": "Loading order details...",
-      "shippingAddress": "Shipping address",
-      "delivery": "Delivery",
-      "product": "Product",
-      "tracking": "Tracking",
-      "loadingTracking": "Loading...",
-      "viewTracking": "View updates",
-      "trackingUpdate": "Tracking update",
-      "afterSales": "After-sales support",
-      "loadingAfterSales": "Loading...",
-      "refreshAfterSales": "Refresh",
-      "resolution": "Resolution",
-      "returnTracking": "Return tracking",
-      "afterSalesItem": "Item",
-      "quantity": "Quantity",
-      "reason": "Reason",
-      "description": "Description",
-      "submitting": "Submitting...",
-      "submitRequest": "Submit request",
-      "cancelling": "Cancelling...",
-      "cancel": "Cancel order",
-      "previous": "Previous page",
-      "next": "Next page",
-      "loadFailed": "Orders could not be loaded.",
-      "detailFailed": "Order details could not be loaded.",
-      "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-      "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-      "trackingFailed": "Tracking updates are not available yet.",
-      "cancelConfirm": "Cancel this order?",
-      "cancelFailed": "This order could not be cancelled.",
+      "eyebrow": "購入履歴",
+      "title": "私の注文",
+      "loading": "注文を読み込んでいます...",
+      "emptyTitle": "まだ注文はありません",
+      "emptyDescription": "完了した購入は、配送の詳細とともにここに表示されます。",
+      "item": "アイテム",
+      "items": "アイテム",
+      "loadingDetail": "注文の詳細を読み込んでいます...",
+      "shippingAddress": "配送先住所",
+      "delivery": "配送",
+      "product": "製品",
+      "tracking": "追跡",
+      "loadingTracking": "読み込み中...",
+      "viewTracking": "更新情報を表示",
+      "trackingUpdate": "追跡更新",
+      "afterSales": "アフターサポート",
+      "loadingAfterSales": "読み込み中...",
+      "refreshAfterSales": "リフレッシュ",
+      "resolution": "解像度",
+      "returnTracking": "返品追跡",
+      "afterSalesItem": "アイテム",
+      "quantity": "数量",
+      "reason": "理由",
+      "description": "説明",
+      "submitting": "送信中...",
+      "submitRequest": "リクエストを送信する",
+      "cancelling": "キャンセル中...",
+      "cancel": "注文をキャンセルする",
+      "previous": "前のページへ",
+      "next": "次のページ",
+      "loadFailed": "注文を読み込めませんでした。",
+      "detailFailed": "注文の詳細を読み込めませんでした。",
+      "afterSalesLoadFailed": "アフターセールスリクエストをロードできませんでした。",
+      "afterSalesSubmitFailed": "アフターサービスリクエストを送信できませんでした。",
+      "trackingFailed": "追跡更新はまだ利用できません。",
+      "cancelConfirm": "この注文をキャンセルしますか?",
+      "cancelFailed": "この注文はキャンセルできませんでした。",
       "status": {
-        "pending": "Pending"
+        "pending": "保留中"
       }
     }
   },
@@ -180,98 +196,101 @@
     "registerSuccessCta": "一键登录"
   },
   "authModal": {
-    "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+    "privacyNotice": "私たちはあなたのプライバシーを重視しています。すべての接続は暗号化され、データはあなたのもののままになります。",
     "intro": {
-      "login": "Welcome back! Choose a method to sign in:",
-      "register": "Create an account in seconds:"
+      "login": "おかえりなさい！サインインする方法を選択します。",
+      "register": "数秒でアカウントを作成できます:"
     },
     "divider": {
-      "email": "or with email"
+      "email": "またはメールで"
     },
     "fields": {
-      "username": "Username",
-      "email": "Email",
-      "password": "Password",
-      "rememberMe": "Remember me",
-      "referralCode": "Referral code (optional)",
-      "referralCodePlaceholder": "Enter a friend's referral code",
-      "referralCodeHint": "The code is applied when you sign in after registration."
+      "username": "ユーザー名",
+      "email": "電子メール",
+      "password": "パスワード",
+      "referralCode": "紹介コード（オプション）",
+      "referralCodePlaceholder": "友達の紹介コードを入力してください",
+      "referralCodeHint": "コードは登録後のサインイン時に適用されます。",
+      "rememberMe": "私を覚えていてください"
     },
     "actions": {
-      "close": "Close sign-in dialog",
-      "signIn": "Sign in",
-      "signUp": "Sign up",
-      "signingIn": "Signing in...",
-      "signingUp": "Signing up...",
-      "continueWithGoogle": "Continue with Google"
+      "close": "サインインダイアログを閉じる",
+      "signIn": "サインイン",
+      "signUp": "サインアップ",
+      "signingIn": "サインイン中...",
+      "signingUp": "サインアップ中...",
+      "continueWithGoogle": "Google を続ける"
     },
     "switch": {
-      "noAccount": "Don't have an account?",
-      "hasAccount": "Already have an account?",
-      "signUpHere": "Sign up here",
-      "signInHere": "Sign in here"
+      "noAccount": "アカウントをお持ちでない場合は、",
+      "hasAccount": "すでにアカウントをお持ちですか?",
+      "signUpHere": "ここから登録してください",
+      "signInHere": "ここにサインインしてください"
     },
     "completion": {
-      "loginTitle": "Signed in",
-      "loginMessage": "Your account data has been synced. Click below to continue.",
-      "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-      "loginCta": "OK, return",
-      "registerTitle": "Account created",
-      "registerMessage": "Your account has been created. Click below to sign in and return.",
-      "registerCta": "Sign in now"
+      "loginTitle": "サインインしました",
+      "loginMessage": "アカウントデータが同期されました。続行するには以下をクリックしてください。",
+      "googleLoginMessage": "Google アカウントはサインインしており、データは同期されています。",
+      "loginCta": "はい、戻ります",
+      "registerTitle": "アカウントが作成されました",
+      "registerMessage": "アカウントが作成されました。以下をクリックしてサインインして戻ります。",
+      "registerCta": "今すぐサインイン"
     },
     "validation": {
-      "invalidEmail": "Please enter a valid email address.",
-      "passwordMin": "Password must be at least 8 characters.",
-      "passwordUppercase": "Password must include at least one uppercase letter."
+      "invalidEmail": "有効な電子メール アドレスを入力してください。",
+      "passwordMin": "パスワードは 8 文字以上である必要があります。",
+      "passwordUppercase": "パスワードには少なくとも 1 つの大文字が含まれている必要があります。"
     },
     "errors": {
-      "loginFailed": "Login failed. Please try again.",
-      "registrationFailed": "Registration failed. Please try again.",
-      "googleLoginFailed": "Google sign-in failed. Please try again.",
-      "googleInitFailed": "Google sign-in could not be started. Please try again."
+      "loginFailed": "ログインに失敗しました。もう一度試してください。",
+      "registrationFailed": "登録に失敗しました。もう一度試してください。",
+      "googleLoginFailed": "Google サインインに失敗しました。もう一度試してください。",
+      "googleInitFailed": "Google サインインを開始できませんでした。もう一度試してください。"
     }
   },
   "blog": {
     "nav": {
-      "all": "All",
-      "news": "News",
-      "wheelsbuild": "Wheelbuild"
+      "all": "すべて",
+      "news": "お知らせ",
+      "wheelsbuild": "ホイール組み立て"
     },
     "pages": {
       "all": {
-        "title": "Blog",
-        "intro": "Updates, announcements, and useful articles.",
-        "metaTitle": "Blog"
+        "title": "ブログ",
+        "intro": "最新情報、お知らせ、お役立ち記事をご紹介します。",
+        "metaTitle": "ブログ"
       },
       "news": {
-        "title": "News",
-        "intro": "Product updates, announcements, and quick guides.",
-        "metaTitle": "Blog · News"
+        "title": "お知らせ",
+        "intro": "製品の更新情報、お知らせ、簡単なガイドをご覧いただけます。",
+        "metaTitle": "ブログ · お知らせ"
       },
       "wheelsbuild": {
-        "title": "Wheelbuild",
-        "intro": "Wheelbuilding workflow, checks, and practical tips.",
-        "metaTitle": "Blog · Wheelbuild"
+        "title": "ホイール組み立て",
+        "intro": "ホイール組み立ての手順、確認事項、実用的なヒントをご紹介します。",
+        "metaTitle": "ブログ · ホイール組み立て"
       },
       "detail": {
-        "metaTitle": "Blog",
-        "metaDescription": "Read the latest article."
+        "metaTitle": "ブログ",
+        "metaDescription": "最新の記事をお読みください。"
       }
     },
     "actions": {
-      "readMore": "Read more",
-      "openArticle": "Open article"
+      "readMore": "続きを読む",
+      "openArticle": "記事を読む"
     },
-    "empty": "No articles yet.",
-    "notFound": "Article not found.",
-    "availableInOtherLanguages": "Available In Other Languages"
+    "empty": "記事はまだありません。",
+    "notFound": "記事が見つかりません。",
+    "availableInOtherLanguages": "他の言語で読む",
+    "categoryAriaLabel": "ブログのカテゴリー"
   },
   "breadcrumbs": {
-    "home": "Home",
+    "home": "ホーム",
     "guides": "ガイド",
-    "blog": "Blog",
-    "pageSections": "Page sections"
+    "blog": "ブログ",
+    "pageSections": "ページ内のセクション",
+    "label": "パンくずリスト",
+    "siteSections": "サイト内のセクション"
   },
   "cart": {
     "summary": {
@@ -292,7 +311,7 @@
       "addToWishlist": "お気に入りに追加",
       "remove": "削除",
       "continueShopping": "買い物を続ける",
-      "checkout": "チェックアウト"
+      "checkout": "購入手続きへ"
     },
     "empty": {
       "title": "カートは空です",
@@ -306,136 +325,136 @@
       "estimatedTotal": "見積合計",
       "finalShippingNote": "配送先を選択した後、最終送料はバックエンドの見積もりで計算されます。"
     },
-    "loading": "Loading cart..."
+    "loading": "カートを読み込み中..."
   },
   "chatModal": {
     "actions": {
-      "close": "Close chat",
+      "close": "チャットを閉じる",
       "collapse": "チャットパネルを折りたたむ",
-      "expand": "チャットパネルを展開",
-      "closeHistory": "Close browsing history",
-      "backToWelcome": "Back to welcome",
-      "switchToChat": "Switch to chat",
-      "contactViaWhatsApp": "Contact via WhatsApp",
-      "whatsapp": "WhatsApp",
-      "email": "Email"
+      "expand": "チャットパネルを展開する",
+      "closeHistory": "閲覧履歴を閉じる",
+      "backToWelcome": "ようこそに戻る",
+      "switchToChat": "チャットに切り替える",
+      "contactViaWhatsApp": "WhatsApp経由で連絡する",
+      "whatsapp": "ワッツアップ",
+      "email": "電子メール"
+    },
+    "attachments": {
+      "title": "チャットに追加",
+      "open": "添付ファイルまたは参照を追加する",
+      "photoLibrary": "電話の画像を送信する",
+      "camera": "写真を撮る",
+      "order": "注文を送信する",
+      "product": "商品を送る"
+    },
+    "productPicker": {
+      "title": "製品を選択してください",
+      "description": "商品を検索してメッセージに追加します。",
+      "placeholder": "製品を検索...",
+      "search": "検索",
+      "searching": "検索中...",
+      "clear": "検索をクリア",
+      "collapse": "製品ピッカーを閉じる",
+      "empty": "製品名、SKU、またはキーワードを入力して検索します。",
+      "noResults": "製品が見つかりませんでした。",
+      "error": "商品検索に失敗しました。もう一度試してください。",
+      "send": "商品を送る",
+      "select": "製品を選択してください"
+    },
+    "productDraft": {
+      "selected": "選択された製品",
+      "remove": "選択した製品を削除する"
     },
     "fallback": {
-      "agent": "Agent",
-      "customer": "Customer",
-      "unknown": "Unknown"
+      "agent": "担当者",
+      "customer": "お客様",
+      "unknown": "不明"
     },
     "history": {
-      "title": "Browsing history"
+      "title": "閲覧履歴"
     },
     "welcome": {
-      "logoAlt": "customer support chat",
-      "title": "Hi there!",
-      "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-      "onlineTeam": "Online support team",
-      "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-      "agentSingular": "agent",
-      "agentPlural": "agents",
-      "startCta": "Start — Chat, Orders & FAQ",
-      "continueCta": "Continue — Chat, Orders & FAQ"
+      "logoAlt": "カスタマーサポートチャット",
+      "title": "こんにちは！",
+      "description": "私たちのチームとチャットしたり、注文を追跡したり、よくある質問で答えを見つけたりしてください。",
+      "onlineTeam": "オンラインサポートチーム",
+      "onlineSummary": "{count} {agentLabel} オンライン · 弊社チームは通常、数分以内に返信します。",
+      "agentSingular": "担当者",
+      "agentPlural": "担当者",
+      "startCta": "開始 — チャット、注文、よくある質問",
+      "continueCta": "続行 — チャット、注文、よくある質問"
     },
     "agentSelector": {
-      "online": "Online",
+      "online": "オンライン",
       "descriptions": {
-        "tech": "Compatibility, specs, setup, and troubleshooting",
-        "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-        "sales": "Pre-sales questions, pricing, and quotes",
-        "default": "Chat with our team for help and guidance"
+        "tech": "互換性、仕様、セットアップ、トラブルシューティング",
+        "afterSales": "注文追跡、保証、返品、購入後のヘルプ",
+        "sales": "販売前の質問、価格、見積もり",
+        "default": "サポートとガイダンスについてはチームとチャットしてください"
       }
     },
     "agentPanel": {
       "status": {
-        "online": "Online",
-        "busy": "Busy",
-        "away": "Away",
-        "offline": "Offline"
+        "online": "オンライン",
+        "busy": "忙しい",
+        "away": "離席中",
+        "offline": "オフライン"
       },
-      "conversations": "Conversations",
-      "emptyConversations": "No conversations yet",
-      "noMessages": "No messages",
-      "refreshConversations": "Refresh conversations",
-      "backToList": "Back to conversation list",
-      "messagePlaceholder": "Type a message...",
-      "justNow": "Just now"
+      "conversations": "会話",
+      "emptyConversations": "まだ会話はありません",
+      "noMessages": "メッセージはありません",
+      "refreshConversations": "会話を更新する",
+      "backToList": "会話リストに戻る",
+      "messagePlaceholder": "メッセージを入力してください...",
+      "justNow": "たった今"
     },
     "tabs": {
-      "products": "Products",
-      "orders": "Orders",
-      "test": "Test",
-      "tire": "Tire",
-      "faq": "FAQ",
-      "warranty": "Warranty",
-      "member": "Member",
-      "calculator": "Calculator",
-      "chat": "チャット"
-    },
-    "transfer": {
-      "title": "Transfer conversation",
-      "targetAgentLabel": "Target agent *",
-      "targetAgentPlaceholder": "Select an agent",
-      "noteLabel": "Transfer note (optional)",
-      "notePlaceholder": "For example: the customer needs technical support...",
-      "cancel": "Cancel",
-      "transferring": "Transferring...",
-      "confirm": "Confirm transfer",
-      "alertSelectAgent": "Select an agent to transfer this conversation to.",
-      "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-      "alertSuccess": "Conversation transferred to {agent}.",
-      "alertFailed": "Transfer failed.",
-      "alertRetry": "Transfer failed. Please try again later.",
-      "requestFailed": "Transfer request failed"
-    },
-    "attachments": {
-      "title": "Add to chat",
-      "open": "Add attachment or reference",
-      "photoLibrary": "Send phone image",
-      "camera": "Take photo",
-      "order": "Send order",
-      "product": "Send product"
-    },
-    "productPicker": {
-      "title": "Select a product",
-      "description": "Search for a product and add it to the message composer.",
-      "placeholder": "Search products...",
-      "search": "Search",
-      "searching": "Searching...",
-      "clear": "Clear search",
-      "collapse": "Close product picker",
-      "empty": "Enter a product name, SKU, or keyword to search.",
-      "noResults": "No products found.",
-      "error": "Product search failed. Please try again.",
-      "send": "Send product",
-      "select": "Select product"
-    },
-    "productDraft": {
-      "selected": "Selected product",
-      "remove": "Remove selected product"
+      "chat": "チャット",
+      "products": "製品",
+      "orders": "注文",
+      "test": "試験レポート",
+      "tire": "タイヤ",
+      "faq": "よくある質問",
+      "warranty": "保証",
+      "member": "メンバー",
+      "calculator": "電卓"
     },
     "orders": {
-      "madeToOrder": "Made to order",
-      "stock": "In stock",
-      "mixed": "Mixed fulfillment",
-      "production": "Production",
+      "madeToOrder": "オーダーメイド",
+      "stock": "在庫あり",
+      "mixed": "混合フルフィルメント",
+      "production": "生産",
       "productionStatus": {
-        "notApplicable": "Not applicable",
-        "notStarted": "Awaiting production",
-        "started": "In production",
-        "completed": "Production completed",
-        "cancelled": "Production cancelled"
+        "notApplicable": "該当なし",
+        "notStarted": "生産待ち",
+        "started": "生産中",
+        "completed": "生産完了",
+        "cancelled": "生産中止"
       },
-      "productionStartedAt": "Production started",
-      "productionCompletedAt": "Production completed",
-      "signatureRequired": "Signature required at delivery",
-      "items": "items",
-      "item": "item",
-      "loading": "Loading orders...",
-      "empty": "No orders yet",
-      "confirm": "Confirm order with support"
+      "productionStartedAt": "生産開始",
+      "productionCompletedAt": "生産完了",
+      "signatureRequired": "配達時に署名が必要です",
+      "items": "アイテム",
+      "item": "アイテム",
+      "loading": "注文を読み込んでいます...",
+      "empty": "まだ注文はありません",
+      "confirm": "サポートに注文を確認する"
+    },
+    "transfer": {
+      "title": "会話を転送する",
+      "targetAgentLabel": "対象エージェント *",
+      "targetAgentPlaceholder": "エージェントを選択してください",
+      "noteLabel": "振込メモ（オプション）",
+      "notePlaceholder": "例: 顧客は技術サポートを必要としています...",
+      "cancel": "キャンセル",
+      "transferring": "転送中...",
+      "confirm": "転送の確認",
+      "alertSelectAgent": "この会話を転送するエージェントを選択してください。",
+      "alertCurrentAgent": "会話を現在のエージェントに転送することはできません。",
+      "alertSuccess": "会話は {agent} に転送されました。",
+      "alertFailed": "転送に失敗しました。",
+      "alertRetry": "転送に失敗しました。後でもう一度試してください。",
+      "requestFailed": "転送リクエストが失敗しました"
     }
   },
   "checkout": {
@@ -778,7 +797,7 @@
     "share": "共有",
     "previous": "Previous",
     "next": "Next",
-    "loading": "Loading...",
+    "loading": "読み込み中...",
     "backToHome": "Back to Home",
     "viewAll": "View all",
     "explore": "Explore",
@@ -1003,7 +1022,7 @@
     "resetShort": "Reset",
     "searchPlaceholder": "Search...",
     "clearSearch": "Clear search",
-    "categories": "Categories",
+    "categories": "カテゴリー",
     "tags": "Tags",
     "dateRange": "Date Range",
     "from": "From",
@@ -1213,7 +1232,7 @@
         "faq": "よくある質問",
         "pages": "ページ",
         "blog": "ブログ",
-        "productsDescription": "商品名やキーワードで商品を検索します。",
+        "productsDescription": "カテゴリー、ホイール径、走行スタイル、互換規格で絞り込めます。",
         "faqDescription": "よくある質問と回答を検索します。",
         "pagesDescription": "タイトル、キーワード、URLでページを検索します。",
         "blogDescription": "ブログの記事やトピックを閲覧します。"
@@ -1516,28 +1535,32 @@
     "editLastStep": "最後の手順を確認"
   },
   "recommendations": {
-    "previous": "Previous recommended products",
-    "next": "Next recommended products",
-    "title": "Recommended products",
-    "empty": "No recommendations yet",
-    "shopTitle": "Recommended products",
-    "productDetailTitle": "You may also like"
+    "previous": "前のおすすめ商品",
+    "next": "次のおすすめ商品",
+    "title": "おすすめ商品",
+    "empty": "おすすめ商品はまだありません",
+    "shopTitle": "おすすめ商品",
+    "productDetailTitle": "こちらもおすすめ"
   },
   "search": {
     "placeholder": "検索...",
     "button": "検索",
     "popularTitle": "人気の検索",
     "popularAriaLabel": "人気の検索",
-    "recommendedProducts": "Recommended Products",
-    "recommendedProductsTitle": "Start with popular picks",
-    "recommendedCategoriesTitle": "Browse by type"
+    "recommendedProducts": "おすすめ商品",
+    "recommendedProductsTitle": "人気商品から探す",
+    "recommendedCategoriesTitle": "種類から探す"
   },
   "shopCategoryMenu": {
     "ariaLabel": "ショップカテゴリ",
     "children": "サブカテゴリ",
     "loading": "カテゴリを読み込み中...",
     "all": "すべて",
-    "empty": "No shop categories are available yet."
+    "productFilter": "商品フィルター",
+    "empty": "No shop categories are available yet.",
+    "view": "表示",
+    "item": "項目",
+    "items": "項目"
   },
   "shopPage": {
     "categoryRailLabel": "ショップカテゴリナビゲーション",
@@ -1574,6 +1597,56 @@
     },
     "tireGuides": {
       "desc": "Tire width to rim inner width helper"
+    },
+    "productFinder": {
+      "title": "ホイールセット・リム・ハブの絞り込み",
+      "description": "カテゴリー、ホイール径、走行スタイルを選んで商品を絞り込めます。",
+      "loading": "絞り込み項目を読み込み中…",
+      "loadFailed": "絞り込み項目を読み込めませんでした。",
+      "retry": "再試行",
+      "reset": "条件をクリア",
+      "directSearch": "直接検索",
+      "viewResults": "条件に合う商品を検索",
+      "wheelSize": "ホイール径",
+      "wheelSizeHint": "前後同じサイズを選ぶか、前輪と後輪を個別に指定してください。",
+      "sameFrontRear": "前後同じサイズ",
+      "frontWheelSize": "前輪",
+      "rearWheelSize": "後輪",
+      "ridingUse": "走行スタイル",
+      "compatibility": "互換規格",
+      "tubelessSupport": "チューブレス対応",
+      "tubelessSupported": "チューブレス対応あり",
+      "selected": "選択済み",
+      "notSure": "よくわからない",
+      "fields": {
+        "frontAxle": "フロントアクスル",
+        "rearAxle": "リアアクスル",
+        "brakeInterface": "ブレーキ規格",
+        "freehubBody": "フリーハブ"
+      },
+      "empty": "このカテゴリーには現在利用できる絞り込み項目がありません。",
+      "ridingUseLabels": {
+        "allMountain": "オールマウンテン MTB",
+        "bmx": "BMX",
+        "crossCountry": "クロスカントリー MTB",
+        "cyclocross": "シクロクロス",
+        "dirtJump": "ダートジャンプ",
+        "downhill": "ダウンヒル MTB",
+        "enduro": "エンデューロ MTB",
+        "fatBike": "ファットバイク",
+        "foldingBike": "折りたたみ自転車",
+        "gravel": "グラベル",
+        "road": "ロードサイクリング",
+        "snow": "スノーサイクリング",
+        "touringBikepacking": "ツーリング / バイクパッキング",
+        "trail": "トレイル MTB",
+        "track": "トラック競技",
+        "triathlonTimeTrial": "トライアスロン / タイムトライアル",
+        "trials": "トライアル",
+        "urbanCommuting": "街乗り"
+      },
+      "addWheelSize": "サイズを追加",
+      "wheelsetsCategory": "ホイールセット"
     }
   },
   "spokeCalculator": {
@@ -1742,6 +1815,40 @@
     "actions": {
       "shareToChat": "チャットで共有",
       "remove": "削除"
+    }
+  },
+  "workbenchFeed": {
+    "page": {
+      "kicker": "工房だより",
+      "title": "工房ノート",
+      "description": "工房の現場から、組み立て、修理、測定、適合に関する実際の記録をお届けします。",
+      "metaTitle": "工房だより | 工房ノート",
+      "metaDescription": "工房の現場から、組み立て、修理、測定、適合に関する実際の記録をお届けします。"
+    },
+    "states": {
+      "unavailable": "工房ノートを一時的に読み込めません。",
+      "loading": "工房ノートを読み込み中...",
+      "empty": "工房ノートはまだ公開されていません。",
+      "upToDate": "すべて表示しました。"
+    },
+    "actions": {
+      "retry": "再試行",
+      "loadMore": "ノートをさらに読み込む",
+      "loadingMore": "読み込み中..."
+    },
+    "accessibility": {
+      "feed": "工房ノート",
+      "topics": "投稿のトピック"
+    },
+    "entry": {
+      "mentionedOrUsed": "紹介・使用製品",
+      "workshopPhoto": "工房の写真"
+    },
+    "lightbox": {
+      "label": "工房の写真",
+      "close": "閉じる",
+      "previousPhoto": "前の写真",
+      "nextPhoto": "次の写真"
     }
   }
 }

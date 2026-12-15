@@ -263,10 +263,11 @@ func TestListProductsAppliesDedicatedWheelsetProductFilters(t *testing.T) {
 	}
 
 	wheelsetCategory := productdomain.ProductCategory{
-		Name:      "Wheelsets",
-		Slug:      productdomain.ProductTypeWheelset,
-		Depth:     1,
-		IsEnabled: true,
+		Name:            "Wheelsets",
+		Slug:            productdomain.ProductTypeWheelset,
+		PublicRouteSlug: "carbon-wheelset",
+		Depth:           1,
+		IsEnabled:       true,
 	}
 	if err := db.Create(&wheelsetCategory).Error; err != nil {
 		t.Fatalf("seed wheelset category: %v", err)
@@ -324,7 +325,7 @@ func TestListProductsAppliesDedicatedWheelsetProductFilters(t *testing.T) {
 	router.GET("/products", handler.ListProducts)
 
 	response := httptest.NewRecorder()
-	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/products?product_category=wheelset&attributes=%7B%22wheel_size%22%3A%5B%2229%22%5D%7D", nil)
+	request := httptest.NewRequestWithContext(context.Background(), http.MethodGet, "/products?product_category=carbon-wheelset&attributes=%7B%22wheel_size%22%3A%5B%2229%22%5D%7D", nil)
 	router.ServeHTTP(response, request)
 
 	if response.Code != http.StatusOK {
@@ -336,6 +337,136 @@ func TestListProductsAppliesDedicatedWheelsetProductFilters(t *testing.T) {
 	}
 	if strings.Contains(body, `"slug":"wheelset-mixed-diameter"`) || !strings.Contains(body, `"total":1`) {
 		t.Fatalf("response did not apply the product-level whole-wheelset size filter: %s", body)
+	}
+
+	response = httptest.NewRecorder()
+	request = httptest.NewRequest(http.MethodGet, "/products?product_category=carbon-rim&attributes=%7B%22front_axle%22%3A%5B%22front_ta_15x110%22%5D%7D", nil)
+	router.ServeHTTP(response, request)
+	if response.Code != http.StatusBadRequest || !strings.Contains(response.Body.String(), "does not belong to category") {
+		t.Fatalf("expected cross-category axle filter to be rejected, got %d: %s", response.Code, response.Body.String())
+	}
+
+	response = httptest.NewRecorder()
+	request = httptest.NewRequest(http.MethodGet, "/products?product_category=tire&attributes%5Bfront_axle%5D%5B%5D=front_ta_15x110", nil)
+	router.ServeHTTP(response, request)
+	if response.Code != http.StatusBadRequest || !strings.Contains(response.Body.String(), "does not belong to category") {
+		t.Fatalf("expected bracket-form cross-category axle filter to be rejected, got %d: %s", response.Code, response.Body.String())
+	}
+
+	response = httptest.NewRecorder()
+	request = httptest.NewRequest(http.MethodGet, "/products?attributes=%7B%22wheel_size%22%3A%5B%2229%22%5D%7D", nil)
+	router.ServeHTTP(response, request)
+	if response.Code != http.StatusBadRequest || !strings.Contains(response.Body.String(), "exactly one product category") {
+		t.Fatalf("expected specification filter without a category to be rejected, got %d: %s", response.Code, response.Body.String())
+	}
+
+	response = httptest.NewRecorder()
+	request = httptest.NewRequest(http.MethodGet, "/products?product_category=wheelset&product_category=hub&attributes=%7B%22front_axle%22%3A%5B%22front_ta_15x110%22%5D%7D", nil)
+	router.ServeHTTP(response, request)
+	if response.Code != http.StatusBadRequest || !strings.Contains(response.Body.String(), "exactly one product category") {
+		t.Fatalf("expected repeated categories with filters to be rejected, got %d: %s", response.Code, response.Body.String())
+	}
+
+	response = httptest.NewRecorder()
+	request = httptest.NewRequest(http.MethodGet, "/products?product_category=tire&attributes=not-json", nil)
+	router.ServeHTTP(response, request)
+	if response.Code != http.StatusBadRequest || !strings.Contains(response.Body.String(), "JSON object") {
+		t.Fatalf("expected malformed specification filters to be rejected, got %d: %s", response.Code, response.Body.String())
+	}
+}
+
+func TestValidatePublicProductCategorySpecificFilters(t *testing.T) {
+	testCases := []struct {
+		name       string
+		category   string
+		ridingUse  string
+		attributes map[string][]string
+		wantError  bool
+	}{
+		{
+			name:       "wheelset wheel size and axle filters",
+			category:   "wheelset",
+			attributes: map[string][]string{"wheel_size": {"29"}, "front_axle": {"front_ta_15x110"}},
+		},
+		{
+			name:     "carbon rim wheel size and riding use",
+			category: "carbon-rim", ridingUse: "road",
+			attributes: map[string][]string{"wheel_size": {"700C"}},
+		},
+		{
+			name:       "hub axle filters",
+			category:   "hub",
+			attributes: map[string][]string{"front_axle": {"front_ta_15x100"}, "rear_axle": {"rear_ta_12x142"}},
+		},
+		{
+			name:     "tire wheel size and tubeless support",
+			category: "tire", ridingUse: "gravel",
+			attributes: map[string][]string{"wheel_size": {"622"}, "tire_tubeless_support": {"true"}},
+		},
+		{
+			name:     "wheelset route alias",
+			category: "carbon-wheelset", ridingUse: "road",
+			attributes: map[string][]string{"wheel_size": {"29"}},
+		},
+		{
+			name:     "wheelset field on a tire",
+			category: "tire", attributes: map[string][]string{"front_axle": {"front_ta_15x110"}}, wantError: true,
+		},
+		{
+			name:     "tire field on a hub",
+			category: "hub", attributes: map[string][]string{"tire_tubeless_support": {"true"}}, wantError: true,
+		},
+		{
+			name:       "wheelset field without a category",
+			attributes: map[string][]string{"wheel_size": {"29"}}, wantError: true,
+		},
+		{
+			name:       "empty field without a category",
+			attributes: map[string][]string{"wheel_size": {}}, wantError: true,
+		},
+		{
+			name:     "riding use on a hub",
+			category: "hub", ridingUse: "road", wantError: true,
+		},
+		{
+			name:      "riding use without a category",
+			ridingUse: "road", wantError: true,
+		},
+		{
+			name:     "multiple categories with specifications",
+			category: "wheelset,hub", attributes: map[string][]string{"front_axle": {"front_ta_15x110"}}, wantError: true,
+		},
+		{
+			name:     "unsupported category with specifications",
+			category: "spokes", attributes: map[string][]string{"material": {"carbon_fiber"}}, wantError: true,
+		},
+	}
+
+	for _, testCase := range testCases {
+		t.Run(testCase.name, func(t *testing.T) {
+			err := validatePublicProductCategoryAndRidingUseFilters(testCase.category, testCase.ridingUse, testCase.attributes)
+			if testCase.wantError && err == nil {
+				t.Fatal("expected category-specific product filter validation to fail")
+			}
+			if !testCase.wantError && err != nil {
+				t.Fatalf("expected category-specific product filter validation to pass, got %v", err)
+			}
+		})
+	}
+}
+
+func TestListPublicChatProductsRejectsCrossCategorySpecificationFilters(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	router := gin.New()
+	router.GET("/products/chat", NewHandler(nil).ListPublicChatProducts)
+
+	response := httptest.NewRecorder()
+	request := httptest.NewRequest(http.MethodGet,
+		"/products/chat?product_category=tire&attributes=%7B%22freehub%22%3A%5B%22HG%22%5D%7D", nil)
+	router.ServeHTTP(response, request)
+
+	if response.Code != http.StatusBadRequest || !strings.Contains(response.Body.String(), "does not belong to category") {
+		t.Fatalf("expected chat product API to reject cross-category specification filters, got %d: %s", response.Code, response.Body.String())
 	}
 }
 

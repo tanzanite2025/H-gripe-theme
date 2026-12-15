@@ -662,7 +662,10 @@ export function useShopProducts() {
     }
   }
 
-  const fetchPublicShopProducts = async (params: ShopProductQueryParams): Promise<ShopProductsResult> => {
+  const fetchPublicShopProducts = async (
+    params: ShopProductQueryParams,
+    options: ShopProductRequestOptions = {},
+  ): Promise<ShopProductsResult> => {
     const requestParams: ShopProductQueryParams = {
       status: 'active',
       page_size: 12,
@@ -677,6 +680,7 @@ export function useShopProducts() {
     const response = await request<any>('/products', {
       headers: productRequestHeaders(),
       params: requestParams,
+      signal: options.signal,
     }, 'Failed to load public shop products')
     const normalizedItems = extractProductItems(response).map((item: any) => (
       normalizeShopProduct(item, baseCurrency.value, mediaContext)

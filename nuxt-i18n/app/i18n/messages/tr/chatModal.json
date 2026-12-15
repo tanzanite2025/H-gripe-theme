@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
+    "close": "Sohbeti kapat",
     "collapse": "Sohbet panelini daralt",
     "expand": "Sohbet panelini genişlet",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
+    "closeHistory": "Göz atma geçmişini kapat",
+    "backToWelcome": "Karşılamaya geri dön",
+    "switchToChat": "Sohbete geç",
+    "contactViaWhatsApp": "WhatsApp aracılığıyla iletişim kurun",
     "whatsapp": "WhatsApp",
-    "email": "Email"
+    "email": "E-posta"
+  },
+  "attachments": {
+    "title": "Sohbete ekle",
+    "open": "Ek veya referans ekleyin",
+    "photoLibrary": "Telefon resmini gönder",
+    "camera": "Fotoğraf çek",
+    "order": "Siparişi gönder",
+    "product": "Ürünü gönder"
+  },
+  "productPicker": {
+    "title": "Bir ürün seçin",
+    "description": "Bir ürün arayın ve mesajınıza ekleyin.",
+    "placeholder": "Ürünleri arayın...",
+    "search": "Ara",
+    "searching": "Aranıyor...",
+    "clear": "Aramayı temizle",
+    "collapse": "Ürün seçiciyi kapat",
+    "empty": "Aramak için bir ürün adı, SKU veya anahtar kelime girin.",
+    "noResults": "Ürün bulunamadı.",
+    "error": "Ürün araması başarısız oldu. Lütfen tekrar deneyin.",
+    "send": "Ürünü gönder",
+    "select": "Ürün seçin"
+  },
+  "productDraft": {
+    "selected": "Seçilen ürün",
+    "remove": "Seçilen ürünü kaldır"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "Temsilci",
+    "customer": "Müşteri",
+    "unknown": "Bilinmiyor"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "Tarama geçmişi"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "müşteri destek sohbeti",
+    "title": "Merhaba!",
+    "description": "Ekibimizle sohbet edin, siparişlerinizi takip edin veya SSS bölümümüzde yanıtları bulun.",
+    "onlineTeam": "Çevrimiçi destek ekibi",
+    "onlineSummary": "{count} {agentLabel} çevrimiçi · Ekibimiz genellikle birkaç dakika içinde yanıt verir.",
+    "agentSingular": "ajan",
+    "agentPlural": "ajanlar",
+    "startCta": "Başlat — Sohbet, Siparişler ve SSS",
+    "continueCta": "Devam — Sohbet, Siparişler ve SSS"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "Çevrimiçi",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "Uyumluluk, teknik özellikler, kurulum ve sorun giderme",
+      "afterSales": "Sipariş takibi, garanti, iadeler ve satın alma sonrası yardım",
+      "sales": "Satış öncesi sorular, fiyatlandırma ve teklifler",
+      "default": "Yardım ve rehberlik için ekibimizle sohbet edin"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "Çevrimiçi",
+      "busy": "Meşgul",
+      "away": "uzakta",
+      "offline": "Çevrimdışı"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "Konuşmalar",
+    "emptyConversations": "Henüz görüşme yok",
+    "noMessages": "Mesaj yok",
+    "refreshConversations": "Konuşmaları yenile",
+    "backToList": "Konuşma listesine geri dön",
+    "messagePlaceholder": "Bir mesaj yazın...",
+    "justNow": "Az önce"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "Sohbet"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "Sohbet",
+    "products": "Ürünler",
+    "orders": "Siparişler",
+    "test": "Test raporu",
+    "tire": "Lastik",
+    "faq": "Sık sorulan sorular",
+    "warranty": "Garanti",
+    "member": "Üye",
+    "calculator": "Hesap Makinesi"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "Sipariş üzerine üretildi",
+    "stock": "Stokta var",
+    "mixed": "Karışık yerine getirme",
+    "production": "Üretim",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "Geçerli değil",
+      "notStarted": "Üretim bekleniyor",
+      "started": "Üretimde",
+      "completed": "Üretim tamamlandı",
+      "cancelled": "Üretim iptal edildi"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "Üretim başladı",
+    "productionCompletedAt": "Üretim tamamlandı",
+    "signatureRequired": "Teslimatta imza gereklidir",
+    "items": "öğeler",
+    "item": "öğe",
+    "loading": "Siparişler yükleniyor...",
+    "empty": "Henüz sipariş yok",
+    "confirm": "Siparişi destekle onaylayın"
+  },
+  "transfer": {
+    "title": "Konuşmayı aktar",
+    "targetAgentLabel": "Hedef temsilci *",
+    "targetAgentPlaceholder": "Bir temsilci seçin",
+    "noteLabel": "Transfer notu (isteğe bağlı)",
+    "notePlaceholder": "Örneğin: müşterinin teknik desteğe ihtiyacı var...",
+    "cancel": "İptal",
+    "transferring": "Aktarılıyor...",
+    "confirm": "Aktarımı onayla",
+    "alertSelectAgent": "Bu görüşmenin aktarılacağı temsilciyi seçin.",
+    "alertCurrentAgent": "Görüşmeyi mevcut temsilciye aktaramazsınız.",
+    "alertSuccess": "Görüşme {agent}'ye aktarıldı.",
+    "alertFailed": "Aktarım başarısız oldu.",
+    "alertRetry": "Aktarım başarısız oldu. Lütfen daha sonra tekrar deneyin.",
+    "requestFailed": "Aktarım isteği başarısız oldu"
   }
 }

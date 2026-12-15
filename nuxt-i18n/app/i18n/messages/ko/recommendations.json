@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "이전 추천 상품",
+  "next": "다음 추천 상품",
+  "title": "추천 상품",
+  "empty": "아직 추천 상품이 없습니다",
+  "shopTitle": "추천 상품",
+  "productDetailTitle": "이런 상품도 좋아하실 수 있어요"
 }

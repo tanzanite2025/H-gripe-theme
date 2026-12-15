@@ -132,20 +132,6 @@
                   :aria-label="t(section.titleKey, section.fallback || section.id)"
                 >
                   <button
-                    :id="mobileShopTabId('categories')"
-                    type="button"
-                    role="tab"
-                    class="mobile-storefront-site-navigation-dialog__shop-tab"
-                    :class="{ 'mobile-storefront-site-navigation-dialog__shop-tab--active': activeMobileShopTab === 'categories' }"
-                    :tabindex="activeMobileShopTab === 'categories' ? 0 : -1"
-                    :aria-selected="activeMobileShopTab === 'categories'"
-                    :aria-controls="mobileShopPanelId('categories')"
-                    @click="activeMobileShopTab = 'categories'"
-                    @keydown="handleMobileShopTabKeydown($event, 'categories')"
-                  >
-                    {{ t('shopCategoryMenu.ariaLabel', 'Categories') }}
-                  </button>
-                  <button
                     :id="mobileShopTabId('featured')"
                     type="button"
                     role="tab"
@@ -159,26 +145,20 @@
                   >
                     {{ t('home.mainProductCategories.eyebrow', 'Featured') }}
                   </button>
-                </div>
-
-                <div
-                  :id="mobileShopPanelId('categories')"
-                  class="mobile-storefront-site-navigation-dialog__shop-panel"
-                  role="tabpanel"
-                  :aria-labelledby="mobileShopTabId('categories')"
-                  :hidden="activeMobileShopTab !== 'categories'"
-                  :tabindex="activeMobileShopTab === 'categories' ? 0 : undefined"
-                >
-                  <component
-                    v-if="activeMobileShopTab === 'categories'"
-                    :is="shopNavigationComponents.homeRideCategoryStrip"
-                    section-anchor-id="mobile-storefront-navigation-product-categories"
-                    :category-group-columns="1"
-                    category-group-id-prefix="mobile-storefront-navigation-product-category"
-                    :all-categories-label="t('shopCategoryMenu.all', 'All')"
-                    show-category-data-states
-                    @navigate="emit('navigate')"
-                  />
+                  <button
+                    :id="mobileShopTabId('categories')"
+                    type="button"
+                    role="tab"
+                    class="mobile-storefront-site-navigation-dialog__shop-tab"
+                    :class="{ 'mobile-storefront-site-navigation-dialog__shop-tab--active': activeMobileShopTab === 'categories' }"
+                    :tabindex="activeMobileShopTab === 'categories' ? 0 : -1"
+                    :aria-selected="activeMobileShopTab === 'categories'"
+                    :aria-controls="mobileShopPanelId('categories')"
+                    @click="activeMobileShopTab = 'categories'"
+                    @keydown="handleMobileShopTabKeydown($event, 'categories')"
+                  >
+                    {{ t('shopCategoryMenu.ariaLabel', 'Categories') }}
+                  </button>
                 </div>
 
                 <div
@@ -199,6 +179,27 @@
                       <p role="status">{{ t('header.primaryNavigation.loading', 'Loading menu…') }}</p>
                     </template>
                   </Suspense>
+                </div>
+
+                <div
+                  :id="mobileShopPanelId('categories')"
+                  class="mobile-storefront-site-navigation-dialog__shop-panel"
+                  role="tabpanel"
+                  :aria-labelledby="mobileShopTabId('categories')"
+                  :hidden="activeMobileShopTab !== 'categories'"
+                  :tabindex="activeMobileShopTab === 'categories' ? 0 : undefined"
+                >
+                  <component
+                    v-if="activeMobileShopTab === 'categories'"
+                    :is="shopNavigationComponents.homeRideCategoryStrip"
+                    section-anchor-id="mobile-storefront-navigation-product-categories"
+                    :category-group-columns="1"
+                    category-group-id-prefix="mobile-storefront-navigation-product-category"
+                    :all-categories-label="t('shopCategoryMenu.all', 'All')"
+                    show-category-data-states
+                    @navigate="emit('navigate')"
+                    @open-product-filter="emit('open-product-filter')"
+                  />
                 </div>
               </template>
             </template>
@@ -253,6 +254,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   close: []
   navigate: []
+  'open-product-filter': []
 }>()
 
 type MobileShopTabId = 'categories' | 'featured'
@@ -268,7 +270,7 @@ const primaryToolsNavigationCards = primaryMegaNavSections.find(section => secti
 const dialogElement = ref<HTMLElement | null>(null)
 const panelIsOpen = ref(false)
 const activeNavigationSectionId = ref('shop')
-const activeMobileShopTab = ref<MobileShopTabId>('categories')
+const activeMobileShopTab = ref<MobileShopTabId>('featured')
 const currentNavigationSectionPage = ref(0)
 const mobileNavigationSectionsPerPage = 2
 const shopNavigationComponents = shallowRef<Awaited<ReturnType<typeof preloadHeaderPrimaryNavigationShopComponents>> | null>(null)
@@ -349,9 +351,9 @@ function handleMobileShopTabKeydown(event: KeyboardEvent, currentTab: MobileShop
   if (event.key === nextKey || event.key === previousKey) {
     nextTab = currentTab === 'categories' ? 'featured' : 'categories'
   } else if (event.key === 'Home') {
-    nextTab = 'categories'
-  } else if (event.key === 'End') {
     nextTab = 'featured'
+  } else if (event.key === 'End') {
+    nextTab = 'categories'
   } else {
     return
   }
@@ -584,7 +586,7 @@ onMounted(() => {
 .mobile-storefront-site-navigation-dialog__shop-tabs {
   display: flex;
   gap: 0.15rem;
-  margin: 0.15rem 0 0.75rem;
+  margin: 0.15rem 0 0.85rem;
   padding: 0.15rem;
   border: 1px solid var(--tz-border-subtle);
   border-radius: 9999px;
@@ -638,6 +640,10 @@ onMounted(() => {
 
 .mobile-storefront-site-navigation-dialog__shop-panel :deep(.page-content-shell) {
   padding-inline: 0;
+}
+
+.mobile-storefront-site-navigation-dialog__shop-panel :deep(#mobile-storefront-navigation-product-categories) {
+  padding-block: 0;
 }
 
 .mobile-storefront-site-navigation-dialog__shop-panel :deep(.home-ride-category-strip__groups) {

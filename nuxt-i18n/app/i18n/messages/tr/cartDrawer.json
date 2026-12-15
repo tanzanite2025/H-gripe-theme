@@ -9,7 +9,7 @@
     "addToWishlist": "İstek listesine ekle",
     "remove": "Kaldır",
     "continueShopping": "Alışverişe devam et",
-    "checkout": "Ödeme"
+    "checkout": "Ödemeye geç"
   },
   "empty": {
     "title": "Sepetiniz boş",
@@ -23,5 +23,5 @@
     "estimatedTotal": "Tahmini toplam",
     "finalShippingNote": "Son kargo ücreti, hedef seçildikten sonra backend teklifiyle hesaplanır."
   },
-  "loading": "Loading cart..."
+  "loading": "Sepet yükleniyor..."
 }

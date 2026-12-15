@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "ホーム",
   "guides": "ガイド",
-  "blog": "Blog",
-  "pageSections": "Page sections"
+  "blog": "ブログ",
+  "pageSections": "ページ内のセクション",
+  "label": "パンくずリスト",
+  "siteSections": "サイト内のセクション"
 }

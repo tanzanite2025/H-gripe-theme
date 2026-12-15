@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "工房だより",
+    "title": "工房ノート",
+    "description": "工房の現場から、組み立て、修理、測定、適合に関する実際の記録をお届けします。",
+    "metaTitle": "工房だより | 工房ノート",
+    "metaDescription": "工房の現場から、組み立て、修理、測定、適合に関する実際の記録をお届けします。"
+  },
+  "states": {
+    "unavailable": "工房ノートを一時的に読み込めません。",
+    "loading": "工房ノートを読み込み中...",
+    "empty": "工房ノートはまだ公開されていません。",
+    "upToDate": "すべて表示しました。"
+  },
+  "actions": {
+    "retry": "再試行",
+    "loadMore": "ノートをさらに読み込む",
+    "loadingMore": "読み込み中..."
+  },
+  "accessibility": {
+    "feed": "工房ノート",
+    "topics": "投稿のトピック"
+  },
+  "entry": {
+    "mentionedOrUsed": "紹介・使用製品",
+    "workshopPhoto": "工房の写真"
+  },
+  "lightbox": {
+    "label": "工房の写真",
+    "close": "閉じる",
+    "previousPhoto": "前の写真",
+    "nextPhoto": "次の写真"
+  }
+}

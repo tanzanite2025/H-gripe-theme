@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "Produk disyorkan sebelumnya",
+  "next": "Produk disyorkan seterusnya",
+  "title": "Produk disyorkan",
+  "empty": "Belum ada cadangan",
+  "shopTitle": "Produk disyorkan",
+  "productDetailTitle": "Anda mungkin juga suka"
 }

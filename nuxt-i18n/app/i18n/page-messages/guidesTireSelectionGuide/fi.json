@@ -1,0 +1,74 @@
+{
+  "title": "Näin valitset polkupyörän renkaan",
+  "summary": "Tarkista ensin vanteen ja renkaan kokojen yhteensopivuus. Rajaa turvallinen leveys ja valitse sitten rengastyyppi ja malli.",
+  "results": {
+    "bestFitmentAeroNote": "Kapeampien renkaiden aerodynaaminen viite, ei hyväksyntä tietylle rengasmallille.",
+    "bestFitmentGeneralNote": "Leveyssuositus koon ja käyttötavan perusteella. Tarkista mallikohtainen yhteensopivuus valmistajalta.",
+    "normalRangeNote": "Vaihteluväli ei tarkoita, että kaikki leveydet sopivat kaikkiin pyöriin. Kapea sopii asfaltille, leveä lisää mukavuutta. Tarkista järjestelmän rajat ja runkotila."
+  },
+  "paths": {
+    "knownRim": {
+      "title": "Tiedät vanteen sisäleveyden ja koukkutyypin",
+      "widthGuidance": "Sisäleveys vaikuttaa renkaan muotoon ja sivuttaistukeen. Kapea rengas tukee vähemmän, liian leveä voi tuntua epävakaalta ja osua runkoon.",
+      "systemGuidance": "Koukullisen TC-vanteen koukku pitää renkaan paikallaan. Koukuton TSS vaatii hyväksytyn renkaan sekä tarkat leveys- ja painerajat.",
+      "mismatchGuidance": "Käytä tulosta leveyden esivalintaan ja tarkista sitten tarkat rengas- ja vannemallit. Vaihteluväli ei takaa sopivuutta jokaiseen pyörään.",
+      "calculatorTitle": "Valitse renkaan leveys vanteen sisäleveyden perusteella",
+      "calculatorDescription": "Valitse sisäleveys ja vannetyyppi nähdäksesi suositellun leveyden ja normaalin alueen.",
+      "detailsAction": "Näytä laskennan tiedot"
+    },
+    "unsureRim": {
+      "title": "Epävarma vanteen leveydestä",
+      "description": "Pyydä asiakastukea vahvistamaan vannemalli ja sisäleveys ennen renkaan valintaa.",
+      "action": "Ota yhteyttä tukeen"
+    },
+    "haveTire": {
+      "title": "Sinulla on jo rengas",
+      "description": "Lue ETRTO-merkintä. Koossa 32-622 luku 32 tarkoittaa nimellisleveyttä ja 622 jalkauran halkaisijaa. Opas kertoo myös tuuma- ja ranskalaisista merkinnöistä.",
+      "action": "Tutustu rengaskokoihin"
+    },
+    "computer": {
+      "title": "Sinulla on rengas ja tarvitset ajotietokoneen asetuksen",
+      "description": "Tarkista ympärysmitan viitearvo. Tarkempi tulos saadaan mittaamalla pyörän kierros ajajan kuormalla.",
+      "action": "Näytä ympärysmittaopas"
+    },
+    "tubelessInstallation": {
+      "title": "Näin asennat tubeless-renkaan",
+      "description": "Katso vaiheet vannenauhalle, venttiilille, tiivisteaineelle ja täyttämiselle.",
+      "action": "Näytä asennusohjeet"
+    }
+  },
+  "checklist": {
+    "title": "Neljä vaihetta renkaan valintaan",
+    "description": "Vahvista leveys ja pyörän halkaisija, ja tarkista sitten rengasjärjestelmä, runkotila ja kuvio.",
+    "steps": {
+      "size": {
+        "title": "Vahvista koko",
+        "description": "Valitse leveys sisäleveyden ja koukkutyypin perusteella. Tarkista myös pyörän BSD, kuten 622 tai 584 mm.",
+        "action": "Käytä yllä olevaa laskuria"
+      },
+      "system": {
+        "title": "Valitse rengasjärjestelmä",
+        "description": "Koukullisilla vanteilla käytä valmistajan sallimaa sisärengas- tai tubeless-rengasta. Koukuton vanne vaatii hyväksytyn renkaan.",
+        "action": "Tarkista rengasjärjestelmät",
+        "installationAction": "Tubeless-asennusohje"
+      },
+      "clearance": {
+        "title": "Mittaa runkotila",
+        "description": "Tarkista takahaarukan alaputket, keskiön takaa ja haarukka. Käytä aluksi 4–6 mm:n tilaa kummallakin puolella ja tarkista valmistajan rajat.",
+        "action": "Näytä runkotilaopas"
+      },
+      "tread": {
+        "title": "Valitse kuvio reitin mukaan",
+        "description": "Valitse sileä tai puoliksi sileä kuvio asfaltille ja pitävämpi kuvio soralle tai poluille. Säädä paine kuorman ja alustan mukaan sallituissa rajoissa.",
+        "action": "Selaa rengasmalleja",
+        "pressureAction": "Arvioi rengaspaine"
+      }
+    }
+  },
+  "nextChecks": {
+    "title": "Muut rengastyökalut",
+    "clearance": "Tarkista runkotila",
+    "computer": "Aseta ympärysmitta"
+  },
+  "seoDescription": "Valitse leveys vanteen sisäleveyden ja koukkutyypin perusteella. Tarkista sitten pyörän koko, rengasjärjestelmä, runkotila, kuvio ja paine."
+}

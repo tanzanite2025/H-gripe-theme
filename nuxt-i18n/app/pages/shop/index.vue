@@ -108,12 +108,6 @@
       <StorefrontPageShareToolbar :title="t('shopRootCollectionPageSeo.heading')" />
     </div>
 
-    <section class="mt-10">
-      <UserFeedbackThread
-        threadKey="shop-page"
-        :title="$t('shopPage.feedback.title', 'Share your feedback')"
-      />
-    </section>
   </main>
 </template>
 
@@ -121,7 +115,6 @@
 import { ref, onMounted, onBeforeUnmount, watch, computed } from 'vue'
 import { useRoute, useRouter, useAsyncData, useHead, useI18n, useLocalePath } from '#imports'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
-import UserFeedbackThread from '~/components/UserFeedbackThread.vue'
 import ShopProductQuickSearchForm from '~/components/shop/ShopProductQuickSearchForm.vue'
 import ShopCatalogFilterDrawer from '~/components/shop/ShopCatalogFilterDrawer.vue'
 import ShopCategoryVerticalMenu from '~/components/shop/ShopCategoryVerticalMenu.vue'
@@ -131,6 +124,7 @@ import { useWishlist } from '~/composables/useWishlist'
 import { useProductCategories } from '~/composables/useProductCategories'
 import type { ProductCategory } from '~/composables/useProductCategories'
 import { useShopSearchSheet, type ShopSearchFiltersPayload, type ShopSearchPayload } from '~/composables/useShopSearchSheet'
+import { shopResultsCategoryFilterQueryKey } from '~/composables/useShopSearchNavigation'
 import { useShopProducts } from '~/composables/useShopProducts'
 import { useStorefrontContext } from '~/composables/useStorefrontContext'
 import { defaultPriceRangeForCurrency, majorToMinor } from '~/utils/money'
@@ -144,6 +138,8 @@ import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 definePageMeta({
   layout: 'products',
   pageShareToolbarInContent: true,
+  feedbackThreadKey: 'shop-page',
+  feedbackTitleKey: 'shopPage.feedback.title',
 })
 
 const route = useRoute()
@@ -311,8 +307,13 @@ const [{ data: asyncData, pending, error: asyncError, refresh }] = await Promise
     () => {
       const params = buildProductQueryParams(currentSearch.value || undefined)
       const routeQuery = { ...route.query }
+      const categoryFilter = routeQuery[shopResultsCategoryFilterQueryKey]
+      delete routeQuery[shopResultsCategoryFilterQueryKey]
       delete routeQuery.currency
       Object.assign(params, routeQuery)
+      if (!params.product_category && categoryFilter) {
+        params.product_category = Array.isArray(categoryFilter) ? categoryFilter[0] : categoryFilter
+      }
 
       return fetchShopProducts(params)
     },
@@ -373,6 +374,8 @@ useHead(() => {
 
 watch(() => route.query, () => {
   syncSelectedCategoryFromRoute()
+  currentProductPage.value = 1
+  currentSearch.value = null
   refresh()
 }, { deep: true })
 
@@ -498,10 +501,7 @@ onMounted(() => {
     if (initialPending) {
       pendingSearch.value = null
       handleSearch(initialPending as unknown as ShopSearchPayload)
-      return
     }
-
-    loadProducts()
   }
 
   void bootstrap()

@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Filter wheelset, pelek, dan hub",
+    "description": "Pilih kategori, ukuran roda, atau gaya bersepeda untuk menemukan produk yang cocok.",
+    "loading": "Memuat filter produk…",
+    "loadFailed": "Filter produk tidak dapat dimuat.",
+    "retry": "Coba lagi",
+    "reset": "Hapus filter",
+    "directSearch": "Cari langsung",
+    "viewResults": "Cari produk yang cocok",
+    "wheelSize": "Ukuran roda",
+    "wheelSizeHint": "Pilih ukuran yang sama untuk kedua roda atau atur roda depan dan belakang secara terpisah.",
+    "sameFrontRear": "Ukuran depan dan belakang sama",
+    "frontWheelSize": "Roda depan",
+    "rearWheelSize": "Roda belakang",
+    "ridingUse": "Gaya bersepeda",
+    "compatibility": "Kompatibilitas",
+    "tubelessSupport": "Kompatibilitas tubeless",
+    "tubelessSupported": "Kompatibel dengan tubeless",
+    "selected": "Dipilih",
+    "notSure": "Saya tidak yakin",
+    "fields": {
+      "frontAxle": "As depan",
+      "rearAxle": "As belakang",
+      "brakeInterface": "Antarmuka rem",
+      "freehubBody": "Bodi freehub"
+    },
+    "empty": "Belum ada filter untuk kategori ini.",
+    "ridingUseLabels": {
+      "allMountain": "MTB all-mountain",
+      "bmx": "BMX",
+      "crossCountry": "MTB lintas alam",
+      "cyclocross": "Siklokros",
+      "dirtJump": "Lompatan tanah",
+      "downhill": "MTB downhill",
+      "enduro": "MTB enduro",
+      "fatBike": "Fat bike",
+      "foldingBike": "Sepeda lipat",
+      "gravel": "Gravel",
+      "road": "Bersepeda jalan raya",
+      "snow": "Bersepeda salju",
+      "touringBikepacking": "Tur / bikepacking",
+      "trail": "MTB trail",
+      "track": "Balap sepeda trek",
+      "triathlonTimeTrial": "Triathlon / balap waktu",
+      "trials": "Trials",
+      "urbanCommuting": "Bersepeda di perkotaan"
+    },
+    "addWheelSize": "Tambah ukuran",
+    "wheelsetsCategory": "Wheelset"
   }
 }

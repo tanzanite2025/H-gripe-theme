@@ -1,8 +1,8 @@
 {
-  "title": "Wishlist",
+  "title": "Senarai hajat",
   "subtitle": "Produk yang anda tambah ke wishlist akan muncul di sini.",
   "closeAriaLabel": "Tutup wishlist",
-  "loading": "Memuatkan wishlist...",
+  "loading": "Sedang memuatkan senarai hajat...",
   "productImageAlt": "Imej produk",
   "productFallback": "Produk",
   "empty": {

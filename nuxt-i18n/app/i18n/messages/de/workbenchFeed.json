@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "WERKSTATT-NEWS",
+    "title": "Werkstattnotizen",
+    "description": "Echte Montage-, Reparatur-, Mess- und Passformnotizen direkt aus der Werkstatt.",
+    "metaTitle": "Werkstatt-Feed | Werkstattnotizen",
+    "metaDescription": "Echte Montage-, Reparatur-, Mess- und Passformnotizen aus der Werkstatt."
+  },
+  "states": {
+    "unavailable": "Werkstattnotizen sind vorübergehend nicht verfügbar.",
+    "loading": "Werkstattnotizen werden geladen...",
+    "empty": "Es wurden noch keine Werkstattnotizen veröffentlicht.",
+    "upToDate": "Sie sind auf dem neuesten Stand."
+  },
+  "actions": {
+    "retry": "Erneut versuchen",
+    "loadMore": "Weitere Notizen laden",
+    "loadingMore": "Wird geladen..."
+  },
+  "accessibility": {
+    "feed": "Werkstattnotizen",
+    "topics": "Themen des Eintrags"
+  },
+  "entry": {
+    "mentionedOrUsed": "Erwähnt / verwendet",
+    "workshopPhoto": "Werkstattfoto"
+  },
+  "lightbox": {
+    "label": "Werkstattfoto",
+    "close": "Schließen",
+    "previousPhoto": "Vorheriges Foto",
+    "nextPhoto": "Nächstes Foto"
+  }
+}

@@ -1,6 +1,8 @@
 {
-  "home": "Home",
+  "home": "홈",
   "guides": "가이드",
-  "blog": "Blog",
-  "pageSections": "Page sections"
+  "blog": "블로그",
+  "pageSections": "페이지 섹션",
+  "label": "탐색 경로",
+  "siteSections": "사이트 섹션"
 }

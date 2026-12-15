@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Filtrar juegos de ruedas, llantas y bujes",
+    "description": "Elige una categoría, un tamaño de rueda o una modalidad para encontrar productos compatibles.",
+    "loading": "Cargando filtros…",
+    "loadFailed": "No se pudieron cargar los filtros.",
+    "retry": "Reintentar",
+    "reset": "Borrar filtros",
+    "directSearch": "Buscar directamente",
+    "viewResults": "Buscar productos coincidentes",
+    "wheelSize": "Tamaño de rueda",
+    "wheelSizeHint": "Elige el mismo tamaño para ambas ruedas o configúralas por separado.",
+    "sameFrontRear": "Mismo tamaño delante y detrás",
+    "frontWheelSize": "Rueda delantera",
+    "rearWheelSize": "Rueda trasera",
+    "ridingUse": "Modalidad",
+    "compatibility": "Compatibilidad",
+    "tubelessSupport": "Compatibilidad sin cámara",
+    "tubelessSupported": "Compatible sin cámara",
+    "selected": "Seleccionado",
+    "notSure": "No estoy seguro",
+    "fields": {
+      "frontAxle": "Eje delantero",
+      "rearAxle": "Eje trasero",
+      "brakeInterface": "Interfaz de freno",
+      "freehubBody": "Núcleo"
+    },
+    "empty": "Aún no hay filtros disponibles para esta categoría.",
+    "ridingUseLabels": {
+      "allMountain": "MTB all-mountain",
+      "bmx": "BMX",
+      "crossCountry": "MTB cross-country",
+      "cyclocross": "Ciclocross",
+      "dirtJump": "Saltos de tierra",
+      "downhill": "MTB descenso",
+      "enduro": "MTB enduro",
+      "fatBike": "Fat bike",
+      "foldingBike": "Bicicleta plegable",
+      "gravel": "Gravel",
+      "road": "Ciclismo de carretera",
+      "snow": "Ciclismo sobre nieve",
+      "touringBikepacking": "Cicloturismo / bikepacking",
+      "trail": "MTB trail",
+      "track": "Ciclismo en pista",
+      "triathlonTimeTrial": "Triatlón / contrarreloj",
+      "trials": "Trial",
+      "urbanCommuting": "Ciclismo urbano"
+    },
+    "addWheelSize": "Añadir tamaño",
+    "wheelsetsCategory": "Juegos de ruedas"
   }
 }

@@ -28,6 +28,14 @@
       <AdminFormField label="Article No." description-on-demand description="填写制造商公布的外胎货号；没有可靠编号时留空。"><Input v-model="specification.article_no" maxlength="70" /></AdminFormField>
       <AdminFormField label="ETRTO" description-on-demand description="按制造商标注填写，例如 40-622。"><Input v-model="specification.etrto" maxlength="32" placeholder="例如 40-622" /></AdminFormField>
       <AdminFormField label="英寸规格" description-on-demand description="填写制造商标注的英寸规格；不要从 ETRTO 自动推算。"><Input v-model="specification.inch_designation" maxlength="32" /></AdminFormField>
+      <AdminFormField label="适用骑行场景" description-on-demand class="md:col-span-3" description="可多选，按制造商资料选择。没有资料时留空。">
+        <div role="group" aria-label="适用骑行场景" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
+          <label v-for="choice in ridingUseChoices" :key="choice.value" class="flex items-center gap-2 rounded-md border px-3 py-2 text-sm">
+            <input v-model="specification.riding_uses" type="checkbox" :value="choice.value" :disabled="!choice.isEnabled && !specification.riding_uses.includes(choice.value)" class="size-4 accent-primary" />
+            {{ choice.label }}<span v-if="!choice.isEnabled" class="text-muted-foreground">（已停用）</span>
+          </label>
+        </div>
+      </AdminFormField>
       <AdminFormField label="外胎净重（g）" description-on-demand description="填写单条外胎净重，不含包装。"><Input v-model="specification.weight_g" type="number" min="0.01" step="any" /></AdminFormField>
       <AdminFormField label="版本 / 胎体"><Input v-model="specification.version_label" maxlength="120" /></AdminFormField>
       <AdminFormField label="胶料"><Input v-model="specification.compound" maxlength="120" /></AdminFormField>
@@ -56,6 +64,9 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import type { BicycleTireSpecificationForm } from '@/modules/product/bicycleTireDedicatedSpecificationFormValuesAndValidation'
+import { useProductRidingUseCatalog } from '@/modules/product/productRidingUseCatalog'
+
+const { choices: ridingUseChoices } = useProductRidingUseCatalog()
 
 withDefaults(defineProps<{
   specification: BicycleTireSpecificationForm

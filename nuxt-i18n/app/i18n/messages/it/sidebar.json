@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Filtra set di ruote, cerchi e mozzi",
+    "description": "Scegli una categoria, una misura ruota o un tipo di percorso per trovare prodotti compatibili.",
+    "loading": "Caricamento dei filtri…",
+    "loadFailed": "Impossibile caricare i filtri.",
+    "retry": "Riprova",
+    "reset": "Cancella filtri",
+    "directSearch": "Cerca direttamente",
+    "viewResults": "Cerca i prodotti corrispondenti",
+    "wheelSize": "Misura ruota",
+    "wheelSizeHint": "Scegli la stessa misura per entrambe le ruote oppure impostale separatamente.",
+    "sameFrontRear": "Stessa misura anteriore e posteriore",
+    "frontWheelSize": "Ruota anteriore",
+    "rearWheelSize": "Ruota posteriore",
+    "ridingUse": "Tipo di percorso",
+    "compatibility": "Compatibilità",
+    "tubelessSupport": "Compatibilità tubeless",
+    "tubelessSupported": "Compatibile tubeless",
+    "selected": "Selezionato",
+    "notSure": "Non lo so",
+    "fields": {
+      "frontAxle": "Asse anteriore",
+      "rearAxle": "Asse posteriore",
+      "brakeInterface": "Interfaccia freno",
+      "freehubBody": "Corpo ruota libera"
+    },
+    "empty": "Al momento non ci sono filtri disponibili per questa categoria.",
+    "ridingUseLabels": {
+      "allMountain": "MTB all-mountain",
+      "bmx": "BMX",
+      "crossCountry": "MTB cross-country",
+      "cyclocross": "Ciclocross",
+      "dirtJump": "Dirt jump",
+      "downhill": "MTB downhill",
+      "enduro": "MTB enduro",
+      "fatBike": "Fat bike",
+      "foldingBike": "Bici pieghevole",
+      "gravel": "Gravel",
+      "road": "Ciclismo su strada",
+      "snow": "Ciclismo sulla neve",
+      "touringBikepacking": "Cicloturismo / bikepacking",
+      "trail": "MTB trail",
+      "track": "Ciclismo su pista",
+      "triathlonTimeTrial": "Triathlon / cronometro",
+      "trials": "Trial",
+      "urbanCommuting": "Ciclismo urbano"
+    },
+    "addWheelSize": "Aggiungi misura",
+    "wheelsetsCategory": "Set di ruote"
   }
 }

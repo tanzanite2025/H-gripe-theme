@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Мы серьезно относимся к вашей конфиденциальности. Все соединения зашифрованы, и ваши данные остаются вашими.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Добро пожаловать обратно! Выберите способ входа:",
+    "register": "Создайте учетную запись за считанные секунды:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "или по электронной почте"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Имя пользователя",
+    "email": "электронная почта",
+    "password": "Пароль",
+    "referralCode": "Реферальный код (необязательно)",
+    "referralCodePlaceholder": "Введите реферальный код друга",
+    "referralCodeHint": "Код применяется при входе в систему после регистрации.",
+    "rememberMe": "Запомни меня"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Закрыть диалоговое окно входа",
+    "signIn": "Войти",
+    "signUp": "Зарегистрироваться",
+    "signingIn": "Вход в систему...",
+    "signingUp": "Регистрация...",
+    "continueWithGoogle": "Продолжить с Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "У вас нет учетной записи?",
+    "hasAccount": "У вас уже есть аккаунт?",
+    "signUpHere": "Зарегистрируйтесь здесь",
+    "signInHere": "Войдите здесь"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Вошёл в систему",
+    "loginMessage": "Данные вашего аккаунта синхронизированы. Нажмите ниже, чтобы продолжить.",
+    "googleLoginMessage": "В вашу учетную запись Google выполнен вход, и ваши данные синхронизированы.",
+    "loginCta": "ОК, вернись",
+    "registerTitle": "Аккаунт создан",
+    "registerMessage": "Ваша учетная запись создана. Нажмите ниже, чтобы войти и вернуться.",
+    "registerCta": "Войдите сейчас"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Пожалуйста, введите действительный адрес электронной почты.",
+    "passwordMin": "Пароль должен быть не менее 8 символов.",
+    "passwordUppercase": "Пароль должен содержать хотя бы одну заглавную букву."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Не удалось войти в систему. Пожалуйста, попробуйте еще раз.",
+    "registrationFailed": "Регистрация не удалась. Пожалуйста, попробуйте еще раз.",
+    "googleLoginFailed": "Не удалось войти в Google. Пожалуйста, попробуйте еще раз.",
+    "googleInitFailed": "Не удалось начать вход в Google. Пожалуйста, попробуйте еще раз."
   }
 }

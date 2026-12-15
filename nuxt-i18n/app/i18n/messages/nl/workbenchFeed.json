@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "NIEUWS UIT DE WERKPLAATS",
+    "title": "Werkplaatsnotities",
+    "description": "Praktische notities over montage, reparatie, metingen en passing, rechtstreeks uit de werkplaats.",
+    "metaTitle": "Werkplaatsfeed | Werkplaatsnotities",
+    "metaDescription": "Praktische notities over montage, reparatie, metingen en passing uit de werkplaats."
+  },
+  "states": {
+    "unavailable": "Werkplaatsnotities zijn tijdelijk niet beschikbaar.",
+    "loading": "Werkplaatsnotities laden...",
+    "empty": "Er zijn nog geen werkplaatsnotities gepubliceerd.",
+    "upToDate": "Je bent weer helemaal bij."
+  },
+  "actions": {
+    "retry": "Opnieuw proberen",
+    "loadMore": "Meer notities laden",
+    "loadingMore": "Laden..."
+  },
+  "accessibility": {
+    "feed": "Werkplaatsnotities",
+    "topics": "Onderwerpen van het bericht"
+  },
+  "entry": {
+    "mentionedOrUsed": "Vermeld / gebruikt",
+    "workshopPhoto": "Werkplaatsfoto"
+  },
+  "lightbox": {
+    "label": "Werkplaatsfoto",
+    "close": "Sluiten",
+    "previousPhoto": "Vorige foto",
+    "nextPhoto": "Volgende foto"
+  }
+}

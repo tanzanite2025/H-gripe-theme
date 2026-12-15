@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "Kami mengambil serius tentang privasi anda. Semua sambungan disulitkan dan data anda kekal milik anda.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "Selamat kembali! Pilih kaedah untuk log masuk:",
+    "register": "Buat akaun dalam beberapa saat:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "atau dengan e-mel"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "Nama pengguna",
+    "email": "E-mel",
+    "password": "Kata laluan",
+    "referralCode": "Kod rujukan (pilihan)",
+    "referralCodePlaceholder": "Masukkan kod rujukan rakan",
+    "referralCodeHint": "Kod digunakan apabila anda log masuk selepas pendaftaran.",
+    "rememberMe": "Ingat saya"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "Tutup dialog log masuk",
+    "signIn": "Log masuk",
+    "signUp": "daftar",
+    "signingIn": "Melog masuk...",
+    "signingUp": "Mendaftar...",
+    "continueWithGoogle": "Teruskan dengan Google"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "Tiada akaun?",
+    "hasAccount": "Sudah mempunyai akaun?",
+    "signUpHere": "Daftar di sini",
+    "signInHere": "Log masuk di sini"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "Log masuk",
+    "loginMessage": "Data akaun anda telah disegerakkan. Klik di bawah untuk meneruskan.",
+    "googleLoginMessage": "Akaun Google anda telah dilog masuk dan data anda telah disegerakkan.",
+    "loginCta": "OK, kembali",
+    "registerTitle": "Akaun dibuat",
+    "registerMessage": "Akaun anda telah dibuat. Klik di bawah untuk log masuk dan kembali.",
+    "registerCta": "Log masuk sekarang"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "Sila masukkan alamat e-mel yang sah.",
+    "passwordMin": "Kata laluan mestilah sekurang-kurangnya 8 aksara.",
+    "passwordUppercase": "Kata laluan mesti mengandungi sekurang-kurangnya satu huruf besar."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "Log masuk gagal. Sila cuba lagi.",
+    "registrationFailed": "Pendaftaran gagal. Sila cuba lagi.",
+    "googleLoginFailed": "Log masuk Google gagal. Sila cuba lagi.",
+    "googleInitFailed": "Log masuk Google tidak dapat dimulakan. Sila cuba lagi."
   }
 }

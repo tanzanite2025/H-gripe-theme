@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "Hesap kenar çubuğu",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "Gönderim detayları",
+    "title": "Adres",
+    "boundary": "Bu, mevcut ödeme teslimat adresini düzenler. Kalıcı bir hesap adres defteri daha sonra bir arka uç kaynağına bağlanmalıdır.",
+    "saveToCheckout": "Ödeme için kullanın",
+    "saved": "Ödeme gönderim adresi güncellendi",
+    "fields": {
+      "name": "Ad",
+      "phone": "Telefon",
+      "address": "Adres",
+      "city": "Şehir",
+      "state": "Eyalet / il",
+      "zip": "Posta kodu",
+      "country": "Ülke",
+      "selectStateProvince": "Eyalet / il seçin",
+      "selectCountryFirst": "Önce bir ülke seçin",
+      "selectCountry": "Ülke seçin"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "Ödemeye hazır",
+    "title": "Sepet"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "Alışverişe git",
+    "refresh": "Yenile",
+    "retry": "Yeniden dene"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "Hesap özellikleri"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "Puanlar",
+      "desc": "Üyelik seviyesi ve puan bakiyesi"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "İstek listesi",
+      "desc": "Kaydedilen ürünler ve hızlı sepete ekleme"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "Sepet",
+      "desc": "Ürünleri inceleyin ve daha hızlı ödeme yapın"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "Adresler",
+      "desc": "Ödeme için gönderim ayrıntılarını hazırlayın"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "Mevcut seviye",
+    "progress": "İlerleme",
+    "viewFull": "Tam üyelik merkezi",
+    "unit": "puan",
+    "progressAriaLabel": "Üyelik seviyesi ilerlemesi",
+    "discountRate": "İndirim oranı"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "Hesap Merkezi",
+  "guestTitle": "Devam etmek için oturum açın",
+  "memberSubtitle": "Puanlar, istek listesi, sepet ve ödeme ayrıntıları burada gruplandırılmıştır.",
+  "guestSubtitle": "Bu Dock kısayolu kişisel hesap alanınızı açar.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "Hesap özeti",
+    "saved": "Kaydedildi",
+    "cart": "Sepet"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "Hesap bölümleri",
+    "referral": "Bir arkadaşınıza tavsiye edin"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "Hesabım",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "Yönlendirme merkeziniz yükleniyor...",
+    "kicker": "Bir arkadaşınıza tavsiye edin",
+    "title": "Referans kodunuzu paylaşın",
+    "description": "Benzersiz kodunuzu arkadaşlarınızla paylaşın. Kayıt puanları yeni hesabın normal puan bakiyesine eklenir.",
+    "yourCode": "Referans kodunuz",
+    "codeGeneratedNote": "Bu hesap için benzersiz yönlendirme kodunuz otomatik olarak oluşturulur. Kayıt puanları normal puan bakiyenize eklenir ve ayrıca takip edilmez.",
+    "copy": "Yönlendirme bağlantısını kopyala",
+    "share": "Bir arkadaşınızı davet edin",
+    "invitationLink": "Davet bağlantınız",
+    "copyFailed": "Bir arkadaşınıza göndermek için yukarıdaki davet bağlantısını seçip kopyalayın.",
+    "copied": "Yönlendirme bağlantısı kopyalandı",
+    "invited": "Davet edildi",
+    "successful": "Başarılı",
+    "pendingPoints": "Yönlendiren ödülü bekleniyor",
+    "settledPoints": "Yerleşik yönlendiren ödülü",
+    "registrationPointsRule": "{points} puanları kayıt anında yeni bir hesaba aktarılır ve normal puan olarak kalır.",
+    "ruleSummary": "Sipariş teslim edildikten ve {days} günlük cayma süresi sona erdikten sonra {points} puan kazanın.",
+    "ruleFallback": "Ödüller mevcut yönlendirme programı kurallarına uygundur.",
+    "historyKicker": "Etkinlik",
+    "historyTitle": "Yönlendirme geçmişi",
+    "empty": "İlk yönlendirmeniz burada görünecek.",
+    "newCustomer": "Yeni müşteri",
+    "disabledTitle": "Yönlendirme merkezi duraklatıldı",
+    "disabledDescription": "Bu program şu anda kullanılamıyor. Hesabınız ve puanlarınız değişmeden kalır.",
+    "signInTitle": "Referans kodunuzu görüntülemek için oturum açın",
+    "signInDescription": "Yönlendirme kodunuz ve paylaşım bağlantınız oturum açtıktan sonra kullanılabilir.",
+    "signIn": "Oturum aç",
+    "loadFailed": "Yönlendirme verileri yüklenemedi.",
+    "awaitingOrder": "İlk sipariş bekleniyor",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "Beklemede",
+      "ordered": "Sipariş ödendi",
+      "vesting": "Soğuma",
+      "settled": "Yerleşik",
+      "expired": "Süresi dolmuş",
+      "revoked": "İptal edildi",
+      "reversed": "Ters çevrilmiş"
+    },
+    "summaryLabel": "Davet özeti"
+  },
+  "wishlist": {
+    "eyebrow": "Kayıtlı ürünler",
+    "title": "İstek listesi",
+    "addAll": "Tümünü ekle",
+    "addToCart": "Sepete ekle",
+    "missingProduct": "Kaydedilen bu ürünün sepete eklenmeden önce ürün verilerine ihtiyacı var.",
+    "added": "Sepete eklendi",
+    "addedAll": "İstek listesi ürünleri sepete eklendi"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "Satın alma geçmişi",
+    "title": "Siparişlerim",
+    "loading": "Siparişler yükleniyor...",
+    "emptyTitle": "Henüz sipariş yok",
+    "emptyDescription": "Tamamlanan satın alma işlemleri teslimat ayrıntılarıyla birlikte burada görünecektir.",
+    "item": "öğe",
+    "items": "öğeler",
+    "loadingDetail": "Sipariş ayrıntıları yükleniyor...",
+    "shippingAddress": "Teslimat adresi",
+    "delivery": "Teslimat",
+    "product": "Ürün",
+    "tracking": "Takip",
+    "loadingTracking": "Yükleniyor...",
+    "viewTracking": "Güncellemeleri görüntüle",
+    "trackingUpdate": "İzleme güncellemesi",
+    "afterSales": "Satış sonrası destek",
+    "loadingAfterSales": "Yükleniyor...",
+    "refreshAfterSales": "Yenile",
+    "resolution": "Çözünürlük",
+    "returnTracking": "İade takibi",
+    "afterSalesItem": "Öğe",
+    "quantity": "miktar",
+    "reason": "Sebep",
+    "description": "Açıklama",
+    "submitting": "Gönderiliyor...",
+    "submitRequest": "İsteği gönder",
+    "cancelling": "İptal ediliyor...",
+    "cancel": "Siparişi iptal et",
+    "previous": "Önceki sayfa",
+    "next": "Sonraki sayfa",
+    "loadFailed": "Siparişler yüklenemedi.",
+    "detailFailed": "Sipariş ayrıntıları yüklenemedi.",
+    "afterSalesLoadFailed": "Satış sonrası talepler yüklenemedi.",
+    "afterSalesSubmitFailed": "Satış sonrası talep gönderilemedi.",
+    "trackingFailed": "İzleme güncellemeleri henüz mevcut değil.",
+    "cancelConfirm": "Bu sipariş iptal edilsin mi?",
+    "cancelFailed": "Bu sipariş iptal edilemedi.",
     "status": {
-      "pending": "Pending"
+      "pending": "Beklemede"
     }
   }
 }

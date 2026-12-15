@@ -3,5 +3,9 @@
   "children": "Subcategories",
   "loading": "Loading categories...",
   "empty": "No shop categories are available yet.",
-  "all": "All"
+  "all": "All",
+  "productFilter": "Product filter",
+  "view": "View",
+  "item": "item",
+  "items": "items"
 }

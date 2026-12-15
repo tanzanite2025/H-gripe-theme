@@ -1,5 +1,5 @@
 <template>
-  <section class="account-sidebar" aria-label="Account sidebar">
+  <section class="account-sidebar" :aria-label="t('accountSidebar.ariaLabel', 'Account sidebar')">
     <header class="account-sidebar__hero">
       <div class="account-sidebar__hero-main">
         <p class="account-sidebar__kicker">
@@ -28,9 +28,9 @@
     />
 
     <template v-else>
-      <div class="account-sidebar__stats" aria-label="Account summary">
+      <div class="account-sidebar__stats" :aria-label="t('accountSidebar.summary.ariaLabel', 'Account summary')">
         <div>
-          <span>{{ t('member.points.unit', 'pts') }}</span>
+          <span>{{ t('accountSidebar.points.unit', 'pts') }}</span>
           <strong>{{ pointsNumber }}</strong>
         </div>
         <div>

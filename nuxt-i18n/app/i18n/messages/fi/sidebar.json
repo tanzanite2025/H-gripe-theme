@@ -14,5 +14,55 @@
   },
   "tireGuides": {
     "desc": "Tire width to rim inner width helper"
+  },
+  "productFinder": {
+    "title": "Suodata kiekkosettejä, vanteita ja napoja",
+    "description": "Valitse kategoria, kiekon koko tai ajotyyli löytääksesi sopivat tuotteet.",
+    "loading": "Ladataan tuotesuodattimia…",
+    "loadFailed": "Tuotesuodattimien lataaminen epäonnistui.",
+    "retry": "Yritä uudelleen",
+    "reset": "Tyhjennä suodattimet",
+    "directSearch": "Hae suoraan",
+    "viewResults": "Hae sopivia tuotteita",
+    "wheelSize": "Kiekon koko",
+    "wheelSizeHint": "Valitse sama koko molempiin kiekkoihin tai määritä etu- ja takakiekko erikseen.",
+    "sameFrontRear": "Edessä ja takana sama koko",
+    "frontWheelSize": "Etukiekko",
+    "rearWheelSize": "Takakiekko",
+    "ridingUse": "Ajotyyli",
+    "compatibility": "Yhteensopivuus",
+    "tubelessSupport": "Sisärenkaaton yhteensopivuus",
+    "tubelessSupported": "Sopii sisärenkaattomaan käyttöön",
+    "selected": "Valittu",
+    "notSure": "En ole varma",
+    "fields": {
+      "frontAxle": "Etuakseli",
+      "rearAxle": "Taka-akseli",
+      "brakeInterface": "Jarrukiinnitys",
+      "freehubBody": "Vapaaratasrunko"
+    },
+    "empty": "Tälle kategorialle ei ole vielä suodattimia.",
+    "ridingUseLabels": {
+      "allMountain": "All-mountain-maastopyöräily",
+      "bmx": "BMX",
+      "crossCountry": "Maastopyöräilyn XC",
+      "cyclocross": "Cyclocross",
+      "dirtJump": "Dirt jump",
+      "downhill": "Maastopyöräilyn DH",
+      "enduro": "Enduro-maastopyöräily",
+      "fatBike": "Läskipyöräily",
+      "foldingBike": "Taittopyörä",
+      "gravel": "Gravel-pyöräily",
+      "road": "Maantiepyöräily",
+      "snow": "Lumipyöräily",
+      "touringBikepacking": "Retkipyöräily / bikepacking",
+      "trail": "Trail-maastopyöräily",
+      "track": "Rata-ajo",
+      "triathlonTimeTrial": "Triathlon / aika-ajo",
+      "trials": "Trial",
+      "urbanCommuting": "Kaupunkipyöräily"
+    },
+    "addWheelSize": "Lisää koko",
+    "wheelsetsCategory": "Kiekkosetit"
   }
 }

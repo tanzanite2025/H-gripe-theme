@@ -1,150 +1,166 @@
 {
+  "ariaLabel": "الشريط الجانبي للحساب",
   "addresses": {
-    "eyebrow": "Shipping details",
-    "title": "Address",
-    "boundary": "This edits the current checkout shipping address. A persistent account address book should connect to one backend source later.",
-    "saveToCheckout": "Use for checkout",
-    "saved": "Checkout shipping address updated"
+    "eyebrow": "تفاصيل الشحن",
+    "title": "العنوان",
+    "boundary": "يؤدي هذا إلى تحرير عنوان شحن الخروج الحالي. يجب أن يتصل دفتر عناوين الحساب الدائم بمصدر خلفي واحد لاحقًا.",
+    "saveToCheckout": "استخدام للخروج",
+    "saved": "تم تحديث عنوان الشحن الخاص بالخروج",
+    "fields": {
+      "name": "الاسم",
+      "phone": "رقم الهاتف",
+      "address": "العنوان",
+      "city": "المدينة",
+      "state": "الولاية / المقاطعة",
+      "zip": "الرمز البريدي",
+      "country": "الدولة",
+      "selectStateProvince": "اختر الولاية / المقاطعة",
+      "selectCountryFirst": "اختر الدولة أولًا",
+      "selectCountry": "اختر الدولة"
+    }
   },
   "cart": {
-    "eyebrow": "Ready to pay",
-    "title": "Cart"
+    "eyebrow": "على استعداد للدفع",
+    "title": "عربة"
   },
   "actions": {
-    "goShop": "Go to shop",
-    "refresh": "Refresh",
-    "retry": "Retry"
+    "goShop": "اذهب إلى المتجر",
+    "refresh": "تحديث",
+    "retry": "أعد المحاولة"
   },
   "loginPrompt": {
-    "eyebrow": "Private account area",
-    "title": "Sign in before managing personal data",
-    "description": "Points, wishlist, cart checkout and shipping address tools live here after login."
+    "featuresLabel": "ميزات الحساب"
   },
   "features": {
     "points": {
-      "title": "Points",
-      "desc": "Membership level and points balance"
+      "title": "النقاط",
+      "desc": "مستوى العضوية ورصيد النقاط"
     },
     "wishlist": {
-      "title": "Wishlist",
-      "desc": "Saved products and quick add-to-cart"
+      "title": "قائمة الرغبات",
+      "desc": "المنتجات المحفوظة والإضافة السريعة إلى سلة التسوق"
     },
     "cart": {
-      "title": "Cart",
-      "desc": "Review products and checkout faster"
+      "title": "عربة",
+      "desc": "مراجعة المنتجات والخروج بشكل أسرع"
     },
     "addresses": {
-      "title": "Addresses",
-      "desc": "Prepare shipping details for checkout"
+      "title": "العناوين",
+      "desc": "قم بإعداد تفاصيل الشحن للخروج"
     }
   },
   "points": {
-    "currentLevel": "Current level",
-    "progress": "Progress",
-    "viewFull": "Full membership center"
+    "currentLevel": "المستوى الحالي",
+    "progress": "التقدم",
+    "viewFull": "مركز العضوية الكاملة",
+    "unit": "نقطة",
+    "progressAriaLabel": "التقدم في مستوى العضوية",
+    "discountRate": "نسبة الخصم"
   },
-  "kicker": "Account Hub",
-  "guestTitle": "Sign in to continue",
-  "memberSubtitle": "Points, wishlist, cart and checkout details are grouped here.",
-  "guestSubtitle": "This Dock entry is now reserved for your personal account area.",
+  "kicker": "مركز الحساب",
+  "guestTitle": "تسجيل الدخول للمتابعة",
+  "memberSubtitle": "يتم تجميع النقاط وقائمة الرغبات وعربة التسوق وتفاصيل الخروج هنا.",
+  "guestSubtitle": "يتيح لك هذا الخيار في Dock الوصول إلى منطقة حسابك الشخصي.",
   "summary": {
-    "saved": "Saved",
-    "cart": "Cart"
+    "ariaLabel": "ملخص الحساب",
+    "saved": "تم الحفظ",
+    "cart": "عربة"
   },
   "tabs": {
-    "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "ariaLabel": "أقسام الحساب",
+    "referral": "إحالة صديق"
   },
-  "memberTitle": "My account",
-  "wishlist": {
-    "eyebrow": "Saved products",
-    "title": "Wishlist",
-    "addAll": "Add all",
-    "addToCart": "Add to cart",
-    "missingProduct": "This saved product needs product data before adding to cart.",
-    "added": "Added to cart",
-    "addedAll": "Wishlist products added to cart"
-  },
+  "memberTitle": "حسابي",
   "referral": {
-    "loading": "Loading your referral center...",
-    "kicker": "Refer a friend",
-    "title": "Share your referral code",
-    "description": "Share your unique code with friends. Registration points are added to the new account's regular points balance.",
-    "yourCode": "Your referral code",
-    "codeGeneratedNote": "Your unique referral code is generated automatically for this account. Registration points are added to your regular points balance and are not tracked separately.",
-    "copy": "Copy referral link",
-    "share": "Invite a friend",
-    "invitationLink": "Your invitation link",
-    "copyFailed": "Select and copy the invitation link above to send it to a friend.",
-    "copied": "Referral link copied",
-    "invited": "Invited",
-    "successful": "Successful",
-    "pendingPoints": "Pending referrer reward",
-    "settledPoints": "Settled referrer reward",
-    "registrationPointsRule": "{points} pts are credited to a new account immediately at registration and remain regular points.",
-    "ruleSummary": "Earn {points} pts after delivery plus a {days}-day cooling-off period.",
-    "ruleFallback": "Rewards follow the current referral program rules.",
-    "historyKicker": "Activity",
-    "historyTitle": "Referral history",
-    "empty": "Your first referral will appear here.",
-    "newCustomer": "New customer",
-    "disabledTitle": "Referral center is paused",
-    "disabledDescription": "This program is not available right now. Your account and points remain unchanged.",
-    "signInTitle": "Sign in to view your referral code",
-    "signInDescription": "Your referral code and sharing link are available after you sign in.",
-    "signIn": "Sign in",
-    "loadFailed": "Referral data could not be loaded.",
-    "awaitingOrder": "Awaiting first order",
+    "loading": "جارٍ تحميل مركز الإحالة الخاص بك...",
+    "kicker": "إحالة صديق",
+    "title": "شارك رمز الإحالة الخاص بك",
+    "description": "شارك الرمز الفريد الخاص بك مع الأصدقاء. تتم إضافة نقاط التسجيل إلى رصيد النقاط العادية للحساب الجديد.",
+    "yourCode": "رمز الإحالة الخاص بك",
+    "codeGeneratedNote": "يتم إنشاء رمز الإحالة الفريد الخاص بك تلقائيًا لهذا الحساب. تتم إضافة نقاط التسجيل إلى رصيد نقاطك العادية ولا يتم تتبعها بشكل منفصل.",
+    "copy": "انسخ رابط الإحالة",
+    "share": "قم بدعوة صديق",
+    "invitationLink": "رابط دعوتك",
+    "copyFailed": "حدد وانسخ رابط الدعوة أعلاه لإرساله إلى صديق.",
+    "copied": "تم نسخ رابط الإحالة",
+    "invited": "مدعو",
+    "successful": "ناجح",
+    "pendingPoints": "في انتظار مكافأة المُحيل",
+    "settledPoints": "تسوية مكافأة الإحالة",
+    "registrationPointsRule": "يتم إضافة نقاط {points} إلى الحساب الجديد فورًا عند التسجيل وتظل نقاطًا عادية.",
+    "ruleSummary": "اكسب {points} نقطة بعد تسليم الطلب وانتهاء فترة الانتظار التي تبلغ {days} يومًا.",
+    "ruleFallback": "تتبع المكافآت قواعد برنامج الإحالة الحالية.",
+    "historyKicker": "النشاط",
+    "historyTitle": "تاريخ الإحالة",
+    "empty": "ستظهر إحالتك الأولى هنا.",
+    "newCustomer": "عميل جديد",
+    "disabledTitle": "مركز الإحالة متوقف مؤقتًا",
+    "disabledDescription": "هذا البرنامج غير متوفر حاليا. يبقى حسابك ونقاطك دون تغيير.",
+    "signInTitle": "قم بتسجيل الدخول لعرض رمز الإحالة الخاص بك",
+    "signInDescription": "يتوفر رمز الإحالة الخاص بك ورابط المشاركة بعد تسجيل الدخول.",
+    "signIn": "تسجيل الدخول",
+    "loadFailed": "لا يمكن تحميل بيانات الإحالة.",
+    "awaitingOrder": "في انتظار الطلب الأول",
     "status": {
-      "pending": "Pending",
-      "ordered": "Order paid",
-      "vesting": "Cooling off",
-      "settled": "Settled",
-      "expired": "Expired",
-      "revoked": "Revoked",
-      "reversed": "Reversed"
-    }
+      "pending": "في انتظار",
+      "ordered": "النظام المدفوع",
+      "vesting": "التبريد",
+      "settled": "استقر",
+      "expired": "انتهت صلاحيتها",
+      "revoked": "تم إبطاله",
+      "reversed": "عكس"
+    },
+    "summaryLabel": "ملخص الإحالات"
+  },
+  "wishlist": {
+    "eyebrow": "المنتجات المحفوظة",
+    "title": "قائمة الرغبات",
+    "addAll": "أضف الكل",
+    "addToCart": "أضف إلى السلة",
+    "missingProduct": "يحتاج هذا المنتج المحفوظ إلى بيانات المنتج قبل إضافته إلى سلة التسوق.",
+    "added": "تمت إضافته إلى سلة التسوق",
+    "addedAll": "تمت إضافة منتجات قائمة الرغبات إلى سلة التسوق"
   },
   "orders": {
-    "eyebrow": "Purchase history",
-    "title": "My orders",
-    "loading": "Loading orders...",
-    "emptyTitle": "No orders yet",
-    "emptyDescription": "Completed purchases will appear here with their delivery details.",
-    "item": "item",
-    "items": "items",
-    "loadingDetail": "Loading order details...",
-    "shippingAddress": "Shipping address",
-    "delivery": "Delivery",
-    "product": "Product",
-    "tracking": "Tracking",
-    "loadingTracking": "Loading...",
-    "viewTracking": "View updates",
-    "trackingUpdate": "Tracking update",
-    "afterSales": "After-sales support",
-    "loadingAfterSales": "Loading...",
-    "refreshAfterSales": "Refresh",
-    "resolution": "Resolution",
-    "returnTracking": "Return tracking",
-    "afterSalesItem": "Item",
-    "quantity": "Quantity",
-    "reason": "Reason",
-    "description": "Description",
-    "submitting": "Submitting...",
-    "submitRequest": "Submit request",
-    "cancelling": "Cancelling...",
-    "cancel": "Cancel order",
-    "previous": "Previous page",
-    "next": "Next page",
-    "loadFailed": "Orders could not be loaded.",
-    "detailFailed": "Order details could not be loaded.",
-    "afterSalesLoadFailed": "After-sales requests could not be loaded.",
-    "afterSalesSubmitFailed": "The after-sales request could not be submitted.",
-    "trackingFailed": "Tracking updates are not available yet.",
-    "cancelConfirm": "Cancel this order?",
-    "cancelFailed": "This order could not be cancelled.",
+    "eyebrow": "تاريخ الشراء",
+    "title": "أوامري",
+    "loading": "جارٍ تحميل الطلبات...",
+    "emptyTitle": "لا توجد أوامر حتى الآن",
+    "emptyDescription": "ستظهر هنا عمليات الشراء المكتملة مع تفاصيل التسليم الخاصة بها.",
+    "item": "البند",
+    "items": "العناصر",
+    "loadingDetail": "جارٍ تحميل تفاصيل الطلب...",
+    "shippingAddress": "عنوان الشحن",
+    "delivery": "التسليم",
+    "product": "المنتج",
+    "tracking": "تتبع",
+    "loadingTracking": "جار التحميل...",
+    "viewTracking": "عرض التحديثات",
+    "trackingUpdate": "تحديث التتبع",
+    "afterSales": "دعم ما بعد البيع",
+    "loadingAfterSales": "جار التحميل...",
+    "refreshAfterSales": "تحديث",
+    "resolution": "القرار",
+    "returnTracking": "تتبع العودة",
+    "afterSalesItem": "البند",
+    "quantity": "الكمية",
+    "reason": "السبب",
+    "description": "الوصف",
+    "submitting": "جارٍ الإرسال...",
+    "submitRequest": "إرسال الطلب",
+    "cancelling": "جارٍ الإلغاء...",
+    "cancel": "إلغاء الطلب",
+    "previous": "الصفحة السابقة",
+    "next": "الصفحة التالية",
+    "loadFailed": "لا يمكن تحميل الطلبات.",
+    "detailFailed": "لا يمكن تحميل تفاصيل الطلب.",
+    "afterSalesLoadFailed": "لا يمكن تحميل طلبات ما بعد البيع.",
+    "afterSalesSubmitFailed": "لا يمكن تقديم طلب ما بعد البيع.",
+    "trackingFailed": "تحديثات التتبع غير متوفرة بعد.",
+    "cancelConfirm": "إلغاء هذا الطلب؟",
+    "cancelFailed": "لا يمكن إلغاء هذا الطلب.",
     "status": {
-      "pending": "Pending"
+      "pending": "في انتظار"
     }
   }
 }

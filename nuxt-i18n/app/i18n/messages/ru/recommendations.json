@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "Предыдущие рекомендуемые товары",
+  "next": "Следующие рекомендуемые товары",
+  "title": "Рекомендуемые товары",
+  "empty": "Рекомендаций пока нет",
+  "shopTitle": "Рекомендуемые товары",
+  "productDetailTitle": "Вам также может понравиться"
 }

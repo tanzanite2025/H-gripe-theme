@@ -1,130 +1,130 @@
 {
   "actions": {
-    "close": "Close chat",
-    "collapse": "Pienennä chat-paneeli",
+    "close": "Sulje chat",
+    "collapse": "Tiivistä keskustelupaneeli",
     "expand": "Laajenna chat-paneeli",
-    "closeHistory": "Close browsing history",
-    "backToWelcome": "Back to welcome",
-    "switchToChat": "Switch to chat",
-    "contactViaWhatsApp": "Contact via WhatsApp",
+    "closeHistory": "Sulje selaushistoria",
+    "backToWelcome": "Takaisin tervetuloa",
+    "switchToChat": "Vaihda chattiin",
+    "contactViaWhatsApp": "Ota yhteyttä WhatsAppin kautta",
     "whatsapp": "WhatsApp",
-    "email": "Email"
+    "email": "Sähköposti"
+  },
+  "attachments": {
+    "title": "Lisää keskusteluun",
+    "open": "Lisää liite tai viite",
+    "photoLibrary": "Lähetä puhelimen kuva",
+    "camera": "Ota valokuva",
+    "order": "Lähetä tilaus",
+    "product": "Lähetä tuote"
+  },
+  "productPicker": {
+    "title": "Valitse tuote",
+    "description": "Etsi tuote ja lisää se viestiisi.",
+    "placeholder": "Hae tuotteita...",
+    "search": "Etsi",
+    "searching": "Haetaan...",
+    "clear": "Tyhjennä haku",
+    "collapse": "Sulje tuotevalitsin",
+    "empty": "Kirjoita hakuun tuotteen nimi, SKU tai avainsana.",
+    "noResults": "Tuotteita ei löytynyt.",
+    "error": "Tuotehaku epäonnistui. Yritä uudelleen.",
+    "send": "Lähetä tuote",
+    "select": "Valitse tuote"
+  },
+  "productDraft": {
+    "selected": "Valittu tuote",
+    "remove": "Poista valittu tuote"
   },
   "fallback": {
-    "agent": "Agent",
-    "customer": "Customer",
-    "unknown": "Unknown"
+    "agent": "Asiakaspalvelija",
+    "customer": "Asiakas",
+    "unknown": "Tuntematon"
   },
   "history": {
-    "title": "Browsing history"
+    "title": "Selaushistoria"
   },
   "welcome": {
-    "logoAlt": "customer support chat",
-    "title": "Hi there!",
-    "description": "Chat with our team, track your orders, or find answers in our FAQ.",
-    "onlineTeam": "Online support team",
-    "onlineSummary": "{count} {agentLabel} online · Our team typically replies in a few minutes.",
-    "agentSingular": "agent",
-    "agentPlural": "agents",
-    "startCta": "Start — Chat, Orders & FAQ",
-    "continueCta": "Continue — Chat, Orders & FAQ"
+    "logoAlt": "asiakastuen chat",
+    "title": "Hei!",
+    "description": "Keskustele tiimimme kanssa, seuraa tilauksiasi tai etsi vastauksia usein kysytyistä kysymyksistämme.",
+    "onlineTeam": "Verkkotukiryhmä",
+    "onlineSummary": "{count} {agentLabel} verkossa · Tiimimme vastaa yleensä muutamassa minuutissa.",
+    "agentSingular": "asiakaspalvelija",
+    "agentPlural": "asiakaspalvelijat",
+    "startCta": "Aloita – Chat, Tilaukset ja UKK",
+    "continueCta": "Jatka — Chat, tilaukset ja usein kysytyt kysymykset"
   },
   "agentSelector": {
-    "online": "Online",
+    "online": "verkossa",
     "descriptions": {
-      "tech": "Compatibility, specs, setup, and troubleshooting",
-      "afterSales": "Order tracking, warranty, returns, and post-purchase help",
-      "sales": "Pre-sales questions, pricing, and quotes",
-      "default": "Chat with our team for help and guidance"
+      "tech": "Yhteensopivuus, tekniset tiedot, asetukset ja vianetsintä",
+      "afterSales": "Tilausten seuranta, takuu, palautukset ja oston jälkeinen apu",
+      "sales": "Ennakkomyyntiä koskevat kysymykset, hinnat ja tarjoukset",
+      "default": "Keskustele tiimimme kanssa saadaksesi apua ja ohjeita"
     }
   },
   "agentPanel": {
     "status": {
-      "online": "Online",
-      "busy": "Busy",
-      "away": "Away",
-      "offline": "Offline"
+      "online": "verkossa",
+      "busy": "Varattu",
+      "away": "Poissa",
+      "offline": "Offline-tilassa"
     },
-    "conversations": "Conversations",
-    "emptyConversations": "No conversations yet",
-    "noMessages": "No messages",
-    "refreshConversations": "Refresh conversations",
-    "backToList": "Back to conversation list",
-    "messagePlaceholder": "Type a message...",
-    "justNow": "Just now"
+    "conversations": "Keskustelut",
+    "emptyConversations": "Ei vielä keskusteluja",
+    "noMessages": "Ei viestejä",
+    "refreshConversations": "Päivitä keskustelut",
+    "backToList": "Takaisin keskusteluluetteloon",
+    "messagePlaceholder": "Kirjoita viesti...",
+    "justNow": "Juuri nyt"
   },
   "tabs": {
-    "products": "Products",
-    "orders": "Orders",
-    "test": "Test",
-    "tire": "Tire",
-    "faq": "FAQ",
-    "warranty": "Warranty",
-    "member": "Member",
-    "calculator": "Calculator",
-    "chat": "Keskustelu"
-  },
-  "transfer": {
-    "title": "Transfer conversation",
-    "targetAgentLabel": "Target agent *",
-    "targetAgentPlaceholder": "Select an agent",
-    "noteLabel": "Transfer note (optional)",
-    "notePlaceholder": "For example: the customer needs technical support...",
-    "cancel": "Cancel",
-    "transferring": "Transferring...",
-    "confirm": "Confirm transfer",
-    "alertSelectAgent": "Select an agent to transfer this conversation to.",
-    "alertCurrentAgent": "You cannot transfer the conversation to the current agent.",
-    "alertSuccess": "Conversation transferred to {agent}.",
-    "alertFailed": "Transfer failed.",
-    "alertRetry": "Transfer failed. Please try again later.",
-    "requestFailed": "Transfer request failed"
-  },
-  "attachments": {
-    "title": "Add to chat",
-    "open": "Add attachment or reference",
-    "photoLibrary": "Send phone image",
-    "camera": "Take photo",
-    "order": "Send order",
-    "product": "Send product"
-  },
-  "productPicker": {
-    "title": "Select a product",
-    "description": "Search for a product and add it to the message composer.",
-    "placeholder": "Search products...",
-    "search": "Search",
-    "searching": "Searching...",
-    "clear": "Clear search",
-    "collapse": "Close product picker",
-    "empty": "Enter a product name, SKU, or keyword to search.",
-    "noResults": "No products found.",
-    "error": "Product search failed. Please try again.",
-    "send": "Send product",
-    "select": "Select product"
-  },
-  "productDraft": {
-    "selected": "Selected product",
-    "remove": "Remove selected product"
+    "chat": "Keskustelu",
+    "products": "Tuotteet",
+    "orders": "Tilaukset",
+    "test": "Testiraportti",
+    "tire": "Rengas",
+    "faq": "Usein kysytyt kysymykset",
+    "warranty": "Takuu",
+    "member": "jäsen",
+    "calculator": "Laskin"
   },
   "orders": {
-    "madeToOrder": "Made to order",
-    "stock": "In stock",
-    "mixed": "Mixed fulfillment",
-    "production": "Production",
+    "madeToOrder": "Valmistettu tilauksesta",
+    "stock": "Varastossa",
+    "mixed": "Sekalainen toteutus",
+    "production": "Tuotanto",
     "productionStatus": {
-      "notApplicable": "Not applicable",
-      "notStarted": "Awaiting production",
-      "started": "In production",
-      "completed": "Production completed",
-      "cancelled": "Production cancelled"
+      "notApplicable": "Ei sovellu",
+      "notStarted": "Tuotantoa odotellessa",
+      "started": "Tuotannossa",
+      "completed": "Tuotanto valmis",
+      "cancelled": "Tuotanto peruttu"
     },
-    "productionStartedAt": "Production started",
-    "productionCompletedAt": "Production completed",
-    "signatureRequired": "Signature required at delivery",
-    "items": "items",
-    "item": "item",
-    "loading": "Loading orders...",
-    "empty": "No orders yet",
-    "confirm": "Confirm order with support"
+    "productionStartedAt": "Tuotanto aloitettu",
+    "productionCompletedAt": "Tuotanto valmis",
+    "signatureRequired": "Allekirjoitus vaaditaan toimituksen yhteydessä",
+    "items": "kohteita",
+    "item": "kohde",
+    "loading": "Ladataan tilauksia...",
+    "empty": "Ei vielä tilauksia",
+    "confirm": "Vahvista tilaus tuella"
+  },
+  "transfer": {
+    "title": "Siirrä keskustelu",
+    "targetAgentLabel": "Kohdeagentti*",
+    "targetAgentPlaceholder": "Valitse agentti",
+    "noteLabel": "Siirtomuistio (valinnainen)",
+    "notePlaceholder": "Esimerkiksi: Asiakas tarvitsee teknistä tukea...",
+    "cancel": "Peruuta",
+    "transferring": "Siirretään...",
+    "confirm": "Vahvista siirto",
+    "alertSelectAgent": "Valitse edustaja, jolle tämä keskustelu siirretään.",
+    "alertCurrentAgent": "Et voi siirtää keskustelua nykyiselle edustajalle.",
+    "alertSuccess": "Keskustelu siirrettiin asiakaspalvelijalle {agent}.",
+    "alertFailed": "Siirto epäonnistui.",
+    "alertRetry": "Siirto epäonnistui. Yritä myöhemmin uudelleen.",
+    "requestFailed": "Siirtopyyntö epäonnistui"
   }
 }

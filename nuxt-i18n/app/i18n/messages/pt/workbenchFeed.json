@@ -1,0 +1,34 @@
+{
+  "page": {
+    "kicker": "NOVIDADES DA OFICINA",
+    "title": "Notas da oficina",
+    "description": "Registos reais de montagem, reparação, medições e compatibilidade, diretamente da oficina.",
+    "metaTitle": "Novidades da oficina | Notas da oficina",
+    "metaDescription": "Registos reais de montagem, reparação, medições e compatibilidade, diretamente da oficina."
+  },
+  "states": {
+    "unavailable": "As notas da oficina estão temporariamente indisponíveis.",
+    "loading": "A carregar as notas da oficina...",
+    "empty": "Ainda não foram publicadas notas da oficina.",
+    "upToDate": "Está tudo atualizado."
+  },
+  "actions": {
+    "retry": "Tentar novamente",
+    "loadMore": "Carregar mais notas",
+    "loadingMore": "A carregar..."
+  },
+  "accessibility": {
+    "feed": "Notas da oficina",
+    "topics": "Temas da publicação"
+  },
+  "entry": {
+    "mentionedOrUsed": "Mencionado / utilizado",
+    "workshopPhoto": "Fotografia da oficina"
+  },
+  "lightbox": {
+    "label": "Fotografia da oficina",
+    "close": "Fechar",
+    "previousPhoto": "Fotografia anterior",
+    "nextPhoto": "Fotografia seguinte"
+  }
+}

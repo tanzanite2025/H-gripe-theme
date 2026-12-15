@@ -1,35 +1,36 @@
 {
   "nav": {
-    "all": "All",
-    "news": "News",
-    "wheelsbuild": "Wheelbuild"
+    "all": "Tümü",
+    "news": "Haberler",
+    "wheelsbuild": "Tekerlek dizimi"
   },
   "pages": {
     "all": {
       "title": "Blog",
-      "intro": "Updates, announcements, and useful articles.",
+      "intro": "Güncellemeler, duyurular ve faydalı yazılar.",
       "metaTitle": "Blog"
     },
     "news": {
-      "title": "News",
-      "intro": "Product updates, announcements, and quick guides.",
-      "metaTitle": "Blog · News"
+      "title": "Haberler",
+      "intro": "Ürün güncellemeleri, duyurular ve kısa kılavuzlar.",
+      "metaTitle": "Blog · Haberler"
     },
     "wheelsbuild": {
-      "title": "Wheelbuild",
-      "intro": "Wheelbuilding workflow, checks, and practical tips.",
-      "metaTitle": "Blog · Wheelbuild"
+      "title": "Tekerlek dizimi",
+      "intro": "Tekerlek dizimi süreçleri, kontrolleri ve pratik ipuçları.",
+      "metaTitle": "Blog · Tekerlek dizimi"
     },
     "detail": {
       "metaTitle": "Blog",
-      "metaDescription": "Read the latest article."
+      "metaDescription": "En yeni yazıyı okuyun."
     }
   },
   "actions": {
-    "readMore": "Read more",
-    "openArticle": "Open article"
+    "readMore": "Devamını oku",
+    "openArticle": "Yazıyı aç"
   },
-  "empty": "No articles yet.",
-  "notFound": "Article not found.",
-  "availableInOtherLanguages": "Available In Other Languages"
+  "empty": "Henüz makale yok.",
+  "notFound": "Makale bulunamadı.",
+  "availableInOtherLanguages": "Diğer dillerde mevcut",
+  "categoryAriaLabel": "Blog kategorileri"
 }

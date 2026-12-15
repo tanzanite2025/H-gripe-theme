@@ -65,15 +65,25 @@ func manifestRouteLocales(declaration seodomain.StorefrontRouteManifestRoute) []
 	if len(declaration.SitemapLocales) == 0 {
 		return locales.EnabledLocaleCodes()
 	}
+	return normalizeManifestLocales(declaration.SitemapLocales)
+}
 
+func faqRouteLocales(declaration seodomain.StorefrontRouteManifestRoute) []string {
+	if len(declaration.FAQLocales) == 0 {
+		return manifestRouteLocales(declaration)
+	}
+	return normalizeManifestLocales(declaration.FAQLocales)
+}
+
+func normalizeManifestLocales(requestedLocales []string) []string {
 	enabled := make(map[string]struct{}, len(locales.EnabledLocaleCodes()))
 	for _, code := range locales.EnabledLocaleCodes() {
 		enabled[code] = struct{}{}
 	}
 
-	selected := make([]string, 0, len(declaration.SitemapLocales))
-	seen := make(map[string]struct{}, len(declaration.SitemapLocales))
-	for _, raw := range declaration.SitemapLocales {
+	selected := make([]string, 0, len(requestedLocales))
+	seen := make(map[string]struct{}, len(requestedLocales))
+	for _, raw := range requestedLocales {
 		code := locales.Normalize(raw)
 		if _, ok := enabled[code]; !ok {
 			continue

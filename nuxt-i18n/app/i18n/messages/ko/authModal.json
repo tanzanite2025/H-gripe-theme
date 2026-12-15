@@ -1,53 +1,53 @@
 {
-  "privacyNotice": "We take your privacy seriously. All connections are encrypted and your data stays yours.",
+  "privacyNotice": "우리는 귀하의 개인 정보를 중요하게 생각합니다. 모든 연결은 암호화되며 귀하의 데이터는 귀하의 소유로 유지됩니다.",
   "intro": {
-    "login": "Welcome back! Choose a method to sign in:",
-    "register": "Create an account in seconds:"
+    "login": "돌아온 것을 환영합니다! 로그인 방법을 선택하세요.",
+    "register": "몇 초 안에 계정을 만드세요:"
   },
   "divider": {
-    "email": "or with email"
+    "email": "아니면 이메일로"
   },
   "fields": {
-    "username": "Username",
-    "email": "Email",
-    "password": "Password",
-    "rememberMe": "Remember me",
-    "referralCode": "Referral code (optional)",
-    "referralCodePlaceholder": "Enter a friend's referral code",
-    "referralCodeHint": "The code is applied when you sign in after registration."
+    "username": "사용자 이름",
+    "email": "이메일",
+    "password": "비밀번호",
+    "referralCode": "추천 코드(선택 사항)",
+    "referralCodePlaceholder": "친구의 추천 코드를 입력하세요",
+    "referralCodeHint": "해당 코드는 회원가입 후 로그인 시 적용됩니다.",
+    "rememberMe": "나를 기억해"
   },
   "actions": {
-    "close": "Close sign-in dialog",
-    "signIn": "Sign in",
-    "signUp": "Sign up",
-    "signingIn": "Signing in...",
-    "signingUp": "Signing up...",
-    "continueWithGoogle": "Continue with Google"
+    "close": "로그인 대화상자 닫기",
+    "signIn": "로그인",
+    "signUp": "가입",
+    "signingIn": "로그인 중...",
+    "signingUp": "가입 중...",
+    "continueWithGoogle": "Google로 계속하기"
   },
   "switch": {
-    "noAccount": "Don't have an account?",
-    "hasAccount": "Already have an account?",
-    "signUpHere": "Sign up here",
-    "signInHere": "Sign in here"
+    "noAccount": "계정이 없나요?",
+    "hasAccount": "이미 계정이 있나요?",
+    "signUpHere": "여기에서 가입하세요",
+    "signInHere": "여기서 로그인하세요"
   },
   "completion": {
-    "loginTitle": "Signed in",
-    "loginMessage": "Your account data has been synced. Click below to continue.",
-    "googleLoginMessage": "Your Google account is signed in and your data has been synced.",
-    "loginCta": "OK, return",
-    "registerTitle": "Account created",
-    "registerMessage": "Your account has been created. Click below to sign in and return.",
-    "registerCta": "Sign in now"
+    "loginTitle": "로그인됨",
+    "loginMessage": "귀하의 계정 데이터가 동기화되었습니다. 계속하려면 아래를 클릭하세요.",
+    "googleLoginMessage": "귀하의 Google 계정이 로그인되었으며 데이터가 동기화되었습니다.",
+    "loginCta": "알겠습니다. 돌아가세요",
+    "registerTitle": "계정이 생성되었습니다",
+    "registerMessage": "귀하의 계정이 생성되었습니다. 로그인하고 돌아가려면 아래를 클릭하세요.",
+    "registerCta": "지금 로그인하세요"
   },
   "validation": {
-    "invalidEmail": "Please enter a valid email address.",
-    "passwordMin": "Password must be at least 8 characters.",
-    "passwordUppercase": "Password must include at least one uppercase letter."
+    "invalidEmail": "유효한 이메일 주소를 입력하세요.",
+    "passwordMin": "비밀번호는 8자 이상이어야 합니다.",
+    "passwordUppercase": "비밀번호에는 대문자가 하나 이상 포함되어야 합니다."
   },
   "errors": {
-    "loginFailed": "Login failed. Please try again.",
-    "registrationFailed": "Registration failed. Please try again.",
-    "googleLoginFailed": "Google sign-in failed. Please try again.",
-    "googleInitFailed": "Google sign-in could not be started. Please try again."
+    "loginFailed": "로그인에 실패했습니다. 다시 시도해 주세요.",
+    "registrationFailed": "등록에 실패했습니다. 다시 시도해 주세요.",
+    "googleLoginFailed": "구글 로그인에 실패했습니다. 다시 시도해 주세요.",
+    "googleInitFailed": "Google 로그인을 시작할 수 없습니다. 다시 시도해 주세요."
   }
 }

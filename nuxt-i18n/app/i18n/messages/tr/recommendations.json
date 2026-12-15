@@ -1,8 +1,8 @@
 {
-  "previous": "Previous recommended products",
-  "next": "Next recommended products",
-  "title": "Recommended products",
-  "empty": "No recommendations yet",
-  "shopTitle": "Recommended products",
-  "productDetailTitle": "You may also like"
+  "previous": "Önceki önerilen ürünler",
+  "next": "Sonraki önerilen ürünler",
+  "title": "Önerilen ürünler",
+  "empty": "Henüz öneri yok",
+  "shopTitle": "Önerilen ürünler",
+  "productDetailTitle": "Bunlar da ilginizi çekebilir"
 }
