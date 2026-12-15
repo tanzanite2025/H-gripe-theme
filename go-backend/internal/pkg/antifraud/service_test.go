@@ -39,7 +39,7 @@ func TestEvaluateSignalsScoresCardingSignalsAndAppliesDelay(t *testing.T) {
 		},
 	}
 
-	decision := service.evaluateSignals(2, Signals{
+	decision := service.evaluateSignals(1, Signals{
 		IPCountry:      "US",
 		BillingCountry: "DE",
 		VPNDetected:    true,
@@ -49,8 +49,8 @@ func TestEvaluateSignalsScoresCardingSignalsAndAppliesDelay(t *testing.T) {
 	if !decision.HighRisk {
 		t.Fatal("expected decision to be high risk")
 	}
-	if decision.Score != 110 {
-		t.Fatalf("score = %d, want 110", decision.Score)
+	if decision.Score != 70 {
+		t.Fatalf("score = %d, want 70", decision.Score)
 	}
 	if decision.Delay != 2*time.Second {
 		t.Fatalf("delay = %s, want 2s", decision.Delay)
