@@ -1159,10 +1159,7 @@
       "loading": "Abonnement en cours…",
       "success": "Abonnement réussi. Veuillez confirmer dans votre boîte e-mail.",
       "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
-      "failed": "Échec de l’abonnement. Veuillez réessayer plus tard.",
-      "verificationUnavailable": "La vérification est indisponible. Veuillez réessayer plus tard.",
-      "verificationFailed": "La vérification a échoué. Veuillez réessayer.",
-      "verificationExpired": "La vérification a expiré. Veuillez réessayer."
+      "failed": "Échec de l’abonnement. Veuillez réessayer plus tard."
     },
     "accessibility": {
       "navigation": "Navigation de pied de page",

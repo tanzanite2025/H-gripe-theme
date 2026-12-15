@@ -53,7 +53,6 @@ const executableScriptTypes = new Set([
 
 const staticScriptSources = [
   'https://accounts.google.com',
-  'https://challenges.cloudflare.com',
   'https://*.js.stripe.com',
   'https://js.stripe.com',
   'https://www.googletagmanager.com',
@@ -62,14 +61,12 @@ const staticScriptSources = [
 const staticConnectSources = [
   'https://accounts.google.com',
   'https://api.stripe.com',
-  'https://challenges.cloudflare.com',
   'https://www.google-analytics.com',
   'https://www.googletagmanager.com',
 ]
 
 const staticFrameSources = [
   'https://accounts.google.com',
-  'https://challenges.cloudflare.com',
   'https://hooks.stripe.com',
   'https://*.js.stripe.com',
   'https://js.stripe.com',

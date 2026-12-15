@@ -34,7 +34,7 @@
 - 登录、购物车、结账、库存、价格、订单和上传授权。
 - API 的 `no-store`、认证响应和业务限流。
 - Nuxt SSR、i18n Cookie、HTML cache 和 HTML cache purge。
-- CSP、Trusted Types、Turnstile 页面集成和应用级安全响应头。
+- CSP、Trusted Types 和应用级安全响应头。
 - Lighthouse 站点质量检测和性能预算。
 
 ### 相关代码和文档
@@ -71,7 +71,6 @@
 | Auto Minify | 已弃用 | 生产构建已经压缩资源。若历史 Zone 仍有启用项，按 [Cloudflare 的旧配置关闭指南](https://developers.cloudflare.com/speed/optimization/content/troubleshooting/disable-auto-minify/) 检查和关闭。 | 历史配置中的 `css`、`html`、`js` 为 `off`。 |
 | Mirage 或 Polish | 按需开启 | 当前图片由 Nuxt IPX、Sharp 和 `/_ipx/**` 缓存策略负责。启用前必须验证图片尺寸、格式、缓存键和首屏图像。 | 对首屏图片、响应头、缓存命中和 LCP 做前后对比。 |
 | Zaraz 或第三方脚本自动注入 | 必须关闭 | 第三方脚本必须经过应用、隐私、CSP 和性能审查。 | HTML、CSP 和 Network 中没有未登记的第三方脚本。 |
-| Turnstile | 按需开启 | 只在明确的注册、登录、上传或高风险操作中使用。不要把 Turnstile 全站注入。 | 受保护操作能完成验证，普通页面没有 Turnstile 脚本请求。 |
 | Bot 管理和挑战 | 按需开启 | admin 和明显滥用路径可以使用挑战。storefront 必须保持搜索引擎和公开指南可达。 | Googlebot、Bingbot、GPTBot 等公开探针返回 `200`，真实用户登录和支付可用。 |
 
 ## Dashboard 标签页对应关系
@@ -246,7 +245,7 @@ GET /products/...     普通浏览器，无 Cookie
 - LCP、INP、CLS 或首屏 HTML 大小出现无法解释的回归。
 - 认证、购物车、结账、订单或上传响应进入共享缓存。
 - SEO 探针返回 `403`、挑战、错误缓存或错误重定向。
-- CSP、Trusted Types、支付、OAuth 或 Turnstile 出现新增错误。
+- CSP、Trusted Types、支付或 OAuth 出现新增错误。
 
 ## 官方文档
 

@@ -208,7 +208,7 @@
       <section class="border border-dashed border-border/80 bg-card p-4">
         <h3 class="text-[14px] font-black uppercase tracking-widest">风控策略预检</h3>
         <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
-          发生在创建 Stripe PaymentIntent 之前；它可以延迟、要求站点挑战，或直接阻止支付启动。
+          发生在创建 Stripe PaymentIntent 之前；它可以延迟高风险请求，并阻止达到重复失败阈值的请求。
         </p>
         <dl class="mt-3 space-y-2 text-[14px]">
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
@@ -299,25 +299,21 @@
       </section>
 
       <section class="border border-dashed border-border/80 bg-card p-4">
-        <h3 class="text-[14px] font-black uppercase tracking-widest">站点挑战与反滥用</h3>
+        <h3 class="text-[14px] font-black uppercase tracking-widest">支付风控与验证邮件限流</h3>
         <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
-          当重复支付失败达到阈值时，支付接口先要求 Turnstile/站点挑战；这和银行 3DS 不是同一个验证。
+          支付按重复失败和风险信号延迟或拦截；订阅和售后验证邮件按 IP、目标地址和全局窗口限流。
         </p>
         <dl class="mt-3 space-y-2 text-[14px]">
-          <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
-            <dt class="text-muted-foreground">Turnstile</dt>
- <dd class="font-semibold">{{ antiAbuse.turnstile_required ? (antiAbuse.turnstile_configured ? '已启用且已配置': '启用但缺密钥') : '未强制'}}</dd>
-          </div>
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
             <dt class="text-muted-foreground">支付失败窗口</dt>
             <dd class="font-mono font-semibold">{{ seconds(riskStrategyPrecheck.failure_window_seconds) }}</dd>
           </div>
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
-            <dt class="text-muted-foreground">验证每日上限</dt>
+            <dt class="text-muted-foreground">验证邮件每日上限</dt>
             <dd class="font-mono font-semibold">{{ number(antiAbuse.verification_daily_limit) }} 次</dd>
           </div>
           <div class="flex items-start justify-between gap-3">
-            <dt class="text-muted-foreground">全局验证窗口</dt>
+            <dt class="text-muted-foreground">验证邮件全局窗口</dt>
             <dd class="font-mono font-semibold">{{ seconds(antiAbuse.verification_global_window_seconds) }} · {{ number(antiAbuse.verification_global_limit) }} 次</dd>
           </div>
           <div class="flex items-start justify-between gap-3 border-b border-dashed border-border/70 pb-2">
@@ -326,7 +322,7 @@
           </div>
           <div class="flex items-start justify-between gap-3">
             <dt class="text-muted-foreground">命中后处理</dt>
-            <dd class="font-semibold">延迟 {{ seconds(riskStrategyPrecheck.delay_seconds) }}，必要时站点挑战</dd>
+            <dd class="font-semibold">延迟 {{ seconds(riskStrategyPrecheck.delay_seconds) }}，重复失败时阻止</dd>
           </div>
         </dl>
       </section>
@@ -462,7 +458,7 @@ const gatewayCards = computed(() => ['stripe', 'paypal'].map((provider) => ({
 
 const decisionSteps = [
   { index: 1, title: '订单可支付', description: '先检查订单是否已支付、取消或过期；命中人工暂停新支付时在这里直接结束。' },
-  { index: 2, title: '单笔预检', description: '按用户、会话、匿名标识、IP 和 UA 读取失败计数，叠加国家不一致等信号，必要时延迟或要求站点挑战。' },
+  { index: 2, title: '单笔预检', description: '按用户、会话、匿名标识、IP 和 UA 读取失败计数，叠加国家不一致等信号，延迟高风险请求并阻止重复失败请求。' },
   { index: 3, title: 'BIN 与熔断', description: '检查卡 BIN 是否暂时封锁，再读取网关最近窗口失败率；熔断时不会创建新的 PaymentIntent。' },
   { index: 4, title: '最终 3DS', description: '以 Stripe 基础模式为起点，合并人工保护、30 天组合风险、单笔分数、访客画像和客户历史，模式只向 any/challenge 提升。' },
   { index: 5, title: '支付与记录', description: '使用最终模式创建 PaymentIntent，并把策略、风险分数、原因和豁免候选写入风险决策表。' },

@@ -53,10 +53,7 @@
     "loading": "Subscribing…",
     "success": "Subscription successful. Please check your email to confirm.",
     "invalidEmail": "Please enter a valid email address.",
-    "failed": "Subscription failed. Please try again later.",
-    "verificationUnavailable": "Verification is unavailable. Please try again later.",
-    "verificationFailed": "Verification failed. Please try again.",
-    "verificationExpired": "Verification expired. Please try again."
+    "failed": "Subscription failed. Please try again later."
   },
   "accessibility": {
     "navigation": "Footer navigation",

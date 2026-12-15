@@ -5,7 +5,6 @@
       name="corporate_tax_number"
       label="Corporate tax number"
     />
-    <div ref="turnstileContainer" class="sr-only" aria-hidden="true"></div>
     <label v-if="label" class="block text-[14px] font-medium tz-text-secondary mb-2 tracking-wide uppercase text-center">
       {{ label }}
     </label>
@@ -57,9 +56,8 @@
 
 <script setup lang="ts">
 import { onMounted, ref } from 'vue'
-import { useI18n, useRuntimeConfig } from '#imports'
+import { useI18n } from '#imports'
 import { useApiRequest } from '~/composables/useApiRequest'
-import { loadTurnstileScript } from '~/utils/security/trustedScriptUrl'
 import HoneypotField from '~/components/security/HoneypotField.vue'
 
 interface SubscriptionSubmitResponse {
@@ -72,33 +70,6 @@ interface SubscriptionSubmitResponse {
 interface FormTimingTokenResponse {
   token?: string
   expires_in?: number
-}
-
-type TurnstileApi = {
-  render: (
-    element: HTMLElement,
-    options: {
-      sitekey: string
-      size?: 'invisible'
-      action?: string
-      callback?: (token: string) => void
-      'error-callback'?: () => void
-      'expired-callback'?: () => void
-    },
-  ) => string | number
-  execute: (widgetId: string | number) => void
-  reset: (widgetId: string | number) => void
-}
-
-type WindowWithTurnstile = Window & {
-  turnstile?: TurnstileApi
-}
-
-class SubscriptionVerificationError extends Error {
-  constructor(readonly translationKey: string) {
-    super(translationKey)
-    this.name = 'SubscriptionVerificationError'
-  }
 }
 
 const props = withDefaults(
@@ -124,7 +95,6 @@ const emit = defineEmits<{
 
 const { locale, t } = useI18n()
 const { request } = useApiRequest()
-const runtimeConfig = useRuntimeConfig()
 
 const email = ref('')
 const corporateTaxNumber = ref('')
@@ -132,10 +102,6 @@ const loading = ref(false)
 const successMessage = ref('')
 const errorMessage = ref('')
 const timingToken = ref('')
-const turnstileContainer = ref<HTMLElement | null>(null)
-let turnstileWidgetId: string | number | null = null
-let turnstileLoadPromise: Promise<void> | null = null
-let pendingTurnstile: { resolve: (token: string) => void; reject: (error: Error) => void } | null = null
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -153,78 +119,8 @@ const loadTimingToken = async () => {
 }
 
 onMounted(() => {
-  void loadTimingToken()
+    void loadTimingToken()
 })
-
-const loadTurnstile = () => {
-  if (!import.meta.client || typeof window === 'undefined') return Promise.resolve()
-
-  const browserWindow = window as WindowWithTurnstile
-  if (browserWindow.turnstile) return Promise.resolve()
-  if (turnstileLoadPromise) return turnstileLoadPromise
-
-  turnstileLoadPromise = loadTurnstileScript().then(() => undefined)
-  return turnstileLoadPromise
-}
-
-const ensureTurnstileWidget = async () => {
-  const siteKey = String(runtimeConfig.public?.turnstileSiteKey || '').trim()
-  if (!siteKey) {
-    throw new SubscriptionVerificationError('footer.subscription.verificationUnavailable')
-  }
-  if (!import.meta.client || typeof window === 'undefined') return null
-  if (!turnstileContainer.value) {
-    throw new SubscriptionVerificationError('footer.subscription.verificationUnavailable')
-  }
-
-  await loadTurnstile()
-
-  const browserWindow = window as WindowWithTurnstile
-  if (!browserWindow.turnstile) {
-    throw new SubscriptionVerificationError('footer.subscription.verificationUnavailable')
-  }
-
-  if (turnstileWidgetId === null) {
-    turnstileWidgetId = browserWindow.turnstile.render(turnstileContainer.value, {
-      sitekey: siteKey,
-      size: 'invisible',
-      action: 'newsletter',
-      callback: token => {
-        pendingTurnstile?.resolve(token)
-        pendingTurnstile = null
-      },
-      'error-callback': () => {
-        pendingTurnstile?.reject(new SubscriptionVerificationError('footer.subscription.verificationFailed'))
-        pendingTurnstile = null
-      },
-      'expired-callback': () => {
-        pendingTurnstile?.reject(new SubscriptionVerificationError('footer.subscription.verificationExpired'))
-        pendingTurnstile = null
-      },
-    })
-  }
-
-  return turnstileWidgetId
-}
-
-const executeTurnstileChallenge = async (): Promise<string> => {
-  if (!import.meta.client || typeof window === 'undefined') return ''
-
-  const id = await ensureTurnstileWidget()
-  if (id === null) return ''
-
-  return new Promise<string>((resolve, reject) => {
-    const browserWindow = window as WindowWithTurnstile
-    if (!browserWindow.turnstile) {
-      reject(new SubscriptionVerificationError('footer.subscription.verificationUnavailable'))
-      return
-    }
-
-    pendingTurnstile = { resolve, reject }
-    browserWindow.turnstile.reset(id)
-    browserWindow.turnstile.execute(id)
-  })
-}
 
 async function handleSubmit() {
   successMessage.value = ''
@@ -239,7 +135,6 @@ async function handleSubmit() {
   loading.value = true
 
   try {
-    const captchaToken = await executeTurnstileChallenge()
     const data = await request<SubscriptionSubmitResponse>(props.endpointPath, {
       method: 'POST',
       headers: {
@@ -251,7 +146,6 @@ async function handleSubmit() {
         corporate_tax_number: corporateTaxNumber.value,
         source: 'website',
         locale: locale.value,
-        captcha_token: captchaToken || '',
         timing_token: timingToken.value,
       }),
     }, t('footer.subscription.failed'))
@@ -263,14 +157,12 @@ async function handleSubmit() {
     successMessage.value = 'footer.subscription.success'
     email.value = ''
     corporateTaxNumber.value = ''
-	void loadTimingToken()
+    void loadTimingToken()
 
     emit('subscribed', data)
   } catch (error: unknown) {
     console.error('Subscription failed', error)
-    errorMessage.value = error instanceof SubscriptionVerificationError
-      ? error.translationKey
-      : 'footer.subscription.failed'
+    errorMessage.value = 'footer.subscription.failed'
   } finally {
     loading.value = false
   }

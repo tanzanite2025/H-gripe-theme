@@ -45,7 +45,6 @@
           name="secondary_phone"
           label="Secondary phone"
         />
-        <TurnstileChallenge ref="turnstileChallenge" action="warranty" />
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label class="block tz-text-primary text-sm font-bold mb-1">
@@ -278,7 +277,6 @@ const authorizedClaimImagePaths = computed<string[]>(() => {
 const claimStatusLoading = ref(false)
 const claimStatusError = ref('')
 const route = useRoute()
-const turnstileChallenge = ref<{ execute: () => Promise<string> } | null>(null)
 
 const claimAccessStorageKey = 'tanzanite:warranty-claim-access'
 
@@ -374,7 +372,6 @@ const verifyOrder = async () => {
   submitStatus.value = ''
 
   try {
-    const captchaToken = await turnstileChallenge.value?.execute()
     await auth.request<{ success: boolean; message?: string }>(
       '/warranty/verify-order',
       {
@@ -387,7 +384,6 @@ const verifyOrder = async () => {
           order_number: form.value.order_number,
           email: form.value.email,
           secondary_phone: form.value.secondary_phone,
-          captcha_token: captchaToken || '',
         }),
       },
       t('warrantySubmitClaim.errors.orderVerificationFailedRequest')
@@ -508,7 +504,6 @@ const submitClaim = async () => {
   submitStatus.value = ''
 
   try {
-    const captchaToken = await turnstileChallenge.value?.execute()
     const uploadError = await validateUploads()
     if (uploadError) {
       setUploadError(uploadError)
@@ -520,7 +515,6 @@ const submitClaim = async () => {
     formData.append('email', form.value.email)
     formData.append('verification_token', form.value.verification_token)
     formData.append('secondary_phone', form.value.secondary_phone)
-    formData.append('captcha_token', captchaToken || '')
     formData.append('tire_pressure', form.value.tire_pressure)
     formData.append('is_tubeless', form.value.is_tubeless === 'yes' ? 'yes' : 'no')
     formData.append('issue_description', form.value.issue_description)

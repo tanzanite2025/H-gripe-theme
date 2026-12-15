@@ -178,7 +178,7 @@ func newPayPalDisputeWebhookHarness(t *testing.T) (*gorm.DB, *Handler, *fakePayP
 	)
 	submitter := &fakePayPalWebhookDisputeEvidenceSubmitter{}
 	paymentService.ConfigurePayPalDisputeEvidenceSubmitter(submitter)
-	handler := NewHandler(paymentService, nil, nil, nil, nil, nil, nil, nil, nil)
+	handler := NewHandler(paymentService, nil, nil, nil, nil, nil, nil, nil)
 	return db, handler, submitter
 }
 

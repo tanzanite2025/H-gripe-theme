@@ -180,7 +180,6 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 		services.PaymentRiskMonitoring,
 		services.PaymentProtection,
 		services.PaymentRefundReview,
-		deps.AntiBot,
 		deps.AntiFraud,
 		services.StorefrontContext,
 	)

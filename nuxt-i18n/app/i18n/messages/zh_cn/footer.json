@@ -53,10 +53,7 @@
     "loading": "正在订阅…",
     "success": "订阅成功，请前往邮箱确认。",
     "invalidEmail": "请输入有效的邮箱地址。",
-    "failed": "订阅失败，请稍后重试。",
-    "verificationUnavailable": "验证服务暂不可用，请稍后重试。",
-    "verificationFailed": "验证失败，请重试。",
-    "verificationExpired": "验证已过期，请重试。"
+    "failed": "订阅失败，请稍后重试。"
   },
   "accessibility": {
     "navigation": "页脚导航",

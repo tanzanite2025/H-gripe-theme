@@ -1159,10 +1159,7 @@
       "loading": "Memproses langganan…",
       "success": "Berhasil berlangganan. Silakan konfirmasi melalui email Anda.",
       "invalidEmail": "Masukkan alamat email yang valid.",
-      "failed": "Gagal berlangganan. Silakan coba lagi nanti.",
-      "verificationUnavailable": "Verifikasi tidak tersedia. Silakan coba lagi nanti.",
-      "verificationFailed": "Verifikasi gagal. Silakan coba lagi.",
-      "verificationExpired": "Verifikasi kedaluwarsa. Silakan coba lagi."
+      "failed": "Gagal berlangganan. Silakan coba lagi nanti."
     },
     "accessibility": {
       "navigation": "Navigasi bagian bawah halaman",

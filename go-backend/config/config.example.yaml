@@ -290,8 +290,6 @@ anti_abuse:
   # Optional dedicated server-only key; when empty, a domain-separated key is derived from jwt.secret.
   honeypot_timing_secret: ""
   honeypot_timing_ttl_seconds: 900
-  turnstile_required: false
-  turnstile_secret_key: ""
   verification_ip_window_seconds: 60
   verification_destination_window_seconds: 60
   verification_daily_limit: 8

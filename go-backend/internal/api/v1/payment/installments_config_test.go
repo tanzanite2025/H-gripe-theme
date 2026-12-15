@@ -10,7 +10,7 @@ import (
 
 func TestResolveStripePaymentMethodTypesUsesProviderInstallmentsSettings(t *testing.T) {
 	adminSettings := newPaymentRuntimeAdminSettingsService(t)
-	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil, nil)
+	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil)
 
 	value, err := settingdomain.PaymentProviderInstallmentsSettings{
 		Provider:           "stripe",
@@ -38,7 +38,7 @@ func TestResolveStripePaymentMethodTypesUsesProviderInstallmentsSettings(t *test
 }
 
 func TestResolveStripePaymentMethodTypesFallsBackToCard(t *testing.T) {
-	handler := NewHandler(nil, nil, nil, nil, nil, nil, nil, nil, nil)
+	handler := NewHandler(nil, nil, nil, nil, nil, nil, nil, nil)
 
 	methodTypes, err := handler.resolveStripePaymentMethodTypes("US", "USD", 25000, nil)
 	require.NoError(t, err)
@@ -47,7 +47,7 @@ func TestResolveStripePaymentMethodTypesFallsBackToCard(t *testing.T) {
 
 func TestResolveStripePaymentMethodTypesKeepsCardWhenSettingsOmitIt(t *testing.T) {
 	adminSettings := newPaymentRuntimeAdminSettingsService(t)
-	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil, nil)
+	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil)
 
 	value, err := settingdomain.PaymentProviderInstallmentsSettings{
 		Provider:           "stripe",
@@ -76,7 +76,7 @@ func TestResolveStripePaymentMethodTypesKeepsCardWhenSettingsOmitIt(t *testing.T
 
 func TestResolveStripePaymentMethodTypesFiltersUnsupportedCurrencyMethods(t *testing.T) {
 	adminSettings := newPaymentRuntimeAdminSettingsService(t)
-	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil, nil)
+	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil)
 
 	value, err := settingdomain.PaymentProviderInstallmentsSettings{
 		Provider:           "stripe",
@@ -104,7 +104,7 @@ func TestResolveStripePaymentMethodTypesFiltersUnsupportedCurrencyMethods(t *tes
 
 func TestResolveStripePaymentMethodTypesFallsBackOutsideAmountThresholds(t *testing.T) {
 	adminSettings := newPaymentRuntimeAdminSettingsService(t)
-	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil, nil)
+	handler := NewHandler(nil, nil, adminSettings, nil, nil, nil, nil, nil)
 
 	value, err := settingdomain.PaymentProviderInstallmentsSettings{
 		Provider:           "stripe",

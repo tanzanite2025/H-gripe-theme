@@ -53,10 +53,7 @@
     "loading": "Abone olunuyor…",
     "success": "Abonelik başarılı. Lütfen e-postanızdan onaylayın.",
     "invalidEmail": "Lütfen geçerli bir e-posta adresi girin.",
-    "failed": "Abonelik başarısız. Lütfen daha sonra tekrar deneyin.",
-    "verificationUnavailable": "Doğrulama kullanılamıyor. Lütfen daha sonra tekrar deneyin.",
-    "verificationFailed": "Doğrulama başarısız. Lütfen tekrar deneyin.",
-    "verificationExpired": "Doğrulamanın süresi doldu. Lütfen tekrar deneyin."
+    "failed": "Abonelik başarısız. Lütfen daha sonra tekrar deneyin."
   },
   "accessibility": {
     "navigation": "Alt bilgi gezinmesi",

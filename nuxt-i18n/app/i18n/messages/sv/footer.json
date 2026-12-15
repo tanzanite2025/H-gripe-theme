@@ -53,10 +53,7 @@
     "loading": "Registrerar…",
     "success": "Prenumerationen är registrerad. Bekräfta via din e-post.",
     "invalidEmail": "Ange en giltig e-postadress.",
-    "failed": "Det gick inte att prenumerera. Försök igen senare.",
-    "verificationUnavailable": "Verifiering är inte tillgänglig. Försök igen senare.",
-    "verificationFailed": "Verifieringen misslyckades. Försök igen.",
-    "verificationExpired": "Verifieringen har gått ut. Försök igen."
+    "failed": "Det gick inte att prenumerera. Försök igen senare."
   },
   "accessibility": {
     "navigation": "Sidfotsnavigering",

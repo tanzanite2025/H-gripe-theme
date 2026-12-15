@@ -34,7 +34,6 @@ declare global {
 
 const trustedExternalScriptUrls = new Set([
   'https://accounts.google.com/gsi/client',
-  'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
   'https://js.stripe.com/dahlia/stripe.js',
 ])
 
@@ -201,17 +200,6 @@ export const loadGoogleIdentityScript = (): Promise<HTMLScriptElement> => (
     id: 'commerce-platform-google-identity',
     url: 'https://accounts.google.com/gsi/client',
     defer: true,
-  })
-)
-
-export const loadTurnstileScript = (): Promise<HTMLScriptElement> => (
-  loadTrustedExternalScript({
-    id: 'commerce-platform-turnstile',
-    url: 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit',
-    defer: true,
-    dataset: {
-      commercePlatformTurnstile: 'true',
-    },
   })
 )
 

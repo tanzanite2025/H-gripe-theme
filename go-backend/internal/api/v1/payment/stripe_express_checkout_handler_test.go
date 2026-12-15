@@ -20,7 +20,7 @@ func TestGetStripeExpressCheckoutConfigurationReturnsOnlyPublishableKey(t *testi
 	context, _ := gin.CreateTestContext(recorder)
 	context.Request = httptest.NewRequest(http.MethodGet, "/api/v1/payment/stripe/express-checkout/config", nil)
 
-	handler := NewHandler(nil, nil, nil, nil, nil, nil, nil, nil, nil)
+	handler := NewHandler(nil, nil, nil, nil, nil, nil, nil, nil)
 	handler.GetStripeExpressCheckoutConfiguration(context)
 
 	require.Equal(t, http.StatusOK, recorder.Code)

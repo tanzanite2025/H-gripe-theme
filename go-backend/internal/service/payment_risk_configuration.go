@@ -50,14 +50,12 @@ type PaymentProtectionConfigurationView struct {
 }
 
 type PaymentRiskAntiAbuseConfigurationView struct {
-	TurnstileRequired                    bool `json:"turnstile_required"`
-	TurnstileConfigured                  bool `json:"turnstile_configured"`
-	VerificationIPWindowSeconds          int  `json:"verification_ip_window_seconds"`
-	VerificationDestinationWindowSeconds int  `json:"verification_destination_window_seconds"`
-	VerificationDailyLimit               int  `json:"verification_daily_limit"`
-	VerificationGlobalWindowSeconds      int  `json:"verification_global_window_seconds"`
-	VerificationGlobalLimit              int  `json:"verification_global_limit"`
-	VerificationCircuitSeconds           int  `json:"verification_circuit_seconds"`
+	VerificationIPWindowSeconds          int `json:"verification_ip_window_seconds"`
+	VerificationDestinationWindowSeconds int `json:"verification_destination_window_seconds"`
+	VerificationDailyLimit               int `json:"verification_daily_limit"`
+	VerificationGlobalWindowSeconds      int `json:"verification_global_window_seconds"`
+	VerificationGlobalLimit              int `json:"verification_global_limit"`
+	VerificationCircuitSeconds           int `json:"verification_circuit_seconds"`
 }
 
 type PaymentRiskOrderAbuseConfigurationView struct {
@@ -210,8 +208,6 @@ func BuildPaymentRiskConfigurationView(
 		},
 		Protection: protectionPolicy,
 		AntiAbuse: PaymentRiskAntiAbuseConfigurationView{
-			TurnstileRequired:                    source.AntiAbuse.TurnstileRequired,
-			TurnstileConfigured:                  source.AntiAbuse.TurnstileSecretKey != "",
 			VerificationIPWindowSeconds:          source.AntiAbuse.VerificationIPWindowSeconds,
 			VerificationDestinationWindowSeconds: source.AntiAbuse.VerificationDestinationWindowSeconds,
 			VerificationDailyLimit:               source.AntiAbuse.VerificationDailyLimit,

@@ -11,7 +11,6 @@ import (
 	"commerce-platform/internal/domain/auth"
 	domainmoney "commerce-platform/internal/domain/money"
 	orderdomain "commerce-platform/internal/domain/order"
-	"commerce-platform/internal/pkg/antibot"
 	"commerce-platform/internal/pkg/antifraud"
 	"commerce-platform/internal/pkg/apierror"
 	"commerce-platform/internal/pkg/cardtesting"
@@ -35,7 +34,6 @@ type Handler struct {
 	protection            *service.PaymentProtectionService
 	refundReview          *service.PaymentRefundRecommendationService
 	storefrontContext     *service.StorefrontContextService
-	antiBot               *antibot.Service
 	antiFraud             *antifraud.Service
 	cardBINLimiter        *cardtesting.Service
 	gatewayCircuitBreaker *service.PaymentGatewayCircuitBreakerService
@@ -58,7 +56,6 @@ func NewHandler(
 	riskMonitoring *service.PaymentRiskMonitoringService,
 	protection *service.PaymentProtectionService,
 	refundReview *service.PaymentRefundRecommendationService,
-	antiBot *antibot.Service,
 	antiFraud *antifraud.Service,
 	storefrontContexts ...*service.StorefrontContextService,
 ) *Handler {
@@ -70,7 +67,6 @@ func NewHandler(
 		riskMonitoring:  riskMonitoring,
 		protection:      protection,
 		refundReview:    refundReview,
-		antiBot:         antiBot,
 		antiFraud:       antiFraud,
 	}
 	if len(storefrontContexts) > 0 {
@@ -162,9 +158,8 @@ func (h *Handler) CreateStripePaymentIntent(c *gin.Context) {
 	}
 
 	var req struct {
-		OrderNumber  string `json:"order_number" binding:"required"`
-		CaptchaToken string `json:"captcha_token"`
-		CardBIN      string `json:"card_bin"`
+		OrderNumber string `json:"order_number" binding:"required"`
+		CardBIN     string `json:"card_bin"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		apierror.RespondValidationError(c, err.Error())
@@ -196,7 +191,7 @@ func (h *Handler) CreateStripePaymentIntent(c *gin.Context) {
 	}
 
 	riskIdentity := h.stripePaymentRiskIdentity(c, userIDValue.(uint))
-	if !h.authorizeStripePaymentRisk(c, riskIdentity, req.CaptchaToken, orderRecord) {
+	if !h.authorizeStripePaymentRisk(c, riskIdentity, orderRecord) {
 		return
 	}
 
@@ -395,7 +390,7 @@ func (h *Handler) stripePaymentRiskIdentity(c *gin.Context, userID uint) antifra
 	}
 }
 
-func (h *Handler) authorizeStripePaymentRisk(c *gin.Context, identity antifraud.AttemptIdentity, captchaToken string, orderRecord *orderdomain.Order) bool {
+func (h *Handler) authorizeStripePaymentRisk(c *gin.Context, identity antifraud.AttemptIdentity, orderRecord *orderdomain.Order) bool {
 	if h == nil || h.antiFraud == nil {
 		return true
 	}
@@ -419,25 +414,6 @@ func (h *Handler) authorizeStripePaymentRisk(c *gin.Context, identity antifraud.
 		apierror.RespondError(c, http.StatusForbidden, "payment_blocked", "Payment could not be started")
 		return false
 	}
-	if !decision.ChallengeRequired {
-		return true
-	}
-	if h.antiBot == nil || !h.antiBot.Required() {
-		apierror.RespondError(c, http.StatusServiceUnavailable, "payment_challenge_unavailable", "Payment verification challenge is not configured")
-		return false
-	}
-	if strings.TrimSpace(captchaToken) == "" {
-		respondPaymentChallengeRequired(c, decision)
-		return false
-	}
-	if err := h.antiBot.VerifyChallenge(c.Request.Context(), captchaToken, c.ClientIP()); err != nil {
-		if errors.Is(err, antibot.ErrChallengeRequired) || errors.Is(err, antibot.ErrChallengeInvalid) {
-			respondPaymentChallengeRequired(c, decision)
-			return false
-		}
-		apierror.RespondError(c, http.StatusServiceUnavailable, "payment_challenge_unavailable", "Payment verification challenge is temporarily unavailable")
-		return false
-	}
 	return true
 }
 
@@ -453,17 +429,6 @@ func waitPaymentRiskDelay(ctx context.Context, delay time.Duration) bool {
 	case <-timer.C:
 		return true
 	}
-}
-
-func respondPaymentChallengeRequired(c *gin.Context, decision antifraud.Decision) {
-	apierror.RespondErrorWithDetails(c, http.StatusForbidden, "payment_challenge_required", "Payment verification challenge required", gin.H{
-		"challenge_required": true,
-		"action":             "payment",
-		"risk_action":        decision.Action,
-		"reason":             decision.ChallengeReason,
-		"failures":           decision.Failures,
-		"reasons":            decision.Reasons,
-	})
 }
 
 func (h *Handler) decideStripeThreeDS(

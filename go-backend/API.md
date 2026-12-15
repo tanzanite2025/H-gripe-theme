@@ -786,8 +786,7 @@ Content-Type: application/json
 
 {
   "order_number": "TZ202608230001",
-  "email": "user@example.com",
-  "captcha_token": ""
+  "email": "user@example.com"
 }
 ```
 

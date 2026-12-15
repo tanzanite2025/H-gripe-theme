@@ -87,8 +87,6 @@ export interface RiskStrategyConfiguration {
     max_global_pause_payment_duration_hours?: number | string
   }
   anti_abuse?: {
-    turnstile_required?: boolean
-    turnstile_configured?: boolean
     verification_ip_window_seconds?: number | string
     verification_destination_window_seconds?: number | string
     verification_daily_limit?: number | string

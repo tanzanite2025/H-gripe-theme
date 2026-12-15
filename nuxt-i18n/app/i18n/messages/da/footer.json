@@ -53,10 +53,7 @@
     "loading": "Tilmelder…",
     "success": "Tilmeldingen er gennemført. Bekræft venligst via din e-mail.",
     "invalidEmail": "Indtast en gyldig e-mailadresse.",
-    "failed": "Tilmeldingen mislykkedes. Prøv igen senere.",
-    "verificationUnavailable": "Bekræftelse er ikke tilgængelig. Prøv igen senere.",
-    "verificationFailed": "Bekræftelsen mislykkedes. Prøv igen.",
-    "verificationExpired": "Bekræftelsen er udløbet. Prøv igen."
+    "failed": "Tilmeldingen mislykkedes. Prøv igen senere."
   },
   "accessibility": {
     "navigation": "Sidefodsnavigation",

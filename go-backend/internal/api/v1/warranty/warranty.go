@@ -26,7 +26,6 @@ func (h *Handler) VerifyWarrantyOrder(c *gin.Context) {
 		OrderNumber    string `json:"order_number" binding:"required"`
 		Email          string `json:"email" binding:"required,email"`
 		SecondaryPhone string `json:"secondary_phone"`
-		CaptchaToken   string `json:"captcha_token"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		apierror.RespondValidationError(c, err.Error())
@@ -38,7 +37,7 @@ func (h *Handler) VerifyWarrantyOrder(c *gin.Context) {
 		})
 		return
 	}
-	if !h.allowDelivery(c, req.Email, req.CaptchaToken) {
+	if !h.allowDelivery(c, req.Email) {
 		return
 	}
 
@@ -87,7 +86,6 @@ func (h *Handler) SubmitWarrantyClaim(c *gin.Context) {
 	email := strings.TrimSpace(c.PostForm("email"))
 	verificationToken := strings.TrimSpace(c.PostForm("verification_token"))
 	secondaryPhone := strings.TrimSpace(c.PostForm("secondary_phone"))
-	captchaToken := strings.TrimSpace(c.PostForm("captcha_token"))
 	if h.honeypotPolicy.ShouldDrop(secondaryPhone, "warranty_claim", "secondary_phone", c.Request.URL.Path) {
 		response.Created(c, gin.H{
 			"success": true,
@@ -103,10 +101,6 @@ func (h *Handler) SubmitWarrantyClaim(c *gin.Context) {
 		apierror.RespondUnauthorized(c)
 		return
 	}
-	if !h.allowChallenge(c, captchaToken) {
-		return
-	}
-
 	files, err := collectAndValidateWarrantyClaimAttachmentFiles(c)
 	if err != nil {
 		status := http.StatusBadRequest
@@ -163,16 +157,14 @@ func (h *Handler) SubmitWarrantyClaim(c *gin.Context) {
 	response.Created(c, payload)
 }
 
-func (h *Handler) allowDelivery(c *gin.Context, destination, challengeToken string) bool {
+func (h *Handler) allowDelivery(c *gin.Context, destination string) bool {
 	if h.antiBot == nil {
 		return true
 	}
-	err := h.antiBot.Guard(c.Request.Context(), "email", destination, c.ClientIP(), challengeToken)
+	err := h.antiBot.Guard(c.Request.Context(), "email", destination, c.ClientIP())
 	switch {
 	case err == nil:
 		return true
-	case errors.Is(err, antibot.ErrChallengeRequired), errors.Is(err, antibot.ErrChallengeInvalid):
-		apierror.RespondError(c, http.StatusForbidden, "verification_required", "Verification challenge required")
 	case errors.Is(err, antibot.ErrRateLimited):
 		c.Header("Retry-After", "60")
 		apierror.RespondError(c, http.StatusTooManyRequests, "verification_rate_limited", "Too many verification requests")
@@ -184,23 +176,6 @@ func (h *Handler) allowDelivery(c *gin.Context, destination, challengeToken stri
 	}
 	return false
 }
-
-func (h *Handler) allowChallenge(c *gin.Context, challengeToken string) bool {
-	if h.antiBot == nil {
-		return true
-	}
-	err := h.antiBot.VerifyChallenge(c.Request.Context(), challengeToken, c.ClientIP())
-	switch {
-	case err == nil:
-		return true
-	case errors.Is(err, antibot.ErrChallengeRequired), errors.Is(err, antibot.ErrChallengeInvalid):
-		apierror.RespondError(c, http.StatusForbidden, "verification_required", "Verification challenge required")
-	default:
-		apierror.RespondError(c, http.StatusServiceUnavailable, "verification_unavailable", "Verification service is temporarily unavailable")
-	}
-	return false
-}
-
 func (h *Handler) GetWarrantyClaim(c *gin.Context) {
 	privateattachment.SetPrivateAttachmentResponseHeaders(c)
 	id, err := strconv.ParseUint(c.Param("id"), 10, 32)

@@ -53,10 +53,7 @@
     "loading": "Bezig met aanmelden…",
     "success": "Aanmelding geslaagd. Bevestig deze via je e-mail.",
     "invalidEmail": "Voer een geldig e-mailadres in.",
-    "failed": "Aanmelden is mislukt. Probeer het later opnieuw.",
-    "verificationUnavailable": "Verificatie is niet beschikbaar. Probeer het later opnieuw.",
-    "verificationFailed": "Verificatie is mislukt. Probeer het opnieuw.",
-    "verificationExpired": "Verificatie is verlopen. Probeer het opnieuw."
+    "failed": "Aanmelden is mislukt. Probeer het later opnieuw."
   },
   "accessibility": {
     "navigation": "Voettekstnavigatie",

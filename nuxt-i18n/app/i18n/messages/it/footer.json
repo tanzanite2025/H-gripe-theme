@@ -53,10 +53,7 @@
     "loading": "Iscrizione in corso…",
     "success": "Iscrizione riuscita. Controlla la tua e-mail per confermare.",
     "invalidEmail": "Inserisci un indirizzo e-mail valido.",
-    "failed": "Iscrizione non riuscita. Riprova più tardi.",
-    "verificationUnavailable": "Verifica non disponibile. Riprova più tardi.",
-    "verificationFailed": "Verifica non riuscita. Riprova.",
-    "verificationExpired": "La verifica è scaduta. Riprova."
+    "failed": "Iscrizione non riuscita. Riprova più tardi."
   },
   "accessibility": {
     "navigation": "Navigazione a piè di pagina",

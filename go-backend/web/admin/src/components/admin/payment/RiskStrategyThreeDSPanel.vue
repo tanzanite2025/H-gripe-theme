@@ -234,8 +234,8 @@
             <p class="mt-1 text-muted-foreground">`any` 可以无感完成，`challenge` 也只是请求更强路径，最终交互由发卡行决定。</p>
           </div>
           <div class="border-l-2 border-amber-500/50 pl-3">
-            <p class="font-black">站点挑战 ≠ 银行 3DS</p>
-            <p class="mt-1 text-muted-foreground">Turnstile 是支付启动前的反滥用验证；3DS 是 PaymentIntent 认证流程，两者不是同一个拦截。</p>
+            <p class="font-black">重复失败风控 ≠ 银行 3DS</p>
+            <p class="mt-1 text-muted-foreground">支付风控会根据重复失败和风险信号延迟或阻止创建 PaymentIntent；3DS 则由发卡行要求时验证持卡人。</p>
           </div>
           <div class="border-l-2 border-rose-500/50 pl-3">
             <p class="font-black">人工强制 ≠ 自动退款</p>
@@ -297,7 +297,7 @@ const decisionSteps = [
     index: 1,
     code: 'preflight',
     title: '支付启动前预检',
-    description: '先检查订单状态、人工暂停、重复失败、Turnstile、BIN 限流和网关熔断；命中时可能要求站点验证、延迟或直接不创建 PaymentIntent。',
+    description: '先检查订单状态、人工暂停、重复失败、BIN 限流和网关熔断；命中时会延迟或阻止创建 PaymentIntent。',
   },
   {
     index: 2,

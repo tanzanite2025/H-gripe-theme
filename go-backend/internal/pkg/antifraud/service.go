@@ -27,21 +27,18 @@ type Signals struct {
 }
 
 type Decision struct {
-	Score             int
-	HighRisk          bool
-	Failures          int
-	Delay             time.Duration
-	Action            string
-	ChallengeRequired bool
-	ChallengeReason   string
-	Reasons           []string
+	Score    int
+	HighRisk bool
+	Failures int
+	Delay    time.Duration
+	Action   string
+	Reasons  []string
 }
 
 const (
-	DecisionActionAllow     = "allow"
-	DecisionActionDelay     = "delay"
-	DecisionActionChallenge = "challenge"
-	DecisionActionBlock     = "block"
+	DecisionActionAllow = "allow"
+	DecisionActionDelay = "delay"
+	DecisionActionBlock = "block"
 )
 
 type AttemptIdentity struct {
@@ -136,13 +133,11 @@ func (s *Service) evaluateSignals(failures int, signals Signals) Decision {
 
 	decision.HighRisk = decision.Score >= s.config.HighRiskScore
 	if failures >= s.config.FailureThreshold {
-		decision.Action = DecisionActionChallenge
-		decision.ChallengeRequired = true
-		decision.ChallengeReason = "repeated_payment_failures"
+		decision.Action = DecisionActionBlock
 	} else if decision.HighRisk {
 		decision.Action = DecisionActionDelay
 	}
-	if decision.Action == DecisionActionChallenge || decision.Action == DecisionActionDelay {
+	if decision.Action == DecisionActionDelay {
 		decision.Delay = time.Duration(s.config.DelaySeconds) * time.Second
 	}
 	return decision

@@ -105,9 +105,6 @@ for required_env_key in \
   NUXT_PUBLIC_SITE_URL \
   CORS_ORIGINS \
   TRUSTED_PROXIES \
-  TURNSTILE_REQUIRED \
-  TURNSTILE_SECRET_KEY \
-  TURNSTILE_SITE_KEY \
   VERIFICATION_IP_WINDOW_SECONDS \
   VERIFICATION_DESTINATION_WINDOW_SECONDS \
   VERIFICATION_DAILY_LIMIT \
@@ -144,7 +141,7 @@ if [[ "${trusted_proxies}" != "172.30.0.10/32" ]]; then
   exit 1
 fi
 
-for required_secret in JWT_SECRET PAYMENT_CONFIG_MASTER_KEY OPS_CONNECTOR_MASTER_KEY TURNSTILE_SECRET_KEY REQUEST_SIGNING_KEY NUXT_HTML_CACHE_PURGE_TOKEN; do
+for required_secret in JWT_SECRET PAYMENT_CONFIG_MASTER_KEY OPS_CONNECTOR_MASTER_KEY REQUEST_SIGNING_KEY NUXT_HTML_CACHE_PURGE_TOKEN; do
   secret_value="$(env_value "${required_secret}")"
   if (( ${#secret_value} < 32 )); then
     echo "ERR: ${required_secret} must be at least 32 characters." >&2

@@ -1159,10 +1159,7 @@
       "loading": "Sedang melanggan…",
       "success": "Langganan berjaya. Sila sahkan melalui e-mel anda.",
       "invalidEmail": "Sila masukkan alamat e-mel yang sah.",
-      "failed": "Langganan gagal. Sila cuba lagi kemudian.",
-      "verificationUnavailable": "Pengesahan tidak tersedia. Sila cuba lagi kemudian.",
-      "verificationFailed": "Pengesahan gagal. Sila cuba lagi.",
-      "verificationExpired": "Pengesahan telah tamat tempoh. Sila cuba lagi."
+      "failed": "Langganan gagal. Sila cuba lagi kemudian."
     },
     "accessibility": {
       "navigation": "Navigasi pengaki",

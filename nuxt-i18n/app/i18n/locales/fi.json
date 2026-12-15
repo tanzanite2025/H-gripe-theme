@@ -1159,10 +1159,7 @@
       "loading": "Tilataan…",
       "success": "Tilaus onnistui. Vahvista se sähköpostistasi.",
       "invalidEmail": "Anna kelvollinen sähköpostiosoite.",
-      "failed": "Tilaus epäonnistui. Yritä myöhemmin uudelleen.",
-      "verificationUnavailable": "Vahvistus ei ole käytettävissä. Yritä myöhemmin uudelleen.",
-      "verificationFailed": "Vahvistus epäonnistui. Yritä uudelleen.",
-      "verificationExpired": "Vahvistus on vanhentunut. Yritä uudelleen."
+      "failed": "Tilaus epäonnistui. Yritä myöhemmin uudelleen."
     },
     "accessibility": {
       "navigation": "Alatunnisteen navigaatio",

@@ -1159,10 +1159,7 @@
       "loading": "Suscribiendo…",
       "success": "Suscripción realizada. Revisa tu correo electrónico para confirmarla.",
       "invalidEmail": "Introduce una dirección de correo electrónico válida.",
-      "failed": "No se pudo completar la suscripción. Inténtalo más tarde.",
-      "verificationUnavailable": "La verificación no está disponible. Inténtalo más tarde.",
-      "verificationFailed": "La verificación ha fallado. Inténtalo de nuevo.",
-      "verificationExpired": "La verificación ha caducado. Inténtalo de nuevo."
+      "failed": "No se pudo completar la suscripción. Inténtalo más tarde."
     },
     "accessibility": {
       "navigation": "Navegación del pie de página",

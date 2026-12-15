@@ -311,8 +311,6 @@ type AntiAbuseConfig struct {
 	HoneypotMode                         string `mapstructure:"honeypot_mode"`
 	HoneypotTimingSecret                 string `mapstructure:"honeypot_timing_secret"`
 	HoneypotTimingTTLSeconds             int    `mapstructure:"honeypot_timing_ttl_seconds"`
-	TurnstileRequired                    bool   `mapstructure:"turnstile_required"`
-	TurnstileSecretKey                   string `mapstructure:"turnstile_secret_key"`
 	VerificationIPWindowSeconds          int    `mapstructure:"verification_ip_window_seconds"`
 	VerificationDestinationWindowSeconds int    `mapstructure:"verification_destination_window_seconds"`
 	VerificationDailyLimit               int    `mapstructure:"verification_daily_limit"`
@@ -777,8 +775,6 @@ func setDefaults() {
 	viper.SetDefault("anti_abuse.honeypot_mode", "enforce")
 	viper.SetDefault("anti_abuse.honeypot_timing_secret", "")
 	viper.SetDefault("anti_abuse.honeypot_timing_ttl_seconds", 900)
-	viper.SetDefault("anti_abuse.turnstile_required", false)
-	viper.SetDefault("anti_abuse.turnstile_secret_key", "")
 	viper.SetDefault("anti_abuse.verification_ip_window_seconds", 60)
 	viper.SetDefault("anti_abuse.verification_destination_window_seconds", 60)
 	viper.SetDefault("anti_abuse.verification_daily_limit", 8)
@@ -1091,8 +1087,6 @@ func bindEnvironment() {
 	_ = viper.BindEnv("anti_abuse.honeypot_mode", "HONEYPOT_MODE")
 	_ = viper.BindEnv("anti_abuse.honeypot_timing_secret", "HONEYPOT_TIMING_SECRET")
 	_ = viper.BindEnv("anti_abuse.honeypot_timing_ttl_seconds", "HONEYPOT_TIMING_TTL_SECONDS")
-	_ = viper.BindEnv("anti_abuse.turnstile_required", "TURNSTILE_REQUIRED")
-	_ = viper.BindEnv("anti_abuse.turnstile_secret_key", "TURNSTILE_SECRET_KEY")
 	_ = viper.BindEnv("anti_abuse.verification_ip_window_seconds", "VERIFICATION_IP_WINDOW_SECONDS")
 	_ = viper.BindEnv("anti_abuse.verification_destination_window_seconds", "VERIFICATION_DESTINATION_WINDOW_SECONDS")
 	_ = viper.BindEnv("anti_abuse.verification_daily_limit", "VERIFICATION_DAILY_LIMIT")
@@ -1474,18 +1468,13 @@ func validateConfig(cfg *Config) error {
 		return fmt.Errorf("HONEYPOT_TIMING_SECRET must be at least 32 characters in release mode when configured")
 	}
 
-	if cfg.AntiAbuse.TurnstileRequired {
-		if strings.TrimSpace(cfg.AntiAbuse.TurnstileSecretKey) == "" {
-			return fmt.Errorf("TURNSTILE_SECRET_KEY is required when Turnstile protection is enabled")
-		}
-		if cfg.AntiAbuse.VerificationDailyLimit <= 0 ||
-			cfg.AntiAbuse.VerificationGlobalLimit <= 0 ||
-			cfg.AntiAbuse.VerificationIPWindowSeconds <= 0 ||
-			cfg.AntiAbuse.VerificationDestinationWindowSeconds <= 0 ||
-			cfg.AntiAbuse.VerificationGlobalWindowSeconds <= 0 ||
-			cfg.AntiAbuse.VerificationCircuitSeconds <= 0 {
-			return fmt.Errorf("anti-abuse verification limits must be positive")
-		}
+	if cfg.AntiAbuse.VerificationDailyLimit <= 0 ||
+		cfg.AntiAbuse.VerificationGlobalLimit <= 0 ||
+		cfg.AntiAbuse.VerificationIPWindowSeconds <= 0 ||
+		cfg.AntiAbuse.VerificationDestinationWindowSeconds <= 0 ||
+		cfg.AntiAbuse.VerificationGlobalWindowSeconds <= 0 ||
+		cfg.AntiAbuse.VerificationCircuitSeconds <= 0 {
+		return fmt.Errorf("anti-abuse verification limits must be positive")
 	}
 	if cfg.OrderAbuse.Enabled {
 		if cfg.OrderAbuse.OrderCreateWindowSeconds <= 0 {

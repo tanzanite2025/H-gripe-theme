@@ -97,7 +97,7 @@ func TestAttemptIdentityFailureKeysHashSensitiveValues(t *testing.T) {
 	}
 }
 
-func TestEvaluateSignalsChallengesAfterFailureThreshold(t *testing.T) {
+func TestEvaluateSignalsBlocksAfterFailureThreshold(t *testing.T) {
 	service := &Service{
 		config: config.PaymentRiskConfig{
 			FailureThreshold:     3,
@@ -109,17 +109,11 @@ func TestEvaluateSignalsChallengesAfterFailureThreshold(t *testing.T) {
 
 	decision := service.evaluateSignals(3, Signals{UserAgent: "Mozilla/5.0"})
 
-	if decision.Action != DecisionActionChallenge {
-		t.Fatalf("action = %q, want %q", decision.Action, DecisionActionChallenge)
+	if decision.Action != DecisionActionBlock {
+		t.Fatalf("action = %q, want %q", decision.Action, DecisionActionBlock)
 	}
-	if !decision.ChallengeRequired {
-		t.Fatal("expected challenge to be required")
-	}
-	if decision.ChallengeReason != "repeated_payment_failures" {
-		t.Fatalf("challenge reason = %q, want repeated_payment_failures", decision.ChallengeReason)
-	}
-	if decision.Delay != 2*time.Second {
-		t.Fatalf("delay = %s, want 2s", decision.Delay)
+	if decision.Delay != 0 {
+		t.Fatalf("delay = %s, want 0s for a blocked attempt", decision.Delay)
 	}
 }
 

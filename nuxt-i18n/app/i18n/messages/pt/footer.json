@@ -53,10 +53,7 @@
     "loading": "A subscrever…",
     "success": "Subscrição concluída. Confirme no seu e-mail.",
     "invalidEmail": "Introduza um endereço de e-mail válido.",
-    "failed": "Não foi possível subscrever. Tente mais tarde.",
-    "verificationUnavailable": "A verificação está indisponível. Tente mais tarde.",
-    "verificationFailed": "A verificação falhou. Tente novamente.",
-    "verificationExpired": "A verificação expirou. Tente novamente."
+    "failed": "Não foi possível subscrever. Tente mais tarde."
   },
   "accessibility": {
     "navigation": "Navegação do rodapé",

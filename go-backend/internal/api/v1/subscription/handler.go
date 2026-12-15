@@ -87,7 +87,6 @@ func (h *Handler) Subscribe(c *gin.Context) {
 		Source             string   `json:"source"`
 		Locale             string   `json:"locale"`
 		Tags               []string `json:"tags"`
-		CaptchaToken       string   `json:"captcha_token"`
 		CorporateTaxNumber string   `json:"corporate_tax_number"`
 		TimingToken        string   `json:"timing_token"`
 	}
@@ -115,7 +114,7 @@ func (h *Handler) Subscribe(c *gin.Context) {
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "subscription service is unavailable"})
 		return
 	}
-	if !h.allowDelivery(c, req.Email, req.CaptchaToken) {
+	if !h.allowDelivery(c, req.Email) {
 		return
 	}
 
@@ -168,14 +167,13 @@ func (h *Handler) Unsubscribe(c *gin.Context) {
 
 func (h *Handler) UnsubscribeByEmail(c *gin.Context) {
 	var req struct {
-		Email        string `json:"email" binding:"required,email"`
-		CaptchaToken string `json:"captcha_token"`
+		Email string `json:"email" binding:"required,email"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	if !h.allowDelivery(c, req.Email, req.CaptchaToken) {
+	if !h.allowDelivery(c, req.Email) {
 		return
 	}
 	if h.subscriptionService != nil {
@@ -189,14 +187,13 @@ func (h *Handler) UnsubscribeByEmail(c *gin.Context) {
 
 func (h *Handler) Resubscribe(c *gin.Context) {
 	var req struct {
-		Email        string `json:"email" binding:"required,email"`
-		CaptchaToken string `json:"captcha_token"`
+		Email string `json:"email" binding:"required,email"`
 	}
 	if err := c.ShouldBindJSON(&req); err != nil {
 		c.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
 		return
 	}
-	if !h.allowDelivery(c, req.Email, req.CaptchaToken) {
+	if !h.allowDelivery(c, req.Email) {
 		return
 	}
 	if h.subscriptionService != nil {
@@ -244,7 +241,7 @@ func (h *Handler) GetSubscription(c *gin.Context) {
 	}
 
 	if h.subscriptionService != nil {
-		if !h.allowDelivery(c, email, c.Query("captcha_token")) {
+		if !h.allowDelivery(c, email) {
 			return
 		}
 		_ = h.subscriptionService.RequestStatus(email)
@@ -252,16 +249,14 @@ func (h *Handler) GetSubscription(c *gin.Context) {
 	c.JSON(http.StatusAccepted, gin.H{"message": "If the subscription exists, the request has been accepted."})
 }
 
-func (h *Handler) allowDelivery(c *gin.Context, destination, challengeToken string) bool {
+func (h *Handler) allowDelivery(c *gin.Context, destination string) bool {
 	if h.antiBot == nil {
 		return true
 	}
-	err := h.antiBot.Guard(c.Request.Context(), "email", destination, c.ClientIP(), challengeToken)
+	err := h.antiBot.Guard(c.Request.Context(), "email", destination, c.ClientIP())
 	switch {
 	case err == nil:
 		return true
-	case errors.Is(err, antibot.ErrChallengeRequired), errors.Is(err, antibot.ErrChallengeInvalid):
-		c.JSON(http.StatusForbidden, gin.H{"error": "verification challenge required"})
 	case errors.Is(err, antibot.ErrRateLimited):
 		c.Header("Retry-After", "60")
 		c.JSON(http.StatusTooManyRequests, gin.H{"error": "Too many verification requests"})

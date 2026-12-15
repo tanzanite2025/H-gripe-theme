@@ -53,10 +53,7 @@
     "loading": "登録中…",
     "success": "登録が完了しました。確認メールをご確認ください。",
     "invalidEmail": "有効なメールアドレスを入力してください。",
-    "failed": "登録に失敗しました。しばらくしてからお試しください。",
-    "verificationUnavailable": "認証サービスを利用できません。しばらくしてからお試しください。",
-    "verificationFailed": "認証に失敗しました。もう一度お試しください。",
-    "verificationExpired": "認証の有効期限が切れました。もう一度お試しください。"
+    "failed": "登録に失敗しました。しばらくしてからお試しください。"
   },
   "accessibility": {
     "navigation": "フッターナビゲーション",

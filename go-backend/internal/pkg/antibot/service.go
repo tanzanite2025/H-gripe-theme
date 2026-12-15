@@ -4,11 +4,7 @@ import (
 	"context"
 	"crypto/sha256"
 	"encoding/hex"
-	"encoding/json"
-	"errors"
 	"fmt"
-	"net/http"
-	"net/url"
 	"strings"
 	"time"
 
@@ -20,8 +16,6 @@ import (
 )
 
 var (
-	ErrChallengeRequired  = errors.New("verification challenge is required")
-	ErrChallengeInvalid   = errors.New("verification challenge is invalid")
 	ErrRateLimited        = errors.New("verification rate limit exceeded")
 	ErrBudgetExceeded     = errors.New("verification delivery budget exceeded")
 	ErrCircuitOpen        = errors.New("verification delivery circuit is open")
@@ -29,9 +23,8 @@ var (
 )
 
 type Service struct {
-	redis      redis.UniversalClient
-	config     config.AntiAbuseConfig
-	httpClient *http.Client
+	redis  redis.UniversalClient
+	config config.AntiAbuseConfig
 }
 
 func New(redisClient redis.UniversalClient, cfg config.AntiAbuseConfig) *Service {
@@ -41,31 +34,14 @@ func New(redisClient redis.UniversalClient, cfg config.AntiAbuseConfig) *Service
 	return &Service{
 		redis:  redisClient,
 		config: cfg,
-		httpClient: &http.Client{
-			Timeout: 5 * time.Second,
-		},
 	}
 }
 
-func (s *Service) Required() bool {
-	return s != nil && s.config.TurnstileRequired
-}
-
-func (s *Service) Guard(ctx context.Context, channel, destination, ip, challengeToken string) error {
+func (s *Service) Guard(ctx context.Context, channel, destination, ip string) error {
 	if s == nil {
 		return nil
-	}
-	if err := s.VerifyChallenge(ctx, challengeToken, ip); err != nil {
-		return err
 	}
 	return s.acquireDeliveryBudget(ctx, channel, destination, ip)
-}
-
-func (s *Service) VerifyChallenge(ctx context.Context, challengeToken, ip string) error {
-	if s == nil {
-		return nil
-	}
-	return s.verifyTurnstile(ctx, challengeToken, ip)
 }
 
 func (s *Service) RecordDeliveryResult(channel string, success bool) {
@@ -74,60 +50,6 @@ func (s *Service) RecordDeliveryResult(channel string, success bool) {
 		result = "success"
 	}
 	metrics.VerificationSendAttempts.WithLabelValues(normalizeChannel(channel), result).Inc()
-}
-
-func (s *Service) verifyTurnstile(ctx context.Context, token, remoteIP string) error {
-	if !s.config.TurnstileRequired {
-		return nil
-	}
-	token = strings.TrimSpace(token)
-	if token == "" {
-		return ErrChallengeRequired
-	}
-	secret := strings.TrimSpace(s.config.TurnstileSecretKey)
-	if secret == "" {
-		return ErrServiceUnavailable
-	}
-
-	form := url.Values{}
-	form.Set("secret", secret)
-	form.Set("response", token)
-	if strings.TrimSpace(remoteIP) != "" {
-		form.Set("remoteip", remoteIP)
-	}
-
-	request, err := http.NewRequestWithContext(
-		ctx,
-		http.MethodPost,
-		"https://challenges.cloudflare.com/turnstile/v0/siteverify",
-		strings.NewReader(form.Encode()),
-	)
-	if err != nil {
-		return ErrServiceUnavailable
-	}
-	request.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-
-	response, err := s.httpClient.Do(request)
-	if err != nil {
-		return ErrServiceUnavailable
-	}
-	defer func() {
-		_ = response.Body.Close()
-	}()
-	if response.StatusCode != http.StatusOK {
-		return ErrServiceUnavailable
-	}
-
-	var payload struct {
-		Success bool `json:"success"`
-	}
-	if err := json.NewDecoder(response.Body).Decode(&payload); err != nil {
-		return ErrServiceUnavailable
-	}
-	if !payload.Success {
-		return ErrChallengeInvalid
-	}
-	return nil
 }
 
 func (s *Service) acquireDeliveryBudget(ctx context.Context, channel, destination, ip string) error {

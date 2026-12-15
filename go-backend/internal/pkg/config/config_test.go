@@ -915,6 +915,14 @@ func validTestConfig() *Config {
 			WebSocketMaxConnectionsPerIP:    5,
 			WebSocketConnectionLeaseSeconds: 120,
 		},
+		AntiAbuse: AntiAbuseConfig{
+			VerificationIPWindowSeconds:          60,
+			VerificationDestinationWindowSeconds: 60,
+			VerificationDailyLimit:               8,
+			VerificationGlobalWindowSeconds:      60,
+			VerificationGlobalLimit:              100,
+			VerificationCircuitSeconds:           300,
+		},
 		SiteQuality: validSiteQualityRunnerConfig("", ""),
 	}
 }
