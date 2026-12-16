@@ -4,28 +4,12 @@
       {{ category.name }}
     </h1>
 
-    <section class="rounded-xl tz-surface-card p-4 text-sm tz-text-secondary shadow-[8px_8px_22px_rgb(15_23_42_/_0.08)]">
-      <ShopProductQuickSearchForm
-        density="page"
-        show-filter-button
-        :initial-query="currentSearch?.query || ''"
-        :initial-price-range="currentSearch?.filters?.priceRange || defaultSearchPriceRange"
-        @submit="handleSearch"
-        @filter-click="openCategorySidebar"
-      />
-    </section>
-
-    <ShopCatalogFilterDrawer
-      :open="categorySidebarOpen"
+    <ShopMobileProductSearchAndCategoryControls
       :categories="categoryTree"
       :selected="category"
       :loading="loadingCategories"
       :error="categoriesError"
-      :initial-query="currentSearch?.query || ''"
-      :initial-price-range="currentSearch?.filters?.priceRange || defaultSearchPriceRange"
-      @close="closeCategorySidebar"
-      @search-submit="handleMobileSearch"
-      @category-select="onMobileCategorySelect"
+      @select="onCategorySelect"
     />
 
     <section class="shop-catalog-layout">
@@ -80,7 +64,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import {
   createError,
   useAsyncData,
@@ -92,9 +76,8 @@ import {
   useRequestURL,
   useRuntimeConfig,
 } from '#imports'
-import ShopProductQuickSearchForm from '~/components/shop/ShopProductQuickSearchForm.vue'
-import ShopCatalogFilterDrawer from '~/components/shop/ShopCatalogFilterDrawer.vue'
 import ShopCategoryVerticalMenu from '~/components/shop/ShopCategoryVerticalMenu.vue'
+import ShopMobileProductSearchAndCategoryControls from '~/components/shop/ShopMobileProductSearchAndCategoryControls.vue'
 import ShopCatalogProductRecommendations from '~/components/shop/ShopCatalogProductRecommendations.vue'
 import {
   useProductCategories,
@@ -105,7 +88,6 @@ import {
   type ShopProduct,
   type ShopProductsResult,
 } from '~/composables/useShopProducts'
-import { useOverlayBackStack } from '~/composables/useOverlayBackStack'
 import { useShopSearchSheet, type ShopSearchFiltersPayload, type ShopSearchPayload } from '~/composables/useShopSearchSheet'
 import { useStorefrontContext } from '~/composables/useStorefrontContext'
 import { defaultPriceRangeForCurrency, majorToMinor } from '~/utils/money'
@@ -124,7 +106,6 @@ const { t } = useI18n()
 const localePath = useLocalePath()
 const requestUrl = useRequestURL()
 const config = useRuntimeConfig()
-const overlayBackStack = useOverlayBackStack()
 const {
   tree: categoryTree,
   categories,
@@ -142,7 +123,6 @@ const defaultSearchPriceRange = computed<[number, number]>(() => (
   defaultPriceRangeForCurrency(displayCurrency.value)
 ))
 const currentSearch = ref<ShopSearchPayload | null>(null)
-const categorySidebarOpen = ref(false)
 
 const normalizePath = (value: unknown) => {
   const path = (String(value || '').split(/[?#]/, 1)[0] || '').trim()
@@ -274,27 +254,6 @@ const onCategorySelect = async (nextCategory: ProductCategory | null) => {
   await router.replace(targetPath)
 }
 
-const openCategorySidebar = () => {
-  categorySidebarOpen.value = true
-  overlayBackStack.open('shop-category-sidebar', () => {
-    categorySidebarOpen.value = false
-  })
-}
-
-const closeCategorySidebar = () => {
-  void overlayBackStack.close('shop-category-sidebar')
-  categorySidebarOpen.value = false
-}
-
-const handleExternalCategorySidebarOpen = () => {
-  openCategorySidebar()
-}
-
-const onMobileCategorySelect = async (nextCategory: ProductCategory | null) => {
-  await onCategorySelect(nextCategory)
-  closeCategorySidebar()
-}
-
 const loadProducts = async () => {
   await refresh()
 }
@@ -305,11 +264,6 @@ const handleSearch = (payload: ShopSearchPayload) => {
     filters: cloneSearchFilters(payload.filters),
   }
   loadProducts()
-}
-
-const handleMobileSearch = (payload: ShopSearchPayload) => {
-  handleSearch(payload)
-  closeCategorySidebar()
 }
 
 const categorySlug = computed(() => category.value?.slug || '')
@@ -389,26 +343,10 @@ useHead(() => {
 })
 
 onMounted(() => {
-  if (typeof window !== 'undefined') {
-    window.addEventListener(
-      'ui:product-category-sidebar-open',
-      handleExternalCategorySidebarOpen,
-    )
-  }
-
   const initialPending = pendingSearch.value
   if (initialPending) {
     pendingSearch.value = null
     handleSearch(initialPending as unknown as ShopSearchPayload)
-  }
-})
-
-onBeforeUnmount(() => {
-  if (typeof window !== 'undefined') {
-    window.removeEventListener(
-      'ui:product-category-sidebar-open',
-      handleExternalCategorySidebarOpen,
-    )
   }
 })
 
@@ -497,7 +435,7 @@ watch(pendingSearch, (payload) => {
   .shop-category-rail {
     align-items: flex-start;
     box-sizing: border-box;
-    padding: 1.5rem 0;
+    padding: 0 0 1.5rem;
   }
 
   .shop-category-rail :deep(.shop-category-menu) {
@@ -525,7 +463,7 @@ watch(pendingSearch, (payload) => {
   .shop-category-rail {
     align-items: stretch;
     overflow: hidden;
-    padding: 1.25rem 0;
+    padding: 0 0 1.25rem;
   }
 }
 

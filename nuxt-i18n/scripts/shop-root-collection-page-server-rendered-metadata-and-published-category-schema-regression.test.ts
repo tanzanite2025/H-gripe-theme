@@ -23,10 +23,11 @@ renderingGlobals.shopRootRenderingContext = shopRootRenderingContext
 
 const isolatedShopRootRuntimeModules: Record<string, string> = {
   '#imports': `
-    import { ref } from 'vue';
+    import { ref, useId } from 'vue';
     export { useI18n } from 'vue-i18n';
     export { useHead } from '@unhead/vue';
     export const definePageMeta = () => {};
+    export { useId };
     export const useRoute = () => globalThis.shopRootRenderingContext.route;
     export const useRouter = () => ({ replace: async () => {} });
     export const useLocalePath = () => path => {
@@ -52,7 +53,6 @@ const isolatedShopRootRuntimeModules: Record<string, string> = {
   'useStorefrontContext': "import { ref } from 'vue'; export const useStorefrontContext = () => ({ displayCurrency: ref('USD') });",
   'useWishlist': 'export const useWishlist = () => ({ addToWishlist: async () => {} });',
   'useShopSearchSheet': "import { ref } from 'vue'; export const useShopSearchSheet = () => ({ pendingSearch: ref(null) });",
-  'useOverlayBackStack': 'export const useOverlayBackStack = () => ({ open: () => {}, close: async () => {} });',
 }
 
 // Keep the real page, category loader/normalizer, category navigation, lazy
@@ -73,7 +73,7 @@ const compilationServer = await createServer({
             return `\0shop-root-test-${name}`
           }
         }
-        if (/\/(?:UserFeedbackThread|ShopProductQuickSearchForm|ShopCatalogFilterDrawer|ShopProductDisplayCard|ProductRecommendations)\.vue$/.test(normalizedSource)) {
+        if (/\/(?:UserFeedbackThread|ShopProductQuickSearchForm|ShopProductDisplayCard|ProductRecommendations)\.vue$/.test(normalizedSource)) {
           return '\0shop-root-test-unrelated-ui-component'
         }
       },
@@ -87,7 +87,7 @@ const compilationServer = await createServer({
         const normalizedModuleId = moduleId.replaceAll('\\', '/')
         const additionalImport = normalizedModuleId.endsWith('/app/pages/shop/index.vue')
           ? "import { definePageMeta } from '#imports'"
-          : normalizedModuleId.endsWith('/app/components/shop/ShopCategoryVerticalMenu.vue')
+          : /\/app\/components\/shop\/(?:ShopCategory(?:VerticalMenu|MenuBranch)|ShopMobileProductSearchAndCategoryControls)\.vue$/.test(normalizedModuleId)
             ? "import { useI18n } from '#imports'"
             : ''
         if (additionalImport) return source.replace('<script setup lang="ts">', `<script setup lang="ts">\n${additionalImport}`)
@@ -120,14 +120,16 @@ try {
   for (const { code: locale, iso } of localeManifest) {
     const messages = JSON.parse(await readFile(path.join(frontendDirectory,
       `app/i18n/page-messages/shopRootCollectionPageSeo/${locale}.json`), 'utf8'))
+    const sidebarMessages = JSON.parse(await readFile(path.join(frontendDirectory,
+      `app/i18n/messages/${locale}/sidebar.json`), 'utf8'))
     const prefix = locale === 'en' ? '' : `/${locale}`
     const categoryTree = [
       { id: 1, name: locale === 'zh_cn' ? '旗舰产品' : 'Flagship Products', slug: 'wheelset', route_path: `${prefix}/shop/wheelset`, children: [
-        { id: 4, name: 'Road wheelsets', slug: 'road', depth: 2, route_path: `${prefix}/shop/wheelset/road` },
-        { id: 2, name: locale === 'zh_cn' ? '碳纤维车圈' : 'Carbon rims', slug: 'carbon-rim', depth: 2, route_path: `${prefix}/shop/wheelset/carbon-rim` },
+        { id: 4, parent_id: 1, name: 'Road wheelsets', slug: 'road', depth: 2, route_path: `${prefix}/shop/wheelset/road` },
+        { id: 2, parent_id: 1, name: locale === 'zh_cn' ? '碳纤维车圈' : 'Carbon rims', slug: 'carbon-rim', depth: 2, route_path: `${prefix}/shop/wheelset/carbon-rim` },
       ] },
       { id: 3, name: locale === 'zh_cn' ? '组件与配件' : 'Components & Accessories', slug: 'wheel-components', route_path: `${prefix}/shop/wheel-components`, children: [
-        { id: 5, name: 'Spokes & nipples </script><script>untrusted</script>', slug: 'spokes-and-nipples', depth: 2, route_path: `${prefix}/shop/wheel-components/spokes-and-nipples` },
+        { id: 5, parent_id: 3, name: 'Spokes & nipples </script><script>untrusted</script>', slug: 'spokes-and-nipples', depth: 2, route_path: `${prefix}/shop/wheel-components/spokes-and-nipples` },
       ] },
     ]
 
@@ -139,7 +141,7 @@ try {
         meta: {},
       }
       shopRootRenderingContext.states = new Map()
-      const translations = createI18n({ legacy: false, locale, messages: {}, missingWarn: false, fallbackWarn: false })
+      const translations = createI18n({ legacy: false, locale, messages: { [locale]: { sidebar: sidebarMessages } }, missingWarn: false, fallbackWarn: false })
       shopRootRenderingContext.translations = translations.global
       let categoryCatalogRequests = 0
       shopRootRenderingContext.requestCategoryCatalog = async (route, options) => {
@@ -162,6 +164,11 @@ try {
       assert.equal(categoryCatalogRequests, 1, 'The root page must await published categories during SSR')
       const { headTags } = await renderSSRHead(head)
       const elements = collectShopRootServerRenderedElements(parse(`<html><head>${headTags}</head><body>${bodyMarkup}</body></html>`))
+      const desktopProductSearchButton = elements.find(element => element.tagName === 'button'
+        && readShopRootServerRenderedAttribute(element, 'class').split(/\s+/).includes('shop-category-menu__product-search'))
+      assert.ok(desktopProductSearchButton)
+      assert.equal(readShopRootServerRenderedAttribute(desktopProductSearchButton, 'aria-haspopup'), 'dialog')
+      assert.equal(readShopRootServerRenderedText(desktopProductSearchButton).trim(), sidebarMessages.searchProducts)
       const headings = elements.filter(element => element.tagName === 'h1')
       assert.equal(headings.length, 1)
       assert.equal(readShopRootServerRenderedText(headings[0]!).trim(), messages.heading)

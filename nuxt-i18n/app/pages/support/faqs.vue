@@ -32,16 +32,55 @@
       <!-- FAQ page filters -->
       <aside class="faqs-sidebar" :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')">
         <div class="faqs-sidebar__label">{{ t('supportFaqs.ui.pagesLabel', 'FAQ pages') }}</div>
-        <select
-          v-model="activePageId"
-          class="faqs-mobile-page-select"
-          :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')"
-        >
-          <option value="all">{{ t('supportFaqs.ui.all') }}</option>
-          <option v-for="page in allPages" :key="page.pageId" :value="page.pageId">
-            {{ page.title || page.pageId }}
-          </option>
-        </select>
+        <div ref="mobilePageSelector" class="faqs-mobile-page-selector">
+          <button
+            ref="mobilePageSelectorButton"
+            type="button"
+            class="faqs-mobile-page-select"
+            :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')"
+            aria-haspopup="listbox"
+            :aria-expanded="mobilePageSelectorOpen"
+            :aria-controls="mobilePageSelectorOpen ? 'faqs-mobile-page-options' : undefined"
+            @click="toggleMobilePageSelector"
+          >
+            <span class="faqs-mobile-page-select__label">{{ activePageTitle }}</span>
+            <svg
+              class="faqs-mobile-page-select__chevron"
+              :class="{ 'is-open': mobilePageSelectorOpen }"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <Transition name="faqs-mobile-page-options">
+            <div
+              v-if="mobilePageSelectorOpen"
+              id="faqs-mobile-page-options"
+              class="faqs-mobile-page-select__options"
+              :class="{ 'is-above': mobilePageSelectorOpensAbove }"
+              :style="{ maxHeight: `${mobilePageSelectorMaxHeight}px` }"
+              role="listbox"
+              :aria-label="t('supportFaqs.ui.pagesAriaLabel', 'FAQ pages')"
+            >
+              <button
+                v-for="page in mobilePageOptions"
+                :key="page.id"
+                :ref="(element) => setMobilePageOptionElement(element, page.id)"
+                type="button"
+                class="faqs-mobile-page-select__option"
+                :class="{ 'is-active': activePageId === page.id }"
+                role="option"
+                :aria-selected="activePageId === page.id"
+                @click="selectMobileFaqPage(page.id)"
+              >
+                {{ page.title }}
+              </button>
+            </div>
+          </Transition>
+        </div>
         <div class="faqs-tabs">
           <button
             type="button"
@@ -121,7 +160,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import type { ComponentPublicInstance } from 'vue'
 import { useHead, useI18n } from '#imports'
 import GlobalAllFaqsDesktopGroupedSearchResultsPanel from '~/components/faq/GlobalAllFaqsDesktopGroupedSearchResultsPanel.vue'
 import GlobalAllFaqsMobileGroupedSearchResultsPanel from '~/components/faq/GlobalAllFaqsMobileGroupedSearchResultsPanel.vue'
@@ -163,6 +203,115 @@ const {
   loadMoreGroups,
 } = await useGlobalAllFaqsSearchAndGroupedResults()
 
+const mobilePageSelector = ref<HTMLDivElement | null>(null)
+const mobilePageSelectorButton = ref<HTMLButtonElement | null>(null)
+const mobilePageSelectorOpen = ref(false)
+const mobilePageSelectorOpensAbove = ref(false)
+const mobilePageSelectorMaxHeight = ref(0)
+const mobilePageOptionElements = new Map<string, HTMLButtonElement>()
+
+const mobilePageOptions = computed(() => [
+  { id: 'all', title: t('supportFaqs.ui.all') },
+  ...allPages.value.map(page => ({ id: page.pageId, title: page.title || page.pageId })),
+])
+
+const activePageTitle = computed(() => (
+  mobilePageOptions.value.find(page => page.id === activePageId.value)?.title || t('supportFaqs.ui.all')
+))
+
+const setMobilePageOptionElement = (
+  element: Element | ComponentPublicInstance | null,
+  pageId: string,
+) => {
+  const optionElement = element instanceof HTMLButtonElement
+    ? element
+    : null
+
+  if (optionElement) mobilePageOptionElements.set(pageId, optionElement)
+  else mobilePageOptionElements.delete(pageId)
+}
+
+const updateMobilePageSelectorPosition = () => {
+  const button = mobilePageSelectorButton.value
+  if (!button) return
+
+  const buttonBounds = button.getBoundingClientRect()
+  const viewportHeight = window.visualViewport?.height || window.innerHeight
+  const availableSpaceAbove = Math.max(0, buttonBounds.top - 12)
+  const availableSpaceBelow = Math.max(0, viewportHeight - buttonBounds.bottom - 12)
+
+  mobilePageSelectorOpensAbove.value = availableSpaceAbove > availableSpaceBelow
+  mobilePageSelectorMaxHeight.value = Math.min(
+    384,
+    mobilePageSelectorOpensAbove.value ? availableSpaceAbove : availableSpaceBelow,
+  )
+}
+
+const toggleMobilePageSelector = () => {
+  mobilePageSelectorOpen.value = !mobilePageSelectorOpen.value
+  if (mobilePageSelectorOpen.value) updateMobilePageSelectorPosition()
+}
+
+const selectMobileFaqPage = (pageId: string) => {
+  activePageId.value = pageId
+  mobilePageSelectorOpen.value = false
+  mobilePageSelectorButton.value?.focus()
+}
+
+const handleMobilePageSelectorOutsidePointerDown = (event: PointerEvent) => {
+  if (!mobilePageSelector.value?.contains(event.target as Node)) {
+    mobilePageSelectorOpen.value = false
+  }
+}
+
+const handleMobilePageSelectorKeydown = (event: KeyboardEvent) => {
+  if (!mobilePageSelector.value?.contains(event.target as Node)) return
+
+  if (event.key === 'Escape' && mobilePageSelectorOpen.value) {
+    event.preventDefault()
+    mobilePageSelectorOpen.value = false
+    mobilePageSelectorButton.value?.focus()
+    return
+  }
+
+  if (!mobilePageSelectorOpen.value) return
+
+  const activePageIndex = mobilePageOptions.value.findIndex(page => page.id === activePageId.value)
+  const focusedPageIndex = mobilePageOptions.value.findIndex(({ id }) => (
+    mobilePageOptionElements.get(id) === document.activeElement
+  ))
+  const currentIndex = focusedPageIndex >= 0 ? focusedPageIndex : Math.max(activePageIndex, 0)
+  let nextIndex = currentIndex
+
+  if (event.key === 'ArrowDown') nextIndex = Math.min(currentIndex + 1, mobilePageOptions.value.length - 1)
+  else if (event.key === 'ArrowUp') nextIndex = Math.max(currentIndex - 1, 0)
+  else if (event.key === 'Home') nextIndex = 0
+  else if (event.key === 'End') nextIndex = mobilePageOptions.value.length - 1
+  else return
+
+  event.preventDefault()
+  const nextPageOption = mobilePageOptions.value[nextIndex]
+  if (nextPageOption) mobilePageOptionElements.get(nextPageOption.id)?.focus()
+}
+
+const handleMobilePageSelectorViewportResize = () => {
+  if (mobilePageSelectorOpen.value) updateMobilePageSelectorPosition()
+}
+
+onMounted(() => {
+  document.addEventListener('pointerdown', handleMobilePageSelectorOutsidePointerDown)
+  document.addEventListener('keydown', handleMobilePageSelectorKeydown)
+  window.addEventListener('resize', handleMobilePageSelectorViewportResize)
+  window.visualViewport?.addEventListener('resize', handleMobilePageSelectorViewportResize)
+})
+
+onBeforeUnmount(() => {
+  document.removeEventListener('pointerdown', handleMobilePageSelectorOutsidePointerDown)
+  document.removeEventListener('keydown', handleMobilePageSelectorKeydown)
+  window.removeEventListener('resize', handleMobilePageSelectorViewportResize)
+  window.visualViewport?.removeEventListener('resize', handleMobilePageSelectorViewportResize)
+})
+
 const displayedFaqPageStructuredData = computed(() => createFaqPageJsonLd({
   canonicalUrl: canonicalUrl.value,
   pageId: 'support-faqs',
@@ -201,6 +350,11 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   display: none;
 }
 
+.faqs-mobile-page-selector {
+  position: relative;
+  z-index: 20;
+}
+
 .faqs-page__title {
   margin: 0 0 0.5rem;
   color: var(--tz-text-primary);
@@ -229,7 +383,9 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
 
 .faqs-search__input {
   width: 100%;
-  padding: 0.8rem 2.5rem 0.8rem 1.25rem;
+  box-sizing: border-box;
+  min-height: 3rem;
+  padding: 0.625rem 2.5rem 0.625rem 1rem;
   border-radius: 9999px;
   border: 1px solid rgba(148, 163, 184, 0.1);
   background: var(--tz-input-surface);
@@ -501,16 +657,108 @@ const formatPageIndex = (index: number) => String(index + 1).padStart(2, '0')
   }
 
   .faqs-mobile-page-select {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
     width: 100%;
-    min-height: 3.5rem;
-    padding: 0.75rem 1rem;
+    box-sizing: border-box;
+    min-height: 3rem;
+    padding: 0.5rem 1rem;
     border: 1px solid rgba(148, 163, 184, 0.35);
     border-radius: 9999px;
     background: var(--tz-card-surface);
     color: var(--tz-text-primary);
     font-size: 1rem;
     font-weight: 700;
+    line-height: 1.25;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faqs-mobile-page-select:focus-visible {
+    outline: 2px solid var(--tz-form-control-focus-border);
+    outline-offset: 2px;
+  }
+
+  .faqs-mobile-page-select__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .faqs-mobile-page-select__chevron {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: 0 0 auto;
+    transition: transform 0.2s ease;
+  }
+
+  .faqs-mobile-page-select__chevron.is-open {
+    transform: rotate(180deg);
+  }
+
+  .faqs-mobile-page-select__options {
+    position: absolute;
+    right: 0;
+    left: 0;
+    top: calc(100% + 0.5rem);
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.35rem;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: 1px solid rgba(148, 163, 184, 0.45);
+    border-radius: 1rem;
+    background: var(--tz-card-surface);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2);
+  }
+
+  .faqs-mobile-page-select__options.is-above {
+    top: auto;
+    bottom: calc(100% + 0.5rem);
+  }
+
+  .faqs-mobile-page-select__option {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: transparent;
+    color: var(--tz-text-primary);
+    font: inherit;
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .faqs-mobile-page-select__option:hover,
+  .faqs-mobile-page-select__option:focus-visible {
+    background: rgba(20, 32, 43, 0.06);
+    outline: none;
+  }
+
+  .faqs-mobile-page-select__option.is-active {
+    background: var(--tz-action-primary);
+    color: #ffffff;
+  }
+
+  .faqs-mobile-page-options-enter-active,
+  .faqs-mobile-page-options-leave-active {
+    transition: opacity 0.15s ease, transform 0.15s ease;
+  }
+
+  .faqs-mobile-page-options-enter-from,
+  .faqs-mobile-page-options-leave-to {
+    opacity: 0;
+    transform: translateY(-0.35rem);
+  }
+
+  .faqs-mobile-page-select__options.is-above.faqs-mobile-page-options-enter-from,
+  .faqs-mobile-page-select__options.is-above.faqs-mobile-page-options-leave-to {
+    transform: translateY(0.35rem);
   }
 
   .faqs-tabs {

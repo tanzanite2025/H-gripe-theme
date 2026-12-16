@@ -107,11 +107,74 @@
                 <button
                   type="submit"
                   class="header-wheelset-rim-and-hub-filter-keyword-submit"
-                  :disabled="!keywordQuery.trim()"
+                  :disabled="!keywordQuery.trim() && !quickSearchPriceRangeHasChanged"
                 >
                   {{ t('sidebar.productFinder.directSearch', 'Search directly') }}
                 </button>
               </form>
+              <div
+                class="header-wheelset-rim-and-hub-filter-price-range"
+                role="group"
+                :aria-label="`${t('filter.priceRange', 'Price Range')} (${displayCurrency})`"
+              >
+                <div class="header-wheelset-rim-and-hub-filter-price-heading">
+                  <span>{{ t('filter.price', 'Price') }}</span>
+                  <span class="header-wheelset-rim-and-hub-filter-price-currency">{{ displayCurrency }}</span>
+                </div>
+                <label class="header-wheelset-rim-and-hub-filter-price-field">
+                  <span>{{ t('filter.from', 'From') }}</span>
+                  <input
+                    v-model.number="quickSearchPriceMin"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    :aria-label="t('filter.from', 'From')"
+                    @change="normalizeQuickSearchPriceInputs"
+                  />
+                </label>
+                <div
+                  class="header-wheelset-rim-and-hub-filter-price-slider"
+                  role="group"
+                  :aria-label="t('filter.priceRange', 'Price Range')"
+                  :style="quickSearchPriceSliderTrackStyle"
+                >
+                  <input
+                    class="header-wheelset-rim-and-hub-filter-price-slider-input header-wheelset-rim-and-hub-filter-price-slider-input--minimum"
+                    type="range"
+                    min="0"
+                    :max="quickSearchPriceSliderMaximum"
+                    :step="quickSearchPriceStep"
+                    :value="normalizedQuickSearchPriceRange[0]"
+                    :aria-label="t('filter.from', 'Minimum price')"
+                    :aria-valuetext="`${displayCurrency} ${normalizedQuickSearchPriceRange[0]}`"
+                    @input="updateQuickSearchPriceMinimumFromSlider"
+                  />
+                  <input
+                    class="header-wheelset-rim-and-hub-filter-price-slider-input header-wheelset-rim-and-hub-filter-price-slider-input--maximum"
+                    type="range"
+                    min="0"
+                    :max="quickSearchPriceSliderMaximum"
+                    :step="quickSearchPriceStep"
+                    :value="normalizedQuickSearchPriceRange[1]"
+                    :aria-label="t('filter.to', 'Maximum price')"
+                    :aria-valuetext="`${displayCurrency} ${normalizedQuickSearchPriceRange[1]}`"
+                    @input="updateQuickSearchPriceMaximumFromSlider"
+                  />
+                </div>
+                <label class="header-wheelset-rim-and-hub-filter-price-field">
+                  <span>{{ t('filter.to', 'To') }}</span>
+                  <input
+                    v-model.number="quickSearchPriceMax"
+                    type="number"
+                    min="0"
+                    step="1"
+                    inputmode="numeric"
+                    :aria-label="t('filter.to', 'To')"
+                    @change="normalizeQuickSearchPriceInputs"
+                  />
+                </label>
+              </div>
               <div class="header-wheelset-rim-and-hub-filter-keywords" role="group" :aria-label="t('sidebar.quickSearch', 'Quick Search')">
                 <button
                   v-for="keyword in popularProductSearchKeywords"
@@ -222,7 +285,7 @@
             <button
               type="button"
               class="header-wheelset-rim-and-hub-filter-reset"
-              :disabled="!selectedCategoryFilterSlug"
+              :disabled="!selectedCategoryFilterSlug && !quickSearchPriceRangeHasChanged"
               @click="resetFilters"
             >
               {{ t('sidebar.productFinder.reset', 'Clear filters') }}
@@ -252,6 +315,8 @@ import StorefrontProductFilterCategoryTreeBranch from '~/components/product-filt
 import { useProductCategories } from '~/composables/useProductCategories'
 import { useShopProducts, type ShopProduct } from '~/composables/useShopProducts'
 import { shopResultsCategoryFilterQueryKey } from '~/composables/useShopSearchNavigation'
+import { useStorefrontContext } from '~/composables/useStorefrontContext'
+import { defaultPriceRangeForCurrency, majorToMinor, minorToMajor, normalizeMoneyCurrency } from '~/utils/money'
 import {
   getSelectableWheelSizeSpecificationGroups,
   isWheelSizeSpecificationFilterSlug,
@@ -281,6 +346,7 @@ const { t, locale } = useI18n()
 const route = useRoute()
 const localePath = useLocalePath()
 const { fetchPublicShopProducts } = useShopProducts()
+const { displayCurrency } = useStorefrontContext()
 const { tree: productCategoryTree, categories, loading: categoriesLoading, error: categoryLoadError, loadCategories } = useProductCategories()
 const selectedCategoryFilterSlug = ref('')
 const selectedCategoryName = computed(() => categories.value.find(category => category.slug === selectedCategoryFilterSlug.value)?.name ?? '')
@@ -290,6 +356,46 @@ const popularProductSearchKeywords = computed(() => locale.value === 'zh_cn'
 const { options, loading, error, load } = useProductSpecificationFilterOptions(selectedCategoryFilterSlug)
 const filterSelection = ref<ProductSpecificationFilterSelection>({ attributes: {} })
 const keywordQuery = ref('')
+const defaultQuickSearchPriceRange = computed<[number, number]>(() => (
+  defaultPriceRangeForCurrency(displayCurrency.value)
+))
+const quickSearchPriceMin = ref<number | string | null>(defaultQuickSearchPriceRange.value[0])
+const quickSearchPriceMax = ref<number | string | null>(defaultQuickSearchPriceRange.value[1])
+const readQuickSearchPriceRange = (): [number, number] => {
+  const parsePriceInput = (value: unknown, fallback: number) => {
+    if (value === null || value === undefined || String(value).trim() === '') return fallback
+    const parsed = Number(value)
+    return Number.isFinite(parsed) ? Math.max(0, Math.round(parsed)) : fallback
+  }
+  const fallback = defaultQuickSearchPriceRange.value
+  const minimum = parsePriceInput(quickSearchPriceMin.value, fallback[0])
+  const maximum = parsePriceInput(quickSearchPriceMax.value, fallback[1])
+
+  return minimum <= maximum ? [minimum, maximum] : [maximum, minimum]
+}
+const normalizedQuickSearchPriceRange = computed(() => readQuickSearchPriceRange())
+const quickSearchPriceSliderMaximum = computed(() => {
+  const defaultMaximum = defaultQuickSearchPriceRange.value[1]
+  const [minimum, maximum] = normalizedQuickSearchPriceRange.value
+  return Math.max(defaultMaximum, minimum, maximum)
+})
+const quickSearchPriceStep = 10
+const quickSearchPriceSliderTrackStyle = computed(() => {
+  const [minimum, maximum] = normalizedQuickSearchPriceRange.value
+  const sliderMaximum = quickSearchPriceSliderMaximum.value
+  const minimumPosition = sliderMaximum > 0 ? (minimum / sliderMaximum) * 100 : 0
+  const maximumPosition = sliderMaximum > 0 ? (maximum / sliderMaximum) * 100 : 100
+
+  return {
+    '--price-range-minimum-position': `${minimumPosition}%`,
+    '--price-range-maximum-position': `${maximumPosition}%`,
+  }
+})
+const quickSearchPriceRangeHasChanged = computed(() => {
+  const currentRange = normalizedQuickSearchPriceRange.value
+  const defaultRange = defaultQuickSearchPriceRange.value
+  return currentRange[0] !== defaultRange[0] || currentRange[1] !== defaultRange[1]
+})
 const keywordSuggestionProducts = ref<ShopProduct[]>([])
 const keywordSuggestionsLoading = ref(false)
 const keywordSuggestionsError = ref(false)
@@ -301,6 +407,28 @@ const showKeywordSuggestions = computed(() => (
   && !keywordSuggestionsDismissed.value
   && (keywordSuggestionsLoading.value || keywordSuggestionsSearchCompleted.value)
 ))
+
+const normalizeQuickSearchPriceInputs = () => {
+  const [minimum, maximum] = readQuickSearchPriceRange()
+  quickSearchPriceMin.value = minimum
+  quickSearchPriceMax.value = maximum
+}
+
+const updateQuickSearchPriceMinimumFromSlider = (event: Event) => {
+  const slider = event.target
+  if (!(slider instanceof HTMLInputElement)) return
+
+  const [, maximum] = normalizedQuickSearchPriceRange.value
+  quickSearchPriceMin.value = Math.min(Number(slider.value), maximum)
+}
+
+const updateQuickSearchPriceMaximumFromSlider = (event: Event) => {
+  const slider = event.target
+  if (!(slider instanceof HTMLInputElement)) return
+
+  const [minimum] = normalizedQuickSearchPriceRange.value
+  quickSearchPriceMax.value = Math.max(Number(slider.value), minimum)
+}
 const documentBodyElement = ref<HTMLElement | null>(null)
 const isDocumentBodyScrollLocked = useScrollLock(documentBodyElement)
 const closeButtonRef = ref<HTMLButtonElement | null>(null)
@@ -320,7 +448,7 @@ onClickOutside(keywordSearchAreaRef, () => {
   keywordSuggestionsDismissed.value = true
 })
 
-watch(keywordQuery, (rawQuery, _previousQuery, onCleanup) => {
+watch([keywordQuery, quickSearchPriceMin, quickSearchPriceMax], ([rawQuery], _previousValues, onCleanup) => {
   const query = rawQuery.trim()
   keywordSuggestionProducts.value = []
   keywordSuggestionsError.value = false
@@ -334,12 +462,16 @@ watch(keywordQuery, (rawQuery, _previousQuery, onCleanup) => {
 
   keywordSuggestionsLoading.value = true
   const requestController = new AbortController()
+  const [priceMinimum, priceMaximum] = readQuickSearchPriceRange()
   const debounceTimer = setTimeout(() => {
     void fetchPublicShopProducts({
       keyword: query,
       page: 1,
       page_size: 5,
       status: 'active',
+      price_min_minor: majorToMinor(priceMinimum, displayCurrency.value),
+      price_max_minor: majorToMinor(priceMaximum, displayCurrency.value),
+      price_currency: displayCurrency.value,
     }, { signal: requestController.signal })
       .then((result) => {
         if (!requestController.signal.aborted) {
@@ -448,9 +580,29 @@ const readCurrentRouteFilterSelection = (loadedOptions = options.value): Product
   }
 }
 
+const readCurrentRouteQuickSearchPriceRange = (): [number, number] | null => {
+  const rawMinimum = firstRouteQueryValue(route.query.price_min_minor)
+  const rawMaximum = firstRouteQueryValue(route.query.price_max_minor)
+  const currency = normalizeMoneyCurrency(
+    firstRouteQueryValue(route.query.price_currency),
+    displayCurrency.value,
+  )
+  const minimumMinor = Number(rawMinimum)
+  const maximumMinor = Number(rawMaximum)
+
+  if (!rawMinimum || !rawMaximum || currency !== displayCurrency.value) return null
+  if (!Number.isFinite(minimumMinor) || !Number.isFinite(maximumMinor)) return null
+
+  const minimum = Math.round(minorToMajor(Math.max(0, Math.min(minimumMinor, maximumMinor)), currency))
+  const maximum = Math.round(minorToMajor(Math.max(minimumMinor, maximumMinor), currency))
+  return [minimum, maximum]
+}
+
 const resetFilters = () => {
   cancelCategorySelectionTransition()
   keywordQuery.value = ''
+  quickSearchPriceMin.value = defaultQuickSearchPriceRange.value[0]
+  quickSearchPriceMax.value = defaultQuickSearchPriceRange.value[1]
   selectedCategoryFilterSlug.value = ''
   filterSelection.value = { attributes: {}, unknownAxlePositions: [] }
   isSelectingCategory.value = true
@@ -480,11 +632,15 @@ const closeDialog = () => {
 
 const submitKeywordSearch = (rawKeyword = keywordQuery.value) => {
   const query = rawKeyword.trim()
-  if (!query) return
+  if (!query && !quickSearchPriceRangeHasChanged.value) return
 
   emit('submit', {
     query,
-    filters: { attributes: {} },
+    filters: {
+      priceRange: readQuickSearchPriceRange(),
+      currency: displayCurrency.value,
+      attributes: {},
+    },
   })
 }
 
@@ -503,6 +659,8 @@ const submitProductFilter = () => {
     options.value?.wheelSizeOptions || [],
   )
   const filters: ShopSearchFiltersPayload = {
+    priceRange: readQuickSearchPriceRange(),
+    currency: displayCurrency.value,
     attributes: Object.fromEntries(Object.entries(attributes)
       .filter(([, values]) => values.length)
       .map(([slug, values]) => [slug, [...values]])),
@@ -514,6 +672,15 @@ const submitProductFilter = () => {
     productCategorySlugs: [selectedCategoryFilterSlug.value],
   })
 }
+
+watch(defaultQuickSearchPriceRange, (range, previousRange) => {
+  if (!previousRange) return
+  const currentRange = readQuickSearchPriceRange()
+  if (currentRange[0] === previousRange[0] && currentRange[1] === previousRange[1]) {
+    quickSearchPriceMin.value = range[0]
+    quickSearchPriceMax.value = range[1]
+  }
+})
 
 watch(
   [() => props.open, locale],
@@ -541,6 +708,12 @@ watch(
       if (initializationSequence !== dialogInitializationSequence) return
 
       if (route.path === localePath('/shop') && !route.query.product_category) {
+        const routePriceRange = readCurrentRouteQuickSearchPriceRange()
+        if (routePriceRange) {
+          quickSearchPriceMin.value = routePriceRange[0]
+          quickSearchPriceMax.value = routePriceRange[1]
+        }
+
         if (selectedCategoryFilterSlug.value) return
         const categorySlug = route.query[shopResultsCategoryFilterQueryKey]
         if (typeof categorySlug !== 'string' || !categoriesWithProductFilterDefinitions.has(categorySlug)) return
@@ -588,7 +761,7 @@ watch(
   max-height: calc(100svh - var(--site-header-overlay-offset, 64px) - 2.5rem);
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid rgba(5, 150, 105, 0.28);
+  border: 1px solid rgba(20, 32, 43, 0.14);
   border-radius: 1.25rem;
   background: var(--tz-card-surface, #fff);
   color: var(--tz-text-primary, #18212b);
@@ -663,10 +836,20 @@ watch(
 .header-wheelset-rim-and-hub-filter-specification-card {
   min-width: 0;
   padding: 1.1rem;
-  border: 1px solid rgba(20, 32, 43, 0.1);
+  border: 1px solid rgba(20, 32, 43, 0.14);
   border-radius: 1rem;
   background: var(--tz-card-surface, #fff);
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.045);
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.055), 0 12px 28px rgba(15, 23, 42, 0.075);
+}
+
+.header-wheelset-rim-and-hub-filter-keyword-card {
+  border-color: color-mix(in srgb, var(--tz-site-accent) 18%, var(--tz-border-subtle));
+  background: color-mix(in srgb, var(--tz-site-accent) 2%, var(--tz-card-surface));
+}
+
+.header-wheelset-rim-and-hub-filter-specification-card {
+  border-color: color-mix(in srgb, var(--tz-text-secondary) 18%, var(--tz-border-subtle));
+  background: color-mix(in srgb, var(--tz-text-primary) 2%, var(--tz-card-surface));
 }
 
 .header-wheelset-rim-and-hub-filter-keyword-card > h3,
@@ -852,6 +1035,150 @@ watch(
 .header-wheelset-rim-and-hub-filter-keyword-submit:disabled {
   cursor: default;
   opacity: 0.55;
+}
+
+.header-wheelset-rim-and-hub-filter-price-range {
+  display: grid;
+  grid-template-columns: auto minmax(5.2rem, 7rem) minmax(5rem, 1fr) minmax(5.2rem, 7rem);
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.7rem;
+}
+
+.header-wheelset-rim-and-hub-filter-price-heading {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--tz-text-secondary, #536273);
+  font-size: 0.78rem;
+  font-weight: 750;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header-wheelset-rim-and-hub-filter-price-currency {
+  border: 1px solid rgba(5, 150, 105, 0.28);
+  border-radius: 999px;
+  padding: 0.12rem 0.38rem;
+  background: rgba(5, 150, 105, 0.08);
+  color: var(--tz-text-primary, #18212b);
+  font-size: 0.76rem;
+  letter-spacing: 0.02em;
+}
+
+.header-wheelset-rim-and-hub-filter-price-field {
+  display: flex;
+  min-width: 0;
+  min-height: 2.4rem;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(20, 32, 43, 0.1);
+  border-radius: 0.7rem;
+  padding: 0.2rem 0.55rem;
+  background: var(--tz-surface-subtle, #f8fafb);
+  color: var(--tz-text-secondary, #536273);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.header-wheelset-rim-and-hub-filter-price-field input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--tz-text-primary, #18212b);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider {
+  position: relative;
+  min-width: 0;
+  height: 2.4rem;
+  touch-action: pan-y;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider::before {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 0;
+  height: 0.28rem;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    #dbe3e8 0%,
+    #dbe3e8 var(--price-range-minimum-position),
+    #059669 var(--price-range-minimum-position),
+    #059669 var(--price-range-maximum-position),
+    #dbe3e8 var(--price-range-maximum-position),
+    #dbe3e8 100%
+  );
+  content: '';
+  transform: translateY(-50%);
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input--maximum {
+  z-index: 3;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input::-webkit-slider-runnable-track {
+  height: 0.28rem;
+  background: transparent;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input::-moz-range-track {
+  height: 0.28rem;
+  background: transparent;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.36rem;
+  appearance: none;
+  border: 2px solid #059669;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input::-moz-range-thumb {
+  width: 0.72rem;
+  height: 0.72rem;
+  border: 2px solid #059669;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.18);
+  cursor: grab;
+  pointer-events: auto;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid rgba(5, 150, 105, 0.22);
+  outline-offset: 2px;
+}
+
+.header-wheelset-rim-and-hub-filter-price-slider-input:focus-visible::-moz-range-thumb {
+  outline: 3px solid rgba(5, 150, 105, 0.22);
+  outline-offset: 2px;
 }
 
 .header-wheelset-rim-and-hub-filter-keywords {
@@ -1054,12 +1381,12 @@ watch(
 
 .header-wheelset-rim-and-hub-filter-enter-active,
 .header-wheelset-rim-and-hub-filter-leave-active {
-  transition: opacity 180ms ease;
+  transition: opacity 160ms ease-out;
 }
 
 .header-wheelset-rim-and-hub-filter-enter-active .header-wheelset-rim-and-hub-filter-dialog,
 .header-wheelset-rim-and-hub-filter-leave-active .header-wheelset-rim-and-hub-filter-dialog {
-  transition: transform 180ms ease, opacity 180ms ease;
+  transition: transform 280ms ease-in-out, opacity 280ms ease-in-out;
 }
 
 .header-wheelset-rim-and-hub-filter-enter-from,
@@ -1073,22 +1400,29 @@ watch(
   opacity: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767px) {
   .header-wheelset-rim-and-hub-filter-backdrop {
-    align-items: flex-end;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: var(--tz-safe-area-top, 0px) 0 0;
+    background: rgb(15 23 42 / 0.2);
+    backdrop-filter: blur(4px);
   }
 
   .header-wheelset-rim-and-hub-filter-backdrop .header-wheelset-rim-and-hub-filter-dialog {
     box-sizing: border-box;
-    width: 100%;
-    height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
-    max-height: calc(var(--tz-mobile-safe-viewport-height, 100dvh) - var(--tz-mobile-dialog-inset, 2px) * 2);
-    border-radius: 1rem;
+    width: 85vw;
+    height: var(--tz-mobile-safe-viewport-height, 100dvh);
+    max-height: var(--tz-mobile-safe-viewport-height, 100dvh);
+    align-self: flex-start;
+    border-color: var(--tz-border-subtle, #e2e8f0);
+    border-radius: 0 1rem 1rem 0;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);
   }
 
   .header-wheelset-rim-and-hub-filter-enter-from .header-wheelset-rim-and-hub-filter-dialog,
   .header-wheelset-rim-and-hub-filter-leave-to .header-wheelset-rim-and-hub-filter-dialog {
-    transform: translateY(100%);
+    transform: translateX(-100%);
   }
 
   .header-wheelset-rim-and-hub-filter-header {
@@ -1160,6 +1494,21 @@ watch(
     min-width: 6.5rem;
     padding-inline: 0.75rem;
     font-size: 0.82rem;
+  }
+
+  .header-wheelset-rim-and-hub-filter-price-range {
+    grid-template-columns: auto minmax(4.7rem, 1fr) minmax(1.5rem, 0.8fr) minmax(4.7rem, 1fr);
+    gap: 0.3rem;
+  }
+
+  .header-wheelset-rim-and-hub-filter-price-field {
+    gap: 0.25rem;
+    padding-inline: 0.4rem;
+    font-size: 0.7rem;
+  }
+
+  .header-wheelset-rim-and-hub-filter-price-field input {
+    font-size: 0.8rem;
   }
 
   .header-wheelset-rim-and-hub-filter-footer {

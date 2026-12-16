@@ -1194,7 +1194,10 @@
         "support": "Asiakastuki",
         "company": "Yritys",
         "guides": "Oppaat"
-      }
+      },
+      "close": "Sulje navigointi",
+      "retry": "Yritä uudelleen",
+      "backToCategories": "Takaisin kategorioihin"
     },
     "searchHint": {
       "title": "Hae tuotteita ja UKK:ta",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Tiedän tekniset tiedot",
+        "description": "Valitse valmiiksi määritetyt tuotteet nyt.",
+        "action": "Aloita"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Valitse, miten aloitat",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "Selvitä pyöräni tekniset tiedot",
+        "description": "Vastaa muutamaan kysymykseen yhteensopivuuden varmistamiseksi.",
+        "action": "Aloita",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "Ota yhteyttä tukeen sähköpostitse",
+        "description": "Lähetä tekniset tiedot tai kysymykset sähköpostitse.",
+        "action": "Aloita"
       }
     },
     "help": {

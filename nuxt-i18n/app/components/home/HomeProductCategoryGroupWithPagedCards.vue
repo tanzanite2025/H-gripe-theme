@@ -1,5 +1,8 @@
 <template>
-  <div class="home-ride-category-strip__group">
+  <div
+    class="home-ride-category-strip__group"
+    :class="{ 'home-ride-category-strip__group--mobile-category-card-swipe-peek': props.showMobileCategoryCardSwipePeek }"
+  >
     <header class="home-ride-category-strip__group-header">
       <h2 v-if="parentCategory" :id="categoryHeadingId" class="home-ride-category-strip__heading">
         <NuxtLink
@@ -149,9 +152,11 @@ const props = withDefaults(defineProps<{
   parentCategory?: ProductCategory
   childCategories?: ProductCategory[]
   categoryGroupIdPrefix?: string
+  showMobileCategoryCardSwipePeek?: boolean
 }>(), {
   childCategories: () => [],
   categoryGroupIdPrefix: 'home-ride-category',
+  showMobileCategoryCardSwipePeek: false,
 })
 
 const emit = defineEmits<{
@@ -493,6 +498,14 @@ watch(() => props.childCategories.length, updateCategoryPageAvailability, { flus
 }
 
 @media (width < 768px) {
+  .home-ride-category-strip__group--mobile-category-card-swipe-peek .home-ride-category-strip__cards {
+    --home-category-visible-cards: 1.2;
+  }
+
+  .home-ride-category-strip__group--mobile-category-card-swipe-peek .home-ride-category-strip__page-controls--mobile-image-overlay {
+    display: none;
+  }
+
   .home-ride-category-strip__group-header {
     flex-wrap: wrap;
     gap: 0.5rem;

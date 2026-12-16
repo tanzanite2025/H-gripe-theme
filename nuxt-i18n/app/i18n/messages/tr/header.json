@@ -14,7 +14,10 @@
       "support": "Destek",
       "company": "Şirket",
       "guides": "Rehberler"
-    }
+    },
+    "close": "Gezinmeyi kapat",
+    "retry": "Tekrar dene",
+    "backToCategories": "Kategorilere dön"
   },
   "searchHint": {
     "title": "Ürünleri ve SSSyi ara",

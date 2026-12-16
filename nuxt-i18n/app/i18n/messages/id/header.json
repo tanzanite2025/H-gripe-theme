@@ -14,7 +14,10 @@
       "support": "Bantuan",
       "company": "Perusahaan",
       "guides": "Panduan"
-    }
+    },
+    "close": "Tutup navigasi",
+    "retry": "Coba lagi",
+    "backToCategories": "Kembali ke kategori"
   },
   "searchHint": {
     "title": "Cari produk dan FAQ",

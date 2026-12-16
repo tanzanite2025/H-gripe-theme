@@ -14,7 +14,10 @@
       "support": "고객 지원",
       "company": "회사 소개",
       "guides": "가이드"
-    }
+    },
+    "close": "탐색 메뉴 닫기",
+    "retry": "다시 시도",
+    "backToCategories": "카테고리로 돌아가기"
   },
   "searchHint": {
     "title": "제품 및 FAQ 검색",

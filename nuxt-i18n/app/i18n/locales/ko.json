@@ -1194,7 +1194,10 @@
         "support": "고객 지원",
         "company": "회사 소개",
         "guides": "가이드"
-      }
+      },
+      "close": "탐색 메뉴 닫기",
+      "retry": "다시 시도",
+      "backToCategories": "카테고리로 돌아가기"
     },
     "searchHint": {
       "title": "제품 및 FAQ 검색",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "사양을 알고 있어요",
+        "description": "지금 원하는 구성의 상품을 선택하세요.",
+        "action": "시작"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "시작 방법 선택",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "내 자전거 사양 찾기",
+        "description": "몇 가지 질문에 답해 호환성을 확인하세요.",
+        "action": "시작",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "이메일로 고객 지원 문의",
+        "description": "사양이나 궁금한 점을 이메일로 보내세요.",
+        "action": "시작"
       }
     },
     "help": {

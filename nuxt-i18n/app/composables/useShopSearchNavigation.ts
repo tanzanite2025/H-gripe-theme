@@ -1,6 +1,8 @@
 import { navigateTo, useLocalePath, useRoute, useState } from '#imports'
 import type { Ref } from 'vue'
 import type { ShopSearchPayload } from '~/composables/useShopSearchSheet'
+import { useStorefrontContext } from '~/composables/useStorefrontContext'
+import { majorToMinor, normalizeMoneyCurrency } from '~/utils/money'
 
 export const shopResultsCategoryFilterQueryKey = 'filter_product_category'
 
@@ -14,6 +16,7 @@ export const useShopSearchNavigation = () => {
   const pendingSearch = useState<ShopSearchPayload | null>('shopSearchSheetPending', () => null)
   const localePath = useLocalePath()
   const route = useRoute()
+  const { displayCurrency } = useStorefrontContext()
 
   const submit = async (
     payload: ShopSearchPayload,
@@ -53,6 +56,18 @@ export const useShopSearchNavigation = () => {
       query.attributes = JSON.stringify(attributes)
     }
 
+    const priceRange = payload?.filters?.priceRange
+    if (Array.isArray(priceRange) && priceRange.length === 2) {
+      const minimum = Number(priceRange[0])
+      const maximum = Number(priceRange[1])
+      if (Number.isFinite(minimum) && Number.isFinite(maximum)) {
+        const currency = normalizeMoneyCurrency(payload.filters.currency || displayCurrency.value)
+        query.price_min_minor = String(majorToMinor(Math.max(0, Math.min(minimum, maximum)), currency))
+        query.price_max_minor = String(majorToMinor(Math.max(minimum, maximum), currency))
+        query.price_currency = currency
+      }
+    }
+
     const hasSameRouteQuery = [
       'product_category',
       shopResultsCategoryFilterQueryKey,
@@ -60,6 +75,9 @@ export const useShopSearchNavigation = () => {
       'keyword',
       'riding_use',
       'attributes',
+      'price_min_minor',
+      'price_max_minor',
+      'price_currency',
     ].every((key) => {
       const routeValue = Array.isArray(route.query[key]) ? route.query[key][0] : route.query[key]
       return String(routeValue || '') === String(query[key] || '')

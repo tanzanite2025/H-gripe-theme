@@ -14,7 +14,10 @@
       "support": "支持与服务",
       "company": "关于我们",
       "guides": "指南"
-    }
+    },
+    "close": "关闭导航",
+    "retry": "重试",
+    "backToCategories": "返回分类"
   },
   "searchHint": {
     "title": "搜索产品和 FAQ",

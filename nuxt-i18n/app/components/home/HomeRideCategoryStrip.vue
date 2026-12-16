@@ -2,6 +2,7 @@
   <section
     :id="props.sectionAnchorId"
     class="bg-transparent py-6 lg:py-8 tz-text-primary"
+    :class="{ 'home-ride-category-strip--navigation-actions-at-bottom': props.pinNavigationActionsToBottom }"
     :aria-busy="showCategoryLoadingSkeleton || undefined"
   >
     <div class="page-content-shell px-0">
@@ -37,6 +38,7 @@
           :parent-category="parentCategory"
           :child-categories="childCategories"
           :category-group-id-prefix="props.categoryGroupIdPrefix"
+          :show-mobile-category-card-swipe-peek="props.showMobileCategoryCardSwipePeek"
           @navigate="emit('navigate')"
         />
       </nav>
@@ -77,12 +79,16 @@ const props = withDefaults(defineProps<{
   categoryGroupColumns?: 1 | 2
   categoryGroupIdPrefix?: string
   allCategoriesLabel?: string
+  pinNavigationActionsToBottom?: boolean
+  showMobileCategoryCardSwipePeek?: boolean
   showCategoryDataStates?: boolean
 }>(), {
   sectionAnchorId: 'home-ride-category-strip',
   categoryGroupColumns: 2,
   categoryGroupIdPrefix: 'home-ride-category',
   allCategoriesLabel: '',
+  pinNavigationActionsToBottom: false,
+  showMobileCategoryCardSwipePeek: false,
   showCategoryDataStates: false,
 })
 
@@ -219,6 +225,50 @@ onMounted(() => {
 
 .home-ride-category-strip__empty {
   min-height: 8rem;
+}
+
+@media (max-width: 767px) {
+  .home-ride-category-strip--navigation-actions-at-bottom {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+    padding-block: 0;
+  }
+
+  .home-ride-category-strip--navigation-actions-at-bottom :deep(.page-content-shell) {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    box-sizing: border-box;
+  }
+
+  .home-ride-category-strip--navigation-actions-at-bottom .home-ride-category-strip__navigation {
+    order: 1;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0.6rem 0.25rem;
+    border: 0;
+    border-top: 1px solid var(--tz-border-subtle);
+    border-radius: 0;
+    background: var(--tz-card-surface);
+    box-shadow: 0 -10px 22px rgb(15 23 42 / 0.1);
+    outline: none;
+    outline-offset: 0;
+  }
+
+  .home-ride-category-strip--navigation-actions-at-bottom .home-ride-category-strip__groups {
+    order: 0;
+    min-height: 0;
+    flex: 1 1 auto;
+    align-content: start;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
 }
 
 @media (min-width: 768px) {

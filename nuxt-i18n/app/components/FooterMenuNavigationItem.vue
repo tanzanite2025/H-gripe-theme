@@ -6,20 +6,34 @@
     <NuxtLink
       v-if="item.to && !item.external"
       class="footer-menu-navigation-item__link"
+      :class="{ 'footer-menu-navigation-item__link--with-page-navigation-icon': props.showPageNavigationIcon }"
       :to="localePath(item.to)"
       @click="emit('navigate')"
     >
-      {{ footerNavigationItemDisplayLabel }}
+      <span>{{ footerNavigationItemDisplayLabel }}</span>
+      <Icon
+        v-if="props.showPageNavigationIcon"
+        class="footer-menu-navigation-item__page-navigation-icon"
+        name="lucide:arrow-up-right"
+        aria-hidden="true"
+      />
     </NuxtLink>
     <a
       v-else-if="item.to && item.external"
       class="footer-menu-navigation-item__link"
+      :class="{ 'footer-menu-navigation-item__link--with-page-navigation-icon': props.showPageNavigationIcon }"
       :href="item.to"
       target="_blank"
       rel="noopener noreferrer"
       @click="emit('navigate')"
     >
-      {{ footerNavigationItemDisplayLabel }}
+      <span>{{ footerNavigationItemDisplayLabel }}</span>
+      <Icon
+        v-if="props.showPageNavigationIcon"
+        class="footer-menu-navigation-item__page-navigation-icon"
+        name="lucide:arrow-up-right"
+        aria-hidden="true"
+      />
     </a>
     <span
       v-else
@@ -36,6 +50,7 @@
         v-for="(child, childIndex) in item.children"
         :key="getFooterMenuNavigationItemKey(child, childIndex)"
         :item="child"
+        :show-page-navigation-icon="props.showPageNavigationIcon"
         @navigate="emit('navigate')"
       />
     </ul>
@@ -51,6 +66,7 @@ defineOptions({ name: 'FooterMenuNavigationItem' })
 
 const props = defineProps<{
   item: FooterNavigationItem
+  showPageNavigationIcon?: boolean
 }>()
 const emit = defineEmits<{
   navigate: []
@@ -87,6 +103,20 @@ const getFooterMenuNavigationItemKey = (
   display: inline-block;
   max-width: 100%;
   transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.footer-menu-navigation-item__link--with-page-navigation-icon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.footer-menu-navigation-item__page-navigation-icon {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  color: var(--tz-text-muted);
 }
 
 .footer-menu-navigation-item__group-label {

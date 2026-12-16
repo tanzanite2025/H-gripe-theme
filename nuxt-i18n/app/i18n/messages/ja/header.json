@@ -14,7 +14,10 @@
       "support": "サポート",
       "company": "会社情報",
       "guides": "ガイド"
-    }
+    },
+    "close": "ナビゲーションを閉じる",
+    "retry": "再試行",
+    "backToCategories": "カテゴリーに戻る"
   },
   "searchHint": {
     "title": "製品とFAQを検索",

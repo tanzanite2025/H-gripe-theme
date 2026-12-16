@@ -550,6 +550,7 @@ import {
   isPrimaryMegaNavSectionId,
   type SiteHeaderMegaNavigationEventDetail,
 } from '~/utils/siteHeaderMegaNavigationEvents'
+import { SITE_HEADER_OPEN_PRODUCT_SEARCH_EVENT } from '~/utils/siteHeaderProductSearchEvents'
 
 // Header brand logo is controlled only by the public site settings API.
 const { siteSettings } = useSiteSettings()
@@ -2258,6 +2259,7 @@ function initializeHydratedHeaderClientNavigation(): void {
   document.addEventListener('keydown', handleHeaderKeydown)
   window.addEventListener(SITE_HEADER_WARM_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationWarmEvent)
   window.addEventListener(SITE_HEADER_TOGGLE_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationToggleEvent)
+  window.addEventListener(SITE_HEADER_OPEN_PRODUCT_SEARCH_EVENT, openHeaderWheelsetRimAndHubFilterDialog)
   syncHeaderViewportMode()
   window.addEventListener('resize', syncHeaderViewportMode)
   window.addEventListener('resize', handleLanguageDropdownViewportChange)
@@ -2294,6 +2296,7 @@ onBeforeUnmount(() => {
     window.removeEventListener('resize', throttledUpdateHeaderOffset)
     window.removeEventListener(SITE_HEADER_WARM_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationWarmEvent)
     window.removeEventListener(SITE_HEADER_TOGGLE_MEGA_NAV_EVENT, handleExternalSiteHeaderMegaNavigationToggleEvent)
+    window.removeEventListener(SITE_HEADER_OPEN_PRODUCT_SEARCH_EVENT, openHeaderWheelsetRimAndHubFilterDialog)
     if (headerMetricsFrame !== null) {
       window.cancelAnimationFrame(headerMetricsFrame)
       headerMetricsFrame = null

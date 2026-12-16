@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Jag känner till specifikationerna",
+      "description": "Välj konfigurerade produkter nu.",
+      "action": "Starta"
     },
     "readyMatch": {
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Välj hur du vill börja",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
+      "title": "Hitta specifikationerna för min cykel",
+      "description": "Svara på några frågor för att kontrollera kompatibiliteten.",
+      "action": "Starta",
       "modalDescription": "Choose what you know now. We only ask for missing fit details."
     },
     "contactService": {
       "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "title": "Kontakta support via e-post",
+      "description": "Skicka specifikationer eller frågor via e-post.",
+      "action": "Starta"
     }
   },
   "help": {

@@ -1,5 +1,16 @@
 <template>
   <nav class="shop-category-menu" :aria-label="t('shopCategoryMenu.ariaLabel')">
+    <button
+      v-if="props.showProductSearchButton"
+      type="button"
+      class="shop-category-menu__product-search"
+      aria-haspopup="dialog"
+      @click="dispatchSiteHeaderOpenProductSearchEvent"
+    >
+      <Icon name="lucide:search" aria-hidden="true" />
+      <span>{{ t('sidebar.searchProducts', 'Search products') }}</span>
+    </button>
+
     <div v-if="loading" class="shop-category-menu__state">
       {{ t('shopCategoryMenu.loading') }}
     </div>
@@ -52,16 +63,20 @@
 
 <script setup lang="ts">
 import type { ProductCategory } from '~/composables/useProductCategories'
+import { dispatchSiteHeaderOpenProductSearchEvent } from '~/utils/siteHeaderProductSearchEvents'
 import ShopCategoryMenuBranch from './ShopCategoryMenuBranch.vue'
 
 const { t } = useI18n()
 
-defineProps<{
+const props = withDefaults(defineProps<{
   categories: ProductCategory[]
   selected: ProductCategory | null
   loading?: boolean
   error?: string | null
-}>()
+  showProductSearchButton?: boolean
+}>(), {
+  showProductSearchButton: true,
+})
 
 const emit = defineEmits<{
   (event: 'select', category: ProductCategory | null): void
@@ -75,6 +90,40 @@ const emit = defineEmits<{
   width: 100%;
   min-width: 0;
   color: var(--tz-text-primary);
+}
+
+.shop-category-menu__product-search {
+  display: flex;
+  width: 100%;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #111;
+  border-radius: 9999px;
+  background: #111;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 750;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.shop-category-menu__product-search:hover {
+  background: #292929;
+}
+
+.shop-category-menu__product-search:focus-visible {
+  outline: 2px solid #111;
+  outline-offset: 3px;
+}
+
+.shop-category-menu__product-search :deep(svg) {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
 }
 
 .shop-category-menu__content {

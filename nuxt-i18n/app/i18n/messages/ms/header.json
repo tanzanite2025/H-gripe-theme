@@ -14,7 +14,10 @@
       "support": "Sokongan",
       "company": "Syarikat",
       "guides": "Panduan"
-    }
+    },
+    "close": "Tutup navigasi",
+    "retry": "Cuba lagi",
+    "backToCategories": "Kembali ke kategori"
   },
   "searchHint": {
     "title": "Cari produk dan FAQ",

@@ -1607,7 +1607,7 @@ const childAccessibleLabel = (child: PageSubNavigationChild) => {
     flex-direction: column;
     padding-bottom: 0;
     overflow: hidden;
-    border-radius: 0;
+    border-radius: 0 1rem 1rem 0;
     transform: translateX(0);
     transform-origin: left center;
     transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);

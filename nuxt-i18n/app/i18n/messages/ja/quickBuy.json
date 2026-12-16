@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "仕様がわかっています",
+      "description": "仕様に合う商品を今すぐ選択できます。",
+      "action": "開始する"
     },
     "readyMatch": {
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "開始方法を選択",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
+      "title": "自分の自転車の仕様を確認する",
+      "description": "いくつかの質問に答えて適合性を確認します。",
+      "action": "開始する",
       "modalDescription": "Choose what you know now. We only ask for missing fit details."
     },
     "contactService": {
       "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "title": "メールでサポートに相談",
+      "description": "仕様や質問をメールで送信できます。",
+      "action": "開始する"
     }
   },
   "help": {

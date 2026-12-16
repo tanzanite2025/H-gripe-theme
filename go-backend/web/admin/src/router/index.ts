@@ -245,36 +245,21 @@ const routes: RouteRecordRaw[] = [
         meta: { title: 'QUICK 选配流程', permission: 'product:view' }
       },
       {
-        path: 'selection/configuration-keys',
-        name: 'SelectionConfigurationKeys',
-        component: () => import('@/views/SelectionConfigurationKeys.vue'),
-        meta: { title: '选型配置 Key', permission: 'product:view' }
-      },
-      {
-        path: 'selection/wheelset-fit-questionnaire',
-        name: 'SelectionWheelsetFitQuestionnaire',
-        component: () => import('@/views/WheelsetFitQuestionnaire.vue'),
-        meta: { title: '轮组选型问卷', permission: 'product:view' }
-      },
-      {
         path: 'catalog/quick-buy',
         redirect: { name: 'SelectionQuickBuy' },
         meta: { permission: 'product:view' }
-      },
-      {
-        path: 'catalog/wheelset-fit-questionnaire',
-        redirect: { name: 'SelectionWheelsetFitQuestionnaire' },
-        meta: { permission: 'product:view' }
-      },
-      {
-        path: 'catalog/selection-assistants',
-        redirect: { name: 'SelectionWheelsetFitQuestionnaire' }
       },
       {
         path: 'google-merchant',
         name: 'GoogleMerchant',
         component: () => import('@/views/GoogleMerchant.vue'),
         meta: { title: 'Google Merchant', permission: 'merchant:view' }
+      },
+      {
+        path: 'google-oauth-login-guide',
+        name: 'GoogleOAuthLoginGuide',
+        component: () => import('@/views/GoogleOAuthLoginAuthorizationGuide.vue'),
+        meta: { title: 'Google 登录授权说明' }
       },
       {
         path: 'orders',

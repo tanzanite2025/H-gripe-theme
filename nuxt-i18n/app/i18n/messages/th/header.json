@@ -14,7 +14,10 @@
       "support": "ช่วยเหลือ",
       "company": "บริษัท",
       "guides": "คู่มือ"
-    }
+    },
+    "close": "ปิดเมนูนำทาง",
+    "retry": "ลองอีกครั้ง",
+    "backToCategories": "กลับไปยังหมวดหมู่"
   },
   "searchHint": {
     "title": "ค้นหาสินค้าและ FAQ",

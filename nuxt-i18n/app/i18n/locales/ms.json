@@ -1194,7 +1194,10 @@
         "support": "Sokongan",
         "company": "Syarikat",
         "guides": "Panduan"
-      }
+      },
+      "close": "Tutup navigasi",
+      "retry": "Cuba lagi",
+      "backToCategories": "Kembali ke kategori"
     },
     "searchHint": {
       "title": "Cari produk dan FAQ",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Saya tahu spesifikasi",
+        "description": "Pilih item yang telah dikonfigurasikan sekarang.",
+        "action": "Mula"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Pilih cara untuk bermula",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "Cari spesifikasi basikal saya",
+        "description": "Jawab beberapa soalan untuk mengesahkan keserasian.",
+        "action": "Mula",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "Hubungi sokongan melalui e-mel",
+        "description": "Hantar spesifikasi atau soalan melalui e-mel.",
+        "action": "Mula"
       }
     },
     "help": {

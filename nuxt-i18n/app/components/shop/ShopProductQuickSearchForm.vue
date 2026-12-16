@@ -1,10 +1,7 @@
 <template>
   <form
     class="shop-product-quick-search-form"
-    :class="[
-      `shop-product-quick-search-form--${density}`,
-      { 'shop-product-quick-search-form--has-filter': showFilterButton },
-    ]"
+    :class="`shop-product-quick-search-form--${density}`"
     @submit.prevent="submitSearch"
   >
     <label class="shop-search-input-shell">
@@ -56,17 +53,6 @@
       >
         {{ $t('sidebar.search', 'Search') }}
       </button>
-
-      <button
-        v-if="showFilterButton"
-        type="button"
-        class="shop-filter-button"
-        :aria-label="$t('filter.filters', 'Filters')"
-        @click="openFilters"
-      >
-        <Icon name="lucide:sliders-horizontal" />
-        <span>{{ $t('filter.filters', 'Filters') }}</span>
-      </button>
     </div>
   </form>
 </template>
@@ -91,18 +77,15 @@ interface QuickSearchPayload {
 const props = withDefaults(defineProps<{
   initialQuery?: string
   initialPriceRange?: [number, number]
-  showFilterButton?: boolean
   density?: SearchDensity
 }>(), {
   initialQuery: '',
   initialPriceRange: undefined,
-  showFilterButton: false,
   density: 'page',
 })
 
 const emit = defineEmits<{
   (e: 'submit', payload: QuickSearchPayload): void
-  (e: 'filter-click'): void
 }>()
 
 const { displayCurrency } = useStorefrontContext()
@@ -138,10 +121,6 @@ const submitSearch = () => {
     query: freeTextQuery.value.trim(),
     filters: buildFilters(),
   })
-}
-
-const openFilters = () => {
-  emit('filter-click')
 }
 
 watch(() => props.initialQuery, (query) => {
@@ -283,8 +262,7 @@ watch(defaultPriceRange, (range, previousRange) => {
   gap: 8px;
 }
 
-.shop-search-submit,
-.shop-filter-button {
+.shop-search-submit {
   min-height: 38px;
   border-radius: 10px;
   padding: 0 16px;
@@ -308,26 +286,6 @@ watch(defaultPriceRange, (range, previousRange) => {
   box-shadow: 0 10px 22px rgba(20, 32, 43, 0.18);
 }
 
-.shop-filter-button {
-  display: none;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid rgba(20, 32, 43, 0.16);
-  background: var(--tz-form-panel-surface);
-  color: var(--tz-text-primary);
-}
-
-.shop-filter-button:hover {
-  border-color: rgba(20, 32, 43, 0.24);
-  background: var(--tz-card-surface);
-}
-
-.shop-filter-button :deep(svg) {
-  width: 16px;
-  height: 16px;
-}
-
 @media (max-width: 980px) {
   .shop-product-quick-search-form--drawer {
     grid-template-columns: 1fr;
@@ -348,13 +306,6 @@ watch(defaultPriceRange, (range, previousRange) => {
     grid-template-columns: 1fr;
   }
 
-  .shop-product-quick-search-form--has-filter .shop-search-actions {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .shop-filter-button {
-    display: inline-flex;
-  }
 }
 
 @media (max-width: 430px) {

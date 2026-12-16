@@ -46,6 +46,7 @@
               v-for="(item, itemIndex) in section.links"
               :key="getFooterMenuNavigationItemKey(item, itemIndex)"
               :item="item"
+              :show-page-navigation-icon="props.showPageNavigationIcons"
               @navigate="emit('navigate')"
             />
           </ul>
@@ -104,6 +105,7 @@
             v-for="(item, itemIndex) in section.links"
             :key="getFooterMenuNavigationItemKey(item, itemIndex)"
             :item="item"
+            :show-page-navigation-icon="props.showPageNavigationIcons"
             @navigate="emit('navigate')"
           />
         </ul>
@@ -126,6 +128,7 @@ const props = defineProps<{
   waitForTranslations?: boolean
   idPrefix?: string
   hideSectionTitles?: boolean
+  showPageNavigationIcons?: boolean
 }>()
 const emit = defineEmits<{
   navigate: []

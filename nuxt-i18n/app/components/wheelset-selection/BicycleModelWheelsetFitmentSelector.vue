@@ -80,17 +80,6 @@
           </section>
         </div>
 
-        <aside
-          v-if="activeStep === 'selection'"
-          class="bicycle-model-wheelset-fitment-selector__missing-frame"
-        >
-          <p>{{ t('fitmentCatalog.wheelset.missingBikeFrame') }}</p>
-          <button type="button" @click="emit('switch-to-questionnaire')">
-            {{ t('wheelsetSelectionAssistant.modes.questionnaire') }}
-            <Icon name="lucide:arrow-right" aria-hidden="true" />
-          </button>
-        </aside>
-
         <template v-if="selectedOption && activeStep === 'results'">
           <h3 class="bicycle-model-wheelset-fitment-selector__selected-model">
             {{ selectedProductLabel }}
@@ -202,7 +191,6 @@ const props = withDefaults(defineProps<{
 })
 const { t, locale } = useI18n()
 const emit = defineEmits<{
-  'switch-to-questionnaire': []
   'contact-support': [draft: WheelsetSelectionRequestDraft]
 }>()
 const { fetchBicycleWheelsetOptions } = useFitmentCatalogApi()

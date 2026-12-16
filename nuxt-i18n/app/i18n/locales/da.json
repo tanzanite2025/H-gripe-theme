@@ -1194,7 +1194,10 @@
         "support": "Kundeservice",
         "company": "Virksomhed",
         "guides": "Vejledninger"
-      }
+      },
+      "close": "Luk navigation",
+      "retry": "Prøv igen",
+      "backToCategories": "Tilbage til kategorier"
     },
     "searchHint": {
       "title": "Søg produkter og FAQ",
@@ -1476,8 +1479,8 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
+        "title": "Jeg kender specifikationerne",
+        "description": "Vælg de konfigurerede varer nu.",
         "action": "Start"
       },
       "readyMatch": {
@@ -1485,17 +1488,17 @@
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Vælg, hvordan du vil starte",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
+        "title": "Find specifikationerne til min cykel",
+        "description": "Besvar et par spørgsmål for at kontrollere kompatibiliteten.",
         "action": "Start",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
+        "title": "Kontakt support via e-mail",
+        "description": "Send specifikationer eller spørgsmål via e-mail.",
         "action": "Start"
       }
     },

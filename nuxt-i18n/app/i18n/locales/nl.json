@@ -1194,7 +1194,10 @@
         "support": "Ondersteuning",
         "company": "Bedrijf",
         "guides": "Gidsen"
-      }
+      },
+      "close": "Navigatie sluiten",
+      "retry": "Opnieuw proberen",
+      "backToCategories": "Terug naar categorieën"
     },
     "searchHint": {
       "title": "Producten en FAQ zoeken",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Ik ken de specificaties",
+        "description": "Kies nu de vooraf ingestelde artikelen.",
+        "action": "Starten"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Kies hoe je wilt beginnen",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "Ontdek de specificaties van mijn fiets",
+        "description": "Beantwoord enkele vragen om de compatibiliteit te controleren.",
+        "action": "Starten",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "E-mail de klantenservice",
+        "description": "Stuur je specificaties of vragen per e-mail.",
+        "action": "Starten"
       }
     },
     "help": {

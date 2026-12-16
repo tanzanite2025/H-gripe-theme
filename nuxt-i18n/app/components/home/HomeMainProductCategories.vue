@@ -1,9 +1,12 @@
 <template>
   <section :id="sectionAnchorId" class="bg-transparent py-6 tz-text-primary lg:py-8">
     <div class="page-content-shell px-0 md:px-6">
-      <div class="home-main-product-categories__header">
+      <div
+        v-if="props.showEyebrow || props.showShopAllLink"
+        class="home-main-product-categories__header"
+      >
         <div class="home-main-product-categories__heading">
-          <span class="home-main-product-categories__eyebrow">
+          <span v-if="props.showEyebrow" class="home-main-product-categories__eyebrow">
             <Icon name="lucide:star" class="h-3.5 w-3.5" aria-hidden="true" />
             {{ mainProductsCopy.eyebrow }}
           </span>
@@ -18,6 +21,7 @@
         </div>
 
         <NuxtLink
+          v-if="props.showShopAllLink"
           :to="localePath('/shop')"
           class="home-main-product-categories__shop-all premium-button premium-button--active w-full justify-center sm:w-auto"
         >
@@ -25,6 +29,13 @@
           {{ mainProductsCopy.shopAll }}
         </NuxtLink>
       </div>
+      <h2
+        v-else
+        :id="featuredCardsHeadingId"
+        class="sr-only"
+      >
+        {{ mainProductsCopy.heading }}
+      </h2>
 
       <StorefrontDataNotice
         v-if="homeMainProductCategoriesIsLocaleFallback && items.length"
@@ -39,7 +50,11 @@
         aria-busy="true"
       >
         <p class="sr-only" role="status">{{ mainProductsCopy.loadingTitle }}</p>
-        <div class="home-main-product-categories__paged-grid" aria-hidden="true">
+        <div
+          class="home-main-product-categories__paged-grid"
+          :class="{ 'home-main-product-categories__paged-grid--mobile-swipe-peek': props.showMobileCategoryCardSwipePeek }"
+          aria-hidden="true"
+        >
           <div
             v-for="cardIndex in desktopFeaturedCardsPerPage"
             :key="cardIndex"
@@ -78,15 +93,16 @@
             @click="retryHomeMainProductCategories"
           >
             <Icon name="lucide:refresh-cw" aria-hidden="true" />
-            {{ t('common.retry') }}
+            {{ props.retryLabel || t('common.retry') }}
           </button>
         </template>
       </StorefrontDataNotice>
 
       <template v-else-if="items.length">
         <nav
-          v-if="paginateCards && featuredCardPageCount > 1"
+          v-if="paginateCards && featuredCardPageCount > 1 && !isMobileCategoryCardSwipePeekEnabled"
           class="home-main-product-categories__page-controls mt-5"
+          :class="{ 'home-main-product-categories__page-controls--mobile-swipe-peek': props.showMobileCategoryCardSwipePeek }"
           :aria-labelledby="featuredCardsHeadingId"
         >
           <button
@@ -127,11 +143,14 @@
         <div
           :id="featuredCardsGridId"
           class="mt-5 grid"
-          :class="paginateCards ? 'home-main-product-categories__paged-grid' : 'gap-4 md:grid-cols-2 xl:grid-cols-3'"
-          @touchstart.passive="paginateCards ? featuredCardSwipe.handleTouchStart : undefined"
-          @touchend.passive="paginateCards ? featuredCardSwipe.handleTouchEnd : undefined"
-          @touchcancel="paginateCards ? featuredCardSwipe.handleTouchCancel : undefined"
-          @click.capture="paginateCards ? featuredCardSwipe.suppressClickAfterSwipe : undefined"
+          :class="[
+            paginateCards ? 'home-main-product-categories__paged-grid' : 'gap-4 md:grid-cols-2 xl:grid-cols-3',
+            { 'home-main-product-categories__paged-grid--mobile-swipe-peek': isMobileCategoryCardSwipePeekEnabled },
+          ]"
+          @touchstart.passive="paginateCards && !isMobileCategoryCardSwipePeekEnabled ? featuredCardSwipe.handleTouchStart : undefined"
+          @touchend.passive="paginateCards && !isMobileCategoryCardSwipePeekEnabled ? featuredCardSwipe.handleTouchEnd : undefined"
+          @touchcancel="paginateCards && !isMobileCategoryCardSwipePeekEnabled ? featuredCardSwipe.handleTouchCancel : undefined"
+          @click.capture="paginateCards && !isMobileCategoryCardSwipePeekEnabled ? featuredCardSwipe.suppressClickAfterSwipe : undefined"
         >
           <NuxtLink
             v-for="item in visibleFeaturedCards"
@@ -189,10 +208,17 @@ const props = withDefaults(defineProps<{
   paginateCards?: boolean
   desktopFeaturedCardsPerPage?: number
   showHeading?: boolean
+  showEyebrow?: boolean
+  showShopAllLink?: boolean
+  showMobileCategoryCardSwipePeek?: boolean
+  retryLabel?: string
 }>(), {
   sectionAnchorId: 'home-main-product-categories',
   desktopFeaturedCardsPerPage: 6,
   showHeading: true,
+  showEyebrow: true,
+  showShopAllLink: true,
+  showMobileCategoryCardSwipePeek: false,
 })
 
 const showHeading = computed(() => props.showHeading)
@@ -203,6 +229,10 @@ const featuredCardsHeadingId = computed(() => `${props.sectionAnchorId}-heading`
 const featuredCardsGridId = computed(() => `${props.sectionAnchorId}-cards`)
 const mobileFeaturedCardsPerPage = 2
 const hasDesktopFeaturedCardsLayout = useMediaQuery('(min-width: 1024px)', { ssrWidth: 1024 })
+const isMobileCategoryCardSwipeViewport = useMediaQuery('(max-width: 767px)', { ssrWidth: 1024 })
+const isMobileCategoryCardSwipePeekEnabled = computed(() => (
+  props.showMobileCategoryCardSwipePeek && isMobileCategoryCardSwipeViewport.value
+))
 const featuredCardsPerPage = computed(() => (
   hasDesktopFeaturedCardsLayout.value ? props.desktopFeaturedCardsPerPage : mobileFeaturedCardsPerPage
 ))
@@ -237,7 +267,7 @@ const displayedFeaturedCardPageNumbers = computed(() => {
   return Array.from({ length: visiblePageCount }, (_, index) => firstVisiblePage + index)
 })
 const visibleFeaturedCards = computed(() => {
-  if (!props.paginateCards) return items.value
+  if (!props.paginateCards || isMobileCategoryCardSwipePeekEnabled.value) return items.value
   const startIndex = (activeFeaturedCardPage.value - 1) * featuredCardsPerPage.value
   return items.value.slice(startIndex, startIndex + featuredCardsPerPage.value)
 })
@@ -544,6 +574,40 @@ const retryHomeMainProductCategories = () => {
 
 .home-main-product-categories__page-controls:dir(rtl) :deep(svg) {
   transform: scaleX(-1);
+}
+
+@media (max-width: 767px) {
+  .home-main-product-categories__paged-grid--mobile-swipe-peek {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 0.25rem 0.25rem 0.75rem;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    touch-action: pan-x pan-y;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .home-main-product-categories__paged-grid--mobile-swipe-peek::-webkit-scrollbar {
+    display: none;
+  }
+
+  .home-main-product-categories__paged-grid--mobile-swipe-peek > .home-main-product-categories__card {
+    flex: 0 0 82%;
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+
+  .home-main-product-categories__paged-grid--mobile-swipe-peek:not([aria-hidden]) > :nth-child(n + 3) {
+    display: grid;
+  }
+
+  .home-main-product-categories__page-controls--mobile-swipe-peek {
+    display: none;
+  }
 }
 
 @keyframes home-main-product-categories-skeleton-pulse {

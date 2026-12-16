@@ -1194,7 +1194,10 @@
         "support": "Bantuan",
         "company": "Perusahaan",
         "guides": "Panduan"
-      }
+      },
+      "close": "Tutup navigasi",
+      "retry": "Coba lagi",
+      "backToCategories": "Kembali ke kategori"
     },
     "searchHint": {
       "title": "Cari produk dan FAQ",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Saya tahu spesifikasinya",
+        "description": "Pilih item yang sudah dikonfigurasi sekarang.",
+        "action": "Mulai"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Pilih cara untuk memulai",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "Cari spesifikasi sepeda saya",
+        "description": "Jawab beberapa pertanyaan untuk memastikan kecocokan.",
+        "action": "Mulai",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "Hubungi dukungan melalui email",
+        "description": "Kirim spesifikasi atau pertanyaan melalui email.",
+        "action": "Mulai"
       }
     },
     "help": {

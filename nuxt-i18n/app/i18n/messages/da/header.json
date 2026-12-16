@@ -14,7 +14,10 @@
       "support": "Kundeservice",
       "company": "Virksomhed",
       "guides": "Vejledninger"
-    }
+    },
+    "close": "Luk navigation",
+    "retry": "Prøv igen",
+    "backToCategories": "Tilbage til kategorier"
   },
   "searchHint": {
     "title": "Søg produkter og FAQ",

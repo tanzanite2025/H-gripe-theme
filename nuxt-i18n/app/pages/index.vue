@@ -7,6 +7,7 @@
       <HomeDeferredSection
         min-height="8rem"
         module-id="components/home/HomeRideCategoryStrip.vue"
+        show-mobile-category-card-swipe-peek
         :loader="loadHomeRideCategoryStrip"
         :root-margin="sectionMountRootMargin"
       />
@@ -16,6 +17,7 @@
       min-height="26rem"
       module-id="components/home/HomeMainProductCategories.vue"
       section-anchor-id="home-main-product-categories"
+      show-mobile-category-card-swipe-peek
       :loader="loadHomeMainProductCategories"
       :root-margin="sectionMountRootMargin"
       paginate-cards

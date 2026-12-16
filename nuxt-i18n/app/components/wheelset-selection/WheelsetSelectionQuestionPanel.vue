@@ -310,7 +310,8 @@ const emit = defineEmits<{
   width: 2.75rem;
   height: 2.75rem;
   animation: none;
-  background: var(--quickbuy-control-surface-raised, var(--tz-surface-subtle));
+  background: transparent;
+  box-shadow: none;
   font-size: 0.75rem;
 }
 

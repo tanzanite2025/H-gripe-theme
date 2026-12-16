@@ -23,27 +23,27 @@
   },
   "entry": {
     "directSelect": {
-      "title": "I know my specs",
-      "description": "Choose configured items now.",
-      "action": "Start"
+      "title": "Sei quais são as especificações",
+      "description": "Escolha agora os artigos configurados.",
+      "action": "Começar"
     },
     "readyMatch": {
       "title": "Match ready wheelsets",
       "description": "Coming next."
     },
     "eyebrow": "QUICKBUY",
-    "title": "Choose how to start",
+    "title": "Escolha como começar",
     "wheelsetSelectionAssistant": {
-      "title": "Find my bike specs",
-      "description": "Answer guided fit questions.",
-      "action": "Start",
+      "title": "Encontrar as especificações da minha bicicleta",
+      "description": "Responda a algumas perguntas para confirmar a compatibilidade.",
+      "action": "Começar",
       "modalDescription": "Choose what you know now. We only ask for missing fit details."
     },
     "contactService": {
       "modalTitle": "Email or chat with support",
-      "title": "Email support",
-      "description": "Send specs or questions by email.",
-      "action": "Start"
+      "title": "Contactar o apoio por e-mail",
+      "description": "Envie as especificações ou as suas dúvidas por e-mail.",
+      "action": "Começar"
     }
   },
   "help": {

@@ -144,8 +144,6 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     permission: 'product:view',
     children: [
       { id: 'selection-quick-buy', path: '/selection/quick-buy', routeName: 'SelectionQuickBuy', label: 'QUICK 选配流程' },
-      { id: 'selection-configuration-keys', path: '/selection/configuration-keys', routeName: 'SelectionConfigurationKeys', label: 'Key 管理' },
-      { id: 'selection-wheelset-fit-questionnaire', path: '/selection/wheelset-fit-questionnaire', routeName: 'SelectionWheelsetFitQuestionnaire', label: '轮组选型问卷' },
     ],
   },
   {
@@ -154,6 +152,7 @@ export const adminNavigationItems: AdminNavigationItem[] = [
     label: 'GOOGLE',
     icon: Globe2,
     children: [
+      { id: 'google-oauth-login-guide', path: '/google-oauth-login-guide', routeName: 'GoogleOAuthLoginGuide', label: 'Google 登录授权说明' },
       { id: 'google-merchant', path: '/google-merchant', routeName: 'GoogleMerchant', label: 'Google Merchant', permission: 'merchant:view' },
       { id: 'analytics', path: '/analytics', routeName: 'Analytics', label: 'Analytics', permission: 'analytics:view' },
     ],

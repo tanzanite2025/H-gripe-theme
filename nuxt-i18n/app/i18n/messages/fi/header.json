@@ -14,7 +14,10 @@
       "support": "Asiakastuki",
       "company": "Yritys",
       "guides": "Oppaat"
-    }
+    },
+    "close": "Sulje navigointi",
+    "retry": "Yritä uudelleen",
+    "backToCategories": "Takaisin kategorioihin"
   },
   "searchHint": {
     "title": "Hae tuotteita ja UKK:ta",

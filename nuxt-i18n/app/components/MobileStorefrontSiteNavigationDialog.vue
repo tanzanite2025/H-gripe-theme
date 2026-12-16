@@ -25,7 +25,10 @@
         @click.stop
         @keydown="handleDialogKeydown"
       >
-        <div class="w-full h-full box-border m-0 relative overflow-y-auto pt-3 px-2 pb-0 md:pt-4 md:px-4 md:pb-4 rounded-none md:rounded-2xl">
+        <div
+          class="w-full h-full box-border m-0 relative overflow-y-auto pt-0 px-2 pb-0 md:pt-4 md:px-4 md:pb-4 rounded-none md:rounded-2xl"
+          :class="{ 'mobile-storefront-site-navigation-dialog__content--shop-detail': isSectionDetailOpen && activeNavigationSection?.id === 'shop' }"
+        >
           <h2 :id="dialogTitleId" class="sr-only">
             {{ navigationTitle }}
           </h2>
@@ -34,70 +37,57 @@
             class="mobile-storefront-site-navigation-dialog__navigation-controls"
             role="group"
             :aria-label="navigationTitle"
-            @touchstart.passive="navigationSectionSwipe.handleTouchStart"
-            @touchend.passive="navigationSectionSwipe.handleTouchEnd"
-            @touchcancel="navigationSectionSwipe.handleTouchCancel"
-            @click.capture="navigationSectionSwipe.suppressClickAfterSwipe"
           >
             <button
-              class="tz-directional-arrow tz-directional-arrow--compact mobile-storefront-site-navigation-dialog__page-button"
+              ref="backToCategoriesButton"
+              v-if="isSectionDetailOpen"
+              class="mobile-storefront-site-navigation-dialog__back-button"
               type="button"
-              :aria-label="previousCategoriesLabel"
-              :aria-controls="navigationTabListId"
-              :disabled="currentNavigationSectionPage === 0"
-              @click="goToNavigationSectionPage(currentNavigationSectionPage - 1)"
+              :aria-label="backToCategoriesLabel"
+              @click="returnToNavigationOverview"
             >
-              <Icon name="lucide:chevron-left" aria-hidden="true" />
+              <Icon name="lucide:arrow-left" aria-hidden="true" />
+              <span>{{ backToCategoriesLabel }}</span>
             </button>
-
-            <div
-              :id="navigationTabListId"
-              class="mobile-storefront-site-navigation-dialog__tabs"
-              :class="{ 'mobile-storefront-site-navigation-dialog__tabs--single': visibleNavigationSections.length === 1 }"
-              role="tablist"
-              :aria-label="navigationTitle"
-            >
-              <button
-                v-for="section in visibleNavigationSections"
-                :id="sectionTabId(section.id)"
-                :key="section.id"
-                type="button"
-                role="tab"
-                class="mobile-storefront-site-navigation-dialog__tab"
-                :class="{ 'mobile-storefront-site-navigation-dialog__tab--active': activeNavigationSectionId === section.id }"
-                :tabindex="activeNavigationSectionId === section.id ? 0 : -1"
-                :aria-selected="activeNavigationSectionId === section.id"
-                :aria-controls="sectionPanelId(section.id)"
-                @click="activateNavigationSection(section.id)"
-                @keydown="handleSectionTabKeydown($event, section.id)"
-              >
-                <span>{{ t(section.titleKey, section.fallback || section.id) }}</span>
-              </button>
-            </div>
-
             <button
-              class="tz-directional-arrow tz-directional-arrow--compact mobile-storefront-site-navigation-dialog__page-button"
+              class="mobile-storefront-site-navigation-dialog__close-button"
+              :class="{ 'mobile-storefront-site-navigation-dialog__close-button--detail': isSectionDetailOpen }"
               type="button"
-              :aria-label="nextCategoriesLabel"
-              :aria-controls="navigationTabListId"
-              :disabled="currentNavigationSectionPage >= navigationSectionPageCount - 1"
-              @click="goToNavigationSectionPage(currentNavigationSectionPage + 1)"
+              :aria-label="closeNavigationLabel"
+              @click="emit('close')"
             >
-              <Icon name="lucide:chevron-right" aria-hidden="true" />
+              <Icon name="lucide:x" aria-hidden="true" />
             </button>
           </div>
 
           <section
-            v-for="section in navigationSections"
-            :id="sectionPanelId(section.id)"
-            :key="section.id"
-            class="mobile-storefront-site-navigation-dialog__section-panel"
-            role="tabpanel"
-            :aria-labelledby="sectionTabId(section.id)"
-            :aria-hidden="activeNavigationSectionId !== section.id"
-            v-show="activeNavigationSectionId === section.id"
+            v-if="!isSectionDetailOpen"
+            class="mobile-storefront-site-navigation-dialog__overview"
+            :aria-label="navigationTitle"
           >
-            <template v-if="section.id === 'shop'">
+            <button
+              v-for="section in navigationSections"
+              :id="navigationSectionButtonId(section.id)"
+              :key="section.id"
+              class="mobile-storefront-site-navigation-dialog__category"
+              type="button"
+              @click="activateNavigationSection(section.id)"
+            >
+              <span>{{ t(section.titleKey, section.fallback || section.id) }}</span>
+              <Icon name="lucide:chevron-right" aria-hidden="true" />
+            </button>
+          </section>
+
+          <Transition name="mobile-storefront-site-navigation-dialog__section-transition" mode="out-in">
+            <section
+              v-if="isSectionDetailOpen && activeNavigationSection"
+              :id="sectionPanelId(activeNavigationSection.id)"
+              :key="activeNavigationSection.id"
+              class="mobile-storefront-site-navigation-dialog__section-panel"
+              :class="{ 'mobile-storefront-site-navigation-dialog__section-panel--shop': activeNavigationSection.id === 'shop' }"
+              :aria-label="t(activeNavigationSection.titleKey, activeNavigationSection.fallback || activeNavigationSection.id)"
+            >
+            <template v-if="activeNavigationSection.id === 'shop'">
               <div
                 v-if="!shopNavigationComponents || shopNavigationTranslationsLoadedLocale !== String(locale || 'en')"
                 class="mobile-storefront-site-navigation-dialog__shop-state"
@@ -105,10 +95,10 @@
               >
                 <NuxtLink
                   class="mobile-storefront-site-navigation-dialog__section-title-link"
-                  :to="localePath(section.titleLinkTo || '/shop')"
+                  :to="localePath(activeNavigationSection.titleLinkTo || '/shop')"
                   @click="emit('navigate')"
                 >
-                  {{ t(section.titleKey, section.fallback || section.id) }}
+                  {{ t(activeNavigationSection.titleKey, activeNavigationSection.fallback || activeNavigationSection.id) }}
                 </NuxtLink>
                 <p :role="shopNavigationComponentsLoadFailed ? 'alert' : 'status'">
                   {{ shopNavigationComponentsLoadFailed
@@ -120,7 +110,7 @@
                   type="button"
                   @click="loadShopNavigationComponents"
                 >
-                  {{ t('common.retry', 'Retry') }}
+                  {{ t('header.mobilePrimaryNavigation.retry', 'Retry') }}
                 </button>
               </div>
 
@@ -129,7 +119,7 @@
                   :id="mobileShopTabListId"
                   class="mobile-storefront-site-navigation-dialog__shop-tabs"
                   role="tablist"
-                  :aria-label="t(section.titleKey, section.fallback || section.id)"
+                  :aria-label="t(activeNavigationSection.titleKey, activeNavigationSection.fallback || activeNavigationSection.id)"
                 >
                   <button
                     :id="mobileShopTabId('featured')"
@@ -174,6 +164,9 @@
                       :is="shopNavigationComponents.homeMainProductCategories"
                       section-anchor-id="mobile-storefront-navigation-main-product-categories"
                       :show-heading="false"
+                      :show-eyebrow="false"
+                      :show-shop-all-link="false"
+                      :retry-label="t('header.mobilePrimaryNavigation.retry', 'Retry')"
                     />
                     <template #fallback>
                       <p role="status">{{ t('header.primaryNavigation.loading', 'Loading menu…') }}</p>
@@ -183,7 +176,7 @@
 
                 <div
                   :id="mobileShopPanelId('categories')"
-                  class="mobile-storefront-site-navigation-dialog__shop-panel"
+                  class="mobile-storefront-site-navigation-dialog__shop-panel mobile-storefront-site-navigation-dialog__shop-panel--categories"
                   role="tabpanel"
                   :aria-labelledby="mobileShopTabId('categories')"
                   :hidden="activeMobileShopTab !== 'categories'"
@@ -196,6 +189,8 @@
                     :category-group-columns="1"
                     category-group-id-prefix="mobile-storefront-navigation-product-category"
                     :all-categories-label="t('shopCategoryMenu.all', 'All')"
+                    pin-navigation-actions-to-bottom
+                    show-mobile-category-card-swipe-peek
                     show-category-data-states
                     @navigate="emit('navigate')"
                     @open-product-filter="emit('open-product-filter')"
@@ -205,30 +200,32 @@
             </template>
             <template v-else>
               <NuxtLink
-                v-if="section.titleLinkTo && section.id !== 'tools'"
+                v-if="activeNavigationSection.titleLinkTo && activeNavigationSection.id !== 'tools'"
                 class="mobile-storefront-site-navigation-dialog__section-title-link"
-                :to="localePath(section.titleLinkTo)"
+                :to="localePath(activeNavigationSection.titleLinkTo)"
                 @click="emit('navigate')"
               >
-                {{ t(section.titleKey, section.fallback || section.id) }}
+                {{ t(activeNavigationSection.titleKey, activeNavigationSection.fallback || activeNavigationSection.id) }}
               </NuxtLink>
               <PrimaryToolNavigationCards
-                v-if="section.id === 'tools'"
+                v-if="activeNavigationSection.id === 'tools'"
                 :cards="primaryToolsNavigationCards"
                 compact
                 @navigate="emit('navigate')"
               />
               <FooterMenus
-                v-if="section.id !== 'tools'"
-                :menus="[section]"
+                v-if="activeNavigationSection.id !== 'tools'"
+                :menus="[activeNavigationSection]"
                 initially-open
                 hide-section-titles
+                show-page-navigation-icons
                 :wait-for-translations="false"
-                :id-prefix="`mobile-storefront-navigation-${section.id}`"
+                :id-prefix="`mobile-storefront-navigation-${activeNavigationSection.id}`"
                 @navigate="emit('navigate')"
               />
             </template>
-          </section>
+            </section>
+          </Transition>
         </div>
       </section>
     </aside>
@@ -240,7 +237,6 @@ import { computed, nextTick, onMounted, ref, shallowRef, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import FooterMenus from '~/components/FooterMenus.vue'
 import PrimaryToolNavigationCards from '~/components/PrimaryToolNavigationCards.vue'
-import { useHorizontalSwipeForMobilePaginatedCards } from '~/composables/useHorizontalSwipeForMobilePaginatedCards'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useStorefrontFooterNavigationSections } from '~/composables/useStorefrontFooterNavigationSections'
 import { preloadHeaderPrimaryNavigationShopComponents } from '~/utils/headerPrimaryNavigationShopComponentPreloading'
@@ -268,24 +264,21 @@ const {
 } = useStorefrontFooterNavigationSections()
 const primaryToolsNavigationCards = primaryMegaNavSections.find(section => section.id === 'tools')?.cards || []
 const dialogElement = ref<HTMLElement | null>(null)
+const backToCategoriesButton = ref<HTMLButtonElement | null>(null)
 const panelIsOpen = ref(false)
 const activeNavigationSectionId = ref('shop')
 const activeMobileShopTab = ref<MobileShopTabId>('featured')
-const currentNavigationSectionPage = ref(0)
-const mobileNavigationSectionsPerPage = 2
+const isSectionDetailOpen = ref(false)
 const shopNavigationComponents = shallowRef<Awaited<ReturnType<typeof preloadHeaderPrimaryNavigationShopComponents>> | null>(null)
 const shopNavigationComponentsLoadFailed = ref(false)
 const shopNavigationTranslationsLoadedLocale = ref('')
 const dialogTitleId = computed(() => `${props.dialogId}-title`)
-const navigationTabListId = computed(() => `${props.dialogId}-tab-list`)
 const mobileShopTabListId = computed(() => `${props.dialogId}-shop-tab-list`)
 const navigationTitle = computed(() => t('header.mobilePrimaryNavigation.ariaLabel', 'Site navigation') as string)
-const previousCategoriesLabel = computed(() => (
-  t('header.mobilePrimaryNavigation.previousCategories', 'Previous categories') as string
+const closeNavigationLabel = computed(() => (
+  t('header.mobilePrimaryNavigation.close', 'Close navigation') as string
 ))
-const nextCategoriesLabel = computed(() => (
-  t('header.mobilePrimaryNavigation.nextCategories', 'Next categories') as string
-))
+const backToCategoriesLabel = computed(() => t('header.mobilePrimaryNavigation.backToCategories', 'Back to categories') as string)
 const navigationSections = computed(() => (
   [...allFooterNavigationSections.value].sort((left, right) => {
     if (left.id === 'shop') return -1
@@ -293,33 +286,18 @@ const navigationSections = computed(() => (
     return 0
   })
 ))
-const navigationSectionPageCount = computed(() => (
-  Math.ceil(navigationSections.value.length / mobileNavigationSectionsPerPage)
+const activeNavigationSection = computed(() => (
+  navigationSections.value.find(section => section.id === activeNavigationSectionId.value) || null
 ))
-const visibleNavigationSections = computed(() => {
-  const firstSectionIndex = currentNavigationSectionPage.value * mobileNavigationSectionsPerPage
-  return navigationSections.value.slice(
-    firstSectionIndex,
-    firstSectionIndex + mobileNavigationSectionsPerPage,
-  )
-})
-const navigationSectionSwipe = useHorizontalSwipeForMobilePaginatedCards((direction) => {
-  const pageChange = direction === 'next' ? 1 : -1
-  goToNavigationSectionPage(currentNavigationSectionPage.value + pageChange)
-})
-
 watch(navigationSections, (sections) => {
   const activeSectionIndex = sections.findIndex(section => section.id === activeNavigationSectionId.value)
   if (activeSectionIndex < 0) {
     activeNavigationSectionId.value = sections[0]?.id || ''
-    currentNavigationSectionPage.value = 0
     return
   }
-
-  currentNavigationSectionPage.value = Math.floor(activeSectionIndex / mobileNavigationSectionsPerPage)
 }, { immediate: true })
 
-const sectionTabId = (sectionId: string) => `${props.dialogId}-section-tab-${sectionId}`
+const navigationSectionButtonId = (sectionId: string) => `${props.dialogId}-overview-category-${sectionId}`
 const sectionPanelId = (sectionId: string) => `${props.dialogId}-section-panel-${sectionId}`
 const mobileShopTabId = (tabId: MobileShopTabId) => `${props.dialogId}-shop-tab-${tabId}`
 const mobileShopPanelId = (tabId: MobileShopTabId) => `${props.dialogId}-shop-panel-${tabId}`
@@ -366,54 +344,24 @@ function handleMobileShopTabKeydown(event: KeyboardEvent, currentTab: MobileShop
 }
 
 function activateNavigationSection(sectionId: string): void {
-  const sectionIndex = navigationSections.value.findIndex(section => section.id === sectionId)
-  if (sectionIndex < 0) return
+  if (!navigationSections.value.some(section => section.id === sectionId)) return
 
   activeNavigationSectionId.value = sectionId
-  currentNavigationSectionPage.value = Math.floor(sectionIndex / mobileNavigationSectionsPerPage)
+  isSectionDetailOpen.value = true
+  void nextTick(() => backToCategoriesButton.value?.focus())
 }
 
-function goToNavigationSectionPage(page: number): void {
-  const lastPage = Math.max(0, navigationSectionPageCount.value - 1)
-  const nextPage = Math.max(0, Math.min(page, lastPage))
-  currentNavigationSectionPage.value = nextPage
-
-  const firstSectionOnPage = navigationSections.value[
-    nextPage * mobileNavigationSectionsPerPage
-  ]
-  if (firstSectionOnPage) activeNavigationSectionId.value = firstSectionOnPage.id
-}
-
-function handleSectionTabKeydown(event: KeyboardEvent, currentSectionId: string): void {
-  const currentIndex = navigationSections.value.findIndex(section => section.id === currentSectionId)
-  if (currentIndex < 0) return
-
-  const isRightToLeft = document.documentElement.dir === 'rtl'
-  const nextIndex = event.key === 'Home'
-    ? 0
-    : event.key === 'End'
-      ? navigationSections.value.length - 1
-      : event.key === (isRightToLeft ? 'ArrowLeft' : 'ArrowRight')
-        ? (currentIndex + 1) % navigationSections.value.length
-        : event.key === (isRightToLeft ? 'ArrowRight' : 'ArrowLeft')
-          ? (currentIndex - 1 + navigationSections.value.length) % navigationSections.value.length
-          : -1
-
-  if (nextIndex < 0) return
-
-  event.preventDefault()
-  const nextSection = navigationSections.value[nextIndex]
-  if (!nextSection) return
-
-  activateNavigationSection(nextSection.id)
+function returnToNavigationOverview(): void {
+  isSectionDetailOpen.value = false
   void nextTick(() => {
-    document.getElementById(sectionTabId(nextSection.id))?.focus()
+    document.getElementById(navigationSectionButtonId(activeNavigationSectionId.value))?.focus()
   })
 }
 
 watch(() => props.open, (nextOpen) => {
   if (!nextOpen) {
     panelIsOpen.value = false
+    isSectionDetailOpen.value = false
     return
   }
 
@@ -480,6 +428,7 @@ onMounted(() => {
 }
 
 .sidepanel-shell {
+  top: 0;
   height: var(--tz-mobile-safe-viewport-height, 100vh);
 }
 
@@ -497,81 +446,176 @@ onMounted(() => {
 
 @media (max-width: 767px) {
   .sidepanel-shell {
-    top: var(--tz-safe-area-top, 0px);
+    top: 0;
   }
 
   .sidepanel-shell > .sidebar-panel > div {
     padding-bottom: var(--tz-mobile-modal-safe-padding-bottom, 0.75rem);
   }
+
+  .mobile-storefront-site-navigation-dialog__content--shop-detail {
+    display: flex;
+    min-height: 0;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .mobile-storefront-site-navigation-dialog__section-panel--shop {
+    display: flex;
+    min-height: 0;
+    flex: 1 1 auto;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .mobile-storefront-site-navigation-dialog__shop-tabs {
+    flex: 0 0 auto;
+  }
+
+  .mobile-storefront-site-navigation-dialog__shop-panel:not([hidden]) {
+    min-height: 0;
+    flex: 1 1 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .mobile-storefront-site-navigation-dialog__shop-panel--categories:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .mobile-storefront-site-navigation-dialog__shop-panel--categories:not([hidden]) :deep(#mobile-storefront-navigation-product-categories) {
+    min-height: 0;
+    flex: 1 1 auto;
+  }
 }
 
 .mobile-storefront-site-navigation-dialog__navigation-controls {
-  display: grid;
-  grid-template-columns: var(--tz-mobile-directional-arrow-button-size, 2.5rem) minmax(0, 1fr) var(--tz-mobile-directional-arrow-button-size, 2.5rem);
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0 -0.5rem 0.75rem;
-  padding: 0.25rem 0.5rem 0.35rem;
-  border-block: 1px solid color-mix(in srgb, var(--tz-border-strong) 72%, var(--tz-site-accent, #059669) 28%);
-  background: color-mix(in srgb, var(--tz-card-surface) 95%, var(--tz-site-accent, #059669) 5%);
-  touch-action: pan-y;
-}
-
-.mobile-storefront-site-navigation-dialog__page-button:not(:disabled),
-.mobile-storefront-site-navigation-dialog__page-button:not(:disabled):hover {
-  border-color: #000;
-  background: #000;
-  color: #fff;
-}
-
-.mobile-storefront-site-navigation-dialog__tabs {
-  display: grid;
-  min-width: 0;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.25rem;
-}
-
-.mobile-storefront-site-navigation-dialog__tabs--single .mobile-storefront-site-navigation-dialog__tab {
-  grid-column: 1 / -1;
-}
-
-.mobile-storefront-site-navigation-dialog__tab {
-  position: relative;
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
-  height: 3.25rem;
-  min-width: 0;
   align-items: center;
   justify-content: center;
-  padding: 0.4rem 0.3rem;
+  min-height: 3.25rem;
+  margin: 0 -0.5rem 0.75rem;
+  padding: 0.25rem 0.5rem 0.35rem;
+  border-block: 1px solid var(--tz-border-subtle);
+  background: var(--tz-surface-subtle);
+}
+
+.mobile-storefront-site-navigation-dialog__close-button,
+.mobile-storefront-site-navigation-dialog__back-button {
+  position: absolute;
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
   border: 0;
-  border-bottom: 3px solid transparent;
+  border-radius: 9999px;
   background: transparent;
+  color: var(--tz-text-primary);
+  box-shadow: none;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.mobile-storefront-site-navigation-dialog__close-button {
+  left: 50%;
+  width: 2.5rem;
+  background: #000;
+  color: #fff;
+  transform: translateX(-50%);
+  transition: left 220ms ease, right 220ms ease, transform 220ms ease, background-color 180ms ease;
+}
+
+.mobile-storefront-site-navigation-dialog__close-button--detail {
+  left: calc(100% - 3rem);
+  transform: none;
+}
+
+.mobile-storefront-site-navigation-dialog__back-button {
+  left: 0.5rem;
+  gap: 0.35rem;
+  padding-inline: 0.75rem;
   color: var(--tz-text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.875rem;
   font-weight: 700;
-  -webkit-text-stroke: 0.35px currentColor;
-  line-height: 1.25;
-  overflow-wrap: anywhere;
-  text-align: center;
-  white-space: normal;
 }
 
-.mobile-storefront-site-navigation-dialog__tab span {
-  display: -webkit-box;
-  min-width: 0;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
+.mobile-storefront-site-navigation-dialog__close-button:hover,
+.mobile-storefront-site-navigation-dialog__back-button:hover,
+.mobile-storefront-site-navigation-dialog__back-button:focus-visible {
+  background: transparent;
+  transform: translateY(-1px);
 }
 
-.mobile-storefront-site-navigation-dialog__tab--active {
-  border-bottom-color: var(--tz-site-accent, #059669);
+.mobile-storefront-site-navigation-dialog__close-button:hover,
+.mobile-storefront-site-navigation-dialog__close-button:focus-visible {
+  background: #111;
+}
+
+.mobile-storefront-site-navigation-dialog__close-button:not(.mobile-storefront-site-navigation-dialog__close-button--detail):hover,
+.mobile-storefront-site-navigation-dialog__close-button:not(.mobile-storefront-site-navigation-dialog__close-button--detail):focus-visible {
+  transform: translate(-50%, -1px);
+}
+
+.mobile-storefront-site-navigation-dialog__close-button:focus-visible,
+.mobile-storefront-site-navigation-dialog__back-button:focus-visible,
+.mobile-storefront-site-navigation-dialog__category:focus-visible {
+  outline: 2px solid var(--tz-site-accent, #059669);
+  outline-offset: 2px;
+}
+
+.mobile-storefront-site-navigation-dialog__overview {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.25rem 0 1rem;
+}
+
+.mobile-storefront-site-navigation-dialog__category {
+  display: flex;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--tz-border-subtle);
+  border-radius: 0.8rem;
+  background: var(--tz-surface-subtle);
+  color: var(--tz-text-primary);
+  font-size: 1rem;
+  font-weight: 750;
+  text-align: start;
+  transition: border-color 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.mobile-storefront-site-navigation-dialog__category:hover {
+  border-color: color-mix(in srgb, var(--tz-site-accent, #059669) 42%, var(--tz-border-subtle));
+  background: color-mix(in srgb, var(--tz-surface-subtle) 82%, var(--tz-site-accent, #059669) 18%);
+  transform: translateX(2px);
+}
+
+.mobile-storefront-site-navigation-dialog__category svg {
+  flex: 0 0 auto;
   color: var(--tz-text-accent, #059669);
 }
 
-.mobile-storefront-site-navigation-dialog__tab:focus-visible {
-  outline: 2px solid var(--tz-site-accent, #059669);
-  outline-offset: -2px;
+.mobile-storefront-site-navigation-dialog__section-transition-enter-active,
+.mobile-storefront-site-navigation-dialog__section-transition-leave-active {
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.mobile-storefront-site-navigation-dialog__section-transition-enter-from {
+  opacity: 0;
+  transform: translateX(1rem);
+}
+
+.mobile-storefront-site-navigation-dialog__section-transition-leave-to {
+  opacity: 0;
+  transform: translateX(-1rem);
 }
 
 .mobile-storefront-site-navigation-dialog__section-title-link {

@@ -1194,7 +1194,10 @@
         "support": "Assistenza",
         "company": "Azienda",
         "guides": "Guide"
-      }
+      },
+      "close": "Chiudi la navigazione",
+      "retry": "Riprova",
+      "backToCategories": "Torna alle categorie"
     },
     "searchHint": {
       "title": "Cerca prodotti e FAQ",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Conosco le specifiche",
+        "description": "Scegli subito gli articoli configurati.",
+        "action": "Inizia"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Scegli come iniziare",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "Trova le specifiche della mia bici",
+        "description": "Rispondi ad alcune domande per verificare la compatibilità.",
+        "action": "Inizia",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "Contatta l’assistenza via e-mail",
+        "description": "Invia le specifiche o le tue domande via e-mail.",
+        "action": "Inizia"
       }
     },
     "help": {

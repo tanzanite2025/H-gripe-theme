@@ -1194,7 +1194,10 @@
         "support": "सहायता",
         "company": "कंपनी",
         "guides": "मार्गदर्शिकाएँ"
-      }
+      },
+      "close": "नेविगेशन बंद करें",
+      "retry": "फिर से कोशिश करें",
+      "backToCategories": "श्रेणियों पर वापस जाएं"
     },
     "searchHint": {
       "title": "उत्पाद और FAQ खोजें",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "मुझे स्पेसिफ़िकेशन पता हैं",
+        "description": "अभी कॉन्फ़िगर किए गए आइटम चुनें।",
+        "action": "शुरू करें"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "शुरुआत का तरीका चुनें",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "अपनी बाइक के स्पेसिफ़िकेशन जानें",
+        "description": "अनुकूलता की पुष्टि के लिए कुछ सवालों के जवाब दें।",
+        "action": "शुरू करें",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "ईमेल से सहायता लें",
+        "description": "स्पेसिफ़िकेशन या सवाल ईमेल से भेजें।",
+        "action": "शुरू करें"
       }
     },
     "help": {

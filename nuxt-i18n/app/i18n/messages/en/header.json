@@ -14,7 +14,10 @@
       "support": "Support",
       "company": "Company",
       "guides": "Guides"
-    }
+    },
+    "close": "Close navigation",
+    "retry": "Retry",
+    "backToCategories": "Back to categories"
   },
   "searchHint": {
     "title": "Search products and FAQ",

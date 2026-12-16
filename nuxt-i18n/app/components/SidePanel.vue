@@ -126,6 +126,12 @@ defineExpose({
      top: var(--tz-safe-area-top, 0px);
    }
 
+   .sidepanel-shell .sidebar-panel {
+     overflow: hidden;
+     border-top-right-radius: 1rem;
+     border-bottom-right-radius: 1rem;
+   }
+
    .sidepanel-shell .sidebar-panel > div {
      padding-bottom: var(--tz-mobile-modal-safe-padding-bottom, 0.75rem);
    }

@@ -1194,7 +1194,10 @@
         "support": "Destek",
         "company": "Şirket",
         "guides": "Rehberler"
-      }
+      },
+      "close": "Gezinmeyi kapat",
+      "retry": "Tekrar dene",
+      "backToCategories": "Kategorilere dön"
     },
     "searchHint": {
       "title": "Ürünleri ve SSSyi ara",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Teknik özellikleri biliyorum",
+        "description": "Yapılandırılmış ürünleri şimdi seç.",
+        "action": "Başla"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Nasıl başlayacağını seç",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "Bisikletimin özelliklerini bul",
+        "description": "Uyumluluğu doğrulamak için birkaç soruyu yanıtla.",
+        "action": "Başla",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "E-posta ile destek al",
+        "description": "Teknik özelliklerini veya sorularını e-postayla gönder.",
+        "action": "Başla"
       }
     },
     "help": {

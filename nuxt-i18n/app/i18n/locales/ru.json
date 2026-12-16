@@ -1194,7 +1194,10 @@
         "support": "Поддержка",
         "company": "Компания",
         "guides": "Руководства"
-      }
+      },
+      "close": "Закрыть навигацию",
+      "retry": "Повторить",
+      "backToCategories": "Назад к категориям"
     },
     "searchHint": {
       "title": "Поиск товаров и FAQ",
@@ -1476,27 +1479,27 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "Я знаю характеристики",
+        "description": "Выберите нужные товары с настройками.",
+        "action": "Начать"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
         "description": "Coming next."
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "Выберите, с чего начать",
       "wheelsetSelectionAssistant": {
-        "title": "Find my bike specs",
-        "description": "Answer guided fit questions.",
-        "action": "Start",
+        "title": "Узнать характеристики моего велосипеда",
+        "description": "Ответьте на несколько вопросов, чтобы проверить совместимость.",
+        "action": "Начать",
         "modalDescription": "Choose what you know now. We only ask for missing fit details."
       },
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "Написать в поддержку",
+        "description": "Отправьте характеристики или вопросы по электронной почте.",
+        "action": "Начать"
       }
     },
     "help": {

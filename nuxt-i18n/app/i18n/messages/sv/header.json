@@ -14,7 +14,10 @@
       "support": "Kundsupport",
       "company": "Företag",
       "guides": "Guider"
-    }
+    },
+    "close": "Stäng navigeringen",
+    "retry": "Försök igen",
+    "backToCategories": "Tillbaka till kategorier"
   },
   "searchHint": {
     "title": "Sök produkter och FAQ",

@@ -53,7 +53,7 @@
     @update:model-value="handleQuickWheelsetSelectionAssistantModelUpdate"
     @close="closeQuickWheelsetSelectionAssistant"
   >
-    <LazyWheelsetSelectionAssistantFlow
+    <LazyWheelsetSelectionBicycleModelWheelsetFitmentFlow
       source="quick-buy/wheelset-selection-assistant"
       @contact-support="openWheelsetSelectionSupportChat"
     />

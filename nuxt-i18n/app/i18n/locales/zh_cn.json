@@ -1194,7 +1194,10 @@
         "support": "支持与服务",
         "company": "关于我们",
         "guides": "指南"
-      }
+      },
+      "close": "关闭导航",
+      "retry": "重试",
+      "backToCategories": "返回分类"
     },
     "searchHint": {
       "title": "搜索产品和 FAQ",
@@ -1476,9 +1479,9 @@
     },
     "entry": {
       "directSelect": {
-        "title": "I know my specs",
-        "description": "Choose configured items now.",
-        "action": "Start"
+        "title": "我知道自己的规格",
+        "description": "现在选择已配置好的商品。",
+        "action": "开始"
       },
       "readyMatch": {
         "title": "Match ready wheelsets",
@@ -1491,12 +1494,12 @@
         "modalDescription": "先选择你已经知道的内容，我们只询问缺失的适配信息。"
       },
       "eyebrow": "QUICKBUY",
-      "title": "Choose how to start",
+      "title": "选择开始方式",
       "contactService": {
         "modalTitle": "Email or chat with support",
-        "title": "Email support",
-        "description": "Send specs or questions by email.",
-        "action": "Start"
+        "title": "联系邮件客服",
+        "description": "通过邮件发送规格信息或问题。",
+        "action": "开始"
       }
     },
     "help": {

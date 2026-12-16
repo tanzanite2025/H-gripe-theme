@@ -4,32 +4,15 @@
       {{ t('shopRootCollectionPageSeo.heading') }}
     </h1>
 
-    <section class="shop-page-search-panel rounded-xl tz-surface-card p-4 text-sm tz-text-secondary shadow-[8px_8px_22px_rgb(15_23_42_/_0.08)]">
-      <ShopProductQuickSearchForm
-        density="page"
-        show-filter-button
-        :initial-query="currentSearch?.query || ''"
-        :initial-price-range="currentSearch?.filters?.priceRange || defaultSearchPriceRange"
-        @submit="handleSearch"
-        @filter-click="openCategorySidebar"
-      />
-    </section>
-
-    <ShopCatalogFilterDrawer
-      :open="categorySidebarOpen"
+    <ShopMobileProductSearchAndCategoryControls
       :categories="categories"
       :selected="selectedCategory"
       :loading="categoriesLoading"
       :error="categoriesError"
-      :initial-query="currentSearch?.query || ''"
-      :initial-price-range="currentSearch?.filters?.priceRange || defaultSearchPriceRange"
-      @close="closeCategorySidebar"
-      @search-submit="handleMobileSearch"
-      @category-select="onMobileCategorySelect"
+      @select="onCategorySelect"
     />
 
     <section class="shop-catalog-layout">
-      <!-- Desktop category rail: local component, no external dependency. -->
       <aside class="shop-category-rail" :aria-label="$t('shopPage.categoryRailLabel', 'Shop category navigation')">
         <ShopCategoryVerticalMenu
           :categories="categories"
@@ -112,12 +95,11 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount, watch, computed } from 'vue'
+import { ref, onMounted, watch, computed } from 'vue'
 import { useRoute, useRouter, useAsyncData, useHead, useI18n, useLocalePath } from '#imports'
 import StorefrontPageShareToolbar from '~/components/StorefrontPageShareToolbar.vue'
-import ShopProductQuickSearchForm from '~/components/shop/ShopProductQuickSearchForm.vue'
-import ShopCatalogFilterDrawer from '~/components/shop/ShopCatalogFilterDrawer.vue'
 import ShopCategoryVerticalMenu from '~/components/shop/ShopCategoryVerticalMenu.vue'
+import ShopMobileProductSearchAndCategoryControls from '~/components/shop/ShopMobileProductSearchAndCategoryControls.vue'
 import ShopProductDisplayCard from '~/components/shop/ShopProductDisplayCard.vue'
 import ShopCatalogProductRecommendations from '~/components/shop/ShopCatalogProductRecommendations.vue'
 import { useWishlist } from '~/composables/useWishlist'
@@ -128,7 +110,6 @@ import { shopResultsCategoryFilterQueryKey } from '~/composables/useShopSearchNa
 import { useShopProducts } from '~/composables/useShopProducts'
 import { useStorefrontContext } from '~/composables/useStorefrontContext'
 import { defaultPriceRangeForCurrency, majorToMinor } from '~/utils/money'
-import { useOverlayBackStack } from '~/composables/useOverlayBackStack'
 import type { ShopProduct } from '~/composables/useShopProducts'
 import { usePageMessages } from '~/composables/usePageMessages'
 import { useStorefrontSeoLinks } from '~/composables/seo/useStorefrontSeoLinks'
@@ -155,9 +136,7 @@ const SHOP_PRODUCTS_PAGE_SIZE = 24
 const defaultSearchPriceRange = computed<[number, number]>(() => (
   defaultPriceRangeForCurrency(displayCurrency.value)
 ))
-const categorySidebarOpen = ref(false)
 const currentProductPage = ref(1)
-const overlayBackStack = useOverlayBackStack()
 
 // 商品心愿单
 const { addToWishlist } = useWishlist()
@@ -226,22 +205,6 @@ const replaceProductCategoryRoute = async (category: ProductCategory | null) => 
     query: nextQuery,
   })
   return true
-}
-
-const openCategorySidebar = () => {
-  categorySidebarOpen.value = true
-  overlayBackStack.open('shop-category-sidebar', () => {
-    categorySidebarOpen.value = false
-  })
-}
-
-const closeCategorySidebar = () => {
-  void overlayBackStack.close('shop-category-sidebar')
-  categorySidebarOpen.value = false
-}
-
-const handleExternalCategorySidebarOpen = () => {
-  openCategorySidebar()
 }
 
 const joinUniqueSearchParts = (parts: Array<string | null | undefined>) => {
@@ -432,11 +395,6 @@ const handleSearch = (payload: ShopSearchPayload) => {
   loadProducts(next)
 }
 
-const handleMobileSearch = (payload: ShopSearchPayload) => {
-  handleSearch(payload)
-  closeCategorySidebar()
-}
-
 const onCategorySelect = async (category: ProductCategory | null) => {
   const base: ShopSearchPayload =
     currentSearch.value || ({
@@ -465,19 +423,7 @@ const goToProductPage = (page: number) => {
   loadProducts(currentSearch.value || undefined)
 }
 
-const onMobileCategorySelect = async (category: ProductCategory | null) => {
-  await onCategorySelect(category)
-  closeCategorySidebar()
-}
-
 onMounted(() => {
-  if (typeof window !== 'undefined') {
-    window.addEventListener(
-      'ui:product-category-sidebar-open',
-      handleExternalCategorySidebarOpen,
-    )
-  }
-
   const bootstrap = async () => {
     syncSelectedCategoryFromRoute()
     await loadCategories()
@@ -505,15 +451,6 @@ onMounted(() => {
   }
 
   void bootstrap()
-})
-
-onBeforeUnmount(() => {
-  if (typeof window !== 'undefined') {
-    window.removeEventListener(
-      'ui:product-category-sidebar-open',
-      handleExternalCategorySidebarOpen,
-    )
-  }
 })
 
 watch(pendingSearch, (payload) => {
@@ -601,7 +538,7 @@ const handleAddToWishlist = async (product: ShopProduct) => {
   .shop-category-rail {
     align-items: flex-start;
     box-sizing: border-box;
-    padding: 1.5rem 0;
+    padding: 0 0 1.5rem;
   }
 
   .shop-category-rail :deep(.shop-category-menu) {
@@ -629,17 +566,13 @@ const handleAddToWishlist = async (product: ShopProduct) => {
   .shop-category-rail {
     align-items: stretch;
     overflow: hidden;
-    padding: 1.25rem 0;
+    padding: 0 0 1.25rem;
   }
 }
 
 @media (max-width: 768px) {
   .shop-page {
     padding-inline: 0;
-  }
-
-  .shop-page-search-panel :deep(.shop-price-range) {
-    display: none;
   }
 
   .shop-catalog-layout {

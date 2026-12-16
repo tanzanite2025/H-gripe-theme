@@ -14,7 +14,10 @@
       "support": "Ondersteuning",
       "company": "Bedrijf",
       "guides": "Gidsen"
-    }
+    },
+    "close": "Navigatie sluiten",
+    "retry": "Opnieuw proberen",
+    "backToCategories": "Terug naar categorieën"
   },
   "searchHint": {
     "title": "Producten en FAQ zoeken",
