@@ -1,6 +1,9 @@
 node_modules/
 .nuxt/
 .output/
+.nitro-codex-validation/
+.nuxt-codex-validation/
+.output-codex-validation/
 .env
 .env.*
 .DS_Store
