@@ -11,9 +11,6 @@
     "username": "उपयोगकर्ता नाम",
     "email": "ईमेल",
     "password": "पासवर्ड",
-    "referralCode": "रेफरल कोड (वैकल्पिक)",
-    "referralCodePlaceholder": "किसी मित्र का रेफ़रल कोड दर्ज करें",
-    "referralCodeHint": "जब आप पंजीकरण के बाद साइन इन करते हैं तो कोड लागू होता है।",
     "rememberMe": "मुझे याद करो"
   },
   "actions": {

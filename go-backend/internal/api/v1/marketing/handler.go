@@ -105,13 +105,6 @@ func (h *Handler) CheckIn(c *gin.Context) {
 	})
 }
 
-func (h *Handler) CreateReferral(c *gin.Context) {
-	c.JSON(http.StatusGone, gin.H{
-		"code":  "referral_legacy_endpoint_retired",
-		"error": "This referral endpoint is retired; use the referral-code flow when the new program is enabled.",
-	})
-}
-
 func (h *Handler) GetLoyaltyInfo(c *gin.Context) {
 	userID, exists := c.Get("user_id")
 	if !exists {
@@ -170,8 +163,6 @@ func (h *Handler) GetLoyaltyRules(c *gin.Context) {
 		"purchase_earn_points_per_currency_unit": config.PurchaseEarnPointsPerUnit,
 		"purchase_earn_trigger":                  "order_completed",
 		"purchase_earn_amount_basis":             "order_subtotal_minus_discounts",
-		"referral_referrer_points":               config.ReferralReferrerPoints,
-		"referral_referee_points":                config.ReferralRefereePoints,
 		"checkin_base_points":                    config.CheckInBasePoints,
 		"checkin_streak_interval_days":           config.CheckInStreakIntervalDays,
 		"checkin_streak_bonus_points":            config.CheckInStreakBonusPoints,

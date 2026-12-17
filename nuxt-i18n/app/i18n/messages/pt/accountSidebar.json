@@ -1,24 +1,5 @@
 {
   "ariaLabel": "Barra lateral da conta",
-  "addresses": {
-    "eyebrow": "Detalhes de envio",
-    "title": "Endereço",
-    "boundary": "Isso edita o endereço de entrega de checkout atual. Um catálogo de endereços de conta persistente deverá se conectar a uma fonte de back-end posteriormente.",
-    "saveToCheckout": "Use para finalizar a compra",
-    "saved": "Endereço de entrega da finalização da compra atualizado",
-    "fields": {
-      "name": "Nome",
-      "phone": "Telefone",
-      "address": "Endereço",
-      "city": "Cidade",
-      "state": "Estado / província",
-      "zip": "Código postal",
-      "country": "País",
-      "selectStateProvince": "Selecionar estado / província",
-      "selectCountryFirst": "Selecione primeiro um país",
-      "selectCountry": "Selecionar país"
-    }
-  },
   "cart": {
     "eyebrow": "Pronto para pagar",
     "title": "Carrinho"
@@ -43,10 +24,6 @@
     "cart": {
       "title": "Carrinho",
       "desc": "Revise os produtos e finalize a compra com mais rapidez"
-    },
-    "addresses": {
-      "title": "Endereços",
-      "desc": "Prepare detalhes de envio para finalização da compra"
     }
   },
   "points": {
@@ -55,7 +32,15 @@
     "viewFull": "Central de associados",
     "unit": "pontos",
     "progressAriaLabel": "Progresso do nível de adesão",
-    "discountRate": "Taxa de desconto"
+    "discountRate": "Taxa de desconto",
+    "checkInTitle": "Check-in diário",
+    "checkInDescription": "A recompensa básica de hoje é de {points} pontos. Check-ins consecutivos podem acrescentar um bônus.",
+    "checkInButton": "Fazer check-in",
+    "checkInPending": "A fazer check-in…",
+    "checkInDoneLabel": "Check-in feito hoje",
+    "checkInReward": "Check-in concluído. Você ganhou {points} pontos.",
+    "checkInAlreadyDone": "Você já fez o check-in de hoje.",
+    "checkInFailed": "Não foi possível fazer o check-in. Tente novamente mais tarde."
   },
   "kicker": "Central de contas",
   "guestTitle": "Faça login para continuar",
@@ -68,55 +53,12 @@
   },
   "tabs": {
     "ariaLabel": "Seções da conta",
-    "referral": "Indique um amigo",
     "points": "Pontos",
     "orders": "Pedidos",
     "wishlist": "Favoritos",
-    "cart": "Carrinho",
-    "addresses": "Endereços"
+    "cart": "Carrinho"
   },
   "memberTitle": "Minha conta",
-  "referral": {
-    "loading": "Carregando seu centro de referência...",
-    "kicker": "Indique um amigo",
-    "title": "Compartilhe seu código de referência",
-    "description": "Compartilhe seu código exclusivo com amigos. Os pontos de registro são adicionados ao saldo regular de pontos da nova conta.",
-    "yourCode": "Seu código de referência",
-    "codeGeneratedNote": "Seu código de indicação exclusivo é gerado automaticamente para esta conta. Os pontos de registro são adicionados ao seu saldo regular de pontos e não são rastreados separadamente.",
-    "copy": "Copiar link de referência",
-    "share": "Convide um amigo",
-    "invitationLink": "Seu link de convite",
-    "copyFailed": "Selecione e copie o link do convite acima para enviá-lo a um amigo.",
-    "copied": "Link de referência copiado",
-    "invited": "Convidado",
-    "successful": "Bem sucedido",
-    "pendingPoints": "Recompensa de indicação pendente",
-    "settledPoints": "Recompensa de indicação liquidada",
-    "registrationPointsRule": "Os pontos {points} são creditados em uma nova conta imediatamente no momento do registro e permanecem pontos regulares.",
-    "ruleSummary": "Receba {points} pontos após a entrega da encomenda e o fim do período de reflexão de {days} dias.",
-    "ruleFallback": "As recompensas seguem as regras atuais do programa de indicações.",
-    "historyKicker": "Atividade",
-    "historyTitle": "Histórico de referências",
-    "empty": "Sua primeira indicação aparecerá aqui.",
-    "newCustomer": "Novo cliente",
-    "disabledTitle": "A central de referência está pausada",
-    "disabledDescription": "Este programa não está disponível no momento. Sua conta e pontos permanecem inalterados.",
-    "signInTitle": "Faça login para ver seu código de referência",
-    "signInDescription": "Seu código de indicação e link de compartilhamento estarão disponíveis após você fazer login.",
-    "signIn": "Faça login",
-    "loadFailed": "Não foi possível carregar os dados de referência.",
-    "awaitingOrder": "Aguardando o primeiro pedido",
-    "status": {
-      "pending": "Pendente",
-      "ordered": "Pedido pago",
-      "vesting": "Esfriando",
-      "settled": "Resolvido",
-      "expired": "Expirado",
-      "revoked": "Revogado",
-      "reversed": "Invertido"
-    },
-    "summaryLabel": "Resumo de recomendações"
-  },
   "wishlist": {
     "eyebrow": "Produtos salvos",
     "title": "Lista de desejos",
@@ -132,7 +74,7 @@
     "loading": "Carregando pedidos...",
     "emptyTitle": "Ainda não há pedidos",
     "emptyDescription": "As compras concluídas aparecerão aqui com os detalhes da entrega.",
-    "item": "item",
+    "item": "Produto",
     "items": "itens",
     "loadingDetail": "Carregando detalhes do pedido...",
     "shippingAddress": "Endereço de entrega",

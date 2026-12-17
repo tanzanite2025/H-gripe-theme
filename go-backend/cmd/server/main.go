@@ -382,14 +382,6 @@ func main() {
 		logger.Info("outbox dispatch scheduler disabled")
 	}
 
-	var referralLifecycleScheduler *scheduler.ReferralLifecycleScheduler
-	if cfg.Worker.ReferralLifecycleEnabled {
-		referralLifecycleScheduler = scheduler.NewReferralLifecycleScheduler(deps.Services.Referral, cfg.Worker, deps.RedisClient)
-		referralLifecycleScheduler.Start(context.Background())
-	} else {
-		logger.Info("referral lifecycle scheduler disabled")
-	}
-
 	var paymentExpirationScheduler *scheduler.PaymentExpirationScheduler
 	if cfg.Worker.PaymentExpirationEnabled {
 		paymentExpirationScheduler = scheduler.NewPaymentExpirationScheduler(deps.Services.Order, cfg.Worker, deps.RedisClient)
@@ -520,9 +512,6 @@ func main() {
 	}
 	if outboxDispatchScheduler != nil {
 		outboxDispatchScheduler.Stop()
-	}
-	if referralLifecycleScheduler != nil {
-		referralLifecycleScheduler.Stop()
 	}
 	if paymentExpirationScheduler != nil {
 		paymentExpirationScheduler.Stop()

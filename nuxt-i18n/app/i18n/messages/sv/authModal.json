@@ -11,9 +11,6 @@
     "username": "Användarnamn",
     "email": "E-post",
     "password": "Lösenord",
-    "referralCode": "Referenskod (valfritt)",
-    "referralCodePlaceholder": "Ange en väns hänvisningskod",
-    "referralCodeHint": "Koden tillämpas när du loggar in efter registrering.",
     "rememberMe": "Kom ihåg mig"
   },
   "actions": {

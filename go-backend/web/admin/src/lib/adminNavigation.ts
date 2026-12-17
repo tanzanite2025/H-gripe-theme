@@ -36,7 +36,6 @@ import {
   Truck,
   Type,
   Users,
-  UsersRound,
   Waypoints,
   Zap,
 } from '@lucide/vue'
@@ -459,7 +458,6 @@ export const adminNavigationItems: AdminNavigationItem[] = [
       { id: 'marketing-loyalty-rules', path: '/marketing/loyalty/rules', routeName: 'MarketingLoyaltyRules', label: '积分规则', permission: 'marketing:view' },
       { id: 'marketing-levels', path: '/marketing/levels', routeName: 'MarketingLevels', label: '会员等级', permission: 'marketing:view' },
       { id: 'marketing-promotion-risk', path: '/marketing/risk', routeName: 'MarketingPromotionRisk', label: '优惠风险', icon: ShieldAlert, permission: 'marketing:view' },
-      { id: 'marketing-referrals', path: '/marketing/referrals', routeName: 'MarketingReferrals', label: '推荐裂变台账', icon: UsersRound, permission: 'marketing:view' },
       { id: 'marketing-subscriptions', path: '/marketing/subscriptions', routeName: 'MarketingSubscriptions', label: '邮件订阅', permission: 'subscription:view' },
     ],
   },

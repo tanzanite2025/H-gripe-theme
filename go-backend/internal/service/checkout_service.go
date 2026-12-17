@@ -19,15 +19,13 @@ import (
 )
 
 type CheckoutService struct {
-	productRepo         *repository.ProductRepository
-	couponRepo          *repository.CouponRepository
-	taxRateService      *TaxRateService
-	loyaltyRepo         *repository.LoyaltyRepository
-	referralRepo        *repository.ReferralRepository
-	referralProgramRepo *repository.ReferralProgramRepository
-	shippingService     *ShippingService
-	currencyPolicy      *CurrencyPolicyService
-	exchangeRates       *repository.ExchangeRateRepository
+	productRepo     *repository.ProductRepository
+	couponRepo      *repository.CouponRepository
+	taxRateService  *TaxRateService
+	loyaltyRepo     *repository.LoyaltyRepository
+	shippingService *ShippingService
+	currencyPolicy  *CurrencyPolicyService
+	exchangeRates   *repository.ExchangeRateRepository
 }
 
 type CheckoutQuoteInput struct {
@@ -61,16 +59,14 @@ type CheckoutQuote struct {
 }
 
 type checkoutRepositories struct {
-	productRepo         *repository.ProductRepository
-	couponRepo          *repository.CouponRepository
-	taxRateRepository   *repository.TaxRateRepository
-	loyaltyRepo         *repository.LoyaltyRepository
-	referralRepo        *repository.ReferralRepository
-	referralProgramRepo *repository.ReferralProgramRepository
-	shippingService     *ShippingService
-	currencyPolicy      *CurrencyPolicyService
-	exchangeRates       *repository.ExchangeRateRepository
-	lockCoupon          bool
+	productRepo       *repository.ProductRepository
+	couponRepo        *repository.CouponRepository
+	taxRateRepository *repository.TaxRateRepository
+	loyaltyRepo       *repository.LoyaltyRepository
+	shippingService   *ShippingService
+	currencyPolicy    *CurrencyPolicyService
+	exchangeRates     *repository.ExchangeRateRepository
+	lockCoupon        bool
 }
 
 func NewCheckoutService(
@@ -104,24 +100,14 @@ func (s *CheckoutService) ConfigureExchangeRateRepository(repo *repository.Excha
 	}
 }
 
-func (s *CheckoutService) ConfigureReferralRepositories(referralRepo *repository.ReferralRepository, programRepo *repository.ReferralProgramRepository) {
-	if s == nil {
-		return
-	}
-	s.referralRepo = referralRepo
-	s.referralProgramRepo = programRepo
-}
-
 func (s *CheckoutService) Quote(input CheckoutQuoteInput) (*CheckoutQuote, error) {
 	return s.quote(input, checkoutRepositories{
-		productRepo:         s.productRepo,
-		couponRepo:          s.couponRepo,
-		loyaltyRepo:         s.loyaltyRepo,
-		shippingService:     s.shippingService,
-		currencyPolicy:      s.currencyPolicy,
-		exchangeRates:       s.exchangeRates,
-		referralRepo:        s.referralRepo,
-		referralProgramRepo: s.referralProgramRepo,
+		productRepo:     s.productRepo,
+		couponRepo:      s.couponRepo,
+		loyaltyRepo:     s.loyaltyRepo,
+		shippingService: s.shippingService,
+		currencyPolicy:  s.currencyPolicy,
+		exchangeRates:   s.exchangeRates,
 	})
 }
 
@@ -138,16 +124,14 @@ func (s *CheckoutService) QuoteWithRepositories(input CheckoutQuoteInput, repos 
 		}
 	}
 	return s.quote(input, checkoutRepositories{
-		productRepo:         repos.Product,
-		couponRepo:          repos.Coupon,
-		taxRateRepository:   repos.TaxRate,
-		loyaltyRepo:         repos.Loyalty,
-		shippingService:     shippingService,
-		currencyPolicy:      NewCurrencyPolicyService(repos.Setting),
-		exchangeRates:       repos.ExchangeRate,
-		referralRepo:        repos.Referral,
-		referralProgramRepo: repos.ReferralProgram,
-		lockCoupon:          true,
+		productRepo:       repos.Product,
+		couponRepo:        repos.Coupon,
+		taxRateRepository: repos.TaxRate,
+		loyaltyRepo:       repos.Loyalty,
+		shippingService:   shippingService,
+		currencyPolicy:    NewCurrencyPolicyService(repos.Setting),
+		exchangeRates:     repos.ExchangeRate,
+		lockCoupon:        true,
 	})
 }
 

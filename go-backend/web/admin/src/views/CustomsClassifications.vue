@@ -67,19 +67,14 @@
     />
 
     <ProductEditorDialog
+      v-if="productForm.product_type !== 'carbon_rim' && productForm.product_type !== 'carbon_spoke'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
       :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
-      :form="productForm"
+      :form="customsProductEditorForm"
       :errors="formErrors"
-      :schwalbe-tire-catalog-items="schwalbeTireCatalogItems"
-      :schwalbe-tire-catalog-loading="schwalbeTireCatalogLoading"
-      :schwalbe-tire-catalog-error="schwalbeTireCatalogError"
-      :selected-schwalbe-tire-article-no="selectedSchwalbeTireArticleNo"
       :brands="brands"
-      :carbon-rim-system-category-display-path="carbonRimSystemCategoryDisplayPath"
-      :bicycle-tire-system-category-display-path="bicycleTireSystemCategoryDisplayPath"
       :brand-select-value="brandSelectValue"
       :default-variant-index="defaultVariantIndex"
       :shipping-templates="shippingTemplates"
@@ -93,8 +88,76 @@
       :language-options="languageOptions"
       @submit="submitForm"
       @clear-error="clearFieldError"
-      @schwalbe-tire-model-select="setSchwalbeTireCatalogModel"
-      @retry-schwalbe-tire-catalog="fetchSchwalbeTireCatalog"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+    />
+
+    <CarbonRimDedicatedProductEditorDialog
+      v-if="productForm.product_type === 'carbon_rim'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
+      :submitting="submitting"
+      :form="carbonRimProductEditorForm"
+      :errors="formErrors"
+      :carbon-rim-system-category-display-path="carbonRimSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="editorAfterSalesTemplates"
+      :packaging-templates="editorPackagingTemplates"
+      :customs-classifications="activeCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+    />
+
+    <CarbonSpokeDedicatedProductEditorDialog
+      v-if="productForm.product_type === 'carbon_spoke'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
+      :submitting="submitting"
+      :form="carbonSpokeProductEditorForm"
+      :errors="formErrors"
+      :carbon-spoke-system-category-display-path="carbonSpokeSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="editorAfterSalesTemplates"
+      :packaging-templates="editorPackagingTemplates"
+      :customs-classifications="activeCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
       @product-brand-select="setProductBrand"
       @product-information-template-select="setProductInformationTemplate"
       @customs-classification-select="handleCustomsClassificationSelect"
@@ -130,6 +193,11 @@ import CustomsLookupDialog from '@/components/admin/customs/CustomsLookupDialog.
 import CustomsProductCoveragePanel from '@/components/admin/customs/CustomsProductCoveragePanel.vue'
 import CustomsTemplatePanel from '@/components/admin/customs/CustomsTemplatePanel.vue'
 import ProductEditorDialog from '@/components/admin/product/ProductEditorDialog.vue'
+import CarbonRimDedicatedProductEditorDialog from '@/components/admin/product/CarbonRimDedicatedProductEditorDialog.vue'
+import CarbonSpokeDedicatedProductEditorDialog from '@/components/admin/product/CarbonSpokeDedicatedProductEditorDialog.vue'
+import type { ProductFormRecord } from '@/modules/product/productEditorTypes'
+import type { CarbonRimDedicatedProductEditorForm } from '@/modules/product/carbonRimDedicatedProductEditorTypes'
+import type { CarbonSpokeDedicatedProductEditorForm } from '@/modules/product/carbonSpokeDedicatedProductEditorTypes'
 import { Button } from '@/components/ui/button'
 import { useCustomsClassificationCenter } from '@/composables/customs/useCustomsClassificationCenter'
 import { useProductEditor } from '@/composables/product/useProductEditor'
@@ -210,10 +278,6 @@ const statItems = computed(() => [
 ])
 
 const {
-  schwalbeTireCatalogItems,
-  schwalbeTireCatalogLoading,
-  schwalbeTireCatalogError,
-  selectedSchwalbeTireArticleNo,
   dialogVisible,
   dialogMode,
   submitting,
@@ -238,17 +302,19 @@ const {
   removeVariant,
   setDefaultVariant,
   setVariantActive,
-  setSchwalbeTireCatalogModel,
-  fetchSchwalbeTireCatalog,
   showEditDialog,
   carbonRimSystemCategoryDisplayPath,
-  bicycleTireSystemCategoryDisplayPath,
+  carbonSpokeSystemCategoryDisplayPath,
   productEditorSuccessfulSaveRevision,
   submitForm,
 } = useProductEditor({
   refreshProducts: refreshWorkbench,
   defaultLocale: supportedLanguages.defaultLocale,
 })
+
+const customsProductEditorForm = computed(() => productForm as ProductFormRecord)
+const carbonRimProductEditorForm = computed(() => productForm as unknown as CarbonRimDedicatedProductEditorForm)
+const carbonSpokeProductEditorForm = computed(() => productForm as unknown as CarbonSpokeDedicatedProductEditorForm)
 
 const activeCustomsClassifications = computed(() => activeCustomsTemplates.value)
 

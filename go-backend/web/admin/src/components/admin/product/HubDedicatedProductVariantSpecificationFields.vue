@@ -40,12 +40,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { refreshProductRidingUseChoices, useProductRidingUseCatalog } from '@/modules/product/productRidingUseCatalog'
 import { synchronizeHubVariantPositionsForSalesUnit } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
 import type { HubVariantSpecificationForm } from '@/modules/product/hubDedicatedProductSpecificationFormValuesAndValidation'
-import type { ProductVariantForm } from '@/modules/product/productEditorTypes'
+import type { HubDedicatedProductVariantForm } from '@/modules/product/hubDedicatedProductEditorTypes'
 import HubSalesVariantPositionMechanicalSpecificationFields from './HubSalesVariantPositionMechanicalSpecificationFields.vue'
 
 const props = withDefaults(defineProps<{
   specification: HubVariantSpecificationForm
-  variant: ProductVariantForm
+  variant: HubDedicatedProductVariantForm
   persisted?: boolean
   locked?: boolean
 }>(), { persisted: false, locked: false })

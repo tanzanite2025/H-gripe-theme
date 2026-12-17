@@ -11,9 +11,6 @@
     "username": "ユーザー名",
     "email": "電子メール",
     "password": "パスワード",
-    "referralCode": "紹介コード（オプション）",
-    "referralCodePlaceholder": "友達の紹介コードを入力してください",
-    "referralCodeHint": "コードは登録後のサインイン時に適用されます。",
     "rememberMe": "私を覚えていてください"
   },
   "actions": {

@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "Bahagian keahlian",
+    "myInfo": "Maklumat saya",
+    "levers": "Manfaat",
+    "exchange": "Tebus"
   },
   "points": {
-    "unit": "pts"
+    "unit": "mata"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "Kadar diskaun"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "Kupon",
+  "pointCards": "Kad mata",
+  "viewAll": "Lihat semua"
 }

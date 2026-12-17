@@ -347,7 +347,7 @@ func (h *VisitorProfileHandler) UnblockVisitorProfileIP(c *gin.Context) {
 	response.Success(c, gin.H{"rule": rule})
 }
 
-// CleanupExpiredVisitorProfiles applies the configured retention status fields.
+// CleanupExpiredVisitorProfiles physically deletes visitor profiles inactive for 30 days.
 func (h *VisitorProfileHandler) CleanupExpiredVisitorProfiles(c *gin.Context) {
 	if h.visitorProfileService == nil {
 		apierror.RespondInternalError(c, errors.New("visitor profile service is not configured"))

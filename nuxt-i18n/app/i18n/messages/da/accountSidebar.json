@@ -1,24 +1,5 @@
 {
   "ariaLabel": "Konto sidebjælke",
-  "addresses": {
-    "eyebrow": "Forsendelsesdetaljer",
-    "title": "Adresse",
-    "boundary": "Dette redigerer den aktuelle leveringsadresse til kassen. En vedvarende kontoadressebog bør oprette forbindelse til én backend-kilde senere.",
-    "saveToCheckout": "Bruges til kassen",
-    "saved": "Forsendelsesadresse til kassen er opdateret",
-    "fields": {
-      "name": "Navn",
-      "phone": "Telefon",
-      "address": "Adresse",
-      "city": "By",
-      "state": "Region / provins",
-      "zip": "Postnummer",
-      "country": "Land",
-      "selectStateProvince": "Vælg region / provins",
-      "selectCountryFirst": "Vælg først et land",
-      "selectCountry": "Vælg land"
-    }
-  },
   "cart": {
     "eyebrow": "Klar til at betale",
     "title": "Vogn"
@@ -43,10 +24,6 @@
     "cart": {
       "title": "Vogn",
       "desc": "Gennemgå produkter og køb hurtigere"
-    },
-    "addresses": {
-      "title": "adresser",
-      "desc": "Forbered forsendelsesoplysninger til kassen"
     }
   },
   "points": {
@@ -55,7 +32,15 @@
     "viewFull": "Medlemscenter",
     "unit": "point",
     "progressAriaLabel": "Fremskridt for medlemsniveau",
-    "discountRate": "Rabatprocent"
+    "discountRate": "Rabatprocent",
+    "checkInTitle": "Dagligt check-in",
+    "checkInDescription": "Dagens grundbelønning er {points} point. Sammenhængende dage kan give en ekstra bonus.",
+    "checkInButton": "Tjek ind",
+    "checkInPending": "Tjekker ind…",
+    "checkInDoneLabel": "Tjekket ind i dag",
+    "checkInReward": "Dagens check-in gav {points} point.",
+    "checkInAlreadyDone": "Du har allerede tjekket ind i dag.",
+    "checkInFailed": "Check-in mislykkedes. Prøv igen senere."
   },
   "kicker": "Konto Hub",
   "guestTitle": "Log ind for at fortsætte",
@@ -68,55 +53,12 @@
   },
   "tabs": {
     "ariaLabel": "Kontosektioner",
-    "referral": "Henvis en ven",
     "points": "Point",
     "orders": "Ordrer",
     "wishlist": "Ønskeliste",
-    "cart": "Kurv",
-    "addresses": "Adresser"
+    "cart": "Kurv"
   },
   "memberTitle": "Min konto",
-  "referral": {
-    "loading": "Indlæser dit henvisningscenter...",
-    "kicker": "Henvis en ven",
-    "title": "Del din henvisningskode",
-    "description": "Del din unikke kode med venner. Registreringspoint lægges til den nye kontos almindelige pointsaldo.",
-    "yourCode": "Din henvisningskode",
-    "codeGeneratedNote": "Din unikke henvisningskode genereres automatisk for denne konto. Registreringspoint føjes til din almindelige pointsaldo og spores ikke separat.",
-    "copy": "Kopiér henvisningslinket",
-    "share": "Inviter en ven",
-    "invitationLink": "Dit invitationslink",
-    "copyFailed": "Vælg og kopier invitationslinket ovenfor for at sende det til en ven.",
-    "copied": "Henvisningslinket er kopieret",
-    "invited": "Inviteret",
-    "successful": "Vellykket",
-    "pendingPoints": "Afventer henvisningsbelønning",
-    "settledPoints": "Afgjort referencebelønning",
-    "registrationPointsRule": "{points} point krediteres en ny konto umiddelbart ved registrering og forbliver almindelige point.",
-    "ruleSummary": "Få {points} point, når ordren er leveret, og fortrydelsesfristen på {days} dage er udløbet.",
-    "ruleFallback": "Belønninger følger de nuværende regler for henvisningsprogram.",
-    "historyKicker": "Aktivitet",
-    "historyTitle": "Henvisningshistorik",
-    "empty": "Din første henvisning vises her.",
-    "newCustomer": "Ny kunde",
-    "disabledTitle": "Henvisningscenteret er sat på pause",
-    "disabledDescription": "Dette program er ikke tilgængeligt lige nu. Din konto og dine point forbliver uændrede.",
-    "signInTitle": "Log ind for at se din henvisningskode",
-    "signInDescription": "Din henvisningskode og delelink er tilgængelige, når du logger ind.",
-    "signIn": "Log ind",
-    "loadFailed": "Henvisningsdata kunne ikke indlæses.",
-    "awaitingOrder": "Afventer første ordre",
-    "status": {
-      "pending": "Afventer",
-      "ordered": "Ordre betalt",
-      "vesting": "Afkøling",
-      "settled": "Afgjort",
-      "expired": "Udløbet",
-      "revoked": "Tilbagekaldt",
-      "reversed": "Omvendt"
-    },
-    "summaryLabel": "Invitationsoversigt"
-  },
   "wishlist": {
     "eyebrow": "Gemte produkter",
     "title": "Ønskeliste",

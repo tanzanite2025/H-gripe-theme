@@ -11,9 +11,6 @@
     "username": "Nome utente",
     "email": "E-mail",
     "password": "Parola d'ordine",
-    "referralCode": "Codice di riferimento (facoltativo)",
-    "referralCodePlaceholder": "Inserisci il codice di riferimento di un amico",
-    "referralCodeHint": "Il codice viene applicato quando accedi dopo la registrazione.",
     "rememberMe": "Ricordati di me"
   },
   "actions": {

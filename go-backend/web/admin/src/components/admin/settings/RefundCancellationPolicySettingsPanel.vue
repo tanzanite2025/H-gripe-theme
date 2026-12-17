@@ -15,7 +15,8 @@
           @update:model-value="emit('locale-change', $event)"
         />
         <div class="text-[14px] text-muted-foreground">
-          <span v-if="fallback">当前语言尚未单独配置，正在编辑英文默认内容的副本。</span>
+          <span v-if="fallback && locale === 'zh_cn'">当前语言尚未单独配置，已预置简体中文内容。保存后将在前台生效。</span>
+          <span v-else-if="fallback">当前语言尚未单独配置，正在编辑英文默认内容的副本。</span>
           <span v-else>当前语言已配置独立内容。</span>
         </div>
       </div>

@@ -1,6 +1,5 @@
 import { useNuxtApp, useState } from 'nuxt/app'
 import { computed } from 'vue'
-import { ApiRequestError, type ApiRequestInit } from '~/composables/useApiRequest'
 import { hasBrowserCookie } from '~/utils/browserCookies'
 
 interface LoginPayload {
@@ -25,7 +24,6 @@ interface RegisterPayload {
   password: string
   corporate_website?: string
   profile?: RegisterProfile
-  referralCode?: string
 }
 
 interface AuthUser {
@@ -62,40 +60,10 @@ export function useAuth() {
   const user = useState<AuthUser | null>('auth-user', () => null)
   const loading = useState<boolean>('auth-loading', () => false)
   const error = useState<string | null>('auth-error', () => null)
-  const referralBindingError = useState<string | null>('auth-referral-binding-error', () => null)
-  // Keep a manually entered code across the registration -> login hand-off.
-  // The register endpoint intentionally does not create a session, so the
-  // code is bound after the user completes their first login.
-  const pendingReferralCode = useState<string>('auth-pending-referral-code', () => '')
   const initialized = useState<boolean>('auth-initialized', () => false)
   const sessionVersion = useState<number>('auth-session-version', () => 0)
   const logoutInFlight = useState<boolean>('auth-logout-in-flight', () => false)
   const isAuthenticated = computed(() => !!user.value)
-
-  const bindPendingReferral = async () => {
-    referralBindingError.value = null
-    const manualCode = pendingReferralCode.value.trim()
-    try {
-      const init: ApiRequestInit = {
-        method: 'POST',
-        headers: { 'Accept': 'application/json' }
-      }
-      if (manualCode) {
-        init.headers = { 'Accept': 'application/json', 'Content-Type': 'application/json' }
-        init.body = JSON.stringify({ referral_code: manualCode })
-      }
-      await request('/customer/referral/bind', init, 'Unable to apply referral attribution')
-      pendingReferralCode.value = ''
-    } catch (err) {
-      if (err instanceof ApiRequestError && err.code === 'referral_attribution_missing') {
-        return
-      }
-      pendingReferralCode.value = ''
-      referralBindingError.value = err instanceof Error
-        ? err.message
-        : 'Unable to apply referral attribution'
-    }
-  }
 
   const ensureSession = async (force = false) => {
     if (logoutInFlight.value) {
@@ -176,7 +144,6 @@ export function useAuth() {
       const responsePayload = unwrapData<{ token?: string, user?: AuthUser }>(response)
       const data = responsePayload?.user || null
       user.value = data
-      await bindPendingReferral()
       return data
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Login failed'
@@ -191,8 +158,6 @@ export function useAuth() {
     sessionVersion.value += 1
     loading.value = true
     error.value = null
-    pendingReferralCode.value = String(registration.referralCode || '').trim()
-
     try {
       const response = await request<{ message?: string, user?: AuthUser } | { data?: { message?: string, user?: AuthUser } }>(
         '/auth/register',
@@ -268,7 +233,6 @@ export function useAuth() {
       const payload = unwrapData<{ token?: string, user?: AuthUser }>(response)
       const data = payload?.user || null
       user.value = data
-      await bindPendingReferral()
       return data
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Google login failed'
@@ -290,7 +254,6 @@ export function useAuth() {
     user,
     loading,
     error,
-    referralBindingError,
     initialized,
     isAuthenticated,
     isAgent,

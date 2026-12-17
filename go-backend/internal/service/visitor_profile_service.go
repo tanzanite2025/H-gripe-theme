@@ -17,15 +17,13 @@ import (
 )
 
 type VisitorProfileService struct {
-	visitorRepo            *repository.VisitorProfileRepository
-	globalIPBlockService   *GlobalIPBlockService
-	ipAddressRetentionDays int
+	visitorRepo          *repository.VisitorProfileRepository
+	globalIPBlockService *GlobalIPBlockService
 }
 
 func NewVisitorProfileService(visitorRepo *repository.VisitorProfileRepository) *VisitorProfileService {
 	return &VisitorProfileService{
-		visitorRepo:            visitorRepo,
-		ipAddressRetentionDays: 30,
+		visitorRepo: visitorRepo,
 	}
 }
 
@@ -39,13 +37,6 @@ func (s *VisitorProfileService) ConfigureGlobalIPBlockService(blockService *Glob
 		return
 	}
 	s.globalIPBlockService = blockService
-}
-
-func (s *VisitorProfileService) ConfigureIPAddressRetentionDays(retentionDays int) {
-	if s == nil || retentionDays <= 0 {
-		return
-	}
-	s.ipAddressRetentionDays = retentionDays
 }
 
 func (s *VisitorProfileService) ConfigureIPBlockAuditRecorderFactory(factory IPBlockAuditRecorderFactory) {
@@ -69,7 +60,7 @@ const (
 	VisitorProfileQualityAccount         = 20
 )
 
-const activeAnonymousProfileRetention = 180 * 24 * time.Hour
+const visitorProfileRetentionPeriod = 30 * 24 * time.Hour
 
 type VisitorProfileTouchInput struct {
 	UserID                     *uint
@@ -154,9 +145,7 @@ type VisitorProfileStats struct {
 }
 
 type VisitorProfileRetentionCleanupResult struct {
-	DeletedCandidates         int64     `json:"deleted_candidates"`
-	ArchivedAnonymous         int64     `json:"archived_anonymous"`
-	ClearedIPAddresses        int64     `json:"cleared_ip_addresses"`
+	DeletedProfiles           int64     `json:"deleted_profiles"`
 	TotalChanged              int64     `json:"total_changed"`
 	CleanupReferenceTimestamp time.Time `json:"cleanup_reference_timestamp"`
 }
@@ -345,7 +334,7 @@ func (s *VisitorProfileService) touch(input VisitorProfileTouchInput, meaningful
 		if meaningful {
 			applyMeaningfulVisitorProfileTouch(profile, input)
 		} else {
-			applyCandidateVisitorProfileTouch(profile, input)
+			applyCandidateVisitorProfileTouch(profile)
 		}
 		if err := s.visitorRepo.Create(profile); err != nil {
 			return nil, err
@@ -487,30 +476,15 @@ func (s *VisitorProfileService) CleanupExpiredProfiles(now time.Time) (VisitorPr
 		now = now.UTC()
 	}
 
-	deletedCandidates, err := s.visitorRepo.DeleteExpiredCandidates(now)
-	if err != nil {
-		return VisitorProfileRetentionCleanupResult{}, err
-	}
-
-	archivedAnonymous, err := s.visitorRepo.ArchiveExpiredAnonymousProfiles(now)
-	if err != nil {
-		return VisitorProfileRetentionCleanupResult{}, err
-	}
-
-	retentionDays := s.ipAddressRetentionDays
-	if retentionDays <= 0 {
-		retentionDays = 30
-	}
-	clearedIPAddresses, err := s.visitorRepo.ClearExpiredRetainedIPAddresses(now, retentionDays)
+	deletionCutoff := now.Add(-visitorProfileRetentionPeriod)
+	deletedProfiles, err := s.visitorRepo.DeleteVisitorProfilesLastSeenOnOrBefore(deletionCutoff)
 	if err != nil {
 		return VisitorProfileRetentionCleanupResult{}, err
 	}
 
 	return VisitorProfileRetentionCleanupResult{
-		DeletedCandidates:         deletedCandidates,
-		ArchivedAnonymous:         archivedAnonymous,
-		ClearedIPAddresses:        clearedIPAddresses,
-		TotalChanged:              deletedCandidates + archivedAnonymous + clearedIPAddresses,
+		DeletedProfiles:           deletedProfiles,
+		TotalChanged:              deletedProfiles,
 		CleanupReferenceTimestamp: now,
 	}, nil
 }
@@ -634,15 +608,13 @@ func applyVisitorProfileTouch(profile *visitor.Profile, input VisitorProfileTouc
 		profile.UserAgentHash = stableVisitorHash(input.UserAgent)
 	}
 	profile.LastSeenAt = input.SeenAt
+	retentionUntil := input.SeenAt.Add(visitorProfileRetentionPeriod)
+	profile.RetentionUntil = &retentionUntil
 }
 
-func applyCandidateVisitorProfileTouch(profile *visitor.Profile, input VisitorProfileTouchInput) {
+func applyCandidateVisitorProfileTouch(profile *visitor.Profile) {
 	if strings.TrimSpace(profile.ProfileStatus) == "" {
 		profile.ProfileStatus = visitor.ProfileStatusCandidate
-	}
-	if profile.RetentionUntil == nil {
-		retentionUntil := input.SeenAt.Add(14 * 24 * time.Hour)
-		profile.RetentionUntil = &retentionUntil
 	}
 }
 
@@ -679,11 +651,7 @@ func applyMeaningfulVisitorProfileTouch(profile *visitor.Profile, input VisitorP
 	lastSeen := seenAt
 	profile.LastMeaningfulSeenAt = &lastSeen
 
-	if profile.UserID != nil && *profile.UserID > 0 {
-		profile.RetentionUntil = nil
-		return
-	}
-	retentionUntil := seenAt.Add(activeAnonymousProfileRetention)
+	retentionUntil := seenAt.Add(visitorProfileRetentionPeriod)
 	profile.RetentionUntil = &retentionUntil
 }
 
@@ -856,11 +824,20 @@ func visitorProfileSnapshot(profile visitor.Profile) VisitorProfileSnapshot {
 		LastMeaningfulAction:              strings.TrimSpace(profile.LastMeaningfulAction),
 		FirstMeaningfulSeenAt:             profile.FirstMeaningfulSeenAt,
 		LastMeaningfulSeenAt:              profile.LastMeaningfulSeenAt,
-		RetentionUntil:                    profile.RetentionUntil,
+		RetentionUntil:                    visitorProfileRetentionUntil(profile.LastSeenAt),
 		LastSeenAt:                        profile.LastSeenAt,
 		CreatedAt:                         profile.CreatedAt,
 		UpdatedAt:                         profile.UpdatedAt,
 	}
+}
+
+func visitorProfileRetentionUntil(lastSeenAt time.Time) *time.Time {
+	if lastSeenAt.IsZero() {
+		return nil
+	}
+
+	retentionUntil := lastSeenAt.Add(visitorProfileRetentionPeriod)
+	return &retentionUntil
 }
 
 func maskVisitorProfileIPAddress(value string) string {

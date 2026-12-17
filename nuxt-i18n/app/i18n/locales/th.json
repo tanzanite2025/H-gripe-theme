@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "แถบด้านข้างบัญชี",
-    "addresses": {
-      "eyebrow": "รายละเอียดการจัดส่ง",
-      "title": "ที่อยู่",
-      "boundary": "การดำเนินการนี้จะแก้ไขที่อยู่สำหรับจัดส่งในการชำระเงินปัจจุบัน สมุดที่อยู่บัญชีถาวรควรเชื่อมต่อกับแหล่งแบ็กเอนด์แหล่งเดียวในภายหลัง",
-      "saveToCheckout": "ใช้สำหรับชำระเงิน",
-      "saved": "อัปเดตที่อยู่จัดส่งของการชำระเงินแล้ว",
-      "fields": {
-        "name": "ชื่อ",
-        "phone": "หมายเลขโทรศัพท์",
-        "address": "ที่อยู่",
-        "city": "เมือง",
-        "state": "รัฐ / จังหวัด",
-        "zip": "รหัสไปรษณีย์",
-        "country": "ประเทศ",
-        "selectStateProvince": "เลือกรัฐ / จังหวัด",
-        "selectCountryFirst": "โปรดเลือกประเทศก่อน",
-        "selectCountry": "เลือกประเทศ"
-      }
-    },
     "cart": {
       "eyebrow": "พร้อมจ่ายเงิน",
       "title": "รถเข็น"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "รถเข็น",
         "desc": "ตรวจสอบผลิตภัณฑ์และชำระเงินเร็วขึ้น"
-      },
-      "addresses": {
-        "title": "ที่อยู่",
-        "desc": "เตรียมรายละเอียดการจัดส่งเพื่อชำระเงิน"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "ศูนย์สมาชิก",
       "unit": "คะแนน",
       "progressAriaLabel": "ความคืบหน้าระดับสมาชิก",
-      "discountRate": "อัตราส่วนลด"
+      "discountRate": "อัตราส่วนลด",
+      "checkInTitle": "เช็คอินรายวัน",
+      "checkInDescription": "รางวัลพื้นฐานวันนี้คือ {points} คะแนน การเช็คอินต่อเนื่องอาจได้รับโบนัสเพิ่มเติม",
+      "checkInButton": "เช็คอิน",
+      "checkInPending": "กำลังเช็คอิน…",
+      "checkInDoneLabel": "เช็คอินวันนี้แล้ว",
+      "checkInReward": "เช็คอินสำเร็จ คุณได้รับ {points} คะแนน",
+      "checkInAlreadyDone": "วันนี้คุณเช็คอินแล้ว",
+      "checkInFailed": "เช็คอินไม่สำเร็จ โปรดลองอีกครั้งภายหลัง"
     },
     "kicker": "ศูนย์บัญชี",
     "guestTitle": "ลงชื่อเข้าใช้เพื่อดำเนินการต่อ",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "ส่วนบัญชี",
-      "referral": "แนะนำเพื่อน",
       "points": "คะแนน",
       "orders": "คำสั่งซื้อ",
       "wishlist": "รายการโปรด",
-      "cart": "ตะกร้า",
-      "addresses": "ที่อยู่"
+      "cart": "ตะกร้า"
     },
     "memberTitle": "บัญชีของฉัน",
-    "referral": {
-      "loading": "กำลังโหลดศูนย์อ้างอิงของคุณ...",
-      "kicker": "แนะนำเพื่อน",
-      "title": "แบ่งปันรหัสอ้างอิงของคุณ",
-      "description": "แบ่งปันรหัสเฉพาะของคุณกับเพื่อน ๆ คะแนนการลงทะเบียนจะถูกเพิ่มไปยังยอดคะแนนปกติของบัญชีใหม่",
-      "yourCode": "รหัสอ้างอิงของคุณ",
-      "codeGeneratedNote": "รหัสอ้างอิงเฉพาะของคุณถูกสร้างขึ้นโดยอัตโนมัติสำหรับบัญชีนี้ คะแนนการลงทะเบียนจะถูกเพิ่มเข้าไปในยอดคะแนนปกติของคุณและจะไม่ถูกติดตามแยกกัน",
-      "copy": "คัดลอกลิงก์อ้างอิง",
-      "share": "ชวนเพื่อน",
-      "invitationLink": "ลิงค์คำเชิญของคุณ",
-      "copyFailed": "เลือกและคัดลอกลิงก์คำเชิญด้านบนเพื่อส่งให้เพื่อน",
-      "copied": "คัดลอกลิงก์ผู้อ้างอิงแล้ว",
-      "invited": "เชิญ",
-      "successful": "ประสบความสำเร็จ",
-      "pendingPoints": "รางวัลผู้อ้างอิงที่รอดำเนินการ",
-      "settledPoints": "ตัดสินรางวัลผู้อ้างอิงแล้ว",
-      "registrationPointsRule": "คะแนน {points} จะถูกโอนเข้าบัญชีใหม่ทันทีที่ลงทะเบียน และยังคงเป็นคะแนนปกติ",
-      "ruleSummary": "รับ {points} คะแนนหลังจากจัดส่งคำสั่งซื้อและสิ้นสุดระยะเวลารอ {days} วัน",
-      "ruleFallback": "รางวัลเป็นไปตามกฎของโปรแกรมการอ้างอิงปัจจุบัน",
-      "historyKicker": "กิจกรรม",
-      "historyTitle": "ประวัติการอ้างอิง",
-      "empty": "ผู้อ้างอิงคนแรกของคุณจะปรากฏที่นี่",
-      "newCustomer": "ลูกค้าใหม่",
-      "disabledTitle": "ศูนย์อ้างอิงถูกหยุดชั่วคราว",
-      "disabledDescription": "โปรแกรมนี้ไม่สามารถใช้ได้ในขณะนี้ บัญชีและคะแนนของคุณยังคงไม่เปลี่ยนแปลง",
-      "signInTitle": "ลงชื่อเข้าใช้เพื่อดูรหัสอ้างอิงของคุณ",
-      "signInDescription": "รหัสอ้างอิงและลิงก์การแชร์ของคุณจะใช้งานได้หลังจากที่คุณลงชื่อเข้าใช้",
-      "signIn": "เข้าสู่ระบบ",
-      "loadFailed": "ไม่สามารถโหลดข้อมูลการอ้างอิงได้",
-      "awaitingOrder": "รอออเดอร์แรกอยู่ครับ",
-      "status": {
-        "pending": "รอดำเนินการ",
-        "ordered": "สั่งจ่ายแล้ว",
-        "vesting": "ระบายความร้อนออก",
-        "settled": "ตัดสินแล้ว",
-        "expired": "หมดอายุแล้ว",
-        "revoked": "เพิกถอนแล้ว",
-        "reversed": "ย้อนกลับ"
-      },
-      "summaryLabel": "สรุปการแนะนำเพื่อน"
-    },
     "wishlist": {
       "eyebrow": "สินค้าที่บันทึกไว้",
       "title": "สิ่งที่ปรารถนา",
@@ -213,9 +155,6 @@
       "username": "ชื่อผู้ใช้",
       "email": "อีเมล",
       "password": "รหัสผ่าน",
-      "referralCode": "รหัสอ้างอิง (ไม่บังคับ)",
-      "referralCodePlaceholder": "ป้อนรหัสอ้างอิงของเพื่อน",
-      "referralCodeHint": "รหัสจะถูกใช้เมื่อคุณลงชื่อเข้าใช้หลังจากการลงทะเบียน",
       "rememberMe": "จำฉันไว้"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "ส่วนสมาชิก",
+      "myInfo": "ข้อมูลของฉัน",
+      "levers": "สิทธิประโยชน์",
+      "exchange": "แลกคะแนน"
     },
     "points": {
-      "unit": "pts"
+      "unit": "คะแนน"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "อัตราส่วนลด"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "คูปอง",
+    "pointCards": "บัตรคะแนน",
+    "viewAll": "ดูทั้งหมด"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "โปรไฟล์",
+    "fullName": "ชื่อเต็ม",
+    "company": "บริษัท",
+    "country": "ประเทศ/ภูมิภาค",
+    "phone": "โทรศัพท์"
   },
   "quickBuy": {
     "stepsAriaLabel": "ขั้นตอนซื้อด่วน",
@@ -1757,8 +1695,8 @@
     "login": "เข้าสู่ระบบ",
     "logout": "ออกจากระบบ",
     "points": "คะแนน: {count}",
-    "memberCenter": "Member Center",
-    "closeLogin": "Close Login"
+    "memberCenter": "ศูนย์สมาชิก",
+    "closeLogin": "ปิดการเข้าสู่ระบบ"
   },
   "warranty": {
     "errors": {

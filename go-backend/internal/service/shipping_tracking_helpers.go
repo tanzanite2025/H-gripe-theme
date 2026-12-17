@@ -74,7 +74,7 @@ func (s *ShippingService) updateOrderShippingStatusIfDelivered(
 		return nil
 	}
 
-	deliveredAt := referralDeliveryTime(events)
+	deliveredAt := deliveryTimeFromTrackingEvents(events)
 	var currentOrder *order.Order
 	var updated bool
 	var err error
@@ -97,9 +97,6 @@ func (s *ShippingService) updateOrderShippingStatusIfDelivered(
 			deliveredAt = sanitizeDeliveryTime(deliveredAt, currentOrder, time.Now().UTC())
 			updated, err = repos.Order.MarkDeliveredAtIfNeeded(orderID, deliveredAt)
 			if err != nil || !updated {
-				return err
-			}
-			if err := enqueueReferralOrderDeliveredOutboxEvent(repos.Outbox, orderID, deliveredAt, source); err != nil {
 				return err
 			}
 			return enqueueOrderDeliveredDomainEvent(
@@ -158,7 +155,7 @@ func (s *ShippingService) updateOrderShippingStatusIfDelivered(
 	return nil
 }
 
-func referralDeliveryTime(events []shipping.TrackingEvent) time.Time {
+func deliveryTimeFromTrackingEvents(events []shipping.TrackingEvent) time.Time {
 	var deliveredAt time.Time
 	for _, event := range events {
 		if !trackingStatusTextIndicatesDelivery(event.Status) || event.EventTime.IsZero() {

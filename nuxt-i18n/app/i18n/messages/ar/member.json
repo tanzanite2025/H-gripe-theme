@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "أقسام العضوية",
+    "myInfo": "معلوماتي",
+    "levers": "المزايا",
+    "exchange": "الاستبدال"
   },
   "points": {
-    "unit": "pts"
+    "unit": "نقطة"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "نسبة الخصم"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "القسائم",
+  "pointCards": "بطاقات النقاط",
+  "viewAll": "عرض الكل"
 }

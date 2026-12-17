@@ -1,10 +1,10 @@
 {
   "title": "Tahap Keahlian dan Peraturan Mata",
-  "intro": "Semak peringkat ahli, tahap diskaun, peraturan pendapatan, kadar penebusan, ganjaran rujukan dan peraturan daftar masuk.",
+  "intro": "Semak peringkat ahli, tahap diskaun, peraturan pendapatan, kadar penebusan dan peraturan daftar masuk.",
   "seoTitle": "Tahap Keahlian dan Peraturan Mata",
-  "seoDescription": "Semak tahap keahlian, peraturan perolehan mata, kadar penebusan, ganjaran rujukan dan ganjaran daftar masuk harian.",
+  "seoDescription": "Semak tahap keahlian, peraturan perolehan mata, kadar penebusan dan ganjaran daftar masuk harian.",
   "feedbackTitle": "Kongsi maklum balas anda tentang tahap keahlian dan mata",
-  "feedbackSubtitle": "Beritahu kami sama ada peraturan peringkat, peraturan pendapatan, penebusan, ganjaran rujukan atau butiran daftar masuk adalah jelas.",
+  "feedbackSubtitle": "Beritahu kami sama ada peraturan peringkat, peraturan pendapatan, penebusan atau butiran daftar masuk adalah jelas.",
   "levels": {
     "title": "Tahap Keahlian",
     "header": {
@@ -17,7 +17,7 @@
       "bronze": "Gangsa",
       "silver": "Perak",
       "gold": "Emas",
-      "platinum": "Platinum",
+      "platinum": "Tahap platinum",
       "diamond": "Berlian"
     }
   },
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} setiap 1 {currency} jumlah produk selepas diskaun, diberikan selepas pesanan selesai",
     "purchaseEarnDisabled": "Pendapatan pembelian tidak didayakan",
     "invite": "Jemput pengguna baharu",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} mata = {currency} {amount}",
     "redemptionDisabled": "Penebusan mata tidak didayakan",
     "checkin": "Daftar masuk harian",
     "checkinBaseRule": "{base} setiap daftar masuk",
     "checkinMaxRule": "sehingga {max}",
     "checkinStreakRule": "+{bonus} setiap {interval} hari berturut-turut",
     "checkinDisabled": "Titik daftar masuk harian tidak didayakan",
-    "referralDisplayRule": "Penjemput mendapat {referrer}; jemputan mendapat {referee}",
-    "referralDisabled": "Mata rujukan tidak didayakan",
     "redeem": "Kadar penebusan"
   }
 }

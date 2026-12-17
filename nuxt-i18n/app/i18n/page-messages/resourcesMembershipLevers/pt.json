@@ -1,10 +1,10 @@
 {
   "title": "Níveis de associação e regras de pontuação",
-  "intro": "Revise os níveis de membros, níveis de desconto, regras de ganhos, taxas de resgate, recompensas por indicação e regras de check-in.",
+  "intro": "Revise os níveis de membros, níveis de desconto, regras de ganhos, taxas de resgate e regras de check-in.",
   "seoTitle": "Níveis de associação e regras de pontos",
-  "seoDescription": "Revise os níveis de associação, regras de ganho de pontos, taxas de resgate, recompensas por indicação e recompensas de check-in diário.",
+  "seoDescription": "Revise os níveis de associação, regras de ganho de pontos, taxas de resgate e recompensas de check-in diário.",
   "feedbackTitle": "Compartilhe seus comentários sobre níveis e pontos de associação",
-  "feedbackSubtitle": "Diga-nos se as regras de nível, regras de ganho, resgate, recompensas por indicação ou detalhes de check-in estão claras.",
+  "feedbackSubtitle": "Diga-nos se as regras de nível, regras de ganho, resgate ou detalhes de check-in estão claras.",
   "levels": {
     "title": "Níveis de adesão",
     "header": {
@@ -14,7 +14,7 @@
     },
     "rows": {
       "ordinary": "Comum",
-      "bronze": "Bronze",
+      "bronze": "Nível bronze",
       "silver": "Prata",
       "gold": "Ouro",
       "platinum": "Platina",
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} por 1 {currency} do valor do produto após descontos, concedidos após a conclusão do pedido",
     "purchaseEarnDisabled": "O ganho de compra não está ativado",
     "invite": "Convidar novos usuários",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} pontos = {currency} {amount}",
     "redemptionDisabled": "O resgate de pontos não está habilitado",
     "checkin": "Check-in diário",
     "checkinBaseRule": "{base} por check-in",
     "checkinMaxRule": "até {max}",
     "checkinStreakRule": "+{bonus} a cada {interval} dias consecutivos",
     "checkinDisabled": "Os pontos de check-in diário não estão habilitados",
-    "referralDisplayRule": "Quem convida recebe {referrer}; o convidado recebe {referee}",
-    "referralDisabled": "Os pontos de referência não estão habilitados",
     "redeem": "Taxa de resgate"
   }
 }

@@ -3,6 +3,6 @@
   "login": "로그인",
   "logout": "로그아웃",
   "points": "포인트: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "멤버십 센터",
+  "closeLogin": "로그인 닫기"
 }

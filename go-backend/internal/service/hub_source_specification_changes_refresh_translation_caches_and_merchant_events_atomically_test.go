@@ -33,7 +33,6 @@ func TestHubSourceFactsRefreshTranslatedSeriesIdentifiersCachesAndMerchantEvents
 			require.NoError(t, err)
 			variant := source.Variants[0]
 			variant.HubVariantSpecification.Model = "Corrected front model"
-			variant.HubVariantSpecification.FrontHub.WeightG = hubDedicatedTestFloat64Pointer(145)
 			_, err = productService.UpdateAdminProduct(source.ID, ProductUpdateInput{UpdateVariants: true, Variants: []ProductVariantInput{{ID: &variant.ID, SKU: variant.SKU, PriceMinor: variant.PriceMinor, Stock: variant.Stock, IsDefault: true, HubVariantSpecification: variant.HubVariantSpecification, ManufacturerProductIdentifier: "CORRECTED-MPN", StandardProductIdentifier: variant.StandardProductIdentifier}}})
 			require.NoError(t, err)
 			translatedReadback, err := productService.GetAdminProduct(translated.ID)

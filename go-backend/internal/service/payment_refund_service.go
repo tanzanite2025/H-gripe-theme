@@ -1248,14 +1248,7 @@ func (s *PaymentService) RecordVerifiedGatewayRefund(input VerifiedGatewayRefund
 						return err
 					}
 				}
-				return enqueueReferralOrderInvalidatedOutboxEvent(
-					repos.Outbox,
-					o.ID,
-					time.Now().UTC(),
-					"order fully refunded",
-					"refund_webhook",
-					input.RefundID,
-				)
+				return nil
 			}
 		}
 

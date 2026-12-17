@@ -323,7 +323,7 @@ func enqueueOrderPaidOutboxEvent(repo *repository.OutboxRepository, o *order.Ord
 	}); err != nil {
 		return err
 	}
-	return enqueueReferralOrderPaidOutboxEvent(repo, o, paidAt, input.TransactionID)
+	return nil
 }
 
 func saveVerifiedGatewayTransaction(repo *repository.PaymentRepository, existing *payment.Transaction, completedAt time.Time, next payment.Transaction) (*payment.Transaction, error) {

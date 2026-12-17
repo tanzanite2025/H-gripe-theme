@@ -3,7 +3,6 @@ package repository
 import (
 	"commerce-platform/internal/domain/visitor"
 	"context"
-	"fmt"
 	"strings"
 	"time"
 
@@ -79,37 +78,10 @@ func (r *VisitorProfileRepository) Update(profile *visitor.Profile) error {
 	return r.db.Save(profile).Error
 }
 
-func (r *VisitorProfileRepository) DeleteExpiredCandidates(now time.Time) (int64, error) {
-	result := r.db.
-		Where("profile_status = ?", visitor.ProfileStatusCandidate).
-		Where("retention_until IS NOT NULL AND retention_until <= ?", now).
+func (r *VisitorProfileRepository) DeleteVisitorProfilesLastSeenOnOrBefore(cutoff time.Time) (int64, error) {
+	result := r.db.Unscoped().
+		Where("last_seen_at <= ?", cutoff.UTC()).
 		Delete(&visitor.Profile{})
-	return result.RowsAffected, result.Error
-}
-
-func (r *VisitorProfileRepository) ArchiveExpiredAnonymousProfiles(now time.Time) (int64, error) {
-	result := r.db.Model(&visitor.Profile{}).
-		Where("(profile_status IS NULL OR profile_status = '' OR profile_status = ?)", visitor.ProfileStatusActive).
-		Where("user_id IS NULL").
-		Where("retention_until IS NOT NULL AND retention_until <= ?", now).
-		Updates(map[string]interface{}{
-			"profile_status": visitor.ProfileStatusArchived,
-		})
-	return result.RowsAffected, result.Error
-}
-
-func (r *VisitorProfileRepository) ClearExpiredRetainedIPAddresses(now time.Time, retentionDays int) (int64, error) {
-	if retentionDays <= 0 {
-		return 0, fmt.Errorf("visitor profile IP address retention days must be positive")
-	}
-
-	cutoff := now.UTC().Add(-time.Duration(retentionDays) * 24 * time.Hour)
-	result := r.db.Model(&visitor.Profile{}).
-		Where("ip_address IS NOT NULL AND ip_address <> ''").
-		Where("last_seen_at <= ?", cutoff).
-		Updates(map[string]interface{}{
-			"ip_address": "",
-		})
 	return result.RowsAffected, result.Error
 }
 

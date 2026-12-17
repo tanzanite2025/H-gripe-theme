@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "ส่วนสมาชิก",
+    "myInfo": "ข้อมูลของฉัน",
+    "levers": "สิทธิประโยชน์",
+    "exchange": "แลกคะแนน"
   },
   "points": {
-    "unit": "pts"
+    "unit": "คะแนน"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "อัตราส่วนลด"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "คูปอง",
+  "pointCards": "บัตรคะแนน",
+  "viewAll": "ดูทั้งหมด"
 }

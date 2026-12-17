@@ -3,6 +3,6 @@
   "login": "Log ind",
   "logout": "Log ud",
   "points": "Point: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "Medlemscenter",
+  "closeLogin": "Luk login"
 }

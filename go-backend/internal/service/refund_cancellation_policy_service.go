@@ -160,6 +160,14 @@ func (s *RefundCancellationPolicyService) getWithSettings(settings *repository.S
 			}
 			return RefundCancellationPolicyResult{}, fmt.Errorf("load refund and cancellation policy for locale %q: %w", candidateLocale, err)
 		}
+		if !publicOnly && requestedLocale == "zh_cn" && candidateLocale == "en" {
+			return RefundCancellationPolicyResult{
+				Policy:          refundcancellationdomain.DefaultSimplifiedChinesePolicy(),
+				Locale:          requestedLocale,
+				RequestedLocale: requestedLocale,
+				Fallback:        true,
+			}, nil
+		}
 
 		policy, err := decodePolicy(record.Value)
 		if err != nil {
@@ -173,13 +181,19 @@ func (s *RefundCancellationPolicyService) getWithSettings(settings *repository.S
 		}, nil
 	}
 
-	policy, err := refundcancellationdomain.Normalize(refundcancellationdomain.DefaultPolicy())
+	defaultPolicy := refundcancellationdomain.DefaultPolicy()
+	defaultLocale := "en"
+	if !publicOnly && requestedLocale == "zh_cn" {
+		defaultPolicy = refundcancellationdomain.DefaultSimplifiedChinesePolicy()
+		defaultLocale = requestedLocale
+	}
+	policy, err := refundcancellationdomain.Normalize(defaultPolicy)
 	if err != nil {
 		return RefundCancellationPolicyResult{}, err
 	}
 	return RefundCancellationPolicyResult{
 		Policy:          policy,
-		Locale:          "en",
+		Locale:          defaultLocale,
 		RequestedLocale: requestedLocale,
 		Fallback:        true,
 	}, nil

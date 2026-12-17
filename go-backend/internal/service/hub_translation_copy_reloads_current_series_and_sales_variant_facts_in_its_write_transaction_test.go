@@ -28,7 +28,6 @@ func TestHubTranslationCopyReloadsCurrentRootSeriesAndSalesVariantFacts(t *testi
 			require.NoError(t, json.Unmarshal(encoded, &updatedSpecification))
 			updatedSpecification.Model = "Current front model"
 			updatedSpecification.RidingUses = []string{"gravel"}
-			updatedSpecification.FrontHub.WeightG = hubDedicatedTestFloat64Pointer(146)
 			rootVariant := root.Variants[0]
 			updatedRoot, err := productService.UpdateAdminProduct(root.ID, ProductUpdateInput{
 				UpdateHubSpecification: true, HubSpecification: &product.HubSpecification{SchemaVersion: 2, SeriesName: "Current canonical series"},

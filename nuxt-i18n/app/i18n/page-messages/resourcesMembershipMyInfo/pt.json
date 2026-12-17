@@ -16,11 +16,12 @@
   "levels": {
     "rows": {
       "ordinary": "Comum",
-      "bronze": "Bronze",
+      "bronze": "Nível bronze",
       "silver": "Prata",
       "gold": "Ouro",
       "platinum": "Platina",
       "diamond": "Diamante"
-    }
+    },
+    "max": "Máximo"
   }
 }

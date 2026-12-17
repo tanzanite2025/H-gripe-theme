@@ -57,7 +57,6 @@ type HubVariantPositionConfiguration struct {
 	SpokeHoleDistribution      string                  `json:"spoke_hole_distribution,omitempty"`
 	SpokeHeadStyle             string                  `json:"spoke_head_style"`
 	SpokeHoleDiameterMM        *float64                `json:"spoke_hole_diameter_mm,omitempty"`
-	WeightG                    *float64                `json:"weight_g,omitempty"`
 	DriveInterface             string                  `json:"drive_interface,omitempty"`
 	FreehubBody                string                  `json:"freehub_body,omitempty"`
 }
@@ -170,16 +169,6 @@ func HubVariantSalesConfigurationIdentity(specification *HubVariantSpecification
 	identity := *specification
 	identity.Model = ""
 	identity.RidingUses = nil
-	if identity.FrontHub != nil {
-		front := *identity.FrontHub
-		front.WeightG = nil
-		identity.FrontHub = &front
-	}
-	if identity.RearHub != nil {
-		rear := *identity.RearHub
-		rear.WeightG = nil
-		identity.RearHub = &rear
-	}
 	encoded, _ := json.Marshal(identity)
 	return string(encoded)
 }
@@ -276,9 +265,6 @@ func validateHubVariantPositionConfiguration(position string, configuration *Hub
 	}
 	if configuration.SpokeHoleDiameterMM != nil && (!isFiniteHubMeasurement(*configuration.SpokeHoleDiameterMM) || *configuration.SpokeHoleDiameterMM > 10) {
 		return fmt.Errorf("hub_variant_specification.%s.spoke_hole_diameter_mm must be positive and no greater than 10 mm", position)
-	}
-	if configuration.WeightG != nil && !isFiniteHubMeasurement(*configuration.WeightG) {
-		return fmt.Errorf("hub_variant_specification.%s.weight_g must be a finite positive number", position)
 	}
 	if !rear {
 		if configuration.DriveInterface != "" || configuration.FreehubBody != "" {

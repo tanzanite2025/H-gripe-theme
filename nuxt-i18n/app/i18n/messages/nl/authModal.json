@@ -11,9 +11,6 @@
     "username": "Gebruikersnaam",
     "email": "E-mail",
     "password": "Wachtwoord",
-    "referralCode": "Verwijzingscode (optioneel)",
-    "referralCodePlaceholder": "Voer de verwijzingscode van een vriend in",
-    "referralCodeHint": "De code wordt toegepast wanneer u zich na registratie aanmeldt.",
     "rememberMe": "Onthoud mij"
   },
   "actions": {

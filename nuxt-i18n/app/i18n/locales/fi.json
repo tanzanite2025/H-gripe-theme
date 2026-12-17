@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "Tilin sivupalkki",
-    "addresses": {
-      "eyebrow": "Toimitustiedot",
-      "title": "Osoite",
-      "boundary": "Tämä muokkaa nykyistä kassatoimitusosoitetta. Pysyvän tilin osoitekirjan pitäisi muodostaa yhteys yhteen taustalähteeseen myöhemmin.",
-      "saveToCheckout": "Käytä kassalle",
-      "saved": "Checkoutin toimitusosoite päivitetty",
-      "fields": {
-        "name": "Nimi",
-        "phone": "Puhelin",
-        "address": "Osoite",
-        "city": "Kaupunki",
-        "state": "Osavaltio / maakunta",
-        "zip": "Postinumero",
-        "country": "Maa",
-        "selectStateProvince": "Valitse osavaltio / maakunta",
-        "selectCountryFirst": "Valitse ensin maa",
-        "selectCountry": "Valitse maa"
-      }
-    },
     "cart": {
       "eyebrow": "Valmiina maksamaan",
       "title": "Kärry"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "Kärry",
         "desc": "Tarkista tuotteet ja tee kassalla nopeammin"
-      },
-      "addresses": {
-        "title": "Osoitteet",
-        "desc": "Valmistele toimitustiedot kassalle"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "Jäsenkeskus",
       "unit": "pistettä",
       "progressAriaLabel": "Jäsentason edistyminen",
-      "discountRate": "Alennusprosentti"
+      "discountRate": "Alennusprosentti",
+      "checkInTitle": "Päivittäinen kirjautuminen",
+      "checkInDescription": "Päivän peruspalkkio on {points} pistettä. Peräkkäisistä kirjautumisista voi saada lisäbonuksen.",
+      "checkInButton": "Kirjaudu sisään",
+      "checkInPending": "Kirjaudutaan sisään…",
+      "checkInDoneLabel": "Kirjauduttu tänään",
+      "checkInReward": "Kirjautuminen onnistui. Sait {points} pistettä.",
+      "checkInAlreadyDone": "Olet jo kirjautunut tänään.",
+      "checkInFailed": "Kirjautuminen epäonnistui. Yritä myöhemmin uudelleen."
     },
     "kicker": "Tilikeskus",
     "guestTitle": "Kirjaudu sisään jatkaaksesi",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "Tiliosiot",
-      "referral": "Suosittele ystävääsi",
       "points": "Pisteet",
       "orders": "Tilaukset",
       "wishlist": "Toivelista",
-      "cart": "Ostoskori",
-      "addresses": "Osoitteet"
+      "cart": "Ostoskori"
     },
     "memberTitle": "Minun tilini",
-    "referral": {
-      "loading": "Ladataan viittauskeskustasi...",
-      "kicker": "Suosittele ystävääsi",
-      "title": "Jaa suosituskoodisi",
-      "description": "Jaa ainutlaatuinen koodisi ystäviesi kanssa. Rekisteröintipisteet lisätään uuden tilin normaaliin pistesaldoon.",
-      "yourCode": "Suosituskoodisi",
-      "codeGeneratedNote": "Ainutlaatuinen viittauskoodisi luodaan automaattisesti tälle tilille. Rekisteröitymispisteet lisätään tavalliseen pistesaldosi, eikä niitä seurata erikseen.",
-      "copy": "Kopioi viittauslinkki",
-      "share": "Kutsu ystävä",
-      "invitationLink": "Kutsulinkkisi",
-      "copyFailed": "Valitse ja kopioi yllä oleva kutsulinkki lähettääksesi sen ystävälle.",
-      "copied": "Viittauslinkki kopioitu",
-      "invited": "Kutsuttu",
-      "successful": "Onnistunut",
-      "pendingPoints": "Odottaa suosittelijan palkintoa",
-      "settledPoints": "Ratkaistu viittaajan palkinto",
-      "registrationPointsRule": "{points}-pisteet hyvitetään uudelle tilille heti rekisteröitymisen yhteydessä ja pysyvät tavallisina pisteinä.",
-      "ruleSummary": "Saat {points} pistettä, kun tilaus on toimitettu ja {days} päivän harkinta-aika on päättynyt.",
-      "ruleFallback": "Palkinnot noudattavat tämänhetkisiä suositteluohjelman sääntöjä.",
-      "historyKicker": "Toiminta",
-      "historyTitle": "Viittaushistoria",
-      "empty": "Ensimmäinen viittauksesi näkyy täällä.",
-      "newCustomer": "Uusi asiakas",
-      "disabledTitle": "Viittauskeskus on keskeytetty",
-      "disabledDescription": "Tämä ohjelma ei ole saatavilla juuri nyt. Tilisi ja pisteesi pysyvät ennallaan.",
-      "signInTitle": "Kirjaudu sisään nähdäksesi viittauskoodisi",
-      "signInDescription": "Suosituskoodisi ja jakamislinkkisi ovat saatavilla sisäänkirjautumisen jälkeen.",
-      "signIn": "Kirjaudu sisään",
-      "loadFailed": "Viittaustietoja ei voitu ladata.",
-      "awaitingOrder": "Ensimmäistä tilausta odotellessa",
-      "status": {
-        "pending": "Odottaa",
-        "ordered": "Tilaus maksettu",
-        "vesting": "Jäähtymässä",
-        "settled": "Rajattu",
-        "expired": "Vanhentunut",
-        "revoked": "Peruutettu",
-        "reversed": "Käänteinen"
-      },
-      "summaryLabel": "Suositteluyhteenveto"
-    },
     "wishlist": {
       "eyebrow": "Tallennetut tuotteet",
       "title": "Toivelista",
@@ -213,9 +155,6 @@
       "username": "Käyttäjätunnus",
       "email": "Sähköposti",
       "password": "Salasana",
-      "referralCode": "Viittauskoodi (valinnainen)",
-      "referralCodePlaceholder": "Syötä ystävän viittauskoodi",
-      "referralCodeHint": "Koodi otetaan käyttöön, kun kirjaudut sisään rekisteröitymisen jälkeen.",
       "rememberMe": "Muista minut"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "Jäsenyyden osiot",
+      "myInfo": "Omat tiedot",
+      "levers": "Edut",
+      "exchange": "Lunastus"
     },
     "points": {
-      "unit": "pts"
+      "unit": "pistettä"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "Alennusprosentti"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "Kupongit",
+    "pointCards": "Pistekortit",
+    "viewAll": "Näytä kaikki"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "Profiili",
+    "fullName": "Koko nimi",
+    "company": "Yritys",
+    "country": "Maa/alue",
+    "phone": "Puhelin"
   },
   "quickBuy": {
     "stepsAriaLabel": "Pikaoston vaiheet",
@@ -1757,8 +1695,8 @@
     "login": "Kirjaudu",
     "logout": "Kirjaudu ulos",
     "points": "Pisteet: {count}",
-    "memberCenter": "Member Center",
-    "closeLogin": "Close Login"
+    "memberCenter": "Jäsenkeskus",
+    "closeLogin": "Sulje kirjautuminen"
   },
   "warranty": {
     "errors": {

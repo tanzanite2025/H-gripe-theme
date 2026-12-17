@@ -11,9 +11,6 @@
     "username": "اسم المستخدم",
     "email": "البريد الإلكتروني",
     "password": "كلمة المرور",
-    "referralCode": "رمز الإحالة (اختياري)",
-    "referralCodePlaceholder": "أدخل رمز الإحالة الخاص بصديقك",
-    "referralCodeHint": "يتم تطبيق الرمز عند تسجيل الدخول بعد التسجيل.",
     "rememberMe": "تذكرني"
   },
   "actions": {

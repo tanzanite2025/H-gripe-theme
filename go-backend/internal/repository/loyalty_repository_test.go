@@ -143,25 +143,6 @@ func TestApplyPointsDeltaRefundDoesNotMakeUsedNegative(t *testing.T) {
 	}
 }
 
-func TestApplyPointsDeltaReferralReversalCreatesAndRepaysDebt(t *testing.T) {
-	userLoyalty := &loyalty.UserLoyalty{TotalPoints: 1000, UsedPoints: 1000}
-
-	applyPointsDelta(userLoyalty, -1000, "adjust", "referral_reversal")
-	if userLoyalty.AvailablePoints != 0 || userLoyalty.DebtPoints != 1000 {
-		t.Fatalf("reversal = available %d debt %d", userLoyalty.AvailablePoints, userLoyalty.DebtPoints)
-	}
-
-	applyPointsDelta(userLoyalty, 600, "earn", "order")
-	if userLoyalty.AvailablePoints != 0 || userLoyalty.DebtPoints != 400 {
-		t.Fatalf("partial repayment = available %d debt %d", userLoyalty.AvailablePoints, userLoyalty.DebtPoints)
-	}
-
-	applyPointsDelta(userLoyalty, 500, "earn", "order")
-	if userLoyalty.AvailablePoints != 100 || userLoyalty.DebtPoints != 0 {
-		t.Fatalf("final repayment = available %d debt %d", userLoyalty.AvailablePoints, userLoyalty.DebtPoints)
-	}
-}
-
 func TestApplyPointsDeltaRefundCashRecoveryDebtPreservesAvailablePointsAndRepaysFromEarnings(t *testing.T) {
 	userLoyalty := &loyalty.UserLoyalty{
 		TotalPoints: 100,

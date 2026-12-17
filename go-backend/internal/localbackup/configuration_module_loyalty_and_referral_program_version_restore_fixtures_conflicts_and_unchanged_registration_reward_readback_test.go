@@ -166,20 +166,24 @@ func verifyRestoredLoyaltyAndReferralProgramVersionsThroughReadOnlyBusinessServi
 	require.Equal(t, 201, active.Version)
 	require.True(t, active.Enabled)
 	require.Equal(t, 3, active.PurchaseEarnPointsPerUnit)
-	require.Equal(t, 31, active.ReferralReferrerPoints)
-	require.Equal(t, 37, active.ReferralRefereePoints)
 	require.Equal(t, 9, active.CheckInStreakIntervalDays)
-	referralProgram := service.NewReferralService(nil, nil, repository.NewReferralProgramRepository(gormDatabase), nil, "https://synthetic.invalid", "synthetic-program-readback-only-secret")
-	referral, err := referralProgram.GetAdminProgramConfig()
-	require.NoError(t, err)
-	require.EqualValues(t, 900171, referral.ID)
-	require.Equal(t, 201, referral.Version)
-	require.False(t, referral.Enabled)
-	require.Equal(t, "points", referral.RefereeBenefitType)
-	require.EqualValues(t, 37, referral.RefereeBenefitValue)
-	require.EqualValues(t, 9007199254740993, referral.MinOrderAmountMinor)
-	require.NotNil(t, referral.SourceLoyaltyProgramConfigID)
-	require.EqualValues(t, 900171, *referral.SourceLoyaltyProgramConfigID)
+	var legacyReferrerPoints, legacyRefereePoints int
+	require.NoError(t, tx.QueryRowContext(context.Background(), `SELECT referral_referrer_points,referral_referee_points FROM loyalty_program_configs WHERE id=900171`).Scan(&legacyReferrerPoints, &legacyRefereePoints))
+	require.Equal(t, 31, legacyReferrerPoints)
+	require.Equal(t, 37, legacyRefereePoints)
+	var referralVersion int
+	var referralEnabled bool
+	var referralBenefitType string
+	var referralBenefitValue, referralMinimumOrder int64
+	var referralSourceLoyaltyConfig sql.NullInt64
+	require.NoError(t, tx.QueryRowContext(context.Background(), `SELECT version,enabled,referee_benefit_type,referee_benefit_value,min_order_amount_minor,source_loyalty_program_config_id FROM referral_program_configs WHERE id=900171`).Scan(&referralVersion, &referralEnabled, &referralBenefitType, &referralBenefitValue, &referralMinimumOrder, &referralSourceLoyaltyConfig))
+	require.Equal(t, 201, referralVersion)
+	require.False(t, referralEnabled)
+	require.Equal(t, "points", referralBenefitType)
+	require.EqualValues(t, 37, referralBenefitValue)
+	require.EqualValues(t, 9007199254740993, referralMinimumOrder)
+	require.True(t, referralSourceLoyaltyConfig.Valid)
+	require.EqualValues(t, 900171, referralSourceLoyaltyConfig.Int64)
 	var historicalStatus, historicalCreatedAt string
 	var historicalEnabled bool
 	require.NoError(t, tx.QueryRowContext(context.Background(), `SELECT status,enabled,to_char(created_at,'YYYY-MM-DD HH24:MI:SS') FROM loyalty_program_configs WHERE id=900170`).Scan(&historicalStatus, &historicalEnabled, &historicalCreatedAt))

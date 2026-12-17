@@ -27,7 +27,6 @@ export interface HubVariantPositionConfigurationForm extends HubVariantPositionF
   spoke_hole_distribution: string
   spoke_head_style: string
   spoke_hole_diameter_mm: number | string | null
-  weight_g: number | string | null
   drive_interface: string
   freehub_body: string
 }
@@ -66,7 +65,6 @@ export const createEmptyHubVariantPositionConfigurationForm = (): HubVariantPosi
   spoke_hole_distribution: '',
   spoke_head_style: '',
   spoke_hole_diameter_mm: '',
-  weight_g: '',
   drive_interface: '',
   freehub_body: '',
 })
@@ -133,8 +131,6 @@ const normalizeHubVariantPositionConfigurationForSubmission = (
   if (distribution) normalized.spoke_hole_distribution = distribution
   const holeDiameter = optionalNumber(configuration.spoke_hole_diameter_mm)
   if (holeDiameter !== undefined) normalized.spoke_hole_diameter_mm = holeDiameter
-  const weight = optionalNumber(configuration.weight_g)
-  if (weight !== undefined) normalized.weight_g = weight
   if (rear) {
     normalized.drive_interface = String(configuration.drive_interface || '').trim()
     const freehubBody = optionalText(configuration.freehub_body)
@@ -180,7 +176,6 @@ export const createHubVariantSpecificationFormFromProduct = (value: any): HubVar
     spoke_hole_distribution: String(configuration?.spoke_hole_distribution || ''),
     spoke_head_style: String(configuration?.spoke_head_style || ''),
     spoke_hole_diameter_mm: configuration?.spoke_hole_diameter_mm ?? '',
-    weight_g: configuration?.weight_g ?? '',
     drive_interface: String(configuration?.drive_interface || ''),
     freehub_body: String(configuration?.freehub_body || ''),
   })
@@ -234,8 +229,6 @@ const validateHubVariantPositionConfiguration = (configuration: any, label: stri
   const holeDistribution = String(configuration.spoke_hole_distribution || '')
   if (holeDistribution && !hubSpokeHoleDistributionFormChoices.some(choice => choice.value === holeDistribution)) errors.push(`${label}辐条孔位分布选项无效`)
   validateOptionalPositiveMeasurement(configuration.spoke_hole_diameter_mm, `${label}辐条孔径`, errors, 10)
-  validateOptionalPositiveMeasurement(configuration.weight_g, `${label}花鼓净重`, errors)
-
   if (!rear) {
     if (configuration.drive_interface || configuration.freehub_body) errors.push('前花鼓不能填写驱动接口或塔基')
     return
@@ -286,8 +279,8 @@ export const validateHubDedicatedProductSubmission = (payload: Record<string, an
     if (configuration?.rear_hub) validateHubVariantPositionConfiguration(configuration.rear_hub, label + '后花鼓', true, errors)
     const identity = JSON.stringify({
       sales_unit: unit,
-      front_hub: configuration?.front_hub ? Object.fromEntries(Object.entries(configuration.front_hub).filter(([key]) => key !== 'weight_g')) : null,
-      rear_hub: configuration?.rear_hub ? Object.fromEntries(Object.entries(configuration.rear_hub).filter(([key]) => key !== 'weight_g')) : null,
+      front_hub: configuration?.front_hub,
+      rear_hub: configuration?.rear_hub,
     })
     if (seenConfigurations.has(identity)) errors.push('不同 SKU 不能重复使用相同的花鼓机械配置')
     seenConfigurations.add(identity)

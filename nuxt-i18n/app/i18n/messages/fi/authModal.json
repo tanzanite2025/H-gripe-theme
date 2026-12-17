@@ -11,9 +11,6 @@
     "username": "Käyttäjätunnus",
     "email": "Sähköposti",
     "password": "Salasana",
-    "referralCode": "Viittauskoodi (valinnainen)",
-    "referralCodePlaceholder": "Syötä ystävän viittauskoodi",
-    "referralCodeHint": "Koodi otetaan käyttöön, kun kirjaudut sisään rekisteröitymisen jälkeen.",
     "rememberMe": "Muista minut"
   },
   "actions": {

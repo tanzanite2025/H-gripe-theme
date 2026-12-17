@@ -11,9 +11,6 @@
     "username": "Nombre de usuario",
     "email": "Correo electrónico",
     "password": "Contraseña",
-    "referralCode": "Código de referencia (opcional)",
-    "referralCodePlaceholder": "Ingrese el código de referencia de un amigo",
-    "referralCodeHint": "El código se aplica cuando inicia sesión después del registro.",
     "rememberMe": "Recuérdame"
   },
   "actions": {

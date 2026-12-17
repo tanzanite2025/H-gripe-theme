@@ -8,10 +8,8 @@
         <h2>
           {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
         </h2>
-        <p :class="{ 'account-sidebar__member-subtitle': isAuthenticated }">
-          {{ isAuthenticated
-            ? t('accountSidebar.memberSubtitle', 'Points, wishlist, cart and checkout details are grouped here.')
-            : t('accountSidebar.guestSubtitle', 'This Dock entry is now reserved for your personal account area.') }}
+        <p v-if="!isAuthenticated">
+          {{ t('accountSidebar.guestSubtitle', 'This Dock entry is now reserved for your personal account area.') }}
         </p>
       </div>
 
@@ -63,8 +61,10 @@
         <LazyAccountPointsTab
           v-if="openedAccountTabIds.has('points')"
           v-show="activeTab === 'points'"
+          @check-in-complete="refreshData"
           :level-name="String(levelName || '—')"
           :points="pointsNumber"
+          :check-in-base-points="Number(loyaltyRules?.checkin_base_points || 0)"
           :tier-info="tierInfo"
           :level-discounts="levelDiscounts"
         />
@@ -89,17 +89,6 @@
           @close="closeSidebar"
         />
 
-        <LazyAccountAddressesTab
-          v-if="openedAccountTabIds.has('addresses')"
-          v-show="activeTab === 'addresses'"
-          @close="closeSidebar"
-        />
-
-        <LazyAccountReferralTab
-          v-if="openedAccountTabIds.has('referral')"
-          v-show="activeTab === 'referral'"
-          :active="activeTab === 'referral'"
-        />
       </div>
 
       <footer class="account-sidebar__actions">
@@ -134,7 +123,7 @@ import { useMembership } from '~/composables/useMembership'
 import { useOverlayBackStack } from '~/composables/useOverlayBackStack'
 import { useWishlist } from '~/composables/useWishlist'
 
-type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart' | 'addresses' | 'referral'
+type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart'
 
 const { t } = useI18n()
 const localePath = useLocalePath()
@@ -145,6 +134,7 @@ const { items: wishlistItems, loadWishlist } = useWishlist()
 const {
   levelName,
   points,
+  loyaltyRules,
   tierInfo,
   levelDiscounts,
   tierConfigsLoading,
@@ -168,8 +158,6 @@ const tabs: Array<{ id: AccountTabId; icon: string; labelKey: string; label: str
   { id: 'orders', icon: 'lucide:receipt-text', labelKey: 'accountSidebar.tabs.orders', label: 'Orders' },
   { id: 'wishlist', icon: 'lucide:heart', labelKey: 'accountSidebar.tabs.wishlist', label: 'Wishlist' },
   { id: 'cart', icon: 'lucide:shopping-cart', labelKey: 'accountSidebar.tabs.cart', label: 'Cart' },
-  { id: 'addresses', icon: 'lucide:map-pin', labelKey: 'accountSidebar.tabs.addresses', label: 'Address' },
-  { id: 'referral', icon: 'lucide:users-round', labelKey: 'accountSidebar.tabs.referral', label: 'Refer a friend' },
 ]
 
 const isAuthenticated = computed(() => auth.isAuthenticated.value)
@@ -464,10 +452,6 @@ watch(
 }
 
 @media (max-width: 520px) {
-  .account-sidebar__member-subtitle {
-    display: none;
-  }
-
   .account-sidebar__hero {
     flex-direction: column;
   }

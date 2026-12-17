@@ -25,8 +25,6 @@ func NewVisitorProfileCleanupScheduler(visitorProfileService *service.VisitorPro
 	if intervalSeconds <= 0 {
 		intervalSeconds = 86400
 	}
-	visitorProfileService.ConfigureIPAddressRetentionDays(cfg.VisitorProfileIPAddressRetentionDays)
-
 	return &VisitorProfileCleanupScheduler{
 		visitorProfileService: visitorProfileService,
 		interval:              time.Duration(intervalSeconds) * time.Second,
@@ -88,9 +86,7 @@ func (s *VisitorProfileCleanupScheduler) cleanupOnce() {
 	}
 	if result.TotalChanged > 0 {
 		logger.Info("visitor profile cleanup completed",
-			zap.Int64("deleted_candidates", result.DeletedCandidates),
-			zap.Int64("archived_anonymous", result.ArchivedAnonymous),
-			zap.Int64("cleared_ip_addresses", result.ClearedIPAddresses),
+			zap.Int64("deleted_profiles", result.DeletedProfiles),
 			zap.Int64("total_changed", result.TotalChanged),
 		)
 	}

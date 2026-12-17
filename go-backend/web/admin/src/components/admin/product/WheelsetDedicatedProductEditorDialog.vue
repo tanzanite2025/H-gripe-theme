@@ -97,8 +97,7 @@
 
           <AdminFormSection v-if="activeStepId === 'sales-variants'" id="wheelset-sales-variants" tabindex="-1" title="销售选项" description="产品级技术规格保存在上方独立字段；本区维护实际销售编码、价格、履约重量、物流模板和库存。">
             <div class="min-w-0 rounded-md border">
-              <ProductVariantEditor
-                dedicated-wheelset
+              <WheelsetDedicatedProductSalesVariantEditor
                 :engineering-facts-locked="Boolean(form.parent_id)"
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
@@ -175,7 +174,7 @@ import ProductCustomsSection from '@/components/admin/product/ProductCustomsSect
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
-import ProductVariantEditor from '@/components/admin/product/ProductVariantEditor.vue'
+import WheelsetDedicatedProductSalesVariantEditor from '@/components/admin/product/WheelsetDedicatedProductSalesVariantEditor.vue'
 import WheelsetDedicatedProductSpecificationFields from '@/components/admin/product/WheelsetDedicatedProductSpecificationFields.vue'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
@@ -185,7 +184,8 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import type { ProductMediaType, ProductFormRecord, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { WheelsetDedicatedProductEditorForm } from '@/modules/product/wheelsetDedicatedProductEditorTypes'
 
 interface ProductBrandRecord {
   id: number | string
@@ -231,7 +231,7 @@ const props = withDefaults(defineProps<{
   mode?: 'create' | 'edit'
   saveRevision?: number
   submitting?: boolean
-  form: ProductFormRecord
+  form: WheelsetDedicatedProductEditorForm
   errors?: Record<string, string>
   wheelsetSystemCategoryDisplayPath: string
   brandSelectValue: string

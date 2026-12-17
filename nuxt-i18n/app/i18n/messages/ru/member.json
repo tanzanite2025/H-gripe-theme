@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "Разделы программы лояльности",
+    "myInfo": "Мои данные",
+    "levers": "Преимущества",
+    "exchange": "Обмен"
   },
   "points": {
-    "unit": "pts"
+    "unit": "баллов"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "Скидка"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "Купоны",
+  "pointCards": "Карты баллов",
+  "viewAll": "Показать все"
 }

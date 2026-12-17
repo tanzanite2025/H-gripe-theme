@@ -215,7 +215,7 @@ Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 
 
 #### 页面翻译补齐顺序
 
-截至 2026-12-12，`app/i18n/page-messages/` 有 60 个命名空间，其中 58 个已补齐 20 种语言。已补齐的资源包括首页、Schwalbe 外胎选择器页面字典、隐私政策、配送页、支付页、售后政策、六个保修页面字典、商城入口 SEO、退款与取消页面字典、服务条款、Cookie 政策、公司介绍与合作页面、会员与积分三个页面、图片仓库主页面与两个图片分类页、品牌轮组辐条规格页、辐条长度计算器、编法拓扑模拟器、轮胎指南与相关工具，以及轮组测试报告和轮组购买指南入口、购买概览、安全说明、组装／定制服务、外观定制，以及塔基指南和共用选择器。其余 2 个尚未全部补齐。
+截至 2026-12-18，`app/i18n/page-messages/` 有 60 个命名空间，其中 58 个已补齐 20 种语言。已补齐的资源包括首页、Schwalbe 外胎选择器页面字典、隐私政策、配送页、支付页、售后政策、六个保修页面字典、商城入口 SEO、退款与取消页面字典、服务条款、Cookie 政策、公司介绍与合作页面、会员与积分两个页面、图片仓库主页面与两个图片分类页、品牌轮组辐条规格页、辐条长度计算器、编法拓扑模拟器、轮胎指南与相关工具，以及轮组测试报告和轮组购买指南入口、购买概览、安全说明、组装／定制服务、外观定制，以及塔基指南和共用选择器。其余 2 个尚未全部补齐。
 
 按页面目录安排顺序，在目录内按可以独立验收的功能交付。跨目录共用的命名空间跟随其功能组，只维护一份。以下顺序优先覆盖购买和售后路径，纯技术参考放在后面。
 
@@ -224,7 +224,7 @@ Nuxt I18N 按语言加载共享字典 `app/i18n/locales/<locale>.json`，它由 
 | 1 | `/support`。配送、支付和售后政策已完成。FAQ 界面暂缓，后续与后台编辑和发布链路一起验收。保修入口、查询和四个专题标签页已完成。 | `supportShipping`、`supportPayment`、`supportFaqs`、`supportAfterSales`、`supportWarranty`、`supportWarrantyCheck`、`warrantyDamagedLost`、`warrantyPolicy`、`warrantyAccidentalDamage`、`warrantySubmitClaim` |
 | 2 | `/shop` 与 `/policies`。商城入口 SEO、退款与取消页面字典、服务条款和 Cookie 政策已完成。隐私政策用作已覆盖 20 语言的对照。 | `shopRootCollectionPageSeo`、`refundCancellation`、`terms`、`cookie` |
 | 3 | `/company`。联系方式、品牌故事、认证页、工厂介绍、外观、孔型和 OEM/ODM 页已完成；下一步处理全球合作伙伴页面。合作表单与其入口一起验收。 | `companyContact`、`companyOurStory`、`companyCertificates`、`companyAboutFactory`、`companyAboutAppearance`、`companyAboutHolePatterns`、`companyOemOdm`、`companyGlobalPartners` |
-| 4 | `/resources`。会员与积分的三个标签页、图片仓库主页面和两个图片分类页已完成 20 种语言。 | `resourcesMembershipMyInfo`、`resourcesMembershipLevers`、`resourcesMembershipReferral`、`resourcesPictureWarehouseShared`、`resourcesPictureWarehouseBrand`、`resourcesPictureWarehouseRiders` |
+| 4 | `/resources`。会员与积分的两个标签页、图片仓库主页面和两个图片分类页已完成 20 种语言。 | `resourcesMembershipMyInfo`、`resourcesMembershipLevers`、`resourcesPictureWarehouseShared`、`resourcesPictureWarehouseBrand`、`resourcesPictureWarehouseRiders` |
 | 5 | `/guides/wheelset-buyers` 与塔基工具。入口、购买概览、安全说明、组装／定制服务、外观定制，以及塔基指南和共用选择器均已覆盖 20 种语言；塔基标准与购买指南共用统一术语。 | `guidesWheelsetBuyers`、`guidesWheelsetBuyersOverview`、`guidesWheelsetBuyersSafety`、`guidesWheelsetBuyersSample`、`guidesWheelsetBuyersAppearance`、`guidesWheelsetBuyersChooseFreehub`、`wheelsetFreehubHelper` |
 | 6 | `/guides/tireguides` 与轮胎相关工具。指南入口、现有子页、胎压计算器、胎宽兼容工具、规格标识转换器、内胎指南和 Schwalbe 外胎选择器完整页面字典均已覆盖 20 种语言。 | `guidesTireguides`、`guidesTireFrameClearance`、`guidesSchwalbeTireCircumference`、`guidesSchwalbeTireSelector`、`guidesTireTubeless`、`guidesTireInstallation`、`guidesTirePressure`、`guidesTireChoose`、`guidesTireRimHelper`、`guidesTireSize`、`guidesTireInnerTube` |
 | 7 | `/technology`。按轮圈、轮组、张力和组装报告验收，同时覆盖首页组装区和商品详情报告弹窗。弹窗的简中／英文专用加载分支需要随翻译改为读取当前语言。 | `supportTestReport`、`testReportRim`、`testReportWheelset`、`testReportTension`、`testReportAssembly`、`testReportDialog` |

@@ -84,8 +84,6 @@ func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
 		Coupon:                               repository.NewCouponRepository(db),
 		Loyalty:                              repository.NewLoyaltyRepository(db),
 		LoyaltyProgram:                       repository.NewLoyaltyProgramRepository(db),
-		Referral:                             repository.NewReferralRepository(db),
-		ReferralProgram:                      repository.NewReferralProgramRepository(db),
 		Review:                               repository.NewReviewRepository(db),
 		Ticket:                               repository.NewTicketRepository(db),
 		GlobalPartnershipInquiry:             repository.NewGlobalPartnershipInquiryRepository(db),

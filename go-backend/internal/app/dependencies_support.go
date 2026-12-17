@@ -74,7 +74,6 @@ func newDependencySupport(
 	txManager := repository.NewTxManager(db, repos.Order, repos.Product, repos.Coupon, repos.Loyalty, repos.Payment, repos.Shipping)
 	txManager.ConfigureCartRepository(repos.Cart)
 	txManager.ConfigureLoyaltyProgramRepository(repos.LoyaltyProgram)
-	txManager.ConfigureReferralRepositories(repos.Referral, repos.ReferralProgram)
 	txManager.ConfigureOutboxRepository(repos.Outbox)
 	txManager.ConfigureProductBrandRepository(repos.ProductBrand)
 	txManager.ConfigureOrderIdempotencyRepository(repos.OrderIdempotency)

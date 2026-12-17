@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "멤버십 메뉴",
+    "myInfo": "내 정보",
+    "levers": "혜택",
+    "exchange": "교환"
   },
   "points": {
-    "unit": "pts"
+    "unit": "포인트"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "할인율"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "쿠폰",
+  "pointCards": "포인트 카드",
+  "viewAll": "모두 보기"
 }

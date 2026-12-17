@@ -221,7 +221,8 @@ worker:
   yanwen_tracking_polling_batch_limit: 20  # Yanwen official endpoint maximum is 30
   yanwen_catalog_sync_enabled: false  # Yanwen-only country, warehouse and product catalog sync
   yanwen_catalog_sync_interval_seconds: 86400
-  visitor_profile_ip_address_retention_days: 30
+  visitor_profile_cleanup_enabled: true
+  visitor_profile_cleanup_interval_seconds: 86400
   # Destructive customer-service retention purge is opt-in and admin-policy gated.
   customer_service_retention_enabled: false
   customer_service_retention_interval_seconds: 86400

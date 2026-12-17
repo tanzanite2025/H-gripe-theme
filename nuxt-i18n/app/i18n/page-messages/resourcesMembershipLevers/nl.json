@@ -1,10 +1,10 @@
 {
   "title": "Lidmaatschapsniveaus en puntenregels",
-  "intro": "Bekijk de niveaus van leden, kortingsniveaus, verdienregels, inwisselingspercentages, verwijzingsbeloningen en incheckregels.",
+  "intro": "Bekijk de niveaus van leden, kortingsniveaus, verdienregels, inwisselingspercentages en incheckregels.",
   "seoTitle": "Lidmaatschapsniveaus en puntenregels",
-  "seoDescription": "Bekijk lidmaatschapsniveaus, regels voor het verdienen van punten, inwisselingspercentages, verwijzingsbeloningen en beloningen voor dagelijks inchecken.",
+  "seoDescription": "Bekijk lidmaatschapsniveaus, regels voor het verdienen van punten, inwisselingspercentages en beloningen voor dagelijks inchecken.",
   "feedbackTitle": "Deel uw feedback over lidmaatschapsniveaus en punten",
-  "feedbackSubtitle": "Vertel ons of de niveauregels, verdienregels, inwisseling, verwijzingsbeloningen of incheckgegevens duidelijk zijn.",
+  "feedbackSubtitle": "Vertel ons of de niveauregels, verdienregels, inwisseling of incheckgegevens duidelijk zijn.",
   "levels": {
     "title": "Lidmaatschapsniveaus",
     "header": {
@@ -17,7 +17,7 @@
       "bronze": "Brons",
       "silver": "Zilver",
       "gold": "Goud",
-      "platinum": "Platinum",
+      "platinum": "Platinaniveau",
       "diamond": "Diamant"
     }
   },
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} per 1 {currency} productbedrag na kortingen, toegekend na voltooiing van de bestelling",
     "purchaseEarnDisabled": "Aankoop verdienen is niet ingeschakeld",
     "invite": "Nieuwe gebruikers uitnodigen",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} punten = {currency} {amount}",
     "redemptionDisabled": "Het inwisselen van punten is niet ingeschakeld",
     "checkin": "Dagelijks inchecken",
-    "checkinBaseRule": "{base} per check-in",
+    "checkinBaseRule": "{base} per dagelijkse check-in",
     "checkinMaxRule": "tot {max}",
     "checkinStreakRule": "+{bonus} elke {interval} opeenvolgende dagen",
     "checkinDisabled": "Dagelijkse incheckpunten zijn niet ingeschakeld",
-    "referralDisplayRule": "Uitnodiger krijgt {referrer}; genodigde krijgt {referee}",
-    "referralDisabled": "Verwijzingspunten zijn niet ingeschakeld",
     "redeem": "Inwisselingspercentage"
   }
 }

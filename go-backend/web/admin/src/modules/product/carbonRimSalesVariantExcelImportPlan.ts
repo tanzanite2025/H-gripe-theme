@@ -1,5 +1,5 @@
 import type { CarbonRimSalesVariantExcelImportRow } from '@/api/carbonRimSalesVariantExcelImport'
-import type { ProductVariantForm } from './productEditorTypes'
+import type { CarbonRimDedicatedProductVariantForm } from './carbonRimDedicatedProductEditorTypes'
 import type { CarbonRimSelectableOptionForm } from './carbonRimDedicatedSpecificationFormValuesAndValidation'
 
 export interface CarbonRimSalesVariantExcelImportPlanRow {
@@ -11,7 +11,7 @@ export interface CarbonRimSalesVariantExcelImportPlanRow {
 
 export interface CarbonRimSalesVariantExcelImportPlan {
   rows: CarbonRimSalesVariantExcelImportPlanRow[]
-  mergedVariants: ProductVariantForm[]
+  mergedVariants: CarbonRimDedicatedProductVariantForm[]
   finishOptions: CarbonRimSelectableOptionForm[]
   decalOptions: CarbonRimSelectableOptionForm[]
   addedCount: number
@@ -23,7 +23,7 @@ export interface CarbonRimSalesVariantExcelImportPlan {
 export interface CarbonRimSalesVariantExcelImportPlanInput {
   rows: CarbonRimSalesVariantExcelImportRow[]
   fileErrors: string[]
-  variants: ProductVariantForm[]
+  variants: CarbonRimDedicatedProductVariantForm[]
   productCurrency: string
   productStatus: string
   canAddVariants: boolean
@@ -107,7 +107,7 @@ export const buildCarbonRimSalesVariantExcelImportPlan = (
       erd_measurement_notes: source.erd_measurement_notes,
     }
     const existingVariant = row.existingIndex >= 0 ? input.variants[row.existingIndex] : undefined
-    const rowValues: ProductVariantForm = {
+    const rowValues: CarbonRimDedicatedProductVariantForm = {
       ...(existingVariant ? cloneCarbonRimVariantForm(existingVariant) : {}),
       id: existingVariant?.id || null,
       sku: source.sku.trim(),
@@ -213,7 +213,7 @@ function normalizeCarbonRimExcelSKU(value?: string): string {
   return String(value || '').trim().toLocaleLowerCase('en-US')
 }
 
-function cloneCarbonRimVariantForm(variant: ProductVariantForm): ProductVariantForm {
+function cloneCarbonRimVariantForm(variant: CarbonRimDedicatedProductVariantForm): CarbonRimDedicatedProductVariantForm {
   return {
     ...variant,
     shipping_template_ids: [...(variant.shipping_template_ids || [])],
@@ -223,7 +223,7 @@ function cloneCarbonRimVariantForm(variant: ProductVariantForm): ProductVariantF
   }
 }
 
-function isEmptyCarbonRimVariantPlaceholder(variant?: ProductVariantForm): boolean {
+function isEmptyCarbonRimVariantPlaceholder(variant?: CarbonRimDedicatedProductVariantForm): boolean {
   if (!variant || variant.id || String(variant.sku || '').trim() || String(variant.title || '').trim()) return false
   const specification = variant.carbon_rim_specification
   return !Number(specification?.spoke_hole_count || 0)

@@ -11,7 +11,7 @@
     "levelDesc": "Je lidmaatschapsniveau weerspiegelt de verzamelde activiteit en ontgrendelt de voordeelregels die aan dat niveau zijn gekoppeld.",
     "discountRate": "Kortingspercentage",
     "discountRateDesc": "De prijskorting op ledenniveau geconfigureerd in de backend.",
-    "coupons": "Coupons"
+    "coupons": "Waardebonnen"
   },
   "levels": {
     "rows": {
@@ -19,8 +19,9 @@
       "bronze": "Brons",
       "silver": "Zilver",
       "gold": "Goud",
-      "platinum": "Platinum",
+      "platinum": "Platinaniveau",
       "diamond": "Diamant"
-    }
+    },
+    "max": "Maximaal niveau"
   }
 }

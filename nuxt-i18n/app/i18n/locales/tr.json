@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "Hesap kenar çubuğu",
-    "addresses": {
-      "eyebrow": "Gönderim detayları",
-      "title": "Adres",
-      "boundary": "Bu, mevcut ödeme teslimat adresini düzenler. Kalıcı bir hesap adres defteri daha sonra bir arka uç kaynağına bağlanmalıdır.",
-      "saveToCheckout": "Ödeme için kullanın",
-      "saved": "Ödeme gönderim adresi güncellendi",
-      "fields": {
-        "name": "Ad",
-        "phone": "Telefon",
-        "address": "Adres",
-        "city": "Şehir",
-        "state": "Eyalet / il",
-        "zip": "Posta kodu",
-        "country": "Ülke",
-        "selectStateProvince": "Eyalet / il seçin",
-        "selectCountryFirst": "Önce bir ülke seçin",
-        "selectCountry": "Ülke seçin"
-      }
-    },
     "cart": {
       "eyebrow": "Ödemeye hazır",
       "title": "Sepet"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "Sepet",
         "desc": "Ürünleri inceleyin ve daha hızlı ödeme yapın"
-      },
-      "addresses": {
-        "title": "Adresler",
-        "desc": "Ödeme için gönderim ayrıntılarını hazırlayın"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "Üyelik merkezi",
       "unit": "puan",
       "progressAriaLabel": "Üyelik seviyesi ilerlemesi",
-      "discountRate": "İndirim oranı"
+      "discountRate": "İndirim oranı",
+      "checkInTitle": "Günlük giriş",
+      "checkInDescription": "Bugünün temel ödülü {points} puandır. Art arda girişler ek bonus sağlayabilir.",
+      "checkInButton": "Giriş yap",
+      "checkInPending": "Giriş yapılıyor…",
+      "checkInDoneLabel": "Bugün giriş yapıldı",
+      "checkInReward": "Giriş başarılı. {points} puan kazandınız.",
+      "checkInAlreadyDone": "Bugün zaten giriş yaptınız.",
+      "checkInFailed": "Giriş başarısız. Lütfen daha sonra tekrar deneyin."
     },
     "kicker": "Hesap Merkezi",
     "guestTitle": "Devam etmek için oturum açın",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "Hesap bölümleri",
-      "referral": "Bir arkadaşınıza tavsiye edin",
       "points": "Puanlar",
       "orders": "Siparişler",
       "wishlist": "İstek listesi",
-      "cart": "Sepet",
-      "addresses": "Adresler"
+      "cart": "Sepet"
     },
     "memberTitle": "Hesabım",
-    "referral": {
-      "loading": "Yönlendirme merkeziniz yükleniyor...",
-      "kicker": "Bir arkadaşınıza tavsiye edin",
-      "title": "Referans kodunuzu paylaşın",
-      "description": "Benzersiz kodunuzu arkadaşlarınızla paylaşın. Kayıt puanları yeni hesabın normal puan bakiyesine eklenir.",
-      "yourCode": "Referans kodunuz",
-      "codeGeneratedNote": "Bu hesap için benzersiz yönlendirme kodunuz otomatik olarak oluşturulur. Kayıt puanları normal puan bakiyenize eklenir ve ayrıca takip edilmez.",
-      "copy": "Yönlendirme bağlantısını kopyala",
-      "share": "Bir arkadaşınızı davet edin",
-      "invitationLink": "Davet bağlantınız",
-      "copyFailed": "Bir arkadaşınıza göndermek için yukarıdaki davet bağlantısını seçip kopyalayın.",
-      "copied": "Yönlendirme bağlantısı kopyalandı",
-      "invited": "Davet edildi",
-      "successful": "Başarılı",
-      "pendingPoints": "Yönlendiren ödülü bekleniyor",
-      "settledPoints": "Yerleşik yönlendiren ödülü",
-      "registrationPointsRule": "{points} puanları kayıt anında yeni bir hesaba aktarılır ve normal puan olarak kalır.",
-      "ruleSummary": "Sipariş teslim edildikten ve {days} günlük cayma süresi sona erdikten sonra {points} puan kazanın.",
-      "ruleFallback": "Ödüller mevcut yönlendirme programı kurallarına uygundur.",
-      "historyKicker": "Etkinlik",
-      "historyTitle": "Yönlendirme geçmişi",
-      "empty": "İlk yönlendirmeniz burada görünecek.",
-      "newCustomer": "Yeni müşteri",
-      "disabledTitle": "Yönlendirme merkezi duraklatıldı",
-      "disabledDescription": "Bu program şu anda kullanılamıyor. Hesabınız ve puanlarınız değişmeden kalır.",
-      "signInTitle": "Referans kodunuzu görüntülemek için oturum açın",
-      "signInDescription": "Yönlendirme kodunuz ve paylaşım bağlantınız oturum açtıktan sonra kullanılabilir.",
-      "signIn": "Oturum aç",
-      "loadFailed": "Yönlendirme verileri yüklenemedi.",
-      "awaitingOrder": "İlk sipariş bekleniyor",
-      "status": {
-        "pending": "Beklemede",
-        "ordered": "Sipariş ödendi",
-        "vesting": "Soğuma",
-        "settled": "Yerleşik",
-        "expired": "Süresi dolmuş",
-        "revoked": "İptal edildi",
-        "reversed": "Ters çevrilmiş"
-      },
-      "summaryLabel": "Davet özeti"
-    },
     "wishlist": {
       "eyebrow": "Kayıtlı ürünler",
       "title": "İstek listesi",
@@ -213,9 +155,6 @@
       "username": "Kullanıcı adı",
       "email": "E-posta",
       "password": "Şifre",
-      "referralCode": "Yönlendirme kodu (isteğe bağlı)",
-      "referralCodePlaceholder": "Bir arkadaşınızın tavsiye kodunu girin",
-      "referralCodeHint": "Kayıt olduktan sonra giriş yaptığınızda kod uygulanır.",
       "rememberMe": "Beni hatırla"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "Üyelik bölümleri",
+      "myInfo": "Bilgilerim",
+      "levers": "Avantajlar",
+      "exchange": "Puan kullanımı"
     },
     "points": {
-      "unit": "pts"
+      "unit": "puan"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "İndirim oranı"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "Kuponlar",
+    "pointCards": "Puan kartları",
+    "viewAll": "Tümünü gör"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "Profil",
+    "fullName": "Ad soyad",
+    "company": "Şirket",
+    "country": "Ülke/bölge",
+    "phone": "Telefon"
   },
   "quickBuy": {
     "stepsAriaLabel": "Hızlı satın alma adımları",

@@ -1,7 +1,7 @@
 {
   "fullName": "氏名",
-  "company": "会社",
-  "country": "国/地域",
-  "phone": "電話",
-  "title": "Profile"
+  "company": "会社名",
+  "country": "国・地域",
+  "phone": "電話番号",
+  "title": "プロフィール"
 }

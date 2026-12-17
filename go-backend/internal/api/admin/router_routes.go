@@ -128,7 +128,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	visitorRiskHandler.ConfigureAuditService(services.Audit)
 	globalIPBlockHandler := NewGlobalIPBlockHandler(services.GlobalIPBlock)
 	globalIPBlockHandler.ConfigureAuditService(services.Audit)
-	marketingHandler := NewMarketingHandlerWithReferral(marketingService, services.LoyaltyProgram, services.Referral)
+	marketingHandler := NewMarketingHandler(marketingService, services.LoyaltyProgram)
 	settingsHandler := NewSettingsHandler(services.AdminSettings)
 	emailProviderHandler := NewEmailProviderHandler(services.EmailProviders)
 	notificationTemplateHandler := NewNotificationTemplateHandler(services.TransactionalNotificationTemplates)

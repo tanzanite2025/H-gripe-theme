@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "계정 사이드바",
-    "addresses": {
-      "eyebrow": "배송 세부정보",
-      "title": "주소",
-      "boundary": "현재 결제 배송 주소가 편집됩니다. 영구 계정 주소록은 나중에 하나의 백엔드 소스에 연결되어야 합니다.",
-      "saveToCheckout": "결제에 사용",
-      "saved": "결제 배송 주소가 업데이트되었습니다.",
-      "fields": {
-        "name": "이름",
-        "phone": "전화번호",
-        "address": "주소",
-        "city": "도시",
-        "state": "주 / 도",
-        "zip": "우편번호",
-        "country": "국가",
-        "selectStateProvince": "주 / 도 선택",
-        "selectCountryFirst": "먼저 국가를 선택하세요",
-        "selectCountry": "국가 선택"
-      }
-    },
     "cart": {
       "eyebrow": "결제 준비 완료",
       "title": "장바구니"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "장바구니",
         "desc": "제품 검토 및 결제 속도 향상"
-      },
-      "addresses": {
-        "title": "주소",
-        "desc": "결제를 위한 배송 세부정보 준비"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "회원 센터",
       "unit": "포인트",
       "progressAriaLabel": "멤버십 등급 진행 상황",
-      "discountRate": "할인율"
+      "discountRate": "할인율",
+      "checkInTitle": "매일 출석",
+      "checkInDescription": "오늘 기본 보상은 {points}포인트입니다. 연속 출석 시 추가 보상을 받을 수 있습니다.",
+      "checkInButton": "출석하기",
+      "checkInPending": "출석 처리 중…",
+      "checkInDoneLabel": "오늘 출석 완료",
+      "checkInReward": "출석 완료. {points}포인트를 받았습니다.",
+      "checkInAlreadyDone": "오늘은 이미 출석했습니다.",
+      "checkInFailed": "출석에 실패했습니다. 잠시 후 다시 시도해 주세요."
     },
     "kicker": "계정 허브",
     "guestTitle": "계속하려면 로그인하세요.",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "계정 섹션",
-      "referral": "친구 추천",
       "points": "포인트",
       "orders": "주문",
       "wishlist": "위시리스트",
-      "cart": "장바구니",
-      "addresses": "주소"
+      "cart": "장바구니"
     },
     "memberTitle": "내 계정",
-    "referral": {
-      "loading": "추천 센터 로드 중...",
-      "kicker": "친구 추천",
-      "title": "추천 코드를 공유하세요",
-      "description": "당신의 고유 코드를 친구들과 공유해보세요. 등록 포인트는 새 계정의 일반 포인트 잔액에 추가됩니다.",
-      "yourCode": "귀하의 추천 코드",
-      "codeGeneratedNote": "귀하의 고유 추천 코드는 이 계정에 대해 자동으로 생성됩니다. 등록 포인트는 일반 포인트 잔액에 추가되며 별도로 추적되지 않습니다.",
-      "copy": "추천 링크 복사",
-      "share": "친구 초대",
-      "invitationLink": "귀하의 초대 링크",
-      "copyFailed": "위의 초대 링크를 선택하고 복사하여 친구에게 보내세요.",
-      "copied": "추천 링크 복사됨",
-      "invited": "초대됨",
-      "successful": "성공",
-      "pendingPoints": "대기 중인 추천인 보상",
-      "settledPoints": "확정 추천인 보상",
-      "registrationPointsRule": "{points} 포인트는 등록 즉시 새 계정에 적립되며 일반 포인트로 유지됩니다.",
-      "ruleSummary": "주문이 배송되고 {days}일의 숙려 기간이 끝나면 {points} 포인트를 받을 수 있습니다.",
-      "ruleFallback": "보상은 현재 추천 프로그램 규칙을 따릅니다.",
-      "historyKicker": "활동",
-      "historyTitle": "추천 내역",
-      "empty": "첫 번째 추천이 여기에 표시됩니다.",
-      "newCustomer": "신규 고객",
-      "disabledTitle": "추천 센터가 일시중지되었습니다.",
-      "disabledDescription": "이 프로그램은 현재 사용할 수 없습니다. 귀하의 계정과 포인트는 변경되지 않습니다.",
-      "signInTitle": "추천 코드를 보려면 로그인하세요.",
-      "signInDescription": "추천 코드와 공유 링크는 로그인한 후에 사용할 수 있습니다.",
-      "signIn": "로그인",
-      "loadFailed": "추천 데이터를 로드할 수 없습니다.",
-      "awaitingOrder": "첫 주문을 기다리고 있어요",
-      "status": {
-        "pending": "보류 중",
-        "ordered": "주문 결제 완료",
-        "vesting": "냉각 중",
-        "settled": "정착됨",
-        "expired": "만료됨",
-        "revoked": "취소됨",
-        "reversed": "역방향"
-      },
-      "summaryLabel": "추천 요약"
-    },
     "wishlist": {
       "eyebrow": "저장된 제품",
       "title": "위시리스트",
@@ -213,9 +155,6 @@
       "username": "사용자 이름",
       "email": "이메일",
       "password": "비밀번호",
-      "referralCode": "추천 코드(선택 사항)",
-      "referralCodePlaceholder": "친구의 추천 코드를 입력하세요",
-      "referralCodeHint": "해당 코드는 회원가입 후 로그인 시 적용됩니다.",
       "rememberMe": "나를 기억해"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "멤버십 메뉴",
+      "myInfo": "내 정보",
+      "levers": "혜택",
+      "exchange": "교환"
     },
     "points": {
-      "unit": "pts"
+      "unit": "포인트"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "할인율"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "쿠폰",
+    "pointCards": "포인트 카드",
+    "viewAll": "모두 보기"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "프로필",
+    "fullName": "이름",
+    "company": "회사",
+    "country": "국가/지역",
+    "phone": "전화번호"
   },
   "quickBuy": {
     "stepsAriaLabel": "빠른 구매 단계",
@@ -1757,8 +1695,8 @@
     "login": "로그인",
     "logout": "로그아웃",
     "points": "포인트: {count}",
-    "memberCenter": "Member Center",
-    "closeLogin": "Close Login"
+    "memberCenter": "멤버십 센터",
+    "closeLogin": "로그인 닫기"
   },
   "warranty": {
     "errors": {

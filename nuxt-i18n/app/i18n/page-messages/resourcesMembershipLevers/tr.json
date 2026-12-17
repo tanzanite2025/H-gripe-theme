@@ -1,10 +1,10 @@
 {
   "title": "Üyelik Seviyeleri ve Puan Kuralları",
-  "intro": "Üye katmanlarını, indirim seviyelerini, kazanç kurallarını, kullanım oranlarını, yönlendirme ödüllerini ve giriş kurallarını inceleyin.",
+  "intro": "Üye katmanlarını, indirim seviyelerini, kazanç kurallarını, kullanım oranlarını ve giriş kurallarını inceleyin.",
   "seoTitle": "Üyelik Seviyeleri ve Puan Kuralları",
-  "seoDescription": "Üyelik seviyelerini, puan kazanma kurallarını, kullanım oranlarını, yönlendirme ödüllerini ve günlük giriş ödüllerini inceleyin.",
+  "seoDescription": "Üyelik seviyelerini, puan kazanma kurallarını, kullanım oranlarını ve günlük giriş ödüllerini inceleyin.",
   "feedbackTitle": "Üyelik seviyeleri ve puanlarla ilgili geri bildirimlerinizi paylaşın",
-  "feedbackSubtitle": "Seviye kurallarının, kazanma kurallarının, ödemenin, yönlendirme ödüllerinin veya giriş ayrıntılarının açık olup olmadığını bize bildirin.",
+  "feedbackSubtitle": "Seviye kurallarının, kazanma kurallarının, ödemenin veya giriş ayrıntılarının açık olup olmadığını bize bildirin.",
   "levels": {
     "title": "Üyelik Seviyeleri",
     "header": {
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} indirimler sonrası ürün tutarının 1 {currency}'si başına, sipariş tamamlandıktan sonra verilir",
     "purchaseEarnDisabled": "Satın alma kazancı etkin değil",
     "invite": "Yeni kullanıcıları davet edin",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} puan = {currency} {amount}",
     "redemptionDisabled": "Puan kullanımı etkin değil",
     "checkin": "Günlük giriş",
     "checkinBaseRule": "{base} giriş başına",
     "checkinMaxRule": "en fazla {max}",
     "checkinStreakRule": "+{bonus} birbirini takip eden her {interval} günde bir",
     "checkinDisabled": "Günlük check-in noktaları etkin değil",
-    "referralDisplayRule": "Davet eden {referrer} alır; davetli {referee}",
-    "referralDisabled": "Yönlendirme noktaları etkin değil",
     "redeem": "Geri ödeme oranı"
   }
 }

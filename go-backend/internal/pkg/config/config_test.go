@@ -110,17 +110,6 @@ func TestValidateConfigRejectsInvalidPaymentExpirationConfig(t *testing.T) {
 	}
 }
 
-func TestValidateConfigRejectsNonPositiveVisitorProfileIPAddressRetentionWhenCleanupEnabled(t *testing.T) {
-	cfg := validTestConfig()
-	cfg.Worker.VisitorProfileCleanupEnabled = true
-	cfg.Worker.VisitorProfileCleanupIntervalSeconds = 86400
-	cfg.Worker.VisitorProfileIPAddressRetentionDays = 0
-
-	if err := validateConfig(cfg); err == nil {
-		t.Fatal("validateConfig should reject a non-positive visitor profile IP address retention period")
-	}
-}
-
 func TestValidateConfigAllowsCustomerServiceRetentionDaysOverride(t *testing.T) {
 	cfg := validTestConfig()
 	cfg.Worker.CustomerServiceRetentionEnabled = true
@@ -818,8 +807,6 @@ func TestLoadProductionConfigUsesEnvironmentOverrides(t *testing.T) {
 	t.Setenv("FEEDBACK_RATE_LIMIT_WRITE_USER_REQUESTS_PER_MINUTE", "4")
 	t.Setenv("FEEDBACK_RATE_LIMIT_WRITE_USER_BURST", "1")
 	t.Setenv("OUTBOUND_HTTP_RESILIENCE_FAILURE_THRESHOLD", "7")
-	t.Setenv("VISITOR_PROFILE_IP_ADDRESS_RETENTION_DAYS", "45")
-
 	cfg, err := Load("../../../config/config.production.yaml")
 	if err != nil {
 		t.Fatalf("Load production config: %v", err)
@@ -851,9 +838,6 @@ func TestLoadProductionConfigUsesEnvironmentOverrides(t *testing.T) {
 	}
 	if !cfg.OutboundHTTPResilience.Enabled || cfg.OutboundHTTPResilience.FailureThreshold != 7 {
 		t.Fatalf("outbound HTTP resilience environment override not applied: %+v", cfg.OutboundHTTPResilience)
-	}
-	if cfg.Worker.VisitorProfileIPAddressRetentionDays != 45 {
-		t.Fatalf("visitor profile IP address retention environment override not applied: %d", cfg.Worker.VisitorProfileIPAddressRetentionDays)
 	}
 }
 

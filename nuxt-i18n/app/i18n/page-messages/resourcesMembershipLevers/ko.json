@@ -1,10 +1,10 @@
 {
   "title": "회원 등급 및 포인트 규정",
-  "intro": "회원 등급, 할인 등급, 적립 규칙, 상환율, 추천 보상, 체크인 규칙을 검토하세요.",
+  "intro": "회원 등급, 할인 등급, 적립 규칙, 상환율, 체크인 규칙을 검토하세요.",
   "seoTitle": "회원 등급 및 포인트 규정",
-  "seoDescription": "회원 등급, 포인트 적립 규정, 상환율, 추천 보상, 일일 체크인 보상을 검토하세요.",
+  "seoDescription": "회원 등급, 포인트 적립 규정, 상환율, 일일 체크인 보상을 검토하세요.",
   "feedbackTitle": "회원 등급 및 포인트에 대한 피드백을 공유하세요",
-  "feedbackSubtitle": "등급 규칙, 적립 규칙, 사용, 추천 보상 또는 체크인 세부정보가 명확한지 알려주세요.",
+  "feedbackSubtitle": "등급 규칙, 적립 규칙, 사용 또는 체크인 세부정보가 명확한지 알려주세요.",
   "levels": {
     "title": "회원등급",
     "header": {
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} 할인 후 상품 금액 1 {currency}당, 주문 완료 후 지급",
     "purchaseEarnDisabled": "구매 적립이 활성화되지 않았습니다",
     "invite": "새로운 사용자 초대",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points}포인트 = {currency} {amount}",
     "redemptionDisabled": "포인트 사용이 활성화되지 않았습니다",
     "checkin": "매일 체크인",
     "checkinBaseRule": "{base} 체크인 당",
     "checkinMaxRule": "최대 {max}",
     "checkinStreakRule": "+{bonus} 매 {interval} 연속일",
     "checkinDisabled": "일일 체크인 포인트가 활성화되지 않았습니다",
-    "referralDisplayRule": "초대자는 {referrer}을 얻습니다. 초대받은 사람이 {referee}",
-    "referralDisabled": "추천 포인트가 활성화되지 않았습니다",
     "redeem": "환매율"
   }
 }

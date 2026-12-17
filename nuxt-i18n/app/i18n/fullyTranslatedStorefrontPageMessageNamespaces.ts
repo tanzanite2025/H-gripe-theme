@@ -28,7 +28,6 @@ export const fullyTranslatedStorefrontPageMessageNamespaces: ReadonlySet<string>
   'companyPartnerCollaborationInquiry',
   'resourcesMembershipMyInfo',
   'resourcesMembershipLevers',
-  'resourcesMembershipReferral',
   'resourcesPictureWarehouseShared',
   'resourcesPictureWarehouseBrand',
   'resourcesPictureWarehouseRiders',

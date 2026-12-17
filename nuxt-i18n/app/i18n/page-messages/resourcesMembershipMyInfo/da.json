@@ -16,11 +16,12 @@
   "levels": {
     "rows": {
       "ordinary": "Almindelig",
-      "bronze": "Bronze",
+      "bronze": "Bronzeniveau",
       "silver": "Sølv",
       "gold": "Guld",
       "platinum": "Platin",
       "diamond": "Diamant"
-    }
+    },
+    "max": "Maksimum"
   }
 }

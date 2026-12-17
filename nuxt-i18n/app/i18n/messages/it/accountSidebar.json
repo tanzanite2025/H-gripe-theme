@@ -1,24 +1,5 @@
 {
   "ariaLabel": "Barra laterale dell'account",
-  "addresses": {
-    "eyebrow": "Dettagli di spedizione",
-    "title": "Indirizzo",
-    "boundary": "Ciò modifica l'indirizzo di spedizione corrente del checkout. Una rubrica persistente dell'account dovrebbe connettersi a un'origine back-end in un secondo momento.",
-    "saveToCheckout": "Utilizzare per il pagamento",
-    "saved": "Indirizzo di spedizione del checkout aggiornato",
-    "fields": {
-      "name": "Nome",
-      "phone": "Telefono",
-      "address": "Indirizzo",
-      "city": "Città",
-      "state": "Stato / provincia",
-      "zip": "CAP",
-      "country": "Paese",
-      "selectStateProvince": "Seleziona stato / provincia",
-      "selectCountryFirst": "Seleziona prima un paese",
-      "selectCountry": "Seleziona un paese"
-    }
-  },
   "cart": {
     "eyebrow": "Pronto a pagare",
     "title": "Carrello"
@@ -43,10 +24,6 @@
     "cart": {
       "title": "Carrello",
       "desc": "Controlla i prodotti ed effettua il checkout più velocemente"
-    },
-    "addresses": {
-      "title": "Indirizzi",
-      "desc": "Preparare i dettagli di spedizione per il checkout"
     }
   },
   "points": {
@@ -55,7 +32,15 @@
     "viewFull": "Centro membri",
     "unit": "punti",
     "progressAriaLabel": "Avanzamento del livello di iscrizione",
-    "discountRate": "Tasso di sconto"
+    "discountRate": "Tasso di sconto",
+    "checkInTitle": "Check-in giornaliero",
+    "checkInDescription": "La ricompensa base di oggi è di {points} punti. I check-in consecutivi possono aggiungere un bonus.",
+    "checkInButton": "Fai check-in",
+    "checkInPending": "Check-in in corso…",
+    "checkInDoneLabel": "Check-in completato oggi",
+    "checkInReward": "Check-in completato. Hai ottenuto {points} punti.",
+    "checkInAlreadyDone": "Hai già fatto check-in oggi.",
+    "checkInFailed": "Check-in non riuscito. Riprova più tardi."
   },
   "kicker": "Hub dei conti",
   "guestTitle": "Accedi per continuare",
@@ -68,55 +53,12 @@
   },
   "tabs": {
     "ariaLabel": "Sezioni del conto",
-    "referral": "Invita un amico",
     "points": "Punti",
     "orders": "Ordini",
     "wishlist": "Lista dei desideri",
-    "cart": "Carrello",
-    "addresses": "Indirizzi"
+    "cart": "Carrello"
   },
   "memberTitle": "Il mio conto",
-  "referral": {
-    "loading": "Caricamento del tuo centro di riferimento...",
-    "kicker": "Invita un amico",
-    "title": "Condividi il tuo codice di riferimento",
-    "description": "Condividi il tuo codice univoco con gli amici. I punti di registrazione vengono aggiunti al saldo punti regolare del nuovo account.",
-    "yourCode": "Il tuo codice di riferimento",
-    "codeGeneratedNote": "Il tuo codice di riferimento univoco viene generato automaticamente per questo account. I punti di registrazione vengono aggiunti al tuo saldo punti normale e non vengono tracciati separatamente.",
-    "copy": "Copia il link di riferimento",
-    "share": "Invita un amico",
-    "invitationLink": "Il tuo link di invito",
-    "copyFailed": "Seleziona e copia il link di invito qui sopra per inviarlo a un amico.",
-    "copied": "Link di riferimento copiato",
-    "invited": "Invitato",
-    "successful": "Di successo",
-    "pendingPoints": "Premio referrer in attesa",
-    "settledPoints": "Premio per il referrer stabilito",
-    "registrationPointsRule": "I punti {points} vengono accreditati su un nuovo account immediatamente al momento della registrazione e mantengono punti regolari.",
-    "ruleSummary": "Ottieni {points} punti dopo la consegna dell’ordine e al termine del periodo di ripensamento di {days} giorni.",
-    "ruleFallback": "I premi seguono le attuali regole del programma di riferimento.",
-    "historyKicker": "Attività",
-    "historyTitle": "Storia dei riferimenti",
-    "empty": "Il tuo primo referral apparirà qui.",
-    "newCustomer": "Nuovo cliente",
-    "disabledTitle": "Il centro di riferimento è in pausa",
-    "disabledDescription": "Questo programma non è disponibile al momento. Il tuo account e i tuoi punti rimangono invariati.",
-    "signInTitle": "Accedi per visualizzare il tuo codice di riferimento",
-    "signInDescription": "Il tuo codice di riferimento e il link di condivisione sono disponibili dopo l'accesso.",
-    "signIn": "Accedi",
-    "loadFailed": "Impossibile caricare i dati del referral.",
-    "awaitingOrder": "In attesa del primo ordine",
-    "status": {
-      "pending": "In sospeso",
-      "ordered": "Ordine pagato",
-      "vesting": "Rinfrescarsi",
-      "settled": "Sistemato",
-      "expired": "Scaduto",
-      "revoked": "Revocato",
-      "reversed": "Invertito"
-    },
-    "summaryLabel": "Riepilogo degli inviti"
-  },
   "wishlist": {
     "eyebrow": "Prodotti salvati",
     "title": "Lista dei desideri",

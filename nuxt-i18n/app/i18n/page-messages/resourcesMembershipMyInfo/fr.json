@@ -11,16 +11,17 @@
     "levelDesc": "Votre niveau d'adhésion reflète l'activité accumulée et débloque les règles d'avantages liées à ce niveau.",
     "discountRate": "Taux de réduction",
     "discountRateDesc": "La remise sur le prix au niveau du membre configurée dans le backend.",
-    "coupons": "Coupons"
+    "coupons": "Bons de réduction"
   },
   "levels": {
     "rows": {
       "ordinary": "Ordinaire",
-      "bronze": "Bronze",
+      "bronze": "Niveau bronze",
       "silver": "Argent",
       "gold": "Or",
       "platinum": "Platine",
       "diamond": "Diamant"
-    }
+    },
+    "max": "Niveau maximum"
   }
 }

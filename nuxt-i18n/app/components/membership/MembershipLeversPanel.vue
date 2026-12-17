@@ -52,8 +52,6 @@ interface TierConfig {
 interface LoyaltyRules {
   points_base_currency: string
   purchase_earn_points_per_currency_unit: number | null
-  referral_referrer_points: number | null
-  referral_referee_points: number | null
   checkin_base_points: number | null
   checkin_streak_interval_days: number | null
   checkin_streak_bonus_points: number | null

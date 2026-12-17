@@ -1,10 +1,10 @@
 {
   "title": "Mitgliedsstufen und Punkteregeln",
-  "intro": "Überprüfen Sie Mitgliedsstufen, Rabattstufen, Verdienstregeln, Einlöseraten, Empfehlungsprämien und Check-in-Regeln.",
+  "intro": "Überprüfen Sie Mitgliedsstufen, Rabattstufen, Verdienstregeln, Einlöseraten und Check-in-Regeln.",
   "seoTitle": "Mitgliedsstufen und Punkteregeln",
-  "seoDescription": "Überprüfen Sie die Mitgliedschaftsstufen, Punktesammelregeln, Einlöseraten, Empfehlungsprämien und tägliche Check-in-Prämien.",
+  "seoDescription": "Überprüfen Sie die Mitgliedschaftsstufen, Punktesammelregeln, Einlöseraten und tägliche Check-in-Prämien.",
   "feedbackTitle": "Teilen Sie Ihr Feedback zu Mitgliedschaftsstufen und Punkten",
-  "feedbackSubtitle": "Sagen Sie uns, ob die Stufenregeln, Verdienstregeln, Einlösung, Empfehlungsprämien oder Check-in-Details klar sind.",
+  "feedbackSubtitle": "Sagen Sie uns, ob die Stufenregeln, Verdienstregeln, Einlösung oder Check-in-Details klar sind.",
   "levels": {
     "title": "Mitgliedschaftsstufen",
     "header": {
@@ -14,9 +14,9 @@
     },
     "rows": {
       "ordinary": "Gewöhnlich",
-      "bronze": "Bronze",
+      "bronze": "Bronzestufe",
       "silver": "Silber",
-      "gold": "Gold",
+      "gold": "Goldstufe",
       "platinum": "Platin",
       "diamond": "Diamant"
     }
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} pro 1 {currency} des Produktbetrags nach Rabatten, die nach Abschluss der Bestellung gewährt werden",
     "purchaseEarnDisabled": "Kaufverdienen ist nicht aktiviert",
     "invite": "Neue Benutzer einladen",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} Punkte = {currency} {amount}",
     "redemptionDisabled": "Das Einlösen von Punkten ist nicht aktiviert",
     "checkin": "Täglicher Check-in",
     "checkinBaseRule": "{base} pro Check-in",
     "checkinMaxRule": "bis zu {max}",
     "checkinStreakRule": "+{bonus} alle {interval} aufeinanderfolgenden Tage",
     "checkinDisabled": "Tägliche Check-in-Punkte sind nicht aktiviert",
-    "referralDisplayRule": "Einladender erhält {referrer}; Eingeladener erhält {referee}",
-    "referralDisabled": "Empfehlungspunkte sind nicht aktiviert",
     "redeem": "Einlösungsrate"
   }
 }

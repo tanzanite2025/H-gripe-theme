@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "Kontots sidofält",
-    "addresses": {
-      "eyebrow": "Fraktdetaljer",
-      "title": "Adress",
-      "boundary": "Detta redigerar den aktuella leveransadressen till kassan. En beständig kontoadressbok bör anslutas till en backend-källa senare.",
-      "saveToCheckout": "Använd för kassan",
-      "saved": "Leveransadressen till kassan uppdaterad",
-      "fields": {
-        "name": "Namn",
-        "phone": "Telefon",
-        "address": "Adress",
-        "city": "Ort",
-        "state": "Län / region",
-        "zip": "Postnummer",
-        "country": "Land",
-        "selectStateProvince": "Välj län / region",
-        "selectCountryFirst": "Välj ett land först",
-        "selectCountry": "Välj land"
-      }
-    },
     "cart": {
       "eyebrow": "Redo att betala",
       "title": "Vagn"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "Vagn",
         "desc": "Granska produkterna och betala snabbare"
-      },
-      "addresses": {
-        "title": "Adresser",
-        "desc": "Förbered fraktdetaljer för kassan"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "Medlemscenter",
       "unit": "poäng",
       "progressAriaLabel": "Medlemsnivåns förlopp",
-      "discountRate": "Rabattnivå"
+      "discountRate": "Rabattnivå",
+      "checkInTitle": "Daglig incheckning",
+      "checkInDescription": "Dagens grundbelöning är {points} poäng. Incheckningar flera dagar i rad kan ge en bonus.",
+      "checkInButton": "Checka in",
+      "checkInPending": "Checkar in…",
+      "checkInDoneLabel": "Incheckad i dag",
+      "checkInReward": "Incheckningen lyckades. Du fick {points} poäng.",
+      "checkInAlreadyDone": "Du har redan checkat in i dag.",
+      "checkInFailed": "Incheckningen misslyckades. Försök igen senare."
     },
     "kicker": "Kontonav",
     "guestTitle": "Logga in för att fortsätta",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "Kontosektioner",
-      "referral": "Hänvisa en vän",
       "points": "Poäng",
       "orders": "Beställningar",
       "wishlist": "Önskelista",
-      "cart": "Varukorg",
-      "addresses": "Adresser"
+      "cart": "Varukorg"
     },
     "memberTitle": "Mitt konto",
-    "referral": {
-      "loading": "Laddar ditt remisscenter...",
-      "kicker": "Hänvisa en vän",
-      "title": "Dela din hänvisningskod",
-      "description": "Dela din unika kod med vänner. Registreringspoäng läggs till det nya kontots ordinarie poängsaldo.",
-      "yourCode": "Din remisskod",
-      "codeGeneratedNote": "Din unika hänvisningskod genereras automatiskt för detta konto. Registreringspoäng läggs till ditt vanliga poängsaldo och spåras inte separat.",
-      "copy": "Kopiera remisslänk",
-      "share": "Bjud in en vän",
-      "invitationLink": "Din inbjudningslänk",
-      "copyFailed": "Välj och kopiera inbjudningslänken ovan för att skicka den till en vän.",
-      "copied": "Remisslänk kopierad",
-      "invited": "Inbjudna",
-      "successful": "Framgångsrik",
-      "pendingPoints": "Väntar på hänvisningsbelöning",
-      "settledPoints": "Fastställd hänvisningsbelöning",
-      "registrationPointsRule": "{points} poäng krediteras ett nytt konto direkt vid registreringen och förblir vanliga poäng.",
-      "ruleSummary": "Få {points} poäng när beställningen har levererats och ångerfristen på {days} dagar har löpt ut.",
-      "ruleFallback": "Belöningar följer gällande regler för remissprogram.",
-      "historyKicker": "Aktivitet",
-      "historyTitle": "Remisshistorik",
-      "empty": "Din första remiss kommer att visas här.",
-      "newCustomer": "Ny kund",
-      "disabledTitle": "Remisscentralen är pausad",
-      "disabledDescription": "Det här programmet är inte tillgängligt just nu. Ditt konto och poäng förblir oförändrade.",
-      "signInTitle": "Logga in för att se din hänvisningskod",
-      "signInDescription": "Din hänvisningskod och delningslänk är tillgängliga efter att du loggat in.",
-      "signIn": "Logga in",
-      "loadFailed": "Referensdata kunde inte laddas.",
-      "awaitingOrder": "Väntar på första beställningen",
-      "status": {
-        "pending": "Väntar",
-        "ordered": "Beställning betald",
-        "vesting": "Avkylning",
-        "settled": "Avgjorde",
-        "expired": "Utgått",
-        "revoked": "Återkallad",
-        "reversed": "Omvänt"
-      },
-      "summaryLabel": "Inbjudningsöversikt"
-    },
     "wishlist": {
       "eyebrow": "Sparade produkter",
       "title": "önskelista",
@@ -213,9 +155,6 @@
       "username": "Användarnamn",
       "email": "E-post",
       "password": "Lösenord",
-      "referralCode": "Referenskod (valfritt)",
-      "referralCodePlaceholder": "Ange en väns hänvisningskod",
-      "referralCodeHint": "Koden tillämpas när du loggar in efter registrering.",
       "rememberMe": "Kom ihåg mig"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "Medlemssektioner",
+      "myInfo": "Min information",
+      "levers": "Förmåner",
+      "exchange": "Lös in"
     },
     "points": {
-      "unit": "pts"
+      "unit": "poäng"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "Rabattnivå"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "Kuponger",
+    "pointCards": "Poängkort",
+    "viewAll": "Visa alla"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "Profil",
+    "fullName": "Fullständigt namn",
+    "company": "Företag",
+    "country": "Land/region",
+    "phone": "Telefon"
   },
   "quickBuy": {
     "stepsAriaLabel": "Steg för snabbköp",

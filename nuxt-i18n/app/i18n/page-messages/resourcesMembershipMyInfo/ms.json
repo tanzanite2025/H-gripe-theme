@@ -19,8 +19,9 @@
       "bronze": "Gangsa",
       "silver": "Perak",
       "gold": "Emas",
-      "platinum": "Platinum",
+      "platinum": "Tahap platinum",
       "diamond": "Berlian"
-    }
+    },
+    "max": "Maksimum"
   }
 }

@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "Sections membres",
+    "myInfo": "Mes informations",
+    "levers": "Avantages",
+    "exchange": "Échange"
   },
   "points": {
-    "unit": "pts"
+    "unit": "points"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "Taux de remise"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "Bons d’achat",
+  "pointCards": "Cartes de points",
+  "viewAll": "Tout afficher"
 }

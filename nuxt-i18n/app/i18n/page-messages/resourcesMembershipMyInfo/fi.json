@@ -21,6 +21,7 @@
       "gold": "kulta",
       "platinum": "platina",
       "diamond": "Timantti"
-    }
+    },
+    "max": "Enimmäistaso"
   }
 }

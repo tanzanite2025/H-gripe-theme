@@ -59,14 +59,6 @@ const features = [
     descKey: 'accountSidebar.features.cart.desc',
     desc: 'Review products and checkout faster',
   },
-  {
-    id: 'addresses',
-    icon: 'lucide:map-pin',
-    titleKey: 'accountSidebar.features.addresses.title',
-    title: 'Addresses',
-    descKey: 'accountSidebar.features.addresses.desc',
-    desc: 'Prepare shipping details for checkout',
-  },
 ]
 </script>
 

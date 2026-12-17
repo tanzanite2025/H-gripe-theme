@@ -1,7 +1,7 @@
 {
-  "title": "Profile",
-  "fullName": "Full Name",
-  "company": "Company",
-  "country": "Country/Region",
-  "phone": "Phone"
+  "title": "Профиль",
+  "fullName": "Полное имя",
+  "company": "Компания",
+  "country": "Страна/регион",
+  "phone": "Телефон"
 }

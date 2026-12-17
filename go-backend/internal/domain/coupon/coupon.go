@@ -38,8 +38,8 @@ type Coupon struct {
 	ApplicableProducts   string    `gorm:"type:text" json:"applicable_products"`   // JSON数组
 	ExcludedProducts     string    `gorm:"type:text" json:"excluded_products"`     // JSON数组
 	ApplicableCategories string    `gorm:"type:text" json:"applicable_categories"` // JSON数组
-	// ReferralRecipientUserID makes a generated referral coupon private to the
-	// referee. It is omitted from public responses and enforced at validation.
+	// ReferralRecipientUserID keeps legacy private coupons restricted to their
+	// intended customer. It is omitted from public responses and enforced at validation.
 	ReferralRecipientUserID *uint          `gorm:"index" json:"-"`
 	Enabled                 bool           `gorm:"default:true" json:"enabled"`
 	CreatedAt               time.Time      `json:"created_at"`

@@ -1,6 +1,7 @@
 package app
 
 import (
+	"context"
 	"fmt"
 	"time"
 
@@ -63,7 +64,6 @@ func (b *dependencyServicesBuilder) wire() error {
 	services.Marketing.ConfigureCurrencyPolicy(services.CurrencyPolicy)
 	services.Checkout.ConfigureCurrencyPolicy(services.CurrencyPolicy)
 	services.Checkout.ConfigureExchangeRateRepository(repos.ExchangeRate)
-	services.Checkout.ConfigureReferralRepositories(repos.Referral, repos.ReferralProgram)
 	services.Product.ConfigureCurrencyPolicy(services.CurrencyPolicy)
 	services.Product.ConfigureInformationTemplateRepository(repos.ProductInformationTemplate)
 	services.Product.ConfigureProductBrandRepository(repos.ProductBrand)
@@ -220,9 +220,11 @@ func (b *dependencyServicesBuilder) wire() error {
 	services.Outbox.RegisterHandler(outbox.EventTypeOrderDelivered, canonicalDomainEventHandler.Handle)
 	services.Outbox.RegisterHandler(outbox.EventTypeOrderRefunded, canonicalDomainEventHandler.Handle)
 	services.Outbox.RegisterHandler(outbox.EventTypeAfterSalesStatusChanged, canonicalDomainEventHandler.Handle)
-	services.Outbox.RegisterHandler(outbox.EventTypeReferralOrderPaid, services.Referral.HandleOrderPaidOutbox)
-	services.Outbox.RegisterHandler(outbox.EventTypeReferralOrderDelivered, services.Referral.HandleOrderDeliveredOutbox)
-	services.Outbox.RegisterHandler(outbox.EventTypeReferralOrderInvalidated, services.Referral.HandleOrderInvalidatedOutbox)
+	// Retire queued referral events so historical rows do not retry indefinitely.
+	retiredReferralOutboxEventHandler := func(_ context.Context, _ outbox.Event) error { return nil }
+	services.Outbox.RegisterHandler(outbox.EventTypeReferralOrderPaid, retiredReferralOutboxEventHandler)
+	services.Outbox.RegisterHandler(outbox.EventTypeReferralOrderDelivered, retiredReferralOutboxEventHandler)
+	services.Outbox.RegisterHandler(outbox.EventTypeReferralOrderInvalidated, retiredReferralOutboxEventHandler)
 	orderDisputeContactEmailHandler := service.NewOrderDisputeContactEmailOutboxHandler(support.EmailSvc)
 	services.Outbox.RegisterHandler(outbox.EventTypeOrderDisputeContactEmail, orderDisputeContactEmailHandler.Handle)
 	emailChallengeDeliveryHandler := service.NewEmailChallengeDeliveryOutboxHandler(support.EmailSvc, support.AntiBotService, cfg.JWT.Secret)

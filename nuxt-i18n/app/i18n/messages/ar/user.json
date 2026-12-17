@@ -3,6 +3,6 @@
   "login": "تسجيل الدخول",
   "logout": "تسجيل الخروج",
   "points": "النقاط: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "مركز الأعضاء",
+  "closeLogin": "إغلاق تسجيل الدخول"
 }

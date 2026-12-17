@@ -81,15 +81,21 @@
             </div>
 
 
-            <div v-if="isLogged" class="tier-progress">
-              <div class="progress-bar">
-                <div class="progress-fill" :style="{ width: `${tierInfo.pct}%` }"></div>
+            <div v-if="isLogged" class="member-benefits-card__actions">
+              <div class="tier-progress">
+                <div class="progress-bar">
+                  <div class="progress-fill" :style="{ width: `${tierInfo.pct}%` }"></div>
+                </div>
+                <div class="progress-labels">
+                  <span>{{ tierInfo.current ? tierInfo.current.min : 0 }}</span>
+                  <span class="progress-pct">{{ tierInfo.pct }}%</span>
+                  <span>{{ tierInfo.next ? tierInfo.next.min : t('resourcesMembershipMyInfo.levels.max', 'Maximum') }}</span>
+                </div>
               </div>
-              <div class="progress-labels">
-                <span>{{ tierInfo.current ? tierInfo.current.min : 0 }}</span>
-                <span class="progress-pct">{{ tierInfo.pct }}%</span>
-                <span>{{ tierInfo.next ? tierInfo.next.min : 'MAX' }}</span>
-              </div>
+              <MembershipDailyCheckInButton
+                :base-points="props.checkInBasePoints"
+                @check-in-complete="emit('check-in-complete')"
+              />
             </div>
           </div>
         </div>
@@ -156,13 +162,16 @@ const props = withDefaults(defineProps<{
   profileInfo?: ProfileInfo | null
   tierInfo: TierInfo
   levelDiscounts: LevelDiscounts
+  checkInBasePoints?: number
 }>(), {
   isModal: false,
   profileInfo: null,
+  checkInBasePoints: 0,
 })
 
 const emit = defineEmits<{
   (event: 'open-auth', mode: 'login' | 'register'): void
+  (event: 'check-in-complete'): void
   (event: 'logout'): void
 }>()
 

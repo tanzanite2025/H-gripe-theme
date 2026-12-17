@@ -103,8 +103,6 @@ type Repositories struct {
 	Coupon                               *repository.CouponRepository
 	Loyalty                              *repository.LoyaltyRepository
 	LoyaltyProgram                       *repository.LoyaltyProgramRepository
-	Referral                             *repository.ReferralRepository
-	ReferralProgram                      *repository.ReferralProgramRepository
 	Review                               *repository.ReviewRepository
 	Ticket                               *repository.TicketRepository
 	GlobalPartnershipInquiry             *repository.GlobalPartnershipInquiryRepository
@@ -201,7 +199,6 @@ type Services struct {
 	TaxRate                            *service.TaxRateService
 	Marketing                          *service.MarketingService
 	LoyaltyProgram                     *service.LoyaltyProgramService
-	Referral                           *service.ReferralService
 	Review                             *service.ReviewService
 	ReviewModeration                   *service.ReviewModerationService
 	Ticket                             *service.TicketService

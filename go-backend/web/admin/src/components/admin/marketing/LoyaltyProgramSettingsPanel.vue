@@ -9,7 +9,7 @@
         <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/60">Loyalty Program</p>
         <h3 class="mt-1 text-base font-black text-foreground">积分规则配置</h3>
         <p class="mt-1 text-[14px] leading-relaxed text-muted-foreground">
-          保存会生成新的积分规则版本，前台积分说明、签到和推荐共用这份配置。
+          保存会生成新的积分规则版本，前台积分说明和签到规则使用这份配置。
         </p>
       </div>
       <div class="flex gap-2">
@@ -51,7 +51,7 @@
       </div>
     </ProgramSection>
 
-    <ProgramSection title="签到积分" description="推荐计划升级期间，推荐奖励改由独立配置管理且保持关闭。">
+    <ProgramSection title="签到积分" description="管理每日签到及连续签到奖励。">
       <div class="grid gap-4 md:grid-cols-2">
         <AdminFormField label="每日签到基础积分" description="会员每天第一次签到获得的基础积分。">
           <Input

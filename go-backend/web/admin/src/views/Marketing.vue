@@ -149,8 +149,6 @@ interface LoyaltyProgramConfig {
   version?: number | string
   points_base_currency?: string
   purchase_earn_points_per_currency_unit?: number | string
-  referral_referrer_points?: number | string
-  referral_referee_points?: number | string
   checkin_base_points?: number | string
   checkin_streak_interval_days?: number | string
   checkin_streak_bonus_points?: number | string
@@ -207,8 +205,6 @@ const loyaltyErrors = reactive<LoyaltyErrors>({})
 const loyaltyForm = reactive<LoyaltyAdjustmentForm>({ user_id: '', points: 0, description: '' })
 const loyaltySettings = reactive({
   tz_loyalty_purchase_earn_points_per_currency_unit: 1,
-  tz_loyalty_referral_referrer_points: 100,
-  tz_loyalty_referral_referee_points: 50,
   tz_loyalty_checkin_base_points: 10,
   tz_loyalty_checkin_streak_interval_days: 7,
   tz_loyalty_checkin_streak_bonus_points: 5,
@@ -473,8 +469,6 @@ const applyLoyaltyProgramConfig = (config?: LoyaltyProgramConfig) => {
   pointsBaseCurrency.value = normalizeCurrencyCode(config.points_base_currency || 'USD') || 'USD'
   Object.assign(loyaltySettings, {
     tz_loyalty_purchase_earn_points_per_currency_unit: Number(config.purchase_earn_points_per_currency_unit ?? 1),
-    tz_loyalty_referral_referrer_points: Number(config.referral_referrer_points || 0),
-    tz_loyalty_referral_referee_points: Number(config.referral_referee_points || 0),
     tz_loyalty_checkin_base_points: Number(config.checkin_base_points || 0),
     tz_loyalty_checkin_streak_interval_days: Number(config.checkin_streak_interval_days || 1),
     tz_loyalty_checkin_streak_bonus_points: Number(config.checkin_streak_bonus_points || 0),
@@ -511,8 +505,6 @@ const saveLoyaltyProgramConfig = async () => {
       enabled: true,
       currency: pointsCurrency,
       purchase_earn_points_per_currency_unit: Number(loyaltySettings.tz_loyalty_purchase_earn_points_per_currency_unit),
-      referral_referrer_points: Number(loyaltySettings.tz_loyalty_referral_referrer_points),
-      referral_referee_points: Number(loyaltySettings.tz_loyalty_referral_referee_points),
       checkin_base_points: Number(loyaltySettings.tz_loyalty_checkin_base_points),
       checkin_streak_interval_days: Number(loyaltySettings.tz_loyalty_checkin_streak_interval_days),
       checkin_streak_bonus_points: Number(loyaltySettings.tz_loyalty_checkin_streak_bonus_points),

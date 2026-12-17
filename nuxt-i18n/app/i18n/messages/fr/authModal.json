@@ -11,9 +11,6 @@
     "username": "Nom d'utilisateur",
     "email": "Courriel",
     "password": "Mot de passe",
-    "referralCode": "Code de référence (facultatif)",
-    "referralCodePlaceholder": "Entrez le code de parrainage d'un ami",
-    "referralCodeHint": "Le code est appliqué lorsque vous vous connectez après l'inscription.",
     "rememberMe": "Souviens-toi de moi"
   },
   "actions": {

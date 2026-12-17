@@ -15,22 +15,11 @@ import {
   normalizeStorefrontMediaUrl,
 } from '~/utils/storefrontMedia'
 
-export interface ShippingAddress {
-  name: string
-  phone: string
-  address: string
-  city: string
-  state: string
-  zip: string
-  country: string
-}
-
 const cartItems = ref<CartItem[]>([])
 const isCartOpen = ref(false)
 const isCheckoutOpen = ref(false)
 const cartVariant = ref<'default' | 'checkout-bottom' | 'lever-bottom' | 'chat-bottom'>('default')
 const preferredCheckoutPaymentMethod = ref('')
-const shippingAddress = ref<ShippingAddress | null>(null)
 const isLoadingCart = ref(false)
 const cartShippingQuote = ref<ShippingQuoteResult | null>(null)
 const isRefreshingCartShippingQuote = ref(false)
@@ -373,9 +362,8 @@ export const useCart = () => {
 
   const refreshShippingQuote = async () => {
     const currentRevision = ++cartShippingQuoteRevision
-    const addressCountry = String(shippingAddress.value?.country || '').trim().toUpperCase()
     const marketCountry = String(countryCode.value || '').trim().toUpperCase()
-    const destinationCountry = addressCountry && addressCountry !== 'ZZ' ? addressCountry : marketCountry
+    const destinationCountry = marketCountry
     if (!cartItems.value.length || !destinationCountry || destinationCountry === 'ZZ') {
       cartShippingQuote.value = null
       isRefreshingCartShippingQuote.value = false
@@ -388,7 +376,6 @@ export const useCart = () => {
       destinationCountry,
       cartCurrency.value,
       displayCurrency.value,
-      shippingAddress.value?.zip,
     )
     if (currentRevision !== cartShippingQuoteRevision) return null
     cartShippingQuote.value = result
@@ -617,12 +604,6 @@ export const useCart = () => {
     overlayBackStack.open('cart-drawer', closeCartState, { mode: 'push' })
   }
 
-  const setShippingAddress = (address: ShippingAddress) => {
-    invalidateCartShippingQuote()
-    shippingAddress.value = address
-    scheduleShippingQuoteRefresh()
-  }
-
   const formatPrice = (price: number, currency = cartCurrency.value || baseCurrency.value || 'USD') => {
     try {
       if (!currency) return new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(price)
@@ -642,7 +623,6 @@ export const useCart = () => {
     isCheckoutOpen,
     cartVariant,
     preferredCheckoutPaymentMethod,
-    shippingAddress,
     isLoadingCart,
 
     cartCount,
@@ -672,7 +652,6 @@ export const useCart = () => {
     openCartFromLever,
     openCartFromChat,
 
-    setShippingAddress,
     formatPrice,
     formatMinorPrice,
   }

@@ -57,8 +57,6 @@ export type LoyaltyErrors = Partial<Record<keyof LoyaltyAdjustmentForm, string>>
 
 export interface LoyaltySettings {
   tz_loyalty_purchase_earn_points_per_currency_unit: number | string
-  tz_loyalty_referral_referrer_points: number | string
-  tz_loyalty_referral_referee_points: number | string
   tz_loyalty_checkin_base_points: number | string
   tz_loyalty_checkin_streak_interval_days: number | string
   tz_loyalty_checkin_streak_bonus_points: number | string

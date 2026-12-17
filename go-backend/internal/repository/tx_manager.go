@@ -11,8 +11,6 @@ type TxManager struct {
 	couponRepo                    *CouponRepository
 	loyaltyRepo                   *LoyaltyRepository
 	programRepo                   *LoyaltyProgramRepository
-	referralRepo                  *ReferralRepository
-	referralProgramRepo           *ReferralProgramRepository
 	paymentRepo                   *PaymentRepository
 	refundReviewRepo              *PaymentRefundRecommendationRepository
 	refundExecRepo                *PaymentRefundExecutionRepository
@@ -48,8 +46,6 @@ type TxRepositories struct {
 	Coupon                    *CouponRepository
 	Loyalty                   *LoyaltyRepository
 	Program                   *LoyaltyProgramRepository
-	Referral                  *ReferralRepository
-	ReferralProgram           *ReferralProgramRepository
 	Payment                   *PaymentRepository
 	TaxRate                   *TaxRateRepository
 	RefundReview              *PaymentRefundRecommendationRepository
@@ -95,11 +91,6 @@ func NewTxManager(
 
 func (m *TxManager) ConfigureLoyaltyProgramRepository(repo *LoyaltyProgramRepository) {
 	m.programRepo = repo
-}
-
-func (m *TxManager) ConfigureReferralRepositories(referralRepo *ReferralRepository, programRepo *ReferralProgramRepository) {
-	m.referralRepo = referralRepo
-	m.referralProgramRepo = programRepo
 }
 
 func (m *TxManager) ConfigureOutboxRepository(repo *OutboxRepository) {
@@ -180,14 +171,6 @@ func (m *TxManager) WithinTx(fn func(TxRepositories) error) error {
 		if m.programRepo != nil {
 			programRepo = m.programRepo.WithTx(tx)
 		}
-		var referralRepo *ReferralRepository
-		if m.referralRepo != nil {
-			referralRepo = m.referralRepo.WithTx(tx)
-		}
-		var referralProgramRepo *ReferralProgramRepository
-		if m.referralProgramRepo != nil {
-			referralProgramRepo = m.referralProgramRepo.WithTx(tx)
-		}
 		var outboxRepo *OutboxRepository
 		if m.outboxRepo != nil {
 			outboxRepo = m.outboxRepo.WithTx(tx)
@@ -265,8 +248,6 @@ func (m *TxManager) WithinTx(fn func(TxRepositories) error) error {
 			Coupon:                    m.couponRepo.WithTx(tx),
 			Loyalty:                   m.loyaltyRepo.WithTx(tx),
 			Program:                   programRepo,
-			Referral:                  referralRepo,
-			ReferralProgram:           referralProgramRepo,
 			Payment:                   m.paymentRepo.WithTx(tx),
 			TaxRate:                   NewTaxRateRepository(tx),
 			RefundReview:              refundReviewRepo,

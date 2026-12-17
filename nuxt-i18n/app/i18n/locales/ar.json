@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "الشريط الجانبي للحساب",
-    "addresses": {
-      "eyebrow": "تفاصيل الشحن",
-      "title": "العنوان",
-      "boundary": "يؤدي هذا إلى تحرير عنوان شحن الخروج الحالي. يجب أن يتصل دفتر عناوين الحساب الدائم بمصدر خلفي واحد لاحقًا.",
-      "saveToCheckout": "استخدام للخروج",
-      "saved": "تم تحديث عنوان الشحن الخاص بالخروج",
-      "fields": {
-        "name": "الاسم",
-        "phone": "رقم الهاتف",
-        "address": "العنوان",
-        "city": "المدينة",
-        "state": "الولاية / المقاطعة",
-        "zip": "الرمز البريدي",
-        "country": "الدولة",
-        "selectStateProvince": "اختر الولاية / المقاطعة",
-        "selectCountryFirst": "اختر الدولة أولًا",
-        "selectCountry": "اختر الدولة"
-      }
-    },
     "cart": {
       "eyebrow": "على استعداد للدفع",
       "title": "عربة"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "عربة",
         "desc": "مراجعة المنتجات والخروج بشكل أسرع"
-      },
-      "addresses": {
-        "title": "العناوين",
-        "desc": "قم بإعداد تفاصيل الشحن للخروج"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "مركز العضوية",
       "unit": "نقطة",
       "progressAriaLabel": "التقدم في مستوى العضوية",
-      "discountRate": "نسبة الخصم"
+      "discountRate": "نسبة الخصم",
+      "checkInTitle": "تسجيل الحضور اليومي",
+      "checkInDescription": "المكافأة الأساسية اليوم هي {points} نقطة. وقد تمنحك الأيام المتتالية مكافأة إضافية.",
+      "checkInButton": "سجّل الحضور",
+      "checkInPending": "جارٍ تسجيل الحضور…",
+      "checkInDoneLabel": "تم تسجيل الحضور اليوم",
+      "checkInReward": "تم تسجيل الحضور بنجاح، حصلت على {points} نقطة.",
+      "checkInAlreadyDone": "لقد سجلت الحضور اليوم بالفعل.",
+      "checkInFailed": "تعذر تسجيل الحضور. يرجى المحاولة مرة أخرى لاحقًا."
     },
     "kicker": "مركز الحساب",
     "guestTitle": "تسجيل الدخول للمتابعة",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "أقسام الحساب",
-      "referral": "إحالة صديق",
       "points": "النقاط",
       "orders": "الطلبات",
       "wishlist": "المفضلة",
-      "cart": "السلة",
-      "addresses": "العناوين"
+      "cart": "السلة"
     },
     "memberTitle": "حسابي",
-    "referral": {
-      "loading": "جارٍ تحميل مركز الإحالة الخاص بك...",
-      "kicker": "إحالة صديق",
-      "title": "شارك رمز الإحالة الخاص بك",
-      "description": "شارك الرمز الفريد الخاص بك مع الأصدقاء. تتم إضافة نقاط التسجيل إلى رصيد النقاط العادية للحساب الجديد.",
-      "yourCode": "رمز الإحالة الخاص بك",
-      "codeGeneratedNote": "يتم إنشاء رمز الإحالة الفريد الخاص بك تلقائيًا لهذا الحساب. تتم إضافة نقاط التسجيل إلى رصيد نقاطك العادية ولا يتم تتبعها بشكل منفصل.",
-      "copy": "انسخ رابط الإحالة",
-      "share": "قم بدعوة صديق",
-      "invitationLink": "رابط دعوتك",
-      "copyFailed": "حدد وانسخ رابط الدعوة أعلاه لإرساله إلى صديق.",
-      "copied": "تم نسخ رابط الإحالة",
-      "invited": "مدعو",
-      "successful": "ناجح",
-      "pendingPoints": "في انتظار مكافأة المُحيل",
-      "settledPoints": "تسوية مكافأة الإحالة",
-      "registrationPointsRule": "يتم إضافة نقاط {points} إلى الحساب الجديد فورًا عند التسجيل وتظل نقاطًا عادية.",
-      "ruleSummary": "اكسب {points} نقطة بعد تسليم الطلب وانتهاء فترة الانتظار التي تبلغ {days} يومًا.",
-      "ruleFallback": "تتبع المكافآت قواعد برنامج الإحالة الحالية.",
-      "historyKicker": "النشاط",
-      "historyTitle": "تاريخ الإحالة",
-      "empty": "ستظهر إحالتك الأولى هنا.",
-      "newCustomer": "عميل جديد",
-      "disabledTitle": "مركز الإحالة متوقف مؤقتًا",
-      "disabledDescription": "هذا البرنامج غير متوفر حاليا. يبقى حسابك ونقاطك دون تغيير.",
-      "signInTitle": "قم بتسجيل الدخول لعرض رمز الإحالة الخاص بك",
-      "signInDescription": "يتوفر رمز الإحالة الخاص بك ورابط المشاركة بعد تسجيل الدخول.",
-      "signIn": "تسجيل الدخول",
-      "loadFailed": "لا يمكن تحميل بيانات الإحالة.",
-      "awaitingOrder": "في انتظار الطلب الأول",
-      "status": {
-        "pending": "في انتظار",
-        "ordered": "النظام المدفوع",
-        "vesting": "التبريد",
-        "settled": "استقر",
-        "expired": "انتهت صلاحيتها",
-        "revoked": "تم إبطاله",
-        "reversed": "عكس"
-      },
-      "summaryLabel": "ملخص الإحالات"
-    },
     "wishlist": {
       "eyebrow": "المنتجات المحفوظة",
       "title": "قائمة الرغبات",
@@ -213,9 +155,6 @@
       "username": "اسم المستخدم",
       "email": "البريد الإلكتروني",
       "password": "كلمة المرور",
-      "referralCode": "رمز الإحالة (اختياري)",
-      "referralCodePlaceholder": "أدخل رمز الإحالة الخاص بصديقك",
-      "referralCodeHint": "يتم تطبيق الرمز عند تسجيل الدخول بعد التسجيل.",
       "rememberMe": "تذكرني"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "أقسام العضوية",
+      "myInfo": "معلوماتي",
+      "levers": "المزايا",
+      "exchange": "الاستبدال"
     },
     "points": {
-      "unit": "pts"
+      "unit": "نقطة"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "نسبة الخصم"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "القسائم",
+    "pointCards": "بطاقات النقاط",
+    "viewAll": "عرض الكل"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "الملف الشخصي",
+    "fullName": "الاسم الكامل",
+    "company": "الشركة",
+    "country": "البلد/المنطقة",
+    "phone": "الهاتف"
   },
   "quickBuy": {
     "stepsAriaLabel": "خطوات الشراء السريع",
@@ -1757,8 +1695,8 @@
     "login": "تسجيل الدخول",
     "logout": "تسجيل الخروج",
     "points": "النقاط: {count}",
-    "memberCenter": "Member Center",
-    "closeLogin": "Close Login"
+    "memberCenter": "مركز الأعضاء",
+    "closeLogin": "إغلاق تسجيل الدخول"
   },
   "warranty": {
     "errors": {

@@ -3,6 +3,6 @@
   "login": "Iniciar sesión",
   "logout": "Cerrar sesión",
   "points": "Punto: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "Centro de miembros",
+  "closeLogin": "Cerrar inicio de sesión"
 }

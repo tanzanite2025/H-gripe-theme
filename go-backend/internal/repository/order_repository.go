@@ -20,19 +20,6 @@ type OrderRepository struct {
 	db *gorm.DB
 }
 
-// ShippingIdentitySignal contains only the normalized fields needed for
-// referral risk comparison. It deliberately omits payment and unrelated order
-// data so callers cannot accidentally build a broad PII export query.
-type ShippingIdentitySignal struct {
-	Address1   string `gorm:"column:shipping_address1"`
-	Address2   string `gorm:"column:shipping_address2"`
-	City       string `gorm:"column:shipping_city"`
-	State      string `gorm:"column:shipping_state"`
-	PostalCode string `gorm:"column:shipping_postal_code"`
-	Country    string `gorm:"column:shipping_country"`
-	Phone      string `gorm:"column:shipping_phone"`
-}
-
 func NewOrderRepository(db *gorm.DB) *OrderRepository {
 	return &OrderRepository{db: db}
 }
@@ -592,44 +579,4 @@ func (r *OrderRepository) CountPaidOrdersForUserBefore(userID uint, excludeOrder
 		return 0, err
 	}
 	return count, nil
-}
-
-// CountEverPaidOrdersForUserBefore is stricter than the current-payment-state
-// query used by 3DS. A refunded or cancelled first purchase still means the
-// customer is not new for referral eligibility.
-func (r *OrderRepository) CountEverPaidOrdersForUserBefore(userID uint, excludeOrderID uint) (int64, error) {
-	if r == nil || r.db == nil || userID == 0 {
-		return 0, nil
-	}
-	query := r.db.Model(&order.Order{}).
-		Where("user_id = ? AND paid_at IS NOT NULL", userID)
-	if excludeOrderID > 0 {
-		query = query.Where("id <> ?", excludeOrderID)
-	}
-	var count int64
-	if err := query.Count(&count).Error; err != nil {
-		return 0, err
-	}
-	return count, nil
-}
-
-// FindHistoricalShippingIdentitySignals returns paid-order address/phone
-// comparison inputs for one user. Raw values stay in process memory and are
-// immediately HMACed by the referral service; they are never copied into the
-// referral tables.
-func (r *OrderRepository) FindHistoricalShippingIdentitySignals(userID uint, excludeOrderID uint) ([]ShippingIdentitySignal, error) {
-	if r == nil || r.db == nil || userID == 0 {
-		return []ShippingIdentitySignal{}, nil
-	}
-	query := r.db.Model(&order.Order{}).
-		Select("shipping_address1, shipping_address2, shipping_city, shipping_state, shipping_postal_code, shipping_country, shipping_phone").
-		Where("user_id = ? AND paid_at IS NOT NULL", userID)
-	if excludeOrderID > 0 {
-		query = query.Where("id <> ?", excludeOrderID)
-	}
-	var signals []ShippingIdentitySignal
-	if err := query.Find(&signals).Error; err != nil {
-		return nil, err
-	}
-	return signals, nil
 }

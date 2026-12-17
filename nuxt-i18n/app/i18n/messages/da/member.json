@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "Medlemssektioner",
+    "myInfo": "Mine oplysninger",
+    "levers": "Fordele",
+    "exchange": "Indløsning"
   },
   "points": {
-    "unit": "pts"
+    "unit": "point"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "Rabatprocent"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "Kuponer",
+  "pointCards": "Pointkort",
+  "viewAll": "Vis alle"
 }

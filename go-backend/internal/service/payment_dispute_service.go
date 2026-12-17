@@ -161,14 +161,7 @@ func (s *PaymentService) RecordStripeDispute(input StripeDisputeInput) (*payment
 			if err := repos.Order.MarkDisputed(*record.OrderID); err != nil {
 				return err
 			}
-			return enqueueReferralOrderInvalidatedOutboxEvent(
-				repos.Outbox,
-				*record.OrderID,
-				time.Now().UTC(),
-				"Stripe payment dispute opened",
-				"stripe_dispute",
-				record.StripeDisputeID,
-			)
+			return nil
 		}
 		if record.OrderID != nil {
 			if err := resolveDisputeOrderProjection(repos, *record.OrderID, &record.ID, record.Status, ""); err != nil {
@@ -350,14 +343,7 @@ func (s *PaymentService) RecordPayPalDispute(input PayPalDisputeInput) (*payment
 			if err := repos.Order.MarkDisputed(*record.OrderID); err != nil {
 				return err
 			}
-			return enqueueReferralOrderInvalidatedOutboxEvent(
-				repos.Outbox,
-				*record.OrderID,
-				time.Now().UTC(),
-				"PayPal payment dispute opened",
-				"paypal_dispute",
-				record.PayPalDisputeID,
-			)
+			return nil
 		}
 		if record.OrderID != nil {
 			if err := resolveDisputeOrderProjection(repos, *record.OrderID, &record.ID, record.Status, record.DisputeState); err != nil {

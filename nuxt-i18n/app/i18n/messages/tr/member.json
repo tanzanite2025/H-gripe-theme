@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "Üyelik bölümleri",
+    "myInfo": "Bilgilerim",
+    "levers": "Avantajlar",
+    "exchange": "Puan kullanımı"
   },
   "points": {
-    "unit": "pts"
+    "unit": "puan"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "İndirim oranı"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "Kuponlar",
+  "pointCards": "Puan kartları",
+  "viewAll": "Tümünü gör"
 }

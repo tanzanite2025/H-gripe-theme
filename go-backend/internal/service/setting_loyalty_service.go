@@ -34,8 +34,6 @@ func (s *SettingService) GetLoyaltySettings(locale string) (*setting.LoyaltySett
 		key    string
 		target *int
 	}{
-		{"tz_loyalty_referral_referrer_points", &result.ReferralReferrerPoints},
-		{"tz_loyalty_referral_referee_points", &result.ReferralRefereePoints},
 		{"tz_loyalty_checkin_base_points", &result.CheckInBasePoints},
 		{"tz_loyalty_checkin_streak_interval_days", &result.CheckInStreakIntervalDays},
 		{"tz_loyalty_checkin_streak_bonus_points", &result.CheckInStreakBonusPoints},

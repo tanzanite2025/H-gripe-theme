@@ -266,9 +266,8 @@ func TestVisitorProfileSearchDoesNotUseRawIPAddress(t *testing.T) {
 	assert.Empty(t, profiles)
 }
 
-func TestVisitorProfileIPAddressRetentionCleanupClearsAddressAndKeepsHash(t *testing.T) {
+func TestVisitorProfileCleanupPhysicallyDeletesProfilesOlderThanThirtyDays(t *testing.T) {
 	db, visitorProfileService := newTestVisitorProfileService(t)
-	visitorProfileService.ConfigureIPAddressRetentionDays(30)
 	now := time.Date(2026, 7, 29, 12, 0, 0, 0, time.UTC)
 
 	oldProfile := &visitor.Profile{
@@ -289,13 +288,11 @@ func TestVisitorProfileIPAddressRetentionCleanupClearsAddressAndKeepsHash(t *tes
 
 	result, err := visitorProfileService.CleanupExpiredProfiles(now)
 	require.NoError(t, err)
-	assert.EqualValues(t, 1, result.ClearedIPAddresses)
+	assert.EqualValues(t, 1, result.DeletedProfiles)
 	assert.EqualValues(t, 1, result.TotalChanged)
 
 	var storedOld visitor.Profile
-	require.NoError(t, db.First(&storedOld, oldProfile.ID).Error)
-	assert.Empty(t, storedOld.IPAddress)
-	assert.Equal(t, "old-ip-hash", storedOld.IPHash)
+	require.ErrorIs(t, db.Unscoped().First(&storedOld, oldProfile.ID).Error, gorm.ErrRecordNotFound)
 
 	var storedFresh visitor.Profile
 	require.NoError(t, db.First(&storedFresh, freshProfile.ID).Error)
@@ -522,7 +519,7 @@ func TestVisitorProfileAdminListAndStats(t *testing.T) {
 	assert.EqualValues(t, 1, stats.CandidateCount)
 }
 
-func TestVisitorProfileRetentionCleanupDeletesCandidatesAndArchivesAnonymous(t *testing.T) {
+func TestVisitorProfileCleanupDeletesAllProfilesAfterThirtyDaysOfInactivity(t *testing.T) {
 	db, visitorProfileService := newTestVisitorProfileService(t)
 	now := time.Date(2026, 7, 29, 12, 0, 0, 0, time.UTC)
 	userID := uint(88)
@@ -532,7 +529,7 @@ func TestVisitorProfileRetentionCleanupDeletesCandidatesAndArchivesAnonymous(t *
 			CustomerServiceVisitorHash: "expired-candidate",
 			ProfileStatus:              visitor.ProfileStatusCandidate,
 			RetentionUntil:             timePtr(now.Add(-time.Hour)),
-			LastSeenAt:                 now.Add(-48 * time.Hour),
+			LastSeenAt:                 now.Add(-31 * 24 * time.Hour),
 		},
 		{
 			CustomerServiceVisitorHash: "fresh-candidate",
@@ -545,7 +542,7 @@ func TestVisitorProfileRetentionCleanupDeletesCandidatesAndArchivesAnonymous(t *
 			ProfileStatus:              visitor.ProfileStatusActive,
 			ProfileQualityScore:        VisitorProfileQualityCustomerService,
 			RetentionUntil:             timePtr(now.Add(-time.Hour)),
-			LastSeenAt:                 now.Add(-24 * time.Hour),
+			LastSeenAt:                 now.Add(-31 * 24 * time.Hour),
 		},
 		{
 			UserID:                     &userID,
@@ -553,28 +550,27 @@ func TestVisitorProfileRetentionCleanupDeletesCandidatesAndArchivesAnonymous(t *
 			ProfileStatus:              visitor.ProfileStatusActive,
 			ProfileQualityScore:        VisitorProfileQualityAccount,
 			RetentionUntil:             timePtr(now.Add(-time.Hour)),
-			LastSeenAt:                 now.Add(-24 * time.Hour),
+			LastSeenAt:                 now.Add(-31 * 24 * time.Hour),
 		},
 	}).Error)
 
 	result, err := visitorProfileService.CleanupExpiredProfiles(now)
 	require.NoError(t, err)
-	assert.EqualValues(t, 1, result.DeletedCandidates)
-	assert.EqualValues(t, 1, result.ArchivedAnonymous)
-	assert.EqualValues(t, 2, result.TotalChanged)
+	assert.EqualValues(t, 3, result.DeletedProfiles)
+	assert.EqualValues(t, 3, result.TotalChanged)
 
 	assert.EqualValues(t, 1, countVisitorProfilesWhere(t, db, "profile_status = ?", visitor.ProfileStatusCandidate))
-	assert.EqualValues(t, 1, countVisitorProfilesWhere(t, db, "profile_status = ?", visitor.ProfileStatusActive))
-	assert.EqualValues(t, 1, countVisitorProfilesWhere(t, db, "profile_status = ?", visitor.ProfileStatusArchived))
+	assert.Zero(t, countVisitorProfilesWhere(t, db, "profile_status = ?", visitor.ProfileStatusActive))
+	assert.Zero(t, countVisitorProfilesWhere(t, db, "profile_status = ?", visitor.ProfileStatusArchived))
 
 	var deletedCandidate visitor.Profile
-	require.NoError(t, db.Unscoped().Where("customer_service_visitor_hash = ?", "expired-candidate").First(&deletedCandidate).Error)
-	assert.True(t, deletedCandidate.DeletedAt.Valid)
+	require.ErrorIs(t, db.Unscoped().Where("customer_service_visitor_hash = ?", "expired-candidate").First(&deletedCandidate).Error, gorm.ErrRecordNotFound)
+
+	var deletedAnonymous visitor.Profile
+	require.ErrorIs(t, db.Unscoped().Where("customer_service_visitor_hash = ?", "expired-anonymous-active").First(&deletedAnonymous).Error, gorm.ErrRecordNotFound)
 
 	var accountProfile visitor.Profile
-	require.NoError(t, db.Where("customer_service_visitor_hash = ?", "expired-account-active").First(&accountProfile).Error)
-	assert.Equal(t, visitor.ProfileStatusActive, accountProfile.ProfileStatus)
-	assert.Equal(t, userID, *accountProfile.UserID)
+	require.ErrorIs(t, db.Unscoped().Where("customer_service_visitor_hash = ?", "expired-account-active").First(&accountProfile).Error, gorm.ErrRecordNotFound)
 }
 
 func newTestVisitorProfileService(t *testing.T) (*gorm.DB, *VisitorProfileService) {

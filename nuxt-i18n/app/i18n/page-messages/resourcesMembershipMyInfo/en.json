@@ -21,6 +21,7 @@
       "gold": "Gold",
       "platinum": "Platinum",
       "diamond": "Diamond"
-    }
+    },
+    "max": "Maximum"
   }
 }

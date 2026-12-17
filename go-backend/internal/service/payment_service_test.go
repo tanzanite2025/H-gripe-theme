@@ -100,18 +100,6 @@ func TestRecordVerifiedGatewayPaymentCreatesLedgerAndMarksOrderPaid(t *testing.T
 	assert.Equal(t, "txn_123", payload.PaymentTransactionID)
 	assert.Equal(t, int64(8400), payload.AmountMinor)
 
-	var referralEvent outboxdomain.Event
-	require.NoError(t, db.Where(
-		"event_key = ?",
-		fmt.Sprintf("%s:%d:%s", outboxdomain.EventTypeReferralOrderPaid, orderRecord.ID, "txn_123"),
-	).First(&referralEvent).Error)
-	assert.Equal(t, outboxdomain.EventTypeReferralOrderPaid, referralEvent.EventType)
-	var referralPayload outboxdomain.ReferralOrderPaidPayload
-	require.NoError(t, json.Unmarshal([]byte(referralEvent.Payload), &referralPayload))
-	assert.Equal(t, orderRecord.ID, referralPayload.OrderID)
-	assert.Equal(t, int64(8400), referralPayload.AmountMinor)
-	assert.Equal(t, "USD", referralPayload.Currency)
-
 	var confirmation outboxdomain.Event
 	require.NoError(t, db.Where(
 		"event_key = ?",
@@ -1333,13 +1321,6 @@ func TestRecordVerifiedGatewayRefundCompletesPendingRefund(t *testing.T) {
 	assert.Equal(t, "refunded", savedOrder.PaymentStatus)
 	assert.Equal(t, "refunded", savedOrder.Status)
 
-	var invalidatedEvent outboxdomain.Event
-	require.NoError(t, db.Where(
-		"event_key = ?",
-		fmt.Sprintf("%s:%d:%s:%s", outboxdomain.EventTypeReferralOrderInvalidated, orderRecord.ID, "refund_webhook", "rf_123"),
-	).First(&invalidatedEvent).Error)
-	assert.Equal(t, outboxdomain.EventTypeReferralOrderInvalidated, invalidatedEvent.EventType)
-
 	require.NoError(t, paymentService.RecordVerifiedGatewayRefund(VerifiedGatewayRefundInput{
 		Provider:             "stripe",
 		OrderNumber:          orderRecord.OrderNumber,
@@ -1611,12 +1592,6 @@ func TestRecordStripeDisputeCreatesReviewWhenResponseNeeded(t *testing.T) {
 	assert.Equal(t, "disputed", savedOrder.Status)
 	assert.True(t, savedOrder.FulfillmentHold)
 
-	var invalidatedEvent outboxdomain.Event
-	require.NoError(t, db.Where(
-		"event_key = ?",
-		fmt.Sprintf("%s:%d:%s:%s", outboxdomain.EventTypeReferralOrderInvalidated, orderRecord.ID, "stripe_dispute", "dp_1"),
-	).First(&invalidatedEvent).Error)
-	assert.Equal(t, outboxdomain.EventTypeReferralOrderInvalidated, invalidatedEvent.EventType)
 }
 
 func TestRecordStripeDisputePreservesEvidenceSubmissionAudit(t *testing.T) {
@@ -2036,13 +2011,6 @@ func TestRecordPayPalDisputeLinksTransactionAndOrder(t *testing.T) {
 	require.NoError(t, db.First(&savedOrder, orderRecord.ID).Error)
 	assert.Equal(t, "disputed", savedOrder.Status)
 	assert.True(t, savedOrder.FulfillmentHold)
-
-	var invalidatedEvent outboxdomain.Event
-	require.NoError(t, db.Where(
-		"event_key = ?",
-		fmt.Sprintf("%s:%d:%s:%s", outboxdomain.EventTypeReferralOrderInvalidated, orderRecord.ID, "paypal_dispute", "PP-D-1"),
-	).First(&invalidatedEvent).Error)
-	assert.Equal(t, outboxdomain.EventTypeReferralOrderInvalidated, invalidatedEvent.EventType)
 
 	var review paymentdomain.PaymentReview
 	require.NoError(t, db.Where("order_id = ? AND status = ?", orderRecord.ID, "pending").First(&review).Error)

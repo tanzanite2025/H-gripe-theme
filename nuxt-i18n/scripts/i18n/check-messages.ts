@@ -46,7 +46,8 @@ function listPageMessageNamespaces(): string[] {
   if (!fs.existsSync(pageMessagesDir)) return []
 
   return fs.readdirSync(pageMessagesDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
+    .filter((entry) => entry.isDirectory() && fs.readdirSync(path.resolve(pageMessagesDir, entry.name))
+      .some(fileName => fileName.endsWith('.json')))
     .map((entry) => entry.name)
     .sort((a, b) => a.localeCompare(b))
 }

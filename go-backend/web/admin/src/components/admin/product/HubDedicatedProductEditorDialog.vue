@@ -93,11 +93,10 @@
 
           <AdminFormSection v-if="activeStepId === 'sales-variants'" id="hub-sales-variants" tabindex="-1" title="销售 SKU" description="每行对应真实库存、价格及花鼓配置一致的可售 SKU。">
             <div class="min-w-0 overflow-x-auto rounded-md border">
-              <ProductVariantEditor
+              <HubDedicatedProductSalesVariantEditor
                 :variants="form.variants"
                 :default-index="defaultVariantIndex"
                 :shipping-templates="shippingTemplates"
-                :dedicated-hub="true"
                 :engineering-facts-locked="Boolean(form.parent_id)"
                 :supplier-cost-visible="supplierCostVisible"
                 :supplier-cost-can-edit="supplierCostCanEdit"
@@ -170,14 +169,15 @@ import ProductCustomsSection from '@/components/admin/product/ProductCustomsSect
 import ProductDescriptionEditor from '@/components/admin/product/ProductDescriptionEditor.vue'
 import ProductMediaSection from '@/components/admin/product/ProductMediaSection.vue'
 import ProductPublishingSection from '@/components/admin/product/ProductPublishingSection.vue'
-import ProductVariantEditor from '@/components/admin/product/ProductVariantEditor.vue'
+import HubDedicatedProductSalesVariantEditor from '@/components/admin/product/HubDedicatedProductSalesVariantEditor.vue'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import type { ProductMediaType, ProductFormRecord, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { HubDedicatedProductEditorForm } from '@/modules/product/hubDedicatedProductEditorTypes'
 
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
@@ -225,7 +225,7 @@ const props = withDefaults(defineProps<{
   mode?: 'create' | 'edit'
   saveRevision?: number
   submitting?: boolean
-  form: ProductFormRecord
+  form: HubDedicatedProductEditorForm
   errors?: Record<string, string>
   hubSystemCategoryDisplayPath: string
   brandSelectValue: string

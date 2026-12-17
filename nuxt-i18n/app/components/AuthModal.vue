@@ -190,18 +190,6 @@
                       <label class="block text-sm font-medium tz-text-secondary mb-1">{{ t('authModal.fields.password') }}</label>
                       <input type="password" v-model="registerForm.password" required class="form-input" autocomplete="new-password" />
                     </div>
-                    <div>
-                      <label class="block text-sm font-medium tz-text-secondary mb-1">{{ t('authModal.fields.referralCode') }}</label>
-                      <input
-                        type="text"
-                        v-model="registerForm.referralCode"
-                        class="form-input"
-                        autocomplete="off"
-                        maxlength="64"
-                        :placeholder="t('authModal.fields.referralCodePlaceholder')"
-                      />
-                      <p class="mt-1 text-[14px] tz-text-muted">{{ t('authModal.fields.referralCodeHint') }}</p>
-                    </div>
                     <button type="submit" :disabled="registerForm.loading" class="primary-btn w-full">
                       {{ registerForm.loading ? t('authModal.actions.signingUp') : t('authModal.actions.signUp') }}
                     </button>
@@ -226,13 +214,6 @@
                     <h3 class="text-2xl font-semibold">{{ completionTitle }}</h3>
                     <p class="tz-text-secondary">{{ completionMessage }}</p>
                   </div>
-                  <p
-                    v-if="auth.referralBindingError.value"
-                    class="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm text-amber-700"
-                    role="status"
-                  >
-                    {{ auth.referralBindingError.value }}
-                  </p>
                   <button type="button" class="primary-btn w-full" @click="handleCompletionCta">
                     {{ completionCtaLabel }}
                   </button>
@@ -296,7 +277,7 @@ const containerPlacementClass = computed(() => {
 
 const mode = ref<'login' | 'register'>(props.defaultMode)
 const loginForm = ref({ username: '', password: '', remember: false, corporate_website: '', loading: false, error: '' })
-const registerForm = ref({ username: '', email: '', password: '', referralCode: '', corporate_website: '', loading: false, error: '' })
+const registerForm = ref({ username: '', email: '', password: '', corporate_website: '', loading: false, error: '' })
 type CompletionState = {
   type: 'login' | 'register'
   title: string
@@ -343,7 +324,7 @@ onBeforeUnmount(() => {
 
 const resetForms = () => {
   loginForm.value = { username: '', password: '', remember: false, corporate_website: '', loading: false, error: '' }
-  registerForm.value = { username: '', email: '', password: '', referralCode: '', corporate_website: '', loading: false, error: '' }
+  registerForm.value = { username: '', email: '', password: '', corporate_website: '', loading: false, error: '' }
   completionState.value = null
 }
 
@@ -466,7 +447,6 @@ const handleRegister = async () => {
       username: registerForm.value.username,
       email: registerForm.value.email,
       password: registerForm.value.password,
-      referralCode: registerForm.value.referralCode,
       corporate_website: registerForm.value.corporate_website,
     })
     await auth.ensureSession?.()

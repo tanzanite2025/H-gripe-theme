@@ -11,9 +11,6 @@
     "username": "Benutzername",
     "email": "E-Mail",
     "password": "Passwort",
-    "referralCode": "Empfehlungscode (optional)",
-    "referralCodePlaceholder": "Geben Sie den Empfehlungscode eines Freundes ein",
-    "referralCodeHint": "Der Code wird angewendet, wenn Sie sich nach der Registrierung anmelden.",
     "rememberMe": "Erinnere dich an mich"
   },
   "actions": {

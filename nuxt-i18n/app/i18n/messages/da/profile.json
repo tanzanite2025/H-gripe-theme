@@ -1,7 +1,7 @@
 {
-  "title": "Profile",
-  "fullName": "Full Name",
-  "company": "Company",
-  "country": "Country/Region",
-  "phone": "Phone"
+  "title": "Profil",
+  "fullName": "Fulde navn",
+  "company": "Virksomhed",
+  "country": "Land/område",
+  "phone": "Telefon"
 }

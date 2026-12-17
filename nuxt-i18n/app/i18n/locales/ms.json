@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "Bar sisi akaun",
-    "addresses": {
-      "eyebrow": "Butiran penghantaran",
-      "title": "Alamat",
-      "boundary": "Ini mengedit alamat penghantaran pembayaran semasa. Buku alamat akaun yang berterusan harus disambungkan ke satu sumber bahagian belakang kemudian.",
-      "saveToCheckout": "Gunakan untuk checkout",
-      "saved": "Alamat penghantaran pembayaran dikemas kini",
-      "fields": {
-        "name": "Nama",
-        "phone": "Telefon",
-        "address": "Alamat",
-        "city": "Bandar",
-        "state": "Negeri / wilayah",
-        "zip": "Poskod",
-        "country": "Negara",
-        "selectStateProvince": "Pilih negeri / wilayah",
-        "selectCountryFirst": "Pilih negara dahulu",
-        "selectCountry": "Pilih negara"
-      }
-    },
     "cart": {
       "eyebrow": "Siap bayar",
       "title": "Troli"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "Troli",
         "desc": "Semak produk dan daftar keluar dengan lebih cepat"
-      },
-      "addresses": {
-        "title": "Alamat",
-        "desc": "Sediakan butiran penghantaran untuk pembayaran"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "Pusat keahlian",
       "unit": "mata",
       "progressAriaLabel": "Kemajuan tahap keahlian",
-      "discountRate": "Kadar diskaun"
+      "discountRate": "Kadar diskaun",
+      "checkInTitle": "Daftar masuk harian",
+      "checkInDescription": "Ganjaran asas hari ini ialah {points} mata. Daftar masuk berturut-turut mungkin memberikan bonus tambahan.",
+      "checkInButton": "Daftar masuk",
+      "checkInPending": "Sedang mendaftar masuk…",
+      "checkInDoneLabel": "Sudah daftar masuk hari ini",
+      "checkInReward": "Daftar masuk berjaya. Anda memperoleh {points} mata.",
+      "checkInAlreadyDone": "Anda sudah daftar masuk hari ini.",
+      "checkInFailed": "Daftar masuk gagal. Cuba lagi kemudian."
     },
     "kicker": "Hab Akaun",
     "guestTitle": "Log masuk untuk meneruskan",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "Bahagian akaun",
-      "referral": "Rujuk kawan",
       "points": "Mata",
       "orders": "Pesanan",
       "wishlist": "Senarai hajat",
-      "cart": "Troli",
-      "addresses": "Alamat"
+      "cart": "Troli"
     },
     "memberTitle": "akaun saya",
-    "referral": {
-      "loading": "Memuatkan pusat rujukan anda...",
-      "kicker": "Rujuk kawan",
-      "title": "Kongsi kod rujukan anda",
-      "description": "Kongsi kod unik anda dengan rakan. Mata pendaftaran ditambah pada baki mata biasa akaun baharu.",
-      "yourCode": "Kod rujukan anda",
-      "codeGeneratedNote": "Kod rujukan unik anda dijana secara automatik untuk akaun ini. Mata pendaftaran ditambah pada baki mata biasa anda dan tidak dijejaki secara berasingan.",
-      "copy": "Salin pautan rujukan",
-      "share": "Ajak kawan",
-      "invitationLink": "Pautan jemputan anda",
-      "copyFailed": "Pilih dan salin pautan jemputan di atas untuk menghantarnya kepada rakan.",
-      "copied": "Pautan rujukan disalin",
-      "invited": "dijemput",
-      "successful": "Berjaya",
-      "pendingPoints": "Ganjaran perujuk yang belum selesai",
-      "settledPoints": "Ganjaran perujuk yang diselesaikan",
-      "registrationPointsRule": "Mata {points} dikreditkan ke akaun baharu serta-merta semasa pendaftaran dan kekal sebagai mata biasa.",
-      "ruleSummary": "Dapatkan {points} mata selepas pesanan dihantar dan tempoh bertenang selama {days} hari tamat.",
-      "ruleFallback": "Ganjaran mengikut peraturan program rujukan semasa.",
-      "historyKicker": "Aktiviti",
-      "historyTitle": "Sejarah rujukan",
-      "empty": "Rujukan pertama anda akan dipaparkan di sini.",
-      "newCustomer": "Pelanggan baru",
-      "disabledTitle": "Pusat rujukan dijeda",
-      "disabledDescription": "Program ini tidak tersedia sekarang. Akaun dan mata anda kekal tidak berubah.",
-      "signInTitle": "Log masuk untuk melihat kod rujukan anda",
-      "signInDescription": "Kod rujukan dan pautan perkongsian anda tersedia selepas anda melog masuk.",
-      "signIn": "Log masuk",
-      "loadFailed": "Data rujukan tidak dapat dimuatkan.",
-      "awaitingOrder": "Menunggu pesanan pertama",
-      "status": {
-        "pending": "Belum selesai",
-        "ordered": "Pesanan dibayar",
-        "vesting": "Menyejukkan badan",
-        "settled": "Selesai",
-        "expired": "Tamat tempoh",
-        "revoked": "Dibatalkan",
-        "reversed": "Terbalik"
-      },
-      "summaryLabel": "Ringkasan jemputan"
-    },
     "wishlist": {
       "eyebrow": "Produk yang disimpan",
       "title": "Senarai hajat",
@@ -213,9 +155,6 @@
       "username": "Nama pengguna",
       "email": "E-mel",
       "password": "Kata laluan",
-      "referralCode": "Kod rujukan (pilihan)",
-      "referralCodePlaceholder": "Masukkan kod rujukan rakan",
-      "referralCodeHint": "Kod digunakan apabila anda log masuk selepas pendaftaran.",
       "rememberMe": "Ingat saya"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "Bahagian keahlian",
+      "myInfo": "Maklumat saya",
+      "levers": "Manfaat",
+      "exchange": "Tebus"
     },
     "points": {
-      "unit": "pts"
+      "unit": "mata"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "Kadar diskaun"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "Kupon",
+    "pointCards": "Kad mata",
+    "viewAll": "Lihat semua"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "Profil",
+    "fullName": "Nama penuh",
+    "company": "Syarikat",
+    "country": "Negara/rantau",
+    "phone": "Telefon"
   },
   "quickBuy": {
     "stepsAriaLabel": "Langkah beli pantas",

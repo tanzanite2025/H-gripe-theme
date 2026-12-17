@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "सदस्यता अनुभाग",
+    "myInfo": "मेरी जानकारी",
+    "levers": "लाभ",
+    "exchange": "रिडीम करें"
   },
   "points": {
-    "unit": "pts"
+    "unit": "अंक"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "छूट दर"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "कूपन",
+  "pointCards": "पॉइंट कार्ड",
+  "viewAll": "सभी देखें"
 }

@@ -1,10 +1,10 @@
 {
   "title": "Niveaux d'adhésion et règles de points",
-  "intro": "Examinez les niveaux de membre, les niveaux de remise, les règles de gain, les taux d'échange, les récompenses de parrainage et les règles d'enregistrement.",
+  "intro": "Examinez les niveaux de membre, les niveaux de remise, les règles de gain, les taux d’échange et les règles d’enregistrement.",
   "seoTitle": "Niveaux d'adhésion et règles de points",
-  "seoDescription": "Examinez les niveaux d'adhésion, les règles d'obtention de points, les taux d'échange, les récompenses de parrainage et les récompenses d'enregistrement quotidien.",
+  "seoDescription": "Examinez les niveaux d’adhésion, les règles d’obtention de points, les taux d’échange et les récompenses d’enregistrement quotidien.",
   "feedbackTitle": "Partagez vos commentaires sur les niveaux d'adhésion et les points",
-  "feedbackSubtitle": "Dites-nous si les règles de niveau, les règles de gain, les échanges, les récompenses de parrainage ou les détails d'enregistrement sont clairs.",
+  "feedbackSubtitle": "Dites-nous si les règles de niveau, les règles de gain, les échanges ou les détails d’enregistrement sont clairs.",
   "levels": {
     "title": "Niveaux d'adhésion",
     "header": {
@@ -14,7 +14,7 @@
     },
     "rows": {
       "ordinary": "Ordinaire",
-      "bronze": "Bronze",
+      "bronze": "Niveau bronze",
       "silver": "Argent",
       "gold": "Or",
       "platinum": "Platine",
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} pour 1 {currency} du montant du produit après remises, attribués une fois la commande terminée",
     "purchaseEarnDisabled": "Les gains d'achat ne sont pas activés",
     "invite": "Inviter de nouveaux utilisateurs",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "Échangez {points} points contre {currency} {amount}",
     "redemptionDisabled": "L'échange de points n'est pas activé",
     "checkin": "Enregistrement quotidien",
     "checkinBaseRule": "{base} par enregistrement",
     "checkinMaxRule": "jusqu'à {max}",
     "checkinStreakRule": "+{bonus} tous les {interval} jours consécutifs",
     "checkinDisabled": "Les points d'enregistrement quotidiens ne sont pas activés",
-    "referralDisplayRule": "L'invité obtient {referrer} ; l'invité reçoit {referee}",
-    "referralDisabled": "Les points de parrainage ne sont pas activés",
     "redeem": "Taux de remboursement"
   }
 }

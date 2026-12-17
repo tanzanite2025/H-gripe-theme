@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "会員メニュー",
+    "myInfo": "会員情報",
+    "levers": "特典",
+    "exchange": "交換"
   },
   "points": {
-    "unit": "pts"
+    "unit": "ポイント"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "割引率"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "クーポン",
+  "pointCards": "ポイントカード",
+  "viewAll": "すべて表示"
 }

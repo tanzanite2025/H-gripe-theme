@@ -1,10 +1,10 @@
 {
   "title": "Medlemsniveauer og pointregler",
-  "intro": "Gennemgå medlemsniveauer, rabatniveauer, optjeningsregler, indløsningssatser, henvisningsbelønninger og indtjekningsregler.",
+  "intro": "Gennemgå medlemsniveauer, rabatniveauer, optjeningsregler, indløsningssatser og indtjekningsregler.",
   "seoTitle": "Medlemsniveauer og pointregler",
-  "seoDescription": "Gennemgå medlemsniveauer, pointoptjeningsregler, indløsningssatser, henvisningsbelønninger og daglige check-in belønninger.",
+  "seoDescription": "Gennemgå medlemsniveauer, pointoptjeningsregler, indløsningssatser og daglige check-in belønninger.",
   "feedbackTitle": "Del din feedback om medlemsniveauer og point",
-  "feedbackSubtitle": "Fortæl os, om niveauregler, optjeningsregler, indløsning, henvisningsbelønninger eller indtjekningsdetaljer er klare.",
+  "feedbackSubtitle": "Fortæl os, om niveauregler, optjeningsregler, indløsning eller indtjekningsdetaljer er klare.",
   "levels": {
     "title": "Medlemsniveauer",
     "header": {
@@ -14,7 +14,7 @@
     },
     "rows": {
       "ordinary": "Almindelig",
-      "bronze": "Bronze",
+      "bronze": "Bronzeniveau",
       "silver": "Sølv",
       "gold": "Guld",
       "platinum": "Platin",
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} pr. 1 {currency} produktbeløb efter rabatter, tildelt efter ordreafslutning",
     "purchaseEarnDisabled": "Indtjening ved køb er ikke aktiveret",
     "invite": "Inviter nye brugere",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} point = {currency} {amount}",
     "redemptionDisabled": "Pointindløsning er ikke aktiveret",
     "checkin": "Daglig check-in",
     "checkinBaseRule": "{base} pr. check-in",
     "checkinMaxRule": "op til {max}",
     "checkinStreakRule": "+{bonus} hver {interval} sammenhængende dag",
     "checkinDisabled": "Daglige check-in-punkter er ikke aktiveret",
-    "referralDisplayRule": "Inviter får {referrer}; inviterede får {referee}",
-    "referralDisabled": "Henvisningspunkter er ikke aktiveret",
     "redeem": "Indløsningsrate"
   }
 }

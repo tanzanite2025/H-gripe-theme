@@ -1,21 +1,6 @@
 export interface ProductFormRecord {
   id: number | string | null
   product_type?: string
-  carbon_rim_specification?: import('./carbonRimDedicatedSpecificationFormValuesAndValidation').CarbonRimSpecificationForm | null
-  bicycle_tire_specification?: import('./bicycleTireDedicatedSpecificationFormValuesAndValidation').BicycleTireSpecificationForm | null
-  wheelset_specification?: import('./wheelsetDedicatedProductSpecificationFormValuesAndValidation').WheelsetSpecificationForm | null
-  hub_specification?: import('./hubDedicatedProductSpecificationFormValuesAndValidation').HubSpecificationForm | null
-  spoke_specification?: import('./spokesDedicatedProductSpecificationFormValuesAndValidation').SpokesProductSpecificationForm | null
-  spoke_nipple_specification?: import('./spokeNippleDedicatedProductSpecificationFormValuesAndValidation').SpokeNippleProductSpecificationForm | null
-  carbon_spoke_specification?: import('./carbonSpokeDedicatedProductSpecificationFormValuesAndValidation').CarbonSpokeProductSpecificationForm | null
-  generic_product_schema?: {
-    schema_version: 1
-    model: string
-    material: string
-    color: string
-    size: string
-    weight_g: number | null
-  } | null
   product_category_id: number | string | null
   brand_id: number | string | null
   after_sales_template_id: number | string | null
@@ -73,9 +58,6 @@ export interface ProductMediaForm {
 export interface ProductVariantForm {
   manufacturer_product_identifier?: string
   standard_product_identifier?: string
-  carbon_rim_specification?: import('./carbonRimDedicatedSpecificationFormValuesAndValidation').CarbonRimVariantSpecificationForm
-  wheelset_variant_specification?: import('./salesVariantSharedAxleInterfaceCatalogFormValuesAndValidation').WheelsetSalesVariantAxleInterfaceForm
-  hub_variant_specification?: import('./hubDedicatedProductSpecificationFormValuesAndValidation').HubVariantSpecificationForm
   id?: number | string | null
   sku?: string
   title?: string
@@ -148,6 +130,9 @@ export interface ProductOptionValueRelationForm {
 }
 
 export interface ProductVariantRecord extends ProductVariantForm {
+  carbon_rim_specification?: import('./carbonRimDedicatedSpecificationFormValuesAndValidation').CarbonRimVariantSpecificationForm
+  wheelset_variant_specification?: import('./salesVariantSharedAxleInterfaceCatalogFormValuesAndValidation').WheelsetSalesVariantAxleInterfaceForm
+  hub_variant_specification?: import('./hubDedicatedProductSpecificationFormValuesAndValidation').HubVariantSpecificationForm
   id?: number | string
   product_id?: number | string
   is_default?: boolean

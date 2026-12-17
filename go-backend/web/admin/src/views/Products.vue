@@ -81,12 +81,10 @@
       :mode="dialogMode"
       :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
-      :form="productForm"
+      :form="productEditorDialogForm"
       :errors="formErrors"
       :brands="brands"
       :product-categories="standardProductCategories"
-      :carbon-rim-system-category-display-path="carbonRimSystemCategoryDisplayPath"
-      :carbon-spoke-system-category-display-path="carbonSpokeSystemCategoryDisplayPath"
       :brand-select-value="brandSelectValue"
       :default-variant-index="defaultVariantIndex"
       :product-category-select-value="productCategorySelectValue"
@@ -123,21 +121,17 @@
       @retry-supplier-cost="retrySupplierCost"
     />
 
-    <BicycleTireDedicatedProductEditorDialog
-      v-if="activeProductEditorKind === 'bicycle-tire'"
+    <CarbonRimDedicatedProductEditorDialog
+      v-if="activeProductEditorKind === 'carbon-rim'"
       v-model:open="dialogVisible"
       :mode="dialogMode"
       :save-revision="productEditorSuccessfulSaveRevision"
       :submitting="submitting"
-      :form="productForm"
+      :form="carbonRimProductEditorForm"
       :errors="formErrors"
-      :bicycle-tire-system-category-display-path="bicycleTireSystemCategoryDisplayPath"
+      :carbon-rim-system-category-display-path="carbonRimSystemCategoryDisplayPath"
       :brand-select-value="brandSelectValue"
       :brands="brands"
-      :schwalbe-tire-catalog-items="schwalbeTireCatalogItems"
-      :schwalbe-tire-catalog-loading="schwalbeTireCatalogLoading"
-      :schwalbe-tire-catalog-error="schwalbeTireCatalogError"
-      :selected-schwalbe-tire-article-no="selectedSchwalbeTireArticleNo"
       :shipping-templates="shippingTemplates"
       :after-sales-templates="afterSalesTemplates"
       :packaging-templates="packagingTemplates"
@@ -159,8 +153,94 @@
       @product-information-template-select="setProductInformationTemplate"
       @customs-classification-select="handleCustomsClassificationSelect"
       @customs-classification-manual-edit="clearCustomsClassification"
-      @schwalbe-tire-model-select="setSchwalbeTireCatalogModel"
-      @retry-schwalbe-tire-catalog="fetchSchwalbeTireCatalog"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+      @retry-supplier-cost="retrySupplierCost"
+    />
+
+    <CarbonSpokeDedicatedProductEditorDialog
+      v-if="activeProductEditorKind === 'carbon-spoke'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
+      :submitting="submitting"
+      :form="carbonSpokeProductEditorForm"
+      :errors="formErrors"
+      :carbon-spoke-system-category-display-path="carbonSpokeSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="afterSalesTemplates"
+      :packaging-templates="packagingTemplates"
+      :customs-classifications="availableCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      :supplier-cost-visible="canViewSupplierCost"
+      :supplier-cost-can-edit="canEditSupplierCost"
+      :supplier-cost-loading="supplierCostLoading"
+      :supplier-cost-saving="supplierCostSaving"
+      :supplier-cost-pending="supplierCostPending"
+      :supplier-cost-error="supplierCostError"
+      :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+      :supplier-cost-drafts="supplierCostDraftRows"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
+      @add-variant="addVariant"
+      @remove-variant="removeVariant"
+      @set-default-variant="setDefaultVariant"
+      @set-variant-active="setVariantActive"
+      @upload-media="handleMediaUpload"
+      @add-media-url="addMediaUrl"
+      @set-primary-media="setPrimaryMedia"
+      @move-media="moveMedia"
+      @remove-media="removeMedia"
+      @retry-supplier-cost="retrySupplierCost"
+    />
+
+    <BicycleTireDedicatedProductEditorDialog
+      v-if="activeProductEditorKind === 'bicycle-tire'"
+      v-model:open="dialogVisible"
+      :mode="dialogMode"
+      :save-revision="productEditorSuccessfulSaveRevision"
+      :submitting="submitting"
+      :form="productForm"
+      :errors="formErrors"
+      :bicycle-tire-system-category-display-path="bicycleTireSystemCategoryDisplayPath"
+      :brand-select-value="brandSelectValue"
+      :brands="brands"
+      :shipping-templates="shippingTemplates"
+      :after-sales-templates="afterSalesTemplates"
+      :packaging-templates="packagingTemplates"
+      :customs-classifications="availableCustomsClassifications"
+      :language-options="languageOptions"
+      :default-variant-index="defaultVariantIndex"
+      :uploading-media="uploadingMedia"
+      :supplier-cost-visible="canViewSupplierCost"
+      :supplier-cost-can-edit="canEditSupplierCost"
+      :supplier-cost-loading="supplierCostLoading"
+      :supplier-cost-saving="supplierCostSaving"
+      :supplier-cost-pending="supplierCostPending"
+      :supplier-cost-error="supplierCostError"
+      :supplier-cost-last-saved-at="supplierCostLastSavedAt"
+      :supplier-cost-drafts="supplierCostDraftRows"
+      @submit="submitForm"
+      @clear-error="clearFieldError"
+      @product-brand-select="setProductBrand"
+      @product-information-template-select="setProductInformationTemplate"
+      @customs-classification-select="handleCustomsClassificationSelect"
+      @customs-classification-manual-edit="clearCustomsClassification"
       @add-variant="addVariant"
       @remove-variant="removeVariant"
       @set-default-variant="setDefaultVariant"
@@ -397,6 +477,11 @@ import AdminPageHeader from '@/components/admin/AdminPageHeader.vue'
 import AdminStatsGrid from '@/components/admin/AdminStatsGrid.vue'
 import ProductCreationTypeDialog, { type ProductCreationType } from '@/components/admin/product/ProductCreationTypeDialog.vue'
 import ProductEditorDialog from '@/components/admin/product/ProductEditorDialog.vue'
+import CarbonRimDedicatedProductEditorDialog from '@/components/admin/product/CarbonRimDedicatedProductEditorDialog.vue'
+import CarbonSpokeDedicatedProductEditorDialog from '@/components/admin/product/CarbonSpokeDedicatedProductEditorDialog.vue'
+import type { GenericProductEditorForm } from '@/modules/product/genericProductEditorTypes'
+import type { CarbonRimDedicatedProductEditorForm } from '@/modules/product/carbonRimDedicatedProductEditorTypes'
+import type { CarbonSpokeDedicatedProductEditorForm } from '@/modules/product/carbonSpokeDedicatedProductEditorTypes'
 import BicycleTireDedicatedProductEditorDialog from '@/components/admin/product/BicycleTireDedicatedProductEditorDialog.vue'
 import WheelsetDedicatedProductEditorDialog from '@/components/admin/product/WheelsetDedicatedProductEditorDialog.vue'
 import HubDedicatedProductEditorDialog from '@/components/admin/product/HubDedicatedProductEditorDialog.vue'
@@ -422,6 +507,7 @@ import {
 import { useAuthStore } from '@/stores/auth'
 import type { ProductTranslation, ProductTranslationGroup } from '@/modules/product/productEditorTypes'
 import { resolveEnabledSystemProductCategoryPath } from '@/modules/product/requiredSystemProductCategorySelection'
+import { isProtectedSystemProductCategory } from '@/modules/product/productSystemCategoryIdentityProtection'
 
 const authStore = useAuthStore()
 const router = useRouter()
@@ -506,10 +592,6 @@ const {
 } = useProductCatalog()
 
 const {
-  schwalbeTireCatalogItems,
-  schwalbeTireCatalogLoading,
-  schwalbeTireCatalogError,
-  selectedSchwalbeTireArticleNo,
   dialogVisible,
   dialogMode,
   submitting,
@@ -541,8 +623,6 @@ const {
   removeVariant,
   setDefaultVariant,
   setVariantActive,
-  setSchwalbeTireCatalogModel,
-  fetchSchwalbeTireCatalog,
   showCreateDialog: showGenericCreateDialog,
   showEditDialog: showGenericEditDialog,
   submitForm,
@@ -574,8 +654,12 @@ const {
   },
 })
 
+const productEditorDialogForm = computed(() => productForm as unknown as GenericProductEditorForm)
+const carbonRimProductEditorForm = computed(() => productForm as unknown as CarbonRimDedicatedProductEditorForm)
+const carbonSpokeProductEditorForm = computed(() => productForm as unknown as CarbonSpokeDedicatedProductEditorForm)
+
 const creationTypeDialogVisible = ref(false)
-const activeProductEditorKind = ref<'generic' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke' | 'spoke-nipple'>('generic')
+const activeProductEditorKind = ref<'generic' | 'carbon-rim' | 'carbon-spoke' | 'bicycle-tire' | 'wheelset' | 'hub' | 'spoke' | 'spoke-nipple'>('generic')
 const spokeRepairKitDialogVisible = ref(false)
 const spokeRepairKitDialogMode = ref<'create' | 'edit'>('create')
 const spokeRepairKitEditingProduct = ref<AdminProductRecord | null>(null)
@@ -584,11 +668,8 @@ const spokeRepairKitCategorySlug = 'spoke-repair-kits'
 const spokeRepairKitCategory = ref<ProductCategoryRecord | null>(null)
 const spokeRepairKitCategoryDisplayPath = ref('')
 const standardProductCategories = computed(() => productCategories.value.filter((item) => {
-  if (item.slug === spokeRepairKitCategorySlug) return false
-  if (item.slug === 'spokes') return false
-  if (item.slug === 'hub') return false
-  if (item.slug !== 'wheelset') return true
-  return String(item.id) === String(productForm.product_category_id)
+  return !isProtectedSystemProductCategory(item.slug)
+    || String(item.id) === String(productForm.product_category_id)
 }))
 
 const isSpokeRepairKitProduct = (product: AdminProductRecord): boolean => {
@@ -647,6 +728,11 @@ const handleCreationTypeContinue = async (type: ProductCreationType): Promise<vo
     await showGenericCreateDialog('bicycle_tire')
     return
   }
+  if (type === 'carbon-rim') {
+    activeProductEditorKind.value = 'carbon-rim'
+    await showGenericCreateDialog('carbon_rim')
+    return
+  }
   if (type === 'wheelset') {
     activeProductEditorKind.value = 'wheelset'
     await showGenericCreateDialog('wheelset')
@@ -669,10 +755,11 @@ const handleCreationTypeContinue = async (type: ProductCreationType): Promise<vo
   }
   activeProductEditorKind.value = 'generic'
   if (type === 'carbon-spoke') {
+    activeProductEditorKind.value = 'carbon-spoke'
     await showGenericCreateDialog('carbon_spoke')
     return
   }
-  await showGenericCreateDialog(type === 'carbon-rim' ? 'carbon_rim' : '')
+  await showGenericCreateDialog('')
 }
 
 const openProductEditDialog = async (product: AdminProductRecord): Promise<void> => {
@@ -680,7 +767,11 @@ const openProductEditDialog = async (product: AdminProductRecord): Promise<void>
     await openSpokeRepairKitEditDialog(product)
     return
   }
-  activeProductEditorKind.value = product.product_type === 'bicycle_tire'
+  activeProductEditorKind.value = product.product_type === 'carbon_rim'
+    ? 'carbon-rim'
+    : product.product_type === 'carbon_spoke'
+      ? 'carbon-spoke'
+      : product.product_type === 'bicycle_tire'
     ? 'bicycle-tire'
     : product.product_type === 'wheelset'
       ? 'wheelset'

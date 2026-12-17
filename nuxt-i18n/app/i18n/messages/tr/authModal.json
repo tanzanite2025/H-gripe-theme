@@ -11,9 +11,6 @@
     "username": "Kullanıcı adı",
     "email": "E-posta",
     "password": "Şifre",
-    "referralCode": "Yönlendirme kodu (isteğe bağlı)",
-    "referralCodePlaceholder": "Bir arkadaşınızın tavsiye kodunu girin",
-    "referralCodeHint": "Kayıt olduktan sonra giriş yaptığınızda kod uygulanır.",
     "rememberMe": "Beni hatırla"
   },
   "actions": {

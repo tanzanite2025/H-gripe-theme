@@ -11,9 +11,6 @@
     "username": "Nama pengguna",
     "email": "E-mel",
     "password": "Kata laluan",
-    "referralCode": "Kod rujukan (pilihan)",
-    "referralCodePlaceholder": "Masukkan kod rujukan rakan",
-    "referralCodeHint": "Kod digunakan apabila anda log masuk selepas pendaftaran.",
     "rememberMe": "Ingat saya"
   },
   "actions": {

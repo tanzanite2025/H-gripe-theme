@@ -11,9 +11,6 @@
     "username": "Brugernavn",
     "email": "E-mail",
     "password": "Adgangskode",
-    "referralCode": "Henvisningskode (valgfrit)",
-    "referralCodePlaceholder": "Indtast en vens henvisningskode",
-    "referralCodeHint": "Koden anvendes, når du logger ind efter registrering.",
     "rememberMe": "Husk mig"
   },
   "actions": {

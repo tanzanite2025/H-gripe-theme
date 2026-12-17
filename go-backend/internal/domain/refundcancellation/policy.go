@@ -106,6 +106,38 @@ func DefaultPolicy() Policy {
 	}
 }
 
+func DefaultSimplifiedChinesePolicy() Policy {
+	policy := DefaultPolicy()
+	policy.Title = "退款与取消政策"
+	policy.Intro = "我们将以清晰、公平的方式处理取消、退款、退货和换货，帮助您获得可预期的购物体验。"
+	policy.Sections[0].Title = "退货资格"
+	policy.Sections[0].Body = "对于有库存且非定制的商品，商品送达后 30 天内，如商品未使用且保留原包装，我们接受退货申请。按订单生产或按客户需求定制的商品，按照“特殊订单”中的取消规则处理。"
+	policy.Sections[1].Title = "商品状态"
+	policy.Sections[1].Body = "退回的商品必须未使用、未损坏，并附带所有配件和说明书。对于不符合这些条件的退货，我们保留拒绝处理的权利。"
+	policy.Sections[2].Title = "特殊订单"
+	policy.Sections[2].Body = "非库存商品或按客户需求配置的商品属于特殊订单，均按订单生产。您可以在生产开始或材料裁切前申请取消；生产开始后，可能无法取消。如果生产开始后获准取消，可能会扣除 15%–20% 的定制处理费，用于已投入的材料和人工成本。"
+	policy.Sections[3].Title = "高价值订单配送"
+	policy.Sections[3].Body = "总金额达到或超过 750 美元的订单，送达时需要收件人本人签收。此签收要求是我们的配送和争议处理流程的一部分。"
+	policy.Sections[4].Title = "办理流程"
+	policy.Sections[4].Bullets = []string{
+		"联系客户支持团队，并提供订单号和问题详情。",
+		"我们会提供退货说明，并在适用时提供退货授权。",
+		"请使用可追踪的方式寄回商品，并保留寄件凭证。",
+	}
+	policy.Sections[5].Title = "退款方式与时间"
+	policy.Sections[5].Body = "我们收到退回商品并完成检查后，会在 5–10 个工作日内将退款退回至原付款方式。"
+	policy.Sections[6].Title = "运费"
+	policy.Sections[6].Body = "除商品存在缺陷或发错商品外，退货运费由客户承担。除法律另有规定外，原始运费不予退还。"
+	policy.Sections[7].Title = "重新入库与翻新费用"
+	policy.Sections[7].Body = "如符合退货条件的商品需要翻新，或缺少原包装或配件，经审核后，可能从退款中扣除最高为原购买金额 20% 的费用，最低收费为 100 美元。"
+	policy.Sections[8].Title = "其他费用"
+	policy.Sections[8].Body = "除保修政策另有说明外，运费、关税、税费及其他附加费用均由客户承担。"
+	policy.Sections[9].Title = "换货"
+	policy.Sections[9].Body = "如需换货，请先提交退货申请，并在退货获批后重新下单。这样有助于确认库存并加快处理。"
+	policy.ContactLabel = "如有退款、取消订单或退货相关问题，请通过联系页面与客户支持团队联系。"
+	return policy
+}
+
 func Normalize(policy Policy) (Policy, error) {
 	policy.Title = strings.TrimSpace(policy.Title)
 	policy.Intro = strings.TrimSpace(policy.Intro)

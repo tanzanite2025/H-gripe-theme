@@ -1,10 +1,10 @@
 {
   "title": "Jäsentasot ja pistesäännöt",
-  "intro": "Tarkista jäsentasot, alennustasot, ansaintasäännöt, lunastusprosentit, suosittelupalkinnot ja sisäänkirjautumissäännöt.",
+  "intro": "Tarkista jäsentasot, alennustasot, ansaintasäännöt, lunastusprosentit ja sisäänkirjautumissäännöt.",
   "seoTitle": "Jäsentasot ja pistesäännöt",
-  "seoDescription": "Tarkista jäsenyystasot, pisteiden keruusäännöt, lunastusprosentit, suosittelupalkinnot ja päivittäiset sisäänkirjautumispalkinnot.",
+  "seoDescription": "Tarkista jäsenyystasot, pisteiden keruusäännöt, lunastusprosentit ja päivittäiset sisäänkirjautumispalkinnot.",
   "feedbackTitle": "Jaa palautetta jäsentasoista ja pisteistä",
-  "feedbackSubtitle": "Kerro meille, ovatko tason säännöt, ansaintasäännöt, lunastus, suosittelupalkkiot tai sisäänkirjautumistiedot selkeät.",
+  "feedbackSubtitle": "Kerro meille, ovatko tason säännöt, ansaintasäännöt, lunastus tai sisäänkirjautumistiedot selkeät.",
   "levels": {
     "title": "Jäsentasot",
     "header": {
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} per 1 {currency} tuotemäärästä alennusten jälkeen, myönnetään tilauksen valmistuttua",
     "purchaseEarnDisabled": "Ostosten ansaitseminen ei ole käytössä",
     "invite": "Kutsu uusia käyttäjiä",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} pistettä = {currency} {amount}",
     "redemptionDisabled": "Pisteiden lunastus ei ole käytössä",
     "checkin": "Päivittäinen sisäänkirjautuminen",
     "checkinBaseRule": "{base} sisäänkirjautumista kohti",
     "checkinMaxRule": "–{max}",
     "checkinStreakRule": "+{bonus} joka {interval} peräkkäinen päivä",
     "checkinDisabled": "Päivittäiset lähtöselvityspisteet eivät ole käytössä",
-    "referralDisplayRule": "Kutsuja saa {referrer}; kutsutu saa {referee}",
-    "referralDisabled": "Viitepisteet eivät ole käytössä",
     "redeem": "Lunastusprosentti"
   }
 }

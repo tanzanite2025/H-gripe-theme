@@ -11,20 +11,27 @@
       </div>
     </div>
 
-    <div class="points-progress" :aria-label="t('accountSidebar.points.progressAriaLabel', 'Membership progress')">
-      <div class="points-progress__bar">
-        <span :style="{ width: progressPct + '%' }"></span>
-      </div>
-      <div class="points-progress__meta">
-        <span>{{ t('accountSidebar.points.progress', 'Progress') }}</span>
-        <strong>{{ progressPct }}%</strong>
-      </div>
-    </div>
+    <MembershipDailyCheckInButton
+      :base-points="props.checkInBasePoints"
+      @check-in-complete="emit('check-in-complete')"
+    />
 
-    <div class="points-grid">
-      <div class="points-card">
-        <span>{{ t('accountSidebar.points.discountRate', 'Discount rate') }}</span>
-        <strong>{{ discountText }}</strong>
+    <div class="points-summary-grid">
+      <div class="points-progress" :aria-label="t('accountSidebar.points.progressAriaLabel', 'Membership progress')">
+        <div class="points-progress__bar">
+          <span :style="{ width: progressPct + '%' }"></span>
+        </div>
+        <div class="points-progress__meta">
+          <span>{{ t('accountSidebar.points.progress', 'Progress') }}</span>
+          <strong>{{ progressPct }}%</strong>
+        </div>
+      </div>
+
+      <div class="points-grid">
+        <div class="points-card">
+          <span>{{ t('accountSidebar.points.discountRate', 'Discount rate') }}</span>
+          <strong>{{ discountText }}</strong>
+        </div>
       </div>
     </div>
   </section>
@@ -37,6 +44,7 @@ import { useI18n } from '#imports'
 const props = withDefaults(defineProps<{
   levelName?: string
   points?: number | string
+  checkInBasePoints?: number
   tierInfo?: { pct?: number }
   levelDiscounts?: {
     discountRate?: number
@@ -44,9 +52,13 @@ const props = withDefaults(defineProps<{
 }>(), {
   levelName: '—',
   points: 0,
+  checkInBasePoints: 0,
 })
 
 const { t } = useI18n()
+const emit = defineEmits<{
+  (event: 'check-in-complete'): void
+}>()
 
 const pointsNumber = computed(() => Number(props.points || 0))
 const progressPct = computed(() => Math.max(0, Math.min(100, Number(props.tierInfo?.pct ?? 0))))
@@ -114,6 +126,13 @@ const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDis
   font-weight: 700;
 }
 
+.points-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 0.7rem;
+}
+
 .points-progress {
   border-radius: 1rem;
   border: 1px solid var(--tz-border-subtle);
@@ -149,8 +168,7 @@ const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDis
 
 .points-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.7rem;
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .points-card {

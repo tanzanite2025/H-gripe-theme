@@ -1,72 +1,31 @@
-import { ref } from 'vue'
+import { computed, reactive } from 'vue'
 import productCategoryApi from '@/api/productCategories'
-import { resolveCarbonSpokesRequiredSystemCategory } from '@/modules/product/carbonSpokesRequiredSystemCategorySelection'
-import { buildCarbonRimRequiredSystemCategoryDisplayPath, requireCarbonRimSystemCategory } from '@/modules/product/carbonRimRequiredSystemCategorySelection'
-import { buildBicycleTireSystemCategoryDisplayPath, requireBicycleTireSystemCategory } from '@/modules/product/bicycleTireRequiredSystemCategorySelection'
-import { buildWheelsetSystemCategoryDisplayPath, requireWheelsetSystemCategory } from '@/modules/product/wheelsetRequiredSystemCategorySelection'
-import { buildSpokesSystemCategoryDisplayPath, requireSpokesSystemCategory } from '@/modules/product/spokesRequiredSystemCategorySelection'
-import { buildSpokeNipplesSystemCategoryDisplayPath, requireSpokeNipplesSystemCategory } from '@/modules/product/spokeNipplesRequiredSystemCategorySelection'
-import { buildHubSystemCategoryDisplayPath, requireHubSystemCategory } from '@/modules/product/hubRequiredSystemCategorySelection'
+import { getProductEditorProductTypeFormAdapter } from '@/modules/product/productEditorProductTypeFormAdapterRegistry'
 
 export function useProductEditorRequiredSystemCategories() {
-  const carbonRimSystemCategoryDisplayPath = ref('')
-  const carbonSpokeSystemCategoryDisplayPath = ref('')
-  const bicycleTireSystemCategoryDisplayPath = ref('')
-  const wheelsetSystemCategoryDisplayPath = ref('')
-  const spokesSystemCategoryDisplayPath = ref('')
-  const spokeNipplesSystemCategoryDisplayPath = ref('')
-  const hubSystemCategoryDisplayPath = ref('')
+  const systemCategoryDisplayPaths = reactive<Record<string, string>>({})
+  const carbonRimSystemCategoryDisplayPath = computed(() => systemCategoryDisplayPaths.carbon_rim || '')
+  const carbonSpokeSystemCategoryDisplayPath = computed(() => systemCategoryDisplayPaths.carbon_spoke || '')
+  const bicycleTireSystemCategoryDisplayPath = computed(() => systemCategoryDisplayPaths.bicycle_tire || '')
+  const wheelsetSystemCategoryDisplayPath = computed(() => systemCategoryDisplayPaths.wheelset || '')
+  const spokesSystemCategoryDisplayPath = computed(() => systemCategoryDisplayPaths.spoke || '')
+  const spokeNipplesSystemCategoryDisplayPath = computed(() => systemCategoryDisplayPaths.spoke_nipple || '')
+  const hubSystemCategoryDisplayPath = computed(() => systemCategoryDisplayPaths.hub || '')
 
   const loadSystemProductCategories = async () => (await productCategoryApi.list({ include_disabled: true })).flat
 
-  const loadRequiredCarbonSpokeSystemCategory = async () => {
+  const loadRequiredProductSystemCategory = async (productType: string) => {
+    const adapter = getProductEditorProductTypeFormAdapter(productType)
+    if (!adapter?.resolveRequiredSystemCategory) return null
     const categories = await loadSystemProductCategories()
-    const { category, displayPath } = resolveCarbonSpokesRequiredSystemCategory(categories)
-    carbonSpokeSystemCategoryDisplayPath.value = displayPath
+    const { category, displayPath } = adapter.resolveRequiredSystemCategory(categories)
+    systemCategoryDisplayPaths[productType] = displayPath
     return category
   }
 
-  const loadRequiredCarbonRimSystemCategory = async () => {
-    const categories = await loadSystemProductCategories()
-    const category = requireCarbonRimSystemCategory(categories)
-    carbonRimSystemCategoryDisplayPath.value = buildCarbonRimRequiredSystemCategoryDisplayPath(categories)
-    return category
-  }
-
-  const loadRequiredBicycleTireSystemCategory = async () => {
-    const categories = await loadSystemProductCategories()
-    const category = requireBicycleTireSystemCategory(categories)
-    bicycleTireSystemCategoryDisplayPath.value = buildBicycleTireSystemCategoryDisplayPath(categories)
-    return category
-  }
-
-  const loadRequiredWheelsetSystemCategory = async () => {
-    const categories = await loadSystemProductCategories()
-    const category = requireWheelsetSystemCategory(categories)
-    wheelsetSystemCategoryDisplayPath.value = buildWheelsetSystemCategoryDisplayPath(categories)
-    return category
-  }
-
-  const loadRequiredSpokesSystemCategory = async () => {
-    const categories = await loadSystemProductCategories()
-    const category = requireSpokesSystemCategory(categories)
-    spokesSystemCategoryDisplayPath.value = buildSpokesSystemCategoryDisplayPath(categories)
-    return category
-  }
-
-  const loadRequiredSpokeNipplesSystemCategory = async () => {
-    const categories = await loadSystemProductCategories()
-    const category = requireSpokeNipplesSystemCategory(categories)
-    spokeNipplesSystemCategoryDisplayPath.value = buildSpokeNipplesSystemCategoryDisplayPath(categories)
-    return category
-  }
-
-  const loadRequiredHubSystemCategory = async () => {
-    const categories = await loadSystemProductCategories()
-    const category = requireHubSystemCategory(categories)
-    hubSystemCategoryDisplayPath.value = buildHubSystemCategoryDisplayPath(categories)
-    return category
-  }
+  const getProductSystemCategoryDisplayPath = (productType: string): string => (
+    systemCategoryDisplayPaths[productType] || ''
+  )
 
   return {
     carbonRimSystemCategoryDisplayPath,
@@ -76,12 +35,7 @@ export function useProductEditorRequiredSystemCategories() {
     spokesSystemCategoryDisplayPath,
     spokeNipplesSystemCategoryDisplayPath,
     hubSystemCategoryDisplayPath,
-    loadRequiredCarbonSpokeSystemCategory,
-    loadRequiredCarbonRimSystemCategory,
-    loadRequiredBicycleTireSystemCategory,
-    loadRequiredWheelsetSystemCategory,
-    loadRequiredSpokesSystemCategory,
-    loadRequiredSpokeNipplesSystemCategory,
-    loadRequiredHubSystemCategory,
+    loadRequiredProductSystemCategory,
+    getProductSystemCategoryDisplayPath,
   }
 }

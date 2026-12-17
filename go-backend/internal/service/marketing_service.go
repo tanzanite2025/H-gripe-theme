@@ -32,7 +32,6 @@ var (
 	ErrCouponPerUserUsageLimitReached = errors.New("coupon per-user usage limit reached")
 	ErrCouponUsageIdentityRequired    = errors.New("email is required for guest coupon usage limits")
 	ErrInvalidMemberLevel             = errors.New("invalid member level")
-	ErrLegacyReferralWriteDisabled    = errors.New("legacy referral writes are disabled while the referral program is being upgraded")
 )
 
 type MemberLevelCreateInput struct {
@@ -94,14 +93,6 @@ func (s *MarketingService) AdminAdjustPointsWithTransaction(userID uint, points 
 
 func (s *MarketingService) ListCheckIns(userID uint, page, pageSize int) ([]loyalty.CheckIn, int64, error) {
 	return s.loyaltyRepo.FindCheckInsByUserID(userID, page, pageSize)
-}
-
-func (s *MarketingService) ListReferrals(referrerID uint) ([]loyalty.Referral, error) {
-	return s.loyaltyRepo.FindReferralsByReferrerID(referrerID)
-}
-
-func (s *MarketingService) UpdateReferralStatus(id uint, status string) (*loyalty.Referral, error) {
-	return nil, ErrLegacyReferralWriteDisabled
 }
 
 func (s *MarketingService) GetMemberLevel(id uint) (*loyalty.MemberLevel, error) {
@@ -315,16 +306,6 @@ func (s *MarketingService) CheckIn(userID uint) (int, error) {
 		return 0, err
 	}
 	return points, nil
-}
-
-// CreateReferral 创建推荐
-func (s *MarketingService) CreateReferral(referrerID, refereeID uint) error {
-	return ErrLegacyReferralWriteDisabled
-}
-
-// CompleteReferral 完成推荐（被推荐人首次购买后）
-func (s *MarketingService) CompleteReferral(refereeID uint, orderID uint) error {
-	return ErrLegacyReferralWriteDisabled
 }
 
 func (s *MarketingService) getCurrentProgramConfig() (*loyalty.ProgramConfig, error) {

@@ -1,10 +1,10 @@
 {
   "title": "Tingkat Keanggotaan dan Aturan Poin",
-  "intro": "Tinjau tingkatan anggota, tingkat diskon, aturan perolehan, tarif penukaran, hadiah rujukan, dan aturan check-in.",
+  "intro": "Tinjau tingkatan anggota, tingkat diskon, aturan perolehan, tarif penukaran, dan aturan check-in.",
   "seoTitle": "Tingkat Keanggotaan dan Aturan Poin",
-  "seoDescription": "Tinjau level keanggotaan, aturan perolehan poin, tingkat penukaran, hadiah rujukan, dan hadiah check-in harian.",
+  "seoDescription": "Tinjau level keanggotaan, aturan perolehan poin, tingkat penukaran, dan hadiah check-in harian.",
   "feedbackTitle": "Bagikan tanggapan Anda tentang tingkat keanggotaan dan poin",
-  "feedbackSubtitle": "Beri tahu kami apakah aturan tingkatan, aturan perolehan, penukaran, hadiah rujukan, atau detail check-in sudah jelas.",
+  "feedbackSubtitle": "Beri tahu kami apakah aturan tingkatan, aturan perolehan, penukaran, atau detail check-in sudah jelas.",
   "levels": {
     "title": "Tingkat Keanggotaan",
     "header": {
@@ -17,7 +17,7 @@
       "bronze": "Perunggu",
       "silver": "Perak",
       "gold": "Emas",
-      "platinum": "Platinum",
+      "platinum": "Tingkat platinum",
       "diamond": "Berlian"
     }
   },
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} per 1 {currency} jumlah produk setelah diskon, diberikan setelah pesanan selesai",
     "purchaseEarnDisabled": "Penghasilan pembelian tidak diaktifkan",
     "invite": "Undang pengguna baru",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} poin = {currency} {amount}",
     "redemptionDisabled": "Penukaran poin tidak diaktifkan",
     "checkin": "Check-in harian",
     "checkinBaseRule": "{base} untuk setiap check-in",
     "checkinMaxRule": "hingga {max}",
     "checkinStreakRule": "+{bonus} setiap {interval} hari berturut-turut",
     "checkinDisabled": "Titik check-in harian tidak diaktifkan",
-    "referralDisplayRule": "Pengundang mendapat {referrer}; orang yang diundang mendapat {referee}",
-    "referralDisabled": "Poin rujukan tidak diaktifkan",
     "redeem": "Tingkat penukaran"
   }
 }

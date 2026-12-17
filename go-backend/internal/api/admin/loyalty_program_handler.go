@@ -33,8 +33,6 @@ func (h *MarketingHandler) UpdateLoyaltyProgramConfig(c *gin.Context) {
 		Enabled                   bool   `json:"enabled"`
 		Currency                  string `json:"currency" binding:"required"`
 		PurchaseEarnPointsPerUnit int    `json:"purchase_earn_points_per_currency_unit" binding:"gte=0"`
-		ReferralReferrerPoints    int    `json:"referral_referrer_points" binding:"gte=0"`
-		ReferralRefereePoints     int    `json:"referral_referee_points" binding:"gte=0"`
 		CheckInBasePoints         int    `json:"checkin_base_points" binding:"gte=0"`
 		CheckInStreakIntervalDays int    `json:"checkin_streak_interval_days" binding:"gt=0"`
 		CheckInStreakBonusPoints  int    `json:"checkin_streak_bonus_points" binding:"gte=0"`
@@ -56,8 +54,6 @@ func (h *MarketingHandler) UpdateLoyaltyProgramConfig(c *gin.Context) {
 		Enabled:                   req.Enabled,
 		Currency:                  req.Currency,
 		PurchaseEarnPointsPerUnit: req.PurchaseEarnPointsPerUnit,
-		ReferralReferrerPoints:    req.ReferralReferrerPoints,
-		ReferralRefereePoints:     req.ReferralRefereePoints,
 		CheckInBasePoints:         req.CheckInBasePoints,
 		CheckInStreakIntervalDays: req.CheckInStreakIntervalDays,
 		CheckInStreakBonusPoints:  req.CheckInStreakBonusPoints,

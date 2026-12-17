@@ -3,6 +3,6 @@
   "login": "Войти",
   "logout": "Выйти",
   "points": "Баллы: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "Центр участника",
+  "closeLogin": "Закрыть вход"
 }

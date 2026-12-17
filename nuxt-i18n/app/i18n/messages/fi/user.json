@@ -3,6 +3,6 @@
   "login": "Kirjaudu",
   "logout": "Kirjaudu ulos",
   "points": "Pisteet: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "Jäsenkeskus",
+  "closeLogin": "Sulje kirjautuminen"
 }

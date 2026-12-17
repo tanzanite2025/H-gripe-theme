@@ -1,7 +1,7 @@
 {
-  "title": "Profile",
-  "fullName": "Full Name",
-  "company": "Company",
-  "country": "Country/Region",
-  "phone": "Phone"
+  "title": "프로필",
+  "fullName": "이름",
+  "company": "회사",
+  "country": "국가/지역",
+  "phone": "전화번호"
 }

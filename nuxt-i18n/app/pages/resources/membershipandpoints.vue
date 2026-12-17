@@ -48,7 +48,6 @@ const activeTab = computed<PageSubNavigationTab>(() => {
 const pageMessagesByTab = {
   myinfo: usePageMessages('resourcesMembershipMyInfo'),
   levers: usePageMessages('resourcesMembershipLevers'),
-  referral: usePageMessages('resourcesMembershipReferral'),
 } as const
 
 const loadActiveTabMessages = async (requestedLocale: string) => {

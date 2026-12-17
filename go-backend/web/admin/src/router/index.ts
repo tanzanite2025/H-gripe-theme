@@ -58,7 +58,6 @@ const marketingRedirect = (to: RouteLocationNormalized): RouteLocationRaw => {
         coupons: 'MarketingCoupons',
         levels: 'MarketingLevels',
         risk: 'MarketingPromotionRisk',
-        referrals: 'MarketingReferrals',
       }[tab] || 'MarketingCoupons'
 
   return {
@@ -753,12 +752,6 @@ const routes: RouteRecordRaw[] = [
         name: 'MarketingPromotionRisk',
         component: () => import('@/views/Marketing.vue'),
         meta: { title: '优惠风险', permission: 'marketing:view' }
-      },
-      {
-        path: 'marketing/referrals',
-        name: 'MarketingReferrals',
-        component: () => import('@/views/ReferralHub.vue'),
-        meta: { title: '推荐裂变台账', permission: 'marketing:view' }
       },
       {
         path: 'marketing/subscriptions',

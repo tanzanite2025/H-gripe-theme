@@ -11,9 +11,6 @@
     "username": "Nama pengguna",
     "email": "Surel",
     "password": "Kata sandi",
-    "referralCode": "Kode referensi (opsional)",
-    "referralCodePlaceholder": "Masukkan kode referral teman",
-    "referralCodeHint": "Kode diterapkan saat Anda masuk setelah pendaftaran.",
     "rememberMe": "Ingat saya"
   },
   "actions": {

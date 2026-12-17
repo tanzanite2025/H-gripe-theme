@@ -1,24 +1,5 @@
 {
   "ariaLabel": "Barre latérale du compte",
-  "addresses": {
-    "eyebrow": "Détails d'expédition",
-    "title": "Adresse",
-    "boundary": "Cela modifie l’adresse de livraison actuelle du paiement. Un carnet d'adresses de compte persistant devrait se connecter ultérieurement à une source back-end.",
-    "saveToCheckout": "Utiliser pour le paiement",
-    "saved": "Adresse de livraison mise à jour",
-    "fields": {
-      "name": "Nom",
-      "phone": "Téléphone",
-      "address": "Adresse",
-      "city": "Ville",
-      "state": "Région / province",
-      "zip": "Code postal",
-      "country": "Pays",
-      "selectStateProvince": "Sélectionner une région / province",
-      "selectCountryFirst": "Sélectionnez d’abord un pays",
-      "selectCountry": "Sélectionner un pays"
-    }
-  },
   "cart": {
     "eyebrow": "Prêt à payer",
     "title": "Panier"
@@ -33,7 +14,7 @@
   },
   "features": {
     "points": {
-      "title": "Points",
+      "title": "Points de fidélité",
       "desc": "Niveau d’adhésion et solde de points"
     },
     "wishlist": {
@@ -43,10 +24,6 @@
     "cart": {
       "title": "Panier",
       "desc": "Évaluez les produits et passez votre commande plus rapidement"
-    },
-    "addresses": {
-      "title": "Adresses",
-      "desc": "Préparer les détails d'expédition pour le paiement"
     }
   },
   "points": {
@@ -55,7 +32,15 @@
     "viewFull": "Espace membre",
     "unit": "points",
     "progressAriaLabel": "Progression du niveau d’adhésion",
-    "discountRate": "Taux de remise"
+    "discountRate": "Taux de remise",
+    "checkInTitle": "Présence du jour",
+    "checkInDescription": "La récompense de base du jour est de {points} points. Les présences consécutives peuvent apporter un bonus.",
+    "checkInButton": "Valider ma présence",
+    "checkInPending": "Validation en cours…",
+    "checkInDoneLabel": "Présence validée aujourd’hui",
+    "checkInReward": "Présence validée. Vous avez gagné {points} points.",
+    "checkInAlreadyDone": "Vous avez déjà validé votre présence aujourd’hui.",
+    "checkInFailed": "Échec de la validation. Réessayez plus tard."
   },
   "kicker": "Centre de compte",
   "guestTitle": "Connectez-vous pour continuer",
@@ -68,55 +53,12 @@
   },
   "tabs": {
     "ariaLabel": "Sections du compte",
-    "referral": "Parrainez un ami",
-    "points": "Points",
+    "points": "Points de fidélité",
     "orders": "Commandes",
     "wishlist": "Favoris",
-    "cart": "Panier",
-    "addresses": "Adresses"
+    "cart": "Panier"
   },
   "memberTitle": "Mon compte",
-  "referral": {
-    "loading": "Chargement de votre centre de référence...",
-    "kicker": "Parrainez un ami",
-    "title": "Partagez votre code de parrainage",
-    "description": "Partagez votre code unique avec vos amis. Les points d'inscription sont ajoutés au solde de points régulier du nouveau compte.",
-    "yourCode": "Votre code de parrainage",
-    "codeGeneratedNote": "Votre code de parrainage unique est généré automatiquement pour ce compte. Les points d'inscription sont ajoutés à votre solde de points habituel et ne sont pas suivis séparément.",
-    "copy": "Copier le lien de parrainage",
-    "share": "Inviter un ami",
-    "invitationLink": "Votre lien d'invitation",
-    "copyFailed": "Sélectionnez et copiez le lien d'invitation ci-dessus pour l'envoyer à un ami.",
-    "copied": "Lien de parrainage copié",
-    "invited": "Invité",
-    "successful": "Réussi",
-    "pendingPoints": "Récompense du parrain en attente",
-    "settledPoints": "Récompense du parrain réglée",
-    "registrationPointsRule": "Les points {points} sont crédités sur un nouveau compte immédiatement lors de l'inscription et restent des points réguliers.",
-    "ruleSummary": "Gagnez {points} points après la livraison de la commande et à la fin du délai de rétractation de {days} jours.",
-    "ruleFallback": "Les récompenses suivent les règles actuelles du programme de parrainage.",
-    "historyKicker": "Activité",
-    "historyTitle": "Historique des références",
-    "empty": "Votre première référence apparaîtra ici.",
-    "newCustomer": "Nouveau client",
-    "disabledTitle": "Le centre de référence est en pause",
-    "disabledDescription": "Ce programme n'est pas disponible pour le moment. Votre compte et vos points restent inchangés.",
-    "signInTitle": "Connectez-vous pour voir votre code de parrainage",
-    "signInDescription": "Votre code de parrainage et votre lien de partage sont disponibles après votre connexion.",
-    "signIn": "Connectez-vous",
-    "loadFailed": "Les données de référence n'ont pas pu être chargées.",
-    "awaitingOrder": "En attente de la première commande",
-    "status": {
-      "pending": "En attente",
-      "ordered": "Commande payée",
-      "vesting": "Se rafraîchir",
-      "settled": "Installé",
-      "expired": "Expiré",
-      "revoked": "Révoqué",
-      "reversed": "Inversé"
-    },
-    "summaryLabel": "Résumé des parrainages"
-  },
   "wishlist": {
     "eyebrow": "Produits enregistrés",
     "title": "Liste de souhaits",

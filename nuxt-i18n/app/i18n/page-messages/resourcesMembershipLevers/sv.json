@@ -1,10 +1,10 @@
 {
   "title": "Medlemskapsnivåer och poängregler",
-  "intro": "Granska medlemsnivåer, rabattnivåer, intjäningsregler, inlösensatser, hänvisningsbelöningar och incheckningsregler.",
+  "intro": "Granska medlemsnivåer, rabattnivåer, intjäningsregler, inlösensatser och incheckningsregler.",
   "seoTitle": "Medlemskapsnivåer och poängregler",
-  "seoDescription": "Granska medlemsnivåer, regler för poängintjäning, inlösensatser, hänvisningsbelöningar och dagliga incheckningsbelöningar.",
+  "seoDescription": "Granska medlemsnivåer, regler för poängintjäning, inlösensatser och dagliga incheckningsbelöningar.",
   "feedbackTitle": "Dela din feedback om medlemsnivåer och poäng",
-  "feedbackSubtitle": "Berätta för oss om nivåregler, intjäningsregler, inlösen, hänvisningsbelöningar eller incheckningsdetaljer är tydliga.",
+  "feedbackSubtitle": "Berätta för oss om nivåregler, intjäningsregler, inlösen eller incheckningsdetaljer är tydliga.",
   "levels": {
     "title": "Medlemsnivåer",
     "header": {
@@ -15,9 +15,9 @@
     "rows": {
       "ordinary": "Vanligt",
       "bronze": "Brons",
-      "silver": "Silver",
+      "silver": "Silvernivå",
       "gold": "Guld",
-      "platinum": "Platinum",
+      "platinum": "Platinanivå",
       "diamond": "Diamant"
     }
   },
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} per 1 {currency} produktbelopp efter rabatter, tilldelas efter slutförd beställning",
     "purchaseEarnDisabled": "Intjäning vid köp är inte aktiverat",
     "invite": "Bjud in nya användare",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} poäng = {currency} {amount}",
     "redemptionDisabled": "Poänginlösen är inte aktiverad",
     "checkin": "Daglig incheckning",
     "checkinBaseRule": "{base} per incheckning",
     "checkinMaxRule": "upp till {max}",
     "checkinStreakRule": "+{bonus} var {interval} dagar i rad",
     "checkinDisabled": "Dagliga incheckningspunkter är inte aktiverade",
-    "referralDisplayRule": "Inbjudare får {referrer}; inbjuden får {referee}",
-    "referralDisabled": "Referenspunkter är inte aktiverade",
     "redeem": "Inlösengrad"
   }
 }

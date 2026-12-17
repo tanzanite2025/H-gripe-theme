@@ -11,9 +11,6 @@
     "username": "사용자 이름",
     "email": "이메일",
     "password": "비밀번호",
-    "referralCode": "추천 코드(선택 사항)",
-    "referralCodePlaceholder": "친구의 추천 코드를 입력하세요",
-    "referralCodeHint": "해당 코드는 회원가입 후 로그인 시 적용됩니다.",
     "rememberMe": "나를 기억해"
   },
   "actions": {

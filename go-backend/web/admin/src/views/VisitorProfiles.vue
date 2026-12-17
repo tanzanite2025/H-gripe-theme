@@ -17,8 +17,9 @@
           IP 封禁规则
         </Button>
         <Button variant="outline" size="sm" class="rounded-full font-black uppercase tracking-wider" :disabled="currentLoading" @click="cleanupCurrent">
-          <Trash2 class="size-3.5" />
-          {{ cleanupLabel }}
+          <RefreshCw v-if="cleanupInProgress" class="size-3.5 animate-spin" />
+          <Trash2 v-else class="size-3.5" />
+          {{ cleanupInProgress ? '正在清理…' : cleanupLabel }}
         </Button>
         <Button variant="outline" size="sm" class="rounded-full font-black uppercase tracking-wider" :disabled="currentLoading" @click="refreshCurrent">
           <RefreshCw :class="['size-3.5', { 'animate-spin': currentLoading }]" />
@@ -215,6 +216,7 @@ const activeTab = useRouteTab({
 })
 const authStore = useAuthStore()
 const loading = ref(false)
+const cleanupInProgress = ref(false)
 const riskLoading = ref(false)
 const globalIPBlockDialogOpen = ref(false)
 const globalIPBlockLoading = ref(false)
@@ -503,17 +505,31 @@ const refreshProfiles = () => Promise.all([fetchProfiles(), fetchStats()])
 const refreshRiskFacts = () => Promise.all([fetchRiskFacts(), fetchRiskStats()])
 const refreshCurrent = () => activeTab.value === 'risk' ? refreshRiskFacts() : refreshProfiles()
 const cleanupExpiredProfiles = async () => {
+  cleanupInProgress.value = true
   loading.value = true
   try {
-    await axios.post('/api/admin/customer-service/visitor-profiles/cleanup')
+    const response = await axios.post('/api/admin/customer-service/visitor-profiles/cleanup')
+    const cleanup = apiData(response).cleanup || {}
     await Promise.all([fetchProfiles(), fetchStats()])
+
+    const deletedProfiles = Number(cleanup.deleted_profiles || 0)
+
+    if (deletedProfiles === 0) {
+      toast.info('清理完成，没有超过 30 天未访问的画像需要删除。')
+      return
+    }
+
+    toast.success(`已物理删除 ${deletedProfiles} 条超过 30 天未访问的访客画像。`)
   } catch (error) {
     console.error('Failed to cleanup visitor profiles:', error)
+    toast.error(extractVisitorError(error, '清理过期画像失败'))
   } finally {
     loading.value = false
+    cleanupInProgress.value = false
   }
 }
 const cleanupExpiredRiskFacts = async () => {
+  cleanupInProgress.value = true
   riskLoading.value = true
   try {
     await axios.post('/api/admin/customer-service/visitor-risk-facts/cleanup')
@@ -522,6 +538,7 @@ const cleanupExpiredRiskFacts = async () => {
     console.error('Failed to cleanup visitor risk facts:', error)
   } finally {
     riskLoading.value = false
+    cleanupInProgress.value = false
   }
 }
 const cleanupCurrent = () => activeTab.value === 'risk' ? cleanupExpiredRiskFacts() : cleanupExpiredProfiles()

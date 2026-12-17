@@ -42,12 +42,6 @@ assert.match(checkoutModalSource, /form\.value\.state, form\.value\.zip/)
 assert.doesNotMatch(checkoutModalSource, /StateProvinceLegacyValue/)
 assert.match(checkoutModalSource, /v-else[\s\S]*?disabled[\s\S]*?placeholder/)
 
-const savedAddressSource = readStorefrontFile('app/components/account/AccountAddressesTab.vue')
-assert.match(savedAddressSource, /normalizeCheckoutStateProvinceCode\(countryCode, source\?\.state \|\| ''\)/)
-assert.doesNotMatch(savedAddressSource, /savedStateProvinceValueOutsideCatalog/)
-assert.doesNotMatch(savedAddressSource, /savedCountryValueOutsideCatalog/)
-assert.match(savedAddressSource, /v-else[\s\S]*?disabled[\s\S]*?placeholder/)
-
 const expressCheckoutSource = readStorefrontFile('app/composables/useStripeExpressCheckoutOrder.ts')
 assert.match(expressCheckoutSource, /if \(originalValue && !normalizedValue\)/)
 assert.match(expressCheckoutSource, /normalizeStripeExpressCheckoutStateProvince\(countryCode, addressDetails\.address\.state\)/)

@@ -1,25 +1,6 @@
 {
   "accountSidebar": {
     "ariaLabel": "Seitenleiste des Kontos",
-    "addresses": {
-      "eyebrow": "Versanddetails",
-      "title": "Adresse",
-      "boundary": "Dadurch wird die aktuelle Versandadresse an der Kasse bearbeitet. Ein dauerhaftes Kontoadressbuch sollte später eine Verbindung zu einer Backend-Quelle herstellen.",
-      "saveToCheckout": "Zur Kasse verwenden",
-      "saved": "Die Lieferadresse an der Kasse wurde aktualisiert",
-      "fields": {
-        "name": "Name",
-        "phone": "Telefon",
-        "address": "Adresse",
-        "city": "Stadt",
-        "state": "Bundesland / Provinz",
-        "zip": "Postleitzahl",
-        "country": "Land",
-        "selectStateProvince": "Bundesland / Provinz auswählen",
-        "selectCountryFirst": "Wählen Sie zuerst ein Land aus",
-        "selectCountry": "Land auswählen"
-      }
-    },
     "cart": {
       "eyebrow": "Bereit zur Zahlung",
       "title": "Warenkorb"
@@ -44,10 +25,6 @@
       "cart": {
         "title": "Warenkorb",
         "desc": "Bewerten Sie Produkte und gehen Sie schneller zur Kasse"
-      },
-      "addresses": {
-        "title": "Adressen",
-        "desc": "Bereiten Sie die Versanddetails für den Checkout vor"
       }
     },
     "points": {
@@ -56,7 +33,15 @@
       "viewFull": "Mitgliederbereich",
       "unit": "Punkte",
       "progressAriaLabel": "Fortschritt der Mitgliedschaftsstufe",
-      "discountRate": "Rabatt"
+      "discountRate": "Rabatt",
+      "checkInTitle": "Täglicher Check-in",
+      "checkInDescription": "Die heutige Grundbelohnung beträgt {points} Punkte. Aufeinanderfolgende Tage können einen Bonus bringen.",
+      "checkInButton": "Jetzt einchecken",
+      "checkInPending": "Check-in läuft…",
+      "checkInDoneLabel": "Heute eingecheckt",
+      "checkInReward": "Check-in erfolgreich. Du hast {points} Punkte erhalten.",
+      "checkInAlreadyDone": "Du hast heute bereits eingecheckt.",
+      "checkInFailed": "Check-in fehlgeschlagen. Bitte später erneut versuchen."
     },
     "kicker": "Konto-Hub",
     "guestTitle": "Melden Sie sich an, um fortzufahren",
@@ -69,55 +54,12 @@
     },
     "tabs": {
       "ariaLabel": "Kontoabschnitte",
-      "referral": "Empfehlen Sie einen Freund",
       "points": "Punkte",
       "orders": "Bestellungen",
       "wishlist": "Wunschliste",
-      "cart": "Warenkorb",
-      "addresses": "Adressen"
+      "cart": "Warenkorb"
     },
     "memberTitle": "Mein Konto",
-    "referral": {
-      "loading": "Ihr Empfehlungscenter wird geladen...",
-      "kicker": "Empfehlen Sie einen Freund",
-      "title": "Teilen Sie Ihren Empfehlungscode",
-      "description": "Teilen Sie Ihren einzigartigen Code mit Freunden. Registrierungspunkte werden dem regulären Punktestand des neuen Kontos hinzugefügt.",
-      "yourCode": "Ihr Empfehlungscode",
-      "codeGeneratedNote": "Ihr eindeutiger Empfehlungscode wird automatisch für dieses Konto generiert. Registrierungspunkte werden Ihrem regulären Punktestand hinzugefügt und nicht separat erfasst.",
-      "copy": "Empfehlungslink kopieren",
-      "share": "Lade einen Freund ein",
-      "invitationLink": "Ihr Einladungslink",
-      "copyFailed": "Wählen Sie den Einladungslink oben aus und kopieren Sie ihn, um ihn an einen Freund zu senden.",
-      "copied": "Empfehlungslink kopiert",
-      "invited": "Eingeladen",
-      "successful": "Erfolgreich",
-      "pendingPoints": "Ausstehende Empfehlungsprämie",
-      "settledPoints": "Abgerechnete Empfehlungsprämie",
-      "registrationPointsRule": "{points}-Punkte werden einem neuen Konto sofort bei der Registrierung gutgeschrieben und bleiben reguläre Punkte.",
-      "ruleSummary": "Sie erhalten {points} Punkte nach der Lieferung, sobald die {days}-tägige Widerrufsfrist abgelaufen ist.",
-      "ruleFallback": "Prämien unterliegen den aktuellen Regeln des Empfehlungsprogramms.",
-      "historyKicker": "Aktivität",
-      "historyTitle": "Empfehlungshistorie",
-      "empty": "Hier erscheint Ihre erste Empfehlung.",
-      "newCustomer": "Neuer Kunde",
-      "disabledTitle": "Das Empfehlungscenter ist pausiert",
-      "disabledDescription": "Dieses Programm ist derzeit nicht verfügbar. Ihr Konto und Ihre Punkte bleiben unverändert.",
-      "signInTitle": "Melden Sie sich an, um Ihren Empfehlungscode anzuzeigen",
-      "signInDescription": "Ihr Empfehlungscode und der Freigabelink sind verfügbar, nachdem Sie sich angemeldet haben.",
-      "signIn": "Melden Sie sich an",
-      "loadFailed": "Empfehlungsdaten konnten nicht geladen werden.",
-      "awaitingOrder": "Warten auf die erste Bestellung",
-      "status": {
-        "pending": "Ausstehend",
-        "ordered": "Bestellung bezahlt",
-        "vesting": "Abkühlung",
-        "settled": "Erledigt",
-        "expired": "Abgelaufen",
-        "revoked": "Widerrufen",
-        "reversed": "Umgekehrt"
-      },
-      "summaryLabel": "Empfehlungsübersicht"
-    },
     "wishlist": {
       "eyebrow": "Gespeicherte Produkte",
       "title": "Wunschliste",
@@ -213,9 +155,6 @@
       "username": "Benutzername",
       "email": "E-Mail",
       "password": "Passwort",
-      "referralCode": "Empfehlungscode (optional)",
-      "referralCodePlaceholder": "Geben Sie den Empfehlungscode eines Freundes ein",
-      "referralCodeHint": "Der Code wird angewendet, wenn Sie sich nach der Registrierung anmelden.",
       "rememberMe": "Erinnere dich an mich"
     },
     "actions": {
@@ -1256,21 +1195,20 @@
   },
   "member": {
     "tabs": {
-      "ariaLabel": "Membership sections",
-      "myInfo": "My info",
-      "levers": "Levers",
-      "exchange": "Exchange",
-      "referral": "Referral code"
+      "ariaLabel": "Mitgliedsbereiche",
+      "myInfo": "Meine Daten",
+      "levers": "Vorteile",
+      "exchange": "Einlösen"
     },
     "points": {
-      "unit": "pts"
+      "unit": "Punkte"
     },
     "brief": {
-      "discountRate": "Discount Rate"
+      "discountRate": "Rabatt"
     },
-    "coupons": "Coupons",
-    "pointCards": "Point Cards",
-    "viewAll": "View Full"
+    "coupons": "Gutscheine",
+    "pointCards": "Punktekarten",
+    "viewAll": "Alle anzeigen"
   },
   "menu": {
     "shop": {
@@ -1463,11 +1401,11 @@
     }
   },
   "profile": {
-    "title": "Profile",
-    "fullName": "Full Name",
-    "company": "Company",
-    "country": "Country/Region",
-    "phone": "Phone"
+    "title": "Profil",
+    "fullName": "Vollständiger Name",
+    "company": "Unternehmen",
+    "country": "Land/Region",
+    "phone": "Telefon"
   },
   "quickBuy": {
     "stepsAriaLabel": "Quick-Buy-Schritte",
@@ -1757,8 +1695,8 @@
     "login": "Anmelden",
     "logout": "Abmelden",
     "points": "Punkt: {count}",
-    "memberCenter": "Member Center",
-    "closeLogin": "Close Login"
+    "memberCenter": "Mitgliederbereich",
+    "closeLogin": "Anmeldung schließen"
   },
   "warranty": {
     "errors": {

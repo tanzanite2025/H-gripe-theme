@@ -103,8 +103,8 @@
             :catalog-loading="schwalbeTireCatalogLoading"
             :catalog-error="schwalbeTireCatalogError"
             :selected-article-no="selectedSchwalbeTireArticleNo"
-            @catalog-model-select="emit('schwalbe-tire-model-select', $event)"
-            @retry-catalog="emit('retry-schwalbe-tire-catalog')"
+            @catalog-model-select="applySelectedSchwalbeTireModel"
+            @retry-catalog="fetchSchwalbeTireCatalog"
           />
 
           <AdminFormSection v-if="activeStepId === 'sales-variants'" id="bicycle-tire-sales-skus" tabindex="-1" title="销售 SKU 与库存" description="外胎技术规格属于商品；SKU 只维护实际销售编码、价格、履约重量、物流模板和库存。">
@@ -178,7 +178,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, toRef, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
-import type { SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import ProductEditorStepNavigation from '@/components/admin/product/ProductEditorStepNavigation.vue'
 import AdminFormSection from '@/components/admin/AdminFormSection.vue'
@@ -190,13 +189,16 @@ import ProductPublishingSection from '@/components/admin/product/ProductPublishi
 import ProductVariantEditor from '@/components/admin/product/ProductVariantEditor.vue'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { useProductEditorStepNavigation } from '@/composables/product/useProductEditorStepNavigation'
+import schwalbeTireCatalogApi, { type SchwalbeTireCatalogItem } from '@/api/schwalbeTireCatalog'
 import StorefrontLocaleSelect from '@/components/admin/StorefrontLocaleSelect.vue'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import type { ProductMediaType, ProductFormRecord, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { BicycleTireDedicatedProductEditorForm } from '@/modules/product/bicycleTireDedicatedProductEditorTypes'
+import { createBicycleTireProductFormValuesFromSchwalbeCatalogItem } from '@/modules/product/bicycleTireDedicatedSpecificationFormValuesAndValidation'
 
 interface ProductBrandRecord {
   id: number | string
@@ -247,15 +249,11 @@ const props = withDefaults(defineProps<{
   mode?: 'create' | 'edit'
   saveRevision?: number
   submitting?: boolean
-  form: ProductFormRecord
+  form: BicycleTireDedicatedProductEditorForm
   errors?: Record<string, string>
   bicycleTireSystemCategoryDisplayPath: string
   brandSelectValue: string
   brands?: ProductBrandRecord[]
-  schwalbeTireCatalogItems?: SchwalbeTireCatalogItem[]
-  schwalbeTireCatalogLoading?: boolean
-  schwalbeTireCatalogError?: string
-  selectedSchwalbeTireArticleNo?: string
   shippingTemplates?: ShippingTemplateRecord[]
   afterSalesTemplates?: ProductInformationTemplateRecord[]
   packagingTemplates?: ProductInformationTemplateRecord[]
@@ -277,10 +275,6 @@ const props = withDefaults(defineProps<{
   submitting: false,
   errors: () => ({}),
   brands: () => [],
-  schwalbeTireCatalogItems: () => [],
-  schwalbeTireCatalogLoading: false,
-  schwalbeTireCatalogError: '',
-  selectedSchwalbeTireArticleNo: '',
   shippingTemplates: () => [],
   afterSalesTemplates: () => [],
   packagingTemplates: () => [],
@@ -306,8 +300,6 @@ const emit = defineEmits<{
   (event: 'product-information-template-select', field: 'after_sales_template_id' | 'packaging_template_id', value: unknown): void
   (event: 'customs-classification-select', value: unknown): void
   (event: 'customs-classification-manual-edit', field: string): void
-  (event: 'schwalbe-tire-model-select', articleNo: string): void
-  (event: 'retry-schwalbe-tire-catalog'): void
   (event: 'add-variant'): void
   (event: 'remove-variant', index: number): void
   (event: 'set-default-variant', index: number): void
@@ -319,6 +311,39 @@ const emit = defineEmits<{
   (event: 'remove-media', index: number): void
   (event: 'retry-supplier-cost'): void
 }>()
+
+const schwalbeTireCatalogItems = ref<SchwalbeTireCatalogItem[]>([])
+const schwalbeTireCatalogLoading = ref(false)
+const schwalbeTireCatalogError = ref('')
+const selectedSchwalbeTireArticleNo = computed(() => String(props.form.bicycle_tire_specification?.article_no || ''))
+
+const fetchSchwalbeTireCatalog = async (): Promise<void> => {
+  schwalbeTireCatalogLoading.value = true
+  schwalbeTireCatalogError.value = ''
+  try {
+    schwalbeTireCatalogItems.value = await schwalbeTireCatalogApi.list()
+  } catch (error) {
+    console.error('Failed to load Schwalbe tire catalog:', error)
+    schwalbeTireCatalogError.value = '读取 Schwalbe 型号目录失败，请重试。'
+  } finally {
+    schwalbeTireCatalogLoading.value = false
+  }
+}
+
+const applySelectedSchwalbeTireModel = (articleNo: string): void => {
+  if (!articleNo || articleNo === '__none__') return
+  const item = schwalbeTireCatalogItems.value.find(candidate => candidate.article_no === articleNo)
+  if (!item) return
+  const values = createBicycleTireProductFormValuesFromSchwalbeCatalogItem(item)
+  props.form.bicycle_tire_specification = values.bicycle_tire_specification
+  props.form.standard_product_identifier = values.standard_product_identifier
+  emit('clear-error', 'bicycle_tire_specification')
+  emit('clear-error', 'standard_product_identifier')
+}
+
+watch(() => props.open, (open) => {
+  if (open) void fetchSchwalbeTireCatalog()
+}, { immediate: true })
 
 const productModel = computed({
   get: () => props.form.bicycle_tire_specification?.model_name || '',

@@ -3,6 +3,6 @@
   "login": "Connexion",
   "logout": "Déconnexion",
   "points": "Point: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "Espace membre",
+  "closeLogin": "Fermer la connexion"
 }

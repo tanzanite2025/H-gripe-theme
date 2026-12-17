@@ -142,7 +142,7 @@ import {
   type CarbonRimSalesVariantExcelImportPreview,
 } from '@/api/carbonRimSalesVariantExcelImport'
 import { buildCarbonRimSalesVariantExcelImportPlan } from '@/modules/product/carbonRimSalesVariantExcelImportPlan'
-import type { ProductVariantForm } from '@/modules/product/productEditorTypes'
+import type { CarbonRimDedicatedProductVariantForm } from '@/modules/product/carbonRimDedicatedProductEditorTypes'
 import type { CarbonRimSelectableOptionForm } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
@@ -151,7 +151,7 @@ const props = withDefaults(defineProps<{
   productCurrency: string
   productStatus: string
   canAddVariants?: boolean
-  variants: ProductVariantForm[]
+  variants: CarbonRimDedicatedProductVariantForm[]
   finishOptions: CarbonRimSelectableOptionForm[]
   decalOptions: CarbonRimSelectableOptionForm[]
   engineeringFactsLocked?: boolean
@@ -162,7 +162,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   (event: 'apply', payload: {
-    variants: ProductVariantForm[]
+    variants: CarbonRimDedicatedProductVariantForm[]
     finishOptions: CarbonRimSelectableOptionForm[]
     decalOptions: CarbonRimSelectableOptionForm[]
   }): void

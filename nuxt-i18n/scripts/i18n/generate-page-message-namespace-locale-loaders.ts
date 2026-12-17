@@ -41,6 +41,8 @@ async function main(): Promise<void> {
   const namespaceDirectories = fs.readdirSync(pageMessagesDir, { withFileTypes: true })
     .filter(entry => entry.isDirectory())
     .map(entry => entry.name)
+    .filter((namespace) => fs.readdirSync(path.resolve(pageMessagesDir, namespace))
+      .some(fileName => fileName.endsWith('.json')))
     .sort((left, right) => left.localeCompare(right))
   const expectedFiles = new Set<string>()
   const changedFiles: string[] = []

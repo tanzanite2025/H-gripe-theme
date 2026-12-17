@@ -228,8 +228,6 @@ func TestMarketingServiceAnalyzePromotionStackingRiskFlagsZeroTotalStacks(t *tes
 		Enabled:                   true,
 		Currency:                  "USD",
 		PurchaseEarnPointsPerUnit: 1,
-		ReferralReferrerPoints:    0,
-		ReferralRefereePoints:     0,
 		CheckInBasePoints:         0,
 		CheckInStreakIntervalDays: 1,
 		CheckInStreakBonusPoints:  0,

@@ -1,7 +1,7 @@
 {
-  "title": "Profile",
-  "fullName": "Full Name",
-  "company": "Company",
-  "country": "Country/Region",
-  "phone": "Phone"
+  "title": "Profiel",
+  "fullName": "Volledige naam",
+  "company": "Bedrijf",
+  "country": "Land/regio",
+  "phone": "Telefoon"
 }

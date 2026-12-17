@@ -1,24 +1,5 @@
 {
   "ariaLabel": "Bilah samping akun",
-  "addresses": {
-    "eyebrow": "Detail pengiriman",
-    "title": "Alamat",
-    "boundary": "Ini mengedit alamat pengiriman checkout saat ini. Buku alamat akun persisten nantinya akan terhubung ke satu sumber backend.",
-    "saveToCheckout": "Gunakan untuk pembayaran",
-    "saved": "Alamat pengiriman checkout diperbarui",
-    "fields": {
-      "name": "Nama",
-      "phone": "Telepon",
-      "address": "Alamat",
-      "city": "Kota",
-      "state": "Provinsi",
-      "zip": "Kode pos",
-      "country": "Negara",
-      "selectStateProvince": "Pilih provinsi",
-      "selectCountryFirst": "Pilih negara terlebih dahulu",
-      "selectCountry": "Pilih negara"
-    }
-  },
   "cart": {
     "eyebrow": "Siap membayar",
     "title": "Gerobak"
@@ -43,10 +24,6 @@
     "cart": {
       "title": "Gerobak",
       "desc": "Tinjau produk dan checkout lebih cepat"
-    },
-    "addresses": {
-      "title": "Alamat",
-      "desc": "Siapkan detail pengiriman untuk checkout"
     }
   },
   "points": {
@@ -55,7 +32,15 @@
     "viewFull": "Pusat keanggotaan",
     "unit": "poin",
     "progressAriaLabel": "Progres tingkat keanggotaan",
-    "discountRate": "Tingkat diskon"
+    "discountRate": "Tingkat diskon",
+    "checkInTitle": "Presensi harian",
+    "checkInDescription": "Hadiah dasar hari ini adalah {points} poin. Presensi berturut-turut dapat memberi bonus tambahan.",
+    "checkInButton": "Lakukan presensi",
+    "checkInPending": "Sedang melakukan presensi…",
+    "checkInDoneLabel": "Sudah melakukan presensi hari ini",
+    "checkInReward": "Presensi berhasil. Anda mendapat {points} poin.",
+    "checkInAlreadyDone": "Anda sudah melakukan presensi hari ini.",
+    "checkInFailed": "Presensi gagal. Silakan coba lagi nanti."
   },
   "kicker": "Pusat Akun",
   "guestTitle": "Masuk untuk melanjutkan",
@@ -68,55 +53,12 @@
   },
   "tabs": {
     "ariaLabel": "Bagian akun",
-    "referral": "Referensikan teman",
     "points": "Poin",
     "orders": "Pesanan",
     "wishlist": "Daftar keinginan",
-    "cart": "Keranjang",
-    "addresses": "Alamat"
+    "cart": "Keranjang"
   },
   "memberTitle": "akun saya",
-  "referral": {
-    "loading": "Memuat pusat rujukan Anda...",
-    "kicker": "Referensikan teman",
-    "title": "Bagikan kode referensi Anda",
-    "description": "Bagikan kode unik Anda dengan teman. Poin pendaftaran ditambahkan ke saldo poin reguler akun baru.",
-    "yourCode": "Kode referensi Anda",
-    "codeGeneratedNote": "Kode referral unik Anda dibuat secara otomatis untuk akun ini. Poin pendaftaran ditambahkan ke saldo poin reguler Anda dan tidak dilacak secara terpisah.",
-    "copy": "Salin tautan rujukan",
-    "share": "Undang teman",
-    "invitationLink": "Tautan undangan Anda",
-    "copyFailed": "Pilih dan salin tautan undangan di atas untuk mengirimkannya ke teman.",
-    "copied": "Tautan rujukan disalin",
-    "invited": "Diundang",
-    "successful": "Berhasil",
-    "pendingPoints": "Hadiah perujuk yang tertunda",
-    "settledPoints": "Hadiah perujuk yang diselesaikan",
-    "registrationPointsRule": "Poin {points} dikreditkan ke akun baru segera setelah pendaftaran dan tetap menjadi poin reguler.",
-    "ruleSummary": "Dapatkan {points} poin setelah pesanan diterima dan masa tunggu {days} hari berakhir.",
-    "ruleFallback": "Hadiah mengikuti aturan program rujukan saat ini.",
-    "historyKicker": "Aktivitas",
-    "historyTitle": "Riwayat rujukan",
-    "empty": "Referensi pertama Anda akan muncul di sini.",
-    "newCustomer": "Pelanggan baru",
-    "disabledTitle": "Pusat rujukan dijeda",
-    "disabledDescription": "Program ini tidak tersedia saat ini. Akun dan poin Anda tetap tidak berubah.",
-    "signInTitle": "Masuk untuk melihat kode referensi Anda",
-    "signInDescription": "Kode referensi dan tautan berbagi Anda tersedia setelah Anda masuk.",
-    "signIn": "Masuk",
-    "loadFailed": "Data rujukan tidak dapat dimuat.",
-    "awaitingOrder": "Menunggu pesanan pertama",
-    "status": {
-      "pending": "Tertunda",
-      "ordered": "Pesanan dibayar",
-      "vesting": "Pendinginan",
-      "settled": "Menetap",
-      "expired": "Kedaluwarsa",
-      "revoked": "Dicabut",
-      "reversed": "Terbalik"
-    },
-    "summaryLabel": "Ringkasan referral"
-  },
   "wishlist": {
     "eyebrow": "Produk yang disimpan",
     "title": "Daftar Keinginan",

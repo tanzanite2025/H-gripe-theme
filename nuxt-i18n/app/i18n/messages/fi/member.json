@@ -1,18 +1,17 @@
 {
   "tabs": {
-    "ariaLabel": "Membership sections",
-    "myInfo": "My info",
-    "levers": "Levers",
-    "exchange": "Exchange",
-    "referral": "Referral code"
+    "ariaLabel": "Jäsenyyden osiot",
+    "myInfo": "Omat tiedot",
+    "levers": "Edut",
+    "exchange": "Lunastus"
   },
   "points": {
-    "unit": "pts"
+    "unit": "pistettä"
   },
   "brief": {
-    "discountRate": "Discount Rate"
+    "discountRate": "Alennusprosentti"
   },
-  "coupons": "Coupons",
-  "pointCards": "Point Cards",
-  "viewAll": "View Full"
+  "coupons": "Kupongit",
+  "pointCards": "Pistekortit",
+  "viewAll": "Näytä kaikki"
 }

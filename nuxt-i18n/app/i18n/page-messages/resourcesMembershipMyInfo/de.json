@@ -16,11 +16,12 @@
   "levels": {
     "rows": {
       "ordinary": "Gewöhnlich",
-      "bronze": "Bronze",
+      "bronze": "Bronzestufe",
       "silver": "Silber",
-      "gold": "Gold",
+      "gold": "Goldstufe",
       "platinum": "Platin",
       "diamond": "Diamant"
-    }
+    },
+    "max": "Höchststufe"
   }
 }

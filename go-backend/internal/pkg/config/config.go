@@ -62,8 +62,6 @@ const MinimumPaymentGatewayHalfOpenProbeTimeoutSeconds = 60
 // longest configured non-payment HTTP client plus a small Redis/network margin.
 const MinimumOutboundHTTPHalfOpenProbeTimeoutSeconds = 30
 
-const DefaultVisitorProfileIPAddressRetentionDays = 30
-
 const (
 	developmentSiteQualityRunnerToken = "dev-site-quality-runner-token-0123456789"
 	placeholderSiteQualityRunnerToken = "change_me_site_quality_runner_token"
@@ -200,7 +198,6 @@ type WorkerConfig struct {
 	YanwenCatalogSyncIntervalSeconds           int  `mapstructure:"yanwen_catalog_sync_interval_seconds"`
 	VisitorProfileCleanupEnabled               bool `mapstructure:"visitor_profile_cleanup_enabled"`
 	VisitorProfileCleanupIntervalSeconds       int  `mapstructure:"visitor_profile_cleanup_interval_seconds"`
-	VisitorProfileIPAddressRetentionDays       int  `mapstructure:"visitor_profile_ip_address_retention_days"`
 	CustomerServiceRetentionEnabled            bool `mapstructure:"customer_service_retention_enabled"`
 	CustomerServiceRetentionIntervalSeconds    int  `mapstructure:"customer_service_retention_interval_seconds"`
 	CustomerServiceRetentionMinimumMonths      int  `mapstructure:"customer_service_retention_minimum_months"`
@@ -219,9 +216,6 @@ type WorkerConfig struct {
 	OutboxDispatchIntervalSeconds              int  `mapstructure:"outbox_dispatch_interval_seconds"`
 	OutboxDispatchBatchLimit                   int  `mapstructure:"outbox_dispatch_batch_limit"`
 	OutboxDispatchLockTimeoutSeconds           int  `mapstructure:"outbox_dispatch_lock_timeout_seconds"`
-	ReferralLifecycleEnabled                   bool `mapstructure:"referral_lifecycle_enabled"`
-	ReferralLifecycleIntervalSeconds           int  `mapstructure:"referral_lifecycle_interval_seconds"`
-	ReferralLifecycleBatchLimit                int  `mapstructure:"referral_lifecycle_batch_limit"`
 	PaymentExpirationEnabled                   bool `mapstructure:"payment_expiration_enabled"`
 	PaymentExpirationIntervalSeconds           int  `mapstructure:"payment_expiration_interval_seconds"`
 	PaymentPendingTTLSeconds                   int  `mapstructure:"payment_pending_ttl_seconds"`
@@ -682,9 +676,8 @@ func setDefaults() {
 	viper.SetDefault("worker.yanwen_tracking_polling_batch_limit", 20)
 	viper.SetDefault("worker.yanwen_catalog_sync_enabled", false)
 	viper.SetDefault("worker.yanwen_catalog_sync_interval_seconds", 86400)
-	viper.SetDefault("worker.visitor_profile_cleanup_enabled", false)
+	viper.SetDefault("worker.visitor_profile_cleanup_enabled", true)
 	viper.SetDefault("worker.visitor_profile_cleanup_interval_seconds", 86400)
-	viper.SetDefault("worker.visitor_profile_ip_address_retention_days", DefaultVisitorProfileIPAddressRetentionDays)
 	viper.SetDefault("worker.customer_service_retention_enabled", false)
 	viper.SetDefault("worker.customer_service_retention_interval_seconds", 86400)
 	viper.SetDefault("worker.customer_service_retention_minimum_months", 24)
@@ -996,7 +989,6 @@ func bindEnvironment() {
 	_ = viper.BindEnv("worker.yanwen_catalog_sync_interval_seconds", "WORKER_YANWEN_CATALOG_SYNC_INTERVAL_SECONDS", "YANWEN_CATALOG_SYNC_INTERVAL_SECONDS")
 	_ = viper.BindEnv("worker.visitor_profile_cleanup_enabled", "WORKER_VISITOR_PROFILE_CLEANUP_ENABLED", "VISITOR_PROFILE_CLEANUP_ENABLED")
 	_ = viper.BindEnv("worker.visitor_profile_cleanup_interval_seconds", "WORKER_VISITOR_PROFILE_CLEANUP_INTERVAL_SECONDS", "VISITOR_PROFILE_CLEANUP_INTERVAL_SECONDS")
-	_ = viper.BindEnv("worker.visitor_profile_ip_address_retention_days", "WORKER_VISITOR_PROFILE_IP_ADDRESS_RETENTION_DAYS", "VISITOR_PROFILE_IP_ADDRESS_RETENTION_DAYS")
 	_ = viper.BindEnv("worker.customer_service_retention_enabled", "WORKER_CUSTOMER_SERVICE_RETENTION_ENABLED", "CUSTOMER_SERVICE_RETENTION_ENABLED")
 	_ = viper.BindEnv("worker.customer_service_retention_interval_seconds", "WORKER_CUSTOMER_SERVICE_RETENTION_INTERVAL_SECONDS", "CUSTOMER_SERVICE_RETENTION_INTERVAL_SECONDS")
 	_ = viper.BindEnv("worker.customer_service_retention_minimum_months", "WORKER_CUSTOMER_SERVICE_RETENTION_MINIMUM_MONTHS", "CUSTOMER_SERVICE_RETENTION_MINIMUM_MONTHS")
@@ -1587,10 +1579,6 @@ func validateConfig(cfg *Config) error {
 	}
 	if cfg.Worker.YanwenCatalogSyncEnabled && cfg.Worker.YanwenCatalogSyncIntervalSeconds <= 0 {
 		return fmt.Errorf("Yanwen catalog sync interval must be positive when catalog sync is enabled")
-	}
-	if cfg.Worker.VisitorProfileIPAddressRetentionDays < 0 ||
-		(cfg.Worker.VisitorProfileCleanupEnabled && cfg.Worker.VisitorProfileIPAddressRetentionDays <= 0) {
-		return fmt.Errorf("visitor profile IP address retention days must be positive when cleanup is enabled")
 	}
 	if cfg.Worker.CustomerServiceRetentionMinimumMonths < 0 || cfg.Worker.CustomerServiceRetentionMinimumDays < 0 ||
 		cfg.Worker.CustomerServiceRetentionRecoveryWindowDays < 0 {

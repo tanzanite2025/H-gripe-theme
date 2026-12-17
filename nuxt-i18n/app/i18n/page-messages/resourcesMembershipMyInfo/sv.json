@@ -17,10 +17,11 @@
     "rows": {
       "ordinary": "Vanligt",
       "bronze": "Brons",
-      "silver": "Silver",
+      "silver": "Silvernivå",
       "gold": "Guld",
-      "platinum": "Platinum",
+      "platinum": "Platinanivå",
       "diamond": "Diamant"
-    }
+    },
+    "max": "Maxnivå"
   }
 }

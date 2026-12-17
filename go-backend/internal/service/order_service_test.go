@@ -2162,8 +2162,6 @@ func newTestOrderService(t *testing.T) (*gorm.DB, *OrderService) {
 		Enabled:                   true,
 		Currency:                  "USD",
 		PurchaseEarnPointsPerUnit: 1,
-		ReferralReferrerPoints:    100,
-		ReferralRefereePoints:     50,
 		CheckInBasePoints:         10,
 		CheckInStreakIntervalDays: 7,
 		CheckInStreakBonusPoints:  5,

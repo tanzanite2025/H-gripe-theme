@@ -11,9 +11,6 @@
     "username": "ชื่อผู้ใช้",
     "email": "อีเมล",
     "password": "รหัสผ่าน",
-    "referralCode": "รหัสอ้างอิง (ไม่บังคับ)",
-    "referralCodePlaceholder": "ป้อนรหัสอ้างอิงของเพื่อน",
-    "referralCodeHint": "รหัสจะถูกใช้เมื่อคุณลงชื่อเข้าใช้หลังจากการลงทะเบียน",
     "rememberMe": "จำฉันไว้"
   },
   "actions": {

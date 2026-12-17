@@ -27,7 +27,7 @@ export function normalizeFaqRoutePath(routePath: string) {
 export function resolveFaqRouteLookupPath(routePath: string) {
   const normalizedPath = normalizeFaqRoutePath(routePath)
 
-  if (/^\/resources\/membershipandpoints\/(?:myinfo|levers|referral)$/.test(normalizedPath)) {
+  if (/^\/resources\/membershipandpoints\/(?:myinfo|levers)$/.test(normalizedPath)) {
     return '/resources/membershipandpoints'
   }
 

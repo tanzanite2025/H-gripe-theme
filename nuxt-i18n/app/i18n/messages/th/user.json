@@ -3,6 +3,6 @@
   "login": "เข้าสู่ระบบ",
   "logout": "ออกจากระบบ",
   "points": "คะแนน: {count}",
-  "memberCenter": "Member Center",
-  "closeLogin": "Close Login"
+  "memberCenter": "ศูนย์สมาชิก",
+  "closeLogin": "ปิดการเข้าสู่ระบบ"
 }

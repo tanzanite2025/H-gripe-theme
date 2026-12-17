@@ -187,7 +187,8 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
-import type { ProductMediaType, ProductFormRecord, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import type { SpokeNippleDedicatedProductEditorForm } from '@/modules/product/spokeNippleDedicatedProductEditorTypes'
 
 interface ProductBrandRecord { id: number | string; name: string; is_enabled?: boolean }
 interface ProductInformationTemplateRecord { id: number | string; name: string; locale?: string; is_enabled?: boolean }
@@ -213,7 +214,7 @@ const props = withDefaults(defineProps<{
   mode?: 'create' | 'edit'
   saveRevision?: number
   submitting?: boolean
-  form: ProductFormRecord
+  form: SpokeNippleDedicatedProductEditorForm
   errors?: Record<string, string>
   spokeNipplesSystemCategoryDisplayPath: string
   brandSelectValue: string

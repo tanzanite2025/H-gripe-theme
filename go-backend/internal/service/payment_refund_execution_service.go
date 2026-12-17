@@ -548,16 +548,6 @@ func (s *PaymentService) completePendingRefundExecution(
 						return err
 					}
 				}
-				if err := enqueueReferralOrderInvalidatedOutboxEvent(
-					repos.Outbox,
-					orderRecord.ID,
-					now,
-					"order fully refunded",
-					"refund_execution",
-					fmt.Sprint(refund.ID),
-				); err != nil {
-					return err
-				}
 			}
 		}
 

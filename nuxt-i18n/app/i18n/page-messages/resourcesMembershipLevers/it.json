@@ -1,10 +1,10 @@
 {
   "title": "Livelli di abbonamento e regole sui punti",
-  "intro": "Esamina i livelli dei membri, i livelli di sconto, le regole di guadagno, i tassi di riscatto, i premi per i referral e le regole di check-in.",
+  "intro": "Esamina i livelli dei membri, i livelli di sconto, le regole di guadagno, i tassi di riscatto e le regole di check-in.",
   "seoTitle": "Livelli di abbonamento e regole sui punti",
-  "seoDescription": "Rivedi i livelli di abbonamento, le regole per l'accumulo di punti, i tassi di riscatto, i premi per i referral e i premi per il check-in giornaliero.",
+  "seoDescription": "Rivedi i livelli di abbonamento, le regole per l’accumulo di punti, i tassi di riscatto e i premi per il check-in giornaliero.",
   "feedbackTitle": "Condividi il tuo feedback sui livelli di abbonamento e sui punti",
-  "feedbackSubtitle": "Dicci se le regole del livello, le regole di guadagno, il riscatto, i premi per i referral o i dettagli del check-in sono chiari.",
+  "feedbackSubtitle": "Dicci se le regole del livello, le regole di guadagno, il riscatto o i dettagli del check-in sono chiari.",
   "levels": {
     "title": "Livelli di abbonamento",
     "header": {
@@ -30,15 +30,13 @@
     "purchaseEarnRule": "{points} per 1 {currency} di importo del prodotto al netto degli sconti, assegnati dopo il completamento dell'ordine",
     "purchaseEarnDisabled": "Il guadagno sugli acquisti non è abilitato",
     "invite": "Invita nuovi utenti",
-    "redemptionDisplayRule": "{points} = {currency} {amount}",
+    "redemptionDisplayRule": "{points} punti = {currency} {amount}",
     "redemptionDisabled": "Il riscatto dei punti non è abilitato",
     "checkin": "Check-in giornaliero",
     "checkinBaseRule": "{base} per ogni check-in",
     "checkinMaxRule": "fino a {max}",
     "checkinStreakRule": "+{bonus} ogni {interval} giorni consecutivi",
     "checkinDisabled": "I punti di check-in giornalieri non sono abilitati",
-    "referralDisplayRule": "L'invitante riceve {referrer}; l'invitato riceve {referee}",
-    "referralDisabled": "I punti di riferimento non sono abilitati",
     "redeem": "Tasso di rimborso"
   }
 }

@@ -67,8 +67,6 @@ func TestHubIndependentSalesVariantRejectsInvalidVersionsPositionsAndRequiredFac
 		"duplicate axle codes": func(spec *HubVariantSpecification) {
 			spec.FrontHub.AxleInterfaceStandardCodes = []string{"front_ta_12x100", "front_ta_12x100"}
 		},
-		"zero weight":     func(spec *HubVariantSpecification) { spec.FrontHub.WeightG = hubMeasurementPointer(0) },
-		"infinite weight": func(spec *HubVariantSpecification) { spec.FrontHub.WeightG = hubMeasurementPointer(math.Inf(1)) },
 		"nan hole diameter": func(spec *HubVariantSpecification) {
 			spec.FrontHub.SpokeHoleDiameterMM = hubMeasurementPointer(math.NaN())
 		},
@@ -121,12 +119,11 @@ func TestHubDedicatedSpecificationsRejectRemovedProductFieldsUnknownNestedFields
 	}
 }
 
-func TestHubSalesVariantMechanicalIdentityDistinguishesPositionAndIgnoresCorrectableLabelsUsesAndWeight(t *testing.T) {
+func TestHubSalesVariantMechanicalIdentityDistinguishesPositionAndIgnoresCorrectableLabelsAndUses(t *testing.T) {
 	spec := validHubSalesVariantSpecificationForPositionTest(HubSalesUnitFrontHub)
 	identity := HubVariantSalesConfigurationIdentity(spec)
 	spec.Model = "Corrected model spelling"
 	spec.RidingUses = []string{"touring-bikepacking"}
-	spec.FrontHub.WeightG = hubMeasurementPointer(140)
 	require.Equal(t, identity, HubVariantSalesConfigurationIdentity(spec))
 	spec.FrontHub.SpokeHoleCount = 28
 	require.NotEqual(t, identity, HubVariantSalesConfigurationIdentity(spec))

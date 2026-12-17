@@ -298,8 +298,8 @@ BEGIN
             RAISE EXCEPTION 'existing hub SKU owner is immutable' USING ERRCODE='23514';
         END IF;
         IF owner_type='hub' AND OLD.hub_variant_specification->'schema_version'='3'::jsonb
-           AND ((OLD.hub_variant_specification - 'model' - 'riding_uses') #- '{front_hub,weight_g}' #- '{rear_hub,weight_g}' #- '{front_hub,axle_interface_standard_codes}' #- '{rear_hub,axle_interface_standard_codes}')
-           IS DISTINCT FROM ((NEW.hub_variant_specification - 'model' - 'riding_uses') #- '{front_hub,weight_g}' #- '{rear_hub,weight_g}' #- '{front_hub,axle_interface_standard_codes}' #- '{rear_hub,axle_interface_standard_codes}') THEN
+           AND ((OLD.hub_variant_specification - 'model' - 'riding_uses') #- '{front_hub,axle_interface_standard_codes}' #- '{rear_hub,axle_interface_standard_codes}')
+           IS DISTINCT FROM ((NEW.hub_variant_specification - 'model' - 'riding_uses') #- '{front_hub,axle_interface_standard_codes}' #- '{rear_hub,axle_interface_standard_codes}') THEN
             RAISE EXCEPTION 'existing hub SKU mechanical identity is immutable; add a new SKU' USING ERRCODE='23514';
         END IF;
     END IF;
@@ -343,7 +343,7 @@ BEGIN
     FOREACH position_name IN ARRAY ARRAY['front_hub','rear_hub'] LOOP
         IF NOT specification ? position_name THEN CONTINUE; END IF;
         configuration:=specification->position_name;
-        IF configuration - ARRAY['axle_interface_standard_codes','brake_interface','spoke_hole_count','spoke_hole_distribution','spoke_head_style','spoke_hole_diameter_mm','weight_g','drive_interface','freehub_body','material','bearing_type','spoke_flange_geometry']<>'{}'::jsonb
+        IF configuration - ARRAY['axle_interface_standard_codes','brake_interface','spoke_hole_count','spoke_hole_distribution','spoke_head_style','spoke_hole_diameter_mm','drive_interface','freehub_body','material','bearing_type','spoke_flange_geometry']<>'{}'::jsonb
            OR COALESCE(configuration->>'brake_interface','') NOT IN ('6_bolt','center_lock','rim_brake','no_disc_mount','other')
            OR COALESCE(configuration->>'spoke_head_style','') NOT IN ('j_bend','straight_pull','other')
            OR jsonb_typeof(configuration->'spoke_hole_count') IS DISTINCT FROM 'number'
@@ -361,7 +361,7 @@ BEGIN
                 RAISE EXCEPTION 'hub SKU material or bearing fact is invalid' USING ERRCODE='23514';
             END IF;
         END LOOP;
-        FOREACH field_name IN ARRAY ARRAY['spoke_hole_diameter_mm','weight_g'] LOOP
+        FOREACH field_name IN ARRAY ARRAY['spoke_hole_diameter_mm'] LOOP
             IF configuration ? field_name THEN
                 IF jsonb_typeof(configuration->field_name) IS DISTINCT FROM 'number' OR (configuration->>field_name)::NUMERIC<=0
                    OR (field_name='spoke_hole_diameter_mm' AND (configuration->>field_name)::NUMERIC>10) THEN

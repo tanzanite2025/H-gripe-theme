@@ -49,9 +49,6 @@
           <Input v-model="configuration.freehub_body" maxlength="120" placeholder="Shimano HG road" :disabled="mechanicalFieldsLocked" />
         </AdminFormField>
       </template>
-      <AdminFormField :label="`${positionLabel}净重（g）`" description-on-demand description="不含包装；允许更正制造商重量资料。">
-        <Input v-model="configuration.weight_g" type="number" min="0.01" step="any" :disabled="locked" />
-      </AdminFormField>
     </fieldset>
   </section>
 </template>

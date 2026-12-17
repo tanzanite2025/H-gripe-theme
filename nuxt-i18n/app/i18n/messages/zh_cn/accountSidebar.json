@@ -1,24 +1,5 @@
 {
   "ariaLabel": "帐户侧边栏",
-  "addresses": {
-    "eyebrow": "运送详情",
-    "title": "地址",
-    "boundary": "这将编辑当前的结帐送货地址。持久帐户地址簿应稍后连接到一个后端源。",
-    "saveToCheckout": "用于结帐",
-    "saved": "结帐送货地址已更新",
-    "fields": {
-      "name": "姓名",
-      "phone": "电话",
-      "address": "详细地址",
-      "city": "城市",
-      "state": "省／州",
-      "zip": "邮政编码",
-      "country": "国家／地区",
-      "selectStateProvince": "选择省／州",
-      "selectCountryFirst": "请先选择国家／地区",
-      "selectCountry": "选择国家／地区"
-    }
-  },
   "cart": {
     "eyebrow": "准备付款",
     "title": "购物车"
@@ -43,10 +24,6 @@
     "cart": {
       "title": "购物车",
       "desc": "查看商品并更快完成结账"
-    },
-    "addresses": {
-      "title": "收货地址",
-      "desc": "为结账提前准备配送信息"
     }
   },
   "points": {
@@ -55,7 +32,15 @@
     "viewFull": "会员中心",
     "unit": "积分",
     "progressAriaLabel": "会员等级进度",
-    "discountRate": "折扣率"
+    "discountRate": "折扣率",
+    "checkInTitle": "每日签到",
+    "checkInDescription": "今日基础奖励为 {points} 积分，连续签到可能获得额外奖励。",
+    "checkInButton": "立即签到",
+    "checkInPending": "签到中…",
+    "checkInDoneLabel": "今日已签到",
+    "checkInReward": "签到成功，获得 {points} 积分。",
+    "checkInAlreadyDone": "今天已经签到过了。",
+    "checkInFailed": "签到失败，请稍后重试。"
   },
   "kicker": "账户中心",
   "guestTitle": "登录以继续",
@@ -68,55 +53,12 @@
   },
   "tabs": {
     "ariaLabel": "账户分区",
-    "referral": "推荐好友",
     "points": "积分",
     "orders": "订单",
     "wishlist": "心愿单",
-    "cart": "购物车",
-    "addresses": "地址"
+    "cart": "购物车"
   },
   "memberTitle": "我的帐户",
-  "referral": {
-    "loading": "正在加载推荐中心...",
-    "kicker": "推荐好友",
-    "title": "分享您的推荐码",
-    "description": "将您的专属推荐码分享给朋友。注册积分会加入新账户的普通积分余额。",
-    "yourCode": "您的推荐码",
-    "codeGeneratedNote": "系统会为此账户自动生成唯一推荐码。注册获得的积分会加入普通积分余额，不会单独追踪。",
-    "copy": "复制推荐链接",
-    "share": "分享推荐码",
-    "invitationLink": "您的注册邀请链接",
-    "copyFailed": "自动复制失败，请选中上方邀请链接，复制后发送给好友。",
-    "copied": "推荐链接已复制",
-    "invited": "已邀请",
-    "successful": "已成功",
-    "pendingPoints": "推荐人待结算奖励",
-    "settledPoints": "推荐人已结算奖励",
-    "registrationPointsRule": "新用户注册时立即获得 {points} 积分，该积分与普通积分完全相同。",
-    "ruleSummary": "好友完成订单并通过妥投及 {days} 天冷静期后，您可获得 {points} 积分。",
-    "ruleFallback": "奖励按照当前推荐计划规则处理。",
-    "historyKicker": "活动",
-    "historyTitle": "推荐记录",
-    "empty": "您的第一条推荐记录会显示在这里。",
-    "newCustomer": "新客户",
-    "disabledTitle": "推荐中心已暂停",
-    "disabledDescription": "当前暂不可用。您的账户和积分不会受到影响。",
-    "signInTitle": "登录后查看推荐码",
-    "signInDescription": "登录后即可查看您的推荐码和分享链接。",
-    "signIn": "登录",
-    "loadFailed": "无法加载推荐数据。",
-    "awaitingOrder": "等待首单",
-    "status": {
-      "pending": "待处理",
-      "ordered": "订单已支付",
-      "vesting": "冷静期",
-      "settled": "已结算",
-      "expired": "已过期",
-      "revoked": "已撤销",
-      "reversed": "已冲正"
-    },
-    "summaryLabel": "推荐摘要"
-  },
   "wishlist": {
     "eyebrow": "已保存的产品",
     "title": "愿望清单",

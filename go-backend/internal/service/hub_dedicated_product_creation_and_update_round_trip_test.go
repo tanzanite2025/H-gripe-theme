@@ -43,15 +43,10 @@ func createHubDedicatedProductServiceTestInput(t *testing.T, db *gorm.DB) Produc
 					SpokeHoleCount:             24,
 					SpokeHoleDistribution:      " UNIFORM ",
 					SpokeHeadStyle:             " J_BEND ",
-					WeightG:                    hubDedicatedTestFloat64Pointer(140),
 				},
 			},
 		}},
 	}
-}
-
-func hubDedicatedTestFloat64Pointer(value float64) *float64 {
-	return &value
 }
 
 func countHubDedicatedProductServiceTestProducts(t *testing.T, db *gorm.DB) int64 {
