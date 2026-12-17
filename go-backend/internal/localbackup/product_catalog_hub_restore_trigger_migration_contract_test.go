@@ -20,7 +20,11 @@ func TestHubRestoreTriggerContractsMatchDedicatedProductMigrationBodies(t *testi
 	if err != nil {
 		t.Fatal(err)
 	}
-	sqlText := strings.ReplaceAll(string(migrationSQL)+string(sharedCatalogSQL)+string(independentSalesVariantSQL), "\r\n", "\n")
+	currentHubVariantGuardSQL, err := os.ReadFile(filepath.Join("..", "..", "migrations", "515_remove_hub_variant_position_weight_g_from_hub_variant_guard_function.up.sql"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	sqlText := strings.ReplaceAll(string(migrationSQL)+string(sharedCatalogSQL)+string(independentSalesVariantSQL)+string(currentHubVariantGuardSQL), "\r\n", "\n")
 	for _, contract := range []struct {
 		function string
 		body     string
