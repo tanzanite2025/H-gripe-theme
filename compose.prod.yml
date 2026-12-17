@@ -222,7 +222,7 @@ x-edge-config-environment: &edge-config-environment
 
 services:
   db:
-    image: postgres:15-alpine
+    image: ${POSTGRES_IMAGE:-postgres:15-alpine}
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${DB_USERNAME:?DB_USERNAME is required}
@@ -246,7 +246,7 @@ services:
     logging: *default-logging
 
   redis:
-    image: redis:7-alpine
+    image: ${REDIS_IMAGE:-redis:7-alpine}
     restart: unless-stopped
     environment:
       REDIS_PASSWORD: ${REDIS_PASSWORD:?REDIS_PASSWORD is required}

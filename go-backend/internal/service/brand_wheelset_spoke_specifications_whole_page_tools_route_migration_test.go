@@ -44,6 +44,14 @@ func TestBrandWheelsetSpokeSpecificationsToolsRouteMigrationPreservesFAQContentA
 	_, err = faqService.ReconcileStorefrontRoutes(context.Background(), manifest)
 	require.NoError(t, err)
 	for _, locale := range locales.EnabledLocaleCodes() {
+		if locale != "en" && locale != "zh_cn" {
+			var pageCount, faqCount int64
+			require.NoError(t, db.Unscoped().Model(&faq.FAQPage{}).Where("page_id = ? AND locale = ?", contentIdentity, locale).Count(&pageCount).Error)
+			require.NoError(t, db.Unscoped().Model(&faq.FAQ{}).Where("page_id = ? AND locale = ?", contentIdentity, locale).Count(&faqCount).Error)
+			assert.Zero(t, pageCount)
+			assert.Zero(t, faqCount)
+			continue
+		}
 		var preservedFAQ faq.FAQ
 		require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedFAQ).Error)
 		assert.Equal(t, "Existing spoke question", preservedFAQ.Question)
@@ -52,17 +60,13 @@ func TestBrandWheelsetSpokeSpecificationsToolsRouteMigrationPreservesFAQContentA
 		require.NoError(t, db.Where("page_id = ? AND locale = ?", contentIdentity, locale).First(&preservedPage).Error)
 		assert.Equal(t, "Existing wheelset title", preservedPage.Title)
 		assert.Equal(t, "guides", preservedPage.Domain)
-		if locale == "en" || locale == "zh_cn" {
-			assert.Equal(t, newRoutePath, preservedPage.RoutePath)
-			assert.Equal(t, FAQRouteStatusCurrent, preservedPage.RouteStatus)
-			pageData, err := faqService.GetPublicPageDataByRoutePath(newRoutePath, locale)
-			require.NoError(t, err)
-			require.Len(t, pageData.Items, 1)
-			assert.Equal(t, preservedFAQ.Question, pageData.Items[0].Question)
-		} else {
-			assert.Equal(t, FAQRouteStatusStale, preservedPage.RouteStatus)
-		}
-		_, err := faqService.GetPublicPageDataByRoutePath(oldRoutePath, locale)
+		assert.Equal(t, newRoutePath, preservedPage.RoutePath)
+		assert.Equal(t, FAQRouteStatusCurrent, preservedPage.RouteStatus)
+		pageData, err := faqService.GetPublicPageDataByRoutePath(newRoutePath, locale)
+		require.NoError(t, err)
+		require.Len(t, pageData.Items, 1)
+		assert.Equal(t, preservedFAQ.Question, pageData.Items[0].Question)
+		_, err = faqService.GetPublicPageDataByRoutePath(oldRoutePath, locale)
 		assert.Error(t, err, "Retired public URLs must not resolve to FAQ pages")
 	}
 
