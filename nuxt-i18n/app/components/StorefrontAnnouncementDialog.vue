@@ -108,7 +108,7 @@
 <script setup lang="ts">
 import { onBeforeUnmount, nextTick, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
-import { createFocusTrap } from 'focus-trap'
+import type { FocusTrap } from 'focus-trap'
 import {
   useStorefrontAnnouncementReadAndDialogState,
 } from '~/composables/useStorefrontAnnouncementReadAndDialogState'
@@ -130,7 +130,7 @@ const {
 const isInternalAnnouncementLink = (value?: string) => Boolean(value?.startsWith('/') && !value.startsWith('//'))
 const isExternalAnnouncementLink = (value?: string) => /^https?:\/\//i.test(value || '')
 
-let announcementDialogFocusTrap: ReturnType<typeof createFocusTrap> | null = null
+let announcementDialogFocusTrap: FocusTrap | null = null
 let announcementDialogReturnFocusTarget: HTMLElement | null = null
 
 watch(isAnnouncementDialogOpen, async (isOpen) => {
@@ -140,9 +140,10 @@ watch(isAnnouncementDialogOpen, async (isOpen) => {
     announcementDialogReturnFocusTarget = document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null
+    const { createFocusTrap } = await import('focus-trap')
     await nextTick()
 
-    if (!announcementDialogPanelRef.value) return
+    if (!isAnnouncementDialogOpen.value || !announcementDialogPanelRef.value || announcementDialogFocusTrap) return
 
     announcementDialogFocusTrap = createFocusTrap(announcementDialogPanelRef.value, {
       escapeDeactivates: false,
