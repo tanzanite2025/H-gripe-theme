@@ -44,7 +44,7 @@
             <p v-if="fact.device_fingerprint_hash_preview" class="mt-1 break-all font-mono text-[14px] text-muted-foreground">
               {{ fact.device_fingerprint_hash_preview }}
             </p>
-            <p class="mt-1 break-all font-mono text-[14px] text-muted-foreground">{{ fact.user_agent_hash_preview || 'no-ua'}}</p>
+            <p class="mt-1 break-all font-mono text-[14px] text-muted-foreground">{{ fact.user_agent_hash_preview || '未记录浏览器标识'}}</p>
             <p v-if="fact.country_code" class="mt-1 font-mono text-[14px] text-muted-foreground">{{ fact.country_code }}</p>
           </TableCell>
           <TableCell>
@@ -56,14 +56,14 @@
               <span>4xx/异常 {{ fact.invalid_request_count || 0 }}</span>
               <span>认证 {{ fact.auth_failure_count || 0 }}</span>
               <span>结账 {{ fact.checkout_failure_count || 0 }}</span>
-              <span>Bot UA {{ fact.bot_like_user_agent_count || 0 }}</span>
+              <span>机器人浏览器 {{ fact.bot_like_user_agent_count || 0 }}</span>
             </div>
           </TableCell>
           <TableCell>
             <div class="grid grid-cols-1 gap-1 text-[14px] text-muted-foreground">
               <span>路径 {{ fact.unique_path_count || 0 }}</span>
               <span>匿名 ID {{ fact.unique_anonymous_count || 0 }}</span>
-              <span>Session {{ fact.unique_session_count || 0 }}</span>
+              <span>会话 {{ fact.unique_session_count || 0 }}</span>
               <span>有效动作 {{ fact.meaningful_action_count || 0 }}</span>
             </div>
           </TableCell>
@@ -76,7 +76,7 @@
               >
                 {{ path }}
               </span>
-              <span v-if="!fact.sample_paths?.length" class="text-[14px] text-muted-foreground">no-sample-path</span>
+              <span v-if="!fact.sample_paths?.length" class="text-[14px] text-muted-foreground">未记录示例路径</span>
             </div>
           </TableCell>
           <TableCell class="text-[14px] text-muted-foreground">{{ formatDate(fact.last_seen_at) }}</TableCell>
@@ -122,11 +122,11 @@
 
         <div v-if="selectedFact" class="grid grid-cols-2 gap-3 rounded-2xl border border-border/70 bg-muted/30 p-3 text-[14px]">
           <div>
-            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">FACT</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">风险事实</p>
             <p class="mt-1 font-mono font-bold text-foreground">#{{ selectedFact.id }}</p>
           </div>
           <div>
-            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SCOPE</p>
+            <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">识别范围</p>
             <p class="mt-1 font-mono font-bold text-foreground">{{ decisionScopeLabel(selectedFact) }}</p>
           </div>
         </div>
@@ -246,8 +246,8 @@ const decisionActionLabel = (action?: string): string => ({
 } as Record<string, string>)[action || ''] || action || '未知'
 
 const decisionScopeLabel = (fact?: VisitorRiskFact | null): string => {
-  if (fact?.device_fingerprint_hash_preview) return 'Device fingerprint'
-  if (fact?.user_agent_hash_preview) return 'IP + UA'
+  if (fact?.device_fingerprint_hash_preview) return '设备指纹'
+  if (fact?.user_agent_hash_preview) return 'IP + 浏览器标识'
   return 'IP'
 }
 

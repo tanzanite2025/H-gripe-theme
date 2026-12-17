@@ -60,29 +60,29 @@
           <TableCell>
             <div class="min-w-0">
  <p class="truncate font-medium">{{ profile.email || '未采集邮箱'}}</p>
- <p class="mt-1 text-[14px] text-muted-foreground">来源：{{ profile.email_source || 'not_captured'}}</p>
+ <p class="mt-1 text-[14px] text-muted-foreground">来源：{{ profile.email_source || '未采集'}}</p>
             </div>
           </TableCell>
           <TableCell>
  <p class="truncate text-[14px] font-bold">{{ profile.region_label || '未采集地区'}}</p>
- <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ profile.locale || 'no-locale'}}</p>
+ <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ profile.locale || '未记录语言'}}</p>
           </TableCell>
           <TableCell>
             <div class="flex flex-wrap gap-1.5">
-              <AdminStatusBadge :tone="profile.has_customer_service_visitor ? 'green' : 'gray'">Public Chat</AdminStatusBadge>
-              <AdminStatusBadge :tone="profile.has_cart_session ? 'blue' : 'gray'">Cart</AdminStatusBadge>
-              <AdminStatusBadge :tone="profile.has_email ? 'green' : 'gray'">Email</AdminStatusBadge>
+              <AdminStatusBadge :tone="profile.has_customer_service_visitor ? 'green' : 'gray'">公共聊天</AdminStatusBadge>
+              <AdminStatusBadge :tone="profile.has_cart_session ? 'blue' : 'gray'">购物车</AdminStatusBadge>
+              <AdminStatusBadge :tone="profile.has_email ? 'green' : 'gray'">邮箱</AdminStatusBadge>
             </div>
             <p class="mt-2 break-all font-mono text-[14px] text-muted-foreground">
-              {{ profile.customer_service_visitor_hash_preview || 'no-chat-visitor' }}
+              {{ profile.customer_service_visitor_hash_preview || '未记录聊天访客' }}
             </p>
           </TableCell>
           <TableCell>
             <div class="flex flex-wrap gap-1.5">
-              <AdminStatusBadge :tone="profile.has_ip_fingerprint ? 'green' : 'gray'">IP hash</AdminStatusBadge>
-              <AdminStatusBadge :tone="profile.has_user_agent_fingerprint ? 'green' : 'gray'">UA hash</AdminStatusBadge>
+              <AdminStatusBadge :tone="profile.has_ip_fingerprint ? 'green' : 'gray'">IP 哈希</AdminStatusBadge>
+              <AdminStatusBadge :tone="profile.has_user_agent_fingerprint ? 'green' : 'gray'">浏览器哈希</AdminStatusBadge>
               <AdminStatusBadge :tone="profile.ip_block_match ? 'coral' : 'gray'">
-                {{ profile.ip_block_match ? 'IP blocked' : 'IP clear' }}
+                {{ profile.ip_block_match ? '已拦截' : '未拦截' }}
               </AdminStatusBadge>
             </div>
           </TableCell>

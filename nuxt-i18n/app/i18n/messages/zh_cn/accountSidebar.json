@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "当前级别",
     "progress": "进展",
-    "viewFull": "全员会员中心",
+    "viewFull": "会员中心",
     "unit": "积分",
     "progressAriaLabel": "会员等级进度",
     "discountRate": "折扣率"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "账户分区",
-    "referral": "推荐好友"
+    "referral": "推荐好友",
+    "points": "积分",
+    "orders": "订单",
+    "wishlist": "心愿单",
+    "cart": "购物车",
+    "addresses": "地址"
   },
   "memberTitle": "我的帐户",
   "referral": {

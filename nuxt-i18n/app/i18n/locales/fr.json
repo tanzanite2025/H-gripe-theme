@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Niveau actuel",
       "progress": "Progrès",
-      "viewFull": "Centre d'adhésion complet",
+      "viewFull": "Espace membre",
       "unit": "points",
       "progressAriaLabel": "Progression du niveau d’adhésion",
       "discountRate": "Taux de remise"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Sections du compte",
-      "referral": "Parrainez un ami"
+      "referral": "Parrainez un ami",
+      "points": "Points",
+      "orders": "Commandes",
+      "wishlist": "Favoris",
+      "cart": "Panier",
+      "addresses": "Adresses"
     },
     "memberTitle": "Mon compte",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Ouvrir le panier",
     "cart": "Panier",
     "openWishlist": "Ouvrir la liste",
-    "saved": "Favoris"
+    "saved": "Favoris",
+    "announcements": "Annonces",
+    "announcementTitle": "Avantages membres",
+    "announcementDescription": "Il vous suffit de vous inscrire comme utilisateur pour devenir membre. Après votre inscription, bénéficiez de 5 % de réduction sur tous les produits. À mesure que vos achats augmentent, vous pouvez accéder à des niveaux supérieurs et obtenir davantage d’avantages.",
+    "viewMembershipBenefits": "Voir les avantages membres",
+    "markAnnouncementAsRead": "Marquer comme lu",
+    "closeAnnouncements": "Fermer les annonces",
+    "unreadAnnouncements": "{count} annonce(s) non lue(s)",
+    "announcementReadStatus": "Lu",
+    "announcementUnreadStatus": "Non lu",
+    "registerNow": "S’inscrire maintenant"
   },
   "faq": {
     "title": "Questions Fréquentes",

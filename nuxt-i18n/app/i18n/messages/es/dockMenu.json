@@ -8,5 +8,15 @@
   "openCart": "Abrir carrito",
   "cart": "Carrito",
   "openWishlist": "Abrir favoritos",
-  "saved": "Guardado"
+  "saved": "Guardado",
+  "announcements": "Anuncios",
+  "announcementTitle": "Beneficios para miembros",
+  "announcementDescription": "Solo tienes que registrarte como usuario para convertirte en miembro. Después de registrarte, obtén un 5 % de descuento en todos los productos. A medida que aumenten tus compras, podrás subir de nivel y conseguir mayores descuentos y más beneficios.",
+  "viewMembershipBenefits": "Ver beneficios de membresía",
+  "markAnnouncementAsRead": "Marcar como leído",
+  "closeAnnouncements": "Cerrar anuncios",
+  "unreadAnnouncements": "{count} anuncios sin leer",
+  "announcementReadStatus": "Leído",
+  "announcementUnreadStatus": "No leído",
+  "registerNow": "Registrarse ahora"
 }

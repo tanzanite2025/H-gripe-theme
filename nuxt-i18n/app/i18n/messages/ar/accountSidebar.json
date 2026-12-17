@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "المستوى الحالي",
     "progress": "التقدم",
-    "viewFull": "مركز العضوية الكاملة",
+    "viewFull": "مركز العضوية",
     "unit": "نقطة",
     "progressAriaLabel": "التقدم في مستوى العضوية",
     "discountRate": "نسبة الخصم"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "أقسام الحساب",
-    "referral": "إحالة صديق"
+    "referral": "إحالة صديق",
+    "points": "النقاط",
+    "orders": "الطلبات",
+    "wishlist": "المفضلة",
+    "cart": "السلة",
+    "addresses": "العناوين"
   },
   "memberTitle": "حسابي",
   "referral": {

@@ -116,6 +116,7 @@ func registerBusinessRoutes(
 		urlGroup.PUT("/search-profiles/:id", middleware.RequirePermission(auth.PermURLEdit), urlSearchProfilesHandler.Upsert)
 		urlGroup.GET("/issues", urlIssuesHandler.List)
 		urlGroup.GET("/issues/summary", urlIssuesHandler.Summary)
+		urlGroup.POST("/issues/queue-unchecked", middleware.RequirePermission(auth.PermURLEdit), urlIssuesHandler.QueueUnchecked)
 		urlGroup.POST("/issues/retire-stale", middleware.RequirePermission(auth.PermURLEdit), urlIssuesHandler.RetireStaleRoutes)
 		urlGroup.GET("/issues/:id", urlIssuesHandler.Get)
 		urlGroup.GET("/issues/:id/events", urlIssuesHandler.Events)

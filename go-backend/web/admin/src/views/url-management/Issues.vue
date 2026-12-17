@@ -2,22 +2,22 @@
  <div class="space-y-4">
     <AdminPageHeader
       title="URL 管理 / 问题队列"
-      description="刷新列表只读取已保存结果；重新扫描会先更新 URL 来源清单，再分批检查全部待处理 URL。重新检查确认恢复后，问题及其处理记录自动删除。"
+      description="未检查路由会显示在这里。勾选后可批量重新检查；检查正常的记录会自动从队列移除，仍有问题的路由会保留。"
     >
       <template #actions>
         <Button variant="outline" title="只重新读取已保存的问题结果，不会访问 URL" :disabled="loading || scanning || syncing || retiringStaleRoutes" @click="refreshIssueQueueList">
  <RefreshCw :class="['size-4', loading ? 'animate-spin': '']" />
           刷新列表
         </Button>
-        <Button variant="outline" title="从当前站点清单更新 URL 台账" :disabled="loading || scanning || syncing || retiringStaleRoutes || !canEdit" @click="synchronizeStorefrontUrlCatalog">
+        <Button variant="outline" title="从当前站点清单更新 URL 台账" :disabled="loading || scanning || syncing || retiringStaleRoutes || batchRechecking || !canEdit" @click="synchronizeStorefrontUrlCatalog">
  <RefreshCw :class="['size-4', syncing ? 'animate-spin': '']" />
           同步 URL 台账
         </Button>
-        <Button variant="outline" title="先同步最新 URL 来源，再实际访问全部可检查的问题 URL" :disabled="loading || scanning || syncing || retiringStaleRoutes || !canEdit" @click="scanCurrentIssueQueueUrls">
+        <Button variant="outline" title="先同步最新 URL 来源，再检查异常和尚未检查的 URL" :disabled="loading || scanning || syncing || retiringStaleRoutes || batchRechecking || !canEdit" @click="scanCurrentIssueQueueUrls">
  <ScanSearch :class="['size-4', scanning ? 'animate-spin': '']" />
           更新来源并扫描全部问题 URL
         </Button>
-        <Button v-if="canEdit && issueStats.stale_route" variant="ghost" :disabled="loading || scanning || syncing || retiringStaleRoutes" @click="retireAllActiveStaleRouteIssues">
+        <Button v-if="canEdit && issueStats.stale_route" variant="ghost" :disabled="loading || scanning || syncing || retiringStaleRoutes || batchRechecking" @click="retireAllActiveStaleRouteIssues">
  <Trash2 :class="['size-4', retiringStaleRoutes ? 'animate-pulse': '']" />
           清理 {{ issueStats.stale_route }} 条失效路径
         </Button>
@@ -27,8 +27,9 @@
     <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-muted-foreground">
       <span v-if="syncing">正在更新 URL 来源清单…</span>
       <span v-else-if="scanning">正在重新检查问题 URL：已检查 {{ urlOperationStore.checked }} / {{ urlOperationStore.eligible }} 条</span>
+      <span v-else-if="batchRechecking">正在批量检查 URL：已完成 {{ batchRecheckProgress.checked }} / {{ batchRecheckProgress.total }} 条</span>
       <span v-else-if="lastListRefreshAt">列表读取于 {{ formatRouteCatalogDate(lastListRefreshAt) }}</span>
-      <span>“最近发现”是问题被检测到的时间，不是列表刷新时间。</span>
+      <span>正常的检查结果会从问题队列移除；未检查的路由在台账点「未检查」后加入队列。</span>
     </div>
 
     <AdminStatsGrid :items="statItems" />
@@ -65,10 +66,32 @@
  <span class="ml-auto text-[14px] text-muted-foreground">共 {{ pagination.total }} 项</span>
     </div>
 
-    <AdminTablePanel :loading="loading">
+    <AdminTablePanel :loading="loading || batchRechecking">
+      <template #batch>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="text-[14px] font-medium">已选择 {{ selectedIssueIds.length }} 条 URL 问题</span>
+          <Button
+            v-if="canEdit"
+            size="sm"
+            :disabled="batchRechecking || scanning || syncing"
+            @click="recheckSelectedIssues"
+          >
+            <RefreshCw :class="['size-3.5', batchRechecking ? 'animate-spin' : '']" />
+            一键重新检查
+          </Button>
+        </div>
+      </template>
  <Table class="min-w-[1080px]">
         <TableHeader>
           <TableRow>
+            <TableHead class="w-11">
+              <Checkbox
+                :model-value="selectionState"
+                :disabled="!canEdit || selectableIssues.length === 0 || batchRechecking"
+                aria-label="选择当前页问题"
+                @update:model-value="toggleAllIssues"
+              />
+            </TableHead>
  <TableHead class="w-48">问题</TableHead>
  <TableHead class="w-[300px]">路径 / 来源</TableHead>
  <TableHead class="w-24">等级</TableHead>
@@ -80,8 +103,8 @@
         </TableHeader>
         <TableBody>
           <TableRow v-if="issues.length === 0">
- <TableCell colspan="7" class="h-40 text-center text-sm text-muted-foreground">
-              {{ loading ? '正在加载 URL 问题' : '当前筛选下没有 URL 问题' }}
+            <TableCell colspan="8" class="h-40 text-center text-sm text-muted-foreground">
+              {{ loading ? '正在加载 URL 问题' : '当前筛选下没有问题。检查正常的 URL 不会保留在问题队列中。' }}
             </TableCell>
           </TableRow>
           <TableRow
@@ -90,6 +113,14 @@
  class="cursor-pointer"
             @click="openDetail(issue.id)"
           >
+            <TableCell @click.stop>
+              <Checkbox
+                :model-value="selectedIssueIds.includes(issue.id)"
+                :disabled="!canEdit || !canRecheckIssue(issue) || batchRechecking"
+                :aria-label="`选择 ${issue.route_entry?.path || issueLabel(issue.issue_type)}`"
+                @update:model-value="toggleIssue(issue.id, $event)"
+              />
+            </TableCell>
             <TableCell>
  <p class="font-bold">{{ issueLabel(issue.issue_type) }}</p>
  <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ issue.issue_type }}</p>
@@ -237,7 +268,7 @@
               v-if="selectedIssue.issue_type === 'path_collision' || selectedIssue.route_entry?.is_checkable"
               variant="outline"
               size="sm"
-              :disabled="!canEdit || actionKey !== null || scanning || syncing"
+              :disabled="!canEdit || actionKey !== null || scanning || syncing || batchRechecking"
               @click="recheck"
             >
  <RefreshCw :class="['size-3.5', actionKey === 'recheck'? 'animate-spin': '']" />
@@ -378,6 +409,7 @@ import AdminPagination from '@/components/admin/AdminPagination.vue'
 import AdminStatusBadge, { type AdminStatusTone } from '@/components/admin/AdminStatusBadge.vue'
 import AdminTablePanel from '@/components/admin/AdminTablePanel.vue'
 import { Button } from '@/components/ui/button'
+import { Checkbox } from '@/components/ui/checkbox'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
@@ -409,6 +441,9 @@ const retiringStaleRoutes = ref(false)
 const lastListRefreshAt = ref<string | null>(null)
 const detailLoading = ref(false)
 const actionKey = ref<string | null>(null)
+const batchRechecking = ref(false)
+const batchRecheckProgress = ref({ checked: 0, total: 0 })
+const selectedIssueIds = ref<number[]>([])
 const issues = ref<StorefrontURLIssue[]>([])
 const events = ref<StorefrontURLIssueEvent[]>([])
 const selectedIssue = ref<StorefrontURLIssue | null>(null)
@@ -462,6 +497,7 @@ const issueLabel = (value: string): string => ({
   path_collision: '路径冲突',
   stale_route: '失效路径',
   check_error: '检查失败',
+  unchecked: '尚未检查',
 }[value] || value || '-')
 
 const prescribedAction = (value: string): string => ({
@@ -474,6 +510,7 @@ const prescribedAction = (value: string): string => ({
   path_collision: '保留唯一来源并调整或退役冲突来源',
   stale_route: '恢复来源，建立跳转，或正式退役',
   check_error: '确认网络或运行错误后重新检查',
+  unchecked: '安排 URL 检查，检查结果会更新到问题队列',
 }[value] || '确认来源与实际响应后处理')
 
 const severityLabel = (value: StorefrontURLIssueSeverity): string => ({
@@ -529,6 +566,18 @@ const canCreateRedirect = computed(() => (
   selectedIssue.value?.issue_type === 'stale_route'
 ))
 
+const canRecheckIssue = (issue: StorefrontURLIssue): boolean => (
+  issue.issue_type === 'path_collision' || Boolean(issue.route_entry?.is_checkable)
+)
+
+const selectableIssues = computed(() => issues.value.filter(canRecheckIssue))
+
+const selectionState = computed(() => {
+  if (!selectableIssues.value.length || !selectedIssueIds.value.length) return false
+  const selectedOnPage = selectableIssues.value.filter((issue) => selectedIssueIds.value.includes(issue.id)).length
+  return selectedOnPage === selectableIssues.value.length ? true : 'indeterminate'
+})
+
 const statItems = computed(() => [
   { key: 'active', label: '当前待处理问题', value: issueStats.value.active, icon: RefreshCw, tone: issueStats.value.active ? 'amber' : 'gray' },
   { key: 'open', label: '未认领', value: issueStats.value.open, icon: UserCheck, tone: issueStats.value.open ? 'coral' : 'gray' },
@@ -565,6 +614,7 @@ const load = async (): Promise<boolean> => {
     })
     if (requestSequence !== issueListRequestSequence) return false
     issues.value = response.items
+    selectedIssueIds.value = selectedIssueIds.value.filter((id) => response.items.some((issue) => issue.id === id))
     pagination.value = response.pagination
     return true
   } catch (error) {
@@ -582,7 +632,7 @@ const refreshIssueQueueList = async (): Promise<void> => {
 }
 
 const scanCurrentIssueQueueUrls = async (): Promise<void> => {
-  if (!canEdit || scanning.value || syncing.value || retiringStaleRoutes.value) return
+  if (!canEdit || scanning.value || syncing.value || retiringStaleRoutes.value || batchRechecking.value) return
   if (!await synchronizeStorefrontUrlCatalog(false)) return
   const completed = await urlOperationStore.run({
     needs_attention: true,
@@ -592,7 +642,60 @@ const scanCurrentIssueQueueUrls = async (): Promise<void> => {
     batch_size: 200,
   })
   if (!completed) return
+  const uncheckedCompleted = await urlOperationStore.run({
+    check_status: 'unchecked',
+    include_aliases: true,
+    sync_latest: false,
+    batch_size: 200,
+  })
+  if (!uncheckedCompleted) return
   await refreshIssueQueueList()
+}
+
+const toggleAllIssues = (checked: boolean | 'indeterminate'): void => {
+  selectedIssueIds.value = checked === true ? selectableIssues.value.map((issue) => issue.id) : []
+}
+
+const toggleIssue = (issueID: number, checked: boolean | 'indeterminate'): void => {
+  if (checked === true && !selectedIssueIds.value.includes(issueID)) {
+    selectedIssueIds.value = [...selectedIssueIds.value, issueID]
+  } else if (checked !== true) {
+    selectedIssueIds.value = selectedIssueIds.value.filter((id) => id !== issueID)
+  }
+}
+
+const recheckSelectedIssues = async (): Promise<void> => {
+  if (!canEdit || !selectedIssueIds.value.length || batchRechecking.value || scanning.value || syncing.value) return
+  const issueIDs = selectedIssueIds.value.filter((id) => {
+    const issue = issues.value.find((item) => item.id === id)
+    return issue && canRecheckIssue(issue)
+  })
+  if (!issueIDs.length) return
+  batchRechecking.value = true
+  batchRecheckProgress.value = { checked: 0, total: issueIDs.length }
+  let checkedCount = 0
+  let failedCount = 0
+  try {
+    for (const issueID of issueIDs) {
+      try {
+        await storefrontURLIssuesApi.recheck(issueID)
+        checkedCount++
+      } catch (error) {
+        failedCount++
+        console.error(`Failed to recheck storefront URL issue ${issueID}:`, error)
+      }
+      batchRecheckProgress.value.checked = checkedCount + failedCount
+    }
+    selectedIssueIds.value = []
+    await refreshIssueQueueList()
+    if (failedCount) {
+      toast.warning(`已检查 ${checkedCount} 条，${failedCount} 条失败并保留在队列中`)
+    } else {
+      toast.success(`已完成 ${checkedCount} 条 URL 重新检查，正常路由已从队列移除`)
+    }
+  } finally {
+    batchRechecking.value = false
+  }
 }
 
 const synchronizeStorefrontUrlCatalog = async (showSuccessMessage = true): Promise<boolean> => {
@@ -793,14 +896,17 @@ const suppress = async (): Promise<void> => {
 const recheck = async (): Promise<void> => {
   if (!selectedIssue.value || !canEdit || actionKey.value || scanning.value || syncing.value) return
   const issueID = selectedIssue.value.id
+  const issueType = selectedIssue.value.issue_type
   const detailSequence = detailRequestSequence
   actionKey.value = 'recheck'
   try {
     const result = await storefrontURLIssuesApi.recheck(issueID)
     await refreshSelectedIssue(result.issue, detailSequence)
-    toast.success(!result.issue || result.issue.state === 'verified'
-      ? '已确认恢复，问题及处理记录已删除'
-      : '复检完成，问题仍未恢复')
+    toast.success(issueType === 'unchecked'
+      ? '检查已完成，结果已更新到问题队列'
+      : !result.issue || result.issue.state === 'verified'
+        ? '已确认恢复，问题及处理记录已删除'
+        : '复检完成，问题仍未恢复')
   } catch (error) {
     console.error('Failed to recheck storefront URL issue:', error)
     const detail = requestErrorMessage(error)
@@ -841,11 +947,13 @@ const openRedirectCreate = (): void => {
 }
 
 const applyFilters = (): void => {
+  selectedIssueIds.value = []
   pagination.value.page = 1
   void load()
 }
 
 const resetFilters = (): void => {
+  selectedIssueIds.value = []
   stateFilter.value = 'active'
   severityFilter.value = 'all'
   pagination.value.page = 1
@@ -853,11 +961,13 @@ const resetFilters = (): void => {
 }
 
 const updatePage = (page: number): void => {
+  selectedIssueIds.value = []
   pagination.value.page = page
   void load()
 }
 
 const updatePageSize = (pageSize: number): void => {
+  selectedIssueIds.value = []
   pagination.value.page_size = pageSize
   pagination.value.page = 1
   void load()

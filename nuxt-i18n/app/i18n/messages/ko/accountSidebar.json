@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "현재 레벨",
     "progress": "진행상황",
-    "viewFull": "풀멤버십센터",
+    "viewFull": "회원 센터",
     "unit": "포인트",
     "progressAriaLabel": "멤버십 등급 진행 상황",
     "discountRate": "할인율"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "계정 섹션",
-    "referral": "친구 추천"
+    "referral": "친구 추천",
+    "points": "포인트",
+    "orders": "주문",
+    "wishlist": "위시리스트",
+    "cart": "장바구니",
+    "addresses": "주소"
   },
   "memberTitle": "내 계정",
   "referral": {

@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Текущий уровень",
       "progress": "Прогресс",
-      "viewFull": "Полный членский центр",
+      "viewFull": "Центр участника",
       "unit": "баллов",
       "progressAriaLabel": "Прогресс уровня участника",
       "discountRate": "Скидка"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Разделы аккаунта",
-      "referral": "Приведи друга"
+      "referral": "Приведи друга",
+      "points": "Баллы",
+      "orders": "Заказы",
+      "wishlist": "Избранное",
+      "cart": "Корзина",
+      "addresses": "Адреса"
     },
     "memberTitle": "Мой аккаунт",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Открыть корзину",
     "cart": "Корзина",
     "openWishlist": "Открыть избранное",
-    "saved": "Сохранено"
+    "saved": "Сохранено",
+    "announcements": "Объявления",
+    "announcementTitle": "Преимущества для участников",
+    "announcementDescription": "Просто зарегистрируйтесь как пользователь, чтобы стать участником. После регистрации вы получите скидку 5% на все товары. По мере роста ваших покупок вы сможете повышать уровень и получать более высокие скидки и дополнительные преимущества.",
+    "viewMembershipBenefits": "Посмотреть преимущества",
+    "markAnnouncementAsRead": "Отметить как прочитанное",
+    "closeAnnouncements": "Закрыть объявления",
+    "unreadAnnouncements": "Непрочитанных объявлений: {count}",
+    "announcementReadStatus": "Прочитано",
+    "announcementUnreadStatus": "Не прочитано",
+    "registerNow": "Зарегистрироваться"
   },
   "faq": {
     "title": "Часто задаваемые вопросы",

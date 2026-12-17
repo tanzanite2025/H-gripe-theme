@@ -6,6 +6,7 @@
     <div
       id="storefront-dock-actions"
       class="dock-surface mx-auto w-full md:max-w-[500px] rounded-none px-1 py-2.5 md:px-4 md:py-3 items-center"
+      :class="{ 'dock-surface--mobile-navigation': isStorefrontHeaderUsingMobileNavigation }"
       role="group"
       :aria-label="$t('dockMenu.menu')"
     >
@@ -113,6 +114,27 @@
         </template>
       </ClientOnly>
 
+      <button
+        v-if="isStorefrontHeaderUsingMobileNavigation"
+        class="dock-icon-button dock-announcement-button h-11 md:h-12 tz-text-secondary hover:tz-text-primary"
+        type="button"
+        :aria-label="announcementDockButtonLabel"
+        :aria-expanded="isAnnouncementDialogOpen"
+        aria-haspopup="dialog"
+        @click="openAnnouncementDialog"
+      >
+        <span class="dock-icon-slot">
+          <Icon name="lucide:bell" class="w-full h-full" aria-hidden="true" />
+        </span>
+        <span
+          v-if="hasUnreadAnnouncement"
+          class="dock-announcement-unread-count"
+          aria-hidden="true"
+        >
+          1
+        </span>
+      </button>
+
       <!-- 4. Cart -->
       <button
         class="dock-cart-button"
@@ -141,6 +163,7 @@ import { usePrimaryMegaNavState } from '~/composables/usePrimaryMegaNavState'
 import { useSidePanelState } from '~/composables/useSidePanelState'
 import { useQuickBuyOpenRequestState } from '~/composables/useQuickBuyOpenRequestState'
 import { useStorefrontChatUnreadCount } from '~/composables/useStorefrontChatUnreadCount'
+import { useStorefrontAnnouncementReadAndDialogState } from '~/composables/useStorefrontAnnouncementReadAndDialogState'
 import { useWheelsetSelectionAssistantModalState } from '~/composables/useWheelsetSelectionAssistantModalState'
 import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
 import { loadStorefrontCustomerServiceChatModal } from '~/utils/loadStorefrontCustomerServiceChatModal'
@@ -156,11 +179,19 @@ const { openLeft } = useSidePanelState()
 const { isOpen: isWheelsetSelectionAssistantOpen } = useWheelsetSelectionAssistantModalState()
 const { t: $t } = useI18n()
 const { isChatOpen, openChat } = useChatWidget()
+const {
+  isAnnouncementDialogOpen,
+  hasUnreadAnnouncement,
+  openAnnouncementDialog,
+} = useStorefrontAnnouncementReadAndDialogState()
 const chatUnreadCount = useStorefrontChatUnreadCount()
 const chatUnreadBadge = computed(() => chatUnreadCount.value > 99 ? '99+' : String(chatUnreadCount.value))
 const chatDockButtonLabel = computed(() => chatUnreadCount.value > 0
   ? `${$t('dockMenu.chat')} (${chatUnreadBadge.value})`
   : $t('dockMenu.chat'))
+const announcementDockButtonLabel = computed(() => hasUnreadAnnouncement.value
+  ? `${$t('dockMenu.announcements')}: ${$t('dockMenu.unreadAnnouncements', { count: 1 })}`
+  : String($t('dockMenu.announcements')))
 // Share the header layout state so compact desktop windows and mobile devices
 // keep their Tools entry whenever the full desktop navigation is unavailable.
 const isStorefrontHeaderUsingMobileNavigation = useState(
@@ -310,6 +341,10 @@ onBeforeUnmount(() => {
   max-width: min(100%, 500px);
 }
 
+.dock-surface--mobile-navigation {
+  grid-template-columns: repeat(4, minmax(3rem, 1fr)) minmax(9.25rem, 1.85fr);
+}
+
 .dock-icon-button {
   display: flex;
   min-width: 0;
@@ -317,11 +352,13 @@ onBeforeUnmount(() => {
   justify-content: center;
 }
 
-.dock-chat-button {
+.dock-chat-button,
+.dock-announcement-button {
   position: relative;
 }
 
-.dock-chat-unread-count {
+.dock-chat-unread-count,
+.dock-announcement-unread-count {
   position: absolute;
   top: 0;
   inset-inline-start: calc(50% + 0.45rem);
@@ -483,7 +520,7 @@ onBeforeUnmount(() => {
   }
 
   .dock-surface {
-    grid-template-columns: repeat(3, minmax(2.75rem, 1fr)) minmax(9.15rem, 1.85fr);
+    grid-template-columns: repeat(4, minmax(2.75rem, 1fr)) minmax(9.15rem, 1.85fr);
     gap: 0.25rem;
     max-width: none;
     min-height: var(--tz-bottom-dock-height, 4rem);
@@ -507,7 +544,7 @@ onBeforeUnmount(() => {
 
 @media (max-width: 360px) {
   .dock-surface {
-    grid-template-columns: repeat(3, minmax(2.55rem, 1fr)) minmax(8.65rem, 1.9fr);
+    grid-template-columns: repeat(4, minmax(1.95rem, 1fr)) minmax(7.25rem, 2.2fr);
     column-gap: 0.125rem;
   }
 
@@ -532,8 +569,8 @@ onBeforeUnmount(() => {
   }
 
   .dock-cart-total {
-    max-width: 5.25rem;
-    font-size: 1rem;
+    max-width: 3.25rem;
+    font-size: 0.9rem;
   }
 }
 </style>

@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Tingkat saat ini",
       "progress": "Kemajuan",
-      "viewFull": "Pusat keanggotaan penuh",
+      "viewFull": "Pusat keanggotaan",
       "unit": "poin",
       "progressAriaLabel": "Progres tingkat keanggotaan",
       "discountRate": "Tingkat diskon"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Bagian akun",
-      "referral": "Referensikan teman"
+      "referral": "Referensikan teman",
+      "points": "Poin",
+      "orders": "Pesanan",
+      "wishlist": "Daftar keinginan",
+      "cart": "Keranjang",
+      "addresses": "Alamat"
     },
     "memberTitle": "akun saya",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Buka keranjang",
     "cart": "Keranjang",
     "openWishlist": "Buka wishlist",
-    "saved": "Disimpan"
+    "saved": "Disimpan",
+    "announcements": "Pengumuman",
+    "announcementTitle": "Manfaat anggota",
+    "announcementDescription": "Cukup daftar sebagai pengguna untuk menjadi anggota. Setelah mendaftar, dapatkan diskon 5% untuk semua produk. Semakin banyak Anda berbelanja, semakin tinggi tingkat keanggotaan dan semakin besar diskon serta manfaat yang bisa Anda nikmati.",
+    "viewMembershipBenefits": "Lihat manfaat keanggotaan",
+    "markAnnouncementAsRead": "Tandai sudah dibaca",
+    "closeAnnouncements": "Tutup pengumuman",
+    "unreadAnnouncements": "{count} pengumuman belum dibaca",
+    "announcementReadStatus": "Sudah dibaca",
+    "announcementUnreadStatus": "Belum dibaca",
+    "registerNow": "Daftar sekarang"
   },
   "faq": {
     "title": "Pertanyaan yang Sering Diajukan",

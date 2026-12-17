@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Nuværende niveau",
       "progress": "Fremskridt",
-      "viewFull": "Fuld medlemscenter",
+      "viewFull": "Medlemscenter",
       "unit": "point",
       "progressAriaLabel": "Fremskridt for medlemsniveau",
       "discountRate": "Rabatprocent"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Kontosektioner",
-      "referral": "Henvis en ven"
+      "referral": "Henvis en ven",
+      "points": "Point",
+      "orders": "Ordrer",
+      "wishlist": "Ønskeliste",
+      "cart": "Kurv",
+      "addresses": "Adresser"
     },
     "memberTitle": "Min konto",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Åbn kurv",
     "cart": "Kurv",
     "openWishlist": "Åbn ønskeliste",
-    "saved": "Gemt"
+    "saved": "Gemt",
+    "announcements": "Meddelelser",
+    "announcementTitle": "Medlemsfordele",
+    "announcementDescription": "Du skal blot registrere dig som bruger for at blive medlem. Efter registreringen får du 5 % rabat på alle produkter. Jo mere du bruger, desto højere medlemsniveau og flere fordele får du.",
+    "viewMembershipBenefits": "Se medlemsfordele",
+    "markAnnouncementAsRead": "Markér som læst",
+    "closeAnnouncements": "Luk meddelelser",
+    "unreadAnnouncements": "{count} ulæste meddelelser",
+    "announcementReadStatus": "Læst",
+    "announcementUnreadStatus": "Ulæst",
+    "registerNow": "Registrer nu"
   },
   "faq": {
     "title": "Ofte stillede spørgsmål",

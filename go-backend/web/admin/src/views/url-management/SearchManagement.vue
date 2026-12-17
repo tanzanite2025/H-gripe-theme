@@ -55,15 +55,9 @@
             <TableCell>
               <div class="min-w-0">
                 <p class="truncate font-bold">{{ item.title || '(未命名页面)' }}</p>
-                <a
-                  :href="storefrontHref(item.path)"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="mt-1 block truncate font-mono text-[14px] text-primary hover:underline"
-                  @click.stop
-                >
+                <p class="mt-1 truncate font-mono text-[14px] text-foreground">
                   {{ item.path }}
-                </a>
+                </p>
                 <p v-if="item.source_key" class="mt-1 truncate text-[14px] text-muted-foreground">
                   KEY / {{ item.source_key }}
                 </p>
@@ -81,7 +75,16 @@
               <AdminStatusBadge :tone="searchStatusTone(item)">
                 {{ searchStatusLabel(item) }}
               </AdminStatusBadge>
-              <p class="mt-1 text-[14px] text-muted-foreground">
+              <button
+                v-if="!profileFor(item) && canEdit"
+                type="button"
+                class="mt-1 block text-left text-[14px] text-primary underline decoration-dashed underline-offset-2 hover:text-primary/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                :disabled="editingRouteID === item.id"
+                @click="openEditor(item)"
+              >
+                未配置 · 当前使用默认规则，点击配置
+              </button>
+              <p v-else class="mt-1 text-[14px] text-muted-foreground">
                 {{ searchConfigLabel(item) }}
               </p>
             </TableCell>
@@ -233,7 +236,6 @@ import { Textarea } from '@/components/ui/textarea'
 import { formatRouteCatalogDate } from '@/modules/url-management/routeCatalogPresentation'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import { useStorefrontRouteCatalog } from '@/composables/url-management/useStorefrontRouteCatalog'
-import { storefrontHref } from '@/modules/seo/routes'
 import type { StorefrontRouteCatalogEntry } from '@/modules/url-management/routeCatalogTypes'
 import {
   storefrontURLSearchProfilesApi,

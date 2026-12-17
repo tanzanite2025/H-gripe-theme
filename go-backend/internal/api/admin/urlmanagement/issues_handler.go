@@ -107,6 +107,22 @@ func (h *IssuesHandler) RetireStaleRoutes(c *gin.Context) {
 	c.JSON(http.StatusOK, gin.H{"data": gin.H{"retired_count": retiredCount}})
 }
 
+func (h *IssuesHandler) QueueUnchecked(c *gin.Context) {
+	startedAt := urlIssueAuditStartedAt()
+	locale := strings.TrimSpace(c.Query("locale"))
+	queuedCount, err := h.issues.QueueUncheckedEntries(locale)
+	if err != nil {
+		h.recordIssueAudit(c, startedAt, "queue_unchecked", 0, "failed", err, nil, nil)
+		writeURLIssueError(c, err)
+		return
+	}
+	h.recordIssueAudit(c, startedAt, "queue_unchecked", 0, "success", nil, nil, map[string]interface{}{
+		"locale":       locale,
+		"queued_count": queuedCount,
+	})
+	c.JSON(http.StatusOK, gin.H{"data": gin.H{"queued_count": queuedCount}})
+}
+
 func (h *IssuesHandler) Get(c *gin.Context) {
 	issue, err := h.getIssue(c)
 	if err != nil {

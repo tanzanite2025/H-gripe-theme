@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Tingkat saat ini",
     "progress": "Kemajuan",
-    "viewFull": "Pusat keanggotaan penuh",
+    "viewFull": "Pusat keanggotaan",
     "unit": "poin",
     "progressAriaLabel": "Progres tingkat keanggotaan",
     "discountRate": "Tingkat diskon"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Bagian akun",
-    "referral": "Referensikan teman"
+    "referral": "Referensikan teman",
+    "points": "Poin",
+    "orders": "Pesanan",
+    "wishlist": "Daftar keinginan",
+    "cart": "Keranjang",
+    "addresses": "Alamat"
   },
   "memberTitle": "akun saya",
   "referral": {

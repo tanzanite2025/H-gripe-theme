@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "현재 레벨",
       "progress": "진행상황",
-      "viewFull": "풀멤버십센터",
+      "viewFull": "회원 센터",
       "unit": "포인트",
       "progressAriaLabel": "멤버십 등급 진행 상황",
       "discountRate": "할인율"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "계정 섹션",
-      "referral": "친구 추천"
+      "referral": "친구 추천",
+      "points": "포인트",
+      "orders": "주문",
+      "wishlist": "위시리스트",
+      "cart": "장바구니",
+      "addresses": "주소"
     },
     "memberTitle": "내 계정",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "장바구니 열기",
     "cart": "카트",
     "openWishlist": "위시리스트 열기",
-    "saved": "저장"
+    "saved": "저장",
+    "announcements": "공지사항",
+    "announcementTitle": "회원 혜택",
+    "announcementDescription": "사용자로 가입하기만 하면 회원이 됩니다. 가입 후 모든 상품을 5% 할인받을 수 있습니다. 구매 금액이 늘어나면 회원 등급이 올라 더 큰 할인과 다양한 혜택을 받을 수 있습니다.",
+    "viewMembershipBenefits": "회원 혜택 보기",
+    "markAnnouncementAsRead": "읽음으로 표시",
+    "closeAnnouncements": "공지 닫기",
+    "unreadAnnouncements": "읽지 않은 공지 {count}개",
+    "announcementReadStatus": "읽음",
+    "announcementUnreadStatus": "읽지 않음",
+    "registerNow": "지금 가입하기"
   },
   "faq": {
     "title": "자주 묻는 질문",

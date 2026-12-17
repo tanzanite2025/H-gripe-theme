@@ -8,5 +8,15 @@
   "openCart": "Buka keranjang",
   "cart": "Keranjang",
   "openWishlist": "Buka wishlist",
-  "saved": "Disimpan"
+  "saved": "Disimpan",
+  "announcements": "Pengumuman",
+  "announcementTitle": "Manfaat anggota",
+  "announcementDescription": "Cukup daftar sebagai pengguna untuk menjadi anggota. Setelah mendaftar, dapatkan diskon 5% untuk semua produk. Semakin banyak Anda berbelanja, semakin tinggi tingkat keanggotaan dan semakin besar diskon serta manfaat yang bisa Anda nikmati.",
+  "viewMembershipBenefits": "Lihat manfaat keanggotaan",
+  "markAnnouncementAsRead": "Tandai sudah dibaca",
+  "closeAnnouncements": "Tutup pengumuman",
+  "unreadAnnouncements": "{count} pengumuman belum dibaca",
+  "announcementReadStatus": "Sudah dibaca",
+  "announcementUnreadStatus": "Belum dibaca",
+  "registerNow": "Daftar sekarang"
 }

@@ -8,5 +8,15 @@
   "openCart": "فتح السلة",
   "cart": "السلة",
   "openWishlist": "فتح المفضلة",
-  "saved": "محفوظ"
+  "saved": "محفوظ",
+  "announcements": "الإعلانات",
+  "announcementTitle": "مزايا العضوية",
+  "announcementDescription": "يكفي التسجيل كمستخدم لتصبح عضواً. بعد التسجيل، احصل على خصم 5٪ على جميع المنتجات. ومع زيادة إنفاقك، ترتقي في مستويات العضوية وتحصل على خصومات أكبر ومزايا إضافية.",
+  "viewMembershipBenefits": "عرض مزايا العضوية",
+  "markAnnouncementAsRead": "وضع علامة كمقروء",
+  "closeAnnouncements": "إغلاق الإعلانات",
+  "unreadAnnouncements": "{count} إعلان غير مقروء",
+  "announcementReadStatus": "مقروء",
+  "announcementUnreadStatus": "غير مقروء",
+  "registerNow": "سجّل الآن"
 }

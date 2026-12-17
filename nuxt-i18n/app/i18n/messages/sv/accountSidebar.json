@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Aktuell nivå",
     "progress": "Framsteg",
-    "viewFull": "Fullständigt medlemscenter",
+    "viewFull": "Medlemscenter",
     "unit": "poäng",
     "progressAriaLabel": "Medlemsnivåns förlopp",
     "discountRate": "Rabattnivå"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Kontosektioner",
-    "referral": "Hänvisa en vän"
+    "referral": "Hänvisa en vän",
+    "points": "Poäng",
+    "orders": "Beställningar",
+    "wishlist": "Önskelista",
+    "cart": "Varukorg",
+    "addresses": "Adresser"
   },
   "memberTitle": "Mitt konto",
   "referral": {

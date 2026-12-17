@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Aktuell nivå",
       "progress": "Framsteg",
-      "viewFull": "Fullständigt medlemscenter",
+      "viewFull": "Medlemscenter",
       "unit": "poäng",
       "progressAriaLabel": "Medlemsnivåns förlopp",
       "discountRate": "Rabattnivå"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Kontosektioner",
-      "referral": "Hänvisa en vän"
+      "referral": "Hänvisa en vän",
+      "points": "Poäng",
+      "orders": "Beställningar",
+      "wishlist": "Önskelista",
+      "cart": "Varukorg",
+      "addresses": "Adresser"
     },
     "memberTitle": "Mitt konto",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Öppna varukorg",
     "cart": "Korg",
     "openWishlist": "Öppna önskelista",
-    "saved": "Sparat"
+    "saved": "Sparat",
+    "announcements": "Meddelanden",
+    "announcementTitle": "Medlemsförmåner",
+    "announcementDescription": "Registrera dig som användare för att bli medlem. Efter registreringen får du 5 % rabatt på alla produkter. När du handlar mer kan du nå högre medlemsnivåer och få större rabatter och fler förmåner.",
+    "viewMembershipBenefits": "Visa medlemsförmåner",
+    "markAnnouncementAsRead": "Markera som läst",
+    "closeAnnouncements": "Stäng meddelanden",
+    "unreadAnnouncements": "{count} olästa meddelanden",
+    "announcementReadStatus": "Läst",
+    "announcementUnreadStatus": "Oläst",
+    "registerNow": "Registrera nu"
   },
   "faq": {
     "title": "Vanliga frågor",

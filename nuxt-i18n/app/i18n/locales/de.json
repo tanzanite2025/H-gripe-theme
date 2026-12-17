@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Aktueller Stand",
       "progress": "Fortschritt",
-      "viewFull": "Zentrum für Vollmitgliedschaft",
+      "viewFull": "Mitgliederbereich",
       "unit": "Punkte",
       "progressAriaLabel": "Fortschritt der Mitgliedschaftsstufe",
       "discountRate": "Rabatt"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Kontoabschnitte",
-      "referral": "Empfehlen Sie einen Freund"
+      "referral": "Empfehlen Sie einen Freund",
+      "points": "Punkte",
+      "orders": "Bestellungen",
+      "wishlist": "Wunschliste",
+      "cart": "Warenkorb",
+      "addresses": "Adressen"
     },
     "memberTitle": "Mein Konto",
     "referral": {
@@ -216,9 +221,9 @@
     "actions": {
       "close": "Anmeldedialog schließen",
       "signIn": "Melden Sie sich an",
-      "signUp": "Melden Sie sich an",
+      "signUp": "Registrieren Sie sich",
       "signingIn": "Anmelden...",
-      "signingUp": "Anmelden...",
+      "signingUp": "Registrierung...",
       "continueWithGoogle": "Weiter mit Google"
     },
     "switch": {
@@ -884,7 +889,17 @@
     "openCart": "Warenkorb öffnen",
     "cart": "Korb",
     "openWishlist": "Wunschliste öffnen",
-    "saved": "Merken"
+    "saved": "Merken",
+    "announcements": "Ankündigungen",
+    "announcementTitle": "Mitgliedervorteile",
+    "announcementDescription": "Registrieren Sie sich einfach als Benutzer und werden Sie Mitglied. Nach der Registrierung erhalten Sie 5 % Rabatt auf alle Produkte. Mit steigenden Ausgaben erreichen Sie höhere Mitgliedsstufen und erhalten größere Rabatte sowie weitere Vorteile.",
+    "viewMembershipBenefits": "Mitgliedervorteile ansehen",
+    "markAnnouncementAsRead": "Als gelesen markieren",
+    "closeAnnouncements": "Ankündigungen schließen",
+    "unreadAnnouncements": "{count} ungelesene Ankündigungen",
+    "announcementReadStatus": "Gelesen",
+    "announcementUnreadStatus": "Ungelesen",
+    "registerNow": "Jetzt registrieren"
   },
   "faq": {
     "title": "Häufig Gestellte Fragen",

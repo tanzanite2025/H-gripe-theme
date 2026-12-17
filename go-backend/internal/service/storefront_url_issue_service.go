@@ -88,7 +88,51 @@ func (s *StorefrontURLIssueService) ReconcileCatalog(ctx context.Context) error 
 			return err
 		}
 	}
+	if _, err := s.QueueUncheckedEntries("all"); err != nil {
+		return err
+	}
 	return nil
+}
+
+func (s *StorefrontURLIssueService) QueueUncheckedEntries(locale string) (int64, error) {
+	if s == nil || s.issues == nil || s.catalog == nil {
+		return 0, errors.New("storefront URL issue service is unavailable")
+	}
+	locale = strings.TrimSpace(locale)
+	if locale == "" {
+		return 0, errors.New("URL locale is required")
+	}
+	filter := repository.StorefrontRouteCatalogListFilter{
+		CheckStatus:   "unchecked",
+		CheckableOnly: true,
+		PageSize:      200,
+	}
+	if locale != "all" {
+		filter.Locale = locale
+	}
+	var queuedCount int64
+	for page := 1; ; page++ {
+		filter.Page = page
+		entries, total, err := s.catalog.List(filter)
+		if err != nil {
+			return queuedCount, err
+		}
+		for _, entry := range entries {
+			if _, err := s.issues.RecordDetection(
+				entry.ID,
+				urlmanagementdomain.URLIssueTypeUnchecked,
+				urlmanagementdomain.URLIssueSeverityLow,
+				nil,
+				time.Now().UTC(),
+			); err != nil {
+				return queuedCount, err
+			}
+			queuedCount++
+		}
+		if len(entries) == 0 || int64(page*filter.PageSize) >= total {
+			return queuedCount, nil
+		}
+	}
 }
 
 func (s *StorefrontURLIssueService) ReconcileEntry(
@@ -528,6 +572,12 @@ func deriveStorefrontURLIssueDefinitions(
 	}
 
 	definitions := make([]storefrontURLIssueDefinition, 0, 2)
+	if entry.LastCheckStatus == "" && entry.IsCheckable {
+		definitions = append(definitions, storefrontURLIssueDefinition{
+			issueType: urlmanagementdomain.URLIssueTypeUnchecked,
+			severity:  urlmanagementdomain.URLIssueSeverityLow,
+		})
+	}
 	switch entry.EntryStatus {
 	case seodomain.RouteEntryStatusDuplicate:
 		definitions = append(definitions, storefrontURLIssueDefinition{

@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Nuværende niveau",
     "progress": "Fremskridt",
-    "viewFull": "Fuld medlemscenter",
+    "viewFull": "Medlemscenter",
     "unit": "point",
     "progressAriaLabel": "Fremskridt for medlemsniveau",
     "discountRate": "Rabatprocent"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Kontosektioner",
-    "referral": "Henvis en ven"
+    "referral": "Henvis en ven",
+    "points": "Point",
+    "orders": "Ordrer",
+    "wishlist": "Ønskeliste",
+    "cart": "Kurv",
+    "addresses": "Adresser"
   },
   "memberTitle": "Min konto",
   "referral": {

@@ -4,16 +4,15 @@ import (
 	"commerce-platform/internal/domain/faq"
 	"context"
 	"errors"
-	"strings"
 	"time"
 
 	"gorm.io/gorm"
 	"gorm.io/gorm/clause"
 )
 
-// ReconcileRoutePages updates only route ownership metadata. Editorial FAQ
-// titles, subtitles, visibility and answer rows are preserved for existing
-// pages; new routes receive an empty page shell for every enabled locale.
+// ReconcileRoutePages makes FAQ pages follow the current storefront route
+// manifest. Existing current pages keep their editorial fields and answers.
+// Pages absent from the manifest and their FAQ answers are permanently deleted.
 func (r *FAQRepository) ReconcileRoutePages(ctx context.Context, pages []faq.FAQPage, seenAt time.Time) (faq.FAQRouteSyncStats, error) {
 	var stats faq.FAQRouteSyncStats
 	if r == nil || r.db == nil {
@@ -90,23 +89,31 @@ func (r *FAQRepository) ReconcileRoutePages(ctx context.Context, pages []faq.FAQ
 		}
 		for index := range existingPages {
 			page := existingPages[index]
-			pagePath := strings.TrimSpace(page.RoutePath)
-			if _, ok := desired[page.PageID+"\x00"+page.Locale]; ok ||
-				(page.RouteStatus == "stale" && pagePath != "") ||
-				(page.RouteStatus == "missing" && pagePath == "") {
+			if _, ok := desired[page.PageID+"\x00"+page.Locale]; ok {
 				continue
 			}
-			routeStatus := "stale"
-			if pagePath == "" {
-				routeStatus = "missing"
-			}
-			if err := tx.Model(&page).Updates(map[string]interface{}{
-				"route_status": routeStatus,
-				"updated_at":   seenAt,
-			}).Error; err != nil {
+
+			var deletedFAQCount int64
+			if err := tx.Unscoped().Model(&faq.FAQ{}).
+				Where("page_id = ? AND locale = ?", page.PageID, page.Locale).
+				Count(&deletedFAQCount).Error; err != nil {
 				return err
 			}
-			stats.Stale++
+			// Clear all translation links first so the FAQ table's self-reference
+			// cannot prevent permanent deletion of the whole page.
+			if err := tx.Unscoped().Model(&faq.FAQ{}).
+				Where("parent_id IN (SELECT id FROM faqs WHERE page_id = ? AND locale = ?)", page.PageID, page.Locale).
+				Update("parent_id", nil).Error; err != nil {
+				return err
+			}
+			if err := tx.Unscoped().Where("page_id = ? AND locale = ?", page.PageID, page.Locale).Delete(&faq.FAQ{}).Error; err != nil {
+				return err
+			}
+			if err := tx.Unscoped().Where("id = ?", page.ID).Delete(&faq.FAQPage{}).Error; err != nil {
+				return err
+			}
+			stats.DeletedFAQs += int(deletedFAQCount)
+			stats.DeletedPages++
 		}
 		return nil
 	})

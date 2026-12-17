@@ -174,6 +174,18 @@
         @upload-image="emit('upload-refund-cancellation-image', $event)"
       />
     </TabsContent>
+
+    <TabsContent value="announcements" class="space-y-4">
+      <StorefrontAnnouncementsSettingsPanel
+        :announcements="storefrontAnnouncements"
+        :locale="storefrontAnnouncementsLocale"
+        :loading="loadingStorefrontAnnouncements"
+        :saving="savingStorefrontAnnouncements"
+        :can-edit="canEdit"
+        @locale-change="emit('storefront-announcements-locale-change', $event)"
+        @save="emit('save-storefront-announcements')"
+      />
+    </TabsContent>
   </Tabs>
 </template>
 
@@ -191,6 +203,7 @@ import AdminFormField from '@/components/admin/AdminFormField.vue'
 import ApiManagementSettingsPanel from '@/components/admin/settings/ApiManagementSettingsPanel.vue'
 import PublicChatSettingsPanel from '@/components/admin/settings/PublicChatSettingsPanel.vue'
 import RefundCancellationPolicySettingsPanel from '@/components/admin/settings/RefundCancellationPolicySettingsPanel.vue'
+import StorefrontAnnouncementsSettingsPanel from '@/components/admin/settings/StorefrontAnnouncementsSettingsPanel.vue'
 import StorefrontMarketsSettingsPanel from '@/components/admin/settings/StorefrontMarketsSettingsPanel.vue'
 import UploadSpecHint from '@/components/admin/UploadSpecHint.vue'
 import { uploadSpecAccept } from '@/lib/uploadSpecs'
@@ -208,6 +221,7 @@ import type {
   PublicChatSummary,
 } from '@/modules/settings/types'
 import type { RefundCancellationPolicyEditor } from '@/api/refundCancellationPolicy'
+import type { StorefrontAnnouncementSettingsCard } from '@/components/admin/settings/StorefrontAnnouncementsSettingsPanel.vue'
 
 const props = defineProps({
   activeTab: { type: String, default: 'site' },
@@ -228,6 +242,10 @@ const props = defineProps({
   publicChatGroups: { type: Array as PropType<PublicChatGroup[]>, default: () => [] },
   publicChatAgentWarnings: { type: Array as PropType<string[]>, default: () => [] },
   refundCancellationPolicy: { type: Object as PropType<RefundCancellationPolicyEditor>, required: true },
+  storefrontAnnouncements: { type: Array as PropType<StorefrontAnnouncementSettingsCard[]>, default: () => [] },
+  storefrontAnnouncementsLocale: { type: String, default: 'en' },
+  loadingStorefrontAnnouncements: { type: Boolean, default: false },
+  savingStorefrontAnnouncements: { type: Boolean, default: false },
   refundCancellationPolicyLocale: { type: String, default: 'en' },
   refundCancellationPolicyFallback: { type: Boolean, default: false },
   loadingRefundCancellationPolicy: { type: Boolean, default: false },
@@ -251,6 +269,8 @@ const emit = defineEmits([
   'refund-cancellation-locale-change',
   'save-refund-cancellation-policy',
   'upload-refund-cancellation-image',
+  'storefront-announcements-locale-change',
+  'save-storefront-announcements',
 ])
 
 const siteLogoInput = ref<HTMLInputElement | null>(null)

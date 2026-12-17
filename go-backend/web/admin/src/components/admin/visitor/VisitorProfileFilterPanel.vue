@@ -1,35 +1,35 @@
 <template>
   <AdminFilterPanel>
-    <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(240px,1.5fr)_112px_112px_112px_112px_112px_112px_112px_112px_auto]" @submit.prevent="emit('apply')">
+    <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-[minmax(260px,1.6fr)_repeat(8,minmax(112px,1fr))_auto]" @submit.prevent="emit('apply')">
       <label class="space-y-1 block md:col-span-2 xl:col-span-1">
-        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">SEARCH / 搜索</span>
+        <span class="block whitespace-nowrap text-[14px] font-black text-muted-foreground/70">搜索</span>
         <div class="relative">
           <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
-          <Input v-model="filters.search" class="h-9 pl-9" placeholder="邮箱、用户 ID、visitor hash、cart session、地区" />
+          <Input v-model="filters.search" class="h-9 pl-9" placeholder="邮箱、用户 ID、访客标识、购物车会话、地区" />
         </div>
       </label>
 
-      <AdminFilterSelect v-model="filters.identity" label="IDENTITY / 身份" :options="identityOptions" />
-      <AdminFilterSelect v-model="filters.email" label="EMAIL / 邮箱" :options="emailOptions" />
-      <AdminFilterSelect v-model="filters.cartSession" label="CART / 购物车" :options="cartOptions" />
-      <AdminFilterSelect v-model="filters.customerServiceVisitor" label="CHAT / 聊天" :options="chatOptions" />
-      <AdminFilterSelect v-model="filters.lastSeen" label="LAST SEEN / 活跃" :options="lastSeenOptions" />
-      <AdminFilterSelect v-model="filters.lastMeaningful" label="MEANING / 有效" :options="lastSeenOptions" />
-      <AdminFilterSelect v-model="filters.status" label="STATUS / 状态" :options="statusOptions" />
+      <AdminFilterSelect v-model="filters.identity" label="身份" :options="identityOptions" />
+      <AdminFilterSelect v-model="filters.email" label="邮箱" :options="emailOptions" />
+      <AdminFilterSelect v-model="filters.cartSession" label="购物车" :options="cartOptions" />
+      <AdminFilterSelect v-model="filters.customerServiceVisitor" label="聊天" :options="chatOptions" />
+      <AdminFilterSelect v-model="filters.lastSeen" label="最近活跃" :options="lastSeenOptions" />
+      <AdminFilterSelect v-model="filters.lastMeaningful" label="最近有效活动" :options="lastSeenOptions" />
+      <AdminFilterSelect v-model="filters.status" label="状态" :options="statusOptions" />
 
       <label class="space-y-1 block">
-        <span class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70 block">COUNTRY / 国家</span>
+        <span class="block whitespace-nowrap text-[14px] font-black text-muted-foreground/70">国家/地区</span>
         <Input v-model="filters.countryCode" class="h-9 font-mono uppercase" placeholder="US" maxlength="8" />
       </label>
 
       <label class="space-y-1 block">
-        <span class="block text-[14px] font-black uppercase tracking-widest text-transparent select-none">ACTION</span>
+        <span class="block select-none whitespace-nowrap text-[14px] font-black text-transparent">操作</span>
         <div class="flex items-center gap-2">
-          <Button type="submit" class="h-9 rounded-full px-3 font-black text-[14px] uppercase tracking-wider" :disabled="loading">
+          <Button type="submit" class="h-9 rounded-full px-3 font-black text-[14px]" :disabled="loading">
             <Search class="size-3.5" />
             查询
           </Button>
-          <Button type="button" variant="outline" class="h-9 rounded-full px-3 font-black text-[14px] uppercase tracking-wider" @click="emit('reset')">
+          <Button type="button" variant="outline" class="h-9 rounded-full px-3 font-black text-[14px]" @click="emit('reset')">
             <RotateCcw class="size-3.5" />
             重置
           </Button>

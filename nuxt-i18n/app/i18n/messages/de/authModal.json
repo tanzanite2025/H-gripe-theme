@@ -19,9 +19,9 @@
   "actions": {
     "close": "Anmeldedialog schließen",
     "signIn": "Melden Sie sich an",
-    "signUp": "Melden Sie sich an",
+    "signUp": "Registrieren Sie sich",
     "signingIn": "Anmelden...",
-    "signingUp": "Anmelden...",
+    "signingUp": "Registrierung...",
     "continueWithGoogle": "Weiter mit Google"
   },
   "switch": {

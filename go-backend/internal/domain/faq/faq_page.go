@@ -25,14 +25,15 @@ type FAQPage struct {
 	DeletedAt       gorm.DeletedAt `gorm:"index" json:"-"`
 }
 
-// FAQRouteSyncStats describes the non-destructive route metadata reconciliation
-// performed from the storefront route manifest. FAQ answers are never changed
-// by this operation.
+// FAQRouteSyncStats describes reconciliation against the storefront route
+// manifest, including removal of pages that no longer exist there.
 type FAQRouteSyncStats struct {
-	Created int `json:"created"`
-	Updated int `json:"updated"`
-	Stale   int `json:"stale"`
-	Total   int `json:"total"`
+	Created      int `json:"created"`
+	Updated      int `json:"updated"`
+	Stale        int `json:"stale"`
+	DeletedPages int `json:"deleted_pages"`
+	DeletedFAQs  int `json:"deleted_faqs"`
+	Total        int `json:"total"`
 }
 
 func (FAQPage) TableName() string {

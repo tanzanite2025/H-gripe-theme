@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "المستوى الحالي",
       "progress": "التقدم",
-      "viewFull": "مركز العضوية الكاملة",
+      "viewFull": "مركز العضوية",
       "unit": "نقطة",
       "progressAriaLabel": "التقدم في مستوى العضوية",
       "discountRate": "نسبة الخصم"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "أقسام الحساب",
-      "referral": "إحالة صديق"
+      "referral": "إحالة صديق",
+      "points": "النقاط",
+      "orders": "الطلبات",
+      "wishlist": "المفضلة",
+      "cart": "السلة",
+      "addresses": "العناوين"
     },
     "memberTitle": "حسابي",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "فتح السلة",
     "cart": "السلة",
     "openWishlist": "فتح المفضلة",
-    "saved": "محفوظ"
+    "saved": "محفوظ",
+    "announcements": "الإعلانات",
+    "announcementTitle": "مزايا العضوية",
+    "announcementDescription": "يكفي التسجيل كمستخدم لتصبح عضواً. بعد التسجيل، احصل على خصم 5٪ على جميع المنتجات. ومع زيادة إنفاقك، ترتقي في مستويات العضوية وتحصل على خصومات أكبر ومزايا إضافية.",
+    "viewMembershipBenefits": "عرض مزايا العضوية",
+    "markAnnouncementAsRead": "وضع علامة كمقروء",
+    "closeAnnouncements": "إغلاق الإعلانات",
+    "unreadAnnouncements": "{count} إعلان غير مقروء",
+    "announcementReadStatus": "مقروء",
+    "announcementUnreadStatus": "غير مقروء",
+    "registerNow": "سجّل الآن"
   },
   "faq": {
     "title": "الأسئلة الشائعة",

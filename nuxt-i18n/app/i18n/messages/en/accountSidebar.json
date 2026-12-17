@@ -55,7 +55,7 @@
     "progress": "Progress",
     "progressAriaLabel": "Membership progress",
     "discountRate": "Discount rate",
-    "viewFull": "Full membership center"
+    "viewFull": "Membership center"
   },
   "kicker": "Account Hub",
   "guestTitle": "Sign in to continue",
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Account sections",
-    "referral": "Refer a friend"
+    "referral": "Refer a friend",
+    "points": "Points",
+    "orders": "Orders",
+    "wishlist": "Wishlist",
+    "cart": "Cart",
+    "addresses": "Addresses"
   },
   "memberTitle": "My account",
   "referral": {

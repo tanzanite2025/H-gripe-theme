@@ -8,5 +8,15 @@
   "openCart": "Sepeti aç",
   "cart": "Sepet",
   "openWishlist": "İstek listesini aç",
-  "saved": "Kayıtlı"
+  "saved": "Kayıtlı",
+  "announcements": "Duyurular",
+  "announcementTitle": "Üye avantajları",
+  "announcementDescription": "Üye olmak için kullanıcı olarak kaydolmanız yeterlidir. Kayıttan sonra tüm ürünlerde %5 indirim kazanın. Harcamalarınız arttıkça seviyeniz yükselir, daha yüksek indirimler ve daha fazla avantaj elde edersiniz.",
+  "viewMembershipBenefits": "Üyelik avantajlarını görüntüle",
+  "markAnnouncementAsRead": "Okundu olarak işaretle",
+  "closeAnnouncements": "Duyuruları kapat",
+  "unreadAnnouncements": "Okunmamış duyuru: {count}",
+  "announcementReadStatus": "Okundu",
+  "announcementUnreadStatus": "Okunmadı",
+  "registerNow": "Şimdi kaydol"
 }

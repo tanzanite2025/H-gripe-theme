@@ -67,6 +67,11 @@ export interface StorefrontURLIssueResolutionInput {
 }
 
 export const storefrontURLIssuesApi = {
+  async queueUnchecked(locale: string): Promise<number> {
+    const response = await axios.post('/api/admin/urls/issues/queue-unchecked', null, { params: { locale } })
+    return Number(response.data?.data?.queued_count || 0)
+  },
+
   async summary(): Promise<StorefrontURLIssueStats> {
     const response = await axios.get('/api/admin/urls/issues/summary')
     return response.data?.data || {}

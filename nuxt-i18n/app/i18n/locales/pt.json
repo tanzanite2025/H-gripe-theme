@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Nível atual",
       "progress": "Progresso",
-      "viewFull": "Central de associados completa",
+      "viewFull": "Central de associados",
       "unit": "pontos",
       "progressAriaLabel": "Progresso do nível de adesão",
       "discountRate": "Taxa de desconto"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Seções da conta",
-      "referral": "Indique um amigo"
+      "referral": "Indique um amigo",
+      "points": "Pontos",
+      "orders": "Pedidos",
+      "wishlist": "Favoritos",
+      "cart": "Carrinho",
+      "addresses": "Endereços"
     },
     "memberTitle": "Minha conta",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Abrir carrinho",
     "cart": "Carrinho",
     "openWishlist": "Abrir favoritos",
-    "saved": "Salvos"
+    "saved": "Salvos",
+    "announcements": "Avisos",
+    "announcementTitle": "Benefícios para membros",
+    "announcementDescription": "Basta registar-se como utilizador para se tornar membro. Após o registo, obtenha 5% de desconto em todos os produtos. À medida que aumentar as suas compras, poderá subir de nível e desbloquear descontos maiores e mais benefícios.",
+    "viewMembershipBenefits": "Ver benefícios de membro",
+    "markAnnouncementAsRead": "Marcar como lido",
+    "closeAnnouncements": "Fechar avisos",
+    "unreadAnnouncements": "{count} avisos não lidos",
+    "announcementReadStatus": "Lido",
+    "announcementUnreadStatus": "Não lido",
+    "registerNow": "Registar agora"
   },
   "faq": {
     "title": "Perguntas Frequentes",

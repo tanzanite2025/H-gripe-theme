@@ -8,5 +8,15 @@
   "openCart": "Buka troli",
   "cart": "Troli",
   "openWishlist": "Buka wishlist",
-  "saved": "Disimpan"
+  "saved": "Disimpan",
+  "announcements": "Pengumuman",
+  "announcementTitle": "Faedah ahli",
+  "announcementDescription": "Anda hanya perlu mendaftar sebagai pengguna untuk menjadi ahli. Selepas mendaftar, nikmati diskaun 5% untuk semua produk. Apabila perbelanjaan meningkat, tahap keahlian anda naik dan anda mendapat diskaun lebih tinggi serta lebih banyak faedah.",
+  "viewMembershipBenefits": "Lihat faedah keahlian",
+  "markAnnouncementAsRead": "Tandakan sebagai dibaca",
+  "closeAnnouncements": "Tutup pengumuman",
+  "unreadAnnouncements": "{count} pengumuman belum dibaca",
+  "announcementReadStatus": "Dibaca",
+  "announcementUnreadStatus": "Belum dibaca",
+  "registerNow": "Daftar sekarang"
 }

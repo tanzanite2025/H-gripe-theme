@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Tahap semasa",
     "progress": "Kemajuan",
-    "viewFull": "Pusat keahlian penuh",
+    "viewFull": "Pusat keahlian",
     "unit": "mata",
     "progressAriaLabel": "Kemajuan tahap keahlian",
     "discountRate": "Kadar diskaun"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Bahagian akaun",
-    "referral": "Rujuk kawan"
+    "referral": "Rujuk kawan",
+    "points": "Mata",
+    "orders": "Pesanan",
+    "wishlist": "Senarai hajat",
+    "cart": "Troli",
+    "addresses": "Alamat"
   },
   "memberTitle": "akaun saya",
   "referral": {

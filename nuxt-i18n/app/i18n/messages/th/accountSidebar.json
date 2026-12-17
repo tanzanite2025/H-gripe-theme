@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "ระดับปัจจุบัน",
     "progress": "ความคืบหน้า",
-    "viewFull": "ศูนย์สมาชิกเต็มรูปแบบ",
+    "viewFull": "ศูนย์สมาชิก",
     "unit": "คะแนน",
     "progressAriaLabel": "ความคืบหน้าระดับสมาชิก",
     "discountRate": "อัตราส่วนลด"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "ส่วนบัญชี",
-    "referral": "แนะนำเพื่อน"
+    "referral": "แนะนำเพื่อน",
+    "points": "คะแนน",
+    "orders": "คำสั่งซื้อ",
+    "wishlist": "รายการโปรด",
+    "cart": "ตะกร้า",
+    "addresses": "ที่อยู่"
   },
   "memberTitle": "บัญชีของฉัน",
   "referral": {

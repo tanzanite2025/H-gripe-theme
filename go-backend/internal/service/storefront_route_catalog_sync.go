@@ -36,6 +36,9 @@ func (s *StorefrontRouteCatalogService) Sync(ctx context.Context) (StorefrontRou
 	if err != nil {
 		return StorefrontRouteCatalogSyncSummary{}, err
 	}
+	if len(manifest.Routes) == 0 {
+		return StorefrontRouteCatalogSyncSummary{}, errors.New("storefront route manifest has no routes")
+	}
 
 	summary := StorefrontRouteCatalogSyncSummary{ManifestVersion: manifest.Version}
 	entries := make([]seodomain.StorefrontRouteCatalogEntry, 0, len(manifest.Routes)*len(locales.EnabledLocaleCodes()))

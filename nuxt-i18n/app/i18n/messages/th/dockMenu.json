@@ -8,5 +8,15 @@
   "openCart": "เปิดตะกร้า",
   "cart": "ตะกร้า",
   "openWishlist": "เปิดรายการโปรด",
-  "saved": "บันทึก"
+  "saved": "บันทึก",
+  "announcements": "ประกาศ",
+  "announcementTitle": "สิทธิประโยชน์สมาชิก",
+  "announcementDescription": "เพียงลงทะเบียนเป็นผู้ใช้ก็เป็นสมาชิกได้ หลังลงทะเบียนรับส่วนลด 5% สำหรับสินค้าทุกรายการ เมื่อยอดซื้อเพิ่มขึ้น คุณจะเลื่อนระดับสมาชิกและรับส่วนลดที่สูงขึ้นพร้อมสิทธิประโยชน์เพิ่มเติม",
+  "viewMembershipBenefits": "ดูสิทธิประโยชน์สมาชิก",
+  "markAnnouncementAsRead": "ทำเครื่องหมายว่าอ่านแล้ว",
+  "closeAnnouncements": "ปิดประกาศ",
+  "unreadAnnouncements": "ประกาศที่ยังไม่อ่าน {count} รายการ",
+  "announcementReadStatus": "อ่านแล้ว",
+  "announcementUnreadStatus": "ยังไม่ได้อ่าน",
+  "registerNow": "สมัครตอนนี้"
 }

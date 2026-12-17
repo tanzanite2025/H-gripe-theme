@@ -8,5 +8,15 @@
   "openCart": "Warenkorb öffnen",
   "cart": "Korb",
   "openWishlist": "Wunschliste öffnen",
-  "saved": "Merken"
+  "saved": "Merken",
+  "announcements": "Ankündigungen",
+  "announcementTitle": "Mitgliedervorteile",
+  "announcementDescription": "Registrieren Sie sich einfach als Benutzer und werden Sie Mitglied. Nach der Registrierung erhalten Sie 5 % Rabatt auf alle Produkte. Mit steigenden Ausgaben erreichen Sie höhere Mitgliedsstufen und erhalten größere Rabatte sowie weitere Vorteile.",
+  "viewMembershipBenefits": "Mitgliedervorteile ansehen",
+  "markAnnouncementAsRead": "Als gelesen markieren",
+  "closeAnnouncements": "Ankündigungen schließen",
+  "unreadAnnouncements": "{count} ungelesene Ankündigungen",
+  "announcementReadStatus": "Gelesen",
+  "announcementUnreadStatus": "Ungelesen",
+  "registerNow": "Jetzt registrieren"
 }

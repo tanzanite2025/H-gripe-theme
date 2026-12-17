@@ -38,6 +38,10 @@
         :public-chat-groups="publicChatGroups"
         :public-chat-agent-warnings="publicChatAgentWarnings"
         :refund-cancellation-policy="refundCancellationPolicy"
+        :storefront-announcements="storefrontAnnouncements"
+        :storefront-announcements-locale="storefrontAnnouncementsLocale"
+        :loading-storefront-announcements="loadingStorefrontAnnouncements"
+        :saving-storefront-announcements="savingStorefrontAnnouncements"
         :refund-cancellation-policy-locale="refundCancellationPolicyLocale"
         :refund-cancellation-policy-fallback="refundCancellationPolicyFallback"
         :loading-refund-cancellation-policy="loadingRefundCancellationPolicy"
@@ -57,6 +61,8 @@
         @refund-cancellation-locale-change="changeRefundCancellationPolicyLocale"
         @save-refund-cancellation-policy="saveRefundCancellationPolicy"
         @upload-refund-cancellation-image="uploadRefundCancellationImage"
+        @storefront-announcements-locale-change="changeStorefrontAnnouncementsLocale"
+        @save-storefront-announcements="saveStorefrontAnnouncements"
       />
     </div>
 
@@ -114,7 +120,7 @@ const CUSTOMS_LOOKUP_US_HTS_ENDPOINT = 'https://hts.usitc.gov/reststop/search'
 const CUSTOMS_LOOKUP_UK_TRADE_TARIFF_ENDPOINT = 'https://www.trade-tariff.service.gov.uk/api/v2/commodities'
 const activeTab = useRouteTab({
   defaultValue: 'site',
-  values: ['site', 'email', 'markets', 'api', 'commercial_crawler', 'public_chat', 'refund_cancellation'],
+  values: ['site', 'email', 'markets', 'api', 'commercial_crawler', 'public_chat', 'refund_cancellation', 'announcements'],
   routes: {
     site: 'SettingsSite',
     email: 'EmailProviders',
@@ -123,6 +129,7 @@ const activeTab = useRouteTab({
     commercial_crawler: 'SettingsCommercialCrawler',
     public_chat: 'SupportPublicChat',
     refund_cancellation: 'ContentRefundCancellation',
+    announcements: 'SettingsAnnouncements',
   },
 })
 
@@ -142,6 +149,7 @@ interface SettingsGroupDefinition {
 const pageTitle = computed(() => {
   if (activeTab.value === 'public_chat') return t('settings.publicChatTitle')
   if (activeTab.value === 'refund_cancellation') return '退款取消政策'
+  if (activeTab.value === 'announcements') return '前台公告'
   return t('settings.systemTitle')
 })
 const pageDescription = computed(() => {
@@ -156,7 +164,7 @@ const uploadingSiteLogo = ref(false)
 const uploadingSiteFavicon = ref(false)
 const showSmtpPassword = ref(false)
 const loadedGroups = new Set()
-const selfSavingTabs = new Set(['markets', 'api', 'commercial_crawler', 'public_chat', 'refund_cancellation'])
+const selfSavingTabs = new Set(['markets', 'api', 'commercial_crawler', 'public_chat', 'refund_cancellation', 'announcements'])
 
 const siteSettings = reactive({
   site_name: '',
@@ -244,6 +252,34 @@ const createRefundCancellationPolicyForm = (): RefundCancellationPolicyEditor =>
 })
 
 const refundCancellationPolicy = reactive<RefundCancellationPolicyEditor>(createRefundCancellationPolicyForm())
+
+interface StorefrontAnnouncementSettingsCard {
+  id: string
+  title: string
+  description: string
+  linkTo: string
+  linkLabel: string
+  enabled: boolean
+  showRegistrationButton: boolean
+}
+
+const storefrontAnnouncementsLocale = ref('en')
+const storefrontAnnouncements = ref<StorefrontAnnouncementSettingsCard[]>([])
+const storefrontAnnouncementDraftsByLocale = ref<Record<string, StorefrontAnnouncementSettingsCard[]>>({})
+const loadingStorefrontAnnouncements = ref(false)
+const savingStorefrontAnnouncements = ref(false)
+
+const createDefaultStorefrontMembershipAnnouncement = (locale: string): StorefrontAnnouncementSettingsCard => ({
+  id: 'membership-benefits-v1',
+  title: locale === 'zh_cn' ? '会员专属权益' : 'Member benefits',
+  description: locale === 'zh_cn'
+    ? '只需注册账号即可成为会员，购买全场商品均享 5% 折扣。随着消费升级，可享受更多折扣和权益。'
+    : 'Simply register as a user to become a member. Get 5% off all products, with higher discounts and more benefits as your spending grows.',
+  linkTo: '/resources/membershipandpoints',
+  linkLabel: locale === 'zh_cn' ? '查看会员权益' : 'View membership benefits',
+  enabled: true,
+  showRegistrationButton: true,
+})
 
 const applyTimezoneDefaults = (clearExternalConfig = false) => {
   apiSettings.time_api_default_timezone = String(apiSettings.time_api_default_timezone || '').trim() || 'Asia/Shanghai'
@@ -433,6 +469,111 @@ const fetchRefundCancellationPolicy = async () => {
     toast.error('退款取消政策内容加载失败')
   } finally {
     loadingRefundCancellationPolicy.value = false
+  }
+}
+
+const normalizeStorefrontAnnouncement = (announcement: Partial<StorefrontAnnouncementSettingsCard>): StorefrontAnnouncementSettingsCard => ({
+  id: String(announcement?.id || '').trim(),
+  title: String(announcement?.title || '').trim(),
+  description: String(announcement?.description || '').trim(),
+  linkTo: String(announcement?.linkTo || '').trim(),
+  linkLabel: String(announcement?.linkLabel || '').trim(),
+  enabled: announcement?.enabled !== false,
+  showRegistrationButton: announcement?.showRegistrationButton === true,
+})
+
+const fetchStorefrontAnnouncements = async () => {
+  const requestedLocale = storefrontAnnouncementsLocale.value
+  loadingStorefrontAnnouncements.value = true
+  try {
+    const response = await axios.get('/api/admin/settings', {
+      params: { group: 'announcements', locale: requestedLocale },
+    })
+    if (requestedLocale !== storefrontAnnouncementsLocale.value) return
+    const storedSetting = response.data?.settings?.find((setting) => setting.key === 'storefront_announcements')
+    if (!storedSetting) {
+      storefrontAnnouncements.value = ['en', 'zh_cn'].includes(requestedLocale)
+        ? [createDefaultStorefrontMembershipAnnouncement(requestedLocale)]
+        : []
+      return
+    }
+    const parsedAnnouncements: unknown = JSON.parse(storedSetting.value || '[]')
+    storefrontAnnouncements.value = Array.isArray(parsedAnnouncements)
+      ? parsedAnnouncements.map(normalizeStorefrontAnnouncement)
+      : []
+  } catch (error) {
+    if (requestedLocale !== storefrontAnnouncementsLocale.value) return
+    console.error('Failed to fetch storefront announcements:', error)
+    storefrontAnnouncements.value = []
+    toast.error('前台公告加载失败')
+  } finally {
+    if (requestedLocale === storefrontAnnouncementsLocale.value) {
+      loadingStorefrontAnnouncements.value = false
+    }
+  }
+}
+
+const changeStorefrontAnnouncementsLocale = async (locale: string) => {
+  storefrontAnnouncementDraftsByLocale.value[storefrontAnnouncementsLocale.value] = storefrontAnnouncements.value
+    .map(normalizeStorefrontAnnouncement)
+  storefrontAnnouncementsLocale.value = locale
+  const savedLocaleDraft = storefrontAnnouncementDraftsByLocale.value[locale]
+  if (savedLocaleDraft) {
+    storefrontAnnouncements.value = savedLocaleDraft.map(normalizeStorefrontAnnouncement)
+    loadingStorefrontAnnouncements.value = false
+    return
+  }
+  await fetchStorefrontAnnouncements()
+}
+
+const saveStorefrontAnnouncements = async () => {
+  if (!hasPermission('settings:edit')) return
+  const normalizedAnnouncements = storefrontAnnouncements.value.map(normalizeStorefrontAnnouncement)
+  const duplicateAnnouncementIds = normalizedAnnouncements
+    .map(announcement => announcement.id)
+    .filter((announcementId, index, ids) => !announcementId || ids.indexOf(announcementId) !== index)
+  if (duplicateAnnouncementIds.length) {
+    toast.error('公告 ID 不能为空且必须唯一')
+    return
+  }
+  if (normalizedAnnouncements.some(announcement => announcement.enabled && (!announcement.title || !announcement.description))) {
+    toast.error('请填写每条公告的标题和内容')
+    return
+  }
+  if (normalizedAnnouncements.some(announcement => announcement.linkTo && !isValidStorefrontAnnouncementLink(announcement.linkTo))) {
+    toast.error('跳转地址请填写站内路径或以 http://、https:// 开头的网址')
+    return
+  }
+
+  savingStorefrontAnnouncements.value = true
+  try {
+    const settings = [{
+      key: 'storefront_announcements',
+      value: JSON.stringify(normalizedAnnouncements),
+      type: 'json',
+      group: 'announcements',
+      locale: storefrontAnnouncementsLocale.value,
+      is_public: true,
+      description: 'Localized storefront announcement cards',
+    }]
+    await axios.post('/api/admin/settings/batch', { settings })
+    storefrontAnnouncements.value = normalizedAnnouncements
+    storefrontAnnouncementDraftsByLocale.value[storefrontAnnouncementsLocale.value] = normalizedAnnouncements
+    toast.success('公告已保存')
+  } catch (error) {
+    console.error('Failed to save storefront announcements:', error)
+    toast.error(error?.response?.data?.error || '公告保存失败')
+  } finally {
+    savingStorefrontAnnouncements.value = false
+  }
+}
+
+const isValidStorefrontAnnouncementLink = (value: string) => {
+  if (value.startsWith('/') && !value.startsWith('//')) return true
+  try {
+    return ['http:', 'https:'].includes(new URL(value).protocol)
+  } catch {
+    return false
   }
 }
 
@@ -817,6 +958,9 @@ watch(activeTab, (tab) => {
   }
   else if (tab === 'refund_cancellation') {
     fetchRefundCancellationPolicy()
+  }
+  else if (tab === 'announcements') {
+    fetchStorefrontAnnouncements()
   }
   else {
     fetchSettings(tab)

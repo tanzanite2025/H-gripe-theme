@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "वर्तमान स्तर",
       "progress": "प्रगति",
-      "viewFull": "पूर्ण सदस्यता केंद्र",
+      "viewFull": "सदस्यता केंद्र",
       "unit": "अंक",
       "progressAriaLabel": "सदस्यता स्तर की प्रगति",
       "discountRate": "छूट दर"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "खाता अनुभाग",
-      "referral": "किसी मित्र का संदर्भ लें"
+      "referral": "किसी मित्र का संदर्भ लें",
+      "points": "पॉइंट",
+      "orders": "ऑर्डर",
+      "wishlist": "इच्छा-सूची",
+      "cart": "कार्ट",
+      "addresses": "पते"
     },
     "memberTitle": "मेरा खाता",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "कार्ट खोलें",
     "cart": "कार्ट",
     "openWishlist": "विशलिस्ट खोलें",
-    "saved": "सहेजे"
+    "saved": "सहेजे",
+    "announcements": "घोषणाएँ",
+    "announcementTitle": "सदस्य लाभ",
+    "announcementDescription": "उपयोगकर्ता के रूप में पंजीकरण करते ही आप सदस्य बन जाते हैं। पंजीकरण के बाद सभी उत्पादों पर 5% की छूट पाएँ। आपकी खरीदारी बढ़ने पर आपको उच्च सदस्यता स्तर, अधिक छूट और अतिरिक्त लाभ मिलेंगे।",
+    "viewMembershipBenefits": "सदस्य लाभ देखें",
+    "markAnnouncementAsRead": "पढ़ा हुआ चिह्नित करें",
+    "closeAnnouncements": "घोषणाएँ बंद करें",
+    "unreadAnnouncements": "{count} अपठित घोषणाएँ",
+    "announcementReadStatus": "पढ़ा हुआ",
+    "announcementUnreadStatus": "अपठित",
+    "registerNow": "अभी पंजीकरण करें"
   },
   "faq": {
     "title": "अक्सर पूछे जाने वाले प्रश्न",

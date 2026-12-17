@@ -3,7 +3,7 @@
     <AdminPageHeader
       class="shrink-0"
       title="访客画像"
-      description="只读查看 Public Chat、购物车会话、邮箱、语言和粗粒度地区的统一事实源"
+      description="只读查看公共聊天、购物车会话、邮箱、语言和地区信息"
     >
       <template #actions>
         <Button
@@ -59,29 +59,29 @@
         <AdminFilterPanel class="shrink-0">
           <form class="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(260px,1fr)_140px_140px_140px_auto]" @submit.prevent="applyRiskFilters">
             <label class="block space-y-1 md:col-span-2 xl:col-span-1">
-              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+              <span class="block whitespace-nowrap text-[14px] font-black text-muted-foreground/70">搜索</span>
               <div class="relative">
                 <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
-                <Input v-model="riskFilters.search" class="h-9 pl-9" placeholder="IP hash、UA hash、国家、ID" />
+                <Input v-model="riskFilters.search" class="h-9 pl-9" placeholder="IP 哈希、浏览器哈希、国家、ID" />
               </div>
             </label>
 
-            <AdminFilterSelect v-model="riskFilters.riskLevel" label="LEVEL / 等级" :options="riskLevelOptions" />
-            <AdminFilterSelect v-model="riskFilters.dayRange" label="RANGE / 时间" :options="riskDayOptions" />
+            <AdminFilterSelect v-model="riskFilters.riskLevel" label="风险等级" :options="riskLevelOptions" />
+            <AdminFilterSelect v-model="riskFilters.dayRange" label="时间范围" :options="riskDayOptions" />
 
             <label class="block space-y-1">
-              <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">MIN SCORE / 最低分</span>
+              <span class="block whitespace-nowrap text-[14px] font-black text-muted-foreground/70">最低分数</span>
               <Input v-model="riskFilters.minRiskScore" class="h-9 font-mono" inputmode="numeric" placeholder="0" />
             </label>
 
             <label class="block space-y-1">
-              <span class="block select-none text-[14px] font-black uppercase tracking-widest text-transparent">ACTION</span>
+              <span class="block select-none whitespace-nowrap text-[14px] font-black text-transparent">操作</span>
               <div class="flex items-center gap-2">
-                <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" :disabled="riskLoading">
+                <Button type="submit" class="h-9 rounded-full px-3 text-[14px] font-black" :disabled="riskLoading">
                   <Search class="size-3.5" />
                   查询
                 </Button>
-                <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetRiskFilters">
+                <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black" @click="resetRiskFilters">
                   <RotateCcw class="size-3.5" />
                   重置
                 </Button>
@@ -289,7 +289,7 @@ const riskStatItems = computed(() => [
   { key: 'suspicious', label: '可疑', value: riskStats.value.suspicious_count || 0, icon: ShieldAlert, tone: 'coral' },
   { key: 'requests', label: '请求量', value: riskStats.value.request_count || 0, icon: Activity, tone: 'blue' },
   { key: 'invalid', label: '异常请求', value: riskStats.value.invalid_request_count || 0, icon: AlertTriangle, tone: 'amber' },
-  { key: 'bot', label: 'Bot UA', value: riskStats.value.bot_like_user_agent_count || 0, icon: Bot, tone: 'coral' },
+  { key: 'bot', label: '机器人浏览器', value: riskStats.value.bot_like_user_agent_count || 0, icon: Bot, tone: 'coral' },
   { key: 'cookie', label: '无 Cookie', value: riskStats.value.no_cookie_request_count || 0, icon: Cookie, tone: 'gray' },
   { key: 'meaningful', label: '有效动作', value: riskStats.value.meaningful_action_count || 0, icon: Activity, tone: 'green' }
 ])

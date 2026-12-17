@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Nykyinen taso",
       "progress": "Edistyminen",
-      "viewFull": "Täysi jäsenkeskus",
+      "viewFull": "Jäsenkeskus",
       "unit": "pistettä",
       "progressAriaLabel": "Jäsentason edistyminen",
       "discountRate": "Alennusprosentti"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Tiliosiot",
-      "referral": "Suosittele ystävääsi"
+      "referral": "Suosittele ystävääsi",
+      "points": "Pisteet",
+      "orders": "Tilaukset",
+      "wishlist": "Toivelista",
+      "cart": "Ostoskori",
+      "addresses": "Osoitteet"
     },
     "memberTitle": "Minun tilini",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Avaa kori",
     "cart": "Kori",
     "openWishlist": "Avaa suosikit",
-    "saved": "Tallennetut"
+    "saved": "Tallennetut",
+    "announcements": "Ilmoitukset",
+    "announcementTitle": "Jäsenedut",
+    "announcementDescription": "Rekisteröidy käyttäjäksi ja sinusta tulee jäsen. Rekisteröitymisen jälkeen saat 5 % alennuksen kaikista tuotteista. Kun kulutuksesi kasvaa, voit nousta jäsenluokissa ja saada suurempia alennuksia sekä lisää etuja.",
+    "viewMembershipBenefits": "Tutustu jäsenetuihin",
+    "markAnnouncementAsRead": "Merkitse luetuksi",
+    "closeAnnouncements": "Sulje ilmoitukset",
+    "unreadAnnouncements": "{count} lukematonta ilmoitusta",
+    "announcementReadStatus": "Luettu",
+    "announcementUnreadStatus": "Lukematon",
+    "registerNow": "Rekisteröidy nyt"
   },
   "faq": {
     "title": "Usein kysytyt kysymykset",

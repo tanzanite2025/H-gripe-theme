@@ -8,5 +8,15 @@
   "openCart": "カートを開く",
   "cart": "カート",
   "openWishlist": "お気に入りを開く",
-  "saved": "保存"
+  "saved": "保存",
+  "announcements": "お知らせ",
+  "announcementTitle": "会員特典",
+  "announcementDescription": "ユーザー登録するだけで会員になれます。登録後は全商品が5%割引になります。ご購入金額に応じて会員ランクが上がり、さらに大きな割引や特典をご利用いただけます。",
+  "viewMembershipBenefits": "会員特典を見る",
+  "markAnnouncementAsRead": "既読にする",
+  "closeAnnouncements": "お知らせを閉じる",
+  "unreadAnnouncements": "未読のお知らせ {count} 件",
+  "announcementReadStatus": "既読",
+  "announcementUnreadStatus": "未読",
+  "registerNow": "今すぐ登録"
 }

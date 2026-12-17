@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Niveau actuel",
     "progress": "Progrès",
-    "viewFull": "Centre d'adhésion complet",
+    "viewFull": "Espace membre",
     "unit": "points",
     "progressAriaLabel": "Progression du niveau d’adhésion",
     "discountRate": "Taux de remise"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Sections du compte",
-    "referral": "Parrainez un ami"
+    "referral": "Parrainez un ami",
+    "points": "Points",
+    "orders": "Commandes",
+    "wishlist": "Favoris",
+    "cart": "Panier",
+    "addresses": "Adresses"
   },
   "memberTitle": "Mon compte",
   "referral": {

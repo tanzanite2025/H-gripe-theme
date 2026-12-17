@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "当前级别",
       "progress": "进展",
-      "viewFull": "全员会员中心",
+      "viewFull": "会员中心",
       "unit": "积分",
       "progressAriaLabel": "会员等级进度",
       "discountRate": "折扣率"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "账户分区",
-      "referral": "推荐好友"
+      "referral": "推荐好友",
+      "points": "积分",
+      "orders": "订单",
+      "wishlist": "心愿单",
+      "cart": "购物车",
+      "addresses": "地址"
     },
     "memberTitle": "我的帐户",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "打开购物车",
     "cart": "购物车",
     "openWishlist": "打开心愿单",
-    "saved": "收藏"
+    "saved": "收藏",
+    "announcements": "公告",
+    "announcementTitle": "会员专属权益",
+    "announcementDescription": "只需注册成为用户即可加入会员。注册后，购买全场商品均享 5% 折扣。随着消费升级，可获得更高等级的折扣和更多会员权益。",
+    "viewMembershipBenefits": "查看会员权益",
+    "markAnnouncementAsRead": "标记为已读",
+    "closeAnnouncements": "关闭公告",
+    "unreadAnnouncements": "{count} 条未读公告",
+    "announcementReadStatus": "已读",
+    "announcementUnreadStatus": "未读",
+    "registerNow": "立即注册"
   },
   "faq": {
     "title": "常见问题",

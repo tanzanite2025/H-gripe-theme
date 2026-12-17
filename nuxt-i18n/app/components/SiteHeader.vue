@@ -63,6 +63,26 @@
 					<!-- Right Actions -->
 					<div class="site-header-actions flex items-center justify-end">
 						<!-- Search -->
+						<div class="site-header-action-cell site-header-announcement-cell">
+							<button
+								type="button"
+								class="site-header-action-button site-header-announcement-trigger"
+								:aria-label="announcementTriggerLabel"
+								:aria-expanded="isAnnouncementDialogOpen"
+								aria-haspopup="dialog"
+								@click="openAnnouncementDialog"
+							>
+								<Icon name="lucide:bell" class="site-header-announcement-trigger__icon" aria-hidden="true" />
+								<span
+									v-if="hasUnreadAnnouncement"
+									class="site-header-announcement-unread-count"
+									aria-hidden="true"
+								>
+									1
+								</span>
+							</button>
+						</div>
+
 						<div class="site-header-action-cell site-header-action-cell--search">
 							<button
 								ref="desktopContentNavigationTriggerRef"
@@ -542,6 +562,7 @@ import {
 } from '~/utils/pageSubNavigation'
 import { pageMessageNamespaces, usePageMessages } from '~/composables/usePageMessages'
 import { useProductCategories } from '~/composables/useProductCategories'
+import { useStorefrontAnnouncementReadAndDialogState } from '~/composables/useStorefrontAnnouncementReadAndDialogState'
 import { isStorefrontMobileUserAgent } from '~/utils/storefrontLoadingPolicy'
 import localeManifest from '~/i18n/locales.manifest'
 import {
@@ -876,6 +897,14 @@ const handleHeaderWheelsetRimAndHubFilterSubmit = async (payload: ShopSearchPayl
 
 // Language Switcher
 const { locale, locales, setLocale, t, te } = useI18n() as any
+const {
+  isAnnouncementDialogOpen,
+  hasUnreadAnnouncement,
+  openAnnouncementDialog,
+} = useStorefrontAnnouncementReadAndDialogState()
+const announcementTriggerLabel = computed(() => hasUnreadAnnouncement.value
+  ? `${t('dockMenu.announcements')}: ${t('dockMenu.unreadAnnouncements', { count: 1 })}`
+  : String(t('dockMenu.announcements')))
 const brandHomeLabel = computed(() => t('breadcrumbs.home', 'Home') as string)
 const localePath = useLocalePath()
 const router = useRouter()
@@ -2498,12 +2527,12 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 }
 
 .site-header-actions {
-	--site-header-action-width: 4.5rem;
+	--site-header-action-width: 3.4rem;
 	--site-header-action-height: 2.25rem;
 	--site-header-action-icon-size: 1.375rem;
 	display: flex;
 	align-items: center;
-	gap: 0.38rem !important;
+	gap: 0.2rem !important;
 }
 
 .site-header-action-cell {
@@ -2677,6 +2706,34 @@ const currentLocaleFlagSrc = computed(() => flagSrc(currentLocale.value))
 	flex: 0 0 var(--site-header-action-icon-size);
 	margin: 0;
 	animation: site-header-search-nudge 30s ease-in-out infinite;
+}
+
+.site-header-announcement-trigger__icon {
+	width: var(--site-header-action-icon-size);
+	height: var(--site-header-action-icon-size);
+	flex: 0 0 var(--site-header-action-icon-size);
+	margin: 0;
+}
+
+.site-header-announcement-trigger {
+	overflow: visible;
+}
+
+.site-header-announcement-unread-count {
+	position: absolute;
+	top: 0;
+	inset-inline-start: calc(50% + 0.45rem);
+	min-width: 1.1rem;
+	padding: 0 0.2rem;
+	border: 1px solid var(--tz-card-surface);
+	border-radius: 9999px;
+	background: #b91c1c;
+	color: #fff;
+	font-size: 0.6875rem;
+	font-weight: 700;
+	line-height: 1rem;
+	text-align: center;
+	pointer-events: none;
 }
 
 .site-header-search-trigger[aria-expanded='true'] .site-header-search-trigger__icon {

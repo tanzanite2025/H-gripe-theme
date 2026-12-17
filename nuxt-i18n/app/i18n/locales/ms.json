@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Tahap semasa",
       "progress": "Kemajuan",
-      "viewFull": "Pusat keahlian penuh",
+      "viewFull": "Pusat keahlian",
       "unit": "mata",
       "progressAriaLabel": "Kemajuan tahap keahlian",
       "discountRate": "Kadar diskaun"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Bahagian akaun",
-      "referral": "Rujuk kawan"
+      "referral": "Rujuk kawan",
+      "points": "Mata",
+      "orders": "Pesanan",
+      "wishlist": "Senarai hajat",
+      "cart": "Troli",
+      "addresses": "Alamat"
     },
     "memberTitle": "akaun saya",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Buka troli",
     "cart": "Troli",
     "openWishlist": "Buka wishlist",
-    "saved": "Disimpan"
+    "saved": "Disimpan",
+    "announcements": "Pengumuman",
+    "announcementTitle": "Faedah ahli",
+    "announcementDescription": "Anda hanya perlu mendaftar sebagai pengguna untuk menjadi ahli. Selepas mendaftar, nikmati diskaun 5% untuk semua produk. Apabila perbelanjaan meningkat, tahap keahlian anda naik dan anda mendapat diskaun lebih tinggi serta lebih banyak faedah.",
+    "viewMembershipBenefits": "Lihat faedah keahlian",
+    "markAnnouncementAsRead": "Tandakan sebagai dibaca",
+    "closeAnnouncements": "Tutup pengumuman",
+    "unreadAnnouncements": "{count} pengumuman belum dibaca",
+    "announcementReadStatus": "Dibaca",
+    "announcementUnreadStatus": "Belum dibaca",
+    "registerNow": "Daftar sekarang"
   },
   "faq": {
     "title": "Soalan Lazim",

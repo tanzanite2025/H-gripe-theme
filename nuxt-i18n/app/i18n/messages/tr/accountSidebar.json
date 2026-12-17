@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Mevcut seviye",
     "progress": "İlerleme",
-    "viewFull": "Tam üyelik merkezi",
+    "viewFull": "Üyelik merkezi",
     "unit": "puan",
     "progressAriaLabel": "Üyelik seviyesi ilerlemesi",
     "discountRate": "İndirim oranı"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Hesap bölümleri",
-    "referral": "Bir arkadaşınıza tavsiye edin"
+    "referral": "Bir arkadaşınıza tavsiye edin",
+    "points": "Puanlar",
+    "orders": "Siparişler",
+    "wishlist": "İstek listesi",
+    "cart": "Sepet",
+    "addresses": "Adresler"
   },
   "memberTitle": "Hesabım",
   "referral": {

@@ -1,0 +1,2 @@
+-- FAQ rows removed by migration 513 cannot be restored because they no longer
+-- belong to a storefront route and this migration does not create a backup.

@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Livello attuale",
     "progress": "Progresso",
-    "viewFull": "Centro di appartenenza completo",
+    "viewFull": "Centro membri",
     "unit": "punti",
     "progressAriaLabel": "Avanzamento del livello di iscrizione",
     "discountRate": "Tasso di sconto"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Sezioni del conto",
-    "referral": "Invita un amico"
+    "referral": "Invita un amico",
+    "points": "Punti",
+    "orders": "Ordini",
+    "wishlist": "Lista dei desideri",
+    "cart": "Carrello",
+    "addresses": "Indirizzi"
   },
   "memberTitle": "Il mio conto",
   "referral": {

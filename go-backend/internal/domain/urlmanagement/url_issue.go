@@ -16,6 +16,7 @@ const (
 	URLIssueTypePathCollision          = "path_collision"
 	URLIssueTypeStaleRoute             = "stale_route"
 	URLIssueTypeCheckError             = "check_error"
+	URLIssueTypeUnchecked              = "unchecked"
 
 	URLIssueSeverityLow      = "low"
 	URLIssueSeverityMedium   = "medium"

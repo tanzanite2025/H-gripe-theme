@@ -29,19 +29,8 @@
           >
             {{ storefrontHref(selectedEntry.path) }}
           </a>
- <div class="flex shrink-0 gap-2">
+ <div v-if="canCreateMigrationRedirect" class="flex shrink-0 gap-2">
             <Button variant="outline" size="sm" as-child>
-              <a :href="storefrontHref(selectedEntry.path)" target="_blank" rel="noreferrer">
- <ExternalLink class="size-3.5" />
-                打开前台
-              </a>
-            </Button>
-            <Button
-              v-if="canCreateMigrationRedirect"
-              variant="outline"
-              size="sm"
-              as-child
-            >
               <RouterLink :to="{ name: 'URLRedirects', query: { source_path: selectedEntry.path } }">
  <GitBranch class="size-3.5" />
                 迁移重定向
@@ -161,7 +150,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { ExternalLink, GitBranch } from '@lucide/vue'
+import { GitBranch } from '@lucide/vue'
 import AdminPagination from '@/components/admin/AdminPagination.vue'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
 import { Button } from '@/components/ui/button'

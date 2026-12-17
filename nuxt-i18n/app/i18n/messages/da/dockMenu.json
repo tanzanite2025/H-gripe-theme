@@ -8,5 +8,15 @@
   "openCart": "Åbn kurv",
   "cart": "Kurv",
   "openWishlist": "Åbn ønskeliste",
-  "saved": "Gemt"
+  "saved": "Gemt",
+  "announcements": "Meddelelser",
+  "announcementTitle": "Medlemsfordele",
+  "announcementDescription": "Du skal blot registrere dig som bruger for at blive medlem. Efter registreringen får du 5 % rabat på alle produkter. Jo mere du bruger, desto højere medlemsniveau og flere fordele får du.",
+  "viewMembershipBenefits": "Se medlemsfordele",
+  "markAnnouncementAsRead": "Markér som læst",
+  "closeAnnouncements": "Luk meddelelser",
+  "unreadAnnouncements": "{count} ulæste meddelelser",
+  "announcementReadStatus": "Læst",
+  "announcementUnreadStatus": "Ulæst",
+  "registerNow": "Registrer nu"
 }

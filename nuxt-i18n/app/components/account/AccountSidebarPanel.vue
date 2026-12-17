@@ -8,7 +8,7 @@
         <h2>
           {{ isAuthenticated ? displayName : t('accountSidebar.guestTitle', 'Sign in to continue') }}
         </h2>
-        <p>
+        <p :class="{ 'account-sidebar__member-subtitle': isAuthenticated }">
           {{ isAuthenticated
             ? t('accountSidebar.memberSubtitle', 'Points, wishlist, cart and checkout details are grouped here.')
             : t('accountSidebar.guestSubtitle', 'This Dock entry is now reserved for your personal account area.') }}
@@ -67,9 +67,6 @@
           :points="pointsNumber"
           :tier-info="tierInfo"
           :level-discounts="levelDiscounts"
-          :loading="membershipLoading"
-          @refresh="refreshData"
-          @close="closeSidebar"
         />
 
         <LazyAccountOrdersTab
@@ -104,6 +101,16 @@
           :active="activeTab === 'referral'"
         />
       </div>
+
+      <footer class="account-sidebar__actions">
+        <button type="button" :disabled="membershipLoading" @click="refreshData">
+          <Icon name="lucide:refresh-cw" :class="{ 'account-sidebar__refresh-spin': membershipLoading }" />
+          <span>{{ membershipLoading ? t('common.loading', 'Loading...') : t('accountSidebar.actions.refresh', 'Refresh') }}</span>
+        </button>
+        <NuxtLink :to="localePath('/resources/membershipandpoints')" @click="closeAccountSidebarForMembershipNavigation">
+          {{ t('accountSidebar.points.viewFull', 'Membership center') }}
+        </NuxtLink>
+      </footer>
     </template>
 
     <LazyAuthModal
@@ -119,16 +126,19 @@
 
 <script setup lang="ts">
 import { computed, inject, onMounted, ref, watch } from 'vue'
-import { useI18n } from '#imports'
+import { useI18n, useLocalePath } from '#imports'
 import AccountLoginPrompt from '~/components/account/AccountLoginPrompt.vue'
 import { useAuth } from '~/composables/useAuth'
 import { useCart } from '~/composables/useCart'
 import { useMembership } from '~/composables/useMembership'
+import { useOverlayBackStack } from '~/composables/useOverlayBackStack'
 import { useWishlist } from '~/composables/useWishlist'
 
 type AccountTabId = 'points' | 'orders' | 'wishlist' | 'cart' | 'addresses' | 'referral'
 
 const { t } = useI18n()
+const localePath = useLocalePath()
+const overlayBackStack = useOverlayBackStack()
 const auth = useAuth()
 const { cartCount } = useCart()
 const { items: wishlistItems, loadWishlist } = useWishlist()
@@ -175,6 +185,10 @@ const displayName = computed(() => {
 
 const closeSidebar = () => {
   sidePanel.closeLeft?.()
+}
+
+const closeAccountSidebarForMembershipNavigation = () => {
+  void overlayBackStack.close('account-sidebar', 'navigate')
 }
 
 const openAuthForm = (mode: 'login' | 'register') => {
@@ -315,6 +329,7 @@ watch(
   color: var(--tz-text-muted);
   font-size: var(--tz-type-micro-label);
   font-weight: 750;
+  overflow-wrap: anywhere;
 }
 
 .account-sidebar__stats strong {
@@ -325,25 +340,28 @@ watch(
 }
 
 .account-sidebar__tabs {
-  display: grid;
+  display: flex;
   flex: 0 0 auto;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 0.42rem;
+  overflow-x: auto;
+  overflow-y: hidden;
   border-radius: 1.25rem;
   border: 1px solid var(--tz-border-subtle);
   background: var(--tz-input-surface);
   padding: 0.35rem;
+  scrollbar-width: thin;
 }
 
 .account-sidebar__tab {
   display: inline-flex;
-  min-width: 0;
+  flex: 1 0 auto;
   min-height: 2.35rem;
   align-items: center;
   justify-content: center;
   gap: 0.35rem;
   border-radius: 0.95rem;
   color: var(--tz-text-secondary);
+  padding-inline: 0.75rem;
   font-size: var(--tz-type-micro-label);
   font-weight: 850;
   transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease;
@@ -356,8 +374,6 @@ watch(
 }
 
 .account-sidebar__tab span {
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
 }
 
@@ -383,6 +399,64 @@ watch(
   background: rgba(160, 160, 160, 0.5);
 }
 
+.account-sidebar__actions {
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  border-top: 1px solid var(--tz-border-subtle);
+  padding-top: 0.75rem;
+}
+
+.account-sidebar__actions button,
+.account-sidebar__actions a {
+  display: inline-flex;
+  min-width: 0;
+  min-height: var(--tz-pill-button-min-height);
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  padding: var(--tz-pill-button-padding-block) 0.65rem;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: var(--tz-pill-button-line-height);
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.account-sidebar__actions button {
+  border: 1px solid var(--tz-border-strong);
+  background: var(--tz-surface-subtle);
+  color: var(--tz-text-primary);
+}
+
+.account-sidebar__actions button:disabled {
+  opacity: 0.68;
+}
+
+.account-sidebar__actions a {
+  background: var(--tz-site-accent);
+  color: #ffffff;
+}
+
+.account-sidebar__actions :deep(svg) {
+  width: 1rem;
+  height: 1rem;
+  flex: 0 0 auto;
+}
+
+.account-sidebar__refresh-spin {
+  animation: account-sidebar-refresh-spin 0.85s linear infinite;
+}
+
+@keyframes account-sidebar-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 @media (min-width: 768px) {
   .account-sidebar {
     padding-inline: 0.25rem;
@@ -390,16 +464,16 @@ watch(
 }
 
 @media (max-width: 520px) {
+  .account-sidebar__member-subtitle {
+    display: none;
+  }
+
   .account-sidebar__hero {
     flex-direction: column;
   }
 
   .account-sidebar__logout {
     align-self: flex-start;
-  }
-
-  .account-sidebar__tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 </style>

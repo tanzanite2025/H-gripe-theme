@@ -65,6 +65,8 @@ func TestReconcileStorefrontRoutesRepairsPathsCreatesShellsAndPreservesContent(t
 	})
 	require.NoError(t, err)
 	require.Greater(t, summary.Created, 0)
+	assert.Equal(t, 2, summary.DeletedPages)
+	assert.Equal(t, 0, summary.DeletedFAQs)
 
 	var repaired faq.FAQPage
 	require.NoError(t, db.Where("page_id = ? AND locale = ?", legacy.PageID, "en").First(&repaired).Error)
@@ -83,15 +85,11 @@ func TestReconcileStorefrontRoutesRepairsPathsCreatesShellsAndPreservesContent(t
 	require.Len(t, pageData.Items, 1)
 	assert.Equal(t, "Keep answer", pageData.Items[0].Question)
 
-	var stalePage faq.FAQPage
-	require.NoError(t, db.Where("page_id = ? AND locale = ?", stale.PageID, "en").First(&stalePage).Error)
-	assert.Equal(t, FAQRouteStatusStale, stalePage.RouteStatus)
-	_, err = service.GetPublicPageDataByRoutePath(stalePage.RoutePath, "en")
-	assert.ErrorIs(t, err, ErrFAQNotFound)
-
-	var missingPage faq.FAQPage
-	require.NoError(t, db.Where("page_id = ? AND locale = ?", missing.PageID, "en").First(&missingPage).Error)
-	assert.Equal(t, FAQRouteStatusMissing, missingPage.RouteStatus)
+	var deletedPage faq.FAQPage
+	err = db.Where("page_id = ? AND locale = ?", stale.PageID, "en").First(&deletedPage).Error
+	assert.ErrorIs(t, err, gorm.ErrRecordNotFound)
+	err = db.Where("page_id = ? AND locale = ?", missing.PageID, "en").First(&deletedPage).Error
+	assert.ErrorIs(t, err, gorm.ErrRecordNotFound)
 
 	secondSummary, err := service.ReconcileStorefrontRoutes(context.Background(), seodomain.StorefrontRouteManifest{
 		Version: "test-manifest",
@@ -104,7 +102,6 @@ func TestReconcileStorefrontRoutesRepairsPathsCreatesShellsAndPreservesContent(t
 	assert.Zero(t, secondSummary.Updated)
 	assert.Zero(t, secondSummary.Stale)
 
-	var missingPageAfterSecondSync faq.FAQPage
-	require.NoError(t, db.Where("page_id = ? AND locale = ?", missing.PageID, "en").First(&missingPageAfterSecondSync).Error)
-	assert.Equal(t, FAQRouteStatusMissing, missingPageAfterSecondSync.RouteStatus)
+	assert.Zero(t, secondSummary.DeletedPages)
+	assert.Zero(t, secondSummary.DeletedFAQs)
 }

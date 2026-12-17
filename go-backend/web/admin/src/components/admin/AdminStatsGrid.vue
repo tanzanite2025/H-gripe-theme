@@ -9,14 +9,22 @@
     ]"
     aria-label="页面统计"
   >
-    <div
+    <component
       v-for="item in items"
       :key="item.key || item.label"
+      :is="item.onClick ? 'button' : 'div'"
+      :type="item.onClick ? 'button' : undefined"
+      :disabled="item.onClick ? item.disabled : undefined"
+      :aria-label="item.onClick ? `${item.label} ${item.value}，${item.actionLabel || '点击查看'}` : undefined"
+      :title="item.onClick ? item.actionLabel : undefined"
       :class="[
-        'group relative flex min-h-14 items-center justify-between overflow-hidden rounded-lg border border-dashed border-border/80 bg-card text-card-foreground shadow-xs transition-all hover:border-primary/40',
+        'group relative flex min-h-14 items-center justify-between overflow-hidden rounded-lg border border-dashed border-border/80 bg-card text-card-foreground text-left shadow-xs transition-all hover:border-primary/40',
         compact ? 'gap-2 px-2.5 py-2' : 'gap-3 px-3 py-2.5',
-        twoColumnMobileLayout && 'max-sm:items-start max-sm:px-2.5 max-sm:py-2'
+        twoColumnMobileLayout && 'max-sm:items-start max-sm:px-2.5 max-sm:py-2',
+        item.onClick && 'cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+        item.onClick && item.disabled && 'cursor-wait opacity-60'
       ]"
+      @click="item.onClick?.()"
     >
       <div :class="['relative z-10 flex min-w-0 flex-1 items-baseline', compact ? 'gap-1.5' : 'gap-2', twoColumnMobileLayout && 'max-sm:flex-col max-sm:items-stretch max-sm:gap-1']">
         <span :class="['min-w-0 truncate text-[14px] font-black uppercase tracking-widest text-muted-foreground/60', twoColumnMobileLayout && 'max-sm:whitespace-normal max-sm:pe-7 max-sm:tracking-normal']">{{ item.label }}</span>
@@ -34,7 +42,7 @@
       >
         <component :is="item.icon" :class="compact ? 'size-3.5' : 'size-4'" />
       </span>
-    </div>
+    </component>
   </section>
 </template>
 
@@ -49,6 +57,9 @@ interface AdminStatItem {
   value: string | number
   icon?: Component
   tone?: string
+  onClick?: () => void
+  disabled?: boolean
+  actionLabel?: string
 }
 
 defineProps<{

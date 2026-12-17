@@ -40,7 +40,7 @@
             </VisitorProfileDetailField>
             <VisitorProfileDetailField label="质量评分">Q{{ selectedProfile.profile_quality_score || 0 }}</VisitorProfileDetailField>
             <VisitorProfileDetailField label="邮箱" class="col-span-2">{{ selectedProfile.email || '未采集' }}</VisitorProfileDetailField>
-            <VisitorProfileDetailField label="邮箱来源" class="col-span-2">{{ selectedProfile.email_source || 'not_captured' }}</VisitorProfileDetailField>
+            <VisitorProfileDetailField label="邮箱来源" class="col-span-2">{{ selectedProfile.email_source || '未采集' }}</VisitorProfileDetailField>
           </dl>
         </section>
 
@@ -54,7 +54,7 @@
               {{ selectedProfile.cart_session_id || '未绑定' }}
             </VisitorProfileCollectionFact>
             <VisitorProfileCollectionFact label="语言 / 来源" :active="Boolean(selectedProfile.locale)">
-              {{ selectedProfile.locale || '未采集' }} / {{ selectedProfile.locale_source || 'not_captured' }}
+              {{ selectedProfile.locale || '未采集' }} / {{ selectedProfile.locale_source || '未采集' }}
             </VisitorProfileCollectionFact>
           </div>
         </section>
@@ -109,7 +109,7 @@
               >
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <span class="break-all font-mono text-[14px] font-bold text-rose-800 dark:text-rose-100">
-                    #{{ rule.id }} · {{ rule.cidr || 'unknown-cidr' }}
+                    #{{ rule.id }} · {{ rule.cidr || '未知 CIDR' }}
                   </span>
                   <span class="shrink-0 text-[14px] text-muted-foreground">
                     {{ rule.expires_at ? `到期：${formatDate(rule.expires_at)}` : '持续有效' }}
@@ -125,7 +125,7 @@
               <div class="min-w-0">
                 <p class="font-black text-amber-800 dark:text-amber-200">当前 IP 实际命中规则 #{{ selectedProfile.ip_block_match.id }}</p>
                 <p class="mt-1 break-all font-mono text-[14px] text-amber-900/80 dark:text-amber-100/80">
-                  {{ selectedProfile.ip_block_match.cidr || 'unknown-cidr' }}
+                  {{ selectedProfile.ip_block_match.cidr || '未知 CIDR' }}
                 </p>
                 <p class="mt-1 text-[14px] text-muted-foreground">
                   来源：{{ sourceLabel(selectedProfile.ip_block_match.source) }}
@@ -202,7 +202,7 @@
         </DialogHeader>
 
         <div v-if="selectedProfile" class="rounded-xl border border-border/70 bg-muted/30 p-3 text-[14px]">
-          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">TARGET</p>
+          <p class="text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">目标</p>
           <p class="mt-1 break-all font-mono font-bold text-foreground">{{ selectedProfile.ip_address }}</p>
         </div>
 

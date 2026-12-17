@@ -19,14 +19,16 @@ const (
 )
 
 // FAQRouteSyncSummary is returned by startup, admin and URL-catalog syncs.
-// Reconciliation is metadata-only for existing FAQ pages and never edits FAQ
-// answers or editorial page text.
+// Pages absent from the current storefront route manifest are removed together
+// with their FAQ rows.
 type FAQRouteSyncSummary struct {
 	ManifestVersion string `json:"manifest_version"`
 	Total           int    `json:"total"`
 	Created         int    `json:"created"`
 	Updated         int    `json:"updated"`
 	Stale           int    `json:"stale"`
+	DeletedPages    int    `json:"deleted_pages"`
+	DeletedFAQs     int    `json:"deleted_faqs"`
 }
 
 // ReconcileStorefrontRoutes makes faq_pages follow the current Nuxt route
@@ -60,8 +62,10 @@ func (s *FAQService) ReconcileStorefrontRoutes(ctx context.Context, manifest seo
 		Created:         stats.Created,
 		Updated:         stats.Updated,
 		Stale:           stats.Stale,
+		DeletedPages:    stats.DeletedPages,
+		DeletedFAQs:     stats.DeletedFAQs,
 	}
-	if stats.Created > 0 || stats.Updated > 0 || stats.Stale > 0 {
+	if stats.Created > 0 || stats.Updated > 0 || stats.Stale > 0 || stats.DeletedPages > 0 || stats.DeletedFAQs > 0 {
 		s.notifyStorefrontContentChange("FAQ route reconciliation")
 	}
 	return summary, nil

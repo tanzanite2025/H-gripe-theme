@@ -56,7 +56,7 @@
       "progress": "Progress",
       "progressAriaLabel": "Membership progress",
       "discountRate": "Discount rate",
-      "viewFull": "Full membership center"
+      "viewFull": "Membership center"
     },
     "kicker": "Account Hub",
     "guestTitle": "Sign in to continue",
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Account sections",
-      "referral": "Refer a friend"
+      "referral": "Refer a friend",
+      "points": "Points",
+      "orders": "Orders",
+      "wishlist": "Wishlist",
+      "cart": "Cart",
+      "addresses": "Addresses"
     },
     "memberTitle": "My account",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Open cart",
     "cart": "Cart",
     "openWishlist": "Open wishlist",
-    "saved": "Saved"
+    "saved": "Saved",
+    "announcements": "Announcements",
+    "announcementTitle": "Member benefits",
+    "announcementDescription": "Simply register as a user to become a member. After registering, get 5% off all products. As you spend more, you can move up membership tiers and unlock higher discounts and more benefits.",
+    "viewMembershipBenefits": "View membership benefits",
+    "markAnnouncementAsRead": "Mark as read",
+    "closeAnnouncements": "Close announcements",
+    "unreadAnnouncements": "{count} unread announcements",
+    "announcementReadStatus": "Read",
+    "announcementUnreadStatus": "Unread",
+    "registerNow": "Register now"
   },
   "faq": {
     "title": "Frequently Asked Questions",

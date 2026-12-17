@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Huidig niveau",
       "progress": "Vooruitgang",
-      "viewFull": "Volledig lidmaatschapscentrum",
+      "viewFull": "Ledencentrum",
       "unit": "punten",
       "progressAriaLabel": "Voortgang van lidmaatschapsniveau",
       "discountRate": "Kortingspercentage"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Accountsecties",
-      "referral": "Verwijs een vriend"
+      "referral": "Verwijs een vriend",
+      "points": "Punten",
+      "orders": "Bestellingen",
+      "wishlist": "Verlanglijst",
+      "cart": "Winkelwagen",
+      "addresses": "Adressen"
     },
     "memberTitle": "Mijn rekening",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Winkelwagen openen",
     "cart": "Wagen",
     "openWishlist": "Verlanglijst openen",
-    "saved": "Bewaard"
+    "saved": "Bewaard",
+    "announcements": "Aankondigingen",
+    "announcementTitle": "Ledenvoordelen",
+    "announcementDescription": "Registreer je eenvoudig als gebruiker om lid te worden. Na registratie ontvang je 5% korting op alle producten. Naarmate je meer uitgeeft, kun je een hoger niveau bereiken en profiteren van hogere kortingen en meer voordelen.",
+    "viewMembershipBenefits": "Bekijk ledenvoordelen",
+    "markAnnouncementAsRead": "Markeren als gelezen",
+    "closeAnnouncements": "Aankondigingen sluiten",
+    "unreadAnnouncements": "{count} ongelezen aankondigingen",
+    "announcementReadStatus": "Gelezen",
+    "announcementUnreadStatus": "Ongelezen",
+    "registerNow": "Nu registreren"
   },
   "faq": {
     "title": "Veelgestelde vragen",

@@ -53,7 +53,7 @@
     "points": {
       "currentLevel": "Nivel actual",
       "progress": "Progreso",
-      "viewFull": "Centro de membresía completo",
+      "viewFull": "Centro de membresía",
       "unit": "puntos",
       "progressAriaLabel": "Progreso del nivel de membresía",
       "discountRate": "Porcentaje de descuento"
@@ -69,7 +69,12 @@
     },
     "tabs": {
       "ariaLabel": "Secciones de cuenta",
-      "referral": "Recomendar a un amigo"
+      "referral": "Recomendar a un amigo",
+      "points": "Puntos",
+      "orders": "Pedidos",
+      "wishlist": "Lista de deseos",
+      "cart": "Carrito",
+      "addresses": "Direcciones"
     },
     "memberTitle": "mi cuenta",
     "referral": {
@@ -884,7 +889,17 @@
     "openCart": "Abrir carrito",
     "cart": "Carrito",
     "openWishlist": "Abrir favoritos",
-    "saved": "Guardado"
+    "saved": "Guardado",
+    "announcements": "Anuncios",
+    "announcementTitle": "Beneficios para miembros",
+    "announcementDescription": "Solo tienes que registrarte como usuario para convertirte en miembro. Después de registrarte, obtén un 5 % de descuento en todos los productos. A medida que aumenten tus compras, podrás subir de nivel y conseguir mayores descuentos y más beneficios.",
+    "viewMembershipBenefits": "Ver beneficios de membresía",
+    "markAnnouncementAsRead": "Marcar como leído",
+    "closeAnnouncements": "Cerrar anuncios",
+    "unreadAnnouncements": "{count} anuncios sin leer",
+    "announcementReadStatus": "Leído",
+    "announcementUnreadStatus": "No leído",
+    "registerNow": "Registrarse ahora"
   },
   "faq": {
     "title": "Preguntas Frecuentes",

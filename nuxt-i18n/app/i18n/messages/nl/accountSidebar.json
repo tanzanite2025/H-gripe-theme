@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Huidig niveau",
     "progress": "Vooruitgang",
-    "viewFull": "Volledig lidmaatschapscentrum",
+    "viewFull": "Ledencentrum",
     "unit": "punten",
     "progressAriaLabel": "Voortgang van lidmaatschapsniveau",
     "discountRate": "Kortingspercentage"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Accountsecties",
-    "referral": "Verwijs een vriend"
+    "referral": "Verwijs een vriend",
+    "points": "Punten",
+    "orders": "Bestellingen",
+    "wishlist": "Verlanglijst",
+    "cart": "Winkelwagen",
+    "addresses": "Adressen"
   },
   "memberTitle": "Mijn rekening",
   "referral": {

@@ -27,22 +27,12 @@
         <strong>{{ discountText }}</strong>
       </div>
     </div>
-
-    <div class="points-actions">
-      <button type="button" @click="$emit('refresh')" :disabled="loading">
-        <Icon name="lucide:refresh-cw" :class="{ 'points-actions__spin': loading }" />
-        {{ loading ? t('common.loading', 'Loading...') : t('accountSidebar.actions.refresh', 'Refresh') }}
-      </button>
-<NuxtLink :to="localePath('/resources/membershipandpoints')" @click="$emit('close')">
-        {{ t('accountSidebar.points.viewFull', 'Full membership center') }}
-      </NuxtLink>
-    </div>
   </section>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue'
-import { useI18n, useLocalePath } from '#imports'
+import { useI18n } from '#imports'
 
 const props = withDefaults(defineProps<{
   levelName?: string
@@ -51,20 +41,12 @@ const props = withDefaults(defineProps<{
   levelDiscounts?: {
     discountRate?: number
   }
-  loading?: boolean
 }>(), {
   levelName: '—',
   points: 0,
-  loading: false,
 })
 
-defineEmits<{
-  (event: 'refresh'): void
-  (event: 'close'): void
-}>()
-
 const { t } = useI18n()
-const localePath = useLocalePath()
 
 const pointsNumber = computed(() => Number(props.points || 0))
 const progressPct = computed(() => Math.max(0, Math.min(100, Number(props.tierInfo?.pct ?? 0))))
@@ -195,57 +177,6 @@ const discountText = computed(() => `${formatBenefitNumber(Number(props.levelDis
   color: var(--tz-text-primary);
   font-size: 1.05rem;
   font-weight: 850;
-}
-
-.points-actions {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.65rem;
-}
-
-.points-actions button,
-.points-actions a {
-  display: inline-flex;
-  min-height: var(--tz-pill-button-min-height);
-  align-items: center;
-  justify-content: center;
-  gap: 0.45rem;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 800;
-  text-decoration: none;
-  line-height: var(--tz-pill-button-line-height);
-  padding-block: var(--tz-pill-button-padding-block);
-}
-
-.points-actions button {
-  border: 1px solid var(--tz-border-strong);
-  background: var(--tz-surface-subtle);
-  color: var(--tz-text-primary);
-}
-
-.points-actions button:disabled {
-  opacity: 0.68;
-}
-
-.points-actions a {
-  background: var(--tz-site-accent);
-  color: #ffffff;
-}
-
-.points-actions svg {
-  width: 1rem;
-  height: 1rem;
-}
-
-.points-actions__spin {
-  animation: points-spin 0.85s linear infinite;
-}
-
-@keyframes points-spin {
-  to {
-    transform: rotate(360deg);
-  }
 }
 </style>
 

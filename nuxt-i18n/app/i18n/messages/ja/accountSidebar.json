@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "現在のレベル",
     "progress": "進捗状況",
-    "viewFull": "完全会員制センター",
+    "viewFull": "会員センター",
     "unit": "ポイント",
     "progressAriaLabel": "会員ランクの進捗",
     "discountRate": "割引率"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "アカウントセクション",
-    "referral": "友達を紹介する"
+    "referral": "友達を紹介する",
+    "points": "ポイント",
+    "orders": "注文",
+    "wishlist": "お気に入り",
+    "cart": "カート",
+    "addresses": "住所"
   },
   "memberTitle": "私のアカウント",
   "referral": {

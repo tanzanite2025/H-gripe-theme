@@ -1112,6 +1112,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '商业爬虫防护', permission: 'settings:view' }
       },
       {
+        path: 'settings/announcements',
+        name: 'SettingsAnnouncements',
+        component: () => import('@/views/Settings.vue'),
+        meta: { title: '前台公告', permission: 'settings:view' }
+      },
+      {
         path: 'audit-logs',
         name: 'AuditLogs',
         component: () => import('@/views/AuditLogs.vue'),

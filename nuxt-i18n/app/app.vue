@@ -18,6 +18,13 @@
       </template>
     </SidePanel>
 
+    <StorefrontAnnouncementDialog />
+    <LazyAuthModal
+      v-if="isRegistrationDialogOpen"
+      v-model="isRegistrationDialogOpen"
+      default-mode="register"
+    />
+
     <StorefrontClientOverlaysDeferred />
     
     <!-- Cookie 同意弹窗 -->
@@ -31,6 +38,11 @@ import { useHead, useI18n, useRequestURL, useRuntimeConfig } from '#imports'
 import EmbeddedMobileBrowserCompatibilityBanner from '~/components/EmbeddedMobileBrowserCompatibilityBanner.vue'
 import SiteHeader from '~/components/SiteHeader.vue'
 import SidePanel from '~/components/SidePanel.vue'
+import StorefrontAnnouncementDialog from '~/components/StorefrontAnnouncementDialog.vue'
+import {
+  loadStorefrontAnnouncementSettings,
+  useStorefrontAnnouncementReadAndDialogState,
+} from '~/composables/useStorefrontAnnouncementReadAndDialogState'
 import { useAuth } from '~/composables/useAuth'
 import { useProductCategories } from '~/composables/useProductCategories'
 import { useSiteSettings } from '~/composables/usePublicSettings'
@@ -52,6 +64,8 @@ import {
 } from '~/utils/storefrontFonts'
 
 const auth = useAuth()
+await loadStorefrontAnnouncementSettings()
+const { isRegistrationDialogOpen } = useStorefrontAnnouncementReadAndDialogState()
 scheduleStorefrontChatUnreadCountUpdates(() => auth.user.value?.id, auth.request)
 const runtimeConfig = useRuntimeConfig()
 const requestUrl = useRequestURL()

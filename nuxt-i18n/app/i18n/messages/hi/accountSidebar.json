@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "वर्तमान स्तर",
     "progress": "प्रगति",
-    "viewFull": "पूर्ण सदस्यता केंद्र",
+    "viewFull": "सदस्यता केंद्र",
     "unit": "अंक",
     "progressAriaLabel": "सदस्यता स्तर की प्रगति",
     "discountRate": "छूट दर"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "खाता अनुभाग",
-    "referral": "किसी मित्र का संदर्भ लें"
+    "referral": "किसी मित्र का संदर्भ लें",
+    "points": "पॉइंट",
+    "orders": "ऑर्डर",
+    "wishlist": "इच्छा-सूची",
+    "cart": "कार्ट",
+    "addresses": "पते"
   },
   "memberTitle": "मेरा खाता",
   "referral": {

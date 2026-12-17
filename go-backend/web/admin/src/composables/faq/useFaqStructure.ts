@@ -146,10 +146,17 @@ export function useFaqStructure({ languages, defaultLocale, onChanged }: UseFaqS
   }
 
   const syncStorefrontRoutes = async (): Promise<void> => {
+    if (!window.confirm('同步会读取当前前台路由清单，并永久删除前台已不存在的 FAQ 页面及其 FAQ。当前前台仍存在的 FAQ 不会修改。确定继续吗？')) {
+      return
+    }
     try {
-      await faqAdminApi.syncRoutes()
+      const result = await faqAdminApi.syncRoutes() as {
+        faq?: { deleted_pages?: number; deleted_faqs?: number }
+      }
       await refreshFAQStructure()
-      toast.success('前台路由与 FAQ 页面已同步')
+      const deletedPages = Number(result.faq?.deleted_pages || 0)
+      const deletedFAQs = Number(result.faq?.deleted_faqs || 0)
+      toast.success(`前台路由已同步，已删除 ${deletedPages} 个失效页面和 ${deletedFAQs} 条 FAQ`)
     } catch (error) {
       console.error('Failed to sync storefront FAQ routes:', error)
       toast.error('前台路由同步失败')

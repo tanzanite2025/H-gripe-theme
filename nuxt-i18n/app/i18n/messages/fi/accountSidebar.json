@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Nykyinen taso",
     "progress": "Edistyminen",
-    "viewFull": "Täysi jäsenkeskus",
+    "viewFull": "Jäsenkeskus",
     "unit": "pistettä",
     "progressAriaLabel": "Jäsentason edistyminen",
     "discountRate": "Alennusprosentti"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Tiliosiot",
-    "referral": "Suosittele ystävääsi"
+    "referral": "Suosittele ystävääsi",
+    "points": "Pisteet",
+    "orders": "Tilaukset",
+    "wishlist": "Toivelista",
+    "cart": "Ostoskori",
+    "addresses": "Osoitteet"
   },
   "memberTitle": "Minun tilini",
   "referral": {

@@ -52,7 +52,7 @@
   "points": {
     "currentLevel": "Aktueller Stand",
     "progress": "Fortschritt",
-    "viewFull": "Zentrum für Vollmitgliedschaft",
+    "viewFull": "Mitgliederbereich",
     "unit": "Punkte",
     "progressAriaLabel": "Fortschritt der Mitgliedschaftsstufe",
     "discountRate": "Rabatt"
@@ -68,7 +68,12 @@
   },
   "tabs": {
     "ariaLabel": "Kontoabschnitte",
-    "referral": "Empfehlen Sie einen Freund"
+    "referral": "Empfehlen Sie einen Freund",
+    "points": "Punkte",
+    "orders": "Bestellungen",
+    "wishlist": "Wunschliste",
+    "cart": "Warenkorb",
+    "addresses": "Adressen"
   },
   "memberTitle": "Mein Konto",
   "referral": {

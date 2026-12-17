@@ -2,7 +2,7 @@
  * 会员中心数据管理 composable
  * 统一管理会员等级、积分和优惠券数据
  */
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, watch } from 'vue'
 import { useAuth } from '~/composables/useAuth'
 import { isExpectedOptionalConfigMiss, logUnexpectedApiError } from '~/utils/storefrontApiFailures'
 
@@ -74,16 +74,14 @@ const emptyTierInfo = (): { current: LoyaltyTierRecord | null; next: LoyaltyTier
 
 const normalizeTierConfigFromBackend = (tier: any): TierConfig => {
   const name = String(tier?.name ?? tier?.label ?? tier?.key ?? '')
-  const keySource = String(tier?.key ?? (name || tier?.id || ''))
-  const maxPoints = tier?.max_points ?? tier?.max
+  const keySource = String(tier?.key ?? (name || tier?.id || '')).trim()
+  const maxPoints = toNullableNumber(tier?.max_points ?? tier?.max)
 
   return {
     key: keySource.toLowerCase().replace(/\s+/g, '-'),
     name: name || keySource.toUpperCase(),
     min: toFiniteNumber(tier?.min_points ?? tier?.min),
-    max: maxPoints === -1 || maxPoints === null || typeof maxPoints === 'undefined'
-      ? null
-      : toFiniteNumber(maxPoints),
+    max: maxPoints === -1 ? null : maxPoints,
     discount: toFiniteNumber(tier?.discount_rate_decimal),
   }
 }
@@ -102,26 +100,63 @@ const defaultTierConfigs = () =>
 
 export function useMembership() {
   const auth = useAuth()
+  const tierConfigs = ref<TierConfig[]>(defaultTierConfigs())
+  const tierConfigsLoading = ref(false)
 
   // ========== 用户数据 ==========
   const userData = computed(() => auth.user.value)
+  const loyaltySummary = ref<LoyaltyRecord | null>(null)
+  let loyaltyInfoRequestVersion = 0
+
+  watch(auth.user, () => {
+    loyaltyInfoRequestVersion += 1
+    loyaltySummary.value = null
+  }, { flush: 'sync' })
+
   const loyalty = computed<LoyaltyRecord | null>(() => {
     const value = userData.value?.loyalty
-    return value && typeof value === 'object' ? value as LoyaltyRecord : null
+    const profileLoyalty = value && typeof value === 'object' ? value as LoyaltyRecord : null
+    return loyaltySummary.value ? { ...profileLoyalty, ...loyaltySummary.value } : profileLoyalty
   })
   const isLogged = computed(() => !!userData.value)
-  const levelName = computed<string>(() => String(loyalty.value?.level || '—'))
+  const tierPoints = computed<number>(() => toFiniteNumber(
+    loyalty.value?.total_points ?? loyalty.value?.points ?? loyalty.value?.available_points,
+  ))
+  const currentTierConfig = computed(() => {
+    if (!isLogged.value) return undefined
+
+    const legacyLevelKey = String(loyalty.value?.level || '').trim().toLowerCase().replace(/\s+/g, '-')
+    if (loyalty.value?.total_points == null && legacyLevelKey) {
+      const legacyTierConfig = tierConfigs.value.find(tier => tier.key === legacyLevelKey)
+      if (legacyTierConfig) return legacyTierConfig
+    }
+
+    return tierConfigs.value.find(tier =>
+      tierPoints.value >= tier.min && (tier.max === null || tierPoints.value <= tier.max),
+    )
+  })
+  const levelName = computed<string>(() => String(currentTierConfig.value?.name || loyalty.value?.level || '—'))
   const topTierImage = computed<string>(() => String(loyalty.value?.top_tier_image || ''))
-  const points = computed<number>(() => toFiniteNumber(loyalty.value?.points))
+  const points = computed<number>(() => toFiniteNumber(
+    loyalty.value?.available_points ?? loyalty.value?.current_points ?? loyalty.value?.points ?? loyalty.value?.total_points,
+  ))
   const profileInfo = computed(() => userData.value?.profile || null)
   const tiers = computed<LoyaltyTierRecord[]>(() => {
     const tierList = loyalty.value?.tiers
-    return Array.isArray(tierList) ? tierList as LoyaltyTierRecord[] : []
+    if (Array.isArray(tierList) && tierList.length > 0) return tierList as LoyaltyTierRecord[]
+
+    return tierConfigs.value.map(tier => ({
+      key: tier.key,
+      name: tier.name,
+      min: tier.min,
+      max: tier.max ?? -1,
+      discount_rate_decimal: tier.discount,
+    }))
   })
 
   // ========== 等级进度 ==========
   const tierInfo = computed(() => {
-    const pts = points.value
+    const pts = tierPoints.value
     const tierList = tiers.value
     if (!tierList.length) return emptyTierInfo()
 
@@ -132,7 +167,7 @@ export function useMembership() {
       const t = tierList[i]
       if (!t) continue
       const min = toFiniteNumber(t.min)
-      const max = toFiniteNumber(t.max, -1)
+      const max = t.max === null || typeof t.max === 'undefined' ? -1 : toFiniteNumber(t.max, -1)
       const inRange = (max === -1) ? (pts >= min) : (pts >= min && pts <= max)
       if (inRange) {
         current = t
@@ -153,7 +188,7 @@ export function useMembership() {
         const start = Number(current.min)
         const end = Number(next.min)
         pct = Math.max(0, Math.min(100, Math.floor(((pts - start) / (end - start)) * 100)))
-      } else if (Number(current.max) !== -1) {
+      } else if (current.max != null && Number(current.max) !== -1) {
         const start = Number(current.min)
         const end = Number(current.max)
         pct = Math.max(0, Math.min(100, Math.floor(((pts - start) / Math.max(1, end - start)) * 100)))
@@ -166,9 +201,6 @@ export function useMembership() {
   })
 
   // ========== 等级配置 ==========
-  const tierConfigs = ref<TierConfig[]>(defaultTierConfigs())
-  const tierConfigsLoading = ref(false)
-
   const loadTierConfigs = async () => {
     tierConfigsLoading.value = true
     try {
@@ -189,20 +221,28 @@ export function useMembership() {
     }
   }
 
-  // ========== 等级权益 ==========
-  const levelDiscounts = computed(() => {
-    const lvl = (levelName.value || '').toString().toLowerCase()
-    if (!lvl || lvl === '—') return { discountRate: 0 }
+  const loadCurrentUserLoyaltySummary = async () => {
+    if (!auth.isAuthenticated.value) return
 
-    const config = tierConfigs.value.find(t => t.key === lvl)
-    if (config) {
-      return {
-        discountRate: config.discount,
+    const requestVersion = ++loyaltyInfoRequestVersion
+    try {
+      const response = await auth.request<any>('/marketing/loyalty/info')
+      const rawLoyalty = response?.data || response
+      if (
+        requestVersion === loyaltyInfoRequestVersion && rawLoyalty &&
+        typeof rawLoyalty === 'object' && !Array.isArray(rawLoyalty)
+      ) {
+        loyaltySummary.value = rawLoyalty as LoyaltyRecord
       }
+    } catch (error) {
+      logUnexpectedApiError('Failed to load loyalty info:', error, isExpectedOptionalConfigMiss)
     }
+  }
 
-    return { discountRate: 0 }
-  })
+  // ========== 等级权益 ==========
+  const levelDiscounts = computed(() => ({
+    discountRate: currentTierConfig.value?.discount ?? 0,
+  }))
 
   const loyaltyRules = ref<LoyaltyRules | null>(null)
   const fetchLoyaltyRules = async () => {
@@ -245,6 +285,10 @@ export function useMembership() {
       )
     }
 
+    if (auth.isAuthenticated.value) {
+      tasks.push(loadCurrentUserLoyaltySummary())
+    }
+
     await Promise.allSettled(tasks)
   }
 
@@ -260,7 +304,9 @@ export function useMembership() {
 
     if (auth.isAuthenticated.value) {
       tasks.push(
+        loadTierConfigs(),
         fetchLoyaltyRules(),
+        loadCurrentUserLoyaltySummary(),
       )
     }
 
