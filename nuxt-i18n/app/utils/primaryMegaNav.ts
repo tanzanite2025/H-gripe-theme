@@ -198,7 +198,7 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
       },
       {
         id: 'downloads',
-        labelKey: 'resources.downloads',
+        labelKey: 'footer.links.downloads',
         labelFallback: 'Downloads',
         description: 'Product manuals, specifications, and public PDF documents.',
         to: '/resources/downloads',

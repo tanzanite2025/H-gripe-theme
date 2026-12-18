@@ -2,7 +2,7 @@
   <main class="customer-downloads-page">
     <header class="customer-downloads-page__header">
       <p class="customer-downloads-page__eyebrow">Resources</p>
-      <h1>{{ pageCopy.title }}</h1>
+      <h1>{{ t('footer.links.downloads') }}</h1>
       <p>{{ pageCopy.description }}</p>
     </header>
 
@@ -65,11 +65,11 @@ interface CustomerDownloadResponse {
 
 definePageMeta({
   layout: 'products',
-  footerLabelKey: 'resources.downloads',
+  footerLabelKey: 'footer.links.downloads',
   footerLabelFallback: 'Downloads',
 })
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const { request } = useApiRequest()
 const searchQuery = ref('')
 const downloads = ref<CustomerDownloadItem[]>([])
@@ -77,9 +77,9 @@ const loading = ref(false)
 const errorMessage = ref('')
 
 const pageCopy = computed(() => locale.value === 'zh_cn' ? {
-  title: '资料下载', description: '查找产品手册、规格资料、安装说明和其他公开 PDF 文件。', searchLabel: '搜索资料', searchPlaceholder: '输入资料名称或文件名', searchAction: '搜索', loading: '正在加载资料', empty: '暂无可下载资料', listLabel: '可下载资料列表', category: '分类', locale: '语言', version: '版本', updated: '更新日期', size: '文件大小', preview: '预览', download: '下载',
+  description: '查找产品手册、规格资料、安装说明和其他公开 PDF 文件。', searchLabel: '搜索资料', searchPlaceholder: '输入资料名称或文件名', searchAction: '搜索', loading: '正在加载资料', empty: '暂无可下载资料', listLabel: '可下载资料列表', category: '分类', locale: '语言', version: '版本', updated: '更新日期', size: '文件大小', preview: '预览', download: '下载',
 } : {
-  title: 'Downloads', description: 'Find product manuals, specifications, installation guides, and other public PDF documents.', searchLabel: 'Search documents', searchPlaceholder: 'Search by title or filename', searchAction: 'Search', loading: 'Loading documents', empty: 'No downloadable documents are available.', listLabel: 'Downloadable documents', category: 'Category', locale: 'Language', version: 'Version', updated: 'Updated', size: 'File size', preview: 'Preview', download: 'Download',
+  description: 'Find product manuals, specifications, installation guides, and other public PDF documents.', searchLabel: 'Search documents', searchPlaceholder: 'Search by title or filename', searchAction: 'Search', loading: 'Loading documents', empty: 'No downloadable documents are available.', listLabel: 'Downloadable documents', category: 'Category', locale: 'Language', version: 'Version', updated: 'Updated', size: 'File size', preview: 'Preview', download: 'Download',
 })
 
 const loadDownloads = async (): Promise<void> => {
@@ -110,7 +110,7 @@ const formatDate = (value: string): string => {
 
 watch(locale, () => { void loadDownloads() }, { immediate: true })
 
-useHead(() => ({ title: pageCopy.value.title, meta: [{ name: 'description', content: pageCopy.value.description }] }))
+useHead(() => ({ title: t('footer.links.downloads'), meta: [{ name: 'description', content: pageCopy.value.description }] }))
 </script>
 
 <style scoped>
