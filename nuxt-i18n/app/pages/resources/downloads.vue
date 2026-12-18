@@ -44,6 +44,7 @@
 import { computed, ref, watch } from 'vue'
 import { definePageMeta, useHead, useI18n } from '#imports'
 import { useApiRequest } from '~/composables/useApiRequest'
+import { getStorefrontLocaleLanguageTag } from '~/utils/storefrontLocales'
 
 interface CustomerDownloadItem {
   id: number
@@ -105,7 +106,7 @@ const formatSize = (size: number): string => {
 const formatDate = (value: string): string => {
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
-  return new Intl.DateTimeFormat(locale.value === 'zh_cn' ? 'zh-CN' : locale.value, { year: 'numeric', month: 'short', day: 'numeric' }).format(date)
+  return new Intl.DateTimeFormat(getStorefrontLocaleLanguageTag(locale.value, 'en-US'), { year: 'numeric', month: 'short', day: 'numeric' }).format(date)
 }
 
 watch(locale, () => { void loadDownloads() }, { immediate: true })
