@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"commerce-platform/internal/domain/user"
 	"commerce-platform/internal/pkg/apierror"
 	"commerce-platform/internal/pkg/honeypot"
 	"commerce-platform/internal/pkg/logger"
@@ -53,6 +54,29 @@ func (h *Handler) mergeGuestCartOnLogin(c *gin.Context, userID uint) {
 	}
 }
 
+func (h *Handler) setStorefrontSessionCookies(c *gin.Context, accessToken string, authenticatedUser *user.User, remember bool) error {
+	refreshToken, err := h.authService.GenerateRefreshTokenWithRemember(authenticatedUser, remember)
+	if err != nil {
+		return err
+	}
+
+	accessMaxAge := h.authService.AccessTokenMaxAgeSeconds()
+	sessionMaxAge := h.authService.RefreshTokenMaxAgeSeconds()
+	if !remember {
+		accessMaxAge = 0
+		sessionMaxAge = 0
+	}
+
+	return securecookie.SetAuthenticatedSessionCookies(
+		c,
+		accessToken,
+		refreshToken,
+		accessMaxAge,
+		sessionMaxAge,
+		h.cookieOptions,
+	)
+}
+
 func NewHandler(authService *service.AuthService, cookieOptions ...securecookie.Options) *Handler {
 	return &Handler{
 		authService:    authService,
@@ -85,6 +109,7 @@ type LoginRequest struct {
 	EmailOrUsername  string `json:"email_or_username" binding:"required"`
 	Password         string `json:"password" binding:"required"`
 	CorporateWebsite string `json:"corporate_website"`
+	Remember         *bool  `json:"remember"`
 }
 
 type GoogleLoginRequest struct {
@@ -135,13 +160,12 @@ func (h *Handler) Login(c *gin.Context) {
 		apierror.RespondUnauthorized(c)
 		return
 	}
-	h.mergeGuestCartOnLogin(c, user.ID)
-
-	securecookie.SetAuthToken(c, token, 3600*24*7, h.cookieOptions)
-	if _, err := securecookie.SetCSRFToken(c, 3600*24*7, h.cookieOptions); err != nil {
-		apierror.RespondInternalError(c, errors.New("failed to generate CSRF token"))
+	remember := req.Remember == nil || *req.Remember
+	if err := h.setStorefrontSessionCookies(c, token, user, remember); err != nil {
+		apierror.RespondInternalError(c, errors.New("failed to generate authentication cookies"))
 		return
 	}
+	h.mergeGuestCartOnLogin(c, user.ID)
 
 	response.Success(c, gin.H{
 		"user": user.ToResponse(),
@@ -161,13 +185,11 @@ func (h *Handler) GoogleLogin(c *gin.Context) {
 		apierror.RespondBadRequest(c, err.Error())
 		return
 	}
-	h.mergeGuestCartOnLogin(c, user.ID)
-
-	securecookie.SetAuthToken(c, token, 3600*24*7, h.cookieOptions)
-	if _, err := securecookie.SetCSRFToken(c, 3600*24*7, h.cookieOptions); err != nil {
-		apierror.RespondInternalError(c, errors.New("failed to generate CSRF token"))
+	if err := h.setStorefrontSessionCookies(c, token, user, true); err != nil {
+		apierror.RespondInternalError(c, errors.New("failed to generate authentication cookies"))
 		return
 	}
+	h.mergeGuestCartOnLogin(c, user.ID)
 
 	response.Success(c, gin.H{
 		"user": user.ToResponse(),
@@ -190,10 +212,42 @@ func (h *Handler) GetProfile(c *gin.Context) {
 	response.Success(c, user.ToResponse())
 }
 
+func (h *Handler) RefreshSession(c *gin.Context) {
+	refreshToken, err := c.Cookie(h.cookieOptions.Names.RefreshToken)
+	if err != nil || refreshToken == "" {
+		apierror.RespondUnauthorized(c)
+		return
+	}
+
+	claims, err := h.authService.ValidateRefreshToken(refreshToken)
+	if err != nil {
+		apierror.RespondUnauthorized(c)
+		return
+	}
+
+	authenticatedUser, err := h.authService.GetUserByID(claims.UserID)
+	if err != nil {
+		apierror.RespondUnauthorized(c)
+		return
+	}
+
+	accessToken, err := h.authService.GenerateToken(authenticatedUser)
+	if err != nil {
+		apierror.RespondInternalError(c, err)
+		return
+	}
+	remember := claims.Remember == nil || *claims.Remember
+	if err := h.setStorefrontSessionCookies(c, accessToken, authenticatedUser, remember); err != nil {
+		apierror.RespondInternalError(c, errors.New("failed to generate authentication cookies"))
+		return
+	}
+
+	response.SuccessWithMessage(c, "Session refreshed successfully", nil)
+}
+
 // Logout 用户登出
 func (h *Handler) Logout(c *gin.Context) {
 	// JWT是无状态的，客户端删除token即可
-	securecookie.ClearAuthToken(c, h.cookieOptions)
-	securecookie.ClearCSRFToken(c, h.cookieOptions)
+	securecookie.ClearAuthenticatedSessionCookies(c, h.cookieOptions)
 	response.SuccessWithMessage(c, "Logged out successfully", nil)
 }

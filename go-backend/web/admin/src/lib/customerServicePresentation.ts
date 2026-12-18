@@ -309,23 +309,3 @@ export const agentDisplayName = (agent: any, fallbackPrefix = '客服') => {
 
   return fallbackPrefix
 }
-
-export const assigneeName = (assignedTo: any, agents: any[] = [], currentUser: any = null) => {
-  const assignedToID = Number(assignedTo)
-  if (!Number.isFinite(assignedToID) || assignedToID <= 0) return '未分配'
-
-  const agent = agents.find((item) => Number(item.user_id || item.id) === assignedToID)
-  if (agent) return agentDisplayName(agent)
-
-  if (currentUser && Number(currentUser.id) === assignedToID) {
-    const currentUserName = [
-      currentUser.first_name,
-      currentUser.last_name,
-    ].filter(Boolean).map((item) => String(item).trim()).filter(Boolean).join(' ')
-
-    const fallbackName = String(currentUser.display_name || currentUser.name || '').trim()
-    return currentUserName || fallbackName || '当前客服'
-  }
-
-  return '未知客服'
-}

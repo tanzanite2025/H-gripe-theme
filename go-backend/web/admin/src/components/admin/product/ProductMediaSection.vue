@@ -1,5 +1,5 @@
 <template>
-  <AdminFormSection title="商品媒体" description="商品图片请上传或从本站媒体库选择；详情内容中的图片或视频请放在详细描述里。">
+  <AdminFormSection :title="t('productManagement.editor.media.title')" :description="t('productManagement.editor.media.description')">
     <div class="space-y-4">
       <div class="grid gap-3 md:grid-cols-2">
         <button
@@ -9,9 +9,13 @@
           @click="chooseUpload('image')"
         >
           <ImageIcon class="size-5 text-muted-foreground" />
-          <span class="text-sm font-medium">上传商品图片</span>
-          <span class="text-[14px] text-muted-foreground">主图或图库图片，按排序展示在商品页媒体区</span>
-          <UploadSpecHint code="product_image" />
+          <span class="text-sm font-medium">{{ t('productManagement.editor.media.uploadImage') }}</span>
+          <span class="text-[14px] text-muted-foreground">{{ t('productManagement.editor.media.uploadImageHint') }}</span>
+          <UploadSpecHint
+            code="product_image"
+            :compact-hint-text="t('productManagement.editor.media.uploadImageCompactHint')"
+            :full-hint-text="t('productManagement.editor.media.uploadImageFullHint')"
+          />
         </button>
 
         <button
@@ -21,8 +25,8 @@
           @click="chooseUpload('video')"
         >
           <Video class="size-5 text-muted-foreground" />
-          <span class="text-sm font-medium">上传商品视频</span>
-          <span class="text-[14px] text-muted-foreground">支持 MP4 / MOV / WEBM，视频可配置封面图</span>
+          <span class="text-sm font-medium">{{ t('productManagement.editor.media.uploadVideo') }}</span>
+          <span class="text-[14px] text-muted-foreground">{{ t('productManagement.editor.media.uploadVideoHint') }}</span>
         </button>
       </div>
 
@@ -48,15 +52,15 @@
       <div class="flex flex-wrap gap-2">
         <Button type="button" variant="outline" size="sm" @click="openOwnedProductImagePicker()">
           <Plus class="size-3.5" />
-          从媒体库选择图片
+          {{ t('productManagement.editor.media.chooseLibraryImage') }}
         </Button>
         <Button type="button" variant="outline" size="sm" @click="emit('add-url', 'video')">
           <Plus class="size-3.5" />
-          添加视频 URL
+          {{ t('productManagement.editor.media.addVideoUrl') }}
         </Button>
         <span v-if="uploading" class="inline-flex items-center gap-1.5 text-[14px] text-muted-foreground">
           <LoaderCircle class="size-3.5 animate-spin" />
-          媒体上传中…
+          {{ t('productManagement.editor.media.uploading') }}
         </span>
       </div>
 
@@ -73,7 +77,7 @@
               <img
                 v-if="mediaItem.media_type === 'image' && mediaItem.url"
                 :src="mediaItem.url"
-                :alt="mediaItem.alt || mediaItem.title || '商品图片'"
+                :alt="mediaItem.alt || mediaItem.title || t('productManagement.thumbnail.imageAlt')"
                 class="h-full w-full object-contain"
               />
               <video
@@ -89,24 +93,24 @@
                 <Video v-else class="size-7" />
               </div>
               <span class="absolute left-2 top-2 rounded-full bg-background/90 px-2 py-0.5 text-[14px] font-medium shadow-sm">
-                {{ getProductMediaTypeLabel(mediaItem.media_type) }}
+                {{ mediaTypeLabel(mediaItem.media_type) }}
               </span>
               <span
                 v-if="mediaItem.is_primary"
                 class="absolute right-2 top-2 rounded-full bg-amber-500 px-2 py-0.5 text-[14px] font-bold text-white shadow-sm"
               >
-                主图
+                {{ t('productManagement.editor.media.primaryImage') }}
               </span>
             </div>
 
             <div class="min-w-0 space-y-3">
               <div class="grid gap-3 sm:grid-cols-2">
-                <AdminFormField :label="mediaItem.media_type === 'video' ? '媒体类型' : '图片位置'">
+                <AdminFormField :label="mediaItem.media_type === 'video' ? t('productManagement.editor.media.mediaType') : t('productManagement.editor.media.imagePosition')">
                   <Select v-if="mediaItem.media_type === 'image'" v-model="mediaItem.role">
                     <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem
-                        v-for="option in getProductMediaRoleOptions(mediaItem.media_type)"
+                        v-for="option in mediaRoleOptions(mediaItem.media_type)"
                         :key="option.value"
                         :value="option.value"
                       >
@@ -118,46 +122,46 @@
                     v-else
                     class="flex h-9 items-center rounded-md border bg-muted/30 px-3 text-sm font-medium text-muted-foreground"
                   >
-                    商品视频
+                    {{ t('productManagement.editor.media.productVideo') }}
                   </div>
                 </AdminFormField>
-                <AdminFormField label="排序">
+                <AdminFormField :label="t('productManagement.editor.media.sortOrder')">
                   <Input v-model.number="mediaItem.sort_order" type="number" min="0" />
                 </AdminFormField>
               </div>
 
-              <AdminFormField label="关联范围">
+              <AdminFormField :label="t('productManagement.editor.media.scope')">
                 <Select :model-value="mediaScopeValue(mediaItem)" @update:model-value="setMediaScope(mediaItem, $event)">
                   <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__product__">商品公共媒体</SelectItem>
+                    <SelectItem value="__product__">{{ t('productManagement.editor.media.productScope') }}</SelectItem>
                     <SelectItem v-for="variant in persistedVariants" :key="`variant-${variant.id}`" :value="`variant:${variant.id}`">
                       SKU：{{ variant.sku || variant.title || variant.id }}
                     </SelectItem>
                   </SelectContent>
                 </Select>
                 <p class="mt-1 text-[14px] leading-4 text-muted-foreground">
-                  可把同一组图片绑定到某个 SKU；其他图片保持为商品公共媒体。
+                  {{ t('productManagement.editor.media.variantScopeNote') }}
                 </p>
               </AdminFormField>
 
-              <AdminFormField label="媒体地址" required>
-                <Input v-model="mediaItem.url" :readonly="mediaItem.media_type === 'image'" :placeholder="mediaItem.media_type === 'image' ? '上传或选择图片后自动填写' : '视频地址'" @input="emit('clear-error')" />
+              <AdminFormField :label="t('productManagement.editor.media.mediaUrl')" required>
+                <Input v-model="mediaItem.url" :readonly="mediaItem.media_type === 'image'" :placeholder="mediaItem.media_type === 'image' ? t('productManagement.editor.media.imageUrlAutofill') : t('productManagement.editor.media.videoUrl')" @input="emit('clear-error')" />
               </AdminFormField>
 
               <div class="grid gap-3 sm:grid-cols-2">
-                <AdminFormField label="标题">
-                  <Input v-model="mediaItem.title" placeholder="内部识别标题" />
+                <AdminFormField :label="t('productManagement.editor.media.mediaItemTitle')">
+                  <Input v-model="mediaItem.title" :placeholder="t('productManagement.editor.media.internalTitlePlaceholder')" />
                 </AdminFormField>
-                <AdminFormField label="Alt 文案">
-                  <Input v-model="mediaItem.alt" placeholder="图片替代文本 / 视频说明" />
+                <AdminFormField :label="t('productManagement.editor.media.altText')">
+                  <Input v-model="mediaItem.alt" :placeholder="t('productManagement.editor.media.altPlaceholder')" />
                 </AdminFormField>
               </div>
 
-              <AdminFormField v-if="mediaItem.media_type === 'video'" label="视频封面">
+              <AdminFormField v-if="mediaItem.media_type === 'video'" :label="t('productManagement.editor.media.videoCover')">
                 <div class="flex gap-2">
-                  <Input :model-value="mediaItem.poster_url" readonly placeholder="从本站媒体库选择封面图片" />
-                  <Button type="button" variant="outline" @click="openOwnedProductImagePicker(index)">选择图片</Button>
+                  <Input :model-value="mediaItem.poster_url" readonly :placeholder="t('productManagement.editor.media.chooseVideoCover')" />
+                  <Button type="button" variant="outline" @click="openOwnedProductImagePicker(index)">{{ t('productManagement.editor.media.chooseImage') }}</Button>
                 </div>
               </AdminFormField>
 
@@ -171,10 +175,10 @@
                     @click="emit('set-primary', index)"
                   >
                     <Star class="size-3.5" />
-                    设为主图
+                    {{ t('productManagement.editor.media.setPrimary') }}
                   </Button>
                   <Button type="button" variant="outline" size="sm" :disabled="index === 0" @click="emit('move', index, -1)">
-                    上移
+                    {{ t('productManagement.editor.media.moveUp') }}
                   </Button>
                   <Button
                     type="button"
@@ -183,12 +187,12 @@
                     :disabled="index === mediaItems.length - 1"
                     @click="emit('move', index, 1)"
                   >
-                    下移
+                    {{ t('productManagement.editor.media.moveDown') }}
                   </Button>
                 </div>
                 <Button type="button" variant="destructive" size="sm" @click="emit('remove', index)">
                   <Trash2 class="size-3.5" />
-                  删除
+                  {{ t('productManagement.editor.media.delete') }}
                 </Button>
               </div>
             </div>
@@ -197,7 +201,7 @@
       </div>
 
       <div v-else class="rounded-xl border bg-muted/20 px-4 py-6 text-center text-sm text-muted-foreground">
-        暂未添加商品媒体。新商品上线前建议至少上传一张商品主图。
+        {{ t('productManagement.editor.media.empty') }}
       </div>
     </div>
     <MediaAssetPickerDialog
@@ -222,12 +226,13 @@ import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { uploadSpecAccept } from '@/lib/uploadSpecs'
 import {
-  getProductMediaRoleOptions,
-  getProductMediaTypeLabel,
   createProductMediaItem,
   normalizeProductMediaOrder,
 } from '@/lib/productMedia'
 import type { ProductMediaForm, ProductMediaType, ProductVariantForm } from '@/modules/product/productEditorTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   mediaItems?: ProductMediaForm[]
@@ -245,6 +250,16 @@ const imageInput = ref<HTMLInputElement | null>(null)
 const videoInput = ref<HTMLInputElement | null>(null)
 const ownedProductImagePickerOpen = ref(false)
 const productVideoPosterTargetIndex = ref<number | null>(null)
+
+const mediaTypeLabel = (type: string): string => t(
+  type === 'video' ? 'productManagement.editor.media.mediaTypeVideo' : 'productManagement.editor.media.mediaTypeImage',
+)
+const mediaRoleOptions = (type: ProductMediaType): Array<{ value: string; label: string }> => type === 'video'
+  ? [{ value: 'video', label: t('productManagement.editor.media.productVideo') }]
+  : [
+      { value: 'primary', label: t('productManagement.editor.media.primaryImage') },
+      { value: 'gallery', label: t('productManagement.editor.media.galleryImage') },
+    ]
 
 const openOwnedProductImagePicker = (posterTargetIndex: number | null = null): void => {
   productVideoPosterTargetIndex.value = posterTargetIndex

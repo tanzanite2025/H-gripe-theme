@@ -14,6 +14,7 @@ import (
 	"commerce-platform/internal/api/v1/checkout"
 	"commerce-platform/internal/api/v1/content"
 	currencyapi "commerce-platform/internal/api/v1/currency"
+	"commerce-platform/internal/api/v1/downloads"
 	"commerce-platform/internal/api/v1/faq"
 	"commerce-platform/internal/api/v1/feedback"
 	fitmentcatalogapi "commerce-platform/internal/api/v1/fitmentcatalog"
@@ -299,6 +300,7 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			authGroup.POST("/register", authHandler.Register)
 			authGroup.POST("/login", authHandler.Login)
 			authGroup.POST("/google-login", authHandler.GoogleLogin)
+			authGroup.POST("/refresh", authHandler.RefreshSession)
 			authGroup.POST("/logout", authHandler.Logout)
 			authGroup.GET("/profile", middleware.OptionalAuthMiddleware(authService), authHandler.GetProfile)
 		}
@@ -318,6 +320,13 @@ func RegisterRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Config) {
 			contentGroup.GET("/faqs/popular", contentHandler.GetPopularFAQs)
 			contentGroup.POST("/faqs/:id/view", faqHandler.IncrementFAQView)
 			contentGroup.GET("/refund-cancellation-policy", contentHandler.GetRefundCancellationPolicy)
+		}
+
+		downloadsHandler := downloads.NewHandler(services.CustomerDownloadDocument, services.Media)
+		downloadsGroup := v1.Group("/resources/downloads")
+		{
+			downloadsGroup.GET("", downloadsHandler.List)
+			downloadsGroup.GET("/:id/file", downloadsHandler.ServeFile)
 		}
 
 		// 推荐行为事件路由（公开，可选认证）

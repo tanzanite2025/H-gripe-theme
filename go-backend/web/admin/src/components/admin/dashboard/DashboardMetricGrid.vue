@@ -1,5 +1,5 @@
 <template>
-  <section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" aria-label="关键指标">
+  <section class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4" :aria-label="t('dashboard.metricSection')">
     <button
       v-for="metric in metricCards"
       :key="metric.key"
@@ -26,6 +26,9 @@
 
 <script setup lang="ts">
 import type { DashboardMetricCard, DashboardMetricToneClass } from '@/modules/dashboard/dashboardTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   metricCards?: DashboardMetricCard[]

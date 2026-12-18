@@ -5,7 +5,7 @@
       variant="outline"
       class="h-9 min-h-9 w-full min-w-0 justify-center px-2 text-sm"
       :disabled="loading"
-      :aria-label="`编辑 SKU ${variant.sku || '待填写'} 成本资料`"
+      :aria-label="t('productManagement.editor.variantTable.costDialog.editAriaLabel', { sku: variant.sku || t('productManagement.editor.variantTable.costDialog.skuNotEntered') })"
       @click="openSupplierCostDialog"
     >
       <span class="block max-w-full truncate">{{ supplierCostSummary }}</span>
@@ -14,8 +14,8 @@
     <Dialog :open="dialogOpen" @update:open="updateSupplierCostDialogOpenState">
       <DialogContent size="xl" mobile-height="available" class="max-h-[92dvh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle>{{ variant.sku || 'SKU' }} 成本资料</DialogTitle>
-          <DialogDescription>填写该 SKU 的单位成本和供应商信息，点完成后金额显示在 SKU 成本列。</DialogDescription>
+          <DialogTitle>{{ variant.sku ? t('productManagement.editor.variantTable.costDialog.skuTitle', { sku: variant.sku }) : t('productManagement.editor.variantTable.costDialog.skuTitleMissing') }}</DialogTitle>
+          <DialogDescription>{{ t('productManagement.editor.variantTable.costDialog.description') }}</DialogDescription>
         </DialogHeader>
         <ProductProfitabilitySection
           v-if="dialogDraft"
@@ -32,8 +32,8 @@
           @retry="emit('retry')"
         />
         <DialogFooter>
-          <Button type="button" variant="outline" @click="updateSupplierCostDialogOpenState(false)">取消</Button>
-          <Button type="button" :disabled="!canEdit || !dialogDraft" @click="applySupplierCostDialogDraft">完成</Button>
+          <Button type="button" variant="outline" @click="updateSupplierCostDialogOpenState(false)">{{ t('productManagement.editor.variantTable.costDialog.cancel') }}</Button>
+          <Button type="button" :disabled="!canEdit || !dialogDraft" @click="applySupplierCostDialogDraft">{{ t('productManagement.editor.variantTable.costDialog.done') }}</Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>
@@ -48,6 +48,7 @@ import ProductProfitabilitySection from '@/components/admin/product/ProductProfi
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import { formatMinorMoney } from '@/lib/dashboardPresentation'
 import type { ProductVariantForm } from '@/modules/product/productEditorTypes'
+import { useAdminI18n } from '@/i18n'
 
 const props = withDefaults(defineProps<{
   variant: ProductVariantForm
@@ -75,9 +76,10 @@ const emit = defineEmits<{
 
 const dialogOpen = ref(false)
 const dialogDraft = ref<ProductSupplierCostProfitDraft | null>(null)
+const { locale, t } = useAdminI18n()
 const supplierCostSummary = computed(() => {
-  if (!props.draft.unitCostKnown || props.draft.unitCostMinor == null) return '未填写'
-  return formatMinorMoney(props.draft.unitCostMinor, props.draft.currency || props.currency)
+  if (!props.draft.unitCostKnown || props.draft.unitCostMinor == null) return t('productManagement.editor.variantTable.costDialog.notEntered')
+  return formatMinorMoney(props.draft.unitCostMinor, props.draft.currency || props.currency, locale.value)
 })
 
 const openSupplierCostDialog = (): void => {

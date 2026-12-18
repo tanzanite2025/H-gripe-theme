@@ -1,16 +1,19 @@
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { productRidingUseApi, type ProductRidingUseRecord } from '@/api/productRidingUses'
+import { useAdminI18n } from '@/i18n'
 import { productRidingUseFormChoices } from './productRidingUseFormChoices'
 
 export interface ProductRidingUseFormChoice {
   value: string
-  label: string
+  nameZh: string
+  nameEn: string
   isEnabled: boolean
 }
 
 const choices = ref<ProductRidingUseFormChoice[]>(productRidingUseFormChoices.map(choice => ({
   value: choice.value,
-  label: choice.label,
+  nameZh: choice.nameZh,
+  nameEn: choice.nameEn,
   isEnabled: true,
 })))
 let loaded = false
@@ -18,7 +21,8 @@ let loading: Promise<void> | undefined
 
 const mapProductRidingUseToFormChoice = (item: ProductRidingUseRecord): ProductRidingUseFormChoice => ({
   value: item.code,
-  label: item.name_zh,
+  nameZh: item.name_zh,
+  nameEn: item.name_en,
   isEnabled: item.is_enabled,
 })
 
@@ -40,6 +44,11 @@ export const refreshProductRidingUseChoices = async (): Promise<void> => {
 }
 
 export const useProductRidingUseCatalog = () => {
+  const { locale } = useAdminI18n()
   if (!loaded && !loading) void refreshProductRidingUseChoices().catch(() => undefined)
-  return { choices }
+  const localizedChoices = computed(() => choices.value.map(choice => ({
+    ...choice,
+    label: locale.value === 'en-US' ? choice.nameEn : choice.nameZh,
+  })))
+  return { choices: localizedChoices }
 }

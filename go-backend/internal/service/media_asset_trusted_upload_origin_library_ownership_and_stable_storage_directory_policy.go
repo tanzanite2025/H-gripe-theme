@@ -18,6 +18,9 @@ type trustedMediaAssetUploadClassification struct {
 }
 
 func resolveMediaAssetClassificationFromTrustedUploadOrigin(input MediaUploadInput, identity media.MediaUploadActorIdentity) (trustedMediaAssetUploadClassification, error) {
+	if input.MediaType == "document" && input.UploadPurpose != CustomerDownloadDocumentUploadPurpose {
+		return trustedMediaAssetUploadClassification{}, ErrUnsupportedMediaLibraryClassification
+	}
 	origin := input.UploadOrigin
 	if input.PreparedCustomerServiceUploadSessionID != "" {
 		if origin != "" && origin != media.MediaUploadOriginCustomerServiceConversation {
@@ -27,6 +30,9 @@ func resolveMediaAssetClassificationFromTrustedUploadOrigin(input MediaUploadInp
 	}
 	result := trustedMediaAssetUploadClassification{partition: media.MediaLibraryPartitionUnclassified,
 		origin: origin, method: media.MediaClassificationRecordedUploadContext}
+	if input.MediaType == "document" && origin != media.MediaUploadOriginAdministratorContent {
+		return trustedMediaAssetUploadClassification{}, ErrUnsupportedMediaLibraryClassification
+	}
 	switch origin {
 	case "", media.MediaUploadOriginLegacyUnknown:
 		result.origin, result.method = media.MediaUploadOriginLegacyUnknown, media.MediaClassificationHistoricalUnknown
@@ -49,6 +55,9 @@ func resolveMediaAssetClassificationFromTrustedUploadOrigin(input MediaUploadInp
 		}
 	case media.MediaUploadOriginAdministratorContent, media.MediaUploadOriginAdministratorWebsiteProfile:
 		result.partition, result.originalPrefix = media.MediaLibraryPartitionContent, "content/page-media"
+		if input.UploadPurpose == CustomerDownloadDocumentUploadPurpose {
+			result.originalPrefix = "content/customer-downloads"
+		}
 	case media.MediaUploadOriginAdministratorShared:
 		result.partition, result.originalPrefix = media.MediaLibraryPartitionShared, "shared/reusable-brand-and-instruction-media"
 	case media.MediaUploadOriginAdministratorReusableCustomerService:

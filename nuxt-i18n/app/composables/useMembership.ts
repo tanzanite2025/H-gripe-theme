@@ -1,40 +1,12 @@
-/**
- * 会员中心数据管理 composable
- * 统一管理会员等级、积分和优惠券数据
- */
 import { ref, computed, watch } from 'vue'
 import { useAuth } from '~/composables/useAuth'
+import { usePublicMembershipConfiguration, type MembershipTierConfiguration } from '~/composables/usePublicMembershipConfiguration'
 import { isExpectedOptionalConfigMiss, logUnexpectedApiError } from '~/utils/storefrontApiFailures'
-
-// 等级配置类型
-interface TierConfig {
-  key: string
-  name: string
-  min: number
-  max: number | null
-  discount: number
-}
-
-interface LoyaltyRules {
-  version: number
-  currency: string
-  points_base_currency: string
-  purchase_earn_points_per_currency_unit: number | null
-  purchase_earn_trigger: string
-  purchase_earn_amount_basis: string
-  checkin_base_points: number | null
-  checkin_streak_interval_days: number | null
-  checkin_streak_bonus_points: number | null
-  checkin_max_points: number | null
-}
 
 type LoyaltyRecord = Record<string, unknown>
 type LoyaltyTierRecord = LoyaltyRecord & {
   min?: number | string | null
   max?: number | string | null
-}
-interface MembershipLoadOptions {
-  includePublicConfig?: boolean
 }
 
 const toFiniteNumber = (value: unknown, fallback = 0) => {
@@ -42,47 +14,9 @@ const toFiniteNumber = (value: unknown, fallback = 0) => {
   return Number.isFinite(numberValue) ? numberValue : fallback
 }
 
-const toNullableNumber = (value: unknown) => {
-  if (value === null || typeof value === 'undefined' || value === '') return null
-  const numberValue = Number(value)
-  return Number.isFinite(numberValue) ? numberValue : null
-}
-
-const normalizeLoyaltyRules = (raw: any): LoyaltyRules | null => {
-  if (!raw || typeof raw !== 'object') return null
-  const pointsBaseCurrency = String(raw.points_base_currency || raw.base_currency || 'USD').trim().toUpperCase() || 'USD'
-
-  return {
-    version: toFiniteNumber(raw.version),
-    currency: pointsBaseCurrency,
-    points_base_currency: pointsBaseCurrency,
-    purchase_earn_points_per_currency_unit: toNullableNumber(raw.purchase_earn_points_per_currency_unit),
-    purchase_earn_trigger: String(raw.purchase_earn_trigger || 'order_completed'),
-    purchase_earn_amount_basis: String(raw.purchase_earn_amount_basis || 'order_subtotal_minus_discounts'),
-    checkin_base_points: toNullableNumber(raw.checkin_base_points),
-    checkin_streak_interval_days: toNullableNumber(raw.checkin_streak_interval_days),
-    checkin_streak_bonus_points: toNullableNumber(raw.checkin_streak_bonus_points),
-    checkin_max_points: toNullableNumber(raw.checkin_max_points),
-  }
-}
-
 const emptyTierInfo = (): { current: LoyaltyTierRecord | null; next: LoyaltyTierRecord | null; pct: number } => ({ current: null, next: null, pct: 0 })
 
-const normalizeTierConfigFromBackend = (tier: any): TierConfig => {
-  const name = String(tier?.name ?? tier?.label ?? tier?.key ?? '')
-  const keySource = String(tier?.key ?? (name || tier?.id || '')).trim()
-  const maxPoints = toNullableNumber(tier?.max_points ?? tier?.max)
-
-  return {
-    key: keySource.toLowerCase().replace(/\s+/g, '-'),
-    name: name || keySource.toUpperCase(),
-    min: toFiniteNumber(tier?.min_points ?? tier?.min),
-    max: maxPoints === -1 ? null : maxPoints,
-    discount: toFiniteNumber(tier?.discount_rate_decimal),
-  }
-}
-
-const DEFAULT_TIER_CONFIGS: TierConfig[] = [
+const DEFAULT_TIER_CONFIGS: MembershipTierConfiguration[] = [
   { key: 'ordinary', name: 'Ordinary', min: 0, max: 499, discount: 0 },
   { key: 'bronze', name: 'Bronze', min: 500, max: 1999, discount: 0 },
   { key: 'silver', name: 'Silver', min: 2000, max: 4999, discount: 0 },
@@ -91,13 +25,17 @@ const DEFAULT_TIER_CONFIGS: TierConfig[] = [
   { key: 'diamond', name: 'Diamond', min: 20000, max: null, discount: 0 },
 ]
 
-const defaultTierConfigs = () =>
-  DEFAULT_TIER_CONFIGS.map(tier => ({ ...tier }))
-
 export function useMembership() {
   const auth = useAuth()
-  const tierConfigs = ref<TierConfig[]>(defaultTierConfigs())
-  const tierConfigsLoading = ref(false)
+  const {
+    tierConfigs: publicTierConfigs,
+    tierConfigsStatus,
+    refreshMembershipTiers,
+    loyaltyRules,
+    refreshLoyaltyRules,
+  } = usePublicMembershipConfiguration({ immediate: false })
+  const tierConfigs = computed(() => publicTierConfigs.value ?? DEFAULT_TIER_CONFIGS)
+  const tierConfigsLoading = computed(() => tierConfigsStatus.value === 'pending')
 
   // ========== 用户数据 ==========
   const userData = computed(() => auth.user.value)
@@ -196,27 +134,6 @@ export function useMembership() {
     return { current, next, pct }
   })
 
-  // ========== 等级配置 ==========
-  const loadTierConfigs = async () => {
-    tierConfigsLoading.value = true
-    try {
-      // GET /api/v1/marketing/loyalty/levels (公开配置)
-      const response = await auth.request<any>('/marketing/loyalty/levels')
-      const tiers = Array.isArray(response) ? response : response?.tiers
-
-      if (Array.isArray(tiers) && tiers.length > 0) {
-        tierConfigs.value = tiers.map(normalizeTierConfigFromBackend)
-      } else {
-        tierConfigs.value = defaultTierConfigs()
-      }
-    } catch (error) {
-      logUnexpectedApiError('Failed to load tier configs:', error, isExpectedOptionalConfigMiss)
-      tierConfigs.value = defaultTierConfigs()
-    } finally {
-      tierConfigsLoading.value = false
-    }
-  }
-
   const loadCurrentUserLoyaltySummary = async () => {
     if (!auth.isAuthenticated.value) return
 
@@ -240,20 +157,6 @@ export function useMembership() {
     discountRate: currentTierConfig.value?.discount ?? 0,
   }))
 
-  const loyaltyRules = ref<LoyaltyRules | null>(null)
-  const fetchLoyaltyRules = async () => {
-    try {
-      const data = await auth.request<any>('/marketing/loyalty/rules')
-      const rawRules = (data?.data || data) as any
-      loyaltyRules.value = normalizeLoyaltyRules(rawRules)
-    } catch (error) {
-      logUnexpectedApiError('Failed to fetch loyalty rules:', error, isExpectedOptionalConfigMiss)
-      if (!loyaltyRules.value) {
-        loyaltyRules.value = null
-      }
-    }
-  }
-
   // ========== 登出 ==========
   const doLogout = async () => {
     try {
@@ -263,50 +166,20 @@ export function useMembership() {
     }
   }
 
-  // ========== 初始化 ==========
-  const initMembership = async (options: MembershipLoadOptions = {}) => {
-    try {
-      await auth.ensureSession()
-    } catch (error) {
-      console.error('Failed to initialize membership session:', error)
-    }
-
-    const tasks: Promise<unknown>[] = []
-
-    const shouldLoadPublicConfig = options.includePublicConfig ?? auth.isAuthenticated.value
-    if (shouldLoadPublicConfig) {
-      tasks.push(
-        loadTierConfigs(),
-        fetchLoyaltyRules(),
-      )
-    }
-
-    if (auth.isAuthenticated.value) {
-      tasks.push(loadCurrentUserLoyaltySummary())
-    }
-
-    await Promise.allSettled(tasks)
-  }
-
-  // ========== 刷新数据 ==========
-  const refreshData = async () => {
+  const refreshMembershipAccount = async () => {
     try {
       await auth.ensureSession()
     } catch (error) {
       console.error('Failed to refresh membership session:', error)
     }
 
-    const tasks: Promise<unknown>[] = []
+    if (!auth.isAuthenticated.value) return
 
-    if (auth.isAuthenticated.value) {
-      tasks.push(
-        loadTierConfigs(),
-        fetchLoyaltyRules(),
-        loadCurrentUserLoyaltySummary(),
-      )
-    }
-
-    await Promise.allSettled(tasks)
+    await Promise.allSettled([
+      loadCurrentUserLoyaltySummary(),
+      refreshMembershipTiers(),
+      refreshLoyaltyRules(),
+    ])
   }
 
   return {
@@ -321,18 +194,14 @@ export function useMembership() {
     tierInfo,
 
     // 等级配置
-    tierConfigs,
     tierConfigsLoading,
-    loadTierConfigs,
     levelDiscounts,
-
     loyaltyRules,
-    fetchLoyaltyRules,
 
     // 操作
     doLogout,
-    initMembership,
-    refreshData,
+    initMembership: refreshMembershipAccount,
+    refreshData: refreshMembershipAccount,
 
     // auth 透传
     auth

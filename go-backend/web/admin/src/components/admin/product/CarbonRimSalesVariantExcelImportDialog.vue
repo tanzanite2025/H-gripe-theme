@@ -2,43 +2,43 @@
   <div>
     <Button type="button" variant="outline" size="sm" :disabled="engineeringFactsLocked" @click="dialogOpen = true">
       <FileSpreadsheet class="size-3.5" />
-      Excel 导入 SKU
+      {{ t('productManagement.editor.carbonRimExcel.openButton') }}
     </Button>
 
     <Dialog v-model:open="dialogOpen">
       <DialogContent size="xl" class="max-h-[90dvh] overflow-y-auto" @open-auto-focus.prevent>
         <DialogHeader>
-          <DialogTitle>车圈 SKU Excel 导入</DialogTitle>
+        <DialogTitle>{{ t('productManagement.editor.carbonRimExcel.title') }}</DialogTitle>
           <DialogDescription>
-            每行对应一条真实 SKU。导入只更新当前编辑表单，核对后仍需保存商品。
+            {{ t('productManagement.editor.carbonRimExcel.description') }}
           </DialogDescription>
         </DialogHeader>
 
         <div class="grid gap-3 rounded-lg border bg-muted/20 p-4 sm:grid-cols-2">
           <div>
-            <h3 class="font-semibold">下载专用模板</h3>
+            <h3 class="font-semibold">{{ t('productManagement.editor.carbonRimExcel.downloadTitle') }}</h3>
             <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
-              模板包含字段说明和下拉值。线路模板、SKU 图片和成本不在文件中。
+              {{ t('productManagement.editor.carbonRimExcel.downloadDescription') }}
             </p>
             <Button type="button" variant="outline" class="mt-3" :disabled="downloadingTemplate" @click="downloadTemplate">
               <LoaderCircle v-if="downloadingTemplate" class="size-3.5 animate-spin" />
               <Download v-else class="size-3.5" />
-              下载 Excel 模板
+              {{ t('productManagement.editor.carbonRimExcel.downloadButton') }}
             </Button>
           </div>
           <div>
-            <h3 class="font-semibold">选择并预览文件</h3>
+            <h3 class="font-semibold">{{ t('productManagement.editor.carbonRimExcel.chooseFileTitle') }}</h3>
             <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
-              最多 {{ maximumRows }} 行、10 MB。重复 SKU 会按编码更新，文件中未列出的现有 SKU 会保留。
+              {{ t('productManagement.editor.carbonRimExcel.chooseFileDescription', { maximumRows }) }}
             </p>
             <div class="mt-3 flex flex-wrap items-center gap-2">
               <Button type="button" variant="outline" :disabled="previewing" @click="openFilePicker">
                 <Upload v-if="!previewing" class="size-3.5" />
                 <LoaderCircle v-else class="size-3.5 animate-spin" />
-                {{ selectedFile?.name || '选择 .xlsx 文件' }}
+                {{ selectedFile?.name || t('productManagement.editor.carbonRimExcel.chooseFile') }}
               </Button>
               <Button v-if="selectedFile" type="button" :disabled="previewing" @click="previewSelectedFile">
-                {{ previewing ? '正在解析' : '解析并预览' }}
+                {{ previewing ? t('productManagement.editor.carbonRimExcel.parsing') : t('productManagement.editor.carbonRimExcel.parsePreview') }}
               </Button>
             </div>
             <input
@@ -53,68 +53,68 @@
         </div>
 
         <div class="space-y-2 text-[14px] leading-5 text-muted-foreground">
-          <p>每个文件必须且只能指定一个默认 SKU。孔位布局使用 uniform、paired、2-to-1 或 g3。</p>
-          <p>已保存 SKU 的孔数不能修改。导入的新涂装或水标会加入选项目录，保存启用商品前还需在选项弹窗为它们关联图片。</p>
-          <p v-if="!canAddVariants" class="font-medium text-amber-700">当前是语言副本，只能更新已有 SKU，不能通过导入新增 SKU。</p>
+          <p>{{ t('productManagement.editor.carbonRimExcel.instructionDefaultsAndPatterns') }}</p>
+          <p>{{ t('productManagement.editor.carbonRimExcel.instructionOptionsAndSavedSkus') }}</p>
+          <p v-if="!canAddVariants" class="font-medium text-amber-700">{{ t('productManagement.editor.carbonRimExcel.translationCopyRestriction') }}</p>
         </div>
 
         <p v-if="previewError" role="alert" class="rounded-lg border border-destructive/40 p-3 text-sm text-destructive">{{ previewError }}</p>
 
-        <section v-if="preview" class="space-y-3" aria-label="Excel 导入预览">
+        <section v-if="preview" class="space-y-3" :aria-label="t('productManagement.editor.carbonRimExcel.previewLabel')">
           <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border p-3 text-sm">
-            <span>共 {{ preview.rows.length }} 行，新增 {{ importPlan.addedCount }}，更新 {{ importPlan.updatedCount }}</span>
-            <span v-if="importPlan.warnings.length" class="text-amber-700">有 {{ importPlan.warnings.length }} 项导入后需补充</span>
-            <span v-else-if="importPlan.errors.length === 0" class="font-medium text-emerald-700">校验通过</span>
+            <span>{{ t('productManagement.editor.carbonRimExcel.previewSummary', { rows: preview.rows.length, added: importPlan.addedCount, updated: importPlan.updatedCount }) }}</span>
+            <span v-if="importPlan.warnings.length" class="text-amber-700">{{ t('productManagement.editor.carbonRimExcel.warningCount', { count: importPlan.warnings.length }) }}</span>
+            <span v-else-if="importPlan.errors.length === 0" class="font-medium text-emerald-700">{{ t('productManagement.editor.carbonRimExcel.validationPassed') }}</span>
           </div>
 
           <ul v-if="importPlan.errors.length" class="space-y-1 rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm text-destructive">
-            <li v-for="(error, index) in importPlan.errors" :key="`${index}-${error}`">{{ error }}</li>
+            <li v-for="(error, index) in importPlan.errors" :key="`${index}-${error}`">{{ translateCarbonRimExcelImportMessage(error) }}</li>
           </ul>
 
           <ul v-if="importPlan.warnings.length" class="space-y-1 rounded-lg border border-amber-500/30 bg-amber-500/5 p-3 text-sm text-amber-800">
-            <li v-for="warning in importPlan.warnings" :key="warning">{{ warning }}</li>
+            <li v-for="warning in importPlan.warnings" :key="warning">{{ translateCarbonRimExcelImportMessage(warning) }}</li>
           </ul>
 
           <div class="max-h-[38dvh] overflow-auto rounded-lg border">
             <table class="w-full min-w-[1040px] text-left text-[14px]">
               <thead class="sticky top-0 bg-muted text-xs">
                 <tr>
-                  <th class="p-2">Excel 行</th>
-                  <th class="p-2">处理</th>
-                  <th class="p-2">SKU</th>
-                  <th class="p-2">SKU 名称</th>
-                  <th class="p-2">默认</th>
-                  <th class="p-2">启用</th>
-                  <th class="p-2">孔数</th>
-                  <th class="p-2">孔位布局</th>
-                  <th class="p-2">涂装</th>
-                  <th class="p-2">水标/LOGO</th>
-                  <th class="p-2">价格</th>
-                  <th class="p-2">库存</th>
-                  <th class="p-2">重量</th>
-                  <th class="p-2">校验</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimExcel.columns.row') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimExcel.columns.operation') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.variantTable.sku') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.variantTable.skuName') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.variantTable.default') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.variantTable.enabled') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimVariantSpecification.spokeHoleCount') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimVariantSpecification.drillingPattern') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimExcel.columns.finish') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimVariantSpecification.decal') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.variantTable.price') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.variantTable.stock') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimExcel.columns.weight') }}</th>
+                  <th class="p-2">{{ t('productManagement.editor.carbonRimExcel.columns.validation') }}</th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-for="row in importPlan.rows" :key="row.source.row_number" class="border-t align-top">
                   <td class="whitespace-nowrap p-2 tabular-nums">{{ row.source.row_number }}</td>
-                  <td class="whitespace-nowrap p-2">{{ row.operation }}</td>
+                  <td class="whitespace-nowrap p-2">{{ row.operation === '新增' ? t('productManagement.editor.carbonRimExcel.createOperation') : t('productManagement.editor.carbonRimExcel.updateOperation') }}</td>
                   <td class="p-2 font-mono">{{ row.source.sku }}</td>
                   <td class="p-2">{{ row.source.title || '—' }}</td>
-                  <td class="whitespace-nowrap p-2">{{ row.source.is_default ? '是' : '否' }}</td>
-                  <td class="whitespace-nowrap p-2">{{ row.source.is_active ? '是' : '否' }}</td>
+                  <td class="whitespace-nowrap p-2">{{ row.source.is_default ? t('productManagement.editor.carbonRimSpecification.yes') : t('productManagement.editor.carbonRimSpecification.no') }}</td>
+                  <td class="whitespace-nowrap p-2">{{ row.source.is_active ? t('productManagement.editor.carbonRimSpecification.yes') : t('productManagement.editor.carbonRimSpecification.no') }}</td>
                   <td class="p-2 tabular-nums">{{ row.source.spoke_hole_count }}</td>
                   <td class="p-2">{{ row.source.drilling_pattern }}</td>
                   <td class="p-2">{{ row.source.finish_code }}</td>
-                  <td class="p-2">{{ row.source.decal_name || '无水标' }}</td>
+                  <td class="p-2">{{ row.source.decal_name || t('productManagement.editor.carbonRimOption.noDecal') }}</td>
                   <td class="p-2 tabular-nums">{{ row.source.price }}</td>
                   <td class="p-2 tabular-nums">{{ row.source.stock }}</td>
                   <td class="p-2 tabular-nums">{{ row.source.weight_grams }} g</td>
                   <td class="min-w-64 p-2">
                     <ul v-if="row.errors.length" class="space-y-1 text-destructive">
-                      <li v-for="error in row.errors" :key="error">{{ error }}</li>
+                      <li v-for="error in row.errors" :key="error">{{ translateCarbonRimExcelImportMessage(error) }}</li>
                     </ul>
-                    <span v-else class="text-emerald-700">通过</span>
+                    <span v-else class="text-emerald-700">{{ t('productManagement.editor.carbonRimExcel.rowPassed') }}</span>
                   </td>
                 </tr>
               </tbody>
@@ -123,9 +123,9 @@
         </section>
 
         <DialogFooter>
-          <Button type="button" variant="outline" @click="dialogOpen = false">关闭</Button>
+          <Button type="button" variant="outline" @click="dialogOpen = false">{{ t('productManagement.editor.carbonRimExcel.close') }}</Button>
           <Button type="button" :disabled="!preview || importPlan.errors.length > 0 || previewing || engineeringFactsLocked" @click="applyImportToEditor">
-            应用到当前表单
+            {{ t('productManagement.editor.carbonRimExcel.applyToForm') }}
           </Button>
         </DialogFooter>
       </DialogContent>
@@ -146,6 +146,7 @@ import type { CarbonRimDedicatedProductVariantForm } from '@/modules/product/car
 import type { CarbonRimSelectableOptionForm } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { Button } from '@/components/ui/button'
+import { useAdminI18n } from '@/i18n'
 
 const props = withDefaults(defineProps<{
   productCurrency: string
@@ -159,6 +160,7 @@ const props = withDefaults(defineProps<{
   canAddVariants: true,
   engineeringFactsLocked: false,
 })
+const { t } = useAdminI18n()
 
 const emit = defineEmits<{
   (event: 'apply', payload: {
@@ -188,6 +190,154 @@ const importPlan = computed(() => buildCarbonRimSalesVariantExcelImportPlan({
   decalOptions: props.decalOptions,
 }))
 
+const translateCarbonRimExcelImportMessage = (message: string): string => {
+  const rowError = message.match(/^Excel 第 (\d+) 行：(.+)$/)
+  if (rowError) {
+    return t('productManagement.editor.carbonRimExcel.errors.rowError', {
+      row: rowError[1],
+      message: translateCarbonRimExcelImportMessage(rowError[2]),
+    })
+  }
+
+  const translatedErrorKey = resolveCarbonRimExcelImportErrorKey(message)
+  if (translatedErrorKey) return t(`productManagement.editor.carbonRimExcel.errors.${translatedErrorKey}`)
+
+  const holeCountError = message.match(/^已保存 SKU 的孔数固定为 (\d+)，导入文件中的 (\d+) 孔不能应用$/)
+  if (holeCountError) {
+    return t('productManagement.editor.carbonRimExcel.errors.savedHoleCount', {
+      current: holeCountError[1],
+      imported: holeCountError[2],
+    })
+  }
+
+  const duplicateSkuError = message.match(/^当前表单中已有重复的 SKU 编码 (.+)$/)
+  if (duplicateSkuError) {
+    return t('productManagement.editor.carbonRimExcel.errors.duplicateSku', { sku: duplicateSkuError[1] })
+  }
+
+  const repeatedFileSkuError = message.match(/^SKU 与第 (\d+) 行重复$/)
+  if (repeatedFileSkuError) {
+    return t('productManagement.editor.carbonRimExcel.errors.repeatedFileSku', { row: repeatedFileSkuError[1] })
+  }
+
+  const duplicateConfigurationError = message.match(/^SKU 名称、孔数、孔位布局、涂装和水标组合与第 (\d+) 个当前 SKU 重复$/)
+  if (duplicateConfigurationError) {
+    return t('productManagement.editor.carbonRimExcel.errors.duplicateConfiguration', { number: duplicateConfigurationError[1] })
+  }
+
+  const duplicateCurrentConfigurationError = message.match(/^当前 SKU 第 (\d+) 行与第 (\d+) 行的实际销售组合重复$/)
+  if (duplicateCurrentConfigurationError) {
+    return t('productManagement.editor.carbonRimExcel.errors.duplicateCurrentConfiguration', {
+      current: duplicateCurrentConfigurationError[1],
+      previous: duplicateCurrentConfigurationError[2],
+    })
+  }
+
+  const addedSkuWarning = message.match(/^新增 SKU (.+) 尚未配置线路计费模板$/)
+  if (addedSkuWarning) {
+    return t('productManagement.editor.carbonRimExcel.warnings.missingShippingTemplate', { sku: addedSkuWarning[1] })
+  }
+
+  const finishImageWarning = message.match(/^涂装“(.+)”需要关联图片$/)
+  if (finishImageWarning) {
+    return t('productManagement.editor.carbonRimExcel.warnings.finishImage', { finish: finishImageWarning[1] })
+  }
+
+  const decalImageWarning = message.match(/^水标\/LOGO“(.+)”需要关联图片$/)
+  if (decalImageWarning) {
+    return t('productManagement.editor.carbonRimExcel.warnings.decalImage', { decal: decalImageWarning[1] })
+  }
+
+  const fieldError = message.match(/^([^：]+)：(.+)$/)
+  if (fieldError) {
+    return translateCarbonRimExcelFieldError(fieldError[1], fieldError[2])
+  }
+
+  const headerError = message.match(/^第 (\d+) 列表头应为“(.+)”，请使用原始模板$/)
+  if (headerError) {
+    return t('productManagement.editor.carbonRimExcel.errors.headerMismatch', {
+      column: headerError[1],
+      header: translateCarbonRimExcelHeader(headerError[2]),
+    })
+  }
+
+  return message
+}
+
+const resolveCarbonRimExcelImportErrorKey = (message: string): string => {
+  const exactErrors: Record<string, string> = {
+    '价格超过当前币种可保存的金额范围或小数位': 'priceOutOfRange',
+    '已启用商品的 SKU 价格必须大于 0': 'activePriceRequired',
+    '已启用商品的 SKU 重量必须大于 0 克': 'activeWeightRequired',
+    '默认 SKU 必须同时启用': 'defaultMustBeActive',
+    '语言副本不能新增 SKU，请到原语言商品中添加': 'translationCopyCannotAdd',
+    '应用结果中必须且只能有一个默认 SKU': 'singleDefaultRequired',
+    '应用结果中至少需要一个启用的 SKU': 'atLeastOneActive',
+    '模板之外的列包含数据，请检查文件列数': 'extraColumns',
+    '默认SKU 列必须且只能有一行填写“是”': 'singleDefaultRequired',
+    '表头列数不正确，请使用车圈 SKU 模板，不要删除、增加或调换列': 'headerCount',
+    'Excel file contains no SKU rows': 'noSkuRows',
+    'cannot open Excel workbook': 'invalidWorkbook',
+    '车圈 SKU Excel 模板生成失败': 'templateGenerationFailed',
+    '车圈 SKU 模板接口没有返回有效的 Excel 文件': 'invalidTemplateResponse',
+    'Excel 上传请求超过 11 MB': 'requestTooLarge',
+    '请选择车圈 SKU Excel 文件': 'fileRequired',
+    '只支持 .xlsx 格式的车圈 SKU 模板': 'xlsxOnly',
+    'Excel 文件必须大于 0 且不超过 10 MB': 'fileSizeLimit',
+    '无法读取 Excel 文件': 'invalidWorkbook',
+  }
+  if (exactErrors[message]) return exactErrors[message]
+  if (message.startsWith('cannot open Excel workbook:')) return 'invalidWorkbook'
+  if (message.startsWith('Excel file contains more than ')) return 'tooManyRows'
+  if (message.startsWith('row ') && message.endsWith(' is outside the supported template range')) return 'rowOutsideRange'
+  if (message.startsWith('cannot read worksheet ')) return 'cannotReadWorksheet'
+  if (message.startsWith('worksheet ') && message.endsWith(' is empty')) return 'emptyWorksheet'
+  return ''
+}
+
+const translateCarbonRimExcelFieldError = (field: string, detail: string): string => {
+  const fieldKeys: Record<string, string> = {
+    'SKU': 'sku', 'SKU名称': 'skuName', '价格': 'price', '库存': 'inventory', '车圈重量': 'rimWeight',
+    '默认SKU': 'defaultSku', '启用': 'enabled', '孔数': 'spokeHoleCount', '孔位布局': 'drillingPattern',
+    '涂装代码': 'finishCode', '水标/LOGO名称': 'decalName', '重量公差': 'weightTolerance',
+    'ERD': 'erd', 'ERD测量约定': 'erdMeasurementNotes',
+  }
+  const detailKeys: Record<string, string> = {
+    '不能为空': 'required',
+    '不能超过 120 个字符': 'skuLength',
+    '不能超过 160 个字符': 'skuNameLength',
+    '必须为 1 到 128 之间的整数': 'holeCountRange',
+    '只接受 uniform、paired、2-to-1 或 g3': 'drillingPatternValue',
+    '使用小写字母、数字和短横线，最多 80 个字符': 'finishCodeFormat',
+    '不能超过 120 字节': 'decalLength',
+    '填写时必须大于 0': 'erdPositive',
+    '填写 ERD 时必填': 'erdNotesRequired',
+    '不能超过 1000 字节': 'erdNotesLength',
+    '必须为非负整数': 'nonNegativeInteger',
+    '请选择是或否': 'chooseYesOrNo',
+    '只接受是或否': 'yesOrNoValue',
+    '必须为非负数': 'nonNegativeNumber',
+  }
+  const fieldKey = fieldKeys[field]
+  const detailKey = detailKeys[detail]
+  if (!fieldKey || !detailKey) return `${field}：${detail}`
+  return t('productManagement.editor.carbonRimExcel.errors.fieldError', {
+    field: t(`productManagement.editor.carbonRimExcel.fields.${fieldKey}`),
+    message: t(`productManagement.editor.carbonRimExcel.errors.${detailKey}`),
+  })
+}
+
+const translateCarbonRimExcelHeader = (header: string): string => {
+  const headers: Record<string, string> = {
+    'SKU': 'sku', 'SKU名称': 'skuName', '价格': 'price', '库存': 'inventory', '车圈重量(g)': 'rimWeight',
+    '默认SKU': 'defaultSku', '启用': 'enabled', '孔数': 'spokeHoleCount', '孔位布局': 'drillingPattern',
+    '涂装代码': 'finishCode', '水标/LOGO名称': 'decalName', '重量公差(g)': 'weightTolerance',
+    'ERD(mm)': 'erd', 'ERD测量约定': 'erdMeasurementNotes',
+  }
+  const key = headers[header]
+  return key ? t(`productManagement.editor.carbonRimExcel.fields.${key}`) : header
+}
+
 async function downloadTemplate(): Promise<void> {
   downloadingTemplate.value = true
   try {
@@ -199,7 +349,8 @@ async function downloadTemplate(): Promise<void> {
     link.click()
     window.setTimeout(() => URL.revokeObjectURL(url), 0)
   } catch (error) {
-    toast.error(await readErrorMessage(error, '车圈 SKU 模板下载失败'))
+    const message = await readErrorMessage(error, t('productManagement.editor.carbonRimExcel.templateDownloadFailed'))
+    toast.error(translateCarbonRimExcelImportMessage(message))
   } finally {
     downloadingTemplate.value = false
   }
@@ -226,7 +377,8 @@ async function previewSelectedFile(): Promise<void> {
   try {
     preview.value = await carbonRimSalesVariantExcelImportApi.previewFile(selectedFile.value)
   } catch (error) {
-    previewError.value = await readErrorMessage(error, 'Excel 解析失败，请检查文件和表头后重试')
+    const message = await readErrorMessage(error, t('productManagement.editor.carbonRimExcel.previewFailed'))
+    previewError.value = translateCarbonRimExcelImportMessage(message)
   } finally {
     previewing.value = false
   }
@@ -239,7 +391,10 @@ function applyImportToEditor(): void {
     finishOptions: importPlan.value.finishOptions,
     decalOptions: importPlan.value.decalOptions,
   })
-  toast.success('已将 ' + importPlan.value.addedCount + ' 条新 SKU 和 ' + importPlan.value.updatedCount + ' 条更新填入表单')
+  toast.success(t('productManagement.editor.carbonRimExcel.appliedToast', {
+    added: importPlan.value.addedCount,
+    updated: importPlan.value.updatedCount,
+  }))
   dialogOpen.value = false
 }
 

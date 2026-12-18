@@ -3,7 +3,7 @@ import { computed } from 'vue'
 import { hasBrowserCookie } from '~/utils/browserCookies'
 
 interface LoginPayload {
-  username: string
+  email_or_username: string
   password: string
   remember?: boolean
   corporate_website?: string
@@ -55,7 +55,12 @@ const unwrapData = <T>(payload: T | { data?: T } | null | undefined): T | null =
 
 export function useAuth() {
   const nuxtApp = useNuxtApp()
-  const { baseURL, request } = useApiRequest()
+  const {
+    baseURL,
+    request,
+    refreshStorefrontSession,
+    waitForStorefrontSessionRefresh,
+  } = useApiRequest()
 
   const user = useState<AuthUser | null>('auth-user', () => null)
   const loading = useState<boolean>('auth-loading', () => false)
@@ -95,7 +100,17 @@ export function useAuth() {
     const sessionRequest = (async () => {
       try {
         const response = await request<AuthUser | { data?: AuthUser }>('/auth/profile', { headers: { 'Accept': 'application/json' } }, 'Unable to fetch session')
-        const data = unwrapData<AuthUser>(response)
+        let data = unwrapData<AuthUser>(response)
+        if (!data && import.meta.client && hasBrowserCookie('storefront_csrf_token')) {
+          if (await refreshStorefrontSession()) {
+            const refreshedProfile = await request<AuthUser | { data?: AuthUser }>(
+              '/auth/profile',
+              { headers: { 'Accept': 'application/json' } },
+              'Unable to fetch refreshed session',
+            )
+            data = unwrapData<AuthUser>(refreshedProfile)
+          }
+        }
         if (sessionVersion.value !== requestVersion) {
           return null
         }
@@ -144,6 +159,7 @@ export function useAuth() {
       const responsePayload = unwrapData<{ token?: string, user?: AuthUser }>(response)
       const data = responsePayload?.user || null
       user.value = data
+      logoutInFlight.value = false
       return data
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Login failed'
@@ -190,6 +206,7 @@ export function useAuth() {
     sessionRequests.delete(nuxtApp)
     user.value = null
     initialized.value = false
+    await waitForStorefrontSessionRefresh()
 
     if (!baseURL) {
       logoutInFlight.value = false
@@ -233,6 +250,7 @@ export function useAuth() {
       const payload = unwrapData<{ token?: string, user?: AuthUser }>(response)
       const data = payload?.user || null
       user.value = data
+      logoutInFlight.value = false
       return data
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Google login failed'

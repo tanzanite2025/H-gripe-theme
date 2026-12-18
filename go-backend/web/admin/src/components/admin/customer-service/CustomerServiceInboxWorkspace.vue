@@ -49,7 +49,6 @@
       <CustomerConversationListPanel
         :conversations="conversations"
         :selected-conversation="selectedConversation"
-        :assignable-agents="assignableAgents"
         :customer-typing-by-conversation="customerTypingByConversation"
         :pagination="pagination"
         :total-pages="totalPages"
@@ -99,7 +98,6 @@
         v-if="mobileView === 'conversations'"
         :conversations="conversations"
         :selected-conversation="selectedConversation"
-        :assignable-agents="assignableAgents"
         :customer-typing-by-conversation="customerTypingByConversation"
         :pagination="pagination"
         :total-pages="totalPages"

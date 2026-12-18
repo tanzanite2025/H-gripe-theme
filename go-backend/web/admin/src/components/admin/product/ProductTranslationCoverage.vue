@@ -10,11 +10,11 @@
     </div>
     <div v-if="group.missing_locales.length > 0" class="flex items-center gap-1 text-[14px] font-medium text-amber-600 dark:text-amber-400">
       <CircleAlert class="size-3" />
-      缺 {{ group.missing_locales.length }} 语言
+      {{ t('productManagement.translationCoverage.missingCount', { count: group.missing_locales.length }) }}
     </div>
     <div v-else class="flex items-center gap-1 text-[14px] font-medium text-emerald-600 dark:text-emerald-400">
       <CircleCheck class="size-3" />
-      已覆盖
+      {{ t('productManagement.translationCoverage.complete') }}
     </div>
   </div>
   <span v-else class="text-muted-foreground/50">-</span>
@@ -24,6 +24,9 @@
 import { computed } from 'vue'
 import { CircleAlert, CircleCheck, Languages } from '@lucide/vue'
 import type { ProductTranslationGroup } from '@/modules/product/productEditorTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t, locale } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   group?: ProductTranslationGroup | null
@@ -35,8 +38,11 @@ const props = withDefaults(defineProps<{
 })
 
 const missingTitle = computed(() => {
-  if (!props.group || props.group.missing_locales.length === 0) return '翻译组已覆盖所有启用语言'
-  return `缺少语言：${props.group.missing_locales.map((locale) => props.localeName(locale)).join('、')}`
+  if (!props.group || props.group.missing_locales.length === 0) return t('productManagement.translationCoverage.completeTitle')
+  const separator = locale.value === 'zh-CN' ? '、' : ', '
+  return t('productManagement.translationCoverage.missingTitle', {
+    locales: props.group.missing_locales.map((languageLocale) => props.localeName(languageLocale)).join(separator),
+  })
 })
 </script>
 

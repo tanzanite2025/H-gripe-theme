@@ -43,6 +43,9 @@ func (r *MediaRepository) mediaAssetLibraryListQueryWithBusinessPartitionAndAcce
 	if filter.Visibility != "" {
 		query = query.Where("visibility = ?", filter.Visibility)
 	}
+	if filter.UploadPurpose != "" {
+		query = query.Where("upload_purpose = ?", filter.UploadPurpose)
+	}
 	if search := strings.TrimSpace(filter.Search); search != "" {
 		like := "%" + strings.ToLower(search) + "%"
 		query = query.Where("LOWER(COALESCE(filename, '')) LIKE ? OR LOWER(COALESCE(original_filename, '')) LIKE ? OR LOWER(COALESCE(alt, '')) LIKE ? OR LOWER(COALESCE(caption, '')) LIKE ? OR LOWER(COALESCE(url, '')) LIKE ?", like, like, like, like, like)

@@ -9,7 +9,7 @@ interface RenderResponse {
 }
 
 export default defineNitroPlugin((nitroApp) => {
-  nitroApp.hooks.hook('render:response', (response: RenderResponse) => {
+  nitroApp.hooks.hook('render:response', (response: RenderResponse, { event }) => {
     if (typeof response.body !== 'string' || !response.body.includes('<html')) return
 
     const secured = secureHtmlWithContentSecurityPolicy(response.body)
@@ -23,7 +23,9 @@ export default defineNitroPlugin((nitroApp) => {
     // documents that `no-transform` prevents this HTML rewrite, so preserve
     // the existing cache directives and add the narrowly scoped directive to
     // keep the response compatible with the site's CSP.
-    response.headers['cache-control'] = appendNoTransformDirectiveToHtmlCacheControl(response.headers['cache-control'])
+    response.headers['cache-control'] = appendNoTransformDirectiveToHtmlCacheControl(
+      response.headers['cache-control'] ?? getResponseHeader(event, 'cache-control'),
+    )
   })
 
   nitroApp.hooks.hook('beforeResponse', (event, response) => {

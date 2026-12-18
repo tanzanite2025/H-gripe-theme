@@ -9,15 +9,15 @@
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="handleProductEditorFormSubmit">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
-        <DialogTitle>{{ mode === 'create' ? '添加商品' : '编辑商品' }}</DialogTitle>
+        <DialogTitle>{{ mode === 'create' ? t('productManagement.editor.createTitle') : t('productManagement.editor.editTitle') }}</DialogTitle>
         </DialogHeader>
 
         <div class="grid shrink-0 grid-cols-1 gap-3 border-b px-5 py-3 md:grid-cols-3">
-          <AdminFormField label="商品分类" inline :error="errors.product_category_id">
+          <AdminFormField :label="t('productManagement.editor.productCategory')" inline :error="errors.product_category_id">
             <Select :model-value="productCategorySelectValue" @update:model-value="emit('product-category-select', $event)">
-              <SelectTrigger class="w-full"><SelectValue placeholder="未设置分类" /></SelectTrigger>
+              <SelectTrigger class="w-full"><SelectValue :placeholder="t('productManagement.editor.categoryPlaceholder')" /></SelectTrigger>
               <SelectContent>
-                <SelectItem value="__none__">未设置分类</SelectItem>
+                <SelectItem value="__none__">{{ t('productManagement.editor.categoryNone') }}</SelectItem>
                 <SelectItem
                   v-for="category in productCategories"
                   :key="category.id"
@@ -25,21 +25,21 @@
                   :disabled="category.is_enabled === false && String(form.product_category_id) !== String(category.id)"
                   :style="{ paddingLeft: `${0.75 + Math.max(0, Number(category.depth || 1) - 1) * 1}rem` }"
                 >
-                  {{ category.name }}{{ category.is_enabled === false ? '（停用）' : '' }}
+                  {{ category.name }}{{ category.is_enabled === false ? t('productManagement.editor.disabledOption') : '' }}
                 </SelectItem>
               </SelectContent>
             </Select>
           </AdminFormField>
-          <AdminFormField label="语言" inline required :error="errors.locale">
+          <AdminFormField :label="t('productManagement.editor.locale')" inline required :error="errors.locale">
             <StorefrontLocaleSelect
               v-model="form.locale"
               :language-options="languageOptions"
               :disabled="mode === 'edit'"
               :locked="mode === 'edit'"
-              locked-title="商品语言已锁定"
+              :locked-title="t('productManagement.editor.localeLocked')"
             />
           </AdminFormField>
-          <AdminFormField label="主基准币种" inline required :error="errors.currency">
+          <AdminFormField :label="t('productManagement.editor.baseCurrency')" inline required :error="errors.currency">
             <Input v-model="form.currency" class="font-mono uppercase" disabled />
           </AdminFormField>
         </div>
@@ -60,37 +60,37 @@
           <div v-if="Object.keys(errors).length" role="alert" class="rounded-lg border border-destructive/40 p-3 text-sm text-destructive">
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
-          <AdminFormSection v-if="activeProductEditorStepId === 'product-details'" id="product-basic-information" tabindex="-1" title="基础信息">
+          <AdminFormSection v-if="activeProductEditorStepId === 'product-details'" id="product-basic-information" tabindex="-1" :title="t('productManagement.editor.basicInformation')">
             <div class="grid gap-4 lg:grid-cols-4">
-              <AdminFormField label="商品名称" required :error="errors.name">
-                <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
+              <AdminFormField :label="t('productManagement.editor.productName')" required :error="errors.name">
+                <Input v-model="form.name" :placeholder="t('productManagement.editor.productNamePlaceholder')" @input="emit('clear-error', 'name')" />
               </AdminFormField>
-              <AdminFormField label="商品品牌">
+              <AdminFormField :label="t('productManagement.editor.brand')">
                 <Select :model-value="brandSelectValue" @update:model-value="emit('product-brand-select', $event)">
-                  <SelectTrigger class="w-full"><SelectValue placeholder="未设置品牌" /></SelectTrigger>
+                  <SelectTrigger class="w-full"><SelectValue :placeholder="t('productManagement.editor.brandPlaceholder')" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__none__">未设置品牌</SelectItem>
+                    <SelectItem value="__none__">{{ t('productManagement.editor.brandNone') }}</SelectItem>
                     <SelectItem
                       v-for="brand in brands"
                       :key="brand.id"
                       :value="String(brand.id)"
                       :disabled="brand.is_enabled === false && String(form.brand_id) !== String(brand.id)"
                     >
-                      {{ brand.name }}{{ brand.is_enabled === false ? '（停用）' : '' }}
+                      {{ brand.name }}{{ brand.is_enabled === false ? t('productManagement.editor.disabledOption') : '' }}
                     </SelectItem>
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="型号">
-                <Input v-model="form.generic_product_schema.model" placeholder="例如 ABC-100" />
+              <AdminFormField :label="t('productManagement.editor.model')">
+                <Input v-model="form.generic_product_schema.model" :placeholder="t('productManagement.editor.modelPlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="Slug" required :error="errors.slug">
-                <Input v-model="form.slug" placeholder="例如 crystal-bracelet" @input="emit('clear-error', 'slug')" />
+              <AdminFormField :label="t('productManagement.editor.slug')" required :error="errors.slug">
+                <Input v-model="form.slug" :placeholder="t('productManagement.editor.slugPlaceholder')" @input="emit('clear-error', 'slug')" />
               </AdminFormField>
-              <AdminFormField label="简短描述" class="lg:col-span-4">
-                <Textarea v-model="form.short_description" class="min-h-20" placeholder="用于列表和摘要展示" />
+              <AdminFormField :label="t('productManagement.editor.shortDescription')" class="lg:col-span-4">
+                <Textarea v-model="form.short_description" class="min-h-20" :placeholder="t('productManagement.editor.shortDescriptionPlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="详细描述" class="lg:col-span-4" :error="errors.description">
+              <AdminFormField :label="t('productManagement.editor.detailedDescription')" class="lg:col-span-4" :error="errors.description">
                 <ProductDescriptionEditor
                   v-model="form.description"
                   @update:model-value="emit('clear-error', 'description')"
@@ -112,26 +112,26 @@
           <AdminFormSection
             v-if="activeProductEditorStepId === 'product-specification'"
             id="product-schema-facts"
-            title="产品结构化信息"
-            description="普通商品可选填写；用于前台 Product Schema。未知字段可以留空，不影响商品创建。"
+            :title="t('productManagement.editor.productSpecification')"
+            :description="t('productManagement.editor.productSpecificationDescription')"
           >
             <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-              <AdminFormField label="材料" description-on-demand description="对应 Schema.org material">
-                <Input v-model="form.generic_product_schema.material" placeholder="例如 Aluminum" />
+              <AdminFormField :label="t('productManagement.editor.material')" description-on-demand :description="t('productManagement.editor.materialDescription')">
+                <Input v-model="form.generic_product_schema.material" :placeholder="t('productManagement.editor.materialPlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="颜色" description-on-demand description="对应 Schema.org color">
-                <Input v-model="form.generic_product_schema.color" placeholder="例如 Black" />
+              <AdminFormField :label="t('productManagement.editor.color')" description-on-demand :description="t('productManagement.editor.colorDescription')">
+                <Input v-model="form.generic_product_schema.color" :placeholder="t('productManagement.editor.colorPlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="尺寸" description-on-demand description="对应 Schema.org size">
-                <Input v-model="form.generic_product_schema.size" placeholder="例如 700C" />
+              <AdminFormField :label="t('productManagement.editor.size')" description-on-demand :description="t('productManagement.editor.sizeDescription')">
+                <Input v-model="form.generic_product_schema.size" :placeholder="t('productManagement.editor.sizePlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="产品重量（克）" description-on-demand description="产品级净重，用于商品结构化信息展示。">
-                <Input v-model.number="form.generic_product_schema.weight_g" type="number" min="0" step="0.01" placeholder="可留空" />
+              <AdminFormField :label="t('productManagement.editor.productWeight')" description-on-demand :description="t('productManagement.editor.productWeightDescription')">
+                <Input v-model.number="form.generic_product_schema.weight_g" type="number" min="0" step="0.01" :placeholder="t('productManagement.editor.optional')" />
               </AdminFormField>
             </div>
           </AdminFormSection>
 
-          <AdminFormSection v-if="activeProductEditorStepId === 'sales-variants'" id="product-sales-variants" tabindex="-1" title="SKU 与库存" description="按实际销售方式添加 SKU；名称、编码、价格、成本、重量、线路计费和库存由每个 SKU 独立维护。">
+          <AdminFormSection v-if="activeProductEditorStepId === 'sales-variants'" id="product-sales-variants" tabindex="-1" :title="t('productManagement.editor.variantsTitle')" :description="t('productManagement.editor.variantsDescription')">
             <div class="min-w-0 rounded-lg border">
               <ProductVariantEditor
                 :supplier-cost-visible="supplierCostVisible"
@@ -180,19 +180,19 @@
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
-            description="控制商品的公开状态和前台可见性。"
-            notice="重量和线路计费模板按 SKU 独立维护，请在销售规格中设置。"
+            :description="t('productManagement.editor.publishingDescription')"
+            :notice="t('productManagement.editor.publishingNotice')"
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
 
         </div>
         <DialogFooter class="mx-0 mb-0 shrink-0 rounded-b-[32px] border-t bg-background/95 px-5 py-4 backdrop-blur">
-          <Button type="button" variant="outline" @click="requestProductEditorOpenChange(false)">取消</Button>
-          <Button v-if="activeProductEditorStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">上一步</Button>
-          <Button v-if="activeProductEditorStepIndex < productEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">下一步</Button>
+          <Button type="button" variant="outline" @click="requestProductEditorOpenChange(false)">{{ t('productManagement.editor.cancel') }}</Button>
+          <Button v-if="activeProductEditorStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">{{ t('productManagement.editor.previousStep') }}</Button>
+          <Button v-if="activeProductEditorStepIndex < productEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">{{ t('productManagement.editor.nextStep') }}</Button>
           <Button type="submit" :disabled="submitting || supplierCostPending || uploadingMedia">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
-            {{ supplierCostPending ? '请先处理成本资料' : submitting ? '保存中' : '保存商品' }}
+            {{ supplierCostPending ? t('productManagement.editor.handleCostBeforeSaving') : submitting ? t('productManagement.editor.saving') : t('productManagement.editor.saveProduct') }}
           </Button>
         </DialogFooter>
       </form>
@@ -227,6 +227,9 @@ import {
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 interface ProductBrandRecord {
   id: number
@@ -313,12 +316,12 @@ const props = defineProps({
 })
 
 const productEditorSteps = [
-  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'] },
-  { id: 'product-specification', label: '产品规格', errorKeys: ['generic_product_schema'] },
-  { id: 'customs-information', label: '清关资料', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'sales-variants', label: 'SKU 与成本', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
+  { id: 'product-details', label: 'Product details', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'] },
+  { id: 'product-specification', label: 'Product specifications', errorKeys: ['generic_product_schema'] },
+  { id: 'customs-information', label: 'Customs information', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
+  { id: 'sales-variants', label: 'SKUs and costs', errorKeys: ['variants'] },
+  { id: 'media', label: 'Product media', errorKeys: ['media'] },
+  { id: 'publishing', label: 'Publishing', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
 ]
 const {
   activeStepId: activeProductEditorStepId,

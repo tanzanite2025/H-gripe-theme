@@ -2,8 +2,8 @@
   <Card class="min-w-0 gap-0 py-0 shadow-none rounded-[24px] border-dashed border-border/80">
     <CardHeader class="relative z-10 flex flex-row items-center justify-between border-b border-dashed border-border/70 py-3.5">
       <div>
-        <CardTitle class="text-sm font-black tracking-tighter uppercase">销售趋势</CardTitle>
-        <CardDescription class="mt-0.5 text-[14px] font-black uppercase tracking-widest opacity-60">最近 30 天表现</CardDescription>
+        <CardTitle class="text-sm font-black tracking-tighter uppercase">{{ t('dashboard.salesTrend') }}</CardTitle>
+        <CardDescription class="mt-0.5 text-[14px] font-black uppercase tracking-widest opacity-60">{{ t('dashboard.recentThirtyDays') }}</CardDescription>
       </div>
       <Tooltip>
         <TooltipTrigger as-child>
@@ -11,14 +11,14 @@
             variant="outline"
             size="icon"
             class="rounded-full border-dashed size-8"
-            aria-label="刷新销售趋势"
+            :aria-label="t('dashboard.refreshSalesTrend')"
             :disabled="chartLoading"
             @click="emit('refresh')"
           >
  <RefreshCw class="size-3.5" :class="chartLoading ? 'animate-spin': ''" />
           </Button>
         </TooltipTrigger>
-        <TooltipContent class="font-bold text-[14px]">刷新销售趋势</TooltipContent>
+        <TooltipContent class="font-bold text-[14px]">{{ t('dashboard.refreshSalesTrend') }}</TooltipContent>
       </Tooltip>
     </CardHeader>
     <CardContent class="relative z-10 flex h-80 items-center justify-center p-4">
@@ -29,7 +29,7 @@
       <v-chart v-else-if="chartOption" class="h-full w-full" :option="chartOption" autoresize />
       <div v-else class="flex flex-col items-center text-center text-muted-foreground">
         <ChartNoAxesCombined class="mb-3 size-8 opacity-55 text-primary" />
-        <p class="text-[14px] font-black uppercase tracking-wider text-foreground/75">暂无销售数据</p>
+        <p class="text-[14px] font-black uppercase tracking-wider text-foreground/75">{{ t('dashboard.noSalesData') }}</p>
       </div>
     </CardContent>
   </Card>
@@ -47,8 +47,10 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
+import { useAdminI18n } from '@/i18n'
 
 use([CanvasRenderer, LineChart, GridComponent, TooltipComponent, LegendComponent])
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   chartLoading?: boolean

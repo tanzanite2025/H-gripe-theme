@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"commerce-platform/internal/domain/user"
 	"commerce-platform/internal/pkg/config"
+	"commerce-platform/internal/pkg/securecookie"
 	"commerce-platform/internal/service"
 	"context"
 	"encoding/json"
@@ -172,6 +173,62 @@ func TestLoginHandler(t *testing.T) {
 	assert.NotNil(t, response["data"])
 	assert.NotEmpty(t, w.Result().Cookies())
 	mockRepo.AssertExpectations(t)
+}
+
+func TestRefreshSessionPreservesRememberPreference(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+
+	for _, testCase := range []struct {
+		name         string
+		remember     bool
+		accessMaxAge int
+		maxAge       int
+	}{
+		{name: "remembered session", remember: true, accessMaxAge: 24 * 60 * 60, maxAge: 168 * 60 * 60},
+		{name: "browser session", remember: false, accessMaxAge: 0, maxAge: 0},
+	} {
+		t.Run(testCase.name, func(t *testing.T) {
+			mockRepo := new(MockUserRepository)
+			authService := service.NewAuthService(mockRepo, config.JWTConfig{
+				Secret:             "test-secret",
+				ExpireHours:        24,
+				RefreshExpireHours: 168,
+			})
+			handler := NewHandler(authService)
+			testUser := &user.User{
+				ID:       9,
+				Email:    "session@example.com",
+				Username: "session-user",
+				Role:     "user",
+				Status:   "active",
+			}
+
+			refreshToken, err := authService.GenerateRefreshTokenWithRemember(testUser, testCase.remember)
+			assert.NoError(t, err)
+			mockRepo.On("FindByID", uint(9)).Return(testUser, nil).Twice()
+
+			recorder := httptest.NewRecorder()
+			context, _ := gin.CreateTestContext(recorder)
+			request := httptest.NewRequest(http.MethodPost, "/api/v1/auth/refresh", nil)
+			request.AddCookie(&http.Cookie{Name: securecookie.StorefrontRefreshTokenCookie, Value: refreshToken})
+			context.Request = request
+
+			handler.RefreshSession(context)
+
+			assert.Equal(t, http.StatusOK, recorder.Code)
+			cookies := recorder.Result().Cookies()
+			assert.Len(t, cookies, 3)
+			for _, cookie := range cookies {
+				switch cookie.Name {
+				case securecookie.StorefrontAuthTokenCookie:
+					assert.Equal(t, testCase.accessMaxAge, cookie.MaxAge)
+				case securecookie.StorefrontRefreshTokenCookie, securecookie.StorefrontCSRFTokenCookie:
+					assert.Equal(t, testCase.maxAge, cookie.MaxAge)
+				}
+			}
+			mockRepo.AssertExpectations(t)
+		})
+	}
 }
 
 func TestLoginHoneypotSilentlyDropsBeforeAuthService(t *testing.T) {

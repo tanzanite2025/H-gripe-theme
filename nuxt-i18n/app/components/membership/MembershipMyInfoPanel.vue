@@ -30,15 +30,15 @@
             </div>
             <div class="member-actions">
               <template v-if="!isLogged">
-                <button class="btn-primary" type="button" @click="emit('open-auth', 'register')">
+                <button class="btn-primary" type="button" @click="openAuthForm('register')">
                   {{ t('user.register', 'Register') }}
                 </button>
-                <button class="btn-secondary" type="button" @click="emit('open-auth', 'login')">
+                <button class="btn-secondary" type="button" @click="openAuthForm('login')">
                   {{ t('user.login', 'Login') }}
                 </button>
               </template>
               <template v-else>
-                <button class="btn-danger" type="button" @click="emit('logout')">
+                <button class="btn-danger" type="button" @click="doLogout">
                   {{ t('user.logout', 'Logout') }}
                 </button>
               </template>
@@ -93,8 +93,8 @@
                 </div>
               </div>
               <MembershipDailyCheckInButton
-                :base-points="props.checkInBasePoints"
-                @check-in-complete="emit('check-in-complete')"
+                :base-points="Number(loyaltyRules?.checkin_base_points ?? 0)"
+                @check-in-complete="refreshData"
               />
             </div>
           </div>
@@ -123,57 +123,57 @@
         </div>
       </div>
     </section>
+
+    <LazyAuthModal
+      v-if="showAuthModal"
+      v-model="showAuthModal"
+      :default-mode="authMode"
+      embedded
+      @mode-change="authMode = $event"
+      @success="handleAuthSuccess"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n, useLocalePath } from '#imports'
 import BadgeAvatar from '~/components/BadgeAvatar.vue'
+import { useMembership } from '~/composables/useMembership'
 import { usePageMessages } from '~/composables/usePageMessages'
 
-interface ProfileInfo {
-  fullName?: string
-  company?: string
-  country?: string
-  phone?: string
+defineProps<{ isModal?: boolean }>()
+
+const {
+  isLogged,
+  levelName,
+  topTierImage,
+  points,
+  profileInfo,
+  tierInfo,
+  levelDiscounts,
+  loyaltyRules,
+  doLogout,
+  initMembership,
+  refreshData,
+} = useMembership()
+
+const showAuthModal = ref(false)
+const authMode = ref<'login' | 'register'>('login')
+
+const openAuthForm = (mode: 'login' | 'register') => {
+  authMode.value = mode
+  showAuthModal.value = true
 }
 
-interface TierRecord {
-  min?: number | string | null
+const handleAuthSuccess = async () => {
+  showAuthModal.value = false
+  await refreshData()
 }
 
-interface TierInfo {
-  current: TierRecord | null
-  next: TierRecord | null
-  pct: number
-}
-
-interface LevelDiscounts {
-  discountRate: number
-}
-
-const props = withDefaults(defineProps<{
-  isModal?: boolean
-  isLogged: boolean
-  levelName: string
-  topTierImage: string
-  points: number
-  profileInfo?: ProfileInfo | null
-  tierInfo: TierInfo
-  levelDiscounts: LevelDiscounts
-  checkInBasePoints?: number
-}>(), {
-  isModal: false,
-  profileInfo: null,
-  checkInBasePoints: 0,
+onMounted(() => {
+  void initMembership()
 })
-
-const emit = defineEmits<{
-  (event: 'open-auth', mode: 'login' | 'register'): void
-  (event: 'check-in-complete'): void
-  (event: 'logout'): void
-}>()
 
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
@@ -196,7 +196,7 @@ const normalizeLevelKey = (value: string) =>
   value.toLowerCase().trim().replace(/\s+/g, '-')
 
 const displayLevelName = computed(() => {
-  const rawLevel = String(props.levelName || '')
+  const rawLevel = levelName.value
   if (!rawLevel || rawLevel === '—') return rawLevel
   return t(`resourcesMembershipMyInfo.levels.rows.${normalizeLevelKey(rawLevel)}`, rawLevel)
 })

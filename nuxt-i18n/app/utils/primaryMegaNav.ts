@@ -196,6 +196,16 @@ export const primaryMegaNavSections: PrimaryMegaNavSection[] = [
         size: 'standard',
         accent: 'emerald',
       },
+      {
+        id: 'downloads',
+        labelKey: 'resources.downloads',
+        labelFallback: 'Downloads',
+        description: 'Product manuals, specifications, and public PDF documents.',
+        to: '/resources/downloads',
+        icon: 'lucide:file-down',
+        size: 'standard',
+        accent: 'emerald',
+      },
     ],
   },
   {

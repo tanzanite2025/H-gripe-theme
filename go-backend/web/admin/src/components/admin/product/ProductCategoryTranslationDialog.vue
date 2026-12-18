@@ -3,23 +3,23 @@
     <DialogContent size="lg" class="max-h-[90dvh] overflow-y-auto">
       <form @submit.prevent="emit('save', payload())">
         <DialogHeader>
-          <DialogTitle>分类翻译</DialogTitle>
+          <DialogTitle>{{ t('productCategories.translationTitle') }}</DialogTitle>
           <DialogDescription>
-            {{ categoryName || '商品分类' }}
+            {{ categoryName || t('productCategories.pageTitle') }}
           </DialogDescription>
         </DialogHeader>
 
         <div class="mt-4 space-y-2">
           <div v-if="loading" class="flex items-center justify-center gap-2 rounded-lg border border-dashed p-8 text-sm text-muted-foreground">
             <LoaderCircle class="size-4 animate-spin" />
-            加载翻译中...
+            {{ t('productCategories.translationLoading') }}…
           </div>
 
           <template v-else>
             <div class="hidden grid-cols-[minmax(150px,0.6fr)_minmax(220px,1fr)_minmax(220px,1fr)] gap-2 px-3 text-[14px] font-medium text-muted-foreground md:grid">
-              <div>语言</div>
-              <div>分类名称</div>
-              <div>分类描述</div>
+              <div>{{ t('productCategories.translationColumns.language') }}</div>
+              <div>{{ t('productCategories.translationColumns.name') }}</div>
+              <div>{{ t('productCategories.translationColumns.description') }}</div>
             </div>
             <div
               v-for="translation in rows"
@@ -32,11 +32,11 @@
               </div>
               <Input
                 v-model="translation.name"
-                :placeholder="`请输入${languageLabel(translation.locale)}分类名称`"
+                :placeholder="t('productCategories.translationNamePlaceholder', { language: languageLabel(translation.locale) })"
               />
               <Input
                 v-model="translation.description"
-                :placeholder="`请输入${languageLabel(translation.locale)}分类描述（可选）`"
+                :placeholder="t('productCategories.translationDescriptionPlaceholder', { language: languageLabel(translation.locale) })"
               />
             </div>
           </template>
@@ -44,11 +44,11 @@
 
         <DialogFooter class="mt-5">
           <Button type="button" variant="outline" :disabled="saving" @click="emit('update:open', false)">
-            取消
+            {{ t('common.cancel') }}
           </Button>
           <Button type="submit" :disabled="loading || saving">
             <LoaderCircle v-if="saving" class="size-4 animate-spin" />
-            {{ saving ? '保存中' : '保存翻译' }}
+            {{ saving ? t('common.saving') : t('productCategories.saveTranslations') }}
           </Button>
         </DialogFooter>
       </form>
@@ -75,6 +75,7 @@ import type {
   ProductCategoryTranslationPayload,
 } from '@/modules/product/productCategoryTypes'
 import type { ProductCategoryTranslationRecord } from '@/api/productCategories'
+import { useAdminI18n } from '@/i18n'
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -91,6 +92,7 @@ const props = withDefaults(defineProps<{
   loading: false,
   saving: false,
 })
+const { t } = useAdminI18n()
 
 const emit = defineEmits<{
   (event: 'update:open', value: boolean): void

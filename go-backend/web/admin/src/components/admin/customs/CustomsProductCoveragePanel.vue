@@ -3,14 +3,14 @@
     <CardHeader class="border-b">
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <CardTitle>商品清关完整度</CardTitle>
-          <CardDescription>默认聚焦有缺失字段的商品，逐个补齐后即可进入正常结算和清关流程。</CardDescription>
+          <CardTitle>{{ t('customsCenter.coverage.title') }}</CardTitle>
+          <CardDescription>{{ t('customsCenter.coverage.description') }}</CardDescription>
         </div>
         <div class="flex items-center gap-2">
           <span class="rounded-full bg-amber-500/10 px-2.5 py-1 text-[14px] font-semibold text-amber-700">
-            当前 {{ productTotal }} 件
+            {{ t('customsCenter.coverage.currentCount', { count: productTotal }) }}
           </span>
-          <Button variant="ghost" size="icon" aria-label="刷新商品清关状态" @click="emit('refresh')">
+          <Button variant="ghost" size="icon" :aria-label="t('customsCenter.coverage.refresh')" @click="emit('refresh')">
             <RefreshCw class="size-4" :class="{ 'animate-spin': productLoading }" />
           </Button>
         </div>
@@ -23,25 +23,25 @@
           <Input
             v-model="filters.search"
             class="pl-9"
-            placeholder="搜索商品名称、SKU"
+            :placeholder="t('customsCenter.coverage.searchPlaceholder')"
             @keyup.enter="emit('apply')"
           />
         </div>
         <Select v-model="filters.customs_status">
-          <SelectTrigger><SelectValue placeholder="清关状态" /></SelectTrigger>
+          <SelectTrigger><SelectValue :placeholder="t('customsCenter.coverage.status')" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="incomplete">有缺失字段</SelectItem>
-            <SelectItem value="complete">资料完整</SelectItem>
-            <SelectItem value="missing_hs_code">缺 HS Code</SelectItem>
-            <SelectItem value="missing_cn_code">缺 CN Code</SelectItem>
-            <SelectItem value="missing_country_of_origin">缺原产国</SelectItem>
-            <SelectItem value="missing_customs_description">缺英文品名</SelectItem>
-            <SelectItem value="all">全部商品</SelectItem>
+            <SelectItem value="incomplete">{{ t('customsCenter.coverage.statusOptions.incomplete') }}</SelectItem>
+            <SelectItem value="complete">{{ t('customsCenter.coverage.statusOptions.complete') }}</SelectItem>
+            <SelectItem value="missing_hs_code">{{ t('customsCenter.coverage.statusOptions.missingHs') }}</SelectItem>
+            <SelectItem value="missing_cn_code">{{ t('customsCenter.coverage.statusOptions.missingCn') }}</SelectItem>
+            <SelectItem value="missing_country_of_origin">{{ t('customsCenter.coverage.statusOptions.missingOrigin') }}</SelectItem>
+            <SelectItem value="missing_customs_description">{{ t('customsCenter.coverage.statusOptions.missingDescription') }}</SelectItem>
+            <SelectItem value="all">{{ t('customsCenter.coverage.statusOptions.all') }}</SelectItem>
           </SelectContent>
         </Select>
         <Button :disabled="productLoading" @click="emit('apply')">
           <Search class="size-4" />
-          筛选
+          {{ t('customsCenter.coverage.filter') }}
         </Button>
       </div>
 
@@ -49,18 +49,18 @@
         <table class="w-full min-w-[640px] text-sm">
           <thead class="bg-muted/40 text-left text-[14px] text-muted-foreground">
             <tr>
-              <th class="px-3 py-2.5 font-medium">商品</th>
-              <th class="px-3 py-2.5 font-medium">资料状态</th>
-              <th class="px-3 py-2.5 font-medium">缺失字段</th>
-              <th class="px-3 py-2.5 text-right font-medium">操作</th>
+              <th class="px-3 py-2.5 font-medium">{{ t('customsCenter.coverage.columns.product') }}</th>
+              <th class="px-3 py-2.5 font-medium">{{ t('customsCenter.coverage.columns.status') }}</th>
+              <th class="px-3 py-2.5 font-medium">{{ t('customsCenter.coverage.columns.missingFields') }}</th>
+              <th class="px-3 py-2.5 text-right font-medium">{{ t('customsCenter.coverage.columns.actions') }}</th>
             </tr>
           </thead>
           <tbody class="divide-y">
             <tr v-if="productLoading">
-              <td colspan="4" class="px-3 py-10 text-center text-sm text-muted-foreground">加载中...</td>
+              <td colspan="4" class="px-3 py-10 text-center text-sm text-muted-foreground">{{ t('common.loading') }}…</td>
             </tr>
             <tr v-else-if="!productRows.length">
-              <td colspan="4" class="px-3 py-10 text-center text-sm text-muted-foreground">没有符合条件的商品。</td>
+              <td colspan="4" class="px-3 py-10 text-center text-sm text-muted-foreground">{{ t('customsCenter.coverage.empty') }}</td>
             </tr>
             <tr v-for="product in productRows" v-else :key="product.id" class="align-top">
               <td class="px-3 py-3">
@@ -74,7 +74,7 @@
                 >
                   <CircleAlert v-if="missingFields(product).length" class="size-3.5" />
                   <CheckCircle2 v-else class="size-3.5" />
-                  {{ missingFields(product).length ? '需补充' : '完整' }}
+                  {{ missingFields(product).length ? t('customsCenter.coverage.incomplete') : t('customsCenter.coverage.complete') }}
                 </span>
               </td>
               <td class="px-3 py-3">
@@ -84,15 +84,15 @@
                     :key="field"
                     class="rounded-full bg-amber-500/10 px-2 py-0.5 text-[14px] text-amber-700"
                   >
-                    {{ field }}
+                    {{ customsFieldLabel(field) }}
                   </span>
                 </div>
-                <span v-else class="text-[14px] text-muted-foreground">HS / CN / 原产国 / 英文品名</span>
+                <span v-else class="text-[14px] text-muted-foreground">{{ t('customsCenter.coverage.completeFields') }}</span>
               </td>
               <td class="px-3 py-3 text-right">
                 <Button variant="outline" size="sm" @click="emit('edit-product', product)">
                   <Pencil class="size-3.5" />
-                  补齐资料
+                  {{ t('customsCenter.coverage.completeAction') }}
                 </Button>
               </td>
             </tr>
@@ -118,7 +118,10 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { missingCustomsFields, type CustomsProductFilters } from '@/modules/customs/customsClassificationTypes'
+import { customsFieldDefinitions, missingCustomsFields, type CustomsProductFilters } from '@/modules/customs/customsClassificationTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   productRows?: Record<string, any>[]
@@ -144,4 +147,8 @@ const emit = defineEmits<{
 }>()
 
 const missingFields = missingCustomsFields
+const customsFieldLabel = (label: string): string => {
+  const field = customsFieldDefinitions.find((definition) => definition.label === label)
+  return field ? t(`customsCenter.coverage.fields.${field.key}`) : label
+}
 </script>

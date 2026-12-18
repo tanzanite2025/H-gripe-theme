@@ -8,7 +8,7 @@ func normalizeMediaType(value string) (string, error) {
 		mediaType = "image"
 	}
 	switch mediaType {
-	case "image", "video":
+	case "image", "video", "document":
 		return mediaType, nil
 	default:
 		return "", ErrUnsupportedMediaType

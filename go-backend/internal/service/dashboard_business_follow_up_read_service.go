@@ -31,15 +31,22 @@ func NewDashboardBusinessFollowUpReadService(failures DashboardBusinessFollowUpF
 	return &DashboardBusinessFollowUpReadService{failures: failures, references: references}
 }
 
-func (s *DashboardBusinessFollowUpReadService) GetCommandCenterOutboxFailures(ctx context.Context, viewerRole auth.Role, viewerUserID uint) DashboardCommandCenterResponse {
-	return s.getDashboardBusinessFollowUpSnapshot(ctx, viewerRole, viewerUserID, 5)
+func (s *DashboardBusinessFollowUpReadService) GetCommandCenterOutboxFailures(ctx context.Context, viewerRole auth.Role, viewerUserID uint, requestedLocale ...string) DashboardCommandCenterResponse {
+	return s.getDashboardBusinessFollowUpSnapshot(ctx, viewerRole, viewerUserID, 5, dashboardBusinessFollowUpResponseLocale(requestedLocale))
 }
 
-func (s *DashboardBusinessFollowUpReadService) GetDashboardBusinessFollowUpList(ctx context.Context, viewerRole auth.Role, viewerUserID uint) DashboardCommandCenterResponse {
-	return s.getDashboardBusinessFollowUpSnapshot(ctx, viewerRole, viewerUserID, 100)
+func (s *DashboardBusinessFollowUpReadService) GetDashboardBusinessFollowUpList(ctx context.Context, viewerRole auth.Role, viewerUserID uint, requestedLocale ...string) DashboardCommandCenterResponse {
+	return s.getDashboardBusinessFollowUpSnapshot(ctx, viewerRole, viewerUserID, 100, dashboardBusinessFollowUpResponseLocale(requestedLocale))
 }
 
-func (s *DashboardBusinessFollowUpReadService) getDashboardBusinessFollowUpSnapshot(ctx context.Context, viewerRole auth.Role, viewerUserID uint, previewLimit int) DashboardCommandCenterResponse {
+func dashboardBusinessFollowUpResponseLocale(requestedLocales []string) string {
+	if len(requestedLocales) > 0 && isDashboardBusinessFollowUpEnglish(requestedLocales[0]) {
+		return "en-US"
+	}
+	return "zh-CN"
+}
+
+func (s *DashboardBusinessFollowUpReadService) getDashboardBusinessFollowUpSnapshot(ctx context.Context, viewerRole auth.Role, viewerUserID uint, previewLimit int, locale string) DashboardCommandCenterResponse {
 	response := DashboardCommandCenterResponse{
 		Timestamp: time.Now().UTC(),
 		ActionCenter: DashboardCommandCenterActionItems{OutboxFailures: DashboardCommandCenterOutboxFailures{
@@ -58,7 +65,7 @@ func (s *DashboardBusinessFollowUpReadService) getDashboardBusinessFollowUpSnaps
 		response.SystemDegradedNodes = append(response.SystemDegradedNodes, "outbox_failures")
 		return response
 	}
-	items, contextUnavailable := s.describeDashboardBusinessFollowUpItems(ctx, snapshot.Items, viewerRole, scope)
+	items, contextUnavailable := s.describeDashboardBusinessFollowUpItems(ctx, snapshot.Items, viewerRole, scope, locale)
 	if contextUnavailable {
 		response.SystemDegradedNodes = append(response.SystemDegradedNodes, "outbox_business_references")
 	}
@@ -71,7 +78,7 @@ func (s *DashboardBusinessFollowUpReadService) getDashboardBusinessFollowUpSnaps
 	return response
 }
 
-func (s *DashboardBusinessFollowUpReadService) describeDashboardBusinessFollowUpItems(ctx context.Context, summaries []repository.DashboardOutboxFailureSummaryItem, viewerRole auth.Role, scope repository.DashboardOutboxBusinessReadScope) ([]DashboardBusinessFollowUpItem, bool) {
+func (s *DashboardBusinessFollowUpReadService) describeDashboardBusinessFollowUpItems(ctx context.Context, summaries []repository.DashboardOutboxFailureSummaryItem, viewerRole auth.Role, scope repository.DashboardOutboxBusinessReadScope, locale string) ([]DashboardBusinessFollowUpItem, bool) {
 	permittedReferences := make([]repository.DashboardOutboxFailureSummaryItem, 0, len(summaries))
 	for _, summary := range summaries {
 		permission := dashboardBusinessFollowUpAggregateReadPermission(summary.AggregateType)
@@ -94,16 +101,20 @@ func (s *DashboardBusinessFollowUpReadService) describeDashboardBusinessFollowUp
 		if related, exists := resolution.References[summary.ID]; exists {
 			reference = &related
 		}
-		item := buildDashboardBusinessFollowUpItem(summary, reference, viewerRole)
+		item := buildDashboardBusinessFollowUpItem(summary, reference, viewerRole, locale)
 		if resolution.UnavailableReferences[summary.ID] {
-			item.RelatedRecordNotice = "关联业务资料暂时无法完整读取，待办数量仍有效。请刷新重试，或将事项编号交给对应负责人定位。"
+			if isDashboardBusinessFollowUpEnglish(locale) {
+				item.RelatedRecordNotice = "The related business details could not be fully loaded. The alert count is still valid. Refresh or give the item ID to the responsible owner so they can locate it."
+			} else {
+				item.RelatedRecordNotice = "关联业务资料暂时无法完整读取，待办数量仍有效。请刷新重试，或将事项编号交给对应负责人定位。"
+			}
 		}
 		items = append(items, item)
 	}
 	return items, len(resolution.DegradedBusinessAggregateTypes) > 0 || len(resolution.UnavailableReferences) > 0
 }
 
-func (s *DashboardBusinessFollowUpReadService) GetDashboardBusinessFollowUpDetail(ctx context.Context, viewerRole auth.Role, viewerUserID, eventID uint) (*DashboardBusinessFollowUpItem, error) {
+func (s *DashboardBusinessFollowUpReadService) GetDashboardBusinessFollowUpDetail(ctx context.Context, viewerRole auth.Role, viewerUserID, eventID uint, requestedLocale ...string) (*DashboardBusinessFollowUpItem, error) {
 	if s == nil || s.failures == nil {
 		return nil, errors.New("dashboard business follow-up reader is unavailable")
 	}
@@ -112,6 +123,6 @@ func (s *DashboardBusinessFollowUpReadService) GetDashboardBusinessFollowUpDetai
 	if err != nil {
 		return nil, err
 	}
-	items, _ := s.describeDashboardBusinessFollowUpItems(ctx, []repository.DashboardOutboxFailureSummaryItem{*summary}, viewerRole, scope)
+	items, _ := s.describeDashboardBusinessFollowUpItems(ctx, []repository.DashboardOutboxFailureSummaryItem{*summary}, viewerRole, scope, dashboardBusinessFollowUpResponseLocale(requestedLocale))
 	return &items[0], nil
 }

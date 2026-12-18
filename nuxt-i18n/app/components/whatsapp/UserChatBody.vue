@@ -26,7 +26,7 @@
                 :key="tab.id"
                 type="button"
                 @click="handleTabClick(tab.id)"
-                class="chat-tools-tab-button relative flex h-11 min-w-[2.75rem] shrink-0 items-center justify-center gap-2 rounded-full border px-3 font-medium transition-all"
+                class="chat-tools-tab-button relative flex h-9 min-w-[2.75rem] shrink-0 items-center justify-center gap-2 rounded-full border px-3 font-medium transition-all"
                 :class="[
                   activeTab === tab.id
                     ? 'chat-tools-tab-button--active border-emerald-700 bg-emerald-700 text-white shadow-lg ring-2 ring-emerald-200 ring-offset-1'

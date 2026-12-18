@@ -1,13 +1,13 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="产品信息模板" description="维护商品详情页的 After-sales 与 Packaging 内容模板">
+    <AdminPageHeader :title="t('productInformationTemplates.pageTitle')" :description="t('productInformationTemplates.pageDescription')">
       <template #actions>
         <Button variant="outline" as-child>
-          <RouterLink to="/catalog/products">商品管理</RouterLink>
+          <RouterLink to="/catalog/products">{{ t('productInformationTemplates.productsLink') }}</RouterLink>
         </Button>
         <Button v-if="hasPermission('product:create')" @click="openCreate">
           <Plus class="size-4" />
-          添加模板
+          {{ t('productInformationTemplates.addTemplate') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -24,19 +24,19 @@
               <div class="min-w-0">
                 <p class="font-semibold">{{ item.name }}</p>
                 <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ item.slug }} · {{ localeName(item.locale) }}</p>
-                <p class="mt-2 line-clamp-2 text-sm text-muted-foreground" v-html="item.content || '暂无内容'" />
+                <p class="mt-2 line-clamp-2 text-sm text-muted-foreground" v-html="item.content || t('productInformationTemplates.noContent')" />
               </div>
               <div class="flex shrink-0 items-center gap-1">
-                <Button v-if="hasPermission('product:edit')" variant="ghost" size="icon" aria-label="编辑模板" @click="openEdit(item)">
+                <Button v-if="hasPermission('product:edit')" variant="ghost" size="icon" :aria-label="t('productInformationTemplates.editTemplate')" @click="openEdit(item)">
                   <Pencil class="size-4" />
                 </Button>
-                <Button v-if="hasPermission('product:delete')" variant="ghost" size="icon" aria-label="删除模板" @click="remove(item)">
+                <Button v-if="hasPermission('product:delete')" variant="ghost" size="icon" :aria-label="t('productInformationTemplates.deleteTemplate')" @click="remove(item)">
                   <Trash2 class="size-4 text-destructive" />
                 </Button>
               </div>
             </div>
           </div>
-          <p v-else class="p-6 text-center text-sm text-muted-foreground">暂无模板</p>
+          <p v-else class="p-6 text-center text-sm text-muted-foreground">{{ t('productInformationTemplates.noTemplates') }}</p>
         </CardContent>
       </Card>
     </div>
@@ -44,24 +44,24 @@
     <Dialog v-model:open="dialogOpen">
       <DialogContent class="max-w-2xl">
         <DialogHeader>
-          <DialogTitle>{{ form.id ? '编辑产品信息模板' : '添加产品信息模板' }}</DialogTitle>
-          <DialogDescription>内容会经过后台富文本净化后保存，并在商品详情页对应标签中展示。</DialogDescription>
+          <DialogTitle>{{ form.id ? t('productInformationTemplates.editTitle') : t('productInformationTemplates.addTitle') }}</DialogTitle>
+          <DialogDescription>{{ t('productInformationTemplates.formDescription') }}</DialogDescription>
         </DialogHeader>
         <form class="space-y-4" @submit.prevent="save">
           <div class="grid gap-4 sm:grid-cols-2">
-            <AdminFormField label="模板类型" required>
+            <AdminFormField :label="t('productInformationTemplates.kind')" required>
               <Select v-model="form.kind" :disabled="Boolean(form.id)">
                 <SelectTrigger><SelectValue /></SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="after_sales">After-sales</SelectItem>
-                  <SelectItem value="packaging">Packaging</SelectItem>
+                  <SelectItem value="after_sales">{{ t('productInformationTemplates.afterSales') }}</SelectItem>
+                  <SelectItem value="packaging">{{ t('productInformationTemplates.packaging') }}</SelectItem>
                 </SelectContent>
               </Select>
             </AdminFormField>
             <AdminFormField
-              label="语言"
+              :label="t('productInformationTemplates.language')"
               required
-              :description="form.id ? '编辑模板时语言已锁定；如需其他语言，请新建对应语种模板。' : '固定为前端支持的 20 个语种。'"
+              :description="form.id ? t('productInformationTemplates.languageLockedDescription') : t('productInformationTemplates.languageDescription')"
             >
               <StorefrontLocaleSelect
                 v-model="form.locale"
@@ -69,28 +69,28 @@
                 :loading="languageLoading"
                 :disabled="Boolean(form.id)"
                 :locked="Boolean(form.id)"
-                locked-title="模板语言已锁定"
+                :locked-title="t('productInformationTemplates.languageLocked')"
               />
             </AdminFormField>
-            <AdminFormField label="模板名称" required>
+            <AdminFormField :label="t('productInformationTemplates.name')" required>
               <Input v-model="form.name" />
             </AdminFormField>
-            <AdminFormField label="模板标识" required>
+            <AdminFormField :label="t('productInformationTemplates.slug')" required>
               <Input v-model="form.slug" class="font-mono" />
             </AdminFormField>
           </div>
-          <AdminFormField label="HTML 内容" description="支持 p、h2-h4、列表、链接、图片和视频等安全标签。">
+          <AdminFormField :label="t('productInformationTemplates.htmlContent')" :description="t('productInformationTemplates.htmlDescription')">
             <ProductDescriptionEditor v-model="form.content" />
           </AdminFormField>
           <div class="flex items-center justify-between gap-4 rounded-lg border px-3 py-2.5">
-            <span class="text-sm">启用模板</span>
+            <span class="text-sm">{{ t('productInformationTemplates.enableTemplate') }}</span>
             <Switch v-model="form.is_enabled" />
           </div>
           <DialogFooter>
-            <Button type="button" variant="outline" @click="dialogOpen = false">取消</Button>
+            <Button type="button" variant="outline" @click="dialogOpen = false">{{ t('common.cancel') }}</Button>
             <Button type="submit" :disabled="saving">
               <LoaderCircle v-if="saving" class="size-4 animate-spin" />
-              保存
+              {{ t('common.save') }}
             </Button>
           </DialogFooter>
         </form>
@@ -118,6 +118,7 @@ import { productInformationTemplateApi } from '@/api/products'
 import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import { normalizeLocaleCode } from '@/lib/languages'
 import { useAuthStore } from '@/stores/auth'
+import { useAdminI18n } from '@/i18n'
 
 interface TemplateRecord {
   id: number
@@ -131,6 +132,7 @@ interface TemplateRecord {
 }
 
 const authStore = useAuthStore()
+const { t } = useAdminI18n()
 const supportedLanguages = useSupportedLanguages()
 const loading = ref(false)
 const saving = ref(false)
@@ -159,14 +161,14 @@ const hasPermission = (permission: string) => authStore.hasPermission(permission
 const groups = computed(() => [
   {
     kind: 'after_sales',
-    label: 'After-sales',
-    description: '商品详情页的售后服务内容。',
+    label: t('productInformationTemplates.afterSales'),
+    description: t('productInformationTemplates.afterSalesDescription'),
     items: items.value.filter((item) => item.kind === 'after_sales')
   },
   {
     kind: 'packaging',
-    label: 'Packaging',
-    description: '商品详情页的包装说明内容。',
+    label: t('productInformationTemplates.packaging'),
+    description: t('productInformationTemplates.packagingDescription'),
     items: items.value.filter((item) => item.kind === 'packaging')
   }
 ])
@@ -206,7 +208,7 @@ const fetchItems = async () => {
     items.value = await productInformationTemplateApi.list({ include_disabled: true })
   } catch (error) {
     console.error('Failed to fetch product information templates:', error)
-    toast.error('模板加载失败')
+    toast.error(t('productInformationTemplates.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -214,12 +216,12 @@ const fetchItems = async () => {
 
 const save = async () => {
   if (!form.name?.trim() || !form.slug?.trim()) {
-    toast.error('请填写模板名称和标识')
+    toast.error(t('productInformationTemplates.requiredNameAndSlug'))
     return
   }
   const locale = normalizeTemplateLocale(form.locale)
   if (!locale) {
-    toast.error('请选择前端支持的固定语种')
+    toast.error(t('productInformationTemplates.localeRequired'))
     return
   }
   saving.value = true
@@ -239,7 +241,7 @@ const save = async () => {
       await productInformationTemplateApi.create(payload)
     }
     dialogOpen.value = false
-    toast.success('模板已保存')
+    toast.success(t('productInformationTemplates.saved'))
     await fetchItems()
   } catch (error) {
     console.error('Failed to save product information template:', error)
@@ -249,10 +251,10 @@ const save = async () => {
 }
 
 const remove = async (item: TemplateRecord) => {
-  if (!window.confirm(`确定删除模板“${item.name}”？已绑定商品会自动取消绑定。`)) return
+  if (!window.confirm(t('productInformationTemplates.deleteConfirm', { name: item.name }))) return
   try {
     await productInformationTemplateApi.remove(item.id)
-    toast.success('模板已删除')
+    toast.success(t('productInformationTemplates.deleted'))
     await fetchItems()
   } catch (error) {
     console.error('Failed to delete product information template:', error)

@@ -1,4 +1,4 @@
-import { useRuntimeConfig } from 'nuxt/app'
+import { useNuxtApp, useRuntimeConfig, useState } from 'nuxt/app'
 import { attachDeviceFingerprintHeader } from '~/utils/deviceFingerprint'
 
 export type MaybeJson = Record<string, unknown> | string | null
@@ -33,6 +33,14 @@ export class ApiRequestError extends Error {
 const defaultCredentials: RequestCredentials = 'include'
 const csrfCookieName = 'storefront_csrf_token'
 const csrfHeaderName = 'X-CSRF-Token'
+const storefrontSessionRefreshRequests = new WeakMap<object, Promise<boolean>>()
+const authPathsWithoutRefreshRetry = new Set([
+  '/auth/login',
+  '/auth/google-login',
+  '/auth/register',
+  '/auth/refresh',
+  '/auth/logout',
+])
 
 const isUnsafeMethod = (method?: string) => !['GET', 'HEAD', 'OPTIONS', 'TRACE'].includes((method || 'GET').toUpperCase())
 
@@ -264,11 +272,13 @@ const extractDetails = (payload: MaybeJson) => {
 }
 
 export function useApiRequest() {
+  const nuxtApp = useNuxtApp()
   const config = useRuntimeConfig()
   const { baseURL, requestBaseURL } = resolveApiBases(config)
   const requestSigningKey = (config.public as { requestSigningKey?: string })?.requestSigningKey || ''
+  const logoutInFlight = useState<boolean>('auth-logout-in-flight', () => false)
 
-  const request: ApiRequestFunction = async <T = MaybeJson>(path: string, init: ApiRequestInit = {}, fallbackMessage = 'Request failed'): Promise<T> => {
+  const sendRequest = async <T = MaybeJson>(path: string, init: ApiRequestInit = {}, fallbackMessage = 'Request failed'): Promise<T> => {
     if (!requestBaseURL) {
       throw new Error('Missing runtimeConfig.public.apiBase for API requests')
     }
@@ -308,9 +318,71 @@ export function useApiRequest() {
     return payload as T
   }
 
+  const refreshStorefrontSession = async () => {
+    if (!import.meta.client || logoutInFlight.value || !readCookie(csrfCookieName)) {
+      return false
+    }
+
+    const pendingRequest = storefrontSessionRefreshRequests.get(nuxtApp)
+    if (pendingRequest) {
+      return pendingRequest
+    }
+
+    const refreshRequest = sendRequest('/auth/refresh', {
+      method: 'POST',
+      headers: { Accept: 'application/json' },
+    }, 'Unable to refresh session')
+      .then(() => true)
+      .catch(() => false)
+
+    storefrontSessionRefreshRequests.set(nuxtApp, refreshRequest)
+
+    try {
+      return await refreshRequest
+    } finally {
+      if (storefrontSessionRefreshRequests.get(nuxtApp) === refreshRequest) {
+        storefrontSessionRefreshRequests.delete(nuxtApp)
+      }
+    }
+  }
+
+  const waitForStorefrontSessionRefresh = async () => {
+    await storefrontSessionRefreshRequests.get(nuxtApp)
+  }
+
+  const requestPublicGet = <T = MaybeJson>(path: string, init: Omit<ApiRequestInit, 'method' | 'body' | 'credentials'> = {}) =>
+    sendRequest<T>(path, { ...init, method: 'GET', credentials: 'omit' })
+
+  const request: ApiRequestFunction = async <T = MaybeJson>(path: string, init: ApiRequestInit = {}, fallbackMessage = 'Request failed'): Promise<T> => {
+    try {
+      return await sendRequest<T>(path, init, fallbackMessage)
+    } catch (error) {
+      const normalizedPath = (path.split('?')[0] || path).replace(/\/+$/, '')
+
+      if (
+        !import.meta.client
+        || logoutInFlight.value
+        || !(error instanceof ApiRequestError)
+        || error.status !== 401
+        || authPathsWithoutRefreshRetry.has(normalizedPath)
+      ) {
+        throw error
+      }
+
+      if (!await refreshStorefrontSession()) {
+        throw error
+      }
+
+      return sendRequest<T>(path, init, fallbackMessage)
+    }
+  }
+
   return {
     baseURL,
     requestBaseURL,
     request,
+    requestPublicGet,
+    refreshStorefrontSession,
+    waitForStorefrontSessionRefresh,
   }
 }

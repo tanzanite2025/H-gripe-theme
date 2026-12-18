@@ -2,8 +2,8 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent class="max-w-4xl">
       <DialogHeader>
-        <DialogTitle>免费编码查询</DialogTitle>
-        <DialogDescription>查询结果只作为候选资料，生成模板前请结合实际材质和目的地规则确认。</DialogDescription>
+        <DialogTitle>{{ t('customsCenter.lookupDialog.title') }}</DialogTitle>
+        <DialogDescription>{{ t('customsCenter.lookupDialog.description') }}</DialogDescription>
       </DialogHeader>
 
       <div class="space-y-4">
@@ -17,14 +17,14 @@
           </Select>
           <Input
             :model-value="query"
-            :placeholder="provider === 'uk_trade_tariff' ? '输入 8 或 10 位 commodity code' : '输入英文商品描述或关键词'"
+            :placeholder="provider === 'uk_trade_tariff' ? t('customsCenter.lookupDialog.ukPlaceholder') : t('customsCenter.lookupDialog.usPlaceholder')"
             @update:model-value="emit('update:query', String($event))"
             @keyup.enter="emit('run')"
           />
           <Button :disabled="loading || !query.trim()" @click="emit('run')">
             <LoaderCircle v-if="loading" class="size-4 animate-spin" />
             <FileSearch v-else class="size-4" />
-            查询
+            {{ t('customsCenter.lookupDialog.search') }}
           </Button>
         </div>
 
@@ -42,20 +42,20 @@
                 </div>
                 <Button v-if="canCreate" variant="outline" size="sm" @click="emit('create-template', candidate)">
                   <Plus class="size-3.5" />
-                  生成模板
+                  {{ t('customsCenter.lookupDialog.createTemplate') }}
                 </Button>
               </div>
             </div>
           </div>
         </div>
-        <p v-else-if="completed" class="text-sm text-muted-foreground">没有返回候选结果。</p>
+        <p v-else-if="completed" class="text-sm text-muted-foreground">{{ t('customsCenter.lookupDialog.emptyResults') }}</p>
         <div v-else class="rounded-lg border border-dashed p-6 text-center text-sm text-muted-foreground">
-          输入商品描述或编码后开始查询。
+          {{ t('customsCenter.lookupDialog.initialHelp') }}
         </div>
       </div>
 
       <DialogFooter>
-        <Button type="button" variant="outline" @click="emit('update:open', false)">关闭</Button>
+        <Button type="button" variant="outline" @click="emit('update:open', false)">{{ t('common.close') }}</Button>
       </DialogFooter>
     </DialogContent>
   </Dialog>
@@ -68,6 +68,9 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { LookupCandidate } from '@/modules/customs/customsClassificationTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   open: boolean

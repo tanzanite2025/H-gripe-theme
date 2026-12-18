@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-4">
-    <Button variant="outline" size="sm" @click="router.push('/')">返回首页</Button>
+    <Button variant="outline" size="sm" @click="router.push('/')">{{ t('dashboard.followUp.backToDashboard') }}</Button>
     <DashboardOutboxFailureActionCenterPanel
       list-mode
       :state="panelState"
@@ -17,6 +17,8 @@ import { Button } from '@/components/ui/button'
 import DashboardOutboxFailureActionCenterPanel from '@/components/admin/dashboard/DashboardOutboxFailureActionCenterPanel.vue'
 import { useDashboardBusinessFollowUpDataLoadingAndTargetSelection } from '@/composables/dashboard/useDashboardBusinessFollowUpDataLoadingAndTargetSelection'
 import { parsePositiveUint32RouteQueryParameter } from '@/lib/parsePositiveUint32RouteQueryParameter'
+import { useAdminI18n } from '@/i18n'
+const { t } = useAdminI18n()
 const router = useRouter()
 const route = useRoute()
 const selectedEventId = computed(() => parsePositiveUint32RouteQueryParameter(route.query.event_id))

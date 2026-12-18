@@ -23,6 +23,9 @@ import UploadSpecHint from '@/components/admin/UploadSpecHint.vue'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { uploadSpecAccept, validateUploadFile } from '@/lib/uploadSpecs'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   modelValue: string
@@ -113,11 +116,11 @@ const insertHTML = (html: string) => {
 const insertLink = () => {
   const value = linkURL.value.trim()
   if (!value) {
-    toast.error('请输入链接地址')
+    toast.error(t('productManagement.descriptionEditor.emptyLink'))
     return
   }
   if (!/^(https?:\/\/|mailto:|\/(?!\/))/i.test(value)) {
-    toast.error('链接只支持 http、https、mailto 或站内路径')
+    toast.error(t('productManagement.descriptionEditor.invalidLink'))
     return
   }
 
@@ -136,11 +139,11 @@ const insertLink = () => {
 const insertVideoURL = () => {
   const value = mediaURL.value.trim()
   if (!value) {
-    toast.error('请输入媒体地址')
+    toast.error(t('productManagement.descriptionEditor.emptyMedia'))
     return
   }
   if (!validContentURL(value)) {
-    toast.error('媒体地址只支持 http、https 或站内路径')
+    toast.error(t('productManagement.descriptionEditor.invalidMedia'))
     return
   }
   insertMedia('video', value)
@@ -182,10 +185,10 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
     if (type === 'image') {
       const validation = await validateUploadFile(file, 'product_description_image')
       if (!validation.ok) {
-        toast.error(validation.error || '详情图片不符合上传规范')
+        toast.error(t('productManagement.descriptionEditor.invalidImage'))
         return
       }
-      if (validation.warning) toast.warning(validation.warning)
+      if (validation.warning) toast.warning(t('productManagement.descriptionEditor.imageBelowRecommendation'))
     }
     const formData = new FormData()
     formData.append('file', file)
@@ -194,14 +197,14 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
     const asset = await mediaApi.uploadBusinessDraftAsset(formData, 'catalog')
     const url = String(asset?.url || '').trim()
     if (!url) {
-      toast.error('上传成功但没有返回媒体地址')
+      toast.error(t('productManagement.descriptionEditor.uploadedWithoutUrl'))
       return
     }
     insertMedia(type, url, asset?.alt || asset?.original_filename || file.name)
-    toast.success(type === 'image' ? '详情图片已插入，请在 24 小时内保存商品' : '详情视频已插入，请在 24 小时内保存商品')
+    toast.success(t(type === 'image' ? 'productManagement.descriptionEditor.imageInserted' : 'productManagement.descriptionEditor.videoInserted'))
   } catch (error) {
     console.error('Failed to upload product description media:', error)
-    toast.error(type === 'image' ? '详情图片上传失败' : '详情视频上传失败')
+    toast.error(t(type === 'image' ? 'productManagement.descriptionEditor.imageUploadFailed' : 'productManagement.descriptionEditor.videoUploadFailed'))
   } finally {
     uploading.value = false
   }
@@ -211,36 +214,36 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
 <template>
   <div class="rounded-lg border bg-muted/15 p-2" :class="{ 'pointer-events-none opacity-60': disabled }">
     <div class="flex flex-wrap items-center gap-1 border-b pb-2">
-      <Button type="button" variant="ghost" size="icon-sm" title="撤销" @click="exec('undo')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.undo')" @click="exec('undo')">
         <Undo2 class="size-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" title="重做" @click="exec('redo')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.redo')" @click="exec('redo')">
         <Redo2 class="size-4" />
       </Button>
       <span class="mx-1 h-5 w-px bg-border" aria-hidden="true" />
-      <Button type="button" variant="ghost" size="icon-sm" title="段落" @click="setBlock('P')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.paragraph')" @click="setBlock('P')">
         <Pilcrow class="size-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" title="二级标题" @click="setBlock('H2')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.headingTwo')" @click="setBlock('H2')">
         <Heading2 class="size-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" title="三级标题" @click="setBlock('H3')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.headingThree')" @click="setBlock('H3')">
         <Heading3 class="size-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" title="引用" @click="setBlock('BLOCKQUOTE')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.quote')" @click="setBlock('BLOCKQUOTE')">
         <Quote class="size-4" />
       </Button>
       <span class="mx-1 h-5 w-px bg-border" aria-hidden="true" />
-      <Button type="button" variant="ghost" size="icon-sm" title="加粗" @click="exec('bold')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.bold')" @click="exec('bold')">
         <Bold class="size-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" title="斜体" @click="exec('italic')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.italic')" @click="exec('italic')">
         <Italic class="size-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" title="无序列表" @click="exec('insertUnorderedList')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.unorderedList')" @click="exec('insertUnorderedList')">
         <List class="size-4" />
       </Button>
-      <Button type="button" variant="ghost" size="icon-sm" title="有序列表" @click="exec('insertOrderedList')">
+      <Button type="button" variant="ghost" size="icon-sm" :title="t('productManagement.descriptionEditor.orderedList')" @click="exec('insertOrderedList')">
         <ListOrdered class="size-4" />
       </Button>
 
@@ -248,10 +251,10 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
         <Input
           v-model="linkURL"
           class="h-7 min-w-0 text-[14px]"
-          placeholder="链接 URL"
+          :placeholder="t('productManagement.descriptionEditor.linkPlaceholder')"
           @keydown.enter.prevent="insertLink"
         />
-        <Button type="button" variant="outline" size="icon-sm" title="插入链接" @click="insertLink">
+        <Button type="button" variant="outline" size="icon-sm" :title="t('productManagement.descriptionEditor.insertLink')" @click="insertLink">
           <Link2 class="size-4" />
         </Button>
       </div>
@@ -260,27 +263,31 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
         <Input
           v-model="mediaURL"
           class="h-7 min-w-0 text-[14px]"
-          placeholder="视频 URL"
+          :placeholder="t('productManagement.descriptionEditor.videoUrlPlaceholder')"
           @keydown.enter.prevent="insertVideoURL"
         />
-        <Button type="button" variant="outline" size="icon-sm" title="从本站媒体库插入图片" @click="ownedDescriptionImagePickerOpen = true">
+        <Button type="button" variant="outline" size="icon-sm" :title="t('productManagement.descriptionEditor.chooseDescriptionImage')" @click="ownedDescriptionImagePickerOpen = true">
           <ImagePlus class="size-4" />
         </Button>
-        <Button type="button" variant="outline" size="icon-sm" title="插入视频 URL" @click="insertVideoURL">
+        <Button type="button" variant="outline" size="icon-sm" :title="t('productManagement.descriptionEditor.insertVideoUrl')" @click="insertVideoURL">
           <Video class="size-4" />
         </Button>
       </div>
 
-      <Button type="button" variant="outline" size="icon-sm" title="上传详情图片" :disabled="uploading" @click="chooseUpload('image')">
+      <Button type="button" variant="outline" size="icon-sm" :title="t('productManagement.descriptionEditor.uploadImage')" :disabled="uploading" @click="chooseUpload('image')">
         <ImagePlus class="size-4" />
       </Button>
-      <Button type="button" variant="outline" size="icon-sm" title="上传详情视频" :disabled="uploading" @click="chooseUpload('video')">
+      <Button type="button" variant="outline" size="icon-sm" :title="t('productManagement.descriptionEditor.uploadVideo')" :disabled="uploading" @click="chooseUpload('video')">
         <Video class="size-4" />
       </Button>
       <input ref="imageInput" type="file" class="sr-only" :accept="uploadSpecAccept('product_description_image')" :disabled="uploading" @change="uploadAndInsert($event, 'image')" />
       <input ref="videoInput" type="file" class="sr-only" accept="video/mp4,video/quicktime,video/webm" :disabled="uploading" @change="uploadAndInsert($event, 'video')" />
     </div>
-    <UploadSpecHint code="product_description_image" />
+    <UploadSpecHint
+      code="product_description_image"
+      :compact-hint-text="t('productManagement.descriptionEditor.uploadCompactHint')"
+      :full-hint-text="t('productManagement.descriptionEditor.uploadFullHint')"
+    />
     <MediaAssetPickerDialog
       v-model:open="ownedDescriptionImagePickerOpen"
       media-type="image"
@@ -291,9 +298,10 @@ const uploadAndInsert = async (event: Event, type: 'image' | 'video') => {
       ref="editor"
       :contenteditable="disabled ? 'false' : 'true'"
       role="textbox"
+      :aria-label="t('productManagement.editor.detailedDescription')"
       aria-multiline="true"
       class="product-description-editor__canvas mt-2 min-h-48 rounded-md bg-background px-4 py-3 text-sm leading-6 outline-none focus:ring-2 focus:ring-ring"
-      data-placeholder="请输入商品详细描述"
+      :data-placeholder="t('productManagement.descriptionEditor.descriptionPlaceholder')"
       @focus="saveSelection"
       @keyup="saveSelection"
       @mouseup="saveSelection"

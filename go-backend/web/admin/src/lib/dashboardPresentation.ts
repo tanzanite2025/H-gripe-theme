@@ -16,7 +16,7 @@ export interface RevenueByCurrency {
   amount_minor: number | string
 }
 
-export const currentDashboardDate = (): string => new Intl.DateTimeFormat('zh-CN', {
+export const currentDashboardDate = (locale = 'zh-CN'): string => new Intl.DateTimeFormat(locale, {
   year: 'numeric',
   month: 'long',
   day: 'numeric',
@@ -34,7 +34,7 @@ export const metricToneClass = (tone?: string | null): string => {
   return classes[tone as DashboardTone] || classes.gray
 }
 
-export const formatNumber = (value?: number | string | null): string => Number(value).toLocaleString('zh-CN', {
+export const formatNumber = (value?: number | string | null, locale = 'zh-CN'): string => Number(value).toLocaleString(locale, {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2
 })
@@ -60,6 +60,7 @@ const parseMinorAmount = (value: number | string | bigint | null | undefined): b
 export const formatMinorMoney = (
   amountMinor?: number | string | bigint | null,
   currency?: string | null,
+  locale = 'zh-CN',
 ): string => {
   const code = String(currency || '').trim().toUpperCase()
   const minorUnits = minorUnitsForCurrency(code)
@@ -76,14 +77,14 @@ export const formatMinorMoney = (
   if (!code) return `${negative ? '-' : ''}${major.toString()}${minorUnits > 0 ? `.${fractionText}` : ''}`
 
   try {
-    const formatter = new Intl.NumberFormat('zh-CN', {
+    const formatter = new Intl.NumberFormat(locale, {
       style: 'currency',
       currency: code,
       minimumFractionDigits: minorUnits,
       maximumFractionDigits: minorUnits,
     })
     // Intl can group a bigint without converting through an imprecise float.
-    const groupedMajor = new Intl.NumberFormat('zh-CN', {
+    const groupedMajor = new Intl.NumberFormat(locale, {
       useGrouping: true,
       maximumFractionDigits: 0,
     }).format(negative ? -major : major)
@@ -98,16 +99,8 @@ export const formatMinorMoney = (
   }
 }
 
-export const formatRevenueByCurrency = (values?: RevenueByCurrency[] | null): string =>
-  (values || []).map((item) => formatMinorMoney(item.amount_minor, item.currency)).join(' · ') || '-'
-
-export const getRoleName = (role?: string | null): string => ({
-  admin: '管理员',
-  manager: '经理',
-  editor: '编辑',
-  support: '客服',
-  viewer: '查看者'
-})[role || ''] || role || '-'
+export const formatRevenueByCurrency = (values?: RevenueByCurrency[] | null, locale = 'zh-CN'): string =>
+  (values || []).map((item) => formatMinorMoney(item.amount_minor, item.currency, locale)).join(' · ') || '-'
 
 export const roleTone = (role?: string | null): DashboardTone => ({
   admin: 'coral',
@@ -116,16 +109,6 @@ export const roleTone = (role?: string | null): DashboardTone => ({
   support: 'blue',
   viewer: 'gray'
 } as Record<string, DashboardTone>)[role || ''] || 'gray'
-
-export const getOrderStatusName = (status?: string | null): string => ({
-  pending: '待付款',
-  paid: '已付款',
-  processing: '处理中',
-  shipped: '已发货',
-  completed: '已完成',
-  payment_expired: '支付超时',
-  cancelled: '已取消'
-})[status || ''] || status || '-'
 
 export const orderStatusTone = (status?: string | null): DashboardTone => ({
   pending: 'amber',
@@ -137,7 +120,11 @@ export const orderStatusTone = (status?: string | null): DashboardTone => ({
   cancelled: 'coral'
 } as Record<string, DashboardTone>)[status || ''] || 'gray'
 
-export const buildSalesChartOption = (data?: SalesChartPoint[] | null): EChartsOption | null => {
+export const buildSalesChartOption = (
+	data: SalesChartPoint[] | null | undefined,
+	locale: string,
+	labels: { orderCount: string; revenue: string },
+): EChartsOption | null => {
   if (!Array.isArray(data) || data.length === 0) return null
 
   const currencies = Array.from(new Set(
@@ -145,10 +132,10 @@ export const buildSalesChartOption = (data?: SalesChartPoint[] | null): EChartsO
       .map((revenue) => String(revenue.currency || '').trim().toUpperCase())
       .filter(Boolean)),
   ))
-  const revenueSeriesName = (currency: string): string => `销售额 (${currency})`
+  const revenueSeriesName = (currency: string): string => `${labels.revenue} (${currency})`
   const series = [
     {
-      name: '订单数',
+      name: labels.orderCount,
       type: 'line' as const,
       data: data.map((item) => item.count),
       smooth: true,
@@ -183,15 +170,15 @@ export const buildSalesChartOption = (data?: SalesChartPoint[] | null): EChartsO
         return entries.map((entry: any) => {
           const dataIndex = Number(entry?.dataIndex)
           const point = Number.isInteger(dataIndex) ? data[dataIndex] : undefined
-          if (entry?.seriesName === '订单数') {
-            return `${entry?.marker || ''}订单数: ${formatNumber(point?.count || 0)}`
+          if (entry?.seriesName === labels.orderCount) {
+            return `${entry?.marker || ''}${labels.orderCount}: ${formatNumber(point?.count || 0, locale)}`
           }
           const match = String(entry?.seriesName || '').match(/\(([^)]+)\)$/)
           const currency = match?.[1] || ''
           const revenue = point?.revenue_by_currency?.find((value) => (
             String(value.currency || '').trim().toUpperCase() === currency
           ))
-          return `${entry?.marker || ''}${entry?.seriesName || '销售额'}: ${formatMinorMoney(revenue?.amount_minor, currency)}`
+          return `${entry?.marker || ''}${entry?.seriesName || labels.revenue}: ${formatMinorMoney(revenue?.amount_minor, currency, locale)}`
         }).join('<br/>')
       }
     },
@@ -201,7 +188,7 @@ export const buildSalesChartOption = (data?: SalesChartPoint[] | null): EChartsO
       itemWidth: 10,
       itemHeight: 10,
       textStyle: { ...adminChartTextStyle, color: '#667085' },
-      data: ['订单数', ...currencies.map(revenueSeriesName)]
+      data: [labels.orderCount, ...currencies.map(revenueSeriesName)]
     },
     grid: {
       top: 44,
@@ -221,14 +208,14 @@ export const buildSalesChartOption = (data?: SalesChartPoint[] | null): EChartsO
     yAxis: [
       {
         type: 'value',
-        name: '订单数',
+        name: labels.orderCount,
         nameTextStyle: { ...adminChartTextStyle, color: '#667085' },
         splitLine: { lineStyle: { color: '#eaecf0' } },
         axisLabel: { ...adminChartTextStyle, color: '#667085' }
       },
       {
         type: 'value',
-        name: '销售额',
+        name: labels.revenue,
         nameTextStyle: { ...adminChartTextStyle, color: '#667085' },
         splitLine: { show: false },
         axisLabel: { ...adminChartTextStyle, color: '#667085' }

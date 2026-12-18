@@ -6,8 +6,10 @@ import type { CustomsProductFilters } from '@/modules/customs/customsClassificat
 import { useCustomsEditorResources } from './useCustomsEditorResources'
 import { useCustomsLookup } from './useCustomsLookup'
 import { useCustomsTemplates } from './useCustomsTemplates'
+import { useAdminI18n } from '@/i18n'
 
 export const useCustomsClassificationCenter = (options: Record<string, any> = {}) => {
+  const { t } = useAdminI18n()
   const resolveLocale = () => String(options.locale?.value || options.locale || 'en').trim() || 'en'
 
   const productRows = ref<Record<string, any>[]>([])
@@ -71,7 +73,7 @@ export const useCustomsClassificationCenter = (options: Record<string, any> = {}
       productTotal.value = payload.pagination?.total || 0
     } catch (error) {
       console.error('Failed to fetch customs product rows:', error)
-      toast.error('商品清关状态加载失败')
+      toast.error(t('customsCenter.feedback.productStatusLoadFailed'))
     } finally {
       productLoading.value = false
     }
@@ -86,7 +88,7 @@ export const useCustomsClassificationCenter = (options: Record<string, any> = {}
       missingHSTotal.value = summary.missing_hs_code || 0
     } catch (error) {
       console.error('Failed to fetch customs stats:', error)
-      toast.error('清关统计加载失败')
+      toast.error(t('customsCenter.feedback.statsLoadFailed'))
     }
   }
 

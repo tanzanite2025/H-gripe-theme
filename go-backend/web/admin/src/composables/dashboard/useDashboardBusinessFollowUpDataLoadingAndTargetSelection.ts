@@ -8,6 +8,7 @@ import {
   type DashboardCommandCenterOutboxFailures,
 } from '@/api/dashboardCommandCenterOutboxFailures'
 import type { DashboardBusinessFollowUpPanelState } from '@/modules/dashboard/dashboardBusinessFollowUpPresentationTypes'
+import { useAdminI18n } from '@/i18n'
 
 interface DashboardBusinessFollowUpDataLoadingOptions {
   mode: 'home-preview' | 'business-list'
@@ -16,6 +17,7 @@ interface DashboardBusinessFollowUpDataLoadingOptions {
 }
 
 export function useDashboardBusinessFollowUpDataLoadingAndTargetSelection(options: DashboardBusinessFollowUpDataLoadingOptions) {
+  const { locale, t } = useAdminI18n()
   const loading = ref(true)
   const loadError = ref(false)
   const outboxFailures = shallowRef<DashboardCommandCenterOutboxFailures | null>(null)
@@ -55,21 +57,23 @@ export function useDashboardBusinessFollowUpDataLoadingAndTargetSelection(option
     selectedEventNotice.value = ''
     selectedEventOutsidePreview.value = null
     try {
-      const response = await (options.mode === 'business-list' ? fetchDashboardBusinessFollowUpList() : fetchDashboardCommandCenterOutboxFailures())
+      const response = await (options.mode === 'business-list'
+        ? fetchDashboardBusinessFollowUpList(locale.value)
+        : fetchDashboardCommandCenterOutboxFailures(locale.value))
       if (dataLoadingUnmounted || currentRequest !== requestSequence) return
       outboxFailures.value = response.action_center.outbox_failures
       lastSuccessfulTimestamp.value = outboxFailures.value.status === 'ready' ? response.timestamp : null
-      if (options.selectedEventQueryInvalid?.value) selectedEventNotice.value = '事项编号格式无效，请从首页重新打开。'
+      if (options.selectedEventQueryInvalid?.value) selectedEventNotice.value = t('dashboard.followUp.invalidEventId')
       if (outboxFailures.value.status === 'ready' && requestedEventId && !outboxFailures.value.items.some((item) => item.id === requestedEventId)) {
         try {
-          const item = await fetchDashboardBusinessFollowUpDetail(requestedEventId)
+          const item = await fetchDashboardBusinessFollowUpDetail(requestedEventId, locale.value)
           if (dataLoadingUnmounted || currentRequest !== requestSequence) return
           selectedEventOutsidePreview.value = item
         } catch (error) {
           if (dataLoadingUnmounted || currentRequest !== requestSequence) return
           selectedEventNotice.value = isAxiosError(error) && error.response?.status === 404
-            ? '这项提醒已离开出错清单，或当前账号无法查看。请到相关业务记录核实实际结果；提醒消失不代表业务已完成。'
-            : '目标事项详情暂时无法读取，请刷新重试。下方其他事项仍可查看。'
+            ? t('dashboard.followUp.eventUnavailable')
+            : t('dashboard.followUp.detailUnavailable')
         }
       }
     } catch {
@@ -91,6 +95,7 @@ export function useDashboardBusinessFollowUpDataLoadingAndTargetSelection(option
     selectedProcessingState.value = 'all'
     void refreshDashboardBusinessFollowUps()
   })
+  watch(locale, () => void refreshDashboardBusinessFollowUps())
   onUnmounted(() => {
     dataLoadingUnmounted = true
     requestSequence += 1

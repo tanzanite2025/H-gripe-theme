@@ -2,7 +2,6 @@
   <Card class="h-full min-h-0 overflow-hidden py-0">
     <CardHeader class="shrink-0 border-b bg-muted/30 px-4 py-3">
       <CardTitle>会话列表</CardTitle>
-      <CardDescription>按客户会话隔离；归档只清理收件箱，不删除聊天记录</CardDescription>
       <div v-if="canEdit && selectableConversations.length > 0" class="mt-2 flex items-center justify-between gap-2 rounded-xl border bg-background/80 px-3 py-2">
         <label class="flex min-w-0 items-center gap-2 text-[14px] font-bold">
           <Checkbox
@@ -123,10 +122,10 @@
               >
                 {{ conversation.last_message || '暂无消息' }}
               </p>
-              <div class="mt-2 flex flex-wrap items-center gap-2 text-[14px] font-bold uppercase tracking-wider text-muted-foreground/70">
-                <span>#{{ conversation.ticket_number || conversation.id }}</span>
-                <span>·</span>
-                <span class="max-w-28 truncate normal-case">{{ assigneeName(conversation.assigned_to, assignableAgents, authStore.user) }}</span>
+              <div
+                v-if="conversation.unread_count > 0 || conversation.unreplied_count > 0 || customerTypingByConversation[conversation.id]?.active"
+                class="mt-2 flex flex-wrap items-center gap-2 text-[14px] font-bold"
+              >
                 <span v-if="conversation.unread_count > 0" class="rounded-full bg-rose-500/10 px-2 py-0.5 text-rose-600">
                   {{ conversation.unread_count }} 未读
                 </span>
@@ -159,12 +158,10 @@ import { computed } from 'vue'
 import { Archive, CircleCheckBig, Inbox, LoaderCircle, MapPin, MessageCircleOff, MoreHorizontal, RotateCcw, UserCheck, UserRound } from '@lucide/vue'
 import AdminStatusBadge from '@/components/admin/AdminStatusBadge.vue'
 import { Button } from '@/components/ui/button'
-import { Card, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { useAuthStore } from '@/stores/auth'
 import {
-  assigneeName,
   conversationDisplayName,
   conversationInitials,
   conversationIsMember,
@@ -179,7 +176,6 @@ import {
   statusTone,
 } from '@/lib/customerServicePresentation'
 import type {
-  AssignableAgent,
   CustomerConversation,
   CustomerPagination,
   CustomerTypingByConversation,
@@ -188,7 +184,6 @@ import type {
 const props = withDefaults(defineProps<{
   conversations?: CustomerConversation[]
   selectedConversation?: CustomerConversation | null
-  assignableAgents?: AssignableAgent[]
   customerTypingByConversation?: CustomerTypingByConversation
   pagination: CustomerPagination
   totalPages?: number
@@ -199,7 +194,6 @@ const props = withDefaults(defineProps<{
 }>(), {
   conversations: () => [],
   selectedConversation: null,
-  assignableAgents: () => [],
   customerTypingByConversation: () => ({}),
   totalPages: 1,
   loading: false,
@@ -220,8 +214,6 @@ const emit = defineEmits<{
   (event: 'bulk-archive'): void
   (event: 'change-page', page: number): void
 }>()
-
-const authStore = useAuthStore()
 
 const normalizeConversationID = (id: string | number): string => String(id)
 const selectedConversationIDSet = computed(() => new Set(props.selectedConversationIds.map(normalizeConversationID)))

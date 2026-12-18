@@ -2,7 +2,7 @@
   <Dialog :open="open" @update:open="emit('update:open', $event)">
     <DialogContent size="lg" class="max-h-[88dvh] overflow-y-auto">
       <DialogHeader>
-        <DialogTitle>商品翻译组</DialogTitle>
+        <DialogTitle>{{ t('productManagement.translation.title') }}</DialogTitle>
         <DialogDescription v-if="currentProduct">
           {{ currentProduct.name }} · {{ localeName(currentProduct.locale) }}
         </DialogDescription>
@@ -11,45 +11,45 @@
       <div v-if="translationGroup" class="space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border bg-muted/20 px-4 py-3">
           <div>
-            <p class="text-[14px] font-bold">语言覆盖</p>
+            <p class="text-[14px] font-bold">{{ t('productManagement.translation.coverage') }}</p>
             <p class="mt-1 text-[14px] text-muted-foreground">
-              已覆盖 {{ translationGroup.translations.length }} / {{ totalLanguages }} 个启用语言
+              {{ t('productManagement.translation.coveredCount', { covered: translationGroup.translations.length, total: totalLanguages }) }}
             </p>
           </div>
           <AdminStatusBadge
             :tone="translationGroup.missing_locales.length > 0 ? 'amber' : 'green'"
           >
-            {{ translationGroup.missing_locales.length > 0 ? `缺少 ${translationGroup.missing_locales.length} 个语言` : '已覆盖全部语言' }}
+            {{ translationGroup.missing_locales.length > 0 ? t('productManagement.translation.missingCount', { count: translationGroup.missing_locales.length }) : t('productManagement.translation.allCovered') }}
           </AdminStatusBadge>
         </div>
 
         <section class="space-y-2">
           <div class="flex items-center justify-between gap-3">
             <div>
-              <h3 class="text-sm font-bold">已加入翻译组</h3>
-              <p class="text-[14px] text-muted-foreground">每个语言版本都是独立商品记录，共享同一个根商品。</p>
+              <h3 class="text-sm font-bold">{{ t('productManagement.translation.included') }}</h3>
+              <p class="text-[14px] text-muted-foreground">{{ t('productManagement.translation.includedDescription') }}</p>
             </div>
             <span class="font-mono text-[14px] text-muted-foreground">ROOT #{{ translationGroup.root_id }}</span>
           </div>
 
           <div class="relative min-h-28 overflow-x-auto rounded-lg border">
             <div v-if="translationsLoading" class="absolute inset-0 z-10 flex items-center justify-center bg-background/80">
-              <LoaderCircle class="size-5 animate-spin text-primary" aria-label="正在加载翻译组" />
+              <LoaderCircle class="size-5 animate-spin text-primary" :aria-label="t('productManagement.translation.loading')" />
             </div>
             <Table class="min-w-[680px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead class="w-28">语言</TableHead>
-                  <TableHead>商品</TableHead>
-                  <TableHead class="w-48">Slug</TableHead>
+                  <TableHead class="w-28">{{ t('productManagement.translation.locale') }}</TableHead>
+                  <TableHead>{{ t('productManagement.translation.product') }}</TableHead>
+                  <TableHead class="w-48">{{ t('productManagement.translation.slug') }}</TableHead>
                   <TableHead class="w-40">SKU</TableHead>
-                  <TableHead class="w-24">状态</TableHead>
-                  <TableHead class="w-20 text-right">操作</TableHead>
+                  <TableHead class="w-24">{{ t('productManagement.translation.status') }}</TableHead>
+                  <TableHead class="w-20 text-right">{{ t('productManagement.translation.actions') }}</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 <TableEmpty v-if="!translationsLoading && translationGroup.translations.length === 0" :colspan="6">
-                  暂无翻译版本
+                  {{ t('productManagement.translation.noTranslations') }}
                 </TableEmpty>
                 <TableRow v-for="translation in translationGroup.translations" :key="translation.id">
                   <TableCell>
@@ -71,7 +71,7 @@
                       v-if="canEdit"
                       variant="ghost"
                       size="icon"
-                      :aria-label="`编辑 ${translation.name || '商品翻译'}`"
+                      :aria-label="t('productManagement.translation.editTranslation', { name: translation.name || t('productManagement.translation.productTranslation') })"
                       @click="emit('edit', translation)"
                     >
                       <Pencil class="size-4" />
@@ -85,8 +85,8 @@
 
         <section class="space-y-2 border-t border-dashed pt-5">
           <div>
-            <h3 class="text-sm font-bold">缺失语言</h3>
-            <p class="text-[14px] text-muted-foreground">复制会创建独立商品，并自动生成不冲突的 slug 与 SKU。</p>
+            <h3 class="text-sm font-bold">{{ t('productManagement.translation.missingLocales') }}</h3>
+            <p class="text-[14px] text-muted-foreground">{{ t('productManagement.translation.missingDescription') }}</p>
           </div>
           <div v-if="translationGroup.missing_locales.length > 0" class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
             <div
@@ -103,20 +103,20 @@
               >
                 <LoaderCircle v-if="copyingLocale === locale" class="size-3.5 animate-spin" />
                 <Copy v-else class="size-3.5" />
-                {{ copyingLocale === locale ? '复制中' : '复制到' }}
+                {{ copyingLocale === locale ? t('productManagement.translation.copying') : t('productManagement.translation.copyTo') }}
               </Button>
-              <span v-else class="text-[14px] text-muted-foreground">无创建权限</span>
+              <span v-else class="text-[14px] text-muted-foreground">{{ t('productManagement.translation.noCreatePermission') }}</span>
             </div>
           </div>
           <div v-else class="flex items-center gap-2 rounded-lg border border-emerald-500/20 bg-emerald-500/5 px-3 py-2 text-[14px] text-emerald-700 dark:text-emerald-300">
             <CircleCheck class="size-4" />
-            当前翻译组已覆盖所有启用语言。
+            {{ t('productManagement.translation.allLocalesCovered') }}
           </div>
         </section>
       </div>
 
       <div v-else-if="!translationsLoading" class="rounded-lg border border-dashed px-4 py-8 text-center text-[14px] text-muted-foreground">
-        暂无翻译组数据
+        {{ t('productManagement.translation.noGroupData') }}
       </div>
     </DialogContent>
   </Dialog>
@@ -135,6 +135,7 @@ import {
 } from '@/components/ui/dialog'
 import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableRow } from '@/components/ui/table'
 import type { ProductRecord, ProductTranslation, ProductTranslationGroup } from '@/modules/product/productEditorTypes'
+import { useAdminI18n } from '@/i18n'
 
 withDefaults(defineProps<{
   open?: boolean
@@ -162,18 +163,22 @@ const emit = defineEmits<{
   (event: 'copy', locale: string): void
   (event: 'edit', translation: ProductTranslation): void
 }>()
+const { t } = useAdminI18n()
 
-const statusNames: Record<string, string> = {
-  active: '在售',
-  inactive: '下架',
-  out_of_stock: '缺货'
+const statusTranslationKeys: Record<string, string> = {
+  active: 'statusListed',
+  inactive: 'statusUnlisted',
+  out_of_stock: 'statusOutOfStock'
 }
 const statusTones: Record<string, AdminStatusTone> = {
   active: 'green',
   inactive: 'gray',
   out_of_stock: 'coral'
 }
-const statusName = (status?: string | null): string => statusNames[status || ''] || status || '-'
+const statusName = (status?: string | null): string => {
+  const translationKey = status ? statusTranslationKeys[status] : undefined
+  return translationKey ? t(`productManagement.translation.${translationKey}`) : status || '-'
+}
 const statusTone = (status?: string | null): AdminStatusTone => statusTones[status || ''] || 'gray'
 </script>
 

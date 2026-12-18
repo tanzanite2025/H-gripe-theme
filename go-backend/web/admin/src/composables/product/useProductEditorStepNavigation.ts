@@ -1,5 +1,5 @@
-import { computed, nextTick, ref, watch } from 'vue'
-import type { Ref } from 'vue'
+import { computed, nextTick, ref, unref, watch } from 'vue'
+import type { MaybeRef, Ref } from 'vue'
 
 export interface ProductEditorWizardStep {
   id: string
@@ -9,36 +9,37 @@ export interface ProductEditorWizardStep {
 }
 
 export interface ProductEditorStepNavigationOptions {
-  steps: readonly ProductEditorWizardStep[]
+  steps: MaybeRef<readonly ProductEditorWizardStep[]>
   open: Readonly<Ref<boolean>>
   errors: Readonly<Ref<Record<string, string>>>
   scrollContainer: Readonly<Ref<HTMLElement | null>>
 }
 
 export function useProductEditorStepNavigation(options: ProductEditorStepNavigationOptions) {
-  const activeStepId = ref(options.steps[0]?.id || '')
-  const activeStepIndex = computed(() => options.steps.findIndex((step) => step.id === activeStepId.value))
+  const steps = computed(() => unref(options.steps))
+  const activeStepId = ref(steps.value[0]?.id || '')
+  const activeStepIndex = computed(() => steps.value.findIndex((step) => step.id === activeStepId.value))
 
   const selectProductEditorStep = async (stepId: string): Promise<void> => {
-    if (!options.steps.some((step) => step.id === stepId)) return
+    if (!steps.value.some((step) => step.id === stepId)) return
     activeStepId.value = stepId
     await nextTick()
     options.scrollContainer.value?.scrollTo({ top: 0, behavior: 'auto' })
   }
 
   const moveToPreviousProductEditorStep = (): void => {
-    const previousStep = options.steps[activeStepIndex.value - 1]
+    const previousStep = steps.value[activeStepIndex.value - 1]
     if (previousStep) void selectProductEditorStep(previousStep.id)
   }
 
   const moveToNextProductEditorStep = (): void => {
-    const nextStep = options.steps[activeStepIndex.value + 1]
+    const nextStep = steps.value[activeStepIndex.value + 1]
     if (nextStep) void selectProductEditorStep(nextStep.id)
   }
 
   watch(options.open, async (isOpen) => {
     if (!isOpen) return
-    activeStepId.value = options.steps[0]?.id || ''
+    activeStepId.value = steps.value[0]?.id || ''
     await nextTick()
     options.scrollContainer.value?.scrollTo({ top: 0, behavior: 'auto' })
   })
@@ -46,7 +47,7 @@ export function useProductEditorStepNavigation(options: ProductEditorStepNavigat
   watch(options.errors, async (errors) => {
     if (!options.open.value || !Object.keys(errors).length) return
     const errorKeys = Object.keys(errors)
-    const firstInvalidStep = options.steps.find((step) => (
+    const firstInvalidStep = steps.value.find((step) => (
       step.errorKeys?.some((errorKey) => errorKeys.includes(errorKey))
       || step.matchesError?.(errors)
     ))

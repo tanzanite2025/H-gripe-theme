@@ -19,13 +19,18 @@ import {
 const props = withDefaults(defineProps<{
   code: UploadSpecCode
   compact?: boolean
+  compactHintText?: string
+  fullHintText?: string
 }>(), {
   compact: false,
+  compactHintText: '',
+  fullHintText: '',
 })
 
-const compactHint = computed(() => uploadSpecHint(props.code))
+const compactHint = computed(() => props.compactHintText || uploadSpecHint(props.code))
 
 const fullHint = computed(() => {
+  if (props.fullHintText) return props.fullHintText
   const spec = UPLOAD_SPECS[props.code]
   const qualityNote = spec.qualityNote ? ` · ${spec.qualityNote}` : ''
   return `${uploadSpecHint(props.code)}${qualityNote} · 前台显示尺寸由响应式图片系统按展示槽位和 DPR 自动生成`

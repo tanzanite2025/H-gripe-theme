@@ -28,6 +28,26 @@ export interface ProductThumbnail {
   label: string
 }
 
+export interface ProductThumbnailLabels {
+  primaryImage: string
+  image: string
+  video: string
+  empty: string
+  imageAlt: string
+  videoAlt: string
+  productAlt: string
+}
+
+const defaultProductThumbnailLabels: ProductThumbnailLabels = {
+  primaryImage: '主图',
+  image: '图片',
+  video: '视频',
+  empty: '无图',
+  imageAlt: '商品图片',
+  videoAlt: '商品视频',
+  productAlt: '商品',
+}
+
 export const resolveProductMediaUrl = (url: unknown) => {
   const value = String(url || '').trim()
   if (!value) return ''
@@ -38,7 +58,10 @@ export const resolveProductMediaUrl = (url: unknown) => {
   return origin ? `${origin}${path}` : path
 }
 
-export const getProductThumbnail = (product: ProductThumbnailProduct): ProductThumbnail => {
+export const getProductThumbnail = (
+  product: ProductThumbnailProduct,
+  labels: ProductThumbnailLabels = defaultProductThumbnailLabels,
+): ProductThumbnail => {
   const mediaItems = Array.isArray(product?.media) ? product.media : []
   const visibleItems = mediaItems.filter((item) => item && item.is_visible !== false)
   const hasUrl = (item) => String(item?.url || '').trim().length > 0
@@ -53,8 +76,8 @@ export const getProductThumbnail = (product: ProductThumbnailProduct): ProductTh
     return {
       kind: 'image',
       src: resolveProductMediaUrl(image.url),
-      alt: String(image.alt || image.title || product?.name || '商品图片').trim(),
-      label: image.is_primary || image.role === 'primary' ? '主图' : '图片'
+      alt: String(image.alt || image.title || product?.name || labels.imageAlt).trim(),
+      label: image.is_primary || image.role === 'primary' ? labels.primaryImage : labels.image
     }
   }
 
@@ -68,16 +91,16 @@ export const getProductThumbnail = (product: ProductThumbnailProduct): ProductTh
     return {
       kind: 'video',
       src: resolveProductMediaUrl(video.poster_url || video.thumbnail_url || ''),
-      alt: String(video.alt || video.title || product?.name || '商品视频').trim(),
-      label: '视频'
+      alt: String(video.alt || video.title || product?.name || labels.videoAlt).trim(),
+      label: labels.video
     }
   }
 
   return {
     kind: 'empty',
     src: '',
-    alt: String(product?.name || '商品').trim(),
-    label: '无图'
+    alt: String(product?.name || labels.productAlt).trim(),
+    label: labels.empty
   }
 }
 

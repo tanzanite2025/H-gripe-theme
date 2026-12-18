@@ -30,11 +30,21 @@ import {
   type ProductThumbnail,
   type ProductThumbnailProduct,
 } from '@/lib/productMedia'
+import { useAdminI18n } from '@/i18n'
 
 interface ProductThumbnailProps {
   product: ProductThumbnailProduct
 }
 
 const props = defineProps<ProductThumbnailProps>()
-const thumbnail = computed<ProductThumbnail>(() => getProductThumbnail(props.product))
+const { t } = useAdminI18n()
+const thumbnail = computed<ProductThumbnail>(() => getProductThumbnail(props.product, {
+  primaryImage: t('productManagement.thumbnail.primaryImage'),
+  image: t('productManagement.thumbnail.image'),
+  video: t('productManagement.thumbnail.video'),
+  empty: t('productManagement.thumbnail.empty'),
+  imageAlt: t('productManagement.thumbnail.imageAlt'),
+  videoAlt: t('productManagement.thumbnail.videoAlt'),
+  productAlt: t('productManagement.thumbnail.productAlt'),
+}))
 </script>

@@ -74,6 +74,7 @@ export const storefrontNoStorePagePaths = [
   // Initial geometry and editable FAQ content come from the backend.
   '/tools/spoke-lacing-topology-simulator',
   '/resources/workbench',
+  '/resources/downloads',
   '/technology/rim-test-report',
   '/technology/wheelset-test-report',
   '/technology/wheel-building-quality-checks',

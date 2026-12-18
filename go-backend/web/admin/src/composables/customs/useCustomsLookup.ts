@@ -2,8 +2,10 @@ import { ref } from 'vue'
 import { toast } from 'vue-sonner'
 import { customsClassificationApi } from '@/api/customsClassifications'
 import type { LookupCandidate } from '@/modules/customs/customsClassificationTypes'
+import { useAdminI18n } from '@/i18n'
 
 export const useCustomsLookup = () => {
+  const { t } = useAdminI18n()
   const lookupProvider = ref('us_hts')
   const lookupQuery = ref('')
   const lookupLoading = ref(false)
@@ -25,7 +27,7 @@ export const useCustomsLookup = () => {
       console.error('Failed to lookup customs classification:', error)
       lookupCandidates.value = []
       lookupCompleted.value = true
-      toast.error('编码查询失败，请检查接口设置或稍后重试')
+      toast.error(t('customsCenter.feedback.lookupFailed'))
     } finally {
       lookupLoading.value = false
     }

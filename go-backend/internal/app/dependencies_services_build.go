@@ -241,6 +241,7 @@ func (b *dependencyServicesBuilder) build() error {
 	)
 	mediaService := service.NewMediaService(b.repos.Media, storageSvc, settingService, storefrontBaseURL, b.cfg.MediaUpload.AccountStorageQuotaBytes,
 		service.MediaUploadActorQuotaOptions{VisitorSessionStorageQuotaBytes: b.cfg.MediaUpload.VisitorSessionStorageQuotaBytes})
+	customerDownloadDocumentService := service.NewCustomerDownloadDocumentService(b.repos.CustomerDownloadDocument, b.repos.Media)
 	mediaService.ConfigureCustomerServicePrivateAttachmentUploads(b.cfg.MediaUpload.CustomerServicePrivateAttachmentsEnabled)
 	mediaService.ConfigureAdditionalPhysicalCapacityAuditStorageProviders(siteLogoStorageSvc)
 	if err := mediaService.ConfigureReviewedHistoricalCustomerServiceAttachmentOrigins(b.cfg.MediaUpload.ReviewedHistoricalCustomerServiceAttachmentOrigins); err != nil {
@@ -390,6 +391,7 @@ func (b *dependencyServicesBuilder) build() error {
 		FAQ:                               service.NewFAQService(b.repos.FAQ),
 		Gallery:                           service.NewGalleryService(b.repos.Gallery),
 		Media:                             mediaService,
+		CustomerDownloadDocument:          customerDownloadDocumentService,
 		SiteLogo:                          siteLogoService,
 		SiteFavicon:                       siteFaviconService,
 		Warranty:                          service.NewWarrantyService(emailChallengeTxManager, b.repos.Warranty, b.repos.Order, b.repos.ShipmentRecord),

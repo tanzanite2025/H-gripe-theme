@@ -508,9 +508,6 @@
         </button>
         <span class="sr-only" role="status">{{ isSending ? 'Sending...' : '' }}</span>
       </form>
-      <p class="chat-composer-attachment-hint mt-1 min-h-0 overflow-y-auto px-1 text-[14px] leading-4 tz-text-muted">
-        Image attachments: {{ uploadSpecHint('customer_service_attachment') }}
-      </p>
     </div>
   </div>
 </template>
@@ -523,7 +520,7 @@ import ChatAttachmentHub from './ChatAttachmentHub.vue'
 import type { ChatAttachmentActionId } from '~/composables/chat/useChatAttachmentActions'
 import { useVisibleOverlayBackRegistration } from '~/composables/useVisibleOverlayBackRegistration'
 import { getStorefrontLocaleEntry } from '~/utils/storefrontLocales'
-import { uploadSpecAccept, uploadSpecHint } from '~/utils/uploadSpecs'
+import { uploadSpecAccept } from '~/utils/uploadSpecs'
 
 const props = defineProps<{
   messages: any[]
@@ -939,10 +936,6 @@ const handleMessageContextMenu = (message: any) => {
   .chat-composer-bar {
     padding-block-start: 0.25rem;
     padding-block-end: max(0.5rem, calc(0.5rem + var(--tz-safe-area-bottom, 0px)));
-  }
-
-  .chat-composer-attachment-hint {
-    display: none;
   }
 }
 </style>

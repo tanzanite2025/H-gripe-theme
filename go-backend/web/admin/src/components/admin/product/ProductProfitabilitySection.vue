@@ -3,26 +3,26 @@
     <div class="flex flex-wrap items-start justify-between gap-3">
       <div>
         <div class="flex flex-wrap items-center gap-2">
-          <h2 class="text-sm font-bold text-foreground">商品成本与利润预估</h2>
+          <h2 class="text-sm font-bold text-foreground">{{ t('productManagement.editor.profitability.title') }}</h2>
           <span v-if="!canEdit" class="rounded-full bg-muted px-2 py-0.5 text-[14px] font-semibold text-muted-foreground">
-            只读
+            {{ t('productManagement.editor.profitability.readOnly') }}
           </span>
         </div>
         <p class="mt-1 text-[14px] leading-5 text-muted-foreground">
-          资料按 SKU 保存；预计毛利 = 商品售价 - SKU 单位成本。包装和其他费用请自行计入单位成本，运费不单独计入；优惠券优惠在订单结算时计算。
+          {{ t('productManagement.editor.profitability.description') }}
         </p>
       </div>
       <div class="text-right text-[14px] text-muted-foreground">
-        <span v-if="loading">正在读取成本资料...</span>
-        <span v-else-if="saving">正在保存成本与利润...</span>
-        <span v-else-if="lastSavedAt">最近保存 {{ formatSavedAt(lastSavedAt) }}</span>
+        <span v-if="loading">{{ t('productManagement.editor.profitability.loading') }}</span>
+        <span v-else-if="saving">{{ t('productManagement.editor.profitability.saving') }}</span>
+        <span v-else-if="lastSavedAt">{{ t('productManagement.editor.profitability.lastSaved', { time: formatSavedAt(lastSavedAt) }) }}</span>
       </div>
     </div>
 
     <div v-if="pending || error" class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2.5">
       <div class="flex min-w-0 items-start gap-2 text-[14px] leading-5 text-amber-800 dark:text-amber-200">
         <TriangleAlert class="mt-0.5 size-4 shrink-0" />
-        <span>{{ error || '商品已保存，但成本与利润资料尚未保存。' }}</span>
+        <span>{{ error || t('productManagement.editor.profitability.savedWithPendingCost') }}</span>
       </div>
       <Button
         v-if="canEdit && pending"
@@ -33,16 +33,16 @@
         @click="emit('retry')"
       >
         <RefreshCw class="size-3.5" :class="{ 'animate-spin': saving }" />
-        重试保存
+        {{ t('productManagement.editor.profitability.retrySave') }}
       </Button>
     </div>
 
     <div v-if="!variants.length" class="rounded-lg border border-dashed px-3 py-5 text-center text-[14px] text-muted-foreground">
-      保存商品 SKU 后，这里会显示对应的成本和利润资料。
+      {{ t('productManagement.editor.profitability.noVariants') }}
     </div>
 
     <template v-else>
-      <div v-if="!hideVariantTabs" role="tablist" aria-label="SKU 成本与利润资料" class="flex gap-2 overflow-x-auto pb-1">
+      <div v-if="!hideVariantTabs" role="tablist" :aria-label="t('productManagement.editor.profitability.tabList')" class="flex gap-2 overflow-x-auto pb-1">
         <button
           v-for="(variant, index) in variants"
           :key="variantTabKey(variant, index)"
@@ -57,9 +57,9 @@
           @click="selectVariantTab(index)"
           @keydown="handleVariantTabKeydown($event, index)"
         >
-          <span class="max-w-56 truncate text-[14px] font-semibold">{{ variant.sku || `待填写 SKU ${index + 1}` }}</span>
+          <span class="max-w-56 truncate text-[14px] font-semibold">{{ variant.sku || t('productManagement.editor.profitability.skuNotEntered', { number: index + 1 }) }}</span>
           <span class="flex w-full items-center justify-between gap-2 text-[14px]">
-            <span class="max-w-32 truncate">{{ variant.title || '商品规格' }}</span>
+            <span class="max-w-32 truncate">{{ variant.title || t('productManagement.editor.profitability.productSpecification') }}</span>
             <span :class="variantTabStatusClass(index)" class="shrink-0 font-semibold">{{ variantTabStatusLabel(index) }}</span>
           </span>
         </button>
@@ -72,20 +72,20 @@
         :key="`profit-variant-panel-${variantTabKey(variant, index)}`"
         role="tabpanel"
         :aria-labelledby="hideVariantTabs ? undefined : `product-profitability-tab-${index}`"
-        :aria-label="`${variant.sku || `SKU ${index + 1}`} 成本与利润资料`"
+        :aria-label="t('productManagement.editor.profitability.detailsForVariant', { variant: variant.sku || t('productManagement.editor.profitability.variantNumber', { number: index + 1 }) })"
         class="space-y-3 rounded-xl border bg-background/80 p-3"
       >
         <div class="flex flex-wrap items-center justify-between gap-2 border-b pb-2">
           <div class="flex min-w-0 items-center gap-2">
             <span class="rounded-md bg-muted px-2 py-1 font-mono text-[14px] font-bold">
-              {{ variant.sku || `待填写 SKU ${index + 1}` }}
+              {{ variant.sku || t('productManagement.editor.profitability.skuNotEntered', { number: index + 1 }) }}
             </span>
             <span v-if="variant.title" class="min-w-0 truncate text-[14px] text-muted-foreground">{{ variant.title }}</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-[14px] text-muted-foreground">
-            <span>商品售价 {{ formatMinorMoney(effectiveSellingPriceMinor(variant, currency), currency) }}</span>
+            <span>{{ t('productManagement.editor.profitability.sellingPrice') }} {{ formatMoney(effectiveSellingPriceMinor(variant, currency), currency) }}</span>
             <span v-if="calculationFor(index).status === 'ready' || calculationFor(index).status === 'warning'" class="font-semibold text-emerald-700 dark:text-emerald-300">
-              预计毛利 {{ formatMinorMoney(calculationFor(index).grossProfitMinor, currency) }}
+              {{ t('productManagement.editor.profitability.expectedGrossProfit') }} {{ formatMoney(calculationFor(index).grossProfitMinor, currency) }}
             </span>
           </div>
         </div>
@@ -93,25 +93,25 @@
         <div class="grid gap-3 xl:grid-cols-[minmax(0,1.05fr)_minmax(0,1.35fr)]">
           <div class="space-y-3">
             <div class="grid gap-3 sm:grid-cols-2">
-              <AdminFormField label="SKU 单位成本" :required="true">
+              <AdminFormField :label="t('productManagement.editor.profitability.unitCost')" :required="true">
                 <Input
                   :model-value="drafts[index].unitCostMinor == null ? undefined : minorToMajor(drafts[index].unitCostMinor, drafts[index].currency)"
                   type="number"
                   min="0"
                   step="0.01"
-                  placeholder="未填写"
+                  :placeholder="t('productManagement.editor.profitability.costNotEntered')"
                   :disabled="!canEdit"
                   @update:model-value="setUnitCost(drafts[index], $event)"
                 />
               </AdminFormField>
-              <AdminFormField label="成本币种" description="需与商品主币种一致">
+              <AdminFormField :label="t('productManagement.editor.profitability.costCurrency')" :description="t('productManagement.editor.profitability.currencyMustMatch')">
                 <Select
                   :model-value="drafts[index].currency"
                   :disabled="!canEdit || currencyCatalogLoading"
                   @update:model-value="setDraftCurrency(drafts[index], $event)"
                 >
                   <SelectTrigger class="w-full">
-                    <SelectValue :placeholder="currencyCatalogLoading ? '正在读取币种' : '选择币种'" />
+                    <SelectValue :placeholder="currencyCatalogLoading ? t('productManagement.editor.profitability.currencyLoading') : t('productManagement.editor.profitability.chooseCurrency')" />
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem v-for="option in currencyOptions" :key="option.code" :value="option.code">
@@ -123,7 +123,7 @@
             </div>
 
             <div class="rounded-lg border border-dashed bg-muted/20 px-3 py-2 text-[14px] leading-5 text-muted-foreground">
-              包装和其他费用请自行计入 SKU 单位成本；运费不单独计入本项毛利计算。
+              {{ t('productManagement.editor.profitability.costNote') }}
             </div>
 
             <div class="rounded-lg border bg-background">
@@ -133,28 +133,28 @@
                 :aria-expanded="isSupplierDetailsExpanded(variant, index)"
                 @click="toggleSupplierDetails(variant, index)"
               >
-                <span>供应商资料 <span class="ml-1 font-normal text-muted-foreground">选填</span></span>
+                <span>{{ t('productManagement.editor.profitability.supplierDetails') }} <span class="ml-1 font-normal text-muted-foreground">{{ t('productManagement.editor.profitability.optional') }}</span></span>
                 <span class="text-[14px] font-medium text-muted-foreground">
-                  {{ isSupplierDetailsExpanded(variant, index) ? '收起' : '展开' }}
+                  {{ isSupplierDetailsExpanded(variant, index) ? t('productManagement.editor.profitability.collapse') : t('productManagement.editor.profitability.expand') }}
                 </span>
               </button>
               <div v-if="isSupplierDetailsExpanded(variant, index)" class="grid gap-3 border-t p-3 sm:grid-cols-2">
-                <AdminFormField label="供应商">
-                  <Input v-model="drafts[index].supplierName" placeholder="供应商名称" :disabled="!canEdit" />
+                <AdminFormField :label="t('productManagement.editor.profitability.supplier')">
+                  <Input v-model="drafts[index].supplierName" :placeholder="t('productManagement.editor.profitability.supplierPlaceholder')" :disabled="!canEdit" />
                 </AdminFormField>
-                <AdminFormField label="供应商联系人">
-                  <Input v-model="drafts[index].supplierContactName" placeholder="联系人姓名" :disabled="!canEdit" />
+                <AdminFormField :label="t('productManagement.editor.profitability.supplierContact')">
+                  <Input v-model="drafts[index].supplierContactName" :placeholder="t('productManagement.editor.profitability.contactNamePlaceholder')" :disabled="!canEdit" />
                 </AdminFormField>
-                <AdminFormField label="联系电话">
-                  <Input v-model="drafts[index].supplierPhone" placeholder="电话" :disabled="!canEdit" />
+                <AdminFormField :label="t('productManagement.editor.profitability.phone')">
+                  <Input v-model="drafts[index].supplierPhone" :placeholder="t('productManagement.editor.profitability.phonePlaceholder')" :disabled="!canEdit" />
                 </AdminFormField>
-                <AdminFormField label="供应商邮箱">
-                  <Input v-model="drafts[index].supplierEmail" type="email" placeholder="邮箱" :disabled="!canEdit" />
+                <AdminFormField :label="t('productManagement.editor.profitability.email')">
+                  <Input v-model="drafts[index].supplierEmail" type="email" :placeholder="t('productManagement.editor.profitability.emailPlaceholder')" :disabled="!canEdit" />
                 </AdminFormField>
-                <AdminFormField label="到货周期（天）">
+                <AdminFormField :label="t('productManagement.editor.profitability.leadTime')">
                   <Input v-model.number="drafts[index].leadTimeDays" type="number" min="0" step="1" :disabled="!canEdit" />
                 </AdminFormField>
-                <AdminFormField label="最小起订量">
+                <AdminFormField :label="t('productManagement.editor.profitability.minimumOrderQuantity')">
                   <Input v-model.number="drafts[index].minimumOrderQuantity" type="number" min="1" step="1" :disabled="!canEdit" />
                 </AdminFormField>
               </div>
@@ -164,8 +164,8 @@
         <div class="space-y-3 rounded-xl border border-dashed bg-muted/20 p-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 class="text-sm font-semibold text-foreground">利润预估</h3>
-              <p class="mt-1 text-[14px] text-muted-foreground">后端保存时会重新计算并作为最终结果。</p>
+              <h3 class="text-sm font-semibold text-foreground">{{ t('productManagement.editor.profitability.estimateTitle') }}</h3>
+              <p class="mt-1 text-[14px] text-muted-foreground">{{ t('productManagement.editor.profitability.recalculatedOnSave') }}</p>
             </div>
             <span :class="statusClass(calculationFor(index).status)" class="rounded-full px-2.5 py-1 text-[14px] font-semibold">
               {{ statusLabel(calculationFor(index).status) }}
@@ -173,24 +173,24 @@
           </div>
 
           <div class="grid grid-cols-2 gap-2 sm:grid-cols-4">
-            <Metric label="商品售价" :value="formatMinorMoney(listPriceMinor(variant, currency), currency)" />
-            <Metric label="SKU 单位成本" :value="calculationFor(index).unitCostMinor == null ? '待填写' : formatMinorMoney(calculationFor(index).unitCostMinor, currency)" />
-            <Metric label="预计毛利率" :value="calculationFor(index).grossMargin == null ? '待填写' : `${calculationFor(index).grossMargin.toFixed(2)}%`" />
+            <Metric :label="t('productManagement.editor.profitability.sellingPrice')" :value="formatMoney(listPriceMinor(variant, currency), currency)" />
+            <Metric :label="t('productManagement.editor.profitability.unitCost')" :value="calculationFor(index).unitCostMinor == null ? t('productManagement.editor.profitability.costNotEntered') : formatMoney(calculationFor(index).unitCostMinor, currency)" />
+            <Metric :label="t('productManagement.editor.profitability.margin')" :value="calculationFor(index).grossMargin == null ? t('productManagement.editor.profitability.costNotEntered') : `${calculationFor(index).grossMargin.toFixed(2)}%`" />
           </div>
 
           <div class="rounded-lg border bg-background px-3 py-3">
             <div class="flex flex-wrap items-end justify-between gap-3">
               <div>
-                <p class="text-[14px] text-muted-foreground">预计单位毛利</p>
+                <p class="text-[14px] text-muted-foreground">{{ t('productManagement.editor.profitability.expectedUnitProfit') }}</p>
                 <p
                   :class="calculationFor(index).grossProfitMinor != null && calculationFor(index).grossProfitMinor < 0 ? 'text-destructive' : 'text-emerald-700 dark:text-emerald-300'"
                   class="mt-1 text-2xl font-black tabular-nums"
                 >
-                  {{ calculationFor(index).grossProfitMinor == null ? '待填写' : formatMinorMoney(calculationFor(index).grossProfitMinor, currency) }}
+                  {{ calculationFor(index).grossProfitMinor == null ? t('productManagement.editor.profitability.costNotEntered') : formatMoney(calculationFor(index).grossProfitMinor, currency) }}
                 </p>
               </div>
               <div v-if="calculationFor(index).currencyMismatch" class="max-w-xs text-right text-[14px] leading-5 text-amber-700 dark:text-amber-300">
-                成本币种 {{ drafts[index].currency || '未设置' }} 与商品币种 {{ currency }} 不一致
+                {{ t('productManagement.editor.profitability.currencyMismatch', { costCurrency: drafts[index].currency || t('productManagement.editor.publishing.unset'), productCurrency: currency }) }}
               </div>
             </div>
           </div>
@@ -219,6 +219,9 @@ import type { ProductSupplierCostProfitDraft } from '@/composables/product/usePr
 import { formatMinorMoney, minorUnitsForCurrency } from '@/lib/dashboardPresentation'
 import type { ProductVariantForm } from '@/modules/product/productEditorTypes'
 import axios from '@/utils/axios'
+import { useAdminI18n } from '@/i18n'
+
+const { locale, t } = useAdminI18n()
 
 interface CurrencyCatalogOption {
   code: string
@@ -421,13 +424,24 @@ const calculationFor = (index: number): LocalCalculation => {
 
 const calculations = computed(() => props.variants.map((_, index) => calculationFor(index)))
 
-const variantTabStatusLabel = (index: number): string => ({
-  ready: '可计算',
-  warning: '需关注',
-  missing_unit_cost: '待填成本',
-  currency_mismatch: '币种不符',
-  invalid: '需检查',
-}[calculationFor(index).status])
+const calculationStatusKeys: Record<CalculationStatus, string> = {
+  ready: 'ready',
+  warning: 'warning',
+  missing_unit_cost: 'missingUnitCost',
+  currency_mismatch: 'currencyMismatch',
+  invalid: 'invalid',
+}
+const calculationWarningKeys: Record<string, string> = {
+  negative_gross_profit: 'negativeGrossProfit',
+  missing_unit_cost: 'missingUnitCost',
+  currency_mismatch: 'currencyMismatch',
+  invalid_selling_price: 'invalidSellingPrice',
+  invalid_cost: 'invalidCost',
+  invalid_currency: 'invalidCurrency',
+}
+const variantTabStatusLabel = (index: number): string => t(
+  `productManagement.editor.profitability.status.${calculationStatusKeys[calculationFor(index).status]}`,
+)
 
 const variantTabStatusClass = (index: number): string => ({
   ready: 'text-emerald-700 dark:text-emerald-300',
@@ -456,13 +470,10 @@ const handleVariantTabKeydown = (event: KeyboardEvent, currentIndex: number): vo
   selectVariantTab(nextIndex)
 }
 
-const statusLabel = (status: CalculationStatus): string => ({
-  ready: '可计算',
-  warning: '需要关注',
-  missing_unit_cost: '待填写单位成本价',
-  currency_mismatch: '币种不一致',
-  invalid: '输入有误',
-}[status])
+const statusLabel = (status: CalculationStatus): string => {
+  const translationKey = status === 'missing_unit_cost' ? 'missingUnitCostDetail' : calculationStatusKeys[status]
+  return t(`productManagement.editor.profitability.status.${translationKey}`)
+}
 
 const statusClass = (status: CalculationStatus): string => ({
   ready: 'bg-emerald-500/10 text-emerald-700 dark:text-emerald-300',
@@ -472,19 +483,18 @@ const statusClass = (status: CalculationStatus): string => ({
   invalid: 'bg-red-500/10 text-red-700 dark:text-red-300',
 }[status])
 
-const warningLabel = (warning: string): string => ({
-  negative_gross_profit: '预计单位毛利为负，请确认售价或单位成本。',
-  missing_unit_cost: '单位成本价未确认，暂不生成利润数值。',
-  currency_mismatch: '成本币种与商品币种不一致，后端不会自动换算。',
-  invalid_selling_price: '商品售价必须大于 0。',
-  invalid_cost: 'SKU 单位成本必须是有效的非负金额。',
-  invalid_currency: '成本币种必须填写有效的三位字母币种代码。',
-}[warning] || warning)
+const warningLabel = (warning: string): string => {
+  const translationKey = calculationWarningKeys[warning]
+  return translationKey ? t(`productManagement.editor.profitability.warnings.${translationKey}`) : warning
+}
+
+const formatMoney = (amountMinor?: number | string | bigint | null, currency?: string | null): string =>
+  formatMinorMoney(amountMinor, currency, locale.value)
 
 const formatSavedAt = (value: string): string => {
   const timestamp = new Date(value)
   if (Number.isNaN(timestamp.getTime())) return value
-  return timestamp.toLocaleString('zh-CN', { hour12: false })
+  return timestamp.toLocaleString(locale.value, { hour12: false })
 }
 
 const setUnitCost = (draft: ProductSupplierCostProfitDraft, value: string | number): void => {

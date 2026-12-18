@@ -3,59 +3,46 @@
     <template v-if="selectedConversation">
       <div class="min-h-0 max-h-[55cqh] overflow-y-auto">
         <CardHeader class="shrink-0 border-b bg-muted/30 px-3 pt-2 [.border-b]:pb-2 lg:px-4 lg:pt-3 lg:[.border-b]:pb-4">
-          <div class="flex flex-col gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-3">
-            <div class="min-w-0">
-              <div class="flex min-w-0 items-center gap-2">
-                <CardTitle class="truncate">{{ selectedConversation.customer_name || '匿名客户' }}</CardTitle>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="icon-sm"
-                  class="shrink-0"
-                  aria-label="查看客户上下文"
-                  @click="emit('open-context')"
-                >
-                  <Info class="size-3.5" />
-                </Button>
-              </div>
-              <CardDescription class="hidden break-all lg:block">
-                {{ selectedConversation.conversation_id || selectedConversation.ticket_number || selectedConversation.id }}
-              </CardDescription>
+          <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between lg:gap-3">
+            <div class="flex min-w-0 items-center gap-2">
+              <CardTitle class="truncate">{{ selectedConversation.customer_name || '匿名客户' }}</CardTitle>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon-sm"
+                class="shrink-0"
+                aria-label="查看客户上下文"
+                @click="emit('open-context')"
+              >
+                <Info class="size-3.5" />
+              </Button>
             </div>
 
             <div
-              class="grid min-w-0 items-center gap-x-2 gap-y-1 lg:flex lg:flex-wrap lg:justify-end lg:gap-y-2"
-              :class="{ 'grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_auto]': canEdit }"
+              v-if="canEdit"
+              class="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2 lg:flex lg:flex-wrap lg:justify-end"
             >
-              <div class="flex min-w-0 flex-col lg:flex-row lg:items-center lg:gap-2">
-                <span class="shrink-0 text-xs text-muted-foreground lg:text-[14px]">接待客服</span>
-                <strong class="truncate text-[14px] font-black text-foreground">
-                  {{ assigneeName(selectedConversation.assigned_to, assignableAgents, authStore.user) }}
-                </strong>
-              </div>
-              <template v-if="canEdit">
-                <Select v-model="transferModel" :disabled="!hasAssignableAgents">
-                  <SelectTrigger size="sm" class="min-w-0 lg:w-40 [&>svg]:shrink-0" aria-label="选择转接客服">
-                    <SelectValue class="min-w-0 truncate" :placeholder="hasAssignableAgents ? '选择客服' : '暂无可转接客服'" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem v-for="agent in assignableAgents" :key="agent.user_id || agent.id" :value="String(agent.user_id || agent.id)">
-                      {{ agentDisplayName(agent) }}
-                    </SelectItem>
-                  </SelectContent>
-                </Select>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  class="rounded-full"
-                  :disabled="transferring || !transferModel || !hasAssignableAgents"
-                  @click="emit('transfer')"
-                >
-                  <ArrowRightLeft v-if="!transferring" class="size-3.5" />
-                  <LoaderCircle v-else class="size-3.5 animate-spin" />
-                  转接
-                </Button>
-              </template>
+              <Select v-model="transferModel" :disabled="!hasAssignableAgents">
+                <SelectTrigger size="sm" class="min-w-0 lg:w-40 [&>svg]:shrink-0" aria-label="选择转接客服">
+                  <SelectValue class="min-w-0 truncate" :placeholder="hasAssignableAgents ? '选择客服' : '暂无可转接客服'" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem v-for="agent in assignableAgents" :key="agent.user_id || agent.id" :value="String(agent.user_id || agent.id)">
+                    {{ agentDisplayName(agent) }}
+                  </SelectItem>
+                </SelectContent>
+              </Select>
+              <Button
+                variant="outline"
+                size="sm"
+                class="rounded-full"
+                :disabled="transferring || !transferModel || !hasAssignableAgents"
+                @click="emit('transfer')"
+              >
+                <ArrowRightLeft v-if="!transferring" class="size-3.5" />
+                <LoaderCircle v-else class="size-3.5 animate-spin" />
+                转接
+              </Button>
             </div>
           </div>
         </CardHeader>
@@ -557,19 +544,17 @@ import GalleryProductPickerDialog from '@/components/admin/gallery/GalleryProduc
 import MediaAssetPickerDialog from '@/components/admin/media/MediaAssetPickerDialog.vue'
 import CustomerServiceOrderPickerDialog from '@/components/admin/customer-service/CustomerServiceOrderPickerDialog.vue'
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import { useBodyScrollLock } from 'reka-ui'
 import { useConversationAttachmentUploadWithinCurrentAuthorizedConversation } from '@/composables/customerService/useConversationAttachmentUploadWithinCurrentAuthorizedConversation'
-import { useAuthStore } from '@/stores/auth'
 import { assetTitle } from '@/lib/mediaPresentation'
 import { getProductThumbnail } from '@/lib/productMedia'
 import { toast } from 'vue-sonner'
 import {
   agentDisplayName,
-  assigneeName,
   configOptionRows,
   configProduct,
   configSelection,
@@ -657,7 +642,6 @@ const lightboxImages = ref<string[]>([])
 const lightboxIndex = ref(0)
 const lightboxZoom = ref(100)
 const lightboxRotation = ref(0)
-const authStore = useAuthStore()
 const messageContainerRef = ref<HTMLElement | null>(null)
 const isNearBottom = ref(true)
 let messageScrollInitialized = false

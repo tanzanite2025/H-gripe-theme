@@ -6,6 +6,7 @@ import type {
   CustomsClassificationRecord,
   LookupCandidate,
 } from '@/modules/customs/customsClassificationTypes'
+import { useAdminI18n } from '@/i18n'
 
 const createEmptyTemplateForm = (): CustomsClassificationForm => ({
   id: undefined,
@@ -40,6 +41,7 @@ const slugifyTemplateValue = (value: string): string => String(value || '')
   .replace(/-{2,}/g, '-')
 
 export const useCustomsTemplates = () => {
+  const { t } = useAdminI18n()
   const templates = ref<CustomsClassificationRecord[]>([])
   const templateLoading = ref(false)
   const templateDialogOpen = ref(false)
@@ -53,7 +55,7 @@ export const useCustomsTemplates = () => {
       templates.value = await customsClassificationApi.list({ include_paused: true })
     } catch (error) {
       console.error('Failed to fetch customs classification templates:', error)
-      toast.error('清关模板加载失败')
+      toast.error(t('customsCenter.feedback.templateLoadFailed'))
     } finally {
       templateLoading.value = false
     }
@@ -98,7 +100,7 @@ export const useCustomsTemplates = () => {
 
   const saveTemplate = async () => {
     if (!templateForm.name.trim() || !templateForm.slug.trim() || !templateForm.hs_code.trim()) {
-      toast.error('请填写模板名称、Slug 和 HS Code')
+      toast.error(t('customsCenter.feedback.templateFieldsRequired'))
       return
     }
     templateSaving.value = true
@@ -130,25 +132,25 @@ export const useCustomsTemplates = () => {
         await customsClassificationApi.create(payload)
       }
       templateDialogOpen.value = false
-      toast.success('清关模板已保存')
+      toast.success(t('customsCenter.feedback.templateSaved'))
       await fetchTemplates()
     } catch (error) {
       console.error('Failed to save customs classification template:', error)
-      toast.error('清关模板保存失败')
+      toast.error(t('customsCenter.feedback.templateSaveFailed'))
     } finally {
       templateSaving.value = false
     }
   }
 
   const removeTemplate = async (template: CustomsClassificationRecord) => {
-    if (!template.id || !window.confirm(`确定删除清关模板“${template.name}”？`)) return
+    if (!template.id || !window.confirm(t('customsCenter.feedback.deleteTemplateConfirm', { name: template.name }))) return
     try {
       await customsClassificationApi.remove(template.id)
-      toast.success('清关模板已删除')
+      toast.success(t('customsCenter.feedback.templateDeleted'))
       await fetchTemplates()
     } catch (error) {
       console.error('Failed to delete customs classification template:', error)
-      toast.error('清关模板删除失败')
+      toast.error(t('customsCenter.feedback.templateDeleteFailed'))
     }
   }
 

@@ -214,6 +214,8 @@ func trustedMediaUploadMimeType(file *multipart.FileHeader, mediaType string) (s
 		rule = trustedMediaUploadImageRule
 	case "video":
 		rule = upload.ProductVideoRule
+	case "document":
+		rule = upload.CustomerDownloadDocumentRule
 	default:
 		return "", ErrUnsupportedMediaType
 	}
@@ -226,7 +228,10 @@ func trustedMediaUploadMimeType(file *multipart.FileHeader, mediaType string) (s
 	if err != nil {
 		return "", fmt.Errorf("%w: %v", ErrUnsupportedMediaType, err)
 	}
-	if !strings.HasPrefix(strings.ToLower(strings.TrimSpace(mimeType)), mediaType+"/") {
+	if mediaType == "document" && strings.ToLower(strings.TrimSpace(mimeType)) != "application/pdf" {
+		return "", fmt.Errorf("%w: detected %s for PDF upload", ErrUnsupportedMediaType, mimeType)
+	}
+	if mediaType != "document" && !strings.HasPrefix(strings.ToLower(strings.TrimSpace(mimeType)), mediaType+"/") {
 		return "", fmt.Errorf("%w: detected %s for %s upload", ErrUnsupportedMediaType, mimeType, mediaType)
 	}
 	return mimeType, nil

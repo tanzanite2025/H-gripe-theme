@@ -108,6 +108,21 @@ func SetCSRFToken(c *gin.Context, maxAge int, options ...Options) (string, error
 	return token, nil
 }
 
+func SetAuthenticatedSessionCookies(
+	c *gin.Context,
+	accessToken string,
+	refreshToken string,
+	accessMaxAge int,
+	sessionMaxAge int,
+	options ...Options,
+) error {
+	resolved := resolveOptions(options)
+	SetAuthToken(c, accessToken, accessMaxAge, resolved)
+	SetRefreshToken(c, refreshToken, sessionMaxAge, resolved)
+	_, err := SetCSRFToken(c, sessionMaxAge, resolved)
+	return err
+}
+
 func ClearAuthToken(c *gin.Context, options ...Options) {
 	resolved := resolveOptions(options)
 	setCookie(c, resolved.Names.AuthToken, "", -1, true, resolved.Path, resolved)
@@ -121,6 +136,13 @@ func ClearRefreshToken(c *gin.Context, options ...Options) {
 func ClearCSRFToken(c *gin.Context, options ...Options) {
 	resolved := resolveOptions(options)
 	setCookie(c, resolved.Names.CSRFToken, "", -1, false, resolved.CSRFPath, resolved)
+}
+
+func ClearAuthenticatedSessionCookies(c *gin.Context, options ...Options) {
+	resolved := resolveOptions(options)
+	ClearAuthToken(c, resolved)
+	ClearRefreshToken(c, resolved)
+	ClearCSRFToken(c, resolved)
 }
 
 func NewCSRFToken() (string, error) {

@@ -1,22 +1,22 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="商品分类" description="独立维护商品分类树，最多 5 级。">
+    <AdminPageHeader :title="t('productCategories.pageTitle')" :description="t('productCategories.pageDescription')">
       <template #actions>
         <Button variant="outline" as-child>
-          <RouterLink to="/catalog/products">商品管理</RouterLink>
+          <RouterLink to="/catalog/products">{{ t('productCategories.productsLink') }}</RouterLink>
         </Button>
         <Button variant="outline" :disabled="loading || savingAll" @click="fetchCategories">
           <RefreshCcw class="size-4" />
-          重新加载
+          {{ t('productCategories.reload') }}
         </Button>
         <Button v-if="hasPermission('product:create')" variant="outline" :disabled="savingAll" @click="addRootCategory">
           <Plus class="size-4" />
-          添加顶级分类
+          {{ t('productCategories.addRoot') }}
         </Button>
         <Button v-if="hasPermission('product:edit') || hasPermission('product:create')" :disabled="!hasChanges || savingAll" @click="saveAll">
           <LoaderCircle v-if="savingAll" class="size-4 animate-spin" />
           <Save v-else class="size-4" />
-          保存全部
+          {{ t('productCategories.saveAll') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -36,28 +36,28 @@
           <div>
             <CardTitle class="flex items-center gap-2">
               <FolderTree class="size-5" />
-              分类树
+              {{ t('productCategories.treeTitle') }}
             </CardTitle>
-            <CardDescription>直接在页面上编辑整棵树；新增的父级和子级可以一起保存。</CardDescription>
+            <CardDescription>{{ t('productCategories.treeDescription') }}</CardDescription>
           </div>
-          <Input v-model="search" class="max-w-sm" placeholder="搜索名称、slug 或描述" />
+          <Input v-model="search" class="max-w-sm" :placeholder="t('productCategories.searchPlaceholder')" />
         </div>
       </CardHeader>
       <CardContent class="p-0">
         <div v-if="loading" class="flex items-center justify-center gap-2 p-8 text-sm text-muted-foreground">
           <LoaderCircle class="size-4 animate-spin" />
-          加载中...
+          {{ t('common.loading') }}…
         </div>
         <div v-else>
           <div class="product-category-tree-header hidden border-b bg-muted/30 px-4 py-2 text-[14px] font-medium text-muted-foreground xl:grid">
-            <div>名称</div>
-            <div>分类图片</div>
-            <div>Slug</div>
-            <div>父级</div>
-            <div>描述</div>
-            <div>翻译</div>
-            <div>状态</div>
-            <div class="text-right">操作</div>
+            <div>{{ t('productCategories.columns.name') }}</div>
+            <div>{{ t('productCategories.columns.image') }}</div>
+            <div>{{ t('productCategories.columns.slug') }}</div>
+            <div>{{ t('productCategories.columns.parent') }}</div>
+            <div>{{ t('productCategories.columns.description') }}</div>
+            <div>{{ t('productCategories.columns.translations') }}</div>
+            <div>{{ t('productCategories.columns.status') }}</div>
+            <div class="text-right">{{ t('productCategories.columns.actions') }}</div>
           </div>
 
           <div v-if="visibleRows.length" class="divide-y">
@@ -83,7 +83,7 @@
             />
           </div>
           <div v-else class="p-8 text-center text-sm text-muted-foreground">
-            {{ search.trim() ? '没有匹配的分类。' : '暂无分类，先添加一个顶级分类。' }}
+            {{ search.trim() ? t('productCategories.noMatches') : t('productCategories.empty') }}
           </div>
         </div>
       </CardContent>
@@ -91,9 +91,9 @@
 
     <AdminConfirmDialog
       v-model:open="confirmation.open"
-      title="删除商品分类？"
-      :description="`分类“${confirmation.target?.name || '未命名分类'}”会被删除；已保存分类必须先没有子分类。`"
-      confirm-label="删除"
+      :title="t('productCategories.deleteTitle')"
+      :description="t('productCategories.deleteDescription', { name: confirmation.target?.name || t('productCategories.unnamed') })"
+      :confirm-label="t('productCategories.deleteCategory')"
       destructive
       @confirm="deleteCategory"
     />
@@ -144,7 +144,9 @@ import { useSupportedLanguages } from '@/composables/useSupportedLanguages'
 import { useAuthStore } from '@/stores/auth'
 import { assetAccessURL } from '@/lib/mediaPresentation'
 import { uploadSpecAccept, validateUploadFile } from '@/lib/uploadSpecs'
+import { useAdminI18n } from '@/i18n'
 
+const { t } = useAdminI18n()
 const authStore = useAuthStore()
 const supportedLanguages = useSupportedLanguages()
 const languageOptions = supportedLanguages.languageOptions
@@ -193,11 +195,11 @@ const selectedMediaUrls = computed(() => (
   mediaPickerTarget.value?.image_url ? [mediaPickerTarget.value.image_url] : []
 ))
 const statCards = computed(() => [
-  { label: '分类总数', value: stats.value.total },
-  { label: '已启用', value: stats.value.enabled },
-  { label: '待保存', value: stats.value.changed },
-  { label: '翻译待完善', value: stats.value.translationIncomplete },
-  { label: '当前最深层级', value: `${stats.value.deepestLevel} / ${stats.value.maxDepth}` },
+  { label: t('productCategories.stats.total'), value: stats.value.total },
+  { label: t('productCategories.stats.enabled'), value: stats.value.enabled },
+  { label: t('productCategories.stats.unsaved'), value: stats.value.changed },
+  { label: t('productCategories.stats.translationIncomplete'), value: stats.value.translationIncomplete },
+  { label: t('productCategories.stats.deepestLevel'), value: `${stats.value.deepestLevel} / ${stats.value.maxDepth}` },
 ])
 const visibleRows = computed(() => {
   const keyword = search.value.trim().toLowerCase()
@@ -230,7 +232,7 @@ const uploadProductCategoryImage = async (file: File): Promise<void> => {
   try {
     const validation = await validateUploadFile(file, 'product_image')
     if (!validation.ok) {
-      toast.error(validation.error || '商品分类图片不符合上传规范')
+      toast.error(validation.error || t('productCategories.imageUploadInvalid'))
       return
     }
     if (validation.warning) toast.warning(validation.warning)
@@ -243,10 +245,10 @@ const uploadProductCategoryImage = async (file: File): Promise<void> => {
     const url = assetAccessURL(asset).trim()
     if (!url) throw new Error('Uploaded category image is missing a URL')
     selectCategoryImage({ url, asset })
-    toast.success('分类图片已上传并选中')
+    toast.success(t('productCategories.imageUploadSelected'))
   } catch (error) {
     console.error('Failed to upload product category image:', error)
-    toast.error('分类图片上传失败，请检查文件类型和大小')
+    toast.error(t('productCategories.imageUploadFailed'))
   } finally {
     categoryImageUploading.value = false
   }
@@ -262,7 +264,7 @@ const requestDelete = (row: DraftCategoryRow) => {
   const keys = subtreeKeys(row.key)
   if (keys.size > 1) {
     if (removeUnsavedSubtree(row)) return
-    toast.error('已保存分类有下级时，请先删除或移动下级分类')
+    toast.error(t('productCategories.deleteChildrenFirst'))
     return
   }
   if (removeUnsavedRow(row)) return
@@ -275,11 +277,11 @@ const deleteCategory = async () => {
   if (!row?.id) return
   try {
     await productCategoryApi.remove(row.id)
-    toast.success('商品分类已删除')
+    toast.success(t('productCategories.deleted'))
     await fetchCategories()
   } catch (error) {
     console.error('Failed to delete product category:', error)
-    toast.error('商品分类删除失败，请先删除或移动它的子分类')
+    toast.error(t('productCategories.deleteFailed'))
   } finally {
     confirmation.target = null
   }
@@ -298,7 +300,7 @@ const openTranslationDialog = async (row: DraftCategoryRow): Promise<void> => {
     translationEditor.translations = await productCategoryApi.translations(row.id)
   } catch (error) {
     console.error('Failed to fetch product category translations:', error)
-    toast.error('分类翻译加载失败')
+    toast.error(t('productCategories.translationLoadFailed'))
     translationEditor.open = false
   } finally {
     translationEditor.loading = false
@@ -314,10 +316,10 @@ const saveTranslations = async (translations: ProductCategoryTranslationPayload[
       translations,
     )
     translationEditor.open = false
-    toast.success('分类翻译已保存')
+    toast.success(t('productCategories.translationSaved'))
   } catch (error) {
     console.error('Failed to save product category translations:', error)
-    toast.error('分类翻译保存失败')
+    toast.error(t('productCategories.translationSaveFailed'))
   } finally {
     translationEditor.saving = false
   }

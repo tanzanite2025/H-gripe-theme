@@ -6,9 +6,9 @@
         <AlertDialogDescription>{{ description }}</AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
-        <AlertDialogCancel>取消</AlertDialogCancel>
+        <AlertDialogCancel>{{ t('common.cancel') }}</AlertDialogCancel>
         <AlertDialogAction :variant="destructive ? 'destructive' : 'default'" @click="emit('confirm')">
-          {{ confirmLabel }}
+          {{ confirmLabel || t('common.confirm') }}
         </AlertDialogAction>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -26,6 +26,9 @@ import {
   AlertDialogHeader,
   AlertDialogTitle
 } from '@/components/ui/alert-dialog'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   open?: boolean
@@ -35,7 +38,6 @@ withDefaults(defineProps<{
   destructive?: boolean
 }>(), {
   open: false,
-  confirmLabel: '确定',
   destructive: false
 })
 

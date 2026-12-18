@@ -16,7 +16,7 @@
         v-if="loading"
         class="absolute inset-0 z-10 flex items-center justify-center bg-card/80 backdrop-blur-[1px]"
       >
-        <LoaderCircle class="size-5 animate-spin text-primary" aria-label="正在加载" />
+        <LoaderCircle class="size-5 animate-spin text-primary" :aria-label="t('common.loading')" />
       </div>
       <slot />
     </div>
@@ -30,6 +30,9 @@
 <script setup lang="ts">
 import { LoaderCircle } from '@lucide/vue'
 import { Card } from '@/components/ui/card'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   loading?: boolean

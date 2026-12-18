@@ -3,25 +3,25 @@
     <Tabs :model-value="activeActivity" class="relative z-10" @update:model-value="updateActiveActivity">
       <CardHeader class="flex flex-col gap-3 border-b border-dashed border-border/70 py-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <CardTitle class="text-sm font-black tracking-tighter uppercase">最近活动</CardTitle>
-          <CardDescription class="mt-0.5 text-[14px] font-black uppercase tracking-widest opacity-60">最新业务动态记录</CardDescription>
+          <CardTitle class="text-sm font-black tracking-tighter uppercase">{{ t('dashboard.recentActivity') }}</CardTitle>
+          <CardDescription class="mt-0.5 text-[14px] font-black uppercase tracking-widest opacity-60">{{ t('dashboard.latestBusinessActivity') }}</CardDescription>
         </div>
         <TabsList variant="line" class="rounded-full bg-muted/40 p-1">
-          <TabsTrigger value="orders" class="rounded-full text-[14px] font-bold px-3">订单</TabsTrigger>
-          <TabsTrigger value="users" class="rounded-full text-[14px] font-bold px-3">用户</TabsTrigger>
+          <TabsTrigger value="orders" class="rounded-full text-[14px] font-bold px-3">{{ t('dashboard.orders') }}</TabsTrigger>
+          <TabsTrigger value="users" class="rounded-full text-[14px] font-bold px-3">{{ t('dashboard.users') }}</TabsTrigger>
         </TabsList>
       </CardHeader>
 
       <CardContent class="pb-4 pt-2">
         <TabsContent value="orders" class="mt-0">
           <div class="flex min-h-9 items-center justify-between">
-            <strong class="text-[14px] font-black uppercase tracking-wider text-foreground/80">最近订单</strong>
+            <strong class="text-[14px] font-black uppercase tracking-wider text-foreground/80">{{ t('dashboard.recentOrders') }}</strong>
             <Button variant="link" size="sm" class="px-0 font-bold text-[14px]" @click="emit('navigate', '/orders')">
-              查看全部
+              {{ t('dashboard.viewAll') }}
               <ArrowRight class="size-3.5 ml-1" />
             </Button>
           </div>
-          <EmptyActivity v-if="recentOrders.length === 0" label="暂无订单" />
+          <EmptyActivity v-if="recentOrders.length === 0" :label="t('dashboard.noOrders')" />
           <div v-else class="grid grid-cols-1 gap-x-6 md:grid-cols-2">
             <div v-for="order in recentOrders" :key="order.id" class="flex min-w-0 items-center justify-between gap-4 border-b border-dashed border-border/60 py-2.5">
               <div class="min-w-0">
@@ -37,13 +37,13 @@
 
         <TabsContent value="users" class="mt-0">
           <div class="flex min-h-9 items-center justify-between">
-            <strong class="text-[14px] font-black uppercase tracking-wider text-foreground/80">最近用户</strong>
+            <strong class="text-[14px] font-black uppercase tracking-wider text-foreground/80">{{ t('dashboard.recentUsers') }}</strong>
             <Button variant="link" size="sm" class="px-0 font-bold text-[14px]" @click="emit('navigate', '/access/admin-users')">
-              查看全部
+              {{ t('dashboard.viewAll') }}
               <ArrowRight class="size-3.5 ml-1" />
             </Button>
           </div>
-          <EmptyActivity v-if="recentUsers.length === 0" label="暂无用户" />
+          <EmptyActivity v-if="recentUsers.length === 0" :label="t('dashboard.noUsers')" />
           <div v-else class="grid grid-cols-1 gap-x-6 md:grid-cols-2">
             <div v-for="recentUser in recentUsers" :key="recentUser.id" class="flex min-w-0 items-center justify-between gap-4 border-b border-dashed border-border/60 py-2.5">
               <div class="min-w-0">
@@ -77,6 +77,9 @@ import type {
   DashboardRecentUser,
   DashboardToneResolver
 } from '@/modules/dashboard/dashboardTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 const EmptyActivity = defineComponent({
   props: {

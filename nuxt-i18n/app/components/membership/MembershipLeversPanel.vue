@@ -3,7 +3,7 @@
     <div class="membership-details">
       <div class="tier-table">
         <h4>{{ t('resourcesMembershipLevers.levels.title', 'Membership Levels') }}</h4>
-        <div class="table-wrapper">
+        <div v-if="tierConfigs" class="table-wrapper">
           <table>
             <thead>
               <tr>
@@ -16,21 +16,39 @@
               <tr v-for="tier in tierConfigs" :key="tier.key">
                 <td>{{ displayTierName(tier) }}</td>
                 <td>{{ tier.min }}{{ tier.max !== null ? `–${tier.max}` : '+' }}</td>
-                <td>{{ formatDiscountRate(tier.discount) }}</td>
+                <td>{{ tier.discountPercentageText }}%</td>
               </tr>
             </tbody>
           </table>
         </div>
+        <button
+          v-if="tierConfigsStatus === 'error'"
+          type="button"
+          class="btn-secondary"
+          @click="refreshMembershipTiers()"
+        >
+          {{ t('accountSidebar.actions.retry', 'Retry') }}
+        </button>
+        <p v-else-if="!tierConfigs" role="status">{{ t('common.loading', 'Loading...') }}</p>
       </div>
 
       <div class="points-rules">
         <h4>{{ t('resourcesMembershipLevers.points.title', 'Points Rules') }}</h4>
-        <div class="rule-list">
+        <div v-if="loyaltyRules" class="rule-list">
           <div v-for="rule in pointRuleItems" :key="rule.key" class="rule-item">
             <div class="rule-title">{{ rule.title }}</div>
             <div class="rule-desc">{{ rule.description }}</div>
           </div>
         </div>
+        <button
+          v-if="loyaltyRulesStatus === 'error'"
+          type="button"
+          class="btn-secondary"
+          @click="refreshLoyaltyRules()"
+        >
+          {{ t('accountSidebar.actions.retry', 'Retry') }}
+        </button>
+        <p v-else-if="!loyaltyRules" role="status">{{ t('common.loading', 'Loading...') }}</p>
       </div>
     </div>
   </section>
@@ -40,28 +58,16 @@
 import { computed, watch } from 'vue'
 import { useI18n } from '#imports'
 import { usePageMessages } from '~/composables/usePageMessages'
+import { usePublicMembershipConfiguration, type MembershipTierConfiguration } from '~/composables/usePublicMembershipConfiguration'
 
-interface TierConfig {
-  key: string
-  name: string
-  min: number
-  max: number | null
-  discount: number
-}
-
-interface LoyaltyRules {
-  points_base_currency: string
-  purchase_earn_points_per_currency_unit: number | null
-  checkin_base_points: number | null
-  checkin_streak_interval_days: number | null
-  checkin_streak_bonus_points: number | null
-  checkin_max_points: number | null
-}
-
-const props = defineProps<{
-  tierConfigs: TierConfig[]
-  loyaltyRules: LoyaltyRules | null
-}>()
+const {
+  tierConfigs,
+  tierConfigsStatus,
+  refreshMembershipTiers,
+  loyaltyRules,
+  loyaltyRulesStatus,
+  refreshLoyaltyRules,
+} = usePublicMembershipConfiguration()
 
 const { locale, t, te } = useI18n()
 const { loadPageMessages } = usePageMessages('resourcesMembershipLevers')
@@ -75,18 +81,8 @@ watch(locale, (nextLocale) => {
 const normalizeLevelKey = (value: string) =>
   value.toLowerCase().trim().replace(/\s+/g, '-')
 
-const displayTierName = (tier: TierConfig) =>
+const displayTierName = (tier: MembershipTierConfiguration) =>
   t(`resourcesMembershipLevers.levels.rows.${normalizeLevelKey(tier.key)}`, tier.name)
-
-const formatBenefitNumber = (value: number) => {
-  const numericValue = Number(value)
-  if (!Number.isFinite(numericValue)) return '0'
-  return Number.isInteger(numericValue)
-    ? String(numericValue)
-    : numericValue.toFixed(2).replace(/\.?0+$/, '')
-}
-
-const formatDiscountRate = (value: number) => `${formatBenefitNumber(value)}%`
 
 const hasRuleNumber = (value: number | null | undefined): value is number =>
   typeof value === 'number' && Number.isFinite(value)
@@ -120,13 +116,13 @@ const notConfiguredText = computed(() =>
 )
 
 const pointsBaseCurrency = computed(() =>
-  String(props.loyaltyRules?.points_base_currency || 'USD').trim().toUpperCase() || 'USD',
+  loyaltyRules.value?.points_base_currency ?? 'USD',
 )
 
 const purchaseEarnRuleDescription = computed(() => {
-  const pointsPerUnit = props.loyaltyRules?.purchase_earn_points_per_currency_unit
+  const pointsPerUnit = loyaltyRules.value?.purchase_earn_points_per_currency_unit
   if (!hasRuleNumber(pointsPerUnit)) return notConfiguredText.value
-  if (pointsPerUnit <= 0) {
+  if (!loyaltyRules.value?.purchase_earn_enabled || pointsPerUnit <= 0) {
     return t(
       'resourcesMembershipLevers.points.purchaseEarnDisabled',
       'Purchase earning is not enabled',
@@ -144,7 +140,7 @@ const purchaseEarnRuleDescription = computed(() => {
 })
 
 const checkInRuleDescription = computed(() => {
-  const base = props.loyaltyRules?.checkin_base_points
+  const base = loyaltyRules.value?.checkin_base_points
   if (!hasRuleNumber(base)) return notConfiguredText.value
   if (base <= 0) {
     return t(
@@ -160,9 +156,9 @@ const checkInRuleDescription = computed(() => {
       `${formatPoints(base)} per check-in`,
     ),
   ]
-  const max = props.loyaltyRules?.checkin_max_points
-  const bonus = props.loyaltyRules?.checkin_streak_bonus_points
-  const interval = props.loyaltyRules?.checkin_streak_interval_days
+  const max = loyaltyRules.value?.checkin_max_points
+  const bonus = loyaltyRules.value?.checkin_streak_bonus_points
+  const interval = loyaltyRules.value?.checkin_streak_interval_days
 
   if (hasRuleNumber(max) && max > base) {
     parts.push(translateWithFallback(

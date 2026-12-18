@@ -142,6 +142,11 @@ func validateMediaUpload(file *multipart.FileHeader, requestedType, requestedPur
 		return "image", upload.ValidateFile(file, upload.ProductImageRule)
 	case "video":
 		return "video", upload.ValidateFile(file, upload.ProductVideoRule)
+	case "document":
+		if strings.TrimSpace(requestedPurpose) != service.CustomerDownloadDocumentUploadPurpose {
+			return "", service.ErrUnsupportedMediaType
+		}
+		return "document", upload.ValidateFile(file, upload.CustomerDownloadDocumentRule)
 	default:
 		if purpose != "" {
 			if _, ok := upload.RuleForSpec(purpose); !ok {

@@ -9,17 +9,17 @@
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="handleWheelsetProductEditorFormSubmit">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
-          <DialogTitle>{{ mode === 'create' ? '新建 WHEELSET 商品' : '编辑 WHEELSET 商品' }}</DialogTitle>
+          <DialogTitle>{{ mode === 'create' ? t('productManagement.editor.wheelset.createTitle') : t('productManagement.editor.wheelset.editTitle') }}</DialogTitle>
         </DialogHeader>
 
         <div class="grid shrink-0 grid-cols-1 gap-3 border-b px-5 py-3 md:grid-cols-3">
-          <AdminFormField label="商品分类" inline required :error="errors.product_category_id">
+          <AdminFormField :label="t('productManagement.editor.productCategory')" inline required :error="errors.product_category_id">
             <Input :model-value="wheelsetSystemCategoryDisplayPath" class="truncate" disabled />
           </AdminFormField>
-          <AdminFormField label="语言" inline required :error="errors.locale">
-            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
+          <AdminFormField :label="t('productManagement.editor.locale')" inline required :error="errors.locale">
+            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" :locked-title="t('productManagement.editor.localeLocked')" />
           </AdminFormField>
-          <AdminFormField label="主基准币种" inline required :error="errors.currency">
+          <AdminFormField :label="t('productManagement.editor.baseCurrency')" inline required :error="errors.currency">
             <Input v-model="form.currency" class="font-mono uppercase" disabled />
           </AdminFormField>
         </div>
@@ -41,29 +41,29 @@
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
 
-          <AdminFormSection v-if="activeStepId === 'product-details'" id="wheelset-basic-information" tabindex="-1" title="商品资料">
+          <AdminFormSection v-if="activeStepId === 'product-details'" id="wheelset-basic-information" tabindex="-1" :title="t('productManagement.editor.basicInformation')">
             <div class="grid gap-4 md:grid-cols-3">
-              <AdminFormField label="商品名称" required :error="errors.name">
-                <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
+              <AdminFormField :label="t('productManagement.editor.productName')" required :error="errors.name">
+                <Input v-model="form.name" :placeholder="t('productManagement.editor.productNamePlaceholder')" @input="emit('clear-error', 'name')" />
               </AdminFormField>
-              <AdminFormField label="商品品牌">
+              <AdminFormField :label="t('productManagement.editor.brand')">
                 <Select :model-value="brandSelectValue" @update:model-value="emit('product-brand-select', $event)">
-                  <SelectTrigger class="w-full"><SelectValue placeholder="未设置品牌" /></SelectTrigger>
+                  <SelectTrigger class="w-full"><SelectValue :placeholder="t('productManagement.editor.brandNone')" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__none__">未设置品牌</SelectItem>
+                    <SelectItem value="__none__">{{ t('productManagement.editor.brandNone') }}</SelectItem>
                     <SelectItem v-for="brand in brands" :key="brand.id" :value="String(brand.id)" :disabled="brand.is_enabled === false && String(form.brand_id) !== String(brand.id)">
-                      {{ brand.name }}{{ brand.is_enabled === false ? '（停用）' : '' }}
+                      {{ brand.name }}{{ brand.is_enabled === false ? t('productManagement.editor.disabledOption') : '' }}
                     </SelectItem>
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="Slug" required :error="errors.slug">
-                <Input v-model="form.slug" placeholder="例如 road-wheelset-700c" @input="emit('clear-error', 'slug')" />
+              <AdminFormField :label="t('productManagement.editor.slug')" required :error="errors.slug">
+                <Input v-model="form.slug" :placeholder="t('productManagement.editor.wheelset.slugPlaceholder')" @input="emit('clear-error', 'slug')" />
               </AdminFormField>
-              <AdminFormField label="简短描述" class="md:col-span-3">
-                <Textarea v-model="form.short_description" class="min-h-20" placeholder="用于列表和摘要展示" />
+              <AdminFormField :label="t('productManagement.editor.shortDescription')" class="md:col-span-3">
+                <Textarea v-model="form.short_description" class="min-h-20" :placeholder="t('productManagement.editor.shortDescriptionPlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="详细描述" class="md:col-span-3" :error="errors.description">
+              <AdminFormField :label="t('productManagement.editor.detailedDescription')" class="md:col-span-3" :error="errors.description">
                 <ProductDescriptionEditor v-model="form.description" @update:model-value="emit('clear-error', 'description')" />
               </AdminFormField>
             </div>
@@ -76,12 +76,12 @@
             :form="form"
             :errors="errors"
             :customs-classifications="customsClassifications"
-            customs-description-placeholder="例如 Bicycle wheelset"
-            manufacturer-identifier-label="制造商产品识别码（MPN）"
-            manufacturer-identifier-description="填写制造商真实产品编号；该值会作为 WHEELSET Product Schema 的 mpn，最多 70 个字符"
-            standard-identifier-label="EAN / GTIN（选填）"
-            standard-identifier-description="填写校验位正确的 GTIN-8、GTIN-12、GTIN-13 或 GTIN-14；只允许数字，没有编码可以留空。"
-            description="清关资料沿用商品公共字段；EAN / GTIN 使用现有标准商品编号字段。"
+            :customs-description-placeholder="t('productManagement.editor.wheelset.customsDescriptionPlaceholder')"
+            :manufacturer-identifier-label="t('productManagement.editor.wheelset.manufacturerIdentifierLabel')"
+            :manufacturer-identifier-description="t('productManagement.editor.wheelset.manufacturerIdentifierDescription')"
+            :standard-identifier-label="t('productManagement.editor.wheelset.standardIdentifierLabel')"
+            :standard-identifier-description="t('productManagement.editor.wheelset.standardIdentifierDescription')"
+            :description="t('productManagement.editor.wheelset.customsDescription')"
             @customs-classification-select="emit('customs-classification-select', $event)"
             @customs-classification-manual-edit="emit('customs-classification-manual-edit', $event)"
             @clear-error="emit('clear-error', $event)"
@@ -95,7 +95,7 @@
             :error="errors.wheelset_specification"
           />
 
-          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="wheelset-sales-variants" tabindex="-1" title="销售选项" description="产品级技术规格保存在上方独立字段；本区维护实际销售编码、价格、履约重量、物流模板和库存。">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="wheelset-sales-variants" tabindex="-1" :title="t('productManagement.editor.wheelset.salesVariantsTitle')" :description="t('productManagement.editor.wheelset.salesVariantsDescription')">
             <div class="min-w-0 rounded-md border">
               <WheelsetDedicatedProductSalesVariantEditor
                 :engineering-facts-locked="Boolean(form.parent_id)"
@@ -144,19 +144,19 @@
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
-            description="控制 WHEELSET 商品的公开状态、售后资料和前台精选展示。"
-            notice="销售选项的履约重量和线路计费模板在上方维护。"
+            :description="t('productManagement.editor.wheelset.publishingDescription')"
+            :notice="t('productManagement.editor.wheelset.publishingNotice')"
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
         </div>
 
         <DialogFooter class="mx-0 mb-0 shrink-0 border-t px-5 py-4">
-          <Button type="button" variant="outline" @click="requestWheelsetProductEditorOpenChange(false)">取消</Button>
-          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">上一步</Button>
-          <Button v-if="activeStepIndex < wheelsetEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">下一步</Button>
+          <Button type="button" variant="outline" @click="requestWheelsetProductEditorOpenChange(false)">{{ t('productManagement.editor.cancel') }}</Button>
+          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">{{ t('productManagement.editor.previousStep') }}</Button>
+          <Button v-if="activeStepIndex < wheelsetEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">{{ t('productManagement.editor.nextStep') }}</Button>
           <Button type="submit" :disabled="submitting || supplierCostPending || uploadingMedia">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
-            {{ supplierCostPending ? '请先处理成本资料' : submitting ? '保存中' : mode === 'create' ? '创建 WHEELSET 商品' : '保存 WHEELSET 商品' }}
+            {{ supplierCostPending ? t('productManagement.editor.handleCostBeforeSaving') : submitting ? t('productManagement.editor.saving') : mode === 'create' ? t('productManagement.editor.wheelset.createButton') : t('productManagement.editor.wheelset.saveButton') }}
           </Button>
         </DialogFooter>
       </form>
@@ -165,7 +165,7 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, ref, toRef, watch } from 'vue'
+import { computed, nextTick, ref, toRef, watch } from 'vue'
 import { LoaderCircle } from '@lucide/vue'
 import AdminFormField from '@/components/admin/AdminFormField.vue'
 import ProductEditorStepNavigation from '@/components/admin/product/ProductEditorStepNavigation.vue'
@@ -186,6 +186,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import type { ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
 import type { WheelsetDedicatedProductEditorForm } from '@/modules/product/wheelsetDedicatedProductEditorTypes'
+import { useAdminI18n } from '@/i18n'
 
 interface ProductBrandRecord {
   id: number | string
@@ -217,14 +218,15 @@ interface LanguageOption {
   label: string
 }
 
-const wheelsetEditorSteps = [
-  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'] },
-  { id: 'customs-information', label: '清关与编号', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'product-specification', label: '前后轮规格', errorKeys: ['wheelset_specification'] },
-  { id: 'sales-variants', label: '销售选项', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const { t } = useAdminI18n()
+const wheelsetEditorSteps = computed(() => [
+  { id: 'product-details', label: t('productManagement.editor.steps.productDetails'), errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'] },
+  { id: 'customs-information', label: t('productManagement.editor.steps.customsInformation'), errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
+  { id: 'product-specification', label: t('productManagement.editor.wheelset.specificationStep'), errorKeys: ['wheelset_specification'] },
+  { id: 'sales-variants', label: t('productManagement.editor.steps.salesVariants'), errorKeys: ['variants'] },
+  { id: 'media', label: t('productManagement.editor.steps.media'), errorKeys: ['media'] },
+  { id: 'publishing', label: t('productManagement.editor.steps.publishing'), errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
+])
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -330,7 +332,7 @@ const handleWheelsetProductEditorFormSubmit = (): void => {
 
 const requestWheelsetProductEditorOpenChange = (open: boolean): void => {
   if (!open && (props.submitting || props.uploadingMedia)) return
-  if (!open && initialFormSnapshot.value !== JSON.stringify(props.form) && !window.confirm('有未保存的修改，确定关闭 WHEELSET 编辑窗口？')) return
+  if (!open && initialFormSnapshot.value !== JSON.stringify(props.form) && !window.confirm(t('productManagement.editor.wheelset.unsavedChangesConfirm'))) return
   emit('update:open', open)
 }
 </script>

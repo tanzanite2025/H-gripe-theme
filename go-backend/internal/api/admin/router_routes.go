@@ -109,6 +109,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 	paymentRefundRecommendationHandler := NewPaymentRefundRecommendationHandler(services.PaymentRefundReview)
 	paymentRefundRecommendationHandler.ConfigureAuditService(services.Audit)
 	contentHandler := NewContentHandler(postService)
+	customerDownloadDocumentHandler := NewCustomerDownloadDocumentHandler(services.CustomerDownloadDocument, services.Media)
 	blogCategoryHandler := NewBlogCategoryHandler(services.BlogCategory)
 	faqHandler := NewFAQHandler(services.FAQ, services.StorefrontRouteCatalog)
 	galleryHandler := NewGalleryHandler(services.Gallery)
@@ -324,6 +325,7 @@ func RegisterAdminRoutes(r *gin.Engine, deps *app.Dependencies, cfg *config.Conf
 		globalIPBlockHandler,
 		blogCategoryHandler,
 	)
+	registerCustomerDownloadDocumentRoutes(authenticated, customerDownloadDocumentHandler)
 	registerBusinessRoutes(
 		authenticated,
 		marketingHandler,

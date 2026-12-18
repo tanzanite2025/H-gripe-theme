@@ -109,6 +109,7 @@ type Repositories struct {
 	CustomerServiceRetentionPolicy       *repository.CustomerServiceRetentionPolicyRepository
 	Gallery                              *repository.GalleryRepository
 	Media                                *repository.MediaRepository
+	CustomerDownloadDocument             *repository.CustomerDownloadDocumentRepository
 	SiteLogo                             *repository.SiteLogoRepository
 	SiteFavicon                          *repository.SiteFaviconRepository
 	MediaDerivativePresets               *repository.MediaDerivativePresetRepository
@@ -183,6 +184,7 @@ type Services struct {
 	FAQ                                *service.FAQService
 	Gallery                            *service.GalleryService
 	Media                              *service.MediaService
+	CustomerDownloadDocument           *service.CustomerDownloadDocumentService
 	SiteLogo                           *service.SiteLogoService
 	SiteFavicon                        *service.SiteFaviconService
 	Warranty                           *service.WarrantyService

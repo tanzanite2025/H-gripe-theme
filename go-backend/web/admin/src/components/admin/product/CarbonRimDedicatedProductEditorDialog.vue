@@ -9,17 +9,17 @@
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
-          <DialogTitle>{{ mode === 'create' ? '新建碳纤维车圈商品' : '编辑碳纤维车圈商品' }}</DialogTitle>
+          <DialogTitle>{{ mode === 'create' ? t('productManagement.editor.carbonRim.createTitle') : t('productManagement.editor.carbonRim.editTitle') }}</DialogTitle>
         </DialogHeader>
 
         <div class="grid shrink-0 grid-cols-1 gap-3 border-b px-5 py-3 md:grid-cols-3">
-          <AdminFormField label="商品分类" inline required :error="errors.product_category_id">
+          <AdminFormField :label="t('productManagement.editor.productCategory')" inline required :error="errors.product_category_id">
             <Input :model-value="carbonRimSystemCategoryDisplayPath" class="truncate" disabled />
           </AdminFormField>
-          <AdminFormField label="语言" inline required :error="errors.locale">
-            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
+          <AdminFormField :label="t('productManagement.editor.locale')" inline required :error="errors.locale">
+            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" :locked-title="t('productManagement.editor.localeLocked')" />
           </AdminFormField>
-          <AdminFormField label="主基准币种" inline required :error="errors.currency">
+          <AdminFormField :label="t('productManagement.editor.baseCurrency')" inline required :error="errors.currency">
             <Input v-model="form.currency" class="font-mono uppercase" disabled />
           </AdminFormField>
         </div>
@@ -31,32 +31,32 @@
             <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
           </div>
 
-          <AdminFormSection v-if="activeStepId === 'product-details'" id="carbon-rim-basic-information" tabindex="-1" title="商品资料">
+          <AdminFormSection v-if="activeStepId === 'product-details'" id="carbon-rim-basic-information" tabindex="-1" :title="t('productManagement.editor.basicInformation')">
             <div class="grid gap-4 lg:grid-cols-4">
-              <AdminFormField label="商品名称" required :error="errors.name">
-                <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
+              <AdminFormField :label="t('productManagement.editor.productName')" required :error="errors.name">
+                <Input v-model="form.name" :placeholder="t('productManagement.editor.productNamePlaceholder')" @input="emit('clear-error', 'name')" />
               </AdminFormField>
-              <AdminFormField label="商品品牌">
+              <AdminFormField :label="t('productManagement.editor.brand')">
                 <Select :model-value="brandSelectValue" @update:model-value="emit('product-brand-select', $event)">
-                  <SelectTrigger class="w-full"><SelectValue placeholder="未设置品牌" /></SelectTrigger>
+                  <SelectTrigger class="w-full"><SelectValue :placeholder="t('productManagement.editor.brandNone')" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__none__">未设置品牌</SelectItem>
+                    <SelectItem value="__none__">{{ t('productManagement.editor.brandNone') }}</SelectItem>
                     <SelectItem v-for="brand in brands" :key="brand.id" :value="String(brand.id)" :disabled="brand.is_enabled === false && String(form.brand_id) !== String(brand.id)">
-                      {{ brand.name }}{{ brand.is_enabled === false ? '（停用）' : '' }}
+                      {{ brand.name }}{{ brand.is_enabled === false ? t('productManagement.editor.disabledOption') : '' }}
                     </SelectItem>
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="型号" required :error="carbonRimModelValidationError">
-                <Input v-model="productModel" maxlength="120" :disabled="Boolean(form.parent_id)" placeholder="填写制造商型号" @input="emit('clear-error', 'carbon_rim_specification')" />
+              <AdminFormField :label="t('productManagement.editor.model')" required :error="carbonRimModelValidationError">
+                <Input v-model="productModel" maxlength="120" :disabled="Boolean(form.parent_id)" :placeholder="t('productManagement.editor.carbonRim.manufacturerModelPlaceholder')" @input="emit('clear-error', 'carbon_rim_specification')" />
               </AdminFormField>
-              <AdminFormField label="Slug" required :error="errors.slug">
-                <Input v-model="form.slug" placeholder="例如 carbon-disc-rim-700c" @input="emit('clear-error', 'slug')" />
+              <AdminFormField :label="t('productManagement.editor.slug')" required :error="errors.slug">
+                <Input v-model="form.slug" :placeholder="t('productManagement.editor.carbonRim.slugPlaceholder')" @input="emit('clear-error', 'slug')" />
               </AdminFormField>
-              <AdminFormField label="简短描述" class="lg:col-span-4">
-                <Textarea v-model="form.short_description" class="min-h-20" placeholder="用于列表和摘要展示" />
+              <AdminFormField :label="t('productManagement.editor.shortDescription')" class="lg:col-span-4">
+                <Textarea v-model="form.short_description" class="min-h-20" :placeholder="t('productManagement.editor.shortDescriptionPlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="详细描述" class="lg:col-span-4" :error="errors.description">
+              <AdminFormField :label="t('productManagement.editor.detailedDescription')" class="lg:col-span-4" :error="errors.description">
                 <ProductDescriptionEditor v-model="form.description" @update:model-value="emit('clear-error', 'description')" />
               </AdminFormField>
             </div>
@@ -83,7 +83,7 @@
             @clear-error="emit('clear-error', $event)"
           />
 
-          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="carbon-rim-sales-variants" tabindex="-1" title="销售规格与库存" description="每个 SKU 对应真实销售组合；孔数、涂装和水标在 SKU 中选择或通过弹窗编辑选项图片。">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="carbon-rim-sales-variants" :title="t('productManagement.editor.carbonRim.salesVariantsTitle')" :description="t('productManagement.editor.carbonRim.salesVariantsDescription')">
             <CarbonRimDedicatedProductSalesVariantEditor
               :draft="form.status === 'inactive'"
               :engineering-facts-locked="Boolean(form.parent_id)"
@@ -136,23 +136,23 @@
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
-            description="控制碳纤维车圈商品的公开状态、售后资料和前台精选展示。"
-            notice="重量和线路计费模板按 SKU 独立维护，请在销售规格中设置。"
+            :description="t('productManagement.editor.carbonRim.publishingDescription')"
+            :notice="t('productManagement.editor.publishingNotice')"
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
 
           <div v-if="activeStepId === 'publishing'" class="border-t py-2 text-sm text-muted-foreground">
-            单只碳纤维碟刹车圈 · {{ form.carbon_rim_specification?.model || '型号待填写' }} · {{ form.variants.length }} 个销售 SKU · {{ form.media.length }} 项媒体
+            {{ t('productManagement.editor.carbonRim.summary', { model: form.carbon_rim_specification?.model || t('productManagement.editor.carbonRim.modelNotEntered'), variants: form.variants.length, media: form.media.length }) }}
           </div>
         </div>
 
         <DialogFooter class="mx-0 mb-0 shrink-0 border-t px-5 py-4">
-          <Button type="button" variant="outline" @click="requestCarbonRimProductEditorOpenChange(false)">取消</Button>
-          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">上一步</Button>
-          <Button v-if="activeStepIndex < carbonRimEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">下一步</Button>
+          <Button type="button" variant="outline" @click="requestCarbonRimProductEditorOpenChange(false)">{{ t('productManagement.editor.cancel') }}</Button>
+          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">{{ t('productManagement.editor.previousStep') }}</Button>
+          <Button v-if="activeStepIndex < carbonRimEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">{{ t('productManagement.editor.nextStep') }}</Button>
           <Button type="submit" :disabled="submitting || supplierCostPending || uploadingMedia">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
-            {{ supplierCostPending ? '请先处理成本资料' : submitting ? '保存中' : mode === 'create' ? '创建碳纤维车圈商品' : '保存碳纤维车圈商品' }}
+            {{ supplierCostPending ? t('productManagement.editor.handleCostBeforeSaving') : submitting ? t('productManagement.editor.saving') : mode === 'create' ? t('productManagement.editor.carbonRim.createButton') : t('productManagement.editor.carbonRim.saveButton') }}
           </Button>
         </DialogFooter>
       </form>
@@ -183,6 +183,7 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle } from '
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
+import { useAdminI18n } from '@/i18n'
 
 interface ProductBrandRecord {
   id: number | string
@@ -222,6 +223,7 @@ const carbonRimEditorSteps = [
   { id: 'media', label: '商品媒体', errorKeys: ['media'] },
   { id: 'publishing', label: '发布与核对', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
 ] as const
+const { t } = useAdminI18n()
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -346,7 +348,7 @@ const handleCarbonRimEditorOpenAutoFocus = (event: Event): void => {
 
 const requestCarbonRimProductEditorOpenChange = (open: boolean): void => {
   if (!open && (props.submitting || props.uploadingMedia)) return
-  if (!open && initialFormSnapshot.value !== JSON.stringify(props.form) && !window.confirm('有未保存的修改，确定关闭碳纤维车圈编辑窗口？')) return
+  if (!open && initialFormSnapshot.value !== JSON.stringify(props.form) && !window.confirm(t('productManagement.editor.carbonRim.unsavedChangesConfirm'))) return
   emit('update:open', open)
 }
 </script>

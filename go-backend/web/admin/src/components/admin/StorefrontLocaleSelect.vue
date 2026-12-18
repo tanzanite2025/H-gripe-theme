@@ -8,9 +8,9 @@
       <LockKeyhole
         v-if="locked"
         class="size-3.5 shrink-0 text-muted-foreground"
-        :title="lockedTitle"
+        :title="lockedTitle || t('common.languageLocked')"
       />
-      <SelectValue :placeholder="placeholder" />
+      <SelectValue :placeholder="placeholder || t('common.chooseLanguage')" />
     </SelectTrigger>
     <SelectContent>
       <SelectItem v-for="language in languageOptions" :key="language.value" :value="language.value">
@@ -24,6 +24,9 @@
 import { LockKeyhole } from '@lucide/vue'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import type { LanguageOption } from '@/lib/languages'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   modelValue?: string
@@ -38,8 +41,6 @@ withDefaults(defineProps<{
   disabled: false,
   loading: false,
   locked: false,
-  lockedTitle: '语言已锁定',
-  placeholder: '选择语言',
 })
 
 const emit = defineEmits<{

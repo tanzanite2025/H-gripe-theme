@@ -113,6 +113,11 @@ var (
 		AllowedExtensions:   []string{".pdf"},
 		AllowedContentTypes: []string{"application/pdf"},
 	}
+	CustomerDownloadDocumentRule = FileRule{
+		MaxSize:             25 << 20,
+		AllowedExtensions:   []string{".pdf"},
+		AllowedContentTypes: []string{"application/pdf"},
+	}
 	ProductImageRule = FileRule{
 		MaxSize:             12 << 20,
 		AllowedExtensions:   []string{".jpg", ".jpeg", ".png", ".webp"},

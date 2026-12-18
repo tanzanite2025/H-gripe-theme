@@ -96,6 +96,68 @@ func TestSetAuthTokenAcceptsConfiguredCookieOptions(t *testing.T) {
 	}
 }
 
+func TestSetAuthenticatedSessionCookiesUsesSharedScopesAndLifetimes(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+
+	recorder := httptest.NewRecorder()
+	context, _ := gin.CreateTestContext(recorder)
+	options := Options{
+		Secure:   false,
+		Path:     "/api/v1",
+		CSRFPath: "/",
+		Names:    StorefrontCookieNames(),
+	}
+
+	err := SetAuthenticatedSessionCookies(context, "access", "refresh", 86400, 604800, options)
+	if err != nil {
+		t.Fatalf("SetAuthenticatedSessionCookies returned error: %v", err)
+	}
+
+	cookies := recorder.Result().Cookies()
+	if len(cookies) != 3 {
+		t.Fatalf("cookies = %d, want 3", len(cookies))
+	}
+
+	for _, cookie := range cookies {
+		switch cookie.Name {
+		case StorefrontAuthTokenCookie:
+			if cookie.Path != "/api/v1" || cookie.MaxAge != 86400 || !cookie.HttpOnly {
+				t.Fatalf("access cookie = (%q, %d, %t), want (%q, %d, true)", cookie.Path, cookie.MaxAge, cookie.HttpOnly, "/api/v1", 86400)
+			}
+		case StorefrontRefreshTokenCookie:
+			if cookie.Path != "/api/v1" || cookie.MaxAge != 604800 || !cookie.HttpOnly {
+				t.Fatalf("refresh cookie = (%q, %d, %t), want (%q, %d, true)", cookie.Path, cookie.MaxAge, cookie.HttpOnly, "/api/v1", 604800)
+			}
+		case StorefrontCSRFTokenCookie:
+			if cookie.Path != "/" || cookie.MaxAge != 604800 || cookie.HttpOnly {
+				t.Fatalf("CSRF cookie = (%q, %d, %t), want (%q, %d, false)", cookie.Path, cookie.MaxAge, cookie.HttpOnly, "/", 604800)
+			}
+		default:
+			t.Fatalf("unexpected cookie %q", cookie.Name)
+		}
+	}
+}
+
+func TestClearAuthenticatedSessionCookiesClearsAllStorefrontCookies(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+
+	recorder := httptest.NewRecorder()
+	context, _ := gin.CreateTestContext(recorder)
+	options := StorefrontOptions()
+
+	ClearAuthenticatedSessionCookies(context, options)
+
+	cookies := recorder.Result().Cookies()
+	if len(cookies) != 3 {
+		t.Fatalf("cookies = %d, want 3", len(cookies))
+	}
+	for _, cookie := range cookies {
+		if cookie.MaxAge >= 0 {
+			t.Fatalf("cookie %q MaxAge = %d, want a deletion value", cookie.Name, cookie.MaxAge)
+		}
+	}
+}
+
 func TestCookieScopesUseDistinctNamesAndPaths(t *testing.T) {
 	gin.SetMode(gin.TestMode)
 

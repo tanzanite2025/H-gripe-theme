@@ -3,9 +3,7 @@
     <DialogSecondaryContent @open-auto-focus.prevent>
       <DialogHeader class="shrink-0 border-b px-4 py-3 pr-12 sm:px-5 sm:py-4">
         <DialogTitle class="truncate">{{ conversationTitle }}</DialogTitle>
-        <DialogDescription class="break-all text-[14px]">
-          {{ conversationDescription }}
-        </DialogDescription>
+        <DialogDescription class="text-[14px]">客户上下文</DialogDescription>
       </DialogHeader>
 
       <div class="min-h-0 overflow-hidden p-3 sm:p-4">
@@ -49,9 +47,5 @@ const emit = defineEmits<{
 }>()
 
 const conversationTitle = computed(() => props.selectedConversation?.customer_name || '匿名客户')
-const conversationDescription = computed(() => {
-  const value = props.selectedConversation?.conversation_id || props.selectedConversation?.ticket_number || props.selectedConversation?.id
-  return value ? String(value) : '客户上下文'
-})
 </script>
 

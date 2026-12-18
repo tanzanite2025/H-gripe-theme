@@ -7,14 +7,14 @@
             <CardTitle>{{ title }}</CardTitle>
             <CardDescription>{{ description }}</CardDescription>
           </div>
-          <Button v-if="canCreate" size="sm" @click="openCreate">
+            <Button v-if="canCreate" size="sm" @click="openCreate">
             <Plus class="size-3.5" />
-            添加品牌
+            {{ t('productBrands.addBrand') }}
           </Button>
         </div>
       </CardHeader>
       <CardContent class="p-0">
-        <div v-if="loading" class="p-6 text-center text-sm text-muted-foreground">加载中...</div>
+        <div v-if="loading" class="p-6 text-center text-sm text-muted-foreground">{{ t('common.loading') }}…</div>
         <div v-else-if="brands.length" class="divide-y">
           <div v-for="brand in brands" :key="brand.id" class="flex items-start justify-between gap-4 p-4">
             <div class="flex min-w-0 items-start gap-3">
@@ -29,7 +29,7 @@
                     class="rounded-full px-2 py-0.5 text-[14px]"
                     :class="brand.is_enabled ? 'bg-emerald-500/10 text-emerald-700' : 'bg-muted text-muted-foreground'"
                   >
-                    {{ brand.is_enabled ? '启用' : '停用' }}
+                    {{ brand.is_enabled ? t('common.enabled') : t('common.disabled') }}
                   </span>
                 </div>
                 <p class="mt-1 font-mono text-[14px] text-muted-foreground">{{ brand.slug }}</p>
@@ -38,16 +38,16 @@
               </div>
             </div>
             <div class="flex shrink-0 items-center gap-1">
-              <Button v-if="canEdit" variant="ghost" size="icon" aria-label="编辑品牌" @click="openEdit(brand)">
+              <Button v-if="canEdit" variant="ghost" size="icon" :aria-label="t('productBrands.editBrand')" @click="openEdit(brand)">
                 <Pencil class="size-4" />
               </Button>
-              <Button v-if="canDelete" variant="ghost" size="icon" aria-label="删除品牌" @click="removeBrand(brand)">
+              <Button v-if="canDelete" variant="ghost" size="icon" :aria-label="t('productBrands.deleteBrand')" @click="removeBrand(brand)">
                 <Trash2 class="size-4 text-destructive" />
               </Button>
             </div>
           </div>
         </div>
-        <p v-else class="p-6 text-center text-sm text-muted-foreground">暂无品牌，请先添加商品品牌。</p>
+        <p v-else class="p-6 text-center text-sm text-muted-foreground">{{ t('productBrands.empty') }}</p>
       </CardContent>
     </Card>
   </div>
@@ -56,16 +56,16 @@
     <DialogContent size="sm" class="max-h-[90dvh]">
       <template v-if="mode === 'picker' && dialogMode === 'select'">
         <DialogHeader>
-          <DialogTitle>选择商品品牌</DialogTitle>
-          <DialogDescription>品牌来自全局商品品牌主数据；选择后会在当前页面配置对应的轮圈型号。</DialogDescription>
+          <DialogTitle>{{ t('productBrands.selectTitle') }}</DialogTitle>
+          <DialogDescription>{{ t('productBrands.selectDescription') }}</DialogDescription>
         </DialogHeader>
         <div class="space-y-4 pt-1">
-          <div v-if="loading" class="py-8 text-center text-sm text-muted-foreground">加载品牌中...</div>
+          <div v-if="loading" class="py-8 text-center text-sm text-muted-foreground">{{ t('productBrands.loadingBrands') }}</div>
           <template v-else>
-            <AdminFormField v-if="availableBrands.length" label="商品品牌" required>
+            <AdminFormField v-if="availableBrands.length" :label="t('productBrands.brand')" required>
               <Select v-model="selectedBrandSlug">
                 <SelectTrigger class="w-full">
-                  <SelectValue placeholder="选择品牌" />
+                  <SelectValue :placeholder="t('productBrands.chooseBrand')" />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem
@@ -79,56 +79,56 @@
               </Select>
             </AdminFormField>
             <p v-else class="rounded-lg border border-dashed p-4 text-center text-sm font-bold text-muted-foreground">
-              暂无可添加的启用商品品牌
+              {{ t('productBrands.noAvailableBrands') }}
             </p>
           </template>
         </div>
         <DialogFooter>
           <Button v-if="canCreate" type="button" variant="outline" @click="openCreate">
             <Plus class="size-3.5" />
-            新增商品品牌
+            {{ t('productBrands.addBrand') }}
           </Button>
           <Button type="button" :disabled="!selectedBrandSlug || !availableBrands.length" @click="confirmSelection">
-            使用此品牌
+            {{ t('productBrands.useBrand') }}
           </Button>
         </DialogFooter>
       </template>
 
       <template v-else>
         <DialogHeader>
-          <DialogTitle>{{ form.id ? '编辑商品品牌' : '添加商品品牌' }}</DialogTitle>
-          <DialogDescription>品牌名称会进入商品公开 JSON、结构化数据和 Google SEO 诊断。</DialogDescription>
+          <DialogTitle>{{ form.id ? t('productBrands.editTitle') : t('productBrands.addTitle') }}</DialogTitle>
+          <DialogDescription>{{ t('productBrands.formDescription') }}</DialogDescription>
         </DialogHeader>
         <form class="space-y-4" @submit.prevent="save">
           <div class="grid gap-4 sm:grid-cols-2">
-            <AdminFormField label="品牌名称" required>
-              <Input v-model="form.name" placeholder="例如 DT Swiss" />
+            <AdminFormField :label="t('productBrands.brandName')" required>
+              <Input v-model="form.name" :placeholder="t('productBrands.brandNamePlaceholder')" />
             </AdminFormField>
-            <AdminFormField label="Slug" required description="用于品牌筛选和稳定的数据标识。">
-              <Input v-model="form.slug" class="font-mono" placeholder="例如 dt-swiss" />
+            <AdminFormField :label="t('productBrands.slug')" required :description="t('productBrands.slugDescription')">
+              <Input v-model="form.slug" class="font-mono" :placeholder="t('productBrands.slugPlaceholder')" />
             </AdminFormField>
-            <AdminFormField label="Logo URL">
-              <Input v-model="form.logo_url" type="url" placeholder="https://..." />
+            <AdminFormField :label="t('productBrands.logoUrl')">
+              <Input v-model="form.logo_url" type="url" placeholder="https://…" />
             </AdminFormField>
-            <AdminFormField label="官网 URL">
-              <Input v-model="form.website_url" type="url" placeholder="https://..." />
+            <AdminFormField :label="t('productBrands.websiteUrl')">
+              <Input v-model="form.website_url" type="url" placeholder="https://…" />
             </AdminFormField>
-            <AdminFormField label="排序">
+            <AdminFormField :label="t('productBrands.sortOrder')">
               <Input v-model.number="form.sort_order" type="number" min="0" />
             </AdminFormField>
             <div class="flex items-center justify-between gap-4 rounded-lg border px-3 py-2.5 sm:mt-6">
-              <span class="text-sm">启用品牌</span>
+              <span class="text-sm">{{ t('productBrands.enableBrand') }}</span>
               <Switch v-model="form.is_enabled" />
             </div>
           </div>
-          <AdminFormField label="品牌描述">
-            <Textarea v-model="form.description" class="min-h-24" placeholder="可选，供后台和 SEO 数据使用。" />
+          <AdminFormField :label="t('productBrands.descriptionLabel')">
+            <Textarea v-model="form.description" class="min-h-24" :placeholder="t('productBrands.descriptionPlaceholder')" />
           </AdminFormField>
           <DialogFooter>
-            <Button type="button" variant="outline" @click="closeDialog">取消</Button>
+            <Button type="button" variant="outline" @click="closeDialog">{{ t('common.cancel') }}</Button>
             <Button type="submit" :disabled="saving">
               <LoaderCircle v-if="saving" class="size-4 animate-spin" />
-              保存
+              {{ t('common.save') }}
             </Button>
           </DialogFooter>
         </form>
@@ -151,6 +151,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch'
 import { Textarea } from '@/components/ui/textarea'
 import { useAuthStore } from '@/stores/auth'
+import { useAdminI18n } from '@/i18n'
 
 type ProductBrandManagerMode = 'manage' | 'picker'
 type ProductBrandDialogMode = 'select' | 'create' | 'edit'
@@ -165,8 +166,8 @@ const props = withDefaults(defineProps<{
   mode: 'manage',
   open: false,
   excludedSlugs: () => [],
-  title: '品牌目录',
-  description: '停用品牌不会影响已绑定商品；删除只允许用于尚未被商品引用的品牌。',
+  title: '',
+  description: '',
 })
 
 const emit = defineEmits<{
@@ -176,6 +177,9 @@ const emit = defineEmits<{
 }>()
 
 const authStore = useAuthStore()
+const { t } = useAdminI18n()
+const title = computed(() => props.title || t('productBrands.catalogTitle'))
+const description = computed(() => props.description || t('productBrands.catalogDescription'))
 const brands = ref<ProductBrandRecord[]>([])
 const loading = ref(false)
 const saving = ref(false)
@@ -230,7 +234,7 @@ const fetchBrands = async () => {
     }
   } catch (error) {
     console.error('Failed to fetch product brands:', error)
-    toast.error('品牌加载失败')
+    toast.error(t('productBrands.loadFailed'))
   } finally {
     loading.value = false
   }
@@ -260,7 +264,7 @@ const closeDialog = () => {
 
 const save = async () => {
   if (!form.name?.trim() || !form.slug?.trim()) {
-    toast.error('请填写品牌名称和 slug')
+    toast.error(t('productBrands.requiredNameAndSlug'))
     return
   }
   saving.value = true
@@ -287,7 +291,7 @@ const save = async () => {
     } else {
       dialogOpen.value = false
     }
-    toast.success('品牌已保存')
+    toast.success(t('productBrands.saved'))
   } catch (error) {
     console.error('Failed to save product brand:', error)
   } finally {
@@ -296,10 +300,10 @@ const save = async () => {
 }
 
 const removeBrand = async (brand: ProductBrandRecord) => {
-  if (!canDelete.value || !window.confirm(`确定删除品牌“${brand.name}”？已被商品引用的品牌不能删除。`)) return
+  if (!canDelete.value || !window.confirm(t('productBrands.deleteConfirm', { name: brand.name }))) return
   try {
     await productBrandApi.remove(brand.id)
-    toast.success('品牌已删除')
+    toast.success(t('productBrands.deleted'))
     await fetchBrands()
   } catch (error) {
     console.error('Failed to delete product brand:', error)
@@ -309,7 +313,7 @@ const removeBrand = async (brand: ProductBrandRecord) => {
 const confirmSelection = () => {
   const selected = availableBrands.value.find((brand) => normalizedSlug(brand.slug) === normalizedSlug(selectedBrandSlug.value))
   if (!selected) {
-    toast.error('请选择有效的商品品牌')
+    toast.error(t('productBrands.validSelectionRequired'))
     return
   }
   emit('select', selected)

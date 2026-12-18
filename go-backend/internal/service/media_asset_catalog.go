@@ -22,6 +22,7 @@ type MediaAssetListInput struct {
 	MediaType                      string
 	Status                         string
 	Visibility                     string
+	UploadPurpose                  string
 }
 
 type MediaAssetUpdateInput struct {

@@ -22,7 +22,7 @@ func (h *MediaHandler) ListAssets(c *gin.Context) {
 		Search:     c.Query("search"),
 		MediaType:  c.Query("media_type"),
 		Status:     c.Query("status"),
-		Visibility: c.Query("visibility"),
+		Visibility: c.Query("visibility"), UploadPurpose: c.Query("upload_purpose"),
 	})
 	if err != nil {
 		respondMediaError(c, err)

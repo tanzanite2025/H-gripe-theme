@@ -24,42 +24,16 @@
       <MembershipMyInfoPanel
         v-if="activeTab === 'myinfo'"
         :is-modal="isModal"
-        :is-logged="isLogged"
-        :level-name="String(levelName)"
-        :top-tier-image="String(topTierImage)"
-        :points="points"
-        :profile-info="profileInfo"
-        :tier-info="tierInfo"
-        :level-discounts="levelDiscounts"
-        :check-in-base-points="Number(loyaltyRules?.checkin_base_points || 0)"
-        @open-auth="openAuthForm"
-        @check-in-complete="refreshData"
-        @logout="doLogout"
       />
 
-      <MembershipLeversPanel
-        v-else-if="activeTab === 'levers'"
-        :tier-configs="tierConfigs"
-        :loyalty-rules="loyaltyRules"
-      />
-
+      <MembershipLeversPanel v-else-if="activeTab === 'levers'" />
     </div>
-
-    <LazyAuthModal
-      v-if="showAuthModal"
-      v-model="showAuthModal"
-      :default-mode="authMode"
-      embedded
-      @mode-change="authMode = $event"
-      @success="handleAuthSuccess"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, computed, watch } from 'vue'
+import { computed, watch } from 'vue'
 import { useI18n } from '#imports'
-import { useMembership } from '~/composables/useMembership'
 import MembershipMyInfoPanel from '~/components/membership/MembershipMyInfoPanel.vue'
 import MembershipLeversPanel from '~/components/membership/MembershipLeversPanel.vue'
 import { usePageSubNavigationTab } from '~/composables/usePageSubNavigationTab'
@@ -107,38 +81,6 @@ await loadActiveTabMessages(locale.value)
 
 watch([locale, activeTab], ([nextLocale]) => {
   void loadActiveTabMessages(nextLocale)
-})
-
-const {
-  isLogged,
-  levelName,
-  topTierImage,
-  points,
-  profileInfo,
-  tierInfo,
-  tierConfigs,
-  levelDiscounts,
-  loyaltyRules,
-  doLogout,
-  initMembership,
-  refreshData
-} = useMembership()
-
-const showAuthModal = ref(false)
-const authMode = ref<'login' | 'register'>('login')
-
-const openAuthForm = (mode: 'login' | 'register') => {
-  authMode.value = mode
-  showAuthModal.value = true
-}
-
-const handleAuthSuccess = async () => {
-  showAuthModal.value = false
-  await refreshData()
-}
-
-onMounted(() => {
-  initMembership()
 })
 </script>
 

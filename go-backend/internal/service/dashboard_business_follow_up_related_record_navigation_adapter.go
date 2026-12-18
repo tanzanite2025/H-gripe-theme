@@ -9,8 +9,8 @@ import (
 	"commerce-platform/internal/repository"
 )
 
-func buildDashboardBusinessFollowUpRelatedRecordNavigation(reference repository.DashboardBusinessFollowUpBusinessIdentity, definition DashboardBusinessFollowUpTaskDefinition, viewerRole auth.Role) DashboardBusinessFollowUpRelatedRecord {
-	related := DashboardBusinessFollowUpRelatedRecord{Label: formatDashboardBusinessFollowUpBusinessIdentityLabel(reference)}
+func buildDashboardBusinessFollowUpRelatedRecordNavigation(reference repository.DashboardBusinessFollowUpBusinessIdentity, definition DashboardBusinessFollowUpTaskDefinition, viewerRole auth.Role, locale string) DashboardBusinessFollowUpRelatedRecord {
+	related := DashboardBusinessFollowUpRelatedRecord{Label: formatDashboardBusinessFollowUpBusinessIdentityLabel(reference, locale)}
 	switch {
 	case reference.OrderID > 0 && reference.OrderNumber != "" && viewerRole.HasPermission(auth.PermOrderView):
 		related.RequiredPermission = string(auth.PermOrderView)

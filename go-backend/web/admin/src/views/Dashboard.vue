@@ -28,10 +28,10 @@
       v-model:active-activity="activeActivity"
       :recent-orders="recentOrders"
       :recent-users="recentUsers"
-      :format-money="formatMinorMoney"
-      :get-order-status-name="getOrderStatusName"
+      :format-money="formatDashboardMoney"
+      :get-order-status-name="getDashboardOrderStatusName"
       :order-status-tone="orderStatusTone"
-      :get-role-name="getRoleName"
+      :get-role-name="getDashboardRoleName"
       :role-tone="roleTone"
       @navigate="navigateTo"
     />
@@ -71,33 +71,63 @@ import {
   currentDashboardDate,
   formatRevenueByCurrency,
   formatMinorMoney,
-  getOrderStatusName,
-  getRoleName,
   metricToneClass,
   orderStatusTone,
   roleTone
 } from '@/lib/dashboardPresentation'
 import { useAuthStore } from '@/stores/auth'
 import axios from '@/utils/axios'
+import { useAdminI18n } from '@/i18n'
 
 const router = useRouter()
 const authStore = useAuthStore()
+const { locale, t } = useAdminI18n()
 
 const stats = ref<DashboardStats>({})
 const chartLoading = ref(false)
-const chartOption = ref<any>(null)
+const chartData = ref<DashboardSalesChartResponse['data']>([])
 const recentOrders = ref<DashboardRecentOrder[]>([])
 const recentUsers = ref<DashboardRecentUser[]>([])
 const activeActivity = ref<DashboardActivity>('orders')
 
-const currentDate = currentDashboardDate()
+const currentDate = computed(() => currentDashboardDate(locale.value))
+const chartOption = computed(() => buildSalesChartOption(chartData.value, locale.value, {
+  orderCount: t('dashboard.chart.orderCount'),
+  revenue: t('dashboard.chart.revenue'),
+}))
+const formatDashboardMoney = (amountMinor?: number | string | bigint | null, currency?: string | null): string =>
+  formatMinorMoney(amountMinor, currency, locale.value)
+const dashboardOrderStatusKeys: Record<string, string> = {
+  pending: 'pending',
+  paid: 'paid',
+  processing: 'processing',
+  shipped: 'shipped',
+  completed: 'completed',
+  payment_expired: 'paymentExpired',
+  cancelled: 'cancelled',
+}
+const dashboardRoleKeys: Record<string, string> = {
+  admin: 'admin',
+  manager: 'manager',
+  editor: 'editor',
+  support: 'support',
+  viewer: 'viewer',
+}
+const getDashboardOrderStatusName = (status?: string | null): string => {
+  const translationKey = status ? dashboardOrderStatusKeys[status] : undefined
+  return translationKey ? t(`dashboard.orderStatuses.${translationKey}`) : status || '-'
+}
+const getDashboardRoleName = (role?: string | null): string => {
+  const translationKey = role ? dashboardRoleKeys[role] : undefined
+  return translationKey ? t(`roles.${translationKey}`) : role || '-'
+}
 
 const metricCards = computed<DashboardMetricCard[]>(() => [
   {
     key: 'orders',
-    label: '总订单数',
+    label: t('dashboard.totalOrders'),
     value: stats.value.orders?.total || 0,
-    detailLabel: '今日新增',
+    detailLabel: t('dashboard.todayNew'),
     detailValue: stats.value.orders?.today || 0,
     icon: ShoppingCart,
     tone: 'blue',
@@ -105,9 +135,9 @@ const metricCards = computed<DashboardMetricCard[]>(() => [
   },
   {
     key: 'users',
-    label: '总用户数',
+    label: t('dashboard.totalUsers'),
     value: stats.value.users?.total || 0,
-    detailLabel: '今日新增',
+    detailLabel: t('dashboard.todayNew'),
     detailValue: stats.value.users?.today || 0,
     icon: Users,
     tone: 'green',
@@ -115,27 +145,27 @@ const metricCards = computed<DashboardMetricCard[]>(() => [
   },
   {
     key: 'revenue',
-    label: '总销售额',
-    value: formatRevenueByCurrency(stats.value.orders?.revenue_by_currency),
-    detailLabel: '今日销售',
-    detailValue: formatRevenueByCurrency(stats.value.orders?.today_revenue_by_currency),
+    label: t('dashboard.totalRevenue'),
+    value: formatRevenueByCurrency(stats.value.orders?.revenue_by_currency, locale.value),
+    detailLabel: t('dashboard.todaySales'),
+    detailValue: formatRevenueByCurrency(stats.value.orders?.today_revenue_by_currency, locale.value),
     icon: WalletCards,
     tone: 'amber',
     path: '/orders'
   },
 ])
 
-const quickActions: DashboardQuickAction[] = [
-  { label: '添加商品', path: '/catalog/products', permission: 'product:create', icon: PackagePlus, tone: 'blue' },
-  { label: '查看订单', path: '/orders', permission: 'order:view', icon: ShoppingCart, tone: 'green' },
-  { label: '后台账号', path: '/access/admin-users', permission: 'user:view', icon: Users, tone: 'amber' },
-  { label: '客服对话', path: '/support/conversations', permission: 'ticket:view', icon: Headset, tone: 'blue' },
-  { label: '博客内容', path: '/content/blog', permission: 'content:view', icon: FileText, tone: 'gray' },
-  { label: '系统设置', path: '/settings', permission: 'settings:view', icon: Settings, tone: 'gray' }
-]
+const quickActions = computed<DashboardQuickAction[]>(() => [
+  { label: t('dashboard.addProduct'), path: '/catalog/products', permission: 'product:create', icon: PackagePlus, tone: 'blue' },
+  { label: t('dashboard.viewOrders'), path: '/orders', permission: 'order:view', icon: ShoppingCart, tone: 'green' },
+  { label: t('dashboard.adminAccounts'), path: '/access/admin-users', permission: 'user:view', icon: Users, tone: 'amber' },
+  { label: t('dashboard.customerConversations'), path: '/support/conversations', permission: 'ticket:view', icon: Headset, tone: 'blue' },
+  { label: t('dashboard.blogContent'), path: '/content/blog', permission: 'content:view', icon: FileText, tone: 'gray' },
+  { label: t('dashboard.systemSettings'), path: '/settings', permission: 'settings:view', icon: Settings, tone: 'gray' }
+])
 
 const visibleQuickActions = computed(() =>
-  quickActions.filter((action) => authStore.hasPermission(action.permission))
+  quickActions.value.filter((action) => authStore.hasPermission(action.permission))
 )
 
 const navigateTo = (path: string): void => {
@@ -143,7 +173,7 @@ const navigateTo = (path: string): void => {
 }
 
 const notifyLoadFailure = (): void => {
-  toast.error('部分仪表盘数据加载失败', { id: 'dashboard-load-error' })
+  toast.error(t('dashboard.loadFailed'), { id: 'dashboard-load-error' })
 }
 
 const fetchStats = async (): Promise<void> => {
@@ -161,7 +191,7 @@ const fetchSalesChart = async (): Promise<void> => {
   try {
     const response = await axios.get<DashboardSalesChartResponse>('/api/admin/dashboard/sales-chart')
     const data = response.data.data || []
-    chartOption.value = buildSalesChartOption(data)
+    chartData.value = data
   } catch (error) {
     console.error('Failed to fetch sales chart:', error)
     notifyLoadFailure()

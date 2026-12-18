@@ -41,10 +41,14 @@ func isBackofficeRole(role auth.Role) bool {
 }
 
 func (h *AuthHandler) setAdminAuthCookies(c *gin.Context, token string, refreshToken string) error {
-	securecookie.SetAuthToken(c, token, h.authService.AccessTokenMaxAgeSeconds(), h.cookieOptions)
-	securecookie.SetRefreshToken(c, refreshToken, h.authService.RefreshTokenMaxAgeSeconds(), h.cookieOptions)
-	_, err := securecookie.SetCSRFToken(c, h.authService.RefreshTokenMaxAgeSeconds(), h.cookieOptions)
-	return err
+	return securecookie.SetAuthenticatedSessionCookies(
+		c,
+		token,
+		refreshToken,
+		h.authService.AccessTokenMaxAgeSeconds(),
+		h.authService.RefreshTokenMaxAgeSeconds(),
+		h.cookieOptions,
+	)
 }
 
 // GetAuthConfig 返回后台登录页公开认证配置
@@ -250,9 +254,7 @@ func (h *AuthHandler) RefreshToken(c *gin.Context) {
 // POST /api/admin/auth/logout
 func (h *AuthHandler) Logout(c *gin.Context) {
 	// 在实际应用中，可以在这里将令牌加入黑名单
-	securecookie.ClearAuthToken(c, h.cookieOptions)
-	securecookie.ClearRefreshToken(c, h.cookieOptions)
-	securecookie.ClearCSRFToken(c, h.cookieOptions)
+	securecookie.ClearAuthenticatedSessionCookies(c, h.cookieOptions)
 
 	// 目前只返回成功消息
 	c.JSON(http.StatusOK, gin.H{

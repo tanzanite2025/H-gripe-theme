@@ -148,6 +148,23 @@ const requestCachedPage = async (): Promise<CachedPageResponse> => {
   }
 }
 
+const verifyMembershipHtmlRemainsUncached = async (): Promise<void> => {
+  const membershipPaths = [
+    '/resources/membershipandpoints',
+    '/resources/membershipandpoints/levers',
+    '/zh_cn/resources/membershipandpoints/levers',
+  ]
+  await Promise.all(membershipPaths.map(async (path) => {
+    const response = await fetch(`${origin}${path}`)
+    await response.body?.cancel()
+    const cacheControl = response.headers.get('cache-control') || ''
+    const directives = cacheControl.toLowerCase().split(',').map(directive => directive.trim())
+    if (response.status !== 200 || !directives.includes('no-store') || !directives.includes('no-transform')) {
+      throw new Error(`${path} must serve uncached and transformation-protected HTML. Got HTTP ${response.status}, Cache-Control: ${cacheControl}`)
+    }
+  }))
+}
+
 const purge = async (): Promise<VerifiedPurgePayload> => {
   const response = await fetch(`${origin}/_internal/html-cache/purge`, {
     method: 'POST',
@@ -243,6 +260,7 @@ if (!existsSync(serverEntry)) {
     if (cachedResponse.contentSecurityPolicy !== firstResponse.contentSecurityPolicy) {
       throw new Error('Cached HTML response did not retain the CSP bound to its body')
     }
+    await verifyMembershipHtmlRemainsUncached()
     const payload = await purge()
     assertRuntimeLogs(logs)
     console.log(`[html-cache-smoke] OK: driver=${driver}, ${targetPath} cache-control="${firstResponse.cacheControl}", purgedKeys=${payload.purgedKeys}`)

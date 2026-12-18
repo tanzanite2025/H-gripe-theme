@@ -81,6 +81,7 @@ type MediaAssetFilter struct {
 	MediaType                      string
 	Status                         string
 	Visibility                     string
+	UploadPurpose                  string
 }
 
 type MediaImageDimensionFilter struct {

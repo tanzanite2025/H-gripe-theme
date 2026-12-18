@@ -9,17 +9,17 @@
     >
       <form class="flex min-h-0 min-w-0 flex-1 flex-col" @submit.prevent="emit('submit')">
         <DialogHeader class="shrink-0 border-b px-5 py-4 pr-12">
-          <DialogTitle>{{ mode === 'create' ? '新建碳纤维辐条商品' : '编辑碳纤维辐条商品' }}</DialogTitle>
+          <DialogTitle>{{ mode === 'create' ? t('productManagement.editor.carbonSpoke.createTitle') : t('productManagement.editor.carbonSpoke.editTitle') }}</DialogTitle>
         </DialogHeader>
 
         <div class="grid shrink-0 grid-cols-1 gap-3 border-b px-5 py-3 md:grid-cols-3">
-          <AdminFormField label="商品分类" inline required :error="errors.product_category_id">
+          <AdminFormField :label="t('productManagement.editor.productCategory')" inline required :error="errors.product_category_id">
             <Input :model-value="carbonSpokeSystemCategoryDisplayPath" class="truncate" disabled />
           </AdminFormField>
-          <AdminFormField label="语言" inline required :error="errors.locale">
-            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" locked-title="商品语言已锁定" />
+          <AdminFormField :label="t('productManagement.editor.locale')" inline required :error="errors.locale">
+            <StorefrontLocaleSelect v-model="form.locale" :language-options="languageOptions" :disabled="mode === 'edit'" :locked="mode === 'edit'" :locked-title="t('productManagement.editor.localeLocked')" />
           </AdminFormField>
-          <AdminFormField label="主基准币种" inline required :error="errors.currency">
+          <AdminFormField :label="t('productManagement.editor.baseCurrency')" inline required :error="errors.currency">
             <Input v-model="form.currency" class="font-mono uppercase" disabled />
           </AdminFormField>
         </div>
@@ -28,35 +28,35 @@
 
         <div ref="scrollContainer" class="min-h-0 min-w-0 flex-1 space-y-4 overflow-x-hidden overflow-y-auto overscroll-contain px-5 pb-8 pt-4 [scrollbar-gutter:stable]" @wheel.stop @touchmove.stop>
           <div v-if="Object.keys(errors).length" role="alert" class="rounded-lg border border-destructive/40 p-3 text-sm text-destructive">
-            <p v-for="(message, key) in errors" :key="key">{{ message }}</p>
+            <p v-for="(message, key) in errors" :key="key">{{ localizedFormError(key, message) }}</p>
           </div>
 
-          <AdminFormSection v-if="activeStepId === 'product-details'" id="carbon-spoke-basic-information" tabindex="-1" title="商品资料">
+          <AdminFormSection v-if="activeStepId === 'product-details'" id="carbon-spoke-basic-information" tabindex="-1" :title="t('productManagement.editor.basicInformation')">
             <div class="grid gap-4 lg:grid-cols-4">
-              <AdminFormField label="商品名称" required :error="errors.name">
-                <Input v-model="form.name" placeholder="请输入商品名称" @input="emit('clear-error', 'name')" />
+              <AdminFormField :label="t('productManagement.editor.productName')" required :error="errors.name">
+                <Input v-model="form.name" :placeholder="t('productManagement.editor.productNamePlaceholder')" @input="emit('clear-error', 'name')" />
               </AdminFormField>
-              <AdminFormField label="商品品牌">
+              <AdminFormField :label="t('productManagement.editor.brand')">
                 <Select :model-value="brandSelectValue" @update:model-value="emit('product-brand-select', $event)">
-                  <SelectTrigger class="w-full"><SelectValue placeholder="未设置品牌" /></SelectTrigger>
+                  <SelectTrigger class="w-full"><SelectValue :placeholder="t('productManagement.editor.brandNone')" /></SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="__none__">未设置品牌</SelectItem>
+                    <SelectItem value="__none__">{{ t('productManagement.editor.brandNone') }}</SelectItem>
                     <SelectItem v-for="brand in brands" :key="brand.id" :value="String(brand.id)" :disabled="brand.is_enabled === false && String(form.brand_id) !== String(brand.id)">
-                      {{ brand.name }}{{ brand.is_enabled === false ? '（停用）' : '' }}
+                      {{ brand.name }}{{ brand.is_enabled === false ? t('productManagement.editor.disabledOption') : '' }}
                     </SelectItem>
                   </SelectContent>
                 </Select>
               </AdminFormField>
-              <AdminFormField label="型号" required :error="carbonSpokeModelValidationError">
-                <Input v-model="productModel" maxlength="160" :disabled="Boolean(form.parent_id)" placeholder="填写制造商型号" @input="emit('clear-error', 'carbon_spoke_specification')" />
+              <AdminFormField :label="t('productManagement.editor.model')" required :error="carbonSpokeModelValidationError">
+                <Input v-model="productModel" maxlength="160" :disabled="Boolean(form.parent_id)" :placeholder="t('productManagement.editor.carbonSpoke.modelPlaceholder')" @input="emit('clear-error', 'carbon_spoke_specification')" />
               </AdminFormField>
-              <AdminFormField label="Slug" required :error="errors.slug">
-                <Input v-model="form.slug" placeholder="例如 carbon-spoke-290mm" @input="emit('clear-error', 'slug')" />
+              <AdminFormField :label="t('productManagement.editor.slug')" required :error="errors.slug">
+                <Input v-model="form.slug" :placeholder="t('productManagement.editor.carbonSpoke.slugPlaceholder')" @input="emit('clear-error', 'slug')" />
               </AdminFormField>
-              <AdminFormField label="简短描述" class="lg:col-span-4">
-                <Textarea v-model="form.short_description" class="min-h-20" placeholder="用于列表和摘要展示" />
+              <AdminFormField :label="t('productManagement.editor.shortDescription')" class="lg:col-span-4">
+                <Textarea v-model="form.short_description" class="min-h-20" :placeholder="t('productManagement.editor.shortDescriptionPlaceholder')" />
               </AdminFormField>
-              <AdminFormField label="详细描述" class="lg:col-span-4" :error="errors.description">
+              <AdminFormField :label="t('productManagement.editor.detailedDescription')" class="lg:col-span-4" :error="errors.description">
                 <ProductDescriptionEditor v-model="form.description" @update:model-value="emit('clear-error', 'description')" />
               </AdminFormField>
             </div>
@@ -67,7 +67,7 @@
             tabindex="-1"
             :specification="form.carbon_spoke_specification"
             :locked="Boolean(form.parent_id)"
-            :error="errors.carbon_spoke_specification"
+            :error="localizedCarbonSpokeSpecificationError"
           />
 
           <ProductCustomsSection
@@ -82,7 +82,7 @@
             @clear-error="emit('clear-error', $event)"
           />
 
-          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="carbon-spoke-sales-variants" tabindex="-1" title="销售 SKU" description="每个 SKU 维护独立的编码、价格、库存和履约重量。">
+          <AdminFormSection v-if="activeStepId === 'sales-variants'" id="carbon-spoke-sales-variants" tabindex="-1" :title="t('productManagement.editor.carbonSpoke.salesVariantsTitle')" :description="t('productManagement.editor.carbonSpoke.salesVariantsDescription')">
             <div class="min-w-0 rounded-md border">
               <ProductVariantEditor
                 :supplier-cost-visible="supplierCostVisible"
@@ -130,18 +130,18 @@
             :form="form"
             :after-sales-templates="afterSalesTemplates"
             :packaging-templates="packagingTemplates"
-            description="控制碳纤维辐条商品的公开状态、售后资料和前台精选展示。"
+            :description="t('productManagement.editor.carbonSpoke.publishingDescription')"
             @product-information-template-select="(...args) => emit('product-information-template-select', ...args)"
           />
         </div>
 
         <DialogFooter class="mx-0 mb-0 shrink-0 border-t px-5 py-4">
-          <Button type="button" variant="outline" @click="requestCarbonSpokeProductEditorOpenChange(false)">取消</Button>
-          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">上一步</Button>
-          <Button v-if="activeStepIndex < carbonSpokeEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">下一步</Button>
+          <Button type="button" variant="outline" @click="requestCarbonSpokeProductEditorOpenChange(false)">{{ t('productManagement.editor.cancel') }}</Button>
+          <Button v-if="activeStepIndex > 0" type="button" variant="outline" :disabled="submitting" @click="moveToPreviousProductEditorStep">{{ t('productManagement.editor.previousStep') }}</Button>
+          <Button v-if="activeStepIndex < carbonSpokeEditorSteps.length - 1" type="button" :disabled="submitting" @click="moveToNextProductEditorStep">{{ t('productManagement.editor.nextStep') }}</Button>
           <Button type="submit" :disabled="submitting || supplierCostPending || uploadingMedia">
             <LoaderCircle v-if="submitting" class="size-4 animate-spin" />
-            {{ supplierCostPending ? '请先处理成本资料' : submitting ? '保存中' : mode === 'create' ? '创建碳纤维辐条商品' : '保存碳纤维辐条商品' }}
+            {{ supplierCostPending ? t('productManagement.editor.handleCostBeforeSaving') : submitting ? t('productManagement.editor.saving') : mode === 'create' ? t('productManagement.editor.carbonSpoke.createButton') : t('productManagement.editor.carbonSpoke.saveButton') }}
           </Button>
         </DialogFooter>
       </form>
@@ -171,6 +171,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea'
 import type { ProductMediaType, ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
 import type { CarbonSpokeDedicatedProductEditorForm } from '@/modules/product/carbonSpokeDedicatedProductEditorTypes'
+import { useAdminI18n } from '@/i18n'
 
 interface ProductBrandRecord {
   id: number | string
@@ -202,14 +203,15 @@ interface LanguageOption {
   label: string
 }
 
-const carbonSpokeEditorSteps = [
-  { id: 'product-details', label: '商品资料', errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'], matchesError: (currentErrors: Record<string, string>) => Boolean(currentErrors.carbon_spoke_specification && /碳纤维辐条型号/.test(currentErrors.carbon_spoke_specification)) },
-  { id: 'product-specification', label: '辐条规格', errorKeys: ['carbon_spoke_specification'] },
-  { id: 'customs-information', label: '清关资料', errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
-  { id: 'sales-variants', label: '销售 SKU', errorKeys: ['variants'] },
-  { id: 'media', label: '商品媒体', errorKeys: ['media'] },
-  { id: 'publishing', label: '发布设置', errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
-]
+const { t } = useAdminI18n()
+const carbonSpokeEditorSteps = computed(() => [
+  { id: 'product-details', label: t('productManagement.editor.steps.productDetails'), errorKeys: ['name', 'slug', 'product_category_id', 'locale', 'currency', 'description'], matchesError: (currentErrors: Record<string, string>) => Boolean(currentErrors.carbon_spoke_specification && /碳纤维辐条型号/.test(currentErrors.carbon_spoke_specification)) },
+  { id: 'product-specification', label: t('productManagement.editor.carbonSpoke.specificationStep'), errorKeys: ['carbon_spoke_specification'] },
+  { id: 'customs-information', label: t('productManagement.editor.steps.customsInformation'), errorKeys: ['hs_code', 'cn_code', 'country_of_origin', 'customs_description', 'customs_classification_profile_id', 'merchant_product_identifier', 'manufacturer_product_identifier', 'standard_product_identifier'] },
+  { id: 'sales-variants', label: t('productManagement.editor.steps.salesVariants'), errorKeys: ['variants'] },
+  { id: 'media', label: t('productManagement.editor.steps.media'), errorKeys: ['media'] },
+  { id: 'publishing', label: t('productManagement.editor.steps.publishing'), errorKeys: ['status', 'after_sales_template_id', 'packaging_template_id', 'featured'] },
+])
 
 const props = withDefaults(defineProps<{
   open?: boolean
@@ -287,8 +289,36 @@ const productModel = computed({
 })
 const carbonSpokeModelValidationError = computed(() => {
   const specificationError = props.errors.carbon_spoke_specification || ''
-  return /碳纤维辐条型号/.test(specificationError) ? specificationError : ''
+  return /请填写碳纤维辐条型号/.test(specificationError) ? t('productManagement.editor.carbonSpokeSpecification.errors.modelRequired') : ''
 })
+const localizedCarbonSpokeSpecificationError = computed(() => localizeCarbonSpokeSpecificationError(props.errors.carbon_spoke_specification || ''))
+
+function localizeCarbonSpokeSpecificationError(message: string): string {
+  if (message === '请填写碳纤维辐条型号') return t('productManagement.editor.carbonSpokeSpecification.errors.modelRequired')
+  if (message === '请填写花鼓端接头的具体材质') return t('productManagement.editor.carbonSpokeSpecification.errors.hubEndMaterialRequired')
+  if (message === '请填写轮圈端接头的具体材质') return t('productManagement.editor.carbonSpokeSpecification.errors.rimEndMaterialRequired')
+
+  const positiveMeasurementError = message.match(/^(.+)必须大于 0$/)
+  if (positiveMeasurementError) {
+    const fieldKeys: Record<string, string> = {
+      '辐条长度（mm）': 'length_mm',
+      '中段截面宽度（mm）': 'body_width_mm',
+      '中段截面厚度（mm）': 'body_thickness_mm',
+      '单支净重（g）': 'net_weight_grams',
+    }
+    const fieldKey = fieldKeys[positiveMeasurementError[1]]
+    if (fieldKey) {
+      const field = t(`productManagement.editor.carbonSpokeSpecification.measurements.${fieldKey}`)
+      return t('productManagement.editor.carbonSpokeSpecification.errors.measurementMustBePositive', { field })
+    }
+  }
+
+  return message
+}
+
+const localizedFormError = (key: string, message: string): string => (
+  key === 'carbon_spoke_specification' ? localizeCarbonSpokeSpecificationError(message) : message
+)
 const scrollContainer = ref<HTMLElement | null>(null)
 const initialFormSnapshot = ref('')
 const {
@@ -322,7 +352,7 @@ const handleCarbonSpokeEditorOpenAutoFocus = (event: Event): void => {
 
 const requestCarbonSpokeProductEditorOpenChange = (open: boolean): void => {
   if (!open && (props.submitting || props.uploadingMedia)) return
-  if (!open && initialFormSnapshot.value !== JSON.stringify(props.form) && !window.confirm('有未保存的修改，确定关闭碳纤维辐条编辑窗口？')) return
+  if (!open && initialFormSnapshot.value !== JSON.stringify(props.form) && !window.confirm(t('productManagement.editor.carbonSpoke.unsavedChangesConfirm'))) return
   emit('update:open', open)
 }
 </script>

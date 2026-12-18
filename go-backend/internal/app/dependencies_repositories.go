@@ -90,6 +90,7 @@ func newDependencyRepositories(db *gorm.DB) (Repositories, error) {
 		CustomerServiceRetentionPolicy:       repository.NewCustomerServiceRetentionPolicyRepository(db),
 		Gallery:                              repository.NewGalleryRepository(db),
 		Media:                                repository.NewMediaRepository(db),
+		CustomerDownloadDocument:             repository.NewCustomerDownloadDocumentRepository(db),
 		SiteLogo:                             repository.NewSiteLogoRepository(db),
 		SiteFavicon:                          repository.NewSiteFaviconRepository(db),
 		MediaDerivativePresets:               repository.NewMediaDerivativePresetRepository(db),

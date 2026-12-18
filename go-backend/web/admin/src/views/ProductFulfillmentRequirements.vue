@@ -1,17 +1,17 @@
 <template>
   <div class="space-y-4">
     <AdminPageHeader
-      title="产品履约要求"
-      description="按真实商品和 Variant 显式维护编轮质检张力表规则"
+      :title="t('productFulfillmentRequirements.pageTitle')"
+      :description="t('productFulfillmentRequirements.pageDescription')"
     >
       <template #actions>
-        <Button variant="outline" size="icon" aria-label="刷新产品履约要求" title="刷新产品履约要求" :disabled="loading" @click="fetchProducts">
+        <Button variant="outline" size="icon" :aria-label="t('productFulfillmentRequirements.refresh')" :title="t('productFulfillmentRequirements.refresh')" :disabled="loading" @click="fetchProducts">
           <RefreshCw :class="['size-4', loading ? 'animate-spin' : '']" />
         </Button>
         <Button variant="outline" as-child>
           <RouterLink to="/catalog/products">
             <Package class="size-4" />
-            商品管理
+            {{ t('productFulfillmentRequirements.productsLink') }}
           </RouterLink>
         </Button>
       </template>
@@ -21,9 +21,9 @@
       <div class="flex items-start gap-2">
         <ShieldCheck class="mt-0.5 size-4 shrink-0 text-blue-600 dark:text-blue-400" />
         <div class="min-w-0 text-[14px] leading-5">
-          <p class="font-bold">规则入口独立于订单金额和 QUICKBUY</p>
+          <p class="font-bold">{{ t('productFulfillmentRequirements.noticeTitle') }}</p>
           <p class="mt-1 text-muted-foreground">
-            订单金额只负责高价触发；张力表只由这里保存的商品级或 Variant 级规则触发。未配置规则不会因为商品分类或名称自动加入。
+            {{ t('productFulfillmentRequirements.noticeDescription') }}
           </p>
         </div>
       </div>
@@ -32,23 +32,23 @@
     <AdminFilterPanel>
       <form class="grid gap-3 md:grid-cols-[minmax(260px,1.5fr)_180px_auto]" @submit.prevent="applyFilters">
         <label class="block space-y-1">
-          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">SEARCH / 搜索</span>
+          <span class="block text-[14px] font-black uppercase tracking-widest text-muted-foreground/70">{{ t('productFulfillmentRequirements.searchLabel') }}</span>
           <div class="relative">
             <Search class="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" />
-            <Input v-model="filters.search" class="h-9 pl-9" placeholder="商品名称、SKU 或描述" />
+            <Input v-model="filters.search" class="h-9 pl-9" :placeholder="t('productManagement.filters.searchPlaceholder')" />
           </div>
         </label>
 
-        <AdminFilterSelect v-model="filters.status" label="商品状态" :options="statusOptions" />
+        <AdminFilterSelect v-model="filters.status" :label="t('productFulfillmentRequirements.productStatus')" :options="statusOptions" />
 
         <div class="flex items-end gap-2">
           <Button type="submit" class="h-9 rounded-full px-4 text-[14px] font-black uppercase tracking-wider">
             <Search class="size-3.5" />
-            搜索
+            {{ t('productManagement.filters.apply') }}
           </Button>
           <Button type="button" variant="outline" class="h-9 rounded-full px-3 text-[14px] font-black uppercase tracking-wider" @click="resetFilters">
             <RotateCcw class="size-3.5" />
-            重置
+            {{ t('productManagement.filters.reset') }}
           </Button>
         </div>
       </form>
@@ -59,18 +59,18 @@
         <TableHeader>
           <TableRow>
             <TableHead class="w-16">ID</TableHead>
-            <TableHead class="w-72">商品</TableHead>
-            <TableHead class="w-64">SKU / Variant</TableHead>
-            <TableHead class="w-28">商品状态</TableHead>
-            <TableHead class="w-32">维护范围</TableHead>
-            <TableHead class="w-24 text-right">操作</TableHead>
+            <TableHead class="w-72">{{ t('productFulfillmentRequirements.columns.product') }}</TableHead>
+            <TableHead class="w-64">{{ t('productFulfillmentRequirements.columns.skuVariant') }}</TableHead>
+            <TableHead class="w-28">{{ t('productFulfillmentRequirements.columns.productStatus') }}</TableHead>
+            <TableHead class="w-32">{{ t('productFulfillmentRequirements.columns.scope') }}</TableHead>
+            <TableHead class="w-24 text-right">{{ t('productFulfillmentRequirements.columns.actions') }}</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           <TableEmpty v-if="products.length === 0" :colspan="6">
             <div class="flex flex-col items-center text-muted-foreground">
               <ShieldCheck class="mb-2 size-7 opacity-55" />
-              <span class="text-[14px]">暂无匹配商品</span>
+              <span class="text-[14px]">{{ t('productFulfillmentRequirements.empty') }}</span>
             </div>
           </TableEmpty>
 
@@ -78,22 +78,22 @@
             <TableCell class="font-mono text-[14px] font-bold text-muted-foreground">{{ product.id }}</TableCell>
             <TableCell>
               <div class="min-w-0">
-                <p class="truncate text-[14px] font-black">{{ product.name || `商品 #${product.id}` }}</p>
-                <p class="mt-1 truncate text-[14px] text-muted-foreground">{{ product.short_description || '未填写简短描述' }}</p>
+                <p class="truncate text-[14px] font-black">{{ product.name || t('productFulfillmentRequirements.productFallback', { id: product.id }) }}</p>
+                <p class="mt-1 truncate text-[14px] text-muted-foreground">{{ product.short_description || t('productFulfillmentRequirements.shortDescriptionFallback') }}</p>
               </div>
             </TableCell>
             <TableCell>
               <div class="min-w-0">
                 <p class="truncate font-mono text-[14px] font-bold">{{ primarySku(product) }}</p>
-                <p class="mt-1 text-[14px] text-muted-foreground">{{ variantCount(product) }} 个 Variant 可单独配置</p>
+                <p class="mt-1 text-[14px] text-muted-foreground">{{ t('productFulfillmentRequirements.variantCount', { count: variantCount(product) }) }}</p>
               </div>
             </TableCell>
             <TableCell>
               <AdminStatusBadge :tone="statusTone(product.status)">{{ statusName(product.status) }}</AdminStatusBadge>
             </TableCell>
             <TableCell>
-              <span class="text-[14px] font-bold">商品级 + Variant 级</span>
-              <span class="mt-1 block text-[14px] text-muted-foreground">打开后读取当前显式规则</span>
+              <span class="text-[14px] font-bold">{{ t('productFulfillmentRequirements.scopeValue') }}</span>
+              <span class="mt-1 block text-[14px] text-muted-foreground">{{ t('productFulfillmentRequirements.scopeHelp') }}</span>
             </TableCell>
             <TableCell class="text-right">
               <Button
@@ -101,8 +101,8 @@
                 variant="outline"
                 size="icon"
                 class="size-8 rounded-full"
-                :aria-label="`配置 ${product.name || `商品 ${product.id}`} 履约要求`"
-                title="配置履约要求"
+                :aria-label="t('productFulfillmentRequirements.configureAriaLabel', { product: product.name || t('productFulfillmentRequirements.productFallback', { id: product.id }) })"
+                :title="t('productFulfillmentRequirements.configure')"
                 @click="openProduct(product)"
               >
                 <Settings2 class="size-3.5" />
@@ -149,7 +149,9 @@ import { Table, TableBody, TableCell, TableEmpty, TableHead, TableHeader, TableR
 import productApi from '@/api/products'
 import { useAuthStore } from '@/stores/auth'
 import type { ProductRecord } from '@/modules/product/productEditorTypes'
+import { useAdminI18n } from '@/i18n'
 
+const { t } = useAdminI18n()
 const authStore = useAuthStore()
 const loading = ref(false)
 const dialogOpen = ref(false)
@@ -167,10 +169,10 @@ const pagination = reactive({
 })
 
 const statusOptions = [
-  { label: '全部状态', value: 'all' },
-  { label: '在售', value: 'active' },
-  { label: '下架', value: 'inactive' },
-  { label: '缺货', value: 'out_of_stock' },
+  { label: t('productManagement.filters.statusAll'), value: 'all' },
+  { label: t('productManagement.filters.statusListed'), value: 'active' },
+  { label: t('productManagement.filters.statusUnlisted'), value: 'inactive' },
+  { label: t('productManagement.filters.statusOutOfStock'), value: 'out_of_stock' },
 ]
 const canView = computed(() => authStore.hasPermission('product:view'))
 const canEdit = computed(() => authStore.hasPermission('product:edit'))
@@ -183,7 +185,7 @@ const errorMessage = (error: unknown, fallback: string): string => {
 const primarySku = (product: ProductRecord): string => {
   const variants = Array.isArray(product.variants) ? product.variants : []
   const defaultVariant = variants.find((variant) => variant?.is_default)
-  return String(defaultVariant?.sku || product.sku || '未设置 SKU')
+  return String(defaultVariant?.sku || product.sku || t('productFulfillmentRequirements.skuFallback'))
 }
 
 const variantCount = (product: ProductRecord): number => (
@@ -191,10 +193,10 @@ const variantCount = (product: ProductRecord): number => (
 )
 
 const statusName = (status?: string): string => ({
-  active: '在售',
-  inactive: '下架',
-  out_of_stock: '缺货',
-}[status || ''] || status || '未知')
+  active: t('productManagement.filters.statusListed'),
+  inactive: t('productManagement.filters.statusUnlisted'),
+  out_of_stock: t('productManagement.filters.statusOutOfStock'),
+}[status || ''] || status || t('common.unknown'))
 
 const statusTone = (status?: string): AdminStatusTone => ({
   active: 'green',
@@ -220,7 +222,7 @@ const fetchProducts = async (): Promise<void> => {
     pagination.pageSize = page.page_size
     pagination.total = page.total
   } catch (error) {
-    if (sequence === requestSequence.value) toast.error(errorMessage(error, '商品列表加载失败'))
+    if (sequence === requestSequence.value) toast.error(errorMessage(error, t('productFulfillmentRequirements.loadFailed')))
   } finally {
     if (sequence === requestSequence.value) loading.value = false
   }

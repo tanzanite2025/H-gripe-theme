@@ -1,17 +1,17 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="清关资料中心" description="常用自行车部件模板已随系统写入数据库，商品建立时可独立选择，不绑定商品规格模板。">
+    <AdminPageHeader :title="t('customsCenter.pageTitle')" :description="t('customsCenter.pageDescription')">
       <template #actions>
         <Button variant="outline" as-child>
-          <RouterLink to="/catalog/products">商品管理</RouterLink>
+          <RouterLink to="/catalog/products">{{ t('customsCenter.productsLink') }}</RouterLink>
         </Button>
         <Button variant="outline" @click="lookupDialogOpen = true">
           <FileSearch class="size-4" />
-          编码查询
+          {{ t('customsCenter.lookup') }}
         </Button>
         <Button v-if="hasPermission('product:create')" @click="openTemplateCreate">
           <Plus class="size-4" />
-          新建自定义模板
+          {{ t('customsCenter.createTemplate') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -207,7 +207,9 @@ import {
   customsReviewLifecycleStatusRequiresAttention,
 } from '@/modules/customs/customsReviewLifecycle'
 import { useAuthStore } from '@/stores/auth'
+import { useAdminI18n } from '@/i18n'
 
+const { t } = useAdminI18n()
 const authStore = useAuthStore()
 const supportedLanguages = useSupportedLanguages()
 const languageOptions = supportedLanguages.languageOptions
@@ -264,17 +266,17 @@ const customsTemplatesRequiringReviewCount = computed(() => templates.value.filt
 )).length)
 
 const statItems = computed(() => [
-  { key: 'total', label: '商品总数', value: catalogTotal.value, icon: FileSearch, tone: 'gray' },
-  { key: 'incomplete', label: '资料不完整', value: incompleteTotal.value, icon: CircleAlert, tone: 'amber' },
-  { key: 'complete', label: '资料完整', value: completeTotal.value, icon: CheckCircle2, tone: 'green' },
+  { key: 'total', label: t('customsCenter.stats.total'), value: catalogTotal.value, icon: FileSearch, tone: 'gray' },
+  { key: 'incomplete', label: t('customsCenter.stats.incomplete'), value: incompleteTotal.value, icon: CircleAlert, tone: 'amber' },
+  { key: 'complete', label: t('customsCenter.stats.complete'), value: completeTotal.value, icon: CheckCircle2, tone: 'green' },
   {
     key: 'customs-review-lifecycle',
-    label: '临期/待核验模板',
+    label: t('customsCenter.stats.reviewRequired'),
     value: customsTemplatesRequiringReviewCount.value,
     icon: CalendarClock,
     tone: customsTemplatesRequiringReviewCount.value > 0 ? 'amber' : 'green',
   },
-  { key: 'missing-hs', label: '缺 HS Code', value: missingHSTotal.value, icon: CircleAlert, tone: 'coral' },
+  { key: 'missing-hs', label: t('customsCenter.stats.missingHs'), value: missingHSTotal.value, icon: CircleAlert, tone: 'coral' },
 ])
 
 const {
@@ -332,7 +334,7 @@ const handleCustomsClassificationSelect = (value: string) => {
   const profile = activeCustomsClassifications.value.find((item) => String(item.id) === value)
   if (!profile) return
   applyCustomsClassification(profile)
-  toast.success('已套用清关资料模板')
+  toast.success(t('customsCenter.templateApplied'))
 }
 
 const editorAfterSalesTemplates = computed(() => informationTemplates.value.filter((item: any) => (

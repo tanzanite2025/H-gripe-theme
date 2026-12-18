@@ -17,6 +17,7 @@ type Claims struct {
 	Username string `json:"username"`
 	Role     string `json:"role"`
 	TokenUse string `json:"token_use,omitempty"`
+	Remember *bool  `json:"remember,omitempty"`
 	jwt.RegisteredClaims
 }
 
@@ -39,12 +40,17 @@ func (s *AuthService) GenerateToken(u *user.User) (string, error) {
 }
 
 func (s *AuthService) GenerateRefreshToken(u *user.User) (string, error) {
+	return s.GenerateRefreshTokenWithRemember(u, true)
+}
+
+func (s *AuthService) GenerateRefreshTokenWithRemember(u *user.User, remember bool) (string, error) {
 	claims := Claims{
 		UserID:   u.ID,
 		Email:    u.Email,
 		Username: u.Username,
 		Role:     string(auth.NormalizeRole(u.Role)),
 		TokenUse: "refresh",
+		Remember: &remember,
 		RegisteredClaims: jwt.RegisteredClaims{
 			ExpiresAt: jwt.NewNumericDate(time.Now().Add(s.jwtCfg.GetRefreshExpireDuration())),
 			IssuedAt:  jwt.NewNumericDate(time.Now()),

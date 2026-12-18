@@ -2,13 +2,13 @@
   <div class="carbon-rim-dedicated-product-sales-variant-editor space-y-3">
     <Alert>
       <Info class="size-4" />
-      <AlertTitle>{{ supplierCostVisible ? '价格、成本与库存按 SKU 维护' : '价格与库存按 SKU 维护' }}</AlertTitle>
-      <AlertDescription>每行对应一条真实车圈销售 SKU；涂装、水标和重量公差在本行规格中维护。</AlertDescription>
+      <AlertTitle>{{ supplierCostVisible ? t('productManagement.editor.variantTable.withCostTitle') : t('productManagement.editor.variantTable.withoutCostTitle') }}</AlertTitle>
+      <AlertDescription>{{ t('productManagement.editor.carbonRimVariants.description') }}</AlertDescription>
     </Alert>
 
     <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2">
       <div class="text-[14px] leading-5 text-muted-foreground">
-        主价格按商品基准币种录入；展示价由独立读模型刷新任务生成。
+        {{ t('productManagement.editor.variantTable.basePriceNote') }}
       </div>
       <CarbonRimSalesVariantExcelImportDialog
         :product-currency="currency"
@@ -33,35 +33,35 @@
       </colgroup>
       <TableHeader>
         <TableRow>
-          <TableHead rowspan="2" class="w-16 text-center align-middle">默认</TableHead>
-          <TableHead rowspan="2" class="bg-muted/30 text-center align-middle">SKU 销售与规格</TableHead>
-          <TableHead colspan="4" class="border-l border-border/70 bg-muted/30 text-center">发货与库存管理</TableHead>
+          <TableHead rowspan="2" class="w-16 text-center align-middle">{{ t('productManagement.editor.variantTable.default') }}</TableHead>
+          <TableHead rowspan="2" class="bg-muted/30 text-center align-middle">{{ t('productManagement.editor.carbonRimVariants.skuAndSpecifications') }}</TableHead>
+          <TableHead colspan="4" class="border-l border-border/70 bg-muted/30 text-center">{{ t('productManagement.editor.carbonRimVariants.shippingAndInventory') }}</TableHead>
         </TableRow>
         <TableRow>
-          <TableHead class="w-64 border-l border-border/70">线路计费模板</TableHead>
-          <TableHead class="w-24">库存</TableHead>
-          <TableHead class="w-20 text-center">启用</TableHead>
-          <TableHead class="w-16 text-right">操作</TableHead>
+          <TableHead class="w-64 border-l border-border/70">{{ t('productManagement.editor.variantTable.shippingTemplate') }}</TableHead>
+          <TableHead class="w-24">{{ t('productManagement.editor.variantTable.stock') }}</TableHead>
+          <TableHead class="w-20 text-center">{{ t('productManagement.editor.variantTable.enabled') }}</TableHead>
+          <TableHead class="w-16 text-right">{{ t('productManagement.editor.variantTable.actions') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <TableRow v-for="(variant, index) in variants" :key="variant.id || `carbon-rim-variant-${index}`" class="carbon-rim-sales-fields-row">
-          <TableCell class="align-top pt-5 text-center" data-label="默认">
+          <TableCell class="align-top pt-5 text-center" :data-label="t('productManagement.editor.variantTable.default')">
             <input
               type="radio"
               :name="defaultRadioName"
               :checked="index === defaultIndex"
               class="size-4 accent-primary"
-              :aria-label="`设为默认车圈 SKU ${index + 1}`"
+              :aria-label="t('productManagement.editor.carbonRimVariants.setDefaultSku', { number: index + 1 })"
               @change="emit('set-default', index)"
             >
           </TableCell>
-          <TableCell data-label="SKU 销售与规格">
+          <TableCell :data-label="t('productManagement.editor.carbonRimVariants.skuAndSpecifications')">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-6">
-              <AdminFormField label="SKU"><Input v-model="variant.sku" placeholder="变体 SKU" /></AdminFormField>
-              <AdminFormField label="SKU 名称"><Input v-model="variant.title" placeholder="例如 700C 前轮" /></AdminFormField>
-              <AdminFormField label="价格"><Input v-model="variant.price" inputmode="decimal" type="text" min="0" step="0.01" /></AdminFormField>
-              <AdminFormField v-if="supplierCostVisible" label="成本（点击编辑）">
+              <AdminFormField :label="t('productManagement.editor.variantTable.sku')"><Input v-model="variant.sku" :placeholder="t('productManagement.editor.variantTable.skuPlaceholder')" /></AdminFormField>
+              <AdminFormField :label="t('productManagement.editor.variantTable.skuName')"><Input v-model="variant.title" :placeholder="t('productManagement.editor.variantTable.skuNamePlaceholder')" /></AdminFormField>
+              <AdminFormField :label="t('productManagement.editor.variantTable.price')"><Input v-model="variant.price" inputmode="decimal" type="text" min="0" step="0.01" /></AdminFormField>
+              <AdminFormField v-if="supplierCostVisible" :label="t('productManagement.editor.variantTable.costEdit')">
                 <ProductVariantSupplierCostDialog
                   v-if="supplierCostDrafts[index]"
                   :variant="variant"
@@ -75,17 +75,17 @@
                   :last-saved-at="supplierCostLastSavedAt"
                   @retry="emit('retry-supplier-cost')"
                 />
-                <span v-else class="text-sm text-muted-foreground">读取中</span>
+                <span v-else class="text-sm text-muted-foreground">{{ t('common.loading') }}</span>
               </AdminFormField>
-              <AdminFormField label="车圈重量（克）"><Input v-model.number="variant.weight_grams" type="number" min="0" step="1" placeholder="克" /></AdminFormField>
-              <AdminFormField v-if="variant.carbon_rim_specification" label="重量公差（g）">
+              <AdminFormField :label="t('productManagement.editor.carbonRimVariants.weightGrams')"><Input v-model.number="variant.weight_grams" type="number" min="0" step="1" :placeholder="t('productManagement.editor.variantTable.weightPlaceholder')" /></AdminFormField>
+              <AdminFormField v-if="variant.carbon_rim_specification" :label="t('productManagement.editor.carbonRimVariants.weightTolerance')">
                 <Input
                   v-model="variant.carbon_rim_specification.weight_tolerance_grams"
                   type="number"
                   min="0"
                   step="any"
-                  placeholder="可留空"
-                  :aria-label="`SKU ${variant.sku || index + 1} 重量公差（克）`"
+                  :placeholder="t('productManagement.editor.optional')"
+                  :aria-label="t('productManagement.editor.carbonRimVariants.weightToleranceForSku', { sku: variant.sku || t('productManagement.editor.variantTable.shippingDialog.skuNumber', { number: index + 1 }) })"
                 />
               </AdminFormField>
               <CarbonRimSalesVariantSpecificationFields
@@ -100,24 +100,24 @@
               />
             </div>
           </TableCell>
-          <TableCell class="align-top pt-5" data-label="线路计费模板">
+          <TableCell class="align-top pt-5" :data-label="t('productManagement.editor.variantTable.shippingTemplate')">
             <ProductShippingBillingTemplateSelectionDialog
               v-model="variant.shipping_template_ids"
               :shipping-templates="shippingTemplates"
-              :selection-context="`SKU ${variant.sku || index + 1}`"
+              :selection-context="variant.sku"
             />
           </TableCell>
-          <TableCell class="align-top pt-5" data-label="库存"><Input v-model.number="variant.stock" type="number" min="0" step="1" /></TableCell>
-          <TableCell class="align-top pt-5 text-center" data-label="启用">
+          <TableCell class="align-top pt-5" :data-label="t('productManagement.editor.variantTable.stock')"><Input v-model.number="variant.stock" type="number" min="0" step="1" /></TableCell>
+          <TableCell class="align-top pt-5 text-center" :data-label="t('productManagement.editor.variantTable.enabled')">
             <input
               type="checkbox"
               :checked="variant.is_active !== false"
               class="size-4 accent-primary"
-              :aria-label="`启用车圈 SKU ${variant.sku || index + 1}`"
+              :aria-label="t('productManagement.editor.carbonRimVariants.activateSku', { sku: variant.sku || t('productManagement.editor.variantTable.shippingDialog.skuNumber', { number: index + 1 }) })"
               @change="emit('set-active', index, checkboxValue($event))"
             >
           </TableCell>
-          <TableCell class="align-top pt-5 text-right" data-label="操作">
+          <TableCell class="align-top pt-5 text-right" :data-label="t('productManagement.editor.variantTable.actions')">
             <Tooltip>
               <TooltipTrigger as-child>
                 <Button
@@ -126,11 +126,11 @@
                   size="icon"
                   class="text-destructive hover:text-destructive"
                   :disabled="variants.length <= 1 || Boolean(variant.id)"
-                  :aria-label="`删除车圈 SKU ${variant.sku || index + 1}`"
+                  :aria-label="t('productManagement.editor.carbonRimVariants.deleteSku', { sku: variant.sku || t('productManagement.editor.variantTable.shippingDialog.skuNumber', { number: index + 1 }) })"
                   @click="emit('remove', index)"
                 ><Trash2 class="size-4" /></Button>
               </TooltipTrigger>
-              <TooltipContent>删除变体</TooltipContent>
+              <TooltipContent>{{ t('productManagement.editor.variantTable.deleteVariantAction') }}</TooltipContent>
             </Tooltip>
           </TableCell>
         </TableRow>
@@ -139,7 +139,7 @@
 
     <Button type="button" variant="outline" size="sm" :disabled="engineeringFactsLocked" @click="emit('add')">
       <Plus class="size-3.5" />
-      添加车圈 SKU
+      {{ t('productManagement.editor.carbonRimVariants.addSku') }}
     </Button>
   </div>
 </template>
@@ -160,8 +160,10 @@ import type { CarbonRimDedicatedProductVariantForm } from '@/modules/product/car
 import type { CarbonRimSelectableOptionForm } from '@/modules/product/carbonRimDedicatedSpecificationFormValuesAndValidation'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
 import type { ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
+import { useAdminI18n } from '@/i18n'
 
 const defaultRadioName = `carbon-rim-product-variant-default-${Math.random().toString(36).slice(2)}`
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   draft?: boolean
@@ -234,6 +236,6 @@ const checkboxValue = (event: Event): boolean => Boolean((event.target as HTMLIn
   .carbon-rim-dedicated-product-sales-variant-editor :deep(.carbon-rim-sales-fields-row) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; padding-top: 1rem; }
   .carbon-rim-dedicated-product-sales-variant-editor :deep(.carbon-rim-sales-fields-row > td) { display: block; min-width: 0; text-align: left; }
   .carbon-rim-dedicated-product-sales-variant-editor :deep(.carbon-rim-sales-fields-row > td::before) { content: attr(data-label); display: block; font-size: 14px; margin-bottom: 0.375rem; }
-  .carbon-rim-dedicated-product-sales-variant-editor :deep(.carbon-rim-sales-fields-row > td[data-label='SKU 销售与规格']) { grid-column: 1 / -1; }
+  .carbon-rim-dedicated-product-sales-variant-editor :deep(.carbon-rim-sales-fields-row > td:nth-of-type(2)) { grid-column: 1 / -1; }
 }
 </style>

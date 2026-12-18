@@ -77,19 +77,19 @@ export function parseDashboardCommandCenterOutboxFailureResponse(payload: unknow
   return dashboardCommandCenterResponseSchema.parse(payload)
 }
 
-export async function fetchDashboardBusinessFollowUpList(): Promise<DashboardCommandCenterOutboxFailureResponse> {
-  const response = await axios.get<unknown>('/api/admin/dashboard/business-follow-ups', { suppressGlobalErrorToast: true })
+export async function fetchDashboardBusinessFollowUpList(locale = 'zh-CN'): Promise<DashboardCommandCenterOutboxFailureResponse> {
+  const response = await axios.get<unknown>('/api/admin/dashboard/business-follow-ups', { params: { locale }, suppressGlobalErrorToast: true })
   return parseDashboardCommandCenterOutboxFailureResponse(response.data)
 }
 
-export async function fetchDashboardBusinessFollowUpDetail(eventId: number): Promise<DashboardBusinessFollowUpItem> {
-  const response = await axios.get<unknown>(`/api/admin/dashboard/business-follow-ups/${eventId}`, { suppressGlobalErrorToast: true })
+export async function fetchDashboardBusinessFollowUpDetail(eventId: number, locale = 'zh-CN'): Promise<DashboardBusinessFollowUpItem> {
+  const response = await axios.get<unknown>(`/api/admin/dashboard/business-follow-ups/${eventId}`, { params: { locale }, suppressGlobalErrorToast: true })
   const item = dashboardBusinessFollowUpItemSchema.parse(response.data)
   if (item.id !== eventId) throw new Error('业务跟进详情返回的编号与请求不匹配')
   return item
 }
 
-export async function fetchDashboardCommandCenterOutboxFailures(): Promise<DashboardCommandCenterOutboxFailureResponse> {
-  const response = await axios.get<unknown>('/api/admin/dashboard/command-center', { suppressGlobalErrorToast: true })
+export async function fetchDashboardCommandCenterOutboxFailures(locale = 'zh-CN'): Promise<DashboardCommandCenterOutboxFailureResponse> {
+  const response = await axios.get<unknown>('/api/admin/dashboard/command-center', { params: { locale }, suppressGlobalErrorToast: true })
   return parseDashboardCommandCenterOutboxFailureResponse(response.data)
 }

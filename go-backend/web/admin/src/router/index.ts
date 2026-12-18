@@ -563,6 +563,12 @@ const routes: RouteRecordRaw[] = [
         meta: { title: '媒体库', permission: 'media:view' }
       },
       {
+        path: 'content/customer-downloads',
+        name: 'CustomerDownloadDocuments',
+        component: () => import('@/views/CustomerDownloadDocuments.vue'),
+        meta: { title: '客户资料下载', permission: 'content:view' }
+      },
+      {
         path: 'media/derivatives',
         name: 'MediaDerivatives',
         component: () => import('@/views/MediaDerivativePresets.vue'),

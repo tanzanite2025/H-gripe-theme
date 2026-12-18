@@ -1,22 +1,22 @@
 <template>
   <div class="space-y-4">
-    <AdminPageHeader title="商品管理" description="管理商品资料、销售 SKU 和库存状态">
+    <AdminPageHeader :title="t('productManagement.title')" :description="t('productManagement.description')">
       <template #actions>
         <Button variant="outline" as-child>
           <RouterLink to="/catalog/brands">
             <Tag class="size-4" />
-            商品品牌
+            {{ t('productManagement.brands') }}
           </RouterLink>
         </Button>
         <Button variant="outline" as-child>
           <RouterLink to="/catalog/customs-classifications">
             <Tags class="size-4" />
-            清关资料中心
+            {{ t('productManagement.customsCenter') }}
           </RouterLink>
         </Button>
         <Button v-if="hasPermission('product:create')" @click="openProductCreationTypeDialog">
           <Plus class="size-4" />
-          添加商品
+          {{ t('productManagement.addProduct') }}
         </Button>
       </template>
     </AdminPageHeader>
@@ -508,9 +508,12 @@ import { useAuthStore } from '@/stores/auth'
 import type { ProductTranslation, ProductTranslationGroup } from '@/modules/product/productEditorTypes'
 import { resolveEnabledSystemProductCategoryPath } from '@/modules/product/requiredSystemProductCategorySelection'
 import { isProtectedSystemProductCategory } from '@/modules/product/productSystemCategoryIdentityProtection'
+import { buildLanguageOptions } from '@/lib/languages'
+import { useAdminI18n } from '@/i18n'
 
 const authStore = useAuthStore()
 const router = useRouter()
+const { t } = useAdminI18n()
 const canViewSupplierCost = computed(() => authStore.hasPermission(LEGACY_PRODUCT_SUPPLIER_COST_VIEW_PERMISSION_CODE))
 const canEditSupplierCost = computed(() => authStore.hasPermission(LEGACY_PRODUCT_SUPPLIER_COST_EDIT_PERMISSION_CODE))
 const {
@@ -637,18 +640,18 @@ const {
   afterProductSaved: async (savedProduct: AdminProductRecord) => {
     if (!canEditSupplierCost.value) return {}
     if (supplierCostLoadError.value) {
-      toast.warning('商品已保存，但成本资料尚未加载完成')
+      toast.warning(t('productManagement.notifications.savedCostLoadFailed'))
       return { keepDialogOpen: true }
     }
     const result = await saveSupplierCostForProduct(savedProduct)
     if (!result.success) {
-      toast.warning('商品已保存，成本与利润资料待重试')
+      toast.warning(t('productManagement.notifications.savedCostRetryPending'))
       return { keepDialogOpen: true }
     }
     if (result.result?.skipped?.length) {
-      toast.warning('商品已保存，部分 SKU 尚未生成利润快照')
+      toast.warning(t('productManagement.notifications.savedSkuProfitPending'))
     } else {
-      toast.success('成本与利润资料已保存')
+      toast.success(t('productManagement.notifications.costProfitSaved'))
     }
     return {}
   },
@@ -684,12 +687,12 @@ const isSpokeRepairKitProduct = (product: AdminProductRecord): boolean => {
 const loadRequiredSpokeRepairKitSystemCategory = async (): Promise<boolean> => {
   try {
     const { flat } = await productCategoryApi.list({ include_disabled: true })
-    const { category, path } = resolveEnabledSystemProductCategoryPath(flat, spokeRepairKitCategorySlug, '辐条修补件')
+    const { category, path } = resolveEnabledSystemProductCategoryPath(flat, spokeRepairKitCategorySlug, t('productManagement.spokeRepairKitCategoryName'))
     spokeRepairKitCategory.value = category
     spokeRepairKitCategoryDisplayPath.value = path.map(item => item.name).join(' → ')
     return true
   } catch (error) {
-    toast.error(error instanceof Error ? error.message : '读取辐条修补件分类失败，请重试')
+    toast.error(error instanceof Error ? error.message : t('productManagement.notifications.repairKitCategoryLoadFailed'))
     return false
   }
 }
@@ -710,7 +713,7 @@ const openSpokeRepairKitEditDialog = async (product: AdminProductRecord): Promis
     spokeRepairKitDialogVisible.value = true
   } catch (error) {
     console.error('Failed to fetch spoke repair-kit product:', error)
-    toast.error('获取辐条修补件详情失败')
+    toast.error(t('productManagement.notifications.repairKitProductLoadFailed'))
   }
 }
 
@@ -798,8 +801,8 @@ const supplierCostDraftRows = computed(() => supplierCostRowsForVariants(
 const retrySupplierCost = async () => {
   if (!canEditSupplierCost.value) return
   const result = await retrySupplierCostPending()
-  if (result.success) toast.success('成本与利润资料已重试保存')
-  else toast.error('成本与利润资料重试失败')
+  if (result.success) toast.success(t('productManagement.notifications.costProfitRetrySaved'))
+  else toast.error(t('productManagement.notifications.costProfitRetryFailed'))
 }
 
 const fetchShippingTemplates = async () => {
@@ -872,7 +875,7 @@ const handleCustomsClassificationSelect = (value: string) => {
   const profile = customsClassifications.value.find((item) => String(item.id) === value)
   if (!profile) return
   applyCustomsClassification(profile)
-  toast.success('已套用清关资料模板')
+  toast.success(t('productManagement.notifications.customsTemplateApplied'))
 }
 
 const confirmation = reactive<ConfirmationState>({
@@ -882,28 +885,31 @@ const confirmation = reactive<ConfirmationState>({
   status: '',
   title: '',
   description: '',
-  confirmLabel: '确定',
+  confirmLabel: t('common.confirm'),
   destructive: false
 })
 
-const statusFilterOptions = [
-  { label: '全部状态', value: 'all' },
-  { label: '在售', value: 'active' },
-  { label: '下架', value: 'inactive' },
-  { label: '缺货', value: 'out_of_stock' }
-]
-const localeFilterOptions = supportedLanguages.localeFilterOptions
-const featuredFilterOptions = [
-  { label: '全部商品', value: 'all' },
-  { label: '仅精选', value: 'true' },
-  { label: '非精选', value: 'false' }
-]
+const statusFilterOptions = computed(() => [
+  { label: t('productManagement.filters.statusAll'), value: 'all' },
+  { label: t('productManagement.filters.statusListed'), value: 'active' },
+  { label: t('productManagement.filters.statusUnlisted'), value: 'inactive' },
+  { label: t('productManagement.filters.statusOutOfStock'), value: 'out_of_stock' },
+])
+const localeFilterOptions = computed(() => [
+  { label: t('productManagement.filters.localeAll'), value: 'all' },
+  ...buildLanguageOptions(supportedLanguages.enabledLanguages.value),
+])
+const featuredFilterOptions = computed(() => [
+  { label: t('productManagement.filters.featuredAll'), value: 'all' },
+  { label: t('productManagement.filters.featuredOnly'), value: 'true' },
+  { label: t('productManagement.filters.featuredExclude'), value: 'false' },
+])
 
 const statItems = computed(() => [
-  { key: 'total', label: '总商品数', value: stats.value.total || 0, icon: Boxes, tone: 'gray' },
-  { key: 'active', label: '在售商品', value: stats.value.active || 0, icon: CircleCheck, tone: 'green' },
-  { key: 'low-stock', label: '低库存', value: stats.value.low_stock || 0, icon: TriangleAlert, tone: 'amber' },
-  { key: 'out-of-stock', label: '缺货商品', value: stats.value.out_of_stock || 0, icon: PackageOpen, tone: 'coral' }
+  { key: 'total', label: t('productManagement.stats.total'), value: stats.value.total || 0, icon: Boxes, tone: 'gray' },
+  { key: 'active', label: t('productManagement.stats.listed'), value: stats.value.active || 0, icon: CircleCheck, tone: 'green' },
+  { key: 'low-stock', label: t('productManagement.stats.lowStock'), value: stats.value.low_stock || 0, icon: TriangleAlert, tone: 'amber' },
+  { key: 'out-of-stock', label: t('productManagement.stats.outOfStock'), value: stats.value.out_of_stock || 0, icon: PackageOpen, tone: 'coral' }
 ])
 
 const hasPermission = (permission: string) => authStore.hasPermission(permission)
@@ -921,7 +927,7 @@ const showTranslationsDialog = async (product: AdminProductRecord) => {
     translationGroup.value = await productApi.translations(product.id)
   } catch (error) {
     console.error('Failed to fetch product translations:', error)
-    toast.error('获取商品翻译组失败')
+    toast.error(t('productManagement.notifications.translationGroupLoadFailed'))
     translationDialogVisible.value = false
   } finally {
     translationLoading.value = false
@@ -934,11 +940,11 @@ const copyTranslation = async (locale: string) => {
   try {
     const payload = await productApi.copyTranslation(translationProduct.value.id, locale)
     translationGroup.value = payload.translation_group || await productApi.translations(translationProduct.value.id)
-    toast.success(`商品已复制到${supportedLanguages.localeName(locale)}`)
+    toast.success(t('productManagement.notifications.translationCopied'))
     await refreshProducts()
   } catch (error) {
     console.error('Failed to copy product translation:', error)
-    toast.error('复制商品翻译失败')
+    toast.error(t('productManagement.notifications.translationCopyFailed'))
   } finally {
     copyingLocale.value = ''
   }
@@ -954,32 +960,44 @@ const setConfirmation = (values: Partial<ConfirmationState>) => Object.assign(co
   type: '',
   target: null,
   status: '',
-  confirmLabel: '确定',
+  confirmLabel: t('common.confirm'),
   destructive: false,
   ...values
 })
 const requestToggleStatus = (product: AdminProductRecord) => {
   const status = product.status === 'active' ? 'inactive' : 'active'
-  const action = status === 'active' ? '上架' : '下架'
+  const statusLabel = status === 'active'
+    ? t('productManagement.confirmations.published')
+    : t('productManagement.confirmations.unpublished')
   setConfirmation({
-    type: 'status', target: product, status, title: `${action}商品？`,
-    description: `商品“${product.name}”将被${action}。`, confirmLabel: action
+    type: 'status', target: product, status,
+    title: t('productManagement.confirmations.changeStatusTitle'),
+    description: t('productManagement.confirmations.changeStatusDescription', { name: product.name, status: statusLabel }),
+    confirmLabel: status === 'active' ? t('productManagement.confirmations.publish') : t('productManagement.confirmations.unpublish'),
   })
 }
 const requestDelete = (product: AdminProductRecord) => setConfirmation({
-  type: 'delete', target: product, title: '删除商品？',
-  description: `商品“${product.name}”将被永久删除，此操作不可恢复。`, confirmLabel: '删除', destructive: true
+  type: 'delete', target: product,
+  title: t('productManagement.confirmations.deleteTitle'),
+  description: t('productManagement.confirmations.deleteDescription', { name: product.name }),
+  confirmLabel: t('productManagement.confirmations.delete'), destructive: true,
 })
 const requestBatchStatus = (status: string) => {
-  const action = status === 'active' ? '上架' : '下架'
+  const statusLabel = status === 'active'
+    ? t('productManagement.confirmations.published')
+    : t('productManagement.confirmations.unpublished')
   setConfirmation({
-    type: 'batch-status', target: [...selectedProducts.value], status, title: `批量${action}商品？`,
-    description: `将 ${selectedProducts.value.length} 个商品批量${action}。`, confirmLabel: `批量${action}`
+    type: 'batch-status', target: [...selectedProducts.value], status,
+    title: t('productManagement.confirmations.batchStatusTitle'),
+    description: t('productManagement.confirmations.batchStatusDescription', { count: selectedProducts.value.length, status: statusLabel }),
+    confirmLabel: status === 'active' ? t('productManagement.confirmations.batchPublish') : t('productManagement.confirmations.batchUnpublish'),
   })
 }
 const requestBatchDelete = () => setConfirmation({
-  type: 'batch-delete', target: [...selectedProducts.value], title: '批量删除商品？',
-  description: `${selectedProducts.value.length} 个商品将被永久删除，此操作不可恢复。`, confirmLabel: '批量删除', destructive: true
+  type: 'batch-delete', target: [...selectedProducts.value],
+  title: t('productManagement.confirmations.batchDeleteTitle'),
+  description: t('productManagement.confirmations.batchDeleteDescription', { count: selectedProducts.value.length }),
+  confirmLabel: t('productManagement.confirmations.batchDelete'), destructive: true,
 })
 const executeConfirmedAction = async () => {
   const { type, target, status } = confirmation
@@ -988,19 +1006,19 @@ const executeConfirmedAction = async () => {
     if (type === 'status') {
       if (!target || Array.isArray(target)) return
       await productApi.updateStatus(target.id, status)
-      toast.success(status === 'active' ? '商品已上架' : '商品已下架')
+      toast.success(t(status === 'active' ? 'productManagement.notifications.published' : 'productManagement.notifications.unpublished'))
     } else if (type === 'delete') {
       if (!target || Array.isArray(target)) return
       await productApi.deleteProduct(target.id)
-      toast.success('商品已删除')
+      toast.success(t('productManagement.notifications.deleted'))
     } else if (type === 'batch-status') {
       if (!Array.isArray(target)) return
       await productApi.batchUpdateStatus(target.map((product) => product.id), status)
-      toast.success(status === 'active' ? '商品已批量上架' : '商品已批量下架')
+      toast.success(t(status === 'active' ? 'productManagement.notifications.batchPublished' : 'productManagement.notifications.batchUnpublished'))
     } else if (type === 'batch-delete') {
       if (!Array.isArray(target)) return
       await productApi.batchDelete(target.map((product) => product.id))
-      toast.success('商品已批量删除')
+      toast.success(t('productManagement.notifications.batchDeleted'))
     }
     await refreshProducts()
   } catch (error) {

@@ -7,15 +7,15 @@
       <CornerDownRight v-if="row.depth > 1" class="size-4 shrink-0 text-muted-foreground" />
       <Folder class="size-4 shrink-0 text-muted-foreground" />
       <span class="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[14px] text-muted-foreground">L{{ row.depth }}</span>
-      <Input :model-value="row.name" placeholder="分类名称" :disabled="saving || !isEditing" @update:model-value="updateField('name', String($event))" />
+      <Input :model-value="row.name" :placeholder="t('productCategories.namePlaceholder')" :disabled="saving || !isEditing" @update:model-value="updateField('name', String($event))" />
     </div>
 
     <div class="flex min-w-0 items-center gap-2">
       <button
         type="button"
         class="product-category-image-preview"
-        :aria-label="row.image_url ? '更换分类图片' : '选择分类图片'"
-        :title="row.image_url ? '更换分类图片' : '选择分类图片'"
+        :aria-label="row.image_url ? t('productCategories.changeImage') : t('productCategories.chooseImage')"
+        :title="row.image_url ? t('productCategories.changeImage') : t('productCategories.chooseImage')"
         :disabled="saving || !isEditing"
         @click="emit('pick-image', row)"
       >
@@ -33,8 +33,8 @@
         variant="ghost"
         size="icon"
         class="size-8 shrink-0"
-        aria-label="移除分类图片"
-        title="移除分类图片"
+        :aria-label="t('productCategories.removeImage')"
+        :title="t('productCategories.removeImage')"
         :disabled="saving || !isEditing"
         @click="emit('clear-image', row)"
       >
@@ -42,27 +42,27 @@
       </Button>
     </div>
 
-    <Input :model-value="row.slug" class="min-w-0 font-mono" placeholder="slug" :disabled="saving || !isEditing || systemCategoryProtected" @update:model-value="updateField('slug', String($event))" @blur="emit('normalize-slug', row)" />
+    <Input :model-value="row.slug" class="min-w-0 font-mono" :placeholder="t('productCategories.slugPlaceholder')" :disabled="saving || !isEditing || systemCategoryProtected" @update:model-value="updateField('slug', String($event))" @blur="emit('normalize-slug', row)" />
 
     <div class="min-w-0">
       <Select :model-value="row.parent_key || rootParentValue" :disabled="saving || !isEditing" @update:model-value="emit('change-parent', row, String($event))">
-        <SelectTrigger class="w-full"><SelectValue placeholder="顶级分类" /></SelectTrigger>
+        <SelectTrigger class="w-full"><SelectValue :placeholder="t('productCategories.rootCategory')" /></SelectTrigger>
         <SelectContent>
-          <SelectItem :value="rootParentValue">顶级分类</SelectItem>
+          <SelectItem :value="rootParentValue">{{ t('productCategories.rootCategory') }}</SelectItem>
           <SelectItem
             v-for="option in parentOptions"
             :key="option.key"
             :value="option.key"
             :disabled="option.disabled"
           >
-            {{ `${'　'.repeat(Math.max(option.depth - 1, 0))}${option.name || '未命名分类'}` }}
+            {{ `${'　'.repeat(Math.max(option.depth - 1, 0))}${option.name || t('productCategories.unnamed')}` }}
           </SelectItem>
         </SelectContent>
       </Select>
     </div>
 
     <div class="min-w-0">
-      <Input :model-value="row.description" placeholder="可选描述" :disabled="saving || !isEditing" @update:model-value="updateField('description', String($event))" />
+      <Input :model-value="row.description" :placeholder="t('productCategories.descriptionPlaceholder')" :disabled="saving || !isEditing" @update:model-value="updateField('description', String($event))" />
     </div>
 
     <div
@@ -84,7 +84,7 @@
       <Switch
         :model-value="row.is_enabled"
         size="sm"
-        :aria-label="row.is_enabled ? '停用分类' : '启用分类'"
+        :aria-label="row.is_enabled ? t('productCategories.disableCategory') : t('productCategories.enableCategory')"
         :disabled="saving || !isEditing"
         @update:model-value="updateField('is_enabled', Boolean($event))"
       />
@@ -94,8 +94,8 @@
       <Button
         variant="ghost"
         size="icon"
-        :aria-label="isEditing ? '锁定分类字段' : '编辑分类'"
-        :title="isEditing ? '锁定分类字段' : '编辑分类'"
+        :aria-label="isEditing ? t('productCategories.lockFields') : t('productCategories.editCategory')"
+        :title="isEditing ? t('productCategories.lockFields') : t('productCategories.editCategory')"
         :disabled="saving"
         @click="isEditing = !isEditing"
       >
@@ -106,20 +106,20 @@
         v-if="canTranslate && row.id"
         variant="ghost"
         size="icon"
-        aria-label="编辑分类翻译"
-        title="编辑分类翻译"
+        :aria-label="t('productCategories.editTranslations')"
+        :title="t('productCategories.editTranslations')"
         :disabled="saving || !isEditing"
         @click="emit('edit-translations', row)"
       >
         <Languages class="size-4" />
       </Button>
-      <Button v-if="canCreate" variant="ghost" size="icon" aria-label="添加同级分类" :disabled="saving" @click="emit('add-sibling', row)">
+      <Button v-if="canCreate" variant="ghost" size="icon" :aria-label="t('productCategories.addSibling')" :disabled="saving" @click="emit('add-sibling', row)">
         <PlusSquare class="size-4" />
       </Button>
-      <Button v-if="canCreate" variant="ghost" size="icon" aria-label="添加下级分类" :disabled="saving || row.depth >= maxDepth" @click="emit('add-child', row)">
+      <Button v-if="canCreate" variant="ghost" size="icon" :aria-label="t('productCategories.addChild')" :disabled="saving || row.depth >= maxDepth" @click="emit('add-child', row)">
         <ListPlus class="size-4" />
       </Button>
-      <Button v-if="canDelete" variant="ghost" size="icon" aria-label="删除分类" :disabled="saving || systemCategoryProtected" @click="emit('delete', row)">
+      <Button v-if="canDelete" variant="ghost" size="icon" :aria-label="t('productCategories.deleteCategory')" :disabled="saving || systemCategoryProtected" @click="emit('delete', row)">
         <Trash2 class="size-4 text-destructive" />
       </Button>
     </div>
@@ -137,8 +137,10 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
+import { useAdminI18n } from '@/i18n'
 
 const rootParentValue = rootProductCategoryParentValue
+const { t } = useAdminI18n()
 
 const props = defineProps<{
   row: DraftCategoryRow
@@ -194,17 +196,17 @@ const translationMissingCount = (row: DraftCategoryRow): number => {
 }
 
 const translationStatusLabel = (row: DraftCategoryRow): string => {
-  if (!row.translation_total) return row.is_new ? '保存后填写' : '暂无语言'
+  if (!row.translation_total) return row.is_new ? t('productCategories.translationAfterSave') : t('productCategories.noLanguages')
   const missing = translationMissingCount(row)
-  return missing ? `缺 ${missing} 种` : '已完成'
+  return missing ? t('productCategories.translationMissing', { count: missing }) : t('productCategories.translationComplete')
 }
 
 const translationStatusTitle = (row: DraftCategoryRow): string => {
-  if (!row.translation_total) return '保存分类后可填写翻译'
+  if (!row.translation_total) return t('productCategories.translationAfterSaveHelp')
   const missing = row.translation_missing_locales || []
   return missing.length
-    ? `缺少语言：${missing.join(', ')}`
-    : '已完成全部系统语言翻译'
+    ? t('productCategories.translationMissingLocales', { locales: missing.join(', ') })
+    : t('productCategories.allTranslationsComplete')
 }
 </script>
 

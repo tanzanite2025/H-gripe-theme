@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { useAdminI18n } from '@/i18n'
+
 interface ProductEditorStepNavigationItem {
   id: string
   label: string
@@ -9,6 +11,20 @@ defineProps<{
   activeStepId: string
   disabled?: boolean
 }>()
+const { t } = useAdminI18n()
+const translationKeys: Record<string, string> = {
+  'product-details': 'productDetails',
+  'product-specification': 'productSpecification',
+  'rim-specification': 'carbonRimSpecificationStep',
+  'customs-information': 'customsInformation',
+  'sales-variants': 'salesVariants',
+  media: 'media',
+  publishing: 'publishing',
+}
+const stepLabel = (step: ProductEditorStepNavigationItem): string => {
+  const translationKey = translationKeys[step.id]
+  return translationKey ? t(`productManagement.editor.steps.${translationKey}`) : step.label
+}
 
 const emit = defineEmits<{
   (event: 'select-step', stepId: string): void
@@ -16,7 +32,7 @@ const emit = defineEmits<{
 </script>
 
 <template>
-  <nav aria-label="商品录入步骤" class="min-w-0 shrink-0 overflow-x-auto border-b px-5 py-3 [scrollbar-width:thin]">
+  <nav :aria-label="t('productManagement.editor.steps.navigationLabel')" class="min-w-0 shrink-0 overflow-x-auto border-b px-5 py-3 [scrollbar-width:thin]">
     <ol class="mx-auto flex w-max min-w-full items-center justify-center gap-2">
       <li v-for="(step, index) in steps" :key="step.id" class="flex shrink-0 items-center gap-2">
         <button
@@ -34,7 +50,7 @@ const emit = defineEmits<{
                 : 'border-border bg-muted/40 text-muted-foreground'"
             class="flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-bold tabular-nums"
           >{{ index + 1 }}</span>
-          <span :class="step.id === activeStepId ? 'font-semibold text-foreground' : 'text-muted-foreground'" class="text-sm">{{ step.label }}</span>
+          <span :class="step.id === activeStepId ? 'font-semibold text-foreground' : 'text-muted-foreground'" class="text-sm">{{ stepLabel(step) }}</span>
         </button>
         <span v-if="index < steps.length - 1" aria-hidden="true" class="h-px w-5 bg-border sm:w-10" />
       </li>

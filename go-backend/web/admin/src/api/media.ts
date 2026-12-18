@@ -51,6 +51,24 @@ export interface MediaAssetDerivative {
   mime_type?: string | null
 }
 
+export interface CustomerDownloadDocument {
+  id: number
+  media_asset_id: number
+  title: string
+  description: string
+  category: string
+  locale: string
+  version: string
+  sort_order: number
+  status: string
+  filename?: string | null
+  original_filename?: string | null
+  file_size?: number | string | null
+  media_status?: string | null
+  visibility?: string | null
+  media_type?: string | null
+}
+
 export interface MediaDerivativePreset {
   id: number
   code: string
@@ -112,6 +130,7 @@ export interface MediaAssetListParams {
   media_type?: string
   status?: string
   visibility?: string
+  upload_purpose?: string
 }
 
 export interface MediaAssetListResult {
@@ -251,6 +270,35 @@ export const mediaApi = {
     const path = `/api/admin/media/assets/${id}`
     const payload = requireApiObject(unwrapApiPayload(await axios.get(path), path), path)
     return requireApiObjectField<MediaAsset>(payload, 'asset', path)
+  },
+
+  async listCustomerDownloadDocuments(params: { locale?: string; category?: string; query?: string; page?: number; page_size?: number } = {}): Promise<{ documents: CustomerDownloadDocument[]; pagination: MediaPagination }> {
+    const path = '/api/admin/content/customer-downloads'
+    const response = await axios.get(path, { params })
+    const body = requireApiObject(response.data, path, 'response body')
+    const payload = requireApiObject(unwrapApiPayload(response, path), path)
+    return {
+      documents: requireApiArrayField<CustomerDownloadDocument>(payload, 'documents', path),
+      pagination: requireApiPagination(body, payload, path),
+    }
+  },
+
+  async createCustomerDownloadDocument(input: Omit<CustomerDownloadDocument, 'id' | 'filename' | 'original_filename' | 'file_size' | 'media_status' | 'visibility' | 'media_type'>): Promise<CustomerDownloadDocument> {
+    const path = '/api/admin/content/customer-downloads'
+    const payload = requireApiObject(unwrapApiPayload(await axios.post(path, input), path), path)
+    return requireApiObjectField<CustomerDownloadDocument>(payload, 'document', path)
+  },
+
+  async uploadCustomerDownloadDocument(formData: FormData): Promise<CustomerDownloadDocument> {
+    const path = '/api/admin/content/customer-downloads/upload'
+    const payload = requireApiObject(unwrapApiPayload(await axios.post(path, formData), path), path)
+    return requireApiObjectField<CustomerDownloadDocument>(payload, 'document', path)
+  },
+
+  async updateCustomerDownloadDocument(id: MediaID, input: Pick<CustomerDownloadDocument, 'title' | 'description' | 'category' | 'locale' | 'version' | 'sort_order' | 'status'>): Promise<CustomerDownloadDocument> {
+    const path = `/api/admin/content/customer-downloads/${id}`
+    const payload = requireApiObject(unwrapApiPayload(await axios.patch(path, input), path), path)
+    return requireApiObjectField<CustomerDownloadDocument>(payload, 'document', path)
   },
 
   async uploadAsset(formData: FormData, context?: OperationalMediaUploadContext): Promise<MediaAsset> {

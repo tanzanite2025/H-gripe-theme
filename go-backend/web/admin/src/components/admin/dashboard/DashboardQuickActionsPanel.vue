@@ -1,8 +1,8 @@
 <template>
   <Card class="min-w-0 gap-0 py-0 shadow-none rounded-[24px] border-dashed border-border/80">
     <CardHeader class="relative z-10 border-b border-dashed border-border/70 py-3.5">
-      <CardTitle class="text-sm font-black tracking-tighter uppercase">快速操作</CardTitle>
-      <CardDescription class="text-[14px] font-black uppercase tracking-widest opacity-60">常用管理入口</CardDescription>
+      <CardTitle class="text-sm font-black tracking-tighter uppercase">{{ t('dashboard.quickActions') }}</CardTitle>
+      <CardDescription class="text-[14px] font-black uppercase tracking-widest opacity-60">{{ t('dashboard.quickActionsDescription') }}</CardDescription>
     </CardHeader>
     <CardContent class="relative z-10 grid grid-cols-1 gap-1.5 p-3 sm:grid-cols-2 xl:grid-cols-1">
       <Button
@@ -27,6 +27,9 @@ import { ArrowRight } from '@lucide/vue'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import type { DashboardMetricToneClass, DashboardQuickAction } from '@/modules/dashboard/dashboardTypes'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   actions?: DashboardQuickAction[]

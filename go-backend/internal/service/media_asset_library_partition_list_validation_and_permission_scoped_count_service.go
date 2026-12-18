@@ -32,7 +32,7 @@ func normalizeMediaAssetListBusinessPartitionAndAccessScope(input MediaAssetList
 		return repository.MediaAssetFilter{}, err
 	}
 	return repository.MediaAssetFilter{LibraryPartition: partition, UploadOrigin: strings.TrimSpace(input.UploadOrigin), CustomerServiceMediaPurpose: purpose,
-		MediaType: mediaType, Status: status, Visibility: visibility, Search: strings.TrimSpace(input.Search),
+		MediaType: mediaType, Status: status, Visibility: visibility, UploadPurpose: strings.TrimSpace(input.UploadPurpose), Search: strings.TrimSpace(input.Search),
 		ExcludeConversationAttachments: input.ExcludeConversationAttachments, ReusableAssetsOnly: input.ReusableAssetsOnly}, nil
 }
 

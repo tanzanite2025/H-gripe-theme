@@ -276,7 +276,7 @@ const containerPlacementClass = computed(() => {
 })
 
 const mode = ref<'login' | 'register'>(props.defaultMode)
-const loginForm = ref({ username: '', password: '', remember: false, corporate_website: '', loading: false, error: '' })
+const loginForm = ref({ username: '', password: '', remember: true, corporate_website: '', loading: false, error: '' })
 const registerForm = ref({ username: '', email: '', password: '', corporate_website: '', loading: false, error: '' })
 type CompletionState = {
   type: 'login' | 'register'
@@ -323,7 +323,7 @@ onBeforeUnmount(() => {
 })
 
 const resetForms = () => {
-  loginForm.value = { username: '', password: '', remember: false, corporate_website: '', loading: false, error: '' }
+  loginForm.value = { username: '', password: '', remember: true, corporate_website: '', loading: false, error: '' }
   registerForm.value = { username: '', email: '', password: '', corporate_website: '', loading: false, error: '' }
   completionState.value = null
 }
@@ -409,7 +409,7 @@ const handleLogin = async () => {
   loginForm.value.loading = true
   try {
     await auth.login({
-      username: loginForm.value.username,
+      email_or_username: loginForm.value.username,
       password: loginForm.value.password,
       remember: loginForm.value.remember,
       corporate_website: loginForm.value.corporate_website,

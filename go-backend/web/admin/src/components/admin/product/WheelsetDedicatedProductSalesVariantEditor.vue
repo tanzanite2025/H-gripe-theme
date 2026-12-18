@@ -2,48 +2,48 @@
   <div class="wheelset-dedicated-product-sales-variant-editor space-y-3">
     <Alert>
       <Info class="size-4" />
-      <AlertTitle>{{ supplierCostVisible ? '价格、成本与库存按 SKU 维护' : '价格与库存按 SKU 维护' }}</AlertTitle>
-      <AlertDescription>每条销售 SKU 分别维护编码、价格、重量、计费模板、库存和前后轮轴规格。</AlertDescription>
+      <AlertTitle>{{ supplierCostVisible ? t('productManagement.editor.variantTable.withCostTitle') : t('productManagement.editor.variantTable.withoutCostTitle') }}</AlertTitle>
+      <AlertDescription>{{ t('productManagement.editor.wheelsetVariants.description') }}</AlertDescription>
     </Alert>
 
     <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg border bg-background px-3 py-2">
       <div class="text-[14px] leading-5 text-muted-foreground">
-        主价格按商品基准币种录入；展示价由独立读模型刷新任务生成。
+        {{ t('productManagement.editor.variantTable.basePriceNote') }}
       </div>
     </div>
 
     <Table class="mx-auto max-w-[1900px] min-w-[1296px] table-fixed">
       <TableHeader>
         <TableRow>
-          <TableHead class="w-16 text-center">默认</TableHead>
-          <TableHead class="w-48">SKU</TableHead>
-          <TableHead class="w-48">SKU 名称</TableHead>
-          <TableHead class="w-32">价格</TableHead>
-          <TableHead v-if="supplierCostVisible" class="w-36">成本（点击编辑）</TableHead>
-          <TableHead class="w-28">重量（克）</TableHead>
-          <TableHead class="w-64">线路计费模板</TableHead>
-          <TableHead class="w-24">库存</TableHead>
-          <TableHead class="w-20 text-center">启用</TableHead>
-          <TableHead class="w-16 text-right">操作</TableHead>
+          <TableHead class="w-16 text-center">{{ t('productManagement.editor.variantTable.default') }}</TableHead>
+          <TableHead class="w-48">{{ t('productManagement.editor.variantTable.sku') }}</TableHead>
+          <TableHead class="w-48">{{ t('productManagement.editor.variantTable.skuName') }}</TableHead>
+          <TableHead class="w-32">{{ t('productManagement.editor.variantTable.price') }}</TableHead>
+          <TableHead v-if="supplierCostVisible" class="w-36">{{ t('productManagement.editor.variantTable.costEdit') }}</TableHead>
+          <TableHead class="w-28">{{ t('productManagement.editor.variantTable.weightGrams') }}</TableHead>
+          <TableHead class="w-64">{{ t('productManagement.editor.variantTable.shippingTemplate') }}</TableHead>
+          <TableHead class="w-24">{{ t('productManagement.editor.variantTable.stock') }}</TableHead>
+          <TableHead class="w-20 text-center">{{ t('productManagement.editor.variantTable.enabled') }}</TableHead>
+          <TableHead class="w-16 text-right">{{ t('productManagement.editor.variantTable.actions') }}</TableHead>
         </TableRow>
       </TableHeader>
       <TableBody>
         <template v-for="(variant, index) in variants" :key="variant.id || `wheelset-variant-${index}`">
           <TableRow>
-            <TableCell class="text-center" data-label="默认">
+            <TableCell class="text-center" :data-label="t('productManagement.editor.variantTable.default')">
               <input
                 type="radio"
                 :name="defaultRadioName"
                 :checked="index === defaultIndex"
                 class="size-4 accent-primary"
-                :aria-label="`设为默认 WHEELSET SKU ${index + 1}`"
+                :aria-label="t('productManagement.editor.wheelsetVariants.setDefaultSku', { number: index + 1 })"
                 @change="emit('set-default', index)"
               >
             </TableCell>
-            <TableCell data-label="SKU"><Input v-model="variant.sku" placeholder="变体 SKU" /></TableCell>
-            <TableCell data-label="SKU 名称"><Input v-model="variant.title" placeholder="例如 700C 公路轮组" /></TableCell>
-            <TableCell data-label="价格"><Input v-model="variant.price" inputmode="decimal" type="text" min="0" step="0.01" /></TableCell>
-            <TableCell v-if="supplierCostVisible" data-label="成本">
+            <TableCell :data-label="t('productManagement.editor.variantTable.sku')"><Input v-model="variant.sku" :placeholder="t('productManagement.editor.variantTable.skuPlaceholder')" /></TableCell>
+            <TableCell :data-label="t('productManagement.editor.variantTable.skuName')"><Input v-model="variant.title" :placeholder="t('productManagement.editor.wheelsetVariants.skuNamePlaceholder')" /></TableCell>
+            <TableCell :data-label="t('productManagement.editor.variantTable.price')"><Input v-model="variant.price" inputmode="decimal" type="text" min="0" step="0.01" /></TableCell>
+            <TableCell v-if="supplierCostVisible" :data-label="t('productManagement.editor.variantTable.cost')">
               <ProductVariantSupplierCostDialog
                 v-if="supplierCostDrafts[index]"
                 :variant="variant"
@@ -57,27 +57,27 @@
                 :last-saved-at="supplierCostLastSavedAt"
                 @retry="emit('retry-supplier-cost')"
               />
-              <span v-else class="text-sm text-muted-foreground">读取中</span>
+              <span v-else class="text-sm text-muted-foreground">{{ t('common.loading') }}</span>
             </TableCell>
-            <TableCell data-label="重量（克）"><Input v-model.number="variant.weight_grams" type="number" min="0" step="1" placeholder="克" /></TableCell>
-            <TableCell data-label="线路计费模板">
+            <TableCell :data-label="t('productManagement.editor.variantTable.weightGrams')"><Input v-model.number="variant.weight_grams" type="number" min="0" step="1" :placeholder="t('productManagement.editor.variantTable.weightPlaceholder')" /></TableCell>
+            <TableCell :data-label="t('productManagement.editor.variantTable.shippingTemplate')">
               <ProductShippingBillingTemplateSelectionDialog
                 v-model="variant.shipping_template_ids"
                 :shipping-templates="shippingTemplates"
-                :selection-context="`SKU ${variant.sku || index + 1}`"
+                :selection-context="variant.sku"
               />
             </TableCell>
-            <TableCell data-label="库存"><Input v-model.number="variant.stock" type="number" min="0" step="1" /></TableCell>
-            <TableCell class="text-center" data-label="启用">
+            <TableCell :data-label="t('productManagement.editor.variantTable.stock')"><Input v-model.number="variant.stock" type="number" min="0" step="1" /></TableCell>
+            <TableCell class="text-center" :data-label="t('productManagement.editor.variantTable.enabled')">
               <input
                 type="checkbox"
                 :checked="variant.is_active !== false"
                 class="size-4 accent-primary"
-                :aria-label="`启用 WHEELSET SKU ${variant.sku || index + 1}`"
+                :aria-label="t('productManagement.editor.wheelsetVariants.activateSku', { sku: variant.sku || t('productManagement.editor.variantTable.shippingDialog.skuNumber', { number: index + 1 }) })"
                 @change="emit('set-active', index, checkboxValue($event))"
               >
             </TableCell>
-            <TableCell class="text-right" data-label="操作">
+            <TableCell class="text-right" :data-label="t('productManagement.editor.variantTable.actions')">
               <Tooltip>
                 <TooltipTrigger as-child>
                   <Button
@@ -86,11 +86,11 @@
                     size="icon"
                     class="text-destructive hover:text-destructive"
                     :disabled="variants.length <= 1"
-                    :aria-label="`删除 WHEELSET SKU ${variant.sku || index + 1}`"
+                    :aria-label="t('productManagement.editor.wheelsetVariants.deleteSku', { sku: variant.sku || t('productManagement.editor.variantTable.shippingDialog.skuNumber', { number: index + 1 }) })"
                     @click="emit('remove', index)"
                   ><Trash2 class="size-4" /></Button>
                 </TooltipTrigger>
-                <TooltipContent>删除变体</TooltipContent>
+                <TooltipContent>{{ t('productManagement.editor.variantTable.deleteVariantAction') }}</TooltipContent>
               </Tooltip>
             </TableCell>
           </TableRow>
@@ -116,7 +116,7 @@
 
     <Button type="button" variant="outline" size="sm" @click="emit('add')">
       <Plus class="size-3.5" />
-      添加 WHEELSET SKU
+      {{ t('productManagement.editor.wheelsetVariants.addSku') }}
     </Button>
   </div>
 </template>
@@ -134,8 +134,10 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip
 import type { ShippingTemplateRecord } from '@/modules/product/productEditorTypes'
 import type { WheelsetDedicatedProductVariantForm } from '@/modules/product/wheelsetDedicatedProductEditorTypes'
 import type { ProductSupplierCostProfitDraft } from '@/composables/product/useProductSupplierCostProfitDraft'
+import { useAdminI18n } from '@/i18n'
 
 const defaultRadioName = `wheelset-product-variant-default-${Math.random().toString(36).slice(2)}`
+const { t } = useAdminI18n()
 
 withDefaults(defineProps<{
   engineeringFactsLocked?: boolean

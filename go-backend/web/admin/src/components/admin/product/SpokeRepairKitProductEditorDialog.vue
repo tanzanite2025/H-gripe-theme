@@ -115,7 +115,7 @@
                 <ProductShippingBillingTemplateSelectionDialog
                   v-model="defaultSpokeRepairKitSalesVariant.shipping_template_ids"
                   :shipping-templates="shippingTemplates"
-                  :selection-context="`SKU ${defaultSpokeRepairKitSalesVariant.sku || '修补包'}`"
+                  :selection-context="defaultSpokeRepairKitSalesVariant.sku"
                 />
               </AdminFormField>
               <AdminFormField label="库存" required :error="errors.variants">

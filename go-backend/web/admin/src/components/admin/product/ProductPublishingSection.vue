@@ -1,45 +1,45 @@
 <template>
-  <AdminFormSection title="发布设置" :description="description">
+  <AdminFormSection :title="t('productManagement.editor.publishing.title')" :description="description || t('productManagement.editor.publishing.description')">
     <div class="grid gap-4 md:grid-cols-2">
       <div v-if="notice" class="md:col-span-2 rounded-lg border bg-muted/30 px-3 py-2.5 text-[14px] text-muted-foreground">
         {{ notice }}
       </div>
-      <AdminFormField label="状态" required>
+      <AdminFormField :label="t('productManagement.editor.publishing.status')" required>
         <Select v-model="form.status">
           <SelectTrigger class="w-full"><SelectValue /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="active">在售</SelectItem>
-            <SelectItem value="inactive">下架</SelectItem>
-            <SelectItem value="out_of_stock">缺货</SelectItem>
+            <SelectItem value="active">{{ t('productManagement.editor.publishing.listed') }}</SelectItem>
+            <SelectItem value="inactive">{{ t('productManagement.editor.publishing.unlisted') }}</SelectItem>
+            <SelectItem value="out_of_stock">{{ t('productManagement.editor.publishing.outOfStock') }}</SelectItem>
           </SelectContent>
         </Select>
       </AdminFormField>
-      <AdminFormField label="After-sales 模板">
+      <AdminFormField :label="t('productManagement.editor.publishing.afterSalesTemplate')">
         <Select :model-value="afterSalesTemplateSelectValue" @update:model-value="emit('product-information-template-select', 'after_sales_template_id', $event)">
-          <SelectTrigger class="w-full"><SelectValue placeholder="未设置" /></SelectTrigger>
+          <SelectTrigger class="w-full"><SelectValue :placeholder="t('productManagement.editor.publishing.unset')" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="__none__">未设置</SelectItem>
+            <SelectItem value="__none__">{{ t('productManagement.editor.publishing.unset') }}</SelectItem>
             <SelectItem v-for="template in afterSalesTemplates" :key="template.id" :value="String(template.id)">
-              {{ template.name }}{{ template.locale ? `（${template.locale}）` : '' }}{{ template.is_enabled === false ? '（停用）' : '' }}
+              {{ template.name }}{{ template.locale ? t('productManagement.editor.publishing.templateLocale', { locale: template.locale }) : '' }}{{ template.is_enabled === false ? t('productManagement.editor.publishing.disabledOption') : '' }}
             </SelectItem>
           </SelectContent>
         </Select>
       </AdminFormField>
-      <AdminFormField label="Packaging 模板">
+      <AdminFormField :label="t('productManagement.editor.publishing.packagingTemplate')">
         <Select :model-value="packagingTemplateSelectValue" @update:model-value="emit('product-information-template-select', 'packaging_template_id', $event)">
-          <SelectTrigger class="w-full"><SelectValue placeholder="未设置" /></SelectTrigger>
+          <SelectTrigger class="w-full"><SelectValue :placeholder="t('productManagement.editor.publishing.unset')" /></SelectTrigger>
           <SelectContent>
-            <SelectItem value="__none__">未设置</SelectItem>
+            <SelectItem value="__none__">{{ t('productManagement.editor.publishing.unset') }}</SelectItem>
             <SelectItem v-for="template in packagingTemplates" :key="template.id" :value="String(template.id)">
-              {{ template.name }}{{ template.locale ? `（${template.locale}）` : '' }}{{ template.is_enabled === false ? '（停用）' : '' }}
+              {{ template.name }}{{ template.locale ? t('productManagement.editor.publishing.templateLocale', { locale: template.locale }) : '' }}{{ template.is_enabled === false ? t('productManagement.editor.publishing.disabledOption') : '' }}
             </SelectItem>
           </SelectContent>
         </Select>
       </AdminFormField>
       <div class="flex items-center justify-between gap-4 rounded-lg border px-3 py-2.5 md:col-span-2">
         <div>
-          <Label :for="`${idPrefix}-featured`">精选商品</Label>
-          <p class="mt-0.5 text-[14px] text-muted-foreground">在前台精选区域优先展示该商品。</p>
+          <Label :for="`${idPrefix}-featured`">{{ t('productManagement.editor.publishing.featured') }}</Label>
+          <p class="mt-0.5 text-[14px] text-muted-foreground">{{ t('productManagement.editor.publishing.featuredDescription') }}</p>
         </div>
         <Switch :id="`${idPrefix}-featured`" v-model="form.featured" />
       </div>
@@ -54,6 +54,9 @@ import AdminFormSection from '@/components/admin/AdminFormSection.vue'
 import { Label } from '@/components/ui/label'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Switch } from '@/components/ui/switch'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 interface TemplateRecord {
   id: number | string
@@ -74,7 +77,7 @@ const props = withDefaults(defineProps<{
   afterSalesTemplates: () => [],
   packagingTemplates: () => [],
   idPrefix: 'product',
-  description: '控制商品的公开状态和前台可见性。',
+  description: '',
   notice: '',
 })
 

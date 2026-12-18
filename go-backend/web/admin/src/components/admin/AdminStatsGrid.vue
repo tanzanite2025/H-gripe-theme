@@ -7,7 +7,7 @@
         ? 'xl:grid-cols-[repeat(8,minmax(0,1fr))]'
         : 'xl:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]'
     ]"
-    aria-label="页面统计"
+    :aria-label="t('common.pageStatistics')"
   >
     <component
       v-for="item in items"
@@ -15,7 +15,7 @@
       :is="item.onClick ? 'button' : 'div'"
       :type="item.onClick ? 'button' : undefined"
       :disabled="item.onClick ? item.disabled : undefined"
-      :aria-label="item.onClick ? `${item.label} ${item.value}，${item.actionLabel || '点击查看'}` : undefined"
+      :aria-label="item.onClick ? t('common.statActionLabel', { label: item.label, value: item.value, action: item.actionLabel || t('common.clickToView') }) : undefined"
       :title="item.onClick ? item.actionLabel : undefined"
       :class="[
         'group relative flex min-h-14 items-center justify-between overflow-hidden rounded-lg border border-dashed border-border/80 bg-card text-card-foreground text-left shadow-xs transition-all hover:border-primary/40',
@@ -48,6 +48,9 @@
 
 <script setup lang="ts">
 import type { Component } from 'vue'
+import { useAdminI18n } from '@/i18n'
+
+const { t } = useAdminI18n()
 
 type AdminStatTone = 'blue' | 'green' | 'amber' | 'coral' | 'gray'
 

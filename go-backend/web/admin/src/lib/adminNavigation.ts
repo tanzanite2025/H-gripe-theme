@@ -396,6 +396,7 @@ export const adminNavigationItems: AdminNavigationItem[] = [
       { id: 'content-faqs', path: '/content/faqs', routeName: 'ContentFAQs', label: 'FAQ 内容', permission: 'faq:view' },
       { id: 'content-visual-showcase', path: '/content/visual-showcase', routeName: 'ContentVisualShowcase', label: '首页视觉目录', icon: Images, permission: 'content:view' },
       { id: 'content-refund-cancellation', path: '/content/refund-cancellation', routeName: 'ContentRefundCancellation', label: '退款取消政策', permission: 'content:view' },
+      { id: 'content-customer-downloads', path: '/content/customer-downloads', routeName: 'CustomerDownloadDocuments', label: '客户资料下载', permission: 'content:view' },
     ],
   },
   {

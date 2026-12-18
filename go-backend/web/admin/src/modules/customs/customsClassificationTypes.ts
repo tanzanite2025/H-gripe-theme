@@ -67,6 +67,12 @@ export const customsTradeRemedyRiskTagLabels: Record<CustomsTradeRemedyRiskTag, 
   us_section_301_list_3_review: '美线 301 / List 3 复核',
 }
 
+export const customsTradeRemedyRiskTagTranslationKeys: Record<CustomsTradeRemedyRiskTag, string> = {
+  eu_anti_dumping_attention: 'euAntiDumping',
+  eu_complete_wheelset_anti_circumvention: 'euWheelsetAntiCircumvention',
+  us_section_301_list_3_review: 'usSection301Review',
+}
+
 export const customsTradeRemedyRiskTagOptions: Array<{ value: CustomsTradeRemedyRiskTag; label: string }> = Object.entries(customsTradeRemedyRiskTagLabels).map(([value, label]) => ({
   value: value as CustomsTradeRemedyRiskTag,
   label,
